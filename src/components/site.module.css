@@ -4,7 +4,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4) var(--space-6);
-  padding: 14px var(--space-6);
+  padding: calc(14px + env(safe-area-inset-top)) var(--space-6) 14px;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
   position: sticky;
@@ -531,7 +531,7 @@
 
 @media (max-width: 640px) {
   .header {
-    padding: 12px var(--space-4);
+    padding: calc(12px + env(safe-area-inset-top)) var(--space-4) 12px;
     gap: 12px;
   }
   .nav,
@@ -560,7 +560,7 @@
     font-size: 22px;
   }
   .footer {
-    padding-bottom: 96px;
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
   }
   .tabBar {
     position: fixed;

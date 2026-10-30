@@ -57,24 +57,16 @@ export function AdminPortal() {
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
   }, []);
 
+  // Anyone who isn't a signed-in admin sees an ordinary "not found" page.
+  if (access === "loading") return <div style={{ minHeight: 400 }} />;
   if (access !== "ok")
     return (
       <div className={s.gate}>
-        <h1>Admin</h1>
-        <p>
-          {access === "loading"
-            ? "Checking access…"
-            : access === "signin"
-              ? "Sign in with your admin account first."
-              : access === "denied"
-                ? `@${getAccount()?.user.username} isn't an admin. Add it to ADMIN_USERNAMES in Cloudflare.`
-                : "The API isn't reachable."}
-        </p>
-        {access !== "loading" && (
-          <Link href="/me/" className={s.btn}>
-            Go to My games
-          </Link>
-        )}
+        <h1>Page not found</h1>
+        <p className={s.muted}>This page doesn&apos;t exist.</p>
+        <Link href="/" className={s.btn}>
+          Back to games
+        </Link>
       </div>
     );
 

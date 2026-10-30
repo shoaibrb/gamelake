@@ -111,14 +111,11 @@ export function SiteShell({
       </header>
       <ServiceWorker />
       {children}
-      <footer className={s.footer}>
+      <footer className={s.footer} data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
           <div>
             <span className={s.wordmark}>gamelake</span>
             <p className={s.muted}>{t.tagline}</p>
-            <span className={s.build}>
-              build {process.env.NEXT_PUBLIC_BUILD}
-            </span>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
             <a href="#about">{t.footer.about}</a>

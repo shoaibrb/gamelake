@@ -107,3 +107,15 @@ h3 {
     animation: none !important;
   }
 }
+
+/* When the app runs full-screen on iPhone the status bar floats over the page:
+   keep a solid strip behind the clock so content never scrolls under it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: env(safe-area-inset-top);
+  background: var(--surface);
+  z-index: 40;
+  pointer-events: none;
+}

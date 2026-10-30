@@ -107,6 +107,23 @@ const GUEST_WORDS = [
 
 let ready = false;
 
+function isAdmin(env: Env, username: string | null) {
+  if (!username) return false;
+  return (env.ADMIN_USERNAMES ?? "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean)
+    .includes(username.toLowerCase());
+}
+
+/**
+ * Admins also get an HttpOnly cookie scoped to /admin, so the server can refuse
+ * to serve the admin page itself to anyone else (functions/admin/_middleware.ts).
+ */
+const adminCookie = (token: string) => ({ "set-cookie": `gl_admin=${token}; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=2592000` });
+const clearAdminCookie = { "set-cookie": "gl_admin=; Path=/admin; HttpOnly; Secure; SameSite=Strict; Max-Age=0" };
+const bearer = (req: Request) => (req.headers.get("authorization") ?? "").replace(/^Bearer /, "");
+
 const now = () => Math.floor(Date.now() / 1000);
 const utcDay = (t = Date.now()) => new Date(t).toISOString().slice(0, 10);
 
@@ -352,12 +369,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       )
         return fail(401, "bad_login");
       const token = await newSession(db, row.id);
-      return json({
-        token,
-        user: publicUser(row),
-        profile: row.profile ? JSON.parse(row.profile) : null,
-        profileAt: row.profile_at,
-      });
+      return json(
+        {
+          token,
+          user: publicUser(row),
+          profile: row.profile ? JSON.parse(row.profile) : null,
+          profileAt: row.profile_at,
+        },
+        200,
+        isAdmin(env, row.username) ? adminCookie(token) : clearAdminCookie,
+      );
     }
 
     // ---- public leaderboard ------------------------------------------------
@@ -450,11 +471,15 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         .prepare("SELECT profile, profile_at FROM users WHERE id = ?")
         .bind(user.id)
         .first<{ profile: string | null; profile_at: number | null }>();
-      return json({
-        user: publicUser(user),
-        profile: row?.profile ? JSON.parse(row.profile) : null,
-        profileAt: row?.profile_at ?? null,
-      });
+      return json(
+        {
+          user: publicUser(user),
+          profile: row?.profile ? JSON.parse(row.profile) : null,
+          profileAt: row?.profile_at ?? null,
+        },
+        200,
+        isAdmin(env, user.username) ? adminCookie(bearer(req)) : clearAdminCookie,
+      );
     }
 
     if (path === "me" && method === "PATCH") {
@@ -511,7 +536,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         .prepare("DELETE FROM sessions WHERE token_hash = ?")
         .bind(await sha256(token))
         .run();
-      return json({ ok: true });
+      return json({ ok: true }, 200, clearAdminCookie);
     }
 
     if (path === "profile" && method === "PUT") {
@@ -589,11 +614,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- admin --------------------------------------------------------------
     if (path.startsWith("admin/")) {
-      const admins = (env.ADMIN_USERNAMES ?? "")
-        .split(",")
-        .map((s) => s.trim().toLowerCase())
-        .filter(Boolean);
-      if (!user.username || !admins.includes(user.username.toLowerCase())) return fail(403, "not_admin");
+      if (!isAdmin(env, user.username)) return fail(404, "not_found");
       return await admin(db, path.slice(6), method, url, req, user);
     }
 

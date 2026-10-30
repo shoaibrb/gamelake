@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { locales, type Locale } from "@/lib/i18n";
 import s from "@/components/site.module.css";
 
-export const metadata: Metadata = { title: "Admin | GameLake", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "GameLake", robots: { index: false, follow: false } };
 
 const alternates = Object.fromEntries(locales.map((l) => [l, "/admin/"])) as Record<Locale, string>;
 
