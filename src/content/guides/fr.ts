@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    wordguess: {
+      intro:
+        "Jouez gratuitement à Mot mystère : trouvez le mot caché de 5 lettres en 6 essais, avec des indices de couleur après chaque proposition. Un nouveau mot du jour chaque jour, et des parties d'entraînement à volonté.",
+      howTo: [
+        "Tapez un vrai mot de 5 lettres avec le clavier à l'écran (ou celui de l'ordinateur) et appuyez sur Valider.",
+        "Chaque case change de couleur : orange signifie que la lettre est bien placée, turquoise (avec un petit point) qu'elle est dans le mot mais ailleurs, et foncé qu'elle n'y est pas.",
+        "Servez-vous de ces indices pour la proposition suivante. Vous avez 6 essais pour trouver le mot.",
+        "Les accents ne comptent pas : on écrit ARBRE, ECOLE ou FORET sans accent.",
+        "Le mot du jour est le même pour tous et change chaque jour. Facile, Moyen et Difficile sont des parties d'entraînement à rejouer autant que vous voulez. En Difficile, il faut réutiliser tous les indices trouvés.",
+      ],
+      tips: [
+        "Commencez par un mot de cinq lettres différentes et fréquentes, comme CARTE, SALUT ou POIRE.",
+        "Au deuxième essai, testez de nouvelles lettres au lieu de reprendre celles qui sont sorties foncées.",
+        "Les lettres E, A, S et R reviennent très souvent : découvrez-les tôt.",
+        "Bloqué ? Touchez Apprends-moi (Facile et Moyen) : Hop explique ce que vous savez et propose un mot qui respecte tous les indices.",
+      ],
+      faq: [
+        ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Quand le mot du jour change-t-il ?", "À minuit, heure locale. Tous les joueurs en français ont le même mot : comparez vos résultats avec le bouton Partager."],
+        ["Que veulent dire les couleurs ?", "Orange : bonne lettre, bonne place. Turquoise avec un point : la lettre est dans le mot mais ailleurs. Foncé : la lettre n'est pas dans le mot."],
+        ["Faut-il taper les accents ?", "Non. Les accents et la cédille sont ignorés : tapez simplement les lettres."],
+      ],
+    },
     battleship: {
       intro:
         "Jouez à la Bataille navale gratuitement en ligne contre Hop la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile.",

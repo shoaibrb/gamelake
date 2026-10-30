@@ -14,7 +14,8 @@ export type GameArt =
   | "freecell"
   | "mahjong"
   | "2048"
-  | "battleship";
+  | "battleship"
+  | "wordguess";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -212,6 +213,22 @@ export const games: Game[] = [
       tr: "Bilgisayarı ya da arkadaşını yen.",
       fr: "Battez l'ordinateur ou un ami.",
       de: "Schlage den Computer oder einen Freund.",
+    },
+  },
+  {
+    id: "wordguess",
+    art: "wordguess",
+    category: "word",
+    daily: true,
+    name: { en: "Word Guess", es: "Adivina la palabra", pt: "Adivinhe a Palavra", tr: "Kelime Tahmin", fr: "Mot mystère", de: "Wörter raten" },
+    slug: { en: "word-guess", es: "adivina-la-palabra", pt: "adivinhe-a-palavra", tr: "kelime-tahmin", fr: "mot-mystere", de: "woerter-raten" },
+    blurb: {
+      en: "Guess the hidden 5-letter word in 6 tries.",
+      es: "Adivina la palabra de 5 letras en 6 intentos.",
+      pt: "Adivinhe a palavra de 5 letras em 6 tentativas.",
+      tr: "Gizli 5 harfli kelimeyi 6 denemede bul.",
+      fr: "Trouvez le mot de 5 lettres en 6 essais.",
+      de: "Errate das Wort mit 5 Buchstaben in 6 Versuchen.",
     },
   },
   {

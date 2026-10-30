@@ -40,6 +40,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "tictactoe" && <TicTacToe />}
       {art === "wordsearch" && <WordSearch />}
       {art === "connect4" && <Connect4 />}
+      {art === "wordguess" && <WordGuess />}
     </svg>
   );
 }
@@ -439,6 +440,59 @@ function Connect4() {
           />
         )),
       )}
+    </>
+  );
+}
+
+/** Word Guess: rows of lily-pad tiles, orange for right spot, teal for wrong spot. */
+function WordGuess() {
+  const rows: [string, string][] = [
+    ["STARE", "t-t-t"],
+    ["LAKES", "ooooo"],
+  ];
+  const fill = (m: string) => (m === "o" ? O : m === "t" ? T : D);
+  return (
+    <>
+      <rect width="100" height="100" fill={L} />
+      {rows.map(([word, marks], r) =>
+        word.split("").map((ch, c) => (
+          <g key={`${r}-${c}`}>
+            <rect
+              x={9 + c * 17}
+              y={22 + r * 20}
+              width="15"
+              height="17"
+              rx="3.5"
+              fill={fill(marks[c])}
+            />
+            <text
+              x={9 + c * 17 + 7.5}
+              y={22 + r * 20 + 12.5}
+              textAnchor="middle"
+              fontSize="11"
+              fontWeight="800"
+              fontFamily="var(--font-display)"
+              fill={marks[c] === "-" ? W : N}
+            >
+              {ch}
+            </text>
+          </g>
+        )),
+      )}
+      {[0, 1, 2, 3, 4].map((c) => (
+        <rect
+          key={c}
+          x={9 + c * 17}
+          y={62}
+          width="15"
+          height="17"
+          rx="3.5"
+          fill="none"
+          stroke={N}
+          strokeWidth="1.6"
+          opacity=".45"
+        />
+      ))}
     </>
   );
 }

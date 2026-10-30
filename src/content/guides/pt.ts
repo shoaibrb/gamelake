@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    wordguess: {
+      intro:
+        "Jogue Adivinhe a Palavra grátis: descubra a palavra secreta de 5 letras em 6 tentativas, com pistas coloridas a cada palpite. Uma palavra do dia nova todo dia e partidas de treino à vontade.",
+      howTo: [
+        "Digite uma palavra de 5 letras no teclado da tela (ou do computador) e toque em Enviar.",
+        "Cada quadrado muda de cor: laranja quer dizer letra no lugar certo, turquesa (com um pontinho) quer dizer que a letra está na palavra, mas em outro lugar, e escuro quer dizer que ela não está.",
+        "Use as pistas no próximo palpite. Você tem 6 tentativas para achar a palavra.",
+        "Acentos e cedilha não contam: AVIÃO vira AVIAO e BRAÇO vira BRACO.",
+        "A palavra do dia é a mesma para todos e muda todo dia. Fácil, Médio e Difícil são partidas de treino que você pode repetir. No Difícil, é preciso reaproveitar todas as pistas.",
+      ],
+      tips: [
+        "Comece com uma palavra de cinco letras diferentes e comuns, como SORTE, CAMPO ou LIMÃO.",
+        "No segundo palpite, teste letras novas em vez de repetir as que ficaram escuras.",
+        "As vogais A, E e O aparecem em muitas palavras: descubra-as cedo.",
+        "Travou? Toque em Me ensina (Fácil e Médio) e o Hop explica o que você já sabe e sugere uma palavra que combina com todas as pistas.",
+      ],
+      faq: [
+        ["É grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["Quando muda a palavra do dia?", "À meia-noite, no seu horário. Todo mundo que joga em português recebe a mesma palavra, então dá para comparar resultados com o botão Compartilhar."],
+        ["O que significam as cores?", "Laranja: letra certa no lugar certo. Turquesa com ponto: a letra está na palavra, mas em outro lugar. Escuro: a letra não está na palavra."],
+        ["Preciso digitar acentos?", "Não. Acentos e cedilha são ignorados, basta digitar as letras."],
+      ],
+    },
     battleship: {
       intro:
         "Jogue Batalha Naval grátis online contra o sapo Hop: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular.",
