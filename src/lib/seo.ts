@@ -3,9 +3,16 @@ import { hreflang, locales, type Locale } from "./i18n";
 
 export const siteUrl = "https://gamelake.com";
 
+/**
+ * No pinch/auto zoom: this is a game, and iPhones otherwise zoom into text
+ * fields and leave the page scrolled sideways. Inputs are also kept at 16px,
+ * which is the other half of the iPhone zoom rule.
+ */
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
   themeColor: "#0A1F2B",
 };

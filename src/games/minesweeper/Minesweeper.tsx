@@ -437,13 +437,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       board.cells.map((_, i) => ({
         "--rot": `${(i * 73) % 360}deg`,
         "--bob": `${((i * 37) % 23) / 10}s`,
-        "--hue": `${((i * 13) % 9) - 4}deg`,
       })) as CSSProperties[],
     [board.cells],
   );
 
   return (
     <div className={s.root}>
+      <LilyDefs />
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>
@@ -560,9 +560,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 }}
               >
                 {!cell.open && (
-                  <span className={s.padWrap}>
-                    <span className={s.pad} />
-                  </span>
+                  <svg className={s.pad} viewBox="0 0 100 100" aria-hidden="true">
+                    <use href="#gl-lily" />
+                  </svg>
                 )}
                 {!cell.open && !cell.flag && (i * 7) % 13 === 5 && (
                   <span className={s.lotus}>
@@ -736,6 +736,35 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         {t.best}: {best !== null ? fmtTime(best) : "-"}
       </span>
     </div>
+  );
+}
+
+/**
+ * The lily pad, drawn once and reused by every tile with <use>. Keeping the
+ * gradient, veins and notch in one symbol (no per-tile filters or masks) is
+ * what keeps 200+ pads smooth on phones.
+ */
+function LilyDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+      <defs>
+        <radialGradient id="gl-lily-fill" cx="38%" cy="32%" r="72%">
+          <stop offset="0%" stopColor="#B9F05A" />
+          <stop offset="45%" stopColor="#7CCB32" />
+          <stop offset="85%" stopColor="#3E8F1E" />
+          <stop offset="100%" stopColor="#2A6B15" />
+        </radialGradient>
+        <symbol id="gl-lily" viewBox="0 0 100 100">
+          <ellipse cx="52" cy="56" rx="46" ry="44" fill="#06151E" opacity=".38" />
+          <path d="M50 50 L92 32 A46 46 0 1 1 84 24 Z" fill="url(#gl-lily-fill)" />
+          <path d="M50 50 L92 32 A46 46 0 1 1 84 24 Z" fill="none" stroke="#1F5A12" strokeWidth="1.5" opacity=".7" />
+          <g stroke="#2F7A1C" strokeWidth="1.6" opacity=".45" fill="none" strokeLinecap="round">
+            <path d="M50 50 L50 8 M50 50 L22 20 M50 50 L10 46 M50 50 L18 78 M50 50 L46 92 M50 50 L76 84" />
+          </g>
+          <path d="M28 24 q14 -12 30 -8" stroke="#E6FFB0" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".55" />
+        </symbol>
+      </defs>
+    </svg>
   );
 }
 

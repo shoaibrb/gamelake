@@ -49,10 +49,20 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+/* iPhones zoom into any field smaller than 16px; keep every field at 16px. */
+input,
+select,
+textarea,
+button {
+  font-size: 16px;
 }
 
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);

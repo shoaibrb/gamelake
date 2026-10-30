@@ -5,6 +5,8 @@
 export type Hat = "none" | "party" | "shades" | "crown" | "snorkel" | "wizard";
 
 export type Profile = {
+  /** Stable anonymous ID for this device, so progress can be attached to an account later. */
+  id: string;
   xp: number;
   wins: number;
   losses: number;
@@ -22,7 +24,17 @@ export type Profile = {
 
 const KEY = "gl-profile";
 
+function newId() {
+  try {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
+  } catch {
+    /* fall through */
+  }
+  return `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 const fresh = (): Profile => ({
+  id: newId(),
   xp: 0,
   wins: 0,
   losses: 0,
@@ -39,7 +51,11 @@ const fresh = (): Profile => ({
 export function loadProfile(): Profile {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...fresh(), ...(JSON.parse(raw) as Partial<Profile>) };
+    if (raw) {
+      const p = { ...fresh(), ...(JSON.parse(raw) as Partial<Profile>) };
+      if (!p.id) p.id = newId();
+      return p;
+    }
   } catch {
     /* storage unavailable */
   }
