@@ -1,10 +1,25 @@
-import type { GameArt as Art } from "@/lib/games";
+import { coverUrl, type GameArt as Art } from "@/lib/games";
 
 /**
- * Placeholder cover art for GameLake originals, drawn as SVG.
- * Final covers will be detailed illustrations; these keep the grid lively until then.
+ * Cover art for GameLake originals. Games with an illustrated cover in
+ * /public/covers show the picture; the rest fall back to the drawn SVG.
  */
-export function GameArt({ art }: { art: Art }) {
+export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
+  const cover = coverUrl(art);
+  if (cover) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+      <img
+        src={cover}
+        alt=""
+        width={800}
+        height={800}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+      />
+    );
+  }
   return (
     <svg
       viewBox="0 0 100 100"

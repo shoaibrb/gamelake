@@ -12,6 +12,13 @@ export type GameArt =
 
 export type Category = "puzzle" | "word" | "board" | "arcade";
 
+/** Games that have an illustrated cover at /public/covers/<art>.webp. */
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([]);
+
+export function coverUrl(art: GameArt): string | null {
+  return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
+}
+
 export type Game = {
   id: string;
   art: GameArt;
