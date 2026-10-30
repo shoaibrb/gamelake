@@ -79,7 +79,7 @@ const es: GuideSet = {
         "En las siete columnas, baja alternando colores: un 9 rojo va sobre un 10 negro. Puedes mover juntas todas las cartas boca arriba de una escalera.",
         "Solo un Rey (o una escalera que empiece por un Rey) puede ir a una columna vacía.",
         "Toca el mazo para dar la vuelta a las cartas. En Fácil y en el Diario sacas una carta cada vez; en Medio y Difícil, tres.",
-        "Toca una carta para que vaya sola al mejor sitio, o arrástrala adonde quieras. Deshacer y Pista están siempre a mano.",
+        "Toca una carta para que vaya sola al mejor sitio, o arrástrala adonde quieras. Deshacer está siempre a mano, y con Enséñame Hop te muestra un buen movimiento y te explica por qué.",
       ],
       tips: [
         "Destapa las cartas boca abajo siempre que puedas: son las que suelen bloquear la partida.",

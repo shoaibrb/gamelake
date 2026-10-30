@@ -162,9 +162,17 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
   useEffect(() => {
     if (!hint?.length) return;
     const list = hint.map((id) => els.current.get(id)).filter(Boolean) as HTMLDivElement[];
-    list.forEach((el) => el.classList.add(s.hinted));
-    const t = setTimeout(() => list.forEach((el) => el.classList.remove(s.hinted)), 2200);
-    return () => clearTimeout(t);
+    list.forEach((el) => {
+      void el.offsetWidth; // restart the flash on a card that was just hinted
+      el.classList.add(s.hinted);
+    });
+    const off = () => list.forEach((el) => el.classList.remove(s.hinted));
+    const t = setTimeout(off, 2200);
+    // a new hint replaces the old one, even if it's still flashing
+    return () => {
+      clearTimeout(t);
+      off();
+    };
   }, [hint]);
 
   const pileCards = (key: string) => piles.find((p) => p.key === key)?.cards ?? [];

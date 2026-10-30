@@ -7,7 +7,30 @@ export type FcStrings = {
   solved: string;
   solvedBody: string;
   cell: string;
-  hop: { start: string; home: string[]; stuck: string; tight: string };
+  hop: {
+    start: string;
+    home: string[];
+    stuck: string;
+    tight: string;
+    thinking: string;
+  };
+  /** "Teach me": why Hop's move is a good one. c = the card that moves, o = the card it goes on, t = the low card it digs out. */
+  teach: {
+    homeLow: (c: string) => string;
+    home: (c: string) => string;
+    digTab: (c: string, o: string, t: string) => string;
+    digCell: (c: string, t: string) => string;
+    digEmpty: (c: string, t: string) => string;
+    cell: (c: string) => string;
+    /** Added after a free-cell lesson. */
+    keepCell: string;
+    lastCell: string;
+    fromCell: (c: string) => string;
+    emptyCol: (c: string, o: string) => string;
+    king: (c: string) => string;
+    intoEmpty: (c: string) => string;
+    build: (c: string, o: string) => string;
+  };
 };
 
 export const fcStrings: Record<Locale, FcStrings> = {
@@ -18,7 +41,37 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "FreeCell solved!",
     solvedBody: "Every suit is home. Try another deal?",
     cell: "Free cell",
-    hop: { start: "All cards face up. Plan ahead!", home: ["Home it goes!", "Nice, the suits are filling up!"], stuck: "No useful move I can see. Try Undo?", tight: "Careful, free cells are nearly full!" },
+    hop: {
+      start: "All cards face up. Plan ahead!",
+      home: ["Home it goes!", "Nice, the suits are filling up!"],
+      stuck: "No useful move I can see. Try Undo?",
+      tight: "Careful, free cells are nearly full!",
+      thinking: "Let me think…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Send the ${c} home. Aces and 2s are always safe to send up!`,
+      home: (c) =>
+        `The ${c} can go home to its suit pile. Every card home makes more room on the table.`,
+      digTab: (c, o, t) =>
+        `Move the ${c} onto the ${o} to dig out the ${t} buried under it. Free the low cards first!`,
+      digCell: (c, t) =>
+        `Park the ${c} in a free cell to dig out the ${t} under it.`,
+      digEmpty: (c, t) =>
+        `Move the ${c} into the empty column to dig out the ${t} under it.`,
+      cell: (c) => `Park the ${c} in a free cell for now.`,
+      keepCell: " Try to keep at least one cell empty when you can.",
+      lastCell: " That's your last free cell, so use it wisely!",
+      fromCell: (c) =>
+        `Bring the ${c} back down from its free cell. Empty cells give you room to move.`,
+      emptyCol: (c, o) =>
+        `Move the ${c} onto the ${o}. That empties a column, and an empty column lets you move longer runs!`,
+      king: (c) =>
+        `Put the ${c} in the empty column. A King there never has to move again.`,
+      intoEmpty: (c) => `Move the ${c} into the empty column to make room.`,
+      build: (c, o) =>
+        `Move the ${c} onto the ${o}. Always build on a card one higher of the other colour.`,
+    },
   },
   es: {
     help: "Todas las cartas están boca arriba. Usa las cuatro celdas libres para dejar cartas, baja columnas alternando colores y lleva cada palo a casa del As al Rey.",
@@ -27,7 +80,38 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "¡FreeCell resuelto!",
     solvedBody: "Todos los palos están en casa. ¿Otra mano?",
     cell: "Celda libre",
-    hop: { start: "Todas boca arriba. ¡Piensa antes de mover!", home: ["¡A su casa!", "¡Bien, los palos se van llenando!"], stuck: "No veo un movimiento útil. ¿Deshacer?", tight: "¡Ojo, las celdas libres están casi llenas!" },
+    hop: {
+      start: "Todas boca arriba. ¡Piensa antes de mover!",
+      home: ["¡A su casa!", "¡Bien, los palos se van llenando!"],
+      stuck: "No veo un movimiento útil. ¿Deshacer?",
+      tight: "¡Ojo, las celdas libres están casi llenas!",
+      thinking: "Déjame pensar…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Manda la carta ${c} a casa. ¡Los Ases y los 2 siempre se pueden subir sin miedo!`,
+      home: (c) =>
+        `La carta ${c} puede ir a casa, a la pila de su palo. Cada carta en casa deja más sitio en la mesa.`,
+      digTab: (c, o, t) =>
+        `Mueve la carta ${c} sobre la ${o} para desenterrar la ${t} que está debajo. ¡Libera primero las cartas bajas!`,
+      digCell: (c, t) =>
+        `Deja la carta ${c} en una celda libre para desenterrar la ${t} que está debajo.`,
+      digEmpty: (c, t) =>
+        `Mueve la carta ${c} a la columna vacía para desenterrar la ${t} que está debajo.`,
+      cell: (c) => `Deja la carta ${c} en una celda libre por ahora.`,
+      keepCell: " Intenta dejar al menos una celda vacía siempre que puedas.",
+      lastCell: " Es tu última celda libre, ¡úsala bien!",
+      fromCell: (c) =>
+        `Baja la carta ${c} de su celda libre. Las celdas vacías te dan espacio para moverte.`,
+      emptyCol: (c, o) =>
+        `Mueve la carta ${c} sobre la ${o}. Así vacías una columna, ¡y una columna vacía te deja mover escaleras más largas!`,
+      king: (c) =>
+        `Pon la carta ${c} en la columna vacía. Un Rey ahí ya no tiene que moverse nunca más.`,
+      intoEmpty: (c) =>
+        `Mueve la carta ${c} a la columna vacía para hacer sitio.`,
+      build: (c, o) =>
+        `Mueve la carta ${c} sobre la ${o}. Construye siempre sobre una carta un número mayor y del otro color.`,
+    },
   },
   pt: {
     help: "Todas as cartas ficam viradas para cima. Use as quatro células livres para guardar cartas, monte colunas alternando cores e leve cada naipe para casa do Ás ao Rei.",
@@ -36,7 +120,38 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "FreeCell resolvido!",
     solvedBody: "Todos os naipes em casa. Mais uma mão?",
     cell: "Célula livre",
-    hop: { start: "Tudo virado pra cima. Planeje!", home: ["Pra casa!", "Boa, os naipes estão enchendo!"], stuck: "Não vejo jogada útil. Desfazer?", tight: "Cuidado, as células livres estão quase cheias!" },
+    hop: {
+      start: "Tudo virado pra cima. Planeje!",
+      home: ["Pra casa!", "Boa, os naipes estão enchendo!"],
+      stuck: "Não vejo jogada útil. Desfazer?",
+      tight: "Cuidado, as células livres estão quase cheias!",
+      thinking: "Deixa eu pensar…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Mande a carta ${c} para casa. Ases e 2 sempre podem subir sem medo!`,
+      home: (c) =>
+        `A carta ${c} pode ir para casa, na pilha do naipe dela. Cada carta em casa abre mais espaço na mesa.`,
+      digTab: (c, o, t) =>
+        `Coloque a carta ${c} sobre a ${o} para desenterrar a ${t} que está embaixo. Libere as cartas baixas primeiro!`,
+      digCell: (c, t) =>
+        `Guarde a carta ${c} numa célula livre para desenterrar a ${t} que está embaixo.`,
+      digEmpty: (c, t) =>
+        `Leve a carta ${c} para a coluna vazia para desenterrar a ${t} que está embaixo.`,
+      cell: (c) => `Guarde a carta ${c} numa célula livre por enquanto.`,
+      keepCell: " Tente deixar pelo menos uma célula vazia sempre que der.",
+      lastCell: " É a sua última célula livre, use com cuidado!",
+      fromCell: (c) =>
+        `Traga a carta ${c} de volta da célula livre. Células vazias dão espaço para jogar.`,
+      emptyCol: (c, o) =>
+        `Coloque a carta ${c} sobre a ${o}. Assim uma coluna fica vazia, e uma coluna vazia deixa você mover sequências maiores!`,
+      king: (c) =>
+        `Coloque a carta ${c} na coluna vazia. Um Rei ali nunca mais precisa sair do lugar.`,
+      intoEmpty: (c) =>
+        `Leve a carta ${c} para a coluna vazia para abrir espaço.`,
+      build: (c, o) =>
+        `Coloque a carta ${c} sobre a ${o}. Monte sempre sobre uma carta um número acima e de outra cor.`,
+    },
   },
   tr: {
     help: "Bütün kartlar açık. Kartları bırakmak için dört boş hücreyi kullan, sütunları renkleri değiştirerek azalan sırayla diz ve her türü As'tan Papaz'a evine gönder.",
@@ -45,7 +160,37 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "FreeCell çözüldü!",
     solvedBody: "Bütün türler evinde. Yeni bir el?",
     cell: "Boş hücre",
-    hop: { start: "Bütün kartlar açık. Önceden planla!", home: ["Evine gitti!", "Güzel, türler doluyor!"], stuck: "İşe yarar bir hamle göremiyorum. Geri al?", tight: "Dikkat, boş hücreler neredeyse dolu!" },
+    hop: {
+      start: "Bütün kartlar açık. Önceden planla!",
+      home: ["Evine gitti!", "Güzel, türler doluyor!"],
+      stuck: "İşe yarar bir hamle göremiyorum. Geri al?",
+      tight: "Dikkat, boş hücreler neredeyse dolu!",
+      thinking: "Bir düşüneyim…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `${c} kartını evine gönder. As'lar ve 2'ler her zaman gönül rahatlığıyla gönderilebilir!`,
+      home: (c) =>
+        `${c} kartı kendi türünün destesine, yani evine gidebilir. Evine giden her kart masada yer açar.`,
+      digTab: (c, o, t) =>
+        `${c} kartını ${o} kartının üstüne taşı, böylece altına gömülü ${t} kartına ulaşırsın. Önce küçük kartları kurtar!`,
+      digCell: (c, t) =>
+        `Altındaki ${t} kartına ulaşmak için ${c} kartını bir boş hücreye bırak.`,
+      digEmpty: (c, t) =>
+        `Altındaki ${t} kartına ulaşmak için ${c} kartını boş sütuna taşı.`,
+      cell: (c) => `${c} kartını şimdilik bir boş hücreye bırak.`,
+      keepCell: " Elinden geldiğince en az bir hücreyi boş tut.",
+      lastCell: " Bu son boş hücren, akıllıca kullan!",
+      fromCell: (c) =>
+        `${c} kartını boş hücreden geri indir. Boş hücreler sana hareket alanı açar.`,
+      emptyCol: (c, o) =>
+        `${c} kartını ${o} kartının üstüne taşı. Böylece bir sütun boşalır ve boş sütun daha uzun serileri taşımanı sağlar!`,
+      king: (c) =>
+        `${c} kartını boş sütuna koy. Oradaki bir Papaz'ın bir daha hiç yer değiştirmesi gerekmez.`,
+      intoEmpty: (c) => `Yer açmak için ${c} kartını boş sütuna taşı.`,
+      build: (c, o) =>
+        `${c} kartını ${o} kartının üstüne taşı. Hep bir büyük ve farklı renkteki kartın üstüne diz.`,
+    },
   },
   fr: {
     help: "Toutes les cartes sont visibles. Utilisez les quatre cellules libres pour garer des cartes, descendez les colonnes en alternant les couleurs et rangez chaque couleur de l'As au Roi.",
@@ -54,7 +199,39 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "FreeCell réussi !",
     solvedBody: "Toutes les couleurs sont rangées. Une autre donne ?",
     cell: "Cellule libre",
-    hop: { start: "Tout est visible. Réfléchissez avant !", home: ["Et hop, rangée !", "Bien, les piles se remplissent !"], stuck: "Je ne vois pas de coup utile. Annuler ?", tight: "Attention, les cellules sont presque pleines !" },
+    hop: {
+      start: "Tout est visible. Réfléchissez avant !",
+      home: ["Et hop, rangée !", "Bien, les piles se remplissent !"],
+      stuck: "Je ne vois pas de coup utile. Annuler ?",
+      tight: "Attention, les cellules sont presque pleines !",
+      thinking: "Je réfléchis…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Rangez la carte ${c}. Les As et les 2 peuvent toujours monter sans risque !`,
+      home: (c) =>
+        `La carte ${c} peut aller sur la pile de sa couleur. Chaque carte rangée libère de la place sur la table.`,
+      digTab: (c, o, t) =>
+        `Posez la carte ${c} sur la ${o} pour dégager la ${t} enfouie dessous. Libérez d'abord les petites cartes !`,
+      digCell: (c, t) =>
+        `Garez la carte ${c} dans une cellule libre pour dégager la ${t} qui est dessous.`,
+      digEmpty: (c, t) =>
+        `Mettez la carte ${c} dans la colonne vide pour dégager la ${t} qui est dessous.`,
+      cell: (c) => `Garez la carte ${c} dans une cellule libre pour l'instant.`,
+      keepCell:
+        " Essayez de garder au moins une cellule vide quand c'est possible.",
+      lastCell: " C'est votre dernière cellule libre, utilisez-la bien !",
+      fromCell: (c) =>
+        `Redescendez la carte ${c} de sa cellule. Des cellules vides vous laissent de la place pour jouer.`,
+      emptyCol: (c, o) =>
+        `Posez la carte ${c} sur la ${o}. Ça vide une colonne, et une colonne vide permet de déplacer des suites plus longues !`,
+      king: (c) =>
+        `Mettez la carte ${c} dans la colonne vide. Un Roi n'a plus jamais besoin de bouger de là.`,
+      intoEmpty: (c) =>
+        `Mettez la carte ${c} dans la colonne vide pour faire de la place.`,
+      build: (c, o) =>
+        `Posez la carte ${c} sur la ${o}. Construisez toujours sur une carte d'un rang au-dessus et de l'autre couleur.`,
+    },
   },
   de: {
     help: "Alle Karten liegen offen. Parke Karten in den vier freien Zellen, baue Spalten absteigend in wechselnden Farben und lege jede Farbe vom Ass bis zum König ab.",
@@ -63,6 +240,37 @@ export const fcStrings: Record<Locale, FcStrings> = {
     solved: "FreeCell gelöst!",
     solvedBody: "Alle Farben sind abgelegt. Noch ein Spiel?",
     cell: "Freie Zelle",
-    hop: { start: "Alles liegt offen. Plane voraus!", home: ["Ab nach Hause!", "Gut, die Stapel füllen sich!"], stuck: "Ich sehe keinen sinnvollen Zug. Zurück?", tight: "Vorsicht, die Zellen sind fast voll!" },
+    hop: {
+      start: "Alles liegt offen. Plane voraus!",
+      home: ["Ab nach Hause!", "Gut, die Stapel füllen sich!"],
+      stuck: "Ich sehe keinen sinnvollen Zug. Zurück?",
+      tight: "Vorsicht, die Zellen sind fast voll!",
+      thinking: "Lass mich überlegen…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Leg die Karte ${c} ab. Asse und Zweien kannst du immer gefahrlos ablegen!`,
+      home: (c) =>
+        `Die Karte ${c} darf auf den Stapel ihrer Farbe. Jede abgelegte Karte schafft Platz auf dem Tisch.`,
+      digTab: (c, o, t) =>
+        `Leg die Karte ${c} auf die Karte ${o}, um die ${t} darunter auszugraben. Befreie zuerst die niedrigen Karten!`,
+      digCell: (c, t) =>
+        `Park die Karte ${c} in einer freien Zelle, um die ${t} darunter auszugraben.`,
+      digEmpty: (c, t) =>
+        `Zieh die Karte ${c} in die leere Spalte, um die ${t} darunter auszugraben.`,
+      cell: (c) => `Park die Karte ${c} erst mal in einer freien Zelle.`,
+      keepCell: " Versuch, möglichst immer eine Zelle frei zu lassen.",
+      lastCell: " Das ist deine letzte freie Zelle, also überleg gut!",
+      fromCell: (c) =>
+        `Hol die Karte ${c} aus ihrer Zelle zurück. Freie Zellen geben dir Platz zum Ziehen.`,
+      emptyCol: (c, o) =>
+        `Leg die Karte ${c} auf die Karte ${o}. So wird eine Spalte leer, und mit einer leeren Spalte kannst du längere Folgen ziehen!`,
+      king: (c) =>
+        `Leg die Karte ${c} in die leere Spalte. Ein König muss dort nie wieder weg.`,
+      intoEmpty: (c) =>
+        `Zieh die Karte ${c} in die leere Spalte, um Platz zu machen.`,
+      build: (c, o) =>
+        `Leg die Karte ${c} auf die Karte ${o}. Baue immer auf eine Karte, die eins höher ist und die andere Farbe hat.`,
+    },
   },
 };

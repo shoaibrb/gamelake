@@ -79,7 +79,7 @@ const fr: GuideSet = {
         "Sur les sept colonnes, descendez en alternant rouge et noir : un 9 rouge se pose sur un 10 noir. Vous pouvez déplacer d'un coup toute une suite de cartes visibles.",
         "Seul un Roi (ou une suite qui commence par un Roi) peut occuper une colonne vide.",
         "Touchez la pioche pour retourner des cartes. En Facile et en Quotidien, on pioche une carte à la fois ; en Moyen et en Difficile, trois.",
-        "Touchez une carte pour l'envoyer automatiquement au meilleur endroit, ou faites-la glisser où vous voulez. Les boutons Annuler et Indice sont toujours disponibles.",
+        "Touchez une carte pour l'envoyer automatiquement au meilleur endroit, ou faites-la glisser où vous voulez. Annuler est toujours disponible, et avec Apprends-moi, Hop montre un bon coup et explique pourquoi.",
       ],
       tips: [
         "Retournez les cartes cachées dès que possible : ce sont elles qui bloquent le plus souvent une partie.",

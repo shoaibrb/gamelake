@@ -4,28 +4,63 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
-import { rankOf } from "../cards/cards";
+import { label, rankOf } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
-import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import {
+  ClockIcon,
+  GameShell,
+  Stat,
+  StarIcon,
+  type EndCard,
+} from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { apply, bestTarget, canAutoFinish, canMove, deal, foundationFor, pickable, safeAuto, won, type Move, type Pile, type State } from "./engine";
+import {
+  apply,
+  bestTarget,
+  canAutoFinish,
+  canMove,
+  deal,
+  foundationFor,
+  lessonFor,
+  pickable,
+  safeAuto,
+  won,
+  type Move,
+  type Pile,
+  type State,
+} from "./engine";
 import seeds from "./seeds.json";
-import { solStrings } from "./strings";
+import { solStrings, type SolStrings } from "./strings";
 import s from "./solitaire.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
 const SAVE = "gl-sol-save";
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
-const PAR: Record<Mode, number> = { easy: 240, medium: 330, hard: 420, daily: 270 };
+const PAR: Record<Mode, number> = {
+  easy: 240,
+  medium: 330,
+  hard: 420,
+  daily: 270,
+};
 
-type Save = { mode: Mode; seed: number; day: string | null; state: State; history: State[]; moves: number; score: number; elapsed: number };
+type Save = {
+  mode: Mode;
+  seed: number;
+  day: string | null;
+  state: State;
+  history: State[];
+  moves: number;
+  score: number;
+  elapsed: number;
+};
 
-const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+const fmt = (sec: number) =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 function store<T>(k: string, v?: T | null): T | null {
   try {
     if (v === undefined) {
@@ -40,18 +75,52 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 
-const pileKey = (p: Pile) => (p.k === "tab" || p.k === "found" ? `${p.k}${p.i}` : p.k);
+const pileKey = (p: Pile) =>
+  p.k === "tab" || p.k === "found" ? `${p.k}${p.i}` : p.k;
 const parseKey = (k: string): Pile => {
   const m = /^(tab|found)(\d)$/.exec(k);
-  return m ? { k: m[1] as "tab" | "found", i: Number(m[2]) } : { k: k as "stock" | "waste", i: 0 };
+  return m
+    ? { k: m[1] as "tab" | "found", i: Number(m[2]) }
+    : { k: k as "stock" | "waste", i: 0 };
 };
+
+/** Hop's "Teach me" explanation for a move, in the player's language. */
+function explain(t: SolStrings["teach"], s: State, m: Move): string {
+  const l = lessonFor(s, m);
+  switch (l.kind) {
+    case "draw":
+      return t.draw;
+    case "recycle":
+      return t.recycle;
+    case "homeLow":
+      return t.homeLow(label(l.card));
+    case "home":
+      return l.flips ? t.homeFlip(label(l.card)) : t.home(label(l.card));
+    case "kingEmpty":
+      return l.flips
+        ? t.kingEmptyFlip(label(l.card))
+        : t.kingEmpty(label(l.card));
+    case "flip":
+      return t.flip(label(l.card), label(l.onto));
+    case "empty":
+      return t.empty(label(l.card), label(l.onto));
+    case "free":
+      return t.free(label(l.card), label(l.onto), label(l.freed));
+    case "waste":
+      return t.waste(label(l.card), label(l.onto));
+    case "build":
+      return t.build(label(l.card), label(l.onto));
+  }
+}
 
 function pickSeed(mode: Mode): number {
   const list = (seeds as Record<string, number[]>)[mode];
-  if (mode === "daily") return list[hashSeed(`sol-${todayKey()}`) % list.length];
+  if (mode === "daily")
+    return list[hashSeed(`sol-${todayKey()}`) % list.length];
   const last = store<number>(`gl-sol-last-${mode}`);
   let seed = list[Math.floor(Math.random() * list.length)];
-  if (seed === last && list.length > 1) seed = list[(list.indexOf(seed) + 1) % list.length];
+  if (seed === last && list.length > 1)
+    seed = list[(list.indexOf(seed) + 1) % list.length];
   store(`gl-sol-last-${mode}`, seed);
   return seed;
 }
@@ -74,6 +143,12 @@ export function Solitaire({ locale }: { locale: Locale }) {
   const [dailyDone, setDailyDone] = useState(false);
   const [hintCards, setHintCards] = useState<number[]>([]);
   const [finishing, setFinishing] = useState(false);
+  // "Teach me": Hop's explanation, shown until the next move
+  const [lesson, setLesson] = useState<string | null>(null);
+  const stateRef = useRef<State | null>(null);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
@@ -101,6 +176,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       setStatus("ready");
       setEnd(null);
       setFinishing(false);
+      setLesson(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
     [c, t.hop.start, say],
@@ -110,7 +186,9 @@ export function Solitaire({ locale }: { locale: Locale }) {
   useEffect(() => {
     const p = loadProfile();
     setProfile(p);
-    setDailyDone(p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`));
+    setDailyDone(
+      p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`),
+    );
     const sv = store<Save>(SAVE);
     if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
@@ -130,13 +208,25 @@ export function Solitaire({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (status !== "playing") return;
-    const id = setInterval(() => !document.hidden && setElapsed((e) => e + 1), 1000);
+    const id = setInterval(
+      () => !document.hidden && setElapsed((e) => e + 1),
+      1000,
+    );
     return () => clearInterval(id);
   }, [status]);
 
   useEffect(() => {
     if (!state || status === "won") return;
-    store<Save>(SAVE, { mode, seed, day: day.current, state, history: history.slice(-60), moves, score, elapsed });
+    store<Save>(SAVE, {
+      mode,
+      seed,
+      day: day.current,
+      state,
+      history: history.slice(-60),
+      moves,
+      score,
+      elapsed,
+    });
   }, [state, history, moves, score, elapsed, mode, seed, status]);
 
   const finish = useCallback(
@@ -146,14 +236,20 @@ export function Solitaire({ locale }: { locale: Locale }) {
       const time = Math.max(1, elapsed);
       const bonus = Math.max(0, Math.round((PAR[mode] * 2 - time) * 2));
       const total = (fScore + 300 + bonus) * MULT[mode];
-      const stars = time <= PAR[mode] && fMoves <= 140 ? 3 : time <= PAR[mode] * 2 ? 2 : 1;
+      const stars =
+        time <= PAR[mode] && fMoves <= 140 ? 3 : time <= PAR[mode] * 2 ? 2 : 1;
       const key = `gl-sol-best-${mode}`;
       const prev = store<number>(key);
       const newBest = prev === null || time < prev;
       if (newBest) store(key, time);
       if (mode === "daily") store(`gl-sol-daily-${todayKey()}`, 1);
       const p = profile ?? loadProfile();
-      const r = recordGame(p, { won: true, score: total, difficulty: `solitaire-${mode === "daily" ? "medium" : mode}`, daily: mode === "daily" ? todayKey() : null });
+      const r = recordGame(p, {
+        won: true,
+        score: total,
+        difficulty: `solitaire-${mode === "daily" ? "medium" : mode}`,
+        daily: mode === "daily" ? todayKey() : null,
+      });
       setProfile({ ...p });
       if (mode === "daily") setDailyDone(true);
       say("win", "Ribbit! 🎉");
@@ -178,7 +274,10 @@ export function Solitaire({ locale }: { locale: Locale }) {
             hats: r.newHats,
             leveled: r.leveledUp,
             newBest,
-            primary: { label: c.playAgain, onClick: () => begin(mode === "daily" ? "easy" : mode) },
+            primary: {
+              label: c.playAgain,
+              onClick: () => begin(mode === "daily" ? "easy" : mode),
+            },
           }),
         1300,
       );
@@ -192,12 +291,17 @@ export function Solitaire({ locale }: { locale: Locale }) {
     (m: Move) => {
       if (!state || status === "won") return false;
       unlock();
+      // the lesson was about this position; once you move, Hop stops talking about it
+      if (lesson) say("idle", t.hop.start);
       const applied = apply(state, m);
       const next = applied.s;
       const flipped = applied.flipped;
       let gain = 0;
       // Easy and the Daily send cards home by themselves once they can't be needed any more
-      if ((mode === "easy" || mode === "daily") && !("draw" in m && !state.stock.length)) {
+      if (
+        (mode === "easy" || mode === "daily") &&
+        !("draw" in m && !state.stock.length)
+      ) {
         const before = next.found.reduce((a, p) => a + p.length, 0);
         safeAuto(next);
         gain += (next.found.reduce((a, p) => a + p.length, 0) - before) * 10;
@@ -228,12 +332,14 @@ export function Solitaire({ locale }: { locale: Locale }) {
       setState(next);
       setMoves(nMoves);
       setScore(nScore);
+      setLesson(null);
       if (status === "ready") setStatus("playing");
       if (won(next)) finish(next, nMoves, nScore);
-      else if (canAutoFinish(next) && !canAutoFinish(state)) say("happy", t.hop.finish);
+      else if (canAutoFinish(next) && !canAutoFinish(state))
+        say("happy", t.hop.finish);
       return true;
     },
-    [state, status, moves, score, finish, say, t.hop, mode],
+    [state, status, moves, score, finish, say, t.hop, mode, lesson],
   );
 
   // auto-finish: send every card home, one at a time
@@ -263,28 +369,53 @@ export function Solitaire({ locale }: { locale: Locale }) {
     setHistory((h) => h.slice(0, -1));
     setMoves((m) => m + 1);
     setScore((x) => Math.max(0, x - 5));
+    setLesson(null);
     sfx.unflag();
   };
 
-  // Hint asks the solver (in a background worker) for a move that keeps the deal winnable
+  // "Teach me" asks the solver (in a background worker) for a move that keeps the deal
+  // winnable, then Hop highlights it and explains why it's a good move.
   const hintWorker = useRef<Worker | null>(null);
   const hintId = useRef(0);
   useEffect(() => () => hintWorker.current?.terminate(), []);
-  const showHint = () => {
+  const teach = () => {
     if (!state || status === "won") return;
-    if (!hintWorker.current) hintWorker.current = new Worker(new URL("./hint.worker.ts", import.meta.url));
+    if (!hintWorker.current)
+      hintWorker.current = new Worker(
+        new URL("./hint.worker.ts", import.meta.url),
+      );
     const id = ++hintId.current;
     const asked = state;
     say("think", t.hop.thinking);
-    hintWorker.current.onmessage = (e: MessageEvent<{ id: number; res: Move | "lost" | null }>) => {
-      if (e.data.id !== hintId.current) return;
+    hintWorker.current.onmessage = (
+      e: MessageEvent<{ id: number; res: Move | "lost" | null }>,
+    ) => {
+      if (e.data.id !== hintId.current || stateRef.current !== asked) return;
       const m = e.data.res;
-      if (m === "lost") return say("nervous", t.hop.lost);
+      if (m === "lost") {
+        setLesson(t.hop.lost);
+        return say("nervous", t.hop.lost);
+      }
       if (!m) return;
-      say("idle", t.hop.start);
-      if ("draw" in m) return setHintCards(asked.stock.length ? [asked.stock[asked.stock.length - 1]] : asked.waste.slice(-1));
-      const src = m.from.k === "tab" ? asked.tab[m.from.i].slice(-m.n) : m.from.k === "waste" ? asked.waste.slice(-1) : asked.found[m.from.i].slice(-1);
-      const dst = m.to.k === "tab" ? asked.tab[m.to.i].slice(-1) : asked.found[m.to.i].slice(-1);
+      const text = explain(t.teach, asked, m);
+      setLesson(text);
+      say("think", text);
+      if ("draw" in m)
+        return setHintCards(
+          asked.stock.length
+            ? [asked.stock[asked.stock.length - 1]]
+            : asked.waste.slice(-1),
+        );
+      const src =
+        m.from.k === "tab"
+          ? asked.tab[m.from.i].slice(-m.n)
+          : m.from.k === "waste"
+            ? asked.waste.slice(-1)
+            : asked.found[m.from.i].slice(-1);
+      const dst =
+        m.to.k === "tab"
+          ? asked.tab[m.to.i].slice(-1)
+          : asked.found[m.to.i].slice(-1);
       setHintCards([...src, ...dst]);
     };
     hintWorker.current.postMessage({ id, state });
@@ -320,7 +451,15 @@ export function Solitaire({ locale }: { locale: Locale }) {
         cards: state.stock.map((id) => ({ id, up: false })),
         slot: state.waste.length ? "recycle" : "stock",
         slotLabel: state.waste.length ? (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-label={t.recycle}>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-label={t.recycle}
+          >
             <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" />
           </svg>
         ) : (
@@ -437,22 +576,42 @@ export function Solitaire({ locale }: { locale: Locale }) {
       stageRef={stage}
       progress={Math.round((homeCount / 52) * 100)}
       end={end}
+      lesson={lesson}
       help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
       coach={{ id: "solitaire", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       below={
         <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={undo}
+            disabled={!history.length || status === "won"}
+          >
             ↶ {t.undo}
           </button>
-          <button type="button" className={sh.btn} onClick={showHint} disabled={status === "won"}>
-            💡 {c.hintBtn}
+          <button
+            type="button"
+            className={`${sh.btn} ${s.teach}`}
+            onClick={teach}
+            disabled={status === "won"}
+          >
+            💡 {c.teachBtn}
           </button>
           {canAutoFinish(state) && status !== "won" ? (
-            <button type="button" className={`${sh.btn} ${s.finish}`} onClick={() => setFinishing(true)} disabled={finishing}>
+            <button
+              type="button"
+              className={`${sh.btn} ${s.finish}`}
+              onClick={() => setFinishing(true)}
+              disabled={finishing}
+            >
               ✨ {t.autoFinish}
             </button>
           ) : (
-            <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={() => begin(mode)}
+            >
               {c.newGame}
             </button>
           )}

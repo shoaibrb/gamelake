@@ -79,7 +79,7 @@ const en: GuideSet = {
         "On the seven columns, build down in alternating colours: a red 9 goes on a black 10. You can move a whole run of face-up cards together.",
         "Only a King (or a run starting with a King) can go into an empty column.",
         "Tap the deck to turn over cards. Easy and the Daily draw one card at a time; Medium and Hard draw three.",
-        "Tap a card to send it to the best spot automatically, or drag it where you want. Undo and Hint are always there.",
+        "Tap a card to send it to the best spot automatically, or drag it where you want. Undo is always there, and Teach me has Hop show a good move and explain why.",
       ],
       tips: [
         "Turn over face-down cards whenever you can; they're what usually blocks a game.",
