@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import type { Hat } from "./profile";
 import s from "./mascot.module.css";
 
 export type Mood = "idle" | "think" | "nervous" | "happy" | "win" | "lost";
@@ -9,7 +10,7 @@ export type Mood = "idle" | "think" | "nervous" | "happy" | "win" | "lost";
  * Hop, the GameLake frog. Drawn in layered SVG with soft lighting so he reads as a
  * character, not an icon. Mood changes his eyes, brows, mouth, cheeks and pose.
  */
-export function Mascot({ mood, size = 120 }: { mood: Mood; size?: number }) {
+export function Mascot({ mood, size = 120, hat = "none" }: { mood: Mood; size?: number; hat?: Hat }) {
   const uid = useId().replace(/:/g, "");
   const id = (n: string) => `${n}-${uid}`;
   const up = mood === "win" || mood === "happy";
@@ -119,15 +120,47 @@ export function Mascot({ mood, size = 120 }: { mood: Mood; size?: number }) {
           )}
           {mood === "lost" && <ellipse cx="100" cy="104" rx="11" ry="9" fill="#7A1E2E" stroke="#3D6E0C" strokeWidth="4" />}
 
-          {/* party hat when winning */}
-          {mood === "win" && (
-            <g className={s.hat}>
+          {/* hat: the party hat on a win, otherwise the one the player chose */}
+          {(mood === "win" || hat === "party") && (
+            <g className={mood === "win" ? s.hat : undefined}>
               <path d="M84 38 L100 0 L116 38 Z" fill={`url(#${id("hat")})`} />
               <path d="M88 28 l24 0 M92 18 l16 0" stroke="#FFC93C" strokeWidth="3" />
               <circle cx="100" cy="0" r="6" fill="#FFC93C" />
             </g>
           )}
-
+          {mood !== "win" && hat === "crown" && (
+            <g>
+              <path d="M74 36 L80 12 L92 26 L100 6 L108 26 L120 12 L126 36 Z" fill="#FFC93C" stroke="#C98A00" strokeWidth="2.5" strokeLinejoin="round" />
+              <rect x="74" y="34" width="52" height="8" rx="3" fill="#FFD75E" stroke="#C98A00" strokeWidth="2" />
+              <circle cx="80" cy="12" r="3.5" fill="#FF6B2C" />
+              <circle cx="100" cy="6" r="4" fill="#1FD1C1" />
+              <circle cx="120" cy="12" r="3.5" fill="#FF6B2C" />
+            </g>
+          )}
+          {mood !== "win" && hat === "shades" && (
+            <g>
+              <rect x="46" y="44" width="42" height="24" rx="10" fill="#06151E" />
+              <rect x="112" y="44" width="42" height="24" rx="10" fill="#06151E" />
+              <path d="M88 52 h24" stroke="#06151E" strokeWidth="5" strokeLinecap="round" />
+              <path d="M52 50 q10 -4 18 0" stroke="#5FD8F0" strokeWidth="3" strokeLinecap="round" opacity=".8" />
+              <path d="M118 50 q10 -4 18 0" stroke="#5FD8F0" strokeWidth="3" strokeLinecap="round" opacity=".8" />
+            </g>
+          )}
+          {mood !== "win" && hat === "snorkel" && (
+            <g>
+              <path d="M36 54 q0 -22 32 -22 h64 q32 0 32 22 v10 q0 10 -10 10 H46 q-10 0 -10 -10 Z" fill="none" stroke="#FF6B2C" strokeWidth="7" strokeLinejoin="round" />
+              <path d="M44 56 q0 -16 24 -16 h64 q24 0 24 16 v8 H44 Z" fill="#8FE8FF" opacity=".35" />
+              <path d="M158 44 v-30 q0 -8 8 -8 h4" stroke="#1FD1C1" strokeWidth="8" strokeLinecap="round" fill="none" />
+            </g>
+          )}
+          {mood !== "win" && hat === "wizard" && (
+            <g>
+              <path d="M70 40 L100 -18 L130 40 Z" fill="#5B3FB8" stroke="#3B2680" strokeWidth="2.5" strokeLinejoin="round" />
+              <ellipse cx="100" cy="40" rx="40" ry="8" fill="#6D4FD1" stroke="#3B2680" strokeWidth="2.5" />
+              <path d="M96 10 l3 -6 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 z" fill="#FFC93C" />
+              <circle cx="112" cy="26" r="2.5" fill="#FFC93C" />
+            </g>
+          )}
           {/* sweat drop when nervous, water drops when lost */}
           {mood === "nervous" && <path className={s.sweat} d="M160 40 q8 12 0 18 q-8 -6 0 -18 z" fill="#8FE8FF" />}
           {mood === "lost" && (

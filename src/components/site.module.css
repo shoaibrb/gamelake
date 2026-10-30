@@ -530,6 +530,27 @@
   .installBtn {
     display: none;
   }
+  .headerCompact {
+    position: static;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .headerCompact .search {
+    display: none;
+  }
+  .headerCompact .langSelect {
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 2px;
+  }
+  .headerCompact .langLink {
+    padding: 6px 6px;
+    font-size: 12px;
+  }
+  .headerCompact .wordmark {
+    font-size: 22px;
+  }
   .footer {
     padding-bottom: 96px;
   }
@@ -538,6 +559,8 @@
     left: 0;
     right: 0;
     bottom: 0;
+    width: 100%;
+    box-sizing: border-box;
     z-index: 20;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

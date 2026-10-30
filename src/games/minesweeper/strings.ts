@@ -21,6 +21,30 @@ export type MsStrings = {
   sound: string;
   music: string;
   hint: string;
+  daily: string;
+  dailyTitle: (n: number) => string;
+  dailyDone: string;
+  score: string;
+  combo: string;
+  streak: string;
+  level: string;
+  hintBtn: string;
+  hintsLeft: (n: number) => string;
+  lifeRing: string;
+  lifeRingUsed: string;
+  lifeRingBody: string;
+  noGuess: string;
+  cleared: string;
+  xpGained: (n: number) => string;
+  levelUp: (n: number) => string;
+  newHat: string;
+  nextHat: (goal: string) => string;
+  share: string;
+  copied: string;
+  shareText: (n: number, diff: string, time: string, score: number, streak: number) => string;
+  stars: string;
+  next: string;
+  hats: Record<string, string>;
   cell: (row: number, col: number) => string;
   hop: { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
 };
@@ -46,6 +70,30 @@ const en: MsStrings = {
   sound: "Sound",
   music: "Music",
   hint: "Tap a lily pad to dig. Long-press or switch to Flag to mark a pufferfish.",
+  daily: "Daily",
+  dailyTitle: (n) => `Daily #${n}`,
+  dailyDone: "Today's lake is cleared. New puzzle at midnight.",
+  score: "Score",
+  combo: "Combo",
+  streak: "Streak",
+  level: "Level",
+  hintBtn: "Hint",
+  hintsLeft: (n) => `${n} left`,
+  lifeRing: "Life ring",
+  lifeRingUsed: "Life ring used!",
+  lifeRingBody: "Hop pulled you out. That pufferfish is flagged now. One per game!",
+  noGuess: "No guessing needed: every pad can be worked out.",
+  cleared: "cleared",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Level ${n}!`,
+  newHat: "New hat for Hop!",
+  nextHat: (g) => `Next hat: ${g}`,
+  share: "Share",
+  copied: "Copied!",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Minesweeper Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak}-day streak\ngamelake.com/games/minesweeper/`,
+  stars: "Stars",
+  next: "Next lake",
+  hats: { none: "No hat", party: "Party hat", shades: "Shades", crown: "Crown", snorkel: "Snorkel", wizard: "Wizard hat" },
   cell: (r, c) => `Row ${r}, column ${c}`,
   hop: {
     idle: ["Pick any pad. The first one is always safe!", "Ribbit. Ready when you are."],
@@ -78,6 +126,30 @@ const es: MsStrings = {
   sound: "Sonido",
   music: "Música",
   hint: "Toca un nenúfar para cavar. Mantén pulsado o cambia a Bandera para marcar un pez globo.",
+  daily: "Diario",
+  dailyTitle: (n) => `Diario n.º ${n}`,
+  dailyDone: "El lago de hoy está despejado. Nuevo puzzle a medianoche.",
+  score: "Puntos",
+  combo: "Combo",
+  streak: "Racha",
+  level: "Nivel",
+  hintBtn: "Pista",
+  hintsLeft: (n) => `quedan ${n}`,
+  lifeRing: "Salvavidas",
+  lifeRingUsed: "¡Salvavidas usado!",
+  lifeRingBody: "Hop te sacó del agua. Ese pez globo ya está marcado. ¡Uno por partida!",
+  noGuess: "Sin adivinar: todos los nenúfares se pueden deducir.",
+  cleared: "despejado",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `¡Nivel ${n}!`,
+  newHat: "¡Sombrero nuevo para Hop!",
+  nextHat: (g) => `Siguiente sombrero: ${g}`,
+  share: "Compartir",
+  copied: "¡Copiado!",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Buscaminas Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/buscaminas/`,
+  stars: "Estrellas",
+  next: "Siguiente lago",
+  hats: { none: "Sin sombrero", party: "Gorro de fiesta", shades: "Gafas de sol", crown: "Corona", snorkel: "Esnórquel", wizard: "Sombrero de mago" },
   cell: (r, c) => `Fila ${r}, columna ${c}`,
   hop: {
     idle: ["Elige cualquier nenúfar. ¡El primero siempre es seguro!", "Croac. Cuando quieras."],
@@ -110,6 +182,30 @@ const pt: MsStrings = {
   sound: "Som",
   music: "Música",
   hint: "Toque numa vitória-régia para cavar. Segure ou mude para Bandeira para marcar um baiacu.",
+  daily: "Diário",
+  dailyTitle: (n) => `Diário #${n}`,
+  dailyDone: "O lago de hoje está limpo. Novo desafio à meia-noite.",
+  score: "Pontos",
+  combo: "Combo",
+  streak: "Sequência",
+  level: "Nível",
+  hintBtn: "Dica",
+  hintsLeft: (n) => `${n} restantes`,
+  lifeRing: "Boia",
+  lifeRingUsed: "Boia usada!",
+  lifeRingBody: "O Hop te puxou da água. Aquele baiacu já está marcado. Uma por jogo!",
+  noGuess: "Sem chute: toda folha pode ser deduzida.",
+  cleared: "limpo",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Nível ${n}!`,
+  newHat: "Chapéu novo para o Hop!",
+  nextHat: (g) => `Próximo chapéu: ${g}`,
+  share: "Compartilhar",
+  copied: "Copiado!",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Campo Minado Diário #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak} dias seguidos\ngamelake.com/pt/jogos/campo-minado/`,
+  stars: "Estrelas",
+  next: "Próximo lago",
+  hats: { none: "Sem chapéu", party: "Chapéu de festa", shades: "Óculos escuros", crown: "Coroa", snorkel: "Snorkel", wizard: "Chapéu de mago" },
   cell: (r, c) => `Linha ${r}, coluna ${c}`,
   hop: {
     idle: ["Escolha qualquer folha. A primeira é sempre segura!", "Croac. Quando quiser."],
@@ -142,6 +238,30 @@ const tr: MsStrings = {
   sound: "Ses",
   music: "Müzik",
   hint: "Kazmak için bir nilüfere dokun. Balon balığını işaretlemek için basılı tut ya da Bayrak moduna geç.",
+  daily: "Günlük",
+  dailyTitle: (n) => `Günlük #${n}`,
+  dailyDone: "Bugünün gölü temizlendi. Yeni bulmaca gece yarısı.",
+  score: "Puan",
+  combo: "Kombo",
+  streak: "Seri",
+  level: "Seviye",
+  hintBtn: "İpucu",
+  hintsLeft: (n) => `${n} kaldı`,
+  lifeRing: "Can simidi",
+  lifeRingUsed: "Can simidi kullanıldı!",
+  lifeRingBody: "Hop seni sudan çıkardı. O balon balığı artık işaretli. Oyun başına bir tane!",
+  noGuess: "Tahmin yok: her nilüfer mantıkla bulunabilir.",
+  cleared: "temizlendi",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Seviye ${n}!`,
+  newHat: "Hop'a yeni şapka!",
+  nextHat: (g) => `Sıradaki şapka: ${g}`,
+  share: "Paylaş",
+  copied: "Kopyalandı!",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Mayın Tarlası Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/mayin-tarlasi/`,
+  stars: "Yıldız",
+  next: "Sıradaki göl",
+  hats: { none: "Şapkasız", party: "Parti şapkası", shades: "Güneş gözlüğü", crown: "Taç", snorkel: "Şnorkel", wizard: "Büyücü şapkası" },
   cell: (r, c) => `Satır ${r}, sütun ${c}`,
   hop: {
     idle: ["Bir nilüfer seç. İlki her zaman güvenli!", "Vrak. Hazır olduğunda."],
@@ -174,6 +294,30 @@ const fr: MsStrings = {
   sound: "Son",
   music: "Musique",
   hint: "Touchez un nénuphar pour creuser. Appui long ou mode Drapeau pour marquer un poisson-globe.",
+  daily: "Du jour",
+  dailyTitle: (n) => `Grille du jour n°${n}`,
+  dailyDone: "Le lac du jour est dégagé. Nouvelle grille à minuit.",
+  score: "Score",
+  combo: "Combo",
+  streak: "Série",
+  level: "Niveau",
+  hintBtn: "Indice",
+  hintsLeft: (n) => `${n} restant(s)`,
+  lifeRing: "Bouée",
+  lifeRingUsed: "Bouée utilisée !",
+  lifeRingBody: "Hop vous a repêché. Ce poisson-globe est marqué. Une seule par partie !",
+  noGuess: "Aucune devinette : chaque nénuphar se déduit.",
+  cleared: "dégagé",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Niveau ${n} !`,
+  newHat: "Nouveau chapeau pour Hop !",
+  nextHat: (g) => `Prochain chapeau : ${g}`,
+  share: "Partager",
+  copied: "Copié !",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Démineur du jour n°${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/demineur/`,
+  stars: "Étoiles",
+  next: "Lac suivant",
+  hats: { none: "Sans chapeau", party: "Chapeau de fête", shades: "Lunettes", crown: "Couronne", snorkel: "Tuba", wizard: "Chapeau de magicien" },
   cell: (r, c) => `Ligne ${r}, colonne ${c}`,
   hop: {
     idle: ["Choisissez un nénuphar. Le premier est toujours sûr !", "Croâ. Quand vous voulez."],
@@ -206,6 +350,30 @@ const de: MsStrings = {
   sound: "Ton",
   music: "Musik",
   hint: "Tippe auf ein Seerosenblatt zum Graben. Lange drücken oder Flagge wählen, um einen Kugelfisch zu markieren.",
+  daily: "Täglich",
+  dailyTitle: (n) => `Tagesrätsel #${n}`,
+  dailyDone: "Der See von heute ist geräumt. Neues Rätsel um Mitternacht.",
+  score: "Punkte",
+  combo: "Kombo",
+  streak: "Serie",
+  level: "Level",
+  hintBtn: "Tipp",
+  hintsLeft: (n) => `${n} übrig`,
+  lifeRing: "Rettungsring",
+  lifeRingUsed: "Rettungsring benutzt!",
+  lifeRingBody: "Hop hat dich rausgezogen. Der Kugelfisch ist jetzt markiert. Einer pro Spiel!",
+  noGuess: "Kein Raten nötig: jedes Blatt lässt sich logisch bestimmen.",
+  cleared: "geräumt",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Level ${n}!`,
+  newHat: "Neuer Hut für Hop!",
+  nextHat: (g) => `Nächster Hut: ${g}`,
+  share: "Teilen",
+  copied: "Kopiert!",
+  shareText: (n, diff, time, score, streak) => `🐸 GameLake Minesweeper Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/minesweeper/`,
+  stars: "Sterne",
+  next: "Nächster See",
+  hats: { none: "Kein Hut", party: "Partyhut", shades: "Sonnenbrille", crown: "Krone", snorkel: "Schnorchel", wizard: "Zauberhut" },
   cell: (r, c) => `Zeile ${r}, Spalte ${c}`,
   hop: {
     idle: ["Wähl ein Blatt. Das erste ist immer sicher!", "Quak. Wenn du bereit bist."],

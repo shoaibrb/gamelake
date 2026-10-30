@@ -16,7 +16,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
 
   return (
-    <SiteShell locale={locale} alternates={gameAlternates(game)}>
+    <SiteShell locale={locale} alternates={gameAlternates(game)} compact>
       <main className={s.main}>
         <div className={s.gameLayout}>
           <div className={s.gameMain}>

@@ -19,14 +19,16 @@ type ShellProps = {
   locale: Locale;
   /** Path of this page in every language, for the language switcher. */
   alternates: Record<Locale, string>;
+  /** Game pages: on phones, hide search and language rows so the game sits near the top. */
+  compact?: boolean;
   children: ReactNode;
 };
 
-export function SiteShell({ locale, alternates, children }: ShellProps) {
+export function SiteShell({ locale, alternates, compact, children }: ShellProps) {
   const t = getDictionary(locale);
   return (
     <>
-      <header className={s.header}>
+      <header className={`${s.header} ${compact ? s.headerCompact : ""}`}>
         <Link href={localePath(locale)} className={s.logo} aria-label="GameLake home">
           <LogoMark />
           <span className={s.wordmark}>gamelake</span>

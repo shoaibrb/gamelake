@@ -29,7 +29,7 @@ function ac(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
     master = ctx.createGain();
-    master.gain.value = 1;
+    master.gain.value = prefs.sfx ? 1 : 0;
     master.connect(ctx.destination);
   }
   return ctx;
@@ -47,19 +47,25 @@ export function unlock() {
     src.buffer = buf;
     src.connect(a.destination);
     src.start(0);
-    if (prefs.music) startMusic();
+    if (prefs.music && musicWanted) startMusic();
   }
 }
 
 export function isMuted() {
   return !prefs.sfx;
 }
+/** Mute everything: effects and music. */
 export function setMuted(value: boolean) {
   prefs.sfx = !value;
   try {
     localStorage.setItem("gl-muted", value ? "1" : "0");
   } catch {
     /* storage unavailable */
+  }
+  const a = ac();
+  if (a && master) {
+    master.gain.cancelScheduledValues(a.currentTime);
+    master.gain.setTargetAtTime(value ? 0 : 1, a.currentTime, 0.05);
   }
 }
 export function isMusicOn() {
@@ -82,6 +88,18 @@ function ready(): AudioContext | null {
   const a = ac();
   if (!a || !prefs.sfx || a.state !== "running") return null;
   return a;
+}
+
+/** Stops the music outright (used when a game screen unmounts). */
+export function releaseMusic() {
+  musicWanted = false;
+  stopMusic();
+}
+
+/** A game screen asking for music (if the player has it on and audio is unlocked). */
+export function requestMusic() {
+  musicWanted = true;
+  if (prefs.music && unlocked) startMusic();
 }
 
 function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: number; slide?: number; delay?: number; out?: AudioNode } = {}) {
@@ -160,6 +178,7 @@ export const sfx = {
  * never repeats exactly and costs nothing to download.
  */
 let musicGain: GainNode | null = null;
+let musicWanted = false;
 let musicTimer: ReturnType<typeof setTimeout> | null = null;
 let bar = 0;
 
@@ -234,6 +253,7 @@ function scheduleBar() {
 
 function startMusic() {
   const a = ac();
+  musicWanted = true;
   if (!a || musicTimer) return;
   if (!musicGain) {
     musicGain = a.createGain();
@@ -253,9 +273,20 @@ function stopMusic() {
   if (musicTimer) clearTimeout(musicTimer);
   musicTimer = null;
   if (a && musicGain) {
-    musicGain.gain.cancelScheduledValues(a.currentTime);
-    musicGain.gain.setValueAtTime(musicGain.gain.value, a.currentTime);
-    musicGain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.8);
+    const g = musicGain;
+    g.gain.cancelScheduledValues(a.currentTime);
+    g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.6);
+    // After the fade, disconnect so voices already scheduled for this bar go silent.
+    const old = g;
+    musicGain = null;
+    setTimeout(() => {
+      try {
+        old.disconnect();
+      } catch {
+        /* already gone */
+      }
+    }, 700);
   }
 }
 
@@ -263,8 +294,9 @@ function stopMusic() {
 if (typeof document !== "undefined") {
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopMusic();
-    else if (prefs.music && unlocked) startMusic();
+    else if (prefs.music && unlocked && musicWanted) startMusic();
   });
+  window.addEventListener("pagehide", () => stopMusic());
 }
 
 export function haptic(pattern: number | number[]) {
