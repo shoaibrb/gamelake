@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode, type Ref } fro
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
+import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { levelFromXp, nextHatGoal, saveProfile, type Hat, type Profile } from "./profile";
 import { isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMusic } from "./sfx";
@@ -166,6 +167,7 @@ export function GameShell(p: Props) {
               )}
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
+                <ShareButton locale={p.locale} end={p.end} modeLabel={p.mode === "daily" ? t.dailyTitle(dailyNumber()) : (p.modes.find((m) => m.id === p.mode)?.label ?? "")} />
                 {p.end.secondary && (
                   <button type="button" className={ms.ghost} onClick={p.end.secondary.onClick}>
                     {p.end.secondary.label}
@@ -248,3 +250,35 @@ export const StarIcon = () => (
     <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
   </svg>
 );
+
+/**
+ * Spoiler-free result to share: game, level, stars and the numbers from the end card.
+ * Opens the phone's share sheet, or copies to the clipboard on a computer.
+ */
+function ShareButton({ locale, end, modeLabel }: { locale: Locale; end: EndCard; modeLabel: string }) {
+  const t = chrome(locale);
+  const [copied, setCopied] = useState(false);
+  const share = async () => {
+    const game = document.querySelector("main h1")?.textContent?.trim() || document.title.split("|")[0].trim();
+    const url = `${location.origin}${location.pathname}`;
+    const stars = end.stars ? `${"⭐".repeat(end.stars)} ` : end.result === "won" ? "🏆 " : "";
+    const numbers = end.cells.map((c) => `${c.label} ${c.value}`).join(" · ");
+    const text = `🐸 GameLake · ${game} · ${modeLabel}\n${end.title}\n${stars}${numbers}`;
+    try {
+      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+        await navigator.share({ text, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${text}\n${url}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* share sheet closed */
+    }
+  };
+  return (
+    <button type="button" className={ms.ghost} onClick={share}>
+      {copied ? t.copied : `↗ ${t.share}`}
+    </button>
+  );
+}
