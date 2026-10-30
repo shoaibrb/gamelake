@@ -387,6 +387,32 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
       ],
     },
+    jigsaw: {
+      intro:
+        "Jogue quebra-cabeça grátis online: peças de verdade, com pontas e encaixes, cortadas das pinturas do lago do GameLake com o sapo Hop. Arraste as peças para o tabuleiro, ouça o clique do encaixe e escolha de 12 a 64 peças. Sem baixar nada, feito para o celular.",
+      howTo: [
+        "Escolha um modo: Fácil tem de 12 a 16 peças, Médio cerca de 36 e Difícil 63 ou 64. O Diário tem a mesma imagem e o mesmo corte para todos.",
+        "As peças soltas ficam na bandeja embaixo do tabuleiro (ao lado, em telas grandes). Deslize a bandeja para o lado para ver mais.",
+        "Arraste uma peça para o tabuleiro. Quando ela chega perto do lugar certo, encaixa com um clique e fica lá.",
+        "Duas peças soltas que combinam se juntam quando você solta uma ao lado da outra, e passam a se mover juntas.",
+        "Travou? Guia mostra a imagem clarinha no tabuleiro, Bordas mostra só as peças com lado reto e Me ensina destaca uma peça e onde ela vai.",
+      ],
+      tips: [
+        "Comece pelos quatro cantos e depois pelo resto da borda: peças com um lado reto sempre ficam na moldura.",
+        "Separe por cor. Peças de céu vão em cima; água e grama, embaixo.",
+        "Avance a partir do que já montou: as peças ao lado de uma parte pronta são as mais fáceis de achar.",
+        "Olhe também o formato. Uma peça com pontas dos dois lados fica entre duas peças com encaixes.",
+        "Junte pequenos grupos de peças fora do tabuleiro e depois coloque o grupo inteiro de uma vez.",
+      ],
+      faq: [
+        ["O quebra-cabeça é grátis?", "É. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
+        ["Quantas peças tem cada quebra-cabeça?", "Fácil tem 12 ou 16 peças, Médio cerca de 36, Difícil 63 ou 64 e o Diário 25 ou 30, dependendo de a imagem ser quadrada ou larga."],
+        ["Posso escolher a imagem?", "Pode. No Fácil, Médio e Difícil toque em Imagem para escolher qualquer pintura do lago. No Diário a imagem já vem escolhida."],
+        ["O que é a guia?", "Uma cópia clarinha da imagem pronta no tabuleiro, para ver onde cada peça vai. Ela vem ligada no Fácil, pode ser ligada no Médio e no Diário, e o Difícil não tem."],
+        ["Tem quebra-cabeça diário?", "Tem. Todo dia há um quebra-cabeça Diário novo: a mesma imagem e o mesmo corte para todo mundo, com ranking próprio."],
+        ["Como jogar quebra-cabeça no celular?", "O tabuleiro cabe na tela e as peças ficam numa bandeja embaixo dele. Deslize a bandeja para o lado para ver as peças e arraste uma para cima, até o tabuleiro."],
+      ],
+    },
   },
 };
 

@@ -43,6 +43,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "bubbleshooter" && <BubbleShooter />}
       {art === "blockpuzzle" && <BlockPuzzleArt />}
       {art === "checkers" && <Checkers />}
+      {art === "jigsaw" && <Jigsaw />}
     </svg>
   );
 }
@@ -640,6 +641,37 @@ function Checkers() {
         strokeLinejoin="round"
       />
       <circle cx="66" cy="18" r="2.4" fill={P} stroke={N} strokeWidth="1" />
+    </>
+  );
+}
+
+function Jigsaw() {
+  const piece = (x: number, y: number, fill: string) => <rect x={x} y={y} width="30" height="30" fill={fill} stroke={N} strokeWidth="1.6" />;
+  const knob = (cx: number, cy: number, fill: string, vertical: boolean) => (
+    <>
+      <circle cx={cx} cy={cy} r="5.5" fill={fill} stroke={N} strokeWidth="1.6" />
+      <rect x={vertical ? cx - 4.2 : cx - 6} y={vertical ? cy - 6 : cy - 4.2} width={vertical ? 8.4 : 6} height={vertical ? 6 : 8.4} fill={fill} />
+    </>
+  );
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <path d="M-4 90 q12 -6 24 0 t24 0 t24 0 t24 0 t24 0" stroke={W} strokeWidth="1.6" fill="none" opacity=".35" />
+      <rect x="15" y="19" width="66" height="66" rx="5" fill={N} opacity=".28" />
+      {piece(18, 22, Y)}
+      {piece(48, 22, O)}
+      {piece(18, 52, P)}
+      {knob(52.5, 37, Y, false)}
+      {knob(33, 56.5, Y, true)}
+      {knob(63, 52.5, O, true)}
+      <rect x="48" y="52" width="30" height="30" fill={D} stroke={W} strokeWidth="1.3" strokeDasharray="3 2.5" />
+      <g transform="translate(62 48) rotate(14)">
+        <rect x="3" y="5" width="30" height="30" rx="2" fill={N} opacity=".3" />
+        <rect x="0" y="0" width="30" height="30" fill={L} stroke={N} strokeWidth="1.6" />
+        <circle cx="11" cy="14" r="2.2" fill={N} />
+        <circle cx="19" cy="14" r="2.2" fill={N} />
+        <path d="M10 20 q5 4.5 10 0" stroke={N} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      </g>
     </>
   );
 }

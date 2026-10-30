@@ -16,6 +16,7 @@ import { FreeCell } from "@/games/freecell/FreeCell";
 import { Mahjong } from "@/games/mahjong/Mahjong";
 import { G2048 } from "@/games/g2048/G2048";
 import { BlockPuzzle } from "@/games/blockpuzzle/BlockPuzzle";
+import { Jigsaw } from "@/games/jigsaw/Jigsaw";
 import { Battleship } from "@/games/battleship/Battleship";
 import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
 import { GameArt } from "./GameArt";
@@ -159,6 +160,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <FreeCell locale={locale} />
                 ) : game.id === "mahjong" ? (
                   <Mahjong locale={locale} />
+                ) : game.id === "jigsaw" ? (
+                  <Jigsaw locale={locale} />
                 ) : game.id === "2048" ? (
                   <G2048 locale={locale} />
                 ) : game.id === "bubbleshooter" ? (

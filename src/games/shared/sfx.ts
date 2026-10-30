@@ -170,6 +170,12 @@ export const sfx = {
   tap() {
     tone(900, 0.03, { type: "square", vol: 0.03 });
   },
+  /** A jigsaw piece clicking into place: a short wooden tick and a little bloop. */
+  snap() {
+    noise(0.05, { from: 5200, to: 1400, vol: 0.32 });
+    tone(1250, 0.035, { type: "square", vol: 0.04, slide: 0.5 });
+    tone(440, 0.09, { type: "triangle", vol: 0.13, slide: 1.5, delay: 0.03 });
+  },
 };
 
 /* ---------------- Ambient lake music ----------------

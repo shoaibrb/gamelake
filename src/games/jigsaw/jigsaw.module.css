@@ -1,0 +1,125 @@
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px 0 4px;
+}
+/* One canvas for board, loose pieces and tray. Fingers on it never scroll or zoom the page. */
+.table {
+  display: block;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  border-radius: 12px;
+}
+.table:focus-visible {
+  box-shadow: 0 0 0 3px var(--splash);
+}
+.loading {
+  height: 420px;
+}
+.controls > button {
+  min-width: 0;
+  padding: 0 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.teach.teach {
+  flex-grow: 1.35;
+}
+.on {
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: var(--splash-text) !important;
+}
+
+/* Picture picker */
+.picker {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: rgba(6, 21, 30, 0.55);
+  backdrop-filter: blur(3px);
+}
+.pickerCard {
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.pickerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.pickerHead h2 {
+  margin: 0;
+  font: 800 22px var(--font-display);
+}
+.close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 18px var(--font-sans);
+  cursor: pointer;
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.thumb {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-sunken);
+  cursor: pointer;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--splash);
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 4px 0 2px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls > button {
+    font-size: 14px;
+  }
+  .ico,
+  .lbl {
+    display: none;
+  }
+  .controls > .pic {
+    flex: 0 0 52px;
+  }
+  .thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
