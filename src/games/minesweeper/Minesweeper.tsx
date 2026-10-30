@@ -517,6 +517,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         <div className={s.water} aria-hidden="true">
           <span className={s.caustics} />
           <span className={s.caustics2} />
+          <span className={s.waves} />
         </div>
         <div className={s.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
@@ -549,6 +550,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 className={`${s.tile} ${hintCell === i ? s.hinted : ""}`}
                 data-state={state}
                 data-n={cell.open ? cell.adj : undefined}
+                data-alt={(Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1 ? "" : undefined}
                 style={{ ...tileStyle[i], "--delay": `${delays[i] ?? 0}ms`, "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms` } as CSSProperties}
                 onPointerDown={onDown(i)}
                 onPointerUp={onUp(i)}
@@ -559,9 +561,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   doFlag(i);
                 }}
               >
-                {!cell.open && (
-                  <svg className={s.pad} viewBox="0 0 100 100" aria-hidden="true">
-                    <use href="#gl-lily" />
+                {(!cell.open || !cell.mine) && (
+                  <svg className={`${s.pad} ${cell.open ? s.padGone : ""}`} viewBox="0 0 100 100" aria-hidden="true">
+                    <LilyPad i={i} />
                   </svg>
                 )}
                 {!cell.open && !cell.flag && (i * 7) % 13 === 5 && (
@@ -745,26 +747,75 @@ export function Minesweeper({ locale }: { locale: Locale }) {
  * what keeps 200+ pads smooth on phones.
  */
 function LilyDefs() {
+  const pad = "M50 50 L93 36 A44 44 0 1 1 85 25 Z";
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
-        <radialGradient id="gl-lily-fill" cx="38%" cy="32%" r="72%">
-          <stop offset="0%" stopColor="#B9F05A" />
-          <stop offset="45%" stopColor="#7CCB32" />
-          <stop offset="85%" stopColor="#3E8F1E" />
-          <stop offset="100%" stopColor="#2A6B15" />
+        <radialGradient id="gl-lily-a" cx="36%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#C6F56A" />
+          <stop offset="40%" stopColor="#86D23A" />
+          <stop offset="80%" stopColor="#4C9C24" />
+          <stop offset="100%" stopColor="#37801A" />
         </radialGradient>
-        <symbol id="gl-lily" viewBox="0 0 100 100">
-          <ellipse cx="52" cy="56" rx="46" ry="44" fill="#06151E" opacity=".38" />
-          <path d="M50 50 L92 32 A46 46 0 1 1 84 24 Z" fill="url(#gl-lily-fill)" />
-          <path d="M50 50 L92 32 A46 46 0 1 1 84 24 Z" fill="none" stroke="#1F5A12" strokeWidth="1.5" opacity=".7" />
-          <g stroke="#2F7A1C" strokeWidth="1.6" opacity=".45" fill="none" strokeLinecap="round">
-            <path d="M50 50 L50 8 M50 50 L22 20 M50 50 L10 46 M50 50 L18 78 M50 50 L46 92 M50 50 L76 84" />
-          </g>
-          <path d="M28 24 q14 -12 30 -8" stroke="#E6FFB0" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".55" />
+        <radialGradient id="gl-lily-b" cx="36%" cy="30%" r="78%">
+          <stop offset="0%" stopColor="#B4EC5C" />
+          <stop offset="40%" stopColor="#74C232" />
+          <stop offset="80%" stopColor="#3F8C1E" />
+          <stop offset="100%" stopColor="#2E7016" />
+        </radialGradient>
+        <radialGradient id="gl-lily-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="60%" stopColor="#04202B" stopOpacity=".45" />
+          <stop offset="100%" stopColor="#04202B" stopOpacity="0" />
+        </radialGradient>
+        {/* Unrotated: soft shadow under the pad and a faint ripple ring on the water */}
+        <symbol id="gl-lily-base" viewBox="0 0 100 100">
+          <ellipse cx="51" cy="58" rx="50" ry="45" fill="url(#gl-lily-shadow)" />
+          <ellipse cx="50" cy="54" rx="49" ry="46" fill="none" stroke="#CFFFF6" strokeOpacity=".16" strokeWidth="1.5" />
+        </symbol>
+        {/* The pad's edge, shown a few px lower so the pad has thickness */}
+        <symbol id="gl-lily-under" viewBox="0 0 100 100">
+          <path d={pad} fill="#245E12" />
+        </symbol>
+        {[
+          ["gl-lily-top-a", "gl-lily-a"],
+          ["gl-lily-top-b", "gl-lily-b"],
+        ].map(([id, fill]) => (
+          <symbol key={id} id={id} viewBox="0 0 100 100">
+            <path d={pad} fill={`url(#${fill})`} />
+            <g fill="none" strokeLinecap="round">
+              <path d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58" stroke="#2F7A1C" strokeOpacity=".35" strokeWidth="2.4" />
+              <path d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58" stroke="#D8FF9A" strokeOpacity=".35" strokeWidth="0.9" transform="translate(-0.8 -0.8)" />
+            </g>
+            <path d={pad} fill="none" stroke="#1E5410" strokeOpacity=".55" strokeWidth="1.4" />
+            <path d="M14 46 A36 36 0 0 1 40 15" stroke="#F2FFD0" strokeOpacity=".55" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <circle cx="50" cy="50" r="2.6" fill="#2F7A1C" opacity=".5" />
+          </symbol>
+        ))}
+        <radialGradient id="gl-dew" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="60%" stopColor="#E4FFF8" stopOpacity=".8" />
+          <stop offset="100%" stopColor="#9FE6D8" stopOpacity=".5" />
+        </radialGradient>
+        <symbol id="gl-dew-drop" viewBox="0 0 100 100">
+          <circle cx="66" cy="68" r="5.5" fill="url(#gl-dew)" stroke="#3E8F1E" strokeOpacity=".4" strokeWidth=".8" />
+          <circle cx="64.5" cy="66.3" r="1.6" fill="#FFFFFF" />
         </symbol>
       </defs>
     </svg>
+  );
+}
+
+/** One lily pad: shadow and ripple stay put, the leaf itself turns per tile. */
+function LilyPad({ i }: { i: number }) {
+  const rot = (i * 73) % 360;
+  const top = (i * 5) % 3 === 0 ? "#gl-lily-top-b" : "#gl-lily-top-a";
+  return (
+    <>
+      <use href="#gl-lily-base" />
+      <use href="#gl-lily-under" transform={`translate(0 5) rotate(${rot} 50 50)`} />
+      <use href={top} transform={`rotate(${rot} 50 50)`} />
+      {i % 4 === 1 && <use href="#gl-dew-drop" />}
+    </>
   );
 }
 
@@ -772,10 +823,14 @@ function FlagIcon({ big }: { big?: boolean }) {
   const sz = big ? "100%" : 18;
   return (
     <svg width={sz} height={sz} viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M10 28 V5" stroke="#5E3B1A" strokeWidth="3" strokeLinecap="round" />
-      <path d="M11 5 C17 3 19 8 26 6 L24 12 L26 17 C19 19 17 14 11 16 Z" fill="#FF6B2C" stroke="#B83A0B" strokeWidth="1.2" strokeLinejoin="round" />
-      <path d="M13 7.5 C16 6.5 18 8.5 21 8" stroke="#FFC4A3" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-      <ellipse cx="10" cy="28" rx="5" ry="1.6" fill="#06151E" opacity=".35" />
+      <ellipse cx="11" cy="28.6" rx="6.5" ry="2" fill="#06151E" opacity=".3" />
+      <path d="M10.6 28.5 V4.5" stroke="#4A2C10" strokeWidth="3.4" strokeLinecap="round" />
+      <path d="M10.2 28 V5" stroke="#8A5A2B" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M12 5 C17.5 2.8 20 7.6 27 5.6 L24.6 11.4 L27 16.8 C20 18.8 17.5 14 12 16.2 Z" fill="#FF6B2C" stroke="#A8360A" strokeWidth="1.3" strokeLinejoin="round" />
+      <path d="M12 12.4 C17.5 10.2 20 15 27 13 L27 16.8 C20 18.8 17.5 14 12 16.2 Z" fill="#D9531A" opacity=".55" />
+      <path d="M14 7.6 C16.8 6.6 18.6 8.6 21.6 8" stroke="#FFD2B8" strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <circle cx="10.6" cy="4.4" r="2.2" fill="#FFC93C" stroke="#A8700A" strokeWidth=".8" />
+      <ellipse cx="10.6" cy="27.6" rx="3.6" ry="1.4" fill="#245E12" />
     </svg>
   );
 }
@@ -809,7 +864,8 @@ function Lotus() {
 /** The "mine": a grumpy pufferfish, puffed and spiky. */
 function Puffer({ angry }: { angry: boolean }) {
   return (
-    <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" overflow="visible">
+      <ellipse cx="33" cy="58" rx="20" ry="4" fill="#5A3A10" opacity=".25" />
       <defs>
         <radialGradient id={angry ? "pfA" : "pfB"} cx="38%" cy="32%" r="70%">
           <stop offset="0%" stopColor={angry ? "#FFE3A0" : "#FFF1C4"} />
