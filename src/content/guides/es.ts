@@ -48,6 +48,31 @@ const es: GuideSet = {
         ["¿Puedo deshacer un movimiento?", "En Fácil y en Medio puedes deshacer tu último movimiento. Difícil y el Diario no tienen opción de deshacer."],
       ],
     },
+    blockpuzzle: {
+      intro:
+        "Juega gratis a Block Puzzle, el clásico juego de bloques: arrastra bloques de madera a un estanque de 9×9, llena filas, columnas y cuadros de 3×3 para borrarlos y encadena combos para sumar muchos puntos. Sin descargas, pensado para el móvil y con un reto diario.",
+      howTo: [
+        "Recibes tres piezas a la vez. Arrastra una al tablero y suéltala donde la sombra muestra que caerá.",
+        "Llena una fila entera, una columna entera o uno de los nueve cuadros de 3×3 y esos bloques se borran, dejando sitio otra vez.",
+        "Borra varias líneas con una sola pieza para hacer un combo, y sigue borrando jugada tras jugada para sumar una racha.",
+        "Cuando colocas las tres piezas, llegan tres nuevas. Las piezas no se pueden girar.",
+        "La partida termina cuando ninguna pieza cabe. Fácil da piezas más pequeñas y un deshacer; Difícil da formas más raras. El reto diario da a todos las mismas piezas.",
+      ],
+      tips: [
+        "Deja libre el centro del tablero: las piezas grandes, como la barra de 5 o la esquina grande, necesitan sitio.",
+        "Antes de colocar, mira las tres piezas y juega primero la más grande mientras aún cabe.",
+        "Construye junto a los bordes y las esquinas, y evita dejar huecos sueltos que solo un bloque de 1 podría llenar.",
+        "Prepara dos líneas que se borren a la vez para hacer un combo en lugar de borrarlas de una en una.",
+        "¿No sabes qué hacer? Toca Enséñame y Hop te muestra un buen sitio y te explica por qué.",
+      ],
+      faq: [
+        ["¿Block Puzzle es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+        ["¿Cómo se consiguen puntos?", "Cada bloque que colocas vale un punto. Borrar una línea vale 20, dos a la vez 50, tres a la vez 90, y una racha de jugadas que borran multiplica tus puntos hasta por cuatro."],
+        ["¿Cuándo termina la partida?", "Cuando ninguna de las tres piezas cabe en el tablero. Dejar sitio para las piezas grandes es la clave para partidas largas."],
+        ["¿Se pueden girar las piezas?", "No. Como en el juego de bloques clásico, las piezas mantienen su forma, así que hay que pensar dónde encaja cada una."],
+        ["¿Hay un Block Puzzle diario?", "Sí. En el reto diario todos reciben las mismas piezas en el mismo orden, así que las puntuaciones se pueden comparar. Alcanza la meta para mantener tu racha diaria."],
+      ],
+    },
     mahjong: {
       intro:
         "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con un toque GameLake, con fichas de loto, nenúfar y koi sobre un lago a la luz de la luna. Todos los tableros están pensados para que se puedan despejar.",

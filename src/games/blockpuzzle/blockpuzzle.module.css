@@ -1,0 +1,324 @@
+/* Painted wooden blocks on lily pads; colours shared by the board, the tray and the held piece. */
+.wrap,
+.float {
+  --bp1: #9bd43a;
+  --bp2: #1fc2b1;
+  --bp3: #ff8a3d;
+  --bp4: #ffc93c;
+  --bp5: #ff7aa8;
+  --bp6: #8c7bff;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 2px 4px;
+}
+.play {
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The pond: a dark water basin with 81 lily-pad squares, boxes in two shades */
+.board {
+  position: relative;
+  padding: 2.2%;
+  border-radius: 20px;
+  background: linear-gradient(
+    160deg,
+    rgba(10, 52, 66, 0.94),
+    rgba(6, 30, 40, 0.96)
+  );
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 4px rgba(200, 245, 59, 0.22),
+    0 12px 24px rgba(2, 18, 26, 0.5);
+  touch-action: none;
+  transition: filter 0.6s;
+}
+.stuck {
+  filter: saturate(0.35) brightness(0.85);
+}
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.cell {
+  position: relative;
+}
+.cell::before {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 28%;
+  background: rgba(200, 245, 59, 0.09);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+.dark::before {
+  background: rgba(31, 209, 193, 0.14);
+}
+
+/* A wooden block: the .blk box is one full square, ::before is the painted tile inside it */
+.blk {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.blk::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 22%;
+  background:
+    radial-gradient(
+      circle at 28% 22%,
+      rgba(255, 255, 255, 0.55),
+      rgba(255, 255, 255, 0) 48%
+    ),
+    repeating-linear-gradient(
+      102deg,
+      rgba(90, 50, 10, 0) 0 4px,
+      rgba(90, 50, 10, 0.1) 4px 5px,
+      rgba(255, 255, 255, 0.06) 5px 8px
+    ),
+    var(--c);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 2px 0 rgba(0, 0, 0, 0.28);
+}
+/* a little lily-pad vein on every block */
+.blk::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 2px;
+  height: 22%;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+
+.drop {
+  animation: drop 0.24s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes drop {
+  from {
+    scale: 0.72;
+  }
+}
+
+/* Where the piece will land, and the lines it will clear */
+.ghost::before {
+  background: var(--c);
+  opacity: 0.5;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.bad::before {
+  background: rgba(255, 107, 107, 0.35);
+}
+.hint::before {
+  background: var(--c);
+  opacity: 0.9;
+  filter: brightness(1.15);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 0 10px rgba(255, 255, 255, 0.6);
+  animation: hintPulse 1.1s ease-in-out infinite;
+}
+@keyframes hintPulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.willClear .blk::before {
+  filter: brightness(1.25);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 2px #fff,
+    0 0 12px rgba(255, 255, 255, 0.8);
+}
+.willClear.ghost::before,
+.willClear.hint::before {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 12px rgba(255, 255, 255, 0.7);
+}
+
+/* Cleared blocks flash, spin and sink */
+.burst {
+  z-index: 3;
+  width: calc(100% / 9);
+  height: calc(100% / 9);
+  inset: auto;
+  animation: burst 0.5s ease-in both;
+}
+@keyframes burst {
+  0% {
+    scale: 1;
+    filter: brightness(1);
+  }
+  30% {
+    scale: 1.18;
+    filter: brightness(1.8);
+  }
+  100% {
+    scale: 0;
+    rotate: 25deg;
+    opacity: 0;
+  }
+}
+
+/* "+90 · Combo ×2" floating up from the piece */
+.pop {
+  position: absolute;
+  z-index: 6;
+  translate: -50% -50%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(6, 30, 40, 0.82);
+  color: #fff;
+  font: 800 15px var(--font-display);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: popUp 1.1s ease-out forwards;
+}
+.popHot {
+  background: #c8f53b;
+  color: #0a1f2b;
+  font-size: 17px;
+}
+@keyframes popUp {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px) scale(1);
+  }
+}
+
+/* The tray of three pieces under the pond */
+.tray {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 10px;
+  touch-action: none;
+}
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 4px;
+  border-radius: 18px;
+  background: rgba(6, 30, 40, 0.42);
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.slot:focus-visible {
+  box-shadow: 0 0 0 3px var(--splash);
+}
+.slot:active {
+  cursor: grabbing;
+}
+.selected {
+  background: rgba(200, 245, 59, 0.22);
+  box-shadow: inset 0 0 0 2px #c8f53b;
+}
+.teachSlot {
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 0 16px rgba(255, 255, 255, 0.55);
+  animation: slotPulse 1.1s ease-in-out infinite;
+}
+@keyframes slotPulse {
+  50% {
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 255, 255, 0.4),
+      0 0 4px rgba(255, 255, 255, 0.2);
+  }
+}
+.noFit .piece {
+  filter: grayscale(0.85) brightness(0.75);
+  opacity: 0.6;
+}
+.piece {
+  position: relative;
+  display: block;
+  pointer-events: none;
+}
+.piece .blk {
+  inset: auto;
+}
+.fresh {
+  animation: fresh 0.32s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes fresh {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+/* The held piece follows the finger above everything else */
+.float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1200;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  touch-action: none;
+}
+.lifted {
+  filter: drop-shadow(0 10px 10px rgba(2, 18, 26, 0.45));
+}
+
+.ctl {
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst,
+  .drop,
+  .fresh,
+  .hint::before,
+  .teachSlot {
+    animation-duration: 0.01s;
+  }
+}

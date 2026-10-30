@@ -48,6 +48,31 @@ const tr: GuideSet = {
         ["Hamlemi geri alabilir miyim?", "Kolay ve Orta modda son hamleni geri alabilirsin. Zor ve Günlük modda geri alma yoktur."],
       ],
     },
+    blockpuzzle: {
+      intro:
+        "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var.",
+      howTo: [
+        "Her seferinde üç parça alırsın. Birini tahtaya sürükle ve gölgenin gösterdiği yere bırak.",
+        "Bir satırı, bir sütunu ya da dokuz 3×3 kutudan birini tamamen doldur; o bloklar temizlenir ve yine yer açılır.",
+        "Tek parçayla birden fazla çizgi temizlersen kombo yaparsın; her hamlede temizlemeye devam edersen seri bonusu kazanırsın.",
+        "Üç parçayı da yerleştirince üç yeni parça gelir. Parçalar döndürülemez.",
+        "Hiçbir parça sığmayınca oyun biter. Kolay modda parçalar daha küçüktür ve bir geri alma hakkın olur; Zor modda daha garip şekiller gelir. Günlük modda herkese aynı parçalar gelir.",
+      ],
+      tips: [
+        "Tahtanın ortasını boş tut: 5'li çubuk ve büyük köşe gibi büyük parçalar yer ister.",
+        "Yerleştirmeden önce üç parçaya da bak ve en büyüğünü, hâlâ sığarken ilk oyna.",
+        "Kenarlara ve köşelere doğru inşa et; sadece tek bloğun doldurabileceği yalnız boşluklar bırakma.",
+        "Çizgileri tek tek temizlemek yerine birlikte temizlenecek iki çizgi hazırla ve kombo yap.",
+        "Ne yapacağını bilemedin mi? Öğret'e dokun, Hop iyi bir yer gösterip nedenini anlatsın.",
+      ],
+      faq: [
+        ["Blok oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
+        ["Puan nasıl kazanılır?", "Yerleştirdiğin her blok bir puandır. Bir çizgi temizlemek 20, aynı anda iki çizgi 50, üç çizgi 90 puan eder; art arda temizleyen hamleler puanını dört katına kadar çıkarır."],
+        ["Oyun ne zaman biter?", "Elindeki üç parçadan hiçbiri tahtaya sığmadığında. Uzun oyunların sırrı büyük parçalara yer bırakmaktır."],
+        ["Parçalar döndürülebilir mi?", "Hayır. Klasik block puzzle'daki gibi parçalar şeklini korur, her birinin nereye sığacağını planlamalısın."],
+        ["Günlük blok oyunu var mı?", "Evet. Günlük modda herkes aynı parçaları aynı sırayla alır, böylece puanlar adilce karşılaştırılır. Günlük serini sürdürmek için hedef puana ulaş."],
+      ],
+    },
     mahjong: {
       intro:
         "Taş eşleştirmeli klasik bulmaca Mahjong Solitaire'i GameLake yorumuyla ücretsiz oyna: ay ışığındaki bir gölde lotus, nilüfer yaprağı ve koi balığı taşları. İndirme yok; her tahta temizlenebilecek şekilde hazırlanıyor.",

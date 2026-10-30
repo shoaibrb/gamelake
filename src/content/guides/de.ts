@@ -48,6 +48,31 @@ const de: GuideSet = {
         ["Kann ich einen Zug rückgängig machen?", "Bei Leicht und Mittel kannst du deinen letzten Zug rückgängig machen. Schwer und Täglich haben kein Zurück."],
       ],
     },
+    blockpuzzle: {
+      intro:
+        "Spiel Block Puzzle kostenlos online: Zieh Holzblöcke auf einen 9×9-Seerosenteich, füll Reihen, Spalten und 3×3-Felder, um sie abzuräumen, und hol dir mit Kombos einen Highscore. Ohne Download, fürs Handy gemacht, mit täglichem Rätsel.",
+      howTo: [
+        "Du bekommst immer drei Teile. Zieh eins aufs Brett und lass es dort los, wo der Schatten zeigt, wo es landet.",
+        "Füll eine ganze Reihe, eine ganze Spalte oder eins der neun 3×3-Felder, dann verschwinden diese Blöcke und es ist wieder Platz.",
+        "Räum mit einem Teil mehrere Linien auf einmal ab für eine Kombo, und räum Zug um Zug weiter ab für einen Serienbonus.",
+        "Sind alle drei Teile gelegt, kommen drei neue. Teile lassen sich nicht drehen.",
+        "Das Spiel endet, wenn keins deiner Teile mehr passt. Leicht gibt kleinere Teile und ein Zurück; Schwer gibt sperrigere Formen. Beim Tagesrätsel bekommen alle dieselben Teile.",
+      ],
+      tips: [
+        "Halte die Mitte frei: Große Teile wie der 5er-Balken oder die große Ecke brauchen Platz.",
+        "Schau dir vor dem Legen alle drei Teile an und leg das größte zuerst, solange es noch passt.",
+        "Bau an den Rändern und in den Ecken und lass keine einzelnen Löcher, die nur ein 1er-Block füllen könnte.",
+        "Bereite zwei Linien vor, die zusammen verschwinden, statt eine nach der anderen abzuräumen.",
+        "Keine Idee? Tipp auf Zeig's mir, dann zeigt Hop dir eine gute Stelle und erklärt warum.",
+      ],
+      faq: [
+        ["Ist Block Puzzle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Wie bekommt man Punkte?", "Jeder gelegte Block bringt einen Punkt. Eine Linie abräumen bringt 20, zwei auf einmal 50, drei auf einmal 90, und eine Serie abräumender Züge vervielfacht deine Punkte bis zum Vierfachen."],
+        ["Wann ist das Spiel vorbei?", "Wenn keins der drei Teile mehr irgendwo aufs Brett passt. Platz für große Teile zu lassen ist der Schlüssel zu langen Spielen."],
+        ["Kann man die Teile drehen?", "Nein. Wie beim klassischen Block Puzzle behalten die Teile ihre Form, du musst also planen, wo jedes hinpasst."],
+        ["Gibt es ein tägliches Block Puzzle?", "Ja. Beim Tagesrätsel bekommen alle dieselben Teile in derselben Reihenfolge, so lassen sich Punkte fair vergleichen. Erreich das Ziel, um deine Tagesserie zu halten."],
+      ],
+    },
     mahjong: {
       intro:
         "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, mit GameLake-Twist. Lotus-, Seerosenblatt- und Koi-Steine liegen auf einem See im Mondlicht, und jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",
