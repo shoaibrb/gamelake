@@ -18,7 +18,7 @@ export type GameArt =
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
 /** Games that have an illustrated cover at /public/covers/<art>.webp. */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire", "spider", "freecell", "mahjong"]);
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire", "spider", "freecell", "mahjong", "2048"]);
 
 export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
