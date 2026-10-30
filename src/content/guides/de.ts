@@ -359,6 +359,32 @@ const de: GuideSet = {
         ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser, auf Handy oder Computer, ohne Download."],
       ],
     },
+    reversi: {
+      intro:
+        "Spiele Reversi kostenlos online gegen Hop den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum.",
+      howTo: [
+        "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hop spielt die rosa Lotusblüten.",
+        "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
+        "Alle eingeschlossenen Steine drehen sich auf deine Farbe, in allen Richtungen gleichzeitig. Ein Zug kann mehrere Reihen umdrehen.",
+        "Hast du keinen erlaubten Zug, musst du passen und Hop ist nochmal dran. Das Spiel endet, wenn keiner mehr ziehen kann, meistens wenn das Brett voll ist.",
+        "Wer am Ende die meisten Steine hat, gewinnt. Wähle Leicht, Mittel oder Schwer oder 2 Spieler an einem Gerät, und tippe auf Zeig's mir, wann immer du einen Tipp willst.",
+      ],
+      tips: [
+        "Nimm die Ecken. Ein Stein in der Ecke kann nie mehr umgedreht werden und hilft dir, die Ränder daneben zu halten.",
+        "Meide die Felder direkt neben einer leeren Ecke, vor allem das diagonale. Wer dort setzt, schenkt dem Gegner meistens die Ecke.",
+        "Dreh am Anfang nicht so viele Steine wie möglich um. Weniger Steine heißt oft weniger Züge für den Gegner, und wem die guten Züge ausgehen, der verliert.",
+        "Zähl vor deinem Zug die Antworten des Gegners: Ein Zug, der ihm nur eine oder zwei Möglichkeiten lässt, ist meistens stark.",
+        "Vorsicht am Rand. Ein sicherer Randstein ist gut, aber ein Randstein, der von beiden Seiten eingeschlossen werden kann, ist ein Geschenk.",
+      ],
+      faq: [
+        ["Wie lauten die Reversi-Regeln?", "Zwei Spieler setzen abwechselnd Steine auf ein 8×8-Brett, das mit vier Steinen in der Mitte beginnt. Jeder Zug muss mindestens eine gerade Reihe gegnerischer Steine zwischen dem neuen und einem eigenen Stein einschließen; die eingeschlossenen Steine wechseln auf deine Farbe. Kannst du nicht ziehen, passt du, und wenn keiner mehr ziehen kann, gewinnt, wer mehr Steine hat."],
+        ["Wie gewinnt man bei Reversi?", "Sichere dir die Ecken, halte dich von Feldern neben leeren Ecken fern und lass dem Gegner möglichst wenige gute Züge. Viele Steine in der Mitte des Spiels zählen viel weniger als die Ecken und die letzten guten Züge."],
+        ["Ist Reversi dasselbe wie Othello?", "Othello ist eine eingetragene Marke für dasselbe Spiel. Hier gelten die Standardregeln: dasselbe 8×8-Brett, dieselbe Startaufstellung mit vier Steinen und dieselbe Umdreh-Regel."],
+        ["Was passiert, wenn man bei Reversi nicht ziehen kann?", "Du passt und dein Gegner ist nochmal dran. Kann keiner von beiden ziehen, endet das Spiel und die Steine werden gezählt."],
+        ["Wie stark ist Hop?", "Auf Leicht macht er viele Fehler und verschenkt oft Ecken, auf Mittel denkt er zwei Züge voraus und auf Schwer fünf, die letzten zehn Felder spielt er perfekt."],
+        ["Ist Reversi kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
     chess: {
       intro:
         "Schach kostenlos online spielen, gegen Hop in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung.",

@@ -19,7 +19,8 @@ export type GameArt =
   | "blockpuzzle"
   | "checkers"
   | "jigsaw"
-  | "wordguess";
+  | "wordguess"
+  | "reversi";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -341,6 +342,21 @@ export const games: Game[] = [
       tr: "Dört taşı yan yana getiren kazanır.",
       fr: "Quatre alignés pour gagner.",
       de: "Vier in einer Reihe gewinnt.",
+    },
+  },
+  {
+    id: "reversi",
+    art: "reversi",
+    category: "board",
+    name: { en: "Reversi", es: "Reversi", pt: "Reversi", tr: "Reversi", fr: "Reversi", de: "Reversi" },
+    slug: { en: "reversi", es: "reversi", pt: "reversi", tr: "reversi", fr: "reversi", de: "reversi" },
+    blurb: {
+      en: "Trap and flip discs. Most on the board wins.",
+      es: "Encierra y voltea fichas. Gana quien tenga más.",
+      pt: "Cerque e vire peças. Quem tiver mais vence.",
+      tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
+      fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
+      de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
     },
   },
 ];

@@ -20,6 +20,7 @@ import { Jigsaw } from "@/games/jigsaw/Jigsaw";
 import { Battleship } from "@/games/battleship/Battleship";
 import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
 import { WordGuess } from "@/games/wordguess/WordGuess";
+import { Reversi } from "@/games/reversi/Reversi";
 import { GameArt } from "./GameArt";
 import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
@@ -149,6 +150,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <Connect4 locale={locale} />
                 ) : game.id === "snake" ? (
                   <Snake locale={locale} />
+                ) : game.id === "reversi" ? (
+                  <Reversi locale={locale} />
                 ) : game.id === "chess" ? (
                   <Chess locale={locale} />
                 ) : game.id === "checkers" ? (

@@ -45,6 +45,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "checkers" && <Checkers />}
       {art === "jigsaw" && <Jigsaw />}
       {art === "wordguess" && <WordGuess />}
+      {art === "reversi" && <Reversi />}
     </svg>
   );
 }
@@ -725,6 +726,87 @@ function WordGuess() {
           opacity=".45"
         />
       ))}
+    </>
+  );
+}
+
+function Reversi() {
+  // a 4×4 corner of the water-tile board: green lily pads vs pink water lilies, one mid-flip
+  const discs: [number, number, "pad" | "lotus" | "flip"][] = [
+    [0, 1, "pad"],
+    [1, 1, "lotus"],
+    [1, 2, "pad"],
+    [2, 1, "pad"],
+    [2, 2, "flip"],
+    [2, 3, "lotus"],
+    [3, 2, "lotus"],
+  ];
+  const cell = 19;
+  const x0 = 13;
+  const y0 = 16;
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <rect x="8" y="11" width="84" height="84" rx="9" fill="#8a6234" />
+      <rect x="11" y="14" width="78" height="78" rx="7" fill="#083a46" />
+      {Array.from({ length: 16 }, (_, k) => (
+        <rect
+          key={k}
+          x={x0 + (k % 4) * cell}
+          y={y0 + Math.floor(k / 4) * cell}
+          width={cell - 2}
+          height={cell - 2}
+          rx="4"
+          fill={(Math.floor(k / 4) + k) % 2 ? "#2394a3" : "#3fb7bf"}
+        />
+      ))}
+      {discs.map(([r, c, kind]) => {
+        const cx = x0 + c * cell + (cell - 2) / 2;
+        const cy = y0 + r * cell + (cell - 2) / 2;
+        if (kind === "pad")
+          return (
+            <path
+              key={`${r}-${c}`}
+              d={`M${cx} ${cy} L${cx + 1.6} ${cy - 7} A7 7 0 1 1 ${cx - 1.6} ${cy - 7} Z`}
+              fill="#6fcf3f"
+              stroke={N}
+              strokeWidth="1"
+            />
+          );
+        if (kind === "flip")
+          return (
+            <ellipse
+              key={`${r}-${c}`}
+              cx={cx}
+              cy={cy - 3}
+              rx="2.6"
+              ry="7.4"
+              fill={P}
+              stroke={N}
+              strokeWidth="1"
+            />
+          );
+        return (
+          <g key={`${r}-${c}`}>
+            <circle cx={cx} cy={cy} r="7" fill={P} stroke={N} strokeWidth="1" />
+            <circle cx={cx} cy={cy} r="2.4" fill={Y} />
+          </g>
+        );
+      })}
+      <circle
+        cx={x0 + 3 * cell + 8.5}
+        cy={y0 + cell + 8.5}
+        r="2.4"
+        fill={W}
+        opacity="0.85"
+      />
+      <circle
+        cx={x0 + 8.5}
+        cy={y0 + 3 * cell + 8.5}
+        r="2.4"
+        fill={W}
+        opacity="0.85"
+      />
     </>
   );
 }

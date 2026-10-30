@@ -359,6 +359,32 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda, indirmeden tarayıcında ücretsiz oyna."],
       ],
     },
+    reversi: {
+      intro:
+        "Reversi'yi Hop kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hop'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var.",
+      howTo: [
+        "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hop pembe lotus çiçekleriyle oynar.",
+        "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hop'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
+        "Sıkışan bütün taşlar aynı anda her yönde senin rengine döner. Tek bir hamle birkaç sırayı birden çevirebilir.",
+        "Geçerli hamlen yoksa pas geçersin ve Hop tekrar oynar. İki taraf da oynayamadığında, genellikle tahta dolunca, oyun biter.",
+        "Sonunda en çok taşı olan kazanır. Kolay, Orta ya da Zor'u veya aynı cihazda 2 oyuncuyu seç; ipucu istediğinde Öğret'e bas.",
+      ],
+      tips: [
+        "Köşeleri al. Köşedeki bir taş asla geri çevrilemez ve yanındaki kenarları tutmana yardım eder.",
+        "Boş bir köşenin hemen yanındaki karelerden, özellikle çapraz olandan uzak dur. Oraya oynamak çoğu zaman köşeyi rakibe hediye eder.",
+        "Oyunun başında olabildiğince çok taş çevirmeye çalışma. Daha az taş çoğu zaman rakip için daha az hamle demektir; iyi hamlesi kalmayan kaybeder.",
+        "Oynamadan önce rakibin kaç cevabı kalacağını say: rakibi bir ya da iki seçenekle bırakan hamle genelde güçlüdür.",
+        "Kenarlarda dikkatli ol. Güvenli bir kenar taşı iyidir, ama iki yandan sıkıştırılabilen bir kenar taşı rakibe hediyedir.",
+      ],
+      faq: [
+        ["Reversi nasıl oynanır?", "İki oyuncu, ortada dört taşla başlayan 8×8'lik bir tahtaya sırayla taş koyar. Her hamle, yeni taşla kendi taşlarından biri arasında rakibin en az bir düz sırasını sıkıştırmalıdır; sıkışan taşlar senin rengine döner. Hamlen yoksa pas geçersin; kimse oynayamadığında en çok taşı olan kazanır."],
+        ["Reversi'de nasıl kazanılır?", "Köşeleri al, boş köşelerin yanındaki karelerden uzak dur ve rakibi az sayıda iyi hamleyle bırak. Oyunun ortasında çok taşın olması, köşelere ve son iyi hamlelere sahip olmaktan çok daha az önemlidir."],
+        ["Reversi ile Othello aynı oyun mu?", "Othello aynı oyunun tescilli bir markasıdır. Burada standart kurallar geçerlidir: aynı 8×8 tahta, aynı dört taşlı başlangıç ve aynı çevirme kuralı."],
+        ["Reversi'de hamle yapamazsan ne olur?", "Pas geçersin ve rakibin tekrar oynar. İki oyuncu da oynayamıyorsa oyun biter ve taşlar sayılır."],
+        ["Hop ne kadar güçlü?", "Kolay'da sık hata yapar ve köşeleri kolayca verir, Orta'da iki hamle, Zor'da beş hamle ileriyi düşünür ve son on kareyi kusursuz oynar."],
+        ["Reversi ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
     chess: {
       intro:
         "Hop'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli.",

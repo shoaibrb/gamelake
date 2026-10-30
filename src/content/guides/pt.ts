@@ -359,6 +359,32 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
       ],
     },
+    reversi: {
+      intro:
+        "Jogue Reversi grátis online contra o sapo Hop ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hop, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê.",
+      howTo: [
+        "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hop joga com as flores de lótus cor-de-rosa.",
+        "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hop entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
+        "Todas as peças cercadas viram para a sua cor, em todas as direções ao mesmo tempo. Uma jogada pode virar várias linhas.",
+        "Se você não tiver jogada válida, passa a vez e o Hop joga de novo. A partida acaba quando ninguém pode jogar, geralmente com o tabuleiro cheio.",
+        "Vence quem tiver mais peças no fim. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho, e toque em Me ensina quando quiser uma dica.",
+      ],
+      tips: [
+        "Pegue os cantos. Uma peça no canto nunca pode ser virada e ajuda a segurar as bordas ao lado.",
+        "Evite as casas coladas num canto vazio, principalmente a diagonal. Jogar ali costuma entregar o canto ao adversário.",
+        "Não vire o máximo de peças no começo. Menos peças muitas vezes significa menos jogadas para o adversário, e ficar sem boas jogadas é como se perde.",
+        "Conte as respostas do adversário antes de jogar: uma jogada que o deixa com só uma ou duas opções costuma ser forte.",
+        "Cuidado com as bordas. Uma peça segura na borda é boa, mas uma que pode ser cercada dos dois lados é um presente.",
+      ],
+      faq: [
+        ["Quais são as regras do Reversi?", "Dois jogadores colocam peças alternadamente num tabuleiro 8×8 que começa com quatro peças no centro. Cada jogada precisa cercar pelo menos uma linha reta de peças do adversário entre a peça nova e outra sua; as peças cercadas mudam para a sua cor. Se não puder jogar, você passa, e quando ninguém pode jogar vence quem tiver mais peças."],
+        ["Como ganhar no Reversi?", "Pegue os cantos, fique longe das casas ao lado de cantos vazios e deixe o adversário com poucas jogadas boas. Ter muitas peças no meio da partida importa bem menos do que ter os cantos e as últimas boas jogadas."],
+        ["Reversi é a mesma coisa que Othello?", "Othello é uma marca registrada do mesmo jogo. Aqui as regras são as padrão: o mesmo tabuleiro 8×8, as mesmas quatro peças iniciais e a mesma regra de virar."],
+        ["O que acontece quando não dá para jogar no Reversi?", "Você passa a vez e o adversário joga de novo. Se nenhum dos dois puder jogar, a partida termina e as peças são contadas."],
+        ["O Hop joga bem?", "No Fácil ele erra bastante e costuma entregar cantos, no Médio pensa duas jogadas à frente e no Difícil cinco, jogando as últimas dez casas com perfeição."],
+        ["O Reversi é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+      ],
+    },
     chess: {
       intro:
         "Jogue xadrez online grátis contra o Hop em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção.",

@@ -359,6 +359,32 @@ const es: GuideSet = {
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil o del ordenador, sin descargas."],
       ],
     },
+    reversi: {
+      intro:
+        "Juega Reversi gratis online contra Hop la rana o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hop, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué.",
+      howTo: [
+        "El tablero tiene 8×8 casillas de agua y empieza con cuatro fichas en el centro, dos de cada color. Tú juegas con los nenúfares verdes y empiezas; Hop juega con las flores de loto rosas.",
+        "Toca uno de los puntos para poner una ficha. Los puntos marcan las jugadas válidas: cada jugada debe encerrar al menos una línea de fichas de Hop entre tu ficha nueva y otra tuya, en horizontal, vertical o diagonal.",
+        "Todas las fichas encerradas se voltean a tu color, en todas las direcciones a la vez. Una sola jugada puede voltear varias líneas.",
+        "Si no tienes ninguna jugada válida, pasas y Hop vuelve a jugar. La partida termina cuando ninguno de los dos puede mover, normalmente con el tablero lleno.",
+        "Gana quien tenga más fichas al final. Elige Fácil, Medio o Difícil, o 2 jugadores en un mismo dispositivo, y pulsa Enséñame cuando quieras una pista.",
+      ],
+      tips: [
+        "Quédate con las esquinas. Una ficha en la esquina nunca se puede voltear y te ayuda a dominar los bordes de al lado.",
+        "Evita las casillas pegadas a una esquina vacía, sobre todo la diagonal. Jugar ahí suele regalarle la esquina al rival.",
+        "No voltees todas las fichas que puedas al principio. Menos fichas suele significar menos jugadas para el rival, y quedarse sin buenas jugadas es como se pierde.",
+        "Cuenta las respuestas del rival antes de mover: una jugada que le deja solo una o dos opciones suele ser muy buena.",
+        "Cuidado con los bordes. Una ficha segura en el borde es buena, pero una que se puede encerrar por los dos lados es un regalo.",
+      ],
+      faq: [
+        ["¿Cuáles son las reglas del Reversi?", "Dos jugadores colocan fichas por turnos en un tablero de 8×8 que empieza con cuatro fichas en el centro. Cada jugada debe encerrar al menos una línea recta de fichas rivales entre la ficha nueva y otra propia; las fichas encerradas cambian a tu color. Si no puedes mover, pasas, y cuando nadie puede mover gana quien tenga más fichas."],
+        ["¿Cómo se gana al Reversi?", "Toma las esquinas, no juegues junto a esquinas vacías y deja al rival con pocas jugadas buenas. Tener muchas fichas a mitad de partida importa mucho menos que tener las esquinas y las últimas buenas jugadas."],
+        ["¿Reversi es lo mismo que Othello?", "Othello es una marca registrada del mismo juego. Aquí se juega con las reglas estándar: el mismo tablero de 8×8, las mismas cuatro fichas iniciales y la misma regla de volteo."],
+        ["¿Qué pasa si no puedes mover en Reversi?", "Pasas el turno y tu rival vuelve a jugar. Si ninguno de los dos puede mover, la partida termina y se cuentan las fichas."],
+        ["¿Qué tan bueno es Hop?", "En Fácil comete muchos errores y suele regalar esquinas, en Medio piensa dos jugadas por delante y en Difícil cinco, y juega las últimas diez casillas a la perfección."],
+        ["¿El Reversi es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+      ],
+    },
     chess: {
       intro:
         "Juega al ajedrez online gratis contra Hop en tres niveles de fuerza, o contra un amigo en la misma pantalla. Con todas las reglas, incluidos el enroque, la captura al paso y la coronación.",

@@ -90,7 +90,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess"]);
+const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -118,7 +118,7 @@ const SCORE_GAMES = new Set([
   "jigsaw",
   "wordguess",
 ]);
-const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers"]);
+const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi"]);
 const MODES = new Set(["easy", "medium", "hard", "daily"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
