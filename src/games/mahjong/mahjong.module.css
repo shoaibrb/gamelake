@@ -1,0 +1,106 @@
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 4px 6px;
+}
+.board {
+  position: relative;
+  margin: 0 auto;
+}
+/* Cream tiles with a jade-green side, lit from the top left. */
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--tw);
+  height: var(--th);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--tw) * 0.14);
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #fffdf4 0%, #f1e6c9 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(181, 160, 115, 0.6),
+    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #d8c69c,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
+    calc(var(--tw) * 0.15) calc(var(--tw) * 0.2) 8px rgba(2, 18, 26, 0.45);
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    opacity 0.28s ease,
+    box-shadow 0.16s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.tile svg {
+  display: block;
+  padding: 6% 8%;
+  box-sizing: border-box;
+}
+.sel {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #f4ffcf 0%, #d9f58a 100%);
+  box-shadow:
+    inset 0 0 0 2px #c8f53b,
+    0 0 0 2px #c8f53b,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
+    0 0 16px rgba(200, 245, 59, 0.7);
+  translate: 0 -3px;
+}
+.hint {
+  animation: hint 0.8s ease-in-out 3;
+}
+@keyframes hint {
+  50% {
+    box-shadow:
+      0 0 0 3px #1fd1c1,
+      0 0 18px rgba(31, 209, 193, 0.9);
+  }
+}
+.blocked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(6, 21, 30, 0.32);
+}
+.gone {
+  opacity: 0;
+  scale: 1.25;
+  pointer-events: none;
+}
+.shake {
+  animation: shake 0.35s ease;
+}
+@keyframes shake {
+  25% {
+    translate: -3px 0;
+  }
+  75% {
+    translate: 3px 0;
+  }
+}
+.left {
+  position: absolute;
+  right: 10px;
+  bottom: -2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(238, 246, 238, 0.75);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.glow {
+  background: var(--splash) !important;
+  color: var(--on-splash) !important;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(200, 245, 59, 0.25);
+  }
+}

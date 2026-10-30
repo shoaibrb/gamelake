@@ -11,12 +11,13 @@ export type GameArt =
   | "connect4"
   | "solitaire"
   | "spider"
-  | "freecell";
+  | "freecell"
+  | "mahjong";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
 /** Games that have an illustrated cover at /public/covers/<art>.webp. */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire", "spider", "freecell"]);
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire", "spider", "freecell", "mahjong"]);
 
 export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
@@ -101,6 +102,22 @@ export const games: Game[] = [
       tr: "Bütün kartlar açık. Tamamen strateji.",
       fr: "Toutes les cartes visibles. Pure stratégie.",
       de: "Alle Karten offen. Reine Strategie.",
+    },
+  },
+  {
+    id: "mahjong",
+    art: "mahjong",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Mahjong Solitaire", es: "Mahjong", pt: "Mahjong", tr: "Mahjong", fr: "Mahjong", de: "Mahjong" },
+    slug: { en: "mahjong-solitaire", es: "mahjong", pt: "mahjong", tr: "mahjong", fr: "mahjong", de: "mahjong" },
+    blurb: {
+      en: "Match pairs of free tiles. Every board can be cleared.",
+      es: "Empareja fichas libres. Todos los tableros tienen solución.",
+      pt: "Combine pares de peças livres. Todo tabuleiro tem solução.",
+      tr: "Serbest taşları eşleştir. Her tahta temizlenebilir.",
+      fr: "Associez les tuiles libres. Chaque plateau peut être terminé.",
+      de: "Finde Paare freier Steine. Jedes Brett ist lösbar.",
     },
   },
   {
