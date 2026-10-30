@@ -2,6 +2,8 @@
  * The player's local profile: XP, level, streaks, hats. Stored on the device
  * now; the same shape will sync to an account later.
  */
+import { afterGame, pushProfileSoon } from "@/lib/account";
+
 export type Hat = "none" | "party" | "shades" | "crown" | "snorkel" | "wizard";
 
 export type Profile = {
@@ -62,12 +64,19 @@ export function loadProfile(): Profile {
   return fresh();
 }
 
-export function saveProfile(p: Profile) {
+/** Save on this device only (used when merging in a profile from the cloud). */
+export function saveProfileLocal(p: Profile) {
   try {
     localStorage.setItem(KEY, JSON.stringify(p));
   } catch {
     /* storage unavailable */
   }
+}
+
+/** Save on this device and queue a cloud sync. */
+export function saveProfile(p: Profile) {
+  saveProfileLocal(p);
+  pushProfileSoon();
 }
 
 /** XP needed to go from level L to L+1 grows gently. */
@@ -163,5 +172,6 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   const newHats = unlockHats(p);
   if (newHats.length && p.hat === "none") p.hat = newHats[0];
   saveProfile(p);
+  afterGame(r.difficulty, r);
   return { xpGained, newHats, leveledUp: levelFromXp(p.xp).level > before, newBestScore };
 }

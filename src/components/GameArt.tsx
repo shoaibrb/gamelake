@@ -16,7 +16,12 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
         height={800}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+        style={{
+          display: "block",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
       />
     );
   }
@@ -49,8 +54,30 @@ const W = "#EEF6EE";
 const D = "#1D5470";
 
 function Crossword() {
-  const filled = [[0, 0], [1, 0], [2, 0], [3, 0], [1, 1], [1, 2], [0, 2], [2, 2], [3, 2], [3, 3], [3, 1]];
-  const letters: Record<string, string> = { "0,0": "L", "1,0": "A", "2,0": "K", "3,0": "E", "1,1": "R", "1,2": "T", "3,1": "A", "3,2": "S", "3,3": "Y" };
+  const filled = [
+    [0, 0],
+    [1, 0],
+    [2, 0],
+    [3, 0],
+    [1, 1],
+    [1, 2],
+    [0, 2],
+    [2, 2],
+    [3, 2],
+    [3, 3],
+    [3, 1],
+  ];
+  const letters: Record<string, string> = {
+    "0,0": "L",
+    "1,0": "A",
+    "2,0": "K",
+    "3,0": "E",
+    "1,1": "R",
+    "1,2": "T",
+    "3,1": "A",
+    "3,2": "S",
+    "3,3": "Y",
+  };
   return (
     <>
       <rect width="100" height="100" fill={L} />
@@ -61,9 +88,24 @@ function Crossword() {
         const ch = letters[`${c},${r}`];
         return (
           <g key={i}>
-            <rect x={12 + c * 19} y={12 + r * 19} width="17" height="17" rx="3" fill={on ? W : N} />
+            <rect
+              x={12 + c * 19}
+              y={12 + r * 19}
+              width="17"
+              height="17"
+              rx="3"
+              fill={on ? W : N}
+            />
             {ch && (
-              <text x={12 + c * 19 + 8.5} y={12 + r * 19 + 13} textAnchor="middle" fontSize="11" fontWeight="800" fontFamily="var(--font-display)" fill={N}>
+              <text
+                x={12 + c * 19 + 8.5}
+                y={12 + r * 19 + 13}
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="800"
+                fontFamily="var(--font-display)"
+                fill={N}
+              >
                 {ch}
               </text>
             )}
@@ -75,7 +117,24 @@ function Crossword() {
 }
 
 function Sudoku() {
-  const nums = ["5", "", "3", "", "7", "", "", "9", "", "6", "1", "", "", "", "8", "4"];
+  const nums = [
+    "5",
+    "",
+    "3",
+    "",
+    "7",
+    "",
+    "",
+    "9",
+    "",
+    "6",
+    "1",
+    "",
+    "",
+    "",
+    "8",
+    "4",
+  ];
   return (
     <>
       <rect width="100" height="100" fill={T} />
@@ -86,9 +145,26 @@ function Sudoku() {
         const hot = i === 6;
         return (
           <g key={i}>
-            {hot && <rect x={10 + c * 20 + 2} y={10 + r * 20 + 2} width="16" height="16" rx="3" fill={L} />}
+            {hot && (
+              <rect
+                x={10 + c * 20 + 2}
+                y={10 + r * 20 + 2}
+                width="16"
+                height="16"
+                rx="3"
+                fill={L}
+              />
+            )}
             {n && (
-              <text x={10 + c * 20 + 10} y={10 + r * 20 + 15} textAnchor="middle" fontSize="12" fontWeight="800" fontFamily="var(--font-display)" fill={i % 3 === 0 ? D : N}>
+              <text
+                x={10 + c * 20 + 10}
+                y={10 + r * 20 + 15}
+                textAnchor="middle"
+                fontSize="12"
+                fontWeight="800"
+                fontFamily="var(--font-display)"
+                fill={i % 3 === 0 ? D : N}
+              >
                 {n}
               </text>
             )}
@@ -96,13 +172,35 @@ function Sudoku() {
         );
       })}
       <path d="M50 10 V90 M10 50 H90" stroke={N} strokeWidth="2.5" />
-      <path d="M30 10 V90 M70 10 V90 M10 30 H90 M10 70 H90" stroke={N} strokeWidth="0.8" opacity=".4" />
+      <path
+        d="M30 10 V90 M70 10 V90 M10 30 H90 M10 70 H90"
+        stroke={N}
+        strokeWidth="0.8"
+        opacity=".4"
+      />
     </>
   );
 }
 
 function Minesweeper() {
-  const cells = ["1", "1", "", "", "f", "2", "1", "", "", "3", "m", "1", "", "1", "1", "1"];
+  const cells = [
+    "1",
+    "1",
+    "",
+    "",
+    "f",
+    "2",
+    "1",
+    "",
+    "",
+    "3",
+    "m",
+    "1",
+    "",
+    "1",
+    "1",
+    "1",
+  ];
   return (
     <>
       <rect width="100" height="100" fill={D} />
@@ -114,8 +212,22 @@ function Minesweeper() {
         const open = v !== "" && v !== "f";
         return (
           <g key={i}>
-            <rect x={x} y={y} width="17" height="17" rx="3" fill={open ? "#11303F" : T} />
-            {v === "f" && <path d={`M${x + 6} ${y + 13} V${y + 4} L${x + 13} ${y + 7} L${x + 6} ${y + 10}`} fill={O} stroke={N} strokeWidth="1.2" />}
+            <rect
+              x={x}
+              y={y}
+              width="17"
+              height="17"
+              rx="3"
+              fill={open ? "#11303F" : T}
+            />
+            {v === "f" && (
+              <path
+                d={`M${x + 6} ${y + 13} V${y + 4} L${x + 13} ${y + 7} L${x + 6} ${y + 10}`}
+                fill={O}
+                stroke={N}
+                strokeWidth="1.2"
+              />
+            )}
             {v === "m" && (
               <>
                 <circle cx={x + 8.5} cy={y + 8.5} r="5" fill={N} />
@@ -123,7 +235,15 @@ function Minesweeper() {
               </>
             )}
             {open && v !== "m" && (
-              <text x={x + 8.5} y={y + 13} textAnchor="middle" fontSize="11" fontWeight="800" fontFamily="var(--font-display)" fill={v === "1" ? L : v === "2" ? Y : O}>
+              <text
+                x={x + 8.5}
+                y={y + 13}
+                textAnchor="middle"
+                fontSize="11"
+                fontWeight="800"
+                fontFamily="var(--font-display)"
+                fill={v === "1" ? L : v === "2" ? Y : O}
+              >
                 {v}
               </text>
             )}
@@ -140,8 +260,20 @@ function Chess() {
       <rect width="100" height="100" fill={T} />
       {[0, 1, 2, 3, 4].map((c) => (
         <g key={c}>
-          <rect x={c * 20} y="72" width="20" height="14" fill={c % 2 ? "#0E8A80" : W} />
-          <rect x={c * 20} y="86" width="20" height="14" fill={c % 2 ? W : "#0E8A80"} />
+          <rect
+            x={c * 20}
+            y="72"
+            width="20"
+            height="14"
+            fill={c % 2 ? "#0E8A80" : W}
+          />
+          <rect
+            x={c * 20}
+            y="86"
+            width="20"
+            height="14"
+            fill={c % 2 ? W : "#0E8A80"}
+          />
         </g>
       ))}
       <rect x="48.5" y="10" width="3" height="12" rx="1" fill={N} />
@@ -149,9 +281,19 @@ function Chess() {
       <circle cx="50" cy="28" r="7" fill={N} />
       <path d="M42 66 L45 34 H55 L58 66 Z" fill={N} />
       <rect x="36" y="64" width="28" height="8" rx="3" fill={N} />
-      <path d="M22 72 V60 q0 -6 5 -8 l-2 -4 q6 -2 9 4 q2 6 -2 8 V72 Z" fill={W} stroke={N} strokeWidth="1.5" />
+      <path
+        d="M22 72 V60 q0 -6 5 -8 l-2 -4 q6 -2 9 4 q2 6 -2 8 V72 Z"
+        fill={W}
+        stroke={N}
+        strokeWidth="1.5"
+      />
       <circle cx="78" cy="56" r="5" fill={W} stroke={N} strokeWidth="1.5" />
-      <path d="M73 72 L75 60 H81 L83 72 Z" fill={W} stroke={N} strokeWidth="1.5" />
+      <path
+        d="M73 72 L75 60 H81 L83 72 Z"
+        fill={W}
+        stroke={N}
+        strokeWidth="1.5"
+      />
     </>
   );
 }
@@ -160,14 +302,37 @@ function Snake() {
   return (
     <>
       <rect width="100" height="100" fill={N} />
-      <path d="M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100" stroke="#1E4456" strokeWidth="1" />
-      <path d="M14 80 H40 V56 H70 V30 H52" fill="none" stroke={L} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100"
+        stroke="#1E4456"
+        strokeWidth="1"
+      />
+      <path
+        d="M14 80 H40 V56 H70 V30 H52"
+        fill="none"
+        stroke={L}
+        strokeWidth="11"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <circle cx="52" cy="30" r="8" fill={L} />
       <circle cx="49" cy="27" r="1.8" fill={N} />
       <circle cx="49" cy="33" r="1.8" fill={N} />
-      <path d="M44 30 h-5 m0 0 l-3 -2 m3 2 l-3 2" stroke={O} strokeWidth="1.6" strokeLinecap="round" fill="none" />
+      <path
+        d="M44 30 h-5 m0 0 l-3 -2 m3 2 l-3 2"
+        stroke={O}
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
       <circle cx="26" cy="24" r="6" fill={O} />
-      <path d="M26 18 q2 -5 6 -5" stroke={L} strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <path
+        d="M26 18 q2 -5 6 -5"
+        stroke={L}
+        strokeWidth="1.8"
+        fill="none"
+        strokeLinecap="round"
+      />
     </>
   );
 }
@@ -176,11 +341,27 @@ function TicTacToe() {
   return (
     <>
       <rect width="100" height="100" fill={P} />
-      <path d="M38 14 V86 M62 14 V86 M14 38 H86 M14 62 H86" stroke={N} strokeWidth="5" strokeLinecap="round" />
-      <path d="M19 19 L31 31 M31 19 L19 31 M69 69 L81 81 M81 69 L69 81 M44 44 L56 56 M56 44 L44 56" stroke={W} strokeWidth="5" strokeLinecap="round" />
+      <path
+        d="M38 14 V86 M62 14 V86 M14 38 H86 M14 62 H86"
+        stroke={N}
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M19 19 L31 31 M31 19 L19 31 M69 69 L81 81 M81 69 L69 81 M44 44 L56 56 M56 44 L44 56"
+        stroke={W}
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
       <circle cx="75" cy="25" r="7" fill="none" stroke={L} strokeWidth="5" />
       <circle cx="25" cy="75" r="7" fill="none" stroke={L} strokeWidth="5" />
-      <path d="M14 14 L86 86" stroke={Y} strokeWidth="3" strokeLinecap="round" strokeDasharray="4 5" />
+      <path
+        d="M14 14 L86 86"
+        stroke={Y}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeDasharray="4 5"
+      />
     </>
   );
 }
@@ -190,11 +371,36 @@ function WordSearch() {
   return (
     <>
       <rect width="100" height="100" fill={Y} />
-      <rect x="12" y="31" width="76" height="18" rx="9" fill={T} opacity=".85" />
-      <rect x="19" y="10" width="13" height="80" rx="6.5" fill={P} opacity=".7" />
+      <rect
+        x="12"
+        y="31"
+        width="76"
+        height="18"
+        rx="9"
+        fill={T}
+        opacity=".85"
+      />
+      <rect
+        x="19"
+        y="10"
+        width="13"
+        height="80"
+        rx="6.5"
+        fill={P}
+        opacity=".7"
+      />
       {grid.map((row, r) =>
         row.split("").map((ch, c) => (
-          <text key={`${r}-${c}`} x={25 + c * 17} y={24 + r * 19} textAnchor="middle" fontSize="13" fontWeight="800" fontFamily="var(--font-display)" fill={N}>
+          <text
+            key={`${r}-${c}`}
+            x={25 + c * 17}
+            y={24 + r * 19}
+            textAnchor="middle"
+            fontSize="13"
+            fontWeight="800"
+            fontFamily="var(--font-display)"
+            fill={N}
+          >
             {ch}
           </text>
         )),
@@ -212,12 +418,26 @@ function Connect4() {
   return (
     <>
       <rect width="100" height="100" fill={Y} />
-      <path d="M36 4 v8 M42 2 v10 M48 4 v8" stroke={N} strokeWidth="1.8" strokeLinecap="round" opacity=".5" />
+      <path
+        d="M36 4 v8 M42 2 v10 M48 4 v8"
+        stroke={N}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        opacity=".5"
+      />
       <circle cx="42" cy="20" r="7" fill={L} stroke={N} strokeWidth="1.5" />
       <rect x="12" y="32" width="76" height="58" rx="8" fill={D} />
       <rect x="8" y="88" width="84" height="6" rx="3" fill={N} />
       {pieces.map((row, r) =>
-        row.map((col, c) => <circle key={`${r}-${c}`} cx={26 + c * 16} cy={46 + r * 15} r="6.5" fill={col || N} />),
+        row.map((col, c) => (
+          <circle
+            key={`${r}-${c}`}
+            cx={26 + c * 16}
+            cy={46 + r * 15}
+            r="6.5"
+            fill={col || N}
+          />
+        )),
       )}
     </>
   );

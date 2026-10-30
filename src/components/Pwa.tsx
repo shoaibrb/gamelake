@@ -26,12 +26,18 @@ if (typeof window !== "undefined") {
 
 function isStandalone() {
   if (typeof window === "undefined") return false;
-  return window.matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    (navigator as unknown as { standalone?: boolean }).standalone === true
+  );
 }
 
 function isIOS() {
   if (typeof navigator === "undefined") return false;
-  return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return (
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
 }
 
 /** Registers the service worker once per page load. */
@@ -59,7 +65,13 @@ export type InstallStrings = {
  * iOS: shows the Share → Add to Home Screen steps. Hidden once installed or
  * after the user dismisses it (remembered for 14 days).
  */
-export function InstallCard({ t, compact }: { t: InstallStrings; compact?: boolean }) {
+export function InstallCard({
+  t,
+  compact,
+}: {
+  t: InstallStrings;
+  compact?: boolean;
+}) {
   const [canPrompt, setCanPrompt] = useState(false);
   const [ios, setIos] = useState(false);
   const [hidden, setHidden] = useState(true);
@@ -90,7 +102,10 @@ export function InstallCard({ t, compact }: { t: InstallStrings; compact?: boole
   const dismiss = () => {
     setHidden(true);
     try {
-      localStorage.setItem("gl-install-dismissed", String(Date.now() + 14 * 86400000));
+      localStorage.setItem(
+        "gl-install-dismissed",
+        String(Date.now() + 14 * 86400000),
+      );
     } catch {
       /* storage unavailable */
     }
@@ -112,7 +127,17 @@ export function InstallCard({ t, compact }: { t: InstallStrings; compact?: boole
     return (
       <>
         <button type="button" className={s.installBtn} onClick={install}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19" />
           </svg>
           {t.button}
@@ -131,8 +156,22 @@ export function InstallCard({ t, compact }: { t: InstallStrings; compact?: boole
       <button type="button" className={s.installAdd} onClick={install}>
         {t.button}
       </button>
-      <button type="button" className={s.installClose} aria-label={t.close} onClick={dismiss}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+      <button
+        type="button"
+        className={s.installClose}
+        aria-label={t.close}
+        onClick={dismiss}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
           <path d="M6 6 L18 18 M18 6 L6 18" />
         </svg>
       </button>
@@ -144,25 +183,59 @@ export function InstallCard({ t, compact }: { t: InstallStrings; compact?: boole
 function IosSheet({ t, onClose }: { t: InstallStrings; onClose: () => void }) {
   return (
     <div className={s.sheetBackdrop} onClick={onClose}>
-      <div className={s.sheet} role="dialog" aria-label={t.iosTitle} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={s.sheet}
+        role="dialog"
+        aria-label={t.iosTitle}
+        onClick={(e) => e.stopPropagation()}
+      >
         <LogoMark size={56} />
         <h2 className={s.sheetTitle}>{t.iosTitle}</h2>
         <ol className={s.sheetSteps}>
           <li>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M12 3 V14 M8 7 L12 3 L16 7 M5 11 V20 H19 V11" />
             </svg>
             {t.iosSteps[0]}
           </li>
           <li>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <rect x="4" y="4" width="16" height="16" rx="4" />
               <path d="M12 8 V16 M8 12 H16" />
             </svg>
             {t.iosSteps[1]}
           </li>
           <li>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M5 12 L10 17 L19 7" />
             </svg>
             {t.iosSteps[2]}

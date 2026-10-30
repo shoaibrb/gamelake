@@ -13,17 +13,66 @@ export function TabBar({ locale }: { locale: Locale }) {
   const isHome = path === home || path === home.replace(/\/$/, "");
 
   const items = [
-    { href: home, label: t.tabs.home, active: isHome, icon: <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" /> },
-    { href: `${home}#new`, label: t.tabs.browse, active: false, icon: <><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></> },
-    { href: `${home}#daily`, label: t.tabs.daily, active: false, icon: <><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M8 3 V7 M16 3 V7 M4 10 H20" /></> },
-    { href: `${home}#board`, label: t.tabs.myGames, active: false, icon: <path d="M12 20 C5 15 3 12 3 8.5 C3 6 5 4 7.5 4 C9.5 4 11 5 12 6.5 C13 5 14.5 4 16.5 4 C19 4 21 6 21 8.5 C21 12 19 15 12 20 Z" /> },
+    {
+      href: home,
+      label: t.tabs.home,
+      active: isHome,
+      icon: <path d="M4 11 L12 4 L20 11 V20 H14 V14 H10 V20 H4 Z" />,
+    },
+    {
+      href: `${home}#new`,
+      label: t.tabs.browse,
+      active: false,
+      icon: (
+        <>
+          <rect x="4" y="4" width="7" height="7" rx="2" />
+          <rect x="13" y="4" width="7" height="7" rx="2" />
+          <rect x="4" y="13" width="7" height="7" rx="2" />
+          <rect x="13" y="13" width="7" height="7" rx="2" />
+        </>
+      ),
+    },
+    {
+      href: `${home}#daily`,
+      label: t.tabs.daily,
+      active: false,
+      icon: (
+        <>
+          <rect x="4" y="5" width="16" height="15" rx="3" />
+          <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
+        </>
+      ),
+    },
+    {
+      href: localePath(locale, "me/"),
+      label: t.tabs.myGames,
+      active: path.replace(/\/$/, "").endsWith("/me"),
+      icon: (
+        <path d="M12 20 C5 15 3 12 3 8.5 C3 6 5 4 7.5 4 C9.5 4 11 5 12 6.5 C13 5 14.5 4 16.5 4 C19 4 21 6 21 8.5 C21 12 19 15 12 20 Z" />
+      ),
+    },
   ];
 
   return (
     <nav className={s.tabBar} aria-label={t.tabs.home}>
       {items.map((it) => (
-        <Link key={it.label} href={it.href} className={s.tab} aria-current={it.active ? "page" : undefined}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <Link
+          key={it.label}
+          href={it.href}
+          className={s.tab}
+          aria-current={it.active ? "page" : undefined}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             {it.icon}
           </svg>
           {it.label}

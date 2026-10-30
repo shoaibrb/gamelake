@@ -8,7 +8,15 @@ export function gameHref(locale: Locale, game: Game) {
   return localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`);
 }
 
-export function GameCard({ game, locale, badge }: { game: Game; locale: Locale; badge?: string }) {
+export function GameCard({
+  game,
+  locale,
+  badge,
+}: {
+  game: Game;
+  locale: Locale;
+  badge?: string;
+}) {
   return (
     <Link href={gameHref(locale, game)} className={s.card}>
       <div className={s.thumb}>

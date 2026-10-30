@@ -1,0 +1,343 @@
+/**
+ * Cloud side of the player's profile. Everything here is best-effort: if the
+ * API is unreachable the games keep working exactly as before on the device.
+ */
+import {
+  loadProfile,
+  saveProfileLocal,
+  type Hat,
+  type Profile,
+} from "@/games/shared/profile";
+
+export type AccountUser = {
+  id: string;
+  name: string;
+  username: string | null;
+  claimed: boolean;
+  hat: string;
+  level: number;
+};
+type Stored = { token: string; user: AccountUser };
+type Pending = {
+  game: string;
+  mode: string;
+  score: number;
+  won: boolean;
+  day?: string | null;
+};
+
+const KEY = "gl-account";
+const QUEUE = "gl-score-queue";
+export const ACCOUNT_EVENT = "gl-account";
+export const SCORE_EVENT = "gl-score";
+
+/** Games that have leaderboards: best score, or wins against Hop. */
+export const scoreGames = [
+  "minesweeper",
+  "sudoku",
+  "wordsearch",
+  "crossword",
+  "snake",
+] as const;
+export const vsGames = ["tictactoe", "connect4", "chess"] as const;
+const boardGames = new Set<string>([...scoreGames, ...vsGames]);
+
+let offline = false;
+let guestPromise: Promise<Stored | null> | null = null;
+let pushTimer: ReturnType<typeof setTimeout> | null = null;
+
+function read<T>(k: string): T | null {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+function write(k: string, v: unknown) {
+  try {
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+export function getAccount(): Stored | null {
+  return read<Stored>(KEY);
+}
+function setAccount(a: Stored | null) {
+  write(KEY, a);
+  if (typeof window !== "undefined")
+    window.dispatchEvent(new Event(ACCOUNT_EVENT));
+}
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+  ) {
+    super(code);
+  }
+}
+
+export async function api<T>(
+  path: string,
+  init: { method?: string; body?: unknown; auth?: boolean } = {},
+): Promise<T> {
+  const headers: Record<string, string> = {
+    "content-type": "application/json",
+  };
+  const acc = getAccount();
+  if (init.auth !== false && acc) headers.authorization = `Bearer ${acc.token}`;
+  let res: Response;
+  try {
+    res = await fetch(`/api/${path}`, {
+      method: init.method ?? "GET",
+      headers,
+      body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    });
+  } catch {
+    throw new ApiError(0, "network");
+  }
+  let data: unknown = null;
+  try {
+    data = await res.json();
+  } catch {
+    /* not json: the API isn't deployed here */
+  }
+  if (!res.ok || data === null) {
+    const code = (data as { error?: string } | null)?.error ?? "offline";
+    if (res.status === 503 || data === null) offline = true;
+    if (res.status === 401 && code === "no_session") setAccount(null);
+    throw new ApiError(res.status, code);
+  }
+  return data as T;
+}
+
+export const isOffline = () => offline;
+
+/** Make sure this device has a session, creating a silent guest the first time. */
+export async function ensureSession(): Promise<Stored | null> {
+  const acc = getAccount();
+  if (acc) return acc;
+  if (offline) return null;
+  guestPromise ??= api<{ token: string; user: AccountUser }>("guest", {
+    method: "POST",
+    auth: false,
+  })
+    .then((r) => {
+      const a = { token: r.token, user: r.user };
+      setAccount(a);
+      pushProfileSoon(0);
+      return a;
+    })
+    .catch(() => null)
+    .finally(() => {
+      guestPromise = null;
+    });
+  return guestPromise;
+}
+
+/** Called by recordGame: queue the result and send it. */
+export function afterGame(
+  difficulty: string,
+  r: { won: boolean; score: number; daily?: string | null },
+) {
+  if (typeof window === "undefined") return;
+  // minesweeper predates the "game-mode" naming
+  const [game, mode] = difficulty.includes("-")
+    ? (difficulty.split("-", 2) as [string, string])
+    : ["minesweeper", difficulty];
+  if (!boardGames.has(game) || mode === "2p") return;
+  const item: Pending = {
+    game,
+    mode: r.daily ? "daily" : mode,
+    score: Math.max(0, Math.round(r.score)),
+    won: r.won,
+    day: r.daily ?? null,
+  };
+  const q = read<Pending[]>(QUEUE) ?? [];
+  q.push(item);
+  write(QUEUE, q.slice(-50));
+  void flushScores();
+}
+
+let flushing = false;
+export async function flushScores() {
+  if (flushing) return;
+  flushing = true;
+  try {
+    const acc = await ensureSession();
+    if (!acc) return;
+    let q = read<Pending[]>(QUEUE) ?? [];
+    while (q.length) {
+      try {
+        await api("score", { method: "POST", body: q[0] });
+      } catch (e) {
+        // drop invalid items, keep the rest for later on network trouble
+        if (
+          e instanceof ApiError &&
+          e.status >= 400 &&
+          e.status < 500 &&
+          e.status !== 401 &&
+          e.status !== 429
+        ) {
+          /* fallthrough: discard */
+        } else break;
+      }
+      q = q.slice(1);
+      write(QUEUE, q);
+    }
+    window.dispatchEvent(new Event(SCORE_EVENT));
+  } finally {
+    flushing = false;
+  }
+}
+
+/** Debounced upload of the local profile. */
+export function pushProfileSoon(delay = 1500) {
+  if (typeof window === "undefined" || offline || !getAccount()) return;
+  if (pushTimer) clearTimeout(pushTimer);
+  pushTimer = setTimeout(() => {
+    const acc = getAccount();
+    if (!acc) return;
+    api<{ hat: string; level: number }>("profile", {
+      method: "PUT",
+      body: { profile: loadProfile() },
+    })
+      .then((r) => {
+        const cur = getAccount();
+        if (cur && (cur.user.hat !== r.hat || cur.user.level !== r.level))
+          setAccount({
+            ...cur,
+            user: { ...cur.user, hat: r.hat, level: r.level },
+          });
+      })
+      .catch(() => {});
+  }, delay);
+}
+
+/** Combine two profiles without losing progress from either device. */
+export function mergeProfiles(a: Profile, b: Partial<Profile> | null): Profile {
+  if (!b) return a;
+  const m: Profile = { ...a };
+  for (const k of [
+    "xp",
+    "wins",
+    "losses",
+    "bestStreak",
+    "dailyBestStreak",
+  ] as const)
+    m[k] = Math.max(a[k] ?? 0, Number(b[k] ?? 0));
+  m.hats = Array.from(
+    new Set<Hat>([...(a.hats ?? []), ...((b.hats ?? []) as Hat[])]),
+  );
+  if (b.hat && m.hats.includes(b.hat as Hat) && a.hat === "none")
+    m.hat = b.hat as Hat;
+  m.bestScore = { ...(b.bestScore ?? {}) };
+  for (const [k, v] of Object.entries(a.bestScore ?? {}))
+    m.bestScore[k] = Math.max(v, m.bestScore[k] ?? 0);
+  if ((b.dailyLast ?? "") > (a.dailyLast ?? "")) {
+    m.dailyLast = b.dailyLast ?? null;
+    m.dailyStreak = b.dailyStreak ?? 0;
+  }
+  if (b.id) m.id = b.id;
+  return m;
+}
+
+export async function refreshMe() {
+  const acc = getAccount();
+  if (!acc) return null;
+  const r = await api<{ user: AccountUser; profile: Partial<Profile> | null }>(
+    "me",
+  );
+  setAccount({ ...acc, user: r.user });
+  if (r.profile) {
+    saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
+    pushProfileSoon();
+  }
+  return r.user;
+}
+
+export async function rename(name: string) {
+  const r = await api<{ user: AccountUser }>("me", {
+    method: "PATCH",
+    body: { name },
+  });
+  const acc = getAccount();
+  if (acc) setAccount({ ...acc, user: r.user });
+}
+
+/** Turn the current guest into a real account. */
+export async function claim(username: string, password: string) {
+  await ensureSession();
+  const r = await api<{ user: AccountUser }>("register", {
+    method: "POST",
+    body: { username, password },
+  });
+  const acc = getAccount();
+  if (acc) setAccount({ ...acc, user: r.user });
+}
+
+export async function login(username: string, password: string) {
+  const r = await api<{
+    token: string;
+    user: AccountUser;
+    profile: Partial<Profile> | null;
+  }>("login", { method: "POST", body: { username, password }, auth: false });
+  saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
+  setAccount({ token: r.token, user: r.user });
+  pushProfileSoon(0);
+  void flushScores();
+}
+
+export async function logout() {
+  try {
+    await api("logout", { method: "POST" });
+  } catch {
+    /* already gone */
+  }
+  setAccount(null);
+}
+
+export async function deleteAccount() {
+  await api("me", { method: "DELETE" });
+  setAccount(null);
+}
+
+export type BoardRow = {
+  rank: number;
+  name: string;
+  hat: string;
+  level: number;
+  value: number;
+  me: boolean;
+};
+export type Board = {
+  kind: "score" | "wins";
+  rows: BoardRow[];
+  me: { rank: number; value: number } | null;
+};
+
+export function leaderboard(
+  game: string,
+  mode: string,
+  period: string,
+  day: string,
+) {
+  const q = new URLSearchParams({ game, mode, period, day });
+  return api<Board>(`leaderboard?${q}`);
+}
+
+export type History = {
+  recent: {
+    game: string;
+    mode: string;
+    score: number;
+    won: number;
+    at: number;
+  }[];
+  totals: { game: string; played: number; won: number; best: number }[];
+};
+export const history = () => api<History>("history");

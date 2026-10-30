@@ -1,6 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getDictionary, localeNames, locales, localePath, type Locale } from "@/lib/i18n";
+import {
+  getDictionary,
+  localeNames,
+  locales,
+  localePath,
+  type Locale,
+} from "@/lib/i18n";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import s from "./site.module.css";
@@ -9,8 +15,20 @@ export function LogoMark({ size = 40 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
       <rect width="64" height="64" rx="18" fill="#C8F53B" />
-      <path d="M26 12 L48 25 L26 38 Z" fill="#0A1F2B" stroke="#0A1F2B" strokeWidth="5" strokeLinejoin="round" />
-      <path d="M10 51 q5.5 -5 11 0 t11 0 t11 0 t11 0" fill="none" stroke="#0A1F2B" strokeWidth="4.5" strokeLinecap="round" />
+      <path
+        d="M26 12 L48 25 L26 38 Z"
+        fill="#0A1F2B"
+        stroke="#0A1F2B"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 51 q5.5 -5 11 0 t11 0 t11 0 t11 0"
+        fill="none"
+        stroke="#0A1F2B"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -24,12 +42,21 @@ type ShellProps = {
   children: ReactNode;
 };
 
-export function SiteShell({ locale, alternates, compact, children }: ShellProps) {
+export function SiteShell({
+  locale,
+  alternates,
+  compact,
+  children,
+}: ShellProps) {
   const t = getDictionary(locale);
   return (
     <>
       <header className={`${s.header} ${compact ? s.headerCompact : ""}`}>
-        <Link href={localePath(locale)} className={s.logo} aria-label="GameLake home">
+        <Link
+          href={localePath(locale)}
+          className={s.logo}
+          aria-label="GameLake home"
+        >
           <LogoMark />
           <span className={s.wordmark}>gamelake</span>
         </Link>
@@ -37,21 +64,45 @@ export function SiteShell({ locale, alternates, compact, children }: ShellProps)
           <label htmlFor="q" className="sr-only">
             {t.searchLabel}
           </label>
-          <svg className={s.searchIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
+          <svg
+            className={s.searchIcon}
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="var(--ink-muted)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20 L16 16" />
           </svg>
-          <input id="q" name="q" type="search" className={s.searchInput} placeholder={t.searchPlaceholder} />
+          <input
+            id="q"
+            name="q"
+            type="search"
+            className={s.searchInput}
+            placeholder={t.searchPlaceholder}
+          />
         </form>
         <nav className={s.nav} aria-label="Main">
           <Link href={`${localePath(locale)}#new`}>{t.nav.new}</Link>
           <Link href={`${localePath(locale)}#daily`}>{t.nav.daily}</Link>
           <Link href={`${localePath(locale)}#board`}>{t.nav.board}</Link>
+          <Link href={localePath(locale, "me/")}>{t.nav.myGames}</Link>
         </nav>
         <InstallCard t={t.install} compact />
         <nav className={s.langSelect} aria-label="Language">
           {locales.map((l) => (
-            <Link key={l} href={alternates[l]} className={s.langLink} aria-current={l === locale ? "true" : undefined} hrefLang={l} lang={l}>
+            <Link
+              key={l}
+              href={alternates[l]}
+              className={s.langLink}
+              aria-current={l === locale ? "true" : undefined}
+              hrefLang={l}
+              lang={l}
+            >
               {l.toUpperCase()}
               <span className="sr-only"> {localeNames[l]}</span>
             </Link>
@@ -65,7 +116,9 @@ export function SiteShell({ locale, alternates, compact, children }: ShellProps)
           <div>
             <span className={s.wordmark}>gamelake</span>
             <p className={s.muted}>{t.tagline}</p>
-            <span className={s.build}>build {process.env.NEXT_PUBLIC_BUILD}</span>
+            <span className={s.build}>
+              build {process.env.NEXT_PUBLIC_BUILD}
+            </span>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
             <a href="#about">{t.footer.about}</a>
