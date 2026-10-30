@@ -1,0 +1,189 @@
+import type { Locale } from "@/lib/i18n";
+import { hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
+import { themes, type Theme } from "./words";
+
+export type Difficulty = "easy" | "medium" | "hard";
+
+/** Direction as [dRow, dCol]. */
+export type Dir = [number, number];
+const RIGHT: Dir = [0, 1];
+const DOWN: Dir = [1, 0];
+const DOWN_RIGHT: Dir = [1, 1];
+const UP_RIGHT: Dir = [-1, 1];
+const BACKWARDS: Dir[] = [
+  [0, -1],
+  [-1, 0],
+  [-1, -1],
+  [1, -1],
+];
+
+export const configs: Record<Difficulty, { size: number; words: number; dirs: Dir[] }> = {
+  easy: { size: 8, words: 6, dirs: [RIGHT, DOWN] },
+  medium: { size: 10, words: 8, dirs: [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT] },
+  hard: { size: 12, words: 11, dirs: [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT, ...BACKWARDS] },
+};
+
+export type Placement = { word: string; cells: number[] };
+export type Puzzle = { size: number; letters: string[]; words: Placement[]; theme: { id: string; name: string } };
+
+/** Split into letters (all our letters are single precomposed code points). */
+export const lettersOf = (w: string) => Array.from(w);
+
+function shuffle<T>(a: T[], rand: () => number): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function tryPlace(grid: (string | null)[], size: number, word: string, dirs: Dir[], rand: () => number): number[] | null {
+  const L = lettersOf(word);
+  const spots: { cells: number[]; overlap: number }[] = [];
+  for (const [dr, dc] of dirs) {
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const er = r + dr * (L.length - 1);
+        const ec = c + dc * (L.length - 1);
+        if (er < 0 || er >= size || ec < 0 || ec >= size) continue;
+        const cells: number[] = [];
+        let overlap = 0;
+        let ok = true;
+        for (let k = 0; k < L.length; k++) {
+          const i = (r + dr * k) * size + c + dc * k;
+          const g = grid[i];
+          if (g !== null && g !== L[k]) {
+            ok = false;
+            break;
+          }
+          if (g !== null) overlap++;
+          cells.push(i);
+        }
+        if (ok && overlap < L.length) spots.push({ cells, overlap });
+      }
+    }
+  }
+  if (!spots.length) return null;
+  // Prefer some crossings for a tighter, nicer-looking grid, but stay random.
+  shuffle(spots, rand);
+  spots.sort((a, b) => (b.overlap > 0 ? 1 : 0) - (a.overlap > 0 ? 1 : 0) || 0);
+  const pickFrom = rand() < 0.4 ? spots : spots.slice(Math.floor(spots.length / 3));
+  return pickFrom[Math.floor(rand() * pickFrom.length)].cells;
+}
+
+export function generate(locale: Locale, d: Difficulty, rand: () => number = Math.random, themeIndex?: number): Puzzle {
+  const cfg = configs[d];
+  const list = themes[locale];
+  const theme: Theme = list[themeIndex ?? Math.floor(rand() * list.length)];
+  const pool = shuffle(
+    theme.words.filter((w) => lettersOf(w).length <= cfg.size),
+    rand,
+  );
+  // Filler letters drawn from the language's own word lists: natural letter mix.
+  const filler = list.flatMap((t) => t.words.flatMap(lettersOf));
+
+  let best: Puzzle | null = null;
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const grid: (string | null)[] = new Array(cfg.size * cfg.size).fill(null);
+    const words: Placement[] = [];
+    const chosen = shuffle(pool.slice(), rand)
+      .slice(0, cfg.words + 3)
+      .sort((a, b) => lettersOf(b).length - lettersOf(a).length);
+    for (const w of chosen) {
+      if (words.length >= cfg.words) break;
+      const cells = tryPlace(grid, cfg.size, w, cfg.dirs, rand);
+      if (!cells) continue;
+      lettersOf(w).forEach((ch, k) => (grid[cells[k]] = ch));
+      words.push({ word: w, cells });
+    }
+    const letters = grid.map((g) => g ?? filler[Math.floor(rand() * filler.length)]);
+    const p: Puzzle = { size: cfg.size, letters, words, theme: { id: theme.id, name: theme.name } };
+    if (words.length === cfg.words && !hasAccidentalDuplicates(p)) return p;
+    if (!best || words.length > best.words.length) best = p;
+  }
+  return best!;
+}
+
+/** A target word showing up twice (e.g. filler spelling it again) would confuse players. */
+function hasAccidentalDuplicates(p: Puzzle): boolean {
+  const all: Dir[] = [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT, ...BACKWARDS];
+  for (const pl of p.words) {
+    const L = lettersOf(pl.word);
+    let count = 0;
+    for (const [dr, dc] of all) {
+      for (let r = 0; r < p.size; r++) {
+        for (let c = 0; c < p.size; c++) {
+          let ok = true;
+          for (let k = 0; k < L.length && ok; k++) {
+            const rr = r + dr * k;
+            const cc = c + dc * k;
+            if (rr < 0 || rr >= p.size || cc < 0 || cc >= p.size || p.letters[rr * p.size + cc] !== L[k]) ok = false;
+          }
+          if (ok) count++;
+        }
+      }
+    }
+    // palindromes match twice from the same cells; anything more is a real duplicate
+    const pal = L.join("") === [...L].reverse().join("");
+    if (count > (pal ? 2 : 1)) return true;
+  }
+  return false;
+}
+
+export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
+  const rand = mulberry32(hashSeed(`gamelake-ws-${locale}-${key}`));
+  return generate(locale, "medium", rand);
+}
+
+/** Cells on the straight line from a to b, or null if not a straight 8-way line. */
+export function lineCells(size: number, a: number, b: number): number[] | null {
+  const ar = Math.floor(a / size);
+  const ac = a % size;
+  const br = Math.floor(b / size);
+  const bc = b % size;
+  const dr = Math.sign(br - ar);
+  const dc = Math.sign(bc - ac);
+  const n = Math.max(Math.abs(br - ar), Math.abs(bc - ac));
+  if (!(ar === br || ac === bc || Math.abs(br - ar) === Math.abs(bc - ac))) return null;
+  return Array.from({ length: n + 1 }, (_, k) => (ar + dr * k) * size + ac + dc * k);
+}
+
+/** Snap a drag (start cell + fractional pointer position in cells) to the nearest 8-way line. */
+export function snapLine(size: number, start: number, row: number, col: number): number[] {
+  const sr = Math.floor(start / size);
+  const sc = start % size;
+  const dy = row - (sr + 0.5);
+  const dx = col - (sc + 0.5);
+  if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return [start];
+  const ang = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+  const dirs: Dir[] = [
+    [0, 1],
+    [1, 1],
+    [1, 0],
+    [1, -1],
+    [0, -1],
+    [-1, -1],
+    [-1, 0],
+    [-1, 1],
+  ];
+  const [ddr, ddc] = dirs[(ang + 8) % 8];
+  const dist = Math.round(ddr && ddc ? (Math.abs(dx) + Math.abs(dy)) / 2 : Math.max(Math.abs(dx), Math.abs(dy)));
+  const out = [start];
+  for (let k = 1; k <= dist; k++) {
+    const r = sr + ddr * k;
+    const c = sc + ddc * k;
+    if (r < 0 || r >= size || c < 0 || c >= size) break;
+    out.push(r * size + c);
+  }
+  return out;
+}
+
+/** Index of the unfound word whose cells match the selection (either direction), or -1. */
+export function matchWord(p: Puzzle, found: boolean[], sel: number[]): number {
+  if (sel.length < 2) return -1;
+  const fwd = sel.join(",");
+  const rev = [...sel].reverse().join(",");
+  return p.words.findIndex((w, k) => !found[k] && (w.cells.join(",") === fwd || w.cells.join(",") === rev));
+}
+
+export { todayKey };
