@@ -71,3 +71,41 @@
     padding: 6px;
   }
 }
+
+/* "How to play" card */
+.coach {
+  width: min(380px, 100%);
+  text-align: left;
+}
+.coachTitle {
+  margin: 4px 0 2px;
+  font: 800 26px var(--font-display);
+  text-align: center;
+}
+.coachSteps {
+  margin: 4px 0 12px;
+  padding-left: 1.3em;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.coachSteps li::marker {
+  color: var(--splash-text);
+  font-weight: 800;
+}
+.coachBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 15px var(--font-sans);
+  vertical-align: middle;
+  cursor: pointer;
+}

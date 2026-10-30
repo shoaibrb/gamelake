@@ -44,12 +44,32 @@ type Props = {
   end: EndCard | null;
   below?: ReactNode;
   help: string;
+  /** "How to play" card shown the first time someone opens this game, and from the ? button. */
+  coach?: { id: string; title: string; steps: string[]; ok: string };
 };
 
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
   const [muted, setMutedState] = useState(false);
+  const [coachOpen, setCoachOpen] = useState(false);
+  const coachKey = p.coach ? `gl-coach-${p.coach.id}` : "";
+  useEffect(() => {
+    if (!coachKey) return;
+    try {
+      if (!localStorage.getItem(coachKey)) setCoachOpen(true);
+    } catch {
+      /* storage unavailable */
+    }
+  }, [coachKey]);
+  const closeCoach = () => {
+    setCoachOpen(false);
+    try {
+      localStorage.setItem(coachKey, "1");
+    } catch {
+      /* storage unavailable */
+    }
+  };
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
 
@@ -126,6 +146,23 @@ export function GameShell(p: Props) {
         {p.children}
         {p.overlay}
 
+        {coachOpen && p.coach && !p.end && (
+          <div className={ms.end} role="dialog" aria-label={p.coach.title}>
+            <div className={`${ms.card} ${s.coach}`}>
+              <Mascot mood="happy" size={88} hat={hat} />
+              <h2 className={s.coachTitle}>{p.coach.title}</h2>
+              <ol className={s.coachSteps}>
+                {p.coach.steps.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ol>
+              <button type="button" className={ms.play} onClick={closeCoach} autoFocus>
+                {p.coach.ok}
+              </button>
+            </div>
+          </div>
+        )}
+
         {p.end && p.profile && (
           <div className={ms.end} role="dialog" aria-label={p.end.title}>
             <div className={ms.card} data-result={p.end.result === "won" ? "won" : "lost"}>
@@ -185,7 +222,14 @@ export function GameShell(p: Props) {
       {p.below}
 
       <div className={ms.footerRow}>
-        <p className={ms.hint}>{p.help}</p>
+        <p className={ms.hint}>
+          {p.coach && (
+            <button type="button" className={s.coachBtn} onClick={() => setCoachOpen(true)} aria-label={p.coach.title}>
+              ?
+            </button>
+          )}
+          {p.help}
+        </p>
         <div className={ms.audio}>
           <button
             type="button"

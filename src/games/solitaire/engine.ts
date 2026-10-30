@@ -189,7 +189,7 @@ function key(s: State) {
 }
 
 /** Foundation moves that can never hurt (classic "safe" rule). */
-function safeAuto(s: State): State {
+export function safeAuto(s: State): State {
   let changed = true;
   while (changed) {
     changed = false;
@@ -234,12 +234,19 @@ export function solve(start: State, budget = 200_000): { solved: boolean; nodes:
     if (seen.has(k)) continue;
     seen.add(k);
     if (++nodes > budget) return { solved: false, nodes };
-    const next: State[] = [];
-    const push = (m: Move) => next.push(safeAuto(apply(s, m).s));
+    const next = candidates(s).map((m) => safeAuto(apply(s, m).s));
+    stack.push(...next);
+  }
+  return { solved: false, nodes };
+}
+
+/** Moves worth trying, lowest priority first (the solver pops from the end). */
+export function candidates(s: State): Move[] {
+  const out: Move[] = [];
     // draw / recycle last (lowest priority, pushed first)
-    if (s.stock.length || s.waste.length) push({ draw: true });
+    if (s.stock.length || s.waste.length) out.push({ draw: true });
     // waste to tableau
-    if (s.waste.length) for (let u = 0; u < 7; u++) if (canMove(s, { k: "waste", i: 0 }, s.waste.length - 1, { k: "tab", i: u })) push({ from: { k: "waste", i: 0 }, to: { k: "tab", i: u }, n: 1 });
+    if (s.waste.length) for (let u = 0; u < 7; u++) if (canMove(s, { k: "waste", i: 0 }, s.waste.length - 1, { k: "tab", i: u })) out.push({ from: { k: "waste", i: 0 }, to: { k: "tab", i: u }, n: 1 });
     // tableau to tableau: whole face-up runs that reveal a card or move a king to an empty column
     for (let t = 0; t < 7; t++) {
       const p = s.tab[t];
@@ -248,21 +255,35 @@ export function solve(start: State, budget = 200_000): { solved: boolean; nodes:
       for (let u = 0; u < 7; u++) {
         if (u === t) continue;
         if (!s.tab[u].length && first === 0) continue; // pointless
-        if (canMove(s, { k: "tab", i: t }, first, { k: "tab", i: u })) push({ from: { k: "tab", i: t }, to: { k: "tab", i: u }, n: p.length - first });
+        if (canMove(s, { k: "tab", i: t }, first, { k: "tab", i: u })) out.push({ from: { k: "tab", i: t }, to: { k: "tab", i: u }, n: p.length - first });
       }
       // partial run moves that let the uncovered card go home
       for (let j = first + 1; j < p.length; j++) {
         if (foundationFor(s, p[j - 1]) < 0) continue;
-        for (let u = 0; u < 7; u++) if (u !== t && s.tab[u].length && canMove(s, { k: "tab", i: t }, j, { k: "tab", i: u })) push({ from: { k: "tab", i: t }, to: { k: "tab", i: u }, n: p.length - j });
+        for (let u = 0; u < 7; u++) if (u !== t && s.tab[u].length && canMove(s, { k: "tab", i: t }, j, { k: "tab", i: u })) out.push({ from: { k: "tab", i: t }, to: { k: "tab", i: u }, n: p.length - j });
       }
     }
     // anything to a foundation (highest priority, pushed last)
-    if (s.waste.length && foundationFor(s, top(s.waste)) >= 0) push({ from: { k: "waste", i: 0 }, to: { k: "found", i: foundationFor(s, top(s.waste)) }, n: 1 });
+    if (s.waste.length && foundationFor(s, top(s.waste)) >= 0) out.push({ from: { k: "waste", i: 0 }, to: { k: "found", i: foundationFor(s, top(s.waste)) }, n: 1 });
     for (let t = 0; t < 7; t++) {
       const p = s.tab[t];
-      if (p.length && foundationFor(s, top(p)) >= 0) push({ from: { k: "tab", i: t }, to: { k: "found", i: foundationFor(s, top(p)) }, n: 1 });
+      if (p.length && foundationFor(s, top(p)) >= 0) out.push({ from: { k: "tab", i: t }, to: { k: "found", i: foundationFor(s, top(p)) }, n: 1 });
     }
-    stack.push(...next);
+  return out;
+}
+
+/**
+ * A hint that keeps the game winnable: try each sensible move, best first, and
+ * return the first one from which the solver still finds a win.
+ * "lost" means no winning line was found from here (usually: undo a few moves).
+ */
+export function winningHint(s: State, budget = 120_000): Move | "lost" | null {
+  if (won(s)) return null;
+  const moves = candidates(s).reverse();
+  const per = Math.max(4000, Math.floor(budget / Math.max(1, moves.length)));
+  for (const m of moves) {
+    const next = safeAuto(apply(s, m).s);
+    if (won(next) || canAutoFinish(next) || solve(next, per).solved) return m;
   }
-  return { solved: false, nodes };
+  return "lost";
 }

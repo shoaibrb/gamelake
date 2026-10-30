@@ -13,7 +13,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { apply, bestTarget, canAutoFinish, canMove, deal, foundationFor, hint as findHint, pickable, won, type Move, type Pile, type State } from "./engine";
+import { apply, bestTarget, canAutoFinish, canMove, deal, foundationFor, pickable, safeAuto, won, type Move, type Pile, type State } from "./engine";
 import seeds from "./seeds.json";
 import { solStrings } from "./strings";
 import s from "./solitaire.module.css";
@@ -192,8 +192,16 @@ export function Solitaire({ locale }: { locale: Locale }) {
     (m: Move) => {
       if (!state || status === "won") return false;
       unlock();
-      const { s: next, flipped } = apply(state, m);
+      const applied = apply(state, m);
+      const next = applied.s;
+      const flipped = applied.flipped;
       let gain = 0;
+      // Easy and the Daily send cards home by themselves once they can't be needed any more
+      if ((mode === "easy" || mode === "daily") && !("draw" in m && !state.stock.length)) {
+        const before = next.found.reduce((a, p) => a + p.length, 0);
+        safeAuto(next);
+        gain += (next.found.reduce((a, p) => a + p.length, 0) - before) * 10;
+      }
       if ("draw" in m) {
         if (!state.stock.length) gain = state.draw === 1 ? -20 : 0;
         sfx.tap();
@@ -225,7 +233,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       else if (canAutoFinish(next) && !canAutoFinish(state)) say("happy", t.hop.finish);
       return true;
     },
-    [state, status, moves, score, finish, say, t.hop],
+    [state, status, moves, score, finish, say, t.hop, mode],
   );
 
   // auto-finish: send every card home, one at a time
@@ -258,20 +266,28 @@ export function Solitaire({ locale }: { locale: Locale }) {
     sfx.unflag();
   };
 
+  // Hint asks the solver (in a background worker) for a move that keeps the deal winnable
+  const hintWorker = useRef<Worker | null>(null);
+  const hintId = useRef(0);
+  useEffect(() => () => hintWorker.current?.terminate(), []);
   const showHint = () => {
-    if (!state) return;
-    const m = findHint(state);
-    if (!m) {
-      say("nervous", t.hop.stuck);
-      return;
-    }
-    if ("draw" in m) {
-      setHintCards(state.stock.length ? [state.stock[state.stock.length - 1]] : state.waste.slice(-1));
-      return;
-    }
-    const src = m.from.k === "tab" ? state.tab[m.from.i].slice(-m.n) : m.from.k === "waste" ? state.waste.slice(-1) : state.found[m.from.i].slice(-1);
-    const dst = m.to.k === "tab" ? state.tab[m.to.i].slice(-1) : state.found[m.to.i].slice(-1);
-    setHintCards([...src, ...dst]);
+    if (!state || status === "won") return;
+    if (!hintWorker.current) hintWorker.current = new Worker(new URL("./hint.worker.ts", import.meta.url));
+    const id = ++hintId.current;
+    const asked = state;
+    say("think", t.hop.thinking);
+    hintWorker.current.onmessage = (e: MessageEvent<{ id: number; res: Move | "lost" | null }>) => {
+      if (e.data.id !== hintId.current) return;
+      const m = e.data.res;
+      if (m === "lost") return say("nervous", t.hop.lost);
+      if (!m) return;
+      say("idle", t.hop.start);
+      if ("draw" in m) return setHintCards(asked.stock.length ? [asked.stock[asked.stock.length - 1]] : asked.waste.slice(-1));
+      const src = m.from.k === "tab" ? asked.tab[m.from.i].slice(-m.n) : m.from.k === "waste" ? asked.waste.slice(-1) : asked.found[m.from.i].slice(-1);
+      const dst = m.to.k === "tab" ? asked.tab[m.to.i].slice(-1) : asked.found[m.to.i].slice(-1);
+      setHintCards([...src, ...dst]);
+    };
+    hintWorker.current.postMessage({ id, state });
   };
 
   // ---- table geometry ----
@@ -422,6 +438,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       progress={Math.round((homeCount / 52) * 100)}
       end={end}
       help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
+      coach={{ id: "solitaire", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       below={
         <div className={sh.controls}>
           <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>

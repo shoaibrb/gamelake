@@ -124,7 +124,7 @@
   }
 }
 .hinted {
-  animation: hinted 0.7s ease-in-out 2;
+  animation: hinted 0.7s ease-in-out 3;
 }
 @keyframes hinted {
   50% {

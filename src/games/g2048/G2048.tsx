@@ -280,6 +280,7 @@ export function G2048({ locale }: { locale: Locale }) {
       progress={Math.min(100, Math.round((Math.log2(Math.max(2, maxTile(state))) / 11) * 100))}
       end={end}
       help={t.help}
+      coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       below={
         <div className={sh.controls}>
           {CAN_UNDO[mode] && (
