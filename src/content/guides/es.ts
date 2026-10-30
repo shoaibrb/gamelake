@@ -168,7 +168,7 @@ const es: GuideSet = {
         "Completa la cuadrícula de 9×9 de modo que cada fila, cada columna y cada caja de 3×3 contenga los números del 1 al 9 una sola vez.",
         "Toca una casilla y después un número para colocarlo. En el ordenador también puedes usar las flechas y las teclas del 1 al 9.",
         "Activa Notas para apuntar los candidatos mientras piensas.",
-        "Cada número equivocado te quita una vida, y tienes tres. Las pistas te explican el siguiente paso lógico en lugar de darte la respuesta sin más.",
+        "Cada número equivocado te quita una vida, y tienes tres. ¿Atascado? Toca Enséñame: Hop marca los números que debes mirar, ilumina la casilla que toca rellenar y te explica por qué, así aprendes el truco en lugar de recibir la respuesta sin más.",
       ],
       tips: [
         "Primero repasa cada número del 1 al 9 caja por caja: estos \"únicos ocultos\" bastan para resolver casi todos los sudokus fáciles.",

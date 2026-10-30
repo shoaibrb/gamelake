@@ -168,7 +168,7 @@ const pt: GuideSet = {
         "Preencha a grade 9×9 de modo que cada linha, cada coluna e cada caixa 3×3 tenha os números de 1 a 9, sem repetir nenhum.",
         "Toque num quadrado e depois num número para colocá-lo. No computador, dá para usar as setas e as teclas de 1 a 9.",
         "Ative as Notas para anotar os candidatos enquanto pensa.",
-        "Cada número errado custa uma vida, e você tem três. A Dica explica o próximo passo lógico em vez de só preencher a resposta.",
+        "Cada número errado custa uma vida, e você tem três. Travou? Toque em Me ensina: o Hop marca os números para olhar, ilumina o quadrado a preencher e explica o porquê, então você aprende o truque em vez de só receber a resposta.",
       ],
       tips: [
         "Primeiro, percorra as caixas procurando cada número de 1 a 9: esses únicos escondidos resolvem a maioria dos jogos no Fácil.",

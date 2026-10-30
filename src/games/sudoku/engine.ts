@@ -11,17 +11,25 @@ export type Grid = number[];
 export const ALL = 0x1ff;
 export const rowOf = (i: number) => Math.floor(i / 9);
 export const colOf = (i: number) => i % 9;
-export const boxOf = (i: number) => Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
+export const boxOf = (i: number) =>
+  Math.floor(rowOf(i) / 3) * 3 + Math.floor(colOf(i) / 3);
 
 /** The 27 units (9 rows, 9 cols, 9 boxes) as cell index lists. */
 export const UNITS: number[][] = (() => {
   const u: number[][] = [];
-  for (let r = 0; r < 9; r++) u.push(Array.from({ length: 9 }, (_, c) => r * 9 + c));
-  for (let c = 0; c < 9; c++) u.push(Array.from({ length: 9 }, (_, r) => r * 9 + c));
+  for (let r = 0; r < 9; r++)
+    u.push(Array.from({ length: 9 }, (_, c) => r * 9 + c));
+  for (let c = 0; c < 9; c++)
+    u.push(Array.from({ length: 9 }, (_, r) => r * 9 + c));
   for (let b = 0; b < 9; b++) {
     const r0 = Math.floor(b / 3) * 3;
     const c0 = (b % 3) * 3;
-    u.push(Array.from({ length: 9 }, (_, k) => (r0 + Math.floor(k / 3)) * 9 + c0 + (k % 3)));
+    u.push(
+      Array.from(
+        { length: 9 },
+        (_, k) => (r0 + Math.floor(k / 3)) * 9 + c0 + (k % 3),
+      ),
+    );
   }
   return u;
 })();
@@ -29,7 +37,8 @@ export const UNITS: number[][] = (() => {
 /** Every cell's 20 peers (same row, column or box). */
 export const PEERS: number[][] = Array.from({ length: 81 }, (_, i) => {
   const s = new Set<number>();
-  for (const u of UNITS) if (u.includes(i)) u.forEach((j) => j !== i && s.add(j));
+  for (const u of UNITS)
+    if (u.includes(i)) u.forEach((j) => j !== i && s.add(j));
   return [...s];
 });
 
@@ -123,16 +132,23 @@ export function solve(g: Grid): Grid | null {
 
 export type Step =
   | { kind: "naked"; cell: number; digit: number }
-  | { kind: "hidden"; cell: number; digit: number; unit: "row" | "col" | "box" };
+  | {
+      kind: "hidden";
+      cell: number;
+      digit: number;
+      unit: "row" | "col" | "box";
+    };
 
-const unitKind = (u: number): "row" | "col" | "box" => (u < 9 ? "row" : u < 18 ? "col" : "box");
+const unitKind = (u: number): "row" | "col" | "box" =>
+  u < 9 ? "row" : u < 18 ? "col" : "box";
 
 /** Find the easiest next placement using singles on the plain candidate grid. */
 export function findSingle(g: Grid): Step | null {
   for (let i = 0; i < 81; i++) {
     if (g[i]) continue;
     const m = candidates(g, i);
-    if (bitCount(m) === 1) return { kind: "naked", cell: i, digit: digitsOf(m)[0] };
+    if (bitCount(m) === 1)
+      return { kind: "naked", cell: i, digit: digitsOf(m)[0] };
   }
   for (let u = 0; u < 27; u++) {
     for (let d = 1; d <= 9; d++) {
@@ -150,7 +166,8 @@ export function findSingle(g: Grid): Step | null {
           n++;
         }
       }
-      if (!present && n === 1) return { kind: "hidden", cell: spot, digit: d, unit: unitKind(u) };
+      if (!present && n === 1)
+        return { kind: "hidden", cell: spot, digit: d, unit: unitKind(u) };
     }
   }
   return null;
@@ -207,7 +224,12 @@ export function grade(puzzle: Grid): { level: 1 | 2 | 3; steps: number } {
         if (spots.length < 2) continue;
         const rows = new Set(spots.map(rowOf));
         const cols = new Set(spots.map(colOf));
-        const line = rows.size === 1 ? UNITS[rowOf(spots[0])] : cols.size === 1 ? UNITS[9 + colOf(spots[0])] : null;
+        const line =
+          rows.size === 1
+            ? UNITS[rowOf(spots[0])]
+            : cols.size === 1
+              ? UNITS[9 + colOf(spots[0])]
+              : null;
         if (!line) continue;
         for (const i of line) {
           if (!spots.includes(i) && cand[i] & bit) {
@@ -267,19 +289,30 @@ export function fullGrid(rand: () => number): Grid {
 }
 
 /** Target clue counts and the grade each difficulty must hit. */
-const TARGET: Record<Difficulty, { clues: number; level: 1 | 2 | 3; accept: (l: number) => boolean }> = {
+const TARGET: Record<
+  Difficulty,
+  { clues: number; level: 1 | 2 | 3; accept: (l: number) => boolean }
+> = {
   easy: { clues: 38, level: 1, accept: (l) => l === 1 },
   medium: { clues: 30, level: 1, accept: (l) => l <= 2 },
   hard: { clues: 26, level: 2, accept: (l) => l === 2 },
 };
 
-export type Puzzle = { puzzle: Grid; solution: Grid; level: number; clues: number };
+export type Puzzle = {
+  puzzle: Grid;
+  solution: Grid;
+  level: number;
+  clues: number;
+};
 
 /**
  * Remove clues in symmetric pairs while the solution stays unique, stopping at
  * the difficulty's target. Retries a few times to land on the wanted grade.
  */
-export function generate(d: Difficulty, rand: () => number = Math.random): Puzzle {
+export function generate(
+  d: Difficulty,
+  rand: () => number = Math.random,
+): Puzzle {
   const t = TARGET[d];
   let fallback: Puzzle | null = null;
   for (let attempt = 0; attempt < 30; attempt++) {
@@ -314,7 +347,11 @@ export function generate(d: Difficulty, rand: () => number = Math.random): Puzzl
     const level = grade(puzzle).level;
     const result = { puzzle, solution, level, clues };
     if (t.accept(level)) return result;
-    if (!fallback || Math.abs(level - t.level) < Math.abs(fallback.level - t.level)) fallback = result;
+    if (
+      !fallback ||
+      Math.abs(level - t.level) < Math.abs(fallback.level - t.level)
+    )
+      fallback = result;
   }
   return fallback!;
 }
@@ -334,14 +371,358 @@ export function completedUnits(g: Grid, i: number): number[][] {
   return out;
 }
 
-/** A hint for the current position, using only correct entries. */
-export function hint(g: Grid, solution: Grid): Step & { forced: boolean } {
-  const clean = g.map((v, i) => (v === solution[i] ? v : 0));
-  const s = findSingle(clean);
-  if (s) return { ...s, forced: false };
-  const empties = clean.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
-  const cell = empties[Math.floor(Math.random() * empties.length)];
-  return { kind: "naked", cell, digit: solution[cell], forced: true };
+/* ---------------- Teach me ---------------- */
+
+export type UnitKind = "row" | "col" | "box";
+/** A row, column or box, numbered 1–9 from the top / left (boxes left-to-right, top-to-bottom). */
+export type UnitRef = { kind: UnitKind; n: number };
+
+const unitRef = (u: number): UnitRef => ({ kind: unitKind(u), n: (u % 9) + 1 });
+const unitsOf = (i: number) => [rowOf(i), 9 + colOf(i), 18 + boxOf(i)];
+
+/**
+ * One "Teach me" step. `cell` is the square to fill (lime glow), `src` the
+ * squares whose numbers explain it (white ring) and `area` the row / column /
+ * box being looked at (soft tint).
+ */
+export type Lesson =
+  | {
+      kind: "wrong";
+      cell: number;
+      digit: number;
+      src: number[];
+      area: number[];
+    }
+  | {
+      kind: "last";
+      cell: number;
+      digit: number;
+      unit: UnitRef;
+      src: number[];
+      area: number[];
+    }
+  | {
+      kind: "naked";
+      cell: number;
+      digit: number;
+      parts: { unit: UnitRef; digits: number[] }[];
+      src: number[];
+      area: number[];
+    }
+  | {
+      kind: "hidden";
+      cell: number;
+      digit: number;
+      unit: UnitRef;
+      src: number[];
+      area: number[];
+    }
+  | {
+      /** `elim` in `from` must sit in the `pair` squares, which all lie in `to`, so the rest of `to` can't be `elim` */
+      kind: "pointing";
+      cell: number;
+      digit: number;
+      elim: number;
+      from: UnitRef;
+      to: UnitRef;
+      pair: number[];
+      /** the unit where that leaves `digit` one home, or null when it leaves `cell` one number */
+      unit: UnitRef | null;
+      src: number[];
+      area: number[];
+    }
+  | {
+      /** the two `pair` squares in `in` can only be `digits`, so no other square there can be */
+      kind: "pair";
+      cell: number;
+      digit: number;
+      digits: [number, number];
+      in: UnitRef;
+      pair: number[];
+      unit: UnitRef | null;
+      src: number[];
+      area: number[];
+    }
+  | {
+      kind: "reveal";
+      cell: number;
+      digit: number;
+      src: number[];
+      area: number[];
+    };
+
+const BOXES_FIRST = [
+  ...Array.from({ length: 9 }, (_, k) => 18 + k),
+  ...Array.from({ length: 18 }, (_, k) => k),
+];
+
+/**
+ * If `d` has exactly one possible square in unit `u` (ignoring squares in
+ * `banned`), that square plus the squares holding `d` that block the others.
+ */
+function hiddenIn(
+  g: Grid,
+  u: number,
+  d: number,
+  banned?: Set<number>,
+): { cell: number; src: number[] } | null {
+  if (UNITS[u].some((i) => g[i] === d)) return null;
+  const bit = 1 << (d - 1);
+  const open = UNITS[u].filter((i) => !g[i] && candidates(g, i) & bit);
+  const spots = banned ? open.filter((i) => !banned.has(i)) : open;
+  if (spots.length !== 1) return null;
+  // with a banned set, only count it if the ban is what made the difference
+  if (banned && open.length === 1) return null;
+  const cell = spots[0];
+  const others = UNITS[u].filter((i) => !g[i] && i !== cell && !banned?.has(i));
+  const src: number[] = [];
+  for (const e of others) {
+    if (src.some((x) => PEERS[e].includes(x))) continue;
+    // the holder of d that blocks the most remaining gaps
+    let pick = -1;
+    let reach = -1;
+    for (const p of PEERS[e]) {
+      if (g[p] !== d) continue;
+      const r = others.filter((o) => PEERS[o].includes(p)).length;
+      if (r > reach) {
+        pick = p;
+        reach = r;
+      }
+    }
+    src.push(pick);
+  }
+  return { cell, src };
+}
+
+/**
+ * The simplest human move in this position: fix a wrong number, then a row /
+ * column / box with one gap, then a square where only one number fits
+ * (explained with as few units as possible), then a number that has only one
+ * home in a unit. If none of those exist, show one answer honestly.
+ */
+export function teach(g: Grid, solution: Grid): Lesson | null {
+  // 1. a wrong number on the board
+  for (let i = 0; i < 81; i++) {
+    if (g[i] && g[i] !== solution[i]) {
+      const clash = PEERS[i].filter((p) => g[p] === g[i]);
+      return { kind: "wrong", cell: i, digit: g[i], src: clash, area: [] };
+    }
+  }
+  if (g.every((v) => v)) return null;
+
+  // 2a. a unit missing just one number
+  for (const u of [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    ...Array.from({ length: 18 }, (_, k) => k),
+  ]) {
+    const gaps = UNITS[u].filter((i) => !g[i]);
+    if (gaps.length !== 1) continue;
+    const cell = gaps[0];
+    return {
+      kind: "last",
+      cell,
+      digit: solution[cell],
+      unit: unitRef(u),
+      src: [],
+      area: UNITS[u].filter((i) => i !== cell),
+    };
+  }
+
+  // 2b. a square where only one number fits, explained with the fewest units
+  let best: Extract<Lesson, { kind: "naked" }> | null = null;
+  for (let i = 0; i < 81; i++) {
+    if (g[i]) continue;
+    const m = candidates(g, i);
+    if (bitCount(m) !== 1) continue;
+    const digit = digitsOf(m)[0];
+    // greedily cite the unit that rules out the most numbers not yet covered
+    let need = ALL & ~m;
+    const parts: { unit: UnitRef; digits: number[] }[] = [];
+    const src: number[] = [];
+    const area: number[] = [];
+    const left = unitsOf(i);
+    while (need) {
+      let pick = -1;
+      let pickMask = 0;
+      for (const u of left) {
+        let mm = 0;
+        for (const j of UNITS[u]) if (g[j]) mm |= 1 << (g[j] - 1);
+        mm &= need;
+        if (bitCount(mm) > bitCount(pickMask)) {
+          pick = u;
+          pickMask = mm;
+        }
+      }
+      left.splice(left.indexOf(pick), 1);
+      need &= ~pickMask;
+      parts.push({ unit: unitRef(pick), digits: digitsOf(pickMask) });
+      for (const j of UNITS[pick]) {
+        if (j !== i && !area.includes(j)) area.push(j);
+        if (g[j] && pickMask & (1 << (g[j] - 1))) src.push(j);
+      }
+    }
+    if (!best || parts.length < best.parts.length) {
+      best = { kind: "naked", cell: i, digit, parts, src, area };
+      if (parts.length === 1) break;
+    }
+  }
+  if (best) return best;
+
+  // 3. a number with only one possible square in a unit (boxes first, fewest blockers)
+  let hidden: Extract<Lesson, { kind: "hidden" }> | null = null;
+  for (const u of BOXES_FIRST) {
+    for (let d = 1; d <= 9; d++) {
+      const h = hiddenIn(g, u, d);
+      if (!h) continue;
+      const lesson: Extract<Lesson, { kind: "hidden" }> = {
+        kind: "hidden",
+        cell: h.cell,
+        digit: d,
+        unit: unitRef(u),
+        src: h.src,
+        area: UNITS[u].filter((i) => i !== h.cell),
+      };
+      if (!hidden || h.src.length < hidden.src.length) hidden = lesson;
+    }
+    if (hidden && u === 26) break; // a box lesson beats a row/column one
+  }
+  if (hidden) return hidden;
+
+  /*
+   * 3b. One step of pencil-mark logic that clears some numbers (`dm`) from some
+   * squares (`banned`) and so leaves a single: a square with one number left,
+   * or a number with one spot left in a unit.
+   */
+  const afterElim = (dm: number, banned: Set<number>, skip: number[]) => {
+    let out: {
+      cell: number;
+      digit: number;
+      unit: number | null;
+      src: number[];
+    } | null = null;
+    for (const d of digitsOf(dm)) {
+      for (const u of BOXES_FIRST) {
+        if (skip.includes(u)) continue;
+        const h = hiddenIn(g, u, d, banned);
+        if (h && (!out || h.src.length < out.src.length))
+          out = { cell: h.cell, digit: d, unit: u, src: h.src };
+      }
+    }
+    if (out) return out;
+    for (const c of banned) {
+      const m = candidates(g, c) & ~dm;
+      if (bitCount(m) === 1)
+        return { cell: c, digit: digitsOf(m)[0], unit: null, src: [] };
+    }
+    return null;
+  };
+  const elimLesson = (
+    r: NonNullable<ReturnType<typeof afterElim>>,
+    pair: number[],
+    from: number,
+  ) => ({
+    cell: r.cell,
+    digit: r.digit,
+    unit: r.unit === null ? null : unitRef(r.unit),
+    pair,
+    src: r.src,
+    area: (r.unit === null ? UNITS[from] : UNITS[r.unit]).filter(
+      (i) => i !== r.cell && !pair.includes(i),
+    ),
+  });
+
+  // pointing: when a box's d has to sit in one row / column (or a line's d has
+  // to sit in one box), d is cleared from the rest of that line (or box)
+  let pointing: Extract<Lesson, { kind: "pointing" }> | null = null;
+  for (const b of BOXES_FIRST) {
+    for (let d = 1; d <= 9; d++) {
+      if (UNITS[b].some((i) => g[i] === d)) continue;
+      const bit = 1 << (d - 1);
+      const pair = UNITS[b].filter((i) => !g[i] && candidates(g, i) & bit);
+      if (pair.length < 2) continue;
+      const same = (f: (i: number) => number) =>
+        new Set(pair.map(f)).size === 1;
+      const line =
+        b >= 18
+          ? same(rowOf)
+            ? rowOf(pair[0])
+            : same(colOf)
+              ? 9 + colOf(pair[0])
+              : -1
+          : same(boxOf)
+            ? 18 + boxOf(pair[0])
+            : -1;
+      if (line < 0) continue;
+      const banned = new Set(
+        UNITS[line].filter(
+          (i) => !g[i] && !pair.includes(i) && candidates(g, i) & bit,
+        ),
+      );
+      if (!banned.size) continue;
+      const r = afterElim(bit, banned, [b, line]);
+      if (r && (!pointing || r.src.length < pointing.src.length))
+        pointing = {
+          kind: "pointing",
+          elim: d,
+          from: unitRef(b),
+          to: unitRef(line),
+          ...elimLesson(r, pair, line),
+        };
+    }
+  }
+  if (pointing) return pointing;
+
+  // naked pair: two squares in a unit that can only be the same two numbers
+  // take both, so no other square in that unit can be either of them
+  let twin: Extract<Lesson, { kind: "pair" }> | null = null;
+  for (const u of BOXES_FIRST) {
+    const two = UNITS[u].filter(
+      (i) => !g[i] && bitCount(candidates(g, i)) === 2,
+    );
+    for (let a = 0; a < two.length; a++) {
+      for (let c = a + 1; c < two.length; c++) {
+        const m = candidates(g, two[a]);
+        if (candidates(g, two[c]) !== m) continue;
+        const pair = [two[a], two[c]];
+        const banned = new Set(
+          UNITS[u].filter(
+            (i) => !g[i] && !pair.includes(i) && candidates(g, i) & m,
+          ),
+        );
+        if (!banned.size) continue;
+        const r = afterElim(m, banned, [u]);
+        if (r && (!twin || r.src.length < twin.src.length))
+          twin = {
+            kind: "pair",
+            digits: digitsOf(m) as [number, number],
+            in: unitRef(u),
+            ...elimLesson(r, pair, u),
+          };
+      }
+    }
+  }
+  if (twin) return twin;
+
+  // 4. nothing simple: the square with the fewest options, answer shown
+  let cell = -1;
+  let fewest = 10;
+  for (let i = 0; i < 81; i++) {
+    if (g[i]) continue;
+    const n = bitCount(candidates(g, i));
+    if (n < fewest) {
+      fewest = n;
+      cell = i;
+    }
+  }
+  return { kind: "reveal", cell, digit: solution[cell], src: [], area: [] };
 }
 
 export { todayKey };

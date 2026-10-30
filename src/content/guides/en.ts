@@ -168,7 +168,7 @@ const en: GuideSet = {
         "Fill the 9×9 grid so every row, every column and every 3×3 box contains the numbers 1 to 9 exactly once.",
         "Tap a square, then tap a number to place it. On a computer you can use the arrow keys and the 1–9 keys.",
         "Turn on Notes to pencil in candidates while you think.",
-        "A wrong number costs a life; you have three. Hints explain the next logical step instead of just filling in an answer.",
+        "A wrong number costs a life; you have three. Stuck? Tap Teach me: Hop circles the numbers to look at, lights up the square to fill and explains why, so you learn the trick instead of just getting the answer.",
       ],
       tips: [
         "Scan each number 1–9 across the boxes first: these 'hidden singles' crack most Easy puzzles.",

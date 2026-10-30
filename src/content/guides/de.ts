@@ -168,7 +168,7 @@ const de: GuideSet = {
         "Füll das 9×9-Gitter so aus, dass in jeder Zeile, jeder Spalte und jedem 3×3-Block die Zahlen 1 bis 9 genau einmal vorkommen.",
         "Tippe auf ein Feld und dann auf eine Zahl, um sie einzutragen. Am Computer gehen auch die Pfeiltasten und die Tasten 1–9.",
         "Schalte Notizen ein, um beim Überlegen mögliche Kandidaten einzutragen.",
-        "Eine falsche Zahl kostet ein Leben, du hast drei. Tipps erklären dir den nächsten logischen Schritt, statt einfach die Lösung einzutragen.",
+        "Eine falsche Zahl kostet ein Leben, du hast drei. Du kommst nicht weiter? Tippe auf Zeig's mir: Hop kreist die Zahlen ein, auf die es ankommt, lässt das passende Feld leuchten und erklärt warum, so lernst du den Trick, statt nur die Lösung zu bekommen.",
       ],
       tips: [
         "Geh zuerst jede Zahl von 1 bis 9 durch alle Blöcke durch: Diese „versteckten Einer“ knacken die meisten leichten Rätsel.",

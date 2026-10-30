@@ -41,12 +41,14 @@ import {
   completedUnits,
   dailyPuzzle,
   generate,
-  hint as findHint,
   PEERS,
   rowOf,
+  teach,
   todayKey,
   type Difficulty,
   type Grid,
+  type Lesson,
+  type UnitRef,
 } from "./engine";
 import { suStrings } from "./strings";
 import s from "./sudoku.module.css";
@@ -55,7 +57,8 @@ type Mode = Difficulty | "daily";
 type Status = "loading" | "playing" | "won" | "lost";
 
 const MAX_MISTAKES = 3;
-const HINTS_PER_GAME = 3;
+/** "Teach me" is unlimited; each lesson costs this × the difficulty multiplier. */
+const TEACH_COST = 15;
 const COMBO_WINDOW_MS = 7000;
 const DIFF_MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4 };
 const PAR: Record<Difficulty, number> = { easy: 300, medium: 600, hard: 1000 };
@@ -72,7 +75,6 @@ type Save = {
   mistakes: number;
   elapsed: number;
   score: number;
-  hints: number;
 };
 type Popup = { id: number; x: number; y: number; text: string; big: boolean };
 type EndInfo = { xp: number; hats: Hat[]; leveled: boolean; stars: number };
@@ -138,8 +140,9 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const [elapsed, setElapsed] = useState(0);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(1);
-  const [hints, setHints] = useState(HINTS_PER_GAME);
-  const [hintCell, setHintCell] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(
+    null,
+  );
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.idle[0]);
   const [popups, setPopups] = useState<Popup[]>([]);
@@ -193,8 +196,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       scoreRef.current = 0;
       setCombo(1);
       comboRef.current = 1;
-      setHints(HINTS_PER_GAME);
-      setHintCell(null);
+      setLesson(null);
       setNotes(new Array(81).fill(0));
       setSel(40);
       // let the "loading" frame paint before generating (hard can take a moment on phones)
@@ -238,7 +240,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
       setElapsed(sv.elapsed);
       setScore(sv.score);
       scoreRef.current = sv.score;
-      setHints(sv.hints);
       setStatus("playing");
     } else begin("easy");
     return () => {
@@ -270,20 +271,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
       mistakes,
       elapsed,
       score,
-      hints,
     });
-  }, [
-    status,
-    mode,
-    puzzle,
-    solution,
-    grid,
-    notes,
-    mistakes,
-    elapsed,
-    score,
-    hints,
-  ]);
+  }, [status, mode, puzzle, solution, grid, notes, mistakes, elapsed, score]);
 
   useEffect(() => {
     if (combo <= 1) return;
@@ -369,7 +358,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const place = (i: number, d: number) => {
     if (status !== "playing" || puzzle[i]) return;
     unlock();
-    setHintCell(null);
     if (notesMode && d) {
       if (grid[i]) return;
       pushHistory();
@@ -402,6 +390,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       return;
     }
     pushHistory();
+    setLesson(null); // the lesson stays up until a number goes in (a slip keeps it)
     const g = grid.slice();
     g[i] = d;
     const n = notes.slice();
@@ -460,6 +449,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
     const i = sel;
     if (status !== "playing" || puzzle[i] || (!grid[i] && !notes[i])) return;
     pushHistory();
+    setLesson(null);
     const g = grid.slice();
     const n = notes.slice();
     g[i] = 0;
@@ -473,34 +463,88 @@ export function Sudoku({ locale }: { locale: Locale }) {
     if (status !== "playing" || !history.length) return;
     const last = history[history.length - 1];
     setHistory((h) => h.slice(0, -1));
+    setLesson(null);
     setGrid(last.grid);
     setNotes(last.notes);
     sfx.tap();
   };
 
-  const useHint = () => {
-    if (status !== "playing" || hints <= 0) return;
+  // "Teach me": Hop rings the squares that explain the move, glows the square
+  // to fill and says why. The player still makes the move themselves.
+  const lessonText = (l: Lesson) => {
+    const tt = t.teach;
+    const U = (u: UnitRef) => tt.unit(u.kind, u.n);
+    switch (l.kind) {
+      case "wrong":
+        return tt.wrong(l.digit, l.src.length > 0);
+      case "last":
+        return tt.last(U(l.unit), l.digit);
+      case "naked":
+        return tt.naked(
+          l.parts.map((p) => ({ u: U(p.unit), ds: p.digits })),
+          l.digit,
+        );
+      case "hidden":
+        return tt.hidden(U(l.unit), l.digit, l.src.length);
+      case "pointing":
+        return tt.pointing(
+          U(l.from),
+          U(l.to),
+          l.elim,
+          l.unit && U(l.unit),
+          l.digit,
+        );
+      case "pair":
+        return tt.pair(
+          U(l.in),
+          l.digits[0],
+          l.digits[1],
+          l.unit && U(l.unit),
+          l.digit,
+        );
+      case "reveal":
+        return tt.reveal(l.digit);
+    }
+  };
+  const useTeach = () => {
+    if (status !== "playing") return;
     unlock();
-    const h = findHint(grid, solution);
-    setHints((x) => x - 1);
-    setSel(h.cell);
-    setHintCell(h.cell);
-    scoreRef.current = Math.max(0, scoreRef.current - 40 * DIFF_MULT[diff]);
+    const l = teach(grid, solution);
+    if (!l) return;
+    scoreRef.current = Math.max(
+      0,
+      scoreRef.current - TEACH_COST * DIFF_MULT[diff],
+    );
     setScore(scoreRef.current);
-    const text = h.forced
-      ? t.hintForced(h.digit)
-      : h.kind === "naked"
-        ? t.hintNaked(h.digit)
-        : t.hintHidden(h.digit, t.unit[h.kind === "hidden" ? h.unit : "box"]);
-    setMood("think");
-    setQuip(text);
-    if (moodTimer.current) clearTimeout(moodTimer.current);
+    const text = lessonText(l);
+    setLesson({ ...l, text });
+    setSel(l.cell);
+    setNotesMode(false);
+    say("think", false, text);
     sfx.flag();
-    cells.current[h.cell]?.scrollIntoView({
+    cells.current[l.cell]?.scrollIntoView({
       block: "nearest",
       behavior: "smooth",
     });
   };
+  const lessonCls = (i: number) => {
+    if (!lesson) return "";
+    if (i === lesson.cell) return s.teachCell;
+    if (lesson.src.includes(i)) return s.teachSrc;
+    if (
+      (lesson.kind === "pointing" || lesson.kind === "pair") &&
+      lesson.pair.includes(i)
+    )
+      return s.teachPair;
+    if (lesson.area.includes(i)) return s.teachArea;
+    return "";
+  };
+  const ghost = (i: number) =>
+    lesson?.kind === "pointing" && lesson.pair.includes(i)
+      ? String(lesson.elim)
+      : lesson?.kind === "pair" && lesson.pair.includes(i)
+        ? lesson.digits.join(" ")
+        : null;
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const r = rowOf(sel);
@@ -724,7 +768,9 @@ export function Sudoku({ locale }: { locale: Locale }) {
                   (k % 3);
                 const v = grid[i];
                 const given = !!puzzle[i];
+                // during a lesson, the lesson's own highlights replace the peer tint
                 const peer =
+                  !lesson &&
                   i !== sel &&
                   (rowOf(i) === rowOf(sel) ||
                     colOf(i) === colOf(sel) ||
@@ -755,7 +801,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
                       colOf(i) + 1,
                       v ? String(v) : t.empty,
                     )}
-                    className={`${s.cell} ${given ? s.given : v ? s.mine : ""} ${flash.has(i) ? s.flash : ""} ${placed === i ? s.placed : ""} ${hintCell === i ? s.hinted : ""}`}
+                    className={`${s.cell} ${given ? s.given : v ? s.mine : ""} ${flash.has(i) ? s.flash : ""} ${placed === i ? s.placed : ""} ${lessonCls(i)}`}
                     data-state={state}
                     style={
                       flash.has(i)
@@ -774,6 +820,10 @@ export function Sudoku({ locale }: { locale: Locale }) {
                     {v ? (
                       <span className={s.digit} key={`${i}-${v}`}>
                         {v}
+                      </span>
+                    ) : ghost(i) ? (
+                      <span className={s.ghost} aria-hidden="true">
+                        {ghost(i)}
                       </span>
                     ) : notes[i] ? (
                       <span className={s.notes} aria-hidden="true">
@@ -924,6 +974,12 @@ export function Sudoku({ locale }: { locale: Locale }) {
         )}
       </div>
 
+      {lesson && (
+        <p className={`${ms.lessonNote} ${s.lessonNote}`} role="status">
+          <span aria-hidden="true">🐸</span> {lesson.text}
+        </p>
+      )}
+
       {/* ---- Number pad ---- */}
       <div className={s.pad} role="group" aria-label={t.numberPad}>
         {Array.from({ length: 9 }, (_, k) => {
@@ -1017,8 +1073,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={s.tool}
-          onClick={useHint}
-          disabled={hints <= 0 || status !== "playing"}
+          onClick={useTeach}
+          disabled={status !== "playing"}
         >
           <svg
             width="22"
@@ -1033,10 +1089,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
           >
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
-          {t.hintBtn}
-          <i className={s.count} aria-hidden="true">
-            {hints}
-          </i>
+          {t.teachBtn}
         </button>
         <button
           type="button"

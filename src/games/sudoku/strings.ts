@@ -1,13 +1,81 @@
 import type { Locale } from "@/lib/i18n";
 import { msStrings, type MsStrings } from "../minesweeper/strings";
+import type { UnitKind } from "./engine";
 
 /** Shared game chrome (levels, hats, sharing, sound…) comes from the Minesweeper strings. */
 type Shared = Pick<
   MsStrings,
-  | "easy" | "medium" | "hard" | "difficulty" | "time" | "best" | "newGame" | "playAgain" | "newBest" | "sound" | "music"
-  | "daily" | "dailyTitle" | "score" | "combo" | "streak" | "level" | "hintBtn" | "hintsLeft" | "xpGained" | "levelUp"
-  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats"
+  | "easy"
+  | "medium"
+  | "hard"
+  | "difficulty"
+  | "time"
+  | "best"
+  | "newGame"
+  | "playAgain"
+  | "newBest"
+  | "sound"
+  | "music"
+  | "daily"
+  | "dailyTitle"
+  | "score"
+  | "combo"
+  | "streak"
+  | "level"
+  | "teachBtn"
+  | "xpGained"
+  | "levelUp"
+  | "newHat"
+  | "nextHat"
+  | "share"
+  | "copied"
+  | "stars"
+  | "hats"
 >;
+
+/** A row / column / box as a subject ("row 4") and as a place ("in row 4"). */
+export type UnitText = { name: string; at: string };
+
+type Teach = {
+  unit: (kind: UnitKind, n: number) => UnitText;
+  wrong: (d: number, clash: boolean) => string;
+  last: (u: UnitText, d: number) => string;
+  naked: (parts: { u: UnitText; ds: number[] }[], d: number) => string;
+  hidden: (u: UnitText, d: number, blockers: number) => string;
+  pointing: (
+    from: UnitText,
+    to: UnitText,
+    e: number,
+    unit: UnitText | null,
+    d: number,
+  ) => string;
+  pair: (
+    inU: UnitText,
+    a: number,
+    b: number,
+    unit: UnitText | null,
+    d: number,
+  ) => string;
+  reveal: (d: number) => string;
+};
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** English article: "a 5", "an 8" */
+const an = (d: number) => `${d === 8 ? "an" : "a"} ${d}`;
+/** "1, 2 and 3" */
+const list = (ds: number[], and: string) =>
+  ds.length < 2
+    ? ds.join("")
+    : `${ds.slice(0, -1).join(", ")} ${and} ${ds[ds.length - 1]}`;
+const units =
+  (
+    row: (n: number) => UnitText,
+    col: (n: number) => UnitText,
+    box: (pos: string) => UnitText,
+    pos: string[],
+  ) =>
+  (kind: UnitKind, n: number): UnitText =>
+    kind === "row" ? row(n) : kind === "col" ? col(n) : box(pos[n - 1]);
 
 type Own = {
   won: string;
@@ -24,12 +92,24 @@ type Own = {
   remaining: (d: number, n: number) => string;
   cell: (r: number, c: number, v: string) => string;
   empty: string;
-  unit: { row: string; col: string; box: string };
-  hintNaked: (d: number) => string;
-  hintHidden: (d: number, unit: string) => string;
-  hintForced: (d: number) => string;
-  shareText: (n: number, diff: string, time: string, score: number, mistakes: number, streak: number) => string;
-  hop: { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
+  /** "Teach me": Hop explains the next move. Circled = the explaining squares, dotted = a pencil-mark group. */
+  teach: Teach;
+  shareText: (
+    n: number,
+    diff: string,
+    time: string,
+    score: number,
+    mistakes: number,
+    streak: number,
+  ) => string;
+  hop: {
+    idle: string[];
+    think: string[];
+    nervous: string[];
+    happy: string[];
+    win: string[];
+    lost: string[];
+  };
 };
 
 export type SuStrings = Shared & Own;
@@ -38,7 +118,8 @@ const own: Record<Locale, Own> = {
   en: {
     won: "Solved!",
     lost: "Out of lives",
-    lostBody: "Three mistakes and the lake wins this one. Take a breath and try again.",
+    lostBody:
+      "Three mistakes and the lake wins this one. Take a breath and try again.",
     help: "Pick a square, then a number. Turn on Notes to pencil in options. Arrow keys and 1–9 work too.",
     dailyDone: "Today's Sudoku is solved. New puzzle at midnight.",
     next: "Next puzzle",
@@ -50,24 +131,68 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, ${n} left`,
     cell: (r, c, v) => `Row ${r}, column ${c}, ${v}`,
     empty: "empty",
-    unit: { row: "row", col: "column", box: "box" },
-    hintNaked: (d) => `Only ${d} fits in this square: every other number is already in its row, column or box.`,
-    hintHidden: (d, u) => `This ${u} needs a ${d}, and this is the only square where it can go.`,
-    hintForced: (d) => `This one's tricky, so here's a ${d} to get you moving.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 ${streak}-day streak\ngamelake.com/games/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `row ${n}`, at: `in row ${n}` }),
+        (n) => ({ name: `column ${n}`, at: `in column ${n}` }),
+        (p) => ({ name: `the ${p} box`, at: `in the ${p} box` }),
+        [
+          "top-left",
+          "top-middle",
+          "top-right",
+          "middle-left",
+          "center",
+          "middle-right",
+          "bottom-left",
+          "bottom-middle",
+          "bottom-right",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `This ${d} clashes with the circled ${d}. Tap Erase to clear it.`
+          : `This ${d} isn't right. Tap Erase to clear it.`,
+      last: (u, d) =>
+        `${cap(u.name)} has every number except ${d}, so ${d} goes in its empty square.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} has ${list(p.ds, "and")}.`).join(" ")} That leaves only ${d} for this square.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)}, ${d} can only go here. ${n === 1 ? `The circled ${d} blocks` : `The circled ${d}s block`} every other empty square.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)}, the ${e} has to go in one of the dotted squares, and they're all ${to.at}. So no other square ${to.at} can be ${an(e)}${unit ? `, which leaves only this spot for ${d} ${unit.at}.` : `, and this square is left with only ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `The two dotted squares ${inU.at} can only be ${a} or ${b}, so those numbers are taken. ${unit ? `That leaves only this spot for ${d} ${unit.at}.` : `This square can't be ${a} or ${b}, so it must be ${d}.`}`,
+      reveal: (d) =>
+        `This one needs an advanced trick, so here's the answer: put ${an(d)} in the glowing square.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 ${streak}-day streak\ngamelake.com/games/sudoku/`,
     hop: {
-      idle: ["Pick a square. I'll keep score!", "Ribbit. Numbers make me happy."],
-      think: ["Look for a row that's nearly full.", "Which number is missing in that box?"],
-      nervous: ["Oops! That number's already nearby.", "Careful, one more slip and we're soaked!"],
+      idle: [
+        "Pick a square. I'll keep score!",
+        "Ribbit. Numbers make me happy.",
+      ],
+      think: [
+        "Look for a row that's nearly full.",
+        "Which number is missing in that box?",
+      ],
+      nervous: [
+        "Oops! That number's already nearby.",
+        "Careful, one more slip and we're soaked!",
+      ],
       happy: ["Row complete! Ribbit!", "Look at you go!", "That box is done!"],
       win: ["Solved it! Pond genius!", "Every number in its place. Wow!"],
-      lost: ["Three slips… let's try again.", "The numbers got us this time. Rematch?"],
+      lost: [
+        "Three slips… let's try again.",
+        "The numbers got us this time. Rematch?",
+      ],
     },
   },
   es: {
     won: "¡Resuelto!",
     lost: "Sin vidas",
-    lostBody: "Tres errores y el lago gana esta vez. Respira y vuelve a intentarlo.",
+    lostBody:
+      "Tres errores y el lago gana esta vez. Respira y vuelve a intentarlo.",
     help: "Elige una casilla y luego un número. Activa Notas para apuntar opciones. También funcionan las flechas y 1–9.",
     dailyDone: "El Sudoku de hoy está resuelto. Nuevo puzzle a medianoche.",
     next: "Siguiente",
@@ -79,18 +204,61 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, quedan ${n}`,
     cell: (r, c, v) => `Fila ${r}, columna ${c}, ${v}`,
     empty: "vacía",
-    unit: { row: "fila", col: "columna", box: "caja" },
-    hintNaked: (d) => `Aquí solo cabe el ${d}: los demás números ya están en su fila, columna o caja.`,
-    hintHidden: (d, u) => `Esta ${u} necesita un ${d}, y esta es la única casilla posible.`,
-    hintForced: (d) => `Esta es difícil, así que aquí tienes un ${d} para seguir.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `la fila ${n}`, at: `en la fila ${n}` }),
+        (n) => ({ name: `la columna ${n}`, at: `en la columna ${n}` }),
+        (p) => ({ name: `la caja ${p}`, at: `en la caja ${p}` }),
+        [
+          "de arriba a la izquierda",
+          "de arriba al centro",
+          "de arriba a la derecha",
+          "del centro a la izquierda",
+          "del centro",
+          "del centro a la derecha",
+          "de abajo a la izquierda",
+          "de abajo al centro",
+          "de abajo a la derecha",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Este ${d} choca con el ${d} marcado. Toca Borrar para quitarlo.`
+          : `Este ${d} no va aquí. Toca Borrar para quitarlo.`,
+      last: (u, d) =>
+        `${cap(u.name)} tiene todos los números menos el ${d}, así que el ${d} va en su casilla vacía.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} tiene ${list(p.ds, "y")}.`).join(" ")} Solo queda el ${d} para esta casilla.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)}, el ${d} solo puede ir aquí. ${n === 1 ? `El ${d} marcado bloquea` : `Los ${d} marcados bloquean`} las demás casillas vacías.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)}, el ${e} tiene que ir en una de las casillas punteadas, y todas están ${to.at}. Así que ninguna otra casilla ${to.at} puede ser ${e}${unit ? `, y solo queda este sitio para el ${d} ${unit.at}.` : `, y a esta casilla solo le queda el ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Las dos casillas punteadas ${inU.at} solo pueden ser ${a} ${b === 8 ? "u" : "o"} ${b}, así que esos números ya están ocupados. ${unit ? `Solo queda este sitio para el ${d} ${unit.at}.` : `Esta casilla no puede ser ${a} ni ${b}, así que es ${d}.`}`,
+      reveal: (d) =>
+        `Esta necesita un truco avanzado, así que aquí va la respuesta: pon un ${d} en la casilla que brilla.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sudoku/`,
     hop: {
-      idle: ["Elige una casilla. ¡Yo llevo la cuenta!", "Croac. Los números me hacen feliz."],
+      idle: [
+        "Elige una casilla. ¡Yo llevo la cuenta!",
+        "Croac. Los números me hacen feliz.",
+      ],
       think: ["Busca una fila casi llena.", "¿Qué número falta en esa caja?"],
-      nervous: ["¡Ups! Ese número ya está cerca.", "Cuidado, un error más y nos mojamos."],
+      nervous: [
+        "¡Ups! Ese número ya está cerca.",
+        "Cuidado, un error más y nos mojamos.",
+      ],
       happy: ["¡Fila completa! ¡Croac!", "¡Qué ritmo!", "¡Caja terminada!"],
-      win: ["¡Resuelto! ¡Genio del estanque!", "Cada número en su sitio. ¡Guau!"],
-      lost: ["Tres errores… otra vez.", "Los números ganaron esta vez. ¿Revancha?"],
+      win: [
+        "¡Resuelto! ¡Genio del estanque!",
+        "Cada número en su sitio. ¡Guau!",
+      ],
+      lost: [
+        "Tres errores… otra vez.",
+        "Los números ganaron esta vez. ¿Revancha?",
+      ],
     },
   },
   pt: {
@@ -108,24 +276,68 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, faltam ${n}`,
     cell: (r, c, v) => `Linha ${r}, coluna ${c}, ${v}`,
     empty: "vazio",
-    unit: { row: "linha", col: "coluna", box: "caixa" },
-    hintNaked: (d) => `Só o ${d} cabe aqui: os outros números já estão na linha, coluna ou caixa.`,
-    hintHidden: (d, u) => `Esta ${u} precisa de um ${d}, e este é o único quadrado possível.`,
-    hintForced: (d) => `Essa é difícil, então aqui vai um ${d} para continuar.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku Diário nº ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `a linha ${n}`, at: `na linha ${n}` }),
+        (n) => ({ name: `a coluna ${n}`, at: `na coluna ${n}` }),
+        (p) => ({ name: `a caixa ${p}`, at: `na caixa ${p}` }),
+        [
+          "de cima à esquerda",
+          "de cima ao meio",
+          "de cima à direita",
+          "do meio à esquerda",
+          "do centro",
+          "do meio à direita",
+          "de baixo à esquerda",
+          "de baixo ao meio",
+          "de baixo à direita",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Este ${d} bate com o ${d} marcado. Toque em Apagar para tirá-lo.`
+          : `Este ${d} não está certo. Toque em Apagar para tirá-lo.`,
+      last: (u, d) =>
+        `${cap(u.name)} tem todos os números menos o ${d}, então o ${d} vai no quadrado vazio.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} tem ${list(p.ds, "e")}.`).join(" ")} Só sobra o ${d} para este quadrado.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)}, o ${d} só pode ir aqui. ${n === 1 ? `O ${d} marcado bloqueia` : `Os ${d} marcados bloqueiam`} os outros quadrados vazios.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)}, o ${e} tem que ir num dos quadrados pontilhados, e todos estão ${to.at}. Então nenhum outro quadrado ${to.at} pode ser ${e}${unit ? `, e só sobra este lugar para o ${d} ${unit.at}.` : `, e para este quadrado só sobra o ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Os dois quadrados pontilhados ${inU.at} só podem ser ${a} ou ${b}, então esses números já têm lugar. ${unit ? `Só sobra este lugar para o ${d} ${unit.at}.` : `Este quadrado não pode ser ${a} nem ${b}, então é ${d}.`}`,
+      reveal: (d) =>
+        `Este precisa de um truque avançado, então aqui vai a resposta: coloque um ${d} no quadrado que brilha.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku Diário nº ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/sudoku/`,
     hop: {
-      idle: ["Escolha um quadrado. Eu marco os pontos!", "Croac. Números me deixam feliz."],
-      think: ["Procure uma linha quase cheia.", "Que número falta nessa caixa?"],
-      nervous: ["Opa! Esse número já está por perto.", "Cuidado, mais um erro e a gente se molha!"],
+      idle: [
+        "Escolha um quadrado. Eu marco os pontos!",
+        "Croac. Números me deixam feliz.",
+      ],
+      think: [
+        "Procure uma linha quase cheia.",
+        "Que número falta nessa caixa?",
+      ],
+      nervous: [
+        "Opa! Esse número já está por perto.",
+        "Cuidado, mais um erro e a gente se molha!",
+      ],
       happy: ["Linha completa! Croac!", "Que ritmo!", "Caixa pronta!"],
       win: ["Resolvido! Gênio da lagoa!", "Cada número no lugar. Uau!"],
-      lost: ["Três erros… vamos de novo.", "Os números venceram desta vez. Revanche?"],
+      lost: [
+        "Três erros… vamos de novo.",
+        "Os números venceram desta vez. Revanche?",
+      ],
     },
   },
   tr: {
     won: "Çözüldü!",
     lost: "Can kalmadı",
-    lostBody: "Üç hata, bu sefer göl kazandı. Derin bir nefes al ve tekrar dene.",
+    lostBody:
+      "Üç hata, bu sefer göl kazandı. Derin bir nefes al ve tekrar dene.",
     help: "Bir kare seç, sonra bir sayı. Seçenekleri yazmak için Notlar'ı aç. Ok tuşları ve 1–9 da çalışır.",
     dailyDone: "Bugünün Sudoku'su çözüldü. Yeni bulmaca gece yarısı.",
     next: "Sonraki",
@@ -137,18 +349,58 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, ${n} kaldı`,
     cell: (r, c, v) => `Satır ${r}, sütun ${c}, ${v}`,
     empty: "boş",
-    unit: { row: "satır", col: "sütun", box: "kutu" },
-    hintNaked: (d) => `Buraya sadece ${d} sığar: diğer sayılar zaten satırında, sütununda veya kutusunda var.`,
-    hintHidden: (d, u) => `Bu ${u} bir ${d} istiyor ve gidebileceği tek kare burası.`,
-    hintForced: (d) => `Bu biraz zor, devam etmen için işte bir ${d}.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · ❌ ${m} · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `${n}. satır`, at: `${n}. satırda` }),
+        (n) => ({ name: `${n}. sütun`, at: `${n}. sütunda` }),
+        (p) => ({ name: `${p} kutu`, at: `${p} kutuda` }),
+        [
+          "sol üst",
+          "orta üst",
+          "sağ üst",
+          "sol orta",
+          "ortadaki",
+          "sağ orta",
+          "sol alt",
+          "orta alt",
+          "sağ alt",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Bu ${d}, işaretli ${d} ile çakışıyor. Silmek için Sil'e dokun.`
+          : `Bu ${d} doğru değil. Silmek için Sil'e dokun.`,
+      last: (u, d) =>
+        `${cap(u.at)} ${d} dışında bütün sayılar var, o yüzden ${d} sayısı boş kareye gelir.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.at)} ${list(p.ds, "ve")} var.`).join(" ")} Bu kareye geriye sadece ${d} kalıyor.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)} ${d} sayısı sadece buraya gidebilir. ${n === 1 ? `İşaretli ${d} sayısı` : `İşaretli ${d} sayıları`} diğer boş kareleri kapatıyor.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)} ${e} sayısı noktalı karelerden birine gitmek zorunda ve hepsi ${to.at}. Yani ${to.at} başka hiçbir kare ${e} olamaz${unit ? `; böylece ${unit.at} ${d} sayısı için tek yer burası kalıyor.` : `; böylece bu kareye sadece ${d} kalıyor.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `${cap(inU.at)} noktalı iki kare sadece ${a} veya ${b} olabilir, yani bu sayıların yeri belli. ${unit ? `${cap(unit.at)} ${d} sayısı için tek yer burası kalıyor.` : `Bu kare ${a} veya ${b} olamaz, o yüzden ${d} olmalı.`}`,
+      reveal: (d) =>
+        `Bu kare ileri bir teknik istiyor, o yüzden cevabı söylüyorum: parlayan kareye ${d} yaz.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · ❌ ${m} · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/sudoku/`,
     hop: {
-      idle: ["Bir kare seç. Puanları ben tutarım!", "Vrak. Sayılar beni mutlu eder."],
+      idle: [
+        "Bir kare seç. Puanları ben tutarım!",
+        "Vrak. Sayılar beni mutlu eder.",
+      ],
       think: ["Neredeyse dolu bir satır ara.", "O kutuda hangi sayı eksik?"],
-      nervous: ["Hops! O sayı zaten yakınlarda.", "Dikkat, bir hata daha ve ıslanırız!"],
+      nervous: [
+        "Hops! O sayı zaten yakınlarda.",
+        "Dikkat, bir hata daha ve ıslanırız!",
+      ],
       happy: ["Satır tamam! Vrak!", "Harika gidiyorsun!", "O kutu bitti!"],
       win: ["Çözdün! Gölün dâhisi!", "Her sayı yerinde. Vay!"],
-      lost: ["Üç hata… bir daha deneyelim.", "Bu sefer sayılar kazandı. Rövanş?"],
+      lost: [
+        "Üç hata… bir daha deneyelim.",
+        "Bu sefer sayılar kazandı. Rövanş?",
+      ],
     },
   },
   fr: {
@@ -166,24 +418,71 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, encore ${n}`,
     cell: (r, c, v) => `Ligne ${r}, colonne ${c}, ${v}`,
     empty: "vide",
-    unit: { row: "ligne", col: "colonne", box: "région" },
-    hintNaked: (d) => `Seul le ${d} va ici : les autres chiffres sont déjà dans sa ligne, sa colonne ou sa région.`,
-    hintHidden: (d, u) => `Cette ${u} a besoin d'un ${d}, et c'est la seule case possible.`,
-    hintForced: (d) => `Celle-ci est coriace, voici un ${d} pour avancer.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `la ligne ${n}`, at: `dans la ligne ${n}` }),
+        (n) => ({ name: `la colonne ${n}`, at: `dans la colonne ${n}` }),
+        (p) => ({ name: `la région ${p}`, at: `dans la région ${p}` }),
+        [
+          "en haut à gauche",
+          "en haut au milieu",
+          "en haut à droite",
+          "au milieu à gauche",
+          "du centre",
+          "au milieu à droite",
+          "en bas à gauche",
+          "en bas au milieu",
+          "en bas à droite",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Ce ${d} entre en conflit avec le ${d} entouré. Touchez Effacer pour l'enlever.`
+          : `Ce ${d} n'est pas bon. Touchez Effacer pour l'enlever.`,
+      last: (u, d) =>
+        `${cap(u.name)} a tous les chiffres sauf le ${d}, donc le ${d} va dans sa case vide.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} a ${list(p.ds, "et")}.`).join(" ")} Il ne reste que le ${d} pour cette case.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)}, le ${d} ne peut aller qu'ici. ${n === 1 ? `Le ${d} entouré bloque` : `Les ${d} entourés bloquent`} les autres cases vides.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)}, le ${e} doit aller dans une des cases en pointillés, et elles sont toutes ${to.at}. Donc aucune autre case ${to.at} ne peut être un ${e}${unit ? `, et il ne reste que cette place pour le ${d} ${unit.at}.` : `, et il ne reste que le ${d} pour cette case.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Les deux cases en pointillés ${inU.at} ne peuvent être que ${a} ou ${b}, donc ces chiffres sont pris. ${unit ? `Il ne reste que cette place pour le ${d} ${unit.at}.` : `Cette case ne peut être ni ${a} ni ${b}, donc c'est un ${d}.`}`,
+      reveal: (d) =>
+        `Celle-ci demande une astuce avancée, alors voici la réponse : mettez un ${d} dans la case qui brille.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
     hop: {
-      idle: ["Choisissez une case. Je compte les points !", "Croâ. Les chiffres me rendent heureux."],
-      think: ["Cherchez une ligne presque pleine.", "Quel chiffre manque dans cette région ?"],
-      nervous: ["Oups ! Ce chiffre est déjà à côté.", "Attention, encore une erreur et on est trempés !"],
+      idle: [
+        "Choisissez une case. Je compte les points !",
+        "Croâ. Les chiffres me rendent heureux.",
+      ],
+      think: [
+        "Cherchez une ligne presque pleine.",
+        "Quel chiffre manque dans cette région ?",
+      ],
+      nervous: [
+        "Oups ! Ce chiffre est déjà à côté.",
+        "Attention, encore une erreur et on est trempés !",
+      ],
       happy: ["Ligne complète ! Croâ !", "Quel rythme !", "Région terminée !"],
-      win: ["Résolu ! Génie de la mare !", "Chaque chiffre à sa place. Waouh !"],
-      lost: ["Trois erreurs… on recommence.", "Les chiffres ont gagné cette fois. Revanche ?"],
+      win: [
+        "Résolu ! Génie de la mare !",
+        "Chaque chiffre à sa place. Waouh !",
+      ],
+      lost: [
+        "Trois erreurs… on recommence.",
+        "Les chiffres ont gagné cette fois. Revanche ?",
+      ],
     },
   },
   de: {
     won: "Gelöst!",
     lost: "Keine Leben mehr",
-    lostBody: "Drei Fehler, diesmal gewinnt der See. Durchatmen und nochmal versuchen.",
+    lostBody:
+      "Drei Fehler, diesmal gewinnt der See. Durchatmen und nochmal versuchen.",
     help: "Wähle ein Feld, dann eine Zahl. Mit Notizen kannst du Kandidaten eintragen. Pfeiltasten und 1–9 gehen auch.",
     dailyDone: "Das heutige Sudoku ist gelöst. Neues Rätsel um Mitternacht.",
     next: "Nächstes Rätsel",
@@ -195,22 +494,69 @@ const own: Record<Locale, Own> = {
     remaining: (d, n) => `${d}, noch ${n}`,
     cell: (r, c, v) => `Zeile ${r}, Spalte ${c}, ${v}`,
     empty: "leer",
-    unit: { row: "Zeile", col: "Spalte", box: "Block" },
-    hintNaked: (d) => `Hier passt nur die ${d}: alle anderen Zahlen stehen schon in Zeile, Spalte oder Block.`,
-    hintHidden: (d, u) => `Diese ${u} braucht eine ${d}, und das ist das einzige mögliche Feld.`,
-    hintForced: (d) => `Das ist knifflig, hier ist eine ${d}, damit es weitergeht.`,
-    shareText: (n, diff, time, score, m, streak) => `🐸 GameLake Sudoku Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt. · ❌ ${m} · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/sudoku/`,
+    teach: {
+      unit: units(
+        (n) => ({ name: `Zeile ${n}`, at: `in Zeile ${n}` }),
+        (n) => ({ name: `Spalte ${n}`, at: `in Spalte ${n}` }),
+        (p) => ({ name: `der Block ${p}`, at: `im Block ${p}` }),
+        [
+          "oben links",
+          "oben in der Mitte",
+          "oben rechts",
+          "in der Mitte links",
+          "in der Mitte",
+          "in der Mitte rechts",
+          "unten links",
+          "unten in der Mitte",
+          "unten rechts",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Diese ${d} beißt sich mit der eingekreisten ${d}. Tippe auf Löschen, um sie zu entfernen.`
+          : `Diese ${d} stimmt nicht. Tippe auf Löschen, um sie zu entfernen.`,
+      last: (u, d) =>
+        `${cap(u.at)} fehlt nur noch die ${d}, also kommt die ${d} in das leere Feld.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.at)} ${p.ds.length === 1 ? `steht schon die ${p.ds[0]}` : `stehen schon ${list(p.ds, "und")}`}.`).join(" ")} Für dieses Feld bleibt nur die ${d}.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)} kann die ${d} nur hierhin. ${n === 1 ? `Die eingekreiste ${d} blockiert` : "Die eingekreisten Zahlen blockieren"} alle anderen freien Felder.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)} muss die ${e} in eines der gepunkteten Felder, und die liegen alle ${to.at}. Also kann sonst kein Feld ${to.at} eine ${e} sein${unit ? `, und für die ${d} bleibt ${unit.at} nur dieser Platz.` : `, und für dieses Feld bleibt nur die ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Die zwei gepunkteten Felder ${inU.at} können nur ${a} oder ${b} sein, also sind diese Zahlen dort vergeben. ${unit ? `Für die ${d} bleibt ${unit.at} nur dieser Platz.` : `Dieses Feld kann weder ${a} noch ${b} sein, also ist es die ${d}.`}`,
+      reveal: (d) =>
+        `Dafür braucht man einen Profi-Trick, also hier die Lösung: Trag eine ${d} in das leuchtende Feld ein.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `🐸 GameLake Sudoku Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt. · ❌ ${m} · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/sudoku/`,
     hop: {
-      idle: ["Wähl ein Feld. Ich zähle die Punkte!", "Quak. Zahlen machen mich glücklich."],
+      idle: [
+        "Wähl ein Feld. Ich zähle die Punkte!",
+        "Quak. Zahlen machen mich glücklich.",
+      ],
       think: ["Such eine fast volle Zeile.", "Welche Zahl fehlt in dem Block?"],
-      nervous: ["Hoppla! Die Zahl ist schon in der Nähe.", "Vorsicht, noch ein Fehler und wir werden nass!"],
-      happy: ["Zeile fertig! Quak!", "Du bist super im Flow!", "Block erledigt!"],
+      nervous: [
+        "Hoppla! Die Zahl ist schon in der Nähe.",
+        "Vorsicht, noch ein Fehler und wir werden nass!",
+      ],
+      happy: [
+        "Zeile fertig! Quak!",
+        "Du bist super im Flow!",
+        "Block erledigt!",
+      ],
       win: ["Gelöst! Teich-Genie!", "Jede Zahl an ihrem Platz. Wow!"],
-      lost: ["Drei Fehler… nochmal.", "Diesmal haben die Zahlen gewonnen. Revanche?"],
+      lost: [
+        "Drei Fehler… nochmal.",
+        "Diesmal haben die Zahlen gewonnen. Revanche?",
+      ],
     },
   },
 };
 
 export const suStrings: Record<Locale, SuStrings> = Object.fromEntries(
-  (Object.keys(own) as Locale[]).map((l) => [l, { ...msStrings[l], ...own[l] }]),
+  (Object.keys(own) as Locale[]).map((l) => [
+    l,
+    { ...msStrings[l], ...own[l] },
+  ]),
 ) as unknown as Record<Locale, SuStrings>;
