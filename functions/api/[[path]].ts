@@ -78,7 +78,7 @@ const SCHEMA = [
 ];
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "me", "solitaire", "spider", "freecell", "mahjong", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess"]);
+const PAGES = new Set(["home", "me", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -100,6 +100,7 @@ const SCORE_GAMES = new Set([
   "spider",
   "freecell",
   "mahjong",
+  "2048",
 ]);
 const VS_GAMES = new Set(["tictactoe", "connect4", "chess"]);
 const MODES = new Set(["easy", "medium", "hard", "daily"]);

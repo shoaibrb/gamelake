@@ -12,7 +12,8 @@ export type GameArt =
   | "solitaire"
   | "spider"
   | "freecell"
-  | "mahjong";
+  | "mahjong"
+  | "2048";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -118,6 +119,22 @@ export const games: Game[] = [
       tr: "Serbest taşları eşleştir. Her tahta temizlenebilir.",
       fr: "Associez les tuiles libres. Chaque plateau peut être terminé.",
       de: "Finde Paare freier Steine. Jedes Brett ist lösbar.",
+    },
+  },
+  {
+    id: "2048",
+    art: "2048",
+    category: "puzzle",
+    daily: true,
+    name: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048" },
+    slug: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048" },
+    blurb: {
+      en: "Slide, merge, reach 2048.",
+      es: "Desliza, une y llega a 2048.",
+      pt: "Deslize, junte e chegue a 2048.",
+      tr: "Kaydır, birleştir, 2048'e ulaş.",
+      fr: "Glissez, fusionnez, atteignez 2048.",
+      de: "Schieben, verschmelzen, 2048 erreichen.",
     },
   },
   {
