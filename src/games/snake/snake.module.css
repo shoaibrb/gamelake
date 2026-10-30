@@ -1,0 +1,104 @@
+.field {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px, calc(100dvh - 470px));
+  min-width: min(100%, 280px);
+  margin: 4px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(2, 20, 26, 0.45);
+}
+.canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+  outline: none;
+  cursor: pointer;
+}
+.startHint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.75);
+  color: #eef6ee;
+  font: 800 17px var(--font-display);
+  cursor: pointer;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 52px);
+  grid-template-areas: ". up ." "left mid right";
+  gap: 6px;
+  justify-content: center;
+}
+.pad > button {
+  min-height: 0;
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--surface-sunken);
+  font-size: 20px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.pad > button:active {
+  background: var(--surface-raised);
+}
+.up {
+  grid-area: up;
+}
+.left {
+  grid-area: left;
+}
+.mid {
+  grid-area: mid;
+}
+.right {
+  grid-area: right;
+}
+.down {
+  display: none;
+}
+@media (max-width: 640px) {
+  .pad {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 46px 46px;
+    grid-template-areas: "left up right" "left down right";
+  }
+  .mid {
+    display: none;
+  }
+  .down {
+    display: block;
+    grid-area: down;
+  }
+  .field {
+    width: min(100%, calc(100dvh - 440px));
+  }
+}
+@media (min-width: 641px) {
+  .pad {
+    grid-template-rows: repeat(3, 48px);
+    grid-template-areas: ". up ." "left mid right" ". down .";
+  }
+  .down {
+    display: block;
+    grid-area: down;
+  }
+}
