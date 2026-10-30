@@ -1,0 +1,154 @@
+"use client";
+
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+
+type P = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  max: number;
+  size: number;
+  color: string;
+  kind: "drop" | "ring" | "confetti" | "spark";
+  rot: number;
+  vr: number;
+};
+
+export type ParticlesHandle = {
+  splash: (x: number, y: number, strength?: number) => void;
+  ripple: (x: number, y: number, size?: number, color?: string) => void;
+  fireworks: () => void;
+  burst: (x: number, y: number) => void;
+};
+
+const WATER = ["#8FE8FF", "#1FD1C1", "#EEF6EE", "#5FD8F0"];
+const PARTY = ["#C8F53B", "#FF6B2C", "#1FD1C1", "#FFC93C", "#FF7AA8", "#8C7BFF", "#EEF6EE"];
+
+/** A full-size canvas over the board that draws splashes, ripples and fireworks. */
+export const Particles = forwardRef<ParticlesHandle>(function Particles(_, ref) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const parts = useRef<P[]>([]);
+  const raf = useRef<number | null>(null);
+  const reduced = useRef(false);
+
+  useEffect(() => {
+    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const c = canvas.current!;
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const r = c.getBoundingClientRect();
+      c.width = r.width * dpr;
+      c.height = r.height * dpr;
+      c.getContext("2d")!.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(c);
+    return () => {
+      ro.disconnect();
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
+  const loop = () => {
+    const c = canvas.current;
+    if (!c) return;
+    const g = c.getContext("2d")!;
+    const r = c.getBoundingClientRect();
+    g.clearRect(0, 0, r.width, r.height);
+    parts.current = parts.current.filter((p) => p.life < p.max);
+    for (const p of parts.current) {
+      p.life++;
+      const t = p.life / p.max;
+      if (p.kind === "ring") {
+        g.strokeStyle = p.color;
+        g.globalAlpha = (1 - t) * 0.8;
+        g.lineWidth = 3 * (1 - t) + 0.5;
+        g.beginPath();
+        g.ellipse(p.x, p.y, p.size * t, p.size * t * 0.55, 0, 0, Math.PI * 2);
+        g.stroke();
+        continue;
+      }
+      p.vy += p.kind === "confetti" ? 0.06 : 0.28;
+      p.vx *= p.kind === "confetti" ? 0.985 : 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      g.globalAlpha = 1 - t * t;
+      g.fillStyle = p.color;
+      if (p.kind === "confetti") {
+        g.save();
+        g.translate(p.x, p.y);
+        g.rotate(p.rot);
+        g.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2 + Math.abs(Math.sin(p.rot * 2)) * p.size * 0.4);
+        g.restore();
+      } else {
+        g.beginPath();
+        g.arc(p.x, p.y, p.size * (1 - t * 0.5), 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    g.globalAlpha = 1;
+    raf.current = parts.current.length ? requestAnimationFrame(loop) : null;
+  };
+
+  const kick = () => {
+    if (!raf.current) raf.current = requestAnimationFrame(loop);
+  };
+
+  const add = (p: Partial<P> & Pick<P, "x" | "y" | "kind">) => {
+    parts.current.push({ vx: 0, vy: 0, life: 0, max: 40, size: 3, color: WATER[0], rot: 0, vr: 0, ...p });
+  };
+
+  useImperativeHandle(ref, () => ({
+    splash(x, y, strength = 1) {
+      if (reduced.current) return;
+      const n = Math.round(6 + 8 * strength);
+      for (let k = 0; k < n; k++) {
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
+        const sp = (2 + Math.random() * 3) * strength;
+        add({ x, y, kind: "drop", vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, max: 28 + Math.random() * 14, size: 1.5 + Math.random() * 2.5, color: WATER[k % WATER.length] });
+      }
+      kick();
+    },
+    ripple(x, y, size = 40, color = "#8FE8FF") {
+      if (reduced.current) return;
+      add({ x, y, kind: "ring", size, max: 34, color });
+      kick();
+    },
+    burst(x, y) {
+      if (reduced.current) return;
+      for (let k = 0; k < 40; k++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2 + Math.random() * 7;
+        add({ x, y, kind: "drop", vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3, max: 50 + Math.random() * 30, size: 2 + Math.random() * 4, color: WATER[k % WATER.length] });
+      }
+      for (let k = 0; k < 4; k++) add({ x, y, kind: "ring", size: 80 + k * 70, max: 40 + k * 10, color: "#8FE8FF" });
+      kick();
+    },
+    fireworks() {
+      if (reduced.current) return;
+      const c = canvas.current!.getBoundingClientRect();
+      for (let b = 0; b < 5; b++) {
+        const cx = c.width * (0.2 + Math.random() * 0.6);
+        const cy = c.height * (0.15 + Math.random() * 0.4);
+        setTimeout(() => {
+          for (let k = 0; k < 46; k++) {
+            const a = (k / 46) * Math.PI * 2;
+            const sp = 3 + Math.random() * 3;
+            add({ x: cx, y: cy, kind: "spark", vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, max: 55, size: 2.4, color: PARTY[(b + k) % PARTY.length] });
+          }
+          kick();
+        }, b * 260);
+      }
+      for (let k = 0; k < 120; k++) {
+        add({ x: Math.random() * c.width, y: -10 - Math.random() * c.height * 0.5, kind: "confetti", vx: (Math.random() - 0.5) * 2, vy: 1 + Math.random() * 2, max: 160 + Math.random() * 60, size: 6 + Math.random() * 5, color: PARTY[k % PARTY.length], rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3 });
+      }
+      kick();
+    },
+  }));
+
+  return <canvas ref={canvas} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", zIndex: 5 }} />;
+});

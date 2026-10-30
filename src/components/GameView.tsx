@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { categoryNames, games, gamesSegment, type Game } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
+import { Minesweeper } from "@/games/minesweeper/Minesweeper";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
@@ -26,6 +27,9 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               {t.backToGames}
             </Link>
             <div className={s.player}>
+              {game.id === "minesweeper" ? (
+                <Minesweeper locale={locale} />
+              ) : (
               <div className={s.stage}>
                 <div className={s.stageArt}>
                   <GameArt art={game.art} />
@@ -35,6 +39,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <p style={{ margin: 0, maxWidth: 420 }}>{t.comingSoonBody}</p>
                 </div>
               </div>
+              )}
             </div>
             <div>
               <h1 className={s.gameTitle}>{game.name[locale]}</h1>
