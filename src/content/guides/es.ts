@@ -146,7 +146,7 @@ const es: GuideSet = {
         "Cada número indica cuántos peces globo tocan esa casilla, contando también las diagonales.",
         "Cuando tengas claro que un nenúfar esconde un pez globo, mantenlo pulsado (o cambia al modo Bandera) para marcarlo.",
         "Abre todos los nenúfares seguros para despejar el lago. Si tocas un pez globo, se acaba la partida.",
-        "Elige Fácil (9×9, 10 peces globo), Medio (14×10, 24) o Difícil (18×12, 42), o juega el lago Diario, que es el mismo para todo el mundo.",
+        "Elige Fácil (9×9, 10 peces globo), Medio (14×10, 21) o Difícil (18×12, 36), o juega el lago Diario, que es el mismo para todo el mundo.",
       ],
       tips: [
         "Empieza por los bordes del agua abierta: un 1 que solo toca un nenúfar cerrado significa que ahí hay un pez globo.",

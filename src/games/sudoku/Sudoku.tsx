@@ -1,14 +1,53 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
+import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { levelFromXp, loadProfile, nextHatGoal, recordGame, saveProfile, type Hat, type Profile } from "../shared/profile";
-import { haptic, isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMusic, sfx, unlock } from "../shared/sfx";
+import {
+  levelFromXp,
+  loadProfile,
+  nextHatGoal,
+  recordGame,
+  saveProfile,
+  type Hat,
+  type Profile,
+} from "../shared/profile";
+import {
+  haptic,
+  isMuted,
+  isMusicOn,
+  releaseMusic,
+  requestMusic,
+  setMuted,
+  setMusic,
+  sfx,
+  unlock,
+} from "../shared/sfx";
 import { dailyNumber } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
-import { boxOf, colOf, completedUnits, dailyPuzzle, generate, hint as findHint, PEERS, rowOf, todayKey, type Difficulty, type Grid } from "./engine";
+import {
+  boxOf,
+  colOf,
+  completedUnits,
+  dailyPuzzle,
+  generate,
+  hint as findHint,
+  PEERS,
+  rowOf,
+  todayKey,
+  type Difficulty,
+  type Grid,
+} from "./engine";
 import { suStrings } from "./strings";
 import s from "./sudoku.module.css";
 
@@ -166,7 +205,11 @@ export function Sudoku({ locale }: { locale: Locale }) {
         setSolution(p.solution);
         setGrid(p.puzzle.slice());
         setStatus("playing");
-        say("idle", false, m === "daily" ? t.dailyTitle(dailyNumber()) : pick(t.hop.idle));
+        say(
+          "idle",
+          false,
+          m === "daily" ? t.dailyTitle(dailyNumber()) : pick(t.hop.idle),
+        );
       }, 30);
     },
     [say, t],
@@ -217,8 +260,30 @@ export function Sudoku({ locale }: { locale: Locale }) {
   // Keep a resumable save
   useEffect(() => {
     if (status !== "playing") return;
-    writeSave({ mode, day: day.current, puzzle, solution, grid, notes, mistakes, elapsed, score, hints });
-  }, [status, mode, puzzle, solution, grid, notes, mistakes, elapsed, score, hints]);
+    writeSave({
+      mode,
+      day: day.current,
+      puzzle,
+      solution,
+      grid,
+      notes,
+      mistakes,
+      elapsed,
+      score,
+      hints,
+    });
+  }, [
+    status,
+    mode,
+    puzzle,
+    solution,
+    grid,
+    notes,
+    mistakes,
+    elapsed,
+    score,
+    hints,
+  ]);
 
   useEffect(() => {
     if (combo <= 1) return;
@@ -237,7 +302,10 @@ export function Sudoku({ locale }: { locale: Locale }) {
     if (!el || !st) return { x: 0, y: 0 };
     const a = el.getBoundingClientRect();
     const b = st.getBoundingClientRect();
-    return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
+    return {
+      x: a.left - b.left + a.width / 2,
+      y: a.top - b.top + a.height / 2,
+    };
   };
   const popup = (i: number, text: string, big = false) => {
     const c = centerOf(i);
@@ -248,16 +316,27 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
   /* ---------- moves ---------- */
 
-  const pushHistory = () => setHistory((h) => [...h.slice(-80), { grid: grid.slice(), notes: notes.slice() }]);
+  const pushHistory = () =>
+    setHistory((h) => [
+      ...h.slice(-80),
+      { grid: grid.slice(), notes: notes.slice() },
+    ]);
 
   const finish = (won: boolean, finalGrid: Grid) => {
     let final = scoreRef.current;
     let stars = 0;
     if (won) {
-      const timeBonus = Math.max(0, Math.round((PAR[diff] * 2 - elapsed) * 2)) * DIFF_MULT[diff];
+      const timeBonus =
+        Math.max(0, Math.round((PAR[diff] * 2 - elapsed) * 2)) *
+        DIFF_MULT[diff];
       const clean = mistakes === 0 ? 300 * DIFF_MULT[diff] : 0;
       final += 500 * DIFF_MULT[diff] + timeBonus + clean;
-      stars = mistakes === 0 && elapsed <= PAR[diff] ? 3 : mistakes <= 1 && elapsed <= PAR[diff] * 2 ? 2 : 1;
+      stars =
+        mistakes === 0 && elapsed <= PAR[diff]
+          ? 3
+          : mistakes <= 1 && elapsed <= PAR[diff] * 2
+            ? 2
+            : 1;
       const key = mode === "daily" ? `daily-${todayKey()}` : mode;
       const prev = readBest(key);
       if (prev === null || elapsed < prev) {
@@ -268,10 +347,20 @@ export function Sudoku({ locale }: { locale: Locale }) {
     scoreRef.current = final;
     setScore(final);
     const p = profile ?? loadProfile();
-    const r = recordGame(p, { won, score: final, difficulty: `sudoku-${diff}`, daily: won && mode === "daily" ? todayKey() : null });
+    const r = recordGame(p, {
+      won,
+      score: final,
+      difficulty: `sudoku-${diff}`,
+      daily: won && mode === "daily" ? todayKey() : null,
+    });
     setProfile({ ...p });
     if (won && mode === "daily") setDailyDone(true);
-    setEndInfo({ xp: r.xpGained, hats: r.newHats, leveled: r.leveledUp, stars });
+    setEndInfo({
+      xp: r.xpGained,
+      hats: r.newHats,
+      leveled: r.leveledUp,
+      stars,
+    });
     setStatus(won ? "won" : "lost");
     writeSave(null);
     void finalGrid;
@@ -398,12 +487,19 @@ export function Sudoku({ locale }: { locale: Locale }) {
     setHintCell(h.cell);
     scoreRef.current = Math.max(0, scoreRef.current - 40 * DIFF_MULT[diff]);
     setScore(scoreRef.current);
-    const text = h.forced ? t.hintForced(h.digit) : h.kind === "naked" ? t.hintNaked(h.digit) : t.hintHidden(h.digit, t.unit[h.kind === "hidden" ? h.unit : "box"]);
+    const text = h.forced
+      ? t.hintForced(h.digit)
+      : h.kind === "naked"
+        ? t.hintNaked(h.digit)
+        : t.hintHidden(h.digit, t.unit[h.kind === "hidden" ? h.unit : "box"]);
     setMood("think");
     setQuip(text);
     if (moodTimer.current) clearTimeout(moodTimer.current);
     sfx.flag();
-    cells.current[h.cell]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    cells.current[h.cell]?.scrollIntoView({
+      block: "nearest",
+      behavior: "smooth",
+    });
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -437,7 +533,14 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
   const share = async () => {
     if (!profile) return;
-    const text = t.shareText(dailyNumber(), t[diff], fmtTime(elapsed), score, mistakes, profile.dailyStreak);
+    const text = t.shareText(
+      dailyNumber(),
+      t[diff],
+      fmtTime(elapsed),
+      score,
+      mistakes,
+      profile.dailyStreak,
+    );
     try {
       if (navigator.share) await navigator.share({ text });
       else {
@@ -467,7 +570,10 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const selDigit = grid[sel];
   const filled = grid.filter(Boolean).length;
   const givens = puzzle.filter(Boolean).length;
-  const progress = status === "loading" ? 0 : Math.round(((filled - givens) / Math.max(1, 81 - givens)) * 100);
+  const progress =
+    status === "loading"
+      ? 0
+      : Math.round(((filled - givens) / Math.max(1, 81 - givens)) * 100);
   const lvl = levelFromXp(profile?.xp ?? 0);
   const hat = profile?.hat ?? "none";
   const goal = profile ? nextHatGoal(profile, locale) : null;
@@ -479,10 +585,25 @@ export function Sudoku({ locale }: { locale: Locale }) {
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
           {(["easy", "medium", "hard", "daily"] as Mode[]).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} className={`${ms.segBtn} ${m === "daily" ? ms.segDaily : ""}`} onClick={() => begin(m)}>
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              className={`${ms.segBtn} ${m === "daily" ? ms.segDaily : ""}`}
+              onClick={() => begin(m)}
+            >
               {m === "daily" ? (
                 <>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
                     <rect x="4" y="5" width="16" height="15" rx="3" />
                     <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
                   </svg>
@@ -503,15 +624,33 @@ export function Sudoku({ locale }: { locale: Locale }) {
             ))}
           </span>
           <span className={ms.stat} title={t.time}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="13" r="8" />
               <path d="M12 9 V13 L15 15 M9 2 H15" />
             </svg>
             <span className="sr-only">{t.time}: </span>
             <b>{fmtTime(elapsed)}</b>
           </span>
-          <span className={`${ms.stat} ${ms.scoreStat} ${combo > 1 ? ms.comboHot : ""}`} title={t.score}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <span
+            className={`${ms.stat} ${ms.scoreStat} ${combo > 1 ? ms.comboHot : ""}`}
+            title={t.score}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
             </svg>
             <span className="sr-only">{t.score}: </span>
@@ -534,7 +673,9 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {t.level} <b>{lvl.level}</b>
           </span>
           <span className={ms.xpBar} aria-hidden="true">
-            <span style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} />
+            <span
+              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
+            />
           </span>
           {profile && profile.streak > 1 && (
             <span className={ms.streakPill} title={t.streak}>
@@ -545,8 +686,15 @@ export function Sudoku({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- The lake ---- */}
-      <div ref={stage} className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}>
-        <div className={`${ms.water} ${ms.scene}`} style={{ "--scene": "url(/scenes/sudoku.webp)" } as CSSProperties} aria-hidden="true">
+      <div
+        ref={stage}
+        className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}
+      >
+        <div
+          className={`${ms.water} ${ms.scene}`}
+          style={{ "--scene": "url(/scenes/sudoku.webp)" } as CSSProperties}
+          aria-hidden="true"
+        >
           <span className={ms.caustics} />
           <span className={ms.caustics2} />
           <span className={ms.waves} />
@@ -554,16 +702,44 @@ export function Sudoku({ locale }: { locale: Locale }) {
         <div className={ms.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </div>
-        <div className={`${s.board} ${status === "loading" ? s.loading : ""}`} role="grid" aria-label="Sudoku" aria-rowcount={9} aria-colcount={9} onKeyDown={onKey}>
+        <div
+          className={`${s.board} ${status === "loading" ? s.loading : ""}`}
+          role="grid"
+          aria-label="Sudoku"
+          aria-rowcount={9}
+          aria-colcount={9}
+          onKeyDown={onKey}
+        >
           {Array.from({ length: 9 }, (_, b) => (
-            <div key={b} className={s.island} role="presentation" style={{ "--b": b } as CSSProperties}>
+            <div
+              key={b}
+              className={s.island}
+              role="presentation"
+              style={{ "--b": b } as CSSProperties}
+            >
               {Array.from({ length: 9 }, (_, k) => {
-                const i = (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 + (b % 3) * 3 + (k % 3);
+                const i =
+                  (Math.floor(b / 3) * 3 + Math.floor(k / 3)) * 9 +
+                  (b % 3) * 3 +
+                  (k % 3);
                 const v = grid[i];
                 const given = !!puzzle[i];
-                const peer = i !== sel && (rowOf(i) === rowOf(sel) || colOf(i) === colOf(sel) || boxOf(i) === boxOf(sel));
+                const peer =
+                  i !== sel &&
+                  (rowOf(i) === rowOf(sel) ||
+                    colOf(i) === colOf(sel) ||
+                    boxOf(i) === boxOf(sel));
                 const same = !!selDigit && v === selDigit && i !== sel;
-                const state = wrong === i ? "wrong" : i === sel ? "sel" : same ? "same" : peer ? "peer" : undefined;
+                const state =
+                  wrong === i
+                    ? "wrong"
+                    : i === sel
+                      ? "sel"
+                      : same
+                        ? "same"
+                        : peer
+                          ? "peer"
+                          : undefined;
                 return (
                   <button
                     key={i}
@@ -574,10 +750,20 @@ export function Sudoku({ locale }: { locale: Locale }) {
                     role="gridcell"
                     tabIndex={i === sel ? 0 : -1}
                     aria-selected={i === sel}
-                    aria-label={t.cell(rowOf(i) + 1, colOf(i) + 1, v ? String(v) : t.empty)}
+                    aria-label={t.cell(
+                      rowOf(i) + 1,
+                      colOf(i) + 1,
+                      v ? String(v) : t.empty,
+                    )}
                     className={`${s.cell} ${given ? s.given : v ? s.mine : ""} ${flash.has(i) ? s.flash : ""} ${placed === i ? s.placed : ""} ${hintCell === i ? s.hinted : ""}`}
                     data-state={state}
-                    style={flash.has(i) ? ({ "--fd": `${(rowOf(i) + colOf(i)) * 22}ms` } as CSSProperties) : undefined}
+                    style={
+                      flash.has(i)
+                        ? ({
+                            "--fd": `${(rowOf(i) + colOf(i)) * 22}ms`,
+                          } as CSSProperties)
+                        : undefined
+                    }
                     onPointerDown={() => {
                       unlock();
                       setSel(i);
@@ -592,7 +778,12 @@ export function Sudoku({ locale }: { locale: Locale }) {
                     ) : notes[i] ? (
                       <span className={s.notes} aria-hidden="true">
                         {Array.from({ length: 9 }, (_, d) => (
-                          <span key={d} className={selDigit === d + 1 ? s.noteHot : undefined}>
+                          <span
+                            key={d}
+                            className={
+                              selDigit === d + 1 ? s.noteHot : undefined
+                            }
+                          >
                             {notes[i] & (1 << d) ? d + 1 : ""}
                           </span>
                         ))}
@@ -605,26 +796,56 @@ export function Sudoku({ locale }: { locale: Locale }) {
             </div>
           ))}
         </div>
-        {status === "loading" && <div className={s.spinner} aria-hidden="true" />}
+        {status === "loading" && (
+          <div className={s.spinner} aria-hidden="true" />
+        )}
         <Particles ref={particles} />
         <div className={ms.popups} aria-hidden="true">
           {popups.map((p) => (
-            <span key={p.id} className={`${ms.popup} ${p.big ? ms.popupBig : ""}`} style={{ left: p.x, top: p.y }}>
+            <span
+              key={p.id}
+              className={`${ms.popup} ${p.big ? ms.popupBig : ""}`}
+              style={{ left: p.x, top: p.y }}
+            >
               {p.text}
             </span>
           ))}
         </div>
 
         {showEnd && profile && endInfo && (
-          <div className={ms.end} role="dialog" aria-label={status === "won" ? t.won : t.lost}>
+          <div
+            className={ms.end}
+            role="dialog"
+            aria-label={status === "won" ? t.won : t.lost}
+          >
             <div className={ms.card} data-result={status}>
-              <Mascot mood={status === "won" ? "win" : "lost"} size={104} hat={hat} />
-              <h2 className={ms.endTitle}>{status === "won" ? t.won : t.lost}</h2>
+              <Mascot
+                mood={status === "won" ? "win" : "lost"}
+                size={104}
+                hat={hat}
+              />
+              <h2 className={ms.endTitle}>
+                {status === "won" ? t.won : t.lost}
+              </h2>
               {status === "won" ? (
-                <div className={ms.starsRow} aria-label={`${t.stars}: ${endInfo.stars}`}>
+                <div
+                  className={ms.starsRow}
+                  aria-label={`${t.stars}: ${endInfo.stars}`}
+                >
                   {[1, 2, 3].map((k) => (
-                    <svg key={k} width="34" height="34" viewBox="0 0 24 24" className={k <= endInfo.stars ? ms.starOn : ms.starOff} style={{ animationDelay: `${k * 160}ms` }} aria-hidden="true">
-                      <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" fill="currentColor" />
+                    <svg
+                      key={k}
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      className={k <= endInfo.stars ? ms.starOn : ms.starOff}
+                      style={{ animationDelay: `${k * 160}ms` }}
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
+                        fill="currentColor"
+                      />
                     </svg>
                   ))}
                 </div>
@@ -649,14 +870,30 @@ export function Sudoku({ locale }: { locale: Locale }) {
               </div>
               <div className={ms.badges}>
                 <span className={ms.xpBadge}>{t.xpGained(endInfo.xp)}</span>
-                {endInfo.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {endInfo.leveled && (
+                  <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>
+                )}
                 {newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
-                {endInfo.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
+                {endInfo.hats.length > 0 && (
+                  <span className={ms.hatBadge}>{t.newHat}</span>
+                )}
               </div>
               {profile.hats.length > 1 && (
-                <div className={ms.hatPicker} role="group" aria-label={t.newHat}>
+                <div
+                  className={ms.hatPicker}
+                  role="group"
+                  aria-label={t.newHat}
+                >
                   {profile.hats.map((h) => (
-                    <button key={h} type="button" aria-pressed={hat === h} className={ms.hatBtn} onClick={() => chooseHat(h)} title={t.hats[h]} aria-label={t.hats[h]}>
+                    <button
+                      key={h}
+                      type="button"
+                      aria-pressed={hat === h}
+                      className={ms.hatBtn}
+                      onClick={() => chooseHat(h)}
+                      title={t.hats[h]}
+                      aria-label={t.hats[h]}
+                    >
                       <Mascot mood="idle" size={40} hat={h} />
                     </button>
                   ))}
@@ -669,7 +906,16 @@ export function Sudoku({ locale }: { locale: Locale }) {
                     {copied ? t.copied : t.share}
                   </button>
                 )}
-                <button type="button" className={ms.play} onClick={() => begin(mode === "daily" && status === "won" ? "medium" : mode)} autoFocus>
+                <button
+                  type="button"
+                  className={ms.play}
+                  onClick={() =>
+                    begin(
+                      mode === "daily" && status === "won" ? "medium" : mode,
+                    )
+                  }
+                  autoFocus
+                >
                   {mode === "daily" && status === "won" ? t.next : t.playAgain}
                 </button>
               </div>
@@ -701,20 +947,66 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
       {/* ---- Tools ---- */}
       <div className={s.tools}>
-        <button type="button" className={s.tool} onClick={undo} disabled={!history.length || ended}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          className={s.tool}
+          onClick={undo}
+          disabled={!history.length || ended}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M9 14 L4 9 L9 4 M4 9 H14 a6 6 0 0 1 0 12 H10" />
           </svg>
           {t.undo}
         </button>
-        <button type="button" className={s.tool} onClick={erase} disabled={ended}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          className={s.tool}
+          onClick={erase}
+          disabled={ended}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M20 20 H8 L3.5 15.5 a2 2 0 0 1 0 -2.8 L12.7 3.5 a2 2 0 0 1 2.8 0 L20.5 8.5 a2 2 0 0 1 0 2.8 L12 20 M8 10 L15 17" />
           </svg>
           {t.erase}
         </button>
-        <button type="button" className={`${s.tool} ${notesMode ? s.toolOn : ""}`} aria-pressed={notesMode} onClick={() => setNotesMode((v) => !v)} disabled={ended}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          className={`${s.tool} ${notesMode ? s.toolOn : ""}`}
+          aria-pressed={notesMode}
+          onClick={() => setNotesMode((v) => !v)}
+          disabled={ended}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M4 20 L8 19 L19 8 a2.1 2.1 0 0 0 -3 -3 L5 16 Z M14 7 L17 10" />
           </svg>
           {t.notes}
@@ -722,8 +1014,23 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {notesMode ? "ON" : "OFF"}
           </i>
         </button>
-        <button type="button" className={s.tool} onClick={useHint} disabled={hints <= 0 || status !== "playing"}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          className={s.tool}
+          onClick={useHint}
+          disabled={hints <= 0 || status !== "playing"}
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
           {t.hintBtn}
@@ -731,13 +1038,22 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {hints}
           </i>
         </button>
-        <button type="button" className={`${ms.newBtn} ${s.newBtn}`} onClick={() => begin(mode)}>
+        <button
+          type="button"
+          className={`${ms.newBtn} ${s.newBtn}`}
+          onClick={() => begin(mode)}
+        >
           {t.newGame}
         </button>
       </div>
 
       <div className={ms.footerRow}>
-        <p className={ms.hint}>{mode === "daily" && dailyDone && status !== "playing" ? t.dailyDone : t.help}</p>
+        <p className={ms.hint}>
+          <CoachHelp />
+          {mode === "daily" && dailyDone && status !== "playing"
+            ? t.dailyDone
+            : t.help}
+        </p>
         <div className={ms.audio}>
           <button
             type="button"
@@ -750,11 +1066,31 @@ export function Sudoku({ locale }: { locale: Locale }) {
             }}
           >
             {muted ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
               </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
               </svg>
             )}
@@ -769,7 +1105,17 @@ export function Sudoku({ locale }: { locale: Locale }) {
               setMusicState(!music);
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M9 18 V6 L20 4 V16" />
               <circle cx="6.5" cy="18" r="2.5" />
               <circle cx="17.5" cy="16" r="2.5" />
@@ -784,9 +1130,27 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
 function Heart({ lost }: { lost: boolean }) {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" className={lost ? s.heartLost : s.heart} aria-hidden="true">
-      <path d="M12 21 C5 16 2 12.5 2 8.6 A5 5 0 0 1 12 6 A5 5 0 0 1 22 8.6 C22 12.5 19 16 12 21 Z" fill="currentColor" />
-      {!lost && <path d="M6.5 7.5 a2.5 2.5 0 0 1 3 -1.4" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="1.8" strokeLinecap="round" fill="none" />}
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      className={lost ? s.heartLost : s.heart}
+      aria-hidden="true"
+    >
+      <path
+        d="M12 21 C5 16 2 12.5 2 8.6 A5 5 0 0 1 12 6 A5 5 0 0 1 22 8.6 C22 12.5 19 16 12 21 Z"
+        fill="currentColor"
+      />
+      {!lost && (
+        <path
+          d="M6.5 7.5 a2.5 2.5 0 0 1 3 -1.4"
+          stroke="#FFFFFF"
+          strokeOpacity=".6"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          fill="none"
+        />
+      )}
     </svg>
   );
 }

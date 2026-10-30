@@ -146,7 +146,7 @@ const de: GuideSet = {
         "Eine Zahl zeigt dir, wie viele Kugelfische an dieses Feld grenzen, diagonal mitgezählt.",
         "Bist du sicher, dass unter einem Blatt ein Kugelfisch steckt, drück lange darauf (oder wechsle in den Modus Flagge), um es zu markieren.",
         "Deck alle sicheren Blätter auf, dann ist der See geräumt. Erwischst du einen Kugelfisch, ist das Spiel vorbei.",
-        "Wähle Leicht (9×9, 10 Kugelfische), Mittel (14×10, 24) oder Schwer (18×12, 42) oder spiel das Tagesrätsel, das für alle gleich ist.",
+        "Wähle Leicht (9×9, 10 Kugelfische), Mittel (14×10, 21) oder Schwer (18×12, 36) oder spiel das Tagesrätsel, das für alle gleich ist.",
       ],
       tips: [
         "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Blatt, liegt genau dort ein Kugelfisch.",

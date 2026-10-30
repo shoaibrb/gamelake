@@ -146,7 +146,7 @@ const en: GuideSet = {
         "A number shows how many pufferfish touch that square, including diagonals.",
         "When you're sure a pad hides a pufferfish, long-press it (or switch to Flag mode) to mark it.",
         "Open every safe pad to clear the lake. Tapping a pufferfish ends the game.",
-        "Pick Easy (9×9, 10 pufferfish), Medium (14×10, 24) or Hard (18×12, 42), or play the Daily lake that's the same for everyone.",
+        "Pick Easy (9×9, 10 pufferfish), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily lake that's the same for everyone.",
       ],
       tips: [
         "Start from the edges of open water: a 1 touching only one closed pad means that pad is a pufferfish.",

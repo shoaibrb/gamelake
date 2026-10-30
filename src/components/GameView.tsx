@@ -16,6 +16,7 @@ import { Mahjong } from "@/games/mahjong/Mahjong";
 import { G2048 } from "@/games/g2048/G2048";
 import { Battleship } from "@/games/battleship/Battleship";
 import { GameArt } from "./GameArt";
+import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
@@ -65,7 +66,11 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: guide.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+            mainEntity: guide.faq.map(([q, a]) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
           },
         ]
       : []),
@@ -73,8 +78,18 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "GameLake", item: `${siteUrl}${localePath(locale)}` },
-        { "@type": "ListItem", position: 2, name: game.name[locale], item: url },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "GameLake",
+          item: `${siteUrl}${localePath(locale)}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: game.name[locale],
+          item: url,
+        },
       ],
     },
   ];
@@ -101,49 +116,63 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               {t.backToGames}
             </Link>
             <div className={s.player} data-player>
-              {game.id === "minesweeper" ? (
-                <Minesweeper locale={locale} />
-              ) : game.id === "sudoku" ? (
-                <Sudoku locale={locale} />
-              ) : game.id === "wordsearch" ? (
-                <WordSearch locale={locale} />
-              ) : game.id === "tictactoe" ? (
-                <TicTacToe locale={locale} />
-              ) : game.id === "connect4" ? (
-                <Connect4 locale={locale} />
-              ) : game.id === "snake" ? (
-                <Snake locale={locale} />
-              ) : game.id === "chess" ? (
-                <Chess locale={locale} />
-              ) : game.id === "solitaire" ? (
-                <Solitaire locale={locale} />
-              ) : game.id === "spider" ? (
-                <Spider locale={locale} />
-              ) : game.id === "freecell" ? (
-                <FreeCell locale={locale} />
-              ) : game.id === "mahjong" ? (
-                <Mahjong locale={locale} />
-              ) : game.id === "2048" ? (
-                <G2048 locale={locale} />
-              ) : game.id === "battleship" ? (
-                <Battleship locale={locale} />
-              ) : game.id === "crossword" ? (
-                <Crossword locale={locale} />
-              ) : (
-                <div className={s.stage}>
-                  <div className={s.stageArt}>
-                    <GameArt art={game.art} />
+              <CoachProvider
+                locale={locale}
+                coach={
+                  guide
+                    ? {
+                        id: game.id,
+                        title: game.name[locale],
+                        kicker: gs.labels.howToPlay.replace(/\?$/, ""),
+                        steps: guide.howTo,
+                      }
+                    : null
+                }
+              >
+                {game.id === "minesweeper" ? (
+                  <Minesweeper locale={locale} />
+                ) : game.id === "sudoku" ? (
+                  <Sudoku locale={locale} />
+                ) : game.id === "wordsearch" ? (
+                  <WordSearch locale={locale} />
+                ) : game.id === "tictactoe" ? (
+                  <TicTacToe locale={locale} />
+                ) : game.id === "connect4" ? (
+                  <Connect4 locale={locale} />
+                ) : game.id === "snake" ? (
+                  <Snake locale={locale} />
+                ) : game.id === "chess" ? (
+                  <Chess locale={locale} />
+                ) : game.id === "solitaire" ? (
+                  <Solitaire locale={locale} />
+                ) : game.id === "spider" ? (
+                  <Spider locale={locale} />
+                ) : game.id === "freecell" ? (
+                  <FreeCell locale={locale} />
+                ) : game.id === "mahjong" ? (
+                  <Mahjong locale={locale} />
+                ) : game.id === "2048" ? (
+                  <G2048 locale={locale} />
+                ) : game.id === "battleship" ? (
+                  <Battleship locale={locale} />
+                ) : game.id === "crossword" ? (
+                  <Crossword locale={locale} />
+                ) : (
+                  <div className={s.stage}>
+                    <div className={s.stageArt}>
+                      <GameArt art={game.art} />
+                    </div>
+                    <div className={s.stageMessage}>
+                      <span className={s.badge}>
+                        {t.comingSoon.toUpperCase()}
+                      </span>
+                      <p style={{ margin: 0, maxWidth: 420 }}>
+                        {t.comingSoonBody}
+                      </p>
+                    </div>
                   </div>
-                  <div className={s.stageMessage}>
-                    <span className={s.badge}>
-                      {t.comingSoon.toUpperCase()}
-                    </span>
-                    <p style={{ margin: 0, maxWidth: 420 }}>
-                      {t.comingSoonBody}
-                    </p>
-                  </div>
-                </div>
-              )}
+                )}
+              </CoachProvider>
             </div>
             <div>
               <h1 className={s.gameTitle}>{game.name[locale]}</h1>
@@ -188,7 +217,12 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 <p className={s.muted}>{game.blurb[locale]}</p>
               </section>
             )}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+              }}
+            />
           </div>
           <aside className={s.aside} aria-label={t.trending}>
             <h2 className={s.sectionTitle} style={{ fontSize: 22 }}>

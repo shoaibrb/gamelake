@@ -146,7 +146,7 @@ const tr: GuideSet = {
         "Bir karedeki sayı, çaprazlar da dahil o kareye değen balon balığı sayısını gösterir.",
         "Bir nilüferin altında balon balığı olduğundan eminsen basılı tut (ya da Bayrak moduna geç) ve işaretle.",
         "Güvenli nilüferlerin hepsini açınca göl temizlenir. Bir balon balığına dokunursan oyun biter.",
-        "Kolay (9×9, 10 balon balığı), Orta (14×10, 24) veya Zor (18×12, 42) seç ya da herkes için aynı olan Günlük gölü oyna.",
+        "Kolay (9×9, 10 balon balığı), Orta (14×10, 21) veya Zor (18×12, 36) seç ya da herkes için aynı olan Günlük gölü oyna.",
       ],
       tips: [
         "Açık suyun kenarlarından başla: yalnızca tek bir kapalı nilüfere değen 1, o nilüferin balon balığı olduğunu gösterir.",

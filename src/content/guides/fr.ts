@@ -146,7 +146,7 @@ const fr: GuideSet = {
         "Un chiffre indique combien de poissons-globes touchent cette case, diagonales comprises.",
         "Quand vous êtes sûr qu'un nénuphar cache un poisson-globe, faites un appui long dessus (ou passez en mode Drapeau) pour le marquer.",
         "Ouvrez tous les nénuphars sans danger pour dégager le lac. Si vous touchez un poisson-globe, la partie est perdue.",
-        "Choisissez Facile (9×9, 10 poissons-globes), Moyen (14×10, 24) ou Difficile (18×12, 42), ou jouez la grille du jour, la même pour tout le monde.",
+        "Choisissez Facile (9×9, 10 poissons-globes), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez la grille du jour, la même pour tout le monde.",
       ],
       tips: [
         "Partez des bords des zones dégagées : un 1 qui ne touche qu'un seul nénuphar fermé signifie que ce nénuphar cache un poisson-globe.",

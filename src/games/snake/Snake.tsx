@@ -147,6 +147,12 @@ export function Snake({ locale }: { locale: Locale }) {
     if (d.x === -lastDir.x && d.y === -lastDir.y) return; // no reversing into yourself
     if (d.x === lastDir.x && d.y === lastDir.y) return;
     if (st.queue.length < 3) st.queue.push(d);
+    // respond right away: if this is the only turn waiting and the snake is already
+    // a third of the way into its step, finish the step now instead of waiting it out
+    if (st.status === "playing" && st.queue.length === 1) {
+      const stepMs = Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3);
+      if (st.acc >= stepMs * 0.33) st.acc = stepMs;
+    }
     haptic(4);
   };
 
@@ -374,7 +380,7 @@ export function Snake({ locale }: { locale: Locale }) {
     if (!sw || sw.id !== e.pointerId) return;
     const dx = e.clientX - sw.x;
     const dy = e.clientY - sw.y;
-    const min = Math.max(18, cellPx() * 0.6);
+    const min = Math.max(12, cellPx() * 0.45);
     if (Math.abs(dx) < min && Math.abs(dy) < min) return;
     turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
     swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
@@ -455,18 +461,14 @@ export function Snake({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      <div className={s.field}>
-        <canvas
-          ref={canvas}
-          className={s.canvas}
-          tabIndex={0}
-          aria-label="Snake"
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={() => (swipe.current = null)}
-          onPointerCancel={() => (swipe.current = null)}
-          onKeyDown={onKeyCanvas}
-        />
+      <div
+        className={s.field}
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={() => (swipe.current = null)}
+        onPointerCancel={() => (swipe.current = null)}
+      >
+        <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label="Snake" onKeyDown={onKeyCanvas} />
         {(status === "ready" || status === "paused") && (
           <button type="button" className={s.startHint} onClick={start}>
             {status === "paused" ? x.paused : x.start}

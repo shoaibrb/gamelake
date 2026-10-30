@@ -109,3 +109,17 @@
   vertical-align: middle;
   cursor: pointer;
 }
+.coachLayer {
+  position: fixed;
+  z-index: 1000;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  backdrop-filter: blur(3px);
+}
+.coachKicker {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--splash-text);
+}

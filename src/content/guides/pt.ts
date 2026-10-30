@@ -146,7 +146,7 @@ const pt: GuideSet = {
         "O número mostra quantos baiacus encostam naquele quadrado, contando as diagonais.",
         "Quando tiver certeza de que uma folha esconde um baiacu, segure o dedo nela (ou mude para o modo Bandeira) para marcá-la.",
         "Abra todas as folhas seguras para limpar o lago. Se tocar num baiacu, o jogo acaba.",
-        "Escolha Fácil (9×9, 10 baiacus), Médio (14×10, 24) ou Difícil (18×12, 42), ou jogue o lago Diário, que é o mesmo para todo mundo.",
+        "Escolha Fácil (9×9, 10 baiacus), Médio (14×10, 21) ou Difícil (18×12, 36), ou jogue o lago Diário, que é o mesmo para todo mundo.",
       ],
       tips: [
         "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",

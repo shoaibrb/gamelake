@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
@@ -11,8 +17,20 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { finishVs, readTally } from "../shared/vs";
-import { N, aim, allSunk, boatAt, cellsOf, fire, isSunk, randomFleet, type Board, type Level } from "./engine";
+import {
+  N,
+  aim,
+  allSunk,
+  boatAt,
+  cellsOf,
+  fire,
+  isSunk,
+  randomFleet,
+  type Board,
+  type Level,
+} from "./engine";
 import { bsStrings } from "./strings";
+import { BoatArt } from "./BoatArt";
 import s from "./battleship.module.css";
 
 type Phase = "place" | "you" | "hop" | "over";
@@ -35,26 +53,60 @@ function store<T>(k: string, v?: T | null): T | null {
 }
 
 /** One lake grid. `reveal` shows every boat; otherwise only sunk boats show. */
-function Grid({ board, reveal, onFire, size, label, disabled, last }: { board: Board; reveal: boolean; onFire?: (cell: number) => void; size: number; label: string; disabled?: boolean; last?: number | null }) {
+function Grid({
+  board,
+  reveal,
+  onFire,
+  size,
+  label,
+  disabled,
+  last,
+  glow,
+}: {
+  board: Board;
+  reveal: boolean;
+  onFire?: (cell: number) => void;
+  size: number;
+  label: string;
+  disabled?: boolean;
+  last?: number | null;
+  glow?: boolean;
+}) {
   const cell = size / N;
   const shots = new Set(board.shots);
   return (
-    <div className={`${s.grid} ${onFire && !disabled ? s.live : ""}`} style={{ width: size, height: size, "--cell": `${cell}px` } as CSSProperties} role="grid" aria-label={label}>
+    <div
+      className={`${s.grid} ${onFire && !disabled ? s.live : ""} ${glow ? s.glow : ""}`}
+      style={
+        { width: size, height: size, "--cell": `${cell}px` } as CSSProperties
+      }
+      role="grid"
+      aria-label={label}
+    >
       {board.boats.map((b, i) => {
         const sunk = isSunk(board, i);
         if (!reveal && !sunk) return null;
         return (
           <span
             key={`b${i}`}
-            className={`${s.boat} ${sunk ? s.sunkBoat : ""}`}
+            className={s.boat}
             style={{
-              left: b.c * cell + 2,
-              top: b.r * cell + 2,
-              width: (b.vertical ? 1 : b.len) * cell - 4,
-              height: (b.vertical ? b.len : 1) * cell - 4,
+              left: b.c * cell + 1,
+              top: b.r * cell + 1,
+              width: (b.vertical ? 1 : b.len) * cell - 2,
+              height: (b.vertical ? b.len : 1) * cell - 2,
             }}
             aria-hidden="true"
-          />
+          >
+            <BoatArt
+              len={b.len}
+              kind={
+                board.boats.slice(0, i).filter((o) => o.len === b.len).length
+              }
+              vertical={b.vertical}
+              sunk={sunk}
+            />
+          </span>
         );
       })}
       {Array.from({ length: N * N }, (_, x) => {
@@ -219,7 +271,11 @@ export function Battleship({ locale }: { locale: Locale }) {
       const g = grid.getBoundingClientRect();
       const b = st.getBoundingClientRect();
       const k = g.width / N;
-      particles.current?.splash(g.left - b.left + ((cell % N) + 0.5) * k, g.top - b.top + (Math.floor(cell / N) + 0.5) * k, r.result === "sunk" ? 22 : 12);
+      particles.current?.splash(
+        g.left - b.left + ((cell % N) + 0.5) * k,
+        g.top - b.top + (Math.floor(cell / N) + 0.5) * k,
+        r.result === "sunk" ? 22 : 12,
+      );
     }
     sfx.pop();
     haptic(r.result === "sunk" ? [10, 30, 10, 30] : 10);
@@ -232,9 +288,14 @@ export function Battleship({ locale }: { locale: Locale }) {
 
   const W = Math.max(260, size.w);
   const phone = W < 620;
-  const bigSize = Math.floor(phone ? Math.min(W - 12, size.avail - 420, 420) : Math.min((W - 40) / 2, size.avail - 300, 440));
+  const small = phone ? Math.max(120, Math.min(160, Math.floor(W * 0.4))) : 0;
+  const bigSize = Math.floor(
+    phone
+      ? Math.min(W - 12, size.avail - small - 270, 420)
+      : Math.min((W - 40) / 2, size.avail - 300, 440),
+  );
   const big = Math.max(250, bigSize);
-  const small = phone ? Math.max(150, Math.min(200, Math.floor(W * 0.5))) : big;
+  const mineSize = phone ? small : big;
   const afloat = (b: Board) => b.boats.filter((_, i) => !isSunk(b, i)).length;
   const modes = [
     { id: "easy", label: c.easy },
@@ -270,7 +331,11 @@ export function Battleship({ locale }: { locale: Locale }) {
       below={
         phase === "place" ? (
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={() => setMine({ boats: randomFleet(), shots: [] })}>
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={() => setMine({ boats: randomFleet(), shots: [] })}
+            >
               🔀 {t.shuffle}
             </button>
             <button
@@ -281,6 +346,12 @@ export function Battleship({ locale }: { locale: Locale }) {
                 setPhase("you");
                 say("idle", v.yourTurn);
                 sfx.flag();
+                // on phones, bring Hop, his lake and yours into one screen
+                const el = wrap.current;
+                if (phone && el) {
+                  const y = el.getBoundingClientRect().top + window.scrollY - 120;
+                  if (y > window.scrollY + 8) window.scrollTo({ top: y, behavior: "smooth" });
+                }
               }}
             >
               ⚓ {t.start}
@@ -288,7 +359,11 @@ export function Battleship({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <div className={sh.controls}>
-            <button type="button" className={sh.btn} onClick={() => begin(level)}>
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={() => begin(level)}
+            >
               {c.newGame}
             </button>
           </div>
@@ -304,19 +379,61 @@ export function Battleship({ locale }: { locale: Locale }) {
             </div>
           ) : (
             <div className={phone ? s.stack : s.side}>
-              {/* on phones the lake being fired at is the big one: Hop's on your turn, yours on his */}
-              <div className={s.col} style={{ order: phone && phase === "hop" ? 2 : 1 }}>
-                <span className={`${s.label} ${phase === "you" ? s.turnOn : ""}`}>
+              <div className={s.col}>
+                <span
+                  className={`${s.label} ${phase === "you" ? s.turnOn : ""}`}
+                >
                   🎯 {t.hopLake} · {t.boatsLeft}: {afloat(theirs)}
                 </span>
-                <Grid board={theirs} reveal={phase === "over"} onFire={shoot} size={phone && phase === "hop" ? small : big} label={t.hopLake} disabled={phase !== "you"} last={lastTheirs} />
+                <Grid
+                  board={theirs}
+                  reveal={phase === "over"}
+                  onFire={shoot}
+                  size={big}
+                  label={t.hopLake}
+                  disabled={phase !== "you"}
+                  last={lastTheirs}
+                />
               </div>
-              <div className={s.col} style={{ order: phone && phase === "hop" ? 1 : 2 }}>
-                <span className={`${s.label} ${phase === "hop" ? s.turnOn : ""}`}>
-                  🛶 {t.yourLake} · {t.boatsLeft}: {afloat(mine)}
-                </span>
-                <Grid board={mine} reveal size={phone && phase === "hop" ? big : small} label={t.yourLake} last={lastMine} />
-              </div>
+              {phone ? (
+                // your lake stays put underneath, small; it lights up while Hop fires
+                <div className={s.mineRow}>
+                  <Grid
+                    board={mine}
+                    reveal
+                    size={small}
+                    label={t.yourLake}
+                    last={lastMine}
+                    glow={phase === "hop"}
+                  />
+                  <div className={s.mineInfo}>
+                    <span
+                      className={`${s.label} ${phase === "hop" ? s.turnOn : ""}`}
+                    >
+                      🛶 {t.yourLake}
+                    </span>
+                    <b>
+                      {t.boatsLeft}: {afloat(mine)}
+                    </b>
+                  </div>
+                </div>
+              ) : (
+                <div className={s.col}>
+                  <span
+                    className={`${s.label} ${phase === "hop" ? s.turnOn : ""}`}
+                  >
+                    🛶 {t.yourLake} · {t.boatsLeft}: {afloat(mine)}
+                  </span>
+                  <Grid
+                    board={mine}
+                    reveal
+                    size={mineSize}
+                    label={t.yourLake}
+                    last={lastMine}
+                    glow={phase === "hop"}
+                  />
+                </div>
+              )}
             </div>
           ))}
       </div>

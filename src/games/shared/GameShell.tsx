@@ -1,13 +1,33 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+  type Ref,
+} from "react";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
-import { levelFromXp, nextHatGoal, saveProfile, type Hat, type Profile } from "./profile";
-import { isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMusic } from "./sfx";
+import { CoachHelp, type CoachInfo } from "./Coach";
+import {
+  levelFromXp,
+  nextHatGoal,
+  saveProfile,
+  type Hat,
+  type Profile,
+} from "./profile";
+import {
+  isMuted,
+  isMusicOn,
+  releaseMusic,
+  requestMusic,
+  setMuted,
+  setMusic,
+} from "./sfx";
 import s from "./shell.module.css";
 
 export type EndCard = {
@@ -44,32 +64,14 @@ type Props = {
   end: EndCard | null;
   below?: ReactNode;
   help: string;
-  /** "How to play" card shown the first time someone opens this game, and from the ? button. */
-  coach?: { id: string; title: string; steps: string[]; ok: string };
+  /** Tailored "How to play" steps; without them the page guide's steps are used. */
+  coach?: CoachInfo;
 };
 
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
   const [muted, setMutedState] = useState(false);
-  const [coachOpen, setCoachOpen] = useState(false);
-  const coachKey = p.coach ? `gl-coach-${p.coach.id}` : "";
-  useEffect(() => {
-    if (!coachKey) return;
-    try {
-      if (!localStorage.getItem(coachKey)) setCoachOpen(true);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [coachKey]);
-  const closeCoach = () => {
-    setCoachOpen(false);
-    try {
-      localStorage.setItem(coachKey, "1");
-    } catch {
-      /* storage unavailable */
-    }
-  };
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
 
@@ -102,9 +104,24 @@ export function GameShell(p: Props) {
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
           {p.modes.map((m) => (
-            <button key={m.id} type="button" aria-pressed={p.mode === m.id} className={`${ms.segBtn} ${m.daily ? ms.segDaily : ""}`} onClick={() => p.onMode(m.id)}>
+            <button
+              key={m.id}
+              type="button"
+              aria-pressed={p.mode === m.id}
+              className={`${ms.segBtn} ${m.daily ? ms.segDaily : ""}`}
+              onClick={() => p.onMode(m.id)}
+            >
               {m.daily && (
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
                   <rect x="4" y="5" width="16" height="15" rx="3" />
                   <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
                 </svg>
@@ -129,13 +146,22 @@ export function GameShell(p: Props) {
             {t.level} <b>{lvl.level}</b>
           </span>
           <span className={ms.xpBar} aria-hidden="true">
-            <span style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} />
+            <span
+              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
+            />
           </span>
         </div>
       </div>
 
-      <div ref={p.stageRef} className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}>
-        <div className={`${ms.water} ${ms.scene}`} style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties} aria-hidden="true">
+      <div
+        ref={p.stageRef}
+        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}
+      >
+        <div
+          className={`${ms.water} ${ms.scene}`}
+          style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
+          aria-hidden="true"
+        >
           <span className={ms.waves} />
         </div>
         {p.progress !== undefined && (
@@ -146,33 +172,45 @@ export function GameShell(p: Props) {
         {p.children}
         {p.overlay}
 
-        {coachOpen && p.coach && !p.end && (
-          <div className={ms.end} role="dialog" aria-label={p.coach.title}>
-            <div className={`${ms.card} ${s.coach}`}>
-              <Mascot mood="happy" size={88} hat={hat} />
-              <h2 className={s.coachTitle}>{p.coach.title}</h2>
-              <ol className={s.coachSteps}>
-                {p.coach.steps.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ol>
-              <button type="button" className={ms.play} onClick={closeCoach} autoFocus>
-                {p.coach.ok}
-              </button>
-            </div>
-          </div>
-        )}
-
         {p.end && p.profile && (
           <div className={ms.end} role="dialog" aria-label={p.end.title}>
-            <div className={ms.card} data-result={p.end.result === "won" ? "won" : "lost"}>
-              <Mascot mood={p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think"} size={104} hat={hat} />
+            <div
+              className={ms.card}
+              data-result={p.end.result === "won" ? "won" : "lost"}
+            >
+              <Mascot
+                mood={
+                  p.end.result === "won"
+                    ? "win"
+                    : p.end.result === "lost"
+                      ? "lost"
+                      : "think"
+                }
+                size={104}
+                hat={hat}
+              />
               <h2 className={ms.endTitle}>{p.end.title}</h2>
               {p.end.stars !== undefined && p.end.result === "won" ? (
-                <div className={ms.starsRow} aria-label={`${t.stars}: ${p.end.stars}`}>
+                <div
+                  className={ms.starsRow}
+                  aria-label={`${t.stars}: ${p.end.stars}`}
+                >
                   {[1, 2, 3].map((k) => (
-                    <svg key={k} width="34" height="34" viewBox="0 0 24 24" className={k <= (p.end?.stars ?? 0) ? ms.starOn : ms.starOff} style={{ animationDelay: `${k * 160}ms` }} aria-hidden="true">
-                      <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" fill="currentColor" />
+                    <svg
+                      key={k}
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      className={
+                        k <= (p.end?.stars ?? 0) ? ms.starOn : ms.starOff
+                      }
+                      style={{ animationDelay: `${k * 160}ms` }}
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
+                        fill="currentColor"
+                      />
                     </svg>
                   ))}
                 </div>
@@ -189,14 +227,32 @@ export function GameShell(p: Props) {
               </div>
               <div className={ms.badges}>
                 <span className={ms.xpBadge}>{t.xpGained(p.end.xp)}</span>
-                {p.end.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
-                {p.end.newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
-                {p.end.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
+                {p.end.leveled && (
+                  <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>
+                )}
+                {p.end.newBest && (
+                  <span className={ms.hotBadge}>{t.newBest}</span>
+                )}
+                {p.end.hats.length > 0 && (
+                  <span className={ms.hatBadge}>{t.newHat}</span>
+                )}
               </div>
               {p.profile.hats.length > 1 && (
-                <div className={ms.hatPicker} role="group" aria-label={t.newHat}>
+                <div
+                  className={ms.hatPicker}
+                  role="group"
+                  aria-label={t.newHat}
+                >
                   {p.profile.hats.map((h) => (
-                    <button key={h} type="button" aria-pressed={hat === h} className={ms.hatBtn} onClick={() => chooseHat(h)} title={t.hats[h]} aria-label={t.hats[h]}>
+                    <button
+                      key={h}
+                      type="button"
+                      aria-pressed={hat === h}
+                      className={ms.hatBtn}
+                      onClick={() => chooseHat(h)}
+                      title={t.hats[h]}
+                      aria-label={t.hats[h]}
+                    >
                       <Mascot mood="idle" size={40} hat={h} />
                     </button>
                   ))}
@@ -204,13 +260,30 @@ export function GameShell(p: Props) {
               )}
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
-                <ShareButton locale={p.locale} end={p.end} modeLabel={p.mode === "daily" ? t.dailyTitle(dailyNumber()) : (p.modes.find((m) => m.id === p.mode)?.label ?? "")} />
+                <ShareButton
+                  locale={p.locale}
+                  end={p.end}
+                  modeLabel={
+                    p.mode === "daily"
+                      ? t.dailyTitle(dailyNumber())
+                      : (p.modes.find((m) => m.id === p.mode)?.label ?? "")
+                  }
+                />
                 {p.end.secondary && (
-                  <button type="button" className={ms.ghost} onClick={p.end.secondary.onClick}>
+                  <button
+                    type="button"
+                    className={ms.ghost}
+                    onClick={p.end.secondary.onClick}
+                  >
                     {p.end.secondary.label}
                   </button>
                 )}
-                <button type="button" className={ms.play} onClick={p.end.primary.onClick} autoFocus>
+                <button
+                  type="button"
+                  className={ms.play}
+                  onClick={p.end.primary.onClick}
+                  autoFocus
+                >
                   {p.end.primary.label}
                 </button>
               </div>
@@ -223,11 +296,7 @@ export function GameShell(p: Props) {
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
-          {p.coach && (
-            <button type="button" className={s.coachBtn} onClick={() => setCoachOpen(true)} aria-label={p.coach.title}>
-              ?
-            </button>
-          )}
+          <CoachHelp coach={p.coach} hat={hat} hidden={!!p.end} />
           {p.help}
         </p>
         <div className={ms.audio}>
@@ -242,11 +311,31 @@ export function GameShell(p: Props) {
             }}
           >
             {muted ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
               </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
               </svg>
             )}
@@ -261,7 +350,17 @@ export function GameShell(p: Props) {
               setMusicState(!music);
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M9 18 V6 L20 4 V16" />
               <circle cx="6.5" cy="18" r="2.5" />
               <circle cx="17.5" cy="16" r="2.5" />
@@ -274,7 +373,15 @@ export function GameShell(p: Props) {
   );
 }
 
-export function Stat({ label, children, hot }: { label: string; children: ReactNode; hot?: boolean }) {
+export function Stat({
+  label,
+  children,
+  hot,
+}: {
+  label: string;
+  children: ReactNode;
+  hot?: boolean;
+}) {
   return (
     <span className={`${ms.stat} ${hot ? ms.comboHot : ""}`} title={label}>
       <span className="sr-only">{label}: </span>
@@ -284,13 +391,28 @@ export function Stat({ label, children, hot }: { label: string; children: ReactN
 }
 
 export const ClockIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
     <circle cx="12" cy="13" r="8" />
     <path d="M12 9 V13 L15 15 M9 2 H15" />
   </svg>
 );
 export const StarIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
     <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
   </svg>
 );
@@ -299,17 +421,34 @@ export const StarIcon = () => (
  * Spoiler-free result to share: game, level, stars and the numbers from the end card.
  * Opens the phone's share sheet, or copies to the clipboard on a computer.
  */
-function ShareButton({ locale, end, modeLabel }: { locale: Locale; end: EndCard; modeLabel: string }) {
+function ShareButton({
+  locale,
+  end,
+  modeLabel,
+}: {
+  locale: Locale;
+  end: EndCard;
+  modeLabel: string;
+}) {
   const t = chrome(locale);
   const [copied, setCopied] = useState(false);
   const share = async () => {
-    const game = document.querySelector("main h1")?.textContent?.trim() || document.title.split("|")[0].trim();
+    const game =
+      document.querySelector("main h1")?.textContent?.trim() ||
+      document.title.split("|")[0].trim();
     const url = `${location.origin}${location.pathname}`;
-    const stars = end.stars ? `${"⭐".repeat(end.stars)} ` : end.result === "won" ? "🏆 " : "";
+    const stars = end.stars
+      ? `${"⭐".repeat(end.stars)} `
+      : end.result === "won"
+        ? "🏆 "
+        : "";
     const numbers = end.cells.map((c) => `${c.label} ${c.value}`).join(" · ");
     const text = `🐸 GameLake · ${game} · ${modeLabel}\n${end.title}\n${stars}${numbers}`;
     try {
-      if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      if (
+        navigator.share &&
+        /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)
+      ) {
         await navigator.share({ text, url });
         return;
       }

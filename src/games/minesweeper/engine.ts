@@ -15,8 +15,8 @@ export type Config = { rows: number; cols: number; mines: number };
  */
 export const configs: Record<Difficulty, Config> = {
   easy: { rows: 9, cols: 9, mines: 10 },
-  medium: { rows: 14, cols: 10, mines: 24 },
-  hard: { rows: 18, cols: 12, mines: 42 },
+  medium: { rows: 14, cols: 10, mines: 21 },
+  hard: { rows: 18, cols: 12, mines: 36 },
 };
 
 export type Status = "ready" | "playing" | "won" | "lost";
@@ -112,7 +112,7 @@ function placeMines(b: Board, safe: number, rand: () => number): Cell[] {
  *   1. single-number rules (all remaining unknowns are mines / all are safe)
  *   2. subset rules between two overlapping numbers
  */
-function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[], known: Map<number, boolean>): { safe: Set<number>; mines: Set<number> } {
+function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[], known: Map<number, boolean>, simpleOnly = false): { safe: Set<number>; mines: Set<number> } {
   const safe = new Set<number>();
   const mines = new Set<number>();
   const numbers = cells.map((_, i) => i).filter((i) => open[i] && cells[i].adj > 0);
@@ -127,7 +127,7 @@ function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[
     if (x.remain === 0) x.unknown.forEach((n) => safe.add(n));
     else if (x.remain === x.unknown.length) x.unknown.forEach((n) => mines.add(n));
   }
-  if (safe.size || mines.size) return { safe, mines };
+  if (safe.size || mines.size || simpleOnly) return { safe, mines };
   // subset rule
   for (const a of info) {
     if (!a.unknown.length) continue;
@@ -156,7 +156,7 @@ function floodOpen(b: { rows: number; cols: number }, cells: Cell[], open: boole
 }
 
 /** Can this board be finished from `start` with logic alone (no guessing)? */
-export function solvable(b: Board, cells: Cell[], start: number): boolean {
+export function solvable(b: Board, cells: Cell[], start: number, simpleOnly = false): boolean {
   const open = new Array<boolean>(cells.length).fill(false);
   const known = new Map<number, boolean>();
   floodOpen(b, cells, open, start);
@@ -165,7 +165,7 @@ export function solvable(b: Board, cells: Cell[], start: number): boolean {
     let opened = 0;
     for (let i = 0; i < cells.length; i++) if (open[i]) opened++;
     if (opened === total) return true;
-    const { safe, mines } = deduce(b, cells, open, known);
+    const { safe, mines } = deduce(b, cells, open, known, simpleOnly);
     if (!safe.size && !mines.size) return false;
     mines.forEach((m) => known.set(m, true));
     safe.forEach((s) => floodOpen(b, cells, open, s));
@@ -181,9 +181,11 @@ export type Seeded = { board: Board; attempts: number; noGuess: boolean };
  * within the attempt budget (rare on easy/medium, uncommon on hard).
  */
 export function seedNoGuess(b: Board, safe: number, rand: () => number, maxAttempts = 300): Seeded {
+  // easy and medium boards only need "read one number at a time" logic; hard may need two numbers together
+  const simpleOnly = b.mines < 30;
   let cells = placeMines(b, safe, rand);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    if (solvable(b, cells, safe)) return { board: { ...b, cells, status: "playing" }, attempts: attempt, noGuess: true };
+    if (solvable(b, cells, safe, simpleOnly)) return { board: { ...b, cells, status: "playing" }, attempts: attempt, noGuess: true };
     cells = placeMines(b, safe, rand);
   }
   return { board: { ...b, cells, status: "playing" }, attempts: maxAttempts, noGuess: false };

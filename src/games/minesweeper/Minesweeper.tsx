@@ -1,12 +1,53 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type PointerEvent,
+} from "react";
+import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { levelFromXp, loadProfile, nextHatGoal, recordGame, saveProfile, type Hat, type Profile } from "../shared/profile";
-import { haptic, isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMusic, sfx, unlock } from "../shared/sfx";
-import { configs, dailyBoard, dailyNumber, emptyBoard, flagsPlaced, hint as findHint, reveal, safeLeft, todayKey, toggleFlag, type Board, type Difficulty } from "./engine";
+import {
+  levelFromXp,
+  loadProfile,
+  nextHatGoal,
+  recordGame,
+  saveProfile,
+  type Hat,
+  type Profile,
+} from "../shared/profile";
+import {
+  haptic,
+  isMuted,
+  isMusicOn,
+  releaseMusic,
+  requestMusic,
+  setMuted,
+  setMusic,
+  sfx,
+  unlock,
+} from "../shared/sfx";
+import {
+  configs,
+  dailyBoard,
+  dailyNumber,
+  emptyBoard,
+  flagsPlaced,
+  hint as findHint,
+  reveal,
+  safeLeft,
+  todayKey,
+  toggleFlag,
+  type Board,
+  type Difficulty,
+} from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
 
@@ -45,7 +86,13 @@ function writeBest(k: string, sec: number) {
 }
 
 type Popup = { id: number; x: number; y: number; text: string; big: boolean };
-type EndInfo = { xp: number; hats: Hat[]; leveled: boolean; stars: number; bestScore: boolean };
+type EndInfo = {
+  xp: number;
+  hats: Hat[];
+  leveled: boolean;
+  stars: number;
+  bestScore: boolean;
+};
 
 export function Minesweeper({ locale }: { locale: Locale }) {
   const t = msStrings[locale];
@@ -80,7 +127,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
-  const press = useRef<{ timer: ReturnType<typeof setTimeout> | null; fired: boolean; x: number; y: number; id: number }>({ timer: null, fired: false, x: 0, y: 0, id: -1 });
+  const press = useRef<{
+    timer: ReturnType<typeof setTimeout> | null;
+    fired: boolean;
+    x: number;
+    y: number;
+    id: number;
+  }>({ timer: null, fired: false, x: 0, y: 0, id: -1 });
   const started = useRef<number | null>(null);
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastReveal = useRef(0);
@@ -103,7 +156,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (board.status !== "playing") return;
     const id = setInterval(() => {
-      if (started.current) setElapsed(Math.floor((Date.now() - started.current) / 1000));
+      if (started.current)
+        setElapsed(Math.floor((Date.now() - started.current) / 1000));
     }, 250);
     return () => clearInterval(id);
   }, [board.status]);
@@ -123,7 +177,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       setMood(m);
       setQuip(text ?? pick(t.hop[m]));
       if (moodTimer.current) clearTimeout(moodTimer.current);
-      if (settle && m !== "win" && m !== "lost") moodTimer.current = setTimeout(() => setMood("think"), 1600);
+      if (settle && m !== "win" && m !== "lost")
+        moodTimer.current = setTimeout(() => setMood("think"), 1600);
     },
     [t],
   );
@@ -173,7 +228,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     if (!el || !st) return { x: 0, y: 0 };
     const a = el.getBoundingClientRect();
     const b = st.getBoundingClientRect();
-    return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
+    return {
+      x: a.left - b.left + a.width / 2,
+      y: a.top - b.top + a.height / 2,
+    };
   };
 
   const popup = (i: number, text: string, big = false) => {
@@ -193,17 +251,25 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     const gained = cells * 10 * nextCombo * DIFF_MULT[diff];
     scoreRef.current += gained;
     setScore(scoreRef.current);
-    popup(i, `+${gained}${nextCombo > 1 ? ` ×${nextCombo}` : ""}`, nextCombo >= 4 || cells > 12);
+    popup(
+      i,
+      `+${gained}${nextCombo > 1 ? ` ×${nextCombo}` : ""}`,
+      nextCombo >= 4 || cells > 12,
+    );
   };
 
   const finishGame = (won: boolean) => {
-    const sec = Math.max(1, Math.round((Date.now() - (started.current ?? Date.now())) / 1000));
+    const sec = Math.max(
+      1,
+      Math.round((Date.now() - (started.current ?? Date.now())) / 1000),
+    );
     setElapsed(sec);
     let finalScore = scoreRef.current;
     let stars = 0;
     if (won) {
       const par = diff === "easy" ? 60 : diff === "medium" ? 150 : 300;
-      const timeBonus = Math.max(0, Math.round((par * 2 - sec) * 5)) * DIFF_MULT[diff];
+      const timeBonus =
+        Math.max(0, Math.round((par * 2 - sec) * 5)) * DIFF_MULT[diff];
       const ringBonus = ring ? 250 * DIFF_MULT[diff] : 0;
       finalScore += 500 * DIFF_MULT[diff] + timeBonus + ringBonus;
       scoreRef.current = finalScore;
@@ -218,10 +284,21 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       }
     }
     const p = profile ?? loadProfile();
-    const r = recordGame(p, { won, score: finalScore, difficulty: diff, daily: mode === "daily" ? todayKey() : null });
+    const r = recordGame(p, {
+      won,
+      score: finalScore,
+      difficulty: diff,
+      daily: mode === "daily" ? todayKey() : null,
+    });
     setProfile({ ...p });
     if (won && mode === "daily") setDailyDone(true);
-    setEndInfo({ xp: r.xpGained, hats: r.newHats, leveled: r.leveledUp, stars, bestScore: r.newBestScore });
+    setEndInfo({
+      xp: r.xpGained,
+      hats: r.newHats,
+      leveled: r.leveledUp,
+      stars,
+      bestScore: r.newBestScore,
+    });
   };
 
   const doFlag = (i: number) => {
@@ -252,9 +329,19 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         setRing(false);
         setRingFlash(true);
         setTimeout(() => setRingFlash(false), 1000);
-        const base: Board = { ...res.board, status: "playing", cells: res.board.cells.map((x) => ({ ...x, open: x.mine ? false : x.open })) };
+        const base: Board = {
+          ...res.board,
+          status: "playing",
+          cells: res.board.cells.map((x) => ({
+            ...x,
+            open: x.mine ? false : x.open,
+          })),
+        };
         // keep what was open before this move; only the mine gets flagged
-        const keep = board.status === "ready" ? base : { ...board, status: "playing" as const };
+        const keep =
+          board.status === "ready"
+            ? base
+            : { ...board, status: "playing" as const };
         setBoard(toggleFlag(keep, res.boom));
         sfx.flag();
         haptic([40, 60, 40]);
@@ -319,7 +406,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     }
 
     const adj = res.board.cells[i].adj;
-    if (comboRef.current >= 5) say("happy", true, `${t.combo} ×${comboRef.current}!`);
+    if (comboRef.current >= 5)
+      say("happy", true, `${t.combo} ×${comboRef.current}!`);
     else if (n > 12) say("happy");
     else if (adj >= 3) say("nervous");
     else if (Math.random() < 0.2) say("think");
@@ -335,11 +423,19 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setScore(scoreRef.current);
     sfx.flag();
     say("think", true, h.deduced ? t.hop.think[1] : t.hop.idle[0]);
-    tiles.current[h.cell]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    tiles.current[h.cell]?.scrollIntoView({
+      block: "nearest",
+      behavior: "smooth",
+    });
   };
 
   const primary = (i: number) => {
-    if (tapMode === "flag" && board.status === "playing" && !board.cells[i].open) doFlag(i);
+    if (
+      tapMode === "flag" &&
+      board.status === "playing" &&
+      !board.cells[i].open
+    )
+      doFlag(i);
     else doDig(i);
   };
 
@@ -404,7 +500,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
   const share = async () => {
     if (!profile) return;
-    const text = t.shareText(dailyNumber(), t[diff], fmtTime(elapsed), score, profile.dailyStreak);
+    const text = t.shareText(
+      dailyNumber(),
+      t[diff],
+      fmtTime(elapsed),
+      score,
+      profile.dailyStreak,
+    );
     try {
       if (navigator.share) await navigator.share({ text });
       else {
@@ -427,8 +529,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
   const minesLeft = board.mines - flagsPlaced(board);
   const total = board.cells.length - board.mines;
-  const progress = board.status === "ready" ? 0 : Math.round(((total - safeLeft(board)) / total) * 100);
-  const lvl = profile ? levelFromXp(profile.xp) : { level: 1, into: 0, need: 150 };
+  const progress =
+    board.status === "ready"
+      ? 0
+      : Math.round(((total - safeLeft(board)) / total) * 100);
+  const lvl = profile
+    ? levelFromXp(profile.xp)
+    : { level: 1, into: 0, need: 150 };
   const hat: Hat = profile?.hat ?? "none";
   const goal = profile ? nextHatGoal(profile, locale) : null;
 
@@ -448,10 +555,25 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>
           {(["easy", "medium", "hard", "daily"] as Mode[]).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} className={`${s.segBtn} ${m === "daily" ? s.segDaily : ""}`} onClick={() => newGame(m)}>
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              className={`${s.segBtn} ${m === "daily" ? s.segDaily : ""}`}
+              onClick={() => newGame(m)}
+            >
               {m === "daily" ? (
                 <>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
                     <rect x="4" y="5" width="16" height="15" rx="3" />
                     <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
                   </svg>
@@ -471,15 +593,33 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <b>{minesLeft}</b>
           </span>
           <span className={s.stat} title={t.time}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
               <circle cx="12" cy="13" r="8" />
               <path d="M12 9 V13 L15 15 M9 2 H15" />
             </svg>
             <span className="sr-only">{t.time}: </span>
             <b>{fmtTime(elapsed)}</b>
           </span>
-          <span className={`${s.stat} ${s.scoreStat} ${combo > 1 ? s.comboHot : ""}`} title={t.score}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <span
+            className={`${s.stat} ${s.scoreStat} ${combo > 1 ? s.comboHot : ""}`}
+            title={t.score}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
               <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
             </svg>
             <span className="sr-only">{t.score}: </span>
@@ -502,7 +642,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             {t.level} <b>{lvl.level}</b>
           </span>
           <span className={s.xpBar} aria-hidden="true">
-            <span style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} />
+            <span
+              style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }}
+            />
           </span>
           {profile && profile.streak > 1 && (
             <span className={s.streakPill} title={t.streak}>
@@ -514,7 +656,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- The lake ---- */}
       <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        <div className={`${s.water} ${s.scene}`} style={{ "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties} aria-hidden="true">
+        <div
+          className={`${s.water} ${s.scene}`}
+          style={
+            { "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties
+          }
+          aria-hidden="true"
+        >
           <span className={s.caustics} />
           <span className={s.caustics2} />
           <span className={s.waves} />
@@ -524,7 +672,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         </div>
         <div
           className={s.board}
-          style={{ "--cols": board.cols, "--rows": board.rows } as CSSProperties}
+          style={
+            { "--cols": board.cols, "--rows": board.rows } as CSSProperties
+          }
           role="grid"
           aria-label="Minesweeper"
           aria-rowcount={board.rows}
@@ -535,7 +685,15 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           {board.cells.map((cell, i) => {
             const r = Math.floor(i / board.cols) + 1;
             const c = (i % board.cols) + 1;
-            const state = cell.open ? (cell.mine ? (boom === i ? "boom" : "mine") : "open") : cell.flag ? "flag" : "pad";
+            const state = cell.open
+              ? cell.mine
+                ? boom === i
+                  ? "boom"
+                  : "mine"
+                : "open"
+              : cell.flag
+                ? "flag"
+                : "pad";
             const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
             return (
               <button
@@ -550,8 +708,18 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 className={`${s.tile} ${hintCell === i ? s.hinted : ""}`}
                 data-state={state}
                 data-n={cell.open ? cell.adj : undefined}
-                data-alt={(Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1 ? "" : undefined}
-                style={{ ...tileStyle[i], "--delay": `${delays[i] ?? 0}ms`, "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms` } as CSSProperties}
+                data-alt={
+                  (Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1
+                    ? ""
+                    : undefined
+                }
+                style={
+                  {
+                    ...tileStyle[i],
+                    "--delay": `${delays[i] ?? 0}ms`,
+                    "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms`,
+                  } as CSSProperties
+                }
                 onPointerDown={onDown(i)}
                 onPointerUp={onUp(i)}
                 onPointerMove={onMove}
@@ -562,7 +730,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 }}
               >
                 {(!cell.open || !cell.mine) && (
-                  <svg className={`${s.pad} ${cell.open ? s.padGone : ""}`} viewBox="0 0 100 100" aria-hidden="true">
+                  <svg
+                    className={`${s.pad} ${cell.open ? s.padGone : ""}`}
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
                     <LilyPad i={i} />
                   </svg>
                 )}
@@ -576,7 +748,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     <FlagIcon big />
                   </span>
                 )}
-                {cell.open && !cell.mine && cell.adj > 0 && <span className={s.num}>{cell.adj}</span>}
+                {cell.open && !cell.mine && cell.adj > 0 && (
+                  <span className={s.num}>{cell.adj}</span>
+                )}
                 {cell.open && cell.mine && (
                   <span className={s.puffer}>
                     <Puffer angry={boom === i} />
@@ -589,7 +763,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         <Particles ref={particles} />
         <div className={s.popups} aria-hidden="true">
           {popups.map((p) => (
-            <span key={p.id} className={`${s.popup} ${p.big ? s.popupBig : ""}`} style={{ left: p.x, top: p.y }}>
+            <span
+              key={p.id}
+              className={`${s.popup} ${p.big ? s.popupBig : ""}`}
+              style={{ left: p.x, top: p.y }}
+            >
               {p.text}
             </span>
           ))}
@@ -602,15 +780,39 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         )}
 
         {showEnd && profile && endInfo && (
-          <div className={s.end} role="dialog" aria-label={board.status === "won" ? t.won : t.lost}>
+          <div
+            className={s.end}
+            role="dialog"
+            aria-label={board.status === "won" ? t.won : t.lost}
+          >
             <div className={s.card} data-result={board.status}>
-              <Mascot mood={board.status === "won" ? "win" : "lost"} size={104} hat={hat} />
-              <h2 className={s.endTitle}>{board.status === "won" ? t.won : t.lost}</h2>
+              <Mascot
+                mood={board.status === "won" ? "win" : "lost"}
+                size={104}
+                hat={hat}
+              />
+              <h2 className={s.endTitle}>
+                {board.status === "won" ? t.won : t.lost}
+              </h2>
               {board.status === "won" ? (
-                <div className={s.starsRow} aria-label={`${t.stars}: ${endInfo.stars}`}>
+                <div
+                  className={s.starsRow}
+                  aria-label={`${t.stars}: ${endInfo.stars}`}
+                >
                   {[1, 2, 3].map((k) => (
-                    <svg key={k} width="34" height="34" viewBox="0 0 24 24" className={k <= endInfo.stars ? s.starOn : s.starOff} style={{ animationDelay: `${k * 160}ms` }} aria-hidden="true">
-                      <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" fill="currentColor" />
+                    <svg
+                      key={k}
+                      width="34"
+                      height="34"
+                      viewBox="0 0 24 24"
+                      className={k <= endInfo.stars ? s.starOn : s.starOff}
+                      style={{ animationDelay: `${k * 160}ms` }}
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
+                        fill="currentColor"
+                      />
                     </svg>
                   ))}
                 </div>
@@ -628,19 +830,33 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 </span>
                 <span>
                   <small>{mode === "daily" ? t.daily : t.streak}</small>
-                  <b>🔥 {mode === "daily" ? profile.dailyStreak : profile.streak}</b>
+                  <b>
+                    🔥 {mode === "daily" ? profile.dailyStreak : profile.streak}
+                  </b>
                 </span>
               </div>
               <div className={s.badges}>
                 <span className={s.xpBadge}>{t.xpGained(endInfo.xp)}</span>
-                {endInfo.leveled && <span className={s.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {endInfo.leveled && (
+                  <span className={s.hotBadge}>{t.levelUp(lvl.level)}</span>
+                )}
                 {newBest && <span className={s.hotBadge}>{t.newBest}</span>}
-                {endInfo.hats.length > 0 && <span className={s.hatBadge}>{t.newHat}</span>}
+                {endInfo.hats.length > 0 && (
+                  <span className={s.hatBadge}>{t.newHat}</span>
+                )}
               </div>
               {profile.hats.length > 1 && (
                 <div className={s.hatPicker} role="group" aria-label={t.newHat}>
                   {profile.hats.map((h) => (
-                    <button key={h} type="button" aria-pressed={hat === h} className={s.hatBtn} onClick={() => chooseHat(h)} title={t.hats[h]} aria-label={t.hats[h]}>
+                    <button
+                      key={h}
+                      type="button"
+                      aria-pressed={hat === h}
+                      className={s.hatBtn}
+                      onClick={() => chooseHat(h)}
+                      title={t.hats[h]}
+                      aria-label={t.hats[h]}
+                    >
                       <Mascot mood="idle" size={40} hat={h} />
                     </button>
                   ))}
@@ -653,8 +869,21 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     {copied ? t.copied : t.share}
                   </button>
                 )}
-                <button type="button" className={s.play} onClick={() => newGame(mode === "daily" && board.status === "won" ? "medium" : mode)} autoFocus>
-                  {mode === "daily" && board.status === "won" ? t.next : t.playAgain}
+                <button
+                  type="button"
+                  className={s.play}
+                  onClick={() =>
+                    newGame(
+                      mode === "daily" && board.status === "won"
+                        ? "medium"
+                        : mode,
+                    )
+                  }
+                  autoFocus
+                >
+                  {mode === "daily" && board.status === "won"
+                    ? t.next
+                    : t.playAgain}
                 </button>
               </div>
             </div>
@@ -665,19 +894,55 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       {/* ---- Bottom controls ---- */}
       <div className={s.bottom}>
         <div className={s.modeSwitch} role="group" aria-label={t.mode}>
-          <button type="button" aria-pressed={tapMode === "dig"} className={s.modeBtn} onClick={() => setTapMode("dig")}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button
+            type="button"
+            aria-pressed={tapMode === "dig"}
+            className={s.modeBtn}
+            onClick={() => setTapMode("dig")}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M14 4 L20 10 L17 13 L11 7 Z M12.5 8.5 L4 17 L7 20 L15.5 11.5" />
             </svg>
             {t.dig}
           </button>
-          <button type="button" aria-pressed={tapMode === "flag"} className={s.modeBtn} onClick={() => setTapMode("flag")}>
+          <button
+            type="button"
+            aria-pressed={tapMode === "flag"}
+            className={s.modeBtn}
+            onClick={() => setTapMode("flag")}
+          >
             <FlagIcon />
             {t.flag}
           </button>
         </div>
-        <button type="button" className={s.toolBtn} onClick={useHint} disabled={hints <= 0 || board.status !== "playing"} title={t.hintBtn}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <button
+          type="button"
+          className={s.toolBtn}
+          onClick={useHint}
+          disabled={hints <= 0 || board.status !== "playing"}
+          title={t.hintBtn}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
           <span>
@@ -685,7 +950,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <small>{t.hintsLeft(hints)}</small>
           </span>
         </button>
-        <span className={`${s.ringSlot} ${ring ? "" : s.ringGone}`} title={t.lifeRing} aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}>
+        <span
+          className={`${s.ringSlot} ${ring ? "" : s.ringGone}`}
+          title={t.lifeRing}
+          aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}
+        >
           <LifeRing size={30} />
         </span>
         <button type="button" className={s.newBtn} onClick={() => newGame()}>
@@ -693,7 +962,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         </button>
       </div>
       <div className={s.footerRow}>
-        <p className={s.hint}>{mode === "daily" && dailyDone && board.status !== "playing" ? t.dailyDone : t.hint}</p>
+        <p className={s.hint}>
+          <CoachHelp />
+          {mode === "daily" && dailyDone && board.status !== "playing"
+            ? t.dailyDone
+            : t.hint}
+        </p>
         <div className={s.audio}>
           <button
             type="button"
@@ -706,11 +980,31 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             }}
           >
             {muted ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
               </svg>
             ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
               </svg>
             )}
@@ -725,7 +1019,17 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               setMusicState(!music);
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               <path d="M9 18 V6 L20 4 V16" />
               <circle cx="6.5" cy="18" r="2.5" />
               <circle cx="17.5" cy="16" r="2.5" />
@@ -751,7 +1055,12 @@ function LilyDefs() {
   // the underside has a wider notch so none of it shows through the top's cut-out
   const underPad = "M50 50 L93 41 A44 44 0 1 1 82.7 20.6 Z";
   return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+    <svg
+      width="0"
+      height="0"
+      style={{ position: "absolute" }}
+      aria-hidden="true"
+    >
       <defs>
         <radialGradient id="gl-lily-a" cx="36%" cy="30%" r="78%">
           <stop offset="0%" stopColor="#C6F56A" />
@@ -771,7 +1080,13 @@ function LilyDefs() {
         </radialGradient>
         {/* Unrotated: soft shadow under the pad and a faint ripple ring on the water */}
         <symbol id="gl-lily-base" viewBox="0 0 100 100">
-          <ellipse cx="51" cy="58" rx="50" ry="45" fill="url(#gl-lily-shadow)" />
+          <ellipse
+            cx="51"
+            cy="58"
+            rx="50"
+            ry="45"
+            fill="url(#gl-lily-shadow)"
+          />
         </symbol>
         {/* The pad's edge, shown a few px lower so the pad has thickness */}
         <symbol id="gl-lily-under" viewBox="0 0 100 100">
@@ -784,11 +1099,35 @@ function LilyDefs() {
           <symbol key={id} id={id} viewBox="0 0 100 100">
             <path d={pad} fill={`url(#${fill})`} />
             <g fill="none" strokeLinecap="round">
-              <path d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58" stroke="#2F7A1C" strokeOpacity=".35" strokeWidth="2.4" />
-              <path d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58" stroke="#D8FF9A" strokeOpacity=".35" strokeWidth="0.9" transform="translate(-0.8 -0.8)" />
+              <path
+                d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58"
+                stroke="#2F7A1C"
+                strokeOpacity=".35"
+                strokeWidth="2.4"
+              />
+              <path
+                d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58"
+                stroke="#D8FF9A"
+                strokeOpacity=".35"
+                strokeWidth="0.9"
+                transform="translate(-0.8 -0.8)"
+              />
             </g>
-            <path d={pad} fill="none" stroke="#1E5410" strokeOpacity=".55" strokeWidth="1.4" />
-            <path d="M14 46 A36 36 0 0 1 40 15" stroke="#F2FFD0" strokeOpacity=".55" strokeWidth="4" strokeLinecap="round" fill="none" />
+            <path
+              d={pad}
+              fill="none"
+              stroke="#1E5410"
+              strokeOpacity=".55"
+              strokeWidth="1.4"
+            />
+            <path
+              d="M14 46 A36 36 0 0 1 40 15"
+              stroke="#F2FFD0"
+              strokeOpacity=".55"
+              strokeWidth="4"
+              strokeLinecap="round"
+              fill="none"
+            />
             <circle cx="50" cy="50" r="2.6" fill="#2F7A1C" opacity=".5" />
           </symbol>
         ))}
@@ -798,7 +1137,15 @@ function LilyDefs() {
           <stop offset="100%" stopColor="#9FE6D8" stopOpacity=".5" />
         </radialGradient>
         <symbol id="gl-dew-drop" viewBox="0 0 100 100">
-          <circle cx="66" cy="68" r="5.5" fill="url(#gl-dew)" stroke="#3E8F1E" strokeOpacity=".4" strokeWidth=".8" />
+          <circle
+            cx="66"
+            cy="68"
+            r="5.5"
+            fill="url(#gl-dew)"
+            stroke="#3E8F1E"
+            strokeOpacity=".4"
+            strokeWidth=".8"
+          />
           <circle cx="64.5" cy="66.3" r="1.6" fill="#FFFFFF" />
         </symbol>
       </defs>
@@ -813,7 +1160,10 @@ function LilyPad({ i }: { i: number }) {
   return (
     <>
       <use href="#gl-lily-base" />
-      <use href="#gl-lily-under" transform={`translate(0 3.5) rotate(${rot} 50 50)`} />
+      <use
+        href="#gl-lily-under"
+        transform={`translate(0 3.5) rotate(${rot} 50 50)`}
+      />
       <use href={top} transform={`rotate(${rot} 50 50)`} />
       {i % 4 === 1 && <use href="#gl-dew-drop" />}
     </>
@@ -825,12 +1175,45 @@ function FlagIcon({ big }: { big?: boolean }) {
   return (
     <svg width={sz} height={sz} viewBox="0 0 32 32" aria-hidden="true">
       <ellipse cx="11" cy="28.6" rx="6.5" ry="2" fill="#06151E" opacity=".3" />
-      <path d="M10.6 28.5 V4.5" stroke="#4A2C10" strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M10.2 28 V5" stroke="#8A5A2B" strokeWidth="1.4" strokeLinecap="round" />
-      <path d="M12 5 C17.5 2.8 20 7.6 27 5.6 L24.6 11.4 L27 16.8 C20 18.8 17.5 14 12 16.2 Z" fill="#FF6B2C" stroke="#A8360A" strokeWidth="1.3" strokeLinejoin="round" />
-      <path d="M12 12.4 C17.5 10.2 20 15 27 13 L27 16.8 C20 18.8 17.5 14 12 16.2 Z" fill="#D9531A" opacity=".55" />
-      <path d="M14 7.6 C16.8 6.6 18.6 8.6 21.6 8" stroke="#FFD2B8" strokeWidth="1.6" strokeLinecap="round" fill="none" />
-      <circle cx="10.6" cy="4.4" r="2.2" fill="#FFC93C" stroke="#A8700A" strokeWidth=".8" />
+      <path
+        d="M10.6 28.5 V4.5"
+        stroke="#4A2C10"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10.2 28 V5"
+        stroke="#8A5A2B"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 5 C17.5 2.8 20 7.6 27 5.6 L24.6 11.4 L27 16.8 C20 18.8 17.5 14 12 16.2 Z"
+        fill="#FF6B2C"
+        stroke="#A8360A"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 12.4 C17.5 10.2 20 15 27 13 L27 16.8 C20 18.8 17.5 14 12 16.2 Z"
+        fill="#D9531A"
+        opacity=".55"
+      />
+      <path
+        d="M14 7.6 C16.8 6.6 18.6 8.6 21.6 8"
+        stroke="#FFD2B8"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <circle
+        cx="10.6"
+        cy="4.4"
+        r="2.2"
+        fill="#FFC93C"
+        stroke="#A8700A"
+        strokeWidth=".8"
+      />
       <ellipse cx="10.6" cy="27.6" rx="3.6" ry="1.4" fill="#245E12" />
     </svg>
   );
@@ -839,11 +1222,50 @@ function FlagIcon({ big }: { big?: boolean }) {
 function LifeRing({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <circle cx="20" cy="20" r="14" fill="none" stroke="#EEF6EE" strokeWidth="9" />
-      <circle cx="20" cy="20" r="14" fill="none" stroke="#FF6B2C" strokeWidth="9" strokeDasharray="11 11" />
-      <circle cx="20" cy="20" r="14" fill="none" stroke="#06151E" strokeWidth="1.2" opacity=".5" />
-      <circle cx="20" cy="20" r="9.5" fill="none" stroke="#06151E" strokeWidth="1.2" opacity=".5" />
-      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#06151E" strokeWidth="1.2" opacity=".5" />
+      <circle
+        cx="20"
+        cy="20"
+        r="14"
+        fill="none"
+        stroke="#EEF6EE"
+        strokeWidth="9"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="14"
+        fill="none"
+        stroke="#FF6B2C"
+        strokeWidth="9"
+        strokeDasharray="11 11"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="14"
+        fill="none"
+        stroke="#06151E"
+        strokeWidth="1.2"
+        opacity=".5"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="9.5"
+        fill="none"
+        stroke="#06151E"
+        strokeWidth="1.2"
+        opacity=".5"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="18.5"
+        fill="none"
+        stroke="#06151E"
+        strokeWidth="1.2"
+        opacity=".5"
+      />
     </svg>
   );
 }
@@ -856,7 +1278,14 @@ function Lotus() {
       <path d="M20 28 C12 22 10 12 13 6 C18 10 20 18 20 28 Z" fill="#FF8FB4" />
       <path d="M20 28 C28 22 30 12 27 6 C22 10 20 18 20 28 Z" fill="#FF8FB4" />
       <path d="M20 28 C16 20 16 9 20 2 C24 9 24 20 20 28 Z" fill="#FFC2D6" />
-      <path d="M20 6 C21.5 11 21.5 18 20 24" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" opacity=".7" fill="none" />
+      <path
+        d="M20 6 C21.5 11 21.5 18 20 24"
+        stroke="#FFFFFF"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        opacity=".7"
+        fill="none"
+      />
       <circle cx="20" cy="24" r="2.4" fill="#FFC93C" />
     </svg>
   );
@@ -865,7 +1294,13 @@ function Lotus() {
 /** The "mine": a grumpy pufferfish, puffed and spiky. */
 function Puffer({ angry }: { angry: boolean }) {
   return (
-    <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true" overflow="visible">
+    <svg
+      viewBox="0 0 64 64"
+      width="100%"
+      height="100%"
+      aria-hidden="true"
+      overflow="visible"
+    >
       <ellipse cx="33" cy="58" rx="20" ry="4" fill="#5A3A10" opacity=".25" />
       <defs>
         <radialGradient id={angry ? "pfA" : "pfB"} cx="38%" cy="32%" r="70%">
@@ -880,16 +1315,50 @@ function Puffer({ angry }: { angry: boolean }) {
         const y1 = 33 + Math.sin(a) * 18;
         const x2 = 32 + Math.cos(a) * 28;
         const y2 = 33 + Math.sin(a) * 28;
-        return <path key={k} d={`M${x1} ${y1} L${x2} ${y2}`} stroke="#8A4B0E" strokeWidth="3" strokeLinecap="round" />;
+        return (
+          <path
+            key={k}
+            d={`M${x1} ${y1} L${x2} ${y2}`}
+            stroke="#8A4B0E"
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        );
       })}
       <path d="M52 33 l9 -7 v14 z" fill="#E08A1F" />
-      <circle cx="32" cy="33" r="20" fill={`url(#${angry ? "pfA" : "pfB"})`} stroke="#8A4B0E" strokeWidth="1.5" />
+      <circle
+        cx="32"
+        cy="33"
+        r="20"
+        fill={`url(#${angry ? "pfA" : "pfB"})`}
+        stroke="#8A4B0E"
+        strokeWidth="1.5"
+      />
       <ellipse cx="30" cy="42" rx="11" ry="6" fill="#FFF6DA" opacity=".8" />
-      <circle cx="24" cy="27" r="6" fill="#FFFFFF" stroke="#8A4B0E" strokeWidth="1.2" />
-      <circle cx="38" cy="27" r="6" fill="#FFFFFF" stroke="#8A4B0E" strokeWidth="1.2" />
+      <circle
+        cx="24"
+        cy="27"
+        r="6"
+        fill="#FFFFFF"
+        stroke="#8A4B0E"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx="38"
+        cy="27"
+        r="6"
+        fill="#FFFFFF"
+        stroke="#8A4B0E"
+        strokeWidth="1.2"
+      />
       <circle cx="25" cy="28" r="3" fill="#06151E" />
       <circle cx="37" cy="28" r="3" fill="#06151E" />
-      <path d="M18 19 l10 4 M44 19 l-10 4" stroke="#5E3B1A" strokeWidth="2.6" strokeLinecap="round" />
+      <path
+        d="M18 19 l10 4 M44 19 l-10 4"
+        stroke="#5E3B1A"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
       <ellipse cx="31" cy="37" rx="4" ry="3" fill="#B8323C" />
       <circle cx="22" cy="24" r="1.4" fill="#FFFFFF" />
     </svg>

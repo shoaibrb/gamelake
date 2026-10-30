@@ -93,14 +93,16 @@ export function botMove(g: Grid, me: Disc, level: "easy" | "medium" | "hard"): n
     b[at(dropRow(b, c), c)] = me;
     if (winLine(b)) return c;
   }
-  const blockChance = level === "easy" ? 0.5 : 1;
+  // Hop plays like a person: Easy misses threats and plays loosely, Medium sometimes slips, Hard rarely does
+  const blockChance = level === "easy" ? 0.45 : level === "medium" ? 0.9 : 1;
   for (const c of moves) {
     const b = g.slice();
     b[at(dropRow(b, c), c)] = them;
     if (winLine(b) && Math.random() < blockChance) return c;
   }
-  if (level === "easy" && Math.random() < 0.55) return moves[Math.floor(Math.random() * moves.length)];
-  const depth = level === "easy" ? 2 : level === "medium" ? 4 : 6;
+  const slip = level === "easy" ? 0.6 : level === "medium" ? 0.3 : 0.1;
+  if (Math.random() < slip) return moves[Math.floor(Math.random() * moves.length)];
+  const depth = level === "easy" ? 1 : level === "medium" ? 2 : 4;
   let best = -Infinity;
   let pick: number[] = [];
   for (const c of moves) {
