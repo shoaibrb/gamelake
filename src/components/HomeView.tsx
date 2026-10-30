@@ -1,0 +1,116 @@
+import Link from "next/link";
+import { categoryNames, games, type Category } from "@/lib/games";
+import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
+import { GameArt } from "./GameArt";
+import { GameCard, gameHref } from "./GameCard";
+import { SiteShell } from "./SiteShell";
+import s from "./site.module.css";
+
+const catColors: Record<Category, string> = {
+  puzzle: "var(--splash)",
+  word: "var(--ripple)",
+  board: "#FFC93C",
+  arcade: "var(--buoy)",
+};
+
+function CategoryIcon({ category }: { category: Category }) {
+  const common = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2.2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (category === "puzzle") return <svg {...common}><path d="M5 8 H9 a2.5 2.5 0 1 1 5 0 H18 V12 a2.5 2.5 0 1 1 0 5 V20 H5 Z" /></svg>;
+  if (category === "word") return <svg {...common}><path d="M3 18 L8 6 L13 18 M5 14 H11 M16 10 h3 a2 2 0 0 1 2 2 v6 h-3 a2 2 0 0 1 0 -4 h3" /></svg>;
+  if (category === "board") return <svg {...common}><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 12 H20 M12 4 V20" /></svg>;
+  return <svg {...common}><rect x="3" y="14" width="18" height="6" rx="2" /><path d="M12 14 V8" /><circle cx="12" cy="6" r="2.5" fill="currentColor" /></svg>;
+}
+
+export function HomeView({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale);
+  const daily = games.find((g) => g.id === "crossword")!;
+  const featured = games.find((g) => g.id === "minesweeper")!;
+  const board = games.filter((g) => g.category === "board");
+  const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l)])) as Record<Locale, string>;
+  const cats: Category[] = ["puzzle", "word", "board", "arcade"];
+
+  return (
+    <SiteShell locale={locale} alternates={alternates}>
+      <main className={s.main}>
+        <section className={s.hero} aria-label={t.dailyBadge}>
+          <div id="daily" className={s.daily}>
+            <svg className={s.dailyRings} viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+              {[70, 120, 170, 220].map((r, i) => (
+                <circle key={r} cx="400" cy="300" r={r} fill="none" stroke="#1FD1C1" strokeWidth="4" opacity={0.5 - i * 0.1} />
+              ))}
+            </svg>
+            <div className={s.dailyText}>
+              <span className={s.badge}>{t.dailyBadge}</span>
+              <h1 className={s.heroTitle}>{t.dailyTitle}</h1>
+              <p className={s.heroBody}>{t.dailyBody}</p>
+            </div>
+            <Link href={gameHref(locale, daily)} className={s.playButton}>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 3 L13 8 L5 13 Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+              {t.dailyCta}
+            </Link>
+          </div>
+          <Link href={gameHref(locale, featured)} className={s.featured}>
+            <div className={s.featuredArt}>
+              <GameArt art={featured.art} />
+            </div>
+            <div className={s.featuredText}>
+              <span className={s.badge} style={{ background: "var(--splash)", color: "var(--on-splash)" }}>
+                GAMELAKE ORIGINAL
+              </span>
+              <h2 className={s.featuredTitle}>{featured.name[locale]}</h2>
+              <p className={s.muted} style={{ color: "var(--ink)" }}>
+                {featured.blurb[locale]}
+              </p>
+            </div>
+          </Link>
+        </section>
+
+        <section className={s.section} aria-labelledby="cats-title">
+          <div className={s.sectionHead}>
+            <h2 id="cats-title" className={s.sectionTitle}>
+              {t.categories}
+            </h2>
+          </div>
+          <div className={s.cats}>
+            {cats.map((c) => (
+              <a key={c} href={`#${c}`} className={s.cat}>
+                <span className={s.catIcon} style={{ background: catColors[c] }}>
+                  <CategoryIcon category={c} />
+                </span>
+                {categoryNames[c][locale]}
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section id="new" className={s.section} aria-labelledby="originals-title">
+          <div className={s.sectionHead}>
+            <h2 id="originals-title" className={s.sectionTitle}>
+              {t.firstBatch}
+            </h2>
+          </div>
+          <div className={s.grid}>
+            {games.map((g) => (
+              <GameCard key={g.id} game={g} locale={locale} badge={g.daily ? t.nav.daily.toUpperCase() : undefined} />
+            ))}
+          </div>
+        </section>
+
+        <section id="board" className={s.section} aria-labelledby="board-title">
+          <div className={s.sectionHead}>
+            <h2 id="board-title" className={s.sectionTitle}>
+              {t.nav.board}
+            </h2>
+          </div>
+          <div className={s.grid}>
+            {board.map((g) => (
+              <GameCard key={g.id} game={g} locale={locale} />
+            ))}
+          </div>
+        </section>
+      </main>
+    </SiteShell>
+  );
+}

@@ -1,0 +1,22 @@
+import type { MetadataRoute } from "next";
+import { gameAlternates } from "@/components/GameView";
+import { games } from "@/lib/games";
+import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
+import { siteUrl } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+function entries(paths: Record<Locale, string>, priority: number): MetadataRoute.Sitemap {
+  const languages = Object.fromEntries(locales.map((l) => [hreflang[l], `${siteUrl}${paths[l]}`]));
+  return locales.map((l) => ({
+    url: `${siteUrl}${paths[l]}`,
+    changeFrequency: "daily" as const,
+    priority,
+    alternates: { languages },
+  }));
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const home = Object.fromEntries(locales.map((l) => [l, localePath(l)])) as Record<Locale, string>;
+  return [...entries(home, 1), ...games.flatMap((g) => entries(gameAlternates(g), 0.8))];
+}

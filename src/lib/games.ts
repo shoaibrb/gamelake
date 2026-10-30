@@ -1,0 +1,177 @@
+import type { Locale } from "./i18n";
+
+export type GameArt =
+  | "crossword"
+  | "sudoku"
+  | "minesweeper"
+  | "chess"
+  | "snake"
+  | "tictactoe"
+  | "wordsearch"
+  | "connect4";
+
+export type Category = "puzzle" | "word" | "board" | "arcade";
+
+export type Game = {
+  id: string;
+  art: GameArt;
+  category: Category;
+  daily?: boolean;
+  /** Localized display name. */
+  name: Record<Locale, string>;
+  /** Localized URL slug, matching the main search term in each language. */
+  slug: Record<Locale, string>;
+  /** One-line pitch shown on cards and game pages. */
+  blurb: Record<Locale, string>;
+};
+
+/**
+ * First batch of GameLake originals, chosen from Ahrefs keyword research
+ * (high volume, KD 30 or less across the launch markets). Slugs follow the
+ * local search term, e.g. /es/juegos/buscaminas.
+ */
+export const games: Game[] = [
+  {
+    id: "crossword",
+    art: "crossword",
+    category: "word",
+    daily: true,
+    name: { en: "Daily Crossword", es: "Crucigrama diario", pt: "Palavras Cruzadas", tr: "Günlük Bulmaca", fr: "Mots croisés", de: "Kreuzworträtsel" },
+    slug: { en: "crossword", es: "crucigrama", pt: "palavras-cruzadas", tr: "bulmaca", fr: "mots-croises", de: "kreuzwortraetsel" },
+    blurb: {
+      en: "A fresh mini crossword every day.",
+      es: "Un crucigrama nuevo cada día.",
+      pt: "Palavras cruzadas novas todo dia.",
+      tr: "Her gün yeni bir bulmaca.",
+      fr: "Une nouvelle grille chaque jour.",
+      de: "Jeden Tag ein neues Rätsel.",
+    },
+  },
+  {
+    id: "sudoku",
+    art: "sudoku",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Sudoku", es: "Sudoku", pt: "Sudoku", tr: "Sudoku", fr: "Sudoku", de: "Sudoku" },
+    slug: { en: "sudoku", es: "sudoku", pt: "sudoku", tr: "sudoku", fr: "sudoku", de: "sudoku" },
+    blurb: {
+      en: "Easy to expert, plus a daily board.",
+      es: "De fácil a experto, con tablero diario.",
+      pt: "Do fácil ao expert, com desafio diário.",
+      tr: "Kolaydan uzmana, günlük tahtayla.",
+      fr: "De facile à expert, avec la grille du jour.",
+      de: "Von leicht bis Experte, mit Tagesrätsel.",
+    },
+  },
+  {
+    id: "minesweeper",
+    art: "minesweeper",
+    category: "puzzle",
+    name: { en: "Minesweeper", es: "Buscaminas", pt: "Campo Minado", tr: "Mayın Tarlası", fr: "Démineur", de: "Minesweeper" },
+    slug: { en: "minesweeper", es: "buscaminas", pt: "campo-minado", tr: "mayin-tarlasi", fr: "demineur", de: "minesweeper" },
+    blurb: {
+      en: "The classic, rebuilt for touch screens.",
+      es: "El clásico, rehecho para pantallas táctiles.",
+      pt: "O clássico, refeito para telas de toque.",
+      tr: "Klasik oyun, dokunmatik ekrana göre yenilendi.",
+      fr: "Le classique, repensé pour le tactile.",
+      de: "Der Klassiker, neu gebaut für Touchscreens.",
+    },
+  },
+  {
+    id: "chess",
+    art: "chess",
+    category: "board",
+    name: { en: "Chess", es: "Ajedrez", pt: "Xadrez", tr: "Satranç", fr: "Échecs", de: "Schach" },
+    slug: { en: "chess", es: "ajedrez", pt: "xadrez", tr: "satranc", fr: "echecs", de: "schach" },
+    blurb: {
+      en: "Play the bot from Easy to Hard, or a friend.",
+      es: "Juega contra la computadora o un amigo.",
+      pt: "Jogue contra o computador ou um amigo.",
+      tr: "Bilgisayara ya da bir arkadaşına karşı oyna.",
+      fr: "Jouez contre l'ordinateur ou un ami.",
+      de: "Spiele gegen den Computer oder einen Freund.",
+    },
+  },
+  {
+    id: "snake",
+    art: "snake",
+    category: "arcade",
+    name: { en: "Snake", es: "Snake", pt: "Jogo da Cobrinha", tr: "Yılan Oyunu", fr: "Jeu du serpent", de: "Snake" },
+    slug: { en: "snake-game", es: "snake", pt: "jogo-da-cobrinha", tr: "yilan-oyunu", fr: "jeu-du-serpent", de: "snake" },
+    blurb: {
+      en: "Swipe to steer. How long can you grow?",
+      es: "Desliza para girar. ¿Hasta dónde llegarás?",
+      pt: "Deslize para virar. Até onde você chega?",
+      tr: "Kaydırarak yönlendir. Ne kadar uzayabilirsin?",
+      fr: "Glissez pour tourner. Jusqu'où irez-vous ?",
+      de: "Wische zum Lenken. Wie lang wirst du?",
+    },
+  },
+  {
+    id: "tictactoe",
+    art: "tictactoe",
+    category: "board",
+    name: { en: "Tic-Tac-Toe", es: "Tres en raya", pt: "Jogo da Velha", tr: "XOX", fr: "Morpion", de: "Tic Tac Toe" },
+    slug: { en: "tic-tac-toe", es: "tres-en-raya", pt: "jogo-da-velha", tr: "xox", fr: "morpion", de: "tic-tac-toe" },
+    blurb: {
+      en: "Beat the bot or a friend on one screen.",
+      es: "Gana a la computadora o a un amigo.",
+      pt: "Vença o computador ou um amigo.",
+      tr: "Bilgisayarı ya da arkadaşını yen.",
+      fr: "Battez l'ordinateur ou un ami.",
+      de: "Schlage den Computer oder einen Freund.",
+    },
+  },
+  {
+    id: "wordsearch",
+    art: "wordsearch",
+    category: "word",
+    name: { en: "Word Search", es: "Sopa de letras", pt: "Caça-Palavras", tr: "Kelime Avı", fr: "Mots mêlés", de: "Wortsuche" },
+    slug: { en: "word-search", es: "sopa-de-letras", pt: "caca-palavras", tr: "kelime-avi", fr: "mots-meles", de: "wortsuche" },
+    blurb: {
+      en: "Find every hidden word. Drag to select.",
+      es: "Encuentra todas las palabras ocultas.",
+      pt: "Encontre todas as palavras escondidas.",
+      tr: "Gizli kelimelerin hepsini bul.",
+      fr: "Trouvez tous les mots cachés.",
+      de: "Finde alle versteckten Wörter.",
+    },
+  },
+  {
+    id: "connect4",
+    art: "connect4",
+    category: "board",
+    name: { en: "Connect 4", es: "Conecta 4", pt: "Lig 4", tr: "Connect 4", fr: "Puissance 4", de: "Vier gewinnt" },
+    slug: { en: "connect-4", es: "conecta-4", pt: "lig-4", tr: "connect-4", fr: "puissance-4", de: "vier-gewinnt" },
+    blurb: {
+      en: "Four in a row wins. Bot or friend.",
+      es: "Cuatro en línea gana. Bot o amigo.",
+      pt: "Quatro em linha vence. Bot ou amigo.",
+      tr: "Dört taşı yan yana getiren kazanır.",
+      fr: "Quatre alignés pour gagner.",
+      de: "Vier in einer Reihe gewinnt.",
+    },
+  },
+];
+
+/** Path segment for game pages in each language. */
+export const gamesSegment: Record<Locale, string> = {
+  en: "games",
+  es: "juegos",
+  pt: "jogos",
+  tr: "oyunlar",
+  fr: "jeux",
+  de: "spiele",
+};
+
+export function findGameBySlug(locale: Locale, slug: string): Game | undefined {
+  return games.find((g) => g.slug[locale] === slug);
+}
+
+export const categoryNames: Record<Category, Record<Locale, string>> = {
+  puzzle: { en: "Puzzle", es: "Puzzles", pt: "Quebra-cabeça", tr: "Zeka", fr: "Réflexion", de: "Denkspiele" },
+  word: { en: "Word", es: "Palabras", pt: "Palavras", tr: "Kelime", fr: "Mots", de: "Wörter" },
+  board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele" },
+  arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade" },
+};

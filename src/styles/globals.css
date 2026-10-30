@@ -1,0 +1,99 @@
+/* GameLake brand tokens — see the GameLake design system. Lake (dark) is the default theme. */
+:root {
+  --surface: #0a1f2b;
+  --surface-raised: #11303f;
+  --surface-sunken: #06151e;
+  --line: #1e4456;
+  --ink: #eef6ee;
+  --ink-muted: #9db7bf;
+  --splash: #c8f53b;
+  --on-splash: #0a1f2b;
+  --splash-text: #c8f53b;
+  --splash-press: #7fa200;
+  --ripple: #1fd1c1;
+  --on-ripple: #0a1f2b;
+  --buoy: #ff6b2c;
+  --on-buoy: #0a1f2b;
+  --deep: #1d5470;
+  --ink-on-deep: #eef6ee;
+
+  --font-display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --pop: 0 4px 0 var(--splash-press);
+  --card-pop: 0 6px 0 var(--surface-sunken);
+  --focus-ring: 0 0 0 3px var(--surface), 0 0 0 6px var(--splash);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--splash-text);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
