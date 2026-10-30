@@ -223,6 +223,31 @@ const pt: GuideSet = {
         ["Em quais idiomas estão as dicas?", "Inglês, espanhol, português, turco, francês e alemão. Cada versão tem palavras e dicas próprias, não traduções."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Jogue Bubble Shooter grátis online, o clássico jogo de bolinhas: mire, quique nas paredes e junte três bolinhas da mesma cor para estourá-las. Limpe a lagoa inteira antes que o teto empurre as bolinhas para além da linha. Sem download e feito para o celular.",
+      howTo: [
+        "Arraste (ou segure) acima do lançador para mirar. A linha pontilhada mostra para onde a bolinha vai, com um quique na parede. Solte para atirar.",
+        "A bolinha gruda onde encosta em outra bolinha ou no teto. Junte três ou mais da mesma cor e elas estouram.",
+        "Bolinhas que não estão mais presas ao teto caem e valem pontos extras, então mire nas que seguram grupos grandes.",
+        "Toque no lançador (ou no botão Trocar) para usar a próxima bolinha. Só aparecem cores que ainda estão no tabuleiro.",
+        "A cada poucos tiros o teto desce uma fileira; os pontinhos embaixo do lançador fazem a contagem. Se uma bolinha passar da linha de baixo, acabou. Estoure todas para vencer.",
+      ],
+      tips: [
+        "Procure tiros que derrubem grupos inteiros: estourar três bolinhas no alto de um cacho pode derrubar mais dez.",
+        "Use as paredes. Um tiro de tabela passa por trás dos bloqueios e entra em buracos que você não alcança de frente.",
+        "Se a bolinha do lançador não encaixa em lugar nenhum, troque ou deixe onde a cor dela já está crescendo.",
+        "Mantenha o meio baixo: bolinhas empilhadas no centro chegam primeiro na linha quando o teto desce.",
+        "Cada cor tem seu próprio símbolo (coração, estrela, folha, gota, lua e flor), então dá para combinar pela forma também.",
+      ],
+      faq: [
+        ["Como ganhar no Bubble Shooter?", "Estoure todas as bolinhas antes que alguma passe da linha de baixo. Mire nas bolinhas que seguram grupos grandes: tudo o que está pendurado nelas cai de uma vez e vale pontos extras."],
+        ["O jogo de bolinhas é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Qual a diferença entre Fácil, Médio e Difícil?", "O Fácil usa 4 cores, uma linha de mira completa que mostra onde a bolinha vai grudar e um teto lento. O Médio adiciona uma quinta cor e o Difícil uma sexta, com mira mais curta e teto mais rápido."],
+        ["Tem fase diária?", "Sim. A fase Diária é igual para todos os jogadores, muda à meia-noite e tem seu próprio ranking."],
+        ["Daltônicos conseguem jogar?", "Sim. Cada cor de bolinha também tem seu próprio símbolo, então dá para combinar pela forma."],
+      ],
+    },
     snake: {
       intro:
         "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",

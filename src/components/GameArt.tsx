@@ -40,6 +40,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "tictactoe" && <TicTacToe />}
       {art === "wordsearch" && <WordSearch />}
       {art === "connect4" && <Connect4 />}
+      {art === "bubbleshooter" && <BubbleShooter />}
     </svg>
   );
 }
@@ -439,6 +440,72 @@ function Connect4() {
           />
         )),
       )}
+    </>
+  );
+}
+
+function BubbleShooter() {
+  const bubbles: [number, number, string][] = [
+    [14, 12, P],
+    [30, 12, Y],
+    [46, 12, P],
+    [62, 12, L],
+    [78, 12, Y],
+    [94, 12, T],
+    [22, 26, Y],
+    [38, 26, P],
+    [54, 26, L],
+    [70, 26, L],
+    [86, 26, O],
+    [30, 40, T],
+    [46, 40, O],
+    [62, 40, L],
+  ];
+  return (
+    <>
+      <rect width="100" height="100" fill={D} />
+      <rect width="100" height="4" fill="#8a5a2b" />
+      {bubbles.map(([x, y, c]) => (
+        <g key={`${x}-${y}`}>
+          <circle cx={x} cy={y} r="7.6" fill={c} />
+          <ellipse
+            cx={x - 2.6}
+            cy={y - 3}
+            rx="2.6"
+            ry="1.4"
+            fill={W}
+            opacity="0.75"
+            transform={`rotate(-30 ${x - 2.6} ${y - 3})`}
+          />
+        </g>
+      ))}
+      <path
+        d="M50 82 L37 62"
+        stroke={W}
+        strokeWidth="1.6"
+        strokeDasharray="1.6 2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M37 62 L30 52"
+        stroke={W}
+        strokeWidth="1.6"
+        strokeDasharray="1.6 2.6"
+        strokeLinecap="round"
+        opacity="0.5"
+      />
+      <ellipse cx="50" cy="91" rx="20" ry="7" fill="#4f9c2a" />
+      <circle cx="50" cy="82" r="7.6" fill={O} />
+      <ellipse
+        cx="47.4"
+        cy="79"
+        rx="2.6"
+        ry="1.4"
+        fill={W}
+        opacity="0.75"
+        transform="rotate(-30 47.4 79)"
+      />
+      <circle cx="74" cy="88" r="5" fill={P} />
     </>
   );
 }

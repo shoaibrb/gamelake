@@ -223,6 +223,31 @@ const fr: GuideSet = {
         ["Dans quelles langues sont les définitions ?", "En anglais, espagnol, portugais, turc, français et allemand. Chaque version a ses propres mots et définitions : ce ne sont pas des traductions."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Jouez gratuitement à Bubble Shooter en ligne : visez, rebondissez sur les bords et réunissez trois bulles de la même couleur pour les éclater. Videz tout l'étang avant que le plafond ne pousse les bulles au-delà de la ligne. Sans téléchargement, pensé pour le téléphone.",
+      howTo: [
+        "Glissez (ou maintenez) au-dessus du lanceur pour viser. La ligne pointillée montre où ira la bulle, avec un rebond sur le bord. Relâchez pour tirer.",
+        "La bulle se colle là où elle touche une autre bulle ou le plafond. Réunissez au moins trois bulles de la même couleur et elles éclatent.",
+        "Les bulles qui ne sont plus accrochées au plafond tombent et rapportent des points bonus : visez celles qui retiennent de grosses grappes.",
+        "Touchez le lanceur (ou le bouton Échanger) pour passer à la bulle suivante. Seules les couleurs encore présentes sur le plateau sortent.",
+        "Tous les quelques tirs, le plafond descend d'une rangée ; les points sous le lanceur font le compte à rebours. Si une bulle franchit la ligne du bas, c'est perdu. Éclatez-les toutes pour gagner.",
+      ],
+      tips: [
+        "Cherchez les tirs qui font tomber des grappes entières : éclater trois bulles en haut d'une grappe peut en faire tomber dix de plus.",
+        "Servez-vous des bords. Un tir en rebond passe derrière les obstacles et atteint des trous inaccessibles en ligne droite.",
+        "Si la bulle du lanceur ne va nulle part, échangez-la ou posez-la là où sa couleur grossit déjà.",
+        "Gardez le centre bas : les bulles empilées au milieu atteignent la ligne en premier quand le plafond descend.",
+        "Chaque couleur a son propre symbole (cœur, étoile, feuille, goutte, lune et fleur) : vous pouvez aussi assortir par la forme.",
+      ],
+      faq: [
+        ["Comment gagner à Bubble Shooter ?", "Éclatez toutes les bulles avant qu'une seule ne franchisse la ligne du bas. Visez les bulles qui retiennent de gros groupes : tout ce qui y est accroché tombe d'un coup et rapporte des points bonus."],
+        ["Bubble Shooter est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Quelle différence entre Facile, Moyen et Difficile ?", "Facile utilise 4 couleurs, une ligne de visée complète qui montre où la bulle se collera et un plafond lent. Moyen ajoute une cinquième couleur et Difficile une sixième, avec une visée plus courte et un plafond plus rapide."],
+        ["Y a-t-il un niveau du jour ?", "Oui. Le niveau du jour est le même pour tous les joueurs, change à minuit et a son propre classement."],
+        ["Les daltoniens peuvent-ils jouer ?", "Oui. Chaque couleur de bulle porte aussi son propre symbole, on peut donc les assortir par la forme."],
+      ],
+    },
     snake: {
       intro:
         "Le jeu du serpent classique, sur un lac peint à la main. Dirigez le serpent, mangez des pommes, des baies et des lotus dorés, et devenez le plus long possible sans vous mordre la queue.",

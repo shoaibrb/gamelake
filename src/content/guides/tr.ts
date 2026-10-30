@@ -223,6 +223,31 @@ const tr: GuideSet = {
         ["İpuçları hangi dillerde?", "İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca. Her sürümün kendi kelimeleri ve ipuçları var; çeviri değil."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Balon Patlatma oyununu ücretsiz oyna: nişan al, duvardan sektir ve aynı renkten üç balonu birleştirip patlat. Tavan balonları çizginin ötesine itmeden bütün gölü temizle. İndirme yok, telefona göre tasarlandı.",
+      howTo: [
+        "Nişan almak için fırlatıcının üstünde parmağını sürükle (ya da basılı tut). Noktalı çizgi, duvardan bir sekme dahil balonun nereye gideceğini gösterir. Atmak için bırak.",
+        "Balon, başka bir balona ya da tavana değdiği yere yapışır. Aynı renkten üç ya da daha fazlasını birleştirirsen patlarlar.",
+        "Artık tavana bağlı olmayan balonlar düşer ve ekstra puan kazandırır; büyük grupları tutan balonları hedefle.",
+        "Sıradaki balona geçmek için fırlatıcıya dokun (ya da Değiştir'e bas). Sadece tahtada hâlâ bulunan renkler gelir.",
+        "Birkaç atışta bir tavan bir sıra iner; fırlatıcının altındaki noktalar geri sayar. Bir balon alttaki çizgiyi geçerse oyun biter. Hepsini patlatırsan kazanırsın.",
+      ],
+      tips: [
+        "Bütün bir grubu düşüren atışları ara: sarkan bir salkımın tepesindeki üç balonu patlatmak on balon daha düşürebilir.",
+        "Duvarları kullan. Sektirme atışı, engellerin arkasına ve düz atışla ulaşamadığın boşluklara girer.",
+        "Fırlatıcıdaki balon hiçbir yere uymuyorsa değiştir ya da rengi zaten büyüyen bir yere bırak.",
+        "Ortayı alçak tut: ortada biriken balonlar tavan indiğinde çizgiye ilk ulaşır.",
+        "Her rengin kendi sembolü var (kalp, yıldız, yaprak, damla, ay ve çiçek); şekle bakarak da eşleştirebilirsin.",
+      ],
+      faq: [
+        ["Balon Patlatma oyunu nasıl kazanılır?", "Hiçbir balon alttaki çizgiyi geçmeden tahtadaki bütün balonları patlat. Büyük grupları tutan balonları hedefle: altlarında asılı olan her şey bir anda düşer ve ekstra puan getirir."],
+        ["Balon Patlatma ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynarsın; indirme ve hesap gerekmez."],
+        ["Kolay, Orta ve Zor arasındaki fark nedir?", "Kolay 4 renk, balonun nereye yapışacağını gösteren tam nişan çizgisi ve yavaş bir tavanla oynanır. Orta beşinci, Zor altıncı rengi ekler; nişan çizgisi kısalır, tavan hızlanır."],
+        ["Günlük bölüm var mı?", "Evet. Günlük bölüm herkes için aynıdır, gece yarısı değişir ve kendi sıralaması vardır."],
+        ["Renk körü oyuncular oynayabilir mi?", "Evet. Her balon rengi kendi sembolünü de taşır, böylece balonları şekline göre eşleştirebilirsin."],
+      ],
+    },
     snake: {
       intro:
         "Rengârenk bir gölde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın nilüfer çiçeklerini ye; kendi kuyruğunu ısırmadan olabildiğince uza.",
