@@ -11,6 +11,7 @@ import { Chess } from "@/games/chess/Chess";
 import { Crossword } from "@/games/crossword/Crossword";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
+import { PageTracker } from "./PageTracker";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
@@ -49,7 +50,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               </svg>
               {t.backToGames}
             </Link>
-            <div className={s.player}>
+            <div className={s.player} data-player>
               {game.id === "minesweeper" ? (
                 <Minesweeper locale={locale} />
               ) : game.id === "sudoku" ? (
@@ -89,6 +90,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               </p>
             </div>
             <Leaderboard locale={locale} game={game.id} />
+            <PageTracker page={game.id} locale={locale} game />
             <section className={s.panel}>
               <h2>{t.howToPlay}</h2>
               <p className={s.muted}>{game.blurb[locale]}</p>

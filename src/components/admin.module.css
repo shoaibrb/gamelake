@@ -210,6 +210,16 @@
   color: var(--ink-muted);
 }
 
+.split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-6);
+}
+.funnelRow {
+  grid-template-columns: minmax(0, 1fr) 90px 110px 110px;
+  cursor: default;
+}
+
 /* tables */
 .toolbar {
   display: flex;
@@ -464,8 +474,13 @@ button.tr:hover {
   .tr {
     grid-template-columns: minmax(0, 1fr) 46px 60px;
   }
-  .tr > :nth-child(4) {
+  .tr:not(.funnelRow) > :nth-child(4) {
     display: none;
+  }
+  .funnelRow {
+    grid-template-columns: minmax(0, 1fr) 54px 70px 70px;
+    padding: 0 10px;
+    font-size: 13px;
   }
   .scoreRow,
   .drawer .scoreRow {

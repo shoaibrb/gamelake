@@ -65,7 +65,21 @@ const SCHEMA = [
     updated_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS scores_time ON scores(created_at)`,
+  // Anonymous daily counters: no user, no IP, nothing personal.
+  `CREATE TABLE IF NOT EXISTS counters (
+    day TEXT NOT NULL,
+    page TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    locale TEXT NOT NULL,
+    device TEXT NOT NULL,
+    n INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, page, kind, locale, device)
+  )`,
 ];
+
+const EVENT_KINDS = new Set(["view", "start", "finish"]);
+const PAGES = new Set(["home", "me", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess"]);
+const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
 const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`];
@@ -452,6 +466,26 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       );
     }
 
+    // ---- anonymous usage counters -------------------------------------------
+    if (path === "event" && method === "POST") {
+      const b = await body<{ page: string; kind: string; locale: string }>(req);
+      const page = String(b.page ?? "");
+      const kind = String(b.kind ?? "");
+      const locale = String(b.locale ?? "");
+      if (!PAGES.has(page) || !EVENT_KINDS.has(kind) || !LOCALES.has(locale)) return fail(400, "bad_event");
+      // skip obvious bots
+      const ua = req.headers.get("user-agent") ?? "";
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
+      const device = /Mobi|Android|iPhone|iPod/i.test(ua) ? "phone" : /iPad|Tablet/i.test(ua) ? "tablet" : "desktop";
+      await db
+        .prepare(
+          "INSERT INTO counters (day, page, kind, locale, device, n) VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT(day, page, kind, locale, device) DO UPDATE SET n = n + 1",
+        )
+        .bind(utcDay(), page, kind, locale, device)
+        .run();
+      return json({ ok: true });
+    }
+
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
       const ads = await readAds(db);
@@ -669,7 +703,40 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .prepare("SELECT date(created_at, 'unixepoch') AS d, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY d ORDER BY d")
       .bind(t - 14 * day)
       .all<{ d: string; plays: number; players: number }>();
-    return json({ players, accounts, banned, plays, playsToday, plays7, active1, active7, new7, perGame: perGame.results ?? [], perDay: perDay.results ?? [] });
+    const since = utcDay(Date.now() - 6 * 86_400_000);
+    const funnel = await db
+      .prepare("SELECT page, kind, SUM(n) AS n FROM counters WHERE day >= ? GROUP BY page, kind")
+      .bind(since)
+      .all<{ page: string; kind: string; n: number }>();
+    const byLocale = await db
+      .prepare("SELECT locale, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY locale ORDER BY n DESC")
+      .bind(since)
+      .all<{ locale: string; n: number }>();
+    const byDevice = await db
+      .prepare("SELECT device, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY device ORDER BY n DESC")
+      .bind(since)
+      .all<{ device: string; n: number }>();
+    const viewsPerDay = await db
+      .prepare("SELECT day AS d, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY day ORDER BY day")
+      .bind(utcDay(Date.now() - 13 * 86_400_000))
+      .all<{ d: string; n: number }>();
+    return json({
+      players,
+      accounts,
+      banned,
+      plays,
+      playsToday,
+      plays7,
+      active1,
+      active7,
+      new7,
+      perGame: perGame.results ?? [],
+      perDay: perDay.results ?? [],
+      funnel: funnel.results ?? [],
+      byLocale: byLocale.results ?? [],
+      byDevice: byDevice.results ?? [],
+      viewsPerDay: viewsPerDay.results ?? [],
+    });
   }
 
   if (path === "players" && method === "GET") {

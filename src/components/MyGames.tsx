@@ -30,6 +30,7 @@ import {
   type Profile,
 } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
+import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
 
 export function MyGames({ locale }: { locale: Locale }) {
@@ -132,6 +133,7 @@ export function MyGames({ locale }: { locale: Locale }) {
 
   return (
     <div className={s.page}>
+      <PageTracker page="me" locale={locale} />
       <h1 className={s.title}>{t.myGames}</h1>
 
       <div className={s.grid}>

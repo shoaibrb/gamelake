@@ -19,7 +19,72 @@ type Stats = {
   new7: number;
   perGame: { game: string; plays: number; players: number }[];
   perDay: { d: string; plays: number; players: number }[];
+  funnel: { page: string; kind: string; n: number }[];
+  byLocale: { locale: string; n: number }[];
+  byDevice: { device: string; n: number }[];
+  viewsPerDay: { d: string; n: number }[];
 };
+
+const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch" };
+const PAGE_NAMES: Record<string, string> = { home: "Home page", me: "My games page" };
+
+/** 14 daily bars (UTC), one series, hover for the value. */
+function DayChart({ title, sub, days, label }: { title: string; sub: string; days: { d: string; n: number; extra?: string }[]; label: string }) {
+  const max = Math.max(1, ...days.map((d) => d.n));
+  return (
+    <section className={s.card}>
+      <h2>{title}</h2>
+      <p className={s.muted}>{sub}</p>
+      <div className={s.chart} role="img" aria-label={`${title}: ${days.map((d) => `${d.d} ${d.n}`).join(", ")}`}>
+        <div className={s.axis}>
+          <span>{max}</span>
+          <span>0</span>
+        </div>
+        <div className={s.bars}>
+          {days.map((d) => (
+            <div key={d.d} className={s.barCol} tabIndex={0}>
+              <span className={s.tip}>
+                <b>{new Date(`${d.d}T12:00:00Z`).toLocaleDateString("en", { month: "short", day: "numeric" })}</b>
+                {d.n} {label}
+                {d.extra ? ` · ${d.extra}` : ""}
+              </span>
+              <span className={s.bar} style={{ height: `${(d.n / max) * 100}%` }} />
+              <span className={s.barLabel}>{Number(d.d.slice(8))}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function last14<T extends { d: string }>(rows: T[], make: (d: string, row?: T) => { d: string; n: number; extra?: string }) {
+  const out: { d: string; n: number; extra?: string }[] = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    out.push(make(d, rows.find((x) => x.d === d)));
+  }
+  return out;
+}
+
+function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] }) {
+  const max = Math.max(1, ...rows.map((r) => r.n));
+  return (
+    <div className={s.hbars}>
+      {rows.map((r) => (
+        <div key={r.label} className={s.hrow}>
+          <span className={s.hname}>{r.label}</span>
+          <span className={s.htrack}>
+            <span style={{ width: `${(r.n / max) * 100}%` }} />
+          </span>
+          <span className={s.hval}>
+            {r.n.toLocaleString()} {r.sub && <small>· {r.sub}</small>}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; created_at: number; seen_at: number; plays?: number };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
 type Ads = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
@@ -100,15 +165,6 @@ function Overview() {
   }, []);
   if (!st) return <p className={s.muted}>Loading…</p>;
 
-  // last 14 days including empty ones
-  const days: { d: string; plays: number; players: number }[] = [];
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-    days.push(st.perDay.find((x) => x.d === d) ?? { d, plays: 0, players: 0 });
-  }
-  const maxDay = Math.max(1, ...days.map((d) => d.plays));
-  const maxGame = Math.max(1, ...st.perGame.map((g) => g.plays));
-
   const tiles: [string, number, string?][] = [
     ["Players today", st.active1],
     ["Players this week", st.active7],
@@ -132,47 +188,72 @@ function Overview() {
         ))}
       </div>
 
-      <section className={s.card}>
-        <h2>Games played per day</h2>
-        <p className={s.muted}>Last 14 days (UTC). Hover a bar for players that day.</p>
-        <div className={s.chart} role="img" aria-label={`Games played per day: ${days.map((d) => `${d.d} ${d.plays}`).join(", ")}`}>
-          <div className={s.axis}>
-            <span>{maxDay}</span>
-            <span>0</span>
-          </div>
-          <div className={s.bars}>
-            {days.map((d) => (
-              <div key={d.d} className={s.barCol} tabIndex={0}>
-                <span className={s.tip}>
-                  <b>{new Date(`${d.d}T12:00:00Z`).toLocaleDateString("en", { month: "short", day: "numeric" })}</b>
-                  {d.plays} games · {d.players} players
-                </span>
-                <span className={s.bar} style={{ height: `${(d.plays / maxDay) * 100}%` }} />
-                <span className={s.barLabel}>{Number(d.d.slice(8))}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DayChart
+        title="Visits per day"
+        sub="Pages opened, last 14 days (UTC). Counted anonymously, no cookies."
+        label="visits"
+        days={last14(st.viewsPerDay, (d, r) => ({ d, n: r?.n ?? 0 }))}
+      />
+      <DayChart
+        title="Games finished per day"
+        sub="Last 14 days (UTC). Hover a bar for players that day."
+        label="games"
+        days={last14(st.perDay, (d, r) => ({ d, n: r?.plays ?? 0, extra: `${r?.players ?? 0} players` }))}
+      />
 
       <section className={s.card}>
-        <h2>Games this week</h2>
-        {!st.perGame.length ? (
-          <p className={s.muted}>No games played this week yet.</p>
-        ) : (
-          <div className={s.hbars}>
-            {st.perGame.map((g) => (
-              <div key={g.game} className={s.hrow}>
-                <span className={s.hname}>{gameName(g.game)}</span>
-                <span className={s.htrack}>
-                  <span style={{ width: `${(g.plays / maxGame) * 100}%` }} />
-                </span>
-                <span className={s.hval}>
-                  {g.plays} <small>· {g.players} players</small>
-                </span>
+        <h2>Game funnel · last 7 days</h2>
+        <p className={s.muted}>Opened the page → tapped to play → finished a game. A low “played” share means the page doesn’t pull people in; a low “finished” share means the game loses them.</p>
+        {(() => {
+          const pages = Array.from(new Set(st.funnel.map((f) => f.page)));
+          const get = (p: string, k: string) => st.funnel.find((f) => f.page === p && f.kind === k)?.n ?? 0;
+          const rows = pages
+            .map((p) => ({ p, v: get(p, "view"), st: get(p, "start"), f: get(p, "finish") }))
+            .sort((a, b) => b.v - a.v);
+          if (!rows.length) return <p className={s.muted}>No visits recorded yet.</p>;
+          const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
+          return (
+            <div className={s.table}>
+              <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
+                <span>Page</span>
+                <span>Opened</span>
+                <span>Played</span>
+                <span>Finished</span>
               </div>
-            ))}
-          </div>
+              {rows.map((r) => (
+                <div key={r.p} className={`${s.tr} ${s.funnelRow}`}>
+                  <b>{PAGE_NAMES[r.p] ?? gameName(r.p)}</b>
+                  <span>{r.v.toLocaleString()}</span>
+                  <span>
+                    {r.st.toLocaleString()} <small className={s.dim}>{PAGE_NAMES[r.p] ? "" : pct(r.st, r.v)}</small>
+                  </span>
+                  <span>
+                    {r.f.toLocaleString()} <small className={s.dim}>{PAGE_NAMES[r.p] ? "" : pct(r.f, r.st)}</small>
+                  </span>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+      </section>
+
+      <div className={s.split}>
+        <section className={s.card}>
+          <h2>Languages · 7 days</h2>
+          {st.byLocale.length ? <HBars rows={st.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n }))} /> : <p className={s.muted}>No visits yet.</p>}
+        </section>
+        <section className={s.card}>
+          <h2>Devices · 7 days</h2>
+          {st.byDevice.length ? <HBars rows={st.byDevice.map((r) => ({ label: r.device[0].toUpperCase() + r.device.slice(1), n: r.n }))} /> : <p className={s.muted}>No visits yet.</p>}
+        </section>
+      </div>
+
+      <section className={s.card}>
+        <h2>Most played this week</h2>
+        {st.perGame.length ? (
+          <HBars rows={st.perGame.map((g) => ({ label: gameName(g.game), n: g.plays, sub: `${g.players} players` }))} />
+        ) : (
+          <p className={s.muted}>No games played this week yet.</p>
         )}
       </section>
     </>

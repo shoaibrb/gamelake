@@ -4,6 +4,7 @@ import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameCard, gameHref } from "./GameCard";
 import { InstallCard } from "./Pwa";
+import { PageTracker } from "./PageTracker";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
 
@@ -67,6 +68,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   return (
     <SiteShell locale={locale} alternates={alternates}>
       <main className={s.main}>
+        <PageTracker page="home" locale={locale} />
         <section className={s.hero} aria-label={t.dailyBadge}>
           <div id="daily" className={s.daily}>
             <svg

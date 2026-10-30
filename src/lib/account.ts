@@ -2,6 +2,7 @@
  * Cloud side of the player's profile. Everything here is best-effort: if the
  * API is unreachable the games keep working exactly as before on the device.
  */
+import { track } from "./track";
 import {
   loadProfile,
   saveProfileLocal,
@@ -149,6 +150,7 @@ export function afterGame(
   const [game, mode] = difficulty.includes("-")
     ? (difficulty.split("-", 2) as [string, string])
     : ["minesweeper", difficulty];
+  track(game, "finish");
   if (!boardGames.has(game) || mode === "2p") return;
   const item: Pending = {
     game,
