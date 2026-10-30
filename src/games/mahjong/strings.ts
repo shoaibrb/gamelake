@@ -1,17 +1,43 @@
 import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
 
 export type MjStrings = {
+  /** "Teach me": why Hop picks the pair he lights up. `frees` gets how many tiles it opens up. */
+  teach: Record<Exclude<LessonKind, "frees">, string> & {
+    frees: (n: number) => string;
+  };
   help: string;
   pairs: string;
   shuffle: string;
   undo: string;
   solved: string;
   solvedBody: string;
-  hop: { start: string; nice: string[]; stuck: string; blocked: string; noShuffle: string };
+  hop: {
+    start: string;
+    nice: string[];
+    stuck: string;
+    blocked: string;
+    noShuffle: string;
+  };
 };
 
 export const mjStrings: Record<Locale, MjStrings> = {
   en: {
+    teach: {
+      only: "These are the only matching free tiles, so take them!",
+      bury: "Three of these are free, but the fourth hides under one of them. Take that top one now, or its twin is stuck under it forever!",
+      careful:
+        "Careful! Some pairs here would leave the board stuck later. This one keeps it winnable.",
+      four: "All four of these match: take the pair that frees more tiles.",
+      three:
+        "Three of these match: take the two that free the most. The third can wait for the last twin.",
+      frees: (n) =>
+        `Take tiles that sit on top of others or at the end of long rows first. This pair frees ${n === 1 ? "a new tile" : `${n} new tiles`}!`,
+      plain:
+        "No pair frees a tile right away, so take the one that holds back the most tiles.",
+      shuffle: "No pairs left: tap Shuffle to mix the tiles.",
+      lost: "Uh-oh, this board can't be cleared from here anymore. Tap Shuffle to mix it into one that can, or Undo.",
+    },
     help: "Tap two matching tiles to clear them. A tile can be picked when nothing is on top of it and its left or right side is open. Any flower matches any flower, any season any season.",
     pairs: "Pairs left",
     shuffle: "Shuffle",
@@ -27,6 +53,21 @@ export const mjStrings: Record<Locale, MjStrings> = {
     },
   },
   es: {
+    teach: {
+      only: "¡Son las únicas fichas libres que combinan, así que tómalas!",
+      bury: "Tres de estas están libres, pero la cuarta se esconde debajo de una. Quita ahora la de arriba, ¡o su pareja quedará atrapada para siempre!",
+      careful:
+        "¡Cuidado! Algunas parejas dejarían el tablero bloqueado más adelante. Esta mantiene la partida ganable.",
+      four: "Las cuatro combinan: toma la pareja que libera más fichas.",
+      three:
+        "Tres de estas combinan: toma las dos que liberan más. La tercera puede esperar a su última pareja.",
+      frees: (n) =>
+        `Quita primero las fichas que están encima de otras o al final de filas largas. ¡Esta pareja libera ${n === 1 ? "una ficha nueva" : `${n} fichas nuevas`}!`,
+      plain:
+        "Ninguna pareja libera una ficha ahora mismo, así que toma la que bloquea más fichas.",
+      shuffle: "No quedan parejas: toca Mezclar para revolver las fichas.",
+      lost: "Vaya, este tablero ya no se puede despejar desde aquí. Toca Mezclar para que vuelva a tener solución, o deshaz.",
+    },
     help: "Toca dos fichas iguales para quitarlas. Una ficha se puede elegir si no tiene nada encima y su lado izquierdo o derecho está libre. Cualquier flor combina con cualquier flor, y cualquier estación con cualquier estación.",
     pairs: "Parejas",
     shuffle: "Mezclar",
@@ -42,6 +83,21 @@ export const mjStrings: Record<Locale, MjStrings> = {
     },
   },
   pt: {
+    teach: {
+      only: "Estas são as únicas peças livres que combinam, então pegue-as!",
+      bury: "Três destas estão livres, mas a quarta está escondida embaixo de uma delas. Tire a de cima agora, ou o par dela fica preso para sempre!",
+      careful:
+        "Cuidado! Alguns pares aqui deixariam o tabuleiro travado depois. Este mantém o jogo ganhável.",
+      four: "As quatro combinam: pegue o par que libera mais peças.",
+      three:
+        "Três destas combinam: pegue as duas que liberam mais. A terceira pode esperar pelo último par.",
+      frees: (n) =>
+        `Tire primeiro as peças que estão em cima de outras ou no fim de fileiras longas. Este par libera ${n === 1 ? "uma peça nova" : `${n} peças novas`}!`,
+      plain:
+        "Nenhum par libera uma peça agora, então pegue o que segura mais peças.",
+      shuffle: "Não há pares: toque em Embaralhar para misturar as peças.",
+      lost: "Opa, este tabuleiro não tem mais solução daqui. Toque em Embaralhar para misturar num que tenha, ou desfaça.",
+    },
     help: "Toque em duas peças iguais para removê-las. Uma peça pode ser escolhida quando não há nada em cima dela e o lado esquerdo ou direito está livre. Qualquer flor combina com qualquer flor, e qualquer estação com qualquer estação.",
     pairs: "Pares",
     shuffle: "Embaralhar",
@@ -57,6 +113,21 @@ export const mjStrings: Record<Locale, MjStrings> = {
     },
   },
   tr: {
+    teach: {
+      only: "Eşleşen serbest taşlar sadece bunlar, hemen al!",
+      bury: "Bunlardan üçü serbest ama dördüncüsü birinin altında saklanıyor. Üstteki taşı şimdi al, yoksa eşi sonsuza kadar altında sıkışır!",
+      careful:
+        "Dikkat! Buradaki bazı çiftler tahtayı sonra kilitler. Bu çift oyunu kazanılabilir tutar.",
+      four: "Dördü de eşleşiyor: daha çok taşı serbest bırakan çifti al.",
+      three:
+        "Bunlardan üçü eşleşiyor: en çok taşı açan ikisini al. Üçüncüsü son eşini bekleyebilir.",
+      frees: (n) =>
+        `Önce başka taşların üstündeki ya da uzun sıraların ucundaki taşları al. Bu çift ${n === 1 ? "yeni bir taşı" : `${n} yeni taşı`} serbest bırakıyor!`,
+      plain:
+        "Şu an hiçbir çift yeni taş açmıyor, o yüzden en çok taşı tutan çifti al.",
+      shuffle: "Çift kalmadı: taşları karıştırmak için Karıştır'a dokun.",
+      lost: "Eyvah, bu tahta artık buradan temizlenemez. Çözülebilir hale getirmek için Karıştır'a dokun ya da geri al.",
+    },
     help: "Aynı iki taşa dokunarak onları kaldır. Bir taşın üstü boşsa ve sağ ya da sol yanı açıksa seçilebilir. Her çiçek her çiçekle, her mevsim her mevsimle eşleşir.",
     pairs: "Kalan çift",
     shuffle: "Karıştır",
@@ -72,6 +143,21 @@ export const mjStrings: Record<Locale, MjStrings> = {
     },
   },
   fr: {
+    teach: {
+      only: "Ce sont les seules tuiles libres qui vont ensemble, alors prenez-les !",
+      bury: "Trois d'entre elles sont libres, mais la quatrième se cache sous l'une d'elles. Prenez celle du dessus maintenant, sinon sa jumelle restera coincée dessous pour toujours !",
+      careful:
+        "Attention ! Certaines paires ici bloqueraient le plateau plus tard. Celle-ci garde la partie gagnable.",
+      four: "Les quatre vont ensemble : prenez la paire qui libère le plus de tuiles.",
+      three:
+        "Trois d'entre elles vont ensemble : prenez les deux qui libèrent le plus. La troisième attendra sa dernière jumelle.",
+      frees: (n) =>
+        `Prenez d'abord les tuiles posées sur d'autres ou au bout des longues rangées. Cette paire libère ${n === 1 ? "une nouvelle tuile" : `${n} nouvelles tuiles`} !`,
+      plain:
+        "Aucune paire ne libère de tuile tout de suite, alors prenez celle qui en bloque le plus.",
+      shuffle: "Plus de paires : touchez Mélanger pour remuer les tuiles.",
+      lost: "Oups, ce plateau ne peut plus être terminé d'ici. Touchez Mélanger pour en refaire un qui marche, ou Annuler.",
+    },
     help: "Touchez deux tuiles identiques pour les retirer. Une tuile est libre si rien n'est posé dessus et si son côté gauche ou droit est dégagé. Toutes les fleurs vont ensemble, toutes les saisons aussi.",
     pairs: "Paires",
     shuffle: "Mélanger",
@@ -87,6 +173,22 @@ export const mjStrings: Record<Locale, MjStrings> = {
     },
   },
   de: {
+    teach: {
+      only: "Das sind die einzigen freien Steine, die zusammenpassen – nimm sie!",
+      bury: "Drei davon sind frei, aber der vierte versteckt sich unter einem von ihnen. Nimm den oberen jetzt, sonst steckt sein Zwilling für immer darunter fest!",
+      careful:
+        "Vorsicht! Manche Paare hier würden das Brett später blockieren. Dieses hält das Spiel gewinnbar.",
+      four: "Alle vier passen zusammen: Nimm das Paar, das mehr Steine freilegt.",
+      three:
+        "Drei davon passen zusammen: Nimm die zwei, die am meisten freilegen. Der dritte wartet auf seinen letzten Zwilling.",
+      frees: (n) =>
+        `Nimm zuerst Steine, die auf anderen liegen oder am Ende langer Reihen. Dieses Paar legt ${n === 1 ? "einen neuen Stein" : `${n} neue Steine`} frei!`,
+      plain:
+        "Kein Paar legt gerade einen Stein frei, also nimm das, das die meisten Steine zurückhält.",
+      shuffle:
+        "Keine Paare mehr: Tippe auf Mischen, um die Steine neu zu verteilen.",
+      lost: "Oje, dieses Brett lässt sich von hier aus nicht mehr räumen. Tippe auf Mischen für ein lösbares Brett oder geh zurück.",
+    },
     help: "Tippe zwei gleiche Steine an, um sie zu entfernen. Ein Stein ist frei, wenn nichts auf ihm liegt und seine linke oder rechte Seite offen ist. Jede Blume passt zu jeder Blume, jede Jahreszeit zu jeder Jahreszeit.",
     pairs: "Paare übrig",
     shuffle: "Mischen",

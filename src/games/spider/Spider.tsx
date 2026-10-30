@@ -5,7 +5,13 @@ import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
-import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import {
+  ClockIcon,
+  GameShell,
+  Stat,
+  StarIcon,
+  type EndCard,
+} from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -13,7 +19,20 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import s from "../solitaire/solitaire.module.css";
-import { bestTarget, canDeal, canMove, deal, dealRow, hint as findHint, move, pickable, won, type Result, type State, type Suits } from "./engine";
+import {
+  bestTarget,
+  canDeal,
+  canMove,
+  deal,
+  dealRow,
+  move,
+  pickable,
+  teach,
+  won,
+  type Result,
+  type State,
+  type Suits,
+} from "./engine";
 import { spiderStrings } from "./strings";
 import { solStrings } from "../solitaire/strings";
 
@@ -22,9 +41,19 @@ const SUITS: Record<Mode, Suits> = { easy: 1, medium: 2, hard: 4, daily: 2 };
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 4, daily: 2 };
 const SAVE = "gl-spider-save";
 
-type Save = { mode: Mode; seed: number; day: string | null; state: State; history: State[]; moves: number; score: number; elapsed: number };
+type Save = {
+  mode: Mode;
+  seed: number;
+  day: string | null;
+  state: State;
+  history: State[];
+  moves: number;
+  score: number;
+  elapsed: number;
+};
 
-const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+const fmt = (sec: number) =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 function store<T>(k: string, v?: T | null): T | null {
   try {
     if (v === undefined) {
@@ -56,6 +85,7 @@ export function Spider({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const [hintCards, setHintCards] = useState<number[]>([]);
+  const [lesson, setLesson] = useState<string | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
@@ -69,7 +99,10 @@ export function Spider({ locale }: { locale: Locale }) {
 
   const begin = useCallback(
     (m: Mode) => {
-      const sd = m === "daily" ? hashSeed(`spider-${todayKey()}`) : Math.floor(Math.random() * 2 ** 31);
+      const sd =
+        m === "daily"
+          ? hashSeed(`spider-${todayKey()}`)
+          : Math.floor(Math.random() * 2 ** 31);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
       setSeed(sd);
@@ -80,6 +113,8 @@ export function Spider({ locale }: { locale: Locale }) {
       setElapsed(0);
       setStatus("ready");
       setEnd(null);
+      setLesson(null);
+      setHintCards([]);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
     [c, t.hop.start, say],
@@ -104,16 +139,27 @@ export function Spider({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-
   useEffect(() => {
     if (status !== "playing") return;
-    const id = setInterval(() => !document.hidden && setElapsed((e) => e + 1), 1000);
+    const id = setInterval(
+      () => !document.hidden && setElapsed((e) => e + 1),
+      1000,
+    );
     return () => clearInterval(id);
   }, [status]);
 
   useEffect(() => {
     if (!state || status === "won") return;
-    store<Save>(SAVE, { mode, seed, day: day.current, state, history: history.slice(-40), moves, score, elapsed });
+    store<Save>(SAVE, {
+      mode,
+      seed,
+      day: day.current,
+      state,
+      history: history.slice(-40),
+      moves,
+      score,
+      elapsed,
+    });
   }, [state, history, moves, score, elapsed, mode, seed, status]);
 
   const finish = useCallback(
@@ -133,7 +179,12 @@ export function Spider({ locale }: { locale: Locale }) {
         setDailyDone(true);
       }
       const p = profile ?? loadProfile();
-      const r = recordGame(p, { won: true, score: total, difficulty: `spider-${mode === "daily" ? "medium" : mode}`, daily: mode === "daily" ? todayKey() : null });
+      const r = recordGame(p, {
+        won: true,
+        score: total,
+        difficulty: `spider-${mode === "daily" ? "medium" : mode}`,
+        daily: mode === "daily" ? todayKey() : null,
+      });
       setProfile({ ...p });
       say("win", "Ribbit! 🕸️🎉");
       setTimeout(() => {
@@ -157,7 +208,10 @@ export function Spider({ locale }: { locale: Locale }) {
             hats: r.newHats,
             leveled: r.leveledUp,
             newBest,
-            primary: { label: c.playAgain, onClick: () => begin(mode === "daily" ? "easy" : mode) },
+            primary: {
+              label: c.playAgain,
+              onClick: () => begin(mode === "daily" ? "easy" : mode),
+            },
           }),
         1300,
       );
@@ -175,6 +229,8 @@ export function Spider({ locale }: { locale: Locale }) {
       setState(r.s);
       setMoves(nMoves);
       setScore(nScore);
+      setLesson(null);
+      setHintCards([]);
       if (status === "ready") setStatus("playing");
       if (r.completed) {
         sfx.cascade(13);
@@ -207,15 +263,25 @@ export function Spider({ locale }: { locale: Locale }) {
     setHistory((h) => h.slice(0, -1));
     setMoves((m) => m + 1);
     setScore((x) => Math.max(0, x - 1));
+    setLesson(null);
+    setHintCards([]);
     sfx.unflag();
   };
 
-  const showHint = () => {
-    if (!state) return;
-    const h = findHint(state);
-    if (!h) return say("nervous", t.hop.stuck);
-    if (h === "deal") return setHintCards(state.stock.slice(-1));
-    const [f, i, to] = h;
+  // "Teach me": Hop lights up the move and says why it's a good one.
+  const useTeach = () => {
+    if (!state || status === "won") return;
+    const l = teach(state, history);
+    if (!l) {
+      setLesson(t.teach.stuck);
+      return say("nervous", t.teach.stuck);
+    }
+    const text = t.teach[l.kind];
+    setLesson(text);
+    say(l.kind === "complete" ? "happy" : "think", text);
+    sfx.flag();
+    if (l.move === "deal") return setHintCards(state.stock.slice(-1));
+    const [f, i, to] = l.move;
     setHintCards([...state.tab[f].slice(i), ...state.tab[to].slice(-1)]);
   };
 
@@ -245,12 +311,18 @@ export function Spider({ locale }: { locale: Locale }) {
         key: `done${i}`,
         x: x(0) + i * Math.round(cw * 0.32),
         y: pad,
-        cards: run.slice().reverse().map((id) => ({ id, up: true })),
+        cards: run
+          .slice()
+          .reverse()
+          .map((id) => ({ id, up: true })),
         slot: "none" as const,
       })),
       {
         key: "stock",
-        x: x(9) - Math.max(0, Math.ceil(state.stock.length / 10) - 1) * Math.round(cw * 0.22),
+        x:
+          x(9) -
+          Math.max(0, Math.ceil(state.stock.length / 10) - 1) *
+            Math.round(cw * 0.22),
         y: pad,
         cards: state.stock.map((id) => ({ id, up: false })),
         groupFan: { size: 10, dx: Math.round(cw * 0.22) },
@@ -269,9 +341,17 @@ export function Spider({ locale }: { locale: Locale }) {
     ];
   }, [state, geo]);
 
-  const tabIndex = (key: string) => (key.startsWith("tab") ? Number(key.slice(3)) : -1);
+  const tabIndex = (key: string) =>
+    key.startsWith("tab") ? Number(key.slice(3)) : -1;
 
-  const canPick = useCallback((key: string, index: number) => !!state && status !== "won" && tabIndex(key) >= 0 && !!pickable(state, tabIndex(key), index), [state, status]);
+  const canPick = useCallback(
+    (key: string, index: number) =>
+      !!state &&
+      status !== "won" &&
+      tabIndex(key) >= 0 &&
+      !!pickable(state, tabIndex(key), index),
+    [state, status],
+  );
 
   const onTap = useCallback(
     (key: string, index: number) => {
@@ -338,15 +418,31 @@ export function Spider({ locale }: { locale: Locale }) {
       progress={Math.round((state.done.length / 8) * 100)}
       end={end}
       help={`${t.help} (${t.suits(SUITS[mode])})`}
+      lesson={lesson}
       below={
         <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={undo}
+            disabled={!history.length || status === "won"}
+          >
             ↶ {solStrings[locale].undo}
           </button>
-          <button type="button" className={sh.btn} onClick={showHint} disabled={status === "won"}>
-            💡 {c.hintBtn}
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={useTeach}
+            disabled={status === "won"}
+          >
+            🐸 {c.teachBtn}
           </button>
-          <button type="button" className={sh.btn} onClick={doDeal} disabled={!state.stock.length || status === "won"}>
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={doDeal}
+            disabled={!state.stock.length || status === "won"}
+          >
             🂠 {t.deal} · {Math.ceil(state.stock.length / 10)}
           </button>
         </div>

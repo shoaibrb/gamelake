@@ -19,7 +19,11 @@
   border: 0;
   border-radius: calc(var(--tw) * 0.14);
   background:
-    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 45%),
+    radial-gradient(
+      circle at 25% 15%,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0) 45%
+    ),
     linear-gradient(160deg, #fffdf4 0%, #f1e6c9 100%);
   box-shadow:
     inset 0 0 0 1px rgba(181, 160, 115, 0.6),
@@ -42,7 +46,11 @@
 }
 .sel {
   background:
-    radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 45%),
+    radial-gradient(
+      circle at 25% 15%,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0) 45%
+    ),
     linear-gradient(160deg, #f4ffcf 0%, #d9f58a 100%);
   box-shadow:
     inset 0 0 0 2px #c8f53b,
@@ -52,7 +60,14 @@
     0 0 16px rgba(200, 245, 59, 0.7);
   translate: 0 -3px;
 }
+/* "Teach me": a few pulses, then a steady ring until the pair is taken. */
 .hint {
+  box-shadow:
+    inset 0 0 0 3px #1fd1c1,
+    calc(var(--tw) * 0.05) calc(var(--tw) * 0.05) 0 #d8c69c,
+    calc(var(--tw) * 0.1) calc(var(--tw) * 0.1) 0 #2f9c7f,
+    calc(var(--tw) * 0.13) calc(var(--tw) * 0.13) 0 #1f6e5a,
+    0 0 12px rgba(31, 209, 193, 0.75);
   animation: hint 0.8s ease-in-out 3;
 }
 @keyframes hint {

@@ -1,6 +1,9 @@
 import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
 
 export type SpiderStrings = {
+  /** "Teach me": why Hop suggests the move, one line per kind of move, plus when nothing helps. */
+  teach: Record<LessonKind, string> & { stuck: string };
   help: string;
   suits: (n: number) => string;
   moves: string;
@@ -13,6 +16,21 @@ export type SpiderStrings = {
 
 export const spiderStrings: Record<Locale, SpiderStrings> = {
   en: {
+    teach: {
+      complete: "This finishes a full run from King to Ace, so it flies away!",
+      uncover:
+        "Moving this uncovers a hidden card. Turning cards over is how you find the ones you need.",
+      clear:
+        "This empties a whole column. Empty columns are gold: any card or run can go there.",
+      suit: "Same-suit stacks can be moved together later, so build in one suit when you can.",
+      build:
+        "Put the run on the card one higher. Now the card it sat on is free to use.",
+      empty:
+        "Empty columns are gold: park this run there to reach the card under it.",
+      fill: "You can't deal while a column is empty, so put some cards there first.",
+      deal: "Nothing useful left, so deal a new row.",
+      stuck: "No helpful moves left. Try Undo and pick a different path.",
+    },
     help: "Build down from King to Ace. Same-suit runs move together, and a full run of one suit leaves the table. Tap the deck to deal a new row.",
     suits: (n) => (n === 1 ? "1 suit" : `${n} suits`),
     moves: "Moves",
@@ -20,9 +38,29 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Fill every empty column before dealing.",
     solved: "Spider solved!",
     solvedBody: "All eight runs are complete. Another web?",
-    hop: { start: "Line them up from King to Ace!", run: ["A full run! Off it goes!", "Ribbit, run complete!"], stuck: "Hmm, try dealing a new row, or Undo." },
+    hop: {
+      start: "Line them up from King to Ace!",
+      run: ["A full run! Off it goes!", "Ribbit, run complete!"],
+      stuck: "Hmm, try dealing a new row, or Undo.",
+    },
   },
   es: {
+    teach: {
+      complete:
+        "¡Esto completa una escalera de Rey a As, así que sale volando!",
+      uncover:
+        "Al mover esto destapas una carta oculta. Girar cartas es como encuentras las que necesitas.",
+      clear:
+        "Esto vacía una columna entera. Las columnas vacías valen oro: ahí cabe cualquier carta o escalera.",
+      suit: "Las pilas del mismo palo se pueden mover juntas después, así que construye en un solo palo cuando puedas.",
+      build:
+        "Pon la escalera sobre la carta un número más alta. Así la carta de debajo queda libre.",
+      empty:
+        "Las columnas vacías valen oro: deja esta escalera ahí para llegar a la carta de debajo.",
+      fill: "No puedes repartir con una columna vacía, así que pon algunas cartas ahí primero.",
+      deal: "No queda nada útil, así que reparte una fila nueva.",
+      stuck: "No quedan jugadas útiles. Prueba a deshacer y elige otro camino.",
+    },
     help: "Ordena de Rey a As. Las escaleras del mismo palo se mueven juntas y una escalera completa sale de la mesa. Toca el mazo para repartir una fila.",
     suits: (n) => (n === 1 ? "1 palo" : `${n} palos`),
     moves: "Movimientos",
@@ -30,9 +68,28 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Llena todas las columnas vacías antes de repartir.",
     solved: "¡Spider resuelto!",
     solvedBody: "Las ocho escaleras están completas. ¿Otra partida?",
-    hop: { start: "¡Ordénalas de Rey a As!", run: ["¡Escalera completa! ¡Fuera!", "¡Croac, escalera lista!"], stuck: "Mmm, reparte otra fila o deshaz." },
+    hop: {
+      start: "¡Ordénalas de Rey a As!",
+      run: ["¡Escalera completa! ¡Fuera!", "¡Croac, escalera lista!"],
+      stuck: "Mmm, reparte otra fila o deshaz.",
+    },
   },
   pt: {
+    teach: {
+      complete: "Isso completa uma sequência do Rei ao Ás, e ela sai voando!",
+      uncover:
+        "Mover isso revela uma carta escondida. Virar cartas é como você acha as que precisa.",
+      clear:
+        "Isso esvazia uma coluna inteira. Colunas vazias valem ouro: qualquer carta ou sequência cabe ali.",
+      suit: "Pilhas do mesmo naipe podem ser movidas juntas depois, então monte num só naipe quando puder.",
+      build:
+        "Coloque a sequência na carta um número acima. Assim a carta de baixo fica livre.",
+      empty:
+        "Colunas vazias valem ouro: deixe esta sequência ali para alcançar a carta de baixo.",
+      fill: "Não dá para distribuir com uma coluna vazia, então coloque algumas cartas ali primeiro.",
+      deal: "Não sobrou nada útil, então distribua uma nova fileira.",
+      stuck: "Não há jogadas úteis. Tente desfazer e escolher outro caminho.",
+    },
     help: "Monte do Rei ao Ás. Sequências do mesmo naipe se movem juntas, e uma sequência completa sai da mesa. Toque no monte para distribuir uma fileira.",
     suits: (n) => (n === 1 ? "1 naipe" : `${n} naipes`),
     moves: "Jogadas",
@@ -40,9 +97,28 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Preencha todas as colunas vazias antes de distribuir.",
     solved: "Spider resolvido!",
     solvedBody: "As oito sequências estão completas. Mais uma?",
-    hop: { start: "Organize do Rei ao Ás!", run: ["Sequência completa! Lá se vai!", "Croac, sequência pronta!"], stuck: "Hmm, distribua outra fileira ou desfaça." },
+    hop: {
+      start: "Organize do Rei ao Ás!",
+      run: ["Sequência completa! Lá se vai!", "Croac, sequência pronta!"],
+      stuck: "Hmm, distribua outra fileira ou desfaça.",
+    },
   },
   tr: {
+    teach: {
+      complete: "Bu, Papaz'dan As'a bir seriyi tamamlıyor, seri uçup gidiyor!",
+      uncover:
+        "Bunu taşıyınca kapalı bir kart açılıyor. Kartları açarak ihtiyacın olanları bulursun.",
+      clear:
+        "Bu bütün bir sütunu boşaltıyor. Boş sütunlar altın değerinde: oraya her kart ya da seri gider.",
+      suit: "Aynı türden yığınlar sonra birlikte taşınabilir, o yüzden elinden geldikçe tek türle diz.",
+      build:
+        "Seriyi bir büyük kartın üstüne koy. Böylece altındaki kart serbest kalır.",
+      empty:
+        "Boş sütunlar altın değerinde: altındaki karta ulaşmak için bu seriyi oraya koy.",
+      fill: "Boş sütun varken dağıtamazsın, önce oraya birkaç kart koy.",
+      deal: "İşe yarar hamle kalmadı, yeni bir sıra dağıt.",
+      stuck: "İşe yarar hamle kalmadı. Geri al'ı dene ve başka bir yol seç.",
+    },
     help: "Papaz'dan As'a doğru diz. Aynı türden seriler birlikte taşınır, tamamlanan seri masadan kalkar. Yeni sıra dağıtmak için desteye dokun.",
     suits: (n) => `${n} tür`,
     moves: "Hamle",
@@ -50,9 +126,29 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Dağıtmadan önce boş sütunları doldur.",
     solved: "Spider çözüldü!",
     solvedBody: "Sekiz serinin hepsi tamam. Yeni oyun?",
-    hop: { start: "Papaz'dan As'a sırala!", run: ["Seri tamam! Gidiyor!", "Vırak, seri bitti!"], stuck: "Hmm, yeni sıra dağıt ya da geri al." },
+    hop: {
+      start: "Papaz'dan As'a sırala!",
+      run: ["Seri tamam! Gidiyor!", "Vırak, seri bitti!"],
+      stuck: "Hmm, yeni sıra dağıt ya da geri al.",
+    },
   },
   fr: {
+    teach: {
+      complete: "Ceci termine une suite du Roi à l'As : elle s'envole !",
+      uncover:
+        "Déplacer ceci retourne une carte cachée. C'est en retournant les cartes qu'on trouve celles dont on a besoin.",
+      clear:
+        "Ceci vide une colonne entière. Les colonnes vides valent de l'or : n'importe quelle carte ou suite peut y aller.",
+      suit: "Les piles de même couleur pourront bouger ensemble plus tard, alors construisez dans une seule couleur quand vous pouvez.",
+      build:
+        "Posez la suite sur la carte juste au-dessus. La carte qu'elle couvrait devient libre.",
+      empty:
+        "Les colonnes vides valent de l'or : rangez cette suite là pour atteindre la carte en dessous.",
+      fill: "On ne peut pas distribuer avec une colonne vide, alors mettez-y d'abord quelques cartes.",
+      deal: "Plus rien d'utile, alors distribuez une nouvelle rangée.",
+      stuck:
+        "Plus aucun coup utile. Essayez Annuler et prenez un autre chemin.",
+    },
     help: "Descendez du Roi à l'As. Les suites de même couleur se déplacent ensemble, et une suite complète quitte la table. Touchez la pioche pour distribuer une rangée.",
     suits: (n) => (n === 1 ? "1 couleur" : `${n} couleurs`),
     moves: "Coups",
@@ -60,9 +156,30 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Remplissez toutes les colonnes vides avant de distribuer.",
     solved: "Spider réussi !",
     solvedBody: "Les huit suites sont complètes. Une autre partie ?",
-    hop: { start: "Du Roi à l'As, c'est parti !", run: ["Suite complète ! Et hop !", "Croâ, suite terminée !"], stuck: "Hmm, distribuez une rangée ou annulez." },
+    hop: {
+      start: "Du Roi à l'As, c'est parti !",
+      run: ["Suite complète ! Et hop !", "Croâ, suite terminée !"],
+      stuck: "Hmm, distribuez une rangée ou annulez.",
+    },
   },
   de: {
+    teach: {
+      complete:
+        "Das macht eine Folge vom König bis zum Ass voll – und weg fliegt sie!",
+      uncover:
+        "Wenn du das verschiebst, wird eine verdeckte Karte aufgedeckt. So findest du die Karten, die du brauchst.",
+      clear:
+        "Damit wird eine ganze Spalte leer. Leere Spalten sind Gold wert: Jede Karte oder Folge passt dorthin.",
+      suit: "Stapel in einer Farbe kannst du später zusammen bewegen, also baue möglichst in einer Farbe.",
+      build:
+        "Leg die Folge auf die Karte, die eins höher ist. Dann ist die Karte darunter frei.",
+      empty:
+        "Leere Spalten sind Gold wert: Parke diese Folge dort, um an die Karte darunter zu kommen.",
+      fill: "Mit einer leeren Spalte kannst du nicht geben, also leg zuerst ein paar Karten hinein.",
+      deal: "Nichts Nützliches mehr, also gib eine neue Reihe.",
+      stuck:
+        "Keine hilfreichen Züge mehr. Geh mit Zurück ein paar Schritte zurück und probier einen anderen Weg.",
+    },
     help: "Baue absteigend vom König zum Ass. Folgen in einer Farbe bewegen sich zusammen, eine volle Folge verlässt den Tisch. Tippe auf den Stapel, um eine Reihe zu geben.",
     suits: (n) => (n === 1 ? "1 Farbe" : `${n} Farben`),
     moves: "Züge",
@@ -70,6 +187,10 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     dealBlocked: "Fülle alle leeren Spalten, bevor du gibst.",
     solved: "Spider gelöst!",
     solvedBody: "Alle acht Folgen sind fertig. Noch eine Runde?",
-    hop: { start: "Vom König bis zum Ass!", run: ["Volle Folge! Weg damit!", "Quak, Folge fertig!"], stuck: "Hmm, gib eine neue Reihe oder geh zurück." },
+    hop: {
+      start: "Vom König bis zum Ass!",
+      run: ["Volle Folge! Weg damit!", "Quak, Folge fertig!"],
+      stuck: "Hmm, gib eine neue Reihe oder geh zurück.",
+    },
   },
 };

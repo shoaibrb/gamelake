@@ -1,29 +1,68 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
-import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import {
+  ClockIcon,
+  GameShell,
+  Stat,
+  StarIcon,
+  type EndCard,
+} from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { aliveMask, canMatch, deal, freeMask, moves, remaining, remove, shuffle, type Difficulty, type State } from "./engine";
+import {
+  aliveMask,
+  canMatch,
+  deal,
+  freeMask,
+  moves,
+  remaining,
+  remove,
+  shuffle,
+  teach,
+  type Difficulty,
+  type State,
+} from "./engine";
 import { mjStrings } from "./strings";
 import { TileFace, tileName } from "./Tile";
 import s from "./mahjong.module.css";
 
 type Mode = Difficulty | "daily";
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
-const PAR: Record<Mode, number> = { easy: 150, medium: 260, hard: 380, daily: 260 };
+const PAR: Record<Mode, number> = {
+  easy: 150,
+  medium: 260,
+  hard: 380,
+  daily: 260,
+};
 const SAVE = "gl-mj-save";
 
-type Save = { mode: Mode; day: string | null; state: State; history: State[]; score: number; elapsed: number; shuffles: number };
+type Save = {
+  mode: Mode;
+  day: string | null;
+  state: State;
+  history: State[];
+  score: number;
+  elapsed: number;
+  shuffles: number;
+};
 
-const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+const fmt = (sec: number) =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 function store<T>(k: string, v?: T | null): T | null {
   try {
     if (v === undefined) {
@@ -46,6 +85,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
   const [history, setHistory] = useState<State[]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [hintPair, setHintPair] = useState<[number, number] | null>(null);
+  const [lesson, setLesson] = useState<string | null>(null);
   const [shake, setShake] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -73,13 +113,17 @@ export function Mahjong({ locale }: { locale: Locale }) {
   const begin = useCallback(
     (m: Mode) => {
       const d: Difficulty = m === "daily" ? "medium" : m;
-      const seed = m === "daily" ? hashSeed(`mj-${todayKey()}`) : Math.floor(Math.random() * 2 ** 31);
+      const seed =
+        m === "daily"
+          ? hashSeed(`mj-${todayKey()}`)
+          : Math.floor(Math.random() * 2 ** 31);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
       setState(deal(d, seed));
       setHistory([]);
       setSel(null);
       setHintPair(null);
+      setLesson(null);
       setScore(0);
       setCombo(0);
       setElapsed(0);
@@ -104,28 +148,50 @@ export function Mahjong({ locale }: { locale: Locale }) {
       setScore(sv.score);
       setElapsed(sv.elapsed);
       setShuffles(sv.shuffles);
-      setStatus(remaining(sv.state) < sv.state.slots.length ? "playing" : "ready");
+      setStatus(
+        remaining(sv.state) < sv.state.slots.length ? "playing" : "ready",
+      );
     } else begin("easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (status !== "playing") return;
-    const id = setInterval(() => !document.hidden && setElapsed((e) => e + 1), 1000);
+    const id = setInterval(
+      () => !document.hidden && setElapsed((e) => e + 1),
+      1000,
+    );
     return () => clearInterval(id);
   }, [status]);
 
   useEffect(() => {
     if (!state || status === "won") return;
-    store<Save>(SAVE, { mode, day: day.current, state, history: history.slice(-40), score, elapsed, shuffles });
+    store<Save>(SAVE, {
+      mode,
+      day: day.current,
+      state,
+      history: history.slice(-40),
+      score,
+      elapsed,
+      shuffles,
+    });
   }, [state, history, score, elapsed, shuffles, mode, status]);
 
-  const free = useMemo(() => (state ? freeMask(state.slots, aliveMask(state)) : []), [state]);
+  const free = useMemo(
+    () => (state ? freeMask(state.slots, aliveMask(state)) : []),
+    [state],
+  );
   const available = useMemo(() => (state ? moves(state) : []), [state]);
 
   // tell the player when they're stuck
   useEffect(() => {
-    if (state && status !== "won" && remaining(state) > 0 && available.length === 0) say("nervous", t.hop.stuck);
+    if (
+      state &&
+      status !== "won" &&
+      remaining(state) > 0 &&
+      available.length === 0
+    )
+      say("nervous", t.hop.stuck);
   }, [available, state, status, say, t.hop.stuck]);
 
   const finish = useCallback(
@@ -135,7 +201,8 @@ export function Mahjong({ locale }: { locale: Locale }) {
       const time = Math.max(1, elapsed);
       const bonus = Math.max(0, Math.round((PAR[mode] * 2 - time) * 3));
       const total = Math.max(0, (fScore + bonus - shuffles * 50) * MULT[mode]);
-      const stars = time <= PAR[mode] && shuffles === 0 ? 3 : time <= PAR[mode] * 2 ? 2 : 1;
+      const stars =
+        time <= PAR[mode] && shuffles === 0 ? 3 : time <= PAR[mode] * 2 ? 2 : 1;
       const key = `gl-mj-best-${mode}`;
       const prev = store<number>(key);
       const newBest = prev === null || time < prev;
@@ -145,7 +212,12 @@ export function Mahjong({ locale }: { locale: Locale }) {
         setDailyDone(true);
       }
       const p = profile ?? loadProfile();
-      const r = recordGame(p, { won: true, score: total, difficulty: `mahjong-${mode === "daily" ? "medium" : mode}`, daily: mode === "daily" ? todayKey() : null });
+      const r = recordGame(p, {
+        won: true,
+        score: total,
+        difficulty: `mahjong-${mode === "daily" ? "medium" : mode}`,
+        daily: mode === "daily" ? todayKey() : null,
+      });
       setProfile({ ...p });
       say("win", "Ribbit! 🀄🎉");
       setTimeout(() => {
@@ -169,7 +241,10 @@ export function Mahjong({ locale }: { locale: Locale }) {
             hats: r.newHats,
             leveled: r.leveledUp,
             newBest,
-            primary: { label: c.playAgain, onClick: () => begin(mode === "daily" ? "easy" : mode) },
+            primary: {
+              label: c.playAgain,
+              onClick: () => begin(mode === "daily" ? "easy" : mode),
+            },
           }),
         1300,
       );
@@ -183,13 +258,15 @@ export function Mahjong({ locale }: { locale: Locale }) {
     if (!el || !st) return { x: 0, y: 0 };
     const a = el.getBoundingClientRect();
     const b = st.getBoundingClientRect();
-    return { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2 };
+    return {
+      x: a.left - b.left + a.width / 2,
+      y: a.top - b.top + a.height / 2,
+    };
   };
 
   const tap = (i: number) => {
     if (!state || status === "won" || state.kinds[i] === null) return;
     unlock();
-    setHintPair(null);
     if (!free[i]) {
       setShake(i);
       setTimeout(() => setShake(null), 400);
@@ -205,7 +282,8 @@ export function Mahjong({ locale }: { locale: Locale }) {
     }
     if (canMatch(state, sel, i)) {
       const now = performance.now();
-      const nCombo = now - lastMatch.current < 4000 ? Math.min(5, combo + 1) : 1;
+      const nCombo =
+        now - lastMatch.current < 4000 ? Math.min(5, combo + 1) : 1;
       lastMatch.current = now;
       const gain = 10 * nCombo;
       const a = centerOf(sel);
@@ -216,12 +294,23 @@ export function Mahjong({ locale }: { locale: Locale }) {
       setHistory((h) => [...h.slice(-39), state]);
       setState(next);
       setSel(null);
+      setHintPair(null);
+      setLesson(null);
       setCombo(nCombo);
       setScore(score + gain);
       if (status === "ready") setStatus("playing");
       sfx.pop();
       haptic(8);
-      if (nCombo >= 3 || Math.random() < 0.2) say("happy", t.hop.nice[Math.min(t.hop.nice.length - 1, nCombo >= 3 ? 2 : Math.floor(Math.random() * 2))]);
+      if (nCombo >= 3 || Math.random() < 0.2)
+        say(
+          "happy",
+          t.hop.nice[
+            Math.min(
+              t.hop.nice.length - 1,
+              nCombo >= 3 ? 2 : Math.floor(Math.random() * 2),
+            )
+          ],
+        );
       if (!remaining(next)) finish(score + gain);
     } else {
       setSel(i);
@@ -234,6 +323,8 @@ export function Mahjong({ locale }: { locale: Locale }) {
     setState(history[history.length - 1]);
     setHistory((h) => h.slice(0, -1));
     setSel(null);
+    setHintPair(null);
+    setLesson(null);
     setScore((x) => Math.max(0, x - 10));
     sfx.unflag();
   };
@@ -248,15 +339,27 @@ export function Mahjong({ locale }: { locale: Locale }) {
     setHistory((h) => [...h.slice(-39), state]);
     setState(next);
     setSel(null);
+    setHintPair(null);
+    setLesson(null);
     setShuffles((n) => n + 1);
     sfx.cascade(8);
     say("think", t.hop.start);
   };
 
-  const hint = () => {
-    if (!available.length) return say("nervous", t.hop.stuck);
-    setHintPair(available[Math.floor(Math.random() * available.length)]);
+  // "Teach me": Hop lights up the pair a careful player would take and says why.
+  const useTeach = () => {
+    if (!state || status === "won") return;
+    const l = teach(state);
+    const text = l.kind === "frees" ? t.teach.frees(l.n ?? 1) : t.teach[l.kind];
+    setLesson(text);
+    setHintPair(l.pair);
+    say(l.pair ? "think" : "nervous", text);
+    if (!l.pair) return;
+    sfx.flag();
     setScore((x) => Math.max(0, x - 5));
+    tileEls.current
+      .get(l.pair[0])
+      ?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
 
   // ---- geometry ----
@@ -270,7 +373,11 @@ export function Mahjong({ locale }: { locale: Locale }) {
     const availH = Math.max(360, size.avail - (phone ? 440 : 280));
     // tile width from the space we have, both ways; a tile is 1.3 times as tall as wide
     const depthK = 0.14;
-    let tw = Math.min((W - 8) / (cols + layers * depthK + 0.12), availH / ((rows + layers * depthK) * 1.3 + 0.12), 70);
+    let tw = Math.min(
+      (W - 8) / (cols + layers * depthK + 0.12),
+      availH / ((rows + layers * depthK) * 1.3 + 0.12),
+      70,
+    );
     tw = Math.floor(tw);
     const th = Math.round(tw * 1.3);
     const dz = Math.round(tw * depthK);
@@ -314,18 +421,36 @@ export function Mahjong({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={Math.round(((state.slots.length - left) / state.slots.length) * 100)}
+      progress={Math.round(
+        ((state.slots.length - left) / state.slots.length) * 100,
+      )}
       end={end}
       help={t.help}
+      lesson={lesson}
       below={
         <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={undo}
+            disabled={!history.length || status === "won"}
+          >
             ↶ {t.undo}
           </button>
-          <button type="button" className={sh.btn} onClick={hint} disabled={status === "won"}>
-            💡 {c.hintBtn}
+          <button
+            type="button"
+            className={sh.btn}
+            onClick={useTeach}
+            disabled={status === "won"}
+          >
+            🐸 {c.teachBtn}
           </button>
-          <button type="button" className={`${sh.btn} ${available.length === 0 && left ? s.glow : ""}`} onClick={doShuffle} disabled={status === "won" || !left}>
+          <button
+            type="button"
+            className={`${sh.btn} ${(available.length === 0 || lesson === t.teach.lost) && left ? s.glow : ""}`}
+            onClick={doShuffle}
+            disabled={status === "won" || !left}
+          >
             🔀 {t.shuffle}
           </button>
         </div>
@@ -333,19 +458,35 @@ export function Mahjong({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
-          <div className={s.board} style={{ width: geo.width, height: geo.height, "--tw": `${geo.tw}px`, "--th": `${geo.th}px` } as CSSProperties} role="group" aria-label="Mahjong">
+          <div
+            className={s.board}
+            style={
+              {
+                width: geo.width,
+                height: geo.height,
+                "--tw": `${geo.tw}px`,
+                "--th": `${geo.th}px`,
+              } as CSSProperties
+            }
+            role="group"
+            aria-label="Mahjong"
+          >
             {state.slots.map((p, i) => {
               const k = state.kinds[i];
               const gone = k === null;
               // higher layers sit up and to the left, so their sides show
-              const x = 4 + (geo.layers - 1) * geo.dz + p.x * geo.tw - p.z * geo.dz;
-              const y = 4 + (geo.layers - 1) * geo.dz + p.y * geo.th - p.z * geo.dz;
+              const x =
+                4 + (geo.layers - 1) * geo.dz + p.x * geo.tw - p.z * geo.dz;
+              const y =
+                4 + (geo.layers - 1) * geo.dz + p.y * geo.th - p.z * geo.dz;
               const z = p.z * 1000 + (geo.rows - p.y) * 30 + (geo.cols - p.x);
               const cls = [
                 s.tile,
                 gone ? s.gone : "",
                 sel === i ? s.sel : "",
-                hintPair && (hintPair[0] === i || hintPair[1] === i) ? s.hint : "",
+                hintPair && (hintPair[0] === i || hintPair[1] === i)
+                  ? s.hint
+                  : "",
                 shake === i ? s.shake : "",
                 showBlocked && !gone && !free[i] ? s.blocked : "",
               ].join(" ");
@@ -358,7 +499,10 @@ export function Mahjong({ locale }: { locale: Locale }) {
                   }}
                   type="button"
                   className={cls}
-                  style={{ transform: `translate3d(${x}px, ${y}px, 0)`, zIndex: z }}
+                  style={{
+                    transform: `translate3d(${x}px, ${y}px, 0)`,
+                    zIndex: z,
+                  }}
                   onClick={() => tap(i)}
                   aria-label={gone ? undefined : tileName(k!)}
                   tabIndex={gone ? -1 : 0}
