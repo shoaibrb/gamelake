@@ -50,7 +50,7 @@ const en: LegalSet = {
       },
       {
         heading: "Who runs GameLake",
-        body: ["GameLake (gamelake.com) is operated by Shoaib Anjum, who is responsible for the data described here. Contact: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) is operated by Escenders (escenders.com), which is responsible for the data described here. Contact: hello@gamelake.com."],
       },
       {
         heading: "What is stored on your device",

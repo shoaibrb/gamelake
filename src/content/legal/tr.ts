@@ -50,7 +50,7 @@ const tr: LegalSet = {
       },
       {
         heading: "GameLake'i kim işletiyor",
-        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan Shoaib Anjum tarafından işletilmektedir. İletişim: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan Escenders (escenders.com) tarafından işletilmektedir. İletişim: hello@gamelake.com."],
       },
       {
         heading: "Cihazınızda neler saklanır",

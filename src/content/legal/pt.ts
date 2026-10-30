@@ -50,7 +50,7 @@ const pt: LegalSet = {
       },
       {
         heading: "Quem administra o GameLake",
-        body: ["O GameLake (gamelake.com) é operado por Shoaib Anjum, responsável pelos dados descritos aqui. Contato: hello@gamelake.com."],
+        body: ["O GameLake (gamelake.com) é operado pela Escenders (escenders.com), responsável pelos dados descritos aqui. Contato: hello@gamelake.com."],
       },
       {
         heading: "O que fica armazenado no seu dispositivo",

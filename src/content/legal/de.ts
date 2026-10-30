@@ -50,7 +50,7 @@ const de: LegalSet = {
       },
       {
         heading: "Wer GameLake betreibt",
-        body: ["GameLake (gamelake.com) wird von Shoaib Anjum betrieben, der für die hier beschriebenen Daten verantwortlich ist. Kontakt: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) wird von Escenders (escenders.com) betrieben, das für die hier beschriebenen Daten verantwortlich ist. Kontakt: hello@gamelake.com."],
       },
       {
         heading: "Was auf deinem Gerät gespeichert wird",
