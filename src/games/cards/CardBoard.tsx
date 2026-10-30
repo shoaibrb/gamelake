@@ -130,6 +130,19 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
   const prevUp = useRef(new Map<Card, boolean>());
   const drag = useRef<{ pile: string; index: number; ids: Card[]; sx: number; sy: number; moved: boolean; pid: number } | null>(null);
   const board = useRef<HTMLDivElement>(null);
+  const lastSize = useRef(`${cw}x${ch}`);
+
+  // when the table is resized, cards should jump to their new places, not glide
+  useLayoutEffect(() => {
+    const key = `${cw}x${ch}`;
+    if (key === lastSize.current) return;
+    lastSize.current = key;
+    const el = board.current;
+    if (!el) return;
+    el.classList.add(s.still);
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove(s.still)));
+    return () => cancelAnimationFrame(id);
+  }, [cw, ch]);
 
   // quick flip animation when a card turns face up
   useLayoutEffect(() => {

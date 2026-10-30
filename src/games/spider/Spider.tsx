@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
+import { useTableSize } from "../cards/useTableSize";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
@@ -55,8 +56,8 @@ export function Spider({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const [hintCards, setHintCards] = useState<number[]>([]);
-  const [size, setSize] = useState({ w: 0, avail: 600 });
   const wrap = useRef<HTMLDivElement>(null);
+  const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
   const day = useRef<string | null>(null);
@@ -103,19 +104,6 @@ export function Spider({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const measure = () => setSize({ w: el.clientWidth, avail: window.innerHeight });
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    window.addEventListener("resize", measure);
-    return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [!!state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (status !== "playing") return;

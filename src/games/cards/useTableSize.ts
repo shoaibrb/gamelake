@@ -1,0 +1,36 @@
+"use client";
+
+import { useEffect, useRef, useState, type RefObject } from "react";
+
+/**
+ * Width of the card table and the screen height it may use. On phones the
+ * browser bar grows and shrinks while you play, which changes the window
+ * height; reacting to that would re-size the table on every touch, so height
+ * changes only count when the width changes too, or when they're large
+ * (rotating the phone, resizing a desktop window).
+ */
+export function useTableSize(ref: RefObject<HTMLElement | null>, ready: boolean) {
+  const [size, setSize] = useState({ w: 0, avail: 600 });
+  const last = useRef({ w: 0, avail: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const w = el.clientWidth;
+      const h = window.innerHeight;
+      const prev = last.current;
+      if (w === prev.w && Math.abs(h - prev.avail) < 150) return;
+      last.current = { w, avail: h };
+      setSize({ w, avail: h });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [ref, ready]);
+  return size;
+}
