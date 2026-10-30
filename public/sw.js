@@ -1,25 +1,44 @@
 /* GameLake service worker: makes the site installable and keeps visited pages
-   playable offline. Network first for pages (so updates arrive right away),
-   cache first for built assets (they are content-hashed). */
-const VERSION = "gl-v2";
+   playable offline.
+   - Pages (navigations): network first, falling back to the last copy.
+   - Built files under /_next/static: cache first. They are content-hashed and
+     never change, and older ones are kept so a page that was opened before a
+     new release can still load what it needs (no "Application error").
+   - Everything else (page data .txt / ?_rsc requests, the API, admin) is left
+     to the network and never stored. */
+const PAGES = "gl-pages-v3";
+const ASSETS = "gl-assets";
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(PAGES).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
+  // drop old page caches only; the asset cache is shared across releases
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== PAGES && k !== ASSETS && k !== "gl-push").map((k) => caches.delete(k))))
+      .then(trimAssets)
+      .then(() => self.clients.claim()),
   );
 });
 
+/** Keep the asset cache from growing forever: at most 400 files. */
+function trimAssets() {
+  return caches.open(ASSETS).then((c) =>
+    c.keys().then((keys) => Promise.all(keys.slice(0, Math.max(0, keys.length - 400)).map((k) => c.delete(k)))),
+  );
+}
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // never keep account data, scores or the admin page on the device
+  if (url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
+
   const isAsset = url.pathname.startsWith("/_next/static/") || /\.(png|webp|svg|woff2?)$/.test(url.pathname);
   if (isAsset) {
     e.respondWith(
@@ -27,19 +46,26 @@ self.addEventListener("fetch", (e) => {
         (hit) =>
           hit ||
           fetch(req).then((res) => {
-            const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put(req, copy));
+            if (res.ok) {
+              const copy = res.clone();
+              caches.open(ASSETS).then((c) => c.put(req, copy));
+            }
             return res;
           }),
       ),
     );
     return;
   }
+
+  // only real page loads are cached; page data for in-app navigation goes straight to the network
+  if (req.mode !== "navigate") return;
   e.respondWith(
     fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(VERSION).then((c) => c.put(req, copy));
+        if (res.ok && (res.headers.get("content-type") || "").includes("text/html")) {
+          const copy = res.clone();
+          caches.open(PAGES).then((c) => c.put(req, copy));
+        }
         return res;
       })
       .catch(() => caches.match(req).then((hit) => hit || caches.match("/"))),
