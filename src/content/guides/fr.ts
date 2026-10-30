@@ -311,6 +311,32 @@ const fr: GuideSet = {
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
       ],
     },
+    reversi: {
+      intro:
+        "Jouez au Reversi gratuitement en ligne contre Hop la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hop, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi.",
+      howTo: [
+        "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hop joue les fleurs de lotus roses.",
+        "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hop entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
+        "Tous les pions encerclés se retournent à votre couleur, dans toutes les directions à la fois. Un seul coup peut retourner plusieurs lignes.",
+        "Si vous n'avez aucun coup possible, vous passez et Hop rejoue. La partie se termine quand plus personne ne peut jouer, en général quand le plateau est plein.",
+        "Celui qui a le plus de pions à la fin gagne. Choisissez Facile, Moyen ou Difficile, ou 2 joueurs sur le même appareil, et touchez Apprends-moi dès que vous voulez un conseil.",
+      ],
+      tips: [
+        "Prenez les coins. Un pion dans un coin ne peut jamais être retourné et vous aide à tenir les bords voisins.",
+        "Évitez les cases juste à côté d'un coin vide, surtout celle en diagonale. Y jouer offre souvent le coin à l'adversaire.",
+        "Ne retournez pas un maximum de pions en début de partie. Moins de pions signifie souvent moins de coups pour l'adversaire, et c'est en manquant de bons coups qu'on perd.",
+        "Comptez les réponses de l'adversaire avant de jouer : un coup qui ne lui laisse qu'un ou deux choix est souvent excellent.",
+        "Méfiez-vous des bords. Un pion sûr sur le bord est bon, mais un pion qu'on peut encercler des deux côtés est un cadeau.",
+      ],
+      faq: [
+        ["Quelles sont les règles du Reversi ?", "Deux joueurs posent à tour de rôle des pions sur un plateau de 8×8 qui commence avec quatre pions au centre. Chaque coup doit encercler au moins une ligne droite de pions adverses entre le nouveau pion et un autre des vôtres ; les pions encerclés prennent votre couleur. Si vous ne pouvez pas jouer, vous passez, et quand plus personne ne peut jouer, celui qui a le plus de pions gagne."],
+        ["Comment gagner au Reversi ?", "Prenez les coins, évitez les cases voisines des coins vides et laissez l'adversaire à court de bons coups. Avoir beaucoup de pions en milieu de partie compte bien moins que tenir les coins et jouer les derniers bons coups."],
+        ["Le Reversi, c'est la même chose qu'Othello ?", "Othello est une marque déposée du même jeu. Ici, on joue avec les règles standard : le même plateau de 8×8, les mêmes quatre pions de départ et la même règle de retournement."],
+        ["Que se passe-t-il si on ne peut pas jouer au Reversi ?", "Vous passez votre tour et l'adversaire rejoue. Si aucun des deux ne peut jouer, la partie s'arrête et on compte les pions."],
+        ["Hop est-il fort ?", "En Facile, il fait beaucoup d'erreurs et laisse souvent filer des coins ; en Moyen, il anticipe deux coups ; en Difficile, cinq, et il joue parfaitement les dix dernières cases."],
+        ["Le Reversi est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
     chess: {
       intro:
         "Jouez aux échecs gratuitement en ligne contre Hop, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion.",
