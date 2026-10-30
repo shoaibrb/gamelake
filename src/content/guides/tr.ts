@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    wordguess: {
+      intro:
+        "Kelime Tahmin'i ücretsiz oyna: gizli 5 harfli kelimeyi 6 denemede bul, her tahminden sonra renkli ipuçları al. Her gün yeni bir günün kelimesi ve sınırsız pratik oyunu.",
+      howTo: [
+        "Ekrandaki klavyeyle (ya da bilgisayar klavyenle) 5 harfli gerçek bir kelime yaz ve Gir'e bas.",
+        "Her kare renk değiştirir: turuncu harfin doğru yerde olduğunu, turkuaz (küçük bir noktayla) harfin kelimede olduğunu ama başka yerde durduğunu, koyu ise harfin kelimede olmadığını gösterir.",
+        "Bu ipuçlarını bir sonraki tahmininde kullan. Kelimeyi bulmak için 6 hakkın var.",
+        "Türkçe harflerin hepsi ayrı sayılır: I ile İ, O ile Ö, U ile Ü, C ile Ç, S ile Ş ve G ile Ğ farklı harflerdir.",
+        "Günün kelimesi herkes için aynıdır ve her gün değişir. Kolay, Orta ve Zor istediğin kadar oynayabileceğin pratik oyunlarıdır. Zor'da bulduğun bütün ipuçlarını yeniden kullanmalısın.",
+      ],
+      tips: [
+        "Beş farklı ve sık kullanılan harften oluşan bir kelimeyle başla: KALEM, SAKİN ya da DERİN gibi.",
+        "İkinci tahminde koyu çıkan harfleri tekrar etme, yeni harfler dene.",
+        "A, E ve İ çok sık geçer; bunları erken öğrenmeye çalış.",
+        "Takıldın mı? Öğret düğmesine bas (Kolay ve Orta): Hop ne bildiğini anlatır ve bütün ipuçlarına uyan bir kelime önerir.",
+      ],
+      faq: [
+        ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme ve hesap gerekmez."],
+        ["Günün kelimesi ne zaman değişir?", "Senin saatine göre gece yarısı. Türkçe oynayan herkes aynı kelimeyi alır; sonucunu Paylaş düğmesiyle arkadaşlarınla karşılaştırabilirsin."],
+        ["Renkler ne anlama geliyor?", "Turuncu: doğru harf, doğru yer. Noktalı turkuaz: harf kelimede var ama başka yerde. Koyu: harf kelimede yok."],
+        ["I ile İ aynı harf mi?", "Hayır. Türkçede I ve İ ayrı harflerdir; klavyede ikisi de vardır. Bilgisayar klavyesinde i tuşu İ, ı tuşu I yazar."],
+      ],
+    },
     battleship: {
       intro:
         "Amiral Battı'yı kurbağa Hop'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu.",

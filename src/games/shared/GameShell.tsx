@@ -40,6 +40,8 @@ export type EndCard = {
   hats: Hat[];
   leveled: boolean;
   newBest?: boolean;
+  /** Spoiler-free text to share instead of the title + numbers (e.g. a grid of coloured squares). */
+  share?: string;
   primary: { label: string; onClick: () => void };
   secondary?: { label: string; onClick: () => void };
 };
@@ -451,7 +453,7 @@ function ShareButton({
         ? "🏆 "
         : "";
     const numbers = end.cells.map((c) => `${c.label} ${c.value}`).join(" · ");
-    const text = `🐸 GameLake · ${game} · ${modeLabel}\n${end.title}\n${stars}${numbers}`;
+    const text = `🐸 GameLake · ${game} · ${modeLabel}\n${end.share ?? `${end.title}\n${stars}${numbers}`}`;
     try {
       if (
         navigator.share &&

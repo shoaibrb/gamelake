@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    wordguess: {
+      intro:
+        "Spiele Wörter raten kostenlos: Finde das geheime Wort mit 5 Buchstaben in 6 Versuchen, mit Farbhinweisen nach jedem Tipp. Jeden Tag ein neues Tageswort und Trainingsrunden, so oft du willst.",
+      howTo: [
+        "Tippe ein echtes Wort mit 5 Buchstaben auf der Bildschirmtastatur (oder deiner Tastatur) und drücke Enter.",
+        "Jedes Feld bekommt eine Farbe: Orange heißt, der Buchstabe steht richtig, Türkis (mit kleinem Punkt) heißt, er ist im Wort, aber an anderer Stelle, und Dunkel heißt, er kommt nicht vor.",
+        "Nutze die Hinweise für den nächsten Versuch. Du hast 6 Versuche.",
+        "Ä, Ö und Ü sind eigene Buchstaben (BÄUME ist nicht BAUME). Wörter mit ß kommen nicht vor.",
+        "Das Tageswort ist für alle gleich und wechselt jeden Tag. Leicht, Mittel und Schwer sind Trainingsrunden, die du beliebig oft spielen kannst. Bei Schwer musst du alle gefundenen Hinweise wieder verwenden.",
+      ],
+      tips: [
+        "Starte mit einem Wort aus fünf verschiedenen, häufigen Buchstaben, zum Beispiel RASEN, STERN oder ADLER.",
+        "Probier beim zweiten Versuch neue Buchstaben, statt dunkle zu wiederholen.",
+        "E, N, R und S kommen in deutschen Wörtern sehr oft vor: finde sie früh.",
+        "Festgefahren? Tippe auf Zeig's mir (Leicht und Mittel): Hop erklärt, was du schon weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt.",
+      ],
+      faq: [
+        ["Ist das Spiel kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Wann wechselt das Tageswort?", "Um Mitternacht nach deiner Ortszeit. Alle, die auf Deutsch spielen, bekommen dasselbe Wort, also kannst du dein Ergebnis mit Teilen vergleichen."],
+        ["Was bedeuten die Farben?", "Orange: richtiger Buchstabe am richtigen Platz. Türkis mit Punkt: Der Buchstabe ist im Wort, aber woanders. Dunkel: nicht im Wort."],
+        ["Zählen Umlaute als eigene Buchstaben?", "Ja. Ä, Ö und Ü sind eigene Tasten und eigene Buchstaben. Ein A im Tipp passt also nicht auf ein Ä im Lösungswort."],
+      ],
+    },
     battleship: {
       intro:
         "Schiffe versenken kostenlos online spielen, gegen Hop, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy.",

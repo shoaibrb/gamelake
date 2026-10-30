@@ -1,0 +1,805 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
+import type { Locale } from "@/lib/i18n";
+import { useTableSize } from "../cards/useTableSize";
+import { dailyNumber, todayKey } from "../minesweeper/engine";
+import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { chrome } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, sfx, unlock } from "../shared/sfx";
+import sh from "../shared/shell.module.css";
+import {
+  LEN,
+  ROWS,
+  dailyAnswer,
+  hardModeMiss,
+  isWin,
+  keyStates,
+  keyboards,
+  knowledge,
+  letters,
+  normalizeKey,
+  randomAnswer,
+  score,
+  suggest,
+  type Mark,
+  type Row,
+} from "./engine";
+import { wgStrings } from "./strings";
+import s from "./wordguess.module.css";
+
+type Mode = "easy" | "medium" | "hard" | "daily";
+type Status = "playing" | "won" | "lost";
+/** Practice game in progress (one slot per language). */
+type Save = {
+  mode: Mode;
+  answer: string;
+  rows: string[];
+  hints: number[];
+  teaches: number;
+};
+/** Today's daily, per language: guesses so far and, once finished, the result. */
+type DailySave = {
+  rows: string[];
+  done?: boolean;
+  won?: boolean;
+  xp?: number;
+  hats?: number;
+};
+
+const FLIP = 280; // ms between tiles turning over
+const BONUS: Record<Mode, number> = {
+  easy: 0,
+  medium: 50,
+  hard: 150,
+  daily: 100,
+};
+const SQUARE: Record<Mark, string> = {
+  correct: "🟧",
+  present: "🟦",
+  absent: "⬛",
+};
+
+/** Word lists are split per language and loaded only when the game opens. */
+const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
+  en: () => import("./words/en.answers.json"),
+  es: () => import("./words/es.answers.json"),
+  pt: () => import("./words/pt.answers.json"),
+  tr: () => import("./words/tr.answers.json"),
+  fr: () => import("./words/fr.answers.json"),
+  de: () => import("./words/de.answers.json"),
+};
+const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
+  en: () => import("./words/en.valid.json"),
+  es: () => import("./words/es.valid.json"),
+  pt: () => import("./words/pt.valid.json"),
+  tr: () => import("./words/tr.valid.json"),
+  fr: () => import("./words/fr.valid.json"),
+  de: () => import("./words/de.valid.json"),
+};
+
+function store<T>(k: string, v?: T | null): T | null {
+  try {
+    if (v === undefined) {
+      const raw = localStorage.getItem(k);
+      return raw ? (JSON.parse(raw) as T) : null;
+    }
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+  return null;
+}
+
+const saveKey = (l: Locale) => `gl-wg-save-${l}`;
+const dailyKey = (l: Locale) => `gl-wg-daily-${l}-${todayKey()}`;
+
+const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
+
+export function WordGuess({ locale }: { locale: Locale }) {
+  const c = chrome(locale);
+  const t = wgStrings[locale];
+
+  const [answers, setAnswers] = useState<string[] | null>(null);
+  const valid = useRef<Set<string> | null>(null);
+  const [mode, setMode] = useState<Mode>("daily");
+  const [answer, setAnswer] = useState("");
+  const [rows, setRows] = useState<Row[]>([]);
+  const [cur, setCur] = useState<string[]>([]);
+  const [status, setStatus] = useState<Status>("playing");
+  /** Rows whose colours are already showing (the newest one flips first). */
+  const [shown, setShown] = useState(0);
+  const [flipping, setFlipping] = useState(false);
+  const [bounce, setBounce] = useState(false);
+  const [shakeN, setShakeN] = useState(0);
+  const [toast, setToast] = useState<{ text: string; n: number } | null>(null);
+  const [hints, setHints] = useState<number[]>([]);
+  const [teaches, setTeaches] = useState(0);
+  const [lesson, setLesson] = useState<{
+    text: string;
+    word: string;
+    fresh: string[];
+  } | null>(null);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.hop.start);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [dailyDone, setDailyDone] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const size = useTableSize(wrap, !!answers && !!answer);
+  const stage = useRef<HTMLDivElement>(null);
+  const tiles = useRef<(HTMLSpanElement | null)[]>([]);
+  const particles = useRef<ParticlesHandle>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(setTimeout(fn, ms));
+  };
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+  useEffect(() => () => clearTimers(), []);
+
+  const say = useCallback((m: Mood, q: string) => {
+    setMood(m);
+    setQuip(q);
+  }, []);
+
+  const flash = useCallback((text: string) => {
+    setToast({ text, n: Date.now() });
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 1600);
+  }, []);
+
+  const untilTomorrow = () => {
+    const now = new Date();
+    const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const mins = Math.max(
+      1,
+      Math.ceil((next.getTime() - now.getTime()) / 60000),
+    );
+    return t.dailyDone(Math.floor(mins / 60), mins % 60);
+  };
+
+  const grid = (rs: Row[], won: boolean) =>
+    `${won ? rs.length : "X"}/${ROWS}\n${rs.map((r) => r.marks.map((m) => SQUARE[m]).join("")).join("\n")}`;
+
+  const endCard = useCallback(
+    (
+      m: Mode,
+      ans: string,
+      rs: Row[],
+      won: boolean,
+      xp: number,
+      hats: Profile["hats"],
+      leveled: boolean,
+      p: Profile | null,
+    ): EndCard => {
+      const n = rs.length;
+      return {
+        result: won ? "won" : "lost",
+        title: won ? t.wonTitles[Math.min(n, ROWS) - 1] : t.lostTitle,
+        body: won ? t.wonBody(n) : t.lostBody(ans),
+        stars: won ? (n <= 3 ? 3 : n <= 5 ? 2 : 1) : undefined,
+        cells: [
+          { label: t.guesses, value: won ? `${n}/${ROWS}` : `X/${ROWS}` },
+          { label: t.word, value: ans },
+          m === "daily"
+            ? { label: t.streak, value: String(p?.dailyStreak ?? 0) }
+            : { label: c.streak, value: String(p?.streak ?? 0) },
+        ],
+        share: grid(rs, won),
+        xp,
+        hats,
+        leveled,
+        primary:
+          m === "daily"
+            ? {
+                label: t.practice,
+                onClick: () => beginRef.current("medium", true),
+              }
+            : { label: c.playAgain, onClick: () => beginRef.current(m, true) },
+      };
+    },
+    [t, c],
+  );
+
+  const toRows = useCallback(
+    (ws: string[], ans: string): Row[] =>
+      ws.map((w) => ({ word: w, marks: score(w, ans) })),
+    [],
+  );
+
+  const begin = useCallback(
+    (m: Mode, fresh = false) => {
+      if (!answers) return;
+      clearTimers();
+      setMode(m);
+      setCur([]);
+      setLesson(null);
+      setEnd(null);
+      setBounce(false);
+      setFlipping(false);
+      setToast(null);
+      if (m === "daily") {
+        const ans = dailyAnswer(answers, locale, dailyNumber());
+        const d = store<DailySave>(dailyKey(locale));
+        const rs = toRows(d?.rows ?? [], ans);
+        setAnswer(ans);
+        setRows(rs);
+        setShown(rs.length);
+        setHints([]);
+        setTeaches(0);
+        if (d?.done) {
+          const won = !!d.won;
+          setStatus(won ? "won" : "lost");
+          say(won ? "win" : "idle", untilTomorrow());
+          const p = loadProfile();
+          setEnd(endCard("daily", ans, rs, won, d.xp ?? 0, [], false, p));
+        } else {
+          setStatus("playing");
+          say("idle", `${c.dailyTitle(dailyNumber())}: ${t.hop.start}`);
+        }
+        return;
+      }
+      const sv = store<Save>(saveKey(locale));
+      if (
+        !fresh &&
+        sv &&
+        sv.mode === m &&
+        sv.rows.length < ROWS &&
+        !sv.rows.includes(sv.answer) &&
+        answers.includes(sv.answer)
+      ) {
+        const rs = toRows(sv.rows, sv.answer);
+        setAnswer(sv.answer);
+        setRows(rs);
+        setShown(rs.length);
+        setHints(sv.hints ?? []);
+        setTeaches(sv.teaches ?? 0);
+        setStatus("playing");
+        say("idle", t.hop.start);
+        return;
+      }
+      const ans = randomAnswer(answers, m === "easy", answer);
+      setAnswer(ans);
+      setRows([]);
+      setShown(0);
+      setHints([]);
+      setTeaches(0);
+      setStatus("playing");
+      store<Save>(saveKey(locale), {
+        mode: m,
+        answer: ans,
+        rows: [],
+        hints: [],
+        teaches: 0,
+      });
+      say("idle", t.hop.start);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [answers, locale, answer, t, c, say, endCard, toRows],
+  );
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  // load this language's words, then open today's daily (or practice if it's done)
+  useEffect(() => {
+    let live = true;
+    setProfile(loadProfile());
+    loadAnswers[locale]().then((m) => live && setAnswers(m.default));
+    loadValid[locale]().then((m) => {
+      if (live) valid.current = new Set(m.default);
+    });
+    return () => {
+      live = false;
+    };
+  }, [locale]);
+
+  useEffect(() => {
+    if (!answers) return;
+    const done = !!store<DailySave>(dailyKey(locale))?.done;
+    setDailyDone(done);
+    const sv = store<Save>(saveKey(locale));
+    if (done && sv && sv.rows.length) begin(sv.mode);
+    else begin(done ? "medium" : "daily");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers]);
+
+  const finish = useCallback(
+    (rs: Row[], won: boolean) => {
+      setStatus(won ? "won" : "lost");
+      const n = rs.length;
+      const sc = won
+        ? Math.max(
+            50,
+            (ROWS + 1 - n) * 100 +
+              BONUS[mode] -
+              hints.length * 60 -
+              teaches * (mode === "easy" ? 0 : 40),
+          )
+        : 0;
+      const p = profile ?? loadProfile();
+      const r = recordGame(p, {
+        won,
+        score: sc,
+        difficulty: `wordguess-${mode === "daily" ? "medium" : mode}`,
+        daily: mode === "daily" ? todayKey() : null,
+      });
+      setProfile({ ...p });
+      if (mode === "daily") {
+        store<DailySave>(dailyKey(locale), {
+          rows: rs.map((x) => x.word),
+          done: true,
+          won,
+          xp: r.xpGained,
+        });
+        setDailyDone(true);
+      } else store(saveKey(locale), null);
+      if (won) {
+        setBounce(true);
+        particles.current?.fireworks();
+        sfx.win();
+        haptic([10, 30, 10, 30, 20]);
+        say("win", t.wonTitles[Math.min(n, ROWS) - 1]);
+      } else {
+        sfx.boom();
+        haptic(30);
+        say("lost", mode === "daily" ? untilTomorrow() : t.hop.lost);
+        flash(answer);
+      }
+      later(
+        () =>
+          setEnd(
+            endCard(
+              mode,
+              answer,
+              rs,
+              won,
+              r.xpGained,
+              r.newHats,
+              r.leveledUp,
+              p,
+            ),
+          ),
+        won ? 1300 : 1500,
+      );
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, hints, teaches, profile, answer, endCard, say, flash, t],
+  );
+
+  const submit = useCallback(() => {
+    if (status !== "playing" || flipping || end) return;
+    unlock();
+    const word = cur.join("");
+    const bad = (msg: string) => {
+      setShakeN((n) => n + 1);
+      flash(msg);
+      say("think", msg);
+      sfx.unflag();
+      haptic([12, 40, 12]);
+    };
+    if (cur.length < LEN) return bad(t.tooShort);
+    const v = valid.current;
+    if (v && !v.has(word) && !answers?.includes(word)) return bad(t.notInList);
+    if (mode === "hard") {
+      const miss = hardModeMiss(word, rows);
+      if (miss)
+        return bad(
+          miss.kind === "spot"
+            ? t.hardSpot(miss.ch, miss.pos + 1)
+            : t.hardUse(miss.ch),
+        );
+    }
+    const row: Row = { word, marks: score(word, answer) };
+    const rs = [...rows, row];
+    setRows(rs);
+    setCur([]);
+    setLesson(null);
+    setFlipping(true);
+    if (mode === "daily")
+      store<DailySave>(dailyKey(locale), { rows: rs.map((x) => x.word) });
+    else
+      store<Save>(saveKey(locale), {
+        mode,
+        answer,
+        rows: rs.map((x) => x.word),
+        hints,
+        teaches,
+      });
+    row.marks.forEach((m, i) =>
+      later(
+        () => {
+          if (m === "correct") sfx.pop(i);
+          else if (m === "present") sfx.flag();
+          else sfx.tap();
+        },
+        i * FLIP + FLIP,
+      ),
+    );
+    later(
+      () => {
+        setFlipping(false);
+        setShown(rs.length);
+        const won = isWin(row.marks);
+        // a little splash on every tile in the right spot
+        const st = stage.current?.getBoundingClientRect();
+        if (st)
+          row.marks.forEach((m, i) => {
+            if (m !== "correct") return;
+            const el = tiles.current[(rs.length - 1) * LEN + i];
+            const r = el?.getBoundingClientRect();
+            if (r)
+              particles.current?.splash(
+                r.left - st.left + r.width / 2,
+                r.top - st.top + r.height / 2,
+                won ? 1 : 0.6,
+              );
+          });
+        if (won || rs.length >= ROWS) return finish(rs, won);
+        const hits = row.marks.filter((m) => m !== "absent").length;
+        const greens = row.marks.filter((m) => m === "correct").length;
+        if (rs.length === ROWS - 1) say("nervous", t.hop.last);
+        else if (greens >= 2 || hits >= 3) say("happy", pick(t.hop.warm));
+        else if (hits === 0) say("think", pick(t.hop.cold));
+        else say("idle", pick(t.hop.warm));
+      },
+      LEN * FLIP + FLIP * 1.4,
+    );
+  }, [
+    status,
+    flipping,
+    end,
+    cur,
+    answers,
+    mode,
+    rows,
+    answer,
+    hints,
+    teaches,
+    flash,
+    say,
+    t,
+    finish,
+    locale,
+  ]);
+
+  const type = useCallback(
+    (ch: string) => {
+      if (status !== "playing" || flipping || end) return;
+      unlock();
+      setCur((x) => (x.length < LEN ? [...x, ch] : x));
+      sfx.tap();
+      haptic(4);
+    },
+    [status, flipping, end],
+  );
+  const del = useCallback(() => {
+    if (status !== "playing" || flipping || end) return;
+    setCur((x) => x.slice(0, -1));
+  }, [status, flipping, end]);
+
+  // physical keyboard
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || end) return;
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submit();
+      } else if (e.key === "Backspace") {
+        e.preventDefault();
+        del();
+      } else if (e.key.length >= 1) {
+        const ch = normalizeKey(e.key, locale);
+        if (ch) {
+          e.preventDefault();
+          type(ch);
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [submit, del, type, locale, end]);
+
+  // Easy: show one letter of the answer in its spot
+  const reveal = () => {
+    if (status !== "playing" || flipping || hints.length) return;
+    const known = knowledge(rows).spot;
+    const a = letters(answer);
+    const open = a.map((_, i) => i).filter((i) => !known[i]);
+    if (!open.length) return;
+    const i = pick(open);
+    const hs = [...hints, i];
+    setHints(hs);
+    store<Save>(saveKey(locale), {
+      mode,
+      answer,
+      rows: rows.map((x) => x.word),
+      hints: hs,
+      teaches,
+    });
+    sfx.flag();
+    say("happy", t.revealed(a[i], i + 1));
+  };
+
+  // "Teach me": Hop picks a word that fits every clue, shows it in the next row and says why
+  const teach = () => {
+    if (status !== "playing" || flipping || !answers) return;
+    const a = letters(answer);
+    const sg = suggest(rows, answers, new Map(hints.map((i) => [i, a[i]])));
+    if (!sg) return;
+    // a revealed letter counts as a known spot
+    const k = knowledge(rows);
+    hints.forEach((i) => (k.spot[i] = a[i]));
+    k.inWord = k.inWord.filter((x) => !k.spot.includes(x.ch));
+    const text = t.lesson(k, sg, rows.length === 0 && !hints.length);
+    setLesson({ text, word: sg.word, fresh: sg.fresh });
+    setCur([]);
+    if (rows.length) setTeaches((n) => n + 1);
+    sfx.flag();
+    say("think", text);
+  };
+
+  if (!answers || !answer) return <div style={{ minHeight: 640 }} />;
+
+  const keys = keyStates(rows.slice(0, shown));
+  const W = Math.max(280, size.w);
+  const phone = W < 520;
+  const gap = phone ? 6 : 8;
+  const tile = Math.floor(
+    Math.max(
+      40,
+      Math.min(
+        (W - 24 - gap * (LEN - 1)) / LEN,
+        (size.avail - (phone ? 570 : 520)) / ROWS,
+        phone ? 62 : 66,
+      ),
+    ),
+  );
+  const lessonWord = lesson && !cur.length ? letters(lesson.word) : null;
+  const hintMap = new Map(hints.map((i) => [i, letters(answer)[i]]));
+  const freshKeys = new Set(lesson?.fresh ?? []);
+  const canTeach = mode === "easy" || mode === "medium";
+  const playing = status === "playing";
+
+  const modes = [
+    { id: "easy", label: c.easy },
+    { id: "medium", label: c.medium },
+    { id: "hard", label: c.hard },
+    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+  ];
+  const kb = keyboards[locale];
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="wordsearch"
+      modes={modes}
+      mode={mode}
+      onMode={(m) => begin(m as Mode)}
+      stats={
+        <>
+          <Stat label={t.guesses}>
+            <span aria-hidden="true">✏️</span>
+            <b>
+              {Math.min(rows.length + (playing ? 1 : 0), ROWS)}/{ROWS}
+            </b>
+          </Stat>
+          {mode === "daily" && (
+            <Stat label={t.streak} hot={(profile?.dailyStreak ?? 0) >= 3}>
+              <span aria-hidden="true">🔥</span>
+              <b>{profile?.dailyStreak ?? 0}</b>
+            </Stat>
+          )}
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      progress={Math.round((rows.length / ROWS) * 100)}
+      end={end}
+      help={mode === "hard" ? `${t.help} ${t.helpHard}` : t.help}
+      coach={{ id: "wordguess", title: t.coachTitle, steps: t.coach, ok: t.ok }}
+      lesson={lesson?.text ?? null}
+      below={
+        <div className={s.below}>
+          <div className={s.kb} role="group" aria-label="Keyboard">
+            {kb.map((row, r) => {
+              const last = r === kb.length - 1;
+              return (
+                <div
+                  key={r}
+                  className={s.kbRow}
+                  style={
+                    {
+                      "--n": Array.from(row).length + (last ? 3 : 0),
+                    } as CSSProperties
+                  }
+                >
+                  {last && (
+                    <button
+                      type="button"
+                      className={`${s.key} ${s.wide} ${s.enter}`}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={submit}
+                    >
+                      {t.enter}
+                    </button>
+                  )}
+                  {Array.from(row).map((ch) => (
+                    <button
+                      key={ch}
+                      type="button"
+                      className={`${s.key} ${freshKeys.has(ch) ? s.keyTeach : ""}`}
+                      data-mark={keys[ch]}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={() => type(ch)}
+                      aria-label={keys[ch] ? `${ch}, ${t.marks[keys[ch]]}` : ch}
+                    >
+                      {ch}
+                    </button>
+                  ))}
+                  {last && (
+                    <button
+                      type="button"
+                      className={`${s.key} ${s.wide}`}
+                      onPointerDown={(e) => e.preventDefault()}
+                      onClick={del}
+                      aria-label={t.back}
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M9 5 H20 A1 1 0 0 1 21 6 V18 A1 1 0 0 1 20 19 H9 L3 12 Z M12 9 L17 15 M17 9 L12 15" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <div className={sh.controls}>
+            {canTeach && (
+              <button
+                type="button"
+                className={sh.btn}
+                onClick={teach}
+                disabled={!playing || flipping}
+              >
+                🐸 {c.teachBtn}
+              </button>
+            )}
+            {mode === "easy" && (
+              <button
+                type="button"
+                className={sh.btn}
+                onClick={reveal}
+                disabled={!playing || flipping || hints.length > 0}
+              >
+                💡 {t.reveal}
+              </button>
+            )}
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={() => begin(mode === "daily" ? "medium" : mode, true)}
+            >
+              {mode === "daily" ? t.practice : c.newGame}
+            </button>
+          </div>
+        </div>
+      }
+    >
+      <div ref={wrap} className={s.wrap}>
+        {size.w > 0 && (
+          <div
+            className={s.board}
+            style={
+              { "--tile": `${tile}px`, "--gap": `${gap}px` } as CSSProperties
+            }
+            role="grid"
+            aria-label={t.word}
+          >
+            {Array.from({ length: ROWS }, (_, r) => {
+              const row = rows[r];
+              const isCur = r === rows.length && playing;
+              const revealing = row && r >= shown;
+              return (
+                <div
+                  key={isCur ? `cur-${shakeN}` : `r${r}`}
+                  className={`${s.row} ${isCur && shakeN ? s.shake : ""}`}
+                  role="row"
+                >
+                  {Array.from({ length: LEN }, (_, i) => {
+                    let ch = "";
+                    let ghost = false;
+                    let hinted = false;
+                    if (row) ch = letters(row.word)[i];
+                    else if (isCur) {
+                      if (cur[i]) ch = cur[i];
+                      else if (hintMap.has(i)) {
+                        ch = hintMap.get(i)!;
+                        ghost = hinted = true;
+                      } else if (lessonWord) {
+                        ch = lessonWord[i];
+                        ghost = true;
+                      }
+                    }
+                    const mark = row?.marks[i];
+                    const cls = [
+                      s.tile,
+                      ch && !ghost ? s.filled : "",
+                      ghost ? s.ghost : "",
+                      hinted ? s.hinted : "",
+                      revealing ? s.flip : "",
+                      row && bounce && r === rows.length - 1 && !revealing
+                        ? s.bounce
+                        : "",
+                      isCur && i === cur.length - 1 ? s.pop : "",
+                    ].join(" ");
+                    return (
+                      <span
+                        key={i}
+                        ref={(el) => {
+                          tiles.current[r * LEN + i] = el;
+                        }}
+                        className={cls}
+                        data-mark={mark}
+                        style={{
+                          animationDelay: revealing
+                            ? `${i * FLIP}ms`
+                            : bounce
+                              ? `${i * 90}ms`
+                              : undefined,
+                        }}
+                        role="gridcell"
+                        aria-label={
+                          ch
+                            ? `${ch}${mark ? `, ${t.marks[mark]}` : ""}`
+                            : t.marks.empty
+                        }
+                      >
+                        {ch}
+                      </span>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {toast && (
+          <div key={toast.n} className={s.toast} role="alert">
+            {toast.text}
+          </div>
+        )}
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}

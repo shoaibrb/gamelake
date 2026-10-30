@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    wordguess: {
+      intro:
+        "Juega gratis a Adivina la palabra: encuentra la palabra oculta de 5 letras en 6 intentos, con pistas de colores tras cada jugada. Una palabra diaria nueva cada día y partidas de práctica sin límite.",
+      howTo: [
+        "Escribe una palabra real de 5 letras con el teclado de la pantalla (o el del ordenador) y pulsa Enviar.",
+        "Cada casilla cambia de color: naranja significa que la letra está en su sitio, turquesa (con un puntito) que está en la palabra pero en otro sitio, y oscuro que no está.",
+        "Usa esas pistas en el siguiente intento. Tienes 6 intentos para encontrar la palabra.",
+        "Las tildes no cuentan (ÁRBOL se escribe ARBOL), pero la Ñ es una letra propia.",
+        "La palabra diaria es la misma para todos y cambia cada día. Fácil, Medio y Difícil son partidas de práctica que puedes repetir. En Difícil debes reutilizar todas las pistas.",
+      ],
+      tips: [
+        "Empieza con una palabra de cinco letras distintas y frecuentes, como SALTO, CLARO o NIETA.",
+        "En el segundo intento prueba letras nuevas en lugar de repetir las que salieron oscuras.",
+        "Las vocales A, E y O aparecen en muchísimas palabras: descúbrelas pronto.",
+        "¿Atascado? Toca Enséñame (Fácil y Medio) y Hop te explica lo que ya sabes y te sugiere una palabra que encaja con todas las pistas.",
+      ],
+      faq: [
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+        ["¿Cuándo cambia la palabra diaria?", "A medianoche, en tu hora local. Todos los que juegan en español tienen la misma palabra, así que puedes comparar resultados con el botón Compartir."],
+        ["¿Qué significan los colores?", "Naranja: letra correcta en su sitio. Turquesa con punto: la letra está en la palabra pero en otro sitio. Oscuro: la letra no está."],
+        ["¿Hay que poner tildes?", "No. Las tildes se ignoran, así que basta con escribir las letras. La Ñ sí cuenta como letra distinta de la N."],
+      ],
+    },
     battleship: {
       intro:
         "Juega a Hundir la flota gratis online contra Hop, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil.",

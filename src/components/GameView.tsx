@@ -19,6 +19,7 @@ import { BlockPuzzle } from "@/games/blockpuzzle/BlockPuzzle";
 import { Jigsaw } from "@/games/jigsaw/Jigsaw";
 import { Battleship } from "@/games/battleship/Battleship";
 import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
+import { WordGuess } from "@/games/wordguess/WordGuess";
 import { GameArt } from "./GameArt";
 import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
@@ -172,6 +173,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <Battleship locale={locale} />
                 ) : game.id === "crossword" ? (
                   <Crossword locale={locale} />
+                ) : game.id === "wordguess" ? (
+                  <WordGuess locale={locale} />
                 ) : (
                   <div className={s.stage}>
                     <div className={s.stageArt}>
