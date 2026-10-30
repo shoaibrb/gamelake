@@ -48,6 +48,32 @@ const de: GuideSet = {
         ["Kann ich einen Zug rückgängig machen?", "Bei Leicht und Mittel kannst du deinen letzten Zug rückgängig machen. Schwer und Täglich haben kein Zurück."],
       ],
     },
+    jigsaw: {
+      intro:
+        "Puzzle kostenlos online spielen: echte Puzzleteile mit Nasen und Löchern, geschnitten aus den gemalten Seebildern von GameLake mit Hop, dem Frosch. Zieh die Teile aufs Brett, hör sie einrasten und wähle zwischen 12 und 64 Teilen. Ohne Download, gemacht fürs Handy.",
+      howTo: [
+        "Wähle einen Modus: Leicht hat 12 bis 16 Teile, Mittel etwa 36 und Schwer 63 oder 64. Das Tagespuzzle hat für alle dasselbe Bild und denselben Schnitt.",
+        "Die losen Teile liegen in der Ablage unter dem Brett (auf großen Bildschirmen daneben). Wisch die Ablage zur Seite, um mehr zu sehen.",
+        "Zieh ein Teil aufs Brett. Ist es nah an seinem Platz, rastet es mit einem Klick ein und bleibt dort.",
+        "Zwei lose Teile, die zusammengehören, verbinden sich, wenn du eines neben das andere legst, und bewegen sich dann gemeinsam.",
+        "Nicht weiter? Vorlage zeigt das Bild blass auf dem Brett, Ränder zeigt nur die Teile mit gerader Kante, und Zeig's mir markiert ein Teil und seinen Platz.",
+      ],
+      tips: [
+        "Fang mit den vier Ecken an, dann mit dem restlichen Rand: Teile mit einer geraden Seite gehören immer an den Rahmen.",
+        "Sortiere nach Farben. Himmel gehört nach oben, Wasser und Gras nach unten.",
+        "Bau an dem weiter, was schon liegt: Teile neben einem fertigen Bereich findest du am leichtesten.",
+        "Achte auch auf die Form. Ein Teil mit Nasen auf beiden Seiten passt zwischen zwei Teile mit Löchern.",
+        "Setz kleine Gruppen loser Teile neben dem Brett zusammen und leg dann die ganze Gruppe auf einmal an ihren Platz.",
+      ],
+      faq: [
+        ["Sind die Puzzles kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Wie viele Teile hat ein Puzzle?", "Leicht hat 12 oder 16 Teile, Mittel etwa 36, Schwer 63 oder 64 und das Tagespuzzle 25 oder 30, je nachdem, ob das Bild quadratisch oder breit ist."],
+        ["Kann ich das Bild aussuchen?", "Ja. In Leicht, Mittel und Schwer tippst du auf Bild und wählst eines der Seebilder. Beim Tagespuzzle ist das Bild vorgegeben."],
+        ["Was ist die Vorlage?", "Eine blasse Kopie des fertigen Bildes auf dem Brett, damit du siehst, wohin jedes Teil gehört. In Leicht ist sie an, in Mittel und beim Tagespuzzle kannst du sie einschalten, in Schwer gibt es sie nicht."],
+        ["Gibt es ein tägliches Puzzle?", "Ja. Jeden Tag gibt es ein neues Tagespuzzle: dasselbe Bild und derselbe Schnitt für alle, mit eigener Bestenliste."],
+        ["Wie puzzelt man am Handy?", "Das Brett passt auf den Bildschirm und die Teile liegen in einer Ablage darunter. Wisch die Ablage zur Seite, um sie durchzusehen, und zieh ein Teil nach oben aufs Brett."],
+      ],
+    },
     mahjong: {
       intro:
         "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, mit GameLake-Twist. Lotus-, Seerosenblatt- und Koi-Steine liegen auf einem See im Mondlicht, und jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",

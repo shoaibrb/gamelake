@@ -48,6 +48,32 @@ const es: GuideSet = {
         ["¿Puedo deshacer un movimiento?", "En Fácil y en Medio puedes deshacer tu último movimiento. Difícil y el Diario no tienen opción de deshacer."],
       ],
     },
+    jigsaw: {
+      intro:
+        "Juega rompecabezas gratis online: piezas de verdad, con salientes y huecos, cortadas de los dibujos del lago de GameLake con la rana Hop. Arrastra las piezas al tablero, oye cómo encajan y elige entre 12 y 64 piezas. Sin descargas y pensado para el móvil.",
+      howTo: [
+        "Elige un modo: Fácil tiene de 12 a 16 piezas, Medio unas 36 y Difícil 63 o 64. El Diario es la misma imagen y el mismo corte para todos.",
+        "Las piezas sueltas esperan en la bandeja bajo el tablero (al lado en pantallas grandes). Desliza la bandeja de lado para ver más.",
+        "Arrastra una pieza al tablero. Cuando está cerca de su sitio, encaja con un clic y se queda ahí.",
+        "Dos piezas sueltas que van juntas se unen cuando sueltas una al lado de la otra, y luego se mueven juntas.",
+        "¿Atascado? Guía muestra la imagen tenue en el tablero, Bordes enseña solo las piezas con un lado recto y Enséñame marca una pieza y dónde va.",
+      ],
+      tips: [
+        "Empieza por las cuatro esquinas y luego el resto del borde: las piezas con un lado recto siempre van en el marco.",
+        "Agrupa por colores. Las piezas de cielo van arriba; el agua y la hierba, abajo.",
+        "Avanza desde lo que ya tienes: las piezas junto a una zona terminada son las más fáciles de encontrar.",
+        "Mira también la forma. Una pieza con salientes a los dos lados va entre dos piezas con huecos.",
+        "Une grupitos de piezas fuera del tablero y luego coloca el grupo entero de una vez.",
+      ],
+      faq: [
+        ["¿Los rompecabezas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+        ["¿Cuántas piezas tiene cada rompecabezas?", "Fácil tiene 12 o 16 piezas, Medio unas 36, Difícil 63 o 64 y el Diario 25 o 30, según si la imagen es cuadrada o apaisada."],
+        ["¿Puedo elegir la imagen?", "Sí. En Fácil, Medio y Difícil toca Imagen para elegir cualquiera de los dibujos del lago. En el Diario la imagen ya viene elegida."],
+        ["¿Qué es la guía?", "Una copia tenue de la imagen terminada sobre el tablero, para ver dónde va cada pieza. Está activada en Fácil, puedes activarla en Medio y en el Diario, y en Difícil no hay."],
+        ["¿Hay un rompecabezas diario?", "Sí. Cada día hay un rompecabezas Diario nuevo: la misma imagen y el mismo corte para todos, con su propia clasificación."],
+        ["¿Cómo se juega en el móvil?", "El tablero cabe en la pantalla y las piezas esperan en una bandeja debajo. Desliza la bandeja de lado para verlas y arrastra una pieza hacia el tablero."],
+      ],
+    },
     mahjong: {
       intro:
         "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con un toque GameLake, con fichas de loto, nenúfar y koi sobre un lago a la luz de la luna. Todos los tableros están pensados para que se puedan despejar.",

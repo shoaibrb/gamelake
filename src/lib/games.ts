@@ -14,7 +14,8 @@ export type GameArt =
   | "freecell"
   | "mahjong"
   | "2048"
-  | "battleship";
+  | "battleship"
+  | "jigsaw";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -120,6 +121,22 @@ export const games: Game[] = [
       tr: "Serbest taşları eşleştir. Her tahta temizlenebilir.",
       fr: "Associez les tuiles libres. Chaque plateau peut être terminé.",
       de: "Finde Paare freier Steine. Jedes Brett ist lösbar.",
+    },
+  },
+  {
+    id: "jigsaw",
+    art: "jigsaw",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Jigsaw Puzzles", es: "Rompecabezas", pt: "Quebra-cabeça", tr: "Yapboz", fr: "Puzzle", de: "Puzzle" },
+    slug: { en: "jigsaw-puzzles", es: "rompecabezas", pt: "quebra-cabeca", tr: "yapboz", fr: "puzzle-en-ligne", de: "puzzle-spiele" },
+    blurb: {
+      en: "Drag real jigsaw pieces into place. Easy to Hard, plus a daily.",
+      es: "Arrastra piezas de verdad a su sitio. De fácil a difícil, con diario.",
+      pt: "Arraste peças de verdade para o lugar. Do fácil ao difícil, com diário.",
+      tr: "Gerçek yapboz parçalarını yerine sürükle. Kolaydan zora, günlük de var.",
+      fr: "Placez de vraies pièces de puzzle. De facile à difficile, avec le puzzle du jour.",
+      de: "Echte Puzzleteile an ihren Platz ziehen. Leicht bis schwer, mit Tagespuzzle.",
     },
   },
   {

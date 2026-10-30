@@ -1,0 +1,628 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { useTableSize } from "../cards/useTableSize";
+import { dailyNumber, mulberry32, todayKey } from "../minesweeper/engine";
+import { ClockIcon, GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { chrome } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, sfx, unlock } from "../shared/sfx";
+import sh from "../shared/shell.module.css";
+import {
+  aspectOf,
+  dailyPick,
+  gridFor,
+  makeCut,
+  pictureById,
+  pictures,
+  type Mode,
+  type Picture,
+} from "./engine";
+import { jigStrings, type Where } from "./strings";
+import { Table, type DropResult, type Snapshot } from "./table";
+import s from "./jigsaw.module.css";
+
+const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
+/** Seconds per piece that earns three stars. */
+const PACE: Record<Mode, number> = { easy: 6, medium: 7, hard: 8, daily: 7 };
+const SAVE = "gl-jig-save";
+
+type Save = {
+  mode: Mode;
+  day: string | null;
+  pic: string;
+  seed: number;
+  snap: Snapshot;
+  elapsed: number;
+  moves: number;
+  hints: number;
+  ghost: boolean;
+};
+
+const fmt = (sec: number) =>
+  `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+function store<T>(k: string, v?: T | null): T | null {
+  try {
+    if (v === undefined) {
+      const raw = localStorage.getItem(k);
+      return raw ? (JSON.parse(raw) as T) : null;
+    }
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+  return null;
+}
+
+const images = new Map<string, Promise<HTMLImageElement>>();
+function loadImage(src: string) {
+  let p = images.get(src);
+  if (!p) {
+    p = new Promise((res, rej) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => res(img);
+      img.onerror = rej;
+      img.src = src;
+    });
+    images.set(src, p);
+  }
+  return p;
+}
+
+function shuffled(n: number, seed: number) {
+  const r = mulberry32(seed ^ 0x5bd1e995);
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+export function Jigsaw({ locale }: { locale: Locale }) {
+  const c = chrome(locale);
+  const t = jigStrings[locale];
+  const [mode, setMode] = useState<Mode>("easy");
+  const [pic, setPic] = useState<Picture>(pictures[0]);
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState<"ready" | "playing" | "won">("ready");
+  const [elapsed, setElapsed] = useState(0);
+  const [moves, setMoves] = useState(0);
+  const [placed, setPlaced] = useState(0);
+  const [total, setTotal] = useState(0);
+  const [hints, setHints] = useState(0);
+  const [ghost, setGhost] = useState(true);
+  const [edges, setEdges] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const [lesson, setLesson] = useState<string | null>(null);
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.hop.start);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [dailyDone, setDailyDone] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const particles = useRef<ParticlesHandle>(null);
+  const table = useRef<Table | null>(null);
+  const size = useTableSize(wrap, ready);
+  const sizeRef = useRef(size);
+  sizeRef.current = size;
+  const cur = useRef<{
+    mode: Mode;
+    day: string | null;
+    pic: string;
+    seed: number;
+  }>({ mode: "easy", day: null, pic: pictures[0].id, seed: 1 });
+  const loadId = useRef(0);
+  const said = useRef({ frame: false, half: false });
+
+  const say = useCallback((m: Mood, q: string) => {
+    setMood(m);
+    setQuip(q);
+  }, []);
+
+  const fit = useCallback(() => {
+    const tb = table.current;
+    const { w, avail } = sizeRef.current;
+    if (!tb || !w) return;
+    const phone = w < 560;
+    // leave room for the site bar, the mode buttons, Hop and the buttons under the lake
+    const maxH = Math.max(phone ? 360 : 420, avail - (phone ? 385 : 250));
+    tb.resize(w, maxH, phone);
+  }, []);
+
+  /** Cuts a picture and deals every piece into the tray (or restores a saved game). */
+  const start = useCallback(
+    async (m: Mode, picId: string | null, saved?: Save | null) => {
+      const id = ++loadId.current;
+      let p: Picture;
+      let seed: number;
+      const day = m === "daily" ? todayKey() : null;
+      if (saved) {
+        p = pictureById(saved.pic);
+        seed = saved.seed;
+      } else if (m === "daily") {
+        const d = dailyPick(day!);
+        p = d.pic;
+        seed = d.seed;
+      } else {
+        const others = pictures.filter((x) => x.id !== cur.current.pic);
+        p = picId
+          ? pictureById(picId)
+          : others[Math.floor(Math.random() * others.length)];
+        seed = Math.floor(Math.random() * 2 ** 31);
+      }
+      cur.current = { mode: m, day, pic: p.id, seed };
+      setMode(m);
+      setPic(p);
+      setEnd(null);
+      setPicker(false);
+      setLesson(null);
+      setStatus(saved && saved.moves > 0 ? "playing" : "ready");
+      setElapsed(saved?.elapsed ?? 0);
+      setMoves(saved?.moves ?? 0);
+      setHints(saved?.hints ?? 0);
+      setGhost(saved ? saved.ghost : m === "easy");
+      setEdges(false);
+      say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
+      const img = await loadImage(p.src).catch(() => null);
+      if (!img || id !== loadId.current) return;
+      const [cols, rows] = gridFor(m, p);
+      const cut = makeCut(cols, rows, seed);
+      if (!table.current) return;
+      table.current.load(
+        { img, aspect: aspectOf(p), cut },
+        shuffled(cols * rows, seed),
+        saved?.snap,
+      );
+      table.current.setGhost(saved ? saved.ghost : m === "easy");
+      table.current.setEdgesOnly(false);
+      table.current.setTeach(null);
+      said.current = { frame: false, half: false };
+      setTotal(cols * rows);
+      setPlaced(table.current.placed);
+      setReady(true);
+      fit();
+    },
+    [c, t.hop.start, say, fit],
+  );
+
+  // ---- drops: placing, joining, finishing ----
+  const onDrop = useRef<(r: DropResult) => void>(() => {});
+  onDrop.current = (r: DropResult) => {
+    const tb = table.current;
+    if (!tb || status === "won") return;
+    const nMoves = r.toTray ? moves : moves + 1;
+    if (!r.toTray) setMoves(nMoves);
+    if (status === "ready" && !r.toTray) setStatus("playing");
+    if (lesson || tb.teaching !== null) {
+      // the lesson was about the last position; once you move, Hop stops talking about it
+      setLesson(null);
+      tb.setTeach(null);
+      say("idle", t.hop.start);
+    }
+    if (r.toTray) {
+      sfx.unflag();
+      return;
+    }
+    const nPlaced = tb.placed;
+    setPlaced(nPlaced);
+    if (r.locked.length) {
+      sfx.snap();
+      haptic(r.locked.length > 1 ? [10, 30, 10] : 10);
+      if (nPlaced === tb.count) {
+        finish(nMoves);
+        return;
+      }
+      const edgeIds = Array.from({ length: tb.count }, (_, i) => i).filter(
+        (i) => tb.isEdge(i),
+      );
+      if (!said.current.frame && edgeIds.every((i) => tb.locked[i])) {
+        said.current.frame = true;
+        say("happy", t.hop.frame);
+      } else if (nPlaced === tb.count - 1) say("nervous", t.hop.last);
+      else if (!said.current.half && nPlaced >= tb.count / 2) {
+        said.current.half = true;
+        say("happy", t.hop.half);
+      } else if (Math.random() < 0.35)
+        say("happy", t.hop.nice[Math.floor(Math.random() * t.hop.nice.length)]);
+    } else if (r.joined) {
+      sfx.flag();
+      haptic(8);
+      say("happy", t.hop.join);
+    } else sfx.tap();
+  };
+
+  const finish = (nMoves: number) => {
+    const tb = table.current!;
+    setStatus("won");
+    store(SAVE, null);
+    const n = tb.count;
+    const time = Math.max(1, elapsed);
+    const par = n * PACE[mode];
+    const extra = Math.max(0, nMoves - n);
+    const total = Math.max(
+      n * 5,
+      Math.round(
+        (n * 20 + Math.max(0, par * 2 - time) * 2 - extra * 2 - hints * 15) *
+          MULT[mode],
+      ),
+    );
+    const stars = time <= par && hints === 0 ? 3 : time <= par * 2 ? 2 : 1;
+    const key = `gl-jig-best-${mode}`;
+    const prev = store<number>(key);
+    const newBest = prev === null || time < prev;
+    if (newBest) store(key, time);
+    if (mode === "daily") {
+      store(`gl-jig-daily-${todayKey()}`, 1);
+      setDailyDone(true);
+    }
+    const p = profile ?? loadProfile();
+    const r = recordGame(p, {
+      won: true,
+      score: total,
+      difficulty: `jigsaw-${mode === "daily" ? "medium" : mode}`,
+      daily: mode === "daily" ? todayKey() : null,
+    });
+    setProfile({ ...p });
+    say("win", "Ribbit! 🧩🎉");
+    setTimeout(() => {
+      sfx.win();
+      haptic([20, 40, 20, 40, 60]);
+      particles.current?.fireworks();
+    }, 300);
+    setTimeout(
+      () =>
+        setEnd({
+          result: "won",
+          title: t.solved,
+          body: t.solvedBody,
+          stars,
+          cells: [
+            { label: c.time, value: fmt(time) },
+            { label: t.moves, value: String(nMoves) },
+            { label: c.best, value: fmt(newBest ? time : (prev ?? time)) },
+          ],
+          xp: r.xpGained,
+          hats: r.newHats,
+          leveled: r.leveledUp,
+          newBest,
+          primary: {
+            label: c.playAgain,
+            onClick: () => void start(mode === "daily" ? "easy" : mode, null),
+          },
+          secondary:
+            mode === "daily"
+              ? undefined
+              : { label: t.picture, onClick: () => setPicker(true) },
+        }),
+      1400,
+    );
+  };
+
+  const onEffect = useRef<(x: number, y: number, k: "snap" | "join") => void>(
+    () => {},
+  );
+  onEffect.current = (x, y, k) => {
+    const cv = canvas.current;
+    const st = stage.current;
+    if (!cv || !st) return;
+    const a = cv.getBoundingClientRect();
+    const b = st.getBoundingClientRect();
+    const px = a.left - b.left + x;
+    const py = a.top - b.top + y;
+    if (k === "snap") {
+      particles.current?.splash(px, py, 0.9);
+      particles.current?.ripple(px, py, 46, "#C8F53B");
+    } else particles.current?.ripple(px, py, 34);
+  };
+
+  // the table lives as long as the component
+  useEffect(() => {
+    const cv = canvas.current!;
+    const tb = new Table(cv, {
+      onPickup: () => {
+        unlock();
+        sfx.tap();
+      },
+      onDrop: (r) => onDrop.current(r),
+      onEffect: (x, y, k) => onEffect.current(x, y, k),
+    });
+    table.current = tb;
+    setProfile(loadProfile());
+    setDailyDone(!!store(`gl-jig-daily-${todayKey()}`));
+    const sv = store<Save>(SAVE);
+    if (sv && sv.snap && (sv.mode !== "daily" || sv.day === todayKey()))
+      void start(sv.mode, sv.pic, sv);
+    else void start("easy", null);
+    let debug = false;
+    try {
+      debug = localStorage.getItem("gl-debug") === "1";
+    } catch {
+      /* no storage */
+    }
+    const w = window as unknown as { __jigsaw?: unknown };
+    if (debug)
+      w.__jigsaw = {
+        pieces: () => tb.debug(),
+        tray: () => tb.debugTray(),
+        reveal: (id: number) => tb.reveal(id),
+      };
+    return () => {
+      tb.destroy();
+      table.current = null;
+      delete w.__jigsaw;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    fit();
+  }, [size, fit]);
+
+  useEffect(() => {
+    if (status !== "playing") return;
+    const id = setInterval(
+      () => !document.hidden && setElapsed((e) => e + 1),
+      1000,
+    );
+    return () => clearInterval(id);
+  }, [status]);
+
+  // keep the game across visits
+  useEffect(() => {
+    const tb = table.current;
+    if (!tb || !ready || status !== "playing") return;
+    const { mode: m, day, pic: pid, seed } = cur.current;
+    store<Save>(SAVE, {
+      mode: m,
+      day,
+      pic: pid,
+      seed,
+      snap: tb.snapshot(),
+      elapsed,
+      moves,
+      hints,
+      ghost,
+    });
+  }, [elapsed, moves, placed, hints, ghost, status, ready]);
+
+  const toggleGhost = () => {
+    const v = !ghost;
+    setGhost(v);
+    table.current?.setGhost(v);
+    sfx.tap();
+  };
+  const toggleEdges = () => {
+    const v = !edges;
+    setEdges(v);
+    table.current?.setEdgesOnly(v);
+    sfx.tap();
+  };
+
+  // "Teach me": pick the piece a good puzzler would place next and say why
+  const teach = () => {
+    const tb = table.current;
+    if (!tb || status === "won" || !ready) return;
+    unlock();
+    const n = tb.count;
+    const cols = tb.cols;
+    const rows = tb.rows;
+    const left = Array.from({ length: n }, (_, i) => i).filter(
+      (i) => !tb.locked[i],
+    );
+    if (!left.length) return;
+    const near = (i: number) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      return [
+        col > 0 ? i - 1 : -1,
+        col < cols - 1 ? i + 1 : -1,
+        row > 0 ? i - cols : -1,
+        row < rows - 1 ? i + cols : -1,
+      ].filter((q) => q >= 0 && tb.locked[q]).length;
+    };
+    const edgeLeft = left.filter((i) => tb.isEdge(i));
+    let pick: number;
+    let text: string;
+    if (edgeLeft.length) {
+      const corner = (i: number) => (tb.sides(i).length === 2 ? 1 : 0);
+      // corners first, then edge pieces that grow the frame from what's already there
+      pick = edgeLeft
+        .slice()
+        .sort(
+          (a, b) =>
+            corner(b) * 3 + near(b) - (corner(a) * 3 + near(a)) || a - b,
+        )[0];
+      const sides = tb.sides(pick);
+      text = sides.length === 2 ? t.teach.corner : t.teach.edge(sides[0]);
+    } else {
+      pick = left.slice().sort((a, b) => near(b) - near(a) || a - b)[0];
+      const col = tb.colours[pick] ?? { name: "blue" as const, light: 0.5 };
+      const row = Math.floor(pick / cols);
+      const where: Where =
+        row < rows / 3 ? "top" : row >= (rows * 2) / 3 ? "bottom" : "middle";
+      if (near(pick) >= 2) text = t.teach.next(col.name);
+      else if (
+        where === "top" &&
+        (col.name === "blue" || col.name === "white" || col.name === "teal")
+      )
+        text = t.teach.sky;
+      else text = t.teach.colour(col.name, where);
+    }
+    tb.setTeach(pick);
+    if (!tb.edgesFilter && edges) setEdges(false);
+    setHints((h) => h + 1);
+    setLesson(text);
+    say("think", text);
+    sfx.flag();
+  };
+
+  const onKey = (e: React.KeyboardEvent) => {
+    const tb = table.current;
+    if (!tb) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") tb.scrollTray(1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") tb.scrollTray(-1);
+    else if (e.key === "g" && mode !== "hard") toggleGhost();
+    else if (e.key === "e" && mode !== "hard") toggleEdges();
+    else if (e.key === "t" || e.key === "h") teach();
+    else return;
+    e.preventDefault();
+  };
+
+  const modes = [
+    { id: "easy", label: c.easy },
+    { id: "medium", label: c.medium },
+    { id: "hard", label: c.hard },
+    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+  ];
+  const aids = mode !== "hard";
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="mahjong"
+      modes={modes}
+      mode={mode}
+      onMode={(m) => void start(m as Mode, null)}
+      stats={
+        <>
+          <Stat label={c.time}>
+            <ClockIcon />
+            <b>{fmt(elapsed)}</b>
+          </Stat>
+          <Stat label={t.pieces}>
+            <PieceIcon />
+            <b>
+              {placed}/{total}
+            </b>
+          </Stat>
+          <Stat label={t.moves}>
+            <span aria-hidden="true">↔</span>
+            <b>{moves}</b>
+          </Stat>
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      progress={total ? Math.round((placed / total) * 100) : 0}
+      end={end}
+      lesson={lesson}
+      help={t.help}
+      overlay={
+        picker && (
+          <div className={s.picker} role="dialog" aria-label={t.pickTitle}>
+            <div className={s.pickerCard}>
+              <div className={s.pickerHead}>
+                <h2>{t.pickTitle}</h2>
+                <button
+                  type="button"
+                  className={s.close}
+                  onClick={() => setPicker(false)}
+                  aria-label={t.close}
+                >
+                  ✕
+                </button>
+              </div>
+              <div className={s.thumbs}>
+                {pictures.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={s.thumb}
+                    aria-pressed={p.id === pic.id}
+                    aria-label={t.pictureN(i + 1)}
+                    onClick={() =>
+                      void start(mode === "daily" ? "easy" : mode, p.id)
+                    }
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+                    <img src={p.src} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )
+      }
+      below={
+        <div className={`${sh.controls} ${s.controls}`}>
+          <button
+            type="button"
+            className={`${sh.btn} ${s.teach}`}
+            onClick={teach}
+            disabled={status === "won" || !ready}
+          >
+            💡 {c.teachBtn}
+          </button>
+          {aids && (
+            <button
+              type="button"
+              className={`${sh.btn} ${ghost ? s.on : ""}`}
+              aria-pressed={ghost}
+              onClick={toggleGhost}
+            >
+              <span className={s.ico}>👻 </span>
+              {t.ghost}
+            </button>
+          )}
+          {aids && (
+            <button
+              type="button"
+              className={`${sh.btn} ${edges ? s.on : ""}`}
+              aria-pressed={edges}
+              onClick={toggleEdges}
+            >
+              <span className={s.ico}>▢ </span>
+              {t.edges}
+            </button>
+          )}
+          {mode !== "daily" && (
+            <button
+              type="button"
+              className={`${sh.btn} ${s.pic}`}
+              onClick={() => setPicker(true)}
+              aria-label={t.picture}
+              title={t.picture}
+            >
+              🖼<span className={s.lbl}> {t.picture}</span>
+            </button>
+          )}
+        </div>
+      }
+    >
+      <div ref={wrap} className={s.wrap}>
+        <canvas
+          ref={canvas}
+          className={s.table}
+          tabIndex={0}
+          aria-label={`${t.pieces}: ${placed}/${total}`}
+          onKeyDown={onKey}
+        />
+        {!ready && <div className={s.loading} />}
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}
+
+const PieceIcon = () => (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M4 7 H9 C8 4 10 2.5 12 2.5 S16 4 15 7 H20 V12 C17 11 15.5 13 15.5 15 S17 19 20 18 V21 H4 Z" />
+  </svg>
+);

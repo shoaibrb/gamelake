@@ -1,0 +1,396 @@
+import type { Locale } from "@/lib/i18n";
+import type { ColourName, Side } from "./engine";
+
+export type Where = "top" | "middle" | "bottom";
+export type JigStrings = {
+  help: string;
+  pieces: string;
+  moves: string;
+  ghost: string;
+  edges: string;
+  picture: string;
+  pickTitle: string;
+  pictureN: (n: number) => string;
+  close: string;
+  solved: string;
+  solvedBody: string;
+  hop: {
+    start: string;
+    nice: string[];
+    join: string;
+    frame: string;
+    half: string;
+    last: string;
+  };
+  teach: {
+    corner: string;
+    edge: (side: Side) => string;
+    sky: string;
+    colour: (c: ColourName, where: Where) => string;
+    next: (c: ColourName) => string;
+  };
+};
+
+const en: JigStrings = {
+  help: "Drag pieces from the tray onto the board. A piece clicks into place when it's close to its spot. Pieces that fit together join up.",
+  pieces: "Pieces",
+  moves: "Moves",
+  ghost: "Ghost",
+  edges: "Edges",
+  picture: "Picture",
+  pickTitle: "Pick a picture",
+  pictureN: (n) => `Picture ${n}`,
+  close: "Close",
+  solved: "Puzzle done!",
+  solvedBody: "Every piece is in place. Another picture?",
+  hop: {
+    start: "Find the straight-edged pieces first and build the frame!",
+    nice: ["Click! Perfect fit.", "That's the spot!", "Snap! Nice one."],
+    join: "Those two fit together!",
+    frame: "The frame is done! Now fill in the middle.",
+    half: "Halfway there. Keep going!",
+    last: "Just one piece left!",
+  },
+  teach: {
+    corner:
+      "This is a corner piece: it has two straight sides, so it goes in a corner of the board. Corners are the easiest place to start.",
+    edge: (s) =>
+      `Start with the edges: pieces with a straight side go on the border. This one's straight side is on the ${s}, so it goes along the ${s} edge.`,
+    sky: "Match colours: this piece has the sky in it, so it goes along the top.",
+    colour: (c, w) =>
+      `Match colours: this piece is mostly ${colourEn[c]}, just like the ${w === "middle" ? "middle" : w} of the picture, so it goes there.`,
+    next: (c) =>
+      `Build from what you've done: this ${colourEn[c]} piece fits right next to pieces already on the board. Look for the gap its tabs fit into.`,
+  },
+};
+const colourEn: Record<ColourName, string> = {
+  blue: "blue",
+  teal: "turquoise",
+  green: "green",
+  yellow: "yellow",
+  orange: "orange",
+  pink: "pink",
+  purple: "purple",
+  white: "white",
+  dark: "dark",
+  brown: "brown",
+};
+
+const sideEs: Record<Side, string> = {
+  top: "arriba",
+  bottom: "abajo",
+  left: "a la izquierda",
+  right: "a la derecha",
+};
+const borderEs: Record<Side, string> = {
+  top: "superior",
+  bottom: "inferior",
+  left: "izquierdo",
+  right: "derecho",
+};
+const colourEs: Record<ColourName, string> = {
+  blue: "azul",
+  teal: "turquesa",
+  green: "verde",
+  yellow: "amarilla",
+  orange: "naranja",
+  pink: "rosa",
+  purple: "morada",
+  white: "blanca",
+  dark: "oscura",
+  brown: "marrón",
+};
+const whereEs: Record<Where, string> = {
+  top: "la parte de arriba",
+  middle: "el centro",
+  bottom: "la parte de abajo",
+};
+const es: JigStrings = {
+  help: "Arrastra las piezas de la bandeja al tablero. Una pieza encaja sola cuando está cerca de su sitio. Las piezas que van juntas se unen.",
+  pieces: "Piezas",
+  moves: "Movimientos",
+  ghost: "Guía",
+  edges: "Bordes",
+  picture: "Imagen",
+  pickTitle: "Elige una imagen",
+  pictureN: (n) => `Imagen ${n}`,
+  close: "Cerrar",
+  solved: "¡Rompecabezas completo!",
+  solvedBody: "Todas las piezas en su sitio. ¿Otra imagen?",
+  hop: {
+    start: "¡Busca primero las piezas con un lado recto y arma el marco!",
+    nice: ["¡Clic! Encaja perfecto.", "¡Ese es su sitio!", "¡Zas! Muy bien."],
+    join: "¡Esas dos encajan!",
+    frame: "¡Marco terminado! Ahora rellena el centro.",
+    half: "Ya vas por la mitad. ¡Sigue así!",
+    last: "¡Solo queda una pieza!",
+  },
+  teach: {
+    corner:
+      "Esta es una esquina: tiene dos lados rectos, así que va en una esquina del tablero. Las esquinas son el mejor sitio para empezar.",
+    edge: (s) =>
+      `Empieza por los bordes: las piezas con un lado recto van en el marco. El lado recto de esta está ${sideEs[s]}, así que va en el borde ${borderEs[s]}.`,
+    sky: "Fíjate en los colores: esta pieza tiene cielo, así que va arriba.",
+    colour: (c, w) =>
+      `Fíjate en los colores: esta pieza es casi toda ${colourEs[c]}, como ${whereEs[w]} de la imagen, así que va ahí.`,
+    next: (c) =>
+      `Sigue desde lo que ya tienes: esta pieza ${colourEs[c]} va justo al lado de piezas que ya están puestas. Busca el hueco donde encajan sus salientes.`,
+  },
+};
+
+const sidePt: Record<Side, string> = {
+  top: "em cima",
+  bottom: "embaixo",
+  left: "à esquerda",
+  right: "à direita",
+};
+const borderPt: Record<Side, string> = {
+  top: "de cima",
+  bottom: "de baixo",
+  left: "esquerda",
+  right: "direita",
+};
+const colourPt: Record<ColourName, string> = {
+  blue: "azul",
+  teal: "turquesa",
+  green: "verde",
+  yellow: "amarela",
+  orange: "laranja",
+  pink: "rosa",
+  purple: "roxa",
+  white: "branca",
+  dark: "escura",
+  brown: "marrom",
+};
+const wherePt: Record<Where, string> = {
+  top: "a parte de cima",
+  middle: "o meio",
+  bottom: "a parte de baixo",
+};
+const pt: JigStrings = {
+  help: "Arraste as peças da bandeja para o tabuleiro. A peça encaixa sozinha quando chega perto do lugar certo. Peças que se encaixam ficam juntas.",
+  pieces: "Peças",
+  moves: "Jogadas",
+  ghost: "Guia",
+  edges: "Bordas",
+  picture: "Imagem",
+  pickTitle: "Escolha uma imagem",
+  pictureN: (n) => `Imagem ${n}`,
+  close: "Fechar",
+  solved: "Quebra-cabeça completo!",
+  solvedBody: "Todas as peças no lugar. Outra imagem?",
+  hop: {
+    start: "Ache primeiro as peças com um lado reto e monte a moldura!",
+    nice: ["Clique! Encaixe perfeito.", "É aí mesmo!", "Encaixou! Boa."],
+    join: "Essas duas se encaixam!",
+    frame: "Moldura pronta! Agora preencha o meio.",
+    half: "Já foi metade. Continue!",
+    last: "Só falta uma peça!",
+  },
+  teach: {
+    corner:
+      "Esta é uma peça de canto: ela tem dois lados retos, então vai num canto do tabuleiro. Os cantos são o melhor lugar para começar.",
+    edge: (s) =>
+      `Comece pelas bordas: peças com um lado reto ficam na moldura. O lado reto desta está ${sidePt[s]}, então ela vai na borda ${borderPt[s]}.`,
+    sky: "Combine as cores: esta peça tem céu, então vai na parte de cima.",
+    colour: (c, w) =>
+      `Combine as cores: esta peça é quase toda ${colourPt[c]}, igual a ${wherePt[w]} da imagem, então vai lá.`,
+    next: (c) =>
+      `Continue a partir do que já montou: esta peça ${colourPt[c]} vai bem ao lado de peças que já estão no tabuleiro. Procure o espaço onde as pontas dela encaixam.`,
+  },
+};
+
+const sideTr: Record<Side, string> = {
+  top: "üstte",
+  bottom: "altta",
+  left: "solda",
+  right: "sağda",
+};
+const borderTr: Record<Side, string> = {
+  top: "üst",
+  bottom: "alt",
+  left: "sol",
+  right: "sağ",
+};
+const colourTr: Record<ColourName, string> = {
+  blue: "mavi",
+  teal: "turkuaz",
+  green: "yeşil",
+  yellow: "sarı",
+  orange: "turuncu",
+  pink: "pembe",
+  purple: "mor",
+  white: "beyaz",
+  dark: "koyu",
+  brown: "kahverengi",
+};
+const whereTr: Record<Where, string> = {
+  top: "üst kısmı",
+  middle: "ortası",
+  bottom: "alt kısmı",
+};
+const tr: JigStrings = {
+  help: "Parçaları alttaki tepsiden tahtaya sürükle. Parça yerine yaklaşınca kendiliğinden oturur. Birbirine uyan parçalar birleşir.",
+  pieces: "Parça",
+  moves: "Hamle",
+  ghost: "Silik resim",
+  edges: "Kenarlar",
+  picture: "Resim",
+  pickTitle: "Bir resim seç",
+  pictureN: (n) => `Resim ${n}`,
+  close: "Kapat",
+  solved: "Yapboz tamam!",
+  solvedBody: "Bütün parçalar yerinde. Başka bir resim?",
+  hop: {
+    start: "Önce düz kenarlı parçaları bul ve çerçeveyi kur!",
+    nice: ["Tık! Tam oturdu.", "İşte yeri burası!", "Şak! Harika."],
+    join: "Bu ikisi birbirine uyuyor!",
+    frame: "Çerçeve bitti! Şimdi ortayı doldur.",
+    half: "Yarısı bitti. Devam!",
+    last: "Tek parça kaldı!",
+  },
+  teach: {
+    corner:
+      "Bu bir köşe parçası: iki düz kenarı var, bu yüzden tahtanın bir köşesine gider. Başlamak için en kolay yer köşeler.",
+    edge: (s) =>
+      `Kenarlardan başla: düz kenarlı parçalar çerçeveye gider. Bunun düz kenarı ${sideTr[s]}, yani ${borderTr[s]} kenara gidiyor.`,
+    sky: "Renklere bak: bu parçada gökyüzü var, o yüzden en üste gider.",
+    colour: (c, w) =>
+      `Renklere bak: bu parça çoğunlukla ${colourTr[c]}, tıpkı resmin ${whereTr[w]} gibi, o yüzden oraya gider.`,
+    next: (c) =>
+      `Bitirdiğin yerden devam et: bu ${colourTr[c]} parça tahtadaki parçaların hemen yanına gidiyor. Çıkıntılarının oturacağı boşluğu ara.`,
+  },
+};
+
+const sideFr: Record<Side, string> = {
+  top: "en haut",
+  bottom: "en bas",
+  left: "à gauche",
+  right: "à droite",
+};
+const borderFr: Record<Side, string> = {
+  top: "du haut",
+  bottom: "du bas",
+  left: "de gauche",
+  right: "de droite",
+};
+const colourFr: Record<ColourName, string> = {
+  blue: "bleue",
+  teal: "turquoise",
+  green: "verte",
+  yellow: "jaune",
+  orange: "orange",
+  pink: "rose",
+  purple: "violette",
+  white: "blanche",
+  dark: "sombre",
+  brown: "marron",
+};
+const whereFr: Record<Where, string> = {
+  top: "le haut",
+  middle: "le centre",
+  bottom: "le bas",
+};
+const fr: JigStrings = {
+  help: "Faites glisser les pièces du plateau du bas vers le cadre. Une pièce se met en place toute seule quand elle est près de son emplacement. Les pièces qui vont ensemble s'assemblent.",
+  pieces: "Pièces",
+  moves: "Coups",
+  ghost: "Modèle",
+  edges: "Bords",
+  picture: "Image",
+  pickTitle: "Choisissez une image",
+  pictureN: (n) => `Image ${n}`,
+  close: "Fermer",
+  solved: "Puzzle terminé !",
+  solvedBody: "Toutes les pièces sont en place. Une autre image ?",
+  hop: {
+    start: "Cherchez d'abord les pièces à bord droit et faites le cadre !",
+    nice: ["Clic ! Parfait.", "C'est sa place !", "Hop, emboîtée !"],
+    join: "Ces deux-là vont ensemble !",
+    frame: "Le cadre est fini ! Remplissez le milieu.",
+    half: "À mi-chemin. Continuez !",
+    last: "Plus qu'une pièce !",
+  },
+  teach: {
+    corner:
+      "C'est un coin : cette pièce a deux bords droits, elle va donc dans un coin du puzzle. Les coins sont le meilleur point de départ.",
+    edge: (s) =>
+      `Commencez par les bords : les pièces avec un côté droit forment le cadre. Le côté droit de celle-ci est ${sideFr[s]}, elle va donc sur le bord ${borderFr[s]}.`,
+    sky: "Regardez les couleurs : cette pièce montre le ciel, elle va donc en haut.",
+    colour: (c, w) =>
+      `Regardez les couleurs : cette pièce est surtout ${colourFr[c]}, comme ${whereFr[w]} de l'image, elle va donc par là.`,
+    next: (c) =>
+      `Partez de ce qui est fait : cette pièce ${colourFr[c]} se place juste à côté de pièces déjà posées. Cherchez le creux où ses tenons s'emboîtent.`,
+  },
+};
+
+const sideDe: Record<Side, string> = {
+  top: "oben",
+  bottom: "unten",
+  left: "links",
+  right: "rechts",
+};
+const borderDe: Record<Side, string> = {
+  top: "oberen",
+  bottom: "unteren",
+  left: "linken",
+  right: "rechten",
+};
+const colourDe: Record<ColourName, string> = {
+  blue: "blau",
+  teal: "türkis",
+  green: "grün",
+  yellow: "gelb",
+  orange: "orange",
+  pink: "rosa",
+  purple: "lila",
+  white: "weiß",
+  dark: "dunkel",
+  brown: "braun",
+};
+const whereDe: Record<Where, string> = {
+  top: "der obere Teil",
+  middle: "die Mitte",
+  bottom: "der untere Teil",
+};
+const de: JigStrings = {
+  help: "Zieh die Teile aus der Ablage aufs Brett. Ein Teil rastet ein, sobald es nah an seinem Platz ist. Teile, die zusammenpassen, verbinden sich.",
+  pieces: "Teile",
+  moves: "Züge",
+  ghost: "Vorlage",
+  edges: "Ränder",
+  picture: "Bild",
+  pickTitle: "Bild auswählen",
+  pictureN: (n) => `Bild ${n}`,
+  close: "Schließen",
+  solved: "Puzzle fertig!",
+  solvedBody: "Alle Teile sind an ihrem Platz. Noch ein Bild?",
+  hop: {
+    start: "Such zuerst die Teile mit geradem Rand und bau den Rahmen!",
+    nice: ["Klick! Passt genau.", "Genau da gehört es hin!", "Schnapp! Super."],
+    join: "Die zwei passen zusammen!",
+    frame: "Der Rahmen steht! Jetzt füll die Mitte.",
+    half: "Halb geschafft. Weiter so!",
+    last: "Nur noch ein Teil!",
+  },
+  teach: {
+    corner:
+      "Das ist ein Eckteil: Es hat zwei gerade Seiten und gehört deshalb in eine Ecke. Mit den Ecken fängt man am leichtesten an.",
+    edge: (s) =>
+      `Fang mit dem Rand an: Teile mit einer geraden Seite gehören an den Rahmen. Bei diesem Teil ist die gerade Seite ${sideDe[s]}, also kommt es an den ${borderDe[s]} Rand.`,
+    sky: "Achte auf die Farben: In diesem Teil ist Himmel, also gehört es nach oben.",
+    colour: (c, w) =>
+      `Achte auf die Farben: Dieses Teil ist fast ganz ${colourDe[c]}, genau wie ${whereDe[w]} des Bildes, also gehört es dorthin.`,
+    next: (c) =>
+      `Bau an dem weiter, was schon liegt: Dieses Teil ist ${colourDe[c]} und passt direkt neben Teile, die schon auf dem Brett liegen. Such die Lücke, in die seine Nasen passen.`,
+  },
+};
+
+export const jigStrings: Record<Locale, JigStrings> = {
+  en,
+  es,
+  pt,
+  tr,
+  fr,
+  de,
+};

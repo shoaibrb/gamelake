@@ -48,6 +48,32 @@ const fr: GuideSet = {
         ["Puis-je annuler un coup ?", "En Facile et en Moyen, vous pouvez annuler votre dernier coup. Les modes Difficile et Quotidien ne permettent pas d'annuler."],
       ],
     },
+    jigsaw: {
+      intro:
+        "Jouez au puzzle en ligne gratuit : de vraies pièces à tenons et mortaises, découpées dans les illustrations du lac de GameLake avec Hop la grenouille. Faites glisser les pièces sur le plateau, entendez-les s'emboîter et choisissez de 12 à 64 pièces. Sans téléchargement, pensé pour le téléphone.",
+      howTo: [
+        "Choisissez un mode : Facile compte 12 à 16 pièces, Moyen environ 36 et Difficile 63 ou 64. Le puzzle du jour a la même image et la même découpe pour tout le monde.",
+        "Les pièces libres attendent dans le bac sous le plateau (à côté sur grand écran). Faites glisser le bac sur le côté pour en voir d'autres.",
+        "Faites glisser une pièce sur le plateau. Près de son emplacement, elle s'emboîte avec un clic et reste en place.",
+        "Deux pièces libres qui vont ensemble s'assemblent quand vous posez l'une à côté de l'autre, puis se déplacent ensemble.",
+        "Bloqué ? Modèle affiche l'image en transparence sur le plateau, Bords ne montre que les pièces à bord droit et Apprends-moi désigne une pièce et sa place.",
+      ],
+      tips: [
+        "Commencez par les quatre coins, puis le reste du bord : les pièces avec un côté droit vont toujours sur le cadre.",
+        "Triez par couleur. Les pièces de ciel vont en haut, l'eau et l'herbe en bas.",
+        "Avancez à partir de ce qui est posé : les pièces voisines d'une zone terminée sont les plus faciles à repérer.",
+        "Regardez aussi la forme. Une pièce avec des tenons des deux côtés se place entre deux pièces à creux.",
+        "Assemblez de petits groupes de pièces hors du plateau, puis posez le groupe entier d'un coup.",
+      ],
+      faq: [
+        ["Ces puzzles sont-ils gratuits ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+        ["Combien de pièces y a-t-il ?", "Facile compte 12 ou 16 pièces, Moyen environ 36, Difficile 63 ou 64 et le puzzle du jour 25 ou 30, selon que l'image est carrée ou large."],
+        ["Puis-je choisir l'image ?", "Oui. En Facile, Moyen et Difficile, touchez Image pour choisir l'une des illustrations du lac. Pour le puzzle du jour, l'image est imposée."],
+        ["À quoi sert le modèle ?", "C'est une copie transparente de l'image finie sur le plateau, pour voir où va chaque pièce. Il est activé en Facile, vous pouvez l'activer en Moyen et pour le puzzle du jour, et il n'existe pas en Difficile."],
+        ["Y a-t-il un puzzle du jour ?", "Oui. Chaque jour, un nouveau puzzle : la même image et la même découpe pour tous les joueurs, avec son propre classement."],
+        ["Comment faire un puzzle sur téléphone ?", "Le plateau tient dans l'écran et les pièces attendent dans un bac en dessous. Faites glisser le bac sur le côté pour les parcourir, puis tirez une pièce vers le plateau."],
+      ],
+    },
     mahjong: {
       intro:
         "Jouez au mahjong gratuit en ligne, sans téléchargement : le grand classique du Mahjong Solitaire, revisité par GameLake avec des tuiles lotus, nénuphar et carpe koï sur un lac au clair de lune. Chaque plateau est conçu pour pouvoir être entièrement vidé.",
