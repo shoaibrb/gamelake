@@ -404,6 +404,8 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const goal = profile ? nextHatGoal(profile, locale) : null;
   const inkOf = (k: number) => INKS[Math.max(0, order.indexOf(k)) % INKS.length];
   const selSet = new Set(sel);
+  const cellInk = new Map<number, string>();
+  order.forEach((k) => puzzle.words[k].cells.forEach((c) => cellInk.set(c, inkOf(k))));
   const capsule = (cells: number[]) => {
     const a = cells[0];
     const b = cells[cells.length - 1];
@@ -480,7 +482,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       </div>
 
       <div ref={stage} className={`${ms.stage} ${s.stage}`}>
-        <div className={ms.water} aria-hidden="true">
+        <div className={`${ms.water} ${ms.scene}`} style={{ "--scene": "url(/scenes/wordsearch.webp)" } as CSSProperties} aria-hidden="true">
           <span className={ms.caustics} />
           <span className={ms.caustics2} />
           <span className={ms.waves} />
@@ -523,7 +525,8 @@ export function WordSearch({ locale }: { locale: Locale }) {
                 key={i}
                 role="gridcell"
                 aria-label={ch}
-                className={`${s.cell} ${selSet.has(i) ? s.cellSel : ""} ${i === focus ? s.cellFocus : ""}`}
+                className={`${s.cell} ${selSet.has(i) ? s.cellSel : ""} ${i === focus ? s.cellFocus : ""} ${cellInk.has(i) ? s.cellFound : ""}`}
+                style={cellInk.has(i) ? ({ "--tile": cellInk.get(i) } as CSSProperties) : undefined}
               >
                 {ch}
               </span>

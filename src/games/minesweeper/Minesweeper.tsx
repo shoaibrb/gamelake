@@ -514,7 +514,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- The lake ---- */}
       <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        <div className={s.water} aria-hidden="true">
+        <div className={`${s.water} ${s.scene}`} style={{ "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties} aria-hidden="true">
           <span className={s.caustics} />
           <span className={s.caustics2} />
           <span className={s.waves} />

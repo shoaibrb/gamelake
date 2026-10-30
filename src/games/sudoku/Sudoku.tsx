@@ -546,7 +546,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
       {/* ---- The lake ---- */}
       <div ref={stage} className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}>
-        <div className={ms.water} aria-hidden="true">
+        <div className={`${ms.water} ${ms.scene}`} style={{ "--scene": "url(/scenes/sudoku.webp)" } as CSSProperties} aria-hidden="true">
           <span className={ms.caustics} />
           <span className={ms.caustics2} />
           <span className={ms.waves} />
