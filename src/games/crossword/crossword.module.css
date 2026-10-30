@@ -1,0 +1,236 @@
+/* Cream and navy ceramic tiles on the golden-hour lake (as on the cover). */
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: clamp(3px, 0.8vw, 5px);
+  width: min(
+    100%,
+    calc(var(--cols) * min(58px, (100dvh - 520px) / var(--rows)))
+  );
+  min-width: min(100%, calc(var(--cols) * 30px));
+  margin: 6px auto;
+  padding: clamp(6px, 1.6vw, 10px);
+  border-radius: 16px;
+  background: rgba(6, 21, 30, 0.35);
+}
+.wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  min-height: 470px;
+}
+.block {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background: transparent;
+}
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: clamp(5px, 1.2vw, 8px);
+  background:
+    radial-gradient(
+      circle at 30% 22%,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(160deg, #fffbf0 0%, #ece2c8 100%);
+  box-shadow:
+    0 3px 0 #b9a77c,
+    0 5px 8px rgba(2, 20, 26, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.inWord {
+  background:
+    radial-gradient(
+      circle at 30% 22%,
+      rgba(255, 255, 255, 0.7),
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(160deg, #eaf8c6 0%, #d3eaa0 100%);
+}
+.cursor {
+  background: linear-gradient(160deg, #2a4a8a 0%, #1a2f5e 100%);
+  box-shadow:
+    0 3px 0 #0d1a38,
+    0 0 0 3px #c8f53b,
+    0 0 14px rgba(200, 245, 59, 0.5);
+}
+.cursor .letter,
+.cursor .num {
+  color: #ffffff;
+}
+.num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font: 800 clamp(8px, 1.9vw, 11px) / 1 var(--font-sans);
+  color: #4a5a6a;
+}
+.letter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 8%;
+  font: 800 clamp(16px, 4.6vw, 28px) / 1 var(--font-display);
+  color: #1a2f5e;
+}
+.wrong .letter {
+  color: #d93d12;
+  text-decoration: line-through;
+}
+.revealed .letter {
+  color: #0e8a7f;
+}
+
+.below {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clueBar {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.arrow {
+  width: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 800 26px/1 var(--font-sans);
+  cursor: pointer;
+}
+.clue {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: #1a2f5e;
+  color: #fffbf0;
+  text-align: left;
+  font: 600 15px/1.3 var(--font-sans);
+  cursor: pointer;
+}
+.clue b {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 13px/1 var(--font-sans);
+}
+
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kbRow {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.key {
+  flex: 0 1 calc((100% - (var(--n) - 1) * 4px) / var(--n));
+  max-width: 48px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--surface-sunken);
+  font: 800 17px/1 var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--surface-sunken);
+}
+.back {
+  flex-basis: calc((100% - (var(--n) - 1) * 4px) / var(--n) * 1.6);
+  max-width: 76px;
+}
+
+.lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 4px 4px 0;
+}
+.lists h3 {
+  margin: 0 0 6px;
+  font: 800 15px var(--font-display);
+  color: var(--splash-text);
+}
+.lists ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.lists button {
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: 500 14px/1.35 var(--font-sans);
+  cursor: pointer;
+}
+.lists button b {
+  margin-right: 6px;
+}
+.liOn button {
+  background: var(--surface-raised);
+}
+.liDone button {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+}
+
+@media (max-width: 640px) {
+  .lists {
+    display: none;
+  }
+  .board {
+    width: min(
+      100%,
+      calc(var(--cols) * max(30px, min(50px, (100dvh - 610px) / var(--rows))))
+    );
+    min-width: 0;
+  }
+  .wrap {
+    min-height: 0;
+  }
+  .key {
+    height: 42px;
+    font-size: 15px;
+  }
+  .clue {
+    font-size: 14px;
+    min-height: 46px;
+  }
+}
+@media (min-width: 641px) {
+  .kb {
+    display: none;
+  }
+}

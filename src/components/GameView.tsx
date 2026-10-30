@@ -8,6 +8,7 @@ import { TicTacToe } from "@/games/tictactoe/TicTacToe";
 import { Connect4 } from "@/games/connect4/Connect4";
 import { Snake } from "@/games/snake/Snake";
 import { Chess } from "@/games/chess/Chess";
+import { Crossword } from "@/games/crossword/Crossword";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
@@ -47,6 +48,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 <Snake locale={locale} />
               ) : game.id === "chess" ? (
                 <Chess locale={locale} />
+              ) : game.id === "crossword" ? (
+                <Crossword locale={locale} />
               ) : (
               <div className={s.stage}>
                 <div className={s.stageArt}>

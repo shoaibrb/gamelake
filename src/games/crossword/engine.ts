@@ -1,0 +1,217 @@
+import type { Locale } from "@/lib/i18n";
+import { hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
+import { clues } from "./clues";
+
+export type Difficulty = "easy" | "medium" | "hard";
+export type Dir = "across" | "down";
+export type Entry = {
+  num: number;
+  dir: Dir;
+  row: number;
+  col: number;
+  answer: string[];
+  clue: string;
+  cells: number[];
+};
+export type Puzzle = {
+  rows: number;
+  cols: number;
+  solution: (string | null)[];
+  entries: Entry[];
+  numbers: Record<number, number>;
+};
+
+const CFG: Record<Difficulty, { size: number; words: number }> = {
+  easy: { size: 7, words: 5 },
+  medium: { size: 9, words: 8 },
+  hard: { size: 11, words: 12 },
+};
+
+const letters = (w: string) => Array.from(w);
+
+function shuffle<T>(a: T[], rand: () => number): T[] {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+type Placed = {
+  word: string;
+  clue: string;
+  row: number;
+  col: number;
+  dir: Dir;
+};
+
+function attempt(
+  pool: [string, string][],
+  S: number,
+  target: number,
+  rand: () => number,
+): Placed[] {
+  const grid: (string | null)[][] = Array.from({ length: S }, () =>
+    Array(S).fill(null),
+  );
+  const dirAt: (Dir | "both" | null)[][] = Array.from({ length: S }, () =>
+    Array(S).fill(null),
+  );
+  const placed: Placed[] = [];
+  const words = shuffle(pool.slice(), rand).filter(
+    ([w]) => letters(w).length <= S,
+  );
+  // seed: a longish word across the middle
+  const seedIdx = words.findIndex(
+    ([w]) => letters(w).length >= Math.min(S - 1, 5),
+  );
+  const [first] = words.splice(Math.max(0, seedIdx), 1);
+  const L0 = letters(first[0]);
+  const r0 = Math.floor(S / 2);
+  const c0 = Math.floor((S - L0.length) / 2);
+  L0.forEach((ch, k) => {
+    grid[r0][c0 + k] = ch;
+    dirAt[r0][c0 + k] = "across";
+  });
+  placed.push({
+    word: first[0],
+    clue: first[1],
+    row: r0,
+    col: c0,
+    dir: "across",
+  });
+
+  const fits = (L: string[], r: number, c: number, d: Dir): number => {
+    const dr = d === "down" ? 1 : 0;
+    const dc = d === "across" ? 1 : 0;
+    const er = r + dr * (L.length - 1);
+    const ec = c + dc * (L.length - 1);
+    if (r < 0 || c < 0 || er >= S || ec >= S) return -1;
+    // the cells just before and after the word must be empty
+    const br = r - dr;
+    const bc = c - dc;
+    if (br >= 0 && bc >= 0 && grid[br][bc]) return -1;
+    const ar = er + dr;
+    const ac = ec + dc;
+    if (ar < S && ac < S && grid[ar]?.[ac]) return -1;
+    let cross = 0;
+    for (let k = 0; k < L.length; k++) {
+      const rr = r + dr * k;
+      const cc = c + dc * k;
+      const g = grid[rr][cc];
+      if (g) {
+        if (g !== L[k] || dirAt[rr][cc] === d || dirAt[rr][cc] === "both")
+          return -1;
+        cross++;
+      } else {
+        // no side-by-side neighbours for new letters
+        const n1 = d === "across" ? grid[rr - 1]?.[cc] : grid[rr]?.[cc - 1];
+        const n2 = d === "across" ? grid[rr + 1]?.[cc] : grid[rr]?.[cc + 1];
+        if (n1 || n2) return -1;
+      }
+    }
+    return cross;
+  };
+
+  for (let pass = 0; pass < 3 && placed.length < target; pass++) {
+    for (const [w, clue] of words) {
+      if (placed.length >= target) break;
+      if (placed.some((p) => p.word === w)) continue;
+      const L = letters(w);
+      const options: { r: number; c: number; d: Dir; cross: number }[] = [];
+      for (let r = 0; r < S; r++)
+        for (let c = 0; c < S; c++) {
+          const g = grid[r][c];
+          if (!g) continue;
+          L.forEach((ch, k) => {
+            if (ch !== g) return;
+            for (const d of ["across", "down"] as Dir[]) {
+              const sr = d === "down" ? r - k : r;
+              const sc = d === "across" ? c - k : c;
+              const x = fits(L, sr, sc, d);
+              if (x > 0) options.push({ r: sr, c: sc, d, cross: x });
+            }
+          });
+        }
+      if (!options.length) continue;
+      options.sort((a, b) => b.cross - a.cross || rand() - 0.5);
+      const o = options[Math.floor(rand() * Math.min(3, options.length))];
+      L.forEach((ch, k) => {
+        const rr = o.r + (o.d === "down" ? k : 0);
+        const cc = o.c + (o.d === "across" ? k : 0);
+        if (grid[rr][cc]) dirAt[rr][cc] = "both";
+        else dirAt[rr][cc] = o.d;
+        grid[rr][cc] = ch;
+      });
+      placed.push({ word: w, clue, row: o.r, col: o.c, dir: o.d });
+    }
+  }
+  return placed;
+}
+
+export function generate(
+  locale: Locale,
+  d: Difficulty,
+  rand: () => number = Math.random,
+): Puzzle {
+  const { size, words } = CFG[d];
+  let best: Placed[] = [];
+  for (let k = 0; k < 40 && best.length < words; k++) {
+    const p = attempt(clues[locale], size, words, rand);
+    if (p.length > best.length) best = p;
+  }
+  // crop to the used area
+  let minR = size,
+    minC = size,
+    maxR = 0,
+    maxC = 0;
+  for (const p of best) {
+    const L = letters(p.word).length;
+    minR = Math.min(minR, p.row);
+    minC = Math.min(minC, p.col);
+    maxR = Math.max(maxR, p.dir === "down" ? p.row + L - 1 : p.row);
+    maxC = Math.max(maxC, p.dir === "across" ? p.col + L - 1 : p.col);
+  }
+  const rows = maxR - minR + 1;
+  const cols = maxC - minC + 1;
+  const solution: (string | null)[] = Array(rows * cols).fill(null);
+  const ents = best.map((p) => {
+    const L = letters(p.word);
+    const cells = L.map((ch, k) => {
+      const r = p.row - minR + (p.dir === "down" ? k : 0);
+      const c = p.col - minC + (p.dir === "across" ? k : 0);
+      solution[r * cols + c] = ch;
+      return r * cols + c;
+    });
+    return {
+      dir: p.dir,
+      row: p.row - minR,
+      col: p.col - minC,
+      answer: L,
+      clue: p.clue,
+      cells,
+    };
+  });
+  // number the starts in reading order
+  const starts = [...new Set(ents.map((e) => e.cells[0]))].sort(
+    (a, b) => a - b,
+  );
+  const numbers: Record<number, number> = {};
+  starts.forEach((cell, k) => (numbers[cell] = k + 1));
+  const entries: Entry[] = ents
+    .map((e) => ({ ...e, num: numbers[e.cells[0]] }))
+    .sort((a, b) =>
+      a.dir === b.dir ? a.num - b.num : a.dir === "across" ? -1 : 1,
+    );
+  return { rows, cols, solution, entries, numbers };
+}
+
+export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
+  return generate(
+    locale,
+    "medium",
+    mulberry32(hashSeed(`gamelake-cw-${locale}-${key}`)),
+  );
+}
+
+export { todayKey };
