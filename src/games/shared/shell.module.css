@@ -1,0 +1,73 @@
+.root,
+.hop,
+.stage {
+  /* hooks for the phone layout */
+}
+.stage {
+  display: grid;
+  place-items: center;
+}
+
+/* Turn indicator pill used by vs-Hop games */
+.turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  font: 700 14px var(--font-sans);
+}
+.turnDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.score3 {
+  display: inline-flex;
+  gap: 10px;
+  font: 700 14px var(--font-sans);
+}
+.score3 b {
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+}
+.controls > * {
+  flex: 1;
+}
+.btn {
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .root {
+    gap: 8px;
+  }
+  .hop {
+    margin-bottom: -22px;
+  }
+  .hop p {
+    margin-bottom: 22px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    line-height: 16px;
+  }
+  .stage {
+    padding: 6px;
+  }
+}

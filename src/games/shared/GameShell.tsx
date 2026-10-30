@@ -1,0 +1,250 @@
+"use client";
+
+import { useEffect, useState, type CSSProperties, type ReactNode, type Ref } from "react";
+import type { Locale } from "@/lib/i18n";
+import ms from "../minesweeper/minesweeper.module.css";
+import { chrome } from "./gameStrings";
+import { Mascot, type Mood } from "./Mascot";
+import { levelFromXp, nextHatGoal, saveProfile, type Hat, type Profile } from "./profile";
+import { isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMusic } from "./sfx";
+import s from "./shell.module.css";
+
+export type EndCard = {
+  result: "won" | "lost" | "draw";
+  title: string;
+  body?: string;
+  stars?: number;
+  cells: { label: string; value: string }[];
+  xp: number;
+  hats: Hat[];
+  leveled: boolean;
+  newBest?: boolean;
+  primary: { label: string; onClick: () => void };
+  secondary?: { label: string; onClick: () => void };
+};
+
+type Props = {
+  locale: Locale;
+  scene: string;
+  modes: { id: string; label: string; daily?: boolean; done?: boolean }[];
+  mode: string;
+  onMode: (id: string) => void;
+  stats: ReactNode;
+  mood: Mood;
+  quip: string;
+  profile: Profile | null;
+  onProfile: (p: Profile) => void;
+  stageRef?: Ref<HTMLDivElement>;
+  shake?: boolean;
+  /** Progress bar across the top of the lake, 0–100. */
+  progress?: number;
+  children: ReactNode;
+  overlay?: ReactNode;
+  end: EndCard | null;
+  below?: ReactNode;
+  help: string;
+};
+
+/** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
+export function GameShell(p: Props) {
+  const t = chrome(p.locale);
+  const [muted, setMutedState] = useState(false);
+  const [music, setMusicState] = useState(false);
+  const [phone, setPhone] = useState(false);
+
+  useEffect(() => {
+    setMutedState(isMuted());
+    setMusicState(isMusicOn());
+    const mq = window.matchMedia("(max-width: 640px)");
+    setPhone(mq.matches);
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener("change", on);
+    requestMusic();
+    return () => {
+      mq.removeEventListener("change", on);
+      releaseMusic();
+    };
+  }, []);
+
+  const lvl = levelFromXp(p.profile?.xp ?? 0);
+  const hat = p.profile?.hat ?? "none";
+  const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
+  const chooseHat = (h: Hat) => {
+    if (!p.profile) return;
+    const np = { ...p.profile, hat: h };
+    saveProfile(np);
+    p.onProfile(np);
+  };
+
+  return (
+    <div className={`${ms.root} ${s.root}`}>
+      <div className={ms.top}>
+        <div className={ms.seg} role="group" aria-label={t.difficulty}>
+          {p.modes.map((m) => (
+            <button key={m.id} type="button" aria-pressed={p.mode === m.id} className={`${ms.segBtn} ${m.daily ? ms.segDaily : ""}`} onClick={() => p.onMode(m.id)}>
+              {m.daily && (
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="15" rx="3" />
+                  <path d="M8 3 V7 M16 3 V7 M4 10 H20" />
+                </svg>
+              )}
+              {m.label}
+              {m.done && <span className={ms.dot} aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+        <div className={ms.stats}>{p.stats}</div>
+      </div>
+
+      <div className={`${ms.hopRow} ${s.hop}`}>
+        <Mascot mood={p.mood} size={phone ? 62 : 104} hat={hat} />
+        <div className={ms.bubbleCol}>
+          <p className={ms.bubble} aria-live="polite">
+            {p.quip}
+          </p>
+        </div>
+        <div className={ms.playerStrip}>
+          <span className={ms.levelPill}>
+            {t.level} <b>{lvl.level}</b>
+          </span>
+          <span className={ms.xpBar} aria-hidden="true">
+            <span style={{ width: `${Math.round((lvl.into / lvl.need) * 100)}%` }} />
+          </span>
+        </div>
+      </div>
+
+      <div ref={p.stageRef} className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}>
+        <div className={`${ms.water} ${ms.scene}`} style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties} aria-hidden="true">
+          <span className={ms.waves} />
+        </div>
+        {p.progress !== undefined && (
+          <div className={ms.progress} aria-hidden="true">
+            <span style={{ width: `${p.progress}%` }} />
+          </div>
+        )}
+        {p.children}
+        {p.overlay}
+
+        {p.end && p.profile && (
+          <div className={ms.end} role="dialog" aria-label={p.end.title}>
+            <div className={ms.card} data-result={p.end.result === "won" ? "won" : "lost"}>
+              <Mascot mood={p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think"} size={104} hat={hat} />
+              <h2 className={ms.endTitle}>{p.end.title}</h2>
+              {p.end.stars !== undefined && p.end.result === "won" ? (
+                <div className={ms.starsRow} aria-label={`${t.stars}: ${p.end.stars}`}>
+                  {[1, 2, 3].map((k) => (
+                    <svg key={k} width="34" height="34" viewBox="0 0 24 24" className={k <= (p.end?.stars ?? 0) ? ms.starOn : ms.starOff} style={{ animationDelay: `${k * 160}ms` }} aria-hidden="true">
+                      <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" fill="currentColor" />
+                    </svg>
+                  ))}
+                </div>
+              ) : (
+                p.end.body && <p className={ms.endBody}>{p.end.body}</p>
+              )}
+              <div className={ms.endGrid}>
+                {p.end.cells.map((c) => (
+                  <span key={c.label}>
+                    <small>{c.label}</small>
+                    <b>{c.value}</b>
+                  </span>
+                ))}
+              </div>
+              <div className={ms.badges}>
+                <span className={ms.xpBadge}>{t.xpGained(p.end.xp)}</span>
+                {p.end.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {p.end.newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
+                {p.end.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
+              </div>
+              {p.profile.hats.length > 1 && (
+                <div className={ms.hatPicker} role="group" aria-label={t.newHat}>
+                  {p.profile.hats.map((h) => (
+                    <button key={h} type="button" aria-pressed={hat === h} className={ms.hatBtn} onClick={() => chooseHat(h)} title={t.hats[h]} aria-label={t.hats[h]}>
+                      <Mascot mood="idle" size={40} hat={h} />
+                    </button>
+                  ))}
+                </div>
+              )}
+              {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
+              <div className={ms.endActions}>
+                {p.end.secondary && (
+                  <button type="button" className={ms.ghost} onClick={p.end.secondary.onClick}>
+                    {p.end.secondary.label}
+                  </button>
+                )}
+                <button type="button" className={ms.play} onClick={p.end.primary.onClick} autoFocus>
+                  {p.end.primary.label}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {p.below}
+
+      <div className={ms.footerRow}>
+        <p className={ms.hint}>{p.help}</p>
+        <div className={ms.audio}>
+          <button
+            type="button"
+            className={ms.icon}
+            aria-pressed={!muted}
+            aria-label={t.sound}
+            onClick={() => {
+              setMuted(!muted);
+              setMutedState(!muted);
+            }}
+          >
+            {muted ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 L22 14 M22 9 L17 14" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4 9 H8 L13 5 V19 L8 15 H4 Z M17 9 C18.5 10.5 18.5 13.5 17 15 M19.5 6.5 C22.5 9.5 22.5 14.5 19.5 17.5" />
+              </svg>
+            )}
+          </button>
+          <button
+            type="button"
+            className={ms.icon}
+            aria-pressed={music}
+            aria-label={t.music}
+            onClick={() => {
+              setMusic(!music);
+              setMusicState(!music);
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 18 V6 L20 4 V16" />
+              <circle cx="6.5" cy="18" r="2.5" />
+              <circle cx="17.5" cy="16" r="2.5" />
+              {!music && <path d="M3 3 L21 21" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Stat({ label, children, hot }: { label: string; children: ReactNode; hot?: boolean }) {
+  return (
+    <span className={`${ms.stat} ${hot ? ms.comboHot : ""}`} title={label}>
+      <span className="sr-only">{label}: </span>
+      {children}
+    </span>
+  );
+}
+
+export const ClockIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+    <circle cx="12" cy="13" r="8" />
+    <path d="M12 9 V13 L15 15 M9 2 H15" />
+  </svg>
+);
+export const StarIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
+  </svg>
+);

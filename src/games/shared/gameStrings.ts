@@ -1,0 +1,159 @@
+import type { Locale } from "@/lib/i18n";
+import { msStrings, type MsStrings } from "../minesweeper/strings";
+
+/** Chrome shared by every game (levels, hats, sound…), borrowed from Minesweeper's strings. */
+export type Chrome = Pick<
+  MsStrings,
+  | "easy" | "medium" | "hard" | "difficulty" | "time" | "best" | "newGame" | "playAgain" | "newBest" | "sound" | "music"
+  | "daily" | "dailyTitle" | "score" | "streak" | "level" | "hintBtn" | "hintsLeft" | "xpGained" | "levelUp"
+  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats"
+>;
+export const chrome = (l: Locale): Chrome => msStrings[l];
+
+type Quips = { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
+
+/** Strings for games played against Hop (Tic-Tac-Toe, Connect 4, Chess). */
+export type VsStrings = {
+  twoPlayer: string;
+  youWin: string;
+  hopWins: string;
+  draw: string;
+  p1Wins: string;
+  p2Wins: string;
+  yourTurn: string;
+  hopTurn: string;
+  p1Turn: string;
+  p2Turn: string;
+  wins: string;
+  losses: string;
+  draws: string;
+  undo: string;
+  winBody: string;
+  loseBody: string;
+  drawBody: string;
+  /** Hop is the opponent here: he is happy when he plays well and sad when you win. */
+  hop: Quips;
+};
+
+export const vsStrings: Record<Locale, VsStrings> = {
+  en: {
+    twoPlayer: "2 players", youWin: "You win!", hopWins: "Hop wins!", draw: "Draw!", p1Wins: "Player 1 wins!", p2Wins: "Player 2 wins!",
+    yourTurn: "Your turn", hopTurn: "Hop is thinking…", p1Turn: "Player 1's turn", p2Turn: "Player 2's turn",
+    wins: "Wins", losses: "Losses", draws: "Draws", undo: "Undo",
+    winBody: "You out-smarted the frog. Rematch?", loseBody: "Hop got you this time. Try again?", drawBody: "Neck and neck. One more?",
+    hop: {
+      idle: ["Your move, friend!", "Ribbit. Let's play!"],
+      think: ["Hmm, let me think…", "Where should I go…"],
+      nervous: ["Uh oh, nice move!", "Wait, I didn't see that!"],
+      happy: ["Hehe, my turn was good!", "Got you there!"],
+      win: ["Ribbit! I win!", "Pond champion, that's me!"],
+      lost: ["Aww, you got me!", "Well played. Rematch?"],
+    },
+  },
+  es: {
+    twoPlayer: "2 jugadores", youWin: "¡Ganaste!", hopWins: "¡Gana Hop!", draw: "¡Empate!", p1Wins: "¡Gana el jugador 1!", p2Wins: "¡Gana el jugador 2!",
+    yourTurn: "Tu turno", hopTurn: "Hop está pensando…", p1Turn: "Turno del jugador 1", p2Turn: "Turno del jugador 2",
+    wins: "Victorias", losses: "Derrotas", draws: "Empates", undo: "Deshacer",
+    winBody: "Le ganaste a la rana. ¿Revancha?", loseBody: "Hop te ganó esta vez. ¿Otra?", drawBody: "Muy parejo. ¿Una más?",
+    hop: {
+      idle: ["¡Te toca, amigo!", "Croac. ¡A jugar!"],
+      think: ["Mmm, déjame pensar…", "¿Dónde juego…?"],
+      nervous: ["¡Uy, buena jugada!", "¡No vi eso venir!"],
+      happy: ["¡Jeje, buena jugada mía!", "¡Te pillé!"],
+      win: ["¡Croac! ¡Gané!", "¡El campeón del estanque soy yo!"],
+      lost: ["¡Ay, me ganaste!", "Bien jugado. ¿Revancha?"],
+    },
+  },
+  pt: {
+    twoPlayer: "2 jogadores", youWin: "Você venceu!", hopWins: "Hop venceu!", draw: "Empate!", p1Wins: "Jogador 1 venceu!", p2Wins: "Jogador 2 venceu!",
+    yourTurn: "Sua vez", hopTurn: "Hop está pensando…", p1Turn: "Vez do jogador 1", p2Turn: "Vez do jogador 2",
+    wins: "Vitórias", losses: "Derrotas", draws: "Empates", undo: "Desfazer",
+    winBody: "Você foi mais esperto que o sapo. Revanche?", loseBody: "O Hop ganhou desta vez. De novo?", drawBody: "Pau a pau. Mais uma?",
+    hop: {
+      idle: ["Sua vez, amigo!", "Croac. Vamos jogar!"],
+      think: ["Hmm, deixa eu pensar…", "Onde eu jogo…"],
+      nervous: ["Opa, boa jogada!", "Não vi essa!"],
+      happy: ["Hehe, mandei bem!", "Te peguei!"],
+      win: ["Croac! Ganhei!", "Campeão da lagoa sou eu!"],
+      lost: ["Ah, você me pegou!", "Boa partida. Revanche?"],
+    },
+  },
+  tr: {
+    twoPlayer: "2 oyuncu", youWin: "Kazandın!", hopWins: "Hop kazandı!", draw: "Berabere!", p1Wins: "1. oyuncu kazandı!", p2Wins: "2. oyuncu kazandı!",
+    yourTurn: "Sıra sende", hopTurn: "Hop düşünüyor…", p1Turn: "Sıra 1. oyuncuda", p2Turn: "Sıra 2. oyuncuda",
+    wins: "Galibiyet", losses: "Mağlubiyet", draws: "Beraberlik", undo: "Geri al",
+    winBody: "Kurbağayı alt ettin. Rövanş?", loseBody: "Bu sefer Hop kazandı. Tekrar?", drawBody: "Başa baş. Bir daha?",
+    hop: {
+      idle: ["Sıra sende dostum!", "Vrak. Hadi oynayalım!"],
+      think: ["Hmm, bir düşüneyim…", "Nereye oynasam…"],
+      nervous: ["Eyvah, güzel hamle!", "Bunu görmemiştim!"],
+      happy: ["Hehe, iyi hamleydi!", "Yakaladım seni!"],
+      win: ["Vrak! Kazandım!", "Gölün şampiyonu benim!"],
+      lost: ["Off, yendin beni!", "İyi oyundu. Rövanş?"],
+    },
+  },
+  fr: {
+    twoPlayer: "2 joueurs", youWin: "Gagné !", hopWins: "Hop gagne !", draw: "Égalité !", p1Wins: "Le joueur 1 gagne !", p2Wins: "Le joueur 2 gagne !",
+    yourTurn: "À vous", hopTurn: "Hop réfléchit…", p1Turn: "Au joueur 1", p2Turn: "Au joueur 2",
+    wins: "Victoires", losses: "Défaites", draws: "Nuls", undo: "Annuler",
+    winBody: "Vous avez battu la grenouille. Revanche ?", loseBody: "Hop vous a eu cette fois. On rejoue ?", drawBody: "Au coude à coude. Encore une ?",
+    hop: {
+      idle: ["À vous de jouer !", "Croâ. On joue !"],
+      think: ["Hmm, laissez-moi réfléchir…", "Où vais-je jouer…"],
+      nervous: ["Oh, joli coup !", "Je ne l'avais pas vu !"],
+      happy: ["Hihi, bien joué moi !", "Je vous ai eu !"],
+      win: ["Croâ ! J'ai gagné !", "Le champion de la mare, c'est moi !"],
+      lost: ["Oh, vous m'avez eu !", "Bien joué. Revanche ?"],
+    },
+  },
+  de: {
+    twoPlayer: "2 Spieler", youWin: "Gewonnen!", hopWins: "Hop gewinnt!", draw: "Unentschieden!", p1Wins: "Spieler 1 gewinnt!", p2Wins: "Spieler 2 gewinnt!",
+    yourTurn: "Du bist dran", hopTurn: "Hop denkt nach…", p1Turn: "Spieler 1 ist dran", p2Turn: "Spieler 2 ist dran",
+    wins: "Siege", losses: "Niederlagen", draws: "Remis", undo: "Rückgängig",
+    winBody: "Du hast den Frosch überlistet. Revanche?", loseBody: "Diesmal hat Hop gewonnen. Nochmal?", drawBody: "Kopf an Kopf. Noch eine?",
+    hop: {
+      idle: ["Du bist dran!", "Quak. Lass uns spielen!"],
+      think: ["Hmm, lass mich überlegen…", "Wohin setze ich…"],
+      nervous: ["Oh, guter Zug!", "Das habe ich nicht gesehen!"],
+      happy: ["Hehe, guter Zug von mir!", "Hab dich!"],
+      win: ["Quak! Gewonnen!", "Teich-Champion, das bin ich!"],
+      lost: ["Oh, du hast mich erwischt!", "Gut gespielt. Revanche?"],
+    },
+  },
+};
+
+/** Game-specific extras. */
+export const extra = {
+  tictactoe: {
+    en: { help: "Get three in a row before Hop does. You are the bamboo X, Hop plays the rings." },
+    es: { help: "Haz tres en raya antes que Hop. Tú eres la X de bambú, Hop juega con los aros." },
+    pt: { help: "Faça três em linha antes do Hop. Você é o X de bambu, o Hop joga com as boias." },
+    tr: { help: "Hop'tan önce üçünü yan yana getir. Sen bambu X'sin, Hop simitlerle oynar." },
+    fr: { help: "Alignez trois symboles avant Hop. Vous êtes le X en bambou, Hop joue les bouées." },
+    de: { help: "Bring drei in eine Reihe, bevor Hop es tut. Du bist das Bambus-X, Hop spielt die Ringe." },
+  },
+  connect4: {
+    en: { help: "Tap a column to drop a disc. Connect four in a row, column or diagonal." },
+    es: { help: "Toca una columna para soltar una ficha. Conecta cuatro en fila, columna o diagonal." },
+    pt: { help: "Toque numa coluna para soltar uma peça. Ligue quatro em linha, coluna ou diagonal." },
+    tr: { help: "Pul bırakmak için bir sütuna dokun. Yatay, dikey ya da çapraz dördü birleştir." },
+    fr: { help: "Touchez une colonne pour lâcher un jeton. Alignez-en quatre en ligne, colonne ou diagonale." },
+    de: { help: "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Verbinde vier in Reihe, Spalte oder Diagonale." },
+  },
+  chess: {
+    en: { help: "Tap a piece, then a highlighted square. You play white.", check: "Check!", checkmate: "Checkmate", stalemate: "Stalemate", promote: "Promote to", white: "White", black: "Black" },
+    es: { help: "Toca una pieza y luego una casilla marcada. Juegas con blancas.", check: "¡Jaque!", checkmate: "Jaque mate", stalemate: "Ahogado", promote: "Coronar en", white: "Blancas", black: "Negras" },
+    pt: { help: "Toque numa peça e depois numa casa destacada. Você joga de brancas.", check: "Xeque!", checkmate: "Xeque-mate", stalemate: "Afogamento", promote: "Promover a", white: "Brancas", black: "Pretas" },
+    tr: { help: "Bir taşa, sonra işaretli bir kareye dokun. Beyazlarla oynuyorsun.", check: "Şah!", checkmate: "Şah mat", stalemate: "Pat", promote: "Terfi et", white: "Beyaz", black: "Siyah" },
+    fr: { help: "Touchez une pièce, puis une case en surbrillance. Vous jouez les blancs.", check: "Échec !", checkmate: "Échec et mat", stalemate: "Pat", promote: "Promouvoir en", white: "Blancs", black: "Noirs" },
+    de: { help: "Tippe eine Figur an, dann ein markiertes Feld. Du spielst Weiß.", check: "Schach!", checkmate: "Schachmatt", stalemate: "Patt", promote: "Umwandeln in", white: "Weiß", black: "Schwarz" },
+  },
+  snake: {
+    en: { help: "Swipe, use the arrows or the pad to steer. Eat berries, don't bite your tail.", start: "Tap to start", over: "Splash!", overBody: "The snake tied itself in a knot.", length: "Length", paused: "Paused" },
+    es: { help: "Desliza, usa las flechas o el mando. Come bayas y no te muerdas la cola.", start: "Toca para empezar", over: "¡Splash!", overBody: "La serpiente se hizo un nudo.", length: "Largo", paused: "En pausa" },
+    pt: { help: "Deslize, use as setas ou o controle. Coma frutinhas e não morda o rabo.", start: "Toque para começar", over: "Splash!", overBody: "A cobrinha deu um nó em si mesma.", length: "Tamanho", paused: "Pausado" },
+    tr: { help: "Kaydır, ok tuşlarını ya da yön tuşlarını kullan. Meyve ye, kuyruğunu ısırma.", start: "Başlamak için dokun", over: "Şap!", overBody: "Yılan kendine düğüm attı.", length: "Uzunluk", paused: "Duraklatıldı" },
+    fr: { help: "Glissez, utilisez les flèches ou la croix. Mangez des baies, ne vous mordez pas la queue.", start: "Touchez pour commencer", over: "Plouf !", overBody: "Le serpent s'est fait un nœud.", length: "Longueur", paused: "Pause" },
+    de: { help: "Wische, nutze die Pfeiltasten oder das Steuerkreuz. Iss Beeren, beiß dir nicht in den Schwanz.", start: "Tippen zum Starten", over: "Platsch!", overBody: "Die Schlange hat sich verknotet.", length: "Länge", paused: "Pause" },
+  },
+} as const;
