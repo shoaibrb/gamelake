@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    "2048": {
+      intro:
+        "Jogue 2048 grátis online, sem baixar nada: deslize as peças, junte os números iguais e vá subindo até chegar à peça dourada de 2048. É fácil de aprender, difícil de largar e foi feito para jogar deslizando o dedo no celular.",
+      howTo: [
+        "Deslize para cima, para baixo, para a esquerda ou para a direita (ou use as setas do teclado) e todas as peças do tabuleiro andam até onde der.",
+        "Quando duas peças com o mesmo número se encostam, elas se juntam numa só que vale o dobro: 2 e 2 viram 4, 4 e 4 viram 8, e assim por diante.",
+        "Depois de cada jogada, um novo 2 (ou, às vezes, um 4) aparece num quadrado vazio.",
+        "Chegue à peça de 2048 para vencer e, se quiser, toque em Continuar para buscar uma pontuação maior. A partida acaba quando o tabuleiro fica cheio e nada mais pode ser juntado.",
+        "O Fácil usa um tabuleiro mais espaçoso de 5×5 e o Médio, o clássico 4×4; nos dois você pode desfazer a última jogada com Desfazer. O Difícil e o Diário são 4×4 e não deixam desfazer.",
+      ],
+      tips: [
+        "Escolha um canto e deixe sua maior peça sempre lá. Nas boas partidas, tudo vai sendo montado em direção a esse canto.",
+        "Use quase sempre só duas direções (por exemplo, para baixo e para a esquerda) e recorra a uma terceira só quando não tiver jeito.",
+        "Mantenha a fileira ao lado da sua peça grande cheia e em ordem, para que as junções desçam em cascata até o canto.",
+        "Não fique correndo atrás de junções pequenas no meio do tabuleiro; elas espalham suas peças e ocupam espaço.",
+      ],
+      faq: [
+        ["Dá para jogar 2048 grátis?", "Dá. Jogue 2048 grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
+        ["O que acontece quando eu chego a 2048?", "Você venceu! Dá para continuar jogando até 4096 ou mais e aumentar ainda mais a sua pontuação."],
+        ["Tem 2048 diário?", "Tem. No Diário, todo mundo recebe as mesmas peças novas nos mesmos lugares, então o ranking diário é uma disputa justa."],
+        ["Posso desfazer uma jogada?", "No Fácil e no Médio você pode desfazer a última jogada. O Difícil e o Diário não têm a opção de desfazer."],
+      ],
+    },
     mahjong: {
       intro:
         "Jogue mahjong grátis online, sem baixar nada: o clássico Mahjong Solitário de combinar peças com um toque GameLake, com peças de lótus, vitória-régia e carpa koi num lago iluminado pela lua. Todo tabuleiro é montado para ter solução.",

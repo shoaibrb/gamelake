@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    "2048": {
+      intro:
+        "Jouez à 2048 gratuitement en ligne, sans téléchargement : faites glisser les tuiles, fusionnez les nombres identiques et grimpez jusqu'à la tuile dorée 2048. Simple à apprendre, difficile à lâcher, et pensé pour jouer du bout du doigt sur mobile.",
+      howTo: [
+        "Faites glisser vers le haut, le bas, la gauche ou la droite (ou utilisez les flèches du clavier) : toutes les tuiles du plateau se déplacent aussi loin que possible.",
+        "Quand deux tuiles portant le même nombre se rencontrent, elles fusionnent en une seule tuile qui vaut le double : 2 et 2 donnent 4, 4 et 4 donnent 8, et ainsi de suite.",
+        "Après chaque coup, un nouveau 2 (ou parfois un 4) apparaît sur une case vide.",
+        "Atteignez la tuile 2048 pour gagner, puis appuyez sur Continuer si vous voulez viser un score plus élevé. La partie s'arrête quand le plateau est plein et qu'aucune fusion n'est possible.",
+        "Le mode Facile utilise un plateau plus spacieux de 5×5, le mode Moyen le classique 4×4 ; dans les deux, le bouton Annuler permet d'annuler votre dernier coup. Les modes Difficile et Quotidien se jouent en 4×4, sans annulation.",
+      ],
+      tips: [
+        "Choisissez un coin et gardez-y votre plus grosse tuile. Dans les bonnes parties, tout se construit vers ce coin.",
+        "Jouez surtout dans deux directions (par exemple vers le bas et vers la gauche), et n'utilisez une troisième que si vous n'avez pas le choix.",
+        "Gardez la rangée voisine de votre grosse tuile pleine et bien ordonnée, pour que les fusions s'enchaînent en cascade vers le coin.",
+        "Ne courez pas après les petites fusions au milieu du plateau : elles éparpillent vos tuiles et prennent de la place.",
+      ],
+      faq: [
+        ["Peut-on jouer à 2048 gratuitement ?", "Oui. Jouez à 2048 gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+        ["Que se passe-t-il quand j'atteins 2048 ?", "Vous avez gagné ! Vous pouvez continuer pour viser 4096 et au-delà, et faire grimper votre score."],
+        ["Existe-t-il un 2048 du jour ?", "Oui. En mode Quotidien, tout le monde reçoit les mêmes nouvelles tuiles aux mêmes endroits : le classement du jour est donc une course équitable."],
+        ["Puis-je annuler un coup ?", "En Facile et en Moyen, vous pouvez annuler votre dernier coup. Les modes Difficile et Quotidien ne permettent pas d'annuler."],
+      ],
+    },
     mahjong: {
       intro:
         "Jouez au mahjong gratuit en ligne, sans téléchargement : le grand classique du Mahjong Solitaire, revisité par GameLake avec des tuiles lotus, nénuphar et carpe koï sur un lac au clair de lune. Chaque plateau est conçu pour pouvoir être entièrement vidé.",

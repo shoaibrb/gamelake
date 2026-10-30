@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    "2048": {
+      intro:
+        "2048 kostenlos spielen, online und ohne Download: Schieb die Kacheln, verschmilz gleiche Zahlen und arbeite dich bis zur goldenen 2048-Kachel hoch. Schnell gelernt, schwer wieder wegzulegen und wie gemacht zum Wischen auf dem Handy.",
+      howTo: [
+        "Wisch nach oben, unten, links oder rechts (oder nimm die Pfeiltasten), und alle Kacheln auf dem Spielfeld rutschen so weit wie möglich in diese Richtung.",
+        "Treffen zwei Kacheln mit derselben Zahl aufeinander, verschmelzen sie zu einer Kachel mit dem doppelten Wert: Aus 2 und 2 wird 4, aus 4 und 4 wird 8 und so weiter.",
+        "Nach jedem Zug erscheint auf einem freien Feld eine neue 2 (oder manchmal eine 4).",
+        "Erreich die 2048-Kachel, um zu gewinnen, und tippe danach auf Weiterspielen, wenn du noch mehr Punkte holen willst. Das Spiel ist vorbei, wenn das Spielfeld voll ist und nichts mehr verschmelzen kann.",
+        "Leicht hat ein geräumigeres 5×5-Feld, Mittel das klassische 4×4. Bei beiden kannst du deinen letzten Zug mit Zurück rückgängig machen. Schwer und Täglich spielst du auf 4×4 ohne Zurück.",
+      ],
+      tips: [
+        "Such dir eine Ecke aus und lass deine größte Kachel immer dort. In guten Partien baut sich alles auf diese eine Ecke hin auf.",
+        "Spiel meistens nur in zwei Richtungen (zum Beispiel nach unten und nach links) und nimm eine dritte nur, wenn es nicht anders geht.",
+        "Halte die Reihe neben deiner großen Kachel voll und geordnet, damit die Verschmelzungen wie eine Kettenreaktion in die Ecke laufen.",
+        "Jag nicht kleinen Verschmelzungen in der Mitte des Spielfelds hinterher. Sie verstreuen deine Kacheln und nehmen dir Platz weg.",
+      ],
+      faq: [
+        ["Kann ich 2048 kostenlos spielen?", "Ja. Du spielst 2048 kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Was passiert, wenn ich 2048 erreiche?", "Du hast gewonnen! Du kannst weiterspielen, 4096 und mehr bauen und deinen Punktestand noch weiter nach oben treiben."],
+        ["Gibt es ein tägliches 2048?", "Ja. Im Modus Täglich bekommen alle dieselben neuen Kacheln an denselben Stellen, deshalb ist das Rennen in der Tagesbestenliste fair."],
+        ["Kann ich einen Zug rückgängig machen?", "Bei Leicht und Mittel kannst du deinen letzten Zug rückgängig machen. Schwer und Täglich haben kein Zurück."],
+      ],
+    },
     mahjong: {
       intro:
         "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, mit GameLake-Twist. Lotus-, Seerosenblatt- und Koi-Steine liegen auf einem See im Mondlicht, und jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",

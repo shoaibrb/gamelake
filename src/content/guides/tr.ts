@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    "2048": {
+      intro:
+        "2048 oyna, hem de ücretsiz ve indirmeden: taşları kaydır, aynı sayıları birleştir ve altın renkli 2048 taşına kadar yüksel. Öğrenmesi bir dakika, bırakması zor; telefonda parmağınla kaydırarak oynamak için tasarlandı.",
+      howTo: [
+        "Yukarı, aşağı, sola ya da sağa kaydır (veya klavyedeki ok tuşlarını kullan); tahtadaki bütün taşlar gidebildikleri yere kadar kayar.",
+        "Aynı sayıya sahip iki taş birbirine değdiğinde iki katı değerinde tek bir taşa dönüşür: 2 ile 2 4 olur, 4 ile 4 8 olur ve böyle devam eder.",
+        "Her hamleden sonra boş bir kareye yeni bir 2 (ya da bazen bir 4) gelir.",
+        "Kazanmak için 2048 taşına ulaş; istersen Devam et diyerek daha yüksek bir skor için oynamayı sürdür. Tahta dolduğunda ve birleşecek hiçbir şey kalmadığında oyun biter.",
+        "Kolay modda daha geniş bir 5×5 tahta, Orta modda klasik 4×4 tahta var; ikisinde de Geri al ile son hamleni geri alabilirsin. Zor ve Günlük mod 4×4'tür ve geri alma yoktur.",
+      ],
+      tips: [
+        "Bir köşe seç ve en büyük taşını hep orada tut. İyi oyunların çoğunda her şey o köşeye doğru kurulur.",
+        "Çoğunlukla iki yön kullan (örneğin aşağı ve sol), üçüncü yöne ancak mecbur kalınca başvur.",
+        "Büyük taşının yanındaki sırayı dolu ve sıralı tut ki birleşmeler zincirleme şekilde köşeye doğru aksın.",
+        "Tahtanın ortasındaki küçük birleşmelerin peşine düşme; taşlarını dağıtır ve yerini doldururlar.",
+      ],
+      faq: [
+        ["2048 ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve üye olmadan ücretsiz 2048 oyna."],
+        ["2048'e ulaşınca ne olur?", "Kazanırsın! İstersen 4096 ve ötesine ulaşmak ve skorunu yükseltmek için oynamaya devam edebilirsin."],
+        ["Günlük 2048 var mı?", "Var. Günlük modda herkese aynı yeni taşlar aynı yerlerde gelir, bu yüzden günlük liderlik tablosundaki yarış adildir."],
+        ["Hamlemi geri alabilir miyim?", "Kolay ve Orta modda son hamleni geri alabilirsin. Zor ve Günlük modda geri alma yoktur."],
+      ],
+    },
     mahjong: {
       intro:
         "Taş eşleştirmeli klasik bulmaca Mahjong Solitaire'i GameLake yorumuyla ücretsiz oyna: ay ışığındaki bir gölde lotus, nilüfer yaprağı ve koi balığı taşları. İndirme yok; her tahta temizlenebilecek şekilde hazırlanıyor.",
