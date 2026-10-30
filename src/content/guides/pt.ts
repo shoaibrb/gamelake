@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    mahjong: {
+      intro:
+        "Jogue mahjong grátis online, sem baixar nada: o clássico Mahjong Solitário de combinar peças com um toque GameLake, com peças de lótus, vitória-régia e carpa koi num lago iluminado pela lua. Todo tabuleiro é montado para ter solução.",
+      howTo: [
+        "Limpe o tabuleiro formando pares de peças idênticas.",
+        "Você só pode escolher peças livres: as que não têm nada por cima e estão com o lado esquerdo ou o direito aberto.",
+        "Toque numa peça livre e depois no par dela, e as duas somem. Qualquer flor combina com qualquer outra flor, e qualquer estação com qualquer estação.",
+        "O Fácil tem 72 peças e escurece as que você ainda não pode pegar. O Médio tem 108 peças e o Difícil 144, sem escurecer nenhuma.",
+        "Ficou sem pares? O botão Embaralhar mistura as peças que sobraram num tabuleiro que ainda dá para terminar.",
+      ],
+      tips: [
+        "Comece pelo alto e pelas fileiras compridas; as peças do meio de uma fileira são as que ficam presas por mais tempo.",
+        "Se você vir três ou quatro peças iguais livres, pense antes de escolher: fique com o par que libera mais peças novas.",
+        "Não tenha pressa de tirar os pares fáceis das pontas se eles não estiverem travando nada.",
+        "Formar pares rapidinho, um atrás do outro, cria um combo que vale pontos extras.",
+      ],
+      faq: [
+        ["Todo tabuleiro de Mahjong tem solução?", "Tem. Cada tabuleiro é criado jogando uma partida inteira de trás para frente, então sempre existe um jeito de limpar tudo. Embaralhar mantém isso."],
+        ["Quais peças eu posso combinar?", "Peças idênticas, como dois 5 de lótus. As quatro flores combinam entre si, e as quatro estações também."],
+        ["Esse Mahjong é grátis?", "É. Jogue mahjong grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
+        ["Tem Mahjong diário?", "Tem. O tabuleiro do Diário é o mesmo para todo mundo naquele dia e tem o seu próprio ranking."],
+      ],
+    },
     solitaire: {
       intro:
         "Jogue Paciência grátis online, o clássico jogo de cartas Klondike, feito para celular e computador, sem baixar nada. Todas as mãos do GameLake foram conferidas por um solucionador, então qualquer partida que você começar tem solução.",
