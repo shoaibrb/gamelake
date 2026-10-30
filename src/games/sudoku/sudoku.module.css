@@ -1,0 +1,396 @@
+/* Sudoku: nine sand islands floating on the lake. Shared chrome lives in minesweeper.module.css. */
+
+.board {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(5px, 1.4vw, 9px);
+  width: min(100%, 560px, calc(100dvh - 400px));
+  min-width: min(100%, 300px);
+  margin: 6px auto 2px;
+  outline: none;
+  transition: opacity 0.2s;
+}
+.loading {
+  opacity: 0.35;
+}
+
+/* One 3×3 box: a sandy island with a hard pop shadow */
+.island {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: clamp(10px, 2.4vw, 16px);
+  background: #c9ad74;
+  box-shadow:
+    0 5px 0 #8f7442,
+    0 9px 14px rgba(4, 32, 43, 0.35);
+  animation: rise 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--b) * 40ms);
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  border-radius: clamp(5px, 1.2vw, 9px);
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.5), transparent 50%),
+    linear-gradient(160deg, #fbf1d6 0%, #efdcae 100%);
+  color: #0a1f2b;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.12s;
+}
+.cell:focus-visible {
+  outline: 3px solid var(--buoy);
+  outline-offset: -2px;
+  z-index: 2;
+}
+
+/* Highlights */
+.cell[data-state="peer"] {
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.45), transparent 50%),
+    linear-gradient(160deg, #eef7cf 0%, #dcebae 100%);
+}
+.cell[data-state="same"] {
+  background: linear-gradient(160deg, #b9f0ea 0%, #8fe0d6 100%);
+}
+.cell[data-state="sel"] {
+  background: linear-gradient(160deg, #e3ff86 0%, #c8f53b 100%);
+  box-shadow: inset 0 0 0 2px #7aa80f;
+  z-index: 1;
+}
+.cell[data-state="wrong"] {
+  background: linear-gradient(160deg, #ffd0bd 0%, #ff9a73 100%);
+  animation: nudge 0.4s;
+}
+
+.digit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(18px, 5.4vw, 34px) / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.given .digit {
+  color: #0a1f2b;
+}
+.mine .digit {
+  color: #0a7fa3;
+}
+.placed .digit {
+  animation: drop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.notes {
+  position: absolute;
+  inset: 6%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  font: 700 clamp(8px, 2.1vw, 12px) / 1 var(--font-sans);
+  color: #5a6b4a;
+}
+.notes span {
+  display: grid;
+  place-items: center;
+}
+.noteHot {
+  color: #0a7fa3;
+  font-weight: 900;
+}
+
+.wrongMark {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font: 900 11px/1 var(--font-sans);
+  color: #b3122f;
+}
+
+/* A finished row / column / box ripples green */
+.flash {
+  animation: glow 0.8s ease-out both;
+  animation-delay: var(--fd);
+}
+.hinted {
+  animation: hintPulse 1s ease-in-out infinite;
+}
+
+.spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--splash);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---------- Lives ---------- */
+.lives {
+  gap: 2px;
+}
+.heart {
+  color: #ff5a6e;
+}
+.heartLost {
+  color: var(--surface-sunken);
+  animation: heartPop 0.4s ease-out;
+}
+
+/* ---------- Number pad ---------- */
+.pad {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: clamp(4px, 1vw, 8px);
+}
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: clamp(54px, 13vw, 66px);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--surface-sunken);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.key b {
+  font: 800 clamp(22px, 6vw, 30px) / 1 var(--font-display);
+}
+.key small {
+  font: 700 11px/1 var(--font-sans);
+  color: var(--ink-muted);
+}
+.key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--surface-sunken);
+}
+.key:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.keyHot {
+  box-shadow:
+    inset 0 0 0 2px var(--ripple),
+    0 4px 0 var(--surface-sunken);
+}
+.keyNotes b {
+  color: var(--ripple);
+  font-size: clamp(16px, 4.4vw, 22px);
+}
+
+/* ---------- Tools ---------- */
+.tools {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.tool {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 60px;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.toolOn {
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: var(--splash-text);
+}
+.toggle,
+.count {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  font: 800 9px/1 var(--font-sans);
+  font-style: normal;
+  padding: 3px 5px;
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+}
+.toolOn .toggle {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+.count {
+  background: var(--buoy);
+  color: var(--on-buoy);
+}
+.newBtn {
+  flex: 1.3;
+  min-height: 60px;
+  white-space: normal;
+  line-height: 1.1;
+}
+
+.root,
+.hop,
+.stage {
+  /* hooks for the phone layout below */
+}
+
+@media (max-width: 640px) {
+  /* Board, number pad and tools must all fit above the tab bar on a phone */
+  .root {
+    gap: 6px;
+  }
+  .hop {
+    margin-bottom: -22px;
+  }
+  .hop p {
+    margin-bottom: 22px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    line-height: 16px;
+  }
+  .stage {
+    padding: 6px;
+  }
+  .board {
+    width: min(100%, calc(100dvh - 420px));
+    margin: 4px auto 0;
+    gap: 5px;
+  }
+  .key {
+    min-height: 46px;
+    border-radius: 12px;
+    box-shadow: 0 3px 0 var(--surface-sunken);
+  }
+  .key small {
+    font-size: 10px;
+  }
+  .tool {
+    min-height: 46px;
+    gap: 1px;
+  }
+  .tool svg {
+    width: 18px;
+    height: 18px;
+  }
+  .newBtn {
+    min-height: 46px;
+  }
+  .tool {
+    font-size: 11px;
+  }
+  .newBtn {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    transform: translateY(14px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-40%) scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes glow {
+  0% {
+    background: linear-gradient(160deg, #e3ff86, #c8f53b);
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hintPulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px #7aa80f;
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 4px var(--buoy),
+      0 0 0 3px rgba(255, 107, 44, 0.35);
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+@keyframes heartPop {
+  0% {
+    transform: scale(1.5);
+    color: #ff5a6e;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island,
+  .placed .digit,
+  .flash,
+  .hinted {
+    animation: none;
+  }
+}

@@ -85,13 +85,25 @@ export function levelFromXp(xp: number): { level: number; into: number; need: nu
   return { level, into: rest, need: xpForLevel(level) };
 }
 
+type GoalKind = "wins" | "daily" | "level";
+
+/** Milestone wording per language; {n}/{of} are filled in. */
+const goalText: Record<string, Record<GoalKind, (n: number, of: number) => string>> = {
+  en: { wins: (n, of) => `Win ${of} games (${n}/${of})`, daily: (n, of) => `${of}-day daily streak (${n}/${of})`, level: (n, of) => `Reach level ${of} (${n}/${of})` },
+  es: { wins: (n, of) => `Gana ${of} partidas (${n}/${of})`, daily: (n, of) => `Racha diaria de ${of} días (${n}/${of})`, level: (n, of) => `Llega al nivel ${of} (${n}/${of})` },
+  pt: { wins: (n, of) => `Vença ${of} partidas (${n}/${of})`, daily: (n, of) => `Sequência diária de ${of} dias (${n}/${of})`, level: (n, of) => `Chegue ao nível ${of} (${n}/${of})` },
+  tr: { wins: (n, of) => `${of} oyun kazan (${n}/${of})`, daily: (n, of) => `${of} günlük seri (${n}/${of})`, level: (n, of) => `${of}. seviyeye ulaş (${n}/${of})` },
+  fr: { wins: (n, of) => `Gagnez ${of} parties (${n}/${of})`, daily: (n, of) => `Série de ${of} jours (${n}/${of})`, level: (n, of) => `Atteignez le niveau ${of} (${n}/${of})` },
+  de: { wins: (n, of) => `Gewinne ${of} Spiele (${n}/${of})`, daily: (n, of) => `${of}-Tage-Serie (${n}/${of})`, level: (n, of) => `Erreiche Level ${of} (${n}/${of})` },
+};
+
 /** Hats unlock on milestones; the order matters for the "next hat" teaser. */
-export const hatRules: { hat: Hat; test: (p: Profile) => boolean; goal: (p: Profile) => string }[] = [
-  { hat: "party", test: (p) => p.wins >= 1, goal: () => "Win 1 game" },
-  { hat: "shades", test: (p) => p.wins >= 5, goal: (p) => `Win 5 games (${Math.min(5, p.wins)}/5)` },
-  { hat: "snorkel", test: (p) => p.dailyStreak >= 3 || p.dailyBestStreak >= 3, goal: (p) => `3-day daily streak (${Math.min(3, p.dailyStreak)}/3)` },
-  { hat: "crown", test: (p) => p.wins >= 15, goal: (p) => `Win 15 games (${Math.min(15, p.wins)}/15)` },
-  { hat: "wizard", test: (p) => levelFromXp(p.xp).level >= 10, goal: (p) => `Reach level 10 (${levelFromXp(p.xp).level}/10)` },
+export const hatRules: { hat: Hat; test: (p: Profile) => boolean; goal: (p: Profile) => [GoalKind, number, number] }[] = [
+  { hat: "party", test: (p) => p.wins >= 1, goal: (p) => ["wins", Math.min(1, p.wins), 1] },
+  { hat: "shades", test: (p) => p.wins >= 5, goal: (p) => ["wins", Math.min(5, p.wins), 5] },
+  { hat: "snorkel", test: (p) => p.dailyStreak >= 3 || p.dailyBestStreak >= 3, goal: (p) => ["daily", Math.min(3, p.dailyStreak), 3] },
+  { hat: "crown", test: (p) => p.wins >= 15, goal: (p) => ["wins", Math.min(15, p.wins), 15] },
+  { hat: "wizard", test: (p) => levelFromXp(p.xp).level >= 10, goal: (p) => ["level", levelFromXp(p.xp).level, 10] },
 ];
 
 export function unlockHats(p: Profile): Hat[] {
@@ -105,9 +117,11 @@ export function unlockHats(p: Profile): Hat[] {
   return fresh;
 }
 
-export function nextHatGoal(p: Profile): string | null {
+export function nextHatGoal(p: Profile, locale = "en"): string | null {
   const r = hatRules.find((x) => !p.hats.includes(x.hat));
-  return r ? r.goal(p) : null;
+  if (!r) return null;
+  const [kind, n, of] = r.goal(p);
+  return (goalText[locale] ?? goalText.en)[kind](n, of);
 }
 
 function dayBefore(key: string): string {

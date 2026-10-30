@@ -430,7 +430,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const progress = board.status === "ready" ? 0 : Math.round(((total - safeLeft(board)) / total) * 100);
   const lvl = profile ? levelFromXp(profile.xp) : { level: 1, into: 0, need: 150 };
   const hat: Hat = profile?.hat ?? "none";
-  const goal = profile ? nextHatGoal(profile) : null;
+  const goal = profile ? nextHatGoal(profile, locale) : null;
 
   const tileStyle = useMemo(
     () =>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { categoryNames, games, gamesSegment, type Game } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { Minesweeper } from "@/games/minesweeper/Minesweeper";
+import { Sudoku } from "@/games/sudoku/Sudoku";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
@@ -29,6 +30,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
             <div className={s.player}>
               {game.id === "minesweeper" ? (
                 <Minesweeper locale={locale} />
+              ) : game.id === "sudoku" ? (
+                <Sudoku locale={locale} />
               ) : (
               <div className={s.stage}>
                 <div className={s.stageArt}>
