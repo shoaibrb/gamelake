@@ -13,7 +13,7 @@ export type GameArt =
 export type Category = "puzzle" | "word" | "board" | "arcade";
 
 /** Games that have an illustrated cover at /public/covers/<art>.webp. */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([]);
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4"]);
 
 export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;

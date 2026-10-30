@@ -54,7 +54,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
           <Link href={gameHref(locale, featured)} className={s.featured}>
             <div className={s.featuredArt}>
-              <GameArt art={featured.art} />
+              <GameArt art={featured.art} priority />
             </div>
             <div className={s.featuredText}>
               <span className={s.badge} style={{ background: "var(--splash)", color: "var(--on-splash)" }}>
