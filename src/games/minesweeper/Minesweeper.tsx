@@ -748,6 +748,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
  */
 function LilyDefs() {
   const pad = "M50 50 L93 36 A44 44 0 1 1 85 25 Z";
+  // the underside has a wider notch so none of it shows through the top's cut-out
+  const underPad = "M50 50 L93 41 A44 44 0 1 1 82.7 20.6 Z";
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
@@ -770,11 +772,10 @@ function LilyDefs() {
         {/* Unrotated: soft shadow under the pad and a faint ripple ring on the water */}
         <symbol id="gl-lily-base" viewBox="0 0 100 100">
           <ellipse cx="51" cy="58" rx="50" ry="45" fill="url(#gl-lily-shadow)" />
-          <ellipse cx="50" cy="54" rx="49" ry="46" fill="none" stroke="#CFFFF6" strokeOpacity=".16" strokeWidth="1.5" />
         </symbol>
         {/* The pad's edge, shown a few px lower so the pad has thickness */}
         <symbol id="gl-lily-under" viewBox="0 0 100 100">
-          <path d={pad} fill="#245E12" />
+          <path d={underPad} fill="#245E12" />
         </symbol>
         {[
           ["gl-lily-top-a", "gl-lily-a"],
@@ -812,7 +813,7 @@ function LilyPad({ i }: { i: number }) {
   return (
     <>
       <use href="#gl-lily-base" />
-      <use href="#gl-lily-under" transform={`translate(0 5) rotate(${rot} 50 50)`} />
+      <use href="#gl-lily-under" transform={`translate(0 3.5) rotate(${rot} 50 50)`} />
       <use href={top} transform={`rotate(${rot} 50 50)`} />
       {i % 4 === 1 && <use href="#gl-dew-drop" />}
     </>
