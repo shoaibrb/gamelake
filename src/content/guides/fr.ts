@@ -3,6 +3,28 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    battleship: {
+      intro:
+        "Jouez à la Bataille navale gratuitement en ligne contre Hop la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile.",
+      howTo: [
+        "Hop et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
+        "Appuyez sur Mélanger les bateaux jusqu'à ce que la disposition vous plaise, puis sur Lancer la bataille.",
+        "Touchez une case du lac de Hop pour tirer. Un marqueur orange signale un bateau touché, un anneau blanc un tir dans l'eau.",
+        "Si vous touchez un bateau (ou le coulez), vous rejouez. Après un tir dans l'eau, c'est au tour de Hop de tirer sur votre lac.",
+        "Coulez tous les bateaux de Hop avant qu'il ne coule les vôtres pour gagner. Les modes Facile, Moyen et Difficile déterminent l'habileté avec laquelle Hop vise.",
+      ],
+      tips: [
+        "Commencez par un motif en damier : chaque bateau fait au moins deux cases, il suffit donc de viser une case sur deux pour tous les trouver.",
+        "Après un bateau touché, visez les quatre cases autour, puis suivez la ligne dès que vous obtenez une deuxième touche.",
+        "Comme les bateaux ne se touchent jamais, toutes les cases autour d'un bateau coulé sont vides. Ne gaspillez pas de tirs à cet endroit.",
+        "En fin de partie, réfléchissez à l'endroit où le plus grand bateau encore à flot pourrait tenir, et visez là.",
+      ],
+      faq: [
+        ["La Bataille navale est-elle gratuite ?", "Oui. Jouez gratuitement dans votre navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Hop est-il fort ?", "En Facile, Hop tire au hasard mais achève les bateaux qu'il touche. En Moyen, il chasse vos bateaux selon un schéma. En Difficile, il calcule les cases où vos bateaux ont le plus de chances de se trouver."],
+        ["Est-ce le jeu classique où l'on coule des navires ?", "Oui. C'est le grand classique du jeu de devinette naval, joué ici sur un lac paisible avec des bateaux-jouets."],
+      ],
+    },
     "2048": {
       intro:
         "Jouez à 2048 gratuitement en ligne, sans téléchargement : faites glisser les tuiles, fusionnez les nombres identiques et grimpez jusqu'à la tuile dorée 2048. Simple à apprendre, difficile à lâcher, et pensé pour jouer du bout du doigt sur mobile.",

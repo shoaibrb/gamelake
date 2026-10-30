@@ -3,6 +3,28 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    battleship: {
+      intro:
+        "Juega a Hundir la flota gratis online contra Hop, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil.",
+      howTo: [
+        "Hop y tú escondéis cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
+        "Pulsa Mezclar barcos hasta que te guste cómo quedan y luego pulsa Empezar batalla.",
+        "Toca una casilla del lago de Hop para disparar. Un marcador naranja significa tocado y un aro blanco, agua.",
+        "Si tocas un barco (o lo hundes), vuelves a disparar. Cuando fallas, le toca a Hop disparar a tu lago.",
+        "Hunde todos los barcos de Hop antes de que él hunda los tuyos y ganarás. Fácil, Medio y Difícil deciden lo bien que apunta Hop.",
+      ],
+      tips: [
+        "Empieza disparando en forma de tablero de ajedrez: todos los barcos miden al menos dos casillas, así que basta con probar una casilla sí y otra no para encontrarlos.",
+        "Después de un tocado, dispara a las cuatro casillas de alrededor y, en cuanto consigas el segundo, sigue esa línea.",
+        "Como los barcos nunca se tocan, las casillas que rodean a un barco hundido están vacías. No malgastes disparos ahí.",
+        "Al final de la partida, piensa dónde podría caber el barco más grande que siga a flote y apunta ahí.",
+      ],
+      faq: [
+        ["¿Hundir la flota es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin crear cuenta."],
+        ["¿Es muy listo Hop?", "En Fácil, Hop dispara al azar, pero remata los barcos que toca. En Medio busca tus barcos siguiendo un patrón. En Difícil calcula en qué casillas es más probable que estén tus barcos."],
+        ["¿Es el clásico juego de hundir barcos?", "Sí. Es el clásico juego naval de adivinar dónde están los barcos, también conocido como batalla naval, pero en un lago tranquilo y con barquitos de juguete."],
+      ],
+    },
     "2048": {
       intro:
         "Juega 2048 gratis online y sin descargas: desliza las fichas, junta los números iguales y ve subiendo hasta conseguir la ficha dorada de 2048. Se aprende en un minuto, engancha muchísimo y está pensado para jugar deslizando el dedo en el móvil.",

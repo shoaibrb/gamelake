@@ -3,6 +3,28 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    battleship: {
+      intro:
+        "Jogue Batalha Naval grátis online contra o sapo Hop: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular.",
+      howTo: [
+        "Você e o Hop escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
+        "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
+        "Toque num quadrado do lago do Hop para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
+        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hop atirar no seu lago.",
+        "Afunde todos os barcos do Hop antes que ele afunde os seus para vencer. O Fácil, o Médio e o Difícil definem o quanto o Hop mira com esperteza.",
+      ],
+      tips: [
+        "Comece atirando num padrão de tabuleiro de xadrez: todo barco tem pelo menos dois quadrados, então basta atirar em um quadrado sim, outro não para encontrá-los.",
+        "Depois de um acerto, atire nos quatro quadrados ao redor e, quando acertar o segundo, siga essa linha.",
+        "Como os barcos nunca se encostam, os quadrados em volta de um barco afundado estão vazios. Não desperdice tiros ali.",
+        "Na reta final, pense onde o maior barco que ainda está boiando caberia e mire ali.",
+      ],
+      faq: [
+        ["Batalha Naval é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem criar conta."],
+        ["O Hop é esperto?", "No Fácil o Hop atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
+        ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que num lago tranquilo e com barquinhos de brinquedo."],
+      ],
+    },
     "2048": {
       intro:
         "Jogue 2048 grátis online, sem baixar nada: deslize as peças, junte os números iguais e vá subindo até chegar à peça dourada de 2048. É fácil de aprender, difícil de largar e foi feito para jogar deslizando o dedo no celular.",
