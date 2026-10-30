@@ -333,3 +333,25 @@
     padding: var(--space-4);
   }
 }
+
+/* Daily reminder opt-in */
+.remind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.remind .h3 {
+  margin-top: 0;
+}
+.remindCompact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.remindCompact .muted {
+  margin: 0;
+  font-size: 14px;
+}
