@@ -3,6 +3,28 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    battleship: {
+      intro:
+        "Schiffe versenken kostenlos online spielen, gegen Hop, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy.",
+      howTo: [
+        "Du und Hop versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
+        "Tippe auf Boote mischen, bis dir die Aufstellung gefällt, und dann auf Schlacht starten.",
+        "Tippe auf ein Feld in Hops See, um zu schießen. Eine orange Markierung bedeutet Treffer, ein weißer Ring bedeutet Wasser.",
+        "Nach einem Treffer (oder wenn du ein Boot versenkst) darfst du gleich noch mal schießen. Nach einem Fehlschuss ist Hop dran und schießt auf deinen See.",
+        "Versenk alle Boote von Hop, bevor er deine versenkt, und du gewinnst. Leicht, Mittel und Schwer legen fest, wie geschickt Hop zielt.",
+      ],
+      tips: [
+        "Fang mit einem Schachbrettmuster an: Jedes Boot ist mindestens zwei Felder lang, also reicht es, auf jedes zweite Feld zu schießen, um alle zu finden.",
+        "Schieß nach einem Treffer auf die vier Felder drumherum und folge der Linie, sobald du einen zweiten Treffer hast.",
+        "Weil sich die Boote nie berühren, sind alle Felder rund um ein versenktes Boot leer. Verschwende dort keine Schüsse.",
+        "Überleg dir gegen Ende, wo das größte Boot, das noch schwimmt, überhaupt hinpassen könnte, und ziel genau dorthin.",
+      ],
+      faq: [
+        ["Ist Schiffe versenken kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Wie schlau ist Hop?", "Auf Leicht schießt Hop zufällig, versenkt aber die Boote, die er trifft. Auf Mittel jagt er deine Boote nach einem Muster. Auf Schwer rechnet er aus, wo deine Boote am wahrscheinlichsten liegen."],
+        ["Ist das der Klassiker, bei dem man Schiffe versenkt?", "Ja. Es ist das klassische Ratespiel zur See, nur auf einem friedlichen See mit Spielzeugbooten."],
+      ],
+    },
     "2048": {
       intro:
         "2048 kostenlos spielen, online und ohne Download: Schieb die Kacheln, verschmilz gleiche Zahlen und arbeite dich bis zur goldenen 2048-Kachel hoch. Schnell gelernt, schwer wieder wegzulegen und wie gemacht zum Wischen auf dem Handy.",

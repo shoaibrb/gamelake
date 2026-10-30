@@ -3,6 +3,28 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    battleship: {
+      intro:
+        "Amiral Battı'yı kurbağa Hop'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu.",
+      howTo: [
+        "Sen ve Hop, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
+        "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
+        "Ateş etmek için Hop'un gölünde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
+        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hop'a geçer ve o senin gölüne ateş eder.",
+        "Kazanmak için Hop senin gemilerini batırmadan önce onun bütün gemilerini batır. Kolay, Orta ve Zor, Hop'un ne kadar akıllıca nişan aldığını belirler.",
+      ],
+      tips: [
+        "Satranç tahtası düzeniyle başla: her gemi en az iki kare uzunluğunda olduğu için onları bulmak üzere bir kare atlayarak ateş etmen yeterli.",
+        "İsabetten sonra çevresindeki dört kareye ateş et; ikinci isabeti bulunca o çizgiyi takip et.",
+        "Gemiler birbirine değmediği için batmış bir geminin çevresindeki bütün kareler boştur. Oralara atış harcama.",
+        "Oyunun sonlarına doğru, hâlâ batmamış en büyük geminin nereye sığabileceğini düşün ve oraya nişan al.",
+      ],
+      faq: [
+        ["Amiral Battı ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok."],
+        ["Hop ne kadar akıllı?", "Kolay'da Hop rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
+        ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece sevimli bir gölde, oyuncak teknelerle oynanıyor."],
+      ],
+    },
     "2048": {
       intro:
         "2048 oyna, hem de ücretsiz ve indirmeden: taşları kaydır, aynı sayıları birleştir ve altın renkli 2048 taşına kadar yüksel. Öğrenmesi bir dakika, bırakması zor; telefonda parmağınla kaydırarak oynamak için tasarlandı.",
