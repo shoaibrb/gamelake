@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    solitaire: {
+      intro:
+        "Jouez au solitaire gratuitement en ligne : le Klondike classique, pensé pour le téléphone comme pour l'ordinateur. Chaque donne de GameLake a été vérifiée par un solveur, donc toutes les parties que vous lancez peuvent être gagnées.",
+      howTo: [
+        "Placez les 52 cartes sur les quatre fondations en haut, en montant chaque couleur de l'As au Roi.",
+        "Sur les sept colonnes, descendez en alternant rouge et noir : un 9 rouge se pose sur un 10 noir. Vous pouvez déplacer d'un coup toute une suite de cartes visibles.",
+        "Seul un Roi (ou une suite qui commence par un Roi) peut occuper une colonne vide.",
+        "Touchez la pioche pour retourner des cartes. En Facile et en Quotidien, on pioche une carte à la fois ; en Moyen et en Difficile, trois.",
+        "Touchez une carte pour l'envoyer automatiquement au meilleur endroit, ou faites-la glisser où vous voulez. Les boutons Annuler et Indice sont toujours disponibles.",
+      ],
+      tips: [
+        "Retournez les cartes cachées dès que possible : ce sont elles qui bloquent le plus souvent une partie.",
+        "Ne videz pas une colonne si vous n'avez pas de Roi prêt à s'y installer.",
+        "Quand vous avez le choix, jouez les cartes des colonnes avant de piocher.",
+        "N'envoyez pas trop vite les petites cartes sur les fondations si elles vous servent encore à accueillir une suite de l'autre couleur.",
+      ],
+      faq: [
+        ["Toutes les parties de solitaire peuvent-elles être gagnées ?", "Sur GameLake, oui. Chaque donne a été résolue par ordinateur avant de vous être proposée : il existe donc toujours un moyen de gagner."],
+        ["Quelle différence entre piocher 1 carte et piocher 3 cartes ?", "En pioche 1, vous retournez une seule carte à la fois, c'est plus facile. En pioche 3, vous en retournez trois et seule celle du dessus est jouable, ce qui demande plus d'anticipation."],
+        ["Le solitaire est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+        ["Existe-t-il un solitaire du jour ?", "Oui. La donne Quotidien est la même pour tout le monde ce jour-là et possède son propre classement."],
+      ],
+    },
+    spider: {
+      intro:
+        "Jouez au Spider Solitaire gratuitement, à 1, 2 ou 4 couleurs. Deux jeux de cartes, dix colonnes et le petit plaisir de voir chaque suite complète quitter la table.",
+      howTo: [
+        "Videz la table en formant huit suites complètes du Roi à l'As, chacune dans une seule couleur.",
+        "Vous pouvez poser n'importe quelle carte sur une carte de rang immédiatement supérieur, quelle que soit sa couleur. Mais seules les suites d'une même couleur se déplacent ensemble.",
+        "Dès qu'une suite complète du Roi à l'As d'une même couleur est formée, elle quitte automatiquement la table.",
+        "Touchez la pioche pour distribuer une nouvelle carte sur chaque colonne. Impossible de distribuer tant qu'une colonne est vide.",
+        "Le niveau Facile se joue à 1 couleur, Moyen à 2 couleurs et Difficile aux 4 couleurs. Le Quotidien se joue à 2 couleurs.",
+      ],
+      tips: [
+        "Construisez dans la même couleur chaque fois que possible : une suite de couleurs mélangées ne peut pas être déplacée d'un bloc.",
+        "Les colonnes vides valent de l'or. Servez-vous-en pour démêler vos suites plutôt que de les remplir tout de suite.",
+        "Retournez les cartes cachées avant de distribuer une nouvelle rangée, car chaque distribution recouvre les colonnes.",
+        "À 2 et 4 couleurs, le bouton Annuler est votre allié : tentez une piste, et revenez en arrière si elle ne mène nulle part.",
+      ],
+      faq: [
+        ["Avec combien de couleurs jouer ?", "Commencez à 1 couleur (Facile) pour apprendre, passez à 2 couleurs (Moyen), puis essayez les 4 couleurs (Difficile) quand vous voulez un vrai défi."],
+        ["Pourquoi ne puis-je pas distribuer de nouvelles cartes ?", "Chaque colonne doit contenir au moins une carte avant de distribuer une nouvelle rangée. Déplacez d'abord une carte dans la colonne vide."],
+        ["Le Spider Solitaire est-il gratuit ?", "Oui, il se joue gratuitement dans votre navigateur, sur tous vos appareils, sans téléchargement."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Jouez au FreeCell gratuitement en ligne avec les donnes numérotées classiques. Toutes les cartes sont visibles dès le départ : tout se joue sur la stratégie, et presque toutes les donnes ont une solution.",
+      howTo: [
+        "Placez toutes les cartes sur les quatre fondations, en montant chaque couleur de l'As au Roi.",
+        "Dans les huit colonnes, descendez en alternant rouge et noir, par exemple un 7 noir sur un 8 rouge.",
+        "Utilisez les quatre cellules libres en haut pour mettre des cartes de côté, une par cellule, pendant que vous réorganisez le jeu.",
+        "Vous pouvez déplacer plusieurs cartes d'un coup si vous avez assez de cellules libres et de colonnes vides pour le faire carte par carte.",
+        "Touchez une carte pour l'envoyer au meilleur endroit, ou faites-la glisser. Les cartes dont vous n'avez plus besoin partent toutes seules sur les fondations.",
+      ],
+      tips: [
+        "Les cellules libres se remplissent vite. Ne les utilisez que lorsqu'un coup vous rapproche clairement de la libération d'un As ou d'une petite carte.",
+        "Une colonne vide vaut plus qu'une cellule libre : elle permet de déplacer des suites plus longues.",
+        "Commencez par libérer les As et les 2 : ce sont les petites cartes enfouies qui bloquent la plupart des parties.",
+        "Réfléchissez quelques coups à l'avance avant de vous lancer. Toutes les cartes sont visibles, il n'y a donc aucune surprise.",
+      ],
+      faq: [
+        ["Toutes les parties de FreeCell peuvent-elles être gagnées ?", "Presque. Parmi les donnes numérotées classiques, une seule (la n° 11982) est réputée impossible à résoudre, et elle n'est pas utilisée ici."],
+        ["À quoi correspondent les numéros de donne ?", "Ce sont les numéros de donne classiques du FreeCell : vous pouvez ainsi jouer exactement la même partie que vos amis et comparer vos résultats."],
+        ["Le FreeCell est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
+      ],
+    },
     minesweeper: {
       intro:
         "Le démineur classique, repensé pour le mobile : dégagez le lac sans réveiller les poissons-globes cachés sous les nénuphars. Chaque grille se résout uniquement par la logique, vous n'aurez jamais à deviner.",

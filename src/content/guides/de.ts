@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    solitaire: {
+      intro:
+        "Solitär kostenlos online spielen: der Kartenspiel-Klassiker Klondike, gemacht für Handy und Computer, ohne Download. Jedes Spiel auf GameLake wurde vorher von einem Solver geprüft, jede Partie, die du startest, ist also lösbar.",
+      howTo: [
+        "Bring alle 52 Karten auf die vier Ablagestapel oben und leg dabei jede Farbe vom Ass bis zum König aufsteigend ab.",
+        "In den sieben Spalten legst du absteigend und abwechselnd rot und schwarz an: Eine rote 9 kommt auf eine schwarze 10. Eine ganze Reihe offener Karten kannst du auf einmal verschieben.",
+        "Auf eine leere Spalte darf nur ein König (oder eine Reihe, die mit einem König beginnt).",
+        "Tippe auf den Nachziehstapel, um Karten aufzudecken. Bei Leicht und Täglich ziehst du eine Karte, bei Mittel und Schwer jeweils drei.",
+        "Tippe eine Karte an, dann springt sie automatisch an die beste Stelle, oder zieh sie dorthin, wo du sie haben willst. Zurück und Tipp stehen dir jederzeit zur Verfügung.",
+      ],
+      tips: [
+        "Deck verdeckte Karten auf, wann immer es geht. Meist sind sie es, die eine Partie blockieren.",
+        "Mach eine Spalte nur dann leer, wenn du schon einen König hast, der dort hinein kann.",
+        "Hast du die Wahl, spiel zuerst Karten aus den Spalten, bevor du vom Nachziehstapel ziehst.",
+        "Leg niedrige Karten nicht zu früh auf die Ablagestapel, wenn du sie noch brauchst, um Karten der anderen Farbe anzulegen.",
+      ],
+      faq: [
+        ["Kann man jedes Solitär-Spiel gewinnen?", "Auf GameLake ja. Jedes Spiel wird vorher vom Computer gelöst, bevor du es bekommst. Es gibt also immer einen Weg zum Sieg."],
+        ["Was ist der Unterschied zwischen 1 Karte und 3 Karten ziehen?", "Bei 1 Karte deckst du vom Nachziehstapel immer nur eine Karte auf, das ist leichter. Bei 3 Karten sind es drei auf einmal, und du kannst nur die oberste spielen. Das macht das Vorausplanen schwieriger."],
+        ["Ist Solitär kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Gibt es ein tägliches Solitär?", "Ja. Das Spiel im Modus Täglich ist an diesem Tag für alle gleich und hat eine eigene Bestenliste."],
+      ],
+    },
+    spider: {
+      intro:
+        "Spider Solitär kostenlos online spielen, mit 1, 2 oder 4 Farben und ohne Download. Zwei Kartenspiele, zehn Spalten und ein zufriedenes Klicken, jedes Mal wenn eine komplette Reihe den Tisch verlässt.",
+      howTo: [
+        "Räum den Tisch ab, indem du acht vollständige Reihen vom König bis zum Ass in jeweils einer Farbe bildest.",
+        "Du kannst jede Karte auf eine Karte legen, die um einen Wert höher ist, egal welche Farbe. Verschieben lassen sich aber nur Reihen in derselben Farbe.",
+        "Ist eine Reihe vom König bis zum Ass in einer Farbe komplett, verschwindet sie automatisch vom Tisch.",
+        "Tippe auf den Nachziehstapel, um auf jede Spalte eine neue Karte zu geben. Solange eine Spalte leer ist, kannst du nicht geben.",
+        "Leicht spielt mit 1 Farbe, Mittel mit 2 Farben und Schwer mit allen 4 Farben. Täglich wird mit 2 Farben gespielt.",
+      ],
+      tips: [
+        "Bau möglichst in derselben Farbe. Gemischte Reihen lassen sich nicht als Ganzes verschieben.",
+        "Leere Spalten sind Gold wert. Nutz sie, um Reihen zu entwirren, statt sie sofort wieder zu füllen.",
+        "Deck verdeckte Karten auf, bevor du eine neue Reihe gibst, denn jedes Geben verschüttet die Spalten.",
+        "Bei 2 und 4 Farben ist Zurück dein bester Freund: Probier einen Weg aus und geh zurück, wenn er nirgendwo hinführt.",
+      ],
+      faq: [
+        ["Mit wie vielen Farben soll ich spielen?", "Fang mit 1 Farbe (Leicht) an, um das Spiel zu lernen, steig dann auf 2 Farben (Mittel) um und versuch dich an 4 Farben (Schwer), wenn du eine echte Herausforderung willst."],
+        ["Warum kann ich keine neuen Karten geben?", "Jede Spalte braucht mindestens eine Karte, bevor du eine neue Reihe gibst. Leg zuerst eine Karte in die leere Spalte."],
+        ["Ist Spider Solitär kostenlos?", "Ja, du kannst es kostenlos im Browser auf jedem Gerät spielen, ohne Download."],
+      ],
+    },
+    freecell: {
+      intro:
+        "FreeCell kostenlos online spielen, mit den klassischen nummerierten Spielen und ohne Download. Alle Karten liegen von Anfang an offen, es kommt also ganz aufs Planen an, und fast jedes Spiel ist lösbar.",
+      howTo: [
+        "Bring alle Karten auf die vier Ablagestapel und leg dabei jede Farbe vom Ass bis zum König aufsteigend ab.",
+        "In den acht Spalten legst du absteigend und abwechselnd rot und schwarz an, zum Beispiel eine schwarze 7 auf eine rote 8.",
+        "In den vier freien Zellen oben kannst du einzelne Karten zwischenparken, während du umsortierst.",
+        "Mehrere Karten auf einmal verschieben kannst du, wenn genug freie Zellen und leere Spalten da sind, um sie einzeln umzulegen.",
+        "Tippe eine Karte an, damit sie an die beste Stelle wandert, oder zieh sie. Karten, die nicht mehr gebraucht werden, wandern von selbst auf die Ablagestapel.",
+      ],
+      tips: [
+        "Freie Zellen sind schnell voll. Nutz sie nur, wenn ein Zug dich klar näher daran bringt, ein Ass oder eine niedrige Karte freizulegen.",
+        "Eine leere Spalte ist mehr wert als eine freie Zelle: Mit ihr kannst du längere Reihen verschieben.",
+        "Kümmere dich zuerst darum, Asse und Zweien freizulegen. Verschüttete niedrige Karten blockieren die meisten Spiele.",
+        "Denk vor dem Start ein paar Züge voraus. Alle Karten sind sichtbar, Überraschungen gibt es also keine.",
+      ],
+      faq: [
+        ["Kann man jedes FreeCell-Spiel gewinnen?", "Fast. Von den klassischen nummerierten Spielen gilt nur eines (#11982) als unlösbar, und das kommt hier nicht vor."],
+        ["Was bedeuten die Spielnummern?", "Das sind die klassischen FreeCell-Spielnummern. So kannst du dasselbe Spiel mit Freunden vergleichen."],
+        ["Ist FreeCell kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy oder Computer, ohne Download."],
+      ],
+    },
     minesweeper: {
       intro:
         "Minesweeper, der Klassiker, neu gebaut fürs Handy: Räume den See, ohne die Kugelfische unter den Seerosenblättern zu wecken. Jedes Spielfeld lässt sich rein logisch lösen, Raten ist also nie nötig.",

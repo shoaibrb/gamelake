@@ -1,0 +1,157 @@
+/* Cards: cream faces with navy and coral suits, teal lily backs (GameLake palette). */
+.board {
+  position: relative;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.card,
+.slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cw);
+  height: var(--ch);
+  border-radius: calc(var(--cw) * 0.11);
+}
+.card {
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 2px 4px rgba(2, 18, 26, 0.35);
+}
+.dragging {
+  transition: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 12px 22px rgba(2, 18, 26, 0.45);
+}
+.red,
+.black {
+  background: linear-gradient(165deg, #fffdf6 0%, #f4ecd8 100%);
+  border: 1px solid #d9cba6;
+}
+.red {
+  color: #d9412e;
+}
+.black {
+  color: #1a2f5e;
+}
+.idx {
+  position: absolute;
+  top: calc(var(--cw) * 0.05);
+  left: calc(var(--cw) * 0.07);
+  right: calc(var(--cw) * 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1;
+}
+.idx b {
+  font: 800 max(11px, calc(var(--cw) * 0.34)) / 1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.idxSuit {
+  width: max(9px, calc(var(--cw) * 0.26));
+  height: max(9px, calc(var(--cw) * 0.26));
+}
+.pip {
+  position: absolute;
+  right: 12%;
+  bottom: 9%;
+  width: 52%;
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.95;
+}
+.court {
+  position: absolute;
+  right: 9%;
+  bottom: 7%;
+  width: 56%;
+  aspect-ratio: 0.8;
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--cw) * 0.08);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent);
+}
+.court b {
+  font: 800 calc(var(--cw) * 0.34) / 1 var(--font-display);
+}
+.courtSuit {
+  width: 42%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-top: -20%;
+}
+
+/* back: teal with a lily-pad pattern */
+.back {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(200, 245, 59, 0.18) 0 12%, transparent 13%),
+    radial-gradient(circle at 72% 64%, rgba(200, 245, 59, 0.14) 0 10%, transparent 11%),
+    linear-gradient(160deg, #22b3a4 0%, #127a74 100%);
+  border: 2px solid #f4ecd8;
+}
+.backArt {
+  position: absolute;
+  inset: 9%;
+  border-radius: calc(var(--cw) * 0.07);
+  border: 1.5px solid rgba(244, 236, 216, 0.5);
+  background:
+    radial-gradient(circle at 50% 50%, #c8f53b 0 18%, transparent 19%),
+    radial-gradient(circle at 50% 50%, #0d5c57 0 26%, transparent 27%);
+}
+
+.flip {
+  animation: flip 0.28s ease-out;
+}
+@keyframes flip {
+  0% {
+    scale: 0 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+.hinted {
+  animation: hinted 0.7s ease-in-out 2;
+}
+@keyframes hinted {
+  50% {
+    box-shadow:
+      0 0 0 3px #c8f53b,
+      0 0 18px rgba(200, 245, 59, 0.8);
+  }
+}
+
+/* empty pile slots */
+.slot {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px dashed rgba(238, 246, 238, 0.28);
+  background: rgba(6, 21, 30, 0.25);
+  color: rgba(238, 246, 238, 0.45);
+  font: 800 calc(var(--cw) * 0.3) var(--font-display);
+  cursor: default;
+}
+.slot_foundation {
+  border-style: solid;
+  border-color: rgba(200, 245, 59, 0.3);
+}
+.slot_stock,
+.slot_recycle {
+  cursor: pointer;
+  border-style: solid;
+}
+.slot svg {
+  width: 46%;
+  height: 46%;
+}

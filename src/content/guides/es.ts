@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    solitaire: {
+      intro:
+        "Juega gratis online al Solitario clásico (Klondike), pensado para el móvil y el ordenador, sin descargas. Un programa ha comprobado cada reparto de GameLake, así que todas las partidas que empieces se pueden ganar.",
+      howTo: [
+        "Lleva las 52 cartas a las cuatro fundaciones de arriba, subiendo cada palo del As al Rey.",
+        "En las siete columnas, baja alternando colores: un 9 rojo va sobre un 10 negro. Puedes mover juntas todas las cartas boca arriba de una escalera.",
+        "Solo un Rey (o una escalera que empiece por un Rey) puede ir a una columna vacía.",
+        "Toca el mazo para dar la vuelta a las cartas. En Fácil y en el Diario sacas una carta cada vez; en Medio y Difícil, tres.",
+        "Toca una carta para que vaya sola al mejor sitio, o arrástrala adonde quieras. Deshacer y Pista están siempre a mano.",
+      ],
+      tips: [
+        "Destapa las cartas boca abajo siempre que puedas: son las que suelen bloquear la partida.",
+        "No vacíes una columna si no tienes un Rey listo para ocuparla.",
+        "Si puedes elegir, juega antes las cartas de las columnas que las del mazo.",
+        "No te des prisa en subir las cartas bajas a las fundaciones si aún las necesitas para colocar cartas del otro color.",
+      ],
+      faq: [
+        ["¿Se pueden ganar todas las partidas de Solitario?", "En GameLake, sí. Un ordenador resuelve cada reparto antes de ofrecértelo, así que siempre hay una forma de ganar."],
+        ["¿Qué diferencia hay entre sacar 1 y sacar 3?", "Con 1 carta se da la vuelta a una carta del mazo cada vez y es más fácil. Con 3 se destapan tres y solo puedes jugar la de arriba, así que cuesta más planificar."],
+        ["¿El Solitario es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin crear una cuenta."],
+        ["¿Hay un Solitario diario?", "Sí. El reparto Diario es el mismo para todos ese día y tiene su propia clasificación."],
+      ],
+    },
+    spider: {
+      intro:
+        "Solitario Spider gratis online con 1, 2 o 4 palos. Dos barajas, diez columnas y la satisfacción de ver salir de la mesa cada escalera completa.",
+      howTo: [
+        "Limpia la mesa formando ocho escaleras completas del Rey al As de un mismo palo.",
+        "Puedes poner cualquier carta sobre otra de un valor más alto, sea del palo que sea. Pero solo se mueven juntas las escaleras del mismo palo.",
+        "Cuando completas una escalera del Rey al As de un solo palo, sale de la mesa automáticamente.",
+        "Toca el mazo para repartir una carta nueva en cada columna. No puedes repartir mientras haya una columna vacía.",
+        "Fácil se juega con 1 palo, Medio con 2 y Difícil con los 4. El Diario usa 2 palos.",
+      ],
+      tips: [
+        "Construye en el mismo palo siempre que puedas: las escaleras de palos mezclados no se pueden mover en bloque.",
+        "Las columnas vacías valen oro. Úsalas para desenredar escaleras en vez de llenarlas enseguida.",
+        "Destapa las cartas boca abajo antes de repartir otra fila, porque cada reparto tapa las columnas.",
+        "Con 2 y 4 palos, Deshacer es tu aliado: prueba una jugada y vuelve atrás si no lleva a nada.",
+      ],
+      faq: [
+        ["¿Con cuántos palos debería jugar?", "Empieza con 1 palo (Fácil) para aprender, pasa a 2 palos (Medio) y prueba con 4 palos (Difícil) cuando busques un reto de verdad."],
+        ["¿Por qué no puedo repartir cartas nuevas?", "Todas las columnas necesitan al menos una carta antes de repartir otra fila. Mueve primero una carta a la columna vacía."],
+        ["¿El Solitario Spider es gratis?", "Sí, se juega gratis en el navegador de cualquier dispositivo, sin descargas."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Juega gratis online a FreeCell (Carta Blanca) con los repartos numerados clásicos. Todas las cartas están boca arriba desde el principio, así que todo depende de tu estrategia, y casi todos los repartos tienen solución.",
+      howTo: [
+        "Lleva todas las cartas a las cuatro fundaciones, subiendo cada palo del As al Rey.",
+        "En las ocho columnas, baja alternando colores, por ejemplo un 7 negro sobre un 8 rojo.",
+        "Usa las cuatro celdas libres de arriba para dejar cartas sueltas mientras reorganizas.",
+        "Puedes mover varias cartas a la vez si tienes suficientes celdas libres y columnas vacías para hacerlo carta a carta.",
+        "Toca una carta para llevarla al mejor sitio, o arrástrala. Las cartas que ya no hacen falta suben solas a las fundaciones.",
+      ],
+      tips: [
+        "Las celdas libres se llenan rápido. Úsalas solo cuando un movimiento te acerque claramente a liberar un As o una carta baja.",
+        "Una columna vacía vale más que una celda libre: te permite mover escaleras más largas.",
+        "Céntrate primero en liberar los Ases y los doses; las cartas bajas enterradas son lo que bloquea la mayoría de partidas.",
+        "Piensa unos cuantos movimientos por adelantado antes de empezar. Todas las cartas están a la vista, así que no hay sorpresas.",
+      ],
+      faq: [
+        ["¿Se pueden ganar todas las partidas de FreeCell?", "Casi todas. De los repartos numerados clásicos, solo se sabe que uno (el n.º 11982) no tiene solución, y aquí no se usa."],
+        ["¿Qué significan los números de reparto?", "Son los números de reparto clásicos de FreeCell, así que puedes comparar la misma partida con tus amigos."],
+        ["¿Carta Blanca es gratis?", "Sí. Juega gratis en el navegador del móvil o del ordenador, sin descargas."],
+      ],
+    },
     minesweeper: {
       intro:
         "El Buscaminas de siempre, rehecho para el móvil: despeja el lago sin despertar a los peces globo escondidos bajo los nenúfares. Todos los tableros se resuelven solo con lógica, así que nunca tendrás que adivinar.",

@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const pt: GuideSet = {
   labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
   games: {
+    solitaire: {
+      intro:
+        "Jogue Paciência grátis online, o clássico jogo de cartas Klondike, feito para celular e computador, sem baixar nada. Todas as mãos do GameLake foram conferidas por um solucionador, então qualquer partida que você começar tem solução.",
+      howTo: [
+        "Leve as 52 cartas para as quatro fundações no alto da mesa, montando cada naipe em ordem do Ás até o Rei.",
+        "Nas sete colunas, monte em ordem decrescente alternando as cores: um 9 vermelho vai sobre um 10 preto. Dá para mover de uma vez uma sequência inteira de cartas viradas para cima.",
+        "Só um Rei (ou uma sequência que comece com um Rei) pode ocupar uma coluna vazia.",
+        "Toque no monte para virar cartas. No Fácil e no Diário você compra uma carta por vez; no Médio e no Difícil, três.",
+        "Toque numa carta para mandá-la automaticamente para o melhor lugar, ou arraste para onde quiser. Os botões Desfazer e Dica estão sempre à mão.",
+      ],
+      tips: [
+        "Vire as cartas fechadas sempre que puder; geralmente são elas que travam o jogo.",
+        "Não esvazie uma coluna se você não tiver um Rei pronto para ocupá-la.",
+        "Quando tiver escolha, jogue as cartas das colunas antes de comprar do monte.",
+        "Não tenha pressa de mandar as cartas baixas para as fundações se ainda precisar delas para segurar uma sequência da outra cor.",
+      ],
+      faq: [
+        ["Toda partida de Paciência tem solução?", "No GameLake, sim. Cada mão é resolvida por um computador antes de chegar até você, então sempre existe um jeito de ganhar."],
+        ["Qual é a diferença entre comprar 1 e comprar 3?", "Comprando 1, você vira uma carta do monte por vez, o que é mais fácil. Comprando 3, você vira três, mas só pode jogar a de cima, e isso exige mais planejamento."],
+        ["A Paciência é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
+        ["Tem Paciência diária?", "Tem. A mão do Diário é a mesma para todo mundo naquele dia e tem o seu próprio ranking."],
+      ],
+    },
+    spider: {
+      intro:
+        "Jogue Paciência Spider grátis online com 1, 2 ou 4 naipes. São dois baralhos, dez colunas e aquele clique gostoso toda vez que uma sequência completa sai da mesa.",
+      howTo: [
+        "Limpe a mesa montando oito sequências completas, do Rei ao Ás, todas do mesmo naipe.",
+        "Você pode colocar qualquer carta sobre outra de valor imediatamente acima, seja qual for o naipe. Mas só as sequências do mesmo naipe se movem juntas.",
+        "Quando uma sequência do Rei ao Ás de um mesmo naipe fica completa, ela sai da mesa sozinha.",
+        "Toque no monte para distribuir uma carta nova em cada coluna. Não dá para distribuir enquanto houver uma coluna vazia.",
+        "O Fácil usa 1 naipe, o Médio 2 naipes e o Difícil os 4 naipes. O Diário usa 2 naipes.",
+      ],
+      tips: [
+        "Sempre que puder, monte no mesmo naipe; sequências de naipes misturados não se movem em bloco.",
+        "Coluna vazia vale ouro. Use para desembaraçar as sequências em vez de enchê-la logo de cara.",
+        "Vire as cartas fechadas antes de distribuir uma nova fileira, porque cada distribuição soterra as colunas.",
+        "Com 2 e 4 naipes, o Desfazer é seu amigo: teste um caminho e volte atrás se ele não levar a lugar nenhum.",
+      ],
+      faq: [
+        ["Com quantos naipes devo jogar?", "Comece com 1 naipe (Fácil) para aprender, passe para 2 naipes (Médio) e encare os 4 naipes (Difícil) quando quiser um desafio de verdade."],
+        ["Por que não consigo distribuir cartas novas?", "Todas as colunas precisam ter pelo menos uma carta antes de você distribuir uma nova fileira. Primeiro, coloque uma carta na coluna vazia."],
+        ["A Paciência Spider é grátis?", "Sim, é grátis para jogar no navegador de qualquer aparelho, sem baixar nada."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Jogue FreeCell grátis online com as clássicas mãos numeradas. Todas as cartas ficam viradas para cima desde o início, então tudo depende do seu planejamento, e quase todas as mãos têm solução.",
+      howTo: [
+        "Leve todas as cartas para as quatro fundações, montando cada naipe em ordem do Ás até o Rei.",
+        "Nas oito colunas, monte em ordem decrescente alternando as cores, como um 7 preto sobre um 8 vermelho.",
+        "Use as quatro células livres no alto da mesa para guardar cartas avulsas enquanto reorganiza o jogo.",
+        "Você pode mover várias cartas de uma vez se tiver células livres e colunas vazias suficientes para fazer isso carta por carta.",
+        "Toque numa carta para movê-la para o melhor lugar, ou arraste. As cartas que não serão mais necessárias vão sozinhas para as fundações.",
+      ],
+      tips: [
+        "As células livres enchem rápido. Use só quando o movimento claramente ajudar a liberar um Ás ou uma carta baixa.",
+        "Uma coluna vazia vale mais do que uma célula livre: com ela você move sequências maiores.",
+        "Concentre-se primeiro em liberar os Ases e os 2; cartas baixas enterradas são o que trava a maioria das partidas.",
+        "Pense alguns lances à frente antes de começar. Todas as cartas estão à vista, então não há surpresas.",
+      ],
+      faq: [
+        ["Toda partida de FreeCell tem solução?", "Quase. Entre as mãos numeradas clássicas, só uma (a #11982) é comprovadamente impossível, e ela não é usada aqui."],
+        ["O que significam os números das mãos?", "São os números clássicos das mãos de FreeCell, então você pode comparar a mesma partida com os amigos."],
+        ["O FreeCell é grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
+      ],
+    },
     minesweeper: {
       intro:
         "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das vitórias-régias. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
