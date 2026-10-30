@@ -292,7 +292,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
 /** Two crossed bamboo sticks. */
 function XMark({ size }: { size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : "gl-pop"} aria-hidden="true">
+    <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
       <defs>
         <linearGradient id="gl-bam" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#5f8f1c" />
@@ -315,7 +315,7 @@ function XMark({ size }: { size?: number }) {
 /** An orange lifebuoy ring. */
 function Ring({ size }: { size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : "gl-pop"} aria-hidden="true">
+    <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
       <defs>
         <radialGradient id="gl-ring" cx="40%" cy="35%" r="70%">
           <stop offset="0" stopColor="#ffc59a" />

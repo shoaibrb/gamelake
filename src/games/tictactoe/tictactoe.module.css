@@ -3,7 +3,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
   width: min(100%, 460px, calc(100dvh - 380px));
   aspect-ratio: 1;
   margin: 8px auto;
@@ -54,6 +55,9 @@
 .cell {
   position: relative;
   z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
   display: grid;
   place-items: center;
   border: 0;
@@ -62,6 +66,14 @@
   border-radius: 14px;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+}
+/* Pieces are taken out of layout so they can never stretch their row. */
+.mark {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80% !important;
+  height: 80% !important;
 }
 .cell:disabled {
   cursor: default;
