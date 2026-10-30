@@ -89,12 +89,12 @@ type GoalKind = "wins" | "daily" | "level";
 
 /** Milestone wording per language; {n}/{of} are filled in. */
 const goalText: Record<string, Record<GoalKind, (n: number, of: number) => string>> = {
-  en: { wins: (n, of) => `Win ${of} games (${n}/${of})`, daily: (n, of) => `${of}-day daily streak (${n}/${of})`, level: (n, of) => `Reach level ${of} (${n}/${of})` },
-  es: { wins: (n, of) => `Gana ${of} partidas (${n}/${of})`, daily: (n, of) => `Racha diaria de ${of} días (${n}/${of})`, level: (n, of) => `Llega al nivel ${of} (${n}/${of})` },
-  pt: { wins: (n, of) => `Vença ${of} partidas (${n}/${of})`, daily: (n, of) => `Sequência diária de ${of} dias (${n}/${of})`, level: (n, of) => `Chegue ao nível ${of} (${n}/${of})` },
-  tr: { wins: (n, of) => `${of} oyun kazan (${n}/${of})`, daily: (n, of) => `${of} günlük seri (${n}/${of})`, level: (n, of) => `${of}. seviyeye ulaş (${n}/${of})` },
-  fr: { wins: (n, of) => `Gagnez ${of} parties (${n}/${of})`, daily: (n, of) => `Série de ${of} jours (${n}/${of})`, level: (n, of) => `Atteignez le niveau ${of} (${n}/${of})` },
-  de: { wins: (n, of) => `Gewinne ${of} Spiele (${n}/${of})`, daily: (n, of) => `${of}-Tage-Serie (${n}/${of})`, level: (n, of) => `Erreiche Level ${of} (${n}/${of})` },
+  en: { wins: (n, of) => (of === 1 ? "Win your first game" : `Win ${of} games (${n}/${of})`), daily: (n, of) => `${of}-day daily streak (${n}/${of})`, level: (n, of) => `Reach level ${of} (${n}/${of})` },
+  es: { wins: (n, of) => (of === 1 ? "Gana tu primera partida" : `Gana ${of} partidas (${n}/${of})`), daily: (n, of) => `Racha diaria de ${of} días (${n}/${of})`, level: (n, of) => `Llega al nivel ${of} (${n}/${of})` },
+  pt: { wins: (n, of) => (of === 1 ? "Vença sua primeira partida" : `Vença ${of} partidas (${n}/${of})`), daily: (n, of) => `Sequência diária de ${of} dias (${n}/${of})`, level: (n, of) => `Chegue ao nível ${of} (${n}/${of})` },
+  tr: { wins: (n, of) => (of === 1 ? "İlk oyununu kazan" : `${of} oyun kazan (${n}/${of})`), daily: (n, of) => `${of} günlük seri (${n}/${of})`, level: (n, of) => `${of}. seviyeye ulaş (${n}/${of})` },
+  fr: { wins: (n, of) => (of === 1 ? "Gagnez votre première partie" : `Gagnez ${of} parties (${n}/${of})`), daily: (n, of) => `Série de ${of} jours (${n}/${of})`, level: (n, of) => `Atteignez le niveau ${of} (${n}/${of})` },
+  de: { wins: (n, of) => (of === 1 ? "Gewinne dein erstes Spiel" : `Gewinne ${of} Spiele (${n}/${of})`), daily: (n, of) => `${of}-Tage-Serie (${n}/${of})`, level: (n, of) => `Erreiche Level ${of} (${n}/${of})` },
 };
 
 /** Hats unlock on milestones; the order matters for the "next hat" teaser. */

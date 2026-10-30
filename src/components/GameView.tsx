@@ -5,6 +5,7 @@ import { Minesweeper } from "@/games/minesweeper/Minesweeper";
 import { Sudoku } from "@/games/sudoku/Sudoku";
 import { WordSearch } from "@/games/wordsearch/WordSearch";
 import { TicTacToe } from "@/games/tictactoe/TicTacToe";
+import { Connect4 } from "@/games/connect4/Connect4";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
@@ -38,6 +39,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 <WordSearch locale={locale} />
               ) : game.id === "tictactoe" ? (
                 <TicTacToe locale={locale} />
+              ) : game.id === "connect4" ? (
+                <Connect4 locale={locale} />
               ) : (
               <div className={s.stage}>
                 <div className={s.stageArt}>
