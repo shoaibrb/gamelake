@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    "2048": {
+      intro:
+        "Juega 2048 gratis online y sin descargas: desliza las fichas, junta los números iguales y ve subiendo hasta conseguir la ficha dorada de 2048. Se aprende en un minuto, engancha muchísimo y está pensado para jugar deslizando el dedo en el móvil.",
+      howTo: [
+        "Desliza hacia arriba, abajo, la izquierda o la derecha (o usa las flechas del teclado) y todas las fichas del tablero se moverán hasta donde puedan.",
+        "Cuando dos fichas con el mismo número se tocan, se fusionan en una sola que vale el doble: 2 y 2 hacen 4, 4 y 4 hacen 8, y así sucesivamente.",
+        "Después de cada movimiento aparece un 2 nuevo (o, a veces, un 4) en una casilla vacía.",
+        "Consigue la ficha de 2048 para ganar y, si quieres, pulsa Seguir para ir a por una puntuación más alta. La partida termina cuando el tablero está lleno y ya no se puede juntar nada.",
+        "Fácil usa un tablero más amplio de 5×5 y Medio el clásico de 4×4; en los dos puedes deshacer tu último movimiento con Deshacer. Difícil y el Diario son de 4×4 y no permiten deshacer.",
+      ],
+      tips: [
+        "Elige una esquina y deja ahí tu ficha más grande. En las buenas partidas todo se va construyendo hacia esa esquina.",
+        "Juega casi siempre con dos direcciones (por ejemplo, abajo e izquierda) y usa una tercera solo cuando no te quede otra.",
+        "Mantén llena y ordenada la fila que está junto a tu ficha grande, para que las fusiones vayan encadenándose hacia la esquina.",
+        "No persigas fusiones pequeñas en el centro del tablero: desordenan tus fichas y te comen el espacio.",
+      ],
+      faq: [
+        ["¿Se puede jugar 2048 gratis?", "Sí. Juega 2048 gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registrarte."],
+        ["¿Qué pasa cuando llego a 2048?", "¡Has ganado! Puedes seguir jugando para llegar a 4096 o más y subir tu puntuación."],
+        ["¿Hay un 2048 diario?", "Sí. En el Diario a todo el mundo le salen las mismas fichas nuevas en los mismos sitios, así que la clasificación diaria es una competición justa."],
+        ["¿Puedo deshacer un movimiento?", "En Fácil y en Medio puedes deshacer tu último movimiento. Difícil y el Diario no tienen opción de deshacer."],
+      ],
+    },
     mahjong: {
       intro:
         "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con un toque GameLake, con fichas de loto, nenúfar y koi sobre un lago a la luz de la luna. Todos los tableros están pensados para que se puedan despejar.",
