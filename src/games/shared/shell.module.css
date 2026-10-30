@@ -134,3 +134,10 @@
   font-size: 14.5px;
   line-height: 1.45;
 }
+/* On phones Hop's bubble above the lake already shows the lesson in full; the extra note would push the
+   buttons (Teach me, Undo…) under the bottom tab bar. */
+@media (max-width: 619px) {
+  .lessonNote {
+    display: none;
+  }
+}
