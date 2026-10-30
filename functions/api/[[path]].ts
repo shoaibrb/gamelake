@@ -8,12 +8,15 @@
 
 interface Env {
   DB?: D1Database;
+  /** Comma-separated usernames allowed into /admin, set in Cloudflare. */
+  ADMIN_USERNAMES?: string;
 }
 
 type User = {
   id: string;
   name: string;
   username: string | null;
+  banned: number;
   hat: string;
   level: number;
   created_at: number;
@@ -56,7 +59,21 @@ const SCHEMA = [
     at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS attempts_key ON attempts(key, at)`,
+  `CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS scores_time ON scores(created_at)`,
 ];
+
+/** Columns added after launch; each is applied once and ignored if present. */
+const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`];
+
+/** Ad placements the site knows how to render; the admin portal switches them on and off. */
+const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
+type AdSettings = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
+const defaultAds = (): AdSettings => ({ enabled: false, client: "", slots: Object.fromEntries(AD_SLOTS.map((s) => [s, { on: false, id: "" }])) });
 
 /** Games whose leaderboard ranks by best score; the rest rank by wins against Hop. */
 const SCORE_GAMES = new Set([
@@ -180,7 +197,7 @@ async function currentUser(db: D1Database, req: Request): Promise<User | null> {
   if (!m) return null;
   const row = await db
     .prepare(
-      "SELECT u.id, u.name, u.username, u.hat, u.level, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
+      "SELECT u.id, u.name, u.username, u.banned, u.hat, u.level, u.created_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?",
     )
     .bind(await sha256(m[1]))
     .first<User>();
@@ -255,6 +272,13 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
     await db.batch(SCHEMA.map((s) => db.prepare(s)));
+    for (const m of MIGRATIONS) {
+      try {
+        await db.prepare(m).run();
+      } catch {
+        /* already applied */
+      }
+    }
     ready = true;
   }
 
@@ -357,6 +381,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         args.push(now() - 7 * 86_400);
       }
       if (vs) where += " AND won = 1";
+      where += " AND user_id NOT IN (SELECT id FROM users WHERE banned = 1)";
       const top = await db
         .prepare(
           `SELECT b.user_id, b.v, u.name, u.hat, u.level FROM (SELECT user_id, ${agg} AS v, MIN(created_at) AS t FROM scores WHERE ${where} GROUP BY user_id) b
@@ -404,6 +429,12 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         },
         200,
       );
+    }
+
+    // ---- public site config (ad placements) ----------------------------------
+    if (path === "config" && method === "GET") {
+      const ads = await readAds(db);
+      return json({ ads }, 200, { "cache-control": "public, max-age=60" });
     }
 
     // ---- everything below needs a session ----------------------------------
@@ -504,6 +535,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         won: boolean;
         day: string;
       }>(req);
+      // banned players are told "ok" but nothing is stored
+      if (user.banned) return json({ ok: true });
       const game = String(b.game ?? "");
       const mode = String(b.mode ?? "");
       const score = Math.round(Number(b.score));
@@ -554,6 +587,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       return json({ recent: rows.results ?? [], totals: totals.results ?? [] });
     }
 
+    // ---- admin --------------------------------------------------------------
+    if (path.startsWith("admin/")) {
+      const admins = (env.ADMIN_USERNAMES ?? "")
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .filter(Boolean);
+      if (!user.username || !admins.includes(user.username.toLowerCase())) return fail(403, "not_admin");
+      return await admin(db, path.slice(6), method, url, req, user);
+    }
+
     return fail(404, "not_found");
   } catch (e) {
     if (
@@ -565,3 +608,156 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     return fail(500, "server_error");
   }
 };
+
+async function readAds(db: D1Database): Promise<AdSettings> {
+  const row = await db.prepare("SELECT value FROM settings WHERE key = 'ads'").first<{ value: string }>();
+  const base = defaultAds();
+  if (!row) return base;
+  try {
+    const v = JSON.parse(row.value) as Partial<AdSettings>;
+    return { enabled: !!v.enabled, client: typeof v.client === "string" ? v.client : "", slots: { ...base.slots, ...(v.slots ?? {}) } };
+  } catch {
+    return base;
+  }
+}
+
+async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User): Promise<Response> {
+  const day = 86_400;
+  const t = now();
+
+  if (path === "me" && method === "GET") return json({ ok: true, username: me.username });
+
+  if (path === "stats" && method === "GET") {
+    const one = async (sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).first<{ n: number }>())?.n ?? 0;
+    const [players, accounts, banned, plays, playsToday, plays7, active1, active7, new7] = await Promise.all([
+      one("SELECT COUNT(*) AS n FROM users"),
+      one("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL"),
+      one("SELECT COUNT(*) AS n FROM users WHERE banned = 1"),
+      one("SELECT COUNT(*) AS n FROM scores"),
+      one("SELECT COUNT(*) AS n FROM scores WHERE created_at > ?", t - day),
+      one("SELECT COUNT(*) AS n FROM scores WHERE created_at > ?", t - 7 * day),
+      one("SELECT COUNT(*) AS n FROM users WHERE seen_at > ?", t - day),
+      one("SELECT COUNT(*) AS n FROM users WHERE seen_at > ?", t - 7 * day),
+      one("SELECT COUNT(*) AS n FROM users WHERE created_at > ?", t - 7 * day),
+    ]);
+    const perGame = await db
+      .prepare("SELECT game, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY game ORDER BY plays DESC")
+      .bind(t - 7 * day)
+      .all<{ game: string; plays: number; players: number }>();
+    const perDay = await db
+      .prepare("SELECT date(created_at, 'unixepoch') AS d, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY d ORDER BY d")
+      .bind(t - 14 * day)
+      .all<{ d: string; plays: number; players: number }>();
+    return json({ players, accounts, banned, plays, playsToday, plays7, active1, active7, new7, perGame: perGame.results ?? [], perDay: perDay.results ?? [] });
+  }
+
+  if (path === "players" && method === "GET") {
+    const q = (url.searchParams.get("q") ?? "").trim().slice(0, 40);
+    const filter = url.searchParams.get("filter") ?? "all";
+    const page = Math.max(0, Number(url.searchParams.get("page") ?? 0) | 0);
+    let where = "1 = 1";
+    const args: (string | number)[] = [];
+    if (q) {
+      where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
+      args.push(`%${q}%`, `%${q}%`, q);
+    }
+    if (filter === "accounts") where += " AND u.username IS NOT NULL";
+    if (filter === "guests") where += " AND u.username IS NULL";
+    if (filter === "banned") where += " AND u.banned = 1";
+    const rows = await db
+      .prepare(
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.created_at, u.seen_at,
+          (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
+         FROM users u WHERE ${where} ORDER BY u.seen_at DESC LIMIT 50 OFFSET ?`,
+      )
+      .bind(...args, page * 50)
+      .all();
+    const total = (await db.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${where}`).bind(...args).first<{ n: number }>())?.n ?? 0;
+    return json({ rows: rows.results ?? [], total });
+  }
+
+  const pm = /^players\/([0-9a-f-]{36})$/.exec(path);
+  if (pm) {
+    const id = pm[1];
+    if (method === "GET") {
+      const u = await db.prepare("SELECT id, name, username, level, hat, banned, created_at, seen_at FROM users WHERE id = ?").bind(id).first();
+      if (!u) return fail(404, "not_found");
+      const scores = await db.prepare("SELECT id, game, mode, score, won, created_at FROM scores WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(id).all();
+      return json({ user: u, scores: scores.results ?? [] });
+    }
+    if (method === "PATCH") {
+      const b = await body<{ banned: boolean; resetName: boolean; name: string }>(req);
+      if (id === me.id && b.banned) return fail(400, "cannot_ban_self");
+      if (typeof b.banned === "boolean") {
+        await db.prepare("UPDATE users SET banned = ? WHERE id = ?").bind(b.banned ? 1 : 0, id).run();
+        // a ban also signs the player out everywhere
+        if (b.banned) await db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id).run();
+      }
+      if (b.resetName) {
+        await db.prepare("UPDATE users SET name = ? WHERE id = ?").bind(`Player${100 + Math.floor(Math.random() * 900)}`, id).run();
+      } else if (b.name !== undefined) {
+        const name = cleanName(b.name);
+        if (!name) return fail(400, "bad_name");
+        await db.prepare("UPDATE users SET name = ? WHERE id = ?").bind(name, id).run();
+      }
+      return json({ ok: true });
+    }
+    if (method === "DELETE") {
+      if (id === me.id) return fail(400, "cannot_delete_self");
+      await db.batch([
+        db.prepare("DELETE FROM scores WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
+        db.prepare("DELETE FROM users WHERE id = ?").bind(id),
+      ]);
+      return json({ ok: true });
+    }
+  }
+
+  if (path === "scores" && method === "GET") {
+    const game = url.searchParams.get("game") ?? "";
+    const sort = url.searchParams.get("sort") === "top" ? "s.score DESC" : "s.created_at DESC";
+    let where = "1 = 1";
+    const args: string[] = [];
+    if (SCORE_GAMES.has(game) || VS_GAMES.has(game)) {
+      where += " AND s.game = ?";
+      args.push(game);
+    }
+    const rows = await db
+      .prepare(
+        `SELECT s.id, s.game, s.mode, s.score, s.won, s.created_at, s.user_id, u.name, u.username, u.banned
+         FROM scores s JOIN users u ON u.id = s.user_id WHERE ${where} ORDER BY ${sort} LIMIT 100`,
+      )
+      .bind(...args)
+      .all();
+    return json({ rows: rows.results ?? [] });
+  }
+
+  const sm = /^scores\/(\d+)$/.exec(path);
+  if (sm && method === "DELETE") {
+    await db.prepare("DELETE FROM scores WHERE id = ?").bind(Number(sm[1])).run();
+    return json({ ok: true });
+  }
+
+  if (path === "ads" && method === "GET") return json({ ads: await readAds(db), slots: AD_SLOTS });
+
+  if (path === "ads" && method === "PUT") {
+    const b = await body<AdSettings>(req);
+    const client = typeof b.client === "string" ? b.client.trim() : "";
+    if (client && !/^ca-pub-\d{10,20}$/.test(client)) return fail(400, "bad_client");
+    const slots: AdSettings["slots"] = {};
+    for (const s of AD_SLOTS) {
+      const v = (b.slots ?? {})[s] ?? { on: false, id: "" };
+      const id = typeof v.id === "string" ? v.id.trim() : "";
+      if (id && !/^\d{6,20}$/.test(id)) return fail(400, "bad_slot");
+      slots[s] = { on: !!v.on, id };
+    }
+    const ads: AdSettings = { enabled: !!b.enabled, client, slots };
+    await db
+      .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('ads', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+      .bind(JSON.stringify(ads), now())
+      .run();
+    return json({ ads });
+  }
+
+  return fail(404, "not_found");
+}
