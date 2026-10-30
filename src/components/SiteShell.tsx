@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getDictionary, localeNames, locales, localePath, type Locale } from "@/lib/i18n";
+import { InstallCard, ServiceWorker } from "./Pwa";
+import { TabBar } from "./TabBar";
 import s from "./site.module.css";
 
 export function LogoMark({ size = 40 }: { size?: number }) {
@@ -44,6 +46,7 @@ export function SiteShell({ locale, alternates, children }: ShellProps) {
           <Link href={`${localePath(locale)}#daily`}>{t.nav.daily}</Link>
           <Link href={`${localePath(locale)}#board`}>{t.nav.board}</Link>
         </nav>
+        <InstallCard t={t.install} compact />
         <nav className={s.langSelect} aria-label="Language">
           {locales.map((l) => (
             <Link key={l} href={alternates[l]} className={s.langLink} aria-current={l === locale ? "true" : undefined} hrefLang={l} lang={l}>
@@ -53,6 +56,7 @@ export function SiteShell({ locale, alternates, children }: ShellProps) {
           ))}
         </nav>
       </header>
+      <ServiceWorker />
       {children}
       <footer className={s.footer}>
         <div className={s.footerInner}>
@@ -69,6 +73,7 @@ export function SiteShell({ locale, alternates, children }: ShellProps) {
           </nav>
         </div>
       </footer>
+      <TabBar locale={locale} />
     </>
   );
 }

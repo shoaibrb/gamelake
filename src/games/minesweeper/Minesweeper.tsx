@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import type { Locale } from "@/lib/i18n";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
-import { haptic, isMuted, setMuted, sfx } from "../shared/sfx";
+import { haptic, isMuted, isMusicOn, setMuted, setMusic, sfx, unlock } from "../shared/sfx";
 import { configs, emptyBoard, flagsPlaced, reveal, toggleFlag, type Board, type Difficulty } from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
@@ -49,6 +49,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [best, setBest] = useState<number | null>(null);
   const [newBest, setNewBest] = useState(false);
   const [muted, setMutedState] = useState(false);
+  const [music, setMusicState] = useState(false);
   const [delays, setDelays] = useState<Record<number, number>>({});
   const [boom, setBoom] = useState<number | null>(null);
   const [shake, setShake] = useState(false);
@@ -58,12 +59,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
-  const press = useRef<{ timer: ReturnType<typeof setTimeout> | null; fired: boolean }>({ timer: null, fired: false });
+  const press = useRef<{ timer: ReturnType<typeof setTimeout> | null; fired: boolean; x: number; y: number; id: number }>({ timer: null, fired: false, x: 0, y: 0, id: -1 });
   const started = useRef<number | null>(null);
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setMutedState(isMuted());
+    setMusicState(isMusicOn());
     setBest(readBest("easy"));
   }, []);
 
@@ -200,26 +202,46 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     else doDig(i);
   };
 
+  /*
+   * Long-press: a timer started on pointerdown. Phones fire pointercancel for
+   * all sorts of reasons during a hold (text-selection gestures, scroll intent),
+   * so the timer survives pointercancel and is only dropped if the finger
+   * actually moves. The contextmenu Android fires on a hold is suppressed.
+   */
   const onDown = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button === 2) return;
+    unlock();
     press.current.fired = false;
+    press.current.x = e.clientX;
+    press.current.y = e.clientY;
+    press.current.id = i;
     if (press.current.timer) clearTimeout(press.current.timer);
     press.current.timer = setTimeout(() => {
+      press.current.timer = null;
       press.current.fired = true;
+      haptic(25);
       if (mode === "flag") doDig(i);
       else doFlag(i);
     }, LONG_PRESS_MS);
   };
 
-  const cancelPress = () => {
+  const clearTimer = () => {
     if (press.current.timer) clearTimeout(press.current.timer);
     press.current.timer = null;
   };
 
+  const onMove = (e: PointerEvent<HTMLButtonElement>) => {
+    if (!press.current.timer) return;
+    const dx = e.clientX - press.current.x;
+    const dy = e.clientY - press.current.y;
+    if (dx * dx + dy * dy > 144) clearTimer();
+  };
+
   const onUp = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button === 2) return;
-    const fired = press.current.fired;
-    cancelPress();
+    const fired = press.current.fired && press.current.id === i;
+    clearTimer();
+    press.current.fired = false;
     if (!fired) primary(i);
     setFocus(i);
   };
@@ -301,6 +323,23 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               </svg>
             )}
           </button>
+          <button
+            type="button"
+            className={s.icon}
+            aria-pressed={music}
+            aria-label={t.music}
+            onClick={() => {
+              setMusic(!music);
+              setMusicState(!music);
+            }}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 18 V6 L20 4 V16" />
+              <circle cx="6.5" cy="18" r="2.5" />
+              <circle cx="17.5" cy="16" r="2.5" />
+              {!music && <path d="M3 3 L21 21" />}
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -347,8 +386,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 style={{ ...tileStyle[i], "--delay": `${delays[i] ?? 0}ms`, "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms` } as CSSProperties}
                 onPointerDown={onDown(i)}
                 onPointerUp={onUp(i)}
-                onPointerLeave={cancelPress}
-                onPointerCancel={cancelPress}
+                onPointerMove={onMove}
+                onPointerLeave={clearTimer}
                 onContextMenu={(e) => {
                   e.preventDefault();
                   doFlag(i);

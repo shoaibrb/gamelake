@@ -19,6 +19,7 @@ export type MsStrings = {
   lostBody: string;
   newBest: string;
   sound: string;
+  music: string;
   hint: string;
   cell: (row: number, col: number) => string;
   hop: { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
@@ -43,6 +44,7 @@ const en: MsStrings = {
   lostBody: "You woke a pufferfish. Shake it off and dive back in.",
   newBest: "New best time!",
   sound: "Sound",
+  music: "Music",
   hint: "Tap a lily pad to dig. Long-press or switch to Flag to mark a pufferfish.",
   cell: (r, c) => `Row ${r}, column ${c}`,
   hop: {
@@ -74,6 +76,7 @@ const es: MsStrings = {
   lostBody: "Despertaste a un pez globo. Sacúdete y vuelve a intentarlo.",
   newBest: "¡Nuevo récord!",
   sound: "Sonido",
+  music: "Música",
   hint: "Toca un nenúfar para cavar. Mantén pulsado o cambia a Bandera para marcar un pez globo.",
   cell: (r, c) => `Fila ${r}, columna ${c}`,
   hop: {
@@ -105,6 +108,7 @@ const pt: MsStrings = {
   lostBody: "Você acordou um baiacu. Sacode a água e mergulha de novo.",
   newBest: "Novo recorde!",
   sound: "Som",
+  music: "Música",
   hint: "Toque numa vitória-régia para cavar. Segure ou mude para Bandeira para marcar um baiacu.",
   cell: (r, c) => `Linha ${r}, coluna ${c}`,
   hop: {
@@ -136,6 +140,7 @@ const tr: MsStrings = {
   lostBody: "Bir balon balığını uyandırdın. Silkelen ve tekrar dal.",
   newBest: "Yeni rekor!",
   sound: "Ses",
+  music: "Müzik",
   hint: "Kazmak için bir nilüfere dokun. Balon balığını işaretlemek için basılı tut ya da Bayrak moduna geç.",
   cell: (r, c) => `Satır ${r}, sütun ${c}`,
   hop: {
@@ -167,6 +172,7 @@ const fr: MsStrings = {
   lostBody: "Vous avez réveillé un poisson-globe. Secouez-vous et replongez.",
   newBest: "Nouveau record !",
   sound: "Son",
+  music: "Musique",
   hint: "Touchez un nénuphar pour creuser. Appui long ou mode Drapeau pour marquer un poisson-globe.",
   cell: (r, c) => `Ligne ${r}, colonne ${c}`,
   hop: {
@@ -198,6 +204,7 @@ const de: MsStrings = {
   lostBody: "Du hast einen Kugelfisch geweckt. Kurz schütteln und wieder abtauchen.",
   newBest: "Neuer Rekord!",
   sound: "Ton",
+  music: "Musik",
   hint: "Tippe auf ein Seerosenblatt zum Graben. Lange drücken oder Flagge wählen, um einen Kugelfisch zu markieren.",
   cell: (r, c) => `Zeile ${r}, Spalte ${c}`,
   hop: {

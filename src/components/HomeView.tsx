@@ -3,6 +3,7 @@ import { categoryNames, games, type Category } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameCard, gameHref } from "./GameCard";
+import { InstallCard } from "./Pwa";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
 
@@ -97,6 +98,10 @@ export function HomeView({ locale }: { locale: Locale }) {
             ))}
           </div>
         </section>
+
+        <div className={s.installSlot}>
+          <InstallCard t={t.install} />
+        </div>
 
         <section id="board" className={s.section} aria-labelledby="board-title">
           <div className={s.sectionHead}>

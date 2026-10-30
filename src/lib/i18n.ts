@@ -55,6 +55,16 @@ export type Dictionary = {
   howToPlay: string;
   backToGames: string;
   footer: { about: string; developers: string; privacy: string; terms: string; contact: string };
+  tabs: { home: string; browse: string; daily: string; myGames: string };
+  install: {
+    title: string;
+    body: string;
+    button: string;
+    iosTitle: string;
+    iosSteps: [string, string, string];
+    close: string;
+    installed: string;
+  };
   metaTitle: string;
   metaDescription: string;
 };
@@ -79,6 +89,16 @@ const en: Dictionary = {
   howToPlay: "How to play",
   backToGames: "Back to games",
   footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact" },
+  tabs: { home: "Home", browse: "Browse", daily: "Daily", myGames: "My games" },
+  install: {
+    title: "Add GameLake to your home screen.",
+    body: "Opens like an app, no store needed.",
+    button: "Add",
+    iosTitle: "Install GameLake",
+    iosSteps: ["Tap the Share button in Safari", "Choose \"Add to Home Screen\"", "Tap Add. GameLake is now on your home screen"],
+    close: "Done",
+    installed: "Installed",
+  },
   metaTitle: "GameLake: free online games, no downloads",
   metaDescription: "Play free browser games on GameLake: crossword, sudoku, minesweeper, chess and more. Works on phone and desktop, no download needed.",
 };
@@ -103,6 +123,16 @@ const es: Dictionary = {
   howToPlay: "Cómo jugar",
   backToGames: "Volver a los juegos",
   footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto" },
+  tabs: { home: "Inicio", browse: "Explorar", daily: "Diarios", myGames: "Mis juegos" },
+  install: {
+    title: "Añade GameLake a tu pantalla de inicio.",
+    body: "Se abre como una app, sin tienda.",
+    button: "Añadir",
+    iosTitle: "Instalar GameLake",
+    iosSteps: ["Toca el botón Compartir en Safari", "Elige \"Añadir a pantalla de inicio\"", "Toca Añadir. GameLake ya está en tu pantalla de inicio"],
+    close: "Listo",
+    installed: "Instalado",
+  },
   metaTitle: "GameLake: juegos online gratis, sin descargas",
   metaDescription: "Juega gratis en GameLake: crucigramas, sudoku, buscaminas, ajedrez y más. En el móvil y el ordenador, sin descargar nada.",
 };
@@ -127,6 +157,16 @@ const pt: Dictionary = {
   howToPlay: "Como jogar",
   backToGames: "Voltar aos jogos",
   footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
+  tabs: { home: "Início", browse: "Explorar", daily: "Diários", myGames: "Meus jogos" },
+  install: {
+    title: "Adicione o GameLake à tela inicial.",
+    body: "Abre como um app, sem loja.",
+    button: "Adicionar",
+    iosTitle: "Instalar o GameLake",
+    iosSteps: ["Toque no botão Compartilhar no Safari", "Escolha \"Adicionar à Tela de Início\"", "Toque em Adicionar. O GameLake já está na sua tela inicial"],
+    close: "Pronto",
+    installed: "Instalado",
+  },
   metaTitle: "GameLake: jogos online grátis, sem download",
   metaDescription: "Jogue grátis no GameLake: palavras cruzadas, sudoku, campo minado, xadrez e mais. No celular e no computador, sem baixar nada.",
 };
@@ -151,6 +191,16 @@ const tr: Dictionary = {
   howToPlay: "Nasıl oynanır",
   backToGames: "Oyunlara dön",
   footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim" },
+  tabs: { home: "Ana sayfa", browse: "Keşfet", daily: "Günlük", myGames: "Oyunlarım" },
+  install: {
+    title: "GameLake'i ana ekranına ekle.",
+    body: "Uygulama gibi açılır, mağaza gerekmez.",
+    button: "Ekle",
+    iosTitle: "GameLake'i yükle",
+    iosSteps: ["Safari'de Paylaş düğmesine dokun", "\"Ana Ekrana Ekle\" seçeneğini seç", "Ekle'ye dokun. GameLake artık ana ekranında"],
+    close: "Tamam",
+    installed: "Yüklendi",
+  },
   metaTitle: "GameLake: ücretsiz online oyunlar, indirmeden oyna",
   metaDescription: "GameLake'te ücretsiz oyna: bulmaca, sudoku, mayın tarlası, satranç ve daha fazlası. Telefonda ve bilgisayarda, indirmeden.",
 };
@@ -175,6 +225,16 @@ const fr: Dictionary = {
   howToPlay: "Comment jouer",
   backToGames: "Retour aux jeux",
   footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact" },
+  tabs: { home: "Accueil", browse: "Explorer", daily: "Du jour", myGames: "Mes jeux" },
+  install: {
+    title: "Ajoutez GameLake à votre écran d'accueil.",
+    body: "S'ouvre comme une app, sans store.",
+    button: "Ajouter",
+    iosTitle: "Installer GameLake",
+    iosSteps: ["Touchez le bouton Partager dans Safari", "Choisissez « Sur l'écran d'accueil »", "Touchez Ajouter. GameLake est sur votre écran d'accueil"],
+    close: "Fermer",
+    installed: "Installé",
+  },
   metaTitle: "GameLake : jeux en ligne gratuits, sans téléchargement",
   metaDescription: "Jouez gratuitement sur GameLake : mots croisés, sudoku, démineur, échecs et plus. Sur mobile et ordinateur, sans rien télécharger.",
 };
@@ -199,6 +259,16 @@ const de: Dictionary = {
   howToPlay: "So wird gespielt",
   backToGames: "Zurück zu den Spielen",
   footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt" },
+  tabs: { home: "Start", browse: "Entdecken", daily: "Täglich", myGames: "Meine Spiele" },
+  install: {
+    title: "GameLake auf den Startbildschirm legen.",
+    body: "Öffnet sich wie eine App, ohne Store.",
+    button: "Hinzufügen",
+    iosTitle: "GameLake installieren",
+    iosSteps: ["Tippe in Safari auf Teilen", "Wähle „Zum Home-Bildschirm“", "Tippe auf Hinzufügen. GameLake ist jetzt auf deinem Startbildschirm"],
+    close: "Fertig",
+    installed: "Installiert",
+  },
   metaTitle: "GameLake: kostenlose Online-Spiele ohne Download",
   metaDescription: "Spiele kostenlos auf GameLake: Kreuzworträtsel, Sudoku, Minesweeper, Schach und mehr. Auf Handy und Computer, ohne Download.",
 };

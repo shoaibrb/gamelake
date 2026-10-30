@@ -1,42 +1,91 @@
 /**
- * Tiny synthesized sound effects (no audio files to download). Every sound is built
- * from oscillators and filtered noise with Web Audio, so it stays under a few KB.
+ * Synthesized sound effects and ambient music (no audio files to download).
+ * Everything is built from oscillators and filtered noise with Web Audio.
+ *
+ * Browsers only allow audio after a user gesture, so `unlock()` must be called
+ * from a pointer/touch handler before anything can play. It resumes the
+ * context and plays a silent buffer, which is what iOS needs to open the gate.
  */
 let ctx: AudioContext | null = null;
-let muted = false;
+let master: GainNode | null = null;
+let unlocked = false;
+
+type Prefs = { sfx: boolean; music: boolean };
+const prefs: Prefs = { sfx: true, music: true };
 
 try {
-  muted = typeof localStorage !== "undefined" && localStorage.getItem("gl-muted") === "1";
+  if (typeof localStorage !== "undefined") {
+    if (localStorage.getItem("gl-muted") === "1") prefs.sfx = false;
+    if (localStorage.getItem("gl-music") === "0") prefs.music = false;
+  }
 } catch {
-  muted = false;
+  /* storage unavailable */
 }
 
 function ac(): AudioContext | null {
-  if (muted || typeof window === "undefined") return null;
+  if (typeof window === "undefined") return null;
   if (!ctx) {
     const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (!Ctor) return null;
     ctx = new Ctor();
+    master = ctx.createGain();
+    master.gain.value = 1;
+    master.connect(ctx.destination);
   }
-  if (ctx.state === "suspended") void ctx.resume();
   return ctx;
 }
 
-export function isMuted() {
-  return muted;
+/** Call from a user gesture (pointerdown/touchstart). Safe to call repeatedly. */
+export function unlock() {
+  const a = ac();
+  if (!a) return;
+  if (a.state === "suspended") void a.resume();
+  if (!unlocked) {
+    unlocked = true;
+    const buf = a.createBuffer(1, 1, a.sampleRate);
+    const src = a.createBufferSource();
+    src.buffer = buf;
+    src.connect(a.destination);
+    src.start(0);
+    if (prefs.music) startMusic();
+  }
 }
 
+export function isMuted() {
+  return !prefs.sfx;
+}
 export function setMuted(value: boolean) {
-  muted = value;
+  prefs.sfx = !value;
   try {
     localStorage.setItem("gl-muted", value ? "1" : "0");
   } catch {
     /* storage unavailable */
   }
 }
+export function isMusicOn() {
+  return prefs.music;
+}
+export function setMusic(on: boolean) {
+  prefs.music = on;
+  try {
+    localStorage.setItem("gl-music", on ? "1" : "0");
+  } catch {
+    /* storage unavailable */
+  }
+  if (on) {
+    unlock();
+    startMusic();
+  } else stopMusic();
+}
 
-function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: number; slide?: number; delay?: number } = {}) {
+function ready(): AudioContext | null {
   const a = ac();
+  if (!a || !prefs.sfx || a.state !== "running") return null;
+  return a;
+}
+
+function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: number; slide?: number; delay?: number; out?: AudioNode } = {}) {
+  const a = ready();
   if (!a) return;
   const t = a.currentTime + (opts.delay ?? 0);
   const osc = a.createOscillator();
@@ -47,13 +96,13 @@ function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: nu
   gain.gain.setValueAtTime(0.0001, t);
   gain.gain.exponentialRampToValueAtTime(opts.vol ?? 0.18, t + 0.008);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  osc.connect(gain).connect(a.destination);
+  osc.connect(gain).connect(opts.out ?? master!);
   osc.start(t);
   osc.stop(t + dur + 0.02);
 }
 
 function noise(dur: number, opts: { from?: number; to?: number; vol?: number; delay?: number } = {}) {
-  const a = ac();
+  const a = ready();
   if (!a) return;
   const t = a.currentTime + (opts.delay ?? 0);
   const len = Math.floor(a.sampleRate * dur);
@@ -70,7 +119,7 @@ function noise(dur: number, opts: { from?: number; to?: number; vol?: number; de
   const gain = a.createGain();
   gain.gain.setValueAtTime(opts.vol ?? 0.4, t);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  src.connect(filter).connect(gain).connect(a.destination);
+  src.connect(filter).connect(gain).connect(master!);
   src.start(t);
 }
 
@@ -104,6 +153,119 @@ export const sfx = {
     tone(900, 0.03, { type: "square", vol: 0.03 });
   },
 };
+
+/* ---------------- Ambient lake music ----------------
+ * A slow, warm pad cycling through four chords, with a sparse pentatonic
+ * music-box melody on top and the odd low "frog" note. Generated live, so it
+ * never repeats exactly and costs nothing to download.
+ */
+let musicGain: GainNode | null = null;
+let musicTimer: ReturnType<typeof setTimeout> | null = null;
+let bar = 0;
+
+const CHORDS = [
+  [174.61, 220.0, 261.63, 329.63], // F  A  C  E
+  [146.83, 174.61, 220.0, 261.63], // D  F  A  C
+  [130.81, 164.81, 196.0, 246.94], // C  E  G  B
+  [164.81, 196.0, 246.94, 293.66], // E  G  B  D
+];
+const PENTA = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+function padVoice(a: AudioContext, freq: number, start: number, dur: number, out: AudioNode) {
+  for (const [type, detune, vol] of [["sine", 0, 0.05], ["triangle", 6, 0.02], ["sine", -5, 0.03]] as const) {
+    const osc = a.createOscillator();
+    osc.type = type;
+    osc.frequency.value = freq;
+    osc.detune.value = detune;
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol, start + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(g).connect(out);
+    osc.start(start);
+    osc.stop(start + dur + 0.05);
+  }
+}
+
+function scheduleBar() {
+  const a = ac();
+  if (!a || !musicGain || !prefs.music) return;
+  const BAR = 4.8;
+  const t = a.currentTime + 0.05;
+  const chord = CHORDS[bar % CHORDS.length];
+  chord.forEach((f) => padVoice(a, f, t, BAR + 1.2, musicGain!));
+  // music-box melody: 2 to 4 soft plucks per bar, mostly on the beat
+  const n = 2 + Math.floor(Math.random() * 3);
+  for (let k = 0; k < n; k++) {
+    const when = t + k * (BAR / n) + (Math.random() < 0.4 ? BAR / (n * 2) : 0);
+    const f = PENTA[Math.floor(Math.random() * PENTA.length)];
+    const osc = a.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = f;
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.06, when + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 1.4);
+    osc.connect(g).connect(musicGain);
+    osc.start(when);
+    osc.stop(when + 1.5);
+  }
+  // an occasional low frog croak
+  if (Math.random() < 0.35) {
+    const when = t + Math.random() * BAR;
+    const osc = a.createOscillator();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(90, when);
+    osc.frequency.exponentialRampToValueAtTime(70, when + 0.25);
+    const lp = a.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 260;
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.05, when + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.3);
+    osc.connect(lp).connect(g).connect(musicGain);
+    osc.start(when);
+    osc.stop(when + 0.35);
+  }
+  bar++;
+  musicTimer = setTimeout(scheduleBar, BAR * 1000);
+}
+
+function startMusic() {
+  const a = ac();
+  if (!a || musicTimer) return;
+  if (!musicGain) {
+    musicGain = a.createGain();
+    const lp = a.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1800;
+    musicGain.connect(lp).connect(master!);
+  }
+  musicGain.gain.cancelScheduledValues(a.currentTime);
+  musicGain.gain.setValueAtTime(0.0001, a.currentTime);
+  musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + 2.5);
+  scheduleBar();
+}
+
+function stopMusic() {
+  const a = ac();
+  if (musicTimer) clearTimeout(musicTimer);
+  musicTimer = null;
+  if (a && musicGain) {
+    musicGain.gain.cancelScheduledValues(a.currentTime);
+    musicGain.gain.setValueAtTime(musicGain.gain.value, a.currentTime);
+    musicGain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.8);
+  }
+}
+
+/** Pause music when the tab is hidden; resume when it comes back. */
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopMusic();
+    else if (prefs.music && unlocked) startMusic();
+  });
+}
 
 export function haptic(pattern: number | number[]) {
   try {
