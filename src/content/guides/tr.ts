@@ -358,6 +358,35 @@ const tr: GuideSet = {
         ["Bu satranç oyunu ücretsiz mi?", "Evet. İndirme ya da hesap gerekmeden tarayıcında ücretsiz oynayabilirsin."],
       ],
     },
+    checkers: {
+      intro:
+        "Hop adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır.",
+      howTo: [
+        "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hop ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
+        "Bir taşa, sonra parlayan bir kareye dokun ya da taşı sürükle. Normal bir taş çapraz olarak bir kare ileri gider.",
+        "Rakip taşın üzerinden çapraz atlayıp arkasındaki boş kareye inerek onu alırsın. Alabiliyorsan almak zorundasın ve alabildiğin sürece atlamaya devam edersin. Almak zorunda olan taşlarda kesikli turuncu bir halka görünür.",
+        "Son sıraya ulaşan taş dama olur. Dama ileri ve geri çapraz olarak birer kare gider ve alır.",
+        "Dikkat: Türk daması düz hareket eden taşlarla oynanır, burada ise çapraz hareketli klasik 8×8 Amerikan daması kuralları geçerlidir: taşlar sadece ileri alır, dama birer kare gider.",
+        "Rakibin bütün taşlarını alan ya da onu hamlesiz bırakan kazanır. Taş alınmadan 40'ar hamle ya da aynı konumun üç kez tekrarı beraberliktir.",
+      ],
+      tips: [
+        "Arka sıranı olabildiğince dolu tut: o kareler korunurken Hop dama çıkaramaz.",
+        "Kenardaki taşlar alınamaz, güvenli birer basamaktır.",
+        "Oynamadan önce taşının önünde çapraz bir rakip taş ve arkasında boş kare kalıp kalmayacağına bak.",
+        "Zorunlu almayı kullan: Hop'a bir taş ver ki almak zorunda kalsın, karşılığında çifte atlama hazırla.",
+        "Öndeysen taşları bire bir değiş: tahtada taş azaldıkça üstünlüğün daha çok işe yarar.",
+        "Takıldın mı? Öğret'e bas, Hop iyi bir hamleyi işaretleyip nedenini anlatsın.",
+      ],
+      faq: [
+        ["Dama nasıl oynanır?", "Bu sürümde her oyuncu 8×8 tahtanın koyu karelerinde 12 taşla başlar. Taşlar çapraz bir kare ileri gider ve rakip taşın üzerinden atlayarak alır. Almak zorunludur, art arda alınabilir ve son sıraya ulaşan taş geri de gidebilen dama olur. Rakibini taşsız ya da hamlesiz bırakan kazanır."],
+        ["Damada taş almak zorunlu mu?", "Evet. Alabiliyorsan almak zorundasın. Birden fazla alma varsa hangisini seçeceğine sen karar verirsin ama bütün atlamaları tamamlamalısın."],
+        ["Türk damasından farkı ne?", "Türk damasında taşlar düz (ileri ve yana) gider ve dama uzun gider. Burada klasik 8×8 Amerikan daması oynanır: taşlar çapraz gider, sadece ileri alır ve dama birer kare gider."],
+        ["Damada nasıl kazanılır?", "Rakibin bütün taşlarını al ya da hareket edemeyecek hale getir. Arka sıranı koru, çifte atlamaya izin veren boşluklar bırakma ve erkenden dama çıkarmaya çalış."],
+        ["Bilgisayara karşı dama oynayabilir miyim?", "Evet. Hop Kolay, Orta ve Zor seviyede oynar. Kolay öğrenmek için idealdir, Zor ise birçok hamle ileriyi düşünür."],
+        ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç ve aynı telefon, tablet ya da bilgisayarda sırayla oynayın."],
+        ["Ücretsiz mi?", "Evet. İndirme ya da üyelik olmadan tarayıcında ücretsiz."],
+      ],
+    },
   },
 };
 

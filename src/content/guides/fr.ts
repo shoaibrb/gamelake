@@ -358,6 +358,35 @@ const fr: GuideSet = {
         ["Ce jeu d'échecs est-il gratuit ?", "Oui. Il est gratuit dans votre navigateur, sans téléchargement ni compte."],
       ],
     },
+    checkers: {
+      intro:
+        "Jouez aux dames en ligne gratuitement contre Hop la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés.",
+      howTo: [
+        "Vous jouez les nénuphars verts en bas et commencez ; Hop joue les disques en bois. Les pièces se placent uniquement sur les cases d'eau.",
+        "Touchez une pièce puis une case lumineuse, ou faites-la glisser. Un pion avance d'une case en diagonale vers l'avant.",
+        "Sautez en diagonale par-dessus une pièce adverse jusqu'à la case vide derrière pour la prendre. Si vous pouvez prendre, c'est obligatoire, et vous continuez tant que c'est possible. Les pièces qui doivent prendre ont un anneau orange en pointillés.",
+        "Arrivé sur la dernière rangée, le pion devient dame : elle avance et recule en diagonale, d'une case à la fois.",
+        "Attention : en France on joue surtout aux dames internationales sur 10×10, avec dames volantes et pions qui prennent en arrière. Ici on joue les règles classiques sur 8×8 : les pions ne prennent que vers l'avant et la dame avance d'une case.",
+        "On gagne en prenant toutes les pièces adverses ou en bloquant l'adversaire. 40 coups chacun sans prise, ou trois fois la même position, c'est match nul.",
+      ],
+      tips: [
+        "Gardez votre dernière rangée remplie le plus longtemps possible : Hop ne peut pas aller à dame tant qu'elle est gardée.",
+        "Les pions sur les bords ne peuvent pas être pris : ce sont des refuges sûrs.",
+        "Avant de jouer, vérifiez si votre pion aura une pièce adverse en diagonale devant lui et une case vide derrière.",
+        "Profitez de la prise obligatoire : offrez un pion pour forcer Hop à prendre, et préparez une rafle en retour.",
+        "Quand vous menez, échangez pièce contre pièce : avec moins de pièces, votre avance pèse plus.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hop surligne un bon coup et explique pourquoi.",
+      ],
+      faq: [
+        ["Quelles sont les règles du jeu de dames ?", "Ici, chaque joueur commence avec 12 pions sur les cases foncées d'un damier de 8×8. Les pions avancent en diagonale et prennent en sautant par-dessus une pièce adverse. La prise est obligatoire, les rafles sont permises et le pion qui atteint le bout devient une dame qui recule aussi. On gagne quand l'adversaire n'a plus de pièces ou plus de coups."],
+        ["La prise est-elle obligatoire aux dames ?", "Oui. Si vous pouvez prendre, vous devez le faire. S'il y a plusieurs prises, vous choisissez laquelle, mais vous devez finir tous les sauts."],
+        ["Quelle différence avec les dames internationales ?", "Les dames internationales se jouent sur 10×10 avec 20 pions, des dames volantes et la prise majoritaire. Ici ce sont les dames anglaises sur 8×8 avec 12 pions : les pions ne prennent que vers l'avant et la dame avance d'une case."],
+        ["Comment gagner aux dames ?", "Prenez toutes les pièces adverses ou bloquez-les. Protégez votre dernière rangée, évitez les trous qui permettent des rafles et cherchez à aller à dame tôt."],
+        ["Peut-on jouer aux dames contre l'ordinateur ?", "Oui. Hop joue en Facile, Moyen et Difficile. Facile est parfait pour apprendre, Difficile calcule de nombreux coups à l'avance."],
+        ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs et jouez chacun votre tour sur le même téléphone, la même tablette ou le même ordinateur."],
+        ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

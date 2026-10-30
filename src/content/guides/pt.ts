@@ -358,6 +358,35 @@ const pt: GuideSet = {
         ["Este jogo de xadrez é grátis?", "Sim. É grátis no navegador, sem baixar nada e sem criar conta."],
       ],
     },
+    checkers: {
+      intro:
+        "Jogue damas online grátis contra o Hop, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada.",
+      howTo: [
+        "Você joga com as vitórias-régias verdes embaixo e começa; o Hop joga com os discos de madeira. As peças ficam só nas casas de água.",
+        "Toque numa peça e depois numa casa brilhante, ou arraste. Uma pedra comum anda uma casa na diagonal para a frente.",
+        "Pule na diagonal por cima de uma peça adversária até a casa vazia atrás dela para capturá-la. Se dá para capturar, é obrigatório, e você continua pulando enquanto puder. Peças que precisam capturar ganham um anel laranja tracejado.",
+        "Chegou à última fila, a peça vira dama: ela anda e captura na diagonal para a frente e para trás, uma casa por vez.",
+        "Atenção: no Brasil é comum a dama andar várias casas e a pedra capturar para trás. Aqui usamos as regras clássicas 8×8: pedras só capturam para a frente e a dama anda uma casa.",
+        "Vence quem captura todas as peças do outro ou o deixa sem lances. 40 lances de cada lado sem captura, ou a mesma posição três vezes, é empate.",
+      ],
+      tips: [
+        "Mantenha a última fila ocupada o máximo possível: assim o Hop não consegue fazer dama.",
+        "Peças nas bordas laterais não podem ser capturadas, são um porto seguro.",
+        "Antes de mexer, veja se sua peça vai ficar com uma adversária na diagonal e uma casa vazia atrás.",
+        "Use a captura obrigatória: entregue uma peça para o Hop ter que comer e prepare uma captura dupla.",
+        "Se estiver na frente, troque peça por peça: com menos peças, sua vantagem pesa mais.",
+        "Travou? Toque em Me ensina e o Hop destaca um bom lance e explica o porquê.",
+      ],
+      faq: [
+        ["Quais são as regras do jogo de damas?", "Cada jogador começa com 12 peças nas casas escuras de um tabuleiro 8×8. As peças andam na diagonal e capturam pulando a peça adversária. A captura é obrigatória, vale capturar em sequência e a peça que chega ao fim vira dama, que anda para trás também. Vence quem deixa o outro sem peças ou sem lances."],
+        ["A captura é obrigatória nas damas?", "Sim. Se puder capturar, você deve. Se houver várias capturas, você escolhe qual, mas precisa completar todos os saltos."],
+        ["Qual a diferença para as damas brasileiras?", "Aqui jogamos as regras clássicas inglesas 8×8: as pedras só capturam para a frente, a dama anda uma casa por vez e não é obrigatório escolher a maior captura. Nas damas brasileiras a dama voa e a pedra captura para trás."],
+        ["Como ganhar no jogo de damas?", "Capture todas as peças do adversário ou bloqueie-as. Proteja sua última fila, evite buracos que permitam capturas duplas e tente fazer dama cedo."],
+        ["Dá para jogar damas contra o computador?", "Sim. O Hop joga no Fácil, Médio e Difícil. O Fácil é ótimo para aprender e o Difícil pensa muitos lances à frente."],
+        ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores e revezem no mesmo celular, tablet ou computador."],
+        ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

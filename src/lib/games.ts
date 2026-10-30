@@ -16,7 +16,8 @@ export type GameArt =
   | "2048"
   | "battleship"
   | "bubbleshooter"
-  | "blockpuzzle";
+  | "blockpuzzle"
+  | "checkers";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -200,6 +201,21 @@ export const games: Game[] = [
       tr: "Bilgisayara ya da bir arkadaşına karşı oyna.",
       fr: "Jouez contre l'ordinateur ou un ami.",
       de: "Spiele gegen den Computer oder einen Freund.",
+    },
+  },
+  {
+    id: "checkers",
+    art: "checkers",
+    category: "board",
+    name: { en: "Checkers", es: "Damas", pt: "Damas", tr: "Dama", fr: "Jeu de dames", de: "Dame" },
+    slug: { en: "checkers", es: "damas", pt: "jogo-de-damas", tr: "dama", fr: "jeu-de-dames", de: "dame-spiel" },
+    blurb: {
+      en: "Jump, crown and clear the board. Bot or friend.",
+      es: "Salta, corona y limpia el tablero. Bot o amigo.",
+      pt: "Pule, vire dama e limpe o tabuleiro. Bot ou amigo.",
+      tr: "Atla, dama çıkar, tahtayı temizle. Bot ya da arkadaş.",
+      fr: "Sautez, allez à dame et videz le damier.",
+      de: "Springen, Dame werden, Brett leeren. Bot oder Freund.",
     },
   },
   {
