@@ -65,6 +65,7 @@ export function SiteShell({ locale, alternates, compact, children }: ShellProps)
           <div>
             <span className={s.wordmark}>gamelake</span>
             <p className={s.muted}>{t.tagline}</p>
+            <span className={s.build}>build {process.env.NEXT_PUBLIC_BUILD}</span>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
             <a href="#about">{t.footer.about}</a>

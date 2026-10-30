@@ -102,10 +102,8 @@
   border-radius: 26px;
   padding: clamp(10px, 2.4vw, 18px);
   overflow: hidden;
-  box-shadow:
-    inset 0 0 0 3px rgba(143, 232, 255, 0.12),
-    inset 0 18px 40px rgba(6, 21, 30, 0.55),
-    0 8px 0 var(--surface-sunken);
+  border: 3px solid rgba(143, 232, 255, 0.12);
+  box-shadow: 0 8px 0 var(--surface-sunken);
 }
 .water {
   position: absolute;
@@ -118,20 +116,19 @@
 .caustics,
 .caustics2 {
   position: absolute;
-  inset: -90px 0 0 -90px;
-  width: calc(100% + 90px);
-  height: calc(100% + 90px);
-  opacity: 0.16;
+  inset: 0;
+  opacity: 0.14;
   background:
     radial-gradient(closest-side, rgba(200, 255, 250, 0.9), transparent) 0 0 / 90px 70px,
     radial-gradient(closest-side, rgba(200, 255, 250, 0.7), transparent) 45px 35px / 110px 85px;
-  animation: drift 16s linear infinite;
-  will-change: transform;
+  animation: shimmer 7s ease-in-out infinite alternate;
 }
 .caustics2 {
-  opacity: 0.1;
-  animation: drift 26s linear infinite reverse;
+  opacity: 0.09;
+  background-position: 30px 50px, 80px 10px;
   background-size: 130px 95px, 70px 60px;
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
 }
 
 /* ---------- Board ---------- */
@@ -174,7 +171,6 @@
   display: block;
   transform: rotate(var(--rot));
   transition: transform 0.12s;
-  will-change: transform;
 }
 .tile:hover .pad {
   transform: rotate(var(--rot)) translateY(-2px) scale(1.05);
@@ -415,12 +411,12 @@
     translate: 0 -1.5px;
   }
 }
-@keyframes drift {
+@keyframes shimmer {
   from {
-    transform: translate(0, 0);
+    opacity: 0.06;
   }
   to {
-    transform: translate(90px, 70px);
+    opacity: 0.18;
   }
 }
 @keyframes sink {
@@ -429,7 +425,7 @@
     opacity: 0;
   }
   100% {
-    transform: scale(1);
+    transform: none;
     opacity: 1;
   }
 }

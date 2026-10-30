@@ -520,6 +520,14 @@
   color: var(--ink-muted);
   margin: 0;
 }
+.build {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--ink-muted);
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
 
 @media (max-width: 640px) {
   .header {
@@ -565,8 +573,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    background: rgba(6, 21, 30, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(6, 21, 30, 0.96);
     border-top: 1px solid var(--line);
   }
   .tab {
