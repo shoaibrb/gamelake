@@ -17,6 +17,53 @@ export const viewport: Viewport = {
   themeColor: "#0A1F2B",
 };
 
+/**
+ * Metadata for an English-only page (the guides): canonical URL, no hreflang
+ * alternates, since there is no other language version yet.
+ */
+export function englishMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  article?: { published: string; updated: string; image?: string };
+}): Metadata {
+  const url = `${siteUrl}${opts.path}`;
+  return {
+    metadataBase: new URL(siteUrl),
+    title: opts.title,
+    description: opts.description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      url,
+      siteName: "GameLake",
+      locale: "en",
+      ...(opts.article
+        ? {
+            type: "article",
+            publishedTime: opts.article.published,
+            modifiedTime: opts.article.updated,
+            authors: ["GameLake"],
+            ...(opts.article.image
+              ? { images: [{ url: opts.article.image }] }
+              : {}),
+          }
+        : { type: "website" }),
+    },
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
+    },
+    manifest: "/manifest.webmanifest",
+    appleWebApp: {
+      capable: true,
+      title: "GameLake",
+      statusBarStyle: "black-translucent",
+    },
+  };
+}
+
 /** Metadata with canonical URL and hreflang alternates for every language version. */
 export function pageMetadata(opts: {
   locale: Locale;
@@ -24,14 +71,19 @@ export function pageMetadata(opts: {
   description: string;
   alternates: Record<Locale, string>;
 }): Metadata {
-  const languages = Object.fromEntries(locales.map((l) => [hreflang[l], `${siteUrl}${opts.alternates[l]}`]));
+  const languages = Object.fromEntries(
+    locales.map((l) => [hreflang[l], `${siteUrl}${opts.alternates[l]}`]),
+  );
   return {
     metadataBase: new URL(siteUrl),
     title: opts.title,
     description: opts.description,
     alternates: {
       canonical: `${siteUrl}${opts.alternates[opts.locale]}`,
-      languages: { ...languages, "x-default": `${siteUrl}${opts.alternates.en}` },
+      languages: {
+        ...languages,
+        "x-default": `${siteUrl}${opts.alternates.en}`,
+      },
     },
     openGraph: {
       title: opts.title,
@@ -46,6 +98,10 @@ export function pageMetadata(opts: {
       apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
     },
     manifest: "/manifest.webmanifest",
-    appleWebApp: { capable: true, title: "GameLake", statusBarStyle: "black-translucent" },
+    appleWebApp: {
+      capable: true,
+      title: "GameLake",
+      statusBarStyle: "black-translucent",
+    },
   };
 }
