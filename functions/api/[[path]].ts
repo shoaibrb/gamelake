@@ -8,13 +8,12 @@
 
 import { allowedEndpoint, sendPush, vapidKeys } from "../../server/push";
 
-/** SHA-256 of the key the hourly GitHub job sends; the key itself lives only in GitHub secrets. */
-const CRON_KEY_HASH = "30ffa22e709011166c58db9d919ec8382b744d725d4139e6ce206e783ac7f232";
-
 interface Env {
   DB?: D1Database;
   /** Comma-separated usernames allowed into /admin, set in Cloudflare. */
   ADMIN_USERNAMES?: string;
+  /** Shared with the hourly GitHub job (secret CRON_KEY in both places). */
+  CRON_KEY?: string;
 }
 
 type User = {
@@ -534,7 +533,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     if (path === "push/tick" && method === "POST") {
       // called every hour by the GitHub job; sends to everyone for whom it's now 9 am
       const key = req.headers.get("x-cron-key") ?? "";
-      if (!safeEqual(await sha256hex(key), CRON_KEY_HASH)) return fail(404, "not_found");
+      if (!env.CRON_KEY || env.CRON_KEY.length < 20 || !safeEqual(await sha256hex(key), await sha256hex(env.CRON_KEY))) return fail(404, "not_found");
       const v = await vapidKeys(db);
       const nowMs = Date.now();
       const rows = await db.prepare("SELECT endpoint, tz, last_day FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null }>();
