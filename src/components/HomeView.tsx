@@ -69,7 +69,6 @@ export function HomeView({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const daily = games.find((g) => g.id === "crossword")!;
   const featured = games.find((g) => g.id === "minesweeper")!;
-  const board = games.filter((g) => g.category === "board");
   const alternates = Object.fromEntries(
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
@@ -201,18 +200,24 @@ export function HomeView({ locale }: { locale: Locale }) {
           <InstallCard t={t.install} />
         </div>
 
-        <section id="board" className={s.section} aria-labelledby="board-title">
-          <div className={s.sectionHead}>
-            <h2 id="board-title" className={s.sectionTitle}>
-              {t.nav.board}
-            </h2>
-          </div>
-          <div className={s.grid}>
-            {board.map((g) => (
-              <GameCard key={g.id} game={g} locale={locale} />
-            ))}
-          </div>
-        </section>
+        {cats.map((cat) => {
+          const list = games.filter((g) => g.category === cat);
+          if (!list.length) return null;
+          return (
+            <section key={cat} id={cat} className={s.section} aria-labelledby={`${cat}-title`}>
+              <div className={s.sectionHead}>
+                <h2 id={`${cat}-title`} className={s.sectionTitle}>
+                  {cat === "board" ? t.nav.board : categoryNames[cat][locale]}
+                </h2>
+              </div>
+              <div className={s.grid}>
+                {list.map((g) => (
+                  <GameCard key={g.id} game={g} locale={locale} />
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </main>
     </SiteShell>
   );

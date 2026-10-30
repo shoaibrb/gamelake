@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const en: GuideSet = {
   labels: { howToPlay: "How to play", tips: "Tips to win", faq: "Questions", controls: "Controls", modes: "Modes" },
   games: {
+    solitaire: {
+      intro:
+        "Free online Solitaire, the classic Klondike card game, built for phones and computers. Every deal on GameLake has been checked by a solver, so every game you start can be won.",
+      howTo: [
+        "Move all 52 cards to the four foundation piles at the top, building each suit up from Ace to King.",
+        "On the seven columns, build down in alternating colours: a red 9 goes on a black 10. You can move a whole run of face-up cards together.",
+        "Only a King (or a run starting with a King) can go into an empty column.",
+        "Tap the deck to turn over cards. Easy and the Daily draw one card at a time; Medium and Hard draw three.",
+        "Tap a card to send it to the best spot automatically, or drag it where you want. Undo and Hint are always there.",
+      ],
+      tips: [
+        "Turn over face-down cards whenever you can; they're what usually blocks a game.",
+        "Don't empty a column unless you have a King ready to move into it.",
+        "Play cards from the columns before drawing from the deck when you have the choice.",
+        "Don't rush low cards to the foundations if you still need them to hold a run of the other colour.",
+      ],
+      faq: [
+        ["Can every Solitaire game be won?", "On GameLake, yes. Each deal has been solved by a computer before it's offered, so there's always a way to win."],
+        ["What's the difference between draw 1 and draw 3?", "Draw 1 turns over one card from the deck at a time and is easier. Draw 3 turns over three, and you can only play the top one, which makes planning harder."],
+        ["Is Solitaire free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account needed."],
+        ["Is there a daily Solitaire?", "Yes. The Daily deal is the same for everyone that day and has its own leaderboard."],
+      ],
+    },
+    spider: {
+      intro:
+        "Free Spider Solitaire with 1, 2 or 4 suits. Two decks, ten columns and a satisfying click every time a full run leaves the table.",
+      howTo: [
+        "Clear the table by building eight complete runs from King down to Ace in a single suit.",
+        "You can place any card on a card one rank higher, whatever the suit. But only runs of the same suit move together.",
+        "When a full King-to-Ace run of one suit is complete, it leaves the table automatically.",
+        "Tap the deck to deal one new card onto every column. You can't deal while a column is empty.",
+        "Easy uses 1 suit, Medium 2 suits and Hard all 4 suits. The Daily uses 2 suits.",
+      ],
+      tips: [
+        "Build in the same suit whenever you can; mixed-suit runs can't be moved as a group.",
+        "Empty columns are gold. Use them to untangle runs rather than filling them straight away.",
+        "Turn over face-down cards before dealing a new row, since every deal buries the columns.",
+        "On 2 and 4 suits, Undo is your friend: try a line, and step back if it goes nowhere.",
+      ],
+      faq: [
+        ["How many suits should I play?", "Start with 1 suit (Easy) to learn the game, move to 2 suits (Medium), and try 4 suits (Hard) when you want a real challenge."],
+        ["Why can't I deal new cards?", "Every column needs at least one card before you deal a new row. Move a card into the empty column first."],
+        ["Is Spider Solitaire free?", "Yes, it's free to play in your browser on any device, with no download."],
+      ],
+    },
+    freecell: {
+      intro:
+        "Play FreeCell free online with the classic numbered deals. Every card is face up from the start, so it's all about planning, and almost every deal can be solved.",
+      howTo: [
+        "Move all the cards to the four foundations, building each suit up from Ace to King.",
+        "Build down the eight columns in alternating colours, like a black 7 on a red 8.",
+        "Use the four free cells at the top to park single cards while you rearrange.",
+        "You can move several cards at once if you have enough free cells and empty columns to do it one by one.",
+        "Tap a card to move it to the best place, or drag it. Cards that can't be needed any more go home on their own.",
+      ],
+      tips: [
+        "Free cells fill up fast. Use them only when a move clearly gets you closer to freeing an Ace or a low card.",
+        "An empty column is worth more than a free cell: it lets you move longer runs.",
+        "Work on freeing Aces and twos first; buried low cards are what blocks most games.",
+        "Look a few moves ahead before you start. Every card is visible, so there are no surprises.",
+      ],
+      faq: [
+        ["Can every FreeCell game be won?", "Almost. Of the classic numbered deals, only one (#11982) is known to be unsolvable, and it isn't used here."],
+        ["What do the deal numbers mean?", "They're the classic FreeCell deal numbers, so you can compare the same game with friends."],
+        ["Is FreeCell free to play?", "Yes. Play free in your browser on phone or computer with no download."],
+      ],
+    },
     minesweeper: {
       intro:
         "Classic Minesweeper, rebuilt for phones: clear the lake without waking the pufferfish hiding under the lily pads. Every board can be solved by logic alone, so you never have to guess.",
