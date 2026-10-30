@@ -966,3 +966,35 @@
     font-size: 13px;
   }
 }
+
+/* ---- 3D lake (WebGL) ---- */
+.stage3d {
+  background: radial-gradient(120% 90% at 30% 0%, #1d8aa3 0%, #0e5d75 45%, #0a3f55 100%);
+}
+.lake {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  width: min(100%, calc((100dvh - 330px) * (var(--cols) + 1.1) / (var(--rows) * 0.85 + 1.45)));
+  min-width: min(100%, calc(var(--cols) * 30px));
+  aspect-ratio: calc(var(--cols) + 1.1) / calc(var(--rows) * 0.85 + 1.45);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.lake canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+}
+.boardHidden {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.boardHidden .tile:focus-visible {
+  outline: none;
+}

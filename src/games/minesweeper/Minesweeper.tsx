@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import type { Locale } from "@/lib/i18n";
+import { canUse3D, type Board3DHandle } from "./Board3D";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { levelFromXp, loadProfile, nextHatGoal, recordGame, saveProfile, type Hat, type Profile } from "../shared/profile";
@@ -9,6 +11,8 @@ import { haptic, isMuted, isMusicOn, releaseMusic, requestMusic, setMuted, setMu
 import { configs, dailyBoard, dailyNumber, emptyBoard, flagsPlaced, hint as findHint, reveal, safeLeft, todayKey, toggleFlag, type Board, type Difficulty } from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
+
+const Board3D = dynamic(() => import("./Board3D"), { ssr: false });
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
@@ -76,9 +80,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
   const [copied, setCopied] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
+  const [use3d, setUse3d] = useState(false);
+  const [shakeKey, setShakeKey] = useState(0);
+  const [kbFocus, setKbFocus] = useState(false);
 
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const lake = useRef<Board3DHandle>(null);
   const tiles = useRef<(HTMLButtonElement | null)[]>([]);
   const press = useRef<{ timer: ReturnType<typeof setTimeout> | null; fired: boolean; x: number; y: number; id: number }>({ timer: null, fired: false, x: 0, y: 0, id: -1 });
   const started = useRef<number | null>(null);
@@ -95,6 +103,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     const p = loadProfile();
     setProfile(p);
     setDailyDone(p.dailyLast === todayKey());
+    setUse3d(canUse3D());
     requestMusic();
     return () => releaseMusic();
   }, []);
@@ -168,6 +177,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   );
 
   const centerOf = (i: number) => {
+    if (use3d && lake.current) return lake.current.project(i);
     const el = tiles.current[i];
     const st = stage.current;
     if (!el || !st) return { x: 0, y: 0 };
@@ -262,6 +272,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         particles.current?.splash(bc.x, bc.y, 1.4);
         particles.current?.ripple(bc.x, bc.y, 70, "#FF8A57");
         setShake(true);
+        setShakeKey((k) => k + 1);
         setTimeout(() => setShake(false), 400);
         comboRef.current = 1;
         setCombo(1);
@@ -275,6 +286,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       haptic([60, 40, 120]);
       particles.current?.burst(bc.x, bc.y);
       setShake(true);
+      setShakeKey((k) => k + 1);
       setTimeout(() => setShake(false), 520);
       say("lost", false);
       finishGame(false);
@@ -343,8 +355,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     else doDig(i);
   };
 
-  const onDown = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
+  type P = { clientX: number; clientY: number; button: number };
+
+  const onDown = (i: number) => (e: P) => {
     if (e.button === 2) return;
+    setKbFocus(false);
     unlock();
     press.current.fired = false;
     press.current.x = e.clientX;
@@ -365,14 +380,14 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     press.current.timer = null;
   };
 
-  const onMove = (e: PointerEvent<HTMLButtonElement>) => {
+  const onMove = (e: P) => {
     if (!press.current.timer) return;
     const dx = e.clientX - press.current.x;
     const dy = e.clientY - press.current.y;
     if (dx * dx + dy * dy > 144) clearTimer();
   };
 
-  const onUp = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
+  const onUp = (i: number) => (e: P) => {
     if (e.button === 2) return;
     const fired = press.current.fired && press.current.id === i;
     clearTimer();
@@ -398,6 +413,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       return;
     } else return;
     e.preventDefault();
+    setKbFocus(true);
     setFocus(f);
     tiles.current[f]?.focus();
   };
@@ -513,16 +529,37 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- The lake ---- */}
-      <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        <div className={s.water} aria-hidden="true">
-          <span className={s.caustics} />
-          <span className={s.caustics2} />
-        </div>
+      <div ref={stage} className={`${s.stage} ${use3d ? s.stage3d : ""} ${shake && !use3d ? s.shake : ""}`} style={{ "--cols": board.cols, "--rows": board.rows } as CSSProperties}>
+        {!use3d && (
+          <div className={s.water} aria-hidden="true">
+            <span className={s.caustics} />
+            <span className={s.caustics2} />
+          </div>
+        )}
+        {use3d && (
+          <Board3D
+            ref={lake}
+            className={s.lake}
+            board={board}
+            delays={delays}
+            boom={boom}
+            hintCell={hintCell}
+            focus={kbFocus ? focus : null}
+            shakeKey={shakeKey}
+            callbacks={{
+              onDown: (i, e) => onDown(i)(e),
+              onMove,
+              onUp: (i, e) => onUp(i)(e),
+              onCancel: clearTimer,
+              onContext: doFlag,
+            }}
+          />
+        )}
         <div className={s.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </div>
         <div
-          className={s.board}
+          className={`${s.board} ${use3d ? s.boardHidden : ""}`}
           style={{ "--cols": board.cols, "--rows": board.rows } as CSSProperties}
           role="grid"
           aria-label="Minesweeper"
@@ -559,23 +596,23 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   doFlag(i);
                 }}
               >
-                {!cell.open && (
+                {!use3d && !cell.open && (
                   <svg className={s.pad} viewBox="0 0 100 100" aria-hidden="true">
                     <use href="#gl-lily" />
                   </svg>
                 )}
-                {!cell.open && !cell.flag && (i * 7) % 13 === 5 && (
+                {!use3d && !cell.open && !cell.flag && (i * 7) % 13 === 5 && (
                   <span className={s.lotus}>
                     <Lotus />
                   </span>
                 )}
-                {cell.flag && !cell.open && (
+                {!use3d && cell.flag && !cell.open && (
                   <span className={s.flag}>
                     <FlagIcon big />
                   </span>
                 )}
                 {cell.open && !cell.mine && cell.adj > 0 && <span className={s.num}>{cell.adj}</span>}
-                {cell.open && cell.mine && (
+                {!use3d && cell.open && cell.mine && (
                   <span className={s.puffer}>
                     <Puffer angry={boom === i} />
                   </span>
