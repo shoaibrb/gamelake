@@ -3,6 +3,73 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    solitaire: {
+      intro:
+        "Klasik Klondike kart oyunu Solitaire'i telefonda ve bilgisayarda ücretsiz oyna. GameLake'teki her dağıtım önceden bir çözücüyle kontrol edildi, yani başlattığın her oyun kazanılabilir.",
+      howTo: [
+        "52 kartın hepsini üstteki dört temel desteye taşı; her türü As'tan Papaz'a doğru sırayla diz.",
+        "Yedi sütunda kartları renkleri değişerek azalan sırayla diz: kırmızı 9 siyah 10'un üstüne gelir. Açık kartlardan oluşan bir diziyi tek seferde taşıyabilirsin.",
+        "Boş bir sütuna yalnızca Papaz (ya da Papaz'la başlayan bir dizi) konabilir.",
+        "Kart açmak için desteye dokun. Kolay ve Günlük modda kartlar birer birer, Orta ve Zor modda üçer üçer açılır.",
+        "Bir karta dokunursan en uygun yere kendiliğinden gider; istersen istediğin yere sürükleyebilirsin. Geri al ve İpucu her zaman elinin altında.",
+      ],
+      tips: [
+        "Kapalı kartları fırsat buldukça aç; oyunu genelde tıkayan onlardır.",
+        "Hazırda taşıyacak bir Papaz'ın yoksa sütunu boşaltma.",
+        "Seçme şansın varsa desteden çekmeden önce sütunlardaki kartları oyna.",
+        "Diğer renkten bir diziyi tutmak için hâlâ ihtiyacın olan küçük kartları temel destelere göndermekte acele etme.",
+      ],
+      faq: [
+        ["Her Solitaire oyunu kazanılabilir mi?", "GameLake'te evet. Her dağıtım sana sunulmadan önce bilgisayar tarafından çözülüyor, yani kazanmanın her zaman bir yolu var."],
+        ["1 kart çekme ile 3 kart çekme arasındaki fark ne?", "1 kart çekmede desteden her seferinde tek kart açılır ve oyun daha kolaydır. 3 kart çekmede üç kart birden açılır ama yalnızca en üsttekini oynayabilirsin, bu da plan yapmayı zorlaştırır."],
+        ["Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz Solitaire oyna."],
+        ["Günlük Solitaire var mı?", "Var. Günlük dağıtım o gün herkes için aynıdır ve kendine ait bir liderlik tablosu vardır."],
+      ],
+    },
+    spider: {
+      intro:
+        "1, 2 ya da 4 türle ücretsiz Spider Solitaire oyna. İki deste, on sütun ve tamamlanan her dizi masadan kalkarken o tatlı tık sesi.",
+      howTo: [
+        "Aynı türden, Papaz'dan As'a kadar sekiz tam dizi oluşturarak masayı temizle.",
+        "Türü ne olursa olsun, herhangi bir kartı kendinden bir büyük kartın üstüne koyabilirsin. Ama yalnızca aynı türden diziler birlikte taşınabilir.",
+        "Tek türden Papaz'dan As'a tam bir dizi tamamlandığında masadan kendiliğinden kalkar.",
+        "Desteye dokunarak her sütuna birer yeni kart dağıt. Boş sütun varken dağıtamazsın.",
+        "Kolay 1 tür, Orta 2 tür, Zor ise 4 türün hepsiyle oynanır. Günlük mod 2 türle oynanır.",
+      ],
+      tips: [
+        "Mümkün olduğunca aynı türden diz; karışık türlü diziler toplu halde taşınamaz.",
+        "Boş sütunlar altın değerinde. Hemen doldurmak yerine dizileri çözmek için kullan.",
+        "Yeni sıra dağıtmadan önce kapalı kartları aç, çünkü her dağıtım sütunları biraz daha gömer.",
+        "2 ve 4 türde Geri al en iyi dostun: bir hamle dizisini dene, bir yere varmıyorsa geri dön.",
+      ],
+      faq: [
+        ["Kaç türle oynamalıyım?", "Oyunu öğrenmek için 1 türle (Kolay) başla, sonra 2 türe (Orta) geç; gerçek bir meydan okuma istediğinde 4 türü (Zor) dene."],
+        ["Neden yeni kart dağıtamıyorum?", "Yeni sıra dağıtmadan önce her sütunda en az bir kart olmalı. Önce boş sütuna bir kart taşı."],
+        ["Spider Solitaire ücretsiz mi?", "Evet, her cihazda tarayıcından indirmeden ücretsiz oynayabilirsin."],
+      ],
+    },
+    freecell: {
+      intro:
+        "FreeCell'i klasik numaralı dağıtımlarla ücretsiz online oyna. Bütün kartlar en baştan açık, yani her şey planlamaya bağlı ve neredeyse her dağıtım çözülebilir.",
+      howTo: [
+        "Bütün kartları dört temel desteye taşı; her türü As'tan Papaz'a doğru sırayla diz.",
+        "Sekiz sütunda kartları renkleri değişerek azalan sırayla diz, örneğin siyah 7'yi kırmızı 8'in üstüne koy.",
+        "Kartları yeniden düzenlerken tek tek bekletmek için üstteki dört boş hücreyi kullan.",
+        "Yeterince boş hücren ve boş sütunun varsa, kartları tek tek taşıyormuş gibi birkaç kartı aynı anda taşıyabilirsin.",
+        "Bir karta dokunarak en uygun yere gönder ya da sürükle. Artık işine yaramayacak kartlar kendiliğinden temel destelere gider.",
+      ],
+      tips: [
+        "Boş hücreler çabuk dolar. Onları yalnızca bir As'ı ya da küçük bir kartı açmaya açıkça yaklaştıran hamlelerde kullan.",
+        "Boş bir sütun, boş bir hücreden daha değerlidir: daha uzun dizileri taşımanı sağlar.",
+        "Önce As'ları ve 2'leri kurtarmaya odaklan; oyunların çoğunu tıkayan, altta kalmış küçük kartlardır.",
+        "Başlamadan önce birkaç hamle ilerisini düşün. Bütün kartlar görünür, yani sürpriz yok.",
+      ],
+      faq: [
+        ["Her FreeCell oyunu kazanılabilir mi?", "Neredeyse. Klasik numaralı dağıtımlardan yalnızca birinin (#11982) çözülemediği biliniyor ve o burada kullanılmıyor."],
+        ["Dağıtım numaraları ne anlama geliyor?", "Bunlar klasik FreeCell dağıtım numaraları; böylece aynı oyunu arkadaşlarınla karşılaştırabilirsin."],
+        ["FreeCell ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda tarayıcından indirmeden ücretsiz oyna."],
+      ],
+    },
     minesweeper: {
       intro:
         "Bildiğin klasik Mayın Tarlası, bu kez telefona göre yeniden tasarlandı: nilüferlerin altında saklanan balon balıklarını uyandırmadan gölü temizle. Her tahta sadece mantıkla çözülebilir, yani asla tahmin yürütmek zorunda kalmazsın.",
