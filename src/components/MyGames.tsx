@@ -30,6 +30,7 @@ import {
   type Profile,
 } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
+import { DailyReminder } from "./DailyReminder";
 import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
 
@@ -179,6 +180,9 @@ export function MyGames({ locale }: { locale: Locale }) {
               </div>
             </>
           )}
+          <div className={s.inline}>
+            <DailyReminder locale={locale} />
+          </div>
           {online && (
             <form className={s.inline} onSubmit={saveName}>
               <label htmlFor="nick">{t.nickname}</label>

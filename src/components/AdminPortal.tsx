@@ -23,6 +23,7 @@ type Stats = {
   byLocale: { locale: string; n: number }[];
   byDevice: { device: string; n: number }[];
   viewsPerDay: { d: string; n: number }[];
+  reminders: number;
 };
 
 const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch" };
@@ -174,6 +175,7 @@ function Overview() {
     ["All players", st.players, `${st.accounts} with accounts`],
     ["All games played", st.plays],
     ["Banned", st.banned],
+    ["Daily reminders on", st.reminders ?? 0],
   ];
 
   return (

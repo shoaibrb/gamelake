@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { disablePush, enablePush, pushState, type PushState } from "@/lib/push";
+import { localePath, type Locale } from "@/lib/i18n";
+import s from "./account.module.css";
+
+const T: Record<Locale, { title: string; body: string; on: string; off: string; enabled: string; ios: string; denied: string; error: string }> = {
+  en: { title: "Daily reminder", body: "Get a nudge at 9 am when new daily puzzles are ready.", on: "Remind me", off: "Turn off", enabled: "On. See you at 9 am! 🐸", ios: "On iPhone, add GameLake to your Home Screen first (Share → Add to Home Screen), then open it from there.", denied: "Notifications are blocked for this site. You can allow them in your browser settings.", error: "Couldn't turn it on. Try again." },
+  es: { title: "Recordatorio diario", body: "Recibe un aviso a las 9 cuando haya nuevos retos diarios.", on: "Avísame", off: "Desactivar", enabled: "Activado. ¡Hasta las 9! 🐸", ios: "En iPhone, primero añade GameLake a tu pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde ahí.", denied: "Las notificaciones están bloqueadas para este sitio. Puedes permitirlas en los ajustes del navegador.", error: "No se pudo activar. Inténtalo de nuevo." },
+  pt: { title: "Lembrete diário", body: "Receba um aviso às 9h quando houver novos desafios do dia.", on: "Me avise", off: "Desativar", enabled: "Ativado. Até as 9h! 🐸", ios: "No iPhone, adicione o GameLake à Tela de Início primeiro (Compartilhar → Adicionar à Tela de Início) e abra por lá.", denied: "As notificações estão bloqueadas para este site. Você pode liberá-las nas configurações do navegador.", error: "Não deu para ativar. Tente de novo." },
+  tr: { title: "Günlük hatırlatma", body: "Yeni günlük bulmacalar hazır olunca saat 9'da haber al.", on: "Hatırlat", off: "Kapat", enabled: "Açık. Saat 9'da görüşürüz! 🐸", ios: "iPhone'da önce GameLake'i Ana Ekran'a ekle (Paylaş → Ana Ekrana Ekle), sonra oradan aç.", denied: "Bu site için bildirimler engelli. Tarayıcı ayarlarından izin verebilirsin.", error: "Açılamadı. Tekrar dene." },
+  fr: { title: "Rappel quotidien", body: "Recevez un petit rappel à 9 h quand les défis du jour sont prêts.", on: "Me le rappeler", off: "Désactiver", enabled: "Activé. À 9 h ! 🐸", ios: "Sur iPhone, ajoutez d'abord GameLake à l'écran d'accueil (Partager → Sur l'écran d'accueil), puis ouvrez-le depuis là.", denied: "Les notifications sont bloquées pour ce site. Vous pouvez les autoriser dans les réglages du navigateur.", error: "Impossible d'activer. Réessayez." },
+  de: { title: "Tägliche Erinnerung", body: "Bekomm um 9 Uhr Bescheid, wenn neue Tagesrätsel da sind.", on: "Erinnere mich", off: "Ausschalten", enabled: "An. Bis 9 Uhr! 🐸", ios: "Auf dem iPhone füge GameLake zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne es von dort.", denied: "Mitteilungen sind für diese Seite blockiert. Du kannst sie in den Browser-Einstellungen erlauben.", error: "Konnte nicht eingeschaltet werden. Versuch es noch mal." },
+};
+
+/** Opt-in for the 9 am daily-puzzle reminder. `compact` fits inside the home page's Daily card. */
+export function DailyReminder({ locale, compact }: { locale: Locale; compact?: boolean }) {
+  const t = T[locale];
+  const [state, setState] = useState<PushState | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+
+  useEffect(() => {
+    pushState().then(setState).catch(() => setState("unsupported"));
+  }, []);
+
+  if (state === null || state === "unsupported") return null;
+  // the home page only offers the button; explanations live on My games
+  if (compact && state !== "off" && state !== "on") return null;
+
+  const toggle = async () => {
+    setBusy(true);
+    setErr("");
+    try {
+      setState(state === "on" ? await disablePush() : await enablePush(locale, `${localePath(locale)}#daily`));
+    } catch {
+      setErr(t.error);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const note = state === "ios-install" ? t.ios : state === "denied" ? t.denied : state === "on" ? t.enabled : compact ? "" : t.body;
+
+  return (
+    <div className={compact ? s.remindCompact : s.remind}>
+      {!compact && <h3 className={s.h3}>🔔 {t.title}</h3>}
+      {(state === "off" || state === "on") && (
+        <button type="button" className={state === "on" ? s.btnGhost : s.btn} onClick={toggle} disabled={busy}>
+          {state === "on" ? t.off : `🔔 ${t.on}`}
+        </button>
+      )}
+      {note && <p className={s.muted}>{note}</p>}
+      {err && <p className={s.err}>{err}</p>}
+    </div>
+  );
+}

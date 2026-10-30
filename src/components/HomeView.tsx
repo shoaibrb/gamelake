@@ -4,6 +4,7 @@ import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameCard, gameHref } from "./GameCard";
 import { InstallCard } from "./Pwa";
+import { DailyReminder } from "./DailyReminder";
 import { PageTracker } from "./PageTracker";
 import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
@@ -130,6 +131,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               </svg>
               {t.dailyCta}
             </Link>
+            <DailyReminder locale={locale} compact />
           </div>
           <Link href={gameHref(locale, featured)} className={s.featured}>
             <div className={s.featuredArt}>

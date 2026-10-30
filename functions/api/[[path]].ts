@@ -6,6 +6,11 @@
  * and password, which lets the same progress load on any device.
  */
 
+import { allowedEndpoint, sendPush, vapidKeys } from "../../server/push";
+
+/** SHA-256 of the key the hourly GitHub job sends; the key itself lives only in GitHub secrets. */
+const CRON_KEY_HASH = "30ffa22e709011166c58db9d919ec8382b744d725d4139e6ce206e783ac7f232";
+
 interface Env {
   DB?: D1Database;
   /** Comma-separated usernames allowed into /admin, set in Cloudflare. */
@@ -76,6 +81,14 @@ const SCHEMA = [
     PRIMARY KEY (day, page, kind, locale, device)
   )`,
 ];
+
+const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
+    endpoint TEXT PRIMARY KEY,
+    locale TEXT NOT NULL,
+    tz INTEGER NOT NULL,
+    last_day TEXT,
+    created_at INTEGER NOT NULL
+  )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
 const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess"]);
@@ -170,6 +183,10 @@ function b64url(bytes: ArrayBuffer | Uint8Array) {
 }
 function randomToken(n = 32) {
   return b64url(crypto.getRandomValues(new Uint8Array(n)));
+}
+async function sha256hex(text: string) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return [...d].map((x) => x.toString(16).padStart(2, "0")).join("");
 }
 async function sha256(text: string) {
   return b64url(
@@ -307,7 +324,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
-    await db.batch(SCHEMA.map((s) => db.prepare(s)));
+    await db.batch([...SCHEMA, PUSH_SCHEMA].map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -489,6 +506,58 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         .bind(utcDay(), page, kind, locale, device)
         .run();
       return json({ ok: true });
+    }
+
+    // ---- daily reminders (web push) ----------------------------------------
+    if (path === "push/key" && method === "GET") {
+      return json({ key: (await vapidKeys(db)).publicKey }, 200, { "cache-control": "public, max-age=3600" });
+    }
+    if (path === "push/subscribe" && method === "POST") {
+      const b = await body<{ endpoint: string; locale: string; tz: number }>(req);
+      const endpoint = allowedEndpoint(b.endpoint);
+      const locale = LOCALES.has(String(b.locale)) ? String(b.locale) : "en";
+      const tz = Math.max(-840, Math.min(840, Math.round(Number(b.tz) || 0)));
+      if (!endpoint) return fail(400, "bad_endpoint");
+      if (!(await allow(db, `push:${ip}`, 20, 3600))) return fail(429, "slow_down");
+      await db
+        .prepare("INSERT INTO push_subs (endpoint, locale, tz, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET locale = excluded.locale, tz = excluded.tz")
+        .bind(endpoint, locale, tz, now())
+        .run();
+      return json({ ok: true });
+    }
+    if (path === "push/unsubscribe" && method === "POST") {
+      const b = await body<{ endpoint: string }>(req);
+      const endpoint = allowedEndpoint(b.endpoint);
+      if (endpoint) await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(endpoint).run();
+      return json({ ok: true });
+    }
+    if (path === "push/tick" && method === "POST") {
+      // called every hour by the GitHub job; sends to everyone for whom it's now 9 am
+      const key = req.headers.get("x-cron-key") ?? "";
+      if (!safeEqual(await sha256hex(key), CRON_KEY_HASH)) return fail(404, "not_found");
+      const v = await vapidKeys(db);
+      const nowMs = Date.now();
+      const rows = await db.prepare("SELECT endpoint, tz, last_day FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null }>();
+      const due = (rows.results ?? []).filter((r) => {
+        const local = new Date(nowMs + r.tz * 60_000);
+        return local.getUTCHours() === 9 && r.last_day !== local.toISOString().slice(0, 10);
+      });
+      // Pages Functions allow ~50 outgoing requests per call; the job calls again while some remain
+      const batch = due.slice(0, 40);
+      let sent = 0;
+      let gone = 0;
+      for (const r of batch) {
+        const res = await sendPush(r.endpoint, v);
+        const day = new Date(nowMs + r.tz * 60_000).toISOString().slice(0, 10);
+        if (res === "gone") {
+          await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(r.endpoint).run();
+          gone++;
+        } else {
+          await db.prepare("UPDATE push_subs SET last_day = ? WHERE endpoint = ?").bind(day, r.endpoint).run();
+          if (res === "ok") sent++;
+        }
+      }
+      return json({ sent, gone, remaining: due.length - batch.length, subscribers: rows.results?.length ?? 0 });
     }
 
     // ---- public site config (ad placements) ----------------------------------
@@ -708,6 +777,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .prepare("SELECT date(created_at, 'unixepoch') AS d, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY d ORDER BY d")
       .bind(t - 14 * day)
       .all<{ d: string; plays: number; players: number }>();
+    const reminders = (await db.prepare("SELECT COUNT(*) AS n FROM push_subs").first<{ n: number }>())?.n ?? 0;
     const since = utcDay(Date.now() - 6 * 86_400_000);
     const funnel = await db
       .prepare("SELECT page, kind, SUM(n) AS n FROM counters WHERE day >= ? GROUP BY page, kind")
@@ -741,6 +811,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       byLocale: byLocale.results ?? [],
       byDevice: byDevice.results ?? [],
       viewsPerDay: viewsPerDay.results ?? [],
+      reminders,
     });
   }
 

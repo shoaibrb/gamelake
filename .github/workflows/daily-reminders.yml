@@ -1,0 +1,26 @@
+# Every hour, ask gamelake.com to send the daily-puzzle reminder to players
+# for whom it is now 9 am. The site only sends each player one reminder a day.
+# Needs the repository secret CRON_KEY (Settings > Secrets and variables > Actions).
+name: Daily reminders
+
+on:
+  schedule:
+    - cron: "2 * * * *"
+  workflow_dispatch:
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Send reminders that are due
+        env:
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+        run: |
+          if [ -z "$CRON_KEY" ]; then echo "CRON_KEY secret is not set yet"; exit 0; fi
+          for i in $(seq 1 25); do
+            out=$(curl -sS -X POST https://gamelake.com/api/push/tick -H "x-cron-key: $CRON_KEY")
+            echo "$out"
+            remaining=$(echo "$out" | sed -n 's/.*"remaining":\([0-9]*\).*/\1/p')
+            [ "${remaining:-0}" = "0" ] && break
+          done
