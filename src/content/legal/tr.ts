@@ -1,0 +1,159 @@
+import type { LegalSet } from "./types";
+
+const tr: LegalSet = {
+  updatedLabel: "Son güncelleme",
+  about: {
+    title: "GameLake Hakkında",
+    description: "GameLake ücretsiz bir tarayıcı oyunları sitesi: telefonlar için yeniden yapılmış klasik zeka, kelime ve masa oyunları, altı dilde.",
+    sections: [
+      {
+        heading: "Telefonunda kendini evinde hissettiren ücretsiz oyunlar",
+        body: [
+          "GameLake küçük ve bağımsız bir oyun sitesi. Buradaki her oyun bizim: Mayın Tarlası, Sudoku, Kelime Avı, Günlük Bulmaca, Yılan Oyunu, XOX, Connect 4 ve Satranç; daha fazlası da yolda. Hepsi telefonda, tablette ya da bilgisayarda doğrudan tarayıcında çalışır; indirme yok, kayıt yok.",
+          "Her oyun önce dokunmatik ekran düşünülerek tasarlandı; böylece telefonunda bir uygulama gibi oynanır, fare ve klavyeyle de aynı şekilde sorunsuz çalışır.",
+        ],
+      },
+      {
+        heading: "Hop ile tanış",
+        body: [
+          "Hop, gölde yaşayan kurbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
+        ],
+      },
+      {
+        heading: "Altı dil, sadece çeviri değil",
+        body: [
+          "GameLake İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca olarak kullanılabilir. Kelime oyunları her dil için hazırlanmış gerçek kelime listeleri ve ipuçları kullanır; yani İspanyolca bir bulmaca gerçekten İspanyolca bir bulmacadır.",
+        ],
+      },
+      {
+        heading: "İstediğin gibi oyna",
+        body: [
+          "Hiçbir şey doldurmadan misafir olarak oynayabilirsin. İlerlemen cihazına kaydedilir ve skorların liderlik tablolarında eğlenceli bir takma adla görünür. İlerlemeni farklı cihazlarda da korumak istersen, yalnızca bir kullanıcı adı ve şifreyle hesap oluşturabilirsin.",
+        ],
+      },
+      {
+        heading: "İletişim",
+        body: ["Fikir, hata ya da sorun mu var? hello@gamelake.com adresine yaz. Her şeyi okuyoruz."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Gizlilik Politikası",
+    description: "GameLake neleri, neden saklar ve bunları nasıl silebilirsiniz.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "Kısaca",
+        body: [
+          "GameLake mümkün olduğunca az veri toplar. Oynamak için bize adınızı veya e-posta adresinizi vermeniz gerekmez. Verilerinizi satmayız, reklam veya izleme çerezleri kullanmayız ve hesabınızı ve skorlarınızı istediğiniz zaman silebilirsiniz.",
+        ],
+      },
+      {
+        heading: "GameLake'i kim işletiyor",
+        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan Shoaib Anjum tarafından işletilmektedir. İletişim: hello@gamelake.com."],
+      },
+      {
+        heading: "Cihazınızda neler saklanır",
+        body: [
+          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve Hop'un şapkaları ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
+          "Bunlar cihazınızda kalır. Tarayıcınızda bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz.",
+        ],
+      },
+      {
+        heading: "Sunucularımızda neler saklanır",
+        body: [
+          "Oyuncu profili: başka bir cihazda geri yüklenebilmesi için rastgele bir oyuncu kimliği, takma adınız (siz değiştirene kadar \"Ripple902\" gibi rastgele bir ad), seviyeniz, seçtiğiniz şapka ve oyun ilerlemeniz.",
+          "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz.",
+          "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, şapkanız ve seviyeniz liderlik tablolarında herkese açık olarak gösterilir.",
+          "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir.",
+          "Güvenlik kayıtları: şifre tahmin edilmesini veya sitenin isteklerle boğulmasını önlemek için giriş, kayıt ve misafir oluşturma denemelerinde kullanılan IP adresini kısa süreliğine kaydederiz. Bu kayıtlar 24 saat sonra silinir.",
+        ],
+      },
+      {
+        heading: "Neden kullanıyoruz",
+        body: [
+          "Bu verileri yalnızca oyunları çalıştırmak, ilerlemenizi kaydetmek, liderlik tablolarını göstermek, siteyi güvende tutmak ve insanların hangi oyunlardan hoşlandığını anlamak için kullanırız. Hukuki dayanağımız, talep ettiğiniz hizmeti sunmak ve hizmeti güvende tutma ve geliştirme konusundaki meşru menfaatimizdir.",
+        ],
+      },
+      {
+        heading: "Çerezler",
+        body: [
+          "GameLake oyuncular için çerez kullanmaz. Yerleştirdiğimiz tek çerez, site yöneticileri için bir güvenlik çerezidir. Gelecekte reklam eklersek, herhangi bir reklam çerezi kullanılmadan önce yasanın gerektirdiği durumlarda onayınızı isteyecek ve önce bu politikayı güncelleyeceğiz.",
+        ],
+      },
+      {
+        heading: "Verileri başka kimler işler",
+        body: [
+          "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Verilerinizi başka hiç kimseyle paylaşmayız.",
+        ],
+      },
+      {
+        heading: "Ne kadar süre saklıyoruz",
+        body: [
+          "Profilinizi, hesabınızı ve skorlarınızı siz silene kadar saklarız. Uzun süredir oynamamış misafir oyuncular kaldırılabilir. Güvenlik kayıtları 24 saat sonra silinir.",
+        ],
+      },
+      {
+        heading: "Seçenekleriniz ve haklarınız",
+        body: [
+          "Oyunlarım sayfasında takma adınızı değiştirebilir, oturumu kapatabilir veya hesabınızı ve tüm skorlarınızı istediğiniz zaman silebilirsiniz. Yaşadığınız yere bağlı olarak verilerinize erişme, onları düzeltme, dışa aktarma veya silme ya da nasıl kullanıldıklarına itiraz etme hakkınız da olabilir; hello@gamelake.com adresine yazın, size yardımcı olalım. Ayrıca bulunduğunuz yerdeki veri koruma otoritesine şikâyette bulunabilirsiniz.",
+        ],
+      },
+      {
+        heading: "Çocuklar",
+        body: [
+          "GameLake genel kitleye yönelik bir sitedir ve herkes misafir olarak oynayabilir. 13 yaşından küçük çocuklardan, oyunları çalıştırmak için gerekenin ötesinde bilerek kişisel bilgi toplamayız. Bir çocuğun hesap oluşturduğunu düşünüyorsanız bizimle iletişime geçin, hesabı silelim.",
+        ],
+      },
+      {
+        heading: "Değişiklikler",
+        body: ["Verileri işleme şeklimizi değiştirirsek bu sayfayı ve en üstteki tarihi güncelleriz."],
+      },
+    ],
+  },
+  terms: {
+    title: "Kullanım Koşulları",
+    description: "GameLake'i kullanmanın basit kuralları.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "GameLake'i kullanmak",
+        body: [
+          "GameLake kişisel eğlence amacıyla ücretsiz olarak kullanılabilir. Oynayarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen siteyi kullanmayın.",
+        ],
+      },
+      {
+        heading: "Hesaplar ve takma adlar",
+        body: [
+          "Şifrenizi kimseyle paylaşmayın; hesabınızda olanlardan siz sorumlusunuz. Takma adlar liderlik tablolarında herkese açık olarak görünür; bu yüzden saldırgan olan, başka birini taklit eden veya kişisel bilgi içeren adlar kullanmayın. Bu kuralları çiğneyen herhangi bir takma adı değiştirebilir veya herhangi bir hesabı kaldırabiliriz.",
+        ],
+      },
+      {
+        heading: "Adil oyna",
+        body: [
+          "Hile yapmayın, bot veya betik kullanmayın, sahte skor göndermeyin ve siteyi bozmaya, aşırı yüklemeye ya da siteye yetkisiz erişim sağlamaya çalışmayın. Bunu yapan oyuncuların skorlarını kaldırabilir ve onları askıya alabiliriz.",
+        ],
+      },
+      {
+        heading: "İçeriğimiz",
+        body: [
+          "GameLake'teki oyunlar, görseller, karakterler (Hop dahil), metinler ve kodlar GameLake'e aittir. Bağlantı ve ekran görüntüsü paylaşabilirsiniz, ancak lütfen oyunları veya görselleri kopyalamayın ya da yeniden yayımlamayın.",
+        ],
+      },
+      {
+        heading: "Garanti yok",
+        body: [
+          "GameLake'in sorunsuz çalışması için çok çalışıyoruz, ancak site herhangi bir garanti olmaksızın olduğu gibi sunulmaktadır. Yalnızca cihazınızda kayıtlı ilerleme, tarayıcınızın verileri temizlenirse kaybolabilir. Yasanın izin verdiği ölçüde GameLake, sitenin kullanımından doğan herhangi bir kayıptan sorumlu değildir.",
+        ],
+      },
+      {
+        heading: "Değişiklikler",
+        body: [
+          "Oyunları ve bu koşulları zaman zaman güncelleyebiliriz. En üstteki tarih en son sürümü gösterir. Sorunuz mu var? hello@gamelake.com adresine yazın.",
+        ],
+      },
+    ],
+  },
+};
+
+export default tr;

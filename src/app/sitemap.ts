@@ -18,5 +18,10 @@ function entries(paths: Record<Locale, string>, priority: number): MetadataRoute
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const home = Object.fromEntries(locales.map((l) => [l, localePath(l)])) as Record<Locale, string>;
-  return [...entries(home, 1), ...games.flatMap((g) => entries(gameAlternates(g), 0.8))];
+  const page = (k: string) => Object.fromEntries(locales.map((l) => [l, localePath(l, `${k}/`)])) as Record<Locale, string>;
+  return [
+    ...entries(home, 1),
+    ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
+    ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
+  ];
 }

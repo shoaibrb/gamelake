@@ -12,6 +12,10 @@ import { Crossword } from "@/games/crossword/Crossword";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
+import { guideSet } from "@/content/guides";
+import { coverUrl } from "@/lib/games";
+import { hreflang } from "@/lib/i18n";
+import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
@@ -28,6 +32,46 @@ export function gameAlternates(game: Game) {
 export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   const t = getDictionary(locale);
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
+  const gs = guideSet(locale);
+  const guide = gs.games[game.id];
+  const url = `${siteUrl}${gameAlternates(game)[locale]}`;
+  const cover = coverUrl(game.art);
+  // Structured data: the game itself, its FAQ and the breadcrumb trail.
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      name: game.name[locale],
+      description: guide?.intro ?? game.blurb[locale],
+      url,
+      inLanguage: hreflang[locale],
+      genre: categoryNames[game.category][locale],
+      gamePlatform: ["Web browser", "Mobile web"],
+      applicationCategory: "Game",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
+      ...(cover ? { image: `${siteUrl}${cover}` } : {}),
+      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+    },
+    ...(guide?.faq.length
+      ? [
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: guide.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+          },
+        ]
+      : []),
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "GameLake", item: `${siteUrl}${localePath(locale)}` },
+        { "@type": "ListItem", position: 2, name: game.name[locale], item: url },
+      ],
+    },
+  ];
 
   return (
     <SiteShell locale={locale} alternates={gameAlternates(game)} compact>
@@ -88,13 +132,45 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               <p className={s.muted}>
                 {categoryNames[game.category][locale]} · {game.blurb[locale]}
               </p>
+              {guide && <p className={s.intro}>{guide.intro}</p>}
             </div>
             <Leaderboard locale={locale} game={game.id} />
             <PageTracker page={game.id} locale={locale} game />
-            <section className={s.panel}>
-              <h2>{t.howToPlay}</h2>
-              <p className={s.muted}>{game.blurb[locale]}</p>
-            </section>
+            {guide ? (
+              <>
+                <section className={s.panel}>
+                  <h2>{gs.labels.howToPlay}</h2>
+                  <ol className={s.steps}>
+                    {guide.howTo.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ol>
+                </section>
+                <section className={s.panel}>
+                  <h2>{gs.labels.tips}</h2>
+                  <ul className={s.tips}>
+                    {guide.tips.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                </section>
+                <section className={s.panel}>
+                  <h2>{gs.labels.faq}</h2>
+                  {guide.faq.map(([q, a]) => (
+                    <details key={q} className={s.faq}>
+                      <summary>{q}</summary>
+                      <p>{a}</p>
+                    </details>
+                  ))}
+                </section>
+              </>
+            ) : (
+              <section className={s.panel}>
+                <h2>{t.howToPlay}</h2>
+                <p className={s.muted}>{game.blurb[locale]}</p>
+              </section>
+            )}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
           </div>
           <aside className={s.aside} aria-label={t.trending}>
             <h2 className={s.sectionTitle} style={{ fontSize: 22 }}>

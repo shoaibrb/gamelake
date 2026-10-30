@@ -1,0 +1,179 @@
+import type { GuideSet } from "./types";
+
+const pt: GuideSet = {
+  labels: { howToPlay: "Como jogar", tips: "Dicas para vencer", faq: "Perguntas frequentes", controls: "Controles", modes: "Modos" },
+  games: {
+    minesweeper: {
+      intro:
+        "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das vitórias-régias. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
+      howTo: [
+        "Toque em qualquer vitória-régia para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço de água.",
+        "O número mostra quantos baiacus encostam naquele quadrado, contando as diagonais.",
+        "Quando tiver certeza de que uma folha esconde um baiacu, segure o dedo nela (ou mude para o modo Bandeira) para marcá-la.",
+        "Abra todas as folhas seguras para limpar o lago. Se tocar num baiacu, o jogo acaba.",
+        "Escolha Fácil (9×9, 10 baiacus), Médio (14×10, 24) ou Difícil (18×12, 42), ou jogue o lago Diário, que é o mesmo para todo mundo.",
+      ],
+      tips: [
+        "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",
+        "Se um número já está com todos os baiacus marcados com bandeira, todas as outras folhas em volta dele são seguras.",
+        "Fique de olho nos padrões 1-2-1 e 1-2-2-1 junto às paredes; eles sempre se resolvem do mesmo jeito.",
+        "Travou? O botão Dica aponta uma folha que dá para deduzir com segurança, e a Boia salva você uma vez por partida.",
+      ],
+      faq: [
+        ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
+        ["Em algum momento eu preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
+        ["Como coloco uma bandeira no celular?", "Segure o dedo sobre uma vitória-régia, ou troque o botão de modo para Bandeira e toque."],
+        ["O que é o lago Diário?", "Um tabuleiro por dia, igual para todos os jogadores. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta a sua sequência."],
+      ],
+    },
+    sudoku: {
+      intro:
+        "Sudoku online grátis, com um desafio diário novo e três níveis de dificuldade. Cada jogo tem uma única solução e é classificado pelas técnicas que exige, então o Fácil é fácil de verdade e o Difícil é difícil de verdade.",
+      howTo: [
+        "Preencha a grade 9×9 de modo que cada linha, cada coluna e cada caixa 3×3 tenha os números de 1 a 9, sem repetir nenhum.",
+        "Toque num quadrado e depois num número para colocá-lo. No computador, dá para usar as setas e as teclas de 1 a 9.",
+        "Ative as Notas para anotar os candidatos enquanto pensa.",
+        "Cada número errado custa uma vida, e você tem três. A Dica explica o próximo passo lógico em vez de só preencher a resposta.",
+      ],
+      tips: [
+        "Primeiro, percorra as caixas procurando cada número de 1 a 9: esses únicos escondidos resolvem a maioria dos jogos no Fácil.",
+        "Use as Notas no Médio e no Difícil. Quando dois quadrados de uma linha só podem ter os mesmos dois números, tire esses números do resto da linha.",
+        "Ataque a linha, coluna ou caixa mais preenchida; é onde sobram menos opções.",
+        "Na dúvida, deixe o quadrado vazio. Um chute que custa uma vida é pior do que uma pausa.",
+      ],
+      faq: [
+        ["Quantos jogos de Sudoku existem?", "Infinitos. Um jogo novo é gerado toda vez que você toca em Novo jogo, além de um Sudoku Diário igual para todo mundo."],
+        ["Qual é a diferença entre os níveis?", "O Fácil se resolve achando números únicos, o Médio exige pares, e o Difícil pede técnicas mais avançadas de pares e de caixa e linha."],
+        ["Posso continuar um jogo depois?", "Sim. Sua partida fica salva no seu aparelho e continua de onde você parou."],
+      ],
+    },
+    wordsearch: {
+      intro:
+        "Caça-palavras grátis com temas variados em seis idiomas. Encontre todas as palavras escondidas na grade de letras, desde tabuleiros tranquilos de 8×8 até grades de 12×12 com palavras em todas as direções.",
+      howTo: [
+        "Olhe a lista de palavras e encontre cada uma delas escondida na grade.",
+        "Arraste o dedo ou o mouse por cima da palavra, ou toque na primeira letra e depois na última.",
+        "As palavras encontradas ficam circuladas e riscadas da lista. Ache todas para terminar.",
+        "O Fácil esconde 6 palavras na horizontal e na vertical; o Médio inclui as diagonais; o Difícil usa uma grade de 12×12 com palavras nas oito direções, inclusive de trás para frente.",
+      ],
+      tips: [
+        "Procure primeiro as letras raras, como Q, Z, X ou J. Elas saltam aos olhos e mostram onde a palavra pode estar.",
+        "Procure as duas primeiras letras da palavra juntas, em vez de só a primeira.",
+        "No Difícil, lembre que as palavras podem ir da direita para a esquerda e de baixo para cima.",
+      ],
+      faq: [
+        ["O caça-palavras é grátis?", "Sim, é grátis no navegador, sem baixar nada. Cada partida gera um caça-palavras novo, e ainda tem o desafio Diário."],
+        ["Quais temas existem?", "Cada caça-palavras tem um tema, como vida no lago, animais, frutas, clima e esportes, com palavras em português."],
+        ["Dá para jogar no celular?", "Sim. Ele foi feito para telas de toque: arraste por cima da palavra ou toque na primeira e na última letra."],
+      ],
+    },
+    crossword: {
+      intro:
+        "Palavras cruzadas grátis: uma minicruzadinha nova todo dia e jogos ilimitados no Fácil, Médio e Difícil. Dicas curtas e simpáticas em português, para resolver em poucos minutos no celular ou no computador.",
+      howTo: [
+        "Toque num quadrado para selecioná-lo e digite as letras no teclado da tela ou no teclado do computador.",
+        "Toque de novo no mesmo quadrado para alternar entre Horizontais e Verticais. A dica atual aparece acima do teclado.",
+        "Use as setas ao lado da dica, ou Tab e Enter, para pular para a próxima.",
+        "Verificar marca em vermelho as letras erradas. Revelar preenche uma letra, e você pode usar três por jogo.",
+        "Preencha a grade inteira corretamente para resolver. Quanto menos letras reveladas e mais rápido, mais estrelas você ganha.",
+      ],
+      tips: [
+        "Comece pelas dicas de que você tem certeza; as letras que se cruzam facilitam muito o resto.",
+        "Palavras curtas com letras comuns (vogais, S, R, M) são os melhores pontos de partida.",
+        "Use Verificar antes de Revelar: ele mostra quais letras estão erradas sem entregar a resposta.",
+      ],
+      faq: [
+        ["Tem palavras cruzadas novas todo dia?", "Sim. As palavras cruzadas do Diário mudam à meia-noite e são iguais para todos os jogadores, com ranking próprio."],
+        ["As palavras cruzadas são grátis?", "Sim, totalmente grátis no navegador, sem baixar nada e sem precisar criar conta."],
+        ["Em quais idiomas estão as dicas?", "Inglês, espanhol, português, turco, francês e alemão. Cada versão tem palavras e dicas próprias, não traduções."],
+      ],
+    },
+    snake: {
+      intro:
+        "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",
+      howTo: [
+        "Deslize o dedo no tabuleiro, use as setas ou WASD, ou toque no controle da tela para virar.",
+        "Maçãs e frutinhas valem 10 pontos e aumentam a cobrinha em um. A lótus dourada vale 50 e faz você crescer três.",
+        "Coma uma atrás da outra, bem rápido, para montar um combo multiplicador de até ×5.",
+        "No Fácil e no Médio, você atravessa as bordas e sai do outro lado. No Difícil as bordas são paredes, e a cobrinha fica no máximo da velocidade.",
+        "O jogo acaba quando a cobrinha morde a si mesma (ou bate numa parede no Difícil). Chegue ao tamanho 10 para contar como vitória.",
+      ],
+      tips: [
+        "Quando estiver comprida, fique pelas beiradas do tabuleiro e deixe o meio livre.",
+        "Planeje a curva antes de chegar na comida, não em cima dela; uma virada brusca em alta velocidade é o que acaba com a maioria das partidas.",
+        "As lótus douradas não ficam muito tempo. Vá atrás delas quando o caminho estiver livre, não por uma passagem apertada.",
+      ],
+      faq: [
+        ["Dá para jogar o jogo da cobrinha no celular?", "Sim. Deslize o dedo em qualquer parte do tabuleiro para virar, ou use as setas na tela."],
+        ["O jogo da cobrinha é grátis?", "Sim. Jogue grátis no navegador, sem baixar nada. Seu recorde fica salvo para cada velocidade."],
+        ["Qual é a diferença entre as velocidades?", "O Fácil é lento e deixa atravessar as bordas, o Médio é mais rápido, e o Difícil é o mais veloz, com paredes sólidas e mais pontos."],
+      ],
+    },
+    tictactoe: {
+      intro:
+        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hop em três níveis, ou passe o celular e desafie um amigo na mesma tela.",
+      howTo: [
+        "Você é o X de bambu e o Hop joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
+        "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
+        "Se os nove quadrados forem preenchidos sem ninguém fazer três em linha, dá empate (deu velha).",
+        "Escolha Fácil, Médio ou Difícil contra o Hop, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
+      ],
+      tips: [
+        "Pegue o centro na primeira jogada sempre que puder; ele faz parte de quatro linhas possíveis.",
+        "Se não der para ficar com o centro, pegue um canto, não uma lateral.",
+        "Antes de buscar a sua linha, sempre confira se o Hop está prestes a fazer três em linha.",
+        "Arme um garfo: duas linhas que precisam de só mais uma marca cada. O Hop só consegue bloquear uma.",
+      ],
+      faq: [
+        ["Dá para ganhar do Hop no Difícil?", "No Difícil o Hop joga perfeitamente, então o melhor resultado possível é empate. No Fácil e no Médio ele erra, e você pode aproveitar."],
+        ["Posso jogar com um amigo?", "Sim. Escolha 2 jogadores e revezem no mesmo celular ou computador."],
+        ["O jogo da velha é grátis?", "Sim, é grátis no navegador, sem baixar nada."],
+      ],
+    },
+    connect4: {
+      intro:
+        "Lig 4 online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha.",
+      howTo: [
+        "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
+        "Você joga com as peças verdes e o Hop com as laranja. Cada um solta uma peça por vez.",
+        "Ligue quatro peças suas em linha, na horizontal, na vertical ou na diagonal, para vencer.",
+        "Se o tabuleiro encher sem ninguém ligar quatro, dá empate. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho.",
+      ],
+      tips: [
+        "Jogue na coluna do meio logo no começo; ela faz parte do maior número de linhas possíveis.",
+        "Antes de cada jogada, veja se o Hop pode vencer na próxima rodada e bloqueie.",
+        "Procure ameaças empilhadas: se você precisa da mesma coluna duas vezes, o adversário pode ser obrigado a entregar a segunda casa para você.",
+        "Evite soltar uma peça logo abaixo de uma casa de que o adversário precisa.",
+      ],
+      faq: [
+        ["O Hop joga bem?", "No Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que é um desafio de verdade."],
+        ["Dá para jogar Lig 4 com dois jogadores?", "Sim. Escolha 2 jogadores e passem o aparelho a cada vez."],
+        ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
+      ],
+    },
+    chess: {
+      intro:
+        "Jogue xadrez online grátis contra o Hop em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção.",
+      howTo: [
+        "Você joga de brancas e começa. Toque numa peça para ver os lances possíveis e depois numa casa destacada para mover.",
+        "Cada peça se move do seu jeito: o peão anda para a frente, o cavalo em L, o bispo na diagonal, a torre em linha reta, a dama em qualquer direção e o rei uma casa.",
+        "Dê xeque no rei adversário sem deixar saída (xeque-mate) para vencer.",
+        "A partida termina empatada por afogamento, repetição tripla, regra dos 50 lances ou material insuficiente para dar mate.",
+        "Quando um peão chega à última fileira, escolha em que peça ele vai se transformar. Desfazer está disponível no Fácil e no Médio.",
+      ],
+      tips: [
+        "Controle o centro com os peões e desenvolva cavalos e bispos logo cedo.",
+        "Faça o roque nos primeiros dez lances para deixar o rei protegido.",
+        "Antes de cada lance, pergunte a si mesmo o que o último lance do adversário está ameaçando.",
+        "Na abertura, não mexa a mesma peça duas vezes sem um bom motivo.",
+      ],
+      faq: [
+        ["Dá para jogar xadrez contra o computador?", "Sim. O Hop joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],
+        ["Duas pessoas podem jogar no mesmo aparelho?", "Sim. Escolha 2 jogadores e o tabuleiro é compartilhado na mesma tela."],
+        ["Este jogo de xadrez é grátis?", "Sim. É grátis no navegador, sem baixar nada e sem criar conta."],
+      ],
+    },
+  },
+};
+
+export default pt;

@@ -1,0 +1,159 @@
+import type { LegalSet } from "./types";
+
+const en: LegalSet = {
+  updatedLabel: "Last updated",
+  about: {
+    title: "About GameLake",
+    description: "GameLake is a free browser games site: classic puzzle, word and board games rebuilt for phones, in six languages.",
+    sections: [
+      {
+        heading: "Free games that feel at home on your phone",
+        body: [
+          "GameLake is a small, independent games site. Every game here is our own: Minesweeper, Sudoku, Word Search, Crossword, Snake, Tic-Tac-Toe, Connect 4 and Chess, with more on the way. They run straight in your browser on phone, tablet or computer, with no download and no sign-up.",
+          "Each game is designed for touch first, so it plays like an app on your phone, and works just as well with a mouse and keyboard.",
+        ],
+      },
+      {
+        heading: "Meet Hop",
+        body: [
+          "Hop is the frog who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
+        ],
+      },
+      {
+        heading: "Six languages, not just translations",
+        body: [
+          "GameLake is available in English, Spanish, Portuguese, Turkish, French and German. Word games use real word lists and clues written for each language, so a Spanish crossword is a Spanish crossword.",
+        ],
+      },
+      {
+        heading: "Play your way",
+        body: [
+          "You can play as a guest with nothing to fill in. Your progress is saved on your device and your scores appear on the leaderboards under a fun nickname. If you'd like to keep your progress across devices, you can create an account with just a username and password.",
+        ],
+      },
+      {
+        heading: "Contact",
+        body: ["Ideas, bugs or questions? Write to hello@gamelake.com. We read everything."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Privacy Policy",
+    description: "What GameLake stores, why, and how to delete it.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "The short version",
+        body: [
+          "GameLake collects as little as possible. You don't need to give us your name or email to play. We don't sell your data, we don't use advertising or tracking cookies, and you can delete your account and scores at any time.",
+        ],
+      },
+      {
+        heading: "Who runs GameLake",
+        body: ["GameLake (gamelake.com) is operated by Shoaib Anjum, who is responsible for the data described here. Contact: hello@gamelake.com."],
+      },
+      {
+        heading: "What is stored on your device",
+        body: [
+          "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and Hop's hats, and, once you've finished a game, a random session key that links this device to your guest player or account.",
+          "This stays on your device. You can remove it at any time by clearing this site's data in your browser.",
+        ],
+      },
+      {
+        heading: "What is stored on our servers",
+        body: [
+          "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, chosen hat and game progress, so it can be restored on another device.",
+          "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address.",
+          "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, hat and level are shown publicly on leaderboards.",
+          "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address.",
+          "Security records: to stop people guessing passwords or flooding the site, we briefly record the IP address used for sign-in, sign-up and guest-creation attempts. These records are deleted after 24 hours.",
+        ],
+      },
+      {
+        heading: "Why we use it",
+        body: [
+          "We use this data only to run the games, save your progress, show leaderboards, keep the site secure and understand which games people enjoy. Our legal basis is providing the service you ask for and our legitimate interest in keeping it safe and improving it.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        body: [
+          "GameLake does not use cookies for players. The only cookie we set is a security cookie for site administrators. If we add advertising in the future, we will ask for your consent where the law requires it before any advertising cookies are used, and update this policy first.",
+        ],
+      },
+      {
+        heading: "Who else processes data",
+        body: [
+          "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. We don't share your data with anyone else.",
+        ],
+      },
+      {
+        heading: "How long we keep it",
+        body: [
+          "We keep your profile, account and scores until you delete them. Guest players who haven't played for a long time may be removed. Security records are deleted after 24 hours.",
+        ],
+      },
+      {
+        heading: "Your choices and rights",
+        body: [
+          "You can change your nickname, sign out, or delete your account and all your scores at any time on the My games page. Depending on where you live, you may also have the right to access, correct, export or delete your data, or to object to how it's used; write to hello@gamelake.com and we'll help. You can also complain to your local data protection authority.",
+        ],
+      },
+      {
+        heading: "Children",
+        body: [
+          "GameLake is a general-audience site and anyone can play as a guest. We don't knowingly collect personal information from children under 13 beyond what's needed to run the games. If you believe a child has created an account, contact us and we'll delete it.",
+        ],
+      },
+      {
+        heading: "Changes",
+        body: ["If we change how we handle data, we'll update this page and the date at the top."],
+      },
+    ],
+  },
+  terms: {
+    title: "Terms of Use",
+    description: "The simple rules for using GameLake.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "Using GameLake",
+        body: [
+          "GameLake is free to use for personal entertainment. By playing, you agree to these terms. If you don't agree, please don't use the site.",
+        ],
+      },
+      {
+        heading: "Accounts and nicknames",
+        body: [
+          "Keep your password to yourself; you're responsible for what happens on your account. Nicknames appear publicly on leaderboards, so don't use names that are offensive, impersonate someone, or include personal information. We may change any nickname or remove any account that breaks these rules.",
+        ],
+      },
+      {
+        heading: "Play fair",
+        body: [
+          "Don't cheat, use bots or scripts, submit fake scores, or try to break, overload or get unauthorised access to the site. We may remove scores and suspend players who do.",
+        ],
+      },
+      {
+        heading: "Our content",
+        body: [
+          "The games, artwork, characters (including Hop), text and code on GameLake belong to GameLake. You're welcome to share links and screenshots, but please don't copy or republish the games or artwork.",
+        ],
+      },
+      {
+        heading: "No guarantees",
+        body: [
+          "We work hard to keep GameLake running smoothly, but the site is provided as it is, without guarantees. Progress saved only on your device can be lost if your browser's data is cleared. To the extent the law allows, GameLake isn't liable for any loss arising from using the site.",
+        ],
+      },
+      {
+        heading: "Changes",
+        body: [
+          "We may update the games and these terms from time to time. The date at the top shows the latest version. Questions? Write to hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default en;

@@ -1,0 +1,41 @@
+import { legalSet } from "@/content/legal";
+import { locales, localePath, type Locale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
+import { SiteShell } from "./SiteShell";
+import s from "./site.module.css";
+
+export type LegalKind = "about" | "privacy" | "terms";
+
+export const legalAlternates = (kind: LegalKind) => Object.fromEntries(locales.map((l) => [l, localePath(l, `${kind}/`)])) as Record<Locale, string>;
+
+export function legalMetadata(locale: Locale, kind: LegalKind) {
+  const page = legalSet(locale)[kind];
+  return pageMetadata({ locale, title: `${page.title} | GameLake`, description: page.description, alternates: legalAlternates(kind) });
+}
+
+export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind }) {
+  const set = legalSet(locale);
+  const page = set[kind];
+  return (
+    <SiteShell locale={locale} alternates={legalAlternates(kind)}>
+      <main className={s.main}>
+        <article className={s.legal}>
+          <h1>{page.title}</h1>
+          {page.updated && (
+            <p className={s.muted}>
+              {set.updatedLabel}: {new Date(`${page.updated}T12:00:00Z`).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" })}
+            </p>
+          )}
+          {page.sections.map((sec) => (
+            <section key={sec.heading}>
+              <h2>{sec.heading}</h2>
+              {sec.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </section>
+          ))}
+        </article>
+      </main>
+    </SiteShell>
+  );
+}

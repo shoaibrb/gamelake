@@ -329,7 +329,7 @@ export function Snake({ locale }: { locale: Locale }) {
   // keyboard
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const map: Record<string, keyof typeof DIRS> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right" };
+      const map: Record<string, keyof typeof DIRS> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", z: "up", q: "left", W: "up", S: "down", A: "left", D: "right", Z: "up", Q: "left" };
       const d = map[e.key];
       if (d) {
         if ((e.target as HTMLElement)?.tagName === "INPUT") return;

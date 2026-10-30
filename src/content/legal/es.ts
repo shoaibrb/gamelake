@@ -1,0 +1,159 @@
+import type { LegalSet } from "./types";
+
+const es: LegalSet = {
+  updatedLabel: "Última actualización",
+  about: {
+    title: "Acerca de GameLake",
+    description: "GameLake es un sitio de juegos gratis en el navegador: clásicos de lógica, palabras y mesa rehechos para el teléfono, en seis idiomas.",
+    sections: [
+      {
+        heading: "Juegos gratis que se sienten como en casa en tu teléfono",
+        body: [
+          "GameLake es un sitio de juegos pequeño e independiente. Todos los juegos son nuestros: Buscaminas, Sudoku, Sopa de letras, Crucigrama, Snake, Tres en raya, Conecta 4 y Ajedrez, y vienen más. Funcionan directamente en tu navegador, en el teléfono, la tableta o la computadora, sin descargas y sin registro.",
+          "Cada juego está pensado primero para pantallas táctiles, así que en tu teléfono se juega como una app, y funciona igual de bien con ratón y teclado.",
+        ],
+      },
+      {
+        heading: "Te presentamos a Hop",
+        body: [
+          "Hop es la rana que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
+        ],
+      },
+      {
+        heading: "Seis idiomas, no solo traducciones",
+        body: [
+          "GameLake está disponible en inglés, español, portugués, turco, francés y alemán. Los juegos de palabras usan listas de palabras y pistas reales escritas para cada idioma, así que un crucigrama en español es un crucigrama en español de verdad.",
+        ],
+      },
+      {
+        heading: "Juega a tu manera",
+        body: [
+          "Puedes jugar como invitado sin rellenar nada. Tu progreso se guarda en tu dispositivo y tus puntuaciones aparecen en las clasificaciones con un apodo divertido. Si quieres conservar tu progreso entre dispositivos, puedes crear una cuenta solo con un nombre de usuario y una contraseña.",
+        ],
+      },
+      {
+        heading: "Contacto",
+        body: ["¿Ideas, errores o preguntas? Escribe a hello@gamelake.com. Lo leemos todo."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Política de privacidad",
+    description: "Qué guarda GameLake, por qué y cómo eliminarlo.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "En resumen",
+        body: [
+          "GameLake recopila lo mínimo posible. No necesitas darnos tu nombre ni tu correo electrónico para jugar. No vendemos tus datos, no usamos publicidad ni cookies de seguimiento, y puedes eliminar tu cuenta y tus puntuaciones en cualquier momento.",
+        ],
+      },
+      {
+        heading: "Quién gestiona GameLake",
+        body: ["GameLake (gamelake.com) está gestionado por Shoaib Anjum, responsable de los datos descritos aquí. Contacto: hello@gamelake.com."],
+      },
+      {
+        heading: "Qué se guarda en tu dispositivo",
+        body: [
+          "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los sombreros de Hop y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
+          "Esto se queda en tu dispositivo. Puedes eliminarlo en cualquier momento borrando los datos de este sitio en tu navegador.",
+        ],
+      },
+      {
+        heading: "Qué se guarda en nuestros servidores",
+        body: [
+          "Perfil de jugador: un ID de jugador aleatorio, tu apodo (uno aleatorio como \"Ripple902\" hasta que lo cambies), tu nivel, el sombrero elegido y tu progreso en los juegos, para poder restaurarlo en otro dispositivo.",
+          "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico.",
+          "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu sombrero y tu nivel se muestran públicamente en las clasificaciones.",
+          "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP.",
+          "Registros de seguridad: para evitar que alguien intente adivinar contraseñas o saturar el sitio, registramos brevemente la dirección IP usada en los intentos de inicio de sesión, de registro y de creación de invitados. Estos registros se eliminan pasadas 24 horas.",
+        ],
+      },
+      {
+        heading: "Para qué lo usamos",
+        body: [
+          "Usamos estos datos solo para hacer funcionar los juegos, guardar tu progreso, mostrar las clasificaciones, mantener el sitio seguro y entender qué juegos disfruta la gente. Nuestra base legal es prestar el servicio que nos pides y nuestro interés legítimo en mantenerlo seguro y mejorarlo.",
+        ],
+      },
+      {
+        heading: "Cookies",
+        body: [
+          "GameLake no usa cookies para los jugadores. La única cookie que establecemos es una cookie de seguridad para los administradores del sitio. Si en el futuro añadimos publicidad, te pediremos tu consentimiento cuando la ley lo exija antes de usar cualquier cookie publicitaria, y antes actualizaremos esta política.",
+        ],
+      },
+      {
+        heading: "Quién más trata los datos",
+        body: [
+          "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. No compartimos tus datos con nadie más.",
+        ],
+      },
+      {
+        heading: "Cuánto tiempo los conservamos",
+        body: [
+          "Conservamos tu perfil, tu cuenta y tus puntuaciones hasta que los elimines. Los jugadores invitados que lleven mucho tiempo sin jugar pueden ser eliminados. Los registros de seguridad se eliminan pasadas 24 horas.",
+        ],
+      },
+      {
+        heading: "Tus opciones y derechos",
+        body: [
+          "Puedes cambiar tu apodo, cerrar sesión o eliminar tu cuenta y todas tus puntuaciones en cualquier momento en la página Mis juegos. Según dónde vivas, también puedes tener derecho a acceder a tus datos, corregirlos, exportarlos o eliminarlos, o a oponerte a cómo se usan; escribe a hello@gamelake.com y te ayudaremos. También puedes presentar una reclamación ante tu autoridad local de protección de datos.",
+        ],
+      },
+      {
+        heading: "Menores",
+        body: [
+          "GameLake es un sitio para todos los públicos y cualquiera puede jugar como invitado. No recopilamos a sabiendas información personal de menores de 13 años más allá de lo necesario para hacer funcionar los juegos. Si crees que un menor ha creado una cuenta, contáctanos y la eliminaremos.",
+        ],
+      },
+      {
+        heading: "Cambios",
+        body: ["Si cambiamos la forma en que tratamos los datos, actualizaremos esta página y la fecha que aparece arriba."],
+      },
+    ],
+  },
+  terms: {
+    title: "Condiciones de uso",
+    description: "Las reglas sencillas para usar GameLake.",
+    updated: "2026-10-31",
+    sections: [
+      {
+        heading: "Uso de GameLake",
+        body: [
+          "GameLake es gratis para tu entretenimiento personal. Al jugar, aceptas estas condiciones. Si no estás de acuerdo, por favor no uses el sitio.",
+        ],
+      },
+      {
+        heading: "Cuentas y apodos",
+        body: [
+          "No compartas tu contraseña; eres responsable de lo que ocurra en tu cuenta. Los apodos aparecen públicamente en las clasificaciones, así que no uses nombres ofensivos, que suplanten a otra persona o que incluyan información personal. Podemos cambiar cualquier apodo o eliminar cualquier cuenta que incumpla estas reglas.",
+        ],
+      },
+      {
+        heading: "Juega limpio",
+        body: [
+          "No hagas trampas, no uses bots ni scripts, no envíes puntuaciones falsas ni intentes romper o saturar el sitio u obtener acceso no autorizado a él. Podemos eliminar puntuaciones y suspender a los jugadores que lo hagan.",
+        ],
+      },
+      {
+        heading: "Nuestro contenido",
+        body: [
+          "Los juegos, las ilustraciones, los personajes (incluido Hop), los textos y el código de GameLake pertenecen a GameLake. Puedes compartir enlaces y capturas de pantalla, pero por favor no copies ni vuelvas a publicar los juegos ni las ilustraciones.",
+        ],
+      },
+      {
+        heading: "Sin garantías",
+        body: [
+          "Nos esforzamos para que GameLake funcione bien, pero el sitio se ofrece tal cual, sin garantías. El progreso guardado solo en tu dispositivo puede perderse si se borran los datos de tu navegador. En la medida en que la ley lo permita, GameLake no se hace responsable de ninguna pérdida derivada del uso del sitio.",
+        ],
+      },
+      {
+        heading: "Cambios",
+        body: [
+          "Podemos actualizar los juegos y estas condiciones de vez en cuando. La fecha que aparece arriba indica la versión más reciente. ¿Preguntas? Escribe a hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default es;

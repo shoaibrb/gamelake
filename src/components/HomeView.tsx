@@ -5,6 +5,8 @@ import { GameArt } from "./GameArt";
 import { GameCard, gameHref } from "./GameCard";
 import { InstallCard } from "./Pwa";
 import { PageTracker } from "./PageTracker";
+import { siteUrl } from "@/lib/seo";
+import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
 
@@ -69,6 +71,15 @@ export function HomeView({ locale }: { locale: Locale }) {
     <SiteShell locale={locale} alternates={alternates}>
       <main className={s.main}>
         <PageTracker page="home" locale={locale} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              { "@context": "https://schema.org", "@type": "WebSite", name: "GameLake", url: `${siteUrl}${localePath(locale)}`, inLanguage: hreflang[locale] },
+              { "@context": "https://schema.org", "@type": "Organization", name: "GameLake", url: siteUrl, logo: `${siteUrl}/icon-512.png` },
+            ]).replace(/</g, "\\u003c"),
+          }}
+        />
         <section className={s.hero} aria-label={t.dailyBadge}>
           <div id="daily" className={s.daily}>
             <svg
