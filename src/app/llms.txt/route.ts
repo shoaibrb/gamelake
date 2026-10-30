@@ -1,0 +1,53 @@
+import {
+  articlePath,
+  articlesForGame,
+  gamesWithGuides,
+  guidesPath,
+} from "@/content/articles";
+import { gameAlternates } from "@/components/GameView";
+import { guideSet } from "@/content/guides";
+import { games } from "@/lib/games";
+import { siteUrl } from "@/lib/seo";
+
+export const dynamic = "force-static";
+
+/**
+ * /llms.txt (https://llmstxt.org): a plain-Markdown summary of the site for
+ * language models, built at export time from the same data as the pages.
+ */
+export function GET() {
+  const en = guideSet("en");
+  const lines = [
+    "# GameLake",
+    "",
+    "> GameLake (gamelake.com) is a free browser games portal with classic puzzle, word, card and board games, built for phones and computers. No download and no account needed. The site is available in English, Spanish, Portuguese, Turkish, French and German.",
+    "",
+    "Hop the frog is the site's mascot and the computer opponent in the board games. Every Solitaire deal and Mahjong board on GameLake can be won, Minesweeper boards can always be solved without guessing (with a Teach me button that explains the next move), and Crossword, Sudoku, Solitaire, Mahjong, 2048 and Minesweeper have a daily puzzle shared by all players. The strategy guides explain rules, setup and how to win, with diagrams.",
+    "",
+    "## Games",
+    "",
+    ...games.map(
+      (g) =>
+        `- [${g.name.en}](${siteUrl}${gameAlternates(g).en}): ${en.games[g.id]?.intro ?? g.blurb.en}`,
+    ),
+    "",
+    "## Guides",
+    "",
+    `- [All guides](${siteUrl}${guidesPath}): index of strategy guides, grouped by game.`,
+    ...gamesWithGuides().flatMap((g) =>
+      articlesForGame(g.id).map(
+        (a) => `- [${a.title}](${siteUrl}${articlePath(a)}): ${a.description}`,
+      ),
+    ),
+    "",
+    "## Optional",
+    "",
+    `- [About GameLake](${siteUrl}/about/)`,
+    `- [Privacy policy](${siteUrl}/privacy/)`,
+    `- [Terms of use](${siteUrl}/terms/)`,
+    "",
+  ];
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

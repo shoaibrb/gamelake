@@ -20,6 +20,7 @@ import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
+import { articlePath, articlesForGame } from "@/content/articles";
 import { coverUrl } from "@/lib/games";
 import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -41,6 +42,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
   const guide = gs.games[game.id];
+  // Strategy guides are English only for now.
+  const articles = locale === "en" ? articlesForGame(game.id) : [];
   const url = `${siteUrl}${gameAlternates(game)[locale]}`;
   const cover = coverUrl(game.art);
   // Structured data: the game itself, its FAQ and the breadcrumb trail.
@@ -201,6 +204,18 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                     ))}
                   </ul>
                 </section>
+                {articles.length > 0 && (
+                  <section className={s.panel}>
+                    <h2>Guides</h2>
+                    <ul className={s.tips}>
+                      {articles.map((a) => (
+                        <li key={a.slug}>
+                          <Link href={articlePath(a)}>{a.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
                 <section className={s.panel}>
                   <h2>{gs.labels.faq}</h2>
                   {guide.faq.map(([q, a]) => (

@@ -1,0 +1,55 @@
+import { games, type Game } from "@/lib/games";
+import castlingEnPassantStalemate from "./en/castling-en-passant-stalemate";
+import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
+import chessPieces from "./en/how-chess-pieces-move";
+import connect4Win from "./en/how-to-win-connect-4";
+import minesweeperRules from "./en/minesweeper-rules-and-history";
+import minesweeperWin from "./en/how-to-win-minesweeper";
+import scholarsMate from "./en/how-to-win-chess-in-4-moves";
+import solitaireSetup from "./en/how-to-set-up-solitaire";
+import solitaireWin from "./en/how-to-win-solitaire";
+import sudokuBeginners from "./en/how-to-play-sudoku";
+import sudokuStuck from "./en/sudoku-when-stuck";
+import tttWin from "./en/how-to-win-tic-tac-toe";
+import type { Article } from "./types";
+
+/** English strategy guides, in the order they're listed on /guides/. */
+export const articles: Article[] = [
+  tttWin,
+  chessBoardSetup,
+  chessPieces,
+  castlingEnPassantStalemate,
+  scholarsMate,
+  solitaireSetup,
+  solitaireWin,
+  minesweeperWin,
+  minesweeperRules,
+  sudokuBeginners,
+  sudokuStuck,
+  connect4Win,
+];
+
+export const guidesPath = "/guides/";
+
+export function articlePath(a: Article) {
+  return `/guides/${a.slug}/`;
+}
+
+export function findArticle(slug: string): Article | undefined {
+  return articles.find((a) => a.slug === slug);
+}
+
+export function articlesForGame(gameId: string): Article[] {
+  return articles.filter((a) => a.game === gameId);
+}
+
+export function gameOf(a: Article): Game {
+  const g = games.find((x) => x.id === a.game);
+  if (!g) throw new Error(`Guide ${a.slug} points to unknown game ${a.game}`);
+  return g;
+}
+
+/** Games that have guides, in the site's game order. */
+export function gamesWithGuides(): Game[] {
+  return games.filter((g) => articles.some((a) => a.game === g.id));
+}

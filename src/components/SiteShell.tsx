@@ -118,8 +118,11 @@ export function SiteShell({
             <p className={s.muted}>{t.tagline}</p>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
+            {locale === "en" && <Link href="/guides/">Guides</Link>}
             <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
-            <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
+            <Link href={localePath(locale, "privacy/")}>
+              {t.footer.privacy}
+            </Link>
             <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>
             <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
           </nav>
