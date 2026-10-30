@@ -13,7 +13,8 @@ export type GameArt =
   | "spider"
   | "freecell"
   | "mahjong"
-  | "2048";
+  | "2048"
+  | "battleship";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -226,6 +227,21 @@ export const games: Game[] = [
       tr: "Gizli kelimelerin hepsini bul.",
       fr: "Trouvez tous les mots cachés.",
       de: "Finde alle versteckten Wörter.",
+    },
+  },
+  {
+    id: "battleship",
+    art: "battleship",
+    category: "board",
+    name: { en: "Sea Battle", es: "Hundir la flota", pt: "Batalha Naval", tr: "Amiral Battı", fr: "Bataille navale", de: "Schiffe versenken" },
+    slug: { en: "sea-battle", es: "hundir-la-flota", pt: "batalha-naval", tr: "amiral-batti", fr: "bataille-navale", de: "schiffe-versenken" },
+    blurb: {
+      en: "Hide your boats, then sink Hop's fleet first.",
+      es: "Esconde tus barcos y hunde la flota de Hop.",
+      pt: "Esconda seus barcos e afunde a frota do Hop.",
+      tr: "Gemilerini sakla, Hop'un filosunu önce batır.",
+      fr: "Cachez vos bateaux et coulez la flotte de Hop.",
+      de: "Versteck deine Boote und versenke Hops Flotte.",
     },
   },
   {
