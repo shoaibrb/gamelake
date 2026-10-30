@@ -9,6 +9,9 @@ import { Connect4 } from "@/games/connect4/Connect4";
 import { Snake } from "@/games/snake/Snake";
 import { Chess } from "@/games/chess/Chess";
 import { Crossword } from "@/games/crossword/Crossword";
+import { Solitaire } from "@/games/solitaire/Solitaire";
+import { Spider } from "@/games/spider/Spider";
+import { FreeCell } from "@/games/freecell/FreeCell";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
@@ -109,6 +112,12 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 <Snake locale={locale} />
               ) : game.id === "chess" ? (
                 <Chess locale={locale} />
+              ) : game.id === "solitaire" ? (
+                <Solitaire locale={locale} />
+              ) : game.id === "spider" ? (
+                <Spider locale={locale} />
+              ) : game.id === "freecell" ? (
+                <FreeCell locale={locale} />
               ) : game.id === "crossword" ? (
                 <Crossword locale={locale} />
               ) : (

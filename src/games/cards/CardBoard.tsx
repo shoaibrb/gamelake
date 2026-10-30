@@ -1,0 +1,277 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
+import s from "./cards.module.css";
+
+/* ------------------------------------------------------------------ */
+/* Suit glyphs as SVG, so iPhones never swap them for emoji.           */
+/* ------------------------------------------------------------------ */
+const SUIT_PATHS = [
+  // spade
+  "M50 6 C 38 26 10 40 10 62 C 10 78 30 86 44 74 C 42 84 38 90 32 94 L 68 94 C 62 90 58 84 56 74 C 70 86 90 78 90 62 C 90 40 62 26 50 6 Z",
+  // heart
+  "M50 92 C 34 76 6 58 6 34 C 6 18 18 8 31 8 C 40 8 46 13 50 21 C 54 13 60 8 69 8 C 82 8 94 18 94 34 C 94 58 66 76 50 92 Z",
+  // diamond
+  "M50 4 L 86 50 L 50 96 L 14 50 Z",
+  // club
+  "M50 8 C 62 8 70 17 70 28 C 70 33 68 37 66 40 C 70 38 74 37 78 37 C 89 37 96 46 96 56 C 96 67 88 75 77 75 C 69 75 62 70 58 64 C 58 76 61 86 68 94 L 32 94 C 39 86 42 76 42 64 C 38 70 31 75 23 75 C 12 75 4 67 4 56 C 4 46 11 37 22 37 C 26 37 30 38 34 40 C 32 37 30 33 30 28 C 30 17 38 8 50 8 Z",
+];
+
+export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
+      <path d={SUIT_PATHS[suit]} fill="currentColor" />
+    </svg>
+  );
+}
+
+const SUIT_NAMES = ["spades", "hearts", "diamonds", "clubs"];
+export const cardName = (c: Card) => `${RANKS[rankOf(c) - 1]} of ${SUIT_NAMES[suitOf(c)]}`;
+
+function Face({ c }: { c: Card }) {
+  const r = rankOf(c);
+  const suit = suitOf(c);
+  return (
+    <>
+      <span className={s.idx}>
+        <b>{RANKS[r - 1]}</b>
+        <SuitIcon suit={suit} className={s.idxSuit} />
+      </span>
+      {r > 10 ? (
+        <span className={s.court}>
+          <b>{RANKS[r - 1]}</b>
+          <SuitIcon suit={suit} className={s.courtSuit} />
+        </span>
+      ) : (
+        <SuitIcon suit={suit} className={s.pip} />
+      )}
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Board                                                               */
+/* ------------------------------------------------------------------ */
+
+export type BoardCard = { id: Card; up: boolean };
+export type BoardPile = {
+  key: string;
+  x: number;
+  y: number;
+  cards: BoardCard[];
+  /** Vertical step between cards (px) for face-down and face-up cards; 0 = stacked. */
+  downStep?: number;
+  upStep?: number;
+  /** Fan the last `fanLast` cards to the right by `fanX` px (draw-3 waste). */
+  fanX?: number;
+  fanLast?: number;
+  /** Fan groups of `size` cards to the right by `dx` px (Spider's deals left). */
+  groupFan?: { size: number; dx: number };
+  /** Lowest y the pile may reach; steps shrink to fit. */
+  maxBottom?: number;
+  /** What to draw when the pile is empty. */
+  slot?: "empty" | "foundation" | "stock" | "recycle" | "none";
+  slotLabel?: ReactNode;
+};
+
+type Props = {
+  width: number;
+  height: number;
+  cw: number;
+  ch: number;
+  piles: BoardPile[];
+  canPick: (pile: string, index: number) => boolean;
+  onTap: (pile: string, index: number) => void;
+  onDrop: (from: string, index: number, to: string) => boolean;
+  /** Cards to flash for a hint. */
+  hint?: Card[];
+  className?: string;
+  ariaLabel: string;
+};
+
+type Pos = { x: number; y: number; z: number; pile: string; index: number; up: boolean };
+
+/** Where every card sits, given the piles. */
+function layout(piles: BoardPile[], ch: number) {
+  const pos = new Map<Card, Pos>();
+  const bottoms = new Map<string, number>();
+  piles.forEach((p, pi) => {
+    const n = p.cards.length;
+    let down = p.downStep ?? 0;
+    let up = p.upStep ?? 0;
+    if (p.maxBottom && n > 1 && (down || up)) {
+      const downs = p.cards.slice(0, -1).filter((c) => !c.up).length;
+      const ups = n - 1 - downs;
+      const need = p.y + ch + downs * down + ups * up;
+      if (need > p.maxBottom) {
+        const room = Math.max(0, p.maxBottom - p.y - ch);
+        // squeeze face-up steps first, keeping them readable; then face-down
+        const minUp = Math.min(up, ch * 0.2);
+        up = ups ? Math.max(minUp, (room - downs * down) / ups) : up;
+        if (downs * down + ups * up > room) down = Math.max(2, (room - ups * up) / Math.max(1, downs));
+      }
+    }
+    let y = p.y;
+    const fanFrom = p.fanX ? n - Math.min(p.fanLast ?? 3, n) : n;
+    p.cards.forEach((c, i) => {
+      const x = p.x + (p.fanX && i >= fanFrom ? (i - fanFrom) * p.fanX : 0) + (p.groupFan ? Math.floor(i / p.groupFan.size) * p.groupFan.dx : 0);
+      pos.set(c.id, { x, y, z: pi * 200 + i + 1, pile: p.key, index: i, up: c.up });
+      if (i < n - 1) y += c.up ? up : down;
+    });
+    bottoms.set(p.key, (n ? y : p.y) + ch);
+  });
+  return { pos, bottoms };
+}
+
+export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel }: Props) {
+  const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
+  const els = useRef(new Map<Card, HTMLDivElement>());
+  const prevUp = useRef(new Map<Card, boolean>());
+  const drag = useRef<{ pile: string; index: number; ids: Card[]; sx: number; sy: number; moved: boolean; pid: number } | null>(null);
+  const board = useRef<HTMLDivElement>(null);
+
+  // quick flip animation when a card turns face up
+  useLayoutEffect(() => {
+    for (const [id, p] of pos) {
+      const was = prevUp.current.get(id);
+      const el = els.current.get(id);
+      if (was === false && p.up && el) {
+        el.classList.remove(s.flip);
+        void el.offsetWidth;
+        el.classList.add(s.flip);
+      }
+      prevUp.current.set(id, p.up);
+    }
+  }, [pos]);
+
+  // hint flash
+  useEffect(() => {
+    if (!hint?.length) return;
+    const list = hint.map((id) => els.current.get(id)).filter(Boolean) as HTMLDivElement[];
+    list.forEach((el) => el.classList.add(s.hinted));
+    const t = setTimeout(() => list.forEach((el) => el.classList.remove(s.hinted)), 1400);
+    return () => clearTimeout(t);
+  }, [hint]);
+
+  const pileCards = (key: string) => piles.find((p) => p.key === key)?.cards ?? [];
+
+  const down = (e: RPointerEvent, pile: string, index: number) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const cards = pileCards(pile);
+    const ids = cards.slice(index).map((c) => c.id);
+    drag.current = { pile, index, ids, sx: e.clientX, sy: e.clientY, moved: false, pid: e.pointerId };
+    if (canPick(pile, index)) board.current?.setPointerCapture(e.pointerId);
+  };
+
+  const move = (e: RPointerEvent) => {
+    const d = drag.current;
+    if (!d || d.pid !== e.pointerId) return;
+    const dx = e.clientX - d.sx;
+    const dy = e.clientY - d.sy;
+    if (!d.moved && Math.hypot(dx, dy) < 7) return;
+    if (!canPick(d.pile, d.index)) return;
+    d.moved = true;
+    d.ids.forEach((id, k) => {
+      const el = els.current.get(id);
+      const p = pos.get(id);
+      if (!el || !p) return;
+      el.classList.add(s.dragging);
+      el.style.transform = `translate3d(${p.x + dx}px, ${p.y + dy}px, 0)`;
+      el.style.zIndex = String(5000 + k);
+    });
+  };
+
+  const up = (e: RPointerEvent) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.pid !== e.pointerId) return;
+    const reset = () =>
+      d.ids.forEach((id) => {
+        const el = els.current.get(id);
+        const p = pos.get(id);
+        if (!el || !p) return;
+        el.classList.remove(s.dragging);
+        el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
+        el.style.zIndex = String(p.z);
+      });
+    if (!d.moved) {
+      onTap(d.pile, d.index);
+      return;
+    }
+    // drop on the pile whose area overlaps the dragged card the most
+    const first = pos.get(d.ids[0])!;
+    const dx = e.clientX - d.sx;
+    const dy = e.clientY - d.sy;
+    const cx = first.x + dx;
+    const cy = first.y + dy;
+    let best: string | null = null;
+    let bestArea = 0;
+    for (const p of piles) {
+      if (p.key === d.pile) continue;
+      const top = p.y;
+      const bottom = Math.max(bottoms.get(p.key) ?? p.y + ch, p.y + ch);
+      const ox = Math.max(0, Math.min(cx + cw, p.x + cw) - Math.max(cx, p.x));
+      const oy = Math.max(0, Math.min(cy + ch, bottom) - Math.max(cy, top));
+      const area = ox * oy;
+      if (area > bestArea) {
+        bestArea = area;
+        best = p.key;
+      }
+    }
+    d.ids.forEach((id) => els.current.get(id)?.classList.remove(s.dragging));
+    if (!best || !onDrop(d.pile, d.index, best)) reset();
+  };
+
+  return (
+    <div
+      ref={board}
+      className={`${s.board} ${className ?? ""}`}
+      style={{ width, height, "--cw": `${cw}px`, "--ch": `${ch}px` } as CSSProperties}
+      role="group"
+      aria-label={ariaLabel}
+      onPointerMove={move}
+      onPointerUp={up}
+      onPointerCancel={up}
+    >
+      {piles.map((p) =>
+        p.slot && p.slot !== "none" ? (
+          <button
+            key={`slot-${p.key}`}
+            type="button"
+            className={`${s.slot} ${s[`slot_${p.slot}`] ?? ""}`}
+            style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)` }}
+            onClick={() => !p.cards.length && onTap(p.key, -1)}
+            aria-label={typeof p.slotLabel === "string" ? p.slotLabel : p.key}
+            tabIndex={p.cards.length ? -1 : 0}
+          >
+            {p.slotLabel}
+          </button>
+        ) : null,
+      )}
+      {[...pos.entries()].map(([id, p]) => (
+        <div
+          key={id}
+          ref={(el) => {
+            if (el) els.current.set(id, el);
+            else els.current.delete(id);
+          }}
+          className={`${s.card} ${p.up ? (isRed(id) ? s.red : s.black) : s.back}`}
+          style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, zIndex: p.z }}
+          onPointerDown={(e) => down(e, p.pile, p.index)}
+          role={p.up ? "button" : undefined}
+          aria-label={p.up ? cardName(id) : undefined}
+          tabIndex={p.up && canPick(p.pile, p.index) ? 0 : -1}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onTap(p.pile, p.index);
+            }
+          }}
+        >
+          {p.up ? <Face c={id} /> : <span className={s.backArt} />}
+        </div>
+      ))}
+    </div>
+  );
+}

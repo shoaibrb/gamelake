@@ -1,0 +1,481 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { CardBoard, type BoardPile } from "../cards/CardBoard";
+import { rankOf } from "../cards/cards";
+import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
+import { ClockIcon, GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import { chrome } from "../shared/gameStrings";
+import type { Mood } from "../shared/Mascot";
+import { Particles, type ParticlesHandle } from "../shared/Particles";
+import { loadProfile, recordGame, type Profile } from "../shared/profile";
+import { haptic, sfx, unlock } from "../shared/sfx";
+import sh from "../shared/shell.module.css";
+import { apply, bestTarget, canAutoFinish, canMove, deal, foundationFor, hint as findHint, pickable, won, type Move, type Pile, type State } from "./engine";
+import seeds from "./seeds.json";
+import { solStrings } from "./strings";
+import s from "./solitaire.module.css";
+
+type Mode = "easy" | "medium" | "hard" | "daily";
+const SAVE = "gl-sol-save";
+const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
+const PAR: Record<Mode, number> = { easy: 240, medium: 330, hard: 420, daily: 270 };
+
+type Save = { mode: Mode; seed: number; day: string | null; state: State; history: State[]; moves: number; score: number; elapsed: number };
+
+const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+function store<T>(k: string, v?: T | null): T | null {
+  try {
+    if (v === undefined) {
+      const raw = localStorage.getItem(k);
+      return raw ? (JSON.parse(raw) as T) : null;
+    }
+    if (v === null) localStorage.removeItem(k);
+    else localStorage.setItem(k, JSON.stringify(v));
+  } catch {
+    /* storage unavailable */
+  }
+  return null;
+}
+
+const pileKey = (p: Pile) => (p.k === "tab" || p.k === "found" ? `${p.k}${p.i}` : p.k);
+const parseKey = (k: string): Pile => {
+  const m = /^(tab|found)(\d)$/.exec(k);
+  return m ? { k: m[1] as "tab" | "found", i: Number(m[2]) } : { k: k as "stock" | "waste", i: 0 };
+};
+
+function pickSeed(mode: Mode): number {
+  const list = (seeds as Record<string, number[]>)[mode];
+  if (mode === "daily") return list[hashSeed(`sol-${todayKey()}`) % list.length];
+  const last = store<number>(`gl-sol-last-${mode}`);
+  let seed = list[Math.floor(Math.random() * list.length)];
+  if (seed === last && list.length > 1) seed = list[(list.indexOf(seed) + 1) % list.length];
+  store(`gl-sol-last-${mode}`, seed);
+  return seed;
+}
+
+export function Solitaire({ locale }: { locale: Locale }) {
+  const c = chrome(locale);
+  const t = solStrings[locale];
+  const [mode, setMode] = useState<Mode>("easy");
+  const [seed, setSeed] = useState(0);
+  const [state, setState] = useState<State | null>(null);
+  const [history, setHistory] = useState<State[]>([]);
+  const [moves, setMoves] = useState(0);
+  const [score, setScore] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [status, setStatus] = useState<"ready" | "playing" | "won">("ready");
+  const [mood, setMood] = useState<Mood>("idle");
+  const [quip, setQuip] = useState(t.hop.start);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [end, setEnd] = useState<EndCard | null>(null);
+  const [dailyDone, setDailyDone] = useState(false);
+  const [hintCards, setHintCards] = useState<number[]>([]);
+  const [size, setSize] = useState({ w: 0, avail: 600 });
+  const [finishing, setFinishing] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const particles = useRef<ParticlesHandle>(null);
+  const day = useRef<string | null>(null);
+
+  const say = useCallback((m: Mood, q: string) => {
+    setMood(m);
+    setQuip(q);
+  }, []);
+  const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
+
+  const begin = useCallback(
+    (m: Mode) => {
+      const sd = pickSeed(m);
+      const draw = m === "easy" || m === "daily" ? 1 : 3;
+      day.current = m === "daily" ? todayKey() : null;
+      setMode(m);
+      setSeed(sd);
+      setState(deal(sd, draw));
+      setHistory([]);
+      setMoves(0);
+      setScore(0);
+      setElapsed(0);
+      setStatus("ready");
+      setEnd(null);
+      setFinishing(false);
+      say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
+    },
+    [c, t.hop.start, say],
+  );
+
+  // restore a saved game, or deal a fresh one
+  useEffect(() => {
+    const p = loadProfile();
+    setProfile(p);
+    setDailyDone(p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`));
+    const sv = store<Save>(SAVE);
+    if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
+      setMode(sv.mode);
+      setSeed(sv.seed);
+      day.current = sv.day;
+      setState(sv.state);
+      setHistory(sv.history.slice(-60));
+      setMoves(sv.moves);
+      setScore(sv.score);
+      setElapsed(sv.elapsed);
+      setStatus(sv.moves ? "playing" : "ready");
+    } else begin("easy");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // size the table to the space we have
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const measure = () => setSize({ w: el.clientWidth, avail: window.innerHeight });
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [!!state]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (status !== "playing") return;
+    const id = setInterval(() => !document.hidden && setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(id);
+  }, [status]);
+
+  useEffect(() => {
+    if (!state || status === "won") return;
+    store<Save>(SAVE, { mode, seed, day: day.current, state, history: history.slice(-60), moves, score, elapsed });
+  }, [state, history, moves, score, elapsed, mode, seed, status]);
+
+  const finish = useCallback(
+    (final: State, fMoves: number, fScore: number) => {
+      setStatus("won");
+      store(SAVE, null);
+      const time = Math.max(1, elapsed);
+      const bonus = Math.max(0, Math.round((PAR[mode] * 2 - time) * 2));
+      const total = (fScore + 300 + bonus) * MULT[mode];
+      const stars = time <= PAR[mode] && fMoves <= 140 ? 3 : time <= PAR[mode] * 2 ? 2 : 1;
+      const key = `gl-sol-best-${mode}`;
+      const prev = store<number>(key);
+      const newBest = prev === null || time < prev;
+      if (newBest) store(key, time);
+      if (mode === "daily") store(`gl-sol-daily-${todayKey()}`, 1);
+      const p = profile ?? loadProfile();
+      const r = recordGame(p, { won: true, score: total, difficulty: `solitaire-${mode === "daily" ? "medium" : mode}`, daily: mode === "daily" ? todayKey() : null });
+      setProfile({ ...p });
+      if (mode === "daily") setDailyDone(true);
+      say("win", "Ribbit! 🎉");
+      setTimeout(() => {
+        sfx.win();
+        haptic([20, 40, 20, 40, 60]);
+        particles.current?.fireworks();
+      }, 250);
+      setTimeout(
+        () =>
+          setEnd({
+            result: "won",
+            title: t.solved,
+            body: t.solvedBody,
+            stars,
+            cells: [
+              { label: c.score, value: total.toLocaleString(locale) },
+              { label: c.time, value: fmt(time) },
+              { label: t.moves, value: String(fMoves) },
+            ],
+            xp: r.xpGained,
+            hats: r.newHats,
+            leveled: r.leveledUp,
+            newBest,
+            primary: { label: c.playAgain, onClick: () => begin(mode === "daily" ? "easy" : mode) },
+          }),
+        1300,
+      );
+      void final;
+    },
+    [elapsed, mode, profile, say, t, c, locale, begin],
+  );
+
+  /** Make a move: updates history, score, sounds and Hop. */
+  const play = useCallback(
+    (m: Move) => {
+      if (!state || status === "won") return false;
+      unlock();
+      const { s: next, flipped } = apply(state, m);
+      let gain = 0;
+      if ("draw" in m) {
+        if (!state.stock.length) gain = state.draw === 1 ? -20 : 0;
+        sfx.tap();
+      } else {
+        if (m.to.k === "found") {
+          gain += 10;
+          sfx.pop();
+          haptic(8);
+          if (Math.random() < 0.35) say("happy", pick(t.hop.nice));
+        } else {
+          if (m.from.k === "waste") gain += 5;
+          if (m.from.k === "found") gain -= 15;
+          sfx.tap();
+          haptic(4);
+        }
+        if (flipped !== null) {
+          gain += 5;
+          if (Math.random() < 0.3) say("think", pick(t.hop.flip));
+        }
+      }
+      const nMoves = moves + 1;
+      const nScore = Math.max(0, score + gain);
+      setHistory((h) => [...h.slice(-59), state]);
+      setState(next);
+      setMoves(nMoves);
+      setScore(nScore);
+      if (status === "ready") setStatus("playing");
+      if (won(next)) finish(next, nMoves, nScore);
+      else if (canAutoFinish(next) && !canAutoFinish(state)) say("happy", t.hop.finish);
+      return true;
+    },
+    [state, status, moves, score, finish, say, t.hop],
+  );
+
+  // auto-finish: send every card home, one at a time
+  useEffect(() => {
+    if (!finishing || !state || status === "won") return;
+    const id = setTimeout(() => {
+      let best: Move | null = null;
+      let low = 99;
+      state.tab.forEach((p, i) => {
+        if (!p.length) return;
+        const top = p[p.length - 1];
+        const f = foundationFor(state, top);
+        if (f >= 0 && rankOf(top) < low) {
+          low = rankOf(top);
+          best = { from: { k: "tab", i }, to: { k: "found", i: f }, n: 1 };
+        }
+      });
+      if (best) play(best);
+      else setFinishing(false);
+    }, 90);
+    return () => clearTimeout(id);
+  }, [finishing, state, status, play]);
+
+  const undo = () => {
+    if (!history.length || status === "won") return;
+    setState(history[history.length - 1]);
+    setHistory((h) => h.slice(0, -1));
+    setMoves((m) => m + 1);
+    setScore((x) => Math.max(0, x - 5));
+    sfx.unflag();
+  };
+
+  const showHint = () => {
+    if (!state) return;
+    const m = findHint(state);
+    if (!m) {
+      say("nervous", t.hop.stuck);
+      return;
+    }
+    if ("draw" in m) {
+      setHintCards(state.stock.length ? [state.stock[state.stock.length - 1]] : state.waste.slice(-1));
+      return;
+    }
+    const src = m.from.k === "tab" ? state.tab[m.from.i].slice(-m.n) : m.from.k === "waste" ? state.waste.slice(-1) : state.found[m.from.i].slice(-1);
+    const dst = m.to.k === "tab" ? state.tab[m.to.i].slice(-1) : state.found[m.to.i].slice(-1);
+    setHintCards([...src, ...dst]);
+  };
+
+  // ---- table geometry ----
+  const geo = useMemo(() => {
+    const W = Math.max(280, size.w);
+    const phone = W < 520;
+    const gap = Math.max(4, Math.round(W * 0.014));
+    const pad = phone ? 2 : 8;
+    let cw = (W - pad * 2 - gap * 6) / 7;
+    // keep the whole table on screen
+    const availH = Math.max(380, size.avail - (phone ? 300 : 280));
+    cw = Math.min(cw, availH / (1.4 * 4.4), 104);
+    const ch = Math.round(cw * 1.4);
+    cw = Math.round(cw);
+    const width = cw * 7 + gap * 6 + pad * 2;
+    const height = Math.round(Math.max(ch * 4.4, Math.min(availH, ch * 5.1)));
+    return { cw, ch, gap, pad, width, height };
+  }, [size]);
+
+  const piles: BoardPile[] = useMemo(() => {
+    if (!state) return [];
+    const { cw, ch, gap, pad, height } = geo;
+    const x = (i: number) => pad + i * (cw + gap);
+    const tabY = pad + ch + Math.round(gap * 2.5);
+    const out: BoardPile[] = [
+      {
+        key: "stock",
+        x: x(0),
+        y: pad,
+        cards: state.stock.map((id) => ({ id, up: false })),
+        slot: state.waste.length ? "recycle" : "stock",
+        slotLabel: state.waste.length ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-label={t.recycle}>
+            <path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" />
+          </svg>
+        ) : (
+          ""
+        ),
+      },
+      {
+        key: "waste",
+        x: x(1),
+        y: pad,
+        cards: state.waste.map((id) => ({ id, up: true })),
+        fanX: state.draw === 3 ? Math.round(cw * 0.3) : 0,
+        fanLast: 3,
+        slot: "none",
+      },
+      ...state.found.map((p, i) => ({
+        key: `found${i}`,
+        x: x(3 + i),
+        y: pad,
+        cards: p.map((id) => ({ id, up: true })),
+        slot: "foundation" as const,
+        slotLabel: "A",
+      })),
+      ...state.tab.map((p, i) => ({
+        key: `tab${i}`,
+        x: x(i),
+        y: tabY,
+        cards: p.map((id) => ({ id, up: state.up[id] })),
+        downStep: Math.round(ch * 0.11),
+        upStep: Math.round(ch * 0.27),
+        maxBottom: height - 2,
+        slot: "empty" as const,
+        slotLabel: "K",
+      })),
+    ];
+    return out;
+  }, [state, geo, t.recycle]);
+
+  const canPick = useCallback(
+    (key: string, index: number) => {
+      if (!state || status === "won") return false;
+      const p = parseKey(key);
+      if (p.k === "stock") return false;
+      return !!pickable(state, p, index);
+    },
+    [state, status],
+  );
+
+  const onTap = useCallback(
+    (key: string, index: number) => {
+      if (!state || status === "won") return;
+      const p = parseKey(key);
+      if (p.k === "stock") {
+        if (state.stock.length || state.waste.length) play({ draw: true });
+        return;
+      }
+      if (index < 0) return;
+      const to = bestTarget(state, p, index);
+      const cards = pickable(state, p, index);
+      if (to && cards) play({ from: p, to, n: cards.length });
+      else if (cards) {
+        sfx.unflag();
+        haptic(12);
+      }
+    },
+    [state, status, play],
+  );
+
+  const onDrop = useCallback(
+    (from: string, index: number, to: string) => {
+      if (!state) return false;
+      const f = parseKey(from);
+      const tt = parseKey(to);
+      if (!canMove(state, f, index, tt)) return false;
+      const cards = pickable(state, f, index)!;
+      return play({ from: f, to: tt, n: cards.length });
+    },
+    [state, play],
+  );
+
+  if (!state) return <div style={{ minHeight: 520 }} />;
+
+  const homeCount = state.found.reduce((a, p) => a + p.length, 0);
+  const modes = [
+    { id: "easy", label: c.easy },
+    { id: "medium", label: c.medium },
+    { id: "hard", label: c.hard },
+    { id: "daily", label: c.daily, daily: true, done: dailyDone },
+  ];
+
+  return (
+    <GameShell
+      locale={locale}
+      scene="solitaire"
+      modes={modes}
+      mode={mode}
+      onMode={(m) => begin(m as Mode)}
+      stats={
+        <>
+          <Stat label={c.time}>
+            <ClockIcon />
+            <b>{fmt(elapsed)}</b>
+          </Stat>
+          <Stat label={c.score}>
+            <StarIcon />
+            <b>{score}</b>
+          </Stat>
+        </>
+      }
+      mood={mood}
+      quip={quip}
+      profile={profile}
+      onProfile={setProfile}
+      stageRef={stage}
+      progress={Math.round((homeCount / 52) * 100)}
+      end={end}
+      help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
+      below={
+        <div className={sh.controls}>
+          <button type="button" className={sh.btn} onClick={undo} disabled={!history.length || status === "won"}>
+            ↶ {t.undo}
+          </button>
+          <button type="button" className={sh.btn} onClick={showHint} disabled={status === "won"}>
+            💡 {c.hintBtn}
+          </button>
+          {canAutoFinish(state) && status !== "won" ? (
+            <button type="button" className={`${sh.btn} ${s.finish}`} onClick={() => setFinishing(true)} disabled={finishing}>
+              ✨ {t.autoFinish}
+            </button>
+          ) : (
+            <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+              {c.newGame}
+            </button>
+          )}
+        </div>
+      }
+    >
+      <div ref={wrap} className={s.wrap}>
+        {size.w > 0 && (
+          <CardBoard
+            width={geo.width}
+            height={geo.height}
+            cw={geo.cw}
+            ch={geo.ch}
+            piles={piles}
+            canPick={canPick}
+            onTap={onTap}
+            onDrop={onDrop}
+            hint={hintCards}
+            ariaLabel="Solitaire"
+          />
+        )}
+        <span className={s.moves}>
+          {t.moves}: {moves}
+        </span>
+      </div>
+      <Particles ref={particles} />
+    </GameShell>
+  );
+}
+
+export { pileKey };

@@ -8,12 +8,15 @@ export type GameArt =
   | "snake"
   | "tictactoe"
   | "wordsearch"
-  | "connect4";
+  | "connect4"
+  | "solitaire"
+  | "spider"
+  | "freecell";
 
-export type Category = "puzzle" | "word" | "board" | "arcade";
+export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
 /** Games that have an illustrated cover at /public/covers/<art>.webp. */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4"]);
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire"]);
 
 export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
@@ -52,6 +55,52 @@ export const games: Game[] = [
       tr: "Her gün yeni bir bulmaca.",
       fr: "Une nouvelle grille chaque jour.",
       de: "Jeden Tag ein neues Rätsel.",
+    },
+  },
+  {
+    id: "solitaire",
+    art: "solitaire",
+    category: "cards",
+    daily: true,
+    name: { en: "Solitaire", es: "Solitario", pt: "Paciência", tr: "Solitaire", fr: "Solitaire", de: "Solitär" },
+    slug: { en: "solitaire", es: "solitario", pt: "paciencia", tr: "solitaire", fr: "solitaire", de: "solitaer" },
+    blurb: {
+      en: "Classic Klondike. Every deal can be won.",
+      es: "Solitario clásico. Todas las manos tienen solución.",
+      pt: "Paciência clássica. Toda mão tem solução.",
+      tr: "Klasik Klondike. Her el kazanılabilir.",
+      fr: "Le Klondike classique. Chaque donne est gagnable.",
+      de: "Klassisches Klondike. Jedes Spiel ist lösbar.",
+    },
+  },
+  {
+    id: "spider",
+    art: "spider",
+    category: "cards",
+    name: { en: "Spider Solitaire", es: "Solitario Spider", pt: "Paciência Spider", tr: "Spider Solitaire", fr: "Spider Solitaire", de: "Spider Solitär" },
+    slug: { en: "spider-solitaire", es: "solitario-spider", pt: "paciencia-spider", tr: "spider-solitaire", fr: "spider-solitaire", de: "spider-solitaer" },
+    blurb: {
+      en: "Two decks, ten columns, 1, 2 or 4 suits.",
+      es: "Dos barajas, diez columnas, 1, 2 o 4 palos.",
+      pt: "Dois baralhos, dez colunas, 1, 2 ou 4 naipes.",
+      tr: "İki deste, on sütun, 1, 2 ya da 4 tür.",
+      fr: "Deux jeux, dix colonnes, 1, 2 ou 4 couleurs.",
+      de: "Zwei Decks, zehn Spalten, 1, 2 oder 4 Farben.",
+    },
+  },
+  {
+    id: "freecell",
+    art: "freecell",
+    category: "cards",
+    name: { en: "FreeCell", es: "FreeCell (Carta Blanca)", pt: "FreeCell", tr: "FreeCell", fr: "FreeCell", de: "FreeCell" },
+    slug: { en: "freecell", es: "solitario-carta-blanca", pt: "freecell", tr: "freecell", fr: "freecell", de: "freecell" },
+    blurb: {
+      en: "Every card face up. Pure strategy.",
+      es: "Todas las cartas a la vista. Pura estrategia.",
+      pt: "Todas as cartas à vista. Pura estratégia.",
+      tr: "Bütün kartlar açık. Tamamen strateji.",
+      fr: "Toutes les cartes visibles. Pure stratégie.",
+      de: "Alle Karten offen. Reine Strategie.",
     },
   },
   {
@@ -180,5 +229,6 @@ export const categoryNames: Record<Category, Record<Locale, string>> = {
   puzzle: { en: "Puzzle", es: "Puzzles", pt: "Quebra-cabeça", tr: "Zeka", fr: "Réflexion", de: "Denkspiele" },
   word: { en: "Word", es: "Palabras", pt: "Palavras", tr: "Kelime", fr: "Mots", de: "Wörter" },
   board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele" },
+  cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten" },
   arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade" },
 };

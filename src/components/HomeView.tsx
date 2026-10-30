@@ -14,6 +14,7 @@ const catColors: Record<Category, string> = {
   puzzle: "var(--splash)",
   word: "var(--ripple)",
   board: "#FFC93C",
+  cards: "#FF8FB1",
   arcade: "var(--buoy)",
 };
 
@@ -41,6 +42,13 @@ function CategoryIcon({ category }: { category: Category }) {
         <path d="M3 18 L8 6 L13 18 M5 14 H11 M16 10 h3 a2 2 0 0 1 2 2 v6 h-3 a2 2 0 0 1 0 -4 h3" />
       </svg>
     );
+  if (category === "cards")
+    return (
+      <svg {...common}>
+        <rect x="3" y="6" width="11" height="15" rx="2" transform="rotate(-10 8 13)" />
+        <rect x="10" y="4" width="11" height="15" rx="2" />
+      </svg>
+    );
   if (category === "board")
     return (
       <svg {...common}>
@@ -65,7 +73,7 @@ export function HomeView({ locale }: { locale: Locale }) {
   const alternates = Object.fromEntries(
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
-  const cats: Category[] = ["puzzle", "word", "board", "arcade"];
+  const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade"];
 
   return (
     <SiteShell locale={locale} alternates={alternates}>
