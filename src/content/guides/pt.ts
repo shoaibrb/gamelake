@@ -48,6 +48,31 @@ const pt: GuideSet = {
         ["Posso desfazer uma jogada?", "No Fácil e no Médio você pode desfazer a última jogada. O Difícil e o Diário não têm a opção de desfazer."],
       ],
     },
+    blockpuzzle: {
+      intro:
+        "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de madeira para uma lagoa de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
+      howTo: [
+        "Você recebe três peças por vez. Arraste uma para o tabuleiro e solte onde a sombra mostra que ela vai cair.",
+        "Complete uma linha inteira, uma coluna inteira ou um dos nove quadrados 3×3 e esses blocos somem, abrindo espaço de novo.",
+        "Limpe várias linhas com uma peça só para fazer um combo, e continue limpando jogada após jogada para ganhar uma sequência.",
+        "Quando as três peças são colocadas, chegam três novas. As peças não podem ser giradas.",
+        "O jogo acaba quando nenhuma peça cabe. O Fácil dá peças menores e um desfazer; o Difícil dá formatos mais chatos. O desafio diário dá as mesmas peças para todo mundo.",
+      ],
+      tips: [
+        "Deixe o meio do tabuleiro livre: peças grandes, como a barra de 5 e o canto grande, precisam de espaço.",
+        "Antes de jogar, olhe as três peças e coloque primeiro a maior, enquanto ela ainda cabe.",
+        "Construa junto às bordas e aos cantos, e evite deixar buracos soltos que só um bloquinho de 1 consegue preencher.",
+        "Prepare duas linhas que somem juntas para fazer um combo, em vez de limpar uma de cada vez.",
+        "Sem ideia do que fazer? Toque em Me ensina e o Hop mostra um bom lugar e explica por quê.",
+      ],
+      faq: [
+        ["O Jogo de Blocos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["Como se ganha pontos?", "Cada bloco colocado vale um ponto. Limpar uma linha vale 20, duas de uma vez 50, três de uma vez 90, e uma sequência de jogadas que limpam multiplica os pontos até quatro vezes."],
+        ["Quando o jogo acaba?", "Quando nenhuma das três peças cabe no tabuleiro. Guardar espaço para as peças grandes é o segredo para partidas longas."],
+        ["Dá para girar as peças?", "Não. Como no block puzzle clássico, as peças mantêm o formato, então é preciso planejar onde cada uma vai encaixar."],
+        ["Tem desafio diário?", "Sim. No diário todo mundo recebe as mesmas peças na mesma ordem, então dá para comparar pontuações. Bata a meta para manter sua sequência diária."],
+      ],
+    },
     mahjong: {
       intro:
         "Jogue mahjong grátis online, sem baixar nada: o clássico Mahjong Solitário de combinar peças com um toque GameLake, com peças de lótus, vitória-régia e carpa koi num lago iluminado pela lua. Todo tabuleiro é montado para ter solução.",

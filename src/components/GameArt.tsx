@@ -41,6 +41,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "wordsearch" && <WordSearch />}
       {art === "connect4" && <Connect4 />}
       {art === "bubbleshooter" && <BubbleShooter />}
+      {art === "blockpuzzle" && <BlockPuzzleArt />}
     </svg>
   );
 }
@@ -506,6 +507,83 @@ function BubbleShooter() {
         transform="rotate(-30 47.4 79)"
       />
       <circle cx="74" cy="88" r="5" fill={P} />
+    </>
+  );
+}
+
+function BlockPuzzleArt() {
+  // a corner of the pond with wooden blocks, one row about to clear, and a piece hovering above
+  const filled: Record<string, string> = {
+    "0,3": O,
+    "0,4": O,
+    "1,0": T,
+    "1,4": O,
+    "2,0": L,
+    "2,1": L,
+    "2,2": L,
+    "2,3": L,
+    "2,4": L,
+    "3,0": T,
+    "3,3": P,
+    "4,0": T,
+    "4,1": Y,
+    "4,3": P,
+    "4,4": P,
+  };
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <path d="M0 78 Q25 72 50 78 T100 78 V100 H0 Z" fill={D} opacity=".35" />
+      <rect x="14" y="26" width="72" height="72" rx="8" fill={N} />
+      {Array.from({ length: 25 }, (_, i) => {
+        const r = Math.floor(i / 5);
+        const c = i % 5;
+        const col = filled[`${r},${c}`];
+        return (
+          <rect
+            key={i}
+            x={18 + c * 13.2}
+            y={30 + r * 13.2}
+            width="11.6"
+            height="11.6"
+            rx="3"
+            fill={col ?? W}
+            opacity={col ? 1 : 0.12}
+            stroke={col ? N : "none"}
+            strokeWidth=".8"
+          />
+        );
+      })}
+      <rect
+        x="16"
+        y="56"
+        width="68"
+        height="15.6"
+        rx="4"
+        fill="none"
+        stroke={W}
+        strokeWidth="1.6"
+        strokeDasharray="3 2"
+      />
+      <g transform="translate(40 3) rotate(-8)">
+        {[
+          [0, 0],
+          [1, 0],
+          [1, 1],
+        ].map(([x, y]) => (
+          <rect
+            key={`${x}${y}`}
+            x={x * 12}
+            y={y * 12}
+            width="11"
+            height="11"
+            rx="3"
+            fill={Y}
+            stroke={N}
+            strokeWidth="1.2"
+          />
+        ))}
+      </g>
     </>
   );
 }

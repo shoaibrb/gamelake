@@ -15,7 +15,8 @@ export type GameArt =
   | "mahjong"
   | "2048"
   | "battleship"
-  | "bubbleshooter";
+  | "bubbleshooter"
+  | "blockpuzzle";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -137,6 +138,22 @@ export const games: Game[] = [
       tr: "Kaydır, birleştir, 2048'e ulaş.",
       fr: "Glissez, fusionnez, atteignez 2048.",
       de: "Schieben, verschmelzen, 2048 erreichen.",
+    },
+  },
+  {
+    id: "blockpuzzle",
+    art: "blockpuzzle",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Block Puzzle", es: "Block Puzzle", pt: "Jogo de Blocos", tr: "Blok Oyunu", fr: "Block Puzzle", de: "Block Puzzle" },
+    slug: { en: "block-puzzle", es: "block-puzzle", pt: "jogo-de-blocos", tr: "blok-oyunu", fr: "block-puzzle", de: "block-puzzle" },
+    blurb: {
+      en: "Drag blocks, fill lines, clear the pond.",
+      es: "Arrastra bloques, llena líneas y limpia el estanque.",
+      pt: "Arraste blocos, complete linhas e limpe a lagoa.",
+      tr: "Blokları sürükle, çizgileri doldur, göleti temizle.",
+      fr: "Glissez des blocs, remplissez des lignes, videz la mare.",
+      de: "Blöcke ziehen, Reihen füllen, den Teich leeren.",
     },
   },
   {
