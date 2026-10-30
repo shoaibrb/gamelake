@@ -223,6 +223,31 @@ const en: GuideSet = {
         ["Which languages are the clues in?", "English, Spanish, Portuguese, Turkish, French and German. Each version has its own words and clues, not translations."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Play Bubble Shooter free online: aim the launcher, bounce shots off the walls and match three bubbles of the same colour to pop them. Clear the whole pond before the ceiling pushes the bubbles past the line. No download, made for phones.",
+      howTo: [
+        "Drag (or hold) anywhere above the launcher to aim. The dotted line shows where your bubble will go, including one bounce off the wall. Let go to shoot.",
+        "Your bubble sticks where it touches another bubble or the ceiling. Join three or more of the same colour and they pop.",
+        "Bubbles that are no longer hanging from the ceiling fall off and score bonus points, so aim for the bubbles holding up big bunches.",
+        "Tap the launcher (or press Swap) to switch to the next bubble. You only get colours that are still on the board.",
+        "Every few shots the ceiling drops a row; the dots under the launcher count down. If a bubble crosses the line at the bottom, the game is over. Pop every bubble to win.",
+      ],
+      tips: [
+        "Look for shots that knock down whole bunches: popping three bubbles at the top of a hanging group can drop ten more.",
+        "Use the walls. A bank shot gets your bubble behind blockers and into gaps you can't reach straight on.",
+        "When the bubble in the launcher doesn't fit anywhere, swap it, or park it where its colour is already growing.",
+        "Keep the middle low: bubbles stacking down the centre reach the line first when the ceiling drops.",
+        "Every colour has its own symbol (heart, star, leaf, droplet, moon and flower), so you can match by shape too.",
+      ],
+      faq: [
+        ["How do you win at Bubble Shooter?", "Pop every bubble on the board before any of them crosses the line at the bottom. Aim for bubbles that hold up big groups: everything below them falls at once for bonus points."],
+        ["Is Bubble Shooter free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["What is the difference between Easy, Medium and Hard?", "Easy uses 4 colours, a full aim line that shows where the bubble will stick, and a slow ceiling. Medium adds a fifth colour and Hard a sixth, with a shorter aim line and a faster ceiling."],
+        ["Is there a daily Bubble Shooter level?", "Yes. The Daily level is the same for every player and changes at midnight, with its own leaderboard."],
+        ["Can colour-blind players play?", "Yes. Every bubble colour also carries its own symbol, so you can match bubbles by shape."],
+      ],
+    },
     snake: {
       intro:
         "The classic Snake game on a painted lake. Steer the snake, eat apples, berries and golden lotus flowers, and grow as long as you can without biting your own tail.",

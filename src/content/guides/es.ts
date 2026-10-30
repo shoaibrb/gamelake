@@ -223,6 +223,31 @@ const es: GuideSet = {
         ["¿En qué idiomas están las definiciones?", "En inglés, español, portugués, turco, francés y alemán. Cada versión tiene sus propias palabras y definiciones; no son traducciones."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Juega gratis a Bubble Shooter online: apunta, rebota en las paredes y junta tres burbujas del mismo color para explotarlas. Limpia todo el estanque antes de que el techo empuje las burbujas más allá de la línea. Sin descargas y pensado para el móvil.",
+      howTo: [
+        "Arrastra (o mantén pulsado) por encima del lanzador para apuntar. La línea de puntos muestra adónde irá la burbuja, con un rebote en la pared. Suelta para disparar.",
+        "La burbuja se pega donde toca otra burbuja o el techo. Junta tres o más del mismo color y explotan.",
+        "Las burbujas que ya no cuelgan del techo caen y dan puntos extra, así que apunta a las que sostienen grupos grandes.",
+        "Toca el lanzador (o el botón Cambiar) para usar la siguiente burbuja. Solo salen colores que siguen en el tablero.",
+        "Cada pocos disparos el techo baja una fila; los puntos bajo el lanzador hacen la cuenta atrás. Si una burbuja cruza la línea de abajo, pierdes. Explótalas todas para ganar.",
+      ],
+      tips: [
+        "Busca tiros que tiren grupos enteros: explotar tres burbujas arriba de un racimo puede hacer caer diez más.",
+        "Usa las paredes. Un tiro con rebote llega detrás de los bloqueos y a huecos a los que no llegas de frente.",
+        "Si la burbuja del lanzador no encaja en ningún sitio, cámbiala o déjala donde su color ya está creciendo.",
+        "Mantén bajo el centro: las burbujas que se acumulan en medio llegan antes a la línea cuando baja el techo.",
+        "Cada color tiene su propio símbolo (corazón, estrella, hoja, gota, luna y flor), así que también puedes guiarte por la forma.",
+      ],
+      faq: [
+        ["¿Cómo se gana en Bubble Shooter?", "Explota todas las burbujas antes de que alguna cruce la línea de abajo. Apunta a las burbujas que sostienen grupos grandes: todo lo que cuelga de ellas cae a la vez y suma puntos extra."],
+        ["¿Bubble Shooter es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
+        ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil usa 4 colores, una línea de puntería completa que muestra dónde se pegará la burbuja y un techo lento. Medio añade un quinto color y Difícil un sexto, con una línea más corta y un techo más rápido."],
+        ["¿Hay un nivel diario de burbujas?", "Sí. El nivel Diario es igual para todos los jugadores, cambia a medianoche y tiene su propia clasificación."],
+        ["¿Pueden jugar las personas daltónicas?", "Sí. Cada color de burbuja lleva además su propio símbolo, así que puedes juntarlas por la forma."],
+      ],
+    },
     snake: {
       intro:
         "El clásico juego de la serpiente, Snake, sobre un lago pintado. Guía a la serpiente, come manzanas, bayas y flores de loto doradas, y crece todo lo que puedas sin morderte la cola.",

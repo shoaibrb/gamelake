@@ -14,7 +14,8 @@ export type GameArt =
   | "freecell"
   | "mahjong"
   | "2048"
-  | "battleship";
+  | "battleship"
+  | "bubbleshooter";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -197,6 +198,22 @@ export const games: Game[] = [
       tr: "Kaydırarak yönlendir. Ne kadar uzayabilirsin?",
       fr: "Glissez pour tourner. Jusqu'où irez-vous ?",
       de: "Wische zum Lenken. Wie lang wirst du?",
+    },
+  },
+  {
+    id: "bubbleshooter",
+    art: "bubbleshooter",
+    category: "arcade",
+    daily: true,
+    name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter" },
+    slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter" },
+    blurb: {
+      en: "Aim, bounce and pop three of a colour.",
+      es: "Apunta, rebota y explota tres del mismo color.",
+      pt: "Mire, quique e estoure três da mesma cor.",
+      tr: "Nişan al, sektir, aynı renkten üçünü patlat.",
+      fr: "Visez, rebondissez, éclatez trois bulles pareilles.",
+      de: "Zielen, abprallen, drei gleiche platzen lassen.",
     },
   },
   {

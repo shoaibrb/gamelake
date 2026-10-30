@@ -223,6 +223,31 @@ const de: GuideSet = {
         ["In welchen Sprachen gibt es die Hinweise?", "Auf Deutsch, Englisch, Spanisch, Portugiesisch, Türkisch und Französisch. Jede Version hat eigene Wörter und Hinweise, keine Übersetzungen."],
       ],
     },
+    bubbleshooter: {
+      intro:
+        "Spiele Bubble Shooter kostenlos online: Zielen, über die Wände abprallen lassen und drei Blasen derselben Farbe verbinden, damit sie platzen. Räume den ganzen Teich leer, bevor die Decke die Blasen über die Linie drückt. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Ziehe (oder halte) über der Schleuder, um zu zielen. Die gepunktete Linie zeigt, wohin die Blase fliegt, einschließlich eines Abpralls an der Wand. Loslassen zum Schießen.",
+        "Die Blase bleibt dort hängen, wo sie eine andere Blase oder die Decke berührt. Drei oder mehr gleiche Farben platzen.",
+        "Blasen, die nicht mehr an der Decke hängen, fallen herunter und bringen Bonuspunkte. Ziele also auf die Blasen, an denen große Trauben hängen.",
+        "Tippe auf die Schleuder (oder auf Tauschen), um die nächste Blase zu nehmen. Es kommen nur Farben, die noch auf dem Feld sind.",
+        "Alle paar Schüsse sinkt die Decke um eine Reihe; die Punkte unter der Schleuder zählen herunter. Überquert eine Blase die Linie unten, ist das Spiel vorbei. Lass alle Blasen platzen, um zu gewinnen.",
+      ],
+      tips: [
+        "Suche Schüsse, die ganze Trauben abwerfen: Drei Blasen oben an einer Traube zum Platzen zu bringen, kann zehn weitere fallen lassen.",
+        "Nutze die Wände. Ein Bandenschuss kommt hinter Hindernisse und in Lücken, die du gerade nicht erreichst.",
+        "Passt die Blase in der Schleuder nirgends, tausche sie oder lege sie dort ab, wo ihre Farbe schon wächst.",
+        "Halte die Mitte niedrig: Blasen, die sich in der Mitte stapeln, erreichen die Linie zuerst, wenn die Decke sinkt.",
+        "Jede Farbe hat ihr eigenes Symbol (Herz, Stern, Blatt, Tropfen, Mond und Blume), du kannst also auch nach Form sortieren.",
+      ],
+      faq: [
+        ["Wie gewinnt man bei Bubble Shooter?", "Lass alle Blasen platzen, bevor eine davon die Linie unten überquert. Ziele auf Blasen, an denen große Gruppen hängen: Alles darunter fällt auf einmal herunter und bringt Bonuspunkte."],
+        ["Ist Bubble Shooter kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Was ist der Unterschied zwischen Leicht, Mittel und Schwer?", "Leicht hat 4 Farben, eine volle Ziellinie, die zeigt, wo die Blase hängen bleibt, und eine langsame Decke. Mittel bringt eine fünfte Farbe, Schwer eine sechste, mit kürzerer Ziellinie und schnellerer Decke."],
+        ["Gibt es ein tägliches Level?", "Ja. Das Tageslevel ist für alle gleich, wechselt um Mitternacht und hat eine eigene Bestenliste."],
+        ["Können farbenblinde Spieler mitspielen?", "Ja. Jede Blasenfarbe trägt zusätzlich ein eigenes Symbol, du kannst also nach Form verbinden."],
+      ],
+    },
     snake: {
       intro:
         "Das klassische Snake-Spiel auf einem gemalten See. Steuere die Schlange, friss Äpfel, Beeren und goldene Lotusblüten und werde so lang wie möglich, ohne dir in den eigenen Schwanz zu beißen.",
