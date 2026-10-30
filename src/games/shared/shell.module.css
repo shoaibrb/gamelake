@@ -123,3 +123,14 @@
   text-transform: uppercase;
   color: var(--splash-text);
 }
+/* Hop's "Teach me" explanation, right under the lake so it's in view with what it talks about */
+.lessonNote {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.45;
+}

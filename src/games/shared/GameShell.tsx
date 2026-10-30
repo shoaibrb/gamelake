@@ -66,6 +66,8 @@ type Props = {
   help: string;
   /** Tailored "How to play" steps; without them the page guide's steps are used. */
   coach?: CoachInfo;
+  /** "Teach me": Hop's explanation of the move he's highlighting, shown right under the lake. */
+  lesson?: string | null;
 };
 
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
@@ -291,6 +293,12 @@ export function GameShell(p: Props) {
           </div>
         )}
       </div>
+
+      {p.lesson && (
+        <p className={s.lessonNote} role="status">
+          <span aria-hidden="true">🐸</span> {p.lesson}
+        </p>
+      )}
 
       {p.below}
 
