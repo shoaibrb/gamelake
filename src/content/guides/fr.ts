@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const fr: GuideSet = {
   labels: { howToPlay: "Comment jouer", tips: "Astuces pour gagner", faq: "Questions fréquentes", controls: "Commandes", modes: "Modes de jeu" },
   games: {
+    mahjong: {
+      intro:
+        "Jouez au mahjong gratuit en ligne, sans téléchargement : le grand classique du Mahjong Solitaire, revisité par GameLake avec des tuiles lotus, nénuphar et carpe koï sur un lac au clair de lune. Chaque plateau est conçu pour pouvoir être entièrement vidé.",
+      howTo: [
+        "Videz le plateau en associant des paires de tuiles identiques.",
+        "Vous ne pouvez prendre qu'une tuile libre : rien ne doit la recouvrir, et son côté gauche ou son côté droit doit être dégagé.",
+        "Touchez une tuile libre, puis sa jumelle, et les deux disparaissent. N'importe quelle fleur s'associe à n'importe quelle autre fleur, et n'importe quelle saison à n'importe quelle saison.",
+        "Le mode Facile compte 72 tuiles et assombrit celles que vous ne pouvez pas encore prendre. Le mode Moyen en compte 108 et le mode Difficile 144, sans assombrissement.",
+        "Plus aucune paire possible ? Le bouton Mélanger redistribue les tuiles restantes sur un plateau qu'il est toujours possible de terminer.",
+      ],
+      tips: [
+        "Commencez par le haut et par les longues rangées : les tuiles du milieu d'une rangée restent bloquées le plus longtemps.",
+        "Si trois ou quatre tuiles identiques sont libres, réfléchissez avant de choisir : prenez la paire qui libère le plus de nouvelles tuiles.",
+        "Ne vous précipitez pas sur les paires faciles des bords si elles ne bloquent rien.",
+        "Enchaînez les paires rapidement pour déclencher un combo et gagner des points en plus.",
+      ],
+      faq: [
+        ["Tous les plateaux de Mahjong peuvent-ils être vidés ?", "Oui. Chaque plateau est créé en jouant une partie complète à l'envers : il existe donc toujours une solution. Mélanger les tuiles n'y change rien."],
+        ["Quelles tuiles puis-je associer ?", "Des tuiles identiques, par exemple deux 5 lotus. Les quatre fleurs s'associent toutes entre elles, tout comme les quatre saisons."],
+        ["Ce jeu de Mahjong est-il gratuit ?", "Oui. Jouez au mahjong gratuit dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+        ["Existe-t-il un mahjong du jour ?", "Oui. Le plateau Quotidien est le même pour tout le monde ce jour-là et possède son propre classement."],
+      ],
+    },
     solitaire: {
       intro:
         "Jouez au solitaire gratuitement en ligne : le Klondike classique, pensé pour le téléphone comme pour l'ordinateur. Chaque donne de GameLake a été vérifiée par un solveur, donc toutes les parties que vous lancez peuvent être gagnées.",

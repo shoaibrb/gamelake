@@ -12,6 +12,7 @@ import { Crossword } from "@/games/crossword/Crossword";
 import { Solitaire } from "@/games/solitaire/Solitaire";
 import { Spider } from "@/games/spider/Spider";
 import { FreeCell } from "@/games/freecell/FreeCell";
+import { Mahjong } from "@/games/mahjong/Mahjong";
 import { GameArt } from "./GameArt";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
@@ -118,6 +119,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 <Spider locale={locale} />
               ) : game.id === "freecell" ? (
                 <FreeCell locale={locale} />
+              ) : game.id === "mahjong" ? (
+                <Mahjong locale={locale} />
               ) : game.id === "crossword" ? (
                 <Crossword locale={locale} />
               ) : (

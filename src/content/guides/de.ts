@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const de: GuideSet = {
   labels: { howToPlay: "So wird gespielt", tips: "Tipps zum Gewinnen", faq: "Häufige Fragen", controls: "Steuerung", modes: "Spielmodi" },
   games: {
+    mahjong: {
+      intro:
+        "Mahjong kostenlos spielen, online und ohne Download: das klassische Mahjong-Solitaire zum Paare-Finden, mit GameLake-Twist. Lotus-, Seerosenblatt- und Koi-Steine liegen auf einem See im Mondlicht, und jedes Spielfeld ist so gebaut, dass es sich komplett abräumen lässt.",
+      howTo: [
+        "Räum das Spielfeld ab, indem du Paare aus gleichen Steinen bildest.",
+        "Du kannst nur freie Steine nehmen: Auf ihnen darf nichts liegen, und ihre linke oder rechte Seite muss frei sein.",
+        "Tippe einen freien Stein an und dann seinen Zwilling, schon verschwinden beide. Jede Blume passt zu jeder anderen Blume, jede Jahreszeit zu jeder Jahreszeit.",
+        "Leicht hat 72 Steine und dunkelt die Steine ab, die du noch nicht nehmen kannst. Mittel hat 108 Steine und Schwer 144, ohne Abdunkeln.",
+        "Keine Paare mehr übrig? Mischen verteilt die restlichen Steine neu, und zwar so, dass sich das Spielfeld immer noch lösen lässt.",
+      ],
+      tips: [
+        "Arbeite dich zuerst von oben und an den langen Reihen entlang vor. Steine in der Mitte einer Reihe bleiben am längsten blockiert.",
+        "Sind drei oder vier gleiche Steine frei, überleg kurz, bevor du wählst: Nimm das Paar, das die meisten neuen Steine freigibt.",
+        "Räum die einfachen Paare an den Rändern nicht zu früh ab, wenn sie gar nichts blockieren.",
+        "Findest du Paare schnell hintereinander, baust du eine Kombo auf und bekommst Extrapunkte.",
+      ],
+      faq: [
+        ["Lässt sich jedes Mahjong-Spielfeld abräumen?", "Ja. Jedes Spielfeld entsteht, indem eine komplette Partie rückwärts gespielt wird. Es gibt also immer einen Weg, es abzuräumen, und daran ändert auch Mischen nichts."],
+        ["Welche Steine kann ich paaren?", "Gleiche Steine, zum Beispiel zwei Lotus-5er. Die vier Blumen passen alle zueinander, die vier Jahreszeiten ebenso."],
+        ["Ist dieses Mahjong kostenlos?", "Ja. Du spielst Mahjong kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Gibt es ein tägliches Mahjong?", "Ja. Das Spielfeld im Modus Täglich ist an diesem Tag für alle gleich und hat eine eigene Bestenliste."],
+      ],
+    },
     solitaire: {
       intro:
         "Solitär kostenlos online spielen: der Kartenspiel-Klassiker Klondike, gemacht für Handy und Computer, ohne Download. Jedes Spiel auf GameLake wurde vorher von einem Solver geprüft, jede Partie, die du startest, ist also lösbar.",

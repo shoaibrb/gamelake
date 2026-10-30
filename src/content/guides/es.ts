@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    mahjong: {
+      intro:
+        "Juega al mahjong gratis online, sin descargas: el clásico Mahjong Solitario de emparejar fichas con un toque GameLake, con fichas de loto, nenúfar y koi sobre un lago a la luz de la luna. Todos los tableros están pensados para que se puedan despejar.",
+      howTo: [
+        "Despeja el tablero emparejando fichas idénticas de dos en dos.",
+        "Solo puedes elegir fichas libres: las que no tienen nada encima y tienen libre el lado izquierdo o el derecho.",
+        "Toca una ficha libre y luego su pareja, y desaparecen las dos. Cualquier flor empareja con cualquier otra flor, y cualquier estación con cualquier estación.",
+        "Fácil tiene 72 fichas y oscurece las que todavía no puedes coger. Medio tiene 108 y Difícil 144, sin oscurecer ninguna.",
+        "¿Te has quedado sin parejas? Mezclar recoloca las fichas que quedan en un tablero que todavía se puede terminar.",
+      ],
+      tips: [
+        "Empieza por arriba y por las filas largas: las fichas del centro de una fila son las que más tardan en quedar libres.",
+        "Si ves tres o cuatro fichas iguales libres, piénsalo antes de elegir: quédate con la pareja que libere más fichas nuevas.",
+        "No te precipites con las parejas fáciles de los bordes si no están bloqueando nada.",
+        "Si encadenas parejas rápido, una detrás de otra, haces un combo y ganas puntos extra.",
+      ],
+      faq: [
+        ["¿Se pueden despejar todos los tableros de Mahjong?", "Sí. Cada tablero se crea jugando una partida completa al revés, así que siempre hay una forma de despejarlo. Al mezclar, eso se sigue cumpliendo."],
+        ["¿Qué fichas puedo emparejar?", "Fichas idénticas, como dos 5 de loto. Las cuatro flores emparejan entre sí, y las cuatro estaciones también."],
+        ["¿Este Mahjong es gratis?", "Sí. Juega al mahjong gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin crear una cuenta."],
+        ["¿Hay un Mahjong diario?", "Sí. El tablero Diario es el mismo para todos ese día y tiene su propia clasificación."],
+      ],
+    },
     solitaire: {
       intro:
         "Juega gratis online al Solitario clásico (Klondike), pensado para el móvil y el ordenador, sin descargas. Un programa ha comprobado cada reparto de GameLake, así que todas las partidas que empieces se pueden ganar.",

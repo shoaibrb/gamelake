@@ -3,6 +3,29 @@ import type { GuideSet } from "./types";
 const tr: GuideSet = {
   labels: { howToPlay: "Nasıl oynanır?", tips: "Kazanma taktikleri", faq: "Sık sorulan sorular", controls: "Kontroller", modes: "Modlar" },
   games: {
+    mahjong: {
+      intro:
+        "Taş eşleştirmeli klasik bulmaca Mahjong Solitaire'i GameLake yorumuyla ücretsiz oyna: ay ışığındaki bir gölde lotus, nilüfer yaprağı ve koi balığı taşları. İndirme yok; her tahta temizlenebilecek şekilde hazırlanıyor.",
+      howTo: [
+        "Aynı olan taşları ikişer ikişer eşleştirerek tahtayı temizle.",
+        "Yalnızca serbest taşları seçebilirsin: üstünde hiçbir şey olmayan ve sol ya da sağ yanı açık olan taşlar.",
+        "Serbest bir taşa, sonra da eşine dokun; ikisi birden kaybolur. Her çiçek herhangi bir çiçekle, her mevsim de herhangi bir mevsimle eşleşir.",
+        "Kolay modda 72 taş var ve henüz seçemeyeceğin taşlar soluk görünür. Orta modda 108, Zor modda 144 taş var ve soluklaştırma yok.",
+        "Eşleşecek taş kalmadı mı? Karıştır, kalan taşları yine bitirilebilecek bir tahtaya dönüştürür.",
+      ],
+      tips: [
+        "Önce üstten ve uzun sıralardan başla; bir sıranın ortasındaki taşlar en uzun süre kapalı kalır.",
+        "Üç ya da dört aynı taş serbestse seçmeden önce düşün: en çok yeni taşı açacak çifti seç.",
+        "Kenarlardaki kolay çiftler hiçbir şeyi tutmuyorsa onları erkenden harcama.",
+        "Çiftleri art arda hızlıca eşleştirirsen kombo yapar, ekstra puan kazanırsın.",
+      ],
+      faq: [
+        ["Her Mahjong tahtası temizlenebilir mi?", "Evet. Her tahta, eksiksiz bir oyun tersten oynanarak oluşturuluyor, yani temizlemenin her zaman bir yolu var. Karıştırınca da bu değişmiyor."],
+        ["Hangi taşları eşleştirebilirim?", "Aynı taşları; örneğin iki lotus 5'i. Dört çiçek kendi aralarında eşleşir, dört mevsim de öyle."],
+        ["Bu Mahjong oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz mahjong oyna."],
+        ["Günlük Mahjong var mı?", "Var. Günlük tahta o gün herkes için aynıdır ve kendine ait bir liderlik tablosu vardır."],
+      ],
+    },
     solitaire: {
       intro:
         "Klasik Klondike kart oyunu Solitaire'i telefonda ve bilgisayarda ücretsiz oyna. GameLake'teki her dağıtım önceden bir çözücüyle kontrol edildi, yani başlattığın her oyun kazanılabilir.",
