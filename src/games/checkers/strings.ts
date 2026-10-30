@@ -1,0 +1,351 @@
+import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
+
+export type CheckersStrings = {
+  board: string;
+  help: string;
+  green: string;
+  wood: string;
+  greenTurn: string;
+  woodTurn: string;
+  greenWins: string;
+  woodWins: string;
+  /** Tapped a piece that can't move because another piece has to jump. */
+  mustJump: string;
+  /** Hop reacts to a multi-jump against him. */
+  ouch: (n: number) => string;
+  /** Hop pulls off a multi-jump. */
+  combo: (n: number) => string;
+  crownYou: string;
+  crownHop: string;
+  crowned: string;
+  reason: Record<"captured" | "blocked" | "quiet" | "repeat", string>;
+  /** Name for the other side in Teach me ("Hop", or "your opponent" in 2-player), used as a subject. */
+  opp: { hop: string; friend: string };
+  teach: Record<LessonKind, (o: string, n: number) => string>;
+};
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export const checkersStrings: Record<Locale, CheckersStrings> = {
+  en: {
+    board: "Checkers board",
+    help: "Tap or drag a lily pad to a glowing square. We play the classic 8×8 rules: men move diagonally forward, jumps are a must, kings move both ways.",
+    green: "Green",
+    wood: "Wood",
+    greenTurn: "Green's turn",
+    woodTurn: "Wood's turn",
+    greenWins: "Green wins!",
+    woodWins: "Wood wins!",
+    mustJump:
+      "You have to jump! In checkers a capture is a must, so one of the glowing pieces has to take.",
+    ouch: (n) => (n >= 3 ? "A triple jump?! Ouch!" : "A double jump! Ouch!"),
+    combo: (n) => (n >= 3 ? "Triple jump! Ribbit!" : "Double jump! Hehe!"),
+    crownYou: "Uh oh, you got a king! It can move backward now.",
+    crownHop: "Crown me! Now I can hop both ways.",
+    crowned: "Crowned! A king moves both ways.",
+    reason: {
+      captured: "Every piece was captured",
+      blocked: "No moves left",
+      quiet: "40 moves each without a capture",
+      repeat: "The same position came up three times",
+    },
+    opp: { hop: "Hop", friend: "your opponent" },
+    teach: {
+      multi: (_, n) =>
+        `Jump with this piece: you must capture anyway, and this one takes ${n} pieces in a row!`,
+      onlyJump: () =>
+        "You have to capture when you can, and this is your only jump. Take it!",
+      jumpSetup: () =>
+        "Captures are a must. This jump lands safely and sets up another jump next turn.",
+      jumpSafe: (o) =>
+        `Captures are a must. Take this one: it lands where ${o} can't jump you back.`,
+      jump: () =>
+        "Captures are a must. Of all your jumps, this one works out best.",
+      crown: () =>
+        "Move here to get crowned! A king can move backward as well as forward.",
+      trade: (o) =>
+        `Offer a trade: ${o} must jump this piece, and then you jump right back.`,
+      escape: () =>
+        "This piece was in danger. Moving it here gets it out of reach.",
+      block: (o) =>
+        `${cap(o)} was about to jump one of your pieces. This move closes the gap.`,
+      threat: () =>
+        "This move is safe, and next turn it threatens to jump one of the other side's pieces.",
+      backRow: (o) =>
+        `Keep your back row at home so ${o} can't crown. Move this piece instead: it's safe.`,
+      edge: () =>
+        "Move toward the edge: a piece on the side of the board can't be jumped.",
+      king: () =>
+        "Bring your king after the other side's pieces. Kings are the best hunters because they move both ways.",
+      safe: () =>
+        "This move is safe: nothing can jump it, and it inches toward the far side to crown.",
+    },
+  },
+  es: {
+    board: "Tablero de damas",
+    help: "Toca o arrastra un nenúfar a una casilla brillante. Jugamos con las reglas clásicas de 8×8 (damas inglesas): los peones avanzan en diagonal, comer es obligatorio y las damas van en ambas direcciones, de una casilla en una.",
+    green: "Verdes",
+    wood: "Madera",
+    greenTurn: "Turno de las verdes",
+    woodTurn: "Turno de la madera",
+    greenWins: "¡Ganan las verdes!",
+    woodWins: "¡Gana la madera!",
+    mustJump:
+      "¡Tienes que comer! En las damas capturar es obligatorio, así que una de las fichas brillantes debe saltar.",
+    ouch: (n) =>
+      n >= 3 ? "¡¿Un salto triple?! ¡Ay!" : "¡Un salto doble! ¡Ay!",
+    combo: (n) => (n >= 3 ? "¡Salto triple! ¡Croac!" : "¡Salto doble! ¡Jeje!"),
+    crownYou: "¡Uy, ya tienes una dama! Ahora puede ir hacia atrás.",
+    crownHop: "¡Coróname! Ahora salto en las dos direcciones.",
+    crowned: "¡Coronada! Una dama se mueve en ambas direcciones.",
+    reason: {
+      captured: "Todas las fichas fueron capturadas",
+      blocked: "No quedan movimientos",
+      quiet: "40 jugadas cada uno sin capturas",
+      repeat: "La misma posición se repitió tres veces",
+    },
+    opp: { hop: "Hop", friend: "tu rival" },
+    teach: {
+      multi: (_, n) =>
+        `Salta con esta ficha: tienes que comer de todos modos, ¡y esta se lleva ${n} fichas seguidas!`,
+      onlyJump: () =>
+        "Comer es obligatorio cuando puedes, y este es tu único salto. ¡Hazlo!",
+      jumpSetup: () =>
+        "Comer es obligatorio. Este salto cae en un lugar seguro y prepara otro salto para el próximo turno.",
+      jumpSafe: (o) =>
+        `Comer es obligatorio. Elige este: cae donde ${o} no puede comerte de vuelta.`,
+      jump: () =>
+        "Comer es obligatorio. De todos tus saltos, este es el que mejor sale.",
+      crown: () =>
+        "¡Muévete aquí para coronar! Una dama puede ir hacia atrás y hacia delante.",
+      trade: (o) =>
+        `Ofrece un cambio: ${o} tiene que comer esta ficha y luego tú comes de vuelta.`,
+      escape: () =>
+        "Esta ficha estaba en peligro. Aquí queda fuera de alcance.",
+      block: (o) =>
+        `${cap(o)} estaba a punto de comer una de tus fichas. Este movimiento cierra el hueco.`,
+      threat: () =>
+        "Este movimiento es seguro y amenaza con comer una ficha rival en el próximo turno.",
+      backRow: (o) =>
+        `Deja tu última fila en casa para que ${o} no pueda coronar. Mueve esta ficha: aquí está a salvo.`,
+      edge: () =>
+        "Muévete hacia el borde: una ficha en el lateral no se puede comer.",
+      king: () =>
+        "Lleva tu dama a por las fichas rivales. Las damas son las mejores cazadoras porque van en ambas direcciones.",
+      safe: () =>
+        "Este movimiento es seguro: nadie puede comerla y avanza un poco hacia la coronación.",
+    },
+  },
+  pt: {
+    board: "Tabuleiro de damas",
+    help: "Toque ou arraste uma vitória-régia até uma casa brilhante. Jogamos as regras clássicas 8×8 (damas inglesas): as pedras andam na diagonal para a frente, capturar é obrigatório e as damas andam uma casa para os dois lados.",
+    green: "Verdes",
+    wood: "Madeira",
+    greenTurn: "Vez das verdes",
+    woodTurn: "Vez da madeira",
+    greenWins: "As verdes venceram!",
+    woodWins: "A madeira venceu!",
+    mustJump:
+      "Você tem que capturar! Nas damas a captura é obrigatória, então uma das peças brilhantes precisa comer.",
+    ouch: (n) => (n >= 3 ? "Captura tripla?! Ai!" : "Captura dupla! Ai!"),
+    combo: (n) => (n >= 3 ? "Captura tripla! Croac!" : "Captura dupla! Hehe!"),
+    crownYou: "Opa, você fez uma dama! Agora ela anda para trás também.",
+    crownHop: "Virei dama! Agora pulo para os dois lados.",
+    crowned: "Virou dama! A dama anda para os dois lados.",
+    reason: {
+      captured: "Todas as peças foram capturadas",
+      blocked: "Sem lances possíveis",
+      quiet: "40 lances de cada lado sem captura",
+      repeat: "A mesma posição se repetiu três vezes",
+    },
+    opp: { hop: "o Hop", friend: "o adversário" },
+    teach: {
+      multi: (_, n) =>
+        `Pule com esta peça: a captura é obrigatória mesmo, e esta leva ${n} peças seguidas!`,
+      onlyJump: () =>
+        "Capturar é obrigatório quando dá, e este é o seu único salto. Vai!",
+      jumpSetup: () =>
+        "Capturar é obrigatório. Este salto cai num lugar seguro e prepara outra captura no próximo lance.",
+      jumpSafe: (o) =>
+        `Capturar é obrigatório. Escolha este: cai onde ${o} não consegue comer de volta.`,
+      jump: () =>
+        "Capturar é obrigatório. De todos os seus saltos, este é o melhor.",
+      crown: () =>
+        "Ande até aqui para virar dama! A dama anda para trás e para a frente.",
+      trade: (o) =>
+        `Ofereça uma troca: ${o} é obrigado a comer esta peça, e aí você come de volta.`,
+      escape: () =>
+        "Esta peça estava em perigo. Aqui ela fica fora de alcance.",
+      block: (o) =>
+        `${cap(o)} ia comer uma das suas peças. Este lance fecha o buraco.`,
+      threat: () =>
+        "Este lance é seguro e ameaça comer uma peça do outro lado no próximo lance.",
+      backRow: (o) =>
+        `Deixe sua última fila em casa para que ${o} não vire dama. Mexa esta peça: aqui ela está segura.`,
+      edge: () =>
+        "Vá para a borda: uma peça na lateral do tabuleiro não pode ser comida.",
+      king: () =>
+        "Leve sua dama atrás das peças do outro lado. Damas são ótimas caçadoras porque andam para os dois lados.",
+      safe: () =>
+        "Este lance é seguro: ninguém consegue comer a peça, e ela avança rumo à coroação.",
+    },
+  },
+  tr: {
+    board: "Dama tahtası",
+    help: "Bir nilüferi parlayan kareye dokunarak ya da sürükleyerek taşı. Klasik 8×8 (Amerikan dama) kurallarıyla oynuyoruz: taşlar çapraz ileri gider, almak zorunludur, damalar iki yöne birer kare gider.",
+    green: "Yeşil",
+    wood: "Ahşap",
+    greenTurn: "Sıra yeşilde",
+    woodTurn: "Sıra ahşapta",
+    greenWins: "Yeşil kazandı!",
+    woodWins: "Ahşap kazandı!",
+    mustJump:
+      "Taş almak zorundasın! Damada almak zorunludur, bu yüzden parlayan taşlardan biri almalı.",
+    ouch: (n) => (n >= 3 ? "Üçlü atlama mı?! Ah!" : "Çifte atlama! Ah!"),
+    combo: (n) => (n >= 3 ? "Üçlü atlama! Vrak!" : "Çifte atlama! Hehe!"),
+    crownYou: "Eyvah, dama çıkardın! Artık geri de gidebilir.",
+    crownHop: "Dama oldum! Artık iki yöne de zıplarım.",
+    crowned: "Dama oldu! Dama iki yöne de gider.",
+    reason: {
+      captured: "Bütün taşlar alındı",
+      blocked: "Oynanacak hamle kalmadı",
+      quiet: "Taş alınmadan 40'ar hamle",
+      repeat: "Aynı konum üç kez tekrarlandı",
+    },
+    opp: { hop: "Hop", friend: "rakibin" },
+    teach: {
+      multi: (_, n) =>
+        `Bu taşla atla: zaten almak zorundasın ve bu hamle art arda ${n} taş alıyor!`,
+      onlyJump: () => "Alabiliyorsan almak zorundasın ve tek atlaman bu. Hadi!",
+      jumpSetup: () =>
+        "Almak zorunlu. Bu atlama güvenli bir kareye iner ve bir sonraki tura yeni bir alma hazırlar.",
+      jumpSafe: () => "Almak zorunlu. Bunu seç: indiği yerde geri alınamaz.",
+      jump: () => "Almak zorunlu. Bütün atlamaların arasında en iyisi bu.",
+      crown: () =>
+        "Dama olmak için buraya git! Dama hem ileri hem geri gidebilir.",
+      trade: (o) =>
+        `Takas teklif et: ${o} bu taşı almak zorunda, sonra sen hemen geri alırsın.`,
+      escape: () => "Bu taş tehlikedeydi. Burada artık alınamaz.",
+      block: (o) =>
+        `${cap(o)} senin taşlarından birini almak üzereydi. Bu hamle boşluğu kapatır.`,
+      threat: () =>
+        "Bu hamle güvenli ve bir sonraki turda karşı tarafın bir taşını almayı tehdit eder.",
+      backRow: (o) =>
+        `Arka sıranı yerinde tut ki ${o} dama çıkaramasın. Bunun yerine bu taşı oyna: burada güvende.`,
+      edge: () => "Kenara doğru git: tahtanın kenarındaki taş alınamaz.",
+      king: () =>
+        "Damanı karşı tarafın taşlarına doğru götür. Damalar iki yöne gittiği için en iyi avcılardır.",
+      safe: () =>
+        "Bu hamle güvenli: hiçbir taş onu alamaz ve dama olmak için biraz daha ilerler.",
+    },
+  },
+  fr: {
+    board: "Damier",
+    help: "Touchez ou faites glisser un nénuphar vers une case lumineuse. On joue les règles classiques sur 8×8 (dames anglaises) : les pions avancent en diagonale, la prise est obligatoire, les dames vont dans les deux sens, case par case.",
+    green: "Verts",
+    wood: "Bois",
+    greenTurn: "Aux verts",
+    woodTurn: "Au bois",
+    greenWins: "Les verts gagnent !",
+    woodWins: "Le bois gagne !",
+    mustJump:
+      "Vous devez prendre ! Aux dames la prise est obligatoire, donc une des pièces lumineuses doit sauter.",
+    ouch: (n) =>
+      n >= 3 ? "Une rafle triple ?! Aïe !" : "Une prise double ! Aïe !",
+    combo: (n) => (n >= 3 ? "Rafle triple ! Croâ !" : "Prise double ! Hihi !"),
+    crownYou: "Oh oh, vous avez une dame ! Elle peut reculer maintenant.",
+    crownHop: "Je suis dame ! Je saute dans les deux sens.",
+    crowned: "Dame ! Elle se déplace dans les deux sens.",
+    reason: {
+      captured: "Toutes les pièces ont été prises",
+      blocked: "Plus aucun coup possible",
+      quiet: "40 coups chacun sans prise",
+      repeat: "La même position est revenue trois fois",
+    },
+    opp: { hop: "Hop", friend: "l'adversaire" },
+    teach: {
+      multi: (_, n) =>
+        `Sautez avec ce pion : la prise est obligatoire de toute façon, et celle-ci rafle ${n} pièces d'un coup !`,
+      onlyJump: () =>
+        "La prise est obligatoire quand elle est possible, et c'est votre seul saut. Allez-y !",
+      jumpSetup: () =>
+        "La prise est obligatoire. Ce saut atterrit en sécurité et prépare une autre prise au tour suivant.",
+      jumpSafe: (o) =>
+        `La prise est obligatoire. Prenez celle-ci : elle atterrit là où ${o} ne peut pas reprendre.`,
+      jump: () =>
+        "La prise est obligatoire. De tous vos sauts, c'est celui-ci le meilleur.",
+      crown: () =>
+        "Allez ici pour être couronné ! Une dame peut reculer comme avancer.",
+      trade: (o) =>
+        `Proposez un échange : ${o} doit prendre ce pion, puis vous reprenez aussitôt.`,
+      escape: () => "Ce pion était en danger. Ici, il est hors de portée.",
+      block: (o) =>
+        `${cap(o)} allait prendre un de vos pions. Ce coup bouche le trou.`,
+      threat: () =>
+        "Ce coup est sûr et menace de prendre une pièce adverse au tour suivant.",
+      backRow: (o) =>
+        `Gardez votre dernière rangée à la maison pour que ${o} ne puisse pas aller à dame. Jouez plutôt ce pion : il est en sécurité.`,
+      edge: () =>
+        "Allez vers le bord : un pion sur le côté du damier ne peut pas être pris.",
+      king: () =>
+        "Envoyez votre dame chasser les pièces adverses. Les dames sont les meilleures chasseuses car elles vont dans les deux sens.",
+      safe: () =>
+        "Ce coup est sûr : rien ne peut le prendre, et il avance vers la dame.",
+    },
+  },
+  de: {
+    board: "Damebrett",
+    help: "Tippe oder ziehe ein Seerosenblatt auf ein leuchtendes Feld. Wir spielen die klassischen 8×8-Regeln (englische Dame): Steine ziehen schräg vorwärts, Schlagen ist Pflicht, Damen ziehen ein Feld in beide Richtungen.",
+    green: "Grün",
+    wood: "Holz",
+    greenTurn: "Grün ist dran",
+    woodTurn: "Holz ist dran",
+    greenWins: "Grün gewinnt!",
+    woodWins: "Holz gewinnt!",
+    mustJump:
+      "Du musst schlagen! Bei Dame ist Schlagen Pflicht, also muss einer der leuchtenden Steine springen.",
+    ouch: (n) =>
+      n >= 3 ? "Ein Dreifachsprung?! Autsch!" : "Ein Doppelsprung! Autsch!",
+    combo: (n) => (n >= 3 ? "Dreifachsprung! Quak!" : "Doppelsprung! Hehe!"),
+    crownYou: "Oh oh, du hast eine Dame! Die kann jetzt auch rückwärts.",
+    crownHop: "Ich bin Dame! Jetzt hüpfe ich in beide Richtungen.",
+    crowned: "Dame! Sie zieht in beide Richtungen.",
+    reason: {
+      captured: "Alle Steine wurden geschlagen",
+      blocked: "Keine Züge mehr möglich",
+      quiet: "40 Züge pro Seite ohne Schlagen",
+      repeat: "Dieselbe Stellung kam dreimal vor",
+    },
+    opp: { hop: "Hop", friend: "dein Gegner" },
+    teach: {
+      multi: (_, n) =>
+        `Spring mit diesem Stein: Schlagen ist sowieso Pflicht, und so holst du ${n} Steine auf einmal!`,
+      onlyJump: () =>
+        "Schlagen ist Pflicht, wenn es geht, und das ist dein einziger Sprung. Los!",
+      jumpSetup: () =>
+        "Schlagen ist Pflicht. Dieser Sprung landet sicher und bereitet den nächsten Sprung vor.",
+      jumpSafe: (o) =>
+        `Schlagen ist Pflicht. Nimm diesen: Er landet dort, wo ${o} nicht zurückschlagen kann.`,
+      jump: () =>
+        "Schlagen ist Pflicht. Von all deinen Sprüngen ist dieser der beste.",
+      crown: () =>
+        "Zieh hierher und werde zur Dame! Eine Dame darf vorwärts und rückwärts ziehen.",
+      trade: (o) =>
+        `Biete einen Tausch an: ${o} muss diesen Stein schlagen, und dann schlägst du sofort zurück.`,
+      escape: () => "Dieser Stein war in Gefahr. Hier ist er außer Reichweite.",
+      block: (o) =>
+        `${cap(o)} wollte gerade einen deiner Steine schlagen. Dieser Zug schließt die Lücke.`,
+      threat: () =>
+        "Dieser Zug ist sicher und droht, im nächsten Zug einen Stein der anderen Seite zu schlagen.",
+      backRow: (o) =>
+        `Lass deine hintere Reihe zu Hause, damit ${o} keine Dame bekommt. Zieh lieber diesen Stein: Er steht sicher.`,
+      edge: () =>
+        "Zieh zum Rand: Ein Stein am Brettrand kann nicht geschlagen werden.",
+      king: () =>
+        "Schick deine Dame auf die Jagd nach den anderen Steinen. Damen jagen am besten, weil sie in beide Richtungen ziehen.",
+      safe: () =>
+        "Dieser Zug ist sicher: Nichts kann ihn schlagen, und er rückt näher an die Damenreihe.",
+    },
+  },
+};

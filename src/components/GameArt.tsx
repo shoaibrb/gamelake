@@ -40,6 +40,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "tictactoe" && <TicTacToe />}
       {art === "wordsearch" && <WordSearch />}
       {art === "connect4" && <Connect4 />}
+      {art === "checkers" && <Checkers />}
     </svg>
   );
 }
@@ -294,6 +295,61 @@ function Chess() {
         stroke={N}
         strokeWidth="1.5"
       />
+    </>
+  );
+}
+
+function Checkers() {
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      {[0, 1, 2, 3, 4].map((c) =>
+        [0, 1].map((r) => (
+          <rect
+            key={`${c}-${r}`}
+            x={c * 20}
+            y={64 + r * 18}
+            width="20"
+            height="18"
+            fill={(c + r) % 2 ? "#17707F" : "#D2A46B"}
+          />
+        )),
+      )}
+      <ellipse cx="34" cy="60" rx="17" ry="6" fill={N} opacity=".25" />
+      <ellipse cx="34" cy="55" rx="17" ry="7" fill="#2F8A3A" />
+      <path
+        d="M34 50 L37 41.5 A17 9 0 1 1 31 41.5 Z"
+        fill={L}
+        stroke={N}
+        strokeWidth="1.5"
+      />
+      <ellipse cx="66" cy="48" rx="17" ry="7" fill="#45250F" />
+      <ellipse
+        cx="66"
+        cy="43"
+        rx="17"
+        ry="8"
+        fill="#8A5530"
+        stroke={N}
+        strokeWidth="1.5"
+      />
+      <ellipse
+        cx="66"
+        cy="43"
+        rx="10"
+        ry="4.5"
+        fill="none"
+        stroke="#45250F"
+        strokeWidth="1"
+      />
+      <path
+        d="M56 38 L54 22 L61 29 L66 18 L71 29 L78 22 L76 38 Z"
+        fill={Y}
+        stroke={N}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="66" cy="18" r="2.4" fill={P} stroke={N} strokeWidth="1" />
     </>
   );
 }

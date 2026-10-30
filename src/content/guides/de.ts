@@ -308,6 +308,35 @@ const de: GuideSet = {
         ["Ist dieses Schachspiel kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Download und ohne Konto."],
       ],
     },
+    checkers: {
+      intro:
+        "Spiele Dame online kostenlos gegen Hop den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen.",
+      howTo: [
+        "Du spielst die grünen Seerosenblätter unten und fängst an; Hop spielt die dunklen Holzscheiben. Die Steine stehen nur auf den Wasserfeldern.",
+        "Tippe einen Stein an und dann ein leuchtendes Feld, oder ziehe ihn einfach. Ein normaler Stein zieht ein Feld schräg nach vorn.",
+        "Spring schräg über einen gegnerischen Stein auf das leere Feld dahinter, um ihn zu schlagen. Wenn du schlagen kannst, musst du, und du springst weiter, solange es geht. Steine, die schlagen müssen, bekommen einen gestrichelten orangen Ring.",
+        "Erreicht ein Stein die letzte Reihe, wird er zur Dame. Damen ziehen und schlagen schräg vorwärts und rückwärts, jeweils ein Feld.",
+        "Hinweis: In Deutschland spielt man oft mit fliegender Dame und Steinen, die rückwärts schlagen dürfen. Hier gelten die klassischen 8×8-Regeln: Steine schlagen nur vorwärts, die Dame zieht ein Feld.",
+        "Gewonnen hat, wer alle gegnerischen Steine schlägt oder den Gegner zugunfähig macht. 40 Züge pro Seite ohne Schlagen oder dreimal dieselbe Stellung ist Remis.",
+      ],
+      tips: [
+        "Halte deine hintere Reihe so lange wie möglich besetzt: Dann kann Hop keine Dame bekommen.",
+        "Steine am Rand können nicht geschlagen werden, sie sind sichere Trittsteine.",
+        "Prüfe vor jedem Zug, ob dein Stein danach schräg vor einem gegnerischen Stein mit leerem Feld dahinter steht.",
+        "Nutze die Schlagpflicht: Biete einen Stein an, damit Hop schlagen muss, und bereite dir einen Doppelsprung vor.",
+        "Wenn du vorn liegst, tausche Stein gegen Stein: Mit weniger Steinen zählt dein Vorsprung mehr.",
+        "Nicht weiter? Tippe auf Zeig's mir, dann markiert Hop einen guten Zug und erklärt ihn.",
+      ],
+      faq: [
+        ["Wie funktioniert Dame?", "Hier beginnt jeder mit 12 Steinen auf den dunklen Feldern eines 8×8-Bretts. Steine ziehen schräg nach vorn und schlagen, indem sie über einen gegnerischen Stein springen. Schlagen ist Pflicht, Mehrfachsprünge sind erlaubt, und ein Stein auf der letzten Reihe wird zur Dame, die auch rückwärts zieht. Wer keine Steine oder Züge mehr hat, verliert."],
+        ["Herrscht bei Dame Schlagpflicht?", "Ja. Wenn du schlagen kannst, musst du. Gibt es mehrere Möglichkeiten, darfst du wählen, aber du musst alle Sprünge der Kette ausführen."],
+        ["Was ist anders als bei der deutschen oder internationalen Dame?", "Hier gelten die englischen 8×8-Regeln: Steine schlagen nur vorwärts, die Dame zieht nur ein Feld weit, und man muss nicht den längsten Schlag wählen. Internationale Dame wird auf 10×10 Feldern mit fliegenden Damen gespielt."],
+        ["Wie gewinnt man bei Dame?", "Schlage alle gegnerischen Steine oder blockiere sie. Schütze deine hintere Reihe, vermeide Lücken für Doppelsprünge und versuche früh eine Dame zu bekommen."],
+        ["Kann ich Dame gegen den Computer spielen?", "Ja. Hop spielt auf Leicht, Mittel und Schwer. Leicht ist ideal zum Lernen, Schwer rechnet viele Züge voraus."],
+        ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler und spielt abwechselnd am selben Handy, Tablet oder Computer."],
+        ["Ist das Spiel kostenlos?", "Ja. Kostenlos im Browser, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

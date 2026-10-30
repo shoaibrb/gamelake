@@ -308,6 +308,35 @@ const es: GuideSet = {
         ["¿Este juego de ajedrez es gratis?", "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."],
       ],
     },
+    checkers: {
+      intro:
+        "Juega a las damas online gratis contra Hop, la rana, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación.",
+      howTo: [
+        "Tú juegas con los nenúfares verdes de abajo y empiezas; Hop juega con las fichas de madera. Las fichas solo se colocan en las casillas de agua.",
+        "Toca una ficha y luego una casilla brillante, o arrástrala. Un peón avanza una casilla en diagonal hacia delante.",
+        "Salta en diagonal sobre una ficha rival hasta la casilla vacía de detrás para comerla. Si puedes comer, es obligatorio, y sigues saltando mientras puedas. Las fichas que deben comer llevan un aro naranja discontinuo.",
+        "Al llegar a la última fila, tu ficha corona y se convierte en dama, que avanza y retrocede en diagonal de una casilla en una.",
+        "Ojo: en España y Latinoamérica es habitual que la dama vuele varias casillas y que haya que comer el máximo de fichas. Aquí jugamos las reglas clásicas inglesas de 8×8: la dama mueve una casilla y puedes elegir cualquier captura.",
+        "Gana quien come todas las fichas rivales o deja al otro sin movimientos. 40 jugadas cada uno sin capturas, o la misma posición tres veces, es empate.",
+      ],
+      tips: [
+        "Mantén tu última fila ocupada el mayor tiempo posible: así Hop no puede coronar.",
+        "Las fichas de los laterales no se pueden comer, son un refugio seguro.",
+        "Antes de mover, mira si tu ficha queda con una rival delante en diagonal y una casilla vacía detrás.",
+        "Aprovecha la captura obligatoria: entrega una ficha para que Hop tenga que comer y prepárate un salto doble.",
+        "Si vas ganando, cambia fichas una por una: con menos fichas tu ventaja pesa más.",
+        "¿Atascado? Pulsa Enséñame y Hop te marca una buena jugada y te explica por qué.",
+      ],
+      faq: [
+        ["¿Cuáles son las reglas de las damas?", "Cada jugador empieza con 12 fichas en las casillas oscuras de un tablero de 8×8. Las fichas avanzan en diagonal y comen saltando sobre una rival. Comer es obligatorio, se puede encadenar saltos y la ficha que llega al final corona como dama, que también va hacia atrás. Gana quien deja al rival sin fichas o sin movimientos."],
+        ["¿Es obligatorio comer en las damas?", "Sí. Si puedes comer, debes hacerlo. Si hay varias capturas puedes elegir cuál, pero debes completar todos los saltos."],
+        ["¿En qué se diferencian de las damas españolas o internacionales?", "Aquí jugamos las reglas clásicas inglesas de 8×8: los peones solo comen hacia delante, la dama se mueve de una casilla en una y no es obligatorio elegir la captura más larga. Las damas internacionales usan un tablero de 10×10."],
+        ["¿Cómo se gana a las damas?", "Come todas las fichas del rival o bloquéalas para que no puedan moverse. Protege tu última fila, evita huecos que permitan saltos dobles y busca coronar pronto."],
+        ["¿Puedo jugar a las damas contra la computadora?", "Sí. Hop juega en Fácil, Medio y Difícil. Fácil es ideal para aprender y Difícil piensa muchas jugadas por delante."],
+        ["¿Se puede jugar entre dos personas?", "Sí. Elige 2 jugadores y túrnense en el mismo móvil, tableta u ordenador."],
+        ["¿Es gratis?", "Sí. Es gratis en el navegador, sin descargas ni registro."],
+      ],
+    },
   },
 };
 
