@@ -168,7 +168,7 @@ const tr: GuideSet = {
         "9×9'luk tabloyu, her satırda, her sütunda ve her 3×3'lük kutuda 1'den 9'a kadar her sayı yalnızca bir kez olacak şekilde doldur.",
         "Bir kareye dokun, sonra yerleştirmek istediğin sayıya dokun. Bilgisayarda ok tuşlarını ve 1–9 tuşlarını da kullanabilirsin.",
         "Düşünürken olası sayıları kenara yazmak için Notlar'ı aç.",
-        "Yanlış bir sayı bir canına mal olur; toplam üç canın var. İpuçları cevabı doğrudan yazmak yerine bir sonraki mantıklı adımı açıklar.",
+        "Yanlış bir sayı bir canına mal olur; toplam üç canın var. Takıldın mı? Öğret'e dokun: Hop bakman gereken sayıları işaretler, doldurman gereken kareyi parlatır ve nedenini anlatır; böylece sadece cevabı almak yerine yöntemi öğrenirsin.",
       ],
       tips: [
         "Önce 1'den 9'a her sayıyı kutular boyunca tek tek tara: bu \"gizli tekler\" Kolay bulmacaların çoğunu çözer.",

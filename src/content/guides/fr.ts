@@ -168,7 +168,7 @@ const fr: GuideSet = {
         "Remplissez la grille de 9×9 pour que chaque ligne, chaque colonne et chaque région de 3×3 contienne une seule fois chaque chiffre de 1 à 9.",
         "Touchez une case, puis un chiffre pour le placer. Sur ordinateur, vous pouvez utiliser les flèches et les touches 1 à 9.",
         "Activez Notes pour inscrire des candidats au crayon pendant votre réflexion.",
-        "Un mauvais chiffre vous coûte une vie, et vous en avez trois. Les indices vous expliquent la prochaine étape logique au lieu de simplement remplir la case.",
+        "Un mauvais chiffre vous coûte une vie, et vous en avez trois. Bloqué ? Touchez Apprends-moi : Hop entoure les chiffres à regarder, éclaire la case à remplir et explique pourquoi, pour apprendre l'astuce au lieu de simplement recevoir la réponse.",
       ],
       tips: [
         "Commencez par passer chaque chiffre de 1 à 9 en revue dans toutes les régions : ces « singletons cachés » suffisent pour la plupart des grilles faciles.",
