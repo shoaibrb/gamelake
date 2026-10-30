@@ -79,7 +79,7 @@ const de: GuideSet = {
         "In den sieben Spalten legst du absteigend und abwechselnd rot und schwarz an: Eine rote 9 kommt auf eine schwarze 10. Eine ganze Reihe offener Karten kannst du auf einmal verschieben.",
         "Auf eine leere Spalte darf nur ein König (oder eine Reihe, die mit einem König beginnt).",
         "Tippe auf den Nachziehstapel, um Karten aufzudecken. Bei Leicht und Täglich ziehst du eine Karte, bei Mittel und Schwer jeweils drei.",
-        "Tippe eine Karte an, dann springt sie automatisch an die beste Stelle, oder zieh sie dorthin, wo du sie haben willst. Zurück und Tipp stehen dir jederzeit zur Verfügung.",
+        "Tippe eine Karte an, dann springt sie automatisch an die beste Stelle, oder zieh sie dorthin, wo du sie haben willst. Zurück steht dir jederzeit zur Verfügung, und bei Zeig's mir zeigt Hop dir einen guten Zug und erklärt warum.",
       ],
       tips: [
         "Deck verdeckte Karten auf, wann immer es geht. Meist sind sie es, die eine Partie blockieren.",

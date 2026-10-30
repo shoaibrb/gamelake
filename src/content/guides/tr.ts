@@ -79,7 +79,7 @@ const tr: GuideSet = {
         "Yedi sütunda kartları renkleri değişerek azalan sırayla diz: kırmızı 9 siyah 10'un üstüne gelir. Açık kartlardan oluşan bir diziyi tek seferde taşıyabilirsin.",
         "Boş bir sütuna yalnızca Papaz (ya da Papaz'la başlayan bir dizi) konabilir.",
         "Kart açmak için desteye dokun. Kolay ve Günlük modda kartlar birer birer, Orta ve Zor modda üçer üçer açılır.",
-        "Bir karta dokunursan en uygun yere kendiliğinden gider; istersen istediğin yere sürükleyebilirsin. Geri al ve İpucu her zaman elinin altında.",
+        "Bir karta dokunursan en uygun yere kendiliğinden gider; istersen istediğin yere sürükleyebilirsin. Geri al her zaman elinin altında; Öğret'e dokunursan Hop iyi bir hamle gösterir ve nedenini anlatır.",
       ],
       tips: [
         "Kapalı kartları fırsat buldukça aç; oyunu genelde tıkayan onlardır.",

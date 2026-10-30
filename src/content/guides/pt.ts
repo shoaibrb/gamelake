@@ -79,7 +79,7 @@ const pt: GuideSet = {
         "Nas sete colunas, monte em ordem decrescente alternando as cores: um 9 vermelho vai sobre um 10 preto. Dá para mover de uma vez uma sequência inteira de cartas viradas para cima.",
         "Só um Rei (ou uma sequência que comece com um Rei) pode ocupar uma coluna vazia.",
         "Toque no monte para virar cartas. No Fácil e no Diário você compra uma carta por vez; no Médio e no Difícil, três.",
-        "Toque numa carta para mandá-la automaticamente para o melhor lugar, ou arraste para onde quiser. Os botões Desfazer e Dica estão sempre à mão.",
+        "Toque numa carta para mandá-la automaticamente para o melhor lugar, ou arraste para onde quiser. O Desfazer está sempre à mão, e no Me ensina o Hop mostra uma boa jogada e explica por quê.",
       ],
       tips: [
         "Vire as cartas fechadas sempre que puder; geralmente são elas que travam o jogo.",
