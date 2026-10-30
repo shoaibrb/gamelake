@@ -152,7 +152,7 @@ const en: GuideSet = {
         "Start from the edges of open water: a 1 touching only one closed pad means that pad is a pufferfish.",
         "If a number already has all its pufferfish flagged, every other pad around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
-        "Stuck? The Hint button points to a pad you can safely work out, and the life ring saves you once per game.",
+        "Stuck? Tap Teach me: Hop lights up the numbers to read and the pads they decide, and explains why, and the life ring saves you once per game.",
       ],
       faq: [
         ["Is this Minesweeper free?", "Yes. GameLake Minesweeper is free in your browser on phone, tablet and computer, with no download and no sign-up."],

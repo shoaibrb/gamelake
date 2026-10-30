@@ -152,7 +152,7 @@ const fr: GuideSet = {
         "Partez des bords des zones dégagées : un 1 qui ne touche qu'un seul nénuphar fermé signifie que ce nénuphar cache un poisson-globe.",
         "Si un chiffre a déjà tous ses poissons-globes marqués d'un drapeau, toutes les autres cases autour de lui sont sûres.",
         "Repérez les motifs 1-2-1 et 1-2-2-1 le long des bords : ils se résolvent toujours de la même façon.",
-        "Bloqué ? Le bouton Indice vous montre un nénuphar que vous pouvez déduire sans risque, et la bouée vous sauve une fois par partie.",
+        "Bloqué ? Touchez Apprends-moi : Hop éclaire les nombres à lire et les nénuphars qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
       ],
       faq: [
         ["Ce démineur est-il gratuit ?", "Oui. Le Démineur GameLake se joue gratuitement en ligne dans votre navigateur, sur téléphone, tablette et ordinateur, sans téléchargement ni inscription."],

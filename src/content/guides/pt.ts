@@ -152,7 +152,7 @@ const pt: GuideSet = {
         "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",
         "Se um número já está com todos os baiacus marcados com bandeira, todas as outras folhas em volta dele são seguras.",
         "Fique de olho nos padrões 1-2-1 e 1-2-2-1 junto às paredes; eles sempre se resolvem do mesmo jeito.",
-        "Travou? O botão Dica aponta uma folha que dá para deduzir com segurança, e a Boia salva você uma vez por partida.",
+        "Travou? Toque em Me ensina: o Hop destaca os números para olhar e as folhas que eles decidem, e explica o porquê, e a Boia salva você uma vez por partida.",
       ],
       faq: [
         ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],

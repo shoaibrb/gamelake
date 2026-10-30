@@ -50,8 +50,8 @@ export function CoachProvider({
 }
 
 /**
- * The round "?" next to a game's help line, and the "How to play" card it opens.
- * The card also opens by itself the first time someone plays the game.
+ * The "How to play" card that opens by itself the first time someone plays a game
+ * (the full guide sits under the game for later).
  * A game can pass its own tailored steps; otherwise the page guide's steps are used.
  */
 export function CoachHelp({
@@ -94,16 +94,6 @@ export function CoachHelp({
   };
   return (
     <>
-      <button
-        type="button"
-        className={s.coachBtn}
-        onClick={() => setOpen(true)}
-        aria-label={
-          coach.kicker ? `${coach.kicker}: ${coach.title}` : coach.title
-        }
-      >
-        ?
-      </button>
       {mounted &&
         open &&
         !hidden &&

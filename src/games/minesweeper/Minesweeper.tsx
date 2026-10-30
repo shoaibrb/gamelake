@@ -40,7 +40,8 @@ import {
   dailyNumber,
   emptyBoard,
   flagsPlaced,
-  hint as findHint,
+  teach,
+  type Lesson,
   reveal,
   safeLeft,
   todayKey,
@@ -53,7 +54,6 @@ import s from "./minesweeper.module.css";
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
-const HINTS_PER_GAME = 3;
 const DIFF_MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4 };
 
 type Mode = Difficulty | "daily";
@@ -116,8 +116,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [combo, setCombo] = useState(1);
   const [ring, setRing] = useState(true);
   const [ringFlash, setRingFlash] = useState(false);
-  const [hints, setHints] = useState(HINTS_PER_GAME);
-  const [hintCell, setHintCell] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(
+    null,
+  );
   const [popups, setPopups] = useState<Popup[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
@@ -196,8 +197,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setCombo(1);
     comboRef.current = 1;
     setRing(true);
-    setHints(HINTS_PER_GAME);
-    setHintCell(null);
+    setLesson(null);
     setPopups([]);
     setEndInfo(null);
     setCopied(false);
@@ -305,6 +305,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     if (board.status !== "playing" || board.cells[i].open) return;
     const wasFlag = board.cells[i].flag;
     setBoard(toggleFlag(board, i));
+    // a lesson stays up while you work through it; flagged pads drop out of it
+    if (lesson && lesson.targets.includes(i)) {
+      const left = lesson.targets.filter((x) => x !== i);
+      setLesson(left.length ? { ...lesson, targets: left } : null);
+    }
     if (wasFlag) sfx.unflag();
     else sfx.flag();
     haptic(wasFlag ? 8 : [12, 30, 12]);
@@ -319,7 +324,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     const res = reveal(board, i);
     if (res.board === board) return;
     if (!started.current) started.current = Date.now();
-    setHintCell(null);
+    setLesson(null);
 
     const c = centerOf(i);
 
@@ -413,17 +418,43 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     else if (Math.random() < 0.2) say("think");
   };
 
-  const useHint = () => {
-    if (board.status !== "playing" || hints <= 0) return;
-    const h = findHint(board);
-    if (!h) return;
-    setHints((x) => x - 1);
-    setHintCell(h.cell);
-    scoreRef.current = Math.max(0, scoreRef.current - 50);
-    setScore(scoreRef.current);
+  const lessonCls = (i: number) => {
+    if (!lesson) return "";
+    if (lesson.src.includes(i)) return s.teachSrc;
+    if (!lesson.targets.includes(i)) return "";
+    return lesson.kind === "mines" ||
+      lesson.kind === "pairMines" ||
+      lesson.kind === "wrongFlag"
+      ? s.teachMine
+      : s.hinted;
+  };
+  // "Teach me": Hop points at the numbers to read and the pads they decide, and says why.
+  const useTeach = () => {
+    const l = teach(board);
+    if (!l) return;
+    if (l.kind !== "start") {
+      scoreRef.current = Math.max(0, scoreRef.current - 25);
+      setScore(scoreRef.current);
+    }
     sfx.flag();
-    say("think", true, h.deduced ? t.hop.think[1] : t.hop.idle[0]);
-    tiles.current[h.cell]?.scrollIntoView({
+    const tt = t.teach;
+    const text =
+      l.kind === "start"
+        ? tt.start
+        : l.kind === "wrongFlag"
+          ? tt.wrongFlag
+          : l.kind === "safe"
+            ? tt.safe(l.n)
+            : l.kind === "mines"
+              ? tt.mines(l.n)
+              : l.kind === "pairSafe"
+                ? tt.pairSafe
+                : l.kind === "pairMines"
+                  ? tt.pairMines(l.k)
+                  : tt.peek;
+    setLesson({ ...l, text });
+    say("think", false, text);
+    tiles.current[l.src[0] ?? l.targets[0]]?.scrollIntoView({
       block: "nearest",
       behavior: "smooth",
     });
@@ -705,7 +736,16 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 role="gridcell"
                 tabIndex={i === focus ? 0 : -1}
                 aria-label={label}
-                className={`${s.tile} ${hintCell === i ? s.hinted : ""}`}
+                className={`${s.tile} ${lessonCls(i)}`}
+                data-tag={
+                  lesson && lesson.src.length === 2
+                    ? lesson.src[0] === i
+                      ? "A"
+                      : lesson.src[1] === i
+                        ? "B"
+                        : undefined
+                    : undefined
+                }
                 data-state={state}
                 data-n={cell.open ? cell.adj : undefined}
                 data-alt={
@@ -892,6 +932,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- Bottom controls ---- */}
+      {lesson && (
+        <p className={s.lessonNote} role="status">
+          <span aria-hidden="true">🐸</span> {lesson.text}
+        </p>
+      )}
       <div className={s.bottom}>
         <div className={s.modeSwitch} role="group" aria-label={t.mode}>
           <button
@@ -928,9 +973,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={s.toolBtn}
-          onClick={useHint}
-          disabled={hints <= 0 || board.status !== "playing"}
-          title={t.hintBtn}
+          onClick={useTeach}
+          disabled={board.status === "won" || board.status === "lost"}
+          title={t.teachBtn}
         >
           <svg
             width="20"
@@ -945,10 +990,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           >
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
-          <span>
-            {t.hintBtn}
-            <small>{t.hintsLeft(hints)}</small>
-          </span>
+          <span>{t.teachBtn}</span>
         </button>
         <span
           className={`${s.ringSlot} ${ring ? "" : s.ringGone}`}

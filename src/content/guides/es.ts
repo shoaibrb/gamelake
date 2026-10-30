@@ -152,7 +152,7 @@ const es: GuideSet = {
         "Empieza por los bordes del agua abierta: un 1 que solo toca un nenúfar cerrado significa que ahí hay un pez globo.",
         "Si un número ya tiene todos sus peces globo marcados con bandera, el resto de nenúfares a su alrededor son seguros.",
         "Fíjate en los patrones 1-2-1 y 1-2-2-1 junto a las paredes: siempre se resuelven de la misma forma.",
-        "¿Atascado? El botón Pista te señala un nenúfar que puedes deducir sin riesgo, y el salvavidas te rescata una vez por partida.",
+        "¿Atascado? Toca Enséñame: Hop ilumina los números que debes mirar y los nenúfares que deciden, y te explica por qué, y el salvavidas te rescata una vez por partida.",
       ],
       faq: [
         ["¿El Buscaminas es gratis?", "Sí. El Buscaminas de GameLake se juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registrarte."],

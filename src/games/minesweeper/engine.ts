@@ -35,11 +35,19 @@ export function emptyBoard({ rows, cols, mines }: Config): Board {
     cols,
     mines,
     status: "ready",
-    cells: Array.from({ length: rows * cols }, () => ({ mine: false, open: false, flag: false, adj: 0 })),
+    cells: Array.from({ length: rows * cols }, () => ({
+      mine: false,
+      open: false,
+      flag: false,
+      adj: 0,
+    })),
   };
 }
 
-export function neighbors(b: { rows: number; cols: number }, i: number): number[] {
+export function neighbors(
+  b: { rows: number; cols: number },
+  i: number,
+): number[] {
   const r = Math.floor(i / b.cols);
   const c = i % b.cols;
   const out: number[] = [];
@@ -48,7 +56,8 @@ export function neighbors(b: { rows: number; cols: number }, i: number): number[
       if (!dr && !dc) continue;
       const nr = r + dr;
       const nc = c + dc;
-      if (nr >= 0 && nr < b.rows && nc >= 0 && nc < b.cols) out.push(nr * b.cols + nc);
+      if (nr >= 0 && nr < b.rows && nc >= 0 && nc < b.cols)
+        out.push(nr * b.cols + nc);
     }
   }
   return out;
@@ -112,10 +121,18 @@ function placeMines(b: Board, safe: number, rand: () => number): Cell[] {
  *   1. single-number rules (all remaining unknowns are mines / all are safe)
  *   2. subset rules between two overlapping numbers
  */
-function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[], known: Map<number, boolean>, simpleOnly = false): { safe: Set<number>; mines: Set<number> } {
+function deduce(
+  b: { rows: number; cols: number },
+  cells: Cell[],
+  open: boolean[],
+  known: Map<number, boolean>,
+  simpleOnly = false,
+): { safe: Set<number>; mines: Set<number> } {
   const safe = new Set<number>();
   const mines = new Set<number>();
-  const numbers = cells.map((_, i) => i).filter((i) => open[i] && cells[i].adj > 0);
+  const numbers = cells
+    .map((_, i) => i)
+    .filter((i) => open[i] && cells[i].adj > 0);
   const info = numbers.map((i) => {
     const around = neighbors(b, i);
     const unknown = around.filter((n) => !open[n] && !known.has(n));
@@ -125,7 +142,8 @@ function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[
   for (const x of info) {
     if (x.unknown.length === 0) continue;
     if (x.remain === 0) x.unknown.forEach((n) => safe.add(n));
-    else if (x.remain === x.unknown.length) x.unknown.forEach((n) => mines.add(n));
+    else if (x.remain === x.unknown.length)
+      x.unknown.forEach((n) => mines.add(n));
   }
   if (safe.size || mines.size || simpleOnly) return { safe, mines };
   // subset rule
@@ -145,18 +163,29 @@ function deduce(b: { rows: number; cols: number }, cells: Cell[], open: boolean[
   return { safe, mines };
 }
 
-function floodOpen(b: { rows: number; cols: number }, cells: Cell[], open: boolean[], start: number) {
+function floodOpen(
+  b: { rows: number; cols: number },
+  cells: Cell[],
+  open: boolean[],
+  start: number,
+) {
   const stack = [start];
   while (stack.length) {
     const i = stack.pop()!;
     if (open[i]) continue;
     open[i] = true;
-    if (cells[i].adj === 0 && !cells[i].mine) for (const n of neighbors(b, i)) if (!open[n]) stack.push(n);
+    if (cells[i].adj === 0 && !cells[i].mine)
+      for (const n of neighbors(b, i)) if (!open[n]) stack.push(n);
   }
 }
 
 /** Can this board be finished from `start` with logic alone (no guessing)? */
-export function solvable(b: Board, cells: Cell[], start: number, simpleOnly = false): boolean {
+export function solvable(
+  b: Board,
+  cells: Cell[],
+  start: number,
+  simpleOnly = false,
+): boolean {
   const open = new Array<boolean>(cells.length).fill(false);
   const known = new Map<number, boolean>();
   floodOpen(b, cells, open, start);
@@ -180,19 +209,36 @@ export type Seeded = { board: Board; attempts: number; noGuess: boolean };
  * Tries many layouts; falls back to the last random layout if none is found
  * within the attempt budget (rare on easy/medium, uncommon on hard).
  */
-export function seedNoGuess(b: Board, safe: number, rand: () => number, maxAttempts = 300): Seeded {
+export function seedNoGuess(
+  b: Board,
+  safe: number,
+  rand: () => number,
+  maxAttempts = 300,
+): Seeded {
   // easy and medium boards only need "read one number at a time" logic; hard may need two numbers together
   const simpleOnly = b.mines < 30;
   let cells = placeMines(b, safe, rand);
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-    if (solvable(b, cells, safe, simpleOnly)) return { board: { ...b, cells, status: "playing" }, attempts: attempt, noGuess: true };
+    if (solvable(b, cells, safe, simpleOnly))
+      return {
+        board: { ...b, cells, status: "playing" },
+        attempts: attempt,
+        noGuess: true,
+      };
     cells = placeMines(b, safe, rand);
   }
-  return { board: { ...b, cells, status: "playing" }, attempts: maxAttempts, noGuess: false };
+  return {
+    board: { ...b, cells, status: "playing" },
+    attempts: maxAttempts,
+    noGuess: false,
+  };
 }
 
 /** Today's shared board: deterministic and opened from the centre pad. */
-export function dailyBoard(d: Difficulty, key = todayKey()): { board: Board; start: number } {
+export function dailyBoard(
+  d: Difficulty,
+  key = todayKey(),
+): { board: Board; start: number } {
   const cfg = configs[d];
   const b = emptyBoard(cfg);
   const start = Math.floor(cfg.rows / 2) * cfg.cols + Math.floor(cfg.cols / 2);
@@ -222,13 +268,19 @@ function flood(b: Board, start: number, cells: Cell[]): number[] {
     cell.open = true;
     opened.push(i);
     if (cell.adj === 0 && !cell.mine) {
-      for (const n of neighbors(b, i)) if (!cells[n].open && !cells[n].flag) stack.push(n);
+      for (const n of neighbors(b, i))
+        if (!cells[n].open && !cells[n].flag) stack.push(n);
     }
   }
   return opened;
 }
 
-function finish(b: Board, cells: Cell[], opened: number[], boom?: number): RevealResult {
+function finish(
+  b: Board,
+  cells: Cell[],
+  opened: number[],
+  boom?: number,
+): RevealResult {
   if (boom !== undefined) {
     cells.forEach((c) => {
       if (c.mine) c.open = true;
@@ -240,8 +292,13 @@ function finish(b: Board, cells: Cell[], opened: number[], boom?: number): Revea
   return { board: { ...b, cells, status: won ? "won" : "playing" }, opened };
 }
 
-export function reveal(b: Board, i: number, rand: () => number = Math.random): RevealResult {
-  if (b.status === "won" || b.status === "lost") return { board: b, opened: [] };
+export function reveal(
+  b: Board,
+  i: number,
+  rand: () => number = Math.random,
+): RevealResult {
+  if (b.status === "won" || b.status === "lost")
+    return { board: b, opened: [] };
   let board = b.status === "ready" ? seedNoGuess(b, i, rand).board : b;
   const cells = board.cells.map((c) => ({ ...c }));
   board = { ...board, cells };
@@ -299,14 +356,109 @@ export function hint(b: Board): { cell: number; deduced: boolean } | null {
   for (let guard = 0; guard < 200; guard++) {
     const { safe, mines } = deduce(b, b.cells, open, known);
     const notFlagged = [...safe].filter((i) => !b.cells[i].flag);
-    if (notFlagged.length) return { cell: notFlagged[Math.floor(Math.random() * notFlagged.length)], deduced: true };
+    if (notFlagged.length)
+      return {
+        cell: notFlagged[Math.floor(Math.random() * notFlagged.length)],
+        deduced: true,
+      };
     if (!mines.size) break;
     mines.forEach((m) => known.set(m, true));
   }
   const frontier = b.cells
     .map((c, i) => i)
-    .filter((i) => !b.cells[i].open && !b.cells[i].mine && !b.cells[i].flag && neighbors(b, i).some((n) => b.cells[n].open));
-  const pool = frontier.length ? frontier : b.cells.map((c, i) => i).filter((i) => !b.cells[i].open && !b.cells[i].mine);
+    .filter(
+      (i) =>
+        !b.cells[i].open &&
+        !b.cells[i].mine &&
+        !b.cells[i].flag &&
+        neighbors(b, i).some((n) => b.cells[n].open),
+    );
+  const pool = frontier.length
+    ? frontier
+    : b.cells
+        .map((c, i) => i)
+        .filter((i) => !b.cells[i].open && !b.cells[i].mine);
   if (!pool.length) return null;
-  return { cell: pool[Math.floor(Math.random() * pool.length)], deduced: false };
+  return {
+    cell: pool[Math.floor(Math.random() * pool.length)],
+    deduced: false,
+  };
+}
+
+/** One "Teach me" step: which numbers to look at, which pads they decide, and why. */
+export type Lesson =
+  | { kind: "start"; src: number[]; targets: number[] }
+  | { kind: "wrongFlag"; src: number[]; targets: number[] }
+  | { kind: "safe"; src: number[]; targets: number[]; n: number }
+  | { kind: "mines"; src: number[]; targets: number[]; n: number }
+  | { kind: "pairSafe"; src: number[]; targets: number[] }
+  | { kind: "pairMines"; src: number[]; targets: number[]; k: number }
+  | { kind: "peek"; src: number[]; targets: number[] };
+
+/**
+ * Teach the next move the way a player would reason it out, one rule at a time:
+ * a number whose pufferfish are all flagged frees its other pads; a number with
+ * exactly as many closed pads as its value means they are all pufferfish; and,
+ * when neither works, comparing two overlapping numbers. Only correct flags count.
+ */
+export function teach(b: Board): Lesson | null {
+  if (b.status === "won" || b.status === "lost") return null;
+  const cells = b.cells;
+  if (!cells.some((c) => c.open)) {
+    const mid = Math.floor(b.rows / 2) * b.cols + Math.floor(b.cols / 2);
+    return { kind: "start", src: [], targets: [mid] };
+  }
+  const wrong = cells
+    .map((_, i) => i)
+    .filter((i) => cells[i].flag && !cells[i].mine);
+  if (wrong.length) return { kind: "wrongFlag", src: [], targets: wrong };
+
+  const info = cells
+    .map((_, i) => i)
+    .filter((i) => cells[i].open && cells[i].adj > 0)
+    .map((i) => {
+      const around = neighbors(b, i);
+      const unknown = around.filter((n) => !cells[n].open && !cells[n].flag);
+      const flagged = around.filter((n) => cells[n].flag).length;
+      return { i, unknown, remain: cells[i].adj - flagged };
+    })
+    .filter((x) => x.unknown.length > 0);
+  // biggest win first, so one lesson opens as much as possible
+  const bySize = (a: { unknown: number[] }, c: { unknown: number[] }) =>
+    c.unknown.length - a.unknown.length;
+
+  const safe = info.filter((x) => x.remain === 0).sort(bySize)[0];
+  if (safe)
+    return {
+      kind: "safe",
+      src: [safe.i],
+      targets: safe.unknown,
+      n: cells[safe.i].adj,
+    };
+  const mines = info
+    .filter((x) => x.remain === x.unknown.length)
+    .sort(bySize)[0];
+  if (mines)
+    return {
+      kind: "mines",
+      src: [mines.i],
+      targets: mines.unknown,
+      n: cells[mines.i].adj,
+    };
+
+  for (const a of info) {
+    const setA = new Set(a.unknown);
+    for (const c of info) {
+      if (c === a || c.unknown.length <= a.unknown.length) continue;
+      if (!a.unknown.every((n) => c.unknown.includes(n))) continue;
+      const extra = c.unknown.filter((n) => !setA.has(n));
+      const diff = c.remain - a.remain;
+      if (diff === 0)
+        return { kind: "pairSafe", src: [a.i, c.i], targets: extra };
+      if (diff === extra.length)
+        return { kind: "pairMines", src: [a.i, c.i], targets: extra, k: diff };
+    }
+  }
+  const h = hint(b);
+  return h ? { kind: "peek", src: [], targets: [h.cell] } : null;
 }

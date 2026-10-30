@@ -152,7 +152,7 @@ const tr: GuideSet = {
         "Açık suyun kenarlarından başla: yalnızca tek bir kapalı nilüfere değen 1, o nilüferin balon balığı olduğunu gösterir.",
         "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer nilüferlerin hepsi güvenlidir.",
         "Duvar boyunca 1-2-1 ve 1-2-2-1 dizilimlerine dikkat et; bunlar her zaman aynı şekilde çözülür.",
-        "Takıldın mı? İpucu düğmesi güvenle çözebileceğin bir nilüferi gösterir, can simidi de oyun başına bir kez seni kurtarır.",
+        "Takıldın mı? Öğret'e dokun: Hop bakman gereken sayıları ve karar verdikleri nilüferleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
       ],
       faq: [
         ["Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası'nı telefonda, tablette ve bilgisayarda tarayıcından ücretsiz oynayabilirsin; indirme ya da üyelik gerekmez."],

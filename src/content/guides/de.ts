@@ -152,7 +152,7 @@ const de: GuideSet = {
         "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Blatt, liegt genau dort ein Kugelfisch.",
         "Sind um eine Zahl schon alle Kugelfische mit Flaggen markiert, sind alle übrigen Blätter drumherum sicher.",
         "Achte entlang von Wänden auf die Muster 1-2-1 und 1-2-2-1. Sie lösen sich immer auf dieselbe Weise auf.",
-        "Du kommst nicht weiter? Der Tipp-Button zeigt dir ein Blatt, das du sicher bestimmen kannst, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hop markiert die Zahlen, auf die es ankommt, und die Blätter, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
       ],
       faq: [
         ["Ist Minesweeper hier kostenlos?", "Ja. Minesweeper auf GameLake kannst du kostenlos im Browser spielen, auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung."],
