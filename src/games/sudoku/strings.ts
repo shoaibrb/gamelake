@@ -102,6 +102,13 @@ type Own = {
     mistakes: number,
     streak: number,
   ) => string;
+  /** Race mode (online): both players solve the same puzzle. */
+  race: {
+    intro: string;
+    help: string;
+    /** A full grid the table didn't accept. */
+    wrong: (n: number) => string;
+  };
   hop: {
     idle: string[];
     think: string[];
@@ -167,6 +174,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 ${streak}-day streak\ngamelake.com/games/sudoku/`,
+    race: {
+      intro: "Same Sudoku for both of you. First to fill the grid correctly wins!",
+      help: "Same puzzle, no hints, no lives. Fill every square and the table checks your grid. Notes work as usual.",
+      wrong: (n) => (n === 1 ? "1 square is wrong. Find it!" : `${n} squares are wrong. Hunt them down!`),
+    },
     hop: {
       idle: [
         "Pick a square. I'll keep score!",
@@ -240,6 +252,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sudoku/`,
+    race: {
+      intro: "El mismo sudoku para los dos. ¡Gana quien complete bien la cuadrícula primero!",
+      help: "Mismo sudoku, sin pistas ni vidas. Rellena todas las casillas y la mesa revisa tu cuadrícula. Las notas funcionan como siempre.",
+      wrong: (n) => (n === 1 ? "Hay 1 casilla mal. ¡Encuéntrala!" : `Hay ${n} casillas mal. ¡A buscarlas!`),
+    },
     hop: {
       idle: [
         "Elige una casilla. ¡Yo llevo la cuenta!",
@@ -312,6 +329,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku Diário nº ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/sudoku/`,
+    race: {
+      intro: "O mesmo sudoku para os dois. Quem completar a grade certinho primeiro vence!",
+      help: "Mesmo sudoku, sem dicas nem vidas. Preencha todas as casas e a mesa confere a sua grade. As notas funcionam como sempre.",
+      wrong: (n) => (n === 1 ? "1 casa está errada. Ache ela!" : `${n} casas estão erradas. Vá atrás delas!`),
+    },
     hop: {
       idle: [
         "Escolha um quadrado. Eu marco os pontos!",
@@ -385,6 +407,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · ❌ ${m} · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/sudoku/`,
+    race: {
+      intro: "İkiniz için aynı sudoku. Tabloyu ilk doğru dolduran kazanır!",
+      help: "Aynı bulmaca; ipucu da can da yok. Bütün kareleri doldur, tabloyu masa kontrol etsin. Notlar her zamanki gibi çalışır.",
+      wrong: (n) => (n === 1 ? "1 kare yanlış. Bul onu!" : `${n} kare yanlış. Hadi bul onları!`),
+    },
     hop: {
       idle: [
         "Bir kare seç. Puanları ben tutarım!",
@@ -454,6 +481,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
+    race: {
+      intro: "Le même sudoku pour vous deux. Le premier à remplir la grille sans erreur gagne !",
+      help: "Même grille, sans indice ni vies. Remplis toutes les cases et la table vérifie ta grille. Les notes marchent comme d'habitude.",
+      wrong: (n) => (n === 1 ? "1 case est fausse. Trouve-la !" : `${n} cases sont fausses. À toi de les débusquer !`),
+    },
     hop: {
       idle: [
         "Choisissez une case. Je compte les points !",
@@ -530,6 +562,11 @@ const own: Record<Locale, Own> = {
     },
     shareText: (n, diff, time, score, m, streak) =>
       `🐸 GameLake Sudoku Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt. · ❌ ${m} · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/sudoku/`,
+    race: {
+      intro: "Dasselbe Sudoku für euch beide. Wer das Gitter zuerst richtig füllt, gewinnt!",
+      help: "Gleiches Rätsel, keine Tipps, keine Leben. Füll jedes Feld, dann prüft der Tisch dein Gitter. Notizen gehen wie immer.",
+      wrong: (n) => (n === 1 ? "1 Feld ist falsch. Finde es!" : `${n} Felder sind falsch. Ab auf die Suche!`),
+    },
     hop: {
       idle: [
         "Wähl ein Feld. Ich zähle die Punkte!",

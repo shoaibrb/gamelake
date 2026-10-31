@@ -35,6 +35,9 @@ export const TABLE_GAMES = {
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },
   wordguess: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   wordsearch: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  sudoku: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  minesweeper: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

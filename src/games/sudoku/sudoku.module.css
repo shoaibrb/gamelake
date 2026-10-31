@@ -450,3 +450,9 @@
       0 0 12px var(--splash);
   }
 }
+
+/* race: progress bars above the number pad, the table bar below the tools */
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}

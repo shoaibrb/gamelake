@@ -55,8 +55,16 @@ import {
 import { suStrings } from "./strings";
 import s from "./sudoku.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import type { EndCard } from "../shared/GameShell";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
-type Mode = Difficulty | "daily";
+type Mode = Difficulty | "daily" | "race";
+/** The race puzzle as the table sends it: the givens only, never the solution. */
+type RacePub = { givens: Grid };
 type Status = "loading" | "playing" | "won" | "lost";
 
 const MAX_MISTAKES = 3;
@@ -126,8 +134,11 @@ const EMPTY: Grid = new Array(81).fill(0);
 
 export function Sudoku({ locale }: { locale: Locale }) {
   const t = suStrings[locale];
+  const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
-  const diff: Difficulty = mode === "daily" ? "medium" : mode;
+  const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
+  const race = mode === "race";
+  const embedded = !!useEmbed();
   const [status, setStatus] = useState<Status>("loading");
   const [puzzle, setPuzzle] = useState<Grid>(EMPTY);
   const [solution, setSolution] = useState<Grid>(EMPTY);
@@ -169,6 +180,14 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const popupId = useRef(0);
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = useRef<string | null>(null);
+  const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  const sentPct = useRef(-1);
+  /** The last full grid sent to the table, so the same grid isn't sent twice. */
+  const sentGrid = useRef("");
+  const beginRef = useRef<(m: Mode) => void>(() => {});
 
   const say = useCallback(
     (m: Mood, revert = true, text?: string) => {
@@ -187,6 +206,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       setMode(m);
       setStatus("loading");
       setShowEnd(false);
+      setRaceEnd(null);
       setEndInfo(null);
       setNewBest(false);
       setHistory([]);
@@ -202,6 +222,16 @@ export function Sudoku({ locale }: { locale: Locale }) {
       setLesson(null);
       setNotes(new Array(81).fill(0));
       setSel(40);
+      if (m === "race") {
+        // an empty grid until the table hands out the puzzle; races are never saved
+        setPuzzle(EMPTY);
+        setSolution(EMPTY);
+        setGrid(EMPTY);
+        setStatus("won");
+        raceRound.current = 0;
+        say("idle", false, t.race.intro);
+        return;
+      }
       // let the "loading" frame paint before generating (hard can take a moment on phones)
       setTimeout(() => {
         const p = m === "daily" ? dailyPuzzle() : generate(m);
@@ -219,6 +249,104 @@ export function Sudoku({ locale }: { locale: Locale }) {
     },
     [say, t],
   );
+  beginRef.current = begin;
+
+  // ---- race: the table hands out the givens and checks the finished grid ------------------------
+  const table = useTable({
+    game: "sudoku",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      // after the new puzzle's own greeting
+      setTimeout(() => say("happy", false, o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => {
+      const n = (d as { wrong?: number }).wrong ?? 0;
+      say("nervous", false, t.race.wrong(n));
+      setShake(true);
+      setTimeout(() => setShake(false), 420);
+      sfx.unflag();
+      haptic([30, 40, 30]);
+    },
+  });
+  const sayText = useCallback((m: Mood, text: string) => say(m, false, text), [say]);
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "sudoku",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: setRaceEnd,
+    say: sayText,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  /** Race: this seat may fill squares right now. */
+  const raceLive = round.live && !counting;
+  // a new race round: the table's givens, nothing else filled in
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    setPuzzle(racePub.givens);
+    setSolution(EMPTY);
+    setGrid(racePub.givens.slice());
+    setNotes(new Array(81).fill(0));
+    setHistory([]);
+    setFlash(new Set());
+    setPlaced(null);
+    setElapsed(0);
+    setSel(40);
+    sentPct.current = -1;
+    sentGrid.current = "";
+    setStatus(view.status === "playing" ? "playing" : "won");
+    say("think", false, o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  useEffect(() => {
+    if (race && view?.status === "over") setStatus("won");
+  }, [race, view?.status]);
+  // left the table (or it closed): back to an empty grid for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", false, o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+
+  /** Race: report progress, and send the grid to the table once every square is filled. */
+  const raceReport = (g: Grid) => {
+    const givens = puzzle.filter(Boolean).length;
+    const filledNow = g.filter(Boolean).length;
+    const pct = Math.min(99, Math.round(((filledNow - givens) / Math.max(1, 81 - givens)) * 100));
+    if (pct !== sentPct.current) {
+      sentPct.current = pct;
+      table.send({ t: "race", d: { pct } });
+    }
+    const key = g.join("");
+    if (filledNow === 81 && key !== sentGrid.current) {
+      sentGrid.current = key;
+      table.send({ t: "race", d: { grid: g } });
+    }
+  };
 
   useEffect(() => {
     setMutedState(isMuted());
@@ -233,7 +361,11 @@ export function Sudoku({ locale }: { locale: Locale }) {
     mq.addEventListener("change", onMq);
     const sv = readSave();
     const deep = takeDailyLink();
-    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
       setPuzzle(sv.puzzle);
@@ -253,18 +385,18 @@ export function Sudoku({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Timer: only while playing and the tab is visible
+  // Timer: only while playing and the tab is visible (the table keeps a race's clock)
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     const id = setInterval(() => {
       if (!document.hidden) setElapsed((e) => e + 1);
     }, 1000);
     return () => clearInterval(id);
-  }, [status]);
+  }, [status, race]);
 
-  // Keep a resumable save
+  // Keep a resumable save (never for races)
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     writeSave({
       mode,
       day: day.current,
@@ -276,7 +408,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       elapsed,
       score,
     });
-  }, [status, mode, puzzle, solution, grid, notes, mistakes, elapsed, score]);
+  }, [status, mode, puzzle, solution, grid, notes, mistakes, elapsed, score, race]);
 
   useEffect(() => {
     if (combo <= 1) return;
@@ -360,7 +492,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
   };
 
   const place = (i: number, d: number) => {
-    if (status !== "playing" || puzzle[i]) return;
+    if (status !== "playing" || puzzle[i] || (race && !raceLive)) return;
     unlock();
     if (notesMode && d) {
       if (grid[i]) return;
@@ -373,6 +505,28 @@ export function Sudoku({ locale }: { locale: Locale }) {
       return;
     }
     if (grid[i] === d) return;
+    if (race) {
+      // only the table knows the solution: no lives or score here, the full grid is checked there
+      pushHistory();
+      const g = grid.slice();
+      g[i] = d;
+      const n = notes.slice();
+      n[i] = 0;
+      for (const p of PEERS[i]) n[p] &= ~(1 << (d - 1));
+      setGrid(g);
+      setNotes(n);
+      setPlaced(i);
+      const done = completedUnits(g, i);
+      const pt = centerOf(i);
+      if (done.length) {
+        sfx.cascade(12 * done.length);
+        particles.current?.ripple(pt.x, pt.y, 90 + done.length * 30, "#C8F53B");
+      } else sfx.pop(3);
+      particles.current?.splash(pt.x, pt.y, 0.5);
+      haptic(6);
+      raceReport(g);
+      return;
+    }
     if (d !== solution[i]) {
       // wrong: flash red, count a mistake, don't keep it
       const m = mistakes + 1;
@@ -451,7 +605,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
 
   const erase = () => {
     const i = sel;
-    if (status !== "playing" || puzzle[i] || (!grid[i] && !notes[i])) return;
+    if (status !== "playing" || puzzle[i] || (!grid[i] && !notes[i]) || (race && !raceLive)) return;
     pushHistory();
     setLesson(null);
     const g = grid.slice();
@@ -461,16 +615,18 @@ export function Sudoku({ locale }: { locale: Locale }) {
     setGrid(g);
     setNotes(n);
     sfx.unflag();
+    if (race) raceReport(g);
   };
 
   const undo = () => {
-    if (status !== "playing" || !history.length) return;
+    if (status !== "playing" || !history.length || (race && !raceLive)) return;
     const last = history[history.length - 1];
     setHistory((h) => h.slice(0, -1));
     setLesson(null);
     setGrid(last.grid);
     setNotes(last.notes);
     sfx.tap();
+    if (race) raceReport(last.grid);
   };
 
   // "Teach me": Hop rings the squares that explain the move, glows the square
@@ -511,7 +667,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
     }
   };
   const useTeach = () => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     unlock();
     const l = teach(grid, solution);
     if (!l) return;
@@ -627,19 +783,25 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const hat = profile?.hat ?? "none";
   const goal = profile ? nextHatGoal(profile, locale) : null;
   const ended = status === "won" || status === "lost";
+  const hideGrid = race && (counting || table.phase !== "live");
+  const modeList: Mode[] = ["easy", "medium", "hard", "daily", ...onlineMode(table, embedded, "race", o.race).map((x) => x.id as Mode)];
 
   return (
     <div className={`${ms.root} ${s.root}`}>
       {/* ---- Top: mode + stats ---- */}
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
-          {(["easy", "medium", "hard", "daily"] as Mode[]).map((m) => (
+          {modeList.map((m) => (
             <button
               key={m}
               type="button"
               aria-pressed={mode === m}
               className={`${ms.segBtn} ${m === "daily" ? ms.segDaily : ""}`}
-              onClick={() => begin(m)}
+              onClick={() => {
+                if (race && m !== "race") table.leave();
+                if (m === "race") table.setProblem(null);
+                begin(m);
+              }}
             >
               {m === "daily" ? (
                 <>
@@ -659,6 +821,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
                   {t.daily}
                   {dailyDone && <span className={ms.dot} aria-hidden="true" />}
                 </>
+              ) : m === "race" ? (
+                o.race
               ) : (
                 t[m]
               )}
@@ -666,12 +830,12 @@ export function Sudoku({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className={ms.stats}>
-          <span className={`${ms.stat} ${s.lives}`} title={t.mistakes}>
+          {!race && <span className={`${ms.stat} ${s.lives}`} title={t.mistakes}>
             <span className="sr-only">{t.mistakes}: </span>
             {Array.from({ length: MAX_MISTAKES }, (_, k) => (
               <Heart key={k} lost={k < mistakes} />
             ))}
-          </span>
+          </span>}
           <span className={ms.stat} title={t.time}>
             <svg
               width="18"
@@ -689,7 +853,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.time}: </span>
             <b>{fmtTime(elapsed)}</b>
           </span>
-          <span
+          {!race && <span
             className={`${ms.stat} ${ms.scoreStat} ${combo > 1 ? ms.comboHot : ""}`}
             title={t.score}
           >
@@ -705,7 +869,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.score}: </span>
             <b>{score.toLocaleString()}</b>
             {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
-          </span>
+          </span>}
         </div>
       </div>
 
@@ -753,6 +917,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
         </div>
         <div
           className={`${s.board} ${status === "loading" ? s.loading : ""}`}
+          style={hideGrid ? { filter: "blur(10px)" } : undefined}
+          aria-hidden={hideGrid || undefined}
           role="grid"
           aria-label="Sudoku"
           aria-rowcount={9}
@@ -867,7 +1033,51 @@ export function Sudoku({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        {showEnd && profile && endInfo && (
+        {race &&
+          !raceEnd &&
+          (table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="sudoku" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="sudoku" />
+          ))}
+        {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
+        {race && raceEnd && profile && (
+          <div className={ms.end} role="dialog" aria-label={raceEnd.title}>
+            <div className={ms.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+              <Mascot
+                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
+                size={phone ? 84 : 104}
+                hat={hat}
+              />
+              <h2 className={ms.endTitle}>{raceEnd.title}</h2>
+              {raceEnd.body && <p className={ms.endBody}>{raceEnd.body}</p>}
+              <div className={ms.endGrid}>
+                {raceEnd.cells.map((c) => (
+                  <span key={c.label}>
+                    <small>{c.label}</small>
+                    <b>{c.value}</b>
+                  </span>
+                ))}
+              </div>
+              <div className={ms.badges}>
+                <span className={ms.xpBadge}>{t.xpGained(raceEnd.xp)}</span>
+                {raceEnd.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {raceEnd.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
+              </div>
+              <div className={ms.endActions}>
+                {raceEnd.secondary && (
+                  <button type="button" className={ms.ghost} onClick={raceEnd.secondary.onClick}>
+                    {raceEnd.secondary.label}
+                  </button>
+                )}
+                <button type="button" className={ms.play} onClick={raceEnd.primary.onClick} autoFocus>
+                  {raceEnd.primary.label}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {!race && showEnd && profile && endInfo && (
           <div
             className={ms.end}
             role="dialog"
@@ -986,6 +1196,12 @@ export function Sudoku({ locale }: { locale: Locale }) {
         </p>
       )}
 
+      {race && (
+        <div className={s.raceBox}>
+          <RaceStrip table={table} locale={locale} />
+        </div>
+      )}
+
       {/* ---- Number pad ---- */}
       <div className={s.pad} role="group" aria-label={t.numberPad}>
         {Array.from({ length: 9 }, (_, k) => {
@@ -996,7 +1212,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
               key={d}
               type="button"
               className={`${s.key} ${notesMode ? s.keyNotes : ""} ${selDigit === d ? s.keyHot : ""}`}
-              disabled={left <= 0 || ended || status === "loading"}
+              disabled={left <= 0 || ended || status === "loading" || (race && !raceLive)}
               aria-label={t.remaining(d, left)}
               onClick={() => place(sel, d)}
             >
@@ -1076,7 +1292,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {notesMode ? "ON" : "OFF"}
           </i>
         </button>
-        <button
+        {!race && <button
           type="button"
           className={s.tool}
           onClick={useTeach}
@@ -1096,20 +1312,25 @@ export function Sudoku({ locale }: { locale: Locale }) {
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
           {t.teachBtn}
-        </button>
-        <button
+        </button>}
+        {!race && <button
           type="button"
           className={`${ms.newBtn} ${s.newBtn}`}
           onClick={() => begin(mode)}
         >
           {t.newGame}
-        </button>
+        </button>}
       </div>
+      {race && (
+        <div className={s.raceBox}>
+          <OnlineBar table={table} locale={locale} showTurn={false} />
+        </div>
+      )}
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
           <CoachHelp />
-          {mode === "daily" && dailyDone && status !== "playing"
+          {race ? t.race.help : mode === "daily" && dailyDone && status !== "playing"
             ? t.dailyDone
             : t.help}
         </p>
