@@ -226,7 +226,8 @@ export function Connect4({ locale }: { locale: Locale }) {
   // ---- online: the table server owns the board --------------------------------------------------
   const myDisc: Disc = view?.you === 1 ? 2 : 1;
   const them = view ? view.seats[view.you === 0 ? 1 : 0] : null;
-  const shown: Grid = online ? ((view?.grid as Grid | undefined) ?? empty()) : grid;
+  // a table that hasn't started yet has no board: show an empty one
+  const shown: Grid = online ? (view?.grid?.length === ROWS * COLS ? (view.grid as Grid) : empty()) : grid;
   const shownLast = online ? (view?.last ?? null) : last;
   const shownLine = online ? (view?.line ?? null) : line;
   const onlineTurn: Disc = view?.turn === 1 ? 2 : 1;
