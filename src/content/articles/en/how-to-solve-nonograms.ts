@@ -282,9 +282,9 @@ const article: Article = {
     ],
   ],
   related: [
+    "nonogram-techniques",
     "how-to-play-sudoku",
     "how-to-win-minesweeper",
-    "best-starting-words",
   ],
 };
 

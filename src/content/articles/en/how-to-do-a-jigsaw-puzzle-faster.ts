@@ -151,8 +151,7 @@ const article: Article = {
             ["Medium", "35", "Ghost (optional), Edges, Teach me"],
             ["Hard", "63", "Edges, Teach me (no ghost)"],
           ],
-          caption:
-            "Every GameLake jigsaw picture is a wide 4:3 scene.",
+          caption: "Every GameLake jigsaw picture is a wide 4:3 scene.",
         },
         {
           type: "p",
@@ -187,7 +186,11 @@ const article: Article = {
       "Yes. GameLake's jigsaw puzzles are free in your browser on phone, tablet or computer, from 12 to 63 pieces, with a new Daily puzzle every day.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;
