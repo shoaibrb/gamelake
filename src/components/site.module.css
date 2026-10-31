@@ -11,6 +11,10 @@
   top: 0;
   z-index: 10;
 }
+/* game pages: the header scrolls away so a tall game gets the whole screen */
+.headerCompact {
+  position: static;
+}
 .logo {
   display: flex;
   align-items: center;
@@ -81,11 +85,133 @@
   background: var(--splash);
 }
 
+/* Live search dropdown (HeaderSearch) */
+.sPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-width: min(340px, calc(100vw - 2 * var(--space-4)));
+  max-height: min(460px, 62dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow:
+    0 6px 0 var(--surface-sunken),
+    0 18px 40px rgba(3, 12, 18, 0.55);
+}
+.sPop[hidden] {
+  display: none;
+}
+.sHead {
+  padding: 8px 10px 4px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.sOption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.sOption[aria-selected="true"] {
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--splash);
+}
+.sThumb,
+.sGuideIcon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--deep);
+}
+.sThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sGuideIcon {
+  display: grid;
+  place-items: center;
+  background: var(--surface-sunken);
+  color: var(--ripple);
+}
+.sText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sName {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.sMeta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sChip {
+  flex: none;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--ripple);
+  color: var(--on-ripple);
+}
+.sEmpty {
+  margin: 0;
+  padding: 12px 10px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
 /* Page */
 .main {
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 var(--space-6) 64px;
+  /* long German / Turkish words and URLs wrap instead of pushing the column wider */
+  overflow-wrap: break-word;
+}
+/* Shared column for text pages (developers, account, daily hub …): same width rules,
+   same gap under the header as About / Privacy / Terms. */
+.content {
+  max-width: 980px;
+  min-width: 0;
+  margin: var(--page-top) auto 0;
+}
+.content p,
+.legal p {
+  max-width: 72ch;
 }
 
 /* Hero */
@@ -659,6 +785,10 @@
   .installBtn {
     display: none;
   }
+  /* phones: the header (logo, search, languages) scrolls away; the tab bar is the sticky nav */
+  .header {
+    position: static;
+  }
   .headerCompact {
     position: static;
     flex-wrap: nowrap;
@@ -680,6 +810,24 @@
   .headerCompact .wordmark {
     font-size: 22px;
   }
+}
+/* small phones: logo + six language links must fit one row without scrolling */
+@media (max-width: 380px) {
+  .headerCompact .logo {
+    gap: 6px;
+  }
+  .headerCompact .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+  .headerCompact .wordmark {
+    font-size: 20px;
+  }
+  .headerCompact .langLink {
+    padding: 6px 5px;
+  }
+}
+@media (max-width: 640px) {
   .footer {
     padding-bottom: calc(110px + env(safe-area-inset-bottom));
   }
@@ -738,7 +886,7 @@
 /* About / Privacy / Terms */
 .legal {
   max-width: 760px;
-  margin: var(--space-8) auto 0;
+  margin: var(--page-top) auto 0;
   line-height: 1.65;
 }
 .legal h1 {

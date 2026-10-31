@@ -42,7 +42,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
   return (
     <SiteShell locale={locale} alternates={developersAlternates}>
       <main className={s.main}>
-        <div className={d.page}>
+        <div className={`${s.content} ${d.page}`}>
           <header className={d.hero}>
             <h1>{t.h1}</h1>
             <p className={d.lead}>{t.lead}</p>
@@ -70,7 +70,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
               {t.embed.paramsIntro} <code>https://gamelake.com/embed/solitaire/?lang=es&amp;theme=light</code>
             </p>
             <div className={d.tableWrap}>
-              <table className={d.table}>
+              <table className={`${d.table} gl-stack`}>
                 <thead>
                   <tr>
                     {t.embed.cols.map((c) => (
@@ -83,13 +83,13 @@ export function DevelopersView({ locale }: { locale: Locale }) {
                 <tbody>
                   {PARAMS.map((p) => (
                     <tr key={p.key}>
-                      <td>
+                      <th scope="row">
                         <code>{p.key}</code>
-                      </td>
-                      <td>
+                      </th>
+                      <td data-label={t.embed.cols[1]}>
                         <code>{p.values}</code>
                       </td>
-                      <td>{t.embed.params[p.key]}</td>
+                      <td data-label={t.embed.cols[2]}>{t.embed.params[p.key]}</td>
                     </tr>
                   ))}
                 </tbody>

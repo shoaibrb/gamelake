@@ -39,6 +39,8 @@ export type Dictionary = {
   tagline: string;
   searchPlaceholder: string;
   searchLabel: string;
+  /** Live search dropdown under the header search box. */
+  search: { games: string; guides: string; noGames: string; daily: string };
   nav: { new: string; daily: string; board: string; myGames: string };
   getApp: string;
   dailyBadge: string;
@@ -77,6 +79,7 @@ const en: Dictionary = {
   tagline: "No downloads. No waiting. Just dive in.",
   searchPlaceholder: "Search games",
   searchLabel: "Search games",
+  search: { games: "Games", guides: "Guides", noGames: "No games found", daily: "Daily" },
   nav: { new: "New", daily: "Daily", board: "Board games", myGames: "My games" },
   getApp: "Get the app",
   dailyBadge: "DAILY PUZZLE",
@@ -113,6 +116,7 @@ const es: Dictionary = {
   tagline: "Sin descargas. Sin esperas. Solo sumérgete.",
   searchPlaceholder: "Buscar juegos",
   searchLabel: "Buscar juegos",
+  search: { games: "Juegos", guides: "Guías", noGames: "No se encontraron juegos", daily: "Diario" },
   nav: { new: "Nuevos", daily: "Diarios", board: "Juegos de mesa", myGames: "Mis juegos" },
   getApp: "Instalar app",
   dailyBadge: "PUZZLE DIARIO",
@@ -149,6 +153,7 @@ const pt: Dictionary = {
   tagline: "Sem downloads. Sem espera. É só mergulhar.",
   searchPlaceholder: "Buscar jogos",
   searchLabel: "Buscar jogos",
+  search: { games: "Jogos", guides: "Guias", noGames: "Nenhum jogo encontrado", daily: "Diário" },
   nav: { new: "Novos", daily: "Diários", board: "Jogos de tabuleiro", myGames: "Meus jogos" },
   getApp: "Instalar app",
   dailyBadge: "DESAFIO DIÁRIO",
@@ -185,6 +190,7 @@ const tr: Dictionary = {
   tagline: "İndirme yok. Bekleme yok. Hemen dal.",
   searchPlaceholder: "Oyun ara",
   searchLabel: "Oyun ara",
+  search: { games: "Oyunlar", guides: "Rehberler", noGames: "Oyun bulunamadı", daily: "Günlük" },
   nav: { new: "Yeni", daily: "Günlük", board: "Masa oyunları", myGames: "Oyunlarım" },
   getApp: "Uygulamayı yükle",
   dailyBadge: "GÜNLÜK BULMACA",
@@ -221,6 +227,7 @@ const fr: Dictionary = {
   tagline: "Pas de téléchargement. Pas d'attente. Plongez.",
   searchPlaceholder: "Rechercher un jeu",
   searchLabel: "Rechercher un jeu",
+  search: { games: "Jeux", guides: "Guides", noGames: "Aucun jeu trouvé", daily: "Du jour" },
   nav: { new: "Nouveautés", daily: "Du jour", board: "Jeux de société", myGames: "Mes jeux" },
   getApp: "Installer l'app",
   dailyBadge: "GRILLE DU JOUR",
@@ -257,6 +264,7 @@ const de: Dictionary = {
   tagline: "Kein Download. Kein Warten. Einfach eintauchen.",
   searchPlaceholder: "Spiele suchen",
   searchLabel: "Spiele suchen",
+  search: { games: "Spiele", guides: "Ratgeber", noGames: "Keine Spiele gefunden", daily: "Täglich" },
   nav: { new: "Neu", daily: "Täglich", board: "Brettspiele", myGames: "Meine Spiele" },
   getApp: "App installieren",
   dailyBadge: "TAGESRÄTSEL",
