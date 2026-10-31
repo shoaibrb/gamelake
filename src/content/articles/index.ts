@@ -23,6 +23,14 @@ import sudokuBeginners from "./en/how-to-play-sudoku";
 import sudokuStuck from "./en/sudoku-when-stuck";
 import tttWin from "./en/how-to-win-tic-tac-toe";
 import waterSortTips from "./en/water-sort-puzzle-tips";
+import crosswordBeginners from "./en/how-to-do-a-crossword-puzzle";
+import g2048HowToPlay from "./en/how-to-play-2048";
+import g2048Win from "./en/how-to-win-2048";
+import seaBattleHowToPlay from "./en/how-to-play-sea-battle";
+import snakeBeat from "./en/how-to-beat-the-snake-game";
+import snakeHistory from "./en/snake-game-history";
+import wordSearchFast from "./en/how-to-find-words-in-a-word-search";
+import wordSearchKids from "./en/word-search-for-kids";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -51,6 +59,14 @@ export const articles: Article[] = [
   waterSortTips,
   nonogramsSolve,
   dominoesHowToPlay,
+  g2048HowToPlay,
+  g2048Win,
+  seaBattleHowToPlay,
+  snakeBeat,
+  snakeHistory,
+  wordSearchFast,
+  wordSearchKids,
+  crosswordBeginners,
 ];
 
 export const guidesPath = "/guides/";
