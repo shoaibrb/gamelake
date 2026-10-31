@@ -159,6 +159,31 @@
   transform-box: fill-box;
   transform-origin: center;
 }
+/* "Teach me": a gold ring and a gold tile on the cell where the word starts, gold chip in the list */
+.teachRing {
+  fill: none;
+  stroke: #ffc93c;
+  stroke-width: 0.12;
+  stroke-dasharray: 0.3 0.12;
+  animation: ring 1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cellTeach::before {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(160deg, #ffe9a3 0%, #ffc93c 55%, #e0a01c 100%);
+}
+.wordTeach {
+  box-shadow: inset 0 0 0 2px #ffc93c;
+}
+.teachBtn {
+  flex: 1;
+  justify-content: center;
+}
+.lessonNote {
+  margin: 0;
+}
 
 /* ---------- Word list ---------- */
 .words {
@@ -310,7 +335,8 @@
   .slab,
   .capsuleNew,
   .wordNew,
-  .hintRing {
+  .hintRing,
+  .teachRing {
     animation: none;
   }
 }

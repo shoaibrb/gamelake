@@ -186,4 +186,63 @@ export function matchWord(p: Puzzle, found: boolean[], sel: number[]): number {
   return p.words.findIndex((w, k) => !found[k] && (w.cells.join(",") === fwd || w.cells.join(",") === rev));
 }
 
+/* ---------------- Teach me ---------------- */
+
+/** rare: hunt its rarest letter; first: its first letter is the rare one; double: look for its double letter; dir: which way it runs. */
+export type LessonKind = "rare" | "first" | "double" | "dir";
+export type DirFamily = "across" | "down" | "diagonal";
+export type Lesson = {
+  kind: LessonKind;
+  /** index into puzzle.words */
+  k: number;
+  word: string;
+  /** the letter to hunt for, and how many times it shows up in the whole grid */
+  letter: string;
+  count: number;
+  first: string;
+  start: number;
+  family: DirFamily;
+};
+
+/**
+ * Pure: which unfound word is easiest to spot, and how. The word with the rarest letter in the grid
+ * comes first (fewest copies to check). Asking again on the same word (`again`) names its direction family.
+ */
+export function teach(p: Puzzle, found: boolean[], again?: number): Lesson | null {
+  const tally = new Map<string, number>();
+  for (const ch of p.letters) tally.set(ch, (tally.get(ch) ?? 0) + 1);
+  const describe = (k: number): Lesson => {
+    const w = p.words[k];
+    const L = lettersOf(w.word);
+    let letter = L[0];
+    for (const ch of L) if ((tally.get(ch) ?? 0) < (tally.get(letter) ?? 0)) letter = ch;
+    const count = tally.get(letter) ?? 0;
+    const [a, b] = w.cells;
+    const dr = Math.sign(Math.floor(b / p.size) - Math.floor(a / p.size));
+    const dc = Math.sign((b % p.size) - (a % p.size));
+    const family: DirFamily = dr === 0 ? "across" : dc === 0 ? "down" : "diagonal";
+    const dbl = L.findIndex((ch, i) => i > 0 && ch === L[i - 1]);
+    const kind: LessonKind =
+      letter === L[0] ? "first" : count > 3 && dbl > 0 ? "double" : "rare";
+    return {
+      kind,
+      k,
+      word: w.word,
+      letter: kind === "double" ? L[dbl] : letter,
+      count: kind === "double" ? tally.get(L[dbl]) ?? 0 : count,
+      first: L[0],
+      start: w.cells[0],
+      family,
+    };
+  };
+  if (again !== undefined && again >= 0 && !found[again] && p.words[again]?.cells.length) {
+    return { ...describe(again), kind: "dir" };
+  }
+  const left = p.words.map((_, k) => k).filter((k) => !found[k] && p.words[k].cells.length > 1);
+  if (!left.length) return null;
+  const all = left.map(describe);
+  all.sort((x, y) => x.count - y.count || lettersOf(y.word).length - lettersOf(x.word).length);
+  return all[0];
+}
+
 export { todayKey };

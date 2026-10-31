@@ -1,11 +1,12 @@
 import type { Locale } from "@/lib/i18n";
 import { msStrings, type MsStrings } from "../minesweeper/strings";
+import type { Lesson } from "./engine";
 
 type Shared = Pick<
   MsStrings,
   | "easy" | "medium" | "hard" | "difficulty" | "time" | "best" | "newGame" | "playAgain" | "newBest" | "sound" | "music"
   | "daily" | "dailyTitle" | "score" | "combo" | "streak" | "level" | "hintBtn" | "hintsLeft" | "xpGained" | "levelUp"
-  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats"
+  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats" | "teachBtn"
 >;
 
 type Own = {
@@ -169,3 +170,73 @@ const own: Record<Locale, Own> = {
 export const wsStrings: Record<Locale, WsStrings> = Object.fromEntries(
   (Object.keys(own) as Locale[]).map((l) => [l, { ...msStrings[l], ...own[l] }]),
 ) as unknown as Record<Locale, WsStrings>;
+
+/** "Teach me": how to spot one hidden word. The direction family is only named on a second ask ("dir"). */
+export const wsTeach: Record<Locale, (l: Lesson) => string> = {
+  en: (l) => {
+    const n = l.count === 1 ? "only once" : `only ${l.count} times`;
+    const fam = { across: "across (sideways)", down: "up or down", diagonal: "on a diagonal" }[l.family];
+    const each = l.count === 1 ? "that" : "each";
+    switch (l.kind) {
+      case "first": return `Hunt for ${l.word}. It starts with ${l.first}, and ${l.first} shows up ${n} in the grid. Find ${each} ${l.first}, then check all 8 directions around it. I've circled where it starts!`;
+      case "rare": return `Hunt for ${l.word}. Don't scan for its first letter: look for ${l.letter}, its rarest letter, which shows up ${n}. Check around ${each} ${l.letter} in all 8 directions. The circle marks where ${l.word} starts, with ${l.first}.`;
+      case "double": return `Hunt for ${l.word}. Look for its double ${l.letter}${l.letter}: two of the same letter side by side stand out in a grid. Then check all 8 directions. The circle marks its first letter, ${l.first}.`;
+      case "dir": return `Still hiding? ${l.word} runs ${fam} from the circled ${l.first}. Look only that way and follow it letter by letter!`;
+    }
+  },
+  es: (l) => {
+    const n = l.count === 1 ? "solo una vez" : `solo ${l.count} veces`;
+    const fam = { across: "en horizontal", down: "en vertical", diagonal: "en diagonal" }[l.family];
+    const each = l.count === 1 ? "esa" : "cada";
+    switch (l.kind) {
+      case "first": return `Busca ${l.word}. Empieza por ${l.first}, y la ${l.first} sale ${n} en la sopa. Encuentra ${each} ${l.first} y mira en las 8 direcciones a su alrededor. ¡He marcado con un círculo dónde empieza!`;
+      case "rare": return `Busca ${l.word}. No busques su primera letra: busca la ${l.letter}, su letra más rara, que sale ${n}. Mira alrededor de ${each} ${l.letter} en las 8 direcciones. El círculo marca dónde empieza ${l.word}, con la ${l.first}.`;
+      case "double": return `Busca ${l.word}. Fíjate en su doble ${l.letter}${l.letter}: dos letras iguales juntas destacan en la sopa. Luego mira en las 8 direcciones. El círculo marca su primera letra, la ${l.first}.`;
+      case "dir": return `¿Sigue escondida? ${l.word} va ${fam} desde la ${l.first} del círculo. Mira solo en esa dirección y síguela letra a letra.`;
+    }
+  },
+  pt: (l) => {
+    const n = l.count === 1 ? "só uma vez" : `só ${l.count} vezes`;
+    const fam = { across: "na horizontal", down: "na vertical", diagonal: "na diagonal" }[l.family];
+    const each = l.count === 1 ? "esse" : "cada";
+    switch (l.kind) {
+      case "first": return `Procure ${l.word}. Começa com ${l.first}, e o ${l.first} aparece ${n} no caça-palavras. Ache ${each} ${l.first} e olhe nas 8 direções em volta. Marquei com um círculo onde começa!`;
+      case "rare": return `Procure ${l.word}. Não procure a primeira letra: procure o ${l.letter}, a letra mais rara dela, que aparece ${n}. Olhe em volta de ${each} ${l.letter} nas 8 direções. O círculo marca onde ${l.word} começa, com ${l.first}.`;
+      case "double": return `Procure ${l.word}. Repare no ${l.letter}${l.letter} duplo: duas letras iguais lado a lado chamam atenção. Depois olhe nas 8 direções. O círculo marca a primeira letra, ${l.first}.`;
+      case "dir": return `Ainda escondida? ${l.word} vai ${fam} a partir do ${l.first} do círculo. Olhe só nessa direção e siga letra por letra!`;
+    }
+  },
+  tr: (l) => {
+    const n = l.count === 1 ? "yalnızca bir kez" : `yalnızca ${l.count} kez`;
+    const fam = { across: "yatay", down: "dikey", diagonal: "çapraz" }[l.family];
+    const each = l.count === 1 ? "O" : "Her";
+    switch (l.kind) {
+      case "first": return `${l.word} kelimesini ara. ${l.first} harfiyle başlıyor ve ${l.first} tabloda ${n} geçiyor. ${each} ${l.first} harfini bul, sonra çevresindeki 8 yöne bak. Başladığı yeri daireyle işaretledim!`;
+      case "rare": return `${l.word} kelimesini ara. İlk harfine değil, en nadir harfi olan ${l.letter} harfine bak: tabloda ${n} geçiyor. ${each} ${l.letter} harfinin çevresine 8 yönde bak. Daire, ${l.word} kelimesinin ${l.first} ile başladığı yeri gösteriyor.`;
+      case "double": return `${l.word} kelimesini ara. İçindeki çift ${l.letter}${l.letter} harfine bak: yan yana iki aynı harf tabloda hemen göze çarpar. Sonra 8 yöne bak. Daire, ilk harfi olan ${l.first} harfini gösteriyor.`;
+      case "dir": return `Hâlâ saklanıyor mu? ${l.word}, dairedeki ${l.first} harfinden ${fam} gidiyor. Sadece o yöne bak ve harf harf takip et!`;
+    }
+  },
+  fr: (l) => {
+    const n = l.count === 1 ? "une seule fois" : `seulement ${l.count} fois`;
+    const fam = { across: "à l'horizontale", down: "à la verticale", diagonal: "en diagonale" }[l.family];
+    const each = l.count === 1 ? "ce" : "chaque";
+    switch (l.kind) {
+      case "first": return `Cherchez ${l.word}. Il commence par ${l.first}, et le ${l.first} apparaît ${n} dans la grille. Trouvez ${each} ${l.first}, puis regardez dans les 8 directions autour. J'ai entouré l'endroit où il commence !`;
+      case "rare": return `Cherchez ${l.word}. Ne cherchez pas sa première lettre : cherchez le ${l.letter}, sa lettre la plus rare, qui apparaît ${n}. Regardez autour de ${each} ${l.letter} dans les 8 directions. Le cercle marque le début de ${l.word}, avec ${l.first}.`;
+      case "double": return `Cherchez ${l.word}. Repérez son double ${l.letter}${l.letter} : deux lettres identiques côte à côte se voient tout de suite. Puis regardez dans les 8 directions. Le cercle marque sa première lettre, ${l.first}.`;
+      case "dir": return `Toujours caché ? ${l.word} part du ${l.first} entouré et file ${fam}. Regardez seulement dans ce sens et suivez-le lettre par lettre !`;
+    }
+  },
+  de: (l) => {
+    const n = l.count === 1 ? "nur einmal" : `nur ${l.count}-mal`;
+    const fam = { across: "waagerecht", down: "senkrecht", diagonal: "schräg" }[l.family];
+    const each = l.count === 1 ? "dieses" : "jedes";
+    switch (l.kind) {
+      case "first": return `Such ${l.word}. Es fängt mit ${l.first} an, und ${l.first} kommt ${n} im Gitter vor. Finde ${each} ${l.first} und schau in alle 8 Richtungen drumherum. Ich hab den Anfang eingekreist!`;
+      case "rare": return `Such ${l.word}. Such nicht den ersten Buchstaben, sondern ${l.letter}, den seltensten: Er kommt ${n} vor. Schau rund um ${each} ${l.letter} in alle 8 Richtungen. Der Kreis zeigt, wo ${l.word} anfängt, mit ${l.first}.`;
+      case "double": return `Such ${l.word}. Achte auf das doppelte ${l.letter}${l.letter}: Zwei gleiche Buchstaben nebeneinander fallen sofort auf. Dann schau in alle 8 Richtungen. Der Kreis zeigt den ersten Buchstaben, ${l.first}.`;
+      case "dir": return `Immer noch versteckt? ${l.word} läuft vom eingekreisten ${l.first} aus ${fam}. Schau nur in diese Richtung und folge ihm Buchstabe für Buchstabe!`;
+    }
+  },
+};

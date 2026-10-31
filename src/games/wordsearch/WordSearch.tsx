@@ -19,6 +19,7 @@ import {
   levelFromXp,
   loadProfile,
   nextHatGoal,
+  noteTeach,
   recordGame,
   saveProfile,
   type Hat,
@@ -43,11 +44,13 @@ import {
   lineCells,
   matchWord,
   snapLine,
+  teach,
   todayKey,
   type Difficulty,
+  type Lesson,
   type Puzzle,
 } from "./engine";
-import { wsStrings } from "./strings";
+import { wsStrings, wsTeach } from "./strings";
 import s from "./wordsearch.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -147,6 +150,8 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const [combo, setCombo] = useState(1);
   const [hints, setHints] = useState(HINTS_PER_GAME);
   const [hintCell, setHintCell] = useState<number | null>(null);
+  /** "Teach me": the word Hop picked and how to spot it; goes when that word is found. */
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const [justFound, setJustFound] = useState<number | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.idle[0]);
@@ -207,6 +212,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
         setElapsed(0);
         setScore(0);
         setHintCell(null);
+        setLesson(null);
         setShowEnd(false);
         setRaceEnd(null);
         raceRound.current = 0;
@@ -229,6 +235,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       comboRef.current = 1;
       setHints(HINTS_PER_GAME);
       setHintCell(null);
+      setLesson(null);
       setShowEnd(false);
       setEndInfo(null);
       setNewBest(false);
@@ -510,6 +517,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
     setFound(f);
     setOrder((o) => [...o, k]);
     setHintCell(null);
+    setLesson((l) => (l && l.k === k ? null : l));
     setJustFound(k);
     setTimeout(() => setJustFound((j) => (j === k ? null : j)), 900);
 
@@ -649,11 +657,32 @@ export function WordSearch({ locale }: { locale: Locale }) {
     if (!left.length) return;
     const k = pick(left);
     setHints((h) => h - 1);
+    setLesson(null);
     setHintCell(puzzle.words[k].cells[0]);
     scoreRef.current = Math.max(0, scoreRef.current - 30 * DIFF_MULT[diff]);
     setScore(scoreRef.current);
     sfx.flag();
     say("think", false, t.hintSay);
+  };
+
+  // "Teach me" (solo only): Hop picks the word with the rarest letter and shows how to hunt for it.
+  // Asking again on the same word adds which way it runs. Like a hint, it costs a few points.
+  const useTeach = () => {
+    if (status !== "playing" || race) return;
+    unlock();
+    const again = lesson && lesson.kind !== "dir" && !found[lesson.k] ? lesson.k : undefined;
+    const l = teach(puzzle, found, again);
+    if (!l) return;
+    const text = wsTeach[locale](l);
+    if (!lesson || lesson.k !== l.k) {
+      scoreRef.current = Math.max(0, scoreRef.current - 20 * DIFF_MULT[diff]);
+      setScore(scoreRef.current);
+    }
+    setHintCell(null);
+    setLesson({ ...l, text });
+    setProfile(noteTeach(profile));
+    sfx.flag();
+    say("think", false, text);
   };
 
   const share = async () => {
@@ -912,13 +941,21 @@ export function WordSearch({ locale }: { locale: Locale }) {
                   className={s.hintRing}
                 />
               )}
+              {lesson && !race && (
+                <circle
+                  cx={(lesson.start % size) + 0.5}
+                  cy={Math.floor(lesson.start / size) + 0.5}
+                  r="0.44"
+                  className={s.teachRing}
+                />
+              )}
             </svg>
             {puzzle.letters.map((ch, i) => (
               <span
                 key={i}
                 role="gridcell"
                 aria-label={ch}
-                className={`${s.cell} ${selSet.has(i) ? s.cellSel : ""} ${i === focus ? s.cellFocus : ""} ${cellInk.has(i) ? s.cellFound : ""}`}
+                className={`${s.cell} ${selSet.has(i) ? s.cellSel : ""} ${i === focus ? s.cellFocus : ""} ${cellInk.has(i) ? s.cellFound : ""} ${lesson && !race && lesson.start === i ? s.cellTeach : ""}`}
                 style={
                   cellInk.has(i)
                     ? ({ "--tile": cellInk.get(i) } as CSSProperties)
@@ -1109,7 +1146,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
         {wordsSorted.map(({ w, k }) => (
           <li
             key={k}
-            className={`${s.word} ${found[k] ? s.wordFound : ""} ${justFound === k ? s.wordNew : ""}`}
+            className={`${s.word} ${found[k] ? s.wordFound : ""} ${justFound === k ? s.wordNew : ""} ${lesson && !race && lesson.k === k ? s.wordTeach : ""}`}
             style={
               found[k] ? ({ "--ink": inkOf(k) } as CSSProperties) : undefined
             }
@@ -1141,7 +1178,23 @@ export function WordSearch({ locale }: { locale: Locale }) {
             {t.hintBtn} · {hints}
           </button>
         </li>}
+        {!race && <li className={s.hintChipItem}>
+          <button
+            type="button"
+            className={s.hintChip}
+            onClick={useTeach}
+            disabled={status !== "playing"}
+          >
+            🐸 {t.teachBtn}
+          </button>
+        </li>}
       </ul>
+
+      {lesson && !race && (
+        <p className={`${ms.lessonNote} ${s.lessonNote}`} role="status">
+          <span aria-hidden="true">🐸</span> {lesson.text}
+        </p>
+      )}
 
       {race && (
         <div className={s.raceBox}>
@@ -1172,6 +1225,15 @@ export function WordSearch({ locale }: { locale: Locale }) {
             {t.hintBtn}
             <small>{t.hintsLeft(hints)}</small>
           </span>
+        </button>
+        <button
+          type="button"
+          className={`${ms.toolBtn} ${s.teachBtn}`}
+          onClick={useTeach}
+          disabled={status !== "playing"}
+        >
+          <span aria-hidden="true">🐸</span>
+          <span>{t.teachBtn}</span>
         </button>
         <button
           type="button"
