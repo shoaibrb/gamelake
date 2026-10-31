@@ -1289,3 +1289,9 @@
     --cs: max(16px, min(44px, (100dvh - 400px) / var(--rows), (100cqw - 16px) / var(--cols)));
   }
 }
+
+/* race: progress bars above the controls, the table bar below them */
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}

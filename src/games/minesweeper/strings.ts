@@ -66,6 +66,17 @@ export type MsStrings = {
   next: string;
   hats: Record<string, string>;
   cell: (row: number, col: number) => string;
+  /** Race mode (online): both players clear the same lake. */
+  race: {
+    intro: string;
+    help: string;
+    /** You hit a pufferfish; the other player can still finish. */
+    youOut: string;
+    /** The other player hit one. */
+    theyOut: (name: string) => string;
+    /** Both hit one. */
+    bothOut: string;
+  };
   hop: {
     idle: string[];
     think: string[];
@@ -149,6 +160,13 @@ const en: MsStrings = {
     wizard: "Wizard hat",
   },
   cell: (r, c) => `Row ${r}, column ${c}`,
+  race: {
+    intro: "Same lake for both of you, and the middle is already open. Clear every safe pad first to win!",
+    help: "One pufferfish and you're out, no life ring. The table opens the pads; flags are yours to place.",
+    youOut: "Splash! You're out of this race. Let's see if they can finish…",
+    theyOut: (n) => `${n} woke a pufferfish! Clear the lake to win.`,
+    bothOut: "Both of you woke a pufferfish. Nobody wins this lake!",
+  },
   hop: {
     idle: [
       "Pick any pad. The first one is always safe!",
@@ -243,6 +261,13 @@ const es: MsStrings = {
     wizard: "Sombrero de mago",
   },
   cell: (r, c) => `Fila ${r}, columna ${c}`,
+  race: {
+    intro: "El mismo lago para los dos, con el centro ya abierto. ¡Gana quien limpie primero todos los nenúfares seguros!",
+    help: "Un pez globo y quedas fuera, sin salvavidas. La mesa abre los nenúfares; las banderas las pones tú.",
+    youOut: "¡Chof! Quedas fuera de esta carrera. A ver si el otro termina…",
+    theyOut: (n) => `¡${n} despertó a un pez globo! Limpia el lago para ganar.`,
+    bothOut: "Los dos despertasteis a un pez globo. ¡Este lago no lo gana nadie!",
+  },
   hop: {
     idle: [
       "Elige cualquier nenúfar. ¡El primero siempre es seguro!",
@@ -333,6 +358,13 @@ const pt: MsStrings = {
     wizard: "Chapéu de mago",
   },
   cell: (r, c) => `Linha ${r}, coluna ${c}`,
+  race: {
+    intro: "O mesmo lago para os dois, com o meio já aberto. Quem limpar primeiro todas as vitórias-régias seguras vence!",
+    help: "Um baiacu e você está fora, sem boia. A mesa abre as folhas; as bandeiras ficam por sua conta.",
+    youOut: "Tchibum! Você saiu desta corrida. Vamos ver se o outro termina…",
+    theyOut: (n) => `${n} acordou um baiacu! Limpe o lago para vencer.`,
+    bothOut: "Vocês dois acordaram um baiacu. Ninguém vence este lago!",
+  },
   hop: {
     idle: [
       "Escolha qualquer folha. A primeira é sempre segura!",
@@ -423,6 +455,13 @@ const tr: MsStrings = {
     wizard: "Büyücü şapkası",
   },
   cell: (r, c) => `Satır ${r}, sütun ${c}`,
+  race: {
+    intro: "İkiniz için aynı göl, ortası zaten açık. Tüm güvenli nilüferleri ilk açan kazanır!",
+    help: "Tek balon balığı ve oyun dışısın, can simidi yok. Nilüferleri masa açar; bayrakları sen koyarsın.",
+    youOut: "Şapır! Bu yarışta yoksun. Bakalım o bitirebilecek mi…",
+    theyOut: (n) => `${n} bir balon balığını uyandırdı! Gölü temizle, kazan.`,
+    bothOut: "İkiniz de bir balon balığını uyandırdınız. Bu gölü kimse kazanamadı!",
+  },
   hop: {
     idle: [
       "Bir nilüfer seç. İlki her zaman güvenli!",
@@ -516,6 +555,13 @@ const fr: MsStrings = {
     wizard: "Chapeau de magicien",
   },
   cell: (r, c) => `Ligne ${r}, colonne ${c}`,
+  race: {
+    intro: "Le même lac pour vous deux, avec le centre déjà ouvert. Le premier à dégager tous les nénuphars sûrs gagne !",
+    help: "Un poisson-globe et tu es éliminé, pas de bouée. La table ouvre les nénuphars ; les drapeaux, c'est toi qui les poses.",
+    youOut: "Plouf ! Tu es éliminé de cette course. Voyons si l'autre va finir…",
+    theyOut: (n) => `${n} a réveillé un poisson-globe ! Dégage le lac pour gagner.`,
+    bothOut: "Vous avez réveillé un poisson-globe tous les deux. Personne ne gagne ce lac !",
+  },
   hop: {
     idle: [
       "Choisissez un nénuphar. Le premier est toujours sûr !",
@@ -613,6 +659,13 @@ const de: MsStrings = {
     wizard: "Zauberhut",
   },
   cell: (r, c) => `Zeile ${r}, Spalte ${c}`,
+  race: {
+    intro: "Derselbe See für euch beide, die Mitte ist schon offen. Wer zuerst alle sicheren Seerosen aufdeckt, gewinnt!",
+    help: "Ein Kugelfisch und du bist raus, kein Rettungsring. Der Tisch deckt die Blätter auf, die Fahnen setzt du selbst.",
+    youOut: "Platsch! Für dich ist das Rennen vorbei. Mal sehen, ob der andere es schafft…",
+    theyOut: (n) => `${n} hat einen Kugelfisch geweckt! Räum den See ab und du gewinnst.`,
+    bothOut: "Ihr habt beide einen Kugelfisch geweckt. Diesen See gewinnt keiner!",
+  },
   hop: {
     idle: [
       "Wähl ein Blatt. Das erste ist immer sicher!",

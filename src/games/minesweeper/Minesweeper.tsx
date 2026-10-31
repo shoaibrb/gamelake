@@ -42,6 +42,7 @@ import {
   dailyBoard,
   dailyNumber,
   emptyBoard,
+  neighbors,
   flagsPlaced,
   teach,
   type Lesson,
@@ -55,12 +56,29 @@ import {
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import type { EndCard } from "../shared/GameShell";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
 const DIFF_MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4 };
 
-type Mode = Difficulty | "daily";
+type Mode = Difficulty | "daily" | "race";
+/** The race lake as the table sends it: its size and how many pufferfish, never where they are. */
+type RacePub = { rows: number; cols: number; mines: number };
+/** This seat's squares the table has opened ([square, number]), and the mine it hit. */
+type RaceMine = { cells: [number, number][]; boom?: number };
+
+/** The race board as this player knows it: no mines, only what the table has opened. */
+function raceBoard(pub: RacePub, cells: [number, number][] = []): Board {
+  const b = emptyBoard(pub);
+  for (const [i, n] of cells) b.cells[i] = { ...b.cells[i], open: true, adj: n };
+  return { ...b, status: "playing" };
+}
 
 function fmtTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -100,8 +118,11 @@ type EndInfo = {
 
 export function Minesweeper({ locale }: { locale: Locale }) {
   const t = msStrings[locale];
+  const o = onlineStrings[locale];
   const [mode, setModeState] = useState<Mode>("easy");
-  const diff: Difficulty = mode === "daily" ? "medium" : mode;
+  const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
+  const race = mode === "race";
+  const embedded = !!useEmbed();
   const [board, setBoard] = useState<Board>(() => emptyBoard(configs.easy));
   const [tapMode, setTapMode] = useState<"dig" | "flag">("dig");
   const [mood, setMood] = useState<Mood>("idle");
@@ -148,6 +169,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const popupId = useRef(0);
   const scoreRef = useRef(0);
   const comboRef = useRef(1);
+  const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  const newGameRef = useRef<(m: Mode) => void>(() => {});
+  const onReply = useRef<(d: unknown) => void>(() => {});
 
   useEffect(() => {
     setMutedState(isMuted());
@@ -156,7 +183,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     const p = loadProfile();
     setProfile(p);
     setDailyDone(isDailyDone(p, "minesweeper"));
-    if (takeDailyLink()) newGame("daily");
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      newGame("race");
+      void table.join(code.toUpperCase());
+    } else if (takeDailyLink()) newGame("daily");
     requestMusic();
     return () => releaseMusic();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -221,13 +252,19 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setPopups([]);
     setEndInfo(null);
     setCopied(false);
+    setRaceEnd(null);
   }, []);
 
   const newGame = useCallback(
     (m: Mode = mode) => {
       setModeState(m);
       resetRound();
-      if (m === "daily") {
+      if (m === "race") {
+        // a closed lake until the table hands one out; races are never saved
+        setBoard({ ...emptyBoard(configs.medium), status: "ready" });
+        raceRound.current = 0;
+        say("idle", false, t.race.intro);
+      } else if (m === "daily") {
         const { board: b, start } = dailyBoard("medium");
         setBoard(b);
         setFocus(start);
@@ -239,8 +276,101 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         say("idle", false);
       }
     },
-    [mode, resetRound, say, t.noGuess],
+    [mode, resetRound, say, t.noGuess, t.race.intro],
   );
+  newGameRef.current = newGame;
+
+  // ---- race: the table is the board; every dig goes there and comes back as opened squares --------
+  const table = useTable({
+    game: "minesweeper",
+    locale,
+    onNoOpponent: () => {
+      newGameRef.current("medium");
+      say("happy", false, o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => onReply.current(d),
+  });
+  const sayText = useCallback((m: Mood, text: string) => say(m, false, text), [say]);
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "minesweeper",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: setRaceEnd,
+    say: sayText,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  const raceMine = view?.race?.mine as RaceMine | undefined;
+  const outNow = !!view?.race?.out?.[view.you];
+  /** Race: this seat may dig and flag right now. */
+  const raceLive = round.live && !counting && !outNow;
+  // a new race round: the table's lake with the shared opening already open
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    resetRound();
+    setBoard(raceBoard(racePub, raceMine?.cells));
+    setFocus(Math.floor(racePub.rows / 2) * racePub.cols + Math.floor(racePub.cols / 2));
+    say("think", false, o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  // back after a dropped connection: the table's opened squares are the truth
+  useEffect(() => {
+    if (!race || !racePub || !raceMine || view?.status !== "playing") return;
+    if (raceMine.cells.length <= board.cells.filter((c) => c.open && !c.mine).length) return;
+    setBoard((b) => {
+      const cells = b.cells.map((c) => ({ ...c }));
+      for (const [i, n] of raceMine.cells) cells[i] = { ...cells[i], open: true, flag: false, adj: n };
+      return { ...b, cells };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, raceMine?.cells.length]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  // the round is over: show where every pufferfish was
+  useEffect(() => {
+    if (!race || view?.status !== "over") return;
+    const mines = (view.race?.reveal as { mines?: number[] } | undefined)?.mines ?? [];
+    setBoard((b) => {
+      const cells = b.cells.map((c) => ({ ...c }));
+      for (const i of mines) if (cells[i]) cells[i] = { ...cells[i], mine: true, open: !cells[i].flag || cells[i].open };
+      return { ...b, cells, status: view.winner === view.you ? "won" : "lost" };
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.status, view?.round]);
+  // left the table (or it closed): back to a closed lake for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) newGameRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", false, o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+  // the other player hit a pufferfish
+  const theyOut = !!view?.race?.out?.some((x, i) => x && i !== view.you);
+  useEffect(() => {
+    if (!race || !theyOut || !view || view.status !== "playing" || outNow) return;
+    say("happy", false, t.race.theyOut(round.nameOf(view.seats.findIndex((_, i) => i !== view.you))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, theyOut]);
 
   // splashes and ripples belong to the lake; the classic look stays still (the win fireworks stay)
   const fx = () => (classic ? null : particles.current);
@@ -325,7 +455,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   };
 
   const doFlag = (i: number) => {
-    if (board.status !== "playing" || board.cells[i].open) return;
+    if (board.status !== "playing" || board.cells[i].open || (race && !raceLive)) return;
     const wasFlag = board.cells[i].flag;
     setBoard(toggleFlag(board, i));
     // a lesson stays up while you work through it; flagged pads drop out of it
@@ -340,10 +470,77 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     fx()?.ripple(c.x, c.y, 26, "#FF8A57");
   };
 
+  /** Race: ask the table to open a pad (or chord an open number). Flags go along so the flood stops at them. */
+  const raceDig = (i: number) => {
+    const cell = board.cells[i];
+    if (cell.open) {
+      if (!cell.adj) return;
+      const around = neighbors(board, i);
+      if (around.filter((n) => board.cells[n].flag).length !== cell.adj) return;
+      if (around.every((n) => board.cells[n].open || board.cells[n].flag)) return;
+    }
+    const flags = board.cells.flatMap((c, k) => (c.flag && !c.open ? [k] : []));
+    table.send({ t: "race", d: { open: i, flags } });
+    sfx.tap();
+  };
+  onReply.current = (d) => {
+    const r = d as { cells?: [number, number][]; boom?: number };
+    if (!race) return;
+    if (typeof r.boom === "number") {
+      const at = r.boom;
+      setBoard((b) => {
+        const cells = b.cells.map((c, k) => (k === at ? { ...c, open: true, mine: true, flag: false } : c));
+        return { ...b, cells, status: "lost" };
+      });
+      setBoom(at);
+      setTimeout(() => {
+        const bc = centerOf(at);
+        fx()?.burst(bc.x, bc.y);
+      }, 0);
+      sfx.boom();
+      haptic([60, 40, 120]);
+      setShake(true);
+      setTimeout(() => setShake(false), 520);
+      say("lost", false, t.race.youOut);
+      return;
+    }
+    if (!r.cells?.length) return;
+    const first = r.cells[0][0];
+    const origin = { r: Math.floor(first / board.cols), c: first % board.cols };
+    const next: Record<number, number> = {};
+    r.cells.forEach(([k]) => {
+      const dr = Math.floor(k / board.cols) - origin.r;
+      const dc = (k % board.cols) - origin.c;
+      next[k] = Math.round(Math.sqrt(dr * dr + dc * dc) * 38);
+    });
+    setDelays(next);
+    setBoard((b) => {
+      const cells = b.cells.map((c) => ({ ...c }));
+      for (const [k, n] of r.cells!) cells[k] = { ...cells[k], open: true, flag: false, adj: n };
+      return { ...b, cells };
+    });
+    const c = centerOf(first);
+    const n = r.cells.length;
+    if (n > 6) {
+      sfx.cascade(n);
+      fx()?.splash(c.x, c.y, 1.6);
+      fx()?.ripple(c.x, c.y, 60 + Math.min(140, n * 3));
+      haptic(18);
+    } else {
+      sfx.pop(3);
+      fx()?.splash(c.x, c.y, 0.7);
+      haptic(6);
+    }
+  };
+
   const doDig = (i: number) => {
     if (board.status === "won" || board.status === "lost") return;
     const cell = board.cells[i];
     if (cell.flag) return;
+    if (race) {
+      if (raceLive) raceDig(i);
+      return;
+    }
     const res = reveal(board, i);
     if (res.board === board) return;
     if (!started.current) started.current = Date.now();
@@ -453,6 +650,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   };
   // "Teach me": Hop points at the numbers to read and the pads they decide, and says why.
   const useTeach = () => {
+    if (race) return;
     const l = teach(board);
     if (!l) return;
     if (l.kind !== "start") {
@@ -585,10 +783,15 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
   const minesLeft = board.mines - flagsPlaced(board);
   const total = board.cells.length - board.mines;
+  // a race board knows no mines, so count the opened squares instead
   const progress =
     board.status === "ready"
       ? 0
-      : Math.round(((total - safeLeft(board)) / total) * 100);
+      : race
+        ? Math.round((board.cells.filter((c) => c.open && !c.mine).length / total) * 100)
+        : Math.round(((total - safeLeft(board)) / total) * 100);
+  const hideGrid = race && (counting || table.phase !== "live");
+  const modeList: Mode[] = ["easy", "medium", "hard", "daily", ...onlineMode(table, embedded, "race", o.race).map((x) => x.id as Mode)];
   const lvl = profile
     ? levelFromXp(profile.xp)
     : { level: 1, into: 0, need: 150 };
@@ -610,13 +813,17 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>
-          {(["easy", "medium", "hard", "daily"] as Mode[]).map((m) => (
+          {modeList.map((m) => (
             <button
               key={m}
               type="button"
               aria-pressed={mode === m}
               className={`${s.segBtn} ${m === "daily" ? s.segDaily : ""}`}
-              onClick={() => newGame(m)}
+              onClick={() => {
+                if (race && m !== "race") table.leave();
+                if (m === "race") table.setProblem(null);
+                newGame(m);
+              }}
             >
               {m === "daily" ? (
                 <>
@@ -636,6 +843,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   {t.daily}
                   {dailyDone && <span className={s.dot} aria-hidden="true" />}
                 </>
+              ) : m === "race" ? (
+                o.race
               ) : (
                 t[m]
               )}
@@ -665,7 +874,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.time}: </span>
             <b>{fmtTime(elapsed)}</b>
           </span>
-          <span
+          {!race && <span
             className={`${s.stat} ${s.scoreStat} ${combo > 1 ? s.comboHot : ""}`}
             title={t.score}
           >
@@ -681,7 +890,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.score}: </span>
             <b>{score.toLocaleString()}</b>
             {combo > 1 && <em className={s.comboTag}>×{combo}</em>}
-          </span>
+          </span>}
         </div>
       </div>
 
@@ -742,7 +951,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <button
               type="button"
               className={s.cFace}
-              onClick={() => newGame()}
+              onClick={() => !race && newGame()}
               aria-label={t.newGame}
               title={t.newGame}
             >
@@ -767,8 +976,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         <div
           className={s.board}
           style={
-            { "--cols": board.cols, "--rows": board.rows } as CSSProperties
+            { "--cols": board.cols, "--rows": board.rows, ...(hideGrid ? { filter: "blur(10px)" } : {}) } as CSSProperties
           }
+          aria-hidden={hideGrid || undefined}
           role="grid"
           aria-label="Minesweeper"
           aria-rowcount={board.rows}
@@ -915,7 +1125,51 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           </div>
         )}
 
-        {showEnd && profile && endInfo && (
+        {race &&
+          !raceEnd &&
+          (table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="minesweeper" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="minesweeper" />
+          ))}
+        {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
+        {race && raceEnd && profile && (
+          <div className={s.end} role="dialog" aria-label={raceEnd.title}>
+            <div className={s.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+              <Mascot
+                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
+                size={104}
+                hat={hat}
+              />
+              <h2 className={s.endTitle}>{raceEnd.result === "draw" && view?.reason === "draw" ? t.race.bothOut : raceEnd.title}</h2>
+              {raceEnd.body && <p className={s.endBody}>{raceEnd.body}</p>}
+              <div className={s.endGrid}>
+                {raceEnd.cells.map((c) => (
+                  <span key={c.label}>
+                    <small>{c.label}</small>
+                    <b>{c.value}</b>
+                  </span>
+                ))}
+              </div>
+              <div className={s.badges}>
+                <span className={s.xpBadge}>{t.xpGained(raceEnd.xp)}</span>
+                {raceEnd.leveled && <span className={s.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {raceEnd.hats.length > 0 && <span className={s.hatBadge}>{t.newHat}</span>}
+              </div>
+              <div className={s.endActions}>
+                {raceEnd.secondary && (
+                  <button type="button" className={s.ghost} onClick={raceEnd.secondary.onClick}>
+                    {raceEnd.secondary.label}
+                  </button>
+                )}
+                <button type="button" className={s.play} onClick={raceEnd.primary.onClick} autoFocus>
+                  {raceEnd.primary.label}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {!race && showEnd && profile && endInfo && (
           <div
             className={s.end}
             role="dialog"
@@ -1034,6 +1288,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           <span aria-hidden="true">🐸</span> {lesson.text}
         </p>
       )}
+      {race && (
+        <div className={s.raceBox}>
+          <RaceStrip table={table} locale={locale} />
+        </div>
+      )}
       <div className={s.bottom}>
         <div className={s.modeSwitch} role="group" aria-label={t.mode}>
           <button
@@ -1067,7 +1326,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             {t.flag}
           </button>
         </div>
-        <button
+        {!race && <button
           type="button"
           className={s.toolBtn}
           onClick={useTeach}
@@ -1088,22 +1347,27 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
           </svg>
           <span>{t.teachBtn}</span>
-        </button>
-        <span
+        </button>}
+        {!race && <span
           className={`${s.ringSlot} ${ring ? "" : s.ringGone}`}
           title={t.lifeRing}
           aria-label={`${t.lifeRing}: ${ring ? 1 : 0}`}
         >
           <LifeRing size={30} />
-        </span>
-        <button type="button" className={s.newBtn} onClick={() => newGame()}>
+        </span>}
+        {!race && <button type="button" className={s.newBtn} onClick={() => newGame()}>
           {t.newGame}
-        </button>
+        </button>}
       </div>
+      {race && (
+        <div className={s.raceBox}>
+          <OnlineBar table={table} locale={locale} showTurn={false} />
+        </div>
+      )}
       <div className={s.footerRow}>
         <p className={s.hint}>
           <CoachHelp />
-          {mode === "daily" && dailyDone && board.status !== "playing"
+          {race ? t.race.help : mode === "daily" && dailyDone && board.status !== "playing"
             ? t.dailyDone
             : t.hint}
         </p>
