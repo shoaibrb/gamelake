@@ -6,9 +6,11 @@ import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import dominoesStrategy from "./dominoes-strategy";
 import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
+import howToBeatTheSnakeGame from "./how-to-beat-the-snake-game";
 import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
+import howToPlay2048 from "./how-to-play-2048";
 import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
 import howToPlayBubbleShooter from "./how-to-play-bubble-shooter";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -16,8 +18,10 @@ import howToPlayDominoes from "./how-to-play-dominoes";
 import howToPlayFourInARow from "./how-to-play-four-in-a-row";
 import howToPlayFreecell from "./how-to-play-freecell";
 import howToPlayLudo from "./how-to-play-ludo";
+import howToPlayMahjongSolitaire from "./how-to-play-mahjong-solitaire";
 import howToPlayMexicanTrainDominoes from "./how-to-play-mexican-train-dominoes";
 import howToPlayReversi from "./how-to-play-reversi";
+import howToPlaySeaBattle from "./how-to-play-sea-battle";
 import howToPlaySolitaire from "./how-to-play-solitaire";
 import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import howToPlaySudoku from "./how-to-play-sudoku";
@@ -25,6 +29,7 @@ import howToPlayWaterSortPuzzle from "./how-to-play-water-sort-puzzle";
 import howToSetUpAChessBoard from "./how-to-set-up-a-chess-board";
 import howToSetUpSolitaire from "./how-to-set-up-solitaire";
 import howToSolveNonograms from "./how-to-solve-nonograms";
+import howToWin2048 from "./how-to-win-2048";
 import howToWinAtReversi from "./how-to-win-at-reversi";
 import howToWinCheckers from "./how-to-win-checkers";
 import howToWinChessIn4Moves from "./how-to-win-chess-in-4-moves";
@@ -34,9 +39,12 @@ import howToWinSolitaire from "./how-to-win-solitaire";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
 import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
 import ludoStrategy from "./ludo-strategy";
+import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
 import minesweeperPatterns from "./minesweeper-patterns";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
 import nonogramTechniques from "./nonogram-techniques";
+import seaBattleStrategy from "./sea-battle-strategy";
+import snakeGameHistory from "./snake-game-history";
 import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
@@ -54,9 +62,11 @@ export const translations: TranslatedArticle[] = [
   dominoesStrategy,
   freecellStrategy,
   howChessPiecesMove,
+  howToBeatTheSnakeGame,
   howToDoAJigsawPuzzle,
   howToDoAJigsawPuzzleFaster,
   howToKeepScoreInDominoes,
+  howToPlay2048,
   howToPlayBlockPuzzle,
   howToPlayBubbleShooter,
   howToPlayCheckers,
@@ -64,8 +74,10 @@ export const translations: TranslatedArticle[] = [
   howToPlayFourInARow,
   howToPlayFreecell,
   howToPlayLudo,
+  howToPlayMahjongSolitaire,
   howToPlayMexicanTrainDominoes,
   howToPlayReversi,
+  howToPlaySeaBattle,
   howToPlaySolitaire,
   howToPlaySpiderSolitaire,
   howToPlaySudoku,
@@ -73,6 +85,7 @@ export const translations: TranslatedArticle[] = [
   howToSetUpAChessBoard,
   howToSetUpSolitaire,
   howToSolveNonograms,
+  howToWin2048,
   howToWinAtReversi,
   howToWinCheckers,
   howToWinChessIn4Moves,
@@ -82,9 +95,12 @@ export const translations: TranslatedArticle[] = [
   howToWinTicTacToe,
   isSudokuGoodForYourBrain,
   ludoStrategy,
+  mahjongSolitaireStrategy,
   minesweeperPatterns,
   minesweeperRulesAndHistory,
   nonogramTechniques,
+  seaBattleStrategy,
+  snakeGameHistory,
   spiderSolitaireStrategy,
   sudokuWhenStuck,
   ticTacToeStrategy,
