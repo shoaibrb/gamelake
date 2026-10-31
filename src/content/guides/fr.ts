@@ -14,9 +14,9 @@ const fr: GuideSet = {
         "Le mot du jour est le même pour tous et change chaque jour. Facile, Moyen et Difficile sont des parties d'entraînement à rejouer autant que vous voulez. En Difficile, il faut réutiliser tous les indices trouvés.",
       ],
       tips: [
-        "Commencez par un mot de cinq lettres différentes et fréquentes, comme CARTE, SALUT ou POIRE.",
+        "Commencez par un mot de cinq lettres différentes et fréquentes, comme TAIRE, CARTE ou LITRE.",
         "Au deuxième essai, testez de nouvelles lettres au lieu de reprendre celles qui sont sorties foncées.",
-        "Les lettres E, A, S et R reviennent très souvent : découvrez-les tôt.",
+        "Les lettres E, R, A et I reviennent très souvent (le E est dans près de trois mots sur quatre) : découvrez-les tôt.",
         "Bloqué ? Touchez Apprends-moi (Facile et Moyen) : Hop explique ce que vous savez et propose un mot qui respecte tous les indices.",
       ],
       faq: [

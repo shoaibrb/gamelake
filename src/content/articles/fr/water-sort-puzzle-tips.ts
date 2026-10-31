@@ -208,7 +208,11 @@ const article: TranslatedArticle = {
       "Résolvez le niveau en autant de versements que la meilleure solution de Hop (le par), ou moins. Quelques versements au-dessus du par rapportent encore deux étoiles.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;
