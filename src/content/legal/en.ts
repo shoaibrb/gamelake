@@ -9,7 +9,7 @@ const en: LegalSet = {
       {
         heading: "Free games that feel at home on your phone",
         body: [
-          "GameLake is a small, independent games site. Every game here is our own: Minesweeper, Sudoku, Word Search, Crossword, Snake, Tic-Tac-Toe, Connect 4 and Chess, with more on the way. They run straight in your browser on phone, tablet or computer, with no download and no sign-up.",
+          "GameLake is a small, independent games site. Every game here is our own: Minesweeper, Sudoku, Word Search, Crossword, Snake, Tic-Tac-Toe, 4 in a Row and Chess, with more on the way. They run straight in your browser on phone, tablet or computer, with no download and no sign-up.",
           "Each game is designed for touch first, so it plays like an app on your phone, and works just as well with a mouse and keyboard.",
         ],
       },

@@ -20,5 +20,6 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    low difficulty first. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
    first paragraph, lake-style diagrams, an FAQ with structured data, a "Play now" button and links to the game
    and related guides. Link the guides from the game page.
-7. Avoid trademarked names (e.g. "Sea Battle", not Battleship).
+7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).
+   A brand may be mentioned once, neutrally, in body text. Old slugs get a 301 in `public/_redirects`.
 8. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.

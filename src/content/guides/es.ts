@@ -391,7 +391,7 @@ const es: GuideSet = {
     },
     connect4: {
       intro:
-        "Conecta 4 gratis online contra Hop, la rana, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya.",
+        "4 en raya gratis online contra Hop, la rana, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4.",
       howTo: [
         "Toca una columna para soltar una ficha. Caerá hasta el hueco libre más bajo.",
         "Tú juegas con las fichas verdes y Hop con las naranjas. Por turnos, una ficha cada uno.",
@@ -406,7 +406,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Qué nivel tiene Hop?", "En Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que supone un auténtico reto."],
-        ["¿Puedo jugar a Conecta 4 con dos jugadores?", "Sí. Elige 2 jugadores y pasa el dispositivo al otro jugador en cada turno."],
+        ["¿Puedo jugar a 4 en raya con dos jugadores?", "Sí. Elige 2 jugadores y pasa el dispositivo al otro jugador en cada turno."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil o del ordenador, sin descargas."],
       ],
     },

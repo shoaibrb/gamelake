@@ -9,7 +9,7 @@ const pt: LegalSet = {
       {
         heading: "Jogos grátis feitos para o seu celular",
         body: [
-          "O GameLake é um site de jogos pequeno e independente. Todos os jogos daqui são nossos: Campo Minado, Sudoku, Caça-Palavras, Palavras Cruzadas, Jogo da Cobrinha, Jogo da Velha, Lig 4 e Xadrez, e vem mais por aí. Eles rodam direto no navegador do celular, tablet ou computador, sem download e sem cadastro.",
+          "O GameLake é um site de jogos pequeno e independente. Todos os jogos daqui são nossos: Campo Minado, Sudoku, Caça-Palavras, Palavras Cruzadas, Jogo da Cobrinha, Jogo da Velha, 4 em Linha e Xadrez, e vem mais por aí. Eles rodam direto no navegador do celular, tablet ou computador, sem download e sem cadastro.",
           "Cada jogo é pensado primeiro para o toque, então funciona como um app no seu celular, e funciona igualmente bem com mouse e teclado.",
         ],
       },

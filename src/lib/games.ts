@@ -399,8 +399,8 @@ export const games: Game[] = [
     id: "connect4",
     art: "connect4",
     category: "board",
-    name: { en: "Connect 4", es: "Conecta 4", pt: "Lig 4", tr: "Connect 4", fr: "Puissance 4", de: "Vier gewinnt" },
-    slug: { en: "connect-4", es: "conecta-4", pt: "lig-4", tr: "connect-4", fr: "puissance-4", de: "vier-gewinnt" },
+    name: { en: "4 in a Row", es: "4 en raya", pt: "4 em Linha", tr: "4 Taş", fr: "4 en ligne", de: "Vier in einer Reihe" },
+    slug: { en: "4-in-a-row", es: "4-en-raya", pt: "4-em-linha", tr: "4-tas", fr: "4-en-ligne", de: "vier-in-einer-reihe" },
     blurb: {
       en: "Four in a row wins. Bot or friend.",
       es: "Cuatro en línea gana. Bot o amigo.",

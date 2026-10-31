@@ -9,7 +9,7 @@ const es: LegalSet = {
       {
         heading: "Juegos gratis que se sienten como en casa en tu teléfono",
         body: [
-          "GameLake es un sitio de juegos pequeño e independiente. Todos los juegos son nuestros: Buscaminas, Sudoku, Sopa de letras, Crucigrama, Snake, Tres en raya, Conecta 4 y Ajedrez, y vienen más. Funcionan directamente en tu navegador, en el teléfono, la tableta o la computadora, sin descargas y sin registro.",
+          "GameLake es un sitio de juegos pequeño e independiente. Todos los juegos son nuestros: Buscaminas, Sudoku, Sopa de letras, Crucigrama, Snake, Tres en raya, 4 en raya y Ajedrez, y vienen más. Funcionan directamente en tu navegador, en el teléfono, la tableta o la computadora, sin descargas y sin registro.",
           "Cada juego está pensado primero para pantallas táctiles, así que en tu teléfono se juega como una app, y funciona igual de bien con ratón y teclado.",
         ],
       },

@@ -392,7 +392,7 @@ const en: GuideSet = {
     },
     connect4: {
       intro:
-        "Free online Connect 4 against Hop the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row.",
+        "Free online 4 in a Row against Hop the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
         "You play the green discs and Hop plays orange. Take turns, one disc each.",
@@ -407,7 +407,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["How strong is Hop?", "Easy looks a couple of moves ahead, Medium four, and Hard six, which is a real challenge."],
-        ["Can I play Connect 4 with two players?", "Yes. Choose 2 players and pass the device between turns."],
+        ["Can I play 4 in a Row with two players?", "Yes. Choose 2 players and pass the device between turns."],
         ["Is it free?", "Yes. Play free in your browser on phone or computer, no download."],
       ],
     },

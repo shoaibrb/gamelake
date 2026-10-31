@@ -391,7 +391,7 @@ const fr: GuideSet = {
     },
     connect4: {
       intro:
-        "Jouez au Puissance 4 gratuitement en ligne contre Hop la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre.",
+        "Jouez au 4 en ligne gratuitement en ligne contre Hop la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4.",
       howTo: [
         "Touchez une colonne pour y lâcher un jeton. Il tombe jusqu'à la case libre la plus basse.",
         "Vous jouez les jetons verts et Hop les orange. Chacun à votre tour, un jeton à la fois.",
@@ -406,7 +406,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Quel est le niveau de Hop ?", "En Facile, il anticipe deux coups, en Moyen quatre, et en Difficile six, ce qui en fait un vrai défi."],
-        ["Peut-on jouer au Puissance 4 à deux ?", "Oui. Choisissez 2 joueurs et passez-vous l'appareil à chaque tour."],
+        ["Peut-on jouer au 4 en ligne à deux ?", "Oui. Choisissez 2 joueurs et passez-vous l'appareil à chaque tour."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
       ],
     },

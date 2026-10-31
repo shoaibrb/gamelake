@@ -391,7 +391,7 @@ const pt: GuideSet = {
     },
     connect4: {
       intro:
-        "Lig 4 online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha.",
+        "4 em Linha online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
         "Você joga com as peças verdes e o Hop com as laranja. Cada um solta uma peça por vez.",
@@ -406,7 +406,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["O Hop joga bem?", "No Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que é um desafio de verdade."],
-        ["Dá para jogar Lig 4 com dois jogadores?", "Sim. Escolha 2 jogadores e passem o aparelho a cada vez."],
+        ["Dá para jogar 4 em Linha com dois jogadores?", "Sim. Escolha 2 jogadores e passem o aparelho a cada vez."],
         ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
       ],
     },

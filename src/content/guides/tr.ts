@@ -391,7 +391,7 @@ const tr: GuideSet = {
     },
     connect4: {
       intro:
-        "Kurbağa Hop'a ya da bir arkadaşına karşı ücretsiz online Connect 4 (dört taş). Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol.",
+        "Kurbağa Hop'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
         "Sen yeşil pullarla, Hop turuncu pullarla oynar. Sırayla birer pul bırakın.",
@@ -406,7 +406,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Hop ne kadar güçlü?", "Kolay'da birkaç hamle, Orta'da dört, Zor'da ise altı hamle ileriyi görür; Zor gerçekten zorlar."],
-        ["Connect 4'ü iki kişi oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve her hamlede cihazı birbirinize uzatın."],
+        ["4 Taş'ü iki kişi oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve her hamlede cihazı birbirinize uzatın."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda, indirmeden tarayıcında ücretsiz oyna."],
       ],
     },

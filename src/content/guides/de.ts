@@ -391,7 +391,7 @@ const de: GuideSet = {
     },
     connect4: {
       intro:
-        "Vier gewinnt kostenlos online spielen, gegen Hop, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe.",
+        "Vier in einer Reihe kostenlos online spielen, gegen Hop, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen.",
       howTo: [
         "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Er landet auf dem untersten freien Platz.",
         "Du spielst die grünen Steine, Hop die orangen. Ihr setzt abwechselnd je einen Stein.",
@@ -406,7 +406,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Wie stark ist Hop?", "Auf Leicht rechnet Hop ein paar Züge voraus, auf Mittel vier und auf Schwer sechs. Das ist eine echte Herausforderung."],
-        ["Kann ich Vier gewinnt zu zweit spielen?", "Ja. Wähle 2 Spieler und gebt das Gerät nach jedem Zug weiter."],
+        ["Kann ich Vier in einer Reihe zu zweit spielen?", "Ja. Wähle 2 Spieler und gebt das Gerät nach jedem Zug weiter."],
         ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser, auf Handy oder Computer, ohne Download."],
       ],
     },

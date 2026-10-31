@@ -216,7 +216,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             <span key={col} className={`${s.ghost} ${turn === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""}`} />
           ))}
         </div>
-        <div ref={board} className={s.frame} role="grid" aria-label="Connect 4" onPointerLeave={() => setHover(null)}>
+        <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
           {Array.from({ length: COLS }, (_, col) => (
             <button
               key={col}
