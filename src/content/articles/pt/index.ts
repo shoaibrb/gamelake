@@ -19,6 +19,14 @@ import ludoStrategy from "./ludo-strategy";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import howToPlayFourInARow from "./how-to-play-four-in-a-row";
 import howToPlayReversi from "./how-to-play-reversi";
+import howToPlay2048 from "./how-to-play-2048";
+import howToWin2048 from "./how-to-win-2048";
+import howToBeatTheSnakeGame from "./how-to-beat-the-snake-game";
+import snakeGameHistory from "./snake-game-history";
+import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
+import howToPlayBubbleShooter from "./how-to-play-bubble-shooter";
+import howToPlayWaterSortPuzzle from "./how-to-play-water-sort-puzzle";
+import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -81,4 +89,12 @@ export const translations: TranslatedArticle[] = [
   ticTacToeStrategy,
   howToPlayFourInARow,
   howToPlayReversi,
+  howToPlay2048,
+  howToWin2048,
+  howToBeatTheSnakeGame,
+  snakeGameHistory,
+  howToPlayBlockPuzzle,
+  howToPlayBubbleShooter,
+  howToPlayWaterSortPuzzle,
+  howToDoAJigsawPuzzle,
 ];

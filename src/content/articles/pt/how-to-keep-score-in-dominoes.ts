@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Como contar os pontos no dominó",
   seoTitle: "Como contar os pontos no dominó: guia simples | GameLake",
   description:
-    "Como marcar pontos no dominó: some o que sobrou na mão, quem marca no jogo trancado, arredondar de 5 em 5, o jogo de cinco em cinco e as metas de 100 ou 61.",
+    "Como marcar pontos no dominó: some o que sobrou na mão, quem marca no jogo trancado, arredondar de 5 em 5, o jogo de cinco em cinco e metas de 100 ou 61.",
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
