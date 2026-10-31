@@ -15,7 +15,8 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
-import { at, botMove, COLS, dropRow, empty, full, ROWS, winLine, type Disc, type Grid } from "./engine";
+import { at, botMove, COLS, dropRow, empty, full, ROWS, teach, winLine, type Disc, type Grid, type Lesson } from "./engine";
+import { c4Strings } from "./strings";
 import s from "./connect4.module.css";
 
 function pick<T>(l: T[]) {
@@ -36,6 +37,7 @@ export function Connect4({ locale }: { locale: Locale }) {
   const [over, setOver] = useState(false);
   const [last, setLast] = useState<number | null>(null);
   const [hover, setHover] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(v.hop.idle[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -91,6 +93,7 @@ export function Connect4({ locale }: { locale: Locale }) {
       setLine(null);
       setOver(false);
       setLast(null);
+      setLesson(null);
       setEnd(null);
       setTally(readTally(`connect4-${m}`));
       say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : pick(v.hop.idle));
@@ -158,6 +161,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     g[i] = who;
     setGrid(g);
     setLast(i);
+    setLesson(null);
     // splash where it lands, after the fall
     const delay = 120 + r * 45;
     setTimeout(() => {
@@ -209,6 +213,19 @@ export function Connect4({ locale }: { locale: Locale }) {
         }
       }
     }
+  };
+
+  // "Teach me" (solo against Hop only): Hop lights up a good column and says why.
+  const canTeach = mode !== "2p" && mode !== "online";
+  const useTeach = () => {
+    unlock();
+    if (!canTeach || over || turn !== 1) return;
+    const l = teach(grid, 1);
+    if (!l) return;
+    const text = c4Strings[locale].teach[l.kind](l.move + 1, l.avoid === null ? 0 : (l.avoid % COLS) + 1);
+    setLesson({ ...l, text });
+    say("think", text);
+    sfx.flag();
   };
 
   const modes: { id: AnyVsMode; label: string }[] = [
@@ -267,6 +284,15 @@ export function Connect4({ locale }: { locale: Locale }) {
     : !over && (mode === "2p" || turn === 1);
   const dotDisc: Disc = online ? onlineTurn : turn;
   const ghostDisc: Disc = online ? myDisc : turn;
+  const showLesson = canTeach && !!lesson;
+  const holeTeach = (i: number) => {
+    if (!lesson) return "";
+    if (i === lesson.cell) return s.teachGo;
+    if (i === lesson.avoid) return s.teachAvoid;
+    if (lesson.spots.includes(i)) return s.teachSpot;
+    if (lesson.src.includes(i)) return s.teachSrc;
+    return "";
+  };
 
   return (
     <GameShell
@@ -300,17 +326,45 @@ export function Connect4({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
+      lesson={canTeach ? (lesson?.text ?? null) : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="connect4" /> : undefined}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+        ) : canTeach ? (
+          <div className={sh.controls}>
+            <button
+              type="button"
+              className={`${sh.btn} ${s.teachBtn}`}
+              onClick={useTeach}
+              disabled={over || turn !== 1}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
+              </svg>
+              {c.teachBtn}
+            </button>
+          </div>
         ) : undefined
       }
     >
       <div className={s.wrap}>
         <div className={s.preview} aria-hidden="true">
           {Array.from({ length: COLS }, (_, col) => (
-            <span key={col} className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""}`} />
+            <span
+              key={col}
+              className={`${s.ghost} ${ghostDisc === 1 ? s.lime : s.orange} ${hover === col && canPlay ? s.ghostOn : ""} ${showLesson && lesson?.move === col ? s.ghostTeach : ""}`}
+            />
           ))}
         </div>
         <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
@@ -318,7 +372,7 @@ export function Connect4({ locale }: { locale: Locale }) {
             <button
               key={col}
               type="button"
-              className={s.col}
+              className={`${s.col} ${showLesson && lesson?.move === col ? s.teachCol : ""}`}
               aria-label={`${col + 1}`}
               disabled={!canPlay || dropRow(shown, col) < 0}
               onClick={() => tap(col)}
@@ -328,7 +382,10 @@ export function Connect4({ locale }: { locale: Locale }) {
                 const i = at(r, col);
                 const d = shown[i];
                 return (
-                  <span key={r} className={s.hole}>
+                  <span
+                    key={r}
+                    className={`${s.hole} ${showLesson ? holeTeach(i) : ""}`}
+                  >
                     {d !== 0 && (
                       <span
                         className={`${s.disc} ${d === 1 ? s.lime : s.orange} ${shownLast === i ? s.falling : ""} ${shownLine?.includes(i) ? s.winDisc : ""}`}

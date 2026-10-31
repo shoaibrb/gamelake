@@ -1,0 +1,128 @@
+import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
+
+/** 4 in a Row text beyond gameStrings: "Teach me". */
+export type C4Strings = {
+  /**
+   * "Teach me": why Hop lights up that column (`col` is 1–7, `avoid` the column not to drop in).
+   * Hop is speaking, so "I" is Hop. Only shown when playing against Hop.
+   */
+  teach: Record<LessonKind, (col: number, avoid: number) => string>;
+};
+
+export const c4Strings: Record<Locale, C4Strings> = {
+  en: {
+    teach: {
+      win: (c) => `Win now! Drop in column ${c}: it lands next to your three and makes four in a row.`,
+      block: (c) => `Block column ${c}! I have three lined up, and that hole is my fourth. Fill it before I do.`,
+      blockOne: (c) =>
+        `Oh no, I have two winning holes and you can only fill one. Block column ${c} and hope I miss the other!`,
+      double: (c) =>
+        `Drop in column ${c} to make two winning holes at once (the dashed rings). I can only block one of them, so you win with the other!`,
+      notUnder: (c, a) =>
+        `Don't drop in column ${a}! The dashed hole above it would win for me, and your disc would lift my disc onto it. Play column ${c} instead.`,
+      build: (c) =>
+        `Column ${c} gives you three with a gap: the dashed hole would make four. It isn't playable yet, so I can't just fill it. Keep it for later!`,
+      centre: (c) =>
+        `Take column ${c}, the middle. A middle disc can join more fours than any other: across, up and both diagonals.`,
+      solid: (c) => `Nothing urgent right now. Column ${c} keeps your discs connected and gives me nothing to win with.`,
+      tough: (c) =>
+        `Tricky! Every column lets me win on top of it. Column ${c} holds out the longest, so look for safer moves earlier next game.`,
+    },
+  },
+  es: {
+    teach: {
+      win: (c) => `¡Gana ya! Suelta en la columna ${c}: cae junto a tus tres y hace cuatro en raya.`,
+      block: (c) => `¡Tapa la columna ${c}! Tengo tres seguidas y ese hueco es mi cuarta. Llénalo antes que yo.`,
+      blockOne: (c) =>
+        `Uy, tengo dos huecos ganadores y solo puedes tapar uno. ¡Tapa la columna ${c} y cruza los dedos!`,
+      double: (c) =>
+        `Suelta en la columna ${c} y tendrás dos huecos ganadores a la vez (los aros punteados). Solo puedo tapar uno, ¡así que ganas con el otro!`,
+      notUnder: (c, a) =>
+        `¡No sueltes en la columna ${a}! El hueco punteado de encima me daría la victoria y tu ficha me dejaría caer justo ahí. Juega la columna ${c}.`,
+      build: (c) =>
+        `La columna ${c} te deja tres con un hueco: el hueco punteado haría cuatro. Aún no se puede jugar, así que no puedo taparlo ya. ¡Guárdalo para luego!`,
+      centre: (c) =>
+        `Coge la columna ${c}, la del medio. Una ficha en el centro entra en más cuatros que ninguna: en horizontal, en vertical y en las dos diagonales.`,
+      solid: (c) => `Nada urgente ahora. La columna ${c} mantiene tus fichas unidas y no me da nada para ganar.`,
+      tough: (c) =>
+        `¡Qué difícil! Cualquier columna me deja ganar encima. La ${c} aguanta más; la próxima vez busca jugadas seguras antes.`,
+    },
+  },
+  pt: {
+    teach: {
+      win: (c) => `Ganhe agora! Solte na coluna ${c}: a peça cai junto das suas três e faz quatro em linha.`,
+      block: (c) => `Bloqueie a coluna ${c}! Tenho três alinhadas e aquele buraco é a minha quarta. Preencha antes de mim.`,
+      blockOne: (c) =>
+        `Ih, tenho dois buracos vencedores e você só pode tapar um. Bloqueie a coluna ${c} e torça!`,
+      double: (c) =>
+        `Solte na coluna ${c} e você terá dois buracos vencedores de uma vez (os anéis tracejados). Só consigo bloquear um, então você ganha com o outro!`,
+      notUnder: (c, a) =>
+        `Não solte na coluna ${a}! O buraco tracejado acima me daria a vitória, e sua peça me deixaria cair bem ali. Jogue na coluna ${c}.`,
+      build: (c) =>
+        `A coluna ${c} te dá três com um vão: o buraco tracejado faria quatro. Ele ainda não dá para jogar, então não consigo tapá-lo agora. Guarde para depois!`,
+      centre: (c) =>
+        `Pegue a coluna ${c}, a do meio. Uma peça no centro entra em mais quadras do que qualquer outra: na horizontal, na vertical e nas duas diagonais.`,
+      solid: (c) => `Nada urgente agora. A coluna ${c} mantém suas peças juntas e não me dá nada para vencer.`,
+      tough: (c) =>
+        `Difícil! Qualquer coluna me deixa ganhar em cima. A ${c} resiste mais; no próximo jogo procure jogadas seguras mais cedo.`,
+    },
+  },
+  tr: {
+    teach: {
+      win: (c) => `Hemen kazan! ${c}. sütuna bırak: pul üç pulunun yanına düşer ve dördü birleştirir.`,
+      block: (c) => `${c}. sütunu kapat! Üç pulum dizili ve o boşluk benim dördüncüm. Benden önce doldur.`,
+      blockOne: (c) =>
+        `Eyvah, iki kazanma boşluğum var ve sen sadece birini kapatabilirsin. ${c}. sütunu kapat ve şansını dene!`,
+      double: (c) =>
+        `${c}. sütuna bırakırsan aynı anda iki kazanma boşluğun olur (kesikli halkalar). Ben sadece birini kapatabilirim, sen diğeriyle kazanırsın!`,
+      notUnder: (c, a) =>
+        `${a}. sütuna bırakma! Üstündeki kesikli boşluk beni kazandırır ve senin pulun benimkini tam oraya çıkarır. Onun yerine ${c}. sütunu oyna.`,
+      build: (c) =>
+        `${c}. sütun sana arada boşluklu üç pul verir: kesikli boşluk dördü tamamlar. Henüz oynanamıyor, yani hemen kapatamam. Sonraya sakla!`,
+      centre: (c) =>
+        `Ortadaki ${c}. sütunu al. Ortadaki bir pul her yönde (yatay, dikey ve iki çapraz) diğerlerinden daha çok dörtlüye katılır.`,
+      solid: (c) => `Şu an acil bir şey yok. ${c}. sütun pullarını bir arada tutar ve bana kazanacak bir şey vermez.`,
+      tough: (c) =>
+        `Zor durum! Hangi sütuna bıraksan üstünde ben kazanırım. ${c}. sütun en uzun dayanır; bir dahaki oyunda güvenli hamleleri daha erken ara.`,
+    },
+  },
+  fr: {
+    teach: {
+      win: (c) => `Gagnez tout de suite ! Lâchez en colonne ${c} : le jeton tombe à côté de vos trois et en aligne quatre.`,
+      block: (c) => `Bloquez la colonne ${c} ! J'en ai trois alignés et ce trou serait mon quatrième. Remplissez-le avant moi.`,
+      blockOne: (c) =>
+        `Aïe, j'ai deux trous gagnants et vous ne pouvez en boucher qu'un. Bloquez la colonne ${c} en croisant les doigts !`,
+      double: (c) =>
+        `Lâchez en colonne ${c} pour avoir deux trous gagnants d'un coup (les anneaux pointillés). Je ne peux en bloquer qu'un, vous gagnez avec l'autre !`,
+      notUnder: (c, a) =>
+        `Ne jouez pas en colonne ${a} ! Le trou pointillé au-dessus me ferait gagner, et votre jeton m'y ferait monter. Jouez plutôt la colonne ${c}.`,
+      build: (c) =>
+        `La colonne ${c} vous donne trois jetons avec un trou : le trou pointillé en ferait quatre. Il n'est pas encore jouable, donc je ne peux pas le boucher tout de suite. Gardez-le pour plus tard !`,
+      centre: (c) =>
+        `Prenez la colonne ${c}, celle du milieu. Un jeton au centre entre dans plus d'alignements que n'importe quel autre : à l'horizontale, à la verticale et sur les deux diagonales.`,
+      solid: (c) => `Rien d'urgent pour l'instant. La colonne ${c} garde vos jetons groupés et ne me donne rien pour gagner.`,
+      tough: (c) =>
+        `Difficile ! Chaque colonne me laisse gagner juste au-dessus. La colonne ${c} tient le plus longtemps ; la prochaine fois, cherchez des coups sûrs plus tôt.`,
+    },
+  },
+  de: {
+    teach: {
+      win: (c) => `Jetzt gewinnen! Wirf in Spalte ${c}: Der Stein landet neben deinen drei und macht vier in einer Reihe.`,
+      block: (c) => `Blockier Spalte ${c}! Ich habe drei in einer Reihe, und dieses Loch wäre mein vierter. Füll es vor mir.`,
+      blockOne: (c) =>
+        `Oje, ich habe zwei Gewinnlöcher und du kannst nur eins stopfen. Blockier Spalte ${c} und drück die Daumen!`,
+      double: (c) =>
+        `Wirf in Spalte ${c}, dann hast du zwei Gewinnlöcher auf einmal (die gestrichelten Ringe). Ich kann nur eins blockieren, mit dem anderen gewinnst du!`,
+      notUnder: (c, a) =>
+        `Nicht in Spalte ${a}! Das gestrichelte Loch darüber wäre mein Sieg, und dein Stein würde meinen genau dorthin heben. Spiel lieber Spalte ${c}.`,
+      build: (c) =>
+        `Spalte ${c} gibt dir drei mit einer Lücke: Das gestrichelte Loch würde vier machen. Es ist noch nicht spielbar, also kann ich es nicht sofort stopfen. Heb es dir auf!`,
+      centre: (c) =>
+        `Nimm Spalte ${c}, die Mitte. Ein Stein in der Mitte gehört zu mehr Vierern als jeder andere: waagerecht, senkrecht und in beiden Diagonalen.`,
+      solid: (c) => `Gerade nichts Dringendes. Spalte ${c} hält deine Steine zusammen und gibt mir nichts zum Gewinnen.`,
+      tough: (c) =>
+        `Knifflig! Jede Spalte lässt mich obendrauf gewinnen. Spalte ${c} hält am längsten; such nächstes Spiel früher nach sicheren Zügen.`,
+    },
+  },
+};
