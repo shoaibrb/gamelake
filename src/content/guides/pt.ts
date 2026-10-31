@@ -413,6 +413,34 @@ const pt: GuideSet = {
         ["Como jogar quebra-cabeça no celular?", "O tabuleiro cabe na tela e as peças ficam numa bandeja embaixo dele. Deslize a bandeja para o lado para ver as peças e arraste uma para cima, até o tabuleiro."],
       ],
     },
+    dominoes: {
+      intro:
+        "Jogue dominó online grátis contra o Hop, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download.",
+      howTo: [
+        "Você e o Hop recebem 7 peças de um jogo de 28 (duplo seis). O resto fica virado para baixo no monte.",
+        "Começa quem tiver a carroça mais alta (6-6, depois 5-5…). Se ninguém tiver carroça, começa a peça mais pesada.",
+        "Na sua vez, jogue uma peça cujo número combine com uma das duas pontas. As peças que podem ser jogadas sobem: toque numa ou arraste até uma ponta. Se encaixar nas duas, toque na ponta que quiser.",
+        "Nenhuma encaixa? Toque no monte e compre até uma servir. Com o monte vazio, você passa. Nas regras de bloqueio não se compra: você simplesmente passa.",
+        "Bata (jogue todas as peças) para ganhar a rodada e marcar os pontos que sobraram na mão do Hop. Se ninguém puder jogar, o jogo tranca e ganha a mão com menos pontos. Vence quem chegar a 100 pontos (50 no Fácil).",
+      ],
+      tips: [
+        "Livre-se cedo das peças pesadas como 6-6 e 6-5: se o Hop bater, todos os seus pontos vão para ele.",
+        "Jogue as carroças cedo também: elas só combinam com um número e são as que mais encalham.",
+        "Guarde números variados na mão para responder a qualquer ponta que o Hop deixar.",
+        "Se tiver várias peças do mesmo número, deixe esse número na ponta: você continua tendo resposta.",
+        "Repare quando o Hop compra ou passa: ele não tem nenhum dos números das pontas. Deixe esses números abertos para ele comprar de novo.",
+        "Travou? Toque em Me ensina: o Hop destaca uma boa peça e explica o porquê.",
+      ],
+      faq: [
+        ["Como se joga dominó?", "Cada jogador pega 7 peças. Começa a carroça mais alta e depois cada um, na sua vez, encaixa uma peça cujo número combine com uma ponta. Se não puder jogar, compra do monte (ou passa se ele acabou). Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do adversário."],
+        ["Como se conta os pontos no dominó?", "Neste dominó de compra, quem ganha a rodada marca a soma dos pontos que ficaram na mão do outro. Se o jogo trancar, ganha quem tem menos pontos e marca os do outro. A partida vai até 100 pontos, ou 50 no Fácil."],
+        ["O que acontece quando ninguém pode jogar?", "O jogo tranca. As duas mãos são contadas e ganha a rodada quem tiver menos pontos. Se der empate, ninguém marca."],
+        ["Qual a diferença entre dominó de compra e bloqueado?", "No de compra você pega peças do monte quando não pode jogar. No bloqueado não há compra, você só passa, então fechar as pontas para o adversário vale ainda mais."],
+        ["Quantas peças tem um dominó?", "O dominó duplo seis tem 28 peças: cada par de números de 0 a 6 aparece uma vez, incluindo as sete carroças do 0-0 ao 6-6. Somadas, são 168 pontos."],
+        ["Qual a melhor estratégia no dominó?", "Solte cedo as peças pesadas e as carroças, mantenha números variados, jogue para o número que você mais tem e lembre em quais números o adversário comprou ou passou."],
+        ["O dominó é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

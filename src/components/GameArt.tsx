@@ -44,6 +44,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "blockpuzzle" && <BlockPuzzleArt />}
       {art === "checkers" && <Checkers />}
       {art === "jigsaw" && <Jigsaw />}
+      {art === "dominoes" && <Dominoes />}
     </svg>
   );
 }
@@ -298,6 +299,52 @@ function Chess() {
         stroke={N}
         strokeWidth="1.5"
       />
+    </>
+  );
+}
+
+function Dominoes() {
+  const pip = (cx: number, cy: number) => (
+    <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="2.6" fill={D} />
+  );
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <ellipse cx="50" cy="84" rx="44" ry="10" fill={N} opacity=".18" />
+      <g transform="rotate(-14 34 50)">
+        <rect x="20" y="22" width="28" height="56" rx="6" fill="#8A5530" />
+        <rect
+          x="20"
+          y="19"
+          width="28"
+          height="56"
+          rx="6"
+          fill={W}
+          stroke={N}
+          strokeWidth="1.5"
+        />
+        <path d="M24 47 H44" stroke={N} strokeWidth="1.5" />
+        {[pip(27, 26), pip(41, 26), pip(27, 33), pip(41, 33), pip(27, 40), pip(41, 40)]}
+        {[pip(27, 54), pip(41, 54), pip(34, 61), pip(27, 68), pip(41, 68)]}
+      </g>
+      <g transform="rotate(10 66 54)">
+        <rect x="52" y="30" width="28" height="56" rx="6" fill="#8A5530" />
+        <rect
+          x="52"
+          y="27"
+          width="28"
+          height="56"
+          rx="6"
+          fill={W}
+          stroke={N}
+          strokeWidth="1.5"
+        />
+        <path d="M56 55 H76" stroke={N} strokeWidth="1.5" />
+        {[pip(59, 35), pip(73, 48), pip(66, 41.5)]}
+        {[pip(59, 62), pip(73, 62), pip(59, 76), pip(73, 76)]}
+      </g>
+      <circle cx="66" cy="55" r="1.8" fill={Y} />
+      <path d="M12 16 q4 -5 8 0 q4 5 8 0" stroke={L} strokeWidth="2.5" fill="none" strokeLinecap="round" />
     </>
   );
 }

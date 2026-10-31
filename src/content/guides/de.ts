@@ -413,6 +413,34 @@ const de: GuideSet = {
         ["Wie puzzelt man am Handy?", "Das Brett passt auf den Bildschirm und die Teile liegen in einer Ablage darunter. Wisch die Ablage zur Seite, um sie durchzusehen, und zieh ein Teil nach oben aufs Brett."],
       ],
     },
+    dominoes: {
+      intro:
+        "Spiele Domino online kostenlos gegen Hop, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download.",
+      howTo: [
+        "Du und Hop bekommt je 7 Steine aus einem Doppel-Sechs-Set mit 28 Steinen. Der Rest liegt verdeckt im Talon.",
+        "Wer den höchsten Pasch hat (6-6, dann 5-5…), legt ihn zuerst. Hat keiner einen Pasch, beginnt der schwerste Stein.",
+        "Wenn du dran bist, leg einen Stein, dessen Zahl zu einem der beiden offenen Enden passt. Spielbare Steine heben sich: Tippe einen an oder zieh ihn an ein Ende. Passt er an beide Enden, tippe das gewünschte Ende an.",
+        "Nichts passt? Tippe auf den Talon und zieh, bis ein Stein passt. Ist der Talon leer, musst du passen. Bei Block-Regeln wird nicht gezogen: Du passt einfach.",
+        "Werde alle Steine los, um die Runde zu gewinnen und die Augen auf Hops Hand zu bekommen. Kann keiner mehr legen, ist das Spiel blockiert und die leichtere Hand gewinnt. Wer zuerst 100 Punkte hat (50 auf Leicht), gewinnt das Match.",
+      ],
+      tips: [
+        "Werd schwere Steine wie 6-6 und 6-5 früh los: Macht Hop zuerst Domino, zählt jedes Auge auf deiner Hand für ihn.",
+        "Leg auch Pasch-Steine früh: Ein Pasch passt nur zu einer Zahl und bleibt am ehesten liegen.",
+        "Behalte verschiedene Zahlen auf der Hand, damit du auf jedes Ende antworten kannst.",
+        "Hast du mehrere Steine mit derselben Zahl, mach diese Zahl zu einem offenen Ende: Dann kannst du immer wieder anlegen.",
+        "Achte darauf, wann Hop zieht oder passt: Er hat dann keine der Zahlen an den Enden. Lass diese Zahlen offen, damit er wieder ziehen muss.",
+        "Festgefahren? Tippe auf Zeig's mir: Hop markiert einen guten Stein und erklärt, warum.",
+      ],
+      faq: [
+        ["Wie spielt man Domino?", "Jeder Spieler nimmt 7 Steine. Der höchste Pasch beginnt, dann legt jeder reihum einen Stein an, dessen Zahl zu einem offenen Ende passt. Wer nicht legen kann, zieht aus dem Talon (oder passt, wenn er leer ist). Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen auf der Hand des Gegners."],
+        ["Wie zählt man beim Domino die Punkte?", "In diesem Spiel mit Ziehen bekommt der Rundensieger alle Augen, die der andere noch auf der Hand hat. Ist das Spiel blockiert, gewinnt, wer weniger Augen hat, und bekommt die des anderen. Gespielt wird bis 100 Punkte, auf Leicht bis 50."],
+        ["Was passiert, wenn keiner mehr legen kann?", "Das Spiel ist blockiert. Beide Hände werden gezählt, und wer weniger Augen hat, gewinnt die Runde. Bei Gleichstand bekommt keiner Punkte."],
+        ["Was ist der Unterschied zwischen Domino mit Ziehen und Block-Domino?", "Beim Spiel mit Ziehen nimmst du Steine aus dem Talon, wenn du nicht legen kannst. Beim Block-Domino gibt es nichts zu ziehen, du passt einfach. Dadurch wird es noch wichtiger, dem Gegner die Enden zu verbauen."],
+        ["Wie viele Steine hat ein Domino-Spiel?", "Ein Doppel-Sechs-Set hat 28 Steine: Jedes Zahlenpaar von 0 bis 6 kommt genau einmal vor, auch die sieben Pasch-Steine von 0-0 bis 6-6. Zusammen sind das 168 Augen."],
+        ["Was ist die beste Domino-Strategie?", "Schwere Steine und Pasch-Steine früh legen, verschiedene Zahlen behalten, auf die Zahl hinspielen, von der du am meisten hast, und dir merken, bei welchen Zahlen der Gegner ziehen oder passen musste."],
+        ["Ist dieses Domino kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

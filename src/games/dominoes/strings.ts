@@ -1,0 +1,466 @@
+import type { Locale } from "@/lib/i18n";
+
+type Teach = {
+  only: (tile: string) => string;
+  out: (tile: string) => string;
+  block: (tile: string, n: number, a?: number, b?: number) => string;
+  double: (tile: string, n: number) => string;
+  heavy: (tile: string, pips: number) => string;
+  keep: (tile: string, n: number, count: number) => string;
+  safe: (tile: string) => string;
+  start: (tile: string) => string;
+  draw: (a: number, b: number) => string;
+  pass: (a: number, b: number) => string;
+};
+
+export type DominoStrings = {
+  help: string;
+  table: string;
+  hand: string;
+  hopHand: (n: number) => string;
+  boneyard: string;
+  boneLeft: (n: number) => string;
+  rules: string;
+  drawRules: string;
+  blockRules: string;
+  target: (n: number) => string;
+  you: string;
+  hop: string;
+  round: (n: number) => string;
+  /** Prompt when nothing in your hand fits. */
+  mustDraw: string;
+  youPass: string;
+  chooseEnd: string;
+  noFit: string;
+  left: string;
+  right: string;
+  youStart: (tile: string) => string;
+  hopStart: (tile: string) => string;
+  hopDrew: (n: number) => string;
+  hopPass: string;
+  hopLast: string;
+  youDouble: string;
+  roundWon: string;
+  roundLost: string;
+  roundTie: string;
+  domino: string;
+  blocked: string;
+  /** "Hop was left holding 23 pips." */
+  leftWith: (hopLeft: boolean, n: number) => string;
+  pipsCompare: (you: number, hop: number) => string;
+  gain: (who: string, n: number) => string;
+  nextRound: string;
+  matchWon: string;
+  matchLost: string;
+  rounds: string;
+  points: string;
+  teach: Teach;
+};
+
+export const dominoStrings: Record<Locale, DominoStrings> = {
+  en: {
+    help: "Tap a lifted tile to play it (or drag it to an end). Match the number on an open end. First to empty their hand wins the round and scores the pips left in the other hand.",
+    table: "Dominoes table",
+    hand: "Your tiles",
+    hopHand: (n) => `Hop has ${n} tile${n === 1 ? "" : "s"}`,
+    boneyard: "Boneyard",
+    boneLeft: (n) => `${n} left in the boneyard`,
+    rules: "Rules",
+    drawRules: "Draw",
+    blockRules: "Block",
+    target: (n) => `First to ${n}`,
+    you: "You",
+    hop: "Hop",
+    round: (n) => `Round ${n}`,
+    mustDraw: "No tile fits. Tap the boneyard to draw one.",
+    youPass: "Nothing fits, so you pass.",
+    chooseEnd: "It fits both ends. Tap the end you want.",
+    noFit: "That tile doesn't match an open end.",
+    left: "Left end",
+    right: "Right end",
+    youStart: (t) => `You hold the ${t}, so you start! Tap it.`,
+    hopStart: (t) => `I have the ${t}, so I start!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, I had to draw a tile."
+        : `I had to draw ${n} tiles! Ribbit…`,
+    hopPass: "I can't play anything. Pass!",
+    hopLast: "One tile left… watch out!",
+    youDouble: "A double! Nice one.",
+    roundWon: "You win the round!",
+    roundLost: "Hop wins the round",
+    roundTie: "A tied round",
+    domino: "Domino! Every tile played.",
+    blocked: "Blocked! Nobody can play, so the lighter hand wins.",
+    leftWith: (h, n) =>
+      h
+        ? `Hop was left holding ${n} pips.`
+        : `You were left holding ${n} pips.`,
+    pipsCompare: (y, h) => `Pips left: you ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Next round",
+    matchWon: "You won the match!",
+    matchLost: "Hop won the match",
+    rounds: "Rounds",
+    points: "Points",
+    teach: {
+      only: (t) => `Only your ${t} fits, so play it.`,
+      out: (t) => `Play your last tile, the ${t}, and win the round!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hop drew when the ends were ${a} and ${b}, so he probably has no ${n}s. Play the ${t} to make an end ${n}.`
+          : `All the other ${n}s are already out, so Hop can't have one. Play the ${t} to make an end ${n}.`,
+      double: (t, n) =>
+        `Get rid of the double ${n} now: doubles only match one number, so they easily get stuck in your hand.`,
+      heavy: (t, p) =>
+        `Play your heavy ${t} early (${p} pips) so you don't get caught with lots of points.`,
+      keep: (t, n, c) =>
+        `Play the ${t} and keep an end ${n}: you have ${c} tiles with a ${n}, so you can always answer.`,
+      safe: (t) =>
+        `The ${t} is a good choice: it leaves you tiles that fit next turn.`,
+      start: (t) =>
+        `You hold the ${t}, the highest tile, so you have to start with it.`,
+      draw: (a, b) =>
+        `None of your tiles has a ${a} or a ${b}. Tap the boneyard and draw until one fits.`,
+      pass: (a, b) =>
+        `None of your tiles has a ${a} or a ${b}, and there's nothing left to draw, so you pass.`,
+    },
+  },
+  es: {
+    help: "Toca una ficha levantada para jugarla (o arrástrala a un extremo). Debe coincidir con el número de un extremo abierto. Quien se queda sin fichas gana la ronda y suma los puntos que le quedan al rival.",
+    table: "Mesa de dominó",
+    hand: "Tus fichas",
+    hopHand: (n) => `Hop tiene ${n} ficha${n === 1 ? "" : "s"}`,
+    boneyard: "Pozo",
+    boneLeft: (n) => `Quedan ${n} en el pozo`,
+    rules: "Reglas",
+    drawRules: "Robar",
+    blockRules: "Bloqueo",
+    target: (n) => `A ${n} puntos`,
+    you: "Tú",
+    hop: "Hop",
+    round: (n) => `Ronda ${n}`,
+    mustDraw: "No te cabe ninguna ficha. Toca el pozo para robar.",
+    youPass: "No te cabe nada: pasas.",
+    chooseEnd: "Cabe en los dos extremos. Toca el que quieras.",
+    noFit: "Esa ficha no casa con ningún extremo.",
+    left: "Extremo izquierdo",
+    right: "Extremo derecho",
+    youStart: (t) => `Tienes el ${t}, así que sales tú. ¡Tócalo!`,
+    hopStart: (t) => `Tengo el ${t}, así que salgo yo.`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Mmm, tuve que robar una ficha."
+        : `¡Tuve que robar ${n} fichas! Croac…`,
+    hopPass: "No puedo jugar nada. ¡Paso!",
+    hopLast: "Me queda una ficha… ¡cuidado!",
+    youDouble: "¡Un doble! Muy bien.",
+    roundWon: "¡Ganas la ronda!",
+    roundLost: "Hop gana la ronda",
+    roundTie: "Ronda empatada",
+    domino: "¡Dominó! Todas las fichas jugadas.",
+    blocked: "¡Tranque! Nadie puede jugar y gana la mano con menos puntos.",
+    leftWith: (h, n) =>
+      h
+        ? `A Hop le quedaron ${n} puntos.`
+        : `Te quedaron ${n} puntos en la mano.`,
+    pipsCompare: (y, h) => `Puntos en mano: tú ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Siguiente ronda",
+    matchWon: "¡Ganaste la partida!",
+    matchLost: "Hop ganó la partida",
+    rounds: "Rondas",
+    points: "Puntos",
+    teach: {
+      only: (t) => `Solo te cabe el ${t}, así que juégalo.`,
+      out: (t) => `Juega tu última ficha, el ${t}, ¡y gana la ronda!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hop robó cuando los extremos eran ${a} y ${b}, así que seguramente no tiene ningún ${n}. Juega el ${t} para dejar un ${n} en la punta.`
+          : `Ya salieron todos los demás ${n}, así que Hop no puede tener ninguno. Juega el ${t} para dejar un ${n} en la punta.`,
+      double: (t, n) =>
+        `Quítate el doble ${n} ahora: los dobles solo casan con un número y se quedan atascados en la mano.`,
+      heavy: (t, p) =>
+        `Juega pronto tu ${t}, que pesa ${p} puntos, para que no te pillen con muchos puntos.`,
+      keep: (t, n, c) =>
+        `Juega el ${t} y deja un ${n} en la punta: tienes ${c} fichas con ${n}, así que siempre podrás responder.`,
+      safe: (t) =>
+        `El ${t} es buena opción: te deja fichas que caben en el próximo turno.`,
+      start: (t) =>
+        `Tienes el ${t}, la ficha más alta, así que sales con ella.`,
+      draw: (a, b) =>
+        `Ninguna de tus fichas tiene ${a} ni ${b}. Toca el pozo y roba hasta que te quepa una.`,
+      pass: (a, b) =>
+        `Ninguna de tus fichas tiene ${a} ni ${b} y el pozo está vacío, así que pasas.`,
+    },
+  },
+  pt: {
+    help: "Toque numa peça levantada para jogá-la (ou arraste até uma ponta). Ela precisa combinar com o número de uma ponta. Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do outro.",
+    table: "Mesa de dominó",
+    hand: "Suas peças",
+    hopHand: (n) => `Hop tem ${n} peça${n === 1 ? "" : "s"}`,
+    boneyard: "Monte",
+    boneLeft: (n) => `${n} no monte`,
+    rules: "Regras",
+    drawRules: "Comprar",
+    blockRules: "Bloqueio",
+    target: (n) => `Até ${n} pontos`,
+    you: "Você",
+    hop: "Hop",
+    round: (n) => `Rodada ${n}`,
+    mustDraw: "Nenhuma peça encaixa. Toque no monte para comprar.",
+    youPass: "Nada encaixa, então você passa.",
+    chooseEnd: "Encaixa nas duas pontas. Toque na que quiser.",
+    noFit: "Essa peça não combina com nenhuma ponta.",
+    left: "Ponta esquerda",
+    right: "Ponta direita",
+    youStart: (t) => `Você tem a ${t}, então começa! Toque nela.`,
+    hopStart: (t) => `Eu tenho a ${t}, então eu começo!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, tive que comprar uma peça."
+        : `Tive que comprar ${n} peças! Croac…`,
+    hopPass: "Não consigo jogar nada. Passo!",
+    hopLast: "Só me resta uma peça… cuidado!",
+    youDouble: "Uma carroça! Boa.",
+    roundWon: "Você ganhou a rodada!",
+    roundLost: "Hop ganhou a rodada",
+    roundTie: "Rodada empatada",
+    domino: "Bateu! Todas as peças jogadas.",
+    blocked: "Trancou! Ninguém pode jogar, e ganha a mão com menos pontos.",
+    leftWith: (h, n) =>
+      h
+        ? `O Hop ficou com ${n} pontos na mão.`
+        : `Você ficou com ${n} pontos na mão.`,
+    pipsCompare: (y, h) => `Pontos na mão: você ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Próxima rodada",
+    matchWon: "Você ganhou a partida!",
+    matchLost: "Hop ganhou a partida",
+    rounds: "Rodadas",
+    points: "Pontos",
+    teach: {
+      only: (t) => `Só a sua ${t} encaixa, então jogue ela.`,
+      out: (t) => `Jogue sua última peça, a ${t}, e ganhe a rodada!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `O Hop comprou quando as pontas eram ${a} e ${b}, então ele provavelmente não tem nenhum ${n}. Jogue a ${t} para deixar uma ponta ${n}.`
+          : `Todos os outros ${n} já saíram, então o Hop não pode ter nenhum. Jogue a ${t} para deixar uma ponta ${n}.`,
+      double: (t, n) =>
+        `Livre-se da carroça de ${n} agora: ela só combina com um número e costuma encalhar na mão.`,
+      heavy: (t, p) =>
+        `Jogue logo a sua ${t}, que vale ${p} pontos, para não ser pego com muitos pontos.`,
+      keep: (t, n, c) =>
+        `Jogue a ${t} e deixe uma ponta ${n}: você tem ${c} peças com ${n}, então sempre terá resposta.`,
+      safe: (t) =>
+        `A ${t} é uma boa escolha: deixa você com peças que encaixam na próxima vez.`,
+      start: (t) => `Você tem a ${t}, a peça mais alta, então começa com ela.`,
+      draw: (a, b) =>
+        `Nenhuma peça sua tem ${a} ou ${b}. Toque no monte e compre até uma encaixar.`,
+      pass: (a, b) =>
+        `Nenhuma peça sua tem ${a} ou ${b} e o monte acabou, então você passa.`,
+    },
+  },
+  tr: {
+    help: "Oynamak için yükselen bir taşa dokun (ya da bir uca sürükle). Taş, açık uçlardan birindeki sayıya uymalı. Elini ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır.",
+    table: "Domino masası",
+    hand: "Taşların",
+    hopHand: (n) => `Hop'un ${n} taşı var`,
+    boneyard: "Pazar",
+    boneLeft: (n) => `Pazarda ${n} taş kaldı`,
+    rules: "Kurallar",
+    drawRules: "Çekmeli",
+    blockRules: "Bloklu",
+    target: (n) => `${n} puana kadar`,
+    you: "Sen",
+    hop: "Hop",
+    round: (n) => `${n}. el`,
+    mustDraw: "Hiçbir taş uymuyor. Taş çekmek için pazara dokun.",
+    youPass: "Hiçbir taş uymuyor, pas geçiyorsun.",
+    chooseEnd: "İki uca da uyuyor. İstediğin uca dokun.",
+    noFit: "Bu taş hiçbir açık uca uymuyor.",
+    left: "Sol uç",
+    right: "Sağ uç",
+    youStart: (t) => `${t} sende, o yüzden sen başlıyorsun! Ona dokun.`,
+    hopStart: (t) => `${t} bende, o yüzden ben başlıyorum!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, bir taş çekmem gerekti."
+        : `${n} taş çekmem gerekti! Vrak…`,
+    hopPass: "Hiçbir şey oynayamıyorum. Pas!",
+    hopLast: "Tek taşım kaldı… dikkat et!",
+    youDouble: "Bir çift! Güzel.",
+    roundWon: "Eli kazandın!",
+    roundLost: "Eli Hop kazandı",
+    roundTie: "El berabere",
+    domino: "Domino! Bütün taşlar oynandı.",
+    blocked: "Oyun kilitlendi! Kimse oynayamıyor, eli hafif olan kazanır.",
+    leftWith: (h, n) =>
+      h ? `Hop elinde ${n} puanla kaldı.` : `Elinde ${n} puanla kaldın.`,
+    pipsCompare: (y, h) => `Eldeki puan: sen ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Sonraki el",
+    matchWon: "Maçı kazandın!",
+    matchLost: "Maçı Hop kazandı",
+    rounds: "El",
+    points: "Puan",
+    teach: {
+      only: (t) => `Sadece ${t} uyuyor, onu oyna.`,
+      out: (t) => `Son taşın ${t} taşını oyna ve eli kazan!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Uçlar ${a} ve ${b} iken Hop taş çekti, yani muhtemelen hiç ${n}'i yok. ${t} taşını oynayıp ucu ${n} yap.`
+          : `Diğer bütün ${n}'ler çıktı, yani Hop'ta hiç ${n} olamaz. ${t} taşını oynayıp ucu ${n} yap.`,
+      double: (t, n) =>
+        `Çift ${n}'i şimdi elden çıkar: çiftler tek bir sayıya uyar, kolayca elde kalır.`,
+      heavy: (t, p) =>
+        `Ağır ${t} taşını (${p} puan) erken oyna ki elinde çok puanla yakalanma.`,
+      keep: (t, n, c) =>
+        `${t} taşını oyna ve ucu ${n} bırak: elinde ${n} olan ${c} taş var, her zaman cevap verebilirsin.`,
+      safe: (t) => `${t} iyi bir seçim: sonraki turda uyacak taşların kalıyor.`,
+      start: (t) =>
+        `En yüksek taş olan ${t} sende, o yüzden onunla başlamalısın.`,
+      draw: (a, b) =>
+        `Hiçbir taşında ${a} ya da ${b} yok. Pazara dokun ve uyan bir taş gelene kadar çek.`,
+      pass: (a, b) =>
+        `Hiçbir taşında ${a} ya da ${b} yok ve pazar boş, o yüzden pas geçiyorsun.`,
+    },
+  },
+  fr: {
+    help: "Touchez un domino surélevé pour le jouer (ou faites-le glisser vers un bout). Il doit correspondre au chiffre d'un bout libre. Le premier à vider sa main gagne la manche et marque les points restés chez l'autre.",
+    table: "Table de dominos",
+    hand: "Vos dominos",
+    hopHand: (n) => `Hop a ${n} domino${n === 1 ? "" : "s"}`,
+    boneyard: "Pioche",
+    boneLeft: (n) => `${n} dans la pioche`,
+    rules: "Règles",
+    drawRules: "Pioche",
+    blockRules: "Bloqué",
+    target: (n) => `En ${n} points`,
+    you: "Vous",
+    hop: "Hop",
+    round: (n) => `Manche ${n}`,
+    mustDraw: "Aucun domino ne va. Touchez la pioche pour piocher.",
+    youPass: "Rien ne va : vous passez.",
+    chooseEnd: "Il va aux deux bouts. Touchez celui que vous voulez.",
+    noFit: "Ce domino ne va à aucun bout.",
+    left: "Bout gauche",
+    right: "Bout droit",
+    youStart: (t) => `Vous avez le ${t}, vous commencez ! Touchez-le.`,
+    hopStart: (t) => `J'ai le ${t}, c'est moi qui commence !`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, j'ai dû piocher un domino."
+        : `J'ai dû piocher ${n} dominos ! Croâ…`,
+    hopPass: "Je ne peux rien jouer. Je passe !",
+    hopLast: "Plus qu'un domino… attention !",
+    youDouble: "Un double ! Bien joué.",
+    roundWon: "Vous gagnez la manche !",
+    roundLost: "Hop gagne la manche",
+    roundTie: "Manche nulle",
+    domino: "Domino ! Tout est posé.",
+    blocked:
+      "Partie bloquée ! Personne ne peut jouer, la main la plus légère gagne.",
+    leftWith: (h, n) =>
+      h
+        ? `Hop reste avec ${n} points en main.`
+        : `Vous restez avec ${n} points en main.`,
+    pipsCompare: (y, h) => `Points en main : vous ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Manche suivante",
+    matchWon: "Vous gagnez la partie !",
+    matchLost: "Hop gagne la partie",
+    rounds: "Manches",
+    points: "Points",
+    teach: {
+      only: (t) => `Seul votre ${t} va, alors jouez-le.`,
+      out: (t) => `Posez votre dernier domino, le ${t}, et gagnez la manche !`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hop a pioché quand les bouts étaient ${a} et ${b}, donc il n'a sûrement pas de ${n}. Jouez le ${t} pour laisser un ${n} au bout.`
+          : `Tous les autres ${n} sont déjà sortis, Hop ne peut pas en avoir. Jouez le ${t} pour laisser un ${n} au bout.`,
+      double: (t, n) =>
+        `Débarrassez-vous du double ${n} maintenant : un double ne va qu'avec un seul chiffre, il reste vite coincé.`,
+      heavy: (t, p) =>
+        `Jouez tôt votre gros ${t} (${p} points) pour ne pas être pris avec beaucoup de points.`,
+      keep: (t, n, c) =>
+        `Jouez le ${t} et gardez un ${n} au bout : vous avez ${c} dominos avec un ${n}, vous pourrez toujours répondre.`,
+      safe: (t) =>
+        `Le ${t} est un bon choix : il vous laisse des dominos qui iront au prochain tour.`,
+      start: (t) =>
+        `Vous avez le ${t}, le plus fort domino, vous devez commencer avec.`,
+      draw: (a, b) =>
+        `Aucun de vos dominos n'a de ${a} ni de ${b}. Touchez la pioche jusqu'à en trouver un qui va.`,
+      pass: (a, b) =>
+        `Aucun de vos dominos n'a de ${a} ni de ${b} et la pioche est vide : vous passez.`,
+    },
+  },
+  de: {
+    help: "Tippe einen angehobenen Stein an, um ihn zu legen (oder zieh ihn an ein Ende). Er muss zur Zahl an einem offenen Ende passen. Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen, die der andere noch hält.",
+    table: "Domino-Tisch",
+    hand: "Deine Steine",
+    hopHand: (n) => `Hop hat ${n} Stein${n === 1 ? "" : "e"}`,
+    boneyard: "Talon",
+    boneLeft: (n) => `${n} im Talon`,
+    rules: "Regeln",
+    drawRules: "Ziehen",
+    blockRules: "Block",
+    target: (n) => `Bis ${n} Punkte`,
+    you: "Du",
+    hop: "Hop",
+    round: (n) => `Runde ${n}`,
+    mustDraw: "Kein Stein passt. Tippe auf den Talon, um zu ziehen.",
+    youPass: "Nichts passt, du musst passen.",
+    chooseEnd: "Er passt an beide Enden. Tippe auf das gewünschte Ende.",
+    noFit: "Dieser Stein passt an kein offenes Ende.",
+    left: "Linkes Ende",
+    right: "Rechtes Ende",
+    youStart: (t) => `Du hast die ${t}, also fängst du an! Tippe sie an.`,
+    hopStart: (t) => `Ich habe die ${t}, also fange ich an!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Hmm, ich musste einen Stein ziehen."
+        : `Ich musste ${n} Steine ziehen! Quak…`,
+    hopPass: "Ich kann nichts legen. Passe!",
+    hopLast: "Nur noch ein Stein… pass auf!",
+    youDouble: "Ein Pasch! Gut gemacht.",
+    roundWon: "Du gewinnst die Runde!",
+    roundLost: "Hop gewinnt die Runde",
+    roundTie: "Unentschiedene Runde",
+    domino: "Domino! Alle Steine gelegt.",
+    blocked: "Blockiert! Keiner kann legen, die leichtere Hand gewinnt.",
+    leftWith: (h, n) =>
+      h
+        ? `Hop blieb auf ${n} Augen sitzen.`
+        : `Du bliebst auf ${n} Augen sitzen.`,
+    pipsCompare: (y, h) => `Augen auf der Hand: du ${y}, Hop ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Nächste Runde",
+    matchWon: "Du hast das Match gewonnen!",
+    matchLost: "Hop hat das Match gewonnen",
+    rounds: "Runden",
+    points: "Punkte",
+    teach: {
+      only: (t) => `Nur deine ${t} passt, also leg sie.`,
+      out: (t) => `Leg deinen letzten Stein, die ${t}, und gewinn die Runde!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hop musste ziehen, als die Enden ${a} und ${b} waren, also hat er wohl keine ${n}. Leg die ${t}, damit ein Ende ${n} zeigt.`
+          : `Alle anderen ${n}er sind schon gelegt, Hop kann keine haben. Leg die ${t}, damit ein Ende ${n} zeigt.`,
+      double: (t, n) =>
+        `Werd den ${n}er-Pasch jetzt los: ein Pasch passt nur zu einer Zahl und bleibt leicht auf der Hand liegen.`,
+      heavy: (t, p) =>
+        `Leg deine schwere ${t} (${p} Augen) früh, damit du nicht auf vielen Punkten sitzen bleibst.`,
+      keep: (t, n, c) =>
+        `Leg die ${t} und lass ein Ende ${n}: du hast ${c} Steine mit einer ${n} und kannst immer antworten.`,
+      safe: (t) =>
+        `Die ${t} ist eine gute Wahl: dir bleiben Steine, die nächste Runde passen.`,
+      start: (t) =>
+        `Du hast die ${t}, den höchsten Stein, also musst du damit anfangen.`,
+      draw: (a, b) =>
+        `Keiner deiner Steine hat eine ${a} oder ${b}. Tippe auf den Talon und zieh, bis einer passt.`,
+      pass: (a, b) =>
+        `Keiner deiner Steine hat eine ${a} oder ${b}, und der Talon ist leer: du passt.`,
+    },
+  },
+};

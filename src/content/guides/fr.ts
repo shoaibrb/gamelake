@@ -413,6 +413,34 @@ const fr: GuideSet = {
         ["Comment faire un puzzle sur téléphone ?", "Le plateau tient dans l'écran et les pièces attendent dans un bac en dessous. Faites glisser le bac sur le côté pour les parcourir, puis tirez une pièce vers le plateau."],
       ],
     },
+    dominoes: {
+      intro:
+        "Jouez aux dominos en ligne gratuitement contre Hop la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement.",
+      howTo: [
+        "Vous et Hop recevez 7 dominos d'un jeu de 28 (double-six). Le reste est posé face cachée dans la pioche.",
+        "Celui qui a le plus gros double (6-6, puis 5-5…) le pose en premier. Si personne n'a de double, le domino le plus lourd commence.",
+        "À votre tour, posez un domino dont un chiffre correspond à l'un des deux bouts de la chaîne. Les dominos jouables se soulèvent : touchez-en un ou faites-le glisser vers un bout. S'il va aux deux bouts, touchez celui que vous voulez.",
+        "Rien ne va ? Touchez la pioche et piochez jusqu'à pouvoir jouer. Quand la pioche est vide, vous passez. En règles bloquées, on ne pioche pas : on passe.",
+        "Videz votre main pour gagner la manche et marquer les points restés dans la main de Hop. Si plus personne ne peut jouer, la partie est bloquée et la main la plus légère gagne. Le premier à 100 points (50 en Facile) gagne.",
+      ],
+      tips: [
+        "Débarrassez-vous tôt des gros dominos comme le 6-6 et le 6-5 : si Hop finit avant vous, tous vos points sont pour lui.",
+        "Posez aussi vos doubles tôt : un double ne va qu'avec un seul chiffre, c'est lui qui reste coincé le plus souvent.",
+        "Gardez des chiffres variés en main pour pouvoir répondre à n'importe quel bout.",
+        "Si vous avez plusieurs dominos du même chiffre, laissez ce chiffre au bout : vous pourrez toujours répondre.",
+        "Repérez quand Hop pioche ou passe : il n'a aucun des chiffres des bouts à ce moment-là. Laissez-les ouverts pour le refaire piocher.",
+        "Bloqué ? Touchez Apprends-moi : Hop surligne un bon domino et explique pourquoi.",
+      ],
+      faq: [
+        ["Comment jouer aux dominos ?", "Chaque joueur prend 7 dominos. Le plus gros double commence, puis chacun pose à son tour un domino dont un chiffre correspond à un bout de la chaîne. Si vous ne pouvez pas jouer, vous piochez (ou passez si la pioche est vide). Le premier à poser tous ses dominos gagne la manche et marque les points de l'adversaire."],
+        ["Comment compter les points aux dominos ?", "Dans ce jeu avec pioche, le gagnant de la manche marque le total des points restés dans la main de l'autre. Si la partie est bloquée, le joueur qui a le moins de points gagne et marque ceux de l'autre. La partie se joue en 100 points, ou 50 en Facile."],
+        ["Que se passe-t-il si personne ne peut jouer ?", "La partie est bloquée. On compte les deux mains et celui qui a le moins de points gagne la manche. En cas d'égalité, personne ne marque."],
+        ["Quelle différence entre dominos avec pioche et bloqués ?", "Avec pioche, vous prenez des dominos quand vous ne pouvez pas jouer. En jeu bloqué, il n'y a pas de pioche : vous passez simplement, ce qui rend le blocage de l'adversaire encore plus important."],
+        ["Combien de pièces dans un jeu de dominos ?", "Un jeu double-six compte 28 dominos : chaque paire de chiffres de 0 à 6 apparaît une fois, dont les sept doubles du 0-0 au 6-6. Le jeu entier totalise 168 points."],
+        ["Quelle est la meilleure stratégie aux dominos ?", "Posez tôt les gros dominos et les doubles, gardez des chiffres variés, jouez vers le chiffre que vous avez le plus et retenez les chiffres sur lesquels l'adversaire a pioché ou passé."],
+        ["Ce jeu de dominos est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

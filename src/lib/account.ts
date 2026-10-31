@@ -48,7 +48,7 @@ export const scoreGames = [
   "blockpuzzle",
   "jigsaw",
 ] as const;
-export const vsGames = ["tictactoe", "connect4", "chess", "battleship", "checkers"] as const;
+export const vsGames = ["tictactoe", "connect4", "chess", "battleship", "checkers", "dominoes"] as const;
 const boardGames = new Set<string>([...scoreGames, ...vsGames]);
 
 let offline = false;

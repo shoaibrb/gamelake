@@ -1,0 +1,474 @@
+/* A raft on the lake: Hop's tiles and the boneyard on top, the line of play in the middle, your hand below. */
+.game {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(440px, calc(100dvh - 375px), 620px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* every tile svg fills its box unless a class below sizes it */
+.tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- top: Hop's hand and the boneyard ---------- */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+}
+.hopHand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.backs {
+  display: flex;
+  padding-left: 12px;
+}
+.backSlot {
+  width: 14px;
+  margin-left: -2px;
+  transform: rotate(calc((var(--i) - 3) * 2deg));
+  transition: transform 0.25s;
+}
+.back {
+  width: 24px;
+  height: 48px;
+  filter: drop-shadow(0 3px 3px rgba(0, 10, 20, 0.35));
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  margin-left: 12px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.6);
+  color: #fff;
+  font: 800 16px var(--font-display);
+}
+.bone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 12px 4px 8px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(6, 21, 30, 0.55);
+  color: #fff;
+  font: 700 13px var(--font-sans);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.bone:disabled {
+  opacity: 0.85;
+}
+.boneGo {
+  cursor: pointer;
+  background: var(--splash);
+  color: var(--on-splash);
+  box-shadow: 0 0 0 3px rgba(200, 245, 59, 0.5);
+  animation: nudge 1.1s ease-in-out infinite;
+}
+.boneTeach {
+  box-shadow: 0 0 0 4px #ffc93c;
+}
+.pile {
+  position: relative;
+  width: 34px;
+  height: 40px;
+}
+.pileTile {
+  position: absolute;
+  width: 40px;
+  height: 22px;
+  left: -3px;
+  top: 14px;
+}
+.pileTile + .pileTile {
+  top: 4px;
+  left: 0;
+}
+.boneText {
+  display: grid;
+  line-height: 1.1;
+  text-align: left;
+}
+.boneText small {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.boneText b {
+  font: 800 18px var(--font-display);
+}
+.blockTag {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.55);
+  color: #fff;
+  font: 700 13px var(--font-sans);
+}
+
+/* ---------- the table ---------- */
+.table {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(255, 255, 255, 0.08),
+      transparent 70%
+    ),
+    rgba(6, 40, 50, 0.38);
+  box-shadow:
+    inset 0 0 0 2px rgba(143, 232, 255, 0.14),
+    inset 0 6px 18px rgba(0, 20, 30, 0.35);
+  overflow: hidden;
+}
+.placed,
+.ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.2, 0.6, 1),
+    width 0.35s,
+    height 0.35s;
+}
+.placed > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.still {
+  filter: drop-shadow(0 2px 2px rgba(0, 10, 20, 0.35));
+}
+.landYou,
+.landHop {
+  filter: drop-shadow(0 2px 2px rgba(0, 10, 20, 0.35));
+  animation: land 0.42s cubic-bezier(0.25, 1.1, 0.5, 1);
+}
+.ghost {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: 3px dashed #c8f53b;
+  outline-offset: 2px;
+  animation: glow 1s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.ghost svg {
+  opacity: 0.55;
+}
+.ghostTeach {
+  outline-color: #ffc93c;
+}
+.ghost:focus-visible {
+  outline-style: solid;
+}
+
+/* ---------- your hand ---------- */
+.hand {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-end;
+  gap: 10px 6px;
+  padding: 14px 0 2px;
+}
+.handTile {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  cursor: default;
+  touch-action: none;
+  transform: translate(var(--dx, 0px), var(--dy, 0px));
+  transition: transform 0.2s cubic-bezier(0.3, 1.3, 0.6, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.handTile .tile {
+  filter: drop-shadow(0 3px 3px rgba(0, 10, 20, 0.4)) brightness(0.86)
+    saturate(0.8);
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+.can {
+  cursor: pointer;
+  transform: translate(var(--dx, 0px), calc(var(--dy, 0px) - 10px));
+}
+.can .tile {
+  filter: drop-shadow(0 7px 5px rgba(0, 10, 20, 0.45))
+    drop-shadow(0 0 6px rgba(200, 245, 59, 0.7));
+}
+.sel {
+  transform: translate(var(--dx, 0px), calc(var(--dy, 0px) - 18px));
+}
+.sel .tile {
+  filter: drop-shadow(0 9px 6px rgba(0, 10, 20, 0.45))
+    drop-shadow(0 0 0 #c8f53b) drop-shadow(0 0 8px #c8f53b);
+}
+.teach .tile {
+  filter: drop-shadow(0 7px 5px rgba(0, 10, 20, 0.45))
+    drop-shadow(0 0 10px #ffc93c);
+  animation: teachGlow 1.1s ease-in-out infinite;
+}
+.dragging {
+  z-index: 10;
+  transition: none;
+}
+.dragging .tile {
+  transform: scale(1.12);
+}
+.drawn {
+  animation: drawIn 0.45s cubic-bezier(0.25, 1.2, 0.5, 1);
+}
+.handTile:focus-visible {
+  outline: 3px solid var(--buoy);
+  outline-offset: 3px;
+}
+
+/* ---------- round summary ---------- */
+.roundCard {
+  gap: 6px;
+  padding: 18px 18px 16px;
+  max-height: calc(100% - 4px);
+}
+.kicker {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--splash-text);
+}
+.roundTitle {
+  margin: 0;
+  font: 800 26px var(--font-display);
+}
+.gain {
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 18px var(--font-display);
+}
+.reveal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.reveal > span {
+  min-width: 36px;
+  text-align: left;
+}
+.reveal > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.mini {
+  width: 18px;
+  height: 36px;
+}
+.bars {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin: 4px 0 8px;
+}
+.bars small {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 44px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+.bar b {
+  font: 800 17px var(--font-display);
+  text-align: right;
+}
+.track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+.fillYou,
+.fillHop {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s;
+}
+.fillYou {
+  background: #8bd348;
+}
+.fillHop {
+  background: #e0a25a;
+}
+
+/* ---------- stats & controls ---------- */
+.dotYou {
+  background: #8bd348;
+  box-shadow: inset 0 0 0 2px #2f8a3a;
+}
+.dotHop {
+  background: #b47a45;
+  box-shadow: inset 0 0 0 2px #5e3518;
+}
+.toGo {
+  margin-left: 2px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.rulesBtn {
+  display: inline-grid;
+  place-content: center;
+  line-height: 1.15;
+}
+.rulesBtn small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.teachBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .teachBtn svg {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .game {
+    height: clamp(360px, calc(100dvh - 420px), 520px);
+    gap: 6px;
+  }
+  .topRow {
+    min-height: 48px;
+  }
+  .back {
+    width: 20px;
+    height: 40px;
+  }
+  .backSlot {
+    width: 11px;
+  }
+  .roundTitle {
+    font-size: 22px;
+  }
+  .roundCard p {
+    font-size: 13.5px;
+    line-height: 18px;
+  }
+  .gain {
+    font-size: 16px;
+  }
+  .mini {
+    width: 14px;
+    height: 28px;
+  }
+  .bars {
+    gap: 4px;
+    margin: 2px 0 4px;
+  }
+  .hand {
+    gap: 8px 5px;
+    padding-top: 12px;
+  }
+}
+
+@keyframes land {
+  0% {
+    transform: translate(var(--fx), var(--fy)) scale(1.15);
+    opacity: 0.4;
+  }
+  70% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes drawIn {
+  0% {
+    transform: translateY(-160px) scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes glow {
+  50% {
+    outline-offset: 5px;
+  }
+}
+@keyframes teachGlow {
+  50% {
+    filter: drop-shadow(0 7px 5px rgba(0, 10, 20, 0.45))
+      drop-shadow(0 0 16px #ffc93c) brightness(1.08);
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .placed,
+  .ghost,
+  .handTile {
+    transition: none;
+  }
+  .landYou,
+  .landHop,
+  .drawn,
+  .ghost,
+  .boneGo,
+  .teach .tile {
+    animation: none;
+  }
+}

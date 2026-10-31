@@ -413,6 +413,34 @@ const es: GuideSet = {
         ["¿Cómo se juega en el móvil?", "El tablero cabe en la pantalla y las piezas esperan en una bandeja debajo. Desliza la bandeja de lado para verlas y arrastra una pieza hacia el tablero."],
       ],
     },
+    dominoes: {
+      intro:
+        "Juega al dominó online gratis contra Hop, la rana. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas.",
+      howTo: [
+        "Tú y Hop recibís 7 fichas de un juego de 28 (doble seis). El resto queda boca abajo en el pozo.",
+        "Sale quien tenga el doble más alto (6-6, luego 5-5…). Si nadie tiene dobles, sale la ficha que más pesa.",
+        "En tu turno, juega una ficha cuyo número coincida con una de las dos puntas. Las fichas que puedes jugar se levantan: tócala o arrástrala a una punta. Si cabe en las dos, toca la punta que quieras.",
+        "¿No te cabe ninguna? Toca el pozo y roba hasta que te quepa una. Si el pozo está vacío, pasas. Con reglas de bloqueo no se roba: simplemente pasas.",
+        "Quédate sin fichas para ganar la ronda y sumar los puntos que le queden a Hop. Si nadie puede jugar, hay tranque y gana la mano con menos puntos. Gana la partida quien llegue a 100 (50 en Fácil).",
+      ],
+      tips: [
+        "Quítate pronto las fichas pesadas como el 6-6 o el 6-5: si Hop domina, todos tus puntos son para él.",
+        "Juega también los dobles pronto: solo casan con un número y son los que más se atascan.",
+        "Guarda fichas de números distintos para poder responder a cualquier punta.",
+        "Si tienes varias fichas del mismo número, déjalo en la punta: podrás seguir respondiendo.",
+        "Fíjate cuando Hop roba o pasa: no tiene ninguno de los números de las puntas. Déjalos abiertos para que vuelva a robar.",
+        "¿Atascado? Pulsa Enséñame: Hop te marca una buena ficha y te explica por qué.",
+      ],
+      faq: [
+        ["¿Cómo se juega al dominó?", "Cada jugador toma 7 fichas. Sale el doble más alto y luego se turnan para colocar fichas cuyo número coincida con una punta. Si no puedes jugar, robas del pozo (o pasas si está vacío). Quien se queda primero sin fichas gana la ronda y suma los puntos del rival."],
+        ["¿Cómo se cuentan los puntos en el dominó?", "En este dominó de robar, quien gana la ronda suma todos los puntos que quedan en la mano del rival. Si hay tranque, gana quien tiene menos puntos y suma los del otro. La partida es a 100 puntos, o a 50 en Fácil."],
+        ["¿Qué pasa si nadie puede jugar?", "Se tranca el juego. Se cuentan las dos manos y gana la ronda quien tenga menos puntos. Si empatan, nadie suma."],
+        ["¿Qué diferencia hay entre dominó de robar y de bloqueo?", "En el de robar tomas fichas del pozo cuando no puedes jugar. En el de bloqueo no se roba, solo pasas, así que cerrarle las puntas al rival es todavía más importante."],
+        ["¿Cuántas fichas tiene un dominó doble seis?", "28 fichas: todas las parejas de números del 0 al 6 una vez, incluidos los siete dobles del 0-0 al 6-6. En total suman 168 puntos."],
+        ["¿Cuál es la mejor estrategia en el dominó?", "Suelta pronto las fichas pesadas y los dobles, guarda números variados, juega hacia el número del que más fichas tienes y recuerda en qué números pasó o robó el rival."],
+        ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+      ],
+    },
   },
 };
 
