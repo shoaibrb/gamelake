@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
             "Tahtanın ortasından aç; GameLake'te ilk dokunuş her zaman güvenlidir ve genellikle bir alan açar.",
             "Açık suyun kenarlarında dolaş, tek kapalı komşusu olan 1'leri ara.",
             "Emin olduklarına bayrak koy, sonra tamamlanmış sayılarla akor yap.",
-            "Düz sınırlarda 1-1, 1-2, 1-2-1 ve 1-2-2-1 ara.",
+            "Düz sınırlarda 1-1, 1-2, 1-2-1 ve 1-2-2-1 ara. [Mayın Tarlası desenleri](/tr/rehberler/mayin-tarlasi-desenleri/) sayfamız, bayrakların arkasına gizlenmiş desenler dahil daha fazlasını gösteriyor.",
             "Hâlâ takıldın mı? Komşu iki sayıyı karşılaştır ve hangi karelere yalnızca birinin değdiğini sor. Her desenin altında yatan budur.",
           ],
         },
@@ -254,9 +254,9 @@ const article: TranslatedArticle = {
     ],
   ],
   related: [
+    "minesweeper-patterns",
     "minesweeper-rules-and-history",
     "sudoku-when-stuck",
-    "how-to-win-solitaire",
   ],
 };
 

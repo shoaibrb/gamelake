@@ -188,7 +188,11 @@ const article: TranslatedArticle = {
       "Evet. GameLake'in yapbozları telefonda, tablette ya da bilgisayarda tarayıcından ücretsizdir; 12'den 63 parçaya kadar ve her gün yeni bir Günlük yapbozla.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;
