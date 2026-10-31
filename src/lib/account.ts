@@ -4,6 +4,7 @@
  */
 import { track } from "./track";
 import {
+  absorbProgress,
   loadProfile,
   saveProfileLocal,
   type Hat,
@@ -255,6 +256,8 @@ export function mergeProfiles(a: Profile, b: Partial<Profile> | null): Profile {
     m.dailyLast = b.dailyLast ?? null;
     m.dailyStreak = b.dailyStreak ?? 0;
   }
+  // achievements, counters and the daily record: union / max of both devices
+  absorbProgress(m, b);
   if (b.id) m.id = b.id;
   return m;
 }

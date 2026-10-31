@@ -9,6 +9,10 @@ import { PageTracker } from "./PageTracker";
 import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
+import { TodayStrip } from "./TodayStrip";
+import { dailyItems } from "@/lib/dailyItems";
+import { dailyHubPath } from "@/lib/dailyRoute";
+import { DAILY_IDS } from "@/games/shared/dailies";
 import s from "./site.module.css";
 
 const catColors: Record<Category, string> = {
@@ -74,6 +78,7 @@ export function HomeView({ locale }: { locale: Locale }) {
     locales.map((l) => [l, localePath(l)]),
   ) as Record<Locale, string>;
   const cats: Category[] = ["puzzle", "word", "cards", "board", "arcade"];
+  const dailyCategories = new Set(DAILY_IDS.map((id) => games.find((g) => g.id === id)?.category)).size;
 
   return (
     <SiteShell locale={locale} alternates={alternates}>
@@ -87,6 +92,13 @@ export function HomeView({ locale }: { locale: Locale }) {
               { "@context": "https://schema.org", "@type": "Organization", name: "GameLake", url: siteUrl, logo: `${siteUrl}/icon-512.png` },
             ]).replace(/</g, "\\u003c"),
           }}
+        />
+        <TodayStrip
+          locale={locale}
+          items={dailyItems(locale)}
+          allGames={games.map((g) => g.id)}
+          dailyCategories={dailyCategories}
+          hubHref={dailyHubPath(locale)}
         />
         <section className={s.hero} aria-label={t.dailyBadge}>
           <div id="daily" className={s.daily}>

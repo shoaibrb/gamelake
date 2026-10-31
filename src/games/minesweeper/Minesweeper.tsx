@@ -19,6 +19,7 @@ import {
   levelFromXp,
   loadProfile,
   nextHatGoal,
+  noteTeach,
   recordGame,
   saveProfile,
   type Hat,
@@ -52,6 +53,7 @@ import {
 } from "./engine";
 import { msStrings } from "./strings";
 import s from "./minesweeper.module.css";
+import { isDailyDone, takeDailyLink } from "../shared/dailies";
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
@@ -152,9 +154,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     setBest(readBest("easy"));
     const p = loadProfile();
     setProfile(p);
-    setDailyDone(p.dailyLast === todayKey());
+    setDailyDone(isDailyDone(p, "minesweeper"));
+    if (takeDailyLink()) newGame("daily");
     requestMusic();
     return () => releaseMusic();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -471,6 +475,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   ? tt.pairMines(l.k)
                   : tt.peek;
     setLesson({ ...l, text });
+    setProfile(noteTeach(profile));
     say("think", false, text);
     tiles.current[l.src[0] ?? l.targets[0]]?.scrollIntoView({
       block: "nearest",

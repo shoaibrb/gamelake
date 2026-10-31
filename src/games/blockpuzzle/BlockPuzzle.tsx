@@ -39,6 +39,7 @@ import {
 } from "./engine";
 import { bpStrings, describeLines } from "./strings";
 import s from "./blockpuzzle.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 /** Score that counts as a win (and fills the progress bar); stars at 1×, 2× and 3×. */
 const TARGET: Record<Mode, number> = {
@@ -185,8 +186,10 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-blockpuzzle-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
+    const deep = takeDailyLink();
     if (
       sv &&
+      (!deep || sv.mode === "daily") &&
       sv.state?.board?.length === N * N &&
       (sv.mode !== "daily" || sv.day === todayKey()) &&
       !isOver(sv.state)
@@ -198,7 +201,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
       setUndoUsed(sv.undoUsed);
       setReached(sv.reached);
       setBest(store<number>(bestKey(sv.mode)) ?? 0);
-    } else begin("medium");
+    } else begin(deep ? "daily" : "medium");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

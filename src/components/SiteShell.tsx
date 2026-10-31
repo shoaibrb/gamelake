@@ -11,6 +11,8 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
+import { AchievementToast } from "./AchievementToast";
+import { dailyHubPath } from "@/lib/dailyRoute";
 import s from "./site.module.css";
 
 export function LogoMark({ size = 40 }: { size?: number }) {
@@ -90,7 +92,7 @@ export function SiteShell({
         </form>
         <nav className={s.nav} aria-label="Main">
           <Link href={`${localePath(locale)}#new`}>{t.nav.new}</Link>
-          <Link href={`${localePath(locale)}#daily`}>{t.nav.daily}</Link>
+          <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
           <Link href={`${localePath(locale)}#board`}>{t.nav.board}</Link>
           <Link href={localePath(locale, "me/")}>{t.nav.myGames}</Link>
         </nav>
@@ -134,6 +136,7 @@ export function SiteShell({
           </nav>
         </div>
       </footer>
+      <AchievementToast locale={locale} />
       <TabBar locale={locale} />
     </>
   );

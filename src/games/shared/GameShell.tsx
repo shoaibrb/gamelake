@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -14,9 +15,12 @@ import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { ClassicSwitch } from "./Classic";
+import { ACH_EVENT, ACHIEVEMENTS } from "./achievements";
+import { retentionStrings } from "@/lib/retentionStrings";
 import {
   levelFromXp,
   nextHatGoal,
+  noteTeach,
   saveProfile,
   type Hat,
   type Profile,
@@ -95,6 +99,33 @@ export function GameShell(p: Props) {
       releaseMusic();
     };
   }, []);
+
+  // achievements unlocked this round, shown as chips on the end card
+  const [roundAch, setRoundAch] = useState<string[]>([]);
+  useEffect(() => {
+    const on = (e: Event) => {
+      const ids = (e as CustomEvent<string[]>).detail ?? [];
+      setRoundAch((cur) => [...cur, ...ids.filter((x) => !cur.includes(x))]);
+    };
+    window.addEventListener(ACH_EVENT, on);
+    return () => window.removeEventListener(ACH_EVENT, on);
+  }, []);
+  const hadEnd = useRef(false);
+  useEffect(() => {
+    if (hadEnd.current && !p.end) setRoundAch([]);
+    hadEnd.current = !!p.end;
+  }, [p.end]);
+
+  // every new "Teach me" lesson counts towards the Good student achievement
+  const lastLesson = useRef<string | null>(null);
+  const { lesson, profile, onProfile } = p;
+  useEffect(() => {
+    const l = lesson ?? null;
+    if (l && l !== lastLesson.current && profile) onProfile(noteTeach(profile));
+    lastLesson.current = l;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lesson]);
+  const achNames = retentionStrings[p.locale].ach.items;
 
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
@@ -248,6 +279,12 @@ export function GameShell(p: Props) {
                 {p.end.hats.length > 0 && (
                   <span className={ms.hatBadge}>{t.newHat}</span>
                 )}
+                {roundAch.map((id) => (
+                  <span key={id} className={s.achBadge}>
+                    {ACHIEVEMENTS.find((a) => a.id === id)?.icon}{" "}
+                    {achNames[id]?.[0] ?? id}
+                  </span>
+                ))}
               </div>
               {p.profile.hats.length > 1 && (
                 <div

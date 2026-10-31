@@ -40,6 +40,7 @@ import {
 import { mjStrings } from "./strings";
 import { TileFace, tileName } from "./Tile";
 import s from "./mahjong.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 type Mode = Difficulty | "daily";
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
@@ -140,7 +141,8 @@ export function Mahjong({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(`gl-mj-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
       setState(sv.state);
@@ -151,7 +153,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
       setStatus(
         remaining(sv.state) < sv.state.slots.length ? "playing" : "ready",
       );
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

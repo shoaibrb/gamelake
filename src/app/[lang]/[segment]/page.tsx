@@ -1,41 +1,56 @@
 import { notFound } from "next/navigation";
+import { DailyHubView, dailyMetadata } from "@/components/DailyHubView";
 import { GuidesIndexView, guidesIndexMeta } from "@/components/GuidesIndexView";
+import { dailySegment } from "@/lib/dailyRoute";
 import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides";
-import { isLocale } from "@/lib/i18n";
+import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
 import { partialMetadata } from "@/lib/seo";
 
-/** Localized guides index (/es/guias/, /de/ratgeber/ …), only for languages that have guides. */
+/**
+ * One-segment localized pages:
+ * - the Daily hub (/es/diarios/, /de/taeglich/ …), in every prefixed language;
+ * - the guides index (/es/guias/, /de/ratgeber/ …), only for languages that have guides.
+ */
 type Params = Promise<{ lang: string; segment: string }>;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  const params = guideLocales()
+  const daily = prefixedLocales.map((lang) => ({ lang, segment: dailySegment[lang] }));
+  const guides = guideLocales()
     .filter((lang) => lang !== "en")
     .map((lang) => ({ lang, segment: guidesSegment[lang] }));
-  // Static export refuses an empty list. With no translations at all, emit one
-  // placeholder that renders the not-found page (never linked anywhere).
-  return params.length ? params : [{ lang: "es", segment: "_" }];
+  return [...daily, ...guides];
 }
 
-async function resolve(params: Params) {
+type Resolved = { lang: Locale; page: "daily" | "guides" } | null;
+
+async function resolve(params: Params): Promise<Resolved> {
   const { lang, segment } = await params;
-  if (!isLocale(lang) || lang === "en" || segment !== guidesSegment[lang]) return null;
-  return guideLocales().includes(lang) ? lang : null;
+  if (!isLocale(lang) || lang === "en") return null;
+  if (segment === dailySegment[lang]) return { lang, page: "daily" };
+  if (segment === guidesSegment[lang] && guideLocales().includes(lang))
+    return { lang, page: "guides" };
+  return null;
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
-  const lang = await resolve(params);
-  if (!lang) return {};
+  const r = await resolve(params);
+  if (!r) return {};
+  if (r.page === "daily") return dailyMetadata(r.lang);
   return partialMetadata({
-    locale: lang,
-    ...guidesIndexMeta(lang),
+    locale: r.lang,
+    ...guidesIndexMeta(r.lang),
     alternates: guidesIndexAlternates(),
   });
 }
 
-export default async function LocaleGuidesPage({ params }: { params: Params }) {
-  const lang = await resolve(params);
-  if (!lang) notFound();
-  return <GuidesIndexView locale={lang} />;
+export default async function LocaleSegmentPage({ params }: { params: Params }) {
+  const r = await resolve(params);
+  if (!r) notFound();
+  return r.page === "daily" ? (
+    <DailyHubView locale={r.lang} />
+  ) : (
+    <GuidesIndexView locale={r.lang} />
+  );
 }

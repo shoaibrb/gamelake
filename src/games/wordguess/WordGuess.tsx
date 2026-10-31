@@ -35,6 +35,7 @@ import {
   type Row,
 } from "./engine";
 import { wgStrings } from "./strings";
+import { takeDailyLink } from "../shared/dailies";
 import s from "./wordguess.module.css";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
@@ -293,11 +294,14 @@ export function WordGuess({ locale }: { locale: Locale }) {
     [answers, locale, answer, t, c, say, endCard, toRows],
   );
   const beginRef = useRef(begin);
+  // opened from the Daily hub: go straight to the daily, even once it is done
+  const deepLink = useRef<boolean | null>(null);
   beginRef.current = begin;
 
   // load this language's words, then open today's daily (or practice if it's done)
   useEffect(() => {
     let live = true;
+    deepLink.current ??= takeDailyLink();
     setProfile(loadProfile());
     loadAnswers[locale]().then((m) => live && setAnswers(m.default));
     loadValid[locale]().then((m) => {
@@ -313,8 +317,8 @@ export function WordGuess({ locale }: { locale: Locale }) {
     const done = !!store<DailySave>(dailyKey(locale))?.done;
     setDailyDone(done);
     const sv = store<Save>(saveKey(locale));
-    if (done && sv && sv.rows.length) begin(sv.mode);
-    else begin(done ? "medium" : "daily");
+    if (!deepLink.current && done && sv && sv.rows.length) begin(sv.mode);
+    else begin(deepLink.current || !done ? "daily" : "medium");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answers]);
 

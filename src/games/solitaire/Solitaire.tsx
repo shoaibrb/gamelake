@@ -38,6 +38,7 @@ import {
 import seeds from "./seeds.json";
 import { solStrings, type SolStrings } from "./strings";
 import s from "./solitaire.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
 const SAVE = "gl-sol-save";
@@ -195,7 +196,8 @@ export function Solitaire({ locale }: { locale: Locale }) {
       p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`),
     );
     const sv = store<Save>(SAVE);
-    if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       setSeed(sv.seed);
       day.current = sv.day;
@@ -205,7 +207,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       setScore(sv.score);
       setElapsed(sv.elapsed);
       setStatus(sv.moves ? "playing" : "ready");
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -254,6 +256,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
         score: total,
         difficulty: `solitaire-${mode === "daily" ? "medium" : mode}`,
         daily: mode === "daily" ? todayKey() : null,
+        secs: time,
       });
       setProfile({ ...p });
       if (mode === "daily") setDailyDone(true);

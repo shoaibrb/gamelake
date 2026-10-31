@@ -35,6 +35,7 @@ import {
   type Puzzle,
 } from "./engine";
 import s from "./crossword.module.css";
+import { isDailyDone, takeDailyLink } from "../shared/dailies";
 
 type Mode = Difficulty | "daily";
 const HINTS = 3;
@@ -126,10 +127,12 @@ export function Crossword({ locale }: { locale: Locale }) {
   useEffect(() => {
     const p = loadProfile();
     setProfile(p);
-    setDailyDone(p.dailyLast === todayKey());
+    setDailyDone(isDailyDone(p, "crossword"));
     const sv = store<Save>(SAVE);
+    const deep = takeDailyLink();
     if (
       sv &&
+      (!deep || sv.mode === "daily") &&
       sv.locale === locale &&
       (sv.mode !== "daily" || sv.day === todayKey())
     ) {
@@ -142,7 +145,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       setHints(sv.hints);
       setCursor(sv.puzzle.entries[0].cells[0]);
       setDir(sv.puzzle.entries[0].dir);
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

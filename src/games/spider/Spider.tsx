@@ -36,6 +36,7 @@ import {
 } from "./engine";
 import { spiderStrings } from "./strings";
 import { solStrings } from "../solitaire/strings";
+import { takeDailyLink } from "../shared/dailies";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
 const SUITS: Record<Mode, Suits> = { easy: 1, medium: 2, hard: 4, daily: 2 };
@@ -130,7 +131,8 @@ export function Spider({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(`gl-spider-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       setSeed(sv.seed);
       day.current = sv.day;
@@ -140,7 +142,7 @@ export function Spider({ locale }: { locale: Locale }) {
       setScore(sv.score);
       setElapsed(sv.elapsed);
       setStatus(sv.moves ? "playing" : "ready");
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

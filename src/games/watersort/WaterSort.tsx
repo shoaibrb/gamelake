@@ -38,6 +38,7 @@ import {
 } from "./engine";
 import { wsStrings } from "./strings";
 import s from "./watersort.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 /** Undos per level in each mode, and whether the extra jar is on offer. */
 const UNDOS: Record<Mode, number> = { easy: 5, medium: 3, hard: 1, daily: 2 };
@@ -292,8 +293,10 @@ export function WaterSort({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-watersort-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
+    const deep = takeDailyLink();
     if (
       sv &&
+      (!deep || sv.mode === "daily") &&
       Array.isArray(sv.tubes) &&
       sv.tubes.length >= 3 &&
       (sv.mode !== "daily" || sv.day === todayKey()) &&
@@ -316,7 +319,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
         "idle",
         `${sv.mode === "daily" ? c.dailyTitle(dailyNumber()) : t.level(sv.level)} · ${pick(t.hop.start)}`,
       );
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     return clearTimers;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

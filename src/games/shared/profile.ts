@@ -3,6 +3,12 @@
  * now; the same shape will sync to an account later.
  */
 import { afterGame, pushProfileSoon } from "@/lib/account";
+import { games } from "@/lib/games";
+import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
+import { levelFromXp, xpForLevel } from "./level";
+import { DAILY_IDS, absorbLegacy, countsAsDaily, markDaily, splitDifficulty, todayKey } from "./dailies";
+
+export { levelFromXp, xpForLevel };
 
 export type Hat = "none" | "party" | "shades" | "crown" | "snorkel" | "wizard";
 
@@ -22,6 +28,18 @@ export type Profile = {
   dailyBestStreak: number;
   /** Best score per difficulty. */
   bestScore: Record<string, number>;
+  /** Daily hub: day key → bitmask of dailies finished that day (see dailies.ts). Recent days only. */
+  dailyDays: Record<string, number>;
+  /** Days on which every daily was finished. */
+  perfectDays: number;
+  /** Categories with at least one finished daily. */
+  dailyCats: string[];
+  /** Ids of every game played at least once. */
+  played: string[];
+  /** Small counters for achievements: hard, vs, classic, solFast, teach. */
+  counts: Record<string, number>;
+  /** Unlocked achievements: id → day key. */
+  ach: Record<string, string>;
 };
 
 const KEY = "gl-profile";
@@ -48,14 +66,68 @@ const fresh = (): Profile => ({
   dailyStreak: 0,
   dailyBestStreak: 0,
   bestScore: {},
+  dailyDays: {},
+  perfectDays: 0,
+  dailyCats: [],
+  played: [],
+  counts: {},
+  ach: {},
 });
+
+export const categoryOf = (id: string) => games.find((g) => g.id === id)?.category;
+
+export function achCtx(p: Profile): AchCtx {
+  return {
+    p,
+    level: levelFromXp(p.xp).level,
+    allGames: games.map((g) => g.id),
+    dailyCategories: new Set(DAILY_IDS.map((id) => categoryOf(id))).size,
+  };
+}
+
+/** Unlock earned achievements and tell the page (toast, end card). */
+export function checkAchievements(p: Profile, announce = true): string[] {
+  const fresh = unlockAchievements(achCtx(p), todayKey());
+  if (fresh.length && announce && typeof window !== "undefined")
+    window.dispatchEvent(new CustomEvent(ACH_EVENT, { detail: fresh }));
+  return fresh;
+}
+
+/**
+ * Progress that only ever grows (achievements, counters, the daily record) is
+ * merged with what's already stored, so a game holding an older copy of the
+ * profile can't wipe out something recorded meanwhile (another tab, "Teach me").
+ */
+export function absorbProgress(p: Profile, o: Partial<Profile> | null) {
+  if (!o) return;
+  p.ach = { ...(o.ach ?? {}), ...(p.ach ?? {}) };
+  p.counts = { ...(p.counts ?? {}) };
+  for (const [k, v] of Object.entries(o.counts ?? {})) p.counts[k] = Math.max(p.counts[k] ?? 0, Number(v) || 0);
+  p.dailyDays = { ...(p.dailyDays ?? {}) };
+  for (const [k, v] of Object.entries(o.dailyDays ?? {})) p.dailyDays[k] = (p.dailyDays[k] ?? 0) | (Number(v) || 0);
+  p.played = Array.from(new Set([...(p.played ?? []), ...(o.played ?? [])]));
+  p.dailyCats = Array.from(new Set([...(p.dailyCats ?? []), ...(o.dailyCats ?? [])]));
+  p.perfectDays = Math.max(p.perfectDays ?? 0, Number(o.perfectDays) || 0);
+  p.hats = Array.from(new Set<Hat>([...(p.hats ?? []), ...((o.hats ?? []) as Hat[])]));
+  if ((o.dailyLast ?? "") > (p.dailyLast ?? "")) {
+    p.dailyLast = o.dailyLast ?? null;
+    p.dailyStreak = Number(o.dailyStreak) || 0;
+  }
+  p.dailyBestStreak = Math.max(p.dailyBestStreak ?? 0, Number(o.dailyBestStreak) || 0);
+}
 
 export function loadProfile(): Profile {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      const p = { ...fresh(), ...(JSON.parse(raw) as Partial<Profile>) };
+      const stored = JSON.parse(raw) as Partial<Profile>;
+      const p = { ...fresh(), ...stored };
       if (!p.id) p.id = newId();
+      // first load since achievements arrived: credit what was already earned, quietly
+      if (!stored.ach) {
+        checkAchievements(p, false);
+        saveProfileLocal(p);
+      }
       return p;
     }
   } catch {
@@ -67,6 +139,8 @@ export function loadProfile(): Profile {
 /** Save on this device only (used when merging in a profile from the cloud). */
 export function saveProfileLocal(p: Profile) {
   try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) absorbProgress(p, JSON.parse(raw) as Partial<Profile>);
     localStorage.setItem(KEY, JSON.stringify(p));
   } catch {
     /* storage unavailable */
@@ -79,20 +153,6 @@ export function saveProfile(p: Profile) {
   pushProfileSoon();
 }
 
-/** XP needed to go from level L to L+1 grows gently. */
-export function xpForLevel(level: number) {
-  return 150 + (level - 1) * 90;
-}
-
-export function levelFromXp(xp: number): { level: number; into: number; need: number } {
-  let level = 1;
-  let rest = xp;
-  while (rest >= xpForLevel(level)) {
-    rest -= xpForLevel(level);
-    level++;
-  }
-  return { level, into: rest, need: xpForLevel(level) };
-}
 
 type GoalKind = "wins" | "daily" | "level";
 
@@ -133,22 +193,49 @@ export function nextHatGoal(p: Profile, locale = "en"): string | null {
   return (goalText[locale] ?? goalText.en)[kind](n, of);
 }
 
-function dayBefore(key: string): string {
-  const [y, m, d] = key.split("-").map(Number);
-  const dt = new Date(y, m - 1, d - 1);
-  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-}
-
 export type GameResult = {
   won: boolean;
   score: number;
   difficulty: string;
   daily?: string | null;
+  /** Seconds the game took, when known (for time-based achievements). */
+  secs?: number;
 };
 
+function classicOn(game: string): boolean {
+  try {
+    return localStorage.getItem(`gl-classic-${game}`) === "1";
+  } catch {
+    return false;
+  }
+}
+
+const VS = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes"]);
+
+/** "Teach me" was used: count it for the achievement. Returns the updated profile. */
+export function noteTeach(p?: Profile | null): Profile {
+  const np = { ...(p ?? loadProfile()) };
+  np.counts = { ...np.counts, teach: (np.counts?.teach ?? 0) + 1 };
+  checkAchievements(np);
+  saveProfile(np);
+  return np;
+}
+
 /** Apply a finished game to the profile. Returns what changed, for the end card. */
-export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHats: Hat[]; leveledUp: boolean; newBestScore: boolean } {
+export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHats: Hat[]; leveledUp: boolean; newBestScore: boolean; newAchievements: string[] } {
+  // pick up anything another tab or "Teach me" stored since this game loaded
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) absorbProgress(p, JSON.parse(raw) as Partial<Profile>);
+  } catch {
+    /* storage unavailable */
+  }
+  for (const k of ["dailyDays", "dailyCats", "played", "counts", "ach"] as const)
+    if (!p[k]) Object.assign(p, { [k]: fresh()[k] });
+  p.perfectDays ??= 0;
   const before = levelFromXp(p.xp).level;
+  const [game, mode] = splitDifficulty(r.difficulty);
+  if (!p.played.includes(game)) p.played = [...p.played, game];
   const xpGained = r.won ? Math.max(20, Math.round(r.score / 10)) : 5;
   p.xp += xpGained;
   let newBestScore = false;
@@ -160,18 +247,32 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
       p.bestScore[r.difficulty] = r.score;
       newBestScore = true;
     }
-    if (r.daily && p.dailyLast !== r.daily) {
-      p.dailyStreak = p.dailyLast === dayBefore(r.daily) ? p.dailyStreak + 1 : 1;
-      p.dailyBestStreak = Math.max(p.dailyBestStreak, p.dailyStreak);
-      p.dailyLast = r.daily;
-    }
+    const bump = (k: string) => (p.counts = { ...p.counts, [k]: (p.counts[k] ?? 0) + 1 });
+    if (mode === "hard" || mode === "expert") bump("hard");
+    if (VS.has(game) && mode !== "2p") bump("vs");
+    if (classicOn(game)) bump("classic");
+    if (game === "solitaire" && r.secs && r.secs < 180) bump("solFast");
   } else {
     p.losses++;
     p.streak = 0;
   }
+  // the shared daily record and streak (one-attempt dailies count even when lost)
+  if (r.daily && countsAsDaily(game, r.won)) markDaily(p, game, r.daily, categoryOf(game));
   const newHats = unlockHats(p);
   if (newHats.length && p.hat === "none") p.hat = newHats[0];
+  const newAchievements = checkAchievements(p);
   saveProfile(p);
   afterGame(r.difficulty, r);
-  return { xpGained, newHats, leveledUp: levelFromXp(p.xp).level > before, newBestScore };
+  return { xpGained, newHats, leveledUp: levelFromXp(p.xp).level > before, newBestScore, newAchievements };
+}
+
+/** The profile with today's dailies folded in from the games' own flags (Daily hub, My games). */
+export function loadProfileForDailies(): Profile {
+  const p = loadProfile();
+  if (absorbLegacy(p, categoryOf)) {
+    unlockHats(p);
+    checkAchievements(p);
+    saveProfile(p);
+  }
+  return p;
 }

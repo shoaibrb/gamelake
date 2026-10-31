@@ -6,6 +6,7 @@ import {
   localizedArticles,
   translationOf,
 } from "@/lib/guides";
+import { dailyAlternates } from "@/components/DailyHubView";
 import { games } from "@/lib/games";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -67,6 +68,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries(home, 1),
     ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
+    ...entries(dailyAlternates, 0.9),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
     // Guides: English plus whichever translations exist.
     ...partialEntries(guidesIndexAlternates(), 0.6, "weekly"),

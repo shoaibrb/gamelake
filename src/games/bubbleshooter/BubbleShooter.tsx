@@ -44,6 +44,7 @@ import {
 } from "./engine";
 import { bubbleStrings } from "./strings";
 import s from "./bubbleshooter.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 /** Bubble colours, each with its own symbol so the game works without telling colours apart. */
 const COLOURS = [
@@ -184,7 +185,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     img.src = "/scenes/snake-water.webp";
     img.onload = () => (g.current.bgCache = null);
     g.current.bg = img;
-    begin("easy");
+    begin(takeDailyLink() ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
