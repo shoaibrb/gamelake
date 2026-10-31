@@ -49,8 +49,26 @@ import {
 import { wsStrings } from "./strings";
 import s from "./wordsearch.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import type { EndCard } from "../shared/GameShell";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
-type Mode = Difficulty | "daily";
+type Mode = Difficulty | "daily" | "race";
+
+/** The race grid as the table sends it: letters and the words to find, but not where they are. */
+type RacePub = { size: number; letters: string[]; words: string[]; theme: { id: string; name: string } };
+/** A race puzzle: a word's cells stay empty until this player finds it. */
+const fromRace = (r: RacePub): Puzzle => ({
+  size: r.size,
+  letters: r.letters,
+  words: r.words.map((word) => ({ word, cells: [] })),
+  theme: r.theme,
+});
+/** Nothing to look at while waiting for someone to race. */
+const blank = (): Puzzle => ({ size: 10, letters: new Array(100).fill(""), words: [], theme: { id: "", name: "" } });
 
 const HINTS_PER_GAME = 3;
 const COMBO_WINDOW_MS = 9000;
@@ -110,8 +128,11 @@ function store<T>(key: string, v?: T | null): T | null {
 
 export function WordSearch({ locale }: { locale: Locale }) {
   const t = wsStrings[locale];
+  const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
-  const diff: Difficulty = mode === "daily" ? "medium" : mode;
+  const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
+  const race = mode === "race";
+  const embedded = !!useEmbed();
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [found, setFound] = useState<boolean[]>([]);
   const [order, setOrder] = useState<number[]>([]);
@@ -151,7 +172,14 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const popupId = useRef(0);
   const moodTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const day = useRef<string | null>(null);
+  const lastSent = useRef<number[] | null>(null);
 
+  const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  const onReply = useRef<(d: unknown) => void>(() => {});
+  const beginRef = useRef<(m: Mode) => void>(() => {});
   const say = useCallback(
     (m: Mood, revert = true, text?: string) => {
       setMood(m);
@@ -164,6 +192,24 @@ export function WordSearch({ locale }: { locale: Locale }) {
 
   const begin = useCallback(
     (m: Mode) => {
+      if (m === "race") {
+        // a blank grid until the table hands out the puzzle; races are never saved
+        setMode("race");
+        setPuzzle(blank());
+        setFound([]);
+        setOrder([]);
+        setSel([]);
+        setPending(null);
+        setStatus("won");
+        setElapsed(0);
+        setScore(0);
+        setHintCell(null);
+        setShowEnd(false);
+        setRaceEnd(null);
+        raceRound.current = 0;
+        say("idle", false, t.race.intro);
+        return;
+      }
       const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
@@ -183,6 +229,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       setShowEnd(false);
       setEndInfo(null);
       setNewBest(false);
+      setRaceEnd(null);
       say(
         "idle",
         false,
@@ -193,6 +240,91 @@ export function WordSearch({ locale }: { locale: Locale }) {
     },
     [locale, say, t],
   );
+  beginRef.current = begin;
+
+  // ---- race: the table hands out the grid and checks every find ---------------------------------
+  const table = useTable({
+    game: "wordsearch",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      say("happy", false, o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => onReply.current(d),
+  });
+  const sayText = useCallback((m: Mood, text: string) => say(m, false, text), [say]);
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "wordsearch",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: setRaceEnd,
+    say: sayText,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  /** Finds the table has confirmed for this seat (with where they are). */
+  const mineFound = view?.race?.mine as { k: number; cells: number[] }[] | undefined;
+  // a new race round: the table's grid, nothing found yet
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    const p = fromRace(racePub);
+    for (const f of mineFound ?? []) if (p.words[f.k]) p.words[f.k].cells = f.cells;
+    setPuzzle(p);
+    setFound(p.words.map((_, k) => !!mineFound?.some((f) => f.k === k)));
+    setOrder((mineFound ?? []).map((f) => f.k));
+    setSel([]);
+    setPending(null);
+    setElapsed(0);
+    setStatus(view.status === "playing" ? "playing" : "won");
+    say("think", false, o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  // back after a dropped connection: the table's finds are the truth
+  useEffect(() => {
+    if (!race || !mineFound || !puzzle || mineFound.length <= order.length) return;
+    const p = { ...puzzle, words: puzzle.words.map((w) => ({ ...w })) };
+    for (const f of mineFound) if (p.words[f.k]) p.words[f.k].cells = f.cells;
+    setPuzzle(p);
+    setFound(p.words.map((_, k) => mineFound.some((f) => f.k === k)));
+    setOrder(mineFound.map((f) => f.k));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, mineFound?.length]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  useEffect(() => {
+    if (race && view?.status === "over") {
+      setStatus("won");
+      setSel([]);
+      setPending(null);
+    }
+  }, [race, view?.status]);
+  // left the table (or it closed): back to a blank grid for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", false, o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
 
   useEffect(() => {
     setMutedState(isMuted());
@@ -207,7 +339,11 @@ export function WordSearch({ locale }: { locale: Locale }) {
     mq.addEventListener("change", onMq);
     const sv = store<Save>(SAVE_KEY);
     const deep = takeDailyLink();
-    if (
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (
       sv &&
       (!deep || sv.mode === "daily") &&
       sv.locale === locale &&
@@ -231,15 +367,15 @@ export function WordSearch({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    if (status !== "playing" || !puzzle) return;
+    if (status !== "playing" || !puzzle || race) return;
     const id = setInterval(() => {
       if (!document.hidden) setElapsed((e) => e + 1);
     }, 1000);
     return () => clearInterval(id);
-  }, [status, puzzle]);
+  }, [status, puzzle, race]);
 
   useEffect(() => {
-    if (status !== "playing" || !puzzle) return;
+    if (status !== "playing" || !puzzle || race) return;
     store<Save>(SAVE_KEY, {
       mode,
       day: day.current,
@@ -250,7 +386,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       score,
       hints,
     });
-  }, [status, mode, locale, puzzle, found, elapsed, score, hints]);
+  }, [status, mode, locale, puzzle, found, elapsed, score, hints, race]);
 
   useEffect(() => {
     if (combo <= 1) return;
@@ -330,18 +466,42 @@ export function WordSearch({ locale }: { locale: Locale }) {
     store(SAVE_KEY, null);
   };
 
+  const missed = (cells: number[]) => {
+    setMiss(cells);
+    setTimeout(() => setMiss(null), 450);
+    sfx.unflag();
+    haptic(12);
+    if (Math.random() < 0.3) say("nervous", true);
+  };
+
   const submit = (cells: number[]) => {
     setSel([]);
     if (status !== "playing" || cells.length < 2) return;
-    const k = matchWord(puzzle, found, cells);
-    if (k < 0) {
-      setMiss(cells);
-      setTimeout(() => setMiss(null), 450);
-      sfx.unflag();
-      haptic(12);
-      if (Math.random() < 0.3) say("nervous", true);
+    if (race) {
+      // only the table knows where the words are: it checks the line and says what was found
+      if (!round.live || counting) return;
+      table.send({ t: "race", d: { cells } });
+      lastSent.current = cells;
       return;
     }
+    const k = matchWord(puzzle, found, cells);
+    if (k < 0) return missed(cells);
+    celebrate(k, cells);
+  };
+
+  onReply.current = (d) => {
+    const r = d as { found?: number; cells?: number[]; miss?: boolean };
+    if (!race || !puzzle) return;
+    if (r.miss) return missed(lastSent.current ?? []);
+    if (typeof r.found !== "number" || !r.cells || found[r.found]) return;
+    const words = puzzle.words.slice();
+    words[r.found] = { ...words[r.found], cells: r.cells };
+    setPuzzle({ ...puzzle, words });
+    celebrate(r.found, r.cells);
+  };
+
+  /** A word was found: mark it and make a splash (local games also score it and may finish). */
+  const celebrate = (k: number, cells: number[]) => {
     const f = found.slice();
     f[k] = true;
     setFound(f);
@@ -360,10 +520,12 @@ export function WordSearch({ locale }: { locale: Locale }) {
     setCombo(c);
     const len = Array.from(puzzle.words[k].word).length;
     const gained = len * 10 * c * DIFF_MULT[diff];
-    scoreRef.current += gained;
-    setScore(scoreRef.current);
     const mid = cells[Math.floor(cells.length / 2)];
-    popup(mid, `+${gained}${c > 1 ? ` ×${c}` : ""}`, c >= 3 || len >= 8);
+    if (!race) {
+      scoreRef.current += gained;
+      setScore(scoreRef.current);
+      popup(mid, `+${gained}${c > 1 ? ` ×${c}` : ""}`, c >= 3 || len >= 8);
+    }
     const pt = centerOf(mid);
     particles.current?.splash(pt.x, pt.y, 0.8 + len * 0.08);
     particles.current?.ripple(
@@ -375,7 +537,8 @@ export function WordSearch({ locale }: { locale: Locale }) {
     sfx.cascade(len * 3);
     haptic([10, 30, 10]);
 
-    if (f.every(Boolean)) {
+    if (race) say("happy", true);
+    else if (f.every(Boolean)) {
       finish();
       say("win", false);
       setTimeout(() => {
@@ -390,7 +553,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
 
   /** Tap-tap selection: first tap marks the start, second tap the end. */
   const tapCell = (i: number) => {
-    if (status !== "playing") return;
+    if (status !== "playing" || (race && counting)) return;
     if (pending === null) {
       setPending(i);
       sfx.tap();
@@ -410,7 +573,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
   };
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (status !== "playing" || e.button === 2) return;
+    if (status !== "playing" || e.button === 2 || (race && counting)) return;
     unlock();
     const { row, col } = cellAt(e.clientX, e.clientY);
     const r = Math.floor(row);
@@ -478,7 +641,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
   };
 
   const useHint = () => {
-    if (status !== "playing" || hints <= 0) return;
+    if (status !== "playing" || hints <= 0 || race) return;
     const left = puzzle.words.map((_, k) => k).filter((k) => !found[k]);
     if (!left.length) return;
     const k = pick(left);
@@ -543,6 +706,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       y2: Math.floor(b / size) + 0.5,
     };
   };
+  const hideGrid = race && (counting || table.phase !== "live");
   const wordsSorted = puzzle.words
     .map((w, k) => ({ w, k }))
     .sort((a, b) => a.w.word.localeCompare(b.w.word, locale));
@@ -551,13 +715,23 @@ export function WordSearch({ locale }: { locale: Locale }) {
     <div className={`${ms.root} ${s.root}`}>
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
-          {(["easy", "medium", "hard", "daily"] as Mode[]).map((m) => (
+          {([
+            "easy",
+            "medium",
+            "hard",
+            "daily",
+            ...onlineMode(table, embedded, "race", o.race).map((x) => x.id),
+          ] as Mode[]).map((m) => (
             <button
               key={m}
               type="button"
               aria-pressed={mode === m}
               className={`${ms.segBtn} ${m === "daily" ? ms.segDaily : ""}`}
-              onClick={() => begin(m)}
+              onClick={() => {
+                if (race && m !== "race") table.leave();
+                if (m === "race") table.setProblem(null);
+                begin(m);
+              }}
             >
               {m === "daily" ? (
                 <>
@@ -577,6 +751,8 @@ export function WordSearch({ locale }: { locale: Locale }) {
                   {t.daily}
                   {dailyDone && <span className={ms.dot} aria-hidden="true" />}
                 </>
+              ) : m === "race" ? (
+                o.race
               ) : (
                 t[m]
               )}
@@ -620,7 +796,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.time}: </span>
             <b>{fmtTime(elapsed)}</b>
           </span>
-          <span
+          {!race && <span
             className={`${ms.stat} ${ms.scoreStat} ${combo > 1 ? ms.comboHot : ""}`}
             title={t.score}
           >
@@ -636,7 +812,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
             <span className="sr-only">{t.score}: </span>
             <b>{score.toLocaleString()}</b>
             {combo > 1 && <em className={ms.comboTag}>×{combo}</em>}
-          </span>
+          </span>}
         </div>
       </div>
 
@@ -672,7 +848,11 @@ export function WordSearch({ locale }: { locale: Locale }) {
         <div className={ms.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
         </div>
-        <div className={s.slab}>
+        <div
+          className={s.slab}
+          style={hideGrid ? { filter: "blur(10px)" } : undefined}
+          aria-hidden={hideGrid || undefined}
+        >
           <p className={s.themeTag}>
             <span>{t.theme}</span> {puzzle.theme.name}
           </p>
@@ -760,7 +940,51 @@ export function WordSearch({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        {showEnd && profile && endInfo && (
+        {race &&
+          !raceEnd &&
+          (table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="wordsearch" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="wordsearch" />
+          ))}
+        {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
+        {race && raceEnd && profile && (
+          <div className={ms.end} role="dialog" aria-label={raceEnd.title}>
+            <div className={ms.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+              <Mascot
+                mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
+                size={phone ? 84 : 104}
+                hat={hat}
+              />
+              <h2 className={ms.endTitle}>{raceEnd.title}</h2>
+              {raceEnd.body && <p className={ms.endBody}>{raceEnd.body}</p>}
+              <div className={ms.endGrid}>
+                {raceEnd.cells.map((c) => (
+                  <span key={c.label}>
+                    <small>{c.label}</small>
+                    <b>{c.value}</b>
+                  </span>
+                ))}
+              </div>
+              <div className={ms.badges}>
+                <span className={ms.xpBadge}>{t.xpGained(raceEnd.xp)}</span>
+                {raceEnd.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {raceEnd.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
+              </div>
+              <div className={ms.endActions}>
+                {raceEnd.secondary && (
+                  <button type="button" className={ms.ghost} onClick={raceEnd.secondary.onClick}>
+                    {raceEnd.secondary.label}
+                  </button>
+                )}
+                <button type="button" className={ms.play} onClick={raceEnd.primary.onClick} autoFocus>
+                  {raceEnd.primary.label}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        {!race && showEnd && profile && endInfo && (
           <div className={ms.end} role="dialog" aria-label={t.won}>
             <div className={ms.card} data-result="won">
               <Mascot mood="win" size={104} hat={hat} />
@@ -856,8 +1080,14 @@ export function WordSearch({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- Word list ---- */}
+      {race && (
+        <div className={s.raceBox}>
+          <RaceStrip table={table} locale={locale} />
+        </div>
+      )}
       <ul
         className={s.words}
+        style={hideGrid ? { visibility: "hidden" } : undefined}
         aria-label={`${t.words}: ${t.found(nFound, puzzle.words.length)}`}
       >
         <li className={s.themeChip}>{puzzle.theme.name}</li>
@@ -872,7 +1102,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
             {w.word}
           </li>
         ))}
-        <li className={s.hintChipItem}>
+        {!race && <li className={s.hintChipItem}>
           <button
             type="button"
             className={s.hintChip}
@@ -895,10 +1125,15 @@ export function WordSearch({ locale }: { locale: Locale }) {
             </svg>
             {t.hintBtn} · {hints}
           </button>
-        </li>
+        </li>}
       </ul>
 
-      <div className={s.tools}>
+      {race && (
+        <div className={s.raceBox}>
+          <OnlineBar table={table} locale={locale} showTurn={false} />
+        </div>
+      )}
+      {!race && <div className={s.tools}>
         <button
           type="button"
           className={ms.toolBtn}
@@ -930,12 +1165,12 @@ export function WordSearch({ locale }: { locale: Locale }) {
         >
           {t.newGame}
         </button>
-      </div>
+      </div>}
 
       <div className={ms.footerRow}>
         <p className={ms.hint}>
           <CoachHelp />
-          {mode === "daily" && dailyDone && status !== "playing"
+          {race ? t.race.help : mode === "daily" && dailyDone && status !== "playing"
             ? t.dailyDone
             : t.help}
         </p>

@@ -196,6 +196,11 @@
   display: flex;
   gap: 8px;
 }
+/* race: progress bars above the words, the table bar below */
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
 .tools > :first-child {
   flex: 1;
   justify-content: center;

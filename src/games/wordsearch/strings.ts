@@ -19,6 +19,8 @@ type Own = {
   hintSay: string;
   shareText: (n: number, theme: string, time: string, score: number, streak: number) => string;
   hop: { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
+  /** Race mode (online): same grid for both players. */
+  race: { intro: string; help: string };
 };
 
 export type WsStrings = Shared & Own;
@@ -34,6 +36,10 @@ const own: Record<Locale, Own> = {
     theme: "Theme",
     hintSay: "Look where I'm pointing. A word starts right there!",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Word Search Daily #${n}: ${th}\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak}-day streak\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "Same grid, same words for both of you. Find them all first to win!",
+      help: "Drag across a word or tap its first and last letter. Your finds are checked by the table, and the first to find every word wins.",
+    },
     hop: {
       idle: ["Words are hiding in the reeds. Find them!", "Ribbit. I spy with my little eye…"],
       think: ["Try the long words first.", "Scan for an unusual letter, like Z or K."],
@@ -53,6 +59,10 @@ const own: Record<Locale, Own> = {
     theme: "Tema",
     hintSay: "Mira donde señalo. ¡Ahí empieza una palabra!",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Sopa de letras Diaria n.º ${n}: ${th}\n⏱ ${time} · ⭐ ${score} pts · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sopa-de-letras/`,
+    race: {
+      intro: "La misma sopa de letras para los dos. ¡Gana quien encuentre todas las palabras primero!",
+      help: "Arrastra sobre una palabra o toca su primera y última letra. La mesa comprueba cada hallazgo y gana quien las encuentre todas antes.",
+    },
     hop: {
       idle: ["Las palabras se esconden entre los juncos. ¡Búscalas!", "Croac. Veo, veo…"],
       think: ["Empieza por las palabras largas.", "Busca una letra rara, como Z o K."],
@@ -72,6 +82,10 @@ const own: Record<Locale, Own> = {
     theme: "Tema",
     hintSay: "Olhe onde estou apontando. Uma palavra começa ali!",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Caça-Palavras Diário nº ${n}: ${th}\n⏱ ${time} · ⭐ ${score} pts · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/caca-palavras/`,
+    race: {
+      intro: "O mesmo caça-palavras para os dois. Quem achar todas primeiro vence!",
+      help: "Arraste sobre uma palavra ou toque na primeira e na última letra. A mesa confere cada achado, e vence quem encontrar todas primeiro.",
+    },
     hop: {
       idle: ["As palavras estão escondidas no junco. Ache todas!", "Croac. Lá vamos nós…"],
       think: ["Comece pelas palavras longas.", "Procure uma letra rara, como Z ou X."],
@@ -91,6 +105,10 @@ const own: Record<Locale, Own> = {
     theme: "Tema",
     hintSay: "Gösterdiğim yere bak. Bir kelime tam orada başlıyor!",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Kelime Avı Günlük #${n}: ${th}\n⏱ ${time} · ⭐ ${score} puan · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/kelime-avi/`,
+    race: {
+      intro: "İkiniz için aynı tablo, aynı kelimeler. Hepsini ilk bulan kazanır!",
+      help: "Kelimenin üzerinden sürükle ya da ilk ve son harfine dokun. Her bulduğunu masa kontrol eder; tüm kelimeleri ilk bulan kazanır.",
+    },
     hop: {
       idle: ["Kelimeler sazların arasında saklanıyor. Bul onları!", "Vrak. Gözlerim açık…"],
       think: ["Önce uzun kelimeleri dene.", "Ğ ya da Ş gibi farklı bir harf ara."],
@@ -110,6 +128,10 @@ const own: Record<Locale, Own> = {
     theme: "Thème",
     hintSay: "Regardez là où je montre. Un mot commence ici !",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Mots mêlés du jour n° ${n} : ${th}\n⏱ ${time} · ⭐ ${score} pts · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/mots-meles/`,
+    race: {
+      intro: "La même grille et les mêmes mots pour vous deux. Le premier à tout trouver gagne !",
+      help: "Glisse sur un mot ou touche sa première et sa dernière lettre. La table vérifie chaque mot trouvé, et le premier à tous les trouver gagne.",
+    },
     hop: {
       idle: ["Les mots se cachent dans les roseaux. Trouvez-les !", "Croâ. Ouvrez l'œil…"],
       think: ["Commencez par les mots longs.", "Cherchez une lettre rare, comme Z ou K."],
@@ -129,6 +151,10 @@ const own: Record<Locale, Own> = {
     theme: "Thema",
     hintSay: "Schau, wohin ich zeige. Da fängt ein Wort an!",
     shareText: (n, th, time, score, streak) => `🐸 GameLake Wortsuche Tagesrätsel #${n}: ${th}\n⏱ ${time} · ⭐ ${score} Pkt. · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/wortsuche/`,
+    race: {
+      intro: "Dasselbe Gitter, dieselben Wörter für euch beide. Wer zuerst alle findet, gewinnt!",
+      help: "Zieh über ein Wort oder tippe auf seinen ersten und letzten Buchstaben. Der Tisch prüft jeden Fund, und wer zuerst alle Wörter hat, gewinnt.",
+    },
     hop: {
       idle: ["Die Wörter verstecken sich im Schilf. Finde sie!", "Quak. Ich sehe was, was du nicht siehst…"],
       think: ["Fang mit den langen Wörtern an.", "Such nach seltenen Buchstaben wie Z oder Ü."],
