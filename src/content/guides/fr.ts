@@ -28,7 +28,7 @@ const fr: GuideSet = {
     },
     battleship: {
       intro:
-        "Jouez à la Bataille navale gratuitement en ligne contre Hop la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile.",
+        "Jouez à la Bataille navale gratuitement en ligne contre Hop la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Hop et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
         "Appuyez sur Mélanger les bateaux jusqu'à ce que la disposition vous plaise, puis sur Lancer la bataille.",
@@ -41,11 +41,14 @@ const fr: GuideSet = {
         "Après un bateau touché, visez les quatre cases autour, puis suivez la ligne dès que vous obtenez une deuxième touche.",
         "Comme les bateaux ne se touchent jamais, toutes les cases autour d'un bateau coulé sont vides. Ne gaspillez pas de tirs à cet endroit.",
         "En fin de partie, réfléchissez à l'endroit où le plus grand bateau encore à flot pourrait tenir, et visez là.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre : vous placez vos bateaux en même temps et touchez Prêt !, puis chaque tir a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["La Bataille navale est-elle gratuite ?", "Oui. Jouez gratuitement dans votre navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Hop est-il fort ?", "En Facile, Hop tire au hasard mais achève les bateaux qu'il touche. En Moyen, il chasse vos bateaux selon un schéma. En Difficile, il calcule les cases où vos bateaux ont le plus de chances de se trouver."],
         ["Est-ce le jeu classique où l'on coule des navires ?", "Oui. C'est le grand classique du jeu de devinette naval, joué ici sur un lac paisible avec des bateaux-jouets."],
+        ["Peut-on jouer à la bataille navale en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     "2048": {
@@ -370,7 +373,7 @@ const fr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Le morpion sur un plateau en bambou : affrontez Hop la grenouille sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran.",
+        "Le morpion sur un plateau en bambou : affrontez Hop la grenouille sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous avez le X en bambou et Hop joue les bouées orange. Chacun à votre tour, placez un symbole dans une case vide.",
         "Alignez trois de vos symboles (à l'horizontale, à la verticale ou en diagonale) pour gagner.",
@@ -382,16 +385,19 @@ const fr: GuideSet = {
         "Si le centre est pris, jouez dans un coin plutôt que sur un bord.",
         "Avant de compléter votre propre ligne, vérifiez toujours que Hop n'est pas sur le point d'en aligner trois.",
         "Créez une fourchette : deux lignes auxquelles il ne manque qu'un symbole chacune. Hop ne peut en bloquer qu'une.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Peut-on battre Hop en Difficile ?", "En Difficile, Hop joue parfaitement : le meilleur résultat possible est l'égalité. En Facile et en Moyen, il fait des erreurs que vous pouvez exploiter."],
         ["Puis-je jouer avec un ami ?", "Oui. Choisissez 2 joueurs et jouez chacun votre tour sur le même téléphone ou ordinateur."],
         ["Le morpion est-il gratuit ?", "Oui, il se joue gratuitement dans votre navigateur, sans téléchargement."],
+        ["Peut-on jouer au morpion en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     connect4: {
       intro:
-        "Jouez au 4 en ligne gratuitement en ligne contre Hop la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4.",
+        "Jouez au 4 en ligne gratuitement en ligne contre Hop la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Touchez une colonne pour y lâcher un jeton. Il tombe jusqu'à la case libre la plus basse.",
         "Vous jouez les jetons verts et Hop les orange. Chacun à votre tour, un jeton à la fois.",
@@ -403,16 +409,19 @@ const fr: GuideSet = {
         "Avant chaque coup, vérifiez si Hop peut gagner au tour suivant, et bloquez-le.",
         "Cherchez des menaces superposées : si vous avez besoin de deux cases l'une au-dessus de l'autre dans la même colonne, votre adversaire peut être obligé de vous offrir la seconde.",
         "Évitez de poser un jeton juste sous une case dont votre adversaire a besoin.",
+        "Pour jouer sur Internet avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Quel est le niveau de Hop ?", "En Facile, il anticipe deux coups, en Moyen quatre, et en Difficile six, ce qui en fait un vrai défi."],
         ["Peut-on jouer au 4 en ligne à deux ?", "Oui. Choisissez 2 joueurs et passez-vous l'appareil à chaque tour."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
+        ["Peut-on jouer au 4 en ligne sur Internet avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     reversi: {
       intro:
-        "Jouez au Reversi gratuitement en ligne contre Hop la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hop, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi.",
+        "Jouez au Reversi gratuitement en ligne contre Hop la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hop, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hop joue les fleurs de lotus roses.",
         "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hop entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
@@ -426,6 +435,7 @@ const fr: GuideSet = {
         "Ne retournez pas un maximum de pions en début de partie. Moins de pions signifie souvent moins de coups pour l'adversaire, et c'est en manquant de bons coups qu'on perd.",
         "Comptez les réponses de l'adversaire avant de jouer : un coup qui ne lui laisse qu'un ou deux choix est souvent excellent.",
         "Méfiez-vous des bords. Un pion sûr sur le bord est bon, mais un pion qu'on peut encercler des deux côtés est un cadeau.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Quelles sont les règles du Reversi ?", "Deux joueurs posent à tour de rôle des pions sur un plateau de 8×8 qui commence avec quatre pions au centre. Chaque coup doit encercler au moins une ligne droite de pions adverses entre le nouveau pion et un autre des vôtres ; les pions encerclés prennent votre couleur. Si vous ne pouvez pas jouer, vous passez, et quand plus personne ne peut jouer, celui qui a le plus de pions gagne."],
@@ -434,11 +444,13 @@ const fr: GuideSet = {
         ["Que se passe-t-il si on ne peut pas jouer au Reversi ?", "Vous passez votre tour et l'adversaire rejoue. Si aucun des deux ne peut jouer, la partie s'arrête et on compte les pions."],
         ["Hop est-il fort ?", "En Facile, il fait beaucoup d'erreurs et laisse souvent filer des coins ; en Moyen, il anticipe deux coups ; en Difficile, cinq, et il joue parfaitement les dix dernières cases."],
         ["Le Reversi est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Peut-on jouer au Reversi en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     chess: {
       intro:
-        "Jouez aux échecs gratuitement en ligne contre Hop, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion.",
+        "Jouez aux échecs gratuitement en ligne contre Hop, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion. Vous pouvez aussi jouer aux échecs en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous jouez les blancs et commencez la partie. Touchez une pièce pour voir ses coups possibles, puis une case en surbrillance pour la déplacer.",
         "Chaque pièce a son propre déplacement : le pion avance, le cavalier se déplace en L, le fou en diagonale, la tour en ligne droite, la dame dans toutes les directions et le roi d'une case.",
@@ -451,16 +463,19 @@ const fr: GuideSet = {
         "Roquez dans les dix premiers coups pour mettre votre roi à l'abri.",
         "Avant chaque coup, demandez-vous ce que menace le dernier coup de votre adversaire.",
         "En ouverture, ne jouez pas deux fois la même pièce sans bonne raison.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque coup a un chrono de 90 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Peut-on jouer aux échecs contre l'ordinateur ?", "Oui. Hop joue en Facile, Moyen et Difficile. En Difficile, il calcule plus loin et vous ne pouvez pas annuler vos coups."],
         ["Peut-on jouer à deux sur un seul appareil ?", "Oui. Choisissez 2 joueurs et partagez l'échiquier sur le même écran."],
         ["Ce jeu d'échecs est-il gratuit ?", "Oui. Il est gratuit dans votre navigateur, sans téléchargement ni compte."],
+        ["Peut-on jouer aux échecs en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     checkers: {
       intro:
-        "Jouez aux dames en ligne gratuitement contre Hop la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés.",
+        "Jouez aux dames en ligne gratuitement contre Hop la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous jouez les nénuphars verts en bas et commencez ; Hop joue les disques en bois. Les pièces se placent uniquement sur les cases d'eau.",
         "Touchez une pièce puis une case lumineuse, ou faites-la glisser. Un pion avance d'une case en diagonale vers l'avant.",
@@ -476,6 +491,7 @@ const fr: GuideSet = {
         "Profitez de la prise obligatoire : offrez un pion pour forcer Hop à prendre, et préparez une rafle en retour.",
         "Quand vous menez, échangez pièce contre pièce : avec moins de pièces, votre avance pèse plus.",
         "Bloqué ? Appuyez sur Apprends-moi : Hop surligne un bon coup et explique pourquoi.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Quelles sont les règles du jeu de dames ?", "Ici, chaque joueur commence avec 12 pions sur les cases foncées d'un damier de 8×8. Les pions avancent en diagonale et prennent en sautant par-dessus une pièce adverse. La prise est obligatoire, les rafles sont permises et le pion qui atteint le bout devient une dame qui recule aussi. On gagne quand l'adversaire n'a plus de pièces ou plus de coups."],
@@ -485,6 +501,8 @@ const fr: GuideSet = {
         ["Peut-on jouer aux dames contre l'ordinateur ?", "Oui. Hop joue en Facile, Moyen et Difficile. Facile est parfait pour apprendre, Difficile calcule de nombreux coups à l'avance."],
         ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs et jouez chacun votre tour sur le même téléphone, la même tablette ou le même ordinateur."],
         ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni compte."],
+        ["Peut-on jouer aux dames en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     jigsaw: {
@@ -515,7 +533,7 @@ const fr: GuideSet = {
     },
     ludo: {
       intro:
-        "Jouez aux petits chevaux gratuitement en ligne contre Hop la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers.",
+        "Jouez aux petits chevaux gratuitement en ligne contre Hop la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 robots, ou Entre amis pour jouer de 2 à 4 sur le même appareil. Choisissez le nombre de joueurs puis Commencer.",
         "Touchez le dé pour le lancer. Il faut un 6 pour sortir un pion de votre mare sur sa case de départ.",
@@ -529,6 +547,7 @@ const fr: GuideSet = {
         "Prendre un pion qui a déjà fait beaucoup de chemin est ce qui retarde le plus l'adversaire.",
         "Dans votre allée finale, personne ne peut vous toucher : pressez les pions en danger et laissez attendre ceux qui sont à l'abri.",
         "Activez « Apprends-moi » : Hop montre un bon coup à chaque tour et explique pourquoi.",
+        "Pour jouer en ligne avec vos amis, ouvrez l'onglet En ligne, choisissez Jouer avec un ami, puis 2, 3 ou 4 joueurs, et envoyez le lien. Dès qu'un ami a rejoint la table, vous pouvez toucher Commencer avec Hop : Hop prend les places libres. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place. Chaque tour a un chrono de 20 secondes.",
       ],
       faq: [
         ["Comment sortir un pion aux petits chevaux ?", "Il faut faire un 6. Le pion se pose sur votre case de départ et, grâce au 6, vous relancez le dé."],
@@ -537,11 +556,13 @@ const fr: GuideSet = {
         ["Faut-il le nombre exact pour arriver ?", "Oui. Un pion n'entre au centre qu'avec le nombre exact. Si le dé est trop fort, jouez un autre pion."],
         ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hop, Pip le canard et Shelly la tortue), ou choisissez Entre amis et passez-vous l'appareil."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est gardée si vous partez en cours de route."],
+        ["Peut-on jouer aux petits chevaux en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Une table accueille jusqu'à quatre personnes. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
     dominoes: {
       intro:
-        "Jouez aux dominos en ligne gratuitement contre Hop la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement.",
+        "Jouez aux dominos en ligne gratuitement contre Hop la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement. Vous pouvez aussi jouer aux dominos en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous et Hop recevez 7 dominos d'un jeu de 28 (double-six). Le reste est posé face cachée dans la pioche.",
         "Celui qui a le plus gros double (6-6, puis 5-5…) le pose en premier. Si personne n'a de double, le domino le plus lourd commence.",
@@ -556,6 +577,7 @@ const fr: GuideSet = {
         "Si vous avez plusieurs dominos du même chiffre, laissez ce chiffre au bout : vous pourrez toujours répondre.",
         "Repérez quand Hop pioche ou passe : il n'a aucun des chiffres des bouts à ce moment-là. Laissez-les ouverts pour le refaire piocher.",
         "Bloqué ? Touchez Apprends-moi : Hop surligne un bon domino et explique pourquoi.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
       ],
       faq: [
         ["Comment jouer aux dominos ?", "Chaque joueur prend 7 dominos. Le plus gros double commence, puis chacun pose à son tour un domino dont un chiffre correspond à un bout de la chaîne. Si vous ne pouvez pas jouer, vous piochez (ou passez si la pioche est vide). Le premier à poser tous ses dominos gagne la manche et marque les points de l'adversaire."],
@@ -565,6 +587,8 @@ const fr: GuideSet = {
         ["Combien de pièces dans un jeu de dominos ?", "Un jeu double-six compte 28 dominos : chaque paire de chiffres de 0 à 6 apparaît une fois, dont les sept doubles du 0-0 au 6-6. Le jeu entier totalise 168 points."],
         ["Quelle est la meilleure stratégie aux dominos ?", "Posez tôt les gros dominos et les doubles, gardez des chiffres variés, jouez vers le chiffre que vous avez le plus et retenez les chiffres sur lesquels l'adversaire a pioché ou passé."],
         ["Ce jeu de dominos est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Peut-on jouer aux dominos en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
+        ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
   },

@@ -28,7 +28,7 @@ const de: GuideSet = {
     },
     battleship: {
       intro:
-        "Schiffe versenken kostenlos online spielen, gegen Hop, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy.",
+        "Schiffe versenken kostenlos online spielen, gegen Hop, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du und Hop versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
         "Tippe auf Boote mischen, bis dir die Aufstellung gefällt, und dann auf Schlacht starten.",
@@ -41,11 +41,14 @@ const de: GuideSet = {
         "Schieß nach einem Treffer auf die vier Felder drumherum und folge der Linie, sobald du einen zweiten Treffer hast.",
         "Weil sich die Boote nie berühren, sind alle Felder rund um ein versenktes Boot leer. Verschwende dort keine Schüsse.",
         "Überleg dir gegen Ende, wo das größte Boot, das noch schwimmt, überhaupt hinpassen könnte, und ziel genau dorthin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet: Ihr stellt eure Boote gleichzeitig auf und tippt auf Fertig!, danach hast du für jeden Schuss 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Ist Schiffe versenken kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Wie schlau ist Hop?", "Auf Leicht schießt Hop zufällig, versenkt aber die Boote, die er trifft. Auf Mittel jagt er deine Boote nach einem Muster. Auf Schwer rechnet er aus, wo deine Boote am wahrscheinlichsten liegen."],
         ["Ist das der Klassiker, bei dem man Schiffe versenkt?", "Ja. Es ist das klassische Ratespiel zur See, nur auf einem friedlichen See mit Spielzeugbooten."],
+        ["Kann ich Schiffe versenken online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     "2048": {
@@ -370,7 +373,7 @@ const de: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hop, den Frosch, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm.",
+        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hop, den Frosch, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du bist das Bambus-X, Hop spielt die orangen Ringe. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
         "Bring drei deiner Zeichen in eine Reihe (waagerecht, senkrecht oder diagonal), um zu gewinnen.",
@@ -382,16 +385,19 @@ const de: GuideSet = {
         "Ist die Mitte schon weg, nimm eine Ecke, keinen Rand.",
         "Prüf immer zuerst, ob Hop kurz vor drei in einer Reihe steht, bevor du an deiner eigenen Reihe baust.",
         "Bau eine Zwickmühle: zwei Reihen, denen jeweils nur noch ein Zeichen fehlt. Hop kann nur eine davon blocken.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Kann man Hop auf Schwer schlagen?", "Auf Schwer spielt Hop perfekt, mehr als ein Unentschieden ist also nicht drin. Bei Leicht und Mittel macht Hop Fehler, die du ausnutzen kannst."],
         ["Kann ich gegen einen Freund spielen?", "Ja. Wähle 2 Spieler und spielt abwechselnd am selben Handy oder Computer."],
         ["Ist Tic Tac Toe kostenlos?", "Ja, du spielst kostenlos im Browser, ohne Download."],
+        ["Kann ich Tic Tac Toe online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     connect4: {
       intro:
-        "Vier in einer Reihe kostenlos online spielen, gegen Hop, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen.",
+        "Vier in einer Reihe kostenlos online spielen, gegen Hop, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Er landet auf dem untersten freien Platz.",
         "Du spielst die grünen Steine, Hop die orangen. Ihr setzt abwechselnd je einen Stein.",
@@ -403,16 +409,19 @@ const de: GuideSet = {
         "Prüf vor jedem Zug, ob Hop im nächsten Zug gewinnen kann, und blocke das.",
         "Achte auf Drohungen, die übereinander liegen: Brauchst du dieselbe Spalte zweimal, muss dir dein Gegner den zweiten Platz unter Umständen überlassen.",
         "Setz keinen Stein direkt unter ein Feld, das dein Gegner braucht.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Wie stark ist Hop?", "Auf Leicht rechnet Hop ein paar Züge voraus, auf Mittel vier und auf Schwer sechs. Das ist eine echte Herausforderung."],
         ["Kann ich Vier in einer Reihe zu zweit spielen?", "Ja. Wähle 2 Spieler und gebt das Gerät nach jedem Zug weiter."],
         ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser, auf Handy oder Computer, ohne Download."],
+        ["Kann ich Vier in einer Reihe online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     reversi: {
       intro:
-        "Spiele Reversi kostenlos online gegen Hop den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum.",
+        "Spiele Reversi kostenlos online gegen Hop den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hop spielt die rosa Lotusblüten.",
         "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
@@ -426,6 +435,7 @@ const de: GuideSet = {
         "Dreh am Anfang nicht so viele Steine wie möglich um. Weniger Steine heißt oft weniger Züge für den Gegner, und wem die guten Züge ausgehen, der verliert.",
         "Zähl vor deinem Zug die Antworten des Gegners: Ein Zug, der ihm nur eine oder zwei Möglichkeiten lässt, ist meistens stark.",
         "Vorsicht am Rand. Ein sicherer Randstein ist gut, aber ein Randstein, der von beiden Seiten eingeschlossen werden kann, ist ein Geschenk.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Wie lauten die Reversi-Regeln?", "Zwei Spieler setzen abwechselnd Steine auf ein 8×8-Brett, das mit vier Steinen in der Mitte beginnt. Jeder Zug muss mindestens eine gerade Reihe gegnerischer Steine zwischen dem neuen und einem eigenen Stein einschließen; die eingeschlossenen Steine wechseln auf deine Farbe. Kannst du nicht ziehen, passt du, und wenn keiner mehr ziehen kann, gewinnt, wer mehr Steine hat."],
@@ -434,11 +444,13 @@ const de: GuideSet = {
         ["Was passiert, wenn man bei Reversi nicht ziehen kann?", "Du passt und dein Gegner ist nochmal dran. Kann keiner von beiden ziehen, endet das Spiel und die Steine werden gezählt."],
         ["Wie stark ist Hop?", "Auf Leicht macht er viele Fehler und verschenkt oft Ecken, auf Mittel denkt er zwei Züge voraus und auf Schwer fünf, die letzten zehn Felder spielt er perfekt."],
         ["Ist Reversi kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Kann ich Reversi online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     chess: {
       intro:
-        "Schach kostenlos online spielen, gegen Hop in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung.",
+        "Schach kostenlos online spielen, gegen Hop in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung. Schach kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du spielst Weiß und hast den ersten Zug. Tippe eine Figur an, um ihre erlaubten Züge zu sehen, und dann ein markiertes Feld, um zu ziehen.",
         "Jede Figur zieht auf ihre eigene Art: Bauern nach vorn, Springer im L, Läufer diagonal, Türme gerade, die Dame in jede Richtung und der König ein Feld weit.",
@@ -451,16 +463,19 @@ const de: GuideSet = {
         "Rochiere in den ersten zehn Zügen, damit dein König in Sicherheit ist.",
         "Frag dich vor jedem Zug, was der letzte Zug deines Gegners droht.",
         "Zieh in der Eröffnung nicht ohne guten Grund zweimal mit derselben Figur.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und für jeden Zug hast du 90 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Kann ich Schach gegen den Computer spielen?", "Ja. Hop spielt auf Leicht, Mittel und Schwer. Auf Schwer rechnet Hop tiefer, und Züge lassen sich nicht rückgängig machen."],
         ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler, dann teilt ihr euch das Brett auf einem Bildschirm."],
         ["Ist dieses Schachspiel kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Download und ohne Konto."],
+        ["Kann ich Schach online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     checkers: {
       intro:
-        "Spiele Dame online kostenlos gegen Hop den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen.",
+        "Spiele Dame online kostenlos gegen Hop den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du spielst die grünen Seerosenblätter unten und fängst an; Hop spielt die dunklen Holzscheiben. Die Steine stehen nur auf den Wasserfeldern.",
         "Tippe einen Stein an und dann ein leuchtendes Feld, oder ziehe ihn einfach. Ein normaler Stein zieht ein Feld schräg nach vorn.",
@@ -476,6 +491,7 @@ const de: GuideSet = {
         "Nutze die Schlagpflicht: Biete einen Stein an, damit Hop schlagen muss, und bereite dir einen Doppelsprung vor.",
         "Wenn du vorn liegst, tausche Stein gegen Stein: Mit weniger Steinen zählt dein Vorsprung mehr.",
         "Nicht weiter? Tippe auf Zeig's mir, dann markiert Hop einen guten Zug und erklärt ihn.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Wie funktioniert Dame?", "Hier beginnt jeder mit 12 Steinen auf den dunklen Feldern eines 8×8-Bretts. Steine ziehen schräg nach vorn und schlagen, indem sie über einen gegnerischen Stein springen. Schlagen ist Pflicht, Mehrfachsprünge sind erlaubt, und ein Stein auf der letzten Reihe wird zur Dame, die auch rückwärts zieht. Wer keine Steine oder Züge mehr hat, verliert."],
@@ -485,6 +501,8 @@ const de: GuideSet = {
         ["Kann ich Dame gegen den Computer spielen?", "Ja. Hop spielt auf Leicht, Mittel und Schwer. Leicht ist ideal zum Lernen, Schwer rechnet viele Züge voraus."],
         ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler und spielt abwechselnd am selben Handy, Tablet oder Computer."],
         ["Ist das Spiel kostenlos?", "Ja. Kostenlos im Browser, ohne Download und ohne Konto."],
+        ["Kann ich Dame online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     jigsaw: {
@@ -515,7 +533,7 @@ const de: GuideSet = {
     },
     ludo: {
       intro:
-        "Spiele Ludo kostenlos online gegen Hop den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel.",
+        "Spiele Ludo kostenlos online gegen Hop den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer für 1 bis 3 Computergegner oder Freunde für 2 bis 4 Leute an einem Gerät. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Teich auf ihr Startfeld.",
@@ -529,6 +547,7 @@ const de: GuideSet = {
         "Eine Figur zu schlagen, die schon weit gekommen ist, wirft den Gegner am meisten zurück.",
         "In deiner Zielgeraden kann dich niemand mehr schlagen. Bring gefährdete Figuren in Sicherheit und lass sichere warten.",
         "Schalte „Zeig's mir“ ein: Hop zeigt dir in jedem Zug einen guten Zug und erklärt warum.",
+        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen, dann 2, 3 oder 4 Spieler, und schick den Link. Sobald ein Freund da ist, kannst du auf Jetzt mit Hop starten tippen, und Hop setzt sich auf die freien Plätze. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin. Für jeden Zug hast du 20 Sekunden.",
       ],
       faq: [
         ["Wie kommt man bei Ludo raus?", "Du brauchst eine 6. Die Figur zieht auf dein Startfeld, und weil du eine 6 hast, darfst du nochmal würfeln."],
@@ -537,11 +556,13 @@ const de: GuideSet = {
         ["Braucht man die genaue Zahl fürs Ziel?", "Ja. Eine Figur kommt nur mit der genauen Zahl ins Ziel. Ist der Wurf zu hoch, zieh eine andere Figur."],
         ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hop, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
         ["Ist Ludo kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Verlässt du das Spiel, wird es gespeichert."],
+        ["Kann ich Ludo online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. An einem Tisch haben bis zu vier Leute Platz. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
     dominoes: {
       intro:
-        "Spiele Domino online kostenlos gegen Hop, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download.",
+        "Spiele Domino online kostenlos gegen Hop, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download. Domino kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du und Hop bekommt je 7 Steine aus einem Doppel-Sechs-Set mit 28 Steinen. Der Rest liegt verdeckt im Talon.",
         "Wer den höchsten Pasch hat (6-6, dann 5-5…), legt ihn zuerst. Hat keiner einen Pasch, beginnt der schwerste Stein.",
@@ -556,6 +577,7 @@ const de: GuideSet = {
         "Hast du mehrere Steine mit derselben Zahl, mach diese Zahl zu einem offenen Ende: Dann kannst du immer wieder anlegen.",
         "Achte darauf, wann Hop zieht oder passt: Er hat dann keine der Zahlen an den Enden. Lass diese Zahlen offen, damit er wieder ziehen muss.",
         "Festgefahren? Tippe auf Zeig's mir: Hop markiert einen guten Stein und erklärt, warum.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
       ],
       faq: [
         ["Wie spielt man Domino?", "Jeder Spieler nimmt 7 Steine. Der höchste Pasch beginnt, dann legt jeder reihum einen Stein an, dessen Zahl zu einem offenen Ende passt. Wer nicht legen kann, zieht aus dem Talon (oder passt, wenn er leer ist). Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen auf der Hand des Gegners."],
@@ -565,6 +587,8 @@ const de: GuideSet = {
         ["Wie viele Steine hat ein Domino-Spiel?", "Ein Doppel-Sechs-Set hat 28 Steine: Jedes Zahlenpaar von 0 bis 6 kommt genau einmal vor, auch die sieben Pasch-Steine von 0-0 bis 6-6. Zusammen sind das 168 Augen."],
         ["Was ist die beste Domino-Strategie?", "Schwere Steine und Pasch-Steine früh legen, verschiedene Zahlen behalten, auf die Zahl hinspielen, von der du am meisten hast, und dir merken, bei welchen Zahlen der Gegner ziehen oder passen musste."],
         ["Ist dieses Domino kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Kann ich Domino online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
+        ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
   },

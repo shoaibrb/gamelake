@@ -1,0 +1,155 @@
+import type { Locale } from "./i18n";
+
+/**
+ * Search titles and meta descriptions for game pages that need more than the default
+ * (`<name> | GameLake` and the blurb): the games people search to play online with friends,
+ * in the languages where Ahrefs shows that demand. Titles are the part before " | GameLake"
+ * (49 characters or fewer, so the whole <title> stays within 60); descriptions 155 or fewer.
+ * Trademarks never appear here (CLAUDE.md rule 7).
+ */
+export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  battleship: {
+    en: {
+      title: "Sea Battle: Play Online with Friends, Free",
+      description: "Play Sea Battle online with a friend: send a link, hide your boats and fire in turns. Or play Hop the frog. Free on phone or computer, no account.",
+    },
+    es: {
+      title: "Hundir la flota online: batalla naval gratis",
+      description: "Juega a Hundir la flota (batalla naval) online con un amigo: envíale un enlace y disparad por turnos. O juega contra Hop. Gratis, sin cuenta.",
+    },
+    pt: {
+      title: "Batalha Naval online grátis, com amigos",
+      description: "Jogue Batalha Naval online com um amigo: mande um link, escondam os barcos e atirem na sua vez. Ou jogue contra o Hop. Grátis, sem cadastro.",
+    },
+    tr: {
+      title: "Amiral Battı online: arkadaşınla oyna",
+      description: "Amiral Battı'yı arkadaşınla online oyna: bağlantı gönder, gemilerinizi saklayın, sırayla ateş edin. Ya da Hop'a karşı oyna. Ücretsiz, üyeliksiz.",
+    },
+    fr: {
+      title: "Bataille navale en ligne avec un ami, gratuit",
+      description: "Jouez à la bataille navale en ligne avec un ami : envoyez un lien, cachez vos bateaux et tirez chacun votre tour. Ou contre Hop. Gratuit, sans compte.",
+    },
+    de: {
+      title: "Schiffe versenken online mit Freunden",
+      description: "Schiffe versenken online mit Freunden: Link schicken, Boote verstecken, abwechselnd schießen. Oder gegen Hop. Kostenlos, ohne Anmeldung.",
+    },
+  },
+  connect4: {
+    en: {
+      title: "4 in a Row: Play Online with Friends, Free",
+      description: "Play 4 in a Row online with a friend or a random opponent, or against Hop the frog. Send a link and the game starts. Free, no account, no download.",
+    },
+    es: {
+      title: "4 en raya online con amigos, gratis",
+      description: "Juega al 4 en raya online con un amigo o con alguien al azar, o contra Hop. Envía un enlace y la partida empieza. Gratis, sin cuenta ni descargas.",
+    },
+    pt: {
+      title: "4 em Linha online grátis, com amigos",
+      description: "Jogue 4 em Linha online com um amigo ou com alguém aleatório, ou contra o Hop. Mande um link e a partida começa. Grátis, sem cadastro e sem download.",
+    },
+    fr: {
+      title: "4 en ligne : jouez sur Internet avec un ami",
+      description: "Jouez au 4 en ligne sur Internet avec un ami ou un inconnu, ou contre Hop la grenouille. Envoyez un lien et la partie commence. Gratuit, sans compte.",
+    },
+    de: {
+      title: "Vier in einer Reihe online mit Freunden",
+      description: "Vier in einer Reihe online gegen Freunde oder zufällige Gegner spielen, oder gegen Hop. Link schicken, schon geht es los. Kostenlos, ohne Download.",
+    },
+  },
+  tictactoe: {
+    en: {
+      title: "Tic-Tac-Toe Online Multiplayer, Free",
+      description: "Play Tic-Tac-Toe online with a friend or a random player, against Hop the frog, or two players on one screen. Free, no account, no download.",
+    },
+    tr: {
+      title: "XOX online: arkadaşınla ücretsiz oyna",
+      description: "XOX'u arkadaşınla online oyna: bağlantıyı gönder, oyun başlasın. Ya da Hop'a karşı veya aynı ekranda iki kişi oyna. Ücretsiz, üyeliksiz.",
+    },
+    fr: {
+      title: "Morpion en ligne : jouez à deux, gratuit",
+      description: "Jouez au morpion en ligne avec un ami ou un inconnu, contre Hop la grenouille ou à deux sur le même écran. Gratuit, sans compte ni téléchargement.",
+    },
+  },
+  dominoes: {
+    en: {
+      title: "Dominoes Online Multiplayer: Play Free",
+      description: "Play dominoes online with a friend or a random opponent, or against Hop the frog. Classic Draw dominoes to 100 points. Free, no account, no download.",
+    },
+    tr: {
+      title: "Domino online: arkadaşınla ücretsiz oyna",
+      description: "Arkadaşınla ya da rastgele bir rakiple online domino oyna, ya da Hop'a karşı. Klasik çekmeli domino, 100 puana kadar. Ücretsiz, üyeliksiz.",
+    },
+    fr: {
+      title: "Domino en ligne gratuit : jouez avec un ami",
+      description: "Jouez aux dominos en ligne avec un ami ou un inconnu, ou contre Hop la grenouille. Dominos classiques avec pioche, en 100 points. Gratuit, sans compte.",
+    },
+    de: {
+      title: "Domino online spielen, mit Freunden",
+      description: "Domino online mit Freunden oder zufälligen Gegnern spielen, oder gegen Hop. Klassisches Domino mit Kaufen, bis 100 Punkte. Kostenlos, ohne Anmeldung.",
+    },
+  },
+  checkers: {
+    pt: {
+      title: "Damas online com amigos, grátis",
+      description: "Jogue damas online com um amigo ou com alguém aleatório, ou contra o Hop. Mande um link e a partida começa. Grátis, sem cadastro e sem download.",
+    },
+    tr: {
+      title: "Dama online: arkadaşınla ücretsiz oyna",
+      description: "Arkadaşınla ya da rastgele bir rakiple online dama oyna, ya da Hop'a karşı. Bağlantıyı gönder, oyun başlasın. Ücretsiz, üyeliksiz.",
+    },
+    fr: {
+      title: "Jeu de dames en ligne gratuit, avec un ami",
+      description: "Jouez aux dames en ligne avec un ami ou un inconnu, ou contre Hop la grenouille. Envoyez un lien et la partie commence. Gratuit, sans compte.",
+    },
+    de: {
+      title: "Dame online spielen, mit Freunden",
+      description: "Dame online gegen Freunde oder zufällige Gegner spielen, oder gegen Hop. Link schicken, schon geht es los. Kostenlos, ohne Anmeldung und Download.",
+    },
+  },
+  chess: {
+    es: {
+      title: "Ajedrez online con amigos, gratis",
+      description: "Juega al ajedrez online con un amigo: envíale un enlace y la partida empieza. O juega contra Hop en tres niveles. Gratis, sin cuenta ni descargas.",
+    },
+    pt: {
+      title: "Xadrez online com amigos, grátis",
+      description: "Jogue xadrez online com um amigo: mande um link e a partida começa. Ou jogue contra o Hop em três níveis. Grátis, sem cadastro e sem download.",
+    },
+    de: {
+      title: "Schach online mit Freunden, kostenlos",
+      description: "Schach online mit Freunden spielen: Link schicken, schon geht es los. Oder gegen Hop in drei Stufen. Kostenlos, ohne Anmeldung und Download.",
+    },
+  },
+  ludo: {
+    en: {
+      title: "Ludo Game Online: Play Free with Friends",
+      description: "Play Ludo online with 2 to 4 friends: send a link, roll the die and race home. Or play Hop and his pond friends. Free on phone or computer, no account.",
+    },
+    pt: {
+      title: "Ludo online grátis: jogue com amigos",
+      description: "Jogue Ludo online com 2 a 4 amigos: mande um link, jogue o dado e corra para casa. Ou jogue contra o Hop. Grátis no celular ou computador, sem cadastro.",
+    },
+    tr: {
+      title: "Kızma Birader online: arkadaşlarınla oyna",
+      description: "Kızma Birader'i 2-4 arkadaşınla online oyna: bağlantı gönder, zarı at, eve ilk sen var. Ya da Hop'a karşı oyna. Ücretsiz, üyeliksiz.",
+    },
+    fr: {
+      title: "Petits chevaux en ligne : jouez entre amis",
+      description: "Jouez aux petits chevaux (ludo) en ligne de 2 à 4 amis : envoyez un lien, lancez le dé, rentrez vos pions. Ou contre Hop. Gratuit, sans compte.",
+    },
+    de: {
+      title: "Ludo online mit Freunden spielen",
+      description: "Ludo online mit 2 bis 4 Freunden: Link schicken, würfeln, als Erster ins Ziel. Oder gegen Hop und seine Teichfreunde. Kostenlos, ohne Anmeldung.",
+    },
+  },
+  wordsearch: {
+    en: {
+      title: "Word Search: Play Free or Race a Friend",
+      description: "Free word search with themed puzzles. Play alone, take the Daily, or race a friend online on the same grid: first to find every word wins.",
+    },
+  },
+};
+
+export function gameSeoFor(id: string, locale: Locale) {
+  return gameSeo[id]?.[locale];
+}

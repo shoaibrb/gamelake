@@ -11,6 +11,7 @@ import {
   validateTranslations,
 } from "@/lib/guides";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
+import { gameSeoFor } from "@/lib/gameTitles";
 import { pageMetadata, partialMetadata } from "@/lib/seo";
 
 /**
@@ -61,10 +62,11 @@ export async function generateMetadata({ params }: { params: Params }) {
     });
   }
   const { lang, game } = found;
+  const seo = gameSeoFor(game.id, lang);
   return pageMetadata({
     locale: lang,
-    title: `${game.name[lang]} | GameLake`,
-    description: game.blurb[lang],
+    title: `${seo?.title ?? game.name[lang]} | GameLake`,
+    description: seo?.description ?? game.blurb[lang],
     alternates: gameAlternates(game),
   });
 }

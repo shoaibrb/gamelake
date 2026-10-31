@@ -28,7 +28,7 @@ const es: GuideSet = {
     },
     battleship: {
       intro:
-        "Juega a Hundir la flota gratis online contra Hop, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil.",
+        "Juega a Hundir la flota gratis online contra Hop, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Hop y tú escondéis cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
         "Pulsa Mezclar barcos hasta que te guste cómo quedan y luego pulsa Empezar batalla.",
@@ -41,11 +41,14 @@ const es: GuideSet = {
         "Después de un tocado, dispara a las cuatro casillas de alrededor y, en cuanto consigas el segundo, sigue esa línea.",
         "Como los barcos nunca se tocan, las casillas que rodean a un barco hundido están vacías. No malgastes disparos ahí.",
         "Al final de la partida, piensa dónde podría caber el barco más grande que siga a flote y apunta ahí.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra: los dos colocáis vuestros barcos a la vez y pulsáis ¡Listo!; después cada disparo tiene un reloj de 30 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Hundir la flota es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin crear cuenta."],
         ["¿Es muy listo Hop?", "En Fácil, Hop dispara al azar, pero remata los barcos que toca. En Medio busca tus barcos siguiendo un patrón. En Difícil calcula en qué casillas es más probable que estén tus barcos."],
         ["¿Es el clásico juego de hundir barcos?", "Sí. Es el clásico juego naval de adivinar dónde están los barcos, también conocido como batalla naval, pero en un lago tranquilo y con barquitos de juguete."],
+        ["¿Puedo jugar a Hundir la flota online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     "2048": {
@@ -370,7 +373,7 @@ const es: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tres en raya en un tablero de bambú: juega contra Hop, la rana, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla.",
+        "Tres en raya en un tablero de bambú: juega contra Hop, la rana, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú eres la X de bambú y Hop juega con los aros naranjas. Por turnos, cada uno coloca una ficha en una casilla vacía.",
         "Consigue tres fichas tuyas en línea (en horizontal, en vertical o en diagonal) para ganar.",
@@ -382,16 +385,19 @@ const es: GuideSet = {
         "Si no puedes ocupar el centro, quédate con una esquina, no un lateral.",
         "Antes de ir a por tu línea, comprueba siempre si Hop está a punto de hacer tres en raya.",
         "Prepara una doble amenaza: dos líneas a las que solo les falte una ficha. Hop solo podrá bloquear una.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra y cada jugada tiene un reloj de 30 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Se puede ganar a Hop en Difícil?", "En Difícil Hop juega a la perfección, así que lo mejor que puedes sacar es un empate. En Fácil y Medio comete errores que puedes aprovechar."],
         ["¿Puedo jugar con un amigo?", "Sí. Elige 2 jugadores y juega por turnos con tu amigo en el mismo móvil u ordenador."],
         ["¿El tres en raya es gratis?", "Sí, se juega gratis en el navegador y sin descargas."],
+        ["¿Puedo jugar al tres en raya online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     connect4: {
       intro:
-        "4 en raya gratis online contra Hop, la rana, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4.",
+        "4 en raya gratis online contra Hop, la rana, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4. También puedes jugar al 4 en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Toca una columna para soltar una ficha. Caerá hasta el hueco libre más bajo.",
         "Tú juegas con las fichas verdes y Hop con las naranjas. Por turnos, una ficha cada uno.",
@@ -403,16 +409,19 @@ const es: GuideSet = {
         "Antes de cada jugada, mira si Hop puede ganar en su próximo turno y bloquéalo.",
         "Busca amenazas apiladas una encima de otra: si necesitas dos huecos de la misma columna, tu rival puede verse obligado a regalarte el segundo.",
         "Evita soltar una ficha justo debajo de una casilla que tu rival necesita.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra y cada jugada tiene un reloj de 45 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Qué nivel tiene Hop?", "En Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que supone un auténtico reto."],
         ["¿Puedo jugar a 4 en raya con dos jugadores?", "Sí. Elige 2 jugadores y pasa el dispositivo al otro jugador en cada turno."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil o del ordenador, sin descargas."],
+        ["¿Puedo jugar al 4 en raya online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     reversi: {
       intro:
-        "Juega Reversi gratis online contra Hop la rana o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hop, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué.",
+        "Juega Reversi gratis online contra Hop la rana o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hop, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué. También puedes jugar al Reversi online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "El tablero tiene 8×8 casillas de agua y empieza con cuatro fichas en el centro, dos de cada color. Tú juegas con los nenúfares verdes y empiezas; Hop juega con las flores de loto rosas.",
         "Toca uno de los puntos para poner una ficha. Los puntos marcan las jugadas válidas: cada jugada debe encerrar al menos una línea de fichas de Hop entre tu ficha nueva y otra tuya, en horizontal, vertical o diagonal.",
@@ -426,6 +435,7 @@ const es: GuideSet = {
         "No voltees todas las fichas que puedas al principio. Menos fichas suele significar menos jugadas para el rival, y quedarse sin buenas jugadas es como se pierde.",
         "Cuenta las respuestas del rival antes de mover: una jugada que le deja solo una o dos opciones suele ser muy buena.",
         "Cuidado con los bordes. Una ficha segura en el borde es buena, pero una que se puede encerrar por los dos lados es un regalo.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra y cada jugada tiene un reloj de 45 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Cuáles son las reglas del Reversi?", "Dos jugadores colocan fichas por turnos en un tablero de 8×8 que empieza con cuatro fichas en el centro. Cada jugada debe encerrar al menos una línea recta de fichas rivales entre la ficha nueva y otra propia; las fichas encerradas cambian a tu color. Si no puedes mover, pasas, y cuando nadie puede mover gana quien tenga más fichas."],
@@ -434,11 +444,13 @@ const es: GuideSet = {
         ["¿Qué pasa si no puedes mover en Reversi?", "Pasas el turno y tu rival vuelve a jugar. Si ninguno de los dos puede mover, la partida termina y se cuentan las fichas."],
         ["¿Qué tan bueno es Hop?", "En Fácil comete muchos errores y suele regalar esquinas, en Medio piensa dos jugadas por delante y en Difícil cinco, y juega las últimas diez casillas a la perfección."],
         ["¿El Reversi es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+        ["¿Puedo jugar al Reversi online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     chess: {
       intro:
-        "Juega al ajedrez online gratis contra Hop en tres niveles de fuerza, o contra un amigo en la misma pantalla. Con todas las reglas, incluidos el enroque, la captura al paso y la coronación.",
+        "Juega al ajedrez online gratis contra Hop en tres niveles de fuerza, o contra un amigo en la misma pantalla. Con todas las reglas, incluidos el enroque, la captura al paso y la coronación. También puedes jugar al ajedrez online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Juegas con blancas y mueves primero. Toca una pieza para ver sus movimientos legales y luego toca una casilla resaltada para moverla.",
         "Cada pieza se mueve a su manera: los peones hacia delante, el caballo en L, el alfil en diagonal, la torre en línea recta, la dama en cualquier dirección y el rey de una en una casilla.",
@@ -451,16 +463,19 @@ const es: GuideSet = {
         "Enroca en las diez primeras jugadas para tener el rey a salvo.",
         "Antes de cada movimiento, pregúntate qué amenaza la última jugada de tu rival.",
         "En la apertura, no muevas dos veces la misma pieza sin un buen motivo.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra. Los colores se alternan en cada partida y cada jugada tiene un reloj de 90 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Puedo jugar al ajedrez contra la computadora?", "Sí. Hop juega en Fácil, Medio y Difícil. En Difícil calcula más profundo y no te deja deshacer jugadas."],
         ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores y el tablero se comparte en una misma pantalla."],
         ["¿Este juego de ajedrez es gratis?", "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."],
+        ["¿Puedo jugar al ajedrez online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     checkers: {
       intro:
-        "Juega a las damas online gratis contra Hop, la rana, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación.",
+        "Juega a las damas online gratis contra Hop, la rana, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación. También puedes jugar a las damas online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú juegas con los nenúfares verdes de abajo y empiezas; Hop juega con las fichas de madera. Las fichas solo se colocan en las casillas de agua.",
         "Toca una ficha y luego una casilla brillante, o arrástrala. Un peón avanza una casilla en diagonal hacia delante.",
@@ -476,6 +491,7 @@ const es: GuideSet = {
         "Aprovecha la captura obligatoria: entrega una ficha para que Hop tenga que comer y prepárate un salto doble.",
         "Si vas ganando, cambia fichas una por una: con menos fichas tu ventaja pesa más.",
         "¿Atascado? Pulsa Enséñame y Hop te marca una buena jugada y te explica por qué.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra y cada jugada tiene un reloj de 45 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Cuáles son las reglas de las damas?", "Cada jugador empieza con 12 fichas en las casillas oscuras de un tablero de 8×8. Las fichas avanzan en diagonal y comen saltando sobre una rival. Comer es obligatorio, se puede encadenar saltos y la ficha que llega al final corona como dama, que también va hacia atrás. Gana quien deja al rival sin fichas o sin movimientos."],
@@ -485,6 +501,8 @@ const es: GuideSet = {
         ["¿Puedo jugar a las damas contra la computadora?", "Sí. Hop juega en Fácil, Medio y Difícil. Fácil es ideal para aprender y Difícil piensa muchas jugadas por delante."],
         ["¿Se puede jugar entre dos personas?", "Sí. Elige 2 jugadores y túrnense en el mismo móvil, tableta u ordenador."],
         ["¿Es gratis?", "Sí. Es gratis en el navegador, sin descargas ni registro."],
+        ["¿Puedo jugar a las damas online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     jigsaw: {
@@ -515,7 +533,7 @@ const es: GuideSet = {
     },
     ludo: {
       intro:
-        "Juega al Ludo gratis online contra la rana Hop y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie.",
+        "Juega al Ludo gratis online contra la rana Hop y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos jugáis y pulsa Empezar.",
         "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
@@ -529,6 +547,7 @@ const es: GuideSet = {
         "Capturar una ficha que ya ha avanzado mucho es lo que más daño hace a tu rival.",
         "En tu pasillo final nadie puede tocarte, así que da prisa a las fichas en peligro y deja esperar a las que están a salvo.",
         "Activa «Enséñame» y Hop te señalará una buena jugada en cada turno y te explicará por qué.",
+        "Para jugar online con amigos, abre la pestaña En línea, elige Jugar con un amigo, escoge 2, 3 o 4 jugadores y envía el enlace. Cuando haya entrado al menos un amigo, puedes pulsar Empezar ya con Hop y Hop ocupa los asientos vacíos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento. Cada turno tiene un reloj de 20 segundos.",
       ],
       faq: [
         ["¿Es lo mismo que el parchís?", "Se parecen mucho, pero no son iguales. Aquí jugamos al Ludo clásico: se sale con un 6, no hay barreras y no se cuentan casillas extra al comer. En el parchís se sale con un 5 y hay puentes."],
@@ -538,11 +557,13 @@ const es: GuideSet = {
         ["¿Hace falta el número exacto para llegar a casa?", "Sí. Una ficha solo entra en casa con el número justo. Si la tirada es mayor, mueve otra ficha."],
         ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hop, el pato Pip y la tortuga Shelly), o elige Amigos y pasaos el dispositivo."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Si sales a mitad, la partida se guarda."],
+        ["¿Puedo jugar al Ludo online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. En una mesa caben hasta cuatro personas. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
     dominoes: {
       intro:
-        "Juega al dominó online gratis contra Hop, la rana. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas.",
+        "Juega al dominó online gratis contra Hop, la rana. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas. También puedes jugar al dominó online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú y Hop recibís 7 fichas de un juego de 28 (doble seis). El resto queda boca abajo en el pozo.",
         "Sale quien tenga el doble más alto (6-6, luego 5-5…). Si nadie tiene dobles, sale la ficha que más pesa.",
@@ -557,6 +578,7 @@ const es: GuideSet = {
         "Si tienes varias fichas del mismo número, déjalo en la punta: podrás seguir respondiendo.",
         "Fíjate cuando Hop roba o pasa: no tiene ninguno de los números de las puntas. Déjalos abiertos para que vuelva a robar.",
         "¿Atascado? Pulsa Enséñame: Hop te marca una buena ficha y te explica por qué.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra y cada jugada tiene un reloj de 45 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hop ocupa el asiento.",
       ],
       faq: [
         ["¿Cómo se juega al dominó?", "Cada jugador toma 7 fichas. Sale el doble más alto y luego se turnan para colocar fichas cuyo número coincida con una punta. Si no puedes jugar, robas del pozo (o pasas si está vacío). Quien se queda primero sin fichas gana la ronda y suma los puntos del rival."],
@@ -566,6 +588,8 @@ const es: GuideSet = {
         ["¿Cuántas fichas tiene un dominó doble seis?", "28 fichas: todas las parejas de números del 0 al 6 una vez, incluidos los siete dobles del 0-0 al 6-6. En total suman 168 puntos."],
         ["¿Cuál es la mejor estrategia en el dominó?", "Suelta pronto las fichas pesadas y los dobles, guarda números variados, juega hacia el número del que más fichas tienes y recuerda en qué números pasó o robó el rival."],
         ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+        ["¿Puedo jugar al dominó online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
+        ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
   },

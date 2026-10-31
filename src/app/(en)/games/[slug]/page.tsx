@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { GameView, gameAlternates } from "@/components/GameView";
 import { findGameBySlug, games, type Game } from "@/lib/games";
+import { gameSeoFor } from "@/lib/gameTitles";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -27,10 +28,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const game = findGameBySlug("en", slug);
   if (!game) return {};
+  const seo = gameSeoFor(game.id, "en");
   return pageMetadata({
     locale: "en",
-    title: `${gameTitle(game)} | GameLake`,
-    description: `${game.blurb.en} Play ${game.name.en} free in your browser on phone or desktop, no download.`,
+    title: `${seo?.title ?? gameTitle(game)} | GameLake`,
+    description:
+      seo?.description ??
+      `${game.blurb.en} Play ${game.name.en} free in your browser on phone or desktop, no download.`,
     alternates: gameAlternates(game),
   });
 }

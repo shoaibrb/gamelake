@@ -28,7 +28,7 @@ const pt: GuideSet = {
     },
     battleship: {
       intro:
-        "Jogue Batalha Naval grátis online contra o sapo Hop: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular.",
+        "Jogue Batalha Naval grátis online contra o sapo Hop: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você e o Hop escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
         "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
@@ -41,11 +41,14 @@ const pt: GuideSet = {
         "Depois de um acerto, atire nos quatro quadrados ao redor e, quando acertar o segundo, siga essa linha.",
         "Como os barcos nunca se encostam, os quadrados em volta de um barco afundado estão vazios. Não desperdice tiros ali.",
         "Na reta final, pense onde o maior barco que ainda está boiando caberia e mire ali.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir: vocês dois posicionam os barcos ao mesmo tempo e tocam em Pronto!; depois cada tiro tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Batalha Naval é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem criar conta."],
         ["O Hop é esperto?", "No Fácil o Hop atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
         ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que num lago tranquilo e com barquinhos de brinquedo."],
+        ["Dá para jogar batalha naval online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     "2048": {
@@ -370,7 +373,7 @@ const pt: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hop em três níveis, ou passe o celular e desafie um amigo na mesma tela.",
+        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hop em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você é o X de bambu e o Hop joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
@@ -382,16 +385,19 @@ const pt: GuideSet = {
         "Se não der para ficar com o centro, pegue um canto, não uma lateral.",
         "Antes de buscar a sua linha, sempre confira se o Hop está prestes a fazer três em linha.",
         "Arme um garfo: duas linhas que precisam de só mais uma marca cada. O Hop só consegue bloquear uma.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Dá para ganhar do Hop no Difícil?", "No Difícil o Hop joga perfeitamente, então o melhor resultado possível é empate. No Fácil e no Médio ele erra, e você pode aproveitar."],
         ["Posso jogar com um amigo?", "Sim. Escolha 2 jogadores e revezem no mesmo celular ou computador."],
         ["O jogo da velha é grátis?", "Sim, é grátis no navegador, sem baixar nada."],
+        ["Dá para jogar jogo da velha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     connect4: {
       intro:
-        "4 em Linha online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4.",
+        "4 em Linha online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
         "Você joga com as peças verdes e o Hop com as laranja. Cada um solta uma peça por vez.",
@@ -403,16 +409,19 @@ const pt: GuideSet = {
         "Antes de cada jogada, veja se o Hop pode vencer na próxima rodada e bloqueie.",
         "Procure ameaças empilhadas: se você precisa da mesma coluna duas vezes, o adversário pode ser obrigado a entregar a segunda casa para você.",
         "Evite soltar uma peça logo abaixo de uma casa de que o adversário precisa.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["O Hop joga bem?", "No Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que é um desafio de verdade."],
         ["Dá para jogar 4 em Linha com dois jogadores?", "Sim. Escolha 2 jogadores e passem o aparelho a cada vez."],
         ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
+        ["Dá para jogar 4 em Linha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     reversi: {
       intro:
-        "Jogue Reversi grátis online contra o sapo Hop ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hop, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê.",
+        "Jogue Reversi grátis online contra o sapo Hop ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hop, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hop joga com as flores de lótus cor-de-rosa.",
         "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hop entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
@@ -426,6 +435,7 @@ const pt: GuideSet = {
         "Não vire o máximo de peças no começo. Menos peças muitas vezes significa menos jogadas para o adversário, e ficar sem boas jogadas é como se perde.",
         "Conte as respostas do adversário antes de jogar: uma jogada que o deixa com só uma ou duas opções costuma ser forte.",
         "Cuidado com as bordas. Uma peça segura na borda é boa, mas uma que pode ser cercada dos dois lados é um presente.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Quais são as regras do Reversi?", "Dois jogadores colocam peças alternadamente num tabuleiro 8×8 que começa com quatro peças no centro. Cada jogada precisa cercar pelo menos uma linha reta de peças do adversário entre a peça nova e outra sua; as peças cercadas mudam para a sua cor. Se não puder jogar, você passa, e quando ninguém pode jogar vence quem tiver mais peças."],
@@ -434,11 +444,13 @@ const pt: GuideSet = {
         ["O que acontece quando não dá para jogar no Reversi?", "Você passa a vez e o adversário joga de novo. Se nenhum dos dois puder jogar, a partida termina e as peças são contadas."],
         ["O Hop joga bem?", "No Fácil ele erra bastante e costuma entregar cantos, no Médio pensa duas jogadas à frente e no Difícil cinco, jogando as últimas dez casas com perfeição."],
         ["O Reversi é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Dá para jogar Reversi online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     chess: {
       intro:
-        "Jogue xadrez online grátis contra o Hop em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção.",
+        "Jogue xadrez online grátis contra o Hop em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção. Você também pode jogar xadrez online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você joga de brancas e começa. Toque numa peça para ver os lances possíveis e depois numa casa destacada para mover.",
         "Cada peça se move do seu jeito: o peão anda para a frente, o cavalo em L, o bispo na diagonal, a torre em linha reta, a dama em qualquer direção e o rei uma casa.",
@@ -451,16 +463,19 @@ const pt: GuideSet = {
         "Faça o roque nos primeiros dez lances para deixar o rei protegido.",
         "Antes de cada lance, pergunte a si mesmo o que o último lance do adversário está ameaçando.",
         "Na abertura, não mexa a mesma peça duas vezes sem um bom motivo.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada lance tem um relógio de 90 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Dá para jogar xadrez contra o computador?", "Sim. O Hop joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],
         ["Duas pessoas podem jogar no mesmo aparelho?", "Sim. Escolha 2 jogadores e o tabuleiro é compartilhado na mesma tela."],
         ["Este jogo de xadrez é grátis?", "Sim. É grátis no navegador, sem baixar nada e sem criar conta."],
+        ["Dá para jogar xadrez online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     checkers: {
       intro:
-        "Jogue damas online grátis contra o Hop, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada.",
+        "Jogue damas online grátis contra o Hop, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você joga com as vitórias-régias verdes embaixo e começa; o Hop joga com os discos de madeira. As peças ficam só nas casas de água.",
         "Toque numa peça e depois numa casa brilhante, ou arraste. Uma pedra comum anda uma casa na diagonal para a frente.",
@@ -476,6 +491,7 @@ const pt: GuideSet = {
         "Use a captura obrigatória: entregue uma peça para o Hop ter que comer e prepare uma captura dupla.",
         "Se estiver na frente, troque peça por peça: com menos peças, sua vantagem pesa mais.",
         "Travou? Toque em Me ensina e o Hop destaca um bom lance e explica o porquê.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Quais são as regras do jogo de damas?", "Cada jogador começa com 12 peças nas casas escuras de um tabuleiro 8×8. As peças andam na diagonal e capturam pulando a peça adversária. A captura é obrigatória, vale capturar em sequência e a peça que chega ao fim vira dama, que anda para trás também. Vence quem deixa o outro sem peças ou sem lances."],
@@ -485,6 +501,8 @@ const pt: GuideSet = {
         ["Dá para jogar damas contra o computador?", "Sim. O Hop joga no Fácil, Médio e Difícil. O Fácil é ótimo para aprender e o Difícil pensa muitos lances à frente."],
         ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores e revezem no mesmo celular, tablet ou computador."],
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
+        ["Dá para jogar damas online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     jigsaw: {
@@ -515,7 +533,7 @@ const pt: GuideSet = {
     },
     ludo: {
       intro:
-        "Jogue Ludo grátis online contra o sapo Hop e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro.",
+        "Jogue Ludo grátis online contra o sapo Hop e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
         "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
@@ -529,6 +547,7 @@ const pt: GuideSet = {
         "Capturar uma peça que já andou muito é o que mais atrasa o rival.",
         "Na sua reta final ninguém pode pegar você, então apresse as peças em perigo e deixe as seguras esperarem.",
         "Ligue o \"Me ensina\" e o Hop mostra uma boa jogada a cada vez e explica por quê.",
+        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo, escolha 2, 3 ou 4 jogadores e envie o link. Quando pelo menos um amigo tiver entrado, você pode tocar em Começar já com o Hop e o Hop ocupa os lugares vazios. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar. Cada vez tem um relógio de 20 segundos.",
       ],
       faq: [
         ["Como se tira uma peça no Ludo?", "É preciso tirar 6. A peça vai para a sua casa de saída e, como saiu 6, você joga de novo."],
@@ -537,11 +556,13 @@ const pt: GuideSet = {
         ["Precisa do número exato para terminar?", "Sim. A peça só entra em casa com o número certo. Se o dado for maior, mova outra peça."],
         ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hop, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
         ["O Ludo é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Se você sair no meio, a partida fica salva."],
+        ["Dá para jogar Ludo online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. Cabem até quatro pessoas numa mesa. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
     dominoes: {
       intro:
-        "Jogue dominó online grátis contra o Hop, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download.",
+        "Jogue dominó online grátis contra o Hop, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download. Você também pode jogar dominó online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você e o Hop recebem 7 peças de um jogo de 28 (duplo seis). O resto fica virado para baixo no monte.",
         "Começa quem tiver a carroça mais alta (6-6, depois 5-5…). Se ninguém tiver carroça, começa a peça mais pesada.",
@@ -556,6 +577,7 @@ const pt: GuideSet = {
         "Se tiver várias peças do mesmo número, deixe esse número na ponta: você continua tendo resposta.",
         "Repare quando o Hop compra ou passa: ele não tem nenhum dos números das pontas. Deixe esses números abertos para ele comprar de novo.",
         "Travou? Toque em Me ensina: o Hop destaca uma boa peça e explica o porquê.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
       ],
       faq: [
         ["Como se joga dominó?", "Cada jogador pega 7 peças. Começa a carroça mais alta e depois cada um, na sua vez, encaixa uma peça cujo número combine com uma ponta. Se não puder jogar, compra do monte (ou passa se ele acabou). Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do adversário."],
@@ -565,6 +587,8 @@ const pt: GuideSet = {
         ["Quantas peças tem um dominó?", "O dominó duplo seis tem 28 peças: cada par de números de 0 a 6 aparece uma vez, incluindo as sete carroças do 0-0 ao 6-6. Somadas, são 168 pontos."],
         ["Qual a melhor estratégia no dominó?", "Solte cedo as peças pesadas e as carroças, mantenha números variados, jogue para o número que você mais tem e lembre em quais números o adversário comprou ou passou."],
         ["O dominó é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["Dá para jogar dominó online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
+        ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
   },

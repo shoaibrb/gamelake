@@ -28,7 +28,7 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı kurbağa Hop'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu.",
+        "Amiral Battı'yı kurbağa Hop'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen ve Hop, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
@@ -41,11 +41,14 @@ const tr: GuideSet = {
         "İsabetten sonra çevresindeki dört kareye ateş et; ikinci isabeti bulunca o çizgiyi takip et.",
         "Gemiler birbirine değmediği için batmış bir geminin çevresindeki bütün kareler boştur. Oralara atış harcama.",
         "Oyunun sonlarına doğru, hâlâ batmamış en büyük geminin nereye sığabileceğini düşün ve oraya nişan al.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar: ikiniz de gemilerinizi aynı anda yerleştirip Hazırım!'a basarsınız, sonra her atış için 30 saniyen olur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Amiral Battı ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok."],
         ["Hop ne kadar akıllı?", "Kolay'da Hop rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
         ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece sevimli bir gölde, oyuncak teknelerle oynanıyor."],
+        ["Amiral Battı'yı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     "2048": {
@@ -370,7 +373,7 @@ const tr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Bambu tahtada XOX: kurbağa Hop'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın.",
+        "Bambu tahtada XOX: kurbağa Hop'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen bambu X'sin, Hop ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
@@ -382,16 +385,19 @@ const tr: GuideSet = {
         "Ortayı alamıyorsan kenarı değil, köşeyi al.",
         "Kendi çizgine gitmeden önce Hop'un üçlü yapmak üzere olup olmadığını mutlaka kontrol et.",
         "Çatal kur: ikisi de tek bir işarete ihtiyaç duyan iki çizgi. Hop sadece birini engelleyebilir.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 30 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Zor'da Hop'u yenmek mümkün mü?", "Hop Zor'da kusursuz oynar, bu yüzden alabileceğin en iyi sonuç beraberliktir. Kolay ve Orta'da ise cezalandırabileceğin hatalar yapar."],
         ["Arkadaşımla oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve aynı telefonda ya da bilgisayarda sırayla oynayın."],
         ["XOX ücretsiz mi?", "Evet, indirmeden tarayıcında ücretsiz oynayabilirsin."],
+        ["XOX'u arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     connect4: {
       intro:
-        "Kurbağa Hop'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun.",
+        "Kurbağa Hop'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
         "Sen yeşil pullarla, Hop turuncu pullarla oynar. Sırayla birer pul bırakın.",
@@ -403,16 +409,19 @@ const tr: GuideSet = {
         "Her hamleden önce Hop'un bir sonraki hamlede kazanıp kazanamayacağına bak ve engelle.",
         "Üst üste duran tehditler kur: aynı sütunda iki kez ihtiyacın varsa, rakibin ikinci yeri sana bırakmak zorunda kalabilir.",
         "Rakibinin ihtiyaç duyduğu karenin hemen altına pul bırakmaktan kaçın.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Hop ne kadar güçlü?", "Kolay'da birkaç hamle, Orta'da dört, Zor'da ise altı hamle ileriyi görür; Zor gerçekten zorlar."],
         ["4 Taş'ü iki kişi oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve her hamlede cihazı birbirinize uzatın."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda, indirmeden tarayıcında ücretsiz oyna."],
+        ["4 Taş'ı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     reversi: {
       intro:
-        "Reversi'yi Hop kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hop'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var.",
+        "Reversi'yi Hop kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hop'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hop pembe lotus çiçekleriyle oynar.",
         "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hop'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
@@ -426,6 +435,7 @@ const tr: GuideSet = {
         "Oyunun başında olabildiğince çok taş çevirmeye çalışma. Daha az taş çoğu zaman rakip için daha az hamle demektir; iyi hamlesi kalmayan kaybeder.",
         "Oynamadan önce rakibin kaç cevabı kalacağını say: rakibi bir ya da iki seçenekle bırakan hamle genelde güçlüdür.",
         "Kenarlarda dikkatli ol. Güvenli bir kenar taşı iyidir, ama iki yandan sıkıştırılabilen bir kenar taşı rakibe hediyedir.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Reversi nasıl oynanır?", "İki oyuncu, ortada dört taşla başlayan 8×8'lik bir tahtaya sırayla taş koyar. Her hamle, yeni taşla kendi taşlarından biri arasında rakibin en az bir düz sırasını sıkıştırmalıdır; sıkışan taşlar senin rengine döner. Hamlen yoksa pas geçersin; kimse oynayamadığında en çok taşı olan kazanır."],
@@ -434,11 +444,13 @@ const tr: GuideSet = {
         ["Reversi'de hamle yapamazsan ne olur?", "Pas geçersin ve rakibin tekrar oynar. İki oyuncu da oynayamıyorsa oyun biter ve taşlar sayılır."],
         ["Hop ne kadar güçlü?", "Kolay'da sık hata yapar ve köşeleri kolayca verir, Orta'da iki hamle, Zor'da beş hamle ileriyi düşünür ve son on kareyi kusursuz oynar."],
         ["Reversi ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+        ["Reversi'yi arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     chess: {
       intro:
-        "Hop'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli.",
+        "Hop'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli. Satrancı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Beyazlarla oynuyorsun ve ilk hamle senin. Bir taşa dokunup gidebileceği kareleri gör, sonra işaretli bir kareye dokunarak oyna.",
         "Her taşın kendine özgü hareketi var: piyon ileri, at L şeklinde, fil çapraz, kale düz çizgide, vezir her yöne, şah ise bir kare gider.",
@@ -451,16 +463,19 @@ const tr: GuideSet = {
         "Şahını güvende tutmak için ilk on hamle içinde rok yap.",
         "Her hamleden önce rakibinin son hamlesinin neyi tehdit ettiğini kendine sor.",
         "Açılışta iyi bir sebep olmadan aynı taşı iki kez oynama.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her hamle için 90 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Bilgisayara karşı satranç oynayabilir miyim?", "Evet. Hop Kolay, Orta ve Zor seviyelerde oynar. Zor'da daha derin hesaplar ve hamleleri geri almana izin vermez."],
         ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç; tahta tek ekranda paylaşılır."],
         ["Bu satranç oyunu ücretsiz mi?", "Evet. İndirme ya da hesap gerekmeden tarayıcında ücretsiz oynayabilirsin."],
+        ["Satrancı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     checkers: {
       intro:
-        "Hop adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır.",
+        "Hop adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hop ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
         "Bir taşa, sonra parlayan bir kareye dokun ya da taşı sürükle. Normal bir taş çapraz olarak bir kare ileri gider.",
@@ -476,6 +491,7 @@ const tr: GuideSet = {
         "Zorunlu almayı kullan: Hop'a bir taş ver ki almak zorunda kalsın, karşılığında çifte atlama hazırla.",
         "Öndeysen taşları bire bir değiş: tahtada taş azaldıkça üstünlüğün daha çok işe yarar.",
         "Takıldın mı? Öğret'e bas, Hop iyi bir hamleyi işaretleyip nedenini anlatsın.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Dama nasıl oynanır?", "Bu sürümde her oyuncu 8×8 tahtanın koyu karelerinde 12 taşla başlar. Taşlar çapraz bir kare ileri gider ve rakip taşın üzerinden atlayarak alır. Almak zorunludur, art arda alınabilir ve son sıraya ulaşan taş geri de gidebilen dama olur. Rakibini taşsız ya da hamlesiz bırakan kazanır."],
@@ -485,6 +501,8 @@ const tr: GuideSet = {
         ["Bilgisayara karşı dama oynayabilir miyim?", "Evet. Hop Kolay, Orta ve Zor seviyede oynar. Kolay öğrenmek için idealdir, Zor ise birçok hamle ileriyi düşünür."],
         ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç ve aynı telefon, tablet ya da bilgisayarda sırayla oynayın."],
         ["Ücretsiz mi?", "Evet. İndirme ya da üyelik olmadan tarayıcında ücretsiz."],
+        ["Damayı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     jigsaw: {
@@ -515,7 +533,7 @@ const tr: GuideSet = {
     },
     ludo: {
       intro:
-        "Kızma Birader'i ücretsiz online oyna: kurbağa Hop ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok.",
+        "Kızma Birader'i ücretsiz online oyna: kurbağa Hop ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
         "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
@@ -529,6 +547,7 @@ const tr: GuideSet = {
         "Çok yol almış bir taşı yakalamak rakibi en çok geriye atar.",
         "Ev yolundaki taşa kimse dokunamaz; tehlikedeki taşları acele ettir, güvende olanları beklet.",
         "\"Öğret\" düğmesini aç, Hop her turda iyi bir hamleyi gösterip nedenini anlatsın.",
+        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. En az bir arkadaşın katıldığında Hop ile hemen başla'ya basabilirsin; boş yerlere Hop oturur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur. Her sıra için 20 saniyen var.",
       ],
       faq: [
         ["Kızma Birader'de taş nasıl çıkar?", "6 atman gerekir. Taş başlangıç karene çıkar ve 6 attığın için bir kez daha zar atarsın."],
@@ -537,11 +556,13 @@ const tr: GuideSet = {
         ["Eve girmek için tam sayı mı gerekir?", "Evet. Taş eve ancak tam sayıyla girer. Zar fazla gelirse başka bir taşı oynat."],
         ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hop, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
+        ["Kızma Birader'i arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Bir masada dört kişiye kadar oynanır. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
     dominoes: {
       intro:
-        "Kurbağa Hop'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok.",
+        "Kurbağa Hop'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok. Dominoyu arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen ve Hop 28 taşlık çift altılı setten 7'şer taş alırsınız. Kalanlar kapalı olarak pazarda durur.",
         "En yüksek çifti (6-6, sonra 5-5…) olan oyuna başlar. Kimsede çift yoksa en ağır taş başlar.",
@@ -556,6 +577,7 @@ const tr: GuideSet = {
         "Aynı sayıdan birkaç taşın varsa o sayıyı açık uç yap: cevap vermeye devam edebilirsin.",
         "Hop taş çektiğinde ya da pas geçtiğinde dikkat et: o anki uçlardaki sayılardan hiç yok. Bu sayıları açık bırak, yine çeksin.",
         "Takıldın mı? Öğret düğmesine bas: Hop iyi bir taşı işaretler ve nedenini anlatır.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
       ],
       faq: [
         ["Domino nasıl oynanır?", "Her oyuncu 7 taş alır. En yüksek çift başlar, sonra oyuncular sırayla sayısı açık uçlardan birine uyan taşlar koyar. Oynayamazsan pazardan çekersin (pazar boşsa pas geçersin). Bütün taşlarını ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır."],
@@ -565,6 +587,8 @@ const tr: GuideSet = {
         ["Çift altılı domino setinde kaç taş var?", "28 taş: 0'dan 6'ya kadar her sayı çifti bir kez bulunur, 0-0'dan 6-6'ya yedi çift dahil. Bütün setin toplamı 168 puandır."],
         ["Dominoda en iyi strateji nedir?", "Ağır taşları ve çiftleri erken oyna, elinde farklı sayılar tut, en çok taşın olan sayıya doğru oyna ve rakibin hangi sayılarda taş çektiğini ya da pas geçtiğini hatırla."],
         ["Bu domino oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve hesap gerekmez."],
+        ["Dominoyu arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
+        ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
   },

@@ -29,7 +29,7 @@ const en: GuideSet = {
     },
     battleship: {
       intro:
-        "Play Sea Battle free online against Hop the frog: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones.",
+        "Play Sea Battle free online against Hop the frog: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You and Hop each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
         "Shuffle your boats until you like the layout, then press Start battle.",
@@ -42,11 +42,14 @@ const en: GuideSet = {
         "After a hit, fire at the four squares around it, then follow the line once you find a second hit.",
         "Boats never touch, so the squares all around a sunk boat are empty. Don't waste shots there.",
         "Late in the game, think about where the biggest boat still afloat could fit and aim there.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it: you both arrange your boats at the same time and press Ready!, then each shot has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["Is Sea Battle free to play?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["How smart is Hop?", "On Easy Hop shoots at random but finishes off boats he hits. On Medium he hunts in a pattern. On Hard he works out where your boats are most likely to be."],
         ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a friendly lake with toy boats."],
+        ["Can I play Sea Battle online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     "2048": {
@@ -259,7 +262,7 @@ const en: GuideSet = {
     },
     wordsearch: {
       intro:
-        "A free word search with themed puzzles in six languages. Find every hidden word in the letter grid, from relaxed 8×8 boards to tricky 12×12 grids where words run in every direction.",
+        "A free word search with themed puzzles in six languages. Find every hidden word in the letter grid, from relaxed 8×8 boards to tricky 12×12 grids where words run in every direction. Race a friend online, too: you both get the same puzzle and the first to find every word wins.",
       howTo: [
         "Look at the word list and find each word hidden in the grid.",
         "Drag your finger or mouse across the word, or tap its first letter and then its last letter.",
@@ -270,11 +273,13 @@ const en: GuideSet = {
         "Hunt for rare letters first, like Q, Z, X or J. They're easy to spot and narrow down where a word can be.",
         "Scan for the first two letters of a word together rather than the first letter alone.",
         "On Hard, remember words can run right to left and bottom to top.",
+        "To race someone, open the Race tab. Play a friend gives you a link to send; Quick match finds the next player reading in your language, and if nobody turns up in 20 seconds, you play Hop instead. You both get the same grid, and the first to find every word wins.",
       ],
       faq: [
         ["Is the word search free to play?", "Yes, it's free in your browser with no download. A new puzzle is made each game, and there's a Daily puzzle too."],
         ["What themes are there?", "Puzzles are themed, for example lake life, animals, fruit, weather and sports, with words in your language."],
         ["Can I play on my phone?", "Yes. It's built for touch: drag across a word or tap its first and last letters."],
+        ["Is there a multiplayer word search?", "Yes. Choose Race, then Play a friend to send a link, or Quick match to race someone looking for a game in your language. You both get the same puzzle and the first to finish wins. It's free and needs no account."],
       ],
     },
     crossword: {
@@ -371,7 +376,7 @@ const en: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic-Tac-Toe on a bamboo board: play against Hop the frog at three levels, or pass the phone and play a friend on the same screen.",
+        "Tic-Tac-Toe on a bamboo board: play against Hop the frog at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You are the bamboo X and Hop plays the orange rings. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
@@ -383,16 +388,19 @@ const en: GuideSet = {
         "If you can't have the centre, take a corner, not an edge.",
         "Always check whether Hop is about to make three in a row before going for your own line.",
         "Make a fork: two lines that both need one more mark. Hop can only block one.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["Can you beat Hop on Hard?", "Hop plays perfectly on Hard, so the best result is a draw. Easy and Medium make mistakes you can punish."],
         ["Can I play with a friend?", "Yes. Choose 2 players and take turns on the same phone or computer."],
         ["Is Tic-Tac-Toe free?", "Yes, it's free in your browser with no download."],
+        ["Can I play Tic-Tac-Toe online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     connect4: {
       intro:
-        "Free online 4 in a Row against Hop the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4.",
+        "Free online 4 in a Row against Hop the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
         "You play the green discs and Hop plays orange. Take turns, one disc each.",
@@ -404,16 +412,19 @@ const en: GuideSet = {
         "Before every move, check whether Hop can win next turn and block it.",
         "Look for threats that sit on top of each other: if you need the same column twice, your opponent may be forced to give you the second spot.",
         "Avoid dropping a disc directly under a square your opponent needs.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["How strong is Hop?", "Easy looks a couple of moves ahead, Medium four, and Hard six, which is a real challenge."],
         ["Can I play 4 in a Row with two players?", "Yes. Choose 2 players and pass the device between turns."],
         ["Is it free?", "Yes. Play free in your browser on phone or computer, no download."],
+        ["Can I play 4 in a Row online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     reversi: {
       intro:
-        "Play Reversi free online against Hop the frog or a friend on the same screen. Place your lily pads to trap Hop's pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why.",
+        "Play Reversi free online against Hop the frog or a friend on the same screen. Place your lily pads to trap Hop's pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "The board has 8×8 water tiles and starts with four discs in the middle, two of each. You play the green lily pads and move first; Hop plays the pink water lilies.",
         "Tap one of the dots to place a disc. The dots show every legal move: a move must trap at least one line of Hop's discs between your new disc and one you already have, across, up and down or diagonally.",
@@ -427,6 +438,7 @@ const en: GuideSet = {
         "Don't flip as many discs as you can early on. Fewer discs often means fewer moves for your opponent, and running out of good moves is how games are lost.",
         "Count your opponent's replies before you move: a move that leaves them only one or two choices is usually a strong one.",
         "Play the edges carefully. A safe edge disc is good, but an edge disc that can be trapped from both sides is a gift.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["What are the rules of Reversi?", "Two players take turns placing discs on an 8×8 board that starts with four discs in the middle. Each move must trap at least one straight line of the opponent's discs between the new disc and another of yours; the trapped discs flip to your colour. If you can't move you pass, and when nobody can move the player with the most discs wins."],
@@ -435,11 +447,13 @@ const en: GuideSet = {
         ["What happens when you can't move in Reversi?", "You pass and your opponent plays again. If neither player can move, the game ends and the discs are counted."],
         ["How strong is Hop?", "Easy makes plenty of mistakes and often gives away corners, Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly."],
         ["Is Reversi free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Can I play Reversi online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     chess: {
       intro:
-        "Play chess online for free against Hop at three strengths, or against a friend on the same screen. Full rules including castling, en passant and promotion.",
+        "Play chess online for free against Hop at three strengths, or against a friend on the same screen. Full rules including castling, en passant and promotion. You can also play chess online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You play white and move first. Tap a piece to see its legal moves, then tap a highlighted square to move.",
         "Each piece moves its own way: pawns forward, knights in an L, bishops diagonally, rooks in straight lines, the queen in any direction and the king one square.",
@@ -452,16 +466,19 @@ const en: GuideSet = {
         "Castle in the first ten moves to keep your king safe.",
         "Before each move, ask what your opponent's last move threatens.",
         "Don't move the same piece twice in the opening without a good reason.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each move has a 90-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["Can I play chess against the computer?", "Yes. Hop plays at Easy, Medium and Hard. Hard searches deeper and doesn't let you undo moves."],
         ["Can two people play on one device?", "Yes. Choose 2 players and the board is shared on one screen."],
         ["Is this chess game free?", "Yes. It's free in your browser with no download or account."],
+        ["Can I play chess online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     checkers: {
       intro:
-        "Play checkers online for free against Hop the frog at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones.",
+        "Play checkers online for free against Hop the frog at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You play the green lily pads at the bottom and move first; Hop plays the dark wood discs. Pieces only ever stand on the water squares.",
         "Tap a piece, then one of the glowing squares, or just drag it. A normal piece (a man) moves one square diagonally forward.",
@@ -476,6 +493,7 @@ const en: GuideSet = {
         "Use the forced-capture rule: offer one piece so Hop must jump, and set up a double jump in return.",
         "When you're ahead, trade pieces one for one. Fewer pieces on the board makes your lead count for more.",
         "Stuck? Press Teach me and Hop highlights a good move and explains why.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["What are the rules of checkers?", "Each player starts with 12 pieces on the dark squares of an 8×8 board. Pieces move one square diagonally forward and capture by jumping over an enemy piece. Captures are compulsory, multi-jumps are allowed, and a piece that reaches the far row becomes a king that can move backwards too. You win when your opponent has no pieces or no legal moves."],
@@ -485,6 +503,8 @@ const en: GuideSet = {
         ["Can I play checkers against the computer?", "Yes. Hop plays at Easy, Medium and Hard. Easy is great for learning, and Hard thinks many moves ahead."],
         ["Can two people play on one device?", "Yes. Choose 2 players and take turns on the same phone, tablet or computer."],
         ["Is this checkers game free?", "Yes. It's free in your browser with no download and no account."],
+        ["Can I play checkers online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     jigsaw: {
@@ -515,7 +535,7 @@ const en: GuideSet = {
     },
     ludo: {
       intro:
-        "Play Ludo free online against Hop the frog and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first.",
+        "Play Ludo free online against Hop the frog and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to play 2 to 4 people on one device. Pick the number of players and press Start.",
         "Tap the die to roll. You need a 6 to bring a token out of your pond onto its start square.",
@@ -529,6 +549,7 @@ const en: GuideSet = {
         "Capturing a token that has gone a long way hurts your rival the most.",
         "Once a token is in your home lane nobody can touch it, so hurry tokens that are in danger and let safe ones wait.",
         "Switch on Teach me and Hop points at a good move each turn and tells you why.",
+        "To play a friend online, open the Online tab, choose Play a friend and pick 2, 3 or 4 players, then send the link. Once a friend has joined you can press Start now with Hop, and Hop fills any empty seats. Quick match pairs you with the next person looking, and if nobody turns up in 20 seconds, Hop takes the seat. Each turn has a 20-second clock.",
       ],
       faq: [
         ["How do you get a token out in Ludo?", "You need to roll a 6. The token moves onto your start square, and because you rolled a 6 you get to roll again."],
@@ -538,11 +559,13 @@ const en: GuideSet = {
         ["How many people can play?", "Two to four. Play against 1, 2 or 3 bots (Hop, Pip the duck and Shelly the turtle), or choose Friends and pass the device around for 2 to 4 players."],
         ["How smart are the bots?", "Easy moves almost at random, Medium plays sensibly with the odd slip, and Hard always looks for captures, safe squares and the quickest way home."],
         ["Is Ludo free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
+        ["Can I play Ludo online with friends?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Up to four people can sit at one table. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
     dominoes: {
       intro:
-        "Play dominoes online for free against Hop the frog. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download.",
+        "Play dominoes online for free against Hop the frog. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download. You can also play dominoes online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You and Hop each get 7 tiles from a double-six set of 28. The rest go face down in the boneyard.",
         "Whoever holds the highest double (6-6, then 5-5…) puts it down first. If nobody has a double, the heaviest tile starts.",
@@ -557,6 +580,7 @@ const en: GuideSet = {
         "If you hold several tiles with the same number, make that number an open end: you can keep answering it.",
         "Watch when Hop draws or passes: he has none of the numbers on the ends at that moment. Leave those numbers open to make him draw again.",
         "Stuck? Press Teach me: Hop highlights a good tile and explains why.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
       ],
       faq: [
         ["How do you play dominoes?", "Each player draws 7 tiles. The highest double starts, then players take turns adding a tile whose number matches an open end of the line. If you can't play you draw from the boneyard (or pass when it's empty). The first player to play all their tiles wins the round and scores the pips left in the opponent's hand."],
@@ -566,6 +590,8 @@ const en: GuideSet = {
         ["How many tiles are in a double-six set?", "28 tiles: every pair of numbers from 0 to 6 appears exactly once, including the seven doubles from 0-0 to 6-6. The whole set holds 168 pips."],
         ["What's the best strategy in dominoes?", "Dump heavy tiles and doubles early, keep a mix of numbers, play toward numbers you hold many of, and remember which numbers your opponent couldn't play on."],
         ["Is this dominoes game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Can I play dominoes online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
+        ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
       ],
     },
   },
