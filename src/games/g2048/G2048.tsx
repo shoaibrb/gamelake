@@ -10,6 +10,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
+import { useClassic } from "../shared/Classic";
 import sh from "../shared/shell.module.css";
 import { canMove, maxTile, move, settle, start, type Dir, type State } from "./engine";
 import { g2048Strings } from "./strings";
@@ -58,6 +59,7 @@ export function G2048({ locale }: { locale: Locale }) {
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const day = useRef<string | null>(null);
   const recorded = useRef(false);
+  const [classic, toggleClassic] = useClassic("2048");
 
   const say = useCallback((m: Mood, q: string) => {
     setMood(m);
@@ -281,6 +283,7 @@ export function G2048({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
+      classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}
       below={
         <div className={sh.controls}>
           {CAN_UNDO[mode] && (
@@ -297,7 +300,7 @@ export function G2048({ locale }: { locale: Locale }) {
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <div
-            className={s.board}
+            className={`${s.board} ${classic ? s.classic : ""}`}
             style={{ width: boardPx, height: boardPx, "--cell": `${cell}px`, "--gap": `${gap}px`, "--n": state.n } as CSSProperties}
             onPointerDown={down}
             onPointerUp={up}

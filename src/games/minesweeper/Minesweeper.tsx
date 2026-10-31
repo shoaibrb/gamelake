@@ -12,6 +12,7 @@ import {
 } from "react";
 import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
+import { ClassicSwitch, LedNumber, PixelText, useClassic } from "../shared/Classic";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
@@ -124,6 +125,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
   const [copied, setCopied] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
+  const [classic, toggleClassic] = useClassic("minesweeper");
+  // classic look: the face button says "oh" while a square is held down
+  const [pressing, setPressing] = useState(false);
 
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -152,6 +156,17 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     requestMusic();
     return () => releaseMusic();
   }, []);
+
+  useEffect(() => {
+    if (!pressing) return;
+    const off = () => setPressing(false);
+    window.addEventListener("pointerup", off);
+    window.addEventListener("pointercancel", off);
+    return () => {
+      window.removeEventListener("pointerup", off);
+      window.removeEventListener("pointercancel", off);
+    };
+  }, [pressing]);
 
   // Timer
   useEffect(() => {
@@ -221,6 +236,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     },
     [mode, resetRound, say, t.noGuess],
   );
+
+  // splashes and ripples belong to the lake; the classic look stays still (the win fireworks stay)
+  const fx = () => (classic ? null : particles.current);
 
   const centerOf = (i: number) => {
     const el = tiles.current[i];
@@ -314,7 +332,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     else sfx.flag();
     haptic(wasFlag ? 8 : [12, 30, 12]);
     const c = centerOf(i);
-    particles.current?.ripple(c.x, c.y, 26, "#FF8A57");
+    fx()?.ripple(c.x, c.y, 26, "#FF8A57");
   };
 
   const doDig = (i: number) => {
@@ -351,8 +369,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         sfx.flag();
         haptic([40, 60, 40]);
         const bc = centerOf(res.boom);
-        particles.current?.splash(bc.x, bc.y, 1.4);
-        particles.current?.ripple(bc.x, bc.y, 70, "#FF8A57");
+        fx()?.splash(bc.x, bc.y, 1.4);
+        fx()?.ripple(bc.x, bc.y, 70, "#FF8A57");
         setShake(true);
         setTimeout(() => setShake(false), 400);
         comboRef.current = 1;
@@ -365,7 +383,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       const bc = centerOf(res.boom);
       sfx.boom();
       haptic([60, 40, 120]);
-      particles.current?.burst(bc.x, bc.y);
+      fx()?.burst(bc.x, bc.y);
       setShake(true);
       setTimeout(() => setShake(false), 520);
       say("lost", false);
@@ -389,12 +407,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     addScore(i, n);
     if (n > 6) {
       sfx.cascade(n);
-      particles.current?.splash(c.x, c.y, 1.6);
-      particles.current?.ripple(c.x, c.y, 60 + Math.min(140, n * 3));
+      fx()?.splash(c.x, c.y, 1.6);
+      fx()?.ripple(c.x, c.y, 60 + Math.min(140, n * 3));
       haptic(18);
     } else {
       sfx.pop(Math.min(8, comboRef.current));
-      particles.current?.splash(c.x, c.y, 0.7);
+      fx()?.splash(c.x, c.y, 0.7);
       haptic(6);
     }
 
@@ -473,6 +491,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const onDown = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button === 2) return;
     unlock();
+    if (board.status !== "won" && board.status !== "lost" && !board.cells[i].open) setPressing(true);
     press.current.fired = false;
     press.current.x = e.clientX;
     press.current.y = e.clientY;
@@ -580,7 +599,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   );
 
   return (
-    <div className={s.root}>
+    <div className={`${s.root} ${classic ? s.classic : ""}`}>
       <LilyDefs />
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
@@ -687,20 +706,58 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- The lake ---- */}
       <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        <div
-          className={`${s.water} ${s.scene}`}
-          style={
-            { "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties
-          }
-          aria-hidden="true"
-        >
-          <span className={s.caustics} />
-          <span className={s.caustics2} />
-          <span className={s.waves} />
-        </div>
-        <div className={s.progress} aria-hidden="true">
-          <span style={{ width: `${progress}%` }} />
-        </div>
+        {classic ? (
+          <div className={`${s.water} ${s.cDesk}`} aria-hidden="true" />
+        ) : (
+          <>
+            <div
+              className={`${s.water} ${s.scene}`}
+              style={
+                { "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties
+              }
+              aria-hidden="true"
+            >
+              <span className={s.caustics} />
+              <span className={s.caustics2} />
+              <span className={s.waves} />
+            </div>
+            <div className={s.progress} aria-hidden="true">
+              <span style={{ width: `${progress}%` }} />
+            </div>
+          </>
+        )}
+        {/* Classic look: a grey window with LED counters and a face button; otherwise these wrappers vanish */}
+        <div className={classic ? s.cWin : s.cNone}>
+        {classic && (
+          <div className={s.cHead}>
+            <span className={s.cLed} title={t.mines}>
+              <LedNumber value={minesLeft} />
+            </span>
+            <button
+              type="button"
+              className={s.cFace}
+              onClick={() => newGame()}
+              aria-label={t.newGame}
+              title={t.newGame}
+            >
+              <ClassicFace
+                look={
+                  board.status === "won"
+                    ? "cool"
+                    : board.status === "lost"
+                      ? "dead"
+                      : pressing
+                        ? "oh"
+                        : "smile"
+                }
+              />
+            </button>
+            <span className={s.cLed} title={t.time}>
+              <LedNumber value={elapsed} />
+            </span>
+          </div>
+        )}
+        <div className={classic ? s.cWell : s.cNone}>
         <div
           className={s.board}
           style={
@@ -725,6 +782,16 @@ export function Minesweeper({ locale }: { locale: Locale }) {
               : cell.flag
                 ? "flag"
                 : "pad";
+            const over = board.status === "lost";
+            const cState = !cell.open
+              ? over && cell.flag && !cell.mine
+                ? "down"
+                : "up"
+              : cell.mine && cell.flag && over
+                ? "up"
+                : boom === i
+                  ? "boom"
+                  : "down";
             const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
             return (
               <button
@@ -747,6 +814,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     : undefined
                 }
                 data-state={state}
+                data-c={classic ? cState : undefined}
                 data-n={cell.open ? cell.adj : undefined}
                 data-alt={
                   (Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1
@@ -769,6 +837,24 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   doFlag(i);
                 }}
               >
+                {classic ? (
+                  <>
+                    {cell.flag && (!cell.open || cell.mine) && (
+                      <span className={s.cIcon}>
+                        {over && !cell.mine ? <ClassicMine crossed /> : <ClassicFlag />}
+                      </span>
+                    )}
+                    {cell.open && cell.mine && !cell.flag && (
+                      <span className={s.cIcon}>
+                        <ClassicMine />
+                      </span>
+                    )}
+                    {cell.open && !cell.mine && cell.adj > 0 && (
+                      <PixelText text={String(cell.adj)} className={s.cNum} />
+                    )}
+                  </>
+                ) : (
+                  <>
                 {(!cell.open || !cell.mine) && (
                   <svg
                     className={`${s.pad} ${cell.open ? s.padGone : ""}`}
@@ -796,9 +882,13 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     <Puffer angry={boom === i} />
                   </span>
                 )}
+                  </>
+                )}
               </button>
             );
           })}
+        </div>
+        </div>
         </div>
         <Particles ref={particles} />
         <div className={s.popups} aria-hidden="true">
@@ -1011,6 +1101,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             : t.hint}
         </p>
         <div className={s.audio}>
+          <ClassicSwitch locale={locale} on={classic} onToggle={toggleClassic} />
           <button
             type="button"
             className={s.icon}
@@ -1329,6 +1420,62 @@ function Lotus() {
         fill="none"
       />
       <circle cx="20" cy="24" r="2.4" fill="#FFC93C" />
+    </svg>
+  );
+}
+
+/* ---------- Classic look drawings (our own simple SVGs) ---------- */
+
+/** The round restart button's face: smiling, "oh" while a square is held, shades on a win, dazed on a loss. */
+function ClassicFace({ look }: { look: "smile" | "oh" | "cool" | "dead" }) {
+  return (
+    <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" fill="#ffd400" stroke="#000" strokeWidth="1.2" />
+      {look === "cool" ? (
+        <>
+          <path d="M3.4 9.2 H20.6" stroke="#000" strokeWidth="1.3" />
+          <path d="M5.2 9 H10.8 L10.2 12.6 Q7.8 14 5.8 12.6 Z M13.2 9 H18.8 L18.2 12.6 Q15.8 14 13.8 12.6 Z" fill="#000" />
+        </>
+      ) : look === "dead" ? (
+        <path d="M6.6 7.6 L9.8 10.8 M9.8 7.6 L6.6 10.8 M14.2 7.6 L17.4 10.8 M17.4 7.6 L14.2 10.8" stroke="#000" strokeWidth="1.4" strokeLinecap="square" />
+      ) : (
+        <>
+          <rect x="7.2" y="7.6" width="2.4" height="2.8" fill="#000" />
+          <rect x="14.4" y="7.6" width="2.4" height="2.8" fill="#000" />
+        </>
+      )}
+      {look === "oh" ? (
+        <ellipse cx="12" cy="16.2" rx="2.2" ry="2.6" fill="#000" />
+      ) : look === "dead" ? (
+        <path d="M7.6 17.6 Q12 13.4 16.4 17.6" fill="none" stroke="#000" strokeWidth="1.5" />
+      ) : (
+        <path d="M7 14.4 Q12 19.4 17 14.4" fill="none" stroke="#000" strokeWidth="1.5" />
+      )}
+    </svg>
+  );
+}
+
+/** A black round mine with eight spikes and a white glint; crossed out when it marks a wrong flag. */
+function ClassicMine({ crossed }: { crossed?: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true">
+      <path d="M8 1.5 V14.5 M1.5 8 H14.5" stroke="#000" strokeWidth="1.3" />
+      <path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" stroke="#000" strokeWidth="1.4" />
+      <circle cx="8" cy="8" r="4.6" fill="#000" />
+      <rect x="5.5" y="5.5" width="2" height="2" fill="#fff" />
+      {crossed && <path d="M2 2 L14 14 M14 2 L2 14" stroke="#e00000" strokeWidth="1.6" />}
+    </svg>
+  );
+}
+
+/** A red pennant on a thin black pole with a stepped base. */
+function ClassicFlag() {
+  return (
+    <svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true">
+      <path d="M9.6 2.4 V9 L3.6 5.7 Z" fill="#e00000" />
+      <rect x="8.6" y="2.4" width="1.4" height="9" fill="#000" />
+      <rect x="6" y="10.8" width="6.6" height="1.4" fill="#000" />
+      <rect x="4.4" y="12" width="9.8" height="1.8" fill="#000" />
     </svg>
   );
 }

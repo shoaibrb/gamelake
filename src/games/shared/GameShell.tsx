@@ -72,7 +72,7 @@ type Props = {
   /** "Teach me": Hop's explanation of the move he's highlighting, shown right under the lake. */
   lesson?: string | null;
   /** Classic games: the "Classic look" switch (retro skin). */
-  classic?: { on: boolean; onToggle: () => void };
+  classic?: { on: boolean; onToggle: () => void; bg?: string };
 };
 
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
@@ -162,16 +162,21 @@ export function GameShell(p: Props) {
 
       <div
         ref={p.stageRef}
-        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}
+        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""} ${p.classic?.on ? s.stageClassic : ""}`}
       >
-        <div
-          className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
-          aria-hidden="true"
-        >
-          <span className={ms.waves} />
-        </div>
-        {p.progress !== undefined && (
+        {p.classic?.on ? (
+          // classic look: a plain retro backdrop instead of the painted lake
+          <div className={ms.water} style={{ background: p.classic.bg ?? "#c0c0c0" }} aria-hidden="true" />
+        ) : (
+          <div
+            className={`${ms.water} ${ms.scene}`}
+            style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
+            aria-hidden="true"
+          >
+            <span className={ms.waves} />
+          </div>
+        )}
+        {p.progress !== undefined && !p.classic?.on && (
           <div className={ms.progress} aria-hidden="true">
             <span style={{ width: `${p.progress}%` }} />
           </div>
