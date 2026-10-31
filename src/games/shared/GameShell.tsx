@@ -129,6 +129,17 @@ export function GameShell(p: Props) {
   }, [lesson]);
   const achNames = retentionStrings[p.locale].ach.items;
 
+  // on a phone the mode row scrolls sideways: keep the chosen mode in view
+  const segRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const seg = segRef.current;
+    const on = seg?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!seg || !on || seg.scrollWidth <= seg.clientWidth) return;
+    const left = on.getBoundingClientRect().left - seg.getBoundingClientRect().left + seg.scrollLeft;
+    if (left < seg.scrollLeft || left + on.offsetWidth > seg.scrollLeft + seg.clientWidth)
+      seg.scrollTo({ left: left - 8, behavior: "smooth" });
+  }, [p.mode, p.modes.length]);
+
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
@@ -142,7 +153,7 @@ export function GameShell(p: Props) {
   return (
     <div className={`${ms.root} ${s.root}`}>
       <div className={ms.top}>
-        <div className={ms.seg} role="group" aria-label={t.difficulty}>
+        <div ref={segRef} className={ms.seg} role="group" aria-label={t.difficulty}>
           {p.modes.map((m) => (
             <button
               key={m.id}

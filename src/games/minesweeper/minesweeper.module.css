@@ -541,6 +541,7 @@
 @media (max-width: 640px) {
   /* one row of modes that scrolls sideways, instead of wrapping into the corner buttons */
   .seg {
+    position: relative;
     max-width: 100%;
     overflow-x: auto;
     scrollbar-width: none;

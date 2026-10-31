@@ -36,9 +36,9 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
 
   if (phase === "idle")
     return (
-      <div className={ms.end} role="dialog" aria-label={title}>
+      <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={title}>
         <div className={`${ms.card} ${o.card}`}>
-          <Mascot mood="happy" size={84} />
+          <Mascot mood="happy" size={72} />
           <h2 className={o.title}>{picking ? t.seatsTitle : title}</h2>
           {!picking && intro && <p className={ms.endBody}>{intro}</p>}
           {problem && (
@@ -112,9 +112,9 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
   const big = !!view && view.size > 2;
 
   return (
-    <div className={ms.end} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
+    <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
       <div className={`${ms.card} ${o.card}`}>
-        <Mascot mood="think" size={84} />
+        <Mascot mood="think" size={72} />
         {friend ? (
           <>
             <h2 className={o.title}>{t.inviteTitle}</h2>

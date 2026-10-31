@@ -386,3 +386,22 @@
   border-radius: inherit;
   transition: width 0.3s ease-out;
 }
+
+/* On phones the end card covers the whole screen; the online cards stay over the board instead,
+   so the mode tabs above stay usable (switch back to Hop without pressing Cancel). */
+@media (max-width: 640px) {
+  .onBoard {
+    position: absolute;
+    inset: 0;
+    padding: 8px;
+    z-index: 6;
+  }
+  .onBoard .card {
+    padding: 14px 14px 12px;
+    gap: 8px;
+  }
+  .onBoard .title {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}
