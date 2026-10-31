@@ -296,6 +296,31 @@ const es: GuideSet = {
         ["¿Pueden jugar las personas daltónicas?", "Sí. Cada color de burbuja lleva además su propio símbolo, así que puedes juntarlas por la forma."],
       ],
     },
+    watersort: {
+      intro:
+        "Juega gratis a ordenar colores online: vierte agua de colores entre frascos de cristal hasta que cada frasco tenga un solo color. Un puzle tranquilo tipo water sort con cientos de niveles, un reto diario, un frasco extra cuando lo necesites y un botón Enséñame que te muestra el siguiente vertido. Sin descargas y pensado para el móvil.",
+      howTo: [
+        "Toca un frasco para levantarlo y luego toca otro para verter en él.",
+        "El agua solo cae sobre el mismo color o en un frasco vacío. Todas las capas del color de arriba se vierten juntas, tantas como quepan.",
+        "Cada frasco tiene 4 capas. Un frasco lleno de un solo color recibe un tapón de nenúfar y queda terminado.",
+        "Pon cada color en su propio frasco para ganar. Con menos vertidos ganas más estrellas: iguala la mejor jugada de Hop (el par) para conseguir tres.",
+        "Fácil tiene de 4 a 5 colores, Medio de 7 a 8 y Difícil de 10 a 12. Puedes deshacer algunos vertidos y, en Fácil y Medio, añadir un frasco vacío extra por nivel. El reto diario es el mismo para todos.",
+      ],
+      tips: [
+        "Mantén al menos un frasco vacío todo el tiempo que puedas. Es tu mejor herramienta para sacar un color enterrado.",
+        "Termina un frasco cuando puedas: un frasco lleno ya no estorba.",
+        "Antes de verter en un frasco vacío, mira qué color quedará al descubierto debajo y asegúrate de que tenga adónde ir.",
+        "No repartas un color entre dos frascos si no hace falta: juntarlo después cuesta vertidos.",
+        "¿Atascado? Toca Enséñame: Hop calcula una jugada ganadora y te explica el siguiente vertido con palabras sencillas.",
+      ],
+      faq: [
+        ["¿Cómo se juega a ordenar colores?", "Toca un frasco y luego otro para verter el agua del primero en el segundo. El agua solo puede caer sobre el mismo color o en un frasco vacío. Ganas cuando cada color está en su propio frasco."],
+        ["¿Todos los niveles tienen solución?", "Sí. Un solucionador comprueba cada nivel antes de que lo juegues y descarta los que son demasiado fáciles. El par es el número de vertidos de su mejor solución."],
+        ["¿Qué hago si me atasco?", "Deshaz algunos vertidos, añade el frasco extra en Fácil y Medio o reinicia el nivel. Enséñame siempre te muestra un vertido que todavía lleva a la victoria, o te avisa si desde ahí ya no hay solución."],
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+        ["¿Pueden jugar las personas daltónicas?", "Sí. Cada color lleva también su propio símbolo (corazón, estrella, gota, hoja, luna y más) en cada capa, así que puedes ordenar por forma."],
+      ],
+    },
     snake: {
       intro:
         "El clásico juego de la serpiente, Snake, sobre un lago pintado. Guía a la serpiente, come manzanas, bayas y flores de loto doradas, y crece todo lo que puedas sin morderte la cola.",

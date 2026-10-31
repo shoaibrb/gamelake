@@ -296,6 +296,31 @@ const pt: GuideSet = {
         ["Daltônicos conseguem jogar?", "Sim. Cada cor de bolinha também tem seu próprio símbolo, então dá para combinar pela forma."],
       ],
     },
+    watersort: {
+      intro:
+        "Jogue Water Sort grátis online: despeje água colorida entre potes de vidro até cada pote ter uma só cor. Um jogo de ordenar cores tranquilo com centenas de fases, um desafio diário, um pote extra quando precisar e um botão Me ensina que mostra o próximo despejo. Sem download, feito para o celular.",
+      howTo: [
+        "Toque em um pote para pegá-lo e depois toque em outro para despejar nele.",
+        "A água só cai sobre a mesma cor ou em um pote vazio. Todas as camadas da cor de cima são despejadas juntas, quantas couberem.",
+        "Cada pote tem 4 camadas. Um pote cheio de uma só cor ganha uma tampa de vitória-régia e fica pronto.",
+        "Coloque cada cor no seu próprio pote para vencer. Menos despejos dão mais estrelas: iguale a melhor linha do Hop (o par) para ganhar três.",
+        "Fácil tem de 4 a 5 cores, Médio de 7 a 8 e Difícil de 10 a 12. Dá para desfazer alguns despejos e, no Fácil e no Médio, adicionar um pote vazio extra por fase. O desafio diário é igual para todos.",
+      ],
+      tips: [
+        "Mantenha pelo menos um pote vazio pelo máximo de tempo possível. Ele é sua melhor ferramenta para liberar uma cor enterrada.",
+        "Termine um pote sempre que puder: um pote cheio sai do seu caminho.",
+        "Antes de despejar em um pote vazio, veja qual cor vai aparecer embaixo e garanta que ela tenha para onde ir.",
+        "Não divida uma cor entre dois potes sem necessidade: juntar depois custa despejos.",
+        "Travou? Toque em Me ensina: o Hop calcula uma linha vencedora e explica o próximo despejo em palavras simples.",
+      ],
+      faq: [
+        ["Como se joga Water Sort?", "Toque em um pote e depois em outro para despejar a água do primeiro no segundo. A água só cai sobre a mesma cor ou em um pote vazio. Você vence quando cada cor está no seu próprio pote."],
+        ["Todas as fases têm solução?", "Sim. Um solucionador confere cada fase antes de você jogar e descarta as fáceis demais. O par é o número de despejos da melhor solução dele."],
+        ["O que fazer quando eu travar?", "Desfaça alguns despejos, adicione o pote extra no Fácil e no Médio ou recomece a fase. O Me ensina sempre mostra um despejo que ainda leva à vitória, ou avisa se dali não há mais solução."],
+        ["Water Sort é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["Daltônicos conseguem jogar?", "Sim. Cada cor também tem o seu símbolo (coração, estrela, gota, folha, lua e mais) em cada camada, então dá para ordenar pela forma."],
+      ],
+    },
     snake: {
       intro:
         "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",

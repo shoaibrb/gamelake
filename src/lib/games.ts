@@ -21,7 +21,8 @@ export type GameArt =
   | "jigsaw"
   | "wordguess"
   | "reversi"
-  | "ludo";
+  | "ludo"
+  | "watersort";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -267,6 +268,22 @@ export const games: Game[] = [
       tr: "Nişan al, sektir, aynı renkten üçünü patlat.",
       fr: "Visez, rebondissez, éclatez trois bulles pareilles.",
       de: "Zielen, abprallen, drei gleiche platzen lassen.",
+    },
+  },
+  {
+    id: "watersort",
+    art: "watersort",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Water Sort", es: "Ordenar colores", pt: "Water Sort", tr: "Su Sıralama", fr: "Water Sort", de: "Water Sort" },
+    slug: { en: "water-sort", es: "ordenar-colores", pt: "water-sort", tr: "water-sort", fr: "water-sort", de: "water-sort" },
+    blurb: {
+      en: "Pour coloured water until every jar is one colour.",
+      es: "Vierte agua de colores hasta que cada frasco sea de un color.",
+      pt: "Despeje água colorida até cada pote ter uma só cor.",
+      tr: "Her kavanoz tek renk olana kadar renkli suyu dök.",
+      fr: "Versez l'eau colorée jusqu'à un bocal par couleur.",
+      de: "Gieß farbiges Wasser, bis jedes Glas einfarbig ist.",
     },
   },
   {

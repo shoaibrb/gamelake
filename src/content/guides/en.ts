@@ -297,6 +297,31 @@ const en: GuideSet = {
         ["Can colour-blind players play?", "Yes. Every bubble colour also carries its own symbol, so you can match bubbles by shape."],
       ],
     },
+    watersort: {
+      intro:
+        "Play Water Sort free online: pour coloured water between glass jars until every jar holds a single colour. A calm sorting puzzle with hundreds of levels, a Daily puzzle, an extra jar when you need one and a Teach me button that shows the next pour. No download, made for phones.",
+      howTo: [
+        "Tap a jar to pick it up, then tap another jar to pour into it.",
+        "Water only pours onto the same colour or into an empty jar. All the layers of the top colour pour together, as many as fit.",
+        "Each jar holds 4 layers. A jar full of one colour gets a lily cork and is done.",
+        "Sort every colour into its own jar to win. Fewer pours earn more stars: match Hop's best line (par) for three.",
+        "Easy has 4 to 5 colours, Medium 7 to 8 and Hard 10 to 12. Undo a few pours, or on Easy and Medium add one extra empty jar per level. The Daily is the same puzzle for everyone.",
+      ],
+      tips: [
+        "Keep at least one jar empty as long as you can. An empty jar is your most useful tool for digging out a buried colour.",
+        "Finish a jar when you can: a full jar is out of your way and frees your attention for the rest.",
+        "Before pouring into an empty jar, check which colour you'll uncover underneath, and make sure it has somewhere to go.",
+        "Don't split a colour across two jars unless you have to. Gathering it in one place takes extra pours later.",
+        "Stuck? Tap Teach me: Hop works out a winning line and explains the next pour in plain words.",
+      ],
+      faq: [
+        ["How do you play Water Sort?", "Tap one jar, then another, to pour water from the first into the second. Water can only go onto the same colour or into an empty jar. Win by getting every colour into its own jar."],
+        ["Is every Water Sort level solvable?", "Yes. Every level is checked by a solver before you play it, and levels that are too easy are thrown away. Par is the number of pours in the solver's best line."],
+        ["What do I do when I'm stuck in Water Sort?", "Undo a few pours, add the extra jar on Easy and Medium, or restart the level. Teach me always shows a pour that still leads to a win, or tells you if there is no winning line from where you are."],
+        ["Is Water Sort free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Can colour-blind players play Water Sort?", "Yes. Every colour also has its own symbol (heart, star, drop, leaf, moon and more) on each layer, so you can sort by shape."],
+      ],
+    },
     snake: {
       intro:
         "The classic Snake game on a painted lake. Steer the snake, eat apples, berries and golden lotus flowers, and grow as long as you can without biting your own tail.",

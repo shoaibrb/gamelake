@@ -22,6 +22,7 @@ import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
 import { WordGuess } from "@/games/wordguess/WordGuess";
 import { Reversi } from "@/games/reversi/Reversi";
 import { Ludo } from "@/games/ludo/Ludo";
+import { WaterSort } from "@/games/watersort/WaterSort";
 import { GameArt } from "./GameArt";
 import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
@@ -171,6 +172,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <G2048 locale={locale} />
                 ) : game.id === "bubbleshooter" ? (
                   <BubbleShooter locale={locale} />
+                ) : game.id === "watersort" ? (
+                  <WaterSort locale={locale} />
                 ) : game.id === "blockpuzzle" ? (
                   <BlockPuzzle locale={locale} />
                 ) : game.id === "battleship" ? (
