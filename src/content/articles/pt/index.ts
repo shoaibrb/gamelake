@@ -1,5 +1,10 @@
 import type { TranslatedArticle } from "../types";
+import bestStartingWords from "./best-starting-words";
+import blockPuzzleTips from "./block-puzzle-tips";
+import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
+import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
+import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -43,4 +48,9 @@ export const translations: TranslatedArticle[] = [
   howToWinAtReversi,
   howToWinSolitaire,
   sudokuWhenStuck,
+  bestStartingWords,
+  blockPuzzleTips,
+  bubbleShooterTips,
+  howToDoAJigsawPuzzleFaster,
+  waterSortPuzzleTips,
 ];
