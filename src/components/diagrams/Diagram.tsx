@@ -1,7 +1,11 @@
 import type {
+  BlocksDiagram,
+  BubbleDiagram,
+  CheckersDiagram,
   ChessDiagram,
   Connect4Diagram,
   DiagramSpec,
+  JigsawDiagram,
   MinesDiagram,
   SolitaireDiagram,
   SudokuDiagram,
@@ -1083,6 +1087,733 @@ function Connect4({ d, alt }: { d: Connect4Diagram; alt: string }) {
   );
 }
 
+/* ---------------- Checkers ---------------- */
+
+const sqOf = (k: string) => k.split(",").map(Number) as [number, number];
+
+function CheckersPiece({ cx, cy, ch }: { cx: number; cy: number; ch: string }) {
+  const green = ch === "g" || ch === "G";
+  const king = ch === "G" || ch === "W";
+  const rim = green ? "#2f8a3a" : "#3d210c";
+  return (
+    <g>
+      <circle cx={cx} cy={cy + 2.5} r={16} fill={C.ink} opacity={0.35} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={16}
+        fill={green ? "#6cc24a" : "#6e3f1d"}
+        stroke={rim}
+        strokeWidth={2.5}
+      />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={10.5}
+        fill="none"
+        stroke={rim}
+        strokeOpacity={0.55}
+        strokeWidth={1.8}
+      />
+      {king && (
+        <path
+          d={`M${cx - 9} ${cy + 5} L${cx - 10} ${cy - 5} L${cx - 4.5} ${cy - 0.5} L${cx} ${cy - 8} L${cx + 4.5} ${cy - 0.5} L${cx + 10} ${cy - 5} L${cx + 9} ${cy + 5} Z`}
+          fill="#ffc93c"
+          stroke={C.ink}
+          strokeWidth={1.4}
+          strokeLinejoin="round"
+        />
+      )}
+    </g>
+  );
+}
+
+function Checkers({ d, alt }: { d: CheckersDiagram; alt: string }) {
+  const S = 42;
+  const m = 8;
+  const top = d.sides ? 26 : m;
+  const w = m * 2 + 8 * S;
+  const h = top + 8 * S + (d.sides ? 26 : m);
+  const ctr = (k: string) => {
+    const [r, c] = sqOf(k);
+    return { x: m + c * S + S / 2, y: top + r * S + S / 2 };
+  };
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={420}>
+      <rect
+        x={m - 5}
+        y={top - 5}
+        width={8 * S + 10}
+        height={8 * S + 10}
+        rx={8}
+        fill="#6b4220"
+      />
+      {Array.from({ length: 64 }, (_, i) => {
+        const r = Math.floor(i / 8);
+        const c = i % 8;
+        return (
+          <rect
+            key={i}
+            x={m + c * S}
+            y={top + r * S}
+            width={S}
+            height={S}
+            fill={(r + c) % 2 ? "#17707f" : "#d2a46b"}
+          />
+        );
+      })}
+      {(d.highlight ?? []).map((k) => {
+        const [r, c] = sqOf(k);
+        return (
+          <rect
+            key={k}
+            x={m + c * S + 2}
+            y={top + r * S + 2}
+            width={S - 4}
+            height={S - 4}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={4}
+          />
+        );
+      })}
+      {d.rows.map((row, r) =>
+        row
+          .split("")
+          .map((ch, c) =>
+            ch === "." ? null : (
+              <CheckersPiece
+                key={`${r},${c}`}
+                cx={m + c * S + S / 2}
+                cy={top + r * S + S / 2}
+                ch={ch}
+              />
+            ),
+          ),
+      )}
+      {(d.must ?? []).map((k) => {
+        const p = ctr(k);
+        return (
+          <circle
+            key={k}
+            cx={p.x}
+            cy={p.y}
+            r={19.5}
+            fill="none"
+            stroke="#ff8a3c"
+            strokeWidth={3}
+            strokeDasharray="5 4"
+          />
+        );
+      })}
+      {(d.captures ?? []).map((k) => {
+        const p = ctr(k);
+        return (
+          <circle
+            key={k}
+            cx={p.x}
+            cy={p.y}
+            r={19}
+            fill="none"
+            stroke={C.orange}
+            strokeWidth={4}
+          />
+        );
+      })}
+      {(d.dots ?? []).map((k) => {
+        const p = ctr(k);
+        return (
+          <circle
+            key={k}
+            cx={p.x}
+            cy={p.y}
+            r={7}
+            fill={C.lime}
+            stroke={C.ink}
+            strokeWidth={1.5}
+          />
+        );
+      })}
+      {(d.crosses ?? []).map((k) => {
+        const p = ctr(k);
+        return (
+          <g key={k} stroke={C.orange} strokeWidth={5} strokeLinecap="round">
+            <line x1={p.x - 9} y1={p.y - 9} x2={p.x + 9} y2={p.y + 9} />
+            <line x1={p.x + 9} y1={p.y - 9} x2={p.x - 9} y2={p.y + 9} />
+          </g>
+        );
+      })}
+      {(d.paths ?? []).map((path) =>
+        path.slice(1).map((k, i) => {
+          const a = ctr(path[i]);
+          const b = ctr(k);
+          const len = Math.hypot(b.x - a.x, b.y - a.y);
+          const s0 = 8 / len;
+          const s1 = (len - 6) / len;
+          return (
+            <Arrow
+              key={path.join("-") + i}
+              x1={a.x + (b.x - a.x) * s0}
+              y1={a.y + (b.y - a.y) * s0}
+              x2={a.x + (b.x - a.x) * s1}
+              y2={a.y + (b.y - a.y) * s1}
+              color={C.lime}
+              width={4.5}
+            />
+          );
+        }),
+      )}
+      {d.sides && (
+        <g fontSize={13} fontWeight={800} textAnchor="middle">
+          <text x={w / 2} y={16} fill={C.muted}>
+            Wood (Hop) moves down the board
+          </text>
+          <text x={w / 2} y={h - 7} fill={C.padLight}>
+            Green (you) moves up and goes first
+          </text>
+        </g>
+      )}
+    </Svg>
+  );
+}
+
+/* ---------------- Bubble Shooter ---------------- */
+
+const BUBBLE = [
+  { fill: "#FF7AA8", dark: "#C2275F" },
+  { fill: "#FFC93C", dark: "#C98A00" },
+  { fill: "#86D94A", dark: "#3E8A17" },
+  { fill: "#3D8BFF", dark: "#1546A8" },
+  { fill: "#A673FF", dark: "#5A2DB0" },
+  { fill: "#FF6B2C", dark: "#B23A06" },
+];
+
+function BubbleBall({
+  x,
+  y,
+  r,
+  ch,
+}: {
+  x: number;
+  y: number;
+  r: number;
+  ch: string;
+}) {
+  const col = BUBBLE["abcdef".indexOf(ch)] ?? BUBBLE[0];
+  return (
+    <g>
+      <circle
+        cx={x}
+        cy={y}
+        r={r * 0.93}
+        fill={col.fill}
+        stroke={col.dark}
+        strokeWidth={r * 0.12}
+      />
+      <ellipse
+        cx={x - r * 0.3}
+        cy={y - r * 0.35}
+        rx={r * 0.3}
+        ry={r * 0.18}
+        fill="#ffffff"
+        opacity={0.55}
+      />
+    </g>
+  );
+}
+
+function Bubble({ d, alt }: { d: BubbleDiagram; alt: string }) {
+  const U = 15; // px per bubble radius
+  const depth = d.depth ?? 11;
+  const RH = Math.sqrt(3);
+  const lineY = 1 + (depth - 1) * RH + 1;
+  const H = lineY + 4.6;
+  const launch = { x: 9, y: H - 2.3 };
+  const cell = (k: string) => {
+    const [r, c] = sqOf(k);
+    return { x: 1 + 2 * c + (r % 2 ? 1 : 0), y: 1 + r * RH };
+  };
+  const px = (v: number) => v * U;
+  let aim: { x: number; y: number }[] = [];
+  if (d.target) {
+    const t = cell(d.target);
+    if (d.bounce) {
+      const wall = d.bounce === "left" ? 1 : 17;
+      const mx = 2 * wall - t.x;
+      const k = (launch.x - wall) / (launch.x - mx);
+      aim = [launch, { x: wall, y: launch.y + k * (t.y - launch.y) }, t];
+    } else aim = [launch, t];
+  }
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${px(18)} ${px(H)}`} maxWidth={300}>
+      <rect width={px(18)} height={px(H)} rx={14} fill={C.water} />
+      <rect width={px(18)} height={5} fill="#6b4a22" />
+      <line
+        x1={0}
+        y1={px(lineY)}
+        x2={px(18)}
+        y2={px(lineY)}
+        stroke={C.orange}
+        strokeWidth={2.5}
+        strokeDasharray="8 6"
+        opacity={0.8}
+      />
+      {d.rows.map((row, r) =>
+        row.split("").map((ch, c) => {
+          if (ch === ".") return null;
+          const p = cell(`${r},${c}`);
+          return (
+            <BubbleBall
+              key={`${r},${c}`}
+              x={px(p.x)}
+              y={px(p.y)}
+              r={U}
+              ch={ch}
+            />
+          );
+        }),
+      )}
+      {aim.length > 1 && (
+        <polyline
+          points={aim.map((p) => `${px(p.x)},${px(p.y)}`).join(" ")}
+          fill="none"
+          stroke={C.text}
+          strokeWidth={3}
+          strokeDasharray="2 7"
+          strokeLinecap="round"
+        />
+      )}
+      {d.target && (
+        <BubbleBall
+          x={px(cell(d.target).x)}
+          y={px(cell(d.target).y)}
+          r={U}
+          ch={d.shooter}
+        />
+      )}
+      {d.target && (
+        <circle
+          cx={px(cell(d.target).x)}
+          cy={px(cell(d.target).y)}
+          r={U * 1.05}
+          fill="none"
+          stroke={C.text}
+          strokeWidth={2.5}
+          strokeDasharray="4 4"
+        />
+      )}
+      {(d.pop ?? []).map((k) => {
+        const p = cell(k);
+        return (
+          <circle
+            key={k}
+            cx={px(p.x)}
+            cy={px(p.y)}
+            r={U * 1.02}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={3.5}
+          />
+        );
+      })}
+      {(d.fall ?? []).map((k) => {
+        const p = cell(k);
+        return (
+          <circle
+            key={k}
+            cx={px(p.x)}
+            cy={px(p.y)}
+            r={U * 1.02}
+            fill="none"
+            stroke={C.orange}
+            strokeWidth={3}
+            strokeDasharray="5 4"
+          />
+        );
+      })}
+      <ellipse
+        cx={px(launch.x)}
+        cy={px(launch.y + 1.1)}
+        rx={px(2.2)}
+        ry={px(0.7)}
+        fill="#3f8c1e"
+      />
+      <BubbleBall x={px(launch.x)} y={px(launch.y)} r={U} ch={d.shooter} />
+      {d.next && (
+        <BubbleBall
+          x={px(launch.x + 3.9)}
+          y={px(launch.y + 0.7)}
+          r={U * 0.7}
+          ch={d.next}
+        />
+      )}
+    </Svg>
+  );
+}
+
+/* ---------------- Block Puzzle ---------------- */
+
+const BLOCK = [
+  "#9bd43a",
+  "#1fc2b1",
+  "#ff8a3d",
+  "#ffc93c",
+  "#ff7aa8",
+  "#8c7bff",
+];
+
+function Block({
+  x,
+  y,
+  s,
+  fill,
+}: {
+  x: number;
+  y: number;
+  s: number;
+  fill: string;
+}) {
+  return (
+    <g>
+      <rect
+        x={x + 1.5}
+        y={y + 1.5}
+        width={s - 3}
+        height={s - 3}
+        rx={s * 0.16}
+        fill={fill}
+        stroke={C.ink}
+        strokeOpacity={0.3}
+        strokeWidth={1.5}
+      />
+      <rect
+        x={x + s * 0.22}
+        y={y + s * 0.18}
+        width={s * 0.4}
+        height={s * 0.12}
+        rx={s * 0.06}
+        fill="#ffffff"
+        opacity={0.35}
+      />
+    </g>
+  );
+}
+
+function Blocks({ d, alt }: { d: BlocksDiagram; alt: string }) {
+  const S = 34;
+  const m = 8;
+  const board = 9 * S;
+  const tray = d.tray ?? [];
+  const TS = 16;
+  const trayH = tray.length
+    ? Math.max(...tray.map((p) => p.length)) * TS + 24
+    : 0;
+  const w = board + m * 2;
+  const h = board + m * 2 + trayH;
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={360}>
+      <rect
+        x={m - 5}
+        y={m - 5}
+        width={board + 10}
+        height={board + 10}
+        rx={10}
+        fill={C.deep}
+      />
+      {d.rows.map((row, r) =>
+        row.split("").map((ch, c) => {
+          const x = m + c * S;
+          const y = m + r * S;
+          const k = `${r},${c}`;
+          if (ch === "." || ch === "h" || ch === "o")
+            return (
+              <g key={k}>
+                <rect
+                  x={x + 1.5}
+                  y={y + 1.5}
+                  width={S - 3}
+                  height={S - 3}
+                  rx={5}
+                  fill={ch === "o" ? "#2a8f99" : C.ink}
+                  opacity={ch === "o" ? 0.75 : 0.55}
+                />
+                {ch === "h" && (
+                  <rect
+                    x={x + 3.5}
+                    y={y + 3.5}
+                    width={S - 7}
+                    height={S - 7}
+                    rx={5}
+                    fill="none"
+                    stroke={C.orange}
+                    strokeWidth={3.5}
+                  />
+                )}
+              </g>
+            );
+          const n = Number(ch);
+          const fill =
+            ch === "p"
+              ? C.lime
+              : ch === "c"
+                ? C.cream
+                : BLOCK[(n >= 1 && n <= 6 ? n : 2) - 1];
+          return (
+            <g key={k}>
+              <Block x={x} y={y} s={S} fill={fill} />
+              {ch === "p" && (
+                <rect
+                  x={x + 4}
+                  y={y + 4}
+                  width={S - 8}
+                  height={S - 8}
+                  rx={4}
+                  fill="none"
+                  stroke={C.ink}
+                  strokeWidth={2.5}
+                  strokeDasharray="4 3"
+                />
+              )}
+            </g>
+          );
+        }),
+      )}
+      {[3, 6].map((i) => (
+        <g key={i} stroke={C.water} strokeWidth={3}>
+          <line x1={m + i * S} y1={m} x2={m + i * S} y2={m + board} />
+          <line x1={m} y1={m + i * S} x2={m + board} y2={m + i * S} />
+        </g>
+      ))}
+      {tray.map((piece, k) => {
+        const cx = m + (board / tray.length) * (k + 0.5);
+        const pw = Math.max(...piece.map((r) => r.length)) * TS;
+        const x0 = cx - pw / 2;
+        const y0 = m * 2 + board + 14;
+        return (
+          <g key={k}>
+            {piece.map((row, r) =>
+              row
+                .split("")
+                .map((ch, c) =>
+                  ch === "#" ? (
+                    <Block
+                      key={`${r},${c}`}
+                      x={x0 + c * TS}
+                      y={y0 + r * TS}
+                      s={TS}
+                      fill={BLOCK[(k * 2 + 2) % 6]}
+                    />
+                  ) : null,
+                ),
+            )}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/* ---------------- Jigsaw ---------------- */
+
+/** One side of a piece from (x1,y1) to (x2,y2), with a tab (v > 0) or blank (v < 0) in the middle. */
+function jigSide(x1: number, y1: number, x2: number, y2: number, v: number) {
+  if (v === 0) return `L${x2} ${y2}`;
+  const tx = x2 - x1;
+  const ty = y2 - y1;
+  const len = Math.hypot(tx, ty);
+  // outward normal for a clockwise outline (y pointing down)
+  const nx = ty / len;
+  const ny = -tx / len;
+  const P = (u: number, hh: number) =>
+    `${(x1 + tx * u + nx * hh * len * v).toFixed(1)} ${(y1 + ty * u + ny * hh * len * v).toFixed(1)}`;
+  return [
+    `L${P(0.36, 0)}`,
+    `C${P(0.4, 0.05)} ${P(0.3, 0.24)} ${P(0.5, 0.25)}`,
+    `C${P(0.7, 0.24)} ${P(0.6, 0.05)} ${P(0.64, 0)}`,
+    `L${x2} ${y2}`,
+  ].join(" ");
+}
+
+/** Clockwise outline of a square piece; t, r, b, l = 1 tab, -1 blank, 0 straight side. */
+function jigPath(x: number, y: number, s: number, [t, r, b, l]: number[]) {
+  return [
+    `M${x} ${y}`,
+    jigSide(x, y, x + s, y, t),
+    jigSide(x + s, y, x + s, y + s, r),
+    jigSide(x + s, y + s, x, y + s, b),
+    jigSide(x, y + s, x, y, l),
+    "Z",
+  ].join(" ");
+}
+
+/** Sky at the top, water in the middle, grass at the bottom. */
+function jigColour(row: number, rows: number) {
+  const f = row / Math.max(1, rows - 1);
+  if (f < 0.34) return row % 2 ? "#8fd0ea" : "#a8dcef";
+  if (f < 0.7) return row % 2 ? "#1f9fb0" : "#28b3c0";
+  return row % 2 ? "#5f8f1e" : "#6f9e24";
+}
+
+function Jigsaw({ d, alt }: { d: JigsawDiagram; alt: string }) {
+  if (d.layout === "kinds") {
+    const s = 66;
+    const gap = 130;
+    const items = [
+      {
+        label: "Corner",
+        sub: "2 straight sides",
+        sides: [0, 1, -1, 0],
+        fill: "#a8dcef",
+      },
+      {
+        label: "Edge",
+        sub: "1 straight side",
+        sides: [0, -1, 1, 1],
+        fill: "#28b3c0",
+      },
+      {
+        label: "Middle",
+        sub: "no straight side",
+        sides: [1, -1, 1, -1],
+        fill: "#6f9e24",
+      },
+    ];
+    const w = gap * 3;
+    const h = 176;
+    return (
+      <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={420}>
+        <rect width={w} height={h} rx={16} fill={C.water} />
+        {items.map((it, i) => {
+          const x = gap * i + (gap - s) / 2;
+          const y = 34;
+          const [t, r, b, l] = it.sides;
+          const straight: [number, number, number, number][] = [];
+          if (t === 0) straight.push([x, y, x + s, y]);
+          if (r === 0) straight.push([x + s, y, x + s, y + s]);
+          if (b === 0) straight.push([x, y + s, x + s, y + s]);
+          if (l === 0) straight.push([x, y, x, y + s]);
+          return (
+            <g key={it.label}>
+              <path
+                d={jigPath(x, y, s, it.sides)}
+                fill={it.fill}
+                stroke={C.ink}
+                strokeWidth={2.5}
+                strokeLinejoin="round"
+              />
+              {straight.map(([x1, y1, x2, y2], k) => (
+                <line
+                  key={k}
+                  x1={x1}
+                  y1={y1}
+                  x2={x2}
+                  y2={y2}
+                  stroke={C.lime}
+                  strokeWidth={5}
+                  strokeLinecap="round"
+                />
+              ))}
+              <text
+                x={gap * i + gap / 2}
+                y={y + s + 40}
+                textAnchor="middle"
+                fontSize={15}
+                fontWeight={800}
+                fill={C.text}
+              >
+                {it.label}
+              </text>
+              <text
+                x={gap * i + gap / 2}
+                y={y + s + 58}
+                textAnchor="middle"
+                fontSize={12}
+                fontWeight={600}
+                fill={C.muted}
+              >
+                {it.sub}
+              </text>
+            </g>
+          );
+        })}
+      </Svg>
+    );
+  }
+  const cols = d.cols ?? 6;
+  const rows = d.rows ?? 4;
+  const s = 52;
+  const m = 18;
+  const w = cols * s + m * 2;
+  const h = rows * s + m * 2;
+  // A fixed cut, so the picture is the same on every render.
+  const hEdge = (r: number, c: number) => ((r * 3 + c * 5) % 4 < 2 ? 1 : -1); // edge above row r
+  const vEdge = (r: number, c: number) => ((r * 5 + c * 3) % 4 < 2 ? 1 : -1); // edge left of column c
+  const onFrame = (r: number, c: number) =>
+    r === 0 || c === 0 || r === rows - 1 || c === cols - 1;
+  const pieces = Array.from({ length: cols * rows }, (_, i) => {
+    const r = Math.floor(i / cols);
+    const c = i % cols;
+    const sides = [
+      r === 0 ? 0 : -hEdge(r, c),
+      c === cols - 1 ? 0 : vEdge(r, c + 1),
+      r === rows - 1 ? 0 : hEdge(r + 1, c),
+      c === 0 ? 0 : -vEdge(r, c),
+    ];
+    const placed =
+      d.placed === "frame" ? onFrame(r, c) : (d.placed ?? []).includes(i);
+    return { i, r, c, placed, d: jigPath(m + c * s, m + r * s, s, sides) };
+  });
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={420}>
+      <rect width={w} height={h} rx={16} fill={C.water} />
+      <rect
+        x={m}
+        y={m}
+        width={cols * s}
+        height={rows * s}
+        fill={C.ink}
+        opacity={0.6}
+      />
+      {pieces
+        .filter((p) => !p.placed)
+        .map((p) => (
+          <path
+            key={p.i}
+            d={p.d}
+            fill="none"
+            stroke={C.deep}
+            strokeWidth={1.4}
+            strokeDasharray="3 4"
+          />
+        ))}
+      {pieces
+        .filter((p) => p.placed)
+        .map((p) => (
+          <path
+            key={p.i}
+            d={p.d}
+            fill={jigColour(p.r, rows)}
+            stroke={C.ink}
+            strokeOpacity={0.55}
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+          />
+        ))}
+      {(d.highlight ?? []).map((i) => (
+        <path
+          key={i}
+          d={pieces[i].d}
+          fill={jigColour(pieces[i].r, rows)}
+          fillOpacity={0.4}
+          stroke={C.lime}
+          strokeWidth={3.5}
+          strokeLinejoin="round"
+        />
+      ))}
+    </Svg>
+  );
+}
+
 export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
   switch (spec.kind) {
     case "ttt":
@@ -1097,5 +1828,13 @@ export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
       return <Sudoku d={spec} alt={alt} />;
     case "connect4":
       return <Connect4 d={spec} alt={alt} />;
+    case "checkers":
+      return <Checkers d={spec} alt={alt} />;
+    case "bubble":
+      return <Bubble d={spec} alt={alt} />;
+    case "blocks":
+      return <Blocks d={spec} alt={alt} />;
+    case "jigsaw":
+      return <Jigsaw d={spec} alt={alt} />;
   }
 }
