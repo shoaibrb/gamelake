@@ -489,9 +489,9 @@ const es: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Juega rompecabezas gratis online: piezas de verdad, con salientes y huecos, cortadas de los dibujos del lago de GameLake con la rana Hop. Arrastra las piezas al tablero, oye cómo encajan y elige entre 12 y 64 piezas. Sin descargas y pensado para el móvil.",
+        "Juega rompecabezas gratis online: piezas de verdad, con salientes y huecos, cortadas de 16 escenas ilustradas llenas de detalles: zorros, pandas, frailecillos, un arrecife de coral, un puerto y más. Arrastra las piezas al tablero, oye cómo encajan y elige entre 12 y 63 piezas. Sin descargas y pensado para el móvil.",
       howTo: [
-        "Elige un modo: Fácil tiene de 12 a 16 piezas, Medio unas 36 y Difícil 63 o 64. El Diario es la misma imagen y el mismo corte para todos.",
+        "Elige un modo: Fácil tiene 12 piezas, Medio 35 y Difícil 63. El Diario es la misma imagen y el mismo corte para todos.",
         "Las piezas sueltas esperan en la bandeja bajo el tablero (al lado en pantallas grandes). Desliza la bandeja de lado para ver más.",
         "Arrastra una pieza al tablero. Cuando está cerca de su sitio, encaja con un clic y se queda ahí.",
         "Dos piezas sueltas que van juntas se unen cuando sueltas una al lado de la otra, y luego se mueven juntas.",
@@ -506,7 +506,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Los rompecabezas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
-        ["¿Cuántas piezas tiene cada rompecabezas?", "Fácil tiene 12 o 16 piezas, Medio unas 36, Difícil 63 o 64 y el Diario 25 o 30, según si la imagen es cuadrada o apaisada."],
+        ["¿Cuántas piezas tiene cada rompecabezas?", "Fácil tiene 12 piezas, Medio 35, Difícil 63 y el Diario 30."],
         ["¿Puedo elegir la imagen?", "Sí. En Fácil, Medio y Difícil toca Imagen para elegir cualquiera de los dibujos del lago. En el Diario la imagen ya viene elegida."],
         ["¿Qué es la guía?", "Una copia tenue de la imagen terminada sobre el tablero, para ver dónde va cada pieza. Está activada en Fácil, puedes activarla en Medio y en el Diario, y en Difícil no hay."],
         ["¿Hay un rompecabezas diario?", "Sí. Cada día hay un rompecabezas Diario nuevo: la misma imagen y el mismo corte para todos, con su propia clasificación."],

@@ -489,9 +489,9 @@ const en: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Play free jigsaw puzzles online: real tab-and-blank pieces cut from GameLake's painted lake pictures, starring Hop the frog. Drag the pieces onto the board, hear them click into place, and pick from 12 to 64 pieces. No download, made for phones.",
+        "Play free jigsaw puzzles online: real tab-and-blank pieces cut from 16 detailed illustrated scenes: foxes, pandas, puffins, a coral reef, a harbour town and more. Drag the pieces onto the board, hear them click into place, and pick from 12 to 63 pieces. No download, made for phones.",
       howTo: [
-        "Pick a mode: Easy has 12 to 16 pieces, Medium about 36 and Hard 63 or 64. The Daily is the same picture and cut for everyone.",
+        "Pick a mode: Easy has 12 pieces, Medium 35 and Hard 63. The Daily is the same picture and cut for everyone.",
         "The loose pieces wait in the tray under the board (beside it on a big screen). Swipe the tray sideways to see more of them.",
         "Drag a piece onto the board. When it's close to its spot it clicks into place and stays there.",
         "Two loose pieces that belong together join up when you drop one next to the other, and then move as one.",
@@ -506,8 +506,8 @@ const en: GuideSet = {
       ],
       faq: [
         ["Are these jigsaw puzzles free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
-        ["How many pieces are there?", "Easy has 12 or 16 pieces, Medium about 36, Hard 63 or 64 and the Daily 25 or 30, depending on whether the picture is square or wide."],
-        ["Can I choose the picture?", "Yes. In Easy, Medium and Hard tap Picture to choose any of the lake pictures. The Daily picks the picture for you."],
+        ["How many pieces are there?", "Easy has 12 pieces, Medium 35, Hard 63 and the Daily 30."],
+        ["Can I choose the picture?", "Yes. In Easy, Medium and Hard tap Picture to choose any of the 16 scenes. The Daily picks the picture for you."],
         ["What is the ghost picture?", "A faint copy of the finished picture on the board, so you can see where each piece goes. It's on in Easy, you can switch it on in Medium and the Daily, and Hard has none."],
         ["Is there a daily jigsaw puzzle?", "Yes. Every day there's a new Daily puzzle: the same picture and the same cut for every player, with its own leaderboard."],
         ["How do I play jigsaw puzzles on my phone?", "The board fits your screen and the pieces wait in a tray below it. Swipe the tray sideways to look through them and drag a piece up onto the board."],

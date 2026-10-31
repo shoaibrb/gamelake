@@ -8,48 +8,34 @@ import { hashSeed, mulberry32 } from "../minesweeper/engine";
 export type Difficulty = "easy" | "medium" | "hard";
 export type Mode = Difficulty | "daily";
 
-/** A picture to cut: the site's own lake art. Covers are square, scenes are cropped to 4:3. */
-export type Picture = { id: string; src: string; aspect: "square" | "wide" };
+/** A picture to cut: illustrated puzzle scenes made for GameLake's jigsaws (4:3). */
+export type Picture = { id: string; src: string; thumb: string; aspect: "square" | "wide" };
 
-const COVERS = [
-  "2048",
-  "battleship",
-  "chess",
-  "connect4",
-  "crossword",
-  "freecell",
-  "mahjong",
-  "minesweeper",
-  "snake",
-  "solitaire",
-  "spider",
-  "sudoku",
-  "tictactoe",
-  "wordsearch",
-];
 const SCENES = [
-  "battleship",
-  "chess",
-  "connect4",
-  "crossword",
-  "minesweeper",
-  "sudoku",
-  "tictactoe",
-  "wordsearch",
+  "foxes",
+  "balloons",
+  "reef",
+  "puffins",
+  "pandas",
+  "garden",
+  "village",
+  "savanna",
+  "cabin",
+  "owls",
+  "rainforest",
+  "penguins",
+  "harbour",
+  "japanese-garden",
+  "farm",
+  "meadow",
 ];
 
-export const pictures: Picture[] = [
-  ...COVERS.map((id) => ({
-    id: `c-${id}`,
-    src: `/covers/${id}.webp`,
-    aspect: "square" as const,
-  })),
-  ...SCENES.map((id) => ({
-    id: `s-${id}`,
-    src: `/scenes/${id}.webp`,
-    aspect: "wide" as const,
-  })),
-];
+export const pictures: Picture[] = SCENES.map((id) => ({
+  id: `j-${id}`,
+  src: `/jigsaw/${id}.webp`,
+  thumb: `/jigsaw/thumbs/${id}.webp`,
+  aspect: "wide" as const,
+}));
 
 export const pictureById = (id: string) =>
   pictures.find((p) => p.id === id) ?? pictures[0];

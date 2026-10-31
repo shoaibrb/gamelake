@@ -546,7 +546,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
                     }
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
-                    <img src={p.src} alt="" loading="lazy" decoding="async" />
+                    <img src={p.thumb} alt="" loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
