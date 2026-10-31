@@ -274,7 +274,101 @@ export type DominoesDiagram = {
   handLabel?: string;
 };
 
+/**
+ * 2048 board, drawn with the game's lake tile colours. `rows` holds the numbers, 0 = empty.
+ * Cells are 0-based "r,c" from the top left.
+ */
+export type G2048Diagram = {
+  kind: "g2048";
+  rows: number[][];
+  /** The swipe being made, shown as an arrow above the board. */
+  swipe?: "up" | "down" | "left" | "right";
+  /** The board shows the result of `swipe` (label "After swiping …" instead of "Swipe …"). */
+  after?: boolean;
+  /** Tiles to ring in lime (the corner tile, or tiles about to merge). */
+  good?: string[];
+  /** Tiles to ring in orange (a stuck or out-of-place tile). */
+  bad?: string[];
+  /** A chain of tiles, smallest first, drawn as a lime line with an arrow toward the corner. */
+  chain?: string[];
+};
+
+/**
+ * Sea Battle lake (or a window of one), one string per row:
+ * "." water, "x" hit, "o" miss, "e" known empty (a boat can't be here), "t" a square worth
+ * firing at (lime ring), "c" a checkerboard search square (small teal dot). Cells are 0-based "r,c".
+ */
+export type SeaBattleDiagram = {
+  kind: "seabattle";
+  rows: string[];
+  /** Boats to draw as wooden hulls. Sunk ones are drawn darker. */
+  boats?: {
+    r: number;
+    c: number;
+    len: number;
+    vertical?: boolean;
+    sunk?: boolean;
+  }[];
+  /** Label the columns A, B, C… and rows 1, 2, 3… (for talking about squares). */
+  coords?: boolean;
+};
+
+/**
+ * Snake board (the game uses 15×15; a diagram can show a smaller one). `body` lists the
+ * snake's cells from head to tail as "x,y" (x = column, y = row, 0-based from the top left).
+ */
+export type SnakeDiagram = {
+  kind: "snake";
+  cols: number;
+  rows: number;
+  body: string[];
+  food?: { at: string; kind: "apple" | "berry" | "lotus" }[];
+  /** Hard mode: the edges are walls (orange border). Otherwise the snake wraps around. */
+  walls?: boolean;
+  /** A planned route on from the head, as cells, drawn as a dashed lime line. */
+  path?: string[];
+  /** Cells to ring in orange (where the snake would crash or get trapped). */
+  danger?: string[];
+  /** Draw in the game's Classic look (old phone screen). */
+  classic?: boolean;
+};
+
+/** Word search grid, one string of letters per row. Cells are 0-based "r,c". */
+export type WordSearchDiagram = {
+  kind: "wordsearch";
+  rows: string[];
+  /** Found words, each drawn as a highlighter capsule from its first to its last letter. */
+  found?: [string, string][];
+  /** Letters to ring in lime (a rare letter spotted, or a starting letter). */
+  focus?: string[];
+  /** Draw the eight directions a word can run from this cell. */
+  compass?: string;
+};
+
+/**
+ * Crossword grid, one string per row: "#" no square (or a black square with `blocks`),
+ * "." an empty square, a letter a filled-in square. Clue numbers are worked out from the
+ * grid: a square gets a number when an across or down word of two or more letters starts there.
+ */
+export type CrosswordDiagram = {
+  kind: "crossword";
+  rows: string[];
+  /** Draw "#" as black squares (a newspaper-style grid) instead of leaving it empty. */
+  blocks?: boolean;
+  /** Squares of the word being solved (teal tint), as "r,c". */
+  active?: string[];
+  /** The selected square (lime). */
+  cursor?: string;
+  /** Letters marked wrong by Check (red). */
+  wrong?: string[];
+};
+
 export type DiagramSpec =
+  | G2048Diagram
+  | SeaBattleDiagram
+  | SnakeDiagram
+  | WordSearchDiagram
+  | CrosswordDiagram
   | DominoesDiagram
   | WordGuessDiagram
   | LudoDiagram

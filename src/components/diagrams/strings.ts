@@ -25,6 +25,12 @@ export type DiagramStrings = {
     middle: string;
     middleSub: string;
   };
+  /** 2048 swipe label. `{dir}` is replaced by the matching word in `dirs` (leave it out if the arrow is enough). */
+  g2048: {
+    swipe: string;
+    after: string;
+    dirs: { up: string; down: string; left: string; right: string };
+  };
 };
 
 export const diagramStrings: Record<Locale, DiagramStrings> = {
@@ -50,6 +56,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       middle: "Middle",
       middleSub: "no straight side",
     },
+    g2048: {
+      swipe: "Swipe {dir}",
+      after: "After swiping {dir}",
+      dirs: { up: "up", down: "down", left: "left", right: "right" },
+    },
   },
   es: {
     solitaire: {
@@ -72,6 +83,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       edgeSub: "1 lado recto",
       middle: "Centro",
       middleSub: "ningún lado recto",
+    },
+    g2048: {
+      swipe: "Desliza",
+      after: "Tras deslizar",
+      dirs: { up: "arriba", down: "abajo", left: "izquierda", right: "derecha" },
     },
   },
   pt: {
@@ -96,6 +112,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       middle: "Meio",
       middleSub: "nenhum lado reto",
     },
+    g2048: {
+      swipe: "Deslize",
+      after: "Depois de deslizar",
+      dirs: { up: "cima", down: "baixo", left: "esquerda", right: "direita" },
+    },
   },
   tr: {
     solitaire: {
@@ -118,6 +139,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       edgeSub: "1 düz kenar",
       middle: "Orta",
       middleSub: "düz kenar yok",
+    },
+    g2048: {
+      swipe: "Kaydır",
+      after: "Kaydırdıktan sonra",
+      dirs: { up: "yukarı", down: "aşağı", left: "sola", right: "sağa" },
     },
   },
   fr: {
@@ -142,6 +168,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       middle: "Milieu",
       middleSub: "aucun côté droit",
     },
+    g2048: {
+      swipe: "Glissez",
+      after: "Après le glissement",
+      dirs: { up: "haut", down: "bas", left: "gauche", right: "droite" },
+    },
   },
   de: {
     solitaire: {
@@ -164,6 +195,11 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       edgeSub: "1 gerade Seite",
       middle: "Mitte",
       middleSub: "keine gerade Seite",
+    },
+    g2048: {
+      swipe: "Wischen",
+      after: "Nach dem Wischen",
+      dirs: { up: "hoch", down: "runter", left: "links", right: "rechts" },
     },
   },
 };

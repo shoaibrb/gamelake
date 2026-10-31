@@ -27,6 +27,7 @@ import {
 import { score as wgScore } from "@/games/wordguess/engine";
 import type { Locale } from "@/lib/i18n";
 import { diagramStrings, type DiagramStrings } from "./strings";
+import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 
 /*
  * Guide diagrams, drawn as inline SVG in the lake style: deep teal water,
@@ -38,7 +39,7 @@ import { diagramStrings, type DiagramStrings } from "./strings";
  * words, from ./strings.ts in the page's language. Never hard-code English here.
  */
 
-const C = {
+export const C = {
   ink: "#0a1f2b",
   water: "#0e2c3a",
   deep: "#1d5470",
@@ -62,7 +63,7 @@ type SvgProps = {
   children: React.ReactNode;
 };
 
-function Svg({ alt, viewBox, maxWidth, children }: SvgProps) {
+export function Svg({ alt, viewBox, maxWidth, children }: SvgProps) {
   return (
     <svg
       role="img"
@@ -83,7 +84,7 @@ function Svg({ alt, viewBox, maxWidth, children }: SvgProps) {
 }
 
 /** A straight arrow with a drawn arrowhead (no <marker>, so ids never clash). */
-function Arrow({
+export function Arrow({
   x1,
   y1,
   x2,
@@ -2768,6 +2769,16 @@ export function Diagram({
 }) {
   const t = diagramStrings[locale];
   switch (spec.kind) {
+    case "g2048":
+      return <G2048 d={spec} alt={alt} t={t.g2048} />;
+    case "seabattle":
+      return <SeaBattle d={spec} alt={alt} />;
+    case "snake":
+      return <Snake d={spec} alt={alt} />;
+    case "wordsearch":
+      return <WordSearch d={spec} alt={alt} />;
+    case "crossword":
+      return <Crossword d={spec} alt={alt} />;
     case "dominoes":
       return <Dominoes d={spec} alt={alt} />;
     case "wordguess":
