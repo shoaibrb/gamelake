@@ -29,6 +29,7 @@ import {
   canMatch,
   deal,
   freeMask,
+  LAYOUTS,
   moves,
   remaining,
   remove,
@@ -41,14 +42,25 @@ import { mjStrings } from "./strings";
 import { TileFace, tileName } from "./Tile";
 import s from "./mahjong.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
-type Mode = Difficulty | "daily";
-const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
+type Mode = Difficulty | "daily" | "race";
+/** This seat's board as the table holds it (null once a tile is gone), and its shuffles. */
+type RaceMine = { kinds: (number | null)[]; shuffles: number };
+const raceState = (kinds: (number | null)[]): State => ({ slots: LAYOUTS.medium, kinds });
+/** Nothing to look at while waiting for someone to race: the Medium layout, every tile gone. */
+const blankBoard = (): State => raceState(LAYOUTS.medium.map(() => null));
+const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2, race: 2 };
 const PAR: Record<Mode, number> = {
   easy: 150,
   medium: 260,
   hard: 380,
   daily: 260,
+  race: 260,
 };
 const SAVE = "gl-mj-save";
 
@@ -81,7 +93,13 @@ function store<T>(k: string, v?: T | null): T | null {
 export function Mahjong({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = mjStrings[locale];
+  const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
+  const race = mode === "race";
+  const embedded = !!useEmbed();
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
   const [state, setState] = useState<State | null>(null);
   const [history, setHistory] = useState<State[]>([]);
   const [sel, setSel] = useState<number | null>(null);
@@ -113,6 +131,24 @@ export function Mahjong({ locale }: { locale: Locale }) {
 
   const begin = useCallback(
     (m: Mode) => {
+      if (m === "race") {
+        // an empty board until the table deals; races are never saved
+        setMode("race");
+        setState(blankBoard());
+        setHistory([]);
+        setSel(null);
+        setHintPair(null);
+        setLesson(null);
+        setScore(0);
+        setCombo(0);
+        setElapsed(0);
+        setShuffles(0);
+        setStatus("won");
+        setEnd(null);
+        raceRound.current = 0;
+        say("idle", t.race.intro);
+        return;
+      }
       const d: Difficulty = m === "daily" ? "medium" : m;
       const seed =
         m === "daily"
@@ -133,8 +169,109 @@ export function Mahjong({ locale }: { locale: Locale }) {
       setEnd(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say],
+    [c, t.hop.start, t.race.intro, say],
   );
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  // ---- race: the table deals and checks every pair against this seat's board ----------------------
+  const onReply = useRef<(d: unknown) => void>(() => {});
+  const table = useTable({
+    game: "mahjong",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => onReply.current(d),
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "mahjong",
+    active: race,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const raceMine = view?.race?.mine as RaceMine | undefined;
+  /** Race: this seat may pick tiles right now. */
+  const raceLive = round.live && !counting;
+  const adopt = (m: RaceMine) => {
+    setState(raceState(m.kinds));
+    setShuffles(m.shuffles);
+    setSel(null);
+    setHintPair(null);
+  };
+  onReply.current = (d) => {
+    const r = d as { sync?: RaceMine; shuffled?: RaceMine; noShuffle?: boolean };
+    if (!race) return;
+    if (r.sync) adopt(r.sync);
+    else if (r.shuffled) {
+      adopt(r.shuffled);
+      sfx.cascade(8);
+      say("think", t.race.shuffled);
+    } else if (r.noShuffle) say("nervous", t.hop.noShuffle);
+  };
+  // a new race round: the table's deal (and this seat's board, after a reload)
+  useEffect(() => {
+    if (!race || !raceMine || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    adopt(raceMine);
+    setHistory([]);
+    setLesson(null);
+    setScore(0);
+    setCombo(0);
+    setElapsed(0);
+    setStatus(view.status === "playing" ? "playing" : "won");
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, raceMine]);
+  // back after a dropped connection: the table's board is the truth
+  const resync = useRef(false);
+  useEffect(() => {
+    if (!table.connected) resync.current = true;
+  }, [table.connected]);
+  useEffect(() => {
+    if (!race || !resync.current || !table.connected || !raceMine || view?.status !== "playing") return;
+    resync.current = false;
+    adopt(raceMine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  useEffect(() => {
+    if (race && view?.status === "over") {
+      setStatus("won");
+      setSel(null);
+      setHintPair(null);
+    }
+  }, [race, view?.status]);
+  // left the table (or it closed): back to an empty board for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
 
   useEffect(() => {
     const p = loadProfile();
@@ -142,7 +279,11 @@ export function Mahjong({ locale }: { locale: Locale }) {
     setDailyDone(!!store(`gl-mj-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
-    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (sv && sv.mode !== "race" && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
       setState(sv.state);
@@ -158,16 +299,16 @@ export function Mahjong({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     const id = setInterval(
       () => !document.hidden && setElapsed((e) => e + 1),
       1000,
     );
     return () => clearInterval(id);
-  }, [status]);
+  }, [status, race]);
 
   useEffect(() => {
-    if (!state || status === "won") return;
+    if (!state || status === "won" || race) return;
     store<Save>(SAVE, {
       mode,
       day: day.current,
@@ -177,7 +318,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
       elapsed,
       shuffles,
     });
-  }, [state, history, score, elapsed, shuffles, mode, status]);
+  }, [state, history, score, elapsed, shuffles, mode, status, race]);
 
   const free = useMemo(
     () => (state ? freeMask(state.slots, aliveMask(state)) : []),
@@ -191,10 +332,11 @@ export function Mahjong({ locale }: { locale: Locale }) {
       state &&
       status !== "won" &&
       remaining(state) > 0 &&
-      available.length === 0
+      available.length === 0 &&
+      !(race && counting)
     )
       say("nervous", t.hop.stuck);
-  }, [available, state, status, say, t.hop.stuck]);
+  }, [available, state, status, say, t.hop.stuck, race, counting]);
 
   const finish = useCallback(
     (fScore: number) => {
@@ -267,7 +409,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
   };
 
   const tap = (i: number) => {
-    if (!state || status === "won" || state.kinds[i] === null) return;
+    if (!state || status === "won" || state.kinds[i] === null || (race && !raceLive)) return;
     unlock();
     if (!free[i]) {
       setShake(i);
@@ -293,7 +435,9 @@ export function Mahjong({ locale }: { locale: Locale }) {
       particles.current?.splash(a.x, a.y, 10);
       particles.current?.splash(b.x, b.y, 10);
       const next = remove(state, sel, i);
-      setHistory((h) => [...h.slice(-39), state]);
+      // a race pair goes to the table, which checks it against this seat's board (and decides the win)
+      if (race) table.send({ t: "race", d: { pair: [sel, i] } });
+      else setHistory((h) => [...h.slice(-39), state]);
       setState(next);
       setSel(null);
       setHintPair(null);
@@ -313,7 +457,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
             )
           ],
         );
-      if (!remaining(next)) finish(score + gain);
+      if (!remaining(next) && !race) finish(score + gain);
     } else {
       setSel(i);
       sfx.tap();
@@ -321,7 +465,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
   };
 
   const undo = () => {
-    if (!history.length || status === "won") return;
+    if (!history.length || status === "won" || race) return;
     setState(history[history.length - 1]);
     setHistory((h) => h.slice(0, -1));
     setSel(null);
@@ -332,7 +476,13 @@ export function Mahjong({ locale }: { locale: Locale }) {
   };
 
   const doShuffle = () => {
-    if (!state || status === "won") return;
+    if (!state || status === "won" || (race && !raceLive)) return;
+    if (race) {
+      // the table shuffles with the game's engine, only when this board has no pairs left
+      if (moves(state).length) say("think", t.hop.start);
+      else table.send({ t: "race", d: { shuffle: true } });
+      return;
+    }
     const next = shuffle(state, Math.floor(Math.random() * 2 ** 31));
     if (next === state || !moves(next).length) {
       say("nervous", t.hop.noShuffle);
@@ -350,7 +500,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
 
   // "Teach me": Hop lights up the pair a careful player would take and says why.
   const useTeach = () => {
-    if (!state || status === "won") return;
+    if (!state || status === "won" || race) return;
     const l = teach(state);
     const text = l.kind === "frees" ? t.teach.frees(l.n ?? 1) : t.teach[l.kind];
     setLesson(text);
@@ -397,7 +547,9 @@ export function Mahjong({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
+  const hideBoard = race && (counting || table.phase !== "live");
 
   return (
     <GameShell
@@ -405,17 +557,28 @@ export function Mahjong({ locale }: { locale: Locale }) {
       scene="mahjong"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode);
+      }}
       stats={
         <>
           <Stat label={c.time}>
             <ClockIcon />
             <b>{fmt(elapsed)}</b>
           </Stat>
-          <Stat label={c.score}>
-            <StarIcon />
-            <b>{score}</b>
-          </Stat>
+          {race ? (
+            <Stat label={t.pairs}>
+              <span aria-hidden="true">🀄</span>
+              <b>{left / 2}</b>
+            </Stat>
+          ) : (
+            <Stat label={c.score}>
+              <StarIcon />
+              <b>{score}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -427,38 +590,60 @@ export function Mahjong({ locale }: { locale: Locale }) {
         ((state.slots.length - left) / state.slots.length) * 100,
       )}
       end={end}
-      help={t.help}
+      help={race ? t.race.help : t.help}
       lesson={lesson}
+      overlay={
+        race && !end ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="mahjong" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="mahjong" />
+          )
+        ) : undefined
+      }
       below={
+        <>
+        {race && <RaceStrip table={table} locale={locale} />}
         <div className={sh.controls}>
-          <button
-            type="button"
-            className={sh.btn}
-            onClick={undo}
-            disabled={!history.length || status === "won"}
-          >
-            ↶ {t.undo}
-          </button>
-          <button
-            type="button"
-            className={sh.btn}
-            onClick={useTeach}
-            disabled={status === "won"}
-          >
-            🐸 {c.teachBtn}
-          </button>
+          {!race && (
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={undo}
+              disabled={!history.length || status === "won"}
+            >
+              ↶ {t.undo}
+            </button>
+          )}
+          {!race && (
+            <button
+              type="button"
+              className={sh.btn}
+              onClick={useTeach}
+              disabled={status === "won"}
+            >
+              🐸 {c.teachBtn}
+            </button>
+          )}
           <button
             type="button"
             className={`${sh.btn} ${(available.length === 0 || lesson === t.teach.lost) && left ? s.glow : ""}`}
             onClick={doShuffle}
-            disabled={status === "won" || !left}
+            disabled={status === "won" || !left || (race && (!raceLive || available.length > 0))}
           >
             🔀 {t.shuffle}
           </button>
         </div>
+        {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+        </>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div
+        ref={wrap}
+        className={s.wrap}
+        style={hideBoard ? { filter: "blur(10px)" } : undefined}
+        aria-hidden={hideBoard || undefined}
+      >
         {size.w > 0 && (
           <div
             className={s.board}
@@ -520,6 +705,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
           {t.pairs}: {left / 2}
         </span>
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
