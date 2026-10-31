@@ -254,9 +254,9 @@ const article: TranslatedArticle = {
     ],
   ],
   related: [
+    "minesweeper-patterns",
     "minesweeper-rules-and-history",
     "sudoku-when-stuck",
-    "how-to-win-solitaire",
   ],
 };
 

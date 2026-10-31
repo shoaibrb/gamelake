@@ -188,7 +188,11 @@ const article: TranslatedArticle = {
       "Ja. Die Puzzles auf GameLake sind kostenlos im Browser auf Handy, Tablet oder Computer, mit 12 bis 63 Teilen und jeden Tag einem neuen Tagespuzzle.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;

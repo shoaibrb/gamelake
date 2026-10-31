@@ -283,9 +283,9 @@ const article: TranslatedArticle = {
     ],
   ],
   related: [
+    "nonogram-techniques",
     "how-to-play-sudoku",
     "how-to-win-minesweeper",
-    "best-starting-words",
   ],
 };
 
