@@ -15,6 +15,9 @@ export type ReversiStrings = {
   hopPass: string;
   playerPass: (n: 1 | 2) => string;
   noMoves: string;
+  /** Online: you have no move and pass / the other player has no move and passes. */
+  onlineYouPass: (name: string) => string;
+  onlineTheyPass: (name: string) => string;
   quips: { cornerMine: string[]; cornerYours: string[]; bigFlip: string[] };
   teach: {
     corner: string;
@@ -41,6 +44,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "I've got nowhere to go… I pass. Your turn again!",
     playerPass: (n) => `Player ${n} has no move and passes.`,
     noMoves: "Nobody can move. Let's count!",
+    onlineYouPass: (n) => `You have no move, so you pass. ${n} goes again.`,
+    onlineTheyPass: (n) => `${n} has no move and passes. Your turn again!`,
     quips: {
       cornerMine: [
         "A corner for me! Nobody can flip it.",
@@ -83,6 +88,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "No tengo adónde ir… Paso. ¡Te toca otra vez!",
     playerPass: (n) => `El jugador ${n} no tiene jugada y pasa.`,
     noMoves: "Nadie puede mover. ¡A contar!",
+    onlineYouPass: (n) => `No tienes jugada, así que pasas. Vuelve a jugar ${n}.`,
+    onlineTheyPass: (n) => `${n} no tiene jugada y pasa. ¡Te toca otra vez!`,
     quips: {
       cornerMine: [
         "¡Una esquina para mí! Nadie puede voltearla.",
@@ -128,6 +135,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "Não tenho para onde ir… Passo. Sua vez de novo!",
     playerPass: (n) => `O jogador ${n} não tem jogada e passa.`,
     noMoves: "Ninguém pode jogar. Vamos contar!",
+    onlineYouPass: (n) => `Você não tem jogada e passa a vez. ${n} joga de novo.`,
+    onlineTheyPass: (n) => `${n} não tem jogada e passa. Sua vez de novo!`,
     quips: {
       cornerMine: [
         "Um canto para mim! Ninguém vira esse.",
@@ -170,6 +179,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "Gidecek yerim yok… Pas. Sıra yine sende!",
     playerPass: (n) => `${n}. oyuncunun hamlesi yok, pas geçiyor.`,
     noMoves: "Kimse oynayamıyor. Hadi sayalım!",
+    onlineYouPass: (n) => `Hamlen yok, pas geçiyorsun. ${n} bir kez daha oynuyor.`,
+    onlineTheyPass: (n) => `${n} oynayamıyor ve pas geçiyor. Sıra yine sende!`,
     quips: {
       cornerMine: [
         "Köşe benim! Kimse onu çeviremez.",
@@ -211,6 +222,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "Je n'ai nulle part où aller… Je passe. À vous encore !",
     playerPass: (n) => `Le joueur ${n} n'a aucun coup et passe.`,
     noMoves: "Plus personne ne peut jouer. On compte !",
+    onlineYouPass: (n) => `Vous n'avez aucun coup : vous passez. ${n} rejoue.`,
+    onlineTheyPass: (n) => `${n} ne peut pas jouer et passe. À vous de rejouer !`,
     quips: {
       cornerMine: [
         "Un coin pour moi ! Personne ne peut le retourner.",
@@ -256,6 +269,8 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     hopPass: "Ich kann nirgends hin… Ich passe. Du bist nochmal dran!",
     playerPass: (n) => `Spieler ${n} hat keinen Zug und passt.`,
     noMoves: "Keiner kann mehr ziehen. Zählen wir!",
+    onlineYouPass: (n) => `Du hast keinen Zug und musst passen. ${n} ist noch mal dran.`,
+    onlineTheyPass: (n) => `${n} hat keinen Zug und passt. Du bist noch mal dran!`,
     quips: {
       cornerMine: [
         "Eine Ecke für mich! Die dreht keiner mehr um.",

@@ -2,9 +2,13 @@
 import type { TableGame } from "../../../src/games/shared/tableProtocol";
 import { connect4 } from "./connect4";
 import { crossword } from "./crossword";
+import { reversi } from "./reversi";
+import { tictactoe } from "./tictactoe";
 import type { Plugin } from "./types";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
   crossword,
+  tictactoe,
+  reversi,
 };

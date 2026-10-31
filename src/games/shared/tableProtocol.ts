@@ -29,6 +29,8 @@ export type GameMeta = {
 export const TABLE_GAMES = {
   connect4: { kind: "turn", seats: { min: 2, max: 2 } },
   crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
+  reversi: { kind: "turn", seats: { min: 2, max: 2 } },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

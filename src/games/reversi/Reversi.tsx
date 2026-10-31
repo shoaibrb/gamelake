@@ -15,7 +15,12 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { finishVs, readTally, type Tally, type VsMode } from "../shared/vs";
+import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import {
   botMove,
@@ -44,6 +49,10 @@ const STEP = 75;
 const PAD = "#8be05f";
 const LOTUS = "#ff8fbf";
 
+/** What the table server sends for a Reversi game (see tables/src/plugins/reversi.ts). */
+type OnlineGame = { board: Board; n: number; last: number | null; flipped: number[]; passed: number | null };
+const EMPTY: Board = new Array(64).fill(0);
+
 const name = (i: number) =>
   `${String.fromCharCode(97 + (i % 8))}${8 - Math.floor(i / 8)}`;
 
@@ -51,7 +60,9 @@ export function Reversi({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const r = rvStrings[locale];
-  const [mode, setMode] = useState<VsMode>("easy");
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<AnyVsMode>("easy");
   const [board, setBoard] = useState<Board>(start);
   const [turn, setTurn] = useState<Side>(1);
   const [busy, setBusy] = useState(false);
@@ -79,16 +90,44 @@ export function Reversi({ locale }: { locale: Locale }) {
   /** Bumped on every new game so stale timers and bot replies are ignored. */
   const gen = useRef(0);
   const moveNo = useRef(0);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const table = useTable({
+    game: "reversi",
+    locale,
+    onNoOpponent: () => {
+      reset("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const online = mode === "online";
 
   useEffect(() => {
     setProfile(loadProfile());
     setTally(readTally("reversi-easy"));
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setMode("online");
+      setTally(readTally("reversi-online"));
+      say("idle", o.pickTitle);
+      void table.join(code.toUpperCase());
+    }
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));
     } catch {
       worker.current = null;
     }
     return () => worker.current?.terminate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const say = useCallback((m: Mood, text: string) => {
@@ -140,7 +179,7 @@ export function Reversi({ locale }: { locale: Locale }) {
   }
 
   const reset = useCallback(
-    (m: VsMode) => {
+    (m: AnyVsMode) => {
       gen.current++;
       moveNo.current = 0;
       setMode(m);
@@ -153,9 +192,9 @@ export function Reversi({ locale }: { locale: Locale }) {
       setLesson(null);
       setEnd(null);
       setTally(readTally(`reversi-${m}`));
-      say("idle", m === "2p" ? v.p1Turn : pick(v.hop.idle));
+      say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
-    [say, v],
+    [say, v, o],
   );
 
   const pointOf = (i: number) => {
@@ -317,14 +356,77 @@ export function Reversi({ locale }: { locale: Locale }) {
     finish(b);
   };
 
-  const canPlay = !over && !busy && (mode === "2p" || turn === 1);
+  // ---- online: the table server owns the board --------------------------------------------------
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "reversi",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("reversi-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const g = view?.g as OnlineGame | undefined;
+  /** Seat 0 plays the lily pads, seat 1 the lotus flowers. */
+  const mySide: Side = view?.you === 1 ? 2 : 1;
+  const shown: Board = online ? (g?.board?.length === 64 ? g.board : EMPTY) : board;
+  const shownTurn: Side = online ? (view?.turn === 1 ? 2 : 1) : turn;
+  const shownOver = online ? view?.status !== "playing" : over;
+  const shownLast = online ? (g?.last ?? null) : last;
+  // moves are numbered per round on the server; the round keeps the animation keys apart
+  const shownWave = online ? { n: (view?.round ?? 0) * 1000 + (g?.n ?? 0), order: g?.flipped ?? [] } : wave;
+
+  // a move arrived from the server: sound and ripples, and say so when someone has to pass
+  const seenMove = useRef<string | null>(null);
+  useEffect(() => {
+    if (!online || !g || !view || g.last === null) return;
+    const key = `${view.round}:${g.n}`;
+    if (key === seenMove.current) return;
+    seenMove.current = key;
+    const i = g.last;
+    const who = g.board[i] as Side;
+    const color = who === 1 ? PAD : LOTUS;
+    const pt = pointOf(i);
+    sfx.pop(who === 1 ? 2 : 6);
+    haptic(12);
+    particles.current?.ripple(pt.x, pt.y, 34, color);
+    if (isCorner(i)) particles.current?.splash(pt.x, pt.y, 1.2);
+    g.flipped.forEach((j, k) =>
+      later(() => {
+        if (k < 10) sfx.pop((who === 1 ? 4 : 8) + k);
+        const q = pointOf(j);
+        particles.current?.ripple(q.x, q.y, 22, color);
+      }, FLIP0 + k * STEP + 180),
+    );
+    if (g.passed !== null && view.status === "playing") {
+      const foe = round.nameOf(view.you === 0 ? 1 : 0);
+      later(() => {
+        sfx.unflag();
+        if (g.passed === view.you) say("think", r.onlineYouPass(foe));
+        else say("happy", r.onlineTheyPass(foe));
+      }, FLIP0 + g.flipped.length * STEP + 200);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, g?.n, view?.round]);
+
+  const canPlay = online ? round.myTurn : !over && !busy && (mode === "2p" || turn === 1);
   const moves = useMemo(
-    () => (canPlay ? new Set(legalMoves(board, turn)) : new Set<number>()),
-    [canPlay, board, turn],
+    () => (canPlay ? new Set(legalMoves(shown, shownTurn)) : new Set<number>()),
+    [canPlay, shown, shownTurn],
   );
 
   const tap = (i: number) => {
     unlock();
+    if (online) {
+      if (canPlay && moves.has(i)) table.send({ t: "move", m: { i } });
+      return;
+    }
     if (!canPlay || !moves.has(i)) return;
     const flipped = place(i, turn, board);
     if (mode === "2p") return;
@@ -373,15 +475,30 @@ export function Reversi({ locale }: { locale: Locale }) {
     });
   };
 
-  const modes: { id: VsMode; label: string }[] = [
+  const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: v.twoPlayer },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
-  const n = count(board);
-  const turnName =
-    mode === "2p"
+  const n = count(shown);
+  /** Online, the counters say whose discs they are. */
+  const sideLabel = (sd: Side) =>
+    online && view
+      ? sd === mySide
+        ? r.you
+        : round.nameOf(view.you === 0 ? 1 : 0)
+      : sd === 1
+        ? r.pads
+        : r.lotus;
+  const turnName = online
+    ? view?.status === "playing"
+      ? view.turn === view.you
+        ? v.yourTurn
+        : o.theirTurn(round.nameOf(view.turn))
+      : ""
+    : mode === "2p"
       ? turn === 1
         ? v.p1Turn
         : v.p2Turn
@@ -395,23 +512,28 @@ export function Reversi({ locale }: { locale: Locale }) {
       scene="chess"
       modes={modes}
       mode={mode}
-      onMode={(m) => reset(m as VsMode)}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        seenMove.current = null;
+        reset(m as AnyVsMode);
+      }}
       stats={
         <>
           <span className="sr-only" aria-live="polite">
-            {over ? "" : turnName}
+            {shownOver ? "" : turnName}
           </span>
-          <Stat label={r.pads}>
+          <Stat label={sideLabel(1)}>
             <span
-              className={`${s.chip} ${!over && turn === 1 ? s.chipOn : ""}`}
+              className={`${s.chip} ${!shownOver && shownTurn === 1 ? s.chipOn : ""}`}
             >
               <DiscIcon side={1} />
               <b>{n[1]}</b>
             </span>
           </Stat>
-          <Stat label={r.lotus}>
+          <Stat label={sideLabel(2)}>
             <span
-              className={`${s.chip} ${!over && turn === 2 ? s.chipOn : ""}`}
+              className={`${s.chip} ${!shownOver && shownTurn === 2 ? s.chipOn : ""}`}
             >
               <DiscIcon side={2} />
               <b>{n[2]}</b>
@@ -433,8 +555,12 @@ export function Reversi({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={r.help}
-      lesson={lesson?.text ?? null}
+      lesson={online ? null : (lesson?.text ?? null)}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="reversi" /> : undefined}
       below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={[PAD, LOTUS]} />
+        ) : (
         <div className={sh.controls}>
           <button
             type="button"
@@ -448,6 +574,7 @@ export function Reversi({ locale }: { locale: Locale }) {
             {c.newGame}
           </button>
         </div>
+        )
       }
     >
       <DiscDefs />
@@ -458,9 +585,9 @@ export function Reversi({ locale }: { locale: Locale }) {
           role="grid"
           aria-label="Reversi"
         >
-          {board.map((d, i) => {
+          {shown.map((d, i) => {
             const legal = moves.has(i);
-            const k = wave.order.indexOf(i);
+            const k = shownWave.order.indexOf(i);
             return (
               <button
                 key={i}
@@ -468,23 +595,27 @@ export function Reversi({ locale }: { locale: Locale }) {
                 role="gridcell"
                 aria-label={`${name(i)}${d ? ` ${d === 1 ? r.pads : r.lotus}` : ""}`}
                 aria-disabled={!legal}
-                className={`${s.tile} ${legal ? s.legal : ""} ${last === i ? s.last : ""} ${lesson?.move === i ? s.teachGo : ""} ${lesson?.avoid === i ? s.teachAvoid : ""}`}
+                className={`${s.tile} ${legal ? s.legal : ""} ${shownLast === i ? s.last : ""} ${!online && lesson?.move === i ? s.teachGo : ""} ${!online && lesson?.avoid === i ? s.teachAvoid : ""}`}
                 onClick={() => tap(i)}
               >
                 {d !== 0 && (
                   <Disc
                     key={
-                      k >= 0 ? `f${wave.n}` : last === i ? `p${wave.n}` : "s"
+                      k >= 0
+                        ? `f${shownWave.n}`
+                        : shownLast === i
+                          ? `p${shownWave.n}`
+                          : "s"
                     }
                     side={d}
                     flip={k >= 0}
-                    placed={last === i}
+                    placed={shownLast === i}
                     delay={FLIP0 + k * STEP}
                   />
                 )}
                 {legal && (
                   <span
-                    className={`${s.dot} ${turn === 1 ? s.dotPad : s.dotLotus}`}
+                    className={`${s.dot} ${shownTurn === 1 ? s.dotPad : s.dotLotus}`}
                   />
                 )}
               </button>
@@ -492,6 +623,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           })}
         </div>
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

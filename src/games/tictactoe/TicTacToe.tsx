@@ -8,63 +8,16 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { finishVs, readTally, type Tally, type VsMode } from "../shared/vs";
+import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
+import { botMove, empty, LINES, winner, type Cell, type Level, type Mark } from "./engine";
+import { tttStrings } from "./strings";
 import s from "./tictactoe.module.css";
-
-type Cell = "X" | "O" | null;
-const LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
-];
-
-function winner(b: Cell[]): { who: "X" | "O"; line: number[] } | null {
-  for (const l of LINES) if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { who: b[l[0]]!, line: l };
-  return null;
-}
-
-function minimax(b: Cell[], me: "X" | "O", turn: "X" | "O", depth: number): number {
-  const w = winner(b);
-  if (w) return w.who === me ? 10 - depth : depth - 10;
-  if (b.every(Boolean)) return 0;
-  const scores: number[] = [];
-  for (let i = 0; i < 9; i++) {
-    if (b[i]) continue;
-    b[i] = turn;
-    scores.push(minimax(b, me, turn === "X" ? "O" : "X", depth + 1));
-    b[i] = null;
-  }
-  return turn === me ? Math.max(...scores) : Math.min(...scores);
-}
-
-/** Hop's move. Easy blunders often, medium sometimes, hard never. */
-function botMove(b: Cell[], me: "X" | "O", mode: VsMode): number {
-  const free = b.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
-  const blunder = mode === "easy" ? 0.6 : mode === "medium" ? 0.25 : 0;
-  if (Math.random() < blunder) {
-    // even on easy, take an immediate win sometimes
-    const win = free.find((i) => {
-      const c = b.slice();
-      c[i] = me;
-      return winner(c)?.who === me;
-    });
-    if (win !== undefined && Math.random() < 0.5) return win;
-    return free[Math.floor(Math.random() * free.length)];
-  }
-  let best = -Infinity;
-  let moves: number[] = [];
-  for (const i of free) {
-    const c = b.slice();
-    c[i] = me;
-    const v = minimax(c, me, me === "X" ? "O" : "X", 1);
-    if (v > best) {
-      best = v;
-      moves = [i];
-    } else if (v === best) moves.push(i);
-  }
-  return moves[Math.floor(Math.random() * moves.length)];
-}
 
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
@@ -74,8 +27,11 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = extra.tictactoe[locale];
-  const [mode, setMode] = useState<VsMode>("medium");
-  const [board, setBoard] = useState<Cell[]>(Array(9).fill(null));
+  const o = onlineStrings[locale];
+  const tt = tttStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<AnyVsMode>("medium");
+  const [board, setBoard] = useState<Cell[]>(empty);
   const [turn, setTurn] = useState<"X" | "O">("X");
   const [starter, setStarter] = useState<"X" | "O">("X");
   const [win, setWin] = useState<{ who: "X" | "O"; line: number[] } | null>(null);
@@ -89,21 +45,49 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    setProfile(loadProfile());
-    setTally(readTally(`tictactoe-medium`));
-  }, []);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
     setQuip(text);
   }, []);
 
+  const table = useTable({
+    game: "tictactoe",
+    locale,
+    onNoOpponent: () => {
+      reset("medium", "X");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const online = mode === "online";
+
+  useEffect(() => {
+    setProfile(loadProfile());
+    setTally(readTally(`tictactoe-medium`));
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      setMode("online");
+      setTally(readTally("tictactoe-online"));
+      say("idle", o.pickTitle);
+      void table.join(code.toUpperCase());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const reset = useCallback(
-    (m: VsMode, first: "X" | "O") => {
+    (m: AnyVsMode, first: Mark) => {
       setMode(m);
-      setBoard(Array(9).fill(null));
+      setBoard(empty());
       setTurn(first);
       setStarter(first);
       setWin(null);
@@ -111,9 +95,9 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       setEnd(null);
       setLast(null);
       setTally(readTally(`tictactoe-${m}`));
-      say("idle", m === "2p" ? v.p1Turn : pick(v.hop.idle));
+      say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
-    [say, v],
+    [say, v, o],
   );
 
   const centerOf = (i: number) => {
@@ -190,10 +174,10 @@ export function TicTacToe({ locale }: { locale: Locale }) {
 
   // Hop's turn
   useEffect(() => {
-    if (mode === "2p" || turn !== "O" || win || draw) return;
+    if (mode === "2p" || mode === "online" || turn !== "O" || win || draw) return;
     say("think", pick(v.hop.think));
     const id = setTimeout(() => {
-      const i = botMove(board, "O", mode);
+      const i = botMove(board, "O", mode as Level);
       play(i, "O");
       // did Hop just set up a win threat?
       const threat = LINES.some((l) => l.filter((k) => (k === i ? "O" : board[k]) === "O").length === 2 && l.some((k) => k !== i && !board[k]));
@@ -206,6 +190,10 @@ export function TicTacToe({ locale }: { locale: Locale }) {
 
   const tap = (i: number) => {
     unlock();
+    if (online) {
+      if (round.myTurn && !shown[i]) table.send({ t: "move", m: { i } });
+      return;
+    }
     if (board[i] || win || draw) return;
     if (mode !== "2p" && turn !== "X") return;
     play(i, turn);
@@ -219,14 +207,58 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     }
   };
 
-  const modes: { id: VsMode; label: string }[] = [
+  const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: v.twoPlayer },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
 
-  const turnLabel = win || draw ? "" : mode === "2p" ? (turn === "X" ? v.p1Turn : v.p2Turn) : turn === "X" ? v.yourTurn : v.hopTurn;
+  // ---- online: the table server owns the board --------------------------------------------------
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "tictactoe",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("tictactoe-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const g = view?.g as { board: Cell[]; last: number | null; line: number[] | null } | undefined;
+  /** Seat 0 plays the bamboo X, seat 1 the rings. */
+  const myMark: Mark = view?.you === 1 ? "O" : "X";
+  const shown: Cell[] = online ? (g?.board?.length === 9 ? g.board : empty()) : board;
+  const shownLast = online ? (g?.last ?? null) : last;
+  const shownLine = online ? (g?.line ?? null) : (win?.line ?? null);
+  const shownTurn: Mark = online ? (view?.turn === 1 ? "O" : "X") : turn;
+  const locked = online ? !round.myTurn : !!win || draw;
+
+  // a new mark arrived from the server: ripple + sound where it lands
+  const seenLast = useRef<string | null>(null);
+  useEffect(() => {
+    if (!online || g?.last == null) return;
+    const key = `${view?.round}:${g.last}`;
+    if (key === seenLast.current) return;
+    seenLast.current = key;
+    const who = g.board[g.last];
+    const pt = centerOf(g.last);
+    particles.current?.ripple(pt.x, pt.y, 50, who === "X" ? "#C8F53B" : "#FF8A57");
+    if (who === myMark) sfx.flag();
+    else sfx.pop(4);
+    haptic(10);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, g?.last, view?.round]);
+
+  const turnLabel = online
+    ? view?.status === "playing" ? (view.turn === view.you ? v.yourTurn : o.theirTurn(round.nameOf(view.turn))) : ""
+    : win || draw ? "" : mode === "2p" ? (turn === "X" ? v.p1Turn : v.p2Turn) : turn === "X" ? v.yourTurn : v.hopTurn;
 
   return (
     <GameShell
@@ -234,13 +266,21 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       scene="tictactoe"
       modes={modes}
       mode={mode}
-      onMode={(m) => reset(m as VsMode, "X")}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        seenLast.current = null;
+        reset(m as AnyVsMode, "X");
+      }}
       stats={
         <>
           <span className={sh.turn}>
-            {turn === "X" ? <XMark size={18} /> : <Ring size={18} />}
+            {shownTurn === "X" ? <XMark size={18} /> : <Ring size={18} />}
             {turnLabel || "—"}
           </span>
+          {online && view && (
+            <Stat label={tt.youPlay}>{myMark === "X" ? <XMark size={18} /> : <Ring size={18} />}</Stat>
+          )}
           <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
             <span className={sh.score3}>
               <b>{tally.w}</b>–<b>{tally.l}</b>–<b>{tally.d}</b>
@@ -255,6 +295,8 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
+      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} /> : undefined}
     >
       <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
         <div className={s.bamboo} aria-hidden="true">
@@ -266,7 +308,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
           ))}
           <span className={s.frame} />
         </div>
-        {board.map((v2, i) => (
+        {shown.map((v2, i) => (
           <button
             key={i}
             ref={(el) => {
@@ -274,16 +316,17 @@ export function TicTacToe({ locale }: { locale: Locale }) {
             }}
             type="button"
             role="gridcell"
-            className={`${s.cell} ${win?.line.includes(i) ? s.winCell : ""} ${last === i ? s.last : ""}`}
+            className={`${s.cell} ${shownLine?.includes(i) ? s.winCell : ""} ${shownLast === i ? s.last : ""}`}
             aria-label={`${Math.floor(i / 3) + 1}, ${(i % 3) + 1}: ${v2 ?? "—"}`}
             onClick={() => tap(i)}
-            disabled={!!v2 || !!win || draw}
+            disabled={!!v2 || locked}
           >
             {v2 === "X" && <XMark />}
             {v2 === "O" && <Ring />}
           </button>
         ))}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
