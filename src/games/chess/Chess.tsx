@@ -15,8 +15,8 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
-import { botMove, colorOf, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, type Color, type Move, type State } from "./engine";
-import { chessOnline } from "./strings";
+import { botMove, colorOf, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, teach, type Color, type Lesson, type Move, type State } from "./engine";
+import { chessOnline, chessTeach } from "./strings";
 import s from "./chess.module.css";
 
 /** The board while waiting for an opponent: no pieces at all. */
@@ -54,6 +54,10 @@ export function Chess({ locale }: { locale: Locale }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const worker = useRef<Worker | null>(null);
   const reqId = useRef(0);
+  /** "Teach me": the suggested move and why; cleared by any move, undo or new game. */
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
+  const [teaching, setTeaching] = useState(false);
+  const teachId = useRef(0);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -83,6 +87,9 @@ export function Chess({ locale }: { locale: Locale }) {
   const reset = useCallback(
     (m: AnyVsMode) => {
       reqId.current++;
+      teachId.current++;
+      setLesson(null);
+      setTeaching(false);
       setMode(m);
       setState(fromFEN(START));
       setStack([]);
@@ -196,6 +203,9 @@ export function Chess({ locale }: { locale: Locale }) {
     setHistory(hist);
     setLast(m);
     setSel(null);
+    teachId.current++;
+    setLesson(null);
+    setTeaching(false);
     const pt = centerOf(m.to);
     if (m.capture) {
       particles.current?.splash(pt.x, pt.y, 1);
@@ -329,7 +339,41 @@ export function Chess({ locale }: { locale: Locale }) {
     setState(prev);
     setLast(null);
     setSel(null);
+    teachId.current++;
+    setLesson(null);
+    setTeaching(false);
     sfx.unflag();
+  };
+
+  // "Teach me" (solo games against Hop only): the bot worker searches, Hop points at the move and says why.
+  const canTeach = !online && mode !== "2p" && myTurn && !promo;
+  const showLesson = (l: Lesson | null) => {
+    setTeaching(false);
+    if (!l) return;
+    const text = chessTeach[locale](l);
+    setLesson({ ...l, text });
+    setSel(l.move.from);
+    say("think", text);
+    sfx.flag();
+  };
+  const useTeach = () => {
+    unlock();
+    if (!canTeach || teaching) return;
+    const id = ++teachId.current;
+    const w = worker.current;
+    if (!w) {
+      showLesson(teach(state));
+      return;
+    }
+    setTeaching(true);
+    say("think", pick(v.hop.think));
+    const onMsg = (e: MessageEvent<{ id: number; lesson?: Lesson | null }>) => {
+      if (e.data.id !== -id || e.data.lesson === undefined) return;
+      w.removeEventListener("message", onMsg);
+      if (id === teachId.current) showLesson(e.data.lesson);
+    };
+    w.addEventListener("message", onMsg);
+    w.postMessage({ id: -id, kind: "teach", state });
   };
 
   const modes: { id: AnyVsMode; label: string }[] = [
@@ -392,6 +436,7 @@ export function Chess({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
+      lesson={online || mode === "2p" ? null : (lesson?.text ?? null)}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
       below={
         online ? (
@@ -401,6 +446,14 @@ export function Chess({ locale }: { locale: Locale }) {
           <button type="button" className={sh.btn} onClick={undo} disabled={!stack.length || over || thinking || mode === "hard"}>
             ↶ {v.undo}
           </button>
+          {mode !== "2p" && (
+            <button type="button" className={`${sh.btn} ${s.teachBtn}`} onClick={useTeach} disabled={!canTeach || teaching} aria-busy={teaching || undefined}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
+              </svg>
+              {c.teachBtn}
+            </button>
+          )}
           <button type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}
           </button>
@@ -420,7 +473,7 @@ export function Chess({ locale }: { locale: Locale }) {
               type="button"
               role="gridcell"
               aria-label={`${name(i)} ${p || ""}`}
-              className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${shownLast && (shownLast.from === i || shownLast.to === i) ? s.last : ""} ${checkSq === i ? s.check : ""}`}
+              className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${shownLast && (shownLast.from === i || shownLast.to === i) ? s.last : ""} ${checkSq === i ? s.check : ""} ${lesson && !online && lesson.move.from === i ? s.teachSrc : ""} ${lesson && !online && lesson.move.to === i ? s.teachTo : ""}`}
               onClick={() => tap(i)}
             >
               {d % 8 === 0 && <span className={s.rankLbl}>{8 - Math.floor(i / 8)}</span>}

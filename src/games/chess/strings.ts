@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { Lesson } from "./engine";
 
 /** Chess text for online tables (the rest lives in shared/gameStrings `extra.chess`). */
 export type ChessOnlineStrings = {
@@ -31,5 +32,219 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
   de: {
     youWhite: "Diese Runde hast du Weiß und eröffnest.",
     youBlack: "Diese Runde hast du Schwarz. Weiß zieht zuerst, dann bist du dran.",
+  },
+};
+
+/** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
+export const chessTeach: Record<Locale, (l: Lesson) => string> = {
+  en: (l) => {
+    const N: Record<string, string> = { p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x]);
+    switch (l.kind) {
+      case "mate": return `Checkmate! After this move your ${p} attacks Hop's king, and the king has nowhere left to go.`;
+      case "escapeKing": return "You're in check! Step your king to this square, where nothing can attack it.";
+      case "escapeTake": return `You're in check! The best way out is to take that ${t} with your ${p}.`;
+      case "escapeBlock": return `You're in check! Put your ${p} in the way to block the attack on your king.`;
+      case "promote": return "Push this pawn to the last row and it becomes a queen, the strongest piece!";
+      case "free": return `A free ${t}! Nothing guards it, so your ${p} can take it and stay safe.`;
+      case "trade": return `Good trade: your ${p} takes Hop's ${t}. Even if Hop takes back, a ${t} is worth more than a ${p}.`;
+      case "swap": return `A fair swap: your ${p} takes Hop's ${t}. Trading evenly is fine when nothing better is around.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Fork! Your ${p} checks the king and attacks the ${b} too. Once the king steps away, the ${b} is yours.`
+        : `Fork! From here your ${p} attacks the ${a} and the ${b} at once. Hop can only save one of them.`;
+      case "attack": return `Your ${p} lands on a safe square and attacks Hop's ${t}, so Hop has to do something about it.`;
+      case "rescue": return `Your ${p} was under attack. Move it here, where it's safe.`;
+      case "castle": return "Castle now! Your king tucks in safely behind its pawns, and your rook joins the game.";
+      case "develop": return `Bring out your ${p}. In the opening, get your knights and bishops off the back row early.`;
+      case "centre": return "Grab the centre with this pawn. Pawns in the middle give your pieces room to move.";
+      case "passed": return "No enemy pawn can stop this one. Push it: every step takes it closer to becoming a queen.";
+      case "check": return `Check with your ${p}! Hop has to answer, and nothing can take your ${p} on that square.`;
+      case "safe": return `No tricks right now, so play a solid move: your ${p} is better placed here, and safe.`;
+    }
+  },
+  es: (l) => {
+    // [noun, noun with article, feminine?]
+    const N: Record<string, [string, string, boolean]> = {
+      p: ["peón", "el peón", false],
+      n: ["caballo", "el caballo", false],
+      b: ["alfil", "el alfil", false],
+      r: ["torre", "la torre", true],
+      q: ["dama", "la dama", true],
+      k: ["rey", "el rey", false],
+    };
+    const [p, , pf] = N[l.piece];
+    const [tn, t, tf] = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x][1]);
+    const lo = (f: boolean) => (f ? "la" : "lo");
+    switch (l.kind) {
+      case "mate": return `¡Jaque mate! Tras esta jugada, tu ${p} ataca al rey de Hop, y el rey ya no tiene adónde ir.`;
+      case "escapeKing": return "¡Estás en jaque! Mueve tu rey a esta casilla, donde nada puede atacarlo.";
+      case "escapeTake": return `¡Estás en jaque! La mejor salida es capturar ${t} con tu ${p}.`;
+      case "escapeBlock": return `¡Estás en jaque! Pon tu ${p} en medio para tapar el ataque a tu rey.`;
+      case "promote": return "Lleva este peón a la última fila y se convierte en dama, ¡la pieza más fuerte!";
+      case "free": return `¡Pieza gratis! Nadie protege ${t}, así que tu ${p} puede capturar${lo(tf)} sin peligro.`;
+      case "trade": return `Buen cambio: tu ${p} captura ${t} de Hop. Aunque Hop recapture, ${tf ? "una" : "un"} ${tn} vale más que ${pf ? "una" : "un"} ${p}.`;
+      case "swap": return `Un cambio justo: tu ${p} captura ${t} de Hop. Cambiar piezas iguales está bien si no hay nada mejor.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `¡Ataque doble! Tu ${p} da jaque y además ataca ${b}. Cuando el rey se aparte, esa pieza es tuya.`
+        : `¡Ataque doble! Desde aquí tu ${p} ataca ${a} y ${b} a la vez. Hop solo puede salvar una.`;
+      case "attack": return `Tu ${p} va a una casilla segura y ataca ${t} de Hop, así que Hop tendrá que hacer algo.`;
+      case "rescue": return `Tu ${p} estaba ${pf ? "amenazada" : "amenazado"}. Muéve${lo(pf)} aquí, donde está a salvo.`;
+      case "castle": return "¡Enroca ya! Tu rey se protege detrás de sus peones y tu torre entra en juego.";
+      case "develop": return `Saca tu ${p}. En la apertura, saca pronto los caballos y los alfiles de la última fila.`;
+      case "centre": return "Ocupa el centro con este peón. Los peones del centro dan espacio a tus piezas.";
+      case "passed": return "Ningún peón rival puede pararlo. Avánzalo: cada paso lo acerca a convertirse en dama.";
+      case "check": return `¡Jaque con tu ${p}! Hop tiene que responder, y en esa casilla nada puede capturar${lo(pf)}.`;
+      case "safe": return `Ahora no hay trucos, así que juega algo sólido: tu ${p} queda mejor ${pf ? "colocada" : "colocado"} aquí, y a salvo.`;
+    }
+  },
+  pt: (l) => {
+    // [noun, noun with article, feminine?]
+    const N: Record<string, [string, string, boolean]> = {
+      p: ["peão", "o peão", false],
+      n: ["cavalo", "o cavalo", false],
+      b: ["bispo", "o bispo", false],
+      r: ["torre", "a torre", true],
+      q: ["dama", "a dama", true],
+      k: ["rei", "o rei", false],
+    };
+    const [pn, , pf] = N[l.piece];
+    const p = `${pf ? "sua" : "seu"} ${pn}`;
+    const P = p.charAt(0).toUpperCase() + p.slice(1);
+    const [tn, t, tf] = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x][1]);
+    switch (l.kind) {
+      case "mate": return `Xeque-mate! Depois deste lance, ${p} ataca o rei do Hop, e o rei não tem mais para onde ir.`;
+      case "escapeKing": return "Você está em xeque! Leve seu rei para esta casa, onde nada pode atacá-lo.";
+      case "escapeTake": return `Você está em xeque! A melhor saída é capturar ${t} com ${p}.`;
+      case "escapeBlock": return `Você está em xeque! Coloque ${p} no caminho para bloquear o ataque ao seu rei.`;
+      case "promote": return "Leve este peão até a última fileira e ele vira dama, a peça mais forte!";
+      case "free": return `Peça de graça! Nada protege ${t}, então ${p} pode capturar sem perigo.`;
+      case "trade": return `Boa troca: ${p} captura ${t} do Hop. Mesmo que o Hop recapture, ${tf ? "uma" : "um"} ${tn} vale mais que ${pf ? "uma" : "um"} ${pn}.`;
+      case "swap": return `Uma troca justa: ${p} captura ${t} do Hop. Trocar peças iguais é bom quando não há nada melhor.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Garfo! ${P} dá xeque e ainda ataca ${b}. Quando o rei sair, essa peça é sua.`
+        : `Garfo! Daqui ${p} ataca ${a} e ${b} ao mesmo tempo. O Hop só consegue salvar uma.`;
+      case "attack": return `${P} vai para uma casa segura e ataca ${t} do Hop, então o Hop vai ter que reagir.`;
+      case "rescue": return `${P} estava sob ataque. Leve para cá, onde fica a salvo.`;
+      case "castle": return "Faça o roque agora! Seu rei fica protegido atrás dos peões e sua torre entra no jogo.";
+      case "develop": return `Desenvolva ${p}. Na abertura, tire cedo os cavalos e os bispos da primeira fileira.`;
+      case "centre": return "Ocupe o centro com este peão. Peões no meio dão espaço para suas peças.";
+      case "passed": return "Nenhum peão adversário consegue pará-lo. Avance: cada passo o deixa mais perto de virar dama.";
+      case "check": return `Xeque com ${p}! O Hop tem que responder, e nessa casa nada pode capturá-${pf ? "la" : "lo"}.`;
+      case "safe": return `Nada de truques agora, então jogue firme: ${p} fica mais bem ${pf ? "colocada" : "colocado"} aqui, e a salvo.`;
+    }
+  },
+  tr: (l) => {
+    // your X: [nominative, accusative, "with"]; Hop's X (accusative); bare noun
+    const N: Record<string, [string, string, string, string, string]> = {
+      p: ["piyonun", "piyonunu", "piyonunla", "piyonunu", "piyon"],
+      n: ["atın", "atını", "atınla", "atını", "at"],
+      b: ["filin", "filini", "filinle", "filini", "fil"],
+      r: ["kalen", "kaleni", "kalenle", "kalesini", "kale"],
+      q: ["vezirin", "vezirini", "vezirinle", "vezirini", "vezir"],
+      k: ["şahın", "şahını", "şahınla", "şahını", "şah"],
+    };
+    const [p, pAcc, pIns] = N[l.piece];
+    const up = (x: string) => x.charAt(0).toLocaleUpperCase("tr") + x.slice(1);
+    const P = up(p);
+    const tg = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x][4]);
+    switch (l.kind) {
+      case "mate": return `Şah mat! Bu hamleden sonra ${p} Hop'un şahına saldırıyor ve şahın kaçacak yeri kalmıyor.`;
+      case "escapeKing": return "Şah çekildi! Şahını bu kareye götür, burada ona hiçbir taş saldıramaz.";
+      case "escapeTake": return `Şah çekildi! En iyi çıkış: ${pIns} Hop'un ${tg[3]} almak.`;
+      case "escapeBlock": return `Şah çekildi! ${up(pAcc)} araya koyarak şahına gelen saldırıyı kes.`;
+      case "promote": return "Bu piyonu son sıraya ilerlet, en güçlü taş olan vezire dönüşsün!";
+      case "free": return `Bedava taş! Bu ${tg[4]} korunmuyor, ${p} onu güvenle alabilir.`;
+      case "trade": return `İyi değişim: ${p} Hop'un ${tg[3]} alıyor. Hop geri alsa bile verdiğinden fazlasını kazanırsın.`;
+      case "swap": return `Adil bir değişim: ${p} Hop'un ${tg[3]} alıyor. Daha iyisi yoksa eşit değişim iyidir.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Çatal! ${P} hem şah çekiyor hem de başka bir taşa (${b}) saldırıyor. Şah kaçınca o taş senin.`
+        : `Çatal! ${P} buradan aynı anda iki taşa saldırıyor: ${a} ve ${b}. Hop sadece birini kurtarabilir.`;
+      case "attack": return `${P} güvenli bir kareye geçip Hop'un ${tg[3]} tehdit ediyor. Hop buna bir çare bulmak zorunda.`;
+      case "rescue": return `${P} saldırı altındaydı. Onu buraya götür, burada güvende.`;
+      case "castle": return "Hemen rok yap! Şahın piyonlarının arkasında güvende olur, kalen de oyuna girer.";
+      case "develop": return `${up(pAcc)} oyuna sok. Açılışta atları ve filleri erkenden arka sıradan çıkar.`;
+      case "centre": return "Bu piyonla merkezi al. Ortadaki piyonlar taşlarına hareket alanı açar.";
+      case "passed": return "Hiçbir rakip piyon bunu durduramaz. İlerlet: her adım onu vezir olmaya yaklaştırır.";
+      case "check": return `${up(pIns)} şah çek! Hop cevap vermek zorunda ve o karede ${pAcc} hiçbir taş alamaz.`;
+      case "safe": return `Şu an bir numara yok, sağlam oyna: ${p} burada daha iyi duruyor ve güvende.`;
+    }
+  },
+  fr: (l) => {
+    // [noun, noun with article, feminine?]
+    const N: Record<string, [string, string, boolean]> = {
+      p: ["pion", "le pion", false],
+      n: ["cavalier", "le cavalier", false],
+      b: ["fou", "le fou", false],
+      r: ["tour", "la tour", true],
+      q: ["dame", "la dame", true],
+      k: ["roi", "le roi", false],
+    };
+    const [p, , pf] = N[l.piece];
+    const [, t, tf] = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x][1]);
+    const e = (f: boolean) => (f ? "e" : "");
+    const le = (f: boolean) => (f ? "la" : "le");
+    switch (l.kind) {
+      case "mate": return `Échec et mat ! Après ce coup, votre ${p} attaque le roi de Hop, et le roi n'a plus aucune case où aller.`;
+      case "escapeKing": return "Vous êtes en échec ! Placez votre roi sur cette case, où rien ne peut l'attaquer.";
+      case "escapeTake": return `Vous êtes en échec ! La meilleure parade : prendre ${t} avec votre ${p}.`;
+      case "escapeBlock": return `Vous êtes en échec ! Interposez votre ${p} pour couper l'attaque sur votre roi.`;
+      case "promote": return "Poussez ce pion jusqu'à la dernière rangée : il devient une dame, la pièce la plus forte !";
+      case "free": return `Pièce gratuite ! Rien ne protège ${t}, alors votre ${p} peut ${le(tf)} prendre sans risque.`;
+      case "trade": return `Bon échange : votre ${p} prend ${t} de Hop. Même si Hop reprend, vous gagnez plus que vous ne donnez.`;
+      case "swap": return `Un échange équitable : votre ${p} prend ${t} de Hop. Échanger à égalité, c'est bien quand rien de mieux ne s'offre.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Fourchette ! Votre ${p} fait échec et attaque aussi ${b}. Dès que le roi bouge, cette pièce est à vous.`
+        : `Fourchette ! D'ici, votre ${p} attaque ${a} et ${b} en même temps. Hop ne peut en sauver qu'une.`;
+      case "attack": return `Votre ${p} se pose sur une case sûre et attaque ${t} de Hop : Hop va devoir réagir.`;
+      case "rescue": return `Votre ${p} était attaqué${e(pf)}. Mettez-${le(pf)} ici, à l'abri.`;
+      case "castle": return "Roquez maintenant ! Votre roi se met à l'abri derrière ses pions et votre tour entre en jeu.";
+      case "develop": return `Sortez votre ${p}. Dans l'ouverture, sortez tôt les cavaliers et les fous de la première rangée.`;
+      case "centre": return "Prenez le centre avec ce pion. Des pions au milieu donnent de l'espace à vos pièces.";
+      case "passed": return "Aucun pion adverse ne peut l'arrêter. Poussez-le : chaque pas le rapproche de la promotion en dame.";
+      case "check": return `Échec avec votre ${p} ! Hop doit répondre, et sur cette case rien ne peut ${le(pf)} prendre.`;
+      case "safe": return `Pas de piège pour l'instant, alors jouez solide : votre ${p} est mieux placé${e(pf)} ici, et à l'abri.`;
+    }
+  },
+  de: (l) => {
+    // dein X: [nominative, accusative, dative]; the X (accusative); er/sie; ihn/sie
+    const N: Record<string, [string, string, string, string, string, string]> = {
+      p: ["dein Bauer", "deinen Bauern", "deinem Bauern", "den Bauern", "er", "ihn"],
+      n: ["dein Springer", "deinen Springer", "deinem Springer", "den Springer", "er", "ihn"],
+      b: ["dein Läufer", "deinen Läufer", "deinem Läufer", "den Läufer", "er", "ihn"],
+      r: ["dein Turm", "deinen Turm", "deinem Turm", "den Turm", "er", "ihn"],
+      q: ["deine Dame", "deine Dame", "deiner Dame", "die Dame", "sie", "sie"],
+      k: ["dein König", "deinen König", "deinem König", "den König", "er", "ihn"],
+    };
+    const [p, pAcc, pDat, , er, ihn] = N[l.piece];
+    const P = p.charAt(0).toUpperCase() + p.slice(1);
+    const t = N[l.target ?? "p"][3];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x][3]);
+    switch (l.kind) {
+      case "mate": return `Schachmatt! Nach diesem Zug greift ${p} Hops König an, und der König kann nirgends mehr hin.`;
+      case "escapeKing": return "Du stehst im Schach! Zieh deinen König auf dieses Feld, dort kann ihn nichts angreifen.";
+      case "escapeTake": return `Du stehst im Schach! Am besten schlägst du ${t} mit ${pDat}.`;
+      case "escapeBlock": return `Du stehst im Schach! Stell ${pAcc} dazwischen und blockiere den Angriff auf deinen König.`;
+      case "promote": return "Schieb diesen Bauern auf die letzte Reihe, dann wird er zur Dame, der stärksten Figur!";
+      case "free": return `Eine Figur gratis! Niemand deckt ${t}, also schlägt ${p} gefahrlos zu.`;
+      case "trade": return `Guter Tausch: ${p} schlägt ${t} von Hop. Selbst wenn Hop zurückschlägt, gewinnst du mehr, als du gibst.`;
+      case "swap": return `Ein fairer Tausch: ${p} schlägt ${t} von Hop. Gleich gegen gleich ist gut, wenn nichts Besseres da ist.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Gabel! ${P} gibt Schach und greift auch ${b} an. Sobald der König ausweicht, gehört die Figur dir.`
+        : `Gabel! Von hier greift ${p} ${a} und ${b} gleichzeitig an. Hop kann nur eine davon retten.`;
+      case "attack": return `${P} steht hier sicher und greift ${t} von Hop an. Hop muss etwas dagegen tun.`;
+      case "rescue": return `${P} wurde angegriffen. Zieh ${ihn} hierher, hier ist ${er} sicher.`;
+      case "castle": return "Jetzt rochieren! Dein König steht sicher hinter seinen Bauern, und dein Turm kommt ins Spiel.";
+      case "develop": return `Entwickle ${pAcc}. In der Eröffnung sollten Springer und Läufer früh von der Grundreihe weg.`;
+      case "centre": return "Besetz mit diesem Bauern das Zentrum. Bauern in der Mitte geben deinen Figuren Platz.";
+      case "passed": return "Kein gegnerischer Bauer kann ihn aufhalten. Schieb ihn vor: Jeder Schritt bringt ihn näher an die Umwandlung zur Dame.";
+      case "check": return `Schach mit ${pDat}! Hop muss reagieren, und auf diesem Feld kann ${ihn} nichts schlagen.`;
+      case "safe": return `Gerade gibt es keinen Trick, also spiel solide: ${P} steht hier besser, und sicher.`;
+    }
   },
 };

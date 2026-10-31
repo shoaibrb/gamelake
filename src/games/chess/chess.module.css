@@ -135,6 +135,45 @@
 .dotB {
   background: #1d3566;
 }
+/* "Teach me": a gold ring on the piece to move, a glowing gold target where it goes */
+.teachSrc {
+  box-shadow: inset 0 0 0 4px #ffc93c;
+  animation: teachGlow 1.1s ease-in-out infinite;
+}
+.teachTo::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 4px dashed #ffc93c;
+  background: radial-gradient(circle, rgba(255, 226, 138, 0.55) 0%, rgba(244, 183, 58, 0.25) 55%, transparent 72%);
+  pointer-events: none;
+  animation: teachGlow 1.1s ease-in-out infinite;
+}
+.teachBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .teachBtn svg {
+    display: none;
+  }
+}
+@keyframes teachGlow {
+  50% {
+    filter: brightness(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teachSrc,
+  .teachTo::after {
+    animation: none;
+  }
+}
 @keyframes land {
   0% {
     transform: translateY(-18%) scale(1.12);

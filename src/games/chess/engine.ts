@@ -315,3 +315,140 @@ export function perft(s: State, d: number): number {
   for (const m of legal(s)) n += perft(make(s, m), d - 1);
   return n;
 }
+
+/* ---------------- Teach me ---------------- */
+
+export type LessonKind =
+  | "mate"
+  | "escapeKing"
+  | "escapeTake"
+  | "escapeBlock"
+  | "promote"
+  | "free"
+  | "trade"
+  | "swap"
+  | "fork"
+  | "attack"
+  | "rescue"
+  | "castle"
+  | "develop"
+  | "centre"
+  | "passed"
+  | "check"
+  | "safe";
+/** What Hop suggests: the move, why, and the pieces the explanation names (lowercase letters). */
+export type Lesson = { kind: LessonKind; move: Move; piece: string; target?: string; targets?: string[] };
+
+const lower = (p: string) => p.toLowerCase();
+
+/** Enemy pieces (not pawns) that the piece on `at` attacks, by square. */
+function hits(s: State, at: number): number[] {
+  const c = colorOf(s.b[at]);
+  if (!c) return [];
+  const view: State = { ...s, turn: c, castle: "", ep: -1 };
+  return pseudo(view)
+    .filter((m) => m.from === at && m.capture && lower(m.capture) !== "p")
+    .map((m) => m.to);
+}
+
+/** Could the piece on `at` be won by its owner's opponent? (attacked and unguarded, or attacked by something cheaper) */
+function hanging(b: string[], at: number): boolean {
+  const p = b[at];
+  const c = colorOf(p);
+  if (!c) return false;
+  const them: Color = c === "w" ? "b" : "w";
+  if (!attacked(b, at, them)) return false;
+  if (!attacked(b, at, c)) return true;
+  const s: State = { b, turn: them, castle: "", ep: -1, half: 0, full: 1 };
+  return pseudo(s).some((m) => m.to === at && VAL[lower(b[m.from])] < VAL[lower(p)]);
+}
+
+/** No enemy pawn ahead of it on its own or the next files. */
+function passedPawn(b: string[], at: number): boolean {
+  const p = b[at];
+  if (lower(p) !== "p") return false;
+  const white = p === "P";
+  const enemy = white ? "p" : "P";
+  const f = file(at);
+  for (let r = Math.floor(at / 8) + (white ? -1 : 1); r >= 0 && r < 8; r += white ? -1 : 1) {
+    for (const df of [-1, 0, 1]) {
+      const ff = f + df;
+      if (ff >= 0 && ff < 8 && b[r * 8 + ff] === enemy) return false;
+    }
+  }
+  return true;
+}
+
+const CENTRE = new Set([27, 28, 35, 36]); // d5 e5 d4 e4
+
+/** Say what a move does, the way a coach would. */
+export function explain(s: State, m: Move): Lesson {
+  const piece = lower(s.b[m.from]);
+  const n = make(s, m);
+  const L = (kind: LessonKind, extra: Partial<Lesson> = {}): Lesson => ({ kind, move: m, piece, ...extra });
+  if (inCheck(n) && !legal(n).length) {
+    // name the piece that gives the check: after a quiet or discovered mate it isn't the one that moved
+    const king = kingSq(n.b, n.turn);
+    const hitsKing = pseudo({ ...n, turn: s.turn, castle: "", ep: -1 }).filter((x) => x.to === king);
+    const by = hitsKing.find((x) => x.from === m.to) ?? hitsKing[0];
+    return { ...L("mate"), piece: by ? lower(n.b[by.from]) : piece };
+  }
+  if (inCheck(s)) {
+    if (m.capture) return L("escapeTake", { target: lower(m.capture) });
+    if (piece === "k") return L("escapeKing");
+    return L("escapeBlock");
+  }
+  const safeThere = !hanging(n.b, m.to);
+  if (m.promo && safeThere) return L("promote");
+  if (m.capture) {
+    const cap = lower(m.capture);
+    if (!attacked(n.b, m.to, n.turn)) return L("free", { target: cap });
+    if (VAL[cap] > VAL[piece]) return L("trade", { target: cap });
+    if (Math.abs(VAL[cap] - VAL[piece]) <= 10) return L("swap", { target: cap });
+  }
+  if (safeThere && piece !== "k") {
+    const big = hits(n, m.to).filter((t) => lower(n.b[t]) === "k" || VAL[lower(n.b[t])] > VAL[piece] || hanging(n.b, t));
+    if (big.length >= 2) {
+      const ts = big.map((t) => lower(n.b[t])).sort((a, b) => (a === "k" ? -1 : b === "k" ? 1 : VAL[b] - VAL[a]));
+      return L("fork", { targets: ts.slice(0, 2) });
+    }
+    if (big.length === 1 && lower(n.b[big[0]]) !== "k") return L("attack", { target: lower(n.b[big[0]]) });
+  }
+  if (!m.capture && piece !== "p" && hanging(s.b, m.from) && safeThere) return L("rescue");
+  if (m.castle) return L("castle");
+  const opening = s.full <= 12;
+  const backRank = s.turn === "w" ? 7 : 0;
+  if (opening && (piece === "n" || piece === "b") && Math.floor(m.from / 8) === backRank && safeThere) return L("develop");
+  if (opening && piece === "p" && CENTRE.has(m.to) && safeThere) return L("centre");
+  if (piece === "p" && passedPawn(n.b, m.to) && safeThere) return L("passed");
+  if (inCheck(n) && safeThere) return L("check");
+  return L("safe");
+}
+
+/** Clearest ideas first: among equally good moves Hop shows the one that teaches most. */
+const KIND_RANK: LessonKind[] = ["mate", "escapeTake", "escapeBlock", "escapeKing", "promote", "free", "fork", "trade", "rescue", "castle", "develop", "centre", "passed", "attack", "swap", "check", "safe"];
+
+/**
+ * "Teach me": a strong move for the side to move, explained by what it does.
+ * The bot's own search rates every move; among the ones (nearly) as good as the best,
+ * Hop picks the one with the clearest idea. Heavy: run it in the bot worker.
+ */
+export function teach(s: State): Lesson | null {
+  const moves = legal(s);
+  if (!moves.length) return null;
+  for (const m of moves) {
+    const n = make(s, m);
+    if (inCheck(n) && !legal(n).length) return explain(s, m);
+  }
+  curBoard = s.b;
+  order(moves);
+  const list = moves.map((m) => ({ m, v: -search(make(s, m), 2, -Infinity, Infinity, 1) })).sort((a, b) => b.v - a.v);
+  const best = list[0].v;
+  let pick: Lesson | null = null;
+  // castling looks a little slow to a shallow search, but it's worth teaching early on
+  for (const { m } of list.filter((x) => x.v >= best - (x.m.castle ? 40 : 20)).slice(0, 10)) {
+    const l = explain(s, m);
+    if (!pick || KIND_RANK.indexOf(l.kind) < KIND_RANK.indexOf(pick.kind)) pick = l;
+  }
+  return pick;
+}
