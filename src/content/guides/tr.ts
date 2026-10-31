@@ -14,7 +14,7 @@ const tr: GuideSet = {
         "Günün kelimesi herkes için aynıdır ve her gün değişir. Kolay, Orta ve Zor istediğin kadar oynayabileceğin pratik oyunlarıdır. Zor'da bulduğun bütün ipuçlarını yeniden kullanmalısın.",
       ],
       tips: [
-        "Beş farklı ve sık kullanılan harften oluşan bir kelimeyle başla: KALEM, SAKİN ya da DERİN gibi.",
+        "Beş farklı ve sık kullanılan harften oluşan bir kelimeyle başla: MERAK, EKRAN ya da KALEM gibi.",
         "İkinci tahminde koyu çıkan harfleri tekrar etme, yeni harfler dene.",
         "A, E ve İ çok sık geçer; bunları erken öğrenmeye çalış.",
         "Takıldın mı? Öğret düğmesine bas (Kolay ve Orta): Hop ne bildiğini anlatır ve bütün ipuçlarına uyan bir kelime önerir.",
