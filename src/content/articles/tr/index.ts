@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
 import a5LetterWordGameStrategy from "./5-letter-word-game-strategy";
 import bestStartingWords from "./best-starting-words";
 import blockPuzzleTips from "./block-puzzle-tips";
@@ -115,4 +116,5 @@ export const translations: TranslatedArticle[] = [
   ticTacToeStrategy,
   waterSortPuzzleTips,
   wordSearchForKids,
+  playSeaBattleOnlineWithFriends,
 ];
