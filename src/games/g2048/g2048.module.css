@@ -149,3 +149,69 @@
   margin-top: 0;
   margin-bottom: 0;
 }
+
+/* ---------- "Teach me": the suggested swipe and the cells Hop points at ---------- */
+.teachCell {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: calc(var(--cell) * 0.16);
+  box-shadow:
+    inset 0 0 0 3px #c8f53b,
+    0 0 14px rgba(200, 245, 59, 0.75);
+  pointer-events: none;
+  animation: teachGlow 0.9s ease-in-out infinite alternate;
+}
+.teachArrow {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(2, 18, 26, 0.55));
+  animation: teachNudge 0.9s ease-in-out infinite alternate;
+}
+.teachArrow path {
+  fill: rgba(200, 245, 59, 0.92);
+  stroke: #0a1f2b;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.teachArrow.teachBad {
+  animation: none;
+  opacity: 0.9;
+}
+.teachArrow.teachBad path {
+  fill: rgba(255, 107, 44, 0.85);
+}
+.teachArrow path.teachX {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+@keyframes teachGlow {
+  to {
+    box-shadow:
+      inset 0 0 0 3px #c8f53b,
+      0 0 4px rgba(200, 245, 59, 0.3);
+  }
+}
+@keyframes teachNudge {
+  to {
+    scale: 1.08;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teachCell,
+  .teachArrow {
+    animation: none;
+  }
+}
+
+/* control labels stay on one line on narrow phones */
+.ctl {
+  padding: 0 6px;
+  white-space: nowrap;
+}

@@ -14,6 +14,7 @@ import { useClassic } from "../shared/Classic";
 import sh from "../shared/shell.module.css";
 import { canMove, maxTile, move, settle, start, type Dir, type State } from "./engine";
 import { g2048Strings } from "./strings";
+import { teach, type Lesson2048 } from "./teach";
 import s from "./g2048.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -88,6 +89,8 @@ export function G2048({ locale }: { locale: Locale }) {
   const day = useRef<string | null>(null);
   const recorded = useRef(false);
   const [classic, toggleClassic] = useClassic("2048");
+  /** "Teach me": the swipe Hop suggests, the cells he points at, and why. */
+  const [lesson, setLesson] = useState<(Lesson2048 & { text: string }) | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
     setMood(m);
@@ -105,6 +108,7 @@ export function G2048({ locale }: { locale: Locale }) {
         setOver(true);
         setEnd(null);
         setRaceEnd(null);
+        setLesson(null);
         recorded.current = true;
         raceRound.current = 0;
         raceMoves.current = "";
@@ -120,6 +124,7 @@ export function G2048({ locale }: { locale: Locale }) {
       setOver(false);
       setEnd(null);
       setRaceEnd(null);
+      setLesson(null);
       recorded.current = false;
       setBest(store<number>(`gl-2048-best-${m === "daily" ? `daily-${todayKey()}` : m}`) ?? 0);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
@@ -276,6 +281,7 @@ export function G2048({ locale }: { locale: Locale }) {
         return;
       }
       busy.current = true;
+      setLesson(null);
       setPrev(state);
       setState(r.s);
       if (r.gained) {
@@ -362,7 +368,39 @@ export function G2048({ locale }: { locale: Locale }) {
     if (!prev || !CAN_UNDO[mode] || over || busy.current) return;
     setState(prev);
     setPrev(null);
+    setLesson(null);
     sfx.unflag();
+  };
+
+  // "Teach me": Hop points the swipe out on the board and says which corner idea it follows.
+  const useTeach = () => {
+    if (!state || race || over || end || busy.current) return;
+    unlock();
+    const l = teach(state);
+    if (!l) return;
+    const tt = t.teach;
+    const go = tt.go[l.dir];
+    const text =
+      l.kind === "start"
+        ? tt.start(go)
+        : l.kind === "forced"
+          ? tt.forced(go)
+          : l.kind === "intoCorner"
+            ? tt.intoCorner(go, l.v)
+            : l.kind === "avoid"
+              ? tt.avoid(go, l.v, tt.dir[l.avoid ?? "up"])
+              : l.kind === "chain"
+                ? tt.chain(go, (l.chain ?? []).join(" → "))
+                : l.kind === "mergeCorner"
+                  ? tt.mergeCorner(go, l.made ?? l.v, l.v)
+                  : l.kind === "fillRow"
+                    ? tt.fillRow(go, l.v)
+                    : l.kind === "space"
+                      ? tt.space(go, l.free ?? 0)
+                      : tt.safe(go, l.v);
+    setLesson({ ...l, text });
+    say("think", text);
+    sfx.flag();
   };
 
   if (!state) return <div style={{ minHeight: 520 }} />;
@@ -429,6 +467,7 @@ export function G2048({ locale }: { locale: Locale }) {
         ) : undefined
       }
       coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
+      lesson={race ? null : (lesson?.text ?? null)}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}
       below={
         race ? (
@@ -438,12 +477,15 @@ export function G2048({ locale }: { locale: Locale }) {
           </div>
         ) : (
         <div className={sh.controls}>
+          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={useTeach} disabled={over || !!end}>
+            🐸 {c.teachBtn}
+          </button>
           {CAN_UNDO[mode] && (
-            <button type="button" className={sh.btn} onClick={undo} disabled={!prev || over}>
+            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!prev || over}>
               ↶ {t.undo}
             </button>
           )}
-          <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>
@@ -481,11 +523,50 @@ export function G2048({ locale }: { locale: Locale }) {
                 <b style={{ fontSize: `${cell * (tile.v >= 1000 ? 0.3 : tile.v >= 100 ? 0.38 : 0.46)}px` }}>{tile.v}</b>
               </span>
             ))}
+            {lesson && !race && (
+              <>
+                {lesson.focus.map(([r, cc]) => (
+                  <span
+                    key={`f${r},${cc}`}
+                    className={s.teachCell}
+                    style={{ transform: `translate(${gap + cc * (cell + gap)}px, ${gap + r * (cell + gap)}px)` }}
+                    aria-hidden="true"
+                  />
+                ))}
+                {lesson.avoid && <TeachArrow dir={lesson.avoid} size={boardPx} bad />}
+                <TeachArrow dir={lesson.dir} size={boardPx} />
+              </>
+            )}
           </div>
         )}
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+const ROT: Record<Dir, number> = { right: 0, down: 90, left: 180, up: 270 };
+
+/** A big arrow over the board for the swipe Hop suggests (or a crossed-out one for the swipe to avoid). */
+function TeachArrow({ dir, size, bad }: { dir: Dir; size: number; bad?: boolean }) {
+  const a = size * (bad ? 0.26 : 0.42);
+  // the swipe to avoid sits off to the side it points to, so the two never overlap
+  const off = bad ? size * 0.34 : 0;
+  const v = { right: [1, 0], left: [-1, 0], down: [0, 1], up: [0, -1] }[dir];
+  return (
+    <svg
+      className={`${s.teachArrow} ${bad ? s.teachBad : ""}`}
+      width={a}
+      height={a}
+      viewBox="0 0 100 100"
+      style={{ left: size / 2 - a / 2 + v[0] * off, top: size / 2 - a / 2 + v[1] * off }}
+      aria-hidden="true"
+    >
+      <g transform={`rotate(${ROT[dir]} 50 50)`}>
+        <path d="M14 40 H56 V22 L88 50 L56 78 V60 H14 Z" />
+      </g>
+      {bad && <path className={s.teachX} d="M22 22 L78 78 M78 22 L22 78" />}
+    </svg>
   );
 }
