@@ -60,7 +60,20 @@ export type Dictionary = {
   comingSoonBody: string;
   howToPlay: string;
   backToGames: string;
-  footer: { about: string; developers: string; privacy: string; terms: string; contact: string };
+  footer: {
+    about: string;
+    developers: string;
+    privacy: string;
+    terms: string;
+    contact: string;
+    /** Footer column heading over Daily / My games / Guides. */
+    play: string;
+    /** Footer column heading over About / For developers / Contact. */
+    company: string;
+    /** "See all" link under a footer game category, with the category's game count. */
+    seeAll: (n: number) => string;
+    operated: string;
+  };
   tabs: { home: string; browse: string; daily: string; myGames: string };
   install: {
     title: string;
@@ -97,7 +110,7 @@ const en: Dictionary = {
   comingSoonBody: "This game is being built. It will play smoothly on phone and desktop, with no download.",
   howToPlay: "How to play",
   backToGames: "Back to games",
-  footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact" },
+  footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact", play: "Play", company: "GameLake", seeAll: (n) => `See all ${n} →`, operated: "Operated by Escenders" },
   tabs: { home: "Home", browse: "Browse", daily: "Daily", myGames: "My games" },
   install: {
     title: "Add GameLake to your home screen.",
@@ -134,7 +147,7 @@ const es: Dictionary = {
   comingSoonBody: "Estamos creando este juego. Funcionará en el móvil y en el ordenador, sin descargas.",
   howToPlay: "Cómo jugar",
   backToGames: "Volver a los juegos",
-  footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto" },
+  footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto", play: "Jugar", company: "GameLake", seeAll: (n) => `Ver los ${n} →`, operated: "Gestionado por Escenders" },
   tabs: { home: "Inicio", browse: "Explorar", daily: "Diarios", myGames: "Mis juegos" },
   install: {
     title: "Añade GameLake a tu pantalla de inicio.",
@@ -171,7 +184,7 @@ const pt: Dictionary = {
   comingSoonBody: "Este jogo está sendo criado. Vai rodar no celular e no computador, sem download.",
   howToPlay: "Como jogar",
   backToGames: "Voltar aos jogos",
-  footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato" },
+  footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato", play: "Jogar", company: "GameLake", seeAll: (n) => `Ver todos (${n}) →`, operated: "Operado pela Escenders" },
   tabs: { home: "Início", browse: "Explorar", daily: "Diários", myGames: "Meus jogos" },
   install: {
     title: "Adicione o GameLake à tela inicial.",
@@ -208,7 +221,7 @@ const tr: Dictionary = {
   comingSoonBody: "Bu oyun hazırlanıyor. Telefonda ve bilgisayarda, indirmeden oynanacak.",
   howToPlay: "Nasıl oynanır",
   backToGames: "Oyunlara dön",
-  footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim" },
+  footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim", play: "Oyna", company: "GameLake", seeAll: (n) => `Tümünü gör (${n}) →`, operated: "Escenders tarafından işletilir" },
   tabs: { home: "Ana sayfa", browse: "Keşfet", daily: "Günlük", myGames: "Oyunlarım" },
   install: {
     title: "GameLake'i ana ekranına ekle.",
@@ -245,7 +258,7 @@ const fr: Dictionary = {
   comingSoonBody: "Ce jeu est en préparation. Il fonctionnera sur mobile et sur ordinateur, sans téléchargement.",
   howToPlay: "Comment jouer",
   backToGames: "Retour aux jeux",
-  footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact" },
+  footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact", play: "Jouer", company: "GameLake", seeAll: (n) => `Voir les ${n} →`, operated: "Exploité par Escenders" },
   tabs: { home: "Accueil", browse: "Explorer", daily: "Du jour", myGames: "Mes jeux" },
   install: {
     title: "Ajoutez GameLake à votre écran d'accueil.",
@@ -282,7 +295,7 @@ const de: Dictionary = {
   comingSoonBody: "Dieses Spiel ist in Arbeit. Es läuft auf Handy und Computer, ohne Download.",
   howToPlay: "So wird gespielt",
   backToGames: "Zurück zu den Spielen",
-  footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt" },
+  footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt", play: "Spielen", company: "GameLake", seeAll: (n) => `Alle ${n} ansehen →`, operated: "Betrieben von Escenders" },
   tabs: { home: "Start", browse: "Entdecken", daily: "Täglich", myGames: "Meine Spiele" },
   install: {
     title: "GameLake auf den Startbildschirm legen.",
