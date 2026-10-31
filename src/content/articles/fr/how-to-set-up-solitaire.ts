@@ -33,14 +33,14 @@ const article: TranslatedArticle = {
             "**Deuxième passage :** sautez la première colonne. Posez une carte **face visible** sur la deuxième colonne, puis une **face cachée** sur chacune des colonnes trois à sept.",
             "**Continuez :** chaque passage commence une colonne plus à droite, avec la première carte face visible et les autres face cachée. Au septième passage, vous posez une seule carte face visible sur la septième colonne.",
             "**Vérifiez :** les colonnes doivent contenir 1, 2, 3, 4, 5, 6 et 7 cartes, chacune avec exactement une carte face visible sur le dessus. Cela fait 28 cartes.",
-            "**La pioche :** posez les 24 cartes restantes face cachée au-dessus de la première colonne. Laissez à côté un espace pour le talon (les cartes que vous retournez).",
+            "**Le talon (la pioche) :** posez les 24 cartes restantes face cachée au-dessus de la première colonne. Laissez à côté un espace pour la défausse (les cartes que vous retournez).",
             "**Les fondations :** laissez quatre emplacements au-dessus des colonnes de droite, un par couleur. Ils sont vides au départ.",
           ],
         },
         {
           type: "diagram",
           diagram: { kind: "solitaire", layout: "setup" },
-          alt: "Disposition du solitaire. Rangée du haut : la pioche de 24 cartes face cachée, un talon vide et quatre emplacements de fondation vides. En dessous : sept colonnes de 1 à 7 cartes de gauche à droite, chacune avec seulement sa carte du dessus face visible.",
+          alt: "Disposition du solitaire. Rangée du haut : la pioche de 24 cartes face cachée, une défausse vide et quatre emplacements de fondation vides. En dessous : sept colonnes de 1 à 7 cartes de gauche à droite, chacune avec seulement sa carte du dessus face visible.",
           caption:
             "Une nouvelle donne : sept colonnes de 1 à 7 cartes (seule celle du dessus est visible), la pioche de 24 cartes en haut à gauche et quatre fondations vides en haut à droite.",
         },
@@ -63,12 +63,12 @@ const article: TranslatedArticle = {
               "C'est là que se joue l'essentiel. On y descend en alternant les couleurs.",
             ],
             [
-              "Pioche",
+              "Talon (pioche)",
               "Tas face cachée, en haut à gauche",
               "Les 24 cartes non distribuées. On les retourne quand on n'a plus de coups.",
             ],
             [
-              "Talon",
+              "Défausse",
               "À côté de la pioche",
               "Les cartes retournées depuis la pioche. Sa carte du dessus est jouable.",
             ],
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Donc, quand on demande **combien il y a de rangées au solitaire**, la réponse est **sept colonnes** dans le tableau (certains disent rangées ou piles), plus la pioche, le talon et les quatre fondations au-dessus.",
+          text: "Donc, quand on demande **combien il y a de rangées au solitaire**, la réponse est **sept colonnes** dans le tableau (certains disent rangées ou piles), plus le talon (la pioche), la défausse et les quatre fondations au-dessus.",
         },
       ],
     },
@@ -96,7 +96,7 @@ const article: TranslatedArticle = {
             "**Déplacer des suites :** vous pouvez déplacer toute une suite de cartes visibles d'un coup, du moment que sa carte du bas convient à l'endroit où vous la posez.",
             "**Retourner des cartes :** quand vous retirez la dernière carte visible d'une colonne, retournez la carte cachée qui se trouve dessous.",
             "**Colonnes vides :** seul un Roi, ou une suite qui commence par un Roi, peut aller dans une colonne vide.",
-            "**La pioche :** retournez des cartes de la pioche sur le talon. La carte du dessus du talon peut aller dans les colonnes ou sur une fondation. Quand la pioche est épuisée, retournez le talon pour reformer une pioche.",
+            "**La pioche :** retournez des cartes de la pioche sur la défausse. La carte du dessus de la défausse peut aller dans les colonnes ou sur une fondation. Quand la pioche est épuisée, retournez la défausse pour reformer une pioche.",
           ],
         },
         {
@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Combien y a-t-il de rangées au solitaire ?",
-      "Sept colonnes dans le tableau, parfois appelées rangées ou piles. Au-dessus se trouvent la pioche, le talon et les quatre emplacements de fondation.",
+      "Sept colonnes dans le tableau, parfois appelées rangées ou piles. Au-dessus se trouvent le talon (la pioche), la défausse et les quatre emplacements de fondation.",
     ],
     [
       "Quelles cartes sont face visible au solitaire ?",

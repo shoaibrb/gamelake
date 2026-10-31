@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Avant de retourner une carte de la pioche, faites tous les coups utiles dans les colonnes. La pioche sera toujours là ; une occasion de réorganiser les colonnes peut disparaître dès que vous avez posé une carte du talon à l'endroit dont vous aviez besoin.",
+          text: "Avant de retourner une carte de la pioche, faites tous les coups utiles dans les colonnes. La pioche sera toujours là ; une occasion de réorganiser les colonnes peut disparaître dès que vous avez posé une carte de la défausse à l'endroit dont vous aviez besoin.",
         },
         {
           type: "h3",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En tirer 3, jouer une carte du talon décale les cartes qui apparaîtront au passage suivant. Si une carte dont vous avez besoin est coincée au milieu d'un groupe de trois, jouer une carte du talon maintenant change l'ordre et peut la faire remonter au prochain tour.",
+          text: "En tirer 3, jouer une carte de la défausse décale les cartes qui apparaîtront au passage suivant. Si une carte dont vous avez besoin est coincée au milieu d'un groupe de trois, jouer une carte de la défausse maintenant change l'ordre et peut la faire remonter au prochain tour.",
         },
         {
           type: "h3",
@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
             "Jouez un coup dans les colonnes qui retourne une carte cachée (la plus grande colonne d'abord).",
             "Placez un Roi dans une colonne vide, si cela libère quelque chose.",
             "Jouez un coup dans les colonnes qui prépare l'un des coups ci-dessus pour le tour suivant.",
-            "Jouez une carte du talon sur les colonnes ou les fondations si cela aide.",
+            "Jouez une carte de la défausse sur les colonnes ou les fondations si cela aide.",
             "Seulement ensuite, retournez la carte suivante de la pioche.",
           ],
         },
