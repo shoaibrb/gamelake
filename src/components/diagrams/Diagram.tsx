@@ -28,7 +28,7 @@ import { score as wgScore } from "@/games/wordguess/engine";
 import type {
   CardsDiagram,
   MahjongDiagram,
-  SeaBattleDiagram,
+  SeaGridDiagram,
 } from "@/content/articles/types";
 import { BoatArt } from "@/games/battleship/BoatArt";
 import { FLEET as BS_FLEET } from "@/games/battleship/engine";
@@ -3077,7 +3077,7 @@ function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
 
 /* ---------------- Sea Battle ---------------- */
 
-function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
+function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
   const R = d.rows.length;
   const K = d.rows[0].length;
   const S = 32;
@@ -3304,8 +3304,8 @@ export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
       return <Cards d={spec} alt={alt} />;
     case "mahjong":
       return <Mahjong d={spec} alt={alt} />;
-    case "seabattle":
-      return <SeaBattle d={spec} alt={alt} />;
+    case "seagrid":
+      return <SeaGrid d={spec} alt={alt} />;
     case "dominoes":
       return <Dominoes d={spec} alt={alt} />;
     case "wordguess":

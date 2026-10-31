@@ -69,7 +69,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "seabattle", rows: CHECKER },
+          diagram: { kind: "seagrid", rows: CHECKER },
           alt: "A 10 by 10 grid with every other square tinted teal in a checkerboard pattern, 50 squares in all.",
           caption:
             "The 50 teal squares: every boat on the lake must touch at least one of them.",
@@ -80,7 +80,7 @@ const article: Article = {
         },
         {
           type: "diagram",
-          diagram: { kind: "seabattle", rows: EVERY_THIRD },
+          diagram: { kind: "seagrid", rows: EVERY_THIRD },
           alt: "A 10 by 10 grid with diagonal lines of teal squares, every third diagonal, 34 squares in all.",
           caption:
             "With only boats of 3 or more left, these 34 squares are enough to find them all.",
@@ -97,7 +97,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "seabattle",
+            kind: "seagrid",
             rows: EMPTY,
             heat: true,
             numbers: true,
@@ -124,7 +124,7 @@ const article: Article = {
           items: [
             {
               diagram: {
-                kind: "seabattle",
+                kind: "seagrid",
                 rows: mark([
                   [4, 4, "x"],
                   [3, 4, "*"],
@@ -138,7 +138,7 @@ const article: Article = {
             },
             {
               diagram: {
-                kind: "seabattle",
+                kind: "seagrid",
                 rows: mark([
                   [4, 4, "x"],
                   [4, 5, "x"],
@@ -169,7 +169,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "seabattle",
+            kind: "seagrid",
             rows: mark([
               [2, 3, "x"],
               [2, 4, "x"],
@@ -218,7 +218,7 @@ const article: Article = {
         {
           type: "diagram",
           diagram: {
-            kind: "seabattle",
+            kind: "seagrid",
             rows: EMPTY,
             boats: [
               { r: 9, c: 2, len: 5 },

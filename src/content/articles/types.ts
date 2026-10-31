@@ -332,8 +332,8 @@ export type MahjongDiagram = {
  * (next to a sunk one), "*" a suggested shot (lime ring), "+" a square in the shooting
  * pattern (teal tint).
  */
-export type SeaBattleDiagram = {
-  kind: "seabattle";
+export type SeaGridDiagram = {
+  kind: "seagrid";
   rows: string[];
   /** Boats to draw (your own fleet, or sunk ones), 0-based row and column of the bow end. */
   boats?: { r: number; c: number; len: number; vertical?: boolean }[];
@@ -348,7 +348,7 @@ export type SeaBattleDiagram = {
 export type DiagramSpec =
   | CardsDiagram
   | MahjongDiagram
-  | SeaBattleDiagram
+  | SeaGridDiagram
   | DominoesDiagram
   | WordGuessDiagram
   | LudoDiagram
