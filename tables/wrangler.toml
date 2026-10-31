@@ -1,0 +1,19 @@
+# GameLake table server (online seats). Deployed as its own Worker; the Pages site binds to its
+# Durable Object classes (TABLE -> Table, LOBBY -> Lobby). See tables/README.md for the one-time setup.
+name = "gamelake-tables"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+[[durable_objects.bindings]]
+name = "TABLE"
+class_name = "Table"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+# SQLite-backed classes are the ones the Workers Free plan allows.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Table", "Lobby"]

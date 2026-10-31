@@ -4,6 +4,11 @@ Poki-style browser games portal at gamelake.com. Next.js 15 static export on Clo
 (Pages Functions in `functions/`, D1 bound as `DB`). Six locales: en, es, pt, tr, fr, de.
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
+## Online tables
+Live seats (4 in a Row online, Crossword race) run on the `gamelake-tables` Worker in `tables/` (Durable Objects,
+bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). Shared messages: `src/games/shared/tableProtocol.ts`;
+client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
+
 ## Commits
 Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Authored-By or other trailers.
 

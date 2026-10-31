@@ -1,6 +1,8 @@
 import { loadProfile, recordGame, type Profile } from "./profile";
 
 export type VsMode = "easy" | "medium" | "hard" | "2p";
+/** A vs game played at an online table against another person. */
+export type AnyVsMode = VsMode | "online";
 export type Tally = { w: number; l: number; d: number };
 
 export function readTally(game: string): Tally {
@@ -21,10 +23,10 @@ export function writeTally(game: string, t: Tally) {
   }
 }
 
-const MULT: Record<VsMode, number> = { easy: 1, medium: 2, hard: 4, "2p": 1 };
+const MULT: Record<AnyVsMode, number> = { easy: 1, medium: 2, hard: 4, "2p": 1, online: 3 };
 
 /** Apply a finished vs-Hop game to the profile and tally. */
-export function finishVs(game: string, mode: VsMode, result: "won" | "lost" | "draw", profile: Profile | null) {
+export function finishVs(game: string, mode: AnyVsMode, result: "won" | "lost" | "draw", profile: Profile | null) {
   const p = profile ?? loadProfile();
   const score = result === "won" ? 300 * MULT[mode] : result === "draw" ? 80 * MULT[mode] : 0;
   // A 2-player game still earns a little XP, but doesn't count as a win against Hop.

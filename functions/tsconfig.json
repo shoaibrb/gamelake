@@ -11,7 +11,12 @@
     "skipLibCheck": true,
     "types": [
       "@cloudflare/workers-types"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "../src/*"
+      ]
+    }
   },
   "include": [
     "./**/*.ts",

@@ -175,7 +175,8 @@ export function afterGame(
     ? (difficulty.split("-", 2) as [string, string])
     : ["minesweeper", difficulty];
   track(game, "finish");
-  if (embedded || !boardGames.has(game) || mode === "2p") return;
+  // online results are decided by the table server; they get their own board later
+  if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;
   const item: Pending = {
     game,
     mode: r.daily ? "daily" : mode,
