@@ -13,6 +13,7 @@ import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
+import { ClassicSwitch } from "./Classic";
 import {
   levelFromXp,
   nextHatGoal,
@@ -70,6 +71,8 @@ type Props = {
   coach?: CoachInfo;
   /** "Teach me": Hop's explanation of the move he's highlighting, shown right under the lake. */
   lesson?: string | null;
+  /** Classic games: the "Classic look" switch (retro skin). */
+  classic?: { on: boolean; onToggle: () => void };
 };
 
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
@@ -310,6 +313,7 @@ export function GameShell(p: Props) {
           {p.help}
         </p>
         <div className={ms.audio}>
+          {p.classic && <ClassicSwitch locale={p.locale} on={p.classic.on} onToggle={p.classic.onToggle} />}
           <button
             type="button"
             className={ms.icon}
