@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import n5LetterWordGameStrategy from "./5-letter-word-game-strategy";
 import bestStartingWords from "./best-starting-words";
 import blockPuzzleTips from "./block-puzzle-tips";
 import bubbleShooterTips from "./bubble-shooter-tips";
@@ -56,6 +57,7 @@ import waterSortPuzzleTips from "./water-sort-puzzle-tips";
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
 export const translations: TranslatedArticle[] = [
+  n5LetterWordGameStrategy,
   bestStartingWords,
   blockPuzzleTips,
   bubbleShooterTips,
