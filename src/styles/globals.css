@@ -119,3 +119,9 @@ body::before {
   z-index: 40;
   pointer-events: none;
 }
+
+/* a game is in full screen: the page under it doesn't scroll */
+html.gl-full,
+html.gl-full body {
+  overflow: hidden;
+}

@@ -27,9 +27,16 @@ export function useTableSize(ref: RefObject<HTMLElement | null>, ready: boolean)
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     window.addEventListener("resize", measure);
+    // entering or leaving full screen: always measure again
+    const force = () => {
+      last.current = { w: 0, avail: 0 };
+      measure();
+    };
+    window.addEventListener("gl-relayout", force);
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("gl-relayout", force);
     };
   }, [ref, ready]);
   return size;

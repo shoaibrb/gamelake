@@ -304,9 +304,50 @@
   gap: 20px;
 }
 .player {
+  position: relative;
   background: var(--surface-sunken);
   border-radius: var(--radius-xl);
   padding: var(--space-4);
+}
+/* full-screen switch, sitting on the player's top-right corner */
+.fullBtn {
+  position: absolute;
+  top: -14px;
+  right: 14px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--splash);
+  color: var(--on-splash);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fullBtn:active {
+  transform: scale(0.92);
+}
+/* full screen: the player covers the page, scrolls inside itself if a game is tall */
+.playerFull {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  border-radius: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* room at the top for the exit button, so it never covers the game's own buttons */
+  padding: calc(54px + env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right))
+    calc(var(--space-4) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
+  background: var(--surface);
+}
+.fullBtnOn {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  z-index: 950;
 }
 .stage {
   position: relative;

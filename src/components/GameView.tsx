@@ -27,6 +27,7 @@ import { Ludo } from "@/games/ludo/Ludo";
 import { WaterSort } from "@/games/watersort/WaterSort";
 import { GameArt } from "./GameArt";
 import { CoachProvider } from "@/games/shared/Coach";
+import { PlayerFrame } from "./PlayerFrame";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
@@ -128,7 +129,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               </svg>
               {t.backToGames}
             </Link>
-            <div className={s.player} data-player>
+            <PlayerFrame locale={locale}>
               <CoachProvider
                 locale={locale}
                 coach={
@@ -206,7 +207,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   </div>
                 )}
               </CoachProvider>
-            </div>
+            </PlayerFrame>
             <div>
               <h1 className={s.gameTitle}>{game.name[locale]}</h1>
               <p className={s.muted}>
