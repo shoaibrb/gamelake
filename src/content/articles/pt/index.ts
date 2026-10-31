@@ -12,6 +12,13 @@ import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import howToPlayFreecell from "./how-to-play-freecell";
 import freecellStrategy from "./freecell-strategy";
+import dominoesStrategy from "./dominoes-strategy";
+import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
+import howToPlayMexicanTrainDominoes from "./how-to-play-mexican-train-dominoes";
+import ludoStrategy from "./ludo-strategy";
+import ticTacToeStrategy from "./tic-tac-toe-strategy";
+import howToPlayFourInARow from "./how-to-play-four-in-a-row";
+import howToPlayReversi from "./how-to-play-reversi";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -67,4 +74,11 @@ export const translations: TranslatedArticle[] = [
   spiderSolitaireStrategy,
   howToPlayFreecell,
   freecellStrategy,
+  dominoesStrategy,
+  howToKeepScoreInDominoes,
+  howToPlayMexicanTrainDominoes,
+  ludoStrategy,
+  ticTacToeStrategy,
+  howToPlayFourInARow,
+  howToPlayReversi,
 ];
