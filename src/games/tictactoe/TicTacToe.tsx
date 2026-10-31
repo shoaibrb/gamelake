@@ -15,7 +15,7 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
-import { botMove, empty, LINES, winner, type Cell, type Level, type Mark } from "./engine";
+import { botMove, empty, LINES, teach, winner, type Cell, type Lesson, type Level, type Mark } from "./engine";
 import { tttStrings } from "./strings";
 import s from "./tictactoe.module.css";
 
@@ -42,6 +42,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   const [tally, setTally] = useState<Tally>({ w: 0, l: 0, d: 0 });
   const [end, setEnd] = useState<EndCard | null>(null);
   const [last, setLast] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
@@ -94,6 +95,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       setDraw(false);
       setEnd(null);
       setLast(null);
+      setLesson(null);
       setTally(readTally(`tictactoe-${m}`));
       say("idle", m === "2p" ? v.p1Turn : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
@@ -162,6 +164,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     b[i] = who;
     setBoard(b);
     setLast(i);
+    setLesson(null);
     const pt = centerOf(i);
     particles.current?.ripple(pt.x, pt.y, 50, who === "X" ? "#C8F53B" : "#FF8A57");
     if (who === "X") sfx.flag();
@@ -205,6 +208,19 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       const threat = LINES.some((l) => l.filter((k) => b[k] === "X").length === 2 && l.some((k) => !b[k]));
       if (threat) say("nervous", pick(v.hop.nervous));
     }
+  };
+
+  // "Teach me" (solo against Hop only): Hop lights up a good square and says why.
+  const canTeach = mode !== "2p" && mode !== "online";
+  const useTeach = () => {
+    unlock();
+    if (!canTeach || turn !== "X" || win || draw) return;
+    const l = teach(board, "X");
+    if (!l) return;
+    const text = tt.teach[l.kind];
+    setLesson({ ...l, text });
+    say("think", text);
+    sfx.flag();
   };
 
   const modes: { id: AnyVsMode; label: string }[] = [
@@ -295,8 +311,37 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
+      lesson={canTeach ? (lesson?.text ?? null) : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
-      below={online ? <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} /> : undefined}
+      below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+        ) : canTeach ? (
+          <div className={sh.controls}>
+            <button
+              type="button"
+              className={`${sh.btn} ${s.teachBtn}`}
+              onClick={useTeach}
+              disabled={turn !== "X" || !!win || draw}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
+              </svg>
+              {c.teachBtn}
+            </button>
+          </div>
+        ) : undefined
+      }
     >
       <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
         <div className={s.bamboo} aria-hidden="true">
@@ -316,7 +361,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
             }}
             type="button"
             role="gridcell"
-            className={`${s.cell} ${shownLine?.includes(i) ? s.winCell : ""} ${shownLast === i ? s.last : ""}`}
+            className={`${s.cell} ${shownLine?.includes(i) ? s.winCell : ""} ${shownLast === i ? s.last : ""} ${canTeach && lesson?.move === i ? s.teachGo : ""} ${canTeach && lesson?.src.includes(i) ? s.teachSrc : ""}`}
             aria-label={`${Math.floor(i / 3) + 1}, ${(i % 3) + 1}: ${v2 ?? "—"}`}
             onClick={() => tap(i)}
             disabled={!!v2 || locked}

@@ -1,16 +1,116 @@
 import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
 
-/** Tic-tac-toe text that only the online table needs (the rest is in gameStrings and onlineStrings). */
+/** Tic-tac-toe text that isn't in gameStrings and onlineStrings: the online table and "Teach me". */
 export type TttStrings = {
   /** Label over your own mark in the top bar: the bamboo X or the ring. */
   youPlay: string;
+  /** "Teach me": why Hop highlights that square. Only shown when playing against Hop. */
+  teach: Record<LessonKind, string>;
 };
 
 export const tttStrings: Record<Locale, TttStrings> = {
-  en: { youPlay: "You play" },
-  es: { youPlay: "Juegas con" },
-  pt: { youPlay: "Você joga com" },
-  tr: { youPlay: "Senin işaretin" },
-  fr: { youPlay: "Vous jouez" },
-  de: { youPlay: "Du spielst" },
+  en: {
+    youPlay: "You play",
+    teach: {
+      win: "Win now! You already have two in this line, so the glowing square makes three in a row.",
+      block: "Block here! I have two rings in a row and I'd win on this square next turn.",
+      blockOne:
+        "Uh oh, I have two ways to win and you can only block one. Block this one and hope I miss the other! Next time, watch out for forks earlier.",
+      fork: "Make a fork! This square gives you two lines of two at once. I can only block one, so you win with the other.",
+      blockFork:
+        "Stop my fork! If I got this square I'd have two lines of two at once and you couldn't block both. Take it first.",
+      forceAway:
+        "Make me defend! Put two in a row here, so I have to block instead of setting up my fork.",
+      centre: "Take the centre. It sits on four lines (a row, a column and both diagonals), more than any other square.",
+      corner: "Take a corner. A corner sits on three lines, and corners are where forks come from later.",
+      threat: "Make two in a row here. It forces me to block, so you get to choose where the game goes.",
+      safe: "No win or danger right now. This square keeps the game safe: nothing I do next can beat you.",
+    },
+  },
+  es: {
+    youPlay: "Juegas con",
+    teach: {
+      win: "¡Gana ya! Ya tienes dos en esta línea: la casilla que brilla hace tres en raya.",
+      block: "¡Bloquea aquí! Tengo dos aros seguidos y ganaría en esta casilla en mi próximo turno.",
+      blockOne:
+        "Uy, tengo dos formas de ganar y solo puedes tapar una. ¡Tapa esta y cruza los dedos! La próxima vez, vigila las dobles amenazas antes.",
+      fork: "¡Haz una doble amenaza! Esta casilla te da dos líneas de dos a la vez. Solo puedo tapar una, así que ganas con la otra.",
+      blockFork:
+        "¡Para mi doble amenaza! Si me quedo esta casilla tendría dos líneas de dos a la vez y no podrías tapar las dos. Ocúpala tú primero.",
+      forceAway: "¡Oblígame a defender! Pon dos seguidos aquí: tendré que taparte en vez de preparar mi doble amenaza.",
+      centre: "Coge el centro. Está en cuatro líneas (una fila, una columna y las dos diagonales), más que ninguna otra casilla.",
+      corner: "Coge una esquina. Una esquina está en tres líneas, y de las esquinas salen luego las dobles amenazas.",
+      threat: "Pon dos seguidos aquí. Me obliga a taparte, así que tú decides por dónde va la partida.",
+      safe: "Ahora no hay victoria ni peligro. Esta casilla mantiene la partida segura: haga lo que haga, no te puedo ganar.",
+    },
+  },
+  pt: {
+    youPlay: "Você joga com",
+    teach: {
+      win: "Ganhe agora! Você já tem dois nesta linha: o quadrado brilhando faz três em linha.",
+      block: "Bloqueie aqui! Tenho duas boias seguidas e venceria neste quadrado na próxima jogada.",
+      blockOne:
+        "Ih, tenho dois jeitos de ganhar e você só pode bloquear um. Bloqueie este e torça! Da próxima vez, fique de olho nas ameaças duplas mais cedo.",
+      fork: "Faça uma ameaça dupla! Este quadrado te dá duas linhas de dois de uma vez. Só consigo bloquear uma, então você ganha com a outra.",
+      blockFork:
+        "Pare minha ameaça dupla! Se eu pegar este quadrado, terei duas linhas de dois de uma vez e você não conseguirá bloquear as duas. Pegue-o antes.",
+      forceAway: "Me faça defender! Coloque dois seguidos aqui: vou ter que bloquear em vez de armar minha ameaça dupla.",
+      centre: "Pegue o centro. Ele fica em quatro linhas (uma linha, uma coluna e as duas diagonais), mais do que qualquer outro quadrado.",
+      corner: "Pegue um canto. Um canto fica em três linhas, e é dos cantos que saem as ameaças duplas depois.",
+      threat: "Faça dois seguidos aqui. Isso me obriga a bloquear, então é você quem decide o rumo do jogo.",
+      safe: "Agora não há vitória nem perigo. Este quadrado deixa o jogo seguro: nada que eu faça em seguida pode te vencer.",
+    },
+  },
+  tr: {
+    youPlay: "Senin işaretin",
+    teach: {
+      win: "Hemen kazan! Bu çizgide zaten iki taşın var, parlayan kare üçünü yan yana getirir.",
+      block: "Burayı kapat! İki simidim yan yana ve bir sonraki hamlede bu karede kazanırım.",
+      blockOne:
+        "Eyvah, kazanmak için iki yolum var ve sen sadece birini kapatabilirsin. Bunu kapat ve şansını dene! Bir dahaki sefere çifte tehditleri daha erken fark et.",
+      fork: "Çifte tehdit kur! Bu kare sana aynı anda iki tane ikili çizgi verir. Ben sadece birini kapatabilirim, sen diğeriyle kazanırsın.",
+      blockFork:
+        "Çifte tehdidimi durdur! Bu kareyi alırsam aynı anda iki ikili çizgim olur ve ikisini birden kapatamazsın. Önce sen al.",
+      forceAway: "Beni savunmaya zorla! Buraya ikinci taşını koy, ben de çifte tehdit kurmak yerine seni kapatmak zorunda kalırım.",
+      centre: "Ortayı al. Orta kare dört çizginin üzerinde (bir satır, bir sütun ve iki çapraz), diğer karelerden fazla.",
+      corner: "Bir köşe al. Köşe üç çizginin üzerindedir ve çifte tehditler genelde köşelerden çıkar.",
+      threat: "Buraya ikinci taşını koy. Beni kapatmaya zorlar, oyunun nereye gideceğine sen karar verirsin.",
+      safe: "Şu an ne kazanç ne tehlike var. Bu kare oyunu güvende tutar: sonra ne yaparsam yapayım seni yenemem.",
+    },
+  },
+  fr: {
+    youPlay: "Vous jouez",
+    teach: {
+      win: "Gagnez tout de suite ! Vous avez déjà deux symboles sur cette ligne : la case qui brille en fait trois.",
+      block: "Bloquez ici ! J'ai deux bouées alignées et je gagnerais sur cette case au prochain tour.",
+      blockOne:
+        "Aïe, j'ai deux façons de gagner et vous ne pouvez en bloquer qu'une. Bloquez celle-ci en croisant les doigts ! La prochaine fois, repérez les doubles menaces plus tôt.",
+      fork: "Faites une double menace ! Cette case vous donne deux lignes de deux d'un coup. Je ne peux en bloquer qu'une, vous gagnez avec l'autre.",
+      blockFork:
+        "Empêchez ma double menace ! Si je prenais cette case, j'aurais deux lignes de deux d'un coup et vous ne pourriez pas bloquer les deux. Prenez-la d'abord.",
+      forceAway: "Forcez-moi à défendre ! Alignez-en deux ici : je devrai vous bloquer au lieu de préparer ma double menace.",
+      centre: "Prenez le centre. Il est sur quatre lignes (une rangée, une colonne et les deux diagonales), plus que toute autre case.",
+      corner: "Prenez un coin. Un coin est sur trois lignes, et c'est des coins que naissent plus tard les doubles menaces.",
+      threat: "Alignez-en deux ici. Ça m'oblige à bloquer, c'est donc vous qui menez la partie.",
+      safe: "Pas de victoire ni de danger pour l'instant. Cette case garde la partie sûre : quoi que je fasse ensuite, je ne peux pas vous battre.",
+    },
+  },
+  de: {
+    youPlay: "Du spielst",
+    teach: {
+      win: "Jetzt gewinnen! Du hast schon zwei in dieser Linie, das leuchtende Feld macht drei in einer Reihe.",
+      block: "Blockier hier! Ich habe zwei Ringe in einer Reihe und würde nächsten Zug auf diesem Feld gewinnen.",
+      blockOne:
+        "Oje, ich habe zwei Wege zum Sieg und du kannst nur einen blockieren. Blockier diesen und drück die Daumen! Achte nächstes Mal früher auf Zwickmühlen.",
+      fork: "Bau eine Zwickmühle! Dieses Feld gibt dir auf einmal zwei Linien mit je zwei. Ich kann nur eine blockieren, mit der anderen gewinnst du.",
+      blockFork:
+        "Verhindere meine Zwickmühle! Bekäme ich dieses Feld, hätte ich zwei Linien mit je zwei und du könntest nicht beide blockieren. Nimm es zuerst.",
+      forceAway: "Zwing mich zur Abwehr! Setz hier zwei in eine Reihe, dann muss ich blockieren, statt meine Zwickmühle zu bauen.",
+      centre: "Nimm die Mitte. Sie liegt auf vier Linien (eine Reihe, eine Spalte und beide Diagonalen), mehr als jedes andere Feld.",
+      corner: "Nimm eine Ecke. Eine Ecke liegt auf drei Linien, und aus Ecken entstehen später die Zwickmühlen.",
+      threat: "Setz hier zwei in eine Reihe. Dann muss ich blockieren, und du bestimmst, wohin das Spiel geht.",
+      safe: "Gerade gibt es weder Sieg noch Gefahr. Dieses Feld hält das Spiel sicher: Egal was ich als Nächstes tue, ich kann dich nicht schlagen.",
+    },
+  },
 };
