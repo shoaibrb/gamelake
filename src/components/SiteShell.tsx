@@ -7,6 +7,8 @@ import {
   localePath,
   type Locale,
 } from "@/lib/i18n";
+import { guideStrings } from "@/lib/guideStrings";
+import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import s from "./site.module.css";
@@ -118,7 +120,11 @@ export function SiteShell({
             <p className={s.muted}>{t.tagline}</p>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
-            {locale === "en" && <Link href="/guides/">Guides</Link>}
+            {hasGuides(locale) && (
+              <Link href={guidesIndexPath(locale)}>
+                {guideStrings[locale].guides}
+              </Link>
+            )}
             <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
             <Link href={localePath(locale, "privacy/")}>
               {t.footer.privacy}

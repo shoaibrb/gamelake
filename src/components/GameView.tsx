@@ -31,7 +31,8 @@ import { PlayerFrame } from "./PlayerFrame";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
-import { articlePath, articlesForGame } from "@/content/articles";
+import { guideStrings } from "@/lib/guideStrings";
+import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { coverUrl } from "@/lib/games";
 import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -53,8 +54,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
   const guide = gs.games[game.id];
-  // Strategy guides are English only for now.
-  const articles = locale === "en" ? articlesForGame(game.id) : [];
+  // Strategy guides published in this language (none: no panel).
+  const articles = localizedArticlesForGame(locale, game.id);
   const url = `${siteUrl}${gameAlternates(game)[locale]}`;
   const cover = coverUrl(game.art);
   // Structured data: the game itself, its FAQ and the breadcrumb trail.
@@ -242,11 +243,11 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 </section>
                 {articles.length > 0 && (
                   <section className={s.panel}>
-                    <h2>Guides</h2>
+                    <h2>{guideStrings[locale].guides}</h2>
                     <ul className={s.tips}>
                       {articles.map((a) => (
                         <li key={a.slug}>
-                          <Link href={articlePath(a)}>{a.title}</Link>
+                          <Link href={localizedArticlePath(a)}>{a.title}</Link>
                         </li>
                       ))}
                     </ul>

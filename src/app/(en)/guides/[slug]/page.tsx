@@ -1,13 +1,20 @@
 import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
-import { articlePath, articles, findArticle, gameOf } from "@/content/articles";
+import { gameOf } from "@/content/articles";
 import { coverUrl } from "@/lib/games";
-import { englishMetadata } from "@/lib/seo";
+import {
+  articleAlternates,
+  findLocalizedArticle,
+  localizedArticles,
+  validateTranslations,
+} from "@/lib/guides";
+import { partialMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return articles.map((a) => ({ slug: a.slug }));
+  validateTranslations();
+  return localizedArticles("en").map((a) => ({ slug: a.slug }));
 }
 
 export async function generateMetadata({
@@ -16,12 +23,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = findArticle(slug);
+  const article = findLocalizedArticle("en", slug);
   if (!article) return {};
-  return englishMetadata({
+  return partialMetadata({
+    locale: "en",
     title: article.seoTitle,
     description: article.description,
-    path: articlePath(article),
+    alternates: articleAlternates(article.source),
     article: {
       published: article.published,
       updated: article.updated,
@@ -36,7 +44,7 @@ export default async function GuideArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = findArticle(slug);
+  const article = findLocalizedArticle("en", slug);
   if (!article) notFound();
   return <ArticleView article={article} />;
 }
