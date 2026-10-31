@@ -150,6 +150,7 @@ const article: Article = {
     ],
   ],
   related: [
+    "how-to-play-solitaire",
     "how-to-win-solitaire",
     "how-to-play-sudoku",
     "how-to-win-minesweeper",

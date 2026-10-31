@@ -273,7 +273,82 @@ export type DominoesDiagram = {
   handLabel?: string;
 };
 
+/**
+ * A card table for Klondike, Spider and FreeCell: columns of cards plus an optional
+ * row of slots above them (stock, waste, free cells, foundations). Cards are written
+ * "10♦", "K♠", "A♥". Places on the table are named by refs:
+ * "c3" the last card of column 3 (0-based), "c3.1" its second face-up card,
+ * "c3+" the spot just below its last card (where a card would land), "t2" top slot 2.
+ */
+export type CardsDiagram = {
+  kind: "cards";
+  /** Slots above the columns, lined up with them; null leaves a gap. */
+  top?: (null | {
+    /** A face-up card in the slot. */
+    card?: string;
+    /** Face-down cards stacked in the slot (a stock). */
+    backs?: number;
+    /** Text inside an empty slot, e.g. "A". */
+    text?: string;
+  })[];
+  /** Labels over runs of top slots: from and to are slot indexes. */
+  topLabels?: { from: number; to: number; text: string }[];
+  /** Face-down cards first, then the face-up cards from the back of the column to the front. */
+  columns: { down?: number; up?: string[] }[];
+  /** Cards or places to ring in lime. */
+  ring?: string[];
+  /** Cards to ring in orange. */
+  warn?: string[];
+  /** Arrows from ref to ref. */
+  arrows?: [string, string][];
+  /** Number the columns underneath (1, 2, 3…). */
+  numbers?: boolean;
+  /** One line of text under the table. */
+  note?: string;
+};
+
+/**
+ * Mahjong Solitaire tiles in layers, drawn with the game's own tile faces.
+ * Each layer is a list of rows of space-separated tile codes, bottom layer first:
+ * "L1"–"L9" lotus, "P1"–"P9" lily pad, "K1"–"K9" koi, "WN" "WE" "WS" "WW" winds,
+ * "G1"–"G3" gems, "F1"–"F4" flowers, "S1"–"S4" seasons, "." no tile.
+ * Which tiles are free is worked out with the game engine; blocked tiles are dimmed.
+ * Tiles are named "x,y,z" (column, row, layer, all 0-based).
+ */
+export type MahjongDiagram = {
+  kind: "mahjong";
+  layers: string[][];
+  /** Tiles to ring in lime (a good pair). */
+  pick?: string[];
+  /** Tiles to ring in orange (a trap). */
+  warn?: string[];
+  /** Dim the tiles that can't be picked yet (default true). */
+  dim?: boolean;
+};
+
+/**
+ * Sea Battle lake (10×10 unless fewer rows are given). Rows A–J from the top, columns 1–10.
+ * One string per row: "." water, "o" a miss, "x" a hit, "-" a square that can't hold a boat
+ * (next to a sunk one), "*" a suggested shot (lime ring), "+" a square in the shooting
+ * pattern (teal tint).
+ */
+export type SeaBattleDiagram = {
+  kind: "seabattle";
+  rows: string[];
+  /** Boats to draw (your own fleet, or sunk ones), 0-based row and column of the bow end. */
+  boats?: { r: number; c: number; len: number; vertical?: boolean }[];
+  /** Shade open water by how many ways the boats in `fleet` could cover each square. */
+  heat?: boolean;
+  /** Boat lengths for the heat map (default the full fleet 5, 4, 3, 3, 2). */
+  fleet?: number[];
+  /** Print the heat count in each square. */
+  numbers?: boolean;
+};
+
 export type DiagramSpec =
+  | CardsDiagram
+  | MahjongDiagram
+  | SeaBattleDiagram
   | DominoesDiagram
   | WordGuessDiagram
   | LudoDiagram

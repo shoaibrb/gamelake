@@ -25,6 +25,18 @@ import {
   tokenXY as ludoTokenXY,
 } from "@/games/ludo/engine";
 import { score as wgScore } from "@/games/wordguess/engine";
+import type {
+  CardsDiagram,
+  MahjongDiagram,
+  SeaBattleDiagram,
+} from "@/content/articles/types";
+import { BoatArt } from "@/games/battleship/BoatArt";
+import { FLEET as BS_FLEET } from "@/games/battleship/engine";
+import {
+  freeMask as mjFreeMask,
+  type Slot as MjSlot,
+} from "@/games/mahjong/engine";
+import { TileFace } from "@/games/mahjong/Tile";
 
 /*
  * Guide diagrams, drawn as inline SVG in the lake style: deep teal water,
@@ -2727,8 +2739,573 @@ function Dominoes({ d, alt }: { d: DominoesDiagram; alt: string }) {
   );
 }
 
+/* ---------------- Card tables (Klondike, Spider, FreeCell) ---------------- */
+
+const CARD_GAP = 6;
+const DOWN_STEP = 8;
+const UP_STEP = 18;
+
+type CardRef = {
+  top: boolean;
+  i: number;
+  j: number | null;
+  land: boolean;
+  run: boolean;
+};
+
+function cardRef(ref: string): CardRef {
+  const m = /^([ct])(\d+)(?:\.(\d+))?([+-])?$/.exec(ref);
+  if (!m) throw new Error(`Bad card ref ${ref}`);
+  return {
+    top: m[1] === "t",
+    i: Number(m[2]),
+    j: m[3] === undefined ? null : Number(m[3]),
+    land: m[4] === "+",
+    run: m[4] === "-",
+  };
+}
+
+function Cards({ d, alt }: { d: CardsDiagram; alt: string }) {
+  const m = 12;
+  const n = Math.max(d.columns.length, d.top?.length ?? 0);
+  // a few columns get more room between them, so arrows have space to point
+  const gap = n <= 3 ? 34 : CARD_GAP;
+  const inner = n * CW + (n - 1) * gap;
+  // wide enough for the note under the table, with the cards centred
+  const w = Math.max(m * 2 + inner, d.note ? d.note.length * 6.4 + 24 : 0);
+  const left = (w - inner) / 2;
+  const x = (i: number) => left + i * (CW + gap);
+  const labelH = d.topLabels?.length ? 16 : 0;
+  const topY = m + labelH;
+  const tabY = d.top ? topY + CH + 18 : m;
+  const refs = [
+    ...(d.ring ?? []),
+    ...(d.warn ?? []),
+    ...(d.arrows ?? []).flat(),
+  ].map(cardRef);
+  const colInfo = d.columns.map((c, i) => {
+    const down = c.down ?? 0;
+    const up = c.up ?? [];
+    // y of the k-th card from the back (face-down ones first)
+    const yOf = (k: number) =>
+      tabY + Math.min(k, down) * DOWN_STEP + Math.max(0, k - down) * UP_STEP;
+    const count = down + up.length;
+    const landY = count
+      ? yOf(count - 1) + (up.length ? UP_STEP : DOWN_STEP)
+      : tabY;
+    const needsLand = refs.some((r) => !r.top && r.i === i && r.land);
+    const bottom = Math.max(
+      count ? yOf(count - 1) + CH : tabY,
+      needsLand ? landY + CH : 0,
+    );
+    return { down, up, yOf, count, landY, bottom };
+  });
+  const tabBottom = Math.max(tabY + CH, ...colInfo.map((c) => c.bottom));
+  const numY = tabBottom + 16;
+  const noteY = (d.numbers ? numY : tabBottom) + 20;
+  const h = (d.note ? noteY : d.numbers ? numY : tabBottom) + 12;
+
+  /** The box of a ref: x, y, width, height (the visible part of the card). */
+  const box = (r: CardRef) => {
+    if (r.top) return { x: x(r.i), y: topY, w: CW, h: CH };
+    const c = colInfo[r.i];
+    if (r.land) return { x: x(r.i), y: c.landY, w: CW, h: CH };
+    const k = r.j === null ? c.count - 1 : c.down + r.j;
+    const y = c.yOf(k);
+    const last = k === c.count - 1;
+    if (r.run) return { x: x(r.i), y, w: CW, h: c.yOf(c.count - 1) + CH - y };
+    return { x: x(r.i), y, w: CW, h: last ? CH : UP_STEP };
+  };
+  const outline = (ref: string, color: string, key: string) => {
+    const r = cardRef(ref);
+    const b = box(r);
+    return (
+      <rect
+        key={key}
+        x={b.x - 2}
+        y={b.y - 2}
+        width={b.w + 4}
+        height={b.h + 4}
+        rx={6}
+        fill="none"
+        stroke={color}
+        strokeWidth={3}
+        strokeDasharray={r.land ? "5 4" : undefined}
+      />
+    );
+  };
+  const point = (ref: string, end: boolean) => {
+    const r = cardRef(ref);
+    const b = box(r);
+    if (r.top) return { x: b.x + CW / 2, y: b.y + (end ? CH - 12 : CH / 2) };
+    if (r.land) return { x: b.x + CW / 2, y: b.y + (end ? 14 : CH / 2) };
+    return { x: b.x + CW / 2, y: b.y + Math.min(b.h, CH) / 2 };
+  };
+
+  return (
+    <Svg
+      alt={alt}
+      viewBox={`0 0 ${w} ${h}`}
+      maxWidth={Math.min(560, Math.round(w * 1.25))}
+    >
+      <rect width={w} height={h} rx={16} fill={C.water} />
+      {d.topLabels?.map((l) => (
+        <text
+          key={l.text}
+          x={(x(l.from) + x(l.to) + CW) / 2}
+          y={m + 9}
+          textAnchor="middle"
+          fontSize={10}
+          fontWeight={700}
+          fill={C.muted}
+        >
+          {l.text}
+        </text>
+      ))}
+      {d.top?.map((s, i) => {
+        if (!s) return null;
+        if (s.card) return <CardFace key={i} x={x(i)} y={topY} card={s.card} />;
+        if (s.backs) {
+          const depth = Math.min(3, s.backs);
+          return (
+            <g key={i}>
+              {Array.from({ length: depth }, (_, k) => (
+                <CardBack
+                  key={k}
+                  x={x(i) + (depth - 1 - k) * 2}
+                  y={topY + (depth - 1 - k) * 2}
+                />
+              ))}
+            </g>
+          );
+        }
+        return <Slot key={i} x={x(i)} y={topY} label={s.text} />;
+      })}
+      {colInfo.map((c, i) => (
+        <g key={i}>
+          {!c.count && <Slot x={x(i)} y={tabY} />}
+          {Array.from({ length: c.down }, (_, k) => (
+            <CardBack key={k} x={x(i)} y={c.yOf(k)} />
+          ))}
+          {c.up.map((card, k) => (
+            <CardFace key={k} x={x(i)} y={c.yOf(c.down + k)} card={card} />
+          ))}
+          {d.numbers && (
+            <text
+              x={x(i) + CW / 2}
+              y={numY}
+              textAnchor="middle"
+              fontSize={11}
+              fontWeight={800}
+              fill={C.lime}
+            >
+              {i + 1}
+            </text>
+          )}
+        </g>
+      ))}
+      {d.ring?.map((r, k) => outline(r, C.lime, `r${k}`))}
+      {d.warn?.map((r, k) => outline(r, C.orange, `w${k}`))}
+      {d.arrows?.map(([a, b], k) => {
+        const p = point(a, false);
+        const q = point(b, true);
+        return (
+          <Arrow
+            key={k}
+            x1={p.x}
+            y1={p.y}
+            x2={q.x}
+            y2={q.y}
+            color={C.lime}
+            width={3}
+          />
+        );
+      })}
+      {d.note && (
+        <text
+          x={w / 2}
+          y={noteY}
+          textAnchor="middle"
+          fontSize={11}
+          fontWeight={700}
+          fill={C.muted}
+        >
+          {d.note}
+        </text>
+      )}
+    </Svg>
+  );
+}
+
+/* ---------------- Mahjong Solitaire ---------------- */
+
+const MJ_W = 40;
+const MJ_H = 52;
+/** Layer lift: a bit more than in the game, so tiles underneath stay visible. */
+const MJ_DZ = 10;
+
+/** Tile code ("L5", "WN", "F2"…) to the game's tile kind. */
+function mjKind(code: string): number {
+  const n = Number(code.slice(1));
+  const suit = "LPK".indexOf(code[0]);
+  if (suit >= 0 && n >= 1 && n <= 9) return suit * 9 + n - 1;
+  if (code[0] === "W") return 27 + "NESW".indexOf(code[1]);
+  if (code[0] === "G" && n >= 1 && n <= 3) return 31 + n - 1;
+  if (code[0] === "F" && n >= 1 && n <= 4) return 34 + n - 1;
+  if (code[0] === "S" && n >= 1 && n <= 4) return 38 + n - 1;
+  throw new Error(`Bad mahjong tile ${code}`);
+}
+
+function Mahjong({ d, alt }: { d: MahjongDiagram; alt: string }) {
+  const slots: MjSlot[] = [];
+  const kinds: number[] = [];
+  d.layers.forEach((rows, z) =>
+    rows.forEach((row, y) =>
+      row
+        .trim()
+        .split(/\s+/)
+        .forEach((code, x) => {
+          if (code === ".") return;
+          slots.push({ x, y, z });
+          kinds.push(mjKind(code));
+        }),
+    ),
+  );
+  const free = mjFreeMask(
+    slots,
+    slots.map(() => true),
+  );
+  const layers = d.layers.length;
+  const cols = Math.max(...slots.map((s) => s.x)) + 1;
+  const rows = Math.max(...slots.map((s) => s.y)) + 1;
+  const pad = 14;
+  const w = pad * 2 + cols * MJ_W + (layers - 1) * MJ_DZ + 6;
+  const h = pad * 2 + rows * MJ_H + (layers - 1) * MJ_DZ + 6;
+  const px = (s: MjSlot) =>
+    pad + (layers - 1) * MJ_DZ + s.x * MJ_W - s.z * MJ_DZ;
+  const py = (s: MjSlot) =>
+    pad + (layers - 1) * MJ_DZ + s.y * MJ_H - s.z * MJ_DZ;
+  const order = slots
+    .map((s, i) => i)
+    .sort(
+      (a, b) =>
+        slots[a].z - slots[b].z ||
+        slots[b].y - slots[a].y ||
+        slots[b].x - slots[a].x,
+    );
+  const ring = (key: string) =>
+    d.pick?.includes(key) ? C.lime : d.warn?.includes(key) ? C.orange : null;
+  return (
+    <Svg
+      alt={alt}
+      viewBox={`0 0 ${w} ${h}`}
+      maxWidth={Math.min(520, Math.round(w * 1.25))}
+    >
+      <rect width={w} height={h} rx={16} fill={C.water} />
+      {order.map((i) => {
+        const s = slots[i];
+        const x = px(s);
+        const y = py(s);
+        const r = ring(`${s.x},${s.y},${s.z}`);
+        return (
+          <g key={i}>
+            <rect
+              x={x + 5}
+              y={y + 5}
+              width={MJ_W - 2}
+              height={MJ_H - 2}
+              rx={5}
+              fill="#1f6e5a"
+            />
+            <rect
+              x={x + 4}
+              y={y + 4}
+              width={MJ_W - 2}
+              height={MJ_H - 2}
+              rx={5}
+              fill="#2f9c7f"
+            />
+            <rect
+              x={x + 2}
+              y={y + 2}
+              width={MJ_W - 2}
+              height={MJ_H - 2}
+              rx={5}
+              fill="#d8c69c"
+            />
+            <rect
+              x={x}
+              y={y}
+              width={MJ_W - 2}
+              height={MJ_H - 2}
+              rx={5}
+              fill="#f8f0da"
+              stroke="rgba(181,160,115,0.6)"
+              strokeWidth={1}
+            />
+            <svg x={x + 2} y={y + 2} width={MJ_W - 6} height={MJ_H - 6}>
+              <TileFace k={kinds[i]} />
+            </svg>
+            {d.dim !== false && !free[i] && (
+              <rect
+                x={x}
+                y={y}
+                width={MJ_W - 2}
+                height={MJ_H - 2}
+                rx={5}
+                fill="rgba(6,21,30,0.42)"
+              />
+            )}
+            {r && (
+              <rect
+                x={x - 1.5}
+                y={y - 1.5}
+                width={MJ_W + 1}
+                height={MJ_H + 1}
+                rx={6}
+                fill="none"
+                stroke={r}
+                strokeWidth={3}
+              />
+            )}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/* ---------------- Sea Battle ---------------- */
+
+function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
+  const R = d.rows.length;
+  const K = d.rows[0].length;
+  const S = 32;
+  const lab = 18;
+  const pad = 10;
+  const w = pad * 2 + lab + K * S;
+  const h = pad * 2 + lab + R * S;
+  const gx = pad + lab;
+  const gy = pad + lab;
+  const at = (r: number, c: number) => d.rows[r][c];
+
+  let heat: number[][] | null = null;
+  let hMin = 0;
+  let hMax = 1;
+  if (d.heat) {
+    heat = d.rows.map((row) => [...row].map(() => 0));
+    const blocked = (r: number, c: number) => "ox-".includes(at(r, c));
+    for (const len of d.fleet ?? BS_FLEET)
+      for (let r = 0; r < R; r++)
+        for (let c = 0; c < K; c++)
+          for (const v of [false, true]) {
+            if (v ? r + len > R : c + len > K) continue;
+            const cells = Array.from({ length: len }, (_, k) => [
+              r + (v ? k : 0),
+              c + (v ? 0 : k),
+            ]);
+            if (cells.some(([a, b]) => blocked(a, b))) continue;
+            for (const [a, b] of cells) heat[a][b]++;
+          }
+    const vals = heat
+      .flat()
+      .filter((_, k) => !blocked(Math.floor(k / K), k % K));
+    hMin = Math.min(...vals);
+    hMax = Math.max(...vals);
+  }
+
+  return (
+    <Svg
+      alt={alt}
+      viewBox={`0 0 ${w} ${h}`}
+      maxWidth={Math.min(440, Math.round(w * 1.2))}
+    >
+      <rect width={w} height={h} rx={16} fill={C.water} />
+      <rect x={gx} y={gy} width={K * S} height={R * S} rx={8} fill="#145a70" />
+      {Array.from({ length: K }, (_, c) => (
+        <text
+          key={`c${c}`}
+          x={gx + c * S + S / 2}
+          y={pad + 12}
+          textAnchor="middle"
+          fontSize={10}
+          fontWeight={700}
+          fill={C.muted}
+        >
+          {c + 1}
+        </text>
+      ))}
+      {Array.from({ length: R }, (_, r) => (
+        <text
+          key={`r${r}`}
+          x={pad + lab / 2 - 1}
+          y={gy + r * S + S / 2 + 4}
+          textAnchor="middle"
+          fontSize={10}
+          fontWeight={700}
+          fill={C.muted}
+        >
+          {String.fromCharCode(65 + r)}
+        </text>
+      ))}
+      {d.rows.map((row, r) =>
+        [...row].map((ch, c) => {
+          const x = gx + c * S;
+          const y = gy + r * S;
+          const v = heat && !"ox-".includes(ch) ? heat[r][c] : null;
+          return (
+            <g key={`${r},${c}`}>
+              {v !== null && (
+                <rect
+                  x={x}
+                  y={y}
+                  width={S}
+                  height={S}
+                  fill={C.orange}
+                  opacity={0.06 + (0.6 * (v - hMin)) / Math.max(1, hMax - hMin)}
+                />
+              )}
+              {ch === "+" && (
+                <rect
+                  x={x}
+                  y={y}
+                  width={S}
+                  height={S}
+                  fill={C.ripple}
+                  opacity={0.3}
+                />
+              )}
+              {ch === "-" && (
+                <g
+                  stroke={C.muted}
+                  strokeWidth={1.5}
+                  opacity={0.55}
+                  strokeLinecap="round"
+                >
+                  <line
+                    x1={x + 11}
+                    y1={y + 11}
+                    x2={x + S - 11}
+                    y2={y + S - 11}
+                  />
+                  <line
+                    x1={x + S - 11}
+                    y1={y + 11}
+                    x2={x + 11}
+                    y2={y + S - 11}
+                  />
+                </g>
+              )}
+            </g>
+          );
+        }),
+      )}
+      {Array.from({ length: K - 1 }, (_, c) => (
+        <line
+          key={`vl${c}`}
+          x1={gx + (c + 1) * S}
+          y1={gy}
+          x2={gx + (c + 1) * S}
+          y2={gy + R * S}
+          stroke="rgba(255,255,255,0.1)"
+        />
+      ))}
+      {Array.from({ length: R - 1 }, (_, r) => (
+        <line
+          key={`hl${r}`}
+          x1={gx}
+          y1={gy + (r + 1) * S}
+          x2={gx + K * S}
+          y2={gy + (r + 1) * S}
+          stroke="rgba(255,255,255,0.1)"
+        />
+      ))}
+      {d.boats?.map((b, i) => {
+        const v = !!b.vertical;
+        return (
+          <svg
+            key={`b${i}`}
+            x={gx + b.c * S + 1}
+            y={gy + b.r * S + 1}
+            width={(v ? 1 : b.len) * S - 2}
+            height={(v ? b.len : 1) * S - 2}
+          >
+            <BoatArt
+              len={b.len}
+              kind={d.boats!.slice(0, i).filter((o) => o.len === b.len).length}
+              vertical={v}
+              sunk={false}
+            />
+          </svg>
+        );
+      })}
+      {d.rows.map((row, r) =>
+        [...row].map((ch, c) => {
+          const cx = gx + c * S + S / 2;
+          const cy = gy + r * S + S / 2;
+          const k = `m${r},${c}`;
+          if (ch === "o")
+            return (
+              <circle
+                key={k}
+                cx={cx}
+                cy={cy}
+                r={S * 0.2}
+                fill="none"
+                stroke="rgba(238,246,238,0.8)"
+                strokeWidth={2}
+              />
+            );
+          if (ch === "x")
+            return (
+              <g key={k}>
+                <circle cx={cx} cy={cy} r={S * 0.28} fill={C.orange} />
+                <circle cx={cx - 3} cy={cy - 3} r={S * 0.08} fill="#ffd2b0" />
+              </g>
+            );
+          if (ch === "*")
+            return (
+              <g key={k}>
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={S * 0.36}
+                  fill="none"
+                  stroke={C.lime}
+                  strokeWidth={3}
+                />
+                <circle cx={cx} cy={cy} r={3} fill={C.lime} />
+              </g>
+            );
+          if (heat && d.numbers && !"ox-".includes(ch))
+            return (
+              <text
+                key={k}
+                x={cx}
+                y={cy + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={700}
+                fill={C.text}
+              >
+                {heat[r][c]}
+              </text>
+            );
+          return null;
+        }),
+      )}
+    </Svg>
+  );
+}
+
 export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
   switch (spec.kind) {
+    case "cards":
+      return <Cards d={spec} alt={alt} />;
+    case "mahjong":
+      return <Mahjong d={spec} alt={alt} />;
+    case "seabattle":
+      return <SeaBattle d={spec} alt={alt} />;
     case "dominoes":
       return <Dominoes d={spec} alt={alt} />;
     case "wordguess":
