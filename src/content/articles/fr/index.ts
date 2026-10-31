@@ -1,6 +1,13 @@
 import type { TranslatedArticle } from "../types";
+import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
+import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
+import howChessPiecesMove from "./how-chess-pieces-move";
+import howToPlayCheckers from "./how-to-play-checkers";
 import howToPlayDominoes from "./how-to-play-dominoes";
 import howToPlayLudo from "./how-to-play-ludo";
+import howToSetUpAChessBoard from "./how-to-set-up-a-chess-board";
+import howToWinCheckers from "./how-to-win-checkers";
+import howToWinChessIn4Moves from "./how-to-win-chess-in-4-moves";
 import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
@@ -11,8 +18,15 @@ import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
 export const translations: TranslatedArticle[] = [
+  castlingEnPassantStalemate,
+  checkersRulesJumpsKings,
+  howChessPiecesMove,
+  howToPlayCheckers,
   howToPlayDominoes,
   howToPlayLudo,
+  howToSetUpAChessBoard,
+  howToWinCheckers,
+  howToWinChessIn4Moves,
   howToWinConnect4,
   howToWinMinesweeper,
   howToWinTicTacToe,
