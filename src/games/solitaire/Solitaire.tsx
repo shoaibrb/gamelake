@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
+import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { label, rankOf } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -153,6 +154,9 @@ export function Solitaire({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
+  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("solitaire");
+  // where the foundations are, for the classic win cascade
+  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -175,11 +179,12 @@ export function Solitaire({ locale }: { locale: Locale }) {
       setElapsed(0);
       setStatus("ready");
       setEnd(null);
+      cascade.current?.clear();
       setFinishing(false);
       setLesson(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say],
+    [c, t.hop.start, say, cascade],
   );
 
   // restore a saved game, or deal a fresh one
@@ -253,13 +258,19 @@ export function Solitaire({ locale }: { locale: Locale }) {
       setProfile({ ...p });
       if (mode === "daily") setDailyDone(true);
       say("win", "Ribbit! 🎉");
-      setTimeout(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
-      }, 250);
-      setTimeout(
-        () =>
+      celebrate({
+        classic: classicLive.current,
+        cascade: cascade.current,
+        table: () => ({
+          board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null,
+          ...table.current,
+        }),
+        cheer: () => {
+          sfx.win();
+          haptic([20, 40, 20, 40, 60]);
+        },
+        lake: () => particles.current?.fireworks(),
+        show: () =>
           setEnd({
             result: "won",
             title: t.solved,
@@ -279,11 +290,10 @@ export function Solitaire({ locale }: { locale: Locale }) {
               onClick: () => begin(mode === "daily" ? "easy" : mode),
             },
           }),
-        1300,
-      );
+      });
       void final;
     },
-    [elapsed, mode, profile, say, t, c, locale, begin],
+    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
   );
 
   /** Make a move: updates history, score, sounds and Hop. */
@@ -498,6 +508,10 @@ export function Solitaire({ locale }: { locale: Locale }) {
     return out;
   }, [state, geo, t.recycle]);
 
+  useEffect(() => {
+    table.current = { piles, cw: geo.cw, ch: geo.ch };
+  }, [piles, geo]);
+
   const canPick = useCallback(
     (key: string, index: number) => {
       if (!state || status === "won") return false;
@@ -574,6 +588,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
+      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round((homeCount / 52) * 100)}
       end={end}
       lesson={lesson}
@@ -618,6 +633,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
         </div>
       }
     >
+      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
@@ -630,6 +646,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
             onTap={onTap}
             onDrop={onDrop}
             hint={hintCards}
+            classic={classic}
             ariaLabel="Solitaire"
           />
         )}
@@ -638,6 +655,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
         </span>
       </div>
       <Particles ref={particles} />
+      <Cascade ref={cascade} />
     </GameShell>
   );
 }
