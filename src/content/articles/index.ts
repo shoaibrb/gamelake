@@ -45,11 +45,21 @@ import mahjongStrategy from "./en/mahjong-solitaire-strategy";
 import seaBattleStrategy from "./en/sea-battle-strategy";
 import spiderHowToPlay from "./en/how-to-play-spider-solitaire";
 import spiderStrategy from "./en/spider-solitaire-strategy";
+import tttStrategy from "./en/tic-tac-toe-strategy";
+import fourInARowHowToPlay from "./en/how-to-play-four-in-a-row";
+import dominoesStrategy from "./en/dominoes-strategy";
+import dominoesScore from "./en/how-to-keep-score-in-dominoes";
+import mexicanTrain from "./en/how-to-play-mexican-train-dominoes";
+import reversiHowToPlay from "./en/how-to-play-reversi";
+import ludoStrategy from "./en/ludo-strategy";
+import wordGameStrategy from "./en/5-letter-word-game-strategy";
+import bubbleHowToPlay from "./en/how-to-play-bubble-shooter";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
   tttWin,
+  tttStrategy,
   chessBoardSetup,
   chessPieces,
   castlingEnPassantStalemate,
@@ -69,6 +79,7 @@ export const articles: Article[] = [
   sudokuBeginners,
   sudokuStuck,
   sudokuBrain,
+  fourInARowHowToPlay,
   connect4Win,
   seaBattleStrategy,
   checkersHowToPlay,
@@ -76,11 +87,15 @@ export const articles: Article[] = [
   checkersWin,
   jigsawBeginners,
   jigsawFaster,
+  bubbleHowToPlay,
   bubbleShooterTips,
   blockPuzzleHowToPlay,
   blockPuzzleTips,
   bestStartingWords,
+  wordGameStrategy,
   ludoHowToPlay,
+  ludoStrategy,
+  reversiHowToPlay,
   reversiWin,
   waterSortHowToPlay,
   waterSortTips,
@@ -95,6 +110,9 @@ export const articles: Article[] = [
   wordSearchFast,
   wordSearchKids,
   crosswordBeginners,
+  dominoesStrategy,
+  dominoesScore,
+  mexicanTrain,
 ];
 
 export const guidesPath = "/guides/";

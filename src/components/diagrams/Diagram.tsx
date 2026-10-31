@@ -11,6 +11,7 @@ import type {
   SolitaireDiagram,
   SudokuDiagram,
   TttDiagram,
+  TrainsDiagram,
   LudoDiagram,
   NonogramDiagram,
   ReversiDiagram,
@@ -2769,7 +2770,6 @@ function Dominoes({ d, alt }: { d: DominoesDiagram; alt: string }) {
   );
 }
 
-/** A guide diagram. `locale` picks the language of any fixed words drawn in it (default English). */
 /* ---------------- Card tables (Klondike, Spider, FreeCell) ---------------- */
 
 const CARD_GAP = 6;
@@ -3329,6 +3329,226 @@ function SeaGrid({ d, alt }: { d: SeaGridDiagram; alt: string }) {
   );
 }
 
+/* ---------------- Mexican Train ---------------- */
+
+/** An ivory tile with numbers instead of pips (for sets above double-six). */
+function NumberTile({
+  x,
+  y,
+  u,
+  a,
+  b,
+  vert,
+}: {
+  x: number;
+  y: number;
+  u: number;
+  a: number;
+  b: number;
+  vert: boolean;
+}) {
+  const w = vert ? u : 2 * u;
+  const h = vert ? 2 * u : u;
+  const num = (n: number, cx: number, cy: number) => (
+    <text
+      x={cx}
+      y={cy + u * 0.2}
+      textAnchor="middle"
+      fontSize={u * 0.58}
+      fontWeight={800}
+      fill="#13798a"
+    >
+      {n}
+    </text>
+  );
+  return (
+    <g>
+      <rect x={x} y={y + 2} width={w} height={h} rx={6} fill="#5e3518" />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={6}
+        fill="#f6ead0"
+        stroke="#b08a5a"
+        strokeWidth={1.2}
+      />
+      {vert ? (
+        <line
+          x1={x + 5}
+          y1={y + u}
+          x2={x + u - 5}
+          y2={y + u}
+          stroke="#a88457"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+        />
+      ) : (
+        <line
+          x1={x + u}
+          y1={y + 5}
+          x2={x + u}
+          y2={y + u - 5}
+          stroke="#a88457"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+        />
+      )}
+      {vert
+        ? [num(a, x + u / 2, y + u / 2), num(b, x + u / 2, y + 1.5 * u)]
+        : [num(a, x + u / 2, y + u / 2), num(b, x + 1.5 * u, y + u / 2)]}
+    </g>
+  );
+}
+
+function Trains({ d, alt }: { d: TrainsDiagram; alt: string }) {
+  for (const t of d.trains) {
+    t.tiles.forEach((tile, i) => {
+      const need = i ? t.tiles[i - 1][1] : d.engine;
+      if (tile[0] !== need)
+        throw new Error(
+          `Trains diagram: ${tile.join("-")} can't follow ${need} in ${t.label}`,
+        );
+    });
+  }
+  const U = 26;
+  const gap = 3;
+  const labelH = 22;
+  const rowH = labelH + 2 * U + 12;
+  const top = 12;
+  const stationX = 14;
+  const x0 = stationX + U + 30;
+  const tileW = (t: [number, number]) => (t[0] === t[1] ? U : 2 * U);
+  const rowW = (tiles: [number, number][]) =>
+    tiles.reduce((s, t, i) => s + tileW(t) + (i ? gap : 0), 0);
+  const maxRow = Math.max(0, ...d.trains.map((t) => rowW(t.tiles)));
+  const maxLabel = Math.max(0, ...d.trains.map((t) => t.label.length));
+  const w = Math.max(x0 + maxRow + 44, x0 + maxLabel * 7.6 + 16);
+  const h = top + d.trains.length * rowH + 4;
+  const midOf = (i: number) => top + i * rowH + labelH + U;
+  const stationY = h / 2 - U;
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(560, w * 1.15)}>
+      <rect width={w} height={h} rx={14} fill={C.deep} />
+      {d.trains.map((t, i) => (
+        <path
+          key={`rail${i}`}
+          d={`M${stationX + U} ${stationY + U} C ${stationX + U + 18} ${stationY + U}, ${x0 - 18} ${midOf(i)}, ${x0 - 2} ${midOf(i)}`}
+          fill="none"
+          stroke={C.water}
+          strokeWidth={7}
+          strokeLinecap="round"
+        />
+      ))}
+      <rect
+        x={stationX - 6}
+        y={stationY - 6}
+        width={U + 12}
+        height={2 * U + 12}
+        rx={10}
+        fill={C.water}
+        stroke={C.ripple}
+        strokeWidth={2}
+      />
+      <NumberTile
+        x={stationX}
+        y={stationY}
+        u={U}
+        a={d.engine}
+        b={d.engine}
+        vert
+      />
+      {d.trains.map((t, i) => {
+        const mid = midOf(i);
+        let cur = x0;
+        const boxes = t.tiles.map((tile) => {
+          const tw = tileW(tile);
+          const dbl = tile[0] === tile[1];
+          const box = {
+            x: cur,
+            y: dbl ? mid - U : mid - U / 2,
+            w: tw,
+            h: dbl ? 2 * U : U,
+            tile,
+            dbl,
+          };
+          cur += tw + gap;
+          return box;
+        });
+        const last = boxes[boxes.length - 1];
+        const endX = last ? last.x + last.w : x0 - gap;
+        return (
+          <g key={`t${i}`}>
+            <text
+              x={x0}
+              y={top + i * rowH + 14}
+              fontSize={13}
+              fontWeight={800}
+              fill={C.text}
+            >
+              {t.label}
+            </text>
+            {boxes.map((b, j) => (
+              <NumberTile
+                key={j}
+                x={b.x}
+                y={b.y}
+                u={U}
+                a={b.tile[0]}
+                b={b.tile[1]}
+                vert={b.dbl}
+              />
+            ))}
+            {t.highlight && last && (
+              <rect
+                x={last.x - 4}
+                y={last.y - 4}
+                width={last.w + 8}
+                height={last.h + 10}
+                rx={8}
+                fill="none"
+                stroke={C.lime}
+                strokeWidth={3}
+                strokeDasharray="7 4"
+              />
+            )}
+            {t.marker && (
+              <g transform={`translate(${endX + 20} ${mid})`}>
+                <circle
+                  r={13}
+                  fill={C.orange}
+                  stroke={C.cream}
+                  strokeWidth={2}
+                />
+                <rect
+                  x={-7}
+                  y={-5}
+                  width={9}
+                  height={7}
+                  rx={1.5}
+                  fill={C.cream}
+                />
+                <rect
+                  x={1}
+                  y={-8}
+                  width={6}
+                  height={10}
+                  rx={1.5}
+                  fill={C.cream}
+                />
+                <circle cx={-4} cy={4.5} r={2.4} fill={C.cream} />
+                <circle cx={4} cy={4.5} r={2.4} fill={C.cream} />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/** A guide diagram. `locale` picks the language of any fixed words drawn in it (default English). */
 export function Diagram({
   spec,
   alt,
@@ -3356,6 +3576,8 @@ export function Diagram({
       return <Mahjong d={spec} alt={alt} />;
     case "seagrid":
       return <SeaGrid d={spec} alt={alt} />;
+    case "trains":
+      return <Trains d={spec} alt={alt} />;
     case "dominoes":
       return <Dominoes d={spec} alt={alt} />;
     case "wordguess":
