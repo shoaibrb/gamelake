@@ -8,7 +8,11 @@ import dominoesStrategy from "./dominoes-strategy";
 import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
+import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
 import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
+import howToPlay2048 from "./how-to-play-2048";
+import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
+import howToPlayBubbleShooter from "./how-to-play-bubble-shooter";
 import howToPlayCheckers from "./how-to-play-checkers";
 import howToPlayDominoes from "./how-to-play-dominoes";
 import howToPlayFourInARow from "./how-to-play-four-in-a-row";
@@ -21,9 +25,11 @@ import howToPlaySeaBattle from "./how-to-play-sea-battle";
 import howToPlaySolitaire from "./how-to-play-solitaire";
 import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import howToPlaySudoku from "./how-to-play-sudoku";
+import howToPlayWaterSortPuzzle from "./how-to-play-water-sort-puzzle";
 import howToSetUpAChessBoard from "./how-to-set-up-a-chess-board";
 import howToSetUpSolitaire from "./how-to-set-up-solitaire";
 import howToSolveNonograms from "./how-to-solve-nonograms";
+import howToWin2048 from "./how-to-win-2048";
 import howToWinAtReversi from "./how-to-win-at-reversi";
 import howToWinCheckers from "./how-to-win-checkers";
 import howToWinChessIn4Moves from "./how-to-win-chess-in-4-moves";
@@ -57,7 +63,11 @@ export const translations: TranslatedArticle[] = [
   freecellStrategy,
   howChessPiecesMove,
   howToDoAJigsawPuzzleFaster,
+  howToDoAJigsawPuzzle,
   howToKeepScoreInDominoes,
+  howToPlay2048,
+  howToPlayBlockPuzzle,
+  howToPlayBubbleShooter,
   howToPlayCheckers,
   howToPlayDominoes,
   howToPlayFourInARow,
@@ -70,9 +80,11 @@ export const translations: TranslatedArticle[] = [
   howToPlaySolitaire,
   howToPlaySpiderSolitaire,
   howToPlaySudoku,
+  howToPlayWaterSortPuzzle,
   howToSetUpAChessBoard,
   howToSetUpSolitaire,
   howToSolveNonograms,
+  howToWin2048,
   howToWinAtReversi,
   howToWinCheckers,
   howToWinChessIn4Moves,
