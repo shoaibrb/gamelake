@@ -15,6 +15,7 @@ import { FreeCell } from "@/games/freecell/FreeCell";
 import { Mahjong } from "@/games/mahjong/Mahjong";
 import { G2048 } from "@/games/g2048/G2048";
 import { Battleship } from "@/games/battleship/Battleship";
+import { Ludo } from "@/games/ludo/Ludo";
 import { GameArt } from "./GameArt";
 import { CoachProvider } from "@/games/shared/Coach";
 import { Leaderboard } from "./Leaderboard";
@@ -158,6 +159,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <G2048 locale={locale} />
                 ) : game.id === "battleship" ? (
                   <Battleship locale={locale} />
+                ) : game.id === "ludo" ? (
+                  <Ludo locale={locale} />
                 ) : game.id === "crossword" ? (
                   <Crossword locale={locale} />
                 ) : (

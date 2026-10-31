@@ -3,6 +3,33 @@ import type { GuideSet } from "./types";
 const es: GuideSet = {
   labels: { howToPlay: "Cómo se juega", tips: "Consejos para ganar", faq: "Preguntas frecuentes", controls: "Controles", modes: "Modos" },
   games: {
+    ludo: {
+      intro:
+        "Juega al Ludo gratis online contra la rana Hop y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos jugáis y pulsa Empezar.",
+        "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
+        "Toca una ficha que brille para avanzarla lo que marque el dado. Si solo hay un movimiento posible, se mueve sola.",
+        "Con un 6 vuelves a tirar, pero tres 6 seguidos te hacen perder el turno. Cae sobre una ficha rival para mandarla a su charca. Las estrellas y las salidas son seguras.",
+        "Da una vuelta al lago y sube por tu pasillo de color. Necesitas el número exacto para llegar a casa. Gana quien meta primero sus cuatro fichas.",
+      ],
+      tips: [
+        "Usa los 6 para sacar fichas pronto: con más fichas en juego tienes más opciones en cada tirada.",
+        "No te pares de una a seis casillas por delante de un rival: justo ahí puede caer sobre ti. Las estrellas y las salidas son seguras.",
+        "Capturar una ficha que ya ha avanzado mucho es lo que más daño hace a tu rival.",
+        "En tu pasillo final nadie puede tocarte, así que da prisa a las fichas en peligro y deja esperar a las que están a salvo.",
+        "Activa «Enséñame» y Hop te señalará una buena jugada en cada turno y te explicará por qué.",
+      ],
+      faq: [
+        ["¿Es lo mismo que el parchís?", "Se parecen mucho, pero no son iguales. Aquí jugamos al Ludo clásico: se sale con un 6, no hay barreras y no se cuentan casillas extra al comer. En el parchís se sale con un 5 y hay puentes."],
+        ["¿Cómo se saca una ficha en el Ludo?", "Hay que sacar un 6. La ficha pasa a tu casilla de salida y, como sacaste un 6, vuelves a tirar."],
+        ["¿Qué pasa si saco tres 6 seguidos?", "Tu turno termina enseguida y el tercer 6 no se juega. Tira el siguiente jugador."],
+        ["¿Se puede comer en una estrella?", "No. Las estrellas y las casillas de salida son seguras: ahí no se puede comer y pueden compartirlas fichas de distinto color."],
+        ["¿Hace falta el número exacto para llegar a casa?", "Sí. Una ficha solo entra en casa con el número justo. Si la tirada es mayor, mueve otra ficha."],
+        ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hop, el pato Pip y la tortuga Shelly), o elige Amigos y pasaos el dispositivo."],
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Si sales a mitad, la partida se guarda."],
+      ],
+    },
     battleship: {
       intro:
         "Juega a Hundir la flota gratis online contra Hop, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil.",
