@@ -15,6 +15,7 @@ import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { ClassicSwitch } from "./Classic";
+import { PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT, ACHIEVEMENTS } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { embedBarStrings } from "@/lib/developerStrings";
@@ -140,6 +141,8 @@ export function GameShell(p: Props) {
       seg.scrollTo({ left: left - 8, behavior: "smooth" });
   }, [p.mode, p.modes.length]);
 
+  const [peeking, setPeeking] = useEndPeek(p.end);
+
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
@@ -228,7 +231,7 @@ export function GameShell(p: Props) {
         {p.children}
         {p.overlay}
 
-        {p.end && p.profile && (
+        {p.end && p.profile && !peeking && (
           <div className={ms.end} role="dialog" aria-label={p.end.title}>
             <div
               className={ms.card}
@@ -349,11 +352,16 @@ export function GameShell(p: Props) {
                   {p.end.primary.label}
                 </button>
               </div>
+              <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
               <EmbedEndBrand locale={p.locale} />
             </div>
           </div>
         )}
       </div>
+
+      {p.end && p.profile && peeking && (
+        <PeekBar locale={p.locale} onBack={() => setPeeking(false)} primary={p.end.primary} />
+      )}
 
       {p.lesson && (
         <p className={s.lessonNote} role="status">

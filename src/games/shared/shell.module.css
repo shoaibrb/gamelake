@@ -225,3 +225,71 @@
 .endBrand:hover b {
   text-decoration: underline;
 }
+
+/* ---- "See the board" on the end card ---- */
+.seeBoard {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.seeBoard:hover {
+  color: var(--ink);
+}
+.peekBar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px auto 0;
+  animation: peekIn 0.25s ease-out;
+}
+.peekFloat {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  z-index: 7;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--radius-full);
+  background: rgba(6, 21, 30, 0.88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  animation: none;
+}
+.peekBack,
+.peekPlay {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-full);
+  font: 800 14px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.peekBack {
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.peekPlay {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+@keyframes peekIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peekBar {
+    animation: none;
+  }
+}

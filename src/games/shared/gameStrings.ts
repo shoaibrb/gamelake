@@ -6,7 +6,7 @@ export type Chrome = Pick<
   MsStrings,
   | "easy" | "medium" | "hard" | "difficulty" | "time" | "best" | "newGame" | "playAgain" | "newBest" | "sound" | "music"
   | "daily" | "dailyTitle" | "score" | "streak" | "level" | "hintBtn" | "hintsLeft" | "xpGained" | "levelUp"
-  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats" | "teachBtn"
+  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats" | "teachBtn" | "seeBoard" | "backToResults"
 >;
 export const chrome = (l: Locale): Chrome => msStrings[l];
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { EmbedEndBrand } from "../shared/GameShell";
+import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
   useEffect,
@@ -153,6 +154,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
   const [showEnd, setShowEnd] = useState(false);
+  const [peekWin, setPeekWin] = useEndPeek(showEnd);
   const [newBest, setNewBest] = useState(false);
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
@@ -175,6 +177,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const lastSent = useRef<number[] | null>(null);
 
   const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [peekRace, setPeekRace] = useEndPeek(raceEnd);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
@@ -948,7 +951,10 @@ export function WordSearch({ locale }: { locale: Locale }) {
             <RaceCountdown table={table} locale={locale} game="wordsearch" />
           ))}
         {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-        {race && raceEnd && profile && (
+        {race && raceEnd && profile && peekRace && (
+          <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
+        )}
+        {race && raceEnd && profile && !peekRace && (
           <div className={ms.end} role="dialog" aria-label={raceEnd.title}>
             <div className={ms.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
@@ -981,10 +987,18 @@ export function WordSearch({ locale }: { locale: Locale }) {
                   {raceEnd.primary.label}
                 </button>
               </div>
+              <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
             </div>
           </div>
         )}
-        {!race && showEnd && profile && endInfo && (
+        {!race && showEnd && profile && endInfo && peekWin && (
+          <PeekBar floating
+            locale={locale}
+            onBack={() => setPeekWin(false)}
+            primary={{ label: mode === "daily" ? t.next : t.playAgain, onClick: () => begin(mode === "daily" ? "medium" : mode) }}
+          />
+        )}
+        {!race && showEnd && profile && endInfo && !peekWin && (
           <div className={ms.end} role="dialog" aria-label={t.won}>
             <div className={ms.card} data-result="won">
               <Mascot mood="win" size={104} hat={hat} />
@@ -1073,6 +1087,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
                   {mode === "daily" ? t.next : t.playAgain}
                 </button>
               </div>
+              <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>

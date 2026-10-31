@@ -13,6 +13,9 @@ export type MsStrings = {
   mode: string;
   newGame: string;
   playAgain: string;
+  /** End card: hide it to look at the finished board. */
+  seeBoard: string;
+  backToResults: string;
   won: string;
   lost: string;
   wonBody: (time: string) => string;
@@ -86,6 +89,8 @@ const en: MsStrings = {
   mode: "Tap mode",
   newGame: "New game",
   playAgain: "Play again",
+  seeBoard: "See the board",
+  backToResults: "Back to results",
   won: "Lake cleared!",
   lost: "Splash!",
   wonBody: (t) => `You found every pufferfish in ${t}.`,
@@ -178,6 +183,8 @@ const es: MsStrings = {
   mode: "Modo",
   newGame: "Nueva partida",
   playAgain: "Jugar otra vez",
+  seeBoard: "Ver el tablero",
+  backToResults: "Ver resultados",
   won: "¡Lago despejado!",
   lost: "¡Splash!",
   wonBody: (t) => `Encontraste todos los peces globo en ${t}.`,
@@ -266,6 +273,8 @@ const pt: MsStrings = {
   mode: "Modo",
   newGame: "Novo jogo",
   playAgain: "Jogar de novo",
+  seeBoard: "Ver o tabuleiro",
+  backToResults: "Ver resultados",
   won: "Lago limpo!",
   lost: "Splash!",
   wonBody: (t) => `Você achou todos os baiacus em ${t}.`,
@@ -354,6 +363,8 @@ const tr: MsStrings = {
   mode: "Mod",
   newGame: "Yeni oyun",
   playAgain: "Tekrar oyna",
+  seeBoard: "Tahtayı gör",
+  backToResults: "Sonuçlara dön",
   won: "Göl temizlendi!",
   lost: "Şap!",
   wonBody: (t) => `Tüm balon balıklarını ${t} içinde buldun.`,
@@ -445,6 +456,8 @@ const fr: MsStrings = {
   mode: "Mode",
   newGame: "Nouvelle partie",
   playAgain: "Rejouer",
+  seeBoard: "Voir le plateau",
+  backToResults: "Voir les résultats",
   won: "Lac dégagé !",
   lost: "Plouf !",
   wonBody: (t) => `Vous avez trouvé tous les poissons-globes en ${t}.`,
@@ -539,6 +552,8 @@ const de: MsStrings = {
   mode: "Modus",
   newGame: "Neues Spiel",
   playAgain: "Nochmal",
+  seeBoard: "Spielfeld ansehen",
+  backToResults: "Zum Ergebnis",
   won: "See geräumt!",
   lost: "Platsch!",
   wonBody: (t) => `Du hast alle Kugelfische in ${t} gefunden.`,

@@ -12,6 +12,7 @@ import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
+import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -210,6 +211,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
     text: string;
   } | null>(null);
   const [stuckText, setStuckText] = useState<string | null>(null);
+  const [peekStuck, setPeekStuck] = useEndPeek(stuckText);
   const [won, setWon] = useState(false);
   const [solved, setSolved] = useState(0);
   const [best, setBest] = useState<number | null>(null);
@@ -773,7 +775,9 @@ export function WaterSort({ locale }: { locale: Locale }) {
       }}
       lesson={lesson?.text ?? null}
       overlay={
-        stuckText && !won ? (
+        stuckText && !won && peekStuck ? (
+          <PeekBar floating locale={locale} onBack={() => setPeekStuck(false)} />
+        ) : stuckText && !won ? (
           <div className={ms.end} role="dialog" aria-label={t.stuckTitle}>
             <div className={ms.card} data-result="lost">
               <h2 className={ms.endTitle}>{t.stuckTitle}</h2>
@@ -798,6 +802,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
                   </button>
                 )}
               </div>
+              <SeeBoardButton locale={locale} onClick={() => setPeekStuck(true)} />
             </div>
           </div>
         ) : null
