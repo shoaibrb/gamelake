@@ -28,6 +28,8 @@ export type GameMeta = {
 /** Every game that can be played at an online table. */
 export const TABLE_GAMES = {
   connect4: { kind: "turn", seats: { min: 2, max: 2 } },
+  checkers: { kind: "turn", seats: { min: 2, max: 2 } },
+  chess: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 90 },
   crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },

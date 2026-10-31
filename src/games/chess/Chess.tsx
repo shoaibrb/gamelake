@@ -8,10 +8,21 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { finishVs, readTally, type Tally, type VsMode } from "../shared/vs";
+import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
-import { botMove, colorOf, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, type Move, type State } from "./engine";
+import { botMove, colorOf, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, type Color, type Move, type State } from "./engine";
+import { chessOnline } from "./strings";
 import s from "./chess.module.css";
+
+/** The board while waiting for an opponent: no pieces at all. */
+const BLANK: State = { b: new Array(64).fill(""), turn: "w", castle: "", ep: -1, half: 0, full: 1 };
+/** The game as the table server sends it (tables/src/plugins/chess.ts). */
+type OnlineG = { s: State; color: Color; last: Move | null; check: boolean; ply: number; end: string | null };
 
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
@@ -21,7 +32,10 @@ export function Chess({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = extra.chess[locale];
-  const [mode, setMode] = useState<VsMode>("easy");
+  const xo = chessOnline[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<AnyVsMode>("easy");
   const [state, setState] = useState<State>(() => fromFEN(START));
   const [stack, setStack] = useState<State[]>([]);
   const [history, setHistory] = useState<string[]>([]);
@@ -40,16 +54,25 @@ export function Chess({ locale }: { locale: Locale }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const worker = useRef<Worker | null>(null);
   const reqId = useRef(0);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setProfile(loadProfile());
     setTally(readTally("chess-easy"));
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      reset("online");
+      void table.join(code.toUpperCase());
+    }
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));
     } catch {
       worker.current = null;
     }
     return () => worker.current?.terminate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const say = useCallback((m: Mood, text: string) => {
@@ -58,7 +81,7 @@ export function Chess({ locale }: { locale: Locale }) {
   }, []);
 
   const reset = useCallback(
-    (m: VsMode) => {
+    (m: AnyVsMode) => {
       reqId.current++;
       setMode(m);
       setState(fromFEN(START));
@@ -71,16 +94,56 @@ export function Chess({ locale }: { locale: Locale }) {
       setThinking(false);
       setEnd(null);
       setTally(readTally(`chess-${m}`));
-      say("idle", m === "2p" ? x.white : pick(v.hop.idle));
+      say("idle", m === "2p" ? x.white : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
-    [say, v, x.white],
+    [say, v, x.white, o.pickTitle],
   );
+
+  const table = useTable({
+    game: "chess",
+    locale,
+    onNoOpponent: () => {
+      reset("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "chess",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("chess-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const og = online ? (round.view?.g as OnlineG | undefined) : undefined;
+  const myColor: Color = og?.color ?? "w";
+  /** Black sees the board turned round, so their own pieces sit at the bottom. */
+  const flip = online && myColor === "b";
+  /** Board square to screen square (the same mapping works both ways). */
+  const disp = (i: number) => (flip ? 63 - i : i);
+  const shown: State = online ? (og?.s ?? BLANK) : state;
+  const shownLast = online ? (og?.ply ? og.last : null) : last;
 
   const centerOf = (i: number) => {
     const b = boardRef.current?.getBoundingClientRect();
     const st = stage.current?.getBoundingClientRect();
     if (!b || !st) return { x: 0, y: 0 };
-    return { x: b.left - st.left + ((i % 8) + 0.5) * (b.width / 8), y: b.top - st.top + (Math.floor(i / 8) + 0.5) * (b.height / 8) };
+    const d = disp(i);
+    return { x: b.left - st.left + ((d % 8) + 0.5) * (b.width / 8), y: b.top - st.top + (Math.floor(d / 8) + 0.5) * (b.height / 8) };
   };
 
   const finish = (n: State, hist: string[]) => {
@@ -158,7 +221,7 @@ export function Chess({ locale }: { locale: Locale }) {
 
   // Hop plays black
   useEffect(() => {
-    if (mode === "2p" || state.turn !== "b" || over) return;
+    if (mode === "2p" || mode === "online" || state.turn !== "b" || over) return;
     setThinking(true);
     say("think", pick(v.hop.think));
     const id = ++reqId.current;
@@ -187,14 +250,57 @@ export function Chess({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, mode, over]);
 
-  const myTurn = !over && !thinking && (mode === "2p" || state.turn === "w");
-  const moves = myTurn ? legal(state) : [];
+  // ---- online: the table owns the board; splash and sound for each new move ----
+  const seenPly = useRef("");
+  useEffect(() => {
+    if (!online || !og || !round.view) return;
+    const k = `${round.view.round}:${og.ply}`;
+    if (k === seenPly.current) return;
+    const fresh = seenPly.current !== "";
+    seenPly.current = k;
+    setSel(null);
+    setPromo(null);
+    const m = og.last;
+    if (!fresh || !m || !og.ply) return;
+    const mine = colorOf(og.s.b[m.to]) === myColor;
+    const pt = centerOf(m.to);
+    if (m.capture) {
+      particles.current?.splash(pt.x, pt.y, 1);
+      sfx.cascade(6);
+      haptic([10, 30, 10]);
+    } else {
+      particles.current?.ripple(pt.x, pt.y, 30, mine ? "#C8F53B" : "#5FD8F0");
+      sfx.pop(mine ? 2 : 5);
+      haptic(8);
+    }
+    if (og.check && !og.end && round.view.status === "playing") say("nervous", x.check);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, og, round.view?.round]);
+
+  // a new round: say which colour you have
+  useEffect(() => {
+    if (!online || !og || round.view?.status !== "playing" || og.ply !== 0) return;
+    say(myColor === "w" ? "idle" : "think", myColor === "w" ? xo.youWhite : xo.youBlack);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, round.view?.round, round.view?.status, myColor]);
+
+  const myTurn = online ? round.myTurn && !!og && shown.turn === myColor : !over && !thinking && (mode === "2p" || state.turn === "w");
+  const moves = myTurn ? legal(shown) : [];
   const targets = sel !== null ? moves.filter((m) => m.from === sel) : [];
+
+  /** Play a move: online it goes to the table, which sends the new board back. */
+  const choose = (m: Move) => {
+    if (online) {
+      table.send({ t: "move", m: { from: m.from, to: m.to, ...(m.promo ? { promo: m.promo } : {}) } });
+      setSel(null);
+      sfx.tap();
+    } else apply(m, "human");
+  };
 
   const tap = (i: number) => {
     unlock();
     if (!myTurn) return;
-    const p = state.b[i];
+    const p = shown.b[i];
     if (sel !== null) {
       const opts = targets.filter((m) => m.to === i);
       if (opts.length > 1) {
@@ -202,11 +308,11 @@ export function Chess({ locale }: { locale: Locale }) {
         return;
       }
       if (opts.length === 1) {
-        apply(opts[0], "human");
+        choose(opts[0]);
         return;
       }
     }
-    if (p && colorOf(p) === state.turn && moves.some((m) => m.from === i)) {
+    if (p && colorOf(p) === shown.turn && moves.some((m) => m.from === i)) {
       setSel(i === sel ? null : i);
       sfx.tap();
     } else setSel(null);
@@ -226,14 +332,33 @@ export function Chess({ locale }: { locale: Locale }) {
     sfx.unflag();
   };
 
-  const modes: { id: VsMode; label: string }[] = [
+  const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: v.twoPlayer },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
-  const checkSq = inCheck(state) ? kingSq(state.b, state.turn) : -1;
-  const turnLabel = over ? "" : mode === "2p" ? (state.turn === "w" ? x.white : x.black) : state.turn === "w" ? v.yourTurn : v.hopTurn;
+  const checkSq = online ? (og?.check ? kingSq(shown.b, shown.turn) : -1) : inCheck(state) ? kingSq(state.b, state.turn) : -1;
+  const rv = round.view;
+  const turnLabel = online
+    ? rv?.status === "playing"
+      ? rv.turn === rv.you
+        ? v.yourTurn
+        : o.theirTurn(round.nameOf(rv.turn))
+      : ""
+    : over
+      ? ""
+      : mode === "2p"
+        ? state.turn === "w"
+          ? x.white
+          : x.black
+        : state.turn === "w"
+          ? v.yourTurn
+          : v.hopTurn;
+  // seat colours for the bar: whoever has white this round shows ivory
+  const seat0White = !rv || (rv.you === 0) === (myColor === "w");
+  const seatColors = seat0White ? ["#f3ead2", "#1d3566"] : ["#1d3566", "#f3ead2"];
 
   return (
     <GameShell
@@ -241,11 +366,16 @@ export function Chess({ locale }: { locale: Locale }) {
       scene="chess"
       modes={modes}
       mode={mode}
-      onMode={(m) => reset(m as VsMode)}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        seenPly.current = "";
+        reset(m as AnyVsMode);
+      }}
       stats={
         <>
           <span className={sh.turn}>
-            <span className={`${sh.turnDot} ${state.turn === "w" ? s.dotW : s.dotB}`} />
+            <span className={`${sh.turnDot} ${shown.turn === "w" ? s.dotW : s.dotB}`} />
             {turnLabel || "—"}
           </span>
           <Stat label={`${v.wins} / ${v.losses} / ${v.draws}`}>
@@ -262,7 +392,11 @@ export function Chess({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
       below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={seatColors} />
+        ) : (
         <div className={sh.controls}>
           <button type="button" className={sh.btn} onClick={undo} disabled={!stack.length || over || thinking || mode === "hard"}>
             ↶ {v.undo}
@@ -271,10 +405,13 @@ export function Chess({ locale }: { locale: Locale }) {
             {c.newGame}
           </button>
         </div>
+        )
       }
     >
       <div ref={boardRef} className={s.board} role="grid" aria-label="Chess">
-        {state.b.map((p, i) => {
+        {shown.b.map((_, d) => {
+          const i = disp(d);
+          const p = shown.b[i];
           const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
           const target = targets.find((m) => m.to === i);
           return (
@@ -283,12 +420,12 @@ export function Chess({ locale }: { locale: Locale }) {
               type="button"
               role="gridcell"
               aria-label={`${name(i)} ${p || ""}`}
-              className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${last && (last.from === i || last.to === i) ? s.last : ""} ${checkSq === i ? s.check : ""}`}
+              className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${shownLast && (shownLast.from === i || shownLast.to === i) ? s.last : ""} ${checkSq === i ? s.check : ""}`}
               onClick={() => tap(i)}
             >
-              {i % 8 === 0 && <span className={s.rankLbl}>{8 - Math.floor(i / 8)}</span>}
-              {i >= 56 && <span className={s.fileLbl}>{String.fromCharCode(97 + (i % 8))}</span>}
-              {p && <Piece p={p} moved={last?.to === i} />}
+              {d % 8 === 0 && <span className={s.rankLbl}>{8 - Math.floor(i / 8)}</span>}
+              {d >= 56 && <span className={s.fileLbl}>{String.fromCharCode(97 + (i % 8))}</span>}
+              {p && <Piece key={online ? `${i}${p}${shownLast?.to === i ? (og?.ply ?? 0) : ""}` : undefined} p={p} moved={shownLast?.to === i} />}
               {target && <span className={target.capture ? s.ring : s.dot} />}
             </button>
           );
@@ -303,7 +440,7 @@ export function Chess({ locale }: { locale: Locale }) {
                   type="button"
                   onClick={() => {
                     setPromo(null);
-                    apply(m, "human");
+                    choose(m);
                   }}
                 >
                   <Piece p={m.promo!} />
@@ -313,6 +450,7 @@ export function Chess({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
