@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
             "Commencez au milieu de la grille ; sur GameLake, le premier coup est toujours sûr et dégage en général une zone.",
             "Faites le tour des bords de l'eau dégagée en cherchant des 1 qui n'ont qu'une seule voisine fermée.",
             "Posez un drapeau sur ce dont vous êtes sûr, puis ouvrez par groupes les chiffres complets.",
-            "Parcourez les bords droits à la recherche de 1-1, 1-2, 1-2-1 et 1-2-2-1.",
+            "Parcourez les bords droits à la recherche de 1-1, 1-2, 1-2-1 et 1-2-2-1. Notre mémo des [motifs du démineur](/fr/guides/motifs-demineur/) en montre d'autres, y compris les motifs cachés derrière les drapeaux.",
             "Toujours bloqué ? Comparez deux chiffres voisins et demandez-vous quelles cases un seul des deux touche. C'est ce qui se cache derrière chaque motif.",
           ],
         },

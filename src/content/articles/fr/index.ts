@@ -17,6 +17,7 @@ import howToPlayLudo from "./how-to-play-ludo";
 import howToPlayMahjongSolitaire from "./how-to-play-mahjong-solitaire";
 import howToPlayMexicanTrainDominoes from "./how-to-play-mexican-train-dominoes";
 import howToPlayReversi from "./how-to-play-reversi";
+import howToPlaySeaBattle from "./how-to-play-sea-battle";
 import howToPlaySolitaire from "./how-to-play-solitaire";
 import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import howToPlaySudoku from "./how-to-play-sudoku";
@@ -30,9 +31,13 @@ import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
 import howToWinSolitaire from "./how-to-win-solitaire";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
+import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
 import ludoStrategy from "./ludo-strategy";
 import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
+import minesweeperPatterns from "./minesweeper-patterns";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
+import nonogramTechniques from "./nonogram-techniques";
+import seaBattleStrategy from "./sea-battle-strategy";
 import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
@@ -61,6 +66,7 @@ export const translations: TranslatedArticle[] = [
   howToPlayMahjongSolitaire,
   howToPlayMexicanTrainDominoes,
   howToPlayReversi,
+  howToPlaySeaBattle,
   howToPlaySolitaire,
   howToPlaySpiderSolitaire,
   howToPlaySudoku,
@@ -74,9 +80,13 @@ export const translations: TranslatedArticle[] = [
   howToWinMinesweeper,
   howToWinSolitaire,
   howToWinTicTacToe,
+  isSudokuGoodForYourBrain,
   ludoStrategy,
   mahjongSolitaireStrategy,
+  minesweeperPatterns,
   minesweeperRulesAndHistory,
+  nonogramTechniques,
+  seaBattleStrategy,
   spiderSolitaireStrategy,
   sudokuWhenStuck,
   ticTacToeStrategy,
