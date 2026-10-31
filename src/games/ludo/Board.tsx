@@ -79,24 +79,16 @@ export const Board = memo(function Board({ players }: { players: Player[] }) {
       aria-hidden="true"
       style={{ display: "block" }}
     >
-      {/* the board: a classic Ludo layout on cream card, framed in lake teal */}
-      <rect x="0" y="0" width="15" height="15" rx="0.6" fill="#0E6278" />
-      <rect
-        x="0.12"
-        y="0.12"
-        width="14.76"
-        height="14.76"
-        rx="0.5"
-        fill={CARD}
-      />
+      {/* the board card; its frame is the board box's own border, so every square sits inside it */}
+      <rect x="0" y="0" width="15" height="15" rx="0.45" fill={CARD} />
       {/* bases: a coloured yard with a white courtyard and four token spots */}
       {BASE_CORNER.map(([bc, br], seat) => (
         <g key={`b${seat}`}>
           <rect
-            x={bc + 0.12}
-            y={br + 0.12}
-            width={5.76}
-            height={5.76}
+            x={bc + 0.03}
+            y={br + 0.03}
+            width={5.94}
+            height={5.94}
             rx={0.45}
             fill={col(seat)}
             stroke={dark(seat)}
