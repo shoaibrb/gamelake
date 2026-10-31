@@ -39,6 +39,7 @@ import {
   starsFor,
   teach,
   type CellState,
+  type Clues,
   type Difficulty,
   type Lesson,
   type Mode,
@@ -48,6 +49,17 @@ import puzzles from "./puzzles.json";
 import { ngStrings, type NgStrings } from "./strings";
 import s from "./nonograms.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+
+/** The race puzzle as the table sends it: the size and the clues, never the picture. */
+type RacePub = { w: number; h: number; clues: Clues };
+/** A race puzzle: no picture until the table reveals it at the end of the round. */
+const racePuzzle = (w: number, h: number, pix?: string): Puzzle => ({ id: "race", w, h, pix: pix ?? ".".repeat(w * h) });
+const EMPTY_CLUES = (w: number, h: number): Clues => ({ rows: Array.from({ length: h }, () => []), cols: Array.from({ length: w }, () => []) });
 
 const PUZZLES = puzzles as Record<Difficulty, Puzzle[]>;
 const SAVE = "gl-nonograms-save";
@@ -166,7 +178,18 @@ const clueW = (cl: number[], f: number) =>
 export function Nonograms({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = ngStrings[locale];
-  const [mode, setMode] = useState<Mode>("easy");
+  const o = onlineStrings[locale];
+  const [mode, setMode] = useState<Mode | "race">("easy");
+  const race = mode === "race";
+  /** Races play by Hard's rules: nothing is checked until the picture is done, no lives. */
+  const rules: Mode = mode === "race" ? "hard" : mode;
+  const embedded = !!useEmbed();
+  const [raceClues, setRaceClues] = useState<Clues | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  const sentPct = useRef(-1);
+  const sentGrid = useRef("");
   const [puzzle, setPuzzle] = useState<Puzzle | null>(null);
   const [grid, setGrid] = useState<CellState[]>([]);
   const [wrong, setWrong] = useState<Set<number>>(new Set());
@@ -212,9 +235,9 @@ export function Nonograms({ locale }: { locale: Locale }) {
   const teachesRef = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  const clues = useMemo(() => (puzzle ? cluesOf(puzzle) : null), [puzzle]);
-  const lives = LIVES[mode];
-  const checked = CHECKED[mode];
+  const clues = useMemo(() => (race ? raceClues : puzzle ? cluesOf(puzzle) : null), [puzzle, race, raceClues]);
+  const lives = LIVES[rules];
+  const checked = CHECKED[rules];
 
   const say = useCallback((m: Mood, q: string) => {
     setMood(m);
@@ -263,9 +286,149 @@ export function Nonograms({ locale }: { locale: Locale }) {
   );
 
   const begin = useCallback(
-    (m: Mode, avoid?: string) => load(m, choosePuzzle(m, avoid)),
-    [load],
+    (m: Mode | "race", avoid?: string) => {
+      if (m !== "race") return load(m, choosePuzzle(m, avoid));
+      // an empty grid until the table hands out the clues; races are never saved
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
+      setMode("race");
+      const p = racePuzzle(10, 10);
+      setPuzzle(p);
+      setRaceClues(EMPTY_CLUES(10, 10));
+      const g = new Array(100).fill(UNKNOWN);
+      gridRef.current = g;
+      setGrid(g);
+      wrongRef.current = new Set();
+      setWrong(new Set());
+      mistakesRef.current = 0;
+      setMistakes(0);
+      teachesRef.current = 0;
+      setTeaches(0);
+      livesRef.current = null;
+      carried.current = 0;
+      started.current = null;
+      setElapsed(0);
+      setStatus("won");
+      setEnd(null);
+      setLesson(null);
+      setBanner(false);
+      recorded.current = true;
+      raceRound.current = 0;
+      say("idle", t.race.intro);
+    },
+    [load, say, t],
   );
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  // ---- race: the table hands out the clues and checks the finished picture ------------------------
+  const table = useTable({
+    game: "nonograms",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: () => {
+      say("nervous", t.race.notYet);
+      sfx.unflag();
+      haptic([30, 30, 30]);
+    },
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "nonograms",
+    active: race,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  /** Race: this seat may draw right now. */
+  const raceLive = round.live && !counting;
+  // a new race round: the table's clues on an empty grid
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    const p = racePuzzle(racePub.w, racePub.h);
+    setPuzzle(p);
+    setRaceClues(racePub.clues);
+    const g = new Array(p.w * p.h).fill(UNKNOWN);
+    gridRef.current = g;
+    setGrid(g);
+    setLesson(null);
+    setBanner(false);
+    setPopped(new Set());
+    setFlash({ rows: [], cols: [] });
+    setElapsed(0);
+    sentPct.current = -1;
+    sentGrid.current = "";
+    setStatus(view.status === "playing" ? "playing" : "won");
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  // the round is over: both see the picture in colour
+  useEffect(() => {
+    if (!race || view?.status !== "over" || !puzzle) return;
+    const pix = (view.race?.reveal as { pix?: string } | undefined)?.pix;
+    if (pix && pix.length === puzzle.w * puzzle.h) {
+      setPuzzle(racePuzzle(puzzle.w, puzzle.h, pix));
+      // the winner's grid (or the picture, for the other player) in colour
+      const g = [...pix].map((ch) => (ch === "." ? CROSSED : FILLED)) as CellState[];
+      gridRef.current = g;
+      setGrid(g);
+    }
+    setStatus("won");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.status, view?.round]);
+  // left the table (or it closed): back to an empty grid for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+
+  /** Race: report progress, and send the filled squares once every line matches its clue. */
+  const raceReport = (g: CellState[], solved: boolean) => {
+    if (!clues) return;
+    const need = clues.rows.reduce((a, r) => a + r.reduce((x, y) => x + y, 0), 0);
+    const have = g.filter((v) => v === FILLED).length;
+    const pct = Math.min(99, Math.round((Math.min(have, need) / Math.max(1, need)) * 100));
+    if (pct !== sentPct.current) {
+      sentPct.current = pct;
+      table.send({ t: "race", d: { pct } });
+    }
+    const cells = g.flatMap((v, i) => (v === FILLED ? [i] : []));
+    const key = cells.join();
+    if (solved && key !== sentGrid.current) {
+      sentGrid.current = key;
+      table.send({ t: "race", d: { cells } });
+    } else if (!solved && have === need && have > 0) say("think", t.race.notYet);
+  };
 
   useEffect(() => {
     setProfile(loadProfile());
@@ -275,7 +438,11 @@ export function Nonograms({ locale }: { locale: Locale }) {
     const sv = store<Save>(SAVE);
     const p = sv ? findPuzzle(sv.id) : null;
     const deep = takeDailyLink();
-    if (
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (
       sv &&
       (!deep || sv.mode === "daily") &&
       p &&
@@ -289,12 +456,12 @@ export function Nonograms({ locale }: { locale: Locale }) {
 
   // Keep the game in progress across reloads.
   useEffect(() => {
-    if (!puzzle || status !== "playing") return;
+    if (!puzzle || status !== "playing" || race) return;
     const msSoFar =
       carried.current + (started.current ? Date.now() - started.current : 0);
     if (!started.current && !grid.some((v) => v !== UNKNOWN)) return;
     store<Save>(SAVE, {
-      mode,
+      mode: rules,
       day: day.current,
       id: puzzle.id,
       grid,
@@ -303,11 +470,11 @@ export function Nonograms({ locale }: { locale: Locale }) {
       teaches,
       ms: msSoFar,
     });
-  }, [grid, wrong, mistakes, teaches, puzzle, mode, status]);
+  }, [grid, wrong, mistakes, teaches, puzzle, rules, status, race]);
 
-  // Clock
+  // Clock (the table keeps a race's clock)
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     const id = setInterval(() => {
       if (started.current)
         setElapsed(
@@ -315,7 +482,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
         );
     }, 500);
     return () => clearInterval(id);
-  }, [status]);
+  }, [status, race]);
 
   // No page scroll (or pull-to-refresh) while drawing.
   useEffect(() => {
@@ -341,7 +508,8 @@ export function Nonograms({ locale }: { locale: Locale }) {
 
   /* ---------- Finishing ---------- */
   const finish = (won: boolean) => {
-    if (!puzzle || recorded.current) return;
+    if (!puzzle || recorded.current || race) return;
+    const mode = rules;
     recorded.current = true;
     const sec = elapsedSec();
     setElapsed(sec);
@@ -449,7 +617,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
    * becomes a marked mistake and stops the stroke. Returns false when the stroke must stop.
    */
   const apply = (cells: number[], from: CellState, to: CellState): boolean => {
-    if (!puzzle || !clues || status !== "playing") return false;
+    if (!puzzle || !clues || status !== "playing" || (race && !raceLive)) return false;
     const g = [...gridRef.current];
     const changed: number[] = [];
     let mistakeAt: number | null = null;
@@ -541,7 +709,12 @@ export function Nonograms({ locale }: { locale: Locale }) {
       } else say("nervous", pick(t.hop.mistake));
     }
 
-    if (isSolved(puzzle, clues, g)) {
+    if (race) {
+      // only the table knows the picture: report progress, and send the grid once it fits every clue
+      const solved = isSolved(puzzle, clues, g);
+      raceReport(g, solved);
+      if (solved) return false;
+    } else if (isSolved(puzzle, clues, g)) {
       finish(true);
       return false;
     }
@@ -602,7 +775,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
   };
 
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
-    if (!puzzle || status !== "playing" || drag.current) return;
+    if (!puzzle || status !== "playing" || drag.current || (race && !raceLive)) return;
     const i = cellAt(e.clientX, e.clientY);
     if (i === null) return;
     e.preventDefault();
@@ -701,7 +874,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
   };
 
   const onKey = (e: RKeyboardEvent<HTMLDivElement>) => {
-    if (!puzzle || status !== "playing") return;
+    if (!puzzle || status !== "playing" || (race && !raceLive)) return;
     const w = puzzle.w;
     const mv: Record<string, [number, number]> = {
       ArrowLeft: [0, -1],
@@ -736,7 +909,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
 
   /* ---------- Teach me ---------- */
   const useTeach = () => {
-    if (!puzzle || !clues || status !== "playing") return;
+    if (!puzzle || !clues || status !== "playing" || race) return;
     const l = teach(puzzle, clues, gridRef.current);
     if (!l) return;
     teachesRef.current++;
@@ -801,12 +974,17 @@ export function Nonograms({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
-  const progress = Math.round(
-    (grid.filter((v, i) => v === FILLED && isFilled(puzzle, i)).length /
-      Math.max(1, [...puzzle.pix].filter((ch) => ch !== ".").length)) *
-      100,
-  );
+  const raceNeed = race ? clues.rows.reduce((a, r) => a + r.reduce((x, y) => x + y, 0), 0) : 0;
+  const progress = race
+    ? Math.round((Math.min(raceNeed, grid.filter((v) => v === FILLED).length) / Math.max(1, raceNeed)) * 100)
+    : Math.round(
+        (grid.filter((v, i) => v === FILLED && isFilled(puzzle, i)).length /
+          Math.max(1, [...puzzle.pix].filter((ch) => ch !== ".").length)) *
+          100,
+      );
+  const hideGrid = race && (counting || table.phase !== "live");
   const livesLeft = lives !== null ? Math.max(0, lives - mistakes) : null;
 
   return (
@@ -815,7 +993,11 @@ export function Nonograms({ locale }: { locale: Locale }) {
       scene="sudoku"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode | "race");
+      }}
       stats={
         <>
           {livesLeft !== null ? (
@@ -849,7 +1031,16 @@ export function Nonograms({ locale }: { locale: Locale }) {
       shake={shake}
       progress={progress}
       end={end}
-      help={mode === "hard" ? t.helpHard : t.help}
+      help={race ? t.race.help : mode === "hard" ? t.helpHard : t.help}
+      overlay={
+        race && !end ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="nonograms" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="nonograms" />
+          )
+        ) : undefined
+      }
       coach={{
         id: "nonograms",
         title: t.coachTitle,
@@ -859,6 +1050,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
       lesson={lesson?.text ?? null}
       below={
         <div className={s.controls}>
+          {race && <RaceStrip table={table} locale={locale} />}
           <div
             className={`${ms.modeSwitch} ${s.switch}`}
             role="group"
@@ -886,7 +1078,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
             </button>
           </div>
           <div className={s.row2}>
-            <button
+            {!race && <button
               type="button"
               className={s.btn}
               onClick={useTeach}
@@ -906,7 +1098,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
                 <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
               </svg>
               {c.teachBtn}
-            </button>
+            </button>}
             <button
               type="button"
               className={s.btn}
@@ -919,18 +1111,24 @@ export function Nonograms({ locale }: { locale: Locale }) {
               </span>
               {t.autoX}
             </button>
-            <button
+            {!race && <button
               type="button"
               className={s.btn}
               onClick={() => begin(mode, puzzle.id)}
             >
               {c.newGame}
-            </button>
+            </button>}
           </div>
+          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div
+        ref={wrap}
+        className={s.wrap}
+        style={hideGrid ? { filter: "blur(10px)" } : undefined}
+        aria-hidden={hideGrid || undefined}
+      >
         {size.w > 0 && (
           <div
             className={`${s.board} ${won ? s.won : ""}`}
@@ -1096,12 +1294,13 @@ export function Nonograms({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
-        {banner && puzzle && (
+        {banner && puzzle && !race && (
           <div className={s.banner} role="status">
             <span>{t.names[baseId(puzzle)] ?? t.solvedBody}</span>
           </div>
         )}
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

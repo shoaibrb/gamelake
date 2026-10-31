@@ -46,6 +46,13 @@ export type NgStrings = {
     allFill: (line: string, clue: string) => string;
     allEmpty: (line: string, clue: string) => string;
   };
+  /** Race mode (online): both players get the same clues. */
+  race: {
+    intro: string;
+    help: string;
+    /** The filled squares don't match the clues yet. */
+    notYet: string;
+  };
   hop: {
     start: string[];
     hard: string;
@@ -150,6 +157,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
         `Try every way ${c} can fit in ${l}: these squares are filled in all of them.`,
       allEmpty: (l, c) =>
         `Try every way ${c} can fit in ${l}: these squares are empty in all of them.`,
+    },
+    race: {
+      intro: "Same clues for both of you. First to draw the picture wins!",
+      help: "Same clues, nothing is checked until the end. When every line matches its numbers, the table checks your picture.",
+      notYet: "Almost! Some lines don't match their numbers yet.",
     },
     hop: {
       start: [
@@ -267,6 +279,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
         `Prueba todas las formas de colocar ${c} en ${l}: estas casillas van pintadas en todas.`,
       allEmpty: (l, c) =>
         `Prueba todas las formas de colocar ${c} en ${l}: estas casillas quedan vacías en todas.`,
+    },
+    race: {
+      intro: "Las mismas pistas para los dos. ¡Gana quien dibuje primero la imagen!",
+      help: "Mismas pistas y nada se comprueba hasta el final. Cuando cada línea encaje con sus números, la mesa revisa tu dibujo.",
+      notYet: "¡Casi! Algunas líneas aún no encajan con sus números.",
     },
     hop: {
       start: [
@@ -386,6 +403,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
       allEmpty: (l, c) =>
         `Teste todas as formas de encaixar ${c} n${l}: estes quadrados ficam vazios em todas.`,
     },
+    race: {
+      intro: "As mesmas dicas para os dois. Quem desenhar a imagem primeiro vence!",
+      help: "Mesmas dicas, e nada é conferido até o fim. Quando cada linha bater com seus números, a mesa confere o seu desenho.",
+      notYet: "Quase! Algumas linhas ainda não batem com os números.",
+    },
     hop: {
       start: [
         "Leia os números e ache o desenho!",
@@ -500,6 +522,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
         `${c} ipucunu ${l} içine sığdırmanın her yolunu dene: bu kareler hepsinde boyalı.`,
       allEmpty: (l, c) =>
         `${c} ipucunu ${l} içine sığdırmanın her yolunu dene: bu kareler hepsinde boş.`,
+    },
+    race: {
+      intro: "İkiniz için aynı ipuçları. Resmi ilk çizen kazanır!",
+      help: "Aynı ipuçları; sonuna kadar hiçbir şey kontrol edilmez. Her satır sayılarına uyunca resmini masa kontrol eder.",
+      notYet: "Az kaldı! Bazı satırlar henüz sayılarına uymuyor.",
     },
     hop: {
       start: [
@@ -618,6 +645,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
       allEmpty: (l, c) =>
         `Essayez toutes les façons de placer ${c} dans ${l} : ces cases restent vides à chaque fois.`,
     },
+    race: {
+      intro: "Les mêmes indices pour vous deux. Le premier à dessiner l'image gagne !",
+      help: "Mêmes indices, rien n'est vérifié avant la fin. Quand chaque ligne colle à ses chiffres, la table vérifie ton dessin.",
+      notYet: "Presque ! Certaines lignes ne collent pas encore à leurs chiffres.",
+    },
     hop: {
       start: [
         "Lisez les nombres, trouvez le dessin !",
@@ -731,6 +763,11 @@ export const ngStrings: Record<Locale, NgStrings> = {
         `Probier alle Möglichkeiten, ${c} in ${l} unterzubringen: Diese Felder sind jedes Mal gefüllt.`,
       allEmpty: (l, c) =>
         `Probier alle Möglichkeiten, ${c} in ${l} unterzubringen: Diese Felder sind jedes Mal leer.`,
+    },
+    race: {
+      intro: "Dieselben Hinweise für euch beide. Wer das Bild zuerst malt, gewinnt!",
+      help: "Gleiche Hinweise, geprüft wird erst am Ende. Wenn jede Zeile zu ihren Zahlen passt, prüft der Tisch dein Bild.",
+      notYet: "Fast! Ein paar Zeilen passen noch nicht zu ihren Zahlen.",
     },
     hop: {
       start: [
