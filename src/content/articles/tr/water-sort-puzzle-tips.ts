@@ -208,7 +208,11 @@ const article: TranslatedArticle = {
       "Bölümü Hop'un en iyi yolu (par) kadar ya da daha az dökmeyle çöz. Par'ın birkaç dökme üstü hâlâ iki yıldız kazandırır.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;

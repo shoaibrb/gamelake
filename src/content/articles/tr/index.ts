@@ -3,11 +3,18 @@ import blockPuzzleTips from "./block-puzzle-tips";
 import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
+import dominoesStrategy from "./dominoes-strategy";
+import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
+import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
 import howToPlayCheckers from "./how-to-play-checkers";
 import howToPlayDominoes from "./how-to-play-dominoes";
+import howToPlayFreecell from "./how-to-play-freecell";
 import howToPlayLudo from "./how-to-play-ludo";
+import howToPlayMexicanTrainDominoes from "./how-to-play-mexican-train-dominoes";
+import howToPlaySolitaire from "./how-to-play-solitaire";
+import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import howToPlaySudoku from "./how-to-play-sudoku";
 import howToSetUpAChessBoard from "./how-to-set-up-a-chess-board";
 import howToSetUpSolitaire from "./how-to-set-up-solitaire";
@@ -19,8 +26,13 @@ import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
 import howToWinSolitaire from "./how-to-win-solitaire";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
+import ludoStrategy from "./ludo-strategy";
+import minesweeperPatterns from "./minesweeper-patterns";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
+import nonogramTechniques from "./nonogram-techniques";
+import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
+import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 
 /**
@@ -32,11 +44,18 @@ export const translations: TranslatedArticle[] = [
   bubbleShooterTips,
   castlingEnPassantStalemate,
   checkersRulesJumpsKings,
+  dominoesStrategy,
+  freecellStrategy,
   howChessPiecesMove,
   howToDoAJigsawPuzzleFaster,
+  howToKeepScoreInDominoes,
   howToPlayCheckers,
   howToPlayDominoes,
+  howToPlayFreecell,
   howToPlayLudo,
+  howToPlayMexicanTrainDominoes,
+  howToPlaySolitaire,
+  howToPlaySpiderSolitaire,
   howToPlaySudoku,
   howToSetUpAChessBoard,
   howToSetUpSolitaire,
@@ -48,7 +67,12 @@ export const translations: TranslatedArticle[] = [
   howToWinMinesweeper,
   howToWinSolitaire,
   howToWinTicTacToe,
+  ludoStrategy,
+  minesweeperPatterns,
   minesweeperRulesAndHistory,
+  nonogramTechniques,
+  spiderSolitaireStrategy,
   sudokuWhenStuck,
+  ticTacToeStrategy,
   waterSortPuzzleTips,
 ];
