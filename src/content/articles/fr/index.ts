@@ -7,6 +7,7 @@ import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import dominoesStrategy from "./dominoes-strategy";
 import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
+import howToBeatTheSnakeGame from "./how-to-beat-the-snake-game";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
 import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
@@ -44,6 +45,7 @@ import minesweeperPatterns from "./minesweeper-patterns";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
 import nonogramTechniques from "./nonogram-techniques";
 import seaBattleStrategy from "./sea-battle-strategy";
+import snakeGameHistory from "./snake-game-history";
 import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
@@ -62,6 +64,7 @@ export const translations: TranslatedArticle[] = [
   dominoesStrategy,
   freecellStrategy,
   howChessPiecesMove,
+  howToBeatTheSnakeGame,
   howToDoAJigsawPuzzleFaster,
   howToDoAJigsawPuzzle,
   howToKeepScoreInDominoes,
@@ -99,6 +102,7 @@ export const translations: TranslatedArticle[] = [
   minesweeperRulesAndHistory,
   nonogramTechniques,
   seaBattleStrategy,
+  snakeGameHistory,
   spiderSolitaireStrategy,
   sudokuWhenStuck,
   ticTacToeStrategy,
