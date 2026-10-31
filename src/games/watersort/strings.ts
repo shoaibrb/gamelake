@@ -1,0 +1,572 @@
+import type { Locale } from "@/lib/i18n";
+
+export type WsStrings = {
+  help: string;
+  coachTitle: string;
+  coach: string[];
+  ok: string;
+  undo: string;
+  undoLeft: string;
+  extra: string;
+  extraHint: string;
+  level: (n: number) => string;
+  moves: string;
+  par: string;
+  solved: string;
+  best: string;
+  nextLevel: string;
+  replay: string;
+  restart: string;
+  winTitle: string;
+  winDaily: string;
+  winBody: (moves: number, par: number) => string;
+  stuckTitle: string;
+  stuckBody: string;
+  board: string;
+  jar: (n: number, contents: string) => string;
+  empty: string;
+  full: string;
+  /** Colour names as used after "the", in the sentence templates. */
+  colours: string[];
+  teach: {
+    finish: (c: number) => string;
+    stack: (c: number) => string;
+    reveal: (u: number) => string;
+    free: (c: number, u: number) => string;
+    park: (c: number) => string;
+    stuck: string;
+  };
+  hop: {
+    start: string[];
+    daily: string;
+    pour: string[];
+    done: string[];
+    almost: string;
+    undo: string;
+    extra: string;
+    stuck: string;
+    noPour: string;
+    win: string[];
+  };
+};
+
+const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+/** Colour order matters: small levels use the first few, so these are the easiest to tell apart. */
+const en: WsStrings = {
+  help: "Tap a jar, then tap another to pour. Water only goes onto the same colour or into an empty jar. Fill every jar with one colour to win.",
+  coachTitle: "How to play Water Sort",
+  coach: [
+    "Tap a jar to pick it up, then tap another jar to pour into it.",
+    "Water can only go onto the same colour, or into an empty jar, and each jar holds 4 layers.",
+    "Sort the pond: every jar full of one colour (or empty). Stuck? Undo, add a jar, or tap Teach me.",
+  ],
+  ok: "Let's pour!",
+  undo: "Undo",
+  undoLeft: "Undos left",
+  extra: "+ Jar",
+  extraHint: "Add an empty jar (once per level)",
+  level: (n) => `Level ${n}`,
+  moves: "Moves",
+  par: "Par",
+  solved: "Levels solved",
+  best: "Best",
+  nextLevel: "Next level",
+  replay: "Replay",
+  restart: "Restart",
+  winTitle: "Sorted!",
+  winDaily: "Daily sorted!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} pours, as few as Hop's best line!`
+      : `${m} pours. Hop's best line takes ${p}.`,
+  stuckTitle: "No pours left",
+  stuckBody:
+    "Every jar is blocked. Undo a pour, add a jar or start the level again.",
+  board: "Jars of coloured water",
+  jar: (n, c) => `Jar ${n}: ${c}`,
+  empty: "empty",
+  full: "full",
+  colours: [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "purple",
+    "orange",
+    "pink",
+    "teal",
+    "lime",
+    "brown",
+    "sky blue",
+    "grey",
+  ],
+  teach: {
+    finish: (c) =>
+      `Finish this jar first: pour the ${en.colours[c]} on top and it's full, so it's out of your way.`,
+    stack: (c) =>
+      `Pour the ${en.colours[c]} onto the other ${en.colours[c]}: matching colours stack.`,
+    reveal: (u) =>
+      `That uncovers the ${en.colours[u]}, which can go on the other ${en.colours[u]} next.`,
+    free: (c, u) =>
+      `Use the empty jar to free the ${en.colours[u]} underneath: pour the ${en.colours[c]} in there.`,
+    park: (c) =>
+      `Move the ${en.colours[c]} into the empty jar to make room for sorting the rest.`,
+    stuck:
+      "There's no winning line from here. Undo a few pours or restart the level.",
+  },
+  hop: {
+    start: [
+      "Pick a jar and pour!",
+      "Let's sort the pond!",
+      "One colour per jar. You've got this!",
+    ],
+    daily: "Everyone gets the same jars today. Can you beat par?",
+    pour: ["Glug glug!", "Splash!", "Nice pour!", "Ribbit!"],
+    done: ["Jar done!", "Lily cork on!", "One jar sorted!"],
+    almost: "Just one more jar to go!",
+    undo: "Poured back. Try another way!",
+    extra: "Here's an extra jar!",
+    stuck: "Uh oh, nothing can pour. Undo or add a jar?",
+    noPour: "That won't pour there: it has to match the colour on top.",
+    win: [
+      "The whole pond is sorted!",
+      "Croak-tastic sorting!",
+      "Every jar is perfect!",
+    ],
+  },
+};
+
+const esC = [
+  "rojo",
+  "amarillo",
+  "azul",
+  "verde",
+  "morado",
+  "naranja",
+  "rosa",
+  "turquesa",
+  "lima",
+  "marrón",
+  "celeste",
+  "gris",
+];
+const es: WsStrings = {
+  help: "Toca un frasco y luego otro para verter. El agua solo cae sobre el mismo color o en un frasco vacío. Llena cada frasco de un solo color para ganar.",
+  coachTitle: "Cómo jugar a ordenar colores",
+  coach: [
+    "Toca un frasco para levantarlo y luego toca otro para verter en él.",
+    "El agua solo puede caer sobre el mismo color o en un frasco vacío, y cada frasco tiene 4 capas.",
+    "Ordena el estanque: cada frasco lleno de un color (o vacío). ¿Atascado? Deshaz, añade un frasco o toca Enséñame.",
+  ],
+  ok: "¡A verter!",
+  undo: "Deshacer",
+  undoLeft: "Deshacer restantes",
+  extra: "+ Frasco",
+  extraHint: "Añade un frasco vacío (una vez por nivel)",
+  level: (n) => `Nivel ${n}`,
+  moves: "Movimientos",
+  par: "Par",
+  solved: "Niveles resueltos",
+  best: "Mejor",
+  nextLevel: "Siguiente nivel",
+  replay: "Repetir",
+  restart: "Reiniciar",
+  winTitle: "¡Ordenado!",
+  winDaily: "¡Diario ordenado!",
+  winBody: (m, p) =>
+    m <= p
+      ? `¡${m} vertidos, tan pocos como la mejor jugada de Hop!`
+      : `${m} vertidos. La mejor jugada de Hop usa ${p}.`,
+  stuckTitle: "No quedan vertidos",
+  stuckBody:
+    "Todos los frascos están bloqueados. Deshaz un vertido, añade un frasco o empieza el nivel de nuevo.",
+  board: "Frascos de agua de colores",
+  jar: (n, c) => `Frasco ${n}: ${c}`,
+  empty: "vacío",
+  full: "lleno",
+  colours: esC,
+  teach: {
+    finish: (c) =>
+      `Termina primero este frasco: vierte el ${esC[c]} encima y quedará lleno, así ya no estorba.`,
+    stack: (c) =>
+      `Vierte el ${esC[c]} sobre el otro ${esC[c]}: los colores iguales se apilan.`,
+    reveal: (u) =>
+      `Así queda a la vista el ${esC[u]}, que después puede ir sobre el otro ${esC[u]}.`,
+    free: (c, u) =>
+      `Usa el frasco vacío para liberar el ${esC[u]} de debajo: vierte ahí el ${esC[c]}.`,
+    park: (c) =>
+      `Pasa el ${esC[c]} al frasco vacío para hacer sitio y ordenar el resto.`,
+    stuck:
+      "Desde aquí no hay forma de ganar. Deshaz algunos vertidos o reinicia el nivel.",
+  },
+  hop: {
+    start: [
+      "¡Elige un frasco y vierte!",
+      "¡A ordenar el estanque!",
+      "Un color por frasco. ¡Tú puedes!",
+    ],
+    daily: "Hoy todos tienen los mismos frascos. ¿Puedes igualar el par?",
+    pour: ["¡Glu glu!", "¡Chof!", "¡Buen vertido!", "¡Croac!"],
+    done: [
+      "¡Frasco listo!",
+      "¡Tapón de nenúfar puesto!",
+      "¡Un frasco ordenado!",
+    ],
+    almost: "¡Solo falta un frasco!",
+    undo: "Vuelta atrás. ¡Prueba otro camino!",
+    extra: "¡Aquí tienes un frasco extra!",
+    stuck: "Vaya, no se puede verter nada. ¿Deshacer o añadir un frasco?",
+    noPour: "Ahí no cae: tiene que coincidir con el color de arriba.",
+    win: [
+      "¡Todo el estanque ordenado!",
+      "¡Qué orden más croac-tástico!",
+      "¡Cada frasco perfecto!",
+    ],
+  },
+};
+
+const ptC = [
+  "vermelho",
+  "amarelo",
+  "azul",
+  "verde",
+  "roxo",
+  "laranja",
+  "rosa",
+  "turquesa",
+  "verde-limão",
+  "marrom",
+  "azul-claro",
+  "cinza",
+];
+const pt: WsStrings = {
+  help: "Toque em um pote e depois em outro para despejar. A água só cai sobre a mesma cor ou em um pote vazio. Encha cada pote com uma só cor para vencer.",
+  coachTitle: "Como jogar Water Sort",
+  coach: [
+    "Toque em um pote para pegá-lo e depois toque em outro para despejar nele.",
+    "A água só cai sobre a mesma cor ou em um pote vazio, e cada pote tem 4 camadas.",
+    "Organize a lagoa: cada pote cheio de uma cor (ou vazio). Travou? Desfaça, adicione um pote ou toque em Me ensina.",
+  ],
+  ok: "Bora despejar!",
+  undo: "Desfazer",
+  undoLeft: "Desfazer restantes",
+  extra: "+ Pote",
+  extraHint: "Adicione um pote vazio (uma vez por fase)",
+  level: (n) => `Fase ${n}`,
+  moves: "Jogadas",
+  par: "Par",
+  solved: "Fases resolvidas",
+  best: "Melhor",
+  nextLevel: "Próxima fase",
+  replay: "Jogar de novo",
+  restart: "Reiniciar",
+  winTitle: "Organizado!",
+  winDaily: "Desafio do dia organizado!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} despejos, tão poucos quanto a melhor linha do Hop!`
+      : `${m} despejos. A melhor linha do Hop usa ${p}.`,
+  stuckTitle: "Nenhum despejo possível",
+  stuckBody:
+    "Todos os potes estão travados. Desfaça um despejo, adicione um pote ou recomece a fase.",
+  board: "Potes de água colorida",
+  jar: (n, c) => `Pote ${n}: ${c}`,
+  empty: "vazio",
+  full: "cheio",
+  colours: ptC,
+  teach: {
+    finish: (c) =>
+      `Termine este pote primeiro: despeje o ${ptC[c]} por cima e ele fica cheio, saindo do seu caminho.`,
+    stack: (c) =>
+      `Despeje o ${ptC[c]} sobre o outro ${ptC[c]}: cores iguais se empilham.`,
+    reveal: (u) =>
+      `Isso revela o ${ptC[u]}, que pode ir sobre o outro ${ptC[u]} em seguida.`,
+    free: (c, u) =>
+      `Use o pote vazio para liberar o ${ptC[u]} que está embaixo: despeje o ${ptC[c]} nele.`,
+    park: (c) =>
+      `Passe o ${ptC[c]} para o pote vazio para abrir espaço e organizar o resto.`,
+    stuck:
+      "Daqui não tem como vencer. Desfaça alguns despejos ou recomece a fase.",
+  },
+  hop: {
+    start: [
+      "Escolha um pote e despeje!",
+      "Vamos organizar a lagoa!",
+      "Uma cor por pote. Você consegue!",
+    ],
+    daily: "Hoje todo mundo tem os mesmos potes. Consegue bater o par?",
+    pour: ["Glub glub!", "Splash!", "Belo despejo!", "Croac!"],
+    done: ["Pote pronto!", "Tampa de vitória-régia!", "Um pote organizado!"],
+    almost: "Só falta um pote!",
+    undo: "Voltou. Tente outro caminho!",
+    extra: "Aqui está um pote extra!",
+    stuck: "Ops, nada pode ser despejado. Desfazer ou adicionar um pote?",
+    noPour: "Não dá para despejar aí: tem que combinar com a cor de cima.",
+    win: [
+      "A lagoa toda organizada!",
+      "Organização croac-tástica!",
+      "Cada pote perfeito!",
+    ],
+  },
+};
+
+const trC = [
+  "kırmızı",
+  "sarı",
+  "mavi",
+  "yeşil",
+  "mor",
+  "turuncu",
+  "pembe",
+  "turkuaz",
+  "açık yeşil",
+  "kahverengi",
+  "açık mavi",
+  "gri",
+];
+const tr: WsStrings = {
+  help: "Bir kavanoza dokun, sonra dökmek için başka birine dokun. Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür. Kazanmak için her kavanozu tek renkle doldur.",
+  coachTitle: "Su Sıralama nasıl oynanır",
+  coach: [
+    "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
+    "Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür ve her kavanoz 4 katman alır.",
+    "Göleti sırala: her kavanoz tek renkle dolu (ya da boş). Takıldın mı? Geri al, kavanoz ekle ya da Öğret'e dokun.",
+  ],
+  ok: "Dökelim!",
+  undo: "Geri al",
+  undoLeft: "Kalan geri alma",
+  extra: "+ Kavanoz",
+  extraHint: "Boş bir kavanoz ekle (bölüm başına bir kez)",
+  level: (n) => `Bölüm ${n}`,
+  moves: "Hamle",
+  par: "Par",
+  solved: "Çözülen bölüm",
+  best: "En iyi",
+  nextLevel: "Sonraki bölüm",
+  replay: "Tekrar oyna",
+  restart: "Baştan başla",
+  winTitle: "Sıralandı!",
+  winDaily: "Günlük bulmaca sıralandı!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} dökme, Hop'un en iyi çözümü kadar az!`
+      : `${m} dökme. Hop'un en iyi çözümü ${p} dökme.`,
+  stuckTitle: "Dökülecek yer kalmadı",
+  stuckBody:
+    "Bütün kavanozlar tıkandı. Bir dökmeyi geri al, kavanoz ekle ya da bölüme baştan başla.",
+  board: "Renkli su kavanozları",
+  jar: (n, c) => `Kavanoz ${n}: ${c}`,
+  empty: "boş",
+  full: "dolu",
+  colours: trC,
+  teach: {
+    finish: (c) =>
+      `Önce bu kavanozu bitir: ${trC[c]} suyu üstüne dök, kavanoz dolsun ve aradan çıksın.`,
+    stack: (c) =>
+      `${cap(trC[c])} suyu diğer ${trC[c]} suyun üstüne dök: aynı renkler üst üste biner.`,
+    reveal: (u) =>
+      `Böylece alttaki ${trC[u]} su açığa çıkar, sonra onu da diğer ${trC[u]} suyun üstüne dökebilirsin.`,
+    free: (c, u) =>
+      `Alttaki ${trC[u]} suyu kurtarmak için boş kavanozu kullan: ${trC[c]} suyu oraya dök.`,
+    park: (c) =>
+      `${cap(trC[c])} suyu boş kavanoza al, kalanları sıralamak için yer açılsın.`,
+    stuck:
+      "Buradan kazanmanın yolu yok. Birkaç dökmeyi geri al ya da bölüme baştan başla.",
+  },
+  hop: {
+    start: [
+      "Bir kavanoz seç ve dök!",
+      "Haydi göleti sıralayalım!",
+      "Her kavanoza tek renk. Yaparsın!",
+    ],
+    daily: "Bugün herkes aynı kavanozları alıyor. Par'ı yakalayabilir misin?",
+    pour: ["Lık lık!", "Şıp!", "Güzel döktün!", "Vrak!"],
+    done: ["Kavanoz tamam!", "Nilüfer tıpa takıldı!", "Bir kavanoz sıralandı!"],
+    almost: "Sadece bir kavanoz kaldı!",
+    undo: "Geri döktük. Başka bir yol dene!",
+    extra: "İşte fazladan bir kavanoz!",
+    stuck: "Eyvah, hiçbir şey dökülmüyor. Geri al mı, kavanoz ekle mi?",
+    noPour: "Oraya dökülmez: üstteki renkle aynı olmalı.",
+    win: [
+      "Bütün gölet sıralandı!",
+      "Vraktastik bir sıralama!",
+      "Her kavanoz kusursuz!",
+    ],
+  },
+};
+
+const frC = [
+  "rouge",
+  "jaune",
+  "bleu",
+  "vert",
+  "violet",
+  "orange",
+  "rose",
+  "turquoise",
+  "vert clair",
+  "marron",
+  "bleu ciel",
+  "gris",
+];
+const frThe = (c: number) =>
+  /^[aeiouy]/.test(frC[c]) ? `l'${frC[c]}` : `le ${frC[c]}`;
+const fr: WsStrings = {
+  help: "Touchez un bocal, puis un autre pour verser. L'eau ne va que sur la même couleur ou dans un bocal vide. Remplissez chaque bocal d'une seule couleur pour gagner.",
+  coachTitle: "Comment jouer à Water Sort",
+  coach: [
+    "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
+    "L'eau ne va que sur la même couleur ou dans un bocal vide, et chaque bocal contient 4 couches.",
+    "Triez la mare : chaque bocal plein d'une seule couleur (ou vide). Bloqué ? Annulez, ajoutez un bocal ou touchez Apprends-moi.",
+  ],
+  ok: "On verse !",
+  undo: "Annuler",
+  undoLeft: "Annulations restantes",
+  extra: "+ Bocal",
+  extraHint: "Ajouter un bocal vide (une fois par niveau)",
+  level: (n) => `Niveau ${n}`,
+  moves: "Coups",
+  par: "Par",
+  solved: "Niveaux réussis",
+  best: "Record",
+  nextLevel: "Niveau suivant",
+  replay: "Rejouer",
+  restart: "Recommencer",
+  winTitle: "Trié !",
+  winDaily: "Défi du jour trié !",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} versements, aussi peu que la meilleure solution de Hop !`
+      : `${m} versements. La meilleure solution de Hop en compte ${p}.`,
+  stuckTitle: "Plus rien à verser",
+  stuckBody:
+    "Tous les bocaux sont bloqués. Annulez un versement, ajoutez un bocal ou recommencez le niveau.",
+  board: "Bocaux d'eau colorée",
+  jar: (n, c) => `Bocal ${n} : ${c}`,
+  empty: "vide",
+  full: "plein",
+  colours: frC,
+  teach: {
+    finish: (c) =>
+      `Finissez d'abord ce bocal : versez ${frThe(c)} dessus et il est plein, donc il ne vous gêne plus.`,
+    stack: (c) =>
+      `Versez ${frThe(c)} sur l'autre ${frC[c]} : les couleurs identiques s'empilent.`,
+    reveal: (u) =>
+      `Cela dégage ${frThe(u)}, qui pourra ensuite aller sur l'autre ${frC[u]}.`,
+    free: (c, u) =>
+      `Utilisez le bocal vide pour libérer ${frThe(u)} du dessous : versez-y ${frThe(c)}.`,
+    park: (c) =>
+      `Mettez ${frThe(c)} dans le bocal vide pour faire de la place et trier le reste.`,
+    stuck:
+      "Plus de solution gagnante d'ici. Annulez quelques versements ou recommencez le niveau.",
+  },
+  hop: {
+    start: [
+      "Choisissez un bocal et versez !",
+      "Trions la mare !",
+      "Une couleur par bocal. Vous allez y arriver !",
+    ],
+    daily:
+      "Tout le monde a les mêmes bocaux aujourd'hui. Battrez-vous le par ?",
+    pour: ["Glou glou !", "Plouf !", "Joli versement !", "Croâ !"],
+    done: ["Bocal terminé !", "Bouchon nénuphar posé !", "Un bocal trié !"],
+    almost: "Plus qu'un bocal !",
+    undo: "C'est reversé. Essayez autrement !",
+    extra: "Voilà un bocal en plus !",
+    stuck: "Oups, plus rien ne se verse. Annuler ou ajouter un bocal ?",
+    noPour: "Ça ne se verse pas là : il faut la même couleur sur le dessus.",
+    win: [
+      "Toute la mare est triée !",
+      "Un tri croâ-tastique !",
+      "Chaque bocal est parfait !",
+    ],
+  },
+};
+
+const deC = [
+  "Rot",
+  "Gelb",
+  "Blau",
+  "Grün",
+  "Lila",
+  "Orange",
+  "Rosa",
+  "Türkis",
+  "Hellgrün",
+  "Braun",
+  "Hellblau",
+  "Grau",
+];
+const de: WsStrings = {
+  help: "Tipp ein Glas an, dann ein anderes, um umzugießen. Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Füll jedes Glas mit nur einer Farbe, um zu gewinnen.",
+  coachTitle: "So spielst du Water Sort",
+  coach: [
+    "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
+    "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas, und jedes Glas fasst 4 Schichten.",
+    "Sortier den Teich: Jedes Glas voll mit einer Farbe (oder leer). Festgefahren? Zurück, Glas dazu oder Zeig's mir antippen.",
+  ],
+  ok: "Los geht's!",
+  undo: "Zurück",
+  undoLeft: "Übrige Züge zurück",
+  extra: "+ Glas",
+  extraHint: "Ein leeres Glas dazunehmen (einmal pro Level)",
+  level: (n) => `Level ${n}`,
+  moves: "Züge",
+  par: "Par",
+  solved: "Gelöste Level",
+  best: "Bestwert",
+  nextLevel: "Nächstes Level",
+  replay: "Nochmal",
+  restart: "Neustart",
+  winTitle: "Sortiert!",
+  winDaily: "Tagesrätsel sortiert!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} Mal gegossen, so wenig wie Hops bester Weg!`
+      : `${m} Mal gegossen. Hops bester Weg braucht ${p}.`,
+  stuckTitle: "Nichts geht mehr",
+  stuckBody:
+    "Alle Gläser sind blockiert. Nimm einen Zug zurück, hol dir ein Glas dazu oder starte das Level neu.",
+  board: "Gläser mit farbigem Wasser",
+  jar: (n, c) => `Glas ${n}: ${c}`,
+  empty: "leer",
+  full: "voll",
+  colours: deC,
+  teach: {
+    finish: (c) =>
+      `Mach erst dieses Glas fertig: Gieß das ${deC[c]} oben drauf, dann ist es voll und dir nicht mehr im Weg.`,
+    stack: (c) =>
+      `Gieß das ${deC[c]} auf das andere ${deC[c]}: Gleiche Farben stapeln sich.`,
+    reveal: (u) =>
+      `Dann liegt das ${deC[u]} frei und kann als Nächstes auf das andere ${deC[u]}.`,
+    free: (c, u) =>
+      `Nutz das leere Glas, um das ${deC[u]} darunter freizulegen: Gieß das ${deC[c]} dort hinein.`,
+    park: (c) =>
+      `Stell das ${deC[c]} ins leere Glas, dann hast du Platz, um den Rest zu sortieren.`,
+    stuck:
+      "Von hier aus gibt es keinen Weg zum Sieg. Nimm ein paar Züge zurück oder starte das Level neu.",
+  },
+  hop: {
+    start: [
+      "Such dir ein Glas aus und gieß!",
+      "Lass uns den Teich sortieren!",
+      "Eine Farbe pro Glas. Du schaffst das!",
+    ],
+    daily: "Heute haben alle dieselben Gläser. Schaffst du das Par?",
+    pour: ["Gluck gluck!", "Platsch!", "Schön gegossen!", "Quak!"],
+    done: ["Glas fertig!", "Seerosen-Korken drauf!", "Ein Glas sortiert!"],
+    almost: "Nur noch ein Glas!",
+    undo: "Zurückgegossen. Probier einen anderen Weg!",
+    extra: "Hier ist ein Extra-Glas!",
+    stuck: "Oh je, nichts lässt sich mehr gießen. Zurück oder ein Glas dazu?",
+    noPour: "Da passt es nicht hin: Die Farbe oben muss gleich sein.",
+    win: [
+      "Der ganze Teich ist sortiert!",
+      "Quak-tastisch sortiert!",
+      "Jedes Glas ist perfekt!",
+    ],
+  },
+};
+
+export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de };

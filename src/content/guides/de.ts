@@ -273,6 +273,31 @@ const de: GuideSet = {
         ["Können farbenblinde Spieler mitspielen?", "Ja. Jede Blasenfarbe trägt zusätzlich ein eigenes Symbol, du kannst also nach Form verbinden."],
       ],
     },
+    watersort: {
+      intro:
+        "Spiel Water Sort kostenlos online: Gieß farbiges Wasser zwischen Gläsern hin und her, bis in jedem Glas nur noch eine Farbe ist. Ein ruhiges Farben-sortieren-Spiel mit Hunderten Levels, Tagesrätsel, einem Extra-Glas, wenn du es brauchst, und einem Zeig's-mir-Knopf, der den nächsten Zug zeigt. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
+        "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Alle Schichten der obersten Farbe fließen zusammen, so viele hineinpassen.",
+        "Jedes Glas fasst 4 Schichten. Ein Glas voll mit einer Farbe bekommt einen Seerosen-Korken und ist fertig.",
+        "Bring jede Farbe in ihr eigenes Glas, um zu gewinnen. Weniger Züge bringen mehr Sterne: Schaff Hops besten Weg (Par) für drei.",
+        "Leicht hat 4 bis 5 Farben, Mittel 7 bis 8 und Schwer 10 bis 12. Du kannst ein paar Züge zurücknehmen und bei Leicht und Mittel einmal pro Level ein leeres Extra-Glas holen. Das Tagesrätsel ist für alle gleich.",
+      ],
+      tips: [
+        "Halte so lange wie möglich mindestens ein Glas leer. Es ist dein bestes Werkzeug, um eine verschüttete Farbe freizulegen.",
+        "Mach ein Glas fertig, wenn es geht: Ein volles Glas ist dir nicht mehr im Weg.",
+        "Bevor du in ein leeres Glas gießt, schau, welche Farbe darunter frei wird, und ob sie danach irgendwohin kann.",
+        "Verteil eine Farbe nicht ohne Grund auf zwei Gläser: Sie wieder zusammenzubringen kostet Züge.",
+        "Festgefahren? Tipp auf Zeig's mir: Hop findet einen Weg zum Sieg und erklärt den nächsten Zug in einfachen Worten.",
+      ],
+      faq: [
+        ["Wie spielt man Water Sort?", "Tipp ein Glas und dann ein anderes an, um das Wasser vom ersten ins zweite zu gießen. Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Du gewinnst, wenn jede Farbe in ihrem eigenen Glas ist."],
+        ["Ist jedes Level lösbar?", "Ja. Jedes Level wird vor dem Spielen von einem Löser geprüft, und zu leichte Level werden aussortiert. Par ist die Zahl der Züge auf seinem besten Weg."],
+        ["Was tun, wenn ich festhänge?", "Nimm ein paar Züge zurück, hol dir bei Leicht und Mittel das Extra-Glas oder starte das Level neu. Zeig's mir zeigt immer einen Zug, der noch zum Sieg führt, oder sagt dir, wenn es von hier keinen Weg mehr gibt."],
+        ["Ist Water Sort kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+        ["Können farbenblinde Spieler mitspielen?", "Ja. Jede Farbe hat auf jeder Schicht zusätzlich ihr eigenes Symbol (Herz, Stern, Tropfen, Blatt, Mond und mehr), du kannst also auch nach Form sortieren."],
+      ],
+    },
     snake: {
       intro:
         "Das klassische Snake-Spiel auf einem gemalten See. Steuere die Schlange, friss Äpfel, Beeren und goldene Lotusblüten und werde so lang wie möglich, ohne dir in den eigenen Schwanz zu beißen.",

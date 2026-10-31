@@ -1,0 +1,326 @@
+/* Glass jars of coloured lake water on the moonlit pond */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 0 6px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+/* The whole column is the tap target, not just the thin jar */
+.cell {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: calc(var(--jh) + 22px);
+  padding: 20px 0 2px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cell:focus-visible {
+  outline: none;
+}
+.cell:focus-visible .glass {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px var(--splash);
+}
+.cell:has(.moving) {
+  z-index: 5;
+}
+
+.jar {
+  position: relative;
+  width: var(--jw);
+  height: var(--jh);
+  transform-origin: 50% 0;
+  transition: transform 0.18s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+/* the glass: rounded bottom, a lip at the mouth */
+.glass {
+  --lh: calc((var(--jh) - 6px) * 0.215);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 3px solid rgba(225, 248, 255, 0.72);
+  border-top: 0;
+  border-radius: 6px 6px calc(var(--jw) / 2.1) calc(var(--jw) / 2.1);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.16) 0 18%,
+      rgba(255, 255, 255, 0.04) 30% 70%,
+      rgba(255, 255, 255, 0.12) 85%
+    ),
+    rgba(8, 40, 56, 0.45);
+  box-shadow:
+    0 6px 14px rgba(2, 14, 22, 0.45),
+    inset 0 -4px 10px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.25s;
+}
+.jar::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -3px;
+  left: -5px;
+  right: -5px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(225, 248, 255, 0.85);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+/* a shine down the side of the glass */
+.jar::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  left: 18%;
+  width: 4px;
+  height: 52%;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+
+/* one layer of water */
+.layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--lh);
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0) 35%,
+      rgba(0, 0, 0, 0.12)
+    ),
+    var(--c);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transform-origin: 50% 100%;
+}
+.sym {
+  width: min(62%, calc(var(--lh) * 0.56));
+  height: min(62%, calc(var(--lh) * 0.56));
+  pointer-events: none;
+}
+.drain {
+  animation: drain 0.34s ease-in forwards;
+}
+@keyframes drain {
+  to {
+    transform: scaleY(0);
+  }
+}
+.fill {
+  animation: fill 0.3s ease-out both;
+}
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+.stream {
+  position: absolute;
+  z-index: 4;
+  width: 7px;
+  margin-left: -3.5px;
+  border-radius: 4px;
+  box-shadow:
+    inset 2px 0 0 rgba(255, 255, 255, 0.35),
+    0 0 8px rgba(255, 255, 255, 0.25);
+  transform-origin: 50% 0;
+  animation: stream 0.36s ease-out both;
+  pointer-events: none;
+}
+@keyframes stream {
+  0% {
+    transform: scaleY(0);
+  }
+  25% {
+    transform: scaleY(1);
+  }
+  80% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) translateY(30%);
+    opacity: 0;
+  }
+}
+
+/* picked up */
+.sel {
+  transform: translateY(-16px);
+}
+.sel .glass {
+  box-shadow:
+    0 0 0 3px #c8f53b,
+    0 10px 18px rgba(2, 14, 22, 0.5);
+}
+.moving {
+  transition: transform 0.23s cubic-bezier(0.4, 0.1, 0.3, 1);
+}
+
+/* a finished jar: lily cork and a glow */
+.done .glass {
+  box-shadow:
+    0 0 0 2px rgba(200, 245, 59, 0.6),
+    0 0 18px rgba(200, 245, 59, 0.35);
+}
+.cork {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(var(--jw) * -0.42);
+  width: calc(var(--jw) + 14px);
+  translate: -50% 0;
+  animation: cork 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  pointer-events: none;
+}
+.cork svg {
+  display: block;
+  width: 100%;
+}
+@keyframes cork {
+  from {
+    transform: translateY(-24px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* "Teach me": pour from the pulsing jar into the one with the arrow */
+.teachFrom .glass {
+  animation: teach 1s ease-in-out infinite;
+}
+@keyframes teach {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 3px #fff,
+      0 0 16px rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #c8f53b,
+      0 0 4px rgba(200, 245, 59, 0.3);
+  }
+}
+.teachFrom {
+  transform: translateY(-8px);
+}
+.teachTo::before {
+  background: #c8f53b;
+}
+.teachTo .glass {
+  box-shadow:
+    0 0 0 3px #c8f53b,
+    0 0 14px rgba(200, 245, 59, 0.6);
+}
+.teachTo::after {
+  top: auto;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top: 12px solid #c8f53b;
+  border-bottom: 0;
+  border-radius: 0;
+  background: none;
+  animation: bob 0.8s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  25% {
+    translate: -4px 0;
+  }
+  75% {
+    translate: 4px 0;
+  }
+}
+.fresh {
+  animation: rise 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+
+/* controls and stats */
+.ctl {
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  border-radius: 999px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: 1px;
+}
+.lvl {
+  font-size: 15px !important;
+  white-space: nowrap;
+}
+.par {
+  margin-left: -4px;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jar,
+  .moving {
+    transition: none;
+  }
+  .drain,
+  .fill,
+  .stream,
+  .cork,
+  .fresh,
+  .shake,
+  .teachFrom .glass,
+  .teachTo::after {
+    animation: none;
+  }
+}

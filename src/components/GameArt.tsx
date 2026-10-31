@@ -42,6 +42,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "connect4" && <Connect4 />}
       {art === "bubbleshooter" && <BubbleShooter />}
       {art === "blockpuzzle" && <BlockPuzzleArt />}
+      {art === "watersort" && <WaterSortArt />}
     </svg>
   );
 }
@@ -583,6 +584,68 @@ function BlockPuzzleArt() {
             strokeWidth="1.2"
           />
         ))}
+      </g>
+    </>
+  );
+}
+
+function WaterSortArt() {
+  // three glass jars on the lake: one sorted with a lily cork, one mid-pour, one waiting
+  const jar = (x: number, layers: string[], tilt = 0, cork = false) => (
+    <g transform={`translate(${x} 34) rotate(${tilt} 9 0)`}>
+      {layers.map((c, k) => (
+        <rect
+          key={k}
+          x="1.5"
+          y={46 - (k + 1) * 11}
+          width="15"
+          height="11"
+          fill={c}
+        />
+      ))}
+      <path
+        d="M0 0 V40 a9 9 0 0 0 18 0 V0"
+        fill="none"
+        stroke={W}
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <rect x="-2" y="-2" width="22" height="3.5" rx="1.6" fill={W} />
+      <rect x="4" y="6" width="2" height="22" rx="1" fill={W} opacity=".4" />
+      {cork && (
+        <>
+          <ellipse cx="9" cy="-4" rx="12" ry="4.5" fill="#2E9E4F" />
+          <ellipse cx="9" cy="-5" rx="10.5" ry="3.6" fill={L} />
+          <circle cx="5" cy="-6" r="2.2" fill={P} />
+        </>
+      )}
+    </g>
+  );
+  return (
+    <>
+      <rect width="100" height="100" fill={D} />
+      <path d="M0 82 Q25 76 50 82 T100 82 V100 H0 Z" fill={T} opacity=".35" />
+      <ellipse cx="50" cy="90" rx="44" ry="5" fill={N} opacity=".35" />
+      {jar(12, [O, O, O, O], 0, true)}
+      {jar(41, [P, P, Y])}
+      {jar(70, [T, Y, T])}
+      <path
+        d="M51 23 V47"
+        stroke={Y}
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <g transform="translate(52 21) rotate(-112)">
+        <rect x="-7.5" y="0" width="15" height="9" fill={Y} />
+        <path
+          d="M-9 0 V24 a9 9 0 0 0 18 0 V0"
+          fill="none"
+          stroke={W}
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <rect x="-11" y="-2" width="22" height="3.5" rx="1.6" fill={W} />
       </g>
     </>
   );

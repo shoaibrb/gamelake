@@ -273,6 +273,31 @@ const tr: GuideSet = {
         ["Renk körü oyuncular oynayabilir mi?", "Evet. Her balon rengi kendi sembolünü de taşır, böylece balonları şekline göre eşleştirebilirsin."],
       ],
     },
+    watersort: {
+      intro:
+        "Su Sıralama (Water Sort) oyununu ücretsiz online oyna: Her kavanoz tek renk olana kadar renkli suyu cam kavanozlar arasında dök. Yüzlerce bölüm, günlük bulmaca, gerektiğinde fazladan kavanoz ve bir sonraki dökmeyi gösteren Öğret düğmesiyle sakin bir renk sıralama oyunu. İndirme yok, telefona göre yapıldı.",
+      howTo: [
+        "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
+        "Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür. Üstteki rengin bütün katmanları, sığdığı kadar, birlikte dökülür.",
+        "Her kavanoz 4 katman alır. Tek renkle dolan kavanoza nilüfer tıpa takılır ve o kavanoz biter.",
+        "Kazanmak için her rengi kendi kavanozuna topla. Daha az dökme daha çok yıldız getirir: Üç yıldız için Hop'un en iyi çözümünü (par) yakala.",
+        "Kolay'da 4-5, Orta'da 7-8, Zor'da 10-12 renk var. Birkaç dökmeyi geri alabilir, Kolay ve Orta'da her bölümde bir kez fazladan boş kavanoz ekleyebilirsin. Günlük bulmaca herkes için aynıdır.",
+      ],
+      tips: [
+        "Olabildiğince uzun süre en az bir kavanozu boş tut. Gömülü bir rengi çıkarmak için en iyi aracın odur.",
+        "Fırsat bulunca bir kavanozu bitir: dolu kavanoz artık yolunu kesmez.",
+        "Boş kavanoza dökmeden önce altta hangi rengin açığa çıkacağına bak ve onun gidecek bir yeri olduğundan emin ol.",
+        "Gerekmedikçe bir rengi iki kavanoza bölme: sonra toplamak fazladan dökme ister.",
+        "Takıldın mı? Öğret'e dokun: Hop kazanan bir yol bulur ve sıradaki dökmeyi basit sözlerle anlatır.",
+      ],
+      faq: [
+        ["Su Sıralama nasıl oynanır?", "Bir kavanoza, sonra başka birine dokunarak ilkindeki suyu ikinciye dök. Su yalnızca aynı rengin üstüne ya da boş kavanoza gider. Her renk kendi kavanozunda olunca kazanırsın."],
+        ["Her bölümün çözümü var mı?", "Evet. Her bölüm sen oynamadan önce bir çözücüyle denetlenir, fazla kolay olanlar atılır. Par, çözücünün en iyi yolundaki dökme sayısıdır."],
+        ["Takılınca ne yapmalıyım?", "Birkaç dökmeyi geri al, Kolay ve Orta'da fazladan kavanozu ekle ya da bölüme baştan başla. Öğret her zaman hâlâ kazandıran bir dökmeyi gösterir ya da oradan çözüm kalmadıysa söyler."],
+        ["Su Sıralama ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik gerekmez."],
+        ["Renk körü oyuncular oynayabilir mi?", "Evet. Her rengin her katmanında kendi sembolü (kalp, yıldız, damla, yaprak, ay ve daha fazlası) var, yani şekle göre de sıralayabilirsin."],
+      ],
+    },
     snake: {
       intro:
         "Rengârenk bir gölde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın nilüfer çiçeklerini ye; kendi kuyruğunu ısırmadan olabildiğince uza.",

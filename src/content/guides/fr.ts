@@ -273,6 +273,31 @@ const fr: GuideSet = {
         ["Les daltoniens peuvent-ils jouer ?", "Oui. Chaque couleur de bulle porte aussi son propre symbole, on peut donc les assortir par la forme."],
       ],
     },
+    watersort: {
+      intro:
+        "Jouez gratuitement à Water Sort en ligne : versez l'eau colorée d'un bocal à l'autre jusqu'à ce que chaque bocal ne contienne qu'une couleur. Un jeu de tri de couleurs apaisant avec des centaines de niveaux, un défi du jour, un bocal en plus quand il le faut et un bouton Apprends-moi qui montre le prochain versement. Sans téléchargement, pensé pour le mobile.",
+      howTo: [
+        "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
+        "L'eau ne va que sur la même couleur ou dans un bocal vide. Toutes les couches de la couleur du dessus se versent ensemble, autant qu'il en rentre.",
+        "Chaque bocal contient 4 couches. Un bocal plein d'une seule couleur reçoit un bouchon nénuphar : il est terminé.",
+        "Rangez chaque couleur dans son propre bocal pour gagner. Moins de versements donnent plus d'étoiles : égalez la meilleure solution de Hop (le par) pour en avoir trois.",
+        "Facile compte 4 à 5 couleurs, Moyen 7 à 8 et Difficile 10 à 12. Vous pouvez annuler quelques versements et, en Facile et Moyen, ajouter un bocal vide par niveau. Le défi du jour est le même pour tous.",
+      ],
+      tips: [
+        "Gardez au moins un bocal vide le plus longtemps possible : c'est votre meilleur outil pour dégager une couleur enfouie.",
+        "Terminez un bocal dès que vous pouvez : un bocal plein ne vous gêne plus.",
+        "Avant de verser dans un bocal vide, regardez quelle couleur apparaîtra dessous et vérifiez qu'elle aura un endroit où aller.",
+        "Ne partagez pas une couleur entre deux bocaux sans raison : la regrouper coûtera des versements.",
+        "Bloqué ? Touchez Apprends-moi : Hop trouve une solution gagnante et explique le prochain versement avec des mots simples.",
+      ],
+      faq: [
+        ["Comment jouer à Water Sort ?", "Touchez un bocal puis un autre pour verser l'eau du premier dans le second. L'eau ne va que sur la même couleur ou dans un bocal vide. Vous gagnez quand chaque couleur est dans son propre bocal."],
+        ["Tous les niveaux ont-ils une solution ?", "Oui. Chaque niveau est vérifié par un solveur avant que vous le jouiez, et les niveaux trop faciles sont écartés. Le par est le nombre de versements de sa meilleure solution."],
+        ["Que faire quand on est bloqué ?", "Annulez quelques versements, ajoutez le bocal en plus en Facile et Moyen, ou recommencez le niveau. Apprends-moi montre toujours un versement qui mène encore à la victoire, ou vous dit s'il n'y a plus de solution."],
+        ["Water Sort est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Les daltoniens peuvent-ils jouer ?", "Oui. Chaque couleur porte aussi son propre symbole (cœur, étoile, goutte, feuille, lune…) sur chaque couche : on peut trier par forme."],
+      ],
+    },
     snake: {
       intro:
         "Le jeu du serpent classique, sur un lac peint à la main. Dirigez le serpent, mangez des pommes, des baies et des lotus dorés, et devenez le plus long possible sans vous mordre la queue.",
