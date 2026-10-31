@@ -208,7 +208,11 @@ const article: TranslatedArticle = {
       "Resuelve el nivel con tantos vertidos como la mejor jugada de Hop (el par) o menos. Unos pocos vertidos por encima del par todavía te dan dos estrellas.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;

@@ -3,11 +3,16 @@ import blockPuzzleTips from "./block-puzzle-tips";
 import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
+import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import howToPlayCheckers from "./how-to-play-checkers";
 import howToPlayDominoes from "./how-to-play-dominoes";
+import howToPlayFreecell from "./how-to-play-freecell";
 import howToPlayLudo from "./how-to-play-ludo";
+import howToPlayMahjongSolitaire from "./how-to-play-mahjong-solitaire";
+import howToPlaySolitaire from "./how-to-play-solitaire";
+import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
 import howToPlaySudoku from "./how-to-play-sudoku";
 import howToSetUpAChessBoard from "./how-to-set-up-a-chess-board";
 import howToSetUpSolitaire from "./how-to-set-up-solitaire";
@@ -19,7 +24,9 @@ import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
 import howToWinSolitaire from "./how-to-win-solitaire";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
+import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
+import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 
@@ -32,11 +39,16 @@ export const translations: TranslatedArticle[] = [
   bubbleShooterTips,
   castlingEnPassantStalemate,
   checkersRulesJumpsKings,
+  freecellStrategy,
   howChessPiecesMove,
   howToDoAJigsawPuzzleFaster,
   howToPlayCheckers,
   howToPlayDominoes,
+  howToPlayFreecell,
   howToPlayLudo,
+  howToPlayMahjongSolitaire,
+  howToPlaySolitaire,
+  howToPlaySpiderSolitaire,
   howToPlaySudoku,
   howToSetUpAChessBoard,
   howToSetUpSolitaire,
@@ -48,7 +60,9 @@ export const translations: TranslatedArticle[] = [
   howToWinMinesweeper,
   howToWinSolitaire,
   howToWinTicTacToe,
+  mahjongSolitaireStrategy,
   minesweeperRulesAndHistory,
+  spiderSolitaireStrategy,
   sudokuWhenStuck,
   waterSortPuzzleTips,
 ];

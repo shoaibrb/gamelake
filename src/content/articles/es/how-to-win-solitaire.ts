@@ -191,6 +191,7 @@ const article: TranslatedArticle = {
     ],
   ],
   related: [
+    "how-to-play-solitaire",
     "how-to-set-up-solitaire",
     "how-to-win-minesweeper",
     "sudoku-when-stuck",
