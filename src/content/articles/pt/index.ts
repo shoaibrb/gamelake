@@ -32,6 +32,10 @@ import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
 import howToPlaySeaBattle from "./how-to-play-sea-battle";
 import seaBattleStrategy from "./sea-battle-strategy";
 import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
+import fiveLetterWordGameStrategy from "./5-letter-word-game-strategy";
+import howToDoACrosswordPuzzle from "./how-to-do-a-crossword-puzzle";
+import howToFindWordsInAWordSearch from "./how-to-find-words-in-a-word-search";
+import wordSearchForKids from "./word-search-for-kids";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -107,4 +111,8 @@ export const translations: TranslatedArticle[] = [
   howToPlaySeaBattle,
   seaBattleStrategy,
   isSudokuGoodForYourBrain,
+  fiveLetterWordGameStrategy,
+  howToDoACrosswordPuzzle,
+  howToFindWordsInAWordSearch,
+  wordSearchForKids,
 ];
