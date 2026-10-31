@@ -4,24 +4,40 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import type { Game } from "@/lib/games";
 import type { Locale } from "@/lib/i18n";
 import { accentTokens, gamePageUrl, homeUrl, parseEmbedOptions, type EmbedOptions } from "@/lib/embed";
-import { embedBarStrings } from "@/lib/developerStrings";
+import { embedBarStrings, embedBlockedStrings } from "@/lib/developerStrings";
+import { isOwnSite, normalizeHost } from "@/lib/embedHost";
 import { setEmbedded } from "@/lib/account";
 import { EmbedContext, type EmbedInfo } from "@/games/shared/EmbedContext";
 import e from "./embed.module.css";
 
-/** Hostname of the page this embed sits in, or null when opened on its own. */
-function hostPage(): string | null {
+type Framing = {
+  /** Clean hostname of the page this embed sits in; null when it hides its address. */
+  host: string | null;
+  /** Every page above us, nearest first (Chrome and Safari only), as raw origins. */
+  ancestors: string[];
+};
+
+/**
+ * Where this embed sits, or null when it's opened on its own or inside GameLake itself.
+ * location.ancestorOrigins (Chrome, Safari) can't be hidden by the embedding page; the
+ * referrer can (referrerpolicy="no-referrer"), so it's only the fallback (Firefox).
+ */
+function framing(): Framing | null {
   try {
     if (window.top === window) return null;
   } catch {
     /* cross-origin parent: we're framed */
   }
+  let ancestors: string[] = [];
   try {
-    const h = new URL(document.referrer).hostname.toLowerCase();
-    return /^[a-z0-9.-]{1,253}$/.test(h) ? h : null;
+    ancestors = Array.from(location.ancestorOrigins ?? []);
   } catch {
-    return null;
+    /* not supported */
   }
+  const host = normalizeHost(ancestors[0]) ?? normalizeHost(document.referrer);
+  const own = (h: string | null) => !!h && (isOwnSite(h) || h === normalizeHost(location.hostname));
+  if (own(host) && ancestors.slice(1).every((a) => own(normalizeHost(a)))) return null;
+  return { host, ancestors };
 }
 
 /**
@@ -34,10 +50,13 @@ function hostPage(): string | null {
 export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Locale, ReactNode> }) {
   const [opts, setOpts] = useState<EmbedOptions | null>(null);
   const [host, setHost] = useState<string | null>(null);
+  // "checking": waiting (briefly) to hear whether this site may show our games
+  const [access, setAccess] = useState<"checking" | "ok" | "blocked">("checking");
 
   useEffect(() => {
     const o = parseEmbedOptions(location.search);
-    const h = hostPage();
+    const f = framing();
+    const h = f?.host ?? null;
     setEmbedded();
     const root = document.documentElement;
     root.lang = o.lang === "pt" ? "pt-BR" : o.lang;
@@ -46,15 +65,31 @@ export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Lo
     document.title = `${game.name[o.lang]} | GameLake`;
     setHost(h);
     setOpts(o);
-    // count embed loads per host site (not our own previews)
-    if (h && h !== location.hostname && !h.endsWith(".gamelake.com")) {
-      fetch("/api/embed", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ game: game.id, host: h }),
-        keepalive: true,
-      }).catch(() => {});
+    if (!f) {
+      setAccess("ok");
+      return;
     }
+    // Count the load for the site it's on, and hear back whether that site is blocked.
+    // (The server already refuses blocked sites by Referer; this catches the ones that hide it.)
+    let done = false;
+    const settle = (a: "ok" | "blocked") => {
+      if (done) return;
+      done = true;
+      setAccess(a);
+    };
+    // never hold a game back for long because the API is slow: fail open
+    const timer = setTimeout(() => settle("ok"), 2000);
+    fetch("/api/embed", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ game: game.id, host: h, ancestors: f.ancestors }),
+      keepalive: true,
+    })
+      .then((r) => r.json() as Promise<{ blocked?: boolean }>)
+      .then((r) => settle(r.blocked ? "blocked" : "ok"))
+      .catch(() => settle("ok"))
+      .finally(() => clearTimeout(timer));
+    return () => clearTimeout(timer);
   }, [game]);
 
   const lang: Locale = opts?.lang ?? "en";
@@ -64,6 +99,22 @@ export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Lo
     [game, lang, host],
   );
   const radius = opts?.radius ?? 12;
+
+  if (access === "blocked") {
+    const t = embedBlockedStrings[lang];
+    return (
+      <div className={`${e.root} ${e.blocked}`} style={{ "--embed-radius": `${radius}px` } as CSSProperties}>
+        <div className={e.blockedCard}>
+          <p className={e.blockedGame}>{game.name[lang]}</p>
+          <h1>{t.title}</h1>
+          <p>{t.body}</p>
+          <a className={e.blockedCta} href={info.gameUrl} target="_blank" rel="noopener">
+            {t.cta} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={e.root} style={{ "--embed-radius": `${radius}px` } as CSSProperties}>
@@ -86,7 +137,7 @@ export function EmbedFrame({ game, variants }: { game: Game; variants: Record<Lo
         </span>
       </div>
       <div className={e.game} data-player>
-        {opts ? (
+        {opts && access === "ok" ? (
           <EmbedContext.Provider value={info}>{variants[opts.lang]}</EmbedContext.Provider>
         ) : (
           <p className={e.loading}>{b.loading}</p>

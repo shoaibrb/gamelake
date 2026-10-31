@@ -11,6 +11,8 @@
 # Embeddable games (/embed/<game>/): any site may frame them, so the two framing
 # headers set above are removed ("!" detaches a header from an earlier rule).
 # Never indexed: these pages only exist to be framed.
+# functions/embed/_middleware.ts runs in front of these pages: it sets the same headers
+# again on what it passes through, and answers blocked sites (embed_blocks) with its own page.
 /embed/*
   ! X-Frame-Options
   ! Content-Security-Policy

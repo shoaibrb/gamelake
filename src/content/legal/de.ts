@@ -44,7 +44,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake speichert, warum, und wie du es löschen kannst.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -69,7 +69,7 @@ const de: LegalSet = {
           "Spielerprofil: eine zufällige Spieler-ID, dein Spitzname (ein zufälliger wie \"Ripple902\", bis du ihn änderst), dein Level, dein gewählter Hut und dein Spielfortschritt, damit er auf einem anderen Gerät wiederhergestellt werden kann.",
           "Konto (nur wenn du eines erstellst): dein Benutzername und ein sicher gehashtes Passwort. Wir speichern niemals dein Passwort selbst, und wir fragen nicht nach einer E-Mail-Adresse.",
           "Punkte: das Spiel, der Modus, die Punktzahl, ob du gewonnen hast und wann du gespielt hast, damit die Bestenlisten und dein Verlauf funktionieren. Dein Spitzname, dein Hut und dein Level werden in den Bestenlisten öffentlich angezeigt.",
-          "Anonyme Nutzungszahlen: Jeden Tag zählen wir, wie oft Seiten aufgerufen und Spiele gestartet und beendet werden, nach Sprache und Geräteart (Handy, Tablet oder Desktop). Diese Zahlen sind nicht mit dir, deinem Gerät oder deiner IP-Adresse verknüpft.",
+          "Anonyme Nutzungszahlen: Jeden Tag zählen wir, wie oft Seiten aufgerufen und Spiele gestartet und beendet werden, nach Sprache und Geräteart (Handy, Tablet oder Desktop). Diese Zahlen sind nicht mit dir, deinem Gerät oder deiner IP-Adresse verknüpft. Um Besucher von Seitenaufrufen zu unterscheiden, bekommt jeder Besuch zusätzlich einen Tages-Besuchercode: einen Einweg-Code aus deiner IP-Adresse und deinem Browsertyp, gemischt mit einem Zufallsschlüssel, der sich jeden Tag ändert und danach gelöscht wird. Die IP-Adresse speichern wir nie; der Code lässt keinen Rückschluss auf dich zu, ist jeden Tag ein anderer und wird nach 35 Tagen gelöscht.",
           "Sicherheitsprotokolle: Um zu verhindern, dass jemand Passwörter errät oder die Website mit Anfragen überflutet, speichern wir kurzzeitig die IP-Adresse, die für Anmelde-, Registrierungs- und Gasterstellungsversuche verwendet wird. Diese Protokolle werden nach 24 Stunden gelöscht.",
         ],
       },
@@ -78,7 +78,7 @@ const de: LegalSet = {
         body: [
           "Wenn du über die Seite „Für Entwickler“ ein Spiel einreichst, speichern wir deinen Namen oder den Namen deines Studios, deine E-Mail-Adresse, Titel, Beschreibung, Kategorie und Sprachen des Spiels, die angegebenen Links, die Sprache der Seite und den Zeitpunkt. Wir nutzen das nur, um das Spiel zu prüfen und dir mit deiner Einwilligung dazu zu antworten. Wir tragen dich in keinen Newsletter ein.",
           "Einreichungen bewahren wir bis zu 12 Monate nach Abschluss der Prüfung auf, bei veröffentlichten Spielen länger (damit wir dich nennen können). Schreib an hello@gamelake.com, dann löschen wir deine früher. Gegen Spam wird die IP-Adresse, mit der das Formular gesendet wurde, bis zu 24 Stunden in unseren Sicherheitsprotokollen gespeichert.",
-          "Eingebettete Spiele: Wenn ein GameLake-Spiel auf einer anderen Website eingebettet ist, zählen wir, wie oft es pro Tag und auf welcher Website (nur der Domainname) geladen wird. Eingebettete Spiele legen kein Spielerprofil an und senden keine Punkte; der Fortschritt bleibt im Browser.",
+          "Eingebettete Spiele: Wenn ein GameLake-Spiel auf einer anderen Website eingebettet ist, zählen wir, wie oft es pro Tag und auf welcher Website (nur der Domainname) geladen wird und wie viele verschiedene Personen es an dem Tag gesehen haben, mit demselben Tagescode. Eingebettete Spiele legen kein Spielerprofil an und senden keine Punkte; der Fortschritt bleibt im Browser.",
         ],
       },
       {
@@ -126,7 +126,7 @@ const de: LegalSet = {
   terms: {
     title: "Nutzungsbedingungen",
     description: "Die einfachen Regeln für die Nutzung von GameLake.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "GameLake nutzen",
@@ -155,7 +155,7 @@ const de: LegalSet = {
       {
         heading: "Spiele einbetten",
         body: [
-          "Du darfst die eigenen Spiele von GameLake kostenlos auf deiner Website einbetten, mit dem Code aus dem Einbetten-Button oder von der Seite „Für Entwickler“. Lass den Rahmen, die GameLake-Leiste und den Link darunter, wie sie sind: nicht beschneiden, abdecken, überlagern oder ausblenden. Gib die Spiele nicht als deine eigenen aus und bette sie nicht auf Seiten mit illegalen, pornografischen, hetzerischen oder Glücksspiel-Inhalten ein. Das Einbetten gibt dir keine weiteren Rechte an den Spielen. Wir können Einbettungen stoppen, die gegen diese Regeln verstoßen, und Spiele jederzeit ändern oder einstellen.",
+          "Du darfst die eigenen Spiele von GameLake kostenlos auf deiner Website einbetten, mit dem Code aus dem Einbetten-Button oder von der Seite „Für Entwickler“. Lass den Rahmen, die GameLake-Leiste und den Link darunter, wie sie sind: nicht beschneiden, abdecken, überlagern oder ausblenden. Gib die Spiele nicht als deine eigenen aus und bette sie nicht auf Seiten mit illegalen, pornografischen, hetzerischen oder Glücksspiel-Inhalten ein. Das Einbetten gibt dir keine weiteren Rechte an den Spielen. Wir können das Einbetten für Websites sperren, die gegen diese Regeln verstoßen (statt des Spiels erscheint dann ein Link zum Spielen auf GameLake), und Spiele jederzeit ändern oder einstellen.",
         ],
       },
       {

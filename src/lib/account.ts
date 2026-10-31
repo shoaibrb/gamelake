@@ -152,6 +152,13 @@ export async function ensureSession(): Promise<Stored | null> {
     auth: false,
   })
     .then((r) => {
+      // Another tab of this browser made a guest at the same moment: keep that one, so one
+      // device stays one player, and remove the spare we just made.
+      const other = getAccount();
+      if (other) {
+        fetch("/api/me", { method: "DELETE", headers: { authorization: `Bearer ${r.token}` } }).catch(() => {});
+        return other;
+      }
       const a = { token: r.token, user: r.user };
       setAccount(a);
       pushProfileSoon(0);
@@ -174,7 +181,9 @@ export function afterGame(
   const [game, mode] = difficulty.includes("-")
     ? (difficulty.split("-", 2) as [string, string])
     : ["minesweeper", difficulty];
-  track(game, "finish");
+  // embeds count their own loads (POST /api/embed); a "finish" here would show up in the
+  // site's funnel without the matching view and start
+  if (!embedded) track(game, "finish");
   // online results are decided by the table server; they get their own board later
   if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;
   // a game coached by "Teach me" is practice: it stays off the leaderboards
@@ -312,11 +321,13 @@ export async function claim(username: string, password: string) {
 }
 
 export async function login(username: string, password: string) {
+  // Sent with this device's guest session (if any), so the server folds that guest into
+  // the account instead of keeping it as a second player.
   const r = await api<{
     token: string;
     user: AccountUser;
     profile: Partial<Profile> | null;
-  }>("login", { method: "POST", body: { username, password }, auth: false });
+  }>("login", { method: "POST", body: { username, password } });
   saveProfileLocal(mergeProfiles(loadProfile(), r.profile));
   setAccount({ token: r.token, user: r.user });
   pushProfileSoon(0);

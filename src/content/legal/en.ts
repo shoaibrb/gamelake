@@ -44,7 +44,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores, why, and how to delete it.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "The short version",
@@ -69,7 +69,7 @@ const en: LegalSet = {
           "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, chosen hat and game progress, so it can be restored on another device.",
           "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address.",
           "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, hat and level are shown publicly on leaderboards.",
-          "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address.",
+          "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address. To tell visitors apart from page views, each visit also gets a daily visitor code: a one-way code made from your IP address and browser type mixed with a random key that changes every day and is then deleted. We never store the IP address; the code can't be traced back to you, is different every day and is deleted after 35 days.",
           "Security records: to stop people guessing passwords or flooding the site, we briefly record the IP address used for sign-in, sign-up and guest-creation attempts. These records are deleted after 24 hours.",
         ],
       },
@@ -78,7 +78,7 @@ const en: LegalSet = {
         body: [
           "When you send a game through the For developers page, we store your name or studio name, your email address, the game's title, description, category and languages, the links you give us, the language of the page and when you sent it. We use this only to review the game and reply to you about it, with your consent. We don't add you to any mailing list.",
           "We keep submissions for up to 12 months after we've finished reviewing them, or longer for games we publish (so we can credit you). Ask us at hello@gamelake.com and we'll delete yours sooner. To stop spam, the IP address used to send the form is kept in our security records for up to 24 hours.",
-          "Embedded games: when a GameLake game is embedded on another website, we count how many times it loads per day and per website (the site's domain name only). Embedded games don't create a player profile or send scores; progress stays in the browser.",
+          "Embedded games: when a GameLake game is embedded on another website, we count how many times it loads per day and per website (the site's domain name only), and how many different people viewed it that day, using the same daily visitor code. Embedded games don't create a player profile or send scores; progress stays in the browser.",
         ],
       },
       {
@@ -126,7 +126,7 @@ const en: LegalSet = {
   terms: {
     title: "Terms of Use",
     description: "The simple rules for using GameLake.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "Using GameLake",
@@ -155,7 +155,7 @@ const en: LegalSet = {
       {
         heading: "Embedding our games",
         body: [
-          "You may embed GameLake's own games on your website for free, using the code from the Embed button or the For developers page. Keep the frame, the GameLake bar and the credit link as they are: don't crop, cover, overlay or hide them, don't present the games as your own, and don't embed them on sites with illegal, adult, hateful or gambling content. Embedding gives you no rights to the games beyond showing them this way. We may stop embeds that break these rules, and change or retire games at any time.",
+          "You may embed GameLake's own games on your website for free, using the code from the Embed button or the For developers page. Keep the frame, the GameLake bar and the credit link as they are: don't crop, cover, overlay or hide them, don't present the games as your own, and don't embed them on sites with illegal, adult, hateful or gambling content. Embedding gives you no rights to the games beyond showing them this way. We may disable embedding for sites that break these rules (the game is then replaced by a link to play it on GameLake), and change or retire games at any time.",
         ],
       },
       {

@@ -19,6 +19,20 @@ export const embedBarStrings: Record<Locale, EmbedBarStrings> = {
   de: { fullScreen: "Im Vollbild spielen", moreGames: "Mehr Spiele", loading: "Lädt …", playedOn: "Gespielt auf GameLake", playMore: "Mehr kostenlose Spiele" },
 };
 
+/**
+ * Shown instead of the game when the embedding site has been blocked (it broke the
+ * embedding rules). Used by functions/embed/_middleware.ts and by the embed page itself.
+ */
+export type EmbedBlockedStrings = { title: string; body: string; cta: string };
+export const embedBlockedStrings: Record<Locale, EmbedBlockedStrings> = {
+  en: { title: "This game can't be shown on this site", body: "Play it for free on GameLake instead.", cta: "Play on GameLake" },
+  es: { title: "Este juego no se puede mostrar en esta web", body: "Juega gratis en GameLake.", cta: "Jugar en GameLake" },
+  pt: { title: "Este jogo não pode ser exibido neste site", body: "Jogue de graça no GameLake.", cta: "Jogar no GameLake" },
+  tr: { title: "Bu oyun bu sitede gösterilemez", body: "GameLake'te ücretsiz oynayabilirsin.", cta: "GameLake'te oyna" },
+  fr: { title: "Ce jeu ne peut pas être affiché sur ce site", body: "Jouez-y gratuitement sur GameLake.", cta: "Jouer sur GameLake" },
+  de: { title: "Dieses Spiel kann auf dieser Website nicht angezeigt werden", body: "Spiel es kostenlos auf GameLake.", cta: "Auf GameLake spielen" },
+};
+
 /** The Embed dialog on game pages and the developers page. */
 export type EmbedDialogStrings = {
   button: string;
