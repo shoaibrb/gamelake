@@ -47,7 +47,20 @@ npm run build && npx wrangler pages dev out --port 8790 \
 
 ## Adding a game
 
-1. Add the id to `TABLE_GAMES` in `src/games/shared/tableProtocol.ts` and its state to `TableView`.
-2. Handle its messages in `Table.webSocketMessage` (server checks the rules; import the game's engine).
-3. In the game component: `useTable({ game, locale, … })`, an `online` mode, `<OnlineOverlay>` as the
-   overlay and `<OnlineBar>` below the board. 4 in a Row is the reference.
+Server (`tables/src/plugins/<id>.ts`, registered in `plugins/index.ts`):
+- Turn games implement `TurnPlugin` (see `connect4.ts`): `init`, `turn`, `move` (return null for an
+  illegal move), `result`, and `view(s, seat)`, which must hide anything that seat may not see
+  (ships, hands). `turn` may return null while everyone acts at once (placing ships) with `pending`
+  listing who still has to act. `bot` lets Hop play a seat: empty seats at a bigger table, and timeouts.
+- Races implement `RacePlugin` (see `crossword.ts`): `setup` returns `pub` (what every player gets) and
+  `secret` (answers that never leave the server). `act` handles a player's message and returns progress,
+  a score, `done` (finished) or `out` (knocked out), and an optional private `reply`.
+- Add the game's meta to `TABLE_GAMES` in `src/games/shared/tableProtocol.ts`.
+
+Browser (see `Connect4.tsx` for a turn game, `Crossword.tsx` for a race):
+- `useTable({ game, locale, onNoOpponent, onEmote, onReply })`, then `useOnlineRound(...)` for the
+  narration, end card and rematch; `useRaceClock` for races.
+- An `online` (turn) or `race` mode via `onlineMode(...)`, `<OnlineOverlay game=…>` as the overlay
+  (plus `<RaceCountdown>` for races), `<OnlineBar>` and, for races, `<RaceStrip>` below the board,
+  and `<EmoteBubble>` over it.
+- Honour `?table=CODE` on load (open that mode and `table.join(code)`).

@@ -68,6 +68,8 @@ export type RaceView = {
   scores: (number | null)[];
   /** Finish time in ms per seat ("first" races), or null. */
   times: (number | null)[];
+  /** Seats out of the race without finishing (hit a mine, ran out of guesses). */
+  out?: boolean[];
   startsAt: number;
   /** Score races: when the clock stops. */
   endsAt: number | null;

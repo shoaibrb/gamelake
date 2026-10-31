@@ -37,6 +37,8 @@ export type RaceAct<P> = {
   score?: number;
   /** This seat has finished (solved it, or its game is over in a score race). */
   done?: boolean;
+  /** This seat is out of a "first" race without finishing (hit a mine, ran out of guesses). */
+  out?: boolean;
 };
 
 /** Everyone gets the same puzzle or deal; first to finish, or best score on the clock, wins. */

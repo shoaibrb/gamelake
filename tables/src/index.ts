@@ -53,6 +53,8 @@ type Race = {
   scores: (number | null)[];
   times: (number | null)[];
   done: boolean[];
+  /** Out of a "first" race without finishing. */
+  out: boolean[];
   startsAt: number;
   endsAt: number | null;
 };
@@ -228,6 +230,7 @@ export class Table extends DurableObject<Env> {
         scores: new Array(s.size).fill(meta.race === "score" ? 0 : null),
         times: new Array(s.size).fill(null),
         done: new Array(s.size).fill(false),
+        out: new Array(s.size).fill(false),
         startsAt,
         endsAt: meta.race === "score" ? startsAt + (meta.duration ?? 180) * 1000 : null,
       };
@@ -310,14 +313,21 @@ export class Table extends DurableObject<Env> {
       }
       case "race": {
         const r = s.race;
-        if (meta.kind !== "race" || s.status !== "playing" || !r || Date.now() < r.startsAt || r.done[seat]) return;
+        if (meta.kind !== "race" || s.status !== "playing" || !r || Date.now() < r.startsAt || r.done[seat] || r.out?.[seat]) return;
         const out = this.racePlugin(s).act(r.secret, r.mine[seat] ?? undefined, m.d, s.locale);
         if (!out) return;
         if (out.mine !== undefined) r.mine[seat] = out.mine;
         if (out.pct !== undefined) r.progress[seat] = Math.max(0, Math.min(100, Math.round(out.pct)));
         if (out.score !== undefined && meta.race === "score") r.scores[seat] = Math.max(0, Math.round(out.score));
         if (out.reply !== undefined) send({ t: "reply", d: out.reply });
-        if (out.done) {
+        if (out.out && !out.done) {
+          (r.out ??= new Array(s.size).fill(false))[seat] = true;
+          if (meta.race === "score") r.done[seat] = true;
+          // everyone else is out: the last one in wins; nobody left: a draw
+          const alive = s.seats.map((p, i) => (!r.out[i] && p && !p.gone ? i : -1)).filter((i) => i >= 0);
+          if (meta.race === "first" && alive.length <= 1) this.finish(s, alive.length === 1 ? alive[0] : "draw", "win");
+          else if (meta.race === "score" && r.done.every((d, i) => d || s.seats[i]?.bot || s.seats[i]?.gone)) this.settleScore(s);
+        } else if (out.done) {
           r.done[seat] = true;
           r.times[seat] = Date.now() - r.startsAt;
           if (meta.race === "first") {
@@ -507,6 +517,7 @@ export class Table extends DurableObject<Env> {
         progress: r.progress,
         scores: r.scores,
         times: r.times,
+        out: r.out,
         startsAt: r.startsAt,
         endsAt: r.endsAt,
       };
