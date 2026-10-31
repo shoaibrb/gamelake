@@ -11,6 +11,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 1. Engine + component + strings (all 6 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameView.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
+   If it has a Daily mode: `daily: true` in games.ts, append the id to `DAILY_IDS` in
+   `src/games/shared/dailies.ts`, and make it honour the `#daily` link from the Daily hub.
 3. Cover + scene art in the lake/Hop style (`public/covers`, `public/scenes`), add the id to `coversAvailable`.
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
    Its howTo steps also feed the first-time "How to play" card.
