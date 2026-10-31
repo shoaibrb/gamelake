@@ -14,6 +14,8 @@ export type JigStrings = {
   close: string;
   solved: string;
   solvedBody: string;
+  /** Race mode (online): both players get the same picture and cut. */
+  race: { intro: string; help: string };
   hop: {
     start: string;
     nice: string[];
@@ -43,6 +45,10 @@ const en: JigStrings = {
   close: "Close",
   solved: "Puzzle done!",
   solvedBody: "Every piece is in place. Another picture?",
+  race: {
+    intro: "Same picture for both of you. First to finish the puzzle wins!",
+    help: "You both get the same picture, cut the same way. Drag pieces from the tray onto the board; Ghost and Edges help as usual. First to put every piece in wins.",
+  },
   hop: {
     start: "Find the straight-edged pieces first and build the frame!",
     nice: ["Click! Perfect fit.", "That's the spot!", "Snap! Nice one."],
@@ -117,6 +123,10 @@ const es: JigStrings = {
   close: "Cerrar",
   solved: "¡Rompecabezas completo!",
   solvedBody: "Todas las piezas en su sitio. ¿Otra imagen?",
+  race: {
+    intro: "La misma imagen para los dos. ¡Gana quien termine primero el puzle!",
+    help: "Los dos tienen la misma imagen, cortada igual. Arrastra las piezas de la bandeja al tablero; el fantasma y los bordes ayudan como siempre. Gana quien coloque primero todas las piezas.",
+  },
   hop: {
     start: "¡Busca primero las piezas con un lado recto y arma el marco!",
     nice: ["¡Clic! Encaja perfecto.", "¡Ese es su sitio!", "¡Zas! Muy bien."],
@@ -179,6 +189,10 @@ const pt: JigStrings = {
   close: "Fechar",
   solved: "Quebra-cabeça completo!",
   solvedBody: "Todas as peças no lugar. Outra imagem?",
+  race: {
+    intro: "A mesma imagem para os dois. Quem terminar o quebra-cabeça primeiro vence!",
+    help: "Vocês dois recebem a mesma imagem, cortada do mesmo jeito. Arraste as peças da bandeja para o tabuleiro; o fantasma e as bordas ajudam como sempre. Quem encaixar todas as peças primeiro vence.",
+  },
   hop: {
     start: "Ache primeiro as peças com um lado reto e monte a moldura!",
     nice: ["Clique! Encaixe perfeito.", "É aí mesmo!", "Encaixou! Boa."],
@@ -241,6 +255,10 @@ const tr: JigStrings = {
   close: "Kapat",
   solved: "Yapboz tamam!",
   solvedBody: "Bütün parçalar yerinde. Başka bir resim?",
+  race: {
+    intro: "İkiniz için aynı resim. Yapbozu ilk bitiren kazanır!",
+    help: "İkiniz de aynı şekilde kesilmiş aynı resmi alırsınız. Parçaları tepsiden tahtaya sürükle; hayalet ve kenarlar her zamanki gibi yardım eder. Bütün parçaları ilk yerleştiren kazanır.",
+  },
   hop: {
     start: "Önce düz kenarlı parçaları bul ve çerçeveyi kur!",
     nice: ["Tık! Tam oturdu.", "İşte yeri burası!", "Şak! Harika."],
@@ -303,6 +321,10 @@ const fr: JigStrings = {
   close: "Fermer",
   solved: "Puzzle terminé !",
   solvedBody: "Toutes les pièces sont en place. Une autre image ?",
+  race: {
+    intro: "La même image pour vous deux. Le premier à finir le puzzle gagne !",
+    help: "Vous avez tous les deux la même image, découpée pareil. Faites glisser les pièces sur le cadre ; le fantôme et les bords aident comme d'habitude. Le premier à poser toutes les pièces gagne.",
+  },
   hop: {
     start: "Cherchez d'abord les pièces à bord droit et faites le cadre !",
     nice: ["Clic ! Parfait.", "C'est sa place !", "Hop, emboîtée !"],
@@ -365,6 +387,10 @@ const de: JigStrings = {
   close: "Schließen",
   solved: "Puzzle fertig!",
   solvedBody: "Alle Teile sind an ihrem Platz. Noch ein Bild?",
+  race: {
+    intro: "Dasselbe Bild für euch beide. Wer zuerst fertig puzzelt, gewinnt!",
+    help: "Ihr bekommt beide dasselbe Bild, gleich zerschnitten. Zieh die Teile aus der Ablage aufs Brett; Geist und Ränder helfen wie immer. Wer zuerst alle Teile gelegt hat, gewinnt.",
+  },
   hop: {
     start: "Such zuerst die Teile mit geradem Rand und bau den Rahmen!",
     nice: ["Klick! Passt genau.", "Genau da gehört es hin!", "Schnapp! Super."],

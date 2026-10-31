@@ -25,6 +25,14 @@ import { jigStrings, type Where } from "./strings";
 import { Table, type DropResult, type Snapshot } from "./table";
 import s from "./jigsaw.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+
+/** The race puzzle as the table hands it out: a picture and a seed for its Medium cut. */
+type RacePub = { pic: string; seed: number; total: number };
 
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
 /** Seconds per piece that earns three stars. */
@@ -88,7 +96,14 @@ function shuffled(n: number, seed: number) {
 export function Jigsaw({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = jigStrings[locale];
-  const [mode, setMode] = useState<Mode>("easy");
+  const o = onlineStrings[locale];
+  const [mode, setMode] = useState<Mode | "race">("easy");
+  const race = mode === "race";
+  const embedded = !!useEmbed();
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  const resend = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [pic, setPic] = useState<Picture>(pictures[0]);
   const [ready, setReady] = useState(false);
   const [status, setStatus] = useState<"ready" | "playing" | "won">("ready");
@@ -115,7 +130,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   const sizeRef = useRef(size);
   sizeRef.current = size;
   const cur = useRef<{
-    mode: Mode;
+    mode: Mode | "race";
     day: string | null;
     pic: string;
     seed: number;
@@ -194,6 +209,160 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     [c, t.hop.start, say, fit],
   );
 
+  /** Race: nothing on the table until the round's picture is handed out; races are never saved. */
+  const blankRace = useCallback(() => {
+    loadId.current++;
+    if (resend.current) clearTimeout(resend.current);
+    cur.current = { ...cur.current, mode: "race" };
+    setMode("race");
+    setEnd(null);
+    setPicker(false);
+    setLesson(null);
+    setStatus("won");
+    setElapsed(0);
+    setMoves(0);
+    setHints(0);
+    setPlaced(0);
+    setTotal(0);
+    setReady(false);
+    setEdges(false);
+    table.current?.setTeach(null);
+    raceRound.current = 0;
+    say("idle", t.race.intro);
+  }, [say, t.race.intro]);
+
+  /** Race: cut the table's picture the Medium way; pieces the table already counts start in place. */
+  const startRace = useCallback(
+    async (pub: RacePub, placedIds: number[], playing: boolean) => {
+      const id = ++loadId.current;
+      const p = pictureById(pub.pic);
+      const [cols, rows] = gridFor("medium", p);
+      cur.current = { mode: "race", day: null, pic: p.id, seed: pub.seed };
+      setPic(p);
+      setStatus(playing ? "playing" : "won");
+      setMoves(0);
+      setHints(0);
+      setGhost(false);
+      setEdges(false);
+      setLesson(null);
+      const img = await loadImage(p.src).catch(() => null);
+      if (!img || id !== loadId.current || !table.current) return;
+      const cut = makeCut(cols, rows, pub.seed);
+      const n = cols * rows;
+      const order = shuffled(n, pub.seed);
+      const done = new Set(placedIds.filter((i) => i >= 0 && i < n));
+      const snap: Snapshot | null = done.size
+        ? {
+            locked: Array.from({ length: n }, (_, i) => done.has(i)),
+            group: new Array(n).fill(0),
+            groups: {},
+            tray: order.filter((i) => !done.has(i)),
+          }
+        : null;
+      table.current.load({ img, aspect: aspectOf(p), cut }, order, snap);
+      table.current.setGhost(false);
+      table.current.setEdgesOnly(false);
+      table.current.setTeach(null);
+      said.current = { frame: false, half: false };
+      setTotal(n);
+      setPlaced(table.current.placed);
+      setReady(true);
+      fit();
+    },
+    [fit],
+  );
+  const beginRef = useRef({ start, blankRace });
+  beginRef.current = { start, blankRace };
+
+  // ---- race: same picture and cut for both; the table counts the pieces each player places --------
+  const onReply = useRef<(d: unknown) => void>(() => {});
+  const tbl = useTable({
+    game: "jigsaw",
+    locale,
+    onNoOpponent: () => {
+      void beginRef.current.start("medium", null);
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === tbl.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => onReply.current(d),
+  });
+  const round = useOnlineRound({
+    table: tbl,
+    locale,
+    game: "jigsaw",
+    active: race,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(tbl, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  const racePlaced = (view?.race?.mine as { placed?: number[] } | undefined)?.placed;
+  /** Race: tell the table which pieces are in place now. */
+  const report = useCallback(() => {
+    const tb = table.current;
+    if (!tb || cur.current.mode !== "race") return;
+    const ids = tb.locked.flatMap((l, i) => (l ? [i] : []));
+    if (ids.length) tbl.send({ t: "race", d: { placed: ids } });
+  }, [tbl]);
+  onReply.current = (d) => {
+    // the table thought that was quicker than hands can place pieces: it counts them a moment later
+    const r = d as { wait?: number };
+    if (!race || typeof r.wait !== "number") return;
+    if (resend.current) clearTimeout(resend.current);
+    resend.current = setTimeout(report, Math.min(10000, Math.max(200, r.wait)));
+  };
+  // a new race round: the table's picture, cut the same way for both
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    setEnd(null);
+    setElapsed(0);
+    void startRace(racePub, racePlaced ?? [], view.status === "playing");
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  // back after a dropped connection: send the pieces placed meanwhile
+  const wasDown = useRef(false);
+  useEffect(() => {
+    if (!tbl.connected) wasDown.current = true;
+    else if (wasDown.current && race) {
+      wasDown.current = false;
+      report();
+    }
+  }, [tbl.connected, race, report]);
+  useEffect(() => {
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  useEffect(() => {
+    if (race && view?.status === "over") {
+      setStatus("won");
+      if (resend.current) clearTimeout(resend.current);
+    }
+  }, [race, view?.status]);
+  // left the table (or it closed): an empty table again for the next opponent
+  useEffect(() => {
+    if (race && tbl.phase !== "live" && raceRound.current !== 0) beginRef.current.blankRace();
+  }, [race, tbl.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+
   // ---- drops: placing, joining, finishing ----
   const onDrop = useRef<(r: DropResult) => void>(() => {});
   onDrop.current = (r: DropResult) => {
@@ -217,8 +386,11 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     if (r.locked.length) {
       sfx.snap();
       haptic(r.locked.length > 1 ? [10, 30, 10] : 10);
+      if (race) report();
       if (nPlaced === tb.count) {
-        finish(nMoves);
+        // a race is decided by the table once it has counted every piece
+        if (race) say("happy", t.hop.last);
+        else finish(nMoves);
         return;
       }
       const edgeIds = Array.from({ length: tb.count }, (_, i) => i).filter(
@@ -241,6 +413,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   };
 
   const finish = (nMoves: number) => {
+    if (mode === "race") return;
     const tb = table.current!;
     setStatus("won");
     store(SAVE, null);
@@ -340,9 +513,13 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     setDailyDone(!!store(`gl-jig-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
-    if (sv && sv.snap && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()))
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      blankRace();
+      void tbl.join(code.toUpperCase());
+    } else if (sv && sv.snap && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()))
       void start(sv.mode, sv.pic, sv);
-    else void start(deep ? "daily" : "easy", null);
+    else if (!new URLSearchParams(window.location.search).get("table")) void start(deep ? "daily" : "easy", null);
     let debug = false;
     try {
       debug = localStorage.getItem("gl-debug") === "1";
@@ -369,19 +546,20 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   }, [size, fit]);
 
   useEffect(() => {
-    if (status !== "playing") return;
+    if (status !== "playing" || race) return;
     const id = setInterval(
       () => !document.hidden && setElapsed((e) => e + 1),
       1000,
     );
     return () => clearInterval(id);
-  }, [status]);
+  }, [status, race]);
 
   // keep the game across visits
   useEffect(() => {
     const tb = table.current;
-    if (!tb || !ready || status !== "playing") return;
+    if (!tb || !ready || status !== "playing" || race) return;
     const { mode: m, day, pic: pid, seed } = cur.current;
+    if (m === "race") return;
     store<Save>(SAVE, {
       mode: m,
       day,
@@ -393,7 +571,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       hints,
       ghost,
     });
-  }, [elapsed, moves, placed, hints, ghost, status, ready]);
+  }, [elapsed, moves, placed, hints, ghost, status, ready, race]);
 
   const toggleGhost = () => {
     const v = !ghost;
@@ -411,7 +589,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   // "Teach me": pick the piece a good puzzler would place next and say why
   const teach = () => {
     const tb = table.current;
-    if (!tb || status === "won" || !ready) return;
+    if (!tb || status === "won" || !ready || race) return;
     unlock();
     const n = tb.count;
     const cols = tb.cols;
@@ -483,8 +661,11 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(tbl, embedded, "race", o.race),
   ];
   const aids = mode !== "hard";
+  /** Race: the pieces stay out of reach (and out of sight) until the countdown is over. */
+  const hideBoard = race && (counting || tbl.phase !== "live" || view?.status === "waiting");
 
   return (
     <GameShell
@@ -492,7 +673,13 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       scene="mahjong"
       modes={modes}
       mode={mode}
-      onMode={(m) => void start(m as Mode, null)}
+      onMode={(m) => {
+        if (race && m !== "race") tbl.leave();
+        if (m === "race") {
+          tbl.setProblem(null);
+          blankRace();
+        } else void start(m as Mode, null);
+      }}
       stats={
         <>
           <Stat label={c.time}>
@@ -505,10 +692,12 @@ export function Jigsaw({ locale }: { locale: Locale }) {
               {placed}/{total}
             </b>
           </Stat>
-          <Stat label={t.moves}>
-            <span aria-hidden="true">↔</span>
-            <b>{moves}</b>
-          </Stat>
+          {!race && (
+            <Stat label={t.moves}>
+              <span aria-hidden="true">↔</span>
+              <b>{moves}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -519,9 +708,15 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       progress={total ? Math.round((placed / total) * 100) : 0}
       end={end}
       lesson={lesson}
-      help={t.help}
+      help={race ? t.race.help : t.help}
       overlay={
-        picker && (
+        race ? (
+          !end && tbl.phase !== "live" ? (
+            <OnlineOverlay table={tbl} locale={locale} game="jigsaw" />
+          ) : !end ? (
+            <RaceCountdown table={tbl} locale={locale} game="jigsaw" />
+          ) : null
+        ) : picker && (
           <div className={s.picker} role="dialog" aria-label={t.pickTitle}>
             <div className={s.pickerCard}>
               <div className={s.pickerHead}>
@@ -557,15 +752,19 @@ export function Jigsaw({ locale }: { locale: Locale }) {
         )
       }
       below={
+        <>
+        {race && <RaceStrip table={tbl} locale={locale} />}
         <div className={`${sh.controls} ${s.controls}`}>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.teach}`}
-            onClick={teach}
-            disabled={status === "won" || !ready}
-          >
-            💡 {c.teachBtn}
-          </button>
+          {!race && (
+            <button
+              type="button"
+              className={`${sh.btn} ${s.teach}`}
+              onClick={teach}
+              disabled={status === "won" || !ready}
+            >
+              💡 {c.teachBtn}
+            </button>
+          )}
           {aids && (
             <button
               type="button"
@@ -588,7 +787,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
               {t.edges}
             </button>
           )}
-          {mode !== "daily" && (
+          {mode !== "daily" && !race && (
             <button
               type="button"
               className={`${sh.btn} ${s.pic}`}
@@ -600,18 +799,29 @@ export function Jigsaw({ locale }: { locale: Locale }) {
             </button>
           )}
         </div>
+        {race && <OnlineBar table={tbl} locale={locale} showTurn={false} />}
+        </>
       }
     >
       <div ref={wrap} className={s.wrap}>
         <canvas
           ref={canvas}
           className={s.table}
+          style={
+            race && !ready
+              ? { visibility: "hidden", position: "absolute" }
+              : hideBoard
+                ? { filter: "blur(10px)", pointerEvents: "none" }
+                : undefined
+          }
+          aria-hidden={hideBoard || undefined}
           tabIndex={0}
           aria-label={`${t.pieces}: ${placed}/${total}`}
           onKeyDown={onKey}
         />
         {!ready && <div className={s.loading} />}
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
