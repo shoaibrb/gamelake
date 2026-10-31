@@ -28,8 +28,12 @@ export type GameArt =
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
-/** Games that have an illustrated cover at /public/covers/<art>.webp. */
-export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>(["minesweeper", "crossword", "sudoku", "chess", "snake", "tictactoe", "wordsearch", "connect4", "solitaire", "spider", "freecell", "mahjong", "2048", "battleship"]);
+/** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
+export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
+  "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
+  "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
+  "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+]);
 
 export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
@@ -40,6 +44,8 @@ export type Game = {
   art: GameArt;
   category: Category;
   daily?: boolean;
+  /** Plays by the classic, original rules (shown as an "Original" badge). */
+  original?: true;
   /** Localized display name. */
   name: Record<Locale, string>;
   /** Localized URL slug, matching the main search term in each language. */
@@ -74,6 +80,7 @@ export const games: Game[] = [
     id: "solitaire",
     art: "solitaire",
     category: "cards",
+    original: true,
     daily: true,
     name: { en: "Solitaire", es: "Solitario", pt: "Paciência", tr: "Solitaire", fr: "Solitaire", de: "Solitär" },
     slug: { en: "solitaire", es: "solitario", pt: "paciencia", tr: "solitaire", fr: "solitaire", de: "solitaer" },
@@ -90,6 +97,7 @@ export const games: Game[] = [
     id: "spider",
     art: "spider",
     category: "cards",
+    original: true,
     name: { en: "Spider Solitaire", es: "Solitario Spider", pt: "Paciência Spider", tr: "Spider Solitaire", fr: "Spider Solitaire", de: "Spider Solitär" },
     slug: { en: "spider-solitaire", es: "solitario-spider", pt: "paciencia-spider", tr: "spider-solitaire", fr: "spider-solitaire", de: "spider-solitaer" },
     blurb: {
@@ -105,6 +113,7 @@ export const games: Game[] = [
     id: "freecell",
     art: "freecell",
     category: "cards",
+    original: true,
     name: { en: "FreeCell", es: "FreeCell (Carta Blanca)", pt: "FreeCell", tr: "FreeCell", fr: "FreeCell", de: "FreeCell" },
     slug: { en: "freecell", es: "solitario-carta-blanca", pt: "freecell", tr: "freecell", fr: "freecell", de: "freecell" },
     blurb: {
@@ -152,6 +161,7 @@ export const games: Game[] = [
     id: "2048",
     art: "2048",
     category: "puzzle",
+    original: true,
     daily: true,
     name: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048" },
     slug: { en: "2048", es: "2048", pt: "2048", tr: "2048", fr: "2048", de: "2048" },
@@ -216,6 +226,7 @@ export const games: Game[] = [
     id: "minesweeper",
     art: "minesweeper",
     category: "puzzle",
+    original: true,
     name: { en: "Minesweeper", es: "Buscaminas", pt: "Campo Minado", tr: "Mayın Tarlası", fr: "Démineur", de: "Minesweeper" },
     slug: { en: "minesweeper", es: "buscaminas", pt: "campo-minado", tr: "mayin-tarlasi", fr: "demineur", de: "minesweeper" },
     blurb: {
@@ -276,6 +287,7 @@ export const games: Game[] = [
     id: "snake",
     art: "snake",
     category: "arcade",
+    original: true,
     name: { en: "Snake", es: "Snake", pt: "Jogo da Cobrinha", tr: "Yılan Oyunu", fr: "Jeu du serpent", de: "Snake" },
     slug: { en: "snake-game", es: "snake", pt: "jogo-da-cobrinha", tr: "yilan-oyunu", fr: "jeu-du-serpent", de: "snake" },
     blurb: {
@@ -291,6 +303,7 @@ export const games: Game[] = [
     id: "bubbleshooter",
     art: "bubbleshooter",
     category: "arcade",
+    original: true,
     daily: true,
     name: { en: "Bubble Shooter", es: "Bubble Shooter", pt: "Bubble Shooter", tr: "Balon Patlatma", fr: "Bubble Shooter", de: "Bubble Shooter" },
     slug: { en: "bubble-shooter", es: "bubble-shooter", pt: "bubble-shooter", tr: "balon-patlatma", fr: "bubble-shooter", de: "bubble-shooter" },

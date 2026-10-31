@@ -275,6 +275,31 @@
   background: var(--splash);
   color: var(--on-splash);
 }
+/* "Original" (classic rules): a small lime ribbon tucked into the bottom-right corner,
+   clear of the Daily badge (top-left) and over the cover's quiet wave band */
+.originalRibbon {
+  position: absolute;
+  bottom: 9px;
+  right: 0;
+  padding: 2px 7px 2px 12px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  background: var(--splash);
+  color: var(--on-splash);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 6px 50%);
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .originalRibbon {
+    bottom: 7px;
+    padding: 1px 6px 1px 10px;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+}
 .cardTitle {
   margin: 10px 4px 0;
   font-size: 15px;
@@ -371,6 +396,25 @@
   text-align: center;
   gap: 12px;
   padding: var(--space-6);
+}
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.originalTag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px 0 15px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--splash);
+  color: var(--on-splash);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7px 50%);
 }
 .gameTitle {
   font-size: clamp(28px, 4vw, 36px);

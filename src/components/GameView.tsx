@@ -209,7 +209,12 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               </CoachProvider>
             </PlayerFrame>
             <div>
-              <h1 className={s.gameTitle}>{game.name[locale]}</h1>
+              <div className={s.titleRow}>
+                <h1 className={s.gameTitle}>{game.name[locale]}</h1>
+                {game.original && (
+                  <span className={s.originalTag}>{t.original}</span>
+                )}
+              </div>
               <p className={s.muted}>
                 {categoryNames[game.category][locale]} · {game.blurb[locale]}
               </p>

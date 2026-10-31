@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>GameLake covers</title>
+<!--
+  Every game cover, drawn as SVG. Open this file in a browser to see them all
+  (rounded, as on the site), or run render.py to write public/covers/<art>.webp.
+-->
+<style>
+@font-face { font-family: Bric; font-weight: 800; src: url(fonts/bricolage-grotesque-latin-800-normal.woff2); }
+body { margin: 0; background: #0a1f2b; color: #eef6ee; font: 700 15px system-ui, sans-serif; }
+#out { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+figure { margin: 0; text-align: center; }
+figure svg.cv { width: 240px; height: 240px; display: block; border-radius: 48px; }
+body.render { background: transparent; }
+body.render #out { display: block; padding: 0; }
+body.render figure svg.cv { width: 720px; height: 720px; border-radius: 0; }
+body.render figcaption { display: none; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="covers.js"></script>
+</body>
+</html>

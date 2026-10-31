@@ -51,6 +51,8 @@ export type Dictionary = {
   seeAll: string;
   playNow: string;
   comingSoon: string;
+  /** Badge for games that follow the classic, original rules (already upper case). */
+  original: string;
   comingSoonBody: string;
   howToPlay: string;
   backToGames: string;
@@ -85,6 +87,7 @@ const en: Dictionary = {
   seeAll: "See all",
   playNow: "Play now",
   comingSoon: "Coming soon",
+  original: "ORIGINAL",
   comingSoonBody: "This game is being built. It will play smoothly on phone and desktop, with no download.",
   howToPlay: "How to play",
   backToGames: "Back to games",
@@ -119,6 +122,7 @@ const es: Dictionary = {
   seeAll: "Ver todos",
   playNow: "Jugar ahora",
   comingSoon: "Muy pronto",
+  original: "ORIGINAL",
   comingSoonBody: "Estamos creando este juego. Funcionará en el móvil y en el ordenador, sin descargas.",
   howToPlay: "Cómo jugar",
   backToGames: "Volver a los juegos",
@@ -153,6 +157,7 @@ const pt: Dictionary = {
   seeAll: "Ver todos",
   playNow: "Jogar agora",
   comingSoon: "Em breve",
+  original: "ORIGINAL",
   comingSoonBody: "Este jogo está sendo criado. Vai rodar no celular e no computador, sem download.",
   howToPlay: "Como jogar",
   backToGames: "Voltar aos jogos",
@@ -187,6 +192,7 @@ const tr: Dictionary = {
   seeAll: "Tümünü gör",
   playNow: "Hemen oyna",
   comingSoon: "Çok yakında",
+  original: "ORİJİNAL",
   comingSoonBody: "Bu oyun hazırlanıyor. Telefonda ve bilgisayarda, indirmeden oynanacak.",
   howToPlay: "Nasıl oynanır",
   backToGames: "Oyunlara dön",
@@ -221,6 +227,7 @@ const fr: Dictionary = {
   seeAll: "Tout voir",
   playNow: "Jouer",
   comingSoon: "Bientôt disponible",
+  original: "ORIGINAL",
   comingSoonBody: "Ce jeu est en préparation. Il fonctionnera sur mobile et sur ordinateur, sans téléchargement.",
   howToPlay: "Comment jouer",
   backToGames: "Retour aux jeux",
@@ -255,6 +262,7 @@ const de: Dictionary = {
   seeAll: "Alle ansehen",
   playNow: "Jetzt spielen",
   comingSoon: "Bald verfügbar",
+  original: "ORIGINAL",
   comingSoonBody: "Dieses Spiel ist in Arbeit. Es läuft auf Handy und Computer, ohne Download.",
   howToPlay: "So wird gespielt",
   backToGames: "Zurück zu den Spielen",
