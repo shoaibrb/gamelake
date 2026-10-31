@@ -27,6 +27,11 @@ import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
 import howToPlayBubbleShooter from "./how-to-play-bubble-shooter";
 import howToPlayWaterSortPuzzle from "./how-to-play-water-sort-puzzle";
 import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
+import howToPlayMahjongSolitaire from "./how-to-play-mahjong-solitaire";
+import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
+import howToPlaySeaBattle from "./how-to-play-sea-battle";
+import seaBattleStrategy from "./sea-battle-strategy";
+import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -97,4 +102,9 @@ export const translations: TranslatedArticle[] = [
   howToPlayBubbleShooter,
   howToPlayWaterSortPuzzle,
   howToDoAJigsawPuzzle,
+  howToPlayMahjongSolitaire,
+  mahjongSolitaireStrategy,
+  howToPlaySeaBattle,
+  seaBattleStrategy,
+  isSudokuGoodForYourBrain,
 ];
