@@ -1,10 +1,39 @@
 /**
  * Online tables: the messages the browser and the table server (tables/ Worker) send each other.
  * Imported by both sides, so keep it free of React and browser APIs.
+ *
+ * Two kinds of table:
+ *  - "turn": players take turns on one shared game (4 in a Row, Chess, Ludo…). The server keeps the
+ *    game state, checks every move and decides the result. Hidden information (ships, hands) stays
+ *    on the server; each seat gets its own view.
+ *  - "race": everyone gets the same puzzle or deal at the same moment. "first" races end when the
+ *    first player finishes; "score" races run on a clock and the best score wins.
  */
 
-export type TableGame = "connect4" | "crossword";
-export const TABLE_GAMES: readonly TableGame[] = ["connect4", "crossword"];
+export type TableKind = "turn" | "race";
+export type GameMeta = {
+  kind: TableKind;
+  /** Seats at the table. A table is created for `seats` players (Ludo can be 2–4). */
+  seats: { min: number; max: number };
+  /** Race: "first" to finish wins, or best "score" when the clock runs out. */
+  race?: "first" | "score";
+  /** Score races: how long the clock runs, seconds. */
+  duration?: number;
+  /** Quick match only pairs players reading the same language (word games). */
+  byLocale?: boolean;
+  /** Seconds per turn (turn games). Default TURN_S. */
+  turnS?: number;
+};
+
+/** Every game that can be played at an online table. */
+export const TABLE_GAMES = {
+  connect4: { kind: "turn", seats: { min: 2, max: 2 } },
+  crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+} satisfies Record<string, GameMeta>;
+
+export type TableGame = keyof typeof TABLE_GAMES;
+export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
+export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
 
 /** Seconds a quick-match player waits for someone before Hop takes the seat. */
 export const WAIT_FOR_PLAYER_S = 20;
@@ -23,61 +52,66 @@ export type SeatInfo = {
   level: number;
   /** false while the player's connection is lost. */
   here: boolean;
+  /** Hop is playing this seat (an empty seat filled when the game started, or a player who left). */
+  bot?: boolean;
 };
 
-/** A crossword with the letters taken out, so the browser can't read the answers. */
-export type RacePuzzle = {
-  rows: number;
-  cols: number;
-  /** true where a letter goes. */
-  open: boolean[];
-  entries: { num: number; dir: "across" | "down"; row: number; col: number; clue: string; cells: number[] }[];
-  numbers: Record<number, number>;
+export type RaceView = {
+  mode: "first" | "score";
+  /** What the race hands every player: a seed, or a puzzle without its answers. */
+  pub: unknown;
+  /** This seat's own race state, when the game keeps one on the server (e.g. Word Guess rows). */
+  mine?: unknown;
+  /** 0–100 per seat. */
+  progress: number[];
+  /** Score per seat (score races), or null. */
+  scores: (number | null)[];
+  /** Finish time in ms per seat ("first" races), or null. */
+  times: (number | null)[];
+  startsAt: number;
+  /** Score races: when the clock stops. */
+  endsAt: number | null;
 };
 
 export type TableView = {
   code: string;
   game: TableGame;
-  /** Which seat (0 or 1) this browser holds. */
-  you: 0 | 1;
-  seats: [SeatInfo | null, SeatInfo | null];
+  /** Which seat this browser holds. */
+  you: number;
+  /** Seats at this table (2 for most games, up to 4 for Ludo). */
+  size: number;
+  seats: (SeatInfo | null)[];
   status: "waiting" | "playing" | "over";
   round: number;
   /** Rounds won so far at this table, per seat. */
-  score: [number, number];
+  score: number[];
   /** Winning seat, or "draw". Set when status is "over". */
-  winner: 0 | 1 | "draw" | null;
-  reason: "line" | "full" | "solved" | "timeout" | "left" | null;
-  rematch: [boolean, boolean];
+  winner: number | "draw" | null;
+  reason: "win" | "draw" | "solved" | "score" | "timeout" | "left" | null;
+  rematch: boolean[];
   /** Server clock (ms) when the view was sent, for countdowns. */
   now: number;
-  // 4 in a Row
-  grid?: number[];
-  turn?: 0 | 1;
-  /** Seat 0 plays disc 1, seat 1 plays disc 2. */
-  last?: number | null;
-  line?: number[] | null;
+  /** Turn games: whose turn it is (null when both act at once, e.g. placing ships). */
+  turn?: number | null;
   turnEnds?: number | null;
-  // crossword race
-  puzzle?: RacePuzzle;
-  startsAt?: number;
-  progress?: [number, number];
-  /** Solve time in ms per seat, once finished. */
-  times?: [number | null, number | null];
+  /** Turn games: the game as this seat may see it (the plug-in's view). */
+  g?: unknown;
+  race?: RaceView;
 };
 
 export type ClientMsg =
-  | { t: "move"; col: number }
-  | { t: "progress"; pct: number }
-  | { t: "solve"; letters: string[] }
+  | { t: "move"; m: unknown }
+  | { t: "race"; d: unknown }
+  | { t: "start" }
   | { t: "emote"; id: number }
   | { t: "rematch" }
   | { t: "leave" };
 
 export type ServerMsg =
   | { t: "state"; view: TableView }
-  | { t: "emote"; seat: 0 | 1; id: number }
-  | { t: "wrong"; cells: number }
+  | { t: "emote"; seat: number; id: number }
+  /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
+  | { t: "reply"; d: unknown }
   | { t: "error"; error: "full" | "gone" | "bad" };
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";

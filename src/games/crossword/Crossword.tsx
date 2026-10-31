@@ -37,13 +37,21 @@ import {
 import s from "./crossword.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
-import { fmtTime, onlineStrings } from "../shared/onlineStrings";
-import type { RacePuzzle } from "../shared/tableProtocol";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { finishVs } from "../shared/vs";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
 type Mode = Difficulty | "daily" | "race";
+
+/** The race grid as the table sends it: no letters. */
+type RacePuzzle = {
+  rows: number;
+  cols: number;
+  open: boolean[];
+  entries: { num: number; dir: Dir; row: number; col: number; clue: string; cells: number[] }[];
+  numbers: Record<number, number>;
+};
 
 /** A race puzzle comes without its letters; "?" marks a square to fill so the grid code works as usual. */
 function fromRace(r: RacePuzzle): Puzzle {
@@ -119,9 +127,7 @@ export function Crossword({ locale }: { locale: Locale }) {
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
-  const recordedRound = useRef(0);
   const sentPct = useRef(-1);
-  const [, tick] = useState(0);
 
   const say = useCallback((m: Mood, t: string) => {
     setMood(m);
@@ -142,13 +148,13 @@ export function Crossword({ locale }: { locale: Locale }) {
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
-    onWrong: (n) => {
+    onReply: (d) => {
+      const n = (d as { wrong?: number }).wrong ?? 0;
       say("nervous", o.wrong(n));
       sfx.unflag();
       haptic([30, 30, 30]);
     },
   });
-  const view = race ? table.view : null;
 
   const begin = useCallback(
     (m: Mode) => {
@@ -158,7 +164,6 @@ export function Crossword({ locale }: { locale: Locale }) {
         setEnd(null);
         setStatus("won");
         raceRound.current = 0;
-        recordedRound.current = 0;
         say("idle", o.raceIntro);
         return;
       }
@@ -224,12 +229,25 @@ export function Crossword({ locale }: { locale: Locale }) {
   }, [status, puzzle, race]);
 
   // ---- race: the table hands out the puzzle and keeps the clock -----------------------------------
-  const startsAt = view?.startsAt ? table.local(view.startsAt) : 0;
-  const counting = race && view?.status === "playing" && Date.now() < startsAt;
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "crossword",
+    active: race,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePuzzle | undefined;
   useEffect(() => {
-    if (!race || !view?.puzzle || view.round === raceRound.current) return;
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
     raceRound.current = view.round;
-    const p = fromRace(view.puzzle);
+    const p = fromRace(racePub);
     setPuzzle(p);
     setInput(p.solution.map(() => ""));
     setCursor(p.entries[0].cells[0]);
@@ -238,20 +256,17 @@ export function Crossword({ locale }: { locale: Locale }) {
     setRevealed(new Set());
     setDone(new Set());
     setElapsed(0);
-    setEnd(null);
     sentPct.current = -1;
     setStatus(view.status === "playing" ? "playing" : "won");
     say("think", o.getReady);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, view?.round, view?.puzzle]);
+  }, [race, view?.round, racePub]);
   useEffect(() => {
-    if (!race || view?.status !== "playing") return;
-    const id = setInterval(() => {
-      tick((n) => n + 1);
-      if (startsAt && Date.now() >= startsAt) setElapsed(Math.floor((Date.now() - startsAt) / 1000));
-    }, 250);
-    return () => clearInterval(id);
-  }, [race, view?.status, startsAt]);
+    if (race && clock.running) setElapsed(clock.elapsed);
+  }, [race, clock.running, clock.elapsed]);
+  useEffect(() => {
+    if (race && view?.status === "over") setStatus("won");
+  }, [race, view?.status]);
   const wasCounting = useRef(false);
   useEffect(() => {
     if (wasCounting.current && !counting && race && view?.status === "playing") {
@@ -260,71 +275,6 @@ export function Crossword({ locale }: { locale: Locale }) {
     }
     wasCounting.current = counting;
   }, [counting, race, view?.status, say, o.go]);
-
-  // the race finished: record it once and show the result
-  useEffect(() => {
-    if (!race || !view || view.status !== "over" || view.round === 0 || recordedRound.current === view.round) return;
-    recordedRound.current = view.round;
-    setStatus("won");
-    const them = view.seats[view.you === 0 ? 1 : 0];
-    const name = them?.name ?? "";
-    const result: "won" | "lost" | "draw" = view.winner === "draw" ? "draw" : view.winner === view.you ? "won" : "lost";
-    const r = finishVs("crossword", "online", result, profile);
-    setProfile(r.profile);
-    const winTime = view.winner !== "draw" && view.winner !== null ? view.times?.[view.winner] : null;
-    const why =
-      view.reason === "left"
-        ? result === "won" ? o.left(name) : ""
-        : winTime != null
-          ? result === "won" ? o.youSolved(fmtTime(winTime)) : o.theySolved(name, fmtTime(winTime))
-          : "";
-    if (result === "won") {
-      setTimeout(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
-      }, 300);
-      say("win", why || o.youWin);
-    } else {
-      sfx.boom();
-      say("lost", why || o.theyWin(name));
-    }
-    const gone = view.reason === "left";
-    setTimeout(
-      () =>
-        setEnd({
-          result,
-          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(name) : x.solved,
-          body: why || o.raceBody,
-          cells: [
-            { label: o.tableScore, value: `${view.score[view.you]}–${view.score[view.you === 0 ? 1 : 0]}` },
-            { label: c.time, value: winTime != null ? fmtTime(winTime) : "—" },
-          ],
-          xp: r.xp,
-          hats: r.hats,
-          leveled: r.leveled,
-          primary: gone
-            ? { label: o.quickMatch, onClick: () => { setEnd(null); table.leave(); void table.quickMatch(); } }
-            : {
-                label: o.rematch,
-                onClick: () => {
-                  setEnd(null);
-                  table.send({ t: "rematch" });
-                  say("think", o.rematchWaiting(name));
-                },
-              },
-          secondary: { label: o.leave, onClick: () => { setEnd(null); table.leave(); say("idle", o.raceIntro); } },
-        }),
-      1200,
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, view?.status, view?.round]);
-  useEffect(() => {
-    if (!race || !view || view.status !== "over") return;
-    const other = view.you === 0 ? 1 : 0;
-    if (view.rematch[other] && !view.rematch[view.you]) say("happy", o.wantsRematch(view.seats[other]?.name ?? ""));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, view?.rematch?.[0], view?.rematch?.[1]]);
 
   useEffect(() => {
     if (status !== "playing" || !puzzle || race) return;
@@ -438,9 +388,9 @@ export function Crossword({ locale }: { locale: Locale }) {
       const pct = Math.round((puzzle.solution.filter((v, i) => v !== null && next[i]).length / open) * 100);
       if (pct !== sentPct.current) {
         sentPct.current = pct;
-        table.send({ t: "progress", pct: Math.min(pct, 99) });
+        table.send({ t: "race", d: { pct: Math.min(pct, 99) } });
       }
-      if (pct === 100) table.send({ t: "solve", letters: next });
+      if (pct === 100) table.send({ t: "race", d: { letters: next } });
       return;
     }
     // newly completed, correct words get a splash
@@ -605,10 +555,8 @@ export function Crossword({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
-    ...(table.available && !embedded ? [{ id: "race", label: o.race }] : []),
+    ...onlineMode(table, embedded, "race", o.race),
   ];
-  const them = view ? view.seats[view.you === 0 ? 1 : 0] : null;
-  const theirPct = view?.progress?.[view.you === 0 ? 1 : 0] ?? 0;
   const hideGrid = race && (counting || table.phase !== "live");
 
   return (
@@ -647,33 +595,15 @@ export function Crossword({ locale }: { locale: Locale }) {
       overlay={
         race && !end ? (
           table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} race />
-          ) : counting ? (
-            <div className={s.countdown} role="status">
-              <span>{o.getReady}</span>
-              <b>{Math.max(1, Math.ceil((startsAt - Date.now()) / 1000))}</b>
-            </div>
-          ) : undefined
+            <OnlineOverlay table={table} locale={locale} game="crossword" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="crossword" />
+          )
         ) : undefined
       }
       below={
         <div className={s.below}>
-          {race && table.phase === "live" && (
-            <div className={s.raceBars}>
-              <div>
-                <span>{o.you}</span>
-                <span className={s.raceBar}>
-                  <span style={{ width: `${Math.round((filled / total) * 100)}%` }} />
-                </span>
-              </div>
-              <div>
-                <span>{them?.name ?? "…"}</span>
-                <span className={`${s.raceBar} ${s.raceThem}`}>
-                  <span style={{ width: `${theirPct}%` }} />
-                </span>
-              </div>
-            </div>
-          )}
+          {race && <RaceStrip table={table} locale={locale} />}
           <div className={s.clueBar} style={hideGrid ? { visibility: "hidden" } : undefined}>
             <button
               type="button"
@@ -764,7 +694,7 @@ export function Crossword({ locale }: { locale: Locale }) {
               {c.newGame}
             </button>
           </div>}
-          {race && <OnlineBar table={table} locale={locale} myColor="#C8F53B" theirColor="#FF8A57" showTurn={false} />}
+          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           <div className={s.lists} style={hideGrid ? { visibility: "hidden" } : undefined}>
             {(["across", "down"] as Dir[]).map((d) => (
               <div key={d}>

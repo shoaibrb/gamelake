@@ -13,6 +13,7 @@ import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import { at, botMove, COLS, dropRow, empty, full, ROWS, winLine, type Disc, type Grid } from "./engine";
 import s from "./connect4.module.css";
@@ -20,9 +21,6 @@ import s from "./connect4.module.css";
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
 }
-
-/** Let the last disc land (and a "left"/"timeout" notice be read) before the end card covers the board. */
-const reasonDelay = (r: string | null) => (r === "line" ? 1500 : 600);
 
 export function Connect4({ locale }: { locale: Locale }) {
   const c = chrome(locale);
@@ -48,7 +46,6 @@ export function Connect4({ locale }: { locale: Locale }) {
   const board = useRef<HTMLDivElement>(null);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const recordedRound = useRef(0);
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
@@ -71,7 +68,6 @@ export function Connect4({ locale }: { locale: Locale }) {
     },
   });
   const online = mode === "online";
-  const view = online ? table.view : null;
 
   useEffect(() => {
     setProfile(loadProfile());
@@ -191,7 +187,7 @@ export function Connect4({ locale }: { locale: Locale }) {
   const tap = (col: number) => {
     unlock();
     if (online) {
-      if (canPlay && view?.grid && dropRow(view.grid as Grid, col) >= 0) table.send({ t: "move", col });
+      if (canPlay && dropRow(shown, col) >= 0) table.send({ t: "move", m: { col } });
       return;
     }
     if (over || dropRow(grid, col) < 0) return;
@@ -220,25 +216,39 @@ export function Connect4({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: v.twoPlayer },
-    ...(table.available && !embedded ? [{ id: "online" as const, label: o.online }] : []),
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
 
   // ---- online: the table server owns the board --------------------------------------------------
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "connect4",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("connect4-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const g = view?.g as { grid: number[]; last: number | null; line: number[] | null } | undefined;
   const myDisc: Disc = view?.you === 1 ? 2 : 1;
-  const them = view ? view.seats[view.you === 0 ? 1 : 0] : null;
-  // a table that hasn't started yet has no board: show an empty one
-  const shown: Grid = online ? (view?.grid?.length === ROWS * COLS ? (view.grid as Grid) : empty()) : grid;
-  const shownLast = online ? (view?.last ?? null) : last;
-  const shownLine = online ? (view?.line ?? null) : line;
+  const shown: Grid = online ? (g?.grid?.length === ROWS * COLS ? (g.grid as Grid) : empty()) : grid;
+  const shownLast = online ? (g?.last ?? null) : last;
+  const shownLine = online ? (g?.line ?? null) : line;
   const onlineTurn: Disc = view?.turn === 1 ? 2 : 1;
 
   // a new disc arrived from the server: splash + sound where it lands
   const seenLast = useRef<number | null>(null);
   useEffect(() => {
-    if (!online || view?.last == null || view.last === seenLast.current) return;
-    seenLast.current = view.last;
-    const i = view.last;
-    const who = view.grid?.[i] ?? 1;
+    if (!online || g?.last == null || g.last === seenLast.current) return;
+    seenLast.current = g.last;
+    const i = g.last;
+    const who = g.grid[i] ?? 1;
     const r = Math.floor(i / COLS);
     setTimeout(() => {
       const pt = pointOf(i);
@@ -247,87 +257,13 @@ export function Connect4({ locale }: { locale: Locale }) {
       haptic(12);
     }, 120 + r * 45);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.last, view?.round]);
-
-  // Hop narrates the online game
-  useEffect(() => {
-    if (!online || !view || table.phase !== "live") return;
-    const name = them?.name ?? "";
-    if (view.status === "playing") {
-      if (view.turn === view.you) say("idle", v.yourTurn);
-      else say("think", o.theirTurn(name));
-    } else if (view.status === "over" && view.rematch[view.you === 0 ? 1 : 0] && !view.rematch[view.you]) say("happy", o.wantsRematch(name));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.status, view?.turn, view?.rematch?.[0], view?.rematch?.[1], table.phase]);
-
-  // a round finished at the table: record it once and show the end card
-  useEffect(() => {
-    if (!online || !view || view.status !== "over" || view.round === 0 || recordedRound.current === view.round) return;
-    recordedRound.current = view.round;
-    const name = them?.name ?? "";
-    const result: "won" | "lost" | "draw" = view.winner === "draw" ? "draw" : view.winner === view.you ? "won" : "lost";
-    const r = finishVs("connect4", "online", result, profile);
-    setProfile(r.profile);
-    setTally(r.tally);
-    if (result === "won") {
-      setTimeout(() => {
-        sfx.win();
-        haptic([20, 40, 20, 40, 60]);
-        particles.current?.fireworks();
-      }, 380);
-    } else if (result === "lost") {
-      sfx.boom();
-      haptic([60, 40, 120]);
-    }
-    const why =
-      view.reason === "left"
-        ? result === "won" ? o.left(name) : ""
-        : view.reason === "timeout"
-          ? result === "won" ? o.timedOut(name) : o.youTimedOut
-          : "";
-    say(result === "won" ? "happy" : result === "lost" ? "lost" : "think", why || (result === "won" ? o.youWin : result === "lost" ? o.theyWin(name) : v.draw));
-    const gone = view.reason === "left";
-    setTimeout(
-      () =>
-        setEnd({
-          result,
-          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(name) : v.draw,
-          body: why || (result === "won" ? v.winBody : result === "lost" ? v.loseBody : v.drawBody),
-          cells: [
-            { label: o.tableScore, value: `${view.score[view.you]}–${view.score[view.you === 0 ? 1 : 0]}` },
-            { label: v.wins, value: String(r.tally.w) },
-            { label: v.losses, value: String(r.tally.l) },
-          ],
-          xp: r.xp,
-          hats: r.hats,
-          leveled: r.leveled,
-          primary: gone
-            ? { label: o.quickMatch, onClick: () => { setEnd(null); table.leave(); void table.quickMatch(); } }
-            : {
-                label: o.rematch,
-                onClick: () => {
-                  setEnd(null);
-                  table.send({ t: "rematch" });
-                  say("think", o.rematchWaiting(name));
-                },
-              },
-          secondary: { label: o.leave, onClick: () => { setEnd(null); table.leave(); say("idle", o.pickTitle); } },
-        }),
-      reasonDelay(view.reason),
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [online, view?.status, view?.round]);
-
-  // a new round started (rematch): clear the end card
-  useEffect(() => {
-    if (online && view?.status === "playing") setEnd(null);
-  }, [online, view?.status, view?.round]);
+  }, [online, g?.last, view?.round]);
 
   const turnLabel = online
-    ? view?.status === "playing" ? (view.turn === view.you ? v.yourTurn : o.theirTurn(them?.name ?? "")) : ""
+    ? view?.status === "playing" ? (view.turn === view.you ? v.yourTurn : o.theirTurn(round.nameOf(view.turn))) : ""
     : over ? "" : mode === "2p" ? (turn === 1 ? v.p1Turn : v.p2Turn) : turn === 1 ? v.yourTurn : v.hopTurn;
   const canPlay = online
-    ? table.phase === "live" && view?.status === "playing" && view.turn === view.you && table.connected
+    ? round.myTurn
     : !over && (mode === "2p" || turn === 1);
   const dotDisc: Disc = online ? onlineTurn : turn;
   const ghostDisc: Disc = online ? myDisc : turn;
@@ -364,10 +300,10 @@ export function Connect4({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={x.help}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} /> : undefined}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="connect4" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} myColor={myDisc === 1 ? "#C8F53B" : "#FF8A57"} theirColor={myDisc === 1 ? "#FF8A57" : "#C8F53B"} />
+          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
         ) : undefined
       }
     >

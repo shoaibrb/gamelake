@@ -46,11 +46,12 @@ type Opts = {
   locale: Locale;
   /** Quick match found nobody in time: the game should hand the seat to Hop. */
   onNoOpponent?: () => void;
-  onEmote?: (seat: 0 | 1, id: number) => void;
-  onWrong?: (cells: number) => void;
+  onEmote?: (seat: number, id: number) => void;
+  /** A private reply from the table (e.g. how many letters are wrong, Word Guess marks). */
+  onReply?: (d: unknown) => void;
 };
 
-export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts) {
+export function useTable({ game, locale, onNoOpponent, onEmote, onReply }: Opts) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const [phase, setPhase] = useState<TablePhase>("idle");
   const [view, setView] = useState<TableView | null>(null);
@@ -69,8 +70,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const waitTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const quick = useRef(false);
-  const cb = useRef({ onNoOpponent, onEmote, onWrong });
-  cb.current = { onNoOpponent, onEmote, onWrong };
+  const cb = useRef({ onNoOpponent, onEmote, onReply });
+  cb.current = { onNoOpponent, onEmote, onReply };
 
   useEffect(() => {
     let off = false;
@@ -144,13 +145,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
         if (m.t === "state") {
           skew.current = Date.now() - m.view.now;
           setView(m.view);
-          const both = !!(m.view.seats[0] && m.view.seats[1]);
-          if (both || m.view.status !== "waiting") {
+          if (m.view.status !== "waiting") {
             stopWaitTimer();
             setPhase("live");
           } else setPhase("waiting");
         } else if (m.t === "emote") cb.current.onEmote?.(m.seat, m.id);
-        else if (m.t === "wrong") cb.current.onWrong?.(m.cells);
+        else if (m.t === "reply") cb.current.onReply?.(m.d);
         else if (m.t === "error") {
           wanted.current = false;
           setProblem(m.error === "full" ? "full" : "gone");
@@ -172,11 +172,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
   );
 
   const sitDown = useCallback(
-    async (path: "match" | "new") => {
+    async (path: "match" | "new", size?: number) => {
       setProblem(null);
       setPhase("searching");
       try {
-        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale });
+        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size });
         quick.current = path === "match";
         connect(r.code);
         if (path === "new") {
@@ -207,7 +207,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
   );
 
   const quickMatch = useCallback(() => sitDown("match"), [sitDown]);
-  const invite = useCallback(() => sitDown("new"), [sitDown]);
+  /** A private table for friends; `size` seats for games that allow more than two. */
+  const invite = useCallback((size?: number) => sitDown("new", size), [sitDown]);
 
   /** Open a table from an invite link (?table=CODE). Returns false if the code isn't for this game. */
   const join = useCallback(
@@ -255,12 +256,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
     };
   }, [close]);
 
-  const inviteUrl = code ? (() => {
-    const u = new URL(window.location.href);
-    u.searchParams.set("table", code);
-    u.hash = "";
-    return u.toString();
-  })() : null;
+  // invites go through /t/<code>, whose link preview names the host and the game
+  const inviteUrl = code ? `${window.location.origin}/t/${code}` : null;
 
   /** Server time converted to this device's clock. */
   const local = useCallback((serverMs: number) => serverMs + skew.current, []);
@@ -280,6 +277,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onWrong }: Opts)
     join,
     leave: reset,
     send,
+    /** Host: start a bigger table now, with Hop in the empty seats. */
+    start: () => send({ t: "start" }),
     local,
   };
 }

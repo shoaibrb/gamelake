@@ -1,0 +1,168 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { Locale } from "@/lib/i18n";
+import type { EndCard } from "./GameShell";
+import type { Mood } from "./Mascot";
+import { fmtTime, onlineStrings } from "./onlineStrings";
+import type { Profile } from "./profile";
+import { haptic, sfx } from "./sfx";
+import type { TableApi } from "./useTable";
+import { finishVs } from "./vs";
+
+type Opts = {
+  table: TableApi;
+  locale: Locale;
+  /** Game id, for the profile and the tally ("connect4" → connect4-online). */
+  game: string;
+  /** Online or race mode is on. */
+  active: boolean;
+  profile: Profile | null;
+  setProfile: (p: Profile) => void;
+  setEnd: (e: EndCard | null) => void;
+  say: (m: Mood, text: string) => void;
+  /** Fireworks for a win (the game's own particles). */
+  fireworks?: () => void;
+  /** Hop narrates whose turn it is (turn games). Default true. */
+  narrate?: boolean;
+};
+
+/**
+ * Everything every online game does the same way: Hop says whose turn it is, a finished round is
+ * recorded once and gets an end card with Rematch / Leave, a rematch request is announced, and a new
+ * round clears the card. Returns who's who at the table.
+ */
+export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true }: Opts) {
+  const o = onlineStrings[locale];
+  const v = active ? table.view : null;
+  const recorded = useRef(0);
+  const nameOf = (i: number | null | undefined) => {
+    if (i === null || i === undefined || !v) return "";
+    const p = v.seats[i];
+    return p?.bot ? o.hop : (p?.name ?? "");
+  };
+  const others = v ? v.seats.map((_, i) => i).filter((i) => i !== v.you) : [];
+  const them = v && others.length === 1 ? v.seats[others[0]] : null;
+
+  // Hop narrates
+  useEffect(() => {
+    if (!v || table.phase !== "live") return;
+    if (v.status === "playing" && narrate && !v.race) {
+      if (v.turn === v.you) say("idle", o.yourTurn);
+      else if (v.turn !== null && v.turn !== undefined) say("think", o.theirTurn(nameOf(v.turn)));
+    } else if (v.status === "over") {
+      const asked = others.find((i) => v.rematch[i]);
+      if (asked !== undefined && !v.rematch[v.you]) say("happy", o.wantsRematch(nameOf(asked)));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, v?.status, v?.turn, v?.rematch?.join(), table.phase]);
+
+  // a round finished: record it once and show the end card
+  useEffect(() => {
+    if (!v || v.status !== "over" || v.round === 0 || recorded.current === v.round) return;
+    recorded.current = v.round;
+    const w = v.winner;
+    const result: "won" | "lost" | "draw" = w === "draw" || w === null ? "draw" : w === v.you ? "won" : "lost";
+    const r = finishVs(game, "online", result, profile);
+    setProfile(r.profile);
+    const wname = typeof w === "number" ? nameOf(w) : "";
+    const race = v.race;
+    const solveTime = typeof w === "number" ? race?.times?.[w] : null;
+    const myScore = race?.scores?.[v.you] ?? null;
+    const winScore = typeof w === "number" ? (race?.scores?.[w] ?? null) : null;
+    const leaver = v.seats.findIndex((p, i) => i !== v.you && p && !p.here && !p.bot);
+    let why = "";
+    if (v.reason === "left") why = result === "won" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
+    else if (v.reason === "timeout") why = result === "won" ? o.timedOut(nameOf(others[0])) : result === "lost" ? o.youTimedOut : "";
+    else if (v.reason === "solved" && solveTime != null) why = result === "won" ? o.youSolved(fmtTime(solveTime)) : o.theySolved(wname, fmtTime(solveTime));
+    else if (v.reason === "score" && winScore != null) why = result === "won" ? o.youWinScore(winScore) : result === "lost" ? o.theyWinScore(wname, winScore) : "";
+
+    if (result === "won") {
+      setTimeout(() => {
+        sfx.win();
+        haptic([20, 40, 20, 40, 60]);
+        fireworks?.();
+      }, 380);
+      say("lost", why || o.youWin);
+    } else if (result === "lost") {
+      sfx.boom();
+      haptic([60, 40, 120]);
+      say("win", why || o.theyWin(wname));
+    } else say("think", why || o.tableScore);
+
+    const cells: EndCard["cells"] = [
+      {
+        label: o.tableScore,
+        value: v.size === 2 ? `${v.score[v.you]}–${v.score[others[0]]}` : v.score.join("–"),
+      },
+    ];
+    if (race?.mode === "score" && myScore !== null) cells.push({ label: o.yourScore, value: myScore.toLocaleString(locale) });
+    if (race?.mode === "first" && solveTime != null) cells.push({ label: "⏱", value: fmtTime(solveTime) });
+    const gone = v.reason === "left" && v.size === 2;
+    setTimeout(
+      () =>
+        setEnd({
+          result,
+          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || o.tableScore,
+          body: why || o.raceBody,
+          cells,
+          xp: r.xp,
+          hats: r.hats,
+          leveled: r.leveled,
+          primary: gone
+            ? {
+                label: o.quickMatch,
+                onClick: () => {
+                  setEnd(null);
+                  table.leave();
+                  void table.quickMatch();
+                },
+              }
+            : {
+                label: o.rematch,
+                onClick: () => {
+                  setEnd(null);
+                  table.send({ t: "rematch" });
+                  say("think", o.rematchWaiting(nameOf(others[0])));
+                },
+              },
+          secondary: {
+            label: o.leave,
+            onClick: () => {
+              setEnd(null);
+              table.leave();
+              say("idle", race ? o.raceIntro : o.pickTitle);
+            },
+          },
+        }),
+      v.reason === "win" ? 1500 : 900,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, v?.status, v?.round]);
+
+  // a new round started (rematch): clear the end card
+  useEffect(() => {
+    if (v?.status === "playing") setEnd(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active, v?.status, v?.round]);
+
+  // leaving online mode resets what's been recorded, so a later table starts fresh
+  useEffect(() => {
+    if (!active) recorded.current = 0;
+  }, [active]);
+
+  return {
+    view: v,
+    /** The single opponent at a two-seat table. */
+    them,
+    nameOf,
+    myTurn: !!v && v.status === "playing" && v.turn === v.you && table.connected,
+    /** Can act now (turn games: your turn, or everyone acts at once and you're still due). */
+    live: !!v && table.phase === "live" && v.status === "playing" && table.connected,
+  };
+}
+
+/** Pick the mode list entry for online play, if the table server is on and this isn't an embed. */
+export function onlineMode(table: TableApi, embedded: boolean, id: string, label: string) {
+  return table.available && !embedded ? [{ id, label }] : [];
+}

@@ -460,6 +460,12 @@
   border-radius: var(--radius-xl);
   padding: var(--space-4);
 }
+@media (max-width: 640px) {
+  /* the embed and full-screen buttons sit on the top edge: start the game below them */
+  .player:not(.playerFull) {
+    padding-top: calc(var(--space-4) + 18px);
+  }
+}
 /* full-screen switch, sitting on the player's top-right corner */
 .fullBtn {
   position: absolute;

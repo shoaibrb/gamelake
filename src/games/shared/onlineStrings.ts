@@ -22,6 +22,7 @@ export type OnlineStrings = {
   cancel: string;
   joining: string;
   you: string;
+  yourTurn: string;
   theirTurn: (name: string) => string;
   secs: (n: number) => string;
   away: (name: string) => string;
@@ -50,6 +51,19 @@ export type OnlineStrings = {
   youSolved: (time: string) => string;
   theySolved: (name: string, time: string) => string;
   raceBody: string;
+  // bigger tables and score races
+  seatsTitle: string;
+  players: (n: number) => string;
+  atTable: (n: number, of: number) => string;
+  startNow: string;
+  hop: string;
+  scoreRace: (min: number) => string;
+  timeLeft: string;
+  points: (n: number) => string;
+  youWinScore: (n: number) => string;
+  theyWinScore: (name: string, n: number) => string;
+  yourScore: string;
+  gameOverWait: string;
 };
 
 export const onlineStrings: Record<Locale, OnlineStrings> = {
@@ -75,6 +89,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Cancel",
     joining: "Joining the table…",
     you: "You",
+    yourTurn: "Your turn",
     theirTurn: (n) => `${n}'s turn`,
     secs: (n) => `${n}s`,
     away: (n) => `${n} lost connection. Waiting for them to come back…`,
@@ -102,6 +117,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `You finished first in ${t}!`,
     theySolved: (n, t) => `${n} finished first in ${t}.`,
     raceBody: "Fast fingers, sharp mind. Race again?",
+    seatsTitle: "How many players?",
+    players: (n) => `${n} players`,
+    atTable: (n, of) => `${n} of ${of} at the table`,
+    startNow: "Start now with Hop",
+    hop: "Hop",
+    scoreRace: (m) => `Same game for everyone. Best score after ${m} minutes wins.`,
+    timeLeft: "Time left",
+    points: (n) => `${n.toLocaleString("en")} pts`,
+    youWinScore: (n) => `You win with ${n.toLocaleString("en")}!`,
+    theyWinScore: (name, n) => `${name} wins with ${n.toLocaleString("en")}.`,
+    yourScore: "Your score",
+    gameOverWait: "Your game's over. Waiting for the clock…",
   },
   es: {
     online: "En línea",
@@ -125,6 +152,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Cancelar",
     joining: "Entrando a la mesa…",
     you: "Tú",
+    yourTurn: "Tu turno",
     theirTurn: (n) => `Turno de ${n}`,
     secs: (n) => `${n} s`,
     away: (n) => `${n} perdió la conexión. Esperando a que vuelva…`,
@@ -152,6 +180,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `¡Terminaste primero en ${t}!`,
     theySolved: (n, t) => `${n} terminó primero en ${t}.`,
     raceBody: "Dedos rápidos, mente ágil. ¿Otra carrera?",
+    seatsTitle: "¿Cuántos jugadores?",
+    players: (n) => `${n} jugadores`,
+    atTable: (n, of) => `${n} de ${of} en la mesa`,
+    startNow: "Empezar ya con Hop",
+    hop: "Hop",
+    scoreRace: (m) => `El mismo juego para todos. Gana la mejor puntuación en ${m} minutos.`,
+    timeLeft: "Tiempo",
+    points: (n) => `${n.toLocaleString("es")} pts`,
+    youWinScore: (n) => `¡Ganaste con ${n.toLocaleString("es")}!`,
+    theyWinScore: (name, n) => `${name} gana con ${n.toLocaleString("es")}.`,
+    yourScore: "Tu puntuación",
+    gameOverWait: "Tu partida terminó. Esperando al reloj…",
   },
   pt: {
     online: "Online",
@@ -175,6 +215,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Cancelar",
     joining: "Entrando na mesa…",
     you: "Você",
+    yourTurn: "Sua vez",
     theirTurn: (n) => `Vez de ${n}`,
     secs: (n) => `${n} s`,
     away: (n) => `${n} perdeu a conexão. Esperando voltar…`,
@@ -202,6 +243,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `Você terminou primeiro em ${t}!`,
     theySolved: (n, t) => `${n} terminou primeiro em ${t}.`,
     raceBody: "Dedos rápidos, mente afiada. Outra corrida?",
+    seatsTitle: "Quantos jogadores?",
+    players: (n) => `${n} jogadores`,
+    atTable: (n, of) => `${n} de ${of} na mesa`,
+    startNow: "Começar já com o Hop",
+    hop: "Hop",
+    scoreRace: (m) => `O mesmo jogo para todos. Vence a melhor pontuação em ${m} minutos.`,
+    timeLeft: "Tempo",
+    points: (n) => `${n.toLocaleString("pt")} pts`,
+    youWinScore: (n) => `Você venceu com ${n.toLocaleString("pt")}!`,
+    theyWinScore: (name, n) => `${name} venceu com ${n.toLocaleString("pt")}.`,
+    yourScore: "Sua pontuação",
+    gameOverWait: "Sua partida acabou. Esperando o relógio…",
   },
   tr: {
     online: "Çevrimiçi",
@@ -225,6 +278,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Vazgeç",
     joining: "Masaya katılınıyor…",
     you: "Sen",
+    yourTurn: "Sıra sende",
     theirTurn: (n) => `Sıra ${n} adlı oyuncuda`,
     secs: (n) => `${n} sn`,
     away: (n) => `${n} bağlantısını kaybetti. Geri dönmesi bekleniyor…`,
@@ -252,6 +306,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `İlk sen bitirdin: ${t}!`,
     theySolved: (n, t) => `İlk ${n} bitirdi: ${t}.`,
     raceBody: "Hızlı parmaklar, keskin zihin. Bir yarış daha?",
+    seatsTitle: "Kaç oyuncu?",
+    players: (n) => `${n} oyuncu`,
+    atTable: (n, of) => `Masada ${of} kişiden ${n}`,
+    startNow: "Hop ile hemen başla",
+    hop: "Hop",
+    scoreRace: (m) => `Herkese aynı oyun. ${m} dakika sonunda en yüksek puan kazanır.`,
+    timeLeft: "Kalan süre",
+    points: (n) => `${n.toLocaleString("tr")} puan`,
+    youWinScore: (n) => `${n.toLocaleString("tr")} puanla kazandın!`,
+    theyWinScore: (name, n) => `${name} ${n.toLocaleString("tr")} puanla kazandı.`,
+    yourScore: "Puanın",
+    gameOverWait: "Oyunun bitti. Süre doluyor…",
   },
   fr: {
     online: "En ligne",
@@ -275,6 +341,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Annuler",
     joining: "Connexion à la table…",
     you: "Vous",
+    yourTurn: "À vous",
     theirTurn: (n) => `Au tour de ${n}`,
     secs: (n) => `${n} s`,
     away: (n) => `${n} a perdu la connexion. On attend son retour…`,
@@ -302,6 +369,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `Vous avez fini le premier en ${t} !`,
     theySolved: (n, t) => `${n} a fini le premier en ${t}.`,
     raceBody: "Doigts rapides, esprit vif. Une autre course ?",
+    seatsTitle: "Combien de joueurs ?",
+    players: (n) => `${n} joueurs`,
+    atTable: (n, of) => `${n} sur ${of} à la table`,
+    startNow: "Commencer avec Hop",
+    hop: "Hop",
+    scoreRace: (m) => `Le même jeu pour tous. Le meilleur score après ${m} minutes gagne.`,
+    timeLeft: "Temps restant",
+    points: (n) => `${n.toLocaleString("fr")} pts`,
+    youWinScore: (n) => `Vous gagnez avec ${n.toLocaleString("fr")} !`,
+    theyWinScore: (name, n) => `${name} gagne avec ${n.toLocaleString("fr")}.`,
+    yourScore: "Votre score",
+    gameOverWait: "Votre partie est finie. On attend la fin du chrono…",
   },
   de: {
     online: "Online",
@@ -325,6 +404,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     cancel: "Abbrechen",
     joining: "Trete dem Tisch bei…",
     you: "Du",
+    yourTurn: "Du bist dran",
     theirTurn: (n) => `${n} ist dran`,
     secs: (n) => `${n} s`,
     away: (n) => `${n} hat die Verbindung verloren. Warte auf Rückkehr…`,
@@ -352,6 +432,18 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     youSolved: (t) => `Du warst zuerst fertig: ${t}!`,
     theySolved: (n, t) => `${n} war zuerst fertig: ${t}.`,
     raceBody: "Schnelle Finger, kluger Kopf. Noch ein Wettlauf?",
+    seatsTitle: "Wie viele Spieler?",
+    players: (n) => `${n} Spieler`,
+    atTable: (n, of) => `${n} von ${of} am Tisch`,
+    startNow: "Jetzt mit Hop starten",
+    hop: "Hop",
+    scoreRace: (m) => `Dasselbe Spiel für alle. Die beste Punktzahl nach ${m} Minuten gewinnt.`,
+    timeLeft: "Restzeit",
+    points: (n) => `${n.toLocaleString("de")} Pkt.`,
+    youWinScore: (n) => `Du gewinnst mit ${n.toLocaleString("de")}!`,
+    theyWinScore: (name, n) => `${name} gewinnt mit ${n.toLocaleString("de")}.`,
+    yourScore: "Deine Punkte",
+    gameOverWait: "Dein Spiel ist vorbei. Warte auf die Uhr…",
   },
 };
 

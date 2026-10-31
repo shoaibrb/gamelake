@@ -1,0 +1,10 @@
+/** Every game the table server can run. Add a line per game (and its meta in tableProtocol.ts). */
+import type { TableGame } from "../../../src/games/shared/tableProtocol";
+import { connect4 } from "./connect4";
+import { crossword } from "./crossword";
+import type { Plugin } from "./types";
+
+export const PLUGINS: Record<TableGame, Plugin> = {
+  connect4,
+  crossword,
+};

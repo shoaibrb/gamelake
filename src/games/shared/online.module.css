@@ -290,3 +290,99 @@
     animation: none;
   }
 }
+
+/* ---- bigger tables (Ludo) ---- */
+.sizes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 8px;
+}
+.size {
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  font: 800 16px var(--font-sans);
+  box-shadow: inset 0 0 0 2px var(--line);
+  cursor: pointer;
+}
+.size:active {
+  transform: translateY(2px);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.chipScore {
+  margin-left: auto;
+  font: 800 18px var(--font-display);
+}
+
+/* ---- races ---- */
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(6, 21, 30, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ink);
+  font: 800 18px var(--font-sans);
+}
+.countdown b {
+  font: 800 96px/1 var(--font-display);
+  color: var(--splash);
+}
+.raceBars {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 4px;
+}
+.raceClock {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font: 700 13px var(--font-sans);
+  color: var(--ink-muted);
+}
+.raceClock b {
+  font: 800 22px var(--font-display);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.raceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 110px) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font: 700 13px var(--font-sans);
+}
+.raceRow > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.raceRow b {
+  font-variant-numeric: tabular-nums;
+}
+.raceBar {
+  display: block;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: rgba(238, 246, 238, 0.12);
+  overflow: hidden;
+}
+.raceBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transition: width 0.3s ease-out;
+}

@@ -2,78 +2,83 @@
  * GameLake table server: one Durable Object per online table, plus a small lobby per game for quick match.
  *
  * The Pages site reaches these through Durable Object bindings (TABLE, LOBBY) set on the Pages project;
- * see functions/rt/[[path]].ts. Players talk to their table over a WebSocket, and the table checks every
- * move, keeps the clock and decides who won, so nobody can fake a result from the browser.
+ * see functions/rt/[[path]].ts. Players talk to their table over a WebSocket. The table runs the game
+ * through its plug-in (./plugins), checks every move, keeps the clocks, plays Hop's seats and decides
+ * who won, so nobody can fake a result from the browser.
  */
 import { DurableObject } from "cloudflare:workers";
-import { at, COLS, dropRow, full, winLine, type Grid } from "../../src/games/connect4/engine";
-import { generate, type Puzzle } from "../../src/games/crossword/engine";
-import { mulberry32 } from "../../src/games/minesweeper/engine";
 import {
   AWAY_S,
   COUNTDOWN_S,
   EMOTES,
-  TABLE_GAMES,
+  isTableGame,
+  metaOf,
   TURN_S,
   WAIT_FOR_PLAYER_S,
   type ClientMsg,
-  type RacePuzzle,
   type SeatInfo,
   type ServerMsg,
   type TableGame,
   type TableView,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
+import { PLUGINS } from "./plugins";
+import type { RacePlugin, TurnPlugin } from "./plugins/types";
 
 export interface Env {
   TABLE: DurableObjectNamespace<Table>;
   LOBBY: DurableObjectNamespace<Lobby>;
 }
 
-const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
+/** How long Hop "thinks" before a move, so his turns are visible. */
+const BOT_DELAY_MS = 900;
 
-type Player = { uid: string; name: string; hat: string; level: number; awaySince: number | null };
+type Player = {
+  uid: string;
+  name: string;
+  hat: string;
+  level: number;
+  awaySince: number | null;
+  /** Left the table for good. */
+  gone?: boolean;
+  /** Hop plays this seat. */
+  bot?: boolean;
+};
+
+type Race = {
+  pub: unknown;
+  secret: unknown;
+  mine: unknown[];
+  progress: number[];
+  scores: (number | null)[];
+  times: (number | null)[];
+  done: boolean[];
+  startsAt: number;
+  endsAt: number | null;
+};
 
 type State = {
   code: string;
   game: TableGame;
   locale: Locale;
+  size: number;
   createdAt: number;
-  seats: [Player | null, Player | null];
+  seats: (Player | null)[];
   status: "waiting" | "playing" | "over" | "closed";
   round: number;
-  score: [number, number];
-  winner: 0 | 1 | "draw" | null;
+  score: number[];
+  winner: number | "draw" | null;
   reason: TableView["reason"];
-  rematch: [boolean, boolean];
-  // 4 in a Row
-  grid: number[];
-  turn: 0 | 1;
-  last: number | null;
-  line: number[] | null;
+  rematch: boolean[];
+  g: unknown;
   turnEnds: number | null;
-  // race
-  seed: number;
-  /** The race crossword, generated once per round; the answers never leave the server. */
-  solution: (string | null)[];
-  rp: RacePuzzle | null;
-  startsAt: number;
-  progress: [number, number];
-  times: [number | null, number | null];
+  botAt: number | null;
+  race: Race | null;
 };
 
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
-
-function racePuzzle(p: Puzzle): RacePuzzle {
-  return {
-    rows: p.rows,
-    cols: p.cols,
-    open: p.solution.map((x) => x !== null),
-    entries: p.entries.map(({ num, dir, row, col, clue, cells }) => ({ num, dir, row, col, clue, cells })),
-    numbers: p.numbers,
-  };
-}
+const rand = () => Math.random();
 
 export class Table extends DurableObject<Env> {
   private s: State | null = null;
@@ -94,34 +99,38 @@ export class Table extends DurableObject<Env> {
     await this.schedule();
   }
 
+  private turnPlugin(s: State) {
+    return PLUGINS[s.game] as TurnPlugin<unknown, unknown>;
+  }
+  private racePlugin(s: State) {
+    return PLUGINS[s.game] as RacePlugin<unknown, unknown>;
+  }
+
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === "/init" && req.method === "POST") {
-      const b = (await req.json()) as { code: string; game: TableGame; locale: Locale };
+      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number };
+      if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
+      const meta = metaOf(b.game);
+      const size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
       this.s = {
         code: b.code,
         game: b.game,
         locale: b.locale,
+        size,
         createdAt: Date.now(),
-        seats: [null, null],
+        seats: new Array(size).fill(null),
         status: "waiting",
         round: 0,
-        score: [0, 0],
+        score: new Array(size).fill(0),
         winner: null,
         reason: null,
-        rematch: [false, false],
-        grid: [],
-        turn: 0,
-        last: null,
-        line: null,
+        rematch: new Array(size).fill(false),
+        g: null,
         turnEnds: null,
-        seed: 0,
-        solution: [],
-        rp: null,
-        startsAt: 0,
-        progress: [0, 0],
-        times: [null, null],
+        botAt: null,
+        race: null,
       };
       await this.save();
       return json({ ok: true });
@@ -129,93 +138,152 @@ export class Table extends DurableObject<Env> {
     if (url.pathname === "/info") {
       const s = await this.load();
       if (!s || s.status === "closed") return json({ ok: false }, 404);
-      return json({ ok: true, game: s.game, locale: s.locale, open: s.seats.some((x) => !x), status: s.status });
+      const host = s.seats.find((p) => p && !p.bot);
+      return json({
+        ok: true,
+        game: s.game,
+        locale: s.locale,
+        size: s.size,
+        open: s.status === "waiting" && s.seats.some((x) => !x),
+        status: s.status,
+        host: host?.name ?? null,
+      });
     }
-    if (url.pathname === "/ws") {
-      if (req.headers.get("upgrade") !== "websocket") return new Response("expected websocket", { status: 426 });
-      const s = await this.load();
-      const uid = req.headers.get("x-uid") ?? "";
-      const pair = new WebSocketPair();
-      const [client, server] = [pair[0], pair[1]];
-      const reject = (error: "full" | "gone") => {
-        this.ctx.acceptWebSocket(server, ["reject"]);
-        server.send(JSON.stringify({ t: "error", error } satisfies ServerMsg));
-        server.close(4000 + (error === "full" ? 1 : 2), error);
-        return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
-      };
-      if (!s || s.status === "closed" || !uid) return reject("gone");
-      const found = s.seats.findIndex((p) => p?.uid === uid);
-      let seat: 0 | 1 = found === 1 ? 1 : 0;
-      if (found === -1) {
-        if (s.status !== "waiting") return reject("full");
-        seat = s.seats[0] ? 1 : 0;
-        if (s.seats[seat]) return reject("full");
-        s.seats[seat] = {
-          uid,
-          name: (req.headers.get("x-name") ?? "Player").slice(0, 24),
-          hat: (req.headers.get("x-hat") ?? "none").slice(0, 24),
-          level: Number(req.headers.get("x-level")) || 1,
-          awaySince: null,
-        };
-      }
-      // one live connection per player: a new tab replaces the old one
-      for (const old of this.ctx.getWebSockets(uid)) {
-        try {
-          old.close(4003, "replaced");
-        } catch {
-          /* already closed */
-        }
-      }
-      this.ctx.acceptWebSocket(server, [uid]);
-      s.seats[seat]!.awaySince = null;
-      if (s.status === "waiting" && s.seats[0] && s.seats[1]) this.start(s);
-      await this.save();
-      this.broadcast();
-      return new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
-    }
+    if (url.pathname === "/ws") return this.join(req);
     return new Response("not found", { status: 404 });
   }
 
+  private async join(req: Request): Promise<Response> {
+    if (req.headers.get("upgrade") !== "websocket") return new Response("expected websocket", { status: 426 });
+    const s = await this.load();
+    const uid = req.headers.get("x-uid") ?? "";
+    const pair = new WebSocketPair();
+    const [client, server] = [pair[0], pair[1]];
+    const ok = () => new Response(null, { status: 101, webSocket: client, headers: { "sec-websocket-protocol": "gl" } });
+    const reject = (error: "full" | "gone") => {
+      this.ctx.acceptWebSocket(server, ["reject"]);
+      server.send(JSON.stringify({ t: "error", error } satisfies ServerMsg));
+      server.close(4000 + (error === "full" ? 1 : 2), error);
+      return ok();
+    };
+    if (!s || s.status === "closed" || !uid) return reject("gone");
+    let seat = s.seats.findIndex((p) => p?.uid === uid);
+    if (seat === -1) {
+      if (s.status !== "waiting") return reject("full");
+      seat = s.seats.findIndex((p) => !p);
+      if (seat === -1) return reject("full");
+      s.seats[seat] = {
+        uid,
+        name: (req.headers.get("x-name") ?? "Player").slice(0, 24),
+        hat: (req.headers.get("x-hat") ?? "none").slice(0, 24),
+        level: Number(req.headers.get("x-level")) || 1,
+        awaySince: null,
+      };
+    }
+    // one live connection per player: a new tab replaces the old one
+    for (const old of this.ctx.getWebSockets(uid)) {
+      try {
+        old.close(4003, "replaced");
+      } catch {
+        /* already closed */
+      }
+    }
+    this.ctx.acceptWebSocket(server, [uid]);
+    const p = s.seats[seat]!;
+    p.awaySince = null;
+    if (!p.gone) p.bot = false;
+    if (s.status === "waiting" && s.seats.every((x) => x)) this.start(s);
+    await this.save();
+    this.broadcast();
+    return ok();
+  }
+
+  // ---- game flow ---------------------------------------------------------------------------------
+
   private start(s: State) {
+    const meta = metaOf(s.game);
+    // empty seats (a host starting a bigger table early) go to Hop
+    s.seats = s.seats.map((p, i) => p ?? { uid: `hop-${i}`, name: "Hop", hat: "none", level: 1, awaySince: null, bot: true });
     s.status = "playing";
     s.round++;
     s.winner = null;
     s.reason = null;
-    s.rematch = [false, false];
-    if (s.game === "connect4") {
-      s.grid = new Array(42).fill(0);
-      // seats take turns going first, round by round
-      s.turn = (s.round % 2 === 1 ? 0 : 1) as 0 | 1;
-      s.last = null;
-      s.line = null;
-      s.turnEnds = Date.now() + TURN_S * 1000;
+    s.rematch = new Array(s.size).fill(false);
+    s.turnEnds = null;
+    s.botAt = null;
+    if (meta.kind === "turn") {
+      s.g = this.turnPlugin(s).init(s.size, rand, s.round);
+      s.race = null;
+      this.afterTurn(s);
     } else {
-      s.seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      const p: Puzzle = generate(s.locale, "medium", mulberry32(s.seed));
-      s.solution = p.solution;
-      s.rp = racePuzzle(p);
-      s.startsAt = Date.now() + COUNTDOWN_S * 1000;
-      s.progress = [0, 0];
-      s.times = [null, null];
+      const plug = this.racePlugin(s);
+      const { pub, secret } = plug.setup(s.locale, rand);
+      const startsAt = Date.now() + COUNTDOWN_S * 1000;
+      s.g = null;
+      s.race = {
+        pub,
+        secret,
+        mine: s.seats.map(() => plug.seat?.(secret) ?? null),
+        progress: new Array(s.size).fill(0),
+        scores: new Array(s.size).fill(meta.race === "score" ? 0 : null),
+        times: new Array(s.size).fill(null),
+        done: new Array(s.size).fill(false),
+        startsAt,
+        endsAt: meta.race === "score" ? startsAt + (meta.duration ?? 180) * 1000 : null,
+      };
     }
   }
 
-  private finish(s: State, winner: 0 | 1 | "draw", reason: TableView["reason"]) {
+  /** After any change to a turn game: settle the result, or set the clock for whoever acts next. */
+  private afterTurn(s: State) {
+    const plug = this.turnPlugin(s);
+    const res = plug.result(s.g);
+    if (res) {
+      this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
+      return;
+    }
+    const turnS = metaOf(s.game).turnS ?? TURN_S;
+    const turn = plug.turn(s.g);
+    const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
+    s.turnEnds = Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    s.botAt = acting.some((i) => s.seats[i]?.bot) ? Date.now() + BOT_DELAY_MS : null;
+  }
+
+  private finish(s: State, winner: number | "draw", reason: TableView["reason"]) {
     s.status = "over";
     s.winner = winner;
     s.reason = reason;
     s.turnEnds = null;
+    s.botAt = null;
     if (winner !== "draw") s.score[winner]++;
   }
 
-  private seatOf(ws: WebSocket): 0 | 1 | -1 {
-    const uid = this.ctx.getTags(ws)[0];
-    return (this.s?.seats.findIndex((p) => p?.uid === uid) ?? -1) as 0 | 1 | -1;
+  /** Hop plays `seat`'s turn. Returns false if the plug-in has no move for him. */
+  private botPlays(s: State, seat: number): boolean {
+    const plug = this.turnPlugin(s);
+    const m = plug.bot?.(s.g, seat, rand);
+    if (m === undefined || m === null) return false;
+    const next = plug.move(s.g, seat, m, rand);
+    if (!next) return false;
+    s.g = next;
+    return true;
+  }
+
+  /** A human seat dropped out of a game in progress: 2-player games end; bigger tables hand it to Hop. */
+  private seatLost(s: State, seat: number, reason: "left" | "timeout") {
+    const humans = s.seats.filter((p, i) => i !== seat && p && !p.bot && !p.gone);
+    if (s.size === 2 || humans.length === 0) {
+      const others = s.seats.map((_, i) => i).filter((i) => i !== seat);
+      this.finish(s, others.length === 1 ? others[0] : "draw", reason);
+      return;
+    }
+    s.seats[seat]!.bot = true;
+    if (metaOf(s.game).kind === "turn") this.afterTurn(s);
   }
 
   async webSocketMessage(ws: WebSocket, raw: string | ArrayBuffer) {
     const s = await this.load();
-    if (!s || typeof raw !== "string" || raw.length > 4000) return;
+    if (!s || typeof raw !== "string" || raw.length > 20000) return;
     const seat = this.seatOf(ws);
     if (seat === -1) return;
     let m: ClientMsg;
@@ -225,51 +293,45 @@ export class Table extends DurableObject<Env> {
       return;
     }
     const send = (msg: ServerMsg) => ws.send(JSON.stringify(msg));
+    const meta = metaOf(s.game);
 
     switch (m.t) {
       case "move": {
-        if (s.game !== "connect4" || s.status !== "playing" || s.turn !== seat) return;
-        const col = Math.floor(Number(m.col));
-        if (!(col >= 0 && col < COLS)) return;
-        const g = s.grid as Grid;
-        const r = dropRow(g, col);
-        if (r < 0) return;
-        g[at(r, col)] = seat === 0 ? 1 : 2;
-        s.last = at(r, col);
-        const line = winLine(g);
-        if (line) {
-          s.line = line;
-          this.finish(s, seat, "line");
-        } else if (full(g)) this.finish(s, "draw", "full");
-        else {
-          s.turn = seat === 0 ? 1 : 0;
-          s.turnEnds = Date.now() + TURN_S * 1000;
+        if (meta.kind !== "turn" || s.status !== "playing") return;
+        const plug = this.turnPlugin(s);
+        const turn = plug.turn(s.g);
+        const mayAct = turn === null ? (plug.pending?.(s.g) ?? []).includes(seat) : turn === seat;
+        if (!mayAct) return;
+        const next = plug.move(s.g, seat, m.m, rand);
+        if (!next) return;
+        s.g = next;
+        this.afterTurn(s);
+        break;
+      }
+      case "race": {
+        const r = s.race;
+        if (meta.kind !== "race" || s.status !== "playing" || !r || Date.now() < r.startsAt || r.done[seat]) return;
+        const out = this.racePlugin(s).act(r.secret, r.mine[seat] ?? undefined, m.d, s.locale);
+        if (!out) return;
+        if (out.mine !== undefined) r.mine[seat] = out.mine;
+        if (out.pct !== undefined) r.progress[seat] = Math.max(0, Math.min(100, Math.round(out.pct)));
+        if (out.score !== undefined && meta.race === "score") r.scores[seat] = Math.max(0, Math.round(out.score));
+        if (out.reply !== undefined) send({ t: "reply", d: out.reply });
+        if (out.done) {
+          r.done[seat] = true;
+          r.times[seat] = Date.now() - r.startsAt;
+          if (meta.race === "first") {
+            r.progress[seat] = 100;
+            this.finish(s, seat, "solved");
+          } else if (r.done.every((d, i) => d || s.seats[i]?.bot || s.seats[i]?.gone)) this.settleScore(s);
         }
         break;
       }
-      case "progress": {
-        if (s.game !== "crossword" || s.status !== "playing") return;
-        const pct = Math.max(0, Math.min(100, Math.round(Number(m.pct) || 0)));
-        if (pct === s.progress[seat]) return;
-        s.progress[seat] = pct;
-        break;
-      }
-      case "solve": {
-        if (s.game !== "crossword" || s.status !== "playing" || Date.now() < s.startsAt) return;
-        const sol = s.solution;
-        if (!Array.isArray(m.letters) || m.letters.length !== sol.length) return;
-        const up = (x: unknown) => String(x ?? "").trim().toLocaleUpperCase(s.locale);
-        let wrong = 0;
-        sol.forEach((ch, i) => {
-          if (ch !== null && up(m.letters[i]) !== up(ch)) wrong++;
-        });
-        if (wrong) {
-          send({ t: "wrong", cells: wrong });
-          return;
-        }
-        s.times[seat] = Date.now() - s.startsAt;
-        s.progress[seat] = 100;
-        this.finish(s, seat, "solved");
+      case "start": {
+        // the host can start a bigger table early; Hop fills the empty seats
+        if (s.status !== "waiting" || seat !== s.seats.findIndex((p) => p && !p.bot)) return;
+        if (s.seats.filter(Boolean).length < meta.seats.min - 1) return;
+        this.start(s);
         break;
       }
       case "emote": {
@@ -282,9 +344,10 @@ export class Table extends DurableObject<Env> {
         return;
       }
       case "rematch": {
-        if (s.status !== "over" || !s.seats[0] || !s.seats[1]) return;
+        if (s.status !== "over") return;
         s.rematch[seat] = true;
-        if (s.rematch[0] && s.rematch[1]) this.start(s);
+        const humans = s.seats.map((p, i) => (p && !p.bot && !p.gone ? i : -1)).filter((i) => i >= 0);
+        if (humans.length && humans.every((i) => s.rematch[i]) && (s.size > 2 || humans.length === 2)) this.start(s);
         break;
       }
       case "leave": {
@@ -299,17 +362,31 @@ export class Table extends DurableObject<Env> {
     this.broadcast();
   }
 
-  private leave(s: State, seat: 0 | 1) {
-    if (s.status === "playing") this.finish(s, seat === 0 ? 1 : 0, "left");
+  /** Score race over: best score wins. */
+  private settleScore(s: State) {
+    const r = s.race!;
+    const best = Math.max(...r.scores.map((x) => x ?? 0));
+    const top = r.scores.map((x, i) => ((x ?? 0) === best ? i : -1)).filter((i) => i >= 0);
+    this.finish(s, top.length === 1 ? top[0] : "draw", "score");
+  }
+
+  private leave(s: State, seat: number) {
     if (s.status === "waiting") {
       s.seats[seat] = null;
-      if (!s.seats[0] && !s.seats[1]) s.status = "closed";
-    } else {
-      // a finished table stays readable for the one still there, but nobody can rejoin this seat
-      s.rematch = [false, false];
-      s.seats[seat] = { ...s.seats[seat]!, awaySince: 0 };
+      if (s.seats.every((p) => !p || p.bot)) s.status = "closed";
+      return;
     }
-    if (s.status === "over" && s.seats.every((p) => !p || p.awaySince === 0)) s.status = "closed";
+    const p = s.seats[seat]!;
+    p.gone = true;
+    p.awaySince = null;
+    if (s.status === "playing") this.seatLost(s, seat, "left");
+    s.rematch = new Array(s.size).fill(false);
+    if (s.status === "over" && s.seats.every((x) => !x || x.gone || x.bot)) s.status = "closed";
+  }
+
+  private seatOf(ws: WebSocket): number {
+    const uid = this.ctx.getTags(ws)[0];
+    return this.s?.seats.findIndex((p) => p?.uid === uid) ?? -1;
   }
 
   async webSocketClose(ws: WebSocket) {
@@ -321,10 +398,10 @@ export class Table extends DurableObject<Env> {
     const seat = this.seatOf(ws);
     if (seat === -1) return;
     const p = s.seats[seat]!;
-    if (p.awaySince === 0) return;
+    if (p.gone) return;
     if (s.status === "waiting") {
       s.seats[seat] = null;
-      if (!s.seats[0] && !s.seats[1]) s.status = "closed";
+      if (s.seats.every((x) => !x || x.bot)) s.status = "closed";
     } else p.awaySince = Date.now();
     await this.save();
     this.broadcast();
@@ -334,34 +411,58 @@ export class Table extends DurableObject<Env> {
     await this.webSocketClose(ws);
   }
 
-  /** One alarm covers the turn clock, players who dropped out, and tidying up old tables. */
+  /** One alarm covers the turn clock, Hop's moves, players who dropped out, race clocks and tidying up. */
   private async schedule() {
     const s = this.s;
     if (!s) return;
-    const times: number[] = [];
-    if (s.status === "playing" && s.turnEnds) times.push(s.turnEnds);
-    if (s.status === "playing")
-      for (const p of s.seats) if (p?.awaySince) times.push(p.awaySince + AWAY_S * 1000);
-    if (s.status === "waiting") times.push(s.createdAt + 60 * 60 * 1000);
-    if (s.status === "over" || s.status === "closed") times.push(Date.now() + 30 * 60 * 1000);
-    if (s.status === "playing" && s.game === "crossword") times.push(s.startsAt + 60 * 60 * 1000);
-    if (times.length) await this.ctx.storage.setAlarm(Math.min(...times));
+    const t: number[] = [];
+    if (s.status === "playing") {
+      if (s.turnEnds) t.push(s.turnEnds);
+      if (s.botAt) t.push(s.botAt);
+      for (const p of s.seats) if (p?.awaySince && !p.bot) t.push(p.awaySince + AWAY_S * 1000);
+      if (s.race?.endsAt) t.push(s.race.endsAt);
+      if (s.race && !s.race.endsAt) t.push(s.race.startsAt + 60 * 60 * 1000);
+    }
+    if (s.status === "waiting") t.push(s.createdAt + 60 * 60 * 1000);
+    if (s.status === "over" || s.status === "closed") t.push(Date.now() + 30 * 60 * 1000);
+    if (t.length) await this.ctx.storage.setAlarm(Math.min(...t));
   }
 
   async alarm() {
     const s = await this.load();
     if (!s) return;
-    const t = Date.now();
+    const now = Date.now();
     if (s.status === "playing") {
-      const away = s.seats.findIndex((p) => p?.awaySince && t >= p.awaySince + AWAY_S * 1000);
-      if (away >= 0) this.finish(s, away === 0 ? 1 : 0, "left");
-      else if (s.turnEnds && t >= s.turnEnds) this.finish(s, s.turn === 0 ? 1 : 0, "timeout");
-      else if (s.game === "crossword" && t >= s.startsAt + 60 * 60 * 1000) this.finish(s, "draw", "timeout");
+      const meta = metaOf(s.game);
+      const away = s.seats.findIndex((p) => p && !p.bot && !p.gone && p.awaySince && now >= p.awaySince + AWAY_S * 1000);
+      if (away >= 0) {
+        s.seats[away]!.awaySince = null;
+        this.seatLost(s, away, "left");
+      } else if (meta.kind === "turn") {
+        const plug = this.turnPlugin(s);
+        const turn = plug.turn(s.g);
+        const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
+        if (s.botAt && now >= s.botAt) {
+          for (const i of acting) if (s.seats[i]?.bot && !this.botPlays(s, i)) this.finish(s, "draw", "draw");
+          if (s.status === "playing") this.afterTurn(s);
+        } else if (s.turnEnds && now >= s.turnEnds) {
+          // out of time: a 2-player game is lost; at a bigger table, or while placing, Hop moves for them
+          for (const i of acting) {
+            if (s.status !== "playing") break;
+            if ((s.size > 2 || turn === null) && this.botPlays(s, i)) continue;
+            this.seatLost(s, i, "timeout");
+          }
+          if (s.status === "playing") this.afterTurn(s);
+        }
+      } else if (s.race) {
+        if (s.race.endsAt && now >= s.race.endsAt) this.settleScore(s);
+        else if (!s.race.endsAt && now >= s.race.startsAt + 60 * 60 * 1000) this.finish(s, "draw", "timeout");
+      }
       await this.save();
       this.broadcast();
       return;
     }
-    if (s.status === "waiting" && t >= s.createdAt + 60 * 60 * 1000) s.status = "closed";
+    if (s.status === "waiting" && now >= s.createdAt + 60 * 60 * 1000) s.status = "closed";
     if ((s.status === "over" || s.status === "closed") && this.ctx.getWebSockets().length === 0) {
       // nobody's here any more: forget the table entirely
       await this.ctx.storage.deleteAll();
@@ -371,14 +472,16 @@ export class Table extends DurableObject<Env> {
     await this.save();
   }
 
-  private view(s: State, you: 0 | 1): TableView {
+  private view(s: State, you: number): TableView {
     const seat = (p: Player | null): SeatInfo | null =>
-      p ? { name: p.name, hat: p.hat, level: p.level, here: !p.awaySince } : null;
+      p ? { name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}) } : null;
+    const meta = metaOf(s.game);
     const v: TableView = {
       code: s.code,
       game: s.game,
       you,
-      seats: [seat(s.seats[0]), seat(s.seats[1])],
+      size: s.size,
+      seats: s.seats.map(seat),
       status: s.status === "closed" ? "over" : s.status,
       round: s.round,
       score: s.score,
@@ -387,9 +490,27 @@ export class Table extends DurableObject<Env> {
       rematch: s.rematch,
       now: Date.now(),
     };
-    if (s.game === "connect4") Object.assign(v, { grid: s.grid, turn: s.turn, last: s.last, line: s.line, turnEnds: s.turnEnds });
-    else if (s.round > 0)
-      Object.assign(v, { puzzle: s.rp, startsAt: s.startsAt, progress: s.progress, times: s.times });
+    if (meta.kind === "turn" && s.round > 0 && s.g !== null) {
+      const plug = this.turnPlugin(s);
+      v.turn = plug.turn(s.g);
+      v.turnEnds = s.turnEnds;
+      v.g = plug.view(s.g, you);
+    }
+    if (meta.kind === "race" && s.race) {
+      const r = s.race;
+      const plug = this.racePlugin(s);
+      const mine = r.mine[you];
+      v.race = {
+        mode: meta.race ?? "first",
+        pub: r.pub,
+        ...(mine !== null && mine !== undefined ? { mine: plug.view ? plug.view(r.secret, mine) : mine } : {}),
+        progress: r.progress,
+        scores: r.scores,
+        times: r.times,
+        startsAt: r.startsAt,
+        endsAt: r.endsAt,
+      };
+    }
     return v;
   }
 
@@ -401,7 +522,7 @@ export class Table extends DurableObject<Env> {
       const seat = s.seats.findIndex((p) => p?.uid === tag);
       if (seat < 0) continue;
       try {
-        ws.send(JSON.stringify({ t: "state", view: this.view(s, seat as 0 | 1) } satisfies ServerMsg));
+        ws.send(JSON.stringify({ t: "state", view: this.view(s, seat) } satisfies ServerMsg));
       } catch {
         /* socket went away */
       }
@@ -438,6 +559,3 @@ export default {
     return new Response("GameLake tables. Nothing to see here.", { status: 404 });
   },
 } satisfies ExportedHandler<Env>;
-
-export const isTableGame = (g: string): g is TableGame => (TABLE_GAMES as readonly string[]).includes(g);
-export const isLocale = (l: string): l is Locale => LOCALES.has(l);

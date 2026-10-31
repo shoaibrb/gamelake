@@ -1,0 +1,55 @@
+/**
+ * What a game needs to provide to be played at an online table. One file per game in this folder,
+ * registered in ./index.ts. Plug-ins import the game's own engine from src/games, so the rules the
+ * server checks are exactly the rules the browser plays by.
+ */
+import type { Locale } from "../../../src/lib/i18n";
+
+export type Rand = () => number;
+
+/** Players take turns on one shared game. */
+export interface TurnPlugin<S = unknown, M = unknown> {
+  kind: "turn";
+  /** A fresh game for `seats` players. `round` (1, 2, …) lets seats take turns going first. */
+  init(seats: number, rand: Rand, round: number): S;
+  /** Seat to move, or null while everyone acts at once (e.g. placing ships). */
+  turn(s: S): number | null;
+  /** While turn is null: the seats that still have to act. */
+  pending?(s: S): number[];
+  /** Apply `m` for `seat` if it's legal; null if not. */
+  move(s: S, seat: number, m: M, rand: Rand): S | null;
+  /** Set once the game is decided. */
+  result(s: S): { winner: number | "draw" } | null;
+  /** The game as `seat` may see it (hide other seats' secrets here). */
+  view(s: S, seat: number): unknown;
+  /** Hop's move for `seat`: used for empty seats Hop fills, and for timeouts at bigger tables. */
+  bot?(s: S, seat: number, rand: Rand): M | null;
+}
+
+export type RaceAct<P> = {
+  /** This seat's new race state. */
+  mine?: P;
+  /** Sent back to this player only. */
+  reply?: unknown;
+  /** 0–100, shown to everyone. */
+  pct?: number;
+  /** Score races: this seat's score now. */
+  score?: number;
+  /** This seat has finished (solved it, or its game is over in a score race). */
+  done?: boolean;
+};
+
+/** Everyone gets the same puzzle or deal; first to finish, or best score on the clock, wins. */
+export interface RacePlugin<Sec = unknown, P = unknown> {
+  kind: "race";
+  /** `pub` goes to every player; `secret` (answers, solution) stays on the server. */
+  setup(locale: Locale, rand: Rand): { pub: unknown; secret: Sec };
+  /** Initial per-seat race state, if the game keeps one. */
+  seat?(secret: Sec): P;
+  /** A message from a player during the race. Return null to ignore it. */
+  act(secret: Sec, mine: P | undefined, d: unknown, locale: Locale): RaceAct<P> | null;
+  /** What a seat sees of its own race state (defaults to the state itself). */
+  view?(secret: Sec, mine: P): unknown;
+}
+
+export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

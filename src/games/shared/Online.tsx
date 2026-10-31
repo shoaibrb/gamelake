@@ -4,49 +4,97 @@ import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { Mascot } from "./Mascot";
-import { onlineStrings } from "./onlineStrings";
-import { WAIT_FOR_PLAYER_S } from "./tableProtocol";
+import { fmtTime, onlineStrings } from "./onlineStrings";
+import { metaOf, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 
-/** The card over the board while choosing how to play online, looking for someone, or waiting for a friend. */
-export function OnlineOverlay({ table, locale, race }: { table: TableApi; locale: Locale; race?: boolean }) {
+/** Seat colours for games that don't have their own (races, the bar's dots). */
+export const SEAT_COLORS = ["#C8F53B", "#FF8A57", "#1FD1C1", "#B79CFF"];
+
+/** Re-render every `ms` while `on`, for countdowns. */
+export function useTick(on: boolean, ms = 250) {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!on) return;
+    const id = setInterval(() => tick((n) => n + 1), ms);
+    return () => clearInterval(id);
+  }, [on, ms]);
+}
+
+/** The card over the board while choosing how to play online, looking for someone, or waiting for friends. */
+export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale: Locale; game: TableGame }) {
   const t = onlineStrings[locale];
+  const meta = metaOf(game);
   const [copied, setCopied] = useState(false);
-  const { phase, problem } = table;
+  const [picking, setPicking] = useState(false);
+  const { phase, problem, view } = table;
   if (phase === "live") return null;
+  const race = meta.kind === "race";
+  const title = race ? t.pickRaceTitle : t.pickTitle;
+  const intro = race ? (meta.race === "score" ? t.scoreRace(Math.round((meta.duration ?? 180) / 60)) : t.raceIntro) : null;
 
   if (phase === "idle")
     return (
-      <div className={ms.end} role="dialog" aria-label={race ? t.pickRaceTitle : t.pickTitle}>
+      <div className={ms.end} role="dialog" aria-label={title}>
         <div className={`${ms.card} ${o.card}`}>
           <Mascot mood="happy" size={84} />
-          <h2 className={o.title}>{race ? t.pickRaceTitle : t.pickTitle}</h2>
-          {race && <p className={ms.endBody}>{t.raceIntro}</p>}
+          <h2 className={o.title}>{picking ? t.seatsTitle : title}</h2>
+          {!picking && intro && <p className={ms.endBody}>{intro}</p>}
           {problem && (
             <p className={o.problem} role="alert">
               {problem === "full" ? t.tableFull : problem === "gone" ? t.tableGone : t.unavailable}
             </p>
           )}
-          <button type="button" className={o.choice} onClick={() => void table.quickMatch()}>
-            <span className={o.choiceIcon} aria-hidden="true">⚡</span>
-            <span>
-              <b>{t.quickMatch}</b>
-              <small>{t.quickMatchBody}</small>
-            </span>
-          </button>
-          <button type="button" className={o.choice} onClick={() => void table.invite()}>
-            <span className={o.choiceIcon} aria-hidden="true">🔗</span>
-            <span>
-              <b>{t.playFriend}</b>
-              <small>{t.playFriendBody}</small>
-            </span>
-          </button>
+          {picking ? (
+            <>
+              <div className={o.sizes}>
+                {Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k).map((n) => (
+                  <button key={n} type="button" className={o.size} onClick={() => void table.invite(n)}>
+                    {t.players(n)}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className={o.cancel} onClick={() => setPicking(false)}>
+                {t.cancel}
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className={o.choice} onClick={() => void table.quickMatch()}>
+                <span className={o.choiceIcon} aria-hidden="true">⚡</span>
+                <span>
+                  <b>{t.quickMatch}</b>
+                  <small>{t.quickMatchBody}</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                className={o.choice}
+                onClick={() => (meta.seats.max > meta.seats.min ? setPicking(true) : void table.invite())}
+              >
+                <span className={o.choiceIcon} aria-hidden="true">🔗</span>
+                <span>
+                  <b>{t.playFriend}</b>
+                  <small>{t.playFriendBody}</small>
+                </span>
+              </button>
+            </>
+          )}
         </div>
       </div>
     );
 
   const friend = phase === "waiting" && !table.isQuick && table.inviteUrl;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(table.inviteUrl ?? "");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked: the link is on screen to select */
+    }
+  };
   const share = async () => {
     if (!table.inviteUrl) return;
     if (navigator.share) {
@@ -57,14 +105,11 @@ export function OnlineOverlay({ table, locale, race }: { table: TableApi; locale
         /* closed the sheet: fall back to copying */
       }
     }
-    try {
-      await navigator.clipboard.writeText(table.inviteUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      /* clipboard blocked: the link is on screen to select */
-    }
+    await copy();
   };
+  const seated = view ? view.seats.filter(Boolean).length : 1;
+  const isHost = view ? view.seats.findIndex((p) => p && !p.bot) === view.you : false;
+  const big = !!view && view.size > 2;
 
   return (
     <div className={ms.end} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
@@ -82,19 +127,7 @@ export function OnlineOverlay({ table, locale, race }: { table: TableApi; locale
               onFocus={(e) => e.currentTarget.select()}
             />
             <div className={ms.endActions}>
-              <button
-                type="button"
-                className={ms.ghost}
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(table.inviteUrl ?? "");
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 1800);
-                  } catch {
-                    /* select the field instead */
-                  }
-                }}
-              >
+              <button type="button" className={ms.ghost} onClick={() => void copy()}>
                 {copied ? t.copied : t.copy}
               </button>
               <button type="button" className={ms.play} onClick={() => void share()}>
@@ -102,12 +135,21 @@ export function OnlineOverlay({ table, locale, race }: { table: TableApi; locale
               </button>
             </div>
             <p className={o.waiting}>
-              <span className={o.dots} aria-hidden="true" /> {t.waitingFriend}
+              <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
             </p>
+            {big && isHost && seated >= 2 && (
+              <button type="button" className={o.choice} onClick={table.start}>
+                <span className={o.choiceIcon} aria-hidden="true">🐸</span>
+                <span>
+                  <b>{t.startNow}</b>
+                </span>
+              </button>
+            )}
           </>
         ) : (
           <>
             <h2 className={o.title}>{phase === "joining" ? t.joining : t.looking}</h2>
+            {big && phase === "waiting" && <p className={ms.endBody}>{t.atTable(seated, view!.size)}</p>}
             {table.waitLeft !== null && (
               <>
                 <div className={o.wait} aria-hidden="true">
@@ -130,55 +172,60 @@ export function OnlineOverlay({ table, locale, race }: { table: TableApi; locale
 export function OnlineBar({
   table,
   locale,
-  myColor,
-  theirColor,
+  colors = SEAT_COLORS,
   showTurn = true,
 }: {
   table: TableApi;
   locale: Locale;
-  myColor: string;
-  theirColor: string;
+  /** Colour per seat (seat 0 first). */
+  colors?: string[];
   showTurn?: boolean;
 }) {
   const t = onlineStrings[locale];
   const v = table.view;
-  const [, tick] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => tick((n) => n + 1), 500);
-    return () => clearInterval(id);
-  }, []);
+  useTick(!!v && v.status === "playing", 500);
   if (!v || table.phase !== "live") return null;
-  const me = v.seats[v.you];
-  const them = v.seats[v.you === 0 ? 1 : 0];
   const left = v.turnEnds ? Math.max(0, Math.ceil((table.local(v.turnEnds) - Date.now()) / 1000)) : null;
-  const myTurn = v.status === "playing" && v.turn === v.you;
-  const theirs = v.status === "playing" && v.turn !== v.you;
+  // you first, then the others in seat order
+  const order = [v.you, ...v.seats.map((_, i) => i).filter((i) => i !== v.you)];
+  const two = v.size === 2;
+  const away = v.seats.find((p, i) => i !== v.you && p && !p.here && !p.bot);
+
+  const chip = (i: number) => {
+    const p = v.seats[i];
+    const active = showTurn && v.status === "playing" && v.turn === i;
+    const right = two && i !== v.you;
+    return (
+      <div key={i} className={`${o.player} ${right ? o.right : ""} ${active ? o.active : ""}`}>
+        {!right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length] }} aria-hidden="true" />}
+        {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
+        <span className={o.who}>
+          <b>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+          <small>{p?.bot ? "🐸" : `Lv ${p?.level ?? 1}`}</small>
+        </span>
+        {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
+        {two && !right && null}
+        {right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length] }} aria-hidden="true" />}
+        {!two && <span className={o.chipScore}>{v.score[i]}</span>}
+      </div>
+    );
+  };
 
   return (
     <div className={o.bar}>
-      <div className={o.players}>
-        <div className={`${o.player} ${showTurn && myTurn ? o.active : ""}`}>
-          <span className={o.disc} style={{ background: myColor }} aria-hidden="true" />
-          <span className={o.who}>
-            <b>{t.you}</b>
-            <small>Lv {me?.level ?? 1}</small>
+      {two ? (
+        <div className={o.players}>
+          {chip(order[0])}
+          <span className={o.score} aria-label={t.tableScore}>
+            <b>{v.score[order[0]]}</b>–<b>{v.score[order[1]]}</b>
           </span>
-          {showTurn && myTurn && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
+          {chip(order[1])}
         </div>
-        <span className={o.score} aria-label={t.tableScore}>
-          <b>{v.score[v.you]}</b>–<b>{v.score[v.you === 0 ? 1 : 0]}</b>
-        </span>
-        <div className={`${o.player} ${o.right} ${showTurn && theirs ? o.active : ""}`}>
-          {showTurn && theirs && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
-          <span className={o.who}>
-            <b>{them?.name ?? "…"}</b>
-            <small>Lv {them?.level ?? 1}</small>
-          </span>
-          <span className={`${o.disc} ${them && !them.here ? o.gone : ""}`} style={{ background: theirColor }} aria-hidden="true" />
-        </div>
-      </div>
+      ) : (
+        <div className={o.grid}>{order.map(chip)}</div>
+      )}
       {!table.connected && <p className={o.notice}>{t.reconnecting}</p>}
-      {table.connected && them && !them.here && v.status === "playing" && <p className={o.notice}>{t.away(them.name)}</p>}
+      {table.connected && away && v.status === "playing" && <p className={o.notice}>{t.away(away.name)}</p>}
       <div className={o.emotes} role="group" aria-label="Emotes">
         {t.emotes.map((e, i) => (
           <button key={i} type="button" className={o.emote} onClick={() => table.send({ t: "emote", id: i })}>
@@ -189,6 +236,75 @@ export function OnlineBar({
       <button type="button" className={o.leave} onClick={table.leave}>
         {t.leave}
       </button>
+    </div>
+  );
+}
+
+/** Race clock helpers: countdown before the start, time since the start, time left in a score race. */
+export function useRaceClock(table: TableApi, active: boolean) {
+  const r = active ? table.view?.race : undefined;
+  const playing = active && table.view?.status === "playing";
+  useTick(playing);
+  const startsAt = r ? table.local(r.startsAt) : 0;
+  const endsAt = r?.endsAt ? table.local(r.endsAt) : null;
+  const now = Date.now();
+  return {
+    race: r,
+    /** Still counting down: keep the puzzle covered. */
+    counting: !!r && playing && now < startsAt,
+    countdown: r ? Math.max(1, Math.ceil((startsAt - now) / 1000)) : 0,
+    /** Seconds since the start. */
+    elapsed: r && now >= startsAt ? Math.floor((now - startsAt) / 1000) : 0,
+    /** Score races: seconds left on the clock. */
+    left: endsAt ? Math.max(0, Math.ceil((endsAt - now) / 1000)) : null,
+    /** The race has started and is still on. */
+    running: !!r && playing && now >= startsAt,
+  };
+}
+
+/** "Get ready… 3" over the board before a race starts. */
+export function RaceCountdown({ table, locale, game }: { table: TableApi; locale: Locale; game: TableGame }) {
+  const t = onlineStrings[locale];
+  const clock = useRaceClock(table, metaOf(game).kind === "race");
+  if (!clock.counting) return null;
+  return (
+    <div className={o.countdown} role="status">
+      <span>{t.getReady}</span>
+      <b>{clock.countdown}</b>
+    </div>
+  );
+}
+
+/** Everyone's progress (or score) during a race, plus the clock in a score race. */
+export function RaceStrip({ table, locale }: { table: TableApi; locale: Locale }) {
+  const t = onlineStrings[locale];
+  const v = table.view;
+  const clock = useRaceClock(table, true);
+  if (!v?.race || table.phase !== "live") return null;
+  const r = v.race;
+  const order = [v.you, ...v.seats.map((_, i) => i).filter((i) => i !== v.you)];
+  const best = Math.max(1, ...r.scores.map((x) => x ?? 0));
+  return (
+    <div className={o.raceBars}>
+      {clock.left !== null && (
+        <div className={o.raceClock}>
+          <span>{t.timeLeft}</span>
+          <b className={clock.left <= 15 ? o.hurry : ""}>{fmtTime(clock.left * 1000)}</b>
+        </div>
+      )}
+      {order.map((i) => {
+        const p = v.seats[i];
+        const pct = r.mode === "score" ? ((r.scores[i] ?? 0) / best) * 100 : r.progress[i];
+        return (
+          <div key={i} className={o.raceRow}>
+            <span>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</span>
+            <span className={o.raceBar}>
+              <span style={{ width: `${Math.round(pct)}%`, background: SEAT_COLORS[order.indexOf(i) % SEAT_COLORS.length] }} />
+            </span>
+            {r.mode === "score" && <b>{(r.scores[i] ?? 0).toLocaleString(locale)}</b>}
+          </div>
+        );
+      })}
     </div>
   );
 }
