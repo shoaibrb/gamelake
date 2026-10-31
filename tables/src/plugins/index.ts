@@ -7,6 +7,8 @@ import { crossword } from "./crossword";
 import { reversi } from "./reversi";
 import { tictactoe } from "./tictactoe";
 import type { Plugin } from "./types";
+import { wordguess } from "./wordguess";
+import { wordsearch } from "./wordsearch";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -15,4 +17,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   crossword,
   tictactoe,
   reversi,
+  wordguess,
+  wordsearch,
 };

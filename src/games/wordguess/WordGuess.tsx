@@ -36,9 +36,14 @@ import {
 } from "./engine";
 import { wgStrings } from "./strings";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import s from "./wordguess.module.css";
 
-type Mode = "easy" | "medium" | "hard" | "daily";
+type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "playing" | "won" | "lost";
 /** Practice game in progress (one slot per language). */
 type Save = {
@@ -63,6 +68,7 @@ const BONUS: Record<Mode, number> = {
   medium: 50,
   hard: 150,
   daily: 100,
+  race: 0,
 };
 const SQUARE: Record<Mark, string> = {
   correct: "🟧",
@@ -137,7 +143,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const size = useTableSize(wrap, !!answers && !!answer);
+  const size = useTableSize(wrap, !!answers && (!!answer || mode === "race"));
   const stage = useRef<HTMLDivElement>(null);
   const tiles = useRef<(HTMLSpanElement | null)[]>([]);
   const particles = useRef<ParticlesHandle>(null);
@@ -158,11 +164,85 @@ export function WordGuess({ locale }: { locale: Locale }) {
     setQuip(q);
   }, []);
 
-  const flash = useCallback((text: string) => {
+  const flash = useCallback((text: string, ms = 1600) => {
     setToast({ text, n: Date.now() });
     if (toastTimer.current) clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 1600);
+    toastTimer.current = setTimeout(() => setToast(null), ms);
   }, []);
+
+  // ---- race: the table picks the word, colours every guess and decides who won ----------------
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const race = mode === "race";
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** A guess is on its way to the table. */
+  const [sending, setSending] = useState(false);
+  const raceRound = useRef(0);
+  /** The answer, once the table reveals it at the end of a round. */
+  const revealed = useRef<string | null>(null);
+  const onRow = useRef<(row: Row) => void>(() => {});
+  const playRef = useRef<(rs: Row[], row: Row) => void>(() => {});
+  const onBad = useRef<(msg: string) => void>(() => {});
+  const table = useTable({
+    game: "wordguess",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium", true);
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => {
+      const r = d as { row?: Row; bad?: "short" | "list" };
+      setSending(false);
+      if (r.row) onRow.current(r.row);
+      else if (r.bad) onBad.current(r.bad === "short" ? t.tooShort : t.notInList);
+    },
+  });
+  const reasonRef = useRef<string | null>(null);
+  reasonRef.current = table.view?.reason ?? null;
+  // the end card names the word, and a round nobody solved gets its own title
+  const setRaceEnd = useCallback(
+    (e: EndCard | null) => {
+      if (!e) return setEnd(null);
+      const w = revealed.current;
+      // let the last row finish turning over first
+      later(
+        () =>
+          setEnd({
+            ...e,
+            title: e.result === "draw" && reasonRef.current === "draw" ? t.race.bothOut : e.title,
+            body: w ? t.race.wordWas(w) : e.body,
+            cells: w ? [...e.cells, { label: t.word, value: w }] : e.cells,
+          }),
+        1100,
+      );
+    },
+    [t],
+  );
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "wordguess",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: setRaceEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const outNow = !!view?.race?.out?.[view.you];
+  /** Race: this seat may type and guess right now. */
+  const raceLive = round.live && !counting && !outNow;
 
   const untilTomorrow = () => {
     const now = new Date();
@@ -234,6 +314,20 @@ export function WordGuess({ locale }: { locale: Locale }) {
       setBounce(false);
       setFlipping(false);
       setToast(null);
+      if (m === "race") {
+        // an empty board until the table hands out a word; races are never saved
+        setAnswer("");
+        setRows([]);
+        setShown(0);
+        setHints([]);
+        setTeaches(0);
+        setStatus("playing");
+        setSending(false);
+        raceRound.current = 0;
+        revealed.current = null;
+        say("idle", t.race.intro);
+        return;
+      }
       if (m === "daily") {
         const ans = dailyAnswer(answers, locale, dailyNumber());
         const d = store<DailySave>(dailyKey(locale));
@@ -316,6 +410,12 @@ export function WordGuess({ locale }: { locale: Locale }) {
     if (!answers) return;
     const done = !!store<DailySave>(dailyKey(locale))?.done;
     setDailyDone(done);
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+      return;
+    }
     const sv = store<Save>(saveKey(locale));
     if (!deepLink.current && done && sv && sv.rows.length) begin(sv.mode);
     else begin(deepLink.current || !done ? "daily" : "medium");
@@ -386,7 +486,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
   );
 
   const submit = useCallback(() => {
-    if (status !== "playing" || flipping || end) return;
+    if (status !== "playing" || flipping || end || (race && (!raceLive || sending))) return;
     unlock();
     const word = cur.join("");
     const bad = (msg: string) => {
@@ -399,6 +499,13 @@ export function WordGuess({ locale }: { locale: Locale }) {
     if (cur.length < LEN) return bad(t.tooShort);
     const v = valid.current;
     if (v && !v.has(word) && !answers?.includes(word)) return bad(t.notInList);
+    if (race) {
+      // only the table knows the word: it checks the guess and sends back the colours
+      if (!raceLive || sending) return;
+      setSending(true);
+      table.send({ t: "race", d: { guess: word } });
+      return;
+    }
     if (mode === "hard") {
       const miss = hardModeMiss(word, rows);
       if (miss)
@@ -410,10 +517,6 @@ export function WordGuess({ locale }: { locale: Locale }) {
     }
     const row: Row = { word, marks: score(word, answer) };
     const rs = [...rows, row];
-    setRows(rs);
-    setCur([]);
-    setLesson(null);
-    setFlipping(true);
     if (mode === "daily")
       store<DailySave>(dailyKey(locale), { rows: rs.map((x) => x.word) });
     else
@@ -424,6 +527,34 @@ export function WordGuess({ locale }: { locale: Locale }) {
         hints,
         teaches,
       });
+    playRef.current(rs, row);
+  }, [
+    status,
+    flipping,
+    end,
+    cur,
+    answers,
+    mode,
+    rows,
+    answer,
+    hints,
+    teaches,
+    flash,
+    say,
+    t,
+    locale,
+    race,
+    raceLive,
+    sending,
+    table,
+  ]);
+
+  /** Turn the newest row's tiles over, then react to it (local games finish here; races wait for the table). */
+  function play(rs: Row[], row: Row) {
+    setRows(rs);
+    setCur([]);
+    setLesson(null);
+    setFlipping(true);
     row.marks.forEach((m, i) =>
       later(
         () => {
@@ -453,7 +584,18 @@ export function WordGuess({ locale }: { locale: Locale }) {
                 won ? 1 : 0.6,
               );
           });
-        if (won || rs.length >= ROWS) return finish(rs, won);
+        if (race) {
+          if (won) {
+            setBounce(true);
+            haptic([10, 30, 10, 30, 20]);
+            return;
+          }
+          if (rs.length >= ROWS) {
+            sfx.boom();
+            say("nervous", t.race.youOut);
+            return;
+          }
+        } else if (won || rs.length >= ROWS) return finish(rs, won);
         const hits = row.marks.filter((m) => m !== "absent").length;
         const greens = row.marks.filter((m) => m === "correct").length;
         if (rs.length === ROWS - 1) say("nervous", t.hop.last);
@@ -463,38 +605,88 @@ export function WordGuess({ locale }: { locale: Locale }) {
       },
       LEN * FLIP + FLIP * 1.4,
     );
-  }, [
-    status,
-    flipping,
-    end,
-    cur,
-    answers,
-    mode,
-    rows,
-    answer,
-    hints,
-    teaches,
-    flash,
-    say,
-    t,
-    finish,
-    locale,
-  ]);
+  }
+  playRef.current = play;
+  onRow.current = (row) => play([...rows, row], row);
+  onBad.current = (msg) => {
+    setShakeN((n) => n + 1);
+    flash(msg);
+    say("think", msg);
+    sfx.unflag();
+    haptic([12, 40, 12]);
+  };
+
+  // a new race round: clear the board for the table's word
+  useEffect(() => {
+    if (!race || !view?.race || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    clearTimers();
+    revealed.current = null;
+    const rs = (view.race.mine as Row[] | undefined) ?? [];
+    setRows(rs);
+    setShown(rs.length);
+    setCur([]);
+    setBounce(false);
+    setFlipping(false);
+    setSending(false);
+    setToast(null);
+    setStatus("playing");
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, view?.race]);
+  // back after a dropped connection: the table's rows are the truth
+  const mineRows = view?.race?.mine as Row[] | undefined;
+  useEffect(() => {
+    if (!race || !mineRows || flipping || mineRows.length <= rows.length) return;
+    setRows(mineRows);
+    setShown(mineRows.length);
+    setSending(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, mineRows, flipping]);
+  useEffect(() => setSending(false), [table.connected]);
+  // the round is over: show the word to everyone
+  useEffect(() => {
+    if (!race || view?.status !== "over") return;
+    const w = (view.race?.reveal as { answer?: string } | undefined)?.answer ?? null;
+    revealed.current = w;
+    setStatus(view.winner === view.you ? "won" : "lost");
+    if (w && view.winner !== view.you) flash(w, 2400);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.status, view?.round]);
+  // left the table (or it closed): back to a blank board for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+  // the other player ran out of rows
+  const theyOut = !!view?.race?.out?.some((x, i) => x && i !== view.you);
+  useEffect(() => {
+    if (!race || !theyOut || !view || view.status !== "playing" || outNow) return;
+    say("happy", t.race.theyOut(round.nameOf(view.seats.findIndex((_, i) => i !== view.you))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, theyOut]);
 
   const type = useCallback(
     (ch: string) => {
-      if (status !== "playing" || flipping || end) return;
+      if (status !== "playing" || flipping || end || (race && !raceLive)) return;
       unlock();
       setCur((x) => (x.length < LEN ? [...x, ch] : x));
       sfx.tap();
       haptic(4);
     },
-    [status, flipping, end],
+    [status, flipping, end, race, raceLive],
   );
   const del = useCallback(() => {
-    if (status !== "playing" || flipping || end) return;
+    if (status !== "playing" || flipping || end || (race && !raceLive)) return;
     setCur((x) => x.slice(0, -1));
-  }, [status, flipping, end]);
+  }, [status, flipping, end, race, raceLive]);
 
   // physical keyboard
   useEffect(() => {
@@ -559,7 +751,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     say("think", text);
   };
 
-  if (!answers || !answer) return <div style={{ minHeight: 640 }} />;
+  if (!answers || (!answer && !race)) return <div style={{ minHeight: 640 }} />;
 
   const keys = keyStates(rows.slice(0, shown));
   const W = Math.max(280, size.w);
@@ -570,7 +762,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       40,
       Math.min(
         (W - 24 - gap * (LEN - 1)) / LEN,
-        (size.avail - (phone ? 570 : 520)) / ROWS,
+        (size.avail - (phone ? 570 : 520) - (race ? 110 : 0)) / ROWS,
         phone ? 62 : 66,
       ),
     ),
@@ -579,15 +771,17 @@ export function WordGuess({ locale }: { locale: Locale }) {
   const hintMap = new Map(hints.map((i) => [i, letters(answer)[i]]));
   const freshKeys = new Set(lesson?.fresh ?? []);
   const canTeach = mode === "easy" || mode === "medium";
-  const playing = status === "playing";
+  const playing = status === "playing" && !(race && outNow);
 
   const modes = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
   const kb = keyboards[locale];
+  const hideBoard = race && (counting || table.phase !== "live");
 
   return (
     <GameShell
@@ -595,7 +789,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
       scene="wordsearch"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode);
+      }}
       stats={
         <>
           <Stat label={t.guesses}>
@@ -622,8 +820,18 @@ export function WordGuess({ locale }: { locale: Locale }) {
       help={mode === "hard" ? `${t.help} ${t.helpHard}` : t.help}
       coach={{ id: "wordguess", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={lesson?.text ?? null}
+      overlay={
+        race && !end ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="wordguess" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="wordguess" />
+          )
+        ) : undefined
+      }
       below={
         <div className={s.below}>
+          {race && <RaceStrip table={table} locale={locale} />}
           <div className={s.kb} role="group" aria-label="Keyboard">
             {kb.map((row, r) => {
               const last = r === kb.length - 1;
@@ -687,7 +895,8 @@ export function WordGuess({ locale }: { locale: Locale }) {
               );
             })}
           </div>
-          <div className={sh.controls}>
+          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+          {!race && <div className={sh.controls}>
             {canTeach && (
               <button
                 type="button"
@@ -715,11 +924,11 @@ export function WordGuess({ locale }: { locale: Locale }) {
             >
               {mode === "daily" ? t.practice : c.newGame}
             </button>
-          </div>
+          </div>}
         </div>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined}>
         {size.w > 0 && (
           <div
             className={s.board}
@@ -803,6 +1012,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

@@ -321,12 +321,12 @@ export class Table extends DurableObject<Env> {
         if (out.score !== undefined && meta.race === "score") r.scores[seat] = Math.max(0, Math.round(out.score));
         if (out.reply !== undefined) send({ t: "reply", d: out.reply });
         if (out.out && !out.done) {
+          // this seat can't finish; the others race on, and if nobody can, it's a draw
           (r.out ??= new Array(s.size).fill(false))[seat] = true;
-          if (meta.race === "score") r.done[seat] = true;
-          // everyone else is out: the last one in wins; nobody left: a draw
-          const alive = s.seats.map((p, i) => (!r.out[i] && p && !p.gone ? i : -1)).filter((i) => i >= 0);
-          if (meta.race === "first" && alive.length <= 1) this.finish(s, alive.length === 1 ? alive[0] : "draw", "win");
-          else if (meta.race === "score" && r.done.every((d, i) => d || s.seats[i]?.bot || s.seats[i]?.gone)) this.settleScore(s);
+          r.done[seat] = true;
+          if (meta.race === "first") {
+            if (s.seats.every((p, i) => r.out[i] || !p || p.gone)) this.finish(s, "draw", "draw");
+          } else if (r.done.every((d, i) => d || s.seats[i]?.bot || s.seats[i]?.gone)) this.settleScore(s);
         } else if (out.done) {
           r.done[seat] = true;
           r.times[seat] = Date.now() - r.startsAt;
@@ -517,7 +517,8 @@ export class Table extends DurableObject<Env> {
         progress: r.progress,
         scores: r.scores,
         times: r.times,
-        out: r.out,
+        ...(r.out ? { out: r.out } : {}),
+        ...(s.status !== "playing" && plug.reveal ? { reveal: plug.reveal(r.secret) } : {}),
         startsAt: r.startsAt,
         endsAt: r.endsAt,
       };

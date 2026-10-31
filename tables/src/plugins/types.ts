@@ -37,7 +37,8 @@ export type RaceAct<P> = {
   score?: number;
   /** This seat has finished (solved it, or its game is over in a score race). */
   done?: boolean;
-  /** This seat is out of a "first" race without finishing (hit a mine, ran out of guesses). */
+  /** "first" races: this seat can't finish any more (e.g. Word Guess out of rows). The others race on;
+   *  if every seat is out, the round is a draw. */
   out?: boolean;
 };
 
@@ -52,6 +53,8 @@ export interface RacePlugin<Sec = unknown, P = unknown> {
   act(secret: Sec, mine: P | undefined, d: unknown, locale: Locale): RaceAct<P> | null;
   /** What a seat sees of its own race state (defaults to the state itself). */
   view?(secret: Sec, mine: P): unknown;
+  /** What everyone may see once the round is over (e.g. the Word Guess answer). */
+  reveal?(secret: Sec): unknown;
 }
 
 export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any>; // eslint-disable-line @typescript-eslint/no-explicit-any

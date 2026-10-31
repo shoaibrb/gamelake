@@ -33,6 +33,8 @@ export const TABLE_GAMES = {
   crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },
+  wordguess: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  wordsearch: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
@@ -72,8 +74,10 @@ export type RaceView = {
   scores: (number | null)[];
   /** Finish time in ms per seat ("first" races), or null. */
   times: (number | null)[];
-  /** Seats out of the race without finishing (hit a mine, ran out of guesses). */
+  /** Seats that can't finish any more ("first" races, e.g. Word Guess out of rows). */
   out?: boolean[];
+  /** Once the round is over: what the game reveals to everyone (e.g. the Word Guess answer). */
+  reveal?: unknown;
   startsAt: number;
   /** Score races: when the clock stops. */
   endsAt: number | null;

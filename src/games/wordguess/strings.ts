@@ -35,6 +35,18 @@ export type WgStrings = {
   };
   /** "Teach me": what you know so far + a word to try, in one or two short sentences. */
   lesson: (k: Knowledge, s: Suggestion, first: boolean) => string;
+  /** Race mode (online): both players chase the same word. */
+  race: {
+    intro: string;
+    /** You used all 6 rows; the other player can still solve it. */
+    youOut: string;
+    /** The other player used all their rows. */
+    theyOut: (name: string) => string;
+    /** Nobody found it. */
+    bothOut: string;
+    /** End card: the answer. */
+    wordWas: (w: string) => string;
+  };
 };
 
 /** "A, B and C" in each language. */
@@ -138,6 +150,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       last: "Last try. You can do it!",
       lost: "Aww. Want another word?",
     },
+    race: {
+      intro: "Same hidden word for both of you. First to guess it wins.",
+      youOut: "Out of rows! If they miss it too, it's a draw.",
+      theyOut: (n) => `${n} is out of rows. Find it and it's yours!`,
+      bothOut: "Nobody found it this time.",
+      wordWas: (w) => `The word was ${w}.`,
+    },
     lesson: makeLesson({
       and: "and",
       or: "or",
@@ -203,6 +222,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       ],
       last: "Último intento. ¡Tú puedes!",
       lost: "Vaya. ¿Otra palabra?",
+    },
+    race: {
+      intro: "La misma palabra secreta para los dos. Gana quien la adivine primero.",
+      youOut: "¡Sin filas! Si tampoco la acierta, será empate.",
+      theyOut: (n) => `${n} se quedó sin filas. ¡Adivínala y ganas!`,
+      bothOut: "Esta vez nadie la encontró.",
+      wordWas: (w) => `La palabra era ${w}.`,
     },
     lesson: makeLesson({
       and: "y",
@@ -273,6 +299,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       last: "Última tentativa. Você consegue!",
       lost: "Ah, essa foi difícil. Mais uma?",
     },
+    race: {
+      intro: "A mesma palavra secreta para os dois. Quem acertar primeiro vence.",
+      youOut: "Acabaram as linhas! Se a outra pessoa também errar, dá empate.",
+      theyOut: (n) => `${n} ficou sem linhas. Acerte e a vitória é sua!`,
+      bothOut: "Ninguém acertou desta vez.",
+      wordWas: (w) => `A palavra era ${w}.`,
+    },
     lesson: makeLesson({
       and: "e",
       or: "ou",
@@ -337,6 +370,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       cold: ["Hiçbiri yok. Bu da işe yarar!", "Soğuk su! Yeni harfler dene."],
       last: "Son deneme. Yapabilirsin!",
       lost: "Off. Yeni bir kelime ister misin?",
+    },
+    race: {
+      intro: "İkiniz için aynı gizli kelime. İlk bilen kazanır.",
+      youOut: "Satırların bitti! O da bulamazsa berabere.",
+      theyOut: (n) => `${n} tüm satırlarını kullandı. Bulursan kazanırsın!`,
+      bothOut: "Bu sefer kimse bulamadı.",
+      wordWas: (w) => `Kelime ${w} idi.`,
     },
     lesson: makeLesson({
       and: "ve",
@@ -406,6 +446,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       last: "Dernier essai. Vous pouvez le faire !",
       lost: "Dommage. Un autre mot ?",
     },
+    race: {
+      intro: "Le même mot mystère pour vous deux. Le premier à le trouver gagne.",
+      youOut: "Plus de lignes ! S'il ou elle rate aussi, c'est match nul.",
+      theyOut: (n) => `${n} n'a plus de lignes. Trouve le mot et c'est gagné !`,
+      bothOut: "Personne ne l'a trouvé cette fois.",
+      wordWas: (w) => `Le mot était ${w}.`,
+    },
     lesson: makeLesson({
       and: "et",
       or: "ni",
@@ -472,6 +519,13 @@ export const wgStrings: Record<Locale, WgStrings> = {
       ],
       last: "Letzter Versuch. Du schaffst das!",
       lost: "Oh nein. Noch ein Wort?",
+    },
+    race: {
+      intro: "Dasselbe geheime Wort für euch beide. Wer es zuerst errät, gewinnt.",
+      youOut: "Keine Zeilen mehr! Errät es dein Gegenüber auch nicht, ist es unentschieden.",
+      theyOut: (n) => `${n} hat keine Zeilen mehr. Errate es und du gewinnst!`,
+      bothOut: "Diesmal hat es niemand gefunden.",
+      wordWas: (w) => `Das Wort war ${w}.`,
     },
     lesson: makeLesson({
       and: "und",
