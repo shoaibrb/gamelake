@@ -6,6 +6,7 @@ import { connect4 } from "./connect4";
 import { crossword } from "./crossword";
 import { minesweeper } from "./minesweeper";
 import { nonograms } from "./nonograms";
+import { ludo } from "./ludo";
 import { reversi } from "./reversi";
 import { sudoku } from "./sudoku";
 import { tictactoe } from "./tictactoe";
@@ -29,4 +30,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   nonograms,
   battleship,
   dominoes,
+  ludo,
 };

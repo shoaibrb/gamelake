@@ -24,6 +24,9 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   view(s: S, seat: number): unknown;
   /** Hop's move for `seat`: used for empty seats Hop fills, and for timeouts at bigger tables. */
   bot?(s: S, seat: number, rand: Rand): M | null;
+  /** The seat to move is partway through a turn of several moves (Ludo: rolled, still has to pick a
+   * token). When Hop plays a timed-out turn he keeps going until this is false. */
+  midTurn?(s: S): boolean;
 }
 
 export type RaceAct<P> = {

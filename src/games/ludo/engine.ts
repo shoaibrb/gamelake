@@ -30,6 +30,13 @@ export type State = {
 };
 export type Move = { token: number; from: number; to: number };
 
+/** Board seats used for a game of 2, 3 or 4 players (2 players sit opposite each other). */
+export const SEATS: Record<number, number[]> = {
+  2: [0, 2],
+  3: [0, 1, 2],
+  4: [0, 1, 2, 3],
+};
+
 /* ---------------- Geometry (15 × 15 grid, seats clockwise from bottom-left) ---------------- */
 
 type Cell = [number, number]; // [col, row]

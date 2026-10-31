@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -15,7 +16,12 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { finishVs, readTally, type Tally, type VsMode } from "../shared/vs";
+import { finishVs, readTally, type AnyVsMode, type Tally, type VsMode } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import {
   HOME,
   LAST_MAIN,
@@ -25,6 +31,7 @@ import {
   newGame,
   nextTurn,
   rankMoves,
+  SEATS,
   tokenXY,
   type Level,
   type Move,
@@ -37,6 +44,20 @@ import { ludoStrings } from "./strings";
 import s from "./ludo.module.css";
 
 type Phase = "setup" | "roll" | "rolling" | "pick" | "moving" | "over";
+
+/** What the table server sends for a Ludo game (see tables/src/plugins/ludo.ts). Engine player i is table seat i. */
+type OnlineGame = {
+  /** Board seat of each table seat. */
+  players: number[];
+  tokens: number[][];
+  cur: number;
+  sixes: number;
+  /** The roll waiting for a token, or null when the seat to move has to roll. */
+  die: number | null;
+  n: number;
+  roll: { seat: number; die: number; n: number; then: "pick" | "none" | "three" } | null;
+  last: { seat: number; token: number; from: number; to: number; caps: [number, number][]; n: number } | null;
+};
 type Save = {
   mode: VsMode;
   count: number;
@@ -46,11 +67,6 @@ type Save = {
 };
 const SAVE = "gl-ludo-save";
 const FAST = "gl-ludo-fast";
-const SEATS: Record<number, number[]> = {
-  2: [0, 2],
-  3: [0, 1, 2],
-  4: [0, 1, 2, 3],
-};
 
 /** Timings in ms: [normal, fast] */
 const T = {
@@ -150,7 +166,9 @@ export function Ludo({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = ludoStrings[locale];
-  const [mode, setMode] = useState<VsMode>("easy");
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<AnyVsMode>("easy");
   const [count, setCount] = useState(2);
   const [game, setGameState] = useState<State>(() =>
     newGame([
@@ -187,10 +205,12 @@ export function Ludo({ locale }: { locale: Locale }) {
   const dieRef = useRef(6);
   const fastRef = useRef(false);
   const teachRef = useRef(false);
-  const modeRef = useRef<VsMode>("easy");
+  const modeRef = useRef<AnyVsMode>("easy");
   const countRef = useRef(2);
   const stats = useRef({ caps: [0, 0, 0, 0], sixes: [0, 0, 0, 0] });
   const timers = useRef<number[]>([]);
+  /** Online: what a tap or key does (set each render, used by the handlers above it). */
+  const onlineAct = useRef<{ roll: () => void; tap: (pi: number, tok: number) => void }>({ roll: () => {}, tap: () => {} });
 
   const setGame = (g: State) => {
     gameRef.current = g;
@@ -219,13 +239,48 @@ export function Ludo({ locale }: { locale: Locale }) {
     return t.names[p.char];
   };
   const level = (): Level =>
-    modeRef.current === "2p" ? "medium" : modeRef.current;
+    modeRef.current === "2p" || modeRef.current === "online" ? "medium" : modeRef.current;
+
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const table = useTable({
+    game: "ludo",
+    locale,
+    // quick match found nobody: a normal Medium game against Hop
+    onNoOpponent: () => {
+      countRef.current = 2;
+      setCount(2);
+      modeRef.current = "medium";
+      setMode("medium");
+      setTally(readTally("ludo-medium"));
+      begin();
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const online = mode === "online";
 
   useEffect(() => {
     setProfile(loadProfile());
     const f = store<boolean>(FAST);
     fastRef.current = !!f;
     setFast(!!f);
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      modeRef.current = "online";
+      setMode("online");
+      setTally(readTally("ludo-online"));
+      say("idle", o.pickTitle);
+      void table.join(code.toUpperCase());
+      return clearTimers;
+    }
     const sv = store<Save>(SAVE);
     if (sv && sv.game?.players?.length) {
       modeRef.current = sv.mode;
@@ -245,7 +300,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   }, []);
 
   /** Back to the "who's playing" card for a mode. */
-  const toSetup = (m: VsMode) => {
+  const toSetup = (m: AnyVsMode) => {
     clearTimers();
     modeRef.current = m;
     setMode(m);
@@ -267,7 +322,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       ),
     );
     setPhase("setup");
-    say("idle", t.setupTitle);
+    say("idle", m === "online" ? o.pickTitle : t.setupTitle);
   };
 
   const begin = () => {
@@ -304,7 +359,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     setHint(null);
     setPhase("roll");
     store<Save>(SAVE, {
-      mode: modeRef.current,
+      mode: modeRef.current as VsMode,
       count: countRef.current,
       game: g,
       caps: stats.current.caps,
@@ -528,6 +583,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   }
 
   const tapToken = (pi: number, tok: number) => {
+    if (modeRef.current === "online") return onlineAct.current.tap(pi, tok);
     if (phaseRef.current !== "pick") return;
     const g = gameRef.current;
     if (pi !== g.cur || g.players[pi].kind !== "human") return;
@@ -543,6 +599,7 @@ export function Ludo({ locale }: { locale: Locale }) {
 
   const roll = () => {
     unlock();
+    if (modeRef.current === "online") return onlineAct.current.roll();
     const g = gameRef.current;
     if (phaseRef.current === "roll" && g.players[g.cur].kind === "human")
       doRoll();
@@ -553,6 +610,13 @@ export function Ludo({ locale }: { locale: Locale }) {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA")) return;
+      if (modeRef.current === "online") {
+        if ((e.key === " " || e.key === "Enter") && !(el && el.tagName === "BUTTON")) {
+          e.preventDefault();
+          roll();
+        } else if (/^[1-4]$/.test(e.key)) onlineAct.current.tap(-1, Number(e.key) - 1);
+        return;
+      }
       if (
         (e.key === " " || e.key === "Enter") &&
         phaseRef.current === "roll" &&
@@ -584,19 +648,232 @@ export function Ludo({ locale }: { locale: Locale }) {
     store(FAST, f);
   };
 
-  const modes: { id: VsMode; label: string }[] = [
+  const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: t.friends },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
+
+  // ---- online: the table server owns the game and rolls the die ----------------------------------
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "ludo",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("ludo-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    // Hop narrates the rolls and moves himself, below
+    narrate: false,
+  });
+  const view = round.view;
+  const og = online && view?.g ? (view.g as OnlineGame) : null;
+  const me = view?.you ?? 0;
+  /** Everyone sees their own pond at the bottom left: the board turns by the local seat. */
+  const turnBy = og ? (og.players[me] ?? 0) : 0;
+  const disp = (boardSeat: number) => (boardSeat - turnBy + 4) % 4;
+  const oPlayersKey = og ? `${og.players.join()}:${turnBy}` : "";
+  const oPlayers: Player[] = useMemo(
+    () => (og ? og.players.map((b, i) => ({ seat: (b - turnBy + 4) % 4, kind: "human" as const, char: i })) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [oPlayersKey],
+  );
+  /** Tokens as drawn: lags the server by one move while that move hops along. */
+  const [oTokens, setOTokens] = useState<number[][] | null>(null);
+  const oTokensRef = useRef<number[][] | null>(null);
+  const [oRolling, setORolling] = useState(false);
+  const [oBusy, setOBusy] = useState(false);
+  const otimers = useRef<number[]>([]);
+  const seen = useRef<{ round: number; n: number } | null>(null);
+  const oName = (i: number) => (i === me ? o.you : round.nameOf(i));
+  const showTokens = (ts: number[][] | null) => {
+    oTokensRef.current = ts;
+    setOTokens(ts);
+  };
+  const clearOTimers = () => {
+    otimers.current.forEach((id) => clearTimeout(id));
+    otimers.current = [];
+  };
+  const oLater = (ms: number, fn: () => void) => otimers.current.push(window.setTimeout(fn, ms));
+
+  // a new event from the table: spin the die, hop the token along, and Hop says what happened
+  useEffect(() => {
+    if (!online || !og || !view) {
+      seen.current = null;
+      clearOTimers();
+      showTokens(null);
+      setORolling(false);
+      setOBusy(false);
+      return;
+    }
+    const prev = seen.current;
+    if (prev && prev.round === view.round && prev.n === og.n) return;
+    seen.current = { round: view.round, n: og.n };
+    clearOTimers();
+    setAnim(null);
+    setORolling(false);
+    setOBusy(false);
+    const playing = view.status === "playing";
+    const myTurnNow = playing && og.cur === me;
+    /** Whose turn it is now, said after whatever just happened. */
+    const sayTurn = () => {
+      if (!playing) return;
+      if (!myTurnNow) say("think", o.theirTurn(oName(og.cur)));
+      else if (og.die !== null) say("idle", t.pick);
+      else say(og.sixes ? "happy" : "idle", og.sixes ? t.six : t.tapRoll);
+    };
+    const L = og.last;
+    const R = og.roll;
+    // a new round, or (re)joining a game in progress: just show it
+    if (!prev || prev.round !== view.round || og.n - prev.n > 1) {
+      showTokens(og.tokens);
+      setLastMoved(null);
+      if (playing && og.n === 0) sfx.flag();
+      sayTurn();
+      return;
+    }
+    if (R && R.n === og.n) {
+      // a roll: the die spins for everyone
+      showTokens(og.tokens);
+      setORolling(true);
+      sfx.tap();
+      oLater(T.roll[0], () => {
+        setORolling(false);
+        sfx.pop(R.die);
+        if (R.seat === me) haptic(8);
+        if (R.then !== "pick" && R.seat !== me && myTurnNow) sayTurn();
+        else if (R.then === "three") {
+          sfx.unflag();
+          say(R.seat === me ? "nervous" : "think", R.seat === me ? t.threeSixes : t.onlineThree(oName(R.seat)));
+        } else if (R.then === "none") {
+          if (R.seat === me && R.die !== 6) say("think", t.noMove);
+          else if (R.seat !== me) say("think", t.onlineNoMove(oName(R.seat)));
+          else sayTurn();
+        } else if (R.seat === me) say("idle", t.pick);
+        else say("think", t.onlineRolled(oName(R.seat), R.die));
+      });
+      return;
+    }
+    if (L && L.n === og.n) {
+      // a move: the token hops square by square, then the board catches up (captures, home)
+      const from = oTokensRef.current ?? og.tokens;
+      showTokens(from.map((ts, pi) => (pi === L.seat ? ts.map((p, k) => (k === L.token ? L.from : p)) : ts)));
+      setOBusy(true);
+      const steps = L.from < 0 ? [0] : Array.from({ length: L.to - L.from }, (_, k) => L.from + k + 1);
+      // a little quicker than at home: Hop's next move can come along in under a second
+      const step = 110;
+      steps.forEach((pos, k) =>
+        oLater(k * step, () => {
+          setAnim({ pi: L.seat, token: L.token, pos, step: k });
+          sfx.pop(Math.min(8, k));
+        }),
+      );
+      oLater(steps.length * step, () => {
+        setAnim(null);
+        setOBusy(false);
+        showTokens(og.tokens);
+        setLastMoved([L.seat, L.token]);
+        const [lx, ly] = tokenXY(disp(og.players[L.seat]), L.token, L.to);
+        const pt = pointOf(lx, ly);
+        particles.current?.ripple(pt.x, pt.y, 30, COLORS[L.seat]);
+        if (L.caps.length) {
+          particles.current?.splash(pt.x, pt.y, 18);
+          sfx.cascade(10);
+          haptic([20, 30, 20]);
+          const vi = L.caps[0][0];
+          if (L.seat === me) say("happy", t.youCaptured(oName(vi)));
+          else if (vi === me) say("nervous", t.lostToken(oName(L.seat)));
+          else say("think", t.captured(oName(L.seat), oName(vi)));
+          return;
+        }
+        if (L.to >= HOME) {
+          particles.current?.burst(pt.x, pt.y);
+          sfx.flag();
+          if (L.seat === me) {
+            say("happy", t.home);
+            return;
+          }
+        }
+        sayTurn();
+      });
+      return;
+    }
+    showTokens(og.tokens);
+    sayTurn();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, og?.n, view?.round, !!og]);
+  useEffect(() => clearOTimers, []);
+
+  // a player left mid-game and Hop took their seat: say so
+  const bots = view ? view.seats.map((p) => !!p?.bot) : [];
+  const botsSeen = useRef<string>("");
+  useEffect(() => {
+    if (!online || !view) return;
+    const key = `${view.round}:${bots.join()}`;
+    const before = botsSeen.current;
+    botsSeen.current = key;
+    if (view.status !== "playing" || !before.startsWith(`${view.round}:`)) return;
+    const was = before.slice(before.indexOf(":") + 1).split(",");
+    const i = bots.findIndex((b, k) => b && was[k] === "false");
+    if (i >= 0) say("happy", t.onlineHopTakes(view.seats[i]?.name ?? ""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, view?.round, bots.join()]);
+
+  const oMyTurn = !!og && round.myTurn && og.cur === me;
+  const oCanRoll = oMyTurn && og.die === null && !oRolling && !oBusy;
+  const oMoves = useMemo(() => {
+    if (!og || !oMyTurn || og.die === null) return [] as Move[];
+    const st: State = {
+      players: og.players.map((seat, i) => ({ seat, kind: "human", char: i })),
+      tokens: og.tokens,
+      cur: og.cur,
+      sixes: og.sixes,
+    };
+    return legalMoves(st, og.die);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [og?.n, view?.round, oMyTurn]);
+  const oCanPick = oMoves.length > 0 && !oRolling && !oBusy;
+  onlineAct.current = {
+    roll: () => {
+      if (oCanRoll) table.send({ t: "move", m: { roll: true } });
+    },
+    tap: (pi, tok) => {
+      if (!og || !oCanPick || (pi !== -1 && pi !== me)) return;
+      if (!oMoves.some((m) => m.from === og.tokens[me][tok])) {
+        sfx.unflag();
+        return;
+      }
+      unlock();
+      table.send({ t: "move", m: { token: tok } });
+    },
+  };
+  // only one thing to do with this roll: do it after a short beat so you can see it
+  useEffect(() => {
+    if (!og || !oCanPick || oMoves.length !== 1) return;
+    const tok = oMoves[0].token;
+    const id = window.setTimeout(() => table.send({ t: "move", m: { token: tok } }), T.auto[0]);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [og?.n, oCanPick]);
 
   const cur = game.players[game.cur];
   const curColor = COLORS[cur.char];
   const humanTurn =
     cur.kind === "human" && phase !== "setup" && phase !== "over";
-  const turnLabel =
-    phase === "setup" || phase === "over"
+  const turnLabel = online
+    ? og && view?.status === "playing"
+      ? og.cur === me
+        ? v.yourTurn
+        : o.theirTurn(round.nameOf(og.cur))
+      : "—"
+    : phase === "setup" || phase === "over"
       ? "—"
       : mode === "2p"
         ? t.turnOf(nameOf(game, game.cur))
@@ -613,8 +890,12 @@ export function Ludo({ locale }: { locale: Locale }) {
     pos: number;
     small: boolean;
   }[] = [];
-  game.players.forEach((p, pi) =>
-    game.tokens[pi].forEach((pos0, tok) => {
+  /** Who's on the board and where their tokens are: the local game, or the table's. */
+  const bPlayers = online ? oPlayers : game.players;
+  const bTokens = online ? (oTokens ?? og?.tokens ?? []) : game.tokens;
+  const tokenName = (pi: number) => (online ? oName(pi) : nameOf(game, pi));
+  bPlayers.forEach((p, pi) =>
+    (bTokens[pi] ?? []).forEach((pos0, tok) => {
       const pos =
         anim && anim.pi === pi && anim.token === tok ? anim.pos : pos0;
       const [x, y] = tokenXY(p.seat, tok, pos);
@@ -636,7 +917,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       d.small = true;
     });
   }
-  const movableFrom = new Set(moves.map((m) => m.from));
+  const movableFrom = new Set((online ? (oCanPick ? oMoves : []) : moves).map((m) => m.from));
   const hintTarget = hint
     ? tokenXY(game.players[game.cur].seat, hint.move.token, hint.move.to)
     : null;
@@ -647,15 +928,24 @@ export function Ludo({ locale }: { locale: Locale }) {
       scene="2048"
       modes={modes}
       mode={mode}
-      onMode={(m) => toSetup(m as VsMode)}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        toSetup(m as AnyVsMode);
+      }}
       stats={
         <>
           <span className={sh.turn}>
             <span
               className={sh.turnDot}
               style={{
-                background:
-                  phase === "setup" ? "var(--surface-raised)" : curColor,
+                background: online
+                  ? og && view?.status === "playing"
+                    ? COLORS[og.cur]
+                    : "var(--surface-raised)"
+                  : phase === "setup"
+                    ? "var(--surface-raised)"
+                    : curColor,
               }}
             />
             {turnLabel}
@@ -676,9 +966,14 @@ export function Ludo({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={t.help}
-      lesson={hint?.text ?? null}
+      lesson={online ? null : (hint?.text ?? null)}
+      below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} /> : undefined}
       overlay={
-        phase === "setup" ? (
+        online ? (
+          end ? null : (
+            <OnlineOverlay table={table} locale={locale} game="ludo" />
+          )
+        ) : phase === "setup" ? (
           <div className={s.setupLayer}>
             <div className={s.setup} role="dialog" aria-label={t.setupTitle}>
               <h2>{t.setupTitle}</h2>
@@ -733,7 +1028,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     >
       <div className={s.wrap}>
         <div ref={boardRef} className={s.board}>
-          <Board players={game.players} />
+          <Board players={bPlayers} />
           {hintTarget && (
             <span
               className={s.target}
@@ -748,12 +1043,13 @@ export function Ludo({ locale }: { locale: Locale }) {
             />
           )}
           {drawn.map((d) => {
-            const p = game.players[d.pi];
-            const movable =
-              phase === "pick" &&
-              d.pi === game.cur &&
-              p.kind === "human" &&
-              movableFrom.has(game.tokens[d.pi][d.tok]);
+            const p = bPlayers[d.pi];
+            const movable = online
+              ? d.pi === me && movableFrom.has(bTokens[d.pi][d.tok])
+              : phase === "pick" &&
+                d.pi === game.cur &&
+                p.kind === "human" &&
+                movableFrom.has(game.tokens[d.pi][d.tok]);
             const hinted =
               hint && d.pi === game.cur && d.tok === hint.move.token;
             const hopping = anim && anim.pi === d.pi && anim.token === d.tok;
@@ -783,7 +1079,7 @@ export function Ludo({ locale }: { locale: Locale }) {
                 }
                 onClick={() => tapToken(d.pi, d.tok)}
                 tabIndex={movable ? 0 : -1}
-                aria-label={`${nameOf(game, d.pi)} ${d.tok + 1}`}
+                aria-label={`${tokenName(d.pi)} ${d.tok + 1}`}
                 aria-disabled={!movable}
               >
                 <span
@@ -797,34 +1093,55 @@ export function Ludo({ locale }: { locale: Locale }) {
           })}
         </div>
         <div className={s.dock}>
-          <button
-            type="button"
-            className={`${s.side} ${teachOn ? s.sideOn : ""}`}
-            aria-pressed={teachOn}
-            onClick={toggleTeach}
-          >
-            <span aria-hidden="true">💡</span>
-            {c.teachBtn}
-          </button>
-          <Die
-            value={die}
-            rolling={phase === "rolling"}
-            color={curColor}
-            live={phase === "roll" && humanTurn}
-            label={t.roll}
-            onRoll={roll}
-          />
-          <button
-            type="button"
-            className={`${s.side} ${fast ? s.sideOn : ""}`}
-            aria-pressed={fast}
-            onClick={toggleFast}
-          >
-            <span aria-hidden="true">⏩</span>
-            {t.fast}
-          </button>
+          {online ? (
+            <span />
+          ) : (
+            <button
+              type="button"
+              className={`${s.side} ${teachOn ? s.sideOn : ""}`}
+              aria-pressed={teachOn}
+              onClick={toggleTeach}
+            >
+              <span aria-hidden="true">💡</span>
+              {c.teachBtn}
+            </button>
+          )}
+          {online ? (
+            // the table's die: the last roll, in the colour of whoever rolled it
+            <Die
+              value={og?.roll?.die ?? 6}
+              rolling={oRolling}
+              color={og ? COLORS[oRolling && og.roll ? og.roll.seat : og.cur] : "#3A6C79"}
+              live={oCanRoll}
+              label={t.roll}
+              onRoll={roll}
+            />
+          ) : (
+            <Die
+              value={die}
+              rolling={phase === "rolling"}
+              color={curColor}
+              live={phase === "roll" && humanTurn}
+              label={t.roll}
+              onRoll={roll}
+            />
+          )}
+          {online ? (
+            <span />
+          ) : (
+            <button
+              type="button"
+              className={`${s.side} ${fast ? s.sideOn : ""}`}
+              aria-pressed={fast}
+              onClick={toggleFast}
+            >
+              <span aria-hidden="true">⏩</span>
+              {t.fast}
+            </button>
+          )}
         </div>
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

@@ -340,7 +340,8 @@ export class Table extends DurableObject<Env> {
       case "start": {
         // the host can start a bigger table early; Hop fills the empty seats
         if (s.status !== "waiting" || seat !== s.seats.findIndex((p) => p && !p.bot)) return;
-        if (s.seats.filter(Boolean).length < meta.seats.min - 1) return;
+        // …once at least one friend has sat down
+        if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
         this.start(s);
         break;
       }
@@ -459,7 +460,11 @@ export class Table extends DurableObject<Env> {
           // out of time: a 2-player game is lost; at a bigger table, or while placing, Hop moves for them
           for (const i of acting) {
             if (s.status !== "playing") break;
-            if ((s.size > 2 || turn === null) && this.botPlays(s, i)) continue;
+            if ((s.size > 2 || turn === null) && this.botPlays(s, i)) {
+              // a turn of several moves (roll, then pick): Hop finishes it
+              for (let k = 0; k < 4 && plug.midTurn?.(s.g) && plug.turn(s.g) === i && this.botPlays(s, i); k++);
+              continue;
+            }
             this.seatLost(s, i, "timeout");
           }
           if (s.status === "playing") this.afterTurn(s);

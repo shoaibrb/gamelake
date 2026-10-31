@@ -40,6 +40,7 @@ export const TABLE_GAMES = {
   nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   battleship: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   dominoes: { kind: "turn", seats: { min: 2, max: 2 } },
+  ludo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 20 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

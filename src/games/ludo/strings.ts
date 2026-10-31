@@ -32,6 +32,11 @@ export type LudoStrings = {
   homeCount: string;
   resume: string;
   changePlayers: string;
+  /** Online: what another player's roll did. */
+  onlineRolled: (name: string, n: number) => string;
+  onlineNoMove: (name: string) => string;
+  onlineThree: (name: string) => string;
+  onlineHopTakes: (name: string) => string;
   teach: {
     home: string;
     capture: (victim: string) => string;
@@ -76,6 +81,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "Home",
     resume: "Welcome back! Your game is right where you left it.",
     changePlayers: "Players",
+    onlineRolled: (n, d) => `${n} rolled a ${d}.`,
+    onlineNoMove: (n) => `${n} can't move with that roll.`,
+    onlineThree: (n) => `Three sixes for ${n}: turn lost!`,
+    onlineHopTakes: (n) => `${n} left, so I'll play their tokens!`,
     teach: {
       home: "Move this one: it reaches home with this exact roll!",
       capture: (v) =>
@@ -122,6 +131,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "En casa",
     resume: "¡Hola de nuevo! Tu partida sigue donde la dejaste.",
     changePlayers: "Jugadores",
+    onlineRolled: (n, d) => `${n} sacó un ${d}.`,
+    onlineNoMove: (n) => `${n} no puede mover con esa tirada.`,
+    onlineThree: (n) => `¡Tres seises para ${n}: pierde el turno!`,
+    onlineHopTakes: (n) => `${n} se fue, ¡así que muevo yo sus fichas!`,
     teach: {
       home: "Mueve esta: ¡llega a casa con esta tirada exacta!",
       capture: (v) =>
@@ -166,6 +179,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "Em casa",
     resume: "Que bom te ver! Sua partida está onde você parou.",
     changePlayers: "Jogadores",
+    onlineRolled: (n, d) => `${n} tirou ${d}.`,
+    onlineNoMove: (n) => `${n} não tem como mover com esse dado.`,
+    onlineThree: (n) => `Três seis seguidos para ${n}: perdeu a vez!`,
+    onlineHopTakes: (n) => `${n} saiu, então eu jogo com as peças dele!`,
     teach: {
       home: "Mova esta: ela chega em casa com esse número exato!",
       capture: (v) =>
@@ -210,6 +227,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "Evde",
     resume: "Tekrar hoş geldin! Oyunun kaldığın yerde.",
     changePlayers: "Oyuncular",
+    onlineRolled: (n, d) => `${n} ${d} attı.`,
+    onlineNoMove: (n) => `${n} bu zarla oynayamıyor.`,
+    onlineThree: (n) => `${n} üst üste üç 6 attı: sırası yandı!`,
+    onlineHopTakes: (n) => `${n} ayrıldı, taşlarını artık ben oynuyorum!`,
     teach: {
       home: "Bunu oynat: bu zarla tam eve giriyor!",
       capture: (v) => `Bunu oynat: ${v} taşını yakalayıp gölüne geri yolluyor!`,
@@ -255,6 +276,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "Arrivés",
     resume: "Re-bonjour ! Votre partie vous attend là où vous l'avez laissée.",
     changePlayers: "Joueurs",
+    onlineRolled: (n, d) => `${n} a fait ${d}.`,
+    onlineNoMove: (n) => `${n} ne peut pas jouer avec ce lancer.`,
+    onlineThree: (n) => `Trois 6 d'affilée pour ${n} : tour perdu !`,
+    onlineHopTakes: (n) => `${n} est parti, je joue ses pions !`,
     teach: {
       home: "Avancez celui-ci : il arrive pile avec ce dé !",
       capture: (v) =>
@@ -301,6 +326,10 @@ export const ludoStrings: Record<Locale, LudoStrings> = {
     homeCount: "Im Ziel",
     resume: "Willkommen zurück! Dein Spiel wartet, wo du aufgehört hast.",
     changePlayers: "Spieler",
+    onlineRolled: (n, d) => `${n} hat eine ${d} gewürfelt.`,
+    onlineNoMove: (n) => `${n} kann mit diesem Wurf nicht ziehen.`,
+    onlineThree: (n) => `Drei Sechsen für ${n}: Zug verloren!`,
+    onlineHopTakes: (n) => `${n} ist weg, ich spiele jetzt die Figuren weiter!`,
     teach: {
       home: "Zieh diese: mit genau dieser Zahl kommt sie ins Ziel!",
       capture: (v) =>
