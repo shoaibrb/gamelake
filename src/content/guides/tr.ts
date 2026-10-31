@@ -539,6 +539,34 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
+    dominoes: {
+      intro:
+        "Kurbağa Hop'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok.",
+      howTo: [
+        "Sen ve Hop 28 taşlık çift altılı setten 7'şer taş alırsınız. Kalanlar kapalı olarak pazarda durur.",
+        "En yüksek çifti (6-6, sonra 5-5…) olan oyuna başlar. Kimsede çift yoksa en ağır taş başlar.",
+        "Sıran gelince sayısı iki açık uçtan birine uyan bir taş oyna. Oynanabilecek taşlar yukarı kalkar: birine dokun ya da bir uca sürükle. İki uca da uyuyorsa istediğin uca dokun.",
+        "Hiçbir taş uymuyor mu? Pazara dokun ve uyan bir taş gelene kadar çek. Pazar boşsa pas geçersin. Bloklu kurallarda taş çekilmez: sadece pas geçersin.",
+        "Elini bitirerek eli kazan ve Hop'un elinde kalan puanları al. Kimse oynayamazsa oyun kilitlenir ve eli hafif olan kazanır. 100 puana (Kolay'da 50) ilk ulaşan maçı kazanır.",
+      ],
+      tips: [
+        "6-6 ve 6-5 gibi ağır taşları erken elden çıkar: Hop elini önce bitirirse elindeki her puan onun olur.",
+        "Çiftleri de erken oyna: çift taş tek bir sayıya uyar, elde kalma ihtimali en yüksek olandır.",
+        "Hop hangi ucu bırakırsa bıraksın cevap verebilmek için elinde farklı sayılar tut.",
+        "Aynı sayıdan birkaç taşın varsa o sayıyı açık uç yap: cevap vermeye devam edebilirsin.",
+        "Hop taş çektiğinde ya da pas geçtiğinde dikkat et: o anki uçlardaki sayılardan hiç yok. Bu sayıları açık bırak, yine çeksin.",
+        "Takıldın mı? Öğret düğmesine bas: Hop iyi bir taşı işaretler ve nedenini anlatır.",
+      ],
+      faq: [
+        ["Domino nasıl oynanır?", "Her oyuncu 7 taş alır. En yüksek çift başlar, sonra oyuncular sırayla sayısı açık uçlardan birine uyan taşlar koyar. Oynayamazsan pazardan çekersin (pazar boşsa pas geçersin). Bütün taşlarını ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır."],
+        ["Dominoda puan nasıl hesaplanır?", "Bu çekmeli oyunda eli kazanan, rakibin elinde kalan taşların toplam puanını alır. Oyun kilitlenirse puanı az olan kazanır ve diğerinin puanını alır. Maç 100 puana, Kolay'da 50 puana kadar oynanır."],
+        ["Kimse oynayamazsa ne olur?", "Oyun kilitlenir. İki el sayılır ve puanı düşük olan eli kazanır. Puanlar eşitse kimse puan almaz."],
+        ["Çekmeli ve bloklu domino arasındaki fark nedir?", "Çekmeli dominoda oynayamadığında pazardan taş çekersin. Bloklu dominoda çekecek pazar yoktur, sadece pas geçersin; bu yüzden rakibin uçlarını kapatmak daha da önemlidir."],
+        ["Çift altılı domino setinde kaç taş var?", "28 taş: 0'dan 6'ya kadar her sayı çifti bir kez bulunur, 0-0'dan 6-6'ya yedi çift dahil. Bütün setin toplamı 168 puandır."],
+        ["Dominoda en iyi strateji nedir?", "Ağır taşları ve çiftleri erken oyna, elinde farklı sayılar tut, en çok taşın olan sayıya doğru oyna ve rakibin hangi sayılarda taş çektiğini ya da pas geçtiğini hatırla."],
+        ["Bu domino oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve hesap gerekmez."],
+      ],
+    },
   },
 };
 

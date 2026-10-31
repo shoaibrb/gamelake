@@ -23,7 +23,8 @@ export type GameArt =
   | "reversi"
   | "ludo"
   | "watersort"
-  | "nonograms";
+  | "nonograms"
+  | "dominoes";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -254,6 +255,21 @@ export const games: Game[] = [
       tr: "Atla, dama çıkar, tahtayı temizle. Bot ya da arkadaş.",
       fr: "Sautez, allez à dame et videz le damier.",
       de: "Springen, Dame werden, Brett leeren. Bot oder Freund.",
+    },
+  },
+  {
+    id: "dominoes",
+    art: "dominoes",
+    category: "board",
+    name: { en: "Dominoes", es: "Dominó", pt: "Dominó", tr: "Domino", fr: "Dominos", de: "Domino" },
+    slug: { en: "dominoes", es: "domino", pt: "domino", tr: "domino", fr: "dominos", de: "domino-spiel" },
+    blurb: {
+      en: "Match the ends, empty your hand, beat Hop to 100.",
+      es: "Casa las puntas, vacía tu mano y gánale a Hop.",
+      pt: "Combine as pontas, bata e vença o Hop.",
+      tr: "Uçları eşleştir, elini bitir, Hop'u yen.",
+      fr: "Assortissez les bouts, videz votre main, battez Hop.",
+      de: "Enden anlegen, Hand leeren, Hop schlagen.",
     },
   },
   {
