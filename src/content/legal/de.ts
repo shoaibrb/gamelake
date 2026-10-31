@@ -9,7 +9,7 @@ const de: LegalSet = {
       {
         heading: "Kostenlose Spiele, die sich auf deinem Handy zu Hause fühlen",
         body: [
-          "GameLake ist eine kleine, unabhängige Spieleseite. Jedes Spiel hier stammt von uns selbst: Minesweeper, Sudoku, Wortsuche, Kreuzworträtsel, Snake, Tic Tac Toe, Vier in einer Reihe und Schach, und weitere sind schon unterwegs. Sie laufen direkt in deinem Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung.",
+          "GameLake ist eine kleine, unabhängige Spieleseite. Jedes Spiel hier stammt von uns selbst: schon 24 Klassiker, von Solitär, Spider, FreeCell, Mahjong und Minesweeper bis Sudoku, Kreuzworträtsel, Wörter raten, Schach, Dame, Ludo, Domino, Puzzles und Nonogrammen, und weitere sind schon unterwegs. Logikspiele haben einen Zeig's-mir-Knopf, der den nächsten Zug zeigt und erklärt, warum. Sie laufen direkt in deinem Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung.",
           "Jedes Spiel ist zuerst für Touchscreens gestaltet, damit es sich auf deinem Handy wie eine App spielt, und funktioniert mit Maus und Tastatur genauso gut.",
         ],
       },

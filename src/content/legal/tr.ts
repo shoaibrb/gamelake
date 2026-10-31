@@ -9,7 +9,7 @@ const tr: LegalSet = {
       {
         heading: "Telefonunda kendini evinde hissettiren ücretsiz oyunlar",
         body: [
-          "GameLake küçük ve bağımsız bir oyun sitesi. Buradaki her oyun bizim: Mayın Tarlası, Sudoku, Kelime Avı, Günlük Bulmaca, Yılan Oyunu, XOX, 4 Taş ve Satranç; daha fazlası da yolda. Hepsi telefonda, tablette ya da bilgisayarda doğrudan tarayıcında çalışır; indirme yok, kayıt yok.",
+          "GameLake küçük ve bağımsız bir oyun sitesi. Buradaki her oyun bizim: şimdiden 24 klasik oyun var; Solitaire, Örümcek, FreeCell, Mahjong ve Mayın Tarlası'ndan Sudoku, Bulmaca, Kelime Tahmin, Satranç, Dama, Kızma Birader, Domino, Yapboz ve Nonogram'a kadar. Daha fazlası da yolda. Mantık oyunlarında bir sonraki hamleyi gösterip nedenini anlatan Öğret düğmesi var. Hepsi telefonda, tablette ya da bilgisayarda doğrudan tarayıcında çalışır; indirme yok, kayıt yok.",
           "Her oyun önce dokunmatik ekran düşünülerek tasarlandı; böylece telefonunda bir uygulama gibi oynanır, fare ve klavyeyle de aynı şekilde sorunsuz çalışır.",
         ],
       },

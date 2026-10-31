@@ -9,7 +9,7 @@ const fr: LegalSet = {
       {
         heading: "Des jeux gratuits faits pour votre téléphone",
         body: [
-          "GameLake est un petit site de jeux indépendant. Tous les jeux proposés ici sont les nôtres : Démineur, Sudoku, Mots mêlés, Mots croisés, Jeu du serpent, Morpion, 4 en ligne et Échecs, et d'autres arrivent bientôt. Ils fonctionnent directement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription.",
+          "GameLake est un petit site de jeux indépendant. Tous les jeux proposés ici sont les nôtres : déjà 24 classiques, du Solitaire, Spider, FreeCell, Mahjong et Démineur au Sudoku, Mots croisés, Mot mystère, Échecs, Dames, Petits chevaux, Dominos, Puzzles et Logimages, et d'autres arrivent bientôt. Les jeux de logique ont un bouton Apprends-moi qui montre le coup suivant et explique pourquoi. Ils fonctionnent directement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription.",
           "Chaque jeu est d'abord conçu pour le tactile : il se joue comme une application sur votre téléphone, et fonctionne tout aussi bien avec une souris et un clavier.",
         ],
       },
