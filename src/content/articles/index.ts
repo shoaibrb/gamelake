@@ -54,6 +54,10 @@ import reversiHowToPlay from "./en/how-to-play-reversi";
 import ludoStrategy from "./en/ludo-strategy";
 import wordGameStrategy from "./en/5-letter-word-game-strategy";
 import bubbleHowToPlay from "./en/how-to-play-bubble-shooter";
+import seaBattleOnline from "./en/play-sea-battle-online-with-friends";
+import fourInARowOnline from "./en/play-4-in-a-row-online-with-friends";
+import ludoOnline from "./en/play-ludo-online-with-friends";
+import chessOnline from "./en/play-chess-online-with-friends";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -64,6 +68,7 @@ export const articles: Article[] = [
   chessPieces,
   castlingEnPassantStalemate,
   scholarsMate,
+  chessOnline,
   solitaireHowToPlay,
   solitaireSetup,
   solitaireWin,
@@ -81,7 +86,9 @@ export const articles: Article[] = [
   sudokuBrain,
   fourInARowHowToPlay,
   connect4Win,
+  fourInARowOnline,
   seaBattleStrategy,
+  seaBattleOnline,
   checkersHowToPlay,
   checkersRules,
   checkersWin,
@@ -95,6 +102,7 @@ export const articles: Article[] = [
   wordGameStrategy,
   ludoHowToPlay,
   ludoStrategy,
+  ludoOnline,
   reversiHowToPlay,
   reversiWin,
   waterSortHowToPlay,
