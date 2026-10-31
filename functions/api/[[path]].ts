@@ -7,6 +7,7 @@
  */
 
 import { allowedEndpoint, sendPush, vapidKeys } from "../../server/push";
+import { isTableGame } from "../../src/games/shared/tableProtocol";
 
 interface Env {
   DB?: D1Database;
@@ -485,9 +486,11 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const game = url.searchParams.get("game") ?? "";
       const mode = url.searchParams.get("mode") ?? "";
       const period = url.searchParams.get("period") ?? "all";
-      if (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode))
+      // "online" boards are read-only here: the table server writes those results, never the browser
+      const online = mode === "online" && isTableGame(game);
+      if (!online && (!(SCORE_GAMES.has(game) || VS_GAMES.has(game)) || !MODES.has(mode)))
         return fail(400, "bad_board");
-      const vs = VS_GAMES.has(game);
+      const vs = VS_GAMES.has(game) || online;
       const agg = vs ? "SUM(won)" : "MAX(score)";
       let where = "game = ? AND mode = ?";
       const args: (string | number)[] = [game, mode];

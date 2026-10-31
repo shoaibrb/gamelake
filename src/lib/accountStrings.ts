@@ -9,6 +9,8 @@ export type AccountStrings = {
   easy: string;
   medium: string;
   hard: string;
+  /** Leaderboard tab: results against other people at online tables. */
+  online: string;
   wins: string;
   win: string;
   points: string;
@@ -58,6 +60,7 @@ const en: AccountStrings = {
   easy: "Easy",
   medium: "Medium",
   hard: "Hard",
+  online: "Online",
   wins: "wins",
   win: "win",
   points: "pts",
@@ -119,6 +122,7 @@ const es: AccountStrings = {
   easy: "Fácil",
   medium: "Medio",
   hard: "Difícil",
+  online: "En línea",
   wins: "victorias",
   win: "victoria",
   you: "Tú",
@@ -178,6 +182,7 @@ const pt: AccountStrings = {
   easy: "Fácil",
   medium: "Médio",
   hard: "Difícil",
+  online: "Online",
   wins: "vitórias",
   win: "vitória",
   you: "Você",
@@ -237,6 +242,7 @@ const tr: AccountStrings = {
   easy: "Kolay",
   medium: "Orta",
   hard: "Zor",
+  online: "Çevrimiçi",
   wins: "galibiyet",
   win: "galibiyet",
   points: "puan",
@@ -296,6 +302,7 @@ const fr: AccountStrings = {
   easy: "Facile",
   medium: "Moyen",
   hard: "Difficile",
+  online: "En ligne",
   wins: "victoires",
   win: "victoire",
   you: "Vous",
@@ -356,6 +363,7 @@ const de: AccountStrings = {
   easy: "Leicht",
   medium: "Mittel",
   hard: "Schwer",
+  online: "Online",
   wins: "Siege",
   win: "Sieg",
   points: "Pkt.",

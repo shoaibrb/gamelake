@@ -11,6 +11,7 @@ import {
 import { accountStrings, hatEmoji } from "@/lib/accountStrings";
 import type { Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
+import { isTableGame } from "@/games/shared/tableProtocol";
 import s from "./account.module.css";
 
 type Period = "today" | "week" | "all";
@@ -24,9 +25,11 @@ export function Leaderboard({
 }) {
   const t = accountStrings[locale];
   const vs = (vsGames as readonly string[]).includes(game);
-  const modes = vs
-    ? (["easy", "medium", "hard"] as const)
-    : (["easy", "medium", "hard", "daily"] as const);
+  // games with online tables get an "Online" board: wins against other people, recorded by the table server
+  const modes = [
+    ...(vs ? (["easy", "medium", "hard"] as const) : (["easy", "medium", "hard", "daily"] as const)),
+    ...(isTableGame(game) ? (["online"] as const) : []),
+  ];
   const [mode, setMode] = useState<string>(vs ? "hard" : "medium");
   const [period, setPeriod] = useState<Period>("week");
   const [board, setBoard] = useState<Board | null>(null);

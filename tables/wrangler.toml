@@ -17,3 +17,10 @@ class_name = "Lobby"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Table", "Lobby"]
+
+# The site's database: online results are written here by the table itself (so they can't be faked
+# from a browser) and shown on each game's leaderboard under "Online".
+[[d1_databases]]
+binding = "DB"
+database_name = "gamelake"
+database_id = "38c120d8-9e55-426d-9d84-b16dc76f719d"

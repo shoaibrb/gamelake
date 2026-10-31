@@ -28,6 +28,8 @@ import type { RacePlugin, TurnPlugin } from "./plugins/types";
 export interface Env {
   TABLE: DurableObjectNamespace<Table>;
   LOBBY: DurableObjectNamespace<Lobby>;
+  /** The site's D1 database, for online results on the leaderboards. Optional so the table still runs without it. */
+  DB?: D1Database;
 }
 
 /** How long Hop "thinks" before a move, so his turns are visible. */
@@ -259,6 +261,31 @@ export class Table extends DurableObject<Env> {
     s.turnEnds = null;
     s.botAt = null;
     if (winner !== "draw") s.score[winner]++;
+    this.record(s, winner);
+  }
+
+  /**
+   * Online results go straight into the site's scores table (mode "online"), written here rather than
+   * by the browser, so they can't be faked. Only games between at least two people count; Hop's seats
+   * and players who'd left before the end are skipped.
+   */
+  private record(s: State, winner: number | "draw") {
+    const db = this.env.DB;
+    if (!db) return;
+    const people = s.seats.map((p, i) => ({ p, i })).filter(({ p }) => p && !p.bot && !p.uid.startsWith("hop-"));
+    if (people.length < 2) return;
+    const at = Math.floor(Date.now() / 1000);
+    const day = new Date().toISOString().slice(0, 10);
+    const rows = people.map(({ p, i }) => {
+      const won = winner === i ? 1 : 0;
+      const score = won ? 300 : winner === "draw" ? 80 : 0;
+      return db
+        .prepare(
+          "INSERT INTO scores (user_id, game, mode, score, won, day, created_at) SELECT ?, ?, 'online', ?, ?, ?, ? WHERE NOT EXISTS (SELECT 1 FROM users WHERE id = ? AND banned = 1)",
+        )
+        .bind(p!.uid, s.game, score, won, day, at, p!.uid);
+    });
+    this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
   }
 
   /** Hop plays `seat`'s turn. Returns false if the plug-in has no move for him. */
