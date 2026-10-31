@@ -14,7 +14,7 @@ const pt: GuideSet = {
         "A palavra do dia é a mesma para todos e muda todo dia. Fácil, Médio e Difícil são partidas de treino que você pode repetir. No Difícil, é preciso reaproveitar todas as pistas.",
       ],
       tips: [
-        "Comece com uma palavra de cinco letras diferentes e comuns, como SORTE, CAMPO ou LIMÃO.",
+        "Comece com uma palavra de cinco letras diferentes e comuns, como COLAR, CORAL ou TOCAR.",
         "No segundo palpite, teste letras novas em vez de repetir as que ficaram escuras.",
         "As vogais A, E e O aparecem em muitas palavras: descubra-as cedo.",
         "Travou? Toque em Me ensina (Fácil e Médio) e o Hop explica o que você já sabe e sugere uma palavra que combina com todas as pistas.",

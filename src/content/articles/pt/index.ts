@@ -5,6 +5,37 @@ import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
+import minesweeperPatterns from "./minesweeper-patterns";
+import nonogramTechniques from "./nonogram-techniques";
+import howToPlaySolitaire from "./how-to-play-solitaire";
+import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
+import spiderSolitaireStrategy from "./spider-solitaire-strategy";
+import howToPlayFreecell from "./how-to-play-freecell";
+import freecellStrategy from "./freecell-strategy";
+import dominoesStrategy from "./dominoes-strategy";
+import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
+import howToPlayMexicanTrainDominoes from "./how-to-play-mexican-train-dominoes";
+import ludoStrategy from "./ludo-strategy";
+import ticTacToeStrategy from "./tic-tac-toe-strategy";
+import howToPlayFourInARow from "./how-to-play-four-in-a-row";
+import howToPlayReversi from "./how-to-play-reversi";
+import howToPlay2048 from "./how-to-play-2048";
+import howToWin2048 from "./how-to-win-2048";
+import howToBeatTheSnakeGame from "./how-to-beat-the-snake-game";
+import snakeGameHistory from "./snake-game-history";
+import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
+import howToPlayBubbleShooter from "./how-to-play-bubble-shooter";
+import howToPlayWaterSortPuzzle from "./how-to-play-water-sort-puzzle";
+import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
+import howToPlayMahjongSolitaire from "./how-to-play-mahjong-solitaire";
+import mahjongSolitaireStrategy from "./mahjong-solitaire-strategy";
+import howToPlaySeaBattle from "./how-to-play-sea-battle";
+import seaBattleStrategy from "./sea-battle-strategy";
+import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
+import fiveLetterWordGameStrategy from "./5-letter-word-game-strategy";
+import howToDoACrosswordPuzzle from "./how-to-do-a-crossword-puzzle";
+import howToFindWordsInAWordSearch from "./how-to-find-words-in-a-word-search";
+import wordSearchForKids from "./word-search-for-kids";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -53,4 +84,35 @@ export const translations: TranslatedArticle[] = [
   bubbleShooterTips,
   howToDoAJigsawPuzzleFaster,
   waterSortPuzzleTips,
+  minesweeperPatterns,
+  nonogramTechniques,
+  howToPlaySolitaire,
+  howToPlaySpiderSolitaire,
+  spiderSolitaireStrategy,
+  howToPlayFreecell,
+  freecellStrategy,
+  dominoesStrategy,
+  howToKeepScoreInDominoes,
+  howToPlayMexicanTrainDominoes,
+  ludoStrategy,
+  ticTacToeStrategy,
+  howToPlayFourInARow,
+  howToPlayReversi,
+  howToPlay2048,
+  howToWin2048,
+  howToBeatTheSnakeGame,
+  snakeGameHistory,
+  howToPlayBlockPuzzle,
+  howToPlayBubbleShooter,
+  howToPlayWaterSortPuzzle,
+  howToDoAJigsawPuzzle,
+  howToPlayMahjongSolitaire,
+  mahjongSolitaireStrategy,
+  howToPlaySeaBattle,
+  seaBattleStrategy,
+  isSudokuGoodForYourBrain,
+  fiveLetterWordGameStrategy,
+  howToDoACrosswordPuzzle,
+  howToFindWordsInAWordSearch,
+  wordSearchForKids,
 ];

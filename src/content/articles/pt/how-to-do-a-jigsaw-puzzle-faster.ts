@@ -188,7 +188,11 @@ const article: TranslatedArticle = {
       "Dá. Os quebra-cabeças do GameLake são grátis no navegador do celular, tablet ou computador, de 12 a 63 peças, com um quebra-cabeça Diário novo todo dia.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;
