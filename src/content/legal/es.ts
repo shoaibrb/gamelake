@@ -44,7 +44,7 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake, por qué y cómo eliminarlo.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "En resumen",
@@ -69,7 +69,7 @@ const es: LegalSet = {
           "Perfil de jugador: un ID de jugador aleatorio, tu apodo (uno aleatorio como \"Ripple902\" hasta que lo cambies), tu nivel, el sombrero elegido y tu progreso en los juegos, para poder restaurarlo en otro dispositivo.",
           "Cuenta (solo si creas una): tu nombre de usuario y una contraseña cifrada de forma segura mediante hash. Nunca guardamos tu contraseña en sí y no pedimos ninguna dirección de correo electrónico.",
           "Puntuaciones: el juego, el modo, la puntuación, si ganaste y cuándo jugaste, para que funcionen las clasificaciones y tu historial. Tu apodo, tu sombrero y tu nivel se muestran públicamente en las clasificaciones.",
-          "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP.",
+          "Recuentos de uso anónimos: cada día contamos cuántas veces se abren las páginas y cuántas partidas se empiezan y se terminan, por idioma y tipo de dispositivo (teléfono, tableta o computadora). Estos recuentos no están vinculados a ti, a tu dispositivo ni a tu dirección IP. Para distinguir visitantes de páginas vistas, cada visita recibe además un código diario: un código de un solo sentido creado a partir de tu dirección IP y tu tipo de navegador, mezclados con una clave aleatoria que cambia cada día y luego se borra. Nunca guardamos la dirección IP; el código no permite identificarte, cambia de un día a otro y se borra a los 35 días.",
           "Registros de seguridad: para evitar que alguien intente adivinar contraseñas o saturar el sitio, registramos brevemente la dirección IP usada en los intentos de inicio de sesión, de registro y de creación de invitados. Estos registros se eliminan pasadas 24 horas.",
         ],
       },
@@ -78,7 +78,7 @@ const es: LegalSet = {
         body: [
           "Cuando envías un juego desde la página Para desarrolladores, guardamos tu nombre o el de tu estudio, tu email, el título, la descripción, la categoría y los idiomas del juego, los enlaces que nos das, el idioma de la página y cuándo lo enviaste. Solo lo usamos para revisar el juego y responderte sobre él, con tu consentimiento. No te añadimos a ninguna lista de correo.",
           "Conservamos los envíos hasta 12 meses después de terminar de revisarlos, o más tiempo si publicamos el juego (para poder darte el crédito). Escríbenos a hello@gamelake.com y borraremos el tuyo antes. Para frenar el spam, la dirección IP desde la que se envía el formulario se guarda en nuestros registros de seguridad hasta 24 horas.",
-          "Juegos insertados: cuando un juego de GameLake está insertado en otra web, contamos cuántas veces se carga al día y en qué web (solo el nombre de dominio). Los juegos insertados no crean perfil de jugador ni envían puntuaciones; el progreso se queda en el navegador.",
+          "Juegos insertados: cuando un juego de GameLake está insertado en otra web, contamos cuántas veces se carga al día y en qué web (solo el nombre de dominio), y cuántas personas distintas lo vieron ese día, con el mismo código diario. Los juegos insertados no crean perfil de jugador ni envían puntuaciones; el progreso se queda en el navegador.",
         ],
       },
       {
@@ -126,7 +126,7 @@ const es: LegalSet = {
   terms: {
     title: "Condiciones de uso",
     description: "Las reglas sencillas para usar GameLake.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "Uso de GameLake",
@@ -155,7 +155,7 @@ const es: LegalSet = {
       {
         heading: "Insertar nuestros juegos",
         body: [
-          "Puedes insertar gratis los juegos propios de GameLake en tu web con el código del botón Insertar o de la página Para desarrolladores. Deja el marco, la barra de GameLake y el enlace de crédito tal cual: no los recortes, tapes, superpongas ni ocultes, no presentes los juegos como tuyos y no los insertes en webs con contenido ilegal, para adultos, de odio o de apuestas. Insertar los juegos no te da ningún otro derecho sobre ellos. Podemos detener las inserciones que incumplan estas normas y cambiar o retirar juegos en cualquier momento.",
+          "Puedes insertar gratis los juegos propios de GameLake en tu web con el código del botón Insertar o de la página Para desarrolladores. Deja el marco, la barra de GameLake y el enlace de crédito tal cual: no los recortes, tapes, superpongas ni ocultes, no presentes los juegos como tuyos y no los insertes en webs con contenido ilegal, para adultos, de odio o de apuestas. Insertar los juegos no te da ningún otro derecho sobre ellos. Podemos desactivar la inserción en las webs que incumplan estas normas (en lugar del juego se mostrará un enlace para jugar en GameLake) y cambiar o retirar juegos en cualquier momento.",
         ],
       },
       {

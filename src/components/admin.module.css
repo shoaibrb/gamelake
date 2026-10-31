@@ -503,3 +503,65 @@ button.tr:hover {
     display: none;
   }
 }
+
+/* developers: embedding sites */
+.subhead {
+  margin: var(--space-6) 0 4px;
+  font-size: 16px;
+}
+.siteRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  font-size: 14px;
+}
+.siteMain {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.siteNums {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+.siteActions {
+  display: flex;
+  gap: 6px;
+}
+.siteActions button {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.chips span {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--surface-raised);
+  font-size: 12px;
+  font-weight: 600;
+}
+.archived {
+  margin-top: var(--space-6);
+}
+.archived summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .siteRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .siteNums {
+    text-align: left;
+  }
+}

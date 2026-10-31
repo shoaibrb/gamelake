@@ -23,6 +23,7 @@ type Stats = {
   byLocale: { locale: string; n: number }[];
   byDevice: { device: string; n: number }[];
   viewsPerDay: { d: string; n: number }[];
+  visitorsPerDay?: { d: string; n: number }[];
   reminders: number;
 };
 
@@ -192,10 +193,10 @@ function Overview() {
       </div>
 
       <DayChart
-        title="Visits per day"
-        sub="Pages opened, last 14 days (UTC). Counted anonymously, no cookies."
-        label="visits"
-        days={last14(st.viewsPerDay, (d, r) => ({ d, n: r?.n ?? 0 }))}
+        title="Visitors per day"
+        sub="Unique visitors, last 14 days (UTC): a daily-changing anonymous id, no cookies, no stored IP. Hover a bar for page views (every page opened)."
+        label="visitors"
+        days={last14(st.visitorsPerDay ?? [], (d, r) => ({ d, n: r?.n ?? 0, extra: `${st.viewsPerDay.find((v) => v.d === d)?.n ?? 0} page views` }))}
       />
       <DayChart
         title="Games finished per day"
@@ -590,18 +591,12 @@ const STATUSES = ["new", "reviewing", "accepted", "declined"];
 function DevelopersPanel() {
   const [status, setStatus] = useState("");
   const [rows, setRows] = useState<Submission[] | null>(null);
-  const [embeds, setEmbeds] = useState<{ hosts: { host: string; n: number; games: number }[]; perGame: { game: string; n: number }[] } | null>(null);
   const load = useCallback(() => {
     api<{ rows: Submission[] }>(`admin/submissions?${new URLSearchParams({ status })}`)
       .then((r) => setRows(r.rows))
       .catch(() => {});
   }, [status]);
   useEffect(load, [load]);
-  useEffect(() => {
-    api<NonNullable<typeof embeds>>("admin/embeds")
-      .then(setEmbeds)
-      .catch(() => {});
-  }, []);
   const setRowStatus = (id: number, st: string) => void api(`admin/submissions/${id}`, { method: "PATCH", body: { status: st } }).then(load);
 
   return (
@@ -669,20 +664,214 @@ function DevelopersPanel() {
           </div>
         )}
       </section>
-      <section className={s.card}>
-        <h2>Embeds · last 30 days</h2>
-        <p className={s.muted}>Loads of embedded games, by the site they&apos;re on.</p>
-        {!embeds ? (
-          <p className={s.muted}>Loading…</p>
-        ) : embeds.hosts.length === 0 ? (
-          <p className={s.muted}>No embeds yet.</p>
-        ) : (
-          <div className={s.split}>
-            <HBars rows={embeds.hosts.map((h) => ({ label: h.host, n: h.n, sub: `${h.games} game${h.games === 1 ? "" : "s"}` }))} />
-            <HBars rows={embeds.perGame.map((g) => ({ label: gameName(g.game), n: g.n }))} />
-          </div>
-        )}
-      </section>
+      <EmbedSites />
     </>
+  );
+}
+
+/* ---------------- Developers: sites that embed our games ---------------- */
+
+type EmbedSite = {
+  site: string;
+  hosts: string[];
+  first_seen: number;
+  last_seen: number;
+  loads: number;
+  loads30: number;
+  viewers30: number;
+  archived_at: number | null;
+  games: { game: string; first_seen: number; last_seen: number; loads: number; loads30: number }[];
+};
+type EmbedBlockRow = { host: string; reason: string; created_at: number };
+type Embeds = {
+  sites: EmbedSite[];
+  blocks: EmbedBlockRow[];
+  perGame: { game: string; n: number; viewers: number }[];
+  unknown: { loads: number; viewers: number };
+  totals: { loads: number; viewers: number };
+  now: number;
+  activeDays: number;
+};
+
+const fmtDate = (t: number) => new Date(t * 1000).toLocaleDateString("en", { day: "numeric", month: "short", year: "numeric" });
+const blockFor = (blocks: EmbedBlockRow[], site: string) => blocks.find((b) => site === b.host || site.endsWith(`.${b.host}`) || b.host.endsWith(`.${site}`));
+
+function EmbedSites() {
+  const [data, setData] = useState<Embeds | null>(null);
+  const [domain, setDomain] = useState("");
+  const [reason, setReason] = useState("");
+  const [msg, setMsg] = useState("");
+  const load = useCallback(() => {
+    api<Embeds>("admin/embeds")
+      .then(setData)
+      .catch(() => {});
+  }, []);
+  useEffect(load, [load]);
+
+  const block = async (host: string, why: string) => {
+    try {
+      const r = await api<{ host: string }>("admin/embeds/blocks", { method: "POST", body: { host, reason: why } });
+      setMsg(`Blocked ${r.host}. Its embeds show “play it on GameLake” within a minute.`);
+      load();
+      return true;
+    } catch (e) {
+      setMsg(e instanceof ApiError && e.code === "own_site" ? "That’s GameLake itself." : "Couldn’t block that: check the domain.");
+      return false;
+    }
+  };
+  const unblock = (host: string) =>
+    void api("admin/embeds/blocks", { method: "DELETE", body: { host } }).then(() => {
+      setMsg(`Unblocked ${host}.`);
+      load();
+    });
+  const archive = (site: string, archived: boolean) => void api("admin/embeds/sites", { method: "PUT", body: { site, archived } }).then(load);
+  const askBlock = (site: string) => {
+    const why = window.prompt(`Block ${site} (and its subdomains) from embedding GameLake games?\nReason (only you see it):`, "");
+    if (why !== null) void block(site, why);
+  };
+  const submit = async (ev: FormEvent) => {
+    ev.preventDefault();
+    if (domain.trim() && (await block(domain.trim(), reason.trim()))) {
+      setDomain("");
+      setReason("");
+    }
+  };
+
+  if (!data) return <section className={s.card}><h2>Embeds</h2><p className={s.muted}>Loading…</p></section>;
+
+  const activeSince = data.now - data.activeDays * 86_400;
+  const archived = (x: EmbedSite) => x.archived_at != null && x.archived_at >= x.last_seen;
+  const visible = data.sites.filter((x) => !blockFor(data.blocks, x.site) && !archived(x));
+  const active = visible.filter((x) => x.last_seen >= activeSince).sort((a, b) => b.loads30 - a.loads30 || b.last_seen - a.last_seen);
+  const past = visible.filter((x) => x.last_seen < activeSince).sort((a, b) => b.last_seen - a.last_seen);
+  const hidden = data.sites.filter((x) => !blockFor(data.blocks, x.site) && archived(x));
+
+  const row = (x: EmbedSite, kind: "active" | "past" | "archived") => (
+    <div key={x.site} className={s.siteRow}>
+      <div className={s.siteMain}>
+        <b>{x.site}</b>
+        {x.hosts.some((h) => h !== x.site) && <small className={s.dim}> {x.hosts.filter((h) => h !== x.site).join(", ")}</small>}
+        <div className={s.chips}>
+          {x.games.map((g) => (
+            <span key={g.game} title={`First seen ${fmtDate(g.first_seen)} · last seen ${fmtDate(g.last_seen)} · ${g.loads.toLocaleString()} loads in all`}>
+              {gameName(g.game)}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className={s.siteNums}>
+        <span>
+          <b>{x.loads30.toLocaleString()}</b> {x.loads30 === 1 ? "load" : "loads"} · <b>{x.viewers30.toLocaleString()}</b> {x.viewers30 === 1 ? "viewer" : "viewers"} <small className={s.dim}>30 d</small>
+        </span>
+        <small className={s.dim}>
+          {kind === "active" ? `last seen ${ago(x.last_seen)}` : `last seen ${fmtDate(x.last_seen)}`} · since {fmtDate(x.first_seen)}
+        </small>
+      </div>
+      <div className={s.siteActions}>
+        {kind === "archived" ? (
+          <button type="button" className={s.btnGhost} onClick={() => archive(x.site, false)}>
+            Restore
+          </button>
+        ) : (
+          <button type="button" className={s.btnGhost} onClick={() => archive(x.site, true)} title="Hide from these lists until the site loads a game again">
+            Archive
+          </button>
+        )}
+        <button type="button" className={s.btnDanger} onClick={() => askBlock(x.site)}>
+          Block
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <section className={s.card}>
+      <h2>Embeds</h2>
+      <p className={s.muted}>
+        Sites that put our games in an iframe, grouped by domain (www., m. and subdomains count as one site). A load is every time the frame opens; viewers are unique per day
+        (an anonymous id that changes daily: no cookies, no stored IP), summed over the days.
+      </p>
+      <div className={s.tiles}>
+        <div className={s.tile}>
+          <span>Active sites</span>
+          <b>{active.length}</b>
+          <small>seen in the last {data.activeDays} days</small>
+        </div>
+        <div className={s.tile}>
+          <span>Loads · 30 days</span>
+          <b>{data.totals.loads.toLocaleString()}</b>
+        </div>
+        <div className={s.tile}>
+          <span>Viewers · 30 days</span>
+          <b>{data.totals.viewers.toLocaleString()}</b>
+          <small>unique per day</small>
+        </div>
+        <div className={s.tile}>
+          <span>Hidden site</span>
+          <b>{data.unknown.loads.toLocaleString()}</b>
+          <small>loads from pages that hide their address</small>
+        </div>
+      </div>
+
+      <h3 className={s.subhead}>Active · seen in the last {data.activeDays} days</h3>
+      {active.length ? <div className={s.table}>{active.map((x) => row(x, "active"))}</div> : <p className={s.muted}>No site has loaded a game this week.</p>}
+
+      <h3 className={s.subhead}>Past · not seen for {data.activeDays}+ days</h3>
+      <p className={s.muted}>Most of these took the embed down. They move back to Active if they load a game again.</p>
+      {past.length ? <div className={s.table}>{past.map((x) => row(x, "past"))}</div> : <p className={s.muted}>None.</p>}
+
+      <h3 className={s.subhead}>Blocked</h3>
+      <p className={s.muted}>Blocked sites (and their subdomains) get a “This game can’t be shown on this site — play it on GameLake” page instead of the game.</p>
+      <form className={s.toolbar} onSubmit={submit}>
+        <input value={domain} onChange={(e) => setDomain(e.target.value)} placeholder="Block a domain, e.g. example.com" aria-label="Domain to block" />
+        <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" aria-label="Reason" maxLength={200} />
+        <button type="submit" className={s.btnWarn} disabled={!domain.trim()}>
+          Block
+        </button>
+      </form>
+      {msg && <p className={s.msg} role="status">{msg}</p>}
+      {data.blocks.length ? (
+        <div className={s.table}>
+          {data.blocks.map((b) => {
+            const seen = data.sites.filter((x) => x.site === b.host || x.site.endsWith(`.${b.host}`) || b.host.endsWith(`.${x.site}`));
+            return (
+              <div key={b.host} className={s.siteRow}>
+                <div className={s.siteMain}>
+                  <b>{b.host}</b> <i className={s.ban}>blocked</i>
+                  {b.reason && <div className={s.dim}>{b.reason}</div>}
+                </div>
+                <div className={s.siteNums}>
+                  <small className={s.dim}>
+                    blocked {fmtDate(b.created_at)}
+                    {seen.length ? ` · last embed load ${fmtDate(Math.max(...seen.map((x) => x.last_seen)))}` : ""}
+                  </small>
+                </div>
+                <div className={s.siteActions}>
+                  <button type="button" className={s.btnGhost} onClick={() => unblock(b.host)}>
+                    Unblock
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p className={s.muted}>No blocked sites.</p>
+      )}
+
+      {hidden.length > 0 && (
+        <details className={s.archived}>
+          <summary>Archived ({hidden.length})</summary>
+          <div className={s.table}>{hidden.map((x) => row(x, "archived"))}</div>
+        </details>
+      )}
+
+      {data.perGame.length > 0 && (
+        <>
+          <h3 className={s.subhead}>By game · 30 days</h3>
+          <HBars rows={data.perGame.map((g) => ({ label: gameName(g.game), n: g.n, sub: `${g.viewers.toLocaleString()} ${g.viewers === 1 ? "viewer" : "viewers"}` }))} />
+        </>
+      )}
+    </section>
   );
 }

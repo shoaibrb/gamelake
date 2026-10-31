@@ -44,7 +44,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre, pourquoi, et comment le supprimer.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "En bref",
@@ -69,7 +69,7 @@ const fr: LegalSet = {
           "Profil de joueur : un identifiant de joueur aléatoire, votre pseudo (un pseudo aléatoire comme « Ripple902 » tant que vous ne le changez pas), votre niveau, le chapeau choisi et votre progression, afin de pouvoir les restaurer sur un autre appareil.",
           "Compte (uniquement si vous en créez un) : votre nom d'utilisateur et un mot de passe haché de manière sécurisée. Nous n'enregistrons jamais votre mot de passe lui-même, et nous ne demandons pas d'adresse e-mail.",
           "Scores : le jeu, le mode, le score, si vous avez gagné et quand vous avez joué, pour que les classements et votre historique fonctionnent. Votre pseudo, votre chapeau et votre niveau sont affichés publiquement dans les classements.",
-          "Statistiques d'utilisation anonymes : chaque jour, nous comptons combien de fois les pages sont ouvertes et combien de parties sont commencées et terminées, par langue et par type d'appareil (téléphone, tablette ou ordinateur). Ces comptages ne sont liés ni à vous, ni à votre appareil, ni à votre adresse IP.",
+          "Statistiques d'utilisation anonymes : chaque jour, nous comptons combien de fois les pages sont ouvertes et combien de parties sont commencées et terminées, par langue et par type d'appareil (téléphone, tablette ou ordinateur). Ces comptages ne sont liés ni à vous, ni à votre appareil, ni à votre adresse IP. Pour distinguer les visiteurs des pages vues, chaque visite reçoit aussi un code visiteur du jour : un code à sens unique calculé à partir de votre adresse IP et de votre type de navigateur, mélangés à une clé aléatoire qui change chaque jour puis est supprimée. Nous ne conservons jamais l'adresse IP ; le code ne permet pas de vous identifier, change d'un jour à l'autre et est supprimé au bout de 35 jours.",
           "Journaux de sécurité : pour empêcher que des personnes devinent des mots de passe ou saturent le site, nous enregistrons brièvement l'adresse IP utilisée lors des tentatives de connexion, d'inscription et de création de joueur invité. Ces journaux sont supprimés au bout de 24 heures.",
         ],
       },
@@ -78,7 +78,7 @@ const fr: LegalSet = {
         body: [
           "Quand vous envoyez un jeu depuis la page Développeurs, nous enregistrons votre nom ou celui de votre studio, votre adresse email, le titre, la description, la catégorie et les langues du jeu, les liens que vous indiquez, la langue de la page et la date d'envoi. Nous les utilisons uniquement pour examiner le jeu et vous répondre à son sujet, avec votre accord. Nous ne vous inscrivons à aucune liste de diffusion.",
           "Nous conservons les envois jusqu'à 12 mois après la fin de l'examen, ou plus longtemps pour les jeux publiés (afin de vous créditer). Écrivez à hello@gamelake.com et nous supprimerons le vôtre plus tôt. Pour limiter le spam, l'adresse IP utilisée pour envoyer le formulaire est conservée dans nos journaux de sécurité 24 heures au maximum.",
-          "Jeux intégrés : quand un jeu GameLake est intégré à un autre site, nous comptons combien de fois il se charge par jour et sur quel site (le nom de domaine uniquement). Les jeux intégrés ne créent pas de profil joueur et n'envoient pas de scores ; la progression reste dans le navigateur.",
+          "Jeux intégrés : quand un jeu GameLake est intégré à un autre site, nous comptons combien de fois il se charge par jour et sur quel site (le nom de domaine uniquement), et combien de personnes différentes l'ont vu ce jour-là, avec le même code du jour. Les jeux intégrés ne créent pas de profil joueur et n'envoient pas de scores ; la progression reste dans le navigateur.",
         ],
       },
       {
@@ -126,7 +126,7 @@ const fr: LegalSet = {
   terms: {
     title: "Conditions d'utilisation",
     description: "Les règles simples pour utiliser GameLake.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "Utiliser GameLake",
@@ -155,7 +155,7 @@ const fr: LegalSet = {
       {
         heading: "Intégrer nos jeux",
         body: [
-          "Vous pouvez intégrer gratuitement les jeux de GameLake à votre site avec le code du bouton Intégrer ou de la page Développeurs. Laissez le cadre, la barre GameLake et le lien de crédit tels quels : ne les rognez pas, ne les couvrez pas, ne les masquez pas, ne présentez pas les jeux comme les vôtres et ne les intégrez pas sur des sites au contenu illégal, adulte, haineux ou de jeux d'argent. L'intégration ne vous donne aucun autre droit sur les jeux. Nous pouvons arrêter les intégrations qui enfreignent ces règles, et modifier ou retirer des jeux à tout moment.",
+          "Vous pouvez intégrer gratuitement les jeux de GameLake à votre site avec le code du bouton Intégrer ou de la page Développeurs. Laissez le cadre, la barre GameLake et le lien de crédit tels quels : ne les rognez pas, ne les couvrez pas, ne les masquez pas, ne présentez pas les jeux comme les vôtres et ne les intégrez pas sur des sites au contenu illégal, adulte, haineux ou de jeux d'argent. L'intégration ne vous donne aucun autre droit sur les jeux. Nous pouvons désactiver l'intégration sur les sites qui enfreignent ces règles (le jeu est alors remplacé par un lien pour y jouer sur GameLake), et modifier ou retirer des jeux à tout moment.",
         ],
       },
       {

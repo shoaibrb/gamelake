@@ -8,6 +8,9 @@
 
 import { allowedEndpoint, sendPush, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
+import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
+import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
+import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
 interface Env {
   DB?: D1Database;
@@ -99,7 +102,8 @@ const DEV_SCHEMA = [
     created_at INTEGER NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS game_submissions_time ON game_submissions(created_at)`,
-  // Embedded games: loads per day, game and host site. Hostnames of websites only, nothing about players.
+  // Embedded games: loads per day, game and embedding site. Websites only, nothing about players.
+  // "host" holds the site's registrable domain (example.co.uk), or "?" when the site hides its address.
   `CREATE TABLE IF NOT EXISTS embed_counters (
     day TEXT NOT NULL,
     game TEXT NOT NULL,
@@ -107,6 +111,24 @@ const DEV_SCHEMA = [
     n INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, game, host)
   )`,
+  // Each site and game: when it was first and last seen, all-time loads, and the last full hostname.
+  `CREATE TABLE IF NOT EXISTS embed_sites (
+    site TEXT NOT NULL,
+    game TEXT NOT NULL,
+    first_seen INTEGER NOT NULL,
+    last_seen INTEGER NOT NULL,
+    loads INTEGER NOT NULL DEFAULT 0,
+    host TEXT NOT NULL,
+    PRIMARY KEY (site, game)
+  )`,
+  `CREATE INDEX IF NOT EXISTS embed_sites_seen ON embed_sites(last_seen)`,
+  // Sites the owner archived in /admin (hidden from the lists until they load a game again).
+  `CREATE TABLE IF NOT EXISTS embed_site_state (
+    site TEXT PRIMARY KEY,
+    archived_at INTEGER
+  )`,
+  EMBED_BLOCKS_SCHEMA,
+  ...VISITOR_SCHEMA,
 ];
 const SUBMISSION_CATEGORIES = new Set(["puzzle", "word", "board", "cards", "arcade", "other"]);
 const SUBMISSION_STATUSES = new Set(["new", "reviewing", "accepted", "declined"]);
@@ -396,6 +418,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         /* already applied */
       }
     }
+    await migrateEmbedSites(db);
     ready = true;
   }
 
@@ -468,6 +491,16 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         !safeEqual(await hashPassword(b.password, row.pass_salt), row.pass_hash)
       )
         return fail(401, "bad_login");
+      // Signing in on a device that already plays as a guest: that guest is this same person.
+      // Fold its games into the account and remove it, instead of leaving a second "player" behind.
+      const guest = await currentUser(db, req);
+      if (guest && !guest.username && !guest.banned && guest.id !== row.id) {
+        await db.batch([
+          db.prepare("UPDATE scores SET user_id = ? WHERE user_id = ?").bind(row.id, guest.id),
+          db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(guest.id),
+          db.prepare("DELETE FROM users WHERE id = ?").bind(guest.id),
+        ]);
+      }
       const token = await newSession(db, row.id);
       return json(
         {
@@ -571,6 +604,11 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
         )
         .bind(utcDay(), page, kind, locale, device)
         .run();
+      // a page view also marks today's anonymous visitor id, so reloads aren't new visitors
+      if (kind === "view") {
+        const today = utcDay();
+        await db.prepare("INSERT OR IGNORE INTO visitor_days (day, vid) VALUES (?, ?)").bind(today, await visitorId(db, req, today, "site")).run();
+      }
       return json({ ok: true });
     }
 
@@ -614,19 +652,37 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- developers: embed loads per host site ---------------------------------
     if (path === "embed" && method === "POST") {
-      const b = await body<{ game: string; host: string }>(req);
+      // host: the page the frame sits in; ancestors: every page above it (location.ancestorOrigins,
+      // Chrome and Safari), so a blocked site can't launder the frame through a page of its own.
+      const b = await body<{ game: string; host: string; ancestors: string[] }>(req);
       const game = String(b.game ?? "");
-      const host = String(b.host ?? "").toLowerCase();
       if (!PAGES.has(game) || game === "home" || game === "me") return fail(400, "bad_event");
-      if (host.length > 253 || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return fail(400, "bad_event");
+      const ancestors = Array.isArray(b.ancestors) ? b.ancestors.slice(0, 10).map(String) : [];
+      const host = normalizeHost(typeof b.host === "string" ? b.host : null) ?? normalizeHost(ancestors[0]);
+      if (findBlock(await embedBlocks(db), [host, ...ancestors])) return json({ ok: true, blocked: true });
+      if (host && isOwnSite(host)) return json({ ok: true, blocked: false });
       const ua = req.headers.get("user-agent") ?? "";
-      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
-      if (!(await allow(db, `embed:${ip}`, 60, 3600))) return json({ ok: true });
-      await db
-        .prepare("INSERT INTO embed_counters (day, game, host, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, game, host) DO UPDATE SET n = n + 1")
-        .bind(utcDay(), game, host)
-        .run();
-      return json({ ok: true });
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true, blocked: false });
+      if (!(await allow(db, `embed:${ip}`, 60, 3600))) return json({ ok: true, blocked: false });
+      // "?" collects loads from frames whose page hides its address (no-referrer, sandboxed pages)
+      const site = host ? siteOf(host) : "?";
+      const today = utcDay();
+      const vid = await visitorId(db, req, today, "embed");
+      const stmts = [
+        db.prepare("INSERT INTO embed_counters (day, game, host, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, game, host) DO UPDATE SET n = n + 1").bind(today, game, site),
+        db.prepare("INSERT OR IGNORE INTO embed_viewers (day, site, game, vid) VALUES (?, ?, ?, ?)").bind(today, site, game, vid),
+      ];
+      if (host)
+        stmts.push(
+          db
+            .prepare(
+              `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host) VALUES (?, ?, ?, ?, 1, ?)
+               ON CONFLICT(site, game) DO UPDATE SET last_seen = excluded.last_seen, loads = loads + 1, host = excluded.host`,
+            )
+            .bind(site, game, now(), now(), host),
+        );
+      await db.batch(stmts);
+      return json({ ok: true, blocked: false });
     }
 
     // ---- daily reminders (web push) ----------------------------------------
@@ -859,6 +915,56 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   }
 };
 
+/**
+ * Once: embed counts from before host clean-up were keyed by the raw hostname
+ * (www.example.com, example.com and games.example.com as three sites). Fold them into
+ * one row per registrable domain and fill embed_sites with first/last-seen days.
+ */
+async function migrateEmbedSites(db: D1Database) {
+  const flag = "migrated:embed_sites_v1";
+  if (await db.prepare("SELECT 1 FROM settings WHERE key = ?").bind(flag).first()) return;
+  // claim the job first so two fresh isolates can't both fold the same rows
+  const claimed = await db.prepare("INSERT OR IGNORE INTO settings (key, value, updated_at) VALUES (?, '1', ?)").bind(flag, now()).run();
+  if (!claimed.meta.changes) return;
+  const rows = await db
+    .prepare("SELECT host, game, MIN(day) AS first, MAX(day) AS last, SUM(n) AS n FROM embed_counters GROUP BY host, game")
+    .all<{ host: string; game: string; first: string; last: string; n: number }>();
+  const stmts: D1PreparedStatement[] = [];
+  const dayStart = (d: string) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 1000);
+  for (const r of rows.results ?? []) {
+    const host = normalizeHost(r.host);
+    const site = host ? siteOf(host) : null;
+    if (site !== r.host) {
+      // move the daily rows to the clean key (or drop junk like "null")
+      if (site)
+        stmts.push(
+          db
+            .prepare(
+              "INSERT INTO embed_counters (day, game, host, n) SELECT day, game, ?, n FROM embed_counters WHERE host = ? AND game = ? ON CONFLICT(day, game, host) DO UPDATE SET n = n + excluded.n",
+            )
+            .bind(site, r.host, r.game),
+        );
+      stmts.push(db.prepare("DELETE FROM embed_counters WHERE host = ? AND game = ?").bind(r.host, r.game));
+    }
+    if (site && host && !isOwnSite(host))
+      stmts.push(
+        db
+          .prepare(
+            `INSERT INTO embed_sites (site, game, first_seen, last_seen, loads, host) VALUES (?, ?, ?, ?, ?, ?)
+             ON CONFLICT(site, game) DO UPDATE SET first_seen = MIN(first_seen, excluded.first_seen), last_seen = MAX(last_seen, excluded.last_seen),
+             loads = loads + excluded.loads`,
+          )
+          .bind(site, r.game, dayStart(r.first), dayStart(r.last) + 43_200, r.n, host),
+      );
+  }
+  try {
+    for (let i = 0; i < stmts.length; i += 50) await db.batch(stmts.slice(i, i + 50));
+  } catch (e) {
+    await db.prepare("DELETE FROM settings WHERE key = ?").bind(flag).run();
+    throw e;
+  }
+}
+
 async function readAds(db: D1Database): Promise<AdSettings> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'ads'").first<{ value: string }>();
   const base = defaultAds();
@@ -916,7 +1022,13 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .prepare("SELECT day AS d, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY day ORDER BY day")
       .bind(utcDay(Date.now() - 13 * 86_400_000))
       .all<{ d: string; n: number }>();
+    // unique visitors per day (anonymous daily ids): one person reloading ten pages is one visitor
+    const visitorsPerDay = await db
+      .prepare("SELECT day AS d, COUNT(*) AS n FROM visitor_days WHERE day >= ? GROUP BY day ORDER BY day")
+      .bind(utcDay(Date.now() - 13 * 86_400_000))
+      .all<{ d: string; n: number }>();
     return json({
+      visitorsPerDay: visitorsPerDay.results ?? [],
       players,
       accounts,
       banned,
@@ -1044,16 +1156,111 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ok: true });
   }
   if (path === "embeds" && method === "GET") {
+    // One row per embedding site (registrable domain), with its games, first/last seen,
+    // loads (every time the frame opens) and viewers (anonymous daily ids, summed over days).
     const since = utcDay(Date.now() - 29 * 86_400_000);
-    const hosts = await db
-      .prepare("SELECT host, SUM(n) AS n, COUNT(DISTINCT game) AS games FROM embed_counters WHERE day >= ? GROUP BY host ORDER BY n DESC LIMIT 50")
-      .bind(since)
-      .all<{ host: string; n: number; games: number }>();
-    const perGame = await db
-      .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? GROUP BY game ORDER BY n DESC")
-      .bind(since)
-      .all<{ game: string; n: number }>();
-    return json({ hosts: hosts.results ?? [], perGame: perGame.results ?? [] });
+    const [games30, sites, loads30, viewers30, viewersGame30, states, blocks, totals] = await Promise.all([
+      db
+        .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? AND host != '?' GROUP BY game")
+        .bind(since)
+        .all<{ game: string; n: number }>(),
+      db
+        .prepare("SELECT site, game, first_seen, last_seen, loads, host FROM embed_sites ORDER BY last_seen DESC LIMIT 2000")
+        .all<{ site: string; game: string; first_seen: number; last_seen: number; loads: number; host: string }>(),
+      db
+        .prepare("SELECT host AS site, game, SUM(n) AS n FROM embed_counters WHERE day >= ? GROUP BY host, game")
+        .bind(since)
+        .all<{ site: string; game: string; n: number }>(),
+      db
+        .prepare("SELECT site, COUNT(DISTINCT day || vid) AS n FROM embed_viewers WHERE day >= ? GROUP BY site")
+        .bind(since)
+        .all<{ site: string; n: number }>(),
+      db
+        .prepare("SELECT game, COUNT(DISTINCT day || vid) AS n FROM embed_viewers WHERE day >= ? AND site != '?' GROUP BY game")
+        .bind(since)
+        .all<{ game: string; n: number }>(),
+      db.prepare("SELECT site, archived_at FROM embed_site_state").all<{ site: string; archived_at: number | null }>(),
+      db.prepare("SELECT host, reason, created_at FROM embed_blocks ORDER BY created_at DESC").all<{ host: string; reason: string; created_at: number }>(),
+      db
+        .prepare("SELECT (SELECT COALESCE(SUM(n), 0) FROM embed_counters WHERE day >= ?1) AS loads, (SELECT COUNT(DISTINCT day || vid) FROM embed_viewers WHERE day >= ?1) AS viewers")
+        .bind(since)
+        .first<{ loads: number; viewers: number }>(),
+    ]);
+    type SiteRow = {
+      site: string;
+      hosts: string[];
+      first_seen: number;
+      last_seen: number;
+      loads: number;
+      loads30: number;
+      viewers30: number;
+      archived_at: number | null;
+      games: { game: string; first_seen: number; last_seen: number; loads: number; loads30: number }[];
+    };
+    const bySite = new Map<string, SiteRow>();
+    const l30 = new Map((loads30.results ?? []).map((r) => [`${r.site} ${r.game}`, r.n]));
+    for (const r of sites.results ?? []) {
+      let s = bySite.get(r.site);
+      if (!s) {
+        s = { site: r.site, hosts: [], first_seen: r.first_seen, last_seen: r.last_seen, loads: 0, loads30: 0, viewers30: 0, archived_at: null, games: [] };
+        bySite.set(r.site, s);
+      }
+      if (!s.hosts.includes(r.host)) s.hosts.push(r.host);
+      s.first_seen = Math.min(s.first_seen, r.first_seen);
+      s.last_seen = Math.max(s.last_seen, r.last_seen);
+      s.loads += r.loads;
+      const g30 = l30.get(`${r.site} ${r.game}`) ?? 0;
+      s.loads30 += g30;
+      s.games.push({ game: r.game, first_seen: r.first_seen, last_seen: r.last_seen, loads: r.loads, loads30: g30 });
+    }
+    for (const v of viewers30.results ?? []) {
+      const s = bySite.get(v.site);
+      if (s) s.viewers30 = v.n;
+    }
+    for (const st of states.results ?? []) {
+      const s = bySite.get(st.site);
+      if (s) s.archived_at = st.archived_at;
+    }
+    const vg = new Map((viewersGame30.results ?? []).map((r) => [r.game, r.n]));
+    const unknownLoads = (loads30.results ?? []).filter((r) => r.site === "?").reduce((a, r) => a + r.n, 0);
+    return json({
+      sites: [...bySite.values()],
+      blocks: blocks.results ?? [],
+      perGame: (games30.results ?? []).map((g) => ({ ...g, viewers: vg.get(g.game) ?? 0 })).sort((a, b) => b.n - a.n),
+      unknown: { loads: unknownLoads, viewers: (viewers30.results ?? []).find((v) => v.site === "?")?.n ?? 0 },
+      totals: { loads: totals?.loads ?? 0, viewers: totals?.viewers ?? 0 },
+      now: now(),
+      activeDays: 7,
+    });
+  }
+
+  // archive a site (hide it from the lists until it loads a game again) or bring it back
+  if (path === "embeds/sites" && method === "PUT") {
+    const b = await body<{ site: string; archived: boolean }>(req);
+    const site = siteFromRaw(b.site);
+    if (!site) return fail(400, "bad_host");
+    if (b.archived) await db.prepare("INSERT INTO embed_site_state (site, archived_at) VALUES (?, ?) ON CONFLICT(site) DO UPDATE SET archived_at = excluded.archived_at").bind(site, now()).run();
+    else await db.prepare("DELETE FROM embed_site_state WHERE site = ?").bind(site).run();
+    return json({ ok: true });
+  }
+
+  // block a site (and its subdomains) from embedding; unblock it again
+  if (path === "embeds/blocks" && (method === "POST" || method === "DELETE")) {
+    const b = await body<{ host: string; reason: string }>(req);
+    const host = normalizeHost(b.host);
+    if (!host) return fail(400, "bad_host");
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM embed_blocks WHERE host = ?").bind(host).run();
+    } else {
+      if (isOwnSite(host)) return fail(400, "own_site");
+      const reason = cleanText(b.reason ?? "", 0, 200) ?? "";
+      await db
+        .prepare("INSERT INTO embed_blocks (host, reason, created_at) VALUES (?, ?, ?) ON CONFLICT(host) DO UPDATE SET reason = excluded.reason")
+        .bind(host, reason, now())
+        .run();
+    }
+    invalidateEmbedBlocks();
+    return json({ ok: true, host });
   }
 
   if (path === "ads" && method === "GET") return json({ ads: await readAds(db), slots: AD_SLOTS });

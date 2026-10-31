@@ -44,7 +44,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake neleri, neden saklar ve bunları nasıl silebilirsiniz.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "Kısaca",
@@ -69,7 +69,7 @@ const tr: LegalSet = {
           "Oyuncu profili: başka bir cihazda geri yüklenebilmesi için rastgele bir oyuncu kimliği, takma adınız (siz değiştirene kadar \"Ripple902\" gibi rastgele bir ad), seviyeniz, seçtiğiniz şapka ve oyun ilerlemeniz.",
           "Hesap (yalnızca oluşturursanız): kullanıcı adınız ve güvenli şekilde hash'lenmiş şifreniz. Şifrenizin kendisini asla saklamayız ve e-posta adresi istemeyiz.",
           "Skorlar: liderlik tablolarının ve geçmişinizin çalışması için oyun, mod, skor, kazanıp kazanmadığınız ve ne zaman oynadığınız. Takma adınız, şapkanız ve seviyeniz liderlik tablolarında herkese açık olarak gösterilir.",
-          "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir.",
+          "Anonim kullanım sayıları: her gün sayfaların kaç kez açıldığını ve oyunların kaç kez başlatılıp bitirildiğini dile ve cihaz türüne (telefon, tablet veya masaüstü) göre sayarız. Bu sayılar size, cihazınıza veya IP adresinize bağlı değildir. Ziyaretçileri sayfa görüntülemelerinden ayırmak için her ziyarete ayrıca günlük bir ziyaretçi kodu verilir: IP adresiniz ve tarayıcı türünüz, her gün değişen ve sonra silinen rastgele bir anahtarla karıştırılarak oluşturulan tek yönlü bir kod. IP adresini asla saklamayız; kod sizi tanımlamaya yaramaz, günden güne değişir ve 35 gün sonra silinir.",
           "Güvenlik kayıtları: şifre tahmin edilmesini veya sitenin isteklerle boğulmasını önlemek için giriş, kayıt ve misafir oluşturma denemelerinde kullanılan IP adresini kısa süreliğine kaydederiz. Bu kayıtlar 24 saat sonra silinir.",
         ],
       },
@@ -78,7 +78,7 @@ const tr: LegalSet = {
         body: [
           "Geliştiriciler sayfasından bir oyun gönderdiğinizde adınızı ya da stüdyonuzun adını, e-posta adresinizi, oyunun adını, açıklamasını, kategorisini ve dillerini, verdiğiniz bağlantıları, sayfanın dilini ve gönderim zamanını saklarız. Bunları yalnızca oyunu incelemek ve onayınızla bu oyun hakkında size yanıt vermek için kullanırız. Sizi hiçbir e-posta listesine eklemeyiz.",
           "Gönderimleri, incelemeyi bitirdikten sonra en fazla 12 ay, yayımladığımız oyunlar için ise (adınızı verebilmek için) daha uzun süre saklarız. hello@gamelake.com adresinden isterseniz sizinkini daha önce sileriz. İstenmeyen gönderimleri önlemek için formu göndermekte kullanılan IP adresi güvenlik kayıtlarımızda en fazla 24 saat tutulur.",
-          "Yerleştirilen oyunlar: bir GameLake oyunu başka bir web sitesine yerleştirildiğinde, günde kaç kez ve hangi sitede (yalnızca alan adı) yüklendiğini sayarız. Yerleştirilen oyunlar oyuncu profili oluşturmaz ve skor göndermez; ilerleme tarayıcıda kalır.",
+          "Yerleştirilen oyunlar: bir GameLake oyunu başka bir web sitesine yerleştirildiğinde, günde kaç kez ve hangi sitede (yalnızca alan adı) yüklendiğini ve o gün kaç farklı kişinin gördüğünü aynı günlük kodla sayarız. Yerleştirilen oyunlar oyuncu profili oluşturmaz ve skor göndermez; ilerleme tarayıcıda kalır.",
         ],
       },
       {
@@ -126,7 +126,7 @@ const tr: LegalSet = {
   terms: {
     title: "Kullanım Koşulları",
     description: "GameLake'i kullanmanın basit kuralları.",
-    updated: "2026-10-31",
+    updated: "2026-11-01",
     sections: [
       {
         heading: "GameLake'i kullanmak",
@@ -155,7 +155,7 @@ const tr: LegalSet = {
       {
         heading: "Oyunlarımızı yerleştirme",
         body: [
-          "GameLake'in kendi oyunlarını Yerleştir düğmesindeki ya da Geliştiriciler sayfasındaki kodla web sitenize ücretsiz yerleştirebilirsiniz. Çerçeveyi, GameLake çubuğunu ve kaynak bağlantısını olduğu gibi bırakın: kırpmayın, örtmeyin, üstüne bir şey koymayın ya da gizlemeyin; oyunları kendinizinmiş gibi göstermeyin ve yasa dışı, yetişkin, nefret ya da kumar içerikli sitelere yerleştirmeyin. Yerleştirmek size oyunlar üzerinde bu şekilde göstermenin ötesinde bir hak vermez. Bu kurallara uymayan yerleştirmeleri durdurabilir, oyunları istediğimiz zaman değiştirebilir ya da kaldırabiliriz.",
+          "GameLake'in kendi oyunlarını Yerleştir düğmesindeki ya da Geliştiriciler sayfasındaki kodla web sitenize ücretsiz yerleştirebilirsiniz. Çerçeveyi, GameLake çubuğunu ve kaynak bağlantısını olduğu gibi bırakın: kırpmayın, örtmeyin, üstüne bir şey koymayın ya da gizlemeyin; oyunları kendinizinmiş gibi göstermeyin ve yasa dışı, yetişkin, nefret ya da kumar içerikli sitelere yerleştirmeyin. Yerleştirmek size oyunlar üzerinde bu şekilde göstermenin ötesinde bir hak vermez. Bu kurallara uymayan sitelerde yerleştirmeyi kapatabilir (oyunun yerine GameLake'te oynama bağlantısı gösterilir), oyunları istediğimiz zaman değiştirebilir ya da kaldırabiliriz.",
         ],
       },
       {
