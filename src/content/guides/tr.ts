@@ -462,6 +462,32 @@ const tr: GuideSet = {
         ["Telefonda yapboz nasıl oynanır?", "Tahta ekrana sığar, parçalar da altındaki tepside bekler. Parçalara bakmak için tepsiyi yana kaydır, bir parçayı yukarı, tahtaya sürükle."],
       ],
     },
+    ludo: {
+      intro:
+        "Kızma Birader'i ücretsiz online oyna: kurbağa Hop ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok.",
+      howTo: [
+        "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
+        "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
+        "Parlayan bir taşa dokun, zar kadar ilerlesin. Tek bir hamle varsa taş kendiliğinden gider.",
+        "6 atarsan tekrar atarsın, ama üst üste üç 6 sıranı kaybettirir. Rakip taşın üstüne gelirsen onu gölüne geri yollarsın. Yıldızlar ve başlangıç kareleri güvenlidir.",
+        "Gölün etrafını bir kez dolaş, sonra kendi renkli ev yoluna gir. Eve girmek için tam sayı gerekir. Dört taşını ilk eve sokan kazanır.",
+      ],
+      tips: [
+        "6'ları erken taş çıkarmak için kullan: oyunda ne kadar taşın varsa her zarda o kadar seçeneğin olur.",
+        "Bir rakibin bir ila altı kare önünde durma: tam oraya gelip seni yakalayabilir. Yıldızlar ve başlangıç kareleri güvenlidir.",
+        "Çok yol almış bir taşı yakalamak rakibi en çok geriye atar.",
+        "Ev yolundaki taşa kimse dokunamaz; tehlikedeki taşları acele ettir, güvende olanları beklet.",
+        "\"Öğret\" düğmesini aç, Hop her turda iyi bir hamleyi gösterip nedenini anlatsın.",
+      ],
+      faq: [
+        ["Kızma Birader'de taş nasıl çıkar?", "6 atman gerekir. Taş başlangıç karene çıkar ve 6 attığın için bir kez daha zar atarsın."],
+        ["Üst üste üç 6 atarsam ne olur?", "Sıran hemen biter ve üçüncü 6 oynanmaz. Sıra sonraki oyuncuya geçer."],
+        ["Yıldızın üstündeki taş yenir mi?", "Hayır. Yıldızlar ve renkli başlangıç kareleri güvenlidir: oradaki taş yenmez, farklı renkler aynı kareyi paylaşabilir."],
+        ["Eve girmek için tam sayı mı gerekir?", "Evet. Taş eve ancak tam sayıyla girer. Zar fazla gelirse başka bir taşı oynat."],
+        ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hop, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
+        ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
+      ],
+    },
   },
 };
 

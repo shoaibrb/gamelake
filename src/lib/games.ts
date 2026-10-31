@@ -20,7 +20,8 @@ export type GameArt =
   | "checkers"
   | "jigsaw"
   | "wordguess"
-  | "reversi";
+  | "reversi"
+  | "ludo";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -327,6 +328,21 @@ export const games: Game[] = [
       tr: "Gemilerini sakla, Hop'un filosunu önce batır.",
       fr: "Cachez vos bateaux et coulez la flotte de Hop.",
       de: "Versteck deine Boote und versenke Hops Flotte.",
+    },
+  },
+  {
+    id: "ludo",
+    art: "ludo",
+    category: "board",
+    name: { en: "Ludo", es: "Ludo", pt: "Ludo", tr: "Kızma Birader", fr: "Petits chevaux", de: "Ludo" },
+    slug: { en: "ludo", es: "ludo", pt: "ludo", tr: "kizma-birader", fr: "petits-chevaux", de: "ludo-spiel" },
+    blurb: {
+      en: "Race your 4 tokens home against Hop's gang or friends.",
+      es: "Lleva tus 4 fichas a casa contra Hop y sus amigos.",
+      pt: "Leve suas 4 peças para casa contra o Hop e amigos.",
+      tr: "4 taşını Hop'un ekibinden ya da arkadaşlarından önce eve götür.",
+      fr: "Rentrez vos 4 pions avant Hop et sa bande, ou vos amis.",
+      de: "Bring deine 4 Figuren vor Hops Bande oder Freunden ins Ziel.",
     },
   },
   {

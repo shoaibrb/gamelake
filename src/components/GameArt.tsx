@@ -46,6 +46,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "jigsaw" && <Jigsaw />}
       {art === "wordguess" && <WordGuess />}
       {art === "reversi" && <Reversi />}
+      {art === "ludo" && <Ludo />}
     </svg>
   );
 }
@@ -807,6 +808,87 @@ function Reversi() {
         fill={W}
         opacity="0.85"
       />
+    </>
+  );
+}
+
+function Ludo() {
+  const corners: [number, number, string][] = [
+    [8, 8, P],
+    [58, 8, L],
+    [58, 58, Y],
+    [8, 58, "#3FB2F5"],
+  ];
+  const pads: [number, number][] = [];
+  for (let k = 0; k < 6; k++) {
+    const a = 9 + k * 6;
+    const b = 61 + k * 6;
+    pads.push(
+      [45, a],
+      [55, a],
+      [45, b],
+      [55, b],
+      [a, 45],
+      [a, 55],
+      [b, 45],
+      [b, 55],
+    );
+  }
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <rect x="4" y="4" width="92" height="92" rx="8" fill={D} />
+      {corners.map(([x, y, c]) => (
+        <g key={`${x}-${y}`}>
+          <rect x={x} y={y} width="34" height="34" rx="7" fill={c} />
+          <rect
+            x={x + 6}
+            y={y + 6}
+            width="22"
+            height="22"
+            rx="9"
+            fill="#5FD8F0"
+          />
+          <circle cx={x + 17} cy={y + 17} r="6" fill="#5FA772" />
+        </g>
+      ))}
+      {pads.map(([x, y], k) => (
+        <circle key={k} cx={x} cy={y} r="2.6" fill="#7BC78A" />
+      ))}
+      <polygon points="42,42 58,42 50,50" fill={L} />
+      <polygon points="58,42 58,58 50,50" fill={Y} />
+      <polygon points="42,58 58,58 50,50" fill="#3FB2F5" />
+      <polygon points="42,42 42,58 50,50" fill={P} />
+      <circle cx="25" cy="25" r="7" fill={W} stroke={N} strokeWidth="1.5" />
+      <circle cx="22.5" cy="23.5" r="1.6" fill={N} />
+      <circle cx="27.5" cy="23.5" r="1.6" fill={N} />
+      <rect
+        x="62"
+        y="64"
+        width="22"
+        height="22"
+        rx="5"
+        fill={W}
+        stroke={N}
+        strokeWidth="1.5"
+        transform="rotate(-12 73 75)"
+      />
+      {[
+        [68, 70],
+        [78, 70],
+        [73, 75],
+        [68, 80],
+        [78, 80],
+      ].map(([x, y]) => (
+        <circle
+          key={`${x}${y}`}
+          cx={x}
+          cy={y}
+          r="1.9"
+          fill={N}
+          transform="rotate(-12 73 75)"
+        />
+      ))}
     </>
   );
 }

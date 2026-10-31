@@ -462,6 +462,32 @@ const pt: GuideSet = {
         ["Como jogar quebra-cabeça no celular?", "O tabuleiro cabe na tela e as peças ficam numa bandeja embaixo dele. Deslize a bandeja para o lado para ver as peças e arraste uma para cima, até o tabuleiro."],
       ],
     },
+    ludo: {
+      intro:
+        "Jogue Ludo grátis online contra o sapo Hop e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
+        "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
+        "Toque numa peça brilhando para andar o número que saiu. Se só houver um movimento possível, ela anda sozinha.",
+        "Com 6 você joga de novo, mas três 6 seguidos fazem você perder a vez. Pare em cima de uma peça rival para mandá-la de volta para a lagoa dela. Estrelas e casas de saída são seguras.",
+        "Dê uma volta na lagoa e suba pela sua reta colorida. É preciso o número exato para chegar em casa. Vence quem levar as quatro peças primeiro.",
+      ],
+      tips: [
+        "Use os 6 para tirar peças cedo: com mais peças no tabuleiro, você tem mais opções a cada jogada.",
+        "Não pare de uma a seis casas à frente de um rival: é exatamente aí que ele pode cair em cima de você. Estrelas e casas de saída são seguras.",
+        "Capturar uma peça que já andou muito é o que mais atrasa o rival.",
+        "Na sua reta final ninguém pode pegar você, então apresse as peças em perigo e deixe as seguras esperarem.",
+        "Ligue o \"Me ensina\" e o Hop mostra uma boa jogada a cada vez e explica por quê.",
+      ],
+      faq: [
+        ["Como se tira uma peça no Ludo?", "É preciso tirar 6. A peça vai para a sua casa de saída e, como saiu 6, você joga de novo."],
+        ["O que acontece se eu tirar três 6 seguidos?", "Sua vez acaba na hora e o terceiro 6 não é jogado. O próximo jogador joga o dado."],
+        ["Dá para capturar numa estrela?", "Não. Estrelas e casas de saída coloridas são seguras: ali ninguém é capturado e peças de cores diferentes podem dividir a casa."],
+        ["Precisa do número exato para terminar?", "Sim. A peça só entra em casa com o número certo. Se o dado for maior, mova outra peça."],
+        ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hop, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
+        ["O Ludo é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Se você sair no meio, a partida fica salva."],
+      ],
+    },
   },
 };
 

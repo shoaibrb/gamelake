@@ -462,6 +462,32 @@ const de: GuideSet = {
         ["Wie puzzelt man am Handy?", "Das Brett passt auf den Bildschirm und die Teile liegen in einer Ablage darunter. Wisch die Ablage zur Seite, um sie durchzusehen, und zieh ein Teil nach oben aufs Brett."],
       ],
     },
+    ludo: {
+      intro:
+        "Spiele Ludo kostenlos online gegen Hop den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel.",
+      howTo: [
+        "Wähle Leicht, Mittel oder Schwer für 1 bis 3 Computergegner oder Freunde für 2 bis 4 Leute an einem Gerät. Wähle die Spielerzahl und tippe auf Los.",
+        "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Teich auf ihr Startfeld.",
+        "Tippe auf eine leuchtende Figur, um sie um die gewürfelte Zahl zu ziehen. Gibt es nur einen möglichen Zug, zieht sie von selbst.",
+        "Eine 6 darf nochmal würfeln, aber drei 6er hintereinander kosten den Zug. Landest du auf einer fremden Figur, muss sie zurück in ihren Teich. Sterne und Startfelder sind sicher.",
+        "Lauf einmal um den See und dann in deine farbige Zielgerade. Ins Ziel kommst du nur mit der genauen Zahl. Wer zuerst alle vier Figuren im Ziel hat, gewinnt.",
+      ],
+      tips: [
+        "Nutze 6er, um früh neue Figuren rauszubringen: mehr Figuren im Spiel heißt mehr Auswahl bei jedem Wurf.",
+        "Bleib nicht ein bis sechs Felder vor einem Gegner stehen: genau dort kann er dich schlagen. Sterne und Startfelder sind sicher.",
+        "Eine Figur zu schlagen, die schon weit gekommen ist, wirft den Gegner am meisten zurück.",
+        "In deiner Zielgeraden kann dich niemand mehr schlagen. Bring gefährdete Figuren in Sicherheit und lass sichere warten.",
+        "Schalte „Zeig's mir“ ein: Hop zeigt dir in jedem Zug einen guten Zug und erklärt warum.",
+      ],
+      faq: [
+        ["Wie kommt man bei Ludo raus?", "Du brauchst eine 6. Die Figur zieht auf dein Startfeld, und weil du eine 6 hast, darfst du nochmal würfeln."],
+        ["Was passiert bei drei Sechsen hintereinander?", "Dein Zug ist sofort vorbei und die dritte 6 wird nicht gezogen. Der nächste Spieler ist dran."],
+        ["Kann man auf einem Stern geschlagen werden?", "Nein. Sterne und farbige Startfelder sind sicher: dort wird niemand geschlagen, und verschiedene Farben dürfen sie teilen."],
+        ["Braucht man die genaue Zahl fürs Ziel?", "Ja. Eine Figur kommt nur mit der genauen Zahl ins Ziel. Ist der Wurf zu hoch, zieh eine andere Figur."],
+        ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hop, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
+        ["Ist Ludo kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Verlässt du das Spiel, wird es gespeichert."],
+      ],
+    },
   },
 };
 
