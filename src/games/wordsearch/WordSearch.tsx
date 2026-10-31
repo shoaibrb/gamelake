@@ -47,6 +47,7 @@ import {
 } from "./engine";
 import { wsStrings } from "./strings";
 import s from "./wordsearch.module.css";
+import { isDailyDone, takeDailyLink } from "../shared/dailies";
 
 type Mode = Difficulty | "daily";
 
@@ -197,15 +198,17 @@ export function WordSearch({ locale }: { locale: Locale }) {
     setMusicState(isMusicOn());
     const p = loadProfile();
     setProfile(p);
-    setDailyDone(p.dailyLast === todayKey());
+    setDailyDone(isDailyDone(p, "wordsearch"));
     requestMusic();
     const mq = window.matchMedia("(max-width: 640px)");
     setPhone(mq.matches);
     const onMq = () => setPhone(mq.matches);
     mq.addEventListener("change", onMq);
     const sv = store<Save>(SAVE_KEY);
+    const deep = takeDailyLink();
     if (
       sv &&
+      (!deep || sv.mode === "daily") &&
       sv.locale === locale &&
       (sv.mode !== "daily" || sv.day === todayKey())
     ) {
@@ -218,7 +221,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       setScore(sv.score);
       scoreRef.current = sv.score;
       setHints(sv.hints);
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     return () => {
       mq.removeEventListener("change", onMq);
       releaseMusic();

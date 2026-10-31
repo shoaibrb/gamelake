@@ -185,3 +185,26 @@
   transform: translateX(12px);
   background: #0a1f2b;
 }
+
+/* Achievement unlocked during this round (end card) */
+.achBadge {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  background: #ffc93c;
+  color: var(--on-buoy);
+  animation: achPop 0.5s 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes achPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achBadge {
+    animation: none;
+  }
+}

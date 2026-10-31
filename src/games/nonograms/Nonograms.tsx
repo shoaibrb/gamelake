@@ -47,6 +47,7 @@ import {
 import puzzles from "./puzzles.json";
 import { ngStrings, type NgStrings } from "./strings";
 import s from "./nonograms.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 const PUZZLES = puzzles as Record<Difficulty, Puzzle[]>;
 const SAVE = "gl-nonograms-save";
@@ -273,14 +274,16 @@ export function Nonograms({ locale }: { locale: Locale }) {
     if (ax !== null) setAutoX(ax);
     const sv = store<Save>(SAVE);
     const p = sv ? findPuzzle(sv.id) : null;
+    const deep = takeDailyLink();
     if (
       sv &&
+      (!deep || sv.mode === "daily") &&
       p &&
       sv.grid?.length === p.w * p.h &&
       (sv.mode !== "daily" || sv.day === todayKey())
     )
       load(sv.mode, p, sv);
-    else begin("easy");
+    else begin(deep ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

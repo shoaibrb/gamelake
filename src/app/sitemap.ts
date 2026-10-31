@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { gameAlternates } from "@/components/GameView";
+import { dailyAlternates } from "@/components/DailyHubView";
 import { articlePath, articles, guidesPath } from "@/content/articles";
 import { games } from "@/lib/games";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...entries(home, 1),
     ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
+    ...entries(dailyAlternates, 0.9),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
     // Guides are English only: no language alternates.
     {

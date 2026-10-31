@@ -24,6 +24,7 @@ import {
 import { jigStrings, type Where } from "./strings";
 import { Table, type DropResult, type Snapshot } from "./table";
 import s from "./jigsaw.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
 /** Seconds per piece that earns three stars. */
@@ -338,9 +339,10 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-jig-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    if (sv && sv.snap && (sv.mode !== "daily" || sv.day === todayKey()))
+    const deep = takeDailyLink();
+    if (sv && sv.snap && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()))
       void start(sv.mode, sv.pic, sv);
-    else void start("easy", null);
+    else void start(deep ? "daily" : "easy", null);
     let debug = false;
     try {
       debug = localStorage.getItem("gl-debug") === "1";

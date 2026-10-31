@@ -22,15 +22,18 @@ import { accountStrings, hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { localePath, type Locale } from "@/lib/i18n";
 import { Mascot } from "@/games/shared/Mascot";
+import { ACH_EVENT } from "@/games/shared/achievements";
 import {
   levelFromXp,
   loadProfile,
+  loadProfileForDailies,
   saveProfile,
   type Hat,
   type Profile,
 } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
 import { DailyReminder } from "./DailyReminder";
+import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
 
@@ -52,7 +55,7 @@ export function MyGames({ locale }: { locale: Locale }) {
     t.errors[e instanceof ApiError ? e.code : "default"] ?? t.errors.default;
 
   const sync = useCallback(async () => {
-    setProfile(loadProfile());
+    setProfile(loadProfileForDailies());
     const acc = getAccount() ?? (await ensureSession());
     if (!acc) {
       setOnline(false);
@@ -83,6 +86,12 @@ export function MyGames({ locale }: { locale: Locale }) {
     window.addEventListener(SCORE_EVENT, onScore);
     return () => window.removeEventListener(SCORE_EVENT, onScore);
   }, [sync]);
+
+  useEffect(() => {
+    const onAch = () => setProfile(loadProfile());
+    window.addEventListener(ACH_EVENT, onAch);
+    return () => window.removeEventListener(ACH_EVENT, onAch);
+  }, []);
 
   useEffect(() => {
     const onAcc = () => {
@@ -287,6 +296,8 @@ export function MyGames({ locale }: { locale: Locale }) {
           )}
         </section>
       </div>
+
+      <AchievementsGrid locale={locale} profile={profile} />
 
       {/* Stats */}
       <section className={s.card}>

@@ -17,6 +17,7 @@ import {
   levelFromXp,
   loadProfile,
   nextHatGoal,
+  noteTeach,
   recordGame,
   saveProfile,
   type Hat,
@@ -52,6 +53,7 @@ import {
 } from "./engine";
 import { suStrings } from "./strings";
 import s from "./sudoku.module.css";
+import { isDailyDone, takeDailyLink } from "../shared/dailies";
 
 type Mode = Difficulty | "daily";
 type Status = "loading" | "playing" | "won" | "lost";
@@ -222,14 +224,15 @@ export function Sudoku({ locale }: { locale: Locale }) {
     setMusicState(isMusicOn());
     const p = loadProfile();
     setProfile(p);
-    setDailyDone(p.dailyLast === todayKey());
+    setDailyDone(isDailyDone(p, "sudoku"));
     requestMusic();
     const mq = window.matchMedia("(max-width: 640px)");
     setPhone(mq.matches);
     const onMq = () => setPhone(mq.matches);
     mq.addEventListener("change", onMq);
     const sv = readSave();
-    if (sv && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       day.current = sv.day;
       setPuzzle(sv.puzzle);
@@ -241,7 +244,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       setScore(sv.score);
       scoreRef.current = sv.score;
       setStatus("playing");
-    } else begin("easy");
+    } else begin(deep ? "daily" : "easy");
     return () => {
       mq.removeEventListener("change", onMq);
       releaseMusic();
@@ -518,6 +521,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
     setScore(scoreRef.current);
     const text = lessonText(l);
     setLesson({ ...l, text });
+    setProfile(noteTeach(profile));
     setSel(l.cell);
     setNotesMode(false);
     say("think", false, text);

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { dailyHubPath, dailySegment } from "@/lib/dailyRoute";
 import s from "./site.module.css";
 
 /** Phone-only bottom navigation, like a native app's tab bar. */
@@ -33,9 +34,9 @@ export function TabBar({ locale }: { locale: Locale }) {
       ),
     },
     {
-      href: `${home}#daily`,
+      href: dailyHubPath(locale),
       label: t.tabs.daily,
-      active: false,
+      active: path.replace(/\/$/, "").endsWith(`/${dailySegment[locale]}`),
       icon: (
         <>
           <rect x="4" y="5" width="16" height="15" rx="3" />

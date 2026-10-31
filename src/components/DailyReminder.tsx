@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { disablePush, enablePush, pushState, type PushState } from "@/lib/push";
-import { localePath, type Locale } from "@/lib/i18n";
+import type { Locale } from "@/lib/i18n";
+import { dailyHubPath } from "@/lib/dailyRoute";
 import s from "./account.module.css";
 
 const T: Record<Locale, { title: string; body: string; on: string; off: string; enabled: string; ios: string; denied: string; error: string }> = {
@@ -33,7 +34,7 @@ export function DailyReminder({ locale, compact }: { locale: Locale; compact?: b
     setBusy(true);
     setErr("");
     try {
-      setState(state === "on" ? await disablePush() : await enablePush(locale, `${localePath(locale)}#daily`));
+      setState(state === "on" ? await disablePush() : await enablePush(locale, dailyHubPath(locale)));
     } catch {
       setErr(t.error);
     } finally {

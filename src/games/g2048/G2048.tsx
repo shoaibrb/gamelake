@@ -15,6 +15,7 @@ import sh from "../shared/shell.module.css";
 import { canMove, maxTile, move, settle, start, type Dir, type State } from "./engine";
 import { g2048Strings } from "./strings";
 import s from "./g2048.module.css";
+import { takeDailyLink } from "../shared/dailies";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
 const SIZE: Record<Mode, number> = { easy: 5, medium: 4, hard: 4, daily: 4 };
@@ -88,14 +89,15 @@ export function G2048({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(`gl-2048-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    if (sv && (sv.mode !== "daily" || sv.day === todayKey()) && canMove(sv.state)) {
+    const deep = takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()) && canMove(sv.state)) {
       setMode(sv.mode);
       day.current = sv.day;
       setState(sv.state);
       setPrev(sv.prev);
       setReached(sv.reached);
       setBest(store<number>(`gl-2048-best-${sv.mode === "daily" ? `daily-${todayKey()}` : sv.mode}`) ?? 0);
-    } else begin("medium");
+    } else begin(deep ? "daily" : "medium");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
