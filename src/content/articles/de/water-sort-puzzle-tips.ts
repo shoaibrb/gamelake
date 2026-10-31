@@ -208,7 +208,11 @@ const article: TranslatedArticle = {
       "Lös das Level mit höchstens so vielen Zügen wie Hops bester Weg (Par). Ein paar Züge über Par bringen immer noch zwei Sterne.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;

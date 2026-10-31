@@ -14,9 +14,9 @@ const de: GuideSet = {
         "Das Tageswort ist für alle gleich und wechselt jeden Tag. Leicht, Mittel und Schwer sind Trainingsrunden, die du beliebig oft spielen kannst. Bei Schwer musst du alle gefundenen Hinweise wieder verwenden.",
       ],
       tips: [
-        "Starte mit einem Wort aus fünf verschiedenen, häufigen Buchstaben, zum Beispiel RASEN, STERN oder ADLER.",
+        "Starte mit einem Wort aus fünf verschiedenen, häufigen Buchstaben, zum Beispiel RATEN, ALTER oder RASEN.",
         "Probier beim zweiten Versuch neue Buchstaben, statt dunkle zu wiederholen.",
-        "E, N, R und S kommen in deutschen Wörtern sehr oft vor: finde sie früh.",
+        "E, A, R, T und N kommen in den Lösungswörtern am häufigsten vor: finde sie früh.",
         "Festgefahren? Tippe auf Zeig's mir (Leicht und Mittel): Hop erklärt, was du schon weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt.",
       ],
       faq: [
