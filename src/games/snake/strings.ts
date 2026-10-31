@@ -1,0 +1,104 @@
+import type { Locale } from "@/lib/i18n";
+import type { CoachKind } from "./teach";
+
+/** "Teach me" in Snake: Hop's coaching lines, and the note that a coached game stays off the leaderboard. */
+export type SnakeTeachStrings = {
+  on: (kind: CoachKind) => string;
+  /** Shown when Teach me is first turned on. */
+  hello: string;
+  /** End card / Hop: the score of a coached game isn't sent to the leaderboard. */
+  practice: string;
+};
+
+export const snakeTeach: Record<Locale, SnakeTeachStrings> = {
+  en: {
+    hello: "I'll slow things down a little and show you a safe way to the food. Follow the arrow!",
+    practice: "Teach me was on, so this score is for practice and stays off the leaderboard.",
+    on: (k) =>
+      ({
+        food: "The way to the food is clear. Follow the dots.",
+        tail: "Follow your tail. The space behind it keeps opening up, so you can't get stuck there.",
+        corner: "Don't head straight for it: that way leads into a pocket smaller than you. Go round.",
+        longWay: "The food is behind your body. Take the long way round instead of squeezing past yourself.",
+        wrap: "No walls here: slip out through the edge and you pop up on the other side, closer to the food.",
+        wall: "The walls are solid on Hard. Turn now, before your head reaches the edge.",
+        edges: "You're long now. Sweep along the edges and keep the middle open for turning.",
+        stuck: "Tight spot! Take the way with the most room and let your tail open a gap.",
+      })[k],
+  },
+  es: {
+    hello: "Iré un poco más despacio y te enseñaré un camino seguro hasta la comida. ¡Sigue la flecha!",
+    practice: "Enséñame estaba activado, así que esta puntuación es de práctica y no entra en la clasificación.",
+    on: (k) =>
+      ({
+        food: "El camino hasta la comida está libre. Sigue los puntos.",
+        tail: "Sigue tu cola. El hueco detrás de ella se va abriendo, así que ahí no te quedas atrapada.",
+        corner: "No vayas directa: por ahí hay un rincón más pequeño que tú. Rodéalo.",
+        longWay: "La comida está detrás de tu cuerpo. Da la vuelta larga en vez de apretujarte junto a ti misma.",
+        wrap: "Aquí no hay paredes: sal por el borde y aparecerás al otro lado, más cerca de la comida.",
+        wall: "En Difícil las paredes son sólidas. Gira ya, antes de que la cabeza llegue al borde.",
+        edges: "Ya eres larga. Recorre los bordes y deja el centro libre para girar.",
+        stuck: "¡Qué apuro! Ve por donde haya más sitio y deja que tu cola abra un hueco.",
+      })[k],
+  },
+  pt: {
+    hello: "Vou deixar tudo um pouco mais devagar e mostrar um caminho seguro até a comida. Siga a seta!",
+    practice: "O Me ensina estava ligado, então esta pontuação é de treino e fica fora do ranking.",
+    on: (k) =>
+      ({
+        food: "O caminho até a comida está livre. Siga os pontinhos.",
+        tail: "Siga o seu rabo. O espaço atrás dele vai se abrindo, então ali você não fica presa.",
+        corner: "Não vá direto: por ali tem um cantinho menor que você. Dê a volta.",
+        longWay: "A comida está atrás do seu corpo. Dê a volta longa em vez de se espremer ao lado de si mesma.",
+        wrap: "Aqui não tem paredes: saia pela borda e você aparece do outro lado, mais perto da comida.",
+        wall: "No Difícil as paredes são sólidas. Vire agora, antes de a cabeça chegar à borda.",
+        edges: "Você já está comprida. Passe pelas bordas e deixe o meio livre para manobrar.",
+        stuck: "Que aperto! Vá para onde tiver mais espaço e deixe o rabo abrir uma brecha.",
+      })[k],
+  },
+  tr: {
+    hello: "Oyunu biraz yavaşlatıp sana yeme giden güvenli bir yol göstereceğim. Oku takip et!",
+    practice: "Öğret açıktı, bu yüzden bu puan alıştırma sayılır ve sıralamaya girmez.",
+    on: (k) =>
+      ({
+        food: "Yeme giden yol açık. Noktaları takip et.",
+        tail: "Kuyruğunu takip et. Arkasındaki boşluk hep açılır, orada sıkışıp kalmazsın.",
+        corner: "Doğrudan gitme: o yol senden küçük bir köşeye çıkıyor. Etrafından dolaş.",
+        longWay: "Yem gövdenin arkasında. Kendi yanından sıkışarak geçmek yerine uzun yoldan dolaş.",
+        wrap: "Burada duvar yok: kenardan çık, öbür taraftan yeme daha yakın bir yerden girersin.",
+        wall: "Zor seviyede duvarlar sağlam. Başın kenara varmadan şimdi dön.",
+        edges: "Artık uzunsun. Kenarlar boyunca dolaş, ortayı dönüşler için boş bırak.",
+        stuck: "Sıkışık bir yer! En çok boşluk olan yöne git ve kuyruğunun yol açmasını bekle.",
+      })[k],
+  },
+  fr: {
+    hello: "Je ralentis un peu le jeu et je vous montre un chemin sûr jusqu'à la nourriture. Suivez la flèche !",
+    practice: "Apprends-moi était activé : ce score compte comme un entraînement et n'entre pas au classement.",
+    on: (k) =>
+      ({
+        food: "Le chemin vers la nourriture est libre. Suivez les points.",
+        tail: "Suivez votre queue. L'espace derrière elle se libère sans cesse, vous ne pouvez pas y rester coincé.",
+        corner: "N'y allez pas tout droit : ce chemin mène à un recoin plus petit que vous. Contournez-le.",
+        longWay: "La nourriture est derrière votre corps. Faites le grand tour au lieu de vous faufiler le long de vous-même.",
+        wrap: "Pas de murs ici : sortez par le bord et vous réapparaissez de l'autre côté, plus près de la nourriture.",
+        wall: "En Difficile, les murs sont solides. Tournez maintenant, avant que la tête n'atteigne le bord.",
+        edges: "Vous êtes long maintenant. Longez les bords et gardez le milieu libre pour tourner.",
+        stuck: "Passage serré ! Prenez le côté le plus dégagé et laissez votre queue ouvrir une brèche.",
+      })[k],
+  },
+  de: {
+    hello: "Ich mache das Spiel etwas langsamer und zeige dir einen sicheren Weg zum Futter. Folge dem Pfeil!",
+    practice: "„Zeig's mir“ war an, darum zählt diese Punktzahl als Übung und kommt nicht in die Bestenliste.",
+    on: (k) =>
+      ({
+        food: "Der Weg zum Futter ist frei. Folge den Punkten.",
+        tail: "Folge deinem Schwanz. Der Platz dahinter wird immer wieder frei, dort sitzt du nie fest.",
+        corner: "Nicht direkt hin: Dieser Weg führt in eine Ecke, die kleiner ist als du. Lauf außen herum.",
+        longWay: "Das Futter liegt hinter deinem Körper. Nimm den langen Weg, statt dich an dir selbst vorbeizuquetschen.",
+        wrap: "Hier gibt es keine Wände: Schlüpf über den Rand hinaus und du kommst auf der anderen Seite näher am Futter wieder rein.",
+        wall: "Auf Schwer sind die Wände fest. Bieg jetzt ab, bevor dein Kopf den Rand erreicht.",
+        edges: "Du bist jetzt lang. Zieh deine Bahnen am Rand entlang und lass die Mitte zum Wenden frei.",
+        stuck: "Eng hier! Nimm die Seite mit dem meisten Platz und lass deinen Schwanz eine Lücke öffnen.",
+      })[k],
+  },
+};

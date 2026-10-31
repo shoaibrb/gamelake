@@ -200,6 +200,8 @@ export type GameResult = {
   daily?: string | null;
   /** Seconds the game took, when known (for time-based achievements). */
   secs?: number;
+  /** Played with "Teach me" coaching (Snake): counts for XP and stats, but not for best scores or leaderboards. */
+  practice?: boolean;
 };
 
 function classicOn(game: string): boolean {
@@ -243,7 +245,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
     p.wins++;
     p.streak++;
     p.bestStreak = Math.max(p.bestStreak, p.streak);
-    if (r.score > (p.bestScore[r.difficulty] ?? 0)) {
+    if (!r.practice && r.score > (p.bestScore[r.difficulty] ?? 0)) {
       p.bestScore[r.difficulty] = r.score;
       newBestScore = true;
     }

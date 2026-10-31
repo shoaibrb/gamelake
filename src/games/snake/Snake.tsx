@@ -12,6 +12,8 @@ import { haptic, sfx, unlock } from "../shared/sfx";
 import { PixelText, useClassic } from "../shared/Classic";
 import sh from "../shared/shell.module.css";
 import s from "./snake.module.css";
+import { snakeTeach } from "./strings";
+import { coach, type Coach } from "./teach";
 
 type Mode = "easy" | "medium" | "hard";
 type P = { x: number; y: number };
@@ -21,6 +23,12 @@ const N = 15; // cells per side
 const STEP: Record<Mode, number> = { easy: 150, medium: 115, hard: 85 };
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3 };
 const DIRS: Record<string, P> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
+/** "Teach me" slows the snake down by this much, so there's time to read Hop's tip. */
+const TEACH_SLOW = 1.4;
+/** A new coaching line waits at least this long, so each one can be read. */
+const TIP_MS = 2600;
+const stepFor = (st: { mode: Mode; snake: P[]; teach: boolean }) =>
+  Math.round(Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3) * (st.teach ? TEACH_SLOW : 1));
 
 function readBest(m: Mode): number {
   try {
@@ -43,6 +51,9 @@ function pick<T>(l: readonly T[]) {
 export function Snake({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const x = extra.snake[locale];
+  const tt = snakeTeach[locale];
+  const [teachOn, setTeachOn] = useState(false);
+  const [lesson, setLesson] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>("easy");
   const [status, setStatus] = useState<"ready" | "playing" | "paused" | "over">("ready");
   const [score, setScore] = useState(0);
@@ -74,6 +85,13 @@ export function Snake({ locale }: { locale: Locale }) {
     mode: "easy" as Mode,
     status: "ready" as "ready" | "playing" | "paused" | "over",
     blink: 0,
+    /** "Teach me" is on: slower steps and Hop's safe way drawn on the water. */
+    teach: false,
+    /** Teach me was on at some point while this game was played: its score is practice. */
+    coached: false,
+    tip: null as Coach | null,
+    tipKind: "",
+    tipAt: 0,
   });
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const [classic, toggleClassic] = useClassic("snake");
@@ -96,6 +114,53 @@ export function Snake({ locale }: { locale: Locale }) {
     }
   };
 
+  /** Work out Hop's tip for the snake as it is now; a new kind of tip is said out loud (not too often). */
+  const refreshTip = (quiet = false) => {
+    const st = g.current;
+    if (!st.teach || st.status === "over" || !st.snake.length) {
+      st.tip = null;
+      return;
+    }
+    const dir = st.queue.length ? st.queue[st.queue.length - 1] : st.dir;
+    st.tip = coach(st.snake, dir, st.grow, st.food, N, st.mode === "hard");
+    if (!st.tip || quiet) return;
+    const now = performance.now();
+    const urgent = st.tip.kind === "stuck" || st.tip.kind === "corner";
+    if (st.tip.kind !== st.tipKind && (urgent || now - st.tipAt > TIP_MS)) {
+      st.tipKind = st.tip.kind;
+      st.tipAt = now;
+      const text = tt.on(st.tip.kind);
+      setLesson(text);
+      say(urgent ? "nervous" : "think", text);
+    }
+  };
+  const tipRef = useRef(refreshTip);
+  useEffect(() => {
+    tipRef.current = refreshTip;
+  });
+
+  const toggleTeach = () => {
+    unlock();
+    const st = g.current;
+    const on = !st.teach;
+    st.teach = on;
+    setTeachOn(on);
+    if (on) {
+      // once a game has been coached, its score is practice
+      if (st.status !== "ready") st.coached = true;
+      refreshTip(true);
+      st.tipKind = "";
+      st.tipAt = performance.now();
+      setLesson(tt.hello);
+      say("think", tt.hello);
+    } else {
+      st.tip = null;
+      st.tipKind = "";
+      setLesson(null);
+    }
+    haptic(4);
+  };
+
   const reset = useCallback(
     (m: Mode) => {
       const st = g.current;
@@ -114,6 +179,9 @@ export function Snake({ locale }: { locale: Locale }) {
       st.combo = 0;
       st.mode = m;
       st.status = "ready";
+      st.coached = false;
+      st.tipKind = "";
+      st.tipAt = 0;
       st.food.push({ ...free(st.snake, st.food), kind: "apple", born: performance.now() });
       st.food.push({ ...free(st.snake, st.food), kind: "berry", born: performance.now() });
       setMode(m);
@@ -123,6 +191,7 @@ export function Snake({ locale }: { locale: Locale }) {
       setEnd(null);
       setBest(readBest(m));
       say("idle", x.start);
+      tipRef.current(true);
     },
     [say, x.start],
   );
@@ -139,11 +208,12 @@ export function Snake({ locale }: { locale: Locale }) {
     unlock();
     const st = g.current;
     if (st.status === "ready" || st.status === "paused") {
+      if (st.teach) st.coached = true;
       st.status = "playing";
       st.last = performance.now();
       st.acc = 0;
       setStatus("playing");
-      say("happy", pick(msStrings[locale].hop.happy));
+      if (!st.teach) say("happy", pick(msStrings[locale].hop.happy));
     }
   };
 
@@ -158,9 +228,10 @@ export function Snake({ locale }: { locale: Locale }) {
     // respond right away: if this is the only turn waiting and the snake is already
     // a third of the way into its step, finish the step now instead of waiting it out
     if (st.status === "playing" && st.queue.length === 1) {
-      const stepMs = Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3);
+      const stepMs = stepFor(st);
       if (st.acc >= stepMs * 0.33) st.acc = stepMs;
     }
+    if (st.teach) tipRef.current();
     haptic(4);
   };
 
@@ -183,15 +254,18 @@ export function Snake({ locale }: { locale: Locale }) {
     setTimeout(() => setShake(false), 500);
     const head = toStage(st.snake[0]);
     fx()?.splash(head.x, head.y, 1.8);
-    say("lost", x.overBody);
+    st.tip = null;
+    const practice = st.coached;
+    say("lost", practice ? tt.practice : x.overBody);
     const prevBest = readBest(st.mode);
-    const newBest = st.score > prevBest;
+    // a coached game is practice: it doesn't set a best or go on the leaderboard
+    const newBest = !practice && st.score > prevBest;
     if (newBest) {
       writeBest(st.mode, st.score);
       setBest(st.score);
     }
     const p = profile ?? loadProfile();
-    const r = recordGame(p, { won: st.snake.length >= 10, score: st.score, difficulty: `snake-${st.mode}` });
+    const r = recordGame(p, { won: st.snake.length >= 10, score: st.score, difficulty: `snake-${st.mode}`, practice });
     setProfile({ ...p });
     const stars = st.snake.length >= 30 ? 3 : st.snake.length >= 18 ? 2 : st.snake.length >= 10 ? 1 : 0;
     setTimeout(
@@ -199,7 +273,7 @@ export function Snake({ locale }: { locale: Locale }) {
         setEnd({
           result: stars > 0 ? "won" : "lost",
           title: x.over,
-          body: x.overBody,
+          body: practice ? `${x.overBody} ${tt.practice}` : x.overBody,
           stars,
           cells: [
             { label: c.score, value: st.score.toLocaleString() },
@@ -290,17 +364,21 @@ export function Snake({ locale }: { locale: Locale }) {
         const dt = Math.min(100, now - st.last);
         st.last = now;
         st.acc += dt;
-        const stepMs = Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3);
+        const stepMs = stepFor(st);
+        let stepped = false;
         while (st.acc >= stepMs && st.status === "playing") {
           st.acc -= stepMs;
           step();
+          stepped = true;
         }
+        if (stepped && st.teach) tipRef.current();
       }
-      const stepMs = Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3);
+      const stepMs = stepFor(st);
       const k = st.status === "playing" ? Math.min(1, st.acc / stepMs) : 1;
 
       if (classicRef.current) {
         drawClassic(ctx, st.snake, st.food, st.dir, W, cp, now, st.status === "over");
+        if (st.teach && st.tip && st.status !== "over") drawTip(ctx, st.tip, st.snake[0], cp, now, true);
         return;
       }
 
@@ -339,6 +417,7 @@ export function Snake({ locale }: { locale: Locale }) {
         return { x: (ix + 0.5) * cp, y: (iy + 0.5) * cp };
       });
       drawSnake(ctx, pts, cp, st.dir, now, st.status === "over");
+      if (st.teach && st.tip && st.status !== "over") drawTip(ctx, st.tip, st.snake[0], cp, now, false);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);
@@ -370,6 +449,33 @@ export function Snake({ locale }: { locale: Locale }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // test hook: only when a test sets window.__GL_TEST__ before the page loads
+  useEffect(() => {
+    const w = window as unknown as {
+      __GL_TEST__?: boolean;
+      __snake?: () => unknown;
+      __snakeSet?: (snake: P[], dir: keyof typeof DIRS, food: P[]) => void;
+    };
+    if (!w.__GL_TEST__) return;
+    w.__snake = () => {
+      const st = g.current;
+      return { snake: st.snake, food: st.food, status: st.status, teach: st.teach, coached: st.coached, tip: st.tip, stepMs: stepFor(st) };
+    };
+    w.__snakeSet = (snake, dir, food) => {
+      const st = g.current;
+      st.snake = snake.map((p) => ({ ...p }));
+      st.prev = st.snake.map((p) => ({ ...p }));
+      st.dir = DIRS[dir];
+      st.queue = [];
+      st.grow = 0;
+      st.food = food.map((f) => ({ ...f, kind: "apple" as const, born: performance.now() }));
+      st.tipKind = "";
+      st.tipAt = 0;
+      setLen(snake.length);
+      tipRef.current();
+    };
   }, []);
 
   // pause when the tab is hidden
@@ -434,6 +540,20 @@ export function Snake({ locale }: { locale: Locale }) {
             </svg>
             <b>{best.toLocaleString()}</b>
           </Stat>
+          {/* "Teach me" sits with the stats so the steering pad keeps its place on small phones */}
+          <button
+            type="button"
+            className={`${sh.btn} ${s.teachBtn} ${teachOn ? s.teachOn : ""}`}
+            aria-pressed={teachOn}
+            aria-label={c.teachBtn}
+            title={c.teachBtn}
+            onClick={toggleTeach}
+          >
+            <span aria-hidden="true">🐸</span>
+            <span className={s.teachLabel} aria-hidden="true">
+              {c.teachBtn}
+            </span>
+          </button>
         </>
       }
       mood={mood}
@@ -444,6 +564,7 @@ export function Snake({ locale }: { locale: Locale }) {
       shake={shake}
       end={end}
       help={x.help}
+      lesson={teachOn ? lesson : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#3b3f3c" }}
       below={
         <div className={`${s.pad} ${classic ? s.padClassic : ""}`} role="group" aria-label="Controls">
@@ -740,5 +861,68 @@ function drawSnake(ctx: CanvasRenderingContext2D, pts: { x: number; y: number }[
     ctx.ellipse(-r * 0.15, side * r * 0.62, r * 0.18, r * 0.11, 0, 0, Math.PI * 2);
     ctx.fill();
   }
+  ctx.restore();
+}
+
+/** "Teach me": dots along Hop's safe way, a ring on the food, an arrow for the next step (and a cross on the trap). */
+function drawTip(ctx: CanvasRenderingContext2D, tip: Coach, head: P, cp: number, now: number, classic: boolean) {
+  const lime = classic ? INK : "#c8f53b";
+  const pulse = 0.75 + 0.25 * Math.sin(now / 180);
+  ctx.save();
+  // the planned way: small dots, fading out
+  tip.path.forEach((p, i) => {
+    if (i === 0) return;
+    ctx.globalAlpha = Math.max(0.25, 0.9 - i * 0.1);
+    ctx.fillStyle = classic ? INK : "#ffffff";
+    ctx.beginPath();
+    ctx.arc((p.x + 0.5) * cp, (p.y + 0.5) * cp, cp * 0.11, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  if (tip.target) {
+    ctx.strokeStyle = lime;
+    ctx.lineWidth = Math.max(2, cp * 0.1);
+    ctx.setLineDash([cp * 0.18, cp * 0.14]);
+    ctx.beginPath();
+    ctx.arc((tip.target.x + 0.5) * cp, (tip.target.y + 0.5) * cp, cp * (0.62 + 0.06 * pulse), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  const arrow = (d: P, bad: boolean) => {
+    // drawn on the cell next to the head (wrapping round the edge when there are no walls)
+    const cx = ((((head.x + d.x) % N) + N) % N + 0.5) * cp;
+    const cy = ((((head.y + d.y) % N) + N) % N + 0.5) * cp;
+    ctx.save();
+    ctx.translate(cx, cy);
+    const r = cp * (bad ? 0.34 : 0.42 + 0.05 * pulse);
+    ctx.save();
+    ctx.rotate(Math.atan2(d.y, d.x));
+    ctx.beginPath();
+    ctx.moveTo(r, 0);
+    ctx.lineTo(-r * 0.6, -r * 0.85);
+    ctx.lineTo(-r * 0.25, 0);
+    ctx.lineTo(-r * 0.6, r * 0.85);
+    ctx.closePath();
+    ctx.fillStyle = bad ? (classic ? "rgba(43,51,38,0.35)" : "rgba(255,107,44,0.9)") : lime;
+    ctx.strokeStyle = classic ? LCD : "#0a1f2b";
+    ctx.lineWidth = Math.max(1.5, cp * 0.07);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    if (bad) {
+      ctx.strokeStyle = classic ? INK : "#ffffff";
+      ctx.lineWidth = Math.max(2, cp * 0.1);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.6, -r * 0.6);
+      ctx.lineTo(r * 0.6, r * 0.6);
+      ctx.moveTo(r * 0.6, -r * 0.6);
+      ctx.lineTo(-r * 0.6, r * 0.6);
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+  if (tip.avoid) arrow(DIRS[tip.avoid], true);
+  arrow(DIRS[tip.dir], false);
   ctx.restore();
 }

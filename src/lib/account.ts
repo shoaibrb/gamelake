@@ -167,7 +167,7 @@ export async function ensureSession(): Promise<Stored | null> {
 /** Called by recordGame: queue the result and send it. */
 export function afterGame(
   difficulty: string,
-  r: { won: boolean; score: number; daily?: string | null },
+  r: { won: boolean; score: number; daily?: string | null; practice?: boolean },
 ) {
   if (typeof window === "undefined") return;
   // minesweeper predates the "game-mode" naming
@@ -177,6 +177,8 @@ export function afterGame(
   track(game, "finish");
   // online results are decided by the table server; they get their own board later
   if (embedded || !boardGames.has(game) || mode === "2p" || mode === "online") return;
+  // a game coached by "Teach me" is practice: it stays off the leaderboards
+  if (r.practice) return;
   const item: Pending = {
     game,
     mode: r.daily ? "daily" : mode,
