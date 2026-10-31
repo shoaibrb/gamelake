@@ -1,0 +1,762 @@
+import type { Locale } from "@/lib/i18n";
+import type { LineRef } from "./engine";
+
+/** Picture names shown when a puzzle is solved ("A frog!"), keyed by the id without its level prefix. */
+type Names = Record<string, string>;
+
+export type NgStrings = {
+  help: string;
+  helpHard: string;
+  fill: string;
+  cross: string;
+  tapMode: string;
+  autoX: string;
+  autoXHint: string;
+  mistakes: string;
+  lives: string;
+  pictures: string;
+  board: string;
+  line: (l: LineRef) => string;
+  cell: (r: number, c: number) => string;
+  filled: string;
+  crossed: string;
+  rowClue: (r: number, clue: string) => string;
+  colClue: (c: number, clue: string) => string;
+  solvedBody: string;
+  lostTitle: string;
+  lostBody: string;
+  retry: string;
+  next: string;
+  coachTitle: string;
+  coach: string[];
+  ok: string;
+  names: Names;
+  teach: {
+    wrong: (line: string) => string;
+    zero: (line: string) => string;
+    done: (line: string, clue: string) => string;
+    full: (line: string, clue: string, n: number) => string;
+    fullOne: (line: string, n: number) => string;
+    overlapOne: (line: string, len: number, n: number, k: number) => string;
+    overlapMany: (line: string, clue: string) => string;
+    cap: (line: string, len: number) => string;
+    fixed: (line: string, len: number) => string;
+    overlap: (line: string, len: number) => string;
+    reach: (line: string, clue: string) => string;
+    allFill: (line: string, clue: string) => string;
+    allEmpty: (line: string, clue: string) => string;
+  };
+  hop: {
+    start: string[];
+    hard: string;
+    daily: string;
+    lineDone: string[];
+    mistake: string[];
+    lastLife: string;
+    lost: string;
+  };
+};
+
+export const ngStrings: Record<Locale, NgStrings> = {
+  en: {
+    help: "Numbers show the blocks of filled squares in each line, in order. Fill them in to reveal the picture.",
+    helpHard:
+      "Hard: nothing is checked until the picture is right. Use ✕ to keep track of empty squares.",
+    fill: "Fill",
+    cross: "Cross",
+    tapMode: "What a tap does",
+    autoX: "Auto ✕",
+    autoXHint: "Cross out the rest of a line when its blocks are done",
+    mistakes: "Mistakes",
+    lives: "Lives",
+    pictures: "Pictures solved",
+    board: "Nonogram grid",
+    line: (l) => (l.kind === "row" ? `row ${l.i + 1}` : `column ${l.i + 1}`),
+    cell: (r, c) => `Row ${r}, column ${c}`,
+    filled: "filled",
+    crossed: "crossed out",
+    rowClue: (r, clue) => `Row ${r}: ${clue}`,
+    colClue: (c, clue) => `Column ${c}: ${clue}`,
+    solvedBody: "Picture solved!",
+    lostTitle: "Out of lives",
+    lostBody:
+      "Three wrong squares this time. The picture is still waiting for you!",
+    retry: "Try again",
+    next: "Next picture",
+    coachTitle: "How to play Nonograms",
+    coach: [
+      'The numbers beside each row and above each column are the blocks of filled squares in that line, in order. "3 1" means a block of 3, a gap, then a block of 1.',
+      "There's always at least one empty square between two blocks.",
+      "Tap or drag to fill squares. Switch to ✕ (or press and hold) to mark squares you know are empty.",
+      "Fill every line so its numbers match and the hidden picture appears in colour!",
+      "Stuck? Teach me shows the next square you can work out, and explains why.",
+    ],
+    ok: "Let's draw!",
+    names: {
+      heart: "A heart!",
+      house: "A little house!",
+      star: "A star!",
+      fish: "A fish!",
+      leaf: "A leaf!",
+      moon: "The moon!",
+      mushroom: "A mushroom!",
+      sun: "The sun!",
+      tree: "A tree!",
+      flower: "A flower!",
+      cherries: "Cherries!",
+      butterfly: "A butterfly!",
+      boat: "A sailboat!",
+      duck: "A duck!",
+      snail: "A snail!",
+      frog: "A frog!",
+      lotus: "A lily pad!",
+      turtle: "A turtle!",
+      sailboat: "A sailboat!",
+      bee: "A bee!",
+      apple: "An apple!",
+      owl: "An owl!",
+      crab: "A crab!",
+      whale: "A whale!",
+      cat: "A cat!",
+      bird: "A bluebird!",
+      dragonfly: "A dragonfly!",
+      mushroomhouse: "A mushroom house!",
+      lighthouse: "A lighthouse!",
+    },
+    teach: {
+      wrong: (l) =>
+        `This square isn't part of the picture. Clear it, then look at ${l} again.`,
+      zero: (l) =>
+        `${cap(l)} has a 0, so none of its squares are filled. Cross them all out.`,
+      done: (l, c) =>
+        `${cap(l)} is finished: its ${c} is all drawn. Cross out the squares that are left.`,
+      full: (l, c, n) =>
+        `${cap(l)} needs ${c}. With one gap between the blocks that adds up to exactly ${n} squares, so the whole line is known.`,
+      fullOne: (l, n) =>
+        `${cap(l)} needs all ${n} squares filled. Fill the whole line.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)} needs ${len} filled in a row of ${n}: wherever it starts, the middle ${k} must be filled.`,
+      overlapMany: (l, c) =>
+        `${cap(l)} needs ${c}. Push every block as far as it goes to one end, then to the other: squares covered both times must be filled.`,
+      cap: (l, len) =>
+        `The ${len} in ${l} is already complete, so the square next to it must be empty.`,
+      fixed: (l, len) =>
+        `The ${len} in ${l} can only go here: there's no other space it fits.`,
+      overlap: (l, len) =>
+        `Wherever the ${len} in ${l} can still go, it always covers these squares.`,
+      reach: (l, c) =>
+        `None of the blocks in ${l} (${c}) can reach these squares, so cross them out.`,
+      allFill: (l, c) =>
+        `Try every way ${c} can fit in ${l}: these squares are filled in all of them.`,
+      allEmpty: (l, c) =>
+        `Try every way ${c} can fit in ${l}: these squares are empty in all of them.`,
+    },
+    hop: {
+      start: [
+        "Read the numbers, find the picture!",
+        "Start with the biggest numbers.",
+        "What's hiding in the pond today?",
+      ],
+      hard: "Hard mode: I won't check your squares. Trust the numbers!",
+      daily: "Same picture for everyone today. Can you find it?",
+      lineDone: [
+        "That line's done!",
+        "Ribbit, nice line!",
+        "Another one finished!",
+        "Neat!",
+      ],
+      mistake: [
+        "Oops, not that one!",
+        "Splash! That square's empty.",
+        "Hmm, check the numbers again.",
+      ],
+      lastLife: "Careful, one life left!",
+      lost: "Aww, so close! Try again?",
+    },
+  },
+  es: {
+    help: "Los números indican los bloques de casillas pintadas de cada línea, en orden. Píntalas para descubrir el dibujo.",
+    helpHard:
+      "Difícil: no se comprueba nada hasta que el dibujo esté bien. Usa ✕ para marcar casillas vacías.",
+    fill: "Pintar",
+    cross: "Tachar",
+    tapMode: "Qué hace un toque",
+    autoX: "✕ auto",
+    autoXHint: "Tacha el resto de una línea cuando sus bloques están completos",
+    mistakes: "Errores",
+    lives: "Vidas",
+    pictures: "Dibujos resueltos",
+    board: "Cuadrícula del nonograma",
+    line: (l) =>
+      l.kind === "row" ? `la fila ${l.i + 1}` : `la columna ${l.i + 1}`,
+    cell: (r, c) => `Fila ${r}, columna ${c}`,
+    filled: "pintada",
+    crossed: "tachada",
+    rowClue: (r, clue) => `Fila ${r}: ${clue}`,
+    colClue: (c, clue) => `Columna ${c}: ${clue}`,
+    solvedBody: "¡Dibujo resuelto!",
+    lostTitle: "Sin vidas",
+    lostBody:
+      "Tres casillas equivocadas esta vez. ¡El dibujo te sigue esperando!",
+    retry: "Reintentar",
+    next: "Siguiente dibujo",
+    coachTitle: "Cómo jugar a los nonogramas",
+    coach: [
+      'Los números junto a cada fila y sobre cada columna son los bloques de casillas pintadas de esa línea, en orden. "3 1" significa un bloque de 3, un hueco y un bloque de 1.',
+      "Entre dos bloques siempre hay al menos una casilla vacía.",
+      "Toca o arrastra para pintar. Cambia a ✕ (o mantén pulsado) para marcar las casillas que sabes que están vacías.",
+      "Cuando todas las líneas cumplen sus números, ¡aparece el dibujo en color!",
+      "¿Atascado? Enséñame te muestra la siguiente casilla que puedes deducir y te explica por qué.",
+    ],
+    ok: "¡A dibujar!",
+    names: {
+      heart: "¡Un corazón!",
+      house: "¡Una casita!",
+      star: "¡Una estrella!",
+      fish: "¡Un pez!",
+      leaf: "¡Una hoja!",
+      moon: "¡La luna!",
+      mushroom: "¡Una seta!",
+      sun: "¡El sol!",
+      tree: "¡Un árbol!",
+      flower: "¡Una flor!",
+      cherries: "¡Cerezas!",
+      butterfly: "¡Una mariposa!",
+      boat: "¡Un velero!",
+      duck: "¡Un pato!",
+      snail: "¡Un caracol!",
+      frog: "¡Una rana!",
+      lotus: "¡Un nenúfar!",
+      turtle: "¡Una tortuga!",
+      sailboat: "¡Un velero!",
+      bee: "¡Una abeja!",
+      apple: "¡Una manzana!",
+      owl: "¡Un búho!",
+      crab: "¡Un cangrejo!",
+      whale: "¡Una ballena!",
+      cat: "¡Un gato!",
+      bird: "¡Un pájaro azul!",
+      dragonfly: "¡Una libélula!",
+      mushroomhouse: "¡Una casa seta!",
+      lighthouse: "¡Un faro!",
+    },
+    teach: {
+      wrong: (l) =>
+        `Esta casilla no es parte del dibujo. Bórrala y vuelve a mirar ${l}.`,
+      zero: (l) =>
+        `${cap(l)} tiene un 0: ninguna casilla va pintada. Táchalas todas.`,
+      done: (l, c) =>
+        `${cap(l)} ya está: su ${c} está completo. Tacha las casillas que quedan.`,
+      full: (l, c, n) =>
+        `${cap(l)} necesita ${c}. Con un hueco entre bloques suma justo ${n} casillas, así que conoces toda la línea.`,
+      fullOne: (l, n) =>
+        `${cap(l)} necesita sus ${n} casillas pintadas. Píntala entera.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)} necesita ${len} seguidas en ${n} casillas: empiece donde empiece, las ${k} del medio van pintadas.`,
+      overlapMany: (l, c) =>
+        `${cap(l)} necesita ${c}. Empuja los bloques hasta un extremo y luego hasta el otro: lo que queda cubierto las dos veces va pintado.`,
+      cap: (l, len) =>
+        `El ${len} de ${l} ya está completo, así que la casilla de al lado va vacía.`,
+      fixed: (l, len) =>
+        `El ${len} de ${l} solo puede ir aquí: no cabe en ningún otro sitio.`,
+      overlap: (l, len) =>
+        `Vaya donde vaya el ${len} de ${l}, siempre cubre estas casillas.`,
+      reach: (l, c) =>
+        `Ningún bloque de ${l} (${c}) llega a estas casillas, así que táchalas.`,
+      allFill: (l, c) =>
+        `Prueba todas las formas de colocar ${c} en ${l}: estas casillas van pintadas en todas.`,
+      allEmpty: (l, c) =>
+        `Prueba todas las formas de colocar ${c} en ${l}: estas casillas quedan vacías en todas.`,
+    },
+    hop: {
+      start: [
+        "¡Lee los números y encuentra el dibujo!",
+        "Empieza por los números más grandes.",
+        "¿Qué se esconde hoy en el estanque?",
+      ],
+      hard: "Modo difícil: no compruebo tus casillas. ¡Confía en los números!",
+      daily: "Hoy todos tienen el mismo dibujo. ¿Lo encuentras?",
+      lineDone: [
+        "¡Línea lista!",
+        "¡Croac, buena línea!",
+        "¡Otra terminada!",
+        "¡Genial!",
+      ],
+      mistake: [
+        "¡Uy, esa no!",
+        "¡Splash! Esa casilla va vacía.",
+        "Mmm, revisa los números.",
+      ],
+      lastLife: "¡Cuidado, te queda una vida!",
+      lost: "¡Ay, casi! ¿Otra vez?",
+    },
+  },
+  pt: {
+    help: "Os números mostram os blocos de quadrados pintados em cada linha, em ordem. Pinte-os para revelar o desenho.",
+    helpHard:
+      "Difícil: nada é verificado até o desenho estar certo. Use ✕ para marcar quadrados vazios.",
+    fill: "Pintar",
+    cross: "Marcar ✕",
+    tapMode: "O que um toque faz",
+    autoX: "✕ auto",
+    autoXHint:
+      "Marca o resto de uma linha quando os blocos dela estão completos",
+    mistakes: "Erros",
+    lives: "Vidas",
+    pictures: "Desenhos resolvidos",
+    board: "Grade do nonograma",
+    line: (l) =>
+      l.kind === "row" ? `a linha ${l.i + 1}` : `a coluna ${l.i + 1}`,
+    cell: (r, c) => `Linha ${r}, coluna ${c}`,
+    filled: "pintado",
+    crossed: "marcado com ✕",
+    rowClue: (r, clue) => `Linha ${r}: ${clue}`,
+    colClue: (c, clue) => `Coluna ${c}: ${clue}`,
+    solvedBody: "Desenho resolvido!",
+    lostTitle: "Sem vidas",
+    lostBody:
+      "Três quadrados errados desta vez. O desenho continua esperando por você!",
+    retry: "Tentar de novo",
+    next: "Próximo desenho",
+    coachTitle: "Como jogar Nonograma",
+    coach: [
+      'Os números ao lado de cada linha e acima de cada coluna são os blocos de quadrados pintados daquela linha, em ordem. "3 1" quer dizer um bloco de 3, um espaço e um bloco de 1.',
+      "Entre dois blocos sempre há pelo menos um quadrado vazio.",
+      "Toque ou arraste para pintar. Mude para ✕ (ou segure o dedo) para marcar quadrados que você sabe que estão vazios.",
+      "Quando todas as linhas batem com os números, o desenho aparece colorido!",
+      "Travou? O Me ensina mostra o próximo quadrado que dá para descobrir e explica por quê.",
+    ],
+    ok: "Bora desenhar!",
+    names: {
+      heart: "Um coração!",
+      house: "Uma casinha!",
+      star: "Uma estrela!",
+      fish: "Um peixe!",
+      leaf: "Uma folha!",
+      moon: "A lua!",
+      mushroom: "Um cogumelo!",
+      sun: "O sol!",
+      tree: "Uma árvore!",
+      flower: "Uma flor!",
+      cherries: "Cerejas!",
+      butterfly: "Uma borboleta!",
+      boat: "Um veleiro!",
+      duck: "Um pato!",
+      snail: "Um caracol!",
+      frog: "Um sapo!",
+      lotus: "Uma vitória-régia!",
+      turtle: "Uma tartaruga!",
+      sailboat: "Um veleiro!",
+      bee: "Uma abelha!",
+      apple: "Uma maçã!",
+      owl: "Uma coruja!",
+      crab: "Um caranguejo!",
+      whale: "Uma baleia!",
+      cat: "Um gato!",
+      bird: "Um passarinho azul!",
+      dragonfly: "Uma libélula!",
+      mushroomhouse: "Uma casa de cogumelo!",
+      lighthouse: "Um farol!",
+    },
+    teach: {
+      wrong: (l) =>
+        `Este quadrado não faz parte do desenho. Apague e olhe ${l} de novo.`,
+      zero: (l) =>
+        `${cap(l)} tem um 0: nenhum quadrado é pintado. Marque todos com ✕.`,
+      done: (l, c) =>
+        `${cap(l)} está pronta: o ${c} já está completo. Marque com ✕ o que sobrou.`,
+      full: (l, c, n) =>
+        `${cap(l)} precisa de ${c}. Com um espaço entre os blocos isso dá exatamente ${n} quadrados, então você já sabe a linha toda.`,
+      fullOne: (l, n) =>
+        `${cap(l)} precisa dos ${n} quadrados pintados. Pinte a linha inteira.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)} precisa de ${len} seguidos em ${n} quadrados: comece onde começar, os ${k} do meio são pintados.`,
+      overlapMany: (l, c) =>
+        `${cap(l)} precisa de ${c}. Empurre os blocos até uma ponta e depois até a outra: o que fica coberto nas duas vezes é pintado.`,
+      cap: (l, len) =>
+        `O ${len} da ${l.replace(/^a /, "")} já está completo, então o quadrado ao lado fica vazio.`,
+      fixed: (l, len) =>
+        `O ${len} da ${l.replace(/^a /, "")} só cabe aqui: não há outro espaço para ele.`,
+      overlap: (l, len) =>
+        `Onde quer que o ${len} da ${l.replace(/^a /, "")} vá, ele sempre cobre estes quadrados.`,
+      reach: (l, c) =>
+        `Nenhum bloco d${l} (${c}) alcança estes quadrados, então marque-os com ✕.`,
+      allFill: (l, c) =>
+        `Teste todas as formas de encaixar ${c} n${l}: estes quadrados são pintados em todas.`,
+      allEmpty: (l, c) =>
+        `Teste todas as formas de encaixar ${c} n${l}: estes quadrados ficam vazios em todas.`,
+    },
+    hop: {
+      start: [
+        "Leia os números e ache o desenho!",
+        "Comece pelos números maiores.",
+        "O que está escondido na lagoa hoje?",
+      ],
+      hard: "Modo difícil: não vou conferir seus quadrados. Confie nos números!",
+      daily: "Todo mundo tem o mesmo desenho hoje. Consegue achar?",
+      lineDone: [
+        "Linha pronta!",
+        "Croac, boa linha!",
+        "Mais uma completa!",
+        "Mandou bem!",
+      ],
+      mistake: [
+        "Opa, esse não!",
+        "Splash! Esse quadrado é vazio.",
+        "Hmm, confira os números.",
+      ],
+      lastLife: "Cuidado, só resta uma vida!",
+      lost: "Ah, quase! De novo?",
+    },
+  },
+  tr: {
+    help: "Sayılar her satırdaki boyalı kare bloklarını sırasıyla gösterir. Onları boya, resmi ortaya çıkar.",
+    helpHard:
+      "Zor: resim doğru olana kadar hiçbir şey kontrol edilmez. Boş kareleri ✕ ile işaretle.",
+    fill: "Boya",
+    cross: "Çarpı",
+    tapMode: "Dokununca ne olsun",
+    autoX: "Oto ✕",
+    autoXHint: "Blokları tamamlanan satırın kalanını çarpıyla işaretler",
+    mistakes: "Hata",
+    lives: "Can",
+    pictures: "Çözülen resimler",
+    board: "Nonogram ızgarası",
+    line: (l) => (l.kind === "row" ? `${l.i + 1}. satır` : `${l.i + 1}. sütun`),
+    cell: (r, c) => `${r}. satır, ${c}. sütun`,
+    filled: "boyalı",
+    crossed: "çarpılı",
+    rowClue: (r, clue) => `${r}. satır: ${clue}`,
+    colClue: (c, clue) => `${c}. sütun: ${clue}`,
+    solvedBody: "Resim çözüldü!",
+    lostTitle: "Canın bitti",
+    lostBody: "Bu sefer üç yanlış kare. Resim hâlâ seni bekliyor!",
+    retry: "Tekrar dene",
+    next: "Sonraki resim",
+    coachTitle: "Nonogram nasıl oynanır",
+    coach: [
+      "Her satırın yanındaki ve her sütunun üstündeki sayılar o çizgideki boyalı kare bloklarıdır, sırasıyla. \"3 1\" önce 3'lük bir blok, bir boşluk, sonra 1'lik bir blok demek.",
+      "İki blok arasında her zaman en az bir boş kare vardır.",
+      "Boyamak için dokun ya da sürükle. Boş olduğunu bildiğin kareler için ✕'e geç (ya da basılı tut).",
+      "Bütün çizgiler sayılarına uyunca gizli resim renkli olarak ortaya çıkar!",
+      "Takıldın mı? Öğret düğmesi, bulabileceğin sıradaki kareyi gösterir ve nedenini anlatır.",
+    ],
+    ok: "Hadi çizelim!",
+    names: {
+      heart: "Bir kalp!",
+      house: "Küçük bir ev!",
+      star: "Bir yıldız!",
+      fish: "Bir balık!",
+      leaf: "Bir yaprak!",
+      moon: "Ay!",
+      mushroom: "Bir mantar!",
+      sun: "Güneş!",
+      tree: "Bir ağaç!",
+      flower: "Bir çiçek!",
+      cherries: "Kirazlar!",
+      butterfly: "Bir kelebek!",
+      boat: "Bir yelkenli!",
+      duck: "Bir ördek!",
+      snail: "Bir salyangoz!",
+      frog: "Bir kurbağa!",
+      lotus: "Bir nilüfer yaprağı!",
+      turtle: "Bir kaplumbağa!",
+      sailboat: "Bir yelkenli!",
+      bee: "Bir arı!",
+      apple: "Bir elma!",
+      owl: "Bir baykuş!",
+      crab: "Bir yengeç!",
+      whale: "Bir balina!",
+      cat: "Bir kedi!",
+      bird: "Mavi bir kuş!",
+      dragonfly: "Bir yusufçuk!",
+      mushroomhouse: "Bir mantar ev!",
+      lighthouse: "Bir deniz feneri!",
+    },
+    teach: {
+      wrong: (l) =>
+        `Bu kare resmin parçası değil. Sil ve ${l} çizgisine yeniden bak.`,
+      zero: (l) =>
+        `${cap(l)} için ipucu 0: hiçbir kare boyanmaz. Hepsini çarpıyla işaretle.`,
+      done: (l, c) =>
+        `${cap(l)} tamam: ${c} çizildi. Kalan kareleri çarpıyla işaretle.`,
+      full: (l, c, n) =>
+        `${cap(l)} ${c} istiyor. Bloklar arasında birer boşlukla bu tam ${n} kare eder, yani bütün çizgi belli.`,
+      fullOne: (l, n) =>
+        `${cap(l)} ${n} karenin hepsinin boyanmasını istiyor. Bütün çizgiyi boya.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)} ${n} karede yan yana ${len} boyalı istiyor: nereden başlarsa başlasın ortadaki ${k} kare boyalı olmalı.`,
+      overlapMany: (l, c) =>
+        `${cap(l)} ${c} istiyor. Blokları önce bir uca, sonra öbür uca it: iki seferde de kapanan kareler boyalı olmalı.`,
+      cap: (l, len) =>
+        `${cap(l)} içindeki ${len} zaten tamam, o yüzden hemen yanındaki kare boş olmalı.`,
+      fixed: (l, len) =>
+        `${cap(l)} içindeki ${len} sadece buraya sığar: başka yerde ona yer yok.`,
+      overlap: (l, len) =>
+        `${cap(l)} içindeki ${len} nereye giderse gitsin bu kareleri hep kaplar.`,
+      reach: (l, c) =>
+        `${cap(l)} içindeki hiçbir blok (${c}) bu karelere ulaşamaz, onları çarpıyla işaretle.`,
+      allFill: (l, c) =>
+        `${c} ipucunu ${l} içine sığdırmanın her yolunu dene: bu kareler hepsinde boyalı.`,
+      allEmpty: (l, c) =>
+        `${c} ipucunu ${l} içine sığdırmanın her yolunu dene: bu kareler hepsinde boş.`,
+    },
+    hop: {
+      start: [
+        "Sayıları oku, resmi bul!",
+        "En büyük sayılardan başla.",
+        "Bugün gölde ne saklanıyor?",
+      ],
+      hard: "Zor mod: karelerini kontrol etmeyeceğim. Sayılara güven!",
+      daily: "Bugün herkese aynı resim. Bulabilir misin?",
+      lineDone: [
+        "Bu çizgi tamam!",
+        "Vrak, güzel çizgi!",
+        "Bir tane daha bitti!",
+        "Harika!",
+      ],
+      mistake: [
+        "Eyvah, o değil!",
+        "Şap! O kare boş.",
+        "Hmm, sayılara bir daha bak.",
+      ],
+      lastLife: "Dikkat, bir canın kaldı!",
+      lost: "Off, az kalmıştı! Tekrar?",
+    },
+  },
+  fr: {
+    help: "Les nombres donnent les blocs de cases noircies de chaque ligne, dans l'ordre. Remplissez-les pour révéler le dessin.",
+    helpHard:
+      "Difficile : rien n'est vérifié avant que le dessin soit juste. Utilisez ✕ pour noter les cases vides.",
+    fill: "Remplir",
+    cross: "Croix",
+    tapMode: "Effet d'un appui",
+    autoX: "✕ auto",
+    autoXHint: "Barre le reste d'une ligne quand ses blocs sont complets",
+    mistakes: "Erreurs",
+    lives: "Vies",
+    pictures: "Dessins résolus",
+    board: "Grille de nonogramme",
+    line: (l) =>
+      l.kind === "row" ? `la ligne ${l.i + 1}` : `la colonne ${l.i + 1}`,
+    cell: (r, c) => `Ligne ${r}, colonne ${c}`,
+    filled: "remplie",
+    crossed: "barrée",
+    rowClue: (r, clue) => `Ligne ${r} : ${clue}`,
+    colClue: (c, clue) => `Colonne ${c} : ${clue}`,
+    solvedBody: "Dessin résolu !",
+    lostTitle: "Plus de vies",
+    lostBody:
+      "Trois cases fausses cette fois. Le dessin vous attend toujours !",
+    retry: "Réessayer",
+    next: "Dessin suivant",
+    coachTitle: "Comment jouer aux nonogrammes",
+    coach: [
+      "Les nombres à côté de chaque ligne et au-dessus de chaque colonne sont les blocs de cases remplies de cette ligne, dans l'ordre. « 3 1 » veut dire un bloc de 3, un espace, puis un bloc de 1.",
+      "Il y a toujours au moins une case vide entre deux blocs.",
+      "Touchez ou glissez pour remplir. Passez en ✕ (ou appuyez longuement) pour marquer les cases que vous savez vides.",
+      "Quand toutes les lignes respectent leurs nombres, le dessin caché apparaît en couleur !",
+      "Bloqué ? Apprends-moi montre la prochaine case que l'on peut déduire et explique pourquoi.",
+    ],
+    ok: "On dessine !",
+    names: {
+      heart: "Un cœur !",
+      house: "Une petite maison !",
+      star: "Une étoile !",
+      fish: "Un poisson !",
+      leaf: "Une feuille !",
+      moon: "La lune !",
+      mushroom: "Un champignon !",
+      sun: "Le soleil !",
+      tree: "Un arbre !",
+      flower: "Une fleur !",
+      cherries: "Des cerises !",
+      butterfly: "Un papillon !",
+      boat: "Un voilier !",
+      duck: "Un canard !",
+      snail: "Un escargot !",
+      frog: "Une grenouille !",
+      lotus: "Un nénuphar !",
+      turtle: "Une tortue !",
+      sailboat: "Un voilier !",
+      bee: "Une abeille !",
+      apple: "Une pomme !",
+      owl: "Une chouette !",
+      crab: "Un crabe !",
+      whale: "Une baleine !",
+      cat: "Un chat !",
+      bird: "Un oiseau bleu !",
+      dragonfly: "Une libellule !",
+      mushroomhouse: "Une maison champignon !",
+      lighthouse: "Un phare !",
+    },
+    teach: {
+      wrong: (l) =>
+        `Cette case ne fait pas partie du dessin. Effacez-la, puis regardez à nouveau ${l}.`,
+      zero: (l) =>
+        `${cap(l)} a un 0 : aucune case n'est remplie. Barrez-les toutes.`,
+      done: (l, c) =>
+        `${cap(l)} est terminée : son ${c} est tracé. Barrez les cases qui restent.`,
+      full: (l, c, n) =>
+        `${cap(l)} demande ${c}. Avec une case vide entre les blocs, cela fait exactement ${n} cases : toute la ligne est connue.`,
+      fullOne: (l, n) =>
+        `${cap(l)} demande ses ${n} cases remplies. Remplissez toute la ligne.`,
+      overlapOne: (l, len, n, k) =>
+        `${cap(l)} demande ${len} cases à la suite sur ${n} : où qu'il commence, les ${k} du milieu sont remplies.`,
+      overlapMany: (l, c) =>
+        `${cap(l)} demande ${c}. Poussez tous les blocs vers un bout, puis vers l'autre : les cases couvertes les deux fois sont remplies.`,
+      cap: (l, len) =>
+        `Le ${len} de ${l} est déjà complet, donc la case juste à côté est vide.`,
+      fixed: (l, len) =>
+        `Le ${len} de ${l} ne peut aller qu'ici : il n'a de place nulle part ailleurs.`,
+      overlap: (l, len) =>
+        `Où que le ${len} de ${l} se place encore, il couvre toujours ces cases.`,
+      reach: (l, c) =>
+        `Aucun bloc de ${l} (${c}) n'atteint ces cases : barrez-les.`,
+      allFill: (l, c) =>
+        `Essayez toutes les façons de placer ${c} dans ${l} : ces cases sont remplies à chaque fois.`,
+      allEmpty: (l, c) =>
+        `Essayez toutes les façons de placer ${c} dans ${l} : ces cases restent vides à chaque fois.`,
+    },
+    hop: {
+      start: [
+        "Lisez les nombres, trouvez le dessin !",
+        "Commencez par les plus grands nombres.",
+        "Qu'est-ce qui se cache dans la mare aujourd'hui ?",
+      ],
+      hard: "Mode difficile : je ne vérifie pas vos cases. Faites confiance aux nombres !",
+      daily: "Le même dessin pour tout le monde aujourd'hui. Vous le trouvez ?",
+      lineDone: [
+        "Ligne terminée !",
+        "Croâ, belle ligne !",
+        "Encore une de finie !",
+        "Bravo !",
+      ],
+      mistake: [
+        "Oups, pas celle-là !",
+        "Plouf ! Cette case est vide.",
+        "Hmm, relisez les nombres.",
+      ],
+      lastLife: "Attention, plus qu'une vie !",
+      lost: "Oh, presque ! On réessaie ?",
+    },
+  },
+  de: {
+    help: "Die Zahlen zeigen die Blöcke gefüllter Felder in jeder Zeile, der Reihe nach. Füll sie aus und das Bild erscheint.",
+    helpHard:
+      "Schwer: Nichts wird geprüft, bis das Bild stimmt. Markiere leere Felder mit ✕.",
+    fill: "Füllen",
+    cross: "Kreuz",
+    tapMode: "Was ein Tippen macht",
+    autoX: "Auto-✕",
+    autoXHint: "Kreuzt den Rest einer Linie an, wenn ihre Blöcke fertig sind",
+    mistakes: "Fehler",
+    lives: "Leben",
+    pictures: "Gelöste Bilder",
+    board: "Nonogramm-Gitter",
+    line: (l) => (l.kind === "row" ? `Zeile ${l.i + 1}` : `Spalte ${l.i + 1}`),
+    cell: (r, c) => `Zeile ${r}, Spalte ${c}`,
+    filled: "gefüllt",
+    crossed: "angekreuzt",
+    rowClue: (r, clue) => `Zeile ${r}: ${clue}`,
+    colClue: (c, clue) => `Spalte ${c}: ${clue}`,
+    solvedBody: "Bild gelöst!",
+    lostTitle: "Keine Leben mehr",
+    lostBody: "Diesmal drei falsche Felder. Das Bild wartet noch auf dich!",
+    retry: "Nochmal",
+    next: "Nächstes Bild",
+    coachTitle: "So spielst du Nonogramme",
+    coach: [
+      "Die Zahlen neben jeder Zeile und über jeder Spalte sind die Blöcke gefüllter Felder in dieser Linie, der Reihe nach. „3 1“ heißt: ein Block aus 3, eine Lücke, dann ein Block aus 1.",
+      "Zwischen zwei Blöcken ist immer mindestens ein leeres Feld.",
+      "Tippe oder wische, um Felder zu füllen. Wechsle zu ✕ (oder halte gedrückt), um Felder zu markieren, die sicher leer sind.",
+      "Stimmen alle Linien mit ihren Zahlen, erscheint das versteckte Bild in Farbe!",
+      "Hängst du fest? „Zeig's mir“ zeigt das nächste Feld, das du herausfinden kannst, und erklärt warum.",
+    ],
+    ok: "Los geht's!",
+    names: {
+      heart: "Ein Herz!",
+      house: "Ein kleines Haus!",
+      star: "Ein Stern!",
+      fish: "Ein Fisch!",
+      leaf: "Ein Blatt!",
+      moon: "Der Mond!",
+      mushroom: "Ein Pilz!",
+      sun: "Die Sonne!",
+      tree: "Ein Baum!",
+      flower: "Eine Blume!",
+      cherries: "Kirschen!",
+      butterfly: "Ein Schmetterling!",
+      boat: "Ein Segelboot!",
+      duck: "Eine Ente!",
+      snail: "Eine Schnecke!",
+      frog: "Ein Frosch!",
+      lotus: "Ein Seerosenblatt!",
+      turtle: "Eine Schildkröte!",
+      sailboat: "Ein Segelboot!",
+      bee: "Eine Biene!",
+      apple: "Ein Apfel!",
+      owl: "Eine Eule!",
+      crab: "Eine Krabbe!",
+      whale: "Ein Wal!",
+      cat: "Eine Katze!",
+      bird: "Ein blauer Vogel!",
+      dragonfly: "Eine Libelle!",
+      mushroomhouse: "Ein Pilzhaus!",
+      lighthouse: "Ein Leuchtturm!",
+    },
+    teach: {
+      wrong: (l) =>
+        `Dieses Feld gehört nicht zum Bild. Lösche es und schau dir ${l} nochmal an.`,
+      zero: (l) => `${l} hat eine 0: kein Feld ist gefüllt. Kreuz alle an.`,
+      done: (l, c) =>
+        `${l} ist fertig: die ${c} ist komplett. Kreuz die übrigen Felder an.`,
+      full: (l, c, n) =>
+        `${l} braucht ${c}. Mit je einer Lücke zwischen den Blöcken sind das genau ${n} Felder, also steht die ganze Linie fest.`,
+      fullOne: (l, n) =>
+        `${l} braucht alle ${n} Felder gefüllt. Füll die ganze Linie.`,
+      overlapOne: (l, len, n, k) =>
+        `${l} braucht ${len} am Stück in ${n} Feldern: Egal wo der Block anfängt, die mittleren ${k} sind immer gefüllt.`,
+      overlapMany: (l, c) =>
+        `${l} braucht ${c}. Schieb alle Blöcke ganz an ein Ende, dann ans andere: Was beide Male bedeckt ist, muss gefüllt sein.`,
+      cap: (l, len) =>
+        `Die ${len} in ${l} ist schon komplett, also muss das Feld direkt daneben leer sein.`,
+      fixed: (l, len) =>
+        `Die ${len} in ${l} passt nur hierhin: Nirgends sonst ist Platz für sie.`,
+      overlap: (l, len) =>
+        `Wo die ${len} in ${l} auch hinkommt, sie bedeckt immer diese Felder.`,
+      reach: (l, c) =>
+        `Kein Block von ${l} (${c}) reicht bis zu diesen Feldern, also kreuz sie an.`,
+      allFill: (l, c) =>
+        `Probier alle Möglichkeiten, ${c} in ${l} unterzubringen: Diese Felder sind jedes Mal gefüllt.`,
+      allEmpty: (l, c) =>
+        `Probier alle Möglichkeiten, ${c} in ${l} unterzubringen: Diese Felder sind jedes Mal leer.`,
+    },
+    hop: {
+      start: [
+        "Lies die Zahlen, finde das Bild!",
+        "Fang mit den größten Zahlen an.",
+        "Was versteckt sich heute im Teich?",
+      ],
+      hard: "Schwer: Ich prüfe deine Felder nicht. Vertrau den Zahlen!",
+      daily: "Heute hat jeder dasselbe Bild. Findest du es?",
+      lineDone: [
+        "Linie fertig!",
+        "Quak, schöne Linie!",
+        "Wieder eine geschafft!",
+        "Super!",
+      ],
+      mistake: [
+        "Hoppla, das nicht!",
+        "Platsch! Das Feld ist leer.",
+        "Hmm, schau nochmal auf die Zahlen.",
+      ],
+      lastLife: "Vorsicht, nur noch ein Leben!",
+      lost: "Oh, fast! Nochmal?",
+    },
+  },
+};
+
+function cap(s: string) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
