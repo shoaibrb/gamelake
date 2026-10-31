@@ -12,8 +12,6 @@ export type MjStrings = {
   undo: string;
   solved: string;
   solvedBody: string;
-  /** Race mode (online): both players get the same board. */
-  race: { intro: string; help: string; shuffled: string };
   hop: {
     start: string;
     nice: string[];
@@ -46,11 +44,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Undo",
     solved: "Board cleared!",
     solvedBody: "Every tile is matched. Another board?",
-    race: {
-      intro: "Same tiles for both of you. First to clear the board wins!",
-      help: "You both get the same board. Tap two matching free tiles to clear them. Stuck? Shuffle mixes the tiles you have left. First to clear every tile wins.",
-      shuffled: "Shuffled! Fresh pairs to find.",
-    },
     hop: {
       start: "Every board here can be cleared. Find the pairs!",
       nice: ["Nice pair!", "Splash, gone!", "Ribbit, combo!"],
@@ -81,11 +74,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Deshacer",
     solved: "¡Tablero despejado!",
     solvedBody: "Todas las fichas emparejadas. ¿Otro tablero?",
-    race: {
-      intro: "Las mismas fichas para los dos. ¡Gana quien vacíe primero el tablero!",
-      help: "Los dos tienen el mismo tablero. Toca dos fichas libres iguales para quitarlas. ¿Sin parejas? Mezclar revuelve las que te quedan. Gana quien quite primero todas las fichas.",
-      shuffled: "¡Mezclado! Nuevas parejas a la vista.",
-    },
     hop: {
       start: "Todos los tableros se pueden despejar. ¡Busca las parejas!",
       nice: ["¡Buena pareja!", "¡Splash, fuera!", "¡Croac, combo!"],
@@ -116,11 +104,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Desfazer",
     solved: "Tabuleiro limpo!",
     solvedBody: "Todas as peças combinadas. Mais um?",
-    race: {
-      intro: "As mesmas peças para os dois. Quem limpar o tabuleiro primeiro vence!",
-      help: "Vocês dois recebem o mesmo tabuleiro. Toque em duas peças livres iguais para tirá-las. Sem pares? Embaralhar mistura as peças que sobraram. Quem tirar todas as peças primeiro vence.",
-      shuffled: "Embaralhado! Novos pares à vista.",
-    },
     hop: {
       start: "Todo tabuleiro aqui tem solução. Ache os pares!",
       nice: ["Belo par!", "Splash, foi!", "Croac, combo!"],
@@ -151,11 +134,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Geri al",
     solved: "Tahta temizlendi!",
     solvedBody: "Bütün taşlar eşleşti. Yeni tahta?",
-    race: {
-      intro: "İkiniz için aynı taşlar. Tahtayı ilk temizleyen kazanır!",
-      help: "İkiniz de aynı tahtayı alırsınız. Eşleşen iki serbest taşa dokunup kaldır. Çift kalmadı mı? Karıştır, kalan taşlarını karıştırır. Bütün taşları ilk kaldıran kazanır.",
-      shuffled: "Karıştırıldı! Yeni çiftler seni bekliyor.",
-    },
     hop: {
       start: "Buradaki her tahta temizlenebilir. Çiftleri bul!",
       nice: ["Güzel çift!", "Şlap, gitti!", "Vırak, kombo!"],
@@ -186,11 +164,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Annuler",
     solved: "Plateau terminé !",
     solvedBody: "Toutes les tuiles sont appariées. Un autre plateau ?",
-    race: {
-      intro: "Les mêmes tuiles pour vous deux. Le premier à vider le plateau gagne !",
-      help: "Vous avez tous les deux le même plateau. Touchez deux tuiles libres identiques pour les retirer. Bloqué ? Mélanger remue les tuiles qu'il vous reste. Le premier à tout retirer gagne.",
-      shuffled: "Mélangé ! De nouvelles paires à trouver.",
-    },
     hop: {
       start: "Chaque plateau ici peut être terminé. Trouvez les paires !",
       nice: ["Belle paire !", "Plouf, disparues !", "Croâ, combo !"],
@@ -222,11 +195,6 @@ export const mjStrings: Record<Locale, MjStrings> = {
     undo: "Zurück",
     solved: "Brett geräumt!",
     solvedBody: "Alle Steine sind gepaart. Noch ein Brett?",
-    race: {
-      intro: "Dieselben Steine für euch beide. Wer zuerst das Brett leert, gewinnt!",
-      help: "Ihr bekommt beide dasselbe Brett. Tipp zwei gleiche freie Steine an, um sie abzuräumen. Keine Paare mehr? Mischen wirbelt deine restlichen Steine durcheinander. Wer zuerst alle Steine abgeräumt hat, gewinnt.",
-      shuffled: "Gemischt! Neue Paare warten.",
-    },
     hop: {
       start: "Jedes Brett hier ist lösbar. Finde die Paare!",
       nice: ["Schönes Paar!", "Platsch, weg!", "Quak, Kombo!"],
