@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import n5LetterWordGameStrategy from "./5-letter-word-game-strategy";
 import bestStartingWords from "./best-starting-words";
 import blockPuzzleTips from "./block-puzzle-tips";
 import bubbleShooterTips from "./bubble-shooter-tips";
@@ -8,8 +9,10 @@ import dominoesStrategy from "./dominoes-strategy";
 import freecellStrategy from "./freecell-strategy";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToBeatTheSnakeGame from "./how-to-beat-the-snake-game";
+import howToDoACrosswordPuzzle from "./how-to-do-a-crossword-puzzle";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import howToDoAJigsawPuzzle from "./how-to-do-a-jigsaw-puzzle";
+import howToFindWordsInAWordSearch from "./how-to-find-words-in-a-word-search";
 import howToKeepScoreInDominoes from "./how-to-keep-score-in-dominoes";
 import howToPlay2048 from "./how-to-play-2048";
 import howToPlayBlockPuzzle from "./how-to-play-block-puzzle";
@@ -50,12 +53,14 @@ import spiderSolitaireStrategy from "./spider-solitaire-strategy";
 import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
+import wordSearchForKids from "./word-search-for-kids";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
 export const translations: TranslatedArticle[] = [
+  n5LetterWordGameStrategy,
   bestStartingWords,
   blockPuzzleTips,
   bubbleShooterTips,
@@ -65,8 +70,10 @@ export const translations: TranslatedArticle[] = [
   freecellStrategy,
   howChessPiecesMove,
   howToBeatTheSnakeGame,
+  howToDoACrosswordPuzzle,
   howToDoAJigsawPuzzleFaster,
   howToDoAJigsawPuzzle,
+  howToFindWordsInAWordSearch,
   howToKeepScoreInDominoes,
   howToPlay2048,
   howToPlayBlockPuzzle,
@@ -107,4 +114,5 @@ export const translations: TranslatedArticle[] = [
   sudokuWhenStuck,
   ticTacToeStrategy,
   waterSortPuzzleTips,
+  wordSearchForKids,
 ];
