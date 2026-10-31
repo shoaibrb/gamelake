@@ -43,6 +43,7 @@ import {
   type State,
 } from "./engine";
 import { bubbleStrings } from "./strings";
+import { teach, type BubbleLesson } from "./teach";
 import s from "./bubbleshooter.module.css";
 import { takeDailyLink } from "../shared/dailies";
 
@@ -107,6 +108,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [shake, setShake] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
+  /** "Teach me": Hop's explanation of the shot he's drawing on the pond. */
+  const [lesson, setLesson] = useState<string | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -130,6 +133,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     bgCache: null as HTMLCanvasElement | null,
     sprites: new Map<string, HTMLCanvasElement>(),
     finished: false,
+    /** "Teach me": the shot Hop suggests, drawn until it's taken. */
+    teach: null as BubbleLesson | null,
   });
   const ptr = useRef<{
     id: number;
@@ -166,6 +171,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       gg.angle = 0;
       gg.showAim = false;
       gg.finished = false;
+      gg.teach = null;
+      setLesson(null);
       setMode(m);
       setEnd(null);
       setBest(store<number>(bestKey(m)) ?? 0);
@@ -351,6 +358,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     }
     gg.flight = { path: tr.path, lens, total, d: 0, cell: tr.cell, v: st.cur };
     gg.showAim = false;
+    gg.teach = null;
+    setLesson(null);
     sfx.flag();
   }, [end]);
 
@@ -368,8 +377,45 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     gg.swapT = performance.now();
     sfx.unflag();
     haptic(6);
-    if (Math.random() < 0.35) say("idle", t.hop.swap);
+    // a lesson that said "swap first" is now ready to shoot; any other one no longer fits
+    if (gg.teach?.swap) gg.teach = { ...gg.teach, swap: false };
+    else if (gg.teach) {
+      gg.teach = null;
+      setLesson(null);
+    }
+    if (!gg.teach && Math.random() < 0.35) say("idle", t.hop.swap);
   }, [end, say, t]);
+
+  /* ---------- Teach me ---------- */
+  const useTeach = () => {
+    const gg = g.current;
+    const st = gg.s;
+    if (!st || st.over || gg.flight || end) return;
+    unlock();
+    const l = teach(st);
+    if (!l) return;
+    const tt = t.teach;
+    const col = tt.colours[l.colour] ?? "";
+    const text =
+      l.kind === "drop"
+        ? tt.drop(col, l.popped, l.dropped)
+        : l.kind === "group"
+          ? tt.group(col, l.popped)
+          : l.kind === "bounce"
+            ? tt.bounce(col, l.popped)
+            : l.kind === "swap"
+              ? tt.swap(col, l.popped)
+              : l.kind === "pair"
+                ? tt.pair(col)
+                : tt.park(col);
+    gg.teach = l;
+    // the launcher turns to Hop's aim: Space (or a tap on the dotted line's end) takes the shot
+    gg.angle = l.angle;
+    gg.showAim = false;
+    setLesson(text);
+    say("think", text);
+    sfx.flag();
+  };
 
   /* ---------- input ---------- */
   const onDown = (e: RPointerEvent<HTMLCanvasElement>) => {
@@ -485,6 +531,8 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       __GL_TEST__?: boolean;
       __bubble?: () => unknown;
       __bubbleTrace?: (a: number) => Cell | null;
+      __bubbleTeach?: () => BubbleLesson | null;
+      __bubbleLoad?: (st: State) => void;
     };
     if (!w.__GL_TEST__) return;
     w.__bubble = () => {
@@ -511,11 +559,20 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           }
         : null;
     };
+    w.__bubbleTeach = () => g.current.teach;
+    w.__bubbleLoad = (st: State) => {
+      const gg = g.current;
+      gg.s = { ...st, grid: st.grid.map((r) => [...r]) };
+      gg.teach = null;
+      gg.vdrops = st.drops;
+      setLesson(null);
+      sync();
+    };
     w.__bubbleTrace = (a: number) => {
       const st = g.current.s;
       return st ? trace(st.grid, st.drops, a).cell : null;
     };
-  }, []);
+  }, [sync]);
 
   /* ---------- render loop ---------- */
   useEffect(() => {
@@ -687,6 +744,48 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         }
       }
 
+      // "Teach me": Hop's whole shot, wall bounces and all, and the cell it sticks to
+      if (gg.teach && !gg.flight && !st.over) {
+        const l = gg.teach;
+        const tr = trace(st.grid, st.drops, l.angle);
+        const pulse = 0.6 + 0.4 * Math.sin(now / 170);
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(6, 21, 30, 0.45)";
+        ctx.lineWidth = 0.42;
+        ctx.setLineDash([0.05, 0.75]);
+        ctx.beginPath();
+        tr.path.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+        ctx.stroke();
+        ctx.strokeStyle = "#C8F53B";
+        ctx.lineWidth = 0.3;
+        ctx.lineDashOffset = -now / 90;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const q = centre(l.cell.r, l.cell.c, 0);
+        ctx.strokeStyle = "#C8F53B";
+        ctx.lineWidth = 0.2;
+        ctx.globalAlpha = 0.6 + 0.4 * pulse;
+        ctx.beginPath();
+        ctx.arc(q.x, q.y + top, 1.05 + 0.08 * pulse, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 0.35;
+        drawB(q.x, q.y + top, l.swap ? st.next : st.cur, 0.92);
+        ctx.globalAlpha = 1;
+        if (l.swap) {
+          // point at the waiting bubble: swap it in first
+          ctx.strokeStyle = "#C8F53B";
+          ctx.lineWidth = 0.18;
+          ctx.globalAlpha = 0.6 + 0.4 * pulse;
+          ctx.beginPath();
+          ctx.arc(NEXT.x, NEXT.y, 0.95, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+      }
+
       // launcher: lily pad, pointer, current + next bubble, ceiling pips
       drawLauncher(ctx, gg.angle, now);
       if (gg.flight) {
@@ -800,17 +899,26 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       shake={shake}
       end={end}
       help={t.help}
+      lesson={lesson}
       below={
         <div className={sh.controls}>
           <button
             type="button"
-            className={sh.btn}
+            className={`${sh.btn} ${s.ctl}`}
+            onClick={useTeach}
+            disabled={!!end}
+          >
+            🐸 {c.teachBtn}
+          </button>
+          <button
+            type="button"
+            className={`${sh.btn} ${s.ctl}`}
             onClick={doSwap}
             disabled={!!end}
           >
             ⇄ {t.swap}
           </button>
-          <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>

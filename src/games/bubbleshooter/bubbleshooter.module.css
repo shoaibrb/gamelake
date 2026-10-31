@@ -30,3 +30,9 @@
   position: absolute;
   pointer-events: none;
 }
+
+/* control labels stay on one line on narrow phones */
+.ctl {
+  padding: 0 6px;
+  white-space: nowrap;
+}

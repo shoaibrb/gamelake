@@ -11,6 +11,16 @@ export type BubbleStrings = {
   loseTitle: string;
   loseBody: string;
   shots: string;
+  /** "Teach me": where Hop aims and why (c = the bubble's colour name, n = bubbles that pop / fall). */
+  teach: {
+    colours: string[];
+    drop: (c: string, popped: number, dropped: number) => string;
+    group: (c: string, n: number) => string;
+    bounce: (c: string, n: number) => string;
+    swap: (c: string, n: number) => string;
+    pair: (c: string) => string;
+    park: (c: string) => string;
+  };
   hop: {
     start: string[];
     pop: string[];
@@ -38,6 +48,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Too low!",
     loseBody: "The bubbles crossed the line. Have another go?",
     shots: "Shots",
+    teach: {
+      colours: ["pink heart", "yellow star", "green leaf", "blue drop", "purple moon", "orange flower"],
+      drop: (c, p, d) => `Aim here: ${p} ${c} bubbles pop, and the ${d} hanging below them lose their grip and fall. Cutting a small link to drop a whole cluster is the best shot there is.`,
+      group: (c, n) => `Aim here: your ${c} joins its twins and ${n} pop. Look for a spot touching two or more of your colour.`,
+      bounce: (c, n) => `Bounce it off the wall: the straight way is blocked, but off the side your ${c} reaches its colour and ${n} pop.`,
+      swap: (c, n) => `Swap first! The ${c} waiting next fits better: shoot it here and ${n} pop. The bubble you swap out isn't lost, it just waits its turn.`,
+      pair: (c) => `Nothing pops this time, so park your ${c} next to its colour. Next time a ${c} comes, that pair becomes a group of 3.`,
+      park: (c) => `No ${c} to match yet. Put it high and out of the way, so it doesn't cover the colours you'll want to hit.`,
+    },
     hop: {
       start: [
         "Aim, let go, splash!",
@@ -74,6 +93,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "¡Demasiado abajo!",
     loseBody: "Las burbujas cruzaron la línea. ¿Lo intentas otra vez?",
     shots: "Disparos",
+    teach: {
+      colours: ["corazón rosa", "estrella amarilla", "hoja verde", "gota azul", "luna morada", "flor naranja"],
+      drop: (c, p, d) => `Apunta aquí: explotan ${p} burbujas de ${c} y las ${d} que cuelgan debajo se sueltan y caen. Cortar un enlace pequeño para tirar un racimo entero es el mejor tiro que hay.`,
+      group: (c, n) => `Apunta aquí: tu ${c} se junta con sus gemelas y explotan ${n}. Busca un hueco que toque dos o más de tu color.`,
+      bounce: (c, n) => `Hazla rebotar en la pared: el camino recto está tapado, pero por el lado tu ${c} llega a su color y explotan ${n}.`,
+      swap: (c, n) => `¡Cambia primero! La de ${c} que espera encaja mejor: dispárala aquí y explotan ${n}. La que cambias no se pierde, solo espera su turno.`,
+      pair: (c) => `Esta vez no explota nada, así que deja tu ${c} junto a su color. Cuando llegue otra de ${c}, esa pareja será un grupo de 3.`,
+      park: (c) => `Todavía no hay ${c} con la que juntarla. Ponla arriba y apartada, para que no tape los colores que querrás alcanzar.`,
+    },
     hop: {
       start: [
         "¡Apunta, suelta y splash!",
@@ -110,6 +138,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Baixo demais!",
     loseBody: "As bolinhas passaram da linha. Tenta de novo?",
     shots: "Tiros",
+    teach: {
+      colours: ["coração rosa", "estrela amarela", "folha verde", "gota azul", "lua roxa", "flor laranja"],
+      drop: (c, p, d) => `Mire aqui: estouram ${p} bolhas de ${c} e as ${d} penduradas embaixo se soltam e caem. Cortar um elo pequeno para derrubar um cacho inteiro é o melhor tiro que existe.`,
+      group: (c, n) => `Mire aqui: sua ${c} se junta às gêmeas e estouram ${n}. Procure um lugar que encoste em duas ou mais da sua cor.`,
+      bounce: (c, n) => `Faça quicar na parede: o caminho reto está bloqueado, mas pelo lado sua ${c} chega à cor dela e estouram ${n}.`,
+      swap: (c, n) => `Troque primeiro! A de ${c} que vem a seguir encaixa melhor: atire aqui e estouram ${n}. A que você troca não se perde, só espera a vez.`,
+      pair: (c) => `Nada estoura agora, então deixe sua ${c} perto da cor dela. Quando vier outra de ${c}, esse par vira um grupo de 3.`,
+      park: (c) => `Ainda não tem ${c} para combinar. Coloque lá em cima e fora do caminho, para não cobrir as cores que você vai querer acertar.`,
+    },
     hop: {
       start: [
         "Mire, solte e splash!",
@@ -146,6 +183,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Çok aşağıda!",
     loseBody: "Balonlar çizgiyi geçti. Bir daha dene?",
     shots: "Atış",
+    teach: {
+      colours: ["pembe kalp", "sarı yıldız", "yeşil yaprak", "mavi damla", "mor ay", "turuncu çiçek"],
+      drop: (c, p, d) => `Buraya nişan al: ${p} ${c} balonu patlar, altlarında asılı duran ${d} balon tutunamayıp düşer. Küçük bir bağı kesip bütün bir salkımı düşürmek en iyi atıştır.`,
+      group: (c, n) => `Buraya nişan al: ${c} balonun ikizlerine katılır ve ${n} balon patlar. Kendi renginden iki ya da daha fazlasına değen bir yer ara.`,
+      bounce: (c, n) => `Duvardan sektir: düz yol kapalı, ama yandan ${c} balonun rengine ulaşır ve ${n} balon patlar.`,
+      swap: (c, n) => `Önce değiştir! Sıradaki ${c} daha iyi oturuyor: onu buraya at, ${n} balon patlar. Değiştirdiğin balon kaybolmaz, sırasını bekler.`,
+      pair: (c) => `Bu sefer bir şey patlamıyor, o yüzden ${c} balonunu kendi renginin yanına bırak. Bir ${c} daha gelince bu ikili 3'lü bir grup olur.`,
+      park: (c) => `Henüz eşleşecek ${c} yok. Onu yukarıya, yoldan uzak bir yere koy ki vurmak isteyeceğin renkleri kapatmasın.`,
+    },
     hop: {
       start: [
         "Nişan al, bırak, şap!",
@@ -182,6 +228,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Trop bas !",
     loseBody: "Les bulles ont franchi la ligne. On réessaie ?",
     shots: "Tirs",
+    teach: {
+      colours: ["cœur rose", "étoile jaune", "feuille verte", "goutte bleue", "lune violette", "fleur orange"],
+      drop: (c, p, d) => `Visez ici : ${p} bulles ${c} éclatent, et les ${d} suspendues en dessous lâchent prise et tombent. Couper un petit lien pour faire tomber toute une grappe, c'est le meilleur tir qui soit.`,
+      group: (c, n) => `Visez ici : votre bulle ${c} rejoint ses jumelles et ${n} éclatent. Cherchez une place qui touche deux bulles ou plus de votre couleur.`,
+      bounce: (c, n) => `Faites-la rebondir sur le mur : le chemin direct est bloqué, mais par le côté votre bulle ${c} atteint sa couleur et ${n} éclatent.`,
+      swap: (c, n) => `Échangez d'abord ! La bulle ${c} suivante va mieux : tirez-la ici et ${n} éclatent. Celle que vous échangez n'est pas perdue, elle attend son tour.`,
+      pair: (c) => `Rien n'éclate cette fois, alors placez votre bulle ${c} à côté de sa couleur. À la prochaine ${c}, cette paire deviendra un groupe de 3.`,
+      park: (c) => `Pas encore de ${c} à associer. Placez-la en haut et à l'écart, pour qu'elle ne cache pas les couleurs que vous voudrez toucher.`,
+    },
     hop: {
       start: [
         "Visez, relâchez, plouf !",
@@ -218,6 +273,15 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
     loseTitle: "Zu tief!",
     loseBody: "Die Blasen haben die Linie erreicht. Noch mal?",
     shots: "Schüsse",
+    teach: {
+      colours: ["rosa Herz", "gelber Stern", "grünes Blatt", "blauer Tropfen", "lila Mond", "orange Blume"],
+      drop: (c, p, d) => `Ziel hierhin: ${p} Blasen mit ${c} platzen, und die ${d} darunter verlieren ihren Halt und fallen. Ein kleines Verbindungsstück wegschießen und eine ganze Traube fallen lassen, das ist der beste Schuss überhaupt.`,
+      group: (c, n) => `Ziel hierhin: Deine Blase mit ${c} landet bei ihren Zwillingen und ${n} platzen. Such dir einen Platz, der zwei oder mehr deiner Farbe berührt.`,
+      bounce: (c, n) => `Lass sie von der Wand abprallen: Gerade aus ist der Weg versperrt, aber über die Seite erreicht deine Blase mit ${c} ihre Farbe und ${n} platzen.`,
+      swap: (c, n) => `Erst tauschen! Die nächste Blase mit ${c} passt besser: Schieß sie hierhin und ${n} platzen. Die getauschte Blase ist nicht weg, sie wartet nur.`,
+      pair: (c) => `Diesmal platzt nichts, also leg deine Blase mit ${c} neben ihre Farbe. Kommt noch eine mit ${c}, wird aus dem Paar eine Dreiergruppe.`,
+      park: (c) => `Noch nichts mit ${c} zum Verbinden. Setz sie weit nach oben und aus dem Weg, damit sie keine Farben verdeckt, die du treffen willst.`,
+    },
     hop: {
       start: [
         "Zielen, loslassen, platsch!",
