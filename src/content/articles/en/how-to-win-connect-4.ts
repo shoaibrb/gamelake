@@ -218,7 +218,7 @@ const article: Article = {
   related: [
     "how-to-win-tic-tac-toe",
     "how-to-win-chess-in-4-moves",
-    "how-to-win-minesweeper",
+    "how-to-win-at-reversi",
   ],
 };
 

@@ -10,7 +10,20 @@ import type {
   SolitaireDiagram,
   SudokuDiagram,
   TttDiagram,
+  LudoDiagram,
+  NonogramDiagram,
+  ReversiDiagram,
+  WaterSortDiagram,
+  WordGuessDiagram,
 } from "@/content/articles/types";
+import { Board as LudoBoard, TokenArt as LudoToken } from "@/games/ludo/Board";
+import {
+  START as LUDO_START,
+  STARS as LUDO_STARS,
+  loopCell as ludoLoopCell,
+  tokenXY as ludoTokenXY,
+} from "@/games/ludo/engine";
+import { score as wgScore } from "@/games/wordguess/engine";
 
 /*
  * Guide diagrams, drawn as inline SVG in the lake style: deep teal water,
@@ -1814,8 +1827,674 @@ function Jigsaw({ d, alt }: { d: JigsawDiagram; alt: string }) {
   );
 }
 
+/* ---------------- Word Guess ---------------- */
+
+const WG = { correct: "#ff8a3d", present: "#1fd1c1", absent: "#2b4757" };
+
+function WordGuess({ d, alt }: { d: WordGuessDiagram; alt: string }) {
+  const S = 52;
+  const g = 6;
+  const pad = 10;
+  const n = d.guesses.length + (d.blank ?? 0);
+  const w = pad * 2 + 5 * S + 4 * g;
+  const h = pad * 2 + n * S + (n - 1) * g;
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={320}>
+      <rect width={w} height={h} rx={16} fill={C.deep} />
+      {Array.from({ length: n }, (_, r) => {
+        const word = d.guesses[r];
+        const marks = word ? wgScore(word, d.answer) : null;
+        return Array.from({ length: 5 }, (_, c) => {
+          const x = pad + c * (S + g);
+          const y = pad + r * (S + g);
+          const m = marks?.[c];
+          return (
+            <g key={`${r},${c}`}>
+              <rect
+                x={x}
+                y={y}
+                width={S}
+                height={S}
+                rx={9}
+                fill={m ? WG[m] : C.ink}
+                fillOpacity={m ? 1 : 0.45}
+                stroke={m ? "none" : C.line}
+                strokeWidth={2}
+              />
+              {m && (
+                <rect
+                  x={x + 8}
+                  y={y + 5}
+                  width={S - 16}
+                  height={4}
+                  rx={2}
+                  fill="#ffffff"
+                  opacity={0.3}
+                />
+              )}
+              {word && (
+                <text
+                  x={x + S / 2}
+                  y={y + S / 2 + 10}
+                  textAnchor="middle"
+                  fontSize={28}
+                  fontWeight={800}
+                  fill={m === "absent" ? "#b9cfd6" : C.ink}
+                >
+                  {word[c]}
+                </text>
+              )}
+              {m === "present" && (
+                <circle
+                  cx={x + S - 9}
+                  cy={y + S - 9}
+                  r={3.6}
+                  fill={C.ink}
+                  opacity={0.55}
+                />
+              )}
+            </g>
+          );
+        });
+      })}
+    </Svg>
+  );
+}
+
+/* ---------------- Ludo ---------------- */
+
+const LUDO_PLAYERS = [0, 1, 2, 3].map((seat) => ({
+  seat,
+  kind: "human" as const,
+  char: seat,
+}));
+
+function Ludo({ d, alt }: { d: LudoDiagram; alt: string }) {
+  const win = d.window ?? { c: 0, r: 0, w: 15, h: 15 };
+  const xy = (seat: number, p: number, token = 0) =>
+    ludoTokenXY(seat, token, p);
+  const tokens = d.tokens ?? [];
+  // tokens sharing a square sit side by side
+  const placed = tokens.map((t, i) => {
+    const pondIndex = tokens
+      .slice(0, i)
+      .filter((o) => o.seat === t.seat && o.p < 0).length;
+    const [x, y] = xy(t.seat, t.p, t.p < 0 ? pondIndex : 0);
+    const same = tokens.filter(
+      (o, j) =>
+        j < i &&
+        o.p >= 0 &&
+        t.p >= 0 &&
+        xy(o.seat, o.p).join() === [x, y].join(),
+    ).length;
+    return { ...t, x: x + same * 0.32, y: y - same * 0.14 };
+  });
+  const safe = [...LUDO_START, ...LUDO_STARS].map((i) => {
+    const [c, r] = ludoLoopCell(i);
+    return [c + 0.5, r + 0.5];
+  });
+  const route: [number, number][] = [];
+  if (d.route)
+    for (let k = d.route.from + 1; k <= d.route.to; k++)
+      route.push(xy(d.route.seat, k, 1.5));
+  return (
+    <Svg
+      alt={alt}
+      viewBox={`${win.c} ${win.r} ${win.w} ${win.h}`}
+      maxWidth={win.w === 15 ? 420 : 360}
+    >
+      <svg x={0} y={0} width={15} height={15} viewBox="0 0 15 15">
+        <LudoBoard players={LUDO_PLAYERS} />
+      </svg>
+      {d.showSafe &&
+        safe.map(([x, y]) => (
+          <circle
+            key={`s${x},${y}`}
+            cx={x}
+            cy={y}
+            r={0.47}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={0.1}
+          />
+        ))}
+      {d.danger?.p.map((p) => {
+        const [x, y] = xy(d.danger!.seat, p);
+        return (
+          <circle
+            key={`d${p}`}
+            cx={x}
+            cy={y}
+            r={0.45}
+            fill={C.orange}
+            fillOpacity={0.25}
+            stroke={C.orange}
+            strokeWidth={0.09}
+            strokeDasharray="0.18 0.12"
+          />
+        );
+      })}
+      {route.map(([x, y], k) =>
+        k === route.length - 1 ? (
+          <circle
+            key={`r${k}`}
+            cx={x}
+            cy={y}
+            r={0.42}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={0.12}
+          />
+        ) : (
+          <circle
+            key={`r${k}`}
+            cx={x}
+            cy={y}
+            r={0.14}
+            fill={C.lime}
+            stroke={C.ink}
+            strokeWidth={0.05}
+          />
+        ),
+      )}
+      {placed.map((t, i) => (
+        <svg
+          key={`t${i}`}
+          x={t.x - 0.55}
+          y={t.y - 0.6}
+          width={1.1}
+          height={1.1}
+          overflow="visible"
+        >
+          <LudoToken char={t.seat} />
+        </svg>
+      ))}
+    </Svg>
+  );
+}
+
+/* ---------------- Reversi ---------------- */
+
+const RV_FILES = "abcdefgh";
+const rvSq = (s: string): [number, number] => [
+  Number(s.slice(1)) - 1,
+  RV_FILES.indexOf(s[0]),
+];
+
+function ReversiDisc({
+  cx,
+  cy,
+  green,
+}: {
+  cx: number;
+  cy: number;
+  green: boolean;
+}) {
+  return (
+    <g>
+      <circle cx={cx} cy={cy + 2} r={15} fill={C.ink} opacity={0.35} />
+      <circle
+        cx={cx}
+        cy={cy}
+        r={15}
+        fill={green ? "#6fcf3f" : "#ff9cc6"}
+        stroke={green ? "#1f5c16" : "#a8285e"}
+        strokeWidth={2}
+      />
+      {green ? (
+        <path
+          d={`M${cx} ${cy} L${cx + 13} ${cy - 6} A15 15 0 0 0 ${cx + 6} ${cy - 13} Z`}
+          fill={C.water}
+          opacity={0.55}
+        />
+      ) : (
+        <circle cx={cx} cy={cy} r={5} fill="#ffd34d" stroke="#e0a21a" />
+      )}
+    </g>
+  );
+}
+
+function Reversi({ d, alt }: { d: ReversiDiagram; alt: string }) {
+  const S = 40;
+  const m = 22;
+  const size = m + 8 * S + 6;
+  const at = (sq: string) => {
+    const [r, c] = rvSq(sq);
+    return { x: m + c * S, y: m + r * S };
+  };
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${size} ${size}`} maxWidth={380}>
+      <rect
+        x={m - 5}
+        y={m - 5}
+        width={8 * S + 10}
+        height={8 * S + 10}
+        rx={10}
+        fill="#8a6234"
+      />
+      {Array.from({ length: 8 }, (_, r) => (
+        <g key={`lab${r}`}>
+          <text
+            x={m - 13}
+            y={m + r * S + S / 2 + 5}
+            textAnchor="middle"
+            fontSize={13}
+            fontWeight={700}
+            fill={C.muted}
+          >
+            {r + 1}
+          </text>
+          <text
+            x={m + r * S + S / 2}
+            y={m - 9}
+            textAnchor="middle"
+            fontSize={13}
+            fontWeight={700}
+            fill={C.muted}
+          >
+            {RV_FILES[r]}
+          </text>
+        </g>
+      ))}
+      {d.rows.map((row, r) =>
+        row.split("").map((ch, c) => {
+          const x = m + c * S;
+          const y = m + r * S;
+          const sq = `${RV_FILES[c]}${r + 1}`;
+          const label = d.labels?.[sq];
+          return (
+            <g key={sq}>
+              <rect
+                x={x + 1}
+                y={y + 1}
+                width={S - 2}
+                height={S - 2}
+                rx={5}
+                fill={(r + c) % 2 ? "#2394a3" : "#2fa6b2"}
+              />
+              {ch !== "." && (
+                <ReversiDisc cx={x + S / 2} cy={y + S / 2} green={ch === "G"} />
+              )}
+              {label && ch === "." && (
+                <text
+                  x={x + S / 2}
+                  y={y + S / 2 + 6}
+                  textAnchor="middle"
+                  fontSize={label.length > 1 ? 12 : 17}
+                  fontWeight={800}
+                  fill={C.ink}
+                >
+                  {label}
+                </text>
+              )}
+            </g>
+          );
+        }),
+      )}
+      {d.dots?.map((sq) => {
+        const { x, y } = at(sq);
+        return (
+          <circle
+            key={`dot${sq}`}
+            cx={x + S / 2}
+            cy={y + S / 2}
+            r={6}
+            fill={C.lime}
+            stroke={C.ink}
+            strokeWidth={1.5}
+          />
+        );
+      })}
+      {d.flips?.map((sq) => {
+        const { x, y } = at(sq);
+        return (
+          <circle
+            key={`f${sq}`}
+            cx={x + S / 2}
+            cy={y + S / 2}
+            r={17.5}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={3}
+            strokeDasharray="5 3"
+          />
+        );
+      })}
+      {[
+        ...(d.good ?? []).map((sq) => [sq, C.lime] as const),
+        ...(d.bad ?? []).map((sq) => [sq, C.orange] as const),
+      ].map(([sq, col]) => {
+        const { x, y } = at(sq);
+        return (
+          <rect
+            key={`ring${sq}`}
+            x={x + 3}
+            y={y + 3}
+            width={S - 6}
+            height={S - 6}
+            rx={7}
+            fill="none"
+            stroke={col}
+            strokeWidth={3.5}
+          />
+        );
+      })}
+    </Svg>
+  );
+}
+
+/* ---------------- Water Sort ---------------- */
+
+/** The first six water colours and their symbols, as in the game. */
+const WS = [
+  {
+    fill: "#EF4A5A",
+    ink: "rgba(255,255,255,.85)",
+    sym: (
+      <path d="M12 21 C5 15.5 2 12.5 2 8.6 A4.6 4.6 0 0 1 12 6.4 A4.6 4.6 0 0 1 22 8.6 C22 12.5 19 15.5 12 21 Z" />
+    ),
+  },
+  {
+    fill: "#FFD23F",
+    ink: "rgba(90,60,0,.6)",
+    sym: (
+      <path d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z" />
+    ),
+  },
+  {
+    fill: "#3D6BFF",
+    ink: "rgba(255,255,255,.85)",
+    sym: (
+      <path d="M12 2 C8 8 5 11.5 5 15 a7 7 0 0 0 14 0 C19 11.5 16 8 12 2 Z" />
+    ),
+  },
+  {
+    fill: "#2FAE5A",
+    ink: "rgba(255,255,255,.85)",
+    sym: <path d="M4 20 C4 10 10 4 20 4 C20 14 14 20 4 20 Z" />,
+  },
+  {
+    fill: "#9B5CF0",
+    ink: "rgba(255,255,255,.85)",
+    sym: <path d="M15 3 A9 9 0 1 0 21 15 A7 7 0 1 1 15 3 Z" />,
+  },
+  {
+    fill: "#FF8A2B",
+    ink: "rgba(90,30,0,.55)",
+    sym: <path d="M12 3 L22 20 H2 Z" />,
+  },
+];
+
+function WaterSort({ d, alt }: { d: WaterSortDiagram; alt: string }) {
+  const JW = 46;
+  const LH = 30;
+  const gap = 16;
+  const top = d.pour ? 58 : 14;
+  const jarH = LH * 4 + 14;
+  const n = d.jars.length;
+  const w = 16 + n * JW + (n - 1) * gap;
+  const h = top + jarH + 14;
+  const jx = (i: number) => 8 + i * (JW + gap);
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(440, w * 1.4)}>
+      <rect width={w} height={h} rx={14} fill={C.deep} />
+      {d.jars.map((jar, i) => {
+        const x = jx(i);
+        const full = jar.length === 4 && jar.every((c) => c === jar[0]);
+        const ring = d.good?.includes(i)
+          ? C.lime
+          : d.bad?.includes(i)
+            ? C.orange
+            : null;
+        return (
+          <g key={i}>
+            <rect
+              x={x}
+              y={top}
+              width={JW}
+              height={jarH}
+              rx={12}
+              fill={C.ink}
+              fillOpacity={0.55}
+            />
+            {jar.map((c, k) => {
+              const y = top + jarH - 6 - (k + 1) * LH;
+              const col = WS[c] ?? WS[0];
+              const bottom = k === 0;
+              return (
+                <g key={k}>
+                  <rect
+                    x={x + 5}
+                    y={y}
+                    width={JW - 10}
+                    height={LH}
+                    rx={bottom ? 9 : 2}
+                    fill={col.fill}
+                  />
+                  {bottom && (
+                    <rect
+                      x={x + 5}
+                      y={y}
+                      width={JW - 10}
+                      height={LH / 2}
+                      fill={col.fill}
+                    />
+                  )}
+                  <svg
+                    x={x + JW / 2 - 9}
+                    y={y + LH / 2 - 9}
+                    width={18}
+                    height={18}
+                    viewBox="0 0 24 24"
+                    fill={col.ink}
+                  >
+                    {col.sym}
+                  </svg>
+                </g>
+              );
+            })}
+            <rect
+              x={x}
+              y={top}
+              width={JW}
+              height={jarH}
+              rx={12}
+              fill="none"
+              stroke="#cfeaf0"
+              strokeOpacity={0.75}
+              strokeWidth={2.5}
+            />
+            {full && (
+              <rect
+                x={x + 9}
+                y={top - 8}
+                width={JW - 18}
+                height={12}
+                rx={5}
+                fill={C.pad}
+                stroke={C.padDark}
+                strokeWidth={1.5}
+              />
+            )}
+            {ring && (
+              <rect
+                x={x - 4}
+                y={top - 4}
+                width={JW + 8}
+                height={jarH + 8}
+                rx={15}
+                fill="none"
+                stroke={ring}
+                strokeWidth={3}
+                strokeDasharray="8 5"
+              />
+            )}
+          </g>
+        );
+      })}
+      {d.pour && (
+        <g>
+          <path
+            d={`M${jx(d.pour[0]) + JW / 2} ${top - 8} C${jx(d.pour[0]) + JW / 2} ${12}, ${jx(d.pour[1]) + JW / 2} ${12}, ${jx(d.pour[1]) + JW / 2} ${top - 14}`}
+            fill="none"
+            stroke={C.lime}
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+          <polygon
+            points={`${jx(d.pour[1]) + JW / 2},${top - 4} ${jx(d.pour[1]) + JW / 2 - 8},${top - 17} ${jx(d.pour[1]) + JW / 2 + 8},${top - 17}`}
+            fill={C.lime}
+          />
+        </g>
+      )}
+    </Svg>
+  );
+}
+
+/* ---------------- Nonogram ---------------- */
+
+function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
+  const S = 30;
+  const cols = Math.max(...d.rows.map((r) => r.length));
+  const clueW = Math.max(26, ...d.rowClues.map((c) => c.length * 10 + 14));
+  const colClueLines = d.colClues
+    ? Math.max(...d.colClues.map((c) => c.split(" ").length))
+    : 0;
+  const clueH = d.colClues ? colClueLines * 15 + 8 : 0;
+  const x0 = 6 + clueW;
+  const y0 = 6 + clueH;
+  const w = x0 + cols * S + 6;
+  const h = y0 + d.rows.length * S + 6;
+  const cross = (
+    cx: number,
+    cy: number,
+    col: string,
+    k: number,
+    sw: number,
+  ) => (
+    <g stroke={col} strokeWidth={sw} strokeLinecap="round">
+      <line x1={cx - k} y1={cy - k} x2={cx + k} y2={cy + k} />
+      <line x1={cx + k} y1={cy - k} x2={cx - k} y2={cy + k} />
+    </g>
+  );
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(460, w * 1.25)}>
+      <rect width={w} height={h} rx={10} fill={C.deep} />
+      {d.colClues?.map((cl, c) => {
+        const nums = cl.split(" ");
+        return nums.map((num, k) => (
+          <text
+            key={`cc${c},${k}`}
+            x={x0 + c * S + S / 2}
+            y={y0 - 8 - (nums.length - 1 - k) * 15}
+            textAnchor="middle"
+            fontSize={13}
+            fontWeight={800}
+            fill={d.focusCols?.includes(c) ? C.lime : C.text}
+          >
+            {num}
+          </text>
+        ));
+      })}
+      {d.rowClues.map((cl, r) => (
+        <text
+          key={`rc${r}`}
+          x={x0 - 8}
+          y={y0 + r * S + S / 2 + 5}
+          textAnchor="end"
+          fontSize={14}
+          fontWeight={800}
+          fill={d.focusRows?.includes(r) ? C.lime : C.text}
+        >
+          {/* en spaces, so "1 1" never reads as 11 */}
+          {cl.split(" ").join("\u2002")}
+        </text>
+      ))}
+      {d.rows.map((row, r) =>
+        row.split("").map((ch, c) => {
+          const x = x0 + c * S;
+          const y = y0 + r * S;
+          const cx = x + S / 2;
+          const cy = y + S / 2;
+          return (
+            <g key={`${r},${c}`}>
+              <rect
+                x={x + 1}
+                y={y + 1}
+                width={S - 2}
+                height={S - 2}
+                rx={4}
+                fill={
+                  ch === "#"
+                    ? C.cream
+                    : ch === "+"
+                      ? C.lime
+                      : ch === "a"
+                        ? C.ripple
+                        : "#123a4b"
+                }
+                fillOpacity={ch === "a" ? 0.55 : 1}
+              />
+              {ch === "x" && cross(cx, cy, C.muted, 5, 2.5)}
+              {ch === "*" && cross(cx, cy, C.orange, 6, 3.5)}
+            </g>
+          );
+        }),
+      )}
+      {cols > 5 &&
+        Array.from({ length: Math.floor((cols - 1) / 5) }, (_, k) => (
+          <line
+            key={`v${k}`}
+            x1={x0 + (k + 1) * 5 * S}
+            y1={y0}
+            x2={x0 + (k + 1) * 5 * S}
+            y2={y0 + d.rows.length * S}
+            stroke={C.ink}
+            strokeWidth={2.5}
+          />
+        ))}
+      {d.focusRows?.map((r) => (
+        <rect
+          key={`fr${r}`}
+          x={x0 - 1}
+          y={y0 + r * S - 1}
+          width={cols * S + 2}
+          height={S + 2}
+          rx={6}
+          fill="none"
+          stroke={C.lime}
+          strokeWidth={3}
+        />
+      ))}
+      {d.focusCols?.map((c) => (
+        <rect
+          key={`fc${c}`}
+          x={x0 + c * S - 1}
+          y={y0 - 1}
+          width={S + 2}
+          height={d.rows.length * S + 2}
+          rx={6}
+          fill="none"
+          stroke={C.lime}
+          strokeWidth={3}
+        />
+      ))}
+    </Svg>
+  );
+}
+
 export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
   switch (spec.kind) {
+    case "wordguess":
+      return <WordGuess d={spec} alt={alt} />;
+    case "ludo":
+      return <Ludo d={spec} alt={alt} />;
+    case "reversi":
+      return <Reversi d={spec} alt={alt} />;
+    case "watersort":
+      return <WaterSort d={spec} alt={alt} />;
+    case "nonogram":
+      return <Nonogram d={spec} alt={alt} />;
     case "ttt":
       return <Ttt d={spec} alt={alt} />;
     case "chess":

@@ -168,7 +168,97 @@ export type JigsawDiagram = {
   highlight?: number[];
 };
 
+/**
+ * Word Guess rows. Each guess is coloured against `answer` with the game's own scoring,
+ * so the tiles always match what the game would show: orange = right spot,
+ * teal with a dot = in the word but elsewhere, dark = not in the word.
+ */
+export type WordGuessDiagram = {
+  kind: "wordguess";
+  answer: string;
+  guesses: string[];
+  /** Empty rows to draw under the guesses (default 0). */
+  blank?: number;
+};
+
+/**
+ * Ludo board, drawn with the game's own board and geometry (4 players: seat 0 bottom-left
+ * pink = you, 1 top-left lime = Hop, 2 top-right yellow = Pip, 3 bottom-right blue = Shelly).
+ * Positions are a token's progress from its own start square, as in the game engine:
+ * -1 in the pond, 0–50 on the shared loop (0 = start square), 51–55 the home lane, 56 home.
+ */
+export type LudoDiagram = {
+  kind: "ludo";
+  tokens?: { seat: number; p: number }[];
+  /** Squares a token passes through, as lime dots: progress `from` (exclusive) to `to`. */
+  route?: { seat: number; from: number; to: number };
+  /** Squares to ring in orange (danger), as progress for a seat. */
+  danger?: { seat: number; p: number[] };
+  /** Ring every safe square (stars and start squares) in lime. */
+  showSafe?: boolean;
+  /** Crop to a window of the 15×15 grid: first column/row and size. */
+  window?: { c: number; r: number; w: number; h: number };
+};
+
+/**
+ * Reversi board, 8 strings of 8 characters, row 1 at the top: "G" green lily pad
+ * (moves first), "P" pink lotus, "." empty. Squares are named a1 (top left) to h8.
+ */
+export type ReversiDiagram = {
+  kind: "reversi";
+  rows: string[];
+  /** Legal moves to show as small dots. */
+  dots?: string[];
+  /** Squares to ring in lime (good move / corner). */
+  good?: string[];
+  /** Squares to ring in orange (risky). */
+  bad?: string[];
+  /** Discs that flip (drawn with a lime outline). */
+  flips?: string[];
+  /** Text labels on empty squares: "b2" -> "X". */
+  labels?: Record<string, string>;
+};
+
+/**
+ * Water Sort jars, bottom layer first, colour indexes as in the game:
+ * 0 red heart, 1 yellow star, 2 blue drop, 3 green leaf, 4 purple moon, 5 orange triangle.
+ * Each jar holds 4 layers.
+ */
+export type WaterSortDiagram = {
+  kind: "watersort";
+  jars: number[][];
+  /** A pour from jar to jar (0-based), drawn as an arrow. */
+  pour?: [number, number];
+  /** Jars to ring in lime. */
+  good?: number[];
+  /** Jars to ring in orange. */
+  bad?: number[];
+};
+
+/**
+ * Nonogram grid (or a single line). Rows are strings: "." unknown, "#" filled,
+ * "x" crossed out, "+" newly filled (lime), "*" newly crossed (orange ✕),
+ * "a" a possible block position (teal), for showing where a block can slide.
+ */
+export type NonogramDiagram = {
+  kind: "nonogram";
+  rows: string[];
+  /** Clue (or label) beside each row, e.g. "3 1". */
+  rowClues: string[];
+  /** Clues above each column, e.g. "1 2" (drawn stacked). */
+  colClues?: string[];
+  /** Rows (0-based) to ring in lime: the line being read. */
+  focusRows?: number[];
+  /** Columns (0-based) to ring in lime. */
+  focusCols?: number[];
+};
+
 export type DiagramSpec =
+  | WordGuessDiagram
+  | LudoDiagram
+  | ReversiDiagram
+  | WaterSortDiagram
+  | NonogramDiagram
   | TttDiagram
   | ChessDiagram
   | SolitaireDiagram

@@ -205,7 +205,7 @@ const article: Article = {
   related: [
     "sudoku-when-stuck",
     "how-to-win-minesweeper",
-    "minesweeper-rules-and-history",
+    "how-to-solve-nonograms",
   ],
 };
 

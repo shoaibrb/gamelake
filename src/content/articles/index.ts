@@ -1,4 +1,5 @@
 import { games, type Game } from "@/lib/games";
+import bestStartingWords from "./en/best-starting-words";
 import blockPuzzleTips from "./en/block-puzzle-tips";
 import bubbleShooterTips from "./en/bubble-shooter-tips";
 import castlingEnPassantStalemate from "./en/castling-en-passant-stalemate";
@@ -9,14 +10,18 @@ import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
 import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
+import ludoHowToPlay from "./en/how-to-play-ludo";
 import minesweeperRules from "./en/minesweeper-rules-and-history";
 import minesweeperWin from "./en/how-to-win-minesweeper";
+import nonogramsSolve from "./en/how-to-solve-nonograms";
+import reversiWin from "./en/how-to-win-at-reversi";
 import scholarsMate from "./en/how-to-win-chess-in-4-moves";
 import solitaireSetup from "./en/how-to-set-up-solitaire";
 import solitaireWin from "./en/how-to-win-solitaire";
 import sudokuBeginners from "./en/how-to-play-sudoku";
 import sudokuStuck from "./en/sudoku-when-stuck";
 import tttWin from "./en/how-to-win-tic-tac-toe";
+import waterSortTips from "./en/water-sort-puzzle-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -39,6 +44,11 @@ export const articles: Article[] = [
   jigsawFaster,
   bubbleShooterTips,
   blockPuzzleTips,
+  bestStartingWords,
+  ludoHowToPlay,
+  reversiWin,
+  waterSortTips,
+  nonogramsSolve,
 ];
 
 export const guidesPath = "/guides/";

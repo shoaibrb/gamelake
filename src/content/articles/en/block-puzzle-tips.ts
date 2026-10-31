@@ -220,7 +220,7 @@ const article: Article = {
   related: [
     "bubble-shooter-tips",
     "how-to-play-sudoku",
-    "how-to-do-a-jigsaw-puzzle-faster",
+    "water-sort-puzzle-tips",
   ],
 };
 
