@@ -11,6 +11,7 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
+import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
@@ -65,32 +66,11 @@ export function SiteShell({
           <LogoMark />
           <span className={s.wordmark}>gamelake</span>
         </Link>
-        <form className={s.search} role="search" action={localePath(locale)}>
-          <label htmlFor="q" className="sr-only">
-            {t.searchLabel}
-          </label>
-          <svg
-            className={s.searchIcon}
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="var(--ink-muted)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20 L16 16" />
-          </svg>
-          <input
-            id="q"
-            name="q"
-            type="search"
-            className={s.searchInput}
-            placeholder={t.searchPlaceholder}
-          />
-        </form>
+        <HeaderSearch
+          locale={locale}
+          action={localePath(locale)}
+          t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
+        />
         <nav className={s.nav} aria-label="Main">
           <Link href={`${localePath(locale)}#new`}>{t.nav.new}</Link>
           <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>

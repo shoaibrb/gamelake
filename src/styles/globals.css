@@ -47,9 +47,26 @@
   box-sizing: border-box;
 }
 
+/* --header-h: height of the sticky site header (kept up to date by the header search box;
+   0 on phones, where the header scrolls away). In-page anchors land just below it. */
+:root {
+  --header-h: 0px;
+  /* gap between the header and the first heading of text pages */
+  --page-top: var(--space-8);
+}
+@media (min-width: 641px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+/* Sideways overflow is clipped, not hidden: "hidden" on <body> turns it into a scroll
+   container, which silently stops the header from sticking (and lets the page be panned). */
 html {
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
+  overflow-x: clip;
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 /* iPhones zoom into any field smaller than 16px; keep every field at 16px. */
@@ -62,7 +79,7 @@ button {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -97,6 +114,57 @@ h3 {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Wide tables (3+ columns) on phones: each row becomes a small card, every cell
+   labelled with its column head (data-label), so nothing scrolls sideways. */
+@media (max-width: 600px) {
+  table.gl-stack,
+  table.gl-stack tbody,
+  table.gl-stack tr,
+  table.gl-stack th,
+  table.gl-stack td {
+    display: block;
+    width: auto;
+  }
+  table.gl-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  table.gl-stack tr {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.gl-stack tr:last-child {
+    border-bottom: 0;
+  }
+  table.gl-stack tbody th,
+  table.gl-stack tbody td {
+    padding: 2px 0;
+    border: 0;
+    white-space: normal;
+  }
+  table.gl-stack tbody th {
+    padding-bottom: 4px;
+  }
+  table.gl-stack td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 10px;
+  }
+  table.gl-stack td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3,10 +3,11 @@
   max-width: 1360px;
   margin: 0 auto;
   padding: 0 var(--space-6) 64px;
+  overflow-wrap: break-word;
 }
 .article {
   max-width: 740px;
-  margin: var(--space-6) auto 0;
+  margin: var(--page-top) auto 0;
   line-height: 1.65;
   font-size: 17px;
 }
@@ -105,7 +106,6 @@
 .section h2 {
   font: 800 clamp(24px, 4.2vw, 30px) / 1.15 var(--font-display);
   margin: var(--space-12) 0 var(--space-3);
-  scroll-margin-top: 90px;
 }
 .section h3 {
   font: 800 20px / 1.25 var(--font-display);
@@ -285,18 +285,23 @@
 /* Index */
 .indexHead {
   max-width: 760px;
-  margin: var(--space-6) 0 var(--space-4);
+  margin: var(--page-top) 0 var(--space-4);
 }
 .group {
   margin-top: var(--space-8);
 }
 .groupHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
 }
+/* long names ("Kreuzworträtsel", "Kızma Birader") keep the heading whole; the Play button wraps */
 .groupHead h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  hyphens: auto;
   font: 800 26px / 1.1 var(--font-display);
 }
 .groupArt {
@@ -347,6 +352,13 @@
   }
   .figure {
     padding: var(--space-3);
+  }
+  .table tbody th {
+    white-space: normal;
+  }
+  .tableWrap:has(> :global(.gl-stack)) {
+    background: var(--surface-raised);
+    border-radius: var(--radius-lg);
   }
   .playCard {
     flex-direction: column;

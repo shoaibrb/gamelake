@@ -106,7 +106,7 @@ function BlockView({ b, locale }: { b: Block; locale: Locale }) {
     case "table":
       return (
         <div className={g.tableWrap}>
-          <table className={g.table}>
+          <table className={b.head.length >= 3 ? `${g.table} gl-stack` : g.table}>
             {b.caption && <caption>{b.caption}</caption>}
             <thead>
               <tr>
@@ -126,7 +126,7 @@ function BlockView({ b, locale }: { b: Block; locale: Locale }) {
                         <Inline text={cell} />
                       </th>
                     ) : (
-                      <td key={i}>
+                      <td key={i} data-label={b.head[i]}>
                         <Inline text={cell} />
                       </td>
                     ),
