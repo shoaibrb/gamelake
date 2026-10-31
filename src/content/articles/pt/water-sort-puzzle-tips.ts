@@ -208,7 +208,11 @@ const article: TranslatedArticle = {
       "Resolva a fase com tantos despejos quanto a melhor linha do Hop (o par), ou menos. Alguns despejos acima do par ainda dão duas estrelas.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;

@@ -5,6 +5,13 @@ import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
+import minesweeperPatterns from "./minesweeper-patterns";
+import nonogramTechniques from "./nonogram-techniques";
+import howToPlaySolitaire from "./how-to-play-solitaire";
+import howToPlaySpiderSolitaire from "./how-to-play-spider-solitaire";
+import spiderSolitaireStrategy from "./spider-solitaire-strategy";
+import howToPlayFreecell from "./how-to-play-freecell";
+import freecellStrategy from "./freecell-strategy";
 import checkersRulesJumpsKings from "./checkers-rules-jumps-kings";
 import howChessPiecesMove from "./how-chess-pieces-move";
 import howToPlayCheckers from "./how-to-play-checkers";
@@ -53,4 +60,11 @@ export const translations: TranslatedArticle[] = [
   bubbleShooterTips,
   howToDoAJigsawPuzzleFaster,
   waterSortPuzzleTips,
+  minesweeperPatterns,
+  nonogramTechniques,
+  howToPlaySolitaire,
+  howToPlaySpiderSolitaire,
+  spiderSolitaireStrategy,
+  howToPlayFreecell,
+  freecellStrategy,
 ];

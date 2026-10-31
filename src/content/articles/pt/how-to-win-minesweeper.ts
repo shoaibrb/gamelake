@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
             "Comece pelo meio do tabuleiro; no GameLake o primeiro toque é sempre seguro e normalmente abre uma área.",
             "Trabalhe pelas bordas da água aberta, procurando 1 com um único vizinho fechado.",
             "Marque com bandeira o que tem certeza e depois use o chording nos números completos.",
-            "Procure nas bordas retas os padrões 1-1, 1-2, 1-2-1 e 1-2-2-1.",
+            "Procure nas bordas retas os padrões 1-1, 1-2, 1-2-1 e 1-2-2-1. A nossa [tabela de padrões do Campo Minado](/pt/guias/padroes-do-campo-minado/) mostra mais, inclusive padrões escondidos atrás das bandeiras.",
             "Ainda travado? Compare dois números vizinhos e pergunte quais quadrados só um deles toca. É isso que existe por baixo de todos os padrões.",
           ],
         },
@@ -254,9 +254,9 @@ const article: TranslatedArticle = {
     ],
   ],
   related: [
+    "minesweeper-patterns",
     "minesweeper-rules-and-history",
     "sudoku-when-stuck",
-    "how-to-win-solitaire",
   ],
 };
 
