@@ -1,0 +1,61 @@
+# After each deploy, tell Bing, Yandex and other IndexNow search engines about new pages.
+# On push: waits for the Cloudflare Pages deploy of this commit, then submits URLs that are new
+# in the live sitemap since the last run. "Run workflow" by hand submits every URL in the sitemap.
+# The key file public/2cf8e35285913b557c41e49598178fc3.txt proves we own the site (it's public by design).
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  checks: read
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the Cloudflare Pages deploy of this commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            r=$(gh api repos/${{ github.repository }}/commits/${{ github.sha }}/check-runs --jq '[.check_runs[] | select(.name=="Cloudflare Pages")][0] | "\(.status) \(.conclusion)"' || true)
+            echo "$r"
+            case "$r" in "completed success") exit 0;; completed*) echo "deploy did not succeed"; exit 1;; esac
+            sleep 15
+          done
+          exit 1
+      - name: Restore the URLs already submitted
+        uses: actions/cache/restore@v4
+        with:
+          path: submitted.txt
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - name: Submit new URLs
+        run: |
+          touch submitted.txt
+          curl -sSf https://gamelake.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<\/\?loc>//g' | sort -u > now.txt
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then cp now.txt new.txt; else comm -13 <(sort -u submitted.txt) now.txt > new.txt; fi
+          n=$(wc -l < new.txt); echo "$n URLs to submit"
+          if [ "$n" -gt 0 ]; then
+            python3 - <<'PY'
+          import json, urllib.request
+          urls = [u.strip() for u in open("new.txt") if u.strip()]
+          for i in range(0, len(urls), 9000):
+              body = json.dumps({"host": "gamelake.com", "key": "2cf8e35285913b557c41e49598178fc3", "keyLocation": "https://gamelake.com/2cf8e35285913b557c41e49598178fc3.txt", "urlList": urls[i:i+9000]}).encode()
+              req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+              with urllib.request.urlopen(req) as r:
+                  print("IndexNow", r.status, len(urls[i:i+9000]), "URLs")
+          PY
+          fi
+          cp now.txt submitted.txt
+      - name: Remember what was submitted
+        uses: actions/cache/save@v4
+        with:
+          path: submitted.txt
+          key: indexnow-${{ github.run_id }}
