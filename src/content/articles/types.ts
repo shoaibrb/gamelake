@@ -273,7 +273,28 @@ export type DominoesDiagram = {
   handLabel?: string;
 };
 
+/**
+ * Mexican Train layout: the engine double in the station and trains running out of it,
+ * one row per train, drawn with numbers instead of pips (a double-twelve set goes up to 12).
+ * Each tile is [inner half, outer half]; the first tile's inner half must match the engine
+ * and touching halves must match (the diagram refuses to draw an illegal train).
+ */
+export type TrainsDiagram = {
+  kind: "trains";
+  /** The engine double, e.g. 12 for the 12-12. */
+  engine: number;
+  trains: {
+    label: string;
+    tiles: [number, number][];
+    /** A marker at the end of the train: it's open for everyone to play on. */
+    marker?: boolean;
+    /** Ring the last tile in lime (the tile just played, or the open end to aim at). */
+    highlight?: boolean;
+  }[];
+};
+
 export type DiagramSpec =
+  | TrainsDiagram
   | DominoesDiagram
   | WordGuessDiagram
   | LudoDiagram

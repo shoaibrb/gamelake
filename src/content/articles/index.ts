@@ -23,11 +23,21 @@ import sudokuBeginners from "./en/how-to-play-sudoku";
 import sudokuStuck from "./en/sudoku-when-stuck";
 import tttWin from "./en/how-to-win-tic-tac-toe";
 import waterSortTips from "./en/water-sort-puzzle-tips";
+import tttStrategy from "./en/tic-tac-toe-strategy";
+import fourInARowHowToPlay from "./en/how-to-play-four-in-a-row";
+import dominoesStrategy from "./en/dominoes-strategy";
+import dominoesScore from "./en/how-to-keep-score-in-dominoes";
+import mexicanTrain from "./en/how-to-play-mexican-train-dominoes";
+import reversiHowToPlay from "./en/how-to-play-reversi";
+import ludoStrategy from "./en/ludo-strategy";
+import wordGameStrategy from "./en/5-letter-word-game-strategy";
+import bubbleHowToPlay from "./en/how-to-play-bubble-shooter";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
   tttWin,
+  tttStrategy,
   chessBoardSetup,
   chessPieces,
   castlingEnPassantStalemate,
@@ -38,19 +48,27 @@ export const articles: Article[] = [
   minesweeperRules,
   sudokuBeginners,
   sudokuStuck,
+  fourInARowHowToPlay,
   connect4Win,
   checkersHowToPlay,
   checkersRules,
   checkersWin,
   jigsawFaster,
+  bubbleHowToPlay,
   bubbleShooterTips,
   blockPuzzleTips,
   bestStartingWords,
+  wordGameStrategy,
   ludoHowToPlay,
+  ludoStrategy,
+  reversiHowToPlay,
   reversiWin,
   waterSortTips,
   nonogramsSolve,
   dominoesHowToPlay,
+  dominoesStrategy,
+  dominoesScore,
+  mexicanTrain,
 ];
 
 export const guidesPath = "/guides/";
