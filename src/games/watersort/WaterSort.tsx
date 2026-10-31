@@ -31,6 +31,7 @@ import {
   makeLevel,
   pour,
   pourAmount,
+  replayPours,
   solveBest,
   topColor,
   type Mode,
@@ -40,6 +41,31 @@ import {
 import { wsStrings } from "./strings";
 import s from "./watersort.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+
+/** The race level as the table hands it out (the same jars for both players). */
+type RacePub = { tubes: Tubes; par: number; colours: number };
+/** This seat's race as the table holds it: its pours, the extra jar, undos left. */
+type RaceMine = { moves: Move[]; extra: boolean; undos: number };
+/** Jars, history and counters for a seat's race, rebuilt from what the table holds. */
+function fromRace(pub: RacePub, mine: RaceMine | undefined) {
+  const start = mine?.extra ? [...pub.tubes, []] : pub.tubes;
+  const history: Tubes[] = [];
+  let tubes = start;
+  for (const mv of mine?.moves ?? []) {
+    const next = replayPours(tubes, [mv]);
+    if (!next) break;
+    history.push(tubes);
+    tubes = next;
+  }
+  return { start, tubes, history, moves: history.length, undoLeft: mine?.undos ?? UNDOS.medium, extraUsed: !!mine?.extra };
+}
+/** Nothing to look at while waiting for someone to race: the Medium jars, all empty. */
+const blankJars = (): Tubes => Array.from({ length: levelSpec("medium", 1).colours + 2 }, () => []);
 
 /** Undos per level in each mode, and whether the extra jar is on offer. */
 const UNDOS: Record<Mode, number> = { easy: 5, medium: 3, hard: 1, daily: 2 };
@@ -193,7 +219,15 @@ const reduced = () => {
 export function WaterSort({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = wsStrings[locale];
-  const [mode, setMode] = useState<Mode>("easy");
+  const o = onlineStrings[locale];
+  const [mode, setMode] = useState<Mode | "race">("easy");
+  const race = mode === "race";
+  /** Races play by Medium's rules: 3 undos and the extra jar once. */
+  const rules: Mode = mode === "race" ? "medium" : mode;
+  const embedded = !!useEmbed();
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
   const [level, setLevel] = useState(1);
   const [par, setPar] = useState(0);
   const [colours, setColours] = useState(4);
@@ -247,8 +281,33 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const begin = useCallback(
-    (m: Mode, lvlArg?: number) => {
+    (m: Mode | "race", lvlArg?: number) => {
       clearTimers();
+      if (m === "race") {
+        // empty jars until the table hands out the level; races are never saved
+        setMode("race");
+        setLevel(1);
+        setColours(levelSpec("medium", 1).colours);
+        setTubes(blankJars());
+        setStartTubes(null);
+        setHistory([]);
+        setMoves(0);
+        setPar(0);
+        setUndoLeft(UNDOS.medium);
+        setExtraUsed(false);
+        setSel(null);
+        setAnim(null);
+        setLesson(null);
+        setStuckText(null);
+        setWon(false);
+        setEnd(null);
+        plan.current = null;
+        recorded.current = true;
+        raceRound.current = 0;
+        setBest(null);
+        say("idle", t.race.intro);
+        return;
+      }
       const lvl =
         m === "daily" ? 1 : (lvlArg ?? store<number>(levelKey(m)) ?? 1);
       day.current = m === "daily" ? todayKey() : null;
@@ -291,12 +350,120 @@ export function WaterSort({ locale }: { locale: Locale }) {
     [c, t, say],
   );
 
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  // ---- race: the table hands out the level and replays every pour ---------------------------------
+  const onReply = useRef<(d: unknown) => void>(() => {});
+  const table = useTable({
+    game: "watersort",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+    onReply: (d) => onReply.current(d),
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "watersort",
+    active: race,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  const raceMine = view?.race?.mine as RaceMine | undefined;
+  /** Race: this seat may pour right now. */
+  const raceLive = round.live && !counting;
+  /** Lay out a seat's race from what the table holds (a new round, a reconnect, or a pour it refused). */
+  const adopt = (pub: RacePub, mine: RaceMine | undefined) => {
+    clearTimers();
+    const r = fromRace(pub, mine);
+    setStartTubes(r.start);
+    setTubes(r.tubes);
+    setHistory(r.history);
+    setMoves(r.moves);
+    setUndoLeft(r.undoLeft);
+    setExtraUsed(r.extraUsed);
+    setPar(pub.par);
+    setColours(pub.colours);
+    setSel(null);
+    setAnim(null);
+    setStuckText(null);
+    setLesson(null);
+  };
+  onReply.current = (d) => {
+    const r = d as { sync?: RaceMine };
+    if (race && r.sync && racePub) adopt(racePub, r.sync);
+  };
+  // a new race round: the table's jars (and this seat's pours, after a reload)
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    adopt(racePub, raceMine);
+    setWon(false);
+    setFresh(new Set(racePub.tubes.map((_, i) => i)));
+    later(() => setFresh(new Set()), 700);
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  // back after a dropped connection: a pour sent as it dropped may be lost, so the table's pours win
+  const resync = useRef(false);
+  useEffect(() => {
+    if (!table.connected) resync.current = true;
+  }, [table.connected]);
+  useEffect(() => {
+    if (!race || !resync.current || !table.connected || !racePub || view?.status !== "playing") return;
+    resync.current = false;
+    adopt(racePub, raceMine);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view]);
+  // the round is over: nothing more to pour
+  useEffect(() => {
+    if (race && view?.status === "over") {
+      setSel(null);
+      setLesson(null);
+      setStuckText(null);
+    }
+  }, [race, view?.status]);
+  // left the table (or it closed): back to empty jars for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
+  const raceSend = (d: unknown) => table.send({ t: "race", d });
+
   useEffect(() => {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-watersort-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
-    if (
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (
       sv &&
       (!deep || sv.mode === "daily") &&
       Array.isArray(sv.tubes) &&
@@ -327,7 +494,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    if (!tubes || !startTubes || won) return;
+    if (!tubes || !startTubes || won || mode === "race") return;
     store<Save>(SAVE, {
       mode,
       level,
@@ -365,6 +532,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const finish = (final: Tubes, mv: number) => {
+    if (mode === "race") return;
     setWon(true);
     store(SAVE, null);
     const stars = mv <= par ? 3 : mv <= Math.ceil(par * 1.25) + 1 ? 2 : 1;
@@ -442,7 +610,9 @@ export function WaterSort({ locale }: { locale: Locale }) {
     if (isWon(next)) {
       const p = jarTop(b);
       particles.current?.burst(p.x, p.y);
-      finish(next, mv);
+      // a race is decided by the table, which has just replayed this pour
+      if (race) say("win", pick(t.hop.win));
+      else finish(next, mv);
       return;
     }
     if (isDone(next[b])) {
@@ -472,10 +642,11 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const doPour = (a: number, b: number) => {
-    if (!tubes || anim || won) return;
+    if (!tubes || anim || won || (race && !raceLive)) return;
     const n = pourAmount(tubes, a, b);
     if (!n) return;
     unlock();
+    if (race) raceSend({ pour: [a, b] });
     const colour = topColor(tubes[a]);
     const next = pour(tubes, a, b);
     const mv = moves + 1;
@@ -537,7 +708,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const tap = (i: number) => {
-    if (!tubes || anim || won || end) return;
+    if (!tubes || anim || won || end || (race && !raceLive)) return;
     unlock();
     // While Teach me shows a pour, tapping either of its two jars (in any order) makes that pour,
     // so tapping the arrowed jar first can't send the water the wrong way.
@@ -580,7 +751,8 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const undo = () => {
-    if (!history.length || undoLeft <= 0 || anim || won) return;
+    if (!history.length || undoLeft <= 0 || anim || won || (race && !raceLive)) return;
+    if (race) raceSend({ undo: true });
     const prev = history[history.length - 1];
     setTubes(prev);
     setHistory((h) => h.slice(0, -1));
@@ -595,7 +767,8 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const addJar = () => {
-    if (!tubes || extraUsed || !EXTRA[mode] || anim || won) return;
+    if (!tubes || extraUsed || !EXTRA[rules] || anim || won || (race && !raceLive)) return;
+    if (race) raceSend({ extra: true });
     setTubes([...tubes, []]);
     setStartTubes((st) => (st ? [...st, []] : st));
     setHistory((h) => h.map((x) => [...x, []]));
@@ -610,11 +783,12 @@ export function WaterSort({ locale }: { locale: Locale }) {
   };
 
   const restart = () => {
-    if (!startTubes || anim) return;
+    if (!startTubes || anim || (race && !raceLive)) return;
+    if (race) raceSend({ restart: true });
     setTubes(startTubes);
     setHistory([]);
     setMoves(0);
-    setUndoLeft(UNDOS[mode]);
+    setUndoLeft(UNDOS[rules]);
     setSel(null);
     setLesson(null);
     setStuckText(null);
@@ -625,7 +799,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
 
   /* ---------- Teach me ---------- */
   const teach = () => {
-    if (!tubes || anim || won) return;
+    if (!tubes || anim || won || race) return;
     let line =
       plan.current && same(plan.current.tubes, tubes)
         ? plan.current.moves
@@ -678,7 +852,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
   });
 
   /* ---------- Layout ---------- */
-  const count = tubes?.length ?? levelSpec(mode, level).colours + 2;
+  const count = tubes?.length ?? levelSpec(rules, level).colours + 2;
   const W = Math.max(260, size.w);
   const phone = W < 560;
   const perRow = count <= 7 ? count : Math.ceil(count / 2);
@@ -709,12 +883,14 @@ export function WaterSort({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
   const describe = (tb: number[]) =>
     !tb.length
       ? t.empty
       : `${tb.map((x) => t.colours[x]).join(", ")}${isDone(tb) ? ` (${t.full})` : ""}`;
-  const busy = !!anim || !tubes;
+  const busy = !!anim || !tubes || (race && !raceLive);
+  const hideJars = race && (counting || table.phase !== "live");
 
   return (
     <GameShell
@@ -722,14 +898,20 @@ export function WaterSort({ locale }: { locale: Locale }) {
       scene="mahjong"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode | "race");
+      }}
       stats={
         <>
-          <Stat label={mode === "daily" ? c.daily : t.level(level)}>
-            <b className={s.lvl}>
-              {mode === "daily" ? `#${dailyNumber()}` : t.level(level)}
-            </b>
-          </Stat>
+          {!race && (
+            <Stat label={mode === "daily" ? c.daily : t.level(level)}>
+              <b className={s.lvl}>
+                {mode === "daily" ? `#${dailyNumber()}` : t.level(level)}
+              </b>
+            </Stat>
+          )}
           <Stat
             label={`${t.moves} / ${t.par}${best !== null ? ` · ${t.best} ${best}` : ""}`}
           >
@@ -745,7 +927,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
             <b>{moves}</b>
             {par > 0 && <small className={s.par}>/{par}</small>}
           </Stat>
-          {mode !== "daily" && (
+          {mode !== "daily" && !race && (
             <Stat label={t.solved}>
               <span aria-hidden="true">🏆</span>
               <b>{solved}</b>
@@ -766,7 +948,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
           : 0
       }
       end={end}
-      help={t.help}
+      help={race ? t.race.help : t.help}
       coach={{
         id: "watersort",
         title: t.coachTitle,
@@ -775,7 +957,11 @@ export function WaterSort({ locale }: { locale: Locale }) {
       }}
       lesson={lesson?.text ?? null}
       overlay={
-        stuckText && !won && peekStuck ? (
+        race && !end && table.phase !== "live" ? (
+          <OnlineOverlay table={table} locale={locale} game="watersort" />
+        ) : race && counting ? (
+          <RaceCountdown table={table} locale={locale} game="watersort" />
+        ) : race && view?.status !== "playing" ? null : stuckText && !won && peekStuck ? (
           <PeekBar floating locale={locale} onBack={() => setPeekStuck(false)} />
         ) : stuckText && !won ? (
           <div className={ms.end} role="dialog" aria-label={t.stuckTitle}>
@@ -786,7 +972,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
                 <button type="button" className={ms.ghost} onClick={restart}>
                   {t.restart}
                 </button>
-                {EXTRA[mode] && !extraUsed && (
+                {EXTRA[rules] && !extraUsed && (
                   <button type="button" className={ms.ghost} onClick={addJar}>
                     {t.extra}
                   </button>
@@ -808,8 +994,10 @@ export function WaterSort({ locale }: { locale: Locale }) {
         ) : null
       }
       below={
+        <>
+        {race && <RaceStrip table={table} locale={locale} />}
         <div className={sh.controls}>
-          <button
+          {!race && <button
             type="button"
             className={`${sh.btn} ${s.ctl}`}
             onClick={teach}
@@ -831,7 +1019,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
               <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
             </svg>
             {c.teachBtn}
-          </button>
+          </button>}
           <button
             type="button"
             className={`${sh.btn} ${s.ctl}`}
@@ -845,7 +1033,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
               {undoLeft}
             </small>
           </button>
-          {EXTRA[mode] ? (
+          {EXTRA[rules] ? (
             <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}
@@ -868,10 +1056,28 @@ export function WaterSort({ locale }: { locale: Locale }) {
               {t.restart}
             </button>
           )}
+          {race && (
+            <button
+              type="button"
+              className={`${sh.btn} ${s.ctl}`}
+              onClick={restart}
+              disabled={busy || won || !moves}
+              data-act="restart"
+            >
+              {t.restart}
+            </button>
+          )}
         </div>
+        {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
+        </>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div
+        ref={wrap}
+        className={s.wrap}
+        style={hideJars ? { filter: "blur(10px)" } : undefined}
+        aria-hidden={hideJars || undefined}
+      >
         {size.w > 0 && (
           <div
             ref={board}
@@ -1007,6 +1213,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

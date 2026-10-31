@@ -36,6 +36,8 @@ export type WsStrings = {
     park: (c: number) => string;
     stuck: string;
   };
+  /** Race mode (online): both players get the same jars. */
+  race: { intro: string; help: string };
   hop: {
     start: string[];
     daily: string;
@@ -114,6 +116,10 @@ const en: WsStrings = {
       `Move the ${en.colours[c]} into the empty jar to make room for sorting the rest.`,
     stuck:
       "There's no winning line from here. Undo a few pours or restart the level.",
+  },
+  race: {
+    intro: "Same jars for both of you. First to sort every colour wins!",
+    help: "You both get the same jars. Tap a jar, then another to pour; you have 3 undos and one extra jar. First to sort every jar wins.",
   },
   hop: {
     start: [
@@ -199,6 +205,10 @@ const es: WsStrings = {
       `Pasa el ${esC[c]} al frasco vacío para hacer sitio y ordenar el resto.`,
     stuck:
       "Desde aquí no hay forma de ganar. Deshaz algunos vertidos o reinicia el nivel.",
+  },
+  race: {
+    intro: "Los mismos frascos para los dos. ¡Gana quien ordene primero todos los colores!",
+    help: "Los dos tienen los mismos frascos. Toca un frasco y luego otro para verter; tienes 3 deshacer y un frasco extra. Gana quien ordene primero todos los frascos.",
   },
   hop: {
     start: [
@@ -289,6 +299,10 @@ const pt: WsStrings = {
     stuck:
       "Daqui não tem como vencer. Desfaça alguns despejos ou recomece a fase.",
   },
+  race: {
+    intro: "Os mesmos potes para os dois. Quem separar todas as cores primeiro vence!",
+    help: "Vocês dois recebem os mesmos potes. Toque em um pote e depois em outro para despejar; você tem 3 desfazer e um pote extra. Quem organizar todos os potes primeiro vence.",
+  },
   hop: {
     start: [
       "Escolha um pote e despeje!",
@@ -373,6 +387,10 @@ const tr: WsStrings = {
       `${cap(trC[c])} suyu boş kavanoza al, kalanları sıralamak için yer açılsın.`,
     stuck:
       "Buradan kazanmanın yolu yok. Birkaç dökmeyi geri al ya da bölüme baştan başla.",
+  },
+  race: {
+    intro: "İkiniz için aynı kavanozlar. Bütün renkleri ilk ayıran kazanır!",
+    help: "İkiniz de aynı kavanozları alırsınız. Bir kavanoza, sonra dökmek için başka birine dokun; 3 geri alma hakkın ve bir fazladan kavanozun var. Bütün kavanozları ilk sıralayan kazanır.",
   },
   hop: {
     start: [
@@ -461,6 +479,10 @@ const fr: WsStrings = {
     stuck:
       "Plus de solution gagnante d'ici. Annulez quelques versements ou recommencez le niveau.",
   },
+  race: {
+    intro: "Les mêmes bocaux pour vous deux. Le premier à trier toutes les couleurs gagne !",
+    help: "Vous avez tous les deux les mêmes bocaux. Touchez un bocal puis un autre pour verser ; vous avez 3 annulations et un bocal en plus. Le premier à trier tous les bocaux gagne.",
+  },
   hop: {
     start: [
       "Choisissez un bocal et versez !",
@@ -546,6 +568,10 @@ const de: WsStrings = {
       `Stell das ${deC[c]} ins leere Glas, dann hast du Platz, um den Rest zu sortieren.`,
     stuck:
       "Von hier aus gibt es keinen Weg zum Sieg. Nimm ein paar Züge zurück oder starte das Level neu.",
+  },
+  race: {
+    intro: "Dieselben Gläser für euch beide. Wer zuerst alle Farben sortiert, gewinnt!",
+    help: "Ihr bekommt beide dieselben Gläser. Tipp ein Glas an, dann ein anderes zum Umgießen; du hast 3-mal Zurück und ein Extra-Glas. Wer zuerst alle Gläser sortiert hat, gewinnt.",
   },
   hop: {
     start: [

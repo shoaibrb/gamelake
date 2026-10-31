@@ -10,10 +10,10 @@ import {
   colourName,
   flatSides,
   isEdgePiece,
-  piecePath,
   type ColourName,
   type Cut,
 } from "./engine";
+import { piecePath } from "./path";
 
 export type Puzzle = { img: HTMLImageElement; aspect: number; cut: Cut };
 

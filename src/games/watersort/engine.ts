@@ -47,6 +47,19 @@ export function pour(ts: Tubes, a: number, b: number): Tubes {
 
 export const isWon = (ts: Tubes) => ts.every((t) => !t.length || isDone(t));
 
+/**
+ * The jars after `moves` from `start` (with an empty extra jar added first when `extra`), or null if
+ * a pour along the way isn't allowed. Races replay a player's pours with this on the table server.
+ */
+export function replayPours(start: Tubes, moves: Move[], extra = false): Tubes | null {
+  let ts = extra ? [...start, []] : start;
+  for (const [a, b] of moves) {
+    if (!pourAmount(ts, a, b)) return null;
+    ts = pour(ts, a, b);
+  }
+  return ts;
+}
+
 /** Moves that can change something. With `useful`, skips pours that can never help a solution. */
 export function legalMoves(ts: Tubes, useful = false): Move[] {
   const out: Move[] = [];
