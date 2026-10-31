@@ -13,8 +13,8 @@ import {
 export const COLORS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5"];
 const DARK = ["#B8264A", "#4E8A12", "#B9820C", "#14709F"];
 const MUTED = "#3A6C79";
-const PAD = "#5FA772";
-const PAD_EDGE = "#2F6E4A";
+const CARD = "#F6F1E3";
+const LINE = "#B9B09A";
 
 const STAR_PATH = (cx: number, cy: number, r: number) => {
   const pts: string[] = [];
@@ -50,18 +50,18 @@ function Pad({
   const d = `M${f(cx)},${f(cy)} L${f(cx + Math.cos(a2) * r)},${f(cy + Math.sin(a2) * r)} A${r},${r} 0 1 1 ${f(cx + Math.cos(a1) * r)},${f(cy + Math.sin(a1) * r)} Z`;
   return (
     <>
-      <path d={d} fill={fill} stroke={edge} strokeWidth={0.05} />
+      <path d={d} fill={fill} stroke={edge} strokeWidth={0.05} opacity={0.55} />
       <path
         d={`M${cx},${cy} L${cx - Math.cos(notch) * r * 0.75},${cy - Math.sin(notch) * r * 0.75}`}
         stroke={edge}
         strokeWidth={0.04}
-        opacity={0.6}
+        opacity={0.35}
       />
     </>
   );
 }
 
-/** The painted Ludo lake: four coloured ponds, a lily-pad loop, home lanes and the centre flower. */
+/** The Ludo board: classic layout (coloured yards, white track, coloured home lanes) with light lake touches. */
 export const Board = memo(function Board({ players }: { players: Player[] }) {
   const bySeat: (number | null)[] = [null, null, null, null];
   players.forEach((p) => (bySeat[p.seat] = p.char));
@@ -79,26 +79,17 @@ export const Board = memo(function Board({ players }: { players: Player[] }) {
       aria-hidden="true"
       style={{ display: "block" }}
     >
-      <defs>
-        <radialGradient id="ludo-water" cx="50%" cy="45%" r="75%">
-          <stop offset="0%" stopColor="#2A9BB3" />
-          <stop offset="60%" stopColor="#167A92" />
-          <stop offset="100%" stopColor="#0C5468" />
-        </radialGradient>
-        <radialGradient id="ludo-pond" cx="40%" cy="35%" r="80%">
-          <stop offset="0%" stopColor="#5FD8F0" />
-          <stop offset="100%" stopColor="#1A7189" />
-        </radialGradient>
-      </defs>
+      {/* the board: a classic Ludo layout on cream card, framed in lake teal */}
+      <rect x="0" y="0" width="15" height="15" rx="0.6" fill="#0E6278" />
       <rect
-        x="0"
-        y="0"
-        width="15"
-        height="15"
-        rx="0.7"
-        fill="url(#ludo-water)"
+        x="0.12"
+        y="0.12"
+        width="14.76"
+        height="14.76"
+        rx="0.5"
+        fill={CARD}
       />
-      {/* ponds (bases) */}
+      {/* bases: a coloured yard with a white courtyard and four token spots */}
       {BASE_CORNER.map(([bc, br], seat) => (
         <g key={`b${seat}`}>
           <rect
@@ -106,90 +97,95 @@ export const Board = memo(function Board({ players }: { players: Player[] }) {
             y={br + 0.12}
             width={5.76}
             height={5.76}
-            rx={1}
+            rx={0.45}
             fill={col(seat)}
             stroke={dark(seat)}
-            strokeWidth={0.12}
+            strokeWidth={0.08}
           />
           <rect
-            x={bc + 0.75}
-            y={br + 0.75}
-            width={4.5}
-            height={4.5}
-            rx={1.6}
-            fill="url(#ludo-pond)"
+            x={bc + 0.9}
+            y={br + 0.9}
+            width={4.2}
+            height={4.2}
+            rx={0.6}
+            fill="#FFFFFF"
             stroke={dark(seat)}
-            strokeWidth={0.1}
+            strokeWidth={0.06}
           />
-          <ellipse
-            cx={bc + 2.2}
-            cy={br + 1.5}
-            rx={0.9}
-            ry={0.18}
-            fill="#fff"
-            opacity={0.25}
-          />
-          {[0, 1, 2, 3].map((k) => (
-            <Pad
-              key={k}
-              cx={bc + (k % 2 ? 4.1 : 1.9)}
-              cy={br + (k < 2 ? 1.9 : 4.1)}
-              r={0.78}
-              fill={PAD}
-              edge={PAD_EDGE}
-              notch={0.6 + k * 1.7}
-            />
-          ))}
+          {[0, 1, 2, 3].map((k) => {
+            const cx = bc + (k % 2 ? 4.1 : 1.9);
+            const cy = br + (k < 2 ? 1.9 : 4.1);
+            return (
+              <g key={k}>
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={0.62}
+                  fill={col(seat)}
+                  opacity={0.28}
+                />
+                {/* a faint lily pad under each spot: the only lake touch inside the board */}
+                <Pad
+                  cx={cx}
+                  cy={cy}
+                  r={0.5}
+                  fill={col(seat)}
+                  edge={dark(seat)}
+                  notch={0.6 + k * 1.7}
+                />
+              </g>
+            );
+          })}
         </g>
       ))}
-      {/* the shared loop */}
+      {/* the shared loop: plain white squares with clear borders */}
       {Array.from({ length: LOOP }, (_, i) => {
-        const [cx0, cy0] = loopCell(i);
-        const cx = cx0 + 0.5;
-        const cy = cy0 + 0.5;
+        const [c, r] = loopCell(i);
         const seat = startSeat.get(i);
         return (
           <g key={`l${i}`}>
-            <Pad
-              cx={cx}
-              cy={cy}
-              r={0.45}
-              fill={seat !== undefined ? col(seat) : PAD}
-              edge={seat !== undefined ? dark(seat) : PAD_EDGE}
-              notch={(i * 2.3) % 6.28}
+            <rect
+              x={c + 0.03}
+              y={r + 0.03}
+              width={0.94}
+              height={0.94}
+              rx={0.08}
+              fill={seat !== undefined ? col(seat) : "#FFFFFF"}
+              stroke={seat !== undefined ? dark(seat) : LINE}
+              strokeWidth={0.05}
             />
             {stars.has(i) && (
               <path
-                d={STAR_PATH(cx, cy, 0.3)}
-                fill="#FFF6D8"
-                stroke="#B9820C"
-                strokeWidth={0.04}
+                d={STAR_PATH(c + 0.5, r + 0.5, 0.34)}
+                fill="none"
+                stroke="#8C8470"
+                strokeWidth={0.07}
+                strokeLinejoin="round"
               />
             )}
             {seat !== undefined && (
-              <circle
-                cx={cx}
-                cy={cy}
-                r={0.2}
-                fill="none"
-                stroke="#fff"
-                strokeWidth={0.07}
+              <path
+                d={STAR_PATH(c + 0.5, r + 0.5, 0.32)}
+                fill="#FFFFFF"
+                opacity={0.9}
               />
             )}
           </g>
         );
       })}
-      {/* home lanes */}
+      {/* home lanes: a straight coloured run into the centre */}
       {[0, 1, 2, 3].map((seat) =>
         laneCells(seat).map(([c, r], k) => (
-          <Pad
+          <rect
             key={`h${seat}${k}`}
-            cx={c + 0.5}
-            cy={r + 0.5}
-            r={0.45}
+            x={c + 0.03}
+            y={r + 0.03}
+            width={0.94}
+            height={0.94}
+            rx={0.08}
             fill={col(seat)}
-            edge={dark(seat)}
-            notch={k * 1.9 + seat}
+            stroke={dark(seat)}
+            strokeWidth={0.05}
           />
         )),
       )}
