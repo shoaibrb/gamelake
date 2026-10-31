@@ -9,6 +9,7 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
+import { PixelText, useClassic } from "../shared/Classic";
 import sh from "../shared/shell.module.css";
 import s from "./snake.module.css";
 
@@ -75,6 +76,13 @@ export function Snake({ locale }: { locale: Locale }) {
     blink: 0,
   });
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+  const [classic, toggleClassic] = useClassic("snake");
+  // the draw loop reads the look from a ref so switching never restarts it
+  const classicRef = useRef(false);
+  useEffect(() => {
+    classicRef.current = classic;
+  }, [classic]);
+  const fx = () => (classicRef.current ? null : particles.current);
 
   const say = useCallback((m: Mood, text: string) => {
     setMood(m);
@@ -174,7 +182,7 @@ export function Snake({ locale }: { locale: Locale }) {
     setShake(true);
     setTimeout(() => setShake(false), 500);
     const head = toStage(st.snake[0]);
-    particles.current?.splash(head.x, head.y, 1.8);
+    fx()?.splash(head.x, head.y, 1.8);
     say("lost", x.overBody);
     const prevBest = readBest(st.mode);
     const newBest = st.score > prevBest;
@@ -245,10 +253,10 @@ export function Snake({ locale }: { locale: Locale }) {
       setScore(st.score);
       setLen(st.snake.length + st.grow);
       const pt = toStage({ x: nx, y: ny });
-      particles.current?.splash(pt.x, pt.y, f.kind === "lotus" ? 1.4 : 0.6);
+      fx()?.splash(pt.x, pt.y, f.kind === "lotus" ? 1.4 : 0.6);
       if (f.kind === "lotus") {
         sfx.cascade(16);
-        particles.current?.ripple(pt.x, pt.y, 90, "#FFC93C");
+        fx()?.ripple(pt.x, pt.y, 90, "#FFC93C");
         say("happy", `+${gained}!`);
       } else {
         sfx.pop(Math.min(8, st.combo + 2));
@@ -290,6 +298,11 @@ export function Snake({ locale }: { locale: Locale }) {
       }
       const stepMs = Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3);
       const k = st.status === "playing" ? Math.min(1, st.acc / stepMs) : 1;
+
+      if (classicRef.current) {
+        drawClassic(ctx, st.snake, st.food, st.dir, W, cp, now, st.status === "over");
+        return;
+      }
 
       // water playfield
       if (bg.current?.complete && bg.current.naturalWidth) ctx.drawImage(bg.current, 0, 0, W, W);
@@ -431,8 +444,9 @@ export function Snake({ locale }: { locale: Locale }) {
       shake={shake}
       end={end}
       help={x.help}
+      classic={{ on: classic, onToggle: toggleClassic, bg: "#3b3f3c" }}
       below={
-        <div className={s.pad} role="group" aria-label="Controls">
+        <div className={`${s.pad} ${classic ? s.padClassic : ""}`} role="group" aria-label="Controls">
           <button type="button" className={`${sh.btn} ${s.up}`} aria-label="Up" onPointerDown={() => turn("up")}>
             ▲
           </button>
@@ -462,13 +476,21 @@ export function Snake({ locale }: { locale: Locale }) {
       }
     >
       <div
-        className={s.field}
+        className={`${s.field} ${classic ? s.classic : ""}`}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={() => (swipe.current = null)}
         onPointerCancel={() => (swipe.current = null)}
       >
-        <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label="Snake" onKeyDown={onKeyCanvas} />
+        {classic && (
+          <div className={s.lcdHead} aria-hidden="true">
+            <PixelText text={String(score).padStart(4, "0")} className={s.lcdNum} />
+            <PixelText text={String(len)} className={s.lcdNum} />
+          </div>
+        )}
+        <div className={classic ? `${s.lcdScreen} ${mode === "hard" ? s.lcdWalls : ""}` : s.plain}>
+          <canvas ref={canvas} className={s.canvas} tabIndex={0} aria-label="Snake" onKeyDown={onKeyCanvas} />
+        </div>
         {(status === "ready" || status === "paused") && (
           <button type="button" className={s.startHint} onClick={start}>
             {status === "paused" ? x.paused : x.start}
@@ -481,6 +503,48 @@ export function Snake({ locale }: { locale: Locale }) {
 }
 
 /* ---------------- drawing ---------------- */
+
+const LCD = "#b4c48c";
+const INK = "#2b3326";
+
+/** Classic look: a monochrome LCD, the snake as square pixel blocks that step cell to cell. */
+function drawClassic(ctx: CanvasRenderingContext2D, snake: P[], food: Food[], dir: P, W: number, cp: number, now: number, dead: boolean) {
+  ctx.fillStyle = LCD;
+  ctx.fillRect(0, 0, W, W);
+  const gap = Math.max(1, Math.round(cp * 0.08));
+  // faint unlit pixels, like the cells of an old LCD
+  ctx.fillStyle = "rgba(43, 51, 38, 0.06)";
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) ctx.fillRect(x * cp + gap, y * cp + gap, cp - 2 * gap, cp - 2 * gap);
+
+  // food: a pixel cross, a hollow pixel ring, and a blinking bonus critter
+  const sub = cp / 4;
+  const px = (fx: number, fy: number, cells: number[][]) => {
+    for (const [a, b] of cells) ctx.fillRect(fx * cp + a * sub + 0.5, fy * cp + b * sub + 0.5, sub - 1, sub - 1);
+  };
+  ctx.fillStyle = INK;
+  for (const f of food) {
+    if (f.kind === "apple") px(f.x, f.y, [[1.5, 0.5], [0.5, 1.5], [1.5, 1.5], [2.5, 1.5], [1.5, 2.5]]);
+    else if (f.kind === "berry") px(f.x, f.y, [[1.5, 0.5], [0.5, 1.5], [2.5, 1.5], [1.5, 2.5]]);
+    else if (Math.floor(now / 260) % 2 === 0) px(f.x, f.y, [[0, 0], [3, 0], [1, 1], [2, 1], [0, 2], [1, 2], [2, 2], [3, 2], [1, 3], [2, 3]]);
+  }
+
+  // after a crash the snake blinks a few times, as old phones did
+  if (dead && Math.floor(now / 220) % 2 === 1) return;
+  for (let i = snake.length - 1; i >= 0; i--) {
+    const p = snake[i];
+    ctx.fillStyle = INK;
+    ctx.fillRect(p.x * cp + gap, p.y * cp + gap, cp - 2 * gap, cp - 2 * gap);
+  }
+  // the head gets one light "eye" pixel on its leading side
+  const h = snake[0];
+  if (h) {
+    const e = Math.max(2, Math.round(cp * 0.2));
+    const cx = h.x * cp + cp / 2 + dir.x * cp * 0.18 + dir.y * cp * 0.16;
+    const cy = h.y * cp + cp / 2 + dir.y * cp * 0.18 - dir.x * cp * 0.16;
+    ctx.fillStyle = LCD;
+    ctx.fillRect(Math.round(cx - e / 2), Math.round(cy - e / 2), e, e);
+  }
+}
 
 function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number) {
   const cx = (f.x + 0.5) * cp;

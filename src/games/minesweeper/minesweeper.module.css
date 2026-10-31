@@ -1100,3 +1100,179 @@
   line-height: 1.45;
   animation: fade 0.25s ease-out;
 }
+
+/* ---------- Classic look: grey window, bevelled squares, LED counters, face button ---------- */
+.cNone {
+  display: contents;
+}
+.cDesk {
+  background: #0f7b78;
+}
+.classic .stage {
+  container-type: inline-size;
+  border-color: rgba(0, 0, 0, 0.35);
+}
+.cWin {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px;
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  box-shadow: 0 0 0 1px #000, 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.cHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 5px 6px;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+.cLed {
+  display: block;
+  padding: 2px 3px;
+  background: #000;
+  border: 1px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+.cLed svg {
+  display: block;
+  height: 30px;
+  width: auto;
+  aspect-ratio: 39 / 22;
+}
+.cFace {
+  display: block;
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  border: 0;
+  background: #c0c0c0;
+  box-shadow:
+    inset 3px 3px 0 #fff,
+    inset -3px -3px 0 #808080,
+    0 0 0 1px #808080;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cFace:active {
+  padding: 6px 4px 4px 6px;
+  box-shadow:
+    inset 1px 1px 0 #808080,
+    0 0 0 1px #808080;
+}
+.cFace svg {
+  display: block;
+}
+.cWell {
+  display: block;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+.cWell .board {
+  /* square size: as big as fits the stage width and the screen height, never above 44px */
+  --cs: max(16px, min(44px, (100dvh - 410px) / var(--rows), (100cqw - 26px) / var(--cols)));
+  --bv: max(2px, calc(var(--cs) * 0.11));
+  gap: 0;
+  width: calc(var(--cols) * var(--cs));
+  min-width: 0;
+  margin: 0;
+}
+.cWell .tile[data-c] {
+  border-radius: 0;
+  background: #c0c0c0;
+  animation: none;
+  z-index: auto;
+  box-shadow:
+    inset var(--bv) var(--bv) 0 #fff,
+    inset calc(var(--bv) * -1) calc(var(--bv) * -1) 0 #808080;
+}
+.cWell .tile[data-c="up"]:active {
+  box-shadow: inset 1px 1px 0 #808080;
+}
+.cWell .tile[data-c="down"],
+.cWell .tile[data-c="boom"] {
+  box-shadow: inset 1px 1px 0 #808080;
+  cursor: default;
+}
+.cWell .tile[data-c="boom"] {
+  background: #ff0000;
+}
+.cIcon {
+  position: absolute;
+  inset: 16%;
+  display: block;
+  pointer-events: none;
+}
+.cIcon svg {
+  display: block;
+}
+.cNum {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  height: 52%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.cWell .tile[data-n="1"] { color: #0000ff; }
+.cWell .tile[data-n="2"] { color: #008000; }
+.cWell .tile[data-n="3"] { color: #ff0000; }
+.cWell .tile[data-n="4"] { color: #000080; }
+.cWell .tile[data-n="5"] { color: #800000; }
+.cWell .tile[data-n="6"] { color: #008080; }
+.cWell .tile[data-n="7"] { color: #000000; }
+.cWell .tile[data-n="8"] { color: #808080; }
+/* Teach me: square rings that read on the grey squares */
+.cWell .teachSrc,
+.cWell .hinted,
+.cWell .teachMine {
+  z-index: 4;
+}
+.cWell .teachSrc::after,
+.cWell .hinted::after,
+.cWell .teachMine::after {
+  inset: 0;
+  border-radius: 2px;
+}
+.cWell .hinted::after {
+  border-color: #12a312;
+  box-shadow: 0 0 10px rgba(18, 163, 18, 0.8);
+}
+.cWell .teachSrc::after {
+  border-color: #000080;
+  box-shadow: 0 0 8px rgba(0, 0, 128, 0.6);
+}
+.cWell .teachSrc[data-tag]::before {
+  background: #000080;
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .cWin {
+    padding: 4px;
+    border-width: 2px;
+  }
+  .cHead {
+    margin-bottom: 4px;
+    padding: 4px;
+  }
+  .cLed svg {
+    height: 24px;
+  }
+  .cFace {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+  }
+  .cWell {
+    border-width: 2px;
+  }
+  .cWell .board {
+    --cs: max(16px, min(44px, (100dvh - 400px) / var(--rows), (100cqw - 16px) / var(--cols)));
+  }
+}

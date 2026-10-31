@@ -82,3 +82,59 @@
     opacity: 0;
   }
 }
+
+/* ---------- Classic look: the warm beige board of the original game ---------- */
+.board.classic {
+  border-radius: 6px;
+  background: #bbada0;
+  box-shadow: none;
+}
+.classic .slot {
+  border-radius: 3px;
+  background: #cdc1b4;
+}
+.classic .tile {
+  --tile: #3c3a32;
+  border-radius: 3px;
+  box-shadow: none;
+  color: #f9f6f2;
+  background: var(--tile);
+  transition-duration: 0.1s;
+}
+.classic .tile b {
+  font-family: "Clear Sans", "Helvetica Neue", Arial, var(--font-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.classic .tile[data-v="2"] { --tile: #eee4da; color: #776e65; }
+.classic .tile[data-v="4"] { --tile: #ede0c8; color: #776e65; }
+.classic .tile[data-v="8"] { --tile: #f2b179; }
+.classic .tile[data-v="16"] { --tile: #f59563; }
+.classic .tile[data-v="32"] { --tile: #f67c5f; }
+.classic .tile[data-v="64"] { --tile: #f65e3b; }
+.classic .tile[data-v="128"] { --tile: #edcf72; box-shadow: 0 0 12px 2px rgba(243, 215, 116, 0.24); }
+.classic .tile[data-v="256"] { --tile: #edcc61; box-shadow: 0 0 14px 3px rgba(243, 215, 116, 0.32); }
+.classic .tile[data-v="512"] { --tile: #edc850; box-shadow: 0 0 16px 4px rgba(243, 215, 116, 0.4); }
+.classic .tile[data-v="1024"] { --tile: #edc53f; box-shadow: 0 0 18px 5px rgba(243, 215, 116, 0.48); }
+.classic .tile[data-v="2048"] {
+  background: #edc22e;
+  box-shadow: 0 0 22px 6px rgba(243, 215, 116, 0.56);
+}
+.classic .tile[data-v="big"] { --tile: #3c3a32; }
+.classic .merged {
+  animation: popClassic 0.2s ease 0.1s;
+}
+.classic .fresh {
+  animation: appearClassic 0.2s ease 0.1s backwards;
+}
+@keyframes popClassic {
+  50% {
+    scale: 1.2;
+  }
+}
+@keyframes appearClassic {
+  from {
+    scale: 0;
+    opacity: 0;
+  }
+}

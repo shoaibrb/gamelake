@@ -141,6 +141,10 @@
     display: none;
   }
 }
+/* Stage in a game's classic look: plain backdrop, plain frame */
+.stageClassic {
+  border-color: rgba(0, 0, 0, 0.35);
+}
 /* "Classic look" switch */
 .classicBtn {
   display: inline-flex;
