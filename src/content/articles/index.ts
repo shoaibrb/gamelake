@@ -1,5 +1,6 @@
 import { games, type Game } from "@/lib/games";
 import bestStartingWords from "./en/best-starting-words";
+import blockPuzzleHowToPlay from "./en/how-to-play-block-puzzle";
 import blockPuzzleTips from "./en/block-puzzle-tips";
 import bubbleShooterTips from "./en/bubble-shooter-tips";
 import castlingEnPassantStalemate from "./en/castling-en-passant-stalemate";
@@ -10,18 +11,23 @@ import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
 import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
 import dominoesHowToPlay from "./en/how-to-play-dominoes";
+import jigsawBeginners from "./en/how-to-do-a-jigsaw-puzzle";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
 import ludoHowToPlay from "./en/how-to-play-ludo";
 import minesweeperRules from "./en/minesweeper-rules-and-history";
+import minesweeperPatterns from "./en/minesweeper-patterns";
 import minesweeperWin from "./en/how-to-win-minesweeper";
 import nonogramsSolve from "./en/how-to-solve-nonograms";
+import nonogramsTechniques from "./en/nonogram-techniques";
 import reversiWin from "./en/how-to-win-at-reversi";
 import scholarsMate from "./en/how-to-win-chess-in-4-moves";
 import solitaireSetup from "./en/how-to-set-up-solitaire";
 import solitaireWin from "./en/how-to-win-solitaire";
 import sudokuBeginners from "./en/how-to-play-sudoku";
+import sudokuBrain from "./en/is-sudoku-good-for-your-brain";
 import sudokuStuck from "./en/sudoku-when-stuck";
 import tttWin from "./en/how-to-win-tic-tac-toe";
+import waterSortHowToPlay from "./en/how-to-play-water-sort-puzzle";
 import waterSortTips from "./en/water-sort-puzzle-tips";
 import type { Article } from "./types";
 
@@ -36,20 +42,26 @@ export const articles: Article[] = [
   solitaireWin,
   minesweeperWin,
   minesweeperRules,
+  minesweeperPatterns,
   sudokuBeginners,
   sudokuStuck,
+  sudokuBrain,
   connect4Win,
   checkersHowToPlay,
   checkersRules,
   checkersWin,
+  jigsawBeginners,
   jigsawFaster,
   bubbleShooterTips,
+  blockPuzzleHowToPlay,
   blockPuzzleTips,
   bestStartingWords,
   ludoHowToPlay,
   reversiWin,
+  waterSortHowToPlay,
   waterSortTips,
   nonogramsSolve,
+  nonogramsTechniques,
   dominoesHowToPlay,
 ];
 

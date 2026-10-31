@@ -219,7 +219,7 @@ const article: Article = {
             "Open in the middle of the board; on GameLake the first tap is always safe and usually opens a patch.",
             "Work around the edges of open water, looking for 1s with a single closed neighbour.",
             "Flag what you're sure of, then chord numbers that are complete.",
-            "Scan straight borders for 1-1, 1-2, 1-2-1 and 1-2-2-1.",
+            "Scan straight borders for 1-1, 1-2, 1-2-1 and 1-2-2-1. Our [Minesweeper patterns](/guides/minesweeper-patterns/) sheet shows more, including patterns hidden behind flags.",
             "Still stuck? Compare two neighbouring numbers and ask which squares only one of them touches. That's what every pattern is underneath.",
           ],
         },
@@ -253,9 +253,9 @@ const article: Article = {
     ],
   ],
   related: [
+    "minesweeper-patterns",
     "minesweeper-rules-and-history",
     "sudoku-when-stuck",
-    "how-to-win-solitaire",
   ],
 };
 

@@ -207,7 +207,11 @@ const article: Article = {
       "Solve the level in as few pours as Hop's best line (par) or fewer. A few pours over par still earns two stars.",
     ],
   ],
-  related: ["block-puzzle-tips", "how-to-solve-nonograms", "sudoku-when-stuck"],
+  related: [
+    "how-to-play-water-sort-puzzle",
+    "block-puzzle-tips",
+    "how-to-solve-nonograms",
+  ],
 };
 
 export default article;
