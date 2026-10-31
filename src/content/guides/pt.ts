@@ -489,9 +489,9 @@ const pt: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Jogue quebra-cabeça grátis online: peças de verdade, com pontas e encaixes, cortadas das pinturas do lago do GameLake com o sapo Hop. Arraste as peças para o tabuleiro, ouça o clique do encaixe e escolha de 12 a 64 peças. Sem baixar nada, feito para o celular.",
+        "Jogue quebra-cabeça grátis online: peças de verdade, com pontas e encaixes, cortadas de 16 cenas ilustradas cheias de detalhes: raposas, pandas, papagaios-do-mar, um recife de coral, um porto e mais. Arraste as peças para o tabuleiro, ouça o clique do encaixe e escolha de 12 a 63 peças. Sem baixar nada, feito para o celular.",
       howTo: [
-        "Escolha um modo: Fácil tem de 12 a 16 peças, Médio cerca de 36 e Difícil 63 ou 64. O Diário tem a mesma imagem e o mesmo corte para todos.",
+        "Escolha um modo: Fácil tem 12 peças, Médio 35 e Difícil 63. O Diário tem a mesma imagem e o mesmo corte para todos.",
         "As peças soltas ficam na bandeja embaixo do tabuleiro (ao lado, em telas grandes). Deslize a bandeja para o lado para ver mais.",
         "Arraste uma peça para o tabuleiro. Quando ela chega perto do lugar certo, encaixa com um clique e fica lá.",
         "Duas peças soltas que combinam se juntam quando você solta uma ao lado da outra, e passam a se mover juntas.",
@@ -506,7 +506,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["O quebra-cabeça é grátis?", "É. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
-        ["Quantas peças tem cada quebra-cabeça?", "Fácil tem 12 ou 16 peças, Médio cerca de 36, Difícil 63 ou 64 e o Diário 25 ou 30, dependendo de a imagem ser quadrada ou larga."],
+        ["Quantas peças tem cada quebra-cabeça?", "Fácil tem 12 peças, Médio 35, Difícil 63 e o Diário 30."],
         ["Posso escolher a imagem?", "Pode. No Fácil, Médio e Difícil toque em Imagem para escolher qualquer pintura do lago. No Diário a imagem já vem escolhida."],
         ["O que é a guia?", "Uma cópia clarinha da imagem pronta no tabuleiro, para ver onde cada peça vai. Ela vem ligada no Fácil, pode ser ligada no Médio e no Diário, e o Difícil não tem."],
         ["Tem quebra-cabeça diário?", "Tem. Todo dia há um quebra-cabeça Diário novo: a mesma imagem e o mesmo corte para todo mundo, com ranking próprio."],

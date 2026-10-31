@@ -489,9 +489,9 @@ const de: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Puzzle kostenlos online spielen: echte Puzzleteile mit Nasen und Löchern, geschnitten aus den gemalten Seebildern von GameLake mit Hop, dem Frosch. Zieh die Teile aufs Brett, hör sie einrasten und wähle zwischen 12 und 64 Teilen. Ohne Download, gemacht fürs Handy.",
+        "Puzzle kostenlos online spielen: echte Puzzleteile mit Nasen und Löchern, geschnitten aus 16 detailreich illustrierten Szenen: Füchse, Pandas, Papageitaucher, ein Korallenriff, ein Hafenstädtchen und mehr. Zieh die Teile aufs Brett, hör sie einrasten und wähle zwischen 12 und 63 Teilen. Ohne Download, gemacht fürs Handy.",
       howTo: [
-        "Wähle einen Modus: Leicht hat 12 bis 16 Teile, Mittel etwa 36 und Schwer 63 oder 64. Das Tagespuzzle hat für alle dasselbe Bild und denselben Schnitt.",
+        "Wähle einen Modus: Leicht hat 12 Teile, Mittel 35 und Schwer 63. Das Tagespuzzle hat für alle dasselbe Bild und denselben Schnitt.",
         "Die losen Teile liegen in der Ablage unter dem Brett (auf großen Bildschirmen daneben). Wisch die Ablage zur Seite, um mehr zu sehen.",
         "Zieh ein Teil aufs Brett. Ist es nah an seinem Platz, rastet es mit einem Klick ein und bleibt dort.",
         "Zwei lose Teile, die zusammengehören, verbinden sich, wenn du eines neben das andere legst, und bewegen sich dann gemeinsam.",
@@ -506,7 +506,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Sind die Puzzles kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
-        ["Wie viele Teile hat ein Puzzle?", "Leicht hat 12 oder 16 Teile, Mittel etwa 36, Schwer 63 oder 64 und das Tagespuzzle 25 oder 30, je nachdem, ob das Bild quadratisch oder breit ist."],
+        ["Wie viele Teile hat ein Puzzle?", "Leicht hat 12 Teile, Mittel 35, Schwer 63 und das Tagespuzzle 30."],
         ["Kann ich das Bild aussuchen?", "Ja. In Leicht, Mittel und Schwer tippst du auf Bild und wählst eines der Seebilder. Beim Tagespuzzle ist das Bild vorgegeben."],
         ["Was ist die Vorlage?", "Eine blasse Kopie des fertigen Bildes auf dem Brett, damit du siehst, wohin jedes Teil gehört. In Leicht ist sie an, in Mittel und beim Tagespuzzle kannst du sie einschalten, in Schwer gibt es sie nicht."],
         ["Gibt es ein tägliches Puzzle?", "Ja. Jeden Tag gibt es ein neues Tagespuzzle: dasselbe Bild und derselbe Schnitt für alle, mit eigener Bestenliste."],

@@ -489,9 +489,9 @@ const tr: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Ücretsiz online yapboz oyna: GameLake'in Hop kurbağalı göl resimlerinden kesilmiş, çıkıntılı ve girintili gerçek yapboz parçaları. Parçaları tahtaya sürükle, yerine oturunca tık sesini duy; 12 ile 64 parça arasında seç. İndirme yok, telefona göre yapıldı.",
+        "Ücretsiz online yapboz oyna: tilkiler, pandalar, martılar, mercan resifi, liman kasabası ve daha fazlasını içeren 16 detaylı resimden kesilmiş, çıkıntılı ve girintili gerçek yapboz parçaları. Parçaları tahtaya sürükle, yerine oturunca tık sesini duy; 12 ile 63 parça arasında seç. İndirme yok, telefona göre yapıldı.",
       howTo: [
-        "Bir mod seç: Kolay'da 12-16 parça, Orta'da 36 civarı, Zor'da 63 ya da 64 parça var. Günlük yapboz herkes için aynı resim ve aynı kesim.",
+        "Bir mod seç: Kolay'da 12, Orta'da 35, Zor'da 63 parça var. Günlük yapboz herkes için aynı resim ve aynı kesim.",
         "Boştaki parçalar tahtanın altındaki tepside bekler (büyük ekranda yanında). Daha fazlasını görmek için tepsiyi yana kaydır.",
         "Bir parçayı tahtaya sürükle. Yerine yaklaşınca tık diye oturur ve orada kalır.",
         "Birbirine ait iki boş parça, birini diğerinin yanına bırakınca birleşir ve artık birlikte hareket eder.",
@@ -506,7 +506,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Yapboz oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından indirmeden ve hesap açmadan ücretsiz oyna."],
-        ["Kaç parça var?", "Resmin kare ya da geniş olmasına göre Kolay'da 12 ya da 16, Orta'da 36 civarı, Zor'da 63 ya da 64, Günlük'te 25 ya da 30 parça var."],
+        ["Kaç parça var?", "Kolay'da 12, Orta'da 35, Zor'da 63, Günlük'te 30 parça var."],
         ["Resmi ben seçebilir miyim?", "Evet. Kolay, Orta ve Zor'da Resim'e dokunup göl resimlerinden istediğini seç. Günlük yapbozda resim önceden seçilidir."],
         ["Silik resim nedir?", "Bitmiş resmin tahtadaki soluk kopyası; her parçanın nereye gittiğini görmeni sağlar. Kolay'da açıktır, Orta'da ve Günlük'te açabilirsin, Zor'da yoktur."],
         ["Günlük yapboz var mı?", "Var. Her gün yeni bir Günlük yapboz çıkar: herkes için aynı resim ve aynı kesim, kendi liderlik tablosuyla."],

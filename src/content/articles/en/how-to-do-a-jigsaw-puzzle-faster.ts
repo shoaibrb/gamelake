@@ -82,7 +82,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Faces, writing, strong outlines and bright, unusual colours are easy to place because there's only one spot they can belong. In GameLake's lake pictures that's usually Hop the frog, a game piece or a lily pad. Finish those islands of detail first and the puzzle breaks into smaller, easier areas.",
+          text: "Faces, writing, strong outlines and bright, unusual colours are easy to place because there's only one spot they can belong. In GameLake's scenes that's usually an animal's face, a bright flower or a boat. Finish those islands of detail first and the puzzle breaks into smaller, easier areas.",
         },
       ],
     },
@@ -146,13 +146,13 @@ const article: Article = {
           type: "table",
           head: ["GameLake mode", "Pieces", "Help available"],
           rows: [
-            ["Easy", "12 or 16", "Ghost picture on, Edges, Teach me"],
-            ["Daily", "25 or 30", "Ghost (optional), Edges, Teach me"],
-            ["Medium", "About 36", "Ghost (optional), Edges, Teach me"],
-            ["Hard", "63 or 64", "Edges, Teach me (no ghost)"],
+            ["Easy", "12", "Ghost picture on, Edges, Teach me"],
+            ["Daily", "30", "Ghost (optional), Edges, Teach me"],
+            ["Medium", "35", "Ghost (optional), Edges, Teach me"],
+            ["Hard", "63", "Edges, Teach me (no ghost)"],
           ],
           caption:
-            "Piece counts depend on whether the picture is square or wide.",
+            "Every GameLake jigsaw picture is a wide 4:3 scene.",
         },
         {
           type: "p",
@@ -184,7 +184,7 @@ const article: Article = {
     ],
     [
       "Can I do jigsaw puzzles online for free?",
-      "Yes. GameLake's jigsaw puzzles are free in your browser on phone, tablet or computer, from 12 to 64 pieces, with a new Daily puzzle every day.",
+      "Yes. GameLake's jigsaw puzzles are free in your browser on phone, tablet or computer, from 12 to 63 pieces, with a new Daily puzzle every day.",
     ],
   ],
   related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],

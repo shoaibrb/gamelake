@@ -489,9 +489,9 @@ const fr: GuideSet = {
     },
     jigsaw: {
       intro:
-        "Jouez au puzzle en ligne gratuit : de vraies pièces à tenons et mortaises, découpées dans les illustrations du lac de GameLake avec Hop la grenouille. Faites glisser les pièces sur le plateau, entendez-les s'emboîter et choisissez de 12 à 64 pièces. Sans téléchargement, pensé pour le téléphone.",
+        "Jouez au puzzle en ligne gratuit : de vraies pièces à tenons et mortaises, découpées dans 16 scènes illustrées pleines de détails : renards, pandas, macareux, récif de corail, port de pêche et plus. Faites glisser les pièces sur le plateau, entendez-les s'emboîter et choisissez de 12 à 63 pièces. Sans téléchargement, pensé pour le téléphone.",
       howTo: [
-        "Choisissez un mode : Facile compte 12 à 16 pièces, Moyen environ 36 et Difficile 63 ou 64. Le puzzle du jour a la même image et la même découpe pour tout le monde.",
+        "Choisissez un mode : Facile compte 12 pièces, Moyen 35 et Difficile 63. Le puzzle du jour a la même image et la même découpe pour tout le monde.",
         "Les pièces libres attendent dans le bac sous le plateau (à côté sur grand écran). Faites glisser le bac sur le côté pour en voir d'autres.",
         "Faites glisser une pièce sur le plateau. Près de son emplacement, elle s'emboîte avec un clic et reste en place.",
         "Deux pièces libres qui vont ensemble s'assemblent quand vous posez l'une à côté de l'autre, puis se déplacent ensemble.",
@@ -506,7 +506,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Ces puzzles sont-ils gratuits ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
-        ["Combien de pièces y a-t-il ?", "Facile compte 12 ou 16 pièces, Moyen environ 36, Difficile 63 ou 64 et le puzzle du jour 25 ou 30, selon que l'image est carrée ou large."],
+        ["Combien de pièces y a-t-il ?", "Facile compte 12 pièces, Moyen 35, Difficile 63 et le puzzle du jour 30."],
         ["Puis-je choisir l'image ?", "Oui. En Facile, Moyen et Difficile, touchez Image pour choisir l'une des illustrations du lac. Pour le puzzle du jour, l'image est imposée."],
         ["À quoi sert le modèle ?", "C'est une copie transparente de l'image finie sur le plateau, pour voir où va chaque pièce. Il est activé en Facile, vous pouvez l'activer en Moyen et pour le puzzle du jour, et il n'existe pas en Difficile."],
         ["Y a-t-il un puzzle du jour ?", "Oui. Chaque jour, un nouveau puzzle : la même image et la même découpe pour tous les joueurs, avec son propre classement."],
