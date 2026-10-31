@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "jeu-4-en-ligne-avec-un-ami",
   game: "connect4",
   title: "Jouer au 4 en ligne sur Internet avec un ami",
-  seoTitle: "Jeu de 4 en ligne avec un ami, gratuit | GameLake",
+  seoTitle: "Comment jouer au 4 en ligne avec un ami | GameLake",
   description:
     "Jouez au 4 en ligne sur Internet avec un ami : envoyez un lien et la partie démarre sur son téléphone ou son ordinateur. Gratuit, sans compte ni appli.",
   published: "2026-11-01",

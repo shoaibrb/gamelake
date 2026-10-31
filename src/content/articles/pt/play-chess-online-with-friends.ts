@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "xadrez-online-com-amigos",
   game: "chess",
   title: "Como jogar xadrez online com amigos",
-  seoTitle: "Xadrez online com amigos, grátis | GameLake",
+  seoTitle: "Como jogar xadrez online com um amigo | GameLake",
   description:
     "Jogue xadrez online com um amigo de graça: mande um link, jogue com 90 segundos por lance e troque de cor a cada partida. Sem cadastro e sem download.",
   published: "2026-11-01",

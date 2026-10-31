@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "amiral-batti-online",
   game: "battleship",
   title: "Amiral Battı online: arkadaşınla nasıl oynanır?",
-  seoTitle: "Amiral Battı online: arkadaşınla oyna | GameLake",
+  seoTitle: "Amiral Battı online nasıl oynanır? | GameLake",
   description:
     "Amiral Battı'yı arkadaşınla online oyna: bağlantı gönder, gemilerinizi aynı anda saklayın, sırayla ateş edin. Ücretsiz, üyeliksiz, telefonda da çalışır.",
   published: "2026-11-01",

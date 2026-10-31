@@ -37,7 +37,7 @@ const article: Article = {
   slug: "play-sea-battle-online-with-friends",
   game: "battleship",
   title: "How to Play Sea Battle Online with Friends",
-  seoTitle: "Play Sea Battle Online with Friends | GameLake",
+  seoTitle: "How to Play Sea Battle Online with a Friend | GameLake",
   description:
     "Play Sea Battle online with a friend for free: send a link, hide your boats at the same time and fire in turns. Quick match, turn clock and FAQ.",
   published: "2026-11-01",

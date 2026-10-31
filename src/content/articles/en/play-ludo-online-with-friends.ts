@@ -19,7 +19,7 @@ const article: Article = {
   slug: "play-ludo-online-with-friends",
   game: "ludo",
   title: "How to Play Ludo Online with Friends (2 to 4 Players)",
-  seoTitle: "Play Ludo Online with Friends, Free | GameLake",
+  seoTitle: "How to Play Ludo Online with Friends | GameLake",
   description:
     "Play the Ludo game online with 2 to 4 friends: send one link, start when you're ready and let Hop fill empty seats. Free, no app, no account.",
   published: "2026-11-01",

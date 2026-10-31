@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "ludo-online-com-amigos",
   game: "ludo",
   title: "Como jogar Ludo online com amigos (2 a 4 jogadores)",
-  seoTitle: "Ludo online com amigos, grátis | GameLake",
+  seoTitle: "Como jogar Ludo online com amigos | GameLake",
   description:
     "Jogue Ludo online com 2 a 4 amigos: mande um link no WhatsApp, comece quando quiser e deixe o Hop ocupar os lugares vazios. Grátis, sem app e sem cadastro.",
   published: "2026-11-01",

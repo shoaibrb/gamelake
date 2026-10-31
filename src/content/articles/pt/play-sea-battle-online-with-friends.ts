@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "batalha-naval-online",
   game: "battleship",
   title: "Batalha naval online: como jogar com um amigo",
-  seoTitle: "Batalha naval online com amigos, grátis | GameLake",
+  seoTitle: "Como jogar Batalha Naval online com amigos | GameLake",
   description:
     "Jogue batalha naval online com um amigo: mande um link, escondam os barcos ao mesmo tempo e atirem na sua vez. Partida rápida, relógio e dúvidas comuns.",
   published: "2026-11-01",

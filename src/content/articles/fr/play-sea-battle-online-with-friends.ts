@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "bataille-navale-en-ligne-avec-un-ami",
   game: "battleship",
   title: "Jouer à la bataille navale en ligne avec un ami",
-  seoTitle: "Bataille navale en ligne avec un ami, gratuit | GameLake",
+  seoTitle: "Comment jouer à la bataille navale avec un ami | GameLake",
   description:
     "Jouez à la bataille navale en ligne avec un ami : envoyez un lien, cachez vos bateaux en même temps et tirez chacun votre tour. Gratuit, sans compte.",
   published: "2026-11-01",

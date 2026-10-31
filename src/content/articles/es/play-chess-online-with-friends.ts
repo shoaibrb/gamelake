@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "ajedrez-online-con-amigos",
   game: "chess",
   title: "Cómo jugar ajedrez online con amigos",
-  seoTitle: "Ajedrez online con amigos, gratis | GameLake",
+  seoTitle: "Cómo jugar al ajedrez online con un amigo | GameLake",
   description:
     "Juega ajedrez online con un amigo gratis: envíale un enlace, juega con 90 segundos por jugada y cambien de color en cada partida. Sin cuenta ni descargas.",
   published: "2026-11-01",

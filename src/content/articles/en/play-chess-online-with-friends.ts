@@ -18,7 +18,7 @@ const article: Article = {
   slug: "play-chess-online-with-friends",
   game: "chess",
   title: "How to Play Chess Online with a Friend",
-  seoTitle: "Play Chess Online with a Friend, Free | GameLake",
+  seoTitle: "How to Play Chess Online with a Friend | GameLake",
   description:
     "Play chess online with a friend for free: send a link, play with a 90-second move clock and swap colours every game. No account, no download.",
   published: "2026-11-01",

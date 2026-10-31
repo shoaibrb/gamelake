@@ -26,7 +26,7 @@ const article: Article = {
   slug: "play-4-in-a-row-online-with-friends",
   game: "connect4",
   title: "How to Play 4 in a Row Online with Friends",
-  seoTitle: "Play 4 in a Row Online with Friends, Free | GameLake",
+  seoTitle: "How to Play 4 in a Row Online with a Friend | GameLake",
   description:
     "Play 4 in a Row online with a friend: send a link and the game starts on their phone or computer. Quick match, the 45-second clock, tips and FAQ.",
   published: "2026-11-01",

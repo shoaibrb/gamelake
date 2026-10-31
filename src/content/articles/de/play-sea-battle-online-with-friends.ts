@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "schiffe-versenken-online-mit-freunden",
   game: "battleship",
   title: "Schiffe versenken online mit Freunden spielen",
-  seoTitle: "Schiffe versenken online mit Freunden | GameLake",
+  seoTitle: "So spielt ihr Schiffe versenken online zu zweit | GameLake",
   description:
     "Schiffe versenken online mit Freunden: Link schicken, Boote gleichzeitig verstecken, abwechselnd schießen. Kostenlos, ohne Anmeldung, auch am Handy.",
   published: "2026-11-01",

@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   slug: "ludo-online-mit-freunden",
   game: "ludo",
   title: "Ludo online mit Freunden spielen (2 bis 4 Spieler)",
-  seoTitle: "Ludo online mit Freunden spielen, kostenlos | GameLake",
+  seoTitle: "So spielt ihr Ludo online mit Freunden | GameLake",
   description:
     "Das Würfel-Laufspiel online mit 2 bis 4 Freunden: einen Link schicken, losspielen und Hop die freien Plätze geben. Kostenlos, ohne App und ohne Anmeldung.",
   published: "2026-11-01",
