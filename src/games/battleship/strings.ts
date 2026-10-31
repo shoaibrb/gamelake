@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { LessonKind } from "./engine";
 
 export type BsStrings = {
   help: string;
@@ -24,6 +25,8 @@ export type BsStrings = {
   youFirst: string;
   theyHit: (name: string) => string;
   theySunk: (name: string) => string;
+  /** "Teach me": why Hop lights up that square. `n` is the size of the biggest boat still afloat. Hop is "I". */
+  teach: Record<LessonKind, (n: number) => string>;
 };
 
 export const bsStrings: Record<Locale, BsStrings> = {
@@ -48,6 +51,20 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "Both fleets are hidden. You fire first!",
     theyHit: (n) => `${n} hit one of your boats! They fire again.`,
     theySunk: (n) => `Oh no, ${n} sank one of your boats!`,
+    teach: {
+      finish: () =>
+        "You hit a boat but it's still floating! Boats lie straight, so the rest of it is right next to the hit: up, down, left or right. Try the glowing square; the dashed ones are the other choices.",
+      line: () =>
+        "Two hits in a line show which way the boat lies. Keep firing along that line, at either end. The glowing end has more room for a boat.",
+      lineEnd: () =>
+        "This end of the line is blocked, so the rest of the boat must be at the other end. Fire at the glowing square!",
+      gap: () =>
+        "Sunk! Boats never touch, not even at the corners, so the dashed squares around it are empty water. Don't waste shots there. Try the glowing square.",
+      checker: () =>
+        "Hunt on a checkerboard! Every boat covers at least 2 squares, so it always sits on one of the dashed squares. Firing only at those finds every boat with half the shots.",
+      biggest: (n) =>
+        `Aim where my biggest boat still fits. It's ${n} squares long and can't squeeze into small gaps between your misses. The glowing square has the most room around it (dashed).`,
+    },
   },
   es: {
     help: "Esconde tus cinco barcos y dispara por turnos al lago de Hop. Toca una casilla para disparar. Si aciertas, vuelves a disparar. Hunde todos los barcos de Hop primero para ganar.",
@@ -70,6 +87,20 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "Las dos flotas están escondidas. ¡Disparas tú primero!",
     theyHit: (n) => `¡${n} ha tocado uno de tus barcos! Vuelve a disparar.`,
     theySunk: (n) => `¡Ay, ${n} te ha hundido un barco!`,
+    teach: {
+      finish: () =>
+        "¡Has tocado un barco pero sigue a flote! Los barcos van rectos, así que el resto está justo al lado: arriba, abajo, a la izquierda o a la derecha. Prueba la casilla que brilla; las punteadas son las otras opciones.",
+      line: () =>
+        "Dos tocados en línea dicen hacia dónde va el barco. Sigue disparando por esa línea, por cualquier extremo. El extremo que brilla tiene más sitio para un barco.",
+      lineEnd: () =>
+        "Este extremo de la línea está cerrado, así que el resto del barco tiene que estar en el otro. ¡Dispara a la casilla que brilla!",
+      gap: () =>
+        "¡Hundido! Los barcos nunca se tocan, ni por las esquinas, así que las casillas punteadas de alrededor son agua. No gastes disparos ahí. Prueba la casilla que brilla.",
+      checker: () =>
+        "¡Busca como en un tablero de ajedrez! Todos los barcos ocupan al menos 2 casillas, así que siempre pisan una de las punteadas. Disparando solo a esas encuentras todos los barcos con la mitad de disparos.",
+      biggest: (n) =>
+        `Apunta donde aún cabe mi barco más grande. Mide ${n} casillas y no entra en los huecos pequeños entre tus fallos. La casilla que brilla tiene más sitio alrededor (punteado).`,
+    },
   },
   pt: {
     help: "Esconda seus cinco barcos e atire em turnos no lago do Hop. Toque num quadrado para atirar. Acertou? Atire de novo. Afunde todos os barcos do Hop primeiro para vencer.",
@@ -92,6 +123,20 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "As duas frotas estão escondidas. Você atira primeiro!",
     theyHit: (n) => `${n} acertou um barco seu! Atira de novo.`,
     theySunk: (n) => `Ah não, ${n} afundou um barco seu!`,
+    teach: {
+      finish: () =>
+        "Você acertou um barco, mas ele ainda flutua! Os barcos ficam retos, então o resto está bem ao lado do acerto: em cima, embaixo, à esquerda ou à direita. Tente o quadrado brilhando; os tracejados são as outras opções.",
+      line: () =>
+        "Dois acertos em linha mostram para onde o barco aponta. Continue atirando nessa linha, em qualquer ponta. A ponta brilhando tem mais espaço para um barco.",
+      lineEnd: () =>
+        "Esta ponta da linha está fechada, então o resto do barco tem que estar na outra. Atire no quadrado brilhando!",
+      gap: () =>
+        "Afundou! Os barcos nunca se tocam, nem pelos cantos, então os quadrados tracejados em volta são só água. Não gaste tiros ali. Tente o quadrado brilhando.",
+      checker: () =>
+        "Procure em xadrez! Todo barco ocupa pelo menos 2 quadrados, então sempre fica sobre um dos tracejados. Atirando só neles você acha todos os barcos com metade dos tiros.",
+      biggest: (n) =>
+        `Mire onde meu maior barco ainda cabe. Ele tem ${n} quadrados e não entra nos vãos pequenos entre seus erros. O quadrado brilhando tem mais espaço em volta (tracejado).`,
+    },
   },
   tr: {
     help: "Beş gemini sakla, sonra sırayla Hop'un gölüne ateş et. Ateş etmek için bir kareye dokun. İsabet ettirirsen tekrar ateş edersin. Hop'un bütün gemilerini önce batıran kazanır.",
@@ -114,6 +159,20 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "İki filo da saklandı. İlk atış senin!",
     theyHit: (n) => `${n} gemilerinden birini vurdu! Tekrar ateş ediyor.`,
     theySunk: (n) => `Eyvah, ${n} gemilerinden birini batırdı!`,
+    teach: {
+      finish: () =>
+        "Bir gemiyi vurdun ama hâlâ batmadı! Gemiler düz durur, yani kalanı vurduğun karenin hemen yanında: yukarıda, aşağıda, solda ya da sağda. Parlayan kareyi dene; kesikli olanlar diğer seçenekler.",
+      line: () =>
+        "Bir çizgideki iki isabet geminin hangi yöne uzandığını gösterir. O çizgi boyunca, iki uçtan birine ateş etmeye devam et. Parlayan uçta gemiye daha çok yer var.",
+      lineEnd: () =>
+        "Çizginin bu ucu kapalı, yani geminin kalanı öbür uçta olmalı. Parlayan kareye ateş et!",
+      gap: () =>
+        "Battı! Gemiler köşeden bile birbirine değmez, yani etrafındaki kesikli kareler boş su. Oraya atış harcama. Parlayan kareyi dene.",
+      checker: () =>
+        "Dama tahtası gibi ara! Her gemi en az 2 kare kaplar, yani her zaman kesikli karelerden birinin üstündedir. Sadece onlara ateş ederek bütün gemileri yarı atışla bulursun.",
+      biggest: (n) =>
+        `En büyük gemimin hâlâ sığdığı yere nişan al. ${n} kare uzunluğunda ve ıskaların arasındaki küçük boşluklara sığmaz. Parlayan karenin etrafında en çok yer var (kesikli).`,
+    },
   },
   fr: {
     help: "Cachez vos cinq bateaux, puis tirez chacun votre tour sur le lac de Hop. Touchez une case pour tirer. Touché ? Vous rejouez. Coulez tous les bateaux de Hop en premier pour gagner.",
@@ -136,6 +195,20 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "Les deux flottes sont cachées. À vous de tirer en premier !",
     theyHit: (n) => `${n} a touché un de vos bateaux ! Il rejoue.`,
     theySunk: (n) => `Aïe, ${n} a coulé un de vos bateaux !`,
+    teach: {
+      finish: () =>
+        "Touché, mais le bateau flotte encore ! Les bateaux sont droits, donc le reste est juste à côté : en haut, en bas, à gauche ou à droite. Essayez la case qui brille ; les cases pointillées sont les autres choix.",
+      line: () =>
+        "Deux touches alignées montrent dans quel sens est le bateau. Continuez sur cette ligne, à l'un des deux bouts. Le bout qui brille a plus de place pour un bateau.",
+      lineEnd: () =>
+        "Ce bout de la ligne est fermé, donc le reste du bateau est forcément de l'autre côté. Tirez sur la case qui brille !",
+      gap: () =>
+        "Coulé ! Les bateaux ne se touchent jamais, même pas par les coins, donc les cases pointillées autour ne sont que de l'eau. Ne gaspillez pas de tirs là. Essayez la case qui brille.",
+      checker: () =>
+        "Chassez en damier ! Chaque bateau couvre au moins 2 cases, il est donc toujours sur une des cases pointillées. En ne tirant que sur celles-là, vous trouvez tous les bateaux avec deux fois moins de tirs.",
+      biggest: (n) =>
+        `Visez là où mon plus grand bateau tient encore. Il fait ${n} cases et ne rentre pas dans les petits trous entre vos ratés. La case qui brille a le plus de place autour (pointillés).`,
+    },
   },
   de: {
     help: "Versteck deine fünf Boote und schieß abwechselnd auf Hops See. Tippe ein Feld an, um zu schießen. Bei einem Treffer darfst du noch mal. Versenke zuerst alle Boote von Hop, um zu gewinnen.",
@@ -158,5 +231,19 @@ export const bsStrings: Record<Locale, BsStrings> = {
     youFirst: "Beide Flotten sind versteckt. Du schießt zuerst!",
     theyHit: (n) => `${n} hat eins deiner Boote getroffen und darf noch mal!`,
     theySunk: (n) => `Oh nein, ${n} hat eins deiner Boote versenkt!`,
+    teach: {
+      finish: () =>
+        "Treffer, aber das Boot schwimmt noch! Boote liegen gerade, also ist der Rest direkt neben dem Treffer: oben, unten, links oder rechts. Versuch das leuchtende Feld; die gestrichelten sind die anderen Möglichkeiten.",
+      line: () =>
+        "Zwei Treffer in einer Linie zeigen, wie das Boot liegt. Schieß weiter entlang dieser Linie, an einem der beiden Enden. Am leuchtenden Ende ist mehr Platz für ein Boot.",
+      lineEnd: () =>
+        "Dieses Ende der Linie ist zu, also muss der Rest des Boots am anderen Ende sein. Schieß auf das leuchtende Feld!",
+      gap: () =>
+        "Versenkt! Boote berühren sich nie, nicht mal an den Ecken, also sind die gestrichelten Felder drumherum nur Wasser. Verschwende dort keine Schüsse. Versuch das leuchtende Feld.",
+      checker: () =>
+        "Such im Schachbrettmuster! Jedes Boot ist mindestens 2 Felder lang und liegt deshalb immer auf einem der gestrichelten Felder. Wenn du nur auf die schießt, findest du alle Boote mit halb so vielen Schüssen.",
+      biggest: (n) =>
+        `Ziel dorthin, wo mein größtes Boot noch Platz hat. Es ist ${n} Felder lang und passt nicht in die kleinen Lücken zwischen deinen Fehlschüssen. Ums leuchtende Feld ist am meisten Platz (gestrichelt).`,
+    },
   },
 };

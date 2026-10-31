@@ -31,8 +31,10 @@ import {
   fire,
   isSunk,
   randomFleet,
+  teach,
   type Boat,
   type Board,
+  type Lesson,
   type Level,
 } from "./engine";
 import { bsStrings } from "./strings";
@@ -79,6 +81,7 @@ function Grid({
   last,
   glow,
   hits,
+  lesson,
 }: {
   board: Board;
   reveal: boolean;
@@ -90,10 +93,22 @@ function Grid({
   glow?: boolean;
   /** Cells known to be hits, when `board` only holds the boats you've sunk (the other lake online). */
   hits?: number[];
+  /** "Teach me": the square to fire at glows, the hits that explain it get a ring, `spots` a dashed outline. */
+  lesson?: Lesson | null;
 }) {
   const cell = size / N;
   const shots = new Set(board.shots);
   const hitSet = hits ? new Set(hits) : null;
+  const teachCls = (x: number) =>
+    !lesson
+      ? ""
+      : x === lesson.cell
+        ? s.teachGo
+        : lesson.src.includes(x)
+          ? s.teachSrc
+          : lesson.spots.includes(x)
+            ? s.teachSpot
+            : "";
   return (
     <div
       className={`${s.grid} ${onFire && !disabled ? s.live : ""} ${glow ? s.glow : ""}`}
@@ -136,7 +151,7 @@ function Grid({
           <button
             key={x}
             type="button"
-            className={`${s.cell} ${hit ? s.hit : ""} ${miss ? s.miss : ""} ${last === x ? s.last : ""}`}
+            className={`${s.cell} ${hit ? s.hit : ""} ${miss ? s.miss : ""} ${last === x ? s.last : ""} ${teachCls(x)}`}
             onClick={() => onFire?.(x)}
             disabled={!onFire || disabled || shots.has(x)}
             aria-label={`${String.fromCharCode(65 + Math.floor(x / N))}${(x % N) + 1}${hit ? " hit" : miss ? " miss" : ""}`}
@@ -169,6 +184,7 @@ export function Battleship({ locale }: { locale: Locale }) {
   const [tally, setTally] = useState({ w: 0, l: 0, d: 0 });
   const [lastMine, setLastMine] = useState<number | null>(null);
   const [lastTheirs, setLastTheirs] = useState<number | null>(null);
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, !!mine);
   const stage = useRef<HTMLDivElement>(null);
@@ -189,6 +205,7 @@ export function Battleship({ locale }: { locale: Locale }) {
       setEnd(null);
       setLastMine(null);
       setLastTheirs(null);
+      setLesson(null);
       setTally(readTally(`battleship-${l}`));
       say("idle", t.place);
     },
@@ -213,6 +230,7 @@ export function Battleship({ locale }: { locale: Locale }) {
 
   const goOnline = useCallback(() => {
     setOnline(true);
+    setLesson(null);
     setEnd(null);
     setDraft(randomFleet());
     setLastMine(null);
@@ -421,6 +439,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     const r = fire(theirs, cell);
     setTheirs(r.board);
     setLastTheirs(cell);
+    setLesson(null);
     if (r.result === "miss") {
       sfx.tap();
       say("idle", t.miss);
@@ -434,6 +453,18 @@ export function Battleship({ locale }: { locale: Locale }) {
     say("nervous", r.result === "sunk" ? t.sunk : t.hit);
     if (r.result === "sunk") sfx.cascade(6);
     if (allSunk(r.board)) finish("won", mine, r.board);
+  };
+
+  // "Teach me" (against Hop only): Hop lights up a good square on his lake and says why.
+  const useTeach = () => {
+    unlock();
+    if (online || phase !== "you" || !theirs) return;
+    const l = teach(theirs);
+    if (!l) return;
+    const text = t.teach[l.kind](l.len);
+    setLesson({ ...l, text });
+    say("think", text);
+    sfx.flag();
   };
 
   if (!mine || !theirs) return <div style={{ minHeight: 520 }} />;
@@ -507,6 +538,7 @@ export function Battleship({ locale }: { locale: Locale }) {
       progress={Math.round(((5 - theirAfloat) / 5) * 100)}
       end={end}
       help={t.help}
+      lesson={online ? null : (lesson?.text ?? null)}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="battleship" /> : undefined}
       below={
         online ? (
@@ -555,6 +587,27 @@ export function Battleship({ locale }: { locale: Locale }) {
           <div className={sh.controls}>
             <button
               type="button"
+              className={`${sh.btn} ${s.teachBtn}`}
+              onClick={useTeach}
+              disabled={phase !== "you"}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
+              </svg>
+              {c.teachBtn}
+            </button>
+            <button
+              type="button"
               className={sh.btn}
               onClick={() => begin(level)}
             >
@@ -592,6 +645,7 @@ export function Battleship({ locale }: { locale: Locale }) {
                   label={theirLake}
                   disabled={shownPhase !== "you"}
                   last={lastTheirs}
+                  lesson={!online && shownPhase === "you" ? lesson : null}
                 />
               </div>
               {phone ? (
