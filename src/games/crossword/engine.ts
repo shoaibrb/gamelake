@@ -214,4 +214,57 @@ export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
   );
 }
 
+/* ---------------- Teach me ---------------- */
+
+export type LessonKind = "recheck" | "oneLeft" | "pattern" | "blank" | "short";
+/**
+ * Hop's pick of the clue to work on next and the technique that fits it.
+ * `pattern` is the word as the grid shows it now, "_" for an empty square (e.g. "_A_E_").
+ */
+export type Lesson = {
+  kind: LessonKind;
+  entry: Entry;
+  pattern: string;
+  have: number;
+  len: number;
+  crosses: number;
+};
+
+/**
+ * Pure: which clue helps most right now. A filled-in word that's wrong comes first, then the open word
+ * with the biggest share of its letters already given by crossing words (shortest wins a tie),
+ * then a fill-in-the-blank clue, then the shortest word that crosses the most others.
+ */
+export function teach(p: Puzzle, input: string[]): Lesson | null {
+  const shared = new Map<number, number>();
+  for (const e of p.entries) for (const i of e.cells) shared.set(i, (shared.get(i) ?? 0) + 1);
+  const make = (kind: LessonKind, e: Entry): Lesson => ({
+    kind,
+    entry: e,
+    pattern: e.cells.map((i) => input[i] || "_").join(""),
+    have: e.cells.filter((i) => input[i]).length,
+    len: e.cells.length,
+    crosses: e.cells.filter((i) => (shared.get(i) ?? 0) > 1).length,
+  });
+  const full = (e: Entry) => e.cells.every((i) => input[i]);
+  const wrong = p.entries.find((e) => full(e) && e.cells.some((i, k) => input[i] !== e.answer[k]));
+  if (wrong) return make("recheck", wrong);
+  const open = p.entries.filter((e) => !full(e));
+  if (!open.length) return null;
+  const given = open
+    .map((e) => make("pattern", e))
+    .filter((l) => l.have > 0)
+    .sort((a, b) => b.have / b.len - a.have / a.len || a.len - b.len);
+  if (given.length) {
+    const l = given[0];
+    return l.len - l.have === 1 ? { ...l, kind: "oneLeft" } : l;
+  }
+  const blank = open.filter((e) => e.clue.includes("_")).sort((a, b) => a.cells.length - b.cells.length)[0];
+  if (blank) return make("blank", blank);
+  const short = open
+    .map((e) => make("short", e))
+    .sort((a, b) => a.len - b.len || b.crosses - a.crosses)[0];
+  return short;
+}
+
 export { todayKey };

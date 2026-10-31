@@ -1,0 +1,81 @@
+import type { Locale } from "@/lib/i18n";
+import type { Lesson } from "./engine";
+
+/** "Teach me" text: which clue Hop picked and the solving technique that fits it. */
+export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
+  en: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "Across" : "Down"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w} is full, but a letter in it is wrong. Read the clue again and test each square against the word crossing it: the one that doesn't fit both is the mistake.`;
+      case "oneLeft": return `Just one square left in ${w}: ${pat}. Run through the alphabet in your head and keep the letter that makes a real word matching the clue.`;
+      case "pattern": return `${l.have} of ${l.len} letters in ${w} are already there from crossing words. Think of ${l.len}-letter words that fit ${pat} and match the clue.`;
+      case "blank": return `Start with ${w}: fill-in-the-blank clues are the easiest way in. Say the phrase out loud and the missing word often pops right out.`;
+      case "short": return `No letters to go on yet, so start small: ${w} has only ${l.len} letters${l.crosses > 1 ? ` and crosses ${l.crosses} other words` : ""}. Solve it and its letters give you a head start on the words crossing it.`;
+    }
+  },
+  es: (l) => {
+    const w = `el ${l.entry.num} ${l.entry.dir === "across" ? "horizontal" : "vertical"}`;
+    const W = w.charAt(0).toUpperCase() + w.slice(1);
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${W} está completo, pero tiene una letra mal. Vuelve a leer la pista y compara cada casilla con la palabra que la cruza: la que no encaja en las dos es el error.`;
+      case "oneLeft": return `Solo falta una casilla en ${w}: ${pat}. Repasa el abecedario mentalmente y quédate con la letra que forme una palabra real que encaje con la pista.`;
+      case "pattern": return `Ya tienes ${l.have} de ${l.len} letras de ${w} gracias a las palabras que lo cruzan. Piensa en palabras de ${l.len} letras que encajen con ${pat} y con la pista.`;
+      case "blank": return `Empieza por ${w}: las pistas de completar la frase son la entrada más fácil. Dila en voz alta y la palabra que falta suele salir sola.`;
+      case "short": return `Aún no hay letras de ayuda, así que empieza por lo corto: ${w} solo tiene ${l.len} letras${l.crosses > 1 ? ` y cruza ${l.crosses} palabras` : ""}. Al resolverlo, sus letras te dan ventaja en las palabras que lo cruzan.`;
+    }
+  },
+  pt: (l) => {
+    const w = `o ${l.entry.num} ${l.entry.dir === "across" ? "horizontal" : "vertical"}`;
+    const W = w.charAt(0).toUpperCase() + w.slice(1);
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${W} está completo, mas tem uma letra errada. Leia a dica de novo e confira cada quadrado com a palavra que o cruza: o que não serve para as duas é o erro.`;
+      case "oneLeft": return `Falta só um quadrado n${w}: ${pat}. Passe o alfabeto na cabeça e fique com a letra que forma uma palavra de verdade que combina com a dica.`;
+      case "pattern": return `Você já tem ${l.have} de ${l.len} letras d${w} graças às palavras que o cruzam. Pense em palavras de ${l.len} letras que encaixem em ${pat} e combinem com a dica.`;
+      case "blank": return `Comece pel${w}: dicas de completar a frase são a entrada mais fácil. Diga a frase em voz alta e a palavra que falta costuma aparecer sozinha.`;
+      case "short": return `Ainda não há letras para ajudar, então comece pelo curto: ${w} tem só ${l.len} letras${l.crosses > 1 ? ` e cruza ${l.crosses} palavras` : ""}. Resolvendo, as letras dele adiantam as palavras que o cruzam.`;
+    }
+  },
+  tr: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "soldan sağa" : "yukarıdan aşağı"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w} dolu ama içinde yanlış bir harf var. İpucunu yeniden oku ve her kareyi onu kesen kelimeyle karşılaştır: ikisine birden uymayan kare hatalı olandır.`;
+      case "oneLeft": return `${w} kelimesinde tek kare kaldı: ${pat}. Alfabeyi aklından geçir ve ipucuna uyan gerçek bir kelime oluşturan harfi seç.`;
+      case "pattern": return `${w} kelimesinin ${l.len} harfinden ${l.have} tanesi kesişen kelimelerden geldi bile. ${pat} kalıbına ve ipucuna uyan ${l.len} harfli kelimeleri düşün.`;
+      case "blank": return `${w} ile başla: boşluk doldurmalı ipuçları en kolay giriş noktasıdır. Cümleyi yüksek sesle söyle, eksik kelime çoğu zaman kendiliğinden gelir.`;
+      case "short": return `Henüz yardımcı harf yok, kısa kelimeyle başla: ${w} sadece ${l.len} harfli${l.crosses > 1 ? ` ve ${l.crosses} kelimeyle kesişiyor` : ""}. Onu çözünce harfleri, kesişen kelimelerde sana avantaj sağlar.`;
+    }
+  },
+  fr: (l) => {
+    const w = `le ${l.entry.num} ${l.entry.dir === "across" ? "horizontal" : "vertical"}`;
+    const W = w.charAt(0).toUpperCase() + w.slice(1);
+    const pat = spaced(l.pattern);
+    const of = `du ${l.entry.num} ${l.entry.dir === "across" ? "horizontal" : "vertical"}`;
+    switch (l.kind) {
+      case "recheck": return `${W} est rempli, mais une lettre est fausse. Relisez la définition et vérifiez chaque case avec le mot qui la croise : celle qui ne va pas aux deux est l'erreur.`;
+      case "oneLeft": return `Il ne reste qu'une case dans ${w} : ${pat}. Passez l'alphabet en revue dans votre tête et gardez la lettre qui donne un vrai mot collant à la définition.`;
+      case "pattern": return `${l.have} lettres sur ${l.len} ${of} sont déjà là grâce aux mots croisés. Cherchez des mots de ${l.len} lettres qui collent à ${pat} et à la définition.`;
+      case "blank": return `Commencez par ${w} : les définitions à trou sont la porte d'entrée la plus facile. Dites la phrase à voix haute, le mot manquant vient souvent tout seul.`;
+      case "short": return `Pas encore de lettres pour vous aider, alors commencez petit : ${w} n'a que ${l.len} lettres${l.crosses > 1 ? ` et croise ${l.crosses} mots` : ""}. Une fois trouvé, ses lettres vous donnent une longueur d'avance sur les mots qui le croisent.`;
+    }
+  },
+  de: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "waagerecht" : "senkrecht"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w} ist voll, aber ein Buchstabe stimmt nicht. Lies den Hinweis nochmal und prüfe jedes Feld mit dem Wort, das es kreuzt: Das Feld, das nicht zu beiden passt, ist der Fehler.`;
+      case "oneLeft": return `Bei ${w} fehlt nur noch ein Feld: ${pat}. Geh im Kopf das Alphabet durch und nimm den Buchstaben, der ein echtes Wort ergibt, das zum Hinweis passt.`;
+      case "pattern": return `Von ${w} stehen schon ${l.have} von ${l.len} Buchstaben, dank der kreuzenden Wörter. Überleg dir Wörter mit ${l.len} Buchstaben, die zu ${pat} und zum Hinweis passen.`;
+      case "blank": return `Fang mit ${w} an: Lückentext-Hinweise sind der leichteste Einstieg. Sag den Satz laut, dann fällt dir das fehlende Wort oft von selbst ein.`;
+      case "short": return `Noch keine Buchstaben als Hilfe, also fang klein an: ${w} hat nur ${l.len} Buchstaben${l.crosses > 1 ? ` und kreuzt ${l.crosses} andere Wörter` : ""}. Ist es gelöst, helfen dir seine Buchstaben bei den Wörtern, die es kreuzen.`;
+    }
+  },
+};
+
+/** "_A_E_" → "_ A _ E _", easier to count. */
+function spaced(p: string) {
+  return Array.from(p).join(" ");
+}

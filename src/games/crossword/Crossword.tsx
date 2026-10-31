@@ -28,12 +28,15 @@ import { keyboards, normalizeKey } from "./clues";
 import {
   dailyPuzzle,
   generate,
+  teach,
   todayKey,
   type Difficulty,
   type Dir,
   type Entry,
+  type Lesson,
   type Puzzle,
 } from "./engine";
+import { crosswordTeach } from "./strings";
 import s from "./crossword.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -111,6 +114,8 @@ export function Crossword({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"playing" | "won">("playing");
   const [elapsed, setElapsed] = useState(0);
   const [hints, setHints] = useState(HINTS);
+  /** "Teach me": the clue Hop picked and why; stays while you work in that word. */
+  const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState<string>(x.start);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -161,6 +166,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       if (m === "race") {
         // keep the last grid under the "play someone" card until the table hands out a puzzle
         setMode("race");
+        setLesson(null);
         setEnd(null);
         setStatus("won");
         raceRound.current = 0;
@@ -181,6 +187,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       setStatus("playing");
       setElapsed(0);
       setHints(HINTS);
+      setLesson(null);
       setEnd(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : x.start);
     },
@@ -382,6 +389,13 @@ export function Crossword({ locale }: { locale: Locale }) {
   };
 
   const afterChange = (next: string[]) => {
+    // the lesson stays up while you work in that word, and goes once it's filled (or, for a wrong word, fixed)
+    if (lesson) {
+      const e = lesson.entry;
+      const full = e.cells.every((i) => next[i]);
+      const right = e.cells.every((i, k) => next[i] === e.answer[k]);
+      if (lesson.kind === "recheck" ? right : full) setLesson(null);
+    }
     if (race) {
       // only the table knows the answers: report progress, and send the grid once it's full
       const open = puzzle.solution.filter((v) => v !== null).length;
@@ -513,6 +527,21 @@ export function Crossword({ locale }: { locale: Locale }) {
     afterChange(next);
   };
 
+  // "Teach me" (solo only): pick the most helpful clue, put the cursor in it, and explain how to crack it
+  const useTeach = () => {
+    if (race || status !== "playing") return;
+    unlock();
+    const l = teach(puzzle, input);
+    if (!l) return;
+    const text = crosswordTeach[locale](l);
+    setLesson({ ...l, text });
+    setDir(l.entry.dir);
+    setCursor(l.kind === "recheck" ? l.entry.cells[0] : (l.entry.cells.find((i) => !input[i]) ?? l.entry.cells[0]));
+    say("think", text);
+    sfx.flag();
+    cells.current[l.entry.cells[0]]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+
   // physical keyboard
   keyHandler.current = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -546,6 +575,8 @@ export function Crossword({ locale }: { locale: Locale }) {
   };
 
   const activeSet = new Set(active?.cells ?? []);
+  const teachSet = new Set(lesson && !race ? lesson.entry.cells : []);
+  const teachEntry = lesson && !race ? lesson.entry : null;
   const filled = puzzle.solution.filter(
     (v, i) => v !== null && input[i],
   ).length;
@@ -592,6 +623,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       progress={Math.round((filled / total) * 100)}
       end={end}
       help={x.help}
+      lesson={race ? null : (lesson?.text ?? null)}
       overlay={
         race && !end ? (
           table.phase !== "live" ? (
@@ -689,6 +721,14 @@ export function Crossword({ locale }: { locale: Locale }) {
             <button
               type="button"
               className={sh.btn}
+              onClick={useTeach}
+              disabled={status !== "playing"}
+            >
+              🐸 {c.teachBtn}
+            </button>
+            <button
+              type="button"
+              className={sh.btn}
               onClick={() => begin(mode)}
             >
               {c.newGame}
@@ -705,7 +745,7 @@ export function Crossword({ locale }: { locale: Locale }) {
                     .map((e) => (
                       <li
                         key={e.num}
-                        className={`${active === e ? s.liOn : ""} ${done.has(`${e.num}${e.dir}`) ? s.liDone : ""}`}
+                        className={`${active === e ? s.liOn : ""} ${done.has(`${e.num}${e.dir}`) ? s.liDone : ""} ${teachEntry && teachEntry.num === e.num && teachEntry.dir === e.dir ? s.liTeach : ""}`}
                       >
                         <button
                           type="button"
@@ -747,7 +787,7 @@ export function Crossword({ locale }: { locale: Locale }) {
                 }}
                 role="gridcell"
                 aria-label={`${puzzle.numbers[i] ?? ""} ${input[i] || ""}`}
-                className={`${s.cell} ${activeSet.has(i) ? s.inWord : ""} ${i === cursor ? s.cursor : ""} ${wrong.has(i) ? s.wrong : ""} ${revealed.has(i) ? s.revealed : ""}`}
+                className={`${s.cell} ${activeSet.has(i) ? s.inWord : ""} ${i === cursor ? s.cursor : ""} ${wrong.has(i) ? s.wrong : ""} ${revealed.has(i) ? s.revealed : ""} ${teachSet.has(i) ? s.teach : ""}`}
                 onClick={() => tapCell(i)}
               >
                 {puzzle.numbers[i] && (
