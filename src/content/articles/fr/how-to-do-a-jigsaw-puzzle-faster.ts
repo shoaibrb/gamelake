@@ -188,7 +188,11 @@ const article: TranslatedArticle = {
       "Oui. Les puzzles de GameLake sont gratuits dans votre navigateur, sur téléphone, tablette ou ordinateur, de 12 à 63 pièces, avec un nouveau puzzle du jour chaque jour.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;
