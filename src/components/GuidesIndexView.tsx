@@ -15,7 +15,7 @@ import g from "./guides.module.css";
 
 export const guidesIndexTitle = "Game guides: rules, setup and how to win";
 export const guidesIndexDescription =
-  "Plain-English guides to Chess, Checkers, Solitaire, Sudoku, Ludo, Reversi, Nonograms, Word Guess, Water Sort and more: rules, setup and how to win.";
+  "Plain-English guides to Chess, Checkers, Solitaire, Sudoku, Ludo, Dominoes, Reversi, Nonograms, Word Guess and more: rules, setup and how to win.";
 
 export function GuidesIndexView() {
   const url = `${siteUrl}${guidesPath}`;

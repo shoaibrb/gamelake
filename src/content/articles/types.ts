@@ -253,7 +253,28 @@ export type NonogramDiagram = {
   focusCols?: number[];
 };
 
+/**
+ * Dominoes: a straight line of play, left to right, drawn with the game's ivory tiles and teal pips.
+ * Each tile is [left half, right half]; a double is drawn crosswise. The touching halves of
+ * neighbouring tiles must match (the diagram refuses to draw an illegal line).
+ */
+export type DominoesDiagram = {
+  kind: "dominoes";
+  line?: [number, number][];
+  /** Tiles in the line (0-based) to ring in lime. */
+  highlight?: number[];
+  /** Label the two open ends with their numbers. */
+  ends?: boolean;
+  /** Tiles in a hand, drawn upright below the line. */
+  hand?: [number, number][];
+  /** Hand tiles (0-based) that fit an open end of the line (lime ring). */
+  fits?: number[];
+  /** Label above the hand, e.g. "Your hand". */
+  handLabel?: string;
+};
+
 export type DiagramSpec =
+  | DominoesDiagram
   | WordGuessDiagram
   | LudoDiagram
   | ReversiDiagram

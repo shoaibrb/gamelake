@@ -9,6 +9,7 @@ import checkersWin from "./en/how-to-win-checkers";
 import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
 import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
+import dominoesHowToPlay from "./en/how-to-play-dominoes";
 import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
 import ludoHowToPlay from "./en/how-to-play-ludo";
 import minesweeperRules from "./en/minesweeper-rules-and-history";
@@ -49,6 +50,7 @@ export const articles: Article[] = [
   reversiWin,
   waterSortTips,
   nonogramsSolve,
+  dominoesHowToPlay,
 ];
 
 export const guidesPath = "/guides/";

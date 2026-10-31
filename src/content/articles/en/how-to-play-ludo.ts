@@ -221,6 +221,7 @@ const article: Article = {
     "how-to-play-checkers",
     "how-to-win-connect-4",
     "how-to-win-at-reversi",
+    "how-to-play-dominoes",
   ],
 };
 

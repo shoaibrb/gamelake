@@ -285,6 +285,7 @@ const article: Article = {
     "checkers-rules-jumps-kings",
     "how-to-win-checkers",
     "how-to-play-ludo",
+    "how-to-play-dominoes",
   ],
 };
 

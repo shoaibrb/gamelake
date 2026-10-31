@@ -5,6 +5,7 @@ import type {
   ChessDiagram,
   Connect4Diagram,
   DiagramSpec,
+  DominoesDiagram,
   JigsawDiagram,
   MinesDiagram,
   SolitaireDiagram,
@@ -2483,8 +2484,253 @@ function Nonogram({ d, alt }: { d: NonogramDiagram; alt: string }) {
   );
 }
 
+/* ---------------- Dominoes ---------------- */
+
+/** Pip spots on a 50×50 half, as in the game. */
+const DM_SPOTS: Record<number, [number, number][]> = {
+  0: [],
+  1: [[25, 25]],
+  2: [
+    [14, 14],
+    [36, 36],
+  ],
+  3: [
+    [13, 13],
+    [25, 25],
+    [37, 37],
+  ],
+  4: [
+    [14, 14],
+    [36, 14],
+    [14, 36],
+    [36, 36],
+  ],
+  5: [
+    [13, 13],
+    [37, 13],
+    [25, 25],
+    [13, 37],
+    [37, 37],
+  ],
+  6: [
+    [14, 12],
+    [36, 12],
+    [14, 25],
+    [36, 25],
+    [14, 38],
+    [36, 38],
+  ],
+};
+
+/** One ivory tile with teal pips, `a` on the left (or top) half. Drawn in game units (100×50), scaled by `k`. */
+function DominoTile({
+  x,
+  y,
+  k,
+  a,
+  b,
+  vert,
+}: {
+  x: number;
+  y: number;
+  k: number;
+  a: number;
+  b: number;
+  vert: boolean;
+}) {
+  const W = vert ? 50 : 100;
+  const H = vert ? 100 : 50;
+  const pips = (n: number, ox: number, oy: number) =>
+    DM_SPOTS[n].map(([px, py], i) => {
+      // horizontal tiles turn the pattern a quarter, as in the game
+      const cx = ox + (vert ? px : py);
+      const cy = oy + (vert ? py : px);
+      return (
+        <g key={`${ox},${oy},${i}`}>
+          <circle cx={cx} cy={cy + 0.8} r={5} fill="#fff" opacity={0.7} />
+          <circle cx={cx} cy={cy} r={5} fill="#13798a" />
+          <circle cx={cx - 1.4} cy={cy - 1.4} r={1.8} fill="#3fc4cf" />
+        </g>
+      );
+    });
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <rect x={0} y={2.5} width={W} height={H} rx={8} fill="#5e3518" />
+      <rect
+        x={0}
+        y={0}
+        width={W}
+        height={H}
+        rx={8}
+        fill="#f6ead0"
+        stroke="#b08a5a"
+        strokeWidth={1.5}
+      />
+      <path
+        d={vert ? "M7 50 H43" : "M50 7 V43"}
+        stroke="#a88457"
+        strokeWidth={2}
+        strokeLinecap="round"
+      />
+      <circle
+        cx={W / 2}
+        cy={H / 2}
+        r={2.6}
+        fill="#c9a24a"
+        stroke="#8a6a26"
+        strokeWidth={0.8}
+      />
+      {pips(a, 0, 0)}
+      {pips(b, vert ? 0 : 50, vert ? 50 : 0)}
+      <path
+        d={`M6 4 H${W - 6}`}
+        stroke="#fff"
+        strokeOpacity={0.8}
+        strokeWidth={1.5}
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+function Dominoes({ d, alt }: { d: DominoesDiagram; alt: string }) {
+  const line = d.line ?? [];
+  const hand = d.hand ?? [];
+  for (let i = 1; i < line.length; i++)
+    if (line[i - 1][1] !== line[i][0])
+      throw new Error(
+        `Dominoes diagram: ${line[i - 1].join("-")} can't touch ${line[i].join("-")}`,
+      );
+  const U = 34; // one half of a tile
+  const k = U / 50;
+  const gap = 3;
+  const isDbl = (t: [number, number]) => t[0] === t[1];
+  const lineW = line.reduce(
+    (s, t, i) => s + (isDbl(t) ? U : 2 * U) + (i ? gap : 0),
+    0,
+  );
+  const endPad = d.ends ? 44 : 14;
+  const handGap = 12;
+  const handW = hand.length ? hand.length * U + (hand.length - 1) * handGap : 0;
+  const labelW = hand.length && d.handLabel ? d.handLabel.length * 8 + 28 : 0;
+  const w = Math.max(lineW + endPad * 2, handW + 28, labelW);
+  const lineTop = 14;
+  const lineH = line.length ? 2 * U : 0;
+  const midY = lineTop + U;
+  const handTop = line.length
+    ? lineTop + lineH + (d.handLabel ? 46 : 26)
+    : d.handLabel
+      ? 40
+      : 14;
+  const h = hand.length ? handTop + 2 * U + 16 : lineTop + lineH + 16;
+  let cur = (w - lineW) / 2;
+  const boxes = line.map((t, i) => {
+    const dbl = isDbl(t);
+    const bw = dbl ? U : 2 * U;
+    const bh = dbl ? 2 * U : U;
+    const box = { t, x: cur, y: midY - bh / 2, w: bw, h: bh, dbl, i };
+    cur += bw + gap;
+    return box;
+  });
+  const first = boxes[0];
+  const last = boxes[boxes.length - 1];
+  const endLabel = (cx: number, n: number) => (
+    <g>
+      <circle cx={cx} cy={midY} r={14} fill={C.lime} />
+      <text
+        x={cx}
+        y={midY + 5.5}
+        textAnchor="middle"
+        fontSize={16}
+        fontWeight={800}
+        fill={C.ink}
+      >
+        {n}
+      </text>
+    </g>
+  );
+  const hx0 = (w - handW) / 2;
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={Math.min(560, w * 1.1)}>
+      <rect width={w} height={h} rx={14} fill={C.deep} />
+      {line.length > 0 && (
+        <rect
+          x={8}
+          y={lineTop - 6}
+          width={w - 16}
+          height={lineH + 12}
+          rx={12}
+          fill={C.water}
+          fillOpacity={0.7}
+        />
+      )}
+      {boxes.map((b) => (
+        <g key={b.i}>
+          <DominoTile
+            x={b.x}
+            y={b.y}
+            k={k}
+            a={b.t[0]}
+            b={b.t[1]}
+            vert={b.dbl}
+          />
+          {d.highlight?.includes(b.i) && (
+            <rect
+              x={b.x - 4}
+              y={b.y - 4}
+              width={b.w + 8}
+              height={b.h + 10}
+              rx={9}
+              fill="none"
+              stroke={C.lime}
+              strokeWidth={3}
+              strokeDasharray="7 4"
+            />
+          )}
+        </g>
+      ))}
+      {d.ends && first && endLabel(first.x - 24, first.t[0])}
+      {d.ends && last && endLabel(last.x + last.w + 24, last.t[1])}
+      {hand.length > 0 && d.handLabel && (
+        <text
+          x={w / 2}
+          y={handTop - 12}
+          textAnchor="middle"
+          fontSize={14}
+          fontWeight={800}
+          fill={C.text}
+        >
+          {d.handLabel}
+        </text>
+      )}
+      {hand.map((t, i) => {
+        const x = hx0 + i * (U + handGap);
+        return (
+          <g key={`h${i}`}>
+            <DominoTile x={x} y={handTop} k={k} a={t[0]} b={t[1]} vert />
+            {d.fits?.includes(i) && (
+              <rect
+                x={x - 5}
+                y={handTop - 5}
+                width={U + 10}
+                height={2 * U + 12}
+                rx={9}
+                fill="none"
+                stroke={C.lime}
+                strokeWidth={3}
+              />
+            )}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
 export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
   switch (spec.kind) {
+    case "dominoes":
+      return <Dominoes d={spec} alt={alt} />;
     case "wordguess":
       return <WordGuess d={spec} alt={alt} />;
     case "ludo":
