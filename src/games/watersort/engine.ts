@@ -89,7 +89,7 @@ export function legalMoves(ts: Tubes, useful = false): Move[] {
 /** The same position whatever order the jars are in. */
 export const stateKey = (ts: Tubes) =>
   ts
-    .map((t) => t.join(""))
+    .map((t) => t.join(",")) // "," keeps colour 10 apart from colours 1 then 0
     .sort()
     .join("|");
 

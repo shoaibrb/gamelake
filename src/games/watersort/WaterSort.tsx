@@ -534,6 +534,17 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const tap = (i: number) => {
     if (!tubes || anim || won || end) return;
     unlock();
+    // While Teach me shows a pour, tapping either of its two jars (in any order) makes that pour,
+    // so tapping the arrowed jar first can't send the water the wrong way.
+    if (
+      lesson &&
+      (i === lesson.from || i === lesson.to) &&
+      (sel === null || sel === lesson.from || sel === lesson.to) &&
+      pourAmount(tubes, lesson.from, lesson.to)
+    ) {
+      doPour(lesson.from, lesson.to);
+      return;
+    }
     if (sel === null) {
       if (!tubes[i].length || isDone(tubes[i])) {
         setShakeJar(i);
