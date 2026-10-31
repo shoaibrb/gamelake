@@ -20,6 +20,8 @@ export type OnlineStrings = {
   shareText: string;
   waitingFriend: string;
   cancel: string;
+  /** × on the online card: back to playing Hop. */
+  close: string;
   joining: string;
   you: string;
   yourTurn: string;
@@ -87,6 +89,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Share",
     shareText: "Come play me on GameLake!",
     waitingFriend: "Waiting for your friend…",
+    close: "Back to playing Hop",
     cancel: "Cancel",
     joining: "Joining the table…",
     you: "You",
@@ -151,6 +154,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Compartir",
     shareText: "¡Ven a jugar contra mí en GameLake!",
     waitingFriend: "Esperando a tu amigo…",
+    close: "Volver a jugar con Hop",
     cancel: "Cancelar",
     joining: "Entrando a la mesa…",
     you: "Tú",
@@ -215,6 +219,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Compartilhar",
     shareText: "Venha jogar contra mim no GameLake!",
     waitingFriend: "Esperando seu amigo…",
+    close: "Voltar a jogar com o Hop",
     cancel: "Cancelar",
     joining: "Entrando na mesa…",
     you: "Você",
@@ -279,6 +284,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Paylaş",
     shareText: "GameLake'te benimle oyna!",
     waitingFriend: "Arkadaşın bekleniyor…",
+    close: "Hop'la oynamaya dön",
     cancel: "Vazgeç",
     joining: "Masaya katılınıyor…",
     you: "Sen",
@@ -343,6 +349,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Partager",
     shareText: "Viens jouer contre moi sur GameLake !",
     waitingFriend: "En attente de votre ami…",
+    close: "Revenir à Hop",
     cancel: "Annuler",
     joining: "Connexion à la table…",
     you: "Vous",
@@ -407,6 +414,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     share: "Teilen",
     shareText: "Spiel gegen mich auf GameLake!",
     waitingFriend: "Warte auf deinen Freund…",
+    close: "Zurück zu Hop",
     cancel: "Abbrechen",
     joining: "Trete dem Tisch bei…",
     you: "Du",

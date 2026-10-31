@@ -279,6 +279,16 @@ export function Sudoku({ locale }: { locale: Locale }) {
       haptic([30, 40, 30]);
     },
   });
+  // the online card's ×: leave the race for a normal Medium game
+  useEffect(() => {
+    const back = () => {
+      table.leave();
+      begin("medium");
+    };
+    window.addEventListener("gl-online-close", back);
+    return () => window.removeEventListener("gl-online-close", back);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [begin]);
   const sayText = useCallback((m: Mood, text: string) => say(m, false, text), [say]);
   const round = useOnlineRound({
     table,

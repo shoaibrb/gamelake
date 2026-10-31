@@ -9,6 +9,10 @@ import { metaOf, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 
+/** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
+export const ONLINE_CLOSE_EVENT = "gl-online-close";
+export const closeOnline = () => window.dispatchEvent(new CustomEvent(ONLINE_CLOSE_EVENT));
+
 /** Seat colours for games that don't have their own (races, the bar's dots). */
 export const SEAT_COLORS = ["#C8F53B", "#FF8A57", "#1FD1C1", "#B79CFF"];
 
@@ -38,6 +42,11 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
     return (
       <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={title}>
         <div className={`${ms.card} ${o.card}`}>
+          <button type="button" className={o.close} onClick={closeOnline} aria-label={t.close}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
           <Mascot mood="happy" size={72} />
           <h2 className={o.title}>{picking ? t.seatsTitle : title}</h2>
           {!picking && intro && <p className={ms.endBody}>{intro}</p>}
@@ -61,7 +70,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
             </>
           ) : (
             <>
-              <button type="button" className={o.choice} onClick={() => void table.quickMatch()}>
+              <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch()}>
                 <span className={o.choiceIcon} aria-hidden="true">⚡</span>
                 <span>
                   <b>{t.quickMatch}</b>

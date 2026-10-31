@@ -300,6 +300,16 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     },
     onReply: (d) => onReply.current(d),
   });
+  // the online card's ×: leave the race for a normal Medium game
+  useEffect(() => {
+    const back = () => {
+      table.leave();
+      newGame("medium");
+    };
+    window.addEventListener("gl-online-close", back);
+    return () => window.removeEventListener("gl-online-close", back);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [newGame]);
   const sayText = useCallback((m: Mood, text: string) => say(m, false, text), [say]);
   const round = useOnlineRound({
     table,

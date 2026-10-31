@@ -143,6 +143,18 @@ export function GameShell(p: Props) {
 
   const [peeking, setPeeking] = useEndPeek(p.end);
 
+  // the online card's ×: switch to the game's normal mode (Medium if it has one)
+  const { modes, onMode } = p;
+  useEffect(() => {
+    const back = () => {
+      const plain = modes.filter((m) => m.id !== "online" && m.id !== "race" && !m.daily);
+      const to = plain.find((m) => m.id === "medium") ?? plain[0];
+      if (to) onMode(to.id);
+    };
+    window.addEventListener("gl-online-close", back);
+    return () => window.removeEventListener("gl-online-close", back);
+  }, [modes, onMode]);
+
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
