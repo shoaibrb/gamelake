@@ -15,6 +15,7 @@ import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
+import { categoryNames, games, gamesSegment, type Category } from "@/lib/games";
 import s from "./site.module.css";
 
 export function LogoMark({ size = 40 }: { size?: number }) {
@@ -47,6 +48,9 @@ type ShellProps = {
   compact?: boolean;
   children: ReactNode;
 };
+
+/** Footer columns: board games, puzzles, then the smaller categories stacked together. */
+const FOOTER_GROUPS: Category[][] = [["board"], ["puzzle"], ["word", "cards"], ["arcade"]];
 
 export function SiteShell({
   locale,
@@ -97,12 +101,35 @@ export function SiteShell({
       <ServiceWorker />
       {children}
       <footer className={s.footer} data-build={process.env.NEXT_PUBLIC_BUILD}>
+        {/* every game, grouped by category: one click from any page to any game, for players and search engines */}
+        <nav className={s.footerGames} aria-label={t.search.games}>
+          {FOOTER_GROUPS.map((group) => (
+            <div key={group.join("-")} className={s.footerCol}>
+              {group.map((cat) => (
+                <div key={cat}>
+                  <h2 className={s.footerHead}>{categoryNames[cat][locale]}</h2>
+                  <ul>
+                    {games
+                      .filter((g) => g.category === cat)
+                      .map((g) => (
+                        <li key={g.id}>
+                          <Link href={localePath(locale, `${gamesSegment[locale]}/${g.slug[locale]}/`)}>{g.name[locale]}</Link>
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ))}
+        </nav>
         <div className={s.footerInner}>
           <div>
             <span className={s.wordmark}>gamelake</span>
             <p className={s.muted}>{t.tagline}</p>
           </div>
           <nav className={s.footerNav} aria-label="Footer">
+            <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
+            <Link href={localePath(locale, "me/")}>{t.nav.myGames}</Link>
             {hasGuides(locale) && (
               <Link href={guidesIndexPath(locale)}>
                 {guideStrings[locale].guides}
