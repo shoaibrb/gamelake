@@ -17,6 +17,11 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import ms from "../minesweeper/minesweeper.module.css";
 import sh from "../shared/shell.module.css";
 import {
@@ -33,6 +38,7 @@ import {
   TILES,
   type Level,
   type Move,
+  type Placed,
   type Result,
   type State,
 } from "./engine";
@@ -60,6 +66,47 @@ type Lesson = {
   bone?: boolean;
 };
 type Fresh = { t: number; by: 0 | 1; key: number };
+
+/** What the table server sends this seat (tables/src/plugins/dominoes.ts): the other hand and the boneyard only as counts. */
+type OnlineG = {
+  hand: number[];
+  opp: number;
+  bone: number;
+  center: number | null;
+  cl: number;
+  cr: number;
+  L: Placed[];
+  R: Placed[];
+  turn: 0 | 1;
+  opening: number | null;
+  drew: number;
+  score: [number, number];
+  deal: number;
+  target: number;
+  phase: "play" | "between";
+  ready: [boolean, boolean];
+  last: { t: number; by: 0 | 1 } | null;
+  passed: number[];
+  recap: { r: Result; hands: [number[], number[]] } | null;
+};
+/** An empty table: while choosing how to play online or waiting for someone. */
+const BLANK: State = {
+  hands: [[], []],
+  bone: [],
+  center: null,
+  cl: 0,
+  cr: 0,
+  L: [],
+  R: [],
+  turn: 0,
+  passes: 0,
+  block: false,
+  opening: -1,
+  lack: [0, 0],
+  lackEnds: [null, null],
+  drew: 0,
+  over: null,
+};
 type RoundEnd = {
   r: Result;
   state: State;
@@ -70,10 +117,15 @@ export function Dominoes({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = dominoStrings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const [mode, setMode] = useState<Level>("easy");
+  const [online, setOnline] = useState(false);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [block, setBlock] = useState(false);
   // a fixed deal for the server render (so hydration matches); the real one is dealt on mount
-  const [st, setSt] = useState<State>(() => sortHand(deal(false, () => 0.5)));
+  const [localSt, setSt] = useState<State>(() => sortHand(deal(false, () => 0.5)));
   const [score, setScore] = useState<[number, number]>([0, 0]);
   const [round, setRound] = useState(1);
   const [roundEnd, setRoundEnd] = useState<RoundEnd | null>(null);
@@ -136,6 +188,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
       timers.current.forEach(clearTimeout);
       timers.current = [];
       const n = sortHand(deal(b));
+      setOnline(false);
       setMode(m);
       setBlock(b);
       setSt(n);
@@ -164,6 +217,12 @@ export function Dominoes({ locale }: { locale: Locale }) {
     }
     newMatch("easy", b);
     setReady(true);
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      goOnline();
+      void table.join(code.toUpperCase());
+    }
     const t = timers.current;
     return () => t.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -188,6 +247,97 @@ export function Dominoes({ locale }: { locale: Locale }) {
     ro.observe(hd);
     return () => ro.disconnect();
   }, []);
+
+  /* ------------------------------ online ------------------------------ */
+
+  const table = useTable({
+    game: "dominoes",
+    locale,
+    onNoOpponent: () => {
+      newMatch("medium", block);
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const me = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine: me, key: Date.now() });
+      if (!me) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+
+  function goOnline() {
+    gen.current++;
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setOnline(true);
+    setRoundEnd(null);
+    setSel(null);
+    setDrag(null);
+    setFresh(null);
+    setFreshHand(null);
+    setLesson(null);
+    setEnd(null);
+    widthRef.current = undefined;
+    say("idle", o.pickTitle);
+  }
+
+  const tableRound = useOnlineRound({
+    table,
+    locale,
+    game: "dominoes",
+    active: online,
+    profile,
+    setProfile,
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const view = tableRound.view;
+  const og = view?.g as OnlineG | undefined;
+  const live = online && !!view && !!og && table.phase === "live";
+  const me = view?.you ?? 0;
+  /** Seat → this screen's side: 0 is you, 1 is the other player. */
+  const rel = (seat: number): 0 | 1 => (seat === me ? 0 : 1);
+  const them = view ? tableRound.nameOf(1 - me) : "";
+  const oppName = online ? them || "…" : x.hop;
+
+  // the table as this seat sees it, in the engine's shape so the board below draws it unchanged
+  const st: State = !online
+    ? localSt
+    : !live
+      ? BLANK
+      : {
+          ...BLANK,
+          hands: [
+            og.hand.slice().sort((a, b) => b - a),
+            // the other hand is only a count: placeholders for the backs
+            Array.from({ length: og.opp }, (_, i) => 100 + i),
+          ],
+          bone: new Array(og.bone).fill(-1),
+          center: og.center,
+          cl: og.cl,
+          cr: og.cr,
+          L: og.L,
+          R: og.R,
+          turn: rel(og.turn),
+          opening: og.opening ?? -1,
+          drew: og.turn === me ? og.drew : 0,
+        };
+  const onlineRoundEnd: RoundEnd | null =
+    live && og.phase === "between" && og.recap && view.status === "playing"
+      ? {
+          r: {
+            ...og.recap.r,
+            winner: og.recap.r.winner === -1 ? -1 : rel(og.recap.r.winner),
+            pips: [og.recap.r.pips[me], og.recap.r.pips[1 - me]],
+          },
+          state: { ...BLANK, hands: [og.recap.hands[me], og.recap.hands[1 - me]] },
+          score: [og.score[me], og.score[1 - me]],
+        }
+      : null;
+  const re = online ? onlineRoundEnd : roundEnd;
 
   /* ------------------------------ geometry ------------------------------ */
 
@@ -239,7 +389,8 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   /* ------------------------------ flow ------------------------------ */
 
-  const myTurn = ready && !st.over && !roundEnd && !end && st.turn === 0;
+  const myTurn =
+    ready && !st.over && !re && !end && st.turn === 0 && (!online || (tableRound.live && og?.phase === "play"));
   const moves = myTurn ? legal(st, 0) : [];
   const canPlay = new Set(moves.map((m) => m.t));
   const needDraw = myTurn && !moves.length && mustDraw(st);
@@ -309,6 +460,13 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   const doPlay = (m: Move, by: 0 | 1, drew = 0) => {
     unlock();
+    if (online) {
+      // the table checks it and sends the new board back
+      setSel(null);
+      setDrag(null);
+      table.send({ t: "move", m: { play: m } });
+      return;
+    }
     setSel(null);
     setDrag(null);
     setLesson(null);
@@ -347,6 +505,10 @@ export function Dominoes({ locale }: { locale: Locale }) {
   };
 
   const doDraw = (by: 0 | 1) => {
+    if (online) {
+      table.send({ t: "move", m: { draw: true } });
+      return;
+    }
     const n = draw(st);
     const t = n.hands[by][n.hands[by].length - 1];
     if (by === 0) {
@@ -364,7 +526,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   // Hop's turn: play, or draw one tile at a time, or pass
   useEffect(() => {
-    if (!ready || st.over || roundEnd || end || st.turn !== 1) return;
+    if (online || !ready || st.over || roundEnd || end || st.turn !== 1) return;
     const ms0 = st.drew ? 420 : st.center === null ? 1100 : 800;
     const id = setTimeout(() => {
       const m = botMove(st, mode);
@@ -382,7 +544,8 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   // you can't play and there's nothing to draw: pass for you
   useEffect(() => {
-    if (!myTurn || moves.length || mustDraw(st)) return;
+    // online the table passes for whoever is stuck
+    if (online || !myTurn || moves.length || mustDraw(st)) return;
     if (st.center === null) return;
     say("think", x.youPass);
     const id = setTimeout(() => commit(pass(st)), 1300);
@@ -395,8 +558,95 @@ export function Dominoes({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [needDraw]);
 
+  // online: a tile went down (either side): land it with a snap and a ripple
+  const placedCount = st.L.length + st.R.length + (st.center !== null ? 1 : 0);
+  useEffect(() => {
+    if (!live || !og.last || placedCount === 0) return;
+    const by = rel(og.last.by);
+    const t = og.last.t;
+    freshKey.current++;
+    setFresh({ t, by, key: freshKey.current });
+    setFreshHand(null);
+    sfx.snap();
+    haptic(10);
+    later(() => {
+      const b = layout(st, widthRef.current ?? f.width).find((q) => q.t === t);
+      if (!b) return;
+      const pt = centerOf(b);
+      if (isDouble(t)) particles.current?.burst(pt.x, pt.y);
+      else particles.current?.ripple(pt.x, pt.y, 34, by === 0 ? "#C8F53B" : "#FFB36B");
+    }, 260);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, placedCount, view?.round, og?.deal]);
+
+  // online: a new deal re-fits the table; a tile you drew lifts up in your hand
+  const prevHand = useRef<number[]>([]);
+  useEffect(() => {
+    if (!live) return;
+    const h = og.hand;
+    const prev = prevHand.current;
+    prevHand.current = h;
+    if (og.phase === "play" && og.turn === me && og.drew > 0 && h.length === prev.length + 1) {
+      const t = h.find((q) => !prev.includes(q));
+      if (t !== undefined) {
+        setFreshHand(t);
+        sfx.pop(3);
+        haptic(8);
+      }
+    } else if (og.turn !== me && og.drew > 0) sfx.pop(6);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, og?.hand?.length, og?.drew]);
+  useEffect(() => {
+    widthRef.current = undefined;
+    setFresh(null);
+    setFreshHand(null);
+    setSel(null);
+  }, [og?.deal, view?.round]);
+
+  // online: Hop narrates the table
+  const announced = useRef("");
+  useEffect(() => {
+    if (!live || view.status !== "playing") return;
+    if (og.phase === "between") {
+      const r = og.recap?.r;
+      const first = announced.current !== `${view.round}:${og.deal}`;
+      announced.current = `${view.round}:${og.deal}`;
+      if (og.ready[me]) say("think", x.waitNext(them));
+      else if (!r || r.winner === -1) say("think", x.roundTie);
+      else if (r.winner === me) {
+        if (first) {
+          sfx.win();
+          haptic([20, 40, 20]);
+        }
+        say("happy", x.roundWon);
+      } else {
+        if (first) sfx.unflag();
+        say("think", x.theyWinRound(them));
+      }
+      return;
+    }
+    const mine = og.turn === me;
+    const lastPass = og.passed[og.passed.length - 1];
+    if (og.center === null) {
+      if (mine && og.opening !== null) say("idle", x.youLead(name(og.opening)));
+      else say("think", x.theyLead(them));
+    } else if (mine) {
+      if (lastPass !== undefined && lastPass !== me) say("think", x.theyPass(them));
+      else if (og.opp === 1) say("nervous", x.theyLast(them));
+      else if (!legal(st, 0).length && og.bone > 0) say("think", x.mustDraw);
+      else say("idle", v.yourTurn);
+    } else if (lastPass === me) say("think", x.youPass);
+    else if (og.drew > 0) say("think", x.theyDrew(them, og.drew));
+    else say("think", o.theirTurn(them));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [live, view?.status, og?.phase, og?.turn, og?.drew, og?.deal, placedCount, og?.passed?.length, og?.ready?.join()]);
+
   const nextRound = () => {
     unlock();
+    if (online) {
+      table.send({ t: "move", m: { next: true } });
+      return;
+    }
     const n = sortHand(deal(block));
     setRoundEnd(null);
     setRound((r) => r + 1);
@@ -490,7 +740,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
 
   const useTeach = () => {
     unlock();
-    if (!myTurn) return;
+    if (!myTurn || online) return;
     const l = teach({ ...st, turn: 0 });
     if (!l) return;
     let text: string;
@@ -552,24 +802,43 @@ export function Dominoes({ locale }: { locale: Locale }) {
   );
 
   const ghosts: Move[] = sel !== null ? options(sel) : [];
-  const target = targetFor(mode);
-  const turnLabel =
-    st.over || roundEnd || end ? "—" : st.turn === 0 ? v.yourTurn : v.hopTurn;
+  const target = online ? (og?.target ?? 100) : targetFor(mode);
+  const shownScore: [number, number] = online ? (live ? [og.score[me], og.score[1 - me]] : [0, 0]) : score;
+  const turnLabel = online
+    ? live && view.status === "playing" && og.phase === "play"
+      ? st.turn === 0
+        ? v.yourTurn
+        : o.theirTurn(them)
+      : "—"
+    : st.over || roundEnd || end
+      ? "—"
+      : st.turn === 0
+        ? v.yourTurn
+        : v.hopTurn;
   const e = ends(st);
 
   const modes: { id: Level; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: Level; label: string }[]),
   ];
+  const deal_ = online ? (og?.deal ?? 1) : round;
+  const waitingNext = live && og.phase === "between" && og.ready[me];
 
   return (
     <GameShell
       locale={locale}
       scene="mahjong"
       modes={modes}
-      mode={mode}
-      onMode={(m) => newMatch(m as Level, block)}
+      mode={online ? "online" : mode}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") {
+          table.setProblem(null);
+          goOnline();
+        } else newMatch(m as Level, block);
+      }}
       stats={
         <>
           <span className={sh.turn}>
@@ -578,9 +847,9 @@ export function Dominoes({ locale }: { locale: Locale }) {
             />
             {turnLabel}
           </span>
-          <Stat label={`${x.you} / ${x.hop} · ${x.target(target)}`}>
+          <Stat label={`${x.you} / ${oppName} · ${x.target(target)}`}>
             <span className={sh.score3}>
-              <b>{score[0]}</b>–<b>{score[1]}</b>
+              <b>{shownScore[0]}</b>–<b>{shownScore[1]}</b>
             </span>
             <small className={s.toGo}>/{target}</small>
           </Stat>
@@ -595,41 +864,46 @@ export function Dominoes({ locale }: { locale: Locale }) {
       help={x.help}
       lesson={lesson?.text}
       overlay={
-        roundEnd && (
-          <div className={ms.end} role="dialog" aria-label={x.round(round)}>
+        online && table.phase !== "live" && !end ? (
+          <OnlineOverlay table={table} locale={locale} game="dominoes" />
+        ) : (
+          re && (
+          <div className={ms.end} role="dialog" aria-label={x.round(deal_)}>
             <div
               className={`${ms.card} ${s.roundCard}`}
-              data-result={roundEnd.r.winner === 0 ? "won" : "lost"}
+              data-result={re.r.winner === 0 ? "won" : "lost"}
             >
-              <small className={s.kicker}>{x.round(round)}</small>
+              <small className={s.kicker}>{x.round(deal_)}</small>
               <h2 className={s.roundTitle}>
-                {roundEnd.r.winner === 0
+                {re.r.winner === 0
                   ? x.roundWon
-                  : roundEnd.r.winner === 1
-                    ? x.roundLost
+                  : re.r.winner === 1
+                    ? online
+                      ? x.theyWinRound(oppName)
+                      : x.roundLost
                     : x.roundTie}
               </h2>
               <p className={ms.endBody}>
-                {roundEnd.r.reason === "domino"
-                  ? `${x.domino} ${x.leftWith(roundEnd.r.winner === 0, roundEnd.r.pts)}`
-                  : `${x.blocked} ${x.pipsCompare(roundEnd.r.pips[0], roundEnd.r.pips[1])}`}
+                {re.r.reason === "domino"
+                  ? `${x.domino} ${online && re.r.winner === 0 ? x.theyLeftWith(oppName, re.r.pts) : x.leftWith(re.r.winner === 0, re.r.pts)}`
+                  : `${x.blocked} ${online ? x.pipsVs(oppName, re.r.pips[0], re.r.pips[1]) : x.pipsCompare(re.r.pips[0], re.r.pips[1])}`}
               </p>
-              {roundEnd.r.winner >= 0 && (
+              {re.r.winner >= 0 && (
                 <p className={s.gain}>
                   {x.gain(
-                    roundEnd.r.winner === 0 ? x.you : x.hop,
-                    roundEnd.r.pts,
+                    re.r.winner === 0 ? x.you : oppName,
+                    re.r.pts,
                   )}
                 </p>
               )}
-              {roundEnd.state.hands[1].length > 0 && (
+              {re.state.hands[1].length > 0 && (
                 <div
                   className={s.reveal}
-                  aria-label={x.hopHand(roundEnd.state.hands[1].length)}
+                  aria-label={online ? x.theirHand(oppName, re.state.hands[1].length) : x.hopHand(re.state.hands[1].length)}
                 >
-                  <span>{x.hop}</span>
+                  <span>{oppName}</span>
                   <div>
-                    {roundEnd.state.hands[1].map((t) => (
+                    {re.state.hands[1].map((t) => (
                       <Tile
                         key={t}
                         a={TILES[t][0]}
@@ -641,11 +915,11 @@ export function Dominoes({ locale }: { locale: Locale }) {
                   </div>
                 </div>
               )}
-              {roundEnd.state.hands[0].length > 0 && (
+              {re.state.hands[0].length > 0 && (
                 <div className={s.reveal}>
                   <span>{x.you}</span>
                   <div>
-                    {roundEnd.state.hands[0].map((t) => (
+                    {re.state.hands[0].map((t) => (
                       <Tile
                         key={t}
                         a={TILES[t][0]}
@@ -660,16 +934,16 @@ export function Dominoes({ locale }: { locale: Locale }) {
               <div className={s.bars}>
                 {([0, 1] as const).map((p) => (
                   <div key={p} className={s.bar}>
-                    <span>{p === 0 ? x.you : x.hop}</span>
+                    <span>{p === 0 ? x.you : oppName}</span>
                     <span className={s.track}>
                       <span
                         className={p === 0 ? s.fillYou : s.fillHop}
                         style={{
-                          width: `${Math.min(100, (roundEnd.score[p] / target) * 100)}%`,
+                          width: `${Math.min(100, (re.score[p] / target) * 100)}%`,
                         }}
                       />
                     </span>
-                    <b>{roundEnd.score[p]}</b>
+                    <b>{re.score[p]}</b>
                   </div>
                 ))}
                 <small>{x.target(target)}</small>
@@ -678,15 +952,20 @@ export function Dominoes({ locale }: { locale: Locale }) {
                 type="button"
                 className={ms.play}
                 onClick={nextRound}
+                disabled={waitingNext}
                 autoFocus
               >
-                {x.nextRound}
+                {waitingNext ? x.waitNext(oppName) : x.nextRound}
               </button>
             </div>
           </div>
         )
+        )
       }
       below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FFB36B"]} />
+        ) : (
         <div className={sh.controls}>
           <button
             type="button"
@@ -726,13 +1005,14 @@ export function Dominoes({ locale }: { locale: Locale }) {
             {c.newGame}
           </button>
         </div>
+        )
       }
     >
       <div className={s.game}>
         <div className={s.topRow}>
           <div
             className={s.hopHand}
-            aria-label={x.hopHand(st.hands[1].length)}
+            aria-label={online ? x.theirHand(oppName, st.hands[1].length) : x.hopHand(st.hands[1].length)}
             role="img"
           >
             <div className={s.backs}>
@@ -890,6 +1170,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
           })}
         </div>
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

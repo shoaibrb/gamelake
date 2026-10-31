@@ -55,12 +55,13 @@ function shuffle<T>(a: T[], rnd: () => number) {
 }
 
 /** Who holds the opening tile: the highest double, or else the heaviest tile. */
-function opener(hands: [number[], number[]]) {
+function opener(hands: [number[], number[]], only?: 0 | 1) {
   let best = -1;
   let who: 0 | 1 = 0;
   let score = -1;
   hands.forEach((h, p) =>
     h.forEach((t) => {
+      if (only !== undefined && p !== only) return;
       const s = isDouble(t) ? 100 + TILES[t][0] : pips(t) * 10 + TILES[t][0];
       if (s > score) {
         score = s;
@@ -72,13 +73,14 @@ function opener(hands: [number[], number[]]) {
   return { t: best, who };
 }
 
-export function deal(block: boolean, rnd: () => number = Math.random): State {
+/** A new round. With `leader`, that player opens (with the best tile in their own hand) instead of whoever holds the highest double. */
+export function deal(block: boolean, rnd: () => number = Math.random, leader?: 0 | 1): State {
   const all = shuffle(
     TILES.map((_, i) => i),
     rnd,
   );
   const hands: [number[], number[]] = [all.slice(0, 7), all.slice(7, 14)];
-  const o = opener(hands);
+  const o = opener(hands, leader);
   return {
     hands,
     bone: block ? [] : all.slice(14),

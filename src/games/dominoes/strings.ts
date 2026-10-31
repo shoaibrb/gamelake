@@ -55,6 +55,18 @@ export type DominoStrings = {
   rounds: string;
   points: string;
   teach: Teach;
+  /* online: the other seat is a person, named */
+  theirHand: (name: string, n: number) => string;
+  youLead: (tile: string) => string;
+  theyLead: (name: string) => string;
+  theyDrew: (name: string, n: number) => string;
+  theyPass: (name: string) => string;
+  theyLast: (name: string) => string;
+  theyWinRound: (name: string) => string;
+  /** "Sam was left holding 23 pips." */
+  theyLeftWith: (name: string, n: number) => string;
+  pipsVs: (name: string, you: number, them: number) => string;
+  waitNext: (name: string) => string;
 };
 
 export const dominoStrings: Record<Locale, DominoStrings> = {
@@ -125,6 +137,16 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `None of your tiles has a ${a} or a ${b}, and there's nothing left to draw, so you pass.`,
     },
+    theirHand: (who, n) => `${who} has ${n} tile${n === 1 ? "" : "s"}`,
+    youLead: (t) => `Your lead! Start with your ${t}.`,
+    theyLead: (who) => `${who} leads this round…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} had to draw a tile.` : `${who} had to draw ${n} tiles!`),
+    theyPass: (who) => `${who} can't play and passes. Your turn!`,
+    theyLast: (who) => `${who} has one tile left… watch out!`,
+    theyWinRound: (who) => `${who} wins the round`,
+    theyLeftWith: (who, n) => `${who} was left holding ${n} pips.`,
+    pipsVs: (who, y, t) => `Pips left: you ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Waiting for ${who}…`,
   },
   es: {
     help: "Toca una ficha levantada para jugarla (o arrástrala a un extremo). Debe coincidir con el número de un extremo abierto. Quien se queda sin fichas gana la ronda y suma los puntos que le quedan al rival.",
@@ -193,6 +215,16 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `Ninguna de tus fichas tiene ${a} ni ${b} y el pozo está vacío, así que pasas.`,
     },
+    theirHand: (who, n) => `${who} tiene ${n} ficha${n === 1 ? "" : "s"}`,
+    youLead: (t) => `¡Sales tú! Empieza con tu ${t}.`,
+    theyLead: (who) => `En esta ronda sale ${who}…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} tuvo que robar una ficha.` : `¡${who} tuvo que robar ${n} fichas!`),
+    theyPass: (who) => `${who} no puede jugar y pasa. ¡Te toca!`,
+    theyLast: (who) => `A ${who} le queda una ficha… ¡ojo!`,
+    theyWinRound: (who) => `${who} gana la ronda`,
+    theyLeftWith: (who, n) => `A ${who} le quedaron ${n} puntos.`,
+    pipsVs: (who, y, t) => `Puntos en mano: tú ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Esperando a ${who}…`,
   },
   pt: {
     help: "Toque numa peça levantada para jogá-la (ou arraste até uma ponta). Ela precisa combinar com o número de uma ponta. Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do outro.",
@@ -260,6 +292,16 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `Nenhuma peça sua tem ${a} ou ${b} e o monte acabou, então você passa.`,
     },
+    theirHand: (who, n) => `${who} tem ${n} peça${n === 1 ? "" : "s"}`,
+    youLead: (t) => `Você abre! Comece com a sua ${t}.`,
+    theyLead: (who) => `Nesta rodada quem abre é ${who}…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} teve que comprar uma peça.` : `${who} teve que comprar ${n} peças!`),
+    theyPass: (who) => `${who} não tem jogo e passa. Sua vez!`,
+    theyLast: (who) => `${who} só tem uma peça… cuidado!`,
+    theyWinRound: (who) => `${who} vence a rodada`,
+    theyLeftWith: (who, n) => `${who} ficou com ${n} pontos na mão.`,
+    pipsVs: (who, y, t) => `Pontos na mão: você ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Esperando ${who}…`,
   },
   tr: {
     help: "Oynamak için yükselen bir taşa dokun (ya da bir uca sürükle). Taş, açık uçlardan birindeki sayıya uymalı. Elini ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır.",
@@ -325,6 +367,16 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `Hiçbir taşında ${a} ya da ${b} yok ve pazar boş, o yüzden pas geçiyorsun.`,
     },
+    theirHand: (who, n) => `${who} elinde ${n} taş var`,
+    youLead: (t) => `Bu el sen açıyorsun! ${t} ile başla.`,
+    theyLead: (who) => `Bu eli ${who} açıyor…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} bir taş çekmek zorunda kaldı.` : `${who} ${n} taş çekmek zorunda kaldı!`),
+    theyPass: (who) => `${who} oynayamıyor, pas geçti. Sıra sende!`,
+    theyLast: (who) => `${who} elinde tek taş kaldı… dikkat!`,
+    theyWinRound: (who) => `Eli ${who} kazandı`,
+    theyLeftWith: (who, n) => `${who} elinde ${n} puan kaldı.`,
+    pipsVs: (who, y, t) => `Eldeki puanlar: sen ${y}, ${who} ${t}.`,
+    waitNext: (who) => `${who} bekleniyor…`,
   },
   fr: {
     help: "Touchez un domino surélevé pour le jouer (ou faites-le glisser vers un bout). Il doit correspondre au chiffre d'un bout libre. Le premier à vider sa main gagne la manche et marque les points restés chez l'autre.",
@@ -394,6 +446,16 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `Aucun de vos dominos n'a de ${a} ni de ${b} et la pioche est vide : vous passez.`,
     },
+    theirHand: (who, n) => `${who} a ${n} domino${n === 1 ? "" : "s"}`,
+    youLead: (t) => `À vous d'ouvrir ! Commencez avec votre ${t}.`,
+    theyLead: (who) => `${who} ouvre cette manche…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} a dû piocher un domino.` : `${who} a dû piocher ${n} dominos !`),
+    theyPass: (who) => `${who} ne peut pas jouer et passe. À vous !`,
+    theyLast: (who) => `Il ne reste qu'un domino à ${who}… attention !`,
+    theyWinRound: (who) => `${who} gagne la manche`,
+    theyLeftWith: (who, n) => `Il restait ${n} points à ${who}.`,
+    pipsVs: (who, y, t) => `Points en main : vous ${y}, ${who} ${t}.`,
+    waitNext: (who) => `On attend ${who}…`,
   },
   de: {
     help: "Tippe einen angehobenen Stein an, um ihn zu legen (oder zieh ihn an ein Ende). Er muss zur Zahl an einem offenen Ende passen. Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen, die der andere noch hält.",
@@ -462,5 +524,15 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       pass: (a, b) =>
         `Keiner deiner Steine hat eine ${a} oder ${b}, und der Talon ist leer: du passt.`,
     },
+    theirHand: (who, n) => `${who} hat ${n} Stein${n === 1 ? "" : "e"}`,
+    youLead: (t) => `Du fängst an! Leg deinen ${t}.`,
+    theyLead: (who) => `Diese Runde fängt ${who} an…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} musste einen Stein ziehen.` : `${who} musste ${n} Steine ziehen!`),
+    theyPass: (who) => `${who} kann nicht legen und passt. Du bist dran!`,
+    theyLast: (who) => `${who} hat nur noch einen Stein… Achtung!`,
+    theyWinRound: (who) => `${who} gewinnt die Runde`,
+    theyLeftWith: (who, n) => `${who} blieb auf ${n} Augen sitzen.`,
+    pipsVs: (who, y, t) => `Augen übrig: du ${y}, ${who} ${t}.`,
+    waitNext: (who) => `Warte auf ${who}…`,
   },
 };
