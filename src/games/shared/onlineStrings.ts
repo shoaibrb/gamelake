@@ -51,6 +51,7 @@ export type OnlineStrings = {
   youSolved: (time: string) => string;
   theySolved: (name: string, time: string) => string;
   raceBody: string;
+  playBody: string;
   // bigger tables and score races
   seatsTitle: string;
   players: (n: number) => string;
@@ -116,6 +117,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Check",
     youSolved: (t) => `You finished first in ${t}!`,
     theySolved: (n, t) => `${n} finished first in ${t}.`,
+    playBody: "Good game! Another round?",
     raceBody: "Fast fingers, sharp mind. Race again?",
     seatsTitle: "How many players?",
     players: (n) => `${n} players`,
@@ -179,6 +181,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Comprobar",
     youSolved: (t) => `¡Terminaste primero en ${t}!`,
     theySolved: (n, t) => `${n} terminó primero en ${t}.`,
+    playBody: "¡Buena partida! ¿Otra ronda?",
     raceBody: "Dedos rápidos, mente ágil. ¿Otra carrera?",
     seatsTitle: "¿Cuántos jugadores?",
     players: (n) => `${n} jugadores`,
@@ -242,6 +245,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Conferir",
     youSolved: (t) => `Você terminou primeiro em ${t}!`,
     theySolved: (n, t) => `${n} terminou primeiro em ${t}.`,
+    playBody: "Boa partida! Mais uma rodada?",
     raceBody: "Dedos rápidos, mente afiada. Outra corrida?",
     seatsTitle: "Quantos jogadores?",
     players: (n) => `${n} jogadores`,
@@ -305,6 +309,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Kontrol et",
     youSolved: (t) => `İlk sen bitirdin: ${t}!`,
     theySolved: (n, t) => `İlk ${n} bitirdi: ${t}.`,
+    playBody: "İyi oyundu! Bir el daha?",
     raceBody: "Hızlı parmaklar, keskin zihin. Bir yarış daha?",
     seatsTitle: "Kaç oyuncu?",
     players: (n) => `${n} oyuncu`,
@@ -368,6 +373,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Vérifier",
     youSolved: (t) => `Vous avez fini le premier en ${t} !`,
     theySolved: (n, t) => `${n} a fini le premier en ${t}.`,
+    playBody: "Belle partie ! On en refait une ?",
     raceBody: "Doigts rapides, esprit vif. Une autre course ?",
     seatsTitle: "Combien de joueurs ?",
     players: (n) => `${n} joueurs`,
@@ -431,6 +437,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     check: "Prüfen",
     youSolved: (t) => `Du warst zuerst fertig: ${t}!`,
     theySolved: (n, t) => `${n} war zuerst fertig: ${t}.`,
+    playBody: "Gutes Spiel! Noch eine Runde?",
     raceBody: "Schnelle Finger, kluger Kopf. Noch ein Wettlauf?",
     seatsTitle: "Wie viele Spieler?",
     players: (n) => `${n} Spieler`,

@@ -104,7 +104,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
         setEnd({
           result,
           title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || o.tableScore,
-          body: why || o.raceBody,
+          body: why || (race ? o.raceBody : o.playBody),
           cells,
           xp: r.xp,
           hats: r.hats,

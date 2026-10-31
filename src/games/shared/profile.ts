@@ -249,7 +249,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
     }
     const bump = (k: string) => (p.counts = { ...p.counts, [k]: (p.counts[k] ?? 0) + 1 });
     if (mode === "hard" || mode === "expert") bump("hard");
-    if (VS.has(game) && mode !== "2p") bump("vs");
+    if (VS.has(game) && mode !== "2p" && mode !== "online") bump("vs");
     if (classicOn(game)) bump("classic");
     if (game === "solitaire" && r.secs && r.secs < 180) bump("solFast");
   } else {
