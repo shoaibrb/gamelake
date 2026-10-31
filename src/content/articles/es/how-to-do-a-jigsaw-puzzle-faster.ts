@@ -188,7 +188,11 @@ const article: TranslatedArticle = {
       "Sí. Los rompecabezas de GameLake son gratis en el navegador del móvil, la tableta o el ordenador, de 12 a 63 piezas, con un rompecabezas Diario nuevo cada día.",
     ],
   ],
-  related: ["sudoku-when-stuck", "how-to-win-solitaire", "block-puzzle-tips"],
+  related: [
+    "how-to-do-a-jigsaw-puzzle",
+    "sudoku-when-stuck",
+    "block-puzzle-tips",
+  ],
 };
 
 export default article;
