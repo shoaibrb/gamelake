@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type { Locale } from "@/lib/i18n";
 import type { EndCard } from "./GameShell";
 import type { Mood } from "./Mascot";
+import { vsStrings } from "./gameStrings";
 import { fmtTime, onlineStrings } from "./onlineStrings";
 import type { Profile } from "./profile";
 import { haptic, sfx } from "./sfx";
@@ -88,7 +89,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
       sfx.boom();
       haptic([60, 40, 120]);
       say("win", why || o.theyWin(wname));
-    } else say("think", why || o.tableScore);
+    } else say("think", why || vsStrings[locale].draw);
 
     const cells: EndCard["cells"] = [
       {
@@ -103,7 +104,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
       () =>
         setEnd({
           result,
-          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || o.tableScore,
+          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || vsStrings[locale].draw,
           body: why || (race ? o.raceBody : o.playBody),
           cells,
           xp: r.xp,

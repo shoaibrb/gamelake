@@ -43,6 +43,7 @@ export const TABLE_GAMES = {
   ludo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 20 },
   watersort: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   jigsaw: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  "2048": { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

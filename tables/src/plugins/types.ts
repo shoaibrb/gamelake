@@ -52,8 +52,9 @@ export interface RacePlugin<Sec = unknown, P = unknown> {
   setup(locale: Locale, rand: Rand): { pub: unknown; secret: Sec };
   /** Initial per-seat race state, if the game keeps one. */
   seat?(secret: Sec): P;
-  /** A message from a player during the race. Return null to ignore it. */
-  act(secret: Sec, mine: P | undefined, d: unknown, locale: Locale): RaceAct<P> | null;
+  /** A message from a player during the race. Return null to ignore it. `ms` is the time since the
+   *  race started, for games that cap how fast a score can grow. */
+  act(secret: Sec, mine: P | undefined, d: unknown, locale: Locale, ms: number): RaceAct<P> | null;
   /** What a seat sees of its own race state (defaults to the state itself). */
   view?(secret: Sec, mine: P): unknown;
   /** What everyone may see once the round is over (e.g. the Word Guess answer). */

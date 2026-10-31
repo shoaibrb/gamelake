@@ -16,10 +16,28 @@ import { canMove, maxTile, move, settle, start, type Dir, type State } from "./e
 import { g2048Strings } from "./strings";
 import s from "./g2048.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 
-type Mode = "easy" | "medium" | "hard" | "daily";
-const SIZE: Record<Mode, number> = { easy: 5, medium: 4, hard: 4, daily: 4 };
-const CAN_UNDO: Record<Mode, boolean> = { easy: true, medium: true, hard: false, daily: false };
+type Mode = "easy" | "medium" | "hard" | "daily" | "race";
+const SIZE: Record<Mode, number> = { easy: 5, medium: 4, hard: 4, daily: 4, race: 4 };
+const CAN_UNDO: Record<Mode, boolean> = { easy: true, medium: true, hard: false, daily: false, race: false };
+/** The race as the table hands it out: one seed for everyone. */
+type RacePub = { seed: number };
+const LETTER: Record<Dir, string> = { up: "u", down: "d", left: "l", right: "r" };
+const DIR_OF: Record<string, Dir> = { u: "up", d: "down", l: "left", r: "right" };
+/** Replay a race's swipes from its seed, the same way the table does. */
+function replay(seed: number, moves: string): State {
+  let st = start(4, seed);
+  for (const ch of moves) {
+    const r = move(st, DIR_OF[ch]);
+    if (r.moved) st = settle(r.s);
+  }
+  return st;
+}
 const SAVE = "gl-2048-save";
 
 type Save = { mode: Mode; day: string | null; state: State; prev: State | null; reached: boolean };
@@ -41,7 +59,16 @@ function store<T>(k: string, v?: T | null): T | null {
 export function G2048({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = g2048Strings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("medium");
+  const race = mode === "race";
+  const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const raceRound = useRef(0);
+  /** Race: every swipe since the start, one letter each, as the table replays them. */
+  const raceMoves = useRef("");
   const [state, setState] = useState<State | null>(null);
   const [prev, setPrev] = useState<State | null>(null);
   const [reached, setReached] = useState(false);
@@ -69,6 +96,21 @@ export function G2048({ locale }: { locale: Locale }) {
 
   const begin = useCallback(
     (m: Mode) => {
+      if (m === "race") {
+        // an empty board until the table hands out the seed; races are never saved
+        setMode("race");
+        setState({ ...start(4, 1), tiles: [] });
+        setPrev(null);
+        setReached(false);
+        setOver(true);
+        setEnd(null);
+        setRaceEnd(null);
+        recorded.current = true;
+        raceRound.current = 0;
+        raceMoves.current = "";
+        say("idle", t.race.intro);
+        return;
+      }
       const seed = m === "daily" ? hashSeed(`2048-${todayKey()}`) : Math.floor(Math.random() * 2 ** 31);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
@@ -77,12 +119,77 @@ export function G2048({ locale }: { locale: Locale }) {
       setReached(false);
       setOver(false);
       setEnd(null);
+      setRaceEnd(null);
       recorded.current = false;
       setBest(store<number>(`gl-2048-best-${m === "daily" ? `daily-${todayKey()}` : m}`) ?? 0);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say],
+    [c, t.hop.start, t.race.intro, say],
   );
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  // ---- race: same seed for both, the table replays every swipe and keeps the score -------------
+  const table = useTable({
+    game: "2048",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "2048",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: setRaceEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  const raceLive = round.live && !counting;
+  // a new race round (or back after a reload): the table's seed, and the swipes it already has
+  useEffect(() => {
+    if (!race || !racePub || !view || view.round === raceRound.current) return;
+    raceRound.current = view.round;
+    const moves = (view.race?.mine as { moves?: string } | undefined)?.moves ?? "";
+    raceMoves.current = moves;
+    const st = replay(racePub.seed, moves);
+    setState(st);
+    setPrev(null);
+    setReached(false);
+    setOver(view.status !== "playing" || !canMove(st));
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  useEffect(() => {
+    if (race && view?.status === "over") setOver(true);
+  }, [race, view?.status]);
+  // left the table (or it closed): back to an empty board for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (wasCounting.current && !counting && race && view?.status === "playing") {
+      say("happy", o.go);
+      sfx.flag();
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go]);
 
   useEffect(() => {
     const p = loadProfile();
@@ -90,7 +197,11 @@ export function G2048({ locale }: { locale: Locale }) {
     setDailyDone(!!store(`gl-2048-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
     const deep = takeDailyLink();
-    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()) && canMove(sv.state)) {
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      begin("race");
+      void table.join(code.toUpperCase());
+    } else if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()) && canMove(sv.state)) {
       setMode(sv.mode);
       day.current = sv.day;
       setState(sv.state);
@@ -102,7 +213,7 @@ export function G2048({ locale }: { locale: Locale }) {
   }, []);
 
   useEffect(() => {
-    if (!state || over) return;
+    if (!state || over || mode === "race") return;
     store<Save>(SAVE, { mode, day: day.current, state, prev, reached });
   }, [state, prev, reached, mode, over]);
 
@@ -157,7 +268,7 @@ export function G2048({ locale }: { locale: Locale }) {
 
   const go = useCallback(
     (dir: Dir) => {
-      if (!state || busy.current || over || end) return;
+      if (!state || busy.current || over || end || (race && !raceLive)) return;
       unlock();
       const r = move(state, dir);
       if (!r.moved) {
@@ -177,6 +288,17 @@ export function G2048({ locale }: { locale: Locale }) {
         const next = settle(r.s);
         setState(next);
         busy.current = false;
+        if (race) {
+          // the table replays the swipes from the seed; its score is the one that counts
+          raceMoves.current += LETTER[dir];
+          table.send({ t: "race", d: { moves: raceMoves.current } });
+          if (!canMove(next)) {
+            setOver(true);
+            sfx.boom();
+            say("lost", o.gameOverWait);
+          } else if (next.tiles.length >= next.n * next.n - 1) say("nervous", t.hop.tight);
+          return;
+        }
         const score = next.score;
         if (score > best) {
           setBest(score);
@@ -204,7 +326,7 @@ export function G2048({ locale }: { locale: Locale }) {
         else if (next.tiles.length >= next.n * next.n - 1) say("nervous", t.hop.tight);
       }, 130);
     },
-    [state, over, end, best, mode, reached, record, gameOver, say, t, c, locale, begin],
+    [state, over, end, best, mode, reached, record, gameOver, say, t, c, locale, begin, race, raceLive, table, o],
   );
 
   // keyboard
@@ -255,7 +377,10 @@ export function G2048({ locale }: { locale: Locale }) {
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
+  const topScore = Math.max(1, ...(view?.race?.scores ?? []).map((x) => x ?? 0));
+  const hideBoard = race && (counting || table.phase !== "live");
 
   return (
     <GameShell
@@ -263,17 +388,23 @@ export function G2048({ locale }: { locale: Locale }) {
       scene="2048"
       modes={modes}
       mode={mode}
-      onMode={(m) => begin(m as Mode)}
+      onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
+        begin(m as Mode);
+      }}
       stats={
         <>
           <Stat label={c.score}>
             <StarIcon />
             <b>{state.score.toLocaleString(locale)}</b>
           </Stat>
-          <Stat label={t.best}>
-            <span aria-hidden="true">🏆</span>
-            <b>{Math.max(best, state.score).toLocaleString(locale)}</b>
-          </Stat>
+          {!race && (
+            <Stat label={t.best}>
+              <span aria-hidden="true">🏆</span>
+              <b>{Math.max(best, state.score).toLocaleString(locale)}</b>
+            </Stat>
+          )}
         </>
       }
       mood={mood}
@@ -281,12 +412,31 @@ export function G2048({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={Math.min(100, Math.round((Math.log2(Math.max(2, maxTile(state))) / 11) * 100))}
-      end={end}
-      help={t.help}
+      progress={
+        race
+          ? Math.round((state.score / topScore) * 100)
+          : Math.min(100, Math.round((Math.log2(Math.max(2, maxTile(state))) / 11) * 100))
+      }
+      end={race ? raceEnd : end}
+      help={race ? t.race.help : t.help}
+      overlay={
+        race && !raceEnd ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="2048" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="2048" />
+          )
+        ) : undefined
+      }
       coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}
       below={
+        race ? (
+          <div className={s.raceBox}>
+            <RaceStrip table={table} locale={locale} />
+            <OnlineBar table={table} locale={locale} showTurn={false} />
+          </div>
+        ) : (
         <div className={sh.controls}>
           {CAN_UNDO[mode] && (
             <button type="button" className={sh.btn} onClick={undo} disabled={!prev || over}>
@@ -297,9 +447,15 @@ export function G2048({ locale }: { locale: Locale }) {
             {c.newGame}
           </button>
         </div>
+        )
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div
+        ref={wrap}
+        className={s.wrap}
+        style={hideBoard ? { filter: "blur(8px)" } : undefined}
+        aria-hidden={hideBoard || undefined}
+      >
         {size.w > 0 && (
           <div
             className={`${s.board} ${classic ? s.classic : ""}`}
@@ -328,6 +484,7 @@ export function G2048({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
+      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

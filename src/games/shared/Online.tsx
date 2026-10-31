@@ -286,7 +286,7 @@ export function RaceStrip({ table, locale }: { table: TableApi; locale: Locale }
   const best = Math.max(1, ...r.scores.map((x) => x ?? 0));
   return (
     <div className={o.raceBars}>
-      {clock.left !== null && (
+      {clock.left !== null && v.status === "playing" && (
         <div className={o.raceClock}>
           <span>{t.timeLeft}</span>
           <b className={clock.left <= 15 ? o.hurry : ""}>{fmtTime(clock.left * 1000)}</b>

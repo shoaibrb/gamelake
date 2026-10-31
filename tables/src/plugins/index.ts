@@ -4,6 +4,7 @@ import { checkers } from "./checkers";
 import { chess } from "./chess";
 import { connect4 } from "./connect4";
 import { crossword } from "./crossword";
+import { g2048 } from "./g2048";
 import { minesweeper } from "./minesweeper";
 import { nonograms } from "./nonograms";
 import { ludo } from "./ludo";
@@ -35,4 +36,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   ludo,
   watersort,
   jigsaw,
+  "2048": g2048,
 };

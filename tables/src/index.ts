@@ -301,6 +301,12 @@ export class Table extends DurableObject<Env> {
 
   /** A human seat dropped out of a game in progress: 2-player games end; bigger tables hand it to Hop. */
   private seatLost(s: State, seat: number, reason: "left" | "timeout") {
+    // score race: a player whose game is already over keeps their score; the others play on
+    const r = s.race;
+    if (r && metaOf(s.game).race === "score" && r.done[seat]) {
+      if (r.done.every((d, i) => d || s.seats[i]?.bot || s.seats[i]?.gone)) this.settleScore(s);
+      return;
+    }
     const humans = s.seats.filter((p, i) => i !== seat && p && !p.bot && !p.gone);
     if (s.size === 2 || humans.length === 0) {
       const others = s.seats.map((_, i) => i).filter((i) => i !== seat);
@@ -341,7 +347,12 @@ export class Table extends DurableObject<Env> {
       case "race": {
         const r = s.race;
         if (meta.kind !== "race" || s.status !== "playing" || !r || Date.now() < r.startsAt || r.done[seat] || r.out?.[seat]) return;
-        const out = this.racePlugin(s).act(r.secret, r.mine[seat] ?? undefined, m.d, s.locale);
+        // the clock has run out but the alarm hasn't fired yet: nothing counts any more
+        if (r.endsAt && Date.now() >= r.endsAt) {
+          this.settleScore(s);
+          break;
+        }
+        const out = this.racePlugin(s).act(r.secret, r.mine[seat] ?? undefined, m.d, s.locale, Date.now() - r.startsAt);
         if (!out) return;
         if (out.mine !== undefined) r.mine[seat] = out.mine;
         if (out.pct !== undefined) r.progress[seat] = Math.max(0, Math.min(100, Math.round(out.pct)));

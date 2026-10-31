@@ -12,11 +12,17 @@ export type G2048Strings = {
   coachTitle: string;
   coach: string[];
   ok: string;
+  /** Race mode (online): both players get the same game for 3 minutes. */
+  race: { intro: string; help: string };
   hop: { start: string; merge: string[]; big: (v: number) => string; tight: string };
 };
 
 export const g2048Strings: Record<Locale, G2048Strings> = {
   en: {
+    race: {
+      intro: "Same tiles for both of you. Best score after 3 minutes wins!",
+      help: "You both get the same tiles for the same swipes. Best score when the clock stops wins. No undo in a race.",
+    },
     help: "Swipe (or use the arrow keys) to slide every tile. Two equal tiles that touch merge into one. Reach 2048!",
     best: "Best",
     undo: "Undo",
@@ -31,6 +37,10 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     hop: { start: "Slide the tiles and merge the twins!", merge: ["Splish, merged!", "Nice one!", "Ribbit!"], big: (v) => `Whoa, a ${v}!`, tight: "Careful, the pond is getting crowded!" },
   },
   es: {
+    race: {
+      intro: "Las mismas fichas para los dos. ¡Gana la mejor puntuación en 3 minutos!",
+      help: "Los dos recibís las mismas fichas con los mismos movimientos. Gana la mejor puntuación cuando se acaba el tiempo. En la carrera no se puede deshacer.",
+    },
     help: "Desliza (o usa las flechas) para mover todas las fichas. Dos fichas iguales que se tocan se unen en una. ¡Llega a 2048!",
     best: "Récord",
     undo: "Deshacer",
@@ -45,6 +55,10 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     hop: { start: "¡Desliza las fichas y une las gemelas!", merge: ["¡Splash, unidas!", "¡Muy bien!", "¡Croac!"], big: (v) => `¡Uau, un ${v}!`, tight: "¡Cuidado, el estanque se llena!" },
   },
   pt: {
+    race: {
+      intro: "As mesmas peças para os dois. Vence quem fizer mais pontos em 3 minutos!",
+      help: "Vocês recebem as mesmas peças para os mesmos movimentos. Vence a maior pontuação quando o tempo acabar. Na corrida não dá para desfazer.",
+    },
     help: "Deslize (ou use as setas) para mover todas as peças. Duas peças iguais que se encostam viram uma só. Chegue a 2048!",
     best: "Recorde",
     undo: "Desfazer",
@@ -59,6 +73,10 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     hop: { start: "Deslize as peças e junte as gêmeas!", merge: ["Splash, juntou!", "Boa!", "Croac!"], big: (v) => `Uau, um ${v}!`, tight: "Cuidado, a lagoa está lotando!" },
   },
   tr: {
+    race: {
+      intro: "İkiniz için de aynı taşlar. 3 dakikada en yüksek puanı yapan kazanır!",
+      help: "Aynı kaydırmalarda ikinize de aynı taşlar gelir. Süre bittiğinde puanı en yüksek olan kazanır. Yarışta geri alma yok.",
+    },
     help: "Bütün taşları kaydırmak için parmağını kaydır (ya da ok tuşlarını kullan). Dokunan iki eş taş birleşir. 2048'e ulaş!",
     best: "En iyi",
     undo: "Geri al",
@@ -73,6 +91,10 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     hop: { start: "Taşları kaydır, ikizleri birleştir!", merge: ["Şlap, birleşti!", "Güzel!", "Vırak!"], big: (v) => `Vay, bir ${v}!`, tight: "Dikkat, gölet doluyor!" },
   },
   fr: {
+    race: {
+      intro: "Les mêmes tuiles pour vous deux. Le meilleur score en 3 minutes gagne !",
+      help: "Vous recevez les mêmes tuiles pour les mêmes glissements. Le meilleur score à la fin du chrono gagne. Pas d'annulation pendant la course.",
+    },
     help: "Glissez (ou utilisez les flèches) pour déplacer toutes les tuiles. Deux tuiles identiques qui se touchent fusionnent. Atteignez 2048 !",
     best: "Record",
     undo: "Annuler",
@@ -87,6 +109,10 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     hop: { start: "Glissez les tuiles et fusionnez les jumelles !", merge: ["Plouf, fusionnées !", "Bien joué !", "Croâ !"], big: (v) => `Waouh, un ${v} !`, tight: "Attention, la mare se remplit !" },
   },
   de: {
+    race: {
+      intro: "Für euch beide dieselben Steine. Wer nach 3 Minuten die meisten Punkte hat, gewinnt!",
+      help: "Bei gleichen Zügen bekommt ihr dieselben Steine. Wer beim Schlusspfiff die meisten Punkte hat, gewinnt. Im Rennen gibt es kein Rückgängig.",
+    },
     help: "Wische (oder nutze die Pfeiltasten), um alle Steine zu schieben. Zwei gleiche Steine, die sich berühren, verschmelzen. Erreiche 2048!",
     best: "Rekord",
     undo: "Zurück",

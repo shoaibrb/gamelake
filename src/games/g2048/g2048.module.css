@@ -138,3 +138,14 @@
     opacity: 0;
   }
 }
+
+/* race: the score bars and the table bar under the board */
+.raceBox {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
