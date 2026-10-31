@@ -74,6 +74,14 @@ const fr: LegalSet = {
         ],
       },
       {
+        heading: "Si vous nous proposez un jeu",
+        body: [
+          "Quand vous envoyez un jeu depuis la page Développeurs, nous enregistrons votre nom ou celui de votre studio, votre adresse email, le titre, la description, la catégorie et les langues du jeu, les liens que vous indiquez, la langue de la page et la date d'envoi. Nous les utilisons uniquement pour examiner le jeu et vous répondre à son sujet, avec votre accord. Nous ne vous inscrivons à aucune liste de diffusion.",
+          "Nous conservons les envois jusqu'à 12 mois après la fin de l'examen, ou plus longtemps pour les jeux publiés (afin de vous créditer). Écrivez à hello@gamelake.com et nous supprimerons le vôtre plus tôt. Pour limiter le spam, l'adresse IP utilisée pour envoyer le formulaire est conservée dans nos journaux de sécurité 24 heures au maximum.",
+          "Jeux intégrés : quand un jeu GameLake est intégré à un autre site, nous comptons combien de fois il se charge par jour et sur quel site (le nom de domaine uniquement). Les jeux intégrés ne créent pas de profil joueur et n'envoient pas de scores ; la progression reste dans le navigateur.",
+        ],
+      },
+      {
         heading: "Pourquoi nous les utilisons",
         body: [
           "Nous utilisons ces données uniquement pour faire fonctionner les jeux, enregistrer votre progression, afficher les classements, assurer la sécurité du site et comprendre quels jeux plaisent aux joueurs. Notre base légale est la fourniture du service que vous demandez et notre intérêt légitime à le sécuriser et à l'améliorer.",
@@ -142,6 +150,18 @@ const fr: LegalSet = {
         heading: "Notre contenu",
         body: [
           "Les jeux, illustrations, personnages (dont Hop), textes et code de GameLake appartiennent à GameLake. Vous pouvez librement partager des liens et des captures d'écran, mais merci de ne pas copier ni republier les jeux ou les illustrations.",
+        ],
+      },
+      {
+        heading: "Intégrer nos jeux",
+        body: [
+          "Vous pouvez intégrer gratuitement les jeux de GameLake à votre site avec le code du bouton Intégrer ou de la page Développeurs. Laissez le cadre, la barre GameLake et le lien de crédit tels quels : ne les rognez pas, ne les couvrez pas, ne les masquez pas, ne présentez pas les jeux comme les vôtres et ne les intégrez pas sur des sites au contenu illégal, adulte, haineux ou de jeux d'argent. L'intégration ne vous donne aucun autre droit sur les jeux. Nous pouvons arrêter les intégrations qui enfreignent ces règles, et modifier ou retirer des jeux à tout moment.",
+        ],
+      },
+      {
+        heading: "Jeux proposés",
+        body: [
+          "Si vous nous envoyez un jeu, vous gardez vos droits d'auteur. Vous accordez à GameLake une licence gratuite, non exclusive et mondiale pour héberger, adapter, traduire et présenter le jeu avec la marque GameLake, y compris intégré sur d'autres sites, et vous confirmez détenir les droits sur tout ce qu'il contient. En échange, nous vous créditons avec votre nom et un lien sur la page du jeu et dans nos crédits. Nous ne payons pas les jeux proposés et ne sommes pas tenus de publier un jeu. Nous relisons et reconstruisons nous-mêmes les jeux acceptés ; le code envoyé ne tourne jamais sur GameLake sans examen.",
         ],
       },
       {

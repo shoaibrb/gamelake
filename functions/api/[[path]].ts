@@ -81,6 +81,35 @@ const SCHEMA = [
   )`,
 ];
 
+// Games sent in through the developers page, for the owner to review in /admin.
+const DEV_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS game_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    play_url TEXT NOT NULL,
+    source_url TEXT,
+    category TEXT NOT NULL,
+    languages TEXT NOT NULL,
+    locale TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'new',
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS game_submissions_time ON game_submissions(created_at)`,
+  // Embedded games: loads per day, game and host site. Hostnames of websites only, nothing about players.
+  `CREATE TABLE IF NOT EXISTS embed_counters (
+    day TEXT NOT NULL,
+    game TEXT NOT NULL,
+    host TEXT NOT NULL,
+    n INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, game, host)
+  )`,
+];
+const SUBMISSION_CATEGORIES = new Set(["puzzle", "word", "board", "cards", "arcade", "other"]);
+const SUBMISSION_STATUSES = new Set(["new", "reviewing", "accepted", "declined"]);
+
 const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
     endpoint TEXT PRIMARY KEY,
     locale TEXT NOT NULL,
@@ -239,6 +268,35 @@ function cleanUsername(raw: unknown): string | null {
   return /^[A-Za-z0-9_]{3,20}$/.test(u) ? u : null;
 }
 
+/** Free text from a form: NFC, no control characters (newlines kept if `multiline`), trimmed, within limits. */
+function cleanText(raw: unknown, min: number, max: number, multiline = false): string | null {
+  if (typeof raw !== "string") return null;
+  let t = raw.normalize("NFC").replace(/\r\n?/g, "\n");
+  t = multiline ? t.replace(/[^\P{Cc}\n]/gu, "").replace(/\n{3,}/g, "\n\n") : t.replace(/\p{Cc}/gu, " ").replace(/\s+/g, " ");
+  t = t.trim();
+  return t.length >= min && t.length <= max ? t : null;
+}
+function cleanEmail(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const e = raw.trim();
+  return e.length <= 254 && /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[A-Za-z]{2,}$/.test(e) ? e : null;
+}
+/** An https link to a public-looking host, without credentials, at most 300 characters. */
+function cleanHttpsUrl(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const v = raw.trim();
+  if (v.length > 300) return null;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:" || u.username || u.password) return null;
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(u.hostname)) return null;
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+const badField = (field: string) => json({ error: "bad_field", field }, 400);
+
 async function body<T>(req: Request): Promise<Partial<T>> {
   const len = Number(req.headers.get("content-length") ?? 0);
   if (len > 16_384) throw new Error("too large");
@@ -329,7 +387,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA].map((s) => db.prepare(s)));
+    await db.batch([...SCHEMA, PUSH_SCHEMA, ...DEV_SCHEMA].map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -509,6 +567,61 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
           "INSERT INTO counters (day, page, kind, locale, device, n) VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT(day, page, kind, locale, device) DO UPDATE SET n = n + 1",
         )
         .bind(utcDay(), page, kind, locale, device)
+        .run();
+      return json({ ok: true });
+    }
+
+    // ---- developers: game submissions ---------------------------------------
+    if (path === "submissions" && method === "POST") {
+      const b = await body<{
+        name: string; email: string; title: string; description: string; play_url: string; source_url: string;
+        category: string; languages: string[]; rights: boolean; consent: boolean; website: string; locale: string; elapsed: number;
+      }>(req);
+      // bots: a filled-in honeypot or a form sent within 3 seconds gets a polite "ok" and is dropped
+      if ((typeof b.website === "string" && b.website.trim()) || (typeof b.elapsed === "number" && b.elapsed < 3000)) return json({ ok: true });
+      const name = cleanText(b.name, 2, 80);
+      if (!name) return badField("name");
+      const email = cleanEmail(b.email);
+      if (!email) return badField("email");
+      const title = cleanText(b.title, 2, 80);
+      if (!title) return badField("title");
+      const description = cleanText(b.description, 20, 600, true);
+      if (!description) return badField("description");
+      const playUrl = cleanHttpsUrl(b.play_url);
+      if (!playUrl) return badField("play_url");
+      const sourceRaw = typeof b.source_url === "string" ? b.source_url.trim() : "";
+      const sourceUrl = sourceRaw ? cleanHttpsUrl(sourceRaw) : null;
+      if (sourceRaw && !sourceUrl) return badField("source_url");
+      const category = String(b.category ?? "");
+      if (!SUBMISSION_CATEGORIES.has(category)) return badField("category");
+      const langs = Array.isArray(b.languages) ? [...new Set(b.languages.map(String))] : [];
+      if (!langs.length || langs.length > 7 || langs.some((l) => !LOCALES.has(l) && l !== "other")) return badField("languages");
+      if (b.rights !== true) return badField("rights");
+      if (b.consent !== true) return badField("consent");
+      const locale = LOCALES.has(String(b.locale)) ? String(b.locale) : "en";
+      if (!(await allow(db, `submit:${ip}`, 5, 3600)) || !(await allow(db, "submit:all", 300, 86_400))) return fail(429, "slow_down");
+      await db
+        .prepare(
+          "INSERT INTO game_submissions (name, email, title, description, play_url, source_url, category, languages, locale, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(name, email, title, description, playUrl, sourceUrl, category, langs.join(","), locale, now())
+        .run();
+      return json({ ok: true });
+    }
+
+    // ---- developers: embed loads per host site ---------------------------------
+    if (path === "embed" && method === "POST") {
+      const b = await body<{ game: string; host: string }>(req);
+      const game = String(b.game ?? "");
+      const host = String(b.host ?? "").toLowerCase();
+      if (!PAGES.has(game) || game === "home" || game === "me") return fail(400, "bad_event");
+      if (host.length > 253 || !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) return fail(400, "bad_event");
+      const ua = req.headers.get("user-agent") ?? "";
+      if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
+      if (!(await allow(db, `embed:${ip}`, 60, 3600))) return json({ ok: true });
+      await db
+        .prepare("INSERT INTO embed_counters (day, game, host, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, game, host) DO UPDATE SET n = n + 1")
+        .bind(utcDay(), game, host)
         .run();
       return json({ ok: true });
     }
@@ -905,6 +1018,39 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   if (sm && method === "DELETE") {
     await db.prepare("DELETE FROM scores WHERE id = ?").bind(Number(sm[1])).run();
     return json({ ok: true });
+  }
+
+  if (path === "submissions" && method === "GET") {
+    const status = url.searchParams.get("status") ?? "";
+    const where = SUBMISSION_STATUSES.has(status) ? "WHERE status = ?" : "";
+    const rows = await db
+      .prepare(`SELECT * FROM game_submissions ${where} ORDER BY created_at DESC LIMIT 200`)
+      .bind(...(where ? [status] : []))
+      .all();
+    return json({ rows: rows.results ?? [] });
+  }
+  const subm = /^submissions\/(\d+)$/.exec(path);
+  if (subm && method === "PATCH") {
+    const b = await body<{ status: string }>(req);
+    if (!SUBMISSION_STATUSES.has(String(b.status))) return fail(400, "bad_status");
+    await db.prepare("UPDATE game_submissions SET status = ? WHERE id = ?").bind(String(b.status), Number(subm[1])).run();
+    return json({ ok: true });
+  }
+  if (subm && method === "DELETE") {
+    await db.prepare("DELETE FROM game_submissions WHERE id = ?").bind(Number(subm[1])).run();
+    return json({ ok: true });
+  }
+  if (path === "embeds" && method === "GET") {
+    const since = utcDay(Date.now() - 29 * 86_400_000);
+    const hosts = await db
+      .prepare("SELECT host, SUM(n) AS n, COUNT(DISTINCT game) AS games FROM embed_counters WHERE day >= ? GROUP BY host ORDER BY n DESC LIMIT 50")
+      .bind(since)
+      .all<{ host: string; n: number; games: number }>();
+    const perGame = await db
+      .prepare("SELECT game, SUM(n) AS n FROM embed_counters WHERE day >= ? GROUP BY game ORDER BY n DESC")
+      .bind(since)
+      .all<{ game: string; n: number }>();
+    return json({ hosts: hosts.results ?? [], perGame: perGame.results ?? [] });
   }
 
   if (path === "ads" && method === "GET") return json({ ads: await readAds(db), slots: AD_SLOTS });

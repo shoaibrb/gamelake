@@ -1,0 +1,79 @@
+/* A game embedded on another site (/embed/<id>/): the GameLake bar on top, the game under it. */
+.root {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--embed-radius, 12px);
+  /* clip (not hidden) keeps the bar sticky */
+  overflow: clip;
+}
+
+/* The GameLake bar. Not controlled by any option: always shown, always on top. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483000;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px 0 8px;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--line);
+  font: 600 13px/1 var(--font-sans);
+  white-space: nowrap;
+}
+.bar a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.brand svg {
+  flex: none;
+  border-radius: 6px;
+}
+.word {
+  font: 800 15px/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.links {
+  display: inline-flex;
+  gap: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+.links a {
+  color: var(--splash-text);
+}
+.links a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 400px) {
+  .more {
+    display: none;
+  }
+}
+
+.game {
+  flex: 1;
+  position: relative;
+  padding: var(--space-4);
+}
+@media (max-width: 640px) {
+  .game {
+    padding: var(--space-2);
+  }
+}
+.loading {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  color: var(--ink-muted);
+}

@@ -17,6 +17,8 @@ import { CoachHelp, type CoachInfo } from "./Coach";
 import { ClassicSwitch } from "./Classic";
 import { ACH_EVENT, ACHIEVEMENTS } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
+import { embedBarStrings } from "@/lib/developerStrings";
+import { useEmbed } from "./EmbedContext";
 import {
   levelFromXp,
   nextHatGoal,
@@ -336,6 +338,7 @@ export function GameShell(p: Props) {
                   {p.end.primary.label}
                 </button>
               </div>
+              <EmbedEndBrand locale={p.locale} />
             </div>
           </div>
         )}
@@ -429,6 +432,18 @@ export function GameShell(p: Props) {
   );
 }
 
+/** Embedded on another site: the GameLake credit is part of the end card too. Renders nothing on gamelake.com. */
+export function EmbedEndBrand({ locale }: { locale: Locale }) {
+  const embed = useEmbed();
+  if (!embed) return null;
+  const b = embedBarStrings[locale];
+  return (
+    <a className={s.endBrand} href={embed.homeUrl} target="_blank" rel="noopener">
+      <span aria-hidden="true">🐸</span> {b.playedOn} · <b>{b.playMore} ↗</b>
+    </a>
+  );
+}
+
 export function Stat({
   label,
   children,
@@ -487,12 +502,14 @@ function ShareButton({
   modeLabel: string;
 }) {
   const t = chrome(locale);
+  const embed = useEmbed();
   const [copied, setCopied] = useState(false);
   const share = async () => {
     const game =
       document.querySelector("main h1")?.textContent?.trim() ||
       document.title.split("|")[0].trim();
-    const url = `${location.origin}${location.pathname}`;
+    // from an embed, share the game's page on GameLake, not the embed address
+    const url = embed ? embed.gameUrl.split("?")[0] : `${location.origin}${location.pathname}`;
     const stars = end.stars
       ? `${"⭐".repeat(end.stars)} `
       : end.result === "won"

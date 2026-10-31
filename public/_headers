@@ -1,0 +1,17 @@
+# Response headers for static files on Cloudflare Pages.
+# Cloudflare applies every rule that matches a path, in order, and merges them.
+#
+# Every page: only GameLake itself may put it in a frame (clickjacking protection).
+/*
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Embeddable games (/embed/<game>/): any site may frame them, so the two framing
+# headers set above are removed ("!" detaches a header from an earlier rule).
+# Never indexed: these pages only exist to be framed.
+/embed/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex

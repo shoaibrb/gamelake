@@ -1,33 +1,11 @@
 import Link from "next/link";
-import { categoryNames, games, gamesSegment, type Game } from "@/lib/games";
+import { categoryNames, games, gamesSegment, isEmbeddable, type Game } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
-import { Minesweeper } from "@/games/minesweeper/Minesweeper";
-import { Sudoku } from "@/games/sudoku/Sudoku";
-import { WordSearch } from "@/games/wordsearch/WordSearch";
-import { TicTacToe } from "@/games/tictactoe/TicTacToe";
-import { Connect4 } from "@/games/connect4/Connect4";
-import { Snake } from "@/games/snake/Snake";
-import { Chess } from "@/games/chess/Chess";
-import { Checkers } from "@/games/checkers/Checkers";
-import { Dominoes } from "@/games/dominoes/Dominoes";
-import { Crossword } from "@/games/crossword/Crossword";
-import { Solitaire } from "@/games/solitaire/Solitaire";
-import { Spider } from "@/games/spider/Spider";
-import { FreeCell } from "@/games/freecell/FreeCell";
-import { Mahjong } from "@/games/mahjong/Mahjong";
-import { G2048 } from "@/games/g2048/G2048";
-import { BlockPuzzle } from "@/games/blockpuzzle/BlockPuzzle";
-import { Jigsaw } from "@/games/jigsaw/Jigsaw";
-import { Nonograms } from "@/games/nonograms/Nonograms";
-import { Battleship } from "@/games/battleship/Battleship";
-import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
-import { WordGuess } from "@/games/wordguess/WordGuess";
-import { Reversi } from "@/games/reversi/Reversi";
-import { Ludo } from "@/games/ludo/Ludo";
-import { WaterSort } from "@/games/watersort/WaterSort";
 import { GameArt } from "./GameArt";
-import { CoachProvider } from "@/games/shared/Coach";
+import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
+import { EmbedButton } from "./EmbedDialog";
+import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
 import { guideSet } from "@/content/guides";
@@ -130,84 +108,11 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               </svg>
               {t.backToGames}
             </Link>
-            <PlayerFrame locale={locale}>
-              <CoachProvider
-                locale={locale}
-                coach={
-                  guide
-                    ? {
-                        id: game.id,
-                        title: game.name[locale],
-                        kicker: gs.labels.howToPlay.replace(/\?$/, ""),
-                        steps: guide.howTo,
-                      }
-                    : null
-                }
-              >
-                {game.id === "minesweeper" ? (
-                  <Minesweeper locale={locale} />
-                ) : game.id === "sudoku" ? (
-                  <Sudoku locale={locale} />
-                ) : game.id === "wordsearch" ? (
-                  <WordSearch locale={locale} />
-                ) : game.id === "tictactoe" ? (
-                  <TicTacToe locale={locale} />
-                ) : game.id === "connect4" ? (
-                  <Connect4 locale={locale} />
-                ) : game.id === "snake" ? (
-                  <Snake locale={locale} />
-                ) : game.id === "reversi" ? (
-                  <Reversi locale={locale} />
-                ) : game.id === "chess" ? (
-                  <Chess locale={locale} />
-                ) : game.id === "checkers" ? (
-                  <Checkers locale={locale} />
-                ) : game.id === "dominoes" ? (
-                  <Dominoes locale={locale} />
-                ) : game.id === "solitaire" ? (
-                  <Solitaire locale={locale} />
-                ) : game.id === "spider" ? (
-                  <Spider locale={locale} />
-                ) : game.id === "freecell" ? (
-                  <FreeCell locale={locale} />
-                ) : game.id === "mahjong" ? (
-                  <Mahjong locale={locale} />
-                ) : game.id === "jigsaw" ? (
-                  <Jigsaw locale={locale} />
-                ) : game.id === "2048" ? (
-                  <G2048 locale={locale} />
-                ) : game.id === "bubbleshooter" ? (
-                  <BubbleShooter locale={locale} />
-                ) : game.id === "watersort" ? (
-                  <WaterSort locale={locale} />
-                ) : game.id === "blockpuzzle" ? (
-                  <BlockPuzzle locale={locale} />
-                ) : game.id === "nonograms" ? (
-                  <Nonograms locale={locale} />
-                ) : game.id === "battleship" ? (
-                  <Battleship locale={locale} />
-                ) : game.id === "ludo" ? (
-                  <Ludo locale={locale} />
-                ) : game.id === "crossword" ? (
-                  <Crossword locale={locale} />
-                ) : game.id === "wordguess" ? (
-                  <WordGuess locale={locale} />
-                ) : (
-                  <div className={s.stage}>
-                    <div className={s.stageArt}>
-                      <GameArt art={game.art} />
-                    </div>
-                    <div className={s.stageMessage}>
-                      <span className={s.badge}>
-                        {t.comingSoon.toUpperCase()}
-                      </span>
-                      <p style={{ margin: 0, maxWidth: 420 }}>
-                        {t.comingSoonBody}
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </CoachProvider>
+            <PlayerFrame
+              locale={locale}
+              extra={isEmbeddable(game) ? <EmbedButton locale={locale} game={game} variant="icon" /> : null}
+            >
+              <GameBody locale={locale} game={game} />
             </PlayerFrame>
             <div>
               <div className={s.titleRow}>
@@ -219,6 +124,18 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               <p className={s.muted}>
                 {categoryNames[game.category][locale]} · {game.blurb[locale]}
               </p>
+              {game.credit && (
+                <p className={s.muted}>
+                  {creditStrings[locale].madeBy}{" "}
+                  {game.credit.url ? (
+                    <a href={game.credit.url} target="_blank" rel="noopener">
+                      {game.credit.name}
+                    </a>
+                  ) : (
+                    game.credit.name
+                  )}
+                </p>
+              )}
               {guide && <p className={s.intro}>{guide.intro}</p>}
             </div>
             <Leaderboard locale={locale} game={game.id} />

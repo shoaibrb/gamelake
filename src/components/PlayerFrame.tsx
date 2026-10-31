@@ -20,9 +20,12 @@ const LABEL: Record<Locale, [open: string, close: string]> = {
  */
 export function PlayerFrame({
   locale,
+  extra,
   children,
 }: {
   locale: Locale;
+  /** More corner buttons beside full screen (the Embed button), hidden in full screen. */
+  extra?: ReactNode;
   children: ReactNode;
 }) {
   const [full, setFull] = useState(false);
@@ -99,6 +102,7 @@ export function PlayerFrame({
           )}
         </svg>
       </button>
+      {!full && extra}
       {children}
     </div>
   );

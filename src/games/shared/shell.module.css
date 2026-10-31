@@ -208,3 +208,20 @@
     animation: none;
   }
 }
+
+/* Embedded on another site: the GameLake credit at the foot of the end card */
+.endBrand {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.endBrand b {
+  color: var(--splash-text);
+  font-weight: 700;
+}
+.endBrand:hover b {
+  text-decoration: underline;
+}

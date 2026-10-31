@@ -74,6 +74,14 @@ const pt: LegalSet = {
         ],
       },
       {
+        heading: "Se você enviar um jogo",
+        body: [
+          "Quando você envia um jogo pela página Para desenvolvedores, guardamos seu nome ou o nome do seu estúdio, seu email, o nome, a descrição, a categoria e os idiomas do jogo, os links que você informar, o idioma da página e quando você enviou. Usamos isso só para analisar o jogo e responder a você sobre ele, com o seu consentimento. Não colocamos você em nenhuma lista de emails.",
+          "Guardamos os envios por até 12 meses depois de terminar a análise, ou por mais tempo se publicarmos o jogo (para poder dar o crédito). Peça em hello@gamelake.com e apagamos o seu antes. Para conter spam, o endereço IP usado para enviar o formulário fica nos nossos registros de segurança por até 24 horas.",
+          "Jogos incorporados: quando um jogo do GameLake está incorporado em outro site, contamos quantas vezes ele carrega por dia e em qual site (só o nome de domínio). Jogos incorporados não criam perfil de jogador nem enviam pontuações; o progresso fica no navegador.",
+        ],
+      },
+      {
         heading: "Por que usamos esses dados",
         body: [
           "Usamos esses dados apenas para rodar os jogos, salvar seu progresso, exibir os rankings, manter o site seguro e entender de quais jogos as pessoas gostam. Nossa base legal é a prestação do serviço que você solicita e o nosso legítimo interesse em mantê-lo seguro e melhorá-lo.",
@@ -142,6 +150,18 @@ const pt: LegalSet = {
         heading: "Nosso conteúdo",
         body: [
           "Os jogos, a arte, os personagens (incluindo o Hop), os textos e o código do GameLake pertencem ao GameLake. Fique à vontade para compartilhar links e capturas de tela, mas, por favor, não copie nem republique os jogos ou a arte.",
+        ],
+      },
+      {
+        heading: "Incorporar nossos jogos",
+        body: [
+          "Você pode incorporar de graça os jogos próprios do GameLake no seu site, usando o código do botão Incorporar ou da página Para desenvolvedores. Mantenha o quadro, a barra do GameLake e o link de crédito como estão: não corte, cubra, sobreponha nem esconda, não apresente os jogos como seus e não os incorpore em sites com conteúdo ilegal, adulto, de ódio ou de apostas. Incorporar não dá a você nenhum outro direito sobre os jogos. Podemos interromper incorporações que quebrem estas regras e mudar ou tirar jogos do ar a qualquer momento.",
+        ],
+      },
+      {
+        heading: "Envio de jogos",
+        body: [
+          "Se você nos enviar um jogo, os direitos autorais continuam seus. Você dá ao GameLake uma licença gratuita, não exclusiva e mundial para hospedar, adaptar, traduzir e exibir o jogo com a marca GameLake, inclusive incorporado em outros sites, e confirma que tem os direitos de tudo o que há nele. Em troca, damos crédito a você com seu nome e um link na página do jogo e nos nossos créditos. Não pagamos pelos envios nem somos obrigados a publicar nenhum jogo. Nós mesmos revisamos e refazemos os jogos aceitos; o código enviado nunca roda no GameLake sem revisão.",
         ],
       },
       {

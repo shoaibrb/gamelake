@@ -74,6 +74,14 @@ const en: LegalSet = {
         ],
       },
       {
+        heading: "If you submit a game",
+        body: [
+          "When you send a game through the For developers page, we store your name or studio name, your email address, the game's title, description, category and languages, the links you give us, the language of the page and when you sent it. We use this only to review the game and reply to you about it, with your consent. We don't add you to any mailing list.",
+          "We keep submissions for up to 12 months after we've finished reviewing them, or longer for games we publish (so we can credit you). Ask us at hello@gamelake.com and we'll delete yours sooner. To stop spam, the IP address used to send the form is kept in our security records for up to 24 hours.",
+          "Embedded games: when a GameLake game is embedded on another website, we count how many times it loads per day and per website (the site's domain name only). Embedded games don't create a player profile or send scores; progress stays in the browser.",
+        ],
+      },
+      {
         heading: "Why we use it",
         body: [
           "We use this data only to run the games, save your progress, show leaderboards, keep the site secure and understand which games people enjoy. Our legal basis is providing the service you ask for and our legitimate interest in keeping it safe and improving it.",
@@ -142,6 +150,18 @@ const en: LegalSet = {
         heading: "Our content",
         body: [
           "The games, artwork, characters (including Hop), text and code on GameLake belong to GameLake. You're welcome to share links and screenshots, but please don't copy or republish the games or artwork.",
+        ],
+      },
+      {
+        heading: "Embedding our games",
+        body: [
+          "You may embed GameLake's own games on your website for free, using the code from the Embed button or the For developers page. Keep the frame, the GameLake bar and the credit link as they are: don't crop, cover, overlay or hide them, don't present the games as your own, and don't embed them on sites with illegal, adult, hateful or gambling content. Embedding gives you no rights to the games beyond showing them this way. We may stop embeds that break these rules, and change or retire games at any time.",
+        ],
+      },
+      {
+        heading: "Game submissions",
+        body: [
+          "If you send us a game, you keep the copyright. You give GameLake a free, non-exclusive, worldwide licence to host, adapt, translate and show the game with GameLake branding, including in embeds on other sites, and you confirm that you have the rights to everything in it. In return we credit you with your name and a link on the game's page and in our credits. We don't pay for submissions and aren't obliged to publish any game. We review and rebuild accepted games ourselves; submitted code never runs on GameLake unreviewed.",
         ],
       },
       {

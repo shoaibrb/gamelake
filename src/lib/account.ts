@@ -130,8 +130,20 @@ export async function api<T>(
 
 export const isOffline = () => offline;
 
+/**
+ * Embedded on another site: guest-only and local-only. No session is created and
+ * nothing is sent to leaderboards (third-party storage is unreliable in iframes,
+ * and scores from embeds would be easy to fake); saves stay on the device.
+ */
+let embedded = false;
+export function setEmbedded() {
+  embedded = true;
+  offline = true;
+}
+
 /** Make sure this device has a session, creating a silent guest the first time. */
 export async function ensureSession(): Promise<Stored | null> {
+  if (embedded) return null;
   const acc = getAccount();
   if (acc) return acc;
   if (offline) return null;
@@ -163,7 +175,7 @@ export function afterGame(
     ? (difficulty.split("-", 2) as [string, string])
     : ["minesweeper", difficulty];
   track(game, "finish");
-  if (!boardGames.has(game) || mode === "2p") return;
+  if (embedded || !boardGames.has(game) || mode === "2p") return;
   const item: Pending = {
     game,
     mode: r.daily ? "daily" : mode,
