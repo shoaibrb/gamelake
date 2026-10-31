@@ -10,6 +10,7 @@ import {
   type PointerEvent as RPointerEvent,
 } from "react";
 import type { Locale } from "@/lib/i18n";
+import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
@@ -338,6 +339,8 @@ export function Dominoes({ locale }: { locale: Locale }) {
         }
       : null;
   const re = online ? onlineRoundEnd : roundEnd;
+  // keyed by the deal, so a recomputed round summary doesn't undo peeking
+  const [peekRound, setPeekRound] = useEndPeek(re ? (online ? (og?.deal ?? 1) : round) : null);
 
   /* ------------------------------ geometry ------------------------------ */
 
@@ -866,6 +869,8 @@ export function Dominoes({ locale }: { locale: Locale }) {
       overlay={
         online && table.phase !== "live" && !end ? (
           <OnlineOverlay table={table} locale={locale} game="dominoes" />
+        ) : re && peekRound ? (
+          <PeekBar floating locale={locale} onBack={() => setPeekRound(false)} />
         ) : (
           re && (
           <div className={ms.end} role="dialog" aria-label={x.round(deal_)}>
@@ -957,6 +962,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
               >
                 {waitingNext ? x.waitNext(oppName) : x.nextRound}
               </button>
+              <SeeBoardButton locale={locale} onClick={() => setPeekRound(true)} />
             </div>
           </div>
         )

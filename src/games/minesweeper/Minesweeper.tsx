@@ -1,6 +1,7 @@
 "use client";
 
 import { EmbedEndBrand } from "../shared/GameShell";
+import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
   useEffect,
@@ -136,6 +137,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [boom, setBoom] = useState<number | null>(null);
   const [shake, setShake] = useState(false);
   const [showEnd, setShowEnd] = useState(false);
+  const [peekWin, setPeekWin] = useEndPeek(showEnd);
   const [focus, setFocus] = useState(0);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(1);
@@ -170,6 +172,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const scoreRef = useRef(0);
   const comboRef = useRef(1);
   const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
+  const [peekRace, setPeekRace] = useEndPeek(raceEnd);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
@@ -1133,7 +1136,10 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <RaceCountdown table={table} locale={locale} game="minesweeper" />
           ))}
         {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
-        {race && raceEnd && profile && (
+        {race && raceEnd && profile && peekRace && (
+          <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
+        )}
+        {race && raceEnd && profile && !peekRace && (
           <div className={s.end} role="dialog" aria-label={raceEnd.title}>
             <div className={s.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
@@ -1166,10 +1172,14 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   {raceEnd.primary.label}
                 </button>
               </div>
+              <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
             </div>
           </div>
         )}
-        {!race && showEnd && profile && endInfo && (
+        {!race && showEnd && profile && endInfo && peekWin && (
+          <PeekBar floating locale={locale} onBack={() => setPeekWin(false)} primary={{ label: mode === "daily" && board.status === "won" ? t.next : t.playAgain, onClick: () => newGame(mode === "daily" && board.status === "won" ? "medium" : mode) }} />
+        )}
+        {!race && showEnd && profile && endInfo && !peekWin && (
           <div
             className={s.end}
             role="dialog"
@@ -1276,6 +1286,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     : t.playAgain}
                 </button>
               </div>
+              <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>
