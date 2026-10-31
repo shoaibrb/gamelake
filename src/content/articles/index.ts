@@ -21,6 +21,7 @@ import nonogramsSolve from "./en/how-to-solve-nonograms";
 import nonogramsTechniques from "./en/nonogram-techniques";
 import reversiWin from "./en/how-to-win-at-reversi";
 import scholarsMate from "./en/how-to-win-chess-in-4-moves";
+import solitaireHowToPlay from "./en/how-to-play-solitaire";
 import solitaireSetup from "./en/how-to-set-up-solitaire";
 import solitaireWin from "./en/how-to-win-solitaire";
 import sudokuBeginners from "./en/how-to-play-sudoku";
@@ -37,6 +38,13 @@ import snakeBeat from "./en/how-to-beat-the-snake-game";
 import snakeHistory from "./en/snake-game-history";
 import wordSearchFast from "./en/how-to-find-words-in-a-word-search";
 import wordSearchKids from "./en/word-search-for-kids";
+import freecellHowToPlay from "./en/how-to-play-freecell";
+import freecellStrategy from "./en/freecell-strategy";
+import mahjongHowToPlay from "./en/how-to-play-mahjong-solitaire";
+import mahjongStrategy from "./en/mahjong-solitaire-strategy";
+import seaBattleStrategy from "./en/sea-battle-strategy";
+import spiderHowToPlay from "./en/how-to-play-spider-solitaire";
+import spiderStrategy from "./en/spider-solitaire-strategy";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -46,8 +54,15 @@ export const articles: Article[] = [
   chessPieces,
   castlingEnPassantStalemate,
   scholarsMate,
+  solitaireHowToPlay,
   solitaireSetup,
   solitaireWin,
+  spiderHowToPlay,
+  spiderStrategy,
+  freecellHowToPlay,
+  freecellStrategy,
+  mahjongHowToPlay,
+  mahjongStrategy,
   minesweeperWin,
   minesweeperRules,
   minesweeperPatterns,
@@ -55,6 +70,7 @@ export const articles: Article[] = [
   sudokuStuck,
   sudokuBrain,
   connect4Win,
+  seaBattleStrategy,
   checkersHowToPlay,
   checkersRules,
   checkersWin,
