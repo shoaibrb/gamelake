@@ -42,7 +42,6 @@ export const TABLE_GAMES = {
   dominoes: { kind: "turn", seats: { min: 2, max: 2 } },
   ludo: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 20 },
   watersort: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
-  mahjong: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   jigsaw: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
 } satisfies Record<string, GameMeta>;
 

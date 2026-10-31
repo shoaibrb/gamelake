@@ -13,7 +13,6 @@ import { tictactoe } from "./tictactoe";
 import { battleship } from "./battleship";
 import { dominoes } from "./dominoes";
 import { jigsaw } from "./jigsaw";
-import { mahjong } from "./mahjong";
 import type { Plugin } from "./types";
 import { wordguess } from "./wordguess";
 import { watersort } from "./watersort";
@@ -35,6 +34,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   dominoes,
   ludo,
   watersort,
-  mahjong,
   jigsaw,
 };
