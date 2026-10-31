@@ -38,6 +38,8 @@ export const TABLE_GAMES = {
   sudoku: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   minesweeper: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
+  battleship: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
+  dominoes: { kind: "turn", seats: { min: 2, max: 2 } },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

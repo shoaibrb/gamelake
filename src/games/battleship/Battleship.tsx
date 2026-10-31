@@ -17,6 +17,11 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { finishVs, readTally } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay, useTick } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import {
   N,
   aim,
@@ -26,6 +31,7 @@ import {
   fire,
   isSunk,
   randomFleet,
+  type Boat,
   type Board,
   type Level,
 } from "./engine";
@@ -37,6 +43,16 @@ type Phase = "place" | "you" | "hop" | "over";
 const SAVE = "gl-bs-save";
 
 type Save = { level: Level; phase: Phase; mine: Board; theirs: Board };
+
+/** What the table server sends this seat (tables/src/plugins/battleship.ts). Never the other fleet. */
+type OnlineG = {
+  phase: "place" | "fire";
+  placed: [boolean, boolean];
+  mine: Board | null;
+  theirs: { shots: number[]; hits: number[]; sunk: Boat[]; afloat: number };
+  last: { by: 0 | 1; cell: number; result: "miss" | "hit" | "sunk" } | null;
+};
+const EMPTY: Board = { boats: [], shots: [] };
 
 function store<T>(k: string, v?: T | null): T | null {
   try {
@@ -62,6 +78,7 @@ function Grid({
   disabled,
   last,
   glow,
+  hits,
 }: {
   board: Board;
   reveal: boolean;
@@ -71,9 +88,12 @@ function Grid({
   disabled?: boolean;
   last?: number | null;
   glow?: boolean;
+  /** Cells known to be hits, when `board` only holds the boats you've sunk (the other lake online). */
+  hits?: number[];
 }) {
   const cell = size / N;
   const shots = new Set(board.shots);
+  const hitSet = hits ? new Set(hits) : null;
   return (
     <div
       className={`${s.grid} ${onFire && !disabled ? s.live : ""} ${glow ? s.glow : ""}`}
@@ -110,7 +130,7 @@ function Grid({
         );
       })}
       {Array.from({ length: N * N }, (_, x) => {
-        const hit = shots.has(x) && boatAt(board, x) >= 0;
+        const hit = shots.has(x) && (hitSet ? hitSet.has(x) : boatAt(board, x) >= 0);
         const miss = shots.has(x) && !hit;
         return (
           <button
@@ -131,7 +151,14 @@ export function Battleship({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const t = bsStrings[locale];
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const [level, setLevel] = useState<Level>("easy");
+  const [online, setOnline] = useState(false);
+  /** The fleet you're arranging before you lock it in at an online table. */
+  const [draft, setDraft] = useState<Boat[]>([]);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [phase, setPhase] = useState<Phase>("place");
   const [mine, setMine] = useState<Board | null>(null);
   const [theirs, setTheirs] = useState<Board | null>(null);
@@ -154,6 +181,7 @@ export function Battleship({ locale }: { locale: Locale }) {
 
   const begin = useCallback(
     (l: Level) => {
+      setOnline(false);
       setLevel(l);
       setPhase("place");
       setMine({ boats: randomFleet(), shots: [] });
@@ -167,6 +195,32 @@ export function Battleship({ locale }: { locale: Locale }) {
     [say, t.place],
   );
 
+  const table = useTable({
+    game: "battleship",
+    locale,
+    onNoOpponent: () => {
+      begin("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const me = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine: me, key: Date.now() });
+      if (!me) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+
+  const goOnline = useCallback(() => {
+    setOnline(true);
+    setEnd(null);
+    setDraft(randomFleet());
+    setLastMine(null);
+    setLastTheirs(null);
+    setTally(readTally("battleship-online"));
+    say("idle", o.pickTitle);
+  }, [say, o.pickTitle]);
+
   useEffect(() => {
     setProfile(loadProfile());
     const sv = store<Save>(SAVE);
@@ -177,13 +231,19 @@ export function Battleship({ locale }: { locale: Locale }) {
       setTheirs(sv.theirs);
       setTally(readTally(`battleship-${sv.level}`));
     } else begin("easy");
+    // opened from an invite link: go straight to that table (the game against Hop stays saved as it was)
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      goOnline();
+      void table.join(code.toUpperCase());
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (!mine || !theirs || phase === "over") return;
+    if (online || !mine || !theirs || phase === "over") return;
     store<Save>(SAVE, { level, phase, mine, theirs });
-  }, [mine, theirs, phase, level]);
+  }, [mine, theirs, phase, level, online]);
 
   const finish = useCallback(
     (result: "won" | "lost", m: Board, th: Board) => {
@@ -231,7 +291,7 @@ export function Battleship({ locale }: { locale: Locale }) {
 
   // Hop's turn: keep firing while he hits
   useEffect(() => {
-    if (phase !== "hop" || !mine || !theirs) return;
+    if (online || phase !== "hop" || !mine || !theirs) return;
     const id = setTimeout(() => {
       const target = aim(mine, level);
       const r = fire(mine, target);
@@ -249,9 +309,113 @@ export function Battleship({ locale }: { locale: Locale }) {
       }
     }, 850);
     return () => clearTimeout(id);
-  }, [phase, mine, theirs, level, say, v, finish]);
+  }, [phase, mine, theirs, level, say, v, finish, online]);
+
+  /** Splash where a shot landed on the lake labelled `label`. */
+  const splash = (label: string, cell: number, big: boolean) => {
+    const grid = wrap.current?.querySelector(`[aria-label="${label}"]`);
+    const st = stage.current;
+    if (grid && st) {
+      const g = grid.getBoundingClientRect();
+      const b = st.getBoundingClientRect();
+      const k = g.width / N;
+      particles.current?.splash(
+        g.left - b.left + ((cell % N) + 0.5) * k,
+        g.top - b.top + (Math.floor(cell / N) + 0.5) * k,
+        big ? 22 : 12,
+      );
+    }
+  };
+
+  // ---- online: the table server holds both fleets and referees every shot ------------------------
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "battleship",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("battleship-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+    narrate: false,
+  });
+  const view = round.view;
+  const og = view?.g as OnlineG | undefined;
+  const them = view ? round.nameOf(1 - view.you) : "";
+  const iPlaced = !!og && !!view && og.placed[view.you];
+  const theirLake = online ? t.theirLake(them || "…") : t.hopLake;
+  useTick(online && og?.phase === "place" && view?.status === "playing", 1000);
+
+  // a fresh round at the table: arrange a new fleet
+  useEffect(() => {
+    if (online && view?.round) {
+      setDraft(randomFleet());
+      setLastMine(null);
+      setLastTheirs(null);
+    }
+  }, [online, view?.round]);
+
+  // placing: tell the player what's going on; firing starts: whose shot it is
+  useEffect(() => {
+    if (!online || !view || view.status !== "playing" || !og) return;
+    if (og.phase === "place") {
+      if (!iPlaced) say("idle", t.placeOnline(them));
+      else if (!og.placed[1 - view.you]) say("think", t.waitPlace(them));
+    } else if (!og.last) say(view.turn === view.you ? "idle" : "think", view.turn === view.you ? t.youFirst : o.theirTurn(them));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, view?.status, view?.round, og?.phase, iPlaced, og?.placed?.join()]);
+
+  // a shot landed: sound, splash and a word from Hop, as in the game against him
+  const seenShot = useRef("");
+  useEffect(() => {
+    if (!online || !view || !og?.last) return;
+    const key = `${view.round}:${og.theirs.shots.length}:${og.mine?.shots.length ?? 0}`;
+    if (seenShot.current === key) return;
+    seenShot.current = key;
+    const { by, cell, result } = og.last;
+    const mineShot = by === view.you;
+    if (mineShot) setLastTheirs(cell);
+    else setLastMine(cell);
+    if (view.status !== "playing") return;
+    if (result === "miss") {
+      sfx.tap();
+      if (mineShot) {
+        say("idle", t.miss);
+        setTimeout(() => say("think", o.theirTurn(them)), 650);
+      } else say("idle", o.yourTurn);
+      return;
+    }
+    if (mineShot) {
+      splash(theirLake, cell, result === "sunk");
+      sfx.pop();
+      haptic(result === "sunk" ? [10, 30, 10, 30] : 10);
+      say("nervous", result === "sunk" ? t.sunk : t.hit);
+      if (result === "sunk") sfx.cascade(6);
+    } else {
+      sfx.boom();
+      haptic([20, 30, 20]);
+      say("think", result === "sunk" ? t.theySunk(them) : t.theyHit(them));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, og?.theirs?.shots?.length, og?.mine?.shots?.length, view?.round]);
+
+  const lockIn = () => {
+    unlock();
+    if (!round.live || iPlaced) return;
+    table.send({ t: "move", m: { boats: draft } });
+    sfx.flag();
+  };
 
   const shoot = (cell: number) => {
+    if (online) {
+      unlock();
+      if (round.myTurn && og?.phase === "fire" && !og.theirs.shots.includes(cell)) table.send({ t: "move", m: { cell } });
+      return;
+    }
     if (phase !== "you" || !theirs || !mine) return;
     unlock();
     const r = fire(theirs, cell);
@@ -264,19 +428,7 @@ export function Battleship({ locale }: { locale: Locale }) {
       setTimeout(() => say("think", v.hopTurn), 350);
       return;
     }
-    // splash where the shot landed
-    const grid = wrap.current?.querySelector(`[aria-label="${t.hopLake}"]`);
-    const st = stage.current;
-    if (grid && st) {
-      const g = grid.getBoundingClientRect();
-      const b = st.getBoundingClientRect();
-      const k = g.width / N;
-      particles.current?.splash(
-        g.left - b.left + ((cell % N) + 0.5) * k,
-        g.top - b.top + (Math.floor(cell / N) + 0.5) * k,
-        r.result === "sunk" ? 22 : 12,
-      );
-    }
+    splash(t.hopLake, cell, r.result === "sunk");
     sfx.pop();
     haptic(r.result === "sunk" ? [10, 30, 10, 30] : 10);
     say("nervous", r.result === "sunk" ? t.sunk : t.hit);
@@ -301,15 +453,42 @@ export function Battleship({ locale }: { locale: Locale }) {
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
+    ...onlineMode(table, embedded, "online", o.online),
   ];
+
+  // Online, the lakes come from the table; while choosing or waiting they're empty water.
+  const live = online && !!view && view.status !== "waiting" && table.phase === "live" && !!og;
+  const shownPhase: Phase = !online
+    ? phase
+    : !live || og.phase === "place"
+      ? "place"
+      : view.status === "over"
+        ? "over"
+        : view.turn === view.you
+          ? "you"
+          : "hop";
+  const shownMine: Board = !online ? mine : !live ? EMPTY : (og.mine ?? { boats: draft, shots: [] });
+  const shownTheirs: Board = !online ? theirs : !live ? EMPTY : { boats: og.theirs.sunk, shots: og.theirs.shots };
+  const theirAfloat = online ? (og?.theirs.afloat ?? 5) : afloat(theirs);
+  const placeLeft =
+    live && og.phase === "place" && view.status === "playing" && view.turnEnds
+      ? Math.max(0, Math.ceil((table.local(view.turnEnds) - Date.now()) / 1000))
+      : null;
+  const placingControls = !online ? phase === "place" : live && og.phase === "place" && !iPlaced && view.status === "playing";
 
   return (
     <GameShell
       locale={locale}
       scene="battleship"
       modes={modes}
-      mode={level}
-      onMode={(m) => begin(m as Level)}
+      mode={online ? "online" : level}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") {
+          table.setProblem(null);
+          goOnline();
+        } else begin(m as Level);
+      }}
       stats={
         <span className={sh.score3}>
           <Stat label={v.wins}>
@@ -325,11 +504,26 @@ export function Battleship({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      progress={Math.round(((5 - afloat(theirs)) / 5) * 100)}
+      progress={Math.round(((5 - theirAfloat) / 5) * 100)}
       end={end}
       help={t.help}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="battleship" /> : undefined}
       below={
-        phase === "place" ? (
+        online ? (
+          <>
+            {placingControls && (
+              <div className={sh.controls}>
+                <button type="button" className={sh.btn} onClick={() => setDraft(randomFleet())}>
+                  🔀 {t.shuffle}
+                </button>
+                <button type="button" className={`${sh.btn} ${s.go}`} onClick={lockIn}>
+                  ⚓ {t.lockIn}
+                </button>
+              </div>
+            )}
+            <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+          </>
+        ) : phase === "place" ? (
           <div className={sh.controls}>
             <button
               type="button"
@@ -372,26 +566,31 @@ export function Battleship({ locale }: { locale: Locale }) {
     >
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 &&
-          (phase === "place" ? (
+          (shownPhase === "place" ? (
             <div className={s.col}>
-              <span className={s.label}>{t.yourLake}</span>
-              <Grid board={mine} reveal size={big} label={t.yourLake} />
+              <span className={`${s.label} ${online && placingControls ? s.turnOn : ""}`}>
+                {t.yourLake}
+                {placeLeft !== null && !iPlaced ? ` · ⏱ ${o.secs(placeLeft)}` : ""}
+                {live && og.phase === "place" && iPlaced ? ` · ✓ ${t.ready}` : ""}
+              </span>
+              <Grid board={shownMine} reveal size={big} label={t.yourLake} />
             </div>
           ) : (
             <div className={phone ? s.stack : s.side}>
               <div className={s.col}>
                 <span
-                  className={`${s.label} ${phase === "you" ? s.turnOn : ""}`}
+                  className={`${s.label} ${shownPhase === "you" ? s.turnOn : ""}`}
                 >
-                  🎯 {t.hopLake} · {t.boatsLeft}: {afloat(theirs)}
+                  🎯 {theirLake} · {t.boatsLeft}: {theirAfloat}
                 </span>
                 <Grid
-                  board={theirs}
-                  reveal={phase === "over"}
+                  board={shownTheirs}
+                  hits={online ? og?.theirs.hits : undefined}
+                  reveal={!online && shownPhase === "over"}
                   onFire={shoot}
                   size={big}
-                  label={t.hopLake}
-                  disabled={phase !== "you"}
+                  label={theirLake}
+                  disabled={shownPhase !== "you"}
                   last={lastTheirs}
                 />
               </div>
@@ -399,44 +598,45 @@ export function Battleship({ locale }: { locale: Locale }) {
                 // your lake stays put underneath, small; it lights up while Hop fires
                 <div className={s.mineRow}>
                   <Grid
-                    board={mine}
+                    board={shownMine}
                     reveal
                     size={small}
                     label={t.yourLake}
                     last={lastMine}
-                    glow={phase === "hop"}
+                    glow={shownPhase === "hop"}
                   />
                   <div className={s.mineInfo}>
                     <span
-                      className={`${s.label} ${phase === "hop" ? s.turnOn : ""}`}
+                      className={`${s.label} ${shownPhase === "hop" ? s.turnOn : ""}`}
                     >
                       🛶 {t.yourLake}
                     </span>
                     <b>
-                      {t.boatsLeft}: {afloat(mine)}
+                      {t.boatsLeft}: {afloat(shownMine)}
                     </b>
                   </div>
                 </div>
               ) : (
                 <div className={s.col}>
                   <span
-                    className={`${s.label} ${phase === "hop" ? s.turnOn : ""}`}
+                    className={`${s.label} ${shownPhase === "hop" ? s.turnOn : ""}`}
                   >
-                    🛶 {t.yourLake} · {t.boatsLeft}: {afloat(mine)}
+                    🛶 {t.yourLake} · {t.boatsLeft}: {afloat(shownMine)}
                   </span>
                   <Grid
-                    board={mine}
+                    board={shownMine}
                     reveal
                     size={mineSize}
                     label={t.yourLake}
                     last={lastMine}
-                    glow={phase === "hop"}
+                    glow={shownPhase === "hop"}
                   />
                 </div>
               )}
             </div>
           ))}
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

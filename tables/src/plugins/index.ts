@@ -9,6 +9,10 @@ import { nonograms } from "./nonograms";
 import { reversi } from "./reversi";
 import { sudoku } from "./sudoku";
 import { tictactoe } from "./tictactoe";
+import { battleship } from "./battleship";
+import { connect4 } from "./connect4";
+import { crossword } from "./crossword";
+import { dominoes } from "./dominoes";
 import type { Plugin } from "./types";
 import { wordguess } from "./wordguess";
 import { wordsearch } from "./wordsearch";
@@ -25,4 +29,6 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   sudoku,
   minesweeper,
   nonograms,
+  battleship,
+  dominoes,
 };

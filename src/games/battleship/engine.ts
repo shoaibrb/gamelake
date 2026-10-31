@@ -49,6 +49,27 @@ export function randomFleet(rand: () => number = Math.random): Boat[] {
   }
 }
 
+/**
+ * A fleet sent from elsewhere (an online player), checked against the same rules randomFleet follows:
+ * one boat of each FLEET length, whole squares, inside the lake, not overlapping or touching. Returns a clean
+ * copy, or null.
+ */
+export function validFleet(x: unknown): Boat[] | null {
+  if (!Array.isArray(x) || x.length !== FLEET.length) return null;
+  const boats: Boat[] = [];
+  for (const b of x as Partial<Boat>[]) {
+    const r = Number(b?.r);
+    const c = Number(b?.c);
+    const len = Number(b?.len);
+    if (![r, c, len].every(Number.isInteger) || r < 0 || c < 0 || r >= N || c >= N) return null;
+    const boat = { r, c, len, vertical: b?.vertical === true };
+    if (!fits(boats, boat)) return null;
+    boats.push(boat);
+  }
+  const want = [...FLEET].sort((a, b) => a - b).join();
+  return boats.map((b) => b.len).sort((a, b) => a - b).join() === want ? boats : null;
+}
+
 export const boatAt = (board: Board, cell: number) => board.boats.findIndex((b) => cellsOf(b).includes(cell));
 export const isSunk = (board: Board, i: number) => cellsOf(board.boats[i]).every((x) => board.shots.includes(x));
 export const allSunk = (board: Board) => board.boats.every((_, i) => isSunk(board, i));
