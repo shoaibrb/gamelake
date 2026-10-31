@@ -48,6 +48,8 @@ export type Dictionary = {
   categories: string;
   trending: string;
   firstBatch: string;
+  /** Label on the home hero's featured game (already upper case). */
+  featured: string;
   seeAll: string;
   playNow: string;
   comingSoon: string;
@@ -83,7 +85,8 @@ const en: Dictionary = {
   dailyCta: "Play today's puzzle",
   categories: "Categories",
   trending: "Trending now",
-  firstBatch: "GameLake originals",
+  firstBatch: "Made by GameLake",
+  featured: "FEATURED",
   seeAll: "See all",
   playNow: "Play now",
   comingSoon: "Coming soon",
@@ -118,7 +121,8 @@ const es: Dictionary = {
   dailyCta: "Jugar el puzzle de hoy",
   categories: "Categorías",
   trending: "Populares ahora",
-  firstBatch: "Originales de GameLake",
+  firstBatch: "Hechos por GameLake",
+  featured: "DESTACADO",
   seeAll: "Ver todos",
   playNow: "Jugar ahora",
   comingSoon: "Muy pronto",
@@ -153,7 +157,8 @@ const pt: Dictionary = {
   dailyCta: "Jogar o desafio de hoje",
   categories: "Categorias",
   trending: "Em alta agora",
-  firstBatch: "Originais GameLake",
+  firstBatch: "Feitos pela GameLake",
+  featured: "DESTAQUE",
   seeAll: "Ver todos",
   playNow: "Jogar agora",
   comingSoon: "Em breve",
@@ -188,7 +193,8 @@ const tr: Dictionary = {
   dailyCta: "Bugünün bulmacasını oyna",
   categories: "Kategoriler",
   trending: "Şu an popüler",
-  firstBatch: "GameLake oyunları",
+  firstBatch: "GameLake yapımı",
+  featured: "ÖNE ÇIKAN",
   seeAll: "Tümünü gör",
   playNow: "Hemen oyna",
   comingSoon: "Çok yakında",
@@ -223,7 +229,8 @@ const fr: Dictionary = {
   dailyCta: "Jouer la grille du jour",
   categories: "Catégories",
   trending: "Tendances",
-  firstBatch: "Les originaux GameLake",
+  firstBatch: "Créés par GameLake",
+  featured: "À LA UNE",
   seeAll: "Tout voir",
   playNow: "Jouer",
   comingSoon: "Bientôt disponible",
@@ -258,7 +265,8 @@ const de: Dictionary = {
   dailyCta: "Heutiges Rätsel spielen",
   categories: "Kategorien",
   trending: "Gerade beliebt",
-  firstBatch: "GameLake-Originale",
+  firstBatch: "Von GameLake gemacht",
+  featured: "EMPFOHLEN",
   seeAll: "Alle ansehen",
   playNow: "Jetzt spielen",
   comingSoon: "Bald verfügbar",

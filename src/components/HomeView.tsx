@@ -145,7 +145,7 @@ export function HomeView({ locale }: { locale: Locale }) {
                   color: "var(--on-splash)",
                 }}
               >
-                GAMELAKE ORIGINAL
+                {t.featured}
               </span>
               <h2 className={s.featuredTitle}>{featured.name[locale]}</h2>
               <p className={s.muted} style={{ color: "var(--ink)" }}>

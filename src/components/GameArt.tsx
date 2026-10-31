@@ -1,7 +1,7 @@
 import { coverUrl, type GameArt as Art } from "@/lib/games";
 
 /**
- * Cover art for GameLake originals. Games with an illustrated cover in
+ * Cover art for every game. Games with a drawn cover in
  * /public/covers show the picture; the rest fall back to the drawn SVG.
  */
 export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {

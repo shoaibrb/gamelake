@@ -267,29 +267,33 @@ function snake() {
 }
 
 /* ---------- 8. Chess: a middlegame on the cream/teal board ---------- */
+/* Staunton-style silhouettes in a 40×40 box, base along y = 31…37 */
+const BASE = `<rect x="9.5" y="31" width="21" height="6" rx="3"/>`;
 const PIECE = {
-  p: `<circle cx="20" cy="13" r="6.5"/><path d="M13.5 22 Q20 17 26.5 22 L28 31 H12Z"/><rect x="9" y="30" width="22" height="6" rx="3"/>`,
-  r: `<path d="M11 8 H15 V11 H18 V8 H22 V11 H25 V8 H29 V16 L26 18 V29 H14 V18 L11 16Z"/><rect x="9" y="29" width="22" height="7" rx="3"/>`,
-  n: `<path d="M12 30 C12 23 17 21 18 17 C14 19 11 18 9 16 C10 11 15 6 22 6 C28 7 31 13 30 20 L29 30Z"/><rect x="9" y="29" width="22" height="7" rx="3"/>`,
-  b: `<circle cx="20" cy="6" r="3"/><path d="M20 8 C27 13 27 20 24 25 H16 C13 20 13 13 20 8Z"/><rect x="13" y="24" width="14" height="5" rx="2"/><rect x="9" y="29" width="22" height="7" rx="3"/>`,
-  q: `<path d="M10 12 L14 25 H26 L30 12 L25 18 L20 9 L15 18Z"/><circle cx="10" cy="11" r="3"/><circle cx="20" cy="7.5" r="3"/><circle cx="30" cy="11" r="3"/><rect x="12" y="24" width="16" height="6" rx="2"/><rect x="9" y="29" width="22" height="7" rx="3"/>`,
-  k: `<rect x="18.3" y="2" width="3.4" height="11" rx="1.5"/><rect x="15" y="5.3" width="10" height="3.4" rx="1.5"/><path d="M11 14 Q20 9 29 14 L26 26 H14Z"/><rect x="12" y="24" width="16" height="6" rx="2"/><rect x="9" y="29" width="22" height="7" rx="3"/>`,
+  p: `<circle cx="20" cy="11.5" r="6"/><ellipse cx="20" cy="19.5" rx="7" ry="2.3"/><path d="M14 32 C15 27 17 23 17.5 20 H22.5 C23 23 25 27 26 32Z"/>${BASE}`,
+  r: `<path d="M11.5 6.5 H16 V9.5 H18 V6.5 H22 V9.5 H24 V6.5 H28.5 V13.5 Q28.5 16 26 16 H14 Q11.5 16 11.5 13.5Z"/><path d="M13 32 L14.8 15 H25.2 L27 32Z"/>${BASE}`,
+  n: `<path d="M12 32 C12 25 15 21.5 19 19 L17.2 18.2 C14.6 20.4 11.6 20.8 10 18.8 C8.8 16.8 10.8 13.6 13.8 11 C15.4 8.4 17 6.2 19.6 5.2 L20.6 2.4 L22.8 5 C28.4 6.6 31 13 30 22 L29 32Z"/>${BASE}`,
+  b: `<circle cx="20" cy="4.6" r="2.7"/><path d="M20 7.2 C26.2 11 27.2 17 24.2 22 H15.8 C12.8 17 13.8 11 20 7.2Z"/><ellipse cx="20" cy="23.4" rx="6.4" ry="2.1"/><path d="M15.2 32 C16.4 28.5 17.4 26.2 17.6 24.5 H22.4 C22.6 26.2 23.6 28.5 24.8 32Z"/>${BASE}`,
+  q: `<path d="M9.5 11 L14 22.5 L16.6 9 L20 21 L23.4 9 L26 22.5 L30.5 11 L27.4 26.5 H12.6Z"/><circle cx="9.5" cy="10" r="2.6"/><circle cx="16.6" cy="7.6" r="2.6"/><circle cx="23.4" cy="7.6" r="2.6"/><circle cx="30.5" cy="10" r="2.6"/><ellipse cx="20" cy="26.8" rx="8" ry="2.1"/><path d="M14.4 32 C15.6 30.2 16.2 29 16.2 28 H23.8 C23.8 29 24.4 30.2 25.6 32Z"/>${BASE}`,
+  k: `<rect x="18.6" y="0.8" width="2.8" height="9" rx="1.3"/><rect x="16" y="3.4" width="8" height="2.8" rx="1.3"/><path d="M11.6 14 C11.6 10.4 16 9.4 20 11.6 C24 9.4 28.4 10.4 28.4 14 C28.4 18 25.4 20.6 24.6 23 H15.4 C14.6 20.6 11.6 18 11.6 14Z"/><ellipse cx="20" cy="24.2" rx="6.8" ry="2.1"/><path d="M15 32 C16.2 29 17.2 27 17.4 25.4 H22.6 C22.8 27 23.8 29 25 32Z"/>${BASE}`,
 };
 const DETAIL = {
-  b: `<path d="M23 12 L18.5 18" stroke-width="2.4" stroke-linecap="round"/>`,
-  n: `<circle cx="21.5" cy="11" r="1.8" stroke="none"/><path d="M26 9 Q30 15 28 24" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>`,
+  b: `<path d="M23.2 11.4 L18.8 17" stroke-width="2.2" stroke-linecap="round"/>`,
+  n: `<circle cx="21.6" cy="10.6" r="1.7" stroke="none"/><path d="M25.6 8.6 Q29.6 14.6 27.6 24" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".55"/>`,
 };
 function piece(t, x, y, size, white) {
   const k = size / 40;
-  const [face, side] = white ? [CREAM, "#B39A68"] : ["#2C4D66", "#0E1F2A"];
+  const [face, side, hi] = white ? [CREAM, "#B39A68", "#FFFFFF"] : ["#2C4D66", "#0E1F2A", "#4D7491"];
   const det = DETAIL[t] ? `<g stroke="${side}" fill="${side}">${DETAIL[t]}</g>` : "";
   return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})">` +
-    `<g fill="${side}" stroke="${side}" stroke-width="2.6" stroke-linejoin="round" transform="translate(0 1.6)">${PIECE[t]}</g>` +
-    `<g fill="${face}">${PIECE[t]}</g>${det}</g>`;
+    `<g fill="${side}" stroke="${side}" stroke-width="2.4" stroke-linejoin="round" transform="translate(0 1.6)">${PIECE[t]}</g>` +
+    `<g fill="${face}">${PIECE[t]}</g>` +
+    // a soft highlight down the left side, for a little roundness
+    `<rect x="11.5" y="32.2" width="6" height="1.8" rx=".9" fill="${hi}" opacity=".45"/>${det}</g>`;
 }
 function chess() {
   const fen = "r4rk1/pp3ppp/2nb1n2/3q4/3P4/2NB1N2/PP1Q1PPP/R4RK1";
-  const s = 34, x0 = 64, y0 = 52;
+  const s = 34, x0 = 64, y0 = 54;
   let o = sh(200, 346, 150, 16) + slab(x0 - 10, y0 - 10, 8 * s + 20, 8 * s + 20, 18, "#8A6234", "#4A3118", 8);
   // last move: the black queen d8–d5
   const last = new Set(["0,3", "3,3"]);
@@ -303,8 +307,8 @@ function chess() {
     let c = 0;
     for (const ch of row) {
       if (/\d/.test(ch)) { c += +ch; continue; }
-      const k = 1.12;
-      o += piece(ch.toLowerCase(), x0 + c * s + s / 2 - 20 * k, y0 + (r + 1) * s - 2.5 - 36 * k, 40 * k, ch === ch.toUpperCase());
+      const k = 1.1;
+      o += piece(ch.toLowerCase(), x0 + c * s + s / 2 - 20 * k, y0 + (r + 1) * s - 2.5 - 37 * k, 40 * k, ch === ch.toUpperCase());
       c++;
     }
   });
@@ -327,106 +331,99 @@ function solitaire() {
   return o;
 }
 
-/* ---------- 10. Spider Solitaire: ten columns, one suit, stock and a finished run ---------- */
+/* ---------- 10. Spider Solitaire: a close view of the ten-column table, one suit ---------- */
 function spider() {
-  const w = 31, h = 44, gap = 3.5, x0 = 200 - (10 * w + 9 * gap) / 2, yT = 72;
+  // six of the ten columns, large enough to read
+  const w = 56, h = 78, gap = 7, x0 = 200 - (6 * w + 5 * gap) / 2, yT = 54;
   const X = (i) => x0 + i * (w + gap);
-  let o = sh(200, 346, 165, 16) + slab(x0 - 12, yT - 14, 10 * w + 9 * gap + 24, 254, 20, "#1D7A55", "#0E5A47", 7);
-  const down = [5, 4, 4, 5, 3, 4, 2, 4, 3, 5];
-  const up = [["7", "6", "5"], ["K", "Q", "J", "10", "9"], ["3"], ["9", "8"], ["J"], ["4", "3", "2"], ["Q", "J", "10", "9", "8", "7"], ["2"], ["10"], ["6", "5"]];
+  let o = sh(200, 346, 175, 16) + slab(6, yT - 18, 388, 300, 24, "#1D7A55", "#0E5A47", 7);
+  const down = [2, 4, 1, 3, 2, 3];
+  const up = [["K", "Q", "J"], ["7", "6"], ["Q", "J", "10", "9", "8"], ["5", "4", "3"], ["10"], ["9"]];
   down.forEach((d, i) => {
     let y = yT;
-    for (let k = 0; k < d; k++) { o += card(X(i), y, w, h, null); y += 8; }
-    up[i].forEach((r, k) => { o += card(X(i), y, w, h, r + "s", k === up[i].length - 1); y += 18; });
+    for (let k = 0; k < d; k++) { o += card(X(i), y, w, h, null); y += 10; }
+    up[i].forEach((r, k) => { o += card(X(i), y, w, h, r + "s", k === up[i].length - 1); y += 31; });
   });
   // a finished K→A run sent home (bottom left) and the stock (bottom right)
-  const yb = yT + 182;
-  for (const dy of [-8, -4]) o += `<rect x="${X(0)}" y="${yb + dy}" width="${w}" height="${h}" rx="${f(w * 0.15)}" fill="${CREAM}" stroke="#C9B88F" stroke-width="1.5"/>`;
+  const yb = yT + 196;
+  for (const dy of [-10, -5]) o += `<rect x="${X(0)}" y="${yb + dy}" width="${w}" height="${h}" rx="${f(w * 0.15)}" fill="${CREAM}" stroke="#C9B88F" stroke-width="1.5"/>`;
   o += card(X(0), yb, w, h, "Ks", true);
-  for (let k = 0; k < 4; k++) o += card(X(9) - k * 6, yb, w, h, null);
+  for (let k = 0; k < 4; k++) o += card(X(5) - k * 7, yb, w, h, null);
   return o;
 }
 
-/* ---------- 11. FreeCell: free cells, foundations and eight open columns ---------- */
+/* ---------- 11. FreeCell: free cells and foundations on top, open columns below ---------- */
 function freecell() {
-  const w = 38, h = 53, gap = 5.5, x0 = 200 - (8 * w + 7 * gap) / 2, yT = 66;
+  // seven of the eight columns, large enough to read
+  const w = 48, h = 68, gap = 5, x0 = 200 - (7 * w + 6 * gap) / 2, yT = 46;
   const X = (i) => x0 + i * (w + gap);
-  let o = sh(200, 346, 165, 16) + slab(x0 - 12, yT - 14, 8 * w + 7 * gap + 24, 282, 20, "#1D7A55", "#0E5A47", 7);
-  const slot = (x, y) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="#9FD8B9" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>`;
+  let o = sh(200, 346, 175, 16) + slab(6, yT - 14, 388, 300, 24, "#1D7A55", "#0E5A47", 7);
+  const slot = (x, y) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#0E5A47" opacity=".35"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="none" stroke="#9FD8B9" stroke-width="2" stroke-dasharray="5 5" opacity=".8"/>`;
+  // four free cells (two in use), then the foundations
   o += card(X(0), yT, w, h, "Kh", true) + slot(X(1), yT) + card(X(2), yT, w, h, "8c", true) + slot(X(3), yT);
-  o += card(X(4), yT, w, h, "2s", true) + card(X(5), yT, w, h, "Ah", true) + card(X(6), yT, w, h, "3d", true) + slot(X(7), yT);
-  const cols = [["5h", "Qc", "10s", "9h"], ["7s", "Jd", "6c"], ["4c", "9d", "Ks", "Qd", "Js"], ["10c", "6d", "5s"], ["2c", "Qs", "8d", "7c", "6h"], ["9s", "Jh", "4d"], ["Kc", "3h", "8s", "7h"], ["5d", "4s", "10h", "Jc"]];
-  // every one of the 52 cards is in play: deal the rest above these column ends
-  const used = new Set(["Kh", "8c", "As", "2s", "Ah", "Ad", "2d", "3d", ...cols.flat()]);
-  const rest = [];
-  for (const s of "shdc") for (const r of ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"]) if (!used.has(r + s)) rest.push(r + s);
-  const R = rng(21);
-  for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
-  cols.forEach((col, i) => { while (col.length < (i < 4 ? 6 : 5) && rest.length) col.unshift(rest.pop()); });
-  while (rest.length) cols[rest.length % 8].unshift(rest.pop());
+  o += `<rect x="${X(3) + w + 1}" y="${yT + 8}" width="3" height="${h - 16}" rx="1.5" fill="#9FD8B9" opacity=".5"/>`;
+  o += card(X(4), yT, w, h, "2s", true) + card(X(5), yT, w, h, "Ah", true) + card(X(6), yT, w, h, "3d", true);
+  const cols = [["5c", "Qc", "5d", "10s", "9h"], ["4c", "Jd", "6c", "7s"], ["Ks", "2c", "Qd", "Js", "10h"], ["6d", "10c", "5s"], ["Jh", "8d", "7c", "6h"], ["3h", "Qs", "9d", "4s"], ["Kc", "Jc", "8s", "7h"]];
   cols.forEach((col, i) => {
     let y = yT + h + 14;
-    col.forEach((c, k) => { o += card(X(i), y, w, h, c, k === col.length - 1); y += 17; });
+    col.forEach((c, k) => { o += card(X(i), y, w, h, c, k === col.length - 1); y += 27; });
   });
   return o;
 }
 
-/* ---------- 12. Mahjong Solitaire: a stacked layout with a matched pair glowing ---------- */
+/* ---------- 12. Mahjong Solitaire: a small "turtle" with raised layers and a matched pair ---------- */
 function mjFace(x, y, w, h, t) {
+  const cx = x + w / 2;
   const icons = {
-    lotus: (cx, cy) => [0, 1, 2, 3, 4].map((k) => `<ellipse cx="${cx}" cy="${cy - 4}" rx="2.6" ry="5" fill="#F05A8C" transform="rotate(${k * 36 - 72} ${cx} ${cy + 2})"/>`).join(""),
-    leaf: (cx, cy) => `<path d="M${cx - 6} ${cy + 5} C${cx - 7} ${cy - 5} ${cx} ${cy - 7} ${cx + 7} ${cy - 6} C${cx + 6} ${cy + 2} ${cx} ${cy + 7} ${cx - 6} ${cy + 5}Z" fill="#2E9E4F"/>`,
-    fish: (cx, cy) => `<ellipse cx="${cx - 1}" cy="${cy}" rx="6" ry="4" fill="#FF8A2B"/><path d="M${cx + 4} ${cy} l5 -4 v8Z" fill="#FF8A2B"/>`,
+    lotus: (cy) => [0, 1, 2, 3, 4].map((k) => `<ellipse cx="${cx}" cy="${cy - 4.5}" rx="3" ry="5.6" fill="#F05A8C" transform="rotate(${k * 36 - 72} ${cx} ${cy + 2})"/>`).join(""),
+    leaf: (cy) => `<path d="M${cx - 7} ${cy + 6} C${cx - 8} ${cy - 6} ${cx} ${cy - 8} ${cx + 8} ${cy - 7} C${cx + 7} ${cy + 2} ${cx} ${cy + 8} ${cx - 7} ${cy + 6}Z" fill="#2E9E4F"/>`,
+    fish: (cy) => `<ellipse cx="${cx - 2}" cy="${cy}" rx="7" ry="4.6" fill="#FF8A2B"/><path d="M${cx + 4} ${cy} l6 -5 v10Z" fill="#FF8A2B"/>`,
   };
   const numCol = { lotus: "#C2275F", leaf: "#2E8B3E", fish: "#C4531A" };
   if (t.wind)
-    return `<circle cx="${x + w / 2}" cy="${y + h / 2}" r="${w * 0.32}" fill="#1D3566"/><path d="M${x + w / 2 + 6} ${y + h / 2} h-11 m5 -6 l-6 6 l6 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<circle cx="${cx}" cy="${y + h / 2}" r="${w * 0.33}" fill="#1D3566"/><path d="M${cx + 6} ${y + h / 2} h-12 m5 -6 l-6 6 l6 6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (t.flake)
-    return [0, 60, 120].map((a) => `<path d="M${x + w / 2} ${y + h / 2 - 12} V${y + h / 2 + 12}" stroke="#3D8BFF" stroke-width="3.2" stroke-linecap="round" transform="rotate(${a} ${x + w / 2} ${y + h / 2})"/>`).join("");
-  return T(x + w / 2, y + h * 0.31, t.n, 19, numCol[t.i]) + icons[t.i](x + w / 2, y + h * 0.7);
+    return [0, 60, 120].map((a) => `<path d="M${cx} ${y + h / 2 - 13} V${y + h / 2 + 13}" stroke="#3D8BFF" stroke-width="3.4" stroke-linecap="round" transform="rotate(${a} ${cx} ${y + h / 2})"/>`).join("");
+  return T(cx, y + h * 0.3, t.n, 21, numCol[t.i]) + icons[t.i](y + h * 0.7);
 }
 function mahjong() {
-  // stacked pyramid: each layer sits on the one below, raised up and to the left
-  const w = 42, h = 54, d = 9, gx = 1.5;
-  const R = rng(11), kinds = ["lotus", "leaf", "fish"];
+  const w = 40, h = 52, d = 9, gx = 1.5, U = w + gx, V = h + gx;
+  const bx = 200 - 3 * U, by = 96;
+  // [layer, col, row] in tile units: a turtle-shaped base, two raised layers and a cap
+  const tiles = [];
+  [[1, 4], [0, 6], [0, 6], [1, 4]].forEach(([c0, n], r) => { for (let c = 0; c < n; c++) tiles.push([0, c0 + c, r]); });
+  tiles.push([0, -1, 1.5], [0, 6, 1.5]); // the head and tail
+  for (let r = 1; r <= 2; r++) for (let c = 1; c <= 4; c++) tiles.push([1, c, r]);
+  for (let r = 1; r <= 2; r++) for (let c = 2; c <= 3; c++) tiles.push([2, c, r]);
+  tiles.push([3, 2.5, 1.5]);
+  const covered = ([l, c, r]) => tiles.some(([l2, c2, r2]) => l2 === l + 1 && Math.abs(c2 - c) < 1 && Math.abs(r2 - r) < 1);
+  // the free matched pair: the cap and the tail
+  const isPair = ([l, c, r]) => (l === 3) || (l === 0 && c === 6 && r === 1.5);
+  const R = rng(4), kinds = ["lotus", "leaf", "fish"];
   const randTile = () => {
     const v = R();
-    if (v < 0.1) return { wind: true };
-    if (v < 0.17) return { flake: true };
+    if (v < 0.12) return { wind: true };
+    if (v < 0.2) return { flake: true };
     return { n: 1 + Math.floor(R() * 9), i: kinds[Math.floor(R() * 3)] };
   };
-  const bx = 200 - 3 * (w + gx) + 6, by = 104;
-  const layers = [
-    { c0: 0, r0: 0, cols: 6, rows: 4 },
-    { c0: 1, r0: 1, cols: 4, rows: 2 },
-    { c0: 2, r0: 1.5, cols: 2, rows: 1 },
-  ];
-  const pair = { n: 6, i: "lotus" };
-  let o = sh(200, 346, 160, 16);
-  // a tile is hidden when a tile of the next layer up overlaps it: draw it blank
-  const covered = (li, gc, gr) => {
-    const U2 = layers[li + 1];
-    if (!U2) return false;
-    for (let r = 0; r < U2.rows; r++) for (let c = 0; c < U2.cols; c++)
-      if (Math.abs(U2.c0 + c - gc) < 1 && Math.abs(U2.r0 + r - gr) < 1) return true;
-    return false;
-  };
-  layers.forEach((L, li) => {
-    const lx = bx + L.c0 * (w + gx) - li * d * 0.5, ly = by + L.r0 * (h + gx) - li * d;
-    for (let r = 0; r < L.rows; r++) for (let c = 0; c < L.cols; c++) {
-      const x = lx + c * (w + gx), y = ly + r * (h + gx);
-      let t = randTile(), glow = false;
-      if (covered(li, L.c0 + c, L.r0 + r)) t = null;
-      if ((li === 2 && c === 1) || (li === 0 && r === 2 && c === 5)) { t = pair; glow = true; }
-      if (li) o += `<rect x="${x + 5}" y="${y + d + 5}" width="${w}" height="${h}" rx="8" fill="#03161d" opacity=".3"/>`;
-      o += `<rect x="${x}" y="${y + d}" width="${w}" height="${h}" rx="7" fill="#1F6E5A"/>`;
-      o += `<rect x="${x}" y="${y + d - 3}" width="${w}" height="${h}" rx="7" fill="#2F9C7F"/>`;
-      o += `<rect x="${x}" y="${y + 3}" width="${w}" height="${h - 2}" rx="7" fill="#E4D6B0"/>`;
-      o += `<rect x="${x}" y="${y}" width="${w}" height="${h - 2}" rx="7" fill="${glow ? "#F4FFCF" : "#FFFDF4"}"/>`;
-      if (glow) o += `<rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + d - 1}" rx="8" fill="none" stroke="${LIME}" stroke-width="4"/>`;
-      if (t) o += mjFace(x, y, w, h - 2, t);
-    }
-  });
+  tiles.sort((a, b) => a[0] - b[0] || a[2] - b[2] || a[1] - b[1]);
+  let o = sh(200, 346, 165, 16);
+  for (const tl of tiles) {
+    const [l, c, r] = tl;
+    const x = bx + c * U - l * 5, y = by + r * V - l * d;
+    let t = randTile();
+    const glow = isPair(tl);
+    if (glow) t = { n: 3, i: "lotus" };
+    else if (covered(tl)) t = null;
+    // raised tiles cast a soft shadow on the layer below
+    if (l) o += `<rect x="${x + 4}" y="${y + d + 4}" width="${w}" height="${h}" rx="8" fill="#03161d" opacity=".32"/>`;
+    o += `<rect x="${x}" y="${y + d}" width="${w}" height="${h}" rx="7" fill="#1F6E5A"/>`;
+    o += `<rect x="${x}" y="${y + d - 3}" width="${w}" height="${h}" rx="7" fill="#2F9C7F"/>`;
+    o += `<rect x="${x}" y="${y + 3}" width="${w}" height="${h - 2}" rx="7" fill="#E4D6B0"/>`;
+    o += `<rect x="${x}" y="${y}" width="${w}" height="${h - 2}" rx="7" fill="${glow ? "#F4FFCF" : "#FFFDF4"}"/>`;
+    if (glow) o += `<rect x="${x - 1.5}" y="${y - 1.5}" width="${w + 3}" height="${h + d}" rx="8.5" fill="none" stroke="${LIME}" stroke-width="4"/>`;
+    if (t) o += mjFace(x, y, w, h - 2, t);
+  }
   return o;
 }
 
@@ -448,40 +445,32 @@ function g2048() {
   return o;
 }
 
-/* ---------- 14. Sea Battle: two water grids, wooden boats, buoys for hits and rings for misses ---------- */
+/* ---------- 14. Sea Battle: one lake grid, wooden boats, orange buoys for hits and white ripples for misses ---------- */
 function boat(x, y, len, s, vertical) {
-  const L = len * s - 8, W = s - 10;
-  let o = `<g transform="translate(${x + 4} ${y + 5}) ${vertical ? `rotate(90 ${W / 2} ${W / 2})` : ""}">`;
-  const hull = `M0 ${W * 0.2} Q0 0 ${W * 0.3} 0 H${L - W * 0.7} Q${L - 2} 0 ${L} ${W / 2} Q${L - 2} ${W} ${L - W * 0.7} ${W} H${W * 0.3} Q0 ${W} 0 ${W * 0.8}Z`;
-  o += `<path d="${hull}" fill="#7A4A22" transform="translate(0 3)"/><path d="${hull}" fill="#C9924A"/>`;
-  o += `<rect x="${W * 0.35}" y="${W * 0.3}" width="${L - W * 1.4}" height="${W * 0.4}" rx="${W * 0.2}" fill="#F3D7A6"/>`;
+  const L = len * s - 10, W = s - 14;
+  let o = `<g transform="translate(${x + 5} ${y + 7}) ${vertical ? `rotate(90 ${W / 2} ${W / 2})` : ""}">`;
+  const hull = `M0 ${W * 0.22} Q0 0 ${W * 0.3} 0 H${L - W * 0.75} Q${L - 2} 0 ${L} ${W / 2} Q${L - 2} ${W} ${L - W * 0.75} ${W} H${W * 0.3} Q0 ${W} 0 ${W * 0.78}Z`;
+  o += `<path d="${hull}" fill="#6B3F1C" transform="translate(0 4)"/><path d="${hull}" fill="#C9924A"/>`;
+  o += `<rect x="${W * 0.3}" y="${W * 0.26}" width="${L - W * 1.3}" height="${W * 0.48}" rx="${W * 0.24}" fill="#F3D7A6"/>`;
+  for (let k = 0; k < len; k++) o += `<circle cx="${f(W * 0.62 + k * ((L - W * 1.6) / Math.max(1, len - 1)))}" cy="${W / 2}" r="${f(W * 0.12)}" fill="#8A5A2A"/>`;
   return o + `</g>`;
 }
-const miss = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width="${f(r * 0.32)}" opacity=".9"/><circle cx="${cx}" cy="${cy}" r="${f(r * 0.3)}" fill="#fff"/>`;
-const hit = (cx, cy, r) => `<circle cx="${cx}" cy="${cy + 2}" r="${r}" fill="#B23A06"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FF6B2C"/><path d="M${f(cx - r)} ${cy} h${2 * r}" stroke="#fff" stroke-width="${f(r * 0.4)}"/><circle cx="${f(cx - r * 0.35)}" cy="${f(cy - r * 0.45)}" r="${f(r * 0.22)}" fill="#FFD2B0"/>`;
-function seaGrid(x0, y0, n, s) {
-  let o = slab(x0 - 8, y0 - 8, n * s + 16, n * s + 16, 16, "#1B6F86", "#0C3F52", 7);
-  for (let k = 1; k < n; k++) o += `<path d="M${x0 + k * s} ${y0} V${y0 + n * s} M${x0} ${y0 + k * s} H${x0 + n * s}" stroke="#4FA7BC" stroke-width="1.4" opacity=".55"/>`;
-  return o;
-}
+const miss = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width="${f(r * 0.28)}" opacity=".95"/><circle cx="${cx}" cy="${cy}" r="${f(r * 0.32)}" fill="#fff"/>`;
+const hit = (cx, cy, r) => `<circle cx="${cx}" cy="${cy + 3}" r="${r}" fill="#B23A06"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#FF6B2C"/>` +
+  `<path d="M${f(cx - r * 0.95)} ${cy} h${f(1.9 * r)}" stroke="#fff" stroke-width="${f(r * 0.38)}"/>` +
+  `<circle cx="${f(cx - r * 0.38)}" cy="${f(cy - r * 0.5)}" r="${f(r * 0.2)}" fill="#FFD2B0"/>`;
 function battleship() {
-  // back: your own lake with your fleet
-  const s2 = 24, bx = 228, by = 46, n2 = 6;
-  let o = sh(200, 346, 165, 16) + seaGrid(bx, by, n2, s2);
-  o += boat(bx + s2, by, 4, s2, false) + boat(bx + 5 * s2, by + 2 * s2, 3, s2, true) + boat(bx + 2 * s2, by + 5 * s2, 2, s2, false);
-  const c2 = (c, r) => [bx + c * s2 + s2 / 2, by + r * s2 + s2 / 2];
-  [[2, 0], [3, 0], [5, 3]].forEach(([c, r]) => (o += hit(...c2(c, r), 7)));
-  [[1, 2], [3, 3], [5, 0], [4, 1], [1, 4]].forEach(([c, r]) => (o += miss(...c2(c, r), 5.5)));
-  // front: the enemy lake you're firing at
-  const s = 33, x0 = 34, y0 = 130, n = 6;
-  o += sh(150, 340, 120, 10, 0.25) + seaGrid(x0, y0, n, s);
-  o += boat(x0 + 1 * s, y0 + 4 * s, 3, s, false); // sunk and revealed
-  const c1 = (c, r) => [x0 + c * s + s / 2, y0 + r * s + s / 2];
-  [[1, 4], [2, 4], [3, 4], [4, 1], [4, 2]].forEach(([c, r]) => (o += hit(...c1(c, r), 9)));
-  [[0, 0], [2, 1], [1, 2], [5, 3], [3, 0], [0, 5], [5, 5], [4, 3]].forEach(([c, r]) => (o += miss(...c1(c, r), 7.5)));
-  // aiming reticle on the next shot
-  const [ax, ay] = c1(4, 0);
-  o += `<circle cx="${ax}" cy="${ay}" r="12" fill="none" stroke="${LIME}" stroke-width="3.5"/><path d="M${ax} ${ay - 18} v8 M${ax} ${ay + 10} v8 M${ax - 18} ${ay} h8 M${ax + 10} ${ay} h8" stroke="${LIME}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const n = 6, s = 46, x0 = 200 - (n * s) / 2, y0 = 46;
+  let o = sh(200, 346, 165, 16) + slab(x0 - 10, y0 - 10, n * s + 20, n * s + 20, 20, "#1B6F86", "#0C3F52", 8);
+  for (let k = 1; k < n; k++) o += `<path d="M${x0 + k * s} ${y0} V${y0 + n * s} M${x0} ${y0 + k * s} H${x0 + n * s}" stroke="#4FA7BC" stroke-width="1.6" opacity=".5"/>`;
+  const cxy = (c, r) => [x0 + c * s + s / 2, y0 + r * s + s / 2];
+  // the fleet: a 4-boat, a 3-boat and a 2-boat (sunk)
+  o += boat(x0 + 1 * s, y0 + 1 * s, 4, s, false) + boat(x0, y0 + 3 * s, 3, s, true) + boat(x0 + 3 * s, y0 + 5 * s, 2, s, false);
+  [[2, 1], [3, 1], [0, 4], [3, 5], [4, 5]].forEach(([c, r]) => (o += hit(...cxy(c, r), 13)));
+  [[0, 0], [4, 0], [2, 3], [4, 3], [5, 2], [1, 5], [3, 2]].forEach(([c, r]) => (o += miss(...cxy(c, r), 11)));
+  // the next shot being aimed
+  const [ax, ay] = cxy(5, 4);
+  o += `<circle cx="${ax}" cy="${ay}" r="14" fill="none" stroke="${LIME}" stroke-width="4"/><path d="M${ax} ${ay - 21} v9 M${ax} ${ay + 12} v9 M${ax - 21} ${ay} h9 M${ax + 12} ${ay} h9" stroke="${LIME}" stroke-width="4" stroke-linecap="round"/>`;
   return o;
 }
 
