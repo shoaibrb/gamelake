@@ -15,7 +15,7 @@ import g from "./guides.module.css";
 
 export const guidesIndexTitle = "Game guides: rules, setup and how to win";
 export const guidesIndexDescription =
-  "Plain-English guides to Chess, Solitaire, Sudoku, Minesweeper, Tic-Tac-Toe and Connect 4: rules, setup and strategies to win, with diagrams.";
+  "Plain-English guides to Chess, Checkers, Solitaire, Sudoku, Minesweeper, Connect 4, Jigsaw, Bubble Shooter and more: rules, setup and how to win.";
 
 export function GuidesIndexView() {
   const url = `${siteUrl}${guidesPath}`;

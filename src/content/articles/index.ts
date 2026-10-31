@@ -1,8 +1,14 @@
 import { games, type Game } from "@/lib/games";
+import blockPuzzleTips from "./en/block-puzzle-tips";
+import bubbleShooterTips from "./en/bubble-shooter-tips";
 import castlingEnPassantStalemate from "./en/castling-en-passant-stalemate";
+import checkersHowToPlay from "./en/how-to-play-checkers";
+import checkersRules from "./en/checkers-rules-jumps-kings";
+import checkersWin from "./en/how-to-win-checkers";
 import chessBoardSetup from "./en/how-to-set-up-a-chess-board";
 import chessPieces from "./en/how-chess-pieces-move";
 import connect4Win from "./en/how-to-win-connect-4";
+import jigsawFaster from "./en/how-to-do-a-jigsaw-puzzle-faster";
 import minesweeperRules from "./en/minesweeper-rules-and-history";
 import minesweeperWin from "./en/how-to-win-minesweeper";
 import scholarsMate from "./en/how-to-win-chess-in-4-moves";
@@ -27,6 +33,12 @@ export const articles: Article[] = [
   sudokuBeginners,
   sudokuStuck,
   connect4Win,
+  checkersHowToPlay,
+  checkersRules,
+  checkersWin,
+  jigsawFaster,
+  bubbleShooterTips,
+  blockPuzzleTips,
 ];
 
 export const guidesPath = "/guides/";
