@@ -19,6 +19,9 @@ export type CheckersStrings = {
   crownYou: string;
   crownHop: string;
   crowned: string;
+  /** Online: which side you have this round. */
+  onlineGreen: string;
+  onlineWood: string;
   reason: Record<"captured" | "blocked" | "quiet" | "repeat", string>;
   /** Name for the other side in Teach me ("Hop", or "your opponent" in 2-player), used as a subject. */
   opp: { hop: string; friend: string };
@@ -44,6 +47,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "Uh oh, you got a king! It can move backward now.",
     crownHop: "Crown me! Now I can hop both ways.",
     crowned: "Crowned! A king moves both ways.",
+    onlineGreen: "You're green this round, so you go first.",
+    onlineWood: "You're wood this round. Green goes first, then it's you.",
     reason: {
       captured: "Every piece was captured",
       blocked: "No moves left",
@@ -99,6 +104,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "¡Uy, ya tienes una dama! Ahora puede ir hacia atrás.",
     crownHop: "¡Coróname! Ahora salto en las dos direcciones.",
     crowned: "¡Coronada! Una dama se mueve en ambas direcciones.",
+    onlineGreen: "Esta vez llevas las verdes, así que empiezas tú.",
+    onlineWood: "Esta vez llevas las de madera. Empiezan las verdes y luego vas tú.",
     reason: {
       captured: "Todas las fichas fueron capturadas",
       blocked: "No quedan movimientos",
@@ -153,6 +160,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "Opa, você fez uma dama! Agora ela anda para trás também.",
     crownHop: "Virei dama! Agora pulo para os dois lados.",
     crowned: "Virou dama! A dama anda para os dois lados.",
+    onlineGreen: "Nesta rodada você é o verde e começa jogando.",
+    onlineWood: "Nesta rodada você é a madeira. O verde começa, depois é sua vez.",
     reason: {
       captured: "Todas as peças foram capturadas",
       blocked: "Sem lances possíveis",
@@ -207,6 +216,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "Eyvah, dama çıkardın! Artık geri de gidebilir.",
     crownHop: "Dama oldum! Artık iki yöne de zıplarım.",
     crowned: "Dama oldu! Dama iki yöne de gider.",
+    onlineGreen: "Bu el yeşilsin, ilk hamle senin.",
+    onlineWood: "Bu el ahşapsın. Önce yeşil oynar, sonra sen.",
     reason: {
       captured: "Bütün taşlar alındı",
       blocked: "Oynanacak hamle kalmadı",
@@ -257,6 +268,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "Oh oh, vous avez une dame ! Elle peut reculer maintenant.",
     crownHop: "Je suis dame ! Je saute dans les deux sens.",
     crowned: "Dame ! Elle se déplace dans les deux sens.",
+    onlineGreen: "Vous avez les verts cette manche : à vous de commencer.",
+    onlineWood: "Vous avez le bois cette manche. Les verts commencent, puis c'est à vous.",
     reason: {
       captured: "Toutes les pièces ont été prises",
       blocked: "Plus aucun coup possible",
@@ -311,6 +324,8 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     crownYou: "Oh oh, du hast eine Dame! Die kann jetzt auch rückwärts.",
     crownHop: "Ich bin Dame! Jetzt hüpfe ich in beide Richtungen.",
     crowned: "Dame! Sie zieht in beide Richtungen.",
+    onlineGreen: "Diese Runde spielst du Grün und fängst an.",
+    onlineWood: "Diese Runde spielst du Holz. Grün beginnt, dann bist du dran.",
     reason: {
       captured: "Alle Steine wurden geschlagen",
       blocked: "Keine Züge mehr möglich",

@@ -15,7 +15,12 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { finishVs, readTally, type Tally, type VsMode } from "../shared/vs";
+import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
+import { useEmbed } from "../shared/EmbedContext";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
+import { onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import {
   botMove,
@@ -34,6 +39,7 @@ import {
   type Lesson,
   type Level,
   type Move,
+  type Side,
   type State,
 } from "./engine";
 import { checkersStrings } from "./strings";
@@ -46,6 +52,10 @@ function pick<T>(l: T[]) {
 /** How long each hop of a jump takes on screen. */
 const STEP = 320;
 const startIds = (st: State) => st.b.map((v, i) => (v ? i : -1));
+/** The board while waiting for an opponent: no pieces at all. */
+const blank = (): State => ({ b: new Array(64).fill(0), turn: 1, quiet: 0 });
+/** The game as the table server sends it (tables/src/plugins/checkers.ts). */
+type OnlineG = { b: number[]; turn: Side; side: Side; last: Move | null; ply: number; end: string | null };
 
 type View = { b: number[]; ids: number[] };
 type Snap = { state: State; ids: number[]; hist: string[] };
@@ -55,7 +65,9 @@ export function Checkers({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const v = vsStrings[locale];
   const x = checkersStrings[locale];
-  const [mode, setMode] = useState<VsMode>("easy");
+  const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
+  const [mode, setMode] = useState<AnyVsMode>("easy");
   const [state, setState] = useState<State>(initial);
   const [view, setView] = useState<View>(() => {
     const st = initial();
@@ -85,6 +97,10 @@ export function Checkers({ locale }: { locale: Locale }) {
   const worker = useRef<Worker | null>(null);
   const reqId = useRef(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** "round:ply" of the table position the board shows (or is animating towards). */
+  const synced = useRef("");
   const dragRef = useRef<{
     from: number;
     x0: number;
@@ -95,6 +111,12 @@ export function Checkers({ locale }: { locale: Locale }) {
   useEffect(() => {
     setProfile(loadProfile());
     setTally(readTally("checkers-easy"));
+    // opened from an invite link: go straight to that table
+    const code = new URLSearchParams(window.location.search).get("table");
+    if (code) {
+      reset("online");
+      void table.join(code.toUpperCase());
+    }
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));
     } catch {
@@ -105,6 +127,7 @@ export function Checkers({ locale }: { locale: Locale }) {
       worker.current?.terminate();
       t.forEach(clearTimeout);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const later = (fn: () => void, ms: number) => {
@@ -117,11 +140,12 @@ export function Checkers({ locale }: { locale: Locale }) {
   }, []);
 
   const reset = useCallback(
-    (m: VsMode) => {
+    (m: AnyVsMode) => {
       reqId.current++;
       timers.current.forEach(clearTimeout);
       timers.current = [];
-      const st = initial();
+      synced.current = "";
+      const st = m === "online" ? blank() : initial();
       setMode(m);
       setState(st);
       setView({ b: st.b, ids: startIds(st) });
@@ -137,19 +161,57 @@ export function Checkers({ locale }: { locale: Locale }) {
       setLesson(null);
       setEnd(null);
       setTally(readTally(`checkers-${m}`));
-      say("idle", m === "2p" ? x.greenTurn : pick(v.hop.idle));
+      say("idle", m === "2p" ? x.greenTurn : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
-    [say, v, x.greenTurn],
+    [say, v, x.greenTurn, o.pickTitle],
   );
+
+  const table = useTable({
+    game: "checkers",
+    locale,
+    onNoOpponent: () => {
+      reset("medium");
+      say("happy", o.hopSits);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const online = mode === "online";
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "checkers",
+    active: online,
+    profile,
+    setProfile: (p) => {
+      setProfile(p);
+      setTally(readTally("checkers-online"));
+    },
+    setEnd,
+    say,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const og = online ? (round.view?.g as OnlineG | undefined) : undefined;
+  const mySide: Side = og?.side ?? 1;
+  /** Wood sees the board turned round, so their own pieces sit at the bottom. */
+  const flip = online && mySide === -1;
+  /** Board square to screen square (the same mapping works both ways). */
+  const disp = (i: number) => (flip ? 63 - i : i);
 
   /** Centre of a square in stage coordinates, for particles. */
   const centerOf = (i: number) => {
     const b = boardRef.current?.getBoundingClientRect();
     const st = stage.current?.getBoundingClientRect();
     if (!b || !st) return { x: 0, y: 0 };
+    const d = disp(i);
     return {
-      x: b.left - st.left + (colOf(i) + 0.5) * (b.width / 8),
-      y: b.top - st.top + (rowOf(i) + 0.5) * (b.height / 8),
+      x: b.left - st.left + (colOf(d) + 0.5) * (b.width / 8),
+      y: b.top - st.top + (rowOf(d) + 0.5) * (b.height / 8),
     };
   };
 
@@ -212,8 +274,12 @@ export function Checkers({ locale }: { locale: Locale }) {
   };
 
   /** Play a move: slide the piece hop by hop, splash each captured piece, then commit. */
-  const play = (m: Move, by: "human" | "hop") => {
+  const play = (m: Move, by: "human" | "hop" | "online") => {
     const id = reqId.current;
+    if (online && by === "human") {
+      table.send({ t: "move", m: { from: m.from, path: m.path } });
+      if (round.view) synced.current = `${round.view.round}:${(og?.ply ?? 0) + 1}`;
+    }
     setBusy(true);
     setSel(null);
     setDrag(null);
@@ -268,6 +334,20 @@ export function Checkers({ locale }: { locale: Locale }) {
       () => {
         if (id !== reqId.current) return;
         const n = make(state, m);
+        if (online) {
+          // the table decides the result and Hop narrates the turns: just settle the board
+          setState(n);
+          setView({ b: n.b, ids: vi });
+          setLast(m);
+          setBusy(false);
+          if (m.crown) {
+            const pt = centerOf(to(m));
+            particles.current?.burst(pt.x, pt.y);
+            sfx.flag();
+            haptic([15, 30, 15]);
+          }
+          return;
+        }
         const h = [...hist, key(n)];
         setStack((st) => [...st, { state, ids: view.ids, hist }]);
         setState(n);
@@ -308,7 +388,7 @@ export function Checkers({ locale }: { locale: Locale }) {
 
   // Hop plays wood (the top side)
   useEffect(() => {
-    if (mode === "2p" || state.turn !== -1 || over || busy) return;
+    if (mode === "2p" || mode === "online" || state.turn !== -1 || over || busy) return;
     setThinking(true);
     if (mood !== "nervous") say("think", pick(v.hop.think));
     const id = ++reqId.current;
@@ -339,8 +419,58 @@ export function Checkers({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state, mode, over, busy]);
 
-  const myTurn =
-    !over && !busy && !thinking && (mode === "2p" || state.turn === 1);
+  // ---- online: follow the table's board, animating each new move from the position on screen ----
+  useEffect(() => {
+    if (!online || busy) return;
+    const tv = round.view;
+    if (!og || !tv) {
+      if (synced.current !== "") {
+        synced.current = "";
+        const st = blank();
+        setState(st);
+        setView({ b: st.b, ids: startIds(st) });
+        setLast(null);
+        setSel(null);
+      }
+      return;
+    }
+    const k = `${tv.round}:${og.ply}`;
+    if (k === synced.current) return;
+    const [r0, p0] = synced.current.split(":").map(Number);
+    // our own move is still on its way to the table
+    if (r0 === tv.round && p0 === og.ply + 1 && tv.status === "playing") return;
+    synced.current = k;
+    const m = og.last;
+    const next =
+      r0 === tv.round && p0 === og.ply - 1 && m
+        ? legal(state).find((q) => q.from === m.from && q.path.join() === m.path.join())
+        : undefined;
+    if (next && make(state, next).b.join() === og.b.join()) {
+      play(next, "online");
+      return;
+    }
+    // a new round, a reconnect, or anything unexpected: show the table's board as it is
+    const st: State = { b: og.b, turn: og.turn, quiet: 0 };
+    reqId.current++;
+    setState(st);
+    setView({ b: st.b, ids: startIds(st) });
+    setLast(og.ply ? og.last : null);
+    setSel(null);
+    setGhosts([]);
+    setBusy(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, og, busy, round.view?.round, round.view?.status]);
+
+  // a new round: say which side you have
+  useEffect(() => {
+    if (!online || !og || round.view?.status !== "playing" || og.ply !== 0) return;
+    say(mySide === 1 ? "idle" : "think", mySide === 1 ? x.onlineGreen : x.onlineWood);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [online, round.view?.round, round.view?.status, mySide]);
+
+  const myTurn = online
+    ? round.myTurn && !busy && state.turn === mySide
+    : !over && !busy && !thinking && (mode === "2p" || state.turn === 1);
   const moves = myTurn ? legal(state) : [];
   const forced = moves.length > 0 && moves[0].caps.length > 0;
   const movable = new Set(moves.map((m) => m.from));
@@ -358,7 +488,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     const col = Math.floor(((cx - b.left) / b.width) * 8);
     const row = Math.floor(((cy - b.top) / b.height) * 8);
     if (col < 0 || col > 7 || row < 0 || row > 7) return -1;
-    return row * 8 + col;
+    return disp(row * 8 + col);
   };
 
   const choose = (i: number): boolean => {
@@ -465,13 +595,21 @@ export function Checkers({ locale }: { locale: Locale }) {
     w.postMessage({ id: -id - 1, kind: "teach", state });
   };
 
-  const modes: { id: VsMode; label: string }[] = [
+  const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
     { id: "hard", label: c.hard },
     { id: "2p", label: v.twoPlayer },
+    ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
-  const turnLabel = over
+  const rv = round.view;
+  const turnLabel = online
+    ? rv?.status === "playing"
+      ? rv.turn === rv.you
+        ? v.yourTurn
+        : o.theirTurn(round.nameOf(rv.turn))
+      : ""
+    : over
     ? ""
     : mode === "2p"
       ? state.turn === 1
@@ -481,6 +619,9 @@ export function Checkers({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
   const lessonPath = lesson ? lesson.move.path : [];
+  // seat colours for the bar: whoever has green this round shows green
+  const seat0Green = !rv || (rv.you === 0) === (mySide === 1);
+  const seatColors = seat0Green ? ["#6cc24a", "#8a5a30"] : ["#8a5a30", "#6cc24a"];
   const lastSquares = last ? [last.from, ...last.path] : [];
 
   return (
@@ -489,7 +630,11 @@ export function Checkers({ locale }: { locale: Locale }) {
       scene="sudoku"
       modes={modes}
       mode={mode}
-      onMode={(m) => reset(m as VsMode)}
+      onMode={(m) => {
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
+        reset(m as AnyVsMode);
+      }}
       stats={
         <>
           <span className={sh.turn}>
@@ -513,7 +658,11 @@ export function Checkers({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={lesson?.text}
+      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="checkers" /> : undefined}
       below={
+        online ? (
+          <OnlineBar table={table} locale={locale} colors={seatColors} />
+        ) : (
         <div className={sh.controls}>
           <button
             type="button"
@@ -550,6 +699,7 @@ export function Checkers({ locale }: { locale: Locale }) {
             {c.newGame}
           </button>
         </div>
+        )
       }
     >
       <div
@@ -565,7 +715,8 @@ export function Checkers({ locale }: { locale: Locale }) {
           setDrag(null);
         }}
       >
-        {Array.from({ length: 64 }, (_, i) => {
+        {Array.from({ length: 64 }, (_, d) => {
+          const i = disp(d);
           if (!isDark(i))
             return (
               <span
@@ -614,8 +765,8 @@ export function Checkers({ locale }: { locale: Locale }) {
                 className={`${s.piece} ${dragging ? s.dragging : ""} ${sel === i ? s.lifted : ""}`}
                 style={
                   {
-                    "--r": rowOf(i),
-                    "--c": colOf(i),
+                    "--r": rowOf(disp(i)),
+                    "--c": colOf(disp(i)),
                     "--dx": `${dragging ? drag.dx : 0}px`,
                     "--dy": `${dragging ? drag.dy : 0}px`,
                   } as CSSProperties
@@ -630,7 +781,7 @@ export function Checkers({ locale }: { locale: Locale }) {
               key={`g${g.id}`}
               className={`${s.piece} ${s.ghost}`}
               style={
-                { "--r": rowOf(g.sq), "--c": colOf(g.sq) } as CSSProperties
+                { "--r": rowOf(disp(g.sq)), "--c": colOf(disp(g.sq)) } as CSSProperties
               }
             >
               <Disc v={g.v} seed={g.id} />
@@ -638,6 +789,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           ))}
         </div>
       </div>
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );
