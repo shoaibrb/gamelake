@@ -1,4 +1,7 @@
 import type { TranslatedArticle } from "../types";
+import playLudoOnlineWithFriends from "./play-ludo-online-with-friends";
+import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
+import playChessOnlineWithFriends from "./play-chess-online-with-friends";
 import bestStartingWords from "./best-starting-words";
 import blockPuzzleTips from "./block-puzzle-tips";
 import bubbleShooterTips from "./bubble-shooter-tips";
@@ -115,4 +118,7 @@ export const translations: TranslatedArticle[] = [
   howToDoACrosswordPuzzle,
   howToFindWordsInAWordSearch,
   wordSearchForKids,
+  playLudoOnlineWithFriends,
+  playSeaBattleOnlineWithFriends,
+  playChessOnlineWithFriends,
 ];
