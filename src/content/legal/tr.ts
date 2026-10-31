@@ -74,6 +74,14 @@ const tr: LegalSet = {
         ],
       },
       {
+        heading: "Bize oyun gönderirseniz",
+        body: [
+          "Geliştiriciler sayfasından bir oyun gönderdiğinizde adınızı ya da stüdyonuzun adını, e-posta adresinizi, oyunun adını, açıklamasını, kategorisini ve dillerini, verdiğiniz bağlantıları, sayfanın dilini ve gönderim zamanını saklarız. Bunları yalnızca oyunu incelemek ve onayınızla bu oyun hakkında size yanıt vermek için kullanırız. Sizi hiçbir e-posta listesine eklemeyiz.",
+          "Gönderimleri, incelemeyi bitirdikten sonra en fazla 12 ay, yayımladığımız oyunlar için ise (adınızı verebilmek için) daha uzun süre saklarız. hello@gamelake.com adresinden isterseniz sizinkini daha önce sileriz. İstenmeyen gönderimleri önlemek için formu göndermekte kullanılan IP adresi güvenlik kayıtlarımızda en fazla 24 saat tutulur.",
+          "Yerleştirilen oyunlar: bir GameLake oyunu başka bir web sitesine yerleştirildiğinde, günde kaç kez ve hangi sitede (yalnızca alan adı) yüklendiğini sayarız. Yerleştirilen oyunlar oyuncu profili oluşturmaz ve skor göndermez; ilerleme tarayıcıda kalır.",
+        ],
+      },
+      {
         heading: "Neden kullanıyoruz",
         body: [
           "Bu verileri yalnızca oyunları çalıştırmak, ilerlemenizi kaydetmek, liderlik tablolarını göstermek, siteyi güvende tutmak ve insanların hangi oyunlardan hoşlandığını anlamak için kullanırız. Hukuki dayanağımız, talep ettiğiniz hizmeti sunmak ve hizmeti güvende tutma ve geliştirme konusundaki meşru menfaatimizdir.",
@@ -142,6 +150,18 @@ const tr: LegalSet = {
         heading: "İçeriğimiz",
         body: [
           "GameLake'teki oyunlar, görseller, karakterler (Hop dahil), metinler ve kodlar GameLake'e aittir. Bağlantı ve ekran görüntüsü paylaşabilirsiniz, ancak lütfen oyunları veya görselleri kopyalamayın ya da yeniden yayımlamayın.",
+        ],
+      },
+      {
+        heading: "Oyunlarımızı yerleştirme",
+        body: [
+          "GameLake'in kendi oyunlarını Yerleştir düğmesindeki ya da Geliştiriciler sayfasındaki kodla web sitenize ücretsiz yerleştirebilirsiniz. Çerçeveyi, GameLake çubuğunu ve kaynak bağlantısını olduğu gibi bırakın: kırpmayın, örtmeyin, üstüne bir şey koymayın ya da gizlemeyin; oyunları kendinizinmiş gibi göstermeyin ve yasa dışı, yetişkin, nefret ya da kumar içerikli sitelere yerleştirmeyin. Yerleştirmek size oyunlar üzerinde bu şekilde göstermenin ötesinde bir hak vermez. Bu kurallara uymayan yerleştirmeleri durdurabilir, oyunları istediğimiz zaman değiştirebilir ya da kaldırabiliriz.",
+        ],
+      },
+      {
+        heading: "Oyun gönderimleri",
+        body: [
+          "Bize bir oyun gönderirseniz telif hakkı sizde kalır. GameLake'e oyunu barındırmak, uyarlamak, çevirmek ve başka sitelere yerleştirilenler dahil GameLake markasıyla göstermek için ücretsiz, münhasır olmayan, dünya çapında bir lisans verir ve içindeki her şeyin haklarına sahip olduğunuzu onaylarsınız. Karşılığında oyun sayfasında ve emeği geçenler bölümümüzde adınıza ve bağlantınıza yer veririz. Gönderimler için ödeme yapmayız ve hiçbir oyunu yayımlamak zorunda değiliz. Kabul edilen oyunları kendimiz inceler ve yeniden kurarız; gönderilen kod incelenmeden GameLake'te asla çalışmaz.",
         ],
       },
       {

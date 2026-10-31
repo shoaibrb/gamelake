@@ -52,6 +52,13 @@ export type Game = {
   slug: Record<Locale, string>;
   /** One-line pitch shown on cards and game pages. */
   blurb: Record<Locale, string>;
+  /**
+   * Can other sites embed it (Embed button, /embed/<id>/ page with the GameLake bar)?
+   * Every game we build is embeddable; games pulled from distributors set this to false.
+   */
+  embeddable?: boolean;
+  /** Contributed games: the maker's name and link, shown on the game page and in the About page credits. */
+  credit?: { name: string; url?: string };
 };
 
 /**
@@ -453,6 +460,12 @@ export const gamesSegment: Record<Locale, string> = {
   fr: "jeux",
   de: "spiele",
 };
+
+/** Games other sites may embed (all first-party games unless marked otherwise). */
+export function isEmbeddable(game: Game): boolean {
+  return game.embeddable !== false;
+}
+export const embeddableGames = (): Game[] => games.filter(isEmbeddable);
 
 export function findGameBySlug(locale: Locale, slug: string): Game | undefined {
   return games.find((g) => g.slug[locale] === slug);

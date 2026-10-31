@@ -52,6 +52,7 @@ export function GET() {
     "## Optional",
     "",
     `- [About GameLake](${siteUrl}/about/)`,
+    `- [For developers](${siteUrl}/developers/): embed any GameLake game on another site for free (iframe with a GameLake bar), or submit an HTML5 game for review.`,
     `- [Privacy policy](${siteUrl}/privacy/)`,
     `- [Terms of use](${siteUrl}/terms/)`,
     "",

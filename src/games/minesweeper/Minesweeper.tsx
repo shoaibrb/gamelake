@@ -1,5 +1,6 @@
 "use client";
 
+import { EmbedEndBrand } from "../shared/GameShell";
 import {
   useCallback,
   useEffect,
@@ -1021,6 +1022,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     : t.playAgain}
                 </button>
               </div>
+              <EmbedEndBrand locale={locale} />
             </div>
           </div>
         )}

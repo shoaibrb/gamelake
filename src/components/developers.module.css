@@ -1,0 +1,613 @@
+/* ---------- Embed button on the game page (next to full screen) ---------- */
+.embedIcon {
+  position: absolute;
+  top: -14px;
+  right: 58px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 0 0 2px var(--line), 0 3px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.embedIcon:hover {
+  color: var(--splash-text);
+}
+.embedIcon:active {
+  transform: scale(0.92);
+}
+
+/* "Get embed code" on the developers page */
+.codeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.codeBtn span {
+  color: var(--splash-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.codeBtn:hover {
+  box-shadow: inset 0 0 0 2px var(--splash);
+}
+
+/* ---------- Dialog ---------- */
+.dialog {
+  width: min(980px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgba(3, 12, 18, 0.72);
+}
+.panel {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.panelHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.panelHead h2 {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  cursor: pointer;
+}
+.panelIntro {
+  margin: -6px 0 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.panelBody {
+  display: grid;
+  grid-template-columns: minmax(250px, 300px) 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.group legend,
+.legend {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+}
+.pills button {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--ink);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.pills button[aria-pressed="true"] {
+  background: var(--splash);
+  color: var(--on-splash);
+  font-weight: 700;
+}
+.dims {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--ink-muted);
+}
+.dims label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.dims input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+.dims span {
+  padding-bottom: 10px;
+}
+.accentRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.swatchDefault,
+.colorPick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px 0 8px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 600 14px var(--font-sans);
+  cursor: pointer;
+}
+.swatchDefault[aria-pressed="true"],
+.colorPick[data-on="true"] {
+  border-color: var(--splash);
+}
+.swatchDefault,
+.colorPick {
+  flex: none;
+}
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.colorPick input[type="color"] {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.hex {
+  flex: none;
+  width: 8.5ch;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 16px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.hex:focus {
+  outline: none;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--splash);
+}
+.selectRow select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.previewCol {
+  min-width: 0;
+}
+.preview {
+  position: relative;
+  overflow: hidden;
+  /* like most host pages: an iframe whose colour scheme differs from its page gets an opaque
+     backdrop, which would hide the transparent-background option in the preview */
+  color-scheme: normal;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.preview iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  display: block;
+  transform-origin: 0 0;
+}
+/* transparent background: show it on a checkerboard so it's obvious */
+.checker {
+  background-color: #dfe6e3;
+  background-image: linear-gradient(45deg, #c4cfcb 25%, transparent 25%), linear-gradient(-45deg, #c4cfcb 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #c4cfcb 75%), linear-gradient(-45deg, transparent 75%, #c4cfcb 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+.codeLabel {
+  display: block;
+}
+.code {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+}
+.panelActions {
+  display: flex;
+  justify-content: flex-end;
+}
+.copy {
+  min-height: 48px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 16px var(--font-sans);
+  box-shadow: var(--pop);
+  cursor: pointer;
+}
+.copy:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--splash-press);
+}
+@media (max-width: 760px) {
+  .panel {
+    padding: var(--space-4);
+  }
+  .panelHead h2 {
+    font-size: 20px;
+  }
+  .panelBody {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .copy {
+    width: 100%;
+  }
+  /* 16px: iPhones zoom into smaller fields */
+  .code {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Developers page ---------- */
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+.hero h1 {
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.05;
+}
+.lead {
+  margin: var(--space-3) 0 var(--space-4);
+  max-width: 640px;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.jump a:first-child {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+.section {
+  scroll-margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.section h2 {
+  font-size: clamp(26px, 4vw, 34px);
+}
+.section h3 {
+  font-size: 20px;
+  margin-top: var(--space-2);
+}
+.section p {
+  margin: 0;
+  line-height: 1.6;
+}
+.cardBox {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+.list {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.55;
+}
+.list li::marker {
+  color: var(--splash-text);
+}
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table th,
+.table td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.table th {
+  color: var(--ink-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table code {
+  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--splash-text);
+  white-space: nowrap;
+}
+.gameGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--space-3);
+}
+.gameCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+}
+.gameCard img,
+.gameThumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  background: var(--deep);
+  overflow: hidden;
+}
+.gameCard strong {
+  font: 800 17px var(--font-display);
+}
+.gameCard a {
+  color: var(--ink);
+  text-decoration: none;
+}
+@media (max-width: 640px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .cardBox {
+    padding: var(--space-4);
+  }
+  .gameGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+  }
+  .gameCard {
+    padding: 8px;
+  }
+  .gameCard strong {
+    font-size: 15px;
+  }
+  .codeBtn {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .table {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Submission form ---------- */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.field small {
+  color: var(--ink-muted);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+.field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--splash);
+}
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.langs legend {
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.langs label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  background: var(--surface-sunken);
+  font-size: 14px;
+  cursor: pointer;
+}
+.langs input {
+  accent-color: var(--splash);
+}
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.agree input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 1px 0 0;
+  accent-color: var(--splash);
+}
+/* honeypot: off screen for people, still in the form for bots */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.submitRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.error {
+  margin: 0;
+  color: var(--buoy);
+  font-weight: 700;
+}
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.done h3 {
+  font-size: 24px;
+}
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}

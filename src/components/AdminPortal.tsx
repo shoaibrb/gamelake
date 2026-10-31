@@ -106,7 +106,7 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "players" | "scores" | "ads";
+type Tab = "overview" | "players" | "scores" | "ads" | "developers";
 
 export function AdminPortal() {
   const [access, setAccess] = useState<"loading" | "signin" | "denied" | "offline" | "ok">("loading");
@@ -141,7 +141,7 @@ export function AdminPortal() {
       <div className={s.head}>
         <h1>Admin</h1>
         <nav className={s.tabs} aria-label="Admin sections">
-          {(["overview", "players", "scores", "ads"] as Tab[]).map((t) => (
+          {(["overview", "players", "scores", "ads", "developers"] as Tab[]).map((t) => (
             <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>
               {t[0].toUpperCase() + t.slice(1)}
             </button>
@@ -152,6 +152,7 @@ export function AdminPortal() {
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
       {tab === "ads" && <AdsPanel />}
+      {tab === "developers" && <DevelopersPanel />}
       {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
     </div>
   );
@@ -565,5 +566,123 @@ function AdsPanel() {
       </div>
       {msg && <p className={s.msg}>{msg}</p>}
     </form>
+  );
+}
+
+/* ---------------- Developers: game submissions and embeds ---------------- */
+
+type Submission = {
+  id: number;
+  name: string;
+  email: string;
+  title: string;
+  description: string;
+  play_url: string;
+  source_url: string | null;
+  category: string;
+  languages: string;
+  locale: string;
+  status: string;
+  created_at: number;
+};
+const STATUSES = ["new", "reviewing", "accepted", "declined"];
+
+function DevelopersPanel() {
+  const [status, setStatus] = useState("");
+  const [rows, setRows] = useState<Submission[] | null>(null);
+  const [embeds, setEmbeds] = useState<{ hosts: { host: string; n: number; games: number }[]; perGame: { game: string; n: number }[] } | null>(null);
+  const load = useCallback(() => {
+    api<{ rows: Submission[] }>(`admin/submissions?${new URLSearchParams({ status })}`)
+      .then((r) => setRows(r.rows))
+      .catch(() => {});
+  }, [status]);
+  useEffect(load, [load]);
+  useEffect(() => {
+    api<NonNullable<typeof embeds>>("admin/embeds")
+      .then(setEmbeds)
+      .catch(() => {});
+  }, []);
+  const setRowStatus = (id: number, st: string) => void api(`admin/submissions/${id}`, { method: "PATCH", body: { status: st } }).then(load);
+
+  return (
+    <>
+      <section className={s.card}>
+        <h2>Game submissions</h2>
+        <p className={s.muted}>Sent from the For developers page. Play the build, then reply by email if it&apos;s a fit. Never run a submitted build on gamelake.com without reviewing and rebuilding it.</p>
+        <div className={s.toolbar}>
+          <div className={s.pills}>
+            {["", ...STATUSES].map((st) => (
+              <button key={st || "all"} type="button" aria-pressed={status === st} onClick={() => setStatus(st)}>
+                {st ? st[0].toUpperCase() + st.slice(1) : "All"}
+              </button>
+            ))}
+          </div>
+        </div>
+        {!rows ? (
+          <p className={s.muted}>Loading…</p>
+        ) : rows.length === 0 ? (
+          <p className={s.muted}>No submissions yet.</p>
+        ) : (
+          <div className={s.table}>
+            {rows.map((r) => (
+              <article key={r.id} className={s.card} style={{ margin: "8px 0" }}>
+                <h3>
+                  {r.title} <small className={s.muted}>· {r.category} · {r.languages} · {ago(r.created_at)}</small>
+                </h3>
+                <p style={{ whiteSpace: "pre-wrap", margin: "6px 0" }}>{r.description}</p>
+                <p className={s.muted} style={{ margin: "6px 0" }}>
+                  {r.name} · <a href={`mailto:${r.email}`}>{r.email}</a> ·{" "}
+                  <a href={r.play_url} target="_blank" rel="noopener noreferrer nofollow">
+                    Playable build ↗
+                  </a>
+                  {r.source_url && (
+                    <>
+                      {" · "}
+                      <a href={r.source_url} target="_blank" rel="noopener noreferrer nofollow">
+                        Source ↗
+                      </a>
+                    </>
+                  )}
+                </p>
+                <div className={s.toolbar}>
+                  <select value={r.status} onChange={(e) => setRowStatus(r.id, e.target.value)} aria-label="Status">
+                    {STATUSES.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    className={s.del}
+                    aria-label="Delete submission"
+                    title="Delete submission"
+                    onClick={() => {
+                      if (window.confirm("Delete this submission?")) void api(`admin/submissions/${r.id}`, { method: "DELETE" }).then(load);
+                    }}
+                  >
+                    🗑
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </section>
+      <section className={s.card}>
+        <h2>Embeds · last 30 days</h2>
+        <p className={s.muted}>Loads of embedded games, by the site they&apos;re on.</p>
+        {!embeds ? (
+          <p className={s.muted}>Loading…</p>
+        ) : embeds.hosts.length === 0 ? (
+          <p className={s.muted}>No embeds yet.</p>
+        ) : (
+          <div className={s.split}>
+            <HBars rows={embeds.hosts.map((h) => ({ label: h.host, n: h.n, sub: `${h.games} game${h.games === 1 ? "" : "s"}` }))} />
+            <HBars rows={embeds.perGame.map((g) => ({ label: gameName(g.game), n: g.n }))} />
+          </div>
+        )}
+      </section>
+    </>
   );
 }

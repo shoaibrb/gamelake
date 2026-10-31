@@ -9,8 +9,10 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 
 ## Checklist for every new game
 1. Engine + component + strings (all 6 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
-2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameView.tsx`,
+2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameBody.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
+   Games are embeddable by default (Embed button, `/embed/<id>/` with the GameLake bar); only
+   third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to `DAILY_IDS` in
    `src/games/shared/dailies.ts`, and make it honour the `#daily` link from the Daily hub.
 3. Cover + scene art in the lake/Hop style (`public/covers`, `public/scenes`), add the id to `coversAvailable`.

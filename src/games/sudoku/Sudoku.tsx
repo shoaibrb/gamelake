@@ -1,5 +1,6 @@
 "use client";
 
+import { EmbedEndBrand } from "../shared/GameShell";
 import {
   useCallback,
   useEffect,
@@ -973,6 +974,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
                   {mode === "daily" && status === "won" ? t.next : t.playAgain}
                 </button>
               </div>
+              <EmbedEndBrand locale={locale} />
             </div>
           </div>
         )}

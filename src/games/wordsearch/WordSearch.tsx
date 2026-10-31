@@ -1,5 +1,6 @@
 "use client";
 
+import { EmbedEndBrand } from "../shared/GameShell";
 import {
   useCallback,
   useEffect,
@@ -848,6 +849,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
                   {mode === "daily" ? t.next : t.playAgain}
                 </button>
               </div>
+              <EmbedEndBrand locale={locale} />
             </div>
           </div>
         )}

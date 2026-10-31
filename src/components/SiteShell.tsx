@@ -13,6 +13,7 @@ import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { AchievementToast } from "./AchievementToast";
 import { dailyHubPath } from "@/lib/dailyRoute";
+import { developersPath } from "@/lib/developerStrings";
 import s from "./site.module.css";
 
 export function LogoMark({ size = 40 }: { size?: number }) {
@@ -128,6 +129,7 @@ export function SiteShell({
               </Link>
             )}
             <Link href={localePath(locale, "about/")}>{t.footer.about}</Link>
+            <Link href={developersPath(locale)}>{t.footer.developers}</Link>
             <Link href={localePath(locale, "privacy/")}>
               {t.footer.privacy}
             </Link>

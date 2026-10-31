@@ -1,0 +1,829 @@
+import { localePath, type Locale } from "./i18n";
+
+/** Words on the GameLake bar inside every embedded game, and on its end card. */
+export type EmbedBarStrings = {
+  fullScreen: string;
+  moreGames: string;
+  loading: string;
+  /** End card line: "Played on GameLake". */
+  playedOn: string;
+  playMore: string;
+};
+
+export const embedBarStrings: Record<Locale, EmbedBarStrings> = {
+  en: { fullScreen: "Play full screen", moreGames: "More games", loading: "Loading…", playedOn: "Played on GameLake", playMore: "More free games" },
+  es: { fullScreen: "Pantalla completa", moreGames: "Más juegos", loading: "Cargando…", playedOn: "Jugado en GameLake", playMore: "Más juegos gratis" },
+  pt: { fullScreen: "Tela cheia", moreGames: "Mais jogos", loading: "Carregando…", playedOn: "Jogado no GameLake", playMore: "Mais jogos grátis" },
+  tr: { fullScreen: "Tam ekran oyna", moreGames: "Daha fazla oyun", loading: "Yükleniyor…", playedOn: "GameLake'te oynandı", playMore: "Daha fazla ücretsiz oyun" },
+  fr: { fullScreen: "Plein écran", moreGames: "Plus de jeux", loading: "Chargement…", playedOn: "Joué sur GameLake", playMore: "Plus de jeux gratuits" },
+  de: { fullScreen: "Im Vollbild spielen", moreGames: "Mehr Spiele", loading: "Lädt …", playedOn: "Gespielt auf GameLake", playMore: "Mehr kostenlose Spiele" },
+};
+
+/** The Embed dialog on game pages and the developers page. */
+export type EmbedDialogStrings = {
+  button: string;
+  getCode: string;
+  title: (game: string) => string;
+  intro: string;
+  size: string;
+  responsive: string;
+  custom: string;
+  width: string;
+  height: string;
+  theme: string;
+  themes: { auto: string; dark: string; light: string };
+  accent: string;
+  accentDefault: string;
+  transparent: string;
+  language: string;
+  preview: string;
+  code: string;
+  copy: string;
+  copied: string;
+  close: string;
+  rules: string;
+};
+
+export const embedDialogStrings: Record<Locale, EmbedDialogStrings> = {
+  en: {
+    button: "Embed",
+    getCode: "Get embed code",
+    title: (g) => `Embed ${g} on your site`,
+    intro: "Free to use. Paste the code into any page; the game keeps the GameLake bar and link.",
+    size: "Size",
+    responsive: "Responsive",
+    custom: "Custom",
+    width: "Width",
+    height: "Height",
+    theme: "Theme",
+    themes: { auto: "Auto", dark: "Dark", light: "Light" },
+    accent: "Accent colour",
+    accentDefault: "GameLake lime",
+    transparent: "Transparent background",
+    language: "Language",
+    preview: "Preview",
+    code: "Embed code",
+    copy: "Copy code",
+    copied: "Copied!",
+    close: "Close",
+    rules: "Embedding rules",
+  },
+  es: {
+    button: "Insertar",
+    getCode: "Obtener código",
+    title: (g) => `Inserta ${g} en tu web`,
+    intro: "Gratis. Pega el código en cualquier página; el juego conserva la barra y el enlace de GameLake.",
+    size: "Tamaño",
+    responsive: "Adaptable",
+    custom: "Personalizado",
+    width: "Ancho",
+    height: "Alto",
+    theme: "Tema",
+    themes: { auto: "Automático", dark: "Oscuro", light: "Claro" },
+    accent: "Color de acento",
+    accentDefault: "Lima de GameLake",
+    transparent: "Fondo transparente",
+    language: "Idioma",
+    preview: "Vista previa",
+    code: "Código para insertar",
+    copy: "Copiar código",
+    copied: "¡Copiado!",
+    close: "Cerrar",
+    rules: "Normas para insertar",
+  },
+  pt: {
+    button: "Incorporar",
+    getCode: "Pegar o código",
+    title: (g) => `Incorpore ${g} no seu site`,
+    intro: "Grátis. Cole o código em qualquer página; o jogo mantém a barra e o link do GameLake.",
+    size: "Tamanho",
+    responsive: "Responsivo",
+    custom: "Personalizado",
+    width: "Largura",
+    height: "Altura",
+    theme: "Tema",
+    themes: { auto: "Automático", dark: "Escuro", light: "Claro" },
+    accent: "Cor de destaque",
+    accentDefault: "Lima do GameLake",
+    transparent: "Fundo transparente",
+    language: "Idioma",
+    preview: "Prévia",
+    code: "Código de incorporação",
+    copy: "Copiar código",
+    copied: "Copiado!",
+    close: "Fechar",
+    rules: "Regras de incorporação",
+  },
+  tr: {
+    button: "Yerleştir",
+    getCode: "Yerleştirme kodunu al",
+    title: (g) => `${g} oyununu sitene yerleştir`,
+    intro: "Ücretsiz. Kodu istediğin sayfaya yapıştır; oyunda GameLake çubuğu ve bağlantısı kalır.",
+    size: "Boyut",
+    responsive: "Esnek",
+    custom: "Özel",
+    width: "Genişlik",
+    height: "Yükseklik",
+    theme: "Tema",
+    themes: { auto: "Otomatik", dark: "Koyu", light: "Açık" },
+    accent: "Vurgu rengi",
+    accentDefault: "GameLake yeşili",
+    transparent: "Şeffaf arka plan",
+    language: "Dil",
+    preview: "Önizleme",
+    code: "Yerleştirme kodu",
+    copy: "Kodu kopyala",
+    copied: "Kopyalandı!",
+    close: "Kapat",
+    rules: "Yerleştirme kuralları",
+  },
+  fr: {
+    button: "Intégrer",
+    getCode: "Obtenir le code",
+    title: (g) => `Intégrer ${g} à votre site`,
+    intro: "Gratuit. Collez le code dans n'importe quelle page ; le jeu garde la barre et le lien GameLake.",
+    size: "Taille",
+    responsive: "Adaptative",
+    custom: "Personnalisée",
+    width: "Largeur",
+    height: "Hauteur",
+    theme: "Thème",
+    themes: { auto: "Auto", dark: "Sombre", light: "Clair" },
+    accent: "Couleur d'accent",
+    accentDefault: "Vert GameLake",
+    transparent: "Fond transparent",
+    language: "Langue",
+    preview: "Aperçu",
+    code: "Code d'intégration",
+    copy: "Copier le code",
+    copied: "Copié !",
+    close: "Fermer",
+    rules: "Règles d'intégration",
+  },
+  de: {
+    button: "Einbetten",
+    getCode: "Einbettungscode",
+    title: (g) => `${g} auf deiner Website einbetten`,
+    intro: "Kostenlos. Füge den Code in eine beliebige Seite ein; das Spiel behält die GameLake-Leiste und den Link.",
+    size: "Größe",
+    responsive: "Responsiv",
+    custom: "Eigene",
+    width: "Breite",
+    height: "Höhe",
+    theme: "Design",
+    themes: { auto: "Automatisch", dark: "Dunkel", light: "Hell" },
+    accent: "Akzentfarbe",
+    accentDefault: "GameLake-Limette",
+    transparent: "Transparenter Hintergrund",
+    language: "Sprache",
+    preview: "Vorschau",
+    code: "Einbettungscode",
+    copy: "Code kopieren",
+    copied: "Kopiert!",
+    close: "Schließen",
+    rules: "Regeln fürs Einbetten",
+  },
+};
+
+/** The "For developers" page. */
+export type DevelopersStrings = {
+  metaTitle: string;
+  metaDescription: string;
+  h1: string;
+  lead: string;
+  jumpEmbed: string;
+  jumpContribute: string;
+  embed: {
+    h2: string;
+    body: string[];
+    rulesH3: string;
+    rules: string[];
+    paramsH3: string;
+    paramsIntro: string;
+    cols: [string, string, string];
+    params: Record<"lang" | "theme" | "accent" | "bg" | "radius" | "mode", string>;
+    gamesH3: string;
+  };
+  contribute: {
+    h2: string;
+    intro: string;
+    acceptH3: string;
+    accept: string[];
+    getH3: string;
+    get: string[];
+    licenceH3: string;
+    licence: string[];
+    reviewH3: string;
+    review: string[];
+  };
+  form: {
+    h2: string;
+    intro: string;
+    name: string;
+    email: string;
+    title: string;
+    description: string;
+    descriptionHint: string;
+    playUrl: string;
+    playUrlHint: string;
+    sourceUrl: string;
+    optional: string;
+    category: string;
+    languages: string;
+    rights: string;
+    consent: string;
+    submit: string;
+    sending: string;
+    successTitle: string;
+    successBody: string;
+    another: string;
+    errors: {
+      check: (field: string) => string;
+      https: string;
+      slowDown: string;
+      offline: string;
+    };
+  };
+};
+
+export const developersSegment: Record<Locale, string> = {
+  en: "developers",
+  es: "desarrolladores",
+  pt: "desenvolvedores",
+  tr: "gelistiriciler",
+  fr: "developpeurs",
+  de: "entwickler",
+};
+
+/** /developers/, /es/desarrolladores/ … */
+export const developersPath = (l: Locale) => localePath(l, `${developersSegment[l]}/`);
+
+const en: DevelopersStrings = {
+  metaTitle: "For developers: embed free games or submit yours | GameLake",
+  metaDescription: "Embed any GameLake game on your site for free with one line of code, or submit your HTML5 game to be published on GameLake with credit and a link.",
+  h1: "For developers",
+  lead: "Put our games on your site for free, or send us a game you've made. Both take a couple of minutes.",
+  jumpEmbed: "Embed our games",
+  jumpContribute: "Contribute a game",
+  embed: {
+    h2: "Embed our games",
+    body: [
+      "Every game made by GameLake can be embedded on your website, blog or school page, free. Pick a game below, choose a size, theme and accent colour, and copy the code. It's a normal iframe, so it works with WordPress, Wix, Squarespace, Ghost, Notion sites and plain HTML.",
+      "The game runs on our servers and updates by itself. It plays on phones and computers, saves progress in the player's browser, and shows a small GameLake bar with a link back to the full game.",
+    ],
+    rulesH3: "The rules",
+    rules: [
+      "Keep the frame and the GameLake bar as they are: don't crop, cover, overlay or hide them.",
+      "Don't present the game as your own or remove the credit link under it.",
+      "Don't put the games on sites with illegal, adult, hateful or gambling content.",
+      "We may stop an embed that breaks these rules, and we may change or retire games over time.",
+    ],
+    paramsH3: "Options",
+    paramsIntro: "The dialog writes these for you. They go in the iframe address after the ?.",
+    cols: ["Option", "Values", "What it does"],
+    params: {
+      lang: "Language of the game. Default en.",
+      theme: "Light or dark frame. auto follows the player's device setting.",
+      accent: "Replaces the GameLake lime on buttons and highlights. Text on it is kept readable.",
+      bg: "Background around the game. transparent lets your page show through.",
+      radius: "Corner radius of the frame in pixels. Default 12.",
+      mode: "Daily games only: open straight on today's puzzle.",
+    },
+    gamesH3: "All embeddable games",
+  },
+  contribute: {
+    h2: "Contribute a game",
+    intro: "Made a browser game you're proud of? We'd love to see it. If it's a good fit, we publish it on GameLake in six languages with your name on it.",
+    acceptH3: "What we accept",
+    accept: [
+      "HTML5 games that run in the browser, with no plugin or download.",
+      "Playable with touch and with a mouse, on a phone and on a computer.",
+      "Works after it has loaded, without needing a constant connection.",
+      "No external ads, trackers, analytics or in-app purchases.",
+      "Family-friendly: no violence, gambling or adult content.",
+      "Original work, or assets you have the right to use (please list licences).",
+    ],
+    getH3: "What you get",
+    get: [
+      "Credit and a link: your name (or studio) and a link to your site on the game's page and in our credits.",
+      "Players: your game in front of GameLake players in six languages, on phone and desktop.",
+      "We don't pay for games and we don't charge you anything.",
+    ],
+    licenceH3: "The licence, in plain words",
+    licence: [
+      "You keep the copyright. You can keep selling or publishing your game anywhere else.",
+      "You give GameLake a free, non-exclusive, worldwide licence to host the game, adapt it to fit the site (controls, layout, Hop, saving), translate it, and show it with GameLake branding, including in embeds on other sites.",
+      "You confirm that you made the game or have the rights to everything in it, and that it doesn't break anyone else's rights.",
+    ],
+    reviewH3: "How review works",
+    review: [
+      "We play every submission. If it's a fit, we reply by email within about two weeks to talk details. If you don't hear from us, it isn't a fit this time.",
+      "We don't run your code as it is. Accepted games are reviewed and rebuilt into our own game frame by us. Outside code never runs on gamelake.com without that review: it keeps players safe, and it's a firm rule.",
+    ],
+  },
+  form: {
+    h2: "Submit your game",
+    intro: "Send a link to a playable build. We'll only use your email to reply about this game.",
+    name: "Your name or studio",
+    email: "Email",
+    title: "Game title",
+    description: "Short description",
+    descriptionHint: "What is it, how do you play, what makes it fun? Up to 600 characters.",
+    playUrl: "Link to a playable build",
+    playUrlHint: "An https link, e.g. itch.io, GitHub Pages or your own site.",
+    sourceUrl: "Link to the source code",
+    optional: "optional",
+    category: "Category",
+    languages: "Languages the game supports",
+    rights: "I made this game or have the rights to everything in it, and I agree to the licence above.",
+    consent: "GameLake may email me about this submission.",
+    submit: "Send game",
+    sending: "Sending…",
+    successTitle: "Thanks, we've got it!",
+    successBody: "We'll play it soon. If it's a fit, we'll write to you within about two weeks.",
+    another: "Submit another game",
+    errors: {
+      check: (f) => `Please check this field: ${f}.`,
+      https: "Links must start with https://",
+      slowDown: "That's a lot of submissions. Please try again in an hour.",
+      offline: "We couldn't send it. Check your connection and try again, or write to hello@gamelake.com.",
+    },
+  },
+};
+
+const es: DevelopersStrings = {
+  metaTitle: "Desarrolladores: inserta juegos o envía el tuyo | GameLake",
+  metaDescription: "Inserta cualquier juego de GameLake en tu web gratis con una línea de código, o envía tu juego HTML5 para publicarlo en GameLake con crédito y enlace.",
+  h1: "Para desarrolladores",
+  lead: "Pon nuestros juegos en tu web gratis o envíanos un juego que hayas creado. Ambas cosas llevan un par de minutos.",
+  jumpEmbed: "Inserta nuestros juegos",
+  jumpContribute: "Envía un juego",
+  embed: {
+    h2: "Inserta nuestros juegos",
+    body: [
+      "Todos los juegos creados por GameLake se pueden insertar gratis en tu web, blog o página escolar. Elige un juego, el tamaño, el tema y el color de acento, y copia el código. Es un iframe normal, así que funciona con WordPress, Wix, Squarespace, Ghost, webs de Notion y HTML simple.",
+      "El juego se ejecuta en nuestros servidores y se actualiza solo. Funciona en móvil y ordenador, guarda el progreso en el navegador del jugador y muestra una pequeña barra de GameLake con un enlace al juego completo.",
+    ],
+    rulesH3: "Las normas",
+    rules: [
+      "Deja el marco y la barra de GameLake tal cual: no los recortes, tapes, superpongas ni ocultes.",
+      "No presentes el juego como tuyo ni quites el enlace de crédito que va debajo.",
+      "No pongas los juegos en webs con contenido ilegal, para adultos, de odio o de apuestas.",
+      "Podemos detener una inserción que incumpla estas normas, y los juegos pueden cambiar o retirarse con el tiempo.",
+    ],
+    paramsH3: "Opciones",
+    paramsIntro: "El cuadro de diálogo las escribe por ti. Van en la dirección del iframe, después del ?.",
+    cols: ["Opción", "Valores", "Qué hace"],
+    params: {
+      lang: "Idioma del juego. Por defecto en.",
+      theme: "Marco claro u oscuro. auto sigue el ajuste del dispositivo del jugador.",
+      accent: "Sustituye el lima de GameLake en botones y resaltados. El texto encima sigue siendo legible.",
+      bg: "Fondo alrededor del juego. transparent deja ver tu página.",
+      radius: "Radio de las esquinas del marco en píxeles. Por defecto 12.",
+      mode: "Solo juegos diarios: abre directamente el reto de hoy.",
+    },
+    gamesH3: "Todos los juegos que se pueden insertar",
+  },
+  contribute: {
+    h2: "Envía un juego",
+    intro: "¿Has hecho un juego para navegador del que estás orgulloso? Nos encantaría verlo. Si encaja, lo publicamos en GameLake en seis idiomas con tu nombre.",
+    acceptH3: "Qué aceptamos",
+    accept: [
+      "Juegos HTML5 que funcionen en el navegador, sin plugins ni descargas.",
+      "Que se jueguen con el dedo y con el ratón, en móvil y en ordenador.",
+      "Que funcionen una vez cargados, sin necesitar conexión constante.",
+      "Sin anuncios externos, rastreadores, analítica ni compras dentro del juego.",
+      "Aptos para toda la familia: sin violencia, apuestas ni contenido adulto.",
+      "Obra original, o recursos que tengas derecho a usar (indica las licencias).",
+    ],
+    getH3: "Qué consigues",
+    get: [
+      "Crédito y enlace: tu nombre (o estudio) y un enlace a tu web en la página del juego y en nuestros créditos.",
+      "Jugadores: tu juego ante los jugadores de GameLake en seis idiomas, en móvil y ordenador.",
+      "No pagamos por los juegos y no te cobramos nada.",
+    ],
+    licenceH3: "La licencia, en palabras sencillas",
+    licence: [
+      "Conservas los derechos de autor. Puedes seguir vendiendo o publicando tu juego en cualquier otro sitio.",
+      "Concedes a GameLake una licencia gratuita, no exclusiva y mundial para alojar el juego, adaptarlo a la web (controles, diseño, Hop, guardado), traducirlo y mostrarlo con la marca GameLake, también insertado en otras webs.",
+      "Confirmas que has creado el juego o tienes los derechos de todo lo que contiene, y que no vulnera derechos de nadie.",
+    ],
+    reviewH3: "Cómo es la revisión",
+    review: [
+      "Jugamos a todos los envíos. Si encaja, te escribimos en unas dos semanas para hablar de los detalles. Si no tienes noticias nuestras, esta vez no encaja.",
+      "No ejecutamos tu código tal cual. Nosotros revisamos los juegos aceptados y los reconstruimos dentro de nuestro propio marco. Ningún código externo se ejecuta en gamelake.com sin esa revisión: protege a los jugadores y es una norma firme.",
+    ],
+  },
+  form: {
+    h2: "Envía tu juego",
+    intro: "Manda un enlace a una versión jugable. Solo usaremos tu email para responderte sobre este juego.",
+    name: "Tu nombre o estudio",
+    email: "Email",
+    title: "Título del juego",
+    description: "Descripción breve",
+    descriptionHint: "¿Qué es, cómo se juega y qué lo hace divertido? Hasta 600 caracteres.",
+    playUrl: "Enlace a una versión jugable",
+    playUrlHint: "Un enlace https, por ejemplo itch.io, GitHub Pages o tu propia web.",
+    sourceUrl: "Enlace al código fuente",
+    optional: "opcional",
+    category: "Categoría",
+    languages: "Idiomas del juego",
+    rights: "He creado este juego o tengo los derechos de todo lo que contiene, y acepto la licencia de arriba.",
+    consent: "GameLake puede escribirme sobre este envío.",
+    submit: "Enviar juego",
+    sending: "Enviando…",
+    successTitle: "¡Gracias, lo tenemos!",
+    successBody: "Lo probaremos pronto. Si encaja, te escribiremos en unas dos semanas.",
+    another: "Enviar otro juego",
+    errors: {
+      check: (f) => `Revisa este campo: ${f}.`,
+      https: "Los enlaces deben empezar por https://",
+      slowDown: "Son muchos envíos. Inténtalo de nuevo dentro de una hora.",
+      offline: "No hemos podido enviarlo. Revisa tu conexión e inténtalo de nuevo, o escribe a hello@gamelake.com.",
+    },
+  },
+};
+
+const pt: DevelopersStrings = {
+  metaTitle: "Desenvolvedores: incorpore jogos ou envie o seu | GameLake",
+  metaDescription: "Incorpore qualquer jogo do GameLake no seu site de graça com uma linha de código, ou envie seu jogo HTML5 para ser publicado no GameLake com crédito e link.",
+  h1: "Para desenvolvedores",
+  lead: "Coloque nossos jogos no seu site de graça ou mande para nós um jogo que você criou. As duas coisas levam poucos minutos.",
+  jumpEmbed: "Incorpore nossos jogos",
+  jumpContribute: "Envie um jogo",
+  embed: {
+    h2: "Incorpore nossos jogos",
+    body: [
+      "Todo jogo feito pelo GameLake pode ser incorporado de graça no seu site, blog ou página da escola. Escolha um jogo, o tamanho, o tema e a cor de destaque, e copie o código. É um iframe comum, então funciona no WordPress, Wix, Squarespace, Ghost, sites do Notion e HTML puro.",
+      "O jogo roda nos nossos servidores e se atualiza sozinho. Funciona no celular e no computador, salva o progresso no navegador do jogador e mostra uma pequena barra do GameLake com um link para o jogo completo.",
+    ],
+    rulesH3: "As regras",
+    rules: [
+      "Mantenha o quadro e a barra do GameLake como estão: não corte, cubra, sobreponha nem esconda.",
+      "Não apresente o jogo como seu nem remova o link de crédito embaixo dele.",
+      "Não coloque os jogos em sites com conteúdo ilegal, adulto, de ódio ou de apostas.",
+      "Podemos interromper uma incorporação que quebre estas regras, e os jogos podem mudar ou sair do ar com o tempo.",
+    ],
+    paramsH3: "Opções",
+    paramsIntro: "A janela escreve isso para você. Elas vão no endereço do iframe, depois do ?.",
+    cols: ["Opção", "Valores", "O que faz"],
+    params: {
+      lang: "Idioma do jogo. Padrão en.",
+      theme: "Quadro claro ou escuro. auto segue a configuração do aparelho do jogador.",
+      accent: "Troca o lima do GameLake em botões e destaques. O texto em cima continua legível.",
+      bg: "Fundo em volta do jogo. transparent deixa sua página aparecer.",
+      radius: "Raio dos cantos do quadro em pixels. Padrão 12.",
+      mode: "Só jogos diários: abre direto no desafio de hoje.",
+    },
+    gamesH3: "Todos os jogos que podem ser incorporados",
+  },
+  contribute: {
+    h2: "Envie um jogo",
+    intro: "Fez um jogo de navegador do qual se orgulha? Queremos ver. Se combinar com o site, publicamos no GameLake em seis idiomas com o seu nome.",
+    acceptH3: "O que aceitamos",
+    accept: [
+      "Jogos HTML5 que rodam no navegador, sem plugin nem download.",
+      "Jogáveis com toque e com mouse, no celular e no computador.",
+      "Que funcionem depois de carregados, sem precisar de conexão o tempo todo.",
+      "Sem anúncios externos, rastreadores, analytics nem compras no jogo.",
+      "Para toda a família: sem violência, apostas ou conteúdo adulto.",
+      "Trabalho original, ou recursos que você tem direito de usar (liste as licenças).",
+    ],
+    getH3: "O que você ganha",
+    get: [
+      "Crédito e link: seu nome (ou estúdio) e um link para o seu site na página do jogo e nos nossos créditos.",
+      "Jogadores: seu jogo para os jogadores do GameLake em seis idiomas, no celular e no computador.",
+      "Não pagamos pelos jogos e não cobramos nada de você.",
+    ],
+    licenceH3: "A licença, em palavras simples",
+    licence: [
+      "Os direitos autorais continuam seus. Você pode continuar vendendo ou publicando o jogo em qualquer outro lugar.",
+      "Você dá ao GameLake uma licença gratuita, não exclusiva e mundial para hospedar o jogo, adaptá-lo ao site (controles, layout, Hop, salvamento), traduzi-lo e exibi-lo com a marca GameLake, inclusive incorporado em outros sites.",
+      "Você confirma que criou o jogo ou tem os direitos de tudo o que há nele, e que ele não viola direitos de ninguém.",
+    ],
+    reviewH3: "Como funciona a análise",
+    review: [
+      "Jogamos todos os envios. Se combinar, respondemos por email em cerca de duas semanas para acertar os detalhes. Se você não tiver notícias nossas, desta vez não combinou.",
+      "Não rodamos o seu código do jeito que está. Os jogos aceitos são revisados e refeitos por nós dentro do nosso próprio quadro. Nenhum código de fora roda no gamelake.com sem essa revisão: isso protege os jogadores e é uma regra firme.",
+    ],
+  },
+  form: {
+    h2: "Envie seu jogo",
+    intro: "Mande um link para uma versão jogável. Só usaremos seu email para responder sobre este jogo.",
+    name: "Seu nome ou estúdio",
+    email: "Email",
+    title: "Nome do jogo",
+    description: "Descrição curta",
+    descriptionHint: "O que é, como se joga e o que o torna divertido? Até 600 caracteres.",
+    playUrl: "Link para uma versão jogável",
+    playUrlHint: "Um link https, por exemplo itch.io, GitHub Pages ou o seu próprio site.",
+    sourceUrl: "Link para o código-fonte",
+    optional: "opcional",
+    category: "Categoria",
+    languages: "Idiomas do jogo",
+    rights: "Eu criei este jogo ou tenho os direitos de tudo o que há nele, e aceito a licença acima.",
+    consent: "O GameLake pode me enviar email sobre este envio.",
+    submit: "Enviar jogo",
+    sending: "Enviando…",
+    successTitle: "Obrigado, recebemos!",
+    successBody: "Vamos jogar em breve. Se combinar, escrevemos para você em cerca de duas semanas.",
+    another: "Enviar outro jogo",
+    errors: {
+      check: (f) => `Confira este campo: ${f}.`,
+      https: "Os links precisam começar com https://",
+      slowDown: "São muitos envios. Tente de novo daqui a uma hora.",
+      offline: "Não conseguimos enviar. Confira sua conexão e tente de novo, ou escreva para hello@gamelake.com.",
+    },
+  },
+};
+
+const tr: DevelopersStrings = {
+  metaTitle: "Geliştiriciler: oyun yerleştir ya da gönder | GameLake",
+  metaDescription: "GameLake oyunlarını tek satır kodla sitene ücretsiz yerleştir ya da HTML5 oyununu gönder; uygun olursa adın ve bağlantınla GameLake'te yayımlayalım.",
+  h1: "Geliştiriciler için",
+  lead: "Oyunlarımızı sitene ücretsiz koy ya da yaptığın bir oyunu bize gönder. İkisi de birkaç dakika sürer.",
+  jumpEmbed: "Oyunlarımızı yerleştir",
+  jumpContribute: "Oyun gönder",
+  embed: {
+    h2: "Oyunlarımızı yerleştir",
+    body: [
+      "GameLake'in yaptığı her oyunu web sitene, bloguna ya da okul sayfana ücretsiz yerleştirebilirsin. Aşağıdan bir oyun seç, boyutu, temayı ve vurgu rengini belirle, kodu kopyala. Sıradan bir iframe olduğu için WordPress, Wix, Squarespace, Ghost, Notion siteleri ve düz HTML ile çalışır.",
+      "Oyun bizim sunucularımızda çalışır ve kendiliğinden güncellenir. Telefonda ve bilgisayarda oynanır, ilerlemeyi oyuncunun tarayıcısına kaydeder ve tam oyuna bağlantı veren küçük bir GameLake çubuğu gösterir.",
+    ],
+    rulesH3: "Kurallar",
+    rules: [
+      "Çerçeveyi ve GameLake çubuğunu olduğu gibi bırak: kırpma, örtme, üstüne bir şey koyma ya da gizleme.",
+      "Oyunu kendi oyunun gibi gösterme, altındaki kaynak bağlantısını kaldırma.",
+      "Oyunları yasa dışı, yetişkin, nefret ya da kumar içerikli sitelere koyma.",
+      "Bu kurallara uymayan bir yerleştirmeyi durdurabiliriz; oyunlar zamanla değişebilir ya da kaldırılabilir.",
+    ],
+    paramsH3: "Seçenekler",
+    paramsIntro: "Pencere bunları senin için yazar. iframe adresinde ? işaretinden sonra gelirler.",
+    cols: ["Seçenek", "Değerler", "Ne yapar"],
+    params: {
+      lang: "Oyunun dili. Varsayılan en.",
+      theme: "Açık ya da koyu çerçeve. auto, oyuncunun cihaz ayarını izler.",
+      accent: "Düğmelerdeki ve vurgulardaki GameLake yeşilinin yerine geçer. Üzerindeki yazı okunur kalır.",
+      bg: "Oyunun çevresindeki arka plan. transparent, sayfanın görünmesini sağlar.",
+      radius: "Çerçeve köşelerinin piksel cinsinden yarıçapı. Varsayılan 12.",
+      mode: "Yalnızca günlük oyunlar: doğrudan bugünün bulmacasıyla açılır.",
+    },
+    gamesH3: "Yerleştirilebilen tüm oyunlar",
+  },
+  contribute: {
+    h2: "Oyun gönder",
+    intro: "Gurur duyduğun bir tarayıcı oyunu mu yaptın? Görmek isteriz. Uygun olursa adınla birlikte GameLake'te altı dilde yayımlarız.",
+    acceptH3: "Neleri kabul ediyoruz",
+    accept: [
+      "Eklenti ya da indirme gerektirmeden tarayıcıda çalışan HTML5 oyunlar.",
+      "Telefonda dokunarak, bilgisayarda fareyle oynanabilen oyunlar.",
+      "Yüklendikten sonra sürekli bağlantı gerektirmeden çalışan oyunlar.",
+      "Harici reklam, izleyici, analiz aracı ya da uygulama içi satın alma yok.",
+      "Aile dostu: şiddet, kumar ya da yetişkin içerik yok.",
+      "Özgün çalışma ya da kullanma hakkın olan içerikler (lisansları belirt).",
+    ],
+    getH3: "Ne kazanırsın",
+    get: [
+      "Kaynak ve bağlantı: oyun sayfasında ve emeği geçenler bölümümüzde adın (ya da stüdyon) ve sitenin bağlantısı.",
+      "Oyuncular: oyunun altı dilde, telefonda ve bilgisayarda GameLake oyuncularıyla buluşur.",
+      "Oyunlar için ödeme yapmıyoruz, senden de hiçbir ücret almıyoruz.",
+    ],
+    licenceH3: "Lisans, sade bir dille",
+    licence: [
+      "Telif hakkı sende kalır. Oyununu başka her yerde satmaya ya da yayımlamaya devam edebilirsin.",
+      "GameLake'e oyunu barındırmak, siteye uyarlamak (kontroller, düzen, Hop, kayıt), çevirmek ve başka sitelere yerleştirilenler dahil GameLake markasıyla göstermek için ücretsiz, münhasır olmayan, dünya çapında bir lisans verirsin.",
+      "Oyunu senin yaptığını ya da içindeki her şeyin haklarına sahip olduğunu ve kimsenin hakkını ihlal etmediğini onaylarsın.",
+    ],
+    reviewH3: "İnceleme nasıl işler",
+    review: [
+      "Gönderilen her oyunu oynuyoruz. Uygun olursa ayrıntıları konuşmak için yaklaşık iki hafta içinde e-postayla yazarız. Bizden haber alamazsan bu sefer uygun olmamıştır.",
+      "Kodunu olduğu gibi çalıştırmayız. Kabul edilen oyunları biz inceler ve kendi oyun çerçevemize yeniden kurarız. Bu inceleme olmadan gamelake.com'da hiçbir dış kod çalışmaz: oyuncuları korur ve kesin bir kuraldır.",
+    ],
+  },
+  form: {
+    h2: "Oyununu gönder",
+    intro: "Oynanabilir bir sürümün bağlantısını gönder. E-postanı yalnızca bu oyunla ilgili sana yanıt vermek için kullanırız.",
+    name: "Adın ya da stüdyon",
+    email: "E-posta",
+    title: "Oyunun adı",
+    description: "Kısa açıklama",
+    descriptionHint: "Ne, nasıl oynanıyor, onu eğlenceli yapan ne? En fazla 600 karakter.",
+    playUrl: "Oynanabilir sürümün bağlantısı",
+    playUrlHint: "Bir https bağlantısı; örneğin itch.io, GitHub Pages ya da kendi siten.",
+    sourceUrl: "Kaynak kodun bağlantısı",
+    optional: "isteğe bağlı",
+    category: "Kategori",
+    languages: "Oyunun desteklediği diller",
+    rights: "Bu oyunu ben yaptım ya da içindeki her şeyin haklarına sahibim; yukarıdaki lisansı kabul ediyorum.",
+    consent: "GameLake bu gönderimle ilgili bana e-posta gönderebilir.",
+    submit: "Oyunu gönder",
+    sending: "Gönderiliyor…",
+    successTitle: "Teşekkürler, elimize ulaştı!",
+    successBody: "Yakında oynayacağız. Uygun olursa yaklaşık iki hafta içinde sana yazarız.",
+    another: "Başka bir oyun gönder",
+    errors: {
+      check: (f) => `Lütfen bu alanı kontrol et: ${f}.`,
+      https: "Bağlantılar https:// ile başlamalı",
+      slowDown: "Çok fazla gönderim yapıldı. Lütfen bir saat sonra yeniden dene.",
+      offline: "Gönderemedik. Bağlantını kontrol edip yeniden dene ya da hello@gamelake.com adresine yaz.",
+    },
+  },
+};
+
+const fr: DevelopersStrings = {
+  metaTitle: "Développeurs : intégrez ou proposez un jeu | GameLake",
+  metaDescription: "Intégrez gratuitement n'importe quel jeu GameLake à votre site en une ligne de code, ou proposez votre jeu HTML5 pour qu'il soit publié sur GameLake avec crédit et lien.",
+  h1: "Pour les développeurs",
+  lead: "Mettez nos jeux sur votre site gratuitement, ou envoyez-nous un jeu que vous avez créé. Les deux prennent quelques minutes.",
+  jumpEmbed: "Intégrer nos jeux",
+  jumpContribute: "Proposer un jeu",
+  embed: {
+    h2: "Intégrer nos jeux",
+    body: [
+      "Chaque jeu créé par GameLake peut être intégré gratuitement à votre site, blog ou page d'école. Choisissez un jeu, une taille, un thème et une couleur d'accent, puis copiez le code. C'est une iframe classique : elle fonctionne avec WordPress, Wix, Squarespace, Ghost, les sites Notion et le HTML simple.",
+      "Le jeu tourne sur nos serveurs et se met à jour tout seul. Il fonctionne sur mobile et ordinateur, enregistre la progression dans le navigateur du joueur et affiche une petite barre GameLake avec un lien vers le jeu complet.",
+    ],
+    rulesH3: "Les règles",
+    rules: [
+      "Laissez le cadre et la barre GameLake tels quels : ne les rognez pas, ne les couvrez pas, ne les masquez pas.",
+      "Ne présentez pas le jeu comme le vôtre et ne retirez pas le lien de crédit en dessous.",
+      "N'intégrez pas les jeux sur des sites au contenu illégal, adulte, haineux ou de jeux d'argent.",
+      "Nous pouvons arrêter une intégration qui enfreint ces règles, et les jeux peuvent évoluer ou être retirés.",
+    ],
+    paramsH3: "Options",
+    paramsIntro: "La fenêtre les écrit pour vous. Elles se placent dans l'adresse de l'iframe, après le ?.",
+    cols: ["Option", "Valeurs", "Effet"],
+    params: {
+      lang: "Langue du jeu. Par défaut en.",
+      theme: "Cadre clair ou sombre. auto suit le réglage de l'appareil du joueur.",
+      accent: "Remplace le vert GameLake sur les boutons et les surbrillances. Le texte dessus reste lisible.",
+      bg: "Fond autour du jeu. transparent laisse voir votre page.",
+      radius: "Arrondi des coins du cadre, en pixels. Par défaut 12.",
+      mode: "Jeux du jour uniquement : ouvre directement le défi du jour.",
+    },
+    gamesH3: "Tous les jeux intégrables",
+  },
+  contribute: {
+    h2: "Proposer un jeu",
+    intro: "Vous avez créé un jeu par navigateur dont vous êtes fier ? Nous aimerions le voir. S'il nous convient, nous le publions sur GameLake en six langues, avec votre nom.",
+    acceptH3: "Ce que nous acceptons",
+    accept: [
+      "Des jeux HTML5 qui tournent dans le navigateur, sans plugin ni téléchargement.",
+      "Jouables au doigt et à la souris, sur mobile et sur ordinateur.",
+      "Qui fonctionnent une fois chargés, sans connexion permanente.",
+      "Sans publicités externes, traceurs, outils d'analyse ni achats intégrés.",
+      "Pour toute la famille : pas de violence, de jeux d'argent ni de contenu adulte.",
+      "Une création originale, ou des éléments que vous avez le droit d'utiliser (indiquez les licences).",
+    ],
+    getH3: "Ce que vous y gagnez",
+    get: [
+      "Crédit et lien : votre nom (ou studio) et un lien vers votre site sur la page du jeu et dans nos crédits.",
+      "Des joueurs : votre jeu devant les joueurs de GameLake en six langues, sur mobile et ordinateur.",
+      "Nous ne payons pas les jeux et nous ne vous facturons rien.",
+    ],
+    licenceH3: "La licence, en clair",
+    licence: [
+      "Vous gardez vos droits d'auteur. Vous pouvez continuer à vendre ou publier votre jeu partout ailleurs.",
+      "Vous accordez à GameLake une licence gratuite, non exclusive et mondiale pour héberger le jeu, l'adapter au site (commandes, mise en page, Hop, sauvegarde), le traduire et le présenter avec la marque GameLake, y compris intégré sur d'autres sites.",
+      "Vous confirmez avoir créé le jeu ou détenir les droits sur tout ce qu'il contient, et qu'il ne porte atteinte aux droits de personne.",
+    ],
+    reviewH3: "Comment se passe l'examen",
+    review: [
+      "Nous jouons à chaque jeu reçu. S'il nous convient, nous vous écrivons sous deux semaines environ pour en parler. Sans nouvelles de notre part, il ne correspond pas cette fois-ci.",
+      "Nous n'exécutons pas votre code tel quel. Les jeux acceptés sont relus et reconstruits par nos soins dans notre propre cadre de jeu. Aucun code extérieur ne tourne sur gamelake.com sans cet examen : cela protège les joueurs, et c'est une règle ferme.",
+    ],
+  },
+  form: {
+    h2: "Envoyer votre jeu",
+    intro: "Envoyez un lien vers une version jouable. Nous n'utiliserons votre email que pour vous répondre au sujet de ce jeu.",
+    name: "Votre nom ou studio",
+    email: "Email",
+    title: "Titre du jeu",
+    description: "Courte description",
+    descriptionHint: "De quoi s'agit-il, comment y joue-t-on, qu'est-ce qui le rend amusant ? 600 caractères maximum.",
+    playUrl: "Lien vers une version jouable",
+    playUrlHint: "Un lien https, par exemple itch.io, GitHub Pages ou votre propre site.",
+    sourceUrl: "Lien vers le code source",
+    optional: "facultatif",
+    category: "Catégorie",
+    languages: "Langues prises en charge",
+    rights: "J'ai créé ce jeu ou je détiens les droits sur tout ce qu'il contient, et j'accepte la licence ci-dessus.",
+    consent: "GameLake peut m'écrire au sujet de cet envoi.",
+    submit: "Envoyer le jeu",
+    sending: "Envoi…",
+    successTitle: "Merci, c'est bien reçu !",
+    successBody: "Nous y jouerons bientôt. S'il nous convient, nous vous écrirons sous deux semaines environ.",
+    another: "Proposer un autre jeu",
+    errors: {
+      check: (f) => `Vérifiez ce champ : ${f}.`,
+      https: "Les liens doivent commencer par https://",
+      slowDown: "Beaucoup d'envois d'un coup. Réessayez dans une heure.",
+      offline: "L'envoi a échoué. Vérifiez votre connexion et réessayez, ou écrivez à hello@gamelake.com.",
+    },
+  },
+};
+
+const de: DevelopersStrings = {
+  metaTitle: "Für Entwickler: Spiele einbetten oder einreichen | GameLake",
+  metaDescription: "Bette jedes GameLake-Spiel mit einer Zeile Code kostenlos auf deiner Website ein, oder reiche dein HTML5-Spiel ein und wir veröffentlichen es mit Nennung und Link.",
+  h1: "Für Entwickler",
+  lead: "Bring unsere Spiele kostenlos auf deine Website oder schick uns ein Spiel, das du gemacht hast. Beides dauert nur ein paar Minuten.",
+  jumpEmbed: "Spiele einbetten",
+  jumpContribute: "Spiel einreichen",
+  embed: {
+    h2: "Unsere Spiele einbetten",
+    body: [
+      "Jedes Spiel von GameLake lässt sich kostenlos auf deiner Website, deinem Blog oder deiner Schulseite einbetten. Wähle unten ein Spiel, Größe, Design und Akzentfarbe, und kopiere den Code. Es ist ein normales iframe und funktioniert mit WordPress, Wix, Squarespace, Ghost, Notion-Seiten und einfachem HTML.",
+      "Das Spiel läuft auf unseren Servern und aktualisiert sich von selbst. Es läuft auf Handy und Computer, speichert den Fortschritt im Browser der Spieler und zeigt eine kleine GameLake-Leiste mit einem Link zum vollständigen Spiel.",
+    ],
+    rulesH3: "Die Regeln",
+    rules: [
+      "Lass den Rahmen und die GameLake-Leiste, wie sie sind: nicht beschneiden, abdecken, überlagern oder ausblenden.",
+      "Gib das Spiel nicht als dein eigenes aus und entferne den Link darunter nicht.",
+      "Bette die Spiele nicht auf Seiten mit illegalen, pornografischen, hetzerischen oder Glücksspiel-Inhalten ein.",
+      "Wir können Einbettungen stoppen, die gegen diese Regeln verstoßen, und Spiele mit der Zeit ändern oder einstellen.",
+    ],
+    paramsH3: "Optionen",
+    paramsIntro: "Der Dialog schreibt sie für dich. Sie stehen in der iframe-Adresse nach dem ?.",
+    cols: ["Option", "Werte", "Wirkung"],
+    params: {
+      lang: "Sprache des Spiels. Standard en.",
+      theme: "Heller oder dunkler Rahmen. auto folgt der Geräteeinstellung der Spieler.",
+      accent: "Ersetzt das GameLake-Limettengrün auf Buttons und Markierungen. Text darauf bleibt lesbar.",
+      bg: "Hintergrund um das Spiel. transparent lässt deine Seite durchscheinen.",
+      radius: "Eckenradius des Rahmens in Pixeln. Standard 12.",
+      mode: "Nur Tagesspiele: öffnet direkt das heutige Rätsel.",
+    },
+    gamesH3: "Alle Spiele zum Einbetten",
+  },
+  contribute: {
+    h2: "Spiel einreichen",
+    intro: "Du hast ein Browserspiel gemacht, auf das du stolz bist? Zeig es uns. Wenn es passt, veröffentlichen wir es auf GameLake in sechs Sprachen, mit deinem Namen.",
+    acceptH3: "Was wir annehmen",
+    accept: [
+      "HTML5-Spiele, die im Browser laufen, ohne Plugin oder Download.",
+      "Spielbar mit Touch und mit der Maus, auf Handy und Computer.",
+      "Laufen nach dem Laden auch ohne ständige Verbindung.",
+      "Keine externe Werbung, Tracker, Analyse-Tools oder In-App-Käufe.",
+      "Familienfreundlich: keine Gewalt, kein Glücksspiel, keine Inhalte für Erwachsene.",
+      "Eigene Arbeit oder Inhalte, die du nutzen darfst (bitte Lizenzen angeben).",
+    ],
+    getH3: "Was du bekommst",
+    get: [
+      "Nennung und Link: dein Name (oder Studio) und ein Link zu deiner Website auf der Spielseite und in unseren Credits.",
+      "Spieler: dein Spiel vor GameLake-Spielern in sechs Sprachen, auf Handy und Desktop.",
+      "Wir bezahlen keine Spiele, und wir verlangen auch nichts von dir.",
+    ],
+    licenceH3: "Die Lizenz in einfachen Worten",
+    licence: [
+      "Das Urheberrecht bleibt bei dir. Du kannst dein Spiel überall sonst weiter verkaufen oder veröffentlichen.",
+      "Du gibst GameLake eine kostenlose, nicht exklusive, weltweite Lizenz, das Spiel zu hosten, an die Website anzupassen (Steuerung, Layout, Hop, Speichern), zu übersetzen und mit GameLake-Branding zu zeigen, auch eingebettet auf anderen Websites.",
+      "Du bestätigst, dass du das Spiel gemacht hast oder die Rechte an allem darin besitzt und dass es keine Rechte anderer verletzt.",
+    ],
+    reviewH3: "So läuft die Prüfung",
+    review: [
+      "Wir spielen jede Einreichung. Wenn sie passt, melden wir uns innerhalb von etwa zwei Wochen per E-Mail. Wenn du nichts von uns hörst, passt es diesmal nicht.",
+      "Wir führen deinen Code nicht einfach aus. Angenommene Spiele prüfen wir und bauen sie in unseren eigenen Spielrahmen ein. Fremder Code läuft auf gamelake.com nie ohne diese Prüfung: Das schützt die Spieler und ist eine feste Regel.",
+    ],
+  },
+  form: {
+    h2: "Dein Spiel einreichen",
+    intro: "Schick uns einen Link zu einer spielbaren Version. Deine E-Mail nutzen wir nur, um dir zu diesem Spiel zu antworten.",
+    name: "Dein Name oder Studio",
+    email: "E-Mail",
+    title: "Name des Spiels",
+    description: "Kurze Beschreibung",
+    descriptionHint: "Was ist es, wie spielt man es, was macht es spaßig? Bis zu 600 Zeichen.",
+    playUrl: "Link zu einer spielbaren Version",
+    playUrlHint: "Ein https-Link, z. B. itch.io, GitHub Pages oder deine eigene Website.",
+    sourceUrl: "Link zum Quellcode",
+    optional: "optional",
+    category: "Kategorie",
+    languages: "Sprachen des Spiels",
+    rights: "Ich habe dieses Spiel gemacht oder besitze die Rechte an allem darin und stimme der Lizenz oben zu.",
+    consent: "GameLake darf mir zu dieser Einreichung eine E-Mail schreiben.",
+    submit: "Spiel senden",
+    sending: "Wird gesendet …",
+    successTitle: "Danke, ist angekommen!",
+    successBody: "Wir spielen es bald. Wenn es passt, schreiben wir dir innerhalb von etwa zwei Wochen.",
+    another: "Weiteres Spiel einreichen",
+    errors: {
+      check: (f) => `Bitte prüfe dieses Feld: ${f}.`,
+      https: "Links müssen mit https:// beginnen",
+      slowDown: "Das sind viele Einreichungen. Bitte versuch es in einer Stunde noch einmal.",
+      offline: "Senden hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal, oder schreib an hello@gamelake.com.",
+    },
+  },
+};
+
+export const developersStrings: Record<Locale, DevelopersStrings> = { en, es, pt, tr, fr, de };
+
+/** "Made by <name>" on contributed games' pages, and the heading of the About page's game credits. */
+export const creditStrings: Record<Locale, { madeBy: string; gameCredits: string }> = {
+  en: { madeBy: "Made by", gameCredits: "Game credits" },
+  es: { madeBy: "Creado por", gameCredits: "Créditos de los juegos" },
+  pt: { madeBy: "Criado por", gameCredits: "Créditos dos jogos" },
+  tr: { madeBy: "Yapımcı:", gameCredits: "Oyunların yapımcıları" },
+  fr: { madeBy: "Créé par", gameCredits: "Crédits des jeux" },
+  de: { madeBy: "Gemacht von", gameCredits: "Credits der Spiele" },
+};

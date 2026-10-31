@@ -1,6 +1,8 @@
 import { legalSet } from "@/content/legal";
 import { locales, localePath, type Locale } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/seo";
+import { games } from "@/lib/games";
+import { creditStrings } from "@/lib/developerStrings";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
 
@@ -34,6 +36,25 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
               ))}
             </section>
           ))}
+          {kind === "about" && games.some((g) => g.credit) && (
+            <section>
+              <h2>{creditStrings[locale].gameCredits}</h2>
+              {games
+                .filter((g) => g.credit)
+                .map((g) => (
+                  <p key={g.id}>
+                    {g.name[locale]}: {creditStrings[locale].madeBy}{" "}
+                    {g.credit?.url ? (
+                      <a href={g.credit.url} target="_blank" rel="noopener">
+                        {g.credit.name}
+                      </a>
+                    ) : (
+                      g.credit?.name
+                    )}
+                  </p>
+                ))}
+            </section>
+          )}
         </article>
       </main>
     </SiteShell>

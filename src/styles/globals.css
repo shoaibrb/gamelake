@@ -125,3 +125,32 @@ html.gl-full,
 html.gl-full body {
   overflow: hidden;
 }
+
+/* ---- Embedded games (/embed/…) ----
+   Set before first paint by the embed page's inline script. Light theme swaps the lake tokens;
+   the background option paints (or clears) the page around the game. */
+html[data-embed-theme="light"] {
+  --surface: #f3f7f2;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e1ebe7;
+  --line: #c6d7da;
+  --ink: #0a1f2b;
+  --ink-muted: #4a6670;
+  --splash-text: #4c6a00;
+  --card-pop: 0 6px 0 #c9d8d3;
+  color-scheme: light;
+}
+html[data-embed],
+html[data-embed] body {
+  background: var(--embed-bg, var(--surface));
+}
+/* transparent: the host page shows through around the game. "normal" colour scheme keeps
+   browsers from painting an opaque backdrop behind an iframe whose scheme differs from the page's. */
+html[data-embed-bg="transparent"],
+html[data-embed-bg="transparent"] body {
+  background: transparent;
+  color-scheme: normal;
+}
+html[data-embed] body::before {
+  display: none;
+}

@@ -74,6 +74,14 @@ const de: LegalSet = {
         ],
       },
       {
+        heading: "Wenn du uns ein Spiel einreichst",
+        body: [
+          "Wenn du über die Seite „Für Entwickler“ ein Spiel einreichst, speichern wir deinen Namen oder den Namen deines Studios, deine E-Mail-Adresse, Titel, Beschreibung, Kategorie und Sprachen des Spiels, die angegebenen Links, die Sprache der Seite und den Zeitpunkt. Wir nutzen das nur, um das Spiel zu prüfen und dir mit deiner Einwilligung dazu zu antworten. Wir tragen dich in keinen Newsletter ein.",
+          "Einreichungen bewahren wir bis zu 12 Monate nach Abschluss der Prüfung auf, bei veröffentlichten Spielen länger (damit wir dich nennen können). Schreib an hello@gamelake.com, dann löschen wir deine früher. Gegen Spam wird die IP-Adresse, mit der das Formular gesendet wurde, bis zu 24 Stunden in unseren Sicherheitsprotokollen gespeichert.",
+          "Eingebettete Spiele: Wenn ein GameLake-Spiel auf einer anderen Website eingebettet ist, zählen wir, wie oft es pro Tag und auf welcher Website (nur der Domainname) geladen wird. Eingebettete Spiele legen kein Spielerprofil an und senden keine Punkte; der Fortschritt bleibt im Browser.",
+        ],
+      },
+      {
         heading: "Wofür wir die Daten verwenden",
         body: [
           "Wir verwenden diese Daten nur, um die Spiele zu betreiben, deinen Fortschritt zu speichern, Bestenlisten anzuzeigen, die Website sicher zu halten und zu verstehen, welche Spiele den Leuten Spaß machen. Unsere Rechtsgrundlage ist die Bereitstellung des Dienstes, den du anforderst, und unser berechtigtes Interesse daran, ihn sicher zu halten und zu verbessern.",
@@ -142,6 +150,18 @@ const de: LegalSet = {
         heading: "Unsere Inhalte",
         body: [
           "Die Spiele, Grafiken, Figuren (einschließlich Hop), Texte und der Code auf GameLake gehören GameLake. Du darfst gern Links und Screenshots teilen, aber bitte kopiere die Spiele oder Grafiken nicht und veröffentliche sie nicht erneut.",
+        ],
+      },
+      {
+        heading: "Spiele einbetten",
+        body: [
+          "Du darfst die eigenen Spiele von GameLake kostenlos auf deiner Website einbetten, mit dem Code aus dem Einbetten-Button oder von der Seite „Für Entwickler“. Lass den Rahmen, die GameLake-Leiste und den Link darunter, wie sie sind: nicht beschneiden, abdecken, überlagern oder ausblenden. Gib die Spiele nicht als deine eigenen aus und bette sie nicht auf Seiten mit illegalen, pornografischen, hetzerischen oder Glücksspiel-Inhalten ein. Das Einbetten gibt dir keine weiteren Rechte an den Spielen. Wir können Einbettungen stoppen, die gegen diese Regeln verstoßen, und Spiele jederzeit ändern oder einstellen.",
+        ],
+      },
+      {
+        heading: "Eingereichte Spiele",
+        body: [
+          "Wenn du uns ein Spiel schickst, bleibt das Urheberrecht bei dir. Du gibst GameLake eine kostenlose, nicht exklusive, weltweite Lizenz, das Spiel zu hosten, anzupassen, zu übersetzen und mit GameLake-Branding zu zeigen, auch eingebettet auf anderen Websites, und du bestätigst, dass du die Rechte an allem darin besitzt. Im Gegenzug nennen wir dich mit Namen und Link auf der Spielseite und in unseren Credits. Wir bezahlen keine Einreichungen und sind nicht verpflichtet, ein Spiel zu veröffentlichen. Angenommene Spiele prüfen und bauen wir selbst neu; eingereichter Code läuft auf GameLake nie ungeprüft.",
         ],
       },
       {

@@ -13,7 +13,8 @@ export function RootHtml({
   children: ReactNode;
 }) {
   return (
-    <html lang={hreflang[locale]}>
+    // suppressHydrationWarning: embed pages set their theme on <html> before React loads
+    <html lang={hreflang[locale]} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- app router root layout */}
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
