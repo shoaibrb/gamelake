@@ -35,6 +35,10 @@ const pt: LegalSet = {
         heading: "Contato",
         body: ["Ideias, bugs ou dúvidas? Escreva para hello@gamelake.com. Lemos tudo."],
       },
+      {
+        heading: "Créditos",
+        body: ["As listas de palavras do Adivinhe a Palavra são baseadas em dados de frequência do wordfreq, de Robyn Speer e colaboradores, sob licença CC BY-SA 4.0."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const pt: LegalSet = {
       },
       {
         heading: "Quem administra o GameLake",
-        body: ["O GameLake (gamelake.com) é operado pela Escenders (escenders.com), responsável pelos dados descritos aqui. Contato: hello@gamelake.com."],
+        body: ["O GameLake (gamelake.com) é operado pela [Escenders](https://escenders.com), responsável pelos dados descritos aqui. Contato: hello@gamelake.com."],
       },
       {
         heading: "O que fica armazenado no seu dispositivo",

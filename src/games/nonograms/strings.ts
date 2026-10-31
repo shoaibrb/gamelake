@@ -536,7 +536,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
     mistakes: "Erreurs",
     lives: "Vies",
     pictures: "Dessins résolus",
-    board: "Grille de nonogramme",
+    board: "Grille de logimage",
     line: (l) =>
       l.kind === "row" ? `la ligne ${l.i + 1}` : `la colonne ${l.i + 1}`,
     cell: (r, c) => `Ligne ${r}, colonne ${c}`,
@@ -550,7 +550,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       "Trois cases fausses cette fois. Le dessin vous attend toujours !",
     retry: "Réessayer",
     next: "Dessin suivant",
-    coachTitle: "Comment jouer aux nonogrammes",
+    coachTitle: "Comment jouer au logimage",
     coach: [
       "Les nombres à côté de chaque ligne et au-dessus de chaque colonne sont les blocs de cases remplies de cette ligne, dans l'ordre. « 3 1 » veut dire un bloc de 3, un espace, puis un bloc de 1.",
       "Il y a toujours au moins une case vide entre deux blocs.",

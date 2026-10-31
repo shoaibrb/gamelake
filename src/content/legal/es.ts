@@ -35,6 +35,10 @@ const es: LegalSet = {
         heading: "Contacto",
         body: ["¿Ideas, errores o preguntas? Escribe a hello@gamelake.com. Lo leemos todo."],
       },
+      {
+        heading: "Créditos",
+        body: ["Las listas de palabras de Adivina la palabra se basan en datos de frecuencia de wordfreq, de Robyn Speer y colaboradores, con licencia CC BY-SA 4.0."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const es: LegalSet = {
       },
       {
         heading: "Quién gestiona GameLake",
-        body: ["GameLake (gamelake.com) está gestionado por Escenders (escenders.com), responsable de los datos descritos aquí. Contacto: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) está gestionado por [Escenders](https://escenders.com), responsable de los datos descritos aquí. Contacto: hello@gamelake.com."],
       },
       {
         heading: "Qué se guarda en tu dispositivo",

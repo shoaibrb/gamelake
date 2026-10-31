@@ -35,6 +35,10 @@ const en: LegalSet = {
         heading: "Contact",
         body: ["Ideas, bugs or questions? Write to hello@gamelake.com. We read everything."],
       },
+      {
+        heading: "Credits",
+        body: ["Word Guess word lists are based on word-frequency data from wordfreq by Robyn Speer and contributors, licensed under CC BY-SA 4.0."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const en: LegalSet = {
       },
       {
         heading: "Who runs GameLake",
-        body: ["GameLake (gamelake.com) is operated by Escenders (escenders.com), which is responsible for the data described here. Contact: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) is operated by [Escenders](https://escenders.com), which is responsible for the data described here. Contact: hello@gamelake.com."],
       },
       {
         heading: "What is stored on your device",

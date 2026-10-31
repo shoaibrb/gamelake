@@ -30,7 +30,7 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
             <section key={sec.heading}>
               <h2>{sec.heading}</h2>
               {sec.body.map((p) => (
-                <p key={p}>{p}</p>
+                <p key={p}>{withLinks(p)}</p>
               ))}
             </section>
           ))}
@@ -38,4 +38,18 @@ export function LegalView({ locale, kind }: { locale: Locale; kind: LegalKind })
       </main>
     </SiteShell>
   );
+}
+
+/** Turns "[text](https://…)" in legal copy into a link. */
+function withLinks(text: string) {
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)\s]+\))/).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noopener">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }

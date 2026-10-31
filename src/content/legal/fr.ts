@@ -35,6 +35,10 @@ const fr: LegalSet = {
         heading: "Contact",
         body: ["Des idées, des bugs ou des questions ? Écrivez à hello@gamelake.com. Nous lisons tous les messages."],
       },
+      {
+        heading: "Crédits",
+        body: ["Les listes de mots de Mot mystère s'appuient sur les données de fréquence de wordfreq, de Robyn Speer et ses contributeurs, sous licence CC BY-SA 4.0."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const fr: LegalSet = {
       },
       {
         heading: "Qui gère GameLake",
-        body: ["GameLake (gamelake.com) est exploité par Escenders (escenders.com), responsable des données décrites ici. Contact : hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) est exploité par [Escenders](https://escenders.com), responsable des données décrites ici. Contact : hello@gamelake.com."],
       },
       {
         heading: "Ce qui est enregistré sur votre appareil",

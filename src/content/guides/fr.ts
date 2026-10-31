@@ -73,7 +73,7 @@ const fr: GuideSet = {
     },
     nonograms: {
       intro:
-        "Jouez gratuitement aux nonogrammes (aussi appelés logimages) en ligne : servez-vous des nombres pour trouver les cases à noircir et révélez un dessin caché, d'une petite grenouille à un phare. Chaque grille se résout par la logique seule, sans deviner, en Facile, Moyen, Difficile et avec un dessin du jour.",
+        "Jouez gratuitement au logimage (aussi appelé nonogramme) en ligne : servez-vous des nombres pour trouver les cases à noircir et révélez un dessin caché, d'une petite grenouille à un phare. Chaque grille se résout par la logique seule, sans deviner, en Facile, Moyen, Difficile et avec un dessin du jour.",
       howTo: [
         "Les nombres à côté de chaque ligne et au-dessus de chaque colonne donnent les blocs de cases remplies de cette ligne, dans l'ordre. « 3 1 » signifie un bloc de 3, au moins une case vide, puis un bloc de 1.",
         "Touchez une case pour la remplir, ou glissez le long d'une ligne ou d'une colonne pour en remplir plusieurs.",
@@ -90,11 +90,11 @@ const fr: GuideSet = {
         "Bloqué ? Touchez Apprends-moi : Hop montre la prochaine case et l'astuce pour la trouver.",
       ],
       faq: [
-        ["Qu'est-ce qu'un nonogramme ?", "Un nonogramme, ou logimage, est un casse-tête logique en image. Les nombres de chaque ligne et colonne indiquent combien de cases à la suite sont remplies, et en les résolvant on fait apparaître un dessin en pixels. On l'appelle aussi hanjie ou picross."],
+        ["Qu'est-ce qu'un logimage ?", "Un logimage, ou nonogramme, est un casse-tête logique en image. Les nombres de chaque ligne et colonne indiquent combien de cases à la suite sont remplies, et en les résolvant on fait apparaître un dessin en pixels. On l'appelle aussi hanjie ou picross."],
         ["Comment résoudre un logimage ?", "Commencez par les plus grands nombres et remplissez les cases que le bloc couvre quelle que soit sa position. Barrez celles qui ne peuvent pas être remplies, puis alternez lignes et colonnes avec ce que vous avez trouvé."],
-        ["Faut-il deviner ?", "Non. Chaque nonogramme de GameLake a été vérifié par un programme : il n'a qu'une seule solution, que l'on trouve ligne après ligne sans jamais deviner."],
+        ["Faut-il deviner ?", "Non. Chaque logimage de GameLake a été vérifié par un programme : il n'a qu'une seule solution, que l'on trouve ligne après ligne sans jamais deviner."],
         ["Que veut dire un 0 ?", "Que la ligne ne contient aucune case remplie : vous pouvez toutes les barrer."],
-        ["Les nonogrammes sont-ils gratuits ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte. Un nouveau dessin du jour vous attend chaque jour."],
+        ["Les logimages sont-ils gratuits ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte. Un nouveau dessin du jour vous attend chaque jour."],
       ],
     },
     blockpuzzle: {

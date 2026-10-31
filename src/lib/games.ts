@@ -185,8 +185,8 @@ export const games: Game[] = [
     art: "nonograms",
     category: "puzzle",
     daily: true,
-    name: { en: "Nonograms", es: "Nonogramas", pt: "Nonograma", tr: "Nonogram", fr: "Nonogrammes", de: "Nonogramm" },
-    slug: { en: "nonograms", es: "nonogramas", pt: "nonograma", tr: "nonogram", fr: "nonogramme", de: "nonogramm" },
+    name: { en: "Nonograms", es: "Nonogramas", pt: "Nonograma", tr: "Nonogram", fr: "Logimage", de: "Nonogramm" },
+    slug: { en: "nonograms", es: "nonogramas", pt: "nonograma", tr: "nonogram", fr: "logimage", de: "nonogramm" },
     blurb: {
       en: "Use the number clues to paint a hidden picture.",
       es: "Usa las pistas numéricas para pintar un dibujo oculto.",

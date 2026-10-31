@@ -35,6 +35,10 @@ const tr: LegalSet = {
         heading: "İletişim",
         body: ["Fikir, hata ya da sorun mu var? hello@gamelake.com adresine yaz. Her şeyi okuyoruz."],
       },
+      {
+        heading: "Teşekkürler",
+        body: ["Kelime Tahmin kelime listeleri, Robyn Speer ve katkıda bulunanların wordfreq kelime sıklığı verilerine dayanır (CC BY-SA 4.0 lisansı)."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const tr: LegalSet = {
       },
       {
         heading: "GameLake'i kim işletiyor",
-        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan Escenders (escenders.com) tarafından işletilmektedir. İletişim: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com), burada açıklanan verilerden sorumlu olan [Escenders](https://escenders.com) tarafından işletilmektedir. İletişim: hello@gamelake.com."],
       },
       {
         heading: "Cihazınızda neler saklanır",

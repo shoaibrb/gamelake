@@ -35,6 +35,10 @@ const de: LegalSet = {
         heading: "Kontakt",
         body: ["Ideen, Fehler oder Fragen? Schreib an hello@gamelake.com. Wir lesen alles."],
       },
+      {
+        heading: "Danksagung",
+        body: ["Die Wortlisten von Wörter raten basieren auf Worthäufigkeitsdaten von wordfreq von Robyn Speer und Mitwirkenden, lizenziert unter CC BY-SA 4.0."],
+      },
     ],
   },
   privacy: {
@@ -50,7 +54,7 @@ const de: LegalSet = {
       },
       {
         heading: "Wer GameLake betreibt",
-        body: ["GameLake (gamelake.com) wird von Escenders (escenders.com) betrieben, das für die hier beschriebenen Daten verantwortlich ist. Kontakt: hello@gamelake.com."],
+        body: ["GameLake (gamelake.com) wird von [Escenders](https://escenders.com) betrieben, das für die hier beschriebenen Daten verantwortlich ist. Kontakt: hello@gamelake.com."],
       },
       {
         heading: "Was auf deinem Gerät gespeichert wird",
