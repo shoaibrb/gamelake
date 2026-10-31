@@ -3,20 +3,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
 import s from "./cards.module.css";
-
-/* ------------------------------------------------------------------ */
-/* Suit glyphs as SVG, so iPhones never swap them for emoji.           */
-/* ------------------------------------------------------------------ */
-const SUIT_PATHS = [
-  // spade
-  "M50 6 C 38 26 10 40 10 62 C 10 78 30 86 44 74 C 42 84 38 90 32 94 L 68 94 C 62 90 58 84 56 74 C 70 86 90 78 90 62 C 90 40 62 26 50 6 Z",
-  // heart
-  "M50 92 C 34 76 6 58 6 34 C 6 18 18 8 31 8 C 40 8 46 13 50 21 C 54 13 60 8 69 8 C 82 8 94 18 94 34 C 94 58 66 76 50 92 Z",
-  // diamond
-  "M50 4 L 86 50 L 50 96 L 14 50 Z",
-  // club
-  "M50 8 C 62 8 70 17 70 28 C 70 33 68 37 66 40 C 70 38 74 37 78 37 C 89 37 96 46 96 56 C 96 67 88 75 77 75 C 69 75 62 70 58 64 C 58 76 61 86 68 94 L 32 94 C 39 86 42 76 42 64 C 38 70 31 75 23 75 C 12 75 4 67 4 56 C 4 46 11 37 22 37 C 26 37 30 38 34 40 C 32 37 30 33 30 28 C 30 17 38 8 50 8 Z",
-];
+import { SUIT_PATHS } from "./suits";
+import { classicFaceSvg } from "./classicFace";
 
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
   return (
@@ -28,6 +16,18 @@ export function SuitIcon({ suit, className }: { suit: number; className?: string
 
 const SUIT_NAMES = ["spades", "hearts", "diamonds", "clubs"];
 export const cardName = (c: Card) => `${RANKS[rankOf(c) - 1]} of ${SUIT_NAMES[suitOf(c)]}`;
+
+/* Classic faces are the same SVG for every copy of a card: build each once. */
+const classicCache = new Map<number, { __html: string }>();
+function ClassicFace({ c }: { c: Card }) {
+  const k = c % 52;
+  let html = classicCache.get(k);
+  if (!html) {
+    html = { __html: classicFaceSvg(k) };
+    classicCache.set(k, html);
+  }
+  return <span className={s.cface} dangerouslySetInnerHTML={html} />;
+}
 
 function Face({ c }: { c: Card }) {
   const r = rankOf(c);
@@ -88,6 +88,8 @@ type Props = {
   hint?: Card[];
   className?: string;
   ariaLabel: string;
+  /** "Classic look": white cards with pips and court cards, lattice backs, outlined spots on green felt. */
+  classic?: boolean;
 };
 
 type Pos = { x: number; y: number; z: number; pile: string; index: number; up: boolean };
@@ -124,7 +126,7 @@ function layout(piles: BoardPile[], ch: number) {
   return { pos, bottoms };
 }
 
-export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel }: Props) {
+export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, classic }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
   const els = useRef(new Map<Card, HTMLDivElement>());
   const prevUp = useRef(new Map<Card, boolean>());
@@ -247,7 +249,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
   return (
     <div
       ref={board}
-      className={`${s.board} ${className ?? ""}`}
+      className={`${s.board} ${classic ? s.classic : ""} ${className ?? ""}`}
       style={{ width, height, "--cw": `${cw}px`, "--ch": `${ch}px` } as CSSProperties}
       role="group"
       aria-label={ariaLabel}
@@ -290,7 +292,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             }
           }}
         >
-          {p.up ? <Face c={id} /> : <span className={s.backArt} />}
+          {p.up ? classic ? <ClassicFace c={id} /> : <Face c={id} /> : <span className={s.backArt} />}
         </div>
       ))}
     </div>
