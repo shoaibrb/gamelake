@@ -71,6 +71,32 @@ const tr: GuideSet = {
         ["Hamlemi geri alabilir miyim?", "Kolay ve Orta modda son hamleni geri alabilirsin. Zor ve Günlük modda geri alma yoktur."],
       ],
     },
+    nonograms: {
+      intro:
+        "Nonogram'ı ücretsiz çevrimiçi oyna: sayı ipuçlarıyla hangi karelerin boyanacağını bul ve küçük bir kurbağadan deniz fenerine kadar gizli resmi ortaya çıkar. Her bulmaca tahmin gerektirmeden sadece mantıkla çözülür; Kolay, Orta, Zor ve günlük resim var.",
+      howTo: [
+        "Her satırın yanındaki ve her sütunun üstündeki sayılar o çizgideki boyalı kare bloklarını sırasıyla gösterir. \"3 1\", 3'lük bir blok, en az bir boşluk ve 1'lik bir blok demektir.",
+        "Boyamak için bir kareye dokun ya da bir satır veya sütun boyunca sürükleyerek birden çok kare boya.",
+        "Boş olduğunu bildiğin kareleri işaretlemek için ✕'e geç (ya da basılı tut).",
+        "Bütün satır ve sütunlar sayılarına uyunca resim renkli olarak ortaya çıkar.",
+        "Kolay (5×5 ile 8×8) ve Orta (10×10) hataları hemen gösterir; Orta ve Günlük'te üç canın var. Zor (15×15) resim doğru olana kadar hiçbir şeyi kontrol etmez.",
+      ],
+      tips: [
+        "Büyük sayılardan başla. 10 karelik bir satırda 7, nereden başlarsa başlasın ortadaki 4 kareyi kaplar: iki uçtan say ve çakışan yeri boya.",
+        "Tam dolan çizgileri ara: 10 karede \"4 5\" ve bir boşluk tam 10 eder, yani bütün satır belli.",
+        "Bir çizginin bütün blokları çizildiyse kalanı çarpıyla işaretle. Oto ✕ bunu senin için yapar.",
+        "Hiçbir bloğun ulaşamadığı kareleri ve tamamlanmış bir bloğun iki yanını çarpıyla işaretle.",
+        "Satırlar ve sütunlar arasında gidip gel: her boyadığın ya da çarpıladığın kare diğer yönde yeni bilgi verir.",
+        "Takıldın mı? Öğret'e dokun, Hop sıradaki kareyi ve hangi yöntemle bulunduğunu göstersin.",
+      ],
+      faq: [
+        ["Nonogram nedir?", "Nonogram bir resimli mantık bulmacasıdır. Her satır ve sütundaki sayılar kaç karenin yan yana boyalı olduğunu söyler; hepsini çözünce piksel bir resim ortaya çıkar. Hanjie ya da picross olarak da bilinir."],
+        ["Nonogram nasıl çözülür?", "En büyük ipuçlarından başla ve bloğun her durumda kapladığı kareleri boya. Boyanamayacak kareleri çarpıyla işaretle, sonra bulduklarını kullanarak satır ve sütunlar arasında gidip gel."],
+        ["Tahmin etmek gerekir mi?", "Hayır. GameLake'teki her nonogram bir programla kontrol edildi: tek bir çözümü var ve tahmin etmeden çizgi çizgi çözülebilir."],
+        ["Nonogramda 0 ne demek?", "O çizgide hiç boyalı kare yok demek; hepsini çarpıyla işaretleyebilirsin."],
+        ["Nonogram ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Her gün yeni bir günlük resim var."],
+      ],
+    },
     blockpuzzle: {
       intro:
         "Blok oyunu ücretsiz: tahta blokları 9×9'luk nilüferli bir gölete sürükle, satırları, sütunları ve 3×3 kutuları doldurup temizle, kombolarla yüksek puan topla. İndirme yok, telefona göre yapıldı ve her gün yeni bir günlük bulmaca var.",

@@ -48,6 +48,7 @@ export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
       {art === "reversi" && <Reversi />}
       {art === "ludo" && <Ludo />}
       {art === "watersort" && <WaterSortArt />}
+      {art === "nonograms" && <NonogramsArt />}
     </svg>
   );
 }
@@ -952,6 +953,112 @@ function WaterSortArt() {
         />
         <rect x="-11" y="-2" width="22" height="3.5" rx="1.6" fill={W} />
       </g>
+    </>
+  );
+}
+
+function NonogramsArt() {
+  // a paper grid on the lake: number clues, a heart half drawn in lake ink, a few crosses
+  const drawn = new Set([
+    "0,1",
+    "0,3",
+    "1,0",
+    "1,1",
+    "1,2",
+    "1,3",
+    "1,4",
+    "2,0",
+    "2,1",
+    "2,2",
+    "2,3",
+    "2,4",
+    "3,1",
+    "3,2",
+  ]);
+  const crossed = new Set(["0,0", "0,2", "0,4", "3,0", "4,0", "4,1"]);
+  const colClues = ["2", "4", "4", "4", "2"];
+  const rowClues = ["1\u20021", "5", "5", "3", "1"];
+  return (
+    <>
+      <rect width="100" height="100" fill={T} />
+      <path d="M0 80 Q25 74 50 80 T100 80 V100 H0 Z" fill={D} opacity=".35" />
+      <rect x="10" y="10" width="82" height="82" rx="8" fill={W} />
+      <rect x="12" y="12" width="20" height="20" rx="3" fill="#E1F1E8" />
+      {[0, 1, 2, 3, 4].map((r) =>
+        [0, 1, 2, 3, 4].map((c) => {
+          const k = `${r},${c}`;
+          const x = 32 + c * 11.6;
+          const y = 32 + r * 11.6;
+          return (
+            <g key={k}>
+              <rect
+                x={x}
+                y={y}
+                width="11.6"
+                height="11.6"
+                fill="#FFFFFF"
+                stroke={D}
+                strokeOpacity=".25"
+                strokeWidth=".6"
+              />
+              {drawn.has(k) && (
+                <rect
+                  x={x + 1}
+                  y={y + 1}
+                  width="9.6"
+                  height="9.6"
+                  rx="1.6"
+                  fill={N}
+                />
+              )}
+              {crossed.has(k) && (
+                <path
+                  d={`M${x + 3.5} ${y + 3.5} L${x + 8.1} ${y + 8.1} M${x + 8.1} ${y + 3.5} L${x + 3.5} ${y + 8.1}`}
+                  stroke="#8FA7B1"
+                  strokeWidth="1.3"
+                  strokeLinecap="round"
+                />
+              )}
+            </g>
+          );
+        }),
+      )}
+      {colClues.map((n, c) => (
+        <text
+          key={`c${c}`}
+          x={37.8 + c * 11.6}
+          y="28"
+          textAnchor="middle"
+          fontSize="7.5"
+          fontWeight="800"
+          fill={N}
+        >
+          {n}
+        </text>
+      ))}
+      {rowClues.map((n, r) => (
+        <text
+          key={`r${r}`}
+          x="29"
+          y={40.5 + r * 11.6}
+          textAnchor="end"
+          fontSize="7.5"
+          fontWeight="800"
+          fill={N}
+        >
+          {n}
+        </text>
+      ))}
+      <path d="M16.5 20 l3 -3 l3 3 l3 -3 l3 3 l-6 6 z" fill="#E8484A" />
+      <circle cx="80" cy="80" r="9" fill={L} stroke={N} strokeWidth="1.6" />
+      <path
+        d="M76 80 l3 3 l5.5 -6"
+        stroke={N}
+        strokeWidth="2.2"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </>
   );
 }

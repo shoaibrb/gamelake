@@ -17,6 +17,7 @@ import { Mahjong } from "@/games/mahjong/Mahjong";
 import { G2048 } from "@/games/g2048/G2048";
 import { BlockPuzzle } from "@/games/blockpuzzle/BlockPuzzle";
 import { Jigsaw } from "@/games/jigsaw/Jigsaw";
+import { Nonograms } from "@/games/nonograms/Nonograms";
 import { Battleship } from "@/games/battleship/Battleship";
 import { BubbleShooter } from "@/games/bubbleshooter/BubbleShooter";
 import { WordGuess } from "@/games/wordguess/WordGuess";
@@ -176,6 +177,8 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                   <WaterSort locale={locale} />
                 ) : game.id === "blockpuzzle" ? (
                   <BlockPuzzle locale={locale} />
+                ) : game.id === "nonograms" ? (
+                  <Nonograms locale={locale} />
                 ) : game.id === "battleship" ? (
                   <Battleship locale={locale} />
                 ) : game.id === "ludo" ? (

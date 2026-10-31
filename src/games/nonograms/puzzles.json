@@ -1,0 +1,245 @@
+{
+  "easy": [
+    { "id": "e-heart", "w": 5, "h": 5, "pix": ".r.r.rrrrrrrrrr.rrr...r.." },
+    { "id": "e-house", "w": 5, "h": 5, "pix": "..r...rrr.rrrrr.tbt..tnt." },
+    { "id": "e-star", "w": 5, "h": 5, "pix": "..y...yyy.yyyyy.yyy..y.y." },
+    {
+      "id": "e-fish",
+      "w": 8,
+      "h": 5,
+      "pix": "..ooo....ooooo.ookoooooo.ooooo.o..ooo..."
+    },
+    {
+      "id": "e-leaf",
+      "w": 6,
+      "h": 6,
+      "pix": "..gggg.ggggggggGggggGgg.gGgg..G....."
+    },
+    {
+      "id": "e-moon",
+      "w": 6,
+      "h": 6,
+      "pix": "..yyy..yy...yy....yy.....yy.....yyy."
+    },
+    {
+      "id": "e-mushroom",
+      "w": 7,
+      "h": 7,
+      "pix": "..rrr...rwrrr.rrrrwrrrwrrrrr..ttt....ttt...ttttt."
+    },
+    {
+      "id": "e-sun",
+      "w": 7,
+      "h": 7,
+      "pix": "...y....yyyyy..yyyyy.yyyyyyy.yyyyy..yyyyy....y..."
+    },
+    {
+      "id": "e-tree",
+      "w": 7,
+      "h": 7,
+      "pix": "..GGG...GGGGG.GGGGGGGGGGGGGG.GGGGG....n.....nnn.."
+    },
+    {
+      "id": "e-flower",
+      "w": 7,
+      "h": 7,
+      "pix": "..ppp...ppypp..pyyyp..ppypp...ppp..gg.g.gg...g..."
+    },
+    {
+      "id": "e-cherries",
+      "w": 7,
+      "h": 7,
+      "pix": "...GGG....G.....G.G...G...G.rrr.rrrrrr.rrr.r...r."
+    },
+    {
+      "id": "e-butterfly",
+      "w": 7,
+      "h": 6,
+      "pix": "vv...vvvvv.vvvvvvkvvv..vkv...vvkvv.vv...vv"
+    },
+    {
+      "id": "e-boat",
+      "w": 8,
+      "h": 8,
+      "pix": "...rw......rww.....rwww....rwwww...n....nnnnnnnn.nnnnnn.b.b..b.b"
+    },
+    {
+      "id": "e-duck",
+      "w": 8,
+      "h": 8,
+      "pix": "...yyy....yyky....yyyyoo...yy...y.yyyy..yyyyyyy..yyyyy..bbbbbbbb"
+    },
+    {
+      "id": "e-snail",
+      "w": 8,
+      "h": 7,
+      "pix": ".......k..nnn..k.n...n.g.n.n.n.g.n..nn.g..nnn.gggggggggg"
+    },
+    {
+      "id": "e-frog",
+      "w": 8,
+      "h": 7,
+      "pix": ".gg..gg.gwkggkwggggggggggrggggrgggrrrrgg.gggggg.gg....gg"
+    }
+  ],
+  "medium": [
+    {
+      "id": "m-frog",
+      "w": 10,
+      "h": 10,
+      "pix": ".ggg..ggg.gwkwggwkwggggggggggggggggggggggrggggggrgggrrrrrrgg.gggggggg...gggggg...gg....gg.ggg....ggg"
+    },
+    {
+      "id": "m-lotus",
+      "w": 10,
+      "h": 10,
+      "pix": "....pp......p.pp.p....pppppp.....pyyp.......pp.....gggggggg.gggggGggggggggGggggggggg..gggg.ggg..ggg."
+    },
+    {
+      "id": "m-turtle",
+      "w": 10,
+      "h": 10,
+      "pix": ".............GGGG.....GgGgGG...GgGGGgGgggGGgGgGGkg.GgGGGGg....gg..gg....gg..gg..bb..bb..bb..bb..bb.."
+    },
+    {
+      "id": "m-fish",
+      "w": 10,
+      "h": 10,
+      "pix": "........b....ooy..b..oooooo.oookowooooooooowooooo..oowoooooo..ooooo.oo....yy......b........bbb......"
+    },
+    {
+      "id": "m-sailboat",
+      "w": 10,
+      "h": 10,
+      "pix": "....r.........rw.......wrww.....wwrwww...wwwrwwww.....n.....nnnnnnnnnn.nnnnnnnn...nnnnnn..bb..bb..bb"
+    },
+    {
+      "id": "m-bee",
+      "w": 10,
+      "h": 10,
+      "pix": "..ww..ww...wwww.www..wwwwwwww...wwkkww...yykyykyy.kyykyykyykyyykyykyyy.yykyykyy...kkyykk......kk...."
+    },
+    {
+      "id": "m-apple",
+      "w": 10,
+      "h": 10,
+      "pix": ".....n........n.GG......nGG....rrrnrrr..rrrrrrrrr.rwrrrrrrrrrwrrrrrrrrrrrrrrrrrr.rrrrrrrr...rrr.rr.."
+    },
+    {
+      "id": "m-owl",
+      "w": 10,
+      "h": 10,
+      "pix": ".n......n..nn....nn..nnnnnnnn.nwwnnnnwwnnwknnnnkwnnnnnoonnnnnnttnnttnn.nttttttn...nttttn....o.oo.o.."
+    },
+    {
+      "id": "m-crab",
+      "w": 10,
+      "h": 10,
+      "pix": "rr......rrr.r....r.rrr..kk..rr.r.r..r.r...rrrrrr...rrrrrrrr.rrrrrrrrrrr.rrrrrr.r.r.r..r.r.r..r..r..r"
+    },
+    {
+      "id": "m-whale",
+      "w": 10,
+      "h": 10,
+      "pix": "..b.b........b........BBBB.....BBBBBB..BBkBBBBBBBBBBBBBBBBB.wwwBBBBBB..wwwwBBB............bbb..bbb.."
+    },
+    {
+      "id": "m-mushroom",
+      "w": 10,
+      "h": 10,
+      "pix": "...rrrr....rrwwrrrr.rrwwrrrwwrrrrrrrrwwrrwwrrrrrrr.rrrrrrrr....tttt......tkkt...g..tttt..ggggggggggg"
+    },
+    {
+      "id": "m-cat",
+      "w": 10,
+      "h": 10,
+      "pix": "oo....oo..oo....oo..oooooooo..okooooko..oooppooo...oooooo.....oooo...o.oooooo..ooooooooooooo.oo.ooo."
+    },
+    {
+      "id": "m-bird",
+      "w": 10,
+      "h": 10,
+      "pix": "...bbb......bbkbb.....bbbbbyy....bbbb...b..bbbbb..bbbbbbbbb..bbbbbbbb...bbbbbb......y.y...nnnnnnnnnn"
+    },
+    {
+      "id": "m-dragonfly",
+      "w": 10,
+      "h": 10,
+      "pix": "cc..k..cc.ccc.k.ccc..cccbccc.....bbb.....cccbccc..ccc.b.ccc.cc..b..cc.....b.........b.........b....."
+    }
+  ],
+  "hard": [
+    {
+      "id": "h-frog",
+      "w": 15,
+      "h": 15,
+      "pix": "...ggg...ggg.....gwwwg.gwwwg....gwkwgggwkwg...ggwwwgggwwwgg..ggggggggggggg.ggpgggggggggpgggggrgggggggrgggggggrrrrrrrgggg.ggggggggggggg...ggggggggggg...gggg.....gggg.ggggg.....gggggGGGGGGGGGGGGGGG.GGGGGGGGGGGGG....GGGGGGGGG..."
+    },
+    {
+      "id": "h-sailboat",
+      "w": 15,
+      "h": 15,
+      "pix": ".......r..............rw.............rww...........wrwww.........wwrwwww.......wwwrwwwww.....wwwwrwwwwww...wwwwwrwwwwwww.......n.......nnnnnnnnnnnnnnn.nnnnnnnnnnnnn...nnnnnnnnnnn....bb...bb...bb..b..bb...bb..b.bbbbbbbbbbbbbbb"
+    },
+    {
+      "id": "h-turtle",
+      "w": 15,
+      "h": 15,
+      "pix": ".....................ggg...........gkgkg...........ggg.......gg..GGGGG..gg..ggGGgGGGgGGgg...GGgGGgGGgGG...GGGGgGGGgGGGG..GgGGGgGgGGGgG..GGGGgGGGgGGGG...GGgGGgGGgGG...ggGGgGGGgGGgg..gg..GGGGG..gg........g......................"
+    },
+    {
+      "id": "h-owl",
+      "w": 15,
+      "h": 15,
+      "pix": "..n.........n....nn.......nn....nnnnnnnnnnn...nnwwwnnnwwwnn..nwwkwwnwwkwwn..nwkkkwnwkkkwn..nwwkwwnwwkwwn..nnwwwnoonwwwnn.nnnnnnoonnnnn..nnttnttnttnnn..nntttttttttnn...nttnttnttnn.....nttttttnn...NNNNoNNNNoNNNNN..............."
+    },
+    {
+      "id": "h-fish",
+      "w": 15,
+      "h": 15,
+      "pix": ".........bb........oooo...b.....ooyyyooo......oooyoyyooo..oookooyooyoooooo.oooooyoyyooooo.ooooyyoooyoooo..oooyooyooo..oo..ooooyyooo........ooooo.......................b.......G..G..bbb......G.G....b.....G.GGG.GGGGGGGGGGGGGGGG"
+    },
+    {
+      "id": "h-duck",
+      "w": 15,
+      "h": 15,
+      "pix": "....GGGG..........GGGGGG.........GGkGGGoo.......GGGGGGooo.......wwwww...........nnn...........nnnnn......n...nnnnnnn....nn.nnnnnwwnn...nnnnnnnwwwwnn...nnnnnnnnnnnn....nnnnnnnnnn..............b...bbb..bbbbbb.bbb..bbb......bb.."
+    },
+    {
+      "id": "h-tree",
+      "w": 15,
+      "h": 15,
+      "pix": ".....GGGGG........GGGGGGGGG.....GGGGrGGGGGG...GGGGGGGGGrGGG..GGrGGGGGGGGGG.GGGGGGGGrGGGGGGGGGGGGGGGGGGrGG.GGGrGGGGGGGGG...GGGGGGGrGGG......GGnnnGG..........nnn............nnn............nnn...........nnnnn.....ggggggggggggggg"
+    },
+    {
+      "id": "h-mushroomhouse",
+      "w": 15,
+      "h": 15,
+      "pix": "......rrr..........rrrrrrr.......rrwwrrrwrr....rrwwwrrrrrrr..rrrrwrrrrwwrrr.rrrrrrrrrwwrrrrrwwrrrrrrrrrrrrrrrrrrrrrrrrrr...ttttttttt......tbbttttbbt.....tbbttnntbbt....ttttnnnttt.....ttttnnnttt...g.ttttnnnttt.gggggggggggggggg"
+    },
+    {
+      "id": "h-butterfly",
+      "w": 15,
+      "h": 15,
+      "pix": ".vvv.......vvv.vvvvv.k.k.vvvvvvvyvvv.k.vvvyvvvyyyvvvkvvvyyyvvvyvvvvkvvvvyvv.vvvvvvkvvvvvv...vvvvvkvvvvv......vvvkvvv......ppppkkkpppp...pppppykyppppp.ppyypppkpppyyppppyypp.k.ppyypp.pppp..k..pppp...pp...k...pp................."
+    },
+    {
+      "id": "h-lighthouse",
+      "w": 15,
+      "h": 15,
+      "pix": "......yyy...........rrrrr.....yyy..wwyww..yyy.....wwyww..........rrrrr...........rrr............www............www...........rrrrr..........rrrrr..........wwwww.........wwwwwww........rrrrrrr....ssssrrrrrrrssssbbbbbbbbbbbbbbb"
+    },
+    {
+      "id": "h-snail",
+      "w": 15,
+      "h": 15,
+      "pix": "............k.k.............kk....nnnnn....gg...nnNNNnn...gg..nnNnnnNnn..gg..nNnnNnnNn..gg..nNnNNnnNn..gg..nNnnnnNnn..gg..nnNNNNnn..ggg...nnnnnn..ggg..ggggggggggggg.ggggggggggggg.................G...G...G...G..GGGGGGGGGGGGGGG"
+    },
+    {
+      "id": "h-whale",
+      "w": 15,
+      "h": 15,
+      "pix": "....b.b.............b.............BBB..........BBBBBBB.......BBBBBBBBB...BBBBkBBBBBBBB.BBBBBBBBBBBBBBBBB.BBBBBBBBBBBBB..wwBBBBBBBBBBB..wwwwBBBBBBBB....wwwwwwBBBB...................b..bb.....bb..b.bb..bb.bb..bb.bbbbbbbbbbbbbbb"
+    }
+  ]
+}

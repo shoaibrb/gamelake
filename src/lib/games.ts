@@ -22,7 +22,8 @@ export type GameArt =
   | "wordguess"
   | "reversi"
   | "ludo"
-  | "watersort";
+  | "watersort"
+  | "nonograms";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -176,6 +177,22 @@ export const games: Game[] = [
       tr: "Blokları sürükle, çizgileri doldur, göleti temizle.",
       fr: "Glissez des blocs, remplissez des lignes, videz la mare.",
       de: "Blöcke ziehen, Reihen füllen, den Teich leeren.",
+    },
+  },
+  {
+    id: "nonograms",
+    art: "nonograms",
+    category: "puzzle",
+    daily: true,
+    name: { en: "Nonograms", es: "Nonogramas", pt: "Nonograma", tr: "Nonogram", fr: "Nonogrammes", de: "Nonogramm" },
+    slug: { en: "nonograms", es: "nonogramas", pt: "nonograma", tr: "nonogram", fr: "nonogramme", de: "nonogramm" },
+    blurb: {
+      en: "Use the number clues to paint a hidden picture.",
+      es: "Usa las pistas numéricas para pintar un dibujo oculto.",
+      pt: "Use as pistas de números para pintar um desenho escondido.",
+      tr: "Sayı ipuçlarıyla gizli resmi boya.",
+      fr: "Suivez les nombres pour révéler un dessin caché.",
+      de: "Mit Zahlenhinweisen ein verstecktes Bild malen.",
     },
   },
   {

@@ -71,6 +71,32 @@ const fr: GuideSet = {
         ["Puis-je annuler un coup ?", "En Facile et en Moyen, vous pouvez annuler votre dernier coup. Les modes Difficile et Quotidien ne permettent pas d'annuler."],
       ],
     },
+    nonograms: {
+      intro:
+        "Jouez gratuitement aux nonogrammes (aussi appelés logimages) en ligne : servez-vous des nombres pour trouver les cases à noircir et révélez un dessin caché, d'une petite grenouille à un phare. Chaque grille se résout par la logique seule, sans deviner, en Facile, Moyen, Difficile et avec un dessin du jour.",
+      howTo: [
+        "Les nombres à côté de chaque ligne et au-dessus de chaque colonne donnent les blocs de cases remplies de cette ligne, dans l'ordre. « 3 1 » signifie un bloc de 3, au moins une case vide, puis un bloc de 1.",
+        "Touchez une case pour la remplir, ou glissez le long d'une ligne ou d'une colonne pour en remplir plusieurs.",
+        "Passez en ✕ (ou appuyez longuement) pour marquer les cases que vous savez vides.",
+        "Quand toutes les lignes et colonnes respectent leurs nombres, le dessin apparaît en couleur.",
+        "Facile (5×5 à 8×8) et Moyen (10×10) signalent les erreurs tout de suite ; Moyen et le défi du jour donnent trois vies. Difficile (15×15) ne vérifie rien avant que le dessin soit juste.",
+      ],
+      tips: [
+        "Commencez par les grands nombres. Sur une ligne de 10, un 7 couvre toujours les 4 cases du milieu : comptez depuis les deux bords et remplissez la partie commune.",
+        "Repérez les lignes pleines : sur 10 cases, « 4 5 » plus un espace font 10, donc toute la ligne est connue.",
+        "Quand tous les blocs d'une ligne sont tracés, barrez le reste. La ✕ auto le fait pour vous.",
+        "Barrez les cases qu'aucun bloc ne peut atteindre, ainsi que les cases de part et d'autre d'un bloc déjà complet.",
+        "Alternez lignes et colonnes : chaque case remplie ou barrée donne des indices dans l'autre sens.",
+        "Bloqué ? Touchez Apprends-moi : Hop montre la prochaine case et l'astuce pour la trouver.",
+      ],
+      faq: [
+        ["Qu'est-ce qu'un nonogramme ?", "Un nonogramme, ou logimage, est un casse-tête logique en image. Les nombres de chaque ligne et colonne indiquent combien de cases à la suite sont remplies, et en les résolvant on fait apparaître un dessin en pixels. On l'appelle aussi hanjie ou picross."],
+        ["Comment résoudre un logimage ?", "Commencez par les plus grands nombres et remplissez les cases que le bloc couvre quelle que soit sa position. Barrez celles qui ne peuvent pas être remplies, puis alternez lignes et colonnes avec ce que vous avez trouvé."],
+        ["Faut-il deviner ?", "Non. Chaque nonogramme de GameLake a été vérifié par un programme : il n'a qu'une seule solution, que l'on trouve ligne après ligne sans jamais deviner."],
+        ["Que veut dire un 0 ?", "Que la ligne ne contient aucune case remplie : vous pouvez toutes les barrer."],
+        ["Les nonogrammes sont-ils gratuits ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte. Un nouveau dessin du jour vous attend chaque jour."],
+      ],
+    },
     blockpuzzle: {
       intro:
         "Jouez gratuitement à Block Puzzle, le jeu de blocs : glissez des blocs en bois sur une mare de 9×9, remplissez lignes, colonnes et carrés 3×3 pour les effacer et enchaînez les combos pour un gros score. Sans téléchargement, pensé pour le mobile, avec un défi du jour.",

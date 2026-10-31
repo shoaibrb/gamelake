@@ -1,0 +1,415 @@
+/* Nonograms: a cream paper grid floating on the lake, with lake-ink squares and a coloured reveal. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 8px 0 4px;
+  display: grid;
+  justify-items: center;
+}
+
+.board {
+  --paper: #fffaf0;
+  --line: rgba(23, 72, 90, 0.16);
+  --line5: rgba(23, 72, 90, 0.55);
+  --ink: #17485a;
+  --clueInk: #0a1f2b;
+  position: relative;
+  display: grid;
+  padding: 3px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 3px rgba(200, 245, 59, 0.28),
+    0 12px 24px rgba(2, 18, 26, 0.45);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.corner {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+}
+.preview {
+  display: block;
+  border-radius: 4px;
+  background: #e8f4ee;
+}
+
+/* ---------- Clues ---------- */
+.colClues,
+.rowClues {
+  display: grid;
+}
+.colClue,
+.rowClue {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--clueInk);
+  font: 800 var(--clue) / 1.12 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  transition: background 0.2s;
+}
+.colClue {
+  flex-direction: column;
+  padding-bottom: 4px;
+  border-radius: 6px 6px 0 0;
+}
+.rowClue {
+  gap: calc(var(--clue) * 0.32);
+  padding-right: 5px;
+  border-radius: 6px 0 0 6px;
+}
+.colClue:nth-child(odd),
+.rowClue:nth-child(odd) {
+  background: rgba(31, 209, 193, 0.08);
+}
+.done {
+  opacity: 0.28;
+  transition: opacity 0.25s;
+}
+.colClue.hl,
+.rowClue.hl {
+  background: rgba(200, 245, 59, 0.45);
+}
+.colClue.teachLine,
+.rowClue.teachLine {
+  background: #c8f53b;
+  box-shadow: 0 0 0 2px #7bb51f;
+  z-index: 1;
+}
+.flash {
+  animation: flash 0.7s ease-out;
+}
+@keyframes flash {
+  30% {
+    background: #c8f53b;
+  }
+}
+
+/* ---------- Cells ---------- */
+.cells {
+  position: relative;
+  display: grid;
+  box-shadow: 0 0 0 2px var(--line5);
+  border-radius: 2px;
+  touch-action: none;
+  cursor: pointer;
+  outline: none;
+}
+.cells:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--line5),
+    0 0 0 5px #c8f53b;
+}
+.cell {
+  position: relative;
+  box-sizing: border-box;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  transition: background 0.15s;
+}
+.cell.sepR {
+  border-right: 2px solid var(--line5);
+}
+.cell.sepB {
+  border-bottom: 2px solid var(--line5);
+}
+.colClue.sepR {
+  box-shadow: inset -2px 0 0 var(--line5);
+}
+.rowClue.sepB {
+  box-shadow: inset 0 -2px 0 var(--line5);
+}
+.cell.hl {
+  background: #f2fbd8;
+}
+.cell.teachLine {
+  background: #e6f9b0;
+}
+/* filled: a rounded square of lake ink */
+.cell[data-s="1"]::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 3px;
+  background:
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0) 45%
+    ),
+    var(--ink);
+  transition:
+    background 0.45s var(--d, 0ms),
+    inset 0.45s var(--d, 0ms),
+    border-radius 0.45s var(--d, 0ms);
+}
+/* crossed: a small soft ✕ */
+.cell[data-s="2"]::before,
+.cell[data-s="2"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52%;
+  height: 2px;
+  margin: -1px 0 0 -26%;
+  border-radius: 2px;
+  background: #9bb3bd;
+  transform: rotate(45deg);
+  transition: opacity 0.3s var(--d, 0ms);
+}
+.cell[data-s="2"]::after {
+  transform: rotate(-45deg);
+}
+.pop::before {
+  animation: pop 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes pop {
+  from {
+    scale: 0.5;
+  }
+}
+/* a square Hop corrected (Easy, Medium, Daily) */
+.mistake {
+  background: #ffe1de !important;
+}
+.mistake[data-s="1"]::before {
+  background: #d9473f;
+}
+.mistake[data-s="2"]::before,
+.mistake[data-s="2"]::after {
+  background: #d9473f;
+  height: 2.5px;
+}
+.cursor {
+  z-index: 2;
+  box-shadow:
+    inset 0 0 0 2px #ff8a3d,
+    0 0 0 1px #ff8a3d;
+}
+
+/* Teach me: squares Hop is talking about */
+.tFill,
+.tCross,
+.tWrong {
+  z-index: 2;
+}
+.tFill::after,
+.tWrong::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 4px;
+  border: 2.5px solid #4f9e16;
+  background: rgba(123, 198, 45, 0.35);
+  animation: hint 0.8s ease-in-out infinite alternate;
+}
+.tWrong::after {
+  border-color: #d9473f;
+  background: rgba(217, 71, 63, 0.25);
+}
+.tCross {
+  background: #ffe9d6 !important;
+}
+.tCross::before,
+.tCross::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56%;
+  height: 2.5px;
+  margin: -1.25px 0 0 -28%;
+  border-radius: 2px;
+  background: #ff8a3d;
+  transform: rotate(45deg);
+  animation: hint 0.8s ease-in-out infinite alternate;
+}
+.tCross::after {
+  transform: rotate(-45deg);
+}
+@keyframes hint {
+  from {
+    opacity: 0.45;
+  }
+}
+
+/* ---------- The reveal ---------- */
+.won .cells {
+  box-shadow: 0 0 0 2px rgba(23, 72, 90, 0);
+  transition: box-shadow 0.6s;
+}
+.won .cell {
+  border-color: transparent;
+  background: #dff3f7;
+  transition:
+    background 0.45s var(--d, 0ms),
+    border-color 0.45s var(--d, 0ms);
+}
+.won .cell,
+.won .cell.sepR,
+.won .cell.sepB {
+  border-width: 0;
+}
+.won .mistake {
+  background: #dff3f7 !important;
+}
+.won .cell[data-s="1"]::before,
+.won .cell::before {
+  inset: 0;
+  border-radius: 0;
+  background: var(--pc);
+}
+.won .cell[data-s="2"]::before,
+.won .cell[data-s="2"]::after {
+  opacity: 0;
+}
+.won .cells {
+  animation: bounce 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.5s;
+}
+.won .colClue,
+.won .rowClue {
+  opacity: 0.35;
+  transition: opacity 0.6s;
+}
+@keyframes bounce {
+  40% {
+    scale: 1.04;
+  }
+}
+.banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 5;
+}
+.banner span {
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: #fffdf2;
+  color: #0a1f2b;
+  font: 800 clamp(22px, 6vw, 34px) var(--font-display);
+  box-shadow:
+    0 0 0 4px #c8f53b,
+    0 10px 24px rgba(2, 18, 26, 0.45);
+  animation: bannerIn 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes bannerIn {
+  from {
+    scale: 0.3;
+    opacity: 0;
+  }
+}
+
+/* ---------- Stats + controls ---------- */
+.hearts {
+  display: inline-flex;
+  gap: 2px;
+}
+.heartOn {
+  color: #ff5a6e;
+}
+.heartOff {
+  color: var(--ink-muted);
+  opacity: 0.35;
+}
+.xIcon {
+  font-weight: 800;
+}
+.controls {
+  display: grid;
+  gap: 8px;
+}
+.switch {
+  flex: none;
+}
+.fillIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: currentColor;
+}
+.crossIcon {
+  font-weight: 800;
+  font-size: 17px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 14.5px var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--splash);
+}
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 2px var(--splash);
+  color: var(--splash-text);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* On a phone the grid needs every pixel: the lake reaches out into the player's padding. */
+@media (max-width: 640px) {
+  [data-player] :has(> .wrap) {
+    margin-inline: -14px;
+    border-width: 2px;
+    padding: 2px;
+  }
+  .wrap {
+    padding-top: 24px;
+  }
+  .board {
+    padding: 2px;
+    border-radius: 10px;
+  }
+  .btn {
+    font-size: 13.5px;
+    min-height: 46px;
+  }
+  .switch button {
+    min-height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .won .cells,
+  .banner span,
+  .pop::before {
+    animation: none;
+  }
+}

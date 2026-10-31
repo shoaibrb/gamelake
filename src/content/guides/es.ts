@@ -71,6 +71,32 @@ const es: GuideSet = {
         ["¿Puedo deshacer un movimiento?", "En Fácil y en Medio puedes deshacer tu último movimiento. Difícil y el Diario no tienen opción de deshacer."],
       ],
     },
+    nonograms: {
+      intro:
+        "Juega gratis a los nonogramas online: usa las pistas numéricas para saber qué casillas pintar y descubre un dibujo oculto, de una ranita a un faro. Todos se resuelven solo con lógica, sin adivinar, en Fácil, Medio, Difícil y un dibujo diario.",
+      howTo: [
+        "Los números junto a cada fila y sobre cada columna indican los bloques de casillas pintadas de esa línea, en orden. \"3 1\" es un bloque de 3, al menos un hueco y un bloque de 1.",
+        "Toca una casilla para pintarla, o arrastra por una fila o columna para pintar varias.",
+        "Cambia a ✕ (o mantén pulsado) para marcar las casillas que sabes que están vacías.",
+        "Cuando todas las filas y columnas cumplen sus números, el dibujo aparece en color.",
+        "Fácil (5×5 a 8×8) y Medio (10×10) muestran los errores al momento; Medio y el diario te dan tres vidas. Difícil (15×15) no comprueba nada hasta que el dibujo esté bien.",
+      ],
+      tips: [
+        "Empieza por los números grandes. En una fila de 10, un 7 cubre siempre las 4 casillas del centro: cuenta desde los dos lados y pinta lo que coincide.",
+        "Busca líneas justas: en 10 casillas, \"4 5\" más un hueco suman 10, así que la fila entera está clara.",
+        "Cuando una línea tiene todos sus bloques, tacha el resto. La ✕ automática lo hace por ti.",
+        "Tacha las casillas a las que ningún bloque puede llegar y las de los lados de un bloque ya completo.",
+        "Alterna filas y columnas: cada casilla que pintas o tachas te da pistas en la otra dirección.",
+        "¿Atascado? Pulsa Enséñame y Hop te muestra la siguiente casilla y el truco para deducirla.",
+      ],
+      faq: [
+        ["¿Qué es un nonograma?", "Un nonograma es un rompecabezas lógico de dibujos. Las pistas numéricas de cada fila y columna dicen cuántas casillas seguidas van pintadas, y al resolverlas aparece un dibujo de píxeles. También se conocen como hanjie o picross."],
+        ["¿Cómo se resuelve un nonograma?", "Empieza por las pistas más grandes y pinta las casillas que el bloque cubre esté donde esté. Tacha las que no pueden ir pintadas y alterna filas y columnas usando lo que vas descubriendo."],
+        ["¿Hay que adivinar?", "No. Cada nonograma de GameLake ha sido comprobado por un programa: tiene una sola solución y se puede resolver línea a línea sin adivinar."],
+        ["¿Qué significa un 0?", "Que esa línea no tiene ninguna casilla pintada, así que puedes tacharlas todas."],
+        ["¿Los nonogramas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Cada día hay un dibujo diario nuevo."],
+      ],
+    },
     blockpuzzle: {
       intro:
         "Juega gratis a Block Puzzle, el clásico juego de bloques: arrastra bloques de madera a un estanque de 9×9, llena filas, columnas y cuadros de 3×3 para borrarlos y encadena combos para sumar muchos puntos. Sin descargas, pensado para el móvil y con un reto diario.",

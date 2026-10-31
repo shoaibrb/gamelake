@@ -71,6 +71,32 @@ const de: GuideSet = {
         ["Kann ich einen Zug rückgängig machen?", "Bei Leicht und Mittel kannst du deinen letzten Zug rückgängig machen. Schwer und Täglich haben kein Zurück."],
       ],
     },
+    nonograms: {
+      intro:
+        "Spiel Nonogramme kostenlos online: Finde mit den Zahlenhinweisen heraus, welche Felder gefüllt werden, und mal ein verstecktes Bild, vom kleinen Frosch bis zum Leuchtturm. Jedes Rätsel lässt sich ohne Raten nur mit Logik lösen, in Leicht, Mittel, Schwer und mit einem Tagesbild.",
+      howTo: [
+        "Die Zahlen neben jeder Zeile und über jeder Spalte geben die Blöcke gefüllter Felder dieser Linie an, der Reihe nach. „3 1“ heißt: ein Block aus 3, mindestens eine Lücke, dann ein Block aus 1.",
+        "Tippe auf ein Feld, um es zu füllen, oder wische über eine Zeile oder Spalte, um mehrere zu füllen.",
+        "Wechsle zu ✕ (oder halte gedrückt), um Felder zu markieren, die sicher leer sind.",
+        "Stimmen alle Zeilen und Spalten mit ihren Zahlen, erscheint das Bild in Farbe.",
+        "Leicht (5×5 bis 8×8) und Mittel (10×10) zeigen Fehler sofort; Mittel und das Tagesrätsel geben dir drei Leben. Schwer (15×15) prüft nichts, bis das Bild stimmt.",
+      ],
+      tips: [
+        "Fang mit großen Zahlen an. In einer Zeile mit 10 Feldern deckt eine 7 immer die mittleren 4 ab: Zähl von beiden Seiten und füll die Überlappung.",
+        "Such Linien, die genau aufgehen: Bei 10 Feldern ergeben „4 5“ plus eine Lücke genau 10, also steht die ganze Zeile fest.",
+        "Sind alle Blöcke einer Linie gezeichnet, kreuz den Rest an. Auto-✕ macht das für dich.",
+        "Kreuz Felder an, die kein Block erreichen kann, und die Felder links und rechts von einem fertigen Block.",
+        "Wechsle zwischen Zeilen und Spalten: Jedes gefüllte oder angekreuzte Feld verrät etwas über die andere Richtung.",
+        "Kommst du nicht weiter? Tippe auf „Zeig's mir“ und Hop zeigt dir das nächste Feld und den passenden Trick.",
+      ],
+      faq: [
+        ["Was ist ein Nonogramm?", "Ein Nonogramm ist ein Logikrätsel mit Bild. Die Zahlen an jeder Zeile und Spalte sagen, wie viele Felder am Stück gefüllt sind, und wer alle löst, bekommt ein Pixelbild. Es ist auch als Hanjie, Logical oder Picross bekannt."],
+        ["Wie löst man ein Nonogramm?", "Beginne mit den größten Zahlen und füll die Felder, die der Block überall abdeckt, wo er auch liegt. Kreuz Felder an, die leer bleiben müssen, und wechsle dann zwischen Zeilen und Spalten."],
+        ["Muss man raten?", "Nein. Jedes Nonogramm auf GameLake wurde von einem Programm geprüft: Es hat genau eine Lösung, die man Linie für Linie ohne Raten findet."],
+        ["Was bedeutet eine 0?", "Dass in dieser Linie kein Feld gefüllt ist. Du kannst also alle Felder ankreuzen."],
+        ["Sind die Nonogramme kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Jeden Tag gibt es ein neues Tagesbild."],
+      ],
+    },
     blockpuzzle: {
       intro:
         "Spiel Block Puzzle kostenlos online: Zieh Holzblöcke auf einen 9×9-Seerosenteich, füll Reihen, Spalten und 3×3-Felder, um sie abzuräumen, und hol dir mit Kombos einen Highscore. Ohne Download, fürs Handy gemacht, mit täglichem Rätsel.",

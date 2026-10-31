@@ -71,6 +71,32 @@ const pt: GuideSet = {
         ["Posso desfazer uma jogada?", "No Fácil e no Médio você pode desfazer a última jogada. O Difícil e o Diário não têm a opção de desfazer."],
       ],
     },
+    nonograms: {
+      intro:
+        "Jogue nonograma grátis online: use as pistas de números para descobrir quais quadrados pintar e revele um desenho escondido, de um sapinho a um farol. Todos se resolvem só com lógica, sem chutar, no Fácil, Médio, Difícil e no desenho diário.",
+      howTo: [
+        "Os números ao lado de cada linha e acima de cada coluna mostram os blocos de quadrados pintados daquela linha, em ordem. \"3 1\" é um bloco de 3, pelo menos um espaço e um bloco de 1.",
+        "Toque num quadrado para pintar, ou arraste por uma linha ou coluna para pintar vários.",
+        "Mude para ✕ (ou segure o dedo) para marcar quadrados que você sabe que estão vazios.",
+        "Quando todas as linhas e colunas batem com os números, o desenho aparece colorido.",
+        "Fácil (5×5 a 8×8) e Médio (10×10) mostram os erros na hora; Médio e o diário dão três vidas. Difícil (15×15) não confere nada até o desenho estar certo.",
+      ],
+      tips: [
+        "Comece pelos números grandes. Numa linha de 10, um 7 sempre cobre os 4 quadrados do meio: conte pelos dois lados e pinte o que coincide.",
+        "Procure linhas que fecham certinho: em 10 quadrados, \"4 5\" mais um espaço dá 10, então a linha toda está resolvida.",
+        "Quando uma linha tem todos os blocos, marque o resto com ✕. O ✕ automático faz isso por você.",
+        "Marque com ✕ os quadrados que nenhum bloco alcança e os dois lados de um bloco já completo.",
+        "Alterne entre linhas e colunas: cada quadrado pintado ou marcado dá novas pistas na outra direção.",
+        "Travou? Toque em Me ensina e o Hop mostra o próximo quadrado e o truque para descobri-lo.",
+      ],
+      faq: [
+        ["O que é um nonograma?", "Nonograma é um quebra-cabeça lógico de desenho. As pistas de números em cada linha e coluna dizem quantos quadrados seguidos são pintados, e resolvendo tudo aparece um desenho em pixels. Também é chamado de hanjie ou picross."],
+        ["Como resolver um nonograma?", "Comece pelas pistas maiores e pinte os quadrados que o bloco cobre em qualquer posição. Marque com ✕ o que não pode ser pintado e vá alternando linhas e colunas com o que descobriu."],
+        ["Precisa chutar?", "Não. Cada nonograma do GameLake foi verificado por um programa: tem uma única solução e dá para resolver linha por linha, sem chutar."],
+        ["O que significa um 0?", "Que aquela linha não tem nenhum quadrado pintado, então dá para marcar todos com ✕."],
+        ["O nonograma é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Todo dia tem um desenho diário novo."],
+      ],
+    },
     blockpuzzle: {
       intro:
         "Jogue grátis o Jogo de Blocos (block puzzle): arraste blocos de madeira para uma lagoa de 9×9, complete linhas, colunas e quadrados 3×3 para limpá-los e faça combos para somar muitos pontos. Sem download, feito para o celular e com desafio diário.",
