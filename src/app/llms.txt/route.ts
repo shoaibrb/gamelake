@@ -4,6 +4,9 @@ import {
   gamesWithGuides,
   guidesPath,
 } from "@/content/articles";
+import { guideStrings } from "@/lib/guideStrings";
+import { guideLocales, guidesIndexPath, localizedArticles } from "@/lib/guides";
+import { localeNames } from "@/lib/i18n";
 import { gameAlternates } from "@/components/GameView";
 import { guideSet } from "@/content/guides";
 import { games } from "@/lib/games";
@@ -39,6 +42,12 @@ export function GET() {
         (a) => `- [${a.title}](${siteUrl}${articlePath(a)}): ${a.description}`,
       ),
     ),
+    ...guideLocales()
+      .filter((l) => l !== "en")
+      .map(
+        (l) =>
+          `- [${guideStrings[l].indexH1} (${localeNames[l]})](${siteUrl}${guidesIndexPath(l)}): ${localizedArticles(l).length} of the guides above, translated (lang=${l}).`,
+      ),
     "",
     "## Optional",
     "",

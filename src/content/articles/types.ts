@@ -1,6 +1,7 @@
 /**
  * Strategy guides (/guides/<slug>/): long-form articles written as typed data
- * and rendered by `ArticleView`. English only for now.
+ * and rendered by `ArticleView`. English is the source; translations live in
+ * `<locale>/<english-slug>.ts` as a `TranslatedArticle` (see TRANSLATING.md).
  *
  * Inline text in paragraphs, list items, tips, table cells and FAQ answers may
  * use two bits of markup: **bold** and [link text](/path/).
@@ -332,4 +333,15 @@ export type Article = {
   sections: Section[];
   faq: [string, string][];
   related: string[];
+};
+
+/**
+ * A translation of an English guide, in `src/content/articles/<locale>/<english-slug>.ts`.
+ * Same shape as `Article`, with `slug` localized and `source` naming the English article.
+ * `game` must match the English article; `related` lists ENGLISH slugs (the site links
+ * each one to its translation when there is one).
+ */
+export type TranslatedArticle = Article & {
+  /** Slug of the English article this translates (also its file name). */
+  source: string;
 };

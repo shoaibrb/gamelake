@@ -1,0 +1,169 @@
+import type { Locale } from "@/lib/i18n";
+
+/**
+ * Words drawn inside guide diagrams that don't come from the article data.
+ * Any new diagram kind that draws fixed text must add its words here (in all
+ * six languages) rather than hard-coding English in Diagram.tsx.
+ * Card ranks and suits (A, K, Q, J, ♠ …) are game content and stay as they are.
+ */
+export type DiagramStrings = {
+  solitaire: {
+    stock: string;
+    waste: string;
+    foundations: string;
+    tableau: string;
+    buildDown: string;
+    empty: string;
+    kingOnly: string;
+  };
+  checkers: { top: string; bottom: string };
+  jigsaw: {
+    corner: string;
+    cornerSub: string;
+    edge: string;
+    edgeSub: string;
+    middle: string;
+    middleSub: string;
+  };
+};
+
+export const diagramStrings: Record<Locale, DiagramStrings> = {
+  en: {
+    solitaire: {
+      stock: "Stock (24)",
+      waste: "Waste",
+      foundations: "Foundations (build A → K)",
+      tableau: "Tableau: 7 columns, 28 cards",
+      buildDown: "Down one rank, opposite colour",
+      empty: "empty",
+      kingOnly: "Only a King (or a run from a King)",
+    },
+    checkers: {
+      top: "Wood (Hop) moves down the board",
+      bottom: "Green (you) moves up and goes first",
+    },
+    jigsaw: {
+      corner: "Corner",
+      cornerSub: "2 straight sides",
+      edge: "Edge",
+      edgeSub: "1 straight side",
+      middle: "Middle",
+      middleSub: "no straight side",
+    },
+  },
+  es: {
+    solitaire: {
+      stock: "Mazo (24)",
+      waste: "Descarte",
+      foundations: "Fundaciones (de A a K)",
+      tableau: "Mesa: 7 columnas, 28 cartas",
+      buildDown: "Un número menos, color contrario",
+      empty: "vacía",
+      kingOnly: "Solo un rey (o serie desde un rey)",
+    },
+    checkers: {
+      top: "Madera (Hop) baja por el tablero",
+      bottom: "Verde (tú) sube y sale primero",
+    },
+    jigsaw: {
+      corner: "Esquina",
+      cornerSub: "2 lados rectos",
+      edge: "Borde",
+      edgeSub: "1 lado recto",
+      middle: "Centro",
+      middleSub: "ningún lado recto",
+    },
+  },
+  pt: {
+    solitaire: {
+      stock: "Monte (24)",
+      waste: "Descarte",
+      foundations: "Fundações (de A a K)",
+      tableau: "Mesa: 7 colunas, 28 cartas",
+      buildDown: "Um valor abaixo, cor oposta",
+      empty: "vazia",
+      kingOnly: "Só um Rei (ou sequência do Rei)",
+    },
+    checkers: {
+      top: "Madeira (Hop) desce o tabuleiro",
+      bottom: "Verde (você) sobe e começa",
+    },
+    jigsaw: {
+      corner: "Canto",
+      cornerSub: "2 lados retos",
+      edge: "Borda",
+      edgeSub: "1 lado reto",
+      middle: "Meio",
+      middleSub: "nenhum lado reto",
+    },
+  },
+  tr: {
+    solitaire: {
+      stock: "Deste (24)",
+      waste: "Açık kartlar",
+      foundations: "Temeller (A'dan K'ya)",
+      tableau: "Masa: 7 sütun, 28 kart",
+      buildDown: "Bir küçük, zıt renk",
+      empty: "boş",
+      kingOnly: "Yalnızca Papaz (veya Papazlı dizi)",
+    },
+    checkers: {
+      top: "Ahşap (Hop) aşağı doğru ilerler",
+      bottom: "Yeşil (sen) yukarı çıkar, önce oynar",
+    },
+    jigsaw: {
+      corner: "Köşe",
+      cornerSub: "2 düz kenar",
+      edge: "Kenar",
+      edgeSub: "1 düz kenar",
+      middle: "Orta",
+      middleSub: "düz kenar yok",
+    },
+  },
+  fr: {
+    solitaire: {
+      stock: "Talon (24)",
+      waste: "Défausse",
+      foundations: "Fondations (de A à K)",
+      tableau: "Tableau : 7 colonnes, 28 cartes",
+      buildDown: "Un rang de moins, autre couleur",
+      empty: "vide",
+      kingOnly: "Un Roi seulement (ou sa suite)",
+    },
+    checkers: {
+      top: "Bois (Hop) descend le plateau",
+      bottom: "Vert (vous) monte et commence",
+    },
+    jigsaw: {
+      corner: "Coin",
+      cornerSub: "2 côtés droits",
+      edge: "Bord",
+      edgeSub: "1 côté droit",
+      middle: "Milieu",
+      middleSub: "aucun côté droit",
+    },
+  },
+  de: {
+    solitaire: {
+      stock: "Talon (24)",
+      waste: "Ablage",
+      foundations: "Ablagestapel (A bis K)",
+      tableau: "Spielfeld: 7 Reihen, 28 Karten",
+      buildDown: "Einen Wert tiefer, andere Farbe",
+      empty: "leer",
+      kingOnly: "Nur König (oder Folge ab König)",
+    },
+    checkers: {
+      top: "Holz (Hop) zieht nach unten",
+      bottom: "Grün (du) zieht nach oben und beginnt",
+    },
+    jigsaw: {
+      corner: "Ecke",
+      cornerSub: "2 gerade Seiten",
+      edge: "Rand",
+      edgeSub: "1 gerade Seite",
+      middle: "Mitte",
+      middleSub: "keine gerade Seite",
+    },
+  },
+};

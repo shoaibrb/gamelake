@@ -18,27 +18,44 @@ export const viewport: Viewport = {
 };
 
 /**
- * Metadata for an English-only page (the guides): canonical URL, no hreflang
- * alternates, since there is no other language version yet.
+ * Metadata for a page that exists in only some languages (the guides):
+ * canonical URL for `locale`, plus hreflang alternates for the language versions
+ * that exist (with x-default pointing to English) when there is more than one.
  */
-export function englishMetadata(opts: {
+export function partialMetadata(opts: {
+  locale: Locale;
   title: string;
   description: string;
-  path: string;
+  /** Paths of the language versions that exist; must include `locale`. */
+  alternates: Partial<Record<Locale, string>>;
   article?: { published: string; updated: string; image?: string };
 }): Metadata {
-  const url = `${siteUrl}${opts.path}`;
+  const path = opts.alternates[opts.locale];
+  if (!path) throw new Error(`partialMetadata: no ${opts.locale} path`);
+  const url = `${siteUrl}${path}`;
+  const existing = locales.filter((l) => opts.alternates[l]);
+  const languages =
+    existing.length > 1
+      ? {
+          ...Object.fromEntries(
+            existing.map((l) => [hreflang[l], `${siteUrl}${opts.alternates[l]}`]),
+          ),
+          ...(opts.alternates.en
+            ? { "x-default": `${siteUrl}${opts.alternates.en}` }
+            : {}),
+        }
+      : undefined;
   return {
     metadataBase: new URL(siteUrl),
     title: opts.title,
     description: opts.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title: opts.title,
       description: opts.description,
       url,
       siteName: "GameLake",
-      locale: "en",
+      locale: hreflang[opts.locale].replace("-", "_"),
       ...(opts.article
         ? {
             type: "article",
@@ -62,6 +79,22 @@ export function englishMetadata(opts: {
       statusBarStyle: "black-translucent",
     },
   };
+}
+
+/** Metadata for an English-only page: canonical URL, no hreflang alternates. */
+export function englishMetadata(opts: {
+  title: string;
+  description: string;
+  path: string;
+  article?: { published: string; updated: string; image?: string };
+}): Metadata {
+  return partialMetadata({
+    locale: "en",
+    title: opts.title,
+    description: opts.description,
+    alternates: { en: opts.path },
+    article: opts.article,
+  });
 }
 
 /** Metadata with canonical URL and hreflang alternates for every language version. */

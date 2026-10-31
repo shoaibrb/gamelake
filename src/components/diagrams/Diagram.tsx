@@ -25,12 +25,17 @@ import {
   tokenXY as ludoTokenXY,
 } from "@/games/ludo/engine";
 import { score as wgScore } from "@/games/wordguess/engine";
+import type { Locale } from "@/lib/i18n";
+import { diagramStrings, type DiagramStrings } from "./strings";
 
 /*
  * Guide diagrams, drawn as inline SVG in the lake style: deep teal water,
  * lily-pad greens, lime and orange accents and cream pieces. Each one is an
  * image with a text alternative (role="img" + aria-label) and is labelled by
  * the caption in ArticleView.
+ *
+ * Text drawn inside a diagram comes from the spec (article data) or, for fixed
+ * words, from ./strings.ts in the page's language. Never hard-code English here.
  */
 
 const C = {
@@ -574,7 +579,15 @@ function Slot({ x, y, label }: { x: number; y: number; label?: string }) {
   );
 }
 
-function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
+function Solitaire({
+  d,
+  alt,
+  t,
+}: {
+  d: SolitaireDiagram;
+  alt: string;
+  t: DiagramStrings["solitaire"];
+}) {
   if (d.layout === "setup") {
     const gap = 8;
     const m = 12;
@@ -586,7 +599,7 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
       <Svg alt={alt} viewBox={`0 0 ${w} 262`} maxWidth={440}>
         <rect width={w} height={262} rx={16} fill={C.water} />
         <text x={col(0)} y={22} fontSize={10} fontWeight={700} fill={C.muted}>
-          Stock (24)
+          {t.stock}
         </text>
         <text
           x={col(1) + 6}
@@ -595,10 +608,10 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
           fontWeight={700}
           fill={C.muted}
         >
-          Waste
+          {t.waste}
         </text>
         <text x={col(3)} y={22} fontSize={10} fontWeight={700} fill={C.muted}>
-          Foundations (build A → K)
+          {t.foundations}
         </text>
         <CardBack x={col(0) + 3} y={33} />
         <CardBack x={col(0)} y={30} />
@@ -613,7 +626,7 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
           fontWeight={700}
           fill={C.muted}
         >
-          Tableau: 7 columns, 28 cards
+          {t.tableau}
         </text>
         {faceUp.map((card, i) => (
           <g key={card}>
@@ -657,7 +670,7 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
           fontWeight={700}
           fill={C.muted}
         >
-          Down one rank, opposite colour
+          {t.buildDown}
         </text>
       </Svg>
     );
@@ -674,7 +687,7 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
         fontWeight={700}
         fill={C.muted}
       >
-        empty
+        {t.empty}
       </text>
       <CardFace x={150} y={30} card="K♥" ring />
       <CardFace x={150} y={52} card="Q♣" />
@@ -687,7 +700,7 @@ function Solitaire({ d, alt }: { d: SolitaireDiagram; alt: string }) {
         fontWeight={700}
         fill={C.muted}
       >
-        Only a King (or a run from a King)
+        {t.kingOnly}
       </text>
     </Svg>
   );
@@ -1142,7 +1155,15 @@ function CheckersPiece({ cx, cy, ch }: { cx: number; cy: number; ch: string }) {
   );
 }
 
-function Checkers({ d, alt }: { d: CheckersDiagram; alt: string }) {
+function Checkers({
+  d,
+  alt,
+  t,
+}: {
+  d: CheckersDiagram;
+  alt: string;
+  t: DiagramStrings["checkers"];
+}) {
   const S = 42;
   const m = 8;
   const top = d.sides ? 26 : m;
@@ -1280,10 +1301,10 @@ function Checkers({ d, alt }: { d: CheckersDiagram; alt: string }) {
       {d.sides && (
         <g fontSize={13} fontWeight={800} textAnchor="middle">
           <text x={w / 2} y={16} fill={C.muted}>
-            Wood (Hop) moves down the board
+            {t.top}
           </text>
           <text x={w / 2} y={h - 7} fill={C.padLight}>
-            Green (you) moves up and goes first
+            {t.bottom}
           </text>
         </g>
       )}
@@ -1668,26 +1689,34 @@ function jigColour(row: number, rows: number) {
   return row % 2 ? "#5f8f1e" : "#6f9e24";
 }
 
-function Jigsaw({ d, alt }: { d: JigsawDiagram; alt: string }) {
+function Jigsaw({
+  d,
+  alt,
+  t,
+}: {
+  d: JigsawDiagram;
+  alt: string;
+  t: DiagramStrings["jigsaw"];
+}) {
   if (d.layout === "kinds") {
     const s = 66;
     const gap = 130;
     const items = [
       {
-        label: "Corner",
-        sub: "2 straight sides",
+        label: t.corner,
+        sub: t.cornerSub,
         sides: [0, 1, -1, 0],
         fill: "#a8dcef",
       },
       {
-        label: "Edge",
-        sub: "1 straight side",
+        label: t.edge,
+        sub: t.edgeSub,
         sides: [0, -1, 1, 1],
         fill: "#28b3c0",
       },
       {
-        label: "Middle",
-        sub: "no straight side",
+        label: t.middle,
+        sub: t.middleSub,
         sides: [1, -1, 1, -1],
         fill: "#6f9e24",
       },
@@ -2727,7 +2756,17 @@ function Dominoes({ d, alt }: { d: DominoesDiagram; alt: string }) {
   );
 }
 
-export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
+/** A guide diagram. `locale` picks the language of any fixed words drawn in it (default English). */
+export function Diagram({
+  spec,
+  alt,
+  locale = "en",
+}: {
+  spec: DiagramSpec;
+  alt: string;
+  locale?: Locale;
+}) {
+  const t = diagramStrings[locale];
   switch (spec.kind) {
     case "dominoes":
       return <Dominoes d={spec} alt={alt} />;
@@ -2746,7 +2785,7 @@ export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
     case "chess":
       return <Chess d={spec} alt={alt} />;
     case "solitaire":
-      return <Solitaire d={spec} alt={alt} />;
+      return <Solitaire d={spec} alt={alt} t={t.solitaire} />;
     case "mines":
       return <Mines d={spec} alt={alt} />;
     case "sudoku":
@@ -2754,12 +2793,12 @@ export function Diagram({ spec, alt }: { spec: DiagramSpec; alt: string }) {
     case "connect4":
       return <Connect4 d={spec} alt={alt} />;
     case "checkers":
-      return <Checkers d={spec} alt={alt} />;
+      return <Checkers d={spec} alt={alt} t={t.checkers} />;
     case "bubble":
       return <Bubble d={spec} alt={alt} />;
     case "blocks":
       return <Blocks d={spec} alt={alt} />;
     case "jigsaw":
-      return <Jigsaw d={spec} alt={alt} />;
+      return <Jigsaw d={spec} alt={alt} t={t.jigsaw} />;
   }
 }

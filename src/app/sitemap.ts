@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { gameAlternates } from "@/components/GameView";
-import { articlePath, articles, guidesPath } from "@/content/articles";
+import {
+  articleAlternates,
+  guidesIndexAlternates,
+  localizedArticles,
+  translationOf,
+} from "@/lib/guides";
 import { games } from "@/lib/games";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -22,6 +27,35 @@ function entries(
   }));
 }
 
+/**
+ * Pages that exist in only some languages (guides): one entry per existing
+ * version, with hreflang alternates (and x-default -> English) when there are several.
+ */
+function partialEntries(
+  paths: Partial<Record<Locale, string>>,
+  priority: number,
+  changeFrequency: "weekly" | "monthly",
+  lastModified?: (l: Locale) => string | undefined,
+): MetadataRoute.Sitemap {
+  const existing = locales.filter((l) => paths[l]);
+  const languages =
+    existing.length > 1
+      ? {
+          ...Object.fromEntries(
+            existing.map((l) => [hreflang[l], `${siteUrl}${paths[l]}`]),
+          ),
+          ...(paths.en ? { "x-default": `${siteUrl}${paths.en}` } : {}),
+        }
+      : undefined;
+  return existing.map((l) => ({
+    url: `${siteUrl}${paths[l]}`,
+    ...(lastModified?.(l) ? { lastModified: lastModified(l) } : {}),
+    changeFrequency,
+    priority,
+    ...(languages ? { alternates: { languages } } : {}),
+  }));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const home = Object.fromEntries(
     locales.map((l) => [l, localePath(l)]),
@@ -34,17 +68,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(home, 1),
     ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),
-    // Guides are English only: no language alternates.
-    {
-      url: `${siteUrl}${guidesPath}`,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
-    ...articles.map((a) => ({
-      url: `${siteUrl}${articlePath(a)}`,
-      lastModified: a.updated,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
+    // Guides: English plus whichever translations exist.
+    ...partialEntries(guidesIndexAlternates(), 0.6, "weekly"),
+    ...localizedArticles("en").flatMap((a) =>
+      partialEntries(
+        articleAlternates(a.source),
+        0.6,
+        "monthly",
+        (l) => translationOf(a.source, l)?.updated,
+      ),
+    ),
   ];
 }

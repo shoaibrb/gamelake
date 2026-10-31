@@ -1,27 +1,65 @@
 import { notFound } from "next/navigation";
+import { ArticleView } from "@/components/ArticleView";
 import { GameView, gameAlternates } from "@/components/GameView";
-import { findGameBySlug, games, gamesSegment } from "@/lib/games";
+import { gameOf } from "@/content/articles";
+import { coverUrl, findGameBySlug, games, gamesSegment } from "@/lib/games";
+import {
+  articleAlternates,
+  findLocalizedArticle,
+  guidesSegment,
+  localizedArticles,
+  validateTranslations,
+} from "@/lib/guides";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, partialMetadata } from "@/lib/seo";
 
+/**
+ * Localized pages one level under a section segment:
+ * games (/es/juegos/<slug>/) and translated guides (/es/guias/<slug>/).
+ */
 type Params = Promise<{ lang: string; segment: string; slug: string }>;
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return prefixedLocales.flatMap((lang) => games.map((g) => ({ lang, segment: gamesSegment[lang], slug: g.slug[lang] })));
+  validateTranslations();
+  return prefixedLocales.flatMap((lang) => [
+    ...games.map((g) => ({ lang, segment: gamesSegment[lang], slug: g.slug[lang] })),
+    ...localizedArticles(lang).map((a) => ({ lang, segment: guidesSegment[lang], slug: a.slug })),
+  ]);
 }
 
 async function resolve(params: Params) {
   const { lang, segment, slug } = await params;
-  if (!isLocale(lang) || segment !== gamesSegment[lang]) return null;
-  const game = findGameBySlug(lang, slug);
-  return game ? { lang, game } : null;
+  if (!isLocale(lang) || lang === "en") return null;
+  if (segment === gamesSegment[lang]) {
+    const game = findGameBySlug(lang, slug);
+    return game ? { kind: "game" as const, lang, game } : null;
+  }
+  if (segment === guidesSegment[lang]) {
+    const article = findLocalizedArticle(lang, slug);
+    return article ? { kind: "guide" as const, lang, article } : null;
+  }
+  return null;
 }
 
 export async function generateMetadata({ params }: { params: Params }) {
   const found = await resolve(params);
   if (!found) return {};
+  if (found.kind === "guide") {
+    const { lang, article } = found;
+    return partialMetadata({
+      locale: lang,
+      title: article.seoTitle,
+      description: article.description,
+      alternates: articleAlternates(article.source),
+      article: {
+        published: article.published,
+        updated: article.updated,
+        image: coverUrl(gameOf(article).art) ?? undefined,
+      },
+    });
+  }
   const { lang, game } = found;
   return pageMetadata({
     locale: lang,
@@ -31,8 +69,9 @@ export async function generateMetadata({ params }: { params: Params }) {
   });
 }
 
-export default async function LocaleGamePage({ params }: { params: Params }) {
+export default async function LocaleSectionPage({ params }: { params: Params }) {
   const found = await resolve(params);
   if (!found) notFound();
+  if (found.kind === "guide") return <ArticleView article={found.article} />;
   return <GameView locale={found.lang} game={found.game} />;
 }

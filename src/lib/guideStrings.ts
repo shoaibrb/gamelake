@@ -1,0 +1,189 @@
+import type { Locale } from "./i18n";
+
+/** Interface text of the guide pages (article, index, game-page list, footer) in every language. */
+export type GuideStrings = {
+  /** Footer link, breadcrumb and game-page panel heading. */
+  guides: string;
+  /** H1 of the guides index. */
+  indexH1: string;
+  /** <title> of the guides index (before " | GameLake"). */
+  indexTitle: string;
+  /** Meta description of the guides index, given the games that have guides ("Dominoes and Chess"). */
+  indexDescription: (names: string) => string;
+  /** Paragraph under the index H1. */
+  indexIntro: string;
+  /** Button beside each game on the index. */
+  playFree: string;
+  /** Main call to action on a guide: "Play Dominoes free". */
+  playGame: (game: string) => string;
+  /** aria-label of the play card. */
+  playAria: (game: string) => string;
+  tryItNow: string;
+  /** Appended to the game's blurb in the play card. */
+  freeInBrowser: string;
+  byTeam: string;
+  /** Text before the published / updated dates. */
+  published: string;
+  updated: string;
+  inThisGuide: string;
+  faq: string;
+  relatedGuides: string;
+  allGuides: string;
+  /** Marks a related guide that only exists in English. */
+  inEnglish: string;
+  breadcrumb: string;
+  /** Locale for Intl date formatting. */
+  dateLocale: string;
+};
+
+/** "A, B and C" in the page's language. */
+export function listFormat(locale: Locale, items: string[]): string {
+  return new Intl.ListFormat(guideStrings[locale].dateLocale, { type: "conjunction" }).format(items);
+}
+
+export const guideStrings: Record<Locale, GuideStrings> = {
+  en: {
+    guides: "Guides",
+    indexH1: "Game guides",
+    indexTitle: "Game guides: rules, setup and how to win",
+    indexDescription: () =>
+      "Plain-English guides to Chess, Checkers, Solitaire, Sudoku, Ludo, Dominoes, Reversi, Nonograms, Word Guess and more: rules, setup and how to win.",
+    indexIntro:
+      "Short, clear guides to the classic games on GameLake: how to set them up, what the rules really say, and the strategies that win. Every guide has diagrams and a button to try it straight away.",
+    playFree: "Play free",
+    playGame: (g) => `Play ${g} free`,
+    playAria: (g) => `Play ${g}`,
+    tryItNow: "Try it now on GameLake",
+    freeInBrowser: "Free in your browser, no download.",
+    byTeam: "By the GameLake team",
+    published: "Published",
+    updated: "Updated",
+    inThisGuide: "In this guide",
+    faq: "Frequently asked questions",
+    relatedGuides: "Related guides",
+    allGuides: "All game guides →",
+    inEnglish: "(English)",
+    breadcrumb: "Breadcrumb",
+    dateLocale: "en-US",
+  },
+  es: {
+    guides: "Guías",
+    indexH1: "Guías de juegos",
+    indexTitle: "Guías de juegos: reglas, preparación y cómo ganar",
+    indexDescription: (names) =>
+      `Guías claras de ${names}: reglas, cómo se prepara cada juego y estrategias para ganar, con diagramas.`,
+    indexIntro:
+      "Guías cortas y claras de los juegos clásicos de GameLake: cómo se preparan, qué dicen de verdad las reglas y las estrategias que ganan. Cada guía tiene diagramas y un botón para probarlo al momento.",
+    playFree: "Jugar gratis",
+    playGame: (g) => `Jugar a ${g} gratis`,
+    playAria: (g) => `Jugar a ${g}`,
+    tryItNow: "Pruébalo ahora en GameLake",
+    freeInBrowser: "Gratis en el navegador, sin descargas.",
+    byTeam: "Por el equipo de GameLake",
+    published: "Publicado el",
+    updated: "Actualizado el",
+    inThisGuide: "En esta guía",
+    faq: "Preguntas frecuentes",
+    relatedGuides: "Guías relacionadas",
+    allGuides: "Todas las guías →",
+    inEnglish: "(en inglés)",
+    breadcrumb: "Ruta de navegación",
+    dateLocale: "es-ES",
+  },
+  pt: {
+    guides: "Guias",
+    indexH1: "Guias de jogos",
+    indexTitle: "Guias de jogos: regras, preparação e como ganhar",
+    indexDescription: (names) =>
+      `Guias claros de ${names}: regras, como montar cada jogo e estratégias para ganhar, com diagramas.`,
+    indexIntro:
+      "Guias curtos e claros dos jogos clássicos do GameLake: como montar, o que as regras dizem de verdade e as estratégias que ganham. Todo guia tem diagramas e um botão para testar na hora.",
+    playFree: "Jogar grátis",
+    playGame: (g) => `Jogar ${g} grátis`,
+    playAria: (g) => `Jogar ${g}`,
+    tryItNow: "Experimente agora no GameLake",
+    freeInBrowser: "Grátis no navegador, sem download.",
+    byTeam: "Pela equipe do GameLake",
+    published: "Publicado em",
+    updated: "Atualizado em",
+    inThisGuide: "Neste guia",
+    faq: "Perguntas frequentes",
+    relatedGuides: "Guias relacionados",
+    allGuides: "Todos os guias →",
+    inEnglish: "(em inglês)",
+    breadcrumb: "Navegação estrutural",
+    dateLocale: "pt-BR",
+  },
+  tr: {
+    guides: "Rehberler",
+    indexH1: "Oyun rehberleri",
+    indexTitle: "Oyun rehberleri: kurallar, kurulum ve kazanma yolları",
+    indexDescription: (names) =>
+      `${names} için anlaşılır rehberler: kurallar, oyunun kurulumu ve kazandıran stratejiler, şemalarla.`,
+    indexIntro:
+      "GameLake'teki klasik oyunlar için kısa ve anlaşılır rehberler: nasıl kurulur, kurallar gerçekte ne der ve hangi stratejiler kazandırır. Her rehberde şemalar ve oyunu hemen denemek için bir düğme var.",
+    playFree: "Ücretsiz oyna",
+    playGame: (g) => `${g} ücretsiz oyna`,
+    playAria: (g) => `${g} oyna`,
+    tryItNow: "Şimdi GameLake'te dene",
+    freeInBrowser: "Tarayıcında ücretsiz, indirme yok.",
+    byTeam: "GameLake ekibi",
+    published: "Yayın tarihi:",
+    updated: "Güncelleme:",
+    inThisGuide: "Bu rehberde",
+    faq: "Sık sorulan sorular",
+    relatedGuides: "İlgili rehberler",
+    allGuides: "Tüm oyun rehberleri →",
+    inEnglish: "(İngilizce)",
+    breadcrumb: "Sayfa yolu",
+    dateLocale: "tr-TR",
+  },
+  fr: {
+    guides: "Guides",
+    indexH1: "Guides de jeux",
+    indexTitle: "Guides de jeux : règles, mise en place et comment gagner",
+    indexDescription: (names) =>
+      `Des guides clairs pour ${names} : règles, mise en place et stratégies gagnantes, avec des schémas.`,
+    indexIntro:
+      "Des guides courts et clairs pour les jeux classiques de GameLake : la mise en place, ce que disent vraiment les règles et les stratégies qui gagnent. Chaque guide a des schémas et un bouton pour essayer tout de suite.",
+    playFree: "Jouer gratuitement",
+    playGame: (g) => `Jouer à ${g} gratuitement`,
+    playAria: (g) => `Jouer à ${g}`,
+    tryItNow: "Essayez maintenant sur GameLake",
+    freeInBrowser: "Gratuit dans votre navigateur, sans téléchargement.",
+    byTeam: "Par l'équipe GameLake",
+    published: "Publié le",
+    updated: "Mis à jour le",
+    inThisGuide: "Dans ce guide",
+    faq: "Questions fréquentes",
+    relatedGuides: "Guides associés",
+    allGuides: "Tous les guides →",
+    inEnglish: "(en anglais)",
+    breadcrumb: "Fil d'Ariane",
+    dateLocale: "fr-FR",
+  },
+  de: {
+    guides: "Ratgeber",
+    indexH1: "Spiele-Ratgeber",
+    indexTitle: "Spiele-Ratgeber: Regeln, Aufbau und Gewinnstrategien",
+    indexDescription: (names) =>
+      `Verständliche Ratgeber zu ${names}: Regeln, Aufbau und Strategien zum Gewinnen, mit Diagrammen.`,
+    indexIntro:
+      "Kurze, klare Ratgeber zu den klassischen Spielen auf GameLake: wie man sie aufbaut, was die Regeln wirklich sagen und welche Strategien gewinnen. Jeder Ratgeber hat Diagramme und einen Button, mit dem du das Spiel sofort ausprobierst.",
+    playFree: "Kostenlos spielen",
+    playGame: (g) => `${g} kostenlos spielen`,
+    playAria: (g) => `${g} spielen`,
+    tryItNow: "Jetzt auf GameLake ausprobieren",
+    freeInBrowser: "Kostenlos im Browser, ohne Download.",
+    byTeam: "Vom GameLake-Team",
+    published: "Veröffentlicht am",
+    updated: "Aktualisiert am",
+    inThisGuide: "In diesem Ratgeber",
+    faq: "Häufige Fragen",
+    relatedGuides: "Ähnliche Ratgeber",
+    allGuides: "Alle Ratgeber →",
+    inEnglish: "(auf Englisch)",
+    breadcrumb: "Brotkrümelnavigation",
+    dateLocale: "de-DE",
+  },
+};

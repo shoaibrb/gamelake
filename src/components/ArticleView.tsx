@@ -1,14 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  articlePath,
-  findArticle,
-  gameOf,
-  guidesPath,
-} from "@/content/articles";
-import type { Article, Block } from "@/content/articles/types";
+import { gameOf } from "@/content/articles";
+import type { Block } from "@/content/articles/types";
 import { coverUrl } from "@/lib/games";
-import { locales, localePath, type Locale } from "@/lib/i18n";
+import { guideStrings } from "@/lib/guideStrings";
+import {
+  articleSwitcher,
+  guidesIndexPath,
+  localizedArticlePath,
+  relatedGuides,
+  type LocalizedArticle,
+} from "@/lib/guides";
+import { hreflang, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { Diagram } from "./diagrams/Diagram";
 import { GameArt } from "./GameArt";
@@ -16,16 +19,14 @@ import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
-/** Guides are English only: the language switcher sends other languages to their home page. */
-export function englishOnlyAlternates(path: string) {
-  return Object.fromEntries(
-    locales.map((l) => [l, l === "en" ? path : localePath(l)]),
-  ) as Record<Locale, string>;
-}
-
+/** Heading anchor: "Cómo jugar: fichas" -> "como-jugar-fichas" (accents dropped, ASCII only). */
 export function slugify(text: string) {
   return text
     .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i")
+    .replace(/ß/g, "ss")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
@@ -58,16 +59,15 @@ export function Inline({ text }: { text: string }) {
   return <>{out}</>;
 }
 
-export function formatDate(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
+/** "October 31, 2026", "31 de octubre de 2026", "31 Ekim 2026" … */
+export function formatDate(iso: string, locale: Locale = "en") {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(
+    guideStrings[locale].dateLocale,
+    { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" },
+  );
 }
 
-function BlockView({ b }: { b: Block }) {
+function BlockView({ b, locale }: { b: Block; locale: Locale }) {
   switch (b.type) {
     case "p":
       return (
@@ -140,7 +140,7 @@ function BlockView({ b }: { b: Block }) {
     case "diagram":
       return (
         <figure className={g.figure}>
-          <Diagram spec={b.diagram} alt={b.alt} />
+          <Diagram spec={b.diagram} alt={b.alt} locale={locale} />
           <figcaption>
             <Inline text={b.caption} />
           </figcaption>
@@ -151,7 +151,7 @@ function BlockView({ b }: { b: Block }) {
         <div className={g.figureRow}>
           {b.items.map((it) => (
             <figure key={it.caption} className={g.figure}>
-              <Diagram spec={it.diagram} alt={it.alt} />
+              <Diagram spec={it.diagram} alt={it.alt} locale={locale} />
               <figcaption>
                 <Inline text={it.caption} />
               </figcaption>
@@ -162,10 +162,11 @@ function BlockView({ b }: { b: Block }) {
   }
 }
 
-function PlayButton({ article }: { article: Article }) {
+function PlayButton({ article }: { article: LocalizedArticle }) {
   const game = gameOf(article);
+  const { locale } = article;
   return (
-    <Link href={gameHref("en", game)} className={g.play}>
+    <Link href={gameHref(locale, game)} className={g.play}>
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M7 4 L20 12 L7 20 Z"
@@ -175,19 +176,23 @@ function PlayButton({ article }: { article: Article }) {
           strokeLinejoin="round"
         />
       </svg>
-      Play {game.name.en} free
+      {guideStrings[locale].playGame(game.name[locale])}
     </Link>
   );
 }
 
-export function ArticleView({ article }: { article: Article }) {
+/** A strategy guide in any language (English or a translation). */
+export function ArticleView({ article }: { article: LocalizedArticle }) {
+  const { locale } = article;
+  const t = guideStrings[locale];
   const game = gameOf(article);
-  const path = articlePath(article);
+  const gameName = game.name[locale];
+  const path = localizedArticlePath(article);
   const url = `${siteUrl}${path}`;
+  const indexPath = guidesIndexPath(locale);
+  const home = localePath(locale);
   const cover = coverUrl(game.art);
-  const related = article.related
-    .map(findArticle)
-    .filter((a): a is Article => !!a);
+  const related = relatedGuides(article);
   const publisher = {
     "@type": "Organization",
     name: "GameLake",
@@ -202,7 +207,7 @@ export function ArticleView({ article }: { article: Article }) {
       description: article.description,
       url,
       mainEntityOfPage: url,
-      inLanguage: "en",
+      inLanguage: hreflang[locale],
       datePublished: article.published,
       dateModified: article.updated,
       author: { "@type": "Organization", name: "GameLake", url: siteUrl },
@@ -210,13 +215,14 @@ export function ArticleView({ article }: { article: Article }) {
       ...(cover ? { image: `${siteUrl}${cover}` } : {}),
       about: {
         "@type": "VideoGame",
-        name: game.name.en,
-        url: `${siteUrl}${gameHref("en", game)}`,
+        name: gameName,
+        url: `${siteUrl}${gameHref(locale, game)}`,
       },
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      inLanguage: hreflang[locale],
       mainEntity: article.faq.map(([q, a]) => ({
         "@type": "Question",
         name: q,
@@ -231,13 +237,13 @@ export function ArticleView({ article }: { article: Article }) {
           "@type": "ListItem",
           position: 1,
           name: "GameLake",
-          item: `${siteUrl}/`,
+          item: `${siteUrl}${home}`,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "Guides",
-          item: `${siteUrl}${guidesPath}`,
+          name: t.guides,
+          item: `${siteUrl}${indexPath}`,
         },
         { "@type": "ListItem", position: 3, name: article.title, item: url },
       ],
@@ -245,15 +251,15 @@ export function ArticleView({ article }: { article: Article }) {
   ];
 
   return (
-    <SiteShell locale="en" alternates={englishOnlyAlternates(path)}>
+    <SiteShell locale={locale} alternates={articleSwitcher(article.source)}>
       <main className={g.main}>
         <article className={g.article}>
-          <nav aria-label="Breadcrumb" className={g.crumbs}>
-            <Link href="/">GameLake</Link>
+          <nav aria-label={t.breadcrumb} className={g.crumbs}>
+            <Link href={home}>GameLake</Link>
             <span aria-hidden="true">›</span>
-            <Link href={guidesPath}>Guides</Link>
+            <Link href={indexPath}>{t.guides}</Link>
             <span aria-hidden="true">›</span>
-            <Link href={gameHref("en", game)}>{game.name.en}</Link>
+            <Link href={gameHref(locale, game)}>{gameName}</Link>
           </nav>
           <h1 className={g.title}>{article.title}</h1>
           <p className={g.answer}>
@@ -262,24 +268,24 @@ export function ArticleView({ article }: { article: Article }) {
           <div className={g.ctaRow}>
             <PlayButton article={article} />
             <p className={g.byline}>
-              By the GameLake team · Published{" "}
+              {t.byTeam} · {t.published}{" "}
               <time dateTime={article.published}>
-                {formatDate(article.published)}
+                {formatDate(article.published, locale)}
               </time>
               {article.updated !== article.published && (
                 <>
                   {" "}
-                  · Updated{" "}
+                  · {t.updated}{" "}
                   <time dateTime={article.updated}>
-                    {formatDate(article.updated)}
+                    {formatDate(article.updated, locale)}
                   </time>
                 </>
               )}
             </p>
           </div>
 
-          <nav className={g.toc} aria-label="In this guide">
-            <p className={g.tocTitle}>In this guide</p>
+          <nav className={g.toc} aria-label={t.inThisGuide}>
+            <p className={g.tocTitle}>{t.inThisGuide}</p>
             <ul>
               {article.sections.map((sec) => (
                 <li key={sec.heading}>
@@ -287,7 +293,7 @@ export function ArticleView({ article }: { article: Article }) {
                 </li>
               ))}
               <li>
-                <a href="#faq">Frequently asked questions</a>
+                <a href="#faq">{t.faq}</a>
               </li>
             </ul>
           </nav>
@@ -300,24 +306,26 @@ export function ArticleView({ article }: { article: Article }) {
             >
               <h2 id={slugify(sec.heading)}>{sec.heading}</h2>
               {sec.blocks.map((b, i) => (
-                <BlockView key={i} b={b} />
+                <BlockView key={i} b={b} locale={locale} />
               ))}
             </section>
           ))}
 
-          <aside className={g.playCard} aria-label={`Play ${game.name.en}`}>
+          <aside className={g.playCard} aria-label={t.playAria(gameName)}>
             <span className={g.playArt}>
               <GameArt art={game.art} />
             </span>
             <span className={g.playText}>
-              <strong>Try it now on GameLake</strong>
-              <span>{game.blurb.en} Free in your browser, no download.</span>
+              <strong>{t.tryItNow}</strong>
+              <span>
+                {game.blurb[locale]} {t.freeInBrowser}
+              </span>
               <PlayButton article={article} />
             </span>
           </aside>
 
           <section className={g.section} aria-labelledby="faq">
-            <h2 id="faq">Frequently asked questions</h2>
+            <h2 id="faq">{t.faq}</h2>
             <div className={g.faq}>
               {article.faq.map(([q, a]) => (
                 <div key={q} className={g.faqItem}>
@@ -332,19 +340,28 @@ export function ArticleView({ article }: { article: Article }) {
 
           {related.length > 0 && (
             <section className={g.section} aria-labelledby="related">
-              <h2 id="related">Related guides</h2>
+              <h2 id="related">{t.relatedGuides}</h2>
               <ul className={g.related}>
-                {related.map((r) => (
-                  <li key={r.slug}>
-                    <Link href={articlePath(r)} className={g.relatedCard}>
-                      <span className={g.relatedGame}>{gameOf(r).name.en}</span>
-                      <strong>{r.title}</strong>
+                {related.map(({ article: r, english }) => (
+                  <li key={r.source}>
+                    <Link
+                      href={localizedArticlePath(r)}
+                      className={g.relatedCard}
+                      hrefLang={english ? "en" : undefined}
+                    >
+                      <span className={g.relatedGame}>
+                        {gameOf(r).name[locale]}
+                        {english && ` ${t.inEnglish}`}
+                      </span>
+                      <strong lang={english ? "en" : undefined}>
+                        {r.title}
+                      </strong>
                     </Link>
                   </li>
                 ))}
               </ul>
               <p className={g.allGuides}>
-                <Link href={guidesPath}>All game guides →</Link>
+                <Link href={indexPath}>{t.allGuides}</Link>
               </p>
             </section>
           )}
