@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
             "Empieza por el centro del tablero; en GameLake el primer toque siempre es seguro y suele abrir una buena zona.",
             "Recorre los bordes del agua abierta buscando 1 con una sola casilla cerrada al lado.",
             "Pon banderas en lo que tengas claro y luego usa la apertura rápida en los números completos.",
-            "Busca en los bordes rectos los patrones 1-1, 1-2, 1-2-1 y 1-2-2-1.",
+            "Busca en los bordes rectos los patrones 1-1, 1-2, 1-2-1 y 1-2-2-1. Nuestra chuleta de [patrones del Buscaminas](/es/guias/patrones-buscaminas/) muestra más, incluidos los patrones escondidos detrás de las banderas.",
             "¿Sigues atascado? Compara dos números vecinos y pregúntate qué casillas toca solo uno de ellos. En el fondo, eso es lo que hay detrás de todos los patrones.",
           ],
         },
