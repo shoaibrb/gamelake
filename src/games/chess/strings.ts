@@ -244,7 +244,7 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "centre": return "Besetz mit diesem Bauern das Zentrum. Bauern in der Mitte geben deinen Figuren Platz.";
       case "passed": return "Kein gegnerischer Bauer kann ihn aufhalten. Schieb ihn vor: Jeder Schritt bringt ihn näher an die Umwandlung zur Dame.";
       case "check": return `Schach mit ${pDat}! Hop muss reagieren, und auf diesem Feld kann ${ihn} nichts schlagen.`;
-      case "safe": return `Gerade gibt es keinen Trick, also spiel solide: ${P} steht hier besser, und sicher.`;
+      case "safe": return `Gerade gibt es keinen Trick, also spiel solide: ${P} steht hier besser und sicher.`;
     }
   },
 };
