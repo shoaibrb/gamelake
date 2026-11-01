@@ -74,6 +74,11 @@ import whatIsWhackAMole from "./what-is-whack-a-mole";
 import howToPlayAirHockey from "./how-to-play-air-hockey";
 import airHockeyTips from "./air-hockey-tips";
 import airHockeyHistory from "./air-hockey-history";
+import howToPlayDinosaurGame from "./how-to-play-dinosaur-game";
+import dinosaurGameHighScoreTips from "./dinosaur-game-high-score-tips";
+import howToPlayPingPong from "./how-to-play-ping-pong";
+import pingPongTips from "./ping-pong-tips";
+import pingPongVsTableTennis from "./ping-pong-vs-table-tennis";
 
 export const translations: TranslatedArticle[] = [
   g5LetterWordGameStrategy,
@@ -146,4 +151,9 @@ export const translations: TranslatedArticle[] = [
   howToPlayAirHockey,
   airHockeyTips,
   airHockeyHistory,
+  howToPlayDinosaurGame,
+  dinosaurGameHighScoreTips,
+  howToPlayPingPong,
+  pingPongTips,
+  pingPongVsTableTennis,
 ];

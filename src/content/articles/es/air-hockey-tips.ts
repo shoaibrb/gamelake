@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Trucos de air hockey: cómo ganar más partidos",
   seoTitle: "Trucos de air hockey y estrategia para ganar | GameLake",
   description:
-    "Trucos de air hockey para ganar: defiende desde el sitio correcto, controla el disco antes de tirar, apunta al lado libre y usa carambolas contra un buen portero.",
+    "Trucos de air hockey para ganar: defiende desde el buen sitio, controla el disco antes de tirar, apunta al lado libre y usa carambolas contra el portero.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:

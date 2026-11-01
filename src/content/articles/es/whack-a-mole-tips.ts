@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Trucos de whack a mole: cómo hacer una puntuación alta",
   seoTitle: "Trucos de whack a mole: cómo sumar más puntos | GameLake",
   description:
-    "Cómo hacer muchos puntos en Golpea al topo: encadena combos, ve primero a por los dorados y el topo más antiguo, descansa en el centro y no toques la tortuga.",
+    "Cómo sumar muchos puntos en Golpea al topo: encadena combos, ve antes a por los dorados y el topo más antiguo, pon la mano en el centro y evita la tortuga.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:

@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "Reglas del air hockey: cómo se juega, cómo se puntúa y faltas",
   seoTitle: "Reglas del air hockey: cómo jugar y puntuar | GameLake",
   description:
-    "Las reglas del air hockey, fáciles: la mesa, los mazos y el disco, cómo cuentan los goles, quién saca, la regla de los 7 segundos, las faltas y el partido a 7.",
+    "Reglas del air hockey fáciles: la mesa, los mazos y el disco, cómo cuentan los goles, quién saca, la regla de los 7 segundos, las faltas y el partido a 7.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
