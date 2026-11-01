@@ -1,0 +1,204 @@
+import type { TranslatedArticle } from "../types";
+
+const article: TranslatedArticle = {
+  source: "how-to-play-air-hockey",
+  slug: "airhockey-regeln",
+  game: "airhockey",
+  title: "Airhockey Regeln: So wird gespielt, gezählt und gefoult",
+  seoTitle: "Airhockey Regeln: So spielst du und zählst | GameLake",
+  description:
+    "Airhockey-Regeln einfach erklärt: Tisch, Schläger und Puck, wann ein Tor zählt, wer anstößt, die 7-Sekunden-Regel, Fouls und der Sieg im Spiel bis 7.",
+  published: "2026-11-01",
+  updated: "2026-11-01",
+  answer:
+    "Beim Airhockey stehen sich zwei Spieler an den Enden eines Tischs gegenüber und schießen mit Schlägern einen Puck ins gegnerische Tor. **Jedes Tor bringt einen Punkt, und wer zuerst 7 Punkte hat, gewinnt das Spiel.** Du darfst den Puck nur auf deiner eigenen Hälfte spielen, wer gerade ein Tor kassiert hat, stößt als Nächstes an, und den Puck mit der Hand zu berühren ist ein Foul.",
+  sections: [
+    {
+      heading: "Tisch, Schläger und Puck",
+      blocks: [
+        {
+          type: "p",
+          text: "Ein Airhockeytisch ist eine glatte Fläche mit Banden und voller winziger Löcher. Ein Gebläse pustet Luft hindurch, sodass der Puck auf einem dünnen Luftkissen schwebt und fast ohne Reibung gleitet. In der Mitte jeder Stirnseite gibt es ein schlitzförmiges Tor, und eine **Mittellinie** teilt den Tisch in zwei Hälften, eine für jeden Spieler.",
+        },
+        {
+          type: "p",
+          text: "Jeder Spieler hält einen **Schläger** (auch Pusher oder Mallet genannt), und die flache runde Scheibe, die du schießt, ist der **Puck**. In der Version von GameLake ist der Tisch ein spiegelglatter See, dein Schläger ein Seerosenblatt und der Puck eine Perle, aber gespielt wird genauso.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "airhockey",
+            you: [250, 690],
+            hop: [250, 110],
+            puck: [250, 560],
+            zones: [[6, 404, 488, 390]],
+            maxWidth: 300,
+          },
+          alt: "Ein Airhockeytisch im Hochformat. Die untere Hälfte ist limettengrün hinterlegt: Das ist deine Hälfte, mit deinem Seerosenblatt vor deinem Tor. Hops Seerosenblatt bewacht das Tor oben, und die Perle liegt auf deiner Seite der Mittellinie.",
+          caption:
+            "Deine Hälfte ist die hinterlegte: Nur dort darfst du den Puck spielen. Hop verteidigt das Tor oben.",
+        },
+      ],
+    },
+    {
+      heading: "So läuft ein Spiel ab",
+      blocks: [
+        {
+          type: "ol",
+          items: [
+            "**Start.** Wer zuerst anstößt, wird per Bully oder Münzwurf entschieden. Auf GameLake liegt die Perle zum Start immer auf deiner Seite.",
+            "**Schieß den Puck ins andere Tor.** Triff ihn mit deinem Schläger, gerade oder über die Seitenbanden. Ein Tor zählt, wenn der Puck ins Tor fällt.",
+            "**Verteidige dein eigenes Tor.** Halte zwischen den Schüssen deinen Schläger zwischen Puck und Tor.",
+            "**Nach einem Tor stößt an, wer das Tor kassiert hat.** Er bekommt den Puck auf seine Seite und bringt ihn wieder ins Spiel.",
+            "**Wer zuerst 7 hat, gewinnt.** Sieben Punkte sind die Standardlänge eines Spiels nach den offiziellen Regeln, und so lange dauert auch jedes Match auf GameLake.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Gleich ausprobieren? [Spiel Airhockey kostenlos](/de/spiele/airhockey/) gegen Hop, den Frosch. Auf Leicht ist er langsam und oft einen Tick zu spät, ideal zum Lernen.",
+        },
+      ],
+    },
+    {
+      heading: "Die offiziellen Airhockey-Regeln, einfach erklärt",
+      blocks: [
+        {
+          type: "p",
+          text: "Turniere in den USA folgen den Regeln der US Air-Table Hockey Association (USAA). Für ein Spiel unter Freunden brauchst du nicht alle, aber diese hier lohnt es sich zu kennen:",
+        },
+        {
+          type: "table",
+          head: ["Regel", "Was sie bedeutet"],
+          rows: [
+            [
+              "Spiel bis 7",
+              "Wer zuerst sieben Punkte erzielt, gewinnt das Spiel. Matches bestehen oft aus mehreren Spielen.",
+            ],
+            [
+              "Bleib auf deiner Hälfte",
+              "Dein Schläger darf ein wenig über die Mittellinie ragen, sie aber nie ganz überqueren.",
+            ],
+            [
+              "Sieben-Sekunden-Regel",
+              "Sobald der Puck auf deiner Seite ist, hast du sieben Sekunden, um ihn über die Mittellinie zu schicken. Ihn länger zu halten ist ein Foul (beim ersten Mal in einem Match gibt es eine Verwarnung).",
+            ],
+            [
+              "Was als Tor zählt",
+              "Der Puck muss ins Tor fallen. Ein Puck, der aus der Tormündung wieder herausprallt, zählt nicht.",
+            ],
+            [
+              "Anstoß nach einem Tor",
+              "Wer das Tor kassiert hat, bekommt den Puck für den nächsten Anstoß.",
+            ],
+            [
+              "Keine Hand",
+              "Den Puck mit Hand, Arm oder Körper zu berühren ist ein Foul (englisch palming).",
+            ],
+            [
+              "Nicht draufdrücken",
+              "Den Schläger oben auf den Puck zu setzen, um ihn festzuhalten, ist ein Foul (englisch topping).",
+            ],
+            [
+              "Strafe",
+              "Ein normales Foul gibt den Puck an den Gegner. Schwere Fouls (etwa ein Tor mit der Hand verhindern) geben ihm einen freien Schuss auf dein Tor.",
+            ],
+          ],
+          caption: "Die wichtigsten Punkte der USAA-Regeln für Airhockey.",
+        },
+        {
+          type: "p",
+          text: "GameLake behält die Teile, auf die es auf dem Bildschirm ankommt: ein Spiel bis 7, deine eigene Hälfte, Tore, die zählen, wenn die Perle in die Tormündung geht, und Anstoß für den, der das Tor kassiert hat. Es gibt keine Hand zum Foulen und keine Wurfuhr, du kannst dir also Zeit nehmen, deinen Schuss auszurichten.",
+        },
+      ],
+    },
+    {
+      heading: "Wo du stehst: die Verteidigungslinie",
+      blocks: [
+        {
+          type: "p",
+          text: "Die erste Gewohnheit, die Spiele gewinnt, ist, wo du wartest. Stell dir eine Linie von der **Mitte deines Tors** zum **Puck** vor und stell dich auf diese Linie, ein kleines Stück vor dem Tor. Jeder gerade Schuss muss dann durch deinen Schläger, und gegen einen Bandenschuss musst du nur ein wenig zur Seite rutschen.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "airhockey",
+            you: [226, 686],
+            hop: [104, 186],
+            puck: [132, 252],
+            guardLine: true,
+            spots: [[226, 686]],
+            maxWidth: 300,
+          },
+          alt: "Hop will die Perle gleich von oben links schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt steht auf dieser Linie etwas vor deinem Tor, in einem limettengrünen Ring.",
+          caption:
+            "Stell dich auf die Linie von der Mitte deines Tors zum Puck, ein kleines Stück davor.",
+        },
+        {
+          type: "p",
+          text: "Stehst du zu weit vorn, kommt ein Bandenschuss hinter dich; stehst du direkt auf der Torlinie, bleibt dir keine Zeit zu reagieren. Etwa ein bis zwei Schlägerbreiten vor dem Tor sind ein guter Anfang.",
+        },
+      ],
+    },
+    {
+      heading: "So triffst du den Puck",
+      blocks: [
+        {
+          type: "p",
+          text: "Ein Schlag mit dem Schläger wirkt wie ein Zusammenstoß: Der Puck übernimmt das Tempo des Schlägers. Berührst du den Puck nur sanft, schubst du ihn bloß an; **schlägst du durch ihn hindurch**, fliegt er davon. Das gilt am echten Tisch genauso wie in der Physik von GameLake, wo die Bewegung des Seerosenblatts zur Bewegung der Perle wird.",
+        },
+        {
+          type: "ul",
+          items: [
+            "**Stell dich hinter den Puck**, auf die Seite, die von deinem Ziel wegzeigt, und beweg dich dann durch ihn hindurch auf dein Ziel zu.",
+            "**Triff ihn mit der Mitte deines Schlägers** für einen geraden Schuss. Streifschläge schicken ihn schräg weg.",
+            "**Jag ihm nicht über die Mittellinie hinterher.** Dorthin kannst du ihm ohnehin nicht folgen; schießen, dann zurück auf deine Verteidigungslinie.",
+            "**Schieb den Puck nie Richtung eigenes Tor.** Liegt er hinter deinem Schläger, geh erst um ihn herum.",
+          ],
+        },
+        {
+          type: "tip",
+          text: "Unsicher, wo du stehen oder wohin du schießen sollst? Schalte im Spiel **Zeig's mir** ein: Hop markiert die Stelle für dein Seerosenblatt und zeichnet den Weg der Perle für einen guten Schuss ein, mit einem Satz, der erklärt, warum. Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
+        },
+      ],
+    },
+    {
+      heading: "Zu zweit an einem Gerät spielen",
+      blocks: [
+        {
+          type: "p",
+          text: "Auf GameLake kannst du auch gegen einen Freund am selben Bildschirm spielen. Wähl **2 Spieler**: Auf dem Handy zieht einer das untere Seerosenblatt und der andere das obere; am Computer nimmt Spieler 1 die Maus oder W A S D und Spieler 2 die Pfeiltasten. Es gelten dieselben Regeln, und wer zuerst 7 hat, gewinnt.",
+        },
+      ],
+    },
+  ],
+  faq: [
+    [
+      "Wie viele Punkte braucht man, um beim Airhockey zu gewinnen?",
+      "Sieben. Nach den offiziellen Regeln gewinnt, wer zuerst sieben Punkte erzielt, und auch Matches auf GameLake gehen bis 7.",
+    ],
+    [
+      "Was ist die 7-Sekunden-Regel beim Airhockey?",
+      "Sobald der Puck auf deiner Seite der Mittellinie ist, hast du sieben Sekunden, um ihn zurückzuschießen. Hältst du ihn länger, ist das ein Foul und der Gegner bekommt den Puck (beim ersten Mal in einem Match gibt es nur eine Verwarnung).",
+    ],
+    [
+      "Wer stößt nach einem Tor beim Airhockey an?",
+      "Wer gerade das Tor kassiert hat. Er bekommt den Puck für den nächsten Anstoß auf seine Seite.",
+    ],
+    [
+      "Darf man beim Airhockey über die Mittellinie?",
+      "Dein Schläger darf ein wenig darüber ragen, die Mittellinie aber nie ganz überqueren. Im Spiel auf GameLake bleibt dein Seerosenblatt auf deiner Hälfte.",
+    ],
+    [
+      "Ist es ein Foul, den Puck mit der Hand zu berühren?",
+      "Ja. Das heißt palming, und den Puck mit irgendeinem Körperteil zu berühren ist ein Foul. Den Schläger oben auf den Puck zu setzen (topping) ist ebenfalls ein Foul.",
+    ],
+  ],
+  related: [
+    "air-hockey-tips",
+    "air-hockey-history",
+    "how-to-play-brick-breaker",
+    "how-to-play-four-in-a-row",
+  ],
+};
+
+export default article;
