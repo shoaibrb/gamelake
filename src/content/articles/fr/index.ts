@@ -56,6 +56,25 @@ import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 import wordSearchForKids from "./word-search-for-kids";
+import howToPlayAsteroidGame from "./how-to-play-asteroid-game";
+import asteroidGameTips from "./asteroid-game-tips";
+import howToPlayMiniGolf from "./how-to-play-mini-golf";
+import miniGolfTips from "./mini-golf-tips";
+import howToPlayBrickBreaker from "./how-to-play-brick-breaker";
+import brickBreakerTips from "./brick-breaker-tips";
+import brickBreakerHistory from "./brick-breaker-history";
+import howToPlayPinball from "./how-to-play-pinball";
+import pinballTips from "./pinball-tips";
+import whackAMoleTips from "./whack-a-mole-tips";
+import whatIsWhackAMole from "./what-is-whack-a-mole";
+import howToPlayAirHockey from "./how-to-play-air-hockey";
+import airHockeyTips from "./air-hockey-tips";
+import airHockeyHistory from "./air-hockey-history";
+import howToPlayDinosaurGame from "./how-to-play-dinosaur-game";
+import dinosaurGameHighScoreTips from "./dinosaur-game-high-score-tips";
+import howToPlayPingPong from "./how-to-play-ping-pong";
+import pingPongTips from "./ping-pong-tips";
+import pingPongVsTableTennis from "./ping-pong-vs-table-tennis";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -119,4 +138,23 @@ export const translations: TranslatedArticle[] = [
   wordSearchForKids,
   playSeaBattleOnlineWithFriends,
   play4InARowOnlineWithFriends,
+  howToPlayAsteroidGame,
+  asteroidGameTips,
+  howToPlayMiniGolf,
+  miniGolfTips,
+  howToPlayBrickBreaker,
+  brickBreakerTips,
+  brickBreakerHistory,
+  howToPlayPinball,
+  pinballTips,
+  whackAMoleTips,
+  whatIsWhackAMole,
+  howToPlayAirHockey,
+  airHockeyTips,
+  airHockeyHistory,
+  howToPlayDinosaurGame,
+  dinosaurGameHighScoreTips,
+  howToPlayPingPong,
+  pingPongTips,
+  pingPongVsTableTennis,
 ];
