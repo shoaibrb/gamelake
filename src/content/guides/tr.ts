@@ -591,6 +591,34 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    whackamole: {
+      intro:
+        "Köstebek Vurma, güneşli bir göl kıyısında oynanan klasik köstebek oyunu: köstebekler çamur deliklerinden çıkar, sen de onlar saklanmadan oyuncak tokmağınla vurursun. Altın köstebekler daha çok puan verir, uykucu kaplumbağa puan kaybettirir ve her tur 60 saniye sürer. Telefonda ya da bilgisayarda ücretsiz oyna, günlük turu dene ya da bir arkadaşınla online yarış.",
+      howTo: [
+        "Köstebek deliğinin dışındayken ona dokun (ya da tıkla). Bilgisayarda Q W E, A S D ve Z X C tuşlarını da kullanabilirsin: her delik için bir tuş, delikler gibi dizili.",
+        "Kahverengi köstebek 10 puan, taçlı altın köstebek 50 puan. Altın köstebekler daha çabuk saklanır, önce onlara vur.",
+        "Takkeli uykucu kaplumbağaya vurma: 25 puan kaybettirir ve komboyu bitirir. Bırak geri insin.",
+        "Arka arkaya vurarak kombo yap: 5 vuruş puanını ikiye, 10 vuruş üçe, 20 vuruş dörde katlar. Bir köstebek kaçarsa kombo sıfırlanır. Boş deliğe vurmak puan kaybettirmez.",
+        "60 saniye ilerledikçe köstebekler daha hızlı çıkar ve daha erken saklanır. Süre bitince puanına göre yıldız kazanırsın: Kolay'da 6, Orta ve Zor'da 9 delik var.",
+      ],
+      tips: [
+        "Parmağını ya da tokmağı alanın ortasına yakın tut: böylece her delik kısa bir hareket uzakta olur.",
+        "İki köstebek dışarıdaysa önce çıkana vur. İlk o saklanacak.",
+        "Altın köstebeği her zaman önce kap: beş kahverengi köstebeğe bedel, komboyla daha da fazla.",
+        "Yeşil bir şey çıkınca vurmadan önce bak. Kaplumbağa köstebekten geniştir ve mavi bir takke takar.",
+        "Kombo tek bir köstebekten daha değerlidir: 20'lik komboda her köstebek 40 puan eder.",
+        "Zorlanıyor musun? Öğret düğmesini aç: Hop sıradaki köstebeği çıkmadan gösterir, kaplumbağa için uyarır ve turu biraz yavaşlatır. Yardımlı turlar antrenmandır, rekor sayılmaz.",
+      ],
+      faq: [
+        ["Köstebek oyunu nasıl oynanır?", "Köstebekler bir an için deliklerinden çıkar, sen de saklanmadan önce onlara vurursun. Vurduğun her köstebek puan getirir. GameLake'te bir tur 60 saniye sürer, altın köstebek 50, kahverengi köstebek 10 puan verir, kaplumbağaya vurmak 25 puan kaybettirir."],
+        ["Köstebek vurma oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez."],
+        ["Yüksek puan nasıl yapılır?", "Kombo yap. Arka arkaya beş vuruş puanı ikiye, yirmi vuruş dörde katlar; yani hiçbir köstebeği kaçırmamak tek başına hızdan daha değerlidir. Bütün altın köstebekleri kap ve kaplumbağaya asla vurma."],
+        ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 6 delik ve neredeyse iki saniye dışarıda kalan yavaş köstebekler var. Orta'da 9 delik ve aynı anda üç köstebeğe kadar çıkar. Zor'da 9 delik var, köstebekler sona doğru yarım saniyede saklanır ve daha çok kaplumbağa çıkar."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış sekmesini aç ve arkadaşına bağlantıyı gönder ya da hızlı eşleşmeyi bekle. 60 saniye boyunca ikiniz de aynı anda aynı köstebekleri görürsünüz, birbirinizin puanını canlı izlersiniz ve en çok puanı yapan kazanır."],
+        ["Günlük tur nedir?", "Her gün herkes aynı Orta turu oynar; aynı köstebekler aynı deliklerden çıkar. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
+        ["Klasik atari makinesi görünümü var mı?", "Oyunun altındaki Klasik görünüm düğmesini aç: puan ve süre için parlayan kırmızı rakamlı, kırmızı bir atari makinesi görünümü gelir. Kurallar aynı kalır."],
+      ],
+    },
   },
 };
 

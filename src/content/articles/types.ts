@@ -480,7 +480,23 @@ export type DiagramSpec =
   | CheckersDiagram
   | BubbleDiagram
   | BlocksDiagram
-  | JigsawDiagram;
+  | JigsawDiagram
+  | WhackAMoleDiagram;
+
+/**
+ * Whack-a-Mole field with the game's own hole layout: 6 holes (Easy, 2 rows of 3) or 9 (3 × 3),
+ * numbered row by row from the back (0 = back left).
+ */
+export type WhackAMoleDiagram = {
+  kind: "whackamole";
+  holes: 6 | 9;
+  /** What is up: a mole, a golden mole or the turtle. `low` = sinking (about to hide). `label` is a number badge (e.g. the order to hit). */
+  up?: { hole: number; kind: "mole" | "gold" | "turtle"; low?: boolean; ring?: "lime" | "orange"; label?: string }[];
+  /** Arrows from hole to hole (the mallet's path). */
+  arrows?: [number, number][];
+  /** A dashed circle in the middle: where to rest your finger. */
+  rest?: boolean;
+};
 
 export type Block =
   | { type: "p"; text: string }

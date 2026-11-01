@@ -1,0 +1,172 @@
+/* ---------- the field ---------- */
+.field {
+  position: relative;
+  z-index: 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  width: min(100%, 600px, calc(100dvh - 350px));
+  min-width: min(100%, 280px);
+  margin: 4px auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.22),
+    0 10px 24px rgba(2, 20, 26, 0.45);
+  transition: filter 0.3s;
+}
+/* with a mouse the mallet follows the pointer, so the arrow is hidden */
+.mallet {
+  cursor: none;
+}
+.canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+.startHint {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-height: 52px;
+  max-width: 90%;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.8);
+  color: #eef6ee;
+  font: 800 18px var(--font-display);
+  cursor: pointer;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+.startHint small {
+  font: 700 13px var(--font-sans);
+  opacity: 0.85;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startHint {
+    animation: none;
+  }
+}
+
+/* ---------- Classic look: an arcade cabinet ---------- */
+.field.classic {
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 6px #ffd21f,
+    0 0 0 10px #5a0d08,
+    0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.classic .startHint {
+  border: 3px solid #ffd21f;
+  border-radius: 6px;
+  background: #14090a;
+  color: #ffd21f;
+  font:
+    700 16px ui-monospace,
+    "Courier New",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  animation: blink 1.1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* ---------- the row under the field: keys, pause ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bar > :last-child {
+  margin-left: auto;
+}
+.keys {
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  opacity: 0.75;
+}
+.pause {
+  flex: none;
+  min-width: 48px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.pause:disabled {
+  opacity: 0.4;
+}
+
+/* race: the score bars and the table bar under the field */
+.raceBox {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---------- "Teach me": a toggle in the stats row ---------- */
+.teachBtn {
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.teachBtn.teachOn {
+  background: #c8f53b;
+  color: #0a1f2b;
+  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
+}
+.teachLabel {
+  margin-left: 6px;
+}
+@media (max-width: 440px) {
+  .teachBtn {
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 18px;
+  }
+  .teachLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .field {
+    width: min(100%, calc(100dvh - 320px));
+  }
+}

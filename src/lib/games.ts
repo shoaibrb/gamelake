@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "whackamole";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "whackamole",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,23 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "whackamole",
+    art: "whackamole",
+    category: "arcade",
+    original: true,
+    daily: true,
+    name: { en: "Whack-a-Mole", es: "Golpea al topo", pt: "Acerte a Toupeira", tr: "Köstebek Vurma", fr: "Tape-taupe", de: "Hau den Maulwurf" },
+    slug: { en: "whack-a-mole", es: "whack-a-mole", pt: "whack-a-mole", tr: "kostebek-oyunu", fr: "tape-taupe", de: "hau-den-maulwurf" },
+    blurb: {
+      en: "Bonk the moles, grab the gold, let the turtle nap.",
+      es: "Golpea los topos, caza el oro y deja dormir a la tortuga.",
+      pt: "Acerte as toupeiras, pegue o ouro e deixe a tartaruga dormir.",
+      tr: "Köstebeklere vur, altını kap, kaplumbağayı uyut.",
+      fr: "Tapez les taupes, visez l'or, laissez dormir la tortue.",
+      de: "Hau die Maulwürfe, schnapp dir Gold, lass die Schildkröte schlafen.",
     },
   },
 ];

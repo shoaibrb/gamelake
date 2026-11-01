@@ -591,6 +591,34 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    whackamole: {
+      intro:
+        "Tape-taupe, c'est le jeu de la taupe classique, sur la rive ensoleillée d'un lac : les taupes sortent de leurs trous de boue et vous les tapez avec un maillet en mousse avant qu'elles ne replongent. Les taupes dorées rapportent plus, la tortue qui dort fait perdre des points et chaque manche dure 60 secondes. Jouez gratuitement sur mobile ou ordinateur, tentez la manche du jour ou faites la course en ligne avec un ami.",
+      howTo: [
+        "Touchez (ou cliquez sur) une taupe pendant qu'elle est sortie de son trou. Sur ordinateur, vous pouvez aussi utiliser les touches A Z E, Q S D et W X C, une par trou, disposées comme les trous.",
+        "Une taupe brune vaut 10 points et une taupe dorée à couronne vaut 50. Les dorées se cachent plus vite : visez-les d'abord.",
+        "Ne tapez pas la tortue au bonnet de nuit qui dort : elle coûte 25 points et casse votre combo. Laissez-la redescendre.",
+        "Tapez des taupes à la suite pour faire un combo : 5 d'affilée doublent vos points, 10 les triplent et 20 les multiplient par quatre. Si une taupe s'échappe, le combo repart à zéro. Taper un trou vide ne coûte rien.",
+        "Les taupes sortent plus vite et se cachent plus tôt à mesure que les 60 secondes défilent. À la fin, vous gagnez des étoiles selon votre score : Facile a 6 trous, Moyen et Difficile en ont 9.",
+      ],
+      tips: [
+        "Gardez le doigt ou le maillet près du centre : chaque trou est alors tout près.",
+        "Quand deux taupes sont sorties, tapez d'abord celle qui est sortie en premier. C'est elle qui se cachera en premier.",
+        "Prenez toujours la taupe dorée en premier : elle vaut cinq taupes brunes, et plus avec un combo.",
+        "Quand quelque chose de vert sort, regardez avant de taper. La tortue est plus large qu'une taupe et porte un bonnet bleu.",
+        "Le combo compte plus que n'importe quelle taupe : avec un combo de 20, chaque taupe vaut 40 points.",
+        "Vous bloquez ? Activez Apprends-moi : Hop montre la prochaine taupe avant qu'elle sorte, vous prévient pour la tortue et ralentit un peu la manche. Les manches guidées sont un entraînement et ne comptent pas comme record.",
+      ],
+      faq: [
+        ["Comment jouer au tape-taupe ?", "Les taupes sortent de leurs trous un instant et il faut les taper avant qu'elles se cachent. Chaque taupe tapée rapporte des points. Sur GameLake, une manche dure 60 secondes, les taupes dorées valent 50 points, les brunes 10, et taper la tortue en coûte 25."],
+        ["Ce jeu de la taupe est-il gratuit ?", "Oui. Il est gratuit dans le navigateur du mobile, de la tablette ou de l'ordinateur, sans téléchargement et sans compte."],
+        ["Comment faire un gros score ?", "Faites des combos. Cinq coups d'affilée doublent les points et vingt les multiplient par quatre : ne laisser filer aucune taupe vaut plus que la vitesse seule. Prenez toutes les taupes dorées et ne tapez jamais la tortue."],
+        ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Facile a 6 trous et des taupes lentes qui restent dehors presque deux secondes. Moyen a 9 trous et jusqu'à trois taupes à la fois. Difficile a 9 trous, des taupes qui se cachent en une demi-seconde vers la fin et plus de tortues."],
+        ["Peut-on jouer avec un ami ?", "Oui. Ouvrez l'onglet Course et envoyez le lien à votre ami, ou attendez une partie rapide. Vous avez exactement les mêmes taupes au même moment pendant 60 secondes, vous voyez le score de l'autre en direct et le plus de points gagne."],
+        ["Qu'est-ce que la manche du jour ?", "Chaque jour, tout le monde joue la même manche Moyen, avec les mêmes taupes qui sortent des mêmes trous. Jouez-la pour garder votre série quotidienne et comparer vos scores."],
+        ["Y a-t-il une version borne d'arcade ?", "Activez Look classique sous le jeu pour une borne d'arcade rouge avec des chiffres lumineux pour le score et le temps. Les règles restent les mêmes."],
+      ],
+    },
   },
 };
 

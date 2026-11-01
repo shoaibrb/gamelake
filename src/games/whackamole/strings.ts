@@ -1,0 +1,356 @@
+import type { Locale } from "@/lib/i18n";
+
+/** What Hop's "Teach me" coach points out. */
+export type TipKind = "next" | "gold" | "turtle" | "two" | "streak";
+
+export type WhackStrings = {
+  help: string;
+  helpTouch: string;
+  /** Stat labels. */
+  time: string;
+  combo: string;
+  /** Start button over the field. */
+  start: string;
+  startTouch: string;
+  paused: string;
+  pause: string;
+  resume: string;
+  overTitle: string;
+  overBody: string;
+  /** End card cells. */
+  hits: string;
+  bestCombo: string;
+  race: { intro: string; help: string };
+  teach: { hello: string; practice: string; on: Record<TipKind, string> };
+  hop: {
+    start: string[];
+    combo: (mult: number) => string;
+    gold: string[];
+    turtle: string[];
+    lost: string;
+    hurry: string;
+    great: string[];
+    ok: string[];
+  };
+};
+
+export const whackStrings: Record<Locale, WhackStrings> = {
+  en: {
+    help: "Click the moles (or press Q W E / A S D / Z X C) before they hide. Golden moles are worth 5×, and don't bonk the sleepy turtle! P to pause.",
+    helpTouch: "Tap the moles. Gold ones score 5×. Let the turtle sleep!",
+    time: "Time",
+    combo: "Combo",
+    start: "Click or press a key to start",
+    startTouch: "Tap to start",
+    paused: "Paused. Tap to go on",
+    pause: "Pause",
+    resume: "Go on",
+    overTitle: "Time's up!",
+    overBody: "Those moles are quick! One more round?",
+    hits: "Moles",
+    bestCombo: "Best combo",
+    race: {
+      intro: "Same moles for both of you. Most points in 60 seconds wins!",
+      help: "You both get the same Medium round: the same moles pop up in the same holes at the same moments. Most points when the 60 seconds are up wins.",
+    },
+    teach: {
+      hello:
+        "I'll point at the next mole before it pops up. Coached rounds are practice: no best score.",
+      practice:
+        "Coached rounds are practice, so this score isn't saved as your best.",
+      on: {
+        next: "That hole is next! Get your mallet ready over it before the mole pops up.",
+        gold: "A golden mole! Tap it first: it's worth 5 times more and hides fast.",
+        turtle:
+          "Leave the turtle alone! He's only napping, and bonking him costs points.",
+        two: "Two moles up! Tap the one that came up first: it will hide first.",
+        streak:
+          "Five in a row: double points! Don't let any mole get away, or the combo starts over.",
+      },
+    },
+    hop: {
+      start: ["Mallets ready!", "Here come the moles!", "Ribbit, bonk time!"],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Golden mole! Shiny!", "Ka-ching!", "Gold bonk!"],
+      turtle: [
+        "Oops! Not the turtle!",
+        "Shh, he was sleeping!",
+        "Poor turtle!",
+      ],
+      lost: "One got away! Combo reset.",
+      hurry: "10 seconds left!",
+      great: ["What a round!", "Mole master!", "Bonk-tastic!"],
+      ok: ["Nice whacking!", "Good round!", "The moles felt that!"],
+    },
+  },
+  es: {
+    help: "Haz clic en los topos (o pulsa Q W E / A S D / Z X C) antes de que se escondan. Los topos dorados valen 5×, ¡y no golpees a la tortuga dormilona! P para pausar.",
+    helpTouch:
+      "Toca los topos. Los dorados valen 5×. ¡Deja dormir a la tortuga!",
+    time: "Tiempo",
+    combo: "Combo",
+    start: "Haz clic o pulsa una tecla para empezar",
+    startTouch: "Toca para empezar",
+    paused: "Pausa. Toca para seguir",
+    pause: "Pausa",
+    resume: "Seguir",
+    overTitle: "¡Se acabó el tiempo!",
+    overBody: "¡Qué rápidos son esos topos! ¿Otra ronda?",
+    hits: "Topos",
+    bestCombo: "Mejor combo",
+    race: {
+      intro:
+        "Los mismos topos para los dos. ¡Gana quien haga más puntos en 60 segundos!",
+      help: "Los dos jugáis la misma ronda Media: los mismos topos salen por los mismos agujeros en el mismo momento. Gana quien tenga más puntos al acabar los 60 segundos.",
+    },
+    teach: {
+      hello:
+        "Te señalo el próximo topo antes de que salga. Las rondas con ayuda son práctica: no cuentan como récord.",
+      practice:
+        "Las rondas con ayuda son práctica, así que esta puntuación no se guarda como récord.",
+      on: {
+        next: "¡Ese agujero es el siguiente! Ten el mazo listo encima antes de que salga el topo.",
+        gold: "¡Un topo dorado! Tócalo primero: vale 5 veces más y se esconde rápido.",
+        turtle:
+          "¡Deja a la tortuga! Solo está durmiendo la siesta y golpearla resta puntos.",
+        two: "¡Dos topos fuera! Toca primero el que salió antes: se esconderá antes.",
+        streak:
+          "Cinco seguidos: ¡puntos dobles! No dejes escapar ningún topo o el combo vuelve a empezar.",
+      },
+    },
+    hop: {
+      start: ["¡Mazos listos!", "¡Ahí vienen los topos!", "¡Croac, a golpear!"],
+      combo: (m) => `¡Combo ×${m}!`,
+      gold: ["¡Topo dorado! ¡Cómo brilla!", "¡Premio!", "¡Golpe de oro!"],
+      turtle: [
+        "¡Uy! ¡La tortuga no!",
+        "¡Chis, estaba durmiendo!",
+        "¡Pobre tortuga!",
+      ],
+      lost: "¡Se escapó uno! El combo vuelve a cero.",
+      hurry: "¡Quedan 10 segundos!",
+      great: ["¡Vaya ronda!", "¡Maestro de los topos!", "¡Golpes de campeón!"],
+      ok: ["¡Bien golpeado!", "¡Buena ronda!", "¡Los topos lo han notado!"],
+    },
+  },
+  pt: {
+    help: "Clique nas toupeiras (ou aperte Q W E / A S D / Z X C) antes que elas se escondam. Toupeiras douradas valem 5×, e não acerte a tartaruga dorminhoca! P para pausar.",
+    helpTouch:
+      "Toque nas toupeiras. As douradas valem 5×. Deixe a tartaruga dormir!",
+    time: "Tempo",
+    combo: "Combo",
+    start: "Clique ou aperte uma tecla para começar",
+    startTouch: "Toque para começar",
+    paused: "Pausado. Toque para continuar",
+    pause: "Pausar",
+    resume: "Continuar",
+    overTitle: "Acabou o tempo!",
+    overBody: "Essas toupeiras são rápidas! Mais uma rodada?",
+    hits: "Toupeiras",
+    bestCombo: "Melhor combo",
+    race: {
+      intro:
+        "As mesmas toupeiras para os dois. Quem fizer mais pontos em 60 segundos vence!",
+      help: "Vocês dois jogam a mesma rodada Média: as mesmas toupeiras saem dos mesmos buracos na mesma hora. Quem tiver mais pontos no fim dos 60 segundos vence.",
+    },
+    teach: {
+      hello:
+        "Eu aponto a próxima toupeira antes de ela sair. Rodadas com ajuda são treino: não contam como recorde.",
+      practice:
+        "Rodadas com ajuda são treino, então essa pontuação não é salva como recorde.",
+      on: {
+        next: "Esse buraco é o próximo! Deixe o martelo pronto em cima antes de a toupeira sair.",
+        gold: "Uma toupeira dourada! Acerte ela primeiro: vale 5 vezes mais e se esconde rápido.",
+        turtle:
+          "Deixe a tartaruga em paz! Ela só está cochilando, e acertar ela tira pontos.",
+        two: "Duas toupeiras de fora! Acerte primeiro a que saiu antes: ela vai se esconder antes.",
+        streak:
+          "Cinco seguidas: pontos em dobro! Não deixe nenhuma toupeira escapar, ou o combo recomeça.",
+      },
+    },
+    hop: {
+      start: [
+        "Martelos prontos!",
+        "Lá vêm as toupeiras!",
+        "Croac, hora da martelada!",
+      ],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Toupeira dourada! Que brilho!", "Bingo!", "Martelada de ouro!"],
+      turtle: [
+        "Opa! A tartaruga não!",
+        "Psiu, ela estava dormindo!",
+        "Coitada da tartaruga!",
+      ],
+      lost: "Uma escapou! O combo zerou.",
+      hurry: "Faltam 10 segundos!",
+      great: ["Que rodada!", "Mestre das toupeiras!", "Marteladas de campeão!"],
+      ok: ["Boas marteladas!", "Boa rodada!", "As toupeiras sentiram essa!"],
+    },
+  },
+  tr: {
+    help: "Köstebekler saklanmadan tıkla (ya da Q W E / A S D / Z X C tuşlarına bas). Altın köstebekler 5 kat puan verir, uykucu kaplumbağaya vurma! Duraklatmak için P.",
+    helpTouch:
+      "Köstebeklere dokun. Altın olanlar 5 kat puan! Kaplumbağayı uyut!",
+    time: "Süre",
+    combo: "Kombo",
+    start: "Başlamak için tıkla ya da bir tuşa bas",
+    startTouch: "Başlamak için dokun",
+    paused: "Duraklatıldı. Devam için dokun",
+    pause: "Duraklat",
+    resume: "Devam",
+    overTitle: "Süre doldu!",
+    overBody: "Bu köstebekler çok hızlı! Bir tur daha?",
+    hits: "Köstebek",
+    bestCombo: "En iyi kombo",
+    race: {
+      intro:
+        "İkiniz için aynı köstebekler. 60 saniyede en çok puanı yapan kazanır!",
+      help: "İkiniz de aynı Orta turu oynarsınız: aynı köstebekler aynı anda aynı deliklerden çıkar. 60 saniye bittiğinde en çok puanı olan kazanır.",
+    },
+    teach: {
+      hello:
+        "Sıradaki köstebeği çıkmadan önce gösteririm. Yardımlı turlar antrenmandır: rekor sayılmaz.",
+      practice:
+        "Yardımlı turlar antrenmandır, bu yüzden bu puan rekor olarak kaydedilmez.",
+      on: {
+        next: "Sıradaki delik bu! Köstebek çıkmadan tokmağını üstünde hazır tut.",
+        gold: "Altın köstebek! Önce ona vur: 5 kat puan verir ve çabuk saklanır.",
+        turtle:
+          "Kaplumbağaya dokunma! Sadece kestiriyor, ona vurursan puan kaybedersin.",
+        two: "İki köstebek dışarıda! Önce çıkana vur: o daha önce saklanacak.",
+        streak:
+          "Arka arkaya beş: çift puan! Hiçbir köstebeği kaçırma, yoksa kombo sıfırlanır.",
+      },
+    },
+    hop: {
+      start: [
+        "Tokmaklar hazır!",
+        "Köstebekler geliyor!",
+        "Vrak, vurma zamanı!",
+      ],
+      combo: (m) => `Kombo ×${m}!`,
+      gold: ["Altın köstebek! Parıl parıl!", "Şıngırdak!", "Altın vuruş!"],
+      turtle: [
+        "Eyvah! Kaplumbağa değil!",
+        "Şşş, uyuyordu!",
+        "Zavallı kaplumbağa!",
+      ],
+      lost: "Biri kaçtı! Kombo sıfırlandı.",
+      hurry: "10 saniye kaldı!",
+      great: ["Ne tur ama!", "Köstebek ustası!", "Şampiyon vuruşlar!"],
+      ok: ["Güzel vuruşlar!", "İyi tur!", "Köstebekler bunu hissetti!"],
+    },
+  },
+  fr: {
+    help: "Cliquez sur les taupes (ou appuyez sur A Z E / Q S D / W X C) avant qu'elles se cachent. Les taupes dorées valent 5×, et ne tapez pas la tortue qui dort ! P pour la pause.",
+    helpTouch:
+      "Touchez les taupes. Les dorées valent 5×. Laissez dormir la tortue !",
+    time: "Temps",
+    combo: "Combo",
+    start: "Cliquez ou appuyez sur une touche pour commencer",
+    startTouch: "Touchez pour commencer",
+    paused: "Pause. Touchez pour reprendre",
+    pause: "Pause",
+    resume: "Reprendre",
+    overTitle: "Temps écoulé !",
+    overBody: "Elles sont rapides, ces taupes ! Encore une manche ?",
+    hits: "Taupes",
+    bestCombo: "Meilleur combo",
+    race: {
+      intro:
+        "Les mêmes taupes pour vous deux. Le plus de points en 60 secondes gagne !",
+      help: "Vous jouez tous les deux la même manche Moyen : les mêmes taupes sortent des mêmes trous au même moment. Le plus de points à la fin des 60 secondes gagne.",
+    },
+    teach: {
+      hello:
+        "Je montre la prochaine taupe avant qu'elle sorte. Les manches guidées sont un entraînement : pas de record.",
+      practice:
+        "Les manches guidées sont un entraînement, ce score n'est donc pas enregistré comme record.",
+      on: {
+        next: "Ce trou est le prochain ! Préparez le maillet au-dessus avant que la taupe sorte.",
+        gold: "Une taupe dorée ! Tapez-la d'abord : elle vaut 5 fois plus et se cache vite.",
+        turtle:
+          "Laissez la tortue tranquille ! Elle fait juste la sieste, et la taper coûte des points.",
+        two: "Deux taupes dehors ! Tapez d'abord celle sortie en premier : elle se cachera en premier.",
+        streak:
+          "Cinq d'affilée : points doublés ! Ne laissez filer aucune taupe, sinon le combo repart à zéro.",
+      },
+    },
+    hop: {
+      start: [
+        "Maillets prêts !",
+        "Voici les taupes !",
+        "Croâ, à vos maillets !",
+      ],
+      combo: (m) => `Combo ×${m} !`,
+      gold: ["Taupe dorée ! Ça brille !", "Jackpot !", "Coup en or !"],
+      turtle: [
+        "Oups ! Pas la tortue !",
+        "Chut, elle dormait !",
+        "Pauvre tortue !",
+      ],
+      lost: "Une taupe s'est échappée ! Combo remis à zéro.",
+      hurry: "Plus que 10 secondes !",
+      great: ["Quelle manche !", "Roi des taupes !", "Des coups de champion !"],
+      ok: ["Bien tapé !", "Belle manche !", "Les taupes s'en souviendront !"],
+    },
+  },
+  de: {
+    help: "Klick die Maulwürfe an (oder drück Q W E / A S D / Y X C), bevor sie sich verstecken. Goldene Maulwürfe zählen 5×, und hau nicht die schlafende Schildkröte! P für Pause.",
+    helpTouch:
+      "Tipp die Maulwürfe an. Goldene zählen 5×. Lass die Schildkröte schlafen!",
+    time: "Zeit",
+    combo: "Combo",
+    start: "Klicken oder Taste drücken zum Starten",
+    startTouch: "Tippen zum Starten",
+    paused: "Pause. Tippen zum Weiterspielen",
+    pause: "Pause",
+    resume: "Weiter",
+    overTitle: "Die Zeit ist um!",
+    overBody: "Die Maulwürfe sind flink! Noch eine Runde?",
+    hits: "Maulwürfe",
+    bestCombo: "Beste Combo",
+    race: {
+      intro:
+        "Dieselben Maulwürfe für euch beide. Die meisten Punkte in 60 Sekunden gewinnen!",
+      help: "Ihr spielt beide dieselbe mittlere Runde: Dieselben Maulwürfe kommen im selben Moment aus denselben Löchern. Wer nach 60 Sekunden die meisten Punkte hat, gewinnt.",
+    },
+    teach: {
+      hello:
+        "Ich zeige dir den nächsten Maulwurf, bevor er rauskommt. Runden mit Hilfe sind Training: kein Rekord.",
+      practice:
+        "Runden mit Hilfe sind Training, deshalb zählt diese Punktzahl nicht als Rekord.",
+      on: {
+        next: "Das Loch ist als Nächstes dran! Halte den Hammer schon darüber, bevor der Maulwurf rauskommt.",
+        gold: "Ein goldener Maulwurf! Hau ihn zuerst: Er zählt 5-mal so viel und versteckt sich schnell.",
+        turtle:
+          "Lass die Schildkröte in Ruhe! Sie macht nur ein Nickerchen, und sie zu hauen kostet Punkte.",
+        two: "Zwei Maulwürfe draußen! Hau zuerst den, der früher kam: Er versteckt sich zuerst.",
+        streak:
+          "Fünf am Stück: doppelte Punkte! Lass keinen Maulwurf entkommen, sonst fängt die Combo von vorn an.",
+      },
+    },
+    hop: {
+      start: [
+        "Hämmer bereit!",
+        "Da kommen die Maulwürfe!",
+        "Quak, ran an die Hämmer!",
+      ],
+      combo: (m) => `Combo ×${m}!`,
+      gold: [
+        "Goldener Maulwurf! Wie das glänzt!",
+        "Volltreffer!",
+        "Goldschlag!",
+      ],
+      turtle: [
+        "Hoppla! Nicht die Schildkröte!",
+        "Psst, sie hat geschlafen!",
+        "Arme Schildkröte!",
+      ],
+      lost: "Einer ist entwischt! Combo weg.",
+      hurry: "Noch 10 Sekunden!",
+      great: ["Was für eine Runde!", "Maulwurf-Meister!", "Hammer-Leistung!"],
+      ok: ["Gut gehauen!", "Schöne Runde!", "Das haben die Maulwürfe gespürt!"],
+    },
+  },
+};

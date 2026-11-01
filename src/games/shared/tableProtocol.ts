@@ -44,6 +44,8 @@ export const TABLE_GAMES = {
   watersort: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   jigsaw: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   "2048": { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
+  // a 60-second round, plus a second for the last hits to arrive
+  whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

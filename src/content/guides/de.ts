@@ -591,6 +591,34 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    whackamole: {
+      intro:
+        "Hau den Maulwurf ist das klassische Maulwurf-Spiel am sonnigen Seeufer: Die Maulwürfe schauen aus ihren Erdlöchern, und du haust sie mit einem weichen Spielzeughammer, bevor sie wieder abtauchen. Goldene Maulwürfe zählen mehr, die schlafende Schildkröte kostet Punkte, und jede Runde dauert 60 Sekunden. Spiel kostenlos am Handy oder PC, nimm die Tagesrunde oder lauf online ein Wettrennen mit einem Freund.",
+      howTo: [
+        "Tipp einen Maulwurf an (oder klick ihn an), solange er aus seinem Loch schaut. Am PC gehen auch die Tasten Q W E, A S D und Y X C, eine pro Loch, angeordnet wie die Löcher.",
+        "Ein brauner Maulwurf bringt 10 Punkte, ein goldener Maulwurf mit Krone 50. Goldene verstecken sich schneller, also hau sie zuerst.",
+        "Hau nicht die schlafende Schildkröte mit der Schlafmütze: Sie kostet 25 Punkte und beendet deine Combo. Lass sie einfach wieder abtauchen.",
+        "Triff Maulwürfe nacheinander für eine Combo: 5 am Stück verdoppeln deine Punkte, 10 verdreifachen sie und 20 vervierfachen sie. Entwischt ein Maulwurf, fängt die Combo von vorn an. Ein Schlag ins leere Loch kostet nichts.",
+        "Je weiter die 60 Sekunden laufen, desto schneller kommen die Maulwürfe und desto früher verschwinden sie. Am Ende gibt es Sterne für deine Punkte: Leicht hat 6 Löcher, Mittel und Schwer haben 9.",
+      ],
+      tips: [
+        "Halte Finger oder Hammer nah an der Mitte: Dann ist jedes Loch nur einen kurzen Weg entfernt.",
+        "Sind zwei Maulwürfe draußen, hau zuerst den, der früher kam. Er versteckt sich zuerst.",
+        "Schnapp dir immer zuerst den goldenen Maulwurf: Er zählt so viel wie fünf braune, mit Combo noch mehr.",
+        "Schau hin, bevor du haust, wenn etwas Grünes auftaucht. Die Schildkröte ist breiter als ein Maulwurf und trägt eine blaue Schlafmütze.",
+        "Die Combo zählt mehr als jeder einzelne Maulwurf: Bei einer 20er-Combo bringt jeder Maulwurf 40 Punkte.",
+        "Klappt es nicht? Schalte Zeig's mir ein: Hop zeigt auf den nächsten Maulwurf, bevor er rauskommt, warnt dich vor der Schildkröte und macht die Runde etwas langsamer. Runden mit Hilfe sind Training und zählen nicht als Rekord.",
+      ],
+      faq: [
+        ["Wie spielt man Hau den Maulwurf?", "Die Maulwürfe schauen kurz aus ihren Löchern, und du haust sie, bevor sie sich wieder verstecken. Jeder getroffene Maulwurf bringt Punkte. Auf GameLake dauert eine Runde 60 Sekunden, goldene Maulwürfe bringen 50 Punkte, braune 10, und die Schildkröte zu hauen kostet 25."],
+        ["Ist das Maulwurf-Spiel kostenlos?", "Ja. Es läuft kostenlos im Browser auf Handy, Tablet oder PC, ohne Download und ohne Konto."],
+        ["Wie schafft man viele Punkte?", "Mit Combos. Fünf Treffer am Stück verdoppeln die Punkte, zwanzig vervierfachen sie. Keinen Maulwurf entkommen zu lassen bringt also mehr als Tempo allein. Nimm jeden goldenen Maulwurf mit und hau nie die Schildkröte."],
+        ["Was ist bei Leicht, Mittel und Schwer anders?", "Leicht hat 6 Löcher und langsame Maulwürfe, die fast zwei Sekunden draußen bleiben. Mittel hat 9 Löcher und bis zu drei Maulwürfe gleichzeitig. Schwer hat 9 Löcher, Maulwürfe, die gegen Ende nach einer halben Sekunde verschwinden, und mehr Schildkröten."],
+        ["Kann ich mit einem Freund spielen?", "Ja. Öffne den Tab Wettlauf und schick deinem Freund den Link, oder warte auf ein schnelles Spiel. Ihr bekommt 60 Sekunden lang genau dieselben Maulwürfe im selben Moment, seht die Punkte des anderen live, und wer mehr Punkte hat, gewinnt."],
+        ["Was ist die Tagesrunde?", "Jeden Tag spielen alle dieselbe mittlere Runde, mit denselben Maulwürfen aus denselben Löchern. Spiel sie, um deine Tagesserie zu halten und Punkte zu vergleichen."],
+        ["Gibt es einen klassischen Spielautomaten-Look?", "Schalte unter dem Spiel Klassischer Look ein: Dann siehst du einen roten Spielautomaten mit leuchtend roten Ziffern für Punkte und Zeit. Die Regeln bleiben gleich."],
+      ],
+    },
   },
 };
 

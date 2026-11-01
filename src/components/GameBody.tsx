@@ -26,6 +26,7 @@ import { WordGuess } from "@/games/wordguess/WordGuess";
 import { Reversi } from "@/games/reversi/Reversi";
 import { Ludo } from "@/games/ludo/Ludo";
 import { WaterSort } from "@/games/watersort/WaterSort";
+import { WhackAMole } from "@/games/whackamole/WhackAMole";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -98,6 +99,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <Ludo locale={locale} />
       ) : game.id === "crossword" ? (
         <Crossword locale={locale} />
+      ) : game.id === "whackamole" ? (
+        <WhackAMole locale={locale} />
       ) : game.id === "wordguess" ? (
         <WordGuess locale={locale} />
       ) : (

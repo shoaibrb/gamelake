@@ -102,7 +102,7 @@ export function requestMusic() {
   if (prefs.music && unlocked) startMusic();
 }
 
-function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: number; slide?: number; delay?: number; out?: AudioNode } = {}) {
+export function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: number; slide?: number; delay?: number; out?: AudioNode } = {}) {
   const a = ready();
   if (!a) return;
   const t = a.currentTime + (opts.delay ?? 0);
@@ -119,7 +119,7 @@ function tone(freq: number, dur: number, opts: { type?: OscillatorType; vol?: nu
   osc.stop(t + dur + 0.02);
 }
 
-function noise(dur: number, opts: { from?: number; to?: number; vol?: number; delay?: number } = {}) {
+export function noise(dur: number, opts: { from?: number; to?: number; vol?: number; delay?: number } = {}) {
   const a = ready();
   if (!a) return;
   const t = a.currentTime + (opts.delay ?? 0);

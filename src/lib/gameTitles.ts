@@ -148,6 +148,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Free word search with themed puzzles. Play alone, take the Daily, or race a friend online on the same grid: first to find every word wins.",
     },
   },
+  whackamole: {
+    en: {
+      title: "Whack-a-Mole Game: Play Free Online",
+      description: "Play Whack-a-Mole free: bonk moles on a lake shore, grab golden moles, skip the sleepy turtle. 60-second rounds, a Daily and online races. No download.",
+    },
+    es: {
+      title: "Whack a Mole gratis: juego de topos online",
+      description: "Juega gratis a Golpea al topo (whack a mole): da a los topos, caza los dorados y no toques a la tortuga. Rondas de 60 s, reto diario y carreras online.",
+    },
+    pt: {
+      title: "Whack a Mole grátis: jogo da toupeira",
+      description: "Jogue Acerte a Toupeira (whack a mole): acerte as toupeiras, pegue as douradas e poupe a tartaruga. Rodadas de 60 s, desafio diário e corrida online.",
+    },
+    tr: {
+      title: "Köstebek Oyunu: Köstebek Vurma, Ücretsiz",
+      description: "Ücretsiz köstebek vurma oyunu: köstebeklere vur, altın köstebekleri kap, uykucu kaplumbağaya dokunma. 60 saniyelik turlar, günlük tur ve online yarış.",
+    },
+    fr: {
+      title: "Tape-taupe gratuit : le jeu de la taupe",
+      description: "Jouez gratuitement au tape-taupe : tapez les taupes, visez les dorées, épargnez la tortue qui dort. Manches de 60 s, défi du jour et courses en ligne.",
+    },
+    de: {
+      title: "Hau den Maulwurf: Maulwurf-Spiel kostenlos",
+      description: "Hau den Maulwurf kostenlos online: Maulwürfe hauen, goldene schnappen, die schlafende Schildkröte schonen. 60-Sekunden-Runden, Tagesrunde und Wettläufe.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {
