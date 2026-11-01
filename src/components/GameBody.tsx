@@ -28,6 +28,7 @@ import { Ludo } from "@/games/ludo/Ludo";
 import { WaterSort } from "@/games/watersort/WaterSort";
 import { SpaceRocks } from "@/games/spacerocks/SpaceRocks";
 import { MiniGolf } from "@/games/minigolf/MiniGolf";
+import { BrickBreaker } from "@/games/brickbreaker/BrickBreaker";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -106,6 +107,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <SpaceRocks locale={locale} />
       ) : game.id === "minigolf" ? (
         <MiniGolf locale={locale} />
+      ) : game.id === "brickbreaker" ? (
+        <BrickBreaker locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

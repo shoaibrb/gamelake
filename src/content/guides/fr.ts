@@ -646,6 +646,34 @@ const fr: GuideSet = {
         ["Ce mini-golf est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
       ],
     },
+    brickbreaker: {
+      intro:
+        "Jouez au casse-briques gratuitement en ligne : déplacez la bûche, renvoyez la perle et cassez tous les coquillages, pierres et blocs de glace du lac. Des niveaux faits main de Facile à Difficile, cinq bonus, des combos, un nouveau niveau du jour chaque jour et des courses aux points en ligne avec vos amis. Sans téléchargement, pensé pour le mobile.",
+      howTo: [
+        "Glissez n'importe où sur le lac pour déplacer la bûche à gauche et à droite. Sur ordinateur, bougez la souris ou utilisez les flèches.",
+        "Relâchez le doigt, cliquez ou appuyez sur Espace pour lancer la perle. L'endroit où elle touche la bûche décide de son angle : le milieu l'envoie tout droit, les bouts l'envoient sur le côté.",
+        "Cassez tous les coquillages, pierres et blocs de glace pour finir le niveau. Les coquillages cèdent en un coup, les pierres en deux et la glace en trois. Les rochers moussus ne cassent jamais : rebondissez autour.",
+        "Attrapez les bulles qui tombent des briques cassées : Longue bûche, Trois perles, Perle lente, Bûche collante et Grenouille laser. Ratée, une bulle coule dans le lac.",
+        "Si la perle passe sous la bûche, vous perdez une vie. Terminez les cinq niveaux d'une difficulté, ou le niveau du jour, avant de manquer de perles.",
+      ],
+      tips: [
+        "Visez avec les bouts de la bûche. Toucher la perle près d'un bord l'envoie en biais, c'est comme ça qu'on atteint les côtés et les trous entre les rochers.",
+        "Faites passer la perle au-dessus des briques. Quand elle rebondit entre le mur du haut et l'arrière des briques, elle en casse plein toute seule et fait un gros combo.",
+        "Le combo grandit tant que la perle casse des briques sans toucher la bûche : tous les trois briques le multiplicateur monte, jusqu'à ×5.",
+        "Ne courez pas après chaque bulle. Gardez l'œil sur la perle et n'attrapez un bonus que lorsqu'elle est haut.",
+        "La bûche collante retient la perle pour viser : déplacez la bûche, puis relâchez pour l'envoyer où vous voulez.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hop dessine où la perle va tomber, une bûche transparente où la rattraper et la ligne jusqu'à la brique visée. La perle ralentit un peu, et les parties guidées sont de l'entraînement, donc hors classement.",
+        "Activez le Look classique pour un écran d'arcade rétro avec des rangées de briques colorées, une raquette plate et une balle carrée.",
+      ],
+      faq: [
+        ["Comment jouer au casse-briques ?", "Placez la bûche sous la perle pour qu'elle rebondisse vers le haut et cassez toutes les briques. L'endroit où la perle tombe sur la bûche fixe son angle. Si elle tombe dans le lac, vous perdez une vie."],
+        ["Comment viser au casse-briques ?", "Avec la partie de la bûche où tombe la perle. Le milieu l'envoie presque tout droit ; plus on s'approche d'un bout, plus elle part de ce côté, jusqu'à environ 60 degrés."],
+        ["À quoi servent les bonus ?", "Longue bûche élargit la bûche, Trois perles divise la perle en trois, Perle lente la ralentit, Bûche collante la retient pour viser et Grenouille laser s'assoit sur la bûche et tire sur les briques."],
+        ["Le casse-briques est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
+        ["Y a-t-il un niveau du jour ?", "Oui. Un nouveau niveau du jour arrive chaque nuit à minuit. Il est le même pour tous, donc vous pouvez comparer vos scores avec vos amis et au classement."],
+        ["Puis-je jouer contre un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami et envoyez le lien. Vous avez les mêmes niveaux et les mêmes bonus pendant deux minutes et demie, et le meilleur score à la fin du temps gagne."],
+      ],
+    },
   },
 };
 

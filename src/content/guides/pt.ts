@@ -646,6 +646,34 @@ const pt: GuideSet = {
         ["Esse jogo de mini golf é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    brickbreaker: {
+      intro:
+        "Jogue Quebra-Blocos grátis online: mova o tronco, rebata a pérola e quebre todas as conchas, pedras e blocos de gelo do lago. Fases feitas à mão do Fácil ao Difícil, cinco poderes, combos, uma fase diária nova todo dia e corridas de pontos online com amigos. Sem download e feito para celular.",
+      howTo: [
+        "Arraste em qualquer lugar do lago para mover o tronco para os lados. No computador, mova o mouse ou use as setas.",
+        "Solte o dedo, clique ou aperte Espaço para lançar a pérola. O ponto do tronco onde ela bate decide o ângulo: o meio manda reto para cima, as pontas mandam para os lados.",
+        "Quebre todas as conchas, pedras e blocos de gelo para concluir a fase. Conchas quebram com um golpe, pedras com dois e gelo com três. As rochas com musgo nunca quebram: rebata em volta delas.",
+        "Pegue as bolhas que caem dos blocos quebrados: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Sapo laser. Se perder uma, ela afunda no lago.",
+        "Se a pérola passar do tronco, você perde uma vida. Conclua as cinco fases de uma dificuldade, ou a fase diária, antes de acabarem as pérolas.",
+      ],
+      tips: [
+        "Mire com as pontas do tronco. Rebater a pérola perto da borda manda ela inclinada, e é assim que você alcança os lados e os buracos entre as rochas.",
+        "Coloque a pérola acima dos blocos. Quando ela quica entre a parede de cima e o fundo dos blocos, quebra vários sozinha e faz um combo enorme.",
+        "O combo cresce enquanto a pérola quebra blocos sem tocar no tronco: a cada três blocos o multiplicador sobe, até ×5.",
+        "Não corra atrás de todas as bolhas. Olhe primeiro para a pérola e só pegue um poder quando ela estiver lá em cima.",
+        "O tronco grudento segura a pérola para você mirar: mova o tronco e solte o dedo para lançá-la onde quiser.",
+        "Aprendendo? Toque em Me ensina: o Hop desenha onde a pérola vai cair, um tronco transparente onde pegá-la e a linha até o bloco que ela vai acertar. A pérola fica um pouco mais lenta e partidas com ajuda são treino, então não entram no ranking.",
+        "Ative o Visual clássico para ver uma tela retrô de fliperama com fileiras de blocos coloridos, uma raquete reta e uma bola quadrada.",
+      ],
+      faq: [
+        ["Como se joga Quebra-Blocos?", "Mova o tronco embaixo da pérola para ela voltar para cima e quebre todos os blocos. O ponto onde a pérola cai no tronco define o ângulo. Se ela cair no lago, você perde uma vida."],
+        ["Como mirar no Quebra-Blocos?", "Use a parte do tronco onde a pérola cai. O meio manda quase reto para cima; quanto mais perto de uma ponta, mais ela vai para aquele lado, até uns 60 graus."],
+        ["O que fazem os poderes?", "Tronco longo aumenta o tronco, Três pérolas divide a pérola em três, Pérola lenta deixa ela mais devagar, Tronco grudento segura a pérola para você mirar e Sapo laser senta no tronco e dispara nos blocos."],
+        ["O Quebra-Blocos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Tem fase diária de Quebra-Blocos?", "Sim. Uma fase diária nova aparece todo dia à meia-noite. Ela é igual para todo mundo, então dá para comparar pontos com amigos e no ranking."],
+        ["Posso jogar contra um amigo?", "Sim. Escolha Corrida, depois Jogar com um amigo e envie o link. Vocês recebem as mesmas fases e os mesmos poderes por dois minutos e meio, e vence a maior pontuação quando o tempo acabar."],
+      ],
+    },
   },
 };
 

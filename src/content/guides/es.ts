@@ -647,6 +647,34 @@ const es: GuideSet = {
         ["¿Este minigolf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
       ],
     },
+    brickbreaker: {
+      intro:
+        "Juega gratis a Brick Breaker online: mueve el tronco, rebota la perla y rompe todas las conchas, piedras y bloques de hielo del lago. Niveles hechos a mano de Fácil a Difícil, cinco potenciadores, combos, un nivel diario nuevo cada día y carreras de puntos online con amigos. Sin descargas y pensado para móviles.",
+      howTo: [
+        "Arrastra en cualquier parte del lago para mover el tronco a izquierda y derecha. En el ordenador, mueve el ratón o usa las flechas.",
+        "Levanta el dedo, haz clic o pulsa Espacio para lanzar la perla. El punto del tronco donde golpea decide el ángulo: el centro la manda recta hacia arriba y los extremos hacia los lados.",
+        "Rompe todas las conchas, piedras y bloques de hielo para superar el nivel. Las conchas se rompen de un golpe, las piedras de dos y el hielo de tres. Las rocas con musgo no se rompen nunca: rebota a su alrededor.",
+        "Atrapa las burbujas que caen de los ladrillos rotos: Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso y Rana láser. Si se te escapa una, se hunde en el lago.",
+        "Si la perla cae por debajo del tronco, pierdes una vida. Supera los cinco niveles de una dificultad, o el nivel diario, antes de quedarte sin perlas.",
+      ],
+      tips: [
+        "Apunta con los extremos del tronco. Golpear la perla cerca de un borde la manda inclinada, y así llegas a los lados y a los huecos entre rocas.",
+        "Mete la perla por encima de los ladrillos. Cuando rebota entre la pared de arriba y la parte trasera de los ladrillos, rompe muchos sin esfuerzo y suma un gran combo.",
+        "El combo crece mientras la perla rompe ladrillos sin tocar el tronco: cada tres ladrillos sube el multiplicador, hasta ×5.",
+        "No persigas todas las burbujas. Vigila primero la perla y coge un potenciador solo cuando la perla esté arriba.",
+        "El tronco pegajoso atrapa la perla para que puedas apuntar: mueve el tronco y levanta el dedo para lanzarla donde quieras.",
+        "¿Aprendiendo? Pulsa Enséñame: Hop dibuja dónde caerá la perla, un tronco transparente donde atraparla y la línea hasta el ladrillo que golpeará. La perla va un poco más lenta y las partidas con ayuda son de práctica, así que no cuentan para la clasificación.",
+        "Activa el Aspecto clásico para ver una pantalla retro de recreativa con filas de ladrillos de colores, una pala plana y una bola cuadrada.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Brick Breaker?", "Mueve el tronco bajo la perla para que rebote hacia arriba y rompe todos los ladrillos. El punto donde cae la perla en el tronco fija su ángulo. Si cae al lago, pierdes una vida."],
+        ["¿Cómo se apunta en Brick Breaker?", "Con la parte del tronco donde cae la perla. El centro la manda casi recta hacia arriba; cuanto más cerca de un extremo, más se inclina hacia ese lado, hasta unos 60 grados."],
+        ["¿Qué hacen los potenciadores?", "Tronco largo ensancha el tronco, Tres perlas divide la perla en tres, Perla lenta la frena, Tronco pegajoso la atrapa para que apuntes y Rana láser se sienta en el tronco y dispara a los ladrillos."],
+        ["¿Brick Breaker es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+        ["¿Hay un nivel diario de Brick Breaker?", "Sí. Cada día a medianoche aparece un nivel diario nuevo, igual para todos los jugadores, así que puedes comparar puntos con tus amigos y en la clasificación."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
+      ],
+    },
   },
 };
 

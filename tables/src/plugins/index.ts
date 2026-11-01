@@ -12,6 +12,7 @@ import { reversi } from "./reversi";
 import { sudoku } from "./sudoku";
 import { tictactoe } from "./tictactoe";
 import { battleship } from "./battleship";
+import { brickbreaker } from "./brickbreaker";
 import { dominoes } from "./dominoes";
 import { jigsaw } from "./jigsaw";
 import type { Plugin } from "./types";
@@ -41,4 +42,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   "2048": g2048,
   spacerocks,
   minigolf,
+  brickbreaker,
 };
