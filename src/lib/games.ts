@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "spacerocks";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "spacerocks",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,23 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "spacerocks",
+    art: "spacerocks",
+    category: "arcade",
+    original: true,
+    daily: true,
+    name: { en: "Space Rocks", es: "Rocas espaciales", pt: "Rochas Espaciais", tr: "Uzay Kayaları", fr: "Rochers de l'espace", de: "Weltraumfelsen" },
+    slug: { en: "asteroid-game", es: "juego-de-naves-espaciales", pt: "jogo-de-nave", tr: "uzay-oyunu", fr: "jeu-de-vaisseau-spatial", de: "raumschiff-spiel" },
+    blurb: {
+      en: "Fly Hop's lily-pad ship and blast the space rocks.",
+      es: "Pilota la nave nenúfar de Hop y rompe las rocas espaciales.",
+      pt: "Pilote a nave de vitória-régia do Hop e quebre as rochas.",
+      tr: "Hop'un nilüfer gemisini uçur, uzay kayalarını parçala.",
+      fr: "Pilotez le vaisseau nénuphar de Hop et cassez les rochers.",
+      de: "Flieg Hops Seerosen-Schiff und knack die Weltraumfelsen.",
     },
   },
 ];

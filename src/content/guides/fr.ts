@@ -591,6 +591,33 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    spacerocks: {
+      intro:
+        "Rochers de l'espace est un jeu de vaisseau spatial gratuit : pilotez le petit vaisseau nénuphar de Hop dans un ciel étoilé au-dessus de la mare et cassez les rochers avant qu'ils ne vous percutent. Les gros rochers se brisent en moyens, les moyens en petits, et des soucoupes arrivent pour riposter. Jouez sur mobile ou sur ordinateur, tentez la vague du jour ou affrontez un ami en ligne.",
+      howTo: [
+        "Tournez avec les flèches gauche et droite (ou A et D), volez avec la flèche du haut (ou W) et tirez avec Espace. Sur mobile, choisissez Viser (touchez le ciel là où tirer, Hop se tourne et tire tout seul) ou Manette (tourner et voler à gauche, Tirer à droite).",
+        "Le vaisseau continue de glisser quand vous lâchez Voler, comme dans l'espace. Pour ralentir, faites demi-tour et volez dans l'autre sens.",
+        "Tout passe d'un bord à l'autre : sortez d'un côté et vous revenez par le côté opposé. Les rochers et les tirs aussi.",
+        "Un gros rocher rapporte 20 points et se coupe en deux, un moyen 50, un petit 100. Une grosse soucoupe vaut 200 points, une petite 1 000.",
+        "Cassez tous les rochers pour finir la vague ; la suivante en a plus, et des plus rapides. Vous gagnez un vaisseau tous les 10 000 points (tous les 5 000 en Facile). Quand votre dernier vaisseau est touché, la partie est finie.",
+      ],
+      tips: [
+        "Restez près du centre et laissez venir les rochers : on perd surtout des vaisseaux en fonçant dans la foule.",
+        "Cassez les gros rochers un par un. Tout casser d'un coup remplit le ciel de petits morceaux rapides.",
+        "Tirez sur les soucoupes dès qu'elles apparaissent. Elles ripostent, et la petite vous vise.",
+        "Vos tirs passent aussi d'un bord à l'autre : vous pouvez toucher un rocher de l'autre côté du ciel.",
+        "Bloqué ? Activez Apprends-moi : Hop entoure le rocher à surveiller et trace des pointillés jusqu'à l'endroit où tirer. Les parties guidées sont de l'entraînement et ne comptent pas comme record.",
+        "Pour affronter quelqu'un en ligne, ouvrez l'onglet Course. Vous avez les mêmes rochers pendant 3 minutes, et le meilleur score gagne.",
+      ],
+      faq: [
+        ["Comment jouer sur mobile ?", "Choisissez Viser ou Manette sous le ciel. Avec Viser, touchez là où tirer et le vaisseau se tourne et tire tout seul ; maintenez Voler pour avancer. Avec Manette, vous avez les boutons tourner et voler à gauche et Tirer à droite."],
+        ["Rochers de l'espace est-il gratuit ?", "Oui. Il est gratuit dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
+        ["Est-ce le jeu d'arcade original ?", "Non. Rochers de l'espace est un jeu GameLake dans l'esprit du classique d'arcade de 1979 Asteroids, avec des règles proches : inertie, bords qui se rejoignent, rochers qui se brisent, soucoupes et vaisseaux bonus. Activez le Look classique pour des traits blancs sur écran noir."],
+        ["Combien de points vaut chaque rocher ?", "Gros 20, moyen 50 et petit 100. Les soucoupes valent 200 (grande) ou 1 000 (petite)."],
+        ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Facile donne 5 vaisseaux, des rochers plus lents, des soucoupes calmes et une zone d'impact plus petite. Moyen se joue comme en arcade. Difficile commence avec plus de rochers, plus rapides, et de petites soucoupes précises dès la vague 2."],
+        ["Qu'est-ce que la vague du jour ?", "Chaque jour, tout le monde joue la même partie en Moyen, avec les mêmes rochers à chaque vague. Jouez-la pour garder votre série et comparer les scores."],
+      ],
+    },
   },
 };
 

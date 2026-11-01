@@ -480,7 +480,34 @@ export type DiagramSpec =
   | CheckersDiagram
   | BubbleDiagram
   | BlocksDiagram
-  | JigsawDiagram;
+  | JigsawDiagram
+  | SpaceRocksDiagram;
+
+type Pt = [number, number];
+/**
+ * Space Rocks sky, in the game's own 1000 × 1000 world units (x right, y down), which wraps
+ * at every edge. Draw the whole sky or a `window` of it.
+ */
+export type SpaceRocksDiagram = {
+  kind: "spacerocks";
+  /** Part of the sky to show: [x, y, width, height]. Default: all of it. */
+  window?: [number, number, number, number];
+  /** Hop's ship: where it is and which way it points, in degrees (0 = right, −90 = up). */
+  ship?: { at: Pt; heading: number; thrust?: boolean };
+  /** Rocks by size (3 big, 2 medium, 1 small). `v` draws a motion arrow to `at + v`; `ring` circles it; `label` is drawn beside it (numbers only, e.g. points). */
+  rocks?: { at: Pt; size: 1 | 2 | 3; v?: Pt; ring?: "lime" | "orange"; label?: string }[];
+  saucer?: { at: Pt; small?: boolean };
+  /** Shots in flight. */
+  shots?: Pt[];
+  /** Dashed lime lines, e.g. from the ship to where a shot meets a rock. */
+  lines?: [Pt, Pt][];
+  /** Arrows, e.g. the ship drifting or a path through an edge. */
+  arrows?: { from: Pt; to: Pt; color?: "lime" | "orange" | "cream" }[];
+  /** Dashed border: the edges wrap around. */
+  wrap?: boolean;
+  /** Draw in the game's Classic look (white vector lines on black). */
+  classic?: boolean;
+};
 
 export type Block =
   | { type: "p"; text: string }

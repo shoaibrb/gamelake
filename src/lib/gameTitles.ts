@@ -148,6 +148,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Free word search with themed puzzles. Play alone, take the Daily, or race a friend online on the same grid: first to find every word wins.",
     },
   },
+  spacerocks: {
+    en: {
+      title: "Space Rocks: Free Asteroid Game Online",
+      description: "Fly a lily-pad spaceship, blast space rocks that split in two and dodge saucers. A free asteroid shooter for phone and computer, with a Daily and races.",
+    },
+    es: {
+      title: "Juego de naves espaciales gratis: Rocas",
+      description: "Pilota una nave, rompe las rocas espaciales que se parten en dos y esquiva los platillos. Juego de naves gratis para móvil y PC, sin descargas.",
+    },
+    pt: {
+      title: "Jogo de nave grátis: Rochas Espaciais",
+      description: "Pilote uma nave, quebre as rochas espaciais que se partem em duas e desvie dos discos voadores. Jogo de nave grátis no celular e no PC, sem download.",
+    },
+    tr: {
+      title: "Uzay oyunu: Uzay Kayaları, ücretsiz",
+      description: "Uzay gemini uçur, ikiye bölünen kayaları parçala, uçan dairelerden kaç. Telefonda ve bilgisayarda ücretsiz uzay oyunu, indirme yok.",
+    },
+    fr: {
+      title: "Jeu de vaisseau spatial gratuit en ligne",
+      description: "Pilotez un vaisseau, cassez les rochers de l'espace qui se brisent en deux et évitez les soucoupes. Jeu de vaisseau gratuit sur mobile et PC.",
+    },
+    de: {
+      title: "Raumschiff-Spiel kostenlos: Weltraumfelsen",
+      description: "Flieg ein Raumschiff, zerschieß Weltraumfelsen, die in zwei Teile zerbrechen, und weich Untertassen aus. Kostenlos am Handy und PC, ohne Download.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {
