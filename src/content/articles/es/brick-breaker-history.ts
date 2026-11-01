@@ -66,7 +66,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Cómo se repartió el dinero se convirtió en una anécdota famosa: Wozniak contó más tarde que recibió 350 dólares y que creía que la cantidad acordada era de 700. Poco después, en abril de 1976, los dos Steves fundaron Apple.",
+          text: "Cómo se repartió el dinero se convirtió en una anécdota famosa: Wozniak contó más tarde que recibió 350 dólares y que creía que la cantidad acordada era de 700. En abril de 1976, unas semanas antes de que saliera el juego, los dos Steves fundaron Apple.",
         },
       ],
     },
