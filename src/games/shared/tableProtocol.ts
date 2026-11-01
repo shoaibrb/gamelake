@@ -54,6 +54,7 @@ export const TABLE_GAMES = {
   whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
+  mancala: { kind: "turn", seats: { min: 2, max: 2 } },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

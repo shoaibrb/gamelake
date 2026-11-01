@@ -77,6 +77,8 @@ import dinoTips from "./en/dinosaur-game-high-score-tips";
 import pingPongHowToPlay from "./en/how-to-play-ping-pong";
 import pingPongTips from "./en/ping-pong-tips";
 import pingPongVsTableTennis from "./en/ping-pong-vs-table-tennis";
+import mancalaHowToPlay from "./en/how-to-play-mancala";
+import mancalaStrategy from "./en/mancala-strategy";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -159,6 +161,8 @@ export const articles: Article[] = [
   pingPongHowToPlay,
   pingPongTips,
   pingPongVsTableTennis,
+  mancalaHowToPlay,
+  mancalaStrategy,
 ];
 
 export const guidesPath = "/guides/";

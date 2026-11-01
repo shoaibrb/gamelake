@@ -812,6 +812,36 @@ const pt: GuideSet = {
         ["Este jogo de ping pong é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
+    mancala: {
+      intro:
+        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o sapo Hop no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
+      howTo: [
+        "O tabuleiro tem duas fileiras de seis covas com quatro pedras em cada e um depósito em cada ponta. Suas covas são a fileira de baixo e seu depósito é o da direita.",
+        "Toque numa das suas covas para pegar todas as pedras dela. Elas são semeadas uma a uma nas covas seguintes: para a direita na sua fileira, no seu depósito e depois pela fileira de cima. O depósito do adversário é pulado.",
+        "Se a última pedra cair no seu depósito, você joga de novo.",
+        "Se a última pedra cair numa cova vazia do seu lado e a cova da frente tiver pedras, você captura todas elas, mais a sua, direto para o seu depósito.",
+        "Quando uma fileira fica vazia, o jogo acaba e cada jogador soma ao depósito as pedras que ainda estão do seu lado. Vence quem tiver mais pedras.",
+      ],
+      tips: [
+        "Procure primeiro as jogadas extras. Uma cova dá outra jogada quando o número de pedras é igual à distância até o depósito: 1 pedra na cova colada ao depósito, 2 na anterior, e assim por diante.",
+        "Jogue logo a cova mais perto do seu depósito quando ela estiver pronta. Mexer primeiro nas covas distantes pode pôr uma pedra a mais nela e estragar a jogada extra.",
+        "Fique de olho nas suas covas vazias. Uma cova vazia com uma cova cheia na frente é uma captura esperando por você, e o mesmo vale para o adversário.",
+        "Não deixe um montão de frente para uma cova vazia do adversário. Mova as pedras ou coloque uma pedra na cova vazia dele para bloquear a captura.",
+        "Guarde algumas pedras do seu lado no fim. Quando uma fileira esvazia, as pedras restantes vão para o dono, então uma fileira cheia no final vale pontos.",
+        "Travou? Toque em Me ensina: o Hop acende a melhor cova e explica o porquê, seja jogada extra, captura ou uma cova para proteger. Partidas com ajuda contam como treino.",
+        "Ative o visual clássico para jogar num tabuleiro de madeira escura com pedras de vidro.",
+      ],
+      faq: [
+        ["Como se joga Mancala?", "Na sua vez, pegue todas as pedras de uma das suas seis covas e semeie uma a uma nas covas seguintes, no sentido anti-horário, passando pelo seu depósito mas não pelo do adversário. Se a última cair no seu depósito, jogue de novo; se cair numa cova vazia sua, capture as pedras da frente. O jogo acaba quando um lado fica vazio e vence quem tiver mais pedras."],
+        ["Como ganhar no Mancala?", "Encadeie jogadas extras com as covas que terminam exatamente no seu depósito, prepare capturas com as suas covas vazias e proteja seus montes das covas vazias do adversário. O botão Me ensina mostra a melhor jogada e o motivo."],
+        ["O que acontece quando a última pedra cai numa cova vazia?", "Se a cova for sua e a da frente tiver pedras, você captura essas pedras e a sua para o depósito. Se a da frente estiver vazia, ou se a cova vazia for do adversário, nada acontece e sua vez termina."],
+        ["Quais são as regras deste Mancala?", "As regras comuns do Kalah: 6 covas por lado, 4 pedras em cada, jogada extra ao terminar no seu depósito, capturas a partir das suas covas vazias e, no fim, as pedras que sobram vão para o depósito do dono."],
+        ["O que é o desafio diário de Mancala?", "Todo dia todos recebem a mesma posição de final de jogo. Você começa e o Hop joga perfeitamente, mas sempre existe um jeito de vencer. Resolva para manter sua sequência diária; tente quantas vezes quiser."],
+        ["Posso jogar Mancala online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link. Seu amigo abre e a partida começa; a mesa confere cada jogada. A partida rápida encontra um adversário aleatório e, se ninguém aparecer em 20 segundos, o Hop ocupa o lugar."],
+        ["Qual é a força do Hop?", "No fácil o Hop escolhe muitas vezes uma cova ao acaso, ótimo para crianças. No médio ele olha três jogadas à frente e no difícil cerca de onze."],
+        ["O Mancala é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

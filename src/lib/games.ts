@@ -32,7 +32,8 @@ export type GameArt =
   | "whackamole"
   | "airhockey"
   | "dinorun"
-  | "pingpong";
+  | "pingpong"
+  | "mancala";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -49,6 +50,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "airhockey",
   "dinorun",
   "pingpong",
+  "mancala",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -591,6 +593,22 @@ export const games: Game[] = [
       tr: "Gölde yüzen bir masada Hop'la ralli yap.",
       fr: "Échangez avec Hop sur une table qui flotte sur le lac.",
       de: "Ballwechsel mit Hop an einem Tisch, der auf dem See schwimmt.",
+    },
+  },
+  {
+    id: "mancala",
+    art: "mancala",
+    category: "board",
+    daily: true,
+    name: { en: "Mancala", es: "Mancala", pt: "Mancala", tr: "Mangala", fr: "Mancala", de: "Kalaha" },
+    slug: { en: "mancala", es: "mancala", pt: "mancala", tr: "mangala", fr: "mancala", de: "kalaha-spiel" },
+    blurb: {
+      en: "Sow pearls round the board, win extra turns, capture.",
+      es: "Siembra perlas, gana turnos extra y captura.",
+      pt: "Semeie pérolas, ganhe jogadas extras e capture.",
+      tr: "Taşları dağıt, ekstra hamle kazan, taş topla.",
+      fr: "Semez les perles, rejouez et capturez.",
+      de: "Perlen verteilen, Extrazüge holen, Steine erbeuten.",
     },
   },
 ];

@@ -18,6 +18,8 @@ export type DiagramStrings = {
     kingOnly: string;
   };
   checkers: { top: string; bottom: string };
+  /** Mancala store labels (yours on the right, Hop's on the left). */
+  mancala: { you: string; foe: string };
   jigsaw: {
     corner: string;
     cornerSub: string;
@@ -47,6 +49,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "empty",
       kingOnly: "Only a King (or a run from a King)",
     },
+    mancala: { you: "Your store", foe: "Hop's store" },
     checkers: {
       top: "Wood (Hop) moves down the board",
       bottom: "Green (you) moves up and goes first",
@@ -91,6 +94,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vacía",
       kingOnly: "Solo un rey (o serie desde un rey)",
     },
+    mancala: { you: "Tu almacén", foe: "Almacén de Hop" },
     checkers: {
       top: "Madera (Hop) baja por el tablero",
       bottom: "Verde (tú) sube y sale primero",
@@ -135,6 +139,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vazia",
       kingOnly: "Só um Rei (ou sequência do Rei)",
     },
+    mancala: { you: "Seu depósito", foe: "Depósito do Hop" },
     checkers: {
       top: "Madeira (Hop) desce o tabuleiro",
       bottom: "Verde (você) sobe e começa",
@@ -179,6 +184,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "boş",
       kingOnly: "Yalnızca Papaz (veya Papazlı dizi)",
     },
+    mancala: { you: "Senin hazinen", foe: "Hop'un hazinesi" },
     checkers: {
       top: "Ahşap (Hop) aşağı doğru ilerler",
       bottom: "Yeşil (sen) yukarı çıkar, önce oynar",
@@ -223,6 +229,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vide",
       kingOnly: "Un Roi seulement (ou sa suite)",
     },
+    mancala: { you: "Votre grenier", foe: "Grenier de Hop" },
     checkers: {
       top: "Bois (Hop) descend le plateau",
       bottom: "Vert (vous) monte et commence",
@@ -267,6 +274,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "leer",
       kingOnly: "Nur König (oder Folge ab König)",
     },
+    mancala: { you: "Dein Speicher", foe: "Hops Speicher" },
     checkers: {
       top: "Holz (Hop) zieht nach unten",
       bottom: "Grün (du) zieht nach oben und beginnt",

@@ -812,6 +812,36 @@ const de: GuideSet = {
         ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    mancala: {
+      intro:
+        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hop den Frosch auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
+      howTo: [
+        "Das Brett hat zwei Reihen mit je sechs Mulden und vier Steinen darin, dazu an jedem Ende einen Speicher (die Kalaha). Deine Mulden sind die untere Reihe, dein Speicher ist der rechte.",
+        "Tippe auf eine deiner Mulden, um alle Steine darin aufzunehmen. Sie werden einzeln in die folgenden Mulden verteilt: nach rechts durch deine Reihe, in deinen Speicher und weiter durch die obere Reihe. Den Speicher des Gegners überspringst du.",
+        "Landet der letzte Stein in deinem Speicher, bist du nochmal dran.",
+        "Landet der letzte Stein in einer leeren Mulde auf deiner Seite und liegen in der gegenüberliegenden Mulde Steine, erbeutest du sie alle samt deinem Stein und legst sie in deinen Speicher.",
+        "Ist eine Reihe leer, endet das Spiel und jeder legt die Steine auf seiner Seite in seinen Speicher. Wer die meisten Steine hat, gewinnt.",
+      ],
+      tips: [
+        "Such zuerst nach Extrazügen. Eine Mulde endet im Speicher, wenn ihre Steinzahl ihrem Abstand zum Speicher entspricht: 1 Stein in der Mulde direkt am Speicher, 2 in der davor und so weiter.",
+        "Spiel die Mulde am nächsten zu deinem Speicher früh, wenn sie passt. Ziehst du zuerst die fernen Mulden, bekommt sie vielleicht einen Stein zu viel und der Extrazug ist weg.",
+        "Behalte deine leeren Mulden im Blick. Eine leere Mulde gegenüber einer vollen ist eine Beute, die auf dich wartet, und das gilt auch für deinen Gegner.",
+        "Lass keinen großen Haufen gegenüber einer leeren Mulde des Gegners liegen. Zieh ihn weg oder leg einen Stein in die leere Mulde, damit nichts erbeutet werden kann.",
+        "Halte gegen Ende Steine auf deiner Seite. Wenn eine Reihe leer ist, gehören die übrigen Steine ihrem Besitzer, eine volle Reihe am Schluss bringt also Punkte.",
+        "Nicht weiter? Drück auf Zeig's mir: Hop leuchtet die beste Mulde an und sagt, warum: Extrazug, Beute oder eine Mulde, die du schützen solltest. Spiele mit Hilfe zählen als Training.",
+        "Schalte den klassischen Look ein für ein dunkles Holzbrett mit Glassteinen.",
+      ],
+      faq: [
+        ["Wie spielt man Kalaha?", "Wenn du dran bist, nimmst du alle Steine aus einer deiner sechs Mulden und verteilst sie einzeln gegen den Uhrzeigersinn auf die folgenden Mulden, auch in deinen Speicher, aber nicht in den des Gegners. Endet der letzte Stein in deinem Speicher, ziehst du nochmal; endet er in deiner leeren Mulde, erbeutest du die Steine gegenüber. Ist eine Seite leer, endet das Spiel und die meisten Steine gewinnen."],
+        ["Wie gewinnt man Kalaha?", "Hänge Extrazüge aneinander, indem du Mulden spielst, die genau in deinem Speicher enden, bereite mit leeren Mulden Beutezüge vor und schütze deine großen Haufen vor den leeren Mulden des Gegners. Zeig's mir zeigt dir den besten Zug und den Grund."],
+        ["Was passiert, wenn der letzte Stein in einer leeren Mulde landet?", "Ist es deine Mulde und liegen gegenüber Steine, erbeutest du diese Steine und deinen eigenen für deinen Speicher. Ist die Mulde gegenüber leer oder gehört die leere Mulde dem Gegner, passiert nichts und dein Zug ist vorbei."],
+        ["Ist Kalaha dasselbe wie Mancala?", "Mancala ist der Name für eine ganze Familie solcher Spiele. Kalaha ist die Variante mit Speichern an beiden Enden, Extrazügen und Beute aus leeren Mulden. Genau diese Regeln mit 6 Mulden und 4 Steinen gelten hier."],
+        ["Was ist das Kalaha-Tagesrätsel?", "Jeden Tag bekommen alle dieselbe Endspielstellung. Du ziehst zuerst und Hop spielt perfekt, aber es gibt immer einen Weg zum Sieg. Löse es, um deine Tagesserie zu halten; du kannst es so oft versuchen, wie du willst."],
+        ["Kann ich Kalaha online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Dein Freund öffnet ihn und das Spiel beginnt; der Tisch prüft jeden Zug. Schnelles Spiel sucht dir einen zufälligen Gegner, und wenn in 20 Sekunden niemand kommt, übernimmt Hop den Platz."],
+        ["Wie stark ist Hop?", "Auf Leicht wählt Hop oft eine zufällige Mulde, ideal für Kinder. Auf Mittel schaut er drei Züge voraus, auf Schwer etwa elf."],
+        ["Ist Kalaha kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

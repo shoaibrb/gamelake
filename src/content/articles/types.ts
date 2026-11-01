@@ -570,7 +570,30 @@ export type DiagramSpec =
   | WhackAMoleDiagram
   | AirHockeyDiagram
   | DinoRunDiagram
-  | PingPongDiagram;
+  | PingPongDiagram
+  | MancalaDiagram;
+
+/**
+ * Mancala board in the game's own order: `board[0..5]` are your pits (bottom row, left to right),
+ * `board[6]` your store (right), `board[7..12]` Hop's pits (top row, right to left), `board[13]` Hop's
+ * store (left). With `sow`, that pit is sown with the game's engine: every pit that gets a stone shows
+ * the order it got it (1, 2, 3…), an arrow runs from the pit to where the last stone lands, and a
+ * capture is drawn as an orange arrow into your store. `after` draws the board after the move.
+ */
+export type MancalaDiagram = {
+  kind: "mancala";
+  board: number[];
+  sow?: number;
+  /** Which side sows `sow` (default 0, you). */
+  side?: 0 | 1;
+  after?: boolean;
+  /** Pits to ring in lime (good) and orange (danger). */
+  good?: number[];
+  bad?: number[];
+  /** Small labels next to pits, e.g. how many stones each needs for an extra turn. */
+  labels?: Record<number, string>;
+  maxWidth?: number;
+};
 
 /**
  * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hop's at the

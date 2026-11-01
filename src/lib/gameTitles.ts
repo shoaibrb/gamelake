@@ -252,6 +252,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Über Schilf springen, unter Libellen ducken und so weit laufen wie möglich. Kostenloses Dino-Spiel für Handy und PC, mit klassischem Pixel-Look.",
     },
   },
+  mancala: {
+    en: {
+      title: "Mancala Online Free: Play a Friend or Hop",
+      description: "Play Mancala free online: sow stones, land in your store for extra turns and capture. Beat Hop from Easy to Hard, play a friend or try the Daily puzzle.",
+    },
+    es: {
+      title: "Mancala online gratis: juega con amigos",
+      description: "Juega al Mancala gratis: siembra piedras, gana turnos extra y captura. Contra Hop de fácil a difícil, con un amigo online o en el puzle diario.",
+    },
+    pt: {
+      title: "Mancala online grátis: jogue com amigos",
+      description: "Jogue Mancala grátis: semeie as pedras, ganhe jogadas extras e capture. Contra o Hop do fácil ao difícil, com um amigo online ou no desafio diário.",
+    },
+    tr: {
+      title: "Mangala Oyunu: Online Mangala Oyna, Ücretsiz",
+      description: "Mangala oyna: taşları dağıt, hazinene düşürüp bir daha oyna, rakibin taşlarını topla. Hop'a karşı, arkadaşınla online ya da günlük bulmacada. Ücretsiz.",
+    },
+    fr: {
+      title: "Mancala en ligne gratuit : jouez avec un ami",
+      description: "Jouez au mancala, cousin de l'awalé : semez, rejouez en finissant dans votre grenier et capturez. Contre Hop, un ami en ligne ou le défi du jour.",
+    },
+    de: {
+      title: "Kalaha Spiel: kostenlos online spielen",
+      description: "Kalaha kostenlos online: Steine verteilen, im eigenen Speicher landen und nochmal ziehen, erbeuten. Gegen Hop, mit Freunden online oder im Tagesrätsel.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {
