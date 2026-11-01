@@ -55,6 +55,11 @@ Server (`tables/src/plugins/<id>.ts`, registered in `plugins/index.ts`):
 - Races implement `RacePlugin` (see `crossword.ts`): `setup` returns `pub` (what every player gets) and
   `secret` (answers that never leave the server). `act` handles a player's message and returns progress,
   a score, `done` (finished) or `out` (knocked out), and an optional private `reply`.
+- Real-time games implement `LivePlugin` (see `pingpong.ts`): the table runs `tick` `hz` times a second
+  while the round is on and sends each seat `snap` as a `live` message; player `live` messages go to
+  `input` and are never saved or broadcast on their own (state is saved only when `tick` says something
+  changed, e.g. a point). The browser gets them through `useTable({ onLive })`. Ping Pong's referee and
+  its lag handling are in `src/games/pingpong/live.ts`.
 - Add the game's meta to `TABLE_GAMES` in `src/games/shared/tableProtocol.ts`.
 
 Browser (see `Connect4.tsx` for a turn game, `Crossword.tsx` for a race):

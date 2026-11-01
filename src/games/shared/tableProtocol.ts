@@ -8,9 +8,11 @@
  *    on the server; each seat gets its own view.
  *  - "race": everyone gets the same puzzle or deal at the same moment. "first" races end when the
  *    first player finishes; "score" races run on a clock and the best score wins.
+ *  - "live": a real-time game (Ping Pong). The table runs the game on a clock (`hz` times a second),
+ *    sends each player a small "live" message every tick and judges every touch itself.
  */
 
-export type TableKind = "turn" | "race";
+export type TableKind = "turn" | "race" | "live";
 export type GameMeta = {
   kind: TableKind;
   /** Seats at the table. A table is created for `seats` players (Ludo can be 2–4). */
@@ -47,6 +49,7 @@ export const TABLE_GAMES = {
   spacerocks: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   minigolf: { kind: "race", seats: { min: 2, max: 4 }, race: "score", duration: 480 },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
+  pingpong: { kind: "live", seats: { min: 2, max: 2 } },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
@@ -127,14 +130,18 @@ export type ClientMsg =
   | { t: "start" }
   | { t: "emote"; id: number }
   | { t: "rematch" }
-  | { t: "leave" };
+  | { t: "leave" }
+  /** Live games: input for the game's clock (paddle positions, clock sync). */
+  | { t: "live"; d: unknown };
 
 export type ServerMsg =
   | { t: "state"; view: TableView }
   | { t: "emote"; seat: number; id: number }
   /** A reply meant only for this player (e.g. "3 letters are wrong", Word Guess marks). */
   | { t: "reply"; d: unknown }
-  | { t: "error"; error: "full" | "gone" | "bad" };
+  | { t: "error"; error: "full" | "gone" | "bad" }
+  /** Live games: the game's state at this tick (or a clock-sync answer). */
+  | { t: "live"; d: unknown };
 
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export function newCode(): string {

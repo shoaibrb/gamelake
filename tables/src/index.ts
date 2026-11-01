@@ -23,7 +23,7 @@ import {
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { PLUGINS } from "./plugins";
-import type { RacePlugin, TurnPlugin } from "./plugins/types";
+import type { LivePlugin, RacePlugin, TurnPlugin } from "./plugins/types";
 
 export interface Env {
   TABLE: DurableObjectNamespace<Table>;
@@ -87,6 +87,8 @@ const rand = () => Math.random();
 export class Table extends DurableObject<Env> {
   private s: State | null = null;
   private lastEmote = new Map<string, number>();
+  /** Live games: the game clock, running while a round is on. */
+  private liveTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -95,7 +97,11 @@ export class Table extends DurableObject<Env> {
   }
 
   private async load(): Promise<State | null> {
-    if (!this.s) this.s = (await this.ctx.storage.get<State>("s")) ?? null;
+    if (!this.s) {
+      this.s = (await this.ctx.storage.get<State>("s")) ?? null;
+      // woken up mid-round (a restart): the live game carries on from its last saved point
+      if (this.s?.status === "playing" && metaOf(this.s.game).kind === "live") this.startLive();
+    }
     return this.s;
   }
   private async save() {
@@ -108,6 +114,41 @@ export class Table extends DurableObject<Env> {
   }
   private racePlugin(s: State) {
     return PLUGINS[s.game] as RacePlugin<unknown, unknown>;
+  }
+  private livePlugin(s: State) {
+    return PLUGINS[s.game] as LivePlugin<unknown>;
+  }
+
+  /** Live games: tick the game and send every seat its snapshot, until the round ends. */
+  private startLive() {
+    if (this.liveTimer) clearInterval(this.liveTimer);
+    const s0 = this.s;
+    if (!s0) return;
+    const plug = this.livePlugin(s0);
+    this.liveTimer = setInterval(() => {
+      const s = this.s;
+      if (!s || s.status !== "playing" || metaOf(s.game).kind !== "live" || s.g === null) {
+        if (this.liveTimer) clearInterval(this.liveTimer);
+        this.liveTimer = null;
+        return;
+      }
+      const now = Date.now();
+      const changed = plug.tick(s.g, now, rand);
+      for (const ws of this.ctx.getWebSockets()) {
+        const seat = s.seats.findIndex((p) => p?.uid === this.ctx.getTags(ws)[0]);
+        if (seat < 0) continue;
+        try {
+          ws.send(JSON.stringify({ t: "live", d: plug.snap(s.g, seat, now) } satisfies ServerMsg));
+        } catch {
+          /* socket went away */
+        }
+      }
+      if (!changed) return;
+      const res = plug.result(s.g);
+      if (res) this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
+      void this.save();
+      this.broadcast();
+    }, 1000 / plug.hz);
   }
 
   async fetch(req: Request): Promise<Response> {
@@ -219,6 +260,10 @@ export class Table extends DurableObject<Env> {
       s.g = this.turnPlugin(s).init(s.size, rand, s.round);
       s.race = null;
       this.afterTurn(s);
+    } else if (meta.kind === "live") {
+      s.g = this.livePlugin(s).init(s.size, rand, s.round, Date.now());
+      s.race = null;
+      this.startLive();
     } else {
       const plug = this.racePlugin(s);
       const { pub, secret } = plug.setup(s.locale, rand);
@@ -332,6 +377,13 @@ export class Table extends DurableObject<Env> {
     const meta = metaOf(s.game);
 
     switch (m.t) {
+      case "live": {
+        // many times a second: answered straight away, never saved or broadcast on its own
+        if (meta.kind !== "live" || s.status !== "playing" || s.g === null) return;
+        const reply = this.livePlugin(s).input(s.g, seat, m.d, Date.now());
+        if (reply) send({ t: "live", d: reply });
+        return;
+      }
       case "move": {
         if (meta.kind !== "turn" || s.status !== "playing") return;
         const plug = this.turnPlugin(s);
@@ -549,6 +601,7 @@ export class Table extends DurableObject<Env> {
       v.turnEnds = s.turnEnds;
       v.g = plug.view(s.g, you);
     }
+    if (meta.kind === "live" && s.round > 0 && s.g !== null) v.g = this.livePlugin(s).view(s.g, you);
     if (meta.kind === "race" && s.race) {
       const r = s.race;
       const plug = this.racePlugin(s);

@@ -49,9 +49,11 @@ type Opts = {
   onEmote?: (seat: number, id: number) => void;
   /** A private reply from the table (e.g. how many letters are wrong, Word Guess marks). */
   onReply?: (d: unknown) => void;
+  /** Live games: the table's tick messages (many a second; don't set React state on each). */
+  onLive?: (d: unknown) => void;
 };
 
-export function useTable({ game, locale, onNoOpponent, onEmote, onReply }: Opts) {
+export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive }: Opts) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const [phase, setPhase] = useState<TablePhase>("idle");
   const [view, setView] = useState<TableView | null>(null);
@@ -70,8 +72,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply }: Opts)
   const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const waitTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const quick = useRef(false);
-  const cb = useRef({ onNoOpponent, onEmote, onReply });
-  cb.current = { onNoOpponent, onEmote, onReply };
+  const cb = useRef({ onNoOpponent, onEmote, onReply, onLive });
+  cb.current = { onNoOpponent, onEmote, onReply, onLive };
 
   useEffect(() => {
     let off = false;
@@ -140,6 +142,10 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply }: Opts)
         try {
           m = JSON.parse(e.data as string) as ServerMsg;
         } catch {
+          return;
+        }
+        if (m.t === "live") {
+          cb.current.onLive?.(m.d);
           return;
         }
         if (m.t === "state") {

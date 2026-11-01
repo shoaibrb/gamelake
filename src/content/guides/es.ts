@@ -675,6 +675,34 @@ const es: GuideSet = {
         ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
       ],
     },
+    pingpong: {
+      intro:
+        "Juega al ping pong gratis online contra Hop la rana en una mesa que flota en el lago. Mueve la paleta, da ángulo con el borde, desliza para darle efecto y gana el peloteo mientras la bola se acelera. Gana quien llegue a 11 con dos puntos de ventaja. Elige Fácil, Medio o Difícil, juega 2 jugadores en el mismo móvil o teclado, o juega en línea con un amigo en tiempo real.",
+      howTo: [
+        "Arrastra en cualquier parte de la mesa para mover la paleta. En el ordenador, usa el ratón, W/S o las flechas.",
+        "Devuelve la bola más allá de la paleta de Hop. El punto donde toca la paleta marca el ángulo: el centro la manda recta y los bordes, hacia los lados.",
+        "Mueve la paleta al golpear para darle efecto: la bola se curva en el camino. El peloteo se acelera con cada golpe.",
+        "Si la bola pasa una paleta, el otro jugador gana el punto. El saque cambia cada dos puntos, y desde el 10–10, en cada punto.",
+        "Gana quien llegue a 11, pero hacen falta dos puntos de ventaja. Elige Fácil, Medio o Difícil, 2 jugadores en un dispositivo, o En línea.",
+      ],
+      tips: [
+        "Fíjate en los bordes laterales: la bola rebota con el mismo ángulo, así que ve a donde volverá, no a donde apunta ahora.",
+        "Usa los bordes de la paleta. Una bola con mucho ángulo es mucho más difícil de alcanzar para Hop que una devuelta por el centro.",
+        "Apunta lejos de Hop. Si su paleta está a la izquierda, manda la bola al lado derecho de la mesa.",
+        "Después de cada golpe, vuelve hacia el centro. Desde ahí llegas a cualquier lado.",
+        "En los peloteos largos la bola no para de acelerar, así que muévete en cuanto Hop golpee.",
+        "¿Aprendiendo? Pulsa Enséñame: Hop dibuja el camino de la bola, un punto que brilla donde llegará y una paleta fantasma donde debe ir la tuya, con una frase que explica por qué. El juego va un poco más lento y las partidas guiadas son práctica: no cuentan como victorias.",
+        "Activa el Aspecto clásico para ver una pantalla arcade en blanco y negro, con paletas cuadradas, bola cuadrada y números pixelados.",
+      ],
+      faq: [
+        ["¿Cómo se juega al ping pong online?", "Mueve la paleta para que la bola rebote y pase la del rival. En el móvil arrastra; en el ordenador usa el ratón, W/S o las flechas. Ganas un punto cada vez que la bola pasa la otra paleta; gana quien llegue a 11 con dos de ventaja."],
+        ["¿Cómo se le da efecto a la bola?", "Mueve la paleta de lado justo cuando golpea la bola. Cuanto más rápido deslices, más se curva la bola."],
+        ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores: en el móvil, el jugador 1 arrastra en la mitad de abajo y el jugador 2 en la de arriba. En el ordenador la mesa se pone de lado y el jugador 1 usa W y S, y el jugador 2 las flechas."],
+        ["¿Puedo jugar al ping pong online con un amigo?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Los dos jugáis a la vez, cada uno en su pantalla; la mesa lleva el marcador y decide cada golpe, así que es justo incluso con una conexión lenta. Partida rápida te busca un rival al azar."],
+        ["¿Qué tan difícil es Hop?", "En Fácil Hop es lento y calcula mal la bola a menudo, ideal para empezar. Medio es un partido igualado, y en Difícil reacciona rápido, apunta lejos de ti y le da efecto."],
+        ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
   },
 };
 

@@ -674,6 +674,34 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf, dann Mit Freund spielen, und schick den Link. Ihr bekommt zweieinhalb Minuten lang dieselben Level und dieselben Extras, und wer bei Zeitende die meisten Punkte hat, gewinnt."],
       ],
     },
+    pingpong: {
+      intro:
+        "Spiel Ping Pong kostenlos online gegen Hop den Frosch, an einem Tisch, der auf dem See schwimmt. Schieb den Schläger, gib dem Ball mit der Kante einen Winkel, wisch für Effet und gewinn den Ballwechsel, während der Ball immer schneller wird. Wer zuerst 11 Punkte mit zwei Punkten Vorsprung hat, gewinnt. Wähl Leicht, Mittel oder Schwer, spiel zu zweit an einem Handy oder einer Tastatur oder online in Echtzeit gegen Freunde.",
+      howTo: [
+        "Wisch irgendwo auf dem Tisch, um deinen Schläger zu schieben. Am Computer nimmst du die Maus, W/S oder die Pfeiltasten.",
+        "Spiel den Ball an Hops Schläger vorbei zurück. Wo er deinen Schläger trifft, bestimmt den Winkel: die Mitte schickt ihn gerade, die Kanten zur Seite.",
+        "Beweg den Schläger beim Schlag, dann bekommt der Ball Effet und fliegt eine Kurve. Der Ballwechsel wird mit jedem Schlag schneller.",
+        "Kommt der Ball an einem Schläger vorbei, bekommt der andere Spieler den Punkt. Der Aufschlag wechselt alle zwei Punkte, ab 10:10 nach jedem Punkt.",
+        "Wer zuerst 11 Punkte hat, gewinnt, aber nur mit zwei Punkten Vorsprung. Wähl Leicht, Mittel oder Schwer, 2 Spieler an einem Gerät oder Online.",
+      ],
+      tips: [
+        "Achte auf die Seitenbanden: Der Ball prallt im gleichen Winkel ab, also geh dorthin, wo er zurückkommt, nicht dorthin, wo er gerade hinfliegt.",
+        "Nutz die Kanten deines Schlägers. Ein steil abprallender Ball ist für Hop viel schwerer zu erreichen als einer durch die Mitte.",
+        "Ziel weg von Hop. Steht sein Schläger links, spiel den Ball auf die rechte Tischseite.",
+        "Geh nach jedem Schlag zurück in die Mitte. Von dort erreichst du beide Seiten.",
+        "In langen Ballwechseln wird der Ball immer schneller, also beweg dich, sobald Hop schlägt.",
+        "Noch am Lernen? Drück „Zeig's mir“: Hop zeichnet den Weg des Balls, einen leuchtenden Punkt, wo er ankommt, und einen Geisterschläger, wo deiner hinmuss, mit einem Satz zum Warum. Das Spiel läuft etwas langsamer, und begleitete Spiele sind Training: Sie zählen nicht als Sieg.",
+        "Schalt den Klassischen Look ein für einen schwarz-weißen Arcade-Bildschirm mit flachen Schlägern, eckigem Ball und großen Pixelzahlen.",
+      ],
+      faq: [
+        ["Wie spielt man Ping Pong online?", "Beweg deinen Schläger so, dass der Ball davon abprallt und am Schläger des Gegners vorbeifliegt. Am Handy wischen, am Computer Maus, W/S oder Pfeiltasten. Jedes Mal, wenn der Ball am anderen Schläger vorbeikommt, gibt es einen Punkt; wer zuerst 11 mit zwei Punkten Vorsprung hat, gewinnt."],
+        ["Wie gibt man dem Ball Effet?", "Beweg den Schläger seitlich in dem Moment, in dem er den Ball trifft. Je schneller du wischst, desto stärker kurvt der Ball."],
+        ["Können zwei Spieler an einem Gerät spielen?", "Ja. Wähl 2 Spieler: Am Handy wischt Spieler 1 in der unteren Hälfte und Spieler 2 in der oberen. Am Computer dreht sich der Tisch zur Seite, Spieler 1 nimmt W und S, Spieler 2 die Pfeiltasten."],
+        ["Kann ich online mit Freunden Ping Pong spielen?", "Ja. Wähl Online, dann „Mit Freund spielen“, und schick den Link. Ihr spielt gleichzeitig, jeder auf seinem Bildschirm; der Tisch zählt die Punkte und entscheidet jeden Schlag, damit es auch bei langsamer Verbindung fair bleibt. „Schnelles Spiel“ sucht dir einen zufälligen Gegner."],
+        ["Wie schwer ist Hop?", "Auf Leicht ist Hop langsam und schätzt den Ball oft falsch ein, gut zum Einstieg. Mittel ist ein ausgeglichenes Spiel, und auf Schwer reagiert er schnell, zielt weg von dir und spielt mit Effet."],
+        ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

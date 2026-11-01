@@ -531,7 +531,35 @@ export type DiagramSpec =
   | JigsawDiagram
   | SpaceRocksDiagram
   | GolfDiagram
-  | BrickBreakerDiagram;
+  | BrickBreakerDiagram
+  | PingPongDiagram;
+
+/**
+ * Ping Pong table from above, in the game's units (300 wide, 400 long; you at the bottom, Hop at the top).
+ * A `shot` is traced with the game's engine from your paddle to Hop's end: the dotted path, a lime dot at
+ * each rail bounce and a lime ring where it arrives.
+ */
+export type PingPongDiagram = {
+  kind: "pingpong";
+  /** Paddle centres (default the middle). `hop: null` hides Hop's paddle. */
+  you?: number;
+  hop?: number | null;
+  /** The ball leaving your paddle where it meets it at u (−1 left edge … 1 right edge), with a sideways swipe (units/s) for spin. */
+  shot?: { u: number; swipe?: number; rally?: number };
+  /** false: no ring where the shot arrives. */
+  land?: boolean;
+  /** Arrows from your paddle showing the angle each part gives the ball. */
+  zones?: boolean;
+  /** A dashed lime paddle where yours should be ("Teach me"). */
+  ghost?: number;
+  ball?: [number, number];
+  /** Show only this slice of the table (game units, y). */
+  from?: number;
+  to?: number;
+  maxWidth?: number;
+  /** The game's Classic look (white on black). */
+  classic?: boolean;
+};
 
 type Pt = [number, number];
 /**
