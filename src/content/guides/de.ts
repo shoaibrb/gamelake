@@ -618,6 +618,34 @@ const de: GuideSet = {
         ["Was ist die Tageswelle?", "Jeden Tag spielen alle dasselbe Spiel auf Mittel, mit denselben Felsen in jeder Welle. Spiel sie, um deine Tagesserie zu halten und Punkte zu vergleichen."],
       ],
     },
+    minigolf: {
+      intro:
+        "Minigolf kostenlos online spielen: Putte den Ball über Seerosenblätter, Holzstege und Steinwege, spiel über die Bande und loche mit so wenigen Schlägen wie möglich ein. Neun Bahnen pro Platz mit treibenden Baumstämmen, Windmühlen, Schrägen, Pfosten, Sand und Wasser. Spiel allein, reich das Handy an bis zu 4 Spieler weiter oder tritt online gegen jemanden an. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Zieh von irgendwo auf dem Platz nach hinten, wie bei einer Steinschleuder. Der Pfeil zeigt Richtung und Stärke: Je weiter du ziehst, desto fester der Schlag. Loslassen zum Schlagen.",
+        "Bring den Ball mit möglichst wenigen Schlägen ins Loch. Jede Bahn hat ein Par: so viele Schläge braucht ein guter Spieler.",
+        "Wasser kostet einen Schlag: Der Ball kommt zurück an die Stelle, von der du geschlagen hast, und ein Strafschlag kommt dazu. Sand bremst stark, Schrägen schieben den Ball bergab und Pfosten schleudern ihn weg.",
+        "Pass den richtigen Moment ab, um an den treibenden Baumstämmen und den Windmühlenflügeln vorbeizukommen: Treffen sie den Ball, schlagen sie ihn zurück.",
+        "Spiel alle neun Bahnen. Die Scorekarte zeigt jede Bahn im Vergleich zum Par. Auf Leicht zeigt eine gepunktete Linie, wohin der Ball zuerst rollt; auf Mittel und Schwer schätzt du selbst.",
+      ],
+      tips: [
+        "Nutze die Banden. Der Ball prallt im selben Winkel ab, in dem er auftrifft, so kommst du um Ecken und Hindernisse herum.",
+        "Lieber nah ans Loch rollen als draufhauen. Ein langsamer Ball fällt ins Loch, ein schneller hüpft darüber.",
+        "Ist Wasser in der Nähe, spiel sicher in die Mitte. Zwei Schläge sind besser als Platsch und Strafschlag.",
+        "Schau einem Baumstamm oder der Windmühle eine Runde zu, bevor du schlägst, und spiel kurz nachdem sie vorbei ist.",
+        "Bergauf braucht mehr Kraft als gedacht, bergab viel weniger.",
+        "Feststeckt? Drück auf Zeig's mir: Hop zeichnet eine gute Linie mit der richtigen Stärke und erklärt, warum sie funktioniert.",
+      ],
+      faq: [
+        ["Wie spielt man Minigolf?", "Du bringst den Ball vom Abschlag mit möglichst wenigen Schlägen ins Loch. Jede Bahn hat ein Par, das Ergebnis, das ein guter Spieler schaffen sollte. Nach neun Bahnen gewinnt das niedrigste Gesamtergebnis."],
+        ["Was bedeutet Par beim Minigolf?", "Par ist die Zahl der Schläge, die ein guter Spieler für eine Bahn brauchen sollte, beim Minigolf meist 2 oder 3. Einer weniger ist ein Birdie, zwei weniger ein Eagle, einer mehr ein Bogey. Mit dem ersten Schlag einlochen ist ein Ass."],
+        ["Was passiert, wenn der Ball ins Wasser fällt?", "Du bekommst einen Strafschlag und spielst noch einmal von der Stelle, von der du geschlagen hast. Ein Wasserball kostet also zwei Schläge: den Schlag selbst und die Strafe."],
+        ["Wie gelingt ein Ass beim Minigolf?", "Such dir Bahnen mit freiem Weg zum Loch oder mit einem Bandenabpraller, der direkt dorthin führt, und spiel so sanft, dass der Ball knapp hinter dem Loch liegen bliebe. Schnelle Bälle hüpfen übers Loch."],
+        ["Kann ich mit Freunden Minigolf spielen?", "Ja. Wähle 2–4 Spieler und reicht ein Handy oder einen Computer weiter: Jeder spielt die Bahn der Reihe nach zu Ende, und die Scorekarte zählt alle Schläge. Oder wähle Wettlauf, um dieselben neun Bahnen gleichzeitig mit jemandem online zu spielen."],
+        ["Gibt es einen täglichen Minigolfplatz?", "Ja. Der Tagesplatz ist jeden Tag ein neuer Platz mit neun Bahnen, für alle gleich: drei leichte, drei mittlere und drei schwere Bahnen."],
+        ["Ist dieses Minigolf kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

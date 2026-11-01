@@ -25,7 +25,8 @@ export type GameArt =
   | "watersort"
   | "nonograms"
   | "dominoes"
-  | "spacerocks";
+  | "spacerocks"
+  | "minigolf";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -35,6 +36,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
+  "minigolf",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -466,6 +468,22 @@ export const games: Game[] = [
       tr: "Hop'un nilüfer gemisini uçur, uzay kayalarını parçala.",
       fr: "Pilotez le vaisseau nénuphar de Hop et cassez les rochers.",
       de: "Flieg Hops Seerosen-Schiff und knack die Weltraumfelsen.",
+    },
+  },
+  {
+    id: "minigolf",
+    art: "minigolf",
+    category: "arcade",
+    daily: true,
+    name: { en: "Mini Golf", es: "Minigolf", pt: "Mini Golf", tr: "Mini Golf", fr: "Mini-golf", de: "Minigolf" },
+    slug: { en: "mini-golf-game", es: "minigolf", pt: "mini-golf", tr: "mini-golf", fr: "mini-golf", de: "minigolf-spielen" },
+    blurb: {
+      en: "Putt across lily pads, docks and windmills.",
+      es: "Golpea entre nenúfares, muelles y molinos.",
+      pt: "Tacadas entre vitórias-régias, deques e moinhos.",
+      tr: "Nilüferler, iskeleler ve yel değirmenleri arasında vur.",
+      fr: "Jouez entre nénuphars, pontons et moulins.",
+      de: "Putte über Seerosen, Stege und Windmühlen.",
     },
   },
 ];

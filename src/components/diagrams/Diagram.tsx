@@ -30,6 +30,7 @@ import type { Locale } from "@/lib/i18n";
 import { diagramStrings, type DiagramStrings } from "./strings";
 import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 import { SpaceRocks } from "./SpaceRocksDiagram";
+import { Golf } from "./GolfDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3613,5 +3614,7 @@ export function Diagram({
       return <Jigsaw d={spec} alt={alt} t={t.jigsaw} />;
     case "spacerocks":
       return <SpaceRocks d={spec} alt={alt} />;
+    case "golf":
+      return <Golf d={spec} alt={alt} />;
   }
 }

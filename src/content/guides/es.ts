@@ -619,6 +619,34 @@ const es: GuideSet = {
         ["¿Qué es la oleada diaria?", "Cada día todo el mundo juega la misma partida en Medio, con las mismas rocas en cada oleada. Juégala para mantener tu racha diaria y comparar puntuaciones."],
       ],
     },
+    minigolf: {
+      intro:
+        "Juega gratis al minigolf online: golpea la bola sobre nenúfares, muelles de madera y caminos de piedra, rebótala en las paredes y métela en el hoyo con los menos golpes posibles. Nueve hoyos por recorrido con troncos que se mueven, molinos, cuestas, topes, arena y agua. Juega solo, pasa el móvil a hasta 4 jugadores o compite online. Sin descargas, pensado para móviles.",
+      howTo: [
+        "Arrastra hacia atrás desde cualquier punto del campo, como un tirachinas. La flecha marca la dirección y la fuerza: cuanto más arrastras, más fuerte es el golpe. Suelta para golpear.",
+        "Mete la bola en el hoyo con los menos golpes posibles. Cada hoyo tiene un par, los golpes que necesita un buen jugador.",
+        "El agua cuesta un golpe: la bola vuelve al sitio desde el que golpeaste y se suma un golpe de penalización. La arena frena la bola, las cuestas la empujan hacia abajo y los topes la hacen rebotar.",
+        "Calcula el momento para pasar los troncos que se mueven y las aspas del molino: si la tocan, la devuelven.",
+        "Juega los nueve hoyos. Tu tarjeta muestra cada hoyo frente al par. En Fácil una línea de puntos enseña por dónde empezará a rodar la bola; en Medio y Difícil lo calculas tú.",
+      ],
+      tips: [
+        "Usa las paredes. La bola rebota con el mismo ángulo con el que llega, así que puedes rodear esquinas y obstáculos.",
+        "Mejor dejarla cerca que pegar fuerte. Una bola lenta cae en el hoyo; una rápida salta por encima.",
+        "Con agua cerca, juega seguro al centro. Dos golpes son mejor que un chapuzón y una penalización.",
+        "Mira una vuelta del tronco o del molino antes de golpear y sal justo después de que pase.",
+        "Cuesta arriba hace falta más fuerza de la que parece; cuesta abajo, mucha menos.",
+        "¿Atascado? Pulsa Enséñame: Hop dibuja una buena línea con su fuerza y te explica por qué funciona.",
+      ],
+      faq: [
+        ["¿Cómo se juega al minigolf?", "Hay que llevar la bola desde la salida hasta el hoyo con los menos golpes posibles. Cada hoyo tiene un par, los golpes que se espera que haga un buen jugador. Tras nueve hoyos gana el total más bajo."],
+        ["¿Qué significa par en el minigolf?", "El par es el número de golpes que debería necesitar un buen jugador en un hoyo, normalmente 2 o 3. Uno menos es un birdie, dos menos un eagle y uno más un bogey. Meterla al primer golpe es un hoyo en uno."],
+        ["¿Qué pasa si la bola cae al agua?", "Tienes un golpe de penalización y vuelves a jugar desde donde golpeaste. Un chapuzón cuesta dos golpes en total: el golpe y la penalización."],
+        ["¿Cómo se hace un hoyo en uno?", "Elige hoyos con el camino al hoyo despejado o con un rebote que lleve directo a él, y golpea suave, para que la bola se pare justo detrás del hoyo. Las bolas rápidas saltan por encima."],
+        ["¿Puedo jugar al minigolf con amigos?", "Sí. Elige 2–4 jugadores para pasaros un móvil u ordenador: cada uno termina el hoyo por turnos y la tarjeta guarda los golpes de todos. O elige Carrera para jugar los mismos nueve hoyos que alguien online a la vez."],
+        ["¿Hay un recorrido de minigolf diario?", "Sí. El Diario es un recorrido nuevo de nueve hoyos cada día, igual para todos, con tres hoyos fáciles, tres medios y tres difíciles."],
+        ["¿Este minigolf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
+      ],
+    },
   },
 };
 

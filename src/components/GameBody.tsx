@@ -27,6 +27,7 @@ import { Reversi } from "@/games/reversi/Reversi";
 import { Ludo } from "@/games/ludo/Ludo";
 import { WaterSort } from "@/games/watersort/WaterSort";
 import { SpaceRocks } from "@/games/spacerocks/SpaceRocks";
+import { MiniGolf } from "@/games/minigolf/MiniGolf";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -103,6 +104,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <WordGuess locale={locale} />
       ) : game.id === "spacerocks" ? (
         <SpaceRocks locale={locale} />
+      ) : game.id === "minigolf" ? (
+        <MiniGolf locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

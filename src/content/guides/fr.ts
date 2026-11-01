@@ -618,6 +618,34 @@ const fr: GuideSet = {
         ["Qu'est-ce que la vague du jour ?", "Chaque jour, tout le monde joue la même partie en Moyen, avec les mêmes rochers à chaque vague. Jouez-la pour garder votre série et comparer les scores."],
       ],
     },
+    minigolf: {
+      intro:
+        "Jouez gratuitement au mini-golf en ligne : faites rouler la balle sur des nénuphars, des pontons en bois et des chemins de pierre, jouez les bandes et rentrez-la dans le trou en un minimum de coups. Neuf trous par parcours avec des troncs qui bougent, des moulins, des pentes, des plots, du sable et de l'eau. Jouez seul, passez le téléphone à 4 joueurs maximum ou affrontez quelqu'un en ligne. Sans téléchargement, pensé pour le mobile.",
+      howTo: [
+        "Tirez vers l'arrière depuis n'importe où sur le terrain, comme un lance-pierre. La flèche montre la direction et la force : plus vous tirez, plus le coup est fort. Lâchez pour jouer.",
+        "Mettez la balle dans le trou en un minimum de coups. Chaque trou a un par, le nombre de coups d'un bon joueur.",
+        "L'eau coûte un coup : la balle revient à l'endroit d'où vous avez joué et un coup de pénalité s'ajoute. Le sable freine la balle, les pentes la poussent vers le bas et les plots la renvoient.",
+        "Choisissez le bon moment pour passer les troncs qui bougent et les ailes du moulin : s'ils touchent la balle, ils la renvoient.",
+        "Jouez les neuf trous. Votre carte montre chaque trou par rapport au par. En Facile, une ligne en pointillés montre où la balle part ; en Moyen et Difficile, à vous de juger.",
+      ],
+      tips: [
+        "Servez-vous des murs. La balle rebondit avec le même angle qu'à l'arrivée, ce qui permet de contourner les coins et les obstacles.",
+        "Approchez plutôt que de taper fort. Une balle lente tombe dans le trou ; une balle rapide saute par-dessus.",
+        "Près de l'eau, jouez la sécurité au milieu. Deux coups valent mieux qu'un plouf et une pénalité.",
+        "Regardez un tronc ou le moulin faire un tour avant de jouer, puis partez juste après son passage.",
+        "En montée il faut plus de force qu'on ne croit ; en descente, beaucoup moins.",
+        "Bloqué ? Touchez Apprends-moi : Hop trace une bonne ligne avec la bonne force et explique pourquoi elle marche.",
+      ],
+      faq: [
+        ["Comment joue-t-on au mini-golf ?", "Il faut amener la balle du départ jusqu'au trou en un minimum de coups. Chaque trou a un par, le score attendu d'un bon joueur. Après neuf trous, le total le plus bas gagne."],
+        ["Que veut dire par au mini-golf ?", "Le par est le nombre de coups qu'un bon joueur devrait jouer sur un trou, souvent 2 ou 3 au mini-golf. Un de moins, c'est un birdie, deux de moins un eagle, un de plus un bogey. La rentrer du premier coup, c'est un trou en un."],
+        ["Que se passe-t-il si la balle tombe dans l'eau ?", "Vous prenez un coup de pénalité et rejouez depuis l'endroit d'où vous avez tapé. Un plouf coûte donc deux coups : le coup joué et la pénalité."],
+        ["Comment faire un trou en un ?", "Choisissez les trous où le chemin vers le trou est dégagé, ou où un seul rebond y mène tout droit, et tapez assez doucement pour que la balle s'arrête juste après le trou. Les balles rapides sautent par-dessus."],
+        ["Peut-on jouer au mini-golf entre amis ?", "Oui. Choisissez 2–4 joueurs pour vous passer un téléphone ou un ordinateur : chacun finit le trou à son tour et la carte garde les coups de tout le monde. Ou choisissez Course pour jouer les mêmes neuf trous que quelqu'un en ligne, en même temps."],
+        ["Y a-t-il un parcours de mini-golf du jour ?", "Oui. Le parcours du jour change chaque jour, il est le même pour tous et compte trois trous faciles, trois moyens et trois difficiles."],
+        ["Ce mini-golf est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

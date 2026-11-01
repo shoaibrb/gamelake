@@ -60,6 +60,8 @@ import ludoOnline from "./en/play-ludo-online-with-friends";
 import chessOnline from "./en/play-chess-online-with-friends";
 import spaceRocksHowToPlay from "./en/how-to-play-asteroid-game";
 import spaceRocksTips from "./en/asteroid-game-tips";
+import miniGolfHowToPlay from "./en/how-to-play-mini-golf";
+import miniGolfTips from "./en/mini-golf-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -125,6 +127,8 @@ export const articles: Article[] = [
   mexicanTrain,
   spaceRocksHowToPlay,
   spaceRocksTips,
+  miniGolfHowToPlay,
+  miniGolfTips,
 ];
 
 export const guidesPath = "/guides/";

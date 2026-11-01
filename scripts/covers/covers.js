@@ -906,11 +906,51 @@ function spacerocks() {
     `</g>`;
   return o;
 }
+/* ---------- 25. Mini Golf: a lily-pad green with a windmill, a log, a pond and a bank shot to the flag ---------- */
+function minigolf() {
+  const GR = "#7FD15A", GR_D = "#3F8A2A", STONE = "#9FB0B5", STONE_D = "#4F5D63";
+  let o = sh(200, 346, 160, 16) + `<g transform="rotate(-4 200 200)">`;
+  // stone rim, then the green
+  o += slab(58, 46, 284, 288, 34, STONE, STONE_D, 9);
+  o += slab(74, 62, 252, 256, 24, GR, GR_D, 5);
+  for (let k = 0; k < 8; k++) o += `<rect x="74" y="${62 + k * 32}" width="252" height="16" fill="#74C650" opacity="${k ? 0.9 : 0}"/>`;
+  o += `<rect x="74" y="62" width="252" height="256" rx="24" fill="none" stroke="${GR}" stroke-width="2"/>`;
+  // pond hazard on the left with a ripple
+  o += `<path d="M74 196 C74 168 92 158 112 160 C138 162 146 186 140 208 C134 232 104 240 86 232 C78 228 74 220 74 210Z" fill="#1A8C99"/>`;
+  o += `<path d="M74 192 C74 166 92 154 112 156 C136 158 144 182 138 204 C132 226 104 234 86 226 C78 222 74 214 74 204Z" fill="#3FC4CF"/>`;
+  o += `<path d="M92 190 q12 -6 24 0 M100 208 q10 -5 20 0" stroke="#EEF6EE" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>`;
+  // sand trap bottom right
+  o += `<ellipse cx="286" cy="292" rx="34" ry="16" fill="#D9B05A"/><ellipse cx="286" cy="289" rx="34" ry="16" fill="#F2D690"/>`;
+  // the log, gliding across the middle
+  o += sh(232, 214, 50, 7, 0.3) + `<rect x="184" y="194" width="96" height="22" rx="11" fill="#7A4A22"/><rect x="184" y="192" width="96" height="16" rx="8" fill="#A8692F"/>`;
+  o += `<path d="M206 194 l4 18 M230 194 l4 18 M254 194 l4 18" stroke="#6B3D17" stroke-width="2.4" opacity=".6"/>`;
+  o += `<circle cx="195" cy="203" r="9" fill="#E9C48A"/><circle cx="195" cy="203" r="4.5" fill="none" stroke="#B07A3A" stroke-width="1.6"/>`;
+  // windmill tower on the top-left with spinning sails
+  const wx = 132, wy = 112;
+  o += sh(wx + 4, wy + 30, 30, 8, 0.3);
+  [0.35, 0.35 + Math.PI / 2, 0.35 + Math.PI, 0.35 + Math.PI * 1.5].forEach((a) => {
+    o += `<g transform="translate(${wx} ${wy}) rotate(${f((a * 180) / Math.PI)})"><rect x="0" y="-3" width="58" height="6" rx="2" fill="#7A4A22"/><rect x="16" y="-14" width="42" height="13" rx="2" fill="${CREAM}"/>` +
+      `<path d="M26 -14 v13 M36 -14 v13 M46 -14 v13" stroke="#B07A3A" stroke-width="1.6"/></g>`;
+  });
+  o += `<circle cx="${wx}" cy="${wy + 2}" r="15" fill="#B23A06"/><circle cx="${wx}" cy="${wy}" r="15" fill="#FF6B2C"/><circle cx="${wx}" cy="${wy}" r="5" fill="#B23A06"/>`;
+  // cup and flag
+  const cx = 262, cy = 108;
+  o += `<ellipse cx="${cx}" cy="${cy}" rx="17" ry="13" fill="#EEF6EE" opacity=".8"/><ellipse cx="${cx}" cy="${cy}" rx="14" ry="10" fill="#0D2A24"/>`;
+  o += `<rect x="${cx - 2}" y="${cy - 66}" width="4" height="66" rx="2" fill="${CREAM}"/>`;
+  o += `<path d="M${cx + 2} ${cy - 66} C${cx + 22} ${cy - 64} ${cx + 30} ${cy - 56} ${cx + 44} ${cy - 54} L${cx + 2} ${cy - 40}Z" fill="${LIME}"/>`;
+  // a bank shot: ball → right rail → past the log → cup
+  const bx = 176, by = 278, kx = 318, ky = 236;
+  o += `<path d="M${bx} ${by} L${kx} ${ky} L${cx + 6} ${cy + 14}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 13" opacity=".95"/>`;
+  o += sh(bx + 3, by + 12, 13, 4, 0.35) + `<circle cx="${bx}" cy="${by}" r="13" fill="#D7DDD9"/><circle cx="${bx}" cy="${by - 1.5}" r="12" fill="#fff"/>` +
+    `<circle cx="${bx - 4}" cy="${by - 5}" r="3.5" fill="#fff"/><circle cx="${bx + 3}" cy="${by + 2}" r="1.6" fill="#C9D1CC"/><circle cx="${bx - 3}" cy="${by + 3}" r="1.6" fill="#C9D1CC"/>`;
+  return o + `</g>`;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
   spacerocks,
+  minigolf,
 };
 
 const q = new URLSearchParams(location.search);

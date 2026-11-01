@@ -618,6 +618,34 @@ const tr: GuideSet = {
         ["Günlük dalga nedir?", "Her gün herkes Orta'da aynı oyunu oynar; her dalgada aynı kayalar gelir. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
       ],
     },
+    minigolf: {
+      intro:
+        "Mini golfü ücretsiz online oyna: topu nilüferlerin, ahşap iskelelerin ve taş yolların üzerinden vur, duvarlardan sektir ve en az vuruşla deliğe sok. Her parkurda dokuz delik; hareket eden kütükler, yel değirmenleri, eğimler, tamponlar, kum ve su var. Tek başına oyna, telefonu 4 oyuncuya kadar elden ele geçir ya da online yarış. İndirme yok, telefona uygun.",
+      howTo: [
+        "Sapan gerer gibi sahanın herhangi bir yerinden geri sürükle. Ok, yönü ve gücü gösterir: ne kadar çok çekersen vuruş o kadar sert olur. Vurmak için bırak.",
+        "Topu en az vuruşla deliğe sok. Her deliğin bir parı vardır: iyi bir oyuncunun ihtiyaç duyduğu vuruş sayısı.",
+        "Su bir vuruşa mal olur: top vurduğun yere döner ve bir ceza vuruşu eklenir. Kum topu çabucak durdurur, eğimler aşağı iter, tamponlar topu sektirir.",
+        "Hareket eden kütüklerin ve değirmen kanatlarının yanından geçmek için zamanlamayı ayarla: topa çarparlarsa geri iterler.",
+        "Dokuz deliğin hepsini oyna. Skor kartın her deliği parla karşılaştırır. Kolay'da noktalı bir çizgi topun nereye yuvarlanacağını gösterir; Orta ve Zor'da tahmin sende.",
+      ],
+      tips: [
+        "Duvarları kullan. Top duvara hangi açıyla gelirse o açıyla seker; köşeleri ve engelleri böyle dolaşabilirsin.",
+        "Sert vurmak yerine yakına bırak. Yavaş top deliğe düşer, hızlı top üstünden atlar.",
+        "Yakında su varsa ortaya güvenli oyna. İki vuruş, suya düşüp ceza almaktan iyidir.",
+        "Vurmadan önce kütüğün ya da değirmenin bir turunu izle, geçtiği anda vur.",
+        "Yokuş yukarı sandığından daha fazla güç ister; yokuş aşağı çok daha az.",
+        "Takıldın mı? Öğret'e bas: Hop iyi bir çizgi ve güç gösterir, neden işe yaradığını anlatır.",
+      ],
+      faq: [
+        ["Mini golf nasıl oynanır?", "Topu başlangıç noktasından deliğe en az vuruşla götürürsün. Her deliğin bir parı vardır, iyi bir oyuncudan beklenen skor. Dokuz deliğin sonunda en düşük toplam kazanır."],
+        ["Mini golfte par ne demek?", "Par, iyi bir oyuncunun bir delik için ihtiyaç duyduğu vuruş sayısıdır; mini golfte genelde 2 ya da 3'tür. Parın bir altı birdie, iki altı eagle, bir üstü bogey'dir. İlk vuruşta sokmak tek vuruşta deliktir."],
+        ["Top suya düşerse ne olur?", "Bir ceza vuruşu alırsın ve vurduğun yerden tekrar oynarsın. Yani suya düşmek toplam iki vuruşa mal olur: vuruşun kendisi ve ceza."],
+        ["Tek vuruşta delik nasıl yapılır?", "Deliğe giden yolu açık olan ya da tek bir duvar sekmesiyle doğrudan deliğe giden delikleri seç, topun deliğin hemen gerisinde duracağı kadar yumuşak vur. Hızlı toplar deliğin üstünden atlar."],
+        ["Arkadaşlarımla mini golf oynayabilir miyim?", "Evet. Tek telefonu ya da bilgisayarı elden ele geçirmek için 2–4 oyuncu seç: herkes sırayla deliği bitirir, skor kartı herkesin vuruşunu tutar. Ya da aynı dokuz deliği biriyle aynı anda online oynamak için Yarış'ı seç."],
+        ["Günlük mini golf parkuru var mı?", "Evet. Günlük, her gün herkes için aynı olan yeni bir dokuz delikli parkurdur: üç kolay, üç orta ve üç zor delik."],
+        ["Bu mini golf oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik gerekmez."],
+      ],
+    },
   },
 };
 
