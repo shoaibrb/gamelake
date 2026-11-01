@@ -1,0 +1,436 @@
+/* A carved driftwood board floating on the lake: water-filled bowls holding pearls.
+   Classic look: a dark walnut board with glass stones on a green cloth. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: min(100%, 860px);
+  min-height: 470px;
+  margin: auto;
+  padding: 6px 0;
+  touch-action: manipulation;
+}
+.board {
+  --wood: #c9955a;
+  --wood-d: #9a6a3a;
+  --wood-l: #e6bb80;
+  --rim: #6b4423;
+  --bowl-a: #3db4be;
+  --bowl-b: #156b78;
+  --grain: rgba(110, 66, 28, 0.16);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 40;
+  border-radius: 999px / 46%;
+  background:
+    radial-gradient(
+      120% 70% at 50% 0%,
+      rgba(255, 240, 210, 0.45),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      176deg,
+      transparent 0 7px,
+      var(--grain) 7px 8px,
+      transparent 8px 15px
+    ),
+    repeating-linear-gradient(
+      183deg,
+      transparent 0 21px,
+      rgba(255, 235, 200, 0.12) 21px 23px
+    ),
+    linear-gradient(180deg, var(--wood-l), var(--wood) 45%, var(--wood-d));
+  box-shadow:
+    inset 0 3px 0 rgba(255, 238, 205, 0.55),
+    inset 0 -6px 0 rgba(80, 45, 15, 0.35),
+    0 0 0 3px var(--rim),
+    0 12px 0 3px #4a2c12,
+    0 22px 34px rgba(2, 16, 22, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.carving {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(90, 52, 20, 0.45);
+  pointer-events: none;
+}
+.lily {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  color: #7a4b22;
+  pointer-events: none;
+}
+
+/* ---- pits and stores: carved bowls with water inside ---- */
+.bowl {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      70% 55% at 40% 30%,
+      rgba(255, 255, 255, 0.28),
+      transparent 60%
+    ),
+    radial-gradient(90% 90% at 50% 45%, var(--bowl-a), var(--bowl-b));
+  box-shadow:
+    inset 0 5px 8px rgba(3, 30, 38, 0.6),
+    inset 0 -2px 0 rgba(200, 250, 250, 0.35),
+    0 1px 0 rgba(255, 236, 200, 0.7),
+    0 -1px 0 rgba(70, 40, 12, 0.45);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.store {
+  border-radius: 999px;
+}
+.legal {
+  cursor: pointer;
+  box-shadow:
+    inset 0 5px 8px rgba(3, 30, 38, 0.6),
+    0 0 0 2.5px rgba(255, 246, 214, 0.85),
+    0 0 10px rgba(255, 246, 214, 0.35);
+}
+@media (hover: hover) {
+  .legal:hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+.bowl:focus-visible {
+  outline: 3px solid var(--buoy, #ffc93c);
+  outline-offset: 2px;
+  z-index: 5;
+}
+.storeOn {
+  box-shadow:
+    inset 0 5px 8px rgba(3, 30, 38, 0.6),
+    0 0 0 3px rgba(255, 246, 214, 0.8);
+}
+.last::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  border: 2px dashed rgba(255, 246, 214, 0.75);
+  pointer-events: none;
+}
+.hot {
+  animation: hot 0.45s ease-in-out infinite alternate;
+  z-index: 3;
+}
+@keyframes hot {
+  from {
+    box-shadow:
+      inset 0 5px 8px rgba(3, 30, 38, 0.6),
+      0 0 0 3px #ffc93c;
+  }
+  to {
+    box-shadow:
+      inset 0 5px 8px rgba(3, 30, 38, 0.6),
+      0 0 0 5px #ff8a57,
+      0 0 22px #ffc93c;
+  }
+}
+
+/* "Teach me": lime pulse on the pit to play, orange on the stones it's about */
+.teachGo::after,
+.teachMark::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: glow 0.8s ease-in-out infinite alternate;
+}
+.teachGo {
+  z-index: 4;
+}
+.teachGo::after {
+  box-shadow:
+    0 0 0 4px #c8f53b,
+    0 0 20px 4px rgba(200, 245, 59, 0.8);
+}
+.teachMark::after {
+  box-shadow:
+    0 0 0 3px #ff8a57,
+    0 0 16px 2px rgba(255, 138, 87, 0.7);
+}
+@keyframes glow {
+  from {
+    opacity: 0.55;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* ---- stones: shiny pearls ---- */
+.stones {
+  position: absolute;
+  inset: 12% 14%;
+  pointer-events: none;
+}
+.stone {
+  position: absolute;
+  width: clamp(8px, 2.6vw, 23px);
+  aspect-ratio: 1;
+  margin: calc(clamp(8px, 2.6vw, 23px) / -2) 0 0
+    calc(clamp(8px, 2.6vw, 23px) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, #fff 0 14%, transparent 34%),
+    radial-gradient(
+      circle at 60% 70%,
+      rgba(255, 255, 255, 0.45),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 45% 40%,
+      var(--c) 0 55%,
+      color-mix(in srgb, var(--c) 70%, #5a6b80) 100%
+    );
+  box-shadow:
+    0 1.5px 2px rgba(0, 25, 35, 0.55),
+    inset 0 -1px 2px rgba(60, 70, 100, 0.35);
+}
+.dropIn {
+  animation: drop 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes drop {
+  0% {
+    transform: translateY(-180%) scale(1.25);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(8%) scale(0.92, 1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* ---- counts: big cream labels on the rim ---- */
+.count {
+  position: absolute;
+  left: 50%;
+  min-width: 1.9em;
+  padding: 0.05em 0.35em;
+  border-radius: 999px;
+  background: #fff6dc;
+  color: #22303a;
+  font-size: clamp(12px, 2.3vw, 18px);
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    0 0 0 2px #6b4423,
+    0 2px 0 2px #4a2c12;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 60;
+}
+.top .count {
+  top: -0.9em;
+}
+.bottom .count {
+  bottom: -0.9em;
+}
+.store .count {
+  font-size: clamp(14px, 2.8vw, 22px);
+  top: auto;
+  bottom: 5%;
+  background: rgba(255, 246, 220, 0.94);
+}
+.zero {
+  opacity: 0.6;
+}
+
+/* the stones still in hand while sowing */
+.hand {
+  position: absolute;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 5vw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c8f53b;
+  color: #0f2a17;
+  font-weight: 900;
+  font-size: clamp(13px, 2.4vw, 18px);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 6px 12px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  transition:
+    left 0.14s ease-out,
+    top 0.14s ease-out;
+  pointer-events: none;
+}
+
+.sideNote {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ---- stats ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px transparent;
+  transition: box-shadow 0.2s;
+}
+.chipOn {
+  box-shadow: inset 0 0 0 2px var(--splash);
+}
+.chipName {
+  max-width: 7em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+.tally {
+  display: contents;
+}
+
+/* ---- phones: taller board, so the pits are bigger ovals ---- */
+@media (max-width: 640px) {
+  .wrap {
+    min-height: 0;
+    padding: 14px 0 10px;
+  }
+  .board {
+    aspect-ratio: 100 / 58;
+    border-radius: 34px;
+  }
+  .stone {
+    width: clamp(8px, 3.1vw, 14px);
+    margin: calc(clamp(8px, 3.1vw, 14px) / -2) 0 0
+      calc(clamp(8px, 3.1vw, 14px) / -2);
+  }
+  .count {
+    font-size: 13px;
+  }
+  .store .count {
+    font-size: 15px;
+  }
+  .tally {
+    display: none;
+  }
+  .lily {
+    width: 9%;
+  }
+}
+
+/* ---- Classic look: walnut board, glass stones ---- */
+.classic .board {
+  --wood: #6e3f1f;
+  --wood-d: #4a2611;
+  --wood-l: #8b552c;
+  --rim: #2e1708;
+  --grain: rgba(25, 10, 2, 0.28);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 210, 160, 0.3),
+    inset 0 -5px 0 rgba(20, 8, 0, 0.45),
+    0 0 0 2px #241005,
+    0 10px 0 2px #1a0b03,
+    0 18px 28px rgba(0, 0, 0, 0.5);
+}
+.classic .bowl {
+  background:
+    radial-gradient(
+      70% 55% at 40% 30%,
+      rgba(255, 220, 180, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(90% 90% at 50% 45%, #5a3017, #2b1306);
+  box-shadow:
+    inset 0 6px 9px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 210, 160, 0.35);
+}
+.classic .legal {
+  box-shadow:
+    inset 0 6px 9px rgba(0, 0, 0, 0.7),
+    0 0 0 3px rgba(255, 226, 140, 0.9);
+}
+.classic .storeOn {
+  box-shadow:
+    inset 0 6px 9px rgba(0, 0, 0, 0.7),
+    0 0 0 2px rgba(255, 226, 140, 0.6);
+}
+.classic .stone {
+  background:
+    radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.95) 0 10%,
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 62% 72%,
+      color-mix(in srgb, var(--c) 40%, #fff) 0 12%,
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--c) 82%, transparent) 0 62%,
+      color-mix(in srgb, var(--c) 60%, #000) 100%
+    );
+  border-radius: 46% 54% 50% 50%;
+  box-shadow:
+    0 1.5px 2px rgba(0, 0, 0, 0.6),
+    inset 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.classic .count {
+  background: #f4e6c8;
+  color: #2b1306;
+  box-shadow:
+    0 0 0 2px #2e1708,
+    0 2px 0 2px #1a0b03;
+}
+.classic .hand {
+  background: #f4e6c8;
+  color: #2b1306;
+}
+.classic .carving {
+  color: rgba(255, 210, 160, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropIn,
+  .hot,
+  .teachGo::after,
+  .teachMark::after {
+    animation: none;
+  }
+  .hand {
+    transition: none;
+  }
+}

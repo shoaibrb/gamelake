@@ -1,0 +1,389 @@
+import type { Locale } from "@/lib/i18n";
+
+export type MancalaStrings = {
+  help: string;
+  you: string;
+  p1: string;
+  p2: string;
+  /** The opponent in a lesson: Hop, or the other player in a 2-player game. */
+  foe2p: string;
+  /** Screen-reader labels. */
+  pitLabel: (no: number, n: number) => string;
+  store: (who: string, n: number) => string;
+  stones: string;
+  /** Extra turn and capture call-outs. */
+  youAgain: string;
+  hopAgain: string;
+  playerAgain: (p: 1 | 2) => string;
+  youCapture: (n: number) => string;
+  hopCapture: (n: number) => string;
+  playerCapture: (p: 1 | 2, n: number) => string;
+  /** One row is empty: the game ends and the rest go home. */
+  sweep: string;
+  /** Online: what the other player did. */
+  theyAgain: (name: string) => string;
+  theyCapture: (name: string, n: number) => string;
+  quips: { bigSow: string[]; hopCapture: string[]; yourCapture: string[] };
+  teach: {
+    extra: string;
+    chain: string;
+    capture: (n: number) => string;
+    protect: (n: number, foe: string) => string;
+    block: (n: number, foe: string) => string;
+    finish: (n: number) => string;
+    setup: string;
+    safe: (foe: string) => string;
+    keep: (foe: string) => string;
+    /** End card note: a coached game is practice. */
+    practice: string;
+  };
+  daily: {
+    intro: string;
+    won: string;
+    lost: string;
+    retry: string;
+    title: string;
+  };
+};
+
+export const mcStrings: Record<Locale, MancalaStrings> = {
+  en: {
+    help: "Tap one of your pits to sow its stones, one per pit, to the right. Land the last stone in your store to go again!",
+    you: "You",
+    p1: "Player 1",
+    p2: "Player 2",
+    foe2p: "your opponent",
+    pitLabel: (no, n) => `Pit ${no}: ${n} ${n === 1 ? "stone" : "stones"}`,
+    store: (who, n) => `${who}'s store: ${n}`,
+    stones: "stones",
+    youAgain: "Your last stone hit your store. Go again!",
+    hopAgain: "Right into my store: I go again!",
+    playerAgain: (p) => `Store! Player ${p} goes again.`,
+    youCapture: (n) => `You captured ${n} stones!`,
+    hopCapture: (n) => `Gotcha! I captured ${n} stones.`,
+    playerCapture: (p, n) => `Player ${p} captured ${n} stones!`,
+    sweep:
+      "A row is empty! The stones left on the board go to their owner's store.",
+    theyAgain: (n) => `${n} landed in their store and goes again.`,
+    theyCapture: (n, k) => `${n} captured ${k} stones.`,
+    quips: {
+      bigSow: [
+        "Whoa, that's a long trip around the board!",
+        "So many stones on the move!",
+      ],
+      hopCapture: ["Snap! Those are mine now.", "Ribbit, a tasty capture!"],
+      yourCapture: ["Hey, those were my stones!", "Ouch, you got me there!"],
+    },
+    teach: {
+      extra:
+        "Pick this pit: its last stone lands in your store, so you get another turn.",
+      chain:
+        "Pick this pit: it ends in your store, and then another pit can do the same. Two turns in a row!",
+      capture: (n) =>
+        `Pick this pit: the last stone lands in your empty pit, so you capture ${n} stones.`,
+      protect: (n, f) =>
+        `${f} could capture these ${n} stones next turn. Sow them now to keep them safe.`,
+      block: (n, f) =>
+        `${f} was about to capture ${n} stones. This move drops a stone into the empty pit ${f} needed, so the capture is gone.`,
+      finish: (n) =>
+        `Not many stones left, so I counted to the end: this is the winning way (+${n} for you now).`,
+      setup:
+        "No extra turn right now, but this sets one up: next turn a pit will end right in your store.",
+      safe: (f) => `A quiet move that leaves ${f} nothing to capture.`,
+      keep: (f) =>
+        `I looked a few moves ahead: this keeps the most stones on your side and the fewest chances for ${f}.`,
+      practice:
+        "Coached game: it's practice, so it doesn't count for your record.",
+    },
+    daily: {
+      intro:
+        "Daily puzzle: win from here! I'll play perfectly, so pick every pit with care.",
+      won: "Puzzle solved! You beat my best play.",
+      lost: "Not this time. The puzzle stays the same all day: try again!",
+      retry: "Try again",
+      title: "Daily Mancala puzzle",
+    },
+  },
+  es: {
+    help: "Toca uno de tus hoyos para sembrar sus piedras, una por hoyo, hacia la derecha. ¡Si la última cae en tu almacén, repites turno!",
+    you: "Tú",
+    p1: "Jugador 1",
+    p2: "Jugador 2",
+    foe2p: "tu rival",
+    pitLabel: (no, n) => `Hoyo ${no}: ${n} ${n === 1 ? "piedra" : "piedras"}`,
+    store: (who, n) => `Almacén de ${who}: ${n}`,
+    stones: "piedras",
+    youAgain: "Tu última piedra cayó en tu almacén. ¡Juega otra vez!",
+    hopAgain: "¡Directo a mi almacén: juego otra vez!",
+    playerAgain: (p) => `¡Almacén! El jugador ${p} juega otra vez.`,
+    youCapture: (n) => `¡Capturaste ${n} piedras!`,
+    hopCapture: (n) => `¡Te pillé! Capturé ${n} piedras.`,
+    playerCapture: (p, n) => `¡El jugador ${p} capturó ${n} piedras!`,
+    sweep:
+      "¡Una fila está vacía! Las piedras que quedan van al almacén de su dueño.",
+    theyAgain: (n) => `${n} terminó en su almacén y juega otra vez.`,
+    theyCapture: (n, k) => `${n} capturó ${k} piedras.`,
+    quips: {
+      bigSow: [
+        "¡Uf, qué vuelta tan larga al tablero!",
+        "¡Cuántas piedras en movimiento!",
+      ],
+      hopCapture: ["¡Zas! Ahora son mías.", "¡Croac, qué buena captura!"],
+      yourCapture: ["¡Eh, eran mis piedras!", "¡Ay, me pillaste!"],
+    },
+    teach: {
+      extra:
+        "Elige este hoyo: su última piedra cae en tu almacén, así que repites turno.",
+      chain:
+        "Elige este hoyo: acaba en tu almacén y luego otro hoyo puede hacer lo mismo. ¡Dos turnos seguidos!",
+      capture: (n) =>
+        `Elige este hoyo: la última piedra cae en tu hoyo vacío y capturas ${n} piedras.`,
+      protect: (n, f) =>
+        `${f} podría capturar estas ${n} piedras en su turno. Siémbralas ahora para ponerlas a salvo.`,
+      block: (n, f) =>
+        `${f} iba a capturar ${n} piedras. Esta jugada pone una piedra en el hoyo vacío que necesitaba, y la captura desaparece.`,
+      finish: (n) =>
+        `Quedan pocas piedras, así que conté hasta el final: este es el camino para ganar (+${n} para ti ahora).`,
+      setup:
+        "Ahora no hay turno extra, pero esto lo prepara: el próximo turno un hoyo acabará justo en tu almacén.",
+      safe: (f) =>
+        `Una jugada tranquila que no le deja nada que capturar a ${f}.`,
+      keep: (f) =>
+        `Miré unas jugadas por delante: así guardas más piedras en tu lado y le das menos opciones a ${f}.`,
+      practice:
+        "Partida guiada: es práctica, así que no cuenta para tu récord.",
+    },
+    daily: {
+      intro:
+        "Puzle diario: ¡gana desde aquí! Jugaré perfecto, así que elige cada hoyo con cuidado.",
+      won: "¡Puzle resuelto! Superaste mi mejor juego.",
+      lost: "Esta vez no. El puzle es el mismo todo el día: ¡inténtalo otra vez!",
+      retry: "Reintentar",
+      title: "Puzle diario de Mancala",
+    },
+  },
+  pt: {
+    help: "Toque numa das suas covas para semear as pedras, uma por cova, para a direita. Se a última cair no seu depósito, você joga de novo!",
+    you: "Você",
+    p1: "Jogador 1",
+    p2: "Jogador 2",
+    foe2p: "seu adversário",
+    pitLabel: (no, n) => `Cova ${no}: ${n} ${n === 1 ? "pedra" : "pedras"}`,
+    store: (who, n) => `Depósito de ${who}: ${n}`,
+    stones: "pedras",
+    youAgain: "Sua última pedra caiu no seu depósito. Jogue de novo!",
+    hopAgain: "Direto no meu depósito: jogo de novo!",
+    playerAgain: (p) => `Depósito! O jogador ${p} joga de novo.`,
+    youCapture: (n) => `Você capturou ${n} pedras!`,
+    hopCapture: (n) => `Peguei! Capturei ${n} pedras.`,
+    playerCapture: (p, n) => `O jogador ${p} capturou ${n} pedras!`,
+    sweep:
+      "Uma fileira ficou vazia! As pedras que sobraram vão para o depósito do dono.",
+    theyAgain: (n) => `${n} terminou no depósito e joga de novo.`,
+    theyCapture: (n, k) => `${n} capturou ${k} pedras.`,
+    quips: {
+      bigSow: ["Uau, que volta longa no tabuleiro!", "Quanta pedra andando!"],
+      hopCapture: ["Nhac! Agora são minhas.", "Croac, que captura gostosa!"],
+      yourCapture: ["Ei, eram minhas pedras!", "Ai, essa doeu!"],
+    },
+    teach: {
+      extra:
+        "Escolha esta cova: a última pedra cai no seu depósito, então você joga de novo.",
+      chain:
+        "Escolha esta cova: ela termina no seu depósito e depois outra cova pode fazer o mesmo. Duas jogadas seguidas!",
+      capture: (n) =>
+        `Escolha esta cova: a última pedra cai na sua cova vazia e você captura ${n} pedras.`,
+      protect: (n, f) =>
+        `${f} poderia capturar estas ${n} pedras na próxima jogada. Semeie agora para deixá-las seguras.`,
+      block: (n, f) =>
+        `${f} ia capturar ${n} pedras. Esta jogada põe uma pedra na cova vazia de que ${f} precisava, e a captura some.`,
+      finish: (n) =>
+        `Restam poucas pedras, então contei até o fim: este é o caminho da vitória (+${n} para você agora).`,
+      setup:
+        "Agora não há jogada extra, mas isto prepara uma: na próxima vez uma cova terminará bem no seu depósito.",
+      safe: (f) =>
+        `Uma jogada tranquila que não deixa nada para ${f} capturar.`,
+      keep: (f) =>
+        `Olhei algumas jogadas à frente: assim você mantém mais pedras do seu lado e dá menos chances a ${f}.`,
+      practice: "Partida com ajuda: é treino, então não conta no seu placar.",
+    },
+    daily: {
+      intro:
+        "Desafio diário: vença a partir daqui! Vou jogar perfeitamente, então escolha cada cova com cuidado.",
+      won: "Desafio resolvido! Você venceu meu melhor jogo.",
+      lost: "Não foi dessa vez. O desafio é o mesmo o dia todo: tente de novo!",
+      retry: "Tentar de novo",
+      title: "Desafio diário de Mancala",
+    },
+  },
+  tr: {
+    help: "Kuyularından birine dokun, taşları sağa doğru her kuyuya birer birer dağıt. Son taş hazinene düşerse bir daha oynarsın!",
+    you: "Sen",
+    p1: "1. oyuncu",
+    p2: "2. oyuncu",
+    foe2p: "rakibin",
+    pitLabel: (no, n) => `${no}. kuyu: ${n} taş`,
+    store: (who, n) => `${who} hazinesi: ${n}`,
+    stones: "taş",
+    youAgain: "Son taşın hazinene düştü. Bir daha oyna!",
+    hopAgain: "Tam hazineme: bir daha oynuyorum!",
+    playerAgain: (p) => `Hazine! ${p}. oyuncu bir daha oynuyor.`,
+    youCapture: (n) => `${n} taş kazandın!`,
+    hopCapture: (n) => `Yakaladım! ${n} taş benim.`,
+    playerCapture: (p, n) => `${p}. oyuncu ${n} taş kazandı!`,
+    sweep:
+      "Bir sıra boşaldı! Tahtada kalan taşlar sahibinin hazinesine gidiyor.",
+    theyAgain: (n) => `${n} hazinesine düştü ve bir daha oynuyor.`,
+    theyCapture: (n, k) => `${n} ${k} taş kazandı.`,
+    quips: {
+      bigSow: ["Vay, tahtada ne uzun bir tur!", "Bir sürü taş yolda!"],
+      hopCapture: ["Hop! Artık benimler.", "Vrak, ne güzel bir av!"],
+      yourCapture: ["Hey, onlar benim taşlarımdı!", "Ah, beni yakaladın!"],
+    },
+    teach: {
+      extra:
+        "Bu kuyuyu seç: son taşı hazinene düşer, böylece bir daha oynarsın.",
+      chain:
+        "Bu kuyuyu seç: hazinende biter, sonra başka bir kuyu da aynısını yapabilir. Üst üste iki hamle!",
+      capture: (n) =>
+        `Bu kuyuyu seç: son taş boş kuyuna düşer ve ${n} taş kazanırsın.`,
+      protect: (n, f) =>
+        `${f} sıradaki hamlede bu ${n} taşı alabilir. Şimdi dağıt da güvende olsunlar.`,
+      block: (n, f) =>
+        `${f} ${n} taş almak üzereydi. Bu hamle, ${f} için gereken boş kuyuya bir taş koyar ve tehlike kalkar.`,
+      finish: (n) =>
+        `Az taş kaldı, ben de sonuna kadar saydım: kazanmanın yolu bu (şimdi sana +${n}).`,
+      setup:
+        "Şu an ekstra hamle yok ama bu hamle hazırlar: sonraki turda bir kuyu tam hazinende bitecek.",
+      safe: (f) => `${f} için alınacak taş bırakmayan sakin bir hamle.`,
+      keep: (f) =>
+        `Birkaç hamle ileriye baktım: böylece tarafında daha çok taş kalır, ${f} daha az şans bulur.`,
+      practice: "Yardımlı oyun: antrenman sayılır, rekoruna eklenmez.",
+    },
+    daily: {
+      intro:
+        "Günlük bulmaca: buradan kazan! Kusursuz oynayacağım, her kuyuyu dikkatle seç.",
+      won: "Bulmaca çözüldü! En iyi oyunumu yendin.",
+      lost: "Bu sefer olmadı. Bulmaca gün boyu aynı: tekrar dene!",
+      retry: "Tekrar dene",
+      title: "Günlük Mangala bulmacası",
+    },
+  },
+  fr: {
+    help: "Touchez un de vos trous pour semer ses graines, une par trou, vers la droite. Si la dernière tombe dans votre grenier, vous rejouez !",
+    you: "Vous",
+    p1: "Joueur 1",
+    p2: "Joueur 2",
+    foe2p: "votre adversaire",
+    pitLabel: (no, n) => `Trou ${no} : ${n} ${n <= 1 ? "graine" : "graines"}`,
+    store: (who, n) => `Grenier de ${who} : ${n}`,
+    stones: "graines",
+    youAgain: "Votre dernière graine est tombée dans votre grenier. Rejouez !",
+    hopAgain: "Pile dans mon grenier : je rejoue !",
+    playerAgain: (p) => `Grenier ! Le joueur ${p} rejoue.`,
+    youCapture: (n) => `Vous capturez ${n} graines !`,
+    hopCapture: (n) => `Hop, je capture ${n} graines !`,
+    playerCapture: (p, n) => `Le joueur ${p} capture ${n} graines !`,
+    sweep:
+      "Une rangée est vide ! Les graines restantes vont dans le grenier de leur propriétaire.",
+    theyAgain: (n) => `${n} finit dans son grenier et rejoue.`,
+    theyCapture: (n, k) => `${n} capture ${k} graines.`,
+    quips: {
+      bigSow: [
+        "Ouah, quel grand tour du plateau !",
+        "Que de graines en route !",
+      ],
+      hopCapture: ["Clac ! Elles sont à moi.", "Croâ, belle prise !"],
+      yourCapture: ["Hé, c'étaient mes graines !", "Aïe, bien joué !"],
+    },
+    teach: {
+      extra:
+        "Choisissez ce trou : sa dernière graine tombe dans votre grenier, donc vous rejouez.",
+      chain:
+        "Choisissez ce trou : il finit dans votre grenier, puis un autre trou peut faire pareil. Deux coups de suite !",
+      capture: (n) =>
+        `Choisissez ce trou : la dernière graine tombe dans votre trou vide et vous capturez ${n} graines.`,
+      protect: (n, f) =>
+        `${f} pourrait capturer ces ${n} graines au prochain coup. Semez-les maintenant pour les mettre à l'abri.`,
+      block: (n, f) =>
+        `${f} allait capturer ${n} graines. Ce coup pose une graine dans le trou vide dont ${f} avait besoin : plus de capture.`,
+      finish: (n) =>
+        `Il reste peu de graines, alors j'ai compté jusqu'au bout : c'est le chemin de la victoire (+${n} pour vous tout de suite).`,
+      setup:
+        "Pas de coup en plus maintenant, mais ça en prépare un : au prochain tour, un trou finira pile dans votre grenier.",
+      safe: (f) => `Un coup tranquille qui ne laisse rien à capturer à ${f}.`,
+      keep: (f) =>
+        `J'ai regardé quelques coups plus loin : vous gardez le plus de graines de votre côté et laissez le moins de chances à ${f}.`,
+      practice:
+        "Partie guidée : c'est de l'entraînement, elle ne compte pas dans votre bilan.",
+    },
+    daily: {
+      intro:
+        "Défi du jour : gagnez à partir d'ici ! Je vais jouer parfaitement, choisissez chaque trou avec soin.",
+      won: "Défi réussi ! Vous avez battu mon meilleur jeu.",
+      lost: "Pas cette fois. Le défi reste le même toute la journée : réessayez !",
+      retry: "Réessayer",
+      title: "Défi Mancala du jour",
+    },
+  },
+  de: {
+    help: "Tippe auf eine deiner Mulden und verteile ihre Steine einzeln nach rechts. Landet der letzte in deinem Speicher, bist du nochmal dran!",
+    you: "Du",
+    p1: "Spieler 1",
+    p2: "Spieler 2",
+    foe2p: "dein Gegner",
+    pitLabel: (no, n) => `Mulde ${no}: ${n} ${n === 1 ? "Stein" : "Steine"}`,
+    store: (who, n) => `Speicher von ${who}: ${n}`,
+    stones: "Steine",
+    youAgain: "Dein letzter Stein liegt im Speicher. Nochmal!",
+    hopAgain: "Direkt in meinen Speicher: Ich bin nochmal dran!",
+    playerAgain: (p) => `Speicher! Spieler ${p} ist nochmal dran.`,
+    youCapture: (n) => `Du hast ${n} Steine erbeutet!`,
+    hopCapture: (n) => `Erwischt! ${n} Steine für mich.`,
+    playerCapture: (p, n) => `Spieler ${p} erbeutet ${n} Steine!`,
+    sweep:
+      "Eine Reihe ist leer! Die restlichen Steine gehen in den Speicher ihres Besitzers.",
+    theyAgain: (n) => `${n} landet im eigenen Speicher und ist nochmal dran.`,
+    theyCapture: (n, k) => `${n} erbeutet ${k} Steine.`,
+    quips: {
+      bigSow: [
+        "Wow, das ist eine lange Runde übers Brett!",
+        "So viele Steine unterwegs!",
+      ],
+      hopCapture: [
+        "Schnapp! Die gehören jetzt mir.",
+        "Quak, ein leckerer Fang!",
+      ],
+      yourCapture: ["Hey, das waren meine Steine!", "Autsch, gut gemacht!"],
+    },
+    teach: {
+      extra:
+        "Nimm diese Mulde: Ihr letzter Stein landet in deinem Speicher, also bist du nochmal dran.",
+      chain:
+        "Nimm diese Mulde: Sie endet in deinem Speicher, und danach kann eine andere Mulde dasselbe. Zwei Züge hintereinander!",
+      capture: (n) =>
+        `Nimm diese Mulde: Der letzte Stein fällt in deine leere Mulde und du erbeutest ${n} Steine.`,
+      protect: (n, f) =>
+        `${f} könnte diese ${n} Steine im nächsten Zug erbeuten. Verteile sie jetzt, dann sind sie sicher.`,
+      block: (n, f) =>
+        `${f} wollte gleich ${n} Steine erbeuten. Dieser Zug legt einen Stein in die leere Mulde, die ${f} brauchte – die Gefahr ist weg.`,
+      finish: (n) =>
+        `Nur noch wenige Steine, also habe ich bis zum Ende gezählt: So gewinnst du (+${n} für dich jetzt).`,
+      setup:
+        "Gerade kein Extrazug, aber dieser Zug bereitet einen vor: Nächstes Mal endet eine Mulde genau in deinem Speicher.",
+      safe: (f) => `Ein ruhiger Zug, der ${f} nichts zum Erbeuten lässt.`,
+      keep: (f) =>
+        `Ich habe ein paar Züge vorausgeschaut: So bleiben die meisten Steine bei dir und ${f} bekommt die wenigsten Chancen.`,
+      practice:
+        "Spiel mit Hops Hilfe: Es zählt als Training, nicht für deine Bilanz.",
+    },
+    daily: {
+      intro:
+        "Tagesrätsel: Gewinne von hier aus! Ich spiele perfekt, also wähle jede Mulde mit Bedacht.",
+      won: "Rätsel gelöst! Du hast mein bestes Spiel geschlagen.",
+      lost: "Diesmal nicht. Das Rätsel bleibt den ganzen Tag gleich: Versuch es nochmal!",
+      retry: "Nochmal",
+      title: "Kalaha-Tagesrätsel",
+    },
+  },
+};

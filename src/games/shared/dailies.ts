@@ -37,6 +37,7 @@ export const DAILY_IDS = [
   "pinball",
   "whackamole",
   "dinorun",
+  "mancala",
 ] as const;
 export type DailyId = (typeof DAILY_IDS)[number];
 

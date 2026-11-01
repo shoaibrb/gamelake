@@ -812,6 +812,36 @@ const fr: GuideSet = {
         ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
+    mancala: {
+      intro:
+        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hop la grenouille en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
+      howTo: [
+        "Le plateau a deux rangées de six trous de quatre graines chacun, et un grenier à chaque bout. Vos trous sont la rangée du bas et votre grenier est celui de droite.",
+        "Touchez un de vos trous pour prendre toutes ses graines. Elles sont semées une à une dans les trous suivants : vers la droite dans votre rangée, dans votre grenier, puis le long de la rangée du haut. Le grenier adverse est sauté.",
+        "Si la dernière graine tombe dans votre grenier, vous rejouez.",
+        "Si la dernière graine tombe dans un trou vide de votre côté et que le trou d'en face contient des graines, vous les capturez toutes, avec la vôtre, directement dans votre grenier.",
+        "Quand une rangée est vide, la partie s'arrête et chacun ajoute à son grenier les graines restées de son côté. Celui qui a le plus de graines gagne.",
+      ],
+      tips: [
+        "Cherchez d'abord les coups en plus. Un trou vous fait rejouer quand son nombre de graines est égal à sa distance au grenier : 1 graine dans le trou collé au grenier, 2 dans celui d'avant, et ainsi de suite.",
+        "Jouez tôt le trou le plus proche de votre grenier quand il est prêt. Jouer d'abord les trous éloignés peut y ajouter une graine et gâcher le coup en plus.",
+        "Surveillez vos trous vides. Un trou vide face à un trou plein, c'est une capture qui vous attend, et c'est pareil pour votre adversaire.",
+        "Ne laissez pas un gros tas en face d'un trou vide adverse. Déplacez-le, ou posez une graine dans son trou vide pour bloquer la capture.",
+        "Gardez des graines de votre côté en fin de partie. Quand une rangée se vide, les graines restantes reviennent à leur propriétaire : une rangée pleine à la fin rapporte des points.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hop éclaire le meilleur trou et explique pourquoi, coup en plus, capture ou trou à protéger. Les parties guidées comptent comme entraînement.",
+        "Activez le look classique pour un plateau de bois foncé avec des billes de verre.",
+      ],
+      faq: [
+        ["Comment jouer au mancala ?", "À votre tour, prenez toutes les graines d'un de vos six trous et semez-les une à une dans les trous suivants, dans le sens inverse des aiguilles d'une montre, en passant par votre grenier mais pas par celui de l'adversaire. Finissez dans votre grenier pour rejouer, ou dans un de vos trous vides pour capturer les graines d'en face. La partie s'arrête quand un côté est vide ; le plus de graines gagne."],
+        ["Comment gagner au mancala ?", "Enchaînez les coups en plus avec les trous qui finissent pile dans votre grenier, préparez des captures avec vos trous vides et protégez vos gros tas des trous vides adverses. Le bouton Apprends-moi montre le meilleur coup et la raison."],
+        ["Le mancala, c'est l'awalé ?", "Ce sont deux jeux de la même famille. L'awalé se joue sans grenier sur le plateau et capture par 2 ou 3 graines ; ici on joue avec les règles du Kalah, avec un grenier à chaque bout, des coups en plus et des captures depuis vos trous vides."],
+        ["Que se passe-t-il si l'on tombe dans un trou vide ?", "Si c'est votre trou et que celui d'en face contient des graines, vous capturez ces graines et la vôtre dans votre grenier. Si le trou d'en face est vide, ou si le trou vide est chez l'adversaire, il ne se passe rien et votre tour s'arrête."],
+        ["Qu'est-ce que le défi Mancala du jour ?", "Chaque jour, tout le monde reçoit la même fin de partie. Vous jouez en premier et Hop joue parfaitement, mais il existe toujours une façon de gagner. Réussissez-le pour garder votre série ; essayez autant de fois que vous voulez."],
+        ["Peut-on jouer au mancala en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Votre ami l'ouvre et la partie commence ; la table vérifie chaque coup. La partie rapide vous trouve un adversaire au hasard et, si personne n'arrive en 20 secondes, Hop prend la place."],
+        ["Hop est-il fort ?", "En facile, Hop choisit souvent un trou au hasard : idéal pour les enfants. En moyen, il regarde trois coups à l'avance, et en difficile une dizaine."],
+        ["Le mancala est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

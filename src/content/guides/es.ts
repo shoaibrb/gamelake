@@ -813,6 +813,36 @@ const es: GuideSet = {
         ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    mancala: {
+      intro:
+        "Juega al Mancala gratis online en un tablero de madera tallada que flota en el lago. Toma las perlas de uno de tus hoyos y siémbralas alrededor del tablero, una en cada hoyo. Si la última cae en tu almacén repites turno; si cae en un hoyo vacío tuyo, capturas. Juega contra la rana Hop en fácil, medio o difícil, con un amigo en la misma pantalla u online, o resuelve el puzle diario.",
+      howTo: [
+        "El tablero tiene dos filas de seis hoyos con cuatro piedras cada uno y un almacén en cada extremo. Tus hoyos son la fila de abajo y tu almacén es el de la derecha.",
+        "Toca uno de tus hoyos para tomar todas sus piedras. Se siembran de una en una en los hoyos siguientes: hacia la derecha por tu fila, en tu almacén y luego por la fila de arriba. El almacén del rival se salta.",
+        "Si la última piedra cae en tu almacén, vuelves a jugar.",
+        "Si la última piedra cae en un hoyo vacío de tu lado y el hoyo de enfrente tiene piedras, las capturas todas, junto con la tuya, directamente a tu almacén.",
+        "Cuando una fila se queda vacía, la partida termina y cada jugador suma a su almacén las piedras que quedan en su lado. Gana quien tenga más piedras.",
+      ],
+      tips: [
+        "Busca primero los turnos extra. Un hoyo te da otro turno cuando su número de piedras coincide con su distancia al almacén: 1 piedra en el hoyo pegado al almacén, 2 en el anterior, y así.",
+        "Juega pronto el hoyo más cercano a tu almacén cuando esté listo. Si mueves antes los lejanos, le puedes añadir una piedra y estropear el turno extra.",
+        "Vigila tus hoyos vacíos. Un hoyo vacío con un hoyo lleno enfrente es una captura esperándote, y lo mismo vale para tu rival.",
+        "No dejes un montón grande frente a un hoyo vacío del rival. Muévelo, o deja una piedra en su hoyo vacío para bloquear la captura.",
+        "Guarda algunas piedras en tu lado al final. Cuando una fila se vacía, las piedras que quedan van a su dueño, así que una fila llena al final vale puntos.",
+        "¿Atascado? Pulsa Enséñame: Hop ilumina el mejor hoyo y te dice por qué, sea un turno extra, una captura o un hoyo que proteger. Las partidas guiadas cuentan como práctica.",
+        "Activa el aspecto clásico para jugar en un tablero de madera oscura con piedras de cristal.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Mancala?", "En tu turno, toma todas las piedras de uno de tus seis hoyos y siémbralas una a una en los hoyos siguientes, en sentido antihorario, pasando por tu almacén pero no por el del rival. Si la última cae en tu almacén, repites; si cae en un hoyo vacío tuyo, capturas las piedras de enfrente. La partida acaba cuando un lado se vacía y gana quien tenga más piedras."],
+        ["¿Cómo se gana al Mancala?", "Encadena turnos extra con los hoyos que terminan justo en tu almacén, prepara capturas con tus hoyos vacíos y protege tus montones de los hoyos vacíos del rival. El botón Enséñame muestra la mejor jugada y el porqué."],
+        ["¿Qué pasa si caes en un hoyo vacío?", "Si es tuyo y el hoyo de enfrente tiene piedras, capturas esas piedras y la tuya a tu almacén. Si el de enfrente está vacío, o el hoyo vacío es del rival, no pasa nada y termina tu turno."],
+        ["¿Qué reglas usa este Mancala?", "Las reglas habituales del Kalah: 6 hoyos por lado, 4 piedras en cada uno, turno extra al terminar en tu almacén, capturas desde tus hoyos vacíos y, al final, las piedras que quedan van al almacén de su dueño."],
+        ["¿Qué es el puzle diario de Mancala?", "Cada día todos reciben la misma posición de final de partida. Mueves tú primero y Hop juega perfecto, pero siempre hay una forma de ganar. Resuélvelo para mantener tu racha diaria; puedes intentarlo las veces que quieras."],
+        ["¿Puedo jugar al Mancala online con un amigo?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Tu amigo lo abre y la partida empieza; la mesa comprueba cada jugada. La partida rápida te busca un rival al azar y, si nadie llega en 20 segundos, Hop ocupa el asiento."],
+        ["¿Qué tan fuerte es Hop?", "En fácil Hop elige muchas veces un hoyo al azar, ideal para niños. En medio mira tres jugadas por delante y en difícil unas once."],
+        ["¿El Mancala es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
   },
 };
 

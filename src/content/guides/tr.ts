@@ -812,6 +812,36 @@ const tr: GuideSet = {
         ["Bu masa tenisi oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    mancala: {
+      intro:
+        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kurbağa Hop'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
+      howTo: [
+        "Tahtada her biri dört taşlı altışar kuyudan oluşan iki sıra ve iki uçta birer hazine var. Senin kuyuların alt sıra, hazinen de sağdaki.",
+        "Kuyularından birine dokunup içindeki bütün taşları al. Taşlar sonraki kuyulara birer birer dağıtılır: kendi sıranda sağa doğru, hazinene ve sonra üst sıra boyunca. Rakibin hazinesi atlanır.",
+        "Son taş hazinene düşerse bir daha oynarsın.",
+        "Son taş kendi tarafındaki boş bir kuyuya düşer ve karşıdaki kuyuda taş varsa, o taşların hepsini kendi taşınla birlikte hazinene alırsın.",
+        "Bir sıra boşalınca oyun biter ve herkes kendi tarafında kalan taşları hazinesine ekler. Hazinesinde en çok taş olan kazanır.",
+      ],
+      tips: [
+        "Önce ekstra hamle ara. Bir kuyudaki taş sayısı hazineye uzaklığına eşitse son taş hazineye düşer: hazinenin yanındaki kuyuda 1 taş, bir öncekinde 2 taş, böyle devam eder.",
+        "Hazinene en yakın kuyu hazır olduğunda onu erken oyna. Önce uzaktaki kuyuları oynarsan ona bir taş ekleyip ekstra hamleyi bozabilirsin.",
+        "Boş kuyularına dikkat et. Karşısında dolu kuyu olan boş bir kuyu seni bekleyen bir taş alma fırsatıdır; aynısı rakibin için de geçerli.",
+        "Rakibin boş kuyusunun karşısında büyük bir yığın bırakma. Ya taşları oyna ya da rakibin boş kuyusuna bir taş düşürüp tehlikeyi kapat.",
+        "Oyunun sonuna doğru kendi tarafında taş tut. Bir sıra boşalınca kalan taşlar sahibine gider, yani sonda dolu bir sıra puan demektir.",
+        "Takıldın mı? Öğret'e bas: Hop en iyi kuyuyu parlatır ve nedenini söyler; ekstra hamle mi, taş alma mı, korunacak bir kuyu mu. Yardımlı oyunlar antrenman sayılır.",
+        "Koyu ahşap tahta ve cam taşlar için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Mangala nasıl oynanır?", "Sıran gelince altı kuyundan birindeki bütün taşları al ve sonraki kuyulara saat yönünün tersine birer birer dağıt; kendi hazinene de taş bırak ama rakibin hazinesini atla. Son taş hazinene düşerse bir daha oyna, kendi boş kuyuna düşerse karşıdaki taşları al. Bir taraf boşalınca oyun biter ve en çok taşı olan kazanır."],
+        ["Mangalada nasıl kazanılır?", "Tam hazinende biten kuyularla ekstra hamleleri zincirle, boş kuyularınla taş alma fırsatları hazırla ve büyük yığınlarını rakibin boş kuyularından koru. Öğret düğmesi en iyi hamleyi ve nedenini gösterir."],
+        ["Son taş boş kuyuya düşerse ne olur?", "Kuyu senin ve karşısında taş varsa, o taşları kendi taşınla birlikte hazinene alırsın. Karşıdaki kuyu boşsa ya da boş kuyu rakibinse bir şey olmaz ve sıra geçer."],
+        ["Bu Mangala hangi kuralları kullanıyor?", "Yaygın Kalah kurallarını: her tarafta 6 kuyu, her kuyuda 4 taş, hazinede biten hamleye ekstra hamle, kendi boş kuyundan taş alma ve oyun sonunda kalan taşların sahibinin hazinesine gitmesi. Türkiye'de geleneksel Mangala'da ise dağıtmaya taşı aldığın kuyudan başlamak ve rakibin kuyusunu çift sayıya getirince taşları almak gibi farklı kurallar da oynanır."],
+        ["Günlük Mangala bulmacası nedir?", "Her gün herkes aynı oyun sonu pozisyonunu alır. İlk hamle senindir ve Hop kusursuz oynar, ama kazanmanın her zaman bir yolu vardır. Günlük serini sürdürmek için çöz; istediğin kadar deneyebilirsin."],
+        ["Arkadaşımla online Mangala oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın açınca oyun başlar; masa her hamleyi kontrol eder. Hızlı eşleşme rastgele bir rakip bulur, 20 saniye içinde kimse gelmezse yeri Hop alır."],
+        ["Hop ne kadar güçlü?", "Kolay seviyede Hop çoğu zaman rastgele bir kuyu seçer, çocuklar için iyi bir başlangıç. Orta seviyede üç hamle, zor seviyede yaklaşık on bir hamle ileriye bakar."],
+        ["Mangala ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
+      ],
+    },
   },
 };
 

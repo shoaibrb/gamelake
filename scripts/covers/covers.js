@@ -1236,6 +1236,57 @@ function pingpong() {
   return o;
 }
 
+/* ---------- 31. Mancala: a carved board floating on the lake, pearls dropping pit by pit into the store ---------- */
+function mancala() {
+  const cx = 200, cy = 206, bw = 360, bh = 192;
+  const PEARL = ["#FFF8EA", "#FFD3E2", "#C4F0EC", "#E2D4FF", "#FFF0BF"];
+  const pearl = (x, y, r, k) =>
+    `<circle cx="${f(x)}" cy="${f(y + r * 0.25)}" r="${r}" fill="#0A3442" opacity=".35"/>` +
+    `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${PEARL[k % PEARL.length]}"/>` +
+    `<circle cx="${f(x - r * 0.35)}" cy="${f(y - r * 0.38)}" r="${f(r * 0.32)}" fill="#fff"/>`;
+  let o = sh(200, 336, 160, 15);
+  o += `<ellipse cx="200" cy="330" rx="150" ry="12" fill="none" stroke="#9AEAEC" stroke-width="3" opacity=".3"/>`;
+  o += pad(62, 316, 22, "#6FC653", "#3E9A3A", -0.6) + pad(346, 308, 16, "#7FD05A", "#3F8C1E", -2.3);
+  o += `<g transform="rotate(-8 ${cx} ${cy})">`;
+  const x0 = cx - bw / 2, y0 = cy - bh / 2;
+  // the board: two-tone wood with a few grain lines
+  o += slab(x0, y0, bw, bh, 70, "#C9955A", "#7A4A22", 12);
+  o += `<path d="M${x0 + 60} ${y0 + 28} H${x0 + bw - 70} M${x0 + 40} ${y0 + bh - 26} H${x0 + bw - 50}" stroke="#A8743E" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  // stores at both ends
+  const store = (x) =>
+    `<rect x="${x - 21}" y="${y0 + 20}" width="42" height="${bh - 40}" rx="21" fill="#0E5562"/>` +
+    `<rect x="${x - 21}" y="${y0 + 26}" width="42" height="${bh - 46}" rx="21" fill="#178A88"/>`;
+  o += store(x0 + 36) + store(x0 + bw - 36);
+  // twelve pits, with pearls (counts as in a real mid-game)
+  const top = [3, 5, 0, 4, 2, 6], bottom = [4, 1, 5, 0, 6, 3];
+  const colW = (bw - 144) / 6;
+  let k = 0;
+  const pit = (x, y, n) => {
+    let s = `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(colW * 0.43)}" ry="33" fill="#0E5562"/>` +
+      `<ellipse cx="${f(x)}" cy="${f(y + 3)}" rx="${f(colW * 0.43)}" ry="30" fill="#178A88"/>`;
+    for (let j = 0; j < n; j++) {
+      const r = 0.4 * Math.sqrt(j) * 14, a = j * 2.4;
+      s += pearl(x + Math.cos(a) * r * 0.75, y + 2 + Math.sin(a) * r * 0.85, 7.5, k++);
+    }
+    return s;
+  };
+  for (let c = 0; c < 6; c++) {
+    const x = x0 + 72 + colW * (c + 0.5);
+    o += pit(x, y0 + 54, top[c]) + pit(x, y0 + bh - 52, bottom[c]);
+  }
+  // store pearls
+  for (let j = 0; j < 11; j++) o += pearl(x0 + 30 + (j % 2) * 12, y0 + 46 + j * 9.5, 7.5, j + 2);
+  for (let j = 0; j < 8; j++) o += pearl(x0 + bw - 42 + (j % 2) * 12, y0 + 70 + j * 9.5, 7.5, j);
+  // the sowing hand: pearls arcing from the last bottom pit into the store
+  const sx = x0 + 72 + colW * 5.5, sy = y0 + bh - 52;
+  const ex = x0 + bw - 36, ey = y0 + 42;
+  o += `<path d="M${f(sx)} ${f(sy - 22)} Q${f(sx + 20)} ${f(y0 - 40)} ${f(ex)} ${f(ey - 8)}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 11" opacity=".9"/>`;
+  o += pearl(sx + 8, y0 - 6, 8, 1) + pearl(ex - 6, ey - 22, 8, 3);
+  o += `<circle cx="${f(ex)}" cy="${f(ey + 30)}" r="27" fill="none" stroke="${LIME}" stroke-width="5" opacity=".95"/>`;
+  o += `</g>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1247,6 +1298,7 @@ const COVERS = {
   airhockey,
   dinorun,
   pingpong,
+  mancala,
 };
 
 const q = new URLSearchParams(location.search);

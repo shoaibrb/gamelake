@@ -37,6 +37,7 @@ import { WhackAMole } from "./WhackDiagram";
 import { AirHockey } from "./AirHockeyDiagram";
 import { DinoRun } from "./DinoRunDiagram";
 import { PingPong } from "./PingPongDiagram";
+import { Mancala } from "./MancalaDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3634,5 +3635,7 @@ export function Diagram({
       return <DinoRun d={spec} alt={alt} />;
     case "pingpong":
       return <PingPong d={spec} alt={alt} />;
+    case "mancala":
+      return <Mancala d={spec} alt={alt} t={t.mancala} />;
   }
 }
