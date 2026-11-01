@@ -60,6 +60,16 @@ import wordSearchForKids from "./word-search-for-kids";
  * Guides translated into this language, in any order (pages list them in the English order).
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
+import howToPlayAsteroidGame from "./how-to-play-asteroid-game";
+import asteroidGameTips from "./asteroid-game-tips";
+import howToPlayMiniGolf from "./how-to-play-mini-golf";
+import miniGolfTips from "./mini-golf-tips";
+import howToPlayBrickBreaker from "./how-to-play-brick-breaker";
+import brickBreakerTips from "./brick-breaker-tips";
+import brickBreakerHistory from "./brick-breaker-history";
+import howToPlayPinball from "./how-to-play-pinball";
+import pinballTips from "./pinball-tips";
+
 export const translations: TranslatedArticle[] = [
   g5LetterWordGameStrategy,
   bestStartingWords,
@@ -117,4 +127,13 @@ export const translations: TranslatedArticle[] = [
   waterSortPuzzleTips,
   wordSearchForKids,
   playChessOnlineWithFriends,
+  howToPlayAsteroidGame,
+  asteroidGameTips,
+  howToPlayMiniGolf,
+  miniGolfTips,
+  howToPlayBrickBreaker,
+  brickBreakerTips,
+  brickBreakerHistory,
+  howToPlayPinball,
+  pinballTips,
 ];
