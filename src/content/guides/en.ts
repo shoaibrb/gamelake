@@ -734,6 +734,34 @@ const en: GuideSet = {
         ["Is there a classic arcade version?", "Switch on Classic look under the game for a red arcade-cabinet skin with glowing red digits for your score and time. The rules stay the same."],
       ],
     },
+    airhockey: {
+      intro:
+        "Play Air Hockey free online: slide your lily pad across a glassy lake table and smash the pearl into Hop's goal. First to 7 wins. Easy, Medium and Hard Hop, 2 players on one phone or computer, a Teach me coach and a retro Classic look. No download, made for phones.",
+      howTo: [
+        "Drag your lily pad on your half of the table (the bottom half on a phone, the left half on a computer). With a mouse, just move it; you can also steer with W A S D or the arrow keys.",
+        "Hit the pearl into Hop's goal, the gap in the far end of the table. You can't cross the centre line, so wait for the pearl to come to your side.",
+        "Swing through the pearl instead of just touching it: the speed of your lily pad goes into the pearl, so a fast swing makes a fast shot.",
+        "Guard your own goal between shots. Stand on the line between the pearl and the middle of your goal, a little way out in front.",
+        "Every goal is a point, and the player who was scored on serves next. The first to 7 goals wins the match.",
+      ],
+      tips: [
+        "Bank shots beat a goalie in the middle: aim at a side rail and the pearl bounces in at an angle that's hard to block.",
+        "Don't chase the pearl into Hop's half of the table. Hit it, then slide straight back in front of your goal.",
+        "Never push the pearl from in front of it towards your own goal. If it's behind your lily pad, go around it first.",
+        "A slow pearl on your side is a free shot: line up behind it, aim for the side of the goal Hop isn't covering, then swing.",
+        "On Easy, Hop can't read bank shots. On Hard, he can, so mix straight shots and banks to keep him guessing.",
+        "Learning? Press Teach me: Hop marks where to stand or the shot to take, with a dotted line for the pearl and one line saying why. The pearl moves a bit slower, and coached matches are practice, so they don't count for your record.",
+        "Switch on the Classic look for a white arcade table with air holes, red and blue mallets and an LED scoreboard.",
+      ],
+      faq: [
+        ["How do you play Air Hockey?", "Each player has a mallet (here, a lily pad) on their own half of the table. Hit the puck (the pearl) into the other player's goal and stop it going into yours. Every goal scores a point, and the first to 7 wins."],
+        ["What are the basic rules of air hockey?", "Stay on your own half, score by getting the puck fully into the other goal, and the player who was scored on serves next. In this game a match goes to 7 goals, which is also the usual game length on real tables."],
+        ["How do you win at air hockey?", "Defend first: keep your mallet between the puck and the middle of your goal. Then attack with bank shots off the side rails and quick straight shots to the side of the goal your opponent isn't covering."],
+        ["Can two people play Air Hockey on one device?", "Yes. Choose 2 players. On a phone, one player holds the bottom half and the other the top half. On a computer, player 1 uses the mouse or W A S D and player 2 uses the arrow keys."],
+        ["Is Air Hockey free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Is there a version for kids?", "Yes. On Easy, Hop is slow and often a step behind, so young players can win, and Teach me shows where to stand and where to shoot."],
+      ],
+    },
   },
 };
 

@@ -730,6 +730,34 @@ const de: GuideSet = {
         ["Gibt es einen klassischen Spielautomaten-Look?", "Schalte unter dem Spiel Klassischer Look ein: Dann siehst du einen roten Spielautomaten mit leuchtend roten Ziffern für Punkte und Zeit. Die Regeln bleiben gleich."],
       ],
     },
+    airhockey: {
+      intro:
+        "Spiel Airhockey kostenlos online: Schieb dein Seerosenblatt über einen gläsernen Seetisch und schieß die Perle in Hops Tor. Wer zuerst 7 Tore hat, gewinnt. Hop auf Leicht, Mittel und Schwer, 2 Spieler an einem Handy oder Computer, ein Zeig's-mir-Coach und ein klassischer Retro-Look. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Zieh dein Seerosenblatt auf deiner Tischhälfte (auf dem Handy unten, am Computer links). Mit der Maus musst du sie nur bewegen; du kannst auch mit W A S D oder den Pfeiltasten steuern.",
+        "Schieß die Perle in Hops Tor, die Lücke am anderen Ende des Tisches. Über die Mittellinie darfst du nicht, also warte, bis die Perle auf deine Seite kommt.",
+        "Schlag durch die Perle hindurch, statt sie nur anzutippen: Das Tempo deines Blatts geht auf die Perle über, ein schneller Schwung gibt einen schnellen Schuss.",
+        "Bewach zwischen den Schüssen dein Tor. Stell dich auf die Linie zwischen Perle und Tormitte, ein Stück davor.",
+        "Jedes Tor ist ein Punkt, und wer das Tor kassiert hat, hat als Nächstes Anstoß. Wer zuerst 7 Tore hat, gewinnt das Spiel.",
+      ],
+      tips: [
+        "Bandenschüsse schlagen einen Torwart in der Mitte: Ziel auf eine Seitenbande, dann kommt die Perle in einem schwer zu haltenden Winkel.",
+        "Jag der Perle nicht bis in Hops Hälfte hinterher. Schlag zu und rutsch sofort zurück vor dein Tor.",
+        "Schieb die Perle nie von vorn in Richtung deines eigenen Tors. Liegt sie hinter deinem Blatt, geh erst um sie herum.",
+        "Eine langsame Perle auf deiner Seite ist ein Freischuss: Stell dich dahinter, ziel auf die Torseite, die Hop nicht deckt, und schlag zu.",
+        "Auf Leicht kann Hop Bandenschüsse nicht lesen. Auf Schwer schon, also misch gerade Schüsse und Banden.",
+        "Am Lernen? Drück Zeig's mir: Hop markiert, wo du stehen oder welchen Schuss du spielen sollst, mit einer gepunkteten Linie für die Perle und einem Satz, warum. Die Perle ist etwas langsamer, und Spiele mit Hilfe sind Training, sie zählen nicht für deine Bilanz.",
+        "Schalt den klassischen Look ein für einen weißen Spielhallentisch mit Luftlöchern, roten und blauen Schlägern und LED-Anzeige.",
+      ],
+      faq: [
+        ["Wie spielt man Airhockey?", "Jeder Spieler hat einen Schläger (hier ein Seerosenblatt) auf seiner Tischhälfte. Schieß den Puck (die Perle) ins gegnerische Tor und lass ihn nicht in dein eigenes. Jedes Tor zählt einen Punkt, wer zuerst 7 hat, gewinnt."],
+        ["Was sind die Grundregeln beim Airhockey?", "Bleib in deiner Hälfte, ein Tor zählt, wenn der Puck ganz im anderen Tor ist, und wer das Tor kassiert, hat Anstoß. Hier geht ein Spiel bis 7 Tore, so lang wie ein übliches Spiel an echten Tischen."],
+        ["Wie gewinnt man beim Airhockey?", "Erst verteidigen: Halt den Schläger zwischen Puck und Tormitte. Dann angreifen, mit Bandenschüssen über die Seiten und schnellen geraden Schüssen auf die Torseite, die der Gegner nicht deckt."],
+        ["Können zwei Leute an einem Gerät spielen?", "Ja. Wähl 2 Spieler. Auf dem Handy nimmt einer die untere und einer die obere Hälfte. Am Computer spielt Spieler 1 mit Maus oder W A S D und Spieler 2 mit den Pfeiltasten."],
+        ["Ist Airhockey kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Gibt es eine Version für Kinder?", "Ja. Auf Leicht ist Hop langsam und oft zu spät, so können auch Kinder gewinnen, und Zeig's mir zeigt, wo sie stehen und wohin sie schießen sollen."],
+      ],
+    },
   },
 };
 

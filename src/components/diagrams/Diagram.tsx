@@ -34,6 +34,7 @@ import { Golf } from "./GolfDiagram";
 import { BrickBreaker } from "./BrickDiagram";
 import { Pinball } from "./PinballDiagram";
 import { WhackAMole } from "./WhackDiagram";
+import { AirHockey } from "./AirHockeyDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3625,5 +3626,7 @@ export function Diagram({
       return <BrickBreaker d={spec} alt={alt} />;
     case "whackamole":
       return <WhackAMole d={spec} alt={alt} />;
+    case "airhockey":
+      return <AirHockey d={spec} alt={alt} />;
   }
 }

@@ -69,6 +69,9 @@ import pinballHowToPlay from "./en/how-to-play-pinball";
 import pinballTips from "./en/pinball-tips";
 import whackTips from "./en/whack-a-mole-tips";
 import whatIsWhackAMole from "./en/what-is-whack-a-mole";
+import airHockeyHowToPlay from "./en/how-to-play-air-hockey";
+import airHockeyTips from "./en/air-hockey-tips";
+import airHockeyHistory from "./en/air-hockey-history";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -143,6 +146,9 @@ export const articles: Article[] = [
   pinballTips,
   whatIsWhackAMole,
   whackTips,
+  airHockeyHowToPlay,
+  airHockeyTips,
+  airHockeyHistory,
 ];
 
 export const guidesPath = "/guides/";

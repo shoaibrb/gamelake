@@ -567,7 +567,34 @@ export type DiagramSpec =
   | SpaceRocksDiagram
   | GolfDiagram
   | BrickBreakerDiagram
-  | WhackAMoleDiagram;
+  | WhackAMoleDiagram
+  | AirHockeyDiagram;
+
+/**
+ * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hop's at the
+ * top). A `shot` is traced with the game's engine from `puck` towards `aim`, bouncing off the rails
+ * (and off Hop's lily pad if `hop` is drawn), with a lime dot at each bounce.
+ */
+export type AirHockeyDiagram = {
+  kind: "airhockey";
+  /** Your lily pad, Hop's lily pad and the pearl. */
+  you?: [number, number];
+  hop?: [number, number];
+  puck?: [number, number];
+  shot?: { aim: [number, number]; speed?: number };
+  /** Lime dashed rings: where to stand. */
+  spots?: [number, number][];
+  /** Cream dashed line from the middle of your goal to the pearl (the line to guard). */
+  guardLine?: boolean;
+  /** The goal reflected beyond the left or right rail, with a line from the pearl to it (aiming a bank). */
+  mirror?: "left" | "right";
+  /** Lime shaded areas [x, y, w, h]. */
+  zones?: [number, number, number, number][];
+  arrows?: { from: [number, number]; to: [number, number]; color?: "lime" | "orange" | "cream" }[];
+  /** Show only this slice of the table, [y from, y to]. */
+  window?: [number, number];
+  maxWidth?: number;
+};
 
 type Pt = [number, number];
 /**

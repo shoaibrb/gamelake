@@ -730,6 +730,34 @@ const fr: GuideSet = {
         ["Y a-t-il une version borne d'arcade ?", "Activez Look classique sous le jeu pour une borne d'arcade rouge avec des chiffres lumineux pour le score et le temps. Les règles restent les mêmes."],
       ],
     },
+    airhockey: {
+      intro:
+        "Jouez gratuitement au Air Hockey en ligne : faites glisser votre nénuphar sur une table de lac vitrée et envoyez la perle dans le but de Hop. Le premier à 7 gagne. Hop en Facile, Moyen et Difficile, 2 joueurs sur le même téléphone ou ordinateur, un coach Apprends-moi et un Look classique rétro. Sans téléchargement, pensé pour le mobile.",
+      howTo: [
+        "Faites glisser votre nénuphar sur votre moitié de table (celle du bas sur téléphone, celle de gauche sur ordinateur). À la souris, il suffit de la bouger ; vous pouvez aussi utiliser Z Q S D, W A S D ou les flèches.",
+        "Envoyez la perle dans le but de Hop, l'ouverture au bout de la table. Vous ne pouvez pas dépasser la ligne centrale : attendez que la perle vienne de votre côté.",
+        "Frappez à travers la perle au lieu de juste la toucher : la vitesse de votre nénuphar passe dans la perle, donc un geste rapide donne un tir rapide.",
+        "Protégez votre but entre deux tirs. Placez-vous sur la ligne entre la perle et le milieu de votre but, un peu en avant.",
+        "Chaque but vaut un point, et le joueur qui vient d'encaisser sert ensuite. Le premier à 7 buts gagne le match.",
+      ],
+      tips: [
+        "Les tirs en bande battent un gardien au milieu : visez une bande latérale et la perle rentre avec un angle difficile à arrêter.",
+        "Ne poursuivez pas la perle dans le camp de Hop. Frappez, puis revenez tout de suite devant votre but.",
+        "Ne poussez jamais la perle par devant vers votre propre but. Si elle est derrière votre nénuphar, contournez-la d'abord.",
+        "Une perle lente de votre côté, c'est un tir gratuit : placez-vous derrière, visez le côté du but que Hop ne couvre pas, puis frappez.",
+        "En Facile, Hop ne sait pas lire les tirs en bande. En Difficile, si : alternez tirs droits et bandes pour le surprendre.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hop indique où vous placer ou quel tir jouer, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. La perle va un peu moins vite, et les matchs coachés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
+        "Activez le Look classique pour une table d'arcade blanche avec trous d'air, maillets rouge et bleu et tableau de score à LED.",
+      ],
+      faq: [
+        ["Comment jouer au Air Hockey ?", "Chaque joueur a un maillet (ici, un nénuphar) sur sa moitié de table. Envoyez le palet (la perle) dans le but adverse et empêchez-le d'entrer dans le vôtre. Chaque but vaut un point, et le premier à 7 gagne."],
+        ["Quelles sont les règles de base du hockey sur table ?", "Restez dans votre moitié, marquez en faisant entrer entièrement le palet dans l'autre but, et celui qui encaisse sert. Ici, un match se joue en 7 buts, comme une partie habituelle sur les vraies tables."],
+        ["Comment gagner au air hockey ?", "Défendez d'abord : gardez votre maillet entre le palet et le milieu de votre but. Attaquez ensuite avec des tirs en bande et des tirs droits rapides du côté que l'adversaire ne couvre pas."],
+        ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs. Sur téléphone, un joueur prend la moitié du bas et l'autre celle du haut. Sur ordinateur, le joueur 1 utilise la souris ou Z Q S D et le joueur 2 les flèches."],
+        ["Le Air Hockey est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Y a-t-il une version pour les enfants ?", "Oui. En Facile, Hop est lent et souvent en retard, donc les plus jeunes peuvent gagner, et Apprends-moi leur montre où se placer et où tirer."],
+      ],
+    },
   },
 };
 
