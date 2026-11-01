@@ -1192,6 +1192,50 @@ function dinorun() {
   return o + `</g>`;
 }
 
+/* ---------- 26. Ping Pong: a table floating on the lake, Hop's paddle at the far end, a curving rally ---------- */
+function pingpong() {
+  const cx = 200, cy = 204, tw = 188, th = 236;
+  let o = sh(200, 350, 150, 14, 0.3);
+  // ripples where the table floats
+  o += `<ellipse cx="200" cy="336" rx="136" ry="13" fill="none" stroke="#9AEAEC" stroke-width="3" opacity=".35"/>`;
+  o += pad(70, 318, 22, "#6FC653", "#3E9A3A", -0.6) + pad(336, 300, 17, "#7FD05A", "#3F8C1E", -2.2);
+  o += `<g transform="rotate(-7 ${cx} ${cy})">`;
+  const x0 = cx - tw / 2, y0 = cy - th / 2;
+  // cream rim (two-tone), then the blue-green top with a soft shade
+  o += slab(x0 - 8, y0 - 8, tw + 16, th + 16, 18, CREAM, CREAM_D, 9);
+  o += `<rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="12" fill="#178A88"/>`;
+  o += `<path d="M${x0} ${y0 + th * 0.55} L${x0 + tw} ${y0 + th * 0.25} V${y0 + th - 12} q0 12 -12 12 H${x0 + 12} q-12 0 -12 -12Z" fill="#127274" opacity=".55"/>`;
+  o += `<rect x="${x0 + 9}" y="${y0 + 9}" width="${tw - 18}" height="${th - 18}" rx="6" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>`;
+  o += `<path d="M${cx} ${y0 + 9} V${y0 + th - 9}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`;
+  // the net, with posts sticking out over the water
+  o += `<rect x="${x0 - 16}" y="${cy + 3}" width="${tw + 32}" height="7" rx="2" fill="#0B4E5A" opacity=".45"/>`;
+  o += `<rect x="${x0 - 16}" y="${cy - 5}" width="${tw + 32}" height="9" rx="2" fill="${CREAM}"/>`;
+  for (let x = x0 - 12; x < x0 + tw + 14; x += 8) o += `<path d="M${x} ${cy - 5} V${cy + 4}" stroke="#178A88" stroke-width="1.2" opacity=".5"/>`;
+  o += `<rect x="${x0 - 24}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/><rect x="${x0 + tw + 14}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/>`;
+  // Hop peeking over the far end, behind his orange paddle
+  const hx = cx + 38, hy = y0 - 22;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="34" ry="22" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="33" ry="21" fill="#6FC653"/>`;
+  for (const d of [-16, 16])
+    o += `<circle cx="${hx + d}" cy="${hy - 14}" r="12" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 14}" r="8.5" fill="#fff"/><circle cx="${hx + d - 2}" cy="${hy - 11}" r="4" fill="${INK}"/>`;
+  o += `<path d="M${hx - 10} ${hy + 2} Q${hx} ${hy + 10} ${hx + 10} ${hy + 2}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const paddle = (x, y, w, face, side, handleUp) =>
+    `<rect x="${x - 6}" y="${handleUp ? y - 26 : y + 6}" width="12" height="26" rx="5" fill="#8A5634"/>` +
+    `<rect x="${x - w / 2}" y="${y - 7}" width="${w}" height="16" rx="8" fill="${side}"/><rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="16" rx="8" fill="${face}"/>` +
+    `<rect x="${x - w / 2 + 8}" y="${y - 7}" width="${w - 16}" height="4" rx="2" fill="#fff" opacity=".5"/>`;
+  o += paddle(hx - 4, y0 + 30, 62, "#FF8A57", "#C4532A", true);
+  // the ball's curving way from your paddle towards the far corner
+  const px = cx - 46, py = y0 + th - 30;
+  o += `<path d="M${px + 10} ${py - 16} C${cx - 30} ${cy + 40} ${cx - 70} ${cy - 20} ${cx - 38} ${y0 + 70}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".9"/>`;
+  const bx = cx - 38, by = y0 + 70;
+  o += `<ellipse cx="${bx + 8}" cy="${by + 14}" rx="11" ry="6" fill="#0B4E5A" opacity=".35"/>`;
+  o += `<circle cx="${bx}" cy="${by}" r="12" fill="#E8D7B4"/><circle cx="${bx - 1}" cy="${by - 1.5}" r="10.5" fill="#fff"/><circle cx="${bx - 4}" cy="${by - 5}" r="3" fill="#fff"/>`;
+  o += paddle(px, py, 70, LIME, "#7FA51E", false);
+  o += `</g>`;
+  // a little splash where the last ball went in
+  o += `<path d="M318 330 q4 -16 8 0 M330 328 q3 -12 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1202,6 +1246,7 @@ const COVERS = {
   whackamole,
   airhockey,
   dinorun,
+  pingpong,
 };
 
 const q = new URLSearchParams(location.search);

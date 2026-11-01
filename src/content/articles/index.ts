@@ -74,6 +74,9 @@ import airHockeyTips from "./en/air-hockey-tips";
 import airHockeyHistory from "./en/air-hockey-history";
 import dinoHowToPlay from "./en/how-to-play-dinosaur-game";
 import dinoTips from "./en/dinosaur-game-high-score-tips";
+import pingPongHowToPlay from "./en/how-to-play-ping-pong";
+import pingPongTips from "./en/ping-pong-tips";
+import pingPongVsTableTennis from "./en/ping-pong-vs-table-tennis";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -153,6 +156,9 @@ export const articles: Article[] = [
   airHockeyHistory,
   dinoHowToPlay,
   dinoTips,
+  pingPongHowToPlay,
+  pingPongTips,
+  pingPongVsTableTennis,
 ];
 
 export const guidesPath = "/guides/";

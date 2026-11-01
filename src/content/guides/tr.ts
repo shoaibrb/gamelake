@@ -784,6 +784,34 @@ const tr: GuideSet = {
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve üyelik gerekmez."],
       ],
     },
+    pingpong: {
+      intro:
+        "Gölde yüzen bir masada kurbağa Hop'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
+      howTo: [
+        "Raketini kaydırmak için masada herhangi bir yere sürükle. Bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan.",
+        "Topu Hop'un raketinin arkasına geçecek şekilde geri gönder. Topun rakete değdiği yer açıyı belirler: orta düz gönderir, kenarlar yana gönderir.",
+        "Vururken raketini oynatırsan top falso alır ve yolda kavis çizer. Ralli her vuruşta hızlanır.",
+        "Top bir raketin arkasına geçerse sayıyı diğer oyuncu alır. Servis her iki sayıda bir, 10–10'dan sonra her sayıda değişir.",
+        "11 sayıya ilk ulaşan kazanır ama iki sayı fark gerekir. Kolay, Orta ya da Zor, tek cihazda 2 oyuncu ya da Çevrimiçi seç.",
+      ],
+      tips: [
+        "Yan kenarlara dikkat et: kenara giden top aynı açıyla seker, yani topun şimdi gittiği yere değil, döneceği yere git.",
+        "Raketinin kenarlarını kullan. Dik açıyla giden bir topa Hop'un yetişmesi, ortadan dönen bir toptan çok daha zordur.",
+        "Hop'tan uzağa nişan al. Raketi soldaysa topu masanın sağ tarafına gönder.",
+        "Her vuruştan sonra ortaya doğru dön. Oradan iki tarafa da yetişirsin.",
+        "Uzun rallilerde top sürekli hızlanır, bu yüzden Hop vurur vurmaz hareket etmeye başla.",
+        "Öğreniyor musun? Öğret'e bas: Hop topun yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi çizer, nedenini de tek cümleyle söyler. Oyun biraz yavaşlar ve yardımlı oyunlar antrenman sayılır, galibiyete yazılmaz.",
+        "Siyah beyaz, eski usul bir oyun salonu ekranı için Klasik görünümü aç: düz raketler, kare top ve büyük piksel rakamlar.",
+      ],
+      faq: [
+        ["Online masa tenisi nasıl oynanır?", "Raketini top ona çarpıp rakibin raketinin arkasına geçecek şekilde oynat. Telefonda sürükle; bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan. Top diğer raketi her geçtiğinde bir sayı alırsın; 2 farkla 11'e ilk ulaşan kazanır."],
+        ["Topa nasıl falso verilir?", "Rakete çarptığı anda raketini yana doğru oynat. Ne kadar hızlı kaydırırsan top o kadar kavis çizer."],
+        ["Aynı cihazda iki kişi oynanır mı?", "Evet. 2 oyuncu seç: telefonda 1. oyuncu alt yarıda, 2. oyuncu üst yarıda sürükler. Bilgisayarda masa yana döner; 1. oyuncu W ve S, 2. oyuncu ok tuşlarıyla oynar."],
+        ["Arkadaşımla online masa tenisi oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz aynı anda kendi ekranınızda oynarsınız; skoru ve her vuruşu masa belirler, bu yüzden yavaş bağlantıda bile adil kalır. Hızlı eşleşme sana rastgele bir rakip bulur."],
+        ["Hop ne kadar zor?", "Kolay'da Hop yavaştır ve topu sık sık yanlış hesaplar, başlamak için iyidir. Orta dengeli bir maçtır; Zor'da hızlı tepki verir, senden uzağa nişan alır ve falso kullanır."],
+        ["Bu masa tenisi oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
   },
 };
 

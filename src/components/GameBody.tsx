@@ -33,6 +33,7 @@ import { Pinball } from "@/games/pinball/Pinball";
 import { WhackAMole } from "@/games/whackamole/WhackAMole";
 import { AirHockey } from "@/games/airhockey/AirHockey";
 import { DinoRun } from "@/games/dinorun/DinoRun";
+import { PingPong } from "@/games/pingpong/PingPong";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -121,6 +122,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <AirHockey locale={locale} />
       ) : game.id === "dinorun" ? (
         <DinoRun locale={locale} />
+      ) : game.id === "pingpong" ? (
+        <PingPong locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

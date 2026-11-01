@@ -61,4 +61,23 @@ export interface RacePlugin<Sec = unknown, P = unknown> {
   reveal?(secret: Sec): unknown;
 }
 
-export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+/**
+ * A real-time game (Ping Pong): the table runs `tick` `hz` times a second while the round is on, and
+ * sends every seat `snap` after each tick. Player messages go to `input` and are not saved or
+ * broadcast on their own (they arrive many times a second).
+ */
+export interface LivePlugin<S = unknown> {
+  kind: "live";
+  hz: number;
+  init(seats: number, rand: Rand, round: number, now: number): S;
+  /** A player's message; may return a reply for that player only (e.g. a clock-sync answer). */
+  input(s: S, seat: number, d: unknown, now: number): unknown;
+  /** Advance to `now`. Return true when something worth saving changed (a point, the end). */
+  tick(s: S, now: number, rand: Rand): boolean;
+  snap(s: S, seat: number, now: number): unknown;
+  result(s: S): { winner: number | "draw" } | null;
+  /** What goes into the table view (score etc.), sent with the normal state messages. */
+  view(s: S, seat: number): unknown;
+}
+
+export type Plugin = TurnPlugin<any, any> | RacePlugin<any, any> | LivePlugin<any>; // eslint-disable-line @typescript-eslint/no-explicit-any

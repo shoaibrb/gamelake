@@ -24,6 +24,7 @@ import { minigolf } from "./minigolf";
 import { pinball } from "./pinball";
 import { whackamole } from "./whackamole";
 import { dinorun } from "./dinorun";
+import { pingpong } from "./pingpong";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -49,4 +50,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   pinball,
   whackamole,
   dinorun,
+  pingpong,
 };

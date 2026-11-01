@@ -784,6 +784,34 @@ const fr: GuideSet = {
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
+    pingpong: {
+      intro:
+        "Jouez au ping-pong gratuitement en ligne contre Hop la grenouille, sur une table qui flotte sur le lac. Faites glisser la raquette, donnez un angle avec le bord, ajoutez de l'effet en glissant et gagnez l'échange pendant que la balle accélère. Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, jouez à 2 sur le même téléphone ou clavier, ou affrontez un ami en ligne en temps réel.",
+      howTo: [
+        "Glissez n'importe où sur la table pour déplacer la raquette. Sur ordinateur, utilisez la souris, W/S ou les flèches.",
+        "Renvoyez la balle au-delà de la raquette de Hop. L'endroit où elle touche la raquette fixe l'angle : le milieu l'envoie tout droit, les bords sur le côté.",
+        "Bougez la raquette en frappant pour donner de l'effet : la balle tourne en chemin. L'échange accélère à chaque coup.",
+        "Si la balle passe une raquette, l'autre joueur marque le point. Le service change tous les deux points, puis à chaque point à partir de 10–10.",
+        "Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, 2 joueurs sur un appareil, ou En ligne.",
+      ],
+      tips: [
+        "Surveillez les bords : une balle qui touche le bord rebondit avec le même angle, alors allez là où elle reviendra, pas là où elle va maintenant.",
+        "Utilisez les bords de la raquette. Une balle très en angle est bien plus dure à atteindre pour Hop qu'une balle renvoyée au milieu.",
+        "Visez loin de Hop. Si sa raquette est à gauche, envoyez la balle du côté droit de la table.",
+        "Après chaque coup, revenez vers le centre. De là, vous atteignez les deux côtés.",
+        "Dans les longs échanges la balle accélère sans cesse : bougez dès que Hop frappe.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hop dessine le trajet de la balle, un point lumineux là où elle arrivera et une raquette fantôme là où doit être la vôtre, avec une phrase pour expliquer. Le jeu ralentit un peu et les parties guidées sont un entraînement : elles ne comptent pas comme victoires.",
+        "Activez le Look classique pour un écran d'arcade en noir et blanc, avec des raquettes plates, une balle carrée et de grands chiffres pixelisés.",
+      ],
+      faq: [
+        ["Comment jouer au ping-pong en ligne ?", "Déplacez la raquette pour que la balle rebondisse dessus et passe celle de l'adversaire. Sur téléphone, glissez ; sur ordinateur, utilisez la souris, W/S ou les flèches. Vous marquez un point chaque fois que la balle passe l'autre raquette ; le premier à 11 avec deux points d'écart gagne."],
+        ["Comment donner de l'effet à la balle ?", "Bougez la raquette sur le côté au moment où elle touche la balle. Plus le geste est rapide, plus la balle tourne."],
+        ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs : sur téléphone, le joueur 1 glisse dans la moitié du bas et le joueur 2 dans celle du haut. Sur ordinateur, la table se met de côté : le joueur 1 utilise W et S, le joueur 2 les flèches."],
+        ["Puis-je jouer au ping-pong en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Vous jouez en même temps, chacun sur son écran ; la table compte les points et juge chaque frappe, donc c'est équitable même avec une connexion lente. La partie rapide vous trouve un adversaire au hasard."],
+        ["Hop est-il difficile ?", "En Facile, Hop est lent et juge souvent mal la balle : idéal pour commencer. Moyen est un match équilibré, et en Difficile il réagit vite, vise loin de vous et met de l'effet."],
+        ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

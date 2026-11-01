@@ -784,6 +784,34 @@ const pt: GuideSet = {
         ["É grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    pingpong: {
+      intro:
+        "Jogue ping pong grátis online contra o sapo Hop numa mesa que flutua na lagoa. Mova a raquete, dê ângulo com a borda, deslize para dar efeito e vença o rali enquanto a bola acelera. Ganha quem fizer 11 pontos com dois de vantagem. Escolha Fácil, Médio ou Difícil, jogue em 2 no mesmo celular ou teclado, ou jogue online com um amigo em tempo real.",
+      howTo: [
+        "Arraste em qualquer lugar da mesa para mover a raquete. No computador, use o mouse, W/S ou as setas.",
+        "Rebata a bola para passar pela raquete do Hop. O ponto onde ela bate na raquete define o ângulo: o meio manda reto, as bordas mandam para os lados.",
+        "Mexa a raquete ao bater para dar efeito: a bola faz curva no caminho. O rali fica mais rápido a cada batida.",
+        "Se a bola passa de uma raquete, o outro jogador ganha o ponto. O saque troca a cada dois pontos e, a partir de 10–10, a cada ponto.",
+        "Ganha quem fizer 11 pontos, mas é preciso ter dois de vantagem. Escolha Fácil, Médio ou Difícil, 2 jogadores num aparelho, ou Online.",
+      ],
+      tips: [
+        "Olhe as bordas laterais: a bola rebate com o mesmo ângulo, então vá para onde ela vai voltar, não para onde aponta agora.",
+        "Use as bordas da raquete. Uma bola com muito ângulo é bem mais difícil para o Hop alcançar do que uma devolvida pelo meio.",
+        "Mire longe do Hop. Se a raquete dele está à esquerda, mande a bola para o lado direito da mesa.",
+        "Depois de cada batida, volte para o meio. De lá você alcança os dois lados.",
+        "Nos ralis longos a bola não para de acelerar, então comece a se mexer assim que o Hop bater.",
+        "Aprendendo? Toque em Me ensina: o Hop desenha o caminho da bola, um ponto brilhando onde ela vai chegar e uma raquete fantasma onde a sua deve ficar, com uma frase explicando por quê. O jogo fica um pouco mais lento e as partidas com ajuda são treino: não contam como vitória.",
+        "Ligue o Visual clássico para uma tela de fliperama em preto e branco, com raquetes retas, bola quadrada e números de pixel.",
+      ],
+      faq: [
+        ["Como se joga ping pong online?", "Mova a raquete para a bola bater nela e passar pela do adversário. No celular arraste; no computador use o mouse, W/S ou as setas. Você ganha um ponto sempre que a bola passa da outra raquete; vence quem fizer 11 com dois de vantagem."],
+        ["Como dar efeito na bola?", "Mexa a raquete para o lado no momento em que ela bate na bola. Quanto mais rápido o movimento, mais a bola faz curva."],
+        ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores: no celular, o jogador 1 arrasta na metade de baixo e o jogador 2 na de cima. No computador a mesa fica de lado e o jogador 1 usa W e S, o jogador 2 as setas."],
+        ["Posso jogar ping pong online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link. Vocês jogam ao mesmo tempo, cada um na sua tela; a mesa marca os pontos e julga cada batida, então é justo mesmo numa conexão mais lenta. A Partida rápida encontra um adversário aleatório."],
+        ["O Hop é difícil?", "No Fácil o Hop é lento e erra a bola com frequência, bom para começar. O Médio é um jogo equilibrado, e no Difícil ele reage rápido, mira longe de você e usa efeito."],
+        ["Este jogo de ping pong é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+      ],
+    },
   },
 };
 

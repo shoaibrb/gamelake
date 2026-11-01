@@ -31,7 +31,8 @@ export type GameArt =
   | "pinball"
   | "whackamole"
   | "airhockey"
-  | "dinorun";
+  | "dinorun"
+  | "pingpong";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -47,6 +48,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "whackamole",
   "airhockey",
   "dinorun",
+  "pingpong",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -574,6 +576,21 @@ export const games: Game[] = [
       tr: "Sazların üstünden atla, yusufçuklardan eğil, olabildiğince uzağa koş.",
       fr: "Sautez les roseaux, évitez les libellules, courez le plus loin possible.",
       de: "Über Schilf springen, unter Libellen ducken, so weit laufen wie du kannst.",
+    },
+  },
+  {
+    id: "pingpong",
+    art: "pingpong",
+    category: "arcade",
+    name: { en: "Ping Pong", es: "Ping Pong", pt: "Ping Pong", tr: "Masa Tenisi", fr: "Ping-pong", de: "Ping Pong" },
+    slug: { en: "ping-pong-game", es: "ping-pong-online", pt: "jogo-de-ping-pong", tr: "masa-tenisi-oyunu", fr: "jeu-de-ping-pong", de: "ping-pong-spiel" },
+    blurb: {
+      en: "Rally with Hop on a table floating on the lake.",
+      es: "Pelotea con Hop en una mesa que flota en el lago.",
+      pt: "Troque bolas com o Hop numa mesa que flutua na lagoa.",
+      tr: "Gölde yüzen bir masada Hop'la ralli yap.",
+      fr: "Échangez avec Hop sur une table qui flotte sur le lac.",
+      de: "Ballwechsel mit Hop an einem Tisch, der auf dem See schwimmt.",
     },
   },
 ];
