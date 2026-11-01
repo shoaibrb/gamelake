@@ -57,6 +57,15 @@ import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
 import minesweeperRulesAndHistory from "./minesweeper-rules-and-history";
+import howToPlayAsteroidGame from "./how-to-play-asteroid-game";
+import asteroidGameTips from "./asteroid-game-tips";
+import howToPlayMiniGolf from "./how-to-play-mini-golf";
+import miniGolfTips from "./mini-golf-tips";
+import howToPlayBrickBreaker from "./how-to-play-brick-breaker";
+import brickBreakerTips from "./brick-breaker-tips";
+import brickBreakerHistory from "./brick-breaker-history";
+import howToPlayPinball from "./how-to-play-pinball";
+import pinballTips from "./pinball-tips";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -121,4 +130,13 @@ export const translations: TranslatedArticle[] = [
   playLudoOnlineWithFriends,
   playSeaBattleOnlineWithFriends,
   playChessOnlineWithFriends,
+  howToPlayAsteroidGame,
+  asteroidGameTips,
+  howToPlayMiniGolf,
+  miniGolfTips,
+  howToPlayBrickBreaker,
+  brickBreakerTips,
+  brickBreakerHistory,
+  howToPlayPinball,
+  pinballTips,
 ];
