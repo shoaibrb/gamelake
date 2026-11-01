@@ -674,6 +674,34 @@ const tr: GuideSet = {
         ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Yarış'ı, ardından Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz de iki buçuk dakika boyunca aynı bölümleri ve aynı güçleri alırsınız; süre bitince en yüksek puan kazanır."],
       ],
     },
+    pinball: {
+      intro:
+        "Boyalı bir gölün üstünde ücretsiz pinball oyunu; telefon ve bilgisayar için. Topu lotus tamponlarına, nilüfer hedeflerine ve üstteki üç şeride gönder, çoklu top için H-O-P'u yak ve en yüksek puanı kovala. Üç zorluk seviyesi, herkese aynı Günün masası ve 3 dakikalık çevrim içi puan yarışı.",
+      howTo: [
+        "Topu fırlatıcıyla at: masada aşağı sürükleyip bırak (ya da Boşluk'a basılı tutup bırak). Ne kadar çekersen o kadar sert gider.",
+        "O paleti kaldırmak için masanın sol ya da sağ yarısına dokun; yukarıda tutmak için basılı tut. Klavyede ← ve → (ya da Z ve M) kullan.",
+        "Lotus tamponları, sapanlar ve hedeflerle puan topla. Çarpanı ×5'e kadar artırmak için üstteki üç nilüfer şeridinden de geç.",
+        "Çoklu topu yakmak için H, O ve P hedeflerine vur, sonra topu Hop'un kütüğüne sok. İki top daha gelir ve kütük jackpot verir.",
+        "Top paletlerin arasından ya da yanlardan düşerse kaybolur. 3 topun var (Kolay'da 5); son top düşünce oyun biter.",
+      ],
+      tips: [
+        "Pinball'a yeni misin? Öğret'e bas: Hop sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
+        "Topu yakalayıp durdurmak için bir paleti yukarıda tut. Sonra sakin bir atışla nişan alabilirsin.",
+        "Topun paletteki yeri atışı belirler: tabana yakınsa top neredeyse dik çıkar, uca yakınsa masanın karşısına gider.",
+        "Alışkanlıkla iki paleti birden kaldırma: ortada boşluk bırakır.",
+        "Topu yanıp sönen üst şeritten geçirecek güçte fırlat: 3.000 puanlık ustalık atışı.",
+        "Her palet vuruşu yanan şeritleri yana kaydırır. Sönük şeridi topun altına getirmek için kullan.",
+        "Dış şeritlerde topu kurtaran geri tepmeleri yakmak için dört nilüferi de devir.",
+      ],
+      faq: [
+        ["Pinball nasıl oynanır?", "Topu fırlatıcıyla at ve alttaki iki paletle oyunda tut. Topun dokunduğu her tampon, hedef ve şerit puan getirir. Top paletleri geçerse kaybolur; son top da düşünce oyun biter. Amaç en yüksek puan."],
+        ["Telefonda paletleri nasıl kullanırım?", "Sol palet için masanın sol yarısına, sağ palet için sağ yarısına dokunup basılı tut. İki başparmağını birden kullanabilirsin. Fırlatmak için aşağı sürükleyip bırak ya da sağdaki atış şeridine dokun."],
+        ["Çoklu top nedir?", "Soldaki üç hedefe vurarak H-O-P'u yak, sonra topu Hop'un kütüğüne sok. İki top daha fırlar ve birden fazla topun varken kütük 5.000 puanlık jackpot verir (çarpanla birlikte)."],
+        ["Ustalık atışı nedir?", "Top fırlatıcıdayken üst şeritlerden biri yanıp söner. Topu tam o şeritten geçecek güçte fırlatırsan 3.000 puan kazanırsın."],
+        ["Bu pinball oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve hesap yok."],
+        ["Pinball'u çevrim içi biriyle oynayabilir miyim?", "Evet. 3 dakikalık puan yarışı için Yarış'ı seç: ikiniz de aynı masayı ve aynı şansı alırsınız, süre bitince yüksek puan kazanır. Bir arkadaşınla oynamak için bağlantı gönder."],
+      ],
+    },
   },
 };
 

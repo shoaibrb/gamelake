@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import type { PinballPart } from "@/content/articles/types";
 
 /**
  * Words drawn inside guide diagrams that don't come from the article data.
@@ -31,6 +32,8 @@ export type DiagramStrings = {
     after: string;
     dirs: { up: string; down: string; left: string; right: string };
   };
+  /** Pinball table parts. */
+  pinball: Record<PinballPart, string>;
 };
 
 export const diagramStrings: Record<Locale, DiagramStrings> = {
@@ -61,6 +64,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "After swiping {dir}",
       dirs: { up: "up", down: "down", left: "left", right: "right" },
     },
+    pinball: {
+      lanes: "Lily lanes",
+      bumpers: "Lotus bumpers",
+      hop: "H-O-P targets",
+      drops: "Lily pad targets",
+      saucer: "Hop's log",
+      orbits: "Orbit",
+      slings: "Slingshot",
+      inlanes: "Inlane",
+      outlanes: "Outlane",
+      flippers: "Flipper",
+      plunger: "Plunger",
+      drain: "Drain",
+      mult: "Multiplier",
+      kickbacks: "Kickback",
+    },
   },
   es: {
     solitaire: {
@@ -88,6 +107,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       swipe: "Desliza",
       after: "Tras deslizar",
       dirs: { up: "arriba", down: "abajo", left: "izquierda", right: "derecha" },
+    },
+    pinball: {
+      lanes: "Carriles",
+      bumpers: "Bumpers de loto",
+      hop: "Blancos H-O-P",
+      drops: "Nenúfares",
+      saucer: "Tronco de Hop",
+      orbits: "Órbita",
+      slings: "Goma",
+      inlanes: "Carril interior",
+      outlanes: "Carril exterior",
+      flippers: "Flipper",
+      plunger: "Lanzador",
+      drain: "Desagüe",
+      mult: "Multiplicador",
+      kickbacks: "Rebote",
     },
   },
   pt: {
@@ -117,6 +152,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Depois de deslizar",
       dirs: { up: "cima", down: "baixo", left: "esquerda", right: "direita" },
     },
+    pinball: {
+      lanes: "Pistas",
+      bumpers: "Bumpers de lótus",
+      hop: "Alvos H-O-P",
+      drops: "Vitórias-régias",
+      saucer: "Tronco do Hop",
+      orbits: "Órbita",
+      slings: "Estilingue",
+      inlanes: "Pista interna",
+      outlanes: "Pista externa",
+      flippers: "Flipper",
+      plunger: "Lançador",
+      drain: "Ralo",
+      mult: "Multiplicador",
+      kickbacks: "Rebote",
+    },
   },
   tr: {
     solitaire: {
@@ -144,6 +195,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       swipe: "Kaydır",
       after: "Kaydırdıktan sonra",
       dirs: { up: "yukarı", down: "aşağı", left: "sola", right: "sağa" },
+    },
+    pinball: {
+      lanes: "Nilüfer şeritleri",
+      bumpers: "Lotus tamponları",
+      hop: "H-O-P hedefleri",
+      drops: "Nilüfer hedefleri",
+      saucer: "Hop'un kütüğü",
+      orbits: "Yörünge",
+      slings: "Sapan",
+      inlanes: "İç şerit",
+      outlanes: "Dış şerit",
+      flippers: "Palet",
+      plunger: "Fırlatıcı",
+      drain: "Çıkış",
+      mult: "Çarpan",
+      kickbacks: "Geri tepme",
     },
   },
   fr: {
@@ -173,6 +240,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Après le glissement",
       dirs: { up: "haut", down: "bas", left: "gauche", right: "droite" },
     },
+    pinball: {
+      lanes: "Couloirs",
+      bumpers: "Bumpers lotus",
+      hop: "Cibles H-O-P",
+      drops: "Nénuphars",
+      saucer: "Souche de Hop",
+      orbits: "Orbite",
+      slings: "Slingshot",
+      inlanes: "Couloir intérieur",
+      outlanes: "Couloir extérieur",
+      flippers: "Flip",
+      plunger: "Lanceur",
+      drain: "Trou",
+      mult: "Multiplicateur",
+      kickbacks: "Kickback",
+    },
   },
   de: {
     solitaire: {
@@ -200,6 +283,22 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       swipe: "Wischen",
       after: "Nach dem Wischen",
       dirs: { up: "hoch", down: "runter", left: "links", right: "rechts" },
+    },
+    pinball: {
+      lanes: "Seerosen-Bahnen",
+      bumpers: "Lotus-Bumper",
+      hop: "H-O-P-Ziele",
+      drops: "Seerosen-Ziele",
+      saucer: "Hops Stamm",
+      orbits: "Orbit",
+      slings: "Schleuder",
+      inlanes: "Innenbahn",
+      outlanes: "Außenbahn",
+      flippers: "Flipper",
+      plunger: "Abzug",
+      drain: "Aus",
+      mult: "Multiplikator",
+      kickbacks: "Kickback",
     },
   },
 };

@@ -65,6 +65,8 @@ import miniGolfTips from "./en/mini-golf-tips";
 import brickBreakerHowToPlay from "./en/how-to-play-brick-breaker";
 import brickBreakerTips from "./en/brick-breaker-tips";
 import brickBreakerHistory from "./en/brick-breaker-history";
+import pinballHowToPlay from "./en/how-to-play-pinball";
+import pinballTips from "./en/pinball-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -135,6 +137,8 @@ export const articles: Article[] = [
   brickBreakerHowToPlay,
   brickBreakerTips,
   brickBreakerHistory,
+  pinballHowToPlay,
+  pinballTips,
 ];
 
 export const guidesPath = "/guides/";

@@ -29,6 +29,7 @@ import { WaterSort } from "@/games/watersort/WaterSort";
 import { SpaceRocks } from "@/games/spacerocks/SpaceRocks";
 import { MiniGolf } from "@/games/minigolf/MiniGolf";
 import { BrickBreaker } from "@/games/brickbreaker/BrickBreaker";
+import { Pinball } from "@/games/pinball/Pinball";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -89,6 +90,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <G2048 locale={locale} />
       ) : game.id === "bubbleshooter" ? (
         <BubbleShooter locale={locale} />
+      ) : game.id === "pinball" ? (
+        <Pinball locale={locale} />
       ) : game.id === "watersort" ? (
         <WaterSort locale={locale} />
       ) : game.id === "blockpuzzle" ? (

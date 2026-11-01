@@ -21,6 +21,7 @@ import { watersort } from "./watersort";
 import { wordsearch } from "./wordsearch";
 import { spacerocks } from "./spacerocks";
 import { minigolf } from "./minigolf";
+import { pinball } from "./pinball";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -43,4 +44,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   spacerocks,
   minigolf,
   brickbreaker,
+  pinball,
 };

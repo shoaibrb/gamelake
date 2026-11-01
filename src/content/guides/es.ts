@@ -675,6 +675,34 @@ const es: GuideSet = {
         ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
       ],
     },
+    pinball: {
+      intro:
+        "Un juego de pinball gratis sobre un lago pintado, hecho para móvil y ordenador. Lanza la bola contra los bumpers de loto, los nenúfares y los tres carriles de arriba, enciende H-O-P para el multibola y busca la puntuación más alta. Tres niveles, una mesa del día igual para todos y una carrera online de 3 minutos.",
+      howTo: [
+        "Lanza la bola con el lanzador: arrastra hacia abajo sobre la mesa y suelta (o mantén Espacio y suelta). Cuanto más tiras, más fuerte sale.",
+        "Toca la mitad izquierda o derecha de la mesa para subir ese flipper; mantén el dedo para dejarlo arriba. Con teclado usa ← y → (o Z y M).",
+        "Suma puntos con los bumpers de loto, las gomas y los blancos. Pasa por los tres carriles de nenúfar de arriba para subir el multiplicador, hasta ×5.",
+        "Golpea los blancos H, O y P para encender el multibola y mete la bola en el tronco de Hop. Entran dos bolas más y el tronco paga un jackpot.",
+        "Si la bola cae entre los flippers o por los lados, se pierde. Tienes 3 bolas (5 en Fácil); la partida termina cuando cae la última.",
+      ],
+      tips: [
+        "¿Nuevo en el pinball? Pulsa Enséñame: Hop marca el próximo tiro, pone un punto verde en el flipper y te avisa cuándo golpear. Las partidas con ayuda son práctica y no cuentan para el récord.",
+        "Mantén un flipper arriba para atrapar la bola y pararla. Así puedes apuntar con calma.",
+        "El punto del flipper decide el tiro: cerca de la base la bola sube casi recta, cerca de la punta cruza la mesa.",
+        "No levantes los dos flippers a la vez por costumbre: deja un hueco en el centro.",
+        "Lanza con la fuerza justa para pasar por el carril que parpadea: es un tiro de habilidad de 3.000 puntos.",
+        "Cada golpe de flipper mueve los carriles encendidos a un lado. Úsalo para poner el carril apagado bajo la bola.",
+        "Tumba los cuatro nenúfares para encender los rebotes que salvan la bola en los carriles exteriores.",
+      ],
+      faq: [
+        ["¿Cómo se juega al pinball?", "Lanza la bola con el lanzador y mantenla en juego con los dos flippers de abajo. Cada bumper, blanco y carril que toca suma puntos. Si la bola pasa los flippers se pierde, y cuando cae la última termina la partida. Gana la puntuación más alta."],
+        ["¿Cómo muevo los flippers en el móvil?", "Toca y mantén la mitad izquierda de la mesa para el flipper izquierdo y la derecha para el derecho. Puedes usar los dos pulgares. Para lanzar, arrastra hacia abajo y suelta, o toca el carril de salida de la derecha."],
+        ["¿Qué es el multibola?", "Enciende H-O-P golpeando los tres blancos de la izquierda y mete la bola en el tronco de Hop. Salen dos bolas más y, mientras tengas más de una, el tronco paga un jackpot de 5.000 puntos (por tu multiplicador)."],
+        ["¿Qué es un tiro de habilidad?", "Uno de los carriles de arriba parpadea mientras la bola está en el lanzador. Lanza con la fuerza justa para que la bola pase por él y ganarás 3.000 puntos."],
+        ["¿Este pinball es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+        ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tenéis la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
+      ],
+    },
   },
 };
 

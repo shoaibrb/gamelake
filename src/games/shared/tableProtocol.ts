@@ -47,6 +47,7 @@ export const TABLE_GAMES = {
   spacerocks: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   minigolf: { kind: "race", seats: { min: 2, max: 4 }, race: "score", duration: 480 },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
+  pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

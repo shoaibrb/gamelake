@@ -32,6 +32,7 @@ import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 import { SpaceRocks } from "./SpaceRocksDiagram";
 import { Golf } from "./GolfDiagram";
 import { BrickBreaker } from "./BrickDiagram";
+import { Pinball } from "./PinballDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3563,6 +3564,8 @@ export function Diagram({
 }) {
   const t = diagramStrings[locale];
   switch (spec.kind) {
+    case "pinball":
+      return <Pinball d={spec} alt={alt} t={t.pinball} />;
     case "g2048":
       return <G2048 d={spec} alt={alt} t={t.g2048} />;
     case "seabattle":
