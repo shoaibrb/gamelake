@@ -127,6 +127,11 @@ h3 {
     display: block;
     width: auto;
   }
+  table.gl-stack caption {
+    display: block;
+    width: auto;
+    caption-side: top;
+  }
   table.gl-stack thead {
     position: absolute;
     width: 1px;

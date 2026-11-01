@@ -868,16 +868,21 @@
 }
 .footerRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
+/* The help text keeps a readable width: when the switches next to it (Classic look, sound)
+   would squeeze it into a narrow column on a phone, they wrap onto their own line instead. */
 .footerRow .hint {
-  flex: 1;
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
   text-align: left;
 }
 .audio {
   display: flex;
   gap: 6px;
+  margin-left: auto;
 }
 
 @keyframes comboPulse {
