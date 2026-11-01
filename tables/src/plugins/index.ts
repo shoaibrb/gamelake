@@ -18,6 +18,7 @@ import type { Plugin } from "./types";
 import { wordguess } from "./wordguess";
 import { watersort } from "./watersort";
 import { wordsearch } from "./wordsearch";
+import { minigolf } from "./minigolf";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -37,4 +38,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   watersort,
   jigsaw,
   "2048": g2048,
+  minigolf,
 };

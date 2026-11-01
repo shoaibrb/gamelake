@@ -455,6 +455,24 @@ export type TrainsDiagram = {
   }[];
 };
 
+/**
+ * A Mini Golf hole from the game (its id, e.g. "e2", or "h7m" mirrored). Putts are rolled with the
+ * game's own physics: angle in degrees (0 = right, 90 = down, 270 = up), power 0–100.
+ */
+export type GolfDiagram = {
+  kind: "golf";
+  hole: string;
+  /** First and last row to show (default 0–11). */
+  rows?: [number, number];
+  /** Hole tick for logs and windmill sails (default 0). */
+  tick?: number;
+  shots?: { from?: [number, number]; angle: number; power: number; tick?: number; tone?: "good" | "bad" }[];
+  /** Dashed guide lines in tile coordinates. */
+  lines?: { pts: [number, number][]; tone?: "good" | "bad" | "plain" }[];
+  /** Rings in tile coordinates. */
+  marks?: { at: [number, number]; tone?: "good" | "bad" }[];
+};
+
 export type DiagramSpec =
   | G2048Diagram
   | SeaBattleDiagram
@@ -480,7 +498,8 @@ export type DiagramSpec =
   | CheckersDiagram
   | BubbleDiagram
   | BlocksDiagram
-  | JigsawDiagram;
+  | JigsawDiagram
+  | GolfDiagram;
 
 export type Block =
   | { type: "p"; text: string }

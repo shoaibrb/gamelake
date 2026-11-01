@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "minigolf";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "minigolf",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,22 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "minigolf",
+    art: "minigolf",
+    category: "arcade",
+    daily: true,
+    name: { en: "Mini Golf", es: "Minigolf", pt: "Mini Golf", tr: "Mini Golf", fr: "Mini-golf", de: "Minigolf" },
+    slug: { en: "mini-golf-game", es: "minigolf", pt: "mini-golf", tr: "mini-golf", fr: "mini-golf", de: "minigolf-spielen" },
+    blurb: {
+      en: "Putt across lily pads, docks and windmills.",
+      es: "Golpea entre nenúfares, muelles y molinos.",
+      pt: "Tacadas entre vitórias-régias, deques e moinhos.",
+      tr: "Nilüferler, iskeleler ve yel değirmenleri arasında vur.",
+      fr: "Jouez entre nénuphars, pontons et moulins.",
+      de: "Putte über Seerosen, Stege und Windmühlen.",
     },
   },
 ];
