@@ -106,7 +106,7 @@ const en: MsStrings = {
   lost: "Splash!",
   wonBody: (t) => `You found every pufferfish in ${t}.`,
   lostBody: "You woke a pufferfish. Shake it off and dive back in.",
-  newBest: "New best time!",
+  newBest: "New record!",
   sound: "Sound",
   music: "Music",
   hint: "Tap a lily pad to dig. Long-press or switch to Flag to mark a pufferfish.",
