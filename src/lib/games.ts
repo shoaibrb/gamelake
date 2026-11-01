@@ -27,7 +27,8 @@ export type GameArt =
   | "dominoes"
   | "spacerocks"
   | "minigolf"
-  | "brickbreaker";
+  | "brickbreaker"
+  | "airhockey";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -39,6 +40,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "spacerocks",
   "minigolf",
   "brickbreaker",
+  "airhockey",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -502,6 +504,21 @@ export const games: Game[] = [
       tr: "İnciyi sektir, kabukları kır, güçleri yakala.",
       fr: "Renvoyez la perle, cassez les coquillages, attrapez les bonus.",
       de: "Perle abprallen lassen, Muscheln knacken, Extras fangen.",
+    },
+  },
+  {
+    id: "airhockey",
+    art: "airhockey",
+    category: "arcade",
+    name: { en: "Air Hockey", es: "Air Hockey", pt: "Air Hockey", tr: "Air Hockey", fr: "Air Hockey", de: "Airhockey" },
+    slug: { en: "air-hockey", es: "air-hockey", pt: "air-hockey", tr: "air-hockey", fr: "air-hockey", de: "airhockey" },
+    blurb: {
+      en: "Slide your lily pad, smash the pearl, beat Hop to 7.",
+      es: "Desliza tu nenúfar, golpea la perla y gánale a Hop a 7.",
+      pt: "Deslize a vitória-régia, acerte a pérola e vença o Hop até 7.",
+      tr: "Nilüferini kaydır, inciye vur, Hop'u 7'de yen.",
+      fr: "Glissez votre nénuphar, frappez la perle, battez Hop en 7.",
+      de: "Seerosenblatt schieben, Perle schießen, Hop bis 7 schlagen.",
     },
   },
 ];

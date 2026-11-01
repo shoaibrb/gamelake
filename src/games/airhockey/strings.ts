@@ -1,0 +1,429 @@
+import type { Locale } from "@/lib/i18n";
+
+export type AirHockeyStrings = {
+  help: string;
+  helpTouch: string;
+  help2p: string;
+  help2pTouch: string;
+  start: string;
+  startTouch: string;
+  start2p: string;
+  paused: string;
+  pause: string;
+  resume: string;
+  goal: string;
+  you: string;
+  hop: string;
+  p1: string;
+  p2: string;
+  firstTo: (n: number) => string;
+  score: string;
+  bestShot: string;
+  keys: string;
+  keys2p: string;
+  /** Hop's lines: he plays against you, so he's glum when you score. */
+  quips: {
+    start: string[];
+    youScore: string[];
+    hopScores: string[];
+    bigShot: string[];
+    save: string[];
+    matchPoint: string;
+    hopMatchPoint: string;
+    p1Scores: string[];
+    p2Scores: string[];
+  };
+  teach: {
+    hello: string;
+    defend: string;
+    block: string;
+    straight: string;
+    bank: string;
+    around: string;
+    reach: string;
+    practice: string;
+  };
+};
+
+export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
+  en: {
+    help: "Move the mouse to slide your lily pad. Hit the pearl into Hop's goal. First to 7 wins.",
+    helpTouch:
+      "Drag your lily pad on your half of the table. Hit the pearl into Hop's goal. First to 7 wins.",
+    help2p:
+      "Player 1: mouse or W A S D. Player 2: arrow keys. First to 7 wins.",
+    help2pTouch:
+      "Each player drags a lily pad on their own half. First to 7 wins.",
+    start: "Click to start",
+    startTouch: "Tap to start",
+    start2p: "Tap to face off",
+    paused: "Paused: tap to play",
+    pause: "Pause",
+    resume: "Resume",
+    goal: "Goal!",
+    you: "You",
+    hop: "Hop",
+    p1: "P1",
+    p2: "P2",
+    firstTo: (n) => `First to ${n}`,
+    score: "Score",
+    bestShot: "Hardest shot",
+    keys: "Mouse · W A S D · P",
+    keys2p: "P1: mouse / W A S D · P2: arrows",
+    quips: {
+      start: [
+        "Ready? Puck's on your side!",
+        "Let's play some air hockey!",
+        "Watch my lily pad go!",
+      ],
+      youScore: [
+        "Splash! Nice shot!",
+        "Hey, that one was quick!",
+        "Ribbit… you got me!",
+      ],
+      hopScores: ["Goal for Hop!", "Hehe, right past you!", "Ribbit! Got one!"],
+      bigShot: ["Whoa, what a smash!", "That pearl is flying!"],
+      save: ["Saved it!", "Not this time!"],
+      matchPoint: "Match point for you!",
+      hopMatchPoint: "Match point for me!",
+      p1Scores: ["Player 1 scores!", "Point to Player 1!"],
+      p2Scores: ["Player 2 scores!", "Point to Player 2!"],
+    },
+    teach: {
+      hello:
+        "I'll show you where to stand and where to shoot. The pearl moves a little slower while I teach.",
+      defend:
+        "Stand on the line between the pearl and your goal: then a straight shot hits your lily pad.",
+      block:
+        "It's coming at you! Slide to the glowing spot in front of your goal to block it.",
+      straight:
+        "There's a gap past my lily pad: hit the pearl straight through the dotted line.",
+      bank: "I'm blocking the middle, so bank it: bounce the pearl off the rail along the dotted line.",
+      around:
+        "The pearl is behind you: go around it, so you don't knock it into your own goal.",
+      reach:
+        "Swing through the pearl, don't just touch it: your lily pad's speed becomes its speed.",
+      practice:
+        "Coached match: it's practice, so it doesn't count for your record.",
+    },
+  },
+  es: {
+    help: "Mueve el ratón para deslizar tu nenúfar. Mete la perla en la portería de Hop. Gana quien llegue a 7.",
+    helpTouch:
+      "Arrastra tu nenúfar por tu mitad de la mesa. Mete la perla en la portería de Hop. Gana quien llegue a 7.",
+    help2p:
+      "Jugador 1: ratón o W A S D. Jugador 2: flechas. Gana quien llegue a 7.",
+    help2pTouch:
+      "Cada jugador arrastra un nenúfar en su mitad. Gana quien llegue a 7.",
+    start: "Haz clic para empezar",
+    startTouch: "Toca para empezar",
+    start2p: "Toca para empezar el duelo",
+    paused: "En pausa: toca para jugar",
+    pause: "Pausa",
+    resume: "Seguir",
+    goal: "¡Gol!",
+    you: "Tú",
+    hop: "Hop",
+    p1: "J1",
+    p2: "J2",
+    firstTo: (n) => `Gana quien llegue a ${n}`,
+    score: "Marcador",
+    bestShot: "Tiro más fuerte",
+    keys: "Ratón · W A S D · P",
+    keys2p: "J1: ratón / W A S D · J2: flechas",
+    quips: {
+      start: [
+        "¿Listo? ¡La perla está en tu lado!",
+        "¡A jugar al air hockey!",
+        "¡Mira cómo se mueve mi nenúfar!",
+      ],
+      youScore: [
+        "¡Splash! ¡Buen tiro!",
+        "¡Oye, qué rápido!",
+        "Croac… ¡me pillaste!",
+      ],
+      hopScores: [
+        "¡Gol de Hop!",
+        "¡Jeje, te pasó por al lado!",
+        "¡Croac! ¡Uno para mí!",
+      ],
+      bigShot: ["¡Uau, qué cañonazo!", "¡Esa perla vuela!"],
+      save: ["¡Parada!", "¡Esta vez no!"],
+      matchPoint: "¡Punto de partido para ti!",
+      hopMatchPoint: "¡Punto de partido para mí!",
+      p1Scores: ["¡Marca el jugador 1!", "¡Punto para el jugador 1!"],
+      p2Scores: ["¡Marca el jugador 2!", "¡Punto para el jugador 2!"],
+    },
+    teach: {
+      hello:
+        "Te enseño dónde ponerte y dónde tirar. Mientras te enseño, la perla va un poco más lenta.",
+      defend:
+        "Ponte en la línea entre la perla y tu portería: así un tiro recto choca con tu nenúfar.",
+      block:
+        "¡Viene hacia ti! Desliza el nenúfar al punto brillante delante de tu portería para pararla.",
+      straight:
+        "Hay un hueco junto a mi nenúfar: golpea la perla recta por la línea de puntos.",
+      bank: "Estoy tapando el centro: haz una carambola y que la perla rebote en la banda por la línea de puntos.",
+      around:
+        "La perla está detrás de ti: rodéala para no meterla en tu propia portería.",
+      reach:
+        "Golpea a través de la perla, no solo la toques: la velocidad de tu nenúfar pasa a la perla.",
+      practice:
+        "Partido con ayuda: es práctica, así que no cuenta en tu historial.",
+    },
+  },
+  pt: {
+    help: "Mova o mouse para deslizar sua vitória-régia. Acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence.",
+    helpTouch:
+      "Arraste sua vitória-régia na sua metade da mesa. Acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence.",
+    help2p:
+      "Jogador 1: mouse ou W A S D. Jogador 2: setas. Quem fizer 7 primeiro vence.",
+    help2pTouch:
+      "Cada jogador arrasta uma vitória-régia na sua metade. Quem fizer 7 primeiro vence.",
+    start: "Clique para começar",
+    startTouch: "Toque para começar",
+    start2p: "Toque para o duelo",
+    paused: "Pausado: toque para jogar",
+    pause: "Pausar",
+    resume: "Continuar",
+    goal: "Gol!",
+    you: "Você",
+    hop: "Hop",
+    p1: "J1",
+    p2: "J2",
+    firstTo: (n) => `Quem fizer ${n} vence`,
+    score: "Placar",
+    bestShot: "Chute mais forte",
+    keys: "Mouse · W A S D · P",
+    keys2p: "J1: mouse / W A S D · J2: setas",
+    quips: {
+      start: [
+        "Pronto? A pérola está do seu lado!",
+        "Bora jogar air hockey!",
+        "Olha minha vitória-régia!",
+      ],
+      youScore: [
+        "Splash! Belo chute!",
+        "Ei, essa foi rápida!",
+        "Croac… você me pegou!",
+      ],
+      hopScores: ["Gol do Hop!", "Hehe, passou direto!", "Croac! Marquei!"],
+      bigShot: ["Uau, que pancada!", "Essa pérola está voando!"],
+      save: ["Defendi!", "Dessa vez não!"],
+      matchPoint: "Match point para você!",
+      hopMatchPoint: "Match point para mim!",
+      p1Scores: ["Gol do jogador 1!", "Ponto do jogador 1!"],
+      p2Scores: ["Gol do jogador 2!", "Ponto do jogador 2!"],
+    },
+    teach: {
+      hello:
+        "Vou mostrar onde ficar e onde chutar. Enquanto ensino, a pérola anda um pouco mais devagar.",
+      defend:
+        "Fique na linha entre a pérola e o seu gol: assim um chute reto bate na sua vitória-régia.",
+      block:
+        "Está vindo! Deslize até o ponto brilhante na frente do seu gol para defender.",
+      straight:
+        "Tem um espaço do lado da minha vitória-régia: chute a pérola reto pela linha pontilhada.",
+      bank: "Estou tapando o meio: faça uma tabela, a pérola bate na borda e segue a linha pontilhada.",
+      around:
+        "A pérola está atrás de você: dê a volta nela para não fazer gol contra.",
+      reach:
+        "Bata atravessando a pérola, não só encoste: a velocidade da sua vitória-régia vira a dela.",
+      practice:
+        "Partida com ajuda: é treino, então não conta no seu histórico.",
+    },
+  },
+  tr: {
+    help: "Nilüferini kaydırmak için fareyi oynat. İnciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır.",
+    helpTouch:
+      "Nilüferini masanın kendi yarında sürükle. İnciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır.",
+    help2p:
+      "1. oyuncu: fare ya da W A S D. 2. oyuncu: ok tuşları. 7'ye ilk ulaşan kazanır.",
+    help2pTouch:
+      "Her oyuncu kendi yarısında bir nilüfer sürükler. 7'ye ilk ulaşan kazanır.",
+    start: "Başlamak için tıkla",
+    startTouch: "Başlamak için dokun",
+    start2p: "Maç için dokun",
+    paused: "Duraklatıldı: oynamak için dokun",
+    pause: "Duraklat",
+    resume: "Devam",
+    goal: "Gol!",
+    you: "Sen",
+    hop: "Hop",
+    p1: "O1",
+    p2: "O2",
+    firstTo: (n) => `${n}'ye ilk ulaşan kazanır`,
+    score: "Skor",
+    bestShot: "En sert vuruş",
+    keys: "Fare · W A S D · P",
+    keys2p: "O1: fare / W A S D · O2: oklar",
+    quips: {
+      start: [
+        "Hazır mısın? İnci sende!",
+        "Hadi hava hokeyi oynayalım!",
+        "Nilüferimi izle!",
+      ],
+      youScore: [
+        "Şap! Güzel vuruş!",
+        "Hey, çok hızlıydı!",
+        "Vrak… yakaladın beni!",
+      ],
+      hopScores: [
+        "Hop'tan gol!",
+        "Hehe, yanından geçti!",
+        "Vrak! Bir tane benden!",
+      ],
+      bigShot: ["Vay, ne vuruş!", "O inci uçuyor!"],
+      save: ["Kurtardım!", "Bu sefer olmaz!"],
+      matchPoint: "Maç sayısı senin!",
+      hopMatchPoint: "Maç sayısı benim!",
+      p1Scores: ["1. oyuncu gol attı!", "Sayı 1. oyuncuya!"],
+      p2Scores: ["2. oyuncu gol attı!", "Sayı 2. oyuncuya!"],
+    },
+    teach: {
+      hello:
+        "Nerede durman ve nereye vurman gerektiğini göstereceğim. Ben öğretirken inci biraz daha yavaş gider.",
+      defend:
+        "İnciyle kalen arasındaki çizgide dur: düz bir şut o zaman nilüferine çarpar.",
+      block:
+        "Sana geliyor! Durdurmak için kalenin önündeki parlayan noktaya kay.",
+      straight:
+        "Nilüferimin yanında boşluk var: inciyi noktalı çizgi boyunca düz vur.",
+      bank: "Ortayı kapatıyorum: bant vuruşu yap, inci noktalı çizgi boyunca kenardan seksin.",
+      around: "İnci arkanda: kendi kalene atmamak için etrafından dolaş.",
+      reach:
+        "İnciye sadece dokunma, içinden geçerek vur: nilüferinin hızı incinin hızı olur.",
+      practice: "Yardımlı maç: bu bir antrenman, kayıtlarına sayılmaz.",
+    },
+  },
+  fr: {
+    help: "Bougez la souris pour faire glisser votre nénuphar. Envoyez la perle dans le but de Hop. Le premier à 7 gagne.",
+    helpTouch:
+      "Faites glisser votre nénuphar sur votre moitié de table. Envoyez la perle dans le but de Hop. Le premier à 7 gagne.",
+    help2p:
+      "Joueur 1 : souris ou Z Q S D / W A S D. Joueur 2 : flèches. Le premier à 7 gagne.",
+    help2pTouch:
+      "Chaque joueur fait glisser un nénuphar sur sa moitié. Le premier à 7 gagne.",
+    start: "Cliquez pour commencer",
+    startTouch: "Touchez pour commencer",
+    start2p: "Touchez pour le duel",
+    paused: "Pause : touchez pour jouer",
+    pause: "Pause",
+    resume: "Reprendre",
+    goal: "But !",
+    you: "Vous",
+    hop: "Hop",
+    p1: "J1",
+    p2: "J2",
+    firstTo: (n) => `Le premier à ${n}`,
+    score: "Score",
+    bestShot: "Tir le plus fort",
+    keys: "Souris · Z Q S D · P",
+    keys2p: "J1 : souris / Z Q S D · J2 : flèches",
+    quips: {
+      start: [
+        "Prêt ? La perle est de votre côté !",
+        "On joue au air hockey !",
+        "Regardez mon nénuphar !",
+      ],
+      youScore: [
+        "Plouf ! Joli tir !",
+        "Eh, celui-là était rapide !",
+        "Croâ… vous m'avez eu !",
+      ],
+      hopScores: [
+        "But pour Hop !",
+        "Hihi, juste à côté de vous !",
+        "Croâ ! Un pour moi !",
+      ],
+      bigShot: ["Waouh, quelle frappe !", "Cette perle vole !"],
+      save: ["Arrêté !", "Pas cette fois !"],
+      matchPoint: "Balle de match pour vous !",
+      hopMatchPoint: "Balle de match pour moi !",
+      p1Scores: ["Le joueur 1 marque !", "Point pour le joueur 1 !"],
+      p2Scores: ["Le joueur 2 marque !", "Point pour le joueur 2 !"],
+    },
+    teach: {
+      hello:
+        "Je vous montre où vous placer et où tirer. Pendant la leçon, la perle va un peu moins vite.",
+      defend:
+        "Placez-vous sur la ligne entre la perle et votre but : un tir droit tapera votre nénuphar.",
+      block:
+        "Elle arrive ! Glissez jusqu'au point lumineux devant votre but pour l'arrêter.",
+      straight:
+        "Il y a un trou à côté de mon nénuphar : tirez la perle tout droit le long des pointillés.",
+      bank: "Je bloque le milieu : jouez la bande, la perle rebondit sur le bord le long des pointillés.",
+      around:
+        "La perle est derrière vous : contournez-la pour ne pas marquer contre votre camp.",
+      reach:
+        "Frappez à travers la perle, ne la touchez pas juste : la vitesse du nénuphar devient la sienne.",
+      practice:
+        "Match coaché : c'est de l'entraînement, il ne compte pas dans votre bilan.",
+    },
+  },
+  de: {
+    help: "Beweg die Maus, um dein Seerosenblatt zu schieben. Schieß die Perle in Hops Tor. Wer zuerst 7 hat, gewinnt.",
+    helpTouch:
+      "Zieh dein Seerosenblatt auf deiner Tischhälfte. Schieß die Perle in Hops Tor. Wer zuerst 7 hat, gewinnt.",
+    help2p:
+      "Spieler 1: Maus oder W A S D. Spieler 2: Pfeiltasten. Wer zuerst 7 hat, gewinnt.",
+    help2pTouch:
+      "Jeder zieht ein Seerosenblatt auf seiner Hälfte. Wer zuerst 7 hat, gewinnt.",
+    start: "Klicken zum Starten",
+    startTouch: "Tippen zum Starten",
+    start2p: "Tippen zum Anpfiff",
+    paused: "Pause: tippen zum Spielen",
+    pause: "Pause",
+    resume: "Weiter",
+    goal: "Tor!",
+    you: "Du",
+    hop: "Hop",
+    p1: "S1",
+    p2: "S2",
+    firstTo: (n) => `Wer zuerst ${n} hat`,
+    score: "Stand",
+    bestShot: "Härtester Schuss",
+    keys: "Maus · W A S D · P",
+    keys2p: "S1: Maus / W A S D · S2: Pfeile",
+    quips: {
+      start: [
+        "Bereit? Die Perle liegt bei dir!",
+        "Auf geht's zum Airhockey!",
+        "Schau, wie mein Blatt flitzt!",
+      ],
+      youScore: [
+        "Platsch! Schöner Schuss!",
+        "Hey, der war schnell!",
+        "Quak… erwischt!",
+      ],
+      hopScores: [
+        "Tor für Hop!",
+        "Hehe, knapp vorbei an dir!",
+        "Quak! Einer für mich!",
+      ],
+      bigShot: ["Wow, was für ein Schuss!", "Die Perle fliegt ja!"],
+      save: ["Gehalten!", "Diesmal nicht!"],
+      matchPoint: "Matchball für dich!",
+      hopMatchPoint: "Matchball für mich!",
+      p1Scores: ["Spieler 1 trifft!", "Punkt für Spieler 1!"],
+      p2Scores: ["Spieler 2 trifft!", "Punkt für Spieler 2!"],
+    },
+    teach: {
+      hello:
+        "Ich zeige dir, wo du stehen und wohin du schießen sollst. Solange ich erkläre, ist die Perle etwas langsamer.",
+      defend:
+        "Stell dich auf die Linie zwischen Perle und deinem Tor: Dann trifft ein gerader Schuss dein Blatt.",
+      block:
+        "Sie kommt auf dich zu! Rutsch zum leuchtenden Punkt vor deinem Tor, um sie abzuwehren.",
+      straight:
+        "Neben meinem Blatt ist eine Lücke: Schieß die Perle gerade die gepunktete Linie entlang.",
+      bank: "Ich decke die Mitte: Spiel über Bande, die Perle prallt entlang der gepunkteten Linie ab.",
+      around:
+        "Die Perle ist hinter dir: Geh um sie herum, damit du kein Eigentor schießt.",
+      reach:
+        "Schlag durch die Perle hindurch, nicht nur antippen: Das Tempo deines Blatts wird ihr Tempo.",
+      practice:
+        "Spiel mit Hilfe: Das ist Training und zählt nicht für deine Bilanz.",
+    },
+  },
+};

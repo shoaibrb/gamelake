@@ -674,6 +674,34 @@ const tr: GuideSet = {
         ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Yarış'ı, ardından Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz de iki buçuk dakika boyunca aynı bölümleri ve aynı güçleri alırsınız; süre bitince en yüksek puan kazanır."],
       ],
     },
+    airhockey: {
+      intro:
+        "Air Hockey'i ücretsiz online oyna: nilüferini cam gibi bir göl masasında kaydır ve inciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır. Kolay, Orta ve Zor Hop, aynı telefonda ya da bilgisayarda 2 oyuncu, bir Öğret koçu ve retro Klasik görünüm. İndirme yok, telefon için yapıldı. Hava hokeyi ya da masa hokeyi diye de bilinir.",
+      howTo: [
+        "Nilüferini masanın kendi yarında sürükle (telefonda alt yarı, bilgisayarda sol yarı). Fareyle sadece oynatman yeter; W A S D ya da ok tuşlarıyla da yönetebilirsin.",
+        "İnciyi masanın öbür ucundaki boşluğa, Hop'un kalesine at. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
+        "İnciye sadece dokunma, içinden geçerek vur: nilüferinin hızı inciye geçer, yani hızlı bir vuruş hızlı bir şut demektir.",
+        "Şutların arasında kaleni koru. İnciyle kalenin ortası arasındaki çizgide, biraz önde dur.",
+        "Her gol bir sayıdır ve golü yiyen oyuncu sıradaki servisi yapar. 7 gole ilk ulaşan maçı kazanır.",
+      ],
+      tips: [
+        "Bant vuruşları ortada bekleyen kaleciyi geçer: yan banda nişan al, inci kurtarması zor bir açıyla girer.",
+        "İnciyi Hop'un yarısına kadar kovalama. Vur, sonra hemen kalenin önüne geri kay.",
+        "İnciyi asla önünden kendi kalene doğru itme. Nilüferinin arkasındaysa önce etrafından dolaş.",
+        "Senin tarafında yavaşlayan inci bedava şuttur: arkasına geç, Hop'un kapatmadığı köşeye nişan al ve vur.",
+        "Kolay'da Hop bant vuruşlarını okuyamaz. Zor'da okur, o yüzden düz şutlarla bant vuruşlarını karıştır.",
+        "Öğreniyor musun? Öğret'e bas: Hop nerede durman ya da hangi şutu çekmen gerektiğini işaretler, inci için noktalı bir çizgi çizer ve nedenini tek cümleyle söyler. İnci biraz yavaşlar; yardımlı maçlar antrenmandır, kayıtlarına sayılmaz.",
+        "Hava delikli beyaz bir salon masası, kırmızı ve mavi raketler ve LED skor tabelası için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Air Hockey nasıl oynanır?", "Her oyuncunun masanın kendi yarısında bir raketi (burada bir nilüfer) vardır. Diski (inciyi) rakibin kalesine at ve kendi kalene girmesini engelle. Her gol bir sayıdır, 7'ye ilk ulaşan kazanır."],
+        ["Hava hokeyinin temel kuralları neler?", "Kendi yarında kal, diski tamamen öbür kaleye sokarak gol at; golü yiyen servis yapar. Bu oyunda maç 7 gole kadar sürer; gerçek masalarda da bir oyun genellikle 7 sayıdır."],
+        ["Air hockey'de nasıl kazanılır?", "Önce savun: raketini disk ile kalenin ortası arasında tut. Sonra yan bantlardan bant vuruşlarıyla ve rakibin kapatmadığı köşeye hızlı düz şutlarla hücum et."],
+        ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç. Telefonda bir oyuncu alt yarıyı, diğeri üst yarıyı kullanır. Bilgisayarda 1. oyuncu fareyi ya da W A S D'yi, 2. oyuncu ok tuşlarını kullanır."],
+        ["Air Hockey ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+        ["Çocuklar için uygun mu?", "Evet. Kolay'da Hop yavaştır ve çoğu zaman geç kalır, böylece küçükler de kazanabilir; Öğret de nerede durup nereye vuracaklarını gösterir."],
+      ],
+    },
   },
 };
 

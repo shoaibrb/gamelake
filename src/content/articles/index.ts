@@ -65,6 +65,9 @@ import miniGolfTips from "./en/mini-golf-tips";
 import brickBreakerHowToPlay from "./en/how-to-play-brick-breaker";
 import brickBreakerTips from "./en/brick-breaker-tips";
 import brickBreakerHistory from "./en/brick-breaker-history";
+import airHockeyHowToPlay from "./en/how-to-play-air-hockey";
+import airHockeyTips from "./en/air-hockey-tips";
+import airHockeyHistory from "./en/air-hockey-history";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -135,6 +138,9 @@ export const articles: Article[] = [
   brickBreakerHowToPlay,
   brickBreakerTips,
   brickBreakerHistory,
+  airHockeyHowToPlay,
+  airHockeyTips,
+  airHockeyHistory,
 ];
 
 export const guidesPath = "/guides/";

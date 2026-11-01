@@ -32,6 +32,7 @@ import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
 import { SpaceRocks } from "./SpaceRocksDiagram";
 import { Golf } from "./GolfDiagram";
 import { BrickBreaker } from "./BrickDiagram";
+import { AirHockey } from "./AirHockeyDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3619,5 +3620,7 @@ export function Diagram({
       return <Golf d={spec} alt={alt} />;
     case "brickbreaker":
       return <BrickBreaker d={spec} alt={alt} />;
+    case "airhockey":
+      return <AirHockey d={spec} alt={alt} />;
   }
 }

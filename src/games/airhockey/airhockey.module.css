@@ -1,0 +1,308 @@
+/* The table takes every touch: fingers steer lily pads, and the page never scrolls or zooms. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 4px 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.field {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: none;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.16),
+    0 12px 26px rgba(2, 20, 26, 0.45);
+}
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.startHint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.8);
+  color: #eef6ee;
+  font: 800 17px var(--font-display);
+  cursor: pointer;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+/* "Goal!" pops over the table */
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 6px 22px;
+  border-radius: 999px;
+  font: 900 clamp(30px, 9vw, 54px) / 1.1 var(--font-display);
+  letter-spacing: 0.02em;
+  color: #0a1f2b;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: goalPop 1.1s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  box-shadow: 0 8px 22px rgba(2, 20, 26, 0.35);
+}
+.bannerYou {
+  background: #c8f53b;
+}
+.bannerHop {
+  background: #ff8a57;
+}
+@keyframes goalPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3) rotate(-8deg);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.15) rotate(3deg);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -62%) scale(0.95);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startHint {
+    animation: none;
+  }
+  .banner {
+    animation: goalFade 1.1s linear forwards;
+    transform: translate(-50%, -50%);
+  }
+}
+@keyframes goalFade {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 2 players on a phone: who's who at each end */
+.sideTag {
+  position: absolute;
+  left: 50%;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.55);
+  color: #eef6ee;
+  font: 800 12px var(--font-sans);
+  pointer-events: none;
+}
+.sideTop {
+  top: 50%;
+  transform: translate(-50%, -150%) rotate(180deg);
+}
+.sideBottom {
+  top: 50%;
+  transform: translate(-50%, 50%);
+}
+
+/* ---------- score in the stats row ---------- */
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.score b {
+  font-size: 1.15em;
+}
+.dotYou,
+.dotHop {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
+}
+.dotYou {
+  background: #c8f53b;
+}
+.dotHop {
+  background: #ff8a57;
+}
+.who {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* ---------- "Teach me": a toggle in the stats row ---------- */
+.teachBtn {
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.teachBtn.teachOn {
+  background: #c8f53b;
+  color: #0a1f2b;
+  box-shadow: inset 0 0 0 2px rgba(10, 31, 43, 0.25);
+}
+.teachLabel {
+  margin-left: 6px;
+}
+@media (max-width: 440px) {
+  .teachBtn {
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 18px;
+  }
+  .teachLabel {
+    display: none;
+  }
+  .who {
+    display: none;
+  }
+}
+
+/* ---------- the row under the table ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  margin: 10px auto 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bar > :last-child {
+  margin-left: auto;
+}
+.keys,
+.firstTo {
+  color: var(--ink);
+  font: 700 13px var(--font-sans);
+  opacity: 0.75;
+}
+.pause {
+  flex: none;
+  min-width: 48px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 800 14px var(--font-sans);
+  cursor: pointer;
+}
+.pause:disabled {
+  opacity: 0.4;
+}
+
+/* ---------- Classic look: an arcade table with an LED scoreboard ---------- */
+.field.classic {
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 3px #3a3d44,
+    0 12px 28px rgba(0, 0, 0, 0.55);
+}
+.board {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #111317;
+  box-shadow:
+    inset 0 0 0 2px #3a3d44,
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+.boardSide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.boardRed,
+.boardBlue {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.boardRed {
+  background: #d2232a;
+}
+.boardBlue {
+  background: #1f4fd1;
+}
+.led {
+  height: 28px;
+  width: auto;
+}
+.boardMid {
+  color: #ff5a3c;
+  font:
+    700 11px ui-monospace,
+    "Courier New",
+    monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.classic .startHint {
+  border: 2px solid #f3f5f7;
+  border-radius: 4px;
+  background: #111317;
+  font:
+    700 15px ui-monospace,
+    "Courier New",
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.classic .banner {
+  border-radius: 4px;
+  font-family: ui-monospace, "Courier New", monospace;
+  text-transform: uppercase;
+}
+.classic .bannerYou {
+  background: #d2232a;
+  color: #fff;
+}
+.classic .bannerHop {
+  background: #1f4fd1;
+  color: #fff;
+}

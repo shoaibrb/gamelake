@@ -675,6 +675,34 @@ const es: GuideSet = {
         ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
       ],
     },
+    airhockey: {
+      intro:
+        "Juega gratis al Air Hockey online: desliza tu nenúfar por una mesa de lago cristalina y mete la perla en la portería de Hop. Gana quien llegue antes a 7. Hop en Fácil, Medio y Difícil, 2 jugadores en un mismo móvil u ordenador, un modo Enséñame y un Aspecto clásico retro. Sin descargas, hecho para el móvil.",
+      howTo: [
+        "Arrastra tu nenúfar por tu mitad de la mesa (la de abajo en el móvil, la izquierda en el ordenador). Con ratón, basta con moverlo; también puedes usar W A S D o las flechas.",
+        "Mete la perla en la portería de Hop, el hueco al otro lado de la mesa. No puedes pasar de la línea central, así que espera a que la perla llegue a tu lado.",
+        "Golpea a través de la perla en lugar de solo tocarla: la velocidad de tu nenúfar pasa a la perla, así que un golpe rápido da un tiro rápido.",
+        "Protege tu portería entre tiro y tiro. Colócate en la línea entre la perla y el centro de tu portería, un poco por delante.",
+        "Cada gol es un punto, y saca el jugador que ha encajado el gol. Gana el partido quien llegue antes a 7 goles.",
+      ],
+      tips: [
+        "Las carambolas superan a un portero que tapa el centro: apunta a una banda y la perla entra con un ángulo difícil de parar.",
+        "No persigas la perla hasta el campo de Hop. Golpéala y vuelve enseguida delante de tu portería.",
+        "Nunca empujes la perla desde delante hacia tu propia portería. Si está detrás de tu nenúfar, rodéala primero.",
+        "Una perla lenta en tu lado es un tiro gratis: colócate detrás, apunta al lado de la portería que Hop no cubre y golpea.",
+        "En Fácil, Hop no sabe leer las carambolas. En Difícil sí, así que mezcla tiros rectos y por banda para despistarlo.",
+        "¿Aprendiendo? Pulsa Enséñame: Hop marca dónde ponerte o qué tiro hacer, con una línea de puntos para la perla y una frase que explica por qué. La perla va un poco más lenta y los partidos con ayuda son práctica, así que no cuentan en tu historial.",
+        "Activa el Aspecto clásico para jugar en una mesa de recreativa blanca con agujeros de aire, mazos rojo y azul y marcador LED.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Air Hockey?", "Cada jugador tiene un mazo (aquí, un nenúfar) en su mitad de la mesa. Mete el disco (la perla) en la portería contraria y evita que entre en la tuya. Cada gol vale un punto y gana quien llegue antes a 7."],
+        ["¿Cuáles son las reglas básicas del hockey de mesa?", "Quédate en tu mitad, marca metiendo el disco del todo en la otra portería, y saca quien ha recibido el gol. En este juego el partido es a 7 goles, que también es la duración habitual en las mesas reales."],
+        ["¿Cómo se gana al air hockey?", "Primero defiende: mantén el mazo entre el disco y el centro de tu portería. Luego ataca con carambolas en las bandas y tiros rectos y rápidos al lado de la portería que tu rival no cubre."],
+        ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores. En el móvil, un jugador usa la mitad de abajo y el otro la de arriba. En el ordenador, el jugador 1 usa el ratón o W A S D y el jugador 2 las flechas."],
+        ["¿El Air Hockey es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+        ["¿Hay una versión para niños?", "Sí. En Fácil, Hop es lento y suele llegar tarde, así que los peques pueden ganar, y Enséñame les muestra dónde ponerse y dónde tirar."],
+      ],
+    },
   },
 };
 

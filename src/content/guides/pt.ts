@@ -674,6 +674,34 @@ const pt: GuideSet = {
         ["Posso jogar contra um amigo?", "Sim. Escolha Corrida, depois Jogar com um amigo e envie o link. Vocês recebem as mesmas fases e os mesmos poderes por dois minutos e meio, e vence a maior pontuação quando o tempo acabar."],
       ],
     },
+    airhockey: {
+      intro:
+        "Jogue Air Hockey grátis online: deslize sua vitória-régia por uma mesa de lago cristalina e acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence. Hop no Fácil, Médio e Difícil, 2 jogadores no mesmo celular ou computador, um modo Me ensina e um Visual clássico retrô. Sem download, feito para o celular.",
+      howTo: [
+        "Arraste sua vitória-régia na sua metade da mesa (a de baixo no celular, a esquerda no computador). Com mouse, é só mover; também dá para usar W A S D ou as setas.",
+        "Acerte a pérola no gol do Hop, a abertura do outro lado da mesa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
+        "Bata atravessando a pérola em vez de só encostar: a velocidade da vitória-régia passa para a pérola, então um golpe rápido dá um chute rápido.",
+        "Proteja o seu gol entre os chutes. Fique na linha entre a pérola e o meio do seu gol, um pouco à frente.",
+        "Cada gol vale um ponto, e quem sofreu o gol saca em seguida. Quem fizer 7 gols primeiro vence a partida.",
+      ],
+      tips: [
+        "Tabelas vencem um goleiro parado no meio: mire numa borda lateral e a pérola entra num ângulo difícil de defender.",
+        "Não persiga a pérola até o lado do Hop. Bata e volte logo para a frente do seu gol.",
+        "Nunca empurre a pérola pela frente na direção do seu próprio gol. Se ela estiver atrás da vitória-régia, dê a volta primeiro.",
+        "Uma pérola lenta do seu lado é um chute livre: fique atrás dela, mire no lado do gol que o Hop não cobre e bata.",
+        "No Fácil, o Hop não consegue ler tabelas. No Difícil consegue, então misture chutes retos e tabelas para confundi-lo.",
+        "Aprendendo? Toque em Me ensina: o Hop marca onde ficar ou qual chute dar, com uma linha pontilhada para a pérola e uma frase explicando o porquê. A pérola fica um pouco mais lenta e as partidas com ajuda são treino, então não contam no seu histórico.",
+        "Ative o Visual clássico para jogar numa mesa de fliperama branca com furinhos de ar, rebatedores vermelho e azul e placar de LED.",
+      ],
+      faq: [
+        ["Como se joga Air Hockey?", "Cada jogador tem um rebatedor (aqui, uma vitória-régia) na sua metade da mesa. Acerte o disco (a pérola) no gol adversário e não deixe entrar no seu. Cada gol vale um ponto e quem fizer 7 primeiro vence."],
+        ["Quais são as regras básicas do hockey de mesa?", "Fique na sua metade, marque colocando o disco inteiro no outro gol, e quem sofreu o gol saca. Neste jogo a partida vai até 7 gols, que também é a duração comum nas mesas de verdade."],
+        ["Como ganhar no air hockey?", "Primeiro defenda: mantenha o rebatedor entre o disco e o meio do seu gol. Depois ataque com tabelas nas bordas e chutes retos e rápidos no lado do gol que o adversário não cobre."],
+        ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores. No celular, um jogador fica com a metade de baixo e o outro com a de cima. No computador, o jogador 1 usa o mouse ou W A S D e o jogador 2 as setas."],
+        ["O Air Hockey é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Tem versão para crianças?", "Sim. No Fácil, o Hop é lento e costuma chegar atrasado, então as crianças conseguem ganhar, e o Me ensina mostra onde ficar e onde chutar."],
+      ],
+    },
   },
 };
 

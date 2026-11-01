@@ -1000,12 +1000,59 @@ function brickbreaker() {
   return o;
 }
 
+/* ---------- Air Hockey: a lake table mid-rally, Hop's pad up top, yours below, the pearl banking ---------- */
+function airhockey() {
+  const x0 = 96, y0 = 30, W = 208, Hh = 318, rim = 14, gw = 76;
+  let o = sh(200, 352, 150, 14) + slab(x0 - rim, y0 - rim, W + 2 * rim, Hh + 2 * rim, 30, "#A86A33", "#6B3F18", 8);
+  o += `<path d="M${x0 - rim + 6} ${y0 + 20} V${y0 + Hh - 20} M${x0 + W + rim - 6} ${y0 + 20} V${y0 + Hh - 20}" stroke="#7A4A22" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
+  // goal mouths
+  o += `<rect x="${200 - gw / 2}" y="${y0 - rim - 2}" width="${gw}" height="${rim + 4}" rx="6" fill="#06303C"/>`;
+  o += `<rect x="${200 - gw / 2}" y="${y0 + Hh - 2}" width="${gw}" height="${rim + 4}" rx="6" fill="#06303C"/>`;
+  // glassy ice surface
+  o += `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" rx="18" fill="#BDEFEA"/>`;
+  o += `<path d="M${x0} ${y0 + 18} q0 -18 18 -18 H${x0 + 120} L${x0} ${y0 + 150}Z" fill="#fff" opacity=".28"/>`;
+  o += `<path d="M${x0 + W} ${y0 + Hh - 90} L${x0 + W - 110} ${y0 + Hh} H${x0 + W - 18} q18 0 18 -18Z" fill="#fff" opacity=".2"/>`;
+  // markings
+  const cy = y0 + Hh / 2;
+  o += `<path d="M${x0} ${cy} H${x0 + W}" stroke="#2B8C96" stroke-width="3" stroke-dasharray="9 7" opacity=".55"/>`;
+  o += `<circle cx="200" cy="${cy}" r="30" fill="none" stroke="#2B8C96" stroke-width="3" opacity=".5"/>`;
+  o += `<path d="M${200 - 46} ${y0} A46 46 0 0 0 ${200 + 46} ${y0}" fill="none" stroke="#FF8A57" stroke-width="3.5" opacity=".7"/>`;
+  o += `<path d="M${200 - 46} ${y0 + Hh} A46 46 0 0 1 ${200 + 46} ${y0 + Hh}" fill="none" stroke="#7CC63C" stroke-width="3.5" opacity=".8"/>`;
+  // the bank shot: from your pad, off the right rail, into Hop's goal
+  const px = 236, py = 212, bx = x0 + W - 11, by = 136;
+  o += `<path d="M172 286 L${px} ${py} L${bx} ${by} L214 ${y0 + 4}" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>`;
+  o += `<circle cx="${bx}" cy="${by}" r="5" fill="${LIME}"/>`;
+  // Hop's lily pad, his eyes on the pearl
+  const hx = 170, hy = 78;
+  o += sh(hx + 3, hy + 7, 30, 27, 0.25) + pad(hx, hy, 30, "#7ED06A", "#2F7F45", -1.57);
+  o += `<circle cx="${hx}" cy="${hy}" r="31" fill="none" stroke="#FF8A57" stroke-width="3.5"/>`;
+  o += `<circle cx="${hx}" cy="${hy + 1}" r="11.5" fill="#4FA83A"/><circle cx="${hx}" cy="${hy}" r="11" fill="#9BE05A"/>`;
+  for (const ex of [hx - 6, hx + 6]) o += `<circle cx="${ex}" cy="${hy - 2}" r="4.6" fill="#fff"/><circle cx="${ex + 1.8}" cy="${hy - 0.4}" r="2.2" fill="${INK}"/>`;
+  // the pearl, flying, with a streak
+  o += `<path d="M${px - 30} ${py + 35} L${px - 4} ${py + 5}" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35"/>`;
+  o += `<circle cx="${px + 2}" cy="${py + 4}" r="13" fill="#0B4E66" opacity=".22"/><circle cx="${px}" cy="${py}" r="13" fill="#D9CFC0"/><circle cx="${px - 1}" cy="${py - 1}" r="11" fill="${CREAM}"/><circle cx="${px - 4.5}" cy="${py - 4.5}" r="3.5" fill="#fff"/><path d="M${px + 5} ${py + 7} a 10 10 0 0 0 6 -9" stroke="#FFAFC8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  // splash where it was struck
+  [[-14, 22, 4], [-2, 30, 3], [-24, 12, 3.5], [8, 26, 2.5]].forEach(([dx, dy, r]) => (o += `<circle cx="${px + dx - 18}" cy="${py + dy + 14}" r="${r}" fill="#fff" opacity=".9"/>`));
+  // your lily pad with a pink lotus, mid-swing
+  const mx = 168, my = 290;
+  o += sh(mx + 3, my + 8, 32, 29, 0.25) + pad(mx, my, 32, "#B6EF5A", "#4F9E2C", 1.57);
+  o += `<circle cx="${mx}" cy="${my}" r="33" fill="none" stroke="${LIME}" stroke-width="3.5"/>`;
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2, ex = mx + Math.cos(a) * 7, ey = my + Math.sin(a) * 7;
+    o += `<ellipse cx="${f(ex)}" cy="${f(ey)}" rx="7.5" ry="4.4" fill="#FF8FB4" transform="rotate(${f((a * 180) / Math.PI)} ${f(ex)} ${f(ey)})"/>`;
+  }
+  o += `<circle cx="${mx}" cy="${my}" r="5" fill="#FFE36B"/>`;
+  o += `<path d="M${mx - 40} ${my + 26} l-12 10 M${mx - 26} ${my + 36} l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
   spacerocks,
   minigolf,
   brickbreaker,
+  airhockey,
 };
 
 const q = new URLSearchParams(location.search);
