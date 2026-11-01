@@ -69,6 +69,11 @@ import brickBreakerTips from "./brick-breaker-tips";
 import brickBreakerHistory from "./brick-breaker-history";
 import howToPlayPinball from "./how-to-play-pinball";
 import pinballTips from "./pinball-tips";
+import whackAMoleTips from "./whack-a-mole-tips";
+import whatIsWhackAMole from "./what-is-whack-a-mole";
+import howToPlayAirHockey from "./how-to-play-air-hockey";
+import airHockeyTips from "./air-hockey-tips";
+import airHockeyHistory from "./air-hockey-history";
 
 export const translations: TranslatedArticle[] = [
   g5LetterWordGameStrategy,
@@ -136,4 +141,9 @@ export const translations: TranslatedArticle[] = [
   brickBreakerHistory,
   howToPlayPinball,
   pinballTips,
+  whackAMoleTips,
+  whatIsWhackAMole,
+  howToPlayAirHockey,
+  airHockeyTips,
+  airHockeyHistory,
 ];
