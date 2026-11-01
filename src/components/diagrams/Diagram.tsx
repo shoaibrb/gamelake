@@ -29,6 +29,7 @@ import { score as wgScore } from "@/games/wordguess/engine";
 import type { Locale } from "@/lib/i18n";
 import { diagramStrings, type DiagramStrings } from "./strings";
 import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
+import { BrickBreaker } from "./BrickDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3610,5 +3611,7 @@ export function Diagram({
       return <Blocks d={spec} alt={alt} />;
     case "jigsaw":
       return <Jigsaw d={spec} alt={alt} t={t.jigsaw} />;
+    case "brickbreaker":
+      return <BrickBreaker d={spec} alt={alt} />;
   }
 }

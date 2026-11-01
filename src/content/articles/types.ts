@@ -455,6 +455,36 @@ export type TrainsDiagram = {
   }[];
 };
 
+/**
+ * Brick Breaker field, in the game's units (240 wide, 320 tall; bricks 20×10 from y = 28).
+ * `rows` use the level legend: a–f shells, S stone, I ice, # rock, G golden shell, . empty (12 per row).
+ * A `shot` is traced with the game's engine: the dotted path, a lime dot at each bounce, and the
+ * bricks it breaks drawn faded.
+ */
+export type BrickBreakerDiagram = {
+  kind: "brickbreaker";
+  rows: string[];
+  /** The log's centre x (default 120) and width (default 46, Medium). */
+  paddle?: number;
+  paddleWidth?: number;
+  /** Launch from the log at u (−1 left end … 1 right end), traced for up to `seconds` (default 6). */
+  shot?: { u: number; seconds?: number };
+  /** Arrows showing the angle each part of the log gives the pearl. */
+  zones?: boolean;
+  /** Power-up bubbles. */
+  drops?: { kind: "wide" | "multi" | "slow" | "sticky" | "laser"; x: number; y: number }[];
+  /** Draw the bubbles bigger than in the game (for a row of them on their own). */
+  dropScale?: number;
+  /** A pearl at [x, y]. */
+  ball?: [number, number];
+  /** Bricks "row,col" to ring in lime. */
+  good?: string[];
+  /** Show only this vertical slice of the field (game units). */
+  from?: number;
+  to?: number;
+  maxWidth?: number;
+};
+
 export type DiagramSpec =
   | G2048Diagram
   | SeaBattleDiagram
@@ -480,7 +510,8 @@ export type DiagramSpec =
   | CheckersDiagram
   | BubbleDiagram
   | BlocksDiagram
-  | JigsawDiagram;
+  | JigsawDiagram
+  | BrickBreakerDiagram;
 
 export type Block =
   | { type: "p"; text: string }

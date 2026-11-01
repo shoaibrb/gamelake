@@ -844,9 +844,65 @@ function dominoes() {
   return o;
 }
 
+/* ---------- 25. Brick Breaker: shell bricks over the water, a pearl bouncing off a log ---------- */
+function brickbreaker() {
+  const x0 = 58, y0 = 46, W = 284, Hh = 290, cols = 7, bw = (W - 20) / cols, bh = 25;
+  let o = sh(200, 346, 160, 16) + slab(x0, y0, W, Hh, 24, "#3FC4CF", "#1A8C99", 8);
+  o += `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" rx="24" fill="#9AEAEC" opacity=".35"/>`;
+  // deep water strip at the bottom of the field
+  o += `<path d="M${x0} ${y0 + Hh - 34} q 35 -7 71 0 t 71 0 t 71 0 t 71 0 V${y0 + Hh - 24} q0 24 -24 24 H${x0 + 24} q-24 0 -24 -24Z" fill="#1786A3"/>`;
+  const SH = [["#FF9DBE", "#E0457B", "#A82A5A"], ["#FFE08A", "#F5B523", "#B67A0C"], ["#C8F07A", "#7CC63C", "#3F7F1C"], ["#9BEBFA", "#33B9DD", "#17708F"], ["#D6C6FF", "#9A7BF0", "#5E43B3"]];
+  // rows: s = stone, i = ice, g = golden shell, 0-4 shells, . = broken
+  const rows = ["sssssss", "00g0000", "1111.11", "222..22", "3.3...4"];
+  const shell = (x, y, c) => {
+    const [l, m, d] = c;
+    let s = `<rect x="${f(x)}" y="${f(y + 3)}" width="${f(bw - 4)}" height="${bh - 3}" rx="7" fill="${d}"/>` +
+      `<rect x="${f(x)}" y="${f(y)}" width="${f(bw - 4)}" height="${bh - 3}" rx="7" fill="${m}"/>` +
+      `<rect x="${f(x)}" y="${f(y)}" width="${f(bw - 4)}" height="${f((bh - 3) * 0.5)}" rx="6" fill="${l}" opacity=".75"/>`;
+    const cx = x + (bw - 4) / 2;
+    for (let k = -2; k <= 2; k++) s += `<path d="M${f(cx + k * 2.4)} ${f(y + bh - 6)} L${f(cx + k * 7)} ${f(y + 3)}" stroke="${d}" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>`;
+    return s;
+  };
+  rows.forEach((row, r) => [...row].forEach((ch, c) => {
+    if (ch === ".") return;
+    const x = x0 + 12 + c * bw, y = y0 + 22 + r * (bh + 3);
+    if (ch === "s") {
+      o += `<rect x="${f(x)}" y="${f(y + 3)}" width="${f(bw - 4)}" height="${bh - 3}" rx="8" fill="#5F6F75"/><rect x="${f(x)}" y="${f(y)}" width="${f(bw - 4)}" height="${bh - 3}" rx="8" fill="#B9C6CA"/>`;
+      o += `<circle cx="${f(x + 9)}" cy="${f(y + 7)}" r="1.6" fill="#7D8C92"/><circle cx="${f(x + 20)}" cy="${f(y + 10)}" r="1.4" fill="#7D8C92"/>`;
+    } else if (ch === "i") {
+      o += `<rect x="${f(x)}" y="${f(y + 3)}" width="${f(bw - 4)}" height="${bh - 3}" rx="4" fill="#7FCBE0"/><rect x="${f(x)}" y="${f(y)}" width="${f(bw - 4)}" height="${bh - 3}" rx="4" fill="#E6FAFF"/>`;
+      o += `<path d="M${f(x + 6)} ${f(y + 13)} L${f(x + 13)} ${f(y + 4)} M${f(x + 12)} ${f(y + 14)} L${f(x + 17)} ${f(y + 7)}" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+    } else if (ch === "g") {
+      o += shell(x, y, ["#FFF3B0", "#FFCC3A", "#C98A10"]) + `<circle cx="${f(x + (bw - 4) / 2)}" cy="${f(y + 8)}" r="5" fill="#fff"/>`;
+    } else o += shell(x, y, SH[+ch]);
+  }));
+  // shards flying from the brick just broken
+  const bx = x0 + 12 + 4 * bw + 16, by = y0 + 22 + 2 * (bh + 3) + 10;
+  [[-16, -6, "#FFE08A"], [14, -10, "#F5B523"], [-8, 14, "#FFE08A"], [18, 10, "#B67A0C"]].forEach(([dx, dy, col], i) =>
+    (o += `<rect x="${bx + dx}" y="${by + dy}" width="7" height="5" rx="1.5" fill="${col}" transform="rotate(${i * 37} ${bx + dx} ${by + dy})"/>`));
+  // the pearl's path: up from the log, off the bricks
+  const lx = 188, ly = 300, px = 232, py = 214;
+  o += `<path d="M${lx + 8} ${ly - 12} L${px} ${py} L${bx - 2} ${by + 22}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round" opacity=".9"/>`;
+  o += `<circle cx="${px + 2}" cy="${py + 3}" r="11" fill="#0B4E66" opacity=".25"/><circle cx="${px}" cy="${py}" r="11" fill="#E9DDF7"/><circle cx="${px - 1}" cy="${py - 1}" r="9" fill="#FFFFFF"/><circle cx="${px - 4}" cy="${py - 4}" r="3" fill="#fff"/><path d="M${px + 5} ${py + 6} a 9 9 0 0 0 5 -8" stroke="#C3B2E2" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  // a power-up bubble drifting down
+  const ux = 110, uy = 246;
+  o += `<circle cx="${ux}" cy="${uy}" r="14" fill="#FF7AA8"/><circle cx="${ux}" cy="${uy - 1.5}" r="12.5" fill="#FFC1D6"/>` +
+    [[-4.5, 2.5], [4.5, 2.5], [0, -4]].map(([dx, dy]) => `<circle cx="${ux + dx}" cy="${uy + dy}" r="3" fill="${INK}"/>`).join("") +
+    `<ellipse cx="${ux - 6}" cy="${uy - 7}" rx="3.5" ry="2" fill="#fff" opacity=".8" transform="rotate(-35 ${ux - 6} ${uy - 7})"/>`;
+  // the log paddle with a little lily pad
+  o += sh(lx + 4, ly + 16, 44, 6, 0.3);
+  o += `<rect x="${lx - 44}" y="${ly + 3}" width="96" height="20" rx="10" fill="#6B3F18"/><rect x="${lx - 44}" y="${ly}" width="96" height="20" rx="10" fill="#A86A33"/>`;
+  o += `<path d="M${lx - 26} ${ly + 7} H${lx + 20} M${lx - 18} ${ly + 13} H${lx + 30}" stroke="#7A4A22" stroke-width="2" stroke-linecap="round"/>`;
+  o += `<ellipse cx="${lx - 36}" cy="${ly + 10}" rx="6" ry="8.5" fill="#E8B97E"/><ellipse cx="${lx - 36}" cy="${ly + 10}" rx="3" ry="4.5" fill="none" stroke="#B07A40" stroke-width="1.5"/>`;
+  o += `<ellipse cx="${lx + 44}" cy="${ly + 10}" rx="6" ry="8.5" fill="#E8B97E"/><ellipse cx="${lx + 44}" cy="${ly + 10}" rx="3" ry="4.5" fill="none" stroke="#B07A40" stroke-width="1.5"/>`;
+  o += pad(lx + 18, ly - 2, 8, "#7FD05A", "#3F8C1E", -0.9);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
+  brickbreaker,
 };
 
 const q = new URLSearchParams(location.search);

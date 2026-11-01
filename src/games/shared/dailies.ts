@@ -31,6 +31,7 @@ export const DAILY_IDS = [
   "bubbleshooter",
   "watersort",
   "wordguess",
+  "brickbreaker",
 ] as const;
 export type DailyId = (typeof DAILY_IDS)[number];
 

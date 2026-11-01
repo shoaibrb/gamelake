@@ -591,6 +591,34 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    brickbreaker: {
+      intro:
+        "Spiel Brick Breaker kostenlos online: Schieb den Baumstamm, lass die Perle abprallen und knack jede Muschel, jeden Stein und jeden Eisblock im See. Handgebaute Level von Leicht bis Schwer, fünf Extras, Combos, jeden Tag ein neues Tageslevel und Online-Punkterennen mit Freunden. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Zieh irgendwo auf dem See, um den Baumstamm nach links und rechts zu schieben. Am Computer bewegst du die Maus oder nimmst die Pfeiltasten.",
+        "Lass den Finger los, klick oder drück die Leertaste, um die Perle zu starten. Wo sie den Stamm trifft, bestimmt den Winkel: Die Mitte schickt sie gerade nach oben, die Enden zur Seite.",
+        "Knack alle Muscheln, Steine und Eisblöcke, um das Level zu schaffen. Muscheln brechen mit einem Treffer, Steine mit zwei, Eis mit drei. Bemooste Felsen brechen nie: Spiel um sie herum.",
+        "Fang die Blasen, die aus geknackten Steinen fallen: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserfrosch. Verpasst du eine, versinkt sie im See.",
+        "Fällt die Perle am Stamm vorbei, verlierst du ein Leben. Schaff alle fünf Level einer Stufe oder das Tageslevel, bevor dir die Perlen ausgehen.",
+      ],
+      tips: [
+        "Ziel mit den Enden des Stamms. Triffst du die Perle nah am Rand, fliegt sie steil zur Seite, so erreichst du die Ränder und die Lücken zwischen den Felsen.",
+        "Bring die Perle über die Steine. Wenn sie zwischen oberer Wand und der Rückseite der Reihen hin und her springt, knackt sie viele von allein und baut eine große Combo auf.",
+        "Die Combo wächst, solange die Perle Steine knackt, ohne den Stamm zu berühren: alle drei Steine steigt der Multiplikator, bis ×5.",
+        "Jag nicht jeder Blase hinterher. Behalte zuerst die Perle im Blick und schnapp dir ein Extra nur, wenn die Perle weit oben ist.",
+        "Der Klebestamm hält die Perle fest, damit du zielen kannst: Stamm verschieben, dann loslassen und sie dorthin schicken, wo du willst.",
+        "Am Lernen? Drück Zeig's mir: Hop zeichnet, wo die Perle landet, einen blassen Stamm, wo du sie fängst, und die Linie zum Stein, den sie trifft. Die Perle ist etwas langsamer, und gecoachte Runden sind Training, also nicht in der Bestenliste.",
+        "Schalt den Klassischen Look ein für einen Retro-Automatenbildschirm mit bunten Steinreihen, flachem Schläger und eckigem Ball.",
+      ],
+      faq: [
+        ["Wie spielt man Brick Breaker?", "Schieb den Stamm unter die Perle, damit sie nach oben zurückprallt, und knack alle Steine darüber. Wo die Perle auf dem Stamm landet, bestimmt ihren Winkel. Fällt sie in den See, verlierst du ein Leben."],
+        ["Wie zielt man bei Brick Breaker?", "Mit der Stelle des Stamms, auf der die Perle landet. Die Mitte schickt sie fast gerade hoch; je näher am Ende, desto schräger fliegt sie zu dieser Seite, bis etwa 60 Grad."],
+        ["Was machen die Extras?", "Langer Stamm macht den Stamm breiter, Drei Perlen teilt die Perle in drei, Langsame Perle bremst sie, Klebestamm hält sie zum Zielen fest und Laserfrosch setzt sich auf den Stamm und schießt auf die Steine."],
+        ["Ist Brick Breaker kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Gibt es ein tägliches Brick-Breaker-Level?", "Ja. Jeden Tag um Mitternacht kommt ein neues Tageslevel. Es ist für alle gleich, so kannst du deine Punkte mit Freunden und in der Bestenliste vergleichen."],
+        ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf, dann Mit Freund spielen, und schick den Link. Ihr bekommt zweieinhalb Minuten lang dieselben Level und dieselben Extras, und wer bei Zeitende die meisten Punkte hat, gewinnt."],
+      ],
+    },
   },
 };
 

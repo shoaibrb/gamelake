@@ -1,0 +1,137 @@
+/* The whole stage takes drags: a finger anywhere moves the log, and the page never scrolls or zooms. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 4px 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.field {
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(2, 20, 26, 0.45);
+}
+.canvas {
+  display: block;
+  width: 100%;
+  touch-action: none;
+  cursor: none;
+}
+.startHint {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 21, 30, 0.78);
+  color: #eef6ee;
+  font: 800 16px var(--font-display);
+  cursor: pointer;
+  animation: breathe 1.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startHint {
+    animation: none;
+  }
+}
+.pauseBtn {
+  min-width: 44px;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  font-size: 15px;
+}
+.pauseBtn + .pauseBtn {
+  margin-left: 6px;
+}
+.pauseBtn.teachOn,
+.ctl.teachOn {
+  background: #c8f53b;
+  color: #0a1f2b;
+}
+.ctl {
+  padding: 0 6px;
+  white-space: nowrap;
+}
+.raceBox {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+.raceBox > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ---------- Classic look: an old arcade cabinet screen ---------- */
+.field.classic {
+  border-radius: 6px;
+  background: #000;
+  box-shadow:
+    0 0 0 6px #222,
+    0 0 0 8px #4a4a4a,
+    0 10px 24px rgba(0, 0, 0, 0.5);
+}
+.classic .canvas {
+  image-rendering: pixelated;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 26px;
+  padding: 6px 8px 4px;
+  background: #000;
+  color: #e8e8e8;
+}
+.headNum {
+  display: block;
+  height: 14px;
+}
+.headLives {
+  display: flex;
+  gap: 4px;
+}
+.headLives i {
+  width: 7px;
+  height: 7px;
+  background: #e8e8e8;
+}
+.classic .startHint {
+  border: 2px solid #e8e8e8;
+  border-radius: 0;
+  background: #000;
+  color: #e8e8e8;
+  font:
+    700 14px ui-monospace,
+    "Courier New",
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  animation: none;
+}

@@ -591,6 +591,34 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    brickbreaker: {
+      intro:
+        "Blok Kırma oyununu ücretsiz oyna: kütüğü kaydır, inciyi sektir ve göldeki bütün kabukları, taşları ve buz bloklarını kır. Kolaydan Zora el yapımı bölümler, beş güçlendirme, kombolar, her gün yeni bir Günlük bölüm ve arkadaşlarınla çevrimiçi puan yarışları. İndirme yok, telefona göre tasarlandı.",
+      howTo: [
+        "Kütüğü sağa sola kaydırmak için gölün herhangi bir yerinde sürükle. Bilgisayarda fareyi oynat ya da ok tuşlarını kullan.",
+        "İnciyi atmak için parmağını kaldır, tıkla ya da Boşluk'a bas. İncinin kütüğe çarptığı yer açısını belirler: orta düz yukarı, uçlar yana gönderir.",
+        "Bölümü bitirmek için bütün kabukları, taşları ve buz bloklarını kır. Kabuklar bir vuruşta, taşlar iki, buz üç vuruşta kırılır. Yosunlu kayalar hiç kırılmaz, etraflarından sektir.",
+        "Kırılan bloklardan düşen baloncukları yakala: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kurbağa. Kaçırırsan göle batar.",
+        "İnci kütüğün altından düşerse bir can gider. İncilerin bitmeden bir zorluktaki beş bölümü ya da Günlük bölümü bitir.",
+      ],
+      tips: [
+        "Kütüğün uçlarıyla nişan al. İnciyi kenara yakın vurmak onu dik bir açıyla gönderir; kenarlara ve kayaların arasındaki boşluklara böyle ulaşırsın.",
+        "İnciyi blokların üstüne çıkar. Üst duvar ile blokların arkası arasında sekerken kendi kendine birçok blok kırar ve büyük bir kombo yapar.",
+        "İnci kütüğe değmeden blok kırdıkça kombo büyür: her üç blokta çarpan artar, ×5'e kadar.",
+        "Her baloncuğun peşinden koşma. Önce inciye bak, güçlendirmeyi ancak inci yukarıdayken al.",
+        "Yapışkan kütük inciyi tutar, sen de nişan alırsın: kütüğü oynat, sonra parmağını kaldırıp istediğin yere gönder.",
+        "Öğreniyor musun? Öğret'e bas: Hop incinin nereye düşeceğini, onu yakalaman gereken yeri soluk bir kütükle ve vuracağı bloğa giden çizgiyi çizer. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır ve sıralamaya girmez.",
+        "Renkli blok sıraları, düz bir raket ve kare bir topla retro bir atari ekranı için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Blok Kırma nasıl oynanır?", "İnci geri sekerek yukarı gitsin diye kütüğü altına getir ve yukarıdaki bütün blokları kır. İncinin kütüğe düştüğü nokta açısını belirler. Göle düşerse bir can kaybedersin."],
+        ["Blok Kırma'da nasıl nişan alınır?", "İncinin düştüğü kütük kısmıyla. Orta neredeyse dik yukarı gönderir; bir uca ne kadar yakınsa o yana o kadar eğilir, yaklaşık 60 dereceye kadar."],
+        ["Güçlendirmeler ne işe yarar?", "Uzun kütük kütüğü genişletir, Üç inci inciyi üçe böler, Yavaş inci yavaşlatır, Yapışkan kütük inciyi tutup nişan almanı sağlar, Lazer kurbağa kütüğe oturup blokları vurur."],
+        ["Blok Kırma ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+        ["Günlük bir Blok Kırma bölümü var mı?", "Evet. Her gece yarısı yeni bir Günlük bölüm gelir. Herkes için aynıdır, böylece puanını arkadaşlarınla ve sıralamada karşılaştırabilirsin."],
+        ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Yarış'ı, ardından Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz de iki buçuk dakika boyunca aynı bölümleri ve aynı güçleri alırsınız; süre bitince en yüksek puan kazanır."],
+      ],
+    },
   },
 };
 

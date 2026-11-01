@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "brickbreaker";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "brickbreaker",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,22 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "brickbreaker",
+    art: "brickbreaker",
+    category: "arcade",
+    daily: true,
+    name: { en: "Brick Breaker", es: "Brick Breaker", pt: "Quebra-Blocos", tr: "Blok Kırma", fr: "Casse-briques", de: "Brick Breaker" },
+    slug: { en: "brick-breaker", es: "brick-breaker", pt: "quebra-blocos", tr: "blok-kirma-oyunu", fr: "casse-brique", de: "brick-breaker" },
+    blurb: {
+      en: "Bounce the pearl, break the shells, catch the power-ups.",
+      es: "Rebota la perla, rompe las conchas, atrapa los poderes.",
+      pt: "Rebata a pérola, quebre as conchas, pegue os poderes.",
+      tr: "İnciyi sektir, kabukları kır, güçleri yakala.",
+      fr: "Renvoyez la perle, cassez les coquillages, attrapez les bonus.",
+      de: "Perle abprallen lassen, Muscheln knacken, Extras fangen.",
     },
   },
 ];
