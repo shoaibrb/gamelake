@@ -55,6 +55,15 @@ import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 import wordSearchForKids from "./word-search-for-kids";
+import howToPlayAsteroidGame from "./how-to-play-asteroid-game";
+import asteroidGameTips from "./asteroid-game-tips";
+import howToPlayMiniGolf from "./how-to-play-mini-golf";
+import miniGolfTips from "./mini-golf-tips";
+import howToPlayBrickBreaker from "./how-to-play-brick-breaker";
+import brickBreakerTips from "./brick-breaker-tips";
+import brickBreakerHistory from "./brick-breaker-history";
+import howToPlayPinball from "./how-to-play-pinball";
+import pinballTips from "./pinball-tips";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -117,4 +126,13 @@ export const translations: TranslatedArticle[] = [
   waterSortPuzzleTips,
   wordSearchForKids,
   playSeaBattleOnlineWithFriends,
+  howToPlayAsteroidGame,
+  asteroidGameTips,
+  howToPlayMiniGolf,
+  miniGolfTips,
+  howToPlayBrickBreaker,
+  brickBreakerTips,
+  brickBreakerHistory,
+  howToPlayPinball,
+  pinballTips,
 ];
