@@ -65,7 +65,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "How the money was shared became a famous footnote: Wozniak later said he received $350, and that he had believed the agreed fee was $700. Not long after, in April 1976, the two Steves founded Apple.",
+          text: "How the money was shared became a famous footnote: Wozniak later said he received $350, and that he had believed the agreed fee was $700. In April 1976, a few weeks before the game came out, the two Steves founded Apple.",
         },
       ],
     },
