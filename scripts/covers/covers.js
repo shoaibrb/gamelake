@@ -1035,6 +1035,61 @@ function pinball() {
   return shadow + `<g transform="translate(200 186) scale(1.19) translate(-200 -186)">${o}</g>`;
 }
 
+/* ---------- 25. Whack-a-Mole: a meadow with mud holes, a mole being bonked, gold and the sleepy turtle ---------- */
+function moleHole(cx, cy, s, inner = "") {
+  // back of the hole, what's in it (clipped to above the front lip), then the lip
+  const id = U("mh");
+  return `<ellipse cx="${cx}" cy="${cy + 3 * s}" rx="${46 * s}" ry="${19 * s}" fill="#A2683C"/>` +
+    `<ellipse cx="${cx}" cy="${cy}" rx="${44 * s}" ry="${17 * s}" fill="#B97B48"/>` +
+    `<ellipse cx="${cx}" cy="${cy}" rx="${36 * s}" ry="${13 * s}" fill="#2A170C"/>` +
+    `<clipPath id="${id}"><path d="M${cx - 60 * s} ${cy - 120 * s} H${cx + 60 * s} V${cy} A${36 * s} ${13 * s} 0 0 1 ${cx - 36 * s} ${cy} H${cx - 60 * s}Z"/></clipPath>` +
+    `<g clip-path="url(#${id})">${inner}</g>` +
+    `<path d="M${cx - 44 * s} ${cy} A${44 * s} ${17 * s} 0 0 0 ${cx + 44 * s} ${cy} L${cx + 36 * s} ${cy} A${36 * s} ${13 * s} 0 0 1 ${cx - 36 * s} ${cy}Z" fill="#B97B48"/>`;
+}
+function moleFigure(cx, cy, s, gold = false, dizzy = false, squash = 1) {
+  const body = gold ? "#FFC52E" : "#8E5B3B", shade = gold ? "#E39A12" : "#6B402A", face = gold ? "#FFF1BA" : "#F3CDA4";
+  let o = `<g transform="translate(${cx} ${cy}) scale(${f(s * (2 - squash))} ${f(s * squash)})">`;
+  o += `<path d="M-20 14 V-28 C-20 -58 20 -58 20 -28 V14Z" fill="${body}"/>`;
+  o += `<path d="M10 14 V-28 C10 -44 6 -52 2 -55 C14 -53 20 -42 20 -28 V14Z" fill="${shade}"/>`;
+  o += `<ellipse cx="0" cy="-20" rx="13" ry="11" fill="${face}"/>`;
+  o += `<ellipse cx="-13" cy="-25" rx="3.6" ry="2.4" fill="#FF7896" opacity=".5"/><ellipse cx="13" cy="-25" rx="3.6" ry="2.4" fill="#FF7896" opacity=".5"/>`;
+  if (dizzy) o += `<path d="M-10 -38 l5 5 m0 -5 l-5 5 M5 -38 l5 5 m0 -5 l-5 5" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+  else o += `<circle cx="-7" cy="-34" r="3.4" fill="${INK}"/><circle cx="7" cy="-34" r="3.4" fill="${INK}"/><circle cx="-6" cy="-35.4" r="1.2" fill="#fff"/><circle cx="8" cy="-35.4" r="1.2" fill="#fff"/>`;
+  o += `<ellipse cx="0" cy="-27" rx="5" ry="3.4" fill="#FF7AA8"/><rect x="-3.4" y="-22.5" width="3" height="4.4" rx="1" fill="#fff"/><rect x="0.4" y="-22.5" width="3" height="4.4" rx="1" fill="#fff"/>`;
+  if (gold) o += `<path d="M-9 -47 L-10 -58 L-5 -53 L0 -61 L5 -53 L10 -58 L9 -47Z" fill="#FFF3B0" stroke="#C98600" stroke-width="1.4"/>`;
+  return o + `</g>`;
+}
+function whackamole() {
+  let o = sh(200, 348, 168, 16) + slab(28, 92, 344, 236, 30, "#7ED957", "#3E9A3A", 9);
+  o += `<path d="M28 132 V122 Q28 92 58 92 H342 Q372 92 372 122 V132 Q290 118 200 128 Q110 138 28 132Z" fill="#4FC3D8"/>`;
+  o += `<path d="M28 134 Q110 140 200 130 Q290 120 372 134 V142 Q290 128 200 138 Q110 148 28 142Z" fill="#F4DFA6"/>`;
+  o += pad(80, 112, 14, "#6FC653", "#3E9A3A", -0.6) + pad(318, 110, 11, "#6FC653", "#3E9A3A", 2.4);
+  // back row: two empty holes and the sleepy turtle
+  o += moleHole(100, 188, 0.9);
+  o += moleHole(200, 188, 0.9);
+  const turtle = `<g transform="translate(300 192) scale(.9)"><path d="M-30 12 V-12 C-30 -48 30 -48 30 -12 V12Z" fill="#4FB35C"/>` +
+    `<path d="M-10 -34 l10 -6 10 6 0 10 -10 6 -10 -6Z M-28 -10 l10 -6 8 6 0 10 M28 -10 l-10 -6 -8 6 0 10" fill="none" stroke="#2F8040" stroke-width="2.6"/>` +
+    `<rect x="-32" y="-6" width="64" height="7" rx="3.5" fill="#E8D27A"/>` +
+    `<ellipse cx="0" cy="-4" rx="15" ry="13" fill="#A6E07A"/>` +
+    `<path d="M-9 -7 q3.4 3 6.8 0 M2.2 -7 q3.4 3 6.8 0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
+    `<path d="M-13 -12 Q-2 -32 17 -26 Q11 -20 13 -12Z" fill="#5B8CFF"/><rect x="-14" y="-15" width="28" height="5" rx="2.5" fill="#fff"/><circle cx="18" cy="-26" r="4" fill="#fff"/></g>`;
+  o += moleHole(300, 188, 0.9, turtle);
+  o += T(334, 140, "z", 18, "#EAF6FF");
+  // impact burst behind the bonked mole
+  o += `<path d="${star(200, 230, 40)}" fill="#FFF3B0"/>`;
+  // front row: the golden mole, a mole getting bonked, an empty hole
+  o += moleHole(96, 272, 1, moleFigure(96, 276, 1.05, true));
+  o += moleHole(200, 272, 1, moleFigure(200, 276, 1.05, false, true, 0.84));
+  o += moleHole(304, 272, 1);
+  [[146, 222, 10, "#FFE36B"], [256, 222, 12, "#FFE36B"], [248, 196, 7, "#fff"], [150, 196, 8, "#C8F53B"]].forEach(([x, y, r, c]) => (o += `<path d="${star(x, y, r)}" fill="${c}"/>`));
+  // the toy mallet, just landed on the mole's head; the handle runs up to the right
+  o += `<path d="M216 186 L322 116" stroke="#B9773A" stroke-width="15" stroke-linecap="round" transform="translate(0 3)"/><path d="M216 186 L322 116" stroke="#E9A866" stroke-width="15" stroke-linecap="round"/>` +
+    `<g transform="translate(202 198) rotate(-30)"><rect x="-27" y="-40" width="54" height="80" rx="14" fill="#C42B40" transform="translate(0 4)"/><rect x="-27" y="-40" width="54" height="80" rx="14" fill="#FF5A5F"/>` +
+    `<rect x="-27" y="-28" width="54" height="10" fill="#FFD23F"/><rect x="-27" y="18" width="54" height="10" fill="#FFD23F"/>` +
+    `<rect x="-19" y="-12" width="8" height="26" rx="4" fill="#fff" opacity=".35"/></g>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1042,6 +1097,7 @@ const COVERS = {
   minigolf,
   brickbreaker,
   pinball,
+  whackamole,
 };
 
 const q = new URLSearchParams(location.search);

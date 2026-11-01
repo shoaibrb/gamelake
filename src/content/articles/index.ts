@@ -67,6 +67,8 @@ import brickBreakerTips from "./en/brick-breaker-tips";
 import brickBreakerHistory from "./en/brick-breaker-history";
 import pinballHowToPlay from "./en/how-to-play-pinball";
 import pinballTips from "./en/pinball-tips";
+import whackTips from "./en/whack-a-mole-tips";
+import whatIsWhackAMole from "./en/what-is-whack-a-mole";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -139,6 +141,8 @@ export const articles: Article[] = [
   brickBreakerHistory,
   pinballHowToPlay,
   pinballTips,
+  whatIsWhackAMole,
+  whackTips,
 ];
 
 export const guidesPath = "/guides/";

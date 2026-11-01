@@ -28,7 +28,8 @@ export type GameArt =
   | "spacerocks"
   | "minigolf"
   | "brickbreaker"
-  | "pinball";
+  | "pinball"
+  | "whackamole";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -41,6 +42,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "minigolf",
   "brickbreaker",
   "pinball",
+  "whackamole",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -520,6 +522,23 @@ export const games: Game[] = [
       tr: "Paletle vur, tamponlara çarp, gölü ışıklandır.",
       fr: "Flippez, rebondissez, illuminez le lac. Visez le multibille !",
       de: "Flippern, abprallen, den See erleuchten. Auf zum Multiball!",
+    },
+  },
+  {
+    id: "whackamole",
+    art: "whackamole",
+    category: "arcade",
+    original: true,
+    daily: true,
+    name: { en: "Whack-a-Mole", es: "Golpea al topo", pt: "Acerte a Toupeira", tr: "Köstebek Vurma", fr: "Tape-taupe", de: "Hau den Maulwurf" },
+    slug: { en: "whack-a-mole", es: "whack-a-mole", pt: "whack-a-mole", tr: "kostebek-oyunu", fr: "tape-taupe", de: "hau-den-maulwurf" },
+    blurb: {
+      en: "Bonk the moles, grab the gold, let the turtle nap.",
+      es: "Golpea los topos, caza el oro y deja dormir a la tortuga.",
+      pt: "Acerte as toupeiras, pegue o ouro e deixe a tartaruga dormir.",
+      tr: "Köstebeklere vur, altını kap, kaplumbağayı uyut.",
+      fr: "Tapez les taupes, visez l'or, laissez dormir la tortue.",
+      de: "Hau die Maulwürfe, schnapp dir Gold, lass die Schildkröte schlafen.",
     },
   },
 ];

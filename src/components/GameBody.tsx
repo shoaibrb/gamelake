@@ -30,6 +30,7 @@ import { SpaceRocks } from "@/games/spacerocks/SpaceRocks";
 import { MiniGolf } from "@/games/minigolf/MiniGolf";
 import { BrickBreaker } from "@/games/brickbreaker/BrickBreaker";
 import { Pinball } from "@/games/pinball/Pinball";
+import { WhackAMole } from "@/games/whackamole/WhackAMole";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -104,6 +105,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <Ludo locale={locale} />
       ) : game.id === "crossword" ? (
         <Crossword locale={locale} />
+      ) : game.id === "whackamole" ? (
+        <WhackAMole locale={locale} />
       ) : game.id === "wordguess" ? (
         <WordGuess locale={locale} />
       ) : game.id === "spacerocks" ? (

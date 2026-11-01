@@ -703,6 +703,34 @@ const es: GuideSet = {
         ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tenéis la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
       ],
     },
+    whackamole: {
+      intro:
+        "Golpea al topo es el clásico juego de whack a mole en la orilla soleada de un lago: los topos salen de sus agujeros de barro y tienes que darles con un mazo de juguete antes de que se escondan. Los topos dorados valen más, la tortuga dormilona resta puntos y cada ronda dura 60 segundos. Juega gratis en el móvil o el ordenador, prueba la ronda diaria o echa una carrera online con un amigo.",
+      howTo: [
+        "Toca (o haz clic en) un topo mientras está fuera del agujero. En el ordenador también puedes usar las teclas Q W E, A S D y Z X C, una por agujero, colocadas igual que los agujeros.",
+        "Un topo marrón vale 10 puntos y un topo dorado con corona vale 50. Los dorados se esconden antes, así que ve primero a por ellos.",
+        "No golpees a la tortuga dormilona del gorro de dormir: resta 25 puntos y corta tu combo. Deja que vuelva a bajar.",
+        "Golpea topos seguidos para hacer combo: 5 seguidos duplican tus puntos, 10 los triplican y 20 los multiplican por cuatro. Si se te escapa un topo, el combo vuelve a empezar. Tocar un agujero vacío no resta nada.",
+        "Los topos salen más rápido y se esconden antes según pasan los 60 segundos. Al acabar ganas estrellas según tu puntuación: Fácil tiene 6 agujeros, Medio y Difícil tienen 9.",
+      ],
+      tips: [
+        "Deja el dedo o el mazo cerca del centro: así todos los agujeros te quedan cerca.",
+        "Si hay dos topos fuera, golpea primero el que salió antes. Será el primero en esconderse.",
+        "Ve siempre primero a por el topo dorado: vale lo mismo que cinco topos marrones, y más con combo.",
+        "Cuando salga algo verde, mira antes de tocar. La tortuga es más ancha que un topo y lleva un gorro azul.",
+        "El combo vale más que cualquier topo suelto: con un combo de 20 cada topo vale 40 puntos.",
+        "¿Te cuesta? Activa Enséñame: Hop te señala el próximo topo antes de que salga, te avisa de la tortuga y va un poco más despacio. Las rondas con ayuda son práctica y no cuentan como récord.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Golpea al topo (whack a mole)?", "Los topos salen de los agujeros un momento y tienes que golpearlos antes de que se escondan. Cada topo que golpeas suma puntos. En GameLake la ronda dura 60 segundos, los topos dorados valen 50 puntos, los marrones 10 y golpear a la tortuga resta 25."],
+        ["¿Es gratis este juego del topo?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+        ["¿Cómo se consigue una puntuación alta?", "Haz combos. Cinco golpes seguidos duplican los puntos y veinte seguidos los multiplican por cuatro, así que no dejar escapar ningún topo vale más que la rapidez sola. Coge todos los topos dorados y no toques nunca a la tortuga."],
+        ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil tiene 6 agujeros y topos lentos que se quedan fuera casi dos segundos. Medio tiene 9 agujeros y hasta tres topos a la vez. Difícil tiene 9 agujeros, topos que al final se esconden en medio segundo y más tortugas."],
+        ["¿Puedo jugar con un amigo?", "Sí. Abre la pestaña Carrera y envía el enlace a tu amigo, o espera una partida rápida. Los dos tenéis exactamente los mismos topos en el mismo momento durante 60 segundos, veis la puntuación del otro en directo y gana quien haga más puntos."],
+        ["¿Qué es la ronda diaria?", "Cada día todo el mundo juega la misma ronda Media, con los mismos topos saliendo por los mismos agujeros. Juégala para mantener tu racha diaria y comparar puntuaciones."],
+        ["¿Hay una versión clásica de máquina recreativa?", "Activa Aspecto clásico debajo del juego para ver una máquina recreativa roja con números luminosos para los puntos y el tiempo. Las reglas son las mismas."],
+      ],
+    },
   },
 };
 

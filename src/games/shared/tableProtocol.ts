@@ -48,6 +48,8 @@ export const TABLE_GAMES = {
   minigolf: { kind: "race", seats: { min: 2, max: 4 }, race: "score", duration: 480 },
   brickbreaker: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 150 },
   pinball: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
+  // a 60-second round, plus a second for the last hits to arrive
+  whackamole: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 61 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
