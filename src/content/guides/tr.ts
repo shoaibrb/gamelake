@@ -591,6 +591,32 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    dinorun: {
+      intro:
+        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor göl kıyısında durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır, piksel Klasik görünümü de var.",
+      howTo: [
+        "Zıplamak için kıyıya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
+        "Eğilmek için aşağı kaydır (ya da ↓ tuşuna veya telefondaki eğil düğmesine bas). Baş hizasındaki yusufçukların altından eğilerek geç; alçaktakilerin üstünden atla, yüksektekiler zaten üstünden geçer.",
+        "Havadayken eğilirsen dinozor hızla iner; erken zıpladığında çok işe yarar.",
+        "Puanın koştuğun metre artı her böğürtlen için 10 puandır. Bazı böğürtlenler yukarıda durur, onları almak için zıplaman gerekir.",
+        "Koşu giderek hızlanır ve her 700 metrede bir süreliğine gece olur. Kolay'da 3 kalbin var; Orta, Zor, Günlük ve online yarışlarda tek bir çarpma koşuyu bitirir.",
+      ],
+      tips: [
+        "Dinozoruna değil ekranın sağ tarafına bak: engeli ne kadar erken görürsen zıplaman o kadar rahat olur.",
+        "Sazlar ve kayalar için dokun, uzun kütükler için basılı tut. Basılı tutulan zıplama havada daha uzun kalır, iki engeli birden de geçer.",
+        "Sadece baş hizasındaki yusufçuklar için eğil. Alçak uçan bir yusufçuğun kaya gibi üstünden atlanır, yüksek uçana hiç aldırmayabilirsin.",
+        "Çok erken zıplama: erken zıplarsan engelin üstüne düşersin, ama hızlı bir zıplama son ana kadar işe yarar. Yere inmeden hemen önce basılan zıplama da ayakların yere değdiği anda gerçekleşir.",
+        "Antrenman için Bana öğret'i aç: Hop sıradaki engeli işaretler ve doğru anda \"zıpla\" ya da \"eğil\" diye bağırır, nedenini de söyler. Yardımlı koşular rekor sayılmaz.",
+      ],
+      faq: [
+        ["Dinozor oyunu nasıl oynanır?", "Zıplamak için dokun ya da Boşluk'a bas, eğilmek için aşağı kaydır ya da ↓ tuşuna bas. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından geç ve olabildiğince uzun koş. Ne kadar uzağa gidersen puanın o kadar yüksek olur."],
+        ["Dinozor oyununun sonu var mı?", "Hayır, sonsuz bir koşu oyunu: parkur hiç bitmez. Hız en yüksek seviyeye kadar artar, koşu bir şeye çarptığında biter."],
+        ["Daha yüksek nasıl zıplanır?", "Dokunup bırakmak yerine zıplamayı basılı tut (parmağını ekranda tut ya da Boşluk'u basılı tut). Kısa bir süre boyunca ne kadar uzun tutarsan zıplama o kadar yüksek ve uzun olur."],
+        ["Klasik görünüm var mı?", "Evet. Klasik görünümü açınca, tarayıcılardaki ünlü internetsiz dinozor oyununun tarzında beyaz zemin üzerinde gri pikseller görürsün; dinozor ve engeller bizim kendi piksel çizimlerimiz. Gece renkler de ters döner."],
+        ["Arkadaşımla yarışabilir miyim?", "Evet. Yarış'ı seçince başka bir oyuncuyla aynı anda aynı parkurda koşarsın. Onun hayalet dinozorunu yanında görürsün, en uzağa giden kazanır. Sunucu her zıplamayı ve eğilmeyi tekrar oynatıp mesafeyi kontrol eder, yani hile yapılamaz."],
+        ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve üyelik gerekmez."],
+      ],
+    },
   },
 };
 

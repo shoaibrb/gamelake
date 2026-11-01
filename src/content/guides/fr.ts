@@ -591,6 +591,32 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    dinorun: {
+      intro:
+        "Jouez gratuitement au jeu du dinosaure : dans Dino Run, un adorable petit dino court sans s'arrêter au bord du lac. Sautez les roseaux, les rochers et les rondins, baissez-vous sous les libellules et allez le plus loin possible pendant que la vitesse monte et que le jour laisse place à la nuit. Sur mobile et ordinateur, avec un look classique en pixels.",
+      howTo: [
+        "Touchez la rive (ou appuyez sur Espace ou ↑) pour sauter. Maintenez pour un saut plus haut et plus long : il le faut pour les longs rondins et pour deux obstacles à la suite.",
+        "Glissez vers le bas (ou appuyez sur ↓, ou sur le bouton sur mobile) pour vous baisser. Baissez-vous sous les libellules à hauteur de tête ; les basses se sautent et les hautes passent au-dessus.",
+        "Se baisser en l'air fait redescendre le dino très vite, pratique quand on a sauté trop tôt.",
+        "Votre score correspond aux mètres parcourus plus 10 points par baie. Certaines baies flottent en hauteur : il faut sauter pour les attraper.",
+        "La course accélère peu à peu et tous les 700 m la nuit tombe un moment. En Facile vous avez 3 cœurs ; en Moyen, Difficile, au Défi du jour et en course en ligne, un seul choc met fin à la course.",
+      ],
+      tips: [
+        "Regardez le côté droit de l'écran, pas votre dino : plus vous voyez l'obstacle tôt, plus le saut est serein.",
+        "Une touche pour les roseaux et les rochers, maintenez pour les longs rondins. Le saut maintenu reste plus longtemps en l'air et passe aussi deux obstacles d'un coup.",
+        "Ne vous baissez que pour les libellules à hauteur de tête. Une libellule basse se saute comme un rocher, une haute peut être ignorée.",
+        "Ne sautez pas trop tôt : un saut trop précoce retombe sur l'obstacle, alors qu'un saut rapide passe jusqu'au dernier moment. Et un saut demandé juste avant d'atterrir se fait dès que les pattes touchent le sol.",
+        "Activez Apprends-moi pour vous entraîner : Hop marque le prochain obstacle et crie « saute » ou « baisse-toi » au bon moment, avec la raison. Les courses guidées ne comptent pas pour le record.",
+      ],
+      faq: [
+        ["Comment jouer au jeu du dinosaure ?", "Touchez l'écran ou appuyez sur Espace pour sauter, glissez vers le bas ou appuyez sur ↓ pour vous baisser. Sautez les roseaux, rochers et rondins, passez sous les libellules et courez le plus longtemps possible. Plus vous allez loin, plus le score est élevé."],
+        ["Le jeu du dinosaure a-t-il une fin ?", "Non, c'est un jeu de course infinie : le parcours ne s'arrête jamais. La vitesse augmente jusqu'à un maximum, et la course se termine quand vous heurtez un obstacle."],
+        ["Comment sauter plus haut ?", "Maintenez le saut (gardez le doigt sur l'écran ou la touche Espace enfoncée) au lieu de toucher brièvement. Plus vous maintenez, pendant un court instant, plus le saut est haut et long."],
+        ["Y a-t-il un look classique ?", "Oui. Activez le Look classique pour des pixels gris sur fond blanc, dans le style du célèbre jeu du dinosaure hors ligne des navigateurs, avec notre propre dino et nos obstacles en pixels. La nuit, les couleurs s'inversent."],
+        ["Peut-on faire la course avec un ami ?", "Oui. Choisissez Course pour courir le même parcours qu'un autre joueur en même temps. Vous voyez son dino fantôme à côté de vous, et celui qui va le plus loin gagne. Le serveur rejoue chaque saut pour vérifier la distance : impossible de tricher."],
+        ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

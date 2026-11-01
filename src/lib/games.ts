@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "dinorun";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "dinorun",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,22 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "dinorun",
+    art: "dinorun",
+    category: "arcade",
+    daily: true,
+    name: { en: "Dino Run", es: "Juego del dinosaurio", pt: "Jogo do Dinossauro", tr: "Dinozor Oyunu", fr: "Jeu du dinosaure", de: "Dino-Spiel" },
+    slug: { en: "dinosaur-game", es: "juego-del-dinosaurio", pt: "jogo-do-dinossauro", tr: "dinozor-oyunu", fr: "jeu-du-dinosaure", de: "dino-spiel" },
+    blurb: {
+      en: "Jump the reeds, duck the dragonflies, run as far as you can.",
+      es: "Salta juncos, esquiva libélulas y corre lo más lejos que puedas.",
+      pt: "Pule juncos, desvie das libélulas e corra o mais longe que puder.",
+      tr: "Sazların üstünden atla, yusufçuklardan eğil, olabildiğince uzağa koş.",
+      fr: "Sautez les roseaux, évitez les libellules, courez le plus loin possible.",
+      de: "Über Schilf springen, unter Libellen ducken, so weit laufen wie du kannst.",
     },
   },
 ];
