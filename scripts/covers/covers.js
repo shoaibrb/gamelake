@@ -998,6 +998,8 @@ function brickbreaker() {
   o += `<ellipse cx="${lx + 44}" cy="${ly + 10}" rx="6" ry="8.5" fill="#E8B97E"/><ellipse cx="${lx + 44}" cy="${ly + 10}" rx="3" ry="4.5" fill="none" stroke="#B07A40" stroke-width="1.5"/>`;
   o += pad(lx + 18, ly - 2, 8, "#7FD05A", "#3F8C1E", -0.9);
   return o;
+}
+
 /* ---------- 25. Pinball: a lake table from above, lotus bumpers, lime flippers, the ball in flight ---------- */
 function pinball() {
   const x0 = 96, x1 = 304, top = 36, bot = 338, w = x1 - x0, r = w / 2;
@@ -1039,7 +1041,7 @@ const COVERS = {
   spacerocks,
   minigolf,
   brickbreaker,
-  2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes, pinball,
+  pinball,
 };
 
 const q = new URLSearchParams(location.search);
