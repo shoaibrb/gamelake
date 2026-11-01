@@ -758,6 +758,32 @@ const pt: GuideSet = {
         ["Tem versão para crianças?", "Sim. No Fácil, o Hop é lento e costuma chegar atrasado, então as crianças conseguem ganhar, e o Me ensina mostra onde ficar e onde chutar."],
       ],
     },
+    dinorun: {
+      intro:
+        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar pela margem do lago. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador, com um visual clássico em pixels.",
+      howTo: [
+        "Toque na margem (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
+        "Deslize para baixo (ou aperte ↓, ou o botão de abaixar no celular) para abaixar. Abaixe sob as libélulas na altura da cabeça; as baixas você pula e as altas passam por cima.",
+        "Abaixar no ar faz o dino descer rápido, ótimo quando você pulou cedo demais.",
+        "Sua pontuação é a distância em metros mais 10 pontos por frutinha. Algumas frutinhas flutuam no alto, então é preciso pular para pegá-las.",
+        "A corrida fica mais rápida e a cada 700 m anoitece por um tempo. No Fácil você tem 3 corações; no Médio, Difícil, no Diário e nas corridas online, uma batida termina a corrida.",
+      ],
+      tips: [
+        "Olhe para o lado direito da tela, não para o dino: quanto antes você vê o obstáculo, mais tranquilo é o pulo.",
+        "Toque rápido para juncos e pedras; segure para troncos compridos. O pulo segurado fica mais tempo no ar e também passa dois obstáculos.",
+        "Só abaixe para libélulas na altura da cabeça. Uma libélula baixa se pula como uma pedra, e uma alta pode ser ignorada.",
+        "Não pule cedo demais: quem pula antes da hora cai em cima do obstáculo, mas um pulo rápido funciona até o último instante. E um pulo apertado logo antes de pousar acontece assim que o pé toca o chão.",
+        "Ligue o Me ensina para treinar: o Hop marca o próximo obstáculo e grita \"pule\" ou \"abaixe\" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.",
+      ],
+      faq: [
+        ["Como jogar o jogo do dinossauro?", "Toque ou aperte Espaço para pular e deslize para baixo ou aperte ↓ para abaixar. Pule juncos, pedras e troncos, abaixe sob as libélulas e continue correndo o máximo que puder. Quanto mais longe, maior a pontuação."],
+        ["O jogo do dinossauro tem fim?", "Não, é um jogo de corrida infinita: o percurso nunca acaba. A velocidade sobe até um máximo, então a corrida termina quando você bate em alguma coisa."],
+        ["Como pular mais alto?", "Segure o pulo (mantenha o dedo na tela ou segure o Espaço) em vez de só tocar. Quanto mais você segura, por um instante, mais alto e longo é o pulo."],
+        ["Tem um visual clássico?", "Sim. Ligue o Visual clássico para ver pixels cinza no fundo branco, no estilo do famoso jogo do dinossauro sem internet dos navegadores, com dino e obstáculos próprios em pixels. À noite as cores se invertem."],
+        ["Dá para apostar corrida com um amigo?", "Sim. Escolha Corrida para correr o mesmo percurso que outro jogador ao mesmo tempo. Você vê o dino fantasma dele ao seu lado, e vence quem for mais longe. O servidor repete cada pulo e cada abaixada para conferir a distância, então ninguém consegue trapacear."],
+        ["É grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

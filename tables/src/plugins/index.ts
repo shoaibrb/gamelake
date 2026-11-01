@@ -23,6 +23,7 @@ import { spacerocks } from "./spacerocks";
 import { minigolf } from "./minigolf";
 import { pinball } from "./pinball";
 import { whackamole } from "./whackamole";
+import { dinorun } from "./dinorun";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -47,4 +48,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   brickbreaker,
   pinball,
   whackamole,
+  dinorun,
 };

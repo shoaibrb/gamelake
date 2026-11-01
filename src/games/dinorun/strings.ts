@@ -1,0 +1,418 @@
+import type { Locale } from "@/lib/i18n";
+import type { TipKind } from "./teach";
+
+export type DinoRunStrings = {
+  help: string;
+  helpTouch: string;
+  /** One short line under the shore on phones. */
+  hint: string;
+  /** Start button over the shore. */
+  start: string;
+  startTouch: string;
+  paused: string;
+  pause: string;
+  resume: string;
+  /** The on-screen duck button (phones). */
+  duck: string;
+  jump: string;
+  distance: string;
+  berries: string;
+  lives: string;
+  m: (n: number) => string;
+  overTitle: string;
+  overBody: string;
+  /** Short words drawn over the obstacle Hop marks in Teach me. */
+  tags: { jump: string; hold: string; duck: string };
+  race: {
+    intro: string;
+    help: string;
+    /** Under the opponent's ghost once they've crashed. */
+    ghostOut: (m: number) => string;
+  };
+  teach: {
+    hello: string;
+    practice: string;
+    ready: string;
+    on: Record<TipKind, string>;
+  };
+  hop: {
+    start: string[];
+    milestone: (m: number) => string;
+    berry: string[];
+    close: string[];
+    oops: string[];
+    last: string;
+    night: string;
+    newBest: string;
+  };
+};
+
+export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
+  en: {
+    help: "Space or ↑ to jump (hold it to jump higher), ↓ to duck, P to pause. Jump the reeds, rocks and logs, duck under dragonflies.",
+    helpTouch:
+      "Tap to jump, hold for a higher jump. Swipe down (or press the duck button) to duck under dragonflies.",
+    start: "Press Space to run",
+    startTouch: "Tap to run",
+    paused: "Paused. Tap to go on",
+    pause: "Pause",
+    resume: "Go on",
+    duck: "Duck",
+    jump: "Jump",
+    distance: "Distance",
+    berries: "Berries",
+    hint: "Tap: jump · Hold: higher · Swipe ↓: duck",
+    lives: "Hearts",
+    m: (n) => `${n} m`,
+    overTitle: "Bonk!",
+    overBody: "Your dino tripped. Run again?",
+    tags: { jump: "JUMP!", hold: "HOLD!", duck: "DUCK!" },
+    race: {
+      intro: "Same shore for both of you. Go furthest to win!",
+      help: "You both run the same course at the same speed. The ghost dino is your opponent. Whoever runs furthest wins (3 minutes at most).",
+      ghostOut: (m) => `out at ${m} m`,
+    },
+    teach: {
+      hello:
+        "I'll mark the next obstacle and shout when to jump or duck. Coached runs are practice: no best score.",
+      practice:
+        "Coached runs are practice, so this distance isn't saved as your best.",
+      ready: "Get ready… wait for the marker to turn green.",
+      on: {
+        reed: "Jump now! Reeds are too tall to run through.",
+        rock: "Jump now! Hop over the rock before you trip on it.",
+        logTap: "Jump now! A quick hop clears this short log.",
+        logHold: "Jump and hold! This log is long, so you need a big jump.",
+        pair: "Jump and hold! Two in a row: one big jump clears both.",
+        flyLow: "Jump now! This dragonfly flies low, so go over it.",
+        flyMid: "Duck now! This dragonfly is at head height: go under it.",
+        flyHigh: "Keep running: that dragonfly is high above your head.",
+        drop: "Swipe down! Drop fast and land before the next one.",
+        berries: "All clear. Jump to grab the berries up high!",
+        clear: "All clear. Keep running and watch the right side.",
+        bigJump:
+          "Jump and hold! At this speed a big jump clears it more safely.",
+      },
+    },
+    hop: {
+      start: ["Ready, set, run!", "Go, dino, go!", "Ribbit! Off we go!"],
+      milestone: (m) => `${m} metres! Keep going!`,
+      berry: ["Yum, berries!", "Tasty!", "Berry nice!"],
+      close: ["Phew, close one!", "Just made it!", "Whoa, nice jump!"],
+      oops: ["Ouch! Shake it off!", "Bonk! Keep running!"],
+      last: "Last heart, careful!",
+      night: "Night run! Watch closely.",
+      newBest: "New best run!",
+    },
+  },
+  es: {
+    help: "Espacio o ↑ para saltar (mantén para saltar más alto), ↓ para agacharte, P para pausar. Salta juncos, rocas y troncos, agáchate bajo las libélulas.",
+    helpTouch:
+      "Toca para saltar, mantén para saltar más alto. Desliza hacia abajo (o pulsa el botón de agacharse) para pasar bajo las libélulas.",
+    start: "Pulsa Espacio para correr",
+    startTouch: "Toca para correr",
+    paused: "En pausa. Toca para seguir",
+    pause: "Pausa",
+    resume: "Seguir",
+    duck: "Agacharse",
+    jump: "Saltar",
+    distance: "Distancia",
+    berries: "Bayas",
+    hint: "Toca: saltar · Mantén: más alto · Desliza ↓: agacharse",
+    lives: "Corazones",
+    m: (n) => `${n} m`,
+    overTitle: "¡Pum!",
+    overBody: "Tu dino se tropezó. ¿Otra carrera?",
+    tags: { jump: "¡SALTA!", hold: "¡MANTÉN!", duck: "¡ABAJO!" },
+    race: {
+      intro: "La misma orilla para los dos. ¡Gana quien llegue más lejos!",
+      help: "Los dos corréis el mismo recorrido a la misma velocidad. El dino fantasma es tu rival. Gana quien llegue más lejos (3 minutos como máximo).",
+      ghostOut: (m) => `fuera a los ${m} m`,
+    },
+    teach: {
+      hello:
+        "Marcaré el siguiente obstáculo y te diré cuándo saltar o agacharte. Las carreras con ayuda son de práctica: no cuentan como récord.",
+      practice:
+        "Las carreras con ayuda son de práctica, así que esta distancia no se guarda como récord.",
+      ready: "Prepárate… espera a que la marca se ponga verde.",
+      on: {
+        reed: "¡Salta ya! Los juncos son demasiado altos para pasar corriendo.",
+        rock: "¡Salta ya! Pasa por encima de la roca antes de tropezar.",
+        logTap: "¡Salta ya! Un saltito basta para este tronco corto.",
+        logHold:
+          "¡Salta y mantén! Este tronco es largo: necesitas un salto grande.",
+        pair: "¡Salta y mantén! Hay dos seguidos: un salto grande pasa los dos.",
+        flyLow: "¡Salta ya! Esta libélula vuela bajo, pasa por encima.",
+        flyMid:
+          "¡Agáchate ya! Esta libélula va a la altura de la cabeza: pasa por debajo.",
+        flyHigh: "Sigue corriendo: esa libélula vuela muy por encima de ti.",
+        drop: "¡Desliza hacia abajo! Baja rápido y aterriza antes del siguiente.",
+        berries: "Camino libre. ¡Salta para coger las bayas de arriba!",
+        clear: "Camino libre. Sigue corriendo y mira a la derecha.",
+        bigJump:
+          "¡Salta y mantén! A esta velocidad, un salto grande lo pasa con más margen.",
+      },
+    },
+    hop: {
+      start: [
+        "Preparados, listos, ¡a correr!",
+        "¡Vamos, dino!",
+        "¡Croac! ¡Allá vamos!",
+      ],
+      milestone: (m) => `¡${m} metros! ¡Sigue así!`,
+      berry: ["¡Ñam, bayas!", "¡Qué ricas!", "¡Bayas!"],
+      close: ["¡Uf, por poco!", "¡Justo a tiempo!", "¡Buen salto!"],
+      oops: ["¡Ay! ¡Sigue!", "¡Pum! ¡A correr!"],
+      last: "¡Último corazón, cuidado!",
+      night: "¡Carrera nocturna! Mira bien.",
+      newBest: "¡Nuevo récord!",
+    },
+  },
+  pt: {
+    help: "Espaço ou ↑ para pular (segure para pular mais alto), ↓ para abaixar, P para pausar. Pule juncos, pedras e troncos, abaixe sob as libélulas.",
+    helpTouch:
+      "Toque para pular, segure para pular mais alto. Deslize para baixo (ou use o botão de abaixar) para passar sob as libélulas.",
+    start: "Aperte Espaço para correr",
+    startTouch: "Toque para correr",
+    paused: "Pausado. Toque para continuar",
+    pause: "Pausar",
+    resume: "Continuar",
+    duck: "Abaixar",
+    jump: "Pular",
+    distance: "Distância",
+    berries: "Frutinhas",
+    hint: "Toque: pular · Segure: mais alto · Deslize ↓: abaixar",
+    lives: "Corações",
+    m: (n) => `${n} m`,
+    overTitle: "Tombo!",
+    overBody: "Seu dino tropeçou. Correr de novo?",
+    tags: { jump: "PULE!", hold: "SEGURE!", duck: "ABAIXE!" },
+    race: {
+      intro: "A mesma margem para os dois. Quem for mais longe vence!",
+      help: "Vocês correm o mesmo percurso na mesma velocidade. O dino fantasma é o seu rival. Vence quem for mais longe (no máximo 3 minutos).",
+      ghostOut: (m) => `caiu em ${m} m`,
+    },
+    teach: {
+      hello:
+        "Vou marcar o próximo obstáculo e avisar quando pular ou abaixar. Corridas com ajuda são treino: não contam como recorde.",
+      practice:
+        "Corridas com ajuda são treino, então esta distância não vira seu recorde.",
+      ready: "Prepare-se… espere a marca ficar verde.",
+      on: {
+        reed: "Pule agora! Os juncos são altos demais para passar correndo.",
+        rock: "Pule agora! Passe por cima da pedra antes de tropeçar.",
+        logTap: "Pule agora! Um pulinho passa este tronco curto.",
+        logHold:
+          "Pule e segure! Este tronco é comprido: precisa de um pulo grande.",
+        pair: "Pule e segure! São dois seguidos: um pulo grande passa os dois.",
+        flyLow: "Pule agora! Esta libélula voa baixo, passe por cima.",
+        flyMid:
+          "Abaixe agora! Esta libélula está na altura da cabeça: passe por baixo.",
+        flyHigh: "Continue correndo: essa libélula voa bem acima de você.",
+        drop: "Deslize para baixo! Desça rápido e pouse antes do próximo.",
+        berries: "Caminho livre. Pule para pegar as frutinhas lá em cima!",
+        clear: "Caminho livre. Continue correndo e olhe para a direita.",
+        bigJump:
+          "Pule e segure! Nesta velocidade, um pulo grande passa com mais folga.",
+      },
+    },
+    hop: {
+      start: [
+        "Preparar, apontar, correr!",
+        "Vai, dino, vai!",
+        "Croac! Lá vamos nós!",
+      ],
+      milestone: (m) => `${m} metros! Continue!`,
+      berry: ["Hum, frutinhas!", "Que delícia!", "Frutinha!"],
+      close: ["Ufa, essa foi por pouco!", "Foi na hora!", "Belo pulo!"],
+      oops: ["Ai! Continua!", "Tombo! Bora correr!"],
+      last: "Último coração, cuidado!",
+      night: "Corrida noturna! Olhe com atenção.",
+      newBest: "Novo recorde!",
+    },
+  },
+  tr: {
+    help: "Zıplamak için Boşluk ya da ↑ (daha yüksek için basılı tut), eğilmek için ↓, durdurmak için P. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından geç.",
+    helpTouch:
+      "Zıplamak için dokun, daha yüksek zıplamak için basılı tut. Yusufçukların altından geçmek için aşağı kaydır (ya da eğil düğmesine bas).",
+    start: "Koşmak için Boşluk'a bas",
+    startTouch: "Koşmak için dokun",
+    paused: "Durdu. Devam için dokun",
+    pause: "Durdur",
+    resume: "Devam",
+    duck: "Eğil",
+    jump: "Zıpla",
+    distance: "Mesafe",
+    berries: "Böğürtlen",
+    hint: "Dokun: zıpla · Basılı tut: yüksek · Aşağı kaydır: eğil",
+    lives: "Kalp",
+    m: (n) => `${n} m`,
+    overTitle: "Güm!",
+    overBody: "Dinozorun tökezledi. Yeniden koşalım mı?",
+    tags: { jump: "ZIPLA!", hold: "BASILI TUT!", duck: "EĞİL!" },
+    race: {
+      intro: "İkiniz için aynı kıyı. En uzağa giden kazanır!",
+      help: "İkiniz aynı parkurda aynı hızla koşuyorsunuz. Hayalet dinozor rakibin. En uzağa koşan kazanır (en fazla 3 dakika).",
+      ghostOut: (m) => `${m} m'de elendi`,
+    },
+    teach: {
+      hello:
+        "Sıradaki engeli işaretleyip ne zaman zıplayacağını ya da eğileceğini söyleyeceğim. Yardımlı koşular antrenmandır: rekor sayılmaz.",
+      practice:
+        "Yardımlı koşular antrenmandır, bu mesafe rekorun olarak kaydedilmez.",
+      ready: "Hazır ol… işaret yeşile dönünce bas.",
+      on: {
+        reed: "Şimdi zıpla! Sazlar koşarak geçilemeyecek kadar uzun.",
+        rock: "Şimdi zıpla! Takılmadan kayanın üstünden atla.",
+        logTap: "Şimdi zıpla! Bu kısa kütük için küçük bir zıplama yeter.",
+        logHold: "Zıpla ve basılı tut! Bu kütük uzun, büyük bir zıplama lazım.",
+        pair: "Zıpla ve basılı tut! Arka arkaya iki engel var, büyük bir zıplama ikisini de geçer.",
+        flyLow: "Şimdi zıpla! Bu yusufçuk alçaktan uçuyor, üstünden geç.",
+        flyMid: "Şimdi eğil! Bu yusufçuk baş hizasında, altından geç.",
+        flyHigh: "Koşmaya devam: o yusufçuk başının çok üstünde.",
+        drop: "Aşağı kaydır! Hızla in ve sıradakinden önce yere bas.",
+        berries: "Yol açık. Yukarıdaki böğürtlenler için zıpla!",
+        clear: "Yol açık. Koşmaya devam et ve sağa bak.",
+        bigJump:
+          "Zıpla ve basılı tut! Bu hızda büyük bir zıplama onu daha rahat geçer.",
+      },
+    },
+    hop: {
+      start: ["Hazır, işte, koş!", "Hadi dinozor, koş!", "Vırak! Başlıyoruz!"],
+      milestone: (m) => `${m} metre! Devam!`,
+      berry: ["Mmm, böğürtlen!", "Çok lezzetli!", "Böğürtlen!"],
+      close: ["Oh, kıl payı!", "Tam zamanında!", "Harika zıplama!"],
+      oops: ["Ah! Devam et!", "Güm! Koşmaya devam!"],
+      last: "Son kalp, dikkat!",
+      night: "Gece koşusu! Dikkatli bak.",
+      newBest: "Yeni rekor!",
+    },
+  },
+  fr: {
+    help: "Espace ou ↑ pour sauter (maintenez pour sauter plus haut), ↓ pour se baisser, P pour la pause. Sautez les roseaux, rochers et rondins, baissez-vous sous les libellules.",
+    helpTouch:
+      "Touchez pour sauter, maintenez pour sauter plus haut. Glissez vers le bas (ou appuyez sur le bouton) pour passer sous les libellules.",
+    start: "Appuyez sur Espace pour courir",
+    startTouch: "Touchez pour courir",
+    paused: "Pause. Touchez pour continuer",
+    pause: "Pause",
+    resume: "Continuer",
+    duck: "Se baisser",
+    jump: "Sauter",
+    distance: "Distance",
+    berries: "Baies",
+    hint: "Touchez : sauter · Maintenez : plus haut · Glissez ↓ : se baisser",
+    lives: "Cœurs",
+    m: (n) => `${n} m`,
+    overTitle: "Boum !",
+    overBody: "Votre dino a trébuché. On recourt ?",
+    tags: { jump: "SAUTE !", hold: "TIENS !", duck: "BAISSE-TOI !" },
+    race: {
+      intro: "La même rive pour vous deux. Le plus loin gagne !",
+      help: "Vous courez tous les deux le même parcours à la même vitesse. Le dino fantôme est votre adversaire. Celui qui va le plus loin gagne (3 minutes au maximum).",
+      ghostOut: (m) => `tombé à ${m} m`,
+    },
+    teach: {
+      hello:
+        "Je marque le prochain obstacle et je dis quand sauter ou se baisser. Les courses guidées sont de l'entraînement : pas de record.",
+      practice:
+        "Les courses guidées sont de l'entraînement, cette distance n'est donc pas gardée comme record.",
+      ready: "Prépare-toi… attends que la marque devienne verte.",
+      on: {
+        reed: "Saute ! Les roseaux sont trop hauts pour passer en courant.",
+        rock: "Saute ! Passe par-dessus le rocher avant de trébucher.",
+        logTap: "Saute ! Un petit saut suffit pour ce rondin court.",
+        logHold: "Saute et tiens ! Ce rondin est long, il faut un grand saut.",
+        pair: "Saute et tiens ! Deux à la suite : un grand saut passe les deux.",
+        flyLow: "Saute ! Cette libellule vole bas, passe par-dessus.",
+        flyMid:
+          "Baisse-toi ! Cette libellule est à hauteur de tête : passe dessous.",
+        flyHigh:
+          "Continue de courir : cette libellule vole bien au-dessus de toi.",
+        drop: "Glisse vers le bas ! Redescends vite et atterris avant le suivant.",
+        berries:
+          "La voie est libre. Saute pour attraper les baies en hauteur !",
+        clear: "La voie est libre. Continue et surveille la droite.",
+        bigJump:
+          "Saute et tiens ! À cette vitesse, un grand saut passe plus facilement.",
+      },
+    },
+    hop: {
+      start: [
+        "À vos marques, prêts, courez !",
+        "Allez, dino !",
+        "Coâ ! C'est parti !",
+      ],
+      milestone: (m) => `${m} mètres ! Continue !`,
+      berry: ["Miam, des baies !", "Délicieux !", "Des baies !"],
+      close: ["Ouf, c'était juste !", "Pile à temps !", "Joli saut !"],
+      oops: ["Aïe ! On continue !", "Boum ! Cours encore !"],
+      last: "Dernier cœur, prudence !",
+      night: "Course de nuit ! Regarde bien.",
+      newBest: "Nouveau record !",
+    },
+  },
+  de: {
+    help: "Leertaste oder ↑ zum Springen (gedrückt halten für höhere Sprünge), ↓ zum Ducken, P für Pause. Spring über Schilf, Steine und Baumstämme, duck dich unter Libellen.",
+    helpTouch:
+      "Tippen zum Springen, halten für einen höheren Sprung. Nach unten wischen (oder die Duck-Taste) und unter Libellen durchducken.",
+    start: "Leertaste zum Loslaufen",
+    startTouch: "Tippen zum Loslaufen",
+    paused: "Pause. Tippen zum Weiterlaufen",
+    pause: "Pause",
+    resume: "Weiter",
+    duck: "Ducken",
+    jump: "Springen",
+    distance: "Strecke",
+    berries: "Beeren",
+    hint: "Tippen: springen · Halten: höher · Nach unten wischen: ducken",
+    lives: "Herzen",
+    m: (n) => `${n} m`,
+    overTitle: "Bumm!",
+    overBody: "Dein Dino ist gestolpert. Noch ein Lauf?",
+    tags: { jump: "SPRING!", hold: "HALTEN!", duck: "DUCKEN!" },
+    race: {
+      intro: "Dasselbe Ufer für euch beide. Wer am weitesten kommt, gewinnt!",
+      help: "Ihr lauft dieselbe Strecke mit demselben Tempo. Der Geister-Dino ist dein Gegner. Wer am weitesten läuft, gewinnt (höchstens 3 Minuten).",
+      ghostOut: (m) => `raus bei ${m} m`,
+    },
+    teach: {
+      hello:
+        "Ich markiere das nächste Hindernis und rufe, wann du springen oder dich ducken sollst. Läufe mit Hilfe sind Training: kein Rekord.",
+      practice:
+        "Läufe mit Hilfe sind Training, deshalb zählt diese Strecke nicht als Rekord.",
+      ready: "Mach dich bereit… warte, bis die Markierung grün wird.",
+      on: {
+        reed: "Jetzt springen! Schilf ist zu hoch zum Durchlaufen.",
+        rock: "Jetzt springen! Über den Stein, bevor du stolperst.",
+        logTap:
+          "Jetzt springen! Ein kleiner Hüpfer reicht für diesen kurzen Stamm.",
+        logHold:
+          "Springen und halten! Dieser Stamm ist lang, du brauchst einen großen Sprung.",
+        pair: "Springen und halten! Zwei hintereinander: Ein großer Sprung schafft beide.",
+        flyLow: "Jetzt springen! Diese Libelle fliegt tief, also drüber.",
+        flyMid: "Jetzt ducken! Diese Libelle fliegt auf Kopfhöhe: unten durch.",
+        flyHigh: "Lauf weiter: Diese Libelle fliegt hoch über deinem Kopf.",
+        drop: "Nach unten wischen! Schnell runter und vor dem nächsten landen.",
+        berries: "Alles frei. Spring nach den Beeren da oben!",
+        clear: "Alles frei. Lauf weiter und behalte die rechte Seite im Blick.",
+        bigJump:
+          "Springen und halten! Bei diesem Tempo schafft ein großer Sprung es sicherer.",
+      },
+    },
+    hop: {
+      start: [
+        "Auf die Plätze, fertig, los!",
+        "Lauf, Dino, lauf!",
+        "Quak! Los geht's!",
+      ],
+      milestone: (m) => `${m} Meter! Weiter so!`,
+      berry: ["Mmh, Beeren!", "Lecker!", "Beeren!"],
+      close: ["Puh, knapp!", "Gerade noch!", "Toller Sprung!"],
+      oops: ["Autsch! Weiter!", "Bumm! Lauf weiter!"],
+      last: "Letztes Herz, vorsichtig!",
+      night: "Nachtlauf! Gut hinschauen.",
+      newBest: "Neuer Rekord!",
+    },
+  },
+};

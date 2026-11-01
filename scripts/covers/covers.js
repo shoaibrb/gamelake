@@ -1135,6 +1135,62 @@ function airhockey() {
   o += `<path d="M${mx - 40} ${my + 26} l-12 10 M${mx - 26} ${my + 36} l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
   return o;
 }
+/* ---------- Dino Run: the coral dino mid-jump over a reed, a dragonfly ahead, berries up high ---------- */
+/** The game's dino (feet at 0,0, facing right), as flat shapes in one colour set. */
+function dinoShapes(body, belly, spike, leg) {
+  return `<path d="M8 -26 Q-6 -22 -10 -12 Q-1 -15 10 -13Z" fill="${body}"/>` +
+    `<rect x="9" y="-10" width="8" height="10" rx="3" fill="${leg}" transform="rotate(-18 13 -5)"/>` +
+    `<rect x="22" y="-10" width="8" height="10" rx="3" fill="${leg}" transform="rotate(14 26 -5)"/>` +
+    [[6, -28], [12, -34], [20, -36]].map(([x, y]) => `<path d="M${x - 4} ${y + 3} L${x} ${y - 4} L${x + 4} ${y + 2}Z" fill="${spike}"/>`).join("") +
+    `<ellipse cx="19" cy="-22" rx="15" ry="13" fill="${body}"/>` +
+    (belly ? `<ellipse cx="22" cy="-17" rx="9" ry="6.5" fill="${belly}"/>` : "") +
+    `<rect x="27" y="-22" width="8" height="5" rx="2.5" fill="${body}"/>` +
+    `<ellipse cx="33" cy="-38" rx="13.5" ry="12" fill="${body}"/>`;
+}
+function dinorun() {
+  const X0 = 36, Y0 = 72, W = 328, H = 252, G = 276;
+  const cp = U("c");
+  let o = sh(200, 346, 160, 16) + slab(X0, Y0, W, H, 26, "#BDEFE6", "#1A8C99", 8);
+  o += `<defs><clipPath id="${cp}"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="26"/></clipPath></defs><g clip-path="url(#${cp})">`;
+  // hills, the lake with lily pads, the bank and the sandy path
+  o += `<path d="M${X0} 214 Q90 168 150 206 Q210 160 270 204 Q320 172 ${X0 + W} 200 V230 H${X0}Z" fill="#7FD6BE"/>`;
+  o += `<rect x="${X0}" y="208" width="${W}" height="34" fill="#38BFC1"/><rect x="${X0}" y="208" width="${W}" height="6" fill="#5ED3D2"/>`;
+  o += `<ellipse cx="82" cy="226" rx="16" ry="5" fill="#57B947"/><ellipse cx="300" cy="222" rx="13" ry="4.5" fill="#57B947"/><circle cx="302" cy="219" r="3.5" fill="#FF9EC4"/>`;
+  o += `<path d="M${X0} 246 Q60 234 84 242 T132 240 T180 242 T228 238 T276 242 T324 240 T${X0 + W} 242 V256 H${X0}Z" fill="#6FC653"/>`;
+  o += `<rect x="${X0}" y="252" width="${W}" height="${H}" fill="#F4DDA6"/><rect x="${X0}" y="252" width="${W}" height="5" fill="#E3C27F"/>`;
+  [[70, 300, 4], [128, 312, 3], [236, 304, 5], [300, 316, 3.5], [182, 318, 3]].forEach(([x, y, r]) => (o += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="#D9BC80"/>`));
+  // the dotted arc of the jump
+  o += `<path d="M86 ${G} Q170 92 262 ${G}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 13" opacity=".95"/>`;
+  // a cattail reed cluster under the dino
+  const reed = (x, h) =>
+    `<path d="M${x} ${G} Q${x - 14} ${G - h * 0.45} ${x - 16} ${G - h * 0.75} Q${x - 4} ${G - h * 0.45} ${x + 3} ${G}Z" fill="#3F9A33"/>` +
+    `<rect x="${x - 2.5}" y="${G - h}" width="5" height="${h}" rx="2.5" fill="#4FAE3E"/>` +
+    `<rect x="${x - 7}" y="${G - h + 3}" width="14" height="26" rx="7" fill="#7A4420"/><rect x="${x - 7}" y="${G - h}" width="14" height="26" rx="7" fill="#A8642F"/>` +
+    `<rect x="${x - 4}" y="${G - h + 5}" width="3" height="14" rx="1.5" fill="#fff" opacity=".3"/>`;
+  o += sh(176, G + 2, 34, 5, 0.18) + reed(160, 66) + reed(182, 74) + reed(203, 60);
+  // berries up high, on the far side of the jump
+  const berry = (x, y, c, d) =>
+    `<ellipse cx="${x + 4}" cy="${y - 13}" rx="7" ry="3.2" fill="#6FC653" transform="rotate(-30 ${x + 4} ${y - 13})"/>` +
+    [[-5, 2], [5, 2], [0, -5]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy + 2}" r="6.4" fill="${d}"/><circle cx="${x + dx}" cy="${y + dy}" r="6.4" fill="${c}"/>`).join("") +
+    `<circle cx="${x - 2}" cy="${y - 7}" r="1.8" fill="#fff" opacity=".8"/>`;
+  o += berry(252, 150, "#5B6CFF", "#3542B8") + berry(282, 170, "#FF4F8B", "#B82A5E");
+  // a dragonfly coming in from the right
+  const fx = 300, fy = 112;
+  o += `<ellipse cx="${fx + 16}" cy="${fy - 10}" rx="7" ry="16" fill="#E6F8FF" opacity=".85" transform="rotate(25 ${fx + 16} ${fy - 10})"/>`;
+  o += `<ellipse cx="${fx + 28}" cy="${fy - 8}" rx="6" ry="13" fill="#E6F8FF" opacity=".75" transform="rotate(30 ${fx + 28} ${fy - 8})"/>`;
+  o += `<rect x="${fx + 6}" y="${fy - 2}" width="44" height="10" rx="5" fill="#4C33C9"/><rect x="${fx + 6}" y="${fy - 4}" width="44" height="10" rx="5" fill="#7B61FF"/>`;
+  o += `<circle cx="${fx + 2}" cy="${fy + 3}" r="10" fill="#4C33C9"/><circle cx="${fx + 2}" cy="${fy + 1}" r="10" fill="#7B61FF"/>`;
+  o += `<circle cx="${fx - 2}" cy="${fy - 2}" r="4.6" fill="#fff"/><circle cx="${fx - 3}" cy="${fy - 2}" r="2.4" fill="${INK}"/>`;
+  // the dino at the top of its jump, with its shadow on the path
+  o += sh(176, G + 4, 26, 5, 0.22);
+  const k = 2.15, dx = 128, dy = 180;
+  o += `<g transform="translate(${dx} ${dy + 4}) scale(${k})">${dinoShapes("#C7552B", "#C7552B", "#D29A1F", "#C7552B")}</g>`;
+  o += `<g transform="translate(${dx} ${dy}) scale(${k})">${dinoShapes("#FF8A57", "#FFE3B8", "#FFC94D", "#F07440")}` +
+    `<circle cx="36" cy="-41" r="5" fill="#fff"/><circle cx="37.6" cy="-40.6" r="2.7" fill="${INK}"/><circle cx="38.4" cy="-41.8" r="1" fill="#fff"/>` +
+    `<ellipse cx="35" cy="-33" rx="3.2" ry="2.1" fill="#FF5E7E" opacity=".55"/>` +
+    `<path d="M36.2 -32.6 A4 4 0 0 0 43.6 -33.4" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  return o + `</g>`;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1145,6 +1201,7 @@ const COVERS = {
   pinball,
   whackamole,
   airhockey,
+  dinorun,
 };
 
 const q = new URLSearchParams(location.search);

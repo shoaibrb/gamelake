@@ -72,6 +72,8 @@ import whatIsWhackAMole from "./en/what-is-whack-a-mole";
 import airHockeyHowToPlay from "./en/how-to-play-air-hockey";
 import airHockeyTips from "./en/air-hockey-tips";
 import airHockeyHistory from "./en/air-hockey-history";
+import dinoHowToPlay from "./en/how-to-play-dinosaur-game";
+import dinoTips from "./en/dinosaur-game-high-score-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -149,6 +151,8 @@ export const articles: Article[] = [
   airHockeyHowToPlay,
   airHockeyTips,
   airHockeyHistory,
+  dinoHowToPlay,
+  dinoTips,
 ];
 
 export const guidesPath = "/guides/";

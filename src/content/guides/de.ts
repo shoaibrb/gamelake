@@ -758,6 +758,32 @@ const de: GuideSet = {
         ["Gibt es eine Version für Kinder?", "Ja. Auf Leicht ist Hop langsam und oft zu spät, so können auch Kinder gewinnen, und Zeig's mir zeigt, wo sie stehen und wohin sie schießen sollen."],
       ],
     },
+    dinorun: {
+      intro:
+        "Spiel das Dino-Spiel kostenlos online: In Dino Run rennt ein niedlicher kleiner Dino am Seeufer entlang, immer weiter. Spring über Schilf, Steine und Baumstämme, duck dich unter Libellen und lauf so weit du kannst, während das Tempo steigt und der Tag zur Nacht wird. Läuft auf Handy und Computer, mit klassischem Pixel-Look.",
+      howTo: [
+        "Tippe aufs Ufer (oder drücke Leertaste oder ↑) zum Springen. Halte gedrückt für einen höheren, weiteren Sprung: Den brauchst du für lange Stämme und für zwei Hindernisse hintereinander.",
+        "Wische nach unten (oder drücke ↓ oder die Duck-Taste am Handy) zum Ducken. Duck dich unter Libellen auf Kopfhöhe; tief fliegende überspringst du, hoch fliegende fliegen über dich hinweg.",
+        "Duckst du dich in der Luft, fällt der Dino schnell nach unten, praktisch, wenn du zu früh gesprungen bist.",
+        "Deine Punkte sind die gelaufenen Meter plus 10 Punkte für jede Beere. Manche Beeren schweben weit oben, für die musst du springen.",
+        "Der Lauf wird immer schneller, und alle 700 m wird es eine Weile Nacht. Auf Leicht hast du 3 Herzen; auf Mittel, Schwer, im Tagesspiel und bei Online-Rennen beendet ein Zusammenstoß den Lauf.",
+      ],
+      tips: [
+        "Schau auf die rechte Bildschirmseite, nicht auf deinen Dino: Je früher du ein Hindernis siehst, desto ruhiger springst du.",
+        "Kurz tippen für Schilf und Steine, halten für lange Stämme. Der gehaltene Sprung bleibt länger in der Luft und schafft auch zwei Hindernisse auf einmal.",
+        "Duck dich nur bei Libellen auf Kopfhöhe. Eine tiefe Libelle überspringst du wie einen Stein, eine hohe kannst du einfach ignorieren.",
+        "Spring nicht zu früh: Ein zu früher Sprung landet auf dem Hindernis, ein schneller Sprung klappt dagegen bis zum letzten Moment. Und ein Sprung kurz vor der Landung wird ausgeführt, sobald die Füße den Boden berühren.",
+        "Schalte Zeig's mir ein zum Üben: Hop markiert das nächste Hindernis und ruft im richtigen Moment „Spring“ oder „Ducken“, mit dem Grund. Läufe mit Hilfe zählen nicht als Rekord.",
+      ],
+      faq: [
+        ["Wie spielt man das Dino-Spiel?", "Tippe oder drücke die Leertaste zum Springen und wische nach unten oder drücke ↓ zum Ducken. Spring über Schilf, Steine und Stämme, duck dich unter Libellen und lauf so lange wie möglich. Je weiter du kommst, desto höher die Punktzahl."],
+        ["Hat das Dino-Spiel ein Ende?", "Nein, es ist ein Endlos-Lauf: Die Strecke hört nie auf. Das Tempo steigt bis zu einer Höchstgeschwindigkeit, und der Lauf endet, wenn du gegen etwas stößt."],
+        ["Wie springt man höher?", "Halte den Sprung (Finger auf dem Bildschirm lassen oder Leertaste halten), statt nur kurz zu tippen. Je länger du kurz hältst, desto höher und weiter wird der Sprung."],
+        ["Gibt es einen klassischen Look?", "Ja. Schalte den klassischen Look ein für graue Pixel auf weißem Grund, im Stil des bekannten Offline-Dino-Spiels in Webbrowsern, mit eigenem Pixel-Dino und eigenen Hindernissen. Nachts kehren sich die Farben um."],
+        ["Kann ich gegen Freunde laufen?", "Ja. Wähle Rennen und lauf gleichzeitig mit einem anderen Spieler dieselbe Strecke. Du siehst seinen Geister-Dino neben dir, und wer am weitesten kommt, gewinnt. Der Server spielt jeden Sprung nach und prüft die Strecke, Schummeln geht also nicht."],
+        ["Ist das Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

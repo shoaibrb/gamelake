@@ -568,7 +568,8 @@ export type DiagramSpec =
   | GolfDiagram
   | BrickBreakerDiagram
   | WhackAMoleDiagram
-  | AirHockeyDiagram;
+  | AirHockeyDiagram
+  | DinoRunDiagram;
 
 /**
  * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hop's at the
@@ -635,6 +636,41 @@ export type WhackAMoleDiagram = {
   arrows?: [number, number][];
   /** A dashed circle in the middle: where to rest your finger. */
   rest?: boolean;
+};
+
+/**
+ * Dino Run shore, side view, in the game's own units: x to the right (the dino stands at x 62),
+ * heights measured up from the ground. Jump arcs use the game's real jump physics.
+ */
+export type DinoRunDiagram = {
+  kind: "dinorun";
+  /** Part of the shore to show: [left x, right x]. Default 0–560. */
+  window?: [number, number];
+  /** The dino: its left edge (default 62), the height of its feet, its pose. */
+  dino?: { x?: number; h?: number; pose?: "run" | "duck" | "air" };
+  /** Faded copies of the dino, e.g. along a jump. */
+  ghosts?: { x: number; h: number; pose?: "run" | "duck" | "air" }[];
+  /** Obstacles (the game's sizes are the defaults). `y` is a dragonfly's height above the ground. */
+  obstacles?: {
+    kind: "reed" | "rock" | "log" | "fly";
+    x: number;
+    w?: number;
+    h?: number;
+    y?: number;
+    /** Reeds in the cluster (1–3). */
+    n?: number;
+    ring?: "lime" | "orange";
+  }[];
+  /** Jump arcs: taking off with the dino's left edge at x, at speed v (units a tick), holding the jump `hold` ticks (0 = a tap). */
+  jumps?: { x: number; v: number; hold?: number; color?: "lime" | "orange" }[];
+  berries?: { x: number; y: number }[];
+  /** Arrows between [x, height] points. */
+  arrows?: { from: [number, number]; to: [number, number]; color?: "lime" | "orange" | "cream" }[];
+  /** Short labels (numbers or symbols only, e.g. "1"), at [x, height]. */
+  labels?: { x: number; h: number; text: string }[];
+  night?: boolean;
+  /** Draw in the game's Classic look (grey on white). */
+  classic?: boolean;
 };
 
 export type Block =

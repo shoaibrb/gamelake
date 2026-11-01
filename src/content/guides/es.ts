@@ -759,6 +759,32 @@ const es: GuideSet = {
         ["¿Hay una versión para niños?", "Sí. En Fácil, Hop es lento y suele llegar tarde, así que los peques pueden ganar, y Enséñame les muestra dónde ponerse y dónde tirar."],
       ],
     },
+    dinorun: {
+      intro:
+        "Juega gratis al juego del dinosaurio: en Dino Run un dino muy simpático corre por la orilla del lago sin parar. Salta juncos, rocas y troncos, agáchate bajo las libélulas y llega lo más lejos posible mientras sube la velocidad y el día se hace noche. Funciona en el móvil y en el ordenador, con un aspecto clásico en píxeles.",
+      howTo: [
+        "Toca la orilla (o pulsa Espacio o ↑) para saltar. Mantén pulsado para un salto más alto y largo: lo necesitarás para los troncos largos y para dos obstáculos seguidos.",
+        "Desliza hacia abajo (o pulsa ↓, o el botón de agacharse en el móvil) para agacharte. Agáchate bajo las libélulas que vuelan a la altura de la cabeza; las bajas se saltan y las altas pasan por encima.",
+        "Si te agachas en el aire, el dino baja rápido: muy útil si saltaste demasiado pronto.",
+        "Tu puntuación son los metros recorridos más 10 puntos por cada baya. Algunas bayas flotan en lo alto y hay que saltar para cogerlas.",
+        "La carrera se acelera poco a poco y cada 700 m se hace de noche un rato. En Fácil tienes 3 corazones; en Medio, Difícil, el Diario y las carreras online, un golpe termina la partida.",
+      ],
+      tips: [
+        "Mira el lado derecho de la pantalla, no a tu dino: cuanto antes veas el obstáculo, más tranquilo será el salto.",
+        "Un toque para juncos y rocas; mantén para los troncos largos. El salto largo dura más en el aire y también pasa una pareja de obstáculos.",
+        "Agáchate solo ante libélulas a la altura de la cabeza. Una libélula baja se salta como una roca, y una alta se puede ignorar.",
+        "No saltes demasiado pronto: si saltas antes de tiempo caes encima del obstáculo, pero un salto rápido funciona hasta el último momento. Y un salto pulsado justo antes de aterrizar se hace en cuanto tocas el suelo.",
+        "Activa Enséñame para practicar: Hop marca el siguiente obstáculo y te grita «salta» o «agáchate» en el momento justo, con el motivo. Las carreras con ayuda no cuentan como récord.",
+      ],
+      faq: [
+        ["¿Cómo se juega al juego del dinosaurio?", "Toca o pulsa Espacio para saltar y desliza hacia abajo o pulsa ↓ para agacharte. Salta juncos, rocas y troncos, agáchate bajo las libélulas y aguanta corriendo todo lo que puedas. Cuanto más lejos, más puntos."],
+        ["¿El juego del dinosaurio tiene final?", "No, es un juego de correr infinito: el recorrido nunca se acaba. La velocidad sube hasta un máximo, así que la partida termina cuando chocas con algo."],
+        ["¿Cómo se salta más alto?", "Mantén pulsado el salto (deja el dedo apoyado o mantén Espacio) en lugar de dar un toque. Cuanto más lo mantienes, durante un momento, más alto y largo es el salto."],
+        ["¿Hay un aspecto clásico?", "Sí. Activa Aspecto clásico para ver píxeles grises sobre fondo blanco, al estilo del famoso juego del dinosaurio sin conexión de los navegadores, con su propio dino y obstáculos en píxeles. De noche los colores se invierten."],
+        ["¿Puedo echar una carrera con un amigo?", "Sí. Elige Carrera para correr el mismo recorrido que otro jugador a la vez. Verás su dino fantasma a tu lado, y gana quien llegue más lejos. El servidor repite cada salto y cada agachada para comprobar la distancia, así que no se puede hacer trampa."],
+        ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+      ],
+    },
   },
 };
 

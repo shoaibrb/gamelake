@@ -30,7 +30,8 @@ export type GameArt =
   | "brickbreaker"
   | "pinball"
   | "whackamole"
-  | "airhockey";
+  | "airhockey"
+  | "dinorun";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -45,6 +46,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pinball",
   "whackamole",
   "airhockey",
+  "dinorun",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -556,6 +558,22 @@ export const games: Game[] = [
       tr: "Nilüferini kaydır, inciye vur, Hop'u 7'de yen.",
       fr: "Glissez votre nénuphar, frappez la perle, battez Hop en 7.",
       de: "Seerosenblatt schieben, Perle schießen, Hop bis 7 schlagen.",
+    },
+  },
+  {
+    id: "dinorun",
+    art: "dinorun",
+    category: "arcade",
+    daily: true,
+    name: { en: "Dino Run", es: "Juego del dinosaurio", pt: "Jogo do Dinossauro", tr: "Dinozor Oyunu", fr: "Jeu du dinosaure", de: "Dino-Spiel" },
+    slug: { en: "dinosaur-game", es: "juego-del-dinosaurio", pt: "jogo-do-dinossauro", tr: "dinozor-oyunu", fr: "jeu-du-dinosaure", de: "dino-spiel" },
+    blurb: {
+      en: "Jump the reeds, duck the dragonflies, run as far as you can.",
+      es: "Salta juncos, esquiva libélulas y corre lo más lejos que puedas.",
+      pt: "Pule juncos, desvie das libélulas e corra o mais longe que puder.",
+      tr: "Sazların üstünden atla, yusufçuklardan eğil, olabildiğince uzağa koş.",
+      fr: "Sautez les roseaux, évitez les libellules, courez le plus loin possible.",
+      de: "Über Schilf springen, unter Libellen ducken, so weit laufen wie du kannst.",
     },
   },
 ];
