@@ -591,6 +591,34 @@ const pt: GuideSet = {
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
+    pinball: {
+      intro:
+        "Um jogo de pinball grátis num lago pintado, feito para celular e computador. Rebata a bola nos bumpers de lótus, nas vitórias-régias e nas três pistas do topo, acenda H-O-P para o multibola e busque o recorde. Três níveis, uma mesa do dia igual para todos e uma corrida online de 3 minutos. É o fliperama clássico, direto no navegador.",
+      howTo: [
+        "Lance a bola com o lançador: arraste para baixo na mesa e solte (ou segure Espaço e solte). Quanto mais puxar, mais forte ela sai.",
+        "Toque na metade esquerda ou direita da mesa para levantar aquele flipper; segure para mantê-lo erguido. No teclado use ← e → (ou Z e M).",
+        "Marque pontos nos bumpers de lótus, nos estilingues e nos alvos. Passe pelas três pistas do topo para subir o multiplicador, até ×5.",
+        "Acerte os alvos H, O e P para acender o multibola e coloque a bola no tronco do Hop. Entram mais duas bolas e o tronco paga um jackpot.",
+        "Se a bola cair entre os flippers ou pelas laterais, ela se perde. Você tem 3 bolas (5 no Fácil); o jogo acaba quando a última cai.",
+      ],
+      tips: [
+        "Novo no pinball? Toque em Me ensina: o Hop marca o próximo alvo, põe um ponto verde no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
+        "Segure um flipper erguido para prender a bola e pará-la. Assim dá para mirar com calma.",
+        "O ponto do flipper decide o tiro: perto da base a bola sobe quase reta, perto da ponta ela cruza a mesa.",
+        "Não levante os dois flippers juntos por hábito: isso abre um buraco no meio.",
+        "Lance com a força certa para passar pela pista que pisca: é um tiro de habilidade de 3.000 pontos.",
+        "Cada batida de flipper move as pistas acesas para o lado. Use isso para pôr a pista apagada sob a bola.",
+        "Derrube as quatro vitórias-régias para acender os rebotes que salvam a bola nas pistas externas.",
+      ],
+      faq: [
+        ["Como se joga pinball?", "Lance a bola com o lançador e mantenha-a em jogo com os dois flippers de baixo. Cada bumper, alvo e pista que ela toca vale pontos. Se a bola passar pelos flippers ela se perde, e quando a última cai o jogo acaba. Vence a maior pontuação."],
+        ["Como controlo os flippers no celular?", "Toque e segure a metade esquerda da mesa para o flipper esquerdo e a direita para o direito. Dá para usar os dois polegares. Para lançar, arraste para baixo e solte, ou toque na pista de saída à direita."],
+        ["O que é multibola?", "Acenda H-O-P acertando os três alvos da esquerda e coloque a bola no tronco do Hop. Saem mais duas bolas e, enquanto houver mais de uma, o tronco paga um jackpot de 5.000 pontos (vezes o multiplicador)."],
+        ["O que é um tiro de habilidade?", "Uma das pistas do topo pisca enquanto a bola está no lançador. Lance com a força certa para a bola passar por ela e ganhe 3.000 pontos."],
+        ["Esse pinball é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Posso jogar pinball online contra alguém?", "Sim. Escolha Corrida para uma disputa de pontos de 3 minutos: vocês dois têm a mesma mesa e a mesma sorte, e vence a maior pontuação. Envie um link para jogar com um amigo."],
+      ],
+    },
   },
 };
 

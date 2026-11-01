@@ -24,7 +24,8 @@ export type GameArt =
   | "ludo"
   | "watersort"
   | "nonograms"
-  | "dominoes";
+  | "dominoes"
+  | "pinball";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -33,6 +34,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "crossword", "sudoku", "minesweeper", "chess", "snake", "tictactoe", "wordsearch", "connect4",
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
+  "pinball",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -447,6 +449,22 @@ export const games: Game[] = [
       tr: "Taşları sıkıştır ve çevir. En çok taşı olan kazanır.",
       fr: "Encerclez et retournez les pions. Le plus nombreux gagne.",
       de: "Steine einschließen und umdrehen. Wer mehr hat, gewinnt.",
+    },
+  },
+  {
+    id: "pinball",
+    art: "pinball",
+    category: "arcade",
+    daily: true,
+    name: { en: "Pinball", es: "Pinball", pt: "Pinball", tr: "Pinball", fr: "Flipper", de: "Flipper" },
+    slug: { en: "pinball-game", es: "pinball", pt: "pinball", tr: "pinball", fr: "flipper", de: "flipper" },
+    blurb: {
+      en: "Flip, bump and light up the lake. Go for multiball!",
+      es: "Golpea, rebota e ilumina el lago. ¡A por el multibola!",
+      pt: "Rebata, quique e ilumine o lago. Rumo ao multibola!",
+      tr: "Paletle vur, tamponlara çarp, gölü ışıklandır.",
+      fr: "Flippez, rebondissez, illuminez le lac. Visez le multibille !",
+      de: "Flippern, abprallen, den See erleuchten. Auf zum Multiball!",
     },
   },
 ];

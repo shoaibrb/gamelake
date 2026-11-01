@@ -455,7 +455,42 @@ export type TrainsDiagram = {
   }[];
 };
 
+/** A labelled part of the pinball table (the words come from diagrams/strings.ts). */
+export type PinballPart =
+  | "lanes"
+  | "bumpers"
+  | "hop"
+  | "drops"
+  | "saucer"
+  | "orbits"
+  | "slings"
+  | "inlanes"
+  | "outlanes"
+  | "flippers"
+  | "plunger"
+  | "drain"
+  | "mult"
+  | "kickbacks";
+
+/**
+ * GameLake's pinball table, drawn from the game's own geometry. Positions are in table units:
+ * 400 wide, 720 tall, y down; the flipper pivots are at (112, 632) and (256, 632).
+ */
+export type PinballDiagram = {
+  kind: "pinball";
+  /** The whole table, or only the bottom (slingshots, lanes and flippers). */
+  view: "full" | "flippers";
+  /** Left and right flipper: raised or resting (default resting). */
+  flippers?: ["up" | "down", "up" | "down"];
+  balls?: { x: number; y: number }[];
+  /** Shots as lines through points, drawn as lime arrows (orange when `bad`, e.g. a drain). */
+  shots?: { pts: [number, number][]; bad?: boolean }[];
+  /** Parts to point out with a label. */
+  labels?: PinballPart[];
+};
+
 export type DiagramSpec =
+  | PinballDiagram
   | G2048Diagram
   | SeaBattleDiagram
   | SnakeDiagram

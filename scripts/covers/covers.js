@@ -844,9 +844,44 @@ function dominoes() {
   return o;
 }
 
+/* ---------- 25. Pinball: a lake table from above, lotus bumpers, lime flippers, the ball in flight ---------- */
+function pinball() {
+  const x0 = 96, x1 = 304, top = 36, bot = 338, w = x1 - x0, r = w / 2;
+  const shape = (dx, dy) => `M${x0 + dx} ${bot + dy} V${top + r + dy} A${r} ${r} 0 0 1 ${x1 + dx} ${top + r + dy} V${bot + dy}Z`;
+  const shadow = sh(200, 358, 160, 14);
+  let o = "";
+  // cabinet rail (two-tone) and the water playfield
+  o += `<path d="${shape(0, 8)}" fill="#B9A77C"/><path d="${shape(0, 0)}" fill="${CREAM}"/>`;
+  const inset = () => `M${x0 + 10} ${bot - 5} V${top + r} A${r - 10} ${r - 10} 0 0 1 ${x1 - 10} ${top + r} V${bot - 5}Z`;
+  o += `<path d="${inset()}" fill="#2BB3C0"/>`;
+  o += `<path d="M${x0 + 9} ${bot - 70} C150 ${bot - 92} 250 ${bot - 52} ${x1 - 9} ${bot - 76} V${bot - 4} H${x0 + 9}Z" fill="#1E97A6" opacity=".6"/>`;
+  // shooter lane and plunger on the right
+  o += `<rect x="${x1 - 34}" y="${top + r + 10}" width="6" height="${bot - top - r - 14}" rx="3" fill="${CREAM}"/>`;
+  o += `<rect x="${x1 - 25}" y="${bot - 30}" width="14" height="7" rx="2" fill="#FF6B2C"/>`;
+  // top lanes: three lit lights between posts
+  [160, 192, 224].forEach((x, i) => (o += `<circle cx="${x}" cy="96" r="6" fill="${i === 1 ? "#FFC93C" : LIME}"/>`));
+  [144, 176, 208, 240].forEach((x) => (o += `<rect x="${x - 3}" y="70" width="6" height="22" rx="3" fill="${CREAM}"/>`));
+  // lotus bumpers on their pads
+  [[160, 140], [228, 140], [194, 186]].forEach(([x, y]) => (o += pad(x, y + 3, 22, "#4FAE3A", "#2F7A1E", 0.6) + lotus(x, y, 16)));
+  // lily pad targets
+  [150, 176, 202, 228].forEach((x, i) => (o += i === 1 ? pad(x, 238, 9, "#2F7A1E", "#2F7A1E", 0.2) : pad(x, 236, 11, "#86D94A", "#3E8A17", -1.57)));
+  // slingshots
+  o += `<path d="M120 252 V292 L146 308Z" fill="${CREAM}"/><path d="M120 252 L146 308" stroke="#FF6B2C" stroke-width="5" stroke-linecap="round"/>`;
+  o += `<path d="M262 252 V292 L236 308Z" fill="${CREAM}"/><path d="M262 252 L236 308" stroke="#FF6B2C" stroke-width="5" stroke-linecap="round"/>`;
+  // flippers: left one swinging up
+  const flipper = (px, py, ang) =>
+    `<g transform="translate(${px} ${py}) rotate(${ang})"><path d="M0 -10 L44 -5 A5 5 0 0 1 44 5 L0 10 A10 10 0 0 1 0 -10Z" fill="#7FA61F" transform="translate(0 4)"/>` +
+    `<path d="M0 -10 L44 -5 A5 5 0 0 1 44 5 L0 10 A10 10 0 0 1 0 -10Z" fill="${LIME}"/><circle r="3" fill="${INK}"/></g>`;
+  o += flipper(150, 318, -24) + flipper(232, 318, 180 + 28);
+  // the ball in flight, with a little trail
+  [[176, 268, 0.18], [180, 252, 0.3], [184, 236, 0.45]].forEach(([x, y, a]) => (o += `<circle cx="${x}" cy="${y}" r="8" fill="#fff" opacity="${a}"/>`));
+  o += `<circle cx="190" cy="216" r="12" fill="#7F97A0"/><circle cx="189" cy="214.5" r="11" fill="#EEF4F5"/><circle cx="185.5" cy="210.5" r="3.8" fill="#fff"/>`;
+  return shadow + `<g transform="translate(200 186) scale(1.19) translate(-200 -186)">${o}</g>`;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
-  2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
+  2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes, pinball,
 };
 
 const q = new URLSearchParams(location.search);

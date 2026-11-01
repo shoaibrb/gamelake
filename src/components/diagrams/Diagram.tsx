@@ -29,6 +29,7 @@ import { score as wgScore } from "@/games/wordguess/engine";
 import type { Locale } from "@/lib/i18n";
 import { diagramStrings, type DiagramStrings } from "./strings";
 import { Crossword, G2048, SeaBattle, Snake, WordSearch } from "./GridDiagrams";
+import { Pinball } from "./PinballDiagram";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3560,6 +3561,8 @@ export function Diagram({
 }) {
   const t = diagramStrings[locale];
   switch (spec.kind) {
+    case "pinball":
+      return <Pinball d={spec} alt={alt} t={t.pinball} />;
     case "g2048":
       return <G2048 d={spec} alt={alt} t={t.g2048} />;
     case "seabattle":

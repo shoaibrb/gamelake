@@ -26,6 +26,7 @@ import { WordGuess } from "@/games/wordguess/WordGuess";
 import { Reversi } from "@/games/reversi/Reversi";
 import { Ludo } from "@/games/ludo/Ludo";
 import { WaterSort } from "@/games/watersort/WaterSort";
+import { Pinball } from "@/games/pinball/Pinball";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -86,6 +87,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         <G2048 locale={locale} />
       ) : game.id === "bubbleshooter" ? (
         <BubbleShooter locale={locale} />
+      ) : game.id === "pinball" ? (
+        <Pinball locale={locale} />
       ) : game.id === "watersort" ? (
         <WaterSort locale={locale} />
       ) : game.id === "blockpuzzle" ? (

@@ -31,6 +31,7 @@ export const DAILY_IDS = [
   "bubbleshooter",
   "watersort",
   "wordguess",
+  "pinball",
 ] as const;
 export type DailyId = (typeof DAILY_IDS)[number];
 
@@ -41,7 +42,7 @@ export const ALL_DAILIES = (1 << DAILY_IDS.length) - 1;
  * Score-attack dailies are one attempt a day: finishing counts even without
  * reaching the target (the game itself marks them done either way).
  */
-const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess"]);
+const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "pinball"]);
 
 /** How many days of daily history are kept (enough for the 7-day strip). */
 const KEEP_DAYS = 35;
@@ -137,6 +138,7 @@ export function legacyDone(game: string, day: string): boolean {
     "2048": "2048",
     freecell: "fc",
     mahjong: "mj",
+    pinball: "pinball",
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {

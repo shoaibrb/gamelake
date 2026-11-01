@@ -591,6 +591,34 @@ const fr: GuideSet = {
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
       ],
     },
+    pinball: {
+      intro:
+        "Un jeu de flipper gratuit sur un lac peint, fait pour mobile et ordinateur. Envoyez la bille dans les bumpers lotus, les nénuphars et les trois couloirs du haut, allumez H-O-P pour le multibille et visez le meilleur score. Trois niveaux, une table du jour identique pour tous et une course en ligne de 3 minutes.",
+      howTo: [
+        "Lancez la bille avec le lanceur : glissez vers le bas sur la table puis lâchez (ou maintenez Espace et relâchez). Plus vous tirez, plus elle part fort.",
+        "Touchez la moitié gauche ou droite de la table pour lever ce flip ; gardez le doigt pour le maintenir levé. Au clavier : ← et → (ou Z et M).",
+        "Marquez des points sur les bumpers lotus, les slingshots et les cibles. Passez dans les trois couloirs nénuphar du haut pour monter le multiplicateur, jusqu'à ×5.",
+        "Touchez les cibles H, O et P pour allumer le multibille, puis rentrez la bille dans la souche de Hop. Deux billes de plus arrivent et la souche paie un jackpot.",
+        "Si la bille tombe entre les flips ou sur les côtés, elle est perdue. Vous avez 3 billes (5 en Facile) ; la partie s'arrête quand la dernière tombe.",
+      ],
+      tips: [
+        "Débutant ? Touchez Apprends-moi : Hop entoure le prochain tir à viser, met un point vert sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
+        "Gardez un flip levé pour attraper la bille et l'arrêter. Vous pourrez ensuite viser tranquillement.",
+        "L'endroit du flip décide du tir : près de la base, la bille monte presque tout droit ; près du bout, elle traverse la table.",
+        "Ne levez pas les deux flips en même temps par réflexe : cela ouvre un trou au milieu.",
+        "Lancez avec la bonne force pour passer dans le couloir qui clignote : c'est un tir d'adresse à 3 000 points.",
+        "Chaque coup de flip décale les couloirs allumés. Servez-vous-en pour placer le couloir éteint sous la bille.",
+        "Faites tomber les quatre nénuphars pour allumer les kickbacks qui sauvent la bille dans les couloirs extérieurs.",
+      ],
+      faq: [
+        ["Comment jouer au flipper ?", "Lancez la bille avec le lanceur, puis gardez-la en jeu avec les deux flips du bas. Chaque bumper, cible et couloir touché rapporte des points. Si la bille passe les flips, elle est perdue, et quand la dernière tombe la partie est finie. Le but : le meilleur score."],
+        ["Comment utiliser les flips sur mobile ?", "Touchez et maintenez la moitié gauche de la table pour le flip gauche, la moitié droite pour le flip droit. Vous pouvez utiliser les deux pouces. Pour lancer, glissez vers le bas puis lâchez, ou touchez le couloir de lancement à droite."],
+        ["Qu'est-ce que le multibille ?", "Allumez H-O-P en touchant les trois cibles de gauche, puis envoyez la bille dans la souche de Hop. Deux billes de plus sont lancées et, tant que vous en avez plusieurs, la souche paie un jackpot de 5 000 points (fois votre multiplicateur)."],
+        ["Qu'est-ce qu'un tir d'adresse ?", "Un des couloirs du haut clignote quand la bille est sur le lanceur. Lancez avec la bonne force pour que la bille y passe et gagnez 3 000 points."],
+        ["Ce jeu de flipper est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Peut-on jouer au flipper en ligne contre quelqu'un ?", "Oui. Choisissez Course pour une course aux points de 3 minutes : vous avez la même table et la même chance, et le meilleur score l'emporte. Envoyez un lien pour jouer avec un ami."],
+      ],
+    },
   },
 };
 

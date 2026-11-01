@@ -591,6 +591,34 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    pinball: {
+      intro:
+        "Ein kostenloses Flipper-Spiel auf einem gemalten See, gemacht für Handy und Computer. Schieß die Kugel in die Lotus-Bumper, auf die Seerosen und durch die drei Bahnen oben, leuchte H-O-P für Multiball auf und jag den Highscore. Drei Stufen, ein Tisch des Tages für alle und ein 3-Minuten-Punkterennen online.",
+      howTo: [
+        "Schieß die Kugel mit dem Abzug ab: auf dem Tisch nach unten ziehen und loslassen (oder Leertaste halten und loslassen). Je weiter du ziehst, desto fester.",
+        "Tippe auf die linke oder rechte Tischhälfte, um diesen Flipper zu heben; halte den Finger, damit er oben bleibt. Auf der Tastatur: ← und → (oder Z und M).",
+        "Punkte gibt es für Lotus-Bumper, Schleudern und Ziele. Roll durch alle drei Seerosen-Bahnen oben, um den Multiplikator zu erhöhen, bis ×5.",
+        "Triff die Ziele H, O und P, um Multiball aufzuleuchten, und versenk die Kugel in Hops Baumstamm. Zwei Kugeln kommen dazu, und der Stamm zahlt einen Jackpot.",
+        "Fällt die Kugel zwischen oder neben den Flippern durch, ist sie verloren. Du hast 3 Kugeln (5 auf Leicht); das Spiel endet, wenn die letzte durchfällt.",
+      ],
+      tips: [
+        "Neu beim Flippern? Tippe auf Zeig's mir: Hop markiert den nächsten Schuss, setzt einen grünen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
+        "Halte einen Flipper oben, um die Kugel zu fangen und anzuhalten. Dann kannst du in Ruhe zielen.",
+        "Wo die Kugel auf dem Flipper liegt, bestimmt den Schuss: nah am Drehpunkt geht sie fast gerade hoch, nah an der Spitze quer über den Tisch.",
+        "Heb nicht aus Gewohnheit beide Flipper gleichzeitig: das öffnet eine Lücke in der Mitte.",
+        "Schieß mit genau der richtigen Kraft durch die blinkende Bahn oben: ein Skill Shot für 3.000 Punkte.",
+        "Jeder Flipperschlag verschiebt die leuchtenden Bahnen. So bringst du die dunkle Bahn unter die Kugel.",
+        "Wirf alle vier Seerosen um, damit die Kickbacks leuchten, die eine Kugel in den Außenbahnen retten.",
+      ],
+      faq: [
+        ["Wie spielt man Flipper?", "Schieß die Kugel mit dem Abzug ab und halte sie mit den zwei Flippern unten im Spiel. Jeder Bumper, jedes Ziel und jede Bahn, die sie trifft, bringt Punkte. Fällt die Kugel an den Flippern vorbei, ist sie weg, und mit der letzten Kugel endet das Spiel. Ziel ist der höchste Punktestand."],
+        ["Wie flippere ich auf dem Handy?", "Tippe und halte die linke Tischhälfte für den linken Flipper und die rechte für den rechten. Beide Daumen gleichzeitig gehen auch. Zum Abschießen nach unten ziehen und loslassen, oder auf die Abschussbahn rechts tippen."],
+        ["Was ist Multiball?", "Leuchte H-O-P auf, indem du die drei Ziele links triffst, und versenk die Kugel in Hops Baumstamm. Zwei weitere Kugeln kommen ins Spiel, und solange mehr als eine rollt, zahlt der Stamm einen Jackpot von 5.000 Punkten (mal Multiplikator)."],
+        ["Was ist ein Skill Shot?", "Eine der Bahnen oben blinkt, während die Kugel auf dem Abzug liegt. Schieß mit genau der richtigen Kraft, damit die Kugel durch diese Bahn rollt, und du bekommst 3.000 Punkte."],
+        ["Ist dieses Flipper-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Kann ich online gegen jemanden flippern?", "Ja. Wähle Wettlauf für ein 3-Minuten-Punkterennen: ihr bekommt denselben Tisch und dasselbe Glück, und wer mehr Punkte hat, wenn die Zeit um ist, gewinnt. Schick einen Link, um mit Freunden zu spielen."],
+      ],
+    },
   },
 };
 
