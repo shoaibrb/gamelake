@@ -591,6 +591,33 @@ const pt: GuideSet = {
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
       ],
     },
+    spacerocks: {
+      intro:
+        "Rochas Espaciais é um jogo de nave grátis: pilote a pequena nave de vitória-régia do Hop por um céu estrelado sobre a lagoa e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
+      howTo: [
+        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e o Hop vira e atira sozinho) ou Controle (girar e voar à esquerda, Atirar à direita).",
+        "A nave continua deslizando quando você solta Voar, como no espaço. Para frear, vire e voe para o outro lado.",
+        "Tudo dá a volta: saia por uma borda e você volta pela borda oposta. As rochas e os tiros também.",
+        "Rochas grandes valem 20 pontos e se partem em duas, as médias 50 e as pequenas 100. Um disco grande vale 200 e um pequeno 1.000.",
+        "Quebre todas as rochas para terminar a onda; a próxima tem mais rochas e mais rápidas. Você ganha uma nave extra a cada 10.000 pontos (a cada 5.000 no Fácil). Quando a última nave é atingida, o jogo acaba.",
+      ],
+      tips: [
+        "Fique perto do meio e deixe as rochas virem até você: quase toda nave perdida foi voando rápido para o meio delas.",
+        "Quebre as rochas grandes uma de cada vez. Quebrar tudo de uma vez enche o céu de pedacinhos rápidos.",
+        "Atire nos discos assim que aparecerem. Eles atiram de volta, e o pequeno mira em você.",
+        "Seus tiros também atravessam as bordas, então dá para acertar uma rocha do outro lado do céu.",
+        "Travou? Ligue o Me ensina: o Hop marca a rocha para vigiar e desenha uma linha pontilhada até onde o tiro deve ir. Partidas com ajuda são treino e não valem recorde.",
+        "Para disputar online com alguém, abra a aba Corrida. Vocês recebem as mesmas rochas por 3 minutos e vence a maior pontuação.",
+      ],
+      faq: [
+        ["Como jogar o jogo de nave no celular?", "Escolha Mirar ou Controle embaixo do céu. Com Mirar, toque onde quer atirar e a nave vira e atira sozinha; segure Voar para se mover. Com Controle você tem botões de girar e voar à esquerda e Atirar à direita."],
+        ["Rochas Espaciais é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["É o jogo de fliperama original?", "Não. Rochas Espaciais é um jogo próprio do GameLake no estilo do clássico de fliperama de 1979 Asteroids, com regras parecidas: inércia, bordas que dão a volta, rochas que se partem, discos voadores e naves extras. Ligue o Visual clássico para ver linhas brancas na tela preta."],
+        ["Quantos pontos vale cada rocha?", "As grandes 20, as médias 50 e as pequenas 100. Os discos valem 200 (grande) ou 1.000 (pequeno)."],
+        ["O que muda entre Fácil, Médio e Difícil?", "O Fácil tem 5 naves, rochas mais lentas, discos tranquilos e uma área de colisão menor. O Médio é como o fliperama. O Difícil começa com mais rochas, mais rápidas, e discos pequenos de boa mira desde a onda 2."],
+        ["O que é a onda diária?", "Todo dia todo mundo joga a mesma partida no Médio, com as mesmas rochas em cada onda. Jogue para manter sua sequência diária e comparar pontuações."],
+      ],
+    },
   },
 };
 

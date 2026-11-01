@@ -592,6 +592,33 @@ const es: GuideSet = {
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
       ],
     },
+    spacerocks: {
+      intro:
+        "Rocas espaciales es un juego de naves espaciales gratis: pilota la pequeña nave nenúfar de Hop por un cielo estrellado sobre el lago y rompe las rocas antes de que te choquen. Las rocas grandes se parten en medianas, las medianas en pequeñas, y unos platillos aparecen para dispararte. Juega en el móvil o el ordenador, prueba la oleada diaria o compite online con un amigo.",
+      howTo: [
+        "Gira con las flechas izquierda y derecha (o A y D), vuela con la flecha arriba (o W) y dispara con Espacio. En el móvil elige Apuntar (toca el cielo donde quieras disparar y Hop gira y dispara solo) o Mando (girar y volar a la izquierda, Disparar a la derecha).",
+        "La nave sigue deslizándose cuando sueltas Volar, como en el espacio. Para frenar, date la vuelta y vuela hacia el otro lado.",
+        "Todo da la vuelta: si sales por un borde, entras por el contrario. Las rocas y los disparos también.",
+        "Las rocas grandes valen 20 puntos y se parten en dos, las medianas 50 y las pequeñas 100. Un platillo grande vale 200 y uno pequeño 1.000.",
+        "Rompe todas las rocas para acabar la oleada; la siguiente trae más rocas y más rápidas. Ganas una nave extra cada 10.000 puntos (cada 5.000 en Fácil). Cuando te dan con la última nave, se acaba la partida.",
+      ],
+      tips: [
+        "Quédate cerca del centro y deja que las rocas vengan a ti: casi todas las naves se pierden por volar rápido hacia un montón de rocas.",
+        "Rompe las rocas grandes de una en una. Si lo rompes todo a la vez, el cielo se llena de trozos pequeños y rápidos.",
+        "Dispara a los platillos en cuanto aparezcan. Te disparan, y el pequeño apunta hacia ti.",
+        "Tus disparos también cruzan los bordes, así que puedes darle a una roca al otro lado del cielo.",
+        "¿Te cuesta? Activa Enséñame: Hop rodea la roca a vigilar y dibuja una línea de puntos hasta donde debe ir tu disparo. Las partidas con ayuda son de práctica y no cuentan como récord.",
+        "Para competir online con alguien, abre la pestaña Carrera. Los dos tenéis las mismas rocas durante 3 minutos y gana la mejor puntuación.",
+      ],
+      faq: [
+        ["¿Cómo se juega en el móvil?", "Elige Apuntar o Mando debajo del cielo. Con Apuntar, toca donde quieras disparar y la nave gira y dispara sola; mantén Volar para moverte. Con Mando tienes botones de girar y volar a la izquierda y Disparar a la derecha."],
+        ["¿Rocas espaciales es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin cuenta."],
+        ["¿Es el juego arcade original?", "No. Rocas espaciales es un juego propio de GameLake al estilo del clásico arcade de 1979 Asteroids, con reglas parecidas: inercia, bordes que dan la vuelta, rocas que se parten, platillos y naves extra. Activa el Aspecto clásico para ver líneas blancas sobre fondo negro."],
+        ["¿Cuántos puntos vale cada roca?", "Las grandes 20, las medianas 50 y las pequeñas 100. Los platillos valen 200 (grande) o 1.000 (pequeño)."],
+        ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil tiene 5 naves, rocas más lentas, platillos tranquilos y una zona de choque más pequeña. Medio juega como el arcade. Difícil empieza con más rocas y más rápidas, y platillos pequeños con buena puntería desde la oleada 2."],
+        ["¿Qué es la oleada diaria?", "Cada día todo el mundo juega la misma partida en Medio, con las mismas rocas en cada oleada. Juégala para mantener tu racha diaria y comparar puntuaciones."],
+      ],
+    },
   },
 };
 

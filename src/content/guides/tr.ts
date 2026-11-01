@@ -591,6 +591,33 @@ const tr: GuideSet = {
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
       ],
     },
+    spacerocks: {
+      intro:
+        "Uzay Kayaları ücretsiz bir uzay oyunu: Hop'un küçük nilüfer uzay gemisini göl üzerindeki yıldızlı gece göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
+      howTo: [
+        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, Hop kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
+        "Uç'u bıraktığında gemin uzaydaki gibi kaymaya devam eder. Yavaşlamak için arkanı dön ve ters yöne uç.",
+        "Her şey kenarlardan geçer: bir kenardan çıkınca karşı kenardan girersin. Kayalar ve atışlar da öyle.",
+        "Büyük kayalar 20 puan ve ikiye bölünür, ortancalar 50, küçükler 100 puan. Büyük uçan daire 200, küçüğü 1.000 puan.",
+        "Dalgayı bitirmek için bütün kayaları kır; sonraki dalgada daha çok ve daha hızlı kaya olur. Her 10.000 puanda (Kolay'da 5.000) bir gemi kazanırsın. Son gemin vurulunca oyun biter.",
+      ],
+      tips: [
+        "Ortaya yakın dur ve kayaların sana gelmesini bekle: gemilerin çoğu kalabalığın içine hızla uçarken kaybedilir.",
+        "Büyük kayaları teker teker kır. Hepsini birden kırarsan gökyüzü küçük ve hızlı parçalarla dolar.",
+        "Uçan daireleri görür görmez vur. Sana ateş ederler, küçük olan da tam sana nişan alır.",
+        "Atışların da kenarlardan geçer, yani gökyüzünün öbür ucundaki bir kayayı vurabilirsin.",
+        "Zorlanıyor musun? Öğret düğmesine bas: Hop izlemen gereken kayayı halkayla gösterir ve atışının gideceği yere noktalı bir çizgi çizer. Yardımlı oyunlar alıştırmadır, rekor sayılmaz.",
+        "Biriyle online yarışmak için Yarış sekmesini aç. 3 dakika boyunca ikiniz de aynı kayalarla oynarsınız, en yüksek puan kazanır.",
+      ],
+      faq: [
+        ["Uzay oyunu telefonda nasıl oynanır?", "Gökyüzünün altında Nişan ya da Kumanda'yı seç. Nişan'da ateş etmek istediğin yere dokun, gemi kendisi döner ve ateş eder; hareket için Uç'a basılı tut. Kumanda'da solda dönme ve uçma, sağda Ateş tuşu olur."],
+        ["Uzay Kayaları ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez."],
+        ["Bu orijinal atari oyunu mu?", "Hayır. Uzay Kayaları, 1979'un klasik atari oyunu Asteroids tarzında GameLake'in kendi oyunu; kuralları benzer: kayma, kenarlardan geçme, bölünen kayalar, uçan daireler ve fazladan gemiler. Siyah ekranda beyaz çizgiler için Klasik görünüm'ü aç."],
+        ["Her kaya kaç puan?", "Büyükler 20, ortancalar 50, küçükler 100 puan. Uçan daireler 200 (büyük) ya da 1.000 (küçük) puan."],
+        ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 5 gemi, daha yavaş kayalar, sakin uçan daireler ve daha küçük bir çarpışma alanı var. Orta, atari salonundaki gibi oynar. Zor daha çok ve daha hızlı kayayla başlar, 2. dalgadan itibaren isabetli küçük daireler gelir."],
+        ["Günlük dalga nedir?", "Her gün herkes Orta'da aynı oyunu oynar; her dalgada aynı kayalar gelir. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
+      ],
+    },
   },
 };
 

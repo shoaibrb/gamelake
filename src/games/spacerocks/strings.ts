@@ -1,0 +1,422 @@
+import type { Locale } from "@/lib/i18n";
+
+/** What Hop's "Teach me" coach points out. */
+export type TipKind = "threat" | "saucer" | "aim" | "slow" | "safe";
+
+export type SpaceRocksStrings = {
+  help: string;
+  helpTouch: string;
+  lives: string;
+  wave: string;
+  waveN: (n: number) => string;
+  /** Start button over the sky. */
+  start: string;
+  startTouch: string;
+  paused: string;
+  pause: string;
+  resume: string;
+  /** The two phone control schemes. */
+  aim: string;
+  pad: string;
+  controls: string;
+  thrust: string;
+  fire: string;
+  left: string;
+  right: string;
+  /** Under the sky in the Aim scheme. */
+  aimHint: string;
+  overTitle: string;
+  overBody: string;
+  waves: string;
+  race: { intro: string; help: string };
+  teach: { hello: string; practice: string; on: Record<TipKind, string> };
+  hop: {
+    start: string[];
+    wave: (n: number) => string;
+    clear: string[];
+    life: string;
+    saucer: string;
+    saucerHit: string[];
+    oops: string[];
+    last: string;
+    combo: string[];
+  };
+};
+
+export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
+  en: {
+    help: "Arrow keys or WASD to turn and fly, Space to fire, P to pause. Break every rock to clear the wave.",
+    helpTouch:
+      "Aim: touch the sky where you want to shoot and Hop turns and fires. Pad: turn and fly on the left, fire on the right.",
+    lives: "Ships",
+    wave: "Wave",
+    waveN: (n) => `Wave ${n}`,
+    start: "Press Space to start",
+    startTouch: "Tap to start",
+    paused: "Paused. Tap to go on",
+    pause: "Pause",
+    resume: "Go on",
+    aim: "Aim",
+    pad: "Pad",
+    controls: "Controls",
+    thrust: "Fly",
+    fire: "Fire",
+    left: "Turn left",
+    right: "Turn right",
+    aimHint: "Touch the sky to aim and fire",
+    overTitle: "Game over",
+    overBody: "The rocks won this time. One more flight?",
+    waves: "Waves",
+    race: {
+      intro: "Same rocks for both of you. Best score after 3 minutes wins!",
+      help: "You both fly the same Medium game: the same rocks and saucers come for the same play. Best score when the clock stops wins. Lose your last ship and your score stands.",
+    },
+    teach: {
+      hello:
+        "I'll ring the rock to watch and draw where to shoot. Coached games are practice: no best score.",
+      practice:
+        "Coached games are practice, so this score isn't saved as your best.",
+      on: {
+        threat:
+          "That ringed rock is heading for you. Turn and shoot it before it gets close.",
+        saucer:
+          "A saucer! Shoot it first: it fires back, and it's worth lots of points.",
+        aim: "Shoot where the dotted line ends: that's where the rock will be when your shot gets there.",
+        slow: "You're flying fast! Let go of Fly and turn around to slow down.",
+        safe: "All clear near you. Stay in the middle and pick off the big rocks one at a time.",
+      },
+    },
+    hop: {
+      start: [
+        "Ready for lift-off!",
+        "Let's clear the sky!",
+        "Ribbit, rocks ahead!",
+      ],
+      wave: (n) => `Wave ${n}! Here they come!`,
+      clear: ["Sky cleared!", "Wave done, nice flying!", "Spotless sky!"],
+      life: "Extra ship! Ribbit!",
+      saucer: "A saucer! Get it!",
+      saucerHit: ["Saucer down!", "Bullseye!", "Got it!"],
+      oops: ["Oof! Bumped a rock.", "Splash! Next ship!", "Ouch! Again!"],
+      last: "Last ship, careful!",
+      combo: ["Smash!", "Pow!", "Crunch!"],
+    },
+  },
+  es: {
+    help: "Flechas o WASD para girar y volar, Espacio para disparar, P para pausar. Rompe todas las rocas para pasar la oleada.",
+    helpTouch:
+      "Apuntar: toca el cielo donde quieras disparar y Hop gira y dispara. Mando: gira y vuela a la izquierda, dispara a la derecha.",
+    lives: "Naves",
+    wave: "Oleada",
+    waveN: (n) => `Oleada ${n}`,
+    start: "Pulsa Espacio para empezar",
+    startTouch: "Toca para empezar",
+    paused: "En pausa. Toca para seguir",
+    pause: "Pausa",
+    resume: "Seguir",
+    aim: "Apuntar",
+    pad: "Mando",
+    controls: "Controles",
+    thrust: "Volar",
+    fire: "Disparar",
+    left: "Girar a la izquierda",
+    right: "Girar a la derecha",
+    aimHint: "Toca el cielo para apuntar y disparar",
+    overTitle: "Fin de la partida",
+    overBody: "Esta vez ganaron las rocas. ¿Otro vuelo?",
+    waves: "Oleadas",
+    race: {
+      intro:
+        "Las mismas rocas para los dos. ¡Gana la mejor puntuación en 3 minutos!",
+      help: "Los dos jugáis la misma partida en Medio: las mismas rocas y platillos salen con el mismo juego. Gana la mejor puntuación al acabar el tiempo. Si pierdes tu última nave, tu puntuación se queda.",
+    },
+    teach: {
+      hello:
+        "Rodearé la roca a vigilar y dibujaré dónde disparar. Las partidas con ayuda son de práctica: no cuentan como récord.",
+      practice:
+        "Las partidas con ayuda son de práctica, así que esta puntuación no se guarda como récord.",
+      on: {
+        threat:
+          "Esa roca marcada va hacia ti. Gira y dispárale antes de que se acerque.",
+        saucer:
+          "¡Un platillo! Dispárale primero: te dispara y vale muchos puntos.",
+        aim: "Dispara donde acaba la línea de puntos: ahí estará la roca cuando llegue tu disparo.",
+        slow: "¡Vas muy rápido! Suelta Volar y gira para frenar.",
+        safe: "Todo despejado a tu alrededor. Quédate en el centro y rompe las rocas grandes de una en una.",
+      },
+    },
+    hop: {
+      start: [
+        "¡Listos para despegar!",
+        "¡A limpiar el cielo!",
+        "¡Croac, rocas a la vista!",
+      ],
+      wave: (n) => `¡Oleada ${n}! ¡Ahí vienen!`,
+      clear: [
+        "¡Cielo despejado!",
+        "¡Oleada superada, buen vuelo!",
+        "¡Ni una roca!",
+      ],
+      life: "¡Nave extra! ¡Croac!",
+      saucer: "¡Un platillo! ¡A por él!",
+      saucerHit: ["¡Platillo abatido!", "¡En el blanco!", "¡Lo tengo!"],
+      oops: [
+        "¡Uy! Chocamos con una roca.",
+        "¡Plaf! ¡Otra nave!",
+        "¡Ay! ¡Otra vez!",
+      ],
+      last: "¡Última nave, cuidado!",
+      combo: ["¡Crac!", "¡Pum!", "¡Zas!"],
+    },
+  },
+  pt: {
+    help: "Setas ou WASD para girar e voar, Espaço para atirar, P para pausar. Quebre todas as rochas para passar da onda.",
+    helpTouch:
+      "Mirar: toque no céu onde quer atirar e o Hop vira e atira. Controle: gire e voe à esquerda, atire à direita.",
+    lives: "Naves",
+    wave: "Onda",
+    waveN: (n) => `Onda ${n}`,
+    start: "Aperte Espaço para começar",
+    startTouch: "Toque para começar",
+    paused: "Pausado. Toque para continuar",
+    pause: "Pausar",
+    resume: "Continuar",
+    aim: "Mirar",
+    pad: "Controle",
+    controls: "Controles",
+    thrust: "Voar",
+    fire: "Atirar",
+    left: "Girar à esquerda",
+    right: "Girar à direita",
+    aimHint: "Toque no céu para mirar e atirar",
+    overTitle: "Fim de jogo",
+    overBody: "As rochas venceram desta vez. Mais um voo?",
+    waves: "Ondas",
+    race: {
+      intro:
+        "As mesmas rochas para os dois. Vence quem fizer mais pontos em 3 minutos!",
+      help: "Vocês jogam a mesma partida no Médio: as mesmas rochas e discos aparecem para a mesma jogada. Vence a maior pontuação quando o tempo acabar. Se perder a última nave, sua pontuação fica valendo.",
+    },
+    teach: {
+      hello:
+        "Vou marcar a rocha para vigiar e desenhar onde atirar. Partidas com ajuda são treino: não valem recorde.",
+      practice:
+        "Partidas com ajuda são treino, então esta pontuação não vira recorde.",
+      on: {
+        threat:
+          "Essa rocha marcada vem na sua direção. Vire e atire nela antes que chegue perto.",
+        saucer:
+          "Um disco voador! Atire nele primeiro: ele atira de volta e vale muitos pontos.",
+        aim: "Atire onde a linha pontilhada termina: é lá que a rocha vai estar quando o tiro chegar.",
+        slow: "Você está rápido demais! Solte Voar e vire para frear.",
+        safe: "Tudo livre por perto. Fique no meio e quebre as rochas grandes uma de cada vez.",
+      },
+    },
+    hop: {
+      start: [
+        "Pronto para decolar!",
+        "Vamos limpar o céu!",
+        "Croac, rochas à vista!",
+      ],
+      wave: (n) => `Onda ${n}! Lá vêm elas!`,
+      clear: ["Céu limpo!", "Onda vencida, belo voo!", "Nenhuma rocha!"],
+      life: "Nave extra! Croac!",
+      saucer: "Um disco voador! Pega ele!",
+      saucerHit: ["Disco abatido!", "Na mosca!", "Peguei!"],
+      oops: ["Ops! Bateu numa rocha.", "Splash! Próxima nave!", "Ai! De novo!"],
+      last: "Última nave, cuidado!",
+      combo: ["Crac!", "Pou!", "Bum!"],
+    },
+  },
+  tr: {
+    help: "Dönmek ve uçmak için ok tuşları ya da WASD, ateş için Boşluk, durdurmak için P. Dalgayı geçmek için bütün kayaları kır.",
+    helpTouch:
+      "Nişan: ateş etmek istediğin yere gökyüzünde dokun, Hop döner ve ateş eder. Kumanda: solda dön ve uç, sağda ateş et.",
+    lives: "Gemi",
+    wave: "Dalga",
+    waveN: (n) => `${n}. dalga`,
+    start: "Başlamak için Boşluk'a bas",
+    startTouch: "Başlamak için dokun",
+    paused: "Durduruldu. Devam için dokun",
+    pause: "Durdur",
+    resume: "Devam",
+    aim: "Nişan",
+    pad: "Kumanda",
+    controls: "Kontroller",
+    thrust: "Uç",
+    fire: "Ateş",
+    left: "Sola dön",
+    right: "Sağa dön",
+    aimHint: "Nişan alıp ateş etmek için gökyüzüne dokun",
+    overTitle: "Oyun bitti",
+    overBody: "Bu sefer kayalar kazandı. Bir uçuş daha?",
+    waves: "Dalga",
+    race: {
+      intro:
+        "İkiniz için de aynı kayalar. 3 dakikada en yüksek puanı yapan kazanır!",
+      help: "İkiniz de aynı Orta oyunu oynarsınız: aynı oyunda aynı kayalar ve uçan daireler gelir. Süre bittiğinde puanı en yüksek olan kazanır. Son gemini kaybedersen puanın geçerli kalır.",
+    },
+    teach: {
+      hello:
+        "İzlemen gereken kayayı halkayla gösterip nereye ateş edeceğini çizeceğim. Yardımlı oyunlar alıştırmadır: rekor sayılmaz.",
+      practice:
+        "Yardımlı oyunlar alıştırmadır, bu puan rekor olarak kaydedilmez.",
+      on: {
+        threat: "Halkalı kaya sana doğru geliyor. Yaklaşmadan dön ve vur.",
+        saucer: "Uçan daire! Önce onu vur: sana ateş eder ve çok puan getirir.",
+        aim: "Noktalı çizginin bittiği yere ateş et: atışın vardığında kaya orada olacak.",
+        slow: "Çok hızlısın! Uç'u bırak ve yavaşlamak için arkanı dön.",
+        safe: "Etrafın temiz. Ortada kal ve büyük kayaları teker teker kır.",
+      },
+    },
+    hop: {
+      start: [
+        "Kalkışa hazır!",
+        "Gökyüzünü temizleyelim!",
+        "Vırak, kayalar geliyor!",
+      ],
+      wave: (n) => `${n}. dalga! Geliyorlar!`,
+      clear: [
+        "Gökyüzü temiz!",
+        "Dalga bitti, güzel uçuş!",
+        "Tek kaya kalmadı!",
+      ],
+      life: "Fazladan gemi! Vırak!",
+      saucer: "Uçan daire! Yakala!",
+      saucerHit: ["Daire düştü!", "Tam isabet!", "Vurdum!"],
+      oops: ["Ah! Kayaya çarptık.", "Şlap! Sıradaki gemi!", "Of! Bir daha!"],
+      last: "Son gemi, dikkat!",
+      combo: ["Çat!", "Bam!", "Kırt!"],
+    },
+  },
+  fr: {
+    help: "Flèches ou WASD pour tourner et voler, Espace pour tirer, P pour la pause. Cassez tous les rochers pour finir la vague.",
+    helpTouch:
+      "Viser : touchez le ciel là où tirer, Hop se tourne et tire. Manette : tourner et voler à gauche, tirer à droite.",
+    lives: "Vaisseaux",
+    wave: "Vague",
+    waveN: (n) => `Vague ${n}`,
+    start: "Appuyez sur Espace pour commencer",
+    startTouch: "Touchez pour commencer",
+    paused: "En pause. Touchez pour reprendre",
+    pause: "Pause",
+    resume: "Reprendre",
+    aim: "Viser",
+    pad: "Manette",
+    controls: "Commandes",
+    thrust: "Voler",
+    fire: "Tirer",
+    left: "Tourner à gauche",
+    right: "Tourner à droite",
+    aimHint: "Touchez le ciel pour viser et tirer",
+    overTitle: "Partie terminée",
+    overBody: "Les rochers ont gagné cette fois. Un autre vol ?",
+    waves: "Vagues",
+    race: {
+      intro:
+        "Les mêmes rochers pour vous deux. Le meilleur score en 3 minutes gagne !",
+      help: "Vous jouez la même partie en Moyen : les mêmes rochers et soucoupes arrivent pour le même jeu. Le meilleur score à la fin du chrono gagne. Si vous perdez votre dernier vaisseau, votre score reste acquis.",
+    },
+    teach: {
+      hello:
+        "J'entoure le rocher à surveiller et je dessine où tirer. Les parties guidées sont de l'entraînement : pas de record.",
+      practice:
+        "Les parties guidées sont de l'entraînement, ce score n'est donc pas gardé comme record.",
+      on: {
+        threat:
+          "Ce rocher entouré fonce sur vous. Tournez-vous et tirez avant qu'il approche.",
+        saucer:
+          "Une soucoupe ! Tirez-la d'abord : elle riposte et rapporte beaucoup de points.",
+        aim: "Tirez au bout des pointillés : c'est là que sera le rocher quand votre tir arrivera.",
+        slow: "Vous allez trop vite ! Lâchez Voler et faites demi-tour pour ralentir.",
+        safe: "Rien autour de vous. Restez au centre et cassez les gros rochers un par un.",
+      },
+    },
+    hop: {
+      start: [
+        "Prêt pour le décollage !",
+        "On nettoie le ciel !",
+        "Croâ, des rochers en vue !",
+      ],
+      wave: (n) => `Vague ${n} ! Les voilà !`,
+      clear: ["Ciel dégagé !", "Vague finie, joli vol !", "Plus un rocher !"],
+      life: "Un vaisseau en plus ! Croâ !",
+      saucer: "Une soucoupe ! Attrapez-la !",
+      saucerHit: ["Soucoupe touchée !", "En plein dans le mille !", "Eue !"],
+      oops: [
+        "Aïe ! Un rocher.",
+        "Plouf ! Vaisseau suivant !",
+        "Oups ! On recommence !",
+      ],
+      last: "Dernier vaisseau, prudence !",
+      combo: ["Crac !", "Boum !", "Paf !"],
+    },
+  },
+  de: {
+    help: "Pfeiltasten oder WASD zum Drehen und Fliegen, Leertaste zum Schießen, P für Pause. Zerschlage alle Felsen, um die Welle zu schaffen.",
+    helpTouch:
+      "Zielen: Tippe in den Himmel, wohin du schießen willst, und Hop dreht sich und schießt. Steuerkreuz: links drehen und fliegen, rechts schießen.",
+    lives: "Schiffe",
+    wave: "Welle",
+    waveN: (n) => `Welle ${n}`,
+    start: "Leertaste zum Starten",
+    startTouch: "Tippen zum Starten",
+    paused: "Pause. Tippen zum Weiterspielen",
+    pause: "Pause",
+    resume: "Weiter",
+    aim: "Zielen",
+    pad: "Tasten",
+    controls: "Steuerung",
+    thrust: "Fliegen",
+    fire: "Feuer",
+    left: "Nach links drehen",
+    right: "Nach rechts drehen",
+    aimHint: "Tippe in den Himmel zum Zielen und Schießen",
+    overTitle: "Spiel vorbei",
+    overBody: "Diesmal haben die Felsen gewonnen. Noch ein Flug?",
+    waves: "Wellen",
+    race: {
+      intro:
+        "Für euch beide dieselben Felsen. Wer nach 3 Minuten die meisten Punkte hat, gewinnt!",
+      help: "Ihr spielt dasselbe Spiel auf Mittel: Bei gleichem Spiel kommen dieselben Felsen und Untertassen. Wer beim Schlusspfiff die meisten Punkte hat, gewinnt. Verlierst du dein letztes Schiff, zählen deine Punkte trotzdem.",
+    },
+    teach: {
+      hello:
+        "Ich kreise den Felsen ein, auf den du achten musst, und zeichne, wohin du schießen sollst. Geübte Spiele sind Training: kein Rekord.",
+      practice:
+        "Spiele mit Hilfe sind Training, deshalb zählt diese Punktzahl nicht als Rekord.",
+      on: {
+        threat:
+          "Der eingekreiste Felsen fliegt auf dich zu. Dreh dich und schieß, bevor er nah ist.",
+        saucer:
+          "Eine Untertasse! Schieß sie zuerst ab: Sie schießt zurück und bringt viele Punkte.",
+        aim: "Schieß dorthin, wo die gepunktete Linie endet: Dort ist der Felsen, wenn dein Schuss ankommt.",
+        slow: "Du bist sehr schnell! Lass Fliegen los und dreh dich um, um zu bremsen.",
+        safe: "Rund um dich ist alles frei. Bleib in der Mitte und knack die großen Felsen einzeln.",
+      },
+    },
+    hop: {
+      start: [
+        "Bereit zum Abheben!",
+        "Räumen wir den Himmel auf!",
+        "Quak, Felsen voraus!",
+      ],
+      wave: (n) => `Welle ${n}! Da kommen sie!`,
+      clear: [
+        "Himmel frei!",
+        "Welle geschafft, schöner Flug!",
+        "Kein Felsen mehr!",
+      ],
+      life: "Extraschiff! Quak!",
+      saucer: "Eine Untertasse! Hol sie dir!",
+      saucerHit: ["Untertasse erwischt!", "Volltreffer!", "Getroffen!"],
+      oops: [
+        "Autsch! Ein Felsen.",
+        "Platsch! Nächstes Schiff!",
+        "Huch! Nochmal!",
+      ],
+      last: "Letztes Schiff, vorsichtig!",
+      combo: ["Krach!", "Bumm!", "Knack!"],
+    },
+  },
+};

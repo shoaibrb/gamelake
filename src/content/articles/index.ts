@@ -58,6 +58,8 @@ import seaBattleOnline from "./en/play-sea-battle-online-with-friends";
 import fourInARowOnline from "./en/play-4-in-a-row-online-with-friends";
 import ludoOnline from "./en/play-ludo-online-with-friends";
 import chessOnline from "./en/play-chess-online-with-friends";
+import spaceRocksHowToPlay from "./en/how-to-play-asteroid-game";
+import spaceRocksTips from "./en/asteroid-game-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -121,6 +123,8 @@ export const articles: Article[] = [
   dominoesStrategy,
   dominoesScore,
   mexicanTrain,
+  spaceRocksHowToPlay,
+  spaceRocksTips,
 ];
 
 export const guidesPath = "/guides/";

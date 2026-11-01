@@ -591,6 +591,33 @@ const de: GuideSet = {
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
       ],
     },
+    spacerocks: {
+      intro:
+        "Weltraumfelsen ist ein kostenloses Raumschiff-Spiel: Flieg Hops kleines Seerosen-Raumschiff durch den Sternenhimmel über dem Teich und zerschlage die Felsen, bevor sie dich treffen. Große Felsen zerbrechen in mittlere, mittlere in kleine, und Untertassen kommen vorbei und schießen zurück. Spiel am Handy oder Computer, versuch die Tageswelle oder tritt online gegen einen Freund an.",
+      howTo: [
+        "Mit den Pfeiltasten links und rechts (oder A und D) drehen, mit Pfeil nach oben (oder W) fliegen und mit der Leertaste schießen. Am Handy wählst du Zielen (tippe in den Himmel, wohin du schießen willst, und Hop dreht sich und schießt von selbst) oder Tasten (Drehen und Fliegen links, Feuer rechts).",
+        "Dein Schiff gleitet weiter, wenn du Fliegen loslässt, wie im Weltall. Zum Bremsen drehst du dich um und fliegst in die andere Richtung.",
+        "Alles läuft über die Ränder: Fliegst du an einer Seite hinaus, kommst du auf der anderen wieder herein. Felsen und Schüsse auch.",
+        "Große Felsen bringen 20 Punkte und zerbrechen in zwei, mittlere 50, kleine 100. Eine große Untertasse bringt 200, eine kleine 1.000 Punkte.",
+        "Zerschlage alle Felsen, um die Welle zu schaffen; die nächste hat mehr und schnellere Felsen. Alle 10.000 Punkte (auf Leicht alle 5.000) gibt es ein Extraschiff. Wird dein letztes Schiff getroffen, ist das Spiel vorbei.",
+      ],
+      tips: [
+        "Bleib nahe der Mitte und lass die Felsen zu dir kommen: Die meisten Schiffe gehen verloren, wenn man schnell in eine Felsengruppe fliegt.",
+        "Zerschlage große Felsen einzeln. Wer alles auf einmal zerschießt, füllt den Himmel mit schnellen kleinen Stücken.",
+        "Schieß Untertassen ab, sobald sie auftauchen. Sie schießen zurück, und die kleine zielt auf dich.",
+        "Deine Schüsse laufen auch über die Ränder, du kannst also einen Felsen auf der anderen Seite des Himmels treffen.",
+        "Kommst du nicht weiter? Tippe auf Zeig's mir: Hop kreist den Felsen ein, auf den du achten musst, und zeichnet eine gepunktete Linie dorthin, wo dein Schuss hin soll. Spiele mit Hilfe sind Training und zählen nicht als Rekord.",
+        "Für ein Online-Duell öffnest du den Tab Wettlauf. Ihr bekommt 3 Minuten lang dieselben Felsen, und die höchste Punktzahl gewinnt.",
+      ],
+      faq: [
+        ["Wie spielt man das Raumschiff-Spiel am Handy?", "Wähle unter dem Himmel Zielen oder Tasten. Bei Zielen tippst du dorthin, wohin du schießen willst, und das Schiff dreht sich und schießt von selbst; halte Fliegen zum Bewegen. Bei Tasten hast du links Drehen und Fliegen und rechts Feuer."],
+        ["Ist Weltraumfelsen kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Ist das der originale Arcade-Klassiker?", "Nein. Weltraumfelsen ist ein eigenes GameLake-Spiel im Stil des Arcade-Klassikers Asteroids von 1979, mit ähnlichen Regeln: Trägheit, Ränder, die ineinander übergehen, zerbrechende Felsen, Untertassen und Extraschiffe. Schalte den Klassischen Look ein für weiße Vektorlinien auf schwarzem Bildschirm."],
+        ["Wie viele Punkte bringt jeder Felsen?", "Große 20, mittlere 50 und kleine 100. Untertassen bringen 200 (groß) oder 1.000 (klein)."],
+        ["Was ist bei Leicht, Mittel und Schwer anders?", "Leicht hat 5 Schiffe, langsamere Felsen, sanfte Untertassen und eine kleinere Trefferzone. Mittel spielt sich wie in der Spielhalle. Schwer beginnt mit mehr und schnelleren Felsen und treffsicheren kleinen Untertassen ab Welle 2."],
+        ["Was ist die Tageswelle?", "Jeden Tag spielen alle dasselbe Spiel auf Mittel, mit denselben Felsen in jeder Welle. Spiel sie, um deine Tagesserie zu halten und Punkte zu vergleichen."],
+      ],
+    },
   },
 };
 

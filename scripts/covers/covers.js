@@ -844,9 +844,73 @@ function dominoes() {
   return o;
 }
 
+/* ---------- 25. Space Rocks: Hop's lily-pad ship firing at a big rock in the night sky, a saucer above ---------- */
+function rockShape(cx, cy, R, seed, face, dark, light) {
+  const rnd = rng(seed), n = 11, pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2, k = 0.8 + rnd() * 0.28;
+    pts.push([Math.cos(a) * R * k, Math.sin(a) * R * k]);
+  }
+  const d = (ox, oy) => {
+    const mid = (i) => [(pts[i % n][0] + pts[(i + 1) % n][0]) / 2, (pts[i % n][1] + pts[(i + 1) % n][1]) / 2];
+    let s = `M${f(cx + ox + mid(0)[0])} ${f(cy + oy + mid(0)[1])}`;
+    for (let i = 1; i <= n; i++) s += ` Q${f(cx + ox + pts[i % n][0])} ${f(cy + oy + pts[i % n][1])} ${f(cx + ox + mid(i)[0])} ${f(cy + oy + mid(i)[1])}`;
+    return s + "Z";
+  };
+  const id = U("rk");
+  let o = `<path d="${d(R * 0.06, R * 0.12)}" fill="${dark}"/><path d="${d(0, 0)}" fill="${face}"/>`;
+  o += `<clipPath id="${id}"><path d="${d(0, 0)}"/></clipPath><g clip-path="url(#${id})">` +
+    `<ellipse cx="${f(cx - R * 0.28)}" cy="${f(cy - R * 0.36)}" rx="${f(R * 0.62)}" ry="${f(R * 0.4)}" fill="${light}" opacity=".55" transform="rotate(-28 ${f(cx - R * 0.28)} ${f(cy - R * 0.36)})"/>`;
+  for (const [x, y, r] of R > 30 ? [[0.25, 0.2, 0.22], [-0.35, 0.28, 0.15], [0.05, -0.38, 0.12]] : [[0.2, 0.15, 0.26]])
+    o += `<circle cx="${f(cx + x * R)}" cy="${f(cy + y * R)}" r="${f(r * R)}" fill="${dark}" opacity=".6"/>`;
+  return o + `</g>`;
+}
+function spacerocks() {
+  let o = sh(200, 346, 160, 16) + slab(30, 44, 340, 290, 26, "#17305C", "#0B1734", 8);
+  const id = U("sky");
+  o += `<clipPath id="${id}"><rect x="30" y="44" width="340" height="290" rx="26"/></clipPath><g clip-path="url(#${id})">`;
+  o += `<rect x="30" y="250" width="340" height="84" fill="#1A4A6A" opacity=".55"/>`;
+  const r = rng(77);
+  for (let i = 0; i < 40; i++) o += `<circle cx="${f(36 + r() * 330)}" cy="${f(50 + r() * 270)}" r="${f(0.8 + r() * r() * 2.6)}" fill="${CREAM}" opacity="${f(0.45 + r() * 0.5)}"/>`;
+  // crescent moon
+  o += `<circle cx="318" cy="92" r="22" fill="#FFF3C4"/><circle cx="329" cy="85" r="19" fill="#17305C"/>`;
+  // rocks: a big one breaking, medium and small ones drifting
+  o += rockShape(282, 168, 46, 5, "#9C8FC4", "#6D5F9C", "#C2B8E6");
+  o += rockShape(96, 102, 26, 9, "#B49A86", "#7F6656", "#D8C2AF");
+  o += rockShape(300, 278, 24, 13, "#B49A86", "#7F6656", "#D8C2AF");
+  o += rockShape(78, 270, 13, 21, "#E2B866", "#A97F2C", "#F7DA98");
+  o += rockShape(214, 86, 12, 3, "#E2B866", "#A97F2C", "#F7DA98");
+  // chips flying off where the shot lands
+  for (const [x, y, a] of [[236, 150, 20], [244, 186, -30], [228, 170, 60]])
+    o += `<path d="M${x - 6} ${y - 4} L${x + 6} ${y - 3} L${x + 2} ${y + 6}Z" fill="#C2B8E6" transform="rotate(${a} ${x} ${y})"/>`;
+  o += `<circle cx="240" cy="168" r="10" fill="none" stroke="#FFF3C4" stroke-width="3" opacity=".8"/>`;
+  // the shots: lime seeds with a glow trail, from the ship to the rock
+  for (const [x, y] of [[214, 182], [184, 198]])
+    o += `<path d="M${x} ${y} L${x - 16} ${y + 9}" stroke="${LIME}" stroke-width="8" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${y}" r="5.5" fill="${LIME}"/><circle cx="${x - 1.5}" cy="${y - 1.5}" r="2" fill="#fff"/>`;
+  // a happy saucer
+  const sx = 150, sy = 70;
+  o += `<path d="M${sx - 15} ${sy - 4} A15 15 0 0 1 ${sx + 15} ${sy - 4}Z" fill="#8FE8FF" opacity=".9"/>` +
+    `<circle cx="${sx - 5}" cy="${sy - 10}" r="2" fill="#06151E"/><circle cx="${sx + 5}" cy="${sy - 10}" r="2" fill="#06151E"/>` +
+    `<ellipse cx="${sx}" cy="${sy + 5}" rx="30" ry="10" fill="#5A2DB0"/><ellipse cx="${sx}" cy="${sy + 1}" rx="30" ry="10" fill="#A673FF"/>` +
+    [-16, -5, 6, 17].map((dx) => `<circle cx="${sx + dx}" cy="${sy + 2}" r="2.6" fill="#FFE36B"/>`).join("");
+  o += `</g>`;
+  // Hop's lily-pad ship, pointing up and to the right, flame behind
+  const cx = 140, cy = 228, a = -28;
+  o += `<g transform="translate(${cx} ${cy}) rotate(${a}) scale(1.3)">` +
+    `<path d="M-30 -11 Q-62 0 -30 11Z" fill="#FFB52E"/><path d="M-30 -6 Q-48 0 -30 6Z" fill="${LIME}"/>` +
+    `<path d="M0 4 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(4 + Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(4 + Math.sin(Math.PI - 0.38) * 30)}Z" fill="#3E9A3A"/>` +
+    `<path d="M0 0 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(Math.sin(Math.PI - 0.38) * 30)}Z" fill="#6FC653"/>` +
+    `<path d="M44 0 L25 -9 L25 9Z" fill="${CREAM}"/>` +
+    `<ellipse cx="-2" cy="2" rx="15" ry="13" fill="#2F8F3A"/><ellipse cx="-3" cy="0" rx="15" ry="13" fill="#8BD86A"/>` +
+    [-1, 1].map((s) => `<circle cx="9" cy="${s * 7}" r="6" fill="#8BD86A"/><circle cx="10" cy="${s * 7}" r="4" fill="#fff"/><circle cx="12" cy="${s * 7}" r="2.1" fill="#06151E"/>`).join("") +
+    `</g>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
+  spacerocks,
 };
 
 const q = new URLSearchParams(location.search);
