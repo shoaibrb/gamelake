@@ -773,7 +773,7 @@ const tr: GuideSet = {
         "Sazlar ve kayalar için dokun, uzun kütükler için basılı tut. Basılı tutulan zıplama havada daha uzun kalır, iki engeli birden de geçer.",
         "Sadece baş hizasındaki yusufçuklar için eğil. Alçak uçan bir yusufçuğun kaya gibi üstünden atlanır, yüksek uçana hiç aldırmayabilirsin.",
         "Çok erken zıplama: erken zıplarsan engelin üstüne düşersin, ama hızlı bir zıplama son ana kadar işe yarar. Yere inmeden hemen önce basılan zıplama da ayakların yere değdiği anda gerçekleşir.",
-        "Antrenman için Bana öğret'i aç: Hop sıradaki engeli işaretler ve doğru anda \"zıpla\" ya da \"eğil\" diye bağırır, nedenini de söyler. Yardımlı koşular rekor sayılmaz.",
+        "Antrenman için Öğret'i aç: Hop sıradaki engeli işaretler ve doğru anda \"zıpla\" ya da \"eğil\" diye bağırır, nedenini de söyler. Yardımlı koşular rekor sayılmaz.",
       ],
       faq: [
         ["Dinozor oyunu nasıl oynanır?", "Zıplamak için dokun ya da Boşluk'a bas, eğilmek için aşağı kaydır ya da ↓ tuşuna bas. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından geç ve olabildiğince uzun koş. Ne kadar uzağa gidersen puanın o kadar yüksek olur."],
