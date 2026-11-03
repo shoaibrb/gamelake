@@ -43,9 +43,8 @@
   font: 800 30px var(--font-display);
 }
 .ringOf {
+  /* same size and baseline as the count, only dimmer: a smaller "/7" sat low in Safari */
   fill: var(--ink-muted);
-  font-size: 17px;
-  font-weight: 700;
 }
 
 /* ---------- hub ---------- */

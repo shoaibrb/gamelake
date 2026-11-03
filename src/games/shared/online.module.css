@@ -405,6 +405,13 @@
     font-size: 20px;
     line-height: 24px;
   }
+  /* phones: same 32px row as the title, so the × never reaches the first choice */
+  .onBoard .close {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
 }
 
 /* × on the "Play someone online" card: back to playing Hop */
@@ -427,6 +434,10 @@
 }
 .card {
   position: relative;
+}
+/* keep the centred title clear of the × */
+.card > .title {
+  padding-inline: 40px;
 }
 
 /* ---- table codes: typed in to join, shown big while waiting ------------------------------------ */
