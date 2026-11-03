@@ -17,7 +17,9 @@ export function Ring({ done, of, size = 112, label }: { done: number | null; of:
         strokeDashoffset={c * (1 - frac)}
         transform="rotate(-90 50 50)"
       />
-      <text x="50" y="50" className={s.ringNum} textAnchor="middle" dominantBaseline="central">
+      {/* One shared alphabetic baseline for the number and "/of": `central` on the
+          parent isn't inherited by the smaller tspan in every browser, which dropped "/7" low. */}
+      <text x="50" y="61" className={s.ringNum} textAnchor="middle" dominantBaseline="alphabetic">
         {done === null ? "–" : done}
         <tspan className={s.ringOf}>/{of}</tspan>
       </text>
