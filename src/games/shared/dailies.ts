@@ -2,8 +2,9 @@
  * Every game with a Daily mode, and the shared "did you play today's daily?"
  * record behind the Daily hub, the home page's Today strip and the daily streak.
  *
- * A day is stored as a bitmask (bit = index in DAILY_IDS), so the order of
- * DAILY_IDS must never change: only append new games at the end.
+ * A day is stored as a bitmask (bit = index in DAILY_BITS), so the order of
+ * DAILY_BITS must never change: only append new games at the end.
+ * DAILY_IDS is the shorter list of dailies actually offered and counted today.
  */
 import type { Profile } from "./profile";
 
@@ -15,7 +16,7 @@ export function todayKey(d = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-export const DAILY_IDS = [
+export const DAILY_BITS = [
   "crossword",
   "sudoku",
   "minesweeper",
@@ -39,10 +40,21 @@ export const DAILY_IDS = [
   "dinorun",
   "mancala",
 ] as const;
+
+/**
+ * The 7 dailies offered each day (Daily hub, Today strip, streak, perfect day),
+ * one per kind of game. Change this list to swap them; never touch DAILY_BITS.
+ */
+export const DAILY_IDS = ["crossword", "wordguess", "sudoku", "solitaire", "2048", "mancala", "spacerocks"] as const satisfies readonly (typeof DAILY_BITS)[number][];
 export type DailyId = (typeof DAILY_IDS)[number];
 
+export function bitOf(game: string): number {
+  const i = (DAILY_BITS as readonly string[]).indexOf(game);
+  return i < 0 ? 0 : 1 << i;
+}
+
 /** Every daily finished on one day. */
-export const ALL_DAILIES = (1 << DAILY_IDS.length) - 1;
+export const ALL_DAILIES = DAILY_IDS.reduce((m, id) => m | bitOf(id), 0);
 
 /**
  * Score-attack dailies are one attempt a day: finishing counts even without
@@ -76,11 +88,6 @@ export function countsAsDaily(game: string, won: boolean): boolean {
   return (DAILY_IDS as readonly string[]).includes(game) && (won || ONE_SHOT.has(game));
 }
 
-export function bitOf(game: string): number {
-  const i = (DAILY_IDS as readonly string[]).indexOf(game);
-  return i < 0 ? 0 : 1 << i;
-}
-
 export function countBits(mask: number): number {
   let n = 0;
   for (let m = mask; m; m &= m - 1) n++;
@@ -103,7 +110,7 @@ export function markDaily(p: Profile, game: string, day: string, category?: stri
     p.dailyBestStreak = Math.max(p.dailyBestStreak, p.dailyStreak);
     p.dailyLast = day;
   }
-  if (after === ALL_DAILIES) p.perfectDays++;
+  if ((after & ALL_DAILIES) === ALL_DAILIES && (before & ALL_DAILIES) !== ALL_DAILIES) p.perfectDays++;
   if (category && !p.dailyCats.includes(category)) p.dailyCats = [...p.dailyCats, category];
   // keep only the recent days
   const keys = Object.keys(p.dailyDays).sort();
