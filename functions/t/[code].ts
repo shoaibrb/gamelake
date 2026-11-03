@@ -6,7 +6,7 @@
  * with the game's cover. People who open it are sent straight on to the game page with ?table=<CODE>.
  */
 import type { Lobby, Table } from "../../tables/src/index";
-import { metaOf, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
+import { cleanCode, metaOf, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
 import { coverUrl, games, gamesSegment } from "../../src/lib/games";
 import { isLocale, localePath, type Locale } from "../../src/lib/i18n";
 
@@ -64,7 +64,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
   const url = new URL(request.url);
-  const code = String(params.code ?? "").toUpperCase();
+  const code = cleanCode(String(params.code ?? ""));
   const home = new URL("/", url).toString();
   if (!validCode(code) || !env.TABLE) return Response.redirect(home, 302);
 

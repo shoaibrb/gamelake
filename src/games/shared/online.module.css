@@ -428,3 +428,111 @@
 .card {
   position: relative;
 }
+
+/* ---- table codes: typed in to join, shown big while waiting ------------------------------------ */
+.codeForm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.codeInput {
+  width: 100%;
+  max-width: 260px;
+  min-height: 60px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--ink);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font: 800 28px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.codeInput::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.45;
+}
+.codeInput:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--ripple), var(--focus-ring);
+}
+.codeHelp {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.codeJoin {
+  width: 100%;
+  max-width: 260px;
+}
+.codeJoin:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+.codeBox {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.codeText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.codeText small {
+  color: var(--ink-muted);
+  font: 700 12px var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.codeText b {
+  font: 800 30px/1.15 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  user-select: all;
+}
+.codeCopy {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  box-shadow: inset 0 0 0 2px var(--line);
+  cursor: pointer;
+}
+.codeCopy:active {
+  transform: translateY(2px);
+}
+@media (max-width: 480px) {
+  .choice {
+    min-height: 56px;
+    padding: 8px 12px;
+  }
+  .codeText b {
+    font-size: 26px;
+  }
+}
+.cardMascot {
+  display: contents;
+}
+/* phones: Hop already sits above the board, and the card needs the room for the code */
+@media (max-width: 480px) {
+  .cardMascot {
+    display: none;
+  }
+}

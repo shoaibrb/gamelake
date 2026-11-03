@@ -154,3 +154,11 @@ export function newCode(): string {
   return Array.from(b, (x) => CODE_CHARS[x % CODE_CHARS.length]).join("");
 }
 export const validCode = (c: string) => /^[A-HJ-NP-Z2-9]{6}$/.test(c);
+
+/**
+ * A code as someone typed it ("k7q m2x", "K7Q-M2X") → "K7QM2X". Codes never use 0, O, 1, I or L,
+ * so a code with one of those fails validCode and gets a friendly "check the code" message.
+ */
+export const cleanCode = (input: string) => input.toUpperCase().replace(/[^A-Z0-9]/g, "");
+/** "K7QM2X" → "K7Q M2X": easier to read out loud and to copy by eye. */
+export const showCode = (c: string) => (c.length === 6 ? `${c.slice(0, 3)} ${c.slice(3)}` : c);

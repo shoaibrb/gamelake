@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
 import { TodayStrip } from "./TodayStrip";
+import { JoinWithCode } from "./JoinWithCode";
 import { dailyItems } from "@/lib/dailyItems";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { DAILY_IDS } from "@/games/shared/dailies";
@@ -166,6 +167,8 @@ export function HomeView({ locale }: { locale: Locale }) {
             </div>
           </Link>
         </section>
+
+        <JoinWithCode locale={locale} />
 
         <section className={s.section} aria-labelledby="cats-title">
           <div className={s.sectionHead}>

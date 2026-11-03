@@ -216,9 +216,12 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   /** A private table for friends; `size` seats for games that allow more than two. */
   const invite = useCallback((size?: number) => sitDown("new", size), [sitDown]);
 
-  /** Open a table from an invite link (?table=CODE). Returns false if the code isn't for this game. */
+  /**
+   * Open a table from an invite link (?table=CODE) or a typed code. Returns false if the code isn't for
+   * this game; with `anyGame` (a typed code) it instead goes to that code's game through /t/<code>.
+   */
   const join = useCallback(
-    async (c: string) => {
+    async (c: string, opts?: { anyGame?: boolean }) => {
       if (!validCode(c)) return false;
       setProblem(null);
       setPhase("joining");
@@ -230,12 +233,22 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           return false;
         }
         if (info.game !== game) {
+          if (opts?.anyGame) {
+            window.location.assign(`/t/${c}`);
+            return true;
+          }
           setPhase("idle");
           return false;
         }
         await ensureSession();
         quick.current = false;
         connect(c);
+        // a typed code: keep it in the address too, so a refresh comes back to the same table
+        const u = new URL(window.location.href);
+        if (u.searchParams.get("table") !== c) {
+          u.searchParams.set("table", c);
+          window.history.replaceState(null, "", u.toString());
+        }
         return true;
       } catch {
         setProblem("unavailable");
@@ -278,6 +291,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     waitLeft,
     isQuick: quick.current,
     inviteUrl,
+    /** The table's code, to read out or type in instead of sending the link. */
+    code,
     quickMatch,
     invite,
     join,

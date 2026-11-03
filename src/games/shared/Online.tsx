@@ -5,7 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { Mascot } from "./Mascot";
 import { fmtTime, onlineStrings } from "./onlineStrings";
-import { metaOf, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
+import { cleanCode, metaOf, showCode, validCode, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 
@@ -30,8 +30,12 @@ export function useTick(on: boolean, ms = 250) {
 export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale: Locale; game: TableGame }) {
   const t = onlineStrings[locale];
   const meta = metaOf(game);
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<"link" | "code" | null>(null);
   const [picking, setPicking] = useState(false);
+  /** Typing in a friend's table code. */
+  const [entering, setEntering] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [badCode, setBadCode] = useState(false);
   const { phase, problem, view } = table;
   if (phase === "live") return null;
   const race = meta.kind === "race";
@@ -47,15 +51,82 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <Mascot mood="happy" size={72} />
-          <h2 className={o.title}>{picking ? t.seatsTitle : title}</h2>
-          {!picking && intro && <p className={ms.endBody}>{intro}</p>}
-          {problem && (
+          {!entering && (
+            <span className={o.cardMascot}>
+              <Mascot mood="happy" size={72} />
+            </span>
+          )}
+          <h2 className={o.title}>{picking ? t.seatsTitle : entering ? t.codeTitle : title}</h2>
+          {!picking && !entering && intro && <p className={ms.endBody}>{intro}</p>}
+          {(problem || badCode) && (
             <p className={o.problem} role="alert">
-              {problem === "full" ? t.tableFull : problem === "gone" ? t.tableGone : t.unavailable}
+              {badCode
+                ? t.badCode
+                : problem === "full"
+                  ? t.tableFull
+                  : problem === "gone"
+                    ? entering
+                      ? t.codeGone
+                      : t.tableGone
+                    : t.unavailable}
             </p>
           )}
-          {picking ? (
+          {entering ? (
+            <form
+              className={o.codeForm}
+              onSubmit={(e) => {
+                e.preventDefault();
+                const c = cleanCode(typed);
+                table.setProblem(null);
+                if (!validCode(c)) {
+                  setBadCode(true);
+                  return;
+                }
+                setBadCode(false);
+                void table.join(c, { anyGame: true }).then((ok) => {
+                  if (ok) {
+                    setEntering(false);
+                    setTyped("");
+                  }
+                });
+              }}
+            >
+              <input
+                className={o.codeInput}
+                value={typed}
+                onChange={(e) => {
+                  setBadCode(false);
+                  // shown as "K7Q M2X" while typing; spaces and dashes are ignored
+                  const c = cleanCode(e.target.value).slice(0, 6);
+                  setTyped(showCode(c));
+                }}
+                placeholder="K7Q M2X"
+                aria-label={t.codeLabel}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                enterKeyHint="go"
+                maxLength={7}
+                autoFocus
+              />
+              <p className={o.codeHelp}>{t.codeHelp}</p>
+              <button type="submit" className={`${ms.play} ${o.codeJoin}`} disabled={cleanCode(typed).length !== 6}>
+                {t.join}
+              </button>
+              <button
+                type="button"
+                className={o.cancel}
+                onClick={() => {
+                  setEntering(false);
+                  setBadCode(false);
+                  table.setProblem(null);
+                }}
+              >
+                {t.cancel}
+              </button>
+            </form>
+          ) : picking ? (
             <>
               <div className={o.sizes}>
                 {Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k).map((n) => (
@@ -88,6 +159,20 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
                   <small>{t.playFriendBody}</small>
                 </span>
               </button>
+              <button
+                type="button"
+                className={o.choice}
+                onClick={() => {
+                  table.setProblem(null);
+                  setEntering(true);
+                }}
+              >
+                <span className={o.choiceIcon} aria-hidden="true">#</span>
+                <span>
+                  <b>{t.haveCode}</b>
+                  <small>{t.haveCodeBody}</small>
+                </span>
+              </button>
             </>
           )}
         </div>
@@ -95,13 +180,13 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
     );
 
   const friend = phase === "waiting" && !table.isQuick && table.inviteUrl;
-  const copy = async () => {
+  const copy = async (what: "link" | "code" = "link") => {
     try {
-      await navigator.clipboard.writeText(table.inviteUrl ?? "");
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText((what === "code" ? table.code : table.inviteUrl) ?? "");
+      setCopied(what);
+      setTimeout(() => setCopied(null), 1800);
     } catch {
-      /* clipboard blocked: the link is on screen to select */
+      /* clipboard blocked: the link and code are on screen to select */
     }
   };
   const share = async () => {
@@ -123,21 +208,35 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
   return (
     <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={friend ? t.inviteTitle : t.looking}>
       <div className={`${ms.card} ${o.card}`}>
-        <Mascot mood="think" size={72} />
+        <span className={friend ? o.cardMascot : undefined}>
+          <Mascot mood="think" size={72} />
+        </span>
         {friend ? (
           <>
             <h2 className={o.title}>{t.inviteTitle}</h2>
             <p className={ms.endBody}>{t.inviteBody}</p>
-            <input
-              className={o.link}
-              readOnly
-              value={table.inviteUrl ?? ""}
-              aria-label={t.inviteTitle}
-              onFocus={(e) => e.currentTarget.select()}
-            />
+            {table.code ? (
+              <div className={o.codeBox}>
+                <span className={o.codeText}>
+                  <small>{t.codeLabel}</small>
+                  <b aria-label={table.code.split("").join(" ")}>{showCode(table.code)}</b>
+                </span>
+                <button type="button" className={o.codeCopy} onClick={() => void copy("code")}>
+                  {copied === "code" ? t.copied : t.copyCode}
+                </button>
+              </div>
+            ) : (
+              <input
+                className={o.link}
+                readOnly
+                value={table.inviteUrl ?? ""}
+                aria-label={t.inviteTitle}
+                onFocus={(e) => e.currentTarget.select()}
+              />
+            )}
             <div className={ms.endActions}>
               <button type="button" className={ms.ghost} onClick={() => void copy()}>
-                {copied ? t.copied : t.copy}
+                {copied === "link" ? t.copied : t.copy}
               </button>
               <button type="button" className={ms.play} onClick={() => void share()}>
                 {t.share}

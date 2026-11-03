@@ -1,0 +1,153 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Locale } from "@/lib/i18n";
+import { cleanCode, showCode, validCode } from "@/games/shared/tableProtocol";
+import s from "./joinCode.module.css";
+
+const T: Record<Locale, { title: string; body: string; label: string; join: string; bad: string; gone: string; down: string }> = {
+  en: {
+    title: "Got a code from a friend?",
+    body: "Type it in to sit down at their table.",
+    label: "Table code",
+    join: "Join",
+    bad: "That doesn't look like a table code. Check it and try again.",
+    gone: "No open table has that code. Ask your friend for a new one.",
+    down: "Online play isn't available right now.",
+  },
+  es: {
+    title: "¿Te pasaron un código?",
+    body: "Escríbelo para sentarte en la mesa de tu amigo.",
+    label: "Código de la mesa",
+    join: "Unirme",
+    bad: "Eso no parece un código de mesa. Revísalo y vuelve a intentarlo.",
+    gone: "No hay ninguna mesa abierta con ese código. Pídele uno nuevo a tu amigo.",
+    down: "El juego en línea no está disponible ahora.",
+  },
+  pt: {
+    title: "Recebeu um código de um amigo?",
+    body: "Digite para sentar na mesa dele.",
+    label: "Código da mesa",
+    join: "Entrar",
+    bad: "Isso não parece um código de mesa. Confira e tente de novo.",
+    gone: "Nenhuma mesa aberta tem esse código. Peça um novo ao seu amigo.",
+    down: "O jogo online não está disponível agora.",
+  },
+  tr: {
+    title: "Arkadaşından bir kod mu aldın?",
+    body: "Masasına oturmak için kodu yaz.",
+    label: "Masa kodu",
+    join: "Katıl",
+    bad: "Bu bir masa koduna benzemiyor. Kontrol edip tekrar dene.",
+    gone: "Bu kodla açık bir masa yok. Arkadaşından yeni bir kod iste.",
+    down: "Çevrimiçi oyun şu an kullanılamıyor.",
+  },
+  fr: {
+    title: "Un ami vous a donné un code ?",
+    body: "Saisissez-le pour rejoindre sa table.",
+    label: "Code de la table",
+    join: "Rejoindre",
+    bad: "Ce n'est pas un code de table valide. Vérifiez-le et réessayez.",
+    gone: "Aucune table ouverte n'a ce code. Demandez-en un nouveau à votre ami.",
+    down: "Le jeu en ligne n'est pas disponible pour l'instant.",
+  },
+  de: {
+    title: "Code von einem Freund bekommen?",
+    body: "Gib ihn ein, um dich an seinen Tisch zu setzen.",
+    label: "Tischcode",
+    join: "Beitreten",
+    bad: "Das sieht nicht wie ein Tischcode aus. Prüf ihn und versuch es noch mal.",
+    gone: "Kein offener Tisch hat diesen Code. Frag nach einem neuen.",
+    down: "Online-Spiele sind gerade nicht verfügbar.",
+  },
+};
+
+/**
+ * "Got a code?" on the home page: someone who was told a table code (not sent the link) types it here
+ * and goes through /t/<code>, which opens the right game in the table's language.
+ */
+export function JoinWithCode({ locale }: { locale: Locale }) {
+  const t = T[locale];
+  const [online, setOnline] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let off = false;
+    // asked directly (not through useTable) so the home page doesn't load the account code
+    fetch("/rt/status", { cache: "no-store" })
+      .then((r) => (r.ok ? (r.json() as Promise<{ online?: boolean }>) : { online: false }))
+      .then((j) => !off && setOnline(!!j.online))
+      .catch(() => null);
+    return () => {
+      off = true;
+    };
+  }, []);
+  if (!online) return null;
+
+  const submit = async () => {
+    const c = cleanCode(typed);
+    if (!validCode(c)) {
+      setError(t.bad);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    try {
+      const info = (await fetch(`/rt/info/${c}`, { cache: "no-store" }).then((r) => r.json())) as { ok?: boolean };
+      if (!info.ok) {
+        setError(t.gone);
+        setBusy(false);
+        return;
+      }
+      window.location.assign(`/t/${c}`);
+    } catch {
+      setError(t.down);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section className={s.box} aria-labelledby="join-code-title">
+      <div className={s.text}>
+        <h2 id="join-code-title" className={s.title}>
+          {t.title}
+        </h2>
+        <p className={s.body}>{t.body}</p>
+      </div>
+      <form
+        className={s.form}
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
+        }}
+      >
+        <input
+          className={s.input}
+          value={typed}
+          onChange={(e) => {
+            setError(null);
+            setTyped(showCode(cleanCode(e.target.value).slice(0, 6)));
+          }}
+          placeholder="K7Q M2X"
+          aria-label={t.label}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="characters"
+          spellCheck={false}
+          enterKeyHint="go"
+          maxLength={7}
+        />
+        <button type="submit" className={s.button} disabled={busy || cleanCode(typed).length !== 6}>
+          {t.join}
+        </button>
+      </form>
+      {error && (
+        <p className={s.error} role="alert">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
