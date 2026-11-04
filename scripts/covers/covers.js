@@ -1449,6 +1449,35 @@ function spades() {
   return o;
 }
 
+/* ---------- Batak: hearts are trumps (the badge), a small heart cuts the Ace and King of clubs, your trumps fanned, the winning bid on a lily pad ---------- */
+function batak() {
+  let o = sh(200, 352, 168, 15, 0.3);
+  o += `<ellipse cx="200" cy="222" rx="178" ry="116" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="116" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // the trick: the King of clubs led, the Ace forced over it, and the 4 of hearts trumping both
+  const w = 56, h = 79;
+  o += `<g transform="rotate(-18 128 196)">${card(100, 156, w, h, "Kc", true)}</g>`;
+  o += `<g transform="rotate(-4 186 160)">${card(158, 118, w, h, "Ac", true)}</g>`;
+  // the cut: lime streaks trailing the trump as it lands
+  for (const [x, y, len] of [[262, 176, 44], [268, 196, 32], [256, 158, 28]])
+    o += `<path d="M${x} ${y} l${len} ${-len * 0.36}" stroke="${LIME}" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  o += sh(226, 270, 38, 7, 0.32);
+  o += `<g transform="rotate(14 226 206)">${card(194, 160, 64, 90, "4h", true)}</g>`;
+  // your trumps, fanned in the corner
+  ["Qh", "Kh", "Ah"].forEach((c, i) => {
+    o += `<g transform="rotate(${(i - 1) * 17} 330 400)">${card(306, 262, 48, 68, c, true)}</g>`;
+  });
+  // the trump badge, as in the game: hearts are trumps
+  o += slab(36, 40, 92, 92, 22, CREAM, CREAM_D, 7);
+  o += suitAt("h", 50, 54, 64);
+  o += `<circle cx="116" cy="50" r="15" fill="${LIME}"/><path d="M109 50 l5 5 l9 -10" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // the winning bid on a lily pad
+  const cx = 82, cy = 300;
+  o += `<ellipse cx="${cx}" cy="${cy + 5}" rx="34" ry="25" fill="#1F5A0A"/><ellipse cx="${cx}" cy="${cy}" rx="34" ry="25" fill="#9BE36B"/>`;
+  o += `<path d="M${cx - 6} ${cy - 25} L${cx + 6} ${cy - 25} L${cx} ${cy - 10}Z" fill="#1D7A55"/>` + T(cx, cy + 3, "7", 30, INK);
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -1581,6 +1610,7 @@ const COVERS = {
   pyramid,
   belote,
   chinesecheckers,
+  batak,
 };
 
 const q = new URLSearchParams(location.search);

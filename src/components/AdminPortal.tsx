@@ -1335,6 +1335,7 @@ const LOGO_SPOTS: Record<string, string> = {
   hearts: "faintly in the middle of the table",
   spades: "faintly in the middle of the table",
   belote: "faintly in the middle of the table, under the trick and the turned card",
+  batak: "faintly in the middle of the table",
   pyramid: "faintly behind the pyramid",
   chinesecheckers: "faintly in the middle of the star",
 };

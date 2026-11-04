@@ -446,6 +446,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Sternhalma kostenlos spielen: Spring mit deinen Murmeln über den Stern, gegen Hops und seine Teichfreunde oder online mit 2 bis 6 Freunden. Ohne Anmeldung.",
     },
   },
+  batak: {
+    en: {
+      title: "Batak Card Game: Play Free Online",
+      description: "Play Batak free online, the Turkish trick-taking game: bid in the auction, name trumps and make your tricks. Partners Batak too, Easy to Hard and online tables.",
+    },
+    es: {
+      title: "Batak online gratis: juego de cartas turco",
+      description: "Juega a Batak gratis, el juego de bazas turco: puja en la subasta, elige el triunfo y cumple tu contrato. Por parejas, de fácil a difícil y mesas online.",
+    },
+    pt: {
+      title: "Batak online grátis: jogo de cartas turco",
+      description: "Jogue Batak grátis, o jogo de vazas turco: dê seu lance no leilão, escolha o trunfo e cumpra o contrato. Em duplas, do fácil ao difícil e mesas online.",
+    },
+    tr: {
+      title: "Batak Oyna: Ücretsiz İhaleli ve Eşli Batak",
+      description: "Batak oyna, ücretsiz ve indirmeden: ihaleye gir, kozu seç, sözünü tut, batma! İhaleli ve Eşli Batak, kolaydan zora, günlük el ve arkadaşlarla online masa.",
+    },
+    fr: {
+      title: "Batak en ligne gratuit : jeu de cartes turc",
+      description: "Jouez au Batak gratuitement, le jeu de plis turc : enchérissez, choisissez l'atout et réussissez votre contrat. En équipe aussi, du facile au difficile.",
+    },
+    de: {
+      title: "Batak online spielen: türkisches Kartenspiel",
+      description: "Batak kostenlos spielen, das türkische Stichspiel: reizen, Trumpf bestimmen und dein Gebot schaffen. Auch zu zweit, leicht bis schwer und Online-Tische.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

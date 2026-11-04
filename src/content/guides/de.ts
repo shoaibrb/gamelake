@@ -1044,6 +1044,37 @@ const de: GuideSet = {
         ["Ist Sternhalma kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },
+    batak: {
+      intro:
+        "Spiel Batak kostenlos online, das beliebteste Stichspiel der Türkei, gegen Hops den Frosch und seine Teichfreunde Shelly und Pip. Gewinne das Reizen, bestimme Trumpf und mach mindestens so viele Stiche, wie du geboten hast, sonst fällst du durch und verlierst dein Gebot. Spiel Batak mit Reizen (İhaleli Batak, jeder für sich) oder Batak zu zweit (Eşli Batak) mit Hops, wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel online mit bis zu drei Freunden. Wer Spades oder Whist kennt, fühlt sich sofort zu Hause.",
+      howTo: [
+        "Jeder bekommt 13 Karten. Gespielt wird nach rechts (gegen den Uhrzeigersinn), wie in der Türkei, und der Spieler rechts vom Geber bietet zuerst.",
+        "Das Reizen: Sag an, wie viele Stiche du machst, mehr als das letzte Gebot, oder passe. Gebote beginnen bei 4 (zu zweit bei 7) und gehen bis 13. Wer passt, ist raus; passen alle anderen, muss der Geber es mit 4 nehmen.",
+        "Wer am höchsten bietet, bestimmt die Trumpffarbe und spielt zum ersten Stich aus. Trumpf darf erst ausgespielt werden, wenn schon einer gefallen ist, außer du hast nur noch Trümpfe.",
+        "Bediene die ausgespielte Farbe und geh über die höchste Karte dieser Farbe auf dem Tisch, wenn du kannst. Ohne die Farbe musst du stechen, wenn möglich übertrumpfen. Hast du beides nicht, spiel eine beliebige Karte.",
+        "Den Stich gewinnt der höchste Trumpf, sonst die höchste Karte der ausgespielten Farbe. Jeder Stich zählt 1 Punkt. Wer das Spiel hat und sein Gebot schafft, schreibt alle Stiche; wer es nicht schafft, fällt durch und verliert das Gebot. Die anderen schreiben ihre Stiche.",
+        "Ein Spiel hat 3, 5 oder 10 Runden (zu Beginn 5). Die höchste Summe gewinnt; bei Gleichstand an der Spitze gibt es eine Runde mehr.",
+      ],
+      tips: [
+        "Zähl Stiche mit deiner besten Farbe als Trumpf: Asse, Könige mit Ass daneben, die hohen Trümpfe und einen mehr für jeden Trumpf ab dem sechsten. Biete nur, was du zählen kannst.",
+        "Das Spiel zu gewinnen ist viel wert: Du bestimmst Trumpf und spielst aus. Aber Durchfallen kostet das ganze Gebot; mit einem mittleren Blatt lass andere spielen und sammle deine Stiche.",
+        "Hast du das Spiel, zieh früh Trümpfe: Sobald Trumpf gefallen ist, spiel deine hohen Trümpfe aus, bis die anderen keine mehr haben. Dann sind deine Asse und deine lange Farbe sicher.",
+        "Nutze den Überstechzwang: Spiel eine kleine Karte aus, und alle, die die Farbe haben, müssen höher gehen, sodass ihre Könige und Damen früh fallen.",
+        "Achte darauf, wer nicht höher kann: Wer mit einer kleinen Karte bedient, hat gezeigt, dass er in dieser Farbe nichts Höheres hat.",
+        "Kurz in einer Farbe? Ist sie weg, musst du stechen, und deine kleinen Trümpfe machen Stiche.",
+        "Am Lernen? Tippe auf Zeig's mir: Hops schlägt das Gebot, den Trumpf oder die Karte vor und sagt in einem Satz, warum. Spiele mit Hilfe zählen als Übung, nicht als Sieg.",
+        "Schalte den Klassik-Look ein für einen grünen Filztisch mit weißen Karten.",
+      ],
+      faq: [
+        ["Wie spielt man Batak?", "Vier Spieler bekommen je 13 Karten und bieten, wie viele Stiche sie machen. Wer am höchsten bietet, bestimmt Trumpf und spielt aus. Man muss bedienen und über die Karte auf dem Tisch gehen, wenn man kann, und stechen, wenn man die Farbe nicht hat. Der Spielmacher schreibt seine Stiche, wenn er sein Gebot schafft, sonst verliert er das Gebot; die anderen schreiben ihre Stiche."],
+        ["Was ist İhaleli Batak?", "Das ist Batak mit Reizen, die beliebteste Variante in der Türkei: Man bietet um das Recht, Trumpf zu bestimmen, und jeder spielt für sich. Auf GameLake beginnen die Gebote bei 4, dem üblichen Online-Minimum."],
+        ["Muss man bei Batak höher spielen?", "Ja. Hast du die ausgespielte Farbe, musst du über die höchste Karte dieser Farbe auf dem Tisch gehen, wenn du kannst. Ohne die Farbe musst du stechen, und übertrumpfen, wenn schon ein Trumpf liegt und du ihn schlagen kannst."],
+        ["Wann darf man Trumpf ausspielen?", "Erst wenn in einem früheren Stich schon ein Trumpf gefallen ist, oder wenn du nur noch Trümpfe hast."],
+        ["Was ist Batak zu zweit?", "Das ist Eşli Batak: du und Hops, einander gegenüber, gegen Shelly und Pip. Eure Stiche zählen zusammen, auch für den Vertrag, und Gebote beginnen bei 7."],
+        ["Kann ich Batak online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, wähle 2, 3 oder 4 Spieler und schick den Link. Hops' Teichfreunde besetzen freie Plätze, und der Tisch prüft jedes Gebot und jede Karte."],
+        ["Was ist das Tagesblatt?", "Jeden Tag bekommen alle dieselben Karten für eine Runde Batak mit Reizen. Par ist, was Hops auf deinem Platz schafft; erreiche mindestens so viel, um Par zu schlagen."],
+      ],
+    },
   },
 };
 

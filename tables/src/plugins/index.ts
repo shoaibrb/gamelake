@@ -31,6 +31,7 @@ import { hearts } from "./hearts";
 import { spades } from "./spades";
 import { belote } from "./belote";
 import { chinesecheckers } from "./chinesecheckers";
+import { batak } from "./batak";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -63,4 +64,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   spades,
   belote,
   chinesecheckers,
+  batak,
 };

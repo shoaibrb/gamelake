@@ -40,7 +40,8 @@ export type GameArt =
   | "spades"
   | "belote"
   | "pyramid"
-  | "chinesecheckers";
+  | "chinesecheckers"
+  | "batak";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -65,6 +66,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pyramid",
   "belote",
   "chinesecheckers",
+  "batak",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -763,6 +765,22 @@ export const games: Game[] = [
       tr: "Fransa'nın en sevilen kart oyunu: Hops'la kozu al, rakipleri yen.",
       fr: "La belote classique : prenez l'atout avec Hops, belote et rebelote !",
       de: "Frankreichs liebstes Kartenspiel: Trumpf nehmen mit Hops als Partner.",
+    },
+  },
+  {
+    id: "batak",
+    art: "batak",
+    category: "cards",
+    daily: true,
+    name: { en: "Batak", es: "Batak", pt: "Batak", tr: "Batak", fr: "Batak", de: "Batak" },
+    slug: { en: "batak", es: "batak", pt: "batak", tr: "batak", fr: "batak", de: "batak" },
+    blurb: {
+      en: "Win the auction, name trumps and take your tricks.",
+      es: "Gana la subasta, elige el triunfo y haz tus bazas.",
+      pt: "Ganhe o leilão, escolha o trunfo e faça suas vazas.",
+      tr: "İhaleyi al, kozu seç, sözünü tut.",
+      fr: "Remportez l'enchère, choisissez l'atout et faites vos plis.",
+      de: "Gewinne das Reizen, bestimme Trumpf und hol deine Stiche.",
     },
   },
 ];

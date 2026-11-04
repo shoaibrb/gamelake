@@ -1044,6 +1044,38 @@ const tr: GuideSet = {
         ["Çin daması ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
+    batak: {
+      intro:
+        "Batak oyna: Türkiye'nin en sevilen iskambil oyunlarından biri, ücretsiz ve indirmeden. Kurbağa Hops ve göletteki arkadaşları Shelly ve Pip'e karşı ihaleye gir, kozu seç ve söylediğin kadar el al; alamazsan batarsın! İhaleli Batak (herkes kendine) ya da Hops'la Eşli Batak oyna, Kolay, Orta veya Zor seç, günün dağıtımını dene ya da arkadaşlarınla online Batak oyna.",
+      howTo: [
+        "Herkese 13 kart dağıtılır. Oyun sağa doğru (saat yönünün tersine) döner; ihaleye dağıtanın sağındaki oyuncu başlar.",
+        "İhale: kaç el alacağını söyle, son sözden yüksek olmalı, ya da pas de. İhale en az 4'ten (Eşli Batak'ta 7'den) başlar, en çok 13 olur. Pas diyen ihaleden çıkar; herkes pas derse dağıtan ihaleyi 4'ten almak zorundadır.",
+        "İhaleyi alan kozu söyler ve ilk kartı atar. Koz kırılmadan, yani bir koz oynanmadan koz açılmaz; elinde sadece koz kaldıysa açabilirsin.",
+        "Yerdeki türden atmak zorundasın ve elinde varsa yerdeki en büyük karttan büyüğünü atmalısın (yükseltme zorunlu). O tür yoksa koz atarsın, yerde koz varsa elinde büyüğü varsa onu geçersin. İkisi de yoksa istediğin kartı atarsın.",
+        "Eli en büyük koz alır; koz yoksa yerdeki türün en büyüğü. Her el 1 puandır. İhaleyi alan sözünü tutarsa aldığı bütün elleri yazar, tutamazsa batar ve ihale kadar puan kaybeder. Diğerleri aldıkları elleri yazar.",
+        "Oyun 3, 5 ya da 10 tur sürer (başlangıçta 5). En çok puanı olan kazanır; zirvede eşitlik varsa bir tur daha oynanır.",
+      ],
+      tips: [
+        "En iyi türün koz olursa kaç el alacağını say: aslar, yanında as olan papazlar, büyük kozlar ve beşten fazla her koz için bir el daha. Sadece sayabildiğin kadarını söyle.",
+        "İhaleyi almak avantajlıdır: kozu sen seçer, ilk kartı sen atarsın. Ama batmak bütün ihaleye mal olur; orta bir elle ihaleyi başkasına bırak, kendi ellerini topla.",
+        "İhale sendeyse kozu erken çek: koz kırılınca büyük kozlarınla başla, ötekilerin kozu bitsin. Sonra asların ve uzun türün güvende olur.",
+        "Yükseltme kuralını kullan: küçük bir kartla başla; o türü olan herkes büyüğünü atmak zorunda, papazlar ve kızlar erken düşer.",
+        "Kimin yükseltemediğine dikkat et: küçük kart atan oyuncunun o türde daha büyüğü yok demektir.",
+        "Bir türde kısa mısın? O tür bitince koz atmak zorunda kalırsın, küçük kozların da el alır.",
+        "Öğreniyor musun? Öğret'e bas: Hops ihaleyi, kozu ya da atılacak kartı önerir ve tek cümleyle nedenini söyler. Yardımlı oyunlar alıştırma sayılır, galibiyete yazılmaz.",
+        "Yeşil çuha masa ve beyaz kartlar için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Batak nasıl oynanır?", "Dört oyuncuya 13'er kart dağıtılır ve herkes kaç el alacağını söyler. İhaleyi alan kozu seçer ve ilk kartı atar. Yerdeki türden atmak ve yerdekini geçmek zorundasın; o tür yoksa koz atarsın. Sözünü tutan aldığı elleri yazar, tutamayan batar ve ihale kadar puan kaybeder; diğerleri aldıkları elleri yazar."],
+        ["İhaleli Batak'ta ihale en az kaç?", "GameLake'te ihale en az 4'tür; online Batak'ta en yaygın kural budur. Eşli Batak'ta en az 7'dir. Herkes pas derse dağıtan ihaleyi en az 4'ten almak zorundadır."],
+        ["Batak'ta batmak ne demek?", "İhaleyi alan oyuncu söylediği kadar el alamazsa batar: ihale kadar puan eksi yazılır. Örneğin 6 deyip 5 el alan oyuncu 6 puan kaybeder."],
+        ["Batak'ta büyük atmak zorunlu mu?", "Evet. Yerdeki türden kartın varsa ve yerdeki en büyük karttan büyüğü elindeyse onu atmak zorundasın. O tür yoksa koz atmalısın; yerde koz varsa ve geçebiliyorsan üstüne çıkmalısın."],
+        ["Koz ne zaman açılır?", "Önceki ellerden birinde koz oynandıktan sonra (koz kırılınca) ya da elinde sadece koz kaldığında."],
+        ["Eşli Batak nasıl oynanır?", "Sen ve karşındaki Hops, Shelly ve Pip'e karşı oynarsınız. İki eşin aldığı eller birlikte sayılır, ihale de takımındır; ihale en az 7'den başlar."],
+        ["Arkadaşlarımla online Batak oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 kişi seç ve bağlantıyı gönder. Boş koltuklara Hops'un gölet arkadaşları oturur, masa her ihaleyi ve kartı kontrol eder. Hızlı eşleşme sana başka bir oyuncu bulur."],
+        ["Günün dağıtımı nedir?", "Her gün herkes aynı kartlarla tek tur İhaleli Batak oynar. Par, Hops'un senin yerinde oynayınca aldığı puandır; en az o kadar puan yaparsan parı geçersin."],
+      ],
+    },
   },
 };
 

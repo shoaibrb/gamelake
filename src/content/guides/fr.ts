@@ -1044,6 +1044,37 @@ const fr: GuideSet = {
         ["Les dames chinoises sont-elles gratuites ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous la quittez en cours de route."],
       ],
     },
+    batak: {
+      intro:
+        "Jouez au Batak gratuitement en ligne, le jeu de plis préféré des Turcs, contre Hops la grenouille et ses amis de la mare Shelly et Pip. Remportez l'enchère, choisissez l'atout et faites au moins autant de plis que votre annonce, sinon vous chutez et perdez votre enchère. Jouez le Batak aux enchères (İhaleli Batak, chacun pour soi) ou le Batak en équipe (Eşli Batak) avec Hops, en Facile, Moyen ou Difficile, tentez la donne du jour ou jouez en ligne avec jusqu'à trois amis. Si vous connaissez le Spades ou le whist, vous serez en terrain connu.",
+      howTo: [
+        "Chacun reçoit 13 cartes. On joue vers la droite (dans le sens inverse des aiguilles d'une montre), comme en Turquie, et le joueur à droite du donneur parle en premier.",
+        "L'enchère : annoncez combien de plis vous ferez, plus que la dernière annonce, ou passez. Les enchères commencent à 4 (7 en équipe) et vont jusqu'à 13. Qui passe est hors jeu ; si tout le monde passe, le donneur doit prendre à 4.",
+        "Le plus offrant choisit la couleur d'atout et entame le premier pli. On ne peut pas entamer atout tant qu'aucun atout n'a été joué, sauf si vous n'avez plus que des atouts.",
+        "Fournissez la couleur demandée et jouez plus fort que la plus haute carte de cette couleur sur la table si vous pouvez. Sans la couleur, vous devez couper, en surcoupant si possible. Sans l'une ni l'autre, jouez n'importe quelle carte.",
+        "Le plus haut atout remporte le pli, sinon la plus haute carte de la couleur demandée. Chaque pli vaut 1 point. Le preneur qui réussit marque tous ses plis ; s'il chute, il perd son enchère. Les autres marquent leurs plis.",
+        "Une partie dure 3, 5 ou 10 donnes (5 pour commencer). Le plus haut total gagne ; en cas d'égalité en tête, on joue une donne de plus.",
+      ],
+      tips: [
+        "Comptez vos plis avec votre meilleure couleur à l'atout : les as, les rois accompagnés de leur as, les gros atouts et un pli de plus par atout au-delà du cinquième. N'annoncez que ce que vous pouvez compter.",
+        "Remporter l'enchère vaut cher : vous choisissez l'atout et vous entamez. Mais une chute coûte toute l'enchère ; avec une main moyenne, laissez un autre prendre et ramassez vos plis.",
+        "Preneur, faites tomber les atouts tôt : une fois l'atout ouvert, entamez vos gros atouts jusqu'à ce que les autres n'en aient plus. Vos as et votre longue couleur seront à l'abri.",
+        "Profitez de l'obligation de monter : entamez une petite carte et tous ceux qui ont la couleur doivent jouer plus fort, leurs rois et dames tombent tôt.",
+        "Repérez qui ne peut pas monter : un joueur qui fournit une petite carte a montré qu'il n'a rien de plus fort dans cette couleur.",
+        "Court dans une couleur ? Une fois vide, vous devrez couper, et vos petits atouts feront des plis.",
+        "Vous apprenez ? Touchez Apprends-moi : Hops propose l'enchère, l'atout ou la carte à jouer et explique pourquoi en une ligne. Les parties aidées comptent comme entraînement, pas comme victoires.",
+        "Activez le look classique pour un tapis vert et des cartes blanches.",
+      ],
+      faq: [
+        ["Comment jouer au Batak ?", "Quatre joueurs reçoivent 13 cartes et annoncent combien de plis ils feront. Le plus offrant choisit l'atout et entame. Il faut fournir et monter sur la carte posée si on peut, et couper quand on n'a plus la couleur. Le preneur marque ses plis s'il réussit et perd son enchère s'il chute ; les autres marquent leurs plis."],
+        ["Qu'est-ce que l'İhaleli Batak ?", "C'est le Batak aux enchères, la version la plus jouée en Turquie : on enchérit pour avoir le droit de choisir l'atout et chacun joue pour soi. Sur GameLake, les enchères commencent à 4, le minimum le plus courant en ligne."],
+        ["Faut-il monter au Batak ?", "Oui. Si vous avez la couleur demandée, vous devez jouer plus fort que la plus haute carte de cette couleur sur la table quand vous le pouvez. Sans la couleur, vous devez couper, et surcouper si un atout est déjà posé et que vous pouvez le battre."],
+        ["Quand peut-on entamer atout ?", "Seulement quand un atout a déjà été joué lors d'un pli précédent (l'atout est ouvert), ou quand vous n'avez plus que des atouts."],
+        ["Qu'est-ce que le Batak en équipe ?", "C'est l'Eşli Batak : vous et Hops, face à face, contre Shelly et Pip. Les plis de l'équipe comptent ensemble, contrat compris, et les enchères commencent à 7."],
+        ["Peut-on jouer au Batak en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, choisissez 2, 3 ou 4 joueurs et envoyez le lien. Les amis de la mare de Hops prennent les places libres et la table vérifie chaque enchère et chaque carte."],
+        ["Qu'est-ce que la donne du jour ?", "Chaque jour, tout le monde reçoit les mêmes cartes pour une donne de Batak aux enchères. Le par est le score de Hops à votre place ; atteignez-le pour le battre."],
+      ],
+    },
   },
 };
 

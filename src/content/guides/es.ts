@@ -1045,6 +1045,37 @@ const es: GuideSet = {
         ["¿Las damas chinas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si la dejas a medias."],
       ],
     },
+    batak: {
+      intro:
+        "Juega a Batak gratis online, el juego de bazas favorito de Turquía, contra la rana Hops y sus amigos del estanque Shelly y Pip. Gana la subasta, elige el triunfo y haz al menos las bazas que pujaste, o te hundes y pierdes tu puja. Juega Batak con subasta (İhaleli Batak, cada uno para sí) o Batak por parejas (Eşli Batak) con Hops, elige Fácil, Medio o Difícil, prueba el reparto diario o juega online con hasta tres amigos. Si conoces el Spades o el Whist, te sentirás como en casa.",
+      howTo: [
+        "Cada jugador recibe 13 cartas. Se juega hacia la derecha (en sentido antihorario), como en Turquía, y empieza a pujar quien está a la derecha del que reparte.",
+        "La subasta: puja cuántas bazas harás, más que la última puja, o pasa. Las pujas empiezan en 4 (7 por parejas) y llegan a 13. Quien pasa queda fuera; si todos pasan, quien reparte tiene que quedársela con 4.",
+        "Quien puja más alto elige el palo de triunfo y sale en la primera baza. No se puede salir con triunfo hasta que se haya jugado uno, salvo que solo te queden triunfos.",
+        "Sigue el palo que salió y juega más alto que la carta más alta de ese palo en la mesa si puedes. Sin ese palo tienes que fallar con triunfo, montando si puedes. Sin ninguno, juega cualquier carta.",
+        "Gana la baza el triunfo más alto o, si no hay, la carta más alta del palo de salida. Cada baza vale 1 punto. Quien ganó la subasta y cumple suma todas sus bazas; si no cumple, pierde su puja. Los demás suman sus bazas.",
+        "Una partida dura 3, 5 o 10 manos (5 al empezar). Gana el total más alto; si hay empate arriba, se juega una mano más.",
+      ],
+      tips: [
+        "Cuenta bazas con tu mejor palo de triunfo: ases, reyes con su as, los triunfos altos y una más por cada triunfo a partir del sexto. Puja solo lo que puedas contar.",
+        "Ganar la subasta vale mucho: eliges el triunfo y sales tú. Pero un contrato fallido cuesta toda la puja, así que con una mano regular deja que otro puje y suma tus bazas.",
+        "Si tienes la puja, saca triunfos pronto: cuando se rompa el triunfo, sal con tus triunfos altos hasta que los demás no tengan. Así tus ases y tu palo largo quedan a salvo.",
+        "Aprovecha la regla de subir: sal con una carta baja y todos los que tengan el palo deberán jugar más alto, así caen pronto sus reyes y damas.",
+        "Fíjate en quién no puede subir: quien sigue con una carta baja ha mostrado que no tiene nada más alto en ese palo.",
+        "¿Corto en un palo? Cuando se acabe tendrás que fallar, y tus triunfos pequeños harán bazas.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops sugiere la puja, el triunfo o la carta y explica por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
+        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Batak?", "Cuatro jugadores reciben 13 cartas y pujan cuántas bazas harán. Quien puja más alto elige el triunfo y sale. Hay que seguir el palo y superar la carta de la mesa si se puede, y fallar con triunfo si no tienes el palo. Quien ganó la subasta suma sus bazas si cumple y pierde la puja si no; los demás suman sus bazas."],
+        ["¿Qué es el İhaleli Batak?", "Es el Batak con subasta, la forma más popular en Turquía: se puja por el derecho a elegir el triunfo y cada uno juega para sí. En GameLake las pujas empiezan en 4, el mínimo habitual online."],
+        ["¿Hay que jugar una carta más alta en el Batak?", "Sí. Si tienes el palo de salida, debes jugar más alto que la carta más alta de ese palo en la mesa cuando puedas. Si no lo tienes, debes fallar con triunfo, y montar si ya hay un triunfo y puedes superarlo."],
+        ["¿Cuándo se puede salir con triunfo?", "Solo cuando ya se ha jugado un triunfo en una baza anterior (el triunfo está roto) o cuando solo te quedan triunfos."],
+        ["¿Qué es el Batak por parejas?", "Es el Eşli Batak: tú y Hops, sentados frente a frente, contra Shelly y Pip. Vuestras bazas cuentan juntas, también para el contrato, y las pujas empiezan en 7."],
+        ["¿Puedo jugar al Batak online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Los amigos del estanque de Hops ocupan los asientos libres y la mesa comprueba cada puja y cada carta."],
+        ["¿Qué es el reparto diario?", "Cada día todos reciben las mismas cartas para una mano de Batak con subasta. El par es lo que suma Hops jugando en tu sitio; llega a esa cifra para superarlo."],
+      ],
+    },
   },
 };
 

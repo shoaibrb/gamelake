@@ -1044,6 +1044,37 @@ const pt: GuideSet = {
         ["As damas chinesas são grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
       ],
     },
+    batak: {
+      intro:
+        "Jogue Batak grátis online, o jogo de vazas favorito da Turquia, contra o sapo Hops e seus amigos da lagoa Shelly e Pip. Ganhe o leilão, escolha o trunfo e faça pelo menos as vazas do seu lance, ou você afunda e perde o lance. Jogue Batak com leilão (İhaleli Batak, cada um por si) ou Batak em duplas (Eşli Batak) com o Hops, escolha Fácil, Médio ou Difícil, tente a mão do dia ou jogue online com até três amigos. Quem conhece Spades ou Whist se sente em casa.",
+      howTo: [
+        "Cada jogador recebe 13 cartas. O jogo segue para a direita (sentido anti-horário), como na Turquia, e quem está à direita de quem deu as cartas fala primeiro.",
+        "O leilão: diga quantas vazas vai fazer, mais que o último lance, ou passe. Os lances começam em 4 (7 em duplas) e vão até 13. Quem passa sai do leilão; se todos passarem, quem deu as cartas tem que ficar com ele em 4.",
+        "Quem dá o maior lance escolhe o naipe de trunfo e sai na primeira vaza. Não se pode sair de trunfo até que um tenha sido jogado, a não ser que você só tenha trunfos.",
+        "Siga o naipe que saiu e jogue mais alto que a maior carta desse naipe na mesa, se puder. Sem o naipe, você tem que trunfar, sobretrunfando se puder. Sem nenhum dos dois, jogue qualquer carta.",
+        "Ganha a vaza o maior trunfo ou, sem trunfo, a maior carta do naipe de saída. Cada vaza vale 1 ponto. Quem ganhou o leilão e cumpre marca todas as vazas; se não cumpre, perde o lance. Os outros marcam suas vazas.",
+        "Uma partida tem 3, 5 ou 10 mãos (5 para começar). Vence o maior total; empate no topo joga mais uma mão.",
+      ],
+      tips: [
+        "Conte vazas com seu melhor naipe de trunfo: ases, reis com o ás ao lado, os trunfos altos e mais uma para cada trunfo além do quinto. Dê só o lance que você consegue contar.",
+        "Ganhar o leilão vale muito: você escolhe o trunfo e sai. Mas um contrato perdido custa o lance inteiro; com uma mão média, deixe outro levar e faça suas vazas.",
+        "Com o lance, puxe trunfos cedo: quando o trunfo quebrar, saia com seus trunfos altos até os outros ficarem sem. Assim seus ases e o naipe longo ficam seguros.",
+        "Use a regra de subir: saia com uma carta baixa e todos que têm o naipe precisam jogar mais alto, então reis e damas caem cedo.",
+        "Repare em quem não consegue subir: quem segue com uma carta baixa mostrou que não tem nada maior naquele naipe.",
+        "Curto num naipe? Quando ele acabar você terá que trunfar, e seus trunfos pequenos fazem vazas.",
+        "Aprendendo? Toque em Me ensina: o Hops sugere o lance, o trunfo ou a carta e diz por quê numa linha. Partidas com ajuda são treino e não contam como vitória.",
+        "Ative o visual clássico para jogar num feltro verde com cartas brancas.",
+      ],
+      faq: [
+        ["Como se joga Batak?", "Quatro jogadores recebem 13 cartas e dizem quantas vazas vão fazer. Quem dá o maior lance escolhe o trunfo e sai. É preciso seguir o naipe e superar a carta da mesa se puder, e trunfar quando faltar o naipe. Quem ganhou o leilão marca suas vazas se cumprir e perde o lance se não; os outros marcam suas vazas."],
+        ["O que é İhaleli Batak?", "É o Batak com leilão, o jeito mais popular na Turquia: os jogadores disputam o direito de escolher o trunfo e cada um joga por si. No GameLake os lances começam em 4, o mínimo mais comum online."],
+        ["É obrigatório jogar uma carta maior no Batak?", "Sim. Se você tem o naipe de saída, precisa jogar mais alto que a maior carta desse naipe na mesa quando puder. Sem o naipe, precisa trunfar, e sobretrunfar se já houver um trunfo que você consiga superar."],
+        ["Quando se pode sair de trunfo?", "Só depois que um trunfo foi jogado numa vaza anterior (o trunfo quebrou) ou quando você só tem trunfos."],
+        ["O que é Batak em duplas?", "É o Eşli Batak: você e o Hops, frente a frente, contra Shelly e Pip. As vazas da dupla contam juntas, também para o contrato, e os lances começam em 7."],
+        ["Posso jogar Batak online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. Os amigos da lagoa do Hops ocupam os lugares vazios e a mesa confere cada lance e cada carta."],
+        ["O que é a mão do dia?", "Todo dia todos recebem as mesmas cartas para uma mão de Batak com leilão. O par é o que o Hops marca jogando no seu lugar; marque pelo menos isso para superá-lo."],
+      ],
+    },
   },
 };
 
