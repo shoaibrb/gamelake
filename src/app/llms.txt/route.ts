@@ -10,6 +10,7 @@ import { localeNames } from "@/lib/i18n";
 import { gameAlternates } from "@/components/GameView";
 import { guideSet } from "@/content/guides";
 import { games } from "@/lib/games";
+import { parentOf, variantAlternates, variants } from "@/lib/variants";
 import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -32,6 +33,13 @@ export function GET() {
     ...games.map(
       (g) =>
         `- [${g.name.en}](${siteUrl}${gameAlternates(g).en}): ${en.games[g.id]?.intro ?? g.blurb.en}`,
+    ),
+    "",
+    "### Variations",
+    "",
+    ...variants.map(
+      (v) =>
+        `- [${v.name.en}](${siteUrl}${variantAlternates(v).en}): ${parentOf(v).name.en} on one setting. ${en.games[v.id]?.intro ?? v.blurb.en}`,
     ),
     "",
     "## Guides",
