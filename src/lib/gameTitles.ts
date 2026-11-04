@@ -115,8 +115,16 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Xadrez online com amigos, grátis",
       description: "Jogue xadrez online com um amigo: mande um link e a partida começa. Ou jogue contra o Hops em três níveis. Grátis, sem cadastro e sem download.",
     },
+    tr: {
+      title: "Online satranç: arkadaşınla ücretsiz oyna",
+      description: "Online satranç oyna: arkadaşına bir bağlantı gönder, oyun hemen başlasın. Ya da Hops'a karşı üç seviyede oyna. Ücretsiz, üyeliksiz ve indirmesiz.",
+    },
+    fr: {
+      title: "Échecs en ligne gratuit : jouez avec un ami",
+      description: "Jouez aux échecs en ligne avec un ami : envoyez-lui un lien et la partie commence. Ou affrontez Hops sur trois niveaux. Gratuit, sans compte.",
+    },
     de: {
-      title: "Schach online mit Freunden, kostenlos",
+      title: "Schach online ohne Anmeldung, mit Freunden",
       description: "Schach online mit Freunden spielen: Link schicken, schon geht es los. Oder gegen Hops in drei Stufen. Kostenlos, ohne Anmeldung und Download.",
     },
   },

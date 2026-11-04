@@ -3,16 +3,16 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   source: "play-ludo-online-with-friends",
-  slug: "ludo-online-con-amigos",
+  slug: "parchis-online-con-amigos",
   game: "ludo",
-  title: "Cómo jugar al Ludo online con amigos (de 2 a 4 jugadores)",
-  seoTitle: "Cómo jugar al Ludo online con amigos | GameLake",
+  title: "Parchís online con amigos: cómo jugar al Ludo de 2 a 4",
+  seoTitle: "Parchís online con amigos: juega al Ludo | GameLake",
   description:
-    "Juega al Ludo online con amigos, de 2 a 4 jugadores: un solo enlace para todos y Hops ocupa los asientos libres. Gratis, sin app y sin registro.",
+    "¿Buscas parchís online con amigos? Juega al Ludo, su primo, de 2 a 4: un solo enlace para todos y Hops ocupa los asientos libres. Gratis y sin registro.",
   published: "2026-11-04",
   updated: "2026-11-04",
   answer:
-    "Para jugar al Ludo online con amigos, abre el [Ludo](/es/juegos/ludo/) de GameLake, toca **En línea**, elige **Jugar con un amigo**, escoge **2, 3 o 4 jugadores** y manda el mismo enlace a todos. La partida empieza cuando se ocupan todos los asientos o, si falta alguien, pulsa **Empezar ya con Hops** y Hops, la rana, se sienta en los que queden libres. Es gratis, funciona en el navegador de cualquier móvil u ordenador y nadie tiene que descargarse una app ni crear una cuenta.",
+    "Si buscas parchís online para jugar con amigos, el Ludo es su primo más cercano y se juega igual de fácil a distancia. Para jugar al Ludo online con amigos, abre el [Ludo](/es/juegos/ludo/) de GameLake, toca **En línea**, elige **Jugar con un amigo**, escoge **2, 3 o 4 jugadores** y manda el mismo enlace a todos. La partida empieza cuando se ocupan todos los asientos o, si falta alguien, pulsa **Empezar ya con Hops** y Hops, la rana, se sienta en los que queden libres. Es gratis, funciona en el navegador de cualquier móvil u ordenador y nadie tiene que descargarse una app ni crear una cuenta.",
   sections: [
     {
       heading: "Cómo preparar una partida con amigos",

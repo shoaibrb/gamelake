@@ -3,16 +3,16 @@ import type { TranslatedArticle } from "../types";
 
 const article: TranslatedArticle = {
   source: "play-chess-online-with-friends",
-  slug: "schach-online-mit-freunden",
+  slug: "schach-online-gegen-freunde",
   game: "chess",
-  title: "Schach online mit Freunden spielen",
-  seoTitle: "Kostenlos Schach online mit Freunden spielen | GameLake",
+  title: "Schach online gegen Freunde spielen, ohne Anmeldung",
+  seoTitle: "Schach online gegen Freunde, ohne Anmeldung | GameLake",
   description:
-    "Schach online mit einem Freund spielen, kostenlos: Link schicken, 90 Sekunden Bedenkzeit pro Zug, Farbwechsel jede Partie. Ohne Anmeldung, ohne Download.",
+    "Schach online gegen Freunde spielen, kostenlos und ohne Anmeldung: Link schicken, 90 Sekunden Bedenkzeit pro Zug, Farbwechsel jede Partie. Kein Download.",
   published: "2026-11-04",
   updated: "2026-11-04",
   answer:
-    "Um Schach online mit einem Freund zu spielen, öffne [Schach](/de/spiele/schach/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen** und schick ihm den Link. Die Partie beginnt, sobald er ihn öffnet. Für jeden Zug habt ihr **90 Sekunden**, die Farben wechseln jede Partie, und alle Regeln (Rochade, en passant, Umwandlung) werden für euch geprüft. Das ist kostenlos, und keiner von euch braucht ein Konto.",
+    "Um Schach online gegen einen Freund zu spielen, öffne [Schach](/de/spiele/schach/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen** und schick ihm den Link. Die Partie beginnt, sobald er ihn öffnet. Für jeden Zug habt ihr **90 Sekunden**, die Farben wechseln jede Partie, und alle Regeln (Rochade, en passant, Umwandlung) werden für euch geprüft. Das ist kostenlos, und keiner von euch braucht ein Konto.",
   sections: [
     {
       heading: "Freund einladen, Schritt für Schritt",
