@@ -420,6 +420,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Belote kostenlos online spielen: mit Hops als Partner Trumpf nehmen, Belote und Rebelote ansagen, Capot holen. Leicht bis schwer, online mit Freunden.",
     },
   },
+  chinesecheckers: {
+    en: {
+      title: "Chinese Checkers Online: Play Free with Friends",
+      description: "Play Chinese Checkers free: hop your marbles across the star against Hops and his pond friends, or online with 2 to 6 friends. No download, no account.",
+    },
+    es: {
+      title: "Damas chinas online gratis con amigos",
+      description: "Juega a las damas chinas gratis: salta con tus canicas por la estrella contra Hops y sus amigos, u online con 2 a 6 amigos. Sin descargas ni cuenta.",
+    },
+    pt: {
+      title: "Damas chinesas online grátis com amigos",
+      description: "Jogue damas chinesas grátis: pule com suas bolinhas pela estrela contra o Hops e amigos, ou online com 2 a 6 amigos. Sem download e sem cadastro.",
+    },
+    tr: {
+      title: "Çin daması online: arkadaşlarınla oyna",
+      description: "Çin damasını ücretsiz oyna: bilyelerinle yıldızın öbür ucuna atla. Hops ve arkadaşlarına karşı ya da 2-6 kişiyle online. İndirme yok, üyelik yok.",
+    },
+    fr: {
+      title: "Dames chinoises en ligne : jouez entre amis",
+      description: "Jouez aux dames chinoises gratuitement : faites sauter vos billes à travers l'étoile contre Hops et ses amis, ou en ligne de 2 à 6. Sans compte.",
+    },
+    de: {
+      title: "Sternhalma online kostenlos mit Freunden",
+      description: "Sternhalma kostenlos spielen: Spring mit deinen Murmeln über den Stern, gegen Hops und seine Teichfreunde oder online mit 2 bis 6 Freunden. Ohne Anmeldung.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

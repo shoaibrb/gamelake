@@ -129,7 +129,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
           ) : picking ? (
             <>
               <div className={o.sizes}>
-                {Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k).map((n) => (
+                {(meta.sizes ?? Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k)).map((n) => (
                   <button key={n} type="button" className={o.size} onClick={() => void table.invite(n)}>
                     {t.players(n)}
                   </button>

@@ -1336,6 +1336,7 @@ const LOGO_SPOTS: Record<string, string> = {
   spades: "faintly in the middle of the table",
   belote: "faintly in the middle of the table, under the trick and the turned card",
   pyramid: "faintly behind the pyramid",
+  chinesecheckers: "faintly in the middle of the star",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

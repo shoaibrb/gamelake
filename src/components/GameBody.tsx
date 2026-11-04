@@ -43,6 +43,7 @@ import { Hearts } from "@/games/hearts/Hearts";
 import { Spades } from "@/games/spades/Spades";
 import { Belote } from "@/games/belote/Belote";
 import { Pyramid } from "@/games/pyramid/Pyramid";
+import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -150,6 +151,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Pyramid locale={locale} />
       ) : game.id === "belote" ? (
         <Belote locale={locale} />
+      ) : game.id === "chinesecheckers" ? (
+        <ChineseCheckers locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

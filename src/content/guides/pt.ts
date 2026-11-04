@@ -1012,6 +1012,38 @@ const pt: GuideSet = {
         ["Posso jogar Belote online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Com quatro, é dupla contra dupla; com dois ou três, o Hops e os amigos ocupam os lugares vazios. As partidas online vão até 500 pontos. A Partida rápida encontra outros jogadores."],
       ],
     },
+    chinesecheckers: {
+      intro:
+        "Jogue damas chinesas grátis online contra o Hops, o sapo, e os amigos da lagoa, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos da lagoa numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
+        "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num buraco que brilha. Um pontinho é um passo; um anel é um pulo.",
+        "Um passo leva a bolinha para um buraco vazio logo ao lado. Um pulo passa por cima de uma bolinha de qualquer cor até o buraco vazio logo atrás dela.",
+        "Depois de um pulo você pode continuar pulando de onde caiu, quantas vezes conseguir e em qualquer direção. As bolinhas puladas ficam no tabuleiro: nada é capturado.",
+        "Vence quem primeiro encher o triângulo oposto à sua saída. Se ainda houver bolinhas rivais no seu destino, você vence assim que todos os buracos estiverem ocupados e pelo menos uma bolinha for sua.",
+      ],
+      tips: [
+        "Monte escadas: bolinhas em linha com um buraco entre elas deixam você encadear pulos longos pela estrela.",
+        "Não deixe uma bolinha para trás. Uma bolinha atrasada custa muitos passos lentos no final.",
+        "As bolinhas rivais também servem de trampolim: dá para pular sobre qualquer cor.",
+        "Encha primeiro a ponta do triângulo de chegada, para que as bolinhas que vêm atrás tenham espaço.",
+        "Tire cedo suas bolinhas do triângulo de saída: pela regra moderna, as que ficam em casa podem ajudar um rival a terminar.",
+        "Sem ideias? Toque em Me ensina e o Hops mostra uma boa jogada e explica por quê, por exemplo quantas fileiras uma sequência de pulos ganha.",
+        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo e 2, 3, 4 ou 6 jogadores, e mande o link. Quando alguém entrar, você pode tocar em Começar já com o Hops, e os amigos do Hops ocupam os lugares vazios. Cada vez tem um relógio de 30 segundos.",
+      ],
+      faq: [
+        ["Como se joga damas chinesas?", "Cada jogador tem 10 bolinhas numa ponta da estrela. Na sua vez, mova uma bolinha: um passo para um buraco vizinho, ou pulos sobre bolinhas soltas até os buracos vazios atrás delas, quantos seguidos conseguir. Vence quem primeiro encher a ponta oposta."],
+        ["Dá para pular sobre as próprias bolinhas?", "Sim. Você pode pular sobre qualquer bolinha, sua ou rival, desde que o buraco logo atrás esteja vazio. Nada é capturado."],
+        ["Dá para dar um passo e depois pular na mesma vez?", "Não. Uma vez é um passo, ou um ou mais pulos seguidos. Depois de um passo, sua vez acaba."],
+        ["E se um rival deixar bolinhas no meu triângulo de chegada?", "O GameLake usa a regra moderna mais comum contra bloqueios: você vence assim que todos os buracos do seu triângulo de chegada estiverem ocupados e pelo menos uma dessas bolinhas for sua. Estacionar bolinhas no destino de alguém não o impede de vencer."],
+        ["Uma bolinha pode sair de novo do triângulo de chegada?", "Não. Depois que uma bolinha chega ao seu triângulo de chegada ela ainda pode se mover lá dentro, mas não pode sair."],
+        ["Quantas pessoas podem jogar?", "Duas, três, quatro ou seis. Com dois, começa-se em pontas opostas; com três, em pontas alternadas; com quatro, em dois pares opostos; com seis, a estrela inteira. O Hops e os amigos Pip, Shelly, Finn e Lily ocupam os lugares vagos."],
+        ["As damas chinesas são da China?", "Não. O jogo foi inventado na Alemanha em 1892 como Stern-Halma, uma versão em forma de estrela do jogo Halma. O nome Chinese Checkers (damas chinesas) veio de vendedores americanos no fim dos anos 1920."],
+        ["O Hops joga bem?", "No Fácil ele só vê pulos curtos e muitas vezes se contenta com um passo. No Médio ele pensa uma jogada à frente para montar escadas, e no Difícil também considera a sua melhor resposta numa partida de dois."],
+        ["Posso jogar damas chinesas online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, o número de jogadores, e mande o link. Até seis pessoas cabem numa mesa, e os amigos do Hops ocupam os lugares vazios. A Partida rápida encontra um adversário aleatório. Não precisa de conta."],
+        ["As damas chinesas são grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
+      ],
+    },
   },
 };
 

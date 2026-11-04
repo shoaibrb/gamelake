@@ -212,7 +212,7 @@ function classicOn(game: string): boolean {
   }
 }
 
-const VS = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote"]);
+const VS = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers"]);
 
 /** "Teach me" was used: count it for the achievement. Returns the updated profile. */
 export function noteTeach(p?: Profile | null): Profile {

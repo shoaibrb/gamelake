@@ -1013,6 +1013,38 @@ const es: GuideSet = {
         ["¿Puedo jugar a la belote online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Con cuatro, dos contra dos; con dos o tres, Hops y sus amigos ocupan los asientos libres. Las partidas online son a 500 puntos. Partida rápida te busca otros jugadores."],
       ],
     },
+    chinesecheckers: {
+      intro:
+        "Juega a las damas chinas gratis online contra Hops la rana y sus amigos de la charca, o pasad el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos de la charca si sois más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
+        "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un hueco que brille. Un punto pequeño es un paso; un anillo, un salto.",
+        "Un paso lleva la canica a un hueco vacío justo al lado. Un salto pasa por encima de una canica de cualquier color hasta el hueco vacío que hay justo detrás.",
+        "Después de un salto puedes seguir saltando desde donde caes, todas las veces que puedas y en cualquier dirección. Las canicas saltadas se quedan en el tablero: no se come nada.",
+        "Gana el primero que llene el triángulo opuesto a su salida. Si quedan canicas rivales en tu meta, ganas en cuanto todos sus huecos estén ocupados y al menos una canica sea tuya.",
+      ],
+      tips: [
+        "Construye escaleras: canicas en fila con un hueco entre ellas te permiten encadenar saltos largos por toda la estrella.",
+        "No dejes una canica rezagada. Una canica atrasada te costará muchos pasos lentos al final.",
+        "Las canicas rivales también sirven de trampolín: se puede saltar sobre cualquier color.",
+        "Llena primero la punta del triángulo de meta, para que las canicas que vienen detrás tengan sitio.",
+        "Saca pronto tus canicas del triángulo de salida: con la regla moderna, las que se quedan en casa pueden ayudar a un rival a terminar.",
+        "¿Atascado? Pulsa Enséñame y Hops te muestra una buena jugada y te dice por qué, por ejemplo cuántas filas avanzas con una cadena de saltos.",
+        "Para jugar online con amigos, abre la pestaña En línea, elige Jugar con un amigo y 2, 3, 4 o 6 jugadores, y envía el enlace. Cuando se una alguien puedes pulsar Empezar ya con Hops, y los amigos de Hops ocupan los asientos vacíos. Cada turno tiene un reloj de 30 segundos.",
+      ],
+      faq: [
+        ["¿Cómo se juega a las damas chinas?", "Cada jugador tiene 10 canicas en una punta de la estrella. Por turnos se mueve una canica: un paso a un hueco vecino, o saltos sobre canicas sueltas hasta los huecos vacíos de detrás, tantos seguidos como se pueda. Gana el primero que llena la punta de enfrente."],
+        ["¿Se puede saltar sobre las propias canicas?", "Sí. Puedes saltar sobre cualquier canica, tuya o rival, siempre que el hueco justo detrás esté vacío. No se come nada."],
+        ["¿Se puede dar un paso y luego saltar en el mismo turno?", "No. Un turno es un paso, o uno o más saltos seguidos. Si das un paso, tu turno termina."],
+        ["¿Y si un rival deja canicas en mi triángulo de meta?", "GameLake usa la regla moderna más habitual contra los bloqueos: ganas en cuanto todos los huecos de tu triángulo de meta están ocupados y al menos una de esas canicas es tuya. Aparcar canicas en la meta de otro no le impide ganar."],
+        ["¿Puede una canica salir otra vez del triángulo de meta?", "No. Una vez que una canica llega a tu triángulo de meta puede moverse dentro de él, pero ya no puede salir."],
+        ["¿Cuántas personas pueden jugar?", "Dos, tres, cuatro o seis. Con dos se empieza en puntas opuestas, con tres en puntas alternas, con cuatro en dos parejas opuestas y con seis se llena toda la estrella. Hops y sus amigos Pip, Shelly, Finn y Lily ocupan los asientos libres."],
+        ["¿Las damas chinas son de China?", "No. Se inventaron en Alemania en 1892 con el nombre de Stern-Halma, una versión en forma de estrella del juego Halma. El nombre de damas chinas (Chinese Checkers) se lo pusieron vendedores estadounidenses a finales de los años 20."],
+        ["¿Juega bien Hops?", "En Fácil solo ve saltos cortos y a menudo se conforma con un paso. En Medio planea una jugada por adelantado para montar escaleras, y en Difícil también tiene en cuenta tu mejor respuesta en partidas de dos."],
+        ["¿Puedo jugar a las damas chinas online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, el número de jugadores, y envía el enlace. Caben hasta seis personas en una mesa y los amigos de Hops ocupan los asientos vacíos. Partida rápida te busca un rival al azar. No hace falta cuenta."],
+        ["¿Las damas chinas son gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si la dejas a medias."],
+      ],
+    },
   },
 };
 

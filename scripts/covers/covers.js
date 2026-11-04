@@ -1501,6 +1501,67 @@ function belote() {
   return o;
 }
 
+/* ---------- Chinese Checkers: the star board mid-game (a real 6-player position), a five-hop chain about to land ---------- */
+function chinesecheckers() {
+  const COLS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5", "#A27BFF", "#F2EEE6"];
+  const DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C", "#5530B8", "#8A8478"];
+  // the 121 holes in the game's own order (rows top to bottom, left to right)
+  const H = [];
+  for (let r = -8; r <= 8; r++)
+    for (let q = -8; q <= 8; q++) {
+      const s = -q - r;
+      if (s < -8 || s > 8) continue;
+      if ((q <= 4 && r <= 4 && s <= 4) || (q >= -4 && r >= -4 && s >= -4)) H.push([q, r]);
+    }
+  const B = "3...33.3...2.224354..4..42..2..3.4.22.1...44.4.31....33415.1...551.12....05..1.2...5..1.42.03.0555.11.000.5....00....00..";
+  const from = 112, path = [90, 69, 49, 26, 6];
+  const k = 22.5, cx = 200, cy = 188;
+  const X = (h) => f(cx + (H[h][0] + H[h][1] / 2) * k), Y = (h) => f(cy + H[h][1] * 0.866 * k);
+  const at = (q, r) => H.findIndex(([a, b]) => a === q && b === r);
+  const tips = [[-4, 8], [-8, 4], [-4, -4], [4, -8], [8, -4], [4, 4]].map(([q, r]) => at(q, r));
+  const tri = (a, b, c, dy = 0) => `${X(a)},${f(+Y(a) + dy)} ${X(b)},${f(+Y(b) + dy)} ${X(c)},${f(+Y(c) + dy)}`;
+  const star = (fill, w, dy = 0) =>
+    `<polygon points="${tri(tips[0], tips[2], tips[4], dy)}" fill="${fill}" stroke="${fill}" stroke-width="${w}" stroke-linejoin="round"/>` +
+    `<polygon points="${tri(tips[1], tips[3], tips[5], dy)}" fill="${fill}" stroke="${fill}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  let o = sh(200, 352, 150, 14);
+  o += star("#03161d", 36, 12).replace(/fill="#03161d"/g, 'fill="#03161d" opacity=".35"');
+  o += star("#7A4A22", 34, 9) + star("#C9955A", 34) + star("#D9A86A", 26);
+  // each camp tinted in its player's colour
+  const camp = (q, r) => { const s = -q - r; return r > 4 ? 0 : q < -4 ? 1 : s > 4 ? 2 : r < -4 ? 3 : q > 4 ? 4 : s < -4 ? 5 : -1; };
+  for (let c = 0; c < 6; c++) {
+    const hs = H.map((p, i) => i).filter((i) => camp(...H[i]) === c);
+    const t0 = tips[c];
+    const far = hs.filter((i) => Math.max(Math.abs(H[i][0] - H[t0][0]), Math.abs(H[i][1] - H[t0][1]), Math.abs(H[i][0] + H[i][1] - H[t0][0] - H[t0][1])) === 3);
+    far.sort((a, b) => +X(a) - +X(b) || +Y(a) - +Y(b));
+    const [a, b] = [far[0], far[far.length - 1]];
+    o += `<polygon points="${tri(t0, a, b)}" fill="${COLS[c]}" stroke="${COLS[c]}" stroke-width="15" stroke-linejoin="round" opacity=".3"/>`;
+  }
+  H.forEach((_, h) => (o += `<circle cx="${X(h)}" cy="${f(+Y(h) + 1)}" r="4.6" fill="#F4D9A8" opacity=".7"/><circle cx="${X(h)}" cy="${Y(h)}" r="4.4" fill="#6B4220"/>`));
+  const marble = (h, c, r = 9.4, lift = 0) => {
+    const x = +X(h), y = +Y(h) - lift;
+    return (lift ? `<ellipse cx="${f(x + 1)}" cy="${f(y + lift + 6)}" rx="${r * 0.9}" ry="${r * 0.35}" fill="#03161d" opacity=".3"/>` : "") +
+      `<circle cx="${f(x)}" cy="${f(y + 2.2)}" r="${r}" fill="${DARK[c]}"/><circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${COLS[c]}"/>` +
+      `<ellipse cx="${f(x - r * 0.33)}" cy="${f(y - r * 0.4)}" rx="${f(r * 0.42)}" ry="${f(r * 0.26)}" fill="#fff" opacity=".7" transform="rotate(-30 ${f(x - r * 0.33)} ${f(y - r * 0.4)})"/>`;
+  };
+  [...B].forEach((ch, h) => {
+    if (ch !== "." && h !== from) o += marble(h, +ch);
+  });
+  // the chain: dotted hops from landing to landing, a lime ring where it ends
+  let prev = from;
+  for (const h of path) {
+    const x1 = +X(prev), y1 = +Y(prev), x2 = +X(h), y2 = +Y(h);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, len = Math.hypot(x2 - x1, y2 - y1);
+    const nx = (y1 - y2) / len, ny = (x2 - x1) / len, bend = ny > 0 ? -1 : 1;
+    o += `<path d="M${f(x1)} ${f(y1 - 4)} Q${f(mx + nx * 16 * bend)} ${f(my + ny * 16 * bend - 4)} ${f(x2)} ${f(y2 - 4)}" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="0.5 7.5" opacity=".95"/>`;
+    if (h !== path[path.length - 1]) o += `<circle cx="${f(x2)}" cy="${f(y2)}" r="3.6" fill="${LIME}"/>`;
+    prev = h;
+  }
+  const end = path[path.length - 1];
+  o += `<circle cx="${X(end)}" cy="${Y(end)}" r="13" fill="none" stroke="${LIME}" stroke-width="3.6"/>`;
+  o += marble(from, 0, 11.5, 7);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1519,6 +1580,7 @@ const COVERS = {
   spades,
   pyramid,
   belote,
+  chinesecheckers,
 };
 
 const q = new URLSearchParams(location.search);

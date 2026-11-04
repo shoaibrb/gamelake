@@ -160,7 +160,9 @@ export class Table extends DurableObject<Env> {
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
       const meta = metaOf(b.game);
-      const size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      let size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
+      // games that only work at some sizes (Chinese Checkers: 2, 3, 4 or 6): the largest allowed size that fits
+      if (meta.sizes && !meta.sizes.includes(size)) size = Math.max(meta.seats.min, ...meta.sizes.filter((n) => n <= size));
       this.s = {
         code: b.code,
         game: b.game,

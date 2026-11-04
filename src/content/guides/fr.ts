@@ -1012,6 +1012,38 @@ const fr: GuideSet = {
         ["Peut-on jouer à la belote en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. À quatre, c'est deux contre deux ; à deux ou trois, Hops et ses amis complètent la table. Les parties en ligne se jouent en 500 points. La partie rapide vous trouve d'autres joueurs."],
       ],
     },
+    chinesecheckers: {
+      intro:
+        "Jouez aux dames chinoises gratuitement en ligne contre Hops la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 6 joueurs. Faites sauter vos dix billes à travers l'étoile à six branches et soyez le premier à remplir le triangle d'en face. Vous pouvez aussi jouer aux dames chinoises en ligne entre amis : envoyez un lien, ils rejoignent la partie depuis n'importe quel téléphone ou ordinateur.",
+      howTo: [
+        "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (et ses amis de la mare à plusieurs), ou Entre amis pour jouer sur un seul appareil. Choisissez 2, 3, 4 ou 6 joueurs et appuyez sur Commencer.",
+        "À votre tour, déplacez une bille : touchez-la (ou faites-la glisser), puis touchez un trou qui brille. Un petit point est un pas, un anneau est un saut.",
+        "Un pas amène la bille dans un trou vide juste à côté. Un saut passe par-dessus une bille de n'importe quelle couleur pour atterrir dans le trou vide juste derrière.",
+        "Après un saut, vous pouvez continuer à sauter depuis votre point d'arrivée, autant de fois que possible et dans toutes les directions. Les billes sautées restent sur le plateau : on ne prend rien.",
+        "Le premier à remplir le triangle opposé à son départ gagne. Si des billes adverses occupent encore votre arrivée, vous gagnez dès que tous ses trous sont remplis et qu'au moins une de ces billes est à vous.",
+      ],
+      tips: [
+        "Construisez des échelles : des billes alignées avec un trou d'écart permettent d'enchaîner de longs sauts à travers l'étoile.",
+        "Ne laissez pas de bille à la traîne. Une bille restée derrière vous coûtera beaucoup de petits pas à la fin.",
+        "Les billes adverses servent aussi de tremplin : on peut sauter par-dessus n'importe quelle couleur.",
+        "Remplissez d'abord la pointe de votre triangle d'arrivée, pour laisser de la place aux billes qui suivent.",
+        "Sortez tôt vos billes de votre triangle de départ : avec la règle moderne, celles restées à la maison peuvent aider un adversaire à finir.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hops vous montre un bon coup et explique pourquoi, par exemple de combien de rangées une chaîne de sauts vous rapproche.",
+        "Pour jouer en ligne entre amis, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et 2, 3, 4 ou 6 joueurs, puis envoyez le lien. Dès qu'un ami est là, vous pouvez appuyer sur Commencer avec Hops : les amis de Hops prennent les places libres. Chaque tour dure 30 secondes au maximum.",
+      ],
+      faq: [
+        ["Comment jouer aux dames chinoises ?", "Chaque joueur a 10 billes dans une pointe de l'étoile. À tour de rôle, on déplace une bille : un pas vers un trou voisin, ou des sauts par-dessus des billes isolées vers les trous vides juste derrière, autant à la suite que possible. Le premier qui remplit la pointe opposée gagne."],
+        ["Peut-on sauter par-dessus ses propres billes ?", "Oui. On peut sauter par-dessus n'importe quelle bille, la sienne ou celle d'un adversaire, si le trou juste derrière est vide. On ne prend rien."],
+        ["Peut-on faire un pas puis sauter dans le même tour ?", "Non. Un tour, c'est un seul pas, ou un ou plusieurs sauts à la suite. Après un pas, le tour est fini."],
+        ["Et si un adversaire laisse des billes dans mon triangle d'arrivée ?", "GameLake applique la règle moderne la plus courante contre le blocage : vous gagnez dès que tous les trous de votre triangle d'arrivée sont remplis et qu'au moins une de ces billes est à vous. Garer des billes chez quelqu'un ne peut donc pas l'empêcher de gagner."],
+        ["Une bille peut-elle ressortir du triangle d'arrivée ?", "Non. Une bille arrivée dans votre triangle d'arrivée peut encore s'y déplacer, mais elle ne peut plus en sortir."],
+        ["Combien de joueurs peuvent jouer ?", "Deux, trois, quatre ou six. À deux, on part de pointes opposées ; à trois, d'une pointe sur deux ; à quatre, de deux paires opposées ; à six, on remplit toute l'étoile. Hops et ses amis Pip, Shelly, Finn et Lily prennent les places libres."],
+        ["Les dames chinoises viennent-elles de Chine ?", "Non. Le jeu a été inventé en Allemagne en 1892 sous le nom de Stern-Halma, une version en étoile du jeu de Halma. Le nom Chinese Checkers (dames chinoises) vient de vendeurs américains de la fin des années 1920."],
+        ["Hops joue-t-il bien ?", "En Facile, il ne voit que les petits sauts et se contente souvent d'un pas. En Moyen, il prévoit un coup d'avance pour monter des échelles, et en Difficile il pèse aussi votre meilleure réponse dans une partie à deux."],
+        ["Peut-on jouer aux dames chinoises en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, le nombre de joueurs, et envoyez le lien. Jusqu'à six personnes peuvent s'asseoir à une table, et les amis de Hops prennent les places vides. La partie rapide vous trouve un adversaire au hasard. Aucun compte n'est nécessaire."],
+        ["Les dames chinoises sont-elles gratuites ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous la quittez en cours de route."],
+      ],
+    },
   },
 };
 

@@ -17,6 +17,8 @@ export type GameMeta = {
   kind: TableKind;
   /** Seats at the table. A table is created for `seats` players (Ludo can be 2–4). */
   seats: { min: number; max: number };
+  /** Table sizes a host may pick, when not every size from min to max works (Chinese Checkers: 2, 3, 4 or 6). */
+  sizes?: number[];
   /** Race: "first" to finish wins, or best "score" when the clock runs out. */
   race?: "first" | "score";
   /** Score races: how long the clock runs, seconds. */
@@ -63,6 +65,8 @@ export const TABLE_GAMES = {
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
   belote: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
+  // 2, 3, 4 or 6 marble camps; Hops' pond friends play the camps nobody sits at
+  chinesecheckers: { kind: "turn", seats: { min: 2, max: 6 }, sizes: [2, 3, 4, 6], turnS: 30 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
@@ -119,7 +123,7 @@ export type TableView = {
   game: TableGame;
   /** Which seat this browser holds. */
   you: number;
-  /** Seats at this table (2 for most games, up to 4 for Ludo). */
+  /** Seats at this table (2 for most games, up to 4 for Ludo, 6 for Chinese Checkers). */
   size: number;
   seats: (SeatInfo | null)[];
   status: "waiting" | "playing" | "over";

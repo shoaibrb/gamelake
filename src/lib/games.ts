@@ -39,7 +39,8 @@ export type GameArt =
   | "hearts"
   | "spades"
   | "belote"
-  | "pyramid";
+  | "pyramid"
+  | "chinesecheckers";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -63,6 +64,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "spades",
   "pyramid",
   "belote",
+  "chinesecheckers",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -506,6 +508,21 @@ export const games: Game[] = [
       tr: "4 taşını Hops'un ekibinden ya da arkadaşlarından önce eve götür.",
       fr: "Rentrez vos 4 pions avant Hops et sa bande, ou vos amis.",
       de: "Bring deine 4 Figuren vor Hops' Bande oder Freunden ins Ziel.",
+    },
+  },
+  {
+    id: "chinesecheckers",
+    art: "chinesecheckers",
+    category: "board",
+    name: { en: "Chinese Checkers", es: "Damas chinas", pt: "Damas chinesas", tr: "Çin daması", fr: "Dames chinoises", de: "Sternhalma" },
+    slug: { en: "chinese-checkers", es: "damas-chinas", pt: "damas-chinesas", tr: "cin-damasi", fr: "dames-chinoises", de: "sternhalma" },
+    blurb: {
+      en: "Hop your marbles across the star, 2 to 6 players.",
+      es: "Salta con tus canicas por la estrella, de 2 a 6 jugadores.",
+      pt: "Pule com suas bolinhas pela estrela, de 2 a 6 jogadores.",
+      tr: "Bilyelerinle yıldızın öbür ucuna atla, 2-6 oyuncu.",
+      fr: "Faites sauter vos billes à travers l'étoile, de 2 à 6.",
+      de: "Spring mit deinen Murmeln quer über den Stern, 2 bis 6 Spieler.",
     },
   },
   {

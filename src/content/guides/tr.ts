@@ -1012,6 +1012,38 @@ const tr: GuideSet = {
         ["Arkadaşlarımla online Belote oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Dört kişiyseniz iki iki karşı karşıya; iki ya da üç kişiyseniz boş yerlere Hops ve arkadaşları oturur. Online oyunlar 500 puana oynanır. Hızlı eşleşme sana başka oyuncular bulur."],
       ],
     },
+    chinesecheckers: {
+      intro:
+        "Çin damasını Hops kurbağaya ve göldeki arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+      howTo: [
+        "Hops'a (ve kalabalık masada göldeki arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
+        "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe dokun. Küçük nokta bir adım, halka bir atlayış demek.",
+        "Adım, bilyeyi hemen yanındaki boş deliğe götürür. Atlayış, herhangi bir renkteki tek bir bilyenin üstünden geçip hemen arkasındaki boş deliğe konar.",
+        "Bir atlayıştan sonra kondüğün yerden, yapabildiğin kadar ve istediğin yöne atlamaya devam edebilirsin. Üstünden atlanan bilyeler tahtada kalır: taş alınmaz.",
+        "Başladığı köşenin karşısındaki üçgeni ilk dolduran kazanır. Hedefinde hâlâ rakip bilyeleri varsa, oradaki tüm delikler dolduğunda ve en az biri senin bilyense kazanırsın.",
+      ],
+      tips: [
+        "Merdiven kur: aralarında birer delik olan sıralı bilyeler, yıldız boyunca uzun atlayış zincirleri yapmanı sağlar.",
+        "Geride bilye bırakma. En arkada kalan bir bilye sonunda sana çok sayıda yavaş adıma mal olur.",
+        "Rakip bilyeleri de basamak olarak kullan: her rengin üstünden atlanabilir.",
+        "Hedef üçgeninin en uç noktasını önce doldur ki arkadan gelen bilyelere yer kalsın.",
+        "Bilyelerini başlangıç üçgeninden erken çıkar: modern kurala göre evde kalan bilyeler bir rakibin bitirmesine yardım edebilir.",
+        "Takıldın mı? Öğret'e bas, Hops iyi bir hamle gösterip nedenini söylesin; örneğin bir atlayış zincirinin seni kaç sıra ilerlettiğini.",
+        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı ve 2, 3, 4 ya da 6 oyuncuyu seç, sonra bağlantıyı gönder. Biri katılınca Hops ile hemen başla'ya basabilirsin; boş koltuklara Hops'un arkadaşları oturur. Her turun 30 saniyelik bir saati var.",
+      ],
+      faq: [
+        ["Çin daması nasıl oynanır?", "Her oyuncunun yıldızın bir köşesinde 10 bilyesi vardır. Sırayla bir bilye oynanır: komşu deliğe bir adım ya da tek bilyelerin üstünden arkalarındaki boş deliklere, arka arkaya yapılabildiği kadar atlayış. Karşı köşeyi ilk dolduran kazanır."],
+        ["Kendi bilyelerimin üstünden atlayabilir miyim?", "Evet. Hemen arkasındaki delik boş olduğu sürece kendi ya da rakip bilyenin üstünden atlayabilirsin. Taş alınmaz."],
+        ["Aynı turda bir adım atıp sonra atlayabilir miyim?", "Hayır. Bir tur ya tek bir adımdır ya da arka arkaya bir veya daha fazla atlayış. Adım attığında turun biter."],
+        ["Bir rakip hedef üçgenime bilye bırakırsa ne olur?", "GameLake engellemeye karşı yaygın modern kuralı kullanır: hedef üçgenindeki tüm delikler dolduğu ve bu bilyelerden en az biri senin olduğu anda kazanırsın. Birinin hedefine bilye park etmek onu durduramaz."],
+        ["Bir bilye hedef üçgeninden tekrar çıkabilir mi?", "Hayır. Hedef üçgenine ulaşan bir bilye içeride hareket edebilir ama dışarı çıkamaz."],
+        ["Kaç kişi oynayabilir?", "İki, üç, dört ya da altı. İki oyuncu karşılıklı köşelerden, üç oyuncu birer atlayarak, dört oyuncu iki karşılıklı çift olarak başlar; altı oyuncu tüm yıldızı doldurur. Boş koltuklara Hops ve arkadaşları Pip, Shelly, Finn ve Lily oturur."],
+        ["Çin daması Çin'den mi çıkmıştır?", "Hayır. Oyun 1892'de Almanya'da, eski Halma oyununun yıldız biçimli bir hali olarak Stern-Halma adıyla icat edildi. Chinese Checkers adını 1920'lerin sonunda Amerikalı satıcılar verdi."],
+        ["Hops ne kadar iyi oynuyor?", "Kolay'da yalnızca kısa atlayışları görür ve çoğu zaman bir adımla yetinir. Orta'da merdiven kurmak için bir hamle ilerisini düşünür, Zor'da ise iki kişilik oyunda senin en iyi cevabını da hesaba katar."],
+        ["Çin damasını arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, oyuncu sayısını belirle ve bağlantıyı gönder. Bir masaya altı kişiye kadar oturabilir, boş koltuklara Hops'un arkadaşları geçer. Hızlı eşleşme sana rastgele bir rakip bulur. Hesap gerekmez."],
+        ["Çin daması ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok. Yarıda bırakırsan oyunun kaydedilir."],
+      ],
+    },
   },
 };
 
