@@ -40,6 +40,7 @@ export const DAILY_BITS = [
   "dinorun",
   "mancala",
   "scramble",
+  "groups",
 ] as const;
 
 /**

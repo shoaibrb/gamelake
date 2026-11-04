@@ -1326,6 +1326,39 @@ function scramble() {
   return o;
 }
 
+/* ---------- Word Groups: one group found (the teal bar), four pond words picked in lime ---------- */
+function groups() {
+  const W = 78, H = 52, g = 8, x0 = 200 - (4 * W + 3 * g) / 2, y0 = 112;
+  let o = sh(200, 346, 165, 16);
+  // the found group
+  o += slab(x0, 44, 4 * W + 3 * g, 54, 14, "#1FD1C1", "#12807C", 6);
+  o += `<rect x="${x0 + 10}" y="50" width="120" height="9" rx="4.5" fill="#fff" opacity=".35"/>`;
+  o += T(200, 64, "OAK · PINE · ELM · ASH", 17, "#063A3E");
+  o += `<text x="200" y="85" text-anchor="middle" font-family="Bric" font-weight="800" font-size="11" fill="#063A3E" opacity=".7" letter-spacing="2">TREES</text>`;
+  // the dark slab the tiles sit on (as in the game)
+  o += `<rect x="${x0 - 12}" y="${y0 - 12}" width="${4 * W + 3 * g + 24}" height="${3 * (H + g + 4) + 46}" rx="22" fill="#06212B" opacity=".82"/>`;
+  const rows = [["STAR", "FROG", "GOLD", "LILY"], ["CAT", "JELLY", "REED", "SWORD"], ["DUCK", "SNOW", "EYE", "FOOT"]];
+  const picked = new Set(["FROG", "LILY", "REED", "DUCK"]);
+  rows.forEach((row, r) =>
+    row.forEach((w, k) => {
+      const x = x0 + k * (W + g), y = y0 + r * (H + g + 4);
+      const on = picked.has(w);
+      o += slab(x, y, W, H, 12, on ? LIME : CREAM, on ? "#5F8400" : "#A8956A", 5);
+      o += `<rect x="${x + 7}" y="${y + 6}" width="${f(W * 0.36)}" height="7" rx="3.5" fill="#fff" opacity="${on ? 0.5 : 0.7}"/>`;
+      o += T(x + W / 2, y + H / 2 + 2, w, w.length > 4 ? 15 : 17, INK);
+    }),
+  );
+  // mistakes left: three lily pads and a sunk one
+  const py = y0 + 3 * (H + g + 4) + 16;
+  for (let k = 0; k < 4; k++) {
+    const cx = 200 - 39 + k * 26;
+    o += `<ellipse cx="${cx}" cy="${py + 2}" rx="10" ry="8" fill="#1F5A0A" opacity="${k === 3 ? 0.25 : 1}"/>` +
+      `<ellipse cx="${cx}" cy="${py}" rx="10" ry="8" fill="#6CC24A" opacity="${k === 3 ? 0.3 : 1}"/>` +
+      `<path d="M${cx - 3} ${py - 8} L${cx + 3} ${py - 8} L${cx} ${py - 1}Z" fill="#0A3442" opacity="${k === 3 ? 0.3 : 0.8}"/>`;
+  }
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1339,6 +1372,7 @@ const COVERS = {
   pingpong,
   mancala,
   scramble,
+  groups,
 };
 
 const q = new URLSearchParams(location.search);

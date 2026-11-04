@@ -305,6 +305,29 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
       ],
     },
+    groups: {
+      intro:
+        "Wortgruppen ist ein kostenloses Wortspiel mit versteckten Verbindungen: In sechzehn Wörtern stecken vier Gruppen zu je vier, und du findest heraus, was sie verbindet. Manche Wörter passen in zwei Gruppen, also erst denken, dann prüfen. Nach vier Fehlern ist die Runde vorbei. Mit Stufen von Leicht bis Schwer, jeden Tag einem neuen Tagesrätsel und Wettläufen gegen Freunde.",
+      howTo: [
+        "Schau dir die sechzehn Wörter an und such vier mit einer Gemeinsamkeit: eine Art von Ding, ein Wort, das in eine Lücke passt, oder ein verstecktes Muster.",
+        "Tippe die vier Wörter an, dann Prüfen. Ist es richtig, werden sie zu einem farbigen Balken mit dem Namen der Gruppe.",
+        "Jeder Fehler kostet eines deiner vier Seerosenblätter. Waren drei der vier richtig, sagt dir Hops, dass nur eins fehlt.",
+        "Es gibt vier Gruppenstufen: Limettengrün (am leichtesten), Türkis, Orange und Violett (Wortspiel). Leicht nutzt die ersten beiden, Mittel eine von jeder, Schwer die kniffligsten.",
+        "Mischen ordnet die Wörter neu an und zeigt oft eine übersehene Verbindung. Bei Zeig's mir nennt Hops die leichteste übrige Gruppe und eines ihrer Wörter.",
+      ],
+      tips: [
+        "Such zuerst ein Wort, das nur in eine Gruppe passen kann, und bau die Gruppe darum herum.",
+        "Vorsicht vor Fallen: Passen fünf Wörter in eine Gruppe, gehört eines woandershin.",
+        "Sprich die Wörter mit einer Lücke davor oder dahinter, etwa ___FISCH oder HAUS___. Gerade im Deutschen stecken viele Gruppen in zusammengesetzten Wörtern.",
+        "Schau in lange Wörter hinein: Sie verstecken manchmal Tiere, Zahlen oder andere Wörter. Die violette Gruppe ist meist ein Wortspiel.",
+      ],
+      faq: [
+        ["Wie spielt man Wortgruppen?", "Du findest vier Gruppen aus je vier Wörtern mit einer Gemeinsamkeit. Wähl vier Wörter und prüf sie; vier Fehler sind erlaubt, dann ist die Runde vorbei."],
+        ["Gibt es ein tägliches Rätsel?", "Ja. Das Tagesbrett ist für alle gleich, und du kannst dein Ergebnis als farbige Kästchen teilen, ohne die Lösung zu verraten."],
+        ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Wörter, und wer zuerst alle vier Gruppen findet, gewinnt."],
+        ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
     crossword: {
       intro:
         "Ein kostenloses Mini-Kreuzworträtsel jeden Tag, dazu unbegrenzt neue Rätsel in Leicht, Mittel und Schwer. Kurze, freundliche Hinweise in deiner Sprache, in wenigen Minuten auf Handy oder Computer gelöst.",

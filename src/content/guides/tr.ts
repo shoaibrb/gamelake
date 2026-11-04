@@ -305,6 +305,29 @@ const tr: GuideSet = {
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
       ],
     },
+    groups: {
+      intro:
+        "Kelime Grupları ücretsiz bir kelime bağlantı oyunu: on altı kelimenin içinde dörder kelimelik dört grup saklı, onları neyin bağladığını sen bulursun. Bazı kelimeler iki gruba da uyar, o yüzden kontrol etmeden önce düşün. Dört hatada tur biter. Kolaydan Zora seviyeler, her gün yeni bir Günlük tahta ve arkadaşına karşı yarışlar var.",
+      howTo: [
+        "On altı kelimeye bak ve ortak bir yanı olan dördünü bul: bir şeyin türleri, bir boşluğu dolduran kelimeler ya da saklı bir desen.",
+        "Dört kelimeye dokun, sonra Kontrol et'e bas. Doğruysa grup adıyla renkli bir şerit olurlar.",
+        "Her yanlış tahmin dört nilüferinden birine mal olur. Dördünden üçü doğruysa Hops bir tane kaldığını söyler.",
+        "Grupların dört seviyesi var: açık yeşil (en kolay), turkuaz, turuncu ve mor (kelime oyunu). Kolay ilk ikisini kullanır; Orta her birinden birini; Zor en çetrefillileri.",
+        "Karıştır kelimelerin yerini değiştirir, çoğu zaman gözden kaçan bir bağı gösterir. Öğret ile Hops kalan en kolay grubu ve onun bir kelimesini söyler.",
+      ],
+      tips: [
+        "Önce yalnızca tek bir gruba girebilecek bir kelime bul, grubu onun etrafında kur.",
+        "Tuzaklara dikkat: beş kelime aynı gruba uyuyor gibiyse, biri başka bir gruptandır.",
+        "Kelimeleri önüne ya da arkasına bir boşlukla söyle, örneğin ___ BALIĞI ya da BAŞ___.",
+        "Uzun kelimelerin içine bak: hayvan, sayı ya da başka kelimeler saklıyor olabilirler. Mor grup genellikle kelime oyunudur.",
+      ],
+      faq: [
+        ["Kelime Grupları nasıl oynanır?", "Ortak bir yanı olan dörder kelimelik dört grup bulman gerekir. Dört kelime seçip kontrol edersin; tur bitmeden dört kez hata yapabilirsin."],
+        ["Günlük bulmaca var mı?", "Evet. Günlük tahta o gün herkes için aynıdır; sonucunu cevapları vermeden renkli karelerle paylaşabilirsin."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı kelimeleri alırsınız; dört grubu önce bulan kazanır."],
+        ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik yok."],
+      ],
+    },
     crossword: {
       intro:
         "Her gün yeni bir günlük mini bulmaca, ayrıca Kolay, Orta ve Zor seviyelerde sınırsız yeni bulmaca. Kendi dilinde kısa ve samimi ipuçları; telefonunda ya da bilgisayarında birkaç dakikada çözülür.",

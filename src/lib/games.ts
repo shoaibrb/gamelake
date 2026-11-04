@@ -34,7 +34,8 @@ export type GameArt =
   | "dinorun"
   | "pingpong"
   | "mancala"
-  | "scramble";
+  | "scramble"
+  | "groups";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -53,6 +54,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pingpong",
   "mancala",
   "scramble",
+  "groups",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -450,6 +452,22 @@ export const games: Game[] = [
       tr: "Karışık harfleri sıraya koy, her kelimeyi bul.",
       fr: "Remettez les lettres dans l'ordre pour retrouver chaque mot.",
       de: "Bring die durcheinandergewirbelten Buchstaben in die richtige Reihenfolge.",
+    },
+  },
+  {
+    id: "groups",
+    art: "groups",
+    category: "word",
+    daily: true,
+    name: { en: "Word Groups", es: "Agrupar palabras", pt: "Agrupar Palavras", tr: "Kelime Grupları", fr: "Groupes de mots", de: "Wortgruppen" },
+    slug: { en: "word-grouping-game", es: "agrupar-palabras", pt: "agrupar-palavras", tr: "kelime-gruplari", fr: "groupes-de-mots", de: "wortgruppen" },
+    blurb: {
+      en: "Sort 16 words into 4 hidden groups. Four mistakes allowed.",
+      es: "Ordena 16 palabras en 4 grupos ocultos. Tienes cuatro errores.",
+      pt: "Separe 16 palavras em 4 grupos escondidos. Você tem quatro erros.",
+      tr: "16 kelimeyi 4 gizli gruba ayır. Dört hata hakkın var.",
+      fr: "Classez 16 mots en 4 groupes cachés. Quatre erreurs permises.",
+      de: "Ordne 16 Wörter in 4 versteckte Gruppen. Vier Fehler erlaubt.",
     },
   },
   {

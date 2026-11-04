@@ -305,6 +305,29 @@ const es: GuideSet = {
         ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
       ],
     },
+    groups: {
+      intro:
+        "Agrupar palabras es un juego gratis de conexiones: dieciséis palabras esconden cuatro grupos de cuatro y tienes que descubrir qué las une. Algunas palabras encajan en dos grupos, así que piensa antes de comprobar. Con cuatro errores se acaba la ronda. Hay niveles de Fácil a Difícil, un reto Diario nuevo cada día y carreras contra un amigo.",
+      howTo: [
+        "Mira las dieciséis palabras y busca cuatro que tengan algo en común: un tipo de cosa, una palabra que completa una expresión o un patrón escondido.",
+        "Toca las cuatro palabras y pulsa Comprobar. Si aciertas, se convierten en una barra de color con el nombre del grupo.",
+        "Cada fallo te cuesta uno de tus cuatro nenúfares. Si tres de las cuatro eran correctas, Hops te avisa de que te falta una.",
+        "Hay cuatro niveles de grupo, en verde lima (el más fácil), turquesa, naranja y violeta (juegos de palabras). Fácil usa los dos primeros; Medio, uno de cada; Difícil, los más complicados.",
+        "Mezclar cambia las palabras de sitio y a menudo deja ver una conexión. Con Enséñame, Hops te dice el grupo más fácil que queda y una de sus palabras.",
+      ],
+      tips: [
+        "Busca primero una palabra que solo pueda ir en un grupo y construye el grupo a partir de ella.",
+        "Cuidado con las trampas: si cinco palabras parecen encajar en un grupo, una de ellas va en otro.",
+        "Prueba a decir las palabras con un hueco delante o detrás, como PEZ ___ o ___ DE MAR.",
+        "Mira dentro de las palabras largas: pueden esconder animales, números u otras palabras. El grupo violeta suele ser un juego de palabras.",
+      ],
+      faq: [
+        ["¿Cómo se juega a agrupar palabras?", "Hay que encontrar cuatro grupos de cuatro palabras con algo en común. Eliges cuatro palabras y compruebas; puedes fallar cuatro veces antes de que acabe la ronda."],
+        ["¿Hay un reto diario?", "Sí. El tablero Diario es igual para todos ese día y puedes compartir tu resultado con cuadros de colores sin desvelar las respuestas."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas palabras y gana quien encuentre antes los cuatro grupos."],
+        ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
+      ],
+    },
     crossword: {
       intro:
         "Un minicrucigrama diario gratis y crucigramas nuevos ilimitados en Fácil, Medio y Difícil. Definiciones cortas y sencillas en tu idioma, para resolver en pocos minutos en el móvil o el ordenador.",

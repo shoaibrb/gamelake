@@ -305,6 +305,29 @@ const fr: GuideSet = {
         ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
       ],
     },
+    groups: {
+      intro:
+        "Groupes de mots est un jeu gratuit d'associations : seize mots cachent quatre groupes de quatre, à vous de trouver ce qui les relie. Certains mots vont dans deux groupes, alors réfléchissez avant de valider. Quatre erreurs et la manche est finie. Niveaux de Facile à Difficile, une grille du jour chaque jour et des courses contre un ami.",
+      howTo: [
+        "Regardez les seize mots et repérez-en quatre qui ont quelque chose en commun : une sorte de chose, un mot qui complète une expression ou un motif caché.",
+        "Touchez les quatre mots, puis Valider. Si c'est juste, ils deviennent une barre colorée avec le nom du groupe.",
+        "Chaque erreur vous coûte un de vos quatre nénuphars. Si trois des quatre étaient justes, Hops vous dit qu'il en manque un.",
+        "Les groupes ont quatre niveaux : vert citron (le plus facile), turquoise, orange et violet (jeu de mots). Facile utilise les deux premiers ; Moyen, un de chaque ; Difficile, les plus retors.",
+        "Mélanger change les mots de place et révèle souvent un lien. Avec Apprends-moi, Hops vous donne le groupe le plus facile qui reste et un de ses mots.",
+      ],
+      tips: [
+        "Trouvez d'abord un mot qui ne peut aller que dans un seul groupe, puis construisez le groupe autour.",
+        "Méfiez-vous des pièges : si cinq mots semblent aller dans un groupe, l'un d'eux appartient à un autre.",
+        "Dites les mots avec un trou devant ou derrière, comme POISSON-___ ou ___ DE MER.",
+        "Regardez à l'intérieur des mots longs : ils cachent parfois un animal, un nombre ou un autre mot. Le groupe violet est souvent un jeu de mots.",
+      ],
+      faq: [
+        ["Comment jouer à Groupes de mots ?", "Il faut trouver quatre groupes de quatre mots qui ont un point commun. Choisissez quatre mots et validez ; vous avez droit à quatre erreurs avant la fin de la manche."],
+        ["Y a-t-il une grille du jour ?", "Oui. La grille du jour est la même pour tous et vous pouvez partager votre résultat en carrés de couleur sans dévoiler les réponses."],
+        ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes mots, et le premier à trouver les quatre groupes gagne."],
+        ["Est-ce gratuit ?", "Oui. On joue gratuitement dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
     crossword: {
       intro:
         "Une mini grille de mots croisés gratuite chaque jour, et des grilles illimitées en Facile, Moyen et Difficile. Des définitions courtes et accessibles, écrites en français, à résoudre en quelques minutes sur téléphone ou ordinateur.",

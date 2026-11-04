@@ -27,6 +27,7 @@ import { dinorun } from "./dinorun";
 import { pingpong } from "./pingpong";
 import { mancala } from "./mancala";
 import { scramble } from "./scramble";
+import { groups } from "./groups";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -55,4 +56,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   pingpong,
   mancala,
   scramble,
+  groups,
 };

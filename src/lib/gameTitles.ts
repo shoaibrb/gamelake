@@ -8,6 +8,32 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  groups: {
+    en: {
+      title: "Word Groups: Free Word Connections Game",
+      description: "Sort 16 words into 4 hidden groups in this free word connections game. Easy to Hard, a daily board you can share, and races with friends. No download.",
+    },
+    es: {
+      title: "Agrupar palabras: juego gratis de conexiones",
+      description: "Agrupa 16 palabras en 4 grupos ocultos en este juego gratis de conexiones. De fácil a difícil, reto diario para compartir y carreras con amigos.",
+    },
+    pt: {
+      title: "Agrupar Palavras: jogo grátis de conexões",
+      description: "Separe 16 palavras em 4 grupos escondidos neste jogo grátis de conexões. Do fácil ao difícil, desafio diário para compartilhar e corridas com amigos.",
+    },
+    tr: {
+      title: "Kelime Grupları: ücretsiz bağlantı oyunu",
+      description: "16 kelimeyi 4 gizli gruba ayır. Kolaydan zora seviyeler, paylaşabileceğin günlük tahta ve arkadaşlarınla yarış. Ücretsiz, indirme yok.",
+    },
+    fr: {
+      title: "Groupes de mots : jeu d'associations gratuit",
+      description: "Classez 16 mots en 4 groupes cachés dans ce jeu d'associations gratuit. De facile à difficile, une grille du jour à partager et des courses entre amis.",
+    },
+    de: {
+      title: "Wortgruppen: kostenloses Wortspiel online",
+      description: "Ordne 16 Wörter in 4 versteckte Gruppen. Von leicht bis schwer, ein Tagesrätsel zum Teilen und Wettläufe mit Freunden. Kostenlos, ohne Download.",
+    },
+  },
   scramble: {
     en: {
       title: "Word Scramble: Unscramble Words Free Online",

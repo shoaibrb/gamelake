@@ -305,6 +305,29 @@ const pt: GuideSet = {
         ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
       ],
     },
+    groups: {
+      intro:
+        "Agrupar Palavras é um jogo grátis de conexões: dezesseis palavras escondem quatro grupos de quatro, e você descobre o que as liga. Algumas palavras cabem em dois grupos, então pense antes de conferir. Com quatro erros a rodada acaba. Tem níveis do Fácil ao Difícil, um desafio Diário novo todo dia e corridas contra um amigo.",
+      howTo: [
+        "Olhe as dezesseis palavras e encontre quatro que tenham algo em comum: um tipo de coisa, uma palavra que completa uma expressão ou um padrão escondido.",
+        "Toque nas quatro palavras e depois em Conferir. Se acertar, elas viram uma barra colorida com o nome do grupo.",
+        "Cada erro custa uma das suas quatro vitórias-régias. Se três das quatro estavam certas, o Hops avisa que falta uma.",
+        "Os grupos têm quatro níveis, em verde-limão (o mais fácil), turquesa, laranja e violeta (jogo de palavras). Fácil usa os dois primeiros; Médio, um de cada; Difícil, os mais complicados.",
+        "Embaralhar muda as palavras de lugar e muitas vezes revela uma ligação. Com Me ensina, o Hops diz o grupo mais fácil que falta e uma das palavras dele.",
+      ],
+      tips: [
+        "Ache primeiro uma palavra que só possa ir num grupo e monte o grupo a partir dela.",
+        "Cuidado com as pegadinhas: se cinco palavras parecem caber num grupo, uma delas é de outro.",
+        "Fale as palavras com um espaço antes ou depois, como PEIXE-___ ou ___ DO MAR.",
+        "Olhe dentro das palavras longas: elas podem esconder bichos, números ou outras palavras. O grupo violeta costuma ser jogo de palavras.",
+      ],
+      faq: [
+        ["Como se joga Agrupar Palavras?", "Você precisa achar quatro grupos de quatro palavras com algo em comum. Escolha quatro palavras e confira; pode errar quatro vezes antes de a rodada acabar."],
+        ["Tem desafio diário?", "Sim. O tabuleiro Diário é igual para todos naquele dia, e você pode compartilhar o resultado em quadradinhos coloridos sem entregar as respostas."],
+        ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas palavras, e quem achar os quatro grupos primeiro vence."],
+        ["É grátis?", "Sim. Dá para jogar grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
     crossword: {
       intro:
         "Palavras cruzadas grátis: uma minicruzadinha nova todo dia e jogos ilimitados no Fácil, Médio e Difícil. Dicas curtas e simpáticas em português, para resolver em poucos minutos no celular ou no computador.",
