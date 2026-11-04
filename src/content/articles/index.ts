@@ -82,6 +82,20 @@ import mancalaStrategy from "./en/mancala-strategy";
 import heartsHowToPlay from "./en/how-to-play-hearts";
 import heartsStrategy from "./en/hearts-strategy";
 import heartsMoon from "./en/shooting-the-moon-hearts";
+import spadesHowToPlay from "./en/how-to-play-spades";
+import spadesScoring from "./en/spades-scoring";
+import spadesStrategy from "./en/spades-strategy";
+import pyramidHowToPlay from "./en/how-to-play-pyramid-solitaire";
+import pyramidStrategy from "./en/pyramid-solitaire-strategy";
+import scrambleChristmas from "./en/christmas-word-scramble";
+import scrambleThanksgiving from "./en/thanksgiving-word-scramble";
+import scrambleHalloween from "./en/halloween-word-scramble";
+import scrambleHowTo from "./en/how-to-unscramble-words";
+import groupsHowToPlay from "./en/how-to-play-word-groups";
+import groupsStrategy from "./en/word-groups-strategy";
+import farkleRules from "./en/farkle-rules";
+import farkleScoring from "./en/farkle-scoring";
+import farkleStrategy from "./en/farkle-strategy";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -169,6 +183,20 @@ export const articles: Article[] = [
   heartsHowToPlay,
   heartsStrategy,
   heartsMoon,
+  spadesHowToPlay,
+  spadesScoring,
+  spadesStrategy,
+  pyramidHowToPlay,
+  pyramidStrategy,
+  scrambleHowTo,
+  scrambleChristmas,
+  scrambleThanksgiving,
+  scrambleHalloween,
+  groupsHowToPlay,
+  groupsStrategy,
+  farkleRules,
+  farkleScoring,
+  farkleStrategy,
 ];
 
 export const guidesPath = "/guides/";

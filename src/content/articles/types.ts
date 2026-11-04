@@ -572,7 +572,11 @@ export type DiagramSpec =
   | DinoRunDiagram
   | PingPongDiagram
   | MancalaDiagram
-  | HeartsDiagram;
+  | HeartsDiagram
+  | PyramidDiagram
+  | LettersDiagram
+  | GroupsDiagram
+  | DiceDiagram;
 
 /**
  * A Hearts table from above: you at the bottom, Hops left, Pip top, Shelly right (seats 0–3).
@@ -596,6 +600,10 @@ export type HeartsDiagram = {
   pass?: "left" | "right" | "across";
   /** Points each seat has, shown after its name. */
   points?: [number, number, number, number];
+  /** Short text after each seat's name instead of points, e.g. a Spades bid ("bid 4", "nil"); "" for none. */
+  tags?: [string, string, string, string];
+  /** Spades seating: Pip on the left, Hops (your partner) across, Shelly on the right. Default: the Hearts table. */
+  seats?: "spades";
   maxWidth?: number;
 };
 
@@ -802,4 +810,71 @@ export type Article = {
 export type TranslatedArticle = Article & {
   /** Slug of the English article this translates (also its file name). */
   source: string;
+};
+
+/**
+ * Pyramid Solitaire. `rows[r]` has r + 1 cards ("Qs", "10h"…), "" for a card already removed.
+ * Covered cards are dimmed automatically. Stock is drawn face down (number of cards), waste face up.
+ */
+export type PyramidDiagram = {
+  kind: "pyramid";
+  rows: string[][];
+  stock?: number;
+  waste?: string;
+  /** Labels under the stock and the waste. */
+  labels?: [string, string];
+  /** Cards to ring in lime / orange. */
+  ring?: string[];
+  warn?: string[];
+  /** Dashed lime lines joining two cards that make 13. */
+  pairs?: [string, string][];
+  note?: string;
+  maxWidth?: number;
+};
+
+/** Word Scramble letter tiles. `slots` is the answer row ("_" = empty), drawn under the tiles. */
+export type LettersDiagram = {
+  kind: "letters";
+  tiles: string;
+  slots?: string;
+  /** Slots drawn lime (the word is right) instead of teal. */
+  solved?: boolean;
+  /** Tile indexes to light up lime (a letter pair or ending to spot). */
+  highlight?: number[];
+  /** Tile indexes already used (faded). */
+  used?: number[];
+  /** Theme shown above the tiles. */
+  theme?: string;
+  maxWidth?: number;
+};
+
+/** Word Groups board: solved groups as coloured bars (level 1–4), then the words left, four a row. */
+export type GroupsDiagram = {
+  kind: "groups";
+  words: string[];
+  solved?: { name: string; level: 1 | 2 | 3 | 4; words: string[] }[];
+  /** Words selected (lime). */
+  picked?: string[];
+  /** Words outlined orange (a red herring). */
+  warn?: string[];
+  /** Mistakes made so far (draws the four lily pads). */
+  mistakes?: number;
+  maxWidth?: number;
+};
+
+/** Dice (Farkle): one row per roll. `keep` rings scoring dice lime, `dim` fades dice that don't count. */
+export type DiceDiagram = {
+  kind: "dice";
+  rows: {
+    dice: number[];
+    keep?: number[];
+    dim?: number[];
+    /** Short text left of the dice, e.g. "Roll 1". */
+    label?: string;
+    /** Points on the right, e.g. "+150" or "Farkle!". */
+    pts?: string;
+    /** Draw the points in orange (a Farkle). */
+    farkle?: boolean;
+  }[];
+  maxWidth?: number;
 };

@@ -39,6 +39,7 @@ import { DinoRun } from "./DinoRunDiagram";
 import { PingPong } from "./PingPongDiagram";
 import { Mancala } from "./MancalaDiagram";
 import { Hearts } from "./HeartsDiagram";
+import { Dice, Groups, Letters, Pyramid } from "./WordCardDiagrams";
 import type {
   CardsDiagram,
   MahjongDiagram,
@@ -3640,5 +3641,13 @@ export function Diagram({
       return <Mancala d={spec} alt={alt} t={t.mancala} />;
     case "hearts":
       return <Hearts d={spec} alt={alt} you={t.hearts.you} />;
+    case "pyramid":
+      return <Pyramid d={spec} alt={alt} />;
+    case "letters":
+      return <Letters d={spec} alt={alt} />;
+    case "groups":
+      return <Groups d={spec} alt={alt} />;
+    case "dice":
+      return <Dice d={spec} alt={alt} />;
   }
 }

@@ -22,7 +22,7 @@ function parse(code: string) {
   return { rank: code.slice(0, -1), suit };
 }
 
-function Card({
+export function Card({
   x,
   y,
   code,
@@ -89,6 +89,8 @@ function Card({
 }
 
 const SEAT_CHAR = [0, 1, 2, 3];
+/** Spades seats: you, Pip, Hops, Shelly (the Spades game's own faces). */
+const SPADES_CHAR = [0, 2, 1, 3];
 
 export function Hearts({
   d,
@@ -105,7 +107,7 @@ export function Hearts({
   const H = hasHand ? tableH + 92 : tableH;
   const cx = W / 2;
   const cy = 122;
-  const names = [you, "Hops", "Pip", "Shelly"];
+  const names = d.seats === "spades" ? [you, "Pip", "Hops", "Shelly"] : [you, "Hops", "Pip", "Shelly"];
   const ringOf = (c: string) =>
     d.ring?.includes(c) ? "lime" : d.warn?.includes(c) ? "orange" : undefined;
   // where each seat's name sits, and where its card lands in the trick
@@ -145,12 +147,16 @@ export function Hearts({
       {/* the players */}
       {seat.map((p, i) => {
         const win = d.winner === i;
-        const label = d.points ? `${names[i]} · ${d.points[i]}` : names[i];
+        const tag = d.tags ? d.tags[i] : d.points ? String(d.points[i]) : "";
+        const label = tag ? `${names[i]} · ${tag}` : names[i];
         const wl = label.length * 7.4 + (i === 0 ? 14 : 34);
+        // keep the label inside the picture (side seats with a long tag would run off the edge)
+        const px = Math.min(Math.max(p.x, wl / 2 + 4), W - wl / 2 - 4);
+        const chars = d.seats === "spades" ? SPADES_CHAR : SEAT_CHAR;
         return (
           <g key={i}>
             <rect
-              x={p.x - wl / 2}
+              x={px - wl / 2}
               y={p.y - 12}
               width={wl}
               height={24}
@@ -160,18 +166,18 @@ export function Hearts({
             />
             {i !== 0 && (
               <svg
-                x={p.x - wl / 2 + 3}
+                x={px - wl / 2 + 3}
                 y={p.y - 10}
                 width={20}
                 height={20}
                 viewBox="-20 -20 40 40"
                 overflow="visible"
               >
-                <TokenArt char={SEAT_CHAR[i]} />
+                <TokenArt char={chars[i]} />
               </svg>
             )}
             <text
-              x={p.x + (i === 0 ? 0 : 11)}
+              x={px + (i === 0 ? 0 : 11)}
               y={p.y + 4.5}
               textAnchor="middle"
               fontSize={13}
