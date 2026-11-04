@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ArticleView } from "@/components/ArticleView";
 import { GameView, gameAlternates } from "@/components/GameView";
 import { gameOf } from "@/content/articles";
-import { coverUrl, findGameBySlug, games, gamesSegment } from "@/lib/games";
+import { coverUrl, findGameBySlug, games, gamesSegment, coverImage } from "@/lib/games";
 import {
   articleAlternates,
   findLocalizedArticle,
@@ -68,6 +68,7 @@ export async function generateMetadata({ params }: { params: Params }) {
     title: `${seo?.title ?? game.name[lang]} | GameLake`,
     description: seo?.description ?? game.blurb[lang],
     alternates: gameAlternates(game),
+    image: coverImage(game, lang),
   });
 }
 

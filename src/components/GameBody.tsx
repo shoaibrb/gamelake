@@ -1,4 +1,5 @@
 import type { Game } from "@/lib/games";
+import { coverAlt } from "@/lib/games";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { guideSet } from "@/content/guides";
 import { CoachProvider } from "@/games/shared/Coach";
@@ -130,7 +131,7 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>
-            <GameArt art={game.art} />
+            <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
           </div>
           <div className={s.stageMessage}>
             <span className={s.badge}>

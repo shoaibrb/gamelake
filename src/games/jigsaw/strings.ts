@@ -11,6 +11,8 @@ export type JigStrings = {
   picture: string;
   pickTitle: string;
   pictureN: (n: number) => string;
+  /** Each picture in words (alt text), keyed by scene id. */
+  pictureNames: Record<string, string>;
   close: string;
   solved: string;
   solvedBody: string;
@@ -34,6 +36,24 @@ export type JigStrings = {
 };
 
 const en: JigStrings = {
+  pictureNames: {
+    "foxes": "Foxes by the lake",
+    "balloons": "Hot-air balloons over the hills",
+    "reef": "Coral reef",
+    "puffins": "Puffins on the cliffs",
+    "pandas": "Pandas in the bamboo",
+    "garden": "Flower garden",
+    "village": "Lakeside village",
+    "savanna": "Animals on the savanna",
+    "cabin": "Cabin in the woods",
+    "owls": "Owls at night",
+    "rainforest": "Rainforest",
+    "penguins": "Penguins on the ice",
+    "harbour": "Harbour with boats",
+    "japanese-garden": "Japanese garden",
+    "farm": "Farm",
+    "meadow": "Meadow in bloom",
+  },
   help: "Drag pieces from the tray onto the board. A piece clicks into place when it's close to its spot. Pieces that fit together join up.",
   pieces: "Pieces",
   moves: "Moves",
@@ -112,6 +132,24 @@ const whereEs: Record<Where, string> = {
   bottom: "la parte de abajo",
 };
 const es: JigStrings = {
+  pictureNames: {
+    "foxes": "Zorros junto al lago",
+    "balloons": "Globos sobre las colinas",
+    "reef": "Arrecife de coral",
+    "puffins": "Frailecillos en los acantilados",
+    "pandas": "Pandas entre bambú",
+    "garden": "Jardín de flores",
+    "village": "Pueblo junto al lago",
+    "savanna": "Animales en la sabana",
+    "cabin": "Cabaña en el bosque",
+    "owls": "Búhos de noche",
+    "rainforest": "Selva tropical",
+    "penguins": "Pingüinos en el hielo",
+    "harbour": "Puerto con barcos",
+    "japanese-garden": "Jardín japonés",
+    "farm": "Granja",
+    "meadow": "Prado en flor",
+  },
   help: "Arrastra las piezas de la bandeja al tablero. Una pieza encaja sola cuando está cerca de su sitio. Las piezas que van juntas se unen.",
   pieces: "Piezas",
   moves: "Movimientos",
@@ -178,6 +216,24 @@ const wherePt: Record<Where, string> = {
   bottom: "a parte de baixo",
 };
 const pt: JigStrings = {
+  pictureNames: {
+    "foxes": "Raposas à beira do lago",
+    "balloons": "Balões sobre as colinas",
+    "reef": "Recife de coral",
+    "puffins": "Papagaios-do-mar nos penhascos",
+    "pandas": "Pandas no bambuzal",
+    "garden": "Jardim de flores",
+    "village": "Vila à beira do lago",
+    "savanna": "Animais na savana",
+    "cabin": "Cabana na floresta",
+    "owls": "Corujas à noite",
+    "rainforest": "Floresta tropical",
+    "penguins": "Pinguins no gelo",
+    "harbour": "Porto com barcos",
+    "japanese-garden": "Jardim japonês",
+    "farm": "Fazenda",
+    "meadow": "Campo florido",
+  },
   help: "Arraste as peças da bandeja para o tabuleiro. A peça encaixa sozinha quando chega perto do lugar certo. Peças que se encaixam ficam juntas.",
   pieces: "Peças",
   moves: "Jogadas",
@@ -244,6 +300,24 @@ const whereTr: Record<Where, string> = {
   bottom: "alt kısmı",
 };
 const tr: JigStrings = {
+  pictureNames: {
+    "foxes": "Göl kenarında tilkiler",
+    "balloons": "Tepelerin üstünde balonlar",
+    "reef": "Mercan resifi",
+    "puffins": "Kayalıklarda deniz papağanları",
+    "pandas": "Bambular arasında pandalar",
+    "garden": "Çiçek bahçesi",
+    "village": "Göl kenarında köy",
+    "savanna": "Savanda hayvanlar",
+    "cabin": "Ormanda kulübe",
+    "owls": "Gece baykuşları",
+    "rainforest": "Yağmur ormanı",
+    "penguins": "Buzda penguenler",
+    "harbour": "Teknelerle liman",
+    "japanese-garden": "Japon bahçesi",
+    "farm": "Çiftlik",
+    "meadow": "Çiçekli çayır",
+  },
   help: "Parçaları alttaki tepsiden tahtaya sürükle. Parça yerine yaklaşınca kendiliğinden oturur. Birbirine uyan parçalar birleşir.",
   pieces: "Parça",
   moves: "Hamle",
@@ -310,6 +384,24 @@ const whereFr: Record<Where, string> = {
   bottom: "le bas",
 };
 const fr: JigStrings = {
+  pictureNames: {
+    "foxes": "Renards au bord du lac",
+    "balloons": "Montgolfières sur les collines",
+    "reef": "Récif de corail",
+    "puffins": "Macareux sur les falaises",
+    "pandas": "Pandas dans les bambous",
+    "garden": "Jardin fleuri",
+    "village": "Village au bord du lac",
+    "savanna": "Animaux de la savane",
+    "cabin": "Cabane dans les bois",
+    "owls": "Hiboux la nuit",
+    "rainforest": "Forêt tropicale",
+    "penguins": "Manchots sur la glace",
+    "harbour": "Port et bateaux",
+    "japanese-garden": "Jardin japonais",
+    "farm": "Ferme",
+    "meadow": "Prairie en fleurs",
+  },
   help: "Faites glisser les pièces du plateau du bas vers le cadre. Une pièce se met en place toute seule quand elle est près de son emplacement. Les pièces qui vont ensemble s'assemblent.",
   pieces: "Pièces",
   moves: "Coups",
@@ -376,6 +468,24 @@ const whereDe: Record<Where, string> = {
   bottom: "der untere Teil",
 };
 const de: JigStrings = {
+  pictureNames: {
+    "foxes": "Füchse am See",
+    "balloons": "Heißluftballons über den Hügeln",
+    "reef": "Korallenriff",
+    "puffins": "Papageitaucher an den Klippen",
+    "pandas": "Pandas im Bambus",
+    "garden": "Blumengarten",
+    "village": "Dorf am See",
+    "savanna": "Tiere in der Savanne",
+    "cabin": "Hütte im Wald",
+    "owls": "Eulen bei Nacht",
+    "rainforest": "Regenwald",
+    "penguins": "Pinguine auf dem Eis",
+    "harbour": "Hafen mit Booten",
+    "japanese-garden": "Japanischer Garten",
+    "farm": "Bauernhof",
+    "meadow": "Blühende Wiese",
+  },
   help: "Zieh die Teile aus der Ablage aufs Brett. Ein Teil rastet ein, sobald es nah an seinem Platz ist. Teile, die zusammenpassen, verbinden sich.",
   pieces: "Teile",
   moves: "Züge",

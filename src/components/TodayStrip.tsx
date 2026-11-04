@@ -1,5 +1,6 @@
 "use client";
 
+import { coverAlt } from "@/lib/games";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
@@ -98,7 +99,7 @@ export function TodayStrip({
             <span className={s.stripNextCover} aria-hidden="true">
               {snap?.next?.cover && (
                 // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
-                <img src={snap.next.cover} alt="" width={40} height={40} decoding="async" />
+                <img src={snap.next.cover} alt={coverAlt(locale, snap.next.name)} width={40} height={40} decoding="async" />
               )}
             </span>
             <span className={s.stripNextText}>

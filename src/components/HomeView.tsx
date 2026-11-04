@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryNames, games, type Category } from "@/lib/games";
+import { categoryNames, games, type Category, coverAlt } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameCard, gameHref } from "./GameCard";
@@ -148,7 +148,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
           <Link href={gameHref(locale, featured)} className={s.featured}>
             <div className={s.featuredArt}>
-              <GameArt art={featured.art} priority />
+              <GameArt art={featured.art} priority alt={coverAlt(locale, featured.name[locale])} />
             </div>
             <div className={s.featuredText}>
               <span

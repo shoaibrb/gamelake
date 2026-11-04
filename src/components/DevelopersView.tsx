@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { embeddableGames } from "@/lib/games";
+import { embeddableGames, coverAlt } from "@/lib/games";
 import { locales, type Locale } from "@/lib/i18n";
 import { developersPath, developersStrings } from "@/lib/developerStrings";
 import { pageMetadata, siteUrl } from "@/lib/seo";
@@ -100,7 +100,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
               {list.map((g) => (
                 <div key={g.id} className={d.gameCard}>
                   <Link href={gameHref(locale, g)} className={d.gameThumb} tabIndex={-1} aria-hidden="true">
-                    <GameArt art={g.art} />
+                    <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                   </Link>
                   <Link href={gameHref(locale, g)}>
                     <strong>{g.name[locale]}</strong>

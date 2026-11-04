@@ -4,16 +4,17 @@ import { coverUrl, type GameArt as Art } from "@/lib/games";
  * Cover art for every game. Games with a drawn cover in
  * /public/covers show the picture; the rest fall back to the drawn SVG.
  */
-export function GameArt({ art, priority }: { art: Art; priority?: boolean }) {
+/** `alt`: the game's name in words (coverAlt); leave empty only where the picture is purely decorative. */
+export function GameArt({ art, priority, alt = "" }: { art: Art; priority?: boolean; alt?: string }) {
   const cover = coverUrl(art);
   if (cover) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
       <img
         src={cover}
-        alt=""
-        width={800}
-        height={800}
+        alt={alt}
+        width={720}
+        height={720}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         style={{

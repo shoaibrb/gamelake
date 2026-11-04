@@ -103,7 +103,10 @@ export function pageMetadata(opts: {
   title: string;
   description: string;
   alternates: Record<Locale, string>;
+  /** The page's own picture (game cover): what search engines and link previews should show. */
+  image?: { url: string; width: number; height: number; alt: string };
 }): Metadata {
+  const images = opts.image ? [{ url: opts.image.url, width: opts.image.width, height: opts.image.height, alt: opts.image.alt }] : undefined;
   const languages = Object.fromEntries(
     locales.map((l) => [hreflang[l], `${siteUrl}${opts.alternates[l]}`]),
   );
@@ -125,7 +128,11 @@ export function pageMetadata(opts: {
       siteName: "GameLake",
       locale: hreflang[opts.locale].replace("-", "_"),
       type: "website",
+      ...(images ? { images } : {}),
     },
+    ...(images
+      ? { twitter: { card: "summary_large_image", title: opts.title, description: opts.description, images } }
+      : {}),
     icons: {
       icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
       apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],

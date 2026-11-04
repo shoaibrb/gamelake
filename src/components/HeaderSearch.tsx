@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "@/lib/i18n";
+import { coverAlt } from "@/lib/games";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { searchGames, searchGuides, type SearchIndex } from "@/lib/search";
@@ -201,7 +203,7 @@ export function HeaderSearch({ locale, action, t }: { locale: string; action: st
                   <span className={s.sThumb} aria-hidden="true">
                     {g.cover && (
                       // eslint-disable-next-line @next/next/no-img-element -- static export, tiny thumbnail
-                      <img src={g.cover} alt="" width={40} height={40} loading="lazy" decoding="async" />
+                      <img src={g.cover} alt={coverAlt(locale as Locale, g.name)} width={40} height={40} loading="lazy" decoding="async" />
                     )}
                   </span>
                   <span className={s.sText}>

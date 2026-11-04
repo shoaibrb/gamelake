@@ -1,5 +1,6 @@
 "use client";
 
+import { coverAlt } from "@/lib/games";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
@@ -205,7 +206,7 @@ export function DailyHub({ locale, items }: { locale: Locale; items: DailyItem[]
                 <div className={s.itemCover} aria-hidden="true">
                   {it.cover && (
                     // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
-                    <img src={it.cover} alt="" width={72} height={72} loading="lazy" decoding="async" />
+                    <img src={it.cover} alt={coverAlt(locale, it.name)} width={72} height={72} loading="lazy" decoding="async" />
                   )}
                   {isDone && <span className={s.itemCheck}>✓</span>}
                 </div>

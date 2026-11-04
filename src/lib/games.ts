@@ -57,6 +57,33 @@ export function coverUrl(art: GameArt): string | null {
   return coversAvailable.has(art) ? `/covers/${art}.webp` : null;
 }
 
+/** Covers are drawn square at this size (scripts/covers). */
+export const COVER_PX = 720;
+
+/** Alt text for a game's cover picture, in the page's language. */
+export function coverAlt(locale: Locale, name: string): string {
+  switch (locale) {
+    case "es":
+      return `Portada del juego ${name}`;
+    case "pt":
+      return `Capa do jogo ${name}`;
+    case "tr":
+      return `${name} oyununun kapak resmi`;
+    case "fr":
+      return `Illustration du jeu ${name}`;
+    case "de":
+      return `Titelbild des Spiels ${name}`;
+    default:
+      return `${name} game cover`;
+  }
+}
+
+/** The cover as page metadata (og:image and twitter card), or nothing for a game without one. */
+export function coverImage(game: Game, locale: Locale) {
+  const url = coverUrl(game.art);
+  return url ? { url, width: COVER_PX, height: COVER_PX, alt: coverAlt(locale, game.name[locale]) } : undefined;
+}
+
 export type Game = {
   id: string;
   art: GameArt;

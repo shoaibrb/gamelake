@@ -529,6 +529,28 @@
   gap: 12px;
   padding: var(--space-6);
 }
+/* Title block on a game page: the game's cover sits at the right, text wraps around it */
+.titleBlock::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.titleCover {
+  float: right;
+  width: 112px;
+  height: 112px;
+  margin: 2px 0 8px 16px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: 0 4px 0 var(--surface-sunken);
+}
+@media (max-width: 640px) {
+  .titleCover {
+    width: 84px;
+    height: 84px;
+    margin-left: 12px;
+  }
+}
 .titleRow {
   display: flex;
   flex-wrap: wrap;

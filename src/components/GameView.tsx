@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { categoryNames, games, gamesSegment, isEmbeddable, type Game } from "@/lib/games";
+import { categoryNames, games, gamesSegment, isEmbeddable, type Game, coverImage, coverAlt } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
@@ -31,6 +31,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   const t = getDictionary(locale);
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
+  const ownCover = coverImage(game, locale);
   const guide = gs.games[game.id];
   // Strategy guides published in this language (none: no panel).
   const articles = localizedArticlesForGame(locale, game.id);
@@ -114,7 +115,20 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
             >
               <GameBody locale={locale} game={game} />
             </PlayerFrame>
-            <div>
+            <div className={s.titleBlock}>
+              {ownCover && (
+                // the game's own picture, so search engines show this game's cover for this page
+                // eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer
+                <img
+                  className={s.titleCover}
+                  src={ownCover.url}
+                  alt={ownCover.alt}
+                  width={ownCover.width}
+                  height={ownCover.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className={s.titleRow}>
                 <h1 className={s.gameTitle}>{game.name[locale]}</h1>
                 {game.original && (
@@ -200,7 +214,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
             {next.map((g) => (
               <Link key={g.id} href={gameHref(locale, g)} className={s.row}>
                 <span className={s.rowThumb}>
-                  <GameArt art={g.art} />
+                  <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                 </span>
                 <span>
                   <strong style={{ display: "block", fontSize: 15 }}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverAlt } from "@/lib/games";
 import { guideStrings, listFormat } from "@/lib/guideStrings";
 import {
   gamesWithLocalizedGuides,
@@ -83,7 +84,7 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
           >
             <div className={g.groupHead}>
               <span className={g.groupArt}>
-                <GameArt art={game.art} />
+                <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
               </span>
               <h2 id={`g-${game.id}`}>{game.name[locale]}</h2>
               <Link href={gameHref(locale, game)} className={g.groupPlay}>

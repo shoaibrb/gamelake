@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { gameOf } from "@/content/articles";
 import type { Block } from "@/content/articles/types";
-import { coverUrl } from "@/lib/games";
+import { coverUrl, coverAlt } from "@/lib/games";
 import { guideStrings } from "@/lib/guideStrings";
 import {
   articleSwitcher,
@@ -313,7 +313,7 @@ export function ArticleView({ article }: { article: LocalizedArticle }) {
 
           <aside className={g.playCard} aria-label={t.playAria(gameName)}>
             <span className={g.playArt}>
-              <GameArt art={game.art} />
+              <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
             </span>
             <span className={g.playText}>
               <strong>{t.tryItNow}</strong>
