@@ -5,8 +5,9 @@ Poki-style browser games portal at gamelake.com. Next.js 15 static export on Clo
 Site operator (legal pages): Escenders (escenders.com). Contact: hello@gamelake.com.
 
 ## Online tables
-Live seats (4 in a Row online, Crossword race) run on the `gamelake-tables` Worker in `tables/` (Durable Objects,
-bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). Shared messages: `src/games/shared/tableProtocol.ts`;
+Online play (25 games: turn games, races, score races, real-time Ping Pong) runs on the `gamelake-tables` Worker in
+`tables/` (Durable Objects, bound to Pages as TABLE and LOBBY; site side in `functions/rt/`). The same Worker's cron
+(every 15 min, `tables/wrangler.toml`) sends the daily-puzzle push reminders (`server/push.ts` → `sendDueReminders`). Shared messages: `src/games/shared/tableProtocol.ts`;
 client hook `useTable`, UI `Online.tsx`, strings `onlineStrings.ts`. See `tables/README.md` to add a game.
 
 ## Commits
@@ -18,13 +19,22 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Games are embeddable by default (Embed button, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
-   If it has a Daily mode: `daily: true` in games.ts, append the id to `DAILY_IDS` in
-   `src/games/shared/dailies.ts`, and make it honour the `#daily` link from the Daily hub.
-3. Cover + scene art in the lake/Hop style (`public/covers`, `public/scenes`), add the id to `coversAvailable`.
+   If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
+   `src/games/shared/dailies.ts` (never reorder it: saved history uses the bit order), add it to `DAILY_IDS` only if
+   it should count for the hub/streak, and make it honour the `#daily` link from the Daily hub.
+   Daily content must not repeat soon: walk a shuffled list per round (see crossword/wordsearch/nonograms/jigsaw
+   `dailyPuzzle`/`dailyPick`), and when changing a daily, start the new order from a future date so today's
+   puzzle never changes mid-day.
+3. Cover art in the lake/Hop style (`public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
+   the page's og:image and shows beside the title). Scene art in `public/scenes` where the game has a painted lake.
+   Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
    Its howTo steps also feed the first-time "How to play" card.
-5. Harder games (logic, cards, tiles): add "Teach me" — highlight the move AND explain why in plain words
-   (GameShell `lesson` prop). See Minesweeper's `teach()` for the pattern.
+5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
+   doesn't apply, e.g. online); the shell draws the one shared button next to Hop. Hop says the hint (`say(...)` /
+   quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
+   print it anywhere else. See Minesweeper's `teach()` for explaining the move in plain words.
+   Card games: use `src/games/cards/CardBoard` and the `cards` category; sponsor card backs then work automatically.
 6. Keyword research (Ahrefs, US + the other locales): question / "how to win" / rules / history searches,
    low difficulty first. Write 2–4 strategy guides for the game under /guides, each with a direct answer in the
    first paragraph, lake-style diagrams, an FAQ with structured data, a "Play now" button and links to the game
@@ -32,3 +42,12 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 7. Avoid trademarked names in game names and URLs (e.g. "Sea Battle", not Battleship; "4 in a Row", not Connect 4).
    A brand may be mentioned once, neutrally, in body text. Old slugs get a 301 in `public/_redirects`.
 8. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
+
+## Admin portal
+`/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
+the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
+every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
+to `permFor`. Sponsors (`server/sponsors.ts`): per-game button and card-back image, public via `/api/config`, shown on
+gamelake.com only (not in embeds). Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
+without asking.
+
