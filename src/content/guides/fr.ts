@@ -1190,6 +1190,35 @@ const fr: GuideSet = {
         ["Le Solitaire Golf est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
       ],
     },
+    tripeaks: {
+      intro:
+        "Jouez au Solitaire TriPeaks gratuitement en ligne : 28 cartes forment trois pics qui se chevauchent, et vous les videz en jouant des cartes d'un rang au-dessus ou en dessous de la défausse, quelle que soit la couleur. Les longues séries rapportent de plus en plus et chaque sommet donne un bonus. Chaque donne ici a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile, jouez la donne du jour ou activez le look classique.",
+      howTo: [
+        "La rangée du bas, de dix cartes, commence face visible. Une carte se joue quand rien ne la recouvre : touchez-la ou faites-la glisser sur la défausse.",
+        "Elle doit être d'un rang au-dessus ou en dessous de la carte du dessus : un 9 va sur un 8 ou un 10. La couleur ne compte pas. En Facile et Moyen, le roi et l'as se suivent (Q–K–A–2) ; en Difficile, non.",
+        "Une carte cachée se retourne dès que les deux cartes qui la recouvrent sont parties.",
+        "Si rien ne va, touchez la pioche pour retourner une nouvelle carte sur la défausse. Le badge de la pioche indique combien de cartes il lui reste.",
+        "Chaque carte d'une série vaut 10 points de plus que la précédente, donc les longues séries rapportent gros ; tirer une carte lance une nouvelle série. Chaque sommet ajoute un bonus, et les cartes de pioche inutilisées comptent quand vous gagnez.",
+        "Videz les trois pics pour gagner. Si la pioche est vide et que rien ne va, annulez quelques coups ou rejouez la donne.",
+      ],
+      tips: [
+        "Jouez d'abord les cartes qui retournent des cartes cachées : chaque nouvelle carte est une chance de plus de prolonger la série.",
+        "Avant de lancer une série, cherchez le chemin le plus long : 7, 8, 9, 10 rapporte bien plus que s'arrêter au 8.",
+        "Quand deux cartes conviennent, gardez celle qui fera le meilleur pont plus tard, surtout si c'est la dernière de son rang sur la table.",
+        "Travaillez les trois pics. Un pic négligé garde ses cartes cachées bloquées jusqu'à la fin.",
+        "Ne tirez que si rien d'utile ne va : chaque carte de pioche dont vous n'avez pas besoin rapporte des points quand vous gagnez.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hops demande au solveur un coup qui garde la donne gagnable, le met en évidence et explique pourquoi en une phrase, sans dévoiler de carte cachée.",
+        "Activez le look classique pour le tapis vert et les cartes blanches, avec la cascade de cartes quand vous gagnez.",
+      ],
+      faq: [
+        ["Comment jouer au Solitaire TriPeaks ?", "Jouez sur la défausse toute carte visible et non recouverte qui est d'un rang au-dessus ou en dessous de la carte du dessus, quelle que soit la couleur. Les cartes se retournent quand elles sont dégagées. Si rien ne va, retournez une carte de la pioche. Videz les trois pics pour gagner."],
+        ["Un roi peut-il aller sur un as au TriPeaks ?", "En Facile et Moyen, oui : les rangs bouclent, donc un roi va sur un as ou une dame, et un as sur un roi ou un 2. En Difficile, ils ne bouclent pas."],
+        ["Comment se calcule le score au TriPeaks ?", "Chaque carte d'une série rapporte 10 de plus que la précédente (10, 20, 30…), donc les longues séries paient ; tirer dans la pioche lance une nouvelle série. Chaque sommet donne 150 de bonus, le dernier 500, et chaque carte de pioche restante à la victoire ajoute 25. Finir vite donne un bonus, et le niveau Moyen et la donne du jour doublent le total ; Difficile le triple."],
+        ["Toutes les parties de TriPeaks sont-elles gagnables ?", "Pas toutes les donnes au hasard, mais la plupart si l'on sait où est chaque carte. Chaque donne de GameLake a été vérifiée par un solveur selon les règles de son niveau, donc toutes sont gagnables."],
+        ["Qu'est-ce que le TriPeaks du jour ?", "Tout le monde reçoit la même donne chaque jour, avec les règles du niveau Moyen. Videz-la pour garder votre série quotidienne et comparer votre score avec vos amis."],
+        ["Le Solitaire TriPeaks est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+      ],
+    },
   },
 };
 

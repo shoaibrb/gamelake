@@ -1,0 +1,94 @@
+/* TriPeaks Solitaire: three peaks of cards on the lake (or green felt in the classic look). */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 6px 6px;
+}
+.table {
+  position: relative;
+  margin: 0 auto;
+}
+/* the area behind the peaks, where a sponsor's logo can show */
+.mark {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+/* cards left in the stock, and the run on the pile */
+.badge {
+  position: absolute;
+  z-index: 90000;
+  min-width: 26px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 12px/1.3 var(--font-sans);
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(2, 18, 26, 0.45);
+  pointer-events: none;
+}
+.runBadge {
+  background: #c8f53b;
+  color: #14303a;
+}
+/* points rising from the pile */
+.pop {
+  position: absolute;
+  z-index: 90001;
+  transform: translate(-50%, 0);
+  font: 800 15px/1 var(--font-display);
+  color: #fff8ea;
+  text-shadow: 0 2px 4px rgba(2, 18, 26, 0.7);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: rise 0.9s ease-out forwards;
+}
+.popBig {
+  font-size: 20px;
+  color: #c8f53b;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -38px) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: fade 0.9s linear forwards;
+  }
+  @keyframes fade {
+    0%,
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+.moves {
+  position: absolute;
+  right: 10px;
+  bottom: -2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(238, 246, 238, 0.7);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 640px) {
+  .wrap {
+    padding: 8px 0 6px;
+  }
+}

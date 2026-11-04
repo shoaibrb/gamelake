@@ -1190,6 +1190,35 @@ const pt: GuideSet = {
         ["A Paciência Golfe é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    tripeaks: {
+      intro:
+        "Jogue Paciência TriPeaks grátis online: 28 cartas formam três picos sobrepostos, e você os limpa jogando cartas uma acima ou uma abaixo da carta do monte, seja qual for o naipe. Sequências longas valem cada vez mais e cada cume dá bônus. Toda mão aqui foi verificada por um solucionador e tem solução. Escolha Fácil, Médio ou Difícil, jogue a mão do dia ou ative o visual clássico.",
+      howTo: [
+        "A fileira de baixo, com dez cartas, começa virada para cima. Uma carta pode ser jogada quando nada a cobre: toque nela ou arraste-a para o monte.",
+        "Ela precisa ser uma acima ou uma abaixo da carta do topo do monte: um 9 vai sobre um 8 ou um 10. O naipe não importa. No Fácil e no Médio o rei e o ás são vizinhos (Q–K–A–2); no Difícil não.",
+        "Uma carta virada para baixo vira assim que as duas cartas que a cobrem saem.",
+        "Quando nada encaixa, toque no monte de compra para virar uma carta nova no monte. A etiqueta mostra quantas cartas ainda restam para comprar.",
+        "Cada carta de uma sequência vale 10 pontos a mais que a anterior, então sequências longas rendem muito; comprar uma carta começa uma sequência nova. Cada cume soma um bônus e as cartas de compra não usadas contam quando você vence.",
+        "Limpe os três picos para vencer. Se a compra acabar e nada encaixar, desfaça algumas jogadas ou jogue a mão de novo.",
+      ],
+      tips: [
+        "Jogue primeiro as cartas que viram cartas fechadas: cada carta nova é mais uma chance de continuar a sequência.",
+        "Antes de começar uma sequência, procure o caminho mais longo: 7, 8, 9 e 10 vale muito mais que parar no 8.",
+        "Quando duas cartas encaixam, guarde a que serve melhor de ponte depois, principalmente se for a última do seu valor na mesa.",
+        "Trabalhe nos três picos. Um pico deixado de lado mantém suas cartas fechadas até o fim.",
+        "Compre só quando nada útil encaixar: cada carta de compra que você não precisar vale pontos quando vencer.",
+        "Travou? Toque em Me ensina: o Hops pergunta ao solucionador uma jogada que mantém a mão vencível, destaca a carta e explica o porquê numa frase, sem revelar nenhuma carta fechada.",
+        "Ative o visual clássico para feltro verde e cartas brancas, com a cascata de cartas quando você vence.",
+      ],
+      faq: [
+        ["Como se joga Paciência TriPeaks?", "Jogue no monte qualquer carta virada para cima e descoberta que seja uma acima ou uma abaixo da carta do topo, seja qual for o naipe. As cartas viram quando ficam livres. Quando nada encaixa, compre uma carta. Limpe os três picos para vencer."],
+        ["Um rei pode ir sobre um ás no TriPeaks?", "No Fácil e no Médio, sim: os valores dão a volta, então um rei vai sobre um ás ou uma dama, e um ás sobre um rei ou um 2. No Difícil não dão a volta."],
+        ["Como funciona a pontuação no TriPeaks?", "Cada carta de uma sequência vale 10 a mais que a anterior (10, 20, 30…), então sequências longas compensam; comprar começa uma sequência nova. Cada cume dá 150 de bônus, o último 500, e cada carta de compra que sobrar ao vencer soma 25. Terminar rápido dá um extra, e o Médio e a mão do dia dobram o total; o Difícil triplica."],
+        ["Toda partida de TriPeaks pode ser vencida?", "Nem toda mão aleatória, mas a maioria sim, se você souber onde está cada carta. Toda mão no GameLake foi verificada por um solucionador com as regras do seu nível, então todas têm solução."],
+        ["O que é o TriPeaks do dia?", "Todo mundo recebe a mesma mão a cada dia, com as regras do Médio. Limpe-a para manter sua sequência diária e comparar sua pontuação com os amigos."],
+        ["A Paciência TriPeaks é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

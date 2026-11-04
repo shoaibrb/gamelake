@@ -1342,6 +1342,7 @@ const LOGO_SPOTS: Record<string, string> = {
   okey: "faintly in the middle of the table, behind the stack and the indicator",
   wordladder: "faintly behind the ladder",
   golf: "faintly behind the seven columns",
+  tripeaks: "faintly behind the three peaks",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

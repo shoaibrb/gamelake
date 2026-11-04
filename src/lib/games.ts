@@ -45,7 +45,8 @@ export type GameArt =
   | "farkle"
   | "okey"
   | "wordladder"
-  | "golf";
+  | "golf"
+  | "tripeaks";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -75,6 +76,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "okey",
   "wordladder",
   "golf",
+  "tripeaks",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -854,6 +856,23 @@ export const games: Game[] = [
       tr: "Bir büyük ya da bir küçük kartı oyna, dokuz delikte yedi sütunu temizle.",
       fr: "Jouez une carte au-dessus ou en dessous et videz sept colonnes en neuf trous.",
       de: "Spiel Karten einen Rang höher oder tiefer und räum in neun Löchern sieben Spalten ab.",
+    },
+  },
+  {
+    id: "tripeaks",
+    art: "tripeaks",
+    category: "cards",
+    daily: true,
+    original: true,
+    name: { en: "TriPeaks Solitaire", es: "Solitario TriPeaks", pt: "Paciência TriPeaks", tr: "TriPeaks Solitaire", fr: "Solitaire TriPeaks", de: "TriPeaks-Solitär" },
+    slug: { en: "tripeaks-solitaire", es: "solitario-tripeaks", pt: "paciencia-tripeaks", tr: "tripeaks-solitaire", fr: "solitaire-tripeaks", de: "tripeaks-solitaer" },
+    blurb: {
+      en: "Play cards one higher or lower in long runs and clear all three peaks.",
+      es: "Encadena cartas una más alta o más baja y despeja los tres picos.",
+      pt: "Encadeie cartas uma acima ou abaixo e limpe os três picos.",
+      tr: "Bir büyük ya da bir küçük kartları art arda oyna, üç tepeyi temizle.",
+      fr: "Enchaînez les cartes au-dessus ou en dessous et videz les trois pics.",
+      de: "Spiel lange Serien einen Rang höher oder tiefer und räum alle drei Gipfel ab.",
     },
   },
 ];

@@ -1190,6 +1190,35 @@ const de: GuideSet = {
         ["Ist Golf-Solitär kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
       ],
     },
+    tripeaks: {
+      intro:
+        "Spiel TriPeaks-Solitär kostenlos online: 28 Karten bilden drei überlappende Gipfel, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger als die Karte auf dem Ablagestapel spielst, egal welche Farbe. Lange Serien bringen immer mehr Punkte, und jede Gipfelkarte gibt einen Bonus. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer, spiel das Tagesblatt oder schalte den klassischen Look ein.",
+      howTo: [
+        "Die untere Reihe mit zehn Karten liegt von Anfang an offen. Eine Karte ist spielbar, wenn nichts auf ihr liegt: Tippe sie an oder zieh sie auf den Ablagestapel.",
+        "Sie muss einen Rang höher oder niedriger sein als die oberste Karte des Ablagestapels: Eine 9 passt auf eine 8 oder eine 10. Die Farbe ist egal. Auf Leicht und Mittel sind König und Ass Nachbarn (Q–K–A–2), auf Schwer nicht.",
+        "Eine verdeckte Karte dreht sich um, sobald beide Karten darauf weg sind.",
+        "Passt nichts, tippe auf den Talon, um eine neue Karte auf den Ablagestapel zu legen. Das Abzeichen am Talon zeigt, wie viele Karten noch darin sind.",
+        "Jede Karte einer Serie bringt 10 Punkte mehr als die vorige, also lohnen sich lange Serien; eine gezogene Karte startet eine neue Serie. Jede Gipfelkarte gibt einen Bonus, und ungenutzte Talonkarten zählen beim Sieg.",
+        "Räum alle drei Gipfel ab, um zu gewinnen. Ist der Talon leer und nichts passt, nimm ein paar Züge zurück oder spiel das Spiel noch einmal.",
+      ],
+      tips: [
+        "Spiel zuerst Karten, die verdeckte Karten umdrehen: Jede neue Karte ist eine weitere Chance, die Serie fortzusetzen.",
+        "Such vor einer Serie den längsten Weg: 7, 8, 9, 10 bringt viel mehr, als bei der 8 aufzuhören.",
+        "Passen zwei Karten, heb die auf, die später die bessere Brücke ist, vor allem wenn sie die letzte ihres Rangs auf dem Tisch ist.",
+        "Kümmere dich um alle drei Gipfel. Ein vergessener Gipfel hält seine verdeckten Karten bis zum Schluss fest.",
+        "Zieh nur, wenn nichts Sinnvolles passt: Jede Talonkarte, die du nicht brauchst, bringt beim Sieg Punkte.",
+        "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach einem Zug, der das Spiel lösbar hält, hebt ihn hervor und sagt in einer Zeile, warum, ohne eine verdeckte Karte zu verraten.",
+        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du gewinnst.",
+      ],
+      faq: [
+        ["Wie spielt man TriPeaks-Solitär?", "Leg jede offene Karte, auf der nichts liegt, auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte, egal welche Farbe. Karten drehen sich um, sobald sie frei liegen. Passt nichts, zieh eine Karte vom Talon. Räum alle drei Gipfel ab, um zu gewinnen."],
+        ["Darf beim TriPeaks ein König auf ein Ass?", "Auf Leicht und Mittel ja: Die Ränge gehen rundherum, also passt ein König auf ein Ass oder eine Dame und ein Ass auf einen König oder eine 2. Auf Schwer nicht."],
+        ["Wie wird beim TriPeaks gezählt?", "Jede Karte einer Serie bringt 10 mehr als die vorige (10, 20, 30 …), also lohnen sich lange Serien; Ziehen vom Talon startet eine neue Serie. Jede Gipfelkarte gibt 150 Bonus, die letzte 500, und jede beim Sieg übrige Talonkarte 25. Ein schneller Sieg bringt einen Bonus, Mittel und das Tagesblatt verdoppeln die Summe, Schwer verdreifacht sie."],
+        ["Ist jedes TriPeaks-Spiel lösbar?", "Nicht jedes zufällige Spiel, aber die meisten, wenn man weiß, wo jede Karte liegt. Jedes Spiel auf GameLake wurde von einem Löser nach den Regeln seiner Stufe geprüft und ist lösbar."],
+        ["Was ist das TriPeaks-Tagesblatt?", "Alle bekommen jeden Tag dasselbe Spiel, mit den Regeln von Mittel. Räum es ab, um deine Tagesserie zu halten und dein Ergebnis mit Freunden zu vergleichen."],
+        ["Ist TriPeaks-Solitär kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+      ],
+    },
   },
 };
 

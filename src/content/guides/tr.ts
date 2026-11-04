@@ -1191,6 +1191,35 @@ const tr: GuideSet = {
         ["Golf Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve kayıt yok."],
       ],
     },
+    tripeaks: {
+      intro:
+        "TriPeaks Solitaire'i ücretsiz online oyna: 28 kart iç içe geçmiş üç tepe oluşturur; türü ne olursa olsun açık destedeki karttan bir büyük ya da bir küçük kartları oynayarak tepeleri temizlersin. Uzun seriler giderek daha çok puan getirir, her zirve de bonus verir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç, günün dağıtımını oyna ya da klasik görünümü aç.",
+      howTo: [
+        "On kartlık alt sıra açık başlar. Üstünde kart olmayan bir kart oynanabilir: dokun ya da desteye sürükle.",
+        "Açık destenin üstündeki karttan bir büyük ya da bir küçük olmalı: 9, 8'in ya da 10'un üstüne gider. Kart türü önemli değil. Kolay ve Orta'da papaz ile as komşudur (Q–K–A–2); Zor'da değildir.",
+        "Kapalı bir kart, üstündeki iki kart gidince hemen açılır.",
+        "Hiçbir şey uymuyorsa kapalı desteye dokunup açık desteye yeni bir kart aç. Destenin üstündeki rozet kaç kart kaldığını gösterir.",
+        "Serideki her kart bir öncekinden 10 puan fazla getirir, bu yüzden uzun seriler çok puan kazandırır; kart çekmek yeni bir seri başlatır. Her zirve bonus ekler, kazandığında kullanılmayan deste kartları da sayılır.",
+        "Kazanmak için üç tepeyi de temizle. Deste bitip hiçbir şey uymuyorsa birkaç hamle geri al ya da dağıtımı yeniden oyna.",
+      ],
+      tips: [
+        "Önce kapalı kartları açan kartları oyna: her yeni kart, seriyi sürdürmek için yeni bir şanstır.",
+        "Bir seriye başlamadan en uzun yolu ara: 7, 8, 9, 10 oynamak 8'de durmaktan çok daha fazla puan getirir.",
+        "İki kart uyuyorsa sonrası için daha iyi köprü olanı sakla, özellikle masada o sayıdan son kartsa.",
+        "Üç tepeyle de ilgilen. Unuttuğun bir tepe, kapalı kartlarını sonuna kadar kilitli tutar.",
+        "Yalnızca işe yarar bir şey uymadığında kart çek: ihtiyaç duymadığın her deste kartı kazandığında puan getirir.",
+        "Takıldın mı? Öğret'e bas: Hops çözücüye dağıtımı kazanılabilir tutan bir hamleyi sorar, onu parlatır ve hiçbir kapalı kartı ele vermeden nedenini tek cümleyle söyler.",
+        "Yeşil çuha ve beyaz kartlar için klasik görünümü aç; kazanınca kartlar zıplayarak döküşür.",
+      ],
+      faq: [
+        ["TriPeaks Solitaire nasıl oynanır?", "Üstü açık ve üstünde kart olmayan herhangi bir kartı, türü ne olursa olsun, açık destenin üstündeki karttan bir büyük ya da bir küçükse desteye oyna. Kartlar üstleri açılınca döner. Hiçbir şey uymuyorsa desteden kart aç. Kazanmak için üç tepeyi de temizle."],
+        ["TriPeaks'te asın üstüne papaz gelir mi?", "Kolay ve Orta'da evet: sayılar başa döner, papaz asın ya da kızın üstüne, as da papazın ya da 2'nin üstüne gider. Zor'da başa dönmez."],
+        ["TriPeaks'te puan nasıl hesaplanır?", "Serideki her kart bir öncekinden 10 fazla getirir (10, 20, 30…), bu yüzden uzun seriler kazandırır; desteden kart çekmek yeni bir seri başlatır. Her zirve 150, sonuncusu 500 bonus verir ve kazandığında kalan her deste kartı 25 ekler. Hızlı bitirmek ekstra puan verir; Orta ve günün dağıtımı toplamı ikiye, Zor üçe katlar."],
+        ["Her TriPeaks oyunu kazanılabilir mi?", "Her rastgele dağıtım değil, ama her kartın yerini bilirsen çoğu kazanılabilir. GameLake'teki her dağıtım, seviyesinin kurallarıyla bir çözücüyle kontrol edildi; hepsi kazanılabilir."],
+        ["Günün TriPeaks'i nedir?", "Herkes her gün aynı dağıtımı Orta kurallarıyla oynar. Günlük serini sürdürmek ve skorunu arkadaşlarınla karşılaştırmak için temizle."],
+        ["TriPeaks Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve kayıt yok."],
+      ],
+    },
   },
 };
 

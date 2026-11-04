@@ -576,6 +576,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Golf-Solitär kostenlos: Karten einen Rang höher oder tiefer ablegen und in neun Löchern sieben Spalten abräumen. Jedes Spiel lösbar. Loch des Tages.",
     },
   },
+  tripeaks: {
+    en: {
+      title: "TriPeaks Solitaire: Play Free Online",
+      description: "Play TriPeaks Solitaire free: play cards one higher or lower in long runs and clear all three peaks. Every deal is winnable. Easy to Hard and a Daily deal.",
+    },
+    es: {
+      title: "Solitario TriPeaks gratis online",
+      description: "Juega al Solitario TriPeaks gratis: encadena cartas una más alta o más baja y despeja los tres picos. Todo reparto tiene solución. Reparto del día.",
+    },
+    pt: {
+      title: "Paciência TriPeaks grátis online",
+      description: "Jogue Paciência TriPeaks grátis: encadeie cartas uma acima ou abaixo e limpe os três picos. Toda mão tem solução. Do fácil ao difícil e mão do dia.",
+    },
+    tr: {
+      title: "TriPeaks Solitaire: ücretsiz online oyna",
+      description: "TriPeaks Solitaire'i ücretsiz oyna: bir büyük ya da bir küçük kartları art arda oyna, üç tepeyi temizle. Her dağıtım çözülebilir. Günün dağıtımı.",
+    },
+    fr: {
+      title: "Solitaire TriPeaks gratuit en ligne",
+      description: "Solitaire TriPeaks gratuit : enchaînez les cartes au-dessus ou en dessous et videz les trois pics. Chaque donne est gagnable. Donne du jour incluse.",
+    },
+    de: {
+      title: "TriPeaks-Solitär kostenlos online spielen",
+      description: "TriPeaks-Solitär kostenlos: Karten einen Rang höher oder tiefer in langen Serien ablegen und alle drei Gipfel abräumen. Jedes Spiel lösbar. Tagesblatt.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

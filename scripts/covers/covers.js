@@ -1746,6 +1746,39 @@ function golf() {
   return o;
 }
 
+/* ---------- TriPeaks Solitaire: three peaks on the lake (cards face up only once uncovered), a run climbing up the pile ---------- */
+function tripeaks() {
+  const w = 40, h = 56, gx = 2, step = 28, top = 60;
+  const x0 = 200 - (9 * w + 8 * gx) / 2;
+  const X = (u) => x0 + u * (w + gx);
+  let o = sh(200, 352, 170, 15, 0.3);
+  // rows from the tops down: [x in card widths, card or null for a back, gone]
+  const rows = [
+    [[1, null], [4, null], [7, null]],
+    [[0.5, null], [1.5, null], [3.5, "Qs"], [4.5, "3c"], [6.5, null], [7.5, "9h"]],
+    [[0, "4c"], [1, "Jh"], [2, "7s"], [3, false], [4, false], [5, false], [6, "2d"], [7, false], [8, false]],
+  ];
+  rows.forEach((row, r) =>
+    row.forEach(([u, c]) => {
+      if (c === false) return;
+      const x = X(u), y = top + r * step;
+      o += sh(x + w / 2, y + h + 2, w * 0.4, 3, 0.16) + card(x, y, w, h, c || null, !!c && r === 2);
+    }),
+  );
+  // the pile: a run 5-6-7-8 fanned up the middle, the 8 glowing
+  const W = 58, H = 81, y = 214;
+  o += sh(76, y + H + 8, 40, 6, 0.3);
+  for (let k = 3; k >= 0; k--) o += card(46 - k * 3, y + 16 - k * 2, W, H, null);
+  const run = ["5h", "6c", "7d", "8s"];
+  run.forEach((c, k) => {
+    const x = 150 + k * 24, yy = y + 20 - k * 8, rot = -9 + k * 6;
+    if (k === run.length - 1) o += `<g transform="rotate(${rot} ${x + W / 2} ${yy + H / 2})"><rect x="${x - 5}" y="${yy - 5}" width="${W + 10}" height="${H + 10}" rx="12" fill="${LIME}" opacity=".6"/>${card(x, yy, W, H, c, true)}</g>`;
+    else o += sh(x + W / 2, yy + H + 4, W * 0.4, 4, 0.18) + `<g transform="rotate(${rot} ${x + W / 2} ${yy + H / 2})">${card(x, yy, W, H, c, true)}</g>`;
+  });
+  o += `<rect x="296" y="248" width="74" height="44" rx="22" fill="#0B2A33"/>` + T(333, 271, "×4", 26, LIME);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1770,6 +1803,7 @@ const COVERS = {
   farkle,
   okey,
   golf,
+  tripeaks,
 };
 
 const q = new URLSearchParams(location.search);

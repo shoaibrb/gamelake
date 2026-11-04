@@ -1191,6 +1191,35 @@ const es: GuideSet = {
         ["¿El Solitario Golf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
       ],
     },
+    tripeaks: {
+      intro:
+        "Juega al Solitario TriPeaks gratis online: 28 cartas forman tres picos que se solapan, y los despejas jugando cartas una más alta o una más baja que la del montón, sin importar el palo. Las rachas largas puntúan cada vez más y cada cima da una bonificación. Todos los repartos están comprobados por un solucionador y tienen solución. Elige Fácil, Medio o Difícil, juega el reparto del día o activa el aspecto clásico.",
+      howTo: [
+        "La fila de abajo, de diez cartas, empieza boca arriba. Una carta se puede jugar cuando nada la tapa: tócala o arrástrala al montón.",
+        "Tiene que ser una más alta o una más baja que la carta de arriba del montón: un 9 va sobre un 8 o un 10. El palo no importa. En Fácil y Medio el rey y el as son vecinos (Q–K–A–2); en Difícil no.",
+        "Una carta boca abajo se da la vuelta en cuanto desaparecen las dos cartas que la tapan.",
+        "Si nada encaja, toca el mazo para poner una carta nueva en el montón. La etiqueta del mazo indica cuántas cartas le quedan.",
+        "Cada carta de una racha vale 10 puntos más que la anterior, así que las rachas largas dan muchos puntos; sacar una carta empieza una racha nueva. Cada cima suma una bonificación y las cartas del mazo sin usar cuentan al ganar.",
+        "Despeja los tres picos para ganar. Si se acaba el mazo y nada encaja, deshaz unos movimientos o repite el reparto.",
+      ],
+      tips: [
+        "Juega primero las cartas que destapan cartas boca abajo: cada carta nueva es una oportunidad más de seguir la racha.",
+        "Antes de empezar una racha, busca el camino más largo: 7, 8, 9 y 10 puntúa mucho más que parar en el 8.",
+        "Si encajan dos cartas, guarda la que mejor sirva de puente después, sobre todo si es la última de su número en la mesa.",
+        "Trabaja los tres picos. Un pico que dejas de lado mantiene sus cartas tapadas hasta el final.",
+        "Saca solo cuando no encaje nada útil: cada carta del mazo que no necesites vale puntos al ganar.",
+        "¿Atascado? Pulsa Enséñame: Hops pide al solucionador una jugada que mantiene la partida ganable, la resalta y te explica por qué en una frase, sin desvelar ninguna carta tapada.",
+        "Activa el aspecto clásico para tapete verde y cartas blancas, con la lluvia de cartas al ganar.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Solitario TriPeaks?", "Juega al montón cualquier carta boca arriba que no esté tapada si es una más alta o una más baja que la de arriba, sea del palo que sea. Las cartas se dan la vuelta al quedar libres. Si nada encaja, saca una carta del mazo. Despeja los tres picos para ganar."],
+        ["¿Un rey puede ir sobre un as en TriPeaks?", "En Fácil y Medio, sí: los números dan la vuelta, así que un rey va sobre un as o una reina, y un as sobre un rey o un 2. En Difícil no dan la vuelta."],
+        ["¿Cómo se puntúa en TriPeaks?", "Cada carta de una racha suma 10 más que la anterior (10, 20, 30…), así que las rachas largas compensan; sacar del mazo empieza una racha nueva. Cada cima da 150 de bonificación, la última 500, y cada carta del mazo que sobre al ganar suma 25. Acabar rápido da un extra, y Medio y el reparto del día duplican el total; Difícil lo triplica."],
+        ["¿Se pueden ganar todas las partidas de TriPeaks?", "No todos los repartos al azar, pero sí la mayoría si sabes dónde está cada carta. Todos los repartos de GameLake están comprobados por un solucionador con las reglas de su nivel, así que todos tienen solución."],
+        ["¿Qué es el TriPeaks del día?", "Todos juegan el mismo reparto cada día, con las reglas de Medio. Despéjalo para mantener tu racha diaria y comparar tu puntuación con tus amigos."],
+        ["¿El Solitario TriPeaks es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+      ],
+    },
   },
 };
 
