@@ -35,6 +35,7 @@ import { batak } from "./batak";
 import { farkle } from "./farkle";
 import { okey } from "./okey";
 import { wordladder } from "./wordladder";
+import { backgammon } from "./backgammon";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -71,4 +72,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   farkle,
   okey,
   wordladder,
+  backgammon,
 };

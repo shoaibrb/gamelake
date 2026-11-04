@@ -1343,6 +1343,7 @@ const LOGO_SPOTS: Record<string, string> = {
   wordladder: "faintly behind the ladder",
   golf: "faintly behind the seven columns",
   tripeaks: "faintly behind the three peaks",
+  backgammon: "faintly in the middle of the left half of the board",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

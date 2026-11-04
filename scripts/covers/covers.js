@@ -1778,6 +1778,53 @@ function tripeaks() {
   o += `<rect x="296" y="248" width="74" height="44" rx="22" fill="#0B2A33"/>` + T(333, 271, "×4", 26, LIME);
   return o;
 }
+/* ---------- Backgammon: a wooden case with sand and coral points, glossy checkers, two dice and the cube ---------- */
+function backgammon() {
+  const bx = 34, by = 64, bw = 332, bh = 236, fr = 12, barW = 22;
+  const fw = (bw - 2 * fr - barW) / 2, pw = fw / 6, ph = 94;
+  const top = by + fr, bot = by + bh - fr;
+  let o = sh(200, 330, 165, 16) + slab(bx, by, bw, bh, 18, "#8A6234", "#4A3118", 8);
+  const fx = [bx + fr, bx + fr + fw + barW];
+  fx.forEach((x) => (o += `<rect x="${f(x)}" y="${top}" width="${f(fw)}" height="${bh - 2 * fr}" rx="6" fill="#17707F"/>`));
+  o += `<rect x="${f(bx + fr + fw)}" y="${by}" width="${barW}" height="${bh}" fill="#6B4220"/>`;
+  // point A (1–24, from the green side) → column x and whether it hangs from the top
+  const colX = (A) => (A <= 6 ? fx[1] + (6 - A) * pw : A <= 12 ? fx[0] + (12 - A) * pw : A <= 18 ? fx[0] + (A - 13) * pw : fx[1] + (A - 19) * pw);
+  for (let A = 1; A <= 24; A++) {
+    const x = colX(A), up = A >= 13;
+    const y0 = up ? top : bot, y1 = up ? top + ph : bot - ph;
+    o += `<path d="M${f(x + 2)} ${y0} L${f(x + pw / 2)} ${y1} L${f(x + pw - 2)} ${y0}Z" fill="${A % 2 ? "#E9C990" : "#E07B54"}"/>`;
+  }
+  const r = pw / 2 - 1;
+  const green = (cx, cy) =>
+    `<circle cx="${f(cx)}" cy="${f(cy + 2.5)}" r="${f(r)}" fill="#2F7A1E"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#74C64A"/>` +
+    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.62)}" fill="none" stroke="#3E9A3A" stroke-width="1.6" opacity=".7"/><ellipse cx="${f(cx - r * 0.35)}" cy="${f(cy - r * 0.42)}" rx="${f(r * 0.32)}" ry="${f(r * 0.2)}" fill="#fff" opacity=".7"/>`;
+  const wood = (cx, cy) =>
+    `<circle cx="${f(cx)}" cy="${f(cy + 2.5)}" r="${f(r)}" fill="#4A2A10"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="#8A5A2A"/>` +
+    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.62)}" fill="none" stroke="#6B4220" stroke-width="1.6"/><ellipse cx="${f(cx - r * 0.35)}" cy="${f(cy - r * 0.42)}" rx="${f(r * 0.32)}" ry="${f(r * 0.2)}" fill="#C89A62" opacity=".7"/>`;
+  const stack = (A, n, g) => {
+    const up = A >= 13, cx = colX(A) + pw / 2;
+    for (let k = 0; k < n; k++) {
+      const cy = up ? top + r + 1 + k * (2 * r) : bot - r - 3 - k * (2 * r);
+      o += g ? green(cx, cy) : wood(cx, cy);
+    }
+  };
+  [[4, 2, 1], [5, 3, 1], [6, 4, 1], [8, 2, 1], [12, 4, 0], [13, 3, 1], [17, 3, 0], [19, 4, 0], [20, 2, 0], [21, 2, 1], [23, 2, 0], [16, 1, 0]].forEach(([A, n, g]) => stack(A, n, g));
+  // a green checker on 21 is about to hit the lone wooden one on 16 with the 5
+  const ax = colX(21) + pw / 2, ay = top + r + 1 + 2 * r;
+  const tx = colX(16) + pw / 2, ty = top + r + 1;
+  o += `<circle cx="${f(tx)}" cy="${f(ty)}" r="${f(r + 4)}" fill="none" stroke="${LIME}" stroke-width="3"/>`;
+  o += `<path d="M${f(ax)} ${f(ay)} Q${f((ax + tx) / 2)} ${f(ay + 46)} ${f(tx)} ${f(ty + r + 3)}" fill="none" stroke="${LIME}" stroke-width="3" stroke-dasharray="5 5" opacity=".95"/>`;
+  // the doubling cube on the bar
+  const cx0 = bx + fr + fw + barW / 2;
+  o += `<g transform="translate(${f(cx0)} ${by + bh / 2})"><rect x="-15" y="-13" width="30" height="30" rx="6" fill="#D2C09B"/><rect x="-15" y="-16" width="30" height="30" rx="6" fill="${CREAM}"/>` + T(0, -1, "2", 19, INK) + `</g>`;
+  // two dice in front
+  const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+  const die = (x, y, rot, v) =>
+    `<g transform="translate(${x} ${y}) rotate(${rot})">${sh(3, 34, 34, 8)}<rect x="-28" y="-25" width="56" height="56" rx="13" fill="#D2C09B"/><rect x="-28" y="-30" width="56" height="56" rx="13" fill="${CREAM}"/>` +
+    PIPS[v].map(([px, py]) => `<circle cx="${px * 14}" cy="${py * 14 - 2}" r="5.5" fill="${INK}"/>`).join("") + `</g>`;
+  o += die(282, 318, -12, 6) + die(342, 304, 10, 5);
+  return o;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1804,6 +1851,7 @@ const COVERS = {
   okey,
   golf,
   tripeaks,
+  backgammon,
 };
 
 const q = new URLSearchParams(location.search);

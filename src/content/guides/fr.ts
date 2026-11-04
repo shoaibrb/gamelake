@@ -1219,6 +1219,39 @@ const fr: GuideSet = {
         ["Le Solitaire TriPeaks est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
       ],
     },
+    backgammon: {
+      intro:
+        "Jouez au backgammon gratuit en ligne sur un plateau de bois qui flotte sur le lac. Lancez les dés, faites courir vos 15 pions autour du plateau, frappez les pions seuls de l'adversaire et sortez les vôtres le premier. Jouez un match en 1, 3 ou 5 points contre Hops la grenouille en facile, moyen ou difficile, avec ou sans videau, ou contre un ami sur le même écran ou en ligne.",
+      howTo: [
+        "Vous jouez les pions verts et les menez vers votre jan intérieur, en bas à droite, de la flèche 24 à la flèche 1. Hops joue les pions en bois dans l'autre sens.",
+        "Pour commencer, chacun lance un dé. Le plus haut commence et joue les deux nombres. Ensuite, vos dés sont lancés pour vous au début de chaque tour.",
+        "Touchez un pion puis une flèche qui brille, ou faites-le glisser. Chaque dé avance un pion d'autant de flèches, et les deux dés peuvent servir au même pion. Un double se joue quatre fois. Vous devez jouer les deux dés si possible, ou le plus fort si un seul peut être joué.",
+        "Vous pouvez vous poser sur une flèche vide, sur vos propres pions ou sur un pion adverse seul (une dame découverte). S'y poser le frappe : il part sur la barre et doit rentrer par le jan intérieur adverse avant que tout autre pion bouge. Deux pions ou plus sur une flèche la bloquent.",
+        "Annuler reprend un déplacement ; touchez Terminé à la fin de votre tour. Quand tous vos pions sont rentrés, sortez-les dans le plateau à droite. Le premier qui sort ses 15 pions gagne la partie.",
+        "Une victoire vaut 1 point, un gammon (le perdant n'a sorti aucun pion) 2, et un backgammon (il a encore un pion sur la barre ou dans votre jan intérieur) 3. Avec le videau, vous pouvez doubler avant de lancer : l'adversaire accepte et joue pour le double, ou abandonne et perd la partie à la valeur actuelle.",
+      ],
+      tips: [
+        "Faites des cases, surtout votre case 5, votre case 4 et la case 7 près de la barre. Deux pions ensemble ne peuvent pas être frappés et bloquent la route de Hops.",
+        "Évitez de laisser un pion seul à six flèches ou moins des pions de Hops : environ un lancer sur trois le frappe. Plus loin, le risque baisse beaucoup.",
+        "Construisez un barrage. Six cases d'affilée enferment complètement un pion, et quatre ou cinq rendent déjà la sortie difficile.",
+        "Faites avancer tôt vos pions arrière, ou faites une ancre sur la case 5 ou 4 de Hops pour qu'ils aient toujours un refuge.",
+        "Regardez le compte de points dans le plateau. Bien en avance dans la course ? Arrêtez de vous battre et rentrez. En retard ? Gardez votre ancre et attendez un tir.",
+        "En retard avec un gammon qui menace ? Sortez vite au moins un pion : un seul pion sorti vous évite de perdre double.",
+        "Doublez quand vous êtes nettement devant sans que la partie soit gagnée. Acceptez un double si vous gagnez encore environ une partie sur quatre.",
+        "Bloqué ? Touchez Apprends-moi : Hops éclaire le meilleur coup pour votre lancer et l'explique en une ligne, et il vous dit aussi quand doubler, accepter ou abandonner. Les matchs guidés comptent comme entraînement.",
+      ],
+      faq: [
+        ["Comment jouer au backgammon ?", "Chaque joueur a 15 pions qu'il fait avancer autour du plateau selon deux dés, vers son jan intérieur. On ne peut pas se poser sur une flèche tenue par deux pions adverses ou plus, et se poser sur un pion seul l'envoie sur la barre. Quand tous vos pions sont rentrés, vous les sortez. Le premier qui sort ses 15 pions gagne."],
+        ["Comment gagner au backgammon ?", "Faites des cases pour bloquer l'adversaire, frappez ses pions seuls quand c'est sans danger, ne laissez pas les vôtres à portée et rentrez quand vous menez la course. Un barrage de plusieurs cases d'affilée peut enfermer les pions adverses jusqu'à la fin."],
+        ["Qu'est-ce qu'un gammon et un backgammon ?", "Si vous sortez tous vos pions avant que l'adversaire en ait sorti un seul, vous gagnez un gammon, qui vaut 2 points. S'il a aussi encore un pion sur la barre ou dans votre jan intérieur, c'est un backgammon, qui vaut 3 points. Le videau multiplie ces valeurs."],
+        ["Comment fonctionne le videau ?", "Avant de lancer, le joueur qui a le droit de doubler peut doubler l'enjeu. L'adversaire accepte, joue pour le double et récupère le videau (lui seul pourra doubler ensuite), ou abandonne et perd la partie à la valeur actuelle. En match, la partie qui suit le moment où quelqu'un arrive à un point de la victoire est la partie Crawford, jouée sans double."],
+        ["Le backgammon, c'est le jacquet ?", "Ce sont deux jeux de la même famille, avec 15 pions et deux dés, mais ce jeu français a d'autres règles : les pions partent tous du même coin et on ne frappe pas. Ici, on joue le backgammon international."],
+        ["Que se passe-t-il si je ne peux pas jouer ?", "Si aucun pion ne peut bouger avec votre lancer, votre tour passe. Si un seul des deux nombres peut être joué, vous jouez celui-là, et si l'un ou l'autre pouvait être joué mais pas les deux, vous devez jouer le plus fort."],
+        ["Peut-on jouer au backgammon en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. En ligne, on joue un match en 3 points avec le videau ; la table lance les dés et vérifie chaque coup. Vous avez 60 secondes par tour. La partie rapide vous trouve un adversaire, et si personne n'arrive en 20 secondes, Hops prend la place."],
+        ["Hops est-il fort ?", "En facile, Hops joue large et fait des erreurs, idéal pour débuter. En moyen, il pèse tous les coups possibles de son lancer, et en difficile il regarde aussi comment vous pourriez répondre à chacun."],
+        ["Le backgammon est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
   },
 };
 

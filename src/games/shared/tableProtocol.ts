@@ -72,6 +72,8 @@ export const TABLE_GAMES = {
   farkle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people; Hops' pond friends play the racks nobody sits at
   okey: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 35 },
+  // one round is a match to 3 points; a turn is the roll and the whole move
+  backgammon: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

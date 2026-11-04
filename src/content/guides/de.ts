@@ -1219,6 +1219,38 @@ const de: GuideSet = {
         ["Ist TriPeaks-Solitär kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
       ],
     },
+    backgammon: {
+      intro:
+        "Spiel Backgammon kostenlos online auf einem Holzbrett, das auf dem See schwimmt. Würfle, zieh deine 15 Steine einmal ums Brett, schlag einzelne Steine deines Gegners und trag als Erster alle ab. Spiel ein Match auf 1, 3 oder 5 Punkte gegen den Frosch Hops auf Leicht, Mittel oder Schwer, mit oder ohne Dopplerwürfel, oder gegen Freunde am selben Bildschirm oder online.",
+      howTo: [
+        "Du spielst die grünen Steine und ziehst sie in dein Heimfeld unten rechts, von Zunge 24 bis Zunge 1. Hops spielt die Holzsteine in die andere Richtung.",
+        "Zu Beginn würfelt jeder einen Würfel. Die höhere Zahl beginnt und spielt beide Zahlen. Danach wird zu Beginn jedes Zuges automatisch für dich gewürfelt.",
+        "Tippe einen Stein an und dann eine leuchtende Zunge, oder zieh ihn dorthin. Jeder Würfel zieht einen Stein um so viele Zungen, und beide Würfel dürfen denselben Stein ziehen. Ein Pasch zählt vierfach. Du musst beide Würfel setzen, wenn es geht, sonst den höheren, falls nur einer spielbar ist.",
+        "Du darfst auf eine leere Zunge ziehen, auf deine eigenen Steine oder auf einen einzelnen gegnerischen Stein (einen Blot). Landest du auf einem Blot, ist er geschlagen: er kommt auf die Bar und muss über das gegnerische Heimfeld wieder einsteigen, bevor sich etwas anderes bewegt. Zwei oder mehr Steine auf einer Zunge sperren sie.",
+        "Mit Rückgängig nimmst du einen Zug zurück, mit Fertig beendest du deinen Zug. Sind alle deine Steine im Heimfeld, trägst du sie in die Ablage rechts ab. Wer zuerst alle 15 abgetragen hat, gewinnt das Spiel.",
+        "Ein Sieg zählt 1 Punkt, ein Gammon (der Verlierer hat noch keinen Stein abgetragen) 2 und ein Backgammon (er hat sogar noch einen Stein auf der Bar oder im Heimfeld des Siegers) 3. Mit Dopplerwürfel darfst du vor dem Würfeln verdoppeln: dein Gegner nimmt an und spielt um das Doppelte weiter, oder er gibt auf und verliert das Spiel zum aktuellen Wert.",
+      ],
+      tips: [
+        "Besetze Punkte, vor allem deinen 5er-, 4er- und Barpunkt (7). Zwei Steine zusammen können nicht geschlagen werden und versperren Hops den Weg.",
+        "Lass möglichst keine Blots in sechs oder weniger Zungen Abstand zu Hops' Steinen stehen: so ein Blot wird etwa bei jedem dritten Wurf getroffen. Weiter entfernt ist das Risiko viel kleiner.",
+        "Bau eine Blockade. Sechs Punkte am Stück sperren einen Stein dahinter komplett ein, schon vier oder fünf machen die Flucht schwer.",
+        "Bring deine hinteren Steine früh in Bewegung, oder bilde einen Anker auf Hops' 5er- oder 4er-Punkt, damit sie immer einen sicheren Halt haben.",
+        "Achte auf die Pips in der Ablage. Klar vorn im Rennen? Hör auf zu kämpfen und lauf heim. Hinten? Halte deinen Anker und warte auf einen Treffer.",
+        "Hinten und ein Gammon droht? Trag schnell wenigstens einen Stein ab: schon ein abgetragener Stein verhindert die doppelte Niederlage.",
+        "Doppel, wenn du klar vorn liegst, das Spiel aber noch nicht gewonnen ist. Nimm ein Doppel an, wenn du noch etwa jedes vierte Spiel gewinnen würdest.",
+        "Kommst du nicht weiter? Drück Zeig's mir: Hops leuchtet den besten Zug für deinen Wurf an und erklärt ihn in einem Satz, und er sagt dir auch, wann du doppeln, annehmen oder aufgeben solltest. Gecoachte Matches zählen als Übung.",
+      ],
+      faq: [
+        ["Wie spielt man Backgammon?", "Jeder Spieler hat 15 Steine und zieht sie nach zwei Würfeln einmal ums Brett in sein Heimfeld. Auf eine Zunge mit zwei oder mehr gegnerischen Steinen darf man nicht ziehen; landet man auf einem einzelnen, wird er auf die Bar geschlagen. Sind alle eigenen Steine im Heimfeld, trägt man sie ab. Wer zuerst alle 15 abgetragen hat, gewinnt."],
+        ["Wie gewinnt man beim Backgammon?", "Besetze Punkte, um den Gegner zu blockieren, schlag seine Blots, wenn es sicher ist, lass deine eigenen nicht in Reichweite stehen und lauf heim, wenn du bei den Pips vorn liegst. Eine Blockade aus mehreren Punkten am Stück kann gegnerische Steine bis zum Schluss einsperren."],
+        ["Was sind Gammon und Backgammon?", "Trägst du alle Steine ab, bevor dein Gegner einen einzigen abgetragen hat, gewinnst du ein Gammon, das 2 Punkte zählt. Hat er außerdem noch einen Stein auf der Bar oder in deinem Heimfeld, ist es ein Backgammon und zählt 3. Der Dopplerwürfel vervielfacht diese Werte."],
+        ["Wie funktioniert der Dopplerwürfel?", "Vor dem Würfeln darf der Spieler, der den Würfel hat (am Anfang beide), den Einsatz verdoppeln. Der Gegner nimmt an, spielt um das Doppelte weiter und bekommt den Würfel (nur er darf danach doppeln), oder er gibt auf und verliert das Spiel zum aktuellen Wert. Im Match wird im Crawford-Spiel, dem Spiel direkt nachdem jemand einen Punkt vor dem Sieg steht, nicht gedoppelt."],
+        ["Was passiert, wenn ich nicht ziehen kann?", "Kann kein Stein mit deinem Wurf ziehen, setzt du aus. Ist nur eine der beiden Zahlen spielbar, spielst du diese; wäre jede einzeln spielbar, aber nicht beide, musst du die höhere spielen. Das Spiel lässt nur erlaubte Züge zu."],
+        ["Kann ich online mit Freunden Backgammon spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Online wird ein Match auf 3 Punkte mit Dopplerwürfel gespielt; der Tisch würfelt und prüft jeden Zug. Du hast 60 Sekunden pro Zug. Schnelles Spiel findet dir einen Gegner, und kommt in 20 Sekunden niemand, setzt sich Hops an den Tisch."],
+        ["Wie stark ist Hops?", "Auf Leicht spielt Hops locker und macht oft Fehler, ideal zum Lernen. Auf Mittel wägt er alle möglichen Züge seines Wurfs ab, auf Schwer schaut er zusätzlich, wie du auf jeden davon antworten könntest."],
+        ["Ist Backgammon kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

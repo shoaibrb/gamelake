@@ -602,6 +602,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "TriPeaks-Solitär kostenlos: Karten einen Rang höher oder tiefer in langen Serien ablegen und alle drei Gipfel abräumen. Jedes Spiel lösbar. Tagesblatt.",
     },
   },
+  backgammon: {
+    en: {
+      title: "Backgammon Online Free: Play Hops or a Friend",
+      description: "Play backgammon free online: matches to 1, 3 or 5 points with the doubling cube. Beat Hops from Easy to Hard, or play a friend online or on one screen.",
+    },
+    es: {
+      title: "Backgammon online gratis: juega con amigos",
+      description: "Juega al backgammon gratis: partidos a 1, 3 o 5 puntos con cubo de doblaje. Contra Hops de fácil a difícil, con un amigo online o en la misma pantalla.",
+    },
+    pt: {
+      title: "Gamão online grátis: jogue com amigos",
+      description: "Jogue gamão grátis online: partidas até 1, 3 ou 5 pontos com dado de dobra. Contra o Hops do fácil ao difícil, com um amigo online ou na mesma tela.",
+    },
+    tr: {
+      title: "Tavla Oyna: Ücretsiz Online Tavla, 5 Sayı",
+      description: "Tavla oyna: 5 sayılık maç, mars ve katmerli mars, istersen katlama zarı. Hops'a karşı kolaydan zora, arkadaşınla online ya da aynı ekranda. Ücretsiz.",
+    },
+    fr: {
+      title: "Backgammon en ligne gratuit : jouez à deux",
+      description: "Jouez au backgammon gratuit en ligne : matchs en 1, 3 ou 5 points avec le videau. Contre Hops du facile au difficile, un ami en ligne ou sur le même écran.",
+    },
+    de: {
+      title: "Backgammon online kostenlos spielen",
+      description: "Backgammon kostenlos online spielen: Matches auf 1, 3 oder 5 Punkte mit Dopplerwürfel. Gegen Hops von leicht bis schwer, mit Freunden online oder zu zweit.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

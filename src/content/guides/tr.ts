@@ -1220,6 +1220,37 @@ const tr: GuideSet = {
         ["TriPeaks Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve kayıt yok."],
       ],
     },
+    backgammon: {
+      intro:
+        "Ücretsiz online tavla oyna: göl üstünde yüzen ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kurbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
+      howTo: [
+        "Sen yeşil pullarla oynarsın ve pullarını 24. haneden 1. haneye, sağ alttaki evine doğru yürütürsün. Hops ahşap pullarla ters yönde oynar.",
+        "Oyunun başında herkes bir zar atar; büyük atan başlar ve iki zarı da oynar. Sonra her elin başında zarların senin için atılır.",
+        "Bir pula, sonra parlayan haneye dokun ya da pulu sürükle. Her zar bir pulu o kadar hane yürütür; iki zarı aynı pulla da oynayabilirsin. Çift zar (örneğin düşeş) dört kez oynanır. İki zarı da oynayabiliyorsan oynamak zorundasın; yalnızca biri oynanabiliyorsa büyüğünü oynarsın.",
+        "Boş bir haneye, kendi pullarının olduğu haneye ya da rakibin tek (açık) pulunun olduğu haneye gidebilirsin. Açık pula gelmek onu kırar: kırık pul bara gider ve başka bir pul oynanmadan önce rakibin evinden içeri girmek zorundadır. İki ya da daha fazla pul bir kapıdır, oraya gidilemez.",
+        "Geri al ile hamleni geri alabilir, elin bitince Tamam'a basarsın. Bütün pulların evine girince onları sağdaki çekmeceye toplarsın. 15 pulunu ilk toplayan oyunu alır.",
+        "Oyun 1 sayı, mars (kaybeden hiç pul toplamamışsa) 2 sayı, katmerli mars (kaybedenin pulu hâlâ barda ya da kazananın evindeyse) 3 sayıdır. Klasik tavlada katlama zarı kullanılmaz, burada da kapalı başlar; açarsan zar atmadan önce oyunu katlayabilirsin, rakip ya kabul eder ya da pes edip oyunu verir.",
+      ],
+      tips: [
+        "Kapı al: özellikle 5., 4. ve 7. haneler çok değerlidir. Yan yana iki pul kırılmaz ve Hops'un yolunu keser.",
+        "Hops'un pullarına 6 hane ya da daha yakın açık pul bırakma: böyle bir pul aşağı yukarı her üç zardan birinde kırılır. Daha uzaktaki pullar çok daha az tehlikededir.",
+        "Art arda kapılarla duvar ör: altı kapılık bir duvarın arkasındaki pul hiç geçemez, dört beş kapı bile kaçmayı çok zorlaştırır.",
+        "Geri pullarını erken yürüt ya da Hops'un evinde, onun 5. veya 4. hanesinde kapı tut; böylece her zaman güvenli bir yerin olur.",
+        "Çekmecedeki pip sayılarına bak: yarışta açık ara öndeysen kavgayı bırak ve eve koş; gerideysen kapını koru ve kırmak için fırsat bekle.",
+        "Mars tehlikesi varsa en az bir pulunu bir an önce topla: tek bir pul toplamak marsı önler.",
+        "Takıldın mı? Öğret'e bas: Hops zarın için en iyi hamleyi gösterir ve nedenini tek cümleyle anlatır; katlama zarı açıksa ne zaman katlayacağını, kabul edeceğini ya da pes edeceğini de söyler. Öğret'le oynanan maçlar antrenman sayılır.",
+      ],
+      faq: [
+        ["Tavla nasıl oynanır?", "Her oyuncunun 15 pulu vardır ve iki zarla pullarını tahtanın etrafında kendi evine doğru yürütür. Rakibin iki ya da daha fazla pulunun olduğu haneye (kapıya) gidilemez; tek pulun olduğu haneye gelirsen o pulu kırar ve bara gönderirsin. Bütün pulların evine girince toplamaya başlarsın. 15 pulunu ilk toplayan kazanır."],
+        ["Tavlada mars nedir?", "Oyunu kaybeden hiç pul toplayamamışsa mars olur ve kazanan 2 sayı alır. Kaybedenin pulu hâlâ barda ya da kazananın evindeyse katmerli mars olur, kazanan 3 sayı alır."],
+        ["Tavla kaç sayı oynanır?", "Genelde 5 sayıya oynanır. Burada maçtan önce 1, 3 ya da 5 sayı seçebilirsin; online maçlar 3 sayıya oynanır."],
+        ["Çift zar gelince ne olur?", "Çift zar dört kez oynanır: hep yek dört kez 1, dubara dört kez 2, dü se dört kez 3, dört cihar dört kez 4, dü beş dört kez 5, düşeş dört kez 6 hane demektir."],
+        ["Katlama zarı nedir?", "Modern tavlada kullanılan, üzerinde 2, 4, 8… yazan zardır. Zar atmadan önce oyunu ikiye katlarsın; rakip kabul edip oyuna iki katına devam eder ve katlama hakkı ona geçer, ya da pes edip oyunu o anki değeriyle verir. Biri maçı almaya bir sayı uzakken oynanan ilk oyunda (Crawford oyunu) katlama yapılmaz. Klasik tavlada kullanılmadığı için burada kapalı başlar."],
+        ["Arkadaşımla online tavla oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Online maçlar katlama zarıyla 3 sayıya oynanır; zarları masa atar ve her hamleyi kontrol eder. Her el için 60 saniyen var. Hızlı eşleşme sana rakip bulur; 20 saniye içinde kimse gelmezse yerine Hops oturur."],
+        ["Hops ne kadar iyi oynuyor?", "Kolay'da Hops rahat oynar ve sık hata yapar, yeni başlayanlar için idealdir. Orta'da zarı için bütün hamleleri tartar, Zor'da ise her hamleye senin nasıl cevap verebileceğine de bakar."],
+        ["Tavla oynamak ücretsiz mi?", "Evet. İndirme ya da üyelik olmadan telefonda, tablette ve bilgisayarda tarayıcından ücretsiz tavla oyna."],
+      ],
+    },
   },
 };
 

@@ -1219,6 +1219,38 @@ const pt: GuideSet = {
         ["A Paciência TriPeaks é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    backgammon: {
+      intro:
+        "Jogue gamão grátis online num tabuleiro de madeira que flutua na lagoa. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o sapo Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
+      howTo: [
+        "Você joga com as pedras verdes e leva todas para a sua casa, embaixo à direita, da casa 24 até a casa 1. O Hops joga com as pedras de madeira no sentido contrário.",
+        "No começo, cada um rola um dado. O dado maior começa e joga os dois números. Depois disso, seus dados são rolados sozinhos no início de cada vez.",
+        "Toque numa pedra e depois numa casa iluminada, ou arraste. Cada dado move uma pedra esse número de casas, e os dois dados podem mover a mesma pedra. Duplas valem quatro jogadas. Você deve usar os dois dados se puder, ou o maior se só um puder ser jogado.",
+        "Você pode parar numa casa vazia, numa casa com suas pedras ou numa casa com uma única pedra adversária (pedra solta). Parar nela é bater: a pedra vai para a barra e precisa entrar de novo pela casa do adversário antes que outra pedra se mova. Duas ou mais pedras numa casa a fecham.",
+        "Desfazer volta um lance; toque em Pronto ao terminar a vez. Quando todas as suas pedras estiverem em casa, retire-as para a bandeja à direita. Quem retirar primeiro as 15 vence o jogo.",
+        "Uma vitória vale 1 ponto, um gamão (o perdedor não retirou nenhuma pedra) 2, e um backgammon (ele ainda tem pedra na barra ou na casa do vencedor) 3. Com o dado de dobra ligado, você pode dobrar antes de rolar: o adversário aceita e joga valendo o dobro, ou desiste e perde o jogo pelo valor atual.",
+      ],
+      tips: [
+        "Feche casas, principalmente as suas casas 5, 4 e 7 (ao lado da barra). Duas pedras juntas não podem ser batidas e bloqueiam o caminho do Hops.",
+        "Evite deixar pedras soltas a seis casas ou menos das pedras do Hops: mais ou menos uma rolagem em cada três acerta. Mais longe o risco é bem menor.",
+        "Monte um bloqueio. Seis casas seguidas prendem de vez uma pedra atrás delas, e quatro ou cinco já dificultam muito a fuga.",
+        "Tire cedo as pedras de trás, ou faça uma âncora na casa 5 ou 4 do Hops para que elas sempre tenham um lugar seguro.",
+        "Olhe a contagem de pips na bandeja. Bem na frente na corrida? Pare de brigar e corra para casa. Atrás? Segure sua âncora e espere uma pedra solta.",
+        "Perdendo e com risco de gamão? Corra para retirar pelo menos uma pedra: com uma só retirada você já não perde em dobro.",
+        "Dobre quando estiver claramente na frente mas o jogo ainda não estiver ganho. Aceite uma dobra se ainda for vencer mais ou menos um jogo em cada quatro.",
+        "Travou? Toque em Me ensina: o Hops ilumina o melhor lance para sua rolagem e explica em uma linha, e também diz quando dobrar, aceitar ou desistir. Partidas com ajuda contam como treino.",
+      ],
+      faq: [
+        ["Como se joga gamão?", "Cada jogador tem 15 pedras e as move pelo tabuleiro conforme dois dados, em direção à sua casa. Você não pode parar numa casa com duas ou mais pedras adversárias, e se parar numa com uma só, manda essa pedra para a barra. Com todas as pedras em casa, você começa a retirá-las. Vence quem retirar as 15 primeiro."],
+        ["Como ganhar no gamão?", "Feche casas para bloquear o adversário, bata nas pedras soltas dele quando for seguro, não deixe as suas ao alcance e corra para casa quando estiver na frente na contagem de pips. Um bloqueio de várias casas seguidas pode prender as pedras do adversário até o fim."],
+        ["O que é gamão e backgammon na contagem de pontos?", "Se você retirar todas as suas pedras antes de o adversário retirar alguma, ganha um gamão, que vale 2 pontos. Se ele ainda tiver pedra na barra ou na sua casa, é um backgammon, que vale 3. O dado de dobra multiplica esses valores."],
+        ["Como funciona o dado de dobra?", "Antes de rolar, quem pode usar o dado de dobra pode dobrar a aposta. O adversário aceita, joga valendo o dobro e fica com o dado (só ele pode dobrar depois), ou desiste e perde o jogo pelo valor atual. Numa partida, o jogo logo depois de alguém ficar a um ponto da vitória é o jogo Crawford, sem dobras."],
+        ["E se eu não puder mover?", "Se nenhuma pedra puder andar com sua rolagem, a vez passa. Se só um dos números puder ser jogado, você joga esse, e se qualquer um dos dois pudesse ser jogado mas não ambos, deve jogar o maior. O jogo só deixa você fazer os lances permitidos."],
+        ["Posso jogar gamão online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Online se joga uma partida até 3 pontos com o dado de dobra; a mesa rola os dados e confere cada lance. Você tem 60 segundos por vez. A partida rápida encontra outro jogador, e se ninguém aparecer em 20 segundos o Hops ocupa o lugar."],
+        ["Quão forte é o Hops?", "No fácil o Hops joga solto e erra bastante, ótimo para começar. No médio ele avalia todos os lances possíveis da rolagem, e no difícil também olha como você poderia responder a cada um."],
+        ["O gamão é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

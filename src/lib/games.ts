@@ -46,7 +46,8 @@ export type GameArt =
   | "okey"
   | "wordladder"
   | "golf"
-  | "tripeaks";
+  | "tripeaks"
+  | "backgammon";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -77,6 +78,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "wordladder",
   "golf",
   "tripeaks",
+  "backgammon",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -873,6 +875,22 @@ export const games: Game[] = [
       tr: "Bir büyük ya da bir küçük kartları art arda oyna, üç tepeyi temizle.",
       fr: "Enchaînez les cartes au-dessus ou en dessous et videz les trois pics.",
       de: "Spiel lange Serien einen Rang höher oder tiefer und räum alle drei Gipfel ab.",
+    },
+  },
+  {
+    id: "backgammon",
+    art: "backgammon",
+    category: "board",
+    original: true,
+    name: { en: "Backgammon", es: "Backgammon", pt: "Gamão", tr: "Tavla", fr: "Backgammon", de: "Backgammon" },
+    slug: { en: "backgammon", es: "backgammon", pt: "gamao", tr: "tavla", fr: "backgammon", de: "backgammon" },
+    blurb: {
+      en: "Race your 15 checkers home, hit blots and turn the cube.",
+      es: "Lleva tus 15 fichas a casa, come las sueltas y dobla la apuesta.",
+      pt: "Leve suas 15 pedras para casa, bata nas soltas e dobre a aposta.",
+      tr: "15 pulunu evine taşı, açık pulları kır, marsla kazan.",
+      fr: "Rentrez vos 15 pions, frappez les pions seuls, doublez la mise.",
+      de: "Bring 15 Steine heim, schlag Blots und doppel den Einsatz.",
     },
   },
 ];
