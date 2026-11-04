@@ -982,6 +982,36 @@ const de: GuideSet = {
         ["Ist Solitär Pyramide kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
       ],
     },
+    belote: {
+      intro:
+        "Spiel Belote kostenlos online, das klassische französische Kartenspiel, im Team mit Hops dem Frosch gegen Pip und Shelly. Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe, bediene die Farbe, trumpfe, wenn du musst, und sag Belote und Rebelote mit König und Dame in Trumpf. Das Team, das genommen hat, muss mehr Punkte machen als die Verteidiger, sonst ist es dedans. Das erste Team mit 1000 Punkten gewinnt (oder 500 bzw. 1500). Wähle Leicht, Mittel oder Schwer, schalte Meldungen ein oder spiel Belote online mit Freunden.",
+      howTo: [
+        "Belote wird mit 32 Karten von 7 bis Ass gespielt. Du und Hops (gegenüber) gegen Pip und Shelly. Jeder bekommt 5 Karten, und eine Karte wird in der Mitte aufgedeckt.",
+        "Erste Runde: Reihum darf jeder die Farbe der aufgedeckten Karte als Trumpf nehmen oder passen. Passen alle, darf in der zweiten Runde eine andere Farbe gewählt werden. Nimmt niemand, wird neu gegeben.",
+        "Wer nimmt, bekommt die aufgedeckte Karte und 2 weitere, alle anderen 3 weitere: Jeder hat 8 Karten. Der Spieler rechts vom Geber spielt aus, und es geht nach rechts herum.",
+        "Farbe muss bedient werden. Kannst du nicht bedienen, musst du trumpfen, außer dein Partner liegt im Stich vorn. Hat ein Gegner getrumpft, trumpfe höher, wenn du kannst, sonst trotzdem mit Trumpf. Wird Trumpf ausgespielt, musst du höher gehen, wenn du kannst.",
+        "In Trumpf: Bube 20, 9 14, Ass 11, 10 10, König 4, Dame 3, 8 und 7 null. In den anderen Farben: Ass 11, 10 10, König 4, Dame 3, Bube 2, 9, 8 und 7 null. Der letzte Stich zählt 10 extra (dix de der): 162 Punkte insgesamt.",
+        "König und Dame in Trumpf auf einer Hand zählen 20: Sag Belote beim ersten und Rebelote beim zweiten. Wer genommen hat, muss mehr machen als die Verteidiger, sonst ist er dedans und die Verteidiger bekommen alle 162. Alle 8 Stiche sind Capot: 252 Punkte.",
+      ],
+      tips: [
+        "Nimm mit dem Trumpf-Buben und mindestens zwei weiteren Trümpfen, am besten der 9 oder dem Ass. Ohne Buben brauchst du ein sehr starkes Blatt.",
+        "Hat dein Team genommen, spiel früh Trumpf, um den Gegnern die Trümpfe zu ziehen, und hol dann deine Asse.",
+        "Macht Hops den Stich sicher, schmier ihm Punkte: wirf eine 10 oder ein Ass, das du nicht brauchst.",
+        "Spiel keine 10 aus, solange das Ass der Farbe noch draußen ist: das wären 21 Punkte für die Gegner.",
+        "Zähl die Trümpfe mit: es gibt 8. Sind Bube und 9 gefallen, ist dein Trumpf-Ass das höchste.",
+        "Am Lernen? Drück Zeig's mir: Hops sagt, ob du nehmen oder passen sollst, oder hebt die Karte zum Spielen hervor, und erklärt in einer Zeile, warum. Spiele mit Hilfe sind Übung und zählen nicht als Siege.",
+        "Schalte den klassischen Look ein für einen grünen Filztisch und weiße Karten.",
+      ],
+      faq: [
+        ["Wie spielt man Belote?", "Belote spielen vier Personen in zwei Teams mit 32 Karten. Nachdem Trumpf bestimmt ist, werden 8 Stiche gespielt: Farbe bedienen, sonst trumpfen. Die Karten zählen 162 Punkte pro Spiel, und das Team, das genommen hat, muss mehr machen als das andere. Das erste Team mit 1000 Punkten gewinnt."],
+        ["Was zählen die Karten bei Belote?", "In Trumpf: Bube 20, 9 14, Ass 11, 10 10, König 4, Dame 3, 8 und 7 nichts. In den anderen Farben: Ass 11, 10 10, König 4, Dame 3, Bube 2, 9, 8 und 7 nichts. Der letzte Stich bringt 10 Punkte extra."],
+        ["Was bedeutet Belote und Rebelote?", "Wer König und Dame in Trumpf hat, bekommt 20 Punkte. Beim Ausspielen der ersten der beiden Karten sagt man Belote, bei der zweiten Rebelote."],
+        ["Was heißt dedans bei Belote?", "Macht das Team, das Trumpf bestimmt hat, nicht mehr Punkte als die Verteidiger, ist es dedans: Die Verteidiger bekommen alle 162 Punkte (und die Meldungen). Bei Gleichstand schreiben die Verteidiger ihre Punkte, und die Punkte der Nehmer gehen an die Gewinner des nächsten Spiels."],
+        ["Was ist ein Capot?", "Alle 8 Stiche machen. Das Team mit Capot bekommt 252 statt 162 Punkte."],
+        ["Gibt es Meldungen?", "Standardmäßig wird ohne Meldungen gespielt, wie in den meisten Online-Räumen. Schalte sie vor dem Spiel ein, dann zählen Folgen von 3 (20), 4 (50) und 5 Karten (100) und vier Gleiche (100 bis 200 für vier Buben)."],
+        ["Kann ich Belote online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Zu viert spielt ihr zwei gegen zwei; zu zweit oder zu dritt füllen Hops und seine Freunde die freien Plätze. Online-Spiele gehen bis 500 Punkte. Schnelles Spiel findet dir andere Spieler."],
+      ],
+    },
   },
 };
 

@@ -62,6 +62,7 @@ export const TABLE_GAMES = {
   // 2–4 people; Hops' pond friends play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
+  belote: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

@@ -1472,6 +1472,35 @@ function pyramid() {
   return o;
 }
 
+/* ---------- Belote: belote-rebelote, the King and Queen of trumps, with the Jack on top; the talon and Hops behind ---------- */
+function belote() {
+  let o = sh(200, 350, 168, 15, 0.3);
+  // Hops peeking over the far side of the table
+  const hx = 200, hy = 86;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
+  for (const d of [-18, 18])
+    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
+  o += `<path d="M${hx - 12} ${hy + 2} Q${hx} ${hy + 13} ${hx + 12} ${hy + 2}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  // the green table
+  o += `<ellipse cx="200" cy="222" rx="178" ry="114" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="114" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // the talon with the turned card (the 9 of hearts) on the left
+  for (let k = 0; k < 3; k++) o += `<g transform="rotate(-8 92 200)">${card(64 - k * 3, 158 - k * 3, 52, 74, null)}</g>`;
+  o += `<g transform="rotate(10 120 214)">${card(98, 176, 50, 70, "9h", true)}</g>`;
+  // belote and rebelote: King and Queen of hearts fanned, lime glow behind, the Jack of trumps on top
+  o += `<ellipse cx="240" cy="212" rx="96" ry="66" fill="${LIME}" opacity=".16"/>`;
+  o += sh(240, 262, 74, 8, 0.28);
+  o += `<g transform="rotate(-24 210 262)">${card(179, 170, 62, 88, "Kh", true)}</g>`;
+  o += `<g transform="rotate(24 270 262)">${card(239, 170, 62, 88, "Qh", true)}</g>`;
+  o += `<g transform="rotate(0 240 250)">${card(206, 148, 68, 96, "Jh", true)}</g>`;
+  // a trump chip on a lily pad: hearts are trumps
+  o += `<ellipse cx="330" cy="304" rx="28" ry="21" fill="#1F5A0A"/><ellipse cx="330" cy="300" rx="28" ry="21" fill="#9BE36B"/>`;
+  o += `<path d="M325 279 L335 279 L330 291Z" fill="#1D7A55"/>`;
+  o += suitAt("h", 318, 288, 24);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1489,6 +1518,7 @@ const COVERS = {
   hearts,
   spades,
   pyramid,
+  belote,
 };
 
 const q = new URLSearchParams(location.search);

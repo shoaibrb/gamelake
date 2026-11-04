@@ -1,0 +1,840 @@
+/*
+ * Belote: you and Hops across the table against Pip (right) and Shelly (left), on the lake (or green
+ * felt in the classic look). Play goes to the right, as in France. Card sizes come from the component:
+ * --cw/--ch for your hand, --tw/--th on the table.
+ */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 470px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.placeholder {
+  min-height: 470px;
+}
+
+/* ---------- the table: partner on top, opponents left and right, the trick in the middle ---------- */
+.tableGrid {
+  display: grid;
+  grid-template-areas:
+    ". top ."
+    "left center right";
+  grid-template-columns: minmax(64px, auto) 1fr minmax(64px, auto);
+  align-items: center;
+  gap: 6px 8px;
+  padding: 6px 4px 0;
+}
+.seat2 {
+  grid-area: top;
+  justify-self: center;
+}
+.seat1 {
+  grid-area: right;
+}
+.seat3 {
+  grid-area: left;
+}
+.seat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.seat2,
+.meRow .seat {
+  flex-direction: row;
+  gap: 8px;
+}
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: transform 0.25s, filter 0.25s;
+}
+.seatText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 9px 4px;
+  border-radius: 10px;
+  background: rgba(6, 30, 40, 0.74);
+  color: #fff;
+  font: 700 12px/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+.seatText b {
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 800;
+}
+.chip {
+  min-height: 1.2em;
+  font: 800 12.5px/1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--splash-text);
+}
+/* your team in teal, theirs in orange */
+.ours .seatText {
+  box-shadow: inset 0 0 0 1.5px rgba(31, 209, 193, 0.6);
+}
+.theirs .seatText {
+  box-shadow: inset 0 0 0 1.5px rgba(255, 107, 44, 0.55);
+}
+.active .avatar {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 8px #c8f53b);
+}
+.active .seatText {
+  box-shadow: 0 0 0 2px var(--splash);
+}
+/* the cards they hold, as a little fan of backs */
+.backs {
+  display: flex;
+  height: 20px;
+}
+.backs i {
+  width: 14px;
+  height: 20px;
+  margin-left: -6px;
+  border-radius: 3px;
+  border: 1.5px solid #f4ecd8;
+  background:
+    radial-gradient(circle at 50% 50%, #c8f53b 0 14%, transparent 15%),
+    linear-gradient(160deg, #22b3a4 0%, #127a74 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.backs i:first-child {
+  margin-left: 0;
+}
+
+.center {
+  grid-area: center;
+  position: relative;
+  min-height: calc(var(--th) * 2.55);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(6, 30, 40, 0.35), rgba(6, 30, 40, 0) 70%);
+}
+.centerNote {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  color: rgba(238, 246, 238, 0.82);
+  font: 700 13px/1.35 var(--font-sans);
+  text-align: center;
+}
+
+/* ---------- cards ---------- */
+.card,
+.hcard {
+  position: absolute;
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.11);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 3px 6px rgba(2, 18, 26, 0.4);
+}
+.card {
+  --w: var(--tw);
+  /* the shared card face sizes itself from --cw */
+  --cw: var(--tw);
+  width: var(--tw);
+  height: var(--th);
+}
+.hcard {
+  --w: var(--cw);
+  top: 0;
+  left: 0;
+  width: var(--cw);
+  height: var(--ch);
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.2s, box-shadow 0.2s;
+}
+/* cards arriving in your hand (the deal, the 3 after the bidding) drop in from the deck */
+.fresh {
+  animation: dealIn 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.hcard:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 1px;
+}
+.red,
+.black {
+  background: radial-gradient(ellipse at 30% 12%, #ffffff 0%, #fffaf0 45%, #f3ead6 100%);
+  border: 1px solid #dccca4;
+}
+.red::before,
+.black::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--w) * 0.035);
+  border-radius: calc(var(--w) * 0.075);
+  box-shadow: inset 0 0 0 1px rgba(226, 197, 109, 0.55);
+  pointer-events: none;
+}
+.red {
+  color: #d7263d;
+}
+.black {
+  color: #14303a;
+}
+.cface {
+  position: absolute;
+  inset: 0;
+}
+.cface svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.back {
+  background: #fff8ea url("/cards/back.svg") center / 100% 100% no-repeat;
+  border: 0;
+}
+.backArt {
+  display: none;
+}
+.classic .back {
+  background: #fff;
+  border: 1px solid #a5a5a5;
+}
+.classic .backArt {
+  display: block;
+  position: absolute;
+  inset: max(1.5px, calc(var(--w) * 0.05));
+  border-radius: calc(var(--w) * 0.04);
+  border: 1px solid #0e2f6b;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
+    repeating-linear-gradient(-45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
+    radial-gradient(circle at 50% 50%, #2f67c4 0%, #1d4ea1 60%, #163e85 100%);
+}
+.sponsorBack {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-size: cover;
+  background-position: center;
+  background-color: #fff;
+}
+
+/* the trick: each card lands on its player's side and the winner's sweep follows the trick off */
+.tcard {
+  left: 50%;
+  top: 50%;
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.42s ease-in, box-shadow 0.2s;
+  pointer-events: none;
+}
+/* the turned card on its way to the taker (before the .to rules, which take it away) */
+.deliver {
+  transform: translate(-50%, -50%) rotate(4deg);
+  z-index: 6;
+}
+.from0 {
+  transform: translate(-50%, -18%) rotate(2deg);
+  animation: in0 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.from1 {
+  transform: translate(8%, -48%) rotate(6deg);
+  animation: in1 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.from2 {
+  transform: translate(-50%, -84%) rotate(-2deg);
+  animation: in2 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.from3 {
+  transform: translate(-108%, -52%) rotate(-6deg);
+  animation: in3 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.winner {
+  box-shadow: 0 0 0 3px #c8f53b, 0 0 18px rgba(200, 245, 59, 0.7);
+}
+.to0 {
+  transform: translate(-50%, 220%) scale(0.6);
+  opacity: 0;
+}
+.to1 {
+  transform: translate(220%, -50%) scale(0.6);
+  opacity: 0;
+}
+.to2 {
+  transform: translate(-50%, -320%) scale(0.6);
+  opacity: 0;
+}
+.to3 {
+  transform: translate(-320%, -50%) scale(0.6);
+  opacity: 0;
+}
+@keyframes in0 {
+  from {
+    transform: translate(-50%, 160%) scale(0.7);
+  }
+}
+@keyframes in1 {
+  from {
+    transform: translate(160%, -50%) scale(0.7);
+  }
+}
+@keyframes in2 {
+  from {
+    transform: translate(-50%, -260%) scale(0.7);
+  }
+}
+@keyframes in3 {
+  from {
+    transform: translate(-260%, -50%) scale(0.7);
+  }
+}
+
+/* ---------- you: your seat and your hand ---------- */
+.meRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.yourTurn {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 12.5px var(--font-sans);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.hand {
+  position: relative;
+  margin-top: 6px;
+  touch-action: none;
+}
+.dim {
+  filter: brightness(0.6) saturate(0.7);
+}
+.raised {
+  box-shadow: 0 0 0 3px #c8f53b, 0 10px 16px rgba(2, 18, 26, 0.5);
+}
+.hinted {
+  animation: hinted 0.9s ease-in-out infinite;
+}
+.shake {
+  animation: shake 0.4s;
+}
+@media (hover: hover) {
+  .hcard:not(.dim):hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* ---------- bidding ---------- */
+.panel {
+  border-radius: 20px;
+  background: rgba(10, 31, 43, 0.94);
+  box-shadow: 0 12px 30px rgba(2, 12, 18, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+.bidPanel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: min(330px, 96%);
+  padding: 12px;
+  transform: translate(-50%, -50%);
+  animation: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bidTitle {
+  margin: 0 0 8px;
+  font: 600 13px/1.35 var(--font-sans);
+  text-align: center;
+}
+.bidTitle b {
+  display: block;
+  font: 800 16px var(--font-display);
+}
+.bidHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.bidHead .bidTitle {
+  margin: 0;
+  text-align: left;
+}
+.miniCard {
+  position: relative;
+  flex: none;
+  --tw: 42px;
+  --th: 59px;
+}
+.bidRow {
+  display: flex;
+  gap: 6px;
+}
+.bidBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--surface-sunken);
+  color: var(--ink);
+  font: 800 15px var(--font-display);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.bidBtn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--surface-sunken);
+}
+.bidMain {
+  flex: 1.4;
+  background: var(--splash);
+  color: var(--on-splash);
+  box-shadow: 0 3px 0 var(--splash-press);
+}
+.btnSuit {
+  width: 18px;
+  height: 18px;
+}
+/* the three other suits in the second round: white chips with the suit in its colour */
+.suitBtn {
+  background: #fffaf0;
+  box-shadow: 0 3px 0 #cbbd98;
+}
+.btnSuitBig {
+  width: 24px;
+  height: 24px;
+}
+.passBtn {
+  flex: 1.2;
+}
+.redSuit {
+  color: #d7263d;
+}
+.blackSuit {
+  color: #14303a;
+}
+
+/* ---------- the deck in the middle while bidding: the talon and the turned card ---------- */
+.deck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  gap: 10px;
+  transform: translate(-50%, -50%);
+  animation: dealIn 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.deck .card {
+  position: relative;
+}
+.talon {
+  box-shadow: 2px 2px 0 #e9dfc6, 4px 4px 0 #d8cba8, 0 6px 10px rgba(2, 18, 26, 0.4);
+}
+.turned {
+  transform: rotate(4deg);
+  box-shadow: 0 0 0 2px #c8f53b, 0 6px 14px rgba(2, 18, 26, 0.45);
+}
+.trumpCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
+  pointer-events: none;
+}
+.classic .trumpCard::after {
+  box-shadow: inset 0 0 0 2px rgba(214, 160, 30, 0.85);
+}
+
+/* a call at a seat: Belote! Rebelote! Tierce! */
+.callout {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 6px);
+  z-index: 8;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 13px var(--font-display);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 10px rgba(2, 12, 18, 0.4);
+  animation: callout 1.7s ease-out forwards;
+  pointer-events: none;
+}
+.meRow .callout {
+  bottom: calc(100% + 2px);
+}
+.takerChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--splash-text);
+}
+.chipSuit {
+  width: 13px;
+  height: 13px;
+  padding: 1px;
+  border-radius: 4px;
+  background: #fffaf0;
+}
+
+/* ---------- dialogs over the table: setup and the hand summary ---------- */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(4, 16, 22, 0.55);
+  backdrop-filter: blur(2px);
+}
+.setup,
+.summary {
+  display: grid;
+  gap: 12px;
+  width: min(380px, 100%);
+  padding: 20px 18px;
+  text-align: center;
+  animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.setup h2,
+.summary h2 {
+  margin: 0;
+  font: 800 22px var(--font-display);
+}
+.setup p {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 500 14px/1.45 var(--font-sans);
+}
+.lengths {
+  display: flex;
+  gap: 8px;
+}
+.lenBtn {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.lenBtn[aria-pressed="true"] {
+  background: var(--ripple);
+  color: var(--on-ripple);
+  font-weight: 800;
+}
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+  text-align: left;
+  cursor: pointer;
+}
+.toggle input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: #c8f53b;
+}
+.toggle span {
+  display: grid;
+  gap: 2px;
+}
+.toggle b {
+  font: 800 14px var(--font-sans);
+}
+.toggle small {
+  color: var(--ink-muted);
+  font: 500 12.5px/1.35 var(--font-sans);
+}
+.team {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.teamFace {
+  width: 40px;
+  height: 40px;
+}
+.teamFace:nth-child(2) {
+  margin-right: 14px;
+}
+.go {
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--splash);
+  box-shadow: 0 4px 0 var(--splash-press);
+  color: var(--on-splash);
+  font: 800 17px var(--font-display);
+  cursor: pointer;
+}
+.go:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--splash-press);
+}
+.sumTable {
+  width: 100%;
+  border-collapse: collapse;
+  font: 600 14px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.sumTable th,
+.sumTable td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.sumTable thead th {
+  font: 800 13px var(--font-display);
+  color: var(--ink-muted);
+}
+.sumTable tbody th {
+  text-align: left;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.sumTable td {
+  font-weight: 800;
+}
+.sumSub {
+  margin: -6px 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  font: 600 14px var(--font-sans);
+}
+.sumSub b {
+  color: var(--ink);
+}
+.totalRow th,
+.totalRow td {
+  font-size: 16px;
+  color: var(--ink);
+}
+.noteSmall {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.notes {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 13px/1.4 var(--font-sans);
+}
+.noteUs {
+  color: var(--ripple);
+}
+.noteThem {
+  color: #ff9a6b;
+}
+.wait {
+  margin: 0;
+  color: var(--ink-muted);
+  font: 600 13px var(--font-sans);
+}
+
+/* ---------- under the table ---------- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctl {
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.meta {
+  flex: 1;
+  color: var(--ink-muted);
+  font: 600 13px var(--font-sans);
+  text-align: center;
+}
+.meta b {
+  color: var(--ink);
+}
+
+/* ---------- the score in the stats bar ---------- */
+.score {
+  display: inline-flex;
+  gap: 10px;
+}
+.us,
+.them,
+.trumpStat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+.us small,
+.them small,
+.trumpStat small {
+  font: 700 10px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.us b {
+  color: var(--ripple);
+  font: 800 17px var(--font-display);
+}
+.them b {
+  color: #ff9a6b;
+  font: 800 17px var(--font-display);
+}
+.trumpStat b {
+  font: 800 15px var(--font-display);
+}
+.trumpIcon {
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  border-radius: 5px;
+  background: #fffaf0;
+}
+
+/* ---------- classic look and phones ---------- */
+.classic .center {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 70%);
+}
+.classic .red,
+.classic .black {
+  background: #fff;
+  border-color: #bbb;
+}
+.classic .red::before,
+.classic .black::before {
+  display: none;
+}
+.phone .avatar {
+  width: 36px;
+  height: 36px;
+}
+.phone .seatText {
+  padding: 2px 7px 3px;
+  font-size: 11px;
+}
+.phone .tableGrid {
+  grid-template-columns: minmax(56px, auto) 1fr minmax(56px, auto);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+.setup,
+.summary {
+  animation-name: popPlain;
+}
+@keyframes popPlain {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@keyframes dealIn {
+  from {
+    translate: 0 -70px;
+    opacity: 0;
+  }
+}
+@keyframes callout {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.8;
+  }
+  12% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1.08;
+  }
+  20% {
+    scale: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes hinted {
+  50% {
+    box-shadow: 0 0 0 4px #c8f53b, 0 0 20px rgba(200, 245, 59, 0.9);
+  }
+}
+/* `translate` adds to the card's own position (set inline as a transform) instead of replacing it */
+@keyframes shake {
+  25% {
+    translate: -5px 0;
+  }
+  75% {
+    translate: 5px 0;
+  }
+}
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 5px rgba(200, 245, 59, 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .from0,
+  .from1,
+  .from2,
+  .from3,
+  .hinted,
+  .fresh,
+  .deck,
+  .callout,
+  .yourTurn,
+  .bidPanel,
+  .setup,
+  .summary {
+    animation: none;
+  }
+  .tcard,
+  .hcard {
+    transition: none;
+  }
+}

@@ -93,6 +93,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     dinorun: "au jeu du dinosaure",
     scramble: "aux mots mélangés",
     groups: "aux Groupes de mots",
+    belote: "à la belote",
   },
   es: {
     chess: "al ajedrez",
@@ -121,6 +122,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     dinorun: "al juego del dinosaurio",
     scramble: "a Palabras desordenadas",
     groups: "a Agrupar palabras",
+    belote: "a la belote",
   },
 };
 const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => string; race: (who: string, g: string) => string }>> = {

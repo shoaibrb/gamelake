@@ -982,6 +982,36 @@ const tr: GuideSet = {
         ["Piramit Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
       ],
     },
+    belote: {
+      intro:
+        "Belote'u ücretsiz ve online oyna: klasik Fransız kart oyununda kurbağa Hops ortağın, rakiplerin Pip ve Shelly. Açılan kartın rengini koz olarak al ya da pas geç, renge uy, gerektiğinde kozla kes, kozun K ve Q'suyla belote ve rebelote de. Kozu alan takım savunmadan fazla puan yapmalı, yoksa dedans olur. 1000 puana (ya da 500 veya 1500) ilk ulaşan takım kazanır. Kolay, Orta ya da Zor seç, istersen deklarasyonları aç veya arkadaşlarınla online Belote oyna.",
+      howTo: [
+        "Belote 7'den asa 32 kartla oynanır. Sen ve Hops (karşında) Pip ve Shelly'ye karşı oynarsınız. Herkese 5 kart dağıtılır ve ortaya bir kart açılır.",
+        "İlk tur: herkes sırayla açılan kartın rengini koz olarak alabilir ya da pas geçebilir. Herkes pas derse ikinci turda başka bir renk seçilebilir. Kimse almazsa kartlar yeniden dağıtılır.",
+        "Alan oyuncu açılan kartı ve 2 kart daha alır, diğerleri 3 kart: herkesin 8 kartı olur. Dağıtanın sağındaki oyuncu başlar ve oyun sağa doğru döner.",
+        "Açılan renge uymak zorundasın. O renk yoksa kozla kesmelisin, ama el ortağındaysa zorunda değilsin. Rakip kozla kestiyse yapabiliyorsan daha büyük koz at, yoksa yine de koz at. Koz açıldığında yapabiliyorsan büyütmelisin.",
+        "Kozda: J 20, 9 14, as 11, 10 10, K 4, Q 3, 8 ve 7 sıfır. Diğer renklerde: as 11, 10 10, K 4, Q 3, J 2, 9, 8 ve 7 sıfır. Son el 10 puan daha getirir (dix de der): toplam 162 puan.",
+        "Aynı eldeki kozun K ve Q'su 20 puan: ilkini oynarken belote, ikincisini oynarken rebelote de. Alan takım savunmadan fazla yapamazsa dedans olur ve 162 puanın hepsini savunma alır. 8 elin hepsini almak kapottur: 252 puan.",
+      ],
+      tips: [
+        "Kozun J'si ve en az iki koz daha varsa al, özellikle 9 ya da as varsa. J olmadan almak için çok güçlü bir el gerekir.",
+        "Takımın kozu aldıysa erkenden koz açıp rakiplerin kozlarını topla, sonra aslarını oyna.",
+        "El kesin Hops'taysa ona puan ver: ihtiyacın olmayan bir 10 ya da as at.",
+        "O rengin ası daha çıkmadıysa 10 ile başlama: rakibe 21 puan hediye edersin.",
+        "Kozları say: toplam 8 tane. J ve 9 çıktıktan sonra kozun ası en büyüktür.",
+        "Öğreniyor musun? Öğret'e bas: Hops almalı mı pas mı geçmeli söyler ya da atılacak kartı parlatır ve nedenini tek satırda anlatır. Yardımlı oyunlar alıştırma sayılır, galibiyete eklenmez.",
+        "Yeşil çuha masada beyaz kartlar için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Belote nasıl oynanır?", "Belote dört kişiyle, iki takım hâlinde, 32 kartla oynanır. Koz seçildikten sonra 8 el oynanır; renge uyulur, uyulamıyorsa kozla kesilir. Kartlar her dağıtımda 162 puan eder ve kozu alan takım rakipten fazla puan yapmalıdır. 1000 puana ilk ulaşan takım kazanır."],
+        ["Belote'ta kartların değeri nedir?", "Kozda: J 20, 9 14, as 11, 10 10, K 4, Q 3, 8 ve 7 sıfır. Diğer renklerde: as 11, 10 10, K 4, Q 3, J 2, 9, 8 ve 7 sıfır. Son el 10 puan ekler."],
+        ["Belote ve rebelote ne demek?", "Kozun K ve Q'su aynı oyuncudaysa 20 puan kazanır. İlk kartı oynarken belote, ikincisini oynarken rebelote der."],
+        ["Dedans ne demek?", "Kozu seçen takım savunmadan fazla puan yapamazsa dedans olur: 162 puanın (ve deklarasyonların) hepsini savunma alır. Beraberlikte savunma kendi puanını yazar, alan takımın puanı bir sonraki eli kazananlara gider."],
+        ["Kapot nedir?", "8 elin hepsini almak. Kapot yapan takım 162 yerine 252 puan alır."],
+        ["Deklarasyon var mı?", "Oyun, çoğu online salonda olduğu gibi varsayılan olarak deklarasyonsuz oynanır. Oyundan önce açarsan 3'lü (20), 4'lü (50) ve 5'li seriler (100) ile dörtlüler (dört J ile 200'e kadar) sayılır."],
+        ["Arkadaşlarımla online Belote oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Dört kişiyseniz iki iki karşı karşıya; iki ya da üç kişiyseniz boş yerlere Hops ve arkadaşları oturur. Online oyunlar 500 puana oynanır. Hızlı eşleşme sana başka oyuncular bulur."],
+      ],
+    },
   },
 };
 

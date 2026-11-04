@@ -38,6 +38,7 @@ export type GameArt =
   | "groups"
   | "hearts"
   | "spades"
+  | "belote"
   | "pyramid";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
@@ -61,6 +62,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "hearts",
   "spades",
   "pyramid",
+  "belote",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -728,6 +730,22 @@ export const games: Game[] = [
       tr: "Toplamı 13 eden kartları eşle, piramidi temizle.",
       fr: "Associez des cartes qui font 13 et videz la pyramide.",
       de: "Lege Paare mit der Summe 13 ab und räum die Pyramide ab.",
+    },
+  },
+  {
+    id: "belote",
+    art: "belote",
+    category: "cards",
+    original: true,
+    name: { en: "Belote", es: "Belote", pt: "Belote", tr: "Belote", fr: "Belote", de: "Belote" },
+    slug: { en: "belote", es: "belote", pt: "belote", tr: "belote", fr: "belote", de: "belote" },
+    blurb: {
+      en: "France's favourite card game: take the trump with Hops and beat Pip and Shelly.",
+      es: "El juego de cartas favorito de Francia: toma el triunfo con Hops.",
+      pt: "O jogo de cartas favorito da França: pegue o trunfo com o Hops.",
+      tr: "Fransa'nın en sevilen kart oyunu: Hops'la kozu al, rakipleri yen.",
+      fr: "La belote classique : prenez l'atout avec Hops, belote et rebelote !",
+      de: "Frankreichs liebstes Kartenspiel: Trumpf nehmen mit Hops als Partner.",
     },
   },
 ];

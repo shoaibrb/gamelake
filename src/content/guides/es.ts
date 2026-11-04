@@ -983,6 +983,36 @@ const es: GuideSet = {
         ["¿El Solitario Pirámide es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registro."],
       ],
     },
+    belote: {
+      intro:
+        "Juega a la belote gratis online, el clásico juego de cartas francés, en pareja con Hops la rana contra Pip y Shelly. Toma el palo de la carta vuelta como triunfo o pasa, sigue el palo, falla cuando debas y canta belote y rebelote con el rey y la reina de triunfo. El equipo que toma debe sumar más puntos que los defensores o queda dedans. Gana el primer equipo que llega a 1000 (o a 500 o 1500). Elige Fácil, Medio o Difícil, activa los anuncios si quieres o juega a la belote online con amigos.",
+      howTo: [
+        "La belote se juega con 32 cartas, del 7 al as. Tú y Hops (enfrente) contra Pip y Shelly. Cada uno recibe 5 cartas y se vuelve una carta boca arriba en el centro.",
+        "Primera vuelta: cada jugador, por turno, puede tomar el palo de la carta vuelta como triunfo o pasar. Si todos pasan, en la segunda vuelta se puede elegir otro palo. Si nadie toma, se reparte de nuevo.",
+        "Quien toma recibe la carta vuelta y 2 cartas más; los demás, 3 más: todos tienen 8. Sale el jugador a la derecha del que reparte y se juega hacia la derecha.",
+        "Hay que seguir el palo. Si no tienes, debes fallar con triunfo, salvo que tu compañero vaya ganando la baza. Si un rival ha fallado, pon un triunfo más alto si puedes; si no, pon triunfo igualmente. Cuando salen con triunfo, hay que subir si se puede.",
+        "En triunfo: J 20, 9 14, as 11, 10 10, rey 4, reina 3, 8 y 7 nada. En los demás palos: as 11, 10 10, rey 4, reina 3, J 2, 9, 8 y 7 nada. La última baza vale 10 más (dix de der): 162 puntos en total.",
+        "El rey y la reina de triunfo en la misma mano valen 20: di belote al jugar la primera y rebelote al jugar la segunda. Quien toma debe sumar más que los defensores o queda dedans y la defensa se lleva los 162. Ganar las 8 bazas es capot: 252 puntos.",
+      ],
+      tips: [
+        "Toma con la J de triunfo y al menos dos triunfos más, sobre todo el 9 o el as. Sin la J necesitas una mano muy fuerte.",
+        "Si tu equipo tomó, sal pronto con triunfos para sacar los del rival y luego juega tus ases.",
+        "Cuando Hops vaya a ganar la baza seguro, dale puntos: echa un 10 o un as que no necesites.",
+        "No salgas con un 10 mientras el as de ese palo siga fuera: regalarías 21 puntos.",
+        "Cuenta los triunfos: hay 8. Cuando hayan caído la J y el 9, tu as de triunfo manda.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops te dice si tomar o pasar, o ilumina la carta que conviene jugar, y te explica por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
+        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas.",
+      ],
+      faq: [
+        ["¿Cómo se juega a la belote?", "La belote se juega entre cuatro, en dos parejas, con 32 cartas. Tras elegir el triunfo, se juegan 8 bazas siguiendo el palo y fallando cuando no se tiene. Las cartas suman 162 puntos por mano y el equipo que tomó debe hacer más que el otro. Gana la primera pareja que llega a 1000 puntos."],
+        ["¿Cuánto valen las cartas en la belote?", "En triunfo: J 20, 9 14, as 11, 10 10, rey 4, reina 3, 8 y 7 nada. En los otros palos: as 11, 10 10, rey 4, reina 3, J 2, 9, 8 y 7 nada. La última baza suma 10 puntos."],
+        ["¿Qué significa belote y rebelote?", "Si tienes el rey y la reina de triunfo, sumas 20 puntos. Dices belote al jugar la primera de las dos cartas y rebelote al jugar la segunda."],
+        ["¿Qué es quedar dedans?", "Si el equipo que eligió el triunfo no suma más que los defensores, queda dedans: la defensa se lleva los 162 puntos (y los anuncios). Si empatan, los defensores anotan los suyos y los puntos de quien tomó van al ganador de la mano siguiente."],
+        ["¿Qué es un capot?", "Ganar las 8 bazas. El equipo que hace capot suma 252 puntos en lugar de 162."],
+        ["¿Hay anuncios?", "Por defecto se juega sin anuncios, como en la mayoría de salas online. Actívalos antes de la partida para contar escaleras de 3 (20), 4 (50) y 5 cartas (100) y póker de cartas (de 100 a 200 con cuatro J)."],
+        ["¿Puedo jugar a la belote online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Con cuatro, dos contra dos; con dos o tres, Hops y sus amigos ocupan los asientos libres. Las partidas online son a 500 puntos. Partida rápida te busca otros jugadores."],
+      ],
+    },
   },
 };
 

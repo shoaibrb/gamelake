@@ -982,6 +982,36 @@ const pt: GuideSet = {
         ["A Paciência Pirâmide é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    belote: {
+      intro:
+        "Jogue Belote grátis online, o clássico jogo de cartas francês, em dupla com o Hops, o sapo, contra Pip e Shelly. Pegue o naipe da carta virada como trunfo ou passe, siga o naipe, corte quando precisar e cante belote e rebelote com o rei e a dama de trunfo. A dupla que pega precisa fazer mais pontos que a defesa ou fica dedans. Vence a primeira dupla a chegar a 1000 (ou 500 ou 1500). Escolha Fácil, Médio ou Difícil, ligue os anúncios se quiser ou jogue Belote online com amigos.",
+      howTo: [
+        "A Belote usa 32 cartas, do 7 ao ás. Você e o Hops (em frente) jogam contra Pip e Shelly. Cada um recebe 5 cartas e uma carta é virada no meio.",
+        "Primeira volta: cada jogador, na sua vez, pode pegar o naipe da carta virada como trunfo ou passar. Se todos passarem, na segunda volta dá para escolher outro naipe. Se ninguém pegar, as cartas são dadas de novo.",
+        "Quem pega recebe a carta virada e mais 2; os outros recebem mais 3: todos ficam com 8. Começa o jogador à direita de quem deu, e o jogo segue para a direita.",
+        "É preciso seguir o naipe. Se não tiver, você deve cortar com trunfo, a não ser que seu parceiro esteja ganhando a vaza. Se um adversário cortou, corte mais alto se puder; se não, jogue trunfo mesmo assim. Quando saem de trunfo, é preciso subir se puder.",
+        "No trunfo: J 20, 9 14, ás 11, 10 10, rei 4, dama 3, 8 e 7 nada. Nos outros naipes: ás 11, 10 10, rei 4, dama 3, J 2, 9, 8 e 7 nada. A última vaza vale mais 10 (dix de der): 162 pontos ao todo.",
+        "Rei e dama de trunfo na mesma mão valem 20: diga belote ao jogar o primeiro e rebelote ao jogar o segundo. Quem pegou precisa fazer mais que a defesa ou fica dedans, e a defesa leva os 162. Fazer as 8 vazas é capot: 252 pontos.",
+      ],
+      tips: [
+        "Pegue com o J de trunfo e pelo menos mais dois trunfos, sobretudo o 9 ou o ás. Sem o J, só com uma mão muito forte.",
+        "Se sua dupla pegou, saia de trunfo cedo para tirar os trunfos dos adversários e depois jogue seus ases.",
+        "Quando o Hops for levar a vaza com certeza, dê pontos a ele: jogue um 10 ou um ás que você não vai usar.",
+        "Não saia com um 10 enquanto o ás do naipe ainda estiver fora: seriam 21 pontos de presente.",
+        "Conte os trunfos: são 8. Depois que o J e o 9 caírem, seu ás de trunfo é o maior.",
+        "Aprendendo? Toque em Me ensina: o Hops diz se é para pegar ou passar, ou destaca a carta a jogar, e explica o porquê em uma linha. Partidas com ajuda são treino e não contam como vitórias.",
+        "Ligue o visual clássico para jogar numa mesa de feltro verde com cartas brancas.",
+      ],
+      faq: [
+        ["Como se joga Belote?", "A Belote é jogada por quatro pessoas, em duas duplas, com 32 cartas. Depois de escolher o trunfo, joga-se 8 vazas, seguindo o naipe e cortando quando não se tem. As cartas somam 162 pontos por mão, e a dupla que pegou precisa fazer mais que a outra. Vence a primeira dupla a chegar a 1000 pontos."],
+        ["Quanto valem as cartas na Belote?", "No trunfo: J 20, 9 14, ás 11, 10 10, rei 4, dama 3, 8 e 7 nada. Nos outros naipes: ás 11, 10 10, rei 4, dama 3, J 2, 9, 8 e 7 nada. A última vaza soma 10 pontos."],
+        ["O que é belote e rebelote?", "Quem tem o rei e a dama de trunfo ganha 20 pontos. Diz belote ao jogar a primeira das duas cartas e rebelote ao jogar a segunda."],
+        ["O que é ficar dedans?", "Se a dupla que escolheu o trunfo não fizer mais pontos que a defesa, fica dedans: a defesa leva os 162 pontos (e os anúncios). Num empate, a defesa marca os seus e os pontos de quem pegou vão para quem ganhar a mão seguinte."],
+        ["O que é capot?", "Fazer todas as 8 vazas. A dupla que faz capot marca 252 pontos em vez de 162."],
+        ["Tem anúncios?", "O padrão é jogar sem anúncios, como na maioria das salas online. Ligue antes da partida para contar sequências de 3 (20), 4 (50) e 5 cartas (100) e quadras (de 100 a 200 com quatro valetes)."],
+        ["Posso jogar Belote online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Com quatro, é dupla contra dupla; com dois ou três, o Hops e os amigos ocupam os lugares vazios. As partidas online vão até 500 pontos. A Partida rápida encontra outros jogadores."],
+      ],
+    },
   },
 };
 

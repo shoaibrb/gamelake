@@ -394,6 +394,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Solitär Pyramide kostenlos: Paare mit der Summe 13 ablegen und die Pyramide abräumen. Jedes Spiel lösbar. Leicht bis schwer, Tagesblatt, ohne Download.",
     },
   },
+  belote: {
+    en: {
+      title: "Belote: Play the French Card Game Free Online",
+      description: "Play Belote free online: take trumps with Hops as your partner, call belote and rebelote, avoid going dedans. Easy to Hard and online tables with friends.",
+    },
+    es: {
+      title: "Belote online gratis: juego de cartas francés",
+      description: "Juega a la belote gratis: forma pareja con Hops, toma el triunfo, canta belote y rebelote. Reglas clásicas, de fácil a difícil y mesas online con amigos.",
+    },
+    pt: {
+      title: "Belote online grátis: jogo de cartas francês",
+      description: "Jogue Belote grátis: faça dupla com o Hops, pegue o trunfo, cante belote e rebelote. Regras clássicas, do fácil ao difícil e mesas online com amigos.",
+    },
+    tr: {
+      title: "Belote oyna: ücretsiz Fransız kart oyunu",
+      description: "Belote'u ücretsiz oyna: Hops'la ortak ol, kozu al, belote ve rebelote de. Klasik Fransız kuralları, kolaydan zora seviyeler ve arkadaşlarla online masa.",
+    },
+    fr: {
+      title: "Belote en ligne gratuite : belote classique",
+      description: "Jouez à la belote en ligne gratuitement : prenez l'atout avec Hops, belote-rebelote, dix de der, capot. Trois niveaux, Apprends-moi et parties entre amis.",
+    },
+    de: {
+      title: "Belote online spielen: kostenlos, ohne Anmeldung",
+      description: "Belote kostenlos online spielen: mit Hops als Partner Trumpf nehmen, Belote und Rebelote ansagen, Capot holen. Leicht bis schwer, online mit Freunden.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {
