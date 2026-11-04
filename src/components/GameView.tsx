@@ -203,7 +203,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               )}
             </div>
             <Leaderboard locale={locale} game={game.id} />
-            <PageTracker page={variant ? variant.id : game.id} locale={locale} game />
+            {/* a variation's visits count for its game (analytics and sponsor reports are per game) */}
+            <PageTracker page={game.id} locale={locale} game />
             {guide ? (
               <>
                 <section className={s.panel}>
