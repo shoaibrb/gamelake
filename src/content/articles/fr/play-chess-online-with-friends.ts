@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
           items: [
             "Ouvrez le jeu d'[échecs](/fr/jeux/echecs/) et touchez **En ligne**, à côté de Facile, Moyen, Difficile et 2 joueurs.",
             "Choisissez **Jouer avec un ami**. GameLake ouvre une table privée et affiche un lien.",
-            "Touchez **Partager** pour l'envoyer par SMS ou par messagerie, ou **Copier le lien**. L'aperçu que reçoit votre ami ressemble à « Comet562 vous invite à jouer à Échecs ».",
+            "Touchez **Partager** pour l'envoyer par SMS ou par messagerie, ou **Copier le lien**. L'aperçu que reçoit votre ami ressemble à « Comet562 vous invite à jouer aux échecs ».",
             "Votre ami touche le lien et arrive à votre table dans son navigateur, sur téléphone comme sur ordinateur.",
             "La partie commence tout de suite. Hops vous indique votre couleur pour cette partie ; l'échiquier se retourne pour que vos pièces soient toujours en bas.",
           ],

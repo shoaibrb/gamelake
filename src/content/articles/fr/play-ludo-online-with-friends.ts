@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
           items: [
             "Ouvrez le jeu des [petits chevaux](/fr/jeux/petits-chevaux/) et touchez **En ligne**, à côté de Facile, Moyen, Difficile et Entre amis.",
             "Choisissez **Jouer avec un ami**, puis le nombre de joueurs : **2, 3 ou 4**.",
-            "Touchez **Partager** pour envoyer le lien sur le groupe de la famille ou dans une conversation, ou **Copier le lien**. L'aperçu ressemble à « Ripple318 vous invite à jouer à Petits chevaux ».",
+            "Touchez **Partager** pour envoyer le lien sur le groupe de la famille ou dans une conversation, ou **Copier le lien**. L'aperçu ressemble à « Ripple318 vous invite à jouer aux petits chevaux ».",
             "Chaque ami qui touche le lien prend la place libre suivante. L'écran indique combien de joueurs sont arrivés, par exemple « 2 sur 4 à la table ».",
             "Quand toutes les places sont prises, la partie démarre toute seule. Si quelqu'un ne peut pas venir, l'hôte peut toucher **Commencer avec Hops** dès qu'au moins un ami a rejoint la table : Hops joue alors les places vides.",
           ],

@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
           items: [
             "Abre el [4 en raya](/es/juegos/4-en-raya/) y toca **En línea**, junto a Fácil, Medio, Difícil y 2 jugadores.",
             "Elige **Jugar con un amigo**. GameLake abre una mesa privada y te da un enlace.",
-            "Toca **Compartir** para mandarlo por WhatsApp o cualquier otra app de mensajes, o **Copiar enlace**. Tu amigo verá una vista previa del estilo de \"Pebble204 te invitó a jugar a 4 en raya\".",
+            "Toca **Compartir** para mandarlo por WhatsApp o cualquier otra app de mensajes, o **Copiar enlace**. Tu amigo verá una vista previa del estilo de \"Pebble204 te invitó a jugar al 4 en raya\".",
             "Tu amigo toca el enlace y aparece directamente en tu mesa, en su navegador.",
             "La partida empieza enseguida. La primera jugada es tuya y, a partir de ahí, se alterna quién empieza en cada partida.",
           ],

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
           items: [
             "Abre el [Ludo](/es/juegos/ludo/) y toca **En línea**, junto a Fácil, Medio, Difícil y Amigos.",
             "Elige **Jugar con un amigo** y después el número de jugadores: **2, 3 o 4**.",
-            "Toca **Compartir** para mandar el enlace al grupo de la familia o de amigos, o **Copiar enlace**. La vista previa dice algo como \"Ripple318 te invitó a jugar a Ludo\".",
+            "Toca **Compartir** para mandar el enlace al grupo de la familia o de amigos, o **Copiar enlace**. La vista previa dice algo como \"Ripple318 te invitó a jugar al Ludo\".",
             "Cada amigo que toca el enlace ocupa el siguiente asiento libre. En pantalla ves cuántos hay ya, por ejemplo \"2 de 4 en la mesa\".",
             "Cuando se llenan todos los asientos, la partida empieza sola. Si alguien no puede venir, el anfitrión puede pulsar **Empezar ya con Hops** en cuanto haya entrado al menos un amigo, y Hops juega en los asientos vacíos.",
           ],
