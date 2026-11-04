@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hop está a punto de tirar desde la derecha. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar espera sobre esa línea, un poco por delante de tu portería.",
+          alt: "Hops está a punto de tirar desde la derecha. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar espera sobre esa línea, un poco por delante de tu portería.",
           caption:
             "Cuando el disco se mueve, deslízate para seguir en la línea entre él y el centro de tu portería.",
         },
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "Hop protege el lado derecho de su portería. Una línea de puntos verde lima va recta desde la perla, en tu lado, hasta la parte izquierda de la portería de Hop.",
+          alt: "Hops protege el lado derecho de su portería. Una línea de puntos verde lima va recta desde la perla, en tu lado, hasta la parte izquierda de la portería de Hops.",
           caption:
-            "Trazado con la física del juego: Hop está a la derecha, así que un tiro recto al lado izquierdo entra.",
+            "Trazado con la física del juego: Hops está a la derecha, así que un tiro recto al lado izquierdo entra.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hop tapa el centro de su portería. Una línea discontinua de color crema va de la perla a una copia de la portería dibujada más allá de la banda derecha. El camino de puntos verde lima de la perla choca con la banda derecha a media mesa y rebota hacia la portería real de Hop, pasando junto a su nenúfar.",
+          alt: "Hops tapa el centro de su portería. Una línea discontinua de color crema va de la perla a una copia de la portería dibujada más allá de la banda derecha. El camino de puntos verde lima de la perla choca con la banda derecha a media mesa y rebota hacia la portería real de Hops, pasando junto a su nenúfar.",
           caption:
             "Apunta a la imagen reflejada de la portería al otro lado de la banda: el rebote lleva el disco a la portería real (trazado con la física del juego).",
         },
@@ -130,15 +130,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Practica contra Hop",
+      heading: "6. Practica contra Hops",
       blocks: [
         {
           type: "p",
-          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) es un buen sitio para practicar estos hábitos. Hop juega distinto en cada nivel:",
+          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) es un buen sitio para practicar estos hábitos. Hops juega distinto en cada nivel:",
         },
         {
           type: "table",
-          head: ["Nivel", "Cómo juega Hop", "Qué le gana"],
+          head: ["Nivel", "Cómo juega Hops", "Qué le gana"],
           rows: [
             [
               "Fácil",
@@ -157,11 +157,11 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Cómo juega Hop la rana en cada nivel del Air Hockey de GameLake.",
+            "Cómo juega Hops la rana en cada nivel del Air Hockey de GameLake.",
         },
         {
           type: "p",
-          text: "Activa **Enséñame** y Hop te muestra, mientras juegas, dónde ponerte y qué tiro hacer, recto o por banda, con una línea de puntos para la perla y una frase que explica por qué. El juego va un poco más lento mientras te enseña, y los partidos con ayuda son práctica, así que no cuentan en tu historial.",
+          text: "Activa **Enséñame** y Hops te muestra, mientras juegas, dónde ponerte y qué tiro hacer, recto o por banda, con una línea de puntos para la perla y una frase que explica por qué. El juego va un poco más lento mientras te enseña, y los partidos con ayuda son práctica, así que no cuentan en tu historial.",
         },
       ],
     },

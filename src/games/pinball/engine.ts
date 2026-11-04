@@ -220,7 +220,7 @@ export const DROP_W = 28;
 /** H-O-P stand-up targets on the left orbit guide. */
 export const HOPS = [300, 336, 372];
 export const HOP_X = 55;
-/** Hop's hollow log: a saucer that holds the ball, then kicks it out. */
+/** Hops' hollow log: a saucer that holds the ball, then kicks it out. */
 export const SAUCER = { x: 290, y: 292, r: 11 };
 /** Slingshots (left; the right one is mirrored): the kicking face runs a → c. */
 export const SLING = { a: [72, 482], b: [72, 548], c: [102, 576] };

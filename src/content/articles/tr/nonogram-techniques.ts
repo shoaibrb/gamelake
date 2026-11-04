@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bir dürtüye ihtiyaç duyduğunda GameLake'te **Öğret**'e dokun. Hop çizgiyi adlandırır, kareleri işaretler ve adımı bu sayfadaki fikirlerle açıklar: her zaman bazı kareleri kaplayan bir blok, yalnızca tek bir yere gidebilen bir blok, hiçbir bloğun ulaşamadığı kareler, yanına çarpı gereken tamamlanmış bir blok ya da daha zor durumlarda, karelerin ipucunun sığabileceği her şekilde boyalı (ya da boş) olduğu.",
+          text: "Bir dürtüye ihtiyaç duyduğunda GameLake'te **Öğret**'e dokun. Hops çizgiyi adlandırır, kareleri işaretler ve adımı bu sayfadaki fikirlerle açıklar: her zaman bazı kareleri kaplayan bir blok, yalnızca tek bir yere gidebilen bir blok, hiçbir bloğun ulaşamadığı kareler, yanına çarpı gereken tamamlanmış bir blok ya da daha zor durumlarda, karelerin ipucunun sığabileceği her şekilde boyalı (ya da boş) olduğu.",
         },
       ],
     },

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -175,14 +176,14 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     else setTurn(who === "X" ? "O" : "X");
   };
 
-  // Hop's turn
+  // Hops' turn
   useEffect(() => {
     if (mode === "2p" || mode === "online" || turn !== "O" || win || draw) return;
     say("think", pick(v.hop.think));
     const id = setTimeout(() => {
       const i = botMove(board, "O", mode as Level);
       play(i, "O");
-      // did Hop just set up a win threat?
+      // did Hops just set up a win threat?
       const threat = LINES.some((l) => l.filter((k) => (k === i ? "O" : board[k]) === "O").length === 2 && l.some((k) => k !== i && !board[k]));
       if (threat) say("happy", pick(v.hop.happy));
       else say("idle", v.yourTurn);
@@ -210,7 +211,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
     }
   };
 
-  // "Teach me" (solo against Hop only): Hop lights up a good square and says why.
+  // "Teach me" (solo against Hops only): Hops lights up a good square and says why.
   const canTeach = mode !== "2p" && mode !== "online";
   const useTeach = () => {
     unlock();
@@ -321,6 +322,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       }
     >
       <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
+        <SponsorBoardMark locale={locale} size={0.5} opacity={0.14} />
         <div className={s.bamboo} aria-hidden="true">
           {[1, 2].map((k) => (
             <span key={`v${k}`} className={`${s.pole} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />

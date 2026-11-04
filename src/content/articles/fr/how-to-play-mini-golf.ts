@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Certains parcours offrent un lot pour un trou en un au dernier trou. Sur GameLake, un trou en un rapporte le plus de points de tous les scores, Hop lance un feu d'artifice et il apparaît en case dorée sur votre carte.",
+          text: "Certains parcours offrent un lot pour un trou en un au dernier trou. Sur GameLake, un trou en un rapporte le plus de points de tous les scores, Hops lance un feu d'artifice et il apparaît en case dorée sur votre carte.",
         },
       ],
     },
@@ -158,7 +158,7 @@ const article: TranslatedArticle = {
             "**Quotidien :** un nouveau parcours de neuf trous chaque jour, le même pour tous, avec trois trous faciles, trois moyens et trois difficiles.",
             "**2–4 joueurs :** passez-vous un téléphone. Chaque joueur finit le trou à son tour, et la carte commune garde les coups de tout le monde.",
             "**Course :** jouez les mêmes neuf trous que quelqu'un en ligne, en même temps. Le moins de coups gagne ; finir plus de trous l'emporte sur en finir moins.",
-            "**Apprends-moi :** Hop trace une bonne ligne et la bonne force pour votre prochain coup, et explique pourquoi ça marche.",
+            "**Apprends-moi :** Hops trace une bonne ligne et la bonne force pour votre prochain coup, et explique pourquoi ça marche.",
           ],
         },
         {

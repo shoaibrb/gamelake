@@ -145,11 +145,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "h3",
-          text: "9. Geri al ve Hop'a sor",
+          text: "9. Geri al ve Hops'a sor",
         },
         {
           type: "p",
-          text: "Şans olmadığı için Geri al bir öğrenme aracıdır: bir plan tıkandığında onu seçtiğin yere geri dön ve diğer dalı dene. GameLake 60 hamleye kadar saklar. **Öğret**'te Hop iyi bir hamleyi yakar ve açıklar, örneğin hangi gömülü küçük kartı çıkardığını; ayrıca elin hâlâ kazanılabildiğini bir çözücüyle kontrol eder.",
+          text: "Şans olmadığı için Geri al bir öğrenme aracıdır: bir plan tıkandığında onu seçtiğin yere geri dön ve diğer dalı dene. GameLake 60 hamleye kadar saklar. **Öğret**'te Hops iyi bir hamleyi yakar ve açıklar, örneğin hangi gömülü küçük kartı çıkardığını; ayrıca elin hâlâ kazanılabildiğini bir çözücüyle kontrol eder.",
         },
       ],
     },

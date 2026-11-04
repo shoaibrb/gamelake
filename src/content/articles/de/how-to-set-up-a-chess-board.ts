@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Stehen die Figuren, lernst du als Nächstes, [wie die Schachfiguren ziehen](/de/ratgeber/schachfiguren-zuege/). Wenn du einfach nur spielen willst: GameLake baut das Brett für dich auf, und du kannst sofort gegen Hop, den Frosch, auf Leicht, Mittel oder Schwer spielen oder gegen einen Freund am selben Bildschirm.",
+          text: "Stehen die Figuren, lernst du als Nächstes, [wie die Schachfiguren ziehen](/de/ratgeber/schachfiguren-zuege/). Wenn du einfach nur spielen willst: GameLake baut das Brett für dich auf, und du kannst sofort gegen Hops, den Frosch, auf Leicht, Mittel oder Schwer spielen oder gegen einen Freund am selben Bildschirm.",
         },
       ],
     },

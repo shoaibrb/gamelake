@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Regla", "La mano más ligera suma…", "Ejemplo: tú 8, Hop 19"],
+          head: ["Regla", "La mano más ligera suma…", "Ejemplo: tú 8, Hops 19"],
           rows: [
             [
               "**Todas las demás manos**",
@@ -93,13 +93,13 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Ronda", "Qué pasó", "Tú", "Hop"],
+          head: ["Ronda", "Qué pasó", "Tú", "Hops"],
           rows: [
-            ["1", "Dominas tú; a Hop le quedan 14", "14", "0"],
-            ["2", "Domina Hop; a ti te quedan 9", "14", "9"],
-            ["3", "Tranque: tú 12, Hop 21", "35", "9"],
-            ["4", "Domina Hop; a ti te quedan 23", "35", "32"],
-            ["5", "Dominas tú; a Hop le quedan 17", "**52**", "32"],
+            ["1", "Dominas tú; a Hops le quedan 14", "14", "0"],
+            ["2", "Domina Hops; a ti te quedan 9", "14", "9"],
+            ["3", "Tranque: tú 12, Hops 21", "35", "9"],
+            ["4", "Domina Hops; a ti te quedan 23", "35", "32"],
+            ["5", "Dominas tú; a Hops le quedan 17", "**52**", "32"],
           ],
           caption:
             "Totales acumulados después de cada ronda. Pasas de 50 en la ronda 5 y ganas la partida.",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Si dominas primero, sumas los puntos de la mano de Hop.",
+            "Si dominas primero, sumas los puntos de la mano de Hops.",
             "En una ronda trancada gana la mano más ligera y suma **todos** los puntos de la otra mano. Si las manos empatan, nadie suma.",
             "Sin redondeo: cuenta cada punto.",
             "La partida es a **100** en Medio y Difícil, y a **50** en Fácil. El marcador muestra los dos totales frente a la meta.",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Quieres que esos puntos caigan de tu lado? Nuestra [guía de estrategia de dominó](/es/guias/estrategia-domino/) te enseña a mantener la mano ligera y dejar a Hop con las fichas pesadas.",
+          text: "¿Quieres que esos puntos caigan de tu lado? Nuestra [guía de estrategia de dominó](/es/guias/estrategia-domino/) te enseña a mantener la mano ligera y dejar a Hops con las fichas pesadas.",
         },
       ],
     },

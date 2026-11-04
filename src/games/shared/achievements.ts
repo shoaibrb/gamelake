@@ -75,5 +75,5 @@ export function unlockAchievements(c: AchCtx, day: string): string[] {
 
 export const ACH_EVENT = "gl-achievement";
 
-/** Hats Hop can earn (not counting "none"). */
+/** Hats Hops can earn (not counting "none"). */
 export const HAT_TOTAL = 5;

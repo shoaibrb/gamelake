@@ -326,7 +326,7 @@ const en: DevelopersStrings = {
     licenceH3: "The licence, in plain words",
     licence: [
       "You keep the copyright. You can keep selling or publishing your game anywhere else.",
-      "You give GameLake a free, non-exclusive, worldwide licence to host the game, adapt it to fit the site (controls, layout, Hop, saving), translate it, and show it with GameLake branding, including in embeds on other sites.",
+      "You give GameLake a free, non-exclusive, worldwide licence to host the game, adapt it to fit the site (controls, layout, Hops, saving), translate it, and show it with GameLake branding, including in embeds on other sites.",
       "You confirm that you made the game or have the rights to everything in it, and that it doesn't break anyone else's rights.",
     ],
     reviewH3: "How review works",
@@ -419,7 +419,7 @@ const es: DevelopersStrings = {
     licenceH3: "La licencia, en palabras sencillas",
     licence: [
       "Conservas los derechos de autor. Puedes seguir vendiendo o publicando tu juego en cualquier otro sitio.",
-      "Concedes a GameLake una licencia gratuita, no exclusiva y mundial para alojar el juego, adaptarlo a la web (controles, diseño, Hop, guardado), traducirlo y mostrarlo con la marca GameLake, también insertado en otras webs.",
+      "Concedes a GameLake una licencia gratuita, no exclusiva y mundial para alojar el juego, adaptarlo a la web (controles, diseño, Hops, guardado), traducirlo y mostrarlo con la marca GameLake, también insertado en otras webs.",
       "Confirmas que has creado el juego o tienes los derechos de todo lo que contiene, y que no vulnera derechos de nadie.",
     ],
     reviewH3: "Cómo es la revisión",
@@ -512,7 +512,7 @@ const pt: DevelopersStrings = {
     licenceH3: "A licença, em palavras simples",
     licence: [
       "Os direitos autorais continuam seus. Você pode continuar vendendo ou publicando o jogo em qualquer outro lugar.",
-      "Você dá ao GameLake uma licença gratuita, não exclusiva e mundial para hospedar o jogo, adaptá-lo ao site (controles, layout, Hop, salvamento), traduzi-lo e exibi-lo com a marca GameLake, inclusive incorporado em outros sites.",
+      "Você dá ao GameLake uma licença gratuita, não exclusiva e mundial para hospedar o jogo, adaptá-lo ao site (controles, layout, Hops, salvamento), traduzi-lo e exibi-lo com a marca GameLake, inclusive incorporado em outros sites.",
       "Você confirma que criou o jogo ou tem os direitos de tudo o que há nele, e que ele não viola direitos de ninguém.",
     ],
     reviewH3: "Como funciona a análise",
@@ -605,7 +605,7 @@ const tr: DevelopersStrings = {
     licenceH3: "Lisans, sade bir dille",
     licence: [
       "Telif hakkı sende kalır. Oyununu başka her yerde satmaya ya da yayımlamaya devam edebilirsin.",
-      "GameLake'e oyunu barındırmak, siteye uyarlamak (kontroller, düzen, Hop, kayıt), çevirmek ve başka sitelere yerleştirilenler dahil GameLake markasıyla göstermek için ücretsiz, münhasır olmayan, dünya çapında bir lisans verirsin.",
+      "GameLake'e oyunu barındırmak, siteye uyarlamak (kontroller, düzen, Hops, kayıt), çevirmek ve başka sitelere yerleştirilenler dahil GameLake markasıyla göstermek için ücretsiz, münhasır olmayan, dünya çapında bir lisans verirsin.",
       "Oyunu senin yaptığını ya da içindeki her şeyin haklarına sahip olduğunu ve kimsenin hakkını ihlal etmediğini onaylarsın.",
     ],
     reviewH3: "İnceleme nasıl işler",
@@ -698,7 +698,7 @@ const fr: DevelopersStrings = {
     licenceH3: "La licence, en clair",
     licence: [
       "Vous gardez vos droits d'auteur. Vous pouvez continuer à vendre ou publier votre jeu partout ailleurs.",
-      "Vous accordez à GameLake une licence gratuite, non exclusive et mondiale pour héberger le jeu, l'adapter au site (commandes, mise en page, Hop, sauvegarde), le traduire et le présenter avec la marque GameLake, y compris intégré sur d'autres sites.",
+      "Vous accordez à GameLake une licence gratuite, non exclusive et mondiale pour héberger le jeu, l'adapter au site (commandes, mise en page, Hops, sauvegarde), le traduire et le présenter avec la marque GameLake, y compris intégré sur d'autres sites.",
       "Vous confirmez avoir créé le jeu ou détenir les droits sur tout ce qu'il contient, et qu'il ne porte atteinte aux droits de personne.",
     ],
     reviewH3: "Comment se passe l'examen",
@@ -791,7 +791,7 @@ const de: DevelopersStrings = {
     licenceH3: "Die Lizenz in einfachen Worten",
     licence: [
       "Das Urheberrecht bleibt bei dir. Du kannst dein Spiel überall sonst weiter verkaufen oder veröffentlichen.",
-      "Du gibst GameLake eine kostenlose, nicht exklusive, weltweite Lizenz, das Spiel zu hosten, an die Website anzupassen (Steuerung, Layout, Hop, Speichern), zu übersetzen und mit GameLake-Branding zu zeigen, auch eingebettet auf anderen Websites.",
+      "Du gibst GameLake eine kostenlose, nicht exklusive, weltweite Lizenz, das Spiel zu hosten, an die Website anzupassen (Steuerung, Layout, Hops, Speichern), zu übersetzen und mit GameLake-Branding zu zeigen, auch eingebettet auf anderen Websites.",
       "Du bestätigst, dass du das Spiel gemacht hast oder die Rechte an allem darin besitzt und dass es keine Rechte anderer verletzt.",
     ],
     reviewH3: "So läuft die Prüfung",

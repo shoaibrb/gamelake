@@ -5,7 +5,7 @@ export type MancalaStrings = {
   you: string;
   p1: string;
   p2: string;
-  /** The opponent in a lesson: Hop, or the other player in a 2-player game. */
+  /** The opponent in a lesson: Hops, or the other player in a 2-player game. */
   foe2p: string;
   /** Screen-reader labels. */
   pitLabel: (no: number, n: number) => string;
@@ -237,7 +237,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
     theyCapture: (n, k) => `${n} ${k} taş kazandı.`,
     quips: {
       bigSow: ["Vay, tahtada ne uzun bir tur!", "Bir sürü taş yolda!"],
-      hopCapture: ["Hop! Artık benimler.", "Vrak, ne güzel bir av!"],
+      hopCapture: ["Hops! Artık benimler.", "Vrak, ne güzel bir av!"],
       yourCapture: ["Hey, onlar benim taşlarımdı!", "Ah, beni yakaladın!"],
     },
     teach: {
@@ -282,7 +282,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
     hopAgain: "Pile dans mon grenier : je rejoue !",
     playerAgain: (p) => `Grenier ! Le joueur ${p} rejoue.`,
     youCapture: (n) => `Vous capturez ${n} graines !`,
-    hopCapture: (n) => `Hop, je capture ${n} graines !`,
+    hopCapture: (n) => `Hops, je capture ${n} graines !`,
     playerCapture: (p, n) => `Le joueur ${p} capture ${n} graines !`,
     sweep:
       "Une rangée est vide ! Les graines restantes vont dans le grenier de leur propriétaire.",
@@ -375,7 +375,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
       keep: (f) =>
         `Ich habe ein paar Züge vorausgeschaut: So bleiben die meisten Steine bei dir und ${f} bekommt die wenigsten Chancen.`,
       practice:
-        "Spiel mit Hops Hilfe: Es zählt als Training, nicht für deine Bilanz.",
+        "Spiel mit Hops' Hilfe: Es zählt als Training, nicht für deine Bilanz.",
     },
     daily: {
       intro:

@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Chame como quiser, você pode jogar agora mesmo no navegador: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) coloca você contra o sapo Hop numa mesa que flutua no lago, com os níveis Fácil, Médio e Difícil, 2 jogadores no mesmo aparelho e partidas em tempo real contra um amigo online. Ele mantém a contagem de verdade (quem fizer 11 vence, com 2 de vantagem, dois saques para cada um) e acrescenta ângulos com a raquete, efeito e um rali que vai acelerando.",
+          text: "Chame como quiser, você pode jogar agora mesmo no navegador: o [jogo de ping pong do GameLake](/pt/jogos/jogo-de-ping-pong/) coloca você contra o sapo Hops numa mesa que flutua no lago, com os níveis Fácil, Médio e Difícil, 2 jogadores no mesmo aparelho e partidas em tempo real contra um amigo online. Ele mantém a contagem de verdade (quem fizer 11 vence, com 2 de vantagem, dois saques para cada um) e acrescenta ângulos com a raquete, efeito e um rali que vai acelerando.",
         },
         {
           type: "diagram",

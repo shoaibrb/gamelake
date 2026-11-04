@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bu fikirleri GameLake'te Hop'a karşı çalış. Kolay sık sık hata yapar, Orta daha az, Zor ise birçok hamle ileriyi görür ve hata yapmaz. Takıldın mı? **Öğret** iyi bir hamleyi işaretler ve nedenini söyler: güvenli bir alma mı, bir değişim mi, yoksa arka sırayı tutmak için bir neden mi. Oyunda yeni misin? [Dama nasıl oynanır](/tr/rehberler/dama-nasil-oynanir/) rehberiyle başla.",
+          text: "Bu fikirleri GameLake'te Hops'a karşı çalış. Kolay sık sık hata yapar, Orta daha az, Zor ise birçok hamle ileriyi görür ve hata yapmaz. Takıldın mı? **Öğret** iyi bir hamleyi işaretler ve nedenini söyler: güvenli bir alma mı, bir değişim mi, yoksa arka sırayı tutmak için bir neden mi. Oyunda yeni misin? [Dama nasıl oynanır](/tr/rehberler/dama-nasil-oynanir/) rehberiyle başla.",
         },
       ],
     },

@@ -57,7 +57,7 @@ function pickDeal(m: Mode): number {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-/** Hop's "Teach me" explanation for a move, in the player's language. */
+/** Hops' "Teach me" explanation for a move, in the player's language. */
 function explain(t: FcStrings["teach"], s: State, m: Move): string {
   const l = lessonFor(s, m);
   const c = label(l.card);
@@ -129,7 +129,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [dailyDone, setDailyDone] = useState(false);
   const [hintCards, setHintCards] = useState<number[]>([]);
-  // "Teach me": Hop's explanation, shown until the next move
+  // "Teach me": Hops' explanation, shown until the next move
   const [lesson, setLesson] = useState<string | null>(null);
   const stateRef = useRef<State | null>(null);
   useEffect(() => {
@@ -285,7 +285,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
       if (!state || status === "won") return false;
       if (!canMove(state, from, idx, to)) return false;
       unlock();
-      // the lesson was about this position; once you move, Hop stops talking about it
+      // the lesson was about this position; once you move, Hops stops talking about it
       if (lesson) say("idle", t.hop.start);
       const before = state.found.reduce((a, p) => a + p.length, 0);
       const { s: next } = apply(state, from, idx, to);
@@ -328,7 +328,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
   };
 
   // "Teach me": a background worker picks the move a careful player would make
-  // (checked by the solver so the deal stays winnable), then Hop shows it and says why.
+  // (checked by the solver so the deal stays winnable), then Hops shows it and says why.
   const teachWorker = useRef<Worker | null>(null);
   const teachId = useRef(0);
   useEffect(() => () => teachWorker.current?.terminate(), []);

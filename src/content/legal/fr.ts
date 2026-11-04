@@ -14,9 +14,9 @@ const fr: LegalSet = {
         ],
       },
       {
-        heading: "Voici Hop",
+        heading: "Voici Hops",
         body: [
-          "Hop est la grenouille qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et collectionne des chapeaux à mesure que vous montez de niveau.",
+          "Hops est la grenouille qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et collectionne des chapeaux à mesure que vous montez de niveau.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const fr: LegalSet = {
       {
         heading: "Ce qui est enregistré sur votre appareil",
         body: [
-          "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les chapeaux de Hop, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
+          "Pour que les jeux fonctionnent, nous conservons quelques éléments dans le stockage local de votre navigateur : votre progression et vos parties sauvegardées, vos réglages comme le son, votre niveau, vos XP et les chapeaux de Hops, ainsi que, une fois que vous avez terminé une partie, une clé de session aléatoire qui relie cet appareil à votre joueur invité ou à votre compte.",
           "Ces données restent sur votre appareil. Vous pouvez les supprimer à tout moment en effaçant les données de ce site dans votre navigateur.",
         ],
       },
@@ -149,7 +149,7 @@ const fr: LegalSet = {
       {
         heading: "Notre contenu",
         body: [
-          "Les jeux, illustrations, personnages (dont Hop), textes et code de GameLake appartiennent à GameLake. Vous pouvez librement partager des liens et des captures d'écran, mais merci de ne pas copier ni republier les jeux ou les illustrations.",
+          "Les jeux, illustrations, personnages (dont Hops), textes et code de GameLake appartiennent à GameLake. Vous pouvez librement partager des liens et des captures d'écran, mais merci de ne pas copier ni republier les jeux ou les illustrations.",
         ],
       },
       {

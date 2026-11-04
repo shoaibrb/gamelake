@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Le par** est le nombre de versements de la meilleure solution de Hop. Égalez-le pour trois étoiles ; quelques versements de plus en rapportent encore deux.",
+            "**Le par** est le nombre de versements de la meilleure solution de Hops. Égalez-le pour trois étoiles ; quelques versements de plus en rapportent encore deux.",
             "**Annuler** reprend un versement, **+ Bocal** ajoute un bocal vide supplémentaire, et **Recommencer** vous rend le niveau et vos annulations.",
             "**Apprends-moi** calcule une solution gagnante à partir de là où vous en êtes et explique le prochain versement, par exemple : « Utilisez le bocal vide pour libérer le bleu du dessous : versez-y le jaune. » S'il n'y a plus de solution gagnante, il vous le dit.",
             "Le **défi du jour** est le même casse-tête pour tous les joueurs : comparez vos versements avec vos amis.",

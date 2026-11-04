@@ -61,7 +61,7 @@ const article: Article = {
         },
         {
           type: "table",
-          head: ["Rule", "The lightest hand scores…", "Example: you 8, Hop 19"],
+          head: ["Rule", "The lightest hand scores…", "Example: you 8, Hops 19"],
           rows: [
             [
               "**All the other hands**",
@@ -92,13 +92,13 @@ const article: Article = {
         },
         {
           type: "table",
-          head: ["Round", "What happened", "You", "Hop"],
+          head: ["Round", "What happened", "You", "Hops"],
           rows: [
-            ["1", "You go out; Hop holds 14", "14", "0"],
-            ["2", "Hop goes out; you hold 9", "14", "9"],
-            ["3", "Blocked: you 12, Hop 21", "35", "9"],
-            ["4", "Hop goes out; you hold 23", "35", "32"],
-            ["5", "You go out; Hop holds 17", "**52**", "32"],
+            ["1", "You go out; Hops holds 14", "14", "0"],
+            ["2", "Hops goes out; you hold 9", "14", "9"],
+            ["3", "Blocked: you 12, Hops 21", "35", "9"],
+            ["4", "Hops goes out; you hold 23", "35", "32"],
+            ["5", "You go out; Hops holds 17", "**52**", "32"],
           ],
           caption:
             "Running totals after each round. You pass 50 in round 5 and win the match.",
@@ -183,7 +183,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Go out first and you score the pips in Hop's hand.",
+            "Go out first and you score the pips in Hops' hand.",
             "In a blocked round the lighter hand wins and scores **all** of the other hand's pips. Equal hands score nothing.",
             "No rounding: every pip counts.",
             "The match goes to **100** on Medium and Hard, and **50** on Easy. The scoreboard shows both totals against the target.",
@@ -191,7 +191,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Want those points to go your way? Our [dominoes strategy guide](/guides/dominoes-strategy/) shows how to keep your hand light and leave Hop holding the heavy tiles.",
+          text: "Want those points to go your way? Our [dominoes strategy guide](/guides/dominoes-strategy/) shows how to keep your hand light and leave Hops holding the heavy tiles.",
         },
       ],
     },

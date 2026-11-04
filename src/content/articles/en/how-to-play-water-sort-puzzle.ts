@@ -188,7 +188,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Par** is the number of pours in Hop's best line. Match it for three stars; a few pours over still earns two.",
+            "**Par** is the number of pours in Hops' best line. Match it for three stars; a few pours over still earns two.",
             "**Undo** takes back a pour, **+ Jar** adds one extra empty jar, and **Restart** gives you the level and your undos back.",
             '**Teach me** works out a winning line from where you are and explains the next pour, for example: "Use the empty jar to free the blue underneath: pour the yellow in there." If no winning line is left, it says so.',
             "The **Daily** is the same puzzle for every player, so you can compare pours with friends.",

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Para aprender no necesitas tablero: el [4 en raya de GameLake](/es/juegos/4-en-raya/) usa la misma cuadrícula de 7×6, con fichas verdes para ti y naranjas para Hop, la rana, o para un amigo.",
+          text: "Para aprender no necesitas tablero: el [4 en raya de GameLake](/es/juegos/4-en-raya/) usa la misma cuadrícula de 7×6, con fichas verdes para ti y naranjas para Hops, la rana, o para un amigo.",
         },
       ],
     },
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Toca (o haz clic en) una columna para soltar tu ficha verde. Juega contra **Hop, la rana**, en Fácil, Medio o Difícil: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que hace de Difícil un auténtico reto. Elige **2 jugadores** para jugar contra un amigo en el mismo móvil u ordenador, pasándolo entre turnos. Es gratis, funciona en el navegador y no hay que descargar nada.",
+          text: "Toca (o haz clic en) una columna para soltar tu ficha verde. Juega contra **Hops, la rana**, en Fácil, Medio o Difícil: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, lo que hace de Difícil un auténtico reto. Elige **2 jugadores** para jugar contra un amigo en el mismo móvil u ordenador, pasándolo entre turnos. Es gratis, funciona en el navegador y no hay que descargar nada.",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Se puede jugar al 4 en raya con un solo jugador?",
-      "Sí. En GameLake puedes jugar contra Hop, la rana, en Fácil, Medio o Difícil, o elegir 2 jugadores para jugar con un amigo en un mismo dispositivo.",
+      "Sí. En GameLake puedes jugar contra Hops, la rana, en Fácil, Medio o Difícil, o elegir 2 jugadores para jugar con un amigo en un mismo dispositivo.",
     ],
   ],
   related: [

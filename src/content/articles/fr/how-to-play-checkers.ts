@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cette version du jeu de dames (les dames anglaises, appelées checkers aux États-Unis) utilise le même plateau que les échecs : 64 cases sur 8 rangées de 8, foncées et claires en alternance. Attention, en France et en Belgique on joue surtout aux dames internationales sur 10×10 ; ici, c'est le jeu sur 8×8. Seules les **32 cases foncées** servent. Chaque joueur a 12 pions plats et ronds de sa couleur, soit **24 pions** en tout. Les jeux sont souvent rouges et noirs, ou blancs et noirs ; sur GameLake, vous jouez les nénuphars verts et Hop la grenouille les disques en bois foncé, et les pièces se posent sur les cases d'eau.",
+          text: "Cette version du jeu de dames (les dames anglaises, appelées checkers aux États-Unis) utilise le même plateau que les échecs : 64 cases sur 8 rangées de 8, foncées et claires en alternance. Attention, en France et en Belgique on joue surtout aux dames internationales sur 10×10 ; ici, c'est le jeu sur 8×8. Seules les **32 cases foncées** servent. Chaque joueur a 12 pions plats et ronds de sa couleur, soit **24 pions** en tout. Les jeux sont souvent rouges et noirs, ou blancs et noirs ; sur GameLake, vous jouez les nénuphars verts et Hops la grenouille les disques en bois foncé, et les pièces se posent sur les cases d'eau.",
         },
         {
           type: "p",
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le plus rapide pour apprendre, c'est de jouer quelques parties. Sur GameLake, Hop fait exprès des erreurs au niveau **Facile**, le jeu montre tous les coups possibles dès que vous prenez une pièce, les pièces qui doivent prendre ont un anneau orange en pointillés, et **Apprends-moi** surligne un bon coup en expliquant pourquoi avec des mots simples. Quand vous serez prêt à gagner, lisez [comment gagner aux dames](/fr/guides/comment-gagner-aux-dames/).",
+          text: "Le plus rapide pour apprendre, c'est de jouer quelques parties. Sur GameLake, Hops fait exprès des erreurs au niveau **Facile**, le jeu montre tous les coups possibles dès que vous prenez une pièce, les pièces qui doivent prendre ont un anneau orange en pointillés, et **Apprends-moi** surligne un bon coup en expliquant pourquoi avec des mots simples. Quand vous serez prêt à gagner, lisez [comment gagner aux dames](/fr/guides/comment-gagner-aux-dames/).",
         },
       ],
     },

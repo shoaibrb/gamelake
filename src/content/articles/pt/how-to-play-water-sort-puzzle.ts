@@ -185,7 +185,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "O **par** é o número de despejos da melhor linha do Hop. Iguale-o para três estrelas; alguns despejos a mais ainda dão duas.",
+            "O **par** é o número de despejos da melhor linha do Hops. Iguale-o para três estrelas; alguns despejos a mais ainda dão duas.",
             "O **Desfazer** volta um despejo, o **+ Pote** acrescenta um pote vazio extra e o **Reiniciar** devolve a fase e os seus desfazer.",
             "O **Me ensina** calcula uma linha vencedora a partir de onde você está e explica o próximo despejo, por exemplo: \"Use o pote vazio para liberar o azul que está embaixo: despeje o amarelo nele.\" Se não houver mais linha vencedora, ele avisa.",
             "O **Diário** é o mesmo quebra-cabeça para todos os jogadores, então dá para comparar despejos com os amigos.",

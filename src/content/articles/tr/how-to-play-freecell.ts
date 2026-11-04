@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
             "**Seviyeler:** Kolay, Orta ve Zor, bir çözücünün zorluğa göre derecelendirdiği klasik eller arasından seçer. Günlük, o gün herkes için aynı olan bir Orta eldir.",
             "**Dokunarak taşı:** bir karta dokun, en iyi yere gider: mümkünse evine, sonra bir sütuna, sonra boş bir sütuna, sonra bir boş hücreye. Kartları sürükleyebilirsin de.",
             "**Otomatik eve gönderme:** As'lar ve 2'ler kendiliğinden yukarı uçar; zıt renkteki bir küçük iki kartın ikisi de evdeyse herhangi bir kart da öyle, çünkü hiçbir şey onu artık dayanak olarak kullanamaz.",
-            "**Geri al ve Öğret:** 60 hamleye kadar geri al ya da Hop'un iyi bir hamleyi işaretleyip nedenini, örneğin hangi küçük kartı çıkardığını, anlatmasına izin ver.",
+            "**Geri al ve Öğret:** 60 hamleye kadar geri al ya da Hops'un iyi bir hamleyi işaretleyip nedenini, örneğin hangi küçük kartı çıkardığını, anlatmasına izin ver.",
             "**Klasik görünüm:** geleneksel tarzı seviyorsan yeşil çuha masaya geç.",
           ],
         },

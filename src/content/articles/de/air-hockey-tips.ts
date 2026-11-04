@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hop will gleich von rechts schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt wartet auf dieser Linie, etwas vor deinem Tor.",
+          alt: "Hops will gleich von rechts schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt wartet auf dieser Linie, etwas vor deinem Tor.",
           caption:
             "Bewegt sich der Puck, rutschst du mit, damit du auf der Linie zwischen ihm und der Mitte deines Tors bleibst.",
         },
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "Hop bewacht die rechte Seite seines Tors. Eine limettengrüne gepunktete Linie führt gerade von der Perle auf deiner Seite in den linken Teil von Hops Tor.",
+          alt: "Hops bewacht die rechte Seite seines Tors. Eine limettengrüne gepunktete Linie führt gerade von der Perle auf deiner Seite in den linken Teil von Hops' Tor.",
           caption:
-            "Mit der Physik des Spiels nachgezeichnet: Hop steht rechts, also geht ein gerader Schuss auf die linke Seite rein.",
+            "Mit der Physik des Spiels nachgezeichnet: Hops steht rechts, also geht ein gerader Schuss auf die linke Seite rein.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hop blockiert die Mitte seines Tors. Eine gestrichelte cremefarbene Linie führt von der Perle zu einer Kopie des Tors hinter der rechten Bande. Der gepunktete limettengrüne Weg der Perle trifft die rechte Bande auf halber Höhe des Tischs und prallt an Hops Seerosenblatt vorbei in sein echtes Tor.",
+          alt: "Hops blockiert die Mitte seines Tors. Eine gestrichelte cremefarbene Linie führt von der Perle zu einer Kopie des Tors hinter der rechten Bande. Der gepunktete limettengrüne Weg der Perle trifft die rechte Bande auf halber Höhe des Tischs und prallt an Hops' Seerosenblatt vorbei in sein echtes Tor.",
           caption:
             "Ziel auf das Spiegelbild des Tors hinter der Bande: Der Abpraller bringt den Puck ins echte Tor (mit der Physik des Spiels nachgezeichnet).",
         },
@@ -130,15 +130,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Übe gegen Hop",
+      heading: "6. Übe gegen Hops",
       blocks: [
         {
           type: "p",
-          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) ist ein guter Ort, um diese Gewohnheiten zu üben. Hop spielt auf jedem Level anders:",
+          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) ist ein guter Ort, um diese Gewohnheiten zu üben. Hops spielt auf jedem Level anders:",
         },
         {
           type: "table",
-          head: ["Level", "Wie Hop spielt", "Was ihn schlägt"],
+          head: ["Level", "Wie Hops spielt", "Was ihn schlägt"],
           rows: [
             [
               "Leicht",
@@ -157,11 +157,11 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "So spielt Hop, der Frosch, auf jedem Level von Airhockey auf GameLake.",
+            "So spielt Hops, der Frosch, auf jedem Level von Airhockey auf GameLake.",
         },
         {
           type: "p",
-          text: "Schalte **Zeig's mir** ein, und Hop zeigt dir beim Spielen, wo du stehen sollst und welchen Schuss du nehmen solltest, gerade oder über Bande, mit einer gepunkteten Linie für die Perle und einem Satz, der erklärt, warum. Solange er erklärt, wird das Spiel etwas langsamer, und Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
+          text: "Schalte **Zeig's mir** ein, und Hops zeigt dir beim Spielen, wo du stehen sollst und welchen Schuss du nehmen solltest, gerade oder über Bande, mit einer gepunkteten Linie für die Perle und einem Satz, der erklärt, warum. Solange er erklärt, wird das Spiel etwas langsamer, und Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
         },
       ],
     },

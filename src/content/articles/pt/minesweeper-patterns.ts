@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No GameLake todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque, o que faz dele um bom lugar para treinar esses formatos: quando você travar, sempre existe uma dedução. Toque em **Me ensina** e o Hop marca os números para ler e os quadrados que eles decidem, e depois explica o porquê em palavras simples, do mesmo jeito que os diagramas desta página.",
+          text: "No GameLake todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque, o que faz dele um bom lugar para treinar esses formatos: quando você travar, sempre existe uma dedução. Toque em **Me ensina** e o Hops marca os números para ler e os quadrados que eles decidem, e depois explica o porquê em palavras simples, do mesmo jeito que os diagramas desta página.",
         },
         {
           type: "ol",

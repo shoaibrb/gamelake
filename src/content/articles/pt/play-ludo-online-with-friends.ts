@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Como jogar Ludo online com amigos (2 a 4 jogadores)",
   seoTitle: "Como jogar Ludo online com amigos | GameLake",
   description:
-    "Jogue Ludo online com 2 a 4 amigos: mande um link no WhatsApp, comece quando quiser e deixe o Hop ocupar os lugares vazios. Grátis, sem app e sem cadastro.",
+    "Jogue Ludo online com 2 a 4 amigos: mande um link no WhatsApp, comece quando quiser e deixe o Hops ocupar os lugares vazios. Grátis, sem app e sem cadastro.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Para jogar Ludo online com amigos, abra o [Ludo](/pt/jogos/ludo/) no GameLake, toque em **Online**, escolha **Jogar com um amigo**, escolha **2, 3 ou 4 jogadores** e mande o mesmo link para todo mundo. A partida começa quando todos os lugares estiverem ocupados, ou toque em **Começar já com o Hop** e o sapo Hop joga nos lugares vazios. É grátis, roda no navegador do celular ou do computador e ninguém precisa baixar aplicativo nem criar conta.",
+    "Para jogar Ludo online com amigos, abra o [Ludo](/pt/jogos/ludo/) no GameLake, toque em **Online**, escolha **Jogar com um amigo**, escolha **2, 3 ou 4 jogadores** e mande o mesmo link para todo mundo. A partida começa quando todos os lugares estiverem ocupados, ou toque em **Começar já com o Hops** e o sapo Hops joga nos lugares vazios. É grátis, roda no navegador do celular ou do computador e ninguém precisa baixar aplicativo nem criar conta.",
   sections: [
     {
       heading: "Monte uma partida com os amigos",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
             "Escolha **Jogar com um amigo** e depois quantos vão jogar: **2, 3 ou 4 jogadores**.",
             "Toque em **Compartilhar** para mandar o link no grupo do WhatsApp da família ou da turma, ou em **Copiar link**. A prévia aparece mais ou menos assim: \"Ripple318 convidou você para jogar Ludo\".",
             "Cada amigo que toca no link senta no próximo lugar livre. A tela mostra quantos já chegaram, por exemplo \"2 de 4 na mesa\".",
-            "Quando todos os lugares estão ocupados, a partida começa sozinha. Se alguém não puder vir, quem criou a mesa toca em **Começar já com o Hop** (depois que pelo menos um amigo entrar) e o Hop joga nos lugares vazios.",
+            "Quando todos os lugares estão ocupados, a partida começa sozinha. Se alguém não puder vir, quem criou a mesa toca em **Começar já com o Hops** (depois que pelo menos um amigo entrar) e o Hops joga nos lugares vazios.",
           ],
         },
         {
@@ -50,10 +50,10 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Ludo online"],
           rows: [
-            ["Jogadores", "2, 3 ou 4 (o Hop pode ocupar os lugares vazios)"],
+            ["Jogadores", "2, 3 ou 4 (o Hops pode ocupar os lugares vazios)"],
             ["Tempo por vez", "20 segundos"],
-            ["Se o tempo acabar", "Com 3 ou 4 jogadores, o Hop joga por você. Com 2, você perde a partida"],
-            ["Se alguém sair", "Numa partida de 3 ou 4, o Hop assume as peças dele"],
+            ["Se o tempo acabar", "Com 3 ou 4 jogadores, o Hops joga por você. Com 2, você perde a partida"],
+            ["Se alguém sair", "Numa partida de 3 ou 4, o Hops assume as peças dele"],
             ["Se cair a conexão", "30 segundos para voltar"],
             ["Quem começa", "Muda a cada partida"],
           ],
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quer jogar agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de Ludo, para um jogo de dois. Se ninguém aparecer em **20 segundos**, o Hop senta no lugar. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do jogo.",
+          text: "Quer jogar agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de Ludo, para um jogo de dois. Se ninguém aparecer em **20 segundos**, o Hops senta no lugar. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do jogo.",
         },
       ],
     },
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
             "**Não pare de uma a seis casas na frente de um rival.** É exatamente ali que qualquer número pega você.",
             "**Use as estrelas.** Uma peça numa estrela ou casa de saída não pode ser capturada.",
             "**Capture a peça que andou mais.** Mandá-la de volta é o que mais atrasa o seu amigo.",
-            "**Fique de olho no relógio de 20 segundos.** Numa mesa maior, o Hop joga por você quando o tempo acaba; numa partida de dois, perder a vez no relógio perde o jogo.",
+            "**Fique de olho no relógio de 20 segundos.** Numa mesa maior, o Hops joga por você quando o tempo acaba; numa partida de dois, perder a vez no relógio perde o jogo.",
           ],
         },
         {
@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quantas pessoas podem jogar Ludo online?",
-      "De duas a quatro. Se entrarem menos amigos do que você escolheu, quem criou a mesa pode tocar em Começar já com o Hop e o Hop joga nos lugares vazios.",
+      "De duas a quatro. Se entrarem menos amigos do que você escolheu, quem criou a mesa pode tocar em Começar já com o Hops e o Hops joga nos lugares vazios.",
     ],
     [
       "Meus amigos precisam criar conta?",
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que acontece se alguém sair no meio da partida?",
-      "Numa partida de três ou quatro, o Hop assume as peças de quem saiu e o jogo continua. Numa partida de dois, quem ficou vence.",
+      "Numa partida de três ou quatro, o Hops assume as peças de quem saiu e o jogo continua. Numa partida de dois, quem ficou vence.",
     ],
     [
       "Dá para jogar Ludo num celular só?",

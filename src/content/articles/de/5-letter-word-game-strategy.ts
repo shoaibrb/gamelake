@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tippe bei [Wörter raten](/de/spiele/woerter-raten/) auf Leicht oder Mittel auf **Zeig's mir**, und Hop fasst zusammen, was du weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt und dabei die nützlichsten neuen Buchstaben testet (oder sagt dir, wenn nur noch ein Wort passt). Er schlägt immer eine mögliche Lösung vor, das ist also die Wahl „passen“. Fallen dir mehrere andere Wörter ein, die passen und sich an einer Stelle unterscheiden, ist das dein Zeichen, lieber über ein Teilungswort nachzudenken. Auf Leicht kannst du außerdem einen Buchstaben aufdecken. Das **Tageswort** ist für alle gleich und wechselt um Mitternacht nach deiner Ortszeit.",
+          text: "Tippe bei [Wörter raten](/de/spiele/woerter-raten/) auf Leicht oder Mittel auf **Zeig's mir**, und Hops fasst zusammen, was du weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt und dabei die nützlichsten neuen Buchstaben testet (oder sagt dir, wenn nur noch ein Wort passt). Er schlägt immer eine mögliche Lösung vor, das ist also die Wahl „passen“. Fallen dir mehrere andere Wörter ein, die passen und sich an einer Stelle unterscheiden, ist das dein Zeichen, lieber über ein Teilungswort nachzudenken. Auf Leicht kannst du außerdem einen Buchstaben aufdecken. Das **Tageswort** ist für alle gleich und wechselt um Mitternacht nach deiner Ortszeit.",
         },
       ],
     },

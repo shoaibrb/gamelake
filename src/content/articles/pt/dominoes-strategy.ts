@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Para ganhar mais no dominó, jogue **as peças pesadas e as carroças cedo**, guarde **números variados** na mão e leve as pontas para números **que você tem e o adversário não tem**. A maior vantagem é a memória: quando o adversário compra ou passa, ele acabou de mostrar dois números que não tem. Nas nossas simulações do dominó de compra do GameLake, só lembrar disso fez um bom jogador passar de 37% para 59% de partidas vencidas contra o Hop no Difícil.",
+    "Para ganhar mais no dominó, jogue **as peças pesadas e as carroças cedo**, guarde **números variados** na mão e leve as pontas para números **que você tem e o adversário não tem**. A maior vantagem é a memória: quando o adversário compra ou passa, ele acabou de mostrar dois números que não tem. Nas nossas simulações do dominó de compra do GameLake, só lembrar disso fez um bom jogador passar de 37% para 59% de partidas vencidas contra o Hops no Difícil.",
   sections: [
     {
       heading: "Como as rodadas são vencidas de verdade",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reconstruímos as regras do dominó do GameLake num simulador e jogamos 1.500 partidas até 100 pontos com cada uma de cinco estratégias simples contra o Hop no **Difícil**, que pesa cada peça e lembra em quais números você não conseguiu jogar.",
+          text: "Reconstruímos as regras do dominó do GameLake num simulador e jogamos 1.500 partidas até 100 pontos com cada uma de cinco estratégias simples contra o Hops no **Difícil**, que pesa cada peça e lembra em quais números você não conseguiu jogar.",
         },
         {
           type: "table",
-          head: ["Sua estratégia (dominó de compra)", "Partidas vencidas contra o Hop no Difícil"],
+          head: ["Sua estratégia (dominó de compra)", "Partidas vencidas contra o Hops no Difícil"],
           rows: [
             ["Sempre jogar a peça mais leve", "Cerca de 10%"],
             ["Sempre jogar a peça mais pesada", "Cerca de 25%"],
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           },
           alt: "Uma fila de dominó: 2-3, a carroça 3-3, 3-1 e 1-5, com pontas 2 e 5. Embaixo, uma mão com 3-5, 3-0, 3-4 e 3-6; o 3-5 está marcado em verde-limão.",
           caption:
-            "Três peças com 3 estão na mesa e as outras quatro na sua mão, então o Hop não tem nenhuma. Jogue o 3-5 no 5 e essa ponta vira um 3 que ele nunca vai conseguir responder.",
+            "Três peças com 3 estão na mesa e as outras quatro na sua mão, então o Hops não tem nenhuma. Jogue o 3-5 no 5 e essa ponta vira um 3 que ele nunca vai conseguir responder.",
         },
         {
           type: "p",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Isso vale para os dois lados. O Hop no Difícil lembra os números em que **você** não conseguiu jogar, e um adversário humano esperto também. Se você precisar comprar, espere que esses números continuem aparecendo nas pontas.",
+          text: "Isso vale para os dois lados. O Hops no Difícil lembra os números em que **você** não conseguiu jogar, e um adversário humano esperto também. Se você precisar comprar, espere que esses números continuem aparecendo nas pontas.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Só não faça isso no automático. Jogar sempre a mais pesada ainda perdeu três de cada quatro partidas contra o Hop no Difícil. Se a peça pesada deixa você sem nada para jogar na próxima vez, uma mais leve que mantém você flexível muitas vezes é melhor.",
+          text: "Só não faça isso no automático. Jogar sempre a mais pesada ainda perdeu três de cada quatro partidas contra o Hops no Difícil. Se a peça pesada deixa você sem nada para jogar na próxima vez, uma mais leve que mantém você flexível muitas vezes é melhor.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Dominó de compra**: bater primeiro decide a maioria das rodadas. Flexibilidade e ler as compras importam mais, porque quem precisa comprar pega peças e pontos a mais.",
-            "**Dominó bloqueado**: a maioria das rodadas tranca, então **a mão mais leve ganha**. Soltar as peças pesadas importa demais: jogar primeiro a mais leve venceu só cerca de 9% das partidas de bloqueado contra o Hop no Difícil, contra uns 56% jogando primeiro a mais pesada.",
+            "**Dominó bloqueado**: a maioria das rodadas tranca, então **a mão mais leve ganha**. Soltar as peças pesadas importa demais: jogar primeiro a mais leve venceu só cerca de 9% das partidas de bloqueado contra o Hops no Difícil, contra uns 56% jogando primeiro a mais pesada.",
           ],
         },
       ],
@@ -169,11 +169,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [dominó do GameLake](/pt/jogos/domino/), toque em **Me ensina** na sua vez e o Hop destaca uma boa peça e explica o porquê em palavras simples: ela livra você de uma peça pesada, joga uma carroça enquanto ela ainda encaixa, mantém na ponta um número que você tem bastante ou deixa para ele um número que ele já mostrou que não tem. Se nenhuma peça encaixar, ele diz para você comprar ou passar. Tente adivinhar a escolha dele antes de tocar no botão, e logo você vai estar jogando a estratégia dos 59% sozinho.",
+          text: "No [dominó do GameLake](/pt/jogos/domino/), toque em **Me ensina** na sua vez e o Hops destaca uma boa peça e explica o porquê em palavras simples: ela livra você de uma peça pesada, joga uma carroça enquanto ela ainda encaixa, mantém na ponta um número que você tem bastante ou deixa para ele um número que ele já mostrou que não tem. Se nenhuma peça encaixar, ele diz para você comprar ou passar. Tente adivinhar a escolha dele antes de tocar no botão, e logo você vai estar jogando a estratégia dos 59% sozinho.",
         },
         {
           type: "p",
-          text: "Treine primeiro no **Fácil**: ali o Hop joga a peça mais leve, que a nossa tabela mostra ser o hábito que perde, e a partida vai só até 50 pontos. No **Médio** ele pega peças pesadas com um pouco de sorteio, e no **Difícil** faz a pesagem completa. Troque entre as regras de compra e de bloqueio no botão de regras.",
+          text: "Treine primeiro no **Fácil**: ali o Hops joga a peça mais leve, que a nossa tabela mostra ser o hábito que perde, e a partida vai só até 50 pontos. No **Médio** ele pega peças pesadas com um pouco de sorteio, e no **Difícil** faz a pesagem completa. Troque entre as regras de compra e de bloqueio no botão de regras.",
         },
       ],
     },

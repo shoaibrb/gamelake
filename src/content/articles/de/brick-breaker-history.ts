@@ -133,7 +133,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Dazu bietet GameLake, was die Spielhallen nicht konnten: jeden Tag ein neues Level im Modus Täglich, Combos bis ×5, den Modus Zeig's mir, in dem Hop zeigt, wo du den Ball fangen solltest, und Online-Wettläufe gegen einen Freund auf denselben Levels. Schalte den **Klassischen Look** ein, und der See wird zu bunten Reihen auf schwarzem Bildschirm, wie bei den Automaten der 1970er.",
+          text: "Dazu bietet GameLake, was die Spielhallen nicht konnten: jeden Tag ein neues Level im Modus Täglich, Combos bis ×5, den Modus Zeig's mir, in dem Hops zeigt, wo du den Ball fangen solltest, und Online-Wettläufe gegen einen Freund auf denselben Levels. Schalte den **Klassischen Look** ein, und der See wird zu bunten Reihen auf schwarzem Bildschirm, wie bei den Automaten der 1970er.",
         },
       ],
     },

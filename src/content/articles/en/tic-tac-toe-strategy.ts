@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "By symmetry there are only three different first moves: the four corners are the same move turned around, and so are the four edges. We checked every reply to each one with a minimax program, the same kind of full search Hop the frog uses on Hard, and sorted the replies into the ones that hold a draw and the ones that lose against correct play.",
+          text: "By symmetry there are only three different first moves: the four corners are the same move turned around, and so are the four edges. We checked every reply to each one with a minimax program, the same kind of full search Hops the frog uses on Hard, and sorted the replies into the ones that hold a draw and the ones that lose against correct play.",
         },
         {
           type: "table",
@@ -221,11 +221,11 @@ const article: Article = {
       ],
     },
     {
-      heading: "Practise the openings against Hop",
+      heading: "Practise the openings against Hops",
       blocks: [
         {
           type: "p",
-          text: "In [GameLake's Tic-Tac-Toe](/games/tic-tac-toe/) you play the bamboo X and Hop plays the orange rings, and the first move swaps after every game, so you practise both sides of each opening. On **Easy** Hop makes a random move more often than not, and on **Medium** about one move in four is a random one, so those levels are where the traps in this guide pay off. **Hard** searches every position, so a draw there means you defended perfectly. You can also pick **2 players** to try the edge opening on a friend.",
+          text: "In [GameLake's Tic-Tac-Toe](/games/tic-tac-toe/) you play the bamboo X and Hops plays the orange rings, and the first move swaps after every game, so you practise both sides of each opening. On **Easy** Hops makes a random move more often than not, and on **Medium** about one move in four is a random one, so those levels are where the traps in this guide pay off. **Hard** searches every position, so a draw there means you defended perfectly. You can also pick **2 players** to try the edge opening on a friend.",
         },
       ],
     },

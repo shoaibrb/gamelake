@@ -844,7 +844,7 @@ function dominoes() {
   return o;
 }
 
-/* ---------- 25. Space Rocks: Hop's lily-pad ship firing at a big rock in the night sky, a saucer above ---------- */
+/* ---------- 25. Space Rocks: Hops' lily-pad ship firing at a big rock in the night sky, a saucer above ---------- */
 function rockShape(cx, cy, R, seed, face, dark, light) {
   const rnd = rng(seed), n = 11, pts = [];
   for (let i = 0; i < n; i++) {
@@ -894,7 +894,7 @@ function spacerocks() {
     `<ellipse cx="${sx}" cy="${sy + 5}" rx="30" ry="10" fill="#5A2DB0"/><ellipse cx="${sx}" cy="${sy + 1}" rx="30" ry="10" fill="#A673FF"/>` +
     [-16, -5, 6, 17].map((dx) => `<circle cx="${sx + dx}" cy="${sy + 2}" r="2.6" fill="#FFE36B"/>`).join("");
   o += `</g>`;
-  // Hop's lily-pad ship, pointing up and to the right, flame behind
+  // Hops' lily-pad ship, pointing up and to the right, flame behind
   const cx = 140, cy = 228, a = -28;
   o += `<g transform="translate(${cx} ${cy}) rotate(${a}) scale(1.3)">` +
     `<path d="M-30 -11 Q-62 0 -30 11Z" fill="#FFB52E"/><path d="M-30 -6 Q-48 0 -30 6Z" fill="${LIME}"/>` +
@@ -1090,7 +1090,7 @@ function whackamole() {
   return o;
 }
 
-/* ---------- Air Hockey: a lake table mid-rally, Hop's pad up top, yours below, the pearl banking ---------- */
+/* ---------- Air Hockey: a lake table mid-rally, Hops' pad up top, yours below, the pearl banking ---------- */
 function airhockey() {
   const x0 = 96, y0 = 30, W = 208, Hh = 318, rim = 14, gw = 76;
   let o = sh(200, 352, 150, 14) + slab(x0 - rim, y0 - rim, W + 2 * rim, Hh + 2 * rim, 30, "#A86A33", "#6B3F18", 8);
@@ -1108,11 +1108,11 @@ function airhockey() {
   o += `<circle cx="200" cy="${cy}" r="30" fill="none" stroke="#2B8C96" stroke-width="3" opacity=".5"/>`;
   o += `<path d="M${200 - 46} ${y0} A46 46 0 0 0 ${200 + 46} ${y0}" fill="none" stroke="#FF8A57" stroke-width="3.5" opacity=".7"/>`;
   o += `<path d="M${200 - 46} ${y0 + Hh} A46 46 0 0 1 ${200 + 46} ${y0 + Hh}" fill="none" stroke="#7CC63C" stroke-width="3.5" opacity=".8"/>`;
-  // the bank shot: from your pad, off the right rail, into Hop's goal
+  // the bank shot: from your pad, off the right rail, into Hops' goal
   const px = 236, py = 212, bx = x0 + W - 11, by = 136;
   o += `<path d="M172 286 L${px} ${py} L${bx} ${by} L214 ${y0 + 4}" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>`;
   o += `<circle cx="${bx}" cy="${by}" r="5" fill="${LIME}"/>`;
-  // Hop's lily pad, his eyes on the pearl
+  // Hops' lily pad, his eyes on the pearl
   const hx = 170, hy = 78;
   o += sh(hx + 3, hy + 7, 30, 27, 0.25) + pad(hx, hy, 30, "#7ED06A", "#2F7F45", -1.57);
   o += `<circle cx="${hx}" cy="${hy}" r="31" fill="none" stroke="#FF8A57" stroke-width="3.5"/>`;
@@ -1192,7 +1192,7 @@ function dinorun() {
   return o + `</g>`;
 }
 
-/* ---------- 26. Ping Pong: a table floating on the lake, Hop's paddle at the far end, a curving rally ---------- */
+/* ---------- 26. Ping Pong: a table floating on the lake, Hops' paddle at the far end, a curving rally ---------- */
 function pingpong() {
   const cx = 200, cy = 204, tw = 188, th = 236;
   let o = sh(200, 350, 150, 14, 0.3);
@@ -1212,7 +1212,7 @@ function pingpong() {
   o += `<rect x="${x0 - 16}" y="${cy - 5}" width="${tw + 32}" height="9" rx="2" fill="${CREAM}"/>`;
   for (let x = x0 - 12; x < x0 + tw + 14; x += 8) o += `<path d="M${x} ${cy - 5} V${cy + 4}" stroke="#178A88" stroke-width="1.2" opacity=".5"/>`;
   o += `<rect x="${x0 - 24}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/><rect x="${x0 + tw + 14}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/>`;
-  // Hop peeking over the far end, behind his orange paddle
+  // Hops peeking over the far end, behind his orange paddle
   const hx = cx + 38, hy = y0 - 22;
   o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="34" ry="22" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="33" ry="21" fill="#6FC653"/>`;
   for (const d of [-16, 16])

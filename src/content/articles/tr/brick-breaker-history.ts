@@ -133,7 +133,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bunların üstüne GameLake, atari salonlarının yapamadığı şeyler ekler: her gün yeni bir Günlük bölüm, ×5'e kadar kombolar, Hop'un topu nerede yakalayacağını gösterdiği bir Öğret modu ve aynı bölümlerde bir arkadaşa karşı çevrim içi yarışlar. Gölün 1970'lerin oyun makineleri gibi siyah ekranda renkli sıralara dönüştüğünü görmek için **Klasik görünüm**'ü aç ya da hemen [Blok Kırma oyna](/tr/oyunlar/blok-kirma-oyunu/).",
+          text: "Bunların üstüne GameLake, atari salonlarının yapamadığı şeyler ekler: her gün yeni bir Günlük bölüm, ×5'e kadar kombolar, Hops'un topu nerede yakalayacağını gösterdiği bir Öğret modu ve aynı bölümlerde bir arkadaşa karşı çevrim içi yarışlar. Gölün 1970'lerin oyun makineleri gibi siyah ekranda renkli sıralara dönüştüğünü görmek için **Klasik görünüm**'ü aç ya da hemen [Blok Kırma oyna](/tr/oyunlar/blok-kirma-oyunu/).",
         },
       ],
     },

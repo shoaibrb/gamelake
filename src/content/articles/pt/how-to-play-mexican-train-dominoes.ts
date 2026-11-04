@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Sobre o GameLake**: o nosso [jogo de dominó](/pt/jogos/domino/) é o dominó clássico de compra ou bloqueado para dois jogadores, com um jogo duplo seis, contra o sapo Hop, e não o Trem Mexicano. As habilidades de combinar e contar são as mesmas, então é um jeito rápido de treinar entre uma noite de jogos em família e outra.",
+          text: "**Sobre o GameLake**: o nosso [jogo de dominó](/pt/jogos/domino/) é o dominó clássico de compra ou bloqueado para dois jogadores, com um jogo duplo seis, contra o sapo Hops, e não o Trem Mexicano. As habilidades de combinar e contar são as mesmas, então é um jeito rápido de treinar entre uma noite de jogos em família e outra.",
         },
       ],
     },
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 highlight: true,
               },
               {
-                label: "Trem do Hop (marcado)",
+                label: "Trem do Hops (marcado)",
                 tiles: [
                   [12, 3],
                   [3, 8],
@@ -98,9 +98,9 @@ const article: TranslatedArticle = {
               { label: "Trem Mexicano", tiles: [[12, 7]] },
             ],
           },
-          alt: "A locomotiva 12-12 na estação com três trens saindo dela. O seu trem: 12-5 e depois 5-9, com a ponta 9 marcada. O trem do Hop: 12-3 e depois 3-8, com um marcador laranja na ponta. O Trem Mexicano: uma única peça 12-7.",
+          alt: "A locomotiva 12-12 na estação com três trens saindo dela. O seu trem: 12-5 e depois 5-9, com a ponta 9 marcada. O trem do Hops: 12-3 e depois 3-8, com um marcador laranja na ponta. O Trem Mexicano: uma única peça 12-7.",
           caption:
-            "A rodada 1 em andamento, desenhada com números no lugar dos pontinhos. Você pode jogar no seu 9, no 7 do Trem Mexicano ou no 8 do Hop, porque o marcador dele mostra que ele não conseguiu jogar da última vez.",
+            "A rodada 1 em andamento, desenhada com números no lugar dos pontinhos. Você pode jogar no seu 9, no 7 do Trem Mexicano ou no 8 do Hops, porque o marcador dele mostra que ele não conseguiu jogar da última vez.",
         },
         {
           type: "p",
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar Trem Mexicano no GameLake?",
-      "Não. O dominó do GameLake é o clássico de compra e bloqueado com um jogo duplo seis, um contra um contra o sapo Hop, grátis no navegador.",
+      "Não. O dominó do GameLake é o clássico de compra e bloqueado com um jogo duplo seis, um contra um contra o sapo Hops, grátis no navegador.",
     ],
   ],
   related: [

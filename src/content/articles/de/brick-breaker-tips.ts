@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Schwer vorzustellen? Schalte **Zeig's mir** ein, und Hop zeichnet dir alles ein: wo die Perle landet, einen blassen Stamm, der zeigt, wo du sie fangen solltest, und die Linie, die sie zum ausgesuchten Stein nimmt. Runden mit Hilfe sind Training und zählen nicht für die Bestenliste.",
+          text: "Schwer vorzustellen? Schalte **Zeig's mir** ein, und Hops zeichnet dir alles ein: wo die Perle landet, einen blassen Stamm, der zeigt, wo du sie fangen solltest, und die Linie, die sie zum ausgesuchten Stein nimmt. Runden mit Hilfe sind Training und zählen nicht für die Bestenliste.",
         },
       ],
     },

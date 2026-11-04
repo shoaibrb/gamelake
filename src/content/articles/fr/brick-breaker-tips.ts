@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Difficile à imaginer ? Activez **Apprends-moi** et Hop dessine tout pour vous : où la perle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra vers la brique qu'il a choisie. Les parties guidées sont de l'entraînement et ne comptent pas au classement.",
+          text: "Difficile à imaginer ? Activez **Apprends-moi** et Hops dessine tout pour vous : où la perle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra vers la brique qu'il a choisie. Les parties guidées sont de l'entraînement et ne comptent pas au classement.",
         },
       ],
     },

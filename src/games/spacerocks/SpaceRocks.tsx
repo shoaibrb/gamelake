@@ -59,7 +59,7 @@ type Status = "ready" | "playing" | "paused" | "over";
 type Scheme = "aim" | "pad";
 
 const STEP_MS = 1000 / TPS;
-/** "Teach me" slows the game down so there's time to read Hop's tip. */
+/** "Teach me" slows the game down so there's time to read Hops' tip. */
 const TEACH_SPEED = 0.7;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2600;
@@ -464,7 +464,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  /** What happened in the last tick: sounds, sparkles and Hop. */
+  /** What happened in the last tick: sounds, sparkles and Hops. */
   const react = (st: State) => {
     const gg = g.current;
     const lake = !gg.classic;
@@ -593,7 +593,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   const reactRef = useRef(react);
   reactRef.current = react;
 
-  /** Hop's tip for the sky as it is now; a new kind of tip is said out loud (not too often). */
+  /** Hops' tip for the sky as it is now; a new kind of tip is said out loud (not too often). */
   const refreshTip = () => {
     const gg = g.current;
     if (!gg.teach || !gg.st || gg.mode === "race") {

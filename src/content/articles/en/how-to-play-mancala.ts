@@ -25,7 +25,7 @@ const article: Article = {
             "Sit facing each other with the board between you, long side towards you.",
             "The six pits nearest to you are yours. Your store is the big pit at your **right-hand** end.",
             "Put **four stones** in each of the twelve pits. Both stores start empty.",
-            "Decide who goes first. (Against Hop on GameLake, you always move first.)",
+            "Decide who goes first. (Against Hops on GameLake, you always move first.)",
           ],
         },
         {
@@ -34,7 +34,7 @@ const article: Article = {
             kind: "mancala",
             board: [4, 4, 4, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4, 0],
           },
-          alt: "A Mancala board at the start: two rows of six pits with 4 pearls in each, an empty store at each end. Your pits are the bottom row and your store is on the right; Hop's store is on the left.",
+          alt: "A Mancala board at the start: two rows of six pits with 4 pearls in each, an empty store at each end. Your pits are the bottom row and your store is on the right; Hops' store is on the left.",
           caption:
             "The start: 4 stones in every pit, both stores empty. You play the bottom row and bank in the right-hand store.",
         },
@@ -96,9 +96,9 @@ const article: Article = {
             board: [2, 1, 0, 3, 2, 1, 12, 2, 1, 0, 5, 3, 2, 14],
             sow: 0,
           },
-          alt: "Your first pit holds 2 stones and your third pit is empty, with 5 stones in Hop's pit opposite it. Sowing the first pit drops stones in the second and third pits; orange arrows carry the 5 opposite stones and your last stone into your store.",
+          alt: "Your first pit holds 2 stones and your third pit is empty, with 5 stones in Hops' pit opposite it. Sowing the first pit drops stones in the second and third pits; orange arrows carry the 5 opposite stones and your last stone into your store.",
           caption:
-            "Your first pit has 2 stones, so the last lands in your empty third pit. Hop's 5 stones opposite plus your 1 go to your store: a capture of 6.",
+            "Your first pit has 2 stones, so the last lands in your empty third pit. Hops' 5 stones opposite plus your 1 go to your store: a capture of 6.",
         },
         {
           type: "p",
@@ -115,7 +115,7 @@ const article: Article = {
             board: [13, 2, 3, 1, 0, 4, 6, 3, 2, 1, 4, 2, 3, 4],
             sow: 0,
           },
-          alt: "Your first pit holds 13 stones. The drops are numbered from 1 in the next pit all the way round the board to 13, which lands back in the first pit. Hop's store is skipped. Orange arrows show the capture of the pit opposite.",
+          alt: "Your first pit holds 13 stones. The drops are numbered from 1 in the next pit all the way round the board to 13, which lands back in the first pit. Hops' store is skipped. Orange arrows show the capture of the pit opposite.",
           caption:
             "13 stones go all the way round and the 13th lands in the pit you emptied, capturing the 4 stones opposite (plus your own): 5 for your store.",
         },
@@ -165,15 +165,15 @@ const article: Article = {
       ],
     },
     {
-      heading: "Practise against Hop",
+      heading: "Practise against Hops",
       blocks: [
         {
           type: "p",
-          text: "The quickest way to learn is to play a few games. In [Mancala on GameLake](/games/mancala/) you can play Hop the frog on Easy, Medium or Hard, pass the phone to a friend in 2-player mode, or play someone online. Stones drop one by one so you can follow every move, the counts sit on each pit, and **Teach me** lights up a good pit and tells you why, whether it's an extra turn, a capture or a pile to protect.",
+          text: "The quickest way to learn is to play a few games. In [Mancala on GameLake](/games/mancala/) you can play Hops the frog on Easy, Medium or Hard, pass the phone to a friend in 2-player mode, or play someone online. Stones drop one by one so you can follow every move, the counts sit on each pit, and **Teach me** lights up a good pit and tells you why, whether it's an extra turn, a capture or a pile to protect.",
         },
         {
           type: "p",
-          text: "Once the rules feel natural, read [How to Win at Mancala](/guides/mancala-strategy/) for the moves strong players look for, then try the Daily puzzle: an endgame position where you have to beat Hop's perfect play.",
+          text: "Once the rules feel natural, read [How to Win at Mancala](/guides/mancala-strategy/) for the moves strong players look for, then try the Daily puzzle: an endgame position where you have to beat Hops' perfect play.",
         },
       ],
     },

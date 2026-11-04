@@ -5,7 +5,7 @@ import type { LessonKind } from "./engine";
 export type TttStrings = {
   /** Label over your own mark in the top bar: the bamboo X or the ring. */
   youPlay: string;
-  /** "Teach me": why Hop highlights that square. Only shown when playing against Hop. */
+  /** "Teach me": why Hops highlights that square. Only shown when playing against Hops. */
   teach: Record<LessonKind, string>;
 };
 

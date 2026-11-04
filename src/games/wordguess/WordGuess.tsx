@@ -733,7 +733,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
     say("happy", t.revealed(a[i], i + 1));
   };
 
-  // "Teach me": Hop picks a word that fits every clue, shows it in the next row and says why
+  // "Teach me": Hops picks a word that fits every clue, shows it in the next row and says why
   const teach = () => {
     if (status !== "playing" || flipping || !answers) return;
     const a = letters(answer);

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Kurbağa Hop yıldızlı bir gece göğünde nilüfer yaprağından bir uzay gemisi uçurur; kayalar lavanta, gri ve kum renginde sevimli taş parçalarıdır, uçan dairelerin de küçük gülen yüzleri vardır. Kurallar ise klasik atari salonu kurallarıdır.",
+          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Kurbağa Hops yıldızlı bir gece göğünde nilüfer yaprağından bir uzay gemisi uçurur; kayalar lavanta, gri ve kum renginde sevimli taş parçalarıdır, uçan dairelerin de küçük gülen yüzleri vardır. Kurallar ise klasik atari salonu kurallarıdır.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Kesikli çerçeveli gece göğü. Hop'un gemisi sağ kenara yakın, sağı gösteriyor; bir ok sağ kenardan çıkıyor, bir başkası aynı yükseklikte soldan giriyor. Sağ taraftan çıkan bir atış, sol kenara yakın ortanca bir kayaya çarpmak üzere.",
+          alt: "Kesikli çerçeveli gece göğü. Hops'un gemisi sağ kenara yakın, sağı gösteriyor; bir ok sağ kenardan çıkıyor, bir başkası aynı yükseklikte soldan giriyor. Sağ taraftan çıkan bir atış, sol kenara yakın ortanca bir kayaya çarpmak üzere.",
           caption:
             "Bir kenardan çıkan karşı kenardan geri gelir. Atışlar da geçer, yani soldaki kaya sağdan vurulabilir.",
         },
@@ -256,7 +256,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "**Öğret**'i açarsan oyun biraz yavaşlar ve Hop sana koçluk yapar: sana ulaşmak üzere olan kayayı halkayla gösterir, atışının onunla buluşacağı noktaya noktalı bir çizgi çizer ve fazla hızlı uçtuğunda seni uyarır. Yardımlı oyunlar alıştırmadır, rekor sayılmaz. Kuralların ötesindeki taktikler için [yüksek puan ipuçlarımızı](/tr/rehberler/uzay-oyunu-taktikleri/) oku.",
+          text: "**Öğret**'i açarsan oyun biraz yavaşlar ve Hops sana koçluk yapar: sana ulaşmak üzere olan kayayı halkayla gösterir, atışının onunla buluşacağı noktaya noktalı bir çizgi çizer ve fazla hızlı uçtuğunda seni uyarır. Yardımlı oyunlar alıştırmadır, rekor sayılmaz. Kuralların ötesindeki taktikler için [yüksek puan ipuçlarımızı](/tr/rehberler/uzay-oyunu-taktikleri/) oku.",
         },
       ],
     },

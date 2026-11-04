@@ -70,7 +70,7 @@ type Status = "ready" | "playing" | "paused" | "over";
 type RacePub = { seed: number };
 
 const STEP_MS = 1000 / TPS;
-/** "Teach me" slows the run down a little so there's time to read Hop's tip. */
+/** "Teach me" slows the run down a little so there's time to read Hops' tip. */
 const TEACH_SPEED = 0.75;
 /** A touch that hasn't moved after this long is a jump (a quick swipe down is a duck instead). */
 const TAP_MS = 45;
@@ -173,7 +173,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
     coached: false,
     tip: null as Tip | null,
     tipKey: "",
-    /** Teach me: the jump Hop chose for each obstacle (tap or hold). */
+    /** Teach me: the jump Hops chose for each obstacle (tap or hold). */
     plans: new Map<number, "tap" | "hold">(),
     finished: false,
     lastHud: "",
@@ -523,7 +523,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  /** What happened in the last tick: sounds, dust, sparkles and Hop. */
+  /** What happened in the last tick: sounds, dust, sparkles and Hops. */
   const react = (st: State) => {
     const gg = g.current;
     const cl = gg.classic;
@@ -616,7 +616,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
   const reactRef = useRef(react);
   reactRef.current = react;
 
-  /** Hop's coaching for the shore as it is now; a new tip is said out loud. */
+  /** Hops' coaching for the shore as it is now; a new tip is said out loud. */
   const refreshTip = () => {
     const gg = g.current;
     if (!gg.teach || !gg.st || gg.mode === "race") {

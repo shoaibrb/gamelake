@@ -299,7 +299,7 @@ export function botMove(s: State, level: "easy" | "medium" | "hard"): Move {
   let picks: Move[] = [];
   for (const m of moves) {
     const v = -search(make(s, m), depth - 1, -Infinity, Infinity, 1);
-    // small noise so Hop doesn't play the identical game every time
+    // small noise so Hops doesn't play the identical game every time
     const noisy = v + (level === "hard" ? 0 : Math.random() * (level === "easy" ? 60 : 20));
     if (noisy > best + 0.001) {
       best = noisy;
@@ -336,7 +336,7 @@ export type LessonKind =
   | "passed"
   | "check"
   | "safe";
-/** What Hop suggests: the move, why, and the pieces the explanation names (lowercase letters). */
+/** What Hops suggests: the move, why, and the pieces the explanation names (lowercase letters). */
 export type Lesson = { kind: LessonKind; move: Move; piece: string; target?: string; targets?: string[] };
 
 const lower = (p: string) => p.toLowerCase();
@@ -425,13 +425,13 @@ export function explain(s: State, m: Move): Lesson {
   return L("safe");
 }
 
-/** Clearest ideas first: among equally good moves Hop shows the one that teaches most. */
+/** Clearest ideas first: among equally good moves Hops shows the one that teaches most. */
 const KIND_RANK: LessonKind[] = ["mate", "escapeTake", "escapeBlock", "escapeKing", "promote", "free", "fork", "trade", "rescue", "castle", "develop", "centre", "passed", "attack", "swap", "check", "safe"];
 
 /**
  * "Teach me": a strong move for the side to move, explained by what it does.
  * The bot's own search rates every move; among the ones (nearly) as good as the best,
- * Hop picks the one with the clearest idea. Heavy: run it in the bot worker.
+ * Hops picks the one with the clearest idea. Heavy: run it in the bot worker.
  */
 export function teach(s: State): Lesson | null {
   const moves = legal(s);

@@ -51,7 +51,7 @@ Server (`tables/src/plugins/<id>.ts`, registered in `plugins/index.ts`):
 - Turn games implement `TurnPlugin` (see `connect4.ts`): `init`, `turn`, `move` (return null for an
   illegal move), `result`, and `view(s, seat)`, which must hide anything that seat may not see
   (ships, hands). `turn` may return null while everyone acts at once (placing ships) with `pending`
-  listing who still has to act. `bot` lets Hop play a seat: empty seats at a bigger table, and timeouts.
+  listing who still has to act. `bot` lets Hops play a seat: empty seats at a bigger table, and timeouts.
 - Races implement `RacePlugin` (see `crossword.ts`): `setup` returns `pub` (what every player gets) and
   `secret` (answers that never leave the server). `act` handles a player's message and returns progress,
   a score, `done` (finished) or `out` (knocked out), and an optional private `reply`.

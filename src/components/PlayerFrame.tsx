@@ -15,7 +15,7 @@ const LABEL: Record<Locale, [open: string, close: string]> = {
 
 /**
  * The box a game is played in, with a full-screen switch. Full screen lifts the whole player
- * (modes, Hop, board and every on-screen control) over the page; where the browser allows it
+ * (modes, Hops, board and every on-screen control) over the page; where the browser allows it
  * (desktop, Android) it also hides the browser bars. The same corner button, or Esc, brings it back.
  */
 export function PlayerFrame({

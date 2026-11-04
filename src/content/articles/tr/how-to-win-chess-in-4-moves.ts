@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Çoban matını Kolay seviyede Hop'a karşı deneyebilir, sonra Orta ve Zor botların onu nasıl cezalandırdığını görebilirsin. Kolay ve Orta'da Geri al kullanılabilir, böylece geri gidip savunmayı da deneyebilirsin.",
+          text: "Çoban matını Kolay seviyede Hops'a karşı deneyebilir, sonra Orta ve Zor botların onu nasıl cezalandırdığını görebilirsin. Kolay ve Orta'da Geri al kullanılabilir, böylece geri gidip savunmayı da deneyebilirsin.",
         },
       ],
     },

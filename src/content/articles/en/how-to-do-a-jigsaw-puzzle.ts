@@ -133,7 +133,7 @@ const article: Article = {
             "**Switch method.** If you've been looking for the piece that fits a gap, pick up a piece and look for its gap instead.",
             "**Check the shape, not just the colour.** A gap with blanks on both sides needs a piece with tabs on both of those sides.",
             "**Take a short break.** Coming back with fresh eyes is often all it takes.",
-            "**Use the picture.** On GameLake, switch on Ghost (in Easy it's always on), tap **Edges** to see only straight-sided pieces, or tap **Teach me** to have Hop highlight a piece and show where it goes.",
+            "**Use the picture.** On GameLake, switch on Ghost (in Easy it's always on), tap **Edges** to see only straight-sided pieces, or tap **Teach me** to have Hops highlight a piece and show where it goes.",
           ],
         },
         {

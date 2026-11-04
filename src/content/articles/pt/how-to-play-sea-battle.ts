@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **sapo Hop**: o seu lago aparece com os seus barcos, o lago do Hop fica escondido, e cada acerto e cada água são marcados automaticamente.",
+          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **sapo Hops**: o seu lago aparece com os seus barcos, o lago do Hops fica escondido, e cada acerto e cada água são marcados automaticamente.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Na sua vez, **diga uma casa** da grade do adversário (no GameLake, toque nela).",
             "O adversário responde **água** se ali só houver água ou **acertou** se houver parte de um barco. Anote o resultado: o GameLake mostra um acerto com um marcador laranja e a água com um anel branco.",
             "Quando todas as casas de um barco forem atingidas, quem defende diz **afundou**. O GameLake revela o barco afundado na grade.",
-            "No GameLake, **um acerto ou um afundamento dá direito a outro tiro**. Depois de uma água, é a vez do Hop atirar no seu lago.",
+            "No GameLake, **um acerto ou um afundamento dá direito a outro tiro**. Depois de uma água, é a vez do Hops atirar no seu lago.",
             "Você atira primeiro. O jogo continua até uma das frotas acabar.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "O lago do Hop no meio de uma partida. Um barco de 3 casas afundado vai de B5 a D5, e as casas em volta dele estão riscadas como vazias. Dois acertos estão empilhados em I5 e I6, com as casas de cima e de baixo, I4 e I7, marcadas como os próximos tiros. Anéis brancos marcam águas em outros lugares.",
+          alt: "O lago do Hops no meio de uma partida. Um barco de 3 casas afundado vai de B5 a D5, e as casas em volta dele estão riscadas como vazias. Dois acertos estão empilhados em I5 e I6, com as casas de cima e de baixo, I4 e I7, marcadas como os próximos tiros. Anéis brancos marcam águas em outros lugares.",
           caption:
             "No meio da partida: um barco afundado (as casas riscadas em volta dele só podem ser água) e dois acertos numa coluna. Atire em I4 ou I7 em seguida.",
         },
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Diga cada tiro em voz alta, com a letra e o número (\"C7\"), e responda com sinceridade na hora. O jogo só funciona se os dois confiarem nas respostas, e esse é um dos motivos pelos quais jogar online contra o Hop é prático: o computador não mente.",
+          text: "Diga cada tiro em voz alta, com a letra e o número (\"C7\"), e responda com sinceridade na hora. O jogo só funciona se os dois confiarem nas respostas, e esse é um dos motivos pelos quais jogar online contra o Hops é prático: o computador não mente.",
         },
       ],
     },
@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Os três níveis do Hop também jogam de jeitos diferentes. No **Fácil** ele atira ao acaso, mas termina de afundar os barcos que acerta; no **Médio** ele caça num padrão de tabuleiro de xadrez; no **Difícil** ele calcula onde os seus barcos têm mais chance de caber.",
+          text: "Os três níveis do Hops também jogam de jeitos diferentes. No **Fácil** ele atira ao acaso, mas termina de afundar os barcos que acerta; no **Médio** ele caça num padrão de tabuleiro de xadrez; no **Difícil** ele calcula onde os seus barcos têm mais chance de caber.",
         },
       ],
     },

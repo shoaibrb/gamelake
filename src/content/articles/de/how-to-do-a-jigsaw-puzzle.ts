@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
             "**Wechsle die Methode.** Hast du das Teil für eine Lücke gesucht, nimm stattdessen ein Teil und such seine Lücke.",
             "**Achte auf die Form, nicht nur auf die Farbe.** Eine Lücke mit Löchern auf beiden Seiten braucht ein Teil mit Nasen auf genau diesen Seiten.",
             "**Mach eine kurze Pause.** Mit frischen Augen zurückzukommen, reicht oft schon.",
-            "**Nutz das Bild.** Schalte auf GameLake die Vorlage ein (in Leicht ist sie immer an), tippe auf **Ränder**, um nur Teile mit gerader Kante zu sehen, oder auf **Zeig's mir**, damit Hop ein Teil markiert und zeigt, wohin es gehört.",
+            "**Nutz das Bild.** Schalte auf GameLake die Vorlage ein (in Leicht ist sie immer an), tippe auf **Ränder**, um nur Teile mit gerader Kante zu sehen, oder auf **Zeig's mir**, damit Hops ein Teil markiert und zeigt, wohin es gehört.",
           ],
         },
         {

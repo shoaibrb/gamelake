@@ -14,9 +14,9 @@ const es: LegalSet = {
         ],
       },
       {
-        heading: "Te presentamos a Hop",
+        heading: "Te presentamos a Hops",
         body: [
-          "Hop es la rana que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
+          "Hops es la rana que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const es: LegalSet = {
       {
         heading: "Qué se guarda en tu dispositivo",
         body: [
-          "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los sombreros de Hop y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
+          "Para que los juegos funcionen, guardamos algunas cosas en el almacenamiento local de tu navegador: tu progreso y tus partidas guardadas, ajustes como el sonido, tu nivel, tu XP y los sombreros de Hops y, cuando terminas una partida, una clave de sesión aleatoria que vincula este dispositivo con tu jugador invitado o tu cuenta.",
           "Esto se queda en tu dispositivo. Puedes eliminarlo en cualquier momento borrando los datos de este sitio en tu navegador.",
         ],
       },
@@ -149,7 +149,7 @@ const es: LegalSet = {
       {
         heading: "Nuestro contenido",
         body: [
-          "Los juegos, las ilustraciones, los personajes (incluido Hop), los textos y el código de GameLake pertenecen a GameLake. Puedes compartir enlaces y capturas de pantalla, pero por favor no copies ni vuelvas a publicar los juegos ni las ilustraciones.",
+          "Los juegos, las ilustraciones, los personajes (incluido Hops), los textos y el código de GameLake pertenecen a GameLake. Puedes compartir enlaces y capturas de pantalla, pero por favor no copies ni vuelvas a publicar los juegos ni las ilustraciones.",
         ],
       },
       {

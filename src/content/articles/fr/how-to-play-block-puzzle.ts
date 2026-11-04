@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le principe vous semblera familier si vous avez joué à Block Blast ou à d'autres jeux de blocs : poser des formes, remplir des lignes, faire de la place. La version de GameLake utilise une grille de 9×9 où les carrés 3×3 comptent aussi comme des lignes. Si vous hésitez sur l'endroit où jouer, touchez **Apprends-moi** : Hop met un emplacement en évidence et explique pourquoi il est bon, qu'il efface une ligne, en rapproche une de l'effacement ou case une grosse pièce tant qu'il reste de la place.",
+          text: "Le principe vous semblera familier si vous avez joué à Block Blast ou à d'autres jeux de blocs : poser des formes, remplir des lignes, faire de la place. La version de GameLake utilise une grille de 9×9 où les carrés 3×3 comptent aussi comme des lignes. Si vous hésitez sur l'endroit où jouer, touchez **Apprends-moi** : Hops met un emplacement en évidence et explique pourquoi il est bon, qu'il efface une ligne, en rapproche une de l'effacement ou case une grosse pièce tant qu'il reste de la place.",
         },
       ],
     },

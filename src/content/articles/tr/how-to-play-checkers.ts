@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen yeşil nilüferlerle, kurbağa Hop ise koyu ahşap taşlarla oynar ve taşlar su karelerinde durur.",
+          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen yeşil nilüferlerle, kurbağa Hops ise koyu ahşap taşlarla oynar ve taşlar su karelerinde durur.",
         },
         {
           type: "p",
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Öğrenmenin en hızlı yolu birkaç oyun oynamaktır. GameLake'te Hop'un **Kolay** seviyesi bilerek hata yapar, bir taşı aldığında oyun bütün geçerli hamleleri gösterir, almak zorunda olan taşlarda kesikli turuncu bir halka belirir ve **Öğret** iyi bir hamleyi işaretleyip nedenini sade bir dille açıklar. Kazanmaya başlamaya hazır olduğunda [dama nasıl kazanılır](/tr/rehberler/dama-taktikleri/) rehberini oku.",
+          text: "Öğrenmenin en hızlı yolu birkaç oyun oynamaktır. GameLake'te Hops'un **Kolay** seviyesi bilerek hata yapar, bir taşı aldığında oyun bütün geçerli hamleleri gösterir, almak zorunda olan taşlarda kesikli turuncu bir halka belirir ve **Öğret** iyi bir hamleyi işaretleyip nedenini sade bir dille açıklar. Kazanmaya başlamaya hazır olduğunda [dama nasıl kazanılır](/tr/rehberler/dama-taktikleri/) rehberini oku.",
         },
       ],
     },

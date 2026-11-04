@@ -3,6 +3,7 @@
 import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
+import { SponsorEndBrand } from "../shared/SponsorMark";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
@@ -566,7 +567,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
     if (res.boom !== undefined) {
       if (ring) {
-        // Hop's life ring: the pufferfish gets flagged and play continues.
+        // Hops' life ring: the pufferfish gets flagged and play continues.
         setRing(false);
         setRingFlash(true);
         setTimeout(() => setRingFlash(false), 1000);
@@ -664,7 +665,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       ? s.teachMine
       : s.hinted;
   };
-  // "Teach me": Hop points at the numbers to read and the pads they decide, and says why.
+  // "Teach me": Hops points at the numbers to read and the pads they decide, and says why.
   const useTeach = () => {
     if (race) return;
     const l = teach(board);
@@ -910,7 +911,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* ---- Hop + bubble + player strip ---- */}
+      {/* ---- Hops + bubble + player strip ---- */}
       <div className={s.hopRow}>
         <Mascot mood={mood} size={104} hat={hat} />
         <div className={s.bubbleCol}>
@@ -1187,6 +1188,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
+              <SponsorEndBrand locale={locale} />
             </div>
           </div>
         )}
@@ -1301,6 +1303,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
+              <SponsorEndBrand locale={locale} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>

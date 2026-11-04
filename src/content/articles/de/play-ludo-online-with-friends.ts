@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Ludo online mit Freunden spielen (2 bis 4 Spieler)",
   seoTitle: "So spielt ihr Ludo online mit Freunden | GameLake",
   description:
-    "Das Würfel-Laufspiel online mit 2 bis 4 Freunden: einen Link schicken, losspielen und Hop die freien Plätze geben. Kostenlos, ohne App und ohne Anmeldung.",
+    "Das Würfel-Laufspiel online mit 2 bis 4 Freunden: einen Link schicken, losspielen und Hops die freien Plätze geben. Kostenlos, ohne App und ohne Anmeldung.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Um Ludo online mit Freunden zu spielen, öffne [Ludo](/de/spiele/ludo-spiel/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen**, dann **2, 3 oder 4 Spieler**, und schick allen denselben Link. Die Partie startet, sobald alle Plätze besetzt sind, oder du tippst auf **Jetzt mit Hop starten** und Hop, der Frosch, übernimmt die freien Plätze. Das ist kostenlos, läuft im Browser auf Handy und Computer, und niemand muss eine App laden oder ein Konto anlegen.",
+    "Um Ludo online mit Freunden zu spielen, öffne [Ludo](/de/spiele/ludo-spiel/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen**, dann **2, 3 oder 4 Spieler**, und schick allen denselben Link. Die Partie startet, sobald alle Plätze besetzt sind, oder du tippst auf **Jetzt mit Hops starten** und Hops, der Frosch, übernimmt die freien Plätze. Das ist kostenlos, läuft im Browser auf Handy und Computer, und niemand muss eine App laden oder ein Konto anlegen.",
   sections: [
     {
       heading: "Eine Runde mit Freunden starten",
@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             "Wähle **Mit Freund spielen** und dann, wie viele mitspielen: **2, 3 oder 4 Spieler**.",
             "Tippe auf **Teilen**, um den Link in die Familien- oder Freundesgruppe zu schicken, oder auf **Link kopieren**. In der Vorschau steht etwa „Ripple318 lädt dich zu Ludo ein“.",
             "Jeder, der auf den Link tippt, setzt sich auf den nächsten freien Platz. Der Bildschirm zeigt, wie viele schon da sind, zum Beispiel „2 von 4 am Tisch“.",
-            "Sind alle Plätze besetzt, startet die Partie von selbst. Kann jemand nicht, tippt der Gastgeber auf **Jetzt mit Hop starten**, sobald mindestens ein Freund da ist, und Hop spielt die leeren Plätze.",
+            "Sind alle Plätze besetzt, startet die Partie von selbst. Kann jemand nicht, tippt der Gastgeber auf **Jetzt mit Hops starten**, sobald mindestens ein Freund da ist, und Hops spielt die leeren Plätze.",
           ],
         },
         {
@@ -54,10 +54,10 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Ludo online"],
           rows: [
-            ["Spieler", "2, 3 oder 4 (Hop kann freie Plätze übernehmen)"],
+            ["Spieler", "2, 3 oder 4 (Hops kann freie Plätze übernehmen)"],
             ["Zeit pro Zug", "20 Sekunden"],
-            ["Zeit abgelaufen", "Bei 3 oder 4 Spielern zieht Hop für dich. Bei 2 verlierst du die Partie"],
-            ["Jemand geht", "Bei 3 oder 4 Spielern übernimmt Hop seine Figuren"],
+            ["Zeit abgelaufen", "Bei 3 oder 4 Spielern zieht Hops für dich. Bei 2 verlierst du die Partie"],
+            ["Jemand geht", "Bei 3 oder 4 Spielern übernimmt Hops seine Figuren"],
             ["Verbindung weg", "30 Sekunden, um zurückzukommen"],
             ["Wer anfängt", "Wechselt jede Partie"],
           ],
@@ -76,7 +76,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lust auf eine Runde, sofort? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Ludo sucht, für ein Spiel zu zweit. Kommt in **20 Sekunden** niemand, setzt sich Hop hin. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Spiel.",
+          text: "Lust auf eine Runde, sofort? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Ludo sucht, für ein Spiel zu zweit. Kommt in **20 Sekunden** niemand, setzt sich Hops hin. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Spiel.",
         },
       ],
     },
@@ -90,7 +90,7 @@ const article: TranslatedArticle = {
             "**Bleib nicht ein bis sechs Felder vor einem Gegner stehen.** Genau dort kann dich jeder Wurf treffen.",
             "**Nutze die Sterne.** Auf einem Stern oder Startfeld kann dich niemand schlagen.",
             "**Schlag die Figur, die am weitesten ist.** Das wirft deinen Freund am meisten zurück.",
-            "**Achte auf die 20-Sekunden-Uhr.** Am größeren Tisch zieht Hop für dich, wenn die Zeit um ist; zu zweit verliert man dadurch die Partie.",
+            "**Achte auf die 20-Sekunden-Uhr.** Am größeren Tisch zieht Hops für dich, wenn die Zeit um ist; zu zweit verliert man dadurch die Partie.",
           ],
         },
         {
@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie viele können online mitspielen?",
-      "Zwei bis vier. Kommen weniger Freunde als gewählt, kann der Gastgeber auf Jetzt mit Hop starten tippen, und Hop spielt die freien Plätze.",
+      "Zwei bis vier. Kommen weniger Freunde als gewählt, kann der Gastgeber auf Jetzt mit Hops starten tippen, und Hops spielt die freien Plätze.",
     ],
     [
       "Brauchen meine Freunde ein Konto?",
@@ -128,7 +128,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was passiert, wenn jemand mittendrin geht?",
-      "Bei drei oder vier Spielern übernimmt Hop seine Figuren und es geht weiter. Zu zweit gewinnt, wer bleibt.",
+      "Bei drei oder vier Spielern übernimmt Hops seine Figuren und es geht weiter. Zu zweit gewinnt, wer bleibt.",
     ],
   ],
   related: ["how-to-play-ludo", "ludo-strategy", "play-4-in-a-row-online-with-friends"],

@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Weniger Züge bringen mehr Sterne. Schaff Hops besten Weg (das **Par** des Levels) für drei Sterne; bleibst du bei höchstens etwa einem Viertel mehr als Par, plus eins, gibt es immer noch zwei.",
+          text: "Weniger Züge bringen mehr Sterne. Schaff Hops' besten Weg (das **Par** des Levels) für drei Sterne; bleibst du bei höchstens etwa einem Viertel mehr als Par, plus eins, gibt es immer noch zwei.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie bekommt man drei Sterne?",
-      "Lös das Level mit höchstens so vielen Zügen wie Hops bester Weg (Par). Ein paar Züge über Par bringen immer noch zwei Sterne.",
+      "Lös das Level mit höchstens so vielen Zügen wie Hops' bester Weg (Par). Ein paar Züge über Par bringen immer noch zwei Sterne.",
     ],
   ],
   related: [

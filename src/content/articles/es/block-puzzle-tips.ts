@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Alcanza la meta para que la partida cuente como victoria, y duplícala o triplícala para conseguir más estrellas. Si no ves una buena jugada, toca **Enséñame**: Hop marca un sitio y te explica por qué es bueno, por ejemplo porque borra una línea, casi completa una o coloca una pieza grande mientras aún hay sitio. ¿Te gustan estos juegos? Prueba nuestros [trucos de Bubble Shooter](/es/guias/trucos-bubble-shooter/) o el [sudoku para principiantes](/es/guias/como-jugar-sudoku/), que usa la misma cuadrícula de 9×9 con cajas de 3×3.",
+          text: "Alcanza la meta para que la partida cuente como victoria, y duplícala o triplícala para conseguir más estrellas. Si no ves una buena jugada, toca **Enséñame**: Hops marca un sitio y te explica por qué es bueno, por ejemplo porque borra una línea, casi completa una o coloca una pieza grande mientras aún hay sitio. ¿Te gustan estos juegos? Prueba nuestros [trucos de Bubble Shooter](/es/guias/trucos-bubble-shooter/) o el [sudoku para principiantes](/es/guias/como-jugar-sudoku/), que usa la misma cuadrícula de 9×9 con cajas de 3×3.",
         },
       ],
     },

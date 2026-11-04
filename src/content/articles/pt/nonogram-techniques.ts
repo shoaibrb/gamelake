@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Toque em **Me ensina** no GameLake sempre que quiser um empurrãozinho. O Hop diz qual é a linha, destaca os quadrados e explica o passo, com as mesmas ideias desta página: um bloco que sempre cobre certos quadrados, um bloco que só cabe num lugar, quadrados que nenhum bloco alcança, um bloco completo que precisa de um ✕ ao lado ou, nos casos mais difíceis, que os quadrados ficam pintados (ou vazios) em todas as formas em que a pista pode caber.",
+          text: "Toque em **Me ensina** no GameLake sempre que quiser um empurrãozinho. O Hops diz qual é a linha, destaca os quadrados e explica o passo, com as mesmas ideias desta página: um bloco que sempre cobre certos quadrados, um bloco que só cabe num lugar, quadrados que nenhum bloco alcança, um bloco completo que precisa de um ✕ ao lado ou, nos casos mais difíceis, que os quadrados ficam pintados (ou vazios) em todas as formas em que a pista pode caber.",
         },
       ],
     },

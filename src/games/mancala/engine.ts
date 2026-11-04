@@ -233,7 +233,7 @@ export function scoreMoves(
 export const DEPTH: Record<Level, number> = { easy: 1, medium: 3, hard: 11 };
 
 /**
- * Hop's move. Easy often just grabs any pit (a child can beat it), Medium looks a few moves ahead
+ * Hops' move. Easy often just grabs any pit (a child can beat it), Medium looks a few moves ahead
  * and sometimes picks the second best, Hard searches deep.
  */
 export function botMove(
@@ -267,7 +267,7 @@ export function solve(b: Board, s: Side, tt: TT = new Map()): number {
   return Math.round(search(b, s, 99, -Infinity, Infinity, tt) / 100);
 }
 
-/** Hop's flawless endgame move (Daily puzzle): the move with the best exact result. */
+/** Hops' flawless endgame move (Daily puzzle): the move with the best exact result. */
 export function perfectMove(b: Board, s: Side): number {
   const tt: TT = new Map();
   let best = -Infinity;
@@ -323,7 +323,7 @@ export function threat(b: Board, s: Side): { n: number; pit: number | null } {
 const extraReady = (b: Board, s: Side) =>
   legalMoves(b, s).filter((i) => b[i] === storeOf(s) - i).length;
 
-/** Hop's suggestion for `s`, and the plain reason it's good. */
+/** Hops' suggestion for `s`, and the plain reason it's good. */
 export function teach(b: Board, s: Side): Lesson | null {
   const ms = legalMoves(b, s);
   if (!ms.length) return null;
@@ -389,7 +389,7 @@ function mulberry32(seed: number): () => number {
 export type Puzzle = { board: Board; best: number };
 
 /**
- * Today's "win from here" puzzle: an endgame where you (side 0) are to move and can beat Hop's perfect
+ * Today's "win from here" puzzle: an endgame where you (side 0) are to move and can beat Hops' perfect
  * play, but only some of your moves keep the win. The same day key gives the same puzzle everywhere.
  */
 export function dailyPuzzle(day: string): Puzzle {
@@ -434,7 +434,7 @@ export function dailyPuzzle(day: string): Puzzle {
     // a real puzzle: exactly one first move keeps the win…
     if (best > 0 && !easy) easy = { board: b, best };
     if (!(best > 0 && winners === 1)) continue;
-    // …and guessing after it rarely works: random play from there against Hop's best seldom wins
+    // …and guessing after it rarely works: random play from there against Hops' best seldom wins
     let lucky = 0;
     for (let k = 0; k < 6; k++) {
       let pb = b;

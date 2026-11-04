@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Manche Anlagen geben einen Preis für ein Ass auf der letzten Bahn. Auf GameLake bringt ein Ass die meisten Punkte aller Ergebnisse, Hop zündet ein Feuerwerk, und auf deiner Scorekarte erscheint ein goldenes Feld.",
+          text: "Manche Anlagen geben einen Preis für ein Ass auf der letzten Bahn. Auf GameLake bringt ein Ass die meisten Punkte aller Ergebnisse, Hops zündet ein Feuerwerk, und auf deiner Scorekarte erscheint ein goldenes Feld.",
         },
       ],
     },
@@ -158,7 +158,7 @@ const article: TranslatedArticle = {
             "**Täglich:** jeden Tag ein neuer Platz mit neun Bahnen, für alle gleich, mit drei leichten, drei mittleren und drei schweren Bahnen.",
             "**2–4 Spieler:** Reicht ein Handy herum. Jeder spielt die Bahn der Reihe nach zu Ende, und die gemeinsame Scorekarte hält alle Schläge fest.",
             "**Wettlauf:** Spiel gleichzeitig mit jemandem online dieselben neun Bahnen. Die wenigsten Schläge gewinnen; wer mehr Bahnen beendet, liegt vor dem, der weniger schafft.",
-            "**Zeig's mir:** Hop zeichnet eine gute Linie und Stärke für deinen nächsten Schlag ein und erklärt, warum sie funktioniert.",
+            "**Zeig's mir:** Hops zeichnet eine gute Linie und Stärke für deinen nächsten Schlag ein und erklärt, warum sie funktioniert.",
           ],
         },
         {

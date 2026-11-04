@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
             "Auf **Mittel** und **Schwer** endet der Lauf beim ersten Zusammenstoß; Schwer ist von Anfang an schneller, mit mehr Libellen und engeren Lücken.",
             "Im Modus **Täglich** laufen an diesem Tag alle dieselbe Strecke, so kannst du Distanzen mit Freunden vergleichen.",
             "Beim **Wettlauf** läufst du gleichzeitig mit jemand anderem dieselbe Strecke. Sein Geister-Dino läuft neben dir, und wer am weitesten kommt, gewinnt.",
-            "Bei **Zeig's mir** markiert Hop, der Frosch, das nächste Hindernis und ruft im richtigen Moment „Spring!“ oder „Ducken!“, mit Begründung. Läufe mit Hilfe zählen nicht für deinen Rekord.",
+            "Bei **Zeig's mir** markiert Hops, der Frosch, das nächste Hindernis und ruft im richtigen Moment „Spring!“ oder „Ducken!“, mit Begründung. Läufe mit Hilfe zählen nicht für deinen Rekord.",
             "Der **Klassische Look** schaltet auf graue Pixel auf Weiß um, wie beim Offline-Browserspiel, und nachts kehren sich die Farben um.",
           ],
         },

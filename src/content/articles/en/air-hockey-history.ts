@@ -112,7 +112,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "[GameLake's Air Hockey](/games/air-hockey/) keeps the classic rules (first to 7, your own half, a serve to whoever was scored on) on a lake table, with a lily-pad mallet and a pearl for a puck. You can play Hop the frog on three levels or a friend on the same device, switch on a **Classic look** for a white arcade table with air holes and an LED scoreboard, or turn on **Teach me** to have Hop show you where to stand and which shot to take.",
+          text: "[GameLake's Air Hockey](/games/air-hockey/) keeps the classic rules (first to 7, your own half, a serve to whoever was scored on) on a lake table, with a lily-pad mallet and a pearl for a puck. You can play Hops the frog on three levels or a friend on the same device, switch on a **Classic look** for a white arcade table with air holes and an LED scoreboard, or turn on **Teach me** to have Hops show you where to stand and which shot to take.",
         },
       ],
     },

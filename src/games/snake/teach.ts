@@ -1,5 +1,5 @@
 /**
- * "Teach me" for Snake: a gentle coach rather than a move picker. Each step Hop looks at the three ways the
+ * "Teach me" for Snake: a gentle coach rather than a move picker. Each step Hops looks at the three ways the
  * head can go, keeps the ones that don't box the snake in, and points at the safest way towards the food,
  * naming the idea behind it.
  */
@@ -24,7 +24,7 @@ export type Coach = {
   kind: CoachKind;
   /** The cells of the planned way to the food (first few), for the dotted guide. */
   path: P[];
-  /** The food Hop is heading for. */
+  /** The food Hops is heading for. */
   target: P | null;
   /** The direction that looked tempting but traps the snake (kind "corner"). */
   avoid?: DirName;
@@ -108,7 +108,7 @@ function greedy(head: P, food: P, opts: DirName[], c: Ctx): DirName | null {
 }
 
 /**
- * Hop's advice for the next step. `dir` is where the snake is heading (it can't reverse), `grow` how many
+ * Hops' advice for the next step. `dir` is where the snake is heading (it can't reverse), `grow` how many
  * cells it still has to grow, `food` the food on the board.
  */
 export function coach(snake: P[], dir: P, grow: number, food: P[], n: number, walls: boolean): Coach | null {

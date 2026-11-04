@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "É exatamente o que o Hop faz no Difícil: ele pega a bola fora do centro de propósito para que ela voe para longe da sua raquete. Repare para que lado ele se inclina e você vai ver o golpe chegando.",
+          text: "É exatamente o que o Hops faz no Difícil: ele pega a bola fora do centro de propósito para que ela voe para longe da sua raquete. Repare para que lado ele se inclina e você vai ver o golpe chegando.",
         },
       ],
     },
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Ligue o **Me ensina** e o Hop desenha o caminho inteiro para você, com um ponto brilhando onde a bola vai chegar e uma raquete fantasma onde a sua deve ficar. Depois de alguns ralis você começa a ver os rebotes sozinho. Partidas com ajuda são treino, então não contam como vitória.",
+          text: "Ligue o **Me ensina** e o Hops desenha o caminho inteiro para você, com um ponto brilhando onde a bola vai chegar e uma raquete fantasma onde a sua deve ficar. Depois de alguns ralis você começa a ver os rebotes sozinho. Partidas com ajuda são treino, então não contam como vitória.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Depois de cada batida, deslize a raquete de volta para o centro da sua ponta. Do meio você alcança uma bola mandada para qualquer lado; de um canto, um bom ângulo já vence você. O Hop faz isso em todos os níveis, e é por isso que é tão difícil pegá-lo desprevenido com um golpe reto simples.",
+          text: "Depois de cada batida, deslize a raquete de volta para o centro da sua ponta. Do meio você alcança uma bola mandada para qualquer lado; de um canto, um bom ângulo já vence você. O Hops faz isso em todos os níveis, e é por isso que é tão difícil pegá-lo desprevenido com um golpe reto simples.",
         },
       ],
     },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Nível", "Como o Hop joga"],
+          head: ["Nível", "Como o Hops joga"],
           rows: [
             [
               "Fácil",
@@ -158,14 +158,14 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Como melhorar rápido no ping pong?",
-      "Bata com as bordas da raquete para criar ângulos, mire longe do adversário e volte para o meio depois de cada golpe. Treinar contra um adversário constante, como o Hop no Fácil ou no Médio, cria esses hábitos rápido.",
+      "Bata com as bordas da raquete para criar ângulos, mire longe do adversário e volte para o meio depois de cada golpe. Treinar contra um adversário constante, como o Hops no Fácil ou no Médio, cria esses hábitos rápido.",
     ],
     [
       "Como dar efeito na bola de ping pong?",
       "No tênis de mesa de verdade, você raspa a bola com a raquete em vez de bater reto. No jogo do GameLake, você mexe a raquete para o lado no momento da batida; quanto mais rápido o movimento, mais a bola faz curva.",
     ],
     [
-      "Como vencer o Hop no Difícil?",
+      "Como vencer o Hops no Difícil?",
       "Chegue cedo na bola, mande-a com a borda da raquete para o lado longe da raquete dele e use rebotes na lateral e efeito para que o primeiro palpite dele esteja errado. Os ralis longos ficam rápidos, então comece a se mexer assim que ele bater.",
     ],
     [
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Partidas com ajuda contam?",
-      "Não. Com o Me ensina ligado, o Hop mostra para onde ir e o jogo fica um pouco mais lento, então essas partidas são treino e ficam fora das suas vitórias e do ranking.",
+      "Não. Com o Me ensina ligado, o Hops mostra para onde ir e o jogo fica um pouco mais lento, então essas partidas são treino e ficam fora das suas vitórias e do ranking.",
     ],
   ],
   related: [

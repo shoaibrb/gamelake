@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jugando online, las cuentas se llevan solas. En GameLake juegas contra **Hop, la rana**: tu lago se ve con tus barcos, el lago de Hop está oculto, y cada tocado y cada agua se marcan automáticamente.",
+          text: "Jugando online, las cuentas se llevan solas. En GameLake juegas contra **Hops, la rana**: tu lago se ve con tus barcos, el lago de Hops está oculto, y cada tocado y cada agua se marcan automáticamente.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "En tu turno, **di una casilla** de la cuadrícula de tu rival (en GameLake, tócala).",
             "Tu rival responde **agua** si no hay nada o **tocado** si hay parte de un barco. Apunta el resultado: GameLake muestra un tocado con un marcador naranja y un agua con un aro blanco.",
             "Cuando todas las casillas de un barco han sido tocadas, el que defiende dice **hundido**. GameLake muestra el barco hundido en la cuadrícula.",
-            "En GameLake, **un tocado o un hundido te dan otro disparo**. Después de un agua, le toca a Hop disparar a tu lago.",
+            "En GameLake, **un tocado o un hundido te dan otro disparo**. Después de un agua, le toca a Hops disparar a tu lago.",
             "Disparas tú primero. Se sigue jugando hasta que se acaba una de las flotas.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "El lago de Hop a mitad de partida. Un barco hundido de 3 casillas va de B5 a D5, y las casillas de su alrededor están tachadas como vacías. Hay dos tocados uno encima de otro en I5 e I6, con las casillas de encima y de debajo, I4 e I7, marcadas como los siguientes disparos. Aros blancos marcan los agua en otros sitios.",
+          alt: "El lago de Hops a mitad de partida. Un barco hundido de 3 casillas va de B5 a D5, y las casillas de su alrededor están tachadas como vacías. Hay dos tocados uno encima de otro en I5 e I6, con las casillas de encima y de debajo, I4 e I7, marcadas como los siguientes disparos. Aros blancos marcan los agua en otros sitios.",
           caption:
             "A mitad de partida: un barco hundido (las casillas tachadas a su alrededor tienen que ser agua) y dos tocados en una columna. Dispara después a I4 o I7.",
         },
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Di cada disparo en voz alta con su letra y su número (\"C7\") y responde con sinceridad y enseguida. El juego solo funciona si los dos jugadores se fían de las respuestas, y esa es una de las ventajas de jugar online contra Hop: el ordenador no puede hacer trampas.",
+          text: "Di cada disparo en voz alta con su letra y su número (\"C7\") y responde con sinceridad y enseguida. El juego solo funciona si los dos jugadores se fían de las respuestas, y esa es una de las ventajas de jugar online contra Hops: el ordenador no puede hacer trampas.",
         },
       ],
     },
@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Los tres niveles de Hop también juegan distinto. En **Fácil** dispara al azar, pero remata los barcos que toca; en **Medio** busca en forma de tablero de ajedrez; en **Difícil** calcula dónde es más probable que quepan tus barcos.",
+          text: "Los tres niveles de Hops también juegan distinto. En **Fácil** dispara al azar, pero remata los barcos que toca; en **Medio** busca en forma de tablero de ajedrez; en **Difícil** calcula dónde es más probable que quepan tus barcos.",
         },
       ],
     },

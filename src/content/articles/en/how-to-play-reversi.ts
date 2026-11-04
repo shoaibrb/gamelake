@@ -54,7 +54,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play the green lily pads and go first, and Hop the frog plays the pink lotus flowers.",
+          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play the green lily pads and go first, and Hops the frog plays the pink lotus flowers.",
         },
         {
           type: "diagram",
@@ -209,7 +209,7 @@ const article: Article = {
             "**Tap a dot** to place your lily pad. The dots always show every legal move.",
             "**Easy, Medium or Hard.** Easy makes plenty of mistakes and often gives away corners, Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly.",
             "**2 players.** Pass the device between turns to play a friend.",
-            "**Teach me.** Press it for a hint: Hop marks a good move and explains why in plain words.",
+            "**Teach me.** Press it for a hint: Hops marks a good move and explains why in plain words.",
           ],
         },
       ],

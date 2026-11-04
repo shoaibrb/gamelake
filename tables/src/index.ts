@@ -3,7 +3,7 @@
  *
  * The Pages site reaches these through Durable Object bindings (TABLE, LOBBY) set on the Pages project;
  * see functions/rt/[[path]].ts. Players talk to their table over a WebSocket. The table runs the game
- * through its plug-in (./plugins), checks every move, keeps the clocks, plays Hop's seats and decides
+ * through its plug-in (./plugins), checks every move, keeps the clocks, plays Hops' seats and decides
  * who won, so nobody can fake a result from the browser.
  */
 import { DurableObject } from "cloudflare:workers";
@@ -33,7 +33,7 @@ export interface Env {
   DB?: D1Database;
 }
 
-/** How long Hop "thinks" before a move, so his turns are visible. */
+/** How long Hops "thinks" before a move, so his turns are visible. */
 const BOT_DELAY_MS = 900;
 
 type Player = {
@@ -44,7 +44,7 @@ type Player = {
   awaySince: number | null;
   /** Left the table for good. */
   gone?: boolean;
-  /** Hop plays this seat. */
+  /** Hops plays this seat. */
   bot?: boolean;
 };
 
@@ -248,8 +248,8 @@ export class Table extends DurableObject<Env> {
 
   private start(s: State) {
     const meta = metaOf(s.game);
-    // empty seats (a host starting a bigger table early) go to Hop
-    s.seats = s.seats.map((p, i) => p ?? { uid: `hop-${i}`, name: "Hop", hat: "none", level: 1, awaySince: null, bot: true });
+    // empty seats (a host starting a bigger table early) go to Hops
+    s.seats = s.seats.map((p, i) => p ?? { uid: `hop-${i}`, name: "Hops", hat: "none", level: 1, awaySince: null, bot: true });
     s.status = "playing";
     s.round++;
     s.winner = null;
@@ -312,7 +312,7 @@ export class Table extends DurableObject<Env> {
 
   /**
    * Online results go straight into the site's scores table (mode "online"), written here rather than
-   * by the browser, so they can't be faked. Only games between at least two people count; Hop's seats
+   * by the browser, so they can't be faked. Only games between at least two people count; Hops' seats
    * and players who'd left before the end are skipped.
    */
   private record(s: State, winner: number | "draw") {
@@ -334,7 +334,7 @@ export class Table extends DurableObject<Env> {
     this.ctx.waitUntil(db.batch(rows).then(() => undefined, () => undefined));
   }
 
-  /** Hop plays `seat`'s turn. Returns false if the plug-in has no move for him. */
+  /** Hops plays `seat`'s turn. Returns false if the plug-in has no move for him. */
   private botPlays(s: State, seat: number): boolean {
     const plug = this.turnPlugin(s);
     const m = plug.bot?.(s.g, seat, rand);
@@ -345,7 +345,7 @@ export class Table extends DurableObject<Env> {
     return true;
   }
 
-  /** A human seat dropped out of a game in progress: 2-player games end; bigger tables hand it to Hop. */
+  /** A human seat dropped out of a game in progress: 2-player games end; bigger tables hand it to Hops. */
   private seatLost(s: State, seat: number, reason: "left" | "timeout") {
     // score race: a player whose game is already over keeps their score; the others play on
     const r = s.race;
@@ -429,7 +429,7 @@ export class Table extends DurableObject<Env> {
         break;
       }
       case "start": {
-        // the host can start a bigger table early; Hop fills the empty seats
+        // the host can start a bigger table early; Hops fills the empty seats
         if (s.status !== "waiting" || seat !== s.seats.findIndex((p) => p && !p.bot)) return;
         // …once at least one friend has sat down
         if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
@@ -513,7 +513,7 @@ export class Table extends DurableObject<Env> {
     await this.webSocketClose(ws);
   }
 
-  /** One alarm covers the turn clock, Hop's moves, players who dropped out, race clocks and tidying up. */
+  /** One alarm covers the turn clock, Hops' moves, players who dropped out, race clocks and tidying up. */
   private async schedule() {
     const s = this.s;
     if (!s) return;
@@ -548,11 +548,11 @@ export class Table extends DurableObject<Env> {
           for (const i of acting) if (s.seats[i]?.bot && !this.botPlays(s, i)) this.finish(s, "draw", "draw");
           if (s.status === "playing") this.afterTurn(s);
         } else if (s.turnEnds && now >= s.turnEnds) {
-          // out of time: a 2-player game is lost; at a bigger table, or while placing, Hop moves for them
+          // out of time: a 2-player game is lost; at a bigger table, or while placing, Hops moves for them
           for (const i of acting) {
             if (s.status !== "playing") break;
             if ((s.size > 2 || turn === null) && this.botPlays(s, i)) {
-              // a turn of several moves (roll, then pick): Hop finishes it
+              // a turn of several moves (roll, then pick): Hops finishes it
               for (let k = 0; k < 4 && plug.midTurn?.(s.g) && plug.turn(s.g) === i && this.botPlays(s, i); k++);
               continue;
             }

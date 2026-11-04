@@ -1067,7 +1067,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.restore();
   }
 
-  // Hop's pointer: a little frog face bobbing over the hole to tap
+  // Hops' pointer: a little frog face bobbing over the hole to tap
   if (tip && tip.hole !== null && holes[tip.hole]) {
     const h = holes[tip.hole];
     const bob = f.reduced ? 0 : Math.sin(now / 140) * 8;

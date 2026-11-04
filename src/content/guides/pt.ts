@@ -17,7 +17,7 @@ const pt: GuideSet = {
         "Comece com uma palavra de cinco letras diferentes e comuns, como COLAR, CORAL ou TOCAR.",
         "No segundo palpite, teste letras novas em vez de repetir as que ficaram escuras.",
         "As vogais A, E e O aparecem em muitas palavras: descubra-as cedo.",
-        "Travou? Toque em Me ensina (Fácil e Médio) e o Hop explica o que você já sabe e sugere uma palavra que combina com todas as pistas.",
+        "Travou? Toque em Me ensina (Fácil e Médio) e o Hops explica o que você já sabe e sugere uma palavra que combina com todas as pistas.",
       ],
       faq: [
         ["É grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
@@ -28,24 +28,24 @@ const pt: GuideSet = {
     },
     battleship: {
       intro:
-        "Jogue Batalha Naval grátis online contra o sapo Hop: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Batalha Naval grátis online contra o sapo Hops: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você e o Hop escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
+        "Você e o Hops escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
         "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
-        "Toque num quadrado do lago do Hop para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
-        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hop atirar no seu lago.",
-        "Afunde todos os barcos do Hop antes que ele afunde os seus para vencer. O Fácil, o Médio e o Difícil definem o quanto o Hop mira com esperteza.",
+        "Toque num quadrado do lago do Hops para atirar. Um marcador laranja indica acerto, e um anel branco, água.",
+        "Se você acertar um barco (ou afundá-lo), atira de novo. Quando errar, é a vez do Hops atirar no seu lago.",
+        "Afunde todos os barcos do Hops antes que ele afunde os seus para vencer. O Fácil, o Médio e o Difícil definem o quanto o Hops mira com esperteza.",
       ],
       tips: [
         "Comece atirando num padrão de tabuleiro de xadrez: todo barco tem pelo menos dois quadrados, então basta atirar em um quadrado sim, outro não para encontrá-los.",
         "Depois de um acerto, atire nos quatro quadrados ao redor e, quando acertar o segundo, siga essa linha.",
         "Como os barcos nunca se encostam, os quadrados em volta de um barco afundado estão vazios. Não desperdice tiros ali.",
         "Na reta final, pense onde o maior barco que ainda está boiando caberia e mire ali.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir: vocês dois posicionam os barcos ao mesmo tempo e tocam em Pronto!; depois cada tiro tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir: vocês dois posicionam os barcos ao mesmo tempo e tocam em Pronto!; depois cada tiro tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Batalha Naval é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem baixar nada e sem criar conta."],
-        ["O Hop é esperto?", "No Fácil o Hop atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
+        ["O Hops é esperto?", "No Fácil o Hops atira ao acaso, mas termina de afundar os barcos que acerta. No Médio ele caça seus barcos seguindo um padrão. No Difícil ele calcula onde seus barcos têm mais chance de estar."],
         ["É o clássico jogo de afundar navios?", "Sim. É o clássico jogo naval de adivinhação que muita gente conhece, só que num lago tranquilo e com barquinhos de brinquedo."],
         ["Dá para jogar batalha naval online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
@@ -90,7 +90,7 @@ const pt: GuideSet = {
         "Quando uma linha tem todos os blocos, marque o resto com ✕. O ✕ automático faz isso por você.",
         "Marque com ✕ os quadrados que nenhum bloco alcança e os dois lados de um bloco já completo.",
         "Alterne entre linhas e colunas: cada quadrado pintado ou marcado dá novas pistas na outra direção.",
-        "Travou? Toque em Me ensina e o Hop mostra o próximo quadrado e o truque para descobri-lo.",
+        "Travou? Toque em Me ensina e o Hops mostra o próximo quadrado e o truque para descobri-lo.",
       ],
       faq: [
         ["O que é um nonograma?", "Nonograma é um quebra-cabeça lógico de desenho. As pistas de números em cada linha e coluna dizem quantos quadrados seguidos são pintados, e resolvendo tudo aparece um desenho em pixels. Também é chamado de hanjie ou picross."],
@@ -115,7 +115,7 @@ const pt: GuideSet = {
         "Antes de jogar, olhe as três peças e coloque primeiro a maior, enquanto ela ainda cabe.",
         "Construa junto às bordas e aos cantos, e evite deixar buracos soltos que só um bloquinho de 1 consegue preencher.",
         "Prepare duas linhas que somem juntas para fazer um combo, em vez de limpar uma de cada vez.",
-        "Sem ideia do que fazer? Toque em Me ensina e o Hop mostra um bom lugar e explica por quê.",
+        "Sem ideia do que fazer? Toque em Me ensina e o Hops mostra um bom lugar e explica por quê.",
       ],
       faq: [
         ["O Jogo de Blocos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
@@ -156,7 +156,7 @@ const pt: GuideSet = {
         "Nas sete colunas, monte em ordem decrescente alternando as cores: um 9 vermelho vai sobre um 10 preto. Dá para mover de uma vez uma sequência inteira de cartas viradas para cima.",
         "Só um Rei (ou uma sequência que comece com um Rei) pode ocupar uma coluna vazia.",
         "Toque no monte para virar cartas. No Fácil e no Diário você compra uma carta por vez; no Médio e no Difícil, três.",
-        "Toque numa carta para mandá-la automaticamente para o melhor lugar, ou arraste para onde quiser. O Desfazer está sempre à mão, e no Me ensina o Hop mostra uma boa jogada e explica por quê.",
+        "Toque numa carta para mandá-la automaticamente para o melhor lugar, ou arraste para onde quiser. O Desfazer está sempre à mão, e no Me ensina o Hops mostra uma boa jogada e explica por quê.",
       ],
       tips: [
         "Vire as cartas fechadas sempre que puder; geralmente são elas que travam o jogo.",
@@ -229,7 +229,7 @@ const pt: GuideSet = {
         "Comece pelas bordas da água aberta: um 1 encostado em uma única folha fechada quer dizer que ali tem um baiacu.",
         "Se um número já está com todos os baiacus marcados com bandeira, todas as outras folhas em volta dele são seguras.",
         "Fique de olho nos padrões 1-2-1 e 1-2-2-1 junto às paredes; eles sempre se resolvem do mesmo jeito.",
-        "Travou? Toque em Me ensina: o Hop destaca os números para olhar e as folhas que eles decidem, e explica o porquê, e a Boia salva você uma vez por partida.",
+        "Travou? Toque em Me ensina: o Hops destaca os números para olhar e as folhas que eles decidem, e explica o porquê, e a Boia salva você uma vez por partida.",
       ],
       faq: [
         ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
@@ -245,7 +245,7 @@ const pt: GuideSet = {
         "Preencha a grade 9×9 de modo que cada linha, cada coluna e cada caixa 3×3 tenha os números de 1 a 9, sem repetir nenhum.",
         "Toque num quadrado e depois num número para colocá-lo. No computador, dá para usar as setas e as teclas de 1 a 9.",
         "Ative as Notas para anotar os candidatos enquanto pensa.",
-        "Cada número errado custa uma vida, e você tem três. Travou? Toque em Me ensina: o Hop marca os números para olhar, ilumina o quadrado a preencher e explica o porquê, então você aprende o truque em vez de só receber a resposta.",
+        "Cada número errado custa uma vida, e você tem três. Travou? Toque em Me ensina: o Hops marca os números para olhar, ilumina o quadrado a preencher e explica o porquê, então você aprende o truque em vez de só receber a resposta.",
       ],
       tips: [
         "Primeiro, percorra as caixas procurando cada número de 1 a 9: esses únicos escondidos resolvem a maioria dos jogos no Fácil.",
@@ -332,7 +332,7 @@ const pt: GuideSet = {
         "Toque em um pote para pegá-lo e depois toque em outro para despejar nele.",
         "A água só cai sobre a mesma cor ou em um pote vazio. Todas as camadas da cor de cima são despejadas juntas, quantas couberem.",
         "Cada pote tem 4 camadas. Um pote cheio de uma só cor ganha uma tampa de vitória-régia e fica pronto.",
-        "Coloque cada cor no seu próprio pote para vencer. Menos despejos dão mais estrelas: iguale a melhor linha do Hop (o par) para ganhar três.",
+        "Coloque cada cor no seu próprio pote para vencer. Menos despejos dão mais estrelas: iguale a melhor linha do Hops (o par) para ganhar três.",
         "Fácil tem de 4 a 5 cores, Médio de 7 a 8 e Difícil de 10 a 12. Dá para desfazer alguns despejos e, no Fácil e no Médio, adicionar um pote vazio extra por fase. O desafio diário é igual para todos.",
       ],
       tips: [
@@ -340,7 +340,7 @@ const pt: GuideSet = {
         "Termine um pote sempre que puder: um pote cheio sai do seu caminho.",
         "Antes de despejar em um pote vazio, veja qual cor vai aparecer embaixo e garanta que ela tenha para onde ir.",
         "Não divida uma cor entre dois potes sem necessidade: juntar depois custa despejos.",
-        "Travou? Toque em Me ensina: o Hop calcula uma linha vencedora e explica o próximo despejo em palavras simples.",
+        "Travou? Toque em Me ensina: o Hops calcula uma linha vencedora e explica o próximo despejo em palavras simples.",
       ],
       faq: [
         ["Como se joga Water Sort?", "Toque em um pote e depois em outro para despejar a água do primeiro no segundo. A água só cai sobre a mesma cor ou em um pote vazio. Você vence quando cada cor está no seu próprio pote."],
@@ -373,22 +373,22 @@ const pt: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hop em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você é o X de bambu e o Hop joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
+        "Você é o X de bambu e o Hops joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
         "Se os nove quadrados forem preenchidos sem ninguém fazer três em linha, dá empate (deu velha).",
-        "Escolha Fácil, Médio ou Difícil contra o Hop, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
+        "Escolha Fácil, Médio ou Difícil contra o Hops, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
       ],
       tips: [
         "Pegue o centro na primeira jogada sempre que puder; ele faz parte de quatro linhas possíveis.",
         "Se não der para ficar com o centro, pegue um canto, não uma lateral.",
-        "Antes de buscar a sua linha, sempre confira se o Hop está prestes a fazer três em linha.",
-        "Arme um garfo: duas linhas que precisam de só mais uma marca cada. O Hop só consegue bloquear uma.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Antes de buscar a sua linha, sempre confira se o Hops está prestes a fazer três em linha.",
+        "Arme um garfo: duas linhas que precisam de só mais uma marca cada. O Hops só consegue bloquear uma.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 30 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
-        ["Dá para ganhar do Hop no Difícil?", "No Difícil o Hop joga perfeitamente, então o melhor resultado possível é empate. No Fácil e no Médio ele erra, e você pode aproveitar."],
+        ["Dá para ganhar do Hops no Difícil?", "No Difícil o Hops joga perfeitamente, então o melhor resultado possível é empate. No Fácil e no Médio ele erra, e você pode aproveitar."],
         ["Posso jogar com um amigo?", "Sim. Escolha 2 jogadores e revezem no mesmo celular ou computador."],
         ["O jogo da velha é grátis?", "Sim, é grátis no navegador, sem baixar nada."],
         ["Dá para jogar jogo da velha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
@@ -397,22 +397,22 @@ const pt: GuideSet = {
     },
     connect4: {
       intro:
-        "4 em Linha online grátis contra o sapo Hop ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "4 em Linha online grátis contra o sapo Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
-        "Você joga com as peças verdes e o Hop com as laranja. Cada um solta uma peça por vez.",
+        "Você joga com as peças verdes e o Hops com as laranja. Cada um solta uma peça por vez.",
         "Ligue quatro peças suas em linha, na horizontal, na vertical ou na diagonal, para vencer.",
         "Se o tabuleiro encher sem ninguém ligar quatro, dá empate. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho.",
       ],
       tips: [
         "Jogue na coluna do meio logo no começo; ela faz parte do maior número de linhas possíveis.",
-        "Antes de cada jogada, veja se o Hop pode vencer na próxima rodada e bloqueie.",
+        "Antes de cada jogada, veja se o Hops pode vencer na próxima rodada e bloqueie.",
         "Procure ameaças empilhadas: se você precisa da mesma coluna duas vezes, o adversário pode ser obrigado a entregar a segunda casa para você.",
         "Evite soltar uma peça logo abaixo de uma casa de que o adversário precisa.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
-        ["O Hop joga bem?", "No Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que é um desafio de verdade."],
+        ["O Hops joga bem?", "No Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que é um desafio de verdade."],
         ["Dá para jogar 4 em Linha com dois jogadores?", "Sim. Escolha 2 jogadores e passem o aparelho a cada vez."],
         ["É grátis?", "Sim. Jogue grátis no navegador do celular ou do computador, sem baixar nada."],
         ["Dá para jogar 4 em Linha online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
@@ -421,12 +421,12 @@ const pt: GuideSet = {
     },
     reversi: {
       intro:
-        "Jogue Reversi grátis online contra o sapo Hop ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hop, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Reversi grátis online contra o sapo Hops ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hop joga com as flores de lótus cor-de-rosa.",
-        "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hop entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
+        "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hops joga com as flores de lótus cor-de-rosa.",
+        "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hops entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
         "Todas as peças cercadas viram para a sua cor, em todas as direções ao mesmo tempo. Uma jogada pode virar várias linhas.",
-        "Se você não tiver jogada válida, passa a vez e o Hop joga de novo. A partida acaba quando ninguém pode jogar, geralmente com o tabuleiro cheio.",
+        "Se você não tiver jogada válida, passa a vez e o Hops joga de novo. A partida acaba quando ninguém pode jogar, geralmente com o tabuleiro cheio.",
         "Vence quem tiver mais peças no fim. Escolha Fácil, Médio ou Difícil, ou 2 jogadores no mesmo aparelho, e toque em Me ensina quando quiser uma dica.",
       ],
       tips: [
@@ -435,14 +435,14 @@ const pt: GuideSet = {
         "Não vire o máximo de peças no começo. Menos peças muitas vezes significa menos jogadas para o adversário, e ficar sem boas jogadas é como se perde.",
         "Conte as respostas do adversário antes de jogar: uma jogada que o deixa com só uma ou duas opções costuma ser forte.",
         "Cuidado com as bordas. Uma peça segura na borda é boa, mas uma que pode ser cercada dos dois lados é um presente.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Quais são as regras do Reversi?", "Dois jogadores colocam peças alternadamente num tabuleiro 8×8 que começa com quatro peças no centro. Cada jogada precisa cercar pelo menos uma linha reta de peças do adversário entre a peça nova e outra sua; as peças cercadas mudam para a sua cor. Se não puder jogar, você passa, e quando ninguém pode jogar vence quem tiver mais peças."],
         ["Como ganhar no Reversi?", "Pegue os cantos, fique longe das casas ao lado de cantos vazios e deixe o adversário com poucas jogadas boas. Ter muitas peças no meio da partida importa bem menos do que ter os cantos e as últimas boas jogadas."],
         ["Reversi é a mesma coisa que Othello?", "Othello é uma marca registrada do mesmo jogo. Aqui as regras são as padrão: o mesmo tabuleiro 8×8, as mesmas quatro peças iniciais e a mesma regra de virar."],
         ["O que acontece quando não dá para jogar no Reversi?", "Você passa a vez e o adversário joga de novo. Se nenhum dos dois puder jogar, a partida termina e as peças são contadas."],
-        ["O Hop joga bem?", "No Fácil ele erra bastante e costuma entregar cantos, no Médio pensa duas jogadas à frente e no Difícil cinco, jogando as últimas dez casas com perfeição."],
+        ["O Hops joga bem?", "No Fácil ele erra bastante e costuma entregar cantos, no Médio pensa duas jogadas à frente e no Difícil cinco, jogando as últimas dez casas com perfeição."],
         ["O Reversi é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
         ["Dá para jogar Reversi online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
@@ -450,7 +450,7 @@ const pt: GuideSet = {
     },
     chess: {
       intro:
-        "Jogue xadrez online grátis contra o Hop em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção. Você também pode jogar xadrez online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue xadrez online grátis contra o Hops em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção. Você também pode jogar xadrez online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você joga de brancas e começa. Toque numa peça para ver os lances possíveis e depois numa casa destacada para mover.",
         "Cada peça se move do seu jeito: o peão anda para a frente, o cavalo em L, o bispo na diagonal, a torre em linha reta, a dama em qualquer direção e o rei uma casa.",
@@ -463,10 +463,10 @@ const pt: GuideSet = {
         "Faça o roque nos primeiros dez lances para deixar o rei protegido.",
         "Antes de cada lance, pergunte a si mesmo o que o último lance do adversário está ameaçando.",
         "Na abertura, não mexa a mesma peça duas vezes sem um bom motivo.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada lance tem um relógio de 90 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada lance tem um relógio de 90 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
-        ["Dá para jogar xadrez contra o computador?", "Sim. O Hop joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],
+        ["Dá para jogar xadrez contra o computador?", "Sim. O Hops joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],
         ["Duas pessoas podem jogar no mesmo aparelho?", "Sim. Escolha 2 jogadores e o tabuleiro é compartilhado na mesma tela."],
         ["Este jogo de xadrez é grátis?", "Sim. É grátis no navegador, sem baixar nada e sem criar conta."],
         ["Dá para jogar xadrez online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
@@ -475,9 +475,9 @@ const pt: GuideSet = {
     },
     checkers: {
       intro:
-        "Jogue damas online grátis contra o Hop, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue damas online grátis contra o Hops, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você joga com as vitórias-régias verdes embaixo e começa; o Hop joga com os discos de madeira. As peças ficam só nas casas de água.",
+        "Você joga com as vitórias-régias verdes embaixo e começa; o Hops joga com os discos de madeira. As peças ficam só nas casas de água.",
         "Toque numa peça e depois numa casa brilhante, ou arraste. Uma pedra comum anda uma casa na diagonal para a frente.",
         "Pule na diagonal por cima de uma peça adversária até a casa vazia atrás dela para capturá-la. Se dá para capturar, é obrigatório, e você continua pulando enquanto puder. Peças que precisam capturar ganham um anel laranja tracejado.",
         "Chegou à última fila, a peça vira dama: ela anda e captura na diagonal para a frente e para trás, uma casa por vez.",
@@ -485,20 +485,20 @@ const pt: GuideSet = {
         "Vence quem captura todas as peças do outro ou o deixa sem lances. 40 lances de cada lado sem captura, ou a mesma posição três vezes, é empate.",
       ],
       tips: [
-        "Mantenha a última fila ocupada o máximo possível: assim o Hop não consegue fazer dama.",
+        "Mantenha a última fila ocupada o máximo possível: assim o Hops não consegue fazer dama.",
         "Peças nas bordas laterais não podem ser capturadas, são um porto seguro.",
         "Antes de mexer, veja se sua peça vai ficar com uma adversária na diagonal e uma casa vazia atrás.",
-        "Use a captura obrigatória: entregue uma peça para o Hop ter que comer e prepare uma captura dupla.",
+        "Use a captura obrigatória: entregue uma peça para o Hops ter que comer e prepare uma captura dupla.",
         "Se estiver na frente, troque peça por peça: com menos peças, sua vantagem pesa mais.",
-        "Travou? Toque em Me ensina e o Hop destaca um bom lance e explica o porquê.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Travou? Toque em Me ensina e o Hops destaca um bom lance e explica o porquê.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Quais são as regras do jogo de damas?", "Cada jogador começa com 12 peças nas casas escuras de um tabuleiro 8×8. As peças andam na diagonal e capturam pulando a peça adversária. A captura é obrigatória, vale capturar em sequência e a peça que chega ao fim vira dama, que anda para trás também. Vence quem deixa o outro sem peças ou sem lances."],
         ["A captura é obrigatória nas damas?", "Sim. Se puder capturar, você deve. Se houver várias capturas, você escolhe qual, mas precisa completar todos os saltos."],
         ["Qual a diferença para as damas brasileiras?", "Aqui jogamos as regras clássicas inglesas 8×8: as pedras só capturam para a frente, a dama anda uma casa por vez e não é obrigatório escolher a maior captura. Nas damas brasileiras a dama voa e a pedra captura para trás."],
         ["Como ganhar no jogo de damas?", "Capture todas as peças do adversário ou bloqueie-as. Proteja sua última fila, evite buracos que permitam capturas duplas e tente fazer dama cedo."],
-        ["Dá para jogar damas contra o computador?", "Sim. O Hop joga no Fácil, Médio e Difícil. O Fácil é ótimo para aprender e o Difícil pensa muitos lances à frente."],
+        ["Dá para jogar damas contra o computador?", "Sim. O Hops joga no Fácil, Médio e Difícil. O Fácil é ótimo para aprender e o Difícil pensa muitos lances à frente."],
         ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores e revezem no mesmo celular, tablet ou computador."],
         ["É grátis?", "Sim. É grátis no navegador, sem download e sem cadastro."],
         ["Dá para jogar damas online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
@@ -533,7 +533,7 @@ const pt: GuideSet = {
     },
     ludo: {
       intro:
-        "Jogue Ludo grátis online contra o sapo Hop e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
+        "Jogue Ludo grátis online contra o sapo Hops e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
         "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
@@ -546,15 +546,15 @@ const pt: GuideSet = {
         "Não pare de uma a seis casas à frente de um rival: é exatamente aí que ele pode cair em cima de você. Estrelas e casas de saída são seguras.",
         "Capturar uma peça que já andou muito é o que mais atrasa o rival.",
         "Na sua reta final ninguém pode pegar você, então apresse as peças em perigo e deixe as seguras esperarem.",
-        "Ligue o \"Me ensina\" e o Hop mostra uma boa jogada a cada vez e explica por quê.",
-        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo, escolha 2, 3 ou 4 jogadores e envie o link. Quando pelo menos um amigo tiver entrado, você pode tocar em Começar já com o Hop e o Hop ocupa os lugares vazios. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar. Cada vez tem um relógio de 20 segundos.",
+        "Ligue o \"Me ensina\" e o Hops mostra uma boa jogada a cada vez e explica por quê.",
+        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo, escolha 2, 3 ou 4 jogadores e envie o link. Quando pelo menos um amigo tiver entrado, você pode tocar em Começar já com o Hops e o Hops ocupa os lugares vazios. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar. Cada vez tem um relógio de 20 segundos.",
       ],
       faq: [
         ["Como se tira uma peça no Ludo?", "É preciso tirar 6. A peça vai para a sua casa de saída e, como saiu 6, você joga de novo."],
         ["O que acontece se eu tirar três 6 seguidos?", "Sua vez acaba na hora e o terceiro 6 não é jogado. O próximo jogador joga o dado."],
         ["Dá para capturar numa estrela?", "Não. Estrelas e casas de saída coloridas são seguras: ali ninguém é capturado e peças de cores diferentes podem dividir a casa."],
         ["Precisa do número exato para terminar?", "Sim. A peça só entra em casa com o número certo. Se o dado for maior, mova outra peça."],
-        ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hop, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
+        ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hops, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
         ["O Ludo é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Se você sair no meio, a partida fica salva."],
         ["Dá para jogar Ludo online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. Cabem até quatro pessoas numa mesa. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
@@ -562,22 +562,22 @@ const pt: GuideSet = {
     },
     dominoes: {
       intro:
-        "Jogue dominó online grátis contra o Hop, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download. Você também pode jogar dominó online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue dominó online grátis contra o Hops, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download. Você também pode jogar dominó online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você e o Hop recebem 7 peças de um jogo de 28 (duplo seis). O resto fica virado para baixo no monte.",
+        "Você e o Hops recebem 7 peças de um jogo de 28 (duplo seis). O resto fica virado para baixo no monte.",
         "Começa quem tiver a carroça mais alta (6-6, depois 5-5…). Se ninguém tiver carroça, começa a peça mais pesada.",
         "Na sua vez, jogue uma peça cujo número combine com uma das duas pontas. As peças que podem ser jogadas sobem: toque numa ou arraste até uma ponta. Se encaixar nas duas, toque na ponta que quiser.",
         "Nenhuma encaixa? Toque no monte e compre até uma servir. Com o monte vazio, você passa. Nas regras de bloqueio não se compra: você simplesmente passa.",
-        "Bata (jogue todas as peças) para ganhar a rodada e marcar os pontos que sobraram na mão do Hop. Se ninguém puder jogar, o jogo tranca e ganha a mão com menos pontos. Vence quem chegar a 100 pontos (50 no Fácil).",
+        "Bata (jogue todas as peças) para ganhar a rodada e marcar os pontos que sobraram na mão do Hops. Se ninguém puder jogar, o jogo tranca e ganha a mão com menos pontos. Vence quem chegar a 100 pontos (50 no Fácil).",
       ],
       tips: [
-        "Livre-se cedo das peças pesadas como 6-6 e 6-5: se o Hop bater, todos os seus pontos vão para ele.",
+        "Livre-se cedo das peças pesadas como 6-6 e 6-5: se o Hops bater, todos os seus pontos vão para ele.",
         "Jogue as carroças cedo também: elas só combinam com um número e são as que mais encalham.",
-        "Guarde números variados na mão para responder a qualquer ponta que o Hop deixar.",
+        "Guarde números variados na mão para responder a qualquer ponta que o Hops deixar.",
         "Se tiver várias peças do mesmo número, deixe esse número na ponta: você continua tendo resposta.",
-        "Repare quando o Hop compra ou passa: ele não tem nenhum dos números das pontas. Deixe esses números abertos para ele comprar de novo.",
-        "Travou? Toque em Me ensina: o Hop destaca uma boa peça e explica o porquê.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hop senta no lugar.",
+        "Repare quando o Hops compra ou passa: ele não tem nenhum dos números das pontas. Deixe esses números abertos para ele comprar de novo.",
+        "Travou? Toque em Me ensina: o Hops destaca uma boa peça e explica o porquê.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir e cada jogada tem um relógio de 45 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Como se joga dominó?", "Cada jogador pega 7 peças. Começa a carroça mais alta e depois cada um, na sua vez, encaixa uma peça cujo número combine com uma ponta. Se não puder jogar, compra do monte (ou passa se ele acabou). Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do adversário."],
@@ -593,9 +593,9 @@ const pt: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rochas Espaciais é um jogo de nave grátis: pilote a pequena nave de vitória-régia do Hop por um céu estrelado sobre a lagoa e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
+        "Rochas Espaciais é um jogo de nave grátis: pilote a pequena nave de vitória-régia do Hops por um céu estrelado sobre a lagoa e quebre as rochas antes que elas batam em você. As rochas grandes se partem em médias, as médias em pequenas, e discos voadores aparecem para atirar de volta. Jogue no celular ou no computador, encare a onda diária ou dispute online com um amigo.",
       howTo: [
-        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e o Hop vira e atira sozinho) ou Controle (girar e voar à esquerda, Atirar à direita).",
+        "Gire com as setas para a esquerda e para a direita (ou A e D), voe com a seta para cima (ou W) e atire com Espaço. No celular, escolha Mirar (toque no céu onde quer atirar e o Hops vira e atira sozinho) ou Controle (girar e voar à esquerda, Atirar à direita).",
         "A nave continua deslizando quando você solta Voar, como no espaço. Para frear, vire e voe para o outro lado.",
         "Tudo dá a volta: saia por uma borda e você volta pela borda oposta. As rochas e os tiros também.",
         "Rochas grandes valem 20 pontos e se partem em duas, as médias 50 e as pequenas 100. Um disco grande vale 200 e um pequeno 1.000.",
@@ -606,7 +606,7 @@ const pt: GuideSet = {
         "Quebre as rochas grandes uma de cada vez. Quebrar tudo de uma vez enche o céu de pedacinhos rápidos.",
         "Atire nos discos assim que aparecerem. Eles atiram de volta, e o pequeno mira em você.",
         "Seus tiros também atravessam as bordas, então dá para acertar uma rocha do outro lado do céu.",
-        "Travou? Ligue o Me ensina: o Hop marca a rocha para vigiar e desenha uma linha pontilhada até onde o tiro deve ir. Partidas com ajuda são treino e não valem recorde.",
+        "Travou? Ligue o Me ensina: o Hops marca a rocha para vigiar e desenha uma linha pontilhada até onde o tiro deve ir. Partidas com ajuda são treino e não valem recorde.",
         "Para disputar online com alguém, abra a aba Corrida. Vocês recebem as mesmas rochas por 3 minutos e vence a maior pontuação.",
       ],
       faq: [
@@ -634,7 +634,7 @@ const pt: GuideSet = {
         "Com água por perto, jogue seguro no meio. Duas tacadas valem mais que um tchibum e uma penalidade.",
         "Veja o tronco ou o moinho dar uma volta antes de tacar e vá logo depois que ele passar.",
         "Subida pede mais força do que parece; descida, bem menos.",
-        "Travou? Toque em Me ensina: o Hop desenha uma boa linha com a força certa e explica por que funciona.",
+        "Travou? Toque em Me ensina: o Hops desenha uma boa linha com a força certa e explica por que funciona.",
       ],
       faq: [
         ["Como se joga mini golf?", "Leve a bola do ponto de saída até o buraco com o menor número de tacadas. Cada buraco tem um par, o resultado esperado de um bom jogador. Depois de nove buracos, vence o menor total."],
@@ -662,7 +662,7 @@ const pt: GuideSet = {
         "O combo cresce enquanto a pérola quebra blocos sem tocar no tronco: a cada três blocos o multiplicador sobe, até ×5.",
         "Não corra atrás de todas as bolhas. Olhe primeiro para a pérola e só pegue um poder quando ela estiver lá em cima.",
         "O tronco grudento segura a pérola para você mirar: mova o tronco e solte o dedo para lançá-la onde quiser.",
-        "Aprendendo? Toque em Me ensina: o Hop desenha onde a pérola vai cair, um tronco transparente onde pegá-la e a linha até o bloco que ela vai acertar. A pérola fica um pouco mais lenta e partidas com ajuda são treino, então não entram no ranking.",
+        "Aprendendo? Toque em Me ensina: o Hops desenha onde a pérola vai cair, um tronco transparente onde pegá-la e a linha até o bloco que ela vai acertar. A pérola fica um pouco mais lenta e partidas com ajuda são treino, então não entram no ranking.",
         "Ative o Visual clássico para ver uma tela retrô de fliperama com fileiras de blocos coloridos, uma raquete reta e uma bola quadrada.",
       ],
       faq: [
@@ -681,11 +681,11 @@ const pt: GuideSet = {
         "Lance a bola com o lançador: arraste para baixo na mesa e solte (ou segure Espaço e solte). Quanto mais puxar, mais forte ela sai.",
         "Toque na metade esquerda ou direita da mesa para levantar aquele flipper; segure para mantê-lo erguido. No teclado use ← e → (ou Z e M).",
         "Marque pontos nos bumpers de lótus, nos estilingues e nos alvos. Passe pelas três pistas do topo para subir o multiplicador, até ×5.",
-        "Acerte os alvos H, O e P para acender o multibola e coloque a bola no tronco do Hop. Entram mais duas bolas e o tronco paga um jackpot.",
+        "Acerte os alvos H, O e P para acender o multibola e coloque a bola no tronco do Hops. Entram mais duas bolas e o tronco paga um jackpot.",
         "Se a bola cair entre os flippers ou pelas laterais, ela se perde. Você tem 3 bolas (5 no Fácil); o jogo acaba quando a última cai.",
       ],
       tips: [
-        "Novo no pinball? Toque em Me ensina: o Hop marca o próximo alvo, põe um ponto verde no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
+        "Novo no pinball? Toque em Me ensina: o Hops marca o próximo alvo, põe um ponto verde no flipper e avisa quando bater. Jogos com ajuda são treino e não contam para o recorde.",
         "Segure um flipper erguido para prender a bola e pará-la. Assim dá para mirar com calma.",
         "O ponto do flipper decide o tiro: perto da base a bola sobe quase reta, perto da ponta ela cruza a mesa.",
         "Não levante os dois flippers juntos por hábito: isso abre um buraco no meio.",
@@ -696,7 +696,7 @@ const pt: GuideSet = {
       faq: [
         ["Como se joga pinball?", "Lance a bola com o lançador e mantenha-a em jogo com os dois flippers de baixo. Cada bumper, alvo e pista que ela toca vale pontos. Se a bola passar pelos flippers ela se perde, e quando a última cai o jogo acaba. Vence a maior pontuação."],
         ["Como controlo os flippers no celular?", "Toque e segure a metade esquerda da mesa para o flipper esquerdo e a direita para o direito. Dá para usar os dois polegares. Para lançar, arraste para baixo e solte, ou toque na pista de saída à direita."],
-        ["O que é multibola?", "Acenda H-O-P acertando os três alvos da esquerda e coloque a bola no tronco do Hop. Saem mais duas bolas e, enquanto houver mais de uma, o tronco paga um jackpot de 5.000 pontos (vezes o multiplicador)."],
+        ["O que é multibola?", "Acenda H-O-P acertando os três alvos da esquerda e coloque a bola no tronco do Hops. Saem mais duas bolas e, enquanto houver mais de uma, o tronco paga um jackpot de 5.000 pontos (vezes o multiplicador)."],
         ["O que é um tiro de habilidade?", "Uma das pistas do topo pisca enquanto a bola está no lançador. Lance com a força certa para a bola passar por ela e ganhe 3.000 pontos."],
         ["Esse pinball é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
         ["Posso jogar pinball online contra alguém?", "Sim. Escolha Corrida para uma disputa de pontos de 3 minutos: vocês dois têm a mesma mesa e a mesma sorte, e vence a maior pontuação. Envie um link para jogar com um amigo."],
@@ -718,7 +718,7 @@ const pt: GuideSet = {
         "Pegue sempre a toupeira dourada primeiro: ela vale cinco toupeiras marrons, e mais com combo.",
         "Quando aparecer algo verde, olhe antes de tocar. A tartaruga é mais larga que uma toupeira e usa uma touca azul.",
         "O combo vale mais que qualquer toupeira sozinha: com combo de 20, cada toupeira vale 40 pontos.",
-        "Com dificuldade? Ligue o Me ensina: o Hop aponta a próxima toupeira antes de ela sair, avisa da tartaruga e deixa a rodada um pouco mais lenta. Rodadas com ajuda são treino e não contam como recorde.",
+        "Com dificuldade? Ligue o Me ensina: o Hops aponta a próxima toupeira antes de ela sair, avisa da tartaruga e deixa a rodada um pouco mais lenta. Rodadas com ajuda são treino e não contam como recorde.",
       ],
       faq: [
         ["Como se joga Acerte a Toupeira (whack a mole)?", "As toupeiras saem dos buracos por um instante e você acerta elas antes que se escondam. Cada toupeira acertada soma pontos. No GameLake a rodada dura 60 segundos, as toupeiras douradas valem 50 pontos, as marrons 10, e acertar a tartaruga tira 25."],
@@ -732,21 +732,21 @@ const pt: GuideSet = {
     },
     airhockey: {
       intro:
-        "Jogue Air Hockey grátis online: deslize sua vitória-régia por uma mesa de lago cristalina e acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence. Hop no Fácil, Médio e Difícil, 2 jogadores no mesmo celular ou computador, um modo Me ensina e um Visual clássico retrô. Sem download, feito para o celular.",
+        "Jogue Air Hockey grátis online: deslize sua vitória-régia por uma mesa de lago cristalina e acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence. Hops no Fácil, Médio e Difícil, 2 jogadores no mesmo celular ou computador, um modo Me ensina e um Visual clássico retrô. Sem download, feito para o celular.",
       howTo: [
         "Arraste sua vitória-régia na sua metade da mesa (a de baixo no celular, a esquerda no computador). Com mouse, é só mover; também dá para usar W A S D ou as setas.",
-        "Acerte a pérola no gol do Hop, a abertura do outro lado da mesa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
+        "Acerte a pérola no gol do Hops, a abertura do outro lado da mesa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
         "Bata atravessando a pérola em vez de só encostar: a velocidade da vitória-régia passa para a pérola, então um golpe rápido dá um chute rápido.",
         "Proteja o seu gol entre os chutes. Fique na linha entre a pérola e o meio do seu gol, um pouco à frente.",
         "Cada gol vale um ponto, e quem sofreu o gol saca em seguida. Quem fizer 7 gols primeiro vence a partida.",
       ],
       tips: [
         "Tabelas vencem um goleiro parado no meio: mire numa borda lateral e a pérola entra num ângulo difícil de defender.",
-        "Não persiga a pérola até o lado do Hop. Bata e volte logo para a frente do seu gol.",
+        "Não persiga a pérola até o lado do Hops. Bata e volte logo para a frente do seu gol.",
         "Nunca empurre a pérola pela frente na direção do seu próprio gol. Se ela estiver atrás da vitória-régia, dê a volta primeiro.",
-        "Uma pérola lenta do seu lado é um chute livre: fique atrás dela, mire no lado do gol que o Hop não cobre e bata.",
-        "No Fácil, o Hop não consegue ler tabelas. No Difícil consegue, então misture chutes retos e tabelas para confundi-lo.",
-        "Aprendendo? Toque em Me ensina: o Hop marca onde ficar ou qual chute dar, com uma linha pontilhada para a pérola e uma frase explicando o porquê. A pérola fica um pouco mais lenta e as partidas com ajuda são treino, então não contam no seu histórico.",
+        "Uma pérola lenta do seu lado é um chute livre: fique atrás dela, mire no lado do gol que o Hops não cobre e bata.",
+        "No Fácil, o Hops não consegue ler tabelas. No Difícil consegue, então misture chutes retos e tabelas para confundi-lo.",
+        "Aprendendo? Toque em Me ensina: o Hops marca onde ficar ou qual chute dar, com uma linha pontilhada para a pérola e uma frase explicando o porquê. A pérola fica um pouco mais lenta e as partidas com ajuda são treino, então não contam no seu histórico.",
         "Ative o Visual clássico para jogar numa mesa de fliperama branca com furinhos de ar, rebatedores vermelho e azul e placar de LED.",
       ],
       faq: [
@@ -755,7 +755,7 @@ const pt: GuideSet = {
         ["Como ganhar no air hockey?", "Primeiro defenda: mantenha o rebatedor entre o disco e o meio do seu gol. Depois ataque com tabelas nas bordas e chutes retos e rápidos no lado do gol que o adversário não cobre."],
         ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores. No celular, um jogador fica com a metade de baixo e o outro com a de cima. No computador, o jogador 1 usa o mouse ou W A S D e o jogador 2 as setas."],
         ["O Air Hockey é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
-        ["Tem versão para crianças?", "Sim. No Fácil, o Hop é lento e costuma chegar atrasado, então as crianças conseguem ganhar, e o Me ensina mostra onde ficar e onde chutar."],
+        ["Tem versão para crianças?", "Sim. No Fácil, o Hops é lento e costuma chegar atrasado, então as crianças conseguem ganhar, e o Me ensina mostra onde ficar e onde chutar."],
       ],
     },
     dinorun: {
@@ -773,7 +773,7 @@ const pt: GuideSet = {
         "Toque rápido para juncos e pedras; segure para troncos compridos. O pulo segurado fica mais tempo no ar e também passa dois obstáculos.",
         "Só abaixe para libélulas na altura da cabeça. Uma libélula baixa se pula como uma pedra, e uma alta pode ser ignorada.",
         "Não pule cedo demais: quem pula antes da hora cai em cima do obstáculo, mas um pulo rápido funciona até o último instante. E um pulo apertado logo antes de pousar acontece assim que o pé toca o chão.",
-        "Ligue o Me ensina para treinar: o Hop marca o próximo obstáculo e grita \"pule\" ou \"abaixe\" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.",
+        "Ligue o Me ensina para treinar: o Hops marca o próximo obstáculo e grita \"pule\" ou \"abaixe\" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.",
       ],
       faq: [
         ["Como jogar o jogo do dinossauro?", "Toque ou aperte Espaço para pular e deslize para baixo ou aperte ↓ para abaixar. Pule juncos, pedras e troncos, abaixe sob as libélulas e continue correndo o máximo que puder. Quanto mais longe, maior a pontuação."],
@@ -786,21 +786,21 @@ const pt: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jogue ping pong grátis online contra o sapo Hop numa mesa que flutua na lagoa. Mova a raquete, dê ângulo com a borda, deslize para dar efeito e vença o rali enquanto a bola acelera. Ganha quem fizer 11 pontos com dois de vantagem. Escolha Fácil, Médio ou Difícil, jogue em 2 no mesmo celular ou teclado, ou jogue online com um amigo em tempo real.",
+        "Jogue ping pong grátis online contra o sapo Hops numa mesa que flutua na lagoa. Mova a raquete, dê ângulo com a borda, deslize para dar efeito e vença o rali enquanto a bola acelera. Ganha quem fizer 11 pontos com dois de vantagem. Escolha Fácil, Médio ou Difícil, jogue em 2 no mesmo celular ou teclado, ou jogue online com um amigo em tempo real.",
       howTo: [
         "Arraste em qualquer lugar da mesa para mover a raquete. No computador, use o mouse, W/S ou as setas.",
-        "Rebata a bola para passar pela raquete do Hop. O ponto onde ela bate na raquete define o ângulo: o meio manda reto, as bordas mandam para os lados.",
+        "Rebata a bola para passar pela raquete do Hops. O ponto onde ela bate na raquete define o ângulo: o meio manda reto, as bordas mandam para os lados.",
         "Mexa a raquete ao bater para dar efeito: a bola faz curva no caminho. O rali fica mais rápido a cada batida.",
         "Se a bola passa de uma raquete, o outro jogador ganha o ponto. O saque troca a cada dois pontos e, a partir de 10–10, a cada ponto.",
         "Ganha quem fizer 11 pontos, mas é preciso ter dois de vantagem. Escolha Fácil, Médio ou Difícil, 2 jogadores num aparelho, ou Online.",
       ],
       tips: [
         "Olhe as bordas laterais: a bola rebate com o mesmo ângulo, então vá para onde ela vai voltar, não para onde aponta agora.",
-        "Use as bordas da raquete. Uma bola com muito ângulo é bem mais difícil para o Hop alcançar do que uma devolvida pelo meio.",
-        "Mire longe do Hop. Se a raquete dele está à esquerda, mande a bola para o lado direito da mesa.",
+        "Use as bordas da raquete. Uma bola com muito ângulo é bem mais difícil para o Hops alcançar do que uma devolvida pelo meio.",
+        "Mire longe do Hops. Se a raquete dele está à esquerda, mande a bola para o lado direito da mesa.",
         "Depois de cada batida, volte para o meio. De lá você alcança os dois lados.",
-        "Nos ralis longos a bola não para de acelerar, então comece a se mexer assim que o Hop bater.",
-        "Aprendendo? Toque em Me ensina: o Hop desenha o caminho da bola, um ponto brilhando onde ela vai chegar e uma raquete fantasma onde a sua deve ficar, com uma frase explicando por quê. O jogo fica um pouco mais lento e as partidas com ajuda são treino: não contam como vitória.",
+        "Nos ralis longos a bola não para de acelerar, então comece a se mexer assim que o Hops bater.",
+        "Aprendendo? Toque em Me ensina: o Hops desenha o caminho da bola, um ponto brilhando onde ela vai chegar e uma raquete fantasma onde a sua deve ficar, com uma frase explicando por quê. O jogo fica um pouco mais lento e as partidas com ajuda são treino: não contam como vitória.",
         "Ligue o Visual clássico para uma tela de fliperama em preto e branco, com raquetes retas, bola quadrada e números de pixel.",
       ],
       faq: [
@@ -808,13 +808,13 @@ const pt: GuideSet = {
         ["Como dar efeito na bola?", "Mexa a raquete para o lado no momento em que ela bate na bola. Quanto mais rápido o movimento, mais a bola faz curva."],
         ["Dá para jogar em dois no mesmo aparelho?", "Sim. Escolha 2 jogadores: no celular, o jogador 1 arrasta na metade de baixo e o jogador 2 na de cima. No computador a mesa fica de lado e o jogador 1 usa W e S, o jogador 2 as setas."],
         ["Posso jogar ping pong online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link. Vocês jogam ao mesmo tempo, cada um na sua tela; a mesa marca os pontos e julga cada batida, então é justo mesmo numa conexão mais lenta. A Partida rápida encontra um adversário aleatório."],
-        ["O Hop é difícil?", "No Fácil o Hop é lento e erra a bola com frequência, bom para começar. O Médio é um jogo equilibrado, e no Difícil ele reage rápido, mira longe de você e usa efeito."],
+        ["O Hops é difícil?", "No Fácil o Hops é lento e erra a bola com frequência, bom para começar. O Médio é um jogo equilibrado, e no Difícil ele reage rápido, mira longe de você e usa efeito."],
         ["Este jogo de ping pong é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
     mancala: {
       intro:
-        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o sapo Hop no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
+        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o sapo Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
       howTo: [
         "O tabuleiro tem duas fileiras de seis covas com quatro pedras em cada e um depósito em cada ponta. Suas covas são a fileira de baixo e seu depósito é o da direita.",
         "Toque numa das suas covas para pegar todas as pedras dela. Elas são semeadas uma a uma nas covas seguintes: para a direita na sua fileira, no seu depósito e depois pela fileira de cima. O depósito do adversário é pulado.",
@@ -828,7 +828,7 @@ const pt: GuideSet = {
         "Fique de olho nas suas covas vazias. Uma cova vazia com uma cova cheia na frente é uma captura esperando por você, e o mesmo vale para o adversário.",
         "Não deixe um montão de frente para uma cova vazia do adversário. Mova as pedras ou coloque uma pedra na cova vazia dele para bloquear a captura.",
         "Guarde algumas pedras do seu lado no fim. Quando uma fileira esvazia, as pedras restantes vão para o dono, então uma fileira cheia no final vale pontos.",
-        "Travou? Toque em Me ensina: o Hop acende a melhor cova e explica o porquê, seja jogada extra, captura ou uma cova para proteger. Partidas com ajuda contam como treino.",
+        "Travou? Toque em Me ensina: o Hops acende a melhor cova e explica o porquê, seja jogada extra, captura ou uma cova para proteger. Partidas com ajuda contam como treino.",
         "Ative o visual clássico para jogar num tabuleiro de madeira escura com pedras de vidro.",
       ],
       faq: [
@@ -836,9 +836,9 @@ const pt: GuideSet = {
         ["Como ganhar no Mancala?", "Encadeie jogadas extras com as covas que terminam exatamente no seu depósito, prepare capturas com as suas covas vazias e proteja seus montes das covas vazias do adversário. O botão Me ensina mostra a melhor jogada e o motivo."],
         ["O que acontece quando a última pedra cai numa cova vazia?", "Se a cova for sua e a da frente tiver pedras, você captura essas pedras e a sua para o depósito. Se a da frente estiver vazia, ou se a cova vazia for do adversário, nada acontece e sua vez termina."],
         ["Quais são as regras deste Mancala?", "As regras comuns do Kalah: 6 covas por lado, 4 pedras em cada, jogada extra ao terminar no seu depósito, capturas a partir das suas covas vazias e, no fim, as pedras que sobram vão para o depósito do dono."],
-        ["O que é o desafio diário de Mancala?", "Todo dia todos recebem a mesma posição de final de jogo. Você começa e o Hop joga perfeitamente, mas sempre existe um jeito de vencer. Resolva para manter sua sequência diária; tente quantas vezes quiser."],
-        ["Posso jogar Mancala online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link. Seu amigo abre e a partida começa; a mesa confere cada jogada. A partida rápida encontra um adversário aleatório e, se ninguém aparecer em 20 segundos, o Hop ocupa o lugar."],
-        ["Qual é a força do Hop?", "No fácil o Hop escolhe muitas vezes uma cova ao acaso, ótimo para crianças. No médio ele olha três jogadas à frente e no difícil cerca de onze."],
+        ["O que é o desafio diário de Mancala?", "Todo dia todos recebem a mesma posição de final de jogo. Você começa e o Hops joga perfeitamente, mas sempre existe um jeito de vencer. Resolva para manter sua sequência diária; tente quantas vezes quiser."],
+        ["Posso jogar Mancala online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link. Seu amigo abre e a partida começa; a mesa confere cada jogada. A partida rápida encontra um adversário aleatório e, se ninguém aparecer em 20 segundos, o Hops ocupa o lugar."],
+        ["Qual é a força do Hops?", "No fácil o Hops escolhe muitas vezes uma cova ao acaso, ótimo para crianças. No médio ele olha três jogadas à frente e no difícil cerca de onze."],
         ["O Mancala é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },

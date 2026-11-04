@@ -31,7 +31,7 @@ const article: Article = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hop is about to shoot from the right. A dashed line runs from the middle of your goal to the pearl, and your lily pad waits on that line, a little in front of your goal.",
+          alt: "Hops is about to shoot from the right. A dashed line runs from the middle of your goal to the pearl, and your lily pad waits on that line, a little in front of your goal.",
           caption:
             "As the puck moves, slide so you stay on the line between it and the middle of your goal.",
         },
@@ -76,9 +76,9 @@ const article: Article = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "Hop guards the right side of his goal. A dotted lime line runs straight from the pearl on your side into the left part of Hop's goal.",
+          alt: "Hops guards the right side of his goal. A dotted lime line runs straight from the pearl on your side into the left part of Hops' goal.",
           caption:
-            "Traced with the game's physics: Hop is on the right, so a straight shot to the left side goes in.",
+            "Traced with the game's physics: Hops is on the right, so a straight shot to the left side goes in.",
         },
       ],
     },
@@ -105,7 +105,7 @@ const article: Article = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hop blocks the middle of his goal. A dashed cream line runs from the pearl to a copy of the goal drawn beyond the right rail. The dotted lime path of the pearl hits the right rail halfway up the table and bounces into Hop's real goal, past his lily pad.",
+          alt: "Hops blocks the middle of his goal. A dashed cream line runs from the pearl to a copy of the goal drawn beyond the right rail. The dotted lime path of the pearl hits the right rail halfway up the table and bounces into Hops' real goal, past his lily pad.",
           caption:
             "Aim at the goal's mirror image beyond the rail: the bounce takes the puck into the real goal (traced with the game's physics).",
         },
@@ -129,15 +129,15 @@ const article: Article = {
       ],
     },
     {
-      heading: "6. Practise against Hop",
+      heading: "6. Practise against Hops",
       blocks: [
         {
           type: "p",
-          text: "[GameLake's Air Hockey](/games/air-hockey/) is a good place to practise these habits. Hop plays differently on each level:",
+          text: "[GameLake's Air Hockey](/games/air-hockey/) is a good place to practise these habits. Hops plays differently on each level:",
         },
         {
           type: "table",
-          head: ["Level", "How Hop plays", "What beats him"],
+          head: ["Level", "How Hops plays", "What beats him"],
           rows: [
             [
               "Easy",
@@ -156,11 +156,11 @@ const article: Article = {
             ],
           ],
           caption:
-            "How Hop the frog plays on each level of GameLake's Air Hockey.",
+            "How Hops the frog plays on each level of GameLake's Air Hockey.",
         },
         {
           type: "p",
-          text: "Switch on **Teach me** and Hop shows you, as you play, where to stand and which shot to take, straight or off a rail, with a dotted line for the pearl and a sentence saying why. The game slows down a little while he teaches, and coached matches are practice, so they don't count for your record.",
+          text: "Switch on **Teach me** and Hops shows you, as you play, where to stand and which shot to take, straight or off a rail, with a dotted line for the pearl and a sentence saying why. The game slows down a little while he teaches, and coached matches are practice, so they don't count for your record.",
         },
       ],
     },

@@ -224,7 +224,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The idea will be familiar if you've played Block Blast or other block-drop games: place shapes, fill lines, clear space. GameLake's version uses a 9×9 board where the 3×3 squares count as lines too. If you're ever unsure where to go, tap **Teach me**: Hop highlights a spot and explains why it's good, whether it clears a line, brings one close to clearing, or tucks a big piece in while there's still room.",
+          text: "The idea will be familiar if you've played Block Blast or other block-drop games: place shapes, fill lines, clear space. GameLake's version uses a 9×9 board where the 3×3 squares count as lines too. If you're ever unsure where to go, tap **Teach me**: Hops highlights a spot and explains why it's good, whether it clears a line, brings one close to clearing, or tucks a big piece in while there's still room.",
         },
       ],
     },

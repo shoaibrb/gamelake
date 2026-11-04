@@ -71,7 +71,7 @@ import s from "./whackamole.module.css";
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "ready" | "playing" | "paused" | "over";
 
-/** "Teach me" slows the round down so there's time to read Hop's tip. */
+/** "Teach me" slows the round down so there's time to read Hops' tip. */
 const TEACH_SPEED = 0.75;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2200;
@@ -542,7 +542,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  /** Hop's tip for the field as it is now; a new kind of tip is said out loud (not too often). */
+  /** Hops' tip for the field as it is now; a new kind of tip is said out loud (not too often). */
   const showTip = (kind: Tip["kind"], urgent: boolean) => {
     const gg = g.current;
     const now = performance.now();
@@ -567,7 +567,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
   const tipRef = useRef(refreshTip);
   tipRef.current = refreshTip;
 
-  /** What just happened: sounds, sparkles and Hop. */
+  /** What just happened: sounds, sparkles and Hops. */
   const react = (st: State) => {
     const gg = g.current;
     const holes = layout(st.level);

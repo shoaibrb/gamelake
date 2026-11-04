@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Une fois les pièces en place, l'étape suivante consiste à apprendre [le déplacement de chaque pièce](/fr/guides/deplacement-des-pieces-aux-echecs/). Si vous voulez simplement jouer, GameLake installe l'échiquier pour vous : lancez une partie contre Hop la grenouille en Facile, Moyen ou Difficile, ou affrontez un ami sur le même écran.",
+          text: "Une fois les pièces en place, l'étape suivante consiste à apprendre [le déplacement de chaque pièce](/fr/guides/deplacement-des-pieces-aux-echecs/). Si vous voulez simplement jouer, GameLake installe l'échiquier pour vous : lancez une partie contre Hops la grenouille en Facile, Moyen ou Difficile, ou affrontez un ami sur le même écran.",
         },
       ],
     },

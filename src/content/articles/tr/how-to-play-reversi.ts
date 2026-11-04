@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen yeşil nilüfer yapraklarıyla oynar ve ilk başlarsın; kurbağa Hop pembe lotus çiçekleriyle oynar.",
+          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen yeşil nilüfer yapraklarıyla oynar ve ilk başlarsın; kurbağa Hops pembe lotus çiçekleriyle oynar.",
         },
         {
           type: "diagram",
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
             "Nilüfer yaprağını koymak için **bir noktaya dokun**. Noktalar her zaman bütün geçerli hamleleri gösterir.",
             "**Kolay, Orta ya da Zor.** Kolay bolca hata yapar ve sık sık köşe verir, Orta iki hamle ileriyi görür, Zor ise beş hamle ileriyi görür ve son on kareyi kusursuz oynar.",
             "**2 oyuncu.** Bir arkadaşınla oynamak için sıralar arasında cihazı uzat.",
-            "**Öğret.** İpucu için bas: Hop iyi bir hamleyi işaretler ve nedenini sade bir dille açıklar.",
+            "**Öğret.** İpucu için bas: Hops iyi bir hamleyi işaretler ve nedenini sade bir dille açıklar.",
           ],
         },
       ],

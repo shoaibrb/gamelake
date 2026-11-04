@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Aun así, es un buen entrenamiento. Jugar contra un rival perfecto te enseña las respuestas seguras hasta que te salen solas, y son las mismas que evitan que pierdas contra personas. En GameLake, Hop, la rana, juega a la perfección en **Difícil**, así que allí un empate es un buen resultado. En **Fácil** y **Medio** comete errores de verdad, y por eso son el sitio ideal para practicar las jugadas dobles de arriba.",
+          text: "Aun así, es un buen entrenamiento. Jugar contra un rival perfecto te enseña las respuestas seguras hasta que te salen solas, y son las mismas que evitan que pierdas contra personas. En GameLake, Hops, la rana, juega a la perfección en **Difícil**, así que allí un empate es un buen resultado. En **Fácil** y **Medio** comete errores de verdad, y por eso son el sitio ideal para practicar las jugadas dobles de arriba.",
         },
       ],
     },

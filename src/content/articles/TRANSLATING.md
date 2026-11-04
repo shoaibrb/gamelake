@@ -56,7 +56,7 @@ Localize sensibly: idiomatic wording for searchers in that language (Spanish "c�
 not a word-for-word "cómo jugar dominós"), local names of the game (you may mention regional
 names once), and the in-game labels exactly as the game shows them in that language (look in
 `src/games/<id>/strings.ts`, `src/games/minesweeper/strings.ts` for Easy/Medium/Hard/Teach me,
-and `src/content/guides/<locale>.ts`). Hop keeps his name. Use the same register as the site
+and `src/content/guides/<locale>.ts`). Hops keeps his name. Use the same register as the site
 (`tú` in es, `você` in pt, `sen` in tr, `vous` in fr, `du` in de) and avoid strongly regional words.
 
 ## 5. Text markup and links

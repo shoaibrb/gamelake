@@ -137,7 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Además, GameLake añade cosas que las recreativas no podían tener: un nivel Diario nuevo cada día, combos de hasta ×5, un modo Enséñame en el que Hop muestra dónde atrapar la bola y carreras online contra un amigo en los mismos niveles. Activa el **Aspecto clásico** para ver cómo el lago se convierte en filas de colores sobre una pantalla negra, como las máquinas de los años 70.",
+          text: "Además, GameLake añade cosas que las recreativas no podían tener: un nivel Diario nuevo cada día, combos de hasta ×5, un modo Enséñame en el que Hops muestra dónde atrapar la bola y carreras online contra un amigo en los mismos niveles. Activa el **Aspecto clásico** para ver cómo el lago se convierte en filas de colores sobre una pantalla negra, como las máquinas de los años 70.",
         },
       ],
     },

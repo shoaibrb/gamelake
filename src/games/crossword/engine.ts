@@ -256,7 +256,7 @@ export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
 
 export type LessonKind = "recheck" | "oneLeft" | "pattern" | "blank" | "short";
 /**
- * Hop's pick of the clue to work on next and the technique that fits it.
+ * Hops' pick of the clue to work on next and the technique that fits it.
  * `pattern` is the word as the grid shows it now, "_" for an empty square (e.g. "_A_E_").
  */
 export type Lesson = {

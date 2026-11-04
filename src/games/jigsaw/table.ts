@@ -371,7 +371,7 @@ export class Table {
     return { sx: (iw - sw) / 2, sy: (ih - sh) / 2, sw, sh };
   }
 
-  /** Average colour of every piece, for Hop's "match colours" tip. */
+  /** Average colour of every piece, for Hops' "match colours" tip. */
   private measureColours() {
     const p = this.p!;
     const { cols, rows } = p.cut;

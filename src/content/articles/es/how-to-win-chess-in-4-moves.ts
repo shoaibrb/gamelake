@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Puedes probar el mate del pastor contra Hop en Fácil y luego ver cómo lo castigan los bots de Medio y Difícil. En Fácil y Medio tienes Deshacer, así que también puedes volver atrás y practicar la defensa.",
+          text: "Puedes probar el mate del pastor contra Hops en Fácil y luego ver cómo lo castigan los bots de Medio y Difícil. En Fácil y Medio tienes Deshacer, así que también puedes volver atrás y practicar la defensa.",
         },
       ],
     },

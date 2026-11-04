@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Genau das macht Hop auf Schwer: Er nimmt den Ball absichtlich außermittig, damit er von deinem Schläger wegfliegt. Achte darauf, wohin er sich lehnt, dann siehst du es kommen.",
+          text: "Genau das macht Hops auf Schwer: Er nimmt den Ball absichtlich außermittig, damit er von deinem Schläger wegfliegt. Achte darauf, wohin er sich lehnt, dann siehst du es kommen.",
         },
       ],
     },
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Schalte **Zeig's mir** ein, und Hop zeichnet dir den ganzen Weg ein, einen leuchtenden Punkt, wo der Ball ankommt, und einen Geisterschläger, wo deiner hinmuss. Nach ein paar Ballwechseln siehst du die Abpraller selbst. Spiele mit Hilfe sind Training und zählen nicht als Sieg.",
+          text: "Schalte **Zeig's mir** ein, und Hops zeichnet dir den ganzen Weg ein, einen leuchtenden Punkt, wo der Ball ankommt, und einen Geisterschläger, wo deiner hinmuss. Nach ein paar Ballwechseln siehst du die Abpraller selbst. Spiele mit Hilfe sind Training und zählen nicht als Sieg.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schieb deinen Schläger nach jedem Schlag zurück zur Mitte deines Tischendes. Aus der Mitte erreichst du einen Ball auf beiden Seiten; aus einer Ecke schlägt dich ein einziger guter Winkel. Hop macht das auf jedem Level, deshalb ist er mit einem einfachen geraden Schlag so schwer zu überlisten.",
+          text: "Schieb deinen Schläger nach jedem Schlag zurück zur Mitte deines Tischendes. Aus der Mitte erreichst du einen Ball auf beiden Seiten; aus einer Ecke schlägt dich ein einziger guter Winkel. Hops macht das auf jedem Level, deshalb ist er mit einem einfachen geraden Schlag so schwer zu überlisten.",
         },
       ],
     },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Level", "Wie Hop spielt"],
+          head: ["Level", "Wie Hops spielt"],
           rows: [
             [
               "Leicht",
@@ -158,14 +158,14 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Wie wird man schnell besser im Ping Pong?",
-      "Spiel mit den Kanten des Schlägers, um Winkel zu erzeugen, ziel weg von deinem Gegner und geh nach jedem Schlag zurück in die Mitte. Wer gegen einen gleichmäßigen Gegner übt, etwa Hop auf Leicht oder Mittel, gewöhnt sich das schnell an.",
+      "Spiel mit den Kanten des Schlägers, um Winkel zu erzeugen, ziel weg von deinem Gegner und geh nach jedem Schlag zurück in die Mitte. Wer gegen einen gleichmäßigen Gegner übt, etwa Hops auf Leicht oder Mittel, gewöhnt sich das schnell an.",
     ],
     [
       "Wie gibt man einem Tischtennisball Effet?",
       "Im echten Tischtennis streifst du den Ball mit dem Schläger, statt ihn flach zu treffen. Im Spiel von GameLake bewegst du den Schläger im Moment des Treffers seitwärts; je schneller der Wisch, desto stärker die Kurve.",
     ],
     [
-      "Wie schlägt man Hop auf Schwer?",
+      "Wie schlägt man Hops auf Schwer?",
       "Sei früh am Ball, schick ihn mit der Schlägerkante auf die Seite weg von seinem Schläger und nutze Abpraller an der Bande und Effet, damit sein erster Tipp falsch ist. Lange Ballwechsel werden schnell, also beweg dich, sobald er schlägt.",
     ],
     [
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Zählen Spiele mit Hilfe?",
-      "Nein. Mit Zeig's mir zeigt dir Hop, wohin du musst, und das Spiel wird etwas langsamer, deshalb sind diese Spiele Training und tauchen weder bei deinen Siegen noch in der Bestenliste auf.",
+      "Nein. Mit Zeig's mir zeigt dir Hops, wohin du musst, und das Spiel wird etwas langsamer, deshalb sind diese Spiele Training und tauchen weder bei deinen Siegen noch in der Bestenliste auf.",
     ],
   ],
   related: [

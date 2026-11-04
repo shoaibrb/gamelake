@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ici, « jeu parfait » désigne une suite de coups vérifiée par ordinateur, bien trop longue pour être apprise par cœur. Dans une vraie partie contre des humains (ou contre Hop), le gagnant est donc celui qui fait le moins d'erreurs. Les principes ci-dessous servent justement à en faire moins.",
+          text: "Ici, « jeu parfait » désigne une suite de coups vérifiée par ordinateur, bien trop longue pour être apprise par cœur. Dans une vraie partie contre des humains (ou contre Hops), le gagnant est donc celui qui fait le moins d'erreurs. Les principes ci-dessous servent justement à en faire moins.",
         },
       ],
     },
@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Entraînez-vous contre Hop la grenouille sur GameLake : en Facile, il voit deux coups à l'avance, en Moyen quatre et en Difficile six, si bien que chaque niveau met les idées ci-dessus un peu plus à l'épreuve. Vous pouvez aussi affronter un ami sur le même appareil. Le joueur qui commence change à chaque revanche, ce qui permet de s'exercer au plan du premier comme du second joueur. Si ce genre de réflexion vous plaît, lisez [comment gagner au morpion](/fr/guides/comment-gagner-au-morpion/), qui repose sur la même idée de double menace.",
+          text: "Entraînez-vous contre Hops la grenouille sur GameLake : en Facile, il voit deux coups à l'avance, en Moyen quatre et en Difficile six, si bien que chaque niveau met les idées ci-dessus un peu plus à l'épreuve. Vous pouvez aussi affronter un ami sur le même appareil. Le joueur qui commence change à chaque revanche, ce qui permet de s'exercer au plan du premier comme du second joueur. Si ce genre de réflexion vous plaît, lisez [comment gagner au morpion](/fr/guides/comment-gagner-au-morpion/), qui repose sur la même idée de double menace.",
         },
       ],
     },

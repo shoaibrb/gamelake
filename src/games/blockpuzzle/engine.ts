@@ -486,7 +486,7 @@ function evaluate(s: State, slot: number, r: number, c: number) {
   return { v, pv, n };
 }
 
-/** The move Hop would make, and why. */
+/** The move Hops would make, and why. */
 export function suggest(s: State): Suggestion | null {
   type Cand = {
     slot: number;

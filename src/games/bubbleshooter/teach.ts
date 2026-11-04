@@ -1,5 +1,5 @@
 /**
- * "Teach me" for Bubble Shooter: Hop tries every aim (straight and off a wall) with the bubble in the
+ * "Teach me" for Bubble Shooter: Hops tries every aim (straight and off a wall) with the bubble in the
  * launcher and with the next one, plays each shot out with the engine's own trace + shoot, and picks the
  * one that clears the most (dropping hanging bubbles counts double), then names the idea behind it.
  */
@@ -86,7 +86,7 @@ function bestFor(s: State, colour: number): Shot | null {
   return best;
 }
 
-/** The shot Hop suggests and why. Null when there's nothing to shoot at. */
+/** The shot Hops suggests and why. Null when there's nothing to shoot at. */
 export function teach(s: State): BubbleLesson | null {
   if (s.over || !count(s.grid)) return null;
   const now = bestFor(s, s.cur);

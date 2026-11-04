@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/) seni gölde yüzen bir masada kurbağa Hop'un karşısına koyar; Kolay, Orta ve Zor seviyeleri, tek cihazda 2 oyuncu ve bir arkadaşa karşı gerçek zamanlı online oyunlar var. Gerçek puanlamayı korur (11'e ilk ulaşan kazanır, 2 sayı fark, ikişer servis) ve raketten açılar, falso ve hızlanan bir ralli ekler.",
+          text: "Adına ne dersen de, şimdi tarayıcında oynayabilirsin: [GameLake'in masa tenisi oyunu](/tr/oyunlar/masa-tenisi-oyunu/) seni gölde yüzen bir masada kurbağa Hops'un karşısına koyar; Kolay, Orta ve Zor seviyeleri, tek cihazda 2 oyuncu ve bir arkadaşa karşı gerçek zamanlı online oyunlar var. Gerçek puanlamayı korur (11'e ilk ulaşan kazanır, 2 sayı fark, ikişer servis) ve raketten açılar, falso ve hızlanan bir ralli ekler.",
         },
         {
           type: "diagram",

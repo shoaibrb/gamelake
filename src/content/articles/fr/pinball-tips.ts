@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Appuyez sur **Apprends-moi** sous la table et Hop vise avec vous : il entoure le prochain tir intéressant, place un point vert citron sur le flip là où la bille doit être, et affiche **FLIP !** au bon moment. La table ralentit aussi un peu. Les parties guidées sont de l'entraînement : elles ne comptent pas pour le record.",
+          text: "Appuyez sur **Apprends-moi** sous la table et Hops vise avec vous : il entoure le prochain tir intéressant, place un point vert citron sur le flip là où la bille doit être, et affiche **FLIP !** au bon moment. La table ralentit aussi un peu. Les parties guidées sont de l'entraînement : elles ne comptent pas pour le record.",
         },
         {
           type: "p",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Près de la base** (près de l'axe) : presque tout droit vers le haut, vers les nénuphars et les bumpers lotus.",
-            "**Au milieu :** vers le haut et à droite, vers la souche de Hop.",
+            "**Au milieu :** vers le haut et à droite, vers la souche de Hops.",
             "**Près du bout :** plus à plat, à travers toute la table, vers le côté droit.",
           ],
         },
@@ -116,13 +116,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "La table de flipper entière avec trois billes sur le flip gauche baissé : près de l'axe, au milieu et près du bout. Depuis la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles nénuphars ; depuis la bille du milieu, une flèche part en haut à droite vers la souche de Hop ; depuis la bille du bout, une flèche plus plate traverse vers le côté droit.",
+          alt: "La table de flipper entière avec trois billes sur le flip gauche baissé : près de l'axe, au milieu et près du bout. Depuis la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles nénuphars ; depuis la bille du milieu, une flèche part en haut à droite vers la souche de Hops ; depuis la bille du bout, une flèche plus plate traverse vers le côté droit.",
           caption:
             "Trois tirs depuis le flip gauche, tracés avec la vraie physique du jeu. Le flip droit fait la même chose en miroir.",
         },
         {
           type: "p",
-          text: "Le flip droit fonctionne en miroir. Comme une bille piégée roule de la base vers le bout quand vous baissez le flip, flipper **plus tôt** donne le tir tout droit et flipper **plus tard** le tir qui traverse la table. Apprenez le timing qui touche la souche de Hop et vous lancerez le multibille bien plus souvent.",
+          text: "Le flip droit fonctionne en miroir. Comme une bille piégée roule de la base vers le bout quand vous baissez le flip, flipper **plus tôt** donne le tir tout droit et flipper **plus tard** le tir qui traverse la table. Apprenez le timing qui touche la souche de Hops et vous lancerez le multibille bien plus souvent.",
         },
       ],
     },
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Allumez H-O-P avec les trois cibles de gauche, puis visez la souche de Hop. Pendant le multibille, la souche paie un **jackpot** ; après chaque jackpot, faites une **orbite** (les boucles qui montent le long des murs) pour le rallumer, puis revenez à la souche.",
+          text: "Allumez H-O-P avec les trois cibles de gauche, puis visez la souche de Hops. Pendant le multibille, la souche paie un **jackpot** ; après chaque jackpot, faites une **orbite** (les boucles qui montent le long des murs) pour le rallumer, puis revenez à la souche.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les orbites, la souche de Hop, finir H-O-P et finir la rangée de nénuphars comptent tous comme de **gros tirs**. Réussissez-en deux à moins de 4 secondes d'écart et vous marquez un combo qui vaut 500 × le nombre de combos, et ce nombre continue de monter tant que vous gardez la chaîne. Une orbite qui redescend vers un flip est un bon début : attrapez la bille, visez et recommencez.",
+          text: "Les orbites, la souche de Hops, finir H-O-P et finir la rangée de nénuphars comptent tous comme de **gros tirs**. Réussissez-en deux à moins de 4 secondes d'écart et vous marquez un combo qui vaut 500 × le nombre de combos, et ce nombre continue de monter tant que vous gardez la chaîne. Une orbite qui redescend vers un flip est un bon début : attrapez la bille, visez et recommencez.",
         },
       ],
     },

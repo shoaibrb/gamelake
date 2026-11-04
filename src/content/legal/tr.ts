@@ -14,9 +14,9 @@ const tr: LegalSet = {
         ],
       },
       {
-        heading: "Hop ile tanış",
+        heading: "Hops ile tanış",
         body: [
-          "Hop, gölde yaşayan kurbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
+          "Hops, gölde yaşayan kurbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const tr: LegalSet = {
       {
         heading: "Cihazınızda neler saklanır",
         body: [
-          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve Hop'un şapkaları ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
+          "Oyunların çalışması için tarayıcınızın yerel depolama alanında birkaç şey tutarız: oyun ilerlemeniz ve kayıtlı oyunlarınız, ses gibi ayarlar, seviyeniz, XP'niz ve Hops'un şapkaları ve bir oyunu bitirdiğinizde bu cihazı misafir oyuncunuza veya hesabınıza bağlayan rastgele bir oturum anahtarı.",
           "Bunlar cihazınızda kalır. Tarayıcınızda bu sitenin verilerini temizleyerek istediğiniz zaman kaldırabilirsiniz.",
         ],
       },
@@ -149,7 +149,7 @@ const tr: LegalSet = {
       {
         heading: "İçeriğimiz",
         body: [
-          "GameLake'teki oyunlar, görseller, karakterler (Hop dahil), metinler ve kodlar GameLake'e aittir. Bağlantı ve ekran görüntüsü paylaşabilirsiniz, ancak lütfen oyunları veya görselleri kopyalamayın ya da yeniden yayımlamayın.",
+          "GameLake'teki oyunlar, görseller, karakterler (Hops dahil), metinler ve kodlar GameLake'e aittir. Bağlantı ve ekran görüntüsü paylaşabilirsiniz, ancak lütfen oyunları veya görselleri kopyalamayın ya da yeniden yayımlamayın.",
         ],
       },
       {

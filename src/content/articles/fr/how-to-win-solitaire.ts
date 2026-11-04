@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, Annuler et l'aide de Hop (Apprends-moi) sont toujours disponibles. Ce n'est pas tricher si vous vous en servez pour apprendre : essayez une piste et, si elle ne mène nulle part, revenez en arrière et comparez. Vous repérerez vite seul les coups qui comptent.",
+          text: "Sur GameLake, Annuler et l'aide de Hops (Apprends-moi) sont toujours disponibles. Ce n'est pas tricher si vous vous en servez pour apprendre : essayez une piste et, si elle ne mène nulle part, revenez en arrière et comparez. Vous repérerez vite seul les coups qui comptent.",
         },
       ],
     },

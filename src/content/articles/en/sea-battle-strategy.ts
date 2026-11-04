@@ -40,7 +40,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Sea Battle is the classic naval guessing game, the one many people know from the board game Battleship. On GameLake you and Hop each hide five boats on a 10×10 lake, rows A to J and columns 1 to 10:",
+          text: "Sea Battle is the classic naval guessing game, the one many people know from the board game Battleship. On GameLake you and Hops each hide five boats on a 10×10 lake, rows A to J and columns 1 to 10:",
         },
         {
           type: "table",
@@ -108,7 +108,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "So start your checkerboard in the middle and work outwards. As misses pile up, recount in your head: a square boxed in by misses can't hold the ferry any more, so open stretches of water become the best targets. This counting is exactly how Hop plays on **Hard**.",
+          text: "So start your checkerboard in the middle and work outwards. As misses pile up, recount in your head: a square boxed in by misses can't hold the ferry any more, so open stretches of water become the best targets. This counting is exactly how Hops plays on **Hard**.",
         },
       ],
     },
@@ -209,7 +209,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Against Hop on Hard, favour the edges.** Hard aims where boats are most likely to fit, which is the middle. In 3,000 test games we ran with the game's own code, fleets with at least half their squares on the edge lasted about four shots longer against Hard than fleets with less than a fifth there.",
+            "**Against Hops on Hard, favour the edges.** Hard aims where boats are most likely to fit, which is the middle. In 3,000 test games we ran with the game's own code, fleets with at least half their squares on the edge lasted about four shots longer against Hard than fleets with less than a fifth there.",
             "**On Easy and Medium, it hardly matters.** Easy fires at random and Medium hunts on the checkerboard, so no layout is much safer than another. In our test games the difference was about one shot.",
             "**Against people, avoid patterns.** All five boats lined up, or the same layout every game, gets spotted. Mix edges and open water, across and down.",
             "**Hide the canoe well.** At two squares it's the hardest boat to find: against Hard it was the last boat standing in more than half of our test games, and a boat still afloat is a game not yet lost.",
@@ -235,11 +235,11 @@ const article: Article = {
       ],
     },
     {
-      heading: "How Hop plays",
+      heading: "How Hops plays",
       blocks: [
         {
           type: "table",
-          head: ["Level", "How Hop hunts", "After a hit"],
+          head: ["Level", "How Hops hunts", "After a hit"],
           rows: [
             ["Easy", "Random squares", "Finishes the boat off"],
             [
@@ -256,7 +256,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "To beat Hard you need to hunt at least as well as he does, which means the checkerboard, the middle first and the no-touch rule together. If you enjoy games of logic and probability, [how to win Minesweeper](/guides/how-to-win-minesweeper/) uses the same kind of thinking, and [how to win at checkers](/guides/how-to-win-checkers/) and [winning at 4 in a Row](/guides/how-to-win-connect-4/) are good next challenges against Hop.",
+          text: "To beat Hard you need to hunt at least as well as he does, which means the checkerboard, the middle first and the no-touch rule together. If you enjoy games of logic and probability, [how to win Minesweeper](/guides/how-to-win-minesweeper/) uses the same kind of thinking, and [how to win at checkers](/guides/how-to-win-checkers/) and [winning at 4 in a Row](/guides/how-to-win-connect-4/) are good next challenges against Hops.",
         },
       ],
     },
@@ -268,7 +268,7 @@ const article: Article = {
     ],
     [
       "Where is the best place to put your ships?",
-      "There's no square that's always safe, but against a probability-based opponent like Hop on Hard, boats along the edges last a little longer because the middle gets searched first. Against people, avoid predictable patterns.",
+      "There's no square that's always safe, but against a probability-based opponent like Hops on Hard, boats along the edges last a little longer because the middle gets searched first. Against people, avoid predictable patterns.",
     ],
     [
       "What is the best first shot?",

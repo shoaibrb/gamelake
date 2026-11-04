@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            '**Me ensina**: o Hop marca o próximo obstáculo com um anel e avisa "pule" ou "abaixe" bem na hora, com o motivo. Seguir as dicas dele por algumas corridas é o jeito mais rápido de pegar o tempo certo. Corridas com ajuda não contam como recorde.',
+            '**Me ensina**: o Hops marca o próximo obstáculo com um anel e avisa "pule" ou "abaixe" bem na hora, com o motivo. Seguir as dicas dele por algumas corridas é o jeito mais rápido de pegar o tempo certo. Corridas com ajuda não contam como recorde.',
             "O **Fácil** dá três corações, então um erro não acaba com a aula.",
             "O **Diário** é o mesmo percurso para todo mundo, o dia todo: jogue algumas vezes e você aprende os trechos difíceis.",
             "Uma **Corrida** coloca você no mesmo percurso que outro jogador, na mesma velocidade, então vence quem errar menos.",

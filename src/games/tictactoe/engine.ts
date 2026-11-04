@@ -1,5 +1,5 @@
 /**
- * Tic-tac-toe rules and Hop's move. The board is 9 squares, index = row * 3 + col.
+ * Tic-tac-toe rules and Hops' move. The board is 9 squares, index = row * 3 + col.
  * Shared by the game and the online table server, so keep it free of React and browser APIs.
  */
 export type Mark = "X" | "O";
@@ -35,7 +35,7 @@ function minimax(b: Cell[], me: Mark, turn: Mark, depth: number): number {
   return turn === me ? Math.max(...scores) : Math.min(...scores);
 }
 
-/** Hop's move. Easy blunders often, medium sometimes, hard never. */
+/** Hops' move. Easy blunders often, medium sometimes, hard never. */
 export function botMove(b: Cell[], me: Mark, mode: Level, rnd: () => number = Math.random): number {
   const free = b.map((c, i) => (c ? -1 : i)).filter((i) => i >= 0);
   const blunder = mode === "easy" ? 0.6 : mode === "medium" ? 0.25 : 0;
@@ -110,7 +110,7 @@ const CORNERS = [0, 2, 6, 8];
  * Teach the next move for `me` the way a player would think it through, one rule at a time:
  * win now, block, make a fork, stop their fork, take the centre, take a corner, make a threat.
  * Apart from the winning and blocking lessons, every suggestion is checked with a full search, so
- * following Hop never turns a won or drawn game into a loss.
+ * following Hops never turns a won or drawn game into a loss.
  */
 export function teach(b: Cell[], me: Mark): Lesson | null {
   if (winner(b) || full(b)) return null;

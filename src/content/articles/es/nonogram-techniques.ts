@@ -204,7 +204,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Toca **Enséñame** en GameLake siempre que quieras un empujón. Hop nombra la línea, marca las casillas y te explica el paso con las mismas ideas que esta página: un bloque que siempre cubre ciertas casillas, un bloque que solo cabe en un sitio, casillas a las que no llega ningún bloque, un bloque completo que necesita una cruz a su lado o, en los casos más difíciles, que las casillas van pintadas (o vacías) en todas las formas en que cabe la pista.",
+          text: "Toca **Enséñame** en GameLake siempre que quieras un empujón. Hops nombra la línea, marca las casillas y te explica el paso con las mismas ideas que esta página: un bloque que siempre cubre ciertas casillas, un bloque que solo cabe en un sitio, casillas a las que no llega ningún bloque, un bloque completo que necesita una cruz a su lado o, en los casos más difíciles, que las casillas van pintadas (o vacías) en todas las formas en que cabe la pista.",
         },
       ],
     },

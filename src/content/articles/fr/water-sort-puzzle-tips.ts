@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Moins de versements, plus d'étoiles. Égalez la meilleure solution de Hop (le **par** du niveau) pour trois étoiles ; rester à environ un quart au-dessus du par, plus un, en rapporte encore deux.",
+          text: "Moins de versements, plus d'étoiles. Égalez la meilleure solution de Hops (le **par** du niveau) pour trois étoiles ; rester à environ un quart au-dessus du par, plus un, en rapporte encore deux.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment obtenir trois étoiles ?",
-      "Résolvez le niveau en autant de versements que la meilleure solution de Hop (le par), ou moins. Quelques versements au-dessus du par rapportent encore deux étoiles.",
+      "Résolvez le niveau en autant de versements que la meilleure solution de Hops (le par), ou moins. Quelques versements au-dessus du par rapportent encore deux étoiles.",
     ],
   ],
   related: [

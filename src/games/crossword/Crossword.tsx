@@ -114,7 +114,7 @@ export function Crossword({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"playing" | "won">("playing");
   const [elapsed, setElapsed] = useState(0);
   const [hints, setHints] = useState(HINTS);
-  /** "Teach me": the clue Hop picked and why; stays while you work in that word. */
+  /** "Teach me": the clue Hops picked and why; stays while you work in that word. */
   const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState<string>(x.start);

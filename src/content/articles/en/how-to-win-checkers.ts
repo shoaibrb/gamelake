@@ -228,7 +228,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Practise these ideas against Hop on GameLake. Easy slips up often, Medium less, and Hard looks many moves ahead and doesn't slip. Stuck? **Teach me** highlights a good move and tells you why, whether it's a safe jump, a trade or a reason to keep your back row. New to the game? Start with [how to play checkers](/guides/how-to-play-checkers/).",
+          text: "Practise these ideas against Hops on GameLake. Easy slips up often, Medium less, and Hard looks many moves ahead and doesn't slip. Stuck? **Teach me** highlights a good move and tells you why, whether it's a safe jump, a trade or a reason to keep your back row. New to the game? Start with [how to play checkers](/guides/how-to-play-checkers/).",
         },
       ],
     },

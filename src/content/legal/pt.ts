@@ -14,9 +14,9 @@ const pt: LegalSet = {
         ],
       },
       {
-        heading: "Conheça o Hop",
+        heading: "Conheça o Hops",
         body: [
-          "O Hop é o sapo que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e coleciona chapéus conforme você sobe de nível.",
+          "O Hops é o sapo que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e coleciona chapéus conforme você sobe de nível.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const pt: LegalSet = {
       {
         heading: "O que fica armazenado no seu dispositivo",
         body: [
-          "Para os jogos funcionarem, guardamos algumas coisas no armazenamento local do seu navegador: seu progresso e seus jogos salvos, configurações como o som, seu nível, XP e os chapéus do Hop e, depois que você termina uma partida, uma chave de sessão aleatória que vincula este dispositivo ao seu jogador convidado ou à sua conta.",
+          "Para os jogos funcionarem, guardamos algumas coisas no armazenamento local do seu navegador: seu progresso e seus jogos salvos, configurações como o som, seu nível, XP e os chapéus do Hops e, depois que você termina uma partida, uma chave de sessão aleatória que vincula este dispositivo ao seu jogador convidado ou à sua conta.",
           "Essas informações ficam no seu dispositivo. Você pode removê-las a qualquer momento limpando os dados deste site no seu navegador.",
         ],
       },
@@ -149,7 +149,7 @@ const pt: LegalSet = {
       {
         heading: "Nosso conteúdo",
         body: [
-          "Os jogos, a arte, os personagens (incluindo o Hop), os textos e o código do GameLake pertencem ao GameLake. Fique à vontade para compartilhar links e capturas de tela, mas, por favor, não copie nem republique os jogos ou a arte.",
+          "Os jogos, a arte, os personagens (incluindo o Hops), os textos e o código do GameLake pertencem ao GameLake. Fique à vontade para compartilhar links e capturas de tela, mas, por favor, não copie nem republique os jogos ou a arte.",
         ],
       },
       {

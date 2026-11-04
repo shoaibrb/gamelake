@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake nunca tienes que adivinar. Cada tablero se genera para que se pueda resolver con lógica desde el primer toque, así que si te atascas, siempre hay una deducción por encontrar. Toca **Enséñame** y Hop, la rana, ilumina los números que debes leer y las casillas que deciden, y te explica por qué con palabras sencillas. Además tienes un salvavidas que te rescata una vez por partida.",
+          text: "En GameLake nunca tienes que adivinar. Cada tablero se genera para que se pueda resolver con lógica desde el primer toque, así que si te atascas, siempre hay una deducción por encontrar. Toca **Enséñame** y Hops, la rana, ilumina los números que debes leer y las casillas que deciden, y te explica por qué con palabras sencillas. Además tienes un salvavidas que te rescata una vez por partida.",
         },
       ],
     },

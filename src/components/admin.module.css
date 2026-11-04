@@ -659,6 +659,41 @@ button.tr:hover {
   object-fit: cover;
   border: 2px solid var(--line);
 }
+.logoPreview {
+  width: 120px;
+  height: 120px;
+  padding: 8px;
+  border-radius: 10px;
+  object-fit: contain;
+  border: 2px solid var(--line);
+  /* checkerboard so transparency shows */
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.12) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+}
+.dateRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.dateRow input[type="date"] {
+  min-height: 36px;
+  padding: 0 8px;
+}
+.dateChip {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.dateChip:hover {
+  border-color: currentColor;
+}
 .thumbPreview {
   width: 80px;
   height: 60px;

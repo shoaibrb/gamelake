@@ -3,7 +3,7 @@ import { ROCK_R, SAUCER_R, SHIP_R, WORLD } from "@/games/spacerocks/engine";
 import { Arrow, C, Svg } from "./Diagram";
 
 /*
- * Space Rocks diagrams: the night sky in world units (1000 × 1000), with Hop's lily-pad ship,
+ * Space Rocks diagrams: the night sky in world units (1000 × 1000), with Hops' lily-pad ship,
  * rocks in the game's colours, shots, saucers, aim lines and motion arrows.
  */
 

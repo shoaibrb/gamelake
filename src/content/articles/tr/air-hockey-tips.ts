@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hop sağdan şut atmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor ve nilüferin bu çizginin üstünde, kalenin biraz önünde bekliyor.",
+          alt: "Hops sağdan şut atmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor ve nilüferin bu çizginin üstünde, kalenin biraz önünde bekliyor.",
           caption:
             "Disk hareket ettikçe kay, böylece onunla kalenin ortası arasındaki çizgide kal.",
         },
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "Hop kalesinin sağ tarafını koruyor. Açık yeşil noktalı bir çizgi, senin tarafındaki inciden dümdüz Hop'un kalesinin sol kısmına gidiyor.",
+          alt: "Hops kalesinin sağ tarafını koruyor. Açık yeşil noktalı bir çizgi, senin tarafındaki inciden dümdüz Hops'un kalesinin sol kısmına gidiyor.",
           caption:
-            "Oyunun fiziğiyle çizildi: Hop sağda, yani sol tarafa atılan düz şut gol olur.",
+            "Oyunun fiziğiyle çizildi: Hops sağda, yani sol tarafa atılan düz şut gol olur.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hop kalesinin ortasını kapatıyor. Krem rengi kesikli bir çizgi inciden sağ bandın ötesine çizilmiş bir kale kopyasına uzanıyor. İncinin açık yeşil noktalı yolu masanın yarısında sağ banda çarpıyor ve nilüferinin yanından geçerek Hop'un gerçek kalesine giriyor.",
+          alt: "Hops kalesinin ortasını kapatıyor. Krem rengi kesikli bir çizgi inciden sağ bandın ötesine çizilmiş bir kale kopyasına uzanıyor. İncinin açık yeşil noktalı yolu masanın yarısında sağ banda çarpıyor ve nilüferinin yanından geçerek Hops'un gerçek kalesine giriyor.",
           caption:
             "Bandın ötesindeki ayna kaleye nişan al: sekiş diski gerçek kaleye götürür (oyunun fiziğiyle çizildi).",
         },
@@ -130,15 +130,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Hop'a karşı çalış",
+      heading: "6. Hops'a karşı çalış",
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) bu alışkanlıkları çalışmak için iyi bir yer. Hop her seviyede farklı oynar:",
+          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) bu alışkanlıkları çalışmak için iyi bir yer. Hops her seviyede farklı oynar:",
         },
         {
           type: "table",
-          head: ["Seviye", "Hop nasıl oynar", "Onu ne yener"],
+          head: ["Seviye", "Hops nasıl oynar", "Onu ne yener"],
           rows: [
             [
               "Kolay",
@@ -157,11 +157,11 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Kurbağa Hop, GameLake'in Air Hockey oyununda her seviyede nasıl oynar.",
+            "Kurbağa Hops, GameLake'in Air Hockey oyununda her seviyede nasıl oynar.",
         },
         {
           type: "p",
-          text: "**Öğret**'i aç; oynarken Hop nerede duracağını ve hangi şutu atacağını, düz mü banttan mı, inci için noktalı bir çizgi ve nedenini anlatan bir cümleyle gösterir. O öğretirken oyun biraz yavaşlar; yardımlı maçlar antrenmandır, bu yüzden kayıtlarına sayılmaz.",
+          text: "**Öğret**'i aç; oynarken Hops nerede duracağını ve hangi şutu atacağını, düz mü banttan mı, inci için noktalı bir çizgi ve nedenini anlatan bir cümleyle gösterir. O öğretirken oyun biraz yavaşlar; yardımlı maçlar antrenmandır, bu yüzden kayıtlarına sayılmaz.",
         },
       ],
     },

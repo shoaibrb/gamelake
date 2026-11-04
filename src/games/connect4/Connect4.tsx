@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, extra, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -175,7 +176,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     else setTurn(who === 1 ? 2 : 1);
   };
 
-  // Hop plays orange
+  // Hops plays orange
   useEffect(() => {
     if (mode === "2p" || mode === "online" || turn !== 2 || over) return;
     say("think", pick(v.hop.think));
@@ -199,7 +200,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     drop(col, turn);
     if (mode === "2p") say("idle", turn === 1 ? v.p2Turn : v.p1Turn);
     else {
-      // player threatens three-in-a-row with an open end? Hop gets nervous.
+      // player threatens three-in-a-row with an open end? Hops gets nervous.
       const g = grid.slice();
       g[at(dropRow(grid, col), col)] = 1;
       for (let cc = 0; cc < COLS; cc++) {
@@ -215,7 +216,7 @@ export function Connect4({ locale }: { locale: Locale }) {
     }
   };
 
-  // "Teach me" (solo against Hop only): Hop lights up a good column and says why.
+  // "Teach me" (solo against Hops only): Hops lights up a good column and says why.
   const canTeach = mode !== "2p" && mode !== "online";
   const useTeach = () => {
     unlock();
@@ -345,6 +346,7 @@ export function Connect4({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
+          <SponsorBoardMark locale={locale} size={0.42} opacity={0.14} />
           {Array.from({ length: COLS }, (_, col) => (
             <button
               key={col}

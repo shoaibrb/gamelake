@@ -1,7 +1,7 @@
 /**
  * English draughts / American checkers on an 8×8 board, square = row * 8 + col, row 0 at the top.
  * Pieces: 1 = green man, 2 = green king (you, start at the bottom, move up);
- * -1 = wood man, -2 = wood king (Hop or player 2, start at the top, move down). 0 = empty.
+ * -1 = wood man, -2 = wood king (Hops or player 2, start at the top, move down). 0 = empty.
  * Rules: men move one square diagonally forward, kings both ways; captures are compulsory
  * (any capture sequence may be chosen, not necessarily the longest) and a jumping piece must
  * keep jumping while it can; a man that reaches the far row is crowned and its move ends.
@@ -318,7 +318,7 @@ export function analyse(
   return scored;
 }
 
-/** How Hop plays at each level: search depth, how often he slips, and how fuzzy his judgement is. */
+/** How Hops plays at each level: search depth, how often he slips, and how fuzzy his judgement is. */
 export const LEVELS: Record<
   Level,
   { depth: number; ms: number; slip: number; noise: number }
@@ -363,7 +363,7 @@ export type LessonKind =
   | "safe";
 export type Lesson = { kind: LessonKind; move: Move; jumps: number };
 
-/** Hop suggests a move for the side to move and works out the plain-words reason for it. */
+/** Hops suggests a move for the side to move and works out the plain-words reason for it. */
 export function teach(s: State): Lesson | null {
   const moves = legal(s);
   if (!moves.length) return null;

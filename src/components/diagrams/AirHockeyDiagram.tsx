@@ -12,7 +12,7 @@ import { Arrow, C, Svg } from "./Diagram";
 
 /*
  * Air hockey table in the game's lake look, in the game's own units (500 × 800, your goal at the
- * bottom). A `shot` is traced with the game's engine (same rails, same posts, Hop's lily pad in the
+ * bottom). A `shot` is traced with the game's engine (same rails, same posts, Hops' lily pad in the
  * way if he's drawn), so every drawn path is one the pearl really takes.
  */
 type Pt = [number, number];
@@ -26,7 +26,7 @@ function trace(from: Pt, aim: Pt, speed: number, hop: Pt | undefined) {
   const d = Math.hypot(aim[0] - from[0], aim[1] - from[1]) || 1;
   st.puck.vx = ((aim[0] - from[0]) / d) * speed;
   st.puck.vy = ((aim[1] - from[1]) / d) * speed;
-  // mallets: Hop where drawn (or parked in a corner), yours parked out of the way
+  // mallets: Hops where drawn (or parked in a corner), yours parked out of the way
   const park = (seat: 0 | 1, x: number, y: number) => {
     const m = st.m[seat];
     m.x = m.tx = x;

@@ -34,7 +34,7 @@ export type MsStrings = {
   hintBtn: string;
   hintsLeft: (n: number) => string;
   teachBtn: string;
-  /** "Teach me": Hop explains the next move. A/B are the badges on the two numbers in a pair lesson. */
+  /** "Teach me": Hops explains the next move. A/B are the badges on the two numbers in a pair lesson. */
   teach: {
     start: string;
     wrongFlag: string;
@@ -138,12 +138,12 @@ const en: MsStrings = {
   lifeRing: "Life ring",
   lifeRingUsed: "Life ring used!",
   lifeRingBody:
-    "Hop pulled you out. That pufferfish is flagged now. One per game!",
+    "Hops pulled you out. That pufferfish is flagged now. One per game!",
   noGuess: "No guessing needed: every pad can be worked out.",
   cleared: "cleared",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
-  newHat: "New hat for Hop!",
+  newHat: "New hat for Hops!",
   nextHat: (g) => `Next hat: ${g}`,
   share: "Share",
   copied: "Copied!",
@@ -239,12 +239,12 @@ const es: MsStrings = {
   lifeRing: "Salvavidas",
   lifeRingUsed: "¡Salvavidas usado!",
   lifeRingBody:
-    "Hop te sacó del agua. Ese pez globo ya está marcado. ¡Uno por partida!",
+    "Hops te sacó del agua. Ese pez globo ya está marcado. ¡Uno por partida!",
   noGuess: "Sin adivinar: todos los nenúfares se pueden deducir.",
   cleared: "despejado",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `¡Nivel ${n}!`,
-  newHat: "¡Sombrero nuevo para Hop!",
+  newHat: "¡Sombrero nuevo para Hops!",
   nextHat: (g) => `Siguiente sombrero: ${g}`,
   share: "Compartir",
   copied: "¡Copiado!",
@@ -336,12 +336,12 @@ const pt: MsStrings = {
   lifeRing: "Boia",
   lifeRingUsed: "Boia usada!",
   lifeRingBody:
-    "O Hop te puxou da água. Aquele baiacu já está marcado. Uma por jogo!",
+    "O Hops te puxou da água. Aquele baiacu já está marcado. Uma por jogo!",
   noGuess: "Sem chute: toda folha pode ser deduzida.",
   cleared: "limpo",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Nível ${n}!`,
-  newHat: "Chapéu novo para o Hop!",
+  newHat: "Chapéu novo para o Hops!",
   nextHat: (g) => `Próximo chapéu: ${g}`,
   share: "Compartilhar",
   copied: "Copiado!",
@@ -433,12 +433,12 @@ const tr: MsStrings = {
   lifeRing: "Can simidi",
   lifeRingUsed: "Can simidi kullanıldı!",
   lifeRingBody:
-    "Hop seni sudan çıkardı. O balon balığı artık işaretli. Oyun başına bir tane!",
+    "Hops seni sudan çıkardı. O balon balığı artık işaretli. Oyun başına bir tane!",
   noGuess: "Tahmin yok: her nilüfer mantıkla bulunabilir.",
   cleared: "temizlendi",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Seviye ${n}!`,
-  newHat: "Hop'a yeni şapka!",
+  newHat: "Hops'a yeni şapka!",
   nextHat: (g) => `Sıradaki şapka: ${g}`,
   share: "Paylaş",
   copied: "Kopyalandı!",
@@ -533,12 +533,12 @@ const fr: MsStrings = {
   lifeRing: "Bouée",
   lifeRingUsed: "Bouée utilisée !",
   lifeRingBody:
-    "Hop vous a repêché. Ce poisson-globe est marqué. Une seule par partie !",
+    "Hops vous a repêché. Ce poisson-globe est marqué. Une seule par partie !",
   noGuess: "Aucune devinette : chaque nénuphar se déduit.",
   cleared: "dégagé",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Niveau ${n} !`,
-  newHat: "Nouveau chapeau pour Hop !",
+  newHat: "Nouveau chapeau pour Hops !",
   nextHat: (g) => `Prochain chapeau : ${g}`,
   share: "Partager",
   copied: "Copié !",
@@ -637,12 +637,12 @@ const de: MsStrings = {
   lifeRing: "Rettungsring",
   lifeRingUsed: "Rettungsring benutzt!",
   lifeRingBody:
-    "Hop hat dich rausgezogen. Der Kugelfisch ist jetzt markiert. Einer pro Spiel!",
+    "Hops hat dich rausgezogen. Der Kugelfisch ist jetzt markiert. Einer pro Spiel!",
   noGuess: "Kein Raten nötig: jedes Blatt lässt sich logisch bestimmen.",
   cleared: "geräumt",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
-  newHat: "Neuer Hut für Hop!",
+  newHat: "Neuer Hut für Hops!",
   nextHat: (g) => `Nächster Hut: ${g}`,
   share: "Teilen",
   copied: "Kopiert!",

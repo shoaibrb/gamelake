@@ -3,8 +3,15 @@
 import { useEffect, useState } from "react";
 
 /** Sponsor settings from /api/config (cached a minute at the edge); see server/sponsors.ts. */
-export type GameSponsor = { back?: string; bg?: string; button?: { label: string; url: string; tag?: string } };
-export type SponsorJigsawPic = { id: string; title: string; url: string; src: string };
+export type GameSponsor = {
+  back?: string;
+  bg?: string;
+  button?: { label: string; url: string; tag?: string };
+  /** Logo picture, with the sponsor's link and small text when the button has them. */
+  logo?: { src: string; url?: string; tag?: string };
+};
+/** `dates`: days ("YYYY-MM-DD", the player's local date) on which this picture is the Daily Jigsaw. */
+export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[] };
 type SiteConfig = { games: Record<string, GameSponsor>; jigsaw: SponsorJigsawPic[] };
 
 const EMPTY: SiteConfig = { games: {}, jigsaw: [] };
@@ -35,6 +42,9 @@ function useConfig(on: boolean): SiteConfig | null {
 export function useGameSponsor(gameId: string | null): GameSponsor | undefined {
   return useConfig(!!gameId)?.games[gameId ?? ""];
 }
+
+/** The settings once loaded (resolves to empty ones if they can't be fetched). For code that has to wait for them. */
+export const loadSiteConfig = load;
 
 /** Sponsor pictures for Jigsaw (empty until loaded, or when `on` is false, e.g. in embeds). */
 export function useSponsorJigsaw(on: boolean): SponsorJigsawPic[] {

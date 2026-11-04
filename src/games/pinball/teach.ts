@@ -1,7 +1,7 @@
 /**
  * "Teach me" for Pinball: which shot to go for next, and where on which flipper the ball should be
  * when you flip to make it. The shots are traced with the game's own engine (a ball resting on a
- * flipper at a given spot, flipped), so the line Hop draws is where the ball really goes.
+ * flipper at a given spot, flipped), so the line Hops draws is where the ball really goes.
  */
 import {
   DROP_Y,

@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Hop'la çalışmak için **Öğret**'i aç: köstebeğin çıkacağı sıradaki deliği önceden gösterir, kaplumbağa çıkınca uyarır ve turu biraz yavaşlatır. Yardımlı turlar rekora sayılmaz, o yüzden gönül rahatlığıyla deneme yapabilirsin. Hazır olunca **Günlük** tur herkese aynı deliklerden aynı köstebekleri çıkarır; arkadaşlarınla puan karşılaştırmanın en adil yolu budur. **Yarış** sekmesinde de aynı turu biriyle aynı anda oynar, birbirinizin puanını canlı izlersiniz.",
+          text: "Hops'la çalışmak için **Öğret**'i aç: köstebeğin çıkacağı sıradaki deliği önceden gösterir, kaplumbağa çıkınca uyarır ve turu biraz yavaşlatır. Yardımlı turlar rekora sayılmaz, o yüzden gönül rahatlığıyla deneme yapabilirsin. Hazır olunca **Günlük** tur herkese aynı deliklerden aynı köstebekleri çıkarır; arkadaşlarınla puan karşılaştırmanın en adil yolu budur. **Yarış** sekmesinde de aynı turu biriyle aynı anda oynar, birbirinizin puanını canlı izlersiniz.",
         },
         {
           type: "p",

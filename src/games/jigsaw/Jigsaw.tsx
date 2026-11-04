@@ -1,6 +1,6 @@
 "use client";
 
-import { useSponsorJigsaw } from "@/lib/siteConfig";
+import { loadSiteConfig, useSponsorJigsaw, type SponsorJigsawPic } from "@/lib/siteConfig";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
@@ -96,6 +96,20 @@ function shuffled(n: number, seed: number) {
 
 /** A sponsor's jigsaw picture: a normal Picture plus the sponsor's caption and link. */
 type SponsorPic = Picture & { title: string; url: string };
+const toSponsorPic = (x: SponsorJigsawPic): SponsorPic => ({ id: `s-${x.id}`, src: x.src, thumb: x.src, aspect: "wide", title: x.title, url: x.url });
+
+/**
+ * Sponsor pictures once the site settings have loaded (waits at most 2.5 s; none in embeds or if they don't come),
+ * and the one picked as the Daily Jigsaw for `day`, if any.
+ */
+async function sponsorPicsNow(embedded: boolean, day: string | null): Promise<{ pics: SponsorPic[]; daily: SponsorPic | null }> {
+  if (embedded) return { pics: [], daily: null };
+  const cfg = await Promise.race([loadSiteConfig(), new Promise<null>((ok) => setTimeout(() => ok(null), 2500))]);
+  const list = cfg?.jigsaw ?? [];
+  const pics = list.map(toSponsorPic);
+  const d = day ? list.find((x) => x.dates?.includes(day)) : undefined;
+  return { pics, daily: d ? toSponsorPic(d) : null };
+}
 
 export function Jigsaw({ locale }: { locale: Locale }) {
   const c = chrome(locale);
@@ -106,10 +120,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   const embedded = !!useEmbed();
   // sponsors' jigsaw pictures (admin portal → Sponsors), offered first; gamelake.com only
   const sponsorRaw = useSponsorJigsaw(!embedded);
-  const sponsorPics = useMemo<SponsorPic[]>(
-    () => sponsorRaw.map((x) => ({ id: `s-${x.id}`, src: x.src, thumb: x.src, aspect: "wide" as const, title: x.title, url: x.url })),
-    [sponsorRaw],
-  );
+  const sponsorPics = useMemo<SponsorPic[]>(() => sponsorRaw.map(toSponsorPic), [sponsorRaw]);
   const sponsorRef = useRef<SponsorPic[]>([]);
   sponsorRef.current = sponsorPics;
   /** A built-in or sponsor picture by id (a sponsor picture that's gone falls back to a built-in one). */
@@ -162,7 +173,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     const { w, avail } = sizeRef.current;
     if (!tb || !w) return;
     const phone = w < 560;
-    // leave room for the site bar, the mode buttons, Hop and the buttons under the lake
+    // leave room for the site bar, the mode buttons, Hops and the buttons under the lake
     const maxH = Math.max(phone ? 360 : 420, avail - (phone ? 385 : 250));
     tb.resize(w, maxH, phone);
   }, []);
@@ -174,12 +185,21 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       let p: Picture;
       let seed: number;
       const day = m === "daily" ? todayKey() : null;
+      // a sponsor picture is needed (today's Daily may be one, or a saved game is on one): wait for the settings,
+      // so a quick daily link or a reload never lands on the wrong picture
+      const needSponsors = (m === "daily" && !saved) || saved?.pic.startsWith("s-");
+      const sponsors: { pics: SponsorPic[]; daily: SponsorPic | null } = needSponsors
+        ? await sponsorPicsNow(embedded, day)
+        : { pics: sponsorRef.current, daily: null };
+      if (id !== loadId.current) return;
       if (saved) {
-        p = findPic(saved.pic);
+        const savedPic = saved.pic;
+        p = sponsors.pics.find((x) => x.id === savedPic) ?? findPic(savedPic);
         seed = saved.seed;
       } else if (m === "daily") {
         const d = dailyPick(day!);
-        p = d.pic;
+        // on dates the admin picked, a sponsor picture is today's Daily Jigsaw (gamelake.com only); same cut
+        p = sponsors.daily ?? d.pic;
         seed = d.seed;
       } else {
         const others = [...sponsorRef.current, ...pictures].filter((x) => x.id !== cur.current.pic);
@@ -220,7 +240,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       setReady(true);
       fit();
     },
-    [c, t.hop.start, say, fit, findPic],
+    [c, t.hop.start, say, fit, findPic, embedded],
   );
 
   /** Race: nothing on the table until the round's picture is handed out; races are never saved. */
@@ -386,7 +406,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
     if (!r.toTray) setMoves(nMoves);
     if (status === "ready" && !r.toTray) setStatus("playing");
     if (lesson || tb.teaching !== null) {
-      // the lesson was about the last position; once you move, Hop stops talking about it
+      // the lesson was about the last position; once you move, Hops stops talking about it
       setLesson(null);
       tb.setTeach(null);
       say("idle", t.hop.start);

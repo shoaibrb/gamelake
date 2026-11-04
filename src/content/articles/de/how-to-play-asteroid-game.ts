@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Hop, der Frosch, fliegt ein Seerosen-Raumschiff durch einen sternenklaren Nachthimmel, die Felsen sind freundliche Brocken in Lavendel, Grau und Sand, und die Untertassen haben kleine lächelnde Gesichter. Die Regeln sind die des klassischen Arcade-Spiels.",
+          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Hops, der Frosch, fliegt ein Seerosen-Raumschiff durch einen sternenklaren Nachthimmel, die Felsen sind freundliche Brocken in Lavendel, Grau und Sand, und die Untertassen haben kleine lächelnde Gesichter. Die Regeln sind die des klassischen Arcade-Spiels.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Der Nachthimmel mit gestricheltem Rand. Hops Schiff steht nahe am rechten Rand und zeigt nach rechts; ein Pfeil verlässt den rechten Rand, ein anderer kommt auf derselben Höhe von links herein. Ein Schuss, der rechts hinausgeflogen ist, trifft gleich einen mittleren Felsen nahe am linken Rand.",
+          alt: "Der Nachthimmel mit gestricheltem Rand. Hops' Schiff steht nahe am rechten Rand und zeigt nach rechts; ein Pfeil verlässt den rechten Rand, ein anderer kommt auf derselben Höhe von links herein. Ein Schuss, der rechts hinausgeflogen ist, trifft gleich einen mittleren Felsen nahe am linken Rand.",
           caption:
             "Wer an einem Rand hinausfliegt, kommt am gegenüberliegenden wieder herein. Auch Schüsse wechseln die Seite, deshalb lässt sich der Felsen links von rechts treffen.",
         },
@@ -256,7 +256,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Schalte **Zeig's mir** ein, dann wird das Spiel etwas langsamer und Hop hilft dir: Er kreist den Felsen ein, der dir gleich gefährlich wird, zeichnet eine gepunktete Linie zu der Stelle, an der dein Schuss ihn trifft, und sagt dir, wenn du zu schnell fliegst. Spiele mit Hilfe sind Training und zählen deshalb nicht als Rekord. Strategie über die Regeln hinaus findest du in [unseren Tipps für einen Highscore](/de/ratgeber/asteroid-spiel-tipps/).",
+          text: "Schalte **Zeig's mir** ein, dann wird das Spiel etwas langsamer und Hops hilft dir: Er kreist den Felsen ein, der dir gleich gefährlich wird, zeichnet eine gepunktete Linie zu der Stelle, an der dein Schuss ihn trifft, und sagt dir, wenn du zu schnell fliegst. Spiele mit Hilfe sind Training und zählen deshalb nicht als Rekord. Strategie über die Regeln hinaus findest du in [unseren Tipps für einen Highscore](/de/ratgeber/asteroid-spiel-tipps/).",
         },
       ],
     },

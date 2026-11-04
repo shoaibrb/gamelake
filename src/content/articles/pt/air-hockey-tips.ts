@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "O Hop vai chutar pela direita. Uma linha tracejada vai do meio do seu gol até a pérola, e a sua vitória-régia espera nessa linha, um pouco à frente do gol.",
+          alt: "O Hops vai chutar pela direita. Uma linha tracejada vai do meio do seu gol até a pérola, e a sua vitória-régia espera nessa linha, um pouco à frente do gol.",
           caption:
             "Conforme o disco se move, deslize para continuar na linha entre ele e o meio do seu gol.",
         },
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "O Hop protege o lado direito do gol dele. Uma linha pontilhada verde-limão vai reto da pérola, do seu lado, até a parte esquerda do gol do Hop.",
+          alt: "O Hops protege o lado direito do gol dele. Uma linha pontilhada verde-limão vai reto da pérola, do seu lado, até a parte esquerda do gol do Hops.",
           caption:
-            "Traçado com a física do jogo: o Hop está à direita, então um chute reto para o lado esquerdo entra.",
+            "Traçado com a física do jogo: o Hops está à direita, então um chute reto para o lado esquerdo entra.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "O Hop fecha o meio do gol dele. Uma linha tracejada creme vai da pérola até uma cópia do gol desenhada além da borda direita. O caminho pontilhado verde-limão da pérola bate na borda direita no meio da mesa e entra no gol de verdade do Hop, passando pela vitória-régia dele.",
+          alt: "O Hops fecha o meio do gol dele. Uma linha tracejada creme vai da pérola até uma cópia do gol desenhada além da borda direita. O caminho pontilhado verde-limão da pérola bate na borda direita no meio da mesa e entra no gol de verdade do Hops, passando pela vitória-régia dele.",
           caption:
             "Mire na imagem refletida do gol além da borda: o rebote leva o disco ao gol de verdade (traçado com a física do jogo).",
         },
@@ -130,15 +130,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Treine contra o Hop",
+      heading: "6. Treine contra o Hops",
       blocks: [
         {
           type: "p",
-          text: "O [Air Hockey do GameLake](/pt/jogos/air-hockey/) é um bom lugar para treinar esses hábitos. O Hop joga de um jeito diferente em cada nível:",
+          text: "O [Air Hockey do GameLake](/pt/jogos/air-hockey/) é um bom lugar para treinar esses hábitos. O Hops joga de um jeito diferente em cada nível:",
         },
         {
           type: "table",
-          head: ["Nível", "Como o Hop joga", "O que vence ele"],
+          head: ["Nível", "Como o Hops joga", "O que vence ele"],
           rows: [
             [
               "Fácil",
@@ -157,11 +157,11 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Como o sapo Hop joga em cada nível do Air Hockey do GameLake.",
+            "Como o sapo Hops joga em cada nível do Air Hockey do GameLake.",
         },
         {
           type: "p",
-          text: "Ligue o **Me ensina** e o Hop mostra, enquanto você joga, onde ficar e qual chute dar, reto ou tabelando, com uma linha pontilhada para a pérola e uma frase explicando por quê. O jogo fica um pouco mais lento enquanto ele ensina, e as partidas com ajuda são treino, então não contam no seu histórico.",
+          text: "Ligue o **Me ensina** e o Hops mostra, enquanto você joga, onde ficar e qual chute dar, reto ou tabelando, com uma linha pontilhada para a pérola e uma frase explicando por quê. O jogo fica um pouco mais lento enquanto ele ensina, e as partidas com ajuda são treino, então não contam no seu histórico.",
         },
       ],
     },

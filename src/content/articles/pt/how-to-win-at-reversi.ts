@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O Reversi (também vendido com o nome comercial Othello) é jogado num tabuleiro 8×8 que começa com quatro peças no meio, duas de cada cor. No GameLake você joga com as vitórias-régias verdes e começa; o Hop joga com as flores de lótus cor-de-rosa.",
+          text: "O Reversi (também vendido com o nome comercial Othello) é jogado num tabuleiro 8×8 que começa com quatro peças no meio, duas de cada cor. No GameLake você joga com as vitórias-régias verdes e começa; o Hops joga com as flores de lótus cor-de-rosa.",
         },
         {
           type: "ul",
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Jogue contra o Hop no **Fácil**, **Médio** ou **Difícil**, ou com um amigo na mesma tela. O Fácil só pensa uma jogada à frente e costuma entregar cantos, então é um bom lugar para treinar como pegá-los. O Médio pensa duas jogadas à frente, e o Difícil pensa cinco e joga as últimas dez casas com perfeição.",
+          text: "Jogue contra o Hops no **Fácil**, **Médio** ou **Difícil**, ou com um amigo na mesma tela. O Fácil só pensa uma jogada à frente e costuma entregar cantos, então é um bom lugar para treinar como pegá-los. O Médio pensa duas jogadas à frente, e o Difícil pensa cinco e joga as últimas dez casas com perfeição.",
         },
         {
           type: "p",
-          text: "Toque em **Me ensina** para receber uma dica a qualquer momento. O Hop marca uma jogada forte e dá o motivo mais simples para ela: pegar um canto, bloquear um, evitar uma casa ao lado de um canto vazio (anel laranja), deixar você com menos respostas ou, perto do fim, a margem exata de vitória que ele contou.",
+          text: "Toque em **Me ensina** para receber uma dica a qualquer momento. O Hops marca uma jogada forte e dá o motivo mais simples para ela: pegar um canto, bloquear um, evitar uma casa ao lado de um canto vazio (anel laranja), deixar você com menos respostas ou, perto do fim, a margem exata de vitória que ele contou.",
         },
       ],
     },

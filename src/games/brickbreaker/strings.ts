@@ -384,7 +384,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
   },
 };
 
-/** "Teach me": Hop shows where to catch the pearl on the log to hit a chosen brick. */
+/** "Teach me": Hops shows where to catch the pearl on the log to hit a chosen brick. */
 export type BrickTeach = {
   hello: string;
   /** Parts of the log, as used inside `aim`: left end, left side, middle, right side, right end. */

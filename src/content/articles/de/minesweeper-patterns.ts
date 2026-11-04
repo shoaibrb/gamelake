@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Auf GameLake wird jedes Spielfeld so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt, und das macht es zum guten Ort, diese Formen zu üben: Wenn du feststeckst, gibt es immer eine Schlussfolgerung. Tippe auf **Zeig's mir**, und Hop umrandet die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt in einfachen Worten, warum, genau wie die Bilder auf dieser Seite.",
+          text: "Auf GameLake wird jedes Spielfeld so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt, und das macht es zum guten Ort, diese Formen zu üben: Wenn du feststeckst, gibt es immer eine Schlussfolgerung. Tippe auf **Zeig's mir**, und Hops umrandet die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt in einfachen Worten, warum, genau wie die Bilder auf dieser Seite.",
         },
         {
           type: "ol",

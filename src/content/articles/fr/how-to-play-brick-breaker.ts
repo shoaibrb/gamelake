@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Vous découvrez le jeu ? Appuyez sur **Apprends-moi**. Chaque fois que la perle redescend, Hop dessine où elle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra ensuite vers une brique qu'il a choisie, et il l'explique en une phrase. La perle va un peu moins vite, et une partie guidée compte comme entraînement : elle reste hors classement.",
+          text: "Vous découvrez le jeu ? Appuyez sur **Apprends-moi**. Chaque fois que la perle redescend, Hops dessine où elle va tomber, une bûche transparente là où la rattraper et la ligne qu'elle prendra ensuite vers une brique qu'il a choisie, et il l'explique en une phrase. La perle va un peu moins vite, et une partie guidée compte comme entraînement : elle reste hors classement.",
         },
       ],
     },

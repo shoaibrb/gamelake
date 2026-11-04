@@ -293,7 +293,7 @@ export type Lesson = {
   kind: LessonKind;
   line: LineRef;
   clue: number[];
-  /** Grid indices Hop wants changed. */
+  /** Grid indices Hops wants changed. */
   targets: number[];
   /** FILLED or CROSSED: what to put on the targets. */
   put: CellState;

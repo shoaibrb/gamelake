@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Algunos campos dan un premio por un hoyo en uno en el último hoyo. En GameLake, el hoyo en uno es el resultado que más puntos da, Hop lanza fuegos artificiales y aparece como una casilla dorada en tu tarjeta.",
+          text: "Algunos campos dan un premio por un hoyo en uno en el último hoyo. En GameLake, el hoyo en uno es el resultado que más puntos da, Hops lanza fuegos artificiales y aparece como una casilla dorada en tu tarjeta.",
         },
       ],
     },
@@ -158,7 +158,7 @@ const article: TranslatedArticle = {
             "**Diario:** un recorrido nuevo de nueve hoyos cada día, igual para todos, con tres hoyos fáciles, tres medios y tres difíciles.",
             "**2–4 jugadores:** pasaos un mismo móvil. Cada jugador termina el hoyo por turnos y la tarjeta compartida guarda los golpes de todos.",
             "**Carrera:** juega los mismos nueve hoyos que alguien online a la vez. Gana quien use menos golpes; terminar más hoyos gana a terminar menos.",
-            "**Enséñame:** Hop dibuja una buena línea y una buena fuerza para tu próximo golpe y te explica por qué funciona.",
+            "**Enséñame:** Hops dibuja una buena línea y una buena fuerza para tu próximo golpe y te explica por qué funciona.",
           ],
         },
         {

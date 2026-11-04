@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schiffe versenken ist das klassische Ratespiel zur See. Auf GameLake versteckt ihr, du und Hop, je fünf Boote auf einem 10×10-See, Reihen A bis J und Spalten 1 bis 10:",
+          text: "Schiffe versenken ist das klassische Ratespiel zur See. Auf GameLake versteckt ihr, du und Hops, je fünf Boote auf einem 10×10-See, Reihen A bis J und Spalten 1 bis 10:",
         },
         {
           type: "table",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Fang dein Schachbrettmuster also in der Mitte an und arbeite dich nach außen. Häufen sich die Fehlschüsse, zähl im Kopf neu: Ein Feld, das von Fehlschüssen eingeschlossen ist, kann die Fähre nicht mehr aufnehmen, offene Wasserflächen werden also zu den besten Zielen. Genau so spielt Hop auf **Schwer**.",
+          text: "Fang dein Schachbrettmuster also in der Mitte an und arbeite dich nach außen. Häufen sich die Fehlschüsse, zähl im Kopf neu: Ein Feld, das von Fehlschüssen eingeschlossen ist, kann die Fähre nicht mehr aufnehmen, offene Wasserflächen werden also zu den besten Zielen. Genau so spielt Hops auf **Schwer**.",
         },
       ],
     },
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Gegen Hop auf Schwer: bevorzuge die Ränder.** Schwer zielt dorthin, wo Boote am wahrscheinlichsten passen, und das ist die Mitte. In 3.000 Testpartien, die wir mit dem Code des Spiels laufen ließen, hielten Flotten mit mindestens der Hälfte ihrer Felder am Rand gegen Schwer etwa vier Schüsse länger durch als Flotten mit weniger als einem Fünftel dort.",
+            "**Gegen Hops auf Schwer: bevorzuge die Ränder.** Schwer zielt dorthin, wo Boote am wahrscheinlichsten passen, und das ist die Mitte. In 3.000 Testpartien, die wir mit dem Code des Spiels laufen ließen, hielten Flotten mit mindestens der Hälfte ihrer Felder am Rand gegen Schwer etwa vier Schüsse länger durch als Flotten mit weniger als einem Fünftel dort.",
             "**Auf Leicht und Mittel ist es fast egal.** Leicht schießt zufällig und Mittel sucht im Schachbrettmuster, keine Aufstellung ist also viel sicherer als eine andere. In unseren Testpartien lag der Unterschied bei etwa einem Schuss.",
             "**Gegen Menschen: meide Muster.** Alle fünf Boote in einer Reihe oder jedes Mal dieselbe Aufstellung fallen auf. Misch Ränder und offenes Wasser, waagerecht und senkrecht.",
             "**Versteck das Kanu gut.** Mit zwei Feldern ist es das am schwersten zu findende Boot: Gegen Schwer war es in mehr als der Hälfte unserer Testpartien das letzte Boot, das noch schwamm, und ein Boot, das noch schwimmt, heißt, dass das Spiel noch nicht verloren ist.",
@@ -236,11 +236,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "So spielt Hop",
+      heading: "So spielt Hops",
       blocks: [
         {
           type: "table",
-          head: ["Stufe", "Wie Hop sucht", "Nach einem Treffer"],
+          head: ["Stufe", "Wie Hops sucht", "Nach einem Treffer"],
           rows: [
             ["Leicht", "Zufällige Felder", "Versenkt das Boot"],
             [
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Um Schwer zu schlagen, musst du mindestens so gut suchen wie er, also Schachbrettmuster, Mitte zuerst und Abstandsregel zusammen. Wenn dir Logik- und Wahrscheinlichkeitsspiele Spaß machen, nutzen die [Minesweeper Tricks](/de/ratgeber/minesweeper-tricks/) dieselbe Art zu denken, und [Dame gewinnen](/de/ratgeber/dame-strategie/) und [Vier in einer Reihe gewinnen](/de/ratgeber/vier-in-einer-reihe-strategie/) sind gute nächste Herausforderungen gegen Hop.",
+          text: "Um Schwer zu schlagen, musst du mindestens so gut suchen wie er, also Schachbrettmuster, Mitte zuerst und Abstandsregel zusammen. Wenn dir Logik- und Wahrscheinlichkeitsspiele Spaß machen, nutzen die [Minesweeper Tricks](/de/ratgeber/minesweeper-tricks/) dieselbe Art zu denken, und [Dame gewinnen](/de/ratgeber/dame-strategie/) und [Vier in einer Reihe gewinnen](/de/ratgeber/vier-in-einer-reihe-strategie/) sind gute nächste Herausforderungen gegen Hops.",
         },
       ],
     },
@@ -269,7 +269,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wo stellt man seine Schiffe am besten auf?",
-      "Kein Feld ist immer sicher, aber gegen einen Gegner, der mit Wahrscheinlichkeiten rechnet, wie Hop auf Schwer, halten Boote am Rand etwas länger, weil die Mitte zuerst abgesucht wird. Gegen Menschen meide vorhersehbare Muster.",
+      "Kein Feld ist immer sicher, aber gegen einen Gegner, der mit Wahrscheinlichkeiten rechnet, wie Hops auf Schwer, halten Boote am Rand etwas länger, weil die Mitte zuerst abgesucht wird. Gegen Menschen meide vorhersehbare Muster.",
     ],
     [
       "Was ist der beste erste Schuss?",

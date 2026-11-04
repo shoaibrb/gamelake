@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O xadrez do GameLake segue todas essas regras, incluindo roque, en passant e promoção do peão, então você pode treiná-las contra o Hop ou com um amigo. Ainda está aprendendo as peças? Comece por [como as peças de xadrez se movem](/pt/guias/movimento-das-pecas-de-xadrez/).",
+          text: "O xadrez do GameLake segue todas essas regras, incluindo roque, en passant e promoção do peão, então você pode treiná-las contra o Hops ou com um amigo. Ainda está aprendendo as peças? Comece por [como as peças de xadrez se movem](/pt/guias/movimento-das-pecas-de-xadrez/).",
         },
       ],
     },

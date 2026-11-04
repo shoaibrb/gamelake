@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Você nem precisa de um tabuleiro para aprender: o [4 em Linha do GameLake](/pt/jogos/4-em-linha/) usa a mesma grade 7×6, com peças verdes para você e laranja para o sapo Hop ou um amigo.",
+          text: "Você nem precisa de um tabuleiro para aprender: o [4 em Linha do GameLake](/pt/jogos/4-em-linha/) usa a mesma grade 7×6, com peças verdes para você e laranja para o sapo Hops ou um amigo.",
         },
       ],
     },
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Toque (ou clique) numa coluna para soltar a sua peça verde. Jogue contra o **sapo Hop** no Fácil, Médio ou Difícil: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que faz do Difícil um teste de verdade. Escolha **2 jogadores** para jogar com um amigo no mesmo celular ou computador, passando o aparelho a cada vez. É grátis, roda no navegador e não precisa baixar nada.",
+          text: "Toque (ou clique) numa coluna para soltar a sua peça verde. Jogue contra o **sapo Hops** no Fácil, Médio ou Difícil: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, o que faz do Difícil um teste de verdade. Escolha **2 jogadores** para jogar com um amigo no mesmo celular ou computador, passando o aparelho a cada vez. É grátis, roda no navegador e não precisa baixar nada.",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar 4 em linha sozinho?",
-      "Dá. No GameLake você pode jogar contra o sapo Hop no Fácil, Médio ou Difícil, ou escolher 2 jogadores para uma partida com um amigo no mesmo aparelho.",
+      "Dá. No GameLake você pode jogar contra o sapo Hops no Fácil, Médio ou Difícil, ou escolher 2 jogadores para uma partida com um amigo no mesmo aparelho.",
     ],
   ],
   related: [

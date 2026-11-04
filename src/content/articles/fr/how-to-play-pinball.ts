@@ -63,7 +63,7 @@ const article: TranslatedArticle = {
             "**Slingshots :** les triangles au-dessus des flips. Leurs bords en caoutchouc renvoient la bille à travers la table.",
             "**Couloirs :** des passages étroits où la bille roule. Ici, les trois couloirs nénuphar du haut.",
             "**Cibles :** des choses à toucher. Les cibles fixes (H, O et P) restent en place ; les cibles tombantes (les nénuphars) tombent quand on les touche.",
-            "**Trou :** un trou qui retient la bille un instant puis la renvoie. Sur cette table, c'est la souche creuse de Hop.",
+            "**Trou :** un trou qui retient la bille un instant puis la renvoie. Sur cette table, c'est la souche creuse de Hops.",
             "**Orbites :** de longues boucles autour du haut de la table, où l'on entre par la gauche ou par la droite.",
             "**Couloirs de retour, couloirs extérieurs et sortie :** les passages du bas. Les couloirs de retour ramènent la bille vers un flip ; les couloirs extérieurs et l'espace entre les flips la font perdre.",
           ],
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Vous ne savez pas quoi faire ? Appuyez sur **Apprends-moi** : Hop indique le prochain tir et l'endroit du flip d'où le jouer (les parties guidées ne comptent pas pour le record). Deux choses à savoir dès le départ. D'abord, un flip levé **attrape** la bille : laissez-la rouler sur un flip que vous tenez levé et elle s'arrête en bas du flip, pour que vous preniez votre temps. Ensuite, **l'endroit** où la bille se trouve sur le flip décide où elle part, ce que le [guide d'astuces de flipper](/fr/guides/astuces-flipper/) explique avec des schémas.",
+          text: "Vous ne savez pas quoi faire ? Appuyez sur **Apprends-moi** : Hops indique le prochain tir et l'endroit du flip d'où le jouer (les parties guidées ne comptent pas pour le record). Deux choses à savoir dès le départ. D'abord, un flip levé **attrape** la bille : laissez-la rouler sur un flip que vous tenez levé et elle s'arrête en bas du flip, pour que vous preniez votre temps. Ensuite, **l'endroit** où la bille se trouve sur le flip décide où elle part, ce que le [guide d'astuces de flipper](/fr/guides/astuces-flipper/) explique avec des schémas.",
         },
         {
           type: "diagram",
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
             ],
             ["Orbite (boucle gauche ou droite)", "1 000 (3 000 pendant le multibille)"],
             [
-              "Souche de Hop",
+              "Souche de Hops",
               "750 (2 500 quand elle lance le multibille, 5 000 pour un jackpot pendant le multibille)",
             ],
             ["Tir d'adresse", "3 000"],
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le multibille, c'est plusieurs billes sur la table à la fois, et c'est là que se font les plus gros scores. Touchez les cibles **H, O et P** à gauche pour l'allumer, puis envoyez la bille dans la **souche de Hop** à droite. Hop la garde un instant pendant que deux autres billes sont lancées, et vous avez 12 secondes de bille sauvée pour vous installer.",
+          text: "Le multibille, c'est plusieurs billes sur la table à la fois, et c'est là que se font les plus gros scores. Touchez les cibles **H, O et P** à gauche pour l'allumer, puis envoyez la bille dans la **souche de Hops** à droite. Hops la garde un instant pendant que deux autres billes sont lancées, et vous avez 12 secondes de bille sauvée pour vous installer.",
         },
         {
           type: "p",
@@ -253,7 +253,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qu'est-ce que le multibille au flipper ?",
-      "Le multibille est un mode avec deux billes ou plus en jeu à la fois, en général avec des jackpots qui valent bien plus que les tirs normaux. Sur GameLake, on l'allume avec les cibles H-O-P et on le lance dans la souche de Hop.",
+      "Le multibille est un mode avec deux billes ou plus en jeu à la fois, en général avec des jackpots qui valent bien plus que les tirs normaux. Sur GameLake, on l'allume avec les cibles H-O-P et on le lance dans la souche de Hops.",
     ],
     [
       "Peut-on jouer au flipper sur mobile ?",

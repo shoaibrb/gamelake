@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   slug: "masa-tenisi-taktikleri",
   game: "pingpong",
   title: "Masa Tenisi Taktikleri: Daha Çok Sayı Nasıl Kazanılır?",
-  seoTitle: "Masa Tenisi Taktikleri: Açı, Falso, Hop | GameLake",
+  seoTitle: "Masa Tenisi Taktikleri: Açı, Falso, Hops | GameLake",
   description:
     "Sayı kazandıran masa tenisi taktikleri: raketin kenarıyla vur, yan kenarları kullan, falso ver, rakibinden uzağa nişan al ve ortaya geri dön.",
   published: "2026-11-01",
@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Hop'un Zor'da yaptığı da tam olarak budur: top senin raketinden uzağa uçsun diye onu bilerek ortadan uzakta karşılar. Hangi yöne eğildiğine bak, geleceğini görürsün.",
+          text: "Hops'un Zor'da yaptığı da tam olarak budur: top senin raketinden uzağa uçsun diye onu bilerek ortadan uzakta karşılar. Hangi yöne eğildiğine bak, geleceğini görürsün.",
         },
       ],
     },
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Öğret**'i aç; Hop topun bütün yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi senin için çizer. Birkaç ralliden sonra sekişleri kendin görmeye başlarsın. Yardımlı oyunlar antrenmandır, galibiyet sayılmaz.",
+          text: "**Öğret**'i aç; Hops topun bütün yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi senin için çizer. Birkaç ralliden sonra sekişleri kendin görmeye başlarsın. Yardımlı oyunlar antrenmandır, galibiyet sayılmaz.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her vuruştan sonra raketini kendi ucunun ortasına doğru geri kaydır. Ortadan iki tarafa gönderilen topa da yetişebilirsin; köşeden ise iyi tek bir açı seni yener. Hop bunu her seviyede yapar, bu yüzden basit bir düz vuruşla onu yakalamak bu kadar zordur.",
+          text: "Her vuruştan sonra raketini kendi ucunun ortasına doğru geri kaydır. Ortadan iki tarafa gönderilen topa da yetişebilirsin; köşeden ise iyi tek bir açı seni yener. Hops bunu her seviyede yapar, bu yüzden basit bir düz vuruşla onu yakalamak bu kadar zordur.",
         },
       ],
     },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Seviye", "Hop nasıl oynar"],
+          head: ["Seviye", "Hops nasıl oynar"],
           rows: [
             [
               "Kolay",
@@ -158,15 +158,15 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Masa tenisinde nasıl hızla gelişilir?",
-      "Açı yaratmak için raketin kenarlarıyla vur, rakibinden uzağa nişan al ve her vuruştan sonra ortaya dön. Kolay ya da Orta'daki Hop gibi istikrarlı bir rakibe karşı çalışmak bu alışkanlıkları çabucak kazandırır.",
+      "Açı yaratmak için raketin kenarlarıyla vur, rakibinden uzağa nişan al ve her vuruştan sonra ortaya dön. Kolay ya da Orta'daki Hops gibi istikrarlı bir rakibe karşı çalışmak bu alışkanlıkları çabucak kazandırır.",
     ],
     [
       "Masa tenisi topuna nasıl falso verilir?",
       "Gerçek masa tenisinde topa düz vurmak yerine raketle onu sıyırırsın. GameLake oyununda vuruş anında raketini yana oynatırsın; kaydırma ne kadar hızlıysa top o kadar kavis çizer.",
     ],
     [
-      "Zor'da Hop nasıl yenilir?",
-      "Topa erken git, raketinin kenarıyla onu Hop'un raketinden uzak tarafa gönder ve ilk tahmini yanlış çıksın diye kenar sekişleriyle falsoyu kullan. Uzun ralliler hızlanır, o yüzden o vurur vurmaz hareket etmeye başla.",
+      "Zor'da Hops nasıl yenilir?",
+      "Topa erken git, raketinin kenarıyla onu Hops'un raketinden uzak tarafa gönder ve ilk tahmini yanlış çıksın diye kenar sekişleriyle falsoyu kullan. Uzun ralliler hızlanır, o yüzden o vurur vurmaz hareket etmeye başla.",
     ],
     [
       "Top neden sürekli hızlanıyor?",
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Yardımlı oyunlar sayılır mı?",
-      "Hayır. Öğret açıkken Hop sana nereye gideceğini gösterir ve oyun biraz yavaşlar, bu yüzden bu oyunlar antrenmandır; galibiyetlerine ve sıralamaya yazılmaz.",
+      "Hayır. Öğret açıkken Hops sana nereye gideceğini gösterir ve oyun biraz yavaşlar, bu yüzden bu oyunlar antrenmandır; galibiyetlerine ve sıralamaya yazılmaz.",
     ],
   ],
   related: [

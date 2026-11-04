@@ -14,9 +14,9 @@ const en: LegalSet = {
         ],
       },
       {
-        heading: "Meet Hop",
+        heading: "Meet Hops",
         body: [
-          "Hop is the frog who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
+          "Hops is the frog who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const en: LegalSet = {
       {
         heading: "What is stored on your device",
         body: [
-          "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and Hop's hats, and, once you've finished a game, a random session key that links this device to your guest player or account.",
+          "To make the games work, we keep a few things in your browser's local storage: your game progress and saved games, settings such as sound, your level, XP and Hops' hats, and, once you've finished a game, a random session key that links this device to your guest player or account.",
           "This stays on your device. You can remove it at any time by clearing this site's data in your browser.",
         ],
       },
@@ -149,7 +149,7 @@ const en: LegalSet = {
       {
         heading: "Our content",
         body: [
-          "The games, artwork, characters (including Hop), text and code on GameLake belong to GameLake. You're welcome to share links and screenshots, but please don't copy or republish the games or artwork.",
+          "The games, artwork, characters (including Hops), text and code on GameLake belong to GameLake. You're welcome to share links and screenshots, but please don't copy or republish the games or artwork.",
         ],
       },
       {

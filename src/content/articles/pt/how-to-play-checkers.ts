@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as vitórias-régias verdes e o sapo Hop com os discos de madeira escura, e as peças ficam nas casas de água.",
+          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as vitórias-régias verdes e o sapo Hops com os discos de madeira escura, e as peças ficam nas casas de água.",
         },
         {
           type: "p",
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O jeito mais rápido de aprender é jogar algumas partidas. No GameLake, o nível **Fácil** do Hop erra de propósito, o jogo mostra todos os lances válidos quando você pega uma peça, as peças que precisam capturar ganham um anel laranja tracejado e o **Me ensina** destaca um bom lance e explica o porquê em palavras simples. Quando estiver pronto para começar a ganhar, leia [como ganhar no jogo de damas](/pt/guias/como-ganhar-no-jogo-de-damas/).",
+          text: "O jeito mais rápido de aprender é jogar algumas partidas. No GameLake, o nível **Fácil** do Hops erra de propósito, o jogo mostra todos os lances válidos quando você pega uma peça, as peças que precisam capturar ganham um anel laranja tracejado e o **Me ensina** destaca um bom lance e explica o porquê em palavras simples. Quando estiver pronto para começar a ganhar, leia [como ganhar no jogo de damas](/pt/guias/como-ganhar-no-jogo-de-damas/).",
         },
       ],
     },

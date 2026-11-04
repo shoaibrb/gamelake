@@ -335,7 +335,7 @@ export type State = {
   over: boolean;
   cleared: boolean;
   t: number;
-  /** Speed factor ("Teach me" plays a little slower so there's time to follow Hop's line). */
+  /** Speed factor ("Teach me" plays a little slower so there's time to follow Hops' line). */
   pace: number;
   events: Ev[];
 };
@@ -869,7 +869,7 @@ function worth(b: Brick) {
 }
 
 /**
- * Hop's suggestion for the falling pearl: where it will land, which spot on the log to catch it with
+ * Hops' suggestion for the falling pearl: where it will land, which spot on the log to catch it with
  * and the brick that sends it to (traced with the same bounce rules as the game). Null when no pearl is
  * falling towards the log.
  */

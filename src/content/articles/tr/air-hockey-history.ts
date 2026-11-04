@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) klasik kuralları (7'ye ilk ulaşan kazanır, kendi yarın, golü yiyene servis) nilüfer yaprağı raketli ve inci diskli bir göl masasında korur. Kurbağa Hop'a karşı üç seviyede ya da aynı cihazda bir arkadaşına karşı oynayabilir, hava delikli beyaz bir salon masası ve LED skor tabelası için **Klasik görünüm**'ü açabilir ya da Hop'un sana nerede duracağını ve hangi şutu atacağını göstermesi için **Öğret**'i açabilirsin.",
+          text: "[GameLake'in Air Hockey oyunu](/tr/oyunlar/air-hockey/) klasik kuralları (7'ye ilk ulaşan kazanır, kendi yarın, golü yiyene servis) nilüfer yaprağı raketli ve inci diskli bir göl masasında korur. Kurbağa Hops'a karşı üç seviyede ya da aynı cihazda bir arkadaşına karşı oynayabilir, hava delikli beyaz bir salon masası ve LED skor tabelası için **Klasik görünüm**'ü açabilir ya da Hops'un sana nerede duracağını ve hangi şutu atacağını göstermesi için **Öğret**'i açabilirsin.",
         },
       ],
     },

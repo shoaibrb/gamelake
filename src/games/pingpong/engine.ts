@@ -1,5 +1,5 @@
 /**
- * Ping Pong on the lake: the physics, scoring and Hop's paddle.
+ * Ping Pong on the lake: the physics, scoring and Hops' paddle.
  *
  * Plain TypeScript with no browser APIs: the game, the tuning simulation and the online table
  * (tables/src/plugins/pingpong.ts) all run this same code. The table is a portrait rectangle
@@ -280,7 +280,7 @@ export function newGame(
   };
 }
 
-/** Advance the game one physics step. Paddles are moved by the caller (input or Hop). */
+/** Advance the game one physics step. Paddles are moved by the caller (input or Hops). */
 export function tickGame(g: Game) {
   g.t += STEP;
   if (g.phase === "over") return;
@@ -346,7 +346,7 @@ export function tickGame(g: Game) {
   }
 }
 
-/* ================================ Hop's paddle ================================ */
+/* ================================ Hops' paddle ================================ */
 
 export type BotCfg = {
   /** Seconds before he starts moving after the ball turns towards him. */
@@ -407,7 +407,7 @@ export const newBot = (cfg: BotCfg, side: Side): Bot => ({
 const gauss = (rand: () => number) => (rand() + rand() + rand() - 1.5) / 0.5;
 
 /**
- * Move Hop's paddle for `dt` seconds. `opp` is the other paddle (he aims away from it).
+ * Move Hops' paddle for `dt` seconds. `opp` is the other paddle (he aims away from it).
  * Returns the paddle's new x and velocity.
  */
 export function botMove(
@@ -502,7 +502,7 @@ export type Lesson = {
   edge: -1 | 0 | 1;
 };
 
-/** Hop's coaching for `side` right now: where the ball will arrive, where to stand and why. */
+/** Hops' coaching for `side` right now: where the ball will arrive, where to stand and why. */
 export function teach(g: Game, side: Side): Lesson | null {
   const me = g.pads[side];
   const opp = g.pads[side === 0 ? 1 : 0];

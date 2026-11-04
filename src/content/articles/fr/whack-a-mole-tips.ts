@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Activez **Apprends-moi** pour vous entraîner avec Hop : il montre le prochain trou d'où une taupe va sortir avant qu'elle n'apparaisse, vous prévient quand la tortue arrive et ralentit un peu la manche. Les manches guidées ne comptent pas pour le record : vous pouvez essayer librement. Quand vous êtes prêt, le **Quotidien** donne à tout le monde les mêmes taupes dans les mêmes trous, la façon la plus équitable de comparer vos scores avec vos amis, et l'onglet **Course** vous permet de jouer la même manche que quelqu'un d'autre en même temps, en voyant le score de l'autre en direct.",
+          text: "Activez **Apprends-moi** pour vous entraîner avec Hops : il montre le prochain trou d'où une taupe va sortir avant qu'elle n'apparaisse, vous prévient quand la tortue arrive et ralentit un peu la manche. Les manches guidées ne comptent pas pour le record : vous pouvez essayer librement. Quand vous êtes prêt, le **Quotidien** donne à tout le monde les mêmes taupes dans les mêmes trous, la façon la plus équitable de comparer vos scores avec vos amis, et l'onglet **Course** vous permet de jouer la même manche que quelqu'un d'autre en même temps, en voyant le score de l'autre en direct.",
         },
         {
           type: "p",

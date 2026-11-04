@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Uma mesa de air hockey na vertical. A metade de baixo está sombreada em verde-limão: é a sua metade, com a sua vitória-régia na frente do seu gol. A vitória-régia do Hop protege o gol de cima, e a pérola está do seu lado da linha do meio.",
+          alt: "Uma mesa de air hockey na vertical. A metade de baixo está sombreada em verde-limão: é a sua metade, com a sua vitória-régia na frente do seu gol. A vitória-régia do Hops protege o gol de cima, e a pérola está do seu lado da linha do meio.",
           caption:
-            "A sua metade é a sombreada: só ali você pode jogar o disco. O Hop defende o gol de cima.",
+            "A sua metade é a sombreada: só ali você pode jogar o disco. O Hops defende o gol de cima.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Quer experimentar agora? [Jogue Air Hockey grátis](/pt/jogos/air-hockey/) contra o sapo Hop. No Fácil ele é lento e muitas vezes chega um pouco atrasado, o que faz dele um bom lugar para aprender.",
+          text: "Quer experimentar agora? [Jogue Air Hockey grátis](/pt/jogos/air-hockey/) contra o sapo Hops. No Fácil ele é lento e muitas vezes chega um pouco atrasado, o que faz dele um bom lugar para aprender.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "O Hop vai bater na pérola no alto à esquerda. Uma linha tracejada vai do meio do seu gol até a pérola, e a sua vitória-régia está nessa linha, um pouco à frente do gol, dentro de um anel verde-limão.",
+          alt: "O Hops vai bater na pérola no alto à esquerda. Uma linha tracejada vai do meio do seu gol até a pérola, e a sua vitória-régia está nessa linha, um pouco à frente do gol, dentro de um anel verde-limão.",
           caption:
             "Fique na linha que vai do meio do seu gol até o disco, um pouco à frente.",
         },
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Não sabe onde ficar nem para onde chutar? Ligue o **Me ensina** no jogo: o Hop marca o lugar da sua vitória-régia e desenha o caminho da pérola para um bom chute, com uma frase explicando por quê. Partidas com ajuda são treino e não contam no seu histórico.",
+          text: "Não sabe onde ficar nem para onde chutar? Ligue o **Me ensina** no jogo: o Hops marca o lugar da sua vitória-régia e desenha o caminho da pérola para um bom chute, com uma frase explicando por quê. Partidas com ajuda são treino e não contam no seu histórico.",
         },
       ],
     },

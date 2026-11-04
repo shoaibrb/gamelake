@@ -966,7 +966,7 @@
   .endTitle {
     font-size: 28px;
   }
-  /* phones: no room for level and XP next to Hop; the Teach me button stays */
+  /* phones: no room for level and XP next to Hops; the Teach me button stays */
   .playerStrip {
     margin-bottom: 22px;
   }
@@ -1113,7 +1113,7 @@
   pointer-events: none;
   animation: hintRing 0.9s ease-in-out infinite alternate;
 }
-/* Hop's explanation, right under the board so it's in view with the pads it talks about */
+/* Hops' explanation, right under the board so it's in view with the pads it talks about */
 .lessonNote {
   margin: 10px 0 0;
   padding: 10px 14px;

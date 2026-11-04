@@ -144,11 +144,11 @@ const article: Article = {
         },
         {
           type: "h3",
-          text: "9. Undo, and ask Hop",
+          text: "9. Undo, and ask Hops",
         },
         {
           type: "p",
-          text: "Because there's no luck, Undo is a learning tool: when a plan stalls, step back to where you chose it and try the other branch. GameLake keeps up to 60 moves. **Teach me** has Hop light up a good move and explain it, for example which buried low card it digs out, and it checks with a solver that the deal can still be won.",
+          text: "Because there's no luck, Undo is a learning tool: when a plan stalls, step back to where you chose it and try the other branch. GameLake keeps up to 60 moves. **Teach me** has Hops light up a good move and explain it, for example which buried low card it digs out, and it checks with a solver that the deal can still be won.",
         },
       ],
     },

@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Regra", "A mão mais leve marca…", "Exemplo: você 8, Hop 19"],
+          head: ["Regra", "A mão mais leve marca…", "Exemplo: você 8, Hops 19"],
           rows: [
             [
               "**Todas as outras mãos**",
@@ -93,13 +93,13 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Rodada", "O que aconteceu", "Você", "Hop"],
+          head: ["Rodada", "O que aconteceu", "Você", "Hops"],
           rows: [
-            ["1", "Você bate; o Hop fica com 14", "14", "0"],
-            ["2", "O Hop bate; você fica com 9", "14", "9"],
-            ["3", "Trancou: você 12, Hop 21", "35", "9"],
-            ["4", "O Hop bate; você fica com 23", "35", "32"],
-            ["5", "Você bate; o Hop fica com 17", "**52**", "32"],
+            ["1", "Você bate; o Hops fica com 14", "14", "0"],
+            ["2", "O Hops bate; você fica com 9", "14", "9"],
+            ["3", "Trancou: você 12, Hops 21", "35", "9"],
+            ["4", "O Hops bate; você fica com 23", "35", "32"],
+            ["5", "Você bate; o Hops fica com 17", "**52**", "32"],
           ],
           caption:
             "Os totais acumulados depois de cada rodada. Você passa de 50 na rodada 5 e ganha a partida.",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Bata primeiro e você marca os pontos da mão do Hop.",
+            "Bata primeiro e você marca os pontos da mão do Hops.",
             "Numa rodada trancada, a mão mais leve ganha e marca **todos** os pontos da outra mão. Mãos iguais não marcam nada.",
             "Sem arredondamento: todo ponto conta.",
             "A partida vai até **100** no Médio e no Difícil, e até **50** no Fácil. O placar mostra os dois totais em relação à meta.",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Quer que esses pontos venham para você? O nosso guia de [como ganhar no dominó](/pt/guias/como-ganhar-no-domino/) mostra como manter a mão leve e deixar o Hop com as peças pesadas.",
+          text: "Quer que esses pontos venham para você? O nosso guia de [como ganhar no dominó](/pt/guias/como-ganhar-no-domino/) mostra como manter a mão leve e deixar o Hops com as peças pesadas.",
         },
       ],
     },

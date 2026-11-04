@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
             "**Cambia de método.** Si estabas buscando la pieza que encaja en un hueco, coge una pieza y busca su hueco.",
             "**Fíjate en la forma, no solo en el color.** Un hueco con huecos a los dos lados necesita una pieza con salientes en esos dos lados.",
             "**Descansa un momento.** Volver con la vista fresca suele ser todo lo que hace falta.",
-            "**Usa la imagen.** En GameLake, activa la Guía (en Fácil siempre está activada), toca **Bordes** para ver solo las piezas con un lado recto o toca **Enséñame** para que Hop marque una pieza y te enseñe dónde va.",
+            "**Usa la imagen.** En GameLake, activa la Guía (en Fácil siempre está activada), toca **Bordes** para ver solo las piezas con un lado recto o toca **Enséñame** para que Hops marque una pieza y te enseñe dónde va.",
           ],
         },
         {

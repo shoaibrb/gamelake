@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Als Übung lohnt es sich trotzdem. Gegen einen perfekten Gegner lernst du die sicheren Antworten, bis sie automatisch sitzen, und genau diese Antworten verhindern auch, dass du gegen Menschen verlierst. Auf GameLake spielt Hop, der Frosch, auf **Schwer** perfekt, ein Unentschieden ist dort also ein gutes Ergebnis. Auf **Leicht** und **Mittel** macht er echte Fehler, dort kannst du die Zwickmühlen von oben üben.",
+          text: "Als Übung lohnt es sich trotzdem. Gegen einen perfekten Gegner lernst du die sicheren Antworten, bis sie automatisch sitzen, und genau diese Antworten verhindern auch, dass du gegen Menschen verlierst. Auf GameLake spielt Hops, der Frosch, auf **Schwer** perfekt, ein Unentschieden ist dort also ein gutes Ergebnis. Auf **Leicht** und **Mittel** macht er echte Fehler, dort kannst du die Zwickmühlen von oben üben.",
         },
       ],
     },

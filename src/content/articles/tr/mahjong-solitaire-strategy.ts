@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'in **Öğret**'i de böyle seçer: Hop en çok taş açan çifti yakar ve nedenini açıklar, altta mahsur kalmış bir ikiz için seni uyarır ve seçiminin tahtayı asla kilitlemediğinden emin olmak için hızlı bir arama yapar. Bir adım ilerisini düşünmeyi ödüllendiren başka bulmacalar için [Su Sıralama taktikleri](/tr/rehberler/su-siralama-taktikleri/) ve [Mayın Tarlası nasıl kazanılır](/tr/rehberler/mayin-tarlasi-nasil-kazanilir/) rehberlerine bak.",
+          text: "GameLake'in **Öğret**'i de böyle seçer: Hops en çok taş açan çifti yakar ve nedenini açıklar, altta mahsur kalmış bir ikiz için seni uyarır ve seçiminin tahtayı asla kilitlemediğinden emin olmak için hızlı bir arama yapar. Bir adım ilerisini düşünmeyi ödüllendiren başka bulmacalar için [Su Sıralama taktikleri](/tr/rehberler/su-siralama-taktikleri/) ve [Mayın Tarlası nasıl kazanılır](/tr/rehberler/mayin-tarlasi-nasil-kazanilir/) rehberlerine bak.",
         },
       ],
     },

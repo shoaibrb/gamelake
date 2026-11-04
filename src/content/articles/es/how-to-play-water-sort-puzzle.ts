@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "El **par** es el número de vertidos de la mejor jugada de Hop. Iguálalo para conseguir tres estrellas; con unos pocos vertidos más todavía consigues dos.",
+            "El **par** es el número de vertidos de la mejor jugada de Hops. Iguálalo para conseguir tres estrellas; con unos pocos vertidos más todavía consigues dos.",
             "**Deshacer** anula un vertido, **+ Frasco** añade un frasco vacío extra y **Reiniciar** te devuelve el nivel y tus deshacer.",
             "**Enséñame** calcula una jugada ganadora desde donde estás y te explica el siguiente vertido, por ejemplo: \"Usa el frasco vacío para liberar el azul de debajo: vierte ahí el amarillo.\" Si ya no queda ninguna jugada ganadora, te lo dice.",
             "El **Diario** es el mismo rompecabezas para todos los jugadores, así que puedes comparar vertidos con tus amigos.",

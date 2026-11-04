@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "„Perfektes Spiel“ heißt hier eine vom Computer geprüfte Zugfolge, die viel zu lang zum Auswendiglernen ist. In echten Partien gegen Menschen (oder Hop) gewinnt also, wer weniger Fehler macht. Mit den Grundsätzen unten machst du weniger.",
+          text: "„Perfektes Spiel“ heißt hier eine vom Computer geprüfte Zugfolge, die viel zu lang zum Auswendiglernen ist. In echten Partien gegen Menschen (oder Hops) gewinnt also, wer weniger Fehler macht. Mit den Grundsätzen unten machst du weniger.",
         },
       ],
     },
@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Übe auf GameLake gegen Hop, den Frosch: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, so prüft jede Stufe die Ideen oben ein bisschen härter. Du kannst auch auf einem Gerät gegen einen Freund spielen. Wer anfängt, wechselt bei jeder Revanche, so übst du die Pläne als erster und als zweiter Spieler. Wenn dir diese Art zu denken Spaß macht, lies auch [Tic Tac Toe gewinnen](/de/ratgeber/tic-tac-toe-gewinnen/): Es beruht auf derselben Idee der Doppeldrohung.",
+          text: "Übe auf GameLake gegen Hops, den Frosch: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, so prüft jede Stufe die Ideen oben ein bisschen härter. Du kannst auch auf einem Gerät gegen einen Freund spielen. Wer anfängt, wechselt bei jeder Revanche, so übst du die Pläne als erster und als zweiter Spieler. Wenn dir diese Art zu denken Spaß macht, lies auch [Tic Tac Toe gewinnen](/de/ratgeber/tic-tac-toe-gewinnen/): Es beruht auf derselben Idee der Doppeldrohung.",
         },
       ],
     },

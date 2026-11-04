@@ -152,7 +152,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "That's still useful practice. Playing a perfect opponent teaches you the safe replies until they're automatic, and those are the same replies that stop you losing to people. On GameLake, Hop the frog plays perfectly on **Hard**, so a draw there is a good result. **Easy** and **Medium** make real mistakes, which makes them the place to practise the forks above.",
+          text: "That's still useful practice. Playing a perfect opponent teaches you the safe replies until they're automatic, and those are the same replies that stop you losing to people. On GameLake, Hops the frog plays perfectly on **Hard**, so a draw there is a good result. **Easy** and **Medium** make real mistakes, which makes them the place to practise the forks above.",
         },
       ],
     },

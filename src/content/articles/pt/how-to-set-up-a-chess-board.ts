@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Com as peças no lugar, o próximo passo é aprender [como cada peça de xadrez se move](/pt/guias/movimento-das-pecas-de-xadrez/). Se você só quer jogar, o GameLake monta o tabuleiro para você, e dá para começar uma partida contra o sapo Hop no Fácil, Médio ou Difícil, ou jogar com um amigo na mesma tela.",
+          text: "Com as peças no lugar, o próximo passo é aprender [como cada peça de xadrez se move](/pt/guias/movimento-das-pecas-de-xadrez/). Se você só quer jogar, o GameLake monta o tabuleiro para você, e dá para começar uma partida contra o sapo Hops no Fácil, Médio ou Difícil, ou jogar com um amigo na mesma tela.",
         },
       ],
     },

@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
           items: [
             "**Mezclar** revuelve las fichas que quedan en una nueva colocación que todavía se puede terminar. Úsalo cuando no queden parejas; cuesta 50 puntos y el resultado de tres estrellas.",
             "**Deshacer** anula tu última pareja (hasta 40 seguidas) por 10 puntos.",
-            "Con **Enséñame**, Hop ilumina una pareja y te explica por qué es buena, después de una búsqueda rápida para comprobar que no dejará el tablero atascado.",
+            "Con **Enséñame**, Hops ilumina una pareja y te explica por qué es buena, después de una búsqueda rápida para comprobar que no dejará el tablero atascado.",
             "**Combos:** cada pareja vale 10 puntos, y las parejas hechas a menos de cuatro segundos unas de otras multiplican ese valor, hasta por cinco.",
           ],
         },

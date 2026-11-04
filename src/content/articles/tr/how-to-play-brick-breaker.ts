@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Oyunda yeni misin? **Öğret**'e bas. İnci her düştüğünde Hop nereye ineceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve incinin sonra seçtiği bir bloğa gideceği çizgiyi çizer, bunu tek cümleyle de söyler. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır, sıralamaya girmez.",
+          text: "Oyunda yeni misin? **Öğret**'e bas. İnci her düştüğünde Hops nereye ineceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve incinin sonra seçtiği bir bloğa gideceği çizgiyi çizer, bunu tek cümleyle de söyler. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır, sıralamaya girmez.",
         },
       ],
     },

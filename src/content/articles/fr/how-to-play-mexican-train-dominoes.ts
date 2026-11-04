@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**À propos de GameLake** : notre [jeu de dominos](/fr/jeux/dominos/) est le jeu classique à deux, avec pioche ou bloqué, avec un jeu double-six, contre Hop la grenouille, et pas le train mexicain. Mais on y assortit et on y compte de la même façon : c'est un moyen rapide de s'entraîner entre deux soirées jeux en famille.",
+          text: "**À propos de GameLake** : notre [jeu de dominos](/fr/jeux/dominos/) est le jeu classique à deux, avec pioche ou bloqué, avec un jeu double-six, contre Hops la grenouille, et pas le train mexicain. Mais on y assortit et on y compte de la même façon : c'est un moyen rapide de s'entraîner entre deux soirées jeux en famille.",
         },
       ],
     },
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 highlight: true,
               },
               {
-                label: "Train de Hop (marqué)",
+                label: "Train de Hops (marqué)",
                 tiles: [
                   [12, 3],
                   [3, 8],
@@ -98,9 +98,9 @@ const article: TranslatedArticle = {
               { label: "Train mexicain", tiles: [[12, 7]] },
             ],
           },
-          alt: "La locomotive 12-12 dans la gare, avec trois trains qui en partent. Votre train : 12-5 puis 5-9, avec le bout 9 entouré. Le train de Hop : 12-3 puis 3-8, avec un marqueur orange au bout. Le train mexicain : un seul domino 12-7.",
+          alt: "La locomotive 12-12 dans la gare, avec trois trains qui en partent. Votre train : 12-5 puis 5-9, avec le bout 9 entouré. Le train de Hops : 12-3 puis 3-8, avec un marqueur orange au bout. Le train mexicain : un seul domino 12-7.",
           caption:
-            "La manche 1 en cours, dessinée avec des chiffres à la place des points. Vous pouvez jouer sur votre 9, sur le 7 du train mexicain ou sur le 8 de Hop, car son marqueur montre qu'il n'a pas pu jouer au tour précédent.",
+            "La manche 1 en cours, dessinée avec des chiffres à la place des points. Vous pouvez jouer sur votre 9, sur le 7 du train mexicain ou sur le 8 de Hops, car son marqueur montre qu'il n'a pas pu jouer au tour précédent.",
         },
         {
           type: "p",
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer au train mexicain sur GameLake ?",
-      "Non. Les dominos de GameLake sont le jeu classique avec pioche ou bloqué, avec un jeu double-six, en tête-à-tête contre Hop la grenouille, gratuitement dans votre navigateur.",
+      "Non. Les dominos de GameLake sont le jeu classique avec pioche ou bloqué, avec un jeu double-six, en tête-à-tête contre Hops la grenouille, gratuitement dans votre navigateur.",
     ],
   ],
   related: [

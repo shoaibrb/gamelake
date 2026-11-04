@@ -147,7 +147,7 @@ export function bestTarget(s: State, from: number, idx: number): number | null {
   return empty ?? null;
 }
 
-/** One "Teach me" step: the move Hop highlights and the reason he gives for it. */
+/** One "Teach me" step: the move Hops highlights and the reason he gives for it. */
 export type LessonKind =
   | "complete"
   | "uncover"
@@ -175,7 +175,7 @@ const hidden = (s: State, t: number) => s.tab[t].filter((c) => !s.up[c]).length;
  * Finish a King-to-Ace run; turn over a hidden card; empty a column; build in
  * one suit; tidy a run onto a card one higher; use an empty column; and only
  * when nothing helps, deal (filling empty columns first, since a deal needs
- * every column covered). `past` holds earlier tables, so Hop never suggests
+ * every column covered). `past` holds earlier tables, so Hops never suggests
  * going back to one of them.
  */
 export function teach(s: State, past: State[] = []): Lesson | null {

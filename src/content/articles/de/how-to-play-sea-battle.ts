@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hop, den Frosch**: Dein See wird mit deinen Booten gezeigt, Hops See ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
+          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hops, den Frosch**: Dein See wird mit deinen Booten gezeigt, Hops' See ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
         },
       ],
     },
@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Wenn du dran bist, **sag ein Feld** im Feld deines Gegners an (auf GameLake tippst du es an).",
             "Dein Gegner antwortet **Wasser**, wenn dort nichts ist, oder **Treffer**, wenn dort ein Teil eines Bootes liegt. Markier das Ergebnis: GameLake zeigt einen Treffer als orange Markierung und Wasser als weißen Ring.",
             "Ist jedes Feld eines Bootes getroffen, sagt der Verteidiger **versenkt**. GameLake zeigt das versenkte Boot im Feld.",
-            "Auf GameLake **bringt ein Treffer oder ein Versenken einen weiteren Schuss**. Nach Wasser ist Hop dran und schießt auf deinen See.",
+            "Auf GameLake **bringt ein Treffer oder ein Versenken einen weiteren Schuss**. Nach Wasser ist Hops dran und schießt auf deinen See.",
             "Du schießt zuerst. Gespielt wird, bis eine Flotte weg ist.",
           ],
         },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
             ],
             boats: [{ r: 4, c: 1, len: 3, sunk: true }],
           },
-          alt: "Hops See mitten im Spiel. Ein versenktes Boot aus 3 Feldern liegt quer von B5 bis D5, und die Felder drumherum sind als leer durchgestrichen. Zwei Treffer liegen übereinander auf I5 und I6, die Felder darüber und darunter, I4 und I7, sind als nächste Schüsse umrandet. Weiße Ringe markieren Wasser an anderen Stellen.",
+          alt: "Hops' See mitten im Spiel. Ein versenktes Boot aus 3 Feldern liegt quer von B5 bis D5, und die Felder drumherum sind als leer durchgestrichen. Zwei Treffer liegen übereinander auf I5 und I6, die Felder darüber und darunter, I4 und I7, sind als nächste Schüsse umrandet. Weiße Ringe markieren Wasser an anderen Stellen.",
           caption:
             "Mitten im Spiel: ein Boot versenkt (die durchgestrichenen Felder drumherum müssen Wasser sein) und zwei Treffer in einer Spalte. Schieß als Nächstes auf I4 oder I7.",
         },
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sag jeden Schuss laut mit Buchstabe und Zahl an („C7“) und antworte ehrlich und sofort. Das Spiel funktioniert nur, wenn beide den Antworten vertrauen, und das ist ein Grund, warum es praktisch ist, online gegen Hop zu spielen: Der Computer schummelt nicht.",
+          text: "Sag jeden Schuss laut mit Buchstabe und Zahl an („C7“) und antworte ehrlich und sofort. Das Spiel funktioniert nur, wenn beide den Antworten vertrauen, und das ist ein Grund, warum es praktisch ist, online gegen Hops zu spielen: Der Computer schummelt nicht.",
         },
       ],
     },
@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auch Hops drei Stufen spielen unterschiedlich. Auf **Leicht** schießt er zufällig, versenkt aber Boote, die er trifft; auf **Mittel** jagt er im Schachbrettmuster; auf **Schwer** rechnet er aus, wo deine Boote am wahrscheinlichsten hinpassen.",
+          text: "Auch Hops' drei Stufen spielen unterschiedlich. Auf **Leicht** schießt er zufällig, versenkt aber Boote, die er trifft; auf **Mittel** jagt er im Schachbrettmuster; auf **Schwer** rechnet er aus, wo deine Boote am wahrscheinlichsten hinpassen.",
         },
       ],
     },

@@ -1,5 +1,5 @@
 /**
- * "Teach me": Hop looks at the table from seat 0's side and suggests one thing to do now: where to
+ * "Teach me": Hops looks at the table from seat 0's side and suggests one thing to do now: where to
  * stand to defend, or which shot to take (straight past him, or a bank off a rail when he's blocking
  * the middle). The page draws the spot (a faint lily pad) and the puck's path; `kind` picks the
  * one-line reason.
@@ -55,7 +55,7 @@ export function coach(st: State): Tip | null {
     }
   }
 
-  // on Hop's side (or flying away): guard the line between the pearl and your goal
+  // on Hops' side (or flying away): guard the line between the pearl and your goal
   if (p.y < H / 2 + PUCK_R || p.vy < -250) {
     const dx = p.x - goal.x;
     const dy = p.y - goal.y;

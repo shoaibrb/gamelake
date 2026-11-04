@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
           items: [
             "**Mischen** verteilt die übrigen Steine neu, und zwar so, dass sich das Spielfeld immer noch abräumen lässt. Nutz es, wenn keine Paare mehr übrig sind; es kostet 50 Punkte und das Ergebnis mit drei Sternen.",
             "**Zurück** nimmt dein letztes Paar zurück (bis zu 40 hintereinander), für 10 Punkte.",
-            "Bei **Zeig's mir** markiert Hop ein Paar und erklärt, warum es gut ist, nachdem er kurz geprüft hat, dass das Spielfeld danach nicht festsitzt.",
+            "Bei **Zeig's mir** markiert Hops ein Paar und erklärt, warum es gut ist, nachdem er kurz geprüft hat, dass das Spielfeld danach nicht festsitzt.",
             "**Kombos:** Jedes Paar bringt 10 Punkte, und Paare innerhalb von vier Sekunden nacheinander vervielfachen das, bis zum Fünffachen.",
           ],
         },

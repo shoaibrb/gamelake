@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "¿Eres nuevo? Pulsa **Enséñame**. Cada vez que la perla baja, Hop dibuja dónde caerá, un tronco transparente que muestra dónde atraparla y la línea que seguirá después hasta un ladrillo que él ha elegido, y te lo explica en una frase. La perla va un poco más lenta y una partida con ayuda cuenta como práctica, así que no entra en la clasificación.",
+          text: "¿Eres nuevo? Pulsa **Enséñame**. Cada vez que la perla baja, Hops dibuja dónde caerá, un tronco transparente que muestra dónde atraparla y la línea que seguirá después hasta un ladrillo que él ha elegido, y te lo explica en una frase. La perla va un poco más lenta y una partida con ayuda cuenta como práctica, así que no entra en la clasificación.",
         },
       ],
     },

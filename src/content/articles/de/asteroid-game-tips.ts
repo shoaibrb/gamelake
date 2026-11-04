@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "Hops Schiff in der Mitte des Himmels. Ein mittlerer Felsen oben rechts ist orange eingekreist, sein Pfeil zeigt auf das Schiff. Die anderen Felsen bewegen sich weg.",
+          alt: "Hops' Schiff in der Mitte des Himmels. Ein mittlerer Felsen oben rechts ist orange eingekreist, sein Pfeil zeigt auf das Schiff. Die anderen Felsen bewegen sich weg.",
           caption:
             "Aus der Mitte siehst du alles kommen. Kümmere dich zuerst um den eingekreisten Felsen: Er ist der einzige, der auf dich zufliegt.",
         },

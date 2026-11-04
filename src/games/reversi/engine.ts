@@ -1,7 +1,7 @@
 /**
  * Reversi rules, an alpha-beta bot and the "Teach me" coach.
  * The board is 64 squares, index = row * 8 + col, row 0 at the top.
- * 1 = green lily pad (player 1, moves first), 2 = pink lotus (Hop / player 2).
+ * 1 = green lily pad (player 1, moves first), 2 = pink lotus (Hops / player 2).
  */
 export type Side = 1 | 2;
 export type Cell = 0 | Side;
@@ -277,7 +277,7 @@ export function botMove(
   if (moves.length <= 1) return moves[0] ?? -1;
   const L = LEVEL[level];
   if (rnd() < L.slip) {
-    // a slip: a random move. On Easy Hop doesn't notice the corners and loves the squares next to them,
+    // a slip: a random move. On Easy Hops doesn't notice the corners and loves the squares next to them,
     // which gives a beginner the corners to grab.
     let from = moves;
     if (level === "easy") {

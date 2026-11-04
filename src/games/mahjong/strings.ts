@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import type { LessonKind } from "./engine";
 
 export type MjStrings = {
-  /** "Teach me": why Hop picks the pair he lights up. `frees` gets how many tiles it opens up. */
+  /** "Teach me": why Hops picks the pair he lights up. `frees` gets how many tiles it opens up. */
   teach: Record<Exclude<LessonKind, "frees">, string> & {
     frees: (n: number) => string;
   };

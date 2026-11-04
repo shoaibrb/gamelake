@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). O sapo Hop pilota uma nave de vitória-régia por um céu estrelado, as rochas são pedaços simpáticos em lilás, cinza e areia, e os discos voadores têm carinhas sorridentes. As regras são as do fliperama clássico.",
+          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). O sapo Hops pilota uma nave de vitória-régia por um céu estrelado, as rochas são pedaços simpáticos em lilás, cinza e areia, e os discos voadores têm carinhas sorridentes. As regras são as do fliperama clássico.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "O céu noturno com uma borda tracejada. A nave do Hop está perto da borda direita, apontando para a direita; uma seta sai pela borda direita e outra entra pela esquerda na mesma altura. Um tiro que saiu pela direita está prestes a acertar uma rocha média perto da borda esquerda.",
+          alt: "O céu noturno com uma borda tracejada. A nave do Hops está perto da borda direita, apontando para a direita; uma seta sai pela borda direita e outra entra pela esquerda na mesma altura. Um tiro que saiu pela direita está prestes a acertar uma rocha média perto da borda esquerda.",
           caption:
             "Saia por uma borda e você volta pela oposta. Os tiros também dão a volta, então a rocha da esquerda pode ser acertada pela direita.",
         },
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ligue o **Me ensina** e o jogo fica um pouco mais lento enquanto o Hop treina você: ele marca com um anel a rocha que está para chegar, desenha uma linha pontilhada até o ponto onde o seu tiro vai encontrá-la e avisa quando você está voando rápido demais. Partidas com ajuda são treino, então não valem recorde. Para estratégia além das regras, leia as nossas [dicas para fazer mais pontos](/pt/guias/dicas-jogo-de-asteroides/).",
+          text: "Ligue o **Me ensina** e o jogo fica um pouco mais lento enquanto o Hops treina você: ele marca com um anel a rocha que está para chegar, desenha uma linha pontilhada até o ponto onde o seu tiro vai encontrá-la e avisa quando você está voando rápido demais. Partidas com ajuda são treino, então não valem recorde. Para estratégia além das regras, leia as nossas [dicas para fazer mais pontos](/pt/guias/dicas-jogo-de-asteroides/).",
         },
       ],
     },

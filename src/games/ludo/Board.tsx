@@ -9,7 +9,7 @@ import {
   type Player,
 } from "./engine";
 
-/** Token colours by character: you (or player 1), Hop the frog, Pip the duck, Shelly the turtle. */
+/** Token colours by character: you (or player 1), Hops the frog, Pip the duck, Shelly the turtle. */
 export const COLORS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5"];
 const DARK = ["#B8264A", "#4E8A12", "#B9820C", "#14709F"];
 const MUTED = "#3A6C79";
@@ -224,7 +224,7 @@ export const Board = memo(function Board({ players }: { players: Player[] }) {
   );
 });
 
-/** A round toy token with a little face: a star (you), Hop's frog eyes, Pip's beak, Shelly's shell. */
+/** A round toy token with a little face: a star (you), Hops' frog eyes, Pip's beak, Shelly's shell. */
 export const TokenArt = memo(function TokenArt({ char }: { char: number }) {
   const c = COLORS[char];
   const d = DARK[char];

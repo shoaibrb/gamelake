@@ -204,7 +204,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Touchez **Apprends-moi** sur GameLake dès que vous voulez un coup de pouce. Hop nomme la ligne, met les cases en évidence et explique l'étape avec les mêmes idées que cette page : un bloc qui couvre toujours certaines cases, un bloc qui n'a qu'une place possible, des cases qu'aucun bloc n'atteint, un bloc complet qui demande une croix à côté, ou, pour les cas plus subtils, des cases remplies (ou vides) dans toutes les façons possibles de placer les nombres.",
+          text: "Touchez **Apprends-moi** sur GameLake dès que vous voulez un coup de pouce. Hops nomme la ligne, met les cases en évidence et explique l'étape avec les mêmes idées que cette page : un bloc qui couvre toujours certaines cases, un bloc qui n'a qu'une place possible, des cases qu'aucun bloc n'atteint, un bloc complet qui demande une croix à côté, ou, pour les cas plus subtils, des cases remplies (ou vides) dans toutes les façons possibles de placer les nombres.",
         },
       ],
     },

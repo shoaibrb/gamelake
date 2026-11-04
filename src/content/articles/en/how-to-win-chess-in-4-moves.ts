@@ -170,7 +170,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "You can try Scholar's Mate against Hop on Easy, then see how the Medium and Hard bots punish it. Undo is available on Easy and Medium, so you can step back and try the defence too.",
+          text: "You can try Scholar's Mate against Hops on Easy, then see how the Medium and Hard bots punish it. Undo is available on Easy and Medium, so you can step back and try the defence too.",
         },
       ],
     },

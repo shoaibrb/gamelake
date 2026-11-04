@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Chegue à meta para a partida contar como vitória, e dobre ou triplique a meta para ganhar mais estrelas. Se não enxergar uma boa jogada, toque em **Me ensina**: o Hop destaca um lugar e explica por que ele é bom, por exemplo porque limpa uma linha, quase completa uma ou coloca uma peça grande enquanto ainda há espaço. Curte quebra-cabeças assim? Veja as nossas [dicas de Bubble Shooter](/pt/guias/dicas-bubble-shooter/) ou o [Sudoku para iniciantes](/pt/guias/como-jogar-sudoku/), que usa a mesma grade 9×9 de caixas 3×3.",
+          text: "Chegue à meta para a partida contar como vitória, e dobre ou triplique a meta para ganhar mais estrelas. Se não enxergar uma boa jogada, toque em **Me ensina**: o Hops destaca um lugar e explica por que ele é bom, por exemplo porque limpa uma linha, quase completa uma ou coloca uma peça grande enquanto ainda há espaço. Curte quebra-cabeças assim? Veja as nossas [dicas de Bubble Shooter](/pt/guias/dicas-bubble-shooter/) ou o [Sudoku para iniciantes](/pt/guias/como-jogar-sudoku/), que usa a mesma grade 9×9 de caixas 3×3.",
         },
       ],
     },

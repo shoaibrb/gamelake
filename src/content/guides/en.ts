@@ -17,7 +17,7 @@ const en: GuideSet = {
         "Start with a word that has five different common letters, such as STARE, CRANE or SLATE.",
         "On your second guess, try five new letters instead of reusing the ones that turned dark.",
         "Remember that letters can repeat. If you're stuck, a word like SHEEP or APPLE might be the answer.",
-        "Stuck? Tap Teach me (Easy and Medium) and Hop explains what you know and suggests a word that fits every clue.",
+        "Stuck? Tap Teach me (Easy and Medium) and Hops explains what you know and suggests a word that fits every clue.",
       ],
       faq: [
         ["Is Word Guess free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
@@ -29,24 +29,24 @@ const en: GuideSet = {
     },
     battleship: {
       intro:
-        "Play Sea Battle free online against Hop the frog: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
+        "Play Sea Battle free online against Hops the frog: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You and Hop each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
+        "You and Hops each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
         "Shuffle your boats until you like the layout, then press Start battle.",
-        "Tap a square on Hop's lake to fire. An orange marker means a hit, a white ring means a miss.",
-        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hop's turn to fire at your lake.",
-        "Sink all of Hop's boats before he sinks yours to win. Easy, Medium and Hard set how cleverly Hop aims.",
+        "Tap a square on Hops' lake to fire. An orange marker means a hit, a white ring means a miss.",
+        "A hit (or sinking a boat) gives you another shot. After a miss, it's Hops' turn to fire at your lake.",
+        "Sink all of Hops' boats before he sinks yours to win. Easy, Medium and Hard set how cleverly Hops aims.",
       ],
       tips: [
         "Start with a checkerboard pattern: every boat is at least two squares long, so you only need to hit every other square to find them.",
         "After a hit, fire at the four squares around it, then follow the line once you find a second hit.",
         "Boats never touch, so the squares all around a sunk boat are empty. Don't waste shots there.",
         "Late in the game, think about where the biggest boat still afloat could fit and aim there.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it: you both arrange your boats at the same time and press Ready!, then each shot has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it: you both arrange your boats at the same time and press Ready!, then each shot has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["Is Sea Battle free to play?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
-        ["How smart is Hop?", "On Easy Hop shoots at random but finishes off boats he hits. On Medium he hunts in a pattern. On Hard he works out where your boats are most likely to be."],
+        ["How smart is Hops?", "On Easy Hops shoots at random but finishes off boats he hits. On Medium he hunts in a pattern. On Hard he works out where your boats are most likely to be."],
         ["Is this the same as Battleship?", "It's the classic naval guessing game that many people know by that name, played on a friendly lake with toy boats."],
         ["Can I play Sea Battle online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
@@ -91,7 +91,7 @@ const en: GuideSet = {
         "When a line's blocks are all drawn, cross out the rest. Auto ✕ can do this for you.",
         "Cross out squares that no block can reach, and the squares on both sides of a block that's already complete.",
         "Switch between rows and columns: every square you fill or cross gives you new information for the other direction.",
-        "Stuck? Tap Teach me and Hop shows the next square you can work out, and says which trick to use.",
+        "Stuck? Tap Teach me and Hops shows the next square you can work out, and says which trick to use.",
       ],
       faq: [
         ["What is a nonogram?", "A nonogram is a picture logic puzzle. Number clues on each row and column tell you how many squares in a row are filled, and solving them all reveals a pixel picture. They're also known as paint by numbers, hanjie, griddlers or picross puzzles."],
@@ -116,7 +116,7 @@ const en: GuideSet = {
         "Before placing, look at all three pieces and play the biggest one first while it still fits.",
         "Build along the edges and corners, and avoid leaving single empty squares that only a 1-block piece could fill.",
         "Set up two lines that clear together for a combo instead of clearing one line at a time.",
-        "Stuck on what to do? Tap Teach me and Hop shows you a good spot and explains why.",
+        "Stuck on what to do? Tap Teach me and Hops shows you a good spot and explains why.",
       ],
       faq: [
         ["Is Block Puzzle free?", "Yes. Play Block Puzzle free in your browser on phone, tablet or computer, with no download and no sign-up."],
@@ -157,7 +157,7 @@ const en: GuideSet = {
         "On the seven columns, build down in alternating colours: a red 9 goes on a black 10. You can move a whole run of face-up cards together.",
         "Only a King (or a run starting with a King) can go into an empty column.",
         "Tap the deck to turn over cards. Easy and the Daily draw one card at a time; Medium and Hard draw three.",
-        "Tap a card to send it to the best spot automatically, or drag it where you want. Undo is always there, and Teach me has Hop show a good move and explain why.",
+        "Tap a card to send it to the best spot automatically, or drag it where you want. Undo is always there, and Teach me has Hops show a good move and explain why.",
       ],
       tips: [
         "Turn over face-down cards whenever you can; they're what usually blocks a game.",
@@ -230,7 +230,7 @@ const en: GuideSet = {
         "Start from the edges of open water: a 1 touching only one closed pad means that pad is a pufferfish.",
         "If a number already has all its pufferfish flagged, every other pad around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
-        "Stuck? Tap Teach me: Hop lights up the numbers to read and the pads they decide, and explains why, and the life ring saves you once per game.",
+        "Stuck? Tap Teach me: Hops lights up the numbers to read and the pads they decide, and explains why, and the life ring saves you once per game.",
       ],
       faq: [
         ["Is this Minesweeper free?", "Yes. GameLake Minesweeper is free in your browser on phone, tablet and computer, with no download and no sign-up."],
@@ -246,7 +246,7 @@ const en: GuideSet = {
         "Fill the 9×9 grid so every row, every column and every 3×3 box contains the numbers 1 to 9 exactly once.",
         "Tap a square, then tap a number to place it. On a computer you can use the arrow keys and the 1–9 keys.",
         "Turn on Notes to pencil in candidates while you think.",
-        "A wrong number costs a life; you have three. Stuck? Tap Teach me: Hop circles the numbers to look at, lights up the square to fill and explains why, so you learn the trick instead of just getting the answer.",
+        "A wrong number costs a life; you have three. Stuck? Tap Teach me: Hops circles the numbers to look at, lights up the square to fill and explains why, so you learn the trick instead of just getting the answer.",
       ],
       tips: [
         "Scan each number 1–9 across the boxes first: these 'hidden singles' crack most Easy puzzles.",
@@ -273,7 +273,7 @@ const en: GuideSet = {
         "Hunt for rare letters first, like Q, Z, X or J. They're easy to spot and narrow down where a word can be.",
         "Scan for the first two letters of a word together rather than the first letter alone.",
         "On Hard, remember words can run right to left and bottom to top.",
-        "To race someone, open the Race tab. Play a friend gives you a link to send; Quick match finds the next player reading in your language, and if nobody turns up in 20 seconds, you play Hop instead. You both get the same grid, and the first to find every word wins.",
+        "To race someone, open the Race tab. Play a friend gives you a link to send; Quick match finds the next player reading in your language, and if nobody turns up in 20 seconds, you play Hops instead. You both get the same grid, and the first to find every word wins.",
       ],
       faq: [
         ["Is the word search free to play?", "Yes, it's free in your browser with no download. A new puzzle is made each game, and there's a Daily puzzle too."],
@@ -335,7 +335,7 @@ const en: GuideSet = {
         "Tap a jar to pick it up, then tap another jar to pour into it.",
         "Water only pours onto the same colour or into an empty jar. All the layers of the top colour pour together, as many as fit.",
         "Each jar holds 4 layers. A jar full of one colour gets a lily cork and is done.",
-        "Sort every colour into its own jar to win. Fewer pours earn more stars: match Hop's best line (par) for three.",
+        "Sort every colour into its own jar to win. Fewer pours earn more stars: match Hops' best line (par) for three.",
         "Easy has 4 to 5 colours, Medium 7 to 8 and Hard 10 to 12. Undo a few pours, or on Easy and Medium add one extra empty jar per level. The Daily is the same puzzle for everyone.",
       ],
       tips: [
@@ -343,7 +343,7 @@ const en: GuideSet = {
         "Finish a jar when you can: a full jar is out of your way and frees your attention for the rest.",
         "Before pouring into an empty jar, check which colour you'll uncover underneath, and make sure it has somewhere to go.",
         "Don't split a colour across two jars unless you have to. Gathering it in one place takes extra pours later.",
-        "Stuck? Tap Teach me: Hop works out a winning line and explains the next pour in plain words.",
+        "Stuck? Tap Teach me: Hops works out a winning line and explains the next pour in plain words.",
       ],
       faq: [
         ["How do you play Water Sort?", "Tap one jar, then another, to pour water from the first into the second. Water can only go onto the same colour or into an empty jar. Win by getting every colour into its own jar."],
@@ -376,22 +376,22 @@ const en: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic-Tac-Toe on a bamboo board: play against Hop the frog at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
+        "Tic-Tac-Toe on a bamboo board: play against Hops the frog at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You are the bamboo X and Hop plays the orange rings. Take turns placing one mark in an empty square.",
+        "You are the bamboo X and Hops plays the orange rings. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
         "If all nine squares fill up with no line of three, the game is a draw.",
-        "Choose Easy, Medium or Hard against Hop, or 2 players to play a friend on one device.",
+        "Choose Easy, Medium or Hard against Hops, or 2 players to play a friend on one device.",
       ],
       tips: [
         "Take the centre on your first move when you can; it's part of four possible lines.",
         "If you can't have the centre, take a corner, not an edge.",
-        "Always check whether Hop is about to make three in a row before going for your own line.",
-        "Make a fork: two lines that both need one more mark. Hop can only block one.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "Always check whether Hops is about to make three in a row before going for your own line.",
+        "Make a fork: two lines that both need one more mark. Hops can only block one.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 30-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
-        ["Can you beat Hop on Hard?", "Hop plays perfectly on Hard, so the best result is a draw. Easy and Medium make mistakes you can punish."],
+        ["Can you beat Hops on Hard?", "Hops plays perfectly on Hard, so the best result is a draw. Easy and Medium make mistakes you can punish."],
         ["Can I play with a friend?", "Yes. Choose 2 players and take turns on the same phone or computer."],
         ["Is Tic-Tac-Toe free?", "Yes, it's free in your browser with no download."],
         ["Can I play Tic-Tac-Toe online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -400,22 +400,22 @@ const en: GuideSet = {
     },
     connect4: {
       intro:
-        "Free online 4 in a Row against Hop the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
+        "Free online 4 in a Row against Hops the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
-        "You play the green discs and Hop plays orange. Take turns, one disc each.",
+        "You play the green discs and Hops plays orange. Take turns, one disc each.",
         "Connect four of your discs in a row across, down or diagonally to win.",
         "If the board fills up with no four in a row, it's a draw. Choose Easy, Medium or Hard, or 2 players on one device.",
       ],
       tips: [
         "Play in the middle column early; it's part of the most possible lines.",
-        "Before every move, check whether Hop can win next turn and block it.",
+        "Before every move, check whether Hops can win next turn and block it.",
         "Look for threats that sit on top of each other: if you need the same column twice, your opponent may be forced to give you the second spot.",
         "Avoid dropping a disc directly under a square your opponent needs.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
-        ["How strong is Hop?", "Easy looks a couple of moves ahead, Medium four, and Hard six, which is a real challenge."],
+        ["How strong is Hops?", "Easy looks a couple of moves ahead, Medium four, and Hard six, which is a real challenge."],
         ["Can I play 4 in a Row with two players?", "Yes. Choose 2 players and pass the device between turns."],
         ["Is it free?", "Yes. Play free in your browser on phone or computer, no download."],
         ["Can I play 4 in a Row online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -424,12 +424,12 @@ const en: GuideSet = {
     },
     reversi: {
       intro:
-        "Play Reversi free online against Hop the frog or a friend on the same screen. Place your lily pads to trap Hop's pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
+        "Play Reversi free online against Hops the frog or a friend on the same screen. Place your lily pads to trap Hops' pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "The board has 8×8 water tiles and starts with four discs in the middle, two of each. You play the green lily pads and move first; Hop plays the pink water lilies.",
-        "Tap one of the dots to place a disc. The dots show every legal move: a move must trap at least one line of Hop's discs between your new disc and one you already have, across, up and down or diagonally.",
+        "The board has 8×8 water tiles and starts with four discs in the middle, two of each. You play the green lily pads and move first; Hops plays the pink water lilies.",
+        "Tap one of the dots to place a disc. The dots show every legal move: a move must trap at least one line of Hops' discs between your new disc and one you already have, across, up and down or diagonally.",
         "Every trapped disc flips over to your colour, in every direction at once. One move can flip several lines.",
-        "If you have no legal move, you pass and Hop goes again. The game ends when neither side can move, usually when the board is full.",
+        "If you have no legal move, you pass and Hops goes again. The game ends when neither side can move, usually when the board is full.",
         "Whoever has the most discs at the end wins. Choose Easy, Medium or Hard, or 2 players on one device, and press Teach me whenever you want a hint.",
       ],
       tips: [
@@ -438,14 +438,14 @@ const en: GuideSet = {
         "Don't flip as many discs as you can early on. Fewer discs often means fewer moves for your opponent, and running out of good moves is how games are lost.",
         "Count your opponent's replies before you move: a move that leaves them only one or two choices is usually a strong one.",
         "Play the edges carefully. A safe edge disc is good, but an edge disc that can be trapped from both sides is a gift.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["What are the rules of Reversi?", "Two players take turns placing discs on an 8×8 board that starts with four discs in the middle. Each move must trap at least one straight line of the opponent's discs between the new disc and another of yours; the trapped discs flip to your colour. If you can't move you pass, and when nobody can move the player with the most discs wins."],
         ["How do you win at Reversi?", "Grab the corners, stay off the squares next to empty corners and keep your opponent short of good moves. Having many discs in the middle of the game matters much less than having the corners and the last good moves."],
         ["Is Reversi the same as Othello?", "Othello is a trademarked brand of the same game. The rules here are the standard ones: the same 8×8 board, the same four-disc start and the same flipping rule."],
         ["What happens when you can't move in Reversi?", "You pass and your opponent plays again. If neither player can move, the game ends and the discs are counted."],
-        ["How strong is Hop?", "Easy makes plenty of mistakes and often gives away corners, Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly."],
+        ["How strong is Hops?", "Easy makes plenty of mistakes and often gives away corners, Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly."],
         ["Is Reversi free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["Can I play Reversi online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],
@@ -453,7 +453,7 @@ const en: GuideSet = {
     },
     chess: {
       intro:
-        "Play chess online for free against Hop at three strengths, or against a friend on the same screen. Full rules including castling, en passant and promotion. You can also play chess online with a friend: send a link and they join from any phone or computer.",
+        "Play chess online for free against Hops at three strengths, or against a friend on the same screen. Full rules including castling, en passant and promotion. You can also play chess online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You play white and move first. Tap a piece to see its legal moves, then tap a highlighted square to move.",
         "Each piece moves its own way: pawns forward, knights in an L, bishops diagonally, rooks in straight lines, the queen in any direction and the king one square.",
@@ -466,10 +466,10 @@ const en: GuideSet = {
         "Castle in the first ten moves to keep your king safe.",
         "Before each move, ask what your opponent's last move threatens.",
         "Don't move the same piece twice in the opening without a good reason.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each move has a 90-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each move has a 90-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
-        ["Can I play chess against the computer?", "Yes. Hop plays at Easy, Medium and Hard. Hard searches deeper and doesn't let you undo moves."],
+        ["Can I play chess against the computer?", "Yes. Hops plays at Easy, Medium and Hard. Hard searches deeper and doesn't let you undo moves."],
         ["Can two people play on one device?", "Yes. Choose 2 players and the board is shared on one screen."],
         ["Is this chess game free?", "Yes. It's free in your browser with no download or account."],
         ["Can I play chess online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -478,29 +478,29 @@ const en: GuideSet = {
     },
     checkers: {
       intro:
-        "Play checkers online for free against Hop the frog at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
+        "Play checkers online for free against Hops the frog at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You play the green lily pads at the bottom and move first; Hop plays the dark wood discs. Pieces only ever stand on the water squares.",
+        "You play the green lily pads at the bottom and move first; Hops plays the dark wood discs. Pieces only ever stand on the water squares.",
         "Tap a piece, then one of the glowing squares, or just drag it. A normal piece (a man) moves one square diagonally forward.",
         "Jump over an enemy piece diagonally onto the empty square behind it to capture it. If you can capture, you must, and you keep jumping while you can. Pieces that have to jump get a dashed orange ring.",
         "Reach the far row and your piece is crowned king. Kings move and jump diagonally forwards and backwards, one square at a time.",
-        "Win by capturing all of Hop's pieces or leaving him with no legal move. 40 moves each without a capture, or the same position three times, is a draw.",
+        "Win by capturing all of Hops' pieces or leaving him with no legal move. 40 moves each without a capture, or the same position three times, is a draw.",
       ],
       tips: [
-        "Keep your back row filled as long as you can: Hop can't crown while those squares are guarded.",
+        "Keep your back row filled as long as you can: Hops can't crown while those squares are guarded.",
         "Pieces on the side edges can't be jumped, so they make safe stepping stones.",
         "Before you move, check whether your piece will have an enemy piece diagonally in front with an empty square behind it.",
-        "Use the forced-capture rule: offer one piece so Hop must jump, and set up a double jump in return.",
+        "Use the forced-capture rule: offer one piece so Hops must jump, and set up a double jump in return.",
         "When you're ahead, trade pieces one for one. Fewer pieces on the board makes your lead count for more.",
-        "Stuck? Press Teach me and Hop highlights a good move and explains why.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "Stuck? Press Teach me and Hops highlights a good move and explains why.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["What are the rules of checkers?", "Each player starts with 12 pieces on the dark squares of an 8×8 board. Pieces move one square diagonally forward and capture by jumping over an enemy piece. Captures are compulsory, multi-jumps are allowed, and a piece that reaches the far row becomes a king that can move backwards too. You win when your opponent has no pieces or no legal moves."],
         ["Do you have to jump in checkers?", "Yes. In American checkers, if you can capture you must. If several captures are possible you can choose which one, and you must finish every jump in the sequence."],
         ["Can a regular piece capture backwards?", "No. In the classic 8×8 rules played here, men move and capture forward only. Only kings move and capture backwards."],
         ["How do you win at checkers?", "Capture all of your opponent's pieces or block them so they can't move. Keep your back row, avoid leaving gaps that allow double jumps, and crown kings early."],
-        ["Can I play checkers against the computer?", "Yes. Hop plays at Easy, Medium and Hard. Easy is great for learning, and Hard thinks many moves ahead."],
+        ["Can I play checkers against the computer?", "Yes. Hops plays at Easy, Medium and Hard. Easy is great for learning, and Hard thinks many moves ahead."],
         ["Can two people play on one device?", "Yes. Choose 2 players and take turns on the same phone, tablet or computer."],
         ["Is this checkers game free?", "Yes. It's free in your browser with no download and no account."],
         ["Can I play checkers online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -535,7 +535,7 @@ const en: GuideSet = {
     },
     ludo: {
       intro:
-        "Play Ludo free online against Hop the frog and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
+        "Play Ludo free online against Hops the frog and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to play 2 to 4 people on one device. Pick the number of players and press Start.",
         "Tap the die to roll. You need a 6 to bring a token out of your pond onto its start square.",
@@ -548,15 +548,15 @@ const en: GuideSet = {
         "Don't stop one to six squares in front of a rival; that's exactly where it can land on you. Stars and start squares are safe spots.",
         "Capturing a token that has gone a long way hurts your rival the most.",
         "Once a token is in your home lane nobody can touch it, so hurry tokens that are in danger and let safe ones wait.",
-        "Switch on Teach me and Hop points at a good move each turn and tells you why.",
-        "To play a friend online, open the Online tab, choose Play a friend and pick 2, 3 or 4 players, then send the link. Once a friend has joined you can press Start now with Hop, and Hop fills any empty seats. Quick match pairs you with the next person looking, and if nobody turns up in 20 seconds, Hop takes the seat. Each turn has a 20-second clock.",
+        "Switch on Teach me and Hops points at a good move each turn and tells you why.",
+        "To play a friend online, open the Online tab, choose Play a friend and pick 2, 3 or 4 players, then send the link. Once a friend has joined you can press Start now with Hops, and Hops fills any empty seats. Quick match pairs you with the next person looking, and if nobody turns up in 20 seconds, Hops takes the seat. Each turn has a 20-second clock.",
       ],
       faq: [
         ["How do you get a token out in Ludo?", "You need to roll a 6. The token moves onto your start square, and because you rolled a 6 you get to roll again."],
         ["What happens if you roll three 6s in a row?", "Your turn ends straight away and the third 6 is not played. The next player rolls."],
         ["Can you capture a token on a star?", "No. Stars and the coloured start squares are safe: tokens there can't be sent home, and different colours can share them."],
         ["Do you need an exact roll to finish?", "Yes. A token can only move into the home triangle with the exact number. If the roll is too big, move another token instead."],
-        ["How many people can play?", "Two to four. Play against 1, 2 or 3 bots (Hop, Pip the duck and Shelly the turtle), or choose Friends and pass the device around for 2 to 4 players."],
+        ["How many people can play?", "Two to four. Play against 1, 2 or 3 bots (Hops, Pip the duck and Shelly the turtle), or choose Friends and pass the device around for 2 to 4 players."],
         ["How smart are the bots?", "Easy moves almost at random, Medium plays sensibly with the odd slip, and Hard always looks for captures, safe squares and the quickest way home."],
         ["Is Ludo free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
         ["Can I play Ludo online with friends?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Up to four people can sit at one table. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -565,22 +565,22 @@ const en: GuideSet = {
     },
     dominoes: {
       intro:
-        "Play dominoes online for free against Hop the frog. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download. You can also play dominoes online with a friend: send a link and they join from any phone or computer.",
+        "Play dominoes online for free against Hops the frog. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download. You can also play dominoes online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You and Hop each get 7 tiles from a double-six set of 28. The rest go face down in the boneyard.",
+        "You and Hops each get 7 tiles from a double-six set of 28. The rest go face down in the boneyard.",
         "Whoever holds the highest double (6-6, then 5-5…) puts it down first. If nobody has a double, the heaviest tile starts.",
         "On your turn, play a tile whose number matches one of the two open ends of the line. Legal tiles lift up: tap one, or drag it to an end. If it fits both ends, tap the end you want.",
         "No tile fits? Tap the boneyard and draw until one does. When the boneyard is empty you pass. In Block rules there's no drawing: you just pass.",
-        "Empty your hand to win the round and score the pips left in Hop's hand. If nobody can play, the game is blocked and the lighter hand wins. First to 100 points (50 on Easy) wins the match.",
+        "Empty your hand to win the round and score the pips left in Hops' hand. If nobody can play, the game is blocked and the lighter hand wins. First to 100 points (50 on Easy) wins the match.",
       ],
       tips: [
-        "Get rid of heavy tiles like the 6-6 and 6-5 early. If Hop goes out first, every pip in your hand counts for him.",
+        "Get rid of heavy tiles like the 6-6 and 6-5 early. If Hops goes out first, every pip in your hand counts for him.",
         "Play doubles early too: a double only matches one number, so it's the tile most likely to get stuck.",
-        "Keep a variety of numbers in your hand so you can answer whatever end Hop leaves.",
+        "Keep a variety of numbers in your hand so you can answer whatever end Hops leaves.",
         "If you hold several tiles with the same number, make that number an open end: you can keep answering it.",
-        "Watch when Hop draws or passes: he has none of the numbers on the ends at that moment. Leave those numbers open to make him draw again.",
-        "Stuck? Press Teach me: Hop highlights a good tile and explains why.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hop takes the seat.",
+        "Watch when Hops draws or passes: he has none of the numbers on the ends at that moment. Leave those numbers open to make him draw again.",
+        "Stuck? Press Teach me: Hops highlights a good tile and explains why.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it, and each move has a 45-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["How do you play dominoes?", "Each player draws 7 tiles. The highest double starts, then players take turns adding a tile whose number matches an open end of the line. If you can't play you draw from the boneyard (or pass when it's empty). The first player to play all their tiles wins the round and scores the pips left in the opponent's hand."],
@@ -596,9 +596,9 @@ const en: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Space Rocks is a free asteroid shooter game: fly Hop's little lily-pad spaceship through a starry night sky over the lake and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
+        "Space Rocks is a free asteroid shooter game: fly Hops' little lily-pad spaceship through a starry night sky over the lake and break up the space rocks before they bump into you. Big rocks split into medium ones, medium into small, and saucers swoop in to shoot back. Play on your phone or computer, take on the Daily wave, or race a friend online.",
       howTo: [
-        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and Hop turns and fires by himself) or Pad (turn and fly buttons on the left, Fire on the right).",
+        "Turn with the left and right arrows (or A and D), fly with the up arrow (or W) and fire with Space. On a phone, pick Aim (touch the sky where you want to shoot and Hops turns and fires by himself) or Pad (turn and fly buttons on the left, Fire on the right).",
         "Your ship keeps drifting after you let go of Fly, just like in space. Turn around and fly the other way to slow down.",
         "Everything wraps around: fly off one edge and you come back on the other side. Rocks and shots do the same.",
         "Big rocks are worth 20 points and split in two, medium rocks 50, small rocks 100. A big saucer is worth 200 and a small one 1,000.",
@@ -609,7 +609,7 @@ const en: GuideSet = {
         "Break big rocks one at a time. Smashing everything at once fills the sky with fast little pieces.",
         "Shoot saucers as soon as they appear. They fire back, and the small one aims at you.",
         "Your shots wrap around the edges too, so you can hit a rock on the far side of the sky.",
-        "Stuck? Turn on Teach me: Hop rings the rock to watch and draws a dotted line to where your shot should go. Coached games are practice and don't set a best score.",
+        "Stuck? Turn on Teach me: Hops rings the rock to watch and draws a dotted line to where your shot should go. Coached games are practice and don't set a best score.",
         "To race someone online, open the Race tab. You both get the same rocks for 3 minutes, and the best score wins.",
       ],
       faq: [
@@ -637,7 +637,7 @@ const en: GuideSet = {
         "With water nearby, play safe to the middle of the pad. A two-putt beats a splash and a penalty.",
         "Watch a log or the windmill go round once before you putt, then go just after it passes.",
         "Uphill putts need more power than you think; downhill ones much less.",
-        "Stuck? Press Teach me: Hop draws a good line and power and tells you why it works. Tap Putt to play it: on holes with logs or windmills Hop waits for the right moment. A coached round is practice and stays off the leaderboard.",
+        "Stuck? Press Teach me: Hops draws a good line and power and tells you why it works. Tap Putt to play it: on holes with logs or windmills Hops waits for the right moment. A coached round is practice and stays off the leaderboard.",
       ],
       faq: [
         ["How do you play mini golf?", "Putt the ball from the tee into the cup in as few strokes as possible. Each hole has a par, the score a good player is expected to make. After nine holes, the lowest total wins."],
@@ -665,7 +665,7 @@ const en: GuideSet = {
         "Combos grow while the pearl keeps breaking bricks without touching the log: every three bricks the multiplier goes up, to ×5.",
         "Don't chase every bubble. Keep your eye on the pearl first and only grab a power-up when the pearl is high up.",
         "Sticky log lets you catch the pearl and aim it: move the log, then lift your finger to send it where you want.",
-        "Learning? Press Teach me: Hop draws where the pearl will come down, a faint log where to catch it and the line to the brick it will hit. The pearl moves a bit slower, and coached runs are practice, so they stay off the leaderboard.",
+        "Learning? Press Teach me: Hops draws where the pearl will come down, a faint log where to catch it and the line to the brick it will hit. The pearl moves a bit slower, and coached runs are practice, so they stay off the leaderboard.",
         "Switch on the Classic look for a retro arcade screen with coloured brick rows, a flat paddle and a square ball.",
       ],
       faq: [
@@ -684,11 +684,11 @@ const en: GuideSet = {
         "Launch the ball with the plunger: drag down on the table and let go (or hold Space and release). A longer pull shoots harder.",
         "Tap the left or right half of the table to raise that flipper; hold it to keep the flipper up. On a keyboard use ← and → (or Z and M).",
         "Score by hitting the lotus bumpers, slingshots and targets. Roll through all three lily lanes at the top to raise your score multiplier, up to ×5.",
-        "Hit the H, O and P targets to light multiball, then sink the ball in Hop's log. Two more balls join, and the log pays a jackpot.",
+        "Hit the H, O and P targets to light multiball, then sink the ball in Hops' log. Two more balls join, and the log pays a jackpot.",
         "When the ball falls between or beside the flippers it drains. You have 3 balls (5 on Easy); the game ends when the last one drains.",
       ],
       tips: [
-        "New to pinball? Press Teach me: Hop rings the next shot to go for, puts a lime dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
+        "New to pinball? Press Teach me: Hops rings the next shot to go for, puts a lime dot on the flipper and shouts when to flip. Coached games are practice and don't count for best scores.",
         "Hold a flipper up to catch the ball and stop it. Then you can aim a calm shot instead of flailing.",
         "Where the ball sits on the flipper decides the shot: near the base it goes almost straight up, near the tip it goes across the table.",
         "Don't flip both flippers at once by habit: it leaves a gap in the middle and makes the ball harder to control.",
@@ -699,7 +699,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play pinball?", "Launch the ball with the plunger, then keep it in play with the two flippers at the bottom. Every bumper, target and lane the ball touches scores points. If the ball falls past the flippers it drains, and when your last ball drains the game is over. The aim is the highest score."],
         ["How do I control the flippers on a phone?", "Tap and hold the left half of the table for the left flipper and the right half for the right flipper. You can use both thumbs at once. To launch, drag down anywhere on the table and let go, or just tap the shooter lane on the right."],
-        ["What is multiball?", "Light H-O-P by hitting the three targets on the left, then shoot the ball into Hop's log on the right. Two extra balls are launched, and while you have more than one ball the log pays a 5,000-point jackpot (times your multiplier). An orbit shot relights it."],
+        ["What is multiball?", "Light H-O-P by hitting the three targets on the left, then shoot the ball into Hops' log on the right. Two extra balls are launched, and while you have more than one ball the log pays a 5,000-point jackpot (times your multiplier). An orbit shot relights it."],
         ["What is a skill shot?", "One top lane blinks while the ball sits on the plunger. Launch with just the right pull so the ball drops through that lane for a 3,000-point bonus."],
         ["Does this pinball game have a tilt?", "No. There's no nudging or tilt here, so you can't lose a ball by shaking the table. Easy also has always-on kickbacks and a longer ball save."],
         ["Is this pinball game free?", "Yes. Play free in your browser on a phone, tablet or computer, with no download and no account. Your best score is saved for each level."],
@@ -722,7 +722,7 @@ const en: GuideSet = {
         "Always grab a golden mole first: one is worth five brown moles, more with a combo.",
         "Look before you tap when something green pops up. The turtle is wider than a mole and wears a blue nightcap.",
         "Your combo matters more than any single mole: a combo of 20 makes every mole worth 40 points.",
-        "Stuck? Turn on Teach me: Hop points at the next mole before it pops up, warns you about the turtle and slows the round down a little. Coached rounds are practice and don't set a best score.",
+        "Stuck? Turn on Teach me: Hops points at the next mole before it pops up, warns you about the turtle and slows the round down a little. Coached rounds are practice and don't set a best score.",
       ],
       faq: [
         ["How do you play Whack-a-Mole?", "Moles pop out of holes for a moment and you hit them before they hide again. Each mole you hit scores points. On GameLake a round lasts 60 seconds, golden moles are worth 50 points, brown moles 10, and hitting the sleepy turtle costs 25."],
@@ -736,21 +736,21 @@ const en: GuideSet = {
     },
     airhockey: {
       intro:
-        "Play Air Hockey free online: slide your lily pad across a glassy lake table and smash the pearl into Hop's goal. First to 7 wins. Easy, Medium and Hard Hop, 2 players on one phone or computer, a Teach me coach and a retro Classic look. No download, made for phones.",
+        "Play Air Hockey free online: slide your lily pad across a glassy lake table and smash the pearl into Hops' goal. First to 7 wins. Easy, Medium and Hard Hops, 2 players on one phone or computer, a Teach me coach and a retro Classic look. No download, made for phones.",
       howTo: [
         "Drag your lily pad on your half of the table (the bottom half on a phone, the left half on a computer). With a mouse, just move it; you can also steer with W A S D or the arrow keys.",
-        "Hit the pearl into Hop's goal, the gap in the far end of the table. You can't cross the centre line, so wait for the pearl to come to your side.",
+        "Hit the pearl into Hops' goal, the gap in the far end of the table. You can't cross the centre line, so wait for the pearl to come to your side.",
         "Swing through the pearl instead of just touching it: the speed of your lily pad goes into the pearl, so a fast swing makes a fast shot.",
         "Guard your own goal between shots. Stand on the line between the pearl and the middle of your goal, a little way out in front.",
         "Every goal is a point, and the player who was scored on serves next. The first to 7 goals wins the match.",
       ],
       tips: [
         "Bank shots beat a goalie in the middle: aim at a side rail and the pearl bounces in at an angle that's hard to block.",
-        "Don't chase the pearl into Hop's half of the table. Hit it, then slide straight back in front of your goal.",
+        "Don't chase the pearl into Hops' half of the table. Hit it, then slide straight back in front of your goal.",
         "Never push the pearl from in front of it towards your own goal. If it's behind your lily pad, go around it first.",
-        "A slow pearl on your side is a free shot: line up behind it, aim for the side of the goal Hop isn't covering, then swing.",
-        "On Easy, Hop can't read bank shots. On Hard, he can, so mix straight shots and banks to keep him guessing.",
-        "Learning? Press Teach me: Hop marks where to stand or the shot to take, with a dotted line for the pearl and one line saying why. The pearl moves a bit slower, and coached matches are practice, so they don't count for your record.",
+        "A slow pearl on your side is a free shot: line up behind it, aim for the side of the goal Hops isn't covering, then swing.",
+        "On Easy, Hops can't read bank shots. On Hard, he can, so mix straight shots and banks to keep him guessing.",
+        "Learning? Press Teach me: Hops marks where to stand or the shot to take, with a dotted line for the pearl and one line saying why. The pearl moves a bit slower, and coached matches are practice, so they don't count for your record.",
         "Switch on the Classic look for a white arcade table with air holes, red and blue mallets and an LED scoreboard.",
       ],
       faq: [
@@ -759,7 +759,7 @@ const en: GuideSet = {
         ["How do you win at air hockey?", "Defend first: keep your mallet between the puck and the middle of your goal. Then attack with bank shots off the side rails and quick straight shots to the side of the goal your opponent isn't covering."],
         ["Can two people play Air Hockey on one device?", "Yes. Choose 2 players. On a phone, one player holds the bottom half and the other the top half. On a computer, player 1 uses the mouse or W A S D and player 2 uses the arrow keys."],
         ["Is Air Hockey free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
-        ["Is there a version for kids?", "Yes. On Easy, Hop is slow and often a step behind, so young players can win, and Teach me shows where to stand and where to shoot."],
+        ["Is there a version for kids?", "Yes. On Easy, Hops is slow and often a step behind, so young players can win, and Teach me shows where to stand and where to shoot."],
       ],
     },
     dinorun: {
@@ -777,7 +777,7 @@ const en: GuideSet = {
         "Tap for reeds and rocks; hold for long logs. A held jump stays in the air longer, so it also clears a pair.",
         "Only duck for dragonflies at head height. A low dragonfly is jumped like a rock, and a high one can simply be ignored.",
         "Don't jump too early: a jump that starts too soon comes down on the obstacle, but a quick jump still works right up until you reach it. And a jump pressed just before you land happens as soon as your feet touch the ground.",
-        "Turn on Teach me to practise: Hop marks the next obstacle and shouts \"jump\" or \"duck\" at the right moment, with the reason. Coached runs don't count for your best.",
+        "Turn on Teach me to practise: Hops marks the next obstacle and shouts \"jump\" or \"duck\" at the right moment, with the reason. Coached runs don't count for your best.",
       ],
       faq: [
         ["How do you play the dinosaur game?", "Tap or press Space to jump and swipe down or press ↓ to duck. Jump over reeds, rocks and logs, duck under dragonflies, and keep running as long as you can. The further you run, the higher your score."],
@@ -790,21 +790,21 @@ const en: GuideSet = {
     },
     pingpong: {
       intro:
-        "Play Ping Pong free online against Hop the frog on a table floating on the lake. Slide your paddle, angle the ball off its edge, swipe to curve it and win the rally as it speeds up. First to 11 wins, by two clear points. Choose Easy, Medium or Hard, play 2 players on one phone or keyboard, or play a friend online in real time.",
+        "Play Ping Pong free online against Hops the frog on a table floating on the lake. Slide your paddle, angle the ball off its edge, swipe to curve it and win the rally as it speeds up. First to 11 wins, by two clear points. Choose Easy, Medium or Hard, play 2 players on one phone or keyboard, or play a friend online in real time.",
       howTo: [
         "Drag anywhere on the table to slide your paddle. On a computer, move the mouse or use W/S or the arrow keys.",
-        "Hit the ball back past Hop's paddle. Where it meets your paddle sets the angle: the middle sends it straight, the edges send it off to the side.",
+        "Hit the ball back past Hops' paddle. Where it meets your paddle sets the angle: the middle sends it straight, the edges send it off to the side.",
         "Move your paddle as you hit to put spin on the ball, so it curves on its way. The rally gets faster with every hit.",
         "If the ball gets past a paddle, the other player wins the point. Serves swap every two points, and from 10–10 every point.",
         "First to 11 points wins, but you need a two-point lead. Choose Easy, Medium or Hard, 2 players on one device, or Online.",
       ],
       tips: [
         "Watch the side rails: a ball heading for the rail bounces off at the same angle, so move to where it will come back, not where it's pointing now.",
-        "Use the edges of your paddle. A ball that leaves at a steep angle is much harder for Hop to reach than one hit back down the middle.",
-        "Aim away from Hop. If his paddle is on the left, send the ball to the right side of the table.",
+        "Use the edges of your paddle. A ball that leaves at a steep angle is much harder for Hops to reach than one hit back down the middle.",
+        "Aim away from Hops. If his paddle is on the left, send the ball to the right side of the table.",
         "After every hit, slide back towards the middle. From there you can reach a shot to either side.",
-        "In long rallies the ball keeps speeding up, so start moving as soon as Hop hits it.",
-        "Learning? Press Teach me: Hop draws the ball's path, a glowing spot where it will arrive and a ghost paddle where yours should be, with one line on why. The game slows down a little, and coached games are practice, so they don't count as wins.",
+        "In long rallies the ball keeps speeding up, so start moving as soon as Hops hits it.",
+        "Learning? Press Teach me: Hops draws the ball's path, a glowing spot where it will arrive and a ghost paddle where yours should be, with one line on why. The game slows down a little, and coached games are practice, so they don't count as wins.",
         "Switch on the Classic look for a black-and-white arcade screen with blocky paddles, a square ball and big pixel numbers.",
       ],
       faq: [
@@ -812,13 +812,13 @@ const en: GuideSet = {
         ["How do you put spin on the ball?", "Move your paddle sideways at the moment it hits the ball. The faster you swipe, the more the ball curves on its way to the other side."],
         ["Can two players play on one device?", "Yes. Choose 2 players: on a phone, player 1 drags in the bottom half and player 2 in the top half. On a computer the table turns sideways and player 1 uses W and S, player 2 the arrow keys."],
         ["Can I play ping pong online with a friend?", "Yes. Choose Online, then Play a friend, and send the link. You both play at the same time on your own screens; the table keeps the score and judges every hit, so it stays fair even on a slower connection. Quick match finds you a random opponent."],
-        ["How hard is Hop?", "On Easy Hop is slow and often misjudges the ball, so it's a good place to start. Medium is a fair match, and on Hard he reacts fast, aims away from you and adds spin."],
+        ["How hard is Hops?", "On Easy Hops is slow and often misjudges the ball, so it's a good place to start. Medium is a fair match, and on Hard he reacts fast, aims away from you and adds spin."],
         ["Is this ping pong game free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
     },
     mancala: {
       intro:
-        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hop the frog on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
+        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the frog on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
       howTo: [
         "The board has two rows of six pits with four stones in each, and a store at each end. Your pits are the bottom row and your store is the one on the right.",
         "Tap one of your pits to pick up all its stones. They are sown one at a time into the next pits, moving right along your row, into your store and on along the top row. Your opponent's store is skipped.",
@@ -832,7 +832,7 @@ const en: GuideSet = {
         "Watch your empty pits. An empty pit with a full pit opposite is a capture waiting for you, and the same goes for your opponent.",
         "Don't leave a big pile across from one of your opponent's empty pits. Move it, or drop a stone into their empty pit to block the capture.",
         "Keep some stones on your side late in the game. When a row empties, the stones left go to their owner, so a full row at the end is worth points.",
-        "Stuck? Press Teach me: Hop lights up the best pit and says why, whether it's an extra turn, a capture or a pit to protect. Coached games count as practice.",
+        "Stuck? Press Teach me: Hops lights up the best pit and says why, whether it's an extra turn, a capture or a pit to protect. Coached games count as practice.",
         "Switch on the Classic look for a dark wooden board with glass stones.",
       ],
       faq: [
@@ -840,9 +840,9 @@ const en: GuideSet = {
         ["How do you win at Mancala?", "Chain extra turns by playing the pits that end exactly in your store, set up captures with your empty pits, and protect your big piles from your opponent's empty pits. Teach me shows the best move and the reason for it."],
         ["What happens when you land in an empty pit?", "If it's your own pit and the pit opposite has stones, you capture those stones and your last stone into your store. If the pit opposite is empty, or the empty pit is on your opponent's side, nothing happens and your turn ends."],
         ["Which rules does this Mancala use?", "The common Kalah rules: 6 pits per side, 4 stones in each, extra turns for ending in your store, captures from your own empty pits, and the remaining stones go to their owner's store at the end. Related games such as Oware and Congkak have their own rules."],
-        ["What is the Daily Mancala puzzle?", "Every day everyone gets the same endgame position. You move first and Hop plays perfectly, but there is always a way to win. Solve it to keep your daily streak going, and try as often as you like."],
-        ["Can I play Mancala online with a friend?", "Yes. Choose Online, then Play a friend, and send the link. Your friend opens it and the game starts; the table checks every move. Quick match finds you a random opponent, and if nobody turns up in 20 seconds Hop takes the seat."],
-        ["How strong is Hop?", "On Easy Hop often picks a pit at random, so it's a good start for children. Medium looks three moves ahead, and Hard looks about eleven moves ahead."],
+        ["What is the Daily Mancala puzzle?", "Every day everyone gets the same endgame position. You move first and Hops plays perfectly, but there is always a way to win. Solve it to keep your daily streak going, and try as often as you like."],
+        ["Can I play Mancala online with a friend?", "Yes. Choose Online, then Play a friend, and send the link. Your friend opens it and the game starts; the table checks every move. Quick match finds you a random opponent, and if nobody turns up in 20 seconds Hops takes the seat."],
+        ["How strong is Hops?", "On Easy Hops often picks a pit at random, so it's a good start for children. Medium looks three moves ahead, and Hard looks about eleven moves ahead."],
         ["Is Mancala free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
     },

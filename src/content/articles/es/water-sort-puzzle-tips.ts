@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Con menos vertidos ganas más estrellas. Iguala la mejor jugada de Hop (el **par** del nivel) para conseguir tres estrellas; si te quedas en más o menos una cuarta parte por encima del par, más uno, todavía consigues dos.",
+          text: "Con menos vertidos ganas más estrellas. Iguala la mejor jugada de Hops (el **par** del nivel) para conseguir tres estrellas; si te quedas en más o menos una cuarta parte por encima del par, más uno, todavía consigues dos.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se consiguen tres estrellas?",
-      "Resuelve el nivel con tantos vertidos como la mejor jugada de Hop (el par) o menos. Unos pocos vertidos por encima del par todavía te dan dos estrellas.",
+      "Resuelve el nivel con tantos vertidos como la mejor jugada de Hops (el par) o menos. Unos pocos vertidos por encima del par todavía te dan dos estrellas.",
     ],
   ],
   related: [

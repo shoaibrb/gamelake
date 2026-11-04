@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Yine de iyi bir alıştırmadır. Kusursuz bir rakiple oynamak güvenli cevapları otomatikleşene kadar öğretir ve bunlar insanlara karşı kaybetmeni engelleyen cevapların ta kendisidir. GameLake'te kurbağa Hop **Zor** seviyede kusursuz oynar, yani orada berabere kalmak iyi bir sonuçtur. **Kolay** ve **Orta** gerçek hatalar yapar; yukarıdaki çatalları denemek için doğru yer orasıdır.",
+          text: "Yine de iyi bir alıştırmadır. Kusursuz bir rakiple oynamak güvenli cevapları otomatikleşene kadar öğretir ve bunlar insanlara karşı kaybetmeni engelleyen cevapların ta kendisidir. GameLake'te kurbağa Hops **Zor** seviyede kusursuz oynar, yani orada berabere kalmak iyi bir sonuçtur. **Kolay** ve **Orta** gerçek hatalar yapar; yukarıdaki çatalları denemek için doğru yer orasıdır.",
         },
       ],
     },

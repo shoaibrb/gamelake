@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Les échecs de GameLake appliquent toutes ces règles, y compris le roque, la prise en passant et la promotion du pion : vous pouvez donc vous y entraîner contre Hop ou avec un ami. Vous découvrez les pièces ? Commencez par [le déplacement des pièces aux échecs](/fr/guides/deplacement-des-pieces-aux-echecs/).",
+          text: "Les échecs de GameLake appliquent toutes ces règles, y compris le roque, la prise en passant et la promotion du pion : vous pouvez donc vous y entraîner contre Hops ou avec un ami. Vous découvrez les pièces ? Commencez par [le déplacement des pièces aux échecs](/fr/guides/deplacement-des-pieces-aux-echecs/).",
         },
       ],
     },

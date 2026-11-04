@@ -6,7 +6,7 @@ import { ACHIEVEMENTS } from "@/games/shared/achievements";
 import { Mascot } from "@/games/shared/Mascot";
 import s from "./retention.module.css";
 
-/** The toast itself (strings, Hop): loaded only when an achievement unlocks. */
+/** The toast itself (strings, Hops): loaded only when an achievement unlocks. */
 export default function AchievementToastView({ locale, current, onClose }: { locale: Locale; current: string; onClose: () => void }) {
   const t = retentionStrings[locale].ach;
   const a = ACHIEVEMENTS.find((x) => x.id === current);

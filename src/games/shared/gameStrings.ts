@@ -12,7 +12,7 @@ export const chrome = (l: Locale): Chrome => msStrings[l];
 
 type Quips = { idle: string[]; think: string[]; nervous: string[]; happy: string[]; win: string[]; lost: string[] };
 
-/** Strings for games played against Hop (Tic-Tac-Toe, Connect 4, Chess). */
+/** Strings for games played against Hops (Tic-Tac-Toe, Connect 4, Chess). */
 export type VsStrings = {
   twoPlayer: string;
   youWin: string;
@@ -31,16 +31,16 @@ export type VsStrings = {
   winBody: string;
   loseBody: string;
   drawBody: string;
-  /** Hop is the opponent here: he is happy when he plays well and sad when you win. */
+  /** Hops is the opponent here: he is happy when he plays well and sad when you win. */
   hop: Quips;
 };
 
 export const vsStrings: Record<Locale, VsStrings> = {
   en: {
-    twoPlayer: "2 players", youWin: "You win!", hopWins: "Hop wins!", draw: "Draw!", p1Wins: "Player 1 wins!", p2Wins: "Player 2 wins!",
-    yourTurn: "Your turn", hopTurn: "Hop is thinking…", p1Turn: "Player 1's turn", p2Turn: "Player 2's turn",
+    twoPlayer: "2 players", youWin: "You win!", hopWins: "Hops wins!", draw: "Draw!", p1Wins: "Player 1 wins!", p2Wins: "Player 2 wins!",
+    yourTurn: "Your turn", hopTurn: "Hops is thinking…", p1Turn: "Player 1's turn", p2Turn: "Player 2's turn",
     wins: "Wins", losses: "Losses", draws: "Draws", undo: "Undo",
-    winBody: "You out-smarted the frog. Rematch?", loseBody: "Hop got you this time. Try again?", drawBody: "Neck and neck. One more?",
+    winBody: "You out-smarted the frog. Rematch?", loseBody: "Hops got you this time. Try again?", drawBody: "Neck and neck. One more?",
     hop: {
       idle: ["Your move, friend!", "Ribbit. Let's play!"],
       think: ["Hmm, let me think…", "Where should I go…"],
@@ -51,10 +51,10 @@ export const vsStrings: Record<Locale, VsStrings> = {
     },
   },
   es: {
-    twoPlayer: "2 jugadores", youWin: "¡Ganaste!", hopWins: "¡Gana Hop!", draw: "¡Empate!", p1Wins: "¡Gana el jugador 1!", p2Wins: "¡Gana el jugador 2!",
-    yourTurn: "Tu turno", hopTurn: "Hop está pensando…", p1Turn: "Turno del jugador 1", p2Turn: "Turno del jugador 2",
+    twoPlayer: "2 jugadores", youWin: "¡Ganaste!", hopWins: "¡Gana Hops!", draw: "¡Empate!", p1Wins: "¡Gana el jugador 1!", p2Wins: "¡Gana el jugador 2!",
+    yourTurn: "Tu turno", hopTurn: "Hops está pensando…", p1Turn: "Turno del jugador 1", p2Turn: "Turno del jugador 2",
     wins: "Victorias", losses: "Derrotas", draws: "Empates", undo: "Deshacer",
-    winBody: "Le ganaste a la rana. ¿Revancha?", loseBody: "Hop te ganó esta vez. ¿Otra?", drawBody: "Muy parejo. ¿Una más?",
+    winBody: "Le ganaste a la rana. ¿Revancha?", loseBody: "Hops te ganó esta vez. ¿Otra?", drawBody: "Muy parejo. ¿Una más?",
     hop: {
       idle: ["¡Te toca, amigo!", "Croac. ¡A jugar!"],
       think: ["Mmm, déjame pensar…", "¿Dónde juego…?"],
@@ -65,10 +65,10 @@ export const vsStrings: Record<Locale, VsStrings> = {
     },
   },
   pt: {
-    twoPlayer: "2 jogadores", youWin: "Você venceu!", hopWins: "Hop venceu!", draw: "Empate!", p1Wins: "Jogador 1 venceu!", p2Wins: "Jogador 2 venceu!",
-    yourTurn: "Sua vez", hopTurn: "Hop está pensando…", p1Turn: "Vez do jogador 1", p2Turn: "Vez do jogador 2",
+    twoPlayer: "2 jogadores", youWin: "Você venceu!", hopWins: "Hops venceu!", draw: "Empate!", p1Wins: "Jogador 1 venceu!", p2Wins: "Jogador 2 venceu!",
+    yourTurn: "Sua vez", hopTurn: "Hops está pensando…", p1Turn: "Vez do jogador 1", p2Turn: "Vez do jogador 2",
     wins: "Vitórias", losses: "Derrotas", draws: "Empates", undo: "Desfazer",
-    winBody: "Você foi mais esperto que o sapo. Revanche?", loseBody: "O Hop ganhou desta vez. De novo?", drawBody: "Pau a pau. Mais uma?",
+    winBody: "Você foi mais esperto que o sapo. Revanche?", loseBody: "O Hops ganhou desta vez. De novo?", drawBody: "Pau a pau. Mais uma?",
     hop: {
       idle: ["Sua vez, amigo!", "Croac. Vamos jogar!"],
       think: ["Hmm, deixa eu pensar…", "Onde eu jogo…"],
@@ -79,10 +79,10 @@ export const vsStrings: Record<Locale, VsStrings> = {
     },
   },
   tr: {
-    twoPlayer: "2 oyuncu", youWin: "Kazandın!", hopWins: "Hop kazandı!", draw: "Berabere!", p1Wins: "1. oyuncu kazandı!", p2Wins: "2. oyuncu kazandı!",
-    yourTurn: "Sıra sende", hopTurn: "Hop düşünüyor…", p1Turn: "Sıra 1. oyuncuda", p2Turn: "Sıra 2. oyuncuda",
+    twoPlayer: "2 oyuncu", youWin: "Kazandın!", hopWins: "Hops kazandı!", draw: "Berabere!", p1Wins: "1. oyuncu kazandı!", p2Wins: "2. oyuncu kazandı!",
+    yourTurn: "Sıra sende", hopTurn: "Hops düşünüyor…", p1Turn: "Sıra 1. oyuncuda", p2Turn: "Sıra 2. oyuncuda",
     wins: "Galibiyet", losses: "Mağlubiyet", draws: "Beraberlik", undo: "Geri al",
-    winBody: "Kurbağayı alt ettin. Rövanş?", loseBody: "Bu sefer Hop kazandı. Tekrar?", drawBody: "Başa baş. Bir daha?",
+    winBody: "Kurbağayı alt ettin. Rövanş?", loseBody: "Bu sefer Hops kazandı. Tekrar?", drawBody: "Başa baş. Bir daha?",
     hop: {
       idle: ["Sıra sende dostum!", "Vrak. Hadi oynayalım!"],
       think: ["Hmm, bir düşüneyim…", "Nereye oynasam…"],
@@ -93,10 +93,10 @@ export const vsStrings: Record<Locale, VsStrings> = {
     },
   },
   fr: {
-    twoPlayer: "2 joueurs", youWin: "Gagné !", hopWins: "Hop gagne !", draw: "Égalité !", p1Wins: "Le joueur 1 gagne !", p2Wins: "Le joueur 2 gagne !",
-    yourTurn: "À vous", hopTurn: "Hop réfléchit…", p1Turn: "Au joueur 1", p2Turn: "Au joueur 2",
+    twoPlayer: "2 joueurs", youWin: "Gagné !", hopWins: "Hops gagne !", draw: "Égalité !", p1Wins: "Le joueur 1 gagne !", p2Wins: "Le joueur 2 gagne !",
+    yourTurn: "À vous", hopTurn: "Hops réfléchit…", p1Turn: "Au joueur 1", p2Turn: "Au joueur 2",
     wins: "Victoires", losses: "Défaites", draws: "Nuls", undo: "Annuler",
-    winBody: "Vous avez battu la grenouille. Revanche ?", loseBody: "Hop vous a eu cette fois. On rejoue ?", drawBody: "Au coude à coude. Encore une ?",
+    winBody: "Vous avez battu la grenouille. Revanche ?", loseBody: "Hops vous a eu cette fois. On rejoue ?", drawBody: "Au coude à coude. Encore une ?",
     hop: {
       idle: ["À vous de jouer !", "Croâ. On joue !"],
       think: ["Hmm, laissez-moi réfléchir…", "Où vais-je jouer…"],
@@ -107,10 +107,10 @@ export const vsStrings: Record<Locale, VsStrings> = {
     },
   },
   de: {
-    twoPlayer: "2 Spieler", youWin: "Gewonnen!", hopWins: "Hop gewinnt!", draw: "Unentschieden!", p1Wins: "Spieler 1 gewinnt!", p2Wins: "Spieler 2 gewinnt!",
-    yourTurn: "Du bist dran", hopTurn: "Hop denkt nach…", p1Turn: "Spieler 1 ist dran", p2Turn: "Spieler 2 ist dran",
+    twoPlayer: "2 Spieler", youWin: "Gewonnen!", hopWins: "Hops gewinnt!", draw: "Unentschieden!", p1Wins: "Spieler 1 gewinnt!", p2Wins: "Spieler 2 gewinnt!",
+    yourTurn: "Du bist dran", hopTurn: "Hops denkt nach…", p1Turn: "Spieler 1 ist dran", p2Turn: "Spieler 2 ist dran",
     wins: "Siege", losses: "Niederlagen", draws: "Remis", undo: "Rückgängig",
-    winBody: "Du hast den Frosch überlistet. Revanche?", loseBody: "Diesmal hat Hop gewonnen. Nochmal?", drawBody: "Kopf an Kopf. Noch eine?",
+    winBody: "Du hast den Frosch überlistet. Revanche?", loseBody: "Diesmal hat Hops gewonnen. Nochmal?", drawBody: "Kopf an Kopf. Noch eine?",
     hop: {
       idle: ["Du bist dran!", "Quak. Lass uns spielen!"],
       think: ["Hmm, lass mich überlegen…", "Wohin setze ich…"],
@@ -125,12 +125,12 @@ export const vsStrings: Record<Locale, VsStrings> = {
 /** Game-specific extras. */
 export const extra = {
   tictactoe: {
-    en: { help: "Get three in a row before Hop does. You are the bamboo X, Hop plays the rings." },
-    es: { help: "Haz tres en raya antes que Hop. Tú eres la X de bambú, Hop juega con los aros." },
-    pt: { help: "Faça três em linha antes do Hop. Você é o X de bambu, o Hop joga com as boias." },
-    tr: { help: "Hop'tan önce üçünü yan yana getir. Sen bambu X'sin, Hop simitlerle oynar." },
-    fr: { help: "Alignez trois symboles avant Hop. Vous êtes le X en bambou, Hop joue les bouées." },
-    de: { help: "Bring drei in eine Reihe, bevor Hop es tut. Du bist das Bambus-X, Hop spielt die Ringe." },
+    en: { help: "Get three in a row before Hops does. You are the bamboo X, Hops plays the rings." },
+    es: { help: "Haz tres en raya antes que Hops. Tú eres la X de bambú, Hops juega con los aros." },
+    pt: { help: "Faça três em linha antes do Hops. Você é o X de bambu, o Hops joga com as boias." },
+    tr: { help: "Hops'tan önce üçünü yan yana getir. Sen bambu X'sin, Hops simitlerle oynar." },
+    fr: { help: "Alignez trois symboles avant Hops. Vous êtes le X en bambou, Hops joue les bouées." },
+    de: { help: "Bring drei in eine Reihe, bevor Hops es tut. Du bist das Bambus-X, Hops spielt die Ringe." },
   },
   connect4: {
     en: { help: "Tap a column to drop a disc. Connect four in a row, column or diagonal." },

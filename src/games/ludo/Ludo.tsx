@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -246,7 +247,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   const table = useTable({
     game: "ludo",
     locale,
-    // quick match found nobody: a normal Medium game against Hop
+    // quick match found nobody: a normal Medium game against Hops
     onNoOpponent: () => {
       countRef.current = 2;
       setCount(2);
@@ -670,7 +671,7 @@ export function Ludo({ locale }: { locale: Locale }) {
     setEnd,
     say,
     fireworks: () => particles.current?.fireworks(),
-    // Hop narrates the rolls and moves himself, below
+    // Hops narrates the rolls and moves himself, below
     narrate: false,
   });
   const view = round.view;
@@ -703,7 +704,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   };
   const oLater = (ms: number, fn: () => void) => otimers.current.push(window.setTimeout(fn, ms));
 
-  // a new event from the table: spin the die, hop the token along, and Hop says what happened
+  // a new event from the table: spin the die, hop the token along, and Hops says what happened
   useEffect(() => {
     if (!online || !og || !view) {
       seen.current = null;
@@ -767,7 +768,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       showTokens(from.map((ts, pi) => (pi === L.seat ? ts.map((p, k) => (k === L.token ? L.from : p)) : ts)));
       setOBusy(true);
       const steps = L.from < 0 ? [0] : Array.from({ length: L.to - L.from }, (_, k) => L.from + k + 1);
-      // a little quicker than at home: Hop's next move can come along in under a second
+      // a little quicker than at home: Hops' next move can come along in under a second
       const step = 110;
       steps.forEach((pos, k) =>
         oLater(k * step, () => {
@@ -811,7 +812,7 @@ export function Ludo({ locale }: { locale: Locale }) {
   }, [online, og?.n, view?.round, !!og]);
   useEffect(() => clearOTimers, []);
 
-  // a player left mid-game and Hop took their seat: say so
+  // a player left mid-game and Hops took their seat: say so
   const bots = view ? view.seats.map((p) => !!p?.bot) : [];
   const botsSeen = useRef<string>("");
   useEffect(() => {
@@ -1030,6 +1031,8 @@ export function Ludo({ locale }: { locale: Locale }) {
       <div className={s.wrap}>
         <div ref={boardRef} className={s.board}>
           <Board players={bPlayers} />
+          {/* the sponsor's logo in the home square, under the tokens */}
+          <SponsorBoardMark locale={locale} size={0.15} opacity={0.75} />
           {hintTarget && (
             <span
               className={s.target}

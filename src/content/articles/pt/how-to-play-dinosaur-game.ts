@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
             "O **Médio** e o **Difícil** terminam a corrida na primeira batida; o Difícil é mais rápido desde o começo, com mais libélulas e espaços mais apertados.",
             "O **Diário** é o mesmo percurso para todos os jogadores naquele dia, então dá para comparar distâncias com os amigos.",
             "A **Corrida** coloca você no mesmo percurso que outro jogador ao mesmo tempo. O dino fantasma dele corre ao seu lado, e vence quem for mais longe.",
-            'No **Me ensina**, o sapo Hop marca o próximo obstáculo e avisa "pule" ou "abaixe" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.',
+            'No **Me ensina**, o sapo Hops marca o próximo obstáculo e avisa "pule" ou "abaixe" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.',
             "O **Visual clássico** muda para pixels cinza no fundo branco, como o jogo sem internet dos navegadores, com as cores se invertendo à noite.",
           ],
         },

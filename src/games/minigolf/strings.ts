@@ -108,7 +108,7 @@ const en: GolfStrings = {
   doneTitle: "Course complete!",
   doneBody: (s, p) =>
     s < p
-      ? `${p - s} under par. Hop is impressed!`
+      ? `${p - s} under par. Hops is impressed!`
       : s === p
         ? "Right on par. Nicely played!"
         : `${s - p} over par. Every round gets better!`,
@@ -118,7 +118,7 @@ const en: GolfStrings = {
   vsPar: "vs par",
   card: "Scorecard",
   practice:
-    "Hop's Teach me putts helped this round, so it's practice: it stays off your best score and the leaderboard.",
+    "Hops' Teach me putts helped this round, so it's practice: it stays off your best score and the leaderboard.",
   race: {
     intro: "Same nine holes for both of you. Fewest strokes wins.",
     holes: (d, o) => `${d}/${o} holes`,
@@ -147,7 +147,7 @@ const en: GolfStrings = {
       corner: "That gets it round the corner.",
     },
     timing: "Watch the timing: wait for the way to clear.",
-    take: "Take Hop's putt",
+    take: "Take Hops' putt",
   },
   hop: {
     start: [
@@ -161,7 +161,7 @@ const en: GolfStrings = {
     sand: "Sand stops it fast. Hit a bit firmer out of there.",
     lip: "Too fast: it hopped over the cup!",
     post: "Boing!",
-    picked: "That's 10. Hop picks the ball up: on to the next hole!",
+    picked: "That's 10. Hops picks the ball up: on to the next hole!",
     ace: "HOLE IN ONE! Ribbit!",
     under: "Under par! Lovely!",
     par: "Par. Solid!",
@@ -200,7 +200,7 @@ const es: GolfStrings = {
   doneTitle: "¡Recorrido completo!",
   doneBody: (s, p) =>
     s < p
-      ? `${p - s} bajo par. ¡Hop está impresionado!`
+      ? `${p - s} bajo par. ¡Hops está impresionado!`
       : s === p
         ? "Justo en par. ¡Bien jugado!"
         : `${s - p} sobre par. ¡Cada ronda sale mejor!`,
@@ -210,7 +210,7 @@ const es: GolfStrings = {
   vsPar: "vs par",
   card: "Tarjeta",
   practice:
-    "Esta ronda usó los golpes de Enséñame de Hop, así que es de práctica: no cuenta para tu récord ni para la clasificación.",
+    "Esta ronda usó los golpes de Enséñame de Hops, así que es de práctica: no cuenta para tu récord ni para la clasificación.",
   race: {
     intro: "Los mismos nueve hoyos para los dos. Gana quien use menos golpes.",
     holes: (d, o) => `${d}/${o} hoyos`,
@@ -248,7 +248,7 @@ const es: GolfStrings = {
       corner: "Así dobla la esquina.",
     },
     timing: "Ojo al momento: espera a que el paso quede libre.",
-    take: "Usar el golpe de Hop",
+    take: "Usar el golpe de Hops",
   },
   hop: {
     start: [
@@ -262,7 +262,7 @@ const es: GolfStrings = {
     sand: "La arena frena mucho. Sal con un golpe más firme.",
     lip: "Demasiado rápida: ¡saltó por encima del hoyo!",
     post: "¡Boing!",
-    picked: "Ya van 10. Hop recoge la bola: ¡al siguiente hoyo!",
+    picked: "Ya van 10. Hops recoge la bola: ¡al siguiente hoyo!",
     ace: "¡HOYO EN UNO! ¡Croac!",
     under: "¡Bajo par! ¡Precioso!",
     par: "Par. ¡Muy bien!",
@@ -301,7 +301,7 @@ const pt: GolfStrings = {
   doneTitle: "Percurso completo!",
   doneBody: (s, p) =>
     s < p
-      ? `${p - s} abaixo do par. O Hop ficou impressionado!`
+      ? `${p - s} abaixo do par. O Hops ficou impressionado!`
       : s === p
         ? "Bem no par. Mandou bem!"
         : `${s - p} acima do par. Cada rodada fica melhor!`,
@@ -311,7 +311,7 @@ const pt: GolfStrings = {
   vsPar: "vs par",
   card: "Cartão",
   practice:
-    "Esta rodada usou as tacadas do Me ensina do Hop, então é treino: não conta para o seu recorde nem para o ranking.",
+    "Esta rodada usou as tacadas do Me ensina do Hops, então é treino: não conta para o seu recorde nem para o ranking.",
   race: {
     intro:
       "Os mesmos nove buracos para vocês dois. Vence quem usar menos tacadas.",
@@ -351,7 +351,7 @@ const pt: GolfStrings = {
       corner: "Assim ela faz a curva.",
     },
     timing: "Atenção ao momento: espere a passagem ficar livre.",
-    take: "Usar a tacada do Hop",
+    take: "Usar a tacada do Hops",
   },
   hop: {
     start: [
@@ -365,7 +365,7 @@ const pt: GolfStrings = {
     sand: "A areia freia muito. Saia com uma tacada mais firme.",
     lip: "Rápido demais: pulou o buraco!",
     post: "Boing!",
-    picked: "Já são 10. O Hop pega a bola: próximo buraco!",
+    picked: "Já são 10. O Hops pega a bola: próximo buraco!",
     ace: "HOLE IN ONE! Croac!",
     under: "Abaixo do par! Lindo!",
     par: "Par. Muito bem!",
@@ -404,7 +404,7 @@ const tr: GolfStrings = {
   doneTitle: "Parkur bitti!",
   doneBody: (s, p) =>
     s < p
-      ? `Parın ${p - s} altında. Hop hayran kaldı!`
+      ? `Parın ${p - s} altında. Hops hayran kaldı!`
       : s === p
         ? "Tam par. Harika oynadın!"
         : `Parın ${s - p} üstünde. Her tur daha iyi olur!`,
@@ -414,7 +414,7 @@ const tr: GolfStrings = {
   vsPar: "par farkı",
   card: "Skor kartı",
   practice:
-    "Bu turda Hop'un Öğret vuruşları kullanıldı, yani antrenman sayılır: en iyi skoruna ve sıralamaya girmez.",
+    "Bu turda Hops'un Öğret vuruşları kullanıldı, yani antrenman sayılır: en iyi skoruna ve sıralamaya girmez.",
   race: {
     intro: "İkiniz için de aynı dokuz delik. En az vuruşla bitiren kazanır.",
     holes: (d, o) => `${d}/${o} delik`,
@@ -443,7 +443,7 @@ const tr: GolfStrings = {
       corner: "Böylece köşeyi döner.",
     },
     timing: "Zamanlamaya dikkat: yolun açılmasını bekle.",
-    take: "Hop'un vuruşunu kullan",
+    take: "Hops'un vuruşunu kullan",
   },
   hop: {
     start: [
@@ -457,7 +457,7 @@ const tr: GolfStrings = {
     sand: "Kum topu çabuk durdurur. Oradan biraz sert vur.",
     lip: "Çok hızlı: deliğin üstünden atladı!",
     post: "Boing!",
-    picked: "10 oldu. Hop topu alıyor: sonraki deliğe!",
+    picked: "10 oldu. Hops topu alıyor: sonraki deliğe!",
     ace: "TEK VURUŞTA DELİK! Vrak!",
     under: "Parın altında! Harika!",
     par: "Par. Sağlam!",
@@ -496,7 +496,7 @@ const fr: GolfStrings = {
   doneTitle: "Parcours terminé !",
   doneBody: (s, p) =>
     s < p
-      ? `${p - s} sous le par. Hop est épaté !`
+      ? `${p - s} sous le par. Hops est épaté !`
       : s === p
         ? "Pile dans le par. Bien joué !"
         : `${s - p} au-dessus du par. Chaque partie sera meilleure !`,
@@ -506,7 +506,7 @@ const fr: GolfStrings = {
   vsPar: "vs par",
   card: "Carte",
   practice:
-    "Cette partie a utilisé les coups d'Apprends-moi de Hop : c'est de l'entraînement, hors record et hors classement.",
+    "Cette partie a utilisé les coups d'Apprends-moi de Hops : c'est de l'entraînement, hors record et hors classement.",
   race: {
     intro: "Les mêmes neuf trous pour vous deux. Le moins de coups gagne.",
     holes: (d, o) => `${d}/${o} trous`,
@@ -545,7 +545,7 @@ const fr: GolfStrings = {
       corner: "Elle passe ainsi le virage.",
     },
     timing: "Attention au timing : attendez que le passage soit libre.",
-    take: "Jouer le coup de Hop",
+    take: "Jouer le coup de Hops",
   },
   hop: {
     start: [
@@ -564,7 +564,7 @@ const fr: GolfStrings = {
     sand: "Le sable freine fort. Sortez avec un coup plus ferme.",
     lip: "Trop vite : elle a sauté par-dessus le trou !",
     post: "Boing !",
-    picked: "Ça fait 10. Hop ramasse la balle : trou suivant !",
+    picked: "Ça fait 10. Hops ramasse la balle : trou suivant !",
     ace: "TROU EN UN ! Croâ !",
     under: "Sous le par ! Superbe !",
     par: "Par. Solide !",
@@ -603,7 +603,7 @@ const de: GolfStrings = {
   doneTitle: "Platz geschafft!",
   doneBody: (s, p) =>
     s < p
-      ? `${p - s} unter Par. Hop ist beeindruckt!`
+      ? `${p - s} unter Par. Hops ist beeindruckt!`
       : s === p
         ? "Genau Par. Schön gespielt!"
         : `${s - p} über Par. Jede Runde wird besser!`,
@@ -613,7 +613,7 @@ const de: GolfStrings = {
   vsPar: "zu Par",
   card: "Scorekarte",
   practice:
-    "In dieser Runde hat Hops Zeig's mir geholfen, also ist sie Training: Sie zählt nicht für deinen Rekord und die Bestenliste.",
+    "In dieser Runde hat Hops' Zeig's mir geholfen, also ist sie Training: Sie zählt nicht für deinen Rekord und die Bestenliste.",
   race: {
     intro: "Dieselben neun Bahnen für euch beide. Wenigste Schläge gewinnen.",
     holes: (d, o) => `${d}/${o} Bahnen`,
@@ -652,7 +652,7 @@ const de: GolfStrings = {
       corner: "So kommt er um die Ecke.",
     },
     timing: "Achte aufs Timing: Warte, bis der Weg frei ist.",
-    take: "Hops Schlag nehmen",
+    take: "Hops' Schlag nehmen",
   },
   hop: {
     start: [
@@ -666,7 +666,7 @@ const de: GolfStrings = {
     sand: "Sand bremst stark. Schlag da etwas kräftiger heraus.",
     lip: "Zu schnell: Er ist übers Loch gehüpft!",
     post: "Boing!",
-    picked: "Das sind 10. Hop hebt den Ball auf: weiter zur nächsten Bahn!",
+    picked: "Das sind 10. Hops hebt den Ball auf: weiter zur nächsten Bahn!",
     ace: "ASS! Quak!",
     under: "Unter Par! Wunderbar!",
     par: "Par. Solide!",
@@ -685,7 +685,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
   de,
 };
 
-/** Hop's whole explanation for a lesson. */
+/** Hops' whole explanation for a lesson. */
 export function lessonText(t: GolfStrings, l: Lesson): string {
   const pw = t.teach.power[l.power];
   const first =

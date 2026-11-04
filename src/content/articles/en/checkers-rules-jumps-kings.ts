@@ -207,7 +207,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "GameLake follows the standard American rules, so the same habits will work against Hop and in any club or tournament game.",
+          text: "GameLake follows the standard American rules, so the same habits will work against Hops and in any club or tournament game.",
         },
       ],
     },

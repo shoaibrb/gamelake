@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Zu GameLake**: Unser [Domino-Spiel](/de/spiele/domino-spiel/) ist klassisches Domino mit Ziehen oder Block-Domino zu zweit mit einem Doppel-Sechs-Set, gegen Hop, den Frosch, kein Mexican Train. Anlegen und Zählen funktionieren aber gleich, so kannst du zwischen zwei Spieleabenden schnell üben.",
+          text: "**Zu GameLake**: Unser [Domino-Spiel](/de/spiele/domino-spiel/) ist klassisches Domino mit Ziehen oder Block-Domino zu zweit mit einem Doppel-Sechs-Set, gegen Hops, den Frosch, kein Mexican Train. Anlegen und Zählen funktionieren aber gleich, so kannst du zwischen zwei Spieleabenden schnell üben.",
         },
       ],
     },
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 highlight: true,
               },
               {
-                label: "Hops Zug (mit Marker)",
+                label: "Hops' Zug (mit Marker)",
                 tiles: [
                   [12, 3],
                   [3, 8],
@@ -98,9 +98,9 @@ const article: TranslatedArticle = {
               { label: "Mexican Train", tiles: [[12, 7]] },
             ],
           },
-          alt: "Die Lok 12-12 im Bahnhof mit drei Zügen, die davon ausgehen. Dein Zug: 12-5, dann 5-9, das Ende 9 ist umrandet. Hops Zug: 12-3, dann 3-8, mit einem orangen Marker am Ende. Der Mexican Train: ein einzelner Stein 12-7.",
+          alt: "Die Lok 12-12 im Bahnhof mit drei Zügen, die davon ausgehen. Dein Zug: 12-5, dann 5-9, das Ende 9 ist umrandet. Hops' Zug: 12-3, dann 3-8, mit einem orangen Marker am Ende. Der Mexican Train: ein einzelner Stein 12-7.",
           caption:
-            "Runde 1 läuft, mit Zahlen statt Augen gezeichnet. Du kannst an deine 9 anlegen, an die 7 des Mexican Train oder an Hops 8, denn sein Marker zeigt, dass er letztes Mal nicht legen konnte.",
+            "Runde 1 läuft, mit Zahlen statt Augen gezeichnet. Du kannst an deine 9 anlegen, an die 7 des Mexican Train oder an Hops' 8, denn sein Marker zeigt, dass er letztes Mal nicht legen konnte.",
         },
         {
           type: "p",
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich auf GameLake Mexican Train spielen?",
-      "Nein. Das Domino auf GameLake ist das klassische Spiel mit Ziehen oder Block mit einem Doppel-Sechs-Set, eins gegen eins gegen Hop, den Frosch, kostenlos im Browser.",
+      "Nein. Das Domino auf GameLake ist das klassische Spiel mit Ziehen oder Block mit einem Doppel-Sechs-Set, eins gegen eins gegen Hops, den Frosch, kostenlos im Browser.",
     ],
   ],
   related: [

@@ -2,7 +2,7 @@ import type { Locale } from "@/lib/i18n";
 import type { LessonKind } from "./engine";
 
 export type SpiderStrings = {
-  /** "Teach me": why Hop suggests the move, one line per kind of move, plus when nothing helps. */
+  /** "Teach me": why Hops suggests the move, one line per kind of move, plus when nothing helps. */
   teach: Record<LessonKind, string> & { stuck: string };
   help: string;
   suits: (n: number) => string;

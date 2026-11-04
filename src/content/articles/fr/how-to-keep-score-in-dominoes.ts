@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Règle", "La main la plus légère marque…", "Exemple : vous 8, Hop 19"],
+          head: ["Règle", "La main la plus légère marque…", "Exemple : vous 8, Hops 19"],
           rows: [
             [
               "**Toutes les autres mains**",
@@ -93,13 +93,13 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Manche", "Ce qui s'est passé", "Vous", "Hop"],
+          head: ["Manche", "Ce qui s'est passé", "Vous", "Hops"],
           rows: [
-            ["1", "Vous finissez ; Hop garde 14", "14", "0"],
-            ["2", "Hop finit ; vous gardez 9", "14", "9"],
-            ["3", "Bloquée : vous 12, Hop 21", "35", "9"],
-            ["4", "Hop finit ; vous gardez 23", "35", "32"],
-            ["5", "Vous finissez ; Hop garde 17", "**52**", "32"],
+            ["1", "Vous finissez ; Hops garde 14", "14", "0"],
+            ["2", "Hops finit ; vous gardez 9", "14", "9"],
+            ["3", "Bloquée : vous 12, Hops 21", "35", "9"],
+            ["4", "Hops finit ; vous gardez 23", "35", "32"],
+            ["5", "Vous finissez ; Hops garde 17", "**52**", "32"],
           ],
           caption:
             "Les totaux cumulés après chaque manche. Vous dépassez 50 à la manche 5 et gagnez la partie.",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Videz votre main en premier et vous marquez les points de la main de Hop.",
+            "Videz votre main en premier et vous marquez les points de la main de Hops.",
             "Dans une manche bloquée, la main la plus légère gagne et marque **tous** les points de l'autre main. À égalité, personne ne marque.",
             "Pas d'arrondi : chaque point compte.",
             "La partie se joue en **100** points en Moyen et en Difficile, et en **50** en Facile. Le tableau des scores affiche les deux totaux face à l'objectif.",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Envie que ces points tombent de votre côté ? Notre [guide de stratégie aux dominos](/fr/guides/strategie-dominos/) montre comment garder une main légère et laisser Hop avec les dominos lourds.",
+          text: "Envie que ces points tombent de votre côté ? Notre [guide de stratégie aux dominos](/fr/guides/strategie-dominos/) montre comment garder une main légère et laisser Hops avec les dominos lourds.",
         },
       ],
     },

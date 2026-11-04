@@ -65,6 +65,8 @@ import {
 import { LEVELS, type LevelDef } from "./levels";
 import { brickStrings, brickTeach } from "./strings";
 import s from "./brickbreaker.module.css";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { drawLogoBadge } from "../shared/sponsorDraw";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "ready" | "playing" | "paused" | "over";
@@ -177,6 +179,10 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [classic, toggleClassic] = useClassic("brickbreaker");
   const classicRef = useRef(false);
+  // the sponsor's logo on the golden shells (gamelake.com only); sprites redraw by key when it arrives
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
   useEffect(() => {
     classicRef.current = classic;
   }, [classic]);
@@ -561,7 +567,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  // ---- game events: sound, juice, Hop ---------------------------------------------------------------
+  // ---- game events: sound, juice, Hops ---------------------------------------------------------------
   const onEvents = (st: State) => {
     const gg = g.current;
     const fxOn = !classicRef.current;
@@ -848,7 +854,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
       if (!cls) drawWaves(ctx, now);
       if (st) {
         for (const b of st.bricks)
-          if (b.alive) drawBrick(ctx, sp.map, b, k * dpr, cls);
+          if (b.alive) drawBrick(ctx, sp.map, b, k * dpr, cls, logoRef.current);
         if (gg.teach && gg.aim && gg.status !== "over")
           drawAim(ctx, st, gg.aim, now, cls);
         if (cls) drawClassicField(ctx, st, now);
@@ -908,7 +914,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     if (!st || g.current.status !== "playing") return;
     if (hasStuck(st) && launch(st)) sfx.tap();
   };
-  /** Hop says, in one sentence, where to catch the pearl and which brick it will hit. */
+  /** Hops says, in one sentence, where to catch the pearl and which brick it will hit. */
   const teachSay = (a: Aim, st: State) => {
     const spot =
       tt.spots[
@@ -1104,7 +1110,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           .map((b) => ({ x: b.x + BW / 2, y: b.y + BH / 2 })),
       };
     };
-    // "Teach me": Hop's current suggestion
+    // "Teach me": Hops' current suggestion
     (w as { __bbAim?: () => unknown }).__bbAim = () => {
       const gg = g.current;
       const b = gg.st?.balls.find((x) => x.stuck === null && x.dy > 0);
@@ -1453,10 +1459,13 @@ function drawBrick(
   b: Brick,
   scale: number,
   classic: boolean,
+  /** Sponsor logo: the golden shell carries it in place of its pearl (lake look only). */
+  logo?: HTMLImageElement | null,
 ) {
+  const withLogo = !classic && b.kind === "gold" && !!logo;
   const key = classic
     ? `c${b.kind}${b.row % 6}${b.hp}`
-    : `${b.kind}${b.color}${b.hp}`;
+    : `${b.kind}${b.color}${b.hp}${withLogo ? `|${logo!.src}` : ""}`;
   let spr = map.get(key);
   if (!spr) {
     spr = document.createElement("canvas");
@@ -1465,7 +1474,7 @@ function drawBrick(
     const c = spr.getContext("2d")!;
     c.setTransform(scale, 0, 0, scale, 0, 0);
     if (classic) paintClassicBrick(c, b);
-    else paintBrick(c, b);
+    else paintBrick(c, b, withLogo ? logo : null);
     map.set(key, spr);
   }
   ctx.drawImage(spr, b.x, b.y, BW, BH);
@@ -1499,7 +1508,7 @@ function paintClassicBrick(c: CanvasRenderingContext2D, b: Brick) {
   }
 }
 
-function paintBrick(c: CanvasRenderingContext2D, b: Brick) {
+function paintBrick(c: CanvasRenderingContext2D, b: Brick, logo?: HTMLImageElement | null) {
   const x = 0.6;
   const y = 0.6;
   const w = BW - 1.2;
@@ -1625,7 +1634,10 @@ function paintBrick(c: CanvasRenderingContext2D, b: Brick) {
   c.fillStyle = "rgba(255,255,255,0.6)";
   rr(c, 2.4, 1.6, 5, 1.4, 0.7);
   c.fill();
-  if (b.kind === "gold") {
+  if (b.kind === "gold" && logo) {
+    // the sponsor's logo badge in the golden shell
+    drawLogoBadge(c, logo, BW / 2, BH / 2, 3.6, { ring: "#fff3c4" });
+  } else if (b.kind === "gold") {
     // a pearl in the golden shell
     const p = c.createRadialGradient(
       BW / 2 - 0.8,
@@ -1937,7 +1949,7 @@ function drawLog(
     }
   }
   if (st.fx.laser > 0) {
-    // laser frog: Hop's little cousin sits on the log
+    // laser frog: Hops' little cousin sits on the log
     const fy = y - 3.2;
     ctx.fillStyle = "#3E9A3A";
     ctx.beginPath();

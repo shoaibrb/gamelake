@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "So wählt auch **Zeig's mir** auf GameLake: Hop markiert das Paar, das die meisten Steine freigibt, erklärt warum, warnt dich vor einem Zwilling, der darunter eingesperrt ist, und prüft mit einer kurzen Suche, dass seine Wahl das Spielfeld nie festsitzen lässt. Für weitere Rätsel, bei denen Vorausdenken belohnt wird, lies die [Water Sort Tipps](/de/ratgeber/water-sort-tipps/) und die [Minesweeper Tricks](/de/ratgeber/minesweeper-tricks/).",
+          text: "So wählt auch **Zeig's mir** auf GameLake: Hops markiert das Paar, das die meisten Steine freigibt, erklärt warum, warnt dich vor einem Zwilling, der darunter eingesperrt ist, und prüft mit einer kurzen Suche, dass seine Wahl das Spielfeld nie festsitzen lässt. Für weitere Rätsel, bei denen Vorausdenken belohnt wird, lies die [Water Sort Tipps](/de/ratgeber/water-sort-tipps/) und die [Minesweeper Tricks](/de/ratgeber/minesweeper-tricks/).",
         },
       ],
     },

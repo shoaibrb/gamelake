@@ -61,7 +61,7 @@ export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
 
-/** Seconds a quick-match player waits for someone before Hop takes the seat. */
+/** Seconds a quick-match player waits for someone before Hops takes the seat. */
 export const WAIT_FOR_PLAYER_S = 20;
 /** Seconds a player has for one turn in a board game. */
 export const TURN_S = 45;
@@ -78,7 +78,7 @@ export type SeatInfo = {
   level: number;
   /** false while the player's connection is lost. */
   here: boolean;
-  /** Hop is playing this seat (an empty seat filled when the game started, or a player who left). */
+  /** Hops is playing this seat (an empty seat filled when the game started, or a player who left). */
   bot?: boolean;
 };
 

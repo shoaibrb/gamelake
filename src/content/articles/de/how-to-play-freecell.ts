@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
             "**Stufen:** Leicht, Mittel und Schwer ziehen jeweils aus einer Reihe klassischer Spiele, die ein Solver nach Schwierigkeit eingestuft hat. Täglich ist ein Spiel auf Mittel, das an diesem Tag für alle gleich ist.",
             "**Antippen zum Ziehen:** Tippe eine Karte an, und sie geht an die beste Stelle: auf den Ablagestapel, wenn es geht, dann auf eine Spalte, dann in eine leere Spalte, dann in eine freie Zelle. Du kannst Karten auch ziehen.",
             "**Automatisch ablegen:** Asse und 2er fliegen von selbst nach oben, und jede Karte, sobald beide Karten der anderen Farbe mit einem Wert weniger abgelegt sind, denn dann kann sie nie mehr als Ablage für eine andere Karte gebraucht werden.",
-            "**Zurück und Zeig's mir:** Nimm bis zu 60 Züge zurück oder lass Hop einen guten Zug markieren und erklären, warum, etwa welche niedrige Karte er ausgräbt.",
+            "**Zurück und Zeig's mir:** Nimm bis zu 60 Züge zurück oder lass Hops einen guten Zug markieren und erklären, warum, etwa welche niedrige Karte er ausgräbt.",
             "**Klassischer Look:** Wechsle zu einem grünen Filztisch, wenn dir der traditionelle Stil lieber ist.",
           ],
         },

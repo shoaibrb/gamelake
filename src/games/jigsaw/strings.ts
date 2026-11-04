@@ -419,7 +419,7 @@ const fr: JigStrings = {
   },
   hop: {
     start: "Cherchez d'abord les pièces à bord droit et faites le cadre !",
-    nice: ["Clic ! Parfait.", "C'est sa place !", "Hop, emboîtée !"],
+    nice: ["Clic ! Parfait.", "C'est sa place !", "Hops, emboîtée !"],
     join: "Ces deux-là vont ensemble !",
     frame: "Le cadre est fini ! Remplissez le milieu.",
     half: "À mi-chemin. Continuez !",

@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
           items: [
             "**Embaralhar** mistura as peças que sobraram numa nova disposição que ainda pode ser terminada. Use quando não houver mais pares; custa 50 pontos e o resultado de três estrelas.",
             "**Desfazer** volta o seu último par (até 40 seguidos) por 10 pontos.",
-            "No **Me ensina**, o Hop ilumina um par e explica por que ele é bom, depois de uma busca rápida para conferir que ele não vai deixar o tabuleiro travado.",
+            "No **Me ensina**, o Hops ilumina um par e explica por que ele é bom, depois de uma busca rápida para conferir que ele não vai deixar o tabuleiro travado.",
             "**Combos:** cada par vale 10 pontos, e pares feitos com menos de quatro segundos de diferença multiplicam isso, até cinco vezes.",
           ],
         },

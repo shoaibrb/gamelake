@@ -151,7 +151,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "That's also how GameLake's **Teach me** chooses: Hop lights up the pair that frees the most tiles and explains why, warns you about a twin trapped underneath, and runs a quick search so his pick never leaves the board stuck. For more puzzles that reward thinking a step ahead, see [Water Sort tips](/guides/water-sort-puzzle-tips/) and [how to win Minesweeper](/guides/how-to-win-minesweeper/).",
+          text: "That's also how GameLake's **Teach me** chooses: Hops lights up the pair that frees the most tiles and explains why, warns you about a twin trapped underneath, and runs a quick search so his pick never leaves the board stuck. For more puzzles that reward thinking a step ahead, see [Water Sort tips](/guides/water-sort-puzzle-tips/) and [how to win Minesweeper](/guides/how-to-win-minesweeper/).",
         },
       ],
     },

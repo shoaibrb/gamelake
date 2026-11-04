@@ -145,11 +145,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "h3",
-          text: "9. Desfaça e peça ajuda ao Hop",
+          text: "9. Desfaça e peça ajuda ao Hops",
         },
         {
           type: "p",
-          text: "Como não existe sorte, o Desfazer é uma ferramenta de aprendizado: quando um plano empacar, volte ao ponto onde o escolheu e tente o outro caminho. O GameLake guarda até 60 jogadas. No **Me ensina**, o Hop ilumina uma boa jogada e a explica, por exemplo qual carta baixa enterrada ela desenterra, e confere com um solucionador que a mão ainda pode ser vencida.",
+          text: "Como não existe sorte, o Desfazer é uma ferramenta de aprendizado: quando um plano empacar, volte ao ponto onde o escolheu e tente o outro caminho. O GameLake guarda até 60 jogadas. No **Me ensina**, o Hops ilumina uma boa jogada e a explica, por exemplo qual carta baixa enterrada ela desenterra, e confere com um solucionador que a mão ainda pode ser vencida.",
         },
       ],
     },

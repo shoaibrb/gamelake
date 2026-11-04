@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du die grünen Seerosenblätter und fängst an, und Hop, der Frosch, spielt die rosa Lotusblüten.",
+          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du die grünen Seerosenblätter und fängst an, und Hops, der Frosch, spielt die rosa Lotusblüten.",
         },
         {
           type: "diagram",
@@ -208,9 +208,9 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tippe auf einen Punkt**, um dein Seerosenblatt zu setzen. Die Punkte zeigen immer alle erlaubten Züge.",
-            "**Leicht, Mittel oder Schwer.** Auf Leicht macht Hop viele Fehler und verschenkt oft Ecken, auf Mittel schaut er zwei Züge voraus, und auf Schwer schaut er fünf Züge voraus und spielt die letzten zehn Felder perfekt.",
+            "**Leicht, Mittel oder Schwer.** Auf Leicht macht Hops viele Fehler und verschenkt oft Ecken, auf Mittel schaut er zwei Züge voraus, und auf Schwer schaut er fünf Züge voraus und spielt die letzten zehn Felder perfekt.",
             "**2 Spieler.** Gebt das Gerät nach jedem Zug weiter, um gegen einen Freund zu spielen.",
-            "**Zeig's mir.** Tippe darauf für einen Tipp: Hop markiert einen guten Zug und erklärt in einfachen Worten, warum.",
+            "**Zeig's mir.** Tippe darauf für einen Tipp: Hops markiert einen guten Zug und erklärt in einfachen Worten, warum.",
           ],
         },
       ],

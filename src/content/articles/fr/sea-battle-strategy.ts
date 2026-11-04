@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bataille navale est le grand classique du jeu de devinette naval. Sur GameLake, Hop et vous cachez chacun cinq bateaux sur un lac de 10×10, rangées A à J et colonnes 1 à 10 :",
+          text: "La bataille navale est le grand classique du jeu de devinette naval. Sur GameLake, Hops et vous cachez chacun cinq bateaux sur un lac de 10×10, rangées A à J et colonnes 1 à 10 :",
         },
         {
           type: "table",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Commencez donc votre damier au centre et progressez vers l'extérieur. À mesure que les tirs à l'eau s'accumulent, recomptez dans votre tête : une case encerclée de tirs à l'eau ne peut plus contenir le bac, si bien que les grandes étendues d'eau libre deviennent les meilleures cibles. C'est exactement ainsi que joue Hop en **Difficile**.",
+          text: "Commencez donc votre damier au centre et progressez vers l'extérieur. À mesure que les tirs à l'eau s'accumulent, recomptez dans votre tête : une case encerclée de tirs à l'eau ne peut plus contenir le bac, si bien que les grandes étendues d'eau libre deviennent les meilleures cibles. C'est exactement ainsi que joue Hops en **Difficile**.",
         },
       ],
     },
@@ -210,8 +210,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Contre Hop en Difficile, privilégiez les bords.** En Difficile, il vise là où les bateaux ont le plus de chances de tenir, c'est-à-dire le centre. Sur 3 000 parties de test jouées avec le code du jeu, les flottes qui avaient au moins la moitié de leurs cases au bord tenaient environ quatre tirs de plus contre le Difficile que celles qui en avaient moins d'un cinquième.",
-            "**En Facile et en Moyen, ça change à peine.** En Facile, Hop tire au hasard ; en Moyen, il chasse en damier : aucune disposition n'est beaucoup plus sûre qu'une autre. Dans nos parties de test, l'écart était d'environ un tir.",
+            "**Contre Hops en Difficile, privilégiez les bords.** En Difficile, il vise là où les bateaux ont le plus de chances de tenir, c'est-à-dire le centre. Sur 3 000 parties de test jouées avec le code du jeu, les flottes qui avaient au moins la moitié de leurs cases au bord tenaient environ quatre tirs de plus contre le Difficile que celles qui en avaient moins d'un cinquième.",
+            "**En Facile et en Moyen, ça change à peine.** En Facile, Hops tire au hasard ; en Moyen, il chasse en damier : aucune disposition n'est beaucoup plus sûre qu'une autre. Dans nos parties de test, l'écart était d'environ un tir.",
             "**Contre des humains, évitez les motifs.** Cinq bateaux alignés, ou la même disposition à chaque partie, finissent par être repérés. Mélangez bords et pleine eau, horizontal et vertical.",
             "**Cachez bien le canoë.** Avec ses deux cases, c'est le bateau le plus difficile à trouver : contre le Difficile, il était le dernier à flot dans plus de la moitié de nos parties de test, et un bateau encore à flot, c'est une partie pas encore perdue.",
           ],
@@ -236,11 +236,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Comment joue Hop",
+      heading: "Comment joue Hops",
       blocks: [
         {
           type: "table",
-          head: ["Niveau", "Comment Hop chasse", "Après un touché"],
+          head: ["Niveau", "Comment Hops chasse", "Après un touché"],
           rows: [
             ["Facile", "Cases au hasard", "Il achève le bateau"],
             [
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pour battre le Difficile, il faut chasser au moins aussi bien que lui : le damier, le centre d'abord et la règle des bateaux qui ne se touchent pas, tout à la fois. Si vous aimez les jeux de logique et de probabilités, [comment gagner au démineur](/fr/guides/comment-gagner-au-demineur/) fait appel au même type de réflexion, et [comment gagner aux dames](/fr/guides/comment-gagner-aux-dames/) et [gagner au 4 en ligne](/fr/guides/comment-gagner-au-4-en-ligne/) sont de bons défis suivants contre Hop.",
+          text: "Pour battre le Difficile, il faut chasser au moins aussi bien que lui : le damier, le centre d'abord et la règle des bateaux qui ne se touchent pas, tout à la fois. Si vous aimez les jeux de logique et de probabilités, [comment gagner au démineur](/fr/guides/comment-gagner-au-demineur/) fait appel au même type de réflexion, et [comment gagner aux dames](/fr/guides/comment-gagner-aux-dames/) et [gagner au 4 en ligne](/fr/guides/comment-gagner-au-4-en-ligne/) sont de bons défis suivants contre Hops.",
         },
       ],
     },
@@ -269,7 +269,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Où placer ses bateaux à la bataille navale ?",
-      "Aucune case n'est sûre à coup sûr, mais contre un adversaire qui raisonne en probabilités, comme Hop en Difficile, les bateaux au bord tiennent un peu plus longtemps car le centre est fouillé en premier. Contre des humains, évitez les motifs prévisibles.",
+      "Aucune case n'est sûre à coup sûr, mais contre un adversaire qui raisonne en probabilités, comme Hops en Difficile, les bateaux au bord tiennent un peu plus longtemps car le centre est fouillé en premier. Contre des humains, évitez les motifs prévisibles.",
     ],
     [
       "Quel est le meilleur premier tir ?",

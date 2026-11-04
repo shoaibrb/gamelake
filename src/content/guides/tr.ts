@@ -17,7 +17,7 @@ const tr: GuideSet = {
         "Beş farklı ve sık kullanılan harften oluşan bir kelimeyle başla: MERAK, EKRAN ya da KALEM gibi.",
         "İkinci tahminde koyu çıkan harfleri tekrar etme, yeni harfler dene.",
         "A, E ve İ çok sık geçer; bunları erken öğrenmeye çalış.",
-        "Takıldın mı? Öğret düğmesine bas (Kolay ve Orta): Hop ne bildiğini anlatır ve bütün ipuçlarına uyan bir kelime önerir.",
+        "Takıldın mı? Öğret düğmesine bas (Kolay ve Orta): Hops ne bildiğini anlatır ve bütün ipuçlarına uyan bir kelime önerir.",
       ],
       faq: [
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme ve hesap gerekmez."],
@@ -28,24 +28,24 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı kurbağa Hop'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Amiral Battı'yı kurbağa Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen ve Hop, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
+        "Sen ve Hops, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
-        "Ateş etmek için Hop'un gölünde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
-        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hop'a geçer ve o senin gölüne ateş eder.",
-        "Kazanmak için Hop senin gemilerini batırmadan önce onun bütün gemilerini batır. Kolay, Orta ve Zor, Hop'un ne kadar akıllıca nişan aldığını belirler.",
+        "Ateş etmek için Hops'un gölünde bir kareye dokun. Turuncu işaret isabet, beyaz halka ıska demektir.",
+        "İsabet ettirirsen (ya da bir gemi batırırsan) bir atış daha yaparsın. Iskaladığında sıra Hops'a geçer ve o senin gölüne ateş eder.",
+        "Kazanmak için Hops senin gemilerini batırmadan önce onun bütün gemilerini batır. Kolay, Orta ve Zor, Hops'un ne kadar akıllıca nişan aldığını belirler.",
       ],
       tips: [
         "Satranç tahtası düzeniyle başla: her gemi en az iki kare uzunluğunda olduğu için onları bulmak üzere bir kare atlayarak ateş etmen yeterli.",
         "İsabetten sonra çevresindeki dört kareye ateş et; ikinci isabeti bulunca o çizgiyi takip et.",
         "Gemiler birbirine değmediği için batmış bir geminin çevresindeki bütün kareler boştur. Oralara atış harcama.",
         "Oyunun sonlarına doğru, hâlâ batmamış en büyük geminin nereye sığabileceğini düşün ve oraya nişan al.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar: ikiniz de gemilerinizi aynı anda yerleştirip Hazırım!'a basarsınız, sonra her atış için 30 saniyen olur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar: ikiniz de gemilerinizi aynı anda yerleştirip Hazırım!'a basarsınız, sonra her atış için 30 saniyen olur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Amiral Battı ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna; indirme yok, hesap yok."],
-        ["Hop ne kadar akıllı?", "Kolay'da Hop rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
+        ["Hops ne kadar akıllı?", "Kolay'da Hops rastgele ateş eder ama isabet ettirdiği gemileri batırmadan bırakmaz. Orta'da gemilerini belli bir düzenle avlar. Zor'da ise gemilerinin en büyük ihtimalle hangi karelerde olduğunu hesaplar."],
         ["Bu, klasik gemi batırma oyunu mu?", "Evet. Birçok kişinin bildiği klasik deniz savaşı tahmin oyunu; sadece sevimli bir gölde, oyuncak teknelerle oynanıyor."],
         ["Amiral Battı'yı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
@@ -90,7 +90,7 @@ const tr: GuideSet = {
         "Bir çizginin bütün blokları çizildiyse kalanı çarpıyla işaretle. Oto ✕ bunu senin için yapar.",
         "Hiçbir bloğun ulaşamadığı kareleri ve tamamlanmış bir bloğun iki yanını çarpıyla işaretle.",
         "Satırlar ve sütunlar arasında gidip gel: her boyadığın ya da çarpıladığın kare diğer yönde yeni bilgi verir.",
-        "Takıldın mı? Öğret'e dokun, Hop sıradaki kareyi ve hangi yöntemle bulunduğunu göstersin.",
+        "Takıldın mı? Öğret'e dokun, Hops sıradaki kareyi ve hangi yöntemle bulunduğunu göstersin.",
       ],
       faq: [
         ["Nonogram nedir?", "Nonogram bir resimli mantık bulmacasıdır. Her satır ve sütundaki sayılar kaç karenin yan yana boyalı olduğunu söyler; hepsini çözünce piksel bir resim ortaya çıkar. Hanjie ya da picross olarak da bilinir."],
@@ -115,7 +115,7 @@ const tr: GuideSet = {
         "Yerleştirmeden önce üç parçaya da bak ve en büyüğünü, hâlâ sığarken ilk oyna.",
         "Kenarlara ve köşelere doğru inşa et; sadece tek bloğun doldurabileceği yalnız boşluklar bırakma.",
         "Çizgileri tek tek temizlemek yerine birlikte temizlenecek iki çizgi hazırla ve kombo yap.",
-        "Ne yapacağını bilemedin mi? Öğret'e dokun, Hop iyi bir yer gösterip nedenini anlatsın.",
+        "Ne yapacağını bilemedin mi? Öğret'e dokun, Hops iyi bir yer gösterip nedenini anlatsın.",
       ],
       faq: [
         ["Blok oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
@@ -156,7 +156,7 @@ const tr: GuideSet = {
         "Yedi sütunda kartları renkleri değişerek azalan sırayla diz: kırmızı 9 siyah 10'un üstüne gelir. Açık kartlardan oluşan bir diziyi tek seferde taşıyabilirsin.",
         "Boş bir sütuna yalnızca Papaz (ya da Papaz'la başlayan bir dizi) konabilir.",
         "Kart açmak için desteye dokun. Kolay ve Günlük modda kartlar birer birer, Orta ve Zor modda üçer üçer açılır.",
-        "Bir karta dokunursan en uygun yere kendiliğinden gider; istersen istediğin yere sürükleyebilirsin. Geri al her zaman elinin altında; Öğret'e dokunursan Hop iyi bir hamle gösterir ve nedenini anlatır.",
+        "Bir karta dokunursan en uygun yere kendiliğinden gider; istersen istediğin yere sürükleyebilirsin. Geri al her zaman elinin altında; Öğret'e dokunursan Hops iyi bir hamle gösterir ve nedenini anlatır.",
       ],
       tips: [
         "Kapalı kartları fırsat buldukça aç; oyunu genelde tıkayan onlardır.",
@@ -229,7 +229,7 @@ const tr: GuideSet = {
         "Açık suyun kenarlarından başla: yalnızca tek bir kapalı nilüfere değen 1, o nilüferin balon balığı olduğunu gösterir.",
         "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer nilüferlerin hepsi güvenlidir.",
         "Duvar boyunca 1-2-1 ve 1-2-2-1 dizilimlerine dikkat et; bunlar her zaman aynı şekilde çözülür.",
-        "Takıldın mı? Öğret'e dokun: Hop bakman gereken sayıları ve karar verdikleri nilüferleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
+        "Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları ve karar verdikleri nilüferleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
       ],
       faq: [
         ["Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası'nı telefonda, tablette ve bilgisayarda tarayıcından ücretsiz oynayabilirsin; indirme ya da üyelik gerekmez."],
@@ -245,7 +245,7 @@ const tr: GuideSet = {
         "9×9'luk tabloyu, her satırda, her sütunda ve her 3×3'lük kutuda 1'den 9'a kadar her sayı yalnızca bir kez olacak şekilde doldur.",
         "Bir kareye dokun, sonra yerleştirmek istediğin sayıya dokun. Bilgisayarda ok tuşlarını ve 1–9 tuşlarını da kullanabilirsin.",
         "Düşünürken olası sayıları kenara yazmak için Notlar'ı aç.",
-        "Yanlış bir sayı bir canına mal olur; toplam üç canın var. Takıldın mı? Öğret'e dokun: Hop bakman gereken sayıları işaretler, doldurman gereken kareyi parlatır ve nedenini anlatır; böylece sadece cevabı almak yerine yöntemi öğrenirsin.",
+        "Yanlış bir sayı bir canına mal olur; toplam üç canın var. Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları işaretler, doldurman gereken kareyi parlatır ve nedenini anlatır; böylece sadece cevabı almak yerine yöntemi öğrenirsin.",
       ],
       tips: [
         "Önce 1'den 9'a her sayıyı kutular boyunca tek tek tara: bu \"gizli tekler\" Kolay bulmacaların çoğunu çözer.",
@@ -332,7 +332,7 @@ const tr: GuideSet = {
         "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
         "Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür. Üstteki rengin bütün katmanları, sığdığı kadar, birlikte dökülür.",
         "Her kavanoz 4 katman alır. Tek renkle dolan kavanoza nilüfer tıpa takılır ve o kavanoz biter.",
-        "Kazanmak için her rengi kendi kavanozuna topla. Daha az dökme daha çok yıldız getirir: Üç yıldız için Hop'un en iyi çözümünü (par) yakala.",
+        "Kazanmak için her rengi kendi kavanozuna topla. Daha az dökme daha çok yıldız getirir: Üç yıldız için Hops'un en iyi çözümünü (par) yakala.",
         "Kolay'da 4-5, Orta'da 7-8, Zor'da 10-12 renk var. Birkaç dökmeyi geri alabilir, Kolay ve Orta'da her bölümde bir kez fazladan boş kavanoz ekleyebilirsin. Günlük bulmaca herkes için aynıdır.",
       ],
       tips: [
@@ -340,7 +340,7 @@ const tr: GuideSet = {
         "Fırsat bulunca bir kavanozu bitir: dolu kavanoz artık yolunu kesmez.",
         "Boş kavanoza dökmeden önce altta hangi rengin açığa çıkacağına bak ve onun gidecek bir yeri olduğundan emin ol.",
         "Gerekmedikçe bir rengi iki kavanoza bölme: sonra toplamak fazladan dökme ister.",
-        "Takıldın mı? Öğret'e dokun: Hop kazanan bir yol bulur ve sıradaki dökmeyi basit sözlerle anlatır.",
+        "Takıldın mı? Öğret'e dokun: Hops kazanan bir yol bulur ve sıradaki dökmeyi basit sözlerle anlatır.",
       ],
       faq: [
         ["Su Sıralama nasıl oynanır?", "Bir kavanoza, sonra başka birine dokunarak ilkindeki suyu ikinciye dök. Su yalnızca aynı rengin üstüne ya da boş kavanoza gider. Her renk kendi kavanozunda olunca kazanırsın."],
@@ -373,22 +373,22 @@ const tr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Bambu tahtada XOX: kurbağa Hop'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Bambu tahtada XOX: kurbağa Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen bambu X'sin, Hop ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
+        "Sen bambu X'sin, Hops ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
         "Dokuz karenin hepsi dolar ve kimse üçlü yapamazsa oyun berabere biter.",
-        "Hop'a karşı Kolay, Orta veya Zor'u seç ya da aynı cihazda arkadaşınla oynamak için 2 oyuncu'yu seç.",
+        "Hops'a karşı Kolay, Orta veya Zor'u seç ya da aynı cihazda arkadaşınla oynamak için 2 oyuncu'yu seç.",
       ],
       tips: [
         "Mümkünse ilk hamlende ortayı al; orta kare dört olası çizginin parçasıdır.",
         "Ortayı alamıyorsan kenarı değil, köşeyi al.",
-        "Kendi çizgine gitmeden önce Hop'un üçlü yapmak üzere olup olmadığını mutlaka kontrol et.",
-        "Çatal kur: ikisi de tek bir işarete ihtiyaç duyan iki çizgi. Hop sadece birini engelleyebilir.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 30 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Kendi çizgine gitmeden önce Hops'un üçlü yapmak üzere olup olmadığını mutlaka kontrol et.",
+        "Çatal kur: ikisi de tek bir işarete ihtiyaç duyan iki çizgi. Hops sadece birini engelleyebilir.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 30 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
-        ["Zor'da Hop'u yenmek mümkün mü?", "Hop Zor'da kusursuz oynar, bu yüzden alabileceğin en iyi sonuç beraberliktir. Kolay ve Orta'da ise cezalandırabileceğin hatalar yapar."],
+        ["Zor'da Hops'u yenmek mümkün mü?", "Hops Zor'da kusursuz oynar, bu yüzden alabileceğin en iyi sonuç beraberliktir. Kolay ve Orta'da ise cezalandırabileceğin hatalar yapar."],
         ["Arkadaşımla oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve aynı telefonda ya da bilgisayarda sırayla oynayın."],
         ["XOX ücretsiz mi?", "Evet, indirmeden tarayıcında ücretsiz oynayabilirsin."],
         ["XOX'u arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
@@ -397,22 +397,22 @@ const tr: GuideSet = {
     },
     connect4: {
       intro:
-        "Kurbağa Hop'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Kurbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
-        "Sen yeşil pullarla, Hop turuncu pullarla oynar. Sırayla birer pul bırakın.",
+        "Sen yeşil pullarla, Hops turuncu pullarla oynar. Sırayla birer pul bırakın.",
         "Kazanmak için dört pulunu yatay, dikey ya da çapraz olarak yan yana getir.",
         "Tahta dolar ve kimse dörtlü yapamazsa oyun berabere biter. Kolay, Orta veya Zor'u seç ya da aynı cihazda 2 oyuncu oyna.",
       ],
       tips: [
         "Oyunun başında ortadaki sütuna oyna; en çok olası çizginin parçası odur.",
-        "Her hamleden önce Hop'un bir sonraki hamlede kazanıp kazanamayacağına bak ve engelle.",
+        "Her hamleden önce Hops'un bir sonraki hamlede kazanıp kazanamayacağına bak ve engelle.",
         "Üst üste duran tehditler kur: aynı sütunda iki kez ihtiyacın varsa, rakibin ikinci yeri sana bırakmak zorunda kalabilir.",
         "Rakibinin ihtiyaç duyduğu karenin hemen altına pul bırakmaktan kaçın.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
-        ["Hop ne kadar güçlü?", "Kolay'da birkaç hamle, Orta'da dört, Zor'da ise altı hamle ileriyi görür; Zor gerçekten zorlar."],
+        ["Hops ne kadar güçlü?", "Kolay'da birkaç hamle, Orta'da dört, Zor'da ise altı hamle ileriyi görür; Zor gerçekten zorlar."],
         ["4 Taş'ü iki kişi oynayabilir miyim?", "Evet. 2 oyuncu'yu seç ve her hamlede cihazı birbirinize uzatın."],
         ["Ücretsiz mi?", "Evet. Telefonda ya da bilgisayarda, indirmeden tarayıcında ücretsiz oyna."],
         ["4 Taş'ı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
@@ -421,12 +421,12 @@ const tr: GuideSet = {
     },
     reversi: {
       intro:
-        "Reversi'yi Hop kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hop'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Reversi'yi Hops kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hops'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hop pembe lotus çiçekleriyle oynar.",
-        "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hop'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
+        "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hops pembe lotus çiçekleriyle oynar.",
+        "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hops'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
         "Sıkışan bütün taşlar aynı anda her yönde senin rengine döner. Tek bir hamle birkaç sırayı birden çevirebilir.",
-        "Geçerli hamlen yoksa pas geçersin ve Hop tekrar oynar. İki taraf da oynayamadığında, genellikle tahta dolunca, oyun biter.",
+        "Geçerli hamlen yoksa pas geçersin ve Hops tekrar oynar. İki taraf da oynayamadığında, genellikle tahta dolunca, oyun biter.",
         "Sonunda en çok taşı olan kazanır. Kolay, Orta ya da Zor'u veya aynı cihazda 2 oyuncuyu seç; ipucu istediğinde Öğret'e bas.",
       ],
       tips: [
@@ -435,14 +435,14 @@ const tr: GuideSet = {
         "Oyunun başında olabildiğince çok taş çevirmeye çalışma. Daha az taş çoğu zaman rakip için daha az hamle demektir; iyi hamlesi kalmayan kaybeder.",
         "Oynamadan önce rakibin kaç cevabı kalacağını say: rakibi bir ya da iki seçenekle bırakan hamle genelde güçlüdür.",
         "Kenarlarda dikkatli ol. Güvenli bir kenar taşı iyidir, ama iki yandan sıkıştırılabilen bir kenar taşı rakibe hediyedir.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Reversi nasıl oynanır?", "İki oyuncu, ortada dört taşla başlayan 8×8'lik bir tahtaya sırayla taş koyar. Her hamle, yeni taşla kendi taşlarından biri arasında rakibin en az bir düz sırasını sıkıştırmalıdır; sıkışan taşlar senin rengine döner. Hamlen yoksa pas geçersin; kimse oynayamadığında en çok taşı olan kazanır."],
         ["Reversi'de nasıl kazanılır?", "Köşeleri al, boş köşelerin yanındaki karelerden uzak dur ve rakibi az sayıda iyi hamleyle bırak. Oyunun ortasında çok taşın olması, köşelere ve son iyi hamlelere sahip olmaktan çok daha az önemlidir."],
         ["Reversi ile Othello aynı oyun mu?", "Othello aynı oyunun tescilli bir markasıdır. Burada standart kurallar geçerlidir: aynı 8×8 tahta, aynı dört taşlı başlangıç ve aynı çevirme kuralı."],
         ["Reversi'de hamle yapamazsan ne olur?", "Pas geçersin ve rakibin tekrar oynar. İki oyuncu da oynayamıyorsa oyun biter ve taşlar sayılır."],
-        ["Hop ne kadar güçlü?", "Kolay'da sık hata yapar ve köşeleri kolayca verir, Orta'da iki hamle, Zor'da beş hamle ileriyi düşünür ve son on kareyi kusursuz oynar."],
+        ["Hops ne kadar güçlü?", "Kolay'da sık hata yapar ve köşeleri kolayca verir, Orta'da iki hamle, Zor'da beş hamle ileriyi düşünür ve son on kareyi kusursuz oynar."],
         ["Reversi ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
         ["Reversi'yi arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
@@ -450,7 +450,7 @@ const tr: GuideSet = {
     },
     chess: {
       intro:
-        "Hop'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli. Satrancı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Hops'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli. Satrancı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Beyazlarla oynuyorsun ve ilk hamle senin. Bir taşa dokunup gidebileceği kareleri gör, sonra işaretli bir kareye dokunarak oyna.",
         "Her taşın kendine özgü hareketi var: piyon ileri, at L şeklinde, fil çapraz, kale düz çizgide, vezir her yöne, şah ise bir kare gider.",
@@ -463,10 +463,10 @@ const tr: GuideSet = {
         "Şahını güvende tutmak için ilk on hamle içinde rok yap.",
         "Her hamleden önce rakibinin son hamlesinin neyi tehdit ettiğini kendine sor.",
         "Açılışta iyi bir sebep olmadan aynı taşı iki kez oynama.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her hamle için 90 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her hamle için 90 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
-        ["Bilgisayara karşı satranç oynayabilir miyim?", "Evet. Hop Kolay, Orta ve Zor seviyelerde oynar. Zor'da daha derin hesaplar ve hamleleri geri almana izin vermez."],
+        ["Bilgisayara karşı satranç oynayabilir miyim?", "Evet. Hops Kolay, Orta ve Zor seviyelerde oynar. Zor'da daha derin hesaplar ve hamleleri geri almana izin vermez."],
         ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç; tahta tek ekranda paylaşılır."],
         ["Bu satranç oyunu ücretsiz mi?", "Evet. İndirme ya da hesap gerekmeden tarayıcında ücretsiz oynayabilirsin."],
         ["Satrancı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
@@ -475,9 +475,9 @@ const tr: GuideSet = {
     },
     checkers: {
       intro:
-        "Hop adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Hops adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hop ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
+        "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hops ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
         "Bir taşa, sonra parlayan bir kareye dokun ya da taşı sürükle. Normal bir taş çapraz olarak bir kare ileri gider.",
         "Rakip taşın üzerinden çapraz atlayıp arkasındaki boş kareye inerek onu alırsın. Alabiliyorsan almak zorundasın ve alabildiğin sürece atlamaya devam edersin. Almak zorunda olan taşlarda kesikli turuncu bir halka görünür.",
         "Son sıraya ulaşan taş dama olur. Dama ileri ve geri çapraz olarak birer kare gider ve alır.",
@@ -485,20 +485,20 @@ const tr: GuideSet = {
         "Rakibin bütün taşlarını alan ya da onu hamlesiz bırakan kazanır. Taş alınmadan 40'ar hamle ya da aynı konumun üç kez tekrarı beraberliktir.",
       ],
       tips: [
-        "Arka sıranı olabildiğince dolu tut: o kareler korunurken Hop dama çıkaramaz.",
+        "Arka sıranı olabildiğince dolu tut: o kareler korunurken Hops dama çıkaramaz.",
         "Kenardaki taşlar alınamaz, güvenli birer basamaktır.",
         "Oynamadan önce taşının önünde çapraz bir rakip taş ve arkasında boş kare kalıp kalmayacağına bak.",
-        "Zorunlu almayı kullan: Hop'a bir taş ver ki almak zorunda kalsın, karşılığında çifte atlama hazırla.",
+        "Zorunlu almayı kullan: Hops'a bir taş ver ki almak zorunda kalsın, karşılığında çifte atlama hazırla.",
         "Öndeysen taşları bire bir değiş: tahtada taş azaldıkça üstünlüğün daha çok işe yarar.",
-        "Takıldın mı? Öğret'e bas, Hop iyi bir hamleyi işaretleyip nedenini anlatsın.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Takıldın mı? Öğret'e bas, Hops iyi bir hamleyi işaretleyip nedenini anlatsın.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Dama nasıl oynanır?", "Bu sürümde her oyuncu 8×8 tahtanın koyu karelerinde 12 taşla başlar. Taşlar çapraz bir kare ileri gider ve rakip taşın üzerinden atlayarak alır. Almak zorunludur, art arda alınabilir ve son sıraya ulaşan taş geri de gidebilen dama olur. Rakibini taşsız ya da hamlesiz bırakan kazanır."],
         ["Damada taş almak zorunlu mu?", "Evet. Alabiliyorsan almak zorundasın. Birden fazla alma varsa hangisini seçeceğine sen karar verirsin ama bütün atlamaları tamamlamalısın."],
         ["Türk damasından farkı ne?", "Türk damasında taşlar düz (ileri ve yana) gider ve dama uzun gider. Burada klasik 8×8 Amerikan daması oynanır: taşlar çapraz gider, sadece ileri alır ve dama birer kare gider."],
         ["Damada nasıl kazanılır?", "Rakibin bütün taşlarını al ya da hareket edemeyecek hale getir. Arka sıranı koru, çifte atlamaya izin veren boşluklar bırakma ve erkenden dama çıkarmaya çalış."],
-        ["Bilgisayara karşı dama oynayabilir miyim?", "Evet. Hop Kolay, Orta ve Zor seviyede oynar. Kolay öğrenmek için idealdir, Zor ise birçok hamle ileriyi düşünür."],
+        ["Bilgisayara karşı dama oynayabilir miyim?", "Evet. Hops Kolay, Orta ve Zor seviyede oynar. Kolay öğrenmek için idealdir, Zor ise birçok hamle ileriyi düşünür."],
         ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç ve aynı telefon, tablet ya da bilgisayarda sırayla oynayın."],
         ["Ücretsiz mi?", "Evet. İndirme ya da üyelik olmadan tarayıcında ücretsiz."],
         ["Damayı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
@@ -533,7 +533,7 @@ const tr: GuideSet = {
     },
     ludo: {
       intro:
-        "Kızma Birader'i ücretsiz online oyna: kurbağa Hop ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
+        "Kızma Birader'i ücretsiz online oyna: kurbağa Hops ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
         "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
@@ -546,15 +546,15 @@ const tr: GuideSet = {
         "Bir rakibin bir ila altı kare önünde durma: tam oraya gelip seni yakalayabilir. Yıldızlar ve başlangıç kareleri güvenlidir.",
         "Çok yol almış bir taşı yakalamak rakibi en çok geriye atar.",
         "Ev yolundaki taşa kimse dokunamaz; tehlikedeki taşları acele ettir, güvende olanları beklet.",
-        "\"Öğret\" düğmesini aç, Hop her turda iyi bir hamleyi gösterip nedenini anlatsın.",
-        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. En az bir arkadaşın katıldığında Hop ile hemen başla'ya basabilirsin; boş yerlere Hop oturur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur. Her sıra için 20 saniyen var.",
+        "\"Öğret\" düğmesini aç, Hops her turda iyi bir hamleyi gösterip nedenini anlatsın.",
+        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. En az bir arkadaşın katıldığında Hops ile hemen başla'ya basabilirsin; boş yerlere Hops oturur. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur. Her sıra için 20 saniyen var.",
       ],
       faq: [
         ["Kızma Birader'de taş nasıl çıkar?", "6 atman gerekir. Taş başlangıç karene çıkar ve 6 attığın için bir kez daha zar atarsın."],
         ["Üst üste üç 6 atarsam ne olur?", "Sıran hemen biter ve üçüncü 6 oynanmaz. Sıra sonraki oyuncuya geçer."],
         ["Yıldızın üstündeki taş yenir mi?", "Hayır. Yıldızlar ve renkli başlangıç kareleri güvenlidir: oradaki taş yenmez, farklı renkler aynı kareyi paylaşabilir."],
         ["Eve girmek için tam sayı mı gerekir?", "Evet. Taş eve ancak tam sayıyla girer. Zar fazla gelirse başka bir taşı oynat."],
-        ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hop, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
+        ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hops, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
         ["Kızma Birader'i arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Bir masada dört kişiye kadar oynanır. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
@@ -562,22 +562,22 @@ const tr: GuideSet = {
     },
     dominoes: {
       intro:
-        "Kurbağa Hop'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok. Dominoyu arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Kurbağa Hops'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok. Dominoyu arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen ve Hop 28 taşlık çift altılı setten 7'şer taş alırsınız. Kalanlar kapalı olarak pazarda durur.",
+        "Sen ve Hops 28 taşlık çift altılı setten 7'şer taş alırsınız. Kalanlar kapalı olarak pazarda durur.",
         "En yüksek çifti (6-6, sonra 5-5…) olan oyuna başlar. Kimsede çift yoksa en ağır taş başlar.",
         "Sıran gelince sayısı iki açık uçtan birine uyan bir taş oyna. Oynanabilecek taşlar yukarı kalkar: birine dokun ya da bir uca sürükle. İki uca da uyuyorsa istediğin uca dokun.",
         "Hiçbir taş uymuyor mu? Pazara dokun ve uyan bir taş gelene kadar çek. Pazar boşsa pas geçersin. Bloklu kurallarda taş çekilmez: sadece pas geçersin.",
-        "Elini bitirerek eli kazan ve Hop'un elinde kalan puanları al. Kimse oynayamazsa oyun kilitlenir ve eli hafif olan kazanır. 100 puana (Kolay'da 50) ilk ulaşan maçı kazanır.",
+        "Elini bitirerek eli kazan ve Hops'un elinde kalan puanları al. Kimse oynayamazsa oyun kilitlenir ve eli hafif olan kazanır. 100 puana (Kolay'da 50) ilk ulaşan maçı kazanır.",
       ],
       tips: [
-        "6-6 ve 6-5 gibi ağır taşları erken elden çıkar: Hop elini önce bitirirse elindeki her puan onun olur.",
+        "6-6 ve 6-5 gibi ağır taşları erken elden çıkar: Hops elini önce bitirirse elindeki her puan onun olur.",
         "Çiftleri de erken oyna: çift taş tek bir sayıya uyar, elde kalma ihtimali en yüksek olandır.",
-        "Hop hangi ucu bırakırsa bıraksın cevap verebilmek için elinde farklı sayılar tut.",
+        "Hops hangi ucu bırakırsa bıraksın cevap verebilmek için elinde farklı sayılar tut.",
         "Aynı sayıdan birkaç taşın varsa o sayıyı açık uç yap: cevap vermeye devam edebilirsin.",
-        "Hop taş çektiğinde ya da pas geçtiğinde dikkat et: o anki uçlardaki sayılardan hiç yok. Bu sayıları açık bırak, yine çeksin.",
-        "Takıldın mı? Öğret düğmesine bas: Hop iyi bir taşı işaretler ve nedenini anlatır.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hop oturur.",
+        "Hops taş çektiğinde ya da pas geçtiğinde dikkat et: o anki uçlardaki sayılardan hiç yok. Bu sayıları açık bırak, yine çeksin.",
+        "Takıldın mı? Öğret düğmesine bas: Hops iyi bir taşı işaretler ve nedenini anlatır.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar ve her hamle için 45 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Domino nasıl oynanır?", "Her oyuncu 7 taş alır. En yüksek çift başlar, sonra oyuncular sırayla sayısı açık uçlardan birine uyan taşlar koyar. Oynayamazsan pazardan çekersin (pazar boşsa pas geçersin). Bütün taşlarını ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır."],
@@ -593,9 +593,9 @@ const tr: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Uzay Kayaları ücretsiz bir uzay oyunu: Hop'un küçük nilüfer uzay gemisini göl üzerindeki yıldızlı gece göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
+        "Uzay Kayaları ücretsiz bir uzay oyunu: Hops'un küçük nilüfer uzay gemisini göl üzerindeki yıldızlı gece göğünde uçur ve kayalar sana çarpmadan onları parçala. Büyük kayalar ortanca parçalara, ortancalar küçüklere bölünür; uçan daireler de gelip sana ateş eder. Telefonda ya da bilgisayarda oyna, günlük dalgayı dene ya da bir arkadaşınla online yarış.",
       howTo: [
-        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, Hop kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
+        "Sol ve sağ oklarla (ya da A ve D) dön, yukarı okla (ya da W) uç, Boşluk ile ateş et. Telefonda Nişan (ateş etmek istediğin yere gökyüzünde dokun, Hops kendisi döner ve ateş eder) ya da Kumanda (solda dönme ve uçma, sağda Ateş) seç.",
         "Uç'u bıraktığında gemin uzaydaki gibi kaymaya devam eder. Yavaşlamak için arkanı dön ve ters yöne uç.",
         "Her şey kenarlardan geçer: bir kenardan çıkınca karşı kenardan girersin. Kayalar ve atışlar da öyle.",
         "Büyük kayalar 20 puan ve ikiye bölünür, ortancalar 50, küçükler 100 puan. Büyük uçan daire 200, küçüğü 1.000 puan.",
@@ -606,7 +606,7 @@ const tr: GuideSet = {
         "Büyük kayaları teker teker kır. Hepsini birden kırarsan gökyüzü küçük ve hızlı parçalarla dolar.",
         "Uçan daireleri görür görmez vur. Sana ateş ederler, küçük olan da tam sana nişan alır.",
         "Atışların da kenarlardan geçer, yani gökyüzünün öbür ucundaki bir kayayı vurabilirsin.",
-        "Zorlanıyor musun? Öğret düğmesine bas: Hop izlemen gereken kayayı halkayla gösterir ve atışının gideceği yere noktalı bir çizgi çizer. Yardımlı oyunlar alıştırmadır, rekor sayılmaz.",
+        "Zorlanıyor musun? Öğret düğmesine bas: Hops izlemen gereken kayayı halkayla gösterir ve atışının gideceği yere noktalı bir çizgi çizer. Yardımlı oyunlar alıştırmadır, rekor sayılmaz.",
         "Biriyle online yarışmak için Yarış sekmesini aç. 3 dakika boyunca ikiniz de aynı kayalarla oynarsınız, en yüksek puan kazanır.",
       ],
       faq: [
@@ -634,7 +634,7 @@ const tr: GuideSet = {
         "Yakında su varsa ortaya güvenli oyna. İki vuruş, suya düşüp ceza almaktan iyidir.",
         "Vurmadan önce kütüğün ya da değirmenin bir turunu izle, geçtiği anda vur.",
         "Yokuş yukarı sandığından daha fazla güç ister; yokuş aşağı çok daha az.",
-        "Takıldın mı? Öğret'e bas: Hop iyi bir çizgi ve güç gösterir, neden işe yaradığını anlatır.",
+        "Takıldın mı? Öğret'e bas: Hops iyi bir çizgi ve güç gösterir, neden işe yaradığını anlatır.",
       ],
       faq: [
         ["Mini golf nasıl oynanır?", "Topu başlangıç noktasından deliğe en az vuruşla götürürsün. Her deliğin bir parı vardır, iyi bir oyuncudan beklenen skor. Dokuz deliğin sonunda en düşük toplam kazanır."],
@@ -662,7 +662,7 @@ const tr: GuideSet = {
         "İnci kütüğe değmeden blok kırdıkça kombo büyür: her üç blokta çarpan artar, ×5'e kadar.",
         "Her baloncuğun peşinden koşma. Önce inciye bak, güçlendirmeyi ancak inci yukarıdayken al.",
         "Yapışkan kütük inciyi tutar, sen de nişan alırsın: kütüğü oynat, sonra parmağını kaldırıp istediğin yere gönder.",
-        "Öğreniyor musun? Öğret'e bas: Hop incinin nereye düşeceğini, onu yakalaman gereken yeri soluk bir kütükle ve vuracağı bloğa giden çizgiyi çizer. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır ve sıralamaya girmez.",
+        "Öğreniyor musun? Öğret'e bas: Hops incinin nereye düşeceğini, onu yakalaman gereken yeri soluk bir kütükle ve vuracağı bloğa giden çizgiyi çizer. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır ve sıralamaya girmez.",
         "Renkli blok sıraları, düz bir raket ve kare bir topla retro bir atari ekranı için Klasik görünümü aç.",
       ],
       faq: [
@@ -681,11 +681,11 @@ const tr: GuideSet = {
         "Topu fırlatıcıyla at: masada aşağı sürükleyip bırak (ya da Boşluk'a basılı tutup bırak). Ne kadar çekersen o kadar sert gider.",
         "O paleti kaldırmak için masanın sol ya da sağ yarısına dokun; yukarıda tutmak için basılı tut. Klavyede ← ve → (ya da Z ve M) kullan.",
         "Lotus tamponları, sapanlar ve hedeflerle puan topla. Çarpanı ×5'e kadar artırmak için üstteki üç nilüfer şeridinden de geç.",
-        "Çoklu topu yakmak için H, O ve P hedeflerine vur, sonra topu Hop'un kütüğüne sok. İki top daha gelir ve kütük jackpot verir.",
+        "Çoklu topu yakmak için H, O ve P hedeflerine vur, sonra topu Hops'un kütüğüne sok. İki top daha gelir ve kütük jackpot verir.",
         "Top paletlerin arasından ya da yanlardan düşerse kaybolur. 3 topun var (Kolay'da 5); son top düşünce oyun biter.",
       ],
       tips: [
-        "Pinball'a yeni misin? Öğret'e bas: Hop sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
+        "Pinball'a yeni misin? Öğret'e bas: Hops sıradaki atışı işaretler, palete yeşil bir nokta koyar ve ne zaman vuracağını söyler. Yardımlı oyunlar pratiktir, rekora sayılmaz.",
         "Topu yakalayıp durdurmak için bir paleti yukarıda tut. Sonra sakin bir atışla nişan alabilirsin.",
         "Topun paletteki yeri atışı belirler: tabana yakınsa top neredeyse dik çıkar, uca yakınsa masanın karşısına gider.",
         "Alışkanlıkla iki paleti birden kaldırma: ortada boşluk bırakır.",
@@ -696,7 +696,7 @@ const tr: GuideSet = {
       faq: [
         ["Pinball nasıl oynanır?", "Topu fırlatıcıyla at ve alttaki iki paletle oyunda tut. Topun dokunduğu her tampon, hedef ve şerit puan getirir. Top paletleri geçerse kaybolur; son top da düşünce oyun biter. Amaç en yüksek puan."],
         ["Telefonda paletleri nasıl kullanırım?", "Sol palet için masanın sol yarısına, sağ palet için sağ yarısına dokunup basılı tut. İki başparmağını birden kullanabilirsin. Fırlatmak için aşağı sürükleyip bırak ya da sağdaki atış şeridine dokun."],
-        ["Çoklu top nedir?", "Soldaki üç hedefe vurarak H-O-P'u yak, sonra topu Hop'un kütüğüne sok. İki top daha fırlar ve birden fazla topun varken kütük 5.000 puanlık jackpot verir (çarpanla birlikte)."],
+        ["Çoklu top nedir?", "Soldaki üç hedefe vurarak H-O-P'u yak, sonra topu Hops'un kütüğüne sok. İki top daha fırlar ve birden fazla topun varken kütük 5.000 puanlık jackpot verir (çarpanla birlikte)."],
         ["Ustalık atışı nedir?", "Top fırlatıcıdayken üst şeritlerden biri yanıp söner. Topu tam o şeritten geçecek güçte fırlatırsan 3.000 puan kazanırsın."],
         ["Bu pinball oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve hesap yok."],
         ["Pinball'u çevrim içi biriyle oynayabilir miyim?", "Evet. 3 dakikalık puan yarışı için Yarış'ı seç: ikiniz de aynı masayı ve aynı şansı alırsınız, süre bitince yüksek puan kazanır. Bir arkadaşınla oynamak için bağlantı gönder."],
@@ -718,7 +718,7 @@ const tr: GuideSet = {
         "Altın köstebeği her zaman önce kap: beş kahverengi köstebeğe bedel, komboyla daha da fazla.",
         "Yeşil bir şey çıkınca vurmadan önce bak. Kaplumbağa köstebekten geniştir ve mavi bir takke takar.",
         "Kombo tek bir köstebekten daha değerlidir: 20'lik komboda her köstebek 40 puan eder.",
-        "Zorlanıyor musun? Öğret düğmesini aç: Hop sıradaki köstebeği çıkmadan gösterir, kaplumbağa için uyarır ve turu biraz yavaşlatır. Yardımlı turlar antrenmandır, rekor sayılmaz.",
+        "Zorlanıyor musun? Öğret düğmesini aç: Hops sıradaki köstebeği çıkmadan gösterir, kaplumbağa için uyarır ve turu biraz yavaşlatır. Yardımlı turlar antrenmandır, rekor sayılmaz.",
       ],
       faq: [
         ["Köstebek oyunu nasıl oynanır?", "Köstebekler bir an için deliklerinden çıkar, sen de saklanmadan önce onlara vurursun. Vurduğun her köstebek puan getirir. GameLake'te bir tur 60 saniye sürer, altın köstebek 50, kahverengi köstebek 10 puan verir, kaplumbağaya vurmak 25 puan kaybettirir."],
@@ -732,21 +732,21 @@ const tr: GuideSet = {
     },
     airhockey: {
       intro:
-        "Air Hockey'i ücretsiz online oyna: nilüferini cam gibi bir göl masasında kaydır ve inciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır. Kolay, Orta ve Zor Hop, aynı telefonda ya da bilgisayarda 2 oyuncu, bir Öğret koçu ve retro Klasik görünüm. İndirme yok, telefon için yapıldı. Hava hokeyi ya da masa hokeyi diye de bilinir.",
+        "Air Hockey'i ücretsiz online oyna: nilüferini cam gibi bir göl masasında kaydır ve inciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır. Kolay, Orta ve Zor Hops, aynı telefonda ya da bilgisayarda 2 oyuncu, bir Öğret koçu ve retro Klasik görünüm. İndirme yok, telefon için yapıldı. Hava hokeyi ya da masa hokeyi diye de bilinir.",
       howTo: [
         "Nilüferini masanın kendi yarında sürükle (telefonda alt yarı, bilgisayarda sol yarı). Fareyle sadece oynatman yeter; W A S D ya da ok tuşlarıyla da yönetebilirsin.",
-        "İnciyi masanın öbür ucundaki boşluğa, Hop'un kalesine at. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
+        "İnciyi masanın öbür ucundaki boşluğa, Hops'un kalesine at. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
         "İnciye sadece dokunma, içinden geçerek vur: nilüferinin hızı inciye geçer, yani hızlı bir vuruş hızlı bir şut demektir.",
         "Şutların arasında kaleni koru. İnciyle kalenin ortası arasındaki çizgide, biraz önde dur.",
         "Her gol bir sayıdır ve golü yiyen oyuncu sıradaki servisi yapar. 7 gole ilk ulaşan maçı kazanır.",
       ],
       tips: [
         "Bant vuruşları ortada bekleyen kaleciyi geçer: yan banda nişan al, inci kurtarması zor bir açıyla girer.",
-        "İnciyi Hop'un yarısına kadar kovalama. Vur, sonra hemen kalenin önüne geri kay.",
+        "İnciyi Hops'un yarısına kadar kovalama. Vur, sonra hemen kalenin önüne geri kay.",
         "İnciyi asla önünden kendi kalene doğru itme. Nilüferinin arkasındaysa önce etrafından dolaş.",
-        "Senin tarafında yavaşlayan inci bedava şuttur: arkasına geç, Hop'un kapatmadığı köşeye nişan al ve vur.",
-        "Kolay'da Hop bant vuruşlarını okuyamaz. Zor'da okur, o yüzden düz şutlarla bant vuruşlarını karıştır.",
-        "Öğreniyor musun? Öğret'e bas: Hop nerede durman ya da hangi şutu çekmen gerektiğini işaretler, inci için noktalı bir çizgi çizer ve nedenini tek cümleyle söyler. İnci biraz yavaşlar; yardımlı maçlar antrenmandır, kayıtlarına sayılmaz.",
+        "Senin tarafında yavaşlayan inci bedava şuttur: arkasına geç, Hops'un kapatmadığı köşeye nişan al ve vur.",
+        "Kolay'da Hops bant vuruşlarını okuyamaz. Zor'da okur, o yüzden düz şutlarla bant vuruşlarını karıştır.",
+        "Öğreniyor musun? Öğret'e bas: Hops nerede durman ya da hangi şutu çekmen gerektiğini işaretler, inci için noktalı bir çizgi çizer ve nedenini tek cümleyle söyler. İnci biraz yavaşlar; yardımlı maçlar antrenmandır, kayıtlarına sayılmaz.",
         "Hava delikli beyaz bir salon masası, kırmızı ve mavi raketler ve LED skor tabelası için Klasik görünümü aç.",
       ],
       faq: [
@@ -755,7 +755,7 @@ const tr: GuideSet = {
         ["Air hockey'de nasıl kazanılır?", "Önce savun: raketini disk ile kalenin ortası arasında tut. Sonra yan bantlardan bant vuruşlarıyla ve rakibin kapatmadığı köşeye hızlı düz şutlarla hücum et."],
         ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç. Telefonda bir oyuncu alt yarıyı, diğeri üst yarıyı kullanır. Bilgisayarda 1. oyuncu fareyi ya da W A S D'yi, 2. oyuncu ok tuşlarını kullanır."],
         ["Air Hockey ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
-        ["Çocuklar için uygun mu?", "Evet. Kolay'da Hop yavaştır ve çoğu zaman geç kalır, böylece küçükler de kazanabilir; Öğret de nerede durup nereye vuracaklarını gösterir."],
+        ["Çocuklar için uygun mu?", "Evet. Kolay'da Hops yavaştır ve çoğu zaman geç kalır, böylece küçükler de kazanabilir; Öğret de nerede durup nereye vuracaklarını gösterir."],
       ],
     },
     dinorun: {
@@ -773,7 +773,7 @@ const tr: GuideSet = {
         "Sazlar ve kayalar için dokun, uzun kütükler için basılı tut. Basılı tutulan zıplama havada daha uzun kalır, iki engeli birden de geçer.",
         "Sadece baş hizasındaki yusufçuklar için eğil. Alçak uçan bir yusufçuğun kaya gibi üstünden atlanır, yüksek uçana hiç aldırmayabilirsin.",
         "Çok erken zıplama: erken zıplarsan engelin üstüne düşersin, ama hızlı bir zıplama son ana kadar işe yarar. Yere inmeden hemen önce basılan zıplama da ayakların yere değdiği anda gerçekleşir.",
-        "Antrenman için Öğret'i aç: Hop sıradaki engeli işaretler ve doğru anda \"zıpla\" ya da \"eğil\" diye bağırır, nedenini de söyler. Yardımlı koşular rekor sayılmaz.",
+        "Antrenman için Öğret'i aç: Hops sıradaki engeli işaretler ve doğru anda \"zıpla\" ya da \"eğil\" diye bağırır, nedenini de söyler. Yardımlı koşular rekor sayılmaz.",
       ],
       faq: [
         ["Dinozor oyunu nasıl oynanır?", "Zıplamak için dokun ya da Boşluk'a bas, eğilmek için aşağı kaydır ya da ↓ tuşuna bas. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından geç ve olabildiğince uzun koş. Ne kadar uzağa gidersen puanın o kadar yüksek olur."],
@@ -786,21 +786,21 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Gölde yüzen bir masada kurbağa Hop'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
+        "Gölde yüzen bir masada kurbağa Hops'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
       howTo: [
         "Raketini kaydırmak için masada herhangi bir yere sürükle. Bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan.",
-        "Topu Hop'un raketinin arkasına geçecek şekilde geri gönder. Topun rakete değdiği yer açıyı belirler: orta düz gönderir, kenarlar yana gönderir.",
+        "Topu Hops'un raketinin arkasına geçecek şekilde geri gönder. Topun rakete değdiği yer açıyı belirler: orta düz gönderir, kenarlar yana gönderir.",
         "Vururken raketini oynatırsan top falso alır ve yolda kavis çizer. Ralli her vuruşta hızlanır.",
         "Top bir raketin arkasına geçerse sayıyı diğer oyuncu alır. Servis her iki sayıda bir, 10–10'dan sonra her sayıda değişir.",
         "11 sayıya ilk ulaşan kazanır ama iki sayı fark gerekir. Kolay, Orta ya da Zor, tek cihazda 2 oyuncu ya da Çevrimiçi seç.",
       ],
       tips: [
         "Yan kenarlara dikkat et: kenara giden top aynı açıyla seker, yani topun şimdi gittiği yere değil, döneceği yere git.",
-        "Raketinin kenarlarını kullan. Dik açıyla giden bir topa Hop'un yetişmesi, ortadan dönen bir toptan çok daha zordur.",
-        "Hop'tan uzağa nişan al. Raketi soldaysa topu masanın sağ tarafına gönder.",
+        "Raketinin kenarlarını kullan. Dik açıyla giden bir topa Hops'un yetişmesi, ortadan dönen bir toptan çok daha zordur.",
+        "Hops'tan uzağa nişan al. Raketi soldaysa topu masanın sağ tarafına gönder.",
         "Her vuruştan sonra ortaya doğru dön. Oradan iki tarafa da yetişirsin.",
-        "Uzun rallilerde top sürekli hızlanır, bu yüzden Hop vurur vurmaz hareket etmeye başla.",
-        "Öğreniyor musun? Öğret'e bas: Hop topun yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi çizer, nedenini de tek cümleyle söyler. Oyun biraz yavaşlar ve yardımlı oyunlar antrenman sayılır, galibiyete yazılmaz.",
+        "Uzun rallilerde top sürekli hızlanır, bu yüzden Hops vurur vurmaz hareket etmeye başla.",
+        "Öğreniyor musun? Öğret'e bas: Hops topun yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi çizer, nedenini de tek cümleyle söyler. Oyun biraz yavaşlar ve yardımlı oyunlar antrenman sayılır, galibiyete yazılmaz.",
         "Siyah beyaz, eski usul bir oyun salonu ekranı için Klasik görünümü aç: düz raketler, kare top ve büyük piksel rakamlar.",
       ],
       faq: [
@@ -808,13 +808,13 @@ const tr: GuideSet = {
         ["Topa nasıl falso verilir?", "Rakete çarptığı anda raketini yana doğru oynat. Ne kadar hızlı kaydırırsan top o kadar kavis çizer."],
         ["Aynı cihazda iki kişi oynanır mı?", "Evet. 2 oyuncu seç: telefonda 1. oyuncu alt yarıda, 2. oyuncu üst yarıda sürükler. Bilgisayarda masa yana döner; 1. oyuncu W ve S, 2. oyuncu ok tuşlarıyla oynar."],
         ["Arkadaşımla online masa tenisi oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz aynı anda kendi ekranınızda oynarsınız; skoru ve her vuruşu masa belirler, bu yüzden yavaş bağlantıda bile adil kalır. Hızlı eşleşme sana rastgele bir rakip bulur."],
-        ["Hop ne kadar zor?", "Kolay'da Hop yavaştır ve topu sık sık yanlış hesaplar, başlamak için iyidir. Orta dengeli bir maçtır; Zor'da hızlı tepki verir, senden uzağa nişan alır ve falso kullanır."],
+        ["Hops ne kadar zor?", "Kolay'da Hops yavaştır ve topu sık sık yanlış hesaplar, başlamak için iyidir. Orta dengeli bir maçtır; Zor'da hızlı tepki verir, senden uzağa nişan alır ve falso kullanır."],
         ["Bu masa tenisi oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
     mancala: {
       intro:
-        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kurbağa Hop'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
+        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kurbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
       howTo: [
         "Tahtada her biri dört taşlı altışar kuyudan oluşan iki sıra ve iki uçta birer hazine var. Senin kuyuların alt sıra, hazinen de sağdaki.",
         "Kuyularından birine dokunup içindeki bütün taşları al. Taşlar sonraki kuyulara birer birer dağıtılır: kendi sıranda sağa doğru, hazinene ve sonra üst sıra boyunca. Rakibin hazinesi atlanır.",
@@ -828,7 +828,7 @@ const tr: GuideSet = {
         "Boş kuyularına dikkat et. Karşısında dolu kuyu olan boş bir kuyu seni bekleyen bir taş alma fırsatıdır; aynısı rakibin için de geçerli.",
         "Rakibin boş kuyusunun karşısında büyük bir yığın bırakma. Ya taşları oyna ya da rakibin boş kuyusuna bir taş düşürüp tehlikeyi kapat.",
         "Oyunun sonuna doğru kendi tarafında taş tut. Bir sıra boşalınca kalan taşlar sahibine gider, yani sonda dolu bir sıra puan demektir.",
-        "Takıldın mı? Öğret'e bas: Hop en iyi kuyuyu parlatır ve nedenini söyler; ekstra hamle mi, taş alma mı, korunacak bir kuyu mu. Yardımlı oyunlar antrenman sayılır.",
+        "Takıldın mı? Öğret'e bas: Hops en iyi kuyuyu parlatır ve nedenini söyler; ekstra hamle mi, taş alma mı, korunacak bir kuyu mu. Yardımlı oyunlar antrenman sayılır.",
         "Koyu ahşap tahta ve cam taşlar için Klasik görünümü aç.",
       ],
       faq: [
@@ -836,9 +836,9 @@ const tr: GuideSet = {
         ["Mangalada nasıl kazanılır?", "Tam hazinende biten kuyularla ekstra hamleleri zincirle, boş kuyularınla taş alma fırsatları hazırla ve büyük yığınlarını rakibin boş kuyularından koru. Öğret düğmesi en iyi hamleyi ve nedenini gösterir."],
         ["Son taş boş kuyuya düşerse ne olur?", "Kuyu senin ve karşısında taş varsa, o taşları kendi taşınla birlikte hazinene alırsın. Karşıdaki kuyu boşsa ya da boş kuyu rakibinse bir şey olmaz ve sıra geçer."],
         ["Bu Mangala hangi kuralları kullanıyor?", "Yaygın Kalah kurallarını: her tarafta 6 kuyu, her kuyuda 4 taş, hazinede biten hamleye ekstra hamle, kendi boş kuyundan taş alma ve oyun sonunda kalan taşların sahibinin hazinesine gitmesi. Türkiye'de geleneksel Mangala'da ise dağıtmaya taşı aldığın kuyudan başlamak ve rakibin kuyusunu çift sayıya getirince taşları almak gibi farklı kurallar da oynanır."],
-        ["Günlük Mangala bulmacası nedir?", "Her gün herkes aynı oyun sonu pozisyonunu alır. İlk hamle senindir ve Hop kusursuz oynar, ama kazanmanın her zaman bir yolu vardır. Günlük serini sürdürmek için çöz; istediğin kadar deneyebilirsin."],
-        ["Arkadaşımla online Mangala oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın açınca oyun başlar; masa her hamleyi kontrol eder. Hızlı eşleşme rastgele bir rakip bulur, 20 saniye içinde kimse gelmezse yeri Hop alır."],
-        ["Hop ne kadar güçlü?", "Kolay seviyede Hop çoğu zaman rastgele bir kuyu seçer, çocuklar için iyi bir başlangıç. Orta seviyede üç hamle, zor seviyede yaklaşık on bir hamle ileriye bakar."],
+        ["Günlük Mangala bulmacası nedir?", "Her gün herkes aynı oyun sonu pozisyonunu alır. İlk hamle senindir ve Hops kusursuz oynar, ama kazanmanın her zaman bir yolu vardır. Günlük serini sürdürmek için çöz; istediğin kadar deneyebilirsin."],
+        ["Arkadaşımla online Mangala oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın açınca oyun başlar; masa her hamleyi kontrol eder. Hızlı eşleşme rastgele bir rakip bulur, 20 saniye içinde kimse gelmezse yeri Hops alır."],
+        ["Hops ne kadar güçlü?", "Kolay seviyede Hops çoğu zaman rastgele bir kuyu seçer, çocuklar için iyi bir başlangıç. Orta seviyede üç hamle, zor seviyede yaklaşık on bir hamle ileriye bakar."],
         ["Mangala ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
       ],
     },

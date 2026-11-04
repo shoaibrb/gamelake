@@ -138,7 +138,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Enséñame**: Hop rodea el siguiente obstáculo y te dice «salta» o «agáchate» justo a tiempo, con el motivo. Seguirle unas cuantas carreras es la forma más rápida de aprender el momento justo. Las carreras con ayuda no cuentan para tu récord.",
+            "**Enséñame**: Hops rodea el siguiente obstáculo y te dice «salta» o «agáchate» justo a tiempo, con el motivo. Seguirle unas cuantas carreras es la forma más rápida de aprender el momento justo. Las carreras con ayuda no cuentan para tu récord.",
             "**Fácil** te da tres corazones, así que un error no acaba con la lección.",
             "El **Diario** es el mismo recorrido para todos durante todo el día: juégalo unas cuantas veces y aprenderás sus puntos difíciles.",
             "Una **Carrera** te pone en el mismo recorrido que otro jugador a la misma velocidad, así que gana quien cometa menos errores.",

@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A Batalha Naval é o clássico jogo naval de adivinhação que todo mundo conhece do papel quadriculado. No GameLake você e o Hop escondem cada um cinco barcos num lago de 10×10, com linhas de A a J e colunas de 1 a 10:",
+          text: "A Batalha Naval é o clássico jogo naval de adivinhação que todo mundo conhece do papel quadriculado. No GameLake você e o Hops escondem cada um cinco barcos num lago de 10×10, com linhas de A a J e colunas de 1 a 10:",
         },
         {
           type: "table",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Então comece o seu tabuleiro de xadrez pelo meio e vá para fora. Conforme as águas se acumulam, refaça a conta de cabeça: uma casa cercada de águas não comporta mais a balsa, então trechos abertos de água viram os melhores alvos. É exatamente assim que o Hop joga no **Difícil**.",
+          text: "Então comece o seu tabuleiro de xadrez pelo meio e vá para fora. Conforme as águas se acumulam, refaça a conta de cabeça: uma casa cercada de águas não comporta mais a balsa, então trechos abertos de água viram os melhores alvos. É exatamente assim que o Hops joga no **Difícil**.",
         },
       ],
     },
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Contra o Hop no Difícil, prefira as bordas.** O Difícil mira onde os barcos têm mais chance de caber, que é o meio. Em 3.000 partidas de teste que rodamos com o código do próprio jogo, frotas com pelo menos metade das casas na borda duraram cerca de quatro tiros a mais contra o Difícil do que frotas com menos de um quinto ali.",
+            "**Contra o Hops no Difícil, prefira as bordas.** O Difícil mira onde os barcos têm mais chance de caber, que é o meio. Em 3.000 partidas de teste que rodamos com o código do próprio jogo, frotas com pelo menos metade das casas na borda duraram cerca de quatro tiros a mais contra o Difícil do que frotas com menos de um quinto ali.",
             "**No Fácil e no Médio, quase não faz diferença.** O Fácil atira ao acaso e o Médio procura no tabuleiro de xadrez, então nenhuma disposição é muito mais segura que outra. Nas nossas partidas de teste, a diferença foi de cerca de um tiro.",
             "**Contra pessoas, evite padrões.** Os cinco barcos enfileirados, ou a mesma disposição toda partida, são descobertos. Misture bordas e água aberta, na horizontal e na vertical.",
             "**Esconda bem a canoa.** Com duas casas, ela é o barco mais difícil de achar: contra o Difícil, foi o último barco boiando em mais da metade das nossas partidas de teste, e um barco ainda boiando é uma partida que ainda não está perdida.",
@@ -236,11 +236,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Como o Hop joga",
+      heading: "Como o Hops joga",
       blocks: [
         {
           type: "table",
-          head: ["Nível", "Como o Hop procura", "Depois de um acerto"],
+          head: ["Nível", "Como o Hops procura", "Depois de um acerto"],
           rows: [
             ["Fácil", "Casas ao acaso", "Termina de afundar o barco"],
             [
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Para vencer o Difícil você precisa procurar pelo menos tão bem quanto ele, o que significa tabuleiro de xadrez, meio primeiro e a regra de não encostar, tudo junto. Se você curte jogos de lógica e probabilidade, [como ganhar no Campo Minado](/pt/guias/como-ganhar-no-campo-minado/) usa o mesmo tipo de raciocínio, e [como ganhar no jogo de damas](/pt/guias/como-ganhar-no-jogo-de-damas/) e [como ganhar no 4 em linha](/pt/guias/como-ganhar-no-4-em-linha/) são bons próximos desafios contra o Hop.",
+          text: "Para vencer o Difícil você precisa procurar pelo menos tão bem quanto ele, o que significa tabuleiro de xadrez, meio primeiro e a regra de não encostar, tudo junto. Se você curte jogos de lógica e probabilidade, [como ganhar no Campo Minado](/pt/guias/como-ganhar-no-campo-minado/) usa o mesmo tipo de raciocínio, e [como ganhar no jogo de damas](/pt/guias/como-ganhar-no-jogo-de-damas/) e [como ganhar no 4 em linha](/pt/guias/como-ganhar-no-4-em-linha/) são bons próximos desafios contra o Hops.",
         },
       ],
     },
@@ -269,7 +269,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual é o melhor lugar para colocar os barcos?",
-      "Não existe casa sempre segura, mas contra um adversário que usa probabilidade, como o Hop no Difícil, barcos nas bordas duram um pouco mais porque o meio é procurado primeiro. Contra pessoas, evite padrões previsíveis.",
+      "Não existe casa sempre segura, mas contra um adversário que usa probabilidade, como o Hops no Difícil, barcos nas bordas duram um pouco mais porque o meio é procurado primeiro. Contra pessoas, evite padrões previsíveis.",
     ],
     [
       "Qual é o melhor primeiro tiro?",

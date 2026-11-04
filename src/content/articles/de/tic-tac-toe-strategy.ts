@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wegen der Symmetrie gibt es nur drei verschiedene erste Züge: Die vier Ecken sind gedreht derselbe Zug, die vier Randfelder ebenso. Wir haben jede Antwort auf jeden davon mit einem Minimax-Programm geprüft, derselben Art vollständiger Suche, die Hop, der Frosch, auf Schwer nutzt, und die Antworten sortiert: die, die das Unentschieden halten, und die, die gegen richtiges Spiel verlieren.",
+          text: "Wegen der Symmetrie gibt es nur drei verschiedene erste Züge: Die vier Ecken sind gedreht derselbe Zug, die vier Randfelder ebenso. Wir haben jede Antwort auf jeden davon mit einem Minimax-Programm geprüft, derselben Art vollständiger Suche, die Hops, der Frosch, auf Schwer nutzt, und die Antworten sortiert: die, die das Unentschieden halten, und die, die gegen richtiges Spiel verlieren.",
         },
         {
           type: "table",
@@ -222,11 +222,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Übe die Eröffnungen gegen Hop",
+      heading: "Übe die Eröffnungen gegen Hops",
       blocks: [
         {
           type: "p",
-          text: "Bei [Tic Tac Toe auf GameLake](/de/spiele/tic-tac-toe/) spielst du das Bambus-X und Hop die orangen Ringe, und der erste Zug wechselt nach jeder Partie, so übst du beide Seiten jeder Eröffnung. Auf **Leicht** macht Hop öfter einen zufälligen Zug als nicht, und auf **Mittel** ist etwa jeder vierte Zug zufällig. Auf diesen Stufen zahlen sich die Fallen aus diesem Ratgeber aus. Auf **Schwer** durchsucht Hop jede Stellung, ein Unentschieden dort heißt also, dass du perfekt verteidigt hast. Du kannst auch **2 Spieler** wählen, um die Eröffnung am Rand an einem Freund auszuprobieren.",
+          text: "Bei [Tic Tac Toe auf GameLake](/de/spiele/tic-tac-toe/) spielst du das Bambus-X und Hops die orangen Ringe, und der erste Zug wechselt nach jeder Partie, so übst du beide Seiten jeder Eröffnung. Auf **Leicht** macht Hops öfter einen zufälligen Zug als nicht, und auf **Mittel** ist etwa jeder vierte Zug zufällig. Auf diesen Stufen zahlen sich die Fallen aus diesem Ratgeber aus. Auf **Schwer** durchsucht Hops jede Stellung, ein Unentschieden dort heißt also, dass du perfekt verteidigt hast. Du kannst auch **2 Spieler** wählen, um die Eröffnung am Rand an einem Freund auszuprobieren.",
         },
       ],
     },

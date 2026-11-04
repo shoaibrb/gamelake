@@ -50,6 +50,8 @@ import {
 import { LiveClient, type LiveOut } from "./live";
 import { pingStrings } from "./strings";
 import s from "./pingpong.module.css";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { drawLogoContain } from "../shared/sponsorDraw";
 
 type Mode = AnyVsMode;
 type Status = "ready" | "playing" | "paused" | "over";
@@ -124,6 +126,10 @@ export function PingPong({ locale }: { locale: Locale }) {
   const [classic, toggleClassic] = useClassic("pingpong");
   const classicRef = useRef(false);
   classicRef.current = classic;
+  // the sponsor's logo, printed on each half of the table (gamelake.com only)
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
 
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
@@ -227,7 +233,7 @@ export function PingPong({ locale }: { locale: Locale }) {
       }
       const diff: Diff = m === "easy" || m === "hard" ? m : "medium";
       const tune = m === "2p" ? TUNE.duel : TUNE[diff];
-      // people get a moment to serve; Hop serves quickly
+      // people get a moment to serve; Hops serves quickly
       gg.game = newGame(tune, first, m === "2p" ? [2.2, 2.2] : [3.5, 0.9]);
       gg.bot = m === "2p" ? null : newBot(BOTS[diff], 1);
       gg.view.flip = false;
@@ -386,7 +392,7 @@ export function PingPong({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  // ---- what happened: sound, juice, Hop ---------------------------------------------------------
+  // ---- what happened: sound, juice, Hops ---------------------------------------------------------
   const worldToStage = (x: number, y: number) => {
     const cv = canvas.current?.getBoundingClientRect();
     const sg = stage.current?.getBoundingClientRect();
@@ -765,6 +771,15 @@ export function PingPong({ locale }: { locale: Locale }) {
           ctx.fillText(String(sc[side]), at.x, at.y);
         }
       }
+      // sponsor logo once on each half, between the score and the net, faint enough to keep the ball easy to see
+      const logo = logoRef.current;
+      if (logo) {
+        const box = V.k * 46;
+        for (const y of [H * 0.62, H * 0.38]) {
+          const at = toPx(V, W / 2, y);
+          drawLogoContain(ctx, logo, at.x, at.y, box * 1.6, box, cls ? 0.3 : 0.26);
+        }
+      }
       ctx.restore();
 
       // "Teach me": the ball's way to you, the spot and the ghost paddle
@@ -772,7 +787,7 @@ export function PingPong({ locale }: { locale: Locale }) {
         gg.teach && !onl && gm && gm.phase !== "over" ? gg.lesson : null;
       if (l) drawLesson(ctx, l, pads[0], padW[0], now, cls);
 
-      // Hop peeks over his end of the table
+      // Hops peeks over his end of the table
       if (
         !cls &&
         (gg.mode === "easy" || gg.mode === "medium" || gg.mode === "hard")
@@ -1457,7 +1472,7 @@ function drawBall(
   ctx.stroke();
 }
 
-/** Hop's head peeking over his end of the table (drawn around 0, 0), eyes on the ball. */
+/** Hops' head peeking over his end of the table (drawn around 0, 0), eyes on the ball. */
 function drawHop(
   ctx: CanvasRenderingContext2D,
   ball: { x: number; y: number } | null,

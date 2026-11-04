@@ -22,7 +22,7 @@ export type PinballStrings = {
   daily: string;
   dailyDone: string;
   race: { intro: string; help: string; waiting: string };
-  /** Short lines Hop shouts during play. */
+  /** Short lines Hops shouts during play. */
   hop: {
     start: string[];
     launch: string[];
@@ -43,7 +43,7 @@ export type PinballStrings = {
     bumper: string[];
     orbit: string;
     newBall: (n: number, of: number) => string;
-    /** Hop's advice after a lost ball. */
+    /** Hops' advice after a lost ball. */
     tips: string[];
   };
   /** "Teach me": coached practice. `goal(goal, side)` is one sentence naming the shot and the flipper. */
@@ -75,7 +75,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Pull the plunger to launch: drag down and let go, or hold Space and release.",
       "Tap the left or right half of the table to flip (or ← → / Z M on a keyboard).",
       "Hit the lotus bumpers, roll through the three lily lanes and knock down the lily pads.",
-      "Light H-O-P, then sink the ball in Hop's log for multiball. Don't let it drain!",
+      "Light H-O-P, then sink the ball in Hops' log for multiball. Don't let it drain!",
     ],
     help: "← → or Z / M flip · hold Space to pull the plunger · P pauses",
     helpTouch: "Tap left or right to flip · drag down to launch",
@@ -167,7 +167,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Tira del lanzador: arrastra hacia abajo y suelta, o mantén Espacio y suelta.",
       "Toca la mitad izquierda o derecha de la mesa para mover los flippers (o ← → / Z M).",
       "Golpea los bumpers de loto, pasa por los tres carriles de nenúfar y tumba los nenúfares.",
-      "Enciende H-O-P y mete la bola en el tronco de Hop para el multibola. ¡Que no se escape!",
+      "Enciende H-O-P y mete la bola en el tronco de Hops para el multibola. ¡Que no se escape!",
     ],
     help: "← → o Z / M: flippers · mantén Espacio para el lanzador · P pausa",
     helpTouch:
@@ -261,7 +261,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Puxe o lançador: arraste para baixo e solte, ou segure Espaço e solte.",
       "Toque na metade esquerda ou direita da mesa para bater (ou ← → / Z M no teclado).",
       "Acerte os bumpers de lótus, passe pelas três pistas de vitória-régia e derrube as folhas.",
-      "Acenda H-O-P e acerte o tronco do Hop para o multibola. Não deixe a bola cair!",
+      "Acenda H-O-P e acerte o tronco do Hops para o multibola. Não deixe a bola cair!",
     ],
     help: "← → ou Z / M: flippers · segure Espaço para puxar o lançador · P pausa",
     helpTouch:
@@ -353,7 +353,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Fırlatıcıyı çek: aşağı sürükleyip bırak ya da Boşluk'a basılı tutup bırak.",
       "Paletler için masanın sol ya da sağ yarısına dokun (klavyede ← → ya da Z M).",
       "Lotus tamponlarına vur, üç nilüfer şeridinden geç ve nilüfer yapraklarını devir.",
-      "H-O-P'u yak, sonra çoklu top için topu Hop'un kütüğüne sok. Topu kaçırma!",
+      "H-O-P'u yak, sonra çoklu top için topu Hops'un kütüğüne sok. Topu kaçırma!",
     ],
     help: "← → ya da Z / M: paletler · fırlatıcı için Boşluk'u basılı tut · P duraklatır",
     helpTouch:
@@ -445,7 +445,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Tirez le lanceur : glissez vers le bas puis lâchez, ou maintenez Espace et relâchez.",
       "Touchez la moitié gauche ou droite de la table pour les flips (ou ← → / Z M au clavier).",
       "Touchez les bumpers lotus, passez dans les trois couloirs nénuphar et faites tomber les nénuphars.",
-      "Allumez H-O-P, puis rentrez la bille dans la souche de Hop pour le multibille. Ne la perdez pas !",
+      "Allumez H-O-P, puis rentrez la bille dans la souche de Hops pour le multibille. Ne la perdez pas !",
     ],
     help: "← → ou Z / M : flips · maintenez Espace pour le lanceur · P pour la pause",
     helpTouch:
@@ -538,7 +538,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       "Zieh den Abzug: nach unten ziehen und loslassen, oder Leertaste halten und loslassen.",
       "Tippe auf die linke oder rechte Tischhälfte zum Flippen (oder ← → / Z M auf der Tastatur).",
       "Triff die Lotus-Bumper, roll durch die drei Seerosen-Bahnen und wirf die Seerosen um.",
-      "Leuchte H-O-P auf und versenk die Kugel in Hops Baumstamm für Multiball. Lass sie nicht durch!",
+      "Leuchte H-O-P auf und versenk die Kugel in Hops' Baumstamm für Multiball. Lass sie nicht durch!",
     ],
     help: "← → oder Z / M: Flipper · Leertaste halten für den Abzug · P pausiert",
     helpTouch:

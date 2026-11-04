@@ -69,6 +69,7 @@ import {
 import { golfStrings, lessonText, vsParText } from "./strings";
 import { teachSteps, type Lesson } from "./teach";
 import s from "./minigolf.module.css";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "party" | "race";
 type Solo = "easy" | "medium" | "hard";
@@ -77,7 +78,7 @@ const ASPECT = ROWS / COLS;
 const FULL_DRAG = 3;
 const BALL_COLORS = ["#ffffff", "#ffd23f", "#ff9a6b", "#8fdcff"];
 const SAVE = "gl-minigolf-save";
-/** On holes with logs or sails, Hop plans his putt this many ticks ahead (thinking time + a tap). */
+/** On holes with logs or sails, Hops plans his putt this many ticks ahead (thinking time + a tap). */
 const TEACH_AHEAD = 150;
 
 type Save = {
@@ -165,6 +166,10 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const [classic, toggleClassic] = useClassic("minigolf");
   const classicRef = useRef(false);
   classicRef.current = classic;
+  // the sponsor's billboard on the course (gamelake.com only)
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
 
   const wrap = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLDivElement>(null);
@@ -192,7 +197,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     /** Between holes, or a card is showing: no putting. */
     busy: false,
     finished: false,
-    /** Hop's timed putt waits for this tick (logs and sails where he planned them). */
+    /** Hops' timed putt waits for this tick (logs and sails where he planned them). */
     waitTick: null as number | null,
     /** Teach me showed a putt this round: it's practice (no best score, no leaderboard). */
     coached: false,
@@ -625,7 +630,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     sfx.win();
     haptic([20, 40, 20, 40, 60]);
     particles.current?.fireworks();
-    // a coached round: Hop says it was practice (the end card shows stars, not text)
+    // a coached round: Hops says it was practice (the end card shows stars, not text)
     if (gg.coached) say("happy", t.practice);
     else say(stars >= 2 ? "win" : "happy", stars >= 2 ? t.hop.win : t.hop.lost);
     const m = gg.mode;
@@ -865,7 +870,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     say("think", pick(vsStrings[locale].hop.think));
   };
 
-  /** The Putt button: plays the lined-up putt; Hop's timed putt waits for the moment he planned it for. */
+  /** The Putt button: plays the lined-up putt; Hops' timed putt waits for the moment he planned it for. */
   const takePutt = () => {
     const gg = g.current;
     if (!gg.aim || gg.waitTick !== null) return;
@@ -1220,9 +1225,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
         ctx.drawImage(gg.lowCv, 0, 0, pw, ph);
         ctx.imageSmoothingEnabled = true;
       } else {
-        const key = `${lv.id}-${pw}`;
+        const key = `${lv.id}-${pw}-${logoRef.current?.src ?? ""}`;
         if (!gg.cache || gg.cacheKey !== key) {
-          gg.cache = paintCourse(lv, pw, ph, gg.bg);
+          gg.cache = paintCourse(lv, pw, ph, gg.bg, logoRef.current);
           gg.cacheKey = key;
         }
         ctx.drawImage(gg.cache, 0, 0);
@@ -1230,7 +1235,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
         drawDynamic(ctx, lv, dyn);
       }
 
-      // aiming: power arrow from the ball, Easy's dotted guide, Hop's suggested line
+      // aiming: power arrow from the ball, Easy's dotted guide, Hops' suggested line
       ctx.setTransform(k, 0, 0, k, 0, 0);
       if (ball && card && !rl && !gg.sink && !gg.busy) {
         if (gg.teach) drawTeach(ctx, gg.teach, now, classicRef.current);

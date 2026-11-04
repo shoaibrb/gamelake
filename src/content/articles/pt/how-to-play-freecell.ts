@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
             "**Níveis:** Fácil, Médio e Difícil sorteiam de um conjunto de mãos clássicas que um solucionador classificou por dificuldade. O Diário é uma mão Média, igual para todo mundo naquele dia.",
             "**Toque para mover:** toque numa carta e ela vai para o melhor lugar: para casa, se der, depois para uma coluna, depois para uma coluna vazia e por último para uma célula livre. Você também pode arrastar as cartas.",
             "**Para casa sozinhas:** Ases e 2 sobem sozinhos, e o mesmo acontece com qualquer carta quando as duas cartas de cor oposta um valor abaixo já estão em casa, já que nada mais poderia precisar dela como apoio.",
-            "**Desfazer e Me ensina:** desfaça até 60 jogadas, ou deixe o Hop destacar uma boa jogada e explicar por quê, como qual carta baixa ela desenterra.",
+            "**Desfazer e Me ensina:** desfaça até 60 jogadas, ou deixe o Hops destacar uma boa jogada e explicar por quê, como qual carta baixa ela desenterra.",
             "**Visual clássico:** troque para uma mesa de feltro verde se preferir o estilo tradicional.",
           ],
         },

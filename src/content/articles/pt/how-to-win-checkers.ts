@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Treine essas ideias contra o Hop no GameLake. No Fácil ele erra bastante, no Médio menos, e no Difícil ele pensa muitos lances à frente e não vacila. Travou? O **Me ensina** destaca um bom lance e explica o porquê, seja uma captura segura, uma troca ou um motivo para segurar a última fileira. Está começando agora? Leia primeiro [como jogar damas](/pt/guias/como-jogar-damas/).",
+          text: "Treine essas ideias contra o Hops no GameLake. No Fácil ele erra bastante, no Médio menos, e no Difícil ele pensa muitos lances à frente e não vacila. Travou? O **Me ensina** destaca um bom lance e explica o porquê, seja uma captura segura, uma troca ou um motivo para segurar a última fileira. Está começando agora? Leia primeiro [como jogar damas](/pt/guias/como-jogar-damas/).",
         },
       ],
     },

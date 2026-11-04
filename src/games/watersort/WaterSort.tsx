@@ -859,7 +859,7 @@ export function WaterSort({ locale }: { locale: Locale }) {
   const rows = Math.ceil(count / perRow);
   const cellW = Math.min(phone ? 76 : 92, W / perRow);
   const jarW = Math.round(Math.min(phone ? 50 : 62, cellW * 0.7));
-  // room for the jars between Hop and the buttons, so the whole level fits on screen without scrolling
+  // room for the jars between Hops and the buttons, so the whole level fits on screen without scrolling
   const availH = Math.max(
     rows === 2 ? 260 : 200,
     size.avail - (phone ? 530 : 560),

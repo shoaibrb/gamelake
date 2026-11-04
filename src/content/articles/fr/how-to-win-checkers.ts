@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Entraînez-vous à ces idées contre Hop sur GameLake. En Facile, il se trompe souvent, en Moyen moins, et en Difficile il calcule de nombreux coups à l'avance sans se tromper. Bloqué ? **Apprends-moi** surligne un bon coup et vous dit pourquoi : une prise sans risque, un échange ou une raison de garder votre dernière rangée. Vous découvrez le jeu ? Commencez par [comment jouer aux dames](/fr/guides/comment-jouer-aux-dames/).",
+          text: "Entraînez-vous à ces idées contre Hops sur GameLake. En Facile, il se trompe souvent, en Moyen moins, et en Difficile il calcule de nombreux coups à l'avance sans se tromper. Bloqué ? **Apprends-moi** surligne un bon coup et vous dit pourquoi : une prise sans risque, un échange ou une raison de garder votre dernière rangée. Vous découvrez le jeu ? Commencez par [comment jouer aux dames](/fr/guides/comment-jouer-aux-dames/).",
         },
       ],
     },

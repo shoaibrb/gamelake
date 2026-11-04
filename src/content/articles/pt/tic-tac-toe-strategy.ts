@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Por simetria, só existem três primeiras jogadas diferentes: os quatro cantos são a mesma jogada girada, e as quatro laterais também. Conferimos cada resposta a cada uma com um programa minimax, o mesmo tipo de busca completa que o sapo Hop usa no Difícil, e separamos as respostas que seguram o empate das que perdem contra um jogo correto.",
+          text: "Por simetria, só existem três primeiras jogadas diferentes: os quatro cantos são a mesma jogada girada, e as quatro laterais também. Conferimos cada resposta a cada uma com um programa minimax, o mesmo tipo de busca completa que o sapo Hops usa no Difícil, e separamos as respostas que seguram o empate das que perdem contra um jogo correto.",
         },
         {
           type: "table",
@@ -222,11 +222,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Treine as aberturas contra o Hop",
+      heading: "Treine as aberturas contra o Hops",
       blocks: [
         {
           type: "p",
-          text: "No [jogo da velha do GameLake](/pt/jogos/jogo-da-velha/) você joga com o X de bambu e o Hop com as boias laranja, e a primeira jogada troca a cada partida, então você treina os dois lados de cada abertura. No **Fácil** o Hop faz uma jogada aleatória na maioria das vezes, e no **Médio** mais ou menos uma jogada em cada quatro é aleatória, então é nesses níveis que as armadilhas deste guia compensam. O **Difícil** analisa todas as posições, então um empate ali quer dizer que você defendeu com perfeição. Você também pode escolher **2 jogadores** para testar a abertura na lateral com um amigo.",
+          text: "No [jogo da velha do GameLake](/pt/jogos/jogo-da-velha/) você joga com o X de bambu e o Hops com as boias laranja, e a primeira jogada troca a cada partida, então você treina os dois lados de cada abertura. No **Fácil** o Hops faz uma jogada aleatória na maioria das vezes, e no **Médio** mais ou menos uma jogada em cada quatro é aleatória, então é nesses níveis que as armadilhas deste guia compensam. O **Difícil** analisa todas as posições, então um empate ali quer dizer que você defendeu com perfeição. Você também pode escolher **2 jogadores** para testar a abertura na lateral com um amigo.",
         },
       ],
     },

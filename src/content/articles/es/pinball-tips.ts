@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Pulsa **Enséñame** debajo de la mesa y Hop apunta contigo: rodea el próximo tiro que merece la pena, pone un punto verde lima en el flipper donde debería estar la bola y muestra **¡YA!** en el momento justo. Además, la mesa va un poco más lenta. Las partidas con ayuda son de práctica, así que no cuentan para el récord.",
+          text: "Pulsa **Enséñame** debajo de la mesa y Hops apunta contigo: rodea el próximo tiro que merece la pena, pone un punto verde lima en el flipper donde debería estar la bola y muestra **¡YA!** en el momento justo. Además, la mesa va un poco más lenta. Las partidas con ayuda son de práctica, así que no cuentan para el récord.",
         },
         {
           type: "p",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Cerca de la base** (junto al eje): casi recta hacia arriba, a los nenúfares y los bumpers de loto.",
-            "**En el centro:** hacia arriba y a la derecha, hacia el tronco de Hop.",
+            "**En el centro:** hacia arriba y a la derecha, hacia el tronco de Hops.",
             "**Cerca de la punta:** más plana y cruzando la mesa, hacia el lado derecho.",
           ],
         },
@@ -116,13 +116,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el centro y cerca de la punta. Desde la bola del eje, una flecha verde lima apunta casi recta hacia arriba, a los blancos de nenúfar; desde la del centro, una flecha apunta arriba y a la derecha, al tronco de Hop; desde la de la punta, una flecha más plana cruza hacia el lado derecho.",
+          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el centro y cerca de la punta. Desde la bola del eje, una flecha verde lima apunta casi recta hacia arriba, a los blancos de nenúfar; desde la del centro, una flecha apunta arriba y a la derecha, al tronco de Hops; desde la de la punta, una flecha más plana cruza hacia el lado derecho.",
           caption:
             "Tres tiros desde el flipper izquierdo, trazados con la física del propio juego. El flipper derecho los hace en espejo.",
         },
         {
           type: "p",
-          text: "El flipper derecho funciona igual, en espejo. Como una bola atrapada rueda de la base hacia la punta cuando bajas el flipper, golpear **antes** te da el tiro recto hacia arriba y golpear **más tarde**, el tiro que cruza la mesa. Aprende el momento que da en el tronco de Hop y empezarás el multibola muchas más veces.",
+          text: "El flipper derecho funciona igual, en espejo. Como una bola atrapada rueda de la base hacia la punta cuando bajas el flipper, golpear **antes** te da el tiro recto hacia arriba y golpear **más tarde**, el tiro que cruza la mesa. Aprende el momento que da en el tronco de Hops y empezarás el multibola muchas más veces.",
         },
       ],
     },
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Enciende H-O-P con los tres blancos de la izquierda y luego tira al tronco de Hop. Durante el multibola el tronco paga un **jackpot**; después de cada jackpot, haz una **órbita** (los bucles que suben por cualquiera de las paredes laterales) para volver a encenderlo y luego vuelve al tronco.",
+          text: "Enciende H-O-P con los tres blancos de la izquierda y luego tira al tronco de Hops. Durante el multibola el tronco paga un **jackpot**; después de cada jackpot, haz una **órbita** (los bucles que suben por cualquiera de las paredes laterales) para volver a encenderlo y luego vuelve al tronco.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las órbitas, el tronco de Hop, completar H-O-P y tumbar todos los nenúfares cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y sumas un combo que vale 500 × el número del combo, y ese número sigue subiendo mientras mantengas la cadena. Una órbita que vuelve a bajar a un flipper es un buen comienzo: atrápala, apunta y otra vez.",
+          text: "Las órbitas, el tronco de Hops, completar H-O-P y tumbar todos los nenúfares cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y sumas un combo que vale 500 × el número del combo, y ese número sigue subiendo mientras mantengas la cadena. Una órbita que vuelve a bajar a un flipper es un buen comienzo: atrápala, apunta y otra vez.",
         },
       ],
     },

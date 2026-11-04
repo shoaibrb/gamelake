@@ -2,6 +2,7 @@
 
 import { TeachButton, type TeachControl } from "./TeachButton";
 import { useSponsorBackdrop } from "./SponsorContext";
+import { SponsorEndBrand } from "./SponsorMark";
 import {
   useEffect,
   useRef,
@@ -78,7 +79,7 @@ type Props = {
   help: string;
   /** Tailored "How to play" steps; without them the page guide's steps are used. */
   coach?: CoachInfo;
-  /** "Teach me": Hop's explanation of the move he's highlighting (Hop says it in his bubble; counts for Good student). */
+  /** "Teach me": Hops' explanation of the move he's highlighting (Hops says it in his bubble; counts for Good student). */
   lesson?: string | null;
   /** The "Teach me" button, drawn by the shell in the same spot on every game. Leave out where it doesn't apply (online). */
   teach?: TeachControl | null;
@@ -86,7 +87,7 @@ type Props = {
   classic?: { on: boolean; onToggle: () => void; bg?: string };
 };
 
-/** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
+/** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
   // a sponsor's picture behind the board, when one is set for this game (gamelake.com only)
@@ -372,6 +373,7 @@ export function GameShell(p: Props) {
                 </button>
               </div>
               <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
+              <SponsorEndBrand locale={p.locale} />
               <EmbedEndBrand locale={p.locale} />
             </div>
           </div>

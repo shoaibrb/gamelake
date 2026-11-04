@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 import { teachMove, type Plan, type State } from "./engine";
 
-// the winning line Hop is following, kept between lessons
+// the winning line Hops is following, kept between lessons
 const cache: { plan: Plan | null } = { plan: null };
 
 /** Finds the move "Teach me" shows (checked by the solver), off the main thread. */

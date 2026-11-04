@@ -95,7 +95,7 @@ export type Connect4Diagram = {
 };
 
 /**
- * Checkers board, 8 strings of 8 characters, top row first (Hop / wood at the top,
+ * Checkers board, 8 strings of 8 characters, top row first (Hops / wood at the top,
  * you / green at the bottom): "g" green man, "G" green king, "w" wood man, "W" wood king,
  * "." empty. Squares are 0-based "r,c" from the top left; pieces stand on squares where
  * r + c is odd (the water squares).
@@ -184,7 +184,7 @@ export type WordGuessDiagram = {
 
 /**
  * Ludo board, drawn with the game's own board and geometry (4 players: seat 0 bottom-left
- * pink = you, 1 top-left lime = Hop, 2 top-right yellow = Pip, 3 bottom-right blue = Shelly).
+ * pink = you, 1 top-left lime = Hops, 2 top-right yellow = Pip, 3 bottom-right blue = Shelly).
  * Positions are a token's progress from its own start square, as in the game engine:
  * -1 in the pond, 0–50 on the shared loop (0 = start square), 51–55 the home lane, 56 home.
  */
@@ -575,7 +575,7 @@ export type DiagramSpec =
 
 /**
  * Mancala board in the game's own order: `board[0..5]` are your pits (bottom row, left to right),
- * `board[6]` your store (right), `board[7..12]` Hop's pits (top row, right to left), `board[13]` Hop's
+ * `board[6]` your store (right), `board[7..12]` Hops' pits (top row, right to left), `board[13]` Hops'
  * store (left). With `sow`, that pit is sown with the game's engine: every pit that gets a stone shows
  * the order it got it (1, 2, 3…), an arrow runs from the pit to where the last stone lands, and a
  * capture is drawn as an orange arrow into your store. `after` draws the board after the move.
@@ -596,13 +596,13 @@ export type MancalaDiagram = {
 };
 
 /**
- * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hop's at the
+ * Air Hockey table in the game's own units (500 wide, 800 long; your goal at the bottom, Hops' at the
  * top). A `shot` is traced with the game's engine from `puck` towards `aim`, bouncing off the rails
- * (and off Hop's lily pad if `hop` is drawn), with a lime dot at each bounce.
+ * (and off Hops' lily pad if `hop` is drawn), with a lime dot at each bounce.
  */
 export type AirHockeyDiagram = {
   kind: "airhockey";
-  /** Your lily pad, Hop's lily pad and the pearl. */
+  /** Your lily pad, Hops' lily pad and the pearl. */
   you?: [number, number];
   hop?: [number, number];
   puck?: [number, number];
@@ -622,13 +622,13 @@ export type AirHockeyDiagram = {
 };
 
 /**
- * Ping Pong table from above, in the game's units (300 wide, 400 long; you at the bottom, Hop at the top).
- * A `shot` is traced with the game's engine from your paddle to Hop's end: the dotted path, a lime dot at
+ * Ping Pong table from above, in the game's units (300 wide, 400 long; you at the bottom, Hops at the top).
+ * A `shot` is traced with the game's engine from your paddle to Hops' end: the dotted path, a lime dot at
  * each rail bounce and a lime ring where it arrives.
  */
 export type PingPongDiagram = {
   kind: "pingpong";
-  /** Paddle centres (default the middle). `hop: null` hides Hop's paddle. */
+  /** Paddle centres (default the middle). `hop: null` hides Hops' paddle. */
   you?: number;
   hop?: number | null;
   /** The ball leaving your paddle where it meets it at u (−1 left edge … 1 right edge), with a sideways swipe (units/s) for spin. */
@@ -657,7 +657,7 @@ export type SpaceRocksDiagram = {
   kind: "spacerocks";
   /** Part of the sky to show: [x, y, width, height]. Default: all of it. */
   window?: [number, number, number, number];
-  /** Hop's ship: where it is and which way it points, in degrees (0 = right, −90 = up). */
+  /** Hops' ship: where it is and which way it points, in degrees (0 = right, −90 = up). */
   ship?: { at: Pt; heading: number; thrust?: boolean };
   /** Rocks by size (3 big, 2 medium, 1 small). `v` draws a motion arrow to `at + v`; `ring` circles it; `label` is drawn beside it (numbers only, e.g. points). */
   rocks?: { at: Pt; size: 1 | 2 | 3; v?: Pt; ring?: "lime" | "orange"; label?: string }[];

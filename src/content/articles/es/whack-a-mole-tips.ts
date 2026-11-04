@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Activa **Enséñame** para practicar con Hop: te señala el próximo agujero por el que saldrá un topo antes de que salga, te avisa cuando aparece la tortuga y hace la ronda un poco más lenta. Las rondas con ayuda no cuentan para tu récord, así que puedes experimentar tranquilo. Cuando estés listo, el **Diario** da a todo el mundo los mismos topos en los mismos agujeros, así que es la forma más justa de comparar puntuaciones con tus amigos, y la pestaña **Carrera** te deja jugar la misma ronda que otra persona a la vez y ver su puntuación en directo.",
+          text: "Activa **Enséñame** para practicar con Hops: te señala el próximo agujero por el que saldrá un topo antes de que salga, te avisa cuando aparece la tortuga y hace la ronda un poco más lenta. Las rondas con ayuda no cuentan para tu récord, así que puedes experimentar tranquilo. Cuando estés listo, el **Diario** da a todo el mundo los mismos topos en los mismos agujeros, así que es la forma más justa de comparar puntuaciones con tus amigos, y la pestaña **Carrera** te deja jugar la misma ronda que otra persona a la vez y ver su puntuación en directo.",
         },
         {
           type: "p",

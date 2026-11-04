@@ -14,7 +14,7 @@ export type FcStrings = {
     tight: string;
     thinking: string;
   };
-  /** "Teach me": why Hop's move is a good one. c = the card that moves, o = the card it goes on, t = the low card it digs out. */
+  /** "Teach me": why Hops' move is a good one. c = the card that moves, o = the card it goes on, t = the low card it digs out. */
   teach: {
     homeLow: (c: string) => string;
     home: (c: string) => string;

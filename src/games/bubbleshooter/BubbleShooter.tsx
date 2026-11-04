@@ -46,6 +46,8 @@ import { bubbleStrings } from "./strings";
 import { teach, type BubbleLesson } from "./teach";
 import s from "./bubbleshooter.module.css";
 import { takeDailyLink } from "../shared/dailies";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { drawLogoBadge } from "../shared/sponsorDraw";
 
 /** Bubble colours, each with its own symbol so the game works without telling colours apart. */
 const COLOURS = [
@@ -101,6 +103,10 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const t = bubbleStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const [hud, setHud] = useState({ score: 0, left: 0, until: 0 });
+  // the sponsor's logo on a top-row bubble (gamelake.com only)
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
   const [best, setBest] = useState(0);
   const [mood, setMood] = useState<Mood>("idle");
   const [quip, setQuip] = useState(t.hop.start[0]);
@@ -108,7 +114,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   const [end, setEnd] = useState<EndCard | null>(null);
   const [shake, setShake] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
-  /** "Teach me": Hop's explanation of the shot he's drawing on the pond. */
+  /** "Teach me": Hops' explanation of the shot he's drawing on the pond. */
   const [lesson, setLesson] = useState<string | null>(null);
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -133,7 +139,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     bgCache: null as HTMLCanvasElement | null,
     sprites: new Map<string, HTMLCanvasElement>(),
     finished: false,
-    /** "Teach me": the shot Hop suggests, drawn until it's taken. */
+    /** "Teach me": the shot Hops suggests, drawn until it's taken. */
     teach: null as BubbleLesson | null,
   });
   const ptr = useRef<{
@@ -409,7 +415,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
                 ? tt.pair(col)
                 : tt.park(col);
     gg.teach = l;
-    // the launcher turns to Hop's aim: Space (or a tap on the dotted line's end) takes the shot
+    // the launcher turns to Hops' aim: Space (or a tap on the dotted line's end) takes the shot
     gg.angle = l.angle;
     gg.showAim = false;
     setLesson(text);
@@ -668,6 +674,19 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
           drawB(p.x, y, v, sc);
         }
       }
+      // the sponsor's logo rides on the top-row bubble nearest the middle; when that one pops it moves to the
+      // next, so it stays up until the top row is cleared (gamelake.com only)
+      const logo = logoRef.current;
+      if (logo) {
+        const mid = (width(0) - 1) / 2;
+        let best = -1;
+        for (let cc = 0; cc < width(0); cc++)
+          if (st.grid[0][cc] >= 0 && (best < 0 || Math.abs(cc - mid) < Math.abs(best - mid))) best = cc;
+        if (best >= 0) {
+          const p = centre(0, best, 0);
+          drawLogoBadge(ctx, logo, p.x, p.y + top, 0.66, { ring: "rgba(255,255,255,0.85)" });
+        }
+      }
 
       // pops: swell and fade
       gg.pops = gg.pops.filter((p) => now - p.t - p.delay < 240);
@@ -744,7 +763,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
         }
       }
 
-      // "Teach me": Hop's whole shot, wall bounces and all, and the cell it sticks to
+      // "Teach me": Hops' whole shot, wall bounces and all, and the cell it sticks to
       if (gg.teach && !gg.flight && !st.over) {
         const l = gg.teach;
         const tr = trace(st.grid, st.drops, l.angle);

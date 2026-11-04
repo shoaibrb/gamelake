@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Eine gute Reihenfolge für jeden Wurf, ungefähr so, wie Hop auf Schwer vorgeht:",
+          text: "Eine gute Reihenfolge für jeden Wurf, ungefähr so, wie Hops auf Schwer vorgeht:",
         },
         {
           type: "ol",
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Gegen Hop und seine Freunde spielen",
+      heading: "Gegen Hops und seine Freunde spielen",
       blocks: [
         {
           type: "p",

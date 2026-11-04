@@ -25,13 +25,13 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    Daily content must not repeat soon: walk a shuffled list per round (see crossword/wordsearch/nonograms/jigsaw
    `dailyPuzzle`/`dailyPick`), and when changing a daily, start the new order from a future date so today's
    puzzle never changes mid-day.
-3. Cover art in the lake/Hop style (`public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
+3. Cover art in the lake/Hops style (`public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
    the page's og:image and shows beside the title). Scene art in `public/scenes` where the game has a painted lake.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
    Its howTo steps also feed the first-time "How to play" card.
 5. "Teach me": never draw your own button. Pass `teach={{ onClick, disabled, on? }}` to GameShell (null where it
-   doesn't apply, e.g. online); the shell draws the one shared button next to Hop. Hop says the hint (`say(...)` /
+   doesn't apply, e.g. online); the shell draws the one shared button next to Hops. Hops says the hint (`say(...)` /
    quip) and the board highlights the move; also pass the text as `lesson` (counts for the achievement) but don't
    print it anywhere else. See Minesweeper's `teach()` for explaining the move in plain words.
    Card games: use `src/games/cards/CardBoard` and the `cards` category; sponsor card backs then work automatically.
@@ -50,8 +50,13 @@ every admin API path maps to one permission (`permFor`) and is checked per reque
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
 Sponsors (`server/sponsors.ts`, public via `/api/config`, gamelake.com only, never in embeds): per game a button
 (own small text, label, link), a backdrop picture behind the board (GameShell/`useSponsorBackdrop`), card backs for
-card games (CardBoard/`useSponsorBack`); plus sponsor jigsaw pictures. Pictures live in D1 `sponsor_art`, served from
-`/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
+card games (CardBoard/`useSponsorBack`; Dominoes uses the same back as its tile back), and a logo (`useSponsorLogo`,
+or `useSponsorLogoImage` for canvas games with `src/games/shared/sponsorDraw.ts`). The logo shows on every end card
+(`SponsorEndBrand`, already in GameShell; own-frame games put it next to `EmbedEndBrand`) and in a spot in the game:
+`SponsorBoardMark` in the middle of DOM boards, the table centre (Air Hockey, Ping Pong), Pinball bumpers, a Mini Golf
+billboard on open water, the bonus item (Snake, Brick Breaker, Bubble Shooter). A new game with a natural spot for a
+logo should get one, and its admin hint goes in `LOGO_SPOTS` (AdminPortal). Sponsor jigsaw pictures can also be the
+Daily Jigsaw on chosen dates. Pictures live in D1 `sponsor_art`, served from `/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
 without asking.
 
 ## Analytics

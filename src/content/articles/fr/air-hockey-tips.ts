@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             window: [160, 800],
             maxWidth: 320,
           },
-          alt: "Hop va tirer depuis la droite. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre nénuphar attend sur cette ligne, un peu devant votre but.",
+          alt: "Hops va tirer depuis la droite. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre nénuphar attend sur cette ligne, un peu devant votre but.",
           caption:
             "Quand le palet bouge, glissez pour rester sur la ligne entre lui et le milieu de votre but.",
         },
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             window: [0, 700],
             maxWidth: 320,
           },
-          alt: "Hop garde le côté droit de son but. Une ligne vert citron en pointillés va tout droit de la perle, de votre côté, jusqu'à la partie gauche du but de Hop.",
+          alt: "Hops garde le côté droit de son but. Une ligne vert citron en pointillés va tout droit de la perle, de votre côté, jusqu'à la partie gauche du but de Hops.",
           caption:
-            "Tracé avec la physique du jeu : Hop est à droite, donc un tir droit vers le côté gauche rentre.",
+            "Tracé avec la physique du jeu : Hops est à droite, donc un tir droit vers le côté gauche rentre.",
         },
       ],
     },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             window: [-30, 700],
             maxWidth: 420,
           },
-          alt: "Hop bloque le milieu de son but. Une ligne crème en pointillés va de la perle jusqu'à une copie du but dessinée au-delà de la bande de droite. Le trajet vert citron de la perle touche la bande de droite à mi-table et rebondit dans le vrai but de Hop, à côté de son nénuphar.",
+          alt: "Hops bloque le milieu de son but. Une ligne crème en pointillés va de la perle jusqu'à une copie du but dessinée au-delà de la bande de droite. Le trajet vert citron de la perle touche la bande de droite à mi-table et rebondit dans le vrai but de Hops, à côté de son nénuphar.",
           caption:
             "Visez le reflet du but derrière la bande : le rebond envoie le palet dans le vrai but (tracé avec la physique du jeu).",
         },
@@ -130,15 +130,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "6. Entraînez-vous contre Hop",
+      heading: "6. Entraînez-vous contre Hops",
       blocks: [
         {
           type: "p",
-          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) est l'endroit idéal pour prendre ces habitudes. Hop joue différemment à chaque niveau :",
+          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) est l'endroit idéal pour prendre ces habitudes. Hops joue différemment à chaque niveau :",
         },
         {
           type: "table",
-          head: ["Niveau", "Comment Hop joue", "Ce qui le bat"],
+          head: ["Niveau", "Comment Hops joue", "Ce qui le bat"],
           rows: [
             [
               "Facile",
@@ -157,11 +157,11 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Comment joue Hop la grenouille à chaque niveau du Air Hockey de GameLake.",
+            "Comment joue Hops la grenouille à chaque niveau du Air Hockey de GameLake.",
         },
         {
           type: "p",
-          text: "Activez **Apprends-moi** et Hop vous montre, pendant que vous jouez, où vous placer et quel tir jouer, droit ou en bande, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. Le jeu ralentit un peu pendant qu'il vous guide, et les matchs guidés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
+          text: "Activez **Apprends-moi** et Hops vous montre, pendant que vous jouez, où vous placer et quel tir jouer, droit ou en bande, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. Le jeu ralentit un peu pendant qu'il vous guide, et les matchs guidés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
         },
       ],
     },

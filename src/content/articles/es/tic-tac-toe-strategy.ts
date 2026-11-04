@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Por simetría solo hay tres primeras jugadas distintas: las cuatro esquinas son la misma jugada girada, y lo mismo pasa con los cuatro laterales. Comprobamos todas las respuestas a cada una con un programa minimax, el mismo tipo de búsqueda completa que usa Hop, la rana, en Difícil, y separamos las respuestas que aguantan el empate de las que pierden contra un juego correcto.",
+          text: "Por simetría solo hay tres primeras jugadas distintas: las cuatro esquinas son la misma jugada girada, y lo mismo pasa con los cuatro laterales. Comprobamos todas las respuestas a cada una con un programa minimax, el mismo tipo de búsqueda completa que usa Hops, la rana, en Difícil, y separamos las respuestas que aguantan el empate de las que pierden contra un juego correcto.",
         },
         {
           type: "table",
@@ -222,11 +222,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Practica las aperturas contra Hop",
+      heading: "Practica las aperturas contra Hops",
       blocks: [
         {
           type: "p",
-          text: "En el [tres en raya de GameLake](/es/juegos/tres-en-raya/) tú juegas con la X de bambú y Hop con los aros naranjas, y la primera jugada cambia después de cada partida, así que practicas los dos lados de cada apertura. En **Fácil** Hop hace una jugada al azar más veces que no, y en **Medio** más o menos una de cada cuatro jugadas es al azar, así que esos niveles son donde dan fruto las trampas de esta guía. En **Difícil** explora todas las posiciones, así que un empate ahí significa que te has defendido a la perfección. También puedes elegir **2 jugadores** para probar la apertura en lateral con un amigo.",
+          text: "En el [tres en raya de GameLake](/es/juegos/tres-en-raya/) tú juegas con la X de bambú y Hops con los aros naranjas, y la primera jugada cambia después de cada partida, así que practicas los dos lados de cada apertura. En **Fácil** Hops hace una jugada al azar más veces que no, y en **Medio** más o menos una de cada cuatro jugadas es al azar, así que esos niveles son donde dan fruto las trampas de esta guía. En **Difícil** explora todas las posiciones, así que un empate ahí significa que te has defendido a la perfección. También puedes elegir **2 jugadores** para probar la apertura en lateral con un amigo.",
         },
       ],
     },

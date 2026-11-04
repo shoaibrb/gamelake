@@ -50,7 +50,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Sea Battle is the classic naval guessing game many people know as Battleship. On GameLake you can play it against Hop the frog, or against a real person at an online table. Here's how to set up a game with someone you know:",
+          text: "Sea Battle is the classic naval guessing game many people know as Battleship. On GameLake you can play it against Hops the frog, or against a real person at an online table. Here's how to set up a game with someone you know:",
         },
         {
           type: "ol",
@@ -93,7 +93,7 @@ const article: Article = {
             ["Run out of time on a shot", "The game goes to the other player"],
             ["Lost connection", "30 seconds to come back"],
           ],
-          caption: "The online table follows the same rules as the game against Hop, plus a clock.",
+          caption: "The online table follows the same rules as the game against Hops, plus a clock.",
         },
       ],
     },
@@ -102,11 +102,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "No friend around? Choose **Quick match** instead. GameLake pairs you with the next person who's looking for a Sea Battle game. If nobody turns up within **20 seconds**, Hop takes the seat and you play him instead, so you never sit staring at an empty lake.",
+          text: "No friend around? Choose **Quick match** instead. GameLake pairs you with the next person who's looking for a Sea Battle game. If nobody turns up within **20 seconds**, Hops takes the seat and you play him instead, so you never sit staring at an empty lake.",
         },
         {
           type: "p",
-          text: "Wins against real people count on the **Online** tab of the leaderboard under the game, for today, this week and all time. Games against Hop are kept on the Easy, Medium and Hard boards.",
+          text: "Wins against real people count on the **Online** tab of the leaderboard under the game, for today, this week and all time. Games against Hops are kept on the Easy, Medium and Hard boards.",
         },
       ],
     },
@@ -116,7 +116,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Change your layout every game.** People remember where your boats were last time; Hop doesn't.",
+            "**Change your layout every game.** People remember where your boats were last time; Hops doesn't.",
             "**Search in a checkerboard.** Every boat is at least two squares long, so firing at every other square finds them all.",
             "**After a hit, fire around it,** then follow the line once you have two hits in a row.",
             "**Skip the water around a sunk boat.** Boats never touch, so those squares are always empty.",
@@ -160,7 +160,7 @@ const article: Article = {
     ],
     [
       "What happens if nobody joins my game?",
-      "A friend's table stays open for up to an hour while you wait. In Quick match, if nobody turns up within 20 seconds, Hop the frog takes the seat and you play him instead.",
+      "A friend's table stays open for up to an hour while you wait. In Quick match, if nobody turns up within 20 seconds, Hops the frog takes the seat and you play him instead.",
     ],
     [
       "Can we play again after a game?",

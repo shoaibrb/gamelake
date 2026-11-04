@@ -1,5 +1,5 @@
 /**
- * Hop's caddie brain, used for "Teach me" and by the course checker (par and solvability tests):
+ * Hops' caddie brain, used for "Teach me" and by the course checker (par and solvability tests):
  * try many putts with the real physics, keep the ones that still work when the aim or power is a little
  * off, and pick the one that leaves the fewest strokes. Then say why, in plain words.
  */
@@ -53,7 +53,7 @@ export function distField(lv: Level): Float64Array {
   return d;
 }
 
-/** Strokes Hop expects from a resting spot: 1 for a short putt, more the further the walk to the cup. */
+/** Strokes Hops expects from a resting spot: 1 for a short putt, more the further the walk to the cup. */
 export function strokesFrom(
   lv: Level,
   field: Float64Array,
@@ -130,7 +130,7 @@ function judge(
   };
 }
 
-/** The putt Hop would play from (x, y): good on its own and still good with a slightly shaky hand. */
+/** The putt Hops would play from (x, y): good on its own and still good with a slightly shaky hand. */
 export function bestShot(
   lv: Level,
   x: number,
@@ -222,7 +222,7 @@ export function* bestShotSteps(
   return best ?? sweep[0];
 }
 
-/* ---------------- the lesson: what Hop says about his shot ---------------- */
+/* ---------------- the lesson: what Hops says about his shot ---------------- */
 
 export type Power = "soft" | "medium" | "firm" | "full";
 export type Side = "left" | "right" | "top" | "bottom";
@@ -248,7 +248,7 @@ export const powerWord = (p: number): Power =>
         ? "firm"
         : "full";
 
-/** Teach me: Hop's shot from where the ball rests, and the reason for it. */
+/** Teach me: Hops' shot from where the ball rests, and the reason for it. */
 export function teach(lv: Level, x: number, y: number, tick: number): Lesson {
   const it = teachSteps(lv, x, y, tick);
   for (;;) {
@@ -359,7 +359,7 @@ function viaOf(lv: Level, r: Roll): Lesson["via"] {
   return undefined;
 }
 
-/** Hop's suggestion for the tee of a hole id (handy in tests). */
+/** Hops' suggestion for the tee of a hole id (handy in tests). */
 export const teachTee = (id: string, tick = 0) => {
   const lv = level(id);
   return teach(lv, lv.tee.x, lv.tee.y, tick);

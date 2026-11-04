@@ -145,11 +145,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "h3",
-          text: "9. Nimm Züge zurück und frag Hop",
+          text: "9. Nimm Züge zurück und frag Hops",
         },
         {
           type: "p",
-          text: "Weil es kein Glück gibt, ist Zurück ein Lernwerkzeug: Stockt ein Plan, geh zurück zu der Stelle, an der du dich entschieden hast, und probier den anderen Weg. GameLake merkt sich bis zu 60 Züge. Bei **Zeig's mir** markiert Hop einen guten Zug und erklärt ihn, zum Beispiel welche verschüttete niedrige Karte er ausgräbt, und prüft mit einem Solver, dass das Spiel noch zu gewinnen ist.",
+          text: "Weil es kein Glück gibt, ist Zurück ein Lernwerkzeug: Stockt ein Plan, geh zurück zu der Stelle, an der du dich entschieden hast, und probier den anderen Weg. GameLake merkt sich bis zu 60 Züge. Bei **Zeig's mir** markiert Hops einen guten Zug und erklärt ihn, zum Beispiel welche verschüttete niedrige Karte er ausgräbt, und prüft mit einem Solver, dass das Spiel noch zu gewinnen ist.",
         },
       ],
     },

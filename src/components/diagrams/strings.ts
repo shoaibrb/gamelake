@@ -18,7 +18,7 @@ export type DiagramStrings = {
     kingOnly: string;
   };
   checkers: { top: string; bottom: string };
-  /** Mancala store labels (yours on the right, Hop's on the left). */
+  /** Mancala store labels (yours on the right, Hops' on the left). */
   mancala: { you: string; foe: string };
   jigsaw: {
     corner: string;
@@ -49,9 +49,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "empty",
       kingOnly: "Only a King (or a run from a King)",
     },
-    mancala: { you: "Your store", foe: "Hop's store" },
+    mancala: { you: "Your store", foe: "Hops' store" },
     checkers: {
-      top: "Wood (Hop) moves down the board",
+      top: "Wood (Hops) moves down the board",
       bottom: "Green (you) moves up and goes first",
     },
     jigsaw: {
@@ -72,7 +72,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Lotus bumpers",
       hop: "H-O-P targets",
       drops: "Lily pad targets",
-      saucer: "Hop's log",
+      saucer: "Hops' log",
       orbits: "Orbit",
       slings: "Slingshot",
       inlanes: "Inlane",
@@ -94,9 +94,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vacía",
       kingOnly: "Solo un rey (o serie desde un rey)",
     },
-    mancala: { you: "Tu almacén", foe: "Almacén de Hop" },
+    mancala: { you: "Tu almacén", foe: "Almacén de Hops" },
     checkers: {
-      top: "Madera (Hop) baja por el tablero",
+      top: "Madera (Hops) baja por el tablero",
       bottom: "Verde (tú) sube y sale primero",
     },
     jigsaw: {
@@ -117,7 +117,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Bumpers de loto",
       hop: "Blancos H-O-P",
       drops: "Nenúfares",
-      saucer: "Tronco de Hop",
+      saucer: "Tronco de Hops",
       orbits: "Órbita",
       slings: "Goma",
       inlanes: "Carril interior",
@@ -139,9 +139,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vazia",
       kingOnly: "Só um Rei (ou sequência do Rei)",
     },
-    mancala: { you: "Seu depósito", foe: "Depósito do Hop" },
+    mancala: { you: "Seu depósito", foe: "Depósito do Hops" },
     checkers: {
-      top: "Madeira (Hop) desce o tabuleiro",
+      top: "Madeira (Hops) desce o tabuleiro",
       bottom: "Verde (você) sobe e começa",
     },
     jigsaw: {
@@ -162,7 +162,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Bumpers de lótus",
       hop: "Alvos H-O-P",
       drops: "Vitórias-régias",
-      saucer: "Tronco do Hop",
+      saucer: "Tronco do Hops",
       orbits: "Órbita",
       slings: "Estilingue",
       inlanes: "Pista interna",
@@ -184,9 +184,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "boş",
       kingOnly: "Yalnızca Papaz (veya Papazlı dizi)",
     },
-    mancala: { you: "Senin hazinen", foe: "Hop'un hazinesi" },
+    mancala: { you: "Senin hazinen", foe: "Hops'un hazinesi" },
     checkers: {
-      top: "Ahşap (Hop) aşağı doğru ilerler",
+      top: "Ahşap (Hops) aşağı doğru ilerler",
       bottom: "Yeşil (sen) yukarı çıkar, önce oynar",
     },
     jigsaw: {
@@ -207,7 +207,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Lotus tamponları",
       hop: "H-O-P hedefleri",
       drops: "Nilüfer hedefleri",
-      saucer: "Hop'un kütüğü",
+      saucer: "Hops'un kütüğü",
       orbits: "Yörünge",
       slings: "Sapan",
       inlanes: "İç şerit",
@@ -229,9 +229,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "vide",
       kingOnly: "Un Roi seulement (ou sa suite)",
     },
-    mancala: { you: "Votre grenier", foe: "Grenier de Hop" },
+    mancala: { you: "Votre grenier", foe: "Grenier de Hops" },
     checkers: {
-      top: "Bois (Hop) descend le plateau",
+      top: "Bois (Hops) descend le plateau",
       bottom: "Vert (vous) monte et commence",
     },
     jigsaw: {
@@ -252,7 +252,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Bumpers lotus",
       hop: "Cibles H-O-P",
       drops: "Nénuphars",
-      saucer: "Souche de Hop",
+      saucer: "Souche de Hops",
       orbits: "Orbite",
       slings: "Slingshot",
       inlanes: "Couloir intérieur",
@@ -274,9 +274,9 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       empty: "leer",
       kingOnly: "Nur König (oder Folge ab König)",
     },
-    mancala: { you: "Dein Speicher", foe: "Hops Speicher" },
+    mancala: { you: "Dein Speicher", foe: "Hops' Speicher" },
     checkers: {
-      top: "Holz (Hop) zieht nach unten",
+      top: "Holz (Hops) zieht nach unten",
       bottom: "Grün (du) zieht nach oben und beginnt",
     },
     jigsaw: {
@@ -297,7 +297,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       bumpers: "Lotus-Bumper",
       hop: "H-O-P-Ziele",
       drops: "Seerosen-Ziele",
-      saucer: "Hops Stamm",
+      saucer: "Hops' Stamm",
       orbits: "Orbit",
       slings: "Schleuder",
       inlanes: "Innenbahn",

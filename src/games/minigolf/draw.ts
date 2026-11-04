@@ -16,6 +16,7 @@ import {
   millAngle,
   type Level,
 } from "./engine";
+import { drawLogoContain } from "../shared/sponsorDraw";
 
 const hash = (a: number, b: number) => {
   let h = (a * 374761393 + b * 668265263) | 0;
@@ -80,11 +81,85 @@ const SURF_COL = [
 /* ======================= lake look ======================= */
 
 /** The course that never moves (water, pads, walls, cup, tee), painted once per size. */
+/**
+ * Where a sponsor billboard can float: the best open-water rectangle (2–4 tiles wide, 1–2 tall), well away from
+ * the land and from where logs and windmill arms sweep, so it never covers anything you play over. Null if the
+ * hole has no such water.
+ */
+export function billboardSpot(lv: Level): { c: number; r: number; w: number; h: number } | null {
+  const blocked = new Uint8Array(COLS * ROWS);
+  const block = (x0: number, y0: number, x1: number, y1: number) => {
+    for (let r = Math.max(0, Math.floor(y0)); r <= Math.min(ROWS - 1, Math.floor(y1)); r++)
+      for (let c = Math.max(0, Math.floor(x0)); c <= Math.min(COLS - 1, Math.floor(x1)); c++) blocked[r * COLS + c] = 1;
+  };
+  for (const g of lv.logs) {
+    const pad = g.len / 2 + 0.6;
+    block(Math.min(g.x0, g.x1) - pad, Math.min(g.y0, g.y1) - pad, Math.max(g.x0, g.x1) + pad, Math.max(g.y0, g.y1) + pad);
+  }
+  for (const m of lv.mills) block(m.x - m.len - 0.5, m.y - m.len - 0.5, m.x + m.len + 0.5, m.y + m.len + 0.5);
+  const open = (c: number, r: number) => lv.kind[r * COLS + c] === K.Water && !blocked[r * COLS + c];
+  let best: { c: number; r: number; w: number; h: number } | null = null;
+  let bestScore = -Infinity;
+  for (let h = 1; h <= 2; h++)
+    for (let w = 2; w <= 4; w++)
+      for (let r = 0; r + h <= ROWS; r++)
+        for (let c = 0; c + w <= COLS; c++) {
+          let ok = true;
+          for (let y = r; y < r + h && ok; y++) for (let x = c; x < c + w && ok; x++) ok = open(x, y);
+          if (!ok) continue;
+          // bigger is better, a wide sign reads best, and the top of the course is seen first
+          const score = w * h - Math.abs(w / h - 2.4) * 0.6 - r * 0.02;
+          if (score > bestScore) {
+            bestScore = score;
+            best = { c, r, w, h };
+          }
+        }
+  return best;
+}
+
+/** A sponsor billboard floating on the water: a cream sign in a wooden frame on two posts, the logo inside. */
+function billboard(ctx: CanvasRenderingContext2D, spot: { c: number; r: number; w: number; h: number }, logo: HTMLImageElement) {
+  const x = spot.c + 0.18;
+  const y = spot.r + 0.12;
+  const w = spot.w - 0.36;
+  const h = Math.min(spot.h - 0.38, w / 2.2);
+  // posts into the water, with ripples
+  ctx.strokeStyle = "#5e3518";
+  ctx.lineWidth = 0.09;
+  ctx.lineCap = "round";
+  for (const px of [x + w * 0.22, x + w * 0.78]) {
+    ctx.beginPath();
+    ctx.moveTo(px, y + h);
+    ctx.lineTo(px, y + h + 0.22);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.lineWidth = 0.035;
+    ctx.beginPath();
+    ctx.ellipse(px, y + h + 0.24, 0.16, 0.05, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#5e3518";
+    ctx.lineWidth = 0.09;
+  }
+  // shadow on the water, frame, sign
+  const box = (bx: number, by: number, bw: number, bh: number, r: number, fill: string) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    rrect(ctx, bx, by, bw, bh, [r, r, r, r]);
+    ctx.closePath();
+    ctx.fill();
+  };
+  box(x + 0.06, y + 0.1, w, h, 0.12, "rgba(3, 30, 40, 0.35)");
+  box(x, y, w, h, 0.12, "#8a5530");
+  box(x + 0.07, y + 0.07, w - 0.14, h - 0.14, 0.07, "#fbf6ea");
+  drawLogoContain(ctx, logo, x + w / 2, y + h / 2, w - 0.34, h - 0.26);
+}
+
 export function paintCourse(
   lv: Level,
   pw: number,
   ph: number,
   bg: HTMLImageElement | null,
+  logo?: HTMLImageElement | null,
 ): HTMLCanvasElement {
   const cv = document.createElement("canvas");
   cv.width = pw;
@@ -305,6 +380,11 @@ export function paintCourse(
   ctx.beginPath();
   ctx.arc(lv.cup.x, lv.cup.y + 0.06, CUP_R * 0.8, 0, Math.PI * 2);
   ctx.fill();
+  // the sponsor's billboard on open water (gamelake.com only)
+  if (logo) {
+    const spot = billboardSpot(lv);
+    if (spot) billboard(ctx, spot, logo);
+  }
   return cv;
 }
 

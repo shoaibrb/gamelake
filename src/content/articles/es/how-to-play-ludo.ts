@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Elige **Fácil**, **Medio** o **Difícil** para jugar contra uno a tres bots (Hop, la rana; Pip, el pato, y Shelly, la tortuga), o **Amigos** para jugar de dos a cuatro personas pasándose un mismo dispositivo. Toca el dado para tirar y toca una ficha que brille para moverla; si solo hay un movimiento posible, se hace solo. Activa **Enséñame** y Hop te señala una buena jugada en cada turno y te dice por qué: por ejemplo, que llega a casa, que come o que saca una ficha del peligro.",
+          text: "Elige **Fácil**, **Medio** o **Difícil** para jugar contra uno a tres bots (Hops, la rana; Pip, el pato, y Shelly, la tortuga), o **Amigos** para jugar de dos a cuatro personas pasándose un mismo dispositivo. Toca el dado para tirar y toca una ficha que brille para moverla; si solo hay un movimiento posible, se hace solo. Activa **Enséñame** y Hops te señala una buena jugada en cada turno y te dice por qué: por ejemplo, que llega a casa, que come o que saca una ficha del peligro.",
         },
       ],
     },

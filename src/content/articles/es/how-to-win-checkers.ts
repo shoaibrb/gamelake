@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Practica estas ideas contra Hop en GameLake. En Fácil se equivoca a menudo, en Medio menos, y en Difícil calcula muchas jugadas por delante y no falla. ¿Atascado? **Enséñame** te marca una buena jugada y te dice por qué, ya sea un salto seguro, un cambio o un motivo para mantener tu última fila. ¿Eres nuevo en el juego? Empieza por [cómo jugar a las damas](/es/guias/como-jugar-damas/).",
+          text: "Practica estas ideas contra Hops en GameLake. En Fácil se equivoca a menudo, en Medio menos, y en Difícil calcula muchas jugadas por delante y no falla. ¿Atascado? **Enséñame** te marca una buena jugada y te dice por qué, ya sea un salto seguro, un cambio o un motivo para mantener tu última fila. ¿Eres nuevo en el juego? Empieza por [cómo jugar a las damas](/es/guias/como-jugar-damas/).",
         },
       ],
     },

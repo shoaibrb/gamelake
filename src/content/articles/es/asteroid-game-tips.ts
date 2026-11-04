@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "La nave de Hop en el centro del cielo. Una roca mediana arriba a la derecha está rodeada en naranja y su flecha apunta a la nave. Las demás rocas se alejan.",
+          alt: "La nave de Hops en el centro del cielo. Una roca mediana arriba a la derecha está rodeada en naranja y su flecha apunta a la nave. Las demás rocas se alejan.",
           caption:
             "Desde el centro ves todo lo que se acerca. Ocúpate primero de la roca marcada: es la única que viene hacia ti.",
         },

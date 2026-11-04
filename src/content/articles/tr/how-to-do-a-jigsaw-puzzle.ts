@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
             "**Yöntem değiştir.** Bir boşluğa uyan parçayı arıyordun, şimdi bir parça al ve onun boşluğunu ara.",
             "**Sadece renge değil, şekle de bak.** İki yanında girinti olan bir boşluk, o iki tarafında da çıkıntı olan bir parçaya ihtiyaç duyar.",
             "**Kısa bir ara ver.** Dinlenmiş gözlerle dönmek çoğu zaman yeter.",
-            "**Resmi kullan.** GameLake'te Silik resim'i aç (Kolay'da hep açıktır), yalnızca düz kenarlı parçaları görmek için **Kenarlar**'a dokun ya da Hop'un bir parçayı işaretleyip nereye gittiğini göstermesi için **Öğret**'e dokun.",
+            "**Resmi kullan.** GameLake'te Silik resim'i aç (Kolay'da hep açıktır), yalnızca düz kenarlı parçaları görmek için **Kenarlar**'a dokun ya da Hops'un bir parçayı işaretleyip nereye gittiğini göstermesi için **Öğret**'e dokun.",
           ],
         },
         {

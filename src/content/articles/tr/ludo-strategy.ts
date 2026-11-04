@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Her zarda gözden geçirilecek iyi bir sıra; Zor Hop'un kullandığı sıra da kabaca bu:",
+          text: "Her zarda gözden geçirilecek iyi bir sıra; Zor Hops'un kullandığı sıra da kabaca bu:",
         },
         {
           type: "ol",
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Hop ve arkadaşlarına karşı oynamak",
+      heading: "Hops ve arkadaşlarına karşı oynamak",
       blocks: [
         {
           type: "p",

@@ -33,7 +33,7 @@ const QUEUE = "gl-score-queue";
 export const ACCOUNT_EVENT = "gl-account";
 export const SCORE_EVENT = "gl-score";
 
-/** Games that have leaderboards: best score, or wins against Hop. */
+/** Games that have leaderboards: best score, or wins against Hops. */
 export const scoreGames = [
   "minesweeper",
   "sudoku",

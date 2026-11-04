@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En GameLake cada tablero se genera para que se pueda resolver con lógica desde el primer toque, así que es un buen sitio para practicar estas formas: cuando te atascas, siempre hay una deducción. Toca **Enséñame** y Hop rodea los números que debes leer y las casillas que deciden, y luego te explica por qué con palabras sencillas, igual que los diagramas de esta página.",
+          text: "En GameLake cada tablero se genera para que se pueda resolver con lógica desde el primer toque, así que es un buen sitio para practicar estas formas: cuando te atascas, siempre hay una deducción. Toca **Enséñame** y Hops rodea los números que debes leer y las casillas que deciden, y luego te explica por qué con palabras sencillas, igual que los diagramas de esta página.",
         },
         {
           type: "ol",

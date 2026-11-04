@@ -57,7 +57,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Press **Teach me** under the table and Hop does the aiming with you: he rings the next shot worth going for, puts a lime dot on the flipper where the ball should be, and shows **FLIP!** at the right moment. The table also runs a little slower. Coached games are practice, so they don't count for best scores.",
+          text: "Press **Teach me** under the table and Hops does the aiming with you: he rings the next shot worth going for, puts a lime dot on the flipper where the ball should be, and shows **FLIP!** at the right moment. The table also runs a little slower. Coached games are practice, so they don't count for best scores.",
         },
         {
           type: "p",
@@ -76,7 +76,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Near the base** (close to the pivot): almost straight up, into the lily pads and the lotus bumpers.",
-            "**In the middle:** up and to the right, towards Hop's log.",
+            "**In the middle:** up and to the right, towards Hops' log.",
             "**Near the tip:** flatter and right across the table, towards the right-hand side.",
           ],
         },
@@ -115,13 +115,13 @@ const article: Article = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the lily pad targets; from the middle ball an arrow points up and right at Hop's log; from the tip ball a flatter arrow points across to the right side.",
+          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the lily pad targets; from the middle ball an arrow points up and right at Hops' log; from the tip ball a flatter arrow points across to the right side.",
           caption:
             "Three shots from the left flipper, traced with the game's own physics. The right flipper mirrors them.",
         },
         {
           type: "p",
-          text: "The right flipper is the mirror image. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the one timing that hits Hop's log and you'll start multiball far more often.",
+          text: "The right flipper is the mirror image. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the one timing that hits Hops' log and you'll start multiball far more often.",
         },
       ],
     },
@@ -202,7 +202,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Light H-O-P with the three targets on the left, then shoot Hop's log. During multiball the log pays a **jackpot**; after each jackpot, shoot an **orbit** (the loops up either side wall) to light it again, then go back to the log.",
+          text: "Light H-O-P with the three targets on the left, then shoot Hops' log. During multiball the log pays a **jackpot**; after each jackpot, shoot an **orbit** (the loops up either side wall) to light it again, then go back to the log.",
         },
         {
           type: "p",
@@ -215,7 +215,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Orbits, Hop's log, finishing H-O-P and finishing the lily pad bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as you keep the chain going. An orbit that comes back down to a flipper is a good start: catch it, aim, and go again.",
+          text: "Orbits, Hops' log, finishing H-O-P and finishing the lily pad bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as you keep the chain going. An orbit that comes back down to a flipper is a good start: catch it, aim, and go again.",
         },
       ],
     },

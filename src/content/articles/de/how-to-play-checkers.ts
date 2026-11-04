@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die grünen Seerosenblätter und Hop, der Frosch, die dunklen Holzscheiben, und die Steine stehen auf den Wasserfeldern.",
+          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die grünen Seerosenblätter und Hops, der Frosch, die dunklen Holzscheiben, und die Steine stehen auf den Wasserfeldern.",
         },
         {
           type: "p",
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Am schnellsten lernst du es, wenn du ein paar Partien spielst. Auf GameLake macht Hop auf **Leicht** absichtlich Fehler, das Spiel zeigt dir jeden erlaubten Zug, sobald du einen Stein anfasst, Steine, die schlagen müssen, bekommen einen gestrichelten orangen Ring, und **Zeig's mir** markiert einen guten Zug und erklärt in einfachen Worten, warum. Wenn du anfangen willst zu gewinnen, lies [Dame gewinnen: Strategie und Tipps](/de/ratgeber/dame-strategie/).",
+          text: "Am schnellsten lernst du es, wenn du ein paar Partien spielst. Auf GameLake macht Hops auf **Leicht** absichtlich Fehler, das Spiel zeigt dir jeden erlaubten Zug, sobald du einen Stein anfasst, Steine, die schlagen müssen, bekommen einen gestrichelten orangen Ring, und **Zeig's mir** markiert einen guten Zug und erklärt in einfachen Worten, warum. Wenn du anfangen willst zu gewinnen, lies [Dame gewinnen: Strategie und Tipps](/de/ratgeber/dame-strategie/).",
         },
       ],
     },

@@ -190,7 +190,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "GameLake's chess plays every one of these rules, including castling, en passant and pawn promotion, so you can practise them against Hop or with a friend. New to the pieces themselves? Start with [how chess pieces move](/guides/how-chess-pieces-move/).",
+          text: "GameLake's chess plays every one of these rules, including castling, en passant and pawn promotion, so you can practise them against Hops or with a friend. New to the pieces themselves? Start with [how chess pieces move](/guides/how-chess-pieces-move/).",
         },
       ],
     },

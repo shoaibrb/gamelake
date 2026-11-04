@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
             "**Troque de método.** Se você estava procurando a peça que encaixa num espaço, pegue uma peça e procure o espaço dela.",
             "**Confira o formato, não só a cor.** Um espaço com encaixes dos dois lados precisa de uma peça com pontas nesses dois lados.",
             "**Faça uma pausa curta.** Voltar com os olhos descansados muitas vezes é tudo o que precisa.",
-            "**Use a imagem.** No GameLake, ligue a Guia (no Fácil ela fica sempre ligada), toque em **Bordas** para ver só as peças de lado reto, ou toque em **Me ensina** para o Hop destacar uma peça e mostrar onde ela vai.",
+            "**Use a imagem.** No GameLake, ligue a Guia (no Fácil ela fica sempre ligada), toque em **Bordas** para ver só as peças de lado reto, ou toque em **Me ensina** para o Hops destacar uma peça e mostrar onde ela vai.",
           ],
         },
         {

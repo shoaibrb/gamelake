@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Zeig's mir**: Hop kreist das nächste Hindernis ein und ruft rechtzeitig „Spring!“ oder „Ducken!“, mit Begründung. Ihm ein paar Läufe lang zu folgen, ist der schnellste Weg, das Timing zu lernen. Läufe mit Hilfe zählen nicht für deinen Rekord.",
+            "**Zeig's mir**: Hops kreist das nächste Hindernis ein und ruft rechtzeitig „Spring!“ oder „Ducken!“, mit Begründung. Ihm ein paar Läufe lang zu folgen, ist der schnellste Weg, das Timing zu lernen. Läufe mit Hilfe zählen nicht für deinen Rekord.",
             "**Leicht** gibt dir drei Herzen, ein Fehler beendet die Übung also nicht.",
             "Im Modus **Täglich** laufen alle den ganzen Tag dieselbe Strecke: Spiel sie ein paarmal, und du lernst ihre kniffligen Stellen kennen.",
             "Beim **Wettlauf** läufst du dieselbe Strecke wie jemand anderes mit demselben Tempo, also gewinnt, wer weniger Fehler macht.",

@@ -1,4 +1,4 @@
-/* A raft of water tiles floating on the lake; discs are lily pads (player 1) and pink water lilies (Hop). */
+/* A raft of water tiles floating on the lake; discs are lily pads (player 1) and pink water lilies (Hops). */
 .wrap {
   position: relative;
   z-index: 1;
@@ -6,6 +6,7 @@
   margin: 4px auto;
 }
 .board {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: repeat(8, 1fr);

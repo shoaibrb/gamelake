@@ -44,7 +44,7 @@ async function rt<T>(path: string, body: unknown): Promise<T> {
 type Opts = {
   game: TableGame;
   locale: Locale;
-  /** Quick match found nobody in time: the game should hand the seat to Hop. */
+  /** Quick match found nobody in time: the game should hand the seat to Hops. */
   onNoOpponent?: () => void;
   onEmote?: (seat: number, id: number) => void;
   /** A private reply from the table (e.g. how many letters are wrong, Word Guess marks). */
@@ -60,7 +60,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [problem, setProblem] = useState<TableProblem>(null);
   const [connected, setConnected] = useState(true);
   const [code, setCode] = useState<string | null>(null);
-  /** Seconds left before Hop sits in (quick match only). */
+  /** Seconds left before Hops sits in (quick match only). */
   const [waitLeft, setWaitLeft] = useState<number | null>(null);
   /** Local clock minus server clock, so countdowns line up. */
   const skew = useRef(0);
@@ -298,7 +298,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     join,
     leave: reset,
     send,
-    /** Host: start a bigger table now, with Hop in the empty seats. */
+    /** Host: start a bigger table now, with Hops in the empty seats. */
     start: () => send({ t: "start" }),
     local,
   };

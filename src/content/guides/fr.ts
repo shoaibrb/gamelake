@@ -17,7 +17,7 @@ const fr: GuideSet = {
         "Commencez par un mot de cinq lettres différentes et fréquentes, comme TAIRE, CARTE ou LITRE.",
         "Au deuxième essai, testez de nouvelles lettres au lieu de reprendre celles qui sont sorties foncées.",
         "Les lettres E, R, A et I reviennent très souvent (le E est dans près de trois mots sur quatre) : découvrez-les tôt.",
-        "Bloqué ? Touchez Apprends-moi (Facile et Moyen) : Hop explique ce que vous savez et propose un mot qui respecte tous les indices.",
+        "Bloqué ? Touchez Apprends-moi (Facile et Moyen) : Hops explique ce que vous savez et propose un mot qui respecte tous les indices.",
       ],
       faq: [
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
@@ -28,24 +28,24 @@ const fr: GuideSet = {
     },
     battleship: {
       intro:
-        "Jouez à la Bataille navale gratuitement en ligne contre Hop la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez à la Bataille navale gratuitement en ligne contre Hops la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Hop et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
+        "Hops et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
         "Appuyez sur Mélanger les bateaux jusqu'à ce que la disposition vous plaise, puis sur Lancer la bataille.",
-        "Touchez une case du lac de Hop pour tirer. Un marqueur orange signale un bateau touché, un anneau blanc un tir dans l'eau.",
-        "Si vous touchez un bateau (ou le coulez), vous rejouez. Après un tir dans l'eau, c'est au tour de Hop de tirer sur votre lac.",
-        "Coulez tous les bateaux de Hop avant qu'il ne coule les vôtres pour gagner. Les modes Facile, Moyen et Difficile déterminent l'habileté avec laquelle Hop vise.",
+        "Touchez une case du lac de Hops pour tirer. Un marqueur orange signale un bateau touché, un anneau blanc un tir dans l'eau.",
+        "Si vous touchez un bateau (ou le coulez), vous rejouez. Après un tir dans l'eau, c'est au tour de Hops de tirer sur votre lac.",
+        "Coulez tous les bateaux de Hops avant qu'il ne coule les vôtres pour gagner. Les modes Facile, Moyen et Difficile déterminent l'habileté avec laquelle Hops vise.",
       ],
       tips: [
         "Commencez par un motif en damier : chaque bateau fait au moins deux cases, il suffit donc de viser une case sur deux pour tous les trouver.",
         "Après un bateau touché, visez les quatre cases autour, puis suivez la ligne dès que vous obtenez une deuxième touche.",
         "Comme les bateaux ne se touchent jamais, toutes les cases autour d'un bateau coulé sont vides. Ne gaspillez pas de tirs à cet endroit.",
         "En fin de partie, réfléchissez à l'endroit où le plus grand bateau encore à flot pourrait tenir, et visez là.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre : vous placez vos bateaux en même temps et touchez Prêt !, puis chaque tir a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre : vous placez vos bateaux en même temps et touchez Prêt !, puis chaque tir a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["La Bataille navale est-elle gratuite ?", "Oui. Jouez gratuitement dans votre navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
-        ["Hop est-il fort ?", "En Facile, Hop tire au hasard mais achève les bateaux qu'il touche. En Moyen, il chasse vos bateaux selon un schéma. En Difficile, il calcule les cases où vos bateaux ont le plus de chances de se trouver."],
+        ["Hops est-il fort ?", "En Facile, Hops tire au hasard mais achève les bateaux qu'il touche. En Moyen, il chasse vos bateaux selon un schéma. En Difficile, il calcule les cases où vos bateaux ont le plus de chances de se trouver."],
         ["Est-ce le jeu classique où l'on coule des navires ?", "Oui. C'est le grand classique du jeu de devinette naval, joué ici sur un lac paisible avec des bateaux-jouets."],
         ["Peut-on jouer à la bataille navale en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
@@ -90,7 +90,7 @@ const fr: GuideSet = {
         "Quand tous les blocs d'une ligne sont tracés, barrez le reste. La ✕ auto le fait pour vous.",
         "Barrez les cases qu'aucun bloc ne peut atteindre, ainsi que les cases de part et d'autre d'un bloc déjà complet.",
         "Alternez lignes et colonnes : chaque case remplie ou barrée donne des indices dans l'autre sens.",
-        "Bloqué ? Touchez Apprends-moi : Hop montre la prochaine case et l'astuce pour la trouver.",
+        "Bloqué ? Touchez Apprends-moi : Hops montre la prochaine case et l'astuce pour la trouver.",
       ],
       faq: [
         ["Qu'est-ce qu'un logimage ?", "Un logimage, ou nonogramme, est un casse-tête logique en image. Les nombres de chaque ligne et colonne indiquent combien de cases à la suite sont remplies, et en les résolvant on fait apparaître un dessin en pixels. On l'appelle aussi hanjie ou picross."],
@@ -115,7 +115,7 @@ const fr: GuideSet = {
         "Avant de jouer, regardez les trois pièces et posez d'abord la plus grande tant qu'elle rentre.",
         "Construisez le long des bords et dans les coins, et évitez les trous isolés qu'un seul petit bloc pourrait combler.",
         "Préparez deux lignes qui s'effacent ensemble pour un combo plutôt que de les effacer une par une.",
-        "Vous hésitez ? Touchez Apprends-moi et Hop vous montre un bon endroit en expliquant pourquoi.",
+        "Vous hésitez ? Touchez Apprends-moi et Hops vous montre un bon endroit en expliquant pourquoi.",
       ],
       faq: [
         ["Block Puzzle est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
@@ -156,7 +156,7 @@ const fr: GuideSet = {
         "Sur les sept colonnes, descendez en alternant rouge et noir : un 9 rouge se pose sur un 10 noir. Vous pouvez déplacer d'un coup toute une suite de cartes visibles.",
         "Seul un Roi (ou une suite qui commence par un Roi) peut occuper une colonne vide.",
         "Touchez la pioche pour retourner des cartes. En Facile et en Quotidien, on pioche une carte à la fois ; en Moyen et en Difficile, trois.",
-        "Touchez une carte pour l'envoyer automatiquement au meilleur endroit, ou faites-la glisser où vous voulez. Annuler est toujours disponible, et avec Apprends-moi, Hop montre un bon coup et explique pourquoi.",
+        "Touchez une carte pour l'envoyer automatiquement au meilleur endroit, ou faites-la glisser où vous voulez. Annuler est toujours disponible, et avec Apprends-moi, Hops montre un bon coup et explique pourquoi.",
       ],
       tips: [
         "Retournez les cartes cachées dès que possible : ce sont elles qui bloquent le plus souvent une partie.",
@@ -229,7 +229,7 @@ const fr: GuideSet = {
         "Partez des bords des zones dégagées : un 1 qui ne touche qu'un seul nénuphar fermé signifie que ce nénuphar cache un poisson-globe.",
         "Si un chiffre a déjà tous ses poissons-globes marqués d'un drapeau, toutes les autres cases autour de lui sont sûres.",
         "Repérez les motifs 1-2-1 et 1-2-2-1 le long des bords : ils se résolvent toujours de la même façon.",
-        "Bloqué ? Touchez Apprends-moi : Hop éclaire les nombres à lire et les nénuphars qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
+        "Bloqué ? Touchez Apprends-moi : Hops éclaire les nombres à lire et les nénuphars qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
       ],
       faq: [
         ["Ce démineur est-il gratuit ?", "Oui. Le Démineur GameLake se joue gratuitement en ligne dans votre navigateur, sur téléphone, tablette et ordinateur, sans téléchargement ni inscription."],
@@ -245,7 +245,7 @@ const fr: GuideSet = {
         "Remplissez la grille de 9×9 pour que chaque ligne, chaque colonne et chaque région de 3×3 contienne une seule fois chaque chiffre de 1 à 9.",
         "Touchez une case, puis un chiffre pour le placer. Sur ordinateur, vous pouvez utiliser les flèches et les touches 1 à 9.",
         "Activez Notes pour inscrire des candidats au crayon pendant votre réflexion.",
-        "Un mauvais chiffre vous coûte une vie, et vous en avez trois. Bloqué ? Touchez Apprends-moi : Hop entoure les chiffres à regarder, éclaire la case à remplir et explique pourquoi, pour apprendre l'astuce au lieu de simplement recevoir la réponse.",
+        "Un mauvais chiffre vous coûte une vie, et vous en avez trois. Bloqué ? Touchez Apprends-moi : Hops entoure les chiffres à regarder, éclaire la case à remplir et explique pourquoi, pour apprendre l'astuce au lieu de simplement recevoir la réponse.",
       ],
       tips: [
         "Commencez par passer chaque chiffre de 1 à 9 en revue dans toutes les régions : ces « singletons cachés » suffisent pour la plupart des grilles faciles.",
@@ -332,7 +332,7 @@ const fr: GuideSet = {
         "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
         "L'eau ne va que sur la même couleur ou dans un bocal vide. Toutes les couches de la couleur du dessus se versent ensemble, autant qu'il en rentre.",
         "Chaque bocal contient 4 couches. Un bocal plein d'une seule couleur reçoit un bouchon nénuphar : il est terminé.",
-        "Rangez chaque couleur dans son propre bocal pour gagner. Moins de versements donnent plus d'étoiles : égalez la meilleure solution de Hop (le par) pour en avoir trois.",
+        "Rangez chaque couleur dans son propre bocal pour gagner. Moins de versements donnent plus d'étoiles : égalez la meilleure solution de Hops (le par) pour en avoir trois.",
         "Facile compte 4 à 5 couleurs, Moyen 7 à 8 et Difficile 10 à 12. Vous pouvez annuler quelques versements et, en Facile et Moyen, ajouter un bocal vide par niveau. Le défi du jour est le même pour tous.",
       ],
       tips: [
@@ -340,7 +340,7 @@ const fr: GuideSet = {
         "Terminez un bocal dès que vous pouvez : un bocal plein ne vous gêne plus.",
         "Avant de verser dans un bocal vide, regardez quelle couleur apparaîtra dessous et vérifiez qu'elle aura un endroit où aller.",
         "Ne partagez pas une couleur entre deux bocaux sans raison : la regrouper coûtera des versements.",
-        "Bloqué ? Touchez Apprends-moi : Hop trouve une solution gagnante et explique le prochain versement avec des mots simples.",
+        "Bloqué ? Touchez Apprends-moi : Hops trouve une solution gagnante et explique le prochain versement avec des mots simples.",
       ],
       faq: [
         ["Comment jouer à Water Sort ?", "Touchez un bocal puis un autre pour verser l'eau du premier dans le second. L'eau ne va que sur la même couleur ou dans un bocal vide. Vous gagnez quand chaque couleur est dans son propre bocal."],
@@ -373,22 +373,22 @@ const fr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Le morpion sur un plateau en bambou : affrontez Hop la grenouille sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Le morpion sur un plateau en bambou : affrontez Hops la grenouille sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous avez le X en bambou et Hop joue les bouées orange. Chacun à votre tour, placez un symbole dans une case vide.",
+        "Vous avez le X en bambou et Hops joue les bouées orange. Chacun à votre tour, placez un symbole dans une case vide.",
         "Alignez trois de vos symboles (à l'horizontale, à la verticale ou en diagonale) pour gagner.",
         "Si les neuf cases sont remplies sans alignement de trois, la partie se termine par une égalité.",
-        "Choisissez Facile, Moyen ou Difficile contre Hop, ou 2 joueurs pour affronter un ami sur le même appareil.",
+        "Choisissez Facile, Moyen ou Difficile contre Hops, ou 2 joueurs pour affronter un ami sur le même appareil.",
       ],
       tips: [
         "Prenez le centre au premier coup si vous le pouvez : il fait partie de quatre alignements possibles.",
         "Si le centre est pris, jouez dans un coin plutôt que sur un bord.",
-        "Avant de compléter votre propre ligne, vérifiez toujours que Hop n'est pas sur le point d'en aligner trois.",
-        "Créez une fourchette : deux lignes auxquelles il ne manque qu'un symbole chacune. Hop ne peut en bloquer qu'une.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Avant de compléter votre propre ligne, vérifiez toujours que Hops n'est pas sur le point d'en aligner trois.",
+        "Créez une fourchette : deux lignes auxquelles il ne manque qu'un symbole chacune. Hops ne peut en bloquer qu'une.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 30 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
-        ["Peut-on battre Hop en Difficile ?", "En Difficile, Hop joue parfaitement : le meilleur résultat possible est l'égalité. En Facile et en Moyen, il fait des erreurs que vous pouvez exploiter."],
+        ["Peut-on battre Hops en Difficile ?", "En Difficile, Hops joue parfaitement : le meilleur résultat possible est l'égalité. En Facile et en Moyen, il fait des erreurs que vous pouvez exploiter."],
         ["Puis-je jouer avec un ami ?", "Oui. Choisissez 2 joueurs et jouez chacun votre tour sur le même téléphone ou ordinateur."],
         ["Le morpion est-il gratuit ?", "Oui, il se joue gratuitement dans votre navigateur, sans téléchargement."],
         ["Peut-on jouer au morpion en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
@@ -397,22 +397,22 @@ const fr: GuideSet = {
     },
     connect4: {
       intro:
-        "Jouez au 4 en ligne gratuitement en ligne contre Hop la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez au 4 en ligne gratuitement en ligne contre Hops la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Touchez une colonne pour y lâcher un jeton. Il tombe jusqu'à la case libre la plus basse.",
-        "Vous jouez les jetons verts et Hop les orange. Chacun à votre tour, un jeton à la fois.",
+        "Vous jouez les jetons verts et Hops les orange. Chacun à votre tour, un jeton à la fois.",
         "Alignez quatre de vos jetons à l'horizontale, à la verticale ou en diagonale pour gagner.",
         "Si la grille est pleine sans alignement de quatre, c'est une égalité. Choisissez Facile, Moyen ou Difficile, ou 2 joueurs sur le même appareil.",
       ],
       tips: [
         "Jouez tôt dans la colonne du milieu : c'est elle qui offre le plus d'alignements possibles.",
-        "Avant chaque coup, vérifiez si Hop peut gagner au tour suivant, et bloquez-le.",
+        "Avant chaque coup, vérifiez si Hops peut gagner au tour suivant, et bloquez-le.",
         "Cherchez des menaces superposées : si vous avez besoin de deux cases l'une au-dessus de l'autre dans la même colonne, votre adversaire peut être obligé de vous offrir la seconde.",
         "Évitez de poser un jeton juste sous une case dont votre adversaire a besoin.",
-        "Pour jouer sur Internet avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Pour jouer sur Internet avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
-        ["Quel est le niveau de Hop ?", "En Facile, il anticipe deux coups, en Moyen quatre, et en Difficile six, ce qui en fait un vrai défi."],
+        ["Quel est le niveau de Hops ?", "En Facile, il anticipe deux coups, en Moyen quatre, et en Difficile six, ce qui en fait un vrai défi."],
         ["Peut-on jouer au 4 en ligne à deux ?", "Oui. Choisissez 2 joueurs et passez-vous l'appareil à chaque tour."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans votre navigateur, sur téléphone ou ordinateur, sans téléchargement."],
         ["Peut-on jouer au 4 en ligne sur Internet avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
@@ -421,12 +421,12 @@ const fr: GuideSet = {
     },
     reversi: {
       intro:
-        "Jouez au Reversi gratuitement en ligne contre Hop la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hop, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez au Reversi gratuitement en ligne contre Hops la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hop joue les fleurs de lotus roses.",
-        "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hop entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
+        "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hops joue les fleurs de lotus roses.",
+        "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hops entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
         "Tous les pions encerclés se retournent à votre couleur, dans toutes les directions à la fois. Un seul coup peut retourner plusieurs lignes.",
-        "Si vous n'avez aucun coup possible, vous passez et Hop rejoue. La partie se termine quand plus personne ne peut jouer, en général quand le plateau est plein.",
+        "Si vous n'avez aucun coup possible, vous passez et Hops rejoue. La partie se termine quand plus personne ne peut jouer, en général quand le plateau est plein.",
         "Celui qui a le plus de pions à la fin gagne. Choisissez Facile, Moyen ou Difficile, ou 2 joueurs sur le même appareil, et touchez Apprends-moi dès que vous voulez un conseil.",
       ],
       tips: [
@@ -435,14 +435,14 @@ const fr: GuideSet = {
         "Ne retournez pas un maximum de pions en début de partie. Moins de pions signifie souvent moins de coups pour l'adversaire, et c'est en manquant de bons coups qu'on perd.",
         "Comptez les réponses de l'adversaire avant de jouer : un coup qui ne lui laisse qu'un ou deux choix est souvent excellent.",
         "Méfiez-vous des bords. Un pion sûr sur le bord est bon, mais un pion qu'on peut encercler des deux côtés est un cadeau.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["Quelles sont les règles du Reversi ?", "Deux joueurs posent à tour de rôle des pions sur un plateau de 8×8 qui commence avec quatre pions au centre. Chaque coup doit encercler au moins une ligne droite de pions adverses entre le nouveau pion et un autre des vôtres ; les pions encerclés prennent votre couleur. Si vous ne pouvez pas jouer, vous passez, et quand plus personne ne peut jouer, celui qui a le plus de pions gagne."],
         ["Comment gagner au Reversi ?", "Prenez les coins, évitez les cases voisines des coins vides et laissez l'adversaire à court de bons coups. Avoir beaucoup de pions en milieu de partie compte bien moins que tenir les coins et jouer les derniers bons coups."],
         ["Le Reversi, c'est la même chose qu'Othello ?", "Othello est une marque déposée du même jeu. Ici, on joue avec les règles standard : le même plateau de 8×8, les mêmes quatre pions de départ et la même règle de retournement."],
         ["Que se passe-t-il si on ne peut pas jouer au Reversi ?", "Vous passez votre tour et l'adversaire rejoue. Si aucun des deux ne peut jouer, la partie s'arrête et on compte les pions."],
-        ["Hop est-il fort ?", "En Facile, il fait beaucoup d'erreurs et laisse souvent filer des coins ; en Moyen, il anticipe deux coups ; en Difficile, cinq, et il joue parfaitement les dix dernières cases."],
+        ["Hops est-il fort ?", "En Facile, il fait beaucoup d'erreurs et laisse souvent filer des coins ; en Moyen, il anticipe deux coups ; en Difficile, cinq, et il joue parfaitement les dix dernières cases."],
         ["Le Reversi est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Peut-on jouer au Reversi en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
@@ -450,7 +450,7 @@ const fr: GuideSet = {
     },
     chess: {
       intro:
-        "Jouez aux échecs gratuitement en ligne contre Hop, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion. Vous pouvez aussi jouer aux échecs en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez aux échecs gratuitement en ligne contre Hops, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion. Vous pouvez aussi jouer aux échecs en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous jouez les blancs et commencez la partie. Touchez une pièce pour voir ses coups possibles, puis une case en surbrillance pour la déplacer.",
         "Chaque pièce a son propre déplacement : le pion avance, le cavalier se déplace en L, le fou en diagonale, la tour en ligne droite, la dame dans toutes les directions et le roi d'une case.",
@@ -463,10 +463,10 @@ const fr: GuideSet = {
         "Roquez dans les dix premiers coups pour mettre votre roi à l'abri.",
         "Avant chaque coup, demandez-vous ce que menace le dernier coup de votre adversaire.",
         "En ouverture, ne jouez pas deux fois la même pièce sans bonne raison.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque coup a un chrono de 90 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque coup a un chrono de 90 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
-        ["Peut-on jouer aux échecs contre l'ordinateur ?", "Oui. Hop joue en Facile, Moyen et Difficile. En Difficile, il calcule plus loin et vous ne pouvez pas annuler vos coups."],
+        ["Peut-on jouer aux échecs contre l'ordinateur ?", "Oui. Hops joue en Facile, Moyen et Difficile. En Difficile, il calcule plus loin et vous ne pouvez pas annuler vos coups."],
         ["Peut-on jouer à deux sur un seul appareil ?", "Oui. Choisissez 2 joueurs et partagez l'échiquier sur le même écran."],
         ["Ce jeu d'échecs est-il gratuit ?", "Oui. Il est gratuit dans votre navigateur, sans téléchargement ni compte."],
         ["Peut-on jouer aux échecs en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
@@ -475,9 +475,9 @@ const fr: GuideSet = {
     },
     checkers: {
       intro:
-        "Jouez aux dames en ligne gratuitement contre Hop la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez aux dames en ligne gratuitement contre Hops la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous jouez les nénuphars verts en bas et commencez ; Hop joue les disques en bois. Les pièces se placent uniquement sur les cases d'eau.",
+        "Vous jouez les nénuphars verts en bas et commencez ; Hops joue les disques en bois. Les pièces se placent uniquement sur les cases d'eau.",
         "Touchez une pièce puis une case lumineuse, ou faites-la glisser. Un pion avance d'une case en diagonale vers l'avant.",
         "Sautez en diagonale par-dessus une pièce adverse jusqu'à la case vide derrière pour la prendre. Si vous pouvez prendre, c'est obligatoire, et vous continuez tant que c'est possible. Les pièces qui doivent prendre ont un anneau orange en pointillés.",
         "Arrivé sur la dernière rangée, le pion devient dame : elle avance et recule en diagonale, d'une case à la fois.",
@@ -485,20 +485,20 @@ const fr: GuideSet = {
         "On gagne en prenant toutes les pièces adverses ou en bloquant l'adversaire. 40 coups chacun sans prise, ou trois fois la même position, c'est match nul.",
       ],
       tips: [
-        "Gardez votre dernière rangée remplie le plus longtemps possible : Hop ne peut pas aller à dame tant qu'elle est gardée.",
+        "Gardez votre dernière rangée remplie le plus longtemps possible : Hops ne peut pas aller à dame tant qu'elle est gardée.",
         "Les pions sur les bords ne peuvent pas être pris : ce sont des refuges sûrs.",
         "Avant de jouer, vérifiez si votre pion aura une pièce adverse en diagonale devant lui et une case vide derrière.",
-        "Profitez de la prise obligatoire : offrez un pion pour forcer Hop à prendre, et préparez une rafle en retour.",
+        "Profitez de la prise obligatoire : offrez un pion pour forcer Hops à prendre, et préparez une rafle en retour.",
         "Quand vous menez, échangez pièce contre pièce : avec moins de pièces, votre avance pèse plus.",
-        "Bloqué ? Appuyez sur Apprends-moi : Hop surligne un bon coup et explique pourquoi.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hops surligne un bon coup et explique pourquoi.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["Quelles sont les règles du jeu de dames ?", "Ici, chaque joueur commence avec 12 pions sur les cases foncées d'un damier de 8×8. Les pions avancent en diagonale et prennent en sautant par-dessus une pièce adverse. La prise est obligatoire, les rafles sont permises et le pion qui atteint le bout devient une dame qui recule aussi. On gagne quand l'adversaire n'a plus de pièces ou plus de coups."],
         ["La prise est-elle obligatoire aux dames ?", "Oui. Si vous pouvez prendre, vous devez le faire. S'il y a plusieurs prises, vous choisissez laquelle, mais vous devez finir tous les sauts."],
         ["Quelle différence avec les dames internationales ?", "Les dames internationales se jouent sur 10×10 avec 20 pions, des dames volantes et la prise majoritaire. Ici ce sont les dames anglaises sur 8×8 avec 12 pions : les pions ne prennent que vers l'avant et la dame avance d'une case."],
         ["Comment gagner aux dames ?", "Prenez toutes les pièces adverses ou bloquez-les. Protégez votre dernière rangée, évitez les trous qui permettent des rafles et cherchez à aller à dame tôt."],
-        ["Peut-on jouer aux dames contre l'ordinateur ?", "Oui. Hop joue en Facile, Moyen et Difficile. Facile est parfait pour apprendre, Difficile calcule de nombreux coups à l'avance."],
+        ["Peut-on jouer aux dames contre l'ordinateur ?", "Oui. Hops joue en Facile, Moyen et Difficile. Facile est parfait pour apprendre, Difficile calcule de nombreux coups à l'avance."],
         ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs et jouez chacun votre tour sur le même téléphone, la même tablette ou le même ordinateur."],
         ["Est-ce gratuit ?", "Oui. C'est gratuit dans le navigateur, sans téléchargement ni compte."],
         ["Peut-on jouer aux dames en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
@@ -533,7 +533,7 @@ const fr: GuideSet = {
     },
     ludo: {
       intro:
-        "Jouez aux petits chevaux gratuitement en ligne contre Hop la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
+        "Jouez aux petits chevaux gratuitement en ligne contre Hops la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 robots, ou Entre amis pour jouer de 2 à 4 sur le même appareil. Choisissez le nombre de joueurs puis Commencer.",
         "Touchez le dé pour le lancer. Il faut un 6 pour sortir un pion de votre mare sur sa case de départ.",
@@ -546,15 +546,15 @@ const fr: GuideSet = {
         "Ne vous arrêtez pas une à six cases devant un adversaire : c'est exactement là qu'il peut vous prendre. Étoiles et cases de départ sont sûres.",
         "Prendre un pion qui a déjà fait beaucoup de chemin est ce qui retarde le plus l'adversaire.",
         "Dans votre allée finale, personne ne peut vous toucher : pressez les pions en danger et laissez attendre ceux qui sont à l'abri.",
-        "Activez « Apprends-moi » : Hop montre un bon coup à chaque tour et explique pourquoi.",
-        "Pour jouer en ligne avec vos amis, ouvrez l'onglet En ligne, choisissez Jouer avec un ami, puis 2, 3 ou 4 joueurs, et envoyez le lien. Dès qu'un ami a rejoint la table, vous pouvez toucher Commencer avec Hop : Hop prend les places libres. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place. Chaque tour a un chrono de 20 secondes.",
+        "Activez « Apprends-moi » : Hops montre un bon coup à chaque tour et explique pourquoi.",
+        "Pour jouer en ligne avec vos amis, ouvrez l'onglet En ligne, choisissez Jouer avec un ami, puis 2, 3 ou 4 joueurs, et envoyez le lien. Dès qu'un ami a rejoint la table, vous pouvez toucher Commencer avec Hops : Hops prend les places libres. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place. Chaque tour a un chrono de 20 secondes.",
       ],
       faq: [
         ["Comment sortir un pion aux petits chevaux ?", "Il faut faire un 6. Le pion se pose sur votre case de départ et, grâce au 6, vous relancez le dé."],
         ["Que se passe-t-il avec trois 6 de suite ?", "Votre tour s'arrête aussitôt et le troisième 6 n'est pas joué. Le joueur suivant lance le dé."],
         ["Peut-on prendre un pion sur une étoile ?", "Non. Les étoiles et les cases de départ colorées sont protégées : on ne peut pas y prendre de pion et plusieurs couleurs peuvent s'y côtoyer."],
         ["Faut-il le nombre exact pour arriver ?", "Oui. Un pion n'entre au centre qu'avec le nombre exact. Si le dé est trop fort, jouez un autre pion."],
-        ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hop, Pip le canard et Shelly la tortue), ou choisissez Entre amis et passez-vous l'appareil."],
+        ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hops, Pip le canard et Shelly la tortue), ou choisissez Entre amis et passez-vous l'appareil."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est gardée si vous partez en cours de route."],
         ["Peut-on jouer aux petits chevaux en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Une table accueille jusqu'à quatre personnes. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
@@ -562,22 +562,22 @@ const fr: GuideSet = {
     },
     dominoes: {
       intro:
-        "Jouez aux dominos en ligne gratuitement contre Hop la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement. Vous pouvez aussi jouer aux dominos en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez aux dominos en ligne gratuitement contre Hops la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement. Vous pouvez aussi jouer aux dominos en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous et Hop recevez 7 dominos d'un jeu de 28 (double-six). Le reste est posé face cachée dans la pioche.",
+        "Vous et Hops recevez 7 dominos d'un jeu de 28 (double-six). Le reste est posé face cachée dans la pioche.",
         "Celui qui a le plus gros double (6-6, puis 5-5…) le pose en premier. Si personne n'a de double, le domino le plus lourd commence.",
         "À votre tour, posez un domino dont un chiffre correspond à l'un des deux bouts de la chaîne. Les dominos jouables se soulèvent : touchez-en un ou faites-le glisser vers un bout. S'il va aux deux bouts, touchez celui que vous voulez.",
         "Rien ne va ? Touchez la pioche et piochez jusqu'à pouvoir jouer. Quand la pioche est vide, vous passez. En règles bloquées, on ne pioche pas : on passe.",
-        "Videz votre main pour gagner la manche et marquer les points restés dans la main de Hop. Si plus personne ne peut jouer, la partie est bloquée et la main la plus légère gagne. Le premier à 100 points (50 en Facile) gagne.",
+        "Videz votre main pour gagner la manche et marquer les points restés dans la main de Hops. Si plus personne ne peut jouer, la partie est bloquée et la main la plus légère gagne. Le premier à 100 points (50 en Facile) gagne.",
       ],
       tips: [
-        "Débarrassez-vous tôt des gros dominos comme le 6-6 et le 6-5 : si Hop finit avant vous, tous vos points sont pour lui.",
+        "Débarrassez-vous tôt des gros dominos comme le 6-6 et le 6-5 : si Hops finit avant vous, tous vos points sont pour lui.",
         "Posez aussi vos doubles tôt : un double ne va qu'avec un seul chiffre, c'est lui qui reste coincé le plus souvent.",
         "Gardez des chiffres variés en main pour pouvoir répondre à n'importe quel bout.",
         "Si vous avez plusieurs dominos du même chiffre, laissez ce chiffre au bout : vous pourrez toujours répondre.",
-        "Repérez quand Hop pioche ou passe : il n'a aucun des chiffres des bouts à ce moment-là. Laissez-les ouverts pour le refaire piocher.",
-        "Bloqué ? Touchez Apprends-moi : Hop surligne un bon domino et explique pourquoi.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hop prend la place.",
+        "Repérez quand Hops pioche ou passe : il n'a aucun des chiffres des bouts à ce moment-là. Laissez-les ouverts pour le refaire piocher.",
+        "Bloqué ? Touchez Apprends-moi : Hops surligne un bon domino et explique pourquoi.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre et chaque coup a un chrono de 45 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["Comment jouer aux dominos ?", "Chaque joueur prend 7 dominos. Le plus gros double commence, puis chacun pose à son tour un domino dont un chiffre correspond à un bout de la chaîne. Si vous ne pouvez pas jouer, vous piochez (ou passez si la pioche est vide). Le premier à poser tous ses dominos gagne la manche et marque les points de l'adversaire."],
@@ -593,9 +593,9 @@ const fr: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Rochers de l'espace est un jeu de vaisseau spatial gratuit : pilotez le petit vaisseau nénuphar de Hop dans un ciel étoilé au-dessus de la mare et cassez les rochers avant qu'ils ne vous percutent. Les gros rochers se brisent en moyens, les moyens en petits, et des soucoupes arrivent pour riposter. Jouez sur mobile ou sur ordinateur, tentez la vague du jour ou affrontez un ami en ligne.",
+        "Rochers de l'espace est un jeu de vaisseau spatial gratuit : pilotez le petit vaisseau nénuphar de Hops dans un ciel étoilé au-dessus de la mare et cassez les rochers avant qu'ils ne vous percutent. Les gros rochers se brisent en moyens, les moyens en petits, et des soucoupes arrivent pour riposter. Jouez sur mobile ou sur ordinateur, tentez la vague du jour ou affrontez un ami en ligne.",
       howTo: [
-        "Tournez avec les flèches gauche et droite (ou A et D), volez avec la flèche du haut (ou W) et tirez avec Espace. Sur mobile, choisissez Viser (touchez le ciel là où tirer, Hop se tourne et tire tout seul) ou Manette (tourner et voler à gauche, Tirer à droite).",
+        "Tournez avec les flèches gauche et droite (ou A et D), volez avec la flèche du haut (ou W) et tirez avec Espace. Sur mobile, choisissez Viser (touchez le ciel là où tirer, Hops se tourne et tire tout seul) ou Manette (tourner et voler à gauche, Tirer à droite).",
         "Le vaisseau continue de glisser quand vous lâchez Voler, comme dans l'espace. Pour ralentir, faites demi-tour et volez dans l'autre sens.",
         "Tout passe d'un bord à l'autre : sortez d'un côté et vous revenez par le côté opposé. Les rochers et les tirs aussi.",
         "Un gros rocher rapporte 20 points et se coupe en deux, un moyen 50, un petit 100. Une grosse soucoupe vaut 200 points, une petite 1 000.",
@@ -606,7 +606,7 @@ const fr: GuideSet = {
         "Cassez les gros rochers un par un. Tout casser d'un coup remplit le ciel de petits morceaux rapides.",
         "Tirez sur les soucoupes dès qu'elles apparaissent. Elles ripostent, et la petite vous vise.",
         "Vos tirs passent aussi d'un bord à l'autre : vous pouvez toucher un rocher de l'autre côté du ciel.",
-        "Bloqué ? Activez Apprends-moi : Hop entoure le rocher à surveiller et trace des pointillés jusqu'à l'endroit où tirer. Les parties guidées sont de l'entraînement et ne comptent pas comme record.",
+        "Bloqué ? Activez Apprends-moi : Hops entoure le rocher à surveiller et trace des pointillés jusqu'à l'endroit où tirer. Les parties guidées sont de l'entraînement et ne comptent pas comme record.",
         "Pour affronter quelqu'un en ligne, ouvrez l'onglet Course. Vous avez les mêmes rochers pendant 3 minutes, et le meilleur score gagne.",
       ],
       faq: [
@@ -634,7 +634,7 @@ const fr: GuideSet = {
         "Près de l'eau, jouez la sécurité au milieu. Deux coups valent mieux qu'un plouf et une pénalité.",
         "Regardez un tronc ou le moulin faire un tour avant de jouer, puis partez juste après son passage.",
         "En montée il faut plus de force qu'on ne croit ; en descente, beaucoup moins.",
-        "Bloqué ? Touchez Apprends-moi : Hop trace une bonne ligne avec la bonne force et explique pourquoi elle marche.",
+        "Bloqué ? Touchez Apprends-moi : Hops trace une bonne ligne avec la bonne force et explique pourquoi elle marche.",
       ],
       faq: [
         ["Comment joue-t-on au mini-golf ?", "Il faut amener la balle du départ jusqu'au trou en un minimum de coups. Chaque trou a un par, le score attendu d'un bon joueur. Après neuf trous, le total le plus bas gagne."],
@@ -662,7 +662,7 @@ const fr: GuideSet = {
         "Le combo grandit tant que la perle casse des briques sans toucher la bûche : tous les trois briques le multiplicateur monte, jusqu'à ×5.",
         "Ne courez pas après chaque bulle. Gardez l'œil sur la perle et n'attrapez un bonus que lorsqu'elle est haut.",
         "La bûche collante retient la perle pour viser : déplacez la bûche, puis relâchez pour l'envoyer où vous voulez.",
-        "Vous apprenez ? Appuyez sur Apprends-moi : Hop dessine où la perle va tomber, une bûche transparente où la rattraper et la ligne jusqu'à la brique visée. La perle ralentit un peu, et les parties guidées sont de l'entraînement, donc hors classement.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hops dessine où la perle va tomber, une bûche transparente où la rattraper et la ligne jusqu'à la brique visée. La perle ralentit un peu, et les parties guidées sont de l'entraînement, donc hors classement.",
         "Activez le Look classique pour un écran d'arcade rétro avec des rangées de briques colorées, une raquette plate et une balle carrée.",
       ],
       faq: [
@@ -681,11 +681,11 @@ const fr: GuideSet = {
         "Lancez la bille avec le lanceur : glissez vers le bas sur la table puis lâchez (ou maintenez Espace et relâchez). Plus vous tirez, plus elle part fort.",
         "Touchez la moitié gauche ou droite de la table pour lever ce flip ; gardez le doigt pour le maintenir levé. Au clavier : ← et → (ou Z et M).",
         "Marquez des points sur les bumpers lotus, les slingshots et les cibles. Passez dans les trois couloirs nénuphar du haut pour monter le multiplicateur, jusqu'à ×5.",
-        "Touchez les cibles H, O et P pour allumer le multibille, puis rentrez la bille dans la souche de Hop. Deux billes de plus arrivent et la souche paie un jackpot.",
+        "Touchez les cibles H, O et P pour allumer le multibille, puis rentrez la bille dans la souche de Hops. Deux billes de plus arrivent et la souche paie un jackpot.",
         "Si la bille tombe entre les flips ou sur les côtés, elle est perdue. Vous avez 3 billes (5 en Facile) ; la partie s'arrête quand la dernière tombe.",
       ],
       tips: [
-        "Débutant ? Touchez Apprends-moi : Hop entoure le prochain tir à viser, met un point vert sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
+        "Débutant ? Touchez Apprends-moi : Hops entoure le prochain tir à viser, met un point vert sur le flip et vous dit quand flipper. Les parties aidées sont de l'entraînement et ne comptent pas pour le record.",
         "Gardez un flip levé pour attraper la bille et l'arrêter. Vous pourrez ensuite viser tranquillement.",
         "L'endroit du flip décide du tir : près de la base, la bille monte presque tout droit ; près du bout, elle traverse la table.",
         "Ne levez pas les deux flips en même temps par réflexe : cela ouvre un trou au milieu.",
@@ -696,7 +696,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment jouer au flipper ?", "Lancez la bille avec le lanceur, puis gardez-la en jeu avec les deux flips du bas. Chaque bumper, cible et couloir touché rapporte des points. Si la bille passe les flips, elle est perdue, et quand la dernière tombe la partie est finie. Le but : le meilleur score."],
         ["Comment utiliser les flips sur mobile ?", "Touchez et maintenez la moitié gauche de la table pour le flip gauche, la moitié droite pour le flip droit. Vous pouvez utiliser les deux pouces. Pour lancer, glissez vers le bas puis lâchez, ou touchez le couloir de lancement à droite."],
-        ["Qu'est-ce que le multibille ?", "Allumez H-O-P en touchant les trois cibles de gauche, puis envoyez la bille dans la souche de Hop. Deux billes de plus sont lancées et, tant que vous en avez plusieurs, la souche paie un jackpot de 5 000 points (fois votre multiplicateur)."],
+        ["Qu'est-ce que le multibille ?", "Allumez H-O-P en touchant les trois cibles de gauche, puis envoyez la bille dans la souche de Hops. Deux billes de plus sont lancées et, tant que vous en avez plusieurs, la souche paie un jackpot de 5 000 points (fois votre multiplicateur)."],
         ["Qu'est-ce qu'un tir d'adresse ?", "Un des couloirs du haut clignote quand la bille est sur le lanceur. Lancez avec la bonne force pour que la bille y passe et gagnez 3 000 points."],
         ["Ce jeu de flipper est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Peut-on jouer au flipper en ligne contre quelqu'un ?", "Oui. Choisissez Course pour une course aux points de 3 minutes : vous avez la même table et la même chance, et le meilleur score l'emporte. Envoyez un lien pour jouer avec un ami."],
@@ -718,7 +718,7 @@ const fr: GuideSet = {
         "Prenez toujours la taupe dorée en premier : elle vaut cinq taupes brunes, et plus avec un combo.",
         "Quand quelque chose de vert sort, regardez avant de taper. La tortue est plus large qu'une taupe et porte un bonnet bleu.",
         "Le combo compte plus que n'importe quelle taupe : avec un combo de 20, chaque taupe vaut 40 points.",
-        "Vous bloquez ? Activez Apprends-moi : Hop montre la prochaine taupe avant qu'elle sorte, vous prévient pour la tortue et ralentit un peu la manche. Les manches guidées sont un entraînement et ne comptent pas comme record.",
+        "Vous bloquez ? Activez Apprends-moi : Hops montre la prochaine taupe avant qu'elle sorte, vous prévient pour la tortue et ralentit un peu la manche. Les manches guidées sont un entraînement et ne comptent pas comme record.",
       ],
       faq: [
         ["Comment jouer au tape-taupe ?", "Les taupes sortent de leurs trous un instant et il faut les taper avant qu'elles se cachent. Chaque taupe tapée rapporte des points. Sur GameLake, une manche dure 60 secondes, les taupes dorées valent 50 points, les brunes 10, et taper la tortue en coûte 25."],
@@ -732,21 +732,21 @@ const fr: GuideSet = {
     },
     airhockey: {
       intro:
-        "Jouez gratuitement au Air Hockey en ligne : faites glisser votre nénuphar sur une table de lac vitrée et envoyez la perle dans le but de Hop. Le premier à 7 gagne. Hop en Facile, Moyen et Difficile, 2 joueurs sur le même téléphone ou ordinateur, un coach Apprends-moi et un Look classique rétro. Sans téléchargement, pensé pour le mobile.",
+        "Jouez gratuitement au Air Hockey en ligne : faites glisser votre nénuphar sur une table de lac vitrée et envoyez la perle dans le but de Hops. Le premier à 7 gagne. Hops en Facile, Moyen et Difficile, 2 joueurs sur le même téléphone ou ordinateur, un coach Apprends-moi et un Look classique rétro. Sans téléchargement, pensé pour le mobile.",
       howTo: [
         "Faites glisser votre nénuphar sur votre moitié de table (celle du bas sur téléphone, celle de gauche sur ordinateur). À la souris, il suffit de la bouger ; vous pouvez aussi utiliser Z Q S D, W A S D ou les flèches.",
-        "Envoyez la perle dans le but de Hop, l'ouverture au bout de la table. Vous ne pouvez pas dépasser la ligne centrale : attendez que la perle vienne de votre côté.",
+        "Envoyez la perle dans le but de Hops, l'ouverture au bout de la table. Vous ne pouvez pas dépasser la ligne centrale : attendez que la perle vienne de votre côté.",
         "Frappez à travers la perle au lieu de juste la toucher : la vitesse de votre nénuphar passe dans la perle, donc un geste rapide donne un tir rapide.",
         "Protégez votre but entre deux tirs. Placez-vous sur la ligne entre la perle et le milieu de votre but, un peu en avant.",
         "Chaque but vaut un point, et le joueur qui vient d'encaisser sert ensuite. Le premier à 7 buts gagne le match.",
       ],
       tips: [
         "Les tirs en bande battent un gardien au milieu : visez une bande latérale et la perle rentre avec un angle difficile à arrêter.",
-        "Ne poursuivez pas la perle dans le camp de Hop. Frappez, puis revenez tout de suite devant votre but.",
+        "Ne poursuivez pas la perle dans le camp de Hops. Frappez, puis revenez tout de suite devant votre but.",
         "Ne poussez jamais la perle par devant vers votre propre but. Si elle est derrière votre nénuphar, contournez-la d'abord.",
-        "Une perle lente de votre côté, c'est un tir gratuit : placez-vous derrière, visez le côté du but que Hop ne couvre pas, puis frappez.",
-        "En Facile, Hop ne sait pas lire les tirs en bande. En Difficile, si : alternez tirs droits et bandes pour le surprendre.",
-        "Vous apprenez ? Appuyez sur Apprends-moi : Hop indique où vous placer ou quel tir jouer, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. La perle va un peu moins vite, et les matchs coachés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
+        "Une perle lente de votre côté, c'est un tir gratuit : placez-vous derrière, visez le côté du but que Hops ne couvre pas, puis frappez.",
+        "En Facile, Hops ne sait pas lire les tirs en bande. En Difficile, si : alternez tirs droits et bandes pour le surprendre.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hops indique où vous placer ou quel tir jouer, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. La perle va un peu moins vite, et les matchs coachés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
         "Activez le Look classique pour une table d'arcade blanche avec trous d'air, maillets rouge et bleu et tableau de score à LED.",
       ],
       faq: [
@@ -755,7 +755,7 @@ const fr: GuideSet = {
         ["Comment gagner au air hockey ?", "Défendez d'abord : gardez votre maillet entre le palet et le milieu de votre but. Attaquez ensuite avec des tirs en bande et des tirs droits rapides du côté que l'adversaire ne couvre pas."],
         ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs. Sur téléphone, un joueur prend la moitié du bas et l'autre celle du haut. Sur ordinateur, le joueur 1 utilise la souris ou Z Q S D et le joueur 2 les flèches."],
         ["Le Air Hockey est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
-        ["Y a-t-il une version pour les enfants ?", "Oui. En Facile, Hop est lent et souvent en retard, donc les plus jeunes peuvent gagner, et Apprends-moi leur montre où se placer et où tirer."],
+        ["Y a-t-il une version pour les enfants ?", "Oui. En Facile, Hops est lent et souvent en retard, donc les plus jeunes peuvent gagner, et Apprends-moi leur montre où se placer et où tirer."],
       ],
     },
     dinorun: {
@@ -773,7 +773,7 @@ const fr: GuideSet = {
         "Une touche pour les roseaux et les rochers, maintenez pour les longs rondins. Le saut maintenu reste plus longtemps en l'air et passe aussi deux obstacles d'un coup.",
         "Ne vous baissez que pour les libellules à hauteur de tête. Une libellule basse se saute comme un rocher, une haute peut être ignorée.",
         "Ne sautez pas trop tôt : un saut trop précoce retombe sur l'obstacle, alors qu'un saut rapide passe jusqu'au dernier moment. Et un saut demandé juste avant d'atterrir se fait dès que les pattes touchent le sol.",
-        "Activez Apprends-moi pour vous entraîner : Hop marque le prochain obstacle et crie « saute » ou « baisse-toi » au bon moment, avec la raison. Les courses guidées ne comptent pas pour le record.",
+        "Activez Apprends-moi pour vous entraîner : Hops marque le prochain obstacle et crie « saute » ou « baisse-toi » au bon moment, avec la raison. Les courses guidées ne comptent pas pour le record.",
       ],
       faq: [
         ["Comment jouer au jeu du dinosaure ?", "Touchez l'écran ou appuyez sur Espace pour sauter, glissez vers le bas ou appuyez sur ↓ pour vous baisser. Sautez les roseaux, rochers et rondins, passez sous les libellules et courez le plus longtemps possible. Plus vous allez loin, plus le score est élevé."],
@@ -786,21 +786,21 @@ const fr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jouez au ping-pong gratuitement en ligne contre Hop la grenouille, sur une table qui flotte sur le lac. Faites glisser la raquette, donnez un angle avec le bord, ajoutez de l'effet en glissant et gagnez l'échange pendant que la balle accélère. Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, jouez à 2 sur le même téléphone ou clavier, ou affrontez un ami en ligne en temps réel.",
+        "Jouez au ping-pong gratuitement en ligne contre Hops la grenouille, sur une table qui flotte sur le lac. Faites glisser la raquette, donnez un angle avec le bord, ajoutez de l'effet en glissant et gagnez l'échange pendant que la balle accélère. Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, jouez à 2 sur le même téléphone ou clavier, ou affrontez un ami en ligne en temps réel.",
       howTo: [
         "Glissez n'importe où sur la table pour déplacer la raquette. Sur ordinateur, utilisez la souris, W/S ou les flèches.",
-        "Renvoyez la balle au-delà de la raquette de Hop. L'endroit où elle touche la raquette fixe l'angle : le milieu l'envoie tout droit, les bords sur le côté.",
+        "Renvoyez la balle au-delà de la raquette de Hops. L'endroit où elle touche la raquette fixe l'angle : le milieu l'envoie tout droit, les bords sur le côté.",
         "Bougez la raquette en frappant pour donner de l'effet : la balle tourne en chemin. L'échange accélère à chaque coup.",
         "Si la balle passe une raquette, l'autre joueur marque le point. Le service change tous les deux points, puis à chaque point à partir de 10–10.",
         "Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, 2 joueurs sur un appareil, ou En ligne.",
       ],
       tips: [
         "Surveillez les bords : une balle qui touche le bord rebondit avec le même angle, alors allez là où elle reviendra, pas là où elle va maintenant.",
-        "Utilisez les bords de la raquette. Une balle très en angle est bien plus dure à atteindre pour Hop qu'une balle renvoyée au milieu.",
-        "Visez loin de Hop. Si sa raquette est à gauche, envoyez la balle du côté droit de la table.",
+        "Utilisez les bords de la raquette. Une balle très en angle est bien plus dure à atteindre pour Hops qu'une balle renvoyée au milieu.",
+        "Visez loin de Hops. Si sa raquette est à gauche, envoyez la balle du côté droit de la table.",
         "Après chaque coup, revenez vers le centre. De là, vous atteignez les deux côtés.",
-        "Dans les longs échanges la balle accélère sans cesse : bougez dès que Hop frappe.",
-        "Vous apprenez ? Appuyez sur Apprends-moi : Hop dessine le trajet de la balle, un point lumineux là où elle arrivera et une raquette fantôme là où doit être la vôtre, avec une phrase pour expliquer. Le jeu ralentit un peu et les parties guidées sont un entraînement : elles ne comptent pas comme victoires.",
+        "Dans les longs échanges la balle accélère sans cesse : bougez dès que Hops frappe.",
+        "Vous apprenez ? Appuyez sur Apprends-moi : Hops dessine le trajet de la balle, un point lumineux là où elle arrivera et une raquette fantôme là où doit être la vôtre, avec une phrase pour expliquer. Le jeu ralentit un peu et les parties guidées sont un entraînement : elles ne comptent pas comme victoires.",
         "Activez le Look classique pour un écran d'arcade en noir et blanc, avec des raquettes plates, une balle carrée et de grands chiffres pixelisés.",
       ],
       faq: [
@@ -808,13 +808,13 @@ const fr: GuideSet = {
         ["Comment donner de l'effet à la balle ?", "Bougez la raquette sur le côté au moment où elle touche la balle. Plus le geste est rapide, plus la balle tourne."],
         ["Peut-on jouer à deux sur le même appareil ?", "Oui. Choisissez 2 joueurs : sur téléphone, le joueur 1 glisse dans la moitié du bas et le joueur 2 dans celle du haut. Sur ordinateur, la table se met de côté : le joueur 1 utilise W et S, le joueur 2 les flèches."],
         ["Puis-je jouer au ping-pong en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Vous jouez en même temps, chacun sur son écran ; la table compte les points et juge chaque frappe, donc c'est équitable même avec une connexion lente. La partie rapide vous trouve un adversaire au hasard."],
-        ["Hop est-il difficile ?", "En Facile, Hop est lent et juge souvent mal la balle : idéal pour commencer. Moyen est un match équilibré, et en Difficile il réagit vite, vise loin de vous et met de l'effet."],
+        ["Hops est-il difficile ?", "En Facile, Hops est lent et juge souvent mal la balle : idéal pour commencer. Moyen est un match équilibré, et en Difficile il réagit vite, vise loin de vous et met de l'effet."],
         ["Ce jeu de ping-pong est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },
     mancala: {
       intro:
-        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hop la grenouille en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
+        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hops la grenouille en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
       howTo: [
         "Le plateau a deux rangées de six trous de quatre graines chacun, et un grenier à chaque bout. Vos trous sont la rangée du bas et votre grenier est celui de droite.",
         "Touchez un de vos trous pour prendre toutes ses graines. Elles sont semées une à une dans les trous suivants : vers la droite dans votre rangée, dans votre grenier, puis le long de la rangée du haut. Le grenier adverse est sauté.",
@@ -828,7 +828,7 @@ const fr: GuideSet = {
         "Surveillez vos trous vides. Un trou vide face à un trou plein, c'est une capture qui vous attend, et c'est pareil pour votre adversaire.",
         "Ne laissez pas un gros tas en face d'un trou vide adverse. Déplacez-le, ou posez une graine dans son trou vide pour bloquer la capture.",
         "Gardez des graines de votre côté en fin de partie. Quand une rangée se vide, les graines restantes reviennent à leur propriétaire : une rangée pleine à la fin rapporte des points.",
-        "Bloqué ? Appuyez sur Apprends-moi : Hop éclaire le meilleur trou et explique pourquoi, coup en plus, capture ou trou à protéger. Les parties guidées comptent comme entraînement.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hops éclaire le meilleur trou et explique pourquoi, coup en plus, capture ou trou à protéger. Les parties guidées comptent comme entraînement.",
         "Activez le look classique pour un plateau de bois foncé avec des billes de verre.",
       ],
       faq: [
@@ -836,9 +836,9 @@ const fr: GuideSet = {
         ["Comment gagner au mancala ?", "Enchaînez les coups en plus avec les trous qui finissent pile dans votre grenier, préparez des captures avec vos trous vides et protégez vos gros tas des trous vides adverses. Le bouton Apprends-moi montre le meilleur coup et la raison."],
         ["Le mancala, c'est l'awalé ?", "Ce sont deux jeux de la même famille. L'awalé se joue sans grenier sur le plateau et capture par 2 ou 3 graines ; ici on joue avec les règles du Kalah, avec un grenier à chaque bout, des coups en plus et des captures depuis vos trous vides."],
         ["Que se passe-t-il si l'on tombe dans un trou vide ?", "Si c'est votre trou et que celui d'en face contient des graines, vous capturez ces graines et la vôtre dans votre grenier. Si le trou d'en face est vide, ou si le trou vide est chez l'adversaire, il ne se passe rien et votre tour s'arrête."],
-        ["Qu'est-ce que le défi Mancala du jour ?", "Chaque jour, tout le monde reçoit la même fin de partie. Vous jouez en premier et Hop joue parfaitement, mais il existe toujours une façon de gagner. Réussissez-le pour garder votre série ; essayez autant de fois que vous voulez."],
-        ["Peut-on jouer au mancala en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Votre ami l'ouvre et la partie commence ; la table vérifie chaque coup. La partie rapide vous trouve un adversaire au hasard et, si personne n'arrive en 20 secondes, Hop prend la place."],
-        ["Hop est-il fort ?", "En facile, Hop choisit souvent un trou au hasard : idéal pour les enfants. En moyen, il regarde trois coups à l'avance, et en difficile une dizaine."],
+        ["Qu'est-ce que le défi Mancala du jour ?", "Chaque jour, tout le monde reçoit la même fin de partie. Vous jouez en premier et Hops joue parfaitement, mais il existe toujours une façon de gagner. Réussissez-le pour garder votre série ; essayez autant de fois que vous voulez."],
+        ["Peut-on jouer au mancala en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. Votre ami l'ouvre et la partie commence ; la table vérifie chaque coup. La partie rapide vous trouve un adversaire au hasard et, si personne n'arrive en 20 secondes, Hops prend la place."],
+        ["Hops est-il fort ?", "En facile, Hops choisit souvent un trou au hasard : idéal pour les enfants. En moyen, il regarde trois coups à l'avance, et en difficile une dizaine."],
         ["Le mancala est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
     },

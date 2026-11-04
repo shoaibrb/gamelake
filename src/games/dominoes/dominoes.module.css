@@ -1,4 +1,4 @@
-/* A raft on the lake: Hop's tiles and the boneyard on top, the line of play in the middle, your hand below. */
+/* A raft on the lake: Hops' tiles and the boneyard on top, the line of play in the middle, your hand below. */
 .game {
   position: relative;
   z-index: 1;
@@ -21,7 +21,7 @@
   overflow: visible;
 }
 
-/* ---------- top: Hop's hand and the boneyard ---------- */
+/* ---------- top: Hops' hand and the boneyard ---------- */
 .topRow {
   display: flex;
   align-items: center;

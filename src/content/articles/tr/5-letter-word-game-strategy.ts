@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Kelime Tahmin](/tr/oyunlar/kelime-tahmin/) oyununda Kolay ya da Orta'da **Öğret**'e bas; Hop bildiklerini özetler, sonra en işe yarar yeni harfleri denerken her ipucuna uyan bir kelime önerir (ya da yalnızca tek bir kelime uyduğunda söyler). Her zaman olası bir cevap önerir, yani \"uyma\" seçimidir. Uyan ve tek bir yerde ayrışan başka kelimeler düşünebiliyorsan, bunun yerine bölücü bir kelimeyi düşünme işaretidir. Kolay ayrıca bir harfi göstermene izin verir. **Günlük** kelime herkes için aynıdır ve yerel saatinle gece yarısı değişir.",
+          text: "[Kelime Tahmin](/tr/oyunlar/kelime-tahmin/) oyununda Kolay ya da Orta'da **Öğret**'e bas; Hops bildiklerini özetler, sonra en işe yarar yeni harfleri denerken her ipucuna uyan bir kelime önerir (ya da yalnızca tek bir kelime uyduğunda söyler). Her zaman olası bir cevap önerir, yani \"uyma\" seçimidir. Uyan ve tek bir yerde ayrışan başka kelimeler düşünebiliyorsan, bunun yerine bölücü bir kelimeyi düşünme işaretidir. Kolay ayrıca bir harfi göstermene izin verir. **Günlük** kelime herkes için aynıdır ve yerel saatinle gece yarısı değişir.",
         },
       ],
     },

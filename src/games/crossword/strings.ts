@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import type { Lesson } from "./engine";
 
-/** "Teach me" text: which clue Hop picked and the solving technique that fits it. */
+/** "Teach me" text: which clue Hops picked and the solving technique that fits it. */
 export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
   en: (l) => {
     const w = `${l.entry.num} ${l.entry.dir === "across" ? "Across" : "Down"}`;

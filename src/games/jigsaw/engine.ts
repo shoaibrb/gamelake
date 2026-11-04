@@ -131,7 +131,7 @@ export function flatSides(cut: Cut, col: number, row: number): Side[] {
 export const isEdgePiece = (cut: Cut, col: number, row: number) =>
   flatSides(cut, col, row).length > 0;
 
-/** Names a colour from its average RGB, for Hop's "match colours" tip. */
+/** Names a colour from its average RGB, for Hops' "match colours" tip. */
 export type ColourName =
   | "blue"
   | "teal"

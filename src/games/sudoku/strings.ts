@@ -92,7 +92,7 @@ type Own = {
   remaining: (d: number, n: number) => string;
   cell: (r: number, c: number, v: string) => string;
   empty: string;
-  /** "Teach me": Hop explains the next move. Circled = the explaining squares, dotted = a pencil-mark group. */
+  /** "Teach me": Hops explains the next move. Circled = the explaining squares, dotted = a pencil-mark group. */
   teach: Teach;
   shareText: (
     n: number,

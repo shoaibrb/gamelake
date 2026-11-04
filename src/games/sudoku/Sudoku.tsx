@@ -3,6 +3,7 @@
 import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
+import { SponsorEndBrand } from "../shared/SponsorMark";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
@@ -645,7 +646,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
     if (race) raceReport(last.grid);
   };
 
-  // "Teach me": Hop rings the squares that explain the move, glows the square
+  // "Teach me": Hops rings the squares that explain the move, glows the square
   // to fill and says why. The player still makes the move themselves.
   const lessonText = (l: Lesson) => {
     const tt = t.teach;
@@ -889,7 +890,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* ---- Hop ---- */}
+      {/* ---- Hops ---- */}
       <div className={`${ms.hopRow} ${s.hop}`}>
         <Mascot mood={mood} size={phone ? 62 : 104} hat={hat} />
         <div className={ms.bubbleCol}>
@@ -1095,6 +1096,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
+              <SponsorEndBrand locale={locale} />
             </div>
           </div>
         )}
@@ -1209,6 +1211,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
+              <SponsorEndBrand locale={locale} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>

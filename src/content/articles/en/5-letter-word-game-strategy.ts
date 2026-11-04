@@ -187,7 +187,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In [Word Guess](/games/word-guess/), press **Teach me** on Easy or Medium and Hop sums up what you know, then suggests a word that fits every clue while testing the most useful new letters (or tells you when only one word fits). It always suggests a possible answer, so it's the \"fit\" choice. If you can think of several other words that fit and differ in one spot, that's your cue to consider a splitting word instead. Easy also lets you reveal one letter. The **Daily** word is the same for everyone and changes at midnight, your local time.",
+          text: "In [Word Guess](/games/word-guess/), press **Teach me** on Easy or Medium and Hops sums up what you know, then suggests a word that fits every clue while testing the most useful new letters (or tells you when only one word fits). It always suggests a possible answer, so it's the \"fit\" choice. If you can think of several other words that fit and differ in one spot, that's your cue to consider a splitting word instead. Easy also lets you reveal one letter. The **Daily** word is the same for everyone and changes at midnight, your local time.",
         },
       ],
     },

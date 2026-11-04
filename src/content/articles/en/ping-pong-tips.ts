@@ -4,7 +4,7 @@ const article: Article = {
   slug: "ping-pong-tips",
   game: "pingpong",
   title: "Ping Pong Tips: How to Win More Points",
-  seoTitle: "Ping Pong Tips: Angles, Spin and Beating Hop | GameLake",
+  seoTitle: "Ping Pong Tips: Angles, Spin and Beating Hops | GameLake",
   description:
     "Ping pong tips that win points: hit with the paddle's edge, use the side rails, add spin, aim away from your opponent and get back to the middle.",
   published: "2026-11-01",
@@ -47,7 +47,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "That's exactly what Hop does on Hard: he meets the ball off-centre on purpose so it flies away from your paddle. Watch which way he leans and you'll see it coming.",
+          text: "That's exactly what Hops does on Hard: he meets the ball off-centre on purpose so it flies away from your paddle. Watch which way he leans and you'll see it coming.",
         },
       ],
     },
@@ -60,7 +60,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Turn on **Teach me** and Hop draws the whole path for you, a glowing spot where the ball will arrive and a ghost paddle where yours should be. After a few rallies you'll start to see the bounces yourself. Coached games are practice, so they don't count as wins.",
+          text: "Turn on **Teach me** and Hops draws the whole path for you, a glowing spot where the ball will arrive and a ghost paddle where yours should be. After a few rallies you'll start to see the bounces yourself. Coached games are practice, so they don't count as wins.",
         },
       ],
     },
@@ -99,7 +99,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "After every hit, slide your paddle back towards the centre of your end. From the middle you can reach a ball sent to either side; from a corner, one good angle beats you. Hop does this on every level, which is why he's so hard to catch out with a simple straight shot.",
+          text: "After every hit, slide your paddle back towards the centre of your end. From the middle you can reach a ball sent to either side; from a corner, one good angle beats you. Hops does this on every level, which is why he's so hard to catch out with a simple straight shot.",
         },
       ],
     },
@@ -112,7 +112,7 @@ const article: Article = {
         },
         {
           type: "table",
-          head: ["Level", "How Hop plays"],
+          head: ["Level", "How Hops plays"],
           rows: [
             [
               "Easy",
@@ -157,14 +157,14 @@ const article: Article = {
   faq: [
     [
       "How do you get better at ping pong fast?",
-      "Hit with the edges of the paddle to make angles, aim away from your opponent, and return to the middle after each shot. Practising against a steady opponent, like Hop on Easy or Medium, builds these habits quickly.",
+      "Hit with the edges of the paddle to make angles, aim away from your opponent, and return to the middle after each shot. Practising against a steady opponent, like Hops on Easy or Medium, builds these habits quickly.",
     ],
     [
       "How do you put spin on a ping pong ball?",
       "In real table tennis you brush the ball with the paddle instead of hitting it flat. In the GameLake game you move your paddle sideways at the moment of the hit; the faster the swipe, the more the ball curves.",
     ],
     [
-      "How do you beat Hop on Hard?",
+      "How do you beat Hops on Hard?",
       "Get to the ball early, send it to the side away from his paddle with your paddle's edge, and use rail bounces and spin so his first guess is wrong. Long rallies get fast, so start moving as soon as he hits.",
     ],
     [
@@ -173,7 +173,7 @@ const article: Article = {
     ],
     [
       "Do coached games count?",
-      "No. With Teach me on, Hop shows you where to go and the game slows down a little, so those games are practice and stay off your wins and the leaderboard.",
+      "No. With Teach me on, Hops shows you where to go and the game slows down a little, so those games are practice and stay off your wins and the leaderboard.",
     ],
   ],
   related: [

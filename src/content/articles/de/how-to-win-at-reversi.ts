@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (auch unter dem Markennamen Othello verkauft) wird auf einem 8×8-Brett gespielt, das mit vier Steinen in der Mitte beginnt, zwei von jeder Farbe. Auf GameLake spielst du die grünen Seerosenblätter und fängst an; Hop spielt die rosa Lotusblüten.",
+          text: "Reversi (auch unter dem Markennamen Othello verkauft) wird auf einem 8×8-Brett gespielt, das mit vier Steinen in der Mitte beginnt, zwei von jeder Farbe. Auf GameLake spielst du die grünen Seerosenblätter und fängst an; Hops spielt die rosa Lotusblüten.",
         },
         {
           type: "ul",
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Spiel gegen Hop auf **Leicht**, **Mittel** oder **Schwer**, oder gegen einen Freund am selben Bildschirm. Auf Leicht schaut Hop nur einen Zug voraus und verschenkt oft Ecken, dort kannst du gut üben, sie zu nehmen. Auf Mittel schaut er zwei Züge voraus, auf Schwer fünf, und die letzten zehn Felder spielt er perfekt.",
+          text: "Spiel gegen Hops auf **Leicht**, **Mittel** oder **Schwer**, oder gegen einen Freund am selben Bildschirm. Auf Leicht schaut Hops nur einen Zug voraus und verschenkt oft Ecken, dort kannst du gut üben, sie zu nehmen. Auf Mittel schaut er zwei Züge voraus, auf Schwer fünf, und die letzten zehn Felder spielt er perfekt.",
         },
         {
           type: "p",
-          text: "Tippe jederzeit auf **Zeig's mir** für einen Tipp. Hop umrandet einen starken Zug und nennt den einfachsten Grund dafür: eine Ecke nehmen, eine Ecke blockieren, ein Feld neben einer leeren Ecke meiden (oranger Ring), dir weniger Antworten lassen oder, gegen Ende, den genauen Vorsprung, den er ausgerechnet hat.",
+          text: "Tippe jederzeit auf **Zeig's mir** für einen Tipp. Hops umrandet einen starken Zug und nennt den einfachsten Grund dafür: eine Ecke nehmen, eine Ecke blockieren, ein Feld neben einer leeren Ecke meiden (oranger Ring), dir weniger Antworten lassen oder, gegen Ende, den genauen Vorsprung, den er ausgerechnet hat.",
         },
       ],
     },

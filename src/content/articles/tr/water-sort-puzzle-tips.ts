@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Daha az dökme daha çok yıldız getirir. Üç yıldız için Hop'un en iyi yolunu (bölümün **par**'ını) yakala; par'ı en fazla yaklaşık dörtte biri artı bir dökme kadar aşmak hâlâ iki yıldız kazandırır.",
+          text: "Daha az dökme daha çok yıldız getirir. Üç yıldız için Hops'un en iyi yolunu (bölümün **par**'ını) yakala; par'ı en fazla yaklaşık dörtte biri artı bir dökme kadar aşmak hâlâ iki yıldız kazandırır.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Üç yıldız nasıl alınır?",
-      "Bölümü Hop'un en iyi yolu (par) kadar ya da daha az dökmeyle çöz. Par'ın birkaç dökme üstü hâlâ iki yıldız kazandırır.",
+      "Bölümü Hops'un en iyi yolu (par) kadar ya da daha az dökmeyle çöz. Par'ın birkaç dökme üstü hâlâ iki yıldız kazandırır.",
     ],
   ],
   related: [

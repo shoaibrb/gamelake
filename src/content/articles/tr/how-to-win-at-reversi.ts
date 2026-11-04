@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (Othello markasıyla da satılır), ortada her renkten ikişer olmak üzere dört taşla başlayan 8×8'lik bir tahtada oynanır. GameLake'te sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hop pembe lotus çiçekleriyle oynar.",
+          text: "Reversi (Othello markasıyla da satılır), ortada her renkten ikişer olmak üzere dört taşla başlayan 8×8'lik bir tahtada oynanır. GameLake'te sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hops pembe lotus çiçekleriyle oynar.",
         },
         {
           type: "ul",
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Hop'a karşı **Kolay**, **Orta** ya da **Zor** seviyede ya da aynı ekranda bir arkadaşına karşı oyna. Kolay yalnızca bir hamle ileriyi görür ve sık sık köşe verir, bu yüzden köşe almayı çalışmak için iyi bir yerdir. Orta iki hamle ileriyi görür, Zor ise beş hamle ileriyi görür ve son on kareyi kusursuz oynar.",
+          text: "Hops'a karşı **Kolay**, **Orta** ya da **Zor** seviyede ya da aynı ekranda bir arkadaşına karşı oyna. Kolay yalnızca bir hamle ileriyi görür ve sık sık köşe verir, bu yüzden köşe almayı çalışmak için iyi bir yerdir. Orta iki hamle ileriyi görür, Zor ise beş hamle ileriyi görür ve son on kareyi kusursuz oynar.",
         },
         {
           type: "p",
-          text: "İstediğin an ipucu için **Öğret**'e bas. Hop güçlü bir hamleyi halkayla işaretler ve en basit nedenini söyler: bir köşe almak, bir köşeyi kapatmak, boş bir köşenin yanındaki kareden kaçınmak (turuncu halka), sana daha az cevap bırakmak ya da sona doğru, saydığı kesin kazanma farkı.",
+          text: "İstediğin an ipucu için **Öğret**'e bas. Hops güçlü bir hamleyi halkayla işaretler ve en basit nedenini söyler: bir köşe almak, bir köşeyi kapatmak, boş bir köşenin yanındaki kareden kaçınmak (turuncu halka), sana daha az cevap bırakmak ya da sona doğru, saydığı kesin kazanma farkı.",
         },
       ],
     },

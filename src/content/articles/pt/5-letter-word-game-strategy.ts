@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [Adivinhe a Palavra](/pt/jogos/adivinhe-a-palavra/), toque em **Me ensina** no Fácil ou no Médio e o Hop resume o que você já sabe e sugere uma palavra que combina com todas as pistas e testa as letras novas mais úteis (ou avisa quando só uma palavra serve). Ele sempre sugere uma resposta possível, então é a escolha de \"seguir as pistas\". Se você consegue pensar em várias outras palavras que combinam e diferem num lugar só, é a sua deixa para pensar numa palavra que divida. O Fácil também deixa você revelar uma letra. A palavra do **Diário** é a mesma para todo mundo e muda à meia-noite, no seu horário.",
+          text: "No [Adivinhe a Palavra](/pt/jogos/adivinhe-a-palavra/), toque em **Me ensina** no Fácil ou no Médio e o Hops resume o que você já sabe e sugere uma palavra que combina com todas as pistas e testa as letras novas mais úteis (ou avisa quando só uma palavra serve). Ele sempre sugere uma resposta possível, então é a escolha de \"seguir as pistas\". Se você consegue pensar em várias outras palavras que combinam e diferem num lugar só, é a sua deixa para pensar numa palavra que divida. O Fácil também deixa você revelar uma letra. A palavra do **Diário** é a mesma para todo mundo e muda à meia-noite, no seu horário.",
         },
       ],
     },

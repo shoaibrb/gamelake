@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Pour gagner plus souvent aux dominos, jouez **tôt les dominos lourds et les doubles**, gardez **des chiffres variés** en main et orientez les bouts vers des chiffres **que vous avez et que l'adversaire n'a pas**. Le plus gros avantage, c'est la mémoire : quand l'adversaire pioche ou passe, il vient de vous montrer deux chiffres qui lui manquent. Dans nos simulations du jeu avec pioche de GameLake, retenir cela suffisait à faire passer les victoires d'un bon joueur contre Hop en Difficile de 37 % à 59 %.",
+    "Pour gagner plus souvent aux dominos, jouez **tôt les dominos lourds et les doubles**, gardez **des chiffres variés** en main et orientez les bouts vers des chiffres **que vous avez et que l'adversaire n'a pas**. Le plus gros avantage, c'est la mémoire : quand l'adversaire pioche ou passe, il vient de vous montrer deux chiffres qui lui manquent. Dans nos simulations du jeu avec pioche de GameLake, retenir cela suffisait à faire passer les victoires d'un bon joueur contre Hops en Difficile de 37 % à 59 %.",
   sections: [
     {
       heading: "Comment se gagnent vraiment les manches",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nous avons reproduit les règles des dominos de GameLake dans un simulateur et joué 1 500 parties en 100 points avec chacune de cinq stratégies simples contre Hop en **Difficile**, qui pèse chaque domino et se souvient des chiffres sur lesquels vous n'avez pas pu jouer.",
+          text: "Nous avons reproduit les règles des dominos de GameLake dans un simulateur et joué 1 500 parties en 100 points avec chacune de cinq stratégies simples contre Hops en **Difficile**, qui pèse chaque domino et se souvient des chiffres sur lesquels vous n'avez pas pu jouer.",
         },
         {
           type: "table",
-          head: ["Votre stratégie (avec pioche)", "Parties gagnées contre Hop en Difficile"],
+          head: ["Votre stratégie (avec pioche)", "Parties gagnées contre Hops en Difficile"],
           rows: [
             ["Toujours jouer votre domino le plus léger", "Environ 10 %"],
             ["Toujours jouer votre domino le plus lourd", "Environ 25 %"],
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           },
           alt: "Une chaîne de dominos : 2-3, le double 3-3, 3-1 et 1-5, avec les bouts libres 2 et 5. En dessous, une main de 3-5, 3-0, 3-4 et 3-6 ; le 3-5 est entouré en vert clair.",
           caption:
-            "Trois 3 sont sur la table et les quatre autres dans votre main : Hop n'en a aucun. Posez le 3-5 sur le 5, et ce bout devient un 3 auquel il ne pourra jamais répondre.",
+            "Trois 3 sont sur la table et les quatre autres dans votre main : Hops n'en a aucun. Posez le 3-5 sur le 5, et ce bout devient un 3 auquel il ne pourra jamais répondre.",
         },
         {
           type: "p",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Ça marche dans les deux sens. Hop en Difficile retient les chiffres sur lesquels **vous** n'avez pas pu jouer, et un adversaire humain attentif aussi. Si vous devez piocher, attendez-vous à voir ces chiffres revenir aux bouts.",
+          text: "Ça marche dans les deux sens. Hops en Difficile retient les chiffres sur lesquels **vous** n'avez pas pu jouer, et un adversaire humain attentif aussi. Si vous devez piocher, attendez-vous à voir ces chiffres revenir aux bouts.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Mais pas à l'aveugle. Jouer systématiquement le plus lourd perdait encore trois parties sur quatre contre Hop en Difficile. Si le domino lourd ne vous laisse rien à jouer au tour suivant, un plus léger qui vous garde de la souplesse est souvent meilleur.",
+          text: "Mais pas à l'aveugle. Jouer systématiquement le plus lourd perdait encore trois parties sur quatre contre Hops en Difficile. Si le domino lourd ne vous laisse rien à jouer au tour suivant, un plus léger qui vous garde de la souplesse est souvent meilleur.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Jeu avec pioche** : finir le premier décide de la plupart des manches. La souplesse et la lecture des pioches comptent le plus, car un joueur qui doit piocher ramasse des dominos et des points en plus.",
-            "**Jeu bloqué** : la plupart des manches finissent bloquées, donc **la main la plus légère gagne**. Se débarrasser des dominos lourds compte énormément : jouer le plus léger d'abord ne gagnait qu'environ 9 % des parties bloquées contre Hop en Difficile, contre environ 56 % pour le plus lourd d'abord.",
+            "**Jeu bloqué** : la plupart des manches finissent bloquées, donc **la main la plus légère gagne**. Se débarrasser des dominos lourds compte énormément : jouer le plus léger d'abord ne gagnait qu'environ 9 % des parties bloquées contre Hops en Difficile, contre environ 56 % pour le plus lourd d'abord.",
           ],
         },
       ],
@@ -169,11 +169,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans [les dominos de GameLake](/fr/jeux/dominos/), touchez **Apprends-moi** à votre tour : Hop surligne un bon domino et dit pourquoi avec des mots simples. Il vous débarrasse d'un domino lourd, joue un double tant qu'il va encore, garde en bout un chiffre que vous avez en nombre, ou lui laisse un chiffre qu'il a montré ne pas avoir. Si aucun domino ne va, il vous dit de piocher ou de passer. Essayez de deviner son choix avant de toucher le bouton, et vous jouerez bientôt vous-même la stratégie à 59 %.",
+          text: "Dans [les dominos de GameLake](/fr/jeux/dominos/), touchez **Apprends-moi** à votre tour : Hops surligne un bon domino et dit pourquoi avec des mots simples. Il vous débarrasse d'un domino lourd, joue un double tant qu'il va encore, garde en bout un chiffre que vous avez en nombre, ou lui laisse un chiffre qu'il a montré ne pas avoir. Si aucun domino ne va, il vous dit de piocher ou de passer. Essayez de deviner son choix avant de toucher le bouton, et vous jouerez bientôt vous-même la stratégie à 59 %.",
         },
         {
           type: "p",
-          text: "Entraînez-vous d'abord en **Facile** : ce Hop-là joue son domino le plus léger, l'habitude perdante d'après notre tableau, et la partie se joue en 50 points. En **Moyen**, il prend les dominos lourds avec une part de hasard, et en **Difficile** il pèse tout. Passez de Pioche à Bloqué avec le bouton Règles.",
+          text: "Entraînez-vous d'abord en **Facile** : ce Hops-là joue son domino le plus léger, l'habitude perdante d'après notre tableau, et la partie se joue en 50 points. En **Moyen**, il prend les dominos lourds avec une part de hasard, et en **Difficile** il pèse tout. Passez de Pioche à Bloqué avec le bouton Règles.",
         },
       ],
     },

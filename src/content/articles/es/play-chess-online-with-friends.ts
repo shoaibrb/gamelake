@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
             "Elige **Jugar con un amigo**. GameLake abre una mesa privada y te muestra un enlace.",
             "Toca **Compartir** para mandarlo por WhatsApp o cualquier app de mensajes, o **Copiar enlace**. La vista previa dice algo como \"Comet562 te invitó a jugar a Ajedrez\".",
             "Tu amigo toca el enlace y llega directo a tu mesa, en el navegador de su celular o su computadora.",
-            "La partida empieza enseguida. Hop te dice con qué color juegas esta vez, y el tablero gira para que tus piezas siempre queden abajo.",
+            "La partida empieza enseguida. Hops te dice con qué color juegas esta vez, y el tablero gira para que tus piezas siempre queden abajo.",
           ],
         },
         {
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hop, la rana, ocupa el asiento. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
+          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hops, la rana, ocupa el asiento. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
         },
         {
           type: "tip",
@@ -106,11 +106,11 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Quién juega con blancas?",
-      "Los colores se alternan en cada partida. Hop te avisa al empezar si llevas blancas o negras, y las blancas siempre mueven primero.",
+      "Los colores se alternan en cada partida. Hops te avisa al empezar si llevas blancas o negras, y las blancas siempre mueven primero.",
     ],
     [
       "¿Puedo deshacer una jugada online?",
-      "No. Deshacer solo existe contra Hop en Fácil y Medio. Contra una persona, cada jugada cuenta.",
+      "No. Deshacer solo existe contra Hops en Fácil y Medio. Contra una persona, cada jugada cuenta.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

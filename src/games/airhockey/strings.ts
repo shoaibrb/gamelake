@@ -21,7 +21,7 @@ export type AirHockeyStrings = {
   bestShot: string;
   keys: string;
   keys2p: string;
-  /** Hop's lines: he plays against you, so he's glum when you score. */
+  /** Hops' lines: he plays against you, so he's glum when you score. */
   quips: {
     start: string[];
     youScore: string[];
@@ -47,9 +47,9 @@ export type AirHockeyStrings = {
 
 export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
   en: {
-    help: "Move the mouse to slide your lily pad. Hit the pearl into Hop's goal. First to 7 wins.",
+    help: "Move the mouse to slide your lily pad. Hit the pearl into Hops' goal. First to 7 wins.",
     helpTouch:
-      "Drag your lily pad on your half of the table. Hit the pearl into Hop's goal. First to 7 wins.",
+      "Drag your lily pad on your half of the table. Hit the pearl into Hops' goal. First to 7 wins.",
     help2p:
       "Player 1: mouse or W A S D. Player 2: arrow keys. First to 7 wins.",
     help2pTouch:
@@ -62,7 +62,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Resume",
     goal: "Goal!",
     you: "You",
-    hop: "Hop",
+    hop: "Hops",
     p1: "P1",
     p2: "P2",
     firstTo: (n) => `First to ${n}`,
@@ -81,7 +81,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Hey, that one was quick!",
         "Ribbit… you got me!",
       ],
-      hopScores: ["Goal for Hop!", "Hehe, right past you!", "Ribbit! Got one!"],
+      hopScores: ["Goal for Hops!", "Hehe, right past you!", "Ribbit! Got one!"],
       bigShot: ["Whoa, what a smash!", "That pearl is flying!"],
       save: ["Saved it!", "Not this time!"],
       matchPoint: "Match point for you!",
@@ -108,9 +108,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     },
   },
   es: {
-    help: "Mueve el ratón para deslizar tu nenúfar. Mete la perla en la portería de Hop. Gana quien llegue a 7.",
+    help: "Mueve el ratón para deslizar tu nenúfar. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
     helpTouch:
-      "Arrastra tu nenúfar por tu mitad de la mesa. Mete la perla en la portería de Hop. Gana quien llegue a 7.",
+      "Arrastra tu nenúfar por tu mitad de la mesa. Mete la perla en la portería de Hops. Gana quien llegue a 7.",
     help2p:
       "Jugador 1: ratón o W A S D. Jugador 2: flechas. Gana quien llegue a 7.",
     help2pTouch:
@@ -123,7 +123,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Seguir",
     goal: "¡Gol!",
     you: "Tú",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     firstTo: (n) => `Gana quien llegue a ${n}`,
@@ -143,7 +143,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Croac… ¡me pillaste!",
       ],
       hopScores: [
-        "¡Gol de Hop!",
+        "¡Gol de Hops!",
         "¡Jeje, te pasó por al lado!",
         "¡Croac! ¡Uno para mí!",
       ],
@@ -173,9 +173,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     },
   },
   pt: {
-    help: "Mova o mouse para deslizar sua vitória-régia. Acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence.",
+    help: "Mova o mouse para deslizar sua vitória-régia. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
     helpTouch:
-      "Arraste sua vitória-régia na sua metade da mesa. Acerte a pérola no gol do Hop. Quem fizer 7 primeiro vence.",
+      "Arraste sua vitória-régia na sua metade da mesa. Acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence.",
     help2p:
       "Jogador 1: mouse ou W A S D. Jogador 2: setas. Quem fizer 7 primeiro vence.",
     help2pTouch:
@@ -188,7 +188,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Continuar",
     goal: "Gol!",
     you: "Você",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     firstTo: (n) => `Quem fizer ${n} vence`,
@@ -207,7 +207,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Ei, essa foi rápida!",
         "Croac… você me pegou!",
       ],
-      hopScores: ["Gol do Hop!", "Hehe, passou direto!", "Croac! Marquei!"],
+      hopScores: ["Gol do Hops!", "Hehe, passou direto!", "Croac! Marquei!"],
       bigShot: ["Uau, que pancada!", "Essa pérola está voando!"],
       save: ["Defendi!", "Dessa vez não!"],
       matchPoint: "Match point para você!",
@@ -234,9 +234,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     },
   },
   tr: {
-    help: "Nilüferini kaydırmak için fareyi oynat. İnciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır.",
+    help: "Nilüferini kaydırmak için fareyi oynat. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
     helpTouch:
-      "Nilüferini masanın kendi yarında sürükle. İnciyi Hop'un kalesine at. 7'ye ilk ulaşan kazanır.",
+      "Nilüferini masanın kendi yarında sürükle. İnciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır.",
     help2p:
       "1. oyuncu: fare ya da W A S D. 2. oyuncu: ok tuşları. 7'ye ilk ulaşan kazanır.",
     help2pTouch:
@@ -249,7 +249,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Devam",
     goal: "Gol!",
     you: "Sen",
-    hop: "Hop",
+    hop: "Hops",
     p1: "O1",
     p2: "O2",
     firstTo: (n) => `${n}'ye ilk ulaşan kazanır`,
@@ -269,7 +269,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Vrak… yakaladın beni!",
       ],
       hopScores: [
-        "Hop'tan gol!",
+        "Hops'tan gol!",
         "Hehe, yanından geçti!",
         "Vrak! Bir tane benden!",
       ],
@@ -297,9 +297,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     },
   },
   fr: {
-    help: "Bougez la souris pour faire glisser votre nénuphar. Envoyez la perle dans le but de Hop. Le premier à 7 gagne.",
+    help: "Bougez la souris pour faire glisser votre nénuphar. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
     helpTouch:
-      "Faites glisser votre nénuphar sur votre moitié de table. Envoyez la perle dans le but de Hop. Le premier à 7 gagne.",
+      "Faites glisser votre nénuphar sur votre moitié de table. Envoyez la perle dans le but de Hops. Le premier à 7 gagne.",
     help2p:
       "Joueur 1 : souris ou Z Q S D / W A S D. Joueur 2 : flèches. Le premier à 7 gagne.",
     help2pTouch:
@@ -312,7 +312,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Reprendre",
     goal: "But !",
     you: "Vous",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     firstTo: (n) => `Le premier à ${n}`,
@@ -332,7 +332,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Croâ… vous m'avez eu !",
       ],
       hopScores: [
-        "But pour Hop !",
+        "But pour Hops !",
         "Hihi, juste à côté de vous !",
         "Croâ ! Un pour moi !",
       ],
@@ -362,9 +362,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     },
   },
   de: {
-    help: "Beweg die Maus, um dein Seerosenblatt zu schieben. Schieß die Perle in Hops Tor. Wer zuerst 7 hat, gewinnt.",
+    help: "Beweg die Maus, um dein Seerosenblatt zu schieben. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
     helpTouch:
-      "Zieh dein Seerosenblatt auf deiner Tischhälfte. Schieß die Perle in Hops Tor. Wer zuerst 7 hat, gewinnt.",
+      "Zieh dein Seerosenblatt auf deiner Tischhälfte. Schieß die Perle in Hops' Tor. Wer zuerst 7 hat, gewinnt.",
     help2p:
       "Spieler 1: Maus oder W A S D. Spieler 2: Pfeiltasten. Wer zuerst 7 hat, gewinnt.",
     help2pTouch:
@@ -377,7 +377,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
     resume: "Weiter",
     goal: "Tor!",
     you: "Du",
-    hop: "Hop",
+    hop: "Hops",
     p1: "S1",
     p2: "S2",
     firstTo: (n) => `Wer zuerst ${n} hat`,
@@ -397,7 +397,7 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Quak… erwischt!",
       ],
       hopScores: [
-        "Tor für Hop!",
+        "Tor für Hops!",
         "Hehe, knapp vorbei an dir!",
         "Quak! Einer für mich!",
       ],

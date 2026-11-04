@@ -229,7 +229,7 @@ export function Chess({ locale }: { locale: Locale }) {
     }
   };
 
-  // Hop plays black
+  // Hops plays black
   useEffect(() => {
     if (mode === "2p" || mode === "online" || state.turn !== "b" || over) return;
     setThinking(true);
@@ -345,7 +345,7 @@ export function Chess({ locale }: { locale: Locale }) {
     sfx.unflag();
   };
 
-  // "Teach me" (solo games against Hop only): the bot worker searches, Hop points at the move and says why.
+  // "Teach me" (solo games against Hops only): the bot worker searches, Hops points at the move and says why.
   const canTeach = !online && mode !== "2p" && myTurn && !promo;
   const showLesson = (l: Lesson | null) => {
     setTeaching(false);

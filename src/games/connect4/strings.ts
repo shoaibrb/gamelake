@@ -4,8 +4,8 @@ import type { LessonKind } from "./engine";
 /** 4 in a Row text beyond gameStrings: "Teach me". */
 export type C4Strings = {
   /**
-   * "Teach me": why Hop lights up that column (`col` is 1–7, `avoid` the column not to drop in).
-   * Hop is speaking, so "I" is Hop. Only shown when playing against Hop.
+   * "Teach me": why Hops lights up that column (`col` is 1–7, `avoid` the column not to drop in).
+   * Hops is speaking, so "I" is Hops. Only shown when playing against Hops.
    */
   teach: Record<LessonKind, (col: number, avoid: number) => string>;
 };

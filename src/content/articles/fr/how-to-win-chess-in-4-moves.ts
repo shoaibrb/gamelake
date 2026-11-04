@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Essayez le mat du berger contre Hop en Facile, puis voyez comment les bots Moyen et Difficile le punissent. L'annulation est disponible en Facile et en Moyen : vous pouvez revenir en arrière et tester aussi la défense.",
+          text: "Essayez le mat du berger contre Hops en Facile, puis voyez comment les bots Moyen et Difficile le punissent. L'annulation est disponible en Facile et en Moyen : vous pouvez revenir en arrière et tester aussi la défense.",
         },
       ],
     },

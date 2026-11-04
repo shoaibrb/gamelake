@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -261,7 +262,7 @@ export function Reversi({ locale }: { locale: Locale }) {
                   : v.loseBody,
           cells: [
             { label: mode === "2p" ? r.p1 : r.you, value: String(n[1]) },
-            { label: mode === "2p" ? r.p2 : "Hop", value: String(n[2]) },
+            { label: mode === "2p" ? r.p2 : "Hops", value: String(n[2]) },
             { label: v.wins, value: String(res.tally.w) },
           ],
           xp: res.xp,
@@ -434,7 +435,7 @@ export function Reversi({ locale }: { locale: Locale }) {
     else if (flipped.length >= 5) say("nervous", pick(r.quips.bigFlip));
   };
 
-  const foe = mode === "2p" ? r.foe2p : "Hop";
+  const foe = mode === "2p" ? r.foe2p : "Hops";
   const lessonText = (l: Lesson) => {
     const t = r.teach;
     switch (l.kind) {
@@ -578,6 +579,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           role="grid"
           aria-label="Reversi"
         >
+          <SponsorBoardMark locale={locale} size={0.4} opacity={0.16} />
           {shown.map((d, i) => {
             const legal = moves.has(i);
             const k = shownWave.order.indexOf(i);

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Hop la grenouille pilote un vaisseau nénuphar dans un ciel étoilé, les rochers sont de gentils blocs lavande, gris et sable, et les soucoupes ont de petits visages souriants. Les règles sont celles du classique d'arcade.",
+          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Hops la grenouille pilote un vaisseau nénuphar dans un ciel étoilé, les rochers sont de gentils blocs lavande, gris et sable, et les soucoupes ont de petits visages souriants. Les règles sont celles du classique d'arcade.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "Le ciel nocturne avec une bordure en pointillés. Le vaisseau de Hop est près du bord droit, tourné vers la droite ; une flèche sort par le bord droit et une autre entre par la gauche à la même hauteur. Un tir sorti par la droite va toucher un rocher moyen près du bord gauche.",
+          alt: "Le ciel nocturne avec une bordure en pointillés. Le vaisseau de Hops est près du bord droit, tourné vers la droite ; une flèche sort par le bord droit et une autre entre par la gauche à la même hauteur. Un tir sorti par la droite va toucher un rocher moyen près du bord gauche.",
           caption:
             "Sortez par un bord et vous revenez par le bord opposé. Les tirs aussi : le rocher de gauche peut être touché depuis la droite.",
         },
@@ -256,7 +256,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Activez **Apprends-moi** et le jeu ralentit un peu pendant que Hop vous guide : il entoure le rocher qui va vous atteindre, trace des pointillés jusqu'à l'endroit où votre tir le rencontrera et vous prévient quand vous volez trop vite. Les parties guidées sont de l'entraînement : elles ne comptent pas comme record. Pour aller plus loin que les règles, lisez [nos astuces pour un gros score](/fr/guides/astuces-jeu-asteroides/).",
+          text: "Activez **Apprends-moi** et le jeu ralentit un peu pendant que Hops vous guide : il entoure le rocher qui va vous atteindre, trace des pointillés jusqu'à l'endroit où votre tir le rencontrera et vous prévient quand vous volez trop vite. Les parties guidées sont de l'entraînement : elles ne comptent pas comme record. Pour aller plus loin que les règles, lisez [nos astuces pour un gros score](/fr/guides/astuces-jeu-asteroides/).",
         },
       ],
     },

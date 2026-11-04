@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   slug: "astuces-ping-pong",
   game: "pingpong",
   title: "Astuces de ping-pong : comment gagner plus de points",
-  seoTitle: "Astuces ping-pong : angles, effet et Hop | GameLake",
+  seoTitle: "Astuces ping-pong : angles, effet et Hops | GameLake",
   description:
     "Des astuces de ping-pong qui font gagner des points : frappez avec le bord de la raquette, jouez les bandes, donnez de l'effet et revenez au centre.",
   published: "2026-11-01",
@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "C'est exactement ce que fait Hop en Difficile : il prend la balle exprès en dehors du centre pour qu'elle parte loin de votre raquette. Regardez de quel côté il se penche et vous la verrez venir.",
+          text: "C'est exactement ce que fait Hops en Difficile : il prend la balle exprès en dehors du centre pour qu'elle parte loin de votre raquette. Regardez de quel côté il se penche et vous la verrez venir.",
         },
       ],
     },
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Activez **Apprends-moi** et Hop dessine tout le trajet pour vous, un point lumineux là où la balle va arriver et une raquette fantôme là où doit être la vôtre. Après quelques échanges, vous verrez les rebonds tout seul. Les parties guidées sont de l'entraînement : elles ne comptent pas comme victoires.",
+          text: "Activez **Apprends-moi** et Hops dessine tout le trajet pour vous, un point lumineux là où la balle va arriver et une raquette fantôme là où doit être la vôtre. Après quelques échanges, vous verrez les rebonds tout seul. Les parties guidées sont de l'entraînement : elles ne comptent pas comme victoires.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Après chaque coup, ramenez votre raquette vers le centre de votre bout de table. Du milieu, vous atteignez une balle envoyée d'un côté comme de l'autre ; depuis un coin, un seul bon angle vous bat. Hop le fait à tous les niveaux, et c'est pour ça qu'il est si dur à piéger avec un simple coup droit.",
+          text: "Après chaque coup, ramenez votre raquette vers le centre de votre bout de table. Du milieu, vous atteignez une balle envoyée d'un côté comme de l'autre ; depuis un coin, un seul bon angle vous bat. Hops le fait à tous les niveaux, et c'est pour ça qu'il est si dur à piéger avec un simple coup droit.",
         },
       ],
     },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Niveau", "Comment joue Hop"],
+          head: ["Niveau", "Comment joue Hops"],
           rows: [
             [
               "Facile",
@@ -158,14 +158,14 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Comment progresser vite au ping-pong ?",
-      "Frappez avec les bords de la raquette pour créer des angles, visez loin de l'adversaire et revenez au centre après chaque coup. S'entraîner contre un adversaire régulier, comme Hop en Facile ou en Moyen, installe vite ces habitudes.",
+      "Frappez avec les bords de la raquette pour créer des angles, visez loin de l'adversaire et revenez au centre après chaque coup. S'entraîner contre un adversaire régulier, comme Hops en Facile ou en Moyen, installe vite ces habitudes.",
     ],
     [
       "Comment donner de l'effet à une balle de ping-pong ?",
       "Au vrai tennis de table, on brosse la balle avec la raquette au lieu de la frapper à plat. Dans le jeu de GameLake, on bouge la raquette sur le côté au moment de la frappe ; plus le geste est rapide, plus la balle tourne.",
     ],
     [
-      "Comment battre Hop en Difficile ?",
+      "Comment battre Hops en Difficile ?",
       "Arrivez tôt sur la balle, envoyez-la du côté opposé à sa raquette avec le bord de la vôtre, et servez-vous des rebonds sur les bandes et de l'effet pour qu'il se trompe d'abord. Les longs échanges vont vite : bougez dès qu'il frappe.",
     ],
     [
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Les parties guidées comptent-elles ?",
-      "Non. Avec Apprends-moi, Hop vous montre où aller et le jeu ralentit un peu : ces parties sont de l'entraînement et ne comptent ni dans vos victoires ni au classement.",
+      "Non. Avec Apprends-moi, Hops vous montre où aller et le jeu ralentit un peu : ces parties sont de l'entraînement et ne comptent ni dans vos victoires ni au classement.",
     ],
   ],
   related: [

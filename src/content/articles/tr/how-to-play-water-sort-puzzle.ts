@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Par**, Hop'un en iyi yolundaki dökme sayısıdır. Üç yıldız için onu yakala; birkaç dökme fazlası hâlâ iki yıldız kazandırır.",
+            "**Par**, Hops'un en iyi yolundaki dökme sayısıdır. Üç yıldız için onu yakala; birkaç dökme fazlası hâlâ iki yıldız kazandırır.",
             "**Geri al** bir dökmeyi geri alır, **+ Kavanoz** fazladan bir boş kavanoz ekler, **Baştan başla** ise bölümü ve geri alma haklarını geri verir.",
             "**Öğret** bulunduğun yerden kazandıran bir yol bulur ve sıradaki dökmeyi açıklar; örneğin: \"Alttaki mavi suyu kurtarmak için boş kavanozu kullan: sarı suyu oraya dök.\" Kazandıran yol kalmadıysa bunu söyler.",
             "**Günlük** her oyuncu için aynı bulmacadır, böylece dökme sayılarını arkadaşlarınla karşılaştırabilirsin.",

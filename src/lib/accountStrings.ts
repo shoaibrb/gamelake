@@ -107,7 +107,7 @@ const en: AccountStrings = {
   recent: "Recent games",
   noGames: "No games yet.",
   playSomething: "Pick a game",
-  hats: "Hop's hats",
+  hats: "Hops' hats",
   usernameHint: "3–20 letters, numbers or _",
   passwordHint: "At least 8 characters",
 };
@@ -167,7 +167,7 @@ const es: AccountStrings = {
   recent: "Partidas recientes",
   noGames: "Aún no hay partidas.",
   playSomething: "Elige un juego",
-  hats: "Sombreros de Hop",
+  hats: "Sombreros de Hops",
   usernameHint: "3–20 letras, números o _",
   passwordHint: "Al menos 8 caracteres",
 };
@@ -227,7 +227,7 @@ const pt: AccountStrings = {
   recent: "Partidas recentes",
   noGames: "Nenhuma partida ainda.",
   playSomething: "Escolha um jogo",
-  hats: "Chapéus do Hop",
+  hats: "Chapéus do Hops",
   usernameHint: "3–20 letras, números ou _",
   passwordHint: "Pelo menos 8 caracteres",
 };
@@ -287,7 +287,7 @@ const tr: AccountStrings = {
   recent: "Son oyunlar",
   noGames: "Henüz oyun yok.",
   playSomething: "Bir oyun seç",
-  hats: "Hop'un şapkaları",
+  hats: "Hops'un şapkaları",
   usernameHint: "3–20 harf, rakam veya _",
   passwordHint: "En az 8 karakter",
 };
@@ -348,7 +348,7 @@ const fr: AccountStrings = {
   recent: "Parties récentes",
   noGames: "Aucune partie pour l'instant.",
   playSomething: "Choisir un jeu",
-  hats: "Chapeaux de Hop",
+  hats: "Chapeaux de Hops",
   usernameHint: "3–20 lettres, chiffres ou _",
   passwordHint: "Au moins 8 caractères",
 };
@@ -409,7 +409,7 @@ const de: AccountStrings = {
   recent: "Letzte Spiele",
   noGames: "Noch keine Spiele.",
   playSomething: "Spiel wählen",
-  hats: "Hops Hüte",
+  hats: "Hops' Hüte",
   usernameHint: "3–20 Buchstaben, Zahlen oder _",
   passwordHint: "Mindestens 8 Zeichen",
 };

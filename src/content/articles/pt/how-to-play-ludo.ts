@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Escolha **Fácil**, **Médio** ou **Difícil** para jogar contra um a três bots (o sapo Hop, o pato Pip e a tartaruga Shelly), ou **Amigos** para passar o aparelho entre dois a quatro jogadores. Toque no dado para jogar e toque numa peça brilhando para movê-la; se só houver um movimento possível, ele acontece sozinho. Ligue o **Me ensina** e o Hop aponta uma boa jogada a cada vez e diz por quê, por exemplo que ela chega em casa, captura ou tira uma peça do perigo.",
+          text: "Escolha **Fácil**, **Médio** ou **Difícil** para jogar contra um a três bots (o sapo Hops, o pato Pip e a tartaruga Shelly), ou **Amigos** para passar o aparelho entre dois a quatro jogadores. Toque no dado para jogar e toque numa peça brilhando para movê-la; se só houver um movimento possível, ele acontece sozinho. Ligue o **Me ensina** e o Hops aponta uma boa jogada a cada vez e diz por quê, por exemplo que ela chega em casa, captura ou tira uma peça do perigo.",
         },
       ],
     },

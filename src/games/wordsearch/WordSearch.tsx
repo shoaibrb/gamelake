@@ -3,6 +3,7 @@
 import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
+import { SponsorEndBrand } from "../shared/SponsorMark";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
@@ -153,7 +154,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
   const [combo, setCombo] = useState(1);
   const [hints, setHints] = useState(HINTS_PER_GAME);
   const [hintCell, setHintCell] = useState<number | null>(null);
-  /** "Teach me": the word Hop picked and how to spot it; goes when that word is found. */
+  /** "Teach me": the word Hops picked and how to spot it; goes when that word is found. */
   const [lesson, setLesson] = useState<(Lesson & { text: string }) | null>(null);
   const [justFound, setJustFound] = useState<number | null>(null);
   const [mood, setMood] = useState<Mood>("idle");
@@ -678,7 +679,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
     say("think", false, t.hintSay);
   };
 
-  // "Teach me" (solo only): Hop picks the word with the rarest letter and shows how to hunt for it.
+  // "Teach me" (solo only): Hops picks the word with the rarest letter and shows how to hunt for it.
   // Asking again on the same word adds which way it runs. Like a hint, it costs a few points.
   const useTeach = () => {
     if (status !== "playing" || race) return;
@@ -1039,6 +1040,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekRace(true)} />
+              <SponsorEndBrand locale={locale} />
             </div>
           </div>
         )}
@@ -1139,6 +1141,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
+              <SponsorEndBrand locale={locale} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>

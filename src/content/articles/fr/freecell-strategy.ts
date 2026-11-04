@@ -145,11 +145,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "h3",
-          text: "9. Annulez, et demandez à Hop",
+          text: "9. Annulez, et demandez à Hops",
         },
         {
           type: "p",
-          text: "Comme il n'y a pas de chance, Annuler est un outil d'apprentissage : quand un plan s'enlise, revenez au moment du choix et essayez l'autre branche. GameLake garde jusqu'à 60 coups. Avec **Apprends-moi**, Hop éclaire un bon coup et l'explique, par exemple quelle petite carte enfouie il dégage, en vérifiant avec un solveur que la donne peut encore être gagnée.",
+          text: "Comme il n'y a pas de chance, Annuler est un outil d'apprentissage : quand un plan s'enlise, revenez au moment du choix et essayez l'autre branche. GameLake garde jusqu'à 60 coups. Avec **Apprends-moi**, Hops éclaire un bon coup et l'explique, par exemple quelle petite carte enfouie il dégage, en vérifiant avec un solveur que la donne peut encore être gagnée.",
         },
       ],
     },

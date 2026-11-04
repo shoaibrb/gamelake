@@ -15,7 +15,7 @@ export type G2048Strings = {
   /** Race mode (online): both players get the same game for 3 minutes. */
   race: { intro: string; help: string };
   hop: { start: string; merge: string[]; big: (v: number) => string; tight: string };
-  /** "Teach me": the swipe Hop suggests (go = "Swipe left" etc.) and the corner idea behind it. */
+  /** "Teach me": the swipe Hops suggests (go = "Swipe left" etc.) and the corner idea behind it. */
   teach: {
     go: Record<"up" | "down" | "left" | "right", string>;
     /** The direction on its own, for "don't swipe …". */

@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Difícil de imaginar? Ligue o **Me ensina** e o Hop desenha tudo para você: onde a pérola vai cair, um tronco transparente mostrando onde pegá-la e a linha que ela vai seguir até o bloco que ele escolheu. Partidas com ajuda são treino e não contam no ranking.",
+          text: "Difícil de imaginar? Ligue o **Me ensina** e o Hops desenha tudo para você: onde a pérola vai cair, um tronco transparente mostrando onde pegá-la e a linha que ela vai seguir até o bloco que ele escolheu. Partidas com ajuda são treino e não contam no ranking.",
         },
       ],
     },

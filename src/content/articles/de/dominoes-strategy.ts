@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Um beim Domino öfter zu gewinnen, legst du **schwere Steine und Pasch-Steine früh**, behältst **verschiedene Zahlen** auf der Hand und lenkst die offenen Enden auf Zahlen, **die du hast und dein Gegner nicht**. Der größte Vorteil ist das Gedächtnis: Wenn ein Gegner zieht oder passt, hat er dir gerade zwei Zahlen verraten, die ihm fehlen. In unseren Simulationen des Domino mit Ziehen auf GameLake hob allein das die Match-Siege eines starken Spielers gegen Hop auf Schwer von 37 % auf 59 %.",
+    "Um beim Domino öfter zu gewinnen, legst du **schwere Steine und Pasch-Steine früh**, behältst **verschiedene Zahlen** auf der Hand und lenkst die offenen Enden auf Zahlen, **die du hast und dein Gegner nicht**. Der größte Vorteil ist das Gedächtnis: Wenn ein Gegner zieht oder passt, hat er dir gerade zwei Zahlen verraten, die ihm fehlen. In unseren Simulationen des Domino mit Ziehen auf GameLake hob allein das die Match-Siege eines starken Spielers gegen Hops auf Schwer von 37 % auf 59 %.",
   sections: [
     {
       heading: "Wie Runden wirklich gewonnen werden",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wir haben die Domino-Regeln von GameLake in einem Simulator nachgebaut und mit jeder von fünf einfachen Strategien 1.500 Matches bis 100 Punkte gegen Hop auf **Schwer** gespielt, der jeden Stein abwägt und sich merkt, wo du nicht legen konntest.",
+          text: "Wir haben die Domino-Regeln von GameLake in einem Simulator nachgebaut und mit jeder von fünf einfachen Strategien 1.500 Matches bis 100 Punkte gegen Hops auf **Schwer** gespielt, der jeden Stein abwägt und sich merkt, wo du nicht legen konntest.",
         },
         {
           type: "table",
-          head: ["Deine Strategie (mit Ziehen)", "Gewonnene Matches gegen Hop (Schwer)"],
+          head: ["Deine Strategie (mit Ziehen)", "Gewonnene Matches gegen Hops (Schwer)"],
           rows: [
             ["Immer den leichtesten Stein legen", "Etwa 10 %"],
             ["Immer den schwersten Stein legen", "Etwa 25 %"],
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           },
           alt: "Eine Domino-Kette: 2-3, der Pasch 3-3, 3-1 und 1-5, mit den offenen Enden 2 und 5. Darunter die Steine 3-5, 3-0, 3-4 und 3-6 auf der Hand; die 3-5 ist grün umrandet.",
           caption:
-            "Drei 3er liegen auf dem Tisch und die anderen vier hast du, also hat Hop keinen. Leg die 3-5 an die 5, und dieses Ende wird eine 3, die er nie bedienen kann.",
+            "Drei 3er liegen auf dem Tisch und die anderen vier hast du, also hat Hops keinen. Leg die 3-5 an die 5, und dieses Ende wird eine 3, die er nie bedienen kann.",
         },
         {
           type: "p",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Das gilt in beide Richtungen. Hop auf Schwer merkt sich die Zahlen, bei denen **du** nicht legen konntest, und ein aufmerksamer menschlicher Gegner auch. Musst du ziehen, rechne damit, dass genau diese Zahlen immer wieder an den Enden auftauchen.",
+          text: "Das gilt in beide Richtungen. Hops auf Schwer merkt sich die Zahlen, bei denen **du** nicht legen konntest, und ein aufmerksamer menschlicher Gegner auch. Musst du ziehen, rechne damit, dass genau diese Zahlen immer wieder an den Enden auftauchen.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Mach es nur nicht blind. Reines Schwerster-zuerst verlor gegen Hop auf Schwer immer noch drei von vier Matches. Lässt dir der schwere Stein im nächsten Zug nichts zum Legen, ist ein leichterer, der dich flexibel hält, oft besser.",
+          text: "Mach es nur nicht blind. Reines Schwerster-zuerst verlor gegen Hops auf Schwer immer noch drei von vier Matches. Lässt dir der schwere Stein im nächsten Zug nichts zum Legen, ist ein leichterer, der dich flexibel hält, oft besser.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Domino mit Ziehen**: Wer zuerst Domino macht, entscheidet die meisten Runden. Flexibilität und das Lesen von Ziehen zählen am meisten, denn wer ziehen muss, sammelt zusätzliche Steine und Augen ein.",
-            "**Block-Domino**: Die meisten Runden enden blockiert, also **gewinnt die leichtere Hand**. Schwere Steine loszuwerden ist enorm wichtig: Leichtester-zuerst gewann nur etwa 9 % der Block-Matches gegen Hop auf Schwer, Schwerster-zuerst etwa 56 %.",
+            "**Block-Domino**: Die meisten Runden enden blockiert, also **gewinnt die leichtere Hand**. Schwere Steine loszuwerden ist enorm wichtig: Leichtester-zuerst gewann nur etwa 9 % der Block-Matches gegen Hops auf Schwer, Schwerster-zuerst etwa 56 %.",
           ],
         },
       ],
@@ -169,11 +169,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tippe beim [Domino auf GameLake](/de/spiele/domino-spiel/) in deinem Zug auf **Zeig's mir**, und Hop markiert einen guten Stein und sagt in einfachen Worten, warum: Er wird einen schweren Stein los, legt einen Pasch, solange er noch passt, hält eine Zahl am Ende, von der du viele hast, oder lässt ihm eine Zahl, von der er gezeigt hat, dass er sie nicht hat. Passt kein Stein, sagt er dir, dass du ziehen oder passen musst. Versuch, seine Wahl zu erraten, bevor du tippst, und bald spielst du selbst die 59-%-Strategie.",
+          text: "Tippe beim [Domino auf GameLake](/de/spiele/domino-spiel/) in deinem Zug auf **Zeig's mir**, und Hops markiert einen guten Stein und sagt in einfachen Worten, warum: Er wird einen schweren Stein los, legt einen Pasch, solange er noch passt, hält eine Zahl am Ende, von der du viele hast, oder lässt ihm eine Zahl, von der er gezeigt hat, dass er sie nicht hat. Passt kein Stein, sagt er dir, dass du ziehen oder passen musst. Versuch, seine Wahl zu erraten, bevor du tippst, und bald spielst du selbst die 59-%-Strategie.",
         },
         {
           type: "p",
-          text: "Übe zuerst auf **Leicht**: Dort legt Hop seinen leichtesten Stein, laut unserer Tabelle die verlierende Gewohnheit, und das Match geht nur bis 50 Punkte. Auf **Mittel** schnappt er sich mit etwas Zufall schwere Steine, und auf **Schwer** wägt er alles ab. Zwischen Ziehen und Block wechselst du mit dem Knopf Regeln.",
+          text: "Übe zuerst auf **Leicht**: Dort legt Hops seinen leichtesten Stein, laut unserer Tabelle die verlierende Gewohnheit, und das Match geht nur bis 50 Punkte. Auf **Mittel** schnappt er sich mit etwas Zufall schwere Steine, und auf **Schwer** wägt er alles ab. Zwischen Ziehen und Block wechselst du mit dem Knopf Regeln.",
         },
       ],
     },

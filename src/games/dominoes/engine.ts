@@ -1,4 +1,4 @@
-/* Draw / Block dominoes with a double-six set: two players, you (0) and Hop (1). */
+/* Draw / Block dominoes with a double-six set: two players, you (0) and Hops (1). */
 
 export type Level = "easy" | "medium" | "hard";
 export type Side = "L" | "R" | "C";
@@ -29,7 +29,7 @@ export type State = {
   /** What each player is publicly known to lack: bitmask of numbers, and the ends when they had to draw / pass. */
   lack: [number, number];
   lackEnds: [[number, number] | null, [number, number] | null];
-  /** Tiles drawn this turn (for Hop's quips). */
+  /** Tiles drawn this turn (for Hops' quips). */
   drew: number;
   over: Result | null;
 };

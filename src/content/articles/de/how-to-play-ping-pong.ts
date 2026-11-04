@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Wer in einem Satz zuerst Rückschläger war, schlägt im nächsten zuerst auf. Auf GameLake schlägst du im ersten Spiel gegen Hop zuerst auf, in der Revanche schlägt er zuerst auf, und dieselbe Zwei-und-zwei-Regel mit einzelnen Aufschlägen ab 10:10 ist eingebaut.",
+          text: "Wer in einem Satz zuerst Rückschläger war, schlägt im nächsten zuerst auf. Auf GameLake schlägst du im ersten Spiel gegen Hops zuerst auf, in der Revanche schlägt er zuerst auf, und dieselbe Zwei-und-zwei-Regel mit einzelnen Aufschlägen ab 10:10 ist eingebaut.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Onlinespiel behält die Teile von Ping Pong, die auf dem Bildschirm Spaß machen. Du und Hop, der Frosch, steht euch an einem Tisch gegenüber, der auf dem See schwimmt. Du schiebst deinen Schläger an deinem Ende entlang; der Ball kommt ohne Aufspringen auf dem Tisch zu dir, und wenn er an einem Schläger vorbeikommt, bekommt der andere Spieler den Punkt. Bis 11, mit 2 Punkten Vorsprung, und der Aufschlag wechselt alle zwei Punkte.",
+          text: "Das Onlinespiel behält die Teile von Ping Pong, die auf dem Bildschirm Spaß machen. Du und Hops, der Frosch, steht euch an einem Tisch gegenüber, der auf dem See schwimmt. Du schiebst deinen Schläger an deinem Ende entlang; der Ball kommt ohne Aufspringen auf dem Tisch zu dir, und wenn er an einem Schläger vorbeikommt, bekommt der andere Spieler den Punkt. Bis 11, mit 2 Punkten Vorsprung, und der Aufschlag wechselt alle zwei Punkte.",
         },
         {
           type: "diagram",
@@ -144,12 +144,12 @@ const article: TranslatedArticle = {
             "**Winkel**: Die Stelle, an der der Ball deinen Schläger trifft, bestimmt seine Richtung, ganz am Rand bis zu etwa 54 Grad von der Geraden.",
             "**Effet**: Beweg deinen Schläger beim Schlag seitlich, und der Ball fliegt eine Kurve.",
             "**Tempo**: Jeder Schlag in einem Ballwechsel macht den Ball etwas schneller, bis ein langer Ballwechsel richtig flott ist.",
-            "**Modi**: Leicht, Mittel oder Schwer gegen Hop, 2 Spieler an einem Handy (untere und obere Hälfte) oder an der Tastatur (W/S und die Pfeiltasten) oder Online in Echtzeit gegen einen Freund.",
+            "**Modi**: Leicht, Mittel oder Schwer gegen Hops, 2 Spieler an einem Handy (untere und obere Hälfte) oder an der Tastatur (W/S und die Pfeiltasten) oder Online in Echtzeit gegen einen Freund.",
           ],
         },
         {
           type: "p",
-          text: "Neu dabei? Schalte **Zeig's mir** ein, und Hop zeichnet ein, wo der Ball ankommt und wo dein Schläger hinmuss, mit einem Satz, der erklärt, warum. Spiele mit Hilfe sind Training und zählen nicht als Sieg. Wie du Hop auf Schwer schlägst, steht in unseren [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/).",
+          text: "Neu dabei? Schalte **Zeig's mir** ein, und Hops zeichnet ein, wo der Ball ankommt und wo dein Schläger hinmuss, mit einem Satz, der erklärt, warum. Spiele mit Hilfe sind Training und zählen nicht als Sieg. Wie du Hops auf Schwer schlägst, steht in unseren [Tischtennis-Tipps](/de/ratgeber/tischtennis-tipps/).",
         },
       ],
     },

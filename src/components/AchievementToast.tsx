@@ -13,7 +13,7 @@ const View = lazy<ComponentType<ViewProps>>(() =>
 );
 
 /**
- * "Achievement unlocked!" with Hop cheering. Fixed-position (no layout shift),
+ * "Achievement unlocked!" with Hops cheering. Fixed-position (no layout shift),
  * one at a time, announced politely to screen readers. Only a tiny listener
  * ships with every page; the toast itself loads when something unlocks.
  */

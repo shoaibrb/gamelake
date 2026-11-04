@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Regel", "Die leichteste Hand bekommt …", "Beispiel: du 8, Hop 19"],
+          head: ["Regel", "Die leichteste Hand bekommt …", "Beispiel: du 8, Hops 19"],
           rows: [
             [
               "**Alle anderen Hände**",
@@ -93,13 +93,13 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Runde", "Was passierte", "Du", "Hop"],
+          head: ["Runde", "Was passierte", "Du", "Hops"],
           rows: [
-            ["1", "Du machst Domino; Hop hat 14", "14", "0"],
-            ["2", "Hop macht Domino; du hast 9", "14", "9"],
-            ["3", "Blockiert: du 12, Hop 21", "35", "9"],
-            ["4", "Hop macht Domino; du hast 23", "35", "32"],
-            ["5", "Du machst Domino; Hop hat 17", "**52**", "32"],
+            ["1", "Du machst Domino; Hops hat 14", "14", "0"],
+            ["2", "Hops macht Domino; du hast 9", "14", "9"],
+            ["3", "Blockiert: du 12, Hops 21", "35", "9"],
+            ["4", "Hops macht Domino; du hast 23", "35", "32"],
+            ["5", "Du machst Domino; Hops hat 17", "**52**", "32"],
           ],
           caption:
             "Laufende Summen nach jeder Runde. In Runde 5 kommst du über 50 und gewinnst das Match.",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Machst du zuerst Domino, bekommst du die Augen auf Hops Hand.",
+            "Machst du zuerst Domino, bekommst du die Augen auf Hops' Hand.",
             "In einer blockierten Runde gewinnt die leichtere Hand und bekommt **alle** Augen der anderen Hand. Bei Gleichstand gibt es keine Punkte.",
             "Kein Runden: Jedes Auge zählt.",
             "Auf Mittel und Schwer geht das Match bis **100**, auf Leicht bis **50**. Die Anzeige zeigt beide Stände und das Ziel.",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Du willst, dass die Punkte bei dir landen? Unsere [Domino Strategie](/de/ratgeber/domino-strategie/) zeigt, wie du deine Hand leicht hältst und Hop auf den schweren Steinen sitzen lässt.",
+          text: "Du willst, dass die Punkte bei dir landen? Unsere [Domino Strategie](/de/ratgeber/domino-strategie/) zeigt, wie du deine Hand leicht hältst und Hops auf den schweren Steinen sitzen lässt.",
         },
       ],
     },

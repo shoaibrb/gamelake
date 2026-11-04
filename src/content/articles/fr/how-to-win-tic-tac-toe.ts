@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "C'est quand même un excellent entraînement. Jouer contre un adversaire parfait vous apprend les réponses sûres jusqu'à ce qu'elles deviennent automatiques, et ce sont les mêmes qui vous évitent de perdre contre des humains. Sur GameLake, Hop la grenouille joue parfaitement en **Difficile** : y arracher un nul est donc un bon résultat. En **Facile** et **Moyen**, il commet de vraies erreurs : c'est là qu'il faut s'entraîner aux fourchettes vues plus haut.",
+          text: "C'est quand même un excellent entraînement. Jouer contre un adversaire parfait vous apprend les réponses sûres jusqu'à ce qu'elles deviennent automatiques, et ce sont les mêmes qui vous évitent de perdre contre des humains. Sur GameLake, Hops la grenouille joue parfaitement en **Difficile** : y arracher un nul est donc un bon résultat. En **Facile** et **Moyen**, il commet de vraies erreurs : c'est là qu'il faut s'entraîner aux fourchettes vues plus haut.",
         },
       ],
     },

@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El Reversi (que también se vende con la marca Othello) se juega en un tablero de 8×8 que empieza con cuatro fichas en el centro, dos de cada color. En GameLake tú juegas con los nenúfares verdes y empiezas; Hop juega con las flores de loto rosas.",
+          text: "El Reversi (que también se vende con la marca Othello) se juega en un tablero de 8×8 que empieza con cuatro fichas en el centro, dos de cada color. En GameLake tú juegas con los nenúfares verdes y empiezas; Hops juega con las flores de loto rosas.",
         },
         {
           type: "ul",
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Juega contra Hop en **Fácil**, **Medio** o **Difícil**, o contra un amigo en la misma pantalla. En Fácil solo mira una jugada por delante y regala esquinas a menudo, así que es un buen sitio para practicar cómo tomarlas. En Medio mira dos jugadas por delante, y en Difícil cinco, y juega a la perfección las últimas diez casillas.",
+          text: "Juega contra Hops en **Fácil**, **Medio** o **Difícil**, o contra un amigo en la misma pantalla. En Fácil solo mira una jugada por delante y regala esquinas a menudo, así que es un buen sitio para practicar cómo tomarlas. En Medio mira dos jugadas por delante, y en Difícil cinco, y juega a la perfección las últimas diez casillas.",
         },
         {
           type: "p",
-          text: "Pulsa **Enséñame** para pedir una pista cuando quieras. Hop rodea una jugada fuerte y te da el motivo más sencillo: tomar una esquina, bloquear una, evitar una casilla junto a una esquina vacía (aro naranja), dejar a tu rival con menos respuestas o, cerca del final, el margen exacto de victoria que ha calculado.",
+          text: "Pulsa **Enséñame** para pedir una pista cuando quieras. Hops rodea una jugada fuerte y te da el motivo más sencillo: tomar una esquina, bloquear una, evitar una casilla junto a una esquina vacía (aro naranja), dejar a tu rival con menos respuestas o, cerca del final, el margen exacto de victoria que ha calculado.",
         },
       ],
     },

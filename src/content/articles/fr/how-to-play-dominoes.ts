@@ -152,11 +152,11 @@ const article: TranslatedArticle = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Main de Hop : 11 + 4 + 2 = 17 points",
+            handLabel: "Main de Hops : 11 + 4 + 2 = 17 points",
           },
           alt: "Trois dominos restés dans une main : 6-5, 3-1 et 2-0, soit 17 points au total.",
           caption:
-            "Vous avez vidé votre main en premier et Hop reste avec ces trois dominos : vous marquez 17 points. L'essentiel vient du 6-5 dont il ne s'est jamais débarrassé.",
+            "Vous avez vidé votre main en premier et Hops reste avec ces trois dominos : vous marquez 17 points. L'essentiel vient du 6-5 dont il ne s'est jamais débarrassé.",
         },
         {
           type: "p",
@@ -169,16 +169,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Les dominos de GameLake](/fr/jeux/dominos/) se jouent à deux : vous contre Hop la grenouille. Chacun reçoit 7 dominos d'un jeu double-six et les 14 autres forment la pioche. Le plus gros double commence, ou le domino le plus lourd si aucun de vous n'a de double.",
+          text: "[Les dominos de GameLake](/fr/jeux/dominos/) se jouent à deux : vous contre Hops la grenouille. Chacun reçoit 7 dominos d'un jeu double-six et les 14 autres forment la pioche. Le plus gros double commence, ou le domino le plus lourd si aucun de vous n'a de double.",
         },
         {
           type: "ul",
           items: [
             "**Pioche ou Bloqué.** Les règles avec pioche sont activées par défaut. Touchez le bouton Règles pour passer en Bloqué : vous passez au lieu de piocher.",
-            "**Facile, Moyen ou Difficile.** Facile se joue en 50 points ; Moyen et Difficile en 100. En Difficile, Hop se souvient des chiffres sur lesquels vous n'avez pas pu jouer.",
+            "**Facile, Moyen ou Difficile.** Facile se joue en 50 points ; Moyen et Difficile en 100. En Difficile, Hops se souvient des chiffres sur lesquels vous n'avez pas pu jouer.",
             "**Poser un domino.** Les dominos jouables se soulèvent dans votre main. Touchez-en un ou faites-le glisser vers un bout ; s'il va aux deux bouts, touchez celui que vous voulez.",
-            "**Les points.** Videz votre main en premier et vous marquez les points de la main de Hop. Dans une manche bloquée, la main la plus légère gagne et marque les points de l'autre ; en cas d'égalité, personne ne marque.",
-            "**Apprends-moi.** Bloqué ? Touchez Apprends-moi : Hop surligne un bon domino et explique pourquoi, par exemple parce qu'il vous débarrasse d'un domino lourd ou qu'il lui laisse un chiffre qu'il ne peut pas assortir.",
+            "**Les points.** Videz votre main en premier et vous marquez les points de la main de Hops. Dans une manche bloquée, la main la plus légère gagne et marque les points de l'autre ; en cas d'égalité, personne ne marque.",
+            "**Apprends-moi.** Bloqué ? Touchez Apprends-moi : Hops surligne un bon domino et explique pourquoi, par exemple parce qu'il vous débarrasse d'un domino lourd ou qu'il lui laisse un chiffre qu'il ne peut pas assortir.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer aux dominos à 2 ?",
-      "Oui. À deux, c'est le jeu classique : 7 dominos chacun, 14 dans la pioche, partie en 100 points. Sur GameLake, vous pouvez jouer en tête-à-tête contre Hop la grenouille gratuitement.",
+      "Oui. À deux, c'est le jeu classique : 7 dominos chacun, 14 dans la pioche, partie en 100 points. Sur GameLake, vous pouvez jouer en tête-à-tête contre Hops la grenouille gratuitement.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

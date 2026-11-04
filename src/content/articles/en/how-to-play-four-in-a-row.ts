@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "You don't need a board at all to learn: [GameLake's 4 in a Row](/games/4-in-a-row/) uses the same 7×6 grid, with green discs for you and orange for Hop the frog or a friend.",
+          text: "You don't need a board at all to learn: [GameLake's 4 in a Row](/games/4-in-a-row/) uses the same 7×6 grid, with green discs for you and orange for Hops the frog or a friend.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Tap (or click) a column to drop your green disc. Play **Hop the frog** on Easy, Medium or Hard: Easy looks a couple of moves ahead, Medium four and Hard six, which makes Hard a real test. Choose **2 players** to play a friend on the same phone or computer, passing it between turns. It's free, runs in your browser and needs no download.",
+          text: "Tap (or click) a column to drop your green disc. Play **Hops the frog** on Easy, Medium or Hard: Easy looks a couple of moves ahead, Medium four and Hard six, which makes Hard a real test. Choose **2 players** to play a friend on the same phone or computer, passing it between turns. It's free, runs in your browser and needs no download.",
         },
       ],
     },
@@ -250,7 +250,7 @@ const article: Article = {
     ],
     [
       "Can you play Four in a Row with one player?",
-      "Yes. On GameLake you can play against Hop the frog on Easy, Medium or Hard, or choose 2 players for a game with a friend on one device.",
+      "Yes. On GameLake you can play against Hops the frog on Easy, Medium or Hard, or choose 2 players for a game with a friend on one device.",
     ],
   ],
   related: [

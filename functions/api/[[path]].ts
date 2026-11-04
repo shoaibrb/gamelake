@@ -11,7 +11,7 @@ import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
-import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
+import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -157,7 +157,7 @@ const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_ga
 type AdSettings = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
 const defaultAds = (): AdSettings => ({ enabled: false, client: "", slots: Object.fromEntries(AD_SLOTS.map((s) => [s, { on: false, id: "" }])) });
 
-/** Games whose leaderboard ranks by best score; the rest rank by wins against Hop. */
+/** Games whose leaderboard ranks by best score; the rest rank by wins against Hops. */
 const SCORE_GAMES = new Set([
   "minesweeper",
   "sudoku",
@@ -1335,12 +1335,12 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     return await save();
   }
 
-  // pictures for one game: card back ("back") or backdrop ("bg")
-  const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg)$/.exec(path);
+  // pictures for one game: card/tile back ("back"), backdrop ("bg") or logo ("logo")
+  const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg|logo)$/.exec(path);
   if (am) {
     const [, game, kind] = am;
-    const key = kind === "back" ? game : `bg:${game}`;
-    const map = kind === "back" ? v.backs : v.bgs;
+    const key = kind === "back" ? game : `${kind}:${game}`;
+    const map = kind === "back" ? v.backs : kind === "bg" ? v.bgs : v.logos;
     if (method === "PUT") {
       const img = await image();
       if (!img) return fail(400, "bad_image");
@@ -1375,7 +1375,7 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     const j = v.jigsaw.find((x) => x.id === jm[1]);
     if (!j) return fail(404, "not_found");
     if (method === "PATCH") {
-      const b = await body<{ title: string; url: string; on: boolean }>(req);
+      const b = await body<{ title: string; url: string; on: boolean; dates: string[] }>(req);
       if (b.title !== undefined) {
         const t = cleanLabel(b.title, 60);
         if (!t) return fail(400, "need_title");
@@ -1387,6 +1387,13 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
         j.url = u ?? "";
       }
       if (typeof b.on === "boolean") j.on = b.on;
+      if (b.dates !== undefined) {
+        const d = cleanDates(b.dates);
+        if (!d) return fail(400, "bad_dates");
+        // one sponsor puzzle per day: a date another puzzle already has moves to this one
+        for (const o of v.jigsaw) if (o !== j && o.dates) o.dates = o.dates.filter((x) => !d.includes(x));
+        j.dates = d;
+      }
       return await save();
     }
     if (method === "DELETE") {

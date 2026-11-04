@@ -214,7 +214,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "É novo no jogo? Toque em **Me ensina**. Toda vez que a pérola desce, o Hop desenha onde ela vai cair, um tronco transparente mostrando onde pegá-la e a linha que ela vai seguir até um bloco que ele escolheu, e explica tudo numa frase. A pérola fica um pouco mais lenta, e uma partida com ajuda conta como treino, então fica fora do ranking.",
+          text: "É novo no jogo? Toque em **Me ensina**. Toda vez que a pérola desce, o Hops desenha onde ela vai cair, um tronco transparente mostrando onde pegá-la e a linha que ela vai seguir até um bloco que ele escolheu, e explica tudo numa frase. A pérola fica um pouco mais lenta, e uma partida com ajuda conta como treino, então fica fora do ranking.",
         },
       ],
     },

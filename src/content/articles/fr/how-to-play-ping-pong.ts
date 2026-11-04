@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le joueur qui a reçu en premier dans une manche sert en premier dans la suivante. Sur GameLake, vous servez la première manche contre Hop, il sert en premier lors de la revanche, et la même règle des deux services, avec un seul service chacun à partir de 10–10, est intégrée au jeu.",
+          text: "Le joueur qui a reçu en premier dans une manche sert en premier dans la suivante. Sur GameLake, vous servez la première manche contre Hops, il sert en premier lors de la revanche, et la même règle des deux services, avec un seul service chacun à partir de 10–10, est intégrée au jeu.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le jeu en ligne garde ce qui rend le ping-pong amusant sur écran. Vous et Hop la grenouille vous faites face sur une table qui flotte sur le lac. Vous faites glisser votre raquette le long de votre bout de table ; la balle vient vers vous sans rebond sur la table, et si elle passe une raquette, l'autre joueur marque le point. Le premier à 11, avec deux points d'écart, et le service change tous les deux points.",
+          text: "Le jeu en ligne garde ce qui rend le ping-pong amusant sur écran. Vous et Hops la grenouille vous faites face sur une table qui flotte sur le lac. Vous faites glisser votre raquette le long de votre bout de table ; la balle vient vers vous sans rebond sur la table, et si elle passe une raquette, l'autre joueur marque le point. Le premier à 11, avec deux points d'écart, et le service change tous les deux points.",
         },
         {
           type: "diagram",
@@ -144,12 +144,12 @@ const article: TranslatedArticle = {
             "**Angle** : l'endroit où la balle touche votre raquette décide de sa direction, jusqu'à environ 54 degrés tout au bord.",
             "**Effet** : bougez la raquette sur le côté en frappant et la balle tourne en chemin.",
             "**Vitesse** : chaque coup d'un échange accélère un peu la balle, si bien qu'un long échange devient vraiment rapide.",
-            "**Modes** : Facile, Moyen ou Difficile contre Hop, 2 joueurs sur un téléphone (moitiés du haut et du bas) ou au clavier (W/S et les flèches), ou En ligne contre un ami en temps réel.",
+            "**Modes** : Facile, Moyen ou Difficile contre Hops, 2 joueurs sur un téléphone (moitiés du haut et du bas) ou au clavier (W/S et les flèches), ou En ligne contre un ami en temps réel.",
           ],
         },
         {
           type: "p",
-          text: "Vous débutez ? Activez **Apprends-moi** : Hop dessine où la balle va arriver et où placer votre raquette, avec une phrase pour expliquer. Les parties guidées sont de l'entraînement et ne comptent pas comme victoires. Pour battre Hop en Difficile, lisez nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/).",
+          text: "Vous débutez ? Activez **Apprends-moi** : Hops dessine où la balle va arriver et où placer votre raquette, avec une phrase pour expliquer. Les parties guidées sont de l'entraînement et ne comptent pas comme victoires. Pour battre Hops en Difficile, lisez nos [astuces de ping-pong](/fr/guides/astuces-ping-pong/).",
         },
       ],
     },

@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schiffe versenken ist der Klassiker, bei dem man Feld für Feld die Flotte des anderen sucht. Auf GameLake spielst du gegen Hop, den Frosch, oder an einem Online-Tisch gegen einen echten Menschen. So startest du eine Partie mit jemandem, den du kennst:",
+          text: "Schiffe versenken ist der Klassiker, bei dem man Feld für Feld die Flotte des anderen sucht. Auf GameLake spielst du gegen Hops, den Frosch, oder an einem Online-Tisch gegen einen echten Menschen. So startest du eine Partie mit jemandem, den du kennst:",
         },
         {
           type: "ol",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
             ["Zeit beim Schuss abgelaufen", "Die Partie geht an den anderen"],
             ["Verbindung weg", "30 Sekunden, um zurückzukommen"],
           ],
-          caption: "Am Online-Tisch gelten dieselben Regeln wie gegen Hop, nur mit Uhr.",
+          caption: "Am Online-Tisch gelten dieselben Regeln wie gegen Hops, nur mit Uhr.",
         },
       ],
     },
@@ -71,11 +71,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Gerade kein Freund da? Wähle **Schnelles Spiel**. GameLake bringt dich mit der nächsten Person zusammen, die eine Partie Schiffe versenken sucht. Kommt in **20 Sekunden** niemand, setzt sich Hop hin und du spielst gegen ihn. Du starrst also nie auf einen leeren See.",
+          text: "Gerade kein Freund da? Wähle **Schnelles Spiel**. GameLake bringt dich mit der nächsten Person zusammen, die eine Partie Schiffe versenken sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops hin und du spielst gegen ihn. Du starrst also nie auf einen leeren See.",
         },
         {
           type: "p",
-          text: "Siege gegen echte Menschen zählen im Tab **Online** der Bestenliste unter dem Spiel, für heute, diese Woche und insgesamt. Partien gegen Hop bleiben in den Listen Leicht, Mittel und Schwer.",
+          text: "Siege gegen echte Menschen zählen im Tab **Online** der Bestenliste unter dem Spiel, für heute, diese Woche und insgesamt. Partien gegen Hops bleiben in den Listen Leicht, Mittel und Schwer.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Stell jede Partie anders auf.** Ein Freund merkt sich, wo deine Boote letztes Mal lagen; Hop nicht.",
+            "**Stell jede Partie anders auf.** Ein Freund merkt sich, wo deine Boote letztes Mal lagen; Hops nicht.",
             "**Such im Schachbrettmuster.** Jedes Boot ist mindestens zwei Felder lang, jedes zweite Feld reicht also, um alle zu finden.",
             "**Nach einem Treffer rundherum schießen,** und der Linie folgen, sobald du zwei Treffer nebeneinander hast.",
             "**Lass das Wasser um versenkte Boote aus.** Boote berühren sich nie, diese Felder sind also immer leer.",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was passiert, wenn niemand kommt?",
-      "Der Tisch für einen Freund bleibt bis zu einer Stunde offen. Beim Schnellen Spiel setzt sich Hop, der Frosch, hin, wenn in 20 Sekunden niemand kommt.",
+      "Der Tisch für einen Freund bleibt bis zu einer Stunde offen. Beim Schnellen Spiel setzt sich Hops, der Frosch, hin, wenn in 20 Sekunden niemand kommt.",
     ],
     [
       "Können wir danach noch eine Runde spielen?",

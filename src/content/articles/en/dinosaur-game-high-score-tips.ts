@@ -143,7 +143,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            '**Teach me**: Hop rings the next obstacle and calls "jump" or "duck" just in time, with the reason. Following him for a few runs is the fastest way to learn the timing. Coached runs don\'t count for your best.',
+            '**Teach me**: Hops rings the next obstacle and calls "jump" or "duck" just in time, with the reason. Following him for a few runs is the fastest way to learn the timing. Coached runs don\'t count for your best.',
             "**Easy** gives you three hearts, so one mistake doesn't end the lesson.",
             "The **Daily** is the same course for everyone, all day: play it a few times and you'll learn its tricky spots.",
             "A **Race** puts you on the same course as another player at the same speed, so the one who makes fewer mistakes wins.",

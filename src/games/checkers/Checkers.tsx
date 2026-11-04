@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -335,7 +336,7 @@ export function Checkers({ locale }: { locale: Locale }) {
         if (id !== reqId.current) return;
         const n = make(state, m);
         if (online) {
-          // the table decides the result and Hop narrates the turns: just settle the board
+          // the table decides the result and Hops narrates the turns: just settle the board
           setState(n);
           setView({ b: n.b, ids: vi });
           setLast(m);
@@ -386,7 +387,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     );
   };
 
-  // Hop plays wood (the top side)
+  // Hops plays wood (the top side)
   useEffect(() => {
     if (mode === "2p" || mode === "online" || state.turn !== -1 || over || busy) return;
     setThinking(true);
@@ -695,6 +696,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           setDrag(null);
         }}
       >
+        <SponsorBoardMark locale={locale} size={0.42} opacity={0.15} />
         {Array.from({ length: 64 }, (_, d) => {
           const i = disp(d);
           if (!isDark(i))
@@ -775,7 +777,7 @@ export function Checkers({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------------- Pieces: green lily pads (you) and dark wood discs (Hop) ---------------- */
+/* ---------------- Pieces: green lily pads (you) and dark wood discs (Hops) ---------------- */
 
 function Disc({ v, seed }: { v: number; seed: number }) {
   const king = isKing(v);

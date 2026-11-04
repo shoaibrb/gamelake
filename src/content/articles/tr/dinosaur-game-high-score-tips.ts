@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            '**Öğret**: Hop sıradaki engeli halkayla işaretler ve tam zamanında, nedenini de söyleyerek "zıpla" ya da "eğil" diye bağırır. Birkaç koşu onu izlemek, zamanlamayı öğrenmenin en hızlı yoludur. Yardımlı koşular rekora sayılmaz.',
+            '**Öğret**: Hops sıradaki engeli halkayla işaretler ve tam zamanında, nedenini de söyleyerek "zıpla" ya da "eğil" diye bağırır. Birkaç koşu onu izlemek, zamanlamayı öğrenmenin en hızlı yoludur. Yardımlı koşular rekora sayılmaz.',
             "**Kolay** sana üç kalp verir, yani tek bir hata dersi bitirmez.",
             "**Günlük**, bütün gün herkes için aynı parkurdur: birkaç kez oyna, zor yerlerini öğrenirsin.",
             "**Yarış** seni başka bir oyuncuyla aynı hızda aynı parkura koyar, yani daha az hata yapan kazanır.",

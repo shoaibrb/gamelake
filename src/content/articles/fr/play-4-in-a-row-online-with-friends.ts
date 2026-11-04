@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le 4 en ligne, c'est le jeu de jetons qu'on fait tomber dans une grille, celui que beaucoup connaissent en France sous le nom de Puissance 4. Sur GameLake, vous pouvez y jouer contre Hop la grenouille, à deux sur le même écran, ou contre un ami qui se trouve ailleurs, à une table en ligne :",
+          text: "Le 4 en ligne, c'est le jeu de jetons qu'on fait tomber dans une grille, celui que beaucoup connaissent en France sous le nom de Puissance 4. Sur GameLake, vous pouvez y jouer contre Hops la grenouille, à deux sur le même écran, ou contre un ami qui se trouve ailleurs, à une table en ligne :",
         },
         {
           type: "ol",
@@ -51,11 +51,11 @@ const article: TranslatedArticle = {
             ["Après la partie", "Les deux touchent Revanche ; la table garde le score"],
             ["Classement", "Les victoires contre de vraies personnes vont dans l'onglet En ligne"],
           ],
-          caption: "Les règles sont exactement les mêmes que contre Hop ; seul le chrono est nouveau.",
+          caption: "Les règles sont exactement les mêmes que contre Hops ; seul le chrono est nouveau.",
         },
         {
           type: "p",
-          text: "Pas d'ami disponible ? Choisissez **Partie rapide** : GameLake vous associe à la prochaine personne qui cherche une partie. Si personne n'arrive en **20 secondes**, Hop prend la place pour que vous puissiez quand même jouer.",
+          text: "Pas d'ami disponible ? Choisissez **Partie rapide** : GameLake vous associe à la prochaine personne qui cherche une partie. Si personne n'arrive en **20 secondes**, Hops prend la place pour que vous puissiez quand même jouer.",
         },
       ],
     },
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer contre un inconnu ?",
-      "Oui. Choisissez Partie rapide pour affronter la prochaine personne qui cherche une partie. Si personne n'arrive en 20 secondes, Hop la grenouille joue contre vous.",
+      "Oui. Choisissez Partie rapide pour affronter la prochaine personne qui cherche une partie. Si personne n'arrive en 20 secondes, Hops la grenouille joue contre vous.",
     ],
     [
       "Qui commence en ligne ?",

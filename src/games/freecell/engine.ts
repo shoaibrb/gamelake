@@ -380,7 +380,7 @@ export type Plan = { keys: string[]; moves: Move[] };
 
 /**
  * The move "Teach me" shows. A card that can go home goes first (as long as the
- * deal stays winnable). Otherwise Hop follows a winning line found by the solver,
+ * deal stays winnable). Otherwise Hops follows a winning line found by the solver,
  * kept in `cache` between lessons so the player always makes progress; it is
  * worked out again only after a card goes home or the player tries something else.
  */

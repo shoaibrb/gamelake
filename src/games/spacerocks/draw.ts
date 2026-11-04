@@ -362,7 +362,7 @@ function drawShipLake(
     ctx.lineTo(R * 0.82, R * 0.3);
     ctx.closePath();
     ctx.fill();
-    // Hop, seen from above, looking ahead
+    // Hops, seen from above, looking ahead
     ctx.fillStyle = "#2F8F3A";
     ctx.beginPath();
     ctx.ellipse(-R * 0.05, R * 0.05, R * 0.5, R * 0.42, 0, 0, TAU);

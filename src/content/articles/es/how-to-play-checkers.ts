@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con los nenúfares verdes y Hop, la rana, con los discos de madera oscura, y las fichas se colocan en las casillas de agua.",
+          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con los nenúfares verdes y Hops, la rana, con los discos de madera oscura, y las fichas se colocan en las casillas de agua.",
         },
         {
           type: "p",
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La forma más rápida de aprender es jugar unas cuantas partidas. En GameLake, el nivel **Fácil** de Hop comete errores a propósito, el juego te muestra todos los movimientos legales al tocar una ficha, las fichas que tienen que comer llevan un aro naranja discontinuo y **Enséñame** te marca una buena jugada y te explica por qué con palabras sencillas. Cuando quieras empezar a ganar, lee [cómo ganar a las damas](/es/guias/como-ganar-damas/).",
+          text: "La forma más rápida de aprender es jugar unas cuantas partidas. En GameLake, el nivel **Fácil** de Hops comete errores a propósito, el juego te muestra todos los movimientos legales al tocar una ficha, las fichas que tienen que comer llevan un aro naranja discontinuo y **Enséñame** te marca una buena jugada y te explica por qué con palabras sencillas. Cuando quieras empezar a ganar, lee [cómo ganar a las damas](/es/guias/como-ganar-damas/).",
         },
       ],
     },

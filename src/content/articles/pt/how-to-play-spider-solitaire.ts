@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake, toque numa carta para mandá-la ao melhor lugar (primeiro uma carta do mesmo naipe), ou arraste. No **Me ensina**, o Hop destaca uma boa jogada e diz por quê, por exemplo que ela vira uma carta escondida ou esvazia uma coluna. Você também pode ligar o Visual clássico para ter uma mesa de feltro verde. Depois de aprender as regras, leia [como ganhar na Paciência Spider](/pt/guias/como-ganhar-na-paciencia-spider/) para vencer mais partidas.",
+          text: "No GameLake, toque numa carta para mandá-la ao melhor lugar (primeiro uma carta do mesmo naipe), ou arraste. No **Me ensina**, o Hops destaca uma boa jogada e diz por quê, por exemplo que ela vira uma carta escondida ou esvazia uma coluna. Você também pode ligar o Visual clássico para ter uma mesa de feltro verde. Depois de aprender as regras, leia [como ganhar na Paciência Spider](/pt/guias/como-ganhar-na-paciencia-spider/) para vencer mais partidas.",
         },
       ],
     },

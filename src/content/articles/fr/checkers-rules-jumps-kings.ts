@@ -208,7 +208,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake suit les règles officielles des dames anglaises (américaines) : les mêmes réflexes marcheront contre Hop et dans n'importe quelle partie de club ou de tournoi de cette variante.",
+          text: "GameLake suit les règles officielles des dames anglaises (américaines) : les mêmes réflexes marcheront contre Hops et dans n'importe quelle partie de club ou de tournoi de cette variante.",
         },
       ],
     },

@@ -138,7 +138,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Some courses give a prize for an ace on the last hole. On GameLake a hole in one earns the most points of any score, Hop throws fireworks, and it shows as a gold box on your scorecard.",
+          text: "Some courses give a prize for an ace on the last hole. On GameLake a hole in one earns the most points of any score, Hops throws fireworks, and it shows as a gold box on your scorecard.",
         },
       ],
     },
@@ -157,7 +157,7 @@ const article: Article = {
             "**Daily:** a new nine-hole course every day, the same for everyone, with three easy, three medium and three hard holes.",
             "**2–4 players:** pass one phone around. Each player putts out the hole in turn, and the shared scorecard keeps everyone's strokes.",
             "**Race:** play the same nine holes as someone online at the same time. Fewest strokes wins; finishing more holes beats finishing fewer.",
-            "**Teach me:** Hop draws a good line and power for your next putt and explains why it works.",
+            "**Teach me:** Hops draws a good line and power for your next putt and explains why it works.",
           ],
         },
         {

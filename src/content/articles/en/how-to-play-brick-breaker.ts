@@ -213,7 +213,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "New to the game? Press **Teach me**. Each time the pearl falls, Hop draws where it will come down, a faint log showing where to catch it, and the line it will then take to a brick he picked, and says it in one sentence. The pearl moves a little slower, and a coached run counts as practice, so it stays off the leaderboard.",
+          text: "New to the game? Press **Teach me**. Each time the pearl falls, Hops draws where it will come down, a faint log showing where to catch it, and the line it will then take to a brick he picked, and says it in one sentence. The pearl moves a little slower, and a coached run counts as practice, so it stays off the leaderboard.",
         },
       ],
     },

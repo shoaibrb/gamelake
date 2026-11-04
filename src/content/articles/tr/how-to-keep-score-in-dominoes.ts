@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Kural", "En hafif el alır…", "Örnek: sen 8, Hop 19"],
+          head: ["Kural", "En hafif el alır…", "Örnek: sen 8, Hops 19"],
           rows: [
             [
               "**Diğer bütün elleri**",
@@ -93,13 +93,13 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["El", "Ne oldu", "Sen", "Hop"],
+          head: ["El", "Ne oldu", "Sen", "Hops"],
           rows: [
-            ["1", "Sen bitirdin; Hop'ta 14 kaldı", "14", "0"],
-            ["2", "Hop bitirdi; sende 9 kaldı", "14", "9"],
-            ["3", "Kilitlendi: sen 12, Hop 21", "35", "9"],
-            ["4", "Hop bitirdi; sende 23 kaldı", "35", "32"],
-            ["5", "Sen bitirdin; Hop'ta 17 kaldı", "**52**", "32"],
+            ["1", "Sen bitirdin; Hops'ta 14 kaldı", "14", "0"],
+            ["2", "Hops bitirdi; sende 9 kaldı", "14", "9"],
+            ["3", "Kilitlendi: sen 12, Hops 21", "35", "9"],
+            ["4", "Hops bitirdi; sende 23 kaldı", "35", "32"],
+            ["5", "Sen bitirdin; Hops'ta 17 kaldı", "**52**", "32"],
           ],
           caption:
             "Her elden sonraki toplamlar. 5. elde 50'yi geçiyorsun ve maçı kazanıyorsun.",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Elini önce bitirirsen Hop'un elindeki noktaları alırsın.",
+            "Elini önce bitirirsen Hops'un elindeki noktaları alırsın.",
             "Kilitlenen elde hafif olan el kazanır ve diğer elin noktalarının **hepsini** alır. Eşit eller puan almaz.",
             "Yuvarlama yok: her nokta sayılır.",
             "Maç Orta ve Zor'da **100**'e, Kolay'da **50**'ye kadar sürer. Puan tablosu iki toplamı da hedefle birlikte gösterir.",
@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O puanların senin tarafına yazılmasını mı istiyorsun? [Domino taktikleri](/tr/rehberler/domino-taktikleri/) rehberimiz elini nasıl hafif tutacağını ve ağır taşları Hop'un elinde nasıl bırakacağını gösteriyor.",
+          text: "O puanların senin tarafına yazılmasını mı istiyorsun? [Domino taktikleri](/tr/rehberler/domino-taktikleri/) rehberimiz elini nasıl hafif tutacağını ve ağır taşları Hops'un elinde nasıl bırakacağını gösteriyor.",
         },
       ],
     },

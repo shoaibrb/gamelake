@@ -171,7 +171,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Turn on **Teach me** to practise with Hop: he points at the next hole a mole will pop out of before it happens, warns you when the turtle appears, and slows the round down a little. Coached rounds don't count for your best score, so you can experiment freely. When you're ready, the **Daily** gives everyone the same moles in the same holes, which makes it the fairest way to compare scores with friends, and the **Race** tab lets you play the same round against someone else at the same time and watch each other's score live.",
+          text: "Turn on **Teach me** to practise with Hops: he points at the next hole a mole will pop out of before it happens, warns you when the turtle appears, and slows the round down a little. Coached rounds don't count for your best score, so you can experiment freely. When you're ready, the **Daily** gives everyone the same moles in the same holes, which makes it the fairest way to compare scores with friends, and the **Race** tab lets you play the same round against someone else at the same time and watch each other's score live.",
         },
         {
           type: "p",

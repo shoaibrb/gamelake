@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bataille navale, c'est le grand classique où l'on coule les navires de l'autre case par case. Sur GameLake, vous pouvez y jouer contre Hop la grenouille, ou contre une vraie personne à une table en ligne. Voici comment lancer une partie avec quelqu'un que vous connaissez :",
+          text: "La bataille navale, c'est le grand classique où l'on coule les navires de l'autre case par case. Sur GameLake, vous pouvez y jouer contre Hops la grenouille, ou contre une vraie personne à une table en ligne. Voici comment lancer une partie avec quelqu'un que vous connaissez :",
         },
         {
           type: "ol",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
             ["Temps écoulé sur un tir", "La partie revient à l'autre joueur"],
             ["Connexion perdue", "30 secondes pour revenir"],
           ],
-          caption: "La table en ligne suit les mêmes règles que la partie contre Hop, avec un chrono en plus.",
+          caption: "La table en ligne suit les mêmes règles que la partie contre Hops, avec un chrono en plus.",
         },
       ],
     },
@@ -71,11 +71,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Pas d'ami sous la main ? Choisissez **Partie rapide**. GameLake vous associe à la prochaine personne qui cherche une partie de bataille navale. Si personne n'arrive en **20 secondes**, Hop prend la place et vous jouez contre lui : vous ne restez jamais devant un lac vide.",
+          text: "Pas d'ami sous la main ? Choisissez **Partie rapide**. GameLake vous associe à la prochaine personne qui cherche une partie de bataille navale. Si personne n'arrive en **20 secondes**, Hops prend la place et vous jouez contre lui : vous ne restez jamais devant un lac vide.",
         },
         {
           type: "p",
-          text: "Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous le jeu, pour aujourd'hui, la semaine et depuis toujours. Les parties contre Hop restent dans les classements Facile, Moyen et Difficile.",
+          text: "Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous le jeu, pour aujourd'hui, la semaine et depuis toujours. Les parties contre Hops restent dans les classements Facile, Moyen et Difficile.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Changez de disposition à chaque partie.** Un ami se souvient de l'endroit où étaient vos bateaux la dernière fois ; Hop, non.",
+            "**Changez de disposition à chaque partie.** Un ami se souvient de l'endroit où étaient vos bateaux la dernière fois ; Hops, non.",
             "**Cherchez en damier.** Chaque bateau fait au moins deux cases : en visant une case sur deux, vous les trouvez tous.",
             "**Après une touche, tirez autour,** puis suivez la ligne dès que vous avez deux touches alignées.",
             "**Ignorez l'eau autour d'un bateau coulé.** Les bateaux ne se touchent jamais, ces cases sont donc toujours vides.",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Que se passe-t-il si personne ne rejoint ma partie ?",
-      "La table d'un ami reste ouverte jusqu'à une heure. En Partie rapide, si personne n'arrive en 20 secondes, Hop la grenouille prend la place et vous jouez contre lui.",
+      "La table d'un ami reste ouverte jusqu'à une heure. En Partie rapide, si personne n'arrive en 20 secondes, Hops la grenouille prend la place et vous jouez contre lui.",
     ],
     [
       "Peut-on rejouer après une partie ?",

@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Par** ist die Zahl der Züge auf Hops bestem Weg. Schaffst du es damit, gibt es drei Sterne; ein paar Züge mehr bringen immer noch zwei.",
+            "**Par** ist die Zahl der Züge auf Hops' bestem Weg. Schaffst du es damit, gibt es drei Sterne; ein paar Züge mehr bringen immer noch zwei.",
             "**Zurück** nimmt einen Zug zurück, **+ Glas** fügt ein zusätzliches leeres Glas hinzu, und **Neustart** gibt dir das Level und dein Zurück wieder.",
             "**Zeig's mir** berechnet von deiner Stellung aus einen Weg zum Sieg und erklärt den nächsten Zug, zum Beispiel: „Nutz das leere Glas, um das Blau darunter freizulegen: Gieß das Gelb dort hinein.“ Gibt es keinen Weg zum Sieg mehr, sagt es dir das.",
             "Das **Tagesrätsel** ist für alle Spieler gleich, so kannst du deine Züge mit Freunden vergleichen.",

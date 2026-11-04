@@ -1,7 +1,7 @@
 import type { TipKind } from "./strings";
 import type { State } from "./engine";
 
-/** How far ahead (ms) Hop looks for the next mole to rise. */
+/** How far ahead (ms) Hops looks for the next mole to rise. */
 const LOOK_AHEAD = 1100;
 
 export type Tip = {
@@ -13,7 +13,7 @@ export type Tip = {
 };
 
 /**
- * Hop's coaching for the field at game time `t`: the mole to tap now (the golden one first, then
+ * Hops' coaching for the field at game time `t`: the mole to tap now (the golden one first, then
  * whichever will hide first), or the next hole a mole will rise from, and any turtle to leave alone.
  */
 export function coach(st: State, t: number): Tip | null {

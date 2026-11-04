@@ -17,7 +17,7 @@ const de: GuideSet = {
         "Starte mit einem Wort aus fünf verschiedenen, häufigen Buchstaben, zum Beispiel RATEN, ALTER oder RASEN.",
         "Probier beim zweiten Versuch neue Buchstaben, statt dunkle zu wiederholen.",
         "E, A, R, T und N kommen in den Lösungswörtern am häufigsten vor: finde sie früh.",
-        "Festgefahren? Tippe auf Zeig's mir (Leicht und Mittel): Hop erklärt, was du schon weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt.",
+        "Festgefahren? Tippe auf Zeig's mir (Leicht und Mittel): Hops erklärt, was du schon weißt, und schlägt ein Wort vor, das zu allen Hinweisen passt.",
       ],
       faq: [
         ["Ist das Spiel kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
@@ -28,24 +28,24 @@ const de: GuideSet = {
     },
     battleship: {
       intro:
-        "Schiffe versenken kostenlos online spielen, gegen Hop, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Schiffe versenken kostenlos online spielen, gegen Hops, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du und Hop versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
+        "Du und Hops versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
         "Tippe auf Boote mischen, bis dir die Aufstellung gefällt, und dann auf Schlacht starten.",
-        "Tippe auf ein Feld in Hops See, um zu schießen. Eine orange Markierung bedeutet Treffer, ein weißer Ring bedeutet Wasser.",
-        "Nach einem Treffer (oder wenn du ein Boot versenkst) darfst du gleich noch mal schießen. Nach einem Fehlschuss ist Hop dran und schießt auf deinen See.",
-        "Versenk alle Boote von Hop, bevor er deine versenkt, und du gewinnst. Leicht, Mittel und Schwer legen fest, wie geschickt Hop zielt.",
+        "Tippe auf ein Feld in Hops' See, um zu schießen. Eine orange Markierung bedeutet Treffer, ein weißer Ring bedeutet Wasser.",
+        "Nach einem Treffer (oder wenn du ein Boot versenkst) darfst du gleich noch mal schießen. Nach einem Fehlschuss ist Hops dran und schießt auf deinen See.",
+        "Versenk alle Boote von Hops, bevor er deine versenkt, und du gewinnst. Leicht, Mittel und Schwer legen fest, wie geschickt Hops zielt.",
       ],
       tips: [
         "Fang mit einem Schachbrettmuster an: Jedes Boot ist mindestens zwei Felder lang, also reicht es, auf jedes zweite Feld zu schießen, um alle zu finden.",
         "Schieß nach einem Treffer auf die vier Felder drumherum und folge der Linie, sobald du einen zweiten Treffer hast.",
         "Weil sich die Boote nie berühren, sind alle Felder rund um ein versenktes Boot leer. Verschwende dort keine Schüsse.",
         "Überleg dir gegen Ende, wo das größte Boot, das noch schwimmt, überhaupt hinpassen könnte, und ziel genau dorthin.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet: Ihr stellt eure Boote gleichzeitig auf und tippt auf Fertig!, danach hast du für jeden Schuss 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet: Ihr stellt eure Boote gleichzeitig auf und tippt auf Fertig!, danach hast du für jeden Schuss 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Ist Schiffe versenken kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
-        ["Wie schlau ist Hop?", "Auf Leicht schießt Hop zufällig, versenkt aber die Boote, die er trifft. Auf Mittel jagt er deine Boote nach einem Muster. Auf Schwer rechnet er aus, wo deine Boote am wahrscheinlichsten liegen."],
+        ["Wie schlau ist Hops?", "Auf Leicht schießt Hops zufällig, versenkt aber die Boote, die er trifft. Auf Mittel jagt er deine Boote nach einem Muster. Auf Schwer rechnet er aus, wo deine Boote am wahrscheinlichsten liegen."],
         ["Ist das der Klassiker, bei dem man Schiffe versenkt?", "Ja. Es ist das klassische Ratespiel zur See, nur auf einem friedlichen See mit Spielzeugbooten."],
         ["Kann ich Schiffe versenken online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
@@ -90,7 +90,7 @@ const de: GuideSet = {
         "Sind alle Blöcke einer Linie gezeichnet, kreuz den Rest an. Auto-✕ macht das für dich.",
         "Kreuz Felder an, die kein Block erreichen kann, und die Felder links und rechts von einem fertigen Block.",
         "Wechsle zwischen Zeilen und Spalten: Jedes gefüllte oder angekreuzte Feld verrät etwas über die andere Richtung.",
-        "Kommst du nicht weiter? Tippe auf „Zeig's mir“ und Hop zeigt dir das nächste Feld und den passenden Trick.",
+        "Kommst du nicht weiter? Tippe auf „Zeig's mir“ und Hops zeigt dir das nächste Feld und den passenden Trick.",
       ],
       faq: [
         ["Was ist ein Nonogramm?", "Ein Nonogramm ist ein Logikrätsel mit Bild. Die Zahlen an jeder Zeile und Spalte sagen, wie viele Felder am Stück gefüllt sind, und wer alle löst, bekommt ein Pixelbild. Es ist auch als Hanjie, Logical oder Picross bekannt."],
@@ -115,7 +115,7 @@ const de: GuideSet = {
         "Schau dir vor dem Legen alle drei Teile an und leg das größte zuerst, solange es noch passt.",
         "Bau an den Rändern und in den Ecken und lass keine einzelnen Löcher, die nur ein 1er-Block füllen könnte.",
         "Bereite zwei Linien vor, die zusammen verschwinden, statt eine nach der anderen abzuräumen.",
-        "Keine Idee? Tipp auf Zeig's mir, dann zeigt Hop dir eine gute Stelle und erklärt warum.",
+        "Keine Idee? Tipp auf Zeig's mir, dann zeigt Hops dir eine gute Stelle und erklärt warum.",
       ],
       faq: [
         ["Ist Block Puzzle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
@@ -156,7 +156,7 @@ const de: GuideSet = {
         "In den sieben Spalten legst du absteigend und abwechselnd rot und schwarz an: Eine rote 9 kommt auf eine schwarze 10. Eine ganze Reihe offener Karten kannst du auf einmal verschieben.",
         "Auf eine leere Spalte darf nur ein König (oder eine Reihe, die mit einem König beginnt).",
         "Tippe auf den Nachziehstapel, um Karten aufzudecken. Bei Leicht und Täglich ziehst du eine Karte, bei Mittel und Schwer jeweils drei.",
-        "Tippe eine Karte an, dann springt sie automatisch an die beste Stelle, oder zieh sie dorthin, wo du sie haben willst. Zurück steht dir jederzeit zur Verfügung, und bei Zeig's mir zeigt Hop dir einen guten Zug und erklärt warum.",
+        "Tippe eine Karte an, dann springt sie automatisch an die beste Stelle, oder zieh sie dorthin, wo du sie haben willst. Zurück steht dir jederzeit zur Verfügung, und bei Zeig's mir zeigt Hops dir einen guten Zug und erklärt warum.",
       ],
       tips: [
         "Deck verdeckte Karten auf, wann immer es geht. Meist sind sie es, die eine Partie blockieren.",
@@ -229,7 +229,7 @@ const de: GuideSet = {
         "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Blatt, liegt genau dort ein Kugelfisch.",
         "Sind um eine Zahl schon alle Kugelfische mit Flaggen markiert, sind alle übrigen Blätter drumherum sicher.",
         "Achte entlang von Wänden auf die Muster 1-2-1 und 1-2-2-1. Sie lösen sich immer auf dieselbe Weise auf.",
-        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hop markiert die Zahlen, auf die es ankommt, und die Blätter, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops markiert die Zahlen, auf die es ankommt, und die Blätter, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
       ],
       faq: [
         ["Ist Minesweeper hier kostenlos?", "Ja. Minesweeper auf GameLake kannst du kostenlos im Browser spielen, auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung."],
@@ -245,7 +245,7 @@ const de: GuideSet = {
         "Füll das 9×9-Gitter so aus, dass in jeder Zeile, jeder Spalte und jedem 3×3-Block die Zahlen 1 bis 9 genau einmal vorkommen.",
         "Tippe auf ein Feld und dann auf eine Zahl, um sie einzutragen. Am Computer gehen auch die Pfeiltasten und die Tasten 1–9.",
         "Schalte Notizen ein, um beim Überlegen mögliche Kandidaten einzutragen.",
-        "Eine falsche Zahl kostet ein Leben, du hast drei. Du kommst nicht weiter? Tippe auf Zeig's mir: Hop kreist die Zahlen ein, auf die es ankommt, lässt das passende Feld leuchten und erklärt warum, so lernst du den Trick, statt nur die Lösung zu bekommen.",
+        "Eine falsche Zahl kostet ein Leben, du hast drei. Du kommst nicht weiter? Tippe auf Zeig's mir: Hops kreist die Zahlen ein, auf die es ankommt, lässt das passende Feld leuchten und erklärt warum, so lernst du den Trick, statt nur die Lösung zu bekommen.",
       ],
       tips: [
         "Geh zuerst jede Zahl von 1 bis 9 durch alle Blöcke durch: Diese „versteckten Einer“ knacken die meisten leichten Rätsel.",
@@ -332,7 +332,7 @@ const de: GuideSet = {
         "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
         "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Alle Schichten der obersten Farbe fließen zusammen, so viele hineinpassen.",
         "Jedes Glas fasst 4 Schichten. Ein Glas voll mit einer Farbe bekommt einen Seerosen-Korken und ist fertig.",
-        "Bring jede Farbe in ihr eigenes Glas, um zu gewinnen. Weniger Züge bringen mehr Sterne: Schaff Hops besten Weg (Par) für drei.",
+        "Bring jede Farbe in ihr eigenes Glas, um zu gewinnen. Weniger Züge bringen mehr Sterne: Schaff Hops' besten Weg (Par) für drei.",
         "Leicht hat 4 bis 5 Farben, Mittel 7 bis 8 und Schwer 10 bis 12. Du kannst ein paar Züge zurücknehmen und bei Leicht und Mittel einmal pro Level ein leeres Extra-Glas holen. Das Tagesrätsel ist für alle gleich.",
       ],
       tips: [
@@ -340,7 +340,7 @@ const de: GuideSet = {
         "Mach ein Glas fertig, wenn es geht: Ein volles Glas ist dir nicht mehr im Weg.",
         "Bevor du in ein leeres Glas gießt, schau, welche Farbe darunter frei wird, und ob sie danach irgendwohin kann.",
         "Verteil eine Farbe nicht ohne Grund auf zwei Gläser: Sie wieder zusammenzubringen kostet Züge.",
-        "Festgefahren? Tipp auf Zeig's mir: Hop findet einen Weg zum Sieg und erklärt den nächsten Zug in einfachen Worten.",
+        "Festgefahren? Tipp auf Zeig's mir: Hops findet einen Weg zum Sieg und erklärt den nächsten Zug in einfachen Worten.",
       ],
       faq: [
         ["Wie spielt man Water Sort?", "Tipp ein Glas und dann ein anderes an, um das Wasser vom ersten ins zweite zu gießen. Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Du gewinnst, wenn jede Farbe in ihrem eigenen Glas ist."],
@@ -373,22 +373,22 @@ const de: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hop, den Frosch, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hops, den Frosch, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du bist das Bambus-X, Hop spielt die orangen Ringe. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
+        "Du bist das Bambus-X, Hops spielt die orangen Ringe. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
         "Bring drei deiner Zeichen in eine Reihe (waagerecht, senkrecht oder diagonal), um zu gewinnen.",
         "Sind alle neun Felder voll, ohne dass jemand drei in einer Reihe hat, endet das Spiel unentschieden.",
-        "Wähle Leicht, Mittel oder Schwer gegen Hop, oder 2 Spieler, um auf einem Gerät gegen einen Freund zu spielen.",
+        "Wähle Leicht, Mittel oder Schwer gegen Hops, oder 2 Spieler, um auf einem Gerät gegen einen Freund zu spielen.",
       ],
       tips: [
         "Nimm beim ersten Zug die Mitte, wenn du kannst. Sie gehört zu vier möglichen Reihen.",
         "Ist die Mitte schon weg, nimm eine Ecke, keinen Rand.",
-        "Prüf immer zuerst, ob Hop kurz vor drei in einer Reihe steht, bevor du an deiner eigenen Reihe baust.",
-        "Bau eine Zwickmühle: zwei Reihen, denen jeweils nur noch ein Zeichen fehlt. Hop kann nur eine davon blocken.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Prüf immer zuerst, ob Hops kurz vor drei in einer Reihe steht, bevor du an deiner eigenen Reihe baust.",
+        "Bau eine Zwickmühle: zwei Reihen, denen jeweils nur noch ein Zeichen fehlt. Hops kann nur eine davon blocken.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 30 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
-        ["Kann man Hop auf Schwer schlagen?", "Auf Schwer spielt Hop perfekt, mehr als ein Unentschieden ist also nicht drin. Bei Leicht und Mittel macht Hop Fehler, die du ausnutzen kannst."],
+        ["Kann man Hops auf Schwer schlagen?", "Auf Schwer spielt Hops perfekt, mehr als ein Unentschieden ist also nicht drin. Bei Leicht und Mittel macht Hops Fehler, die du ausnutzen kannst."],
         ["Kann ich gegen einen Freund spielen?", "Ja. Wähle 2 Spieler und spielt abwechselnd am selben Handy oder Computer."],
         ["Ist Tic Tac Toe kostenlos?", "Ja, du spielst kostenlos im Browser, ohne Download."],
         ["Kann ich Tic Tac Toe online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
@@ -397,22 +397,22 @@ const de: GuideSet = {
     },
     connect4: {
       intro:
-        "Vier in einer Reihe kostenlos online spielen, gegen Hop, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Vier in einer Reihe kostenlos online spielen, gegen Hops, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Er landet auf dem untersten freien Platz.",
-        "Du spielst die grünen Steine, Hop die orangen. Ihr setzt abwechselnd je einen Stein.",
+        "Du spielst die grünen Steine, Hops die orangen. Ihr setzt abwechselnd je einen Stein.",
         "Verbinde vier deiner Steine waagerecht, senkrecht oder diagonal, um zu gewinnen.",
         "Ist das Brett voll, ohne dass jemand vier in einer Reihe hat, ist es unentschieden. Wähle Leicht, Mittel oder Schwer oder 2 Spieler auf einem Gerät.",
       ],
       tips: [
         "Spiel früh in die mittlere Spalte. Sie gehört zu den meisten möglichen Reihen.",
-        "Prüf vor jedem Zug, ob Hop im nächsten Zug gewinnen kann, und blocke das.",
+        "Prüf vor jedem Zug, ob Hops im nächsten Zug gewinnen kann, und blocke das.",
         "Achte auf Drohungen, die übereinander liegen: Brauchst du dieselbe Spalte zweimal, muss dir dein Gegner den zweiten Platz unter Umständen überlassen.",
         "Setz keinen Stein direkt unter ein Feld, das dein Gegner braucht.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
-        ["Wie stark ist Hop?", "Auf Leicht rechnet Hop ein paar Züge voraus, auf Mittel vier und auf Schwer sechs. Das ist eine echte Herausforderung."],
+        ["Wie stark ist Hops?", "Auf Leicht rechnet Hops ein paar Züge voraus, auf Mittel vier und auf Schwer sechs. Das ist eine echte Herausforderung."],
         ["Kann ich Vier in einer Reihe zu zweit spielen?", "Ja. Wähle 2 Spieler und gebt das Gerät nach jedem Zug weiter."],
         ["Ist es kostenlos?", "Ja. Du spielst kostenlos im Browser, auf Handy oder Computer, ohne Download."],
         ["Kann ich Vier in einer Reihe online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
@@ -421,12 +421,12 @@ const de: GuideSet = {
     },
     reversi: {
       intro:
-        "Spiele Reversi kostenlos online gegen Hop den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Reversi kostenlos online gegen Hops den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops' rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hop spielt die rosa Lotusblüten.",
-        "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
+        "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hops spielt die rosa Lotusblüten.",
+        "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops' Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
         "Alle eingeschlossenen Steine drehen sich auf deine Farbe, in allen Richtungen gleichzeitig. Ein Zug kann mehrere Reihen umdrehen.",
-        "Hast du keinen erlaubten Zug, musst du passen und Hop ist nochmal dran. Das Spiel endet, wenn keiner mehr ziehen kann, meistens wenn das Brett voll ist.",
+        "Hast du keinen erlaubten Zug, musst du passen und Hops ist nochmal dran. Das Spiel endet, wenn keiner mehr ziehen kann, meistens wenn das Brett voll ist.",
         "Wer am Ende die meisten Steine hat, gewinnt. Wähle Leicht, Mittel oder Schwer oder 2 Spieler an einem Gerät, und tippe auf Zeig's mir, wann immer du einen Tipp willst.",
       ],
       tips: [
@@ -435,14 +435,14 @@ const de: GuideSet = {
         "Dreh am Anfang nicht so viele Steine wie möglich um. Weniger Steine heißt oft weniger Züge für den Gegner, und wem die guten Züge ausgehen, der verliert.",
         "Zähl vor deinem Zug die Antworten des Gegners: Ein Zug, der ihm nur eine oder zwei Möglichkeiten lässt, ist meistens stark.",
         "Vorsicht am Rand. Ein sicherer Randstein ist gut, aber ein Randstein, der von beiden Seiten eingeschlossen werden kann, ist ein Geschenk.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Wie lauten die Reversi-Regeln?", "Zwei Spieler setzen abwechselnd Steine auf ein 8×8-Brett, das mit vier Steinen in der Mitte beginnt. Jeder Zug muss mindestens eine gerade Reihe gegnerischer Steine zwischen dem neuen und einem eigenen Stein einschließen; die eingeschlossenen Steine wechseln auf deine Farbe. Kannst du nicht ziehen, passt du, und wenn keiner mehr ziehen kann, gewinnt, wer mehr Steine hat."],
         ["Wie gewinnt man bei Reversi?", "Sichere dir die Ecken, halte dich von Feldern neben leeren Ecken fern und lass dem Gegner möglichst wenige gute Züge. Viele Steine in der Mitte des Spiels zählen viel weniger als die Ecken und die letzten guten Züge."],
         ["Ist Reversi dasselbe wie Othello?", "Othello ist eine eingetragene Marke für dasselbe Spiel. Hier gelten die Standardregeln: dasselbe 8×8-Brett, dieselbe Startaufstellung mit vier Steinen und dieselbe Umdreh-Regel."],
         ["Was passiert, wenn man bei Reversi nicht ziehen kann?", "Du passt und dein Gegner ist nochmal dran. Kann keiner von beiden ziehen, endet das Spiel und die Steine werden gezählt."],
-        ["Wie stark ist Hop?", "Auf Leicht macht er viele Fehler und verschenkt oft Ecken, auf Mittel denkt er zwei Züge voraus und auf Schwer fünf, die letzten zehn Felder spielt er perfekt."],
+        ["Wie stark ist Hops?", "Auf Leicht macht er viele Fehler und verschenkt oft Ecken, auf Mittel denkt er zwei Züge voraus und auf Schwer fünf, die letzten zehn Felder spielt er perfekt."],
         ["Ist Reversi kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Kann ich Reversi online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
@@ -450,7 +450,7 @@ const de: GuideSet = {
     },
     chess: {
       intro:
-        "Schach kostenlos online spielen, gegen Hop in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung. Schach kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Schach kostenlos online spielen, gegen Hops in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung. Schach kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du spielst Weiß und hast den ersten Zug. Tippe eine Figur an, um ihre erlaubten Züge zu sehen, und dann ein markiertes Feld, um zu ziehen.",
         "Jede Figur zieht auf ihre eigene Art: Bauern nach vorn, Springer im L, Läufer diagonal, Türme gerade, die Dame in jede Richtung und der König ein Feld weit.",
@@ -463,10 +463,10 @@ const de: GuideSet = {
         "Rochiere in den ersten zehn Zügen, damit dein König in Sicherheit ist.",
         "Frag dich vor jedem Zug, was der letzte Zug deines Gegners droht.",
         "Zieh in der Eröffnung nicht ohne guten Grund zweimal mit derselben Figur.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und für jeden Zug hast du 90 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und für jeden Zug hast du 90 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
-        ["Kann ich Schach gegen den Computer spielen?", "Ja. Hop spielt auf Leicht, Mittel und Schwer. Auf Schwer rechnet Hop tiefer, und Züge lassen sich nicht rückgängig machen."],
+        ["Kann ich Schach gegen den Computer spielen?", "Ja. Hops spielt auf Leicht, Mittel und Schwer. Auf Schwer rechnet Hops tiefer, und Züge lassen sich nicht rückgängig machen."],
         ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler, dann teilt ihr euch das Brett auf einem Bildschirm."],
         ["Ist dieses Schachspiel kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Download und ohne Konto."],
         ["Kann ich Schach online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
@@ -475,9 +475,9 @@ const de: GuideSet = {
     },
     checkers: {
       intro:
-        "Spiele Dame online kostenlos gegen Hop den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Dame online kostenlos gegen Hops den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du spielst die grünen Seerosenblätter unten und fängst an; Hop spielt die dunklen Holzscheiben. Die Steine stehen nur auf den Wasserfeldern.",
+        "Du spielst die grünen Seerosenblätter unten und fängst an; Hops spielt die dunklen Holzscheiben. Die Steine stehen nur auf den Wasserfeldern.",
         "Tippe einen Stein an und dann ein leuchtendes Feld, oder ziehe ihn einfach. Ein normaler Stein zieht ein Feld schräg nach vorn.",
         "Spring schräg über einen gegnerischen Stein auf das leere Feld dahinter, um ihn zu schlagen. Wenn du schlagen kannst, musst du, und du springst weiter, solange es geht. Steine, die schlagen müssen, bekommen einen gestrichelten orangen Ring.",
         "Erreicht ein Stein die letzte Reihe, wird er zur Dame. Damen ziehen und schlagen schräg vorwärts und rückwärts, jeweils ein Feld.",
@@ -485,20 +485,20 @@ const de: GuideSet = {
         "Gewonnen hat, wer alle gegnerischen Steine schlägt oder den Gegner zugunfähig macht. 40 Züge pro Seite ohne Schlagen oder dreimal dieselbe Stellung ist Remis.",
       ],
       tips: [
-        "Halte deine hintere Reihe so lange wie möglich besetzt: Dann kann Hop keine Dame bekommen.",
+        "Halte deine hintere Reihe so lange wie möglich besetzt: Dann kann Hops keine Dame bekommen.",
         "Steine am Rand können nicht geschlagen werden, sie sind sichere Trittsteine.",
         "Prüfe vor jedem Zug, ob dein Stein danach schräg vor einem gegnerischen Stein mit leerem Feld dahinter steht.",
-        "Nutze die Schlagpflicht: Biete einen Stein an, damit Hop schlagen muss, und bereite dir einen Doppelsprung vor.",
+        "Nutze die Schlagpflicht: Biete einen Stein an, damit Hops schlagen muss, und bereite dir einen Doppelsprung vor.",
         "Wenn du vorn liegst, tausche Stein gegen Stein: Mit weniger Steinen zählt dein Vorsprung mehr.",
-        "Nicht weiter? Tippe auf Zeig's mir, dann markiert Hop einen guten Zug und erklärt ihn.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Nicht weiter? Tippe auf Zeig's mir, dann markiert Hops einen guten Zug und erklärt ihn.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Wie funktioniert Dame?", "Hier beginnt jeder mit 12 Steinen auf den dunklen Feldern eines 8×8-Bretts. Steine ziehen schräg nach vorn und schlagen, indem sie über einen gegnerischen Stein springen. Schlagen ist Pflicht, Mehrfachsprünge sind erlaubt, und ein Stein auf der letzten Reihe wird zur Dame, die auch rückwärts zieht. Wer keine Steine oder Züge mehr hat, verliert."],
         ["Herrscht bei Dame Schlagpflicht?", "Ja. Wenn du schlagen kannst, musst du. Gibt es mehrere Möglichkeiten, darfst du wählen, aber du musst alle Sprünge der Kette ausführen."],
         ["Was ist anders als bei der deutschen oder internationalen Dame?", "Hier gelten die englischen 8×8-Regeln: Steine schlagen nur vorwärts, die Dame zieht nur ein Feld weit, und man muss nicht den längsten Schlag wählen. Internationale Dame wird auf 10×10 Feldern mit fliegenden Damen gespielt."],
         ["Wie gewinnt man bei Dame?", "Schlage alle gegnerischen Steine oder blockiere sie. Schütze deine hintere Reihe, vermeide Lücken für Doppelsprünge und versuche früh eine Dame zu bekommen."],
-        ["Kann ich Dame gegen den Computer spielen?", "Ja. Hop spielt auf Leicht, Mittel und Schwer. Leicht ist ideal zum Lernen, Schwer rechnet viele Züge voraus."],
+        ["Kann ich Dame gegen den Computer spielen?", "Ja. Hops spielt auf Leicht, Mittel und Schwer. Leicht ist ideal zum Lernen, Schwer rechnet viele Züge voraus."],
         ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler und spielt abwechselnd am selben Handy, Tablet oder Computer."],
         ["Ist das Spiel kostenlos?", "Ja. Kostenlos im Browser, ohne Download und ohne Konto."],
         ["Kann ich Dame online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
@@ -533,7 +533,7 @@ const de: GuideSet = {
     },
     ludo: {
       intro:
-        "Spiele Ludo kostenlos online gegen Hop den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
+        "Spiele Ludo kostenlos online gegen Hops den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer für 1 bis 3 Computergegner oder Freunde für 2 bis 4 Leute an einem Gerät. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Teich auf ihr Startfeld.",
@@ -546,15 +546,15 @@ const de: GuideSet = {
         "Bleib nicht ein bis sechs Felder vor einem Gegner stehen: genau dort kann er dich schlagen. Sterne und Startfelder sind sicher.",
         "Eine Figur zu schlagen, die schon weit gekommen ist, wirft den Gegner am meisten zurück.",
         "In deiner Zielgeraden kann dich niemand mehr schlagen. Bring gefährdete Figuren in Sicherheit und lass sichere warten.",
-        "Schalte „Zeig's mir“ ein: Hop zeigt dir in jedem Zug einen guten Zug und erklärt warum.",
-        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen, dann 2, 3 oder 4 Spieler, und schick den Link. Sobald ein Freund da ist, kannst du auf Jetzt mit Hop starten tippen, und Hop setzt sich auf die freien Plätze. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin. Für jeden Zug hast du 20 Sekunden.",
+        "Schalte „Zeig's mir“ ein: Hops zeigt dir in jedem Zug einen guten Zug und erklärt warum.",
+        "Um online mit Freunden zu spielen, öffne den Tab Online, wähle Mit Freund spielen, dann 2, 3 oder 4 Spieler, und schick den Link. Sobald ein Freund da ist, kannst du auf Jetzt mit Hops starten tippen, und Hops setzt sich auf die freien Plätze. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin. Für jeden Zug hast du 20 Sekunden.",
       ],
       faq: [
         ["Wie kommt man bei Ludo raus?", "Du brauchst eine 6. Die Figur zieht auf dein Startfeld, und weil du eine 6 hast, darfst du nochmal würfeln."],
         ["Was passiert bei drei Sechsen hintereinander?", "Dein Zug ist sofort vorbei und die dritte 6 wird nicht gezogen. Der nächste Spieler ist dran."],
         ["Kann man auf einem Stern geschlagen werden?", "Nein. Sterne und farbige Startfelder sind sicher: dort wird niemand geschlagen, und verschiedene Farben dürfen sie teilen."],
         ["Braucht man die genaue Zahl fürs Ziel?", "Ja. Eine Figur kommt nur mit der genauen Zahl ins Ziel. Ist der Wurf zu hoch, zieh eine andere Figur."],
-        ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hop, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
+        ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hops, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
         ["Ist Ludo kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Verlässt du das Spiel, wird es gespeichert."],
         ["Kann ich Ludo online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. An einem Tisch haben bis zu vier Leute Platz. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
@@ -562,22 +562,22 @@ const de: GuideSet = {
     },
     dominoes: {
       intro:
-        "Spiele Domino online kostenlos gegen Hop, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download. Domino kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Domino online kostenlos gegen Hops, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download. Domino kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du und Hop bekommt je 7 Steine aus einem Doppel-Sechs-Set mit 28 Steinen. Der Rest liegt verdeckt im Talon.",
+        "Du und Hops bekommt je 7 Steine aus einem Doppel-Sechs-Set mit 28 Steinen. Der Rest liegt verdeckt im Talon.",
         "Wer den höchsten Pasch hat (6-6, dann 5-5…), legt ihn zuerst. Hat keiner einen Pasch, beginnt der schwerste Stein.",
         "Wenn du dran bist, leg einen Stein, dessen Zahl zu einem der beiden offenen Enden passt. Spielbare Steine heben sich: Tippe einen an oder zieh ihn an ein Ende. Passt er an beide Enden, tippe das gewünschte Ende an.",
         "Nichts passt? Tippe auf den Talon und zieh, bis ein Stein passt. Ist der Talon leer, musst du passen. Bei Block-Regeln wird nicht gezogen: Du passt einfach.",
-        "Werde alle Steine los, um die Runde zu gewinnen und die Augen auf Hops Hand zu bekommen. Kann keiner mehr legen, ist das Spiel blockiert und die leichtere Hand gewinnt. Wer zuerst 100 Punkte hat (50 auf Leicht), gewinnt das Match.",
+        "Werde alle Steine los, um die Runde zu gewinnen und die Augen auf Hops' Hand zu bekommen. Kann keiner mehr legen, ist das Spiel blockiert und die leichtere Hand gewinnt. Wer zuerst 100 Punkte hat (50 auf Leicht), gewinnt das Match.",
       ],
       tips: [
-        "Werd schwere Steine wie 6-6 und 6-5 früh los: Macht Hop zuerst Domino, zählt jedes Auge auf deiner Hand für ihn.",
+        "Werd schwere Steine wie 6-6 und 6-5 früh los: Macht Hops zuerst Domino, zählt jedes Auge auf deiner Hand für ihn.",
         "Leg auch Pasch-Steine früh: Ein Pasch passt nur zu einer Zahl und bleibt am ehesten liegen.",
         "Behalte verschiedene Zahlen auf der Hand, damit du auf jedes Ende antworten kannst.",
         "Hast du mehrere Steine mit derselben Zahl, mach diese Zahl zu einem offenen Ende: Dann kannst du immer wieder anlegen.",
-        "Achte darauf, wann Hop zieht oder passt: Er hat dann keine der Zahlen an den Enden. Lass diese Zahlen offen, damit er wieder ziehen muss.",
-        "Festgefahren? Tippe auf Zeig's mir: Hop markiert einen guten Stein und erklärt, warum.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hop hin.",
+        "Achte darauf, wann Hops zieht oder passt: Er hat dann keine der Zahlen an den Enden. Lass diese Zahlen offen, damit er wieder ziehen muss.",
+        "Festgefahren? Tippe auf Zeig's mir: Hops markiert einen guten Stein und erklärt, warum.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet, und für jeden Zug hast du 45 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Wie spielt man Domino?", "Jeder Spieler nimmt 7 Steine. Der höchste Pasch beginnt, dann legt jeder reihum einen Stein an, dessen Zahl zu einem offenen Ende passt. Wer nicht legen kann, zieht aus dem Talon (oder passt, wenn er leer ist). Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen auf der Hand des Gegners."],
@@ -593,9 +593,9 @@ const de: GuideSet = {
     },
     spacerocks: {
       intro:
-        "Weltraumfelsen ist ein kostenloses Raumschiff-Spiel: Flieg Hops kleines Seerosen-Raumschiff durch den Sternenhimmel über dem Teich und zerschlage die Felsen, bevor sie dich treffen. Große Felsen zerbrechen in mittlere, mittlere in kleine, und Untertassen kommen vorbei und schießen zurück. Spiel am Handy oder Computer, versuch die Tageswelle oder tritt online gegen einen Freund an.",
+        "Weltraumfelsen ist ein kostenloses Raumschiff-Spiel: Flieg Hops' kleines Seerosen-Raumschiff durch den Sternenhimmel über dem Teich und zerschlage die Felsen, bevor sie dich treffen. Große Felsen zerbrechen in mittlere, mittlere in kleine, und Untertassen kommen vorbei und schießen zurück. Spiel am Handy oder Computer, versuch die Tageswelle oder tritt online gegen einen Freund an.",
       howTo: [
-        "Mit den Pfeiltasten links und rechts (oder A und D) drehen, mit Pfeil nach oben (oder W) fliegen und mit der Leertaste schießen. Am Handy wählst du Zielen (tippe in den Himmel, wohin du schießen willst, und Hop dreht sich und schießt von selbst) oder Tasten (Drehen und Fliegen links, Feuer rechts).",
+        "Mit den Pfeiltasten links und rechts (oder A und D) drehen, mit Pfeil nach oben (oder W) fliegen und mit der Leertaste schießen. Am Handy wählst du Zielen (tippe in den Himmel, wohin du schießen willst, und Hops dreht sich und schießt von selbst) oder Tasten (Drehen und Fliegen links, Feuer rechts).",
         "Dein Schiff gleitet weiter, wenn du Fliegen loslässt, wie im Weltall. Zum Bremsen drehst du dich um und fliegst in die andere Richtung.",
         "Alles läuft über die Ränder: Fliegst du an einer Seite hinaus, kommst du auf der anderen wieder herein. Felsen und Schüsse auch.",
         "Große Felsen bringen 20 Punkte und zerbrechen in zwei, mittlere 50, kleine 100. Eine große Untertasse bringt 200, eine kleine 1.000 Punkte.",
@@ -606,7 +606,7 @@ const de: GuideSet = {
         "Zerschlage große Felsen einzeln. Wer alles auf einmal zerschießt, füllt den Himmel mit schnellen kleinen Stücken.",
         "Schieß Untertassen ab, sobald sie auftauchen. Sie schießen zurück, und die kleine zielt auf dich.",
         "Deine Schüsse laufen auch über die Ränder, du kannst also einen Felsen auf der anderen Seite des Himmels treffen.",
-        "Kommst du nicht weiter? Tippe auf Zeig's mir: Hop kreist den Felsen ein, auf den du achten musst, und zeichnet eine gepunktete Linie dorthin, wo dein Schuss hin soll. Spiele mit Hilfe sind Training und zählen nicht als Rekord.",
+        "Kommst du nicht weiter? Tippe auf Zeig's mir: Hops kreist den Felsen ein, auf den du achten musst, und zeichnet eine gepunktete Linie dorthin, wo dein Schuss hin soll. Spiele mit Hilfe sind Training und zählen nicht als Rekord.",
         "Für ein Online-Duell öffnest du den Tab Wettlauf. Ihr bekommt 3 Minuten lang dieselben Felsen, und die höchste Punktzahl gewinnt.",
       ],
       faq: [
@@ -634,7 +634,7 @@ const de: GuideSet = {
         "Ist Wasser in der Nähe, spiel sicher in die Mitte. Zwei Schläge sind besser als Platsch und Strafschlag.",
         "Schau einem Baumstamm oder der Windmühle eine Runde zu, bevor du schlägst, und spiel kurz nachdem sie vorbei ist.",
         "Bergauf braucht mehr Kraft als gedacht, bergab viel weniger.",
-        "Feststeckt? Drück auf Zeig's mir: Hop zeichnet eine gute Linie mit der richtigen Stärke und erklärt, warum sie funktioniert.",
+        "Feststeckt? Drück auf Zeig's mir: Hops zeichnet eine gute Linie mit der richtigen Stärke und erklärt, warum sie funktioniert.",
       ],
       faq: [
         ["Wie spielt man Minigolf?", "Du bringst den Ball vom Abschlag mit möglichst wenigen Schlägen ins Loch. Jede Bahn hat ein Par, das Ergebnis, das ein guter Spieler schaffen sollte. Nach neun Bahnen gewinnt das niedrigste Gesamtergebnis."],
@@ -662,7 +662,7 @@ const de: GuideSet = {
         "Die Combo wächst, solange die Perle Steine knackt, ohne den Stamm zu berühren: alle drei Steine steigt der Multiplikator, bis ×5.",
         "Jag nicht jeder Blase hinterher. Behalte zuerst die Perle im Blick und schnapp dir ein Extra nur, wenn die Perle weit oben ist.",
         "Der Klebestamm hält die Perle fest, damit du zielen kannst: Stamm verschieben, dann loslassen und sie dorthin schicken, wo du willst.",
-        "Am Lernen? Drück Zeig's mir: Hop zeichnet, wo die Perle landet, einen blassen Stamm, wo du sie fängst, und die Linie zum Stein, den sie trifft. Die Perle ist etwas langsamer, und gecoachte Runden sind Training, also nicht in der Bestenliste.",
+        "Am Lernen? Drück Zeig's mir: Hops zeichnet, wo die Perle landet, einen blassen Stamm, wo du sie fängst, und die Linie zum Stein, den sie trifft. Die Perle ist etwas langsamer, und gecoachte Runden sind Training, also nicht in der Bestenliste.",
         "Schalt den Klassischen Look ein für einen Retro-Automatenbildschirm mit bunten Steinreihen, flachem Schläger und eckigem Ball.",
       ],
       faq: [
@@ -681,11 +681,11 @@ const de: GuideSet = {
         "Schieß die Kugel mit dem Abzug ab: auf dem Tisch nach unten ziehen und loslassen (oder Leertaste halten und loslassen). Je weiter du ziehst, desto fester.",
         "Tippe auf die linke oder rechte Tischhälfte, um diesen Flipper zu heben; halte den Finger, damit er oben bleibt. Auf der Tastatur: ← und → (oder Z und M).",
         "Punkte gibt es für Lotus-Bumper, Schleudern und Ziele. Roll durch alle drei Seerosen-Bahnen oben, um den Multiplikator zu erhöhen, bis ×5.",
-        "Triff die Ziele H, O und P, um Multiball aufzuleuchten, und versenk die Kugel in Hops Baumstamm. Zwei Kugeln kommen dazu, und der Stamm zahlt einen Jackpot.",
+        "Triff die Ziele H, O und P, um Multiball aufzuleuchten, und versenk die Kugel in Hops' Baumstamm. Zwei Kugeln kommen dazu, und der Stamm zahlt einen Jackpot.",
         "Fällt die Kugel zwischen oder neben den Flippern durch, ist sie verloren. Du hast 3 Kugeln (5 auf Leicht); das Spiel endet, wenn die letzte durchfällt.",
       ],
       tips: [
-        "Neu beim Flippern? Tippe auf Zeig's mir: Hop markiert den nächsten Schuss, setzt einen grünen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
+        "Neu beim Flippern? Tippe auf Zeig's mir: Hops markiert den nächsten Schuss, setzt einen grünen Punkt auf den Flipper und ruft, wann du flippern sollst. Angeleitete Spiele sind Übung und zählen nicht für den Rekord.",
         "Halte einen Flipper oben, um die Kugel zu fangen und anzuhalten. Dann kannst du in Ruhe zielen.",
         "Wo die Kugel auf dem Flipper liegt, bestimmt den Schuss: nah am Drehpunkt geht sie fast gerade hoch, nah an der Spitze quer über den Tisch.",
         "Heb nicht aus Gewohnheit beide Flipper gleichzeitig: das öffnet eine Lücke in der Mitte.",
@@ -696,7 +696,7 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man Flipper?", "Schieß die Kugel mit dem Abzug ab und halte sie mit den zwei Flippern unten im Spiel. Jeder Bumper, jedes Ziel und jede Bahn, die sie trifft, bringt Punkte. Fällt die Kugel an den Flippern vorbei, ist sie weg, und mit der letzten Kugel endet das Spiel. Ziel ist der höchste Punktestand."],
         ["Wie flippere ich auf dem Handy?", "Tippe und halte die linke Tischhälfte für den linken Flipper und die rechte für den rechten. Beide Daumen gleichzeitig gehen auch. Zum Abschießen nach unten ziehen und loslassen, oder auf die Abschussbahn rechts tippen."],
-        ["Was ist Multiball?", "Leuchte H-O-P auf, indem du die drei Ziele links triffst, und versenk die Kugel in Hops Baumstamm. Zwei weitere Kugeln kommen ins Spiel, und solange mehr als eine rollt, zahlt der Stamm einen Jackpot von 5.000 Punkten (mal Multiplikator)."],
+        ["Was ist Multiball?", "Leuchte H-O-P auf, indem du die drei Ziele links triffst, und versenk die Kugel in Hops' Baumstamm. Zwei weitere Kugeln kommen ins Spiel, und solange mehr als eine rollt, zahlt der Stamm einen Jackpot von 5.000 Punkten (mal Multiplikator)."],
         ["Was ist ein Skill Shot?", "Eine der Bahnen oben blinkt, während die Kugel auf dem Abzug liegt. Schieß mit genau der richtigen Kraft, damit die Kugel durch diese Bahn rollt, und du bekommst 3.000 Punkte."],
         ["Ist dieses Flipper-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Kann ich online gegen jemanden flippern?", "Ja. Wähle Wettlauf für ein 3-Minuten-Punkterennen: ihr bekommt denselben Tisch und dasselbe Glück, und wer mehr Punkte hat, wenn die Zeit um ist, gewinnt. Schick einen Link, um mit Freunden zu spielen."],
@@ -718,7 +718,7 @@ const de: GuideSet = {
         "Schnapp dir immer zuerst den goldenen Maulwurf: Er zählt so viel wie fünf braune, mit Combo noch mehr.",
         "Schau hin, bevor du haust, wenn etwas Grünes auftaucht. Die Schildkröte ist breiter als ein Maulwurf und trägt eine blaue Schlafmütze.",
         "Die Combo zählt mehr als jeder einzelne Maulwurf: Bei einer 20er-Combo bringt jeder Maulwurf 40 Punkte.",
-        "Klappt es nicht? Schalte Zeig's mir ein: Hop zeigt auf den nächsten Maulwurf, bevor er rauskommt, warnt dich vor der Schildkröte und macht die Runde etwas langsamer. Runden mit Hilfe sind Training und zählen nicht als Rekord.",
+        "Klappt es nicht? Schalte Zeig's mir ein: Hops zeigt auf den nächsten Maulwurf, bevor er rauskommt, warnt dich vor der Schildkröte und macht die Runde etwas langsamer. Runden mit Hilfe sind Training und zählen nicht als Rekord.",
       ],
       faq: [
         ["Wie spielt man Hau den Maulwurf?", "Die Maulwürfe schauen kurz aus ihren Löchern, und du haust sie, bevor sie sich wieder verstecken. Jeder getroffene Maulwurf bringt Punkte. Auf GameLake dauert eine Runde 60 Sekunden, goldene Maulwürfe bringen 50 Punkte, braune 10, und die Schildkröte zu hauen kostet 25."],
@@ -732,21 +732,21 @@ const de: GuideSet = {
     },
     airhockey: {
       intro:
-        "Spiel Airhockey kostenlos online: Schieb dein Seerosenblatt über einen gläsernen Seetisch und schieß die Perle in Hops Tor. Wer zuerst 7 Tore hat, gewinnt. Hop auf Leicht, Mittel und Schwer, 2 Spieler an einem Handy oder Computer, ein Zeig's-mir-Coach und ein klassischer Retro-Look. Ohne Download, fürs Handy gemacht.",
+        "Spiel Airhockey kostenlos online: Schieb dein Seerosenblatt über einen gläsernen Seetisch und schieß die Perle in Hops' Tor. Wer zuerst 7 Tore hat, gewinnt. Hops auf Leicht, Mittel und Schwer, 2 Spieler an einem Handy oder Computer, ein Zeig's-mir-Coach und ein klassischer Retro-Look. Ohne Download, fürs Handy gemacht.",
       howTo: [
         "Zieh dein Seerosenblatt auf deiner Tischhälfte (auf dem Handy unten, am Computer links). Mit der Maus musst du sie nur bewegen; du kannst auch mit W A S D oder den Pfeiltasten steuern.",
-        "Schieß die Perle in Hops Tor, die Lücke am anderen Ende des Tisches. Über die Mittellinie darfst du nicht, also warte, bis die Perle auf deine Seite kommt.",
+        "Schieß die Perle in Hops' Tor, die Lücke am anderen Ende des Tisches. Über die Mittellinie darfst du nicht, also warte, bis die Perle auf deine Seite kommt.",
         "Schlag durch die Perle hindurch, statt sie nur anzutippen: Das Tempo deines Blatts geht auf die Perle über, ein schneller Schwung gibt einen schnellen Schuss.",
         "Bewach zwischen den Schüssen dein Tor. Stell dich auf die Linie zwischen Perle und Tormitte, ein Stück davor.",
         "Jedes Tor ist ein Punkt, und wer das Tor kassiert hat, hat als Nächstes Anstoß. Wer zuerst 7 Tore hat, gewinnt das Spiel.",
       ],
       tips: [
         "Bandenschüsse schlagen einen Torwart in der Mitte: Ziel auf eine Seitenbande, dann kommt die Perle in einem schwer zu haltenden Winkel.",
-        "Jag der Perle nicht bis in Hops Hälfte hinterher. Schlag zu und rutsch sofort zurück vor dein Tor.",
+        "Jag der Perle nicht bis in Hops' Hälfte hinterher. Schlag zu und rutsch sofort zurück vor dein Tor.",
         "Schieb die Perle nie von vorn in Richtung deines eigenen Tors. Liegt sie hinter deinem Blatt, geh erst um sie herum.",
-        "Eine langsame Perle auf deiner Seite ist ein Freischuss: Stell dich dahinter, ziel auf die Torseite, die Hop nicht deckt, und schlag zu.",
-        "Auf Leicht kann Hop Bandenschüsse nicht lesen. Auf Schwer schon, also misch gerade Schüsse und Banden.",
-        "Am Lernen? Drück Zeig's mir: Hop markiert, wo du stehen oder welchen Schuss du spielen sollst, mit einer gepunkteten Linie für die Perle und einem Satz, warum. Die Perle ist etwas langsamer, und Spiele mit Hilfe sind Training, sie zählen nicht für deine Bilanz.",
+        "Eine langsame Perle auf deiner Seite ist ein Freischuss: Stell dich dahinter, ziel auf die Torseite, die Hops nicht deckt, und schlag zu.",
+        "Auf Leicht kann Hops Bandenschüsse nicht lesen. Auf Schwer schon, also misch gerade Schüsse und Banden.",
+        "Am Lernen? Drück Zeig's mir: Hops markiert, wo du stehen oder welchen Schuss du spielen sollst, mit einer gepunkteten Linie für die Perle und einem Satz, warum. Die Perle ist etwas langsamer, und Spiele mit Hilfe sind Training, sie zählen nicht für deine Bilanz.",
         "Schalt den klassischen Look ein für einen weißen Spielhallentisch mit Luftlöchern, roten und blauen Schlägern und LED-Anzeige.",
       ],
       faq: [
@@ -755,7 +755,7 @@ const de: GuideSet = {
         ["Wie gewinnt man beim Airhockey?", "Erst verteidigen: Halt den Schläger zwischen Puck und Tormitte. Dann angreifen, mit Bandenschüssen über die Seiten und schnellen geraden Schüssen auf die Torseite, die der Gegner nicht deckt."],
         ["Können zwei Leute an einem Gerät spielen?", "Ja. Wähl 2 Spieler. Auf dem Handy nimmt einer die untere und einer die obere Hälfte. Am Computer spielt Spieler 1 mit Maus oder W A S D und Spieler 2 mit den Pfeiltasten."],
         ["Ist Airhockey kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
-        ["Gibt es eine Version für Kinder?", "Ja. Auf Leicht ist Hop langsam und oft zu spät, so können auch Kinder gewinnen, und Zeig's mir zeigt, wo sie stehen und wohin sie schießen sollen."],
+        ["Gibt es eine Version für Kinder?", "Ja. Auf Leicht ist Hops langsam und oft zu spät, so können auch Kinder gewinnen, und Zeig's mir zeigt, wo sie stehen und wohin sie schießen sollen."],
       ],
     },
     dinorun: {
@@ -773,7 +773,7 @@ const de: GuideSet = {
         "Kurz tippen für Schilf und Steine, halten für lange Stämme. Der gehaltene Sprung bleibt länger in der Luft und schafft auch zwei Hindernisse auf einmal.",
         "Duck dich nur bei Libellen auf Kopfhöhe. Eine tiefe Libelle überspringst du wie einen Stein, eine hohe kannst du einfach ignorieren.",
         "Spring nicht zu früh: Ein zu früher Sprung landet auf dem Hindernis, ein schneller Sprung klappt dagegen bis zum letzten Moment. Und ein Sprung kurz vor der Landung wird ausgeführt, sobald die Füße den Boden berühren.",
-        "Schalte Zeig's mir ein zum Üben: Hop markiert das nächste Hindernis und ruft im richtigen Moment „Spring“ oder „Ducken“, mit dem Grund. Läufe mit Hilfe zählen nicht als Rekord.",
+        "Schalte Zeig's mir ein zum Üben: Hops markiert das nächste Hindernis und ruft im richtigen Moment „Spring“ oder „Ducken“, mit dem Grund. Läufe mit Hilfe zählen nicht als Rekord.",
       ],
       faq: [
         ["Wie spielt man das Dino-Spiel?", "Tippe oder drücke die Leertaste zum Springen und wische nach unten oder drücke ↓ zum Ducken. Spring über Schilf, Steine und Stämme, duck dich unter Libellen und lauf so lange wie möglich. Je weiter du kommst, desto höher die Punktzahl."],
@@ -786,21 +786,21 @@ const de: GuideSet = {
     },
     pingpong: {
       intro:
-        "Spiel Ping Pong kostenlos online gegen Hop den Frosch, an einem Tisch, der auf dem See schwimmt. Schieb den Schläger, gib dem Ball mit der Kante einen Winkel, wisch für Effet und gewinn den Ballwechsel, während der Ball immer schneller wird. Wer zuerst 11 Punkte mit zwei Punkten Vorsprung hat, gewinnt. Wähl Leicht, Mittel oder Schwer, spiel zu zweit an einem Handy oder einer Tastatur oder online in Echtzeit gegen Freunde.",
+        "Spiel Ping Pong kostenlos online gegen Hops den Frosch, an einem Tisch, der auf dem See schwimmt. Schieb den Schläger, gib dem Ball mit der Kante einen Winkel, wisch für Effet und gewinn den Ballwechsel, während der Ball immer schneller wird. Wer zuerst 11 Punkte mit zwei Punkten Vorsprung hat, gewinnt. Wähl Leicht, Mittel oder Schwer, spiel zu zweit an einem Handy oder einer Tastatur oder online in Echtzeit gegen Freunde.",
       howTo: [
         "Wisch irgendwo auf dem Tisch, um deinen Schläger zu schieben. Am Computer nimmst du die Maus, W/S oder die Pfeiltasten.",
-        "Spiel den Ball an Hops Schläger vorbei zurück. Wo er deinen Schläger trifft, bestimmt den Winkel: die Mitte schickt ihn gerade, die Kanten zur Seite.",
+        "Spiel den Ball an Hops' Schläger vorbei zurück. Wo er deinen Schläger trifft, bestimmt den Winkel: die Mitte schickt ihn gerade, die Kanten zur Seite.",
         "Beweg den Schläger beim Schlag, dann bekommt der Ball Effet und fliegt eine Kurve. Der Ballwechsel wird mit jedem Schlag schneller.",
         "Kommt der Ball an einem Schläger vorbei, bekommt der andere Spieler den Punkt. Der Aufschlag wechselt alle zwei Punkte, ab 10:10 nach jedem Punkt.",
         "Wer zuerst 11 Punkte hat, gewinnt, aber nur mit zwei Punkten Vorsprung. Wähl Leicht, Mittel oder Schwer, 2 Spieler an einem Gerät oder Online.",
       ],
       tips: [
         "Achte auf die Seitenbanden: Der Ball prallt im gleichen Winkel ab, also geh dorthin, wo er zurückkommt, nicht dorthin, wo er gerade hinfliegt.",
-        "Nutz die Kanten deines Schlägers. Ein steil abprallender Ball ist für Hop viel schwerer zu erreichen als einer durch die Mitte.",
-        "Ziel weg von Hop. Steht sein Schläger links, spiel den Ball auf die rechte Tischseite.",
+        "Nutz die Kanten deines Schlägers. Ein steil abprallender Ball ist für Hops viel schwerer zu erreichen als einer durch die Mitte.",
+        "Ziel weg von Hops. Steht sein Schläger links, spiel den Ball auf die rechte Tischseite.",
         "Geh nach jedem Schlag zurück in die Mitte. Von dort erreichst du beide Seiten.",
-        "In langen Ballwechseln wird der Ball immer schneller, also beweg dich, sobald Hop schlägt.",
-        "Noch am Lernen? Drück „Zeig's mir“: Hop zeichnet den Weg des Balls, einen leuchtenden Punkt, wo er ankommt, und einen Geisterschläger, wo deiner hinmuss, mit einem Satz zum Warum. Das Spiel läuft etwas langsamer, und begleitete Spiele sind Training: Sie zählen nicht als Sieg.",
+        "In langen Ballwechseln wird der Ball immer schneller, also beweg dich, sobald Hops schlägt.",
+        "Noch am Lernen? Drück „Zeig's mir“: Hops zeichnet den Weg des Balls, einen leuchtenden Punkt, wo er ankommt, und einen Geisterschläger, wo deiner hinmuss, mit einem Satz zum Warum. Das Spiel läuft etwas langsamer, und begleitete Spiele sind Training: Sie zählen nicht als Sieg.",
         "Schalt den Klassischen Look ein für einen schwarz-weißen Arcade-Bildschirm mit flachen Schlägern, eckigem Ball und großen Pixelzahlen.",
       ],
       faq: [
@@ -808,13 +808,13 @@ const de: GuideSet = {
         ["Wie gibt man dem Ball Effet?", "Beweg den Schläger seitlich in dem Moment, in dem er den Ball trifft. Je schneller du wischst, desto stärker kurvt der Ball."],
         ["Können zwei Spieler an einem Gerät spielen?", "Ja. Wähl 2 Spieler: Am Handy wischt Spieler 1 in der unteren Hälfte und Spieler 2 in der oberen. Am Computer dreht sich der Tisch zur Seite, Spieler 1 nimmt W und S, Spieler 2 die Pfeiltasten."],
         ["Kann ich online mit Freunden Ping Pong spielen?", "Ja. Wähl Online, dann „Mit Freund spielen“, und schick den Link. Ihr spielt gleichzeitig, jeder auf seinem Bildschirm; der Tisch zählt die Punkte und entscheidet jeden Schlag, damit es auch bei langsamer Verbindung fair bleibt. „Schnelles Spiel“ sucht dir einen zufälligen Gegner."],
-        ["Wie schwer ist Hop?", "Auf Leicht ist Hop langsam und schätzt den Ball oft falsch ein, gut zum Einstieg. Mittel ist ein ausgeglichenes Spiel, und auf Schwer reagiert er schnell, zielt weg von dir und spielt mit Effet."],
+        ["Wie schwer ist Hops?", "Auf Leicht ist Hops langsam und schätzt den Ball oft falsch ein, gut zum Einstieg. Mittel ist ein ausgeglichenes Spiel, und auf Schwer reagiert er schnell, zielt weg von dir und spielt mit Effet."],
         ["Ist dieses Ping-Pong-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
     mancala: {
       intro:
-        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hop den Frosch auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
+        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hops den Frosch auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
       howTo: [
         "Das Brett hat zwei Reihen mit je sechs Mulden und vier Steinen darin, dazu an jedem Ende einen Speicher (die Kalaha). Deine Mulden sind die untere Reihe, dein Speicher ist der rechte.",
         "Tippe auf eine deiner Mulden, um alle Steine darin aufzunehmen. Sie werden einzeln in die folgenden Mulden verteilt: nach rechts durch deine Reihe, in deinen Speicher und weiter durch die obere Reihe. Den Speicher des Gegners überspringst du.",
@@ -828,7 +828,7 @@ const de: GuideSet = {
         "Behalte deine leeren Mulden im Blick. Eine leere Mulde gegenüber einer vollen ist eine Beute, die auf dich wartet, und das gilt auch für deinen Gegner.",
         "Lass keinen großen Haufen gegenüber einer leeren Mulde des Gegners liegen. Zieh ihn weg oder leg einen Stein in die leere Mulde, damit nichts erbeutet werden kann.",
         "Halte gegen Ende Steine auf deiner Seite. Wenn eine Reihe leer ist, gehören die übrigen Steine ihrem Besitzer, eine volle Reihe am Schluss bringt also Punkte.",
-        "Nicht weiter? Drück auf Zeig's mir: Hop leuchtet die beste Mulde an und sagt, warum: Extrazug, Beute oder eine Mulde, die du schützen solltest. Spiele mit Hilfe zählen als Training.",
+        "Nicht weiter? Drück auf Zeig's mir: Hops leuchtet die beste Mulde an und sagt, warum: Extrazug, Beute oder eine Mulde, die du schützen solltest. Spiele mit Hilfe zählen als Training.",
         "Schalte den klassischen Look ein für ein dunkles Holzbrett mit Glassteinen.",
       ],
       faq: [
@@ -836,9 +836,9 @@ const de: GuideSet = {
         ["Wie gewinnt man Kalaha?", "Hänge Extrazüge aneinander, indem du Mulden spielst, die genau in deinem Speicher enden, bereite mit leeren Mulden Beutezüge vor und schütze deine großen Haufen vor den leeren Mulden des Gegners. Zeig's mir zeigt dir den besten Zug und den Grund."],
         ["Was passiert, wenn der letzte Stein in einer leeren Mulde landet?", "Ist es deine Mulde und liegen gegenüber Steine, erbeutest du diese Steine und deinen eigenen für deinen Speicher. Ist die Mulde gegenüber leer oder gehört die leere Mulde dem Gegner, passiert nichts und dein Zug ist vorbei."],
         ["Ist Kalaha dasselbe wie Mancala?", "Mancala ist der Name für eine ganze Familie solcher Spiele. Kalaha ist die Variante mit Speichern an beiden Enden, Extrazügen und Beute aus leeren Mulden. Genau diese Regeln mit 6 Mulden und 4 Steinen gelten hier."],
-        ["Was ist das Kalaha-Tagesrätsel?", "Jeden Tag bekommen alle dieselbe Endspielstellung. Du ziehst zuerst und Hop spielt perfekt, aber es gibt immer einen Weg zum Sieg. Löse es, um deine Tagesserie zu halten; du kannst es so oft versuchen, wie du willst."],
-        ["Kann ich Kalaha online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Dein Freund öffnet ihn und das Spiel beginnt; der Tisch prüft jeden Zug. Schnelles Spiel sucht dir einen zufälligen Gegner, und wenn in 20 Sekunden niemand kommt, übernimmt Hop den Platz."],
-        ["Wie stark ist Hop?", "Auf Leicht wählt Hop oft eine zufällige Mulde, ideal für Kinder. Auf Mittel schaut er drei Züge voraus, auf Schwer etwa elf."],
+        ["Was ist das Kalaha-Tagesrätsel?", "Jeden Tag bekommen alle dieselbe Endspielstellung. Du ziehst zuerst und Hops spielt perfekt, aber es gibt immer einen Weg zum Sieg. Löse es, um deine Tagesserie zu halten; du kannst es so oft versuchen, wie du willst."],
+        ["Kann ich Kalaha online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Dein Freund öffnet ihn und das Spiel beginnt; der Tisch prüft jeden Zug. Schnelles Spiel sucht dir einen zufälligen Gegner, und wenn in 20 Sekunden niemand kommt, übernimmt Hops den Platz."],
+        ["Wie stark ist Hops?", "Auf Leicht wählt Hops oft eine zufällige Mulde, ideal für Kinder. Auf Mittel schaut er drei Züge voraus, auf Schwer etwa elf."],
         ["Ist Kalaha kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },

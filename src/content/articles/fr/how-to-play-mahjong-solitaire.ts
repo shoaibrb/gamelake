@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
           items: [
             "**Mélanger** redistribue les tuiles restantes dans une nouvelle disposition qu'on peut encore terminer. Servez-vous-en quand il ne reste plus de paires ; cela coûte 50 points et le résultat à trois étoiles.",
             "**Annuler** reprend votre dernière paire (jusqu'à 40 de suite) pour 10 points.",
-            "Avec **Apprends-moi**, Hop éclaire une paire et explique pourquoi elle est bonne, après une recherche rapide pour vérifier qu'elle ne bloquera pas le plateau.",
+            "Avec **Apprends-moi**, Hops éclaire une paire et explique pourquoi elle est bonne, après une recherche rapide pour vérifier qu'elle ne bloquera pas le plateau.",
             "**Combos :** chaque paire vaut 10 points, et les paires faites à moins de quatre secondes d'intervalle multiplient ce score, jusqu'à cinq fois.",
           ],
         },

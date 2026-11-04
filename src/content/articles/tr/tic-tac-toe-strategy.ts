@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Simetri sayesinde yalnızca üç farklı ilk hamle vardır: dört köşe döndürülmüş aynı hamledir, dört kenar da öyle. Her birine verilen her cevabı, kurbağa Hop'un Zor'da kullandığı türden tam bir arama olan minimax programıyla kontrol ettik ve cevapları beraberliği koruyanlar ve doğru oyuna karşı kaybettirenler olarak ayırdık.",
+          text: "Simetri sayesinde yalnızca üç farklı ilk hamle vardır: dört köşe döndürülmüş aynı hamledir, dört kenar da öyle. Her birine verilen her cevabı, kurbağa Hops'un Zor'da kullandığı türden tam bir arama olan minimax programıyla kontrol ettik ve cevapları beraberliği koruyanlar ve doğru oyuna karşı kaybettirenler olarak ayırdık.",
         },
         {
           type: "table",
@@ -222,11 +222,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Açılışları Hop'a karşı çalış",
+      heading: "Açılışları Hops'a karşı çalış",
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in XOX'unda](/tr/oyunlar/xox/) sen bambu X'le, Hop turuncu simitlerle oynar ve her oyundan sonra ilk hamle el değiştirir; böylece her açılışın iki tarafını da çalışırsın. **Kolay**'da Hop çoğu zaman rastgele bir hamle yapar, **Orta**'da hamlelerin yaklaşık dörtte biri rastgeledir; bu rehberdeki tuzakların işe yaradığı seviyeler bunlardır. **Zor** her pozisyonu arar, yani orada berabere kalmak kusursuz savunduğun anlamına gelir. Kenar açılışını bir arkadaşında denemek için **2 oyuncu**'yu da seçebilirsin.",
+          text: "[GameLake'in XOX'unda](/tr/oyunlar/xox/) sen bambu X'le, Hops turuncu simitlerle oynar ve her oyundan sonra ilk hamle el değiştirir; böylece her açılışın iki tarafını da çalışırsın. **Kolay**'da Hops çoğu zaman rastgele bir hamle yapar, **Orta**'da hamlelerin yaklaşık dörtte biri rastgeledir; bu rehberdeki tuzakların işe yaradığı seviyeler bunlardır. **Zor** her pozisyonu arar, yani orada berabere kalmak kusursuz savunduğun anlamına gelir. Kenar açılışını bir arkadaşında denemek için **2 oyuncu**'yu da seçebilirsin.",
         },
       ],
     },

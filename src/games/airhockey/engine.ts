@@ -8,7 +8,7 @@
  * goal (y = 0). The page rotates the picture for landscape screens; the engine never changes.
  *
  * Physics: fixed 120 Hz ticks, each split into SUB sub-steps. Mallets are kinematic (they go where the
- * finger, mouse or Hop sends them, up to a top speed) and their velocity is part of every hit, so a
+ * finger, mouse or Hops sends them, up to a top speed) and their velocity is part of every hit, so a
  * moving mallet drives the puck. The puck is capped at the mode's top speed. With the caps below the
  * puck and a mallet can close at most about 10 units per sub-step, while they touch at 60 units apart,
  * so a hit can never be skipped (no tunnelling); walls are clamped every sub-step.
@@ -55,7 +55,7 @@ export type Mallet = {
   y: number;
   vx: number;
   vy: number;
-  /** Where the player wants the mallet (finger, mouse or Hop's plan). */
+  /** Where the player wants the mallet (finger, mouse or Hops' plan). */
   tx: number;
   ty: number;
   /** Top speed for this mallet. */

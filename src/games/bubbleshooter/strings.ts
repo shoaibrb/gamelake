@@ -11,7 +11,7 @@ export type BubbleStrings = {
   loseTitle: string;
   loseBody: string;
   shots: string;
-  /** "Teach me": where Hop aims and why (c = the bubble's colour name, n = bubbles that pop / fall). */
+  /** "Teach me": where Hops aims and why (c = the bubble's colour name, n = bubbles that pop / fall). */
   teach: {
     colours: string[];
     drop: (c: string, popped: number, dropped: number) => string;
@@ -199,7 +199,7 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
         "Bana ulaşmadan patlat onları!",
       ],
       pop: ["Pat!", "Şap!", "Güzel atış!", "Köpük köpük!"],
-      drop: (n) => `Hop! ${n} balon düştü!`,
+      drop: (n) => `Hops! ${n} balon düştü!`,
       warn: (n) =>
         n === 1
           ? "Dikkat: bu atıştan sonra tavan iniyor!"

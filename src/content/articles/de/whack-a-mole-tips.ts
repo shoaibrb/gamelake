@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Schalte **Zeig's mir** ein, um mit Hop zu üben: Er zeigt dir das nächste Loch, aus dem ein Maulwurf kommt, schon bevor es passiert, warnt dich, wenn die Schildkröte auftaucht, und macht die Runde etwas langsamer. Runden mit Hilfe zählen nicht für deinen Rekord, du kannst also frei ausprobieren. Wenn du so weit bist, bekommen im Modus **Täglich** alle dieselben Maulwürfe in denselben Löchern, das ist der fairste Weg, Punkte mit Freunden zu vergleichen, und im Tab **Wettlauf** spielst du gleichzeitig dieselbe Runde wie jemand anderes und seht beide live die Punkte des anderen.",
+          text: "Schalte **Zeig's mir** ein, um mit Hops zu üben: Er zeigt dir das nächste Loch, aus dem ein Maulwurf kommt, schon bevor es passiert, warnt dich, wenn die Schildkröte auftaucht, und macht die Runde etwas langsamer. Runden mit Hilfe zählen nicht für deinen Rekord, du kannst also frei ausprobieren. Wenn du so weit bist, bekommen im Modus **Täglich** alle dieselben Maulwürfe in denselben Löchern, das ist der fairste Weg, Punkte mit Freunden zu vergleichen, und im Tab **Wettlauf** spielst du gleichzeitig dieselbe Runde wie jemand anderes und seht beide live die Punkte des anderen.",
         },
         {
           type: "p",

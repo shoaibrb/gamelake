@@ -152,11 +152,11 @@ const article: TranslatedArticle = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Hops Steine: 11 + 4 + 2 = 17 Augen",
+            handLabel: "Hops' Steine: 11 + 4 + 2 = 17 Augen",
           },
           alt: "Drei Domino-Steine, die noch auf einer Hand liegen: 6-5, 3-1 und 2-0, zusammen 17 Augen.",
           caption:
-            "Du hast zuerst Domino gemacht, und Hop bleibt auf diesen drei Steinen sitzen, also bekommst du 17 Punkte. Das meiste davon kommt von der 6-5, die er nie losgeworden ist.",
+            "Du hast zuerst Domino gemacht, und Hops bleibt auf diesen drei Steinen sitzen, also bekommst du 17 Punkte. Das meiste davon kommt von der 6-5, die er nie losgeworden ist.",
         },
         {
           type: "p",
@@ -169,16 +169,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Domino auf GameLake](/de/spiele/domino-spiel/) ist ein Spiel für zwei: du gegen Hop, den Frosch. Jeder bekommt 7 Steine aus einem Doppel-Sechs-Set, die übrigen 14 bilden den Talon. Der höchste Pasch beginnt, oder der schwerste Stein, wenn keiner von euch einen Pasch hat.",
+          text: "[Domino auf GameLake](/de/spiele/domino-spiel/) ist ein Spiel für zwei: du gegen Hops, den Frosch. Jeder bekommt 7 Steine aus einem Doppel-Sechs-Set, die übrigen 14 bilden den Talon. Der höchste Pasch beginnt, oder der schwerste Stein, wenn keiner von euch einen Pasch hat.",
         },
         {
           type: "ul",
           items: [
             "**Ziehen oder Block.** Die Regeln mit Ziehen sind voreingestellt. Tippe auf Regeln, um zu Block zu wechseln: Dann passt du, statt zu ziehen.",
-            "**Leicht, Mittel oder Schwer.** Auf Leicht wird bis 50 Punkte gespielt, auf Mittel und Schwer bis 100. Auf Schwer merkt sich Hop, bei welchen Zahlen du nicht legen konntest.",
+            "**Leicht, Mittel oder Schwer.** Auf Leicht wird bis 50 Punkte gespielt, auf Mittel und Schwer bis 100. Auf Schwer merkt sich Hops, bei welchen Zahlen du nicht legen konntest.",
             "**Einen Stein legen.** Steine, die passen, heben sich auf deiner Hand an. Tippe einen an oder zieh ihn an ein Ende. Passt er an beide Enden, tippe das gewünschte Ende an.",
-            "**Punkte.** Machst du zuerst Domino, bekommst du die Augen auf Hops Hand. In einer blockierten Runde gewinnt die leichtere Hand und bekommt die Augen der anderen. Bei Gleichstand gibt es keine Punkte.",
-            "**Zeig's mir.** Festgefahren? Tippe auf Zeig's mir, und Hop markiert einen guten Stein und erklärt, warum: zum Beispiel, weil du damit einen schweren Stein loswirst oder ihm eine Zahl lässt, die er nicht hat.",
+            "**Punkte.** Machst du zuerst Domino, bekommst du die Augen auf Hops' Hand. In einer blockierten Runde gewinnt die leichtere Hand und bekommt die Augen der anderen. Bei Gleichstand gibt es keine Punkte.",
+            "**Zeig's mir.** Festgefahren? Tippe auf Zeig's mir, und Hops markiert einen guten Stein und erklärt, warum: zum Beispiel, weil du damit einen schweren Stein loswirst oder ihm eine Zahl lässt, die er nicht hat.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann man Domino zu zweit spielen?",
-      "Ja. Zu zweit ist das klassische Spiel: 7 Steine pro Spieler, 14 im Talon, wer zuerst 100 Punkte hat, gewinnt. Auf GameLake kannst du kostenlos eins gegen eins gegen Hop, den Frosch, spielen.",
+      "Ja. Zu zweit ist das klassische Spiel: 7 Steine pro Spieler, 14 im Talon, wer zuerst 100 Punkte hat, gewinnt. Auf GameLake kannst du kostenlos eins gegen eins gegen Hops, den Frosch, spielen.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

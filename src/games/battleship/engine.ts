@@ -1,7 +1,7 @@
 /**
  * Sea battle on a 10 x 10 lake: each side hides five boats, then you take
  * turns firing. A hit (or sinking a boat) earns another shot.
- * Hop's three levels: Easy fires at random, Medium hunts around hits,
+ * Hops' three levels: Easy fires at random, Medium hunts around hits,
  * Hard also aims where boats are most likely to fit.
  */
 export const N = 10;
@@ -97,7 +97,7 @@ function knownEmpty(board: Board): Set<number> {
   return out;
 }
 
-/** Hop picks a cell to fire at on the player's board. */
+/** Hops picks a cell to fire at on the player's board. */
 export function aim(board: Board, level: Level, rand: () => number = Math.random): number {
   const shot = new Set(board.shots);
   const empty = level === "easy" ? new Set<number>() : knownEmpty(board);

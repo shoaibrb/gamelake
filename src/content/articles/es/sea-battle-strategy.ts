@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Hundir la flota es el clásico juego naval de adivinar, el que mucha gente conoce por el juego de mesa Battleship o como batalla naval. En GameLake, tú escondes cinco barcos y Hop otros cinco, cada uno en un lago de 10×10, con filas de la A a la J y columnas del 1 al 10:",
+          text: "Hundir la flota es el clásico juego naval de adivinar, el que mucha gente conoce por el juego de mesa Battleship o como batalla naval. En GameLake, tú escondes cinco barcos y Hops otros cinco, cada uno en un lago de 10×10, con filas de la A a la J y columnas del 1 al 10:",
         },
         {
           type: "table",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Así que empieza tu tablero de ajedrez por el centro y ve hacia fuera. A medida que se acumulen los agua, vuelve a contar mentalmente: una casilla encerrada entre agua ya no puede tener el ferri, así que las zonas de agua abierta pasan a ser los mejores objetivos. Este recuento es exactamente como juega Hop en **Difícil**.",
+          text: "Así que empieza tu tablero de ajedrez por el centro y ve hacia fuera. A medida que se acumulen los agua, vuelve a contar mentalmente: una casilla encerrada entre agua ya no puede tener el ferri, así que las zonas de agua abierta pasan a ser los mejores objetivos. Este recuento es exactamente como juega Hops en **Difícil**.",
         },
       ],
     },
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Contra Hop en Difícil, prioriza los bordes.** Difícil apunta donde es más probable que quepan los barcos, que es el centro. En 3000 partidas de prueba que jugamos con el código del propio juego, las flotas con al menos la mitad de sus casillas en el borde aguantaron unos cuatro disparos más contra Difícil que las flotas con menos de una quinta parte ahí.",
+            "**Contra Hops en Difícil, prioriza los bordes.** Difícil apunta donde es más probable que quepan los barcos, que es el centro. En 3000 partidas de prueba que jugamos con el código del propio juego, las flotas con al menos la mitad de sus casillas en el borde aguantaron unos cuatro disparos más contra Difícil que las flotas con menos de una quinta parte ahí.",
             "**En Fácil y Medio, casi da igual.** Fácil dispara al azar y Medio busca en tablero de ajedrez, así que ninguna colocación es mucho más segura que otra. En nuestras partidas de prueba la diferencia fue de un disparo más o menos.",
             "**Contra personas, evita los patrones.** Los cinco barcos en fila, o la misma colocación en cada partida, se acaban descubriendo. Mezcla bordes y agua abierta, horizontales y verticales.",
             "**Esconde bien la canoa.** Con dos casillas es el barco más difícil de encontrar: contra Difícil fue el último en quedar a flote en más de la mitad de nuestras partidas de prueba, y un barco a flote es una partida que todavía no está perdida.",
@@ -236,11 +236,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Cómo juega Hop",
+      heading: "Cómo juega Hops",
       blocks: [
         {
           type: "table",
-          head: ["Nivel", "Cómo busca Hop", "Después de un tocado"],
+          head: ["Nivel", "Cómo busca Hops", "Después de un tocado"],
           rows: [
             ["Fácil", "Casillas al azar", "Remata el barco"],
             [
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Para ganar a Difícil tienes que buscar al menos tan bien como él, lo que significa juntar el tablero de ajedrez, el centro primero y la regla de que no se tocan. Si te gustan los juegos de lógica y probabilidad, [cómo ganar al Buscaminas](/es/guias/como-ganar-buscaminas/) usa el mismo tipo de razonamiento, y [cómo ganar a las damas](/es/guias/como-ganar-damas/) y [cómo ganar al 4 en raya](/es/guias/como-ganar-4-en-raya/) son buenos siguientes retos contra Hop.",
+          text: "Para ganar a Difícil tienes que buscar al menos tan bien como él, lo que significa juntar el tablero de ajedrez, el centro primero y la regla de que no se tocan. Si te gustan los juegos de lógica y probabilidad, [cómo ganar al Buscaminas](/es/guias/como-ganar-buscaminas/) usa el mismo tipo de razonamiento, y [cómo ganar a las damas](/es/guias/como-ganar-damas/) y [cómo ganar al 4 en raya](/es/guias/como-ganar-4-en-raya/) son buenos siguientes retos contra Hops.",
         },
       ],
     },
@@ -269,7 +269,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Dónde es mejor colocar los barcos?",
-      "No hay ninguna casilla siempre segura, pero contra un rival que juega con probabilidades, como Hop en Difícil, los barcos en los bordes aguantan un poco más porque el centro se busca primero. Contra personas, evita los patrones previsibles.",
+      "No hay ninguna casilla siempre segura, pero contra un rival que juega con probabilidades, como Hops en Difícil, los barcos en los bordes aguantan un poco más porque el centro se busca primero. Contra personas, evita los patrones previsibles.",
     ],
     [
       "¿Cuál es el mejor primer disparo?",

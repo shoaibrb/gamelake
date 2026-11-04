@@ -280,7 +280,7 @@ export function Spider({ locale }: { locale: Locale }) {
     sfx.unflag();
   };
 
-  // "Teach me": Hop lights up the move and says why it's a good one.
+  // "Teach me": Hops lights up the move and says why it's a good one.
   const useTeach = () => {
     if (!state || status === "won") return;
     const l = teach(state, history);

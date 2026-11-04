@@ -1,5 +1,5 @@
 /**
- * Ludo rules, board geometry and Hop's bots. Pure functions, no React.
+ * Ludo rules, board geometry and Hops' bots. Pure functions, no React.
  *
  * Every token has a progress number counted from its own start square:
  *   -1        waiting in its pond (base)

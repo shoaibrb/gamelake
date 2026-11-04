@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
           items: [
             "**Karıştır**, kalan taşları hâlâ bitirilebilecek yeni bir düzene karıştırır. Çift kalmadığında kullan; 50 puana ve üç yıldızlı sonuca mal olur.",
             "**Geri al** son çiftini (art arda 40'a kadar) 10 puan karşılığında geri alır.",
-            "**Öğret**'te Hop, tahtayı kilitlemeyeceğini hızlı bir aramayla kontrol ettikten sonra bir çifti yakar ve neden iyi olduğunu açıklar.",
+            "**Öğret**'te Hops, tahtayı kilitlemeyeceğini hızlı bir aramayla kontrol ettikten sonra bir çifti yakar ve neden iyi olduğunu açıklar.",
             "**Kombolar:** her çift 10 puan eder ve birbirinden dört saniye içinde yapılan çiftler bunu beş katına kadar çarpar.",
           ],
         },

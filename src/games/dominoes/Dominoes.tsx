@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -19,6 +20,7 @@ import { loadProfile, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs } from "../shared/vs";
 import { useEmbed } from "../shared/EmbedContext";
+import { useSponsorBack } from "../shared/SponsorContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
@@ -527,7 +529,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
     setSt(n);
   };
 
-  // Hop's turn: play, or draw one tile at a time, or pass
+  // Hops' turn: play, or draw one tile at a time, or pass
   useEffect(() => {
     if (online || !ready || st.over || roundEnd || end || st.turn !== 1) return;
     const ms0 = st.drew ? 420 : st.center === null ? 1100 : 800;
@@ -606,7 +608,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
     setSel(null);
   }, [og?.deal, view?.round]);
 
-  // online: Hop narrates the table
+  // online: Hops narrates the table
   const announced = useRef("");
   useEffect(() => {
     if (!live || view.status !== "playing") return;
@@ -1241,6 +1243,9 @@ export function Tile({
 }) {
   const W = vert ? 50 : 100;
   const H = vert ? 100 : 50;
+  // the sponsor's tile back (gamelake.com only), drawn inside the tile's border in place of the lily pad
+  const sponsorBack = useSponsorBack();
+  const clipId = `gl-dmb-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg
       viewBox={`-2 -2 ${W + 4} ${H + 5}`}
@@ -1289,12 +1294,30 @@ export function Tile({
             strokeOpacity=".45"
             strokeWidth="1.5"
           />
-          <path
-            d={`M${W / 2} ${H / 2} L${W / 2 + 3} ${H / 2 - 9} A10 10 0 1 1 ${W / 2 - 3} ${H / 2 - 9} Z`}
-            fill="#6cc24a"
-            stroke="#2f6d22"
-            strokeWidth="1.2"
-          />
+          {back && sponsorBack ? (
+            <>
+              <clipPath id={clipId}>
+                <rect x="6" y="6" width={W - 12} height={H - 12} rx="4" />
+              </clipPath>
+              {/* the picture is portrait (1:2); lying tiles turn it a quarter */}
+              <g clipPath={`url(#${clipId})`}>
+                <image
+                  href={sponsorBack}
+                  preserveAspectRatio="xMidYMid slice"
+                  {...(vert
+                    ? { x: 6, y: 6, width: W - 12, height: H - 12 }
+                    : { x: W / 2 - (H - 12) / 2, y: H / 2 - (W - 12) / 2, width: H - 12, height: W - 12, transform: `rotate(-90 ${W / 2} ${H / 2})` })}
+                />
+              </g>
+            </>
+          ) : (
+            <path
+              d={`M${W / 2} ${H / 2} L${W / 2 + 3} ${H / 2 - 9} A10 10 0 1 1 ${W / 2 - 3} ${H / 2 - 9} Z`}
+              fill="#6cc24a"
+              stroke="#2f6d22"
+              strokeWidth="1.2"
+            />
+          )}
         </g>
       ) : (
         <g>

@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Dikey bir air hockey masası. Alt yarı açık yeşil gölgeli: burası senin yarın, nilüferin kalenin önünde. Hop'un nilüferi üstteki kaleyi koruyor, inci de orta çizginin senin tarafında duruyor.",
+          alt: "Dikey bir air hockey masası. Alt yarı açık yeşil gölgeli: burası senin yarın, nilüferin kalenin önünde. Hops'un nilüferi üstteki kaleyi koruyor, inci de orta çizginin senin tarafında duruyor.",
           caption:
-            "Gölgeli yarı senin: diske yalnızca orada vurabilirsin. Hop üstteki kaleyi savunuyor.",
+            "Gölgeli yarı senin: diske yalnızca orada vurabilirsin. Hops üstteki kaleyi savunuyor.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Hemen denemek ister misin? Kurbağa Hop'a karşı [ücretsiz Air Hockey oyna](/tr/oyunlar/air-hockey/). Kolay'da yavaştır ve çoğu zaman bir adım geç kalır, öğrenmek için iyi bir yer.",
+          text: "Hemen denemek ister misin? Kurbağa Hops'a karşı [ücretsiz Air Hockey oyna](/tr/oyunlar/air-hockey/). Kolay'da yavaştır ve çoğu zaman bir adım geç kalır, öğrenmek için iyi bir yer.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hop sol üstten inciye vurmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor; nilüferin bu çizginin üstünde, kalenin biraz önünde, açık yeşil bir halkanın içinde duruyor.",
+          alt: "Hops sol üstten inciye vurmak üzere. Kalenin ortasından inciye kesikli bir çizgi uzanıyor; nilüferin bu çizginin üstünde, kalenin biraz önünde, açık yeşil bir halkanın içinde duruyor.",
           caption:
             "Kalenin ortasından diske uzanan çizgide, biraz önde dur.",
         },
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Nerede duracağından ya da ne atacağından emin değil misin? Oyunda **Öğret**'i aç: Hop nilüferinin duracağı yeri işaretler, iyi bir şut için incinin yolunu çizer ve nedenini tek cümleyle söyler. Yardımlı maçlar antrenmandır ve kayıtlarına sayılmaz.",
+          text: "Nerede duracağından ya da ne atacağından emin değil misin? Oyunda **Öğret**'i aç: Hops nilüferinin duracağı yeri işaretler, iyi bir şut için incinin yolunu çizer ve nedenini tek cümleyle söyler. Yardımlı maçlar antrenmandır ve kayıtlarına sayılmaz.",
         },
       ],
     },

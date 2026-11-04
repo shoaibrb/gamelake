@@ -63,7 +63,7 @@ const article: TranslatedArticle = {
             "**Gomas (slingshots):** los triángulos que hay sobre los flippers. Sus lados de goma lanzan la bola de un lado a otro de la mesa.",
             "**Carriles:** canales estrechos por los que rueda la bola. Aquí, los tres carriles de nenúfar de arriba.",
             "**Blancos:** cosas a las que darles. Los blancos fijos (H, O y P) se quedan en su sitio; los abatibles (los nenúfares) se tumban al golpearlos.",
-            "**Agujero:** un hueco que atrapa la bola un momento y la vuelve a expulsar. En esta mesa es el tronco hueco de Hop.",
+            "**Agujero:** un hueco que atrapa la bola un momento y la vuelve a expulsar. En esta mesa es el tronco hueco de Hops.",
             "**Órbitas:** bucles largos alrededor de la parte de arriba de la mesa, con entrada por la izquierda o por la derecha.",
             "**Carriles interiores, exteriores y desagüe:** los canales de abajo. Los carriles interiores devuelven la bola a un flipper; los exteriores y el hueco entre los flippers la pierden.",
           ],
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿No sabes qué hacer? Pulsa **Enséñame** y Hop marca el próximo tiro y el punto del flipper desde el que golpear (las partidas con ayuda no cuentan para el récord). Dos cosas que conviene saber desde el principio. Primero, un flipper levantado **atrapa** la bola: si la dejas rodar sobre un flipper que mantienes arriba, se para al pie del flipper y puedes tomarte tu tiempo. Segundo, el **punto** del flipper donde está la bola decide adónde va, algo que los [trucos de pinball](/es/guias/trucos-pinball/) explican con diagramas.",
+          text: "¿No sabes qué hacer? Pulsa **Enséñame** y Hops marca el próximo tiro y el punto del flipper desde el que golpear (las partidas con ayuda no cuentan para el récord). Dos cosas que conviene saber desde el principio. Primero, un flipper levantado **atrapa** la bola: si la dejas rodar sobre un flipper que mantienes arriba, se para al pie del flipper y puedes tomarte tu tiempo. Segundo, el **punto** del flipper donde está la bola decide adónde va, algo que los [trucos de pinball](/es/guias/trucos-pinball/) explican con diagramas.",
         },
         {
           type: "diagram",
@@ -162,7 +162,7 @@ const article: TranslatedArticle = {
               "1.000 (3.000 durante el multibola)",
             ],
             [
-              "Tronco de Hop",
+              "Tronco de Hops",
               "750 (2.500 cuando empieza el multibola, 5.000 por un jackpot durante el multibola)",
             ],
             ["Tiro de habilidad", "3.000"],
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El multibola es tener más de una bola en la mesa a la vez, y es donde están las puntuaciones más grandes. Golpea los blancos **H, O y P** de la izquierda para encenderlo y luego mete la bola en el **tronco de Hop**, a la derecha. Hop la retiene un momento mientras salen dos bolas más, y tienes 12 segundos de bola salvada para situarte.",
+          text: "El multibola es tener más de una bola en la mesa a la vez, y es donde están las puntuaciones más grandes. Golpea los blancos **H, O y P** de la izquierda para encenderlo y luego mete la bola en el **tronco de Hops**, a la derecha. Hops la retiene un momento mientras salen dos bolas más, y tienes 12 segundos de bola salvada para situarte.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué es el multibola en el pinball?",
-      "El multibola es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se enciende con los blancos H-O-P y empieza en el tronco de Hop.",
+      "El multibola es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se enciende con los blancos H-O-P y empieza en el tronco de Hops.",
     ],
     [
       "¿Puedo jugar al pinball en el móvil?",

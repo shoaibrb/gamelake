@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Você pode tentar o mate do pastor contra o Hop no Fácil e depois ver como os robôs do Médio e do Difícil o castigam. O Desfazer está disponível no Fácil e no Médio, então dá para voltar e treinar a defesa também.",
+          text: "Você pode tentar o mate do pastor contra o Hops no Fácil e depois ver como os robôs do Médio e do Difícil o castigam. O Desfazer está disponível no Fácil e no Médio, então dá para voltar e treinar a defesa também.",
         },
       ],
     },

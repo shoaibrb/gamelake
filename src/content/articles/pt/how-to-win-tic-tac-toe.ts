@@ -153,7 +153,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Mesmo assim, é um ótimo treino. Jogar contra um adversário perfeito ensina as respostas seguras até elas virarem automáticas, e são as mesmas que evitam derrotas contra pessoas. No GameLake, o sapo Hop joga com perfeição no **Difícil**, então lá um empate é um bom resultado. No **Fácil** e no **Médio** ele comete erros de verdade, e por isso são o lugar ideal para treinar os garfos acima.",
+          text: "Mesmo assim, é um ótimo treino. Jogar contra um adversário perfeito ensina as respostas seguras até elas virarem automáticas, e são as mesmas que evitam derrotas contra pessoas. No GameLake, o sapo Hops joga com perfeição no **Difícil**, então lá um empate é um bom resultado. No **Fácil** e no **Médio** ele comete erros de verdade, e por isso são o lugar ideal para treinar os garfos acima.",
         },
       ],
     },

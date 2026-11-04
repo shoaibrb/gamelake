@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A ideia vai parecer familiar se você já jogou Block Blast ou outros jogos de encaixar blocos: colocar formatos, completar linhas, abrir espaço. A versão do GameLake usa um tabuleiro 9×9 em que os quadrados 3×3 também contam como linhas. Se ficar em dúvida sobre onde jogar, toque em **Me ensina**: o Hop destaca um lugar e explica por que ele é bom, seja porque limpa uma linha, deixa uma quase pronta ou encaixa uma peça grande enquanto ainda há espaço.",
+          text: "A ideia vai parecer familiar se você já jogou Block Blast ou outros jogos de encaixar blocos: colocar formatos, completar linhas, abrir espaço. A versão do GameLake usa um tabuleiro 9×9 em que os quadrados 3×3 também contam como linhas. Se ficar em dúvida sobre onde jogar, toque em **Me ensina**: o Hops destaca um lugar e explica por que ele é bom, seja porque limpa uma linha, deixa uma quase pronta ou encaixa uma peça grande enquanto ainda há espaço.",
         },
       ],
     },

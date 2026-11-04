@@ -24,7 +24,7 @@ export type SolStrings = {
     lost: string;
     thinking: string;
   };
-  /** "Teach me": why Hop's move is a good one. c = the card that moves, o = the card it goes on, f = the card it frees. */
+  /** "Teach me": why Hops' move is a good one. c = the card that moves, o = the card it goes on, f = the card it frees. */
   teach: {
     homeLow: (c: string) => string;
     home: (c: string) => string;
@@ -59,7 +59,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "Goal: move every card to the four piles at the top right, one suit each, from Ace up to King.",
       "In the seven columns, put a card on one rank higher of the other colour: a red 9 on a black 10. You can move a whole run at once.",
       "Only a King can go into an empty column. Tap the deck (top left) for more cards.",
-      "Tap a card and it jumps to the best spot. Stuck? Tap Teach me: Hop shows a move that keeps the game winnable and tells you why.",
+      "Tap a card and it jumps to the best spot. Stuck? Tap Teach me: Hops shows a move that keeps the game winnable and tells you why.",
     ],
     ok: "Let's play!",
     hop: {
@@ -113,7 +113,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "Objetivo: lleva todas las cartas a las cuatro pilas de arriba a la derecha, un palo en cada una, del As al Rey.",
       "En las siete columnas, pon una carta sobre otra de un número más y del otro color: un 9 rojo sobre un 10 negro. Puedes mover una escalera entera.",
       "Solo un Rey puede ir a una columna vacía. Toca el mazo (arriba a la izquierda) para sacar más cartas.",
-      "Toca una carta y salta al mejor sitio. ¿Atascado? Toca Enséñame: Hop te muestra un movimiento con el que aún puedes ganar y te explica por qué.",
+      "Toca una carta y salta al mejor sitio. ¿Atascado? Toca Enséñame: Hops te muestra un movimiento con el que aún puedes ganar y te explica por qué.",
     ],
     ok: "¡A jugar!",
     hop: {
@@ -172,7 +172,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "Objetivo: leve todas as cartas para as quatro pilhas no alto à direita, um naipe em cada, do Ás ao Rei.",
       "Nas sete colunas, coloque uma carta sobre outra um número acima e de outra cor: um 9 vermelho sobre um 10 preto. Dá para mover uma sequência inteira.",
       "Só um Rei pode ir para uma coluna vazia. Toque no monte (no alto à esquerda) para tirar mais cartas.",
-      "Toque numa carta e ela pula para o melhor lugar. Travou? Toque em Me ensina: o Hop mostra uma jogada que ainda permite vencer e explica por quê.",
+      "Toque numa carta e ela pula para o melhor lugar. Travou? Toque em Me ensina: o Hops mostra uma jogada que ainda permite vencer e explica por quê.",
     ],
     ok: "Bora jogar!",
     hop: {
@@ -226,7 +226,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "Amaç: bütün kartları sağ üstteki dört desteye, her türü ayrı, As'tan Papaz'a dizmek.",
       "Yedi sütunda, bir kartı bir büyük ve farklı renkteki kartın üstüne koy: kırmızı 9'u siyah 10'un üstüne. Bir seriyi tek seferde taşıyabilirsin.",
       "Boş sütuna sadece Papaz konabilir. Yeni kart için sol üstteki desteye dokun.",
-      "Bir karta dokun, en iyi yere gitsin. Takıldın mı? Öğret'e dokun: Hop hâlâ kazanabileceğin bir hamle gösterir ve nedenini anlatır.",
+      "Bir karta dokun, en iyi yere gitsin. Takıldın mı? Öğret'e dokun: Hops hâlâ kazanabileceğin bir hamle gösterir ve nedenini anlatır.",
     ],
     ok: "Hadi oynayalım!",
     hop: {
@@ -280,7 +280,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "But : rangez toutes les cartes sur les quatre piles en haut à droite, une couleur chacune, de l'As au Roi.",
       "Dans les sept colonnes, posez une carte sur une carte d'un rang au-dessus et de l'autre couleur : un 9 rouge sur un 10 noir. Une suite entière peut se déplacer d'un coup.",
       "Seul un Roi peut aller dans une colonne vide. Touchez la pioche (en haut à gauche) pour tirer des cartes.",
-      "Touchez une carte, elle va au meilleur endroit. Bloqué ? Touchez Apprends-moi : Hop montre un coup qui permet encore de gagner et explique pourquoi.",
+      "Touchez une carte, elle va au meilleur endroit. Bloqué ? Touchez Apprends-moi : Hops montre un coup qui permet encore de gagner et explique pourquoi.",
     ],
     ok: "C'est parti !",
     hop: {
@@ -337,7 +337,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       "Ziel: Lege alle Karten auf die vier Stapel oben rechts, jede Farbe für sich, vom Ass bis zum König.",
       "In den sieben Spalten legst du eine Karte auf eine um eins höhere der anderen Farbe: eine rote 9 auf eine schwarze 10. Ganze Folgen kannst du auf einmal ziehen.",
       "Nur ein König darf in eine leere Spalte. Tippe auf den Stapel oben links für neue Karten.",
-      "Tippe eine Karte an und sie springt an den besten Platz. Festgefahren? Tippe auf Zeig's mir: Hop zeigt dir einen Zug, mit dem du noch gewinnen kannst, und erklärt warum.",
+      "Tippe eine Karte an und sie springt an den besten Platz. Festgefahren? Tippe auf Zeig's mir: Hops zeigt dir einen Zug, mit dem du noch gewinnen kannst, und erklärt warum.",
     ],
     ok: "Los geht's!",
     hop: {

@@ -194,7 +194,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In GameLake's [Mini Golf](/games/mini-golf-game/), press **Teach me** and Hop the frog tries hundreds of putts with the real game physics, keeps the ones that still work if your hand shakes a little, and draws the best line and power on the course. He also says why: \"Bank it off the left wall, so it rolls back toward the cup. That line rolls past the log.\" Tap **Putt** to play it (on holes with logs or windmills Hop waits for the moment he planned for) and watch what happens, then try the next one yourself. A round with Teach me counts as practice, so it stays off your best score and the leaderboard.",
+          text: "In GameLake's [Mini Golf](/games/mini-golf-game/), press **Teach me** and Hops the frog tries hundreds of putts with the real game physics, keeps the ones that still work if your hand shakes a little, and draws the best line and power on the course. He also says why: \"Bank it off the left wall, so it rolls back toward the cup. That line rolls past the log.\" Tap **Putt** to play it (on holes with logs or windmills Hops waits for the moment he planned for) and watch what happens, then try the next one yourself. A round with Teach me counts as practice, so it stays off your best score and the leaderboard.",
         },
         {
           type: "p",

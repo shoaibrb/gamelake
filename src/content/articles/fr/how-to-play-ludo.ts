@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Choisissez **Facile**, **Moyen** ou **Difficile** pour jouer contre un à trois robots (Hop la grenouille, Pip le canard et Shelly la tortue), ou **Entre amis** pour vous passer un seul appareil, de deux à quatre joueurs. Touchez le dé pour le lancer et touchez un pion qui brille pour l'avancer ; s'il n'y a qu'un coup possible, il se joue tout seul. Activez **Apprends-moi** et Hop montre un bon coup à chaque tour en expliquant pourquoi, par exemple parce qu'il fait rentrer un pion, prend un adversaire ou met un pion hors de danger.",
+          text: "Choisissez **Facile**, **Moyen** ou **Difficile** pour jouer contre un à trois robots (Hops la grenouille, Pip le canard et Shelly la tortue), ou **Entre amis** pour vous passer un seul appareil, de deux à quatre joueurs. Touchez le dé pour le lancer et touchez un pion qui brille pour l'avancer ; s'il n'y a qu'un coup possible, il se joue tout seul. Activez **Apprends-moi** et Hops montre un bon coup à chaque tour en expliquant pourquoi, par exemple parce qu'il fait rentrer un pion, prend un adversaire ou met un pion hors de danger.",
         },
       ],
     },

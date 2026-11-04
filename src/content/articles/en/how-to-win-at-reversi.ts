@@ -50,7 +50,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (also sold under the brand name Othello) is played on an 8×8 board that starts with four discs in the middle, two of each colour. On GameLake you play the green lily pads and move first; Hop plays the pink lotus flowers.",
+          text: "Reversi (also sold under the brand name Othello) is played on an 8×8 board that starts with four discs in the middle, two of each colour. On GameLake you play the green lily pads and move first; Hops plays the pink lotus flowers.",
         },
         {
           type: "ul",
@@ -234,11 +234,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Play Hop on **Easy**, **Medium** or **Hard**, or a friend on the same screen. Easy only looks one move ahead and often gives away corners, so it's a good place to practise taking them. Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly.",
+          text: "Play Hops on **Easy**, **Medium** or **Hard**, or a friend on the same screen. Easy only looks one move ahead and often gives away corners, so it's a good place to practise taking them. Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly.",
         },
         {
           type: "p",
-          text: "Press **Teach me** for a hint at any point. Hop rings a strong move and gives the simplest reason for it: taking a corner, blocking one, avoiding a square next to an empty corner (orange ring), leaving you fewer replies, or, near the end, the exact winning margin he counted.",
+          text: "Press **Teach me** for a hint at any point. Hops rings a strong move and gives the simplest reason for it: taking a corner, blocking one, avoiding a square next to an empty corner (orange ring), leaving you fewer replies, or, near the end, the exact winning margin he counted.",
         },
       ],
     },

@@ -204,7 +204,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Tippe auf GameLake auf **Zeig's mir**, wann immer du einen Schubs willst. Hop nennt die Linie, markiert die Felder und erklärt den Schritt mit denselben Ideen wie diese Seite: ein Block, der immer bestimmte Felder abdeckt, ein Block, der nur an eine Stelle passt, Felder, die kein Block erreicht, ein fertiger Block, der ein Kreuz daneben braucht, oder, bei kniffligeren Fällen, dass die Felder bei jeder möglichen Lage der Zahlen gefüllt (oder leer) sind.",
+          text: "Tippe auf GameLake auf **Zeig's mir**, wann immer du einen Schubs willst. Hops nennt die Linie, markiert die Felder und erklärt den Schritt mit denselben Ideen wie diese Seite: ein Block, der immer bestimmte Felder abdeckt, ein Block, der nur an eine Stelle passt, Felder, die kein Block erreicht, ein fertiger Block, der ein Kreuz daneben braucht, oder, bei kniffligeren Fällen, dass die Felder bei jeder möglichen Lage der Zahlen gefüllt (oder leer) sind.",
         },
       ],
     },

@@ -134,7 +134,7 @@ const article: TranslatedArticle = {
             "**Changez de méthode.** Si vous cherchiez la pièce qui va dans un emplacement, prenez plutôt une pièce et cherchez son emplacement.",
             "**Regardez la forme, pas seulement la couleur.** Un emplacement avec des creux des deux côtés demande une pièce avec des tenons de ces deux côtés.",
             "**Faites une petite pause.** Revenir avec un regard neuf suffit souvent.",
-            "**Servez-vous de l'image.** Sur GameLake, activez le Modèle (toujours actif en Facile), touchez **Bords** pour ne voir que les pièces à côté droit, ou touchez **Apprends-moi** pour que Hop mette une pièce en évidence et montre où elle va.",
+            "**Servez-vous de l'image.** Sur GameLake, activez le Modèle (toujours actif en Facile), touchez **Bords** pour ne voir que les pièces à côté droit, ou touchez **Apprends-moi** pour que Hops mette une pièce en évidence et montre où elle va.",
           ],
         },
         {

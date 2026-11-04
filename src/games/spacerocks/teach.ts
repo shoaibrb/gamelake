@@ -36,7 +36,7 @@ function intercept(
 }
 
 /**
- * Hop's coaching for the sky as it is now: the rock about to hit you comes first, then a saucer,
+ * Hops' coaching for the sky as it is now: the rock about to hit you comes first, then a saucer,
  * then flying too fast, then simply the best rock to shoot next.
  */
 export function coach(st: State): Tip | null {

@@ -1,12 +1,12 @@
 import type { Locale } from "@/lib/i18n";
 import type { CoachKind } from "./teach";
 
-/** "Teach me" in Snake: Hop's coaching lines, and the note that a coached game stays off the leaderboard. */
+/** "Teach me" in Snake: Hops' coaching lines, and the note that a coached game stays off the leaderboard. */
 export type SnakeTeachStrings = {
   on: (kind: CoachKind) => string;
   /** Shown when Teach me is first turned on. */
   hello: string;
-  /** End card / Hop: the score of a coached game isn't sent to the leaderboard. */
+  /** End card / Hops: the score of a coached game isn't sent to the leaderboard. */
   practice: string;
 };
 

@@ -9,7 +9,7 @@ export type ReversiStrings = {
   p1: string;
   p2: string;
   lotus: string;
-  /** What the opponent is called in a lesson: Hop, or the other player in a 2-player game. */
+  /** What the opponent is called in a lesson: Hops, or the other player in a 2-player game. */
   foe2p: string;
   youPass: string;
   hopPass: string;
@@ -33,7 +33,7 @@ export type ReversiStrings = {
 
 export const rvStrings: Record<Locale, ReversiStrings> = {
   en: {
-    help: "Tap a dot to place a disc. Trap Hop's lotus flowers between your lily pads to flip them.",
+    help: "Tap a dot to place a disc. Trap Hops' lotus flowers between your lily pads to flip them.",
     pads: "Lily pads",
     lotus: "Lotus flowers",
     you: "You",
@@ -77,7 +77,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   es: {
-    help: "Toca un punto para poner una ficha. Atrapa las flores de loto de Hop entre tus nenúfares para darles la vuelta.",
+    help: "Toca un punto para poner una ficha. Atrapa las flores de loto de Hops entre tus nenúfares para darles la vuelta.",
     pads: "Nenúfares",
     lotus: "Flores de loto",
     you: "Tú",
@@ -124,7 +124,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   pt: {
-    help: "Toque num ponto para colocar uma peça. Prenda as flores de lótus do Hop entre suas vitórias-régias para virá-las.",
+    help: "Toque num ponto para colocar uma peça. Prenda as flores de lótus do Hops entre suas vitórias-régias para virá-las.",
     pads: "Vitórias-régias",
     lotus: "Flores de lótus",
     you: "Você",
@@ -168,7 +168,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   tr: {
-    help: "Taş koymak için bir noktaya dokun. Hop'un lotus çiçeklerini nilüfer yapraklarının arasına sıkıştırıp çevir.",
+    help: "Taş koymak için bir noktaya dokun. Hops'un lotus çiçeklerini nilüfer yapraklarının arasına sıkıştırıp çevir.",
     pads: "Nilüfer yaprakları",
     lotus: "Lotus çiçekleri",
     you: "Sen",
@@ -211,7 +211,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   fr: {
-    help: "Touchez un point pour poser un pion. Coincez les fleurs de lotus de Hop entre vos nénuphars pour les retourner.",
+    help: "Touchez un point pour poser un pion. Coincez les fleurs de lotus de Hops entre vos nénuphars pour les retourner.",
     pads: "Nénuphars",
     lotus: "Fleurs de lotus",
     you: "Vous",
@@ -258,7 +258,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   de: {
-    help: "Tippe auf einen Punkt, um einen Stein zu setzen. Schließe Hops Lotusblüten zwischen deinen Seerosenblättern ein, um sie umzudrehen.",
+    help: "Tippe auf einen Punkt, um einen Stein zu setzen. Schließe Hops' Lotusblüten zwischen deinen Seerosenblättern ein, um sie umzudrehen.",
     pads: "Seerosenblätter",
     lotus: "Lotusblüten",
     you: "Du",

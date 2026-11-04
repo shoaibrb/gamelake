@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "**About GameLake**: our [dominoes game](/games/dominoes/) is classic two-player Draw or Block dominoes with a double-six set, played against Hop the frog, not Mexican Train. The matching and counting skills are the same, so it's a quick way to practise between family game nights.",
+          text: "**About GameLake**: our [dominoes game](/games/dominoes/) is classic two-player Draw or Block dominoes with a double-six set, played against Hops the frog, not Mexican Train. The matching and counting skills are the same, so it's a quick way to practise between family game nights.",
         },
       ],
     },
@@ -87,7 +87,7 @@ const article: Article = {
                 highlight: true,
               },
               {
-                label: "Hop's train (marked)",
+                label: "Hops' train (marked)",
                 tiles: [
                   [12, 3],
                   [3, 8],
@@ -97,9 +97,9 @@ const article: Article = {
               { label: "Mexican Train", tiles: [[12, 7]] },
             ],
           },
-          alt: "The 12-12 engine in the station with three trains leading out. Your train: 12-5 then 5-9, with the 9 end ringed. Hop's train: 12-3 then 3-8, with an orange marker at its end. The Mexican Train: a single 12-7 tile.",
+          alt: "The 12-12 engine in the station with three trains leading out. Your train: 12-5 then 5-9, with the 9 end ringed. Hops' train: 12-3 then 3-8, with an orange marker at its end. The Mexican Train: a single 12-7 tile.",
           caption:
-            "Round 1 in progress, drawn with numbers for the pips. You can play on your 9, the Mexican Train's 7, or Hop's 8, because his marker shows he couldn't play last time.",
+            "Round 1 in progress, drawn with numbers for the pips. You can play on your 9, the Mexican Train's 7, or Hops' 8, because his marker shows he couldn't play last time.",
         },
         {
           type: "p",
@@ -247,7 +247,7 @@ const article: Article = {
     ],
     [
       "Can I play Mexican Train on GameLake?",
-      "No. GameLake's dominoes is the classic Draw and Block game with a double-six set, one-on-one against Hop the frog, free in your browser.",
+      "No. GameLake's dominoes is the classic Draw and Block game with a double-six set, one-on-one against Hops the frog, free in your browser.",
     ],
   ],
   related: [

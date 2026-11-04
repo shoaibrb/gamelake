@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oyunun galibiyet sayılması için hedefe ulaş, daha çok yıldız için onu ikiye ya da üçe katla. İyi bir hamle göremiyorsan **Öğret**'e dokun: Hop bir yeri işaretler ve neden iyi olduğunu açıklar; örneğin bir çizgiyi temizlediğini, birini neredeyse tamamladığını ya da hâlâ yer varken büyük bir parçayı oynadığını. Böyle bulmacaları seviyor musun? [Balon Patlatma taktiklerini](/tr/rehberler/balon-patlatma-taktikleri/) ya da aynı 9×9'luk, 3×3 kutulu tabloyu kullanan [yeni başlayanlar için Sudoku](/tr/rehberler/sudoku-nasil-oynanir/) rehberini dene.",
+          text: "Oyunun galibiyet sayılması için hedefe ulaş, daha çok yıldız için onu ikiye ya da üçe katla. İyi bir hamle göremiyorsan **Öğret**'e dokun: Hops bir yeri işaretler ve neden iyi olduğunu açıklar; örneğin bir çizgiyi temizlediğini, birini neredeyse tamamladığını ya da hâlâ yer varken büyük bir parçayı oynadığını. Böyle bulmacaları seviyor musun? [Balon Patlatma taktiklerini](/tr/rehberler/balon-patlatma-taktikleri/) ya da aynı 9×9'luk, 3×3 kutulu tabloyu kullanan [yeni başlayanlar için Sudoku](/tr/rehberler/sudoku-nasil-oynanir/) rehberini dene.",
         },
       ],
     },

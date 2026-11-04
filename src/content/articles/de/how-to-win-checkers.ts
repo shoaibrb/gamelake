@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Übe diese Ideen auf GameLake gegen Hop. Auf Leicht patzt er oft, auf Mittel seltener, und auf Schwer rechnet er viele Züge voraus und patzt nicht. Festgefahren? **Zeig's mir** markiert einen guten Zug und sagt dir, warum: ein sicherer Sprung, ein Tausch oder ein Grund, deine Grundreihe zu halten. Neu im Spiel? Fang mit den [Dame Spielregeln](/de/ratgeber/dame-spielregeln/) an.",
+          text: "Übe diese Ideen auf GameLake gegen Hops. Auf Leicht patzt er oft, auf Mittel seltener, und auf Schwer rechnet er viele Züge voraus und patzt nicht. Festgefahren? **Zeig's mir** markiert einen guten Zug und sagt dir, warum: ein sicherer Sprung, ein Tausch oder ein Grund, deine Grundreihe zu halten. Neu im Spiel? Fang mit den [Dame Spielregeln](/de/ratgeber/dame-spielregeln/) an.",
         },
       ],
     },

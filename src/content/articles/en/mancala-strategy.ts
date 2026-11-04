@@ -70,7 +70,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "At the start every pit holds 4 stones, and the only pit 4 steps from your store is your **third pit from the left**. Playing it puts the last stone in your store, so you go again with 1 stone already banked. A strong follow-up is the **sixth pit** (the one next to your store), which now holds 5: it banks another stone and sends four to your opponent's side, away from your own pits. Hop's search agrees with this classic opening on Hard.",
+          text: "At the start every pit holds 4 stones, and the only pit 4 steps from your store is your **third pit from the left**. Playing it puts the last stone in your store, so you go again with 1 stone already banked. A strong follow-up is the **sixth pit** (the one next to your store), which now holds 5: it banks another stone and sends four to your opponent's side, away from your own pits. Hops' search agrees with this classic opening on Hard.",
         },
         {
           type: "diagram",
@@ -98,7 +98,7 @@ const article: Article = {
             board: [2, 1, 0, 3, 2, 1, 12, 2, 1, 0, 5, 3, 2, 14],
             sow: 0,
           },
-          alt: "Your first pit has 2 stones and your third pit is empty, opposite Hop's pit of 5. Sowing the first pit lands the last stone in the empty third pit, and orange arrows move the 5 opposite stones plus your stone into your store.",
+          alt: "Your first pit has 2 stones and your third pit is empty, opposite Hops' pit of 5. Sowing the first pit lands the last stone in the empty third pit, and orange arrows move the 5 opposite stones plus your stone into your store.",
           caption:
             "2 stones, 2 steps, into an empty pit facing 5 stones: a 6-stone capture.",
         },
@@ -128,20 +128,20 @@ const article: Article = {
             side: 1,
             bad: [3],
           },
-          alt: "Hop's pit on the far right of the top row has 2 stones. Sowing it lands the last stone in Hop's empty pit opposite your 9-stone pit, and orange arrows carry your 9 stones plus his 1 into Hop's store on the left.",
+          alt: "Hops' pit on the far right of the top row has 2 stones. Sowing it lands the last stone in Hops' empty pit opposite your 9-stone pit, and orange arrows carry your 9 stones plus his 1 into Hops' store on the left.",
           caption:
-            "Danger: Hop's 2-stone pit lands in his empty pit, right across from your 9 stones. Leave it and he takes 10.",
+            "Danger: Hops' 2-stone pit lands in his empty pit, right across from your 9 stones. Leave it and he takes 10.",
         },
         {
           type: "ol",
           items: [
-            "**Move the pile.** Sowing the 9 stones spreads them along your row and onto Hop's side, and one of them fills his empty pit.",
+            "**Move the pile.** Sowing the 9 stones spreads them along your row and onto Hops' side, and one of them fills his empty pit.",
             "**Block the landing.** Drop a stone into the empty pit he needs (or into the pit he would sow from, so it overshoots). A pit that isn't empty can't capture.",
           ],
         },
         {
           type: "tip",
-          text: "When you press Teach me on GameLake and a pile of yours is in danger, Hop lights up the pit to play and says whether it moves the pile to safety or blocks the landing.",
+          text: "When you press Teach me on GameLake and a pile of yours is in danger, Hops lights up the pit to play and says whether it moves the pile to safety or blocks the landing.",
         },
       ],
     },
@@ -176,7 +176,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "It's a lot to count at first, which is why [Mancala on GameLake](/games/mancala/) shows the number of stones on every pit and a lime count of the stones still in hand while sowing. Play Hop on Easy to practise the counting, use **Teach me** when you're unsure, then move up to Hard: Hop looks about eleven moves ahead there. When you know the basics, the Daily puzzle gives you a fresh endgame to win every day.",
+          text: "It's a lot to count at first, which is why [Mancala on GameLake](/games/mancala/) shows the number of stones on every pit and a lime count of the stones still in hand while sowing. Play Hops on Easy to practise the counting, use **Teach me** when you're unsure, then move up to Hard: Hops looks about eleven moves ahead there. When you know the basics, the Daily puzzle gives you a fresh endgame to win every day.",
         },
       ],
     },

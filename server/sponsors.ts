@@ -2,9 +2,11 @@
  * Sponsors, set per game from the admin portal (Sponsors tab):
  * - a button under the game (sponsor text + label + link, shown or hidden), on every game;
  * - a backdrop picture behind the board (replaces the painted lake), on every game;
- * - a card-back picture for card games (Cards category);
- * - sponsor jigsaw pictures, offered in Jigsaw's picture picker.
- * Pictures are stored in D1 (`sponsor_art`, keyed "<game>" for card backs, "bg:<game>", "jig:<id>") and served
+ * - a card-back picture for card games (Cards category), also used as the tile back on Dominoes;
+ * - a logo (transparent PNG/WebP), shown on the win screen of every game and in game-specific spots (board or
+ *   table centre, Mahjong under the tiles, Mini Golf billboard, Pinball bumpers, bonus items);
+ * - sponsor jigsaw pictures, offered in Jigsaw's picture picker, optionally as the Daily Jigsaw on chosen dates.
+ * Pictures are stored in D1 (`sponsor_art`, keyed "<game>" for card backs, "bg:<game>", "logo:<game>", "jig:<id>") and served
  * from /api/sponsor-art/<key>?v=<version>, so browsers cache them for good.
  * Only gamelake.com shows them; embedded games keep the normal look.
  */
@@ -17,23 +19,45 @@ export const SPONSOR_SCHEMA = `CREATE TABLE IF NOT EXISTS sponsor_art (
   )`;
 
 export type SponsorButton = { on: boolean; label: string; url: string; tag?: string };
-export type SponsorJigsaw = { id: string; title: string; url: string; on: boolean; v: number };
+export type SponsorJigsaw = { id: string; title: string; url: string; on: boolean; v: number; dates?: string[] };
 export type SponsorSettings = {
   buttons: Record<string, SponsorButton>;
   /** Card backs: game → picture version. */
   backs: Record<string, number>;
   /** Backdrops: game → picture version. */
   bgs: Record<string, number>;
+  /** Logos: game → picture version. */
+  logos: Record<string, number>;
   jigsaw: SponsorJigsaw[];
 };
 /** What the site needs (only things switched on). */
 export type PublicSponsors = {
-  games: Record<string, { back?: string; bg?: string; button?: { label: string; url: string; tag?: string } }>;
-  jigsaw: { id: string; title: string; url: string; src: string }[];
+  games: Record<string, PublicGameSponsor>;
+  jigsaw: { id: string; title: string; url: string; src: string; dates?: string[] }[];
+};
+export type PublicGameSponsor = {
+  back?: string;
+  bg?: string;
+  button?: { label: string; url: string; tag?: string };
+  /** The logo, with where it links (the button's link) and its small text (the button's), when set. */
+  logo?: { src: string; url?: string; tag?: string };
 };
 
 export const isGameId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
-export const isArtKey = (x: string) => /^(?:[a-z0-9]{2,24}|bg:[a-z0-9]{2,24}|jig:[a-z0-9]{6,16})$/.test(x);
+export const isArtKey = (x: string) => /^(?:[a-z0-9]{2,24}|(?:bg|logo):[a-z0-9]{2,24}|jig:[a-z0-9]{6,16})$/.test(x);
+
+/** Dates for the Daily Jigsaw ("YYYY-MM-DD"), cleaned: real dates only, no repeats, sorted, at most 120. */
+export function cleanDates(raw: unknown): string[] | null {
+  if (!Array.isArray(raw) || raw.length > 120) return null;
+  const out = new Set<string>();
+  for (const d of raw) {
+    if (typeof d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+    const t = new Date(`${d}T00:00:00Z`);
+    if (Number.isNaN(t.getTime()) || t.toISOString().slice(0, 10) !== d) return null;
+    out.add(d);
+  }
+  return [...out].sort();
+}
 export const artUrl = (key: string, v: number) => `/api/sponsor-art/${key}?v=${v}`;
 
 /** Sponsor links: http(s) only, no credentials, sensible length. */
@@ -53,11 +77,11 @@ export const cleanLabel = (raw: unknown, max = 40): string => (typeof raw === "s
 
 export async function readSponsors(db: D1Database): Promise<SponsorSettings> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'sponsors'").first<{ value: string }>().catch(() => null);
-  const empty: SponsorSettings = { buttons: {}, backs: {}, bgs: {}, jigsaw: [] };
+  const empty: SponsorSettings = { buttons: {}, backs: {}, bgs: {}, logos: {}, jigsaw: [] };
   if (!row) return empty;
   try {
     const v = JSON.parse(row.value) as Partial<SponsorSettings>;
-    return { buttons: v.buttons ?? {}, backs: v.backs ?? {}, bgs: v.bgs ?? {}, jigsaw: Array.isArray(v.jigsaw) ? v.jigsaw : [] };
+    return { buttons: v.buttons ?? {}, backs: v.backs ?? {}, bgs: v.bgs ?? {}, logos: v.logos ?? {}, jigsaw: Array.isArray(v.jigsaw) ? v.jigsaw : [] };
   } catch {
     return empty;
   }
@@ -78,12 +102,20 @@ export function publicSponsors(v: SponsorSettings): PublicSponsors {
   }
   for (const [g, ver] of Object.entries(v.backs)) if (ver) add(g, { back: artUrl(g, ver) });
   for (const [g, ver] of Object.entries(v.bgs)) if (ver) add(g, { bg: artUrl(`bg:${g}`, ver) });
-  const jigsaw = v.jigsaw.filter((j) => j.on).map((j) => ({ id: j.id, title: j.title, url: j.url, src: artUrl(`jig:${j.id}`, j.v) }));
+  for (const [g, ver] of Object.entries(v.logos)) {
+    if (!ver) continue;
+    const b = v.buttons[g];
+    add(g, { logo: { src: artUrl(`logo:${g}`, ver), ...(b?.url ? { url: b.url } : {}), ...(b?.tag ? { tag: b.tag } : {}) } });
+  }
+  const jigsaw = v.jigsaw
+    .filter((j) => j.on)
+    .map((j) => ({ id: j.id, title: j.title, url: j.url, src: artUrl(`jig:${j.id}`, j.v), ...(j.dates?.length ? { dates: j.dates } : {}) }));
   return { games, jigsaw };
 }
 
 const MIMES = new Set(["image/webp", "image/png", "image/jpeg"]);
-/** Largest picture accepted (the portal shrinks uploads first: card backs 360×504, backdrops 1600×1000, jigsaw 1024×768). */
+/** Largest picture accepted (the portal shrinks uploads first: card backs 360×504, backdrops 1600×1000, jigsaw 1024×768,
+ * logos at most 512 px on the longer side, transparency kept). */
 export const MAX_IMAGE_CHARS = 950_000;
 
 /** "data:image/webp;base64,…" → parts, or null if it isn't a picture of a sensible size. */

@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Gözünde canlandırmak zor mu? **Öğret**'i aç, Hop hepsini senin için çizer: incinin nereye düşeceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve seçtiği bloğa gideceği çizgiyi. Yardımlı oyunlar alıştırmadır ve sıralamaya girmez.",
+          text: "Gözünde canlandırmak zor mu? **Öğret**'i aç, Hops hepsini senin için çizer: incinin nereye düşeceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve seçtiği bloğa gideceği çizgiyi. Yardımlı oyunlar alıştırmadır ve sıralamaya girmez.",
         },
       ],
     },

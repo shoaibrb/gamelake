@@ -175,7 +175,7 @@ const article: Article = {
           items: [
             "**Shuffle** mixes the remaining tiles into a new arrangement that can still be finished. Use it when no pairs are left; it costs 50 points and the three-star result.",
             "**Undo** takes back your last pair (up to 40 in a row) for 10 points.",
-            "**Teach me** has Hop light up a pair and explain why it's a good one, after a quick search to check it won't leave the board stuck.",
+            "**Teach me** has Hops light up a pair and explain why it's a good one, after a quick search to check it won't leave the board stuck.",
             "**Combos:** every pair is worth 10 points, and pairs made within four seconds of each other multiply that, up to five times.",
           ],
         },

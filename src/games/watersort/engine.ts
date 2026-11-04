@@ -237,7 +237,7 @@ export function solveFast(ts: Tubes): Solution | null {
 }
 
 /**
- * The line Hop plays and teaches: shortest possible on boards up to 8 colours,
+ * The line Hops plays and teaches: shortest possible on boards up to 8 colours,
  * close to shortest on bigger ones. Level par comes from the same search.
  */
 export function solveBest(ts: Tubes): Solution | null {

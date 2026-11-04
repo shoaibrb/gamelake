@@ -152,11 +152,11 @@ const article: TranslatedArticle = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Hop'un eli: 11 + 4 + 2 = 17 puan",
+            handLabel: "Hops'un eli: 11 + 4 + 2 = 17 puan",
           },
           alt: "Bir elde kalan üç domino taşı: 6-5, 3-1 ve 2-0, toplam 17 puan.",
           caption:
-            "Elini ilk sen bitirdin ve Hop'un elinde bu üç taş kaldı, yani 17 puan alıyorsun. Bunun çoğu, Hop'un bir türlü elinden çıkaramadığı 6-5'ten geliyor.",
+            "Elini ilk sen bitirdin ve Hops'un elinde bu üç taş kaldı, yani 17 puan alıyorsun. Bunun çoğu, Hops'un bir türlü elinden çıkaramadığı 6-5'ten geliyor.",
         },
         {
           type: "p",
@@ -169,16 +169,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in dominosu](/tr/oyunlar/domino/) iki kişiliktir: sen ve kurbağa Hop. İkiniz de çift altılı setten 7'şer taş alırsınız, kalan 14 taş pazarı oluşturur. En yüksek çift başlar, ikinizde de çift yoksa en ağır taş.",
+          text: "[GameLake'in dominosu](/tr/oyunlar/domino/) iki kişiliktir: sen ve kurbağa Hops. İkiniz de çift altılı setten 7'şer taş alırsınız, kalan 14 taş pazarı oluşturur. En yüksek çift başlar, ikinizde de çift yoksa en ağır taş.",
         },
         {
           type: "ul",
           items: [
             "**Çekmeli ya da Bloklu.** Varsayılan olarak çekmeli kurallar açıktır. Pas geçtiğin ama taş çekmediğin Bloklu oyuna geçmek için Kurallar düğmesine dokun.",
-            "**Kolay, Orta ya da Zor.** Kolay 50 puana kadar oynanır; Orta ve Zor 100 puana kadar. Zor'daki Hop hangi sayılara oynayamadığını hatırlar.",
+            "**Kolay, Orta ya da Zor.** Kolay 50 puana kadar oynanır; Orta ve Zor 100 puana kadar. Zor'daki Hops hangi sayılara oynayamadığını hatırlar.",
             "**Taş oynamak.** Uyan taşlar elinde yukarı kalkar. Birine dokun ya da bir uca sürükle; iki uca da uyuyorsa istediğin uca dokun.",
-            "**Puanlama.** Elini önce bitirirsen Hop'un elindeki puanları alırsın. Kilitlenen elde hafif olan el kazanır ve diğer elin puanlarını alır; eşitlikte kimse puan almaz.",
-            "**Öğret.** Takıldın mı? Öğret'e bas, Hop iyi bir taşı işaretler ve nedenini açıklar; örneğin ağır bir taştan kurtulduğunu ya da onun eşleştiremeyeceği bir sayı bıraktığını söyler.",
+            "**Puanlama.** Elini önce bitirirsen Hops'un elindeki puanları alırsın. Kilitlenen elde hafif olan el kazanır ve diğer elin puanlarını alır; eşitlikte kimse puan almaz.",
+            "**Öğret.** Takıldın mı? Öğret'e bas, Hops iyi bir taşı işaretler ve nedenini açıklar; örneğin ağır bir taştan kurtulduğunu ya da onun eşleştiremeyeceği bir sayı bıraktığını söyler.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Domino 2 kişiyle oynanır mı?",
-      "Evet. İki kişilik oyun klasik dominodur: kişi başı 7 taş, pazarda 14 taş, 100'e ilk ulaşan kazanır. GameLake'te kurbağa Hop'a karşı bire bir ücretsiz oynayabilirsin.",
+      "Evet. İki kişilik oyun klasik dominodur: kişi başı 7 taş, pazarda 14 taş, 100'e ilk ulaşan kazanır. GameLake'te kurbağa Hops'a karşı bire bir ücretsiz oynayabilirsin.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

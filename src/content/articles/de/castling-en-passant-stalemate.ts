@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Das Schach auf GameLake beherrscht jede dieser Regeln, auch Rochade, en passant und Bauernumwandlung, du kannst sie also gegen Hop oder mit einem Freund üben. Die Figuren selbst sind noch neu für dich? Fang mit [Schachfiguren und ihre Züge](/de/ratgeber/schachfiguren-zuege/) an.",
+          text: "Das Schach auf GameLake beherrscht jede dieser Regeln, auch Rochade, en passant und Bauernumwandlung, du kannst sie also gegen Hops oder mit einem Freund üben. Die Figuren selbst sind noch neu für dich? Fang mit [Schachfiguren und ihre Züge](/de/ratgeber/schachfiguren-zuege/) an.",
         },
       ],
     },

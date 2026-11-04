@@ -15,7 +15,7 @@ import {
 import { Arrow, C, Svg } from "./Diagram";
 
 /*
- * The Ping Pong table seen from above, in the game's own units (300 × 400, you at the bottom, Hop at the top).
+ * The Ping Pong table seen from above, in the game's own units (300 × 400, you at the bottom, Hops at the top).
  * A shot is traced with the game's engine (hitBall + stepBall), so its angle, curve and rail bounces are
  * exactly what the game does.
  */
@@ -28,7 +28,7 @@ type Trace = {
   end: Ball;
 };
 
-/** The ball off your paddle (centre `you`) where it meets the paddle at `u`, with a swipe, to Hop's end. */
+/** The ball off your paddle (centre `you`) where it meets the paddle at `u`, with a swipe, to Hops' end. */
 function trace(you: number, u: number, swipe: number, rally: number): Trace {
   const tune = TUNE.medium;
   const w = tune.padW[0];

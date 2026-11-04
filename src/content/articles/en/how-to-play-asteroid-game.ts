@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake the game is called [Space Rocks](/games/asteroid-game/). Hop the frog flies a lily-pad spaceship through a starry night sky, the rocks are friendly lumps in lavender, grey and sand, and the saucers have little smiling faces. The rules are the classic arcade ones.",
+          text: "On GameLake the game is called [Space Rocks](/games/asteroid-game/). Hops the frog flies a lily-pad spaceship through a starry night sky, the rocks are friendly lumps in lavender, grey and sand, and the saucers have little smiling faces. The rules are the classic arcade ones.",
         },
       ],
     },
@@ -109,7 +109,7 @@ const article: Article = {
               ],
             ],
           },
-          alt: "The night sky with a dashed border. Hop's ship sits near the right edge pointing right; an arrow leaves the right edge and another enters from the left at the same height. A shot that left the right side is about to hit a medium rock near the left edge.",
+          alt: "The night sky with a dashed border. Hops' ship sits near the right edge pointing right; an arrow leaves the right edge and another enters from the left at the same height. A shot that left the right side is about to hit a medium rock near the left edge.",
           caption:
             "Leave by one edge and you come back by the opposite one. Shots wrap too, so the rock on the left can be hit from the right.",
         },
@@ -255,7 +255,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Turn on **Teach me** and the game slows down a little while Hop coaches you: he rings the rock that's about to reach you, draws a dotted line to the spot where your shot will meet it, and tells you when you're flying too fast. Coached games are practice, so they don't set a best score. For strategy beyond the rules, read [our tips for a high score](/guides/asteroid-game-tips/).",
+          text: "Turn on **Teach me** and the game slows down a little while Hops coaches you: he rings the rock that's about to reach you, draws a dotted line to the spot where your shot will meet it, and tells you when you're flying too fast. Coached games are practice, so they don't set a best score. For strategy beyond the rules, read [our tips for a high score](/guides/asteroid-game-tips/).",
         },
       ],
     },

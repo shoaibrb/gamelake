@@ -208,7 +208,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake folgt den amerikanischen Standardregeln, dieselben Gewohnheiten helfen dir also gegen Hop und in jeder Partie nach Turnierregeln.",
+          text: "GameLake folgt den amerikanischen Standardregeln, dieselben Gewohnheiten helfen dir also gegen Hops und in jeder Partie nach Turnierregeln.",
         },
       ],
     },

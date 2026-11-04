@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A batalha naval é aquele clássico de afundar os navios do outro adivinhando as casas. No GameLake você joga contra o sapo Hop ou contra uma pessoa de verdade numa mesa online. Veja como começar uma partida com alguém que você conhece:",
+          text: "A batalha naval é aquele clássico de afundar os navios do outro adivinhando as casas. No GameLake você joga contra o sapo Hops ou contra uma pessoa de verdade numa mesa online. Veja como começar uma partida com alguém que você conhece:",
         },
         {
           type: "ol",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
             ["Se o tempo do tiro acabar", "A partida vai para o outro jogador"],
             ["Se cair a conexão", "30 segundos para voltar"],
           ],
-          caption: "A mesa online segue as mesmas regras do jogo contra o Hop, com um relógio a mais.",
+          caption: "A mesa online segue as mesmas regras do jogo contra o Hops, com um relógio a mais.",
         },
       ],
     },
@@ -71,11 +71,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Sem amigo por perto? Escolha **Partida rápida**. O GameLake junta você com a próxima pessoa que estiver procurando uma partida de batalha naval. Se ninguém aparecer em **20 segundos**, o Hop senta no lugar e você joga contra ele, então nunca fica olhando para um lago vazio.",
+          text: "Sem amigo por perto? Escolha **Partida rápida**. O GameLake junta você com a próxima pessoa que estiver procurando uma partida de batalha naval. Se ninguém aparecer em **20 segundos**, o Hops senta no lugar e você joga contra ele, então nunca fica olhando para um lago vazio.",
         },
         {
           type: "p",
-          text: "As vitórias contra pessoas de verdade contam na aba **Online** do ranking, embaixo do jogo, para hoje, a semana e desde sempre. As partidas contra o Hop ficam nos rankings Fácil, Médio e Difícil.",
+          text: "As vitórias contra pessoas de verdade contam na aba **Online** do ranking, embaixo do jogo, para hoje, a semana e desde sempre. As partidas contra o Hops ficam nos rankings Fácil, Médio e Difícil.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Mude a posição dos barcos toda partida.** Um amigo lembra onde estavam seus barcos da última vez; o Hop, não.",
+            "**Mude a posição dos barcos toda partida.** Um amigo lembra onde estavam seus barcos da última vez; o Hops, não.",
             "**Procure em xadrez.** Todo barco tem pelo menos duas casas, então atirando em uma casa sim, outra não, você acha todos.",
             "**Depois de um acerto, atire em volta,** e siga a linha quando tiver dois acertos lado a lado.",
             "**Não atire na água em volta de um barco afundado.** Os barcos nunca se encostam, então essas casas estão sempre vazias.",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "E se ninguém entrar na minha partida?",
-      "A mesa de um amigo fica aberta por até uma hora. Na Partida rápida, se ninguém aparecer em 20 segundos, o sapo Hop senta no lugar e você joga contra ele.",
+      "A mesa de um amigo fica aberta por até uma hora. Na Partida rápida, se ninguém aparecer em 20 segundos, o sapo Hops senta no lugar e você joga contra ele.",
     ],
     [
       "Dá para jogar de novo depois?",

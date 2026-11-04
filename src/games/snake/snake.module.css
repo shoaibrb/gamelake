@@ -190,7 +190,7 @@
 .teachLabel {
   margin-left: 6px;
 }
-/* narrow phones: the stats row only has room for Hop's face; the label stays as the button's name */
+/* narrow phones: the stats row only has room for Hops' face; the label stays as the button's name */
 @media (max-width: 440px) {
   .teachBtn {
     min-width: 44px;

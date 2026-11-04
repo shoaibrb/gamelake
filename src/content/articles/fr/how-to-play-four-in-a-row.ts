@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pas besoin de plateau pour apprendre : [le 4 en ligne de GameLake](/fr/jeux/4-en-ligne/) utilise la même grille de 7×6, avec des jetons verts pour vous et orange pour Hop la grenouille ou pour un ami.",
+          text: "Pas besoin de plateau pour apprendre : [le 4 en ligne de GameLake](/fr/jeux/4-en-ligne/) utilise la même grille de 7×6, avec des jetons verts pour vous et orange pour Hops la grenouille ou pour un ami.",
         },
       ],
     },
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Touchez (ou cliquez) une colonne pour lâcher votre jeton vert. Affrontez **Hop la grenouille** en Facile, Moyen ou Difficile : en Facile il voit deux coups à l'avance, en Moyen quatre et en Difficile six, ce qui fait du Difficile un vrai défi. Choisissez **2 joueurs** pour affronter un ami sur le même téléphone ou ordinateur, en vous le passant à chaque tour. C'est gratuit, ça marche dans le navigateur et sans téléchargement.",
+          text: "Touchez (ou cliquez) une colonne pour lâcher votre jeton vert. Affrontez **Hops la grenouille** en Facile, Moyen ou Difficile : en Facile il voit deux coups à l'avance, en Moyen quatre et en Difficile six, ce qui fait du Difficile un vrai défi. Choisissez **2 joueurs** pour affronter un ami sur le même téléphone ou ordinateur, en vous le passant à chaque tour. C'est gratuit, ça marche dans le navigateur et sans téléchargement.",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer au 4 en ligne tout seul ?",
-      "Oui. Sur GameLake, vous pouvez affronter Hop la grenouille en Facile, Moyen ou Difficile, ou choisir 2 joueurs pour jouer avec un ami sur un seul appareil.",
+      "Oui. Sur GameLake, vous pouvez affronter Hops la grenouille en Facile, Moyen ou Difficile, ou choisir 2 joueurs pour jouer avec un ami sur un seul appareil.",
     ],
   ],
   related: [

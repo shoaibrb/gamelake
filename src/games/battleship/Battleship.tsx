@@ -249,7 +249,7 @@ export function Battleship({ locale }: { locale: Locale }) {
       setTheirs(sv.theirs);
       setTally(readTally(`battleship-${sv.level}`));
     } else begin("easy");
-    // opened from an invite link: go straight to that table (the game against Hop stays saved as it was)
+    // opened from an invite link: go straight to that table (the game against Hops stays saved as it was)
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
       goOnline();
@@ -307,7 +307,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     [level, profile, say, v, t, c, begin],
   );
 
-  // Hop's turn: keep firing while he hits
+  // Hops' turn: keep firing while he hits
   useEffect(() => {
     if (online || phase !== "hop" || !mine || !theirs) return;
     const id = setTimeout(() => {
@@ -387,7 +387,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, view?.status, view?.round, og?.phase, iPlaced, og?.placed?.join()]);
 
-  // a shot landed: sound, splash and a word from Hop, as in the game against him
+  // a shot landed: sound, splash and a word from Hops, as in the game against him
   const seenShot = useRef("");
   useEffect(() => {
     if (!online || !view || !og?.last) return;
@@ -455,7 +455,7 @@ export function Battleship({ locale }: { locale: Locale }) {
     if (allSunk(r.board)) finish("won", mine, r.board);
   };
 
-  // "Teach me" (against Hop only): Hop lights up a good square on his lake and says why.
+  // "Teach me" (against Hops only): Hops lights up a good square on his lake and says why.
   const useTeach = () => {
     unlock();
     if (online || phase !== "you" || !theirs) return;
@@ -573,7 +573,7 @@ export function Battleship({ locale }: { locale: Locale }) {
                 setPhase("you");
                 say("idle", v.yourTurn);
                 sfx.flag();
-                // on phones, bring Hop, his lake and yours into one screen
+                // on phones, bring Hops, his lake and yours into one screen
                 const el = wrap.current;
                 if (phone && el) {
                   const y = el.getBoundingClientRect().top + window.scrollY - 120;
@@ -629,7 +629,7 @@ export function Battleship({ locale }: { locale: Locale }) {
                 />
               </div>
               {phone ? (
-                // your lake stays put underneath, small; it lights up while Hop fires
+                // your lake stays put underneath, small; it lights up while Hops fires
                 <div className={s.mineRow}>
                   <Grid
                     board={shownMine}

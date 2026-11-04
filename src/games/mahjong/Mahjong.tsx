@@ -19,6 +19,7 @@ import {
   type EndCard,
 } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
@@ -348,7 +349,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
     say("think", t.hop.start);
   };
 
-  // "Teach me": Hop lights up the pair a careful player would take and says why.
+  // "Teach me": Hops lights up the pair a careful player would take and says why.
   const useTeach = () => {
     if (!state || status === "won") return;
     const l = teach(state);
@@ -466,6 +467,8 @@ export function Mahjong({ locale }: { locale: Locale }) {
             role="group"
             aria-label="Mahjong"
           >
+            {/* the sponsor's logo sits under the tiles and shows as the middle clears */}
+            <SponsorBoardMark locale={locale} size={0.5} opacity={0.55} />
             {state.slots.map((p, i) => {
               const k = state.kinds[i];
               const gone = k === null;

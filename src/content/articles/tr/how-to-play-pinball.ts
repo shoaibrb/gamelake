@@ -63,7 +63,7 @@ const article: TranslatedArticle = {
             "**Sapanlar:** paletlerin üstündeki üçgenler. Lastik kenarları topu masanın karşısına fırlatır.",
             "**Şeritler:** topun içinden yuvarlandığı dar kanallar. Burada en üstteki üç nilüfer şeridi.",
             "**Hedefler:** vurulacak şeyler. Sabit hedefler (H, O ve P) yerinde kalır; devrilen hedefler (nilüferler) vurulunca yatar.",
-            "**Delik:** topu bir an yakalayıp geri fırlatan bir çukur. Bu masada Hop'un içi boş kütüğü.",
+            "**Delik:** topu bir an yakalayıp geri fırlatan bir çukur. Bu masada Hops'un içi boş kütüğü.",
             "**Yörüngeler:** masanın üstünü dolaşan, sol ya da sağ taraftan girilen uzun halkalar.",
             "**İç şeritler, dış şeritler ve çıkış:** alttaki kanallar. İç şeritler topu bir palete geri verir; dış şeritler ve paletlerin arasındaki boşluk topu kaybettirir.",
           ],
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ne yapacağını bilemiyor musun? **Öğret**'e bas; Hop sıradaki atışı ve paletin onu vuracağın noktasını işaretler (yardımlı oyunlar rekora sayılmaz). Baştan bilmen gereken iki şey var. Birincisi, kalkık bir palet topu **yakalar**: topun yukarıda tuttuğun bir palete yuvarlanmasına izin verirsen paletin dibinde durur ve acele etmene gerek kalmaz. İkincisi, topun paletin **neresinde** olduğu nereye gideceğini belirler; [pinball taktikleri rehberi](/tr/rehberler/pinball-taktikleri/) bunu çizimlerle anlatıyor.",
+          text: "Ne yapacağını bilemiyor musun? **Öğret**'e bas; Hops sıradaki atışı ve paletin onu vuracağın noktasını işaretler (yardımlı oyunlar rekora sayılmaz). Baştan bilmen gereken iki şey var. Birincisi, kalkık bir palet topu **yakalar**: topun yukarıda tuttuğun bir palete yuvarlanmasına izin verirsen paletin dibinde durur ve acele etmene gerek kalmaz. İkincisi, topun paletin **neresinde** olduğu nereye gideceğini belirler; [pinball taktikleri rehberi](/tr/rehberler/pinball-taktikleri/) bunu çizimlerle anlatıyor.",
         },
         {
           type: "diagram",
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
             ],
             ["Yörünge (sol ya da sağ halka)", "1.000 (çoklu topta 3.000)"],
             [
-              "Hop'un kütüğü",
+              "Hops'un kütüğü",
               "750 (çoklu topu başlatınca 2.500, çoklu top sırasında jackpot için 5.000)",
             ],
             ["Ustalık atışı", "3.000"],
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Çoklu top, masada aynı anda birden fazla top olması demektir ve en büyük puanlar buradadır. Onu yakmak için soldaki **H, O ve P** hedeflerine vur, sonra topu sağdaki **Hop'un kütüğüne** sok. Hop topu bir an tutar, iki top daha fırlar ve yerleşmen için 12 saniyelik top kurtarma alırsın.",
+          text: "Çoklu top, masada aynı anda birden fazla top olması demektir ve en büyük puanlar buradadır. Onu yakmak için soldaki **H, O ve P** hedeflerine vur, sonra topu sağdaki **Hops'un kütüğüne** sok. Hops topu bir an tutar, iki top daha fırlar ve yerleşmen için 12 saniyelik top kurtarma alırsın.",
         },
         {
           type: "p",
@@ -253,7 +253,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Pinball'da çoklu top nedir?",
-      "Çoklu top, aynı anda iki ya da daha fazla topun oyunda olduğu bir moddur; genelde normal atışlardan çok daha değerli jackpotlar içerir. GameLake'te onu H-O-P hedefleriyle yakar, Hop'un kütüğünde başlatırsın.",
+      "Çoklu top, aynı anda iki ya da daha fazla topun oyunda olduğu bir moddur; genelde normal atışlardan çok daha değerli jackpotlar içerir. GameLake'te onu H-O-P hedefleriyle yakar, Hops'un kütüğünde başlatırsın.",
     ],
     [
       "Pinball'u telefonumda oynayabilir miyim?",

@@ -388,7 +388,7 @@
 }
 
 /* On phones the end card covers the whole screen; the online cards stay over the board instead,
-   so the mode tabs above stay usable (switch back to Hop without pressing Cancel). */
+   so the mode tabs above stay usable (switch back to Hops without pressing Cancel). */
 @media (max-width: 640px) {
   /* doubled class: must beat the end card's phone rule (position: fixed) whatever order the CSS loads in */
   .onBoard.onBoard {
@@ -414,7 +414,7 @@
   }
 }
 
-/* × on the "Play someone online" card: back to playing Hop */
+/* × on the "Play someone online" card: back to playing Hops */
 .close {
   position: absolute;
   top: 10px;
@@ -541,7 +541,7 @@
 .cardMascot {
   display: contents;
 }
-/* phones: Hop already sits above the board, and the card needs the room for the code */
+/* phones: Hops already sits above the board, and the card needs the room for the code */
 @media (max-width: 480px) {
   .cardMascot {
     display: none;

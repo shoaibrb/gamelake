@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Amiral Battı, pek çok kişinin Battleship kutu oyunundan da bildiği klasik deniz tahmin oyunudur. GameLake'te sen ve Hop, A'dan J'ye sıralar ve 1'den 10'a sütunlardan oluşan 10×10'luk bir göle beşer tekne saklarsınız:",
+          text: "Amiral Battı, pek çok kişinin Battleship kutu oyunundan da bildiği klasik deniz tahmin oyunudur. GameLake'te sen ve Hops, A'dan J'ye sıralar ve 1'den 10'a sütunlardan oluşan 10×10'luk bir göle beşer tekne saklarsınız:",
         },
         {
           type: "table",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O yüzden dama tahtanı ortadan başlat ve dışa doğru ilerle. Iskalar biriktikçe kafandan yeniden say: ıskalarla çevrilmiş bir kare artık vapuru tutamaz, bu yüzden açık su parçaları en iyi hedefler olur. Hop'un **Zor**'da oynadığı tam olarak bu saymadır.",
+          text: "O yüzden dama tahtanı ortadan başlat ve dışa doğru ilerle. Iskalar biriktikçe kafandan yeniden say: ıskalarla çevrilmiş bir kare artık vapuru tutamaz, bu yüzden açık su parçaları en iyi hedefler olur. Hops'un **Zor**'da oynadığı tam olarak bu saymadır.",
         },
       ],
     },
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Zor'daki Hop'a karşı kenarları tercih et.** Zor, teknelerin sığma ihtimalinin en yüksek olduğu yere, yani ortaya nişan alır. Oyunun kendi koduyla yaptığımız 3.000 test oyununda, karelerinin en az yarısı kenarda olan filolar, beşte birinden azı orada olan filolardan Zor'a karşı yaklaşık dört atış daha uzun dayandı.",
+            "**Zor'daki Hops'a karşı kenarları tercih et.** Zor, teknelerin sığma ihtimalinin en yüksek olduğu yere, yani ortaya nişan alır. Oyunun kendi koduyla yaptığımız 3.000 test oyununda, karelerinin en az yarısı kenarda olan filolar, beşte birinden azı orada olan filolardan Zor'a karşı yaklaşık dört atış daha uzun dayandı.",
             "**Kolay ve Orta'da pek fark etmez.** Kolay rastgele ateş eder, Orta dama tahtası deseniyle avlanır; bu yüzden hiçbir diziliş diğerinden çok daha güvenli değildir. Test oyunlarımızda fark yaklaşık bir atıştı.",
             "**İnsanlara karşı desenlerden kaçın.** Beş teknenin hepsini sıraya dizmek ya da her oyunda aynı dizilişi kullanmak fark edilir. Kenarları ve açık suyu, yatayı ve dikeyi karıştır.",
             "**Kanoyu iyi sakla.** İki karelik olduğu için bulunması en zor teknedir: Zor'a karşı test oyunlarımızın yarısından fazlasında en son ayakta kalan tekneydi ve hâlâ yüzen bir tekne, henüz kaybedilmemiş bir oyun demektir.",
@@ -236,11 +236,11 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Hop nasıl oynar",
+      heading: "Hops nasıl oynar",
       blocks: [
         {
           type: "table",
-          head: ["Seviye", "Hop nasıl avlanır", "İsabetten sonra"],
+          head: ["Seviye", "Hops nasıl avlanır", "İsabetten sonra"],
           rows: [
             ["Kolay", "Rastgele kareler", "Tekneyi bitirir"],
             [
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Zor'u yenmek için en az onun kadar iyi avlanman gerekir; bu da dama tahtasını, önce ortayı ve değmeme kuralını birlikte kullanmak demektir. Mantık ve olasılık oyunlarını seviyorsan [Mayın Tarlası nasıl kazanılır](/tr/rehberler/mayin-tarlasi-nasil-kazanilir/) aynı türden düşünmeyi kullanır; [dama taktikleri](/tr/rehberler/dama-taktikleri/) ve [4 Taş nasıl kazanılır](/tr/rehberler/4-tas-nasil-kazanilir/) da Hop'a karşı iyi sonraki meydan okumalardır.",
+          text: "Zor'u yenmek için en az onun kadar iyi avlanman gerekir; bu da dama tahtasını, önce ortayı ve değmeme kuralını birlikte kullanmak demektir. Mantık ve olasılık oyunlarını seviyorsan [Mayın Tarlası nasıl kazanılır](/tr/rehberler/mayin-tarlasi-nasil-kazanilir/) aynı türden düşünmeyi kullanır; [dama taktikleri](/tr/rehberler/dama-taktikleri/) ve [4 Taş nasıl kazanılır](/tr/rehberler/4-tas-nasil-kazanilir/) da Hops'a karşı iyi sonraki meydan okumalardır.",
         },
       ],
     },
@@ -269,7 +269,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Gemileri koymak için en iyi yer neresi?",
-      "Her zaman güvenli olan bir kare yok, ama Zor'daki Hop gibi olasılığa dayalı bir rakibe karşı kenarlardaki tekneler biraz daha uzun dayanır, çünkü önce orta aranır. İnsanlara karşı tahmin edilebilir desenlerden kaçın.",
+      "Her zaman güvenli olan bir kare yok, ama Zor'daki Hops gibi olasılığa dayalı bir rakibe karşı kenarlardaki tekneler biraz daha uzun dayanır, çünkü önce orta aranır. İnsanlara karşı tahmin edilebilir desenlerden kaçın.",
     ],
     [
       "En iyi ilk atış nedir?",

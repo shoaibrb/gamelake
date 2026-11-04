@@ -145,11 +145,11 @@ const article: TranslatedArticle = {
         },
         {
           type: "h3",
-          text: "9. Deshaz, y pregúntale a Hop",
+          text: "9. Deshaz, y pregúntale a Hops",
         },
         {
           type: "p",
-          text: "Como no hay suerte, Deshacer es una herramienta para aprender: cuando un plan se atasca, vuelve al punto donde lo elegiste y prueba la otra rama. GameLake guarda hasta 60 movimientos. Con **Enséñame**, Hop ilumina un buen movimiento y te lo explica, por ejemplo qué carta baja enterrada desentierra, y comprueba con un programa que el reparto todavía se puede ganar.",
+          text: "Como no hay suerte, Deshacer es una herramienta para aprender: cuando un plan se atasca, vuelve al punto donde lo elegiste y prueba la otra rama. GameLake guarda hasta 60 movimientos. Con **Enséñame**, Hops ilumina un buen movimiento y te lo explica, por ejemplo qué carta baja enterrada desentierra, y comprueba con un programa que el reparto todavía se puede ganar.",
         },
       ],
     },

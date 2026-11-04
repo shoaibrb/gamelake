@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Amiral Battı, rakibin gemilerini kare kare tahmin ederek batırdığın klasik oyundur. GameLake'te kurbağa Hop'a karşı ya da online bir masada gerçek bir kişiye karşı oynayabilirsin. Tanıdığın biriyle oyuna şöyle başlarsın:",
+          text: "Amiral Battı, rakibin gemilerini kare kare tahmin ederek batırdığın klasik oyundur. GameLake'te kurbağa Hops'a karşı ya da online bir masada gerçek bir kişiye karşı oynayabilirsin. Tanıdığın biriyle oyuna şöyle başlarsın:",
         },
         {
           type: "ol",
@@ -62,7 +62,7 @@ const article: TranslatedArticle = {
             ["Atışta süre biterse", "Oyunu rakip kazanır"],
             ["Bağlantı koparsa", "Geri dönmek için 30 saniye"],
           ],
-          caption: "Online masada Hop'a karşı oyunla aynı kurallar geçerli, sadece bir saat eklenir.",
+          caption: "Online masada Hops'a karşı oyunla aynı kurallar geçerli, sadece bir saat eklenir.",
         },
       ],
     },
@@ -71,11 +71,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yakında arkadaşın yok mu? **Hızlı eşleşme**'yi seç. GameLake seni Amiral Battı oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine Hop oturur ve ona karşı oynarsın; boş bir göle bakıp beklemezsin.",
+          text: "Yakında arkadaşın yok mu? **Hızlı eşleşme**'yi seç. GameLake seni Amiral Battı oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine Hops oturur ve ona karşı oynarsın; boş bir göle bakıp beklemezsin.",
         },
         {
           type: "p",
-          text: "Gerçek kişilere karşı kazandığın oyunlar, oyunun altındaki sıralamanın **Çevrimiçi** sekmesine bugün, bu hafta ve tüm zamanlar için yazılır. Hop'a karşı oyunlar Kolay, Orta ve Zor tablolarında kalır.",
+          text: "Gerçek kişilere karşı kazandığın oyunlar, oyunun altındaki sıralamanın **Çevrimiçi** sekmesine bugün, bu hafta ve tüm zamanlar için yazılır. Hops'a karşı oyunlar Kolay, Orta ve Zor tablolarında kalır.",
         },
       ],
     },
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Her oyunda dizilişi değiştir.** Arkadaşın gemilerinin geçen sefer nerede olduğunu hatırlar; Hop hatırlamaz.",
+            "**Her oyunda dizilişi değiştir.** Arkadaşın gemilerinin geçen sefer nerede olduğunu hatırlar; Hops hatırlamaz.",
             "**Dama deseniyle ara.** Her gemi en az iki kare uzunluğundadır, yani bir kare atlayarak ateş edersen hepsini bulursun.",
             "**İsabetten sonra etrafına ateş et,** yan yana iki isabet bulunca da o çizgiyi takip et.",
             "**Batan geminin etrafındaki suya ateş etme.** Gemiler hiç birbirine değmez, o kareler hep boştur.",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Oyunuma kimse gelmezse ne olur?",
-      "Arkadaş masası bir saate kadar açık kalır. Hızlı eşleşmede 20 saniye içinde kimse gelmezse kurbağa Hop yerine oturur ve ona karşı oynarsın.",
+      "Arkadaş masası bir saate kadar açık kalır. Hızlı eşleşmede 20 saniye içinde kimse gelmezse kurbağa Hops yerine oturur ve ona karşı oynarsın.",
     ],
     [
       "Oyundan sonra tekrar oynayabilir miyiz?",

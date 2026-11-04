@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Un bon ordre à passer en revue à chaque lancer, à peu près celui qu'utilise Hop en Difficile :",
+          text: "Un bon ordre à passer en revue à chaque lancer, à peu près celui qu'utilise Hops en Difficile :",
         },
         {
           type: "ol",
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Jouer contre Hop et ses amis",
+      heading: "Jouer contre Hops et ses amis",
       blocks: [
         {
           type: "p",

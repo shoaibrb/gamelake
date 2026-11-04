@@ -1,12 +1,12 @@
 /**
- * Hop's air hockey: where his lily pad goes each tick.
+ * Hops' air hockey: where his lily pad goes each tick.
  *
  * He reads the puck a little late (his reaction time), predicts its path off the rails, and either
  * guards the line between the puck and his goal, meets a puck that's coming at him, or lines up
  * behind a slow puck on his side and drives through it towards a target (straight, or off a rail on
- * Hard). Easy Hop is slow, late and aims loosely, so a young player wins; Hard Hop is quick and sharp.
+ * Hard). Easy Hops is slow, late and aims loosely, so a young player wins; Hard Hops is quick and sharp.
  *
- * Written for either seat, so the tuning scripts can play Hop against Hop.
+ * Written for either seat, so the tuning scripts can play Hops against Hops.
  */
 import {
   GOAL_W,
@@ -124,7 +124,7 @@ export function newBot(
 const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 
 /**
- * Hop's wish for this tick: the point his mallet heads for. Call once per 120 Hz tick; it also sets
+ * Hops' wish for this tick: the point his mallet heads for. Call once per 120 Hz tick; it also sets
  * the mallet's top speed.
  */
 export function botTarget(bot: Bot, st: State): { x: number; y: number } {
@@ -140,7 +140,7 @@ export function botTarget(bot: Bot, st: State): { x: number; y: number } {
   const seenP = predict(raw, Math.min(ahead, 0.3)).at(-1) ?? raw;
   const p: Puck = { ...seenP };
 
-  // y measured from Hop's own goal line, so the logic is the same for either seat
+  // y measured from Hops' own goal line, so the logic is the same for either seat
   const fromGoal = (y: number) => (seat === 1 ? y : H - y);
   const toY = (d: number) => (seat === 1 ? d : H - d);
   const goalX = W / 2;
@@ -170,7 +170,7 @@ export function botTarget(bot: Bot, st: State): { x: number; y: number } {
 
   // 1) a puck racing towards my goal: get in its way on my guard line
   if (toward > 120) {
-    // he reads the path only as far as he can: Easy Hop can't follow a bank shot
+    // he reads the path only as far as he can: Easy Hops can't follow a bank shot
     const path = predict(p, 1.2, 1 / 60, bot.p.reads);
     const lineY = bot.p.guard;
     const cross = path.find((q) => fromGoal(q.y) <= lineY + PUCK_R);

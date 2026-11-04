@@ -152,11 +152,11 @@ const article: TranslatedArticle = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Fichas de Hop: 11 + 4 + 2 = 17 puntos",
+            handLabel: "Fichas de Hops: 11 + 4 + 2 = 17 puntos",
           },
           alt: "Tres fichas de dominó que quedan en una mano: 6-5, 3-1 y 2-0, que suman 17 puntos.",
           caption:
-            "Te has quedado sin fichas primero y a Hop le quedan estas tres, así que te anotas 17 puntos. La mayoría vienen del 6-5, del que nunca consiguió deshacerse.",
+            "Te has quedado sin fichas primero y a Hops le quedan estas tres, así que te anotas 17 puntos. La mayoría vienen del 6-5, del que nunca consiguió deshacerse.",
         },
         {
           type: "p",
@@ -169,16 +169,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[El dominó de GameLake](/es/juegos/domino/) es para dos jugadores: tú contra Hop, la rana. Cada uno recibe 7 fichas de un juego doble seis y las otras 14 forman el pozo. Sale el doble más alto o, si ninguno de los dos tiene doble, la ficha que más puntos suma.",
+          text: "[El dominó de GameLake](/es/juegos/domino/) es para dos jugadores: tú contra Hops, la rana. Cada uno recibe 7 fichas de un juego doble seis y las otras 14 forman el pozo. Sale el doble más alto o, si ninguno de los dos tiene doble, la ficha que más puntos suma.",
         },
         {
           type: "ul",
           items: [
             "**Robar o Bloqueo.** Por defecto se juega a robar. Toca el botón de reglas para cambiar a Bloqueo, donde pasas en lugar de robar.",
-            "**Fácil, Medio o Difícil.** En Fácil se juega a 50 puntos; en Medio y Difícil, a 100. En Difícil, Hop recuerda en qué números no pudiste jugar.",
+            "**Fácil, Medio o Difícil.** En Fácil se juega a 50 puntos; en Medio y Difícil, a 100. En Difícil, Hops recuerda en qué números no pudiste jugar.",
             "**Jugar una ficha.** Las fichas que entran se levantan en tu mano. Toca una o arrástrala a un extremo; si cabe en los dos, toca el extremo que quieras.",
-            "**Puntos.** Si te quedas sin fichas primero, te anotas los puntos de la mano de Hop. En una ronda trancada gana la mano que menos suma y se anota los puntos de la otra; si hay empate, nadie puntúa.",
-            "**Enséñame.** ¿Te has atascado? Pulsa Enséñame y Hop resalta una buena ficha y te explica por qué, por ejemplo, porque te quitas una ficha pesada o le dejas un número que él no puede casar.",
+            "**Puntos.** Si te quedas sin fichas primero, te anotas los puntos de la mano de Hops. En una ronda trancada gana la mano que menos suma y se anota los puntos de la otra; si hay empate, nadie puntúa.",
+            "**Enséñame.** ¿Te has atascado? Pulsa Enséñame y Hops resalta una buena ficha y te explica por qué, por ejemplo, porque te quitas una ficha pesada o le dejas un número que él no puede casar.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Se puede jugar al dominó entre 2 personas?",
-      "Sí. El dominó de dos jugadores es el clásico: 7 fichas cada uno, 14 en el pozo y a 100 puntos. En GameLake puedes jugar gratis uno contra uno contra Hop, la rana.",
+      "Sí. El dominó de dos jugadores es el clásico: 7 fichas cada uno, 14 en el pozo y a 100 puntos. En GameLake puedes jugar gratis uno contra uno contra Hops, la rana.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

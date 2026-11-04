@@ -1,7 +1,7 @@
 /** Connect 4 rules and an alpha-beta bot. Board is rows×cols, row 0 at the top. */
 export const ROWS = 6;
 export const COLS = 7;
-export type Disc = 0 | 1 | 2; // 0 empty, 1 player (lime), 2 Hop / player 2 (orange)
+export type Disc = 0 | 1 | 2; // 0 empty, 1 player (lime), 2 Hops / player 2 (orange)
 export type Grid = Disc[];
 
 export const empty = (): Grid => new Array(ROWS * COLS).fill(0);
@@ -93,7 +93,7 @@ export function botMove(g: Grid, me: Disc, level: "easy" | "medium" | "hard"): n
     b[at(dropRow(b, c), c)] = me;
     if (winLine(b)) return c;
   }
-  // Hop plays like a person: Easy misses threats and plays loosely, Medium sometimes slips, Hard rarely does
+  // Hops plays like a person: Easy misses threats and plays loosely, Medium sometimes slips, Hard rarely does
   const blockChance = level === "easy" ? 0.45 : level === "medium" ? 0.9 : 1;
   for (const c of moves) {
     const b = g.slice();

@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "A good order to run through on every roll, and roughly the order Hard Hop uses:",
+          text: "A good order to run through on every roll, and roughly the order Hard Hops uses:",
         },
         {
           type: "ol",
@@ -90,7 +90,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "Hop between the safe squares",
+      heading: "Hops between the safe squares",
       blocks: [
         {
           type: "p",
@@ -181,7 +181,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "Playing against Hop and his friends",
+      heading: "Playing against Hops and his friends",
       blocks: [
         {
           type: "p",

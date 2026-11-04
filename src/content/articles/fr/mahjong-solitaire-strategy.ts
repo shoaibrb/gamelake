@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "C'est aussi ainsi que choisit **Apprends-moi** sur GameLake : Hop éclaire la paire qui libère le plus de tuiles et explique pourquoi, vous prévient d'une jumelle coincée en dessous, et fait une recherche rapide pour que son choix ne bloque jamais le plateau. Pour d'autres casse-têtes qui récompensent un coup d'avance, voyez [les astuces Water Sort](/fr/guides/astuces-water-sort/) et [comment gagner au démineur](/fr/guides/comment-gagner-au-demineur/).",
+          text: "C'est aussi ainsi que choisit **Apprends-moi** sur GameLake : Hops éclaire la paire qui libère le plus de tuiles et explique pourquoi, vous prévient d'une jumelle coincée en dessous, et fait une recherche rapide pour que son choix ne bloque jamais le plateau. Pour d'autres casse-têtes qui récompensent un coup d'avance, voyez [les astuces Water Sort](/fr/guides/astuces-water-sort/) et [comment gagner au démineur](/fr/guides/comment-gagner-au-demineur/).",
         },
       ],
     },

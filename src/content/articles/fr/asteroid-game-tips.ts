@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             ],
             shots: [[560, 465]],
           },
-          alt: "Le vaisseau de Hop au centre du ciel. Un rocher moyen en haut à droite est entouré d'orange, sa flèche pointée vers le vaisseau. Les autres rochers s'éloignent.",
+          alt: "Le vaisseau de Hops au centre du ciel. Un rocher moyen en haut à droite est entouré d'orange, sa flèche pointée vers le vaisseau. Les autres rochers s'éloignent.",
           caption:
             "Du centre, on voit tout arriver. Occupez-vous d'abord du rocher entouré : c'est le seul qui vient vers vous.",
         },

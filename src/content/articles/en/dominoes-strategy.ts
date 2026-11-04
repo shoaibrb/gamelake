@@ -10,7 +10,7 @@ const article: Article = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "To win more at dominoes, play **heavy tiles and doubles early**, keep a **spread of different numbers** in your hand, and steer the open ends toward numbers **you hold and your opponent doesn't**. The biggest edge is memory: when an opponent draws or passes, they've just shown you two numbers they lack. In our simulations of GameLake's Draw game, remembering that alone lifted a strong player's match wins against Hard Hop from 37% to 59%.",
+    "To win more at dominoes, play **heavy tiles and doubles early**, keep a **spread of different numbers** in your hand, and steer the open ends toward numbers **you hold and your opponent doesn't**. The biggest edge is memory: when an opponent draws or passes, they've just shown you two numbers they lack. In our simulations of GameLake's Draw game, remembering that alone lifted a strong player's match wins against Hard Hops from 37% to 59%.",
   sections: [
     {
       heading: "How rounds are really won",
@@ -30,11 +30,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "We rebuilt GameLake's dominoes rules in a simulator and played 1,500 matches to 100 points with each of five simple strategies against **Hard** Hop, who weighs every tile and remembers what you couldn't play on.",
+          text: "We rebuilt GameLake's dominoes rules in a simulator and played 1,500 matches to 100 points with each of five simple strategies against **Hard** Hops, who weighs every tile and remembers what you couldn't play on.",
         },
         {
           type: "table",
-          head: ["Your strategy (Draw rules)", "Matches won vs Hard Hop"],
+          head: ["Your strategy (Draw rules)", "Matches won vs Hard Hops"],
           rows: [
             ["Always play your lightest tile", "About 10%"],
             ["Always play your heaviest tile", "About 25%"],
@@ -83,7 +83,7 @@ const article: Article = {
           },
           alt: "A line of dominoes: 2-3, the 3-3 double, 3-1 and 1-5, with open ends 2 and 5. Below, a hand of 3-5, 3-0, 3-4 and 3-6; the 3-5 is ringed in lime.",
           caption:
-            "Three 3s are on the table and the other four are in your hand, so Hop has none. Play the 3-5 on the 5 and that end becomes a 3 he can never answer.",
+            "Three 3s are on the table and the other four are in your hand, so Hops has none. Play the 3-5 on the 5 and that end becomes a 3 he can never answer.",
         },
         {
           type: "p",
@@ -100,7 +100,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "This works in both directions. Hard Hop remembers the numbers **you** couldn't play on, and so will a sharp human opponent. If you have to draw, expect those numbers to keep turning up on the ends.",
+          text: "This works in both directions. Hard Hops remembers the numbers **you** couldn't play on, and so will a sharp human opponent. If you have to draw, expect those numbers to keep turning up on the ends.",
         },
         {
           type: "p",
@@ -121,7 +121,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Just don't do it blindly. Pure heaviest-first still lost three matches in four against Hard Hop. If the heavy tile leaves you with nothing to play next turn, a lighter one that keeps you flexible is often better.",
+          text: "Just don't do it blindly. Pure heaviest-first still lost three matches in four against Hard Hops. If the heavy tile leaves you with nothing to play next turn, a lighter one that keeps you flexible is often better.",
         },
       ],
     },
@@ -158,7 +158,7 @@ const article: Article = {
           type: "ul",
           items: [
             "**Draw game**: going out first decides most rounds. Flexibility and reading draws matter most, because a player who has to draw picks up extra tiles and pips.",
-            "**Block game**: most rounds end blocked, so **the lighter hand wins**. Dumping heavy tiles matters enormously: playing lightest-first won only about 9% of Block matches against Hard Hop, against about 56% for heaviest-first.",
+            "**Block game**: most rounds end blocked, so **the lighter hand wins**. Dumping heavy tiles matters enormously: playing lightest-first won only about 9% of Block matches against Hard Hops, against about 56% for heaviest-first.",
           ],
         },
       ],
@@ -168,11 +168,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "In [GameLake's dominoes](/games/dominoes/), press **Teach me** on your turn and Hop highlights a good tile and says why in plain words: it gets rid of a heavy tile, it plays a double while it still fits, it keeps a number you hold lots of on the end, or it leaves him a number he has shown he doesn't have. If no tile fits, it tells you to draw or pass. Try to guess his pick before you press it, and you'll be playing the 59% strategy yourself in no time.",
+          text: "In [GameLake's dominoes](/games/dominoes/), press **Teach me** on your turn and Hops highlights a good tile and says why in plain words: it gets rid of a heavy tile, it plays a double while it still fits, it keeps a number you hold lots of on the end, or it leaves him a number he has shown he doesn't have. If no tile fits, it tells you to draw or pass. Try to guess his pick before you press it, and you'll be playing the 59% strategy yourself in no time.",
         },
         {
           type: "p",
-          text: "Practise on **Easy** first: that Hop plays his lightest tile, which our table shows is the losing habit, and the match only runs to 50 points. **Medium** grabs heavy tiles with a bit of randomness, and **Hard** plays the full weighing. Switch between Draw and Block rules with the rules button.",
+          text: "Practise on **Easy** first: that Hops plays his lightest tile, which our table shows is the losing habit, and the match only runs to 50 points. **Medium** grabs heavy tiles with a bit of randomness, and **Hard** plays the full weighing. Switch between Draw and Block rules with the rules button.",
         },
       ],
     },

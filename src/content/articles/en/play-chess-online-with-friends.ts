@@ -36,7 +36,7 @@ const article: Article = {
             "Choose **Play a friend**. GameLake opens a private table and shows a link.",
             "Tap **Share** to send it through any chat app, or **Copy link**. The preview says something like \"Comet562 invited you to play Chess\".",
             "Your friend taps the link and lands at your table in their browser, on a phone or a computer.",
-            "The game starts right away. Hop tells you which colour you have this game; the board turns round so your pieces are always at the bottom.",
+            "The game starts right away. Hops tells you which colour you have this game; the board turns round so your pieces are always at the bottom.",
           ],
         },
         {
@@ -66,7 +66,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hop the frog takes the seat. Wins against real people go on the **Online** tab of the leaderboard under the board.",
+          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hops the frog takes the seat. Wins against real people go on the **Online** tab of the leaderboard under the board.",
         },
         {
           type: "tip",
@@ -118,11 +118,11 @@ const article: Article = {
     ],
     [
       "Who plays white?",
-      "Colours swap every game. Hop tells you at the start whether you have white or black, and white always moves first.",
+      "Colours swap every game. Hops tells you at the start whether you have white or black, and white always moves first.",
     ],
     [
       "Can I undo a move online?",
-      "No. Undo is only available against Hop on Easy and Medium. Against a person, every move counts.",
+      "No. Undo is only available against Hops on Easy and Medium. Against a person, every move counts.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

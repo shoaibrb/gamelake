@@ -63,7 +63,7 @@ export const LEVELS: Record<"easy" | "medium" | "hard", LevelDef[]> = {
         "...ffffff...",
       ],
     },
-    // 5. Hop's face
+    // 5. Hops' face
     {
       rows: [
         "............",

@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'teki satranç, rok, geçerken alma ve piyon terfisi dahil bu kuralların hepsini uygular; böylece onları Hop'a karşı ya da bir arkadaşınla çalışabilirsin. Taşların kendisinde yeni misin? [Satranç taşları nasıl hareket eder](/tr/rehberler/satranc-taslari-nasil-hareket-eder/) rehberiyle başla.",
+          text: "GameLake'teki satranç, rok, geçerken alma ve piyon terfisi dahil bu kuralların hepsini uygular; böylece onları Hops'a karşı ya da bir arkadaşınla çalışabilirsin. Taşların kendisinde yeni misin? [Satranç taşları nasıl hareket eder](/tr/rehberler/satranc-taslari-nasil-hareket-eder/) rehberiyle başla.",
         },
       ],
     },

@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bir oyunda önce karşılayan oyuncu, sonraki oyunda önce servis atar. GameLake'te Hop'a karşı ilk oyunda servisi sen atarsın, rövanşta o başlar; ikişer servis kuralı ve 10–10'dan sonra tek servis de oyunun içinde.",
+          text: "Bir oyunda önce karşılayan oyuncu, sonraki oyunda önce servis atar. GameLake'te Hops'a karşı ilk oyunda servisi sen atarsın, rövanşta o başlar; ikişer servis kuralı ve 10–10'dan sonra tek servis de oyunun içinde.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Online oyun, masa tenisini ekranda eğlenceli kılan kısımları korur. Sen ve kurbağa Hop gölde yüzen bir masada karşı karşıyasınız. Raketini kendi ucunda kaydırırsın; top sana masada sekmeden gelir ve bir raketin arkasına geçerse sayıyı diğer oyuncu alır. 11'e ilk ulaşan kazanır, 2 sayı fark gerekir ve servis her iki sayıda bir değişir.",
+          text: "Online oyun, masa tenisini ekranda eğlenceli kılan kısımları korur. Sen ve kurbağa Hops gölde yüzen bir masada karşı karşıyasınız. Raketini kendi ucunda kaydırırsın; top sana masada sekmeden gelir ve bir raketin arkasına geçerse sayıyı diğer oyuncu alır. 11'e ilk ulaşan kazanır, 2 sayı fark gerekir ve servis her iki sayıda bir değişir.",
         },
         {
           type: "diagram",
@@ -144,12 +144,12 @@ const article: TranslatedArticle = {
             "**Açı**: topun rakete değdiği nokta yönünü belirler; en uçta düz çizgiden yaklaşık 54 dereceye kadar.",
             "**Falso**: vururken raketini yana oynatırsan top karşıya giderken kavis çizer.",
             "**Hız**: bir rallideki her vuruş topu biraz daha hızlandırır, ta ki uzun bir ralli gerçekten hızlanana kadar.",
-            "**Modlar**: Hop'a karşı Kolay, Orta ya da Zor, tek telefonda (üst ve alt yarı) ya da klavyede (W/S ve ok tuşları) 2 oyuncu ya da gerçek zamanlı Çevrimiçi bir arkadaşa karşı.",
+            "**Modlar**: Hops'a karşı Kolay, Orta ya da Zor, tek telefonda (üst ve alt yarı) ya da klavyede (W/S ve ok tuşları) 2 oyuncu ya da gerçek zamanlı Çevrimiçi bir arkadaşa karşı.",
           ],
         },
         {
           type: "p",
-          text: "Yeni misin? **Öğret**'i aç; Hop topun nereye geleceğini ve raketini nereye koyman gerektiğini çizer, nedenini de tek satırda söyler. Yardımlı oyunlar antrenmandır ve galibiyet sayılmaz. Zor'da Hop'u yenmenin yolları için [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
+          text: "Yeni misin? **Öğret**'i aç; Hops topun nereye geleceğini ve raketini nereye koyman gerektiğini çizer, nedenini de tek satırda söyler. Yardımlı oyunlar antrenmandır ve galibiyet sayılmaz. Zor'da Hops'u yenmenin yolları için [masa tenisi taktiklerimizi](/tr/rehberler/masa-tenisi-taktikleri/) oku.",
         },
       ],
     },

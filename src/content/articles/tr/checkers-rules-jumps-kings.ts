@@ -208,7 +208,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake standart Amerikan kurallarını uygular, yani aynı alışkanlıklar hem Hop'a karşı hem de herhangi bir kulüp ya da turnuva oyununda işe yarar.",
+          text: "GameLake standart Amerikan kurallarını uygular, yani aynı alışkanlıklar hem Hops'a karşı hem de herhangi bir kulüp ya da turnuva oyununda işe yarar.",
         },
       ],
     },

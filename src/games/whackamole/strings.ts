@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 
-/** What Hop's "Teach me" coach points out. */
+/** What Hops' "Teach me" coach points out. */
 export type TipKind = "next" | "gold" | "turtle" | "two" | "streak";
 
 export type WhackStrings = {

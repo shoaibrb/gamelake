@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Dominoda daha çok kazanmak için **ağır taşları ve çiftleri erken oyna**, elinde **farklı sayılardan bir karışım** tut ve açık uçları **sende olan, rakibinde olmayan** sayılara çevir. En büyük avantaj hafızadır: rakibin taş çektiğinde ya da pas geçtiğinde, elinde olmayan iki sayıyı sana göstermiş olur. GameLake'in çekmeli oyununu simüle ettiğimizde, yalnızca bunu hatırlamak güçlü bir oyuncunun Zor Hop'a karşı maç kazanma oranını %37'den %59'a çıkardı.",
+    "Dominoda daha çok kazanmak için **ağır taşları ve çiftleri erken oyna**, elinde **farklı sayılardan bir karışım** tut ve açık uçları **sende olan, rakibinde olmayan** sayılara çevir. En büyük avantaj hafızadır: rakibin taş çektiğinde ya da pas geçtiğinde, elinde olmayan iki sayıyı sana göstermiş olur. GameLake'in çekmeli oyununu simüle ettiğimizde, yalnızca bunu hatırlamak güçlü bir oyuncunun Zor Hops'a karşı maç kazanma oranını %37'den %59'a çıkardı.",
   sections: [
     {
       heading: "Eller aslında nasıl kazanılır",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'in domino kurallarını bir simülatörde yeniden kurduk ve beş basit stratejinin her biriyle, her taşı tartan ve senin oynayamadığın sayıları hatırlayan **Zor** Hop'a karşı 100 puanlık 1.500 maç oynadık.",
+          text: "GameLake'in domino kurallarını bir simülatörde yeniden kurduk ve beş basit stratejinin her biriyle, her taşı tartan ve senin oynayamadığın sayıları hatırlayan **Zor** Hops'a karşı 100 puanlık 1.500 maç oynadık.",
         },
         {
           type: "table",
-          head: ["Senin stratejin (çekmeli kurallar)", "Zor Hop'a karşı kazanılan maç"],
+          head: ["Senin stratejin (çekmeli kurallar)", "Zor Hops'a karşı kazanılan maç"],
           rows: [
             ["Her zaman en hafif taşını oyna", "Yaklaşık %10"],
             ["Her zaman en ağır taşını oyna", "Yaklaşık %25"],
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           },
           alt: "Bir domino dizisi: 2-3, 3-3 çifti, 3-1 ve 1-5; açık uçlar 2 ve 5. Altta 3-5, 3-0, 3-4 ve 3-6'dan oluşan bir el; 3-5 açık yeşil halkalı.",
           caption:
-            "Masada üç tane 3 var, diğer dördü senin elinde, yani Hop'ta hiç yok. 3-5'i 5'in üstüne oyna, o uç onun asla cevap veremeyeceği bir 3 olur.",
+            "Masada üç tane 3 var, diğer dördü senin elinde, yani Hops'ta hiç yok. 3-5'i 5'in üstüne oyna, o uç onun asla cevap veremeyeceği bir 3 olur.",
         },
         {
           type: "p",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Bu iki yönde de işler. Zor Hop **senin** oynayamadığın sayıları hatırlar; keskin bir insan rakip de öyle yapar. Taş çekmek zorunda kalırsan o sayıların uçlarda sık sık karşına çıkmasını bekle.",
+          text: "Bu iki yönde de işler. Zor Hops **senin** oynayamadığın sayıları hatırlar; keskin bir insan rakip de öyle yapar. Taş çekmek zorunda kalırsan o sayıların uçlarda sık sık karşına çıkmasını bekle.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Yine de körü körüne yapma. Saf en-ağırı-önce stratejisi Zor Hop'a karşı yine her dört maçtan üçünü kaybetti. Ağır taş seni bir sonraki tur oynayacak hiçbir şey olmadan bırakıyorsa, esnekliğini koruyan daha hafif bir taş çoğu zaman daha iyidir.",
+          text: "Yine de körü körüne yapma. Saf en-ağırı-önce stratejisi Zor Hops'a karşı yine her dört maçtan üçünü kaybetti. Ağır taş seni bir sonraki tur oynayacak hiçbir şey olmadan bırakıyorsa, esnekliğini koruyan daha hafif bir taş çoğu zaman daha iyidir.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Çekmeli oyun**: ellerin çoğunu elini ilk bitiren belirler. Esneklik ve taş çekmeleri okumak en önemlisidir, çünkü taş çekmek zorunda kalan oyuncu fazladan taş ve puan toplar.",
-            "**Bloklu oyun**: ellerin çoğu kilitlenerek biter, yani **hafif olan el kazanır**. Ağır taşları atmak son derece önemlidir: en hafifi önce oynamak Zor Hop'a karşı bloklu maçların yalnızca yaklaşık %9'unu kazandı, en ağırı önce oynamak ise yaklaşık %56'sını.",
+            "**Bloklu oyun**: ellerin çoğu kilitlenerek biter, yani **hafif olan el kazanır**. Ağır taşları atmak son derece önemlidir: en hafifi önce oynamak Zor Hops'a karşı bloklu maçların yalnızca yaklaşık %9'unu kazandı, en ağırı önce oynamak ise yaklaşık %56'sını.",
           ],
         },
       ],
@@ -169,11 +169,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in dominosunda](/tr/oyunlar/domino/) sıran gelince **Öğret**'e bas; Hop iyi bir taşı işaretler ve nedenini sade bir dille söyler: ağır bir taştan kurtarıyor, hâlâ uyarken bir çifti oynuyor, sende çok olan bir sayıyı uçta tutuyor ya da ona, elinde olmadığını gösterdiği bir sayı bırakıyor. Hiçbir taş uymuyorsa taş çekmeni ya da pas geçmeni söyler. Basmadan önce onun seçimini tahmin etmeye çalış; kısa sürede %59'luk stratejiyi kendin oynamaya başlarsın.",
+          text: "[GameLake'in dominosunda](/tr/oyunlar/domino/) sıran gelince **Öğret**'e bas; Hops iyi bir taşı işaretler ve nedenini sade bir dille söyler: ağır bir taştan kurtarıyor, hâlâ uyarken bir çifti oynuyor, sende çok olan bir sayıyı uçta tutuyor ya da ona, elinde olmadığını gösterdiği bir sayı bırakıyor. Hiçbir taş uymuyorsa taş çekmeni ya da pas geçmeni söyler. Basmadan önce onun seçimini tahmin etmeye çalış; kısa sürede %59'luk stratejiyi kendin oynamaya başlarsın.",
         },
         {
           type: "p",
-          text: "Önce **Kolay**'da çalış: oradaki Hop en hafif taşını oynar, ki tablomuz bunun kaybettiren alışkanlık olduğunu gösteriyor; maç da yalnızca 50 puana kadar sürer. **Orta** biraz rastgelelikle ağır taşları kapar, **Zor** ise tam tartmayı oynar. Çekmeli ile Bloklu kurallar arasında Kurallar düğmesiyle geçiş yap.",
+          text: "Önce **Kolay**'da çalış: oradaki Hops en hafif taşını oynar, ki tablomuz bunun kaybettiren alışkanlık olduğunu gösteriyor; maç da yalnızca 50 puana kadar sürer. **Orta** biraz rastgelelikle ağır taşları kapar, **Zor** ise tam tartmayı oynar. Çekmeli ile Bloklu kurallar arasında Kurallar düğmesiyle geçiş yap.",
         },
       ],
     },

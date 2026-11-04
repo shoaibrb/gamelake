@@ -160,7 +160,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Once the pieces are in place, the next step is learning [how each chess piece moves](/guides/how-chess-pieces-move/). If you just want to play, GameLake sets the board up for you, so you can start a game against Hop the frog at Easy, Medium or Hard, or play a friend on the same screen.",
+          text: "Once the pieces are in place, the next step is learning [how each chess piece moves](/guides/how-chess-pieces-move/). If you just want to play, GameLake sets the board up for you, so you can start a game against Hops the frog at Easy, Medium or Hard, or play a friend on the same screen.",
         },
       ],
     },

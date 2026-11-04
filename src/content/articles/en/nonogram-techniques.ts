@@ -204,7 +204,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Tap **Teach me** on GameLake whenever you want a nudge. Hop names the line, highlights the squares and explains the step, using the same ideas as this page: a block that always covers some squares, a block that can only go in one place, squares no block can reach, a complete block that needs a cross beside it, or, for the trickier cases, that the squares are filled (or empty) in every way the clue can fit.",
+          text: "Tap **Teach me** on GameLake whenever you want a nudge. Hops names the line, highlights the squares and explains the step, using the same ideas as this page: a block that always covers some squares, a block that can only go in one place, squares no block can reach, a complete block that needs a cross beside it, or, for the trickier cases, that the squares are filled (or empty) in every way the clue can fit.",
         },
       ],
     },

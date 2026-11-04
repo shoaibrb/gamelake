@@ -171,7 +171,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Du kannst das Schäfermatt auf Leicht gegen Hop ausprobieren und dann sehen, wie die Bots auf Mittel und Schwer es bestrafen. Auf Leicht und Mittel gibt es Rückgängig, so kannst du einen Schritt zurückgehen und auch die Verteidigung üben.",
+          text: "Du kannst das Schäfermatt auf Leicht gegen Hops ausprobieren und dann sehen, wie die Bots auf Mittel und Schwer es bestrafen. Auf Leicht und Mittel gibt es Rückgängig, so kannst du einen Schritt zurückgehen und auch die Verteidigung üben.",
         },
       ],
     },

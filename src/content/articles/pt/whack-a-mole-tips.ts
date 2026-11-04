@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ligue o **Me ensina** para treinar com o Hop: ele aponta o próximo buraco de onde uma toupeira vai sair antes de acontecer, avisa quando a tartaruga aparece e deixa a rodada um pouco mais lenta. Rodadas com ajuda não contam como recorde, então você pode experimentar à vontade. Quando estiver pronto, o **Diário** dá a todo mundo as mesmas toupeiras nos mesmos buracos, o jeito mais justo de comparar pontuações com os amigos, e a aba **Corrida** deixa você jogar a mesma rodada contra outra pessoa ao mesmo tempo, vendo a pontuação um do outro ao vivo.",
+          text: "Ligue o **Me ensina** para treinar com o Hops: ele aponta o próximo buraco de onde uma toupeira vai sair antes de acontecer, avisa quando a tartaruga aparece e deixa a rodada um pouco mais lenta. Rodadas com ajuda não contam como recorde, então você pode experimentar à vontade. Quando estiver pronto, o **Diário** dá a todo mundo as mesmas toupeiras nos mesmos buracos, o jeito mais justo de comparar pontuações com os amigos, e a aba **Corrida** deixa você jogar a mesma rodada contra outra pessoa ao mesmo tempo, vendo a pontuação um do outro ao vivo.",
         },
         {
           type: "p",

@@ -143,7 +143,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Fewer pours earn more stars. Match Hop's best line (the level's **par**) for three stars; staying within about a quarter more than par, plus one, still earns two.",
+          text: "Fewer pours earn more stars. Match Hops' best line (the level's **par**) for three stars; staying within about a quarter more than par, plus one, still earns two.",
         },
       ],
     },
@@ -204,7 +204,7 @@ const article: Article = {
     ],
     [
       "How do you get three stars?",
-      "Solve the level in as few pours as Hop's best line (par) or fewer. A few pours over par still earns two stars.",
+      "Solve the level in as few pours as Hops' best line (par) or fewer. A few pours over par still earns two stars.",
     ],
   ],
   related: [

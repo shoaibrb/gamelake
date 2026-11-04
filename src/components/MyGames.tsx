@@ -147,7 +147,7 @@ export function MyGames({ locale }: { locale: Locale }) {
       <h1 className={s.title}>{t.myGames}</h1>
 
       <div className={s.grid}>
-        {/* Hop and progress */}
+        {/* Hops and progress */}
         <section className={s.card}>
           <div className={s.hero}>
             <Mascot mood="happy" size={120} hat={profile?.hat ?? "none"} />

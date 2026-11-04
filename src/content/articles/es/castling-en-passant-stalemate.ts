@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El ajedrez de GameLake aplica todas estas reglas, incluidos el enroque, la captura al paso y la coronación del peón, así que puedes practicarlas contra Hop o con un amigo. ¿Todavía estás aprendiendo las piezas? Empieza por [cómo se mueven las piezas de ajedrez](/es/guias/movimientos-piezas-ajedrez/).",
+          text: "El ajedrez de GameLake aplica todas estas reglas, incluidos el enroque, la captura al paso y la coronación del peón, así que puedes practicarlas contra Hops o con un amigo. ¿Todavía estás aprendiendo las piezas? Empieza por [cómo se mueven las piezas de ajedrez](/es/guias/movimientos-piezas-ajedrez/).",
         },
       ],
     },

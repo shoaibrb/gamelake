@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, appuyez sur **Apprends-moi** : Hop la grenouille essaie des centaines de coups avec la vraie physique du jeu, garde ceux qui marchent encore si votre main tremble un peu, et trace la meilleure ligne et la bonne force sur le parcours. Il explique aussi pourquoi : « Faites rebondir la balle sur le mur de gauche, pour qu'elle revienne vers le trou. Cette ligne passe à côté du tronc. » Touchez **Jouer** pour jouer ce coup (sur les trous avec des troncs ou des moulins, Hop attend le moment prévu) et regardez ce qui se passe, puis essayez le suivant vous-même. Une partie avec Apprends-moi compte comme entraînement : elle ne compte ni pour votre record ni pour le classement.",
+          text: "Dans le [Mini-golf](/fr/jeux/mini-golf/) de GameLake, appuyez sur **Apprends-moi** : Hops la grenouille essaie des centaines de coups avec la vraie physique du jeu, garde ceux qui marchent encore si votre main tremble un peu, et trace la meilleure ligne et la bonne force sur le parcours. Il explique aussi pourquoi : « Faites rebondir la balle sur le mur de gauche, pour qu'elle revienne vers le trou. Cette ligne passe à côté du tronc. » Touchez **Jouer** pour jouer ce coup (sur les trous avec des troncs ou des moulins, Hops attend le moment prévu) et regardez ce qui se passe, puis essayez le suivant vous-même. Une partie avec Apprends-moi compte comme entraînement : elle ne compte ni pour votre record ni pour le classement.",
         },
         {
           type: "p",

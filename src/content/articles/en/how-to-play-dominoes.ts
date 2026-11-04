@@ -151,11 +151,11 @@ const article: Article = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Hop's hand: 11 + 4 + 2 = 17 pips",
+            handLabel: "Hops' hand: 11 + 4 + 2 = 17 pips",
           },
           alt: "Three dominoes left in a hand: 6-5, 3-1 and 2-0, adding up to 17 pips.",
           caption:
-            "You went out first and Hop is left holding these three tiles, so you score 17 points. Most of that comes from the 6-5 he never got rid of.",
+            "You went out first and Hops is left holding these three tiles, so you score 17 points. Most of that comes from the 6-5 he never got rid of.",
         },
         {
           type: "p",
@@ -168,16 +168,16 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake's dominoes](/games/dominoes/) is a two-player game: you against Hop the frog. You each get 7 tiles from a double-six set and the other 14 form the boneyard. The highest double starts, or the heaviest tile if neither of you has one.",
+          text: "[GameLake's dominoes](/games/dominoes/) is a two-player game: you against Hops the frog. You each get 7 tiles from a double-six set and the other 14 form the boneyard. The highest double starts, or the heaviest tile if neither of you has one.",
         },
         {
           type: "ul",
           items: [
             "**Draw or Block.** Draw rules are on by default. Tap the rules button to switch to Block, where you pass instead of drawing.",
-            "**Easy, Medium or Hard.** Easy plays to 50 points; Medium and Hard play to 100. Hard Hop remembers which numbers you couldn't play on.",
+            "**Easy, Medium or Hard.** Easy plays to 50 points; Medium and Hard play to 100. Hard Hops remembers which numbers you couldn't play on.",
             "**Playing a tile.** Tiles that fit lift up in your hand. Tap one or drag it to an end; if it fits both ends, tap the end you want.",
-            "**Scoring.** Go out first and you score the pips in Hop's hand. In a blocked round the lighter hand wins and scores the other hand's pips, and a tie scores nothing.",
-            "**Teach me.** Stuck? Press Teach me and Hop highlights a good tile and explains why, for example that it gets rid of a heavy tile or leaves him a number he can't match.",
+            "**Scoring.** Go out first and you score the pips in Hops' hand. In a blocked round the lighter hand wins and scores the other hand's pips, and a tie scores nothing.",
+            "**Teach me.** Stuck? Press Teach me and Hops highlights a good tile and explains why, for example that it gets rid of a heavy tile or leaves him a number he can't match.",
           ],
         },
       ],
@@ -260,7 +260,7 @@ const article: Article = {
     ],
     [
       "Can you play dominoes with 2 players?",
-      "Yes. Two players is the classic game: 7 tiles each, 14 in the boneyard, first to 100. On GameLake you can play one-on-one against Hop the frog for free.",
+      "Yes. Two players is the classic game: 7 tiles each, 14 in the boneyard, first to 100. On GameLake you can play one-on-one against Hops the frog for free.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

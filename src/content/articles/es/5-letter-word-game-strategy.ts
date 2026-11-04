@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En [Adivina la palabra](/es/juegos/adivina-la-palabra/), pulsa **Enséñame** en Fácil o Medio y Hop resume lo que sabes y te sugiere una palabra que encaja con todas las pistas y prueba las letras nuevas más útiles (o te avisa cuando solo encaja una palabra). Siempre sugiere una respuesta posible, así que es la opción de \"encajar\". Si se te ocurren otras palabras que encajan y se diferencian en un solo sitio, esa es la señal para pensar en una palabra para dividir. Fácil además te deja revelar una letra. La palabra **Diaria** es la misma para todos y cambia a medianoche, en tu hora local.",
+          text: "En [Adivina la palabra](/es/juegos/adivina-la-palabra/), pulsa **Enséñame** en Fácil o Medio y Hops resume lo que sabes y te sugiere una palabra que encaja con todas las pistas y prueba las letras nuevas más útiles (o te avisa cuando solo encaja una palabra). Siempre sugiere una respuesta posible, así que es la opción de \"encajar\". Si se te ocurren otras palabras que encajan y se diferencian en un solo sitio, esa es la señal para pensar en una palabra para dividir. Fácil además te deja revelar una letra. La palabra **Diaria** es la misma para todos y cambia a medianoche, en tu hora local.",
         },
       ],
     },

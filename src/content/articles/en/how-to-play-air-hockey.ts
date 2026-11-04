@@ -33,9 +33,9 @@ const article: Article = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "A portrait air hockey table. The bottom half is shaded lime: that's your half, with your lily pad in front of your goal. Hop's lily pad guards the goal at the top, and the pearl sits on your side of the centre line.",
+          alt: "A portrait air hockey table. The bottom half is shaded lime: that's your half, with your lily pad in front of your goal. Hops' lily pad guards the goal at the top, and the pearl sits on your side of the centre line.",
           caption:
-            "Your half is the shaded one: you can only play the puck there. Hop defends the goal at the top.",
+            "Your half is the shaded one: you can only play the puck there. Hops defends the goal at the top.",
         },
       ],
     },
@@ -54,7 +54,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Want to try it now? [Play Air Hockey free](/games/air-hockey/) against Hop the frog. On Easy he's slow and often a beat late, which makes it a good place to learn.",
+          text: "Want to try it now? [Play Air Hockey free](/games/air-hockey/) against Hops the frog. On Easy he's slow and often a beat late, which makes it a good place to learn.",
         },
       ],
     },
@@ -128,7 +128,7 @@ const article: Article = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hop is about to hit the pearl from the top left. A dashed line runs from the middle of your goal to the pearl, and your lily pad sits on that line a little in front of your goal, inside a lime ring.",
+          alt: "Hops is about to hit the pearl from the top left. A dashed line runs from the middle of your goal to the pearl, and your lily pad sits on that line a little in front of your goal, inside a lime ring.",
           caption:
             "Stand on the line from the middle of your goal to the puck, a little way out.",
         },
@@ -156,7 +156,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Not sure where to stand or what to shoot? Switch on **Teach me** in the game: Hop marks the spot for your lily pad and draws the pearl's path for a good shot, with one line saying why. Coached matches are practice and don't count for your record.",
+          text: "Not sure where to stand or what to shoot? Switch on **Teach me** in the game: Hops marks the spot for your lily pad and draws the pearl's path for a good shot, with one line saying why. Coached matches are practice and don't count for your record.",
         },
       ],
     },

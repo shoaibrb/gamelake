@@ -24,12 +24,12 @@ type Opts = {
   say: (m: Mood, text: string) => void;
   /** Fireworks for a win (the game's own particles). */
   fireworks?: () => void;
-  /** Hop narrates whose turn it is (turn games). Default true. */
+  /** Hops narrates whose turn it is (turn games). Default true. */
   narrate?: boolean;
 };
 
 /**
- * Everything every online game does the same way: Hop says whose turn it is, a finished round is
+ * Everything every online game does the same way: Hops says whose turn it is, a finished round is
  * recorded once and gets an end card with Rematch / Leave, a rematch request is announced, and a new
  * round clears the card. Returns who's who at the table.
  */
@@ -45,7 +45,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
   const others = v ? v.seats.map((_, i) => i).filter((i) => i !== v.you) : [];
   const them = v && others.length === 1 ? v.seats[others[0]] : null;
 
-  // Hop narrates
+  // Hops narrates
   useEffect(() => {
     if (!v || table.phase !== "live") return;
     if (v.status === "playing" && narrate && !v.race) {

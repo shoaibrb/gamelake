@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Masanın altındaki **Öğret**'e bas, Hop nişanı seninle birlikte alsın: gitmeye değer sıradaki atışı halkayla gösterir, paletin üstüne topun olması gereken yere açık yeşil bir nokta koyar ve doğru anda **VUR!** yazar. Masa da biraz yavaşlar. Yardımlı oyunlar alıştırmadır, rekora sayılmaz.",
+          text: "Masanın altındaki **Öğret**'e bas, Hops nişanı seninle birlikte alsın: gitmeye değer sıradaki atışı halkayla gösterir, paletin üstüne topun olması gereken yere açık yeşil bir nokta koyar ve doğru anda **VUR!** yazar. Masa da biraz yavaşlar. Yardımlı oyunlar alıştırmadır, rekora sayılmaz.",
         },
         {
           type: "p",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Tabana yakın** (menteşenin yanında): neredeyse dik yukarı, nilüferlere ve lotus tamponlarına.",
-            "**Ortada:** yukarı ve sağa, Hop'un kütüğüne doğru.",
+            "**Ortada:** yukarı ve sağa, Hops'un kütüğüne doğru.",
             "**Uca yakın:** daha yatık ve masanın karşısına, sağ tarafa doğru.",
           ],
         },
@@ -116,13 +116,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "Tüm pinball masası; inik sol palette üç top var: menteşeye yakın, ortada ve uca yakın. Menteşedeki toptan açık yeşil bir ok neredeyse dik yukarı, nilüfer hedeflerine; ortadaki toptan bir ok sağ yukarı, Hop'un kütüğüne; uçtaki toptan daha yatık bir ok sağ tarafa uzanıyor.",
+          alt: "Tüm pinball masası; inik sol palette üç top var: menteşeye yakın, ortada ve uca yakın. Menteşedeki toptan açık yeşil bir ok neredeyse dik yukarı, nilüfer hedeflerine; ortadaki toptan bir ok sağ yukarı, Hops'un kütüğüne; uçtaki toptan daha yatık bir ok sağ tarafa uzanıyor.",
           caption:
             "Sol paletten üç atış, oyunun kendi fiziğiyle çizildi. Sağ palet bunların ayna görüntüsüdür.",
         },
         {
           type: "p",
-          text: "Sağ palet bunun ayna görüntüsüdür. Yakaladığın top, paleti indirince tabandan uca doğru yuvarlandığı için **erken** vurmak dik yukarı atışı, **geç** vurmak karşıya atışı verir. Hop'un kütüğüne giden tek zamanlamayı öğrenirsen çoklu topu çok daha sık başlatırsın.",
+          text: "Sağ palet bunun ayna görüntüsüdür. Yakaladığın top, paleti indirince tabandan uca doğru yuvarlandığı için **erken** vurmak dik yukarı atışı, **geç** vurmak karşıya atışı verir. Hops'un kütüğüne giden tek zamanlamayı öğrenirsen çoklu topu çok daha sık başlatırsın.",
         },
       ],
     },
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Soldaki üç hedefle H-O-P'u yak, sonra Hop'un kütüğüne at. Çoklu top sırasında kütük bir **jackpot** verir; her jackpottan sonra onu yeniden yakmak için bir **yörüngeye** (iki yan duvar boyunca yukarı çıkan halkalar) at, sonra kütüğe dön.",
+          text: "Soldaki üç hedefle H-O-P'u yak, sonra Hops'un kütüğüne at. Çoklu top sırasında kütük bir **jackpot** verir; her jackpottan sonra onu yeniden yakmak için bir **yörüngeye** (iki yan duvar boyunca yukarı çıkan halkalar) at, sonra kütüğe dön.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yörüngeler, Hop'un kütüğü, H-O-P'u tamamlamak ve nilüfer sırasını tamamlamak **büyük atış** sayılır. Birbirinden 4 saniye içinde ikisini yaparsan 500 × kombo sayısı değerinde bir kombo kazanırsın; zinciri sürdürdükçe sayı da artmaya devam eder. Bir palete geri inen yörünge iyi bir başlangıçtır: yakala, nişan al ve yeniden at.",
+          text: "Yörüngeler, Hops'un kütüğü, H-O-P'u tamamlamak ve nilüfer sırasını tamamlamak **büyük atış** sayılır. Birbirinden 4 saniye içinde ikisini yaparsan 500 × kombo sayısı değerinde bir kombo kazanırsın; zinciri sürdürdükçe sayı da artmaya devam eder. Bir palete geri inen yörünge iyi bir başlangıçtır: yakala, nişan al ve yeniden at.",
         },
       ],
     },

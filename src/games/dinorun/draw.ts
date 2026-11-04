@@ -307,7 +307,7 @@ function lilyPad(
   }
 }
 
-/** Hop on a lily pad with a little flag, cheering as you pass each 100 m. */
+/** Hops on a lily pad with a little flag, cheering as you pass each 100 m. */
 function hopCheer(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -336,7 +336,7 @@ function hopCheer(
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(`${m}`, x + 31, by - 28.5);
-  // Hop
+  // Hops
   ctx.fillStyle = "#6FC653";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 1.8;
@@ -413,7 +413,7 @@ function drawShoreLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {
       hash(k + 61) < 0.3,
     );
   }
-  // Hop cheers from his lily pad at every 100 m, right as you pass it
+  // Hops cheers from his lily pad at every 100 m, right as you pass it
   const m = run / UNITS_PER_M;
   for (
     let mm = Math.max(100, Math.floor(m / 100) * 100 - 100);

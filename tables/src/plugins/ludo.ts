@@ -76,7 +76,7 @@ export const ludo: TurnPlugin<S, M> = {
     last: s.last,
   }),
   midTurn: (s) => s.die !== null && s.over === null,
-  // Hop plays like the Medium bot: rolls, then picks a token
+  // Hops plays like the Medium bot: rolls, then picks a token
   bot(s, seat, rand) {
     if (s.over !== null || seat !== s.g.cur) return null;
     if (s.die === null) return { roll: true };

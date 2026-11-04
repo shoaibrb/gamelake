@@ -6,6 +6,7 @@
  * The static table is drawn once per size into an offscreen canvas; each frame adds the moving parts.
  */
 import { GOAL_W, H, MALLET_R, PUCK_R, W, type State } from "./engine";
+import { drawLogoContain } from "../shared/sponsorDraw";
 import type { Tip } from "./teach";
 
 /** Rim around the playing surface, world units. */
@@ -37,9 +38,11 @@ export type DrawOpts = {
   /** Hit squash: time left (0–1) and direction, for the puck and each mallet. */
   squash: { puck: { t: number; nx: number; ny: number }; m: [number, number] };
   tip: Tip | null;
-  /** Seat 1 is a second person (2 players), not Hop. */
+  /** Seat 1 is a second person (2 players), not Hops. */
   twoP: boolean;
   reduced: boolean;
+  /** Sponsor logo for the centre circle (gamelake.com only). */
+  logo?: HTMLImageElement | null;
 };
 
 /** Canvas transform from world units to backing-store pixels. */
@@ -92,8 +95,9 @@ function tableLayer(
   landscape: boolean,
   pw: number,
   ph: number,
+  logo?: HTMLImageElement | null,
 ) {
-  const key = `${look}|${k.toFixed(4)}|${landscape}|${pw}|${ph}`;
+  const key = `${look}|${k.toFixed(4)}|${landscape}|${pw}|${ph}|${logo?.src ?? ""}`;
   if (cache?.key === key) return cache.cv;
   const cv = document.createElement("canvas");
   cv.width = pw;
@@ -102,6 +106,14 @@ function tableLayer(
   worldTransform(ctx, k, landscape);
   if (look === "classic") classicTable(ctx);
   else lakeTable(ctx);
+  if (logo) {
+    // the sponsor's logo in the centre circle, upright however the table is turned
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    if (landscape) ctx.rotate(-Math.PI / 2);
+    drawLogoContain(ctx, logo, 0, 0, 100, 100, look === "classic" ? 0.5 : 0.6);
+    ctx.restore();
+  }
   cache = { key, cv };
   return cv;
 }
@@ -187,7 +199,7 @@ function lakeTable(ctx: CanvasRenderingContext2D) {
   ctx.beginPath();
   ctx.arc(W / 2, H / 2, 7, 0, Math.PI * 2);
   ctx.fill();
-  // goal creases: Hop's in coral, yours in lime
+  // goal creases: Hops' in coral, yours in lime
   ctx.lineWidth = 5;
   ctx.strokeStyle = "rgba(255,138,87,0.55)";
   ctx.beginPath();
@@ -334,7 +346,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.drawImage(
-    tableLayer(o.look, o.k, o.landscape, cv.width, cv.height),
+    tableLayer(o.look, o.k, o.landscape, cv.width, cv.height, o.logo),
     0,
     0,
   );

@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-10-31",
   updated: "2026-10-31",
   answer:
-    "Para ganar más al dominó, juega **pronto las fichas pesadas y los dobles**, guarda en la mano **números variados** y lleva las puntas hacia números **que tú tienes y tu rival no**. La mayor ventaja es la memoria: cuando un rival roba o pasa, te acaba de enseñar dos números que no tiene. En nuestras simulaciones del dominó de robar de GameLake, solo con recordar eso un buen jugador pasó de ganar el 37 % de las partidas contra Hop en Difícil al 59 %.",
+    "Para ganar más al dominó, juega **pronto las fichas pesadas y los dobles**, guarda en la mano **números variados** y lleva las puntas hacia números **que tú tienes y tu rival no**. La mayor ventaja es la memoria: cuando un rival roba o pasa, te acaba de enseñar dos números que no tiene. En nuestras simulaciones del dominó de robar de GameLake, solo con recordar eso un buen jugador pasó de ganar el 37 % de las partidas contra Hops en Difícil al 59 %.",
   sections: [
     {
       heading: "Cómo se ganan de verdad las rondas",
@@ -31,11 +31,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reprodujimos las reglas del dominó de GameLake en un simulador y jugamos 1500 partidas a 100 puntos con cada una de cinco estrategias sencillas contra Hop en **Difícil**, que pesa cada ficha y recuerda en qué números no pudiste jugar.",
+          text: "Reprodujimos las reglas del dominó de GameLake en un simulador y jugamos 1500 partidas a 100 puntos con cada una de cinco estrategias sencillas contra Hops en **Difícil**, que pesa cada ficha y recuerda en qué números no pudiste jugar.",
         },
         {
           type: "table",
-          head: ["Tu estrategia (reglas de robar)", "Partidas ganadas contra Hop en Difícil"],
+          head: ["Tu estrategia (reglas de robar)", "Partidas ganadas contra Hops en Difícil"],
           rows: [
             ["Jugar siempre tu ficha más ligera", "Un 10 % aprox."],
             ["Jugar siempre tu ficha más pesada", "Un 25 % aprox."],
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           },
           alt: "Una línea de dominó: 2-3, el doble 3-3, 3-1 y 1-5, con las puntas 2 y 5. Debajo, una mano con 3-5, 3-0, 3-4 y 3-6; el 3-5 está rodeado en verde.",
           caption:
-            "Hay tres 3 en la mesa y los otros cuatro están en tu mano, así que Hop no tiene ninguno. Juega el 3-5 en el 5 y esa punta pasa a ser un 3 al que nunca podrá responder.",
+            "Hay tres 3 en la mesa y los otros cuatro están en tu mano, así que Hops no tiene ninguno. Juega el 3-5 en el 5 y esa punta pasa a ser un 3 al que nunca podrá responder.",
         },
         {
           type: "p",
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Esto funciona en las dos direcciones. Hop en Difícil recuerda los números en los que **tú** no pudiste jugar, y lo mismo hará un rival humano espabilado. Si tienes que robar, cuenta con que esos números seguirán apareciendo en las puntas.",
+          text: "Esto funciona en las dos direcciones. Hops en Difícil recuerda los números en los que **tú** no pudiste jugar, y lo mismo hará un rival humano espabilado. Si tienes que robar, cuenta con que esos números seguirán apareciendo en las puntas.",
         },
         {
           type: "p",
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pero no lo hagas a ciegas. Jugar siempre la más pesada aun así perdía tres de cada cuatro partidas contra Hop en Difícil. Si la ficha pesada te deja sin nada que jugar en el siguiente turno, a menudo es mejor una más ligera que te mantenga flexible.",
+          text: "Pero no lo hagas a ciegas. Jugar siempre la más pesada aun así perdía tres de cada cuatro partidas contra Hops en Difícil. Si la ficha pesada te deja sin nada que jugar en el siguiente turno, a menudo es mejor una más ligera que te mantenga flexible.",
         },
       ],
     },
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Dominó de robar**: dominar primero decide la mayoría de rondas. La flexibilidad y leer los robos son lo más importante, porque quien tiene que robar se lleva fichas y puntos de más.",
-            "**Dominó de bloqueo**: la mayoría de rondas se trancan, así que **gana la mano más ligera**. Soltar las fichas pesadas importa muchísimo: jugar primero la más ligera solo ganó un 9 % aprox. de las partidas de bloqueo contra Hop en Difícil, frente a un 56 % aprox. jugando primero la más pesada.",
+            "**Dominó de bloqueo**: la mayoría de rondas se trancan, así que **gana la mano más ligera**. Soltar las fichas pesadas importa muchísimo: jugar primero la más ligera solo ganó un 9 % aprox. de las partidas de bloqueo contra Hops en Difícil, frente a un 56 % aprox. jugando primero la más pesada.",
           ],
         },
       ],
@@ -169,11 +169,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el [dominó de GameLake](/es/juegos/domino/), pulsa **Enséñame** en tu turno y Hop marca una buena ficha y te dice por qué con palabras sencillas: te quitas una ficha pesada, juegas un doble mientras todavía cabe, mantienes en la punta un número del que tienes muchas fichas o le dejas a él un número que ya ha demostrado que no tiene. Si no te cabe ninguna ficha, te dice que robes o pases. Intenta adivinar su elección antes de pulsar, y en nada estarás jugando tú mismo la estrategia del 59 %.",
+          text: "En el [dominó de GameLake](/es/juegos/domino/), pulsa **Enséñame** en tu turno y Hops marca una buena ficha y te dice por qué con palabras sencillas: te quitas una ficha pesada, juegas un doble mientras todavía cabe, mantienes en la punta un número del que tienes muchas fichas o le dejas a él un número que ya ha demostrado que no tiene. Si no te cabe ninguna ficha, te dice que robes o pases. Intenta adivinar su elección antes de pulsar, y en nada estarás jugando tú mismo la estrategia del 59 %.",
         },
         {
           type: "p",
-          text: "Practica primero en **Fácil**: ese Hop juega su ficha más ligera, que nuestra tabla muestra que es el hábito perdedor, y la partida es solo a 50 puntos. En **Medio** se quita las fichas pesadas con algo de azar, y en **Difícil** lo pesa todo. Cambia entre las reglas de robar y de bloqueo con el botón de reglas.",
+          text: "Practica primero en **Fácil**: ese Hops juega su ficha más ligera, que nuestra tabla muestra que es el hábito perdedor, y la partida es solo a 50 puntos. En **Medio** se quita las fichas pesadas con algo de azar, y en **Difícil** lo pesa todo. Cambia entre las reglas de robar y de bloqueo con el botón de reglas.",
         },
       ],
     },

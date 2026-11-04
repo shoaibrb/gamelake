@@ -14,9 +14,9 @@ const de: LegalSet = {
         ],
       },
       {
-        heading: "Das ist Hop",
+        heading: "Das ist Hops",
         body: [
-          "Hop ist der Frosch, der am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und sammelt Hüte, während du im Level aufsteigst.",
+          "Hops ist der Frosch, der am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und sammelt Hüte, während du im Level aufsteigst.",
         ],
       },
       {
@@ -59,7 +59,7 @@ const de: LegalSet = {
       {
         heading: "Was auf deinem Gerät gespeichert wird",
         body: [
-          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton, dein Level, deine XP und Hops Hüte sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
+          "Damit die Spiele funktionieren, speichern wir einige Dinge im lokalen Speicher (Local Storage) deines Browsers: deinen Spielfortschritt und gespeicherte Spiele, Einstellungen wie den Ton, dein Level, deine XP und Hops' Hüte sowie, sobald du ein Spiel beendet hast, einen zufälligen Sitzungsschlüssel, der dieses Gerät mit deinem Gastspieler oder deinem Konto verknüpft.",
           "Diese Daten bleiben auf deinem Gerät. Du kannst sie jederzeit entfernen, indem du die Daten dieser Website in deinem Browser löschst.",
         ],
       },
@@ -149,7 +149,7 @@ const de: LegalSet = {
       {
         heading: "Unsere Inhalte",
         body: [
-          "Die Spiele, Grafiken, Figuren (einschließlich Hop), Texte und der Code auf GameLake gehören GameLake. Du darfst gern Links und Screenshots teilen, aber bitte kopiere die Spiele oder Grafiken nicht und veröffentliche sie nicht erneut.",
+          "Die Spiele, Grafiken, Figuren (einschließlich Hops), Texte und der Code auf GameLake gehören GameLake. Du darfst gern Links und Screenshots teilen, aber bitte kopiere die Spiele oder Grafiken nicht und veröffentliche sie nicht erneut.",
         ],
       },
       {

@@ -10,7 +10,7 @@
   place-items: center;
 }
 
-/* Turn indicator pill used by vs-Hop games */
+/* Turn indicator pill used by vs-Hops games */
 .turn {
   display: inline-flex;
   align-items: center;
@@ -125,8 +125,8 @@
   text-transform: uppercase;
   color: var(--splash-text);
 }
-/* Hop's "Teach me" explanation, right under the lake so it's in view with what it talks about */
-/* "Teach me": one button for every game, next to Hop (he says the hint in his bubble) */
+/* Hops' "Teach me" explanation, right under the lake so it's in view with what it talks about */
+/* "Teach me": one button for every game, next to Hops (he says the hint in his bubble) */
 .teachBtn {
   display: inline-flex;
   align-items: center;
@@ -321,4 +321,51 @@
   .peekBar {
     animation: none;
   }
+}
+
+/* ---- Sponsor: "Presented by [logo]" on the end card ---- */
+.endSponsor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 14px auto 0;
+  padding: 10px 16px 12px;
+  max-width: 240px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+.endSponsor small {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.endSponsor img {
+  display: block;
+  max-width: 180px;
+  max-height: 56px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+a.endSponsor:hover,
+a.endSponsor:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Sponsor: logo printed faintly in the middle of a board ---- */
+.boardMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.boardMark img {
+  display: block;
+  width: var(--mark-size, 42%);
+  height: var(--mark-size, 42%);
+  object-fit: contain;
 }

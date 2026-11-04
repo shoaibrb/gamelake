@@ -117,7 +117,7 @@
   }
 }
 
-/* "Teach me": the square Hop suggests glows lime, the marks that explain it get a dashed yellow ring */
+/* "Teach me": the square Hops suggests glows lime, the marks that explain it get a dashed yellow ring */
 .teachGo::after,
 .teachSrc::after {
   content: "";

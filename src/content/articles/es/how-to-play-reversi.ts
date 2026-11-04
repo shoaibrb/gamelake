@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con los nenúfares verdes y empiezas, y Hop, la rana, juega con las flores de loto rosas.",
+          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con los nenúfares verdes y empiezas, y Hops, la rana, juega con las flores de loto rosas.",
         },
         {
           type: "diagram",
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
             "**Toca un punto** para colocar tu nenúfar. Los puntos siempre muestran todas las jugadas legales.",
             "**Fácil, Medio o Difícil.** En Fácil comete muchos errores y suele regalar esquinas, en Medio mira dos jugadas por delante y en Difícil cinco, y juega a la perfección las últimas diez casillas.",
             "**2 jugadores.** Pasa el dispositivo entre turnos para jugar contra un amigo.",
-            "**Enséñame.** Púlsalo para pedir una pista: Hop marca una buena jugada y te explica por qué con palabras sencillas.",
+            "**Enséñame.** Púlsalo para pedir una pista: Hops marca una buena jugada y te explica por qué con palabras sencillas.",
           ],
         },
       ],

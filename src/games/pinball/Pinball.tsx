@@ -61,6 +61,7 @@ import {
 import { coach, flipNow, type Aim } from "./teach";
 import { pinballStrings } from "./strings";
 import s from "./pinball.module.css";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "race";
 type Status = "play" | "paused" | "over";
@@ -79,7 +80,7 @@ const STARS: Record<EngineMode, [number, number, number]> = {
 };
 /** Holding Space (or a long drag) for this long pulls the plunger all the way. */
 const PULL_MS = 900;
-/** "Teach me" plays the table a little slower, so there's time to read Hop's tip and find the spot. */
+/** "Teach me" plays the table a little slower, so there's time to read Hops' tip and find the spot. */
 const TEACH_SPEED = 0.8;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2600;
@@ -172,7 +173,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     quipAt: 0,
     lastBall: 0,
     reduced: false,
-    /** "Teach me" is on; it was on at some point this game (so the score is practice); Hop's current shot. */
+    /** "Teach me" is on; it was on at some point this game (so the score is practice); Hops' current shot. */
     teach: false,
     coached: false,
     aim: null as Aim | null,
@@ -184,6 +185,10 @@ export function Pinball({ locale }: { locale: Locale }) {
     new Map<number, { side: number; x0: number; y0: number }>(),
   );
   const imgs = useRef<Imgs>({});
+  // the sponsor's logo on the bumpers (gamelake.com only)
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
   const staticLayer = useRef<{ key: string; c: HTMLCanvasElement | null }>({
     key: "",
     c: null,
@@ -393,7 +398,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /* ---------------- game events → sound, Hop, effects ---------------- */
+  /* ---------------- game events → sound, Hops, effects ---------------- */
   const toStage = (x: number, y: number) => {
     const cv = canvas.current?.getBoundingClientRect();
     const st = stage.current?.getBoundingClientRect();
@@ -784,6 +789,7 @@ export function Pinball({ locale }: { locale: Locale }) {
         now,
         imgs.current,
         canLaunch(st) && r.status === "play",
+        logoRef.current,
       );
       if (r.teach && r.aim && !st.over && !canLaunch(st))
         drawTeach(
@@ -800,7 +806,7 @@ export function Pinball({ locale }: { locale: Locale }) {
   }, [syncHud, t.teach.flip]);
 
   /* ---------------- Teach me ---------------- */
-  /** Work out Hop's next shot; a new one is said out loud (not too often). */
+  /** Work out Hops' next shot; a new one is said out loud (not too often). */
   const refreshCoach = () => {
     const r = run.current;
     const st = g.current;

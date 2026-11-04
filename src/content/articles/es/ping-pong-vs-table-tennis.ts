@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) te enfrenta a Hop la rana en una mesa que flota en el lago, con niveles Fácil, Medio y Difícil, 2 jugadores en un mismo dispositivo y partidas en tiempo real contra un amigo en línea. Mantiene la puntuación de verdad (gana quien llega a 11 con 2 de ventaja, dos saques cada uno) y añade ángulos con la paleta, efecto y un peloteo que se acelera.",
+          text: "Lo llames como lo llames, puedes jugar ahora mismo en el navegador: el [juego de ping pong de GameLake](/es/juegos/ping-pong-online/) te enfrenta a Hops la rana en una mesa que flota en el lago, con niveles Fácil, Medio y Difícil, 2 jugadores en un mismo dispositivo y partidas en tiempo real contra un amigo en línea. Mantiene la puntuación de verdad (gana quien llega a 11 con 2 de ventaja, dos saques cada uno) y añade ángulos con la paleta, efecto y un peloteo que se acelera.",
         },
         {
           type: "diagram",

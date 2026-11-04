@@ -86,7 +86,7 @@ const parseKey = (k: string): Pile => {
     : { k: k as "stock" | "waste", i: 0 };
 };
 
-/** Hop's "Teach me" explanation for a move, in the player's language. */
+/** Hops' "Teach me" explanation for a move, in the player's language. */
 function explain(t: SolStrings["teach"], s: State, m: Move): string {
   const l = lessonFor(s, m);
   switch (l.kind) {
@@ -145,7 +145,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
   const [dailyDone, setDailyDone] = useState(false);
   const [hintCards, setHintCards] = useState<number[]>([]);
   const [finishing, setFinishing] = useState(false);
-  // "Teach me": Hop's explanation, shown until the next move
+  // "Teach me": Hops' explanation, shown until the next move
   const [lesson, setLesson] = useState<string | null>(null);
   const stateRef = useRef<State | null>(null);
   useEffect(() => {
@@ -299,12 +299,12 @@ export function Solitaire({ locale }: { locale: Locale }) {
     [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
   );
 
-  /** Make a move: updates history, score, sounds and Hop. */
+  /** Make a move: updates history, score, sounds and Hops. */
   const play = useCallback(
     (m: Move) => {
       if (!state || status === "won") return false;
       unlock();
-      // the lesson was about this position; once you move, Hop stops talking about it
+      // the lesson was about this position; once you move, Hops stops talking about it
       if (lesson) say("idle", t.hop.start);
       const applied = apply(state, m);
       const next = applied.s;
@@ -387,7 +387,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
   };
 
   // "Teach me" asks the solver (in a background worker) for a move that keeps the deal
-  // winnable, then Hop highlights it and explains why it's a good move.
+  // winnable, then Hops highlights it and explains why it's a good move.
   const hintWorker = useRef<Worker | null>(null);
   const hintId = useRef(0);
   useEffect(() => () => hintWorker.current?.terminate(), []);

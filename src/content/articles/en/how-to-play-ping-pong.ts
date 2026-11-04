@@ -90,7 +90,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The player who received first in one game serves first in the next. On GameLake you serve the first game against Hop, he serves first in the rematch, and the same two-and-two rule, with single serves from 10–10, is built in.",
+          text: "The player who received first in one game serves first in the next. On GameLake you serve the first game against Hops, he serves first in the rematch, and the same two-and-two rule, with single serves from 10–10, is built in.",
         },
       ],
     },
@@ -121,7 +121,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The online game keeps the parts of ping pong that make it fun on a screen. You and Hop the frog face each other on a table floating on the lake. You slide your paddle along your end; the ball comes to you without a table bounce, and if it gets past a paddle, the other player wins the point. First to 11, win by 2, with serves swapping every two points.",
+          text: "The online game keeps the parts of ping pong that make it fun on a screen. You and Hops the frog face each other on a table floating on the lake. You slide your paddle along your end; the ball comes to you without a table bounce, and if it gets past a paddle, the other player wins the point. First to 11, win by 2, with serves swapping every two points.",
         },
         {
           type: "diagram",
@@ -143,12 +143,12 @@ const article: Article = {
             "**Angle**: the spot where the ball meets your paddle decides its direction, up to about 54 degrees from straight at the very edge.",
             "**Spin**: move your paddle sideways as you hit and the ball curves on its way across.",
             "**Speed**: every hit in a rally makes the ball a little faster, until a long rally is properly quick.",
-            "**Modes**: Easy, Medium or Hard against Hop, 2 players on one phone (top and bottom halves) or keyboard (W/S and the arrow keys), or Online against a friend in real time.",
+            "**Modes**: Easy, Medium or Hard against Hops, 2 players on one phone (top and bottom halves) or keyboard (W/S and the arrow keys), or Online against a friend in real time.",
           ],
         },
         {
           type: "p",
-          text: "New to it? Turn on **Teach me** and Hop draws where the ball will arrive and where to put your paddle, with one line on why. Coached games are practice and don't count as wins. For ways to beat Hop on Hard, read our [ping pong tips](/guides/ping-pong-tips/).",
+          text: "New to it? Turn on **Teach me** and Hops draws where the ball will arrive and where to put your paddle, with one line on why. Coached games are practice and don't count as wins. For ways to beat Hops on Hard, read our [ping pong tips](/guides/ping-pong-tips/).",
         },
       ],
     },

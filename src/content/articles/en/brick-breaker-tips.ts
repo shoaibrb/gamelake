@@ -49,7 +49,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Hard to picture? Turn on **Teach me** and Hop draws the whole thing for you: where the pearl will land, a faint log showing where to catch it, and the line it will take to the brick he picked. Coached runs are practice and don't count on the leaderboard.",
+          text: "Hard to picture? Turn on **Teach me** and Hops draws the whole thing for you: where the pearl will land, a faint log showing where to catch it, and the line it will take to the brick he picked. Coached runs are practice and don't count on the leaderboard.",
         },
       ],
     },

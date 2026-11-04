@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**GameLake hakkında**: [domino oyunumuz](/tr/oyunlar/domino/), çift altılı setle kurbağa Hop'a karşı oynanan klasik iki kişilik çekmeli ya da bloklu dominodur; Meksika Treni değildir. Eşleştirme ve sayma becerileri aynıdır, yani aile oyun geceleri arasında pratik yapmanın hızlı bir yoludur.",
+          text: "**GameLake hakkında**: [domino oyunumuz](/tr/oyunlar/domino/), çift altılı setle kurbağa Hops'a karşı oynanan klasik iki kişilik çekmeli ya da bloklu dominodur; Meksika Treni değildir. Eşleştirme ve sayma becerileri aynıdır, yani aile oyun geceleri arasında pratik yapmanın hızlı bir yoludur.",
         },
       ],
     },
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
                 highlight: true,
               },
               {
-                label: "Hop'un treni (işaretli)",
+                label: "Hops'un treni (işaretli)",
                 tiles: [
                   [12, 3],
                   [3, 8],
@@ -98,9 +98,9 @@ const article: TranslatedArticle = {
               { label: "Meksika Treni", tiles: [[12, 7]] },
             ],
           },
-          alt: "İstasyonda 12-12 lokomotifi ve ondan çıkan üç tren. Senin trenin: 12-5, sonra 5-9; 9 ucu halkalı. Hop'un treni: 12-3, sonra 3-8; ucunda turuncu bir işaret var. Meksika Treni: tek bir 12-7 taşı.",
+          alt: "İstasyonda 12-12 lokomotifi ve ondan çıkan üç tren. Senin trenin: 12-5, sonra 5-9; 9 ucu halkalı. Hops'un treni: 12-3, sonra 3-8; ucunda turuncu bir işaret var. Meksika Treni: tek bir 12-7 taşı.",
           caption:
-            "Süren bir 1. el; noktalar yerine sayılarla çizildi. Kendi 9'una, Meksika Treni'nin 7'sine ya da Hop'un 8'ine oynayabilirsin, çünkü onun işareti geçen sefer oynayamadığını gösteriyor.",
+            "Süren bir 1. el; noktalar yerine sayılarla çizildi. Kendi 9'una, Meksika Treni'nin 7'sine ya da Hops'un 8'ine oynayabilirsin, çünkü onun işareti geçen sefer oynayamadığını gösteriyor.",
         },
         {
           type: "p",
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "GameLake'te Meksika Treni oynayabilir miyim?",
-      "Hayır. GameLake'in dominosu, çift altılı setle kurbağa Hop'a karşı bire bir oynanan klasik çekmeli ve bloklu oyundur; tarayıcında ücretsiz.",
+      "Hayır. GameLake'in dominosu, çift altılı setle kurbağa Hops'a karşı bire bir oynanan klasik çekmeli ve bloklu oyundur; tarayıcında ücretsiz.",
     ],
   ],
   related: [

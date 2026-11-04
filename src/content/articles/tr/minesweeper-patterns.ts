@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'te her tahta ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur; bu da onu bu şekilleri çalışmak için iyi bir yer yapar: takıldığında mutlaka bir çıkarım vardır. **Öğret**'e dokun; Hop okunacak sayıları ve onların karar verdiği kareleri halkayla işaretler, sonra nedenini, tıpkı bu sayfadaki çizimler gibi sade bir dille açıklar.",
+          text: "GameLake'te her tahta ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur; bu da onu bu şekilleri çalışmak için iyi bir yer yapar: takıldığında mutlaka bir çıkarım vardır. **Öğret**'e dokun; Hops okunacak sayıları ve onların karar verdiği kareleri halkayla işaretler, sonra nedenini, tıpkı bu sayfadaki çizimler gibi sade bir dille açıklar.",
         },
         {
           type: "ol",

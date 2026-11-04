@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Eso es justo lo que hace Hop en Difícil: recibe la pelota fuera del centro a propósito para que salga lejos de tu paleta. Fíjate hacia dónde se inclina y lo verás venir.",
+          text: "Eso es justo lo que hace Hops en Difícil: recibe la pelota fuera del centro a propósito para que salga lejos de tu paleta. Fíjate hacia dónde se inclina y lo verás venir.",
         },
       ],
     },
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Activa **Enséñame** y Hop te dibuja todo el camino, un punto que brilla donde llegará la pelota y una paleta fantasma donde debería estar la tuya. Después de unos cuantos peloteos empezarás a ver los rebotes tú solo. Las partidas con ayuda son práctica, así que no cuentan como victorias.",
+          text: "Activa **Enséñame** y Hops te dibuja todo el camino, un punto que brilla donde llegará la pelota y una paleta fantasma donde debería estar la tuya. Después de unos cuantos peloteos empezarás a ver los rebotes tú solo. Las partidas con ayuda son práctica, así que no cuentan como victorias.",
         },
       ],
     },
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Después de cada golpe, desliza la paleta de vuelta hacia el centro de tu fondo. Desde el centro llegas a una pelota mandada a cualquiera de los dos lados; desde una esquina, un buen ángulo te gana el punto. Hop lo hace en todos los niveles, y por eso es tan difícil pillarlo con un simple tiro recto.",
+          text: "Después de cada golpe, desliza la paleta de vuelta hacia el centro de tu fondo. Desde el centro llegas a una pelota mandada a cualquiera de los dos lados; desde una esquina, un buen ángulo te gana el punto. Hops lo hace en todos los niveles, y por eso es tan difícil pillarlo con un simple tiro recto.",
         },
       ],
     },
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Nivel", "Cómo juega Hop"],
+          head: ["Nivel", "Cómo juega Hops"],
           rows: [
             [
               "Fácil",
@@ -158,14 +158,14 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cómo se mejora rápido al ping pong?",
-      "Golpea con los bordes de la paleta para sacar ángulos, apunta lejos de tu rival y vuelve al centro después de cada golpe. Practicar contra un rival constante, como Hop en Fácil o Medio, crea estos hábitos enseguida.",
+      "Golpea con los bordes de la paleta para sacar ángulos, apunta lejos de tu rival y vuelve al centro después de cada golpe. Practicar contra un rival constante, como Hops en Fácil o Medio, crea estos hábitos enseguida.",
     ],
     [
       "¿Cómo se le da efecto a una pelota de ping pong?",
       "En el tenis de mesa de verdad, rozas la pelota con la paleta en lugar de golpearla de lleno. En el juego de GameLake mueves la paleta de lado en el momento del golpe; cuanto más rápido deslizas, más se curva la pelota.",
     ],
     [
-      "¿Cómo se le gana a Hop en Difícil?",
+      "¿Cómo se le gana a Hops en Difícil?",
       "Llega pronto a la pelota, mándala al lado contrario a su paleta con el borde de la tuya y usa los rebotes en las bandas y el efecto para que su primera intuición falle. Los peloteos largos se aceleran, así que muévete en cuanto él golpee.",
     ],
     [
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuentan las partidas con ayuda?",
-      "No. Con Enséñame activado, Hop te muestra adónde ir y el juego va un poco más lento, así que esas partidas son práctica y no cuentan para tus victorias ni para la clasificación.",
+      "No. Con Enséñame activado, Hops te muestra adónde ir y el juego va un poco más lento, así que esas partidas son práctica y no cuentan para tus victorias ni para la clasificación.",
     ],
   ],
   related: [

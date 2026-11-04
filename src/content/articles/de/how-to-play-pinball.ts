@@ -63,7 +63,7 @@ const article: TranslatedArticle = {
             "**Schleudern (Slingshots):** die Dreiecke über den Flippern. Ihre Gummiseiten schleudern die Kugel quer über den Tisch.",
             "**Bahnen und Rollover:** schmale Kanäle, durch die die Kugel rollt. Hier die drei Seerosen-Bahnen oben.",
             "**Ziele:** Dinge zum Treffen. Stehziele (H, O und P) bleiben stehen; Fallziele (die Seerosen) klappen beim Treffer nach unten weg.",
-            "**Saucer:** ein Loch, das die Kugel kurz festhält und wieder hinausschießt. Auf diesem Tisch ist es Hops hohler Baumstamm.",
+            "**Saucer:** ein Loch, das die Kugel kurz festhält und wieder hinausschießt. Auf diesem Tisch ist es Hops' hohler Baumstamm.",
             "**Orbits:** lange Schleifen rund um den oberen Teil des Tischs, mit Eingang links oder rechts.",
             "**Innenbahnen, Außenbahnen und das Aus:** die Kanäle unten. Innenbahnen bringen die Kugel zurück zu einem Flipper; über die Außenbahnen und durch die Lücke zwischen den Flippern geht sie verloren.",
           ],
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Du weißt nicht weiter? Drück auf **Zeig's mir**, und Hop markiert den nächsten Schuss und die Stelle auf dem Flipper, von der aus du ihn spielst (angeleitete Spiele zählen nicht für den Rekord). Zwei Dinge solltest du von Anfang an wissen. Erstens **fängt** ein hochgehaltener Flipper die Kugel: Lass sie auf einen Flipper rollen, den du oben hältst, dann bleibt sie unten am Flipper liegen, und du hast Zeit. Zweitens entscheidet die **Stelle**, an der die Kugel auf dem Flipper liegt, wohin sie fliegt. Das erklären die [Flipper-Tipps](/de/ratgeber/flipper-tipps/) mit Diagrammen.",
+          text: "Du weißt nicht weiter? Drück auf **Zeig's mir**, und Hops markiert den nächsten Schuss und die Stelle auf dem Flipper, von der aus du ihn spielst (angeleitete Spiele zählen nicht für den Rekord). Zwei Dinge solltest du von Anfang an wissen. Erstens **fängt** ein hochgehaltener Flipper die Kugel: Lass sie auf einen Flipper rollen, den du oben hältst, dann bleibt sie unten am Flipper liegen, und du hast Zeit. Zweitens entscheidet die **Stelle**, an der die Kugel auf dem Flipper liegt, wohin sie fliegt. Das erklären die [Flipper-Tipps](/de/ratgeber/flipper-tipps/) mit Diagrammen.",
         },
         {
           type: "diagram",
@@ -159,7 +159,7 @@ const article: TranslatedArticle = {
             ],
             ["Orbit (linke oder rechte Schleife)", "1.000 (3.000 im Multiball)"],
             [
-              "Hops Stamm",
+              "Hops' Stamm",
               "750 (2.500, wenn er Multiball startet, 5.000 für einen Jackpot im Multiball)",
             ],
             ["Skill Shot", "3.000"],
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multiball heißt, dass mehr als eine Kugel gleichzeitig auf dem Tisch ist, und hier gibt es die größten Punktzahlen. Triff die Ziele **H, O und P** links, damit Multiball aufleuchtet, und schieß die Kugel dann in **Hops Stamm** rechts. Hop hält sie kurz fest, während zwei weitere Kugeln abgeschossen werden, und du bekommst 12 Sekunden Ball Save, um dich zurechtzufinden.",
+          text: "Multiball heißt, dass mehr als eine Kugel gleichzeitig auf dem Tisch ist, und hier gibt es die größten Punktzahlen. Triff die Ziele **H, O und P** links, damit Multiball aufleuchtet, und schieß die Kugel dann in **Hops' Stamm** rechts. Hops hält sie kurz fest, während zwei weitere Kugeln abgeschossen werden, und du bekommst 12 Sekunden Ball Save, um dich zurechtzufinden.",
         },
         {
           type: "p",
@@ -253,7 +253,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was ist Multiball beim Flipper?",
-      "Multiball ist ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr bringen als normale Schüsse. Auf GameLake lässt du ihn mit den H-O-P-Zielen aufleuchten und startest ihn in Hops Stamm.",
+      "Multiball ist ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr bringen als normale Schüsse. Auf GameLake lässt du ihn mit den H-O-P-Zielen aufleuchten und startest ihn in Hops' Stamm.",
     ],
     [
       "Kann ich Flipper auf dem Handy spielen?",

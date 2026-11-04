@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La idea te sonará si has jugado a Block Blast o a otros juegos de soltar bloques: colocar formas, llenar líneas y hacer sitio. La versión de GameLake usa un tablero de 9×9 en el que los cuadros de 3×3 también cuentan como líneas. Si alguna vez no sabes dónde ir, toca **Enséñame**: Hop marca un sitio y te explica por qué es bueno, ya sea porque borra una línea, porque deja una casi lista para borrar o porque encaja una pieza grande mientras todavía hay sitio.",
+          text: "La idea te sonará si has jugado a Block Blast o a otros juegos de soltar bloques: colocar formas, llenar líneas y hacer sitio. La versión de GameLake usa un tablero de 9×9 en el que los cuadros de 3×3 también cuentan como líneas. Si alguna vez no sabes dónde ir, toca **Enséñame**: Hops marca un sitio y te explica por qué es bueno, ya sea porque borra una línea, porque deja una casi lista para borrar o porque encaja una pieza grande mientras todavía hay sitio.",
         },
       ],
     },

@@ -5,13 +5,13 @@ import s from "./shell.module.css";
 export type TeachControl = {
   onClick: () => void;
   disabled?: boolean;
-  /** Real-time games: Teach me stays on (Hop keeps coaching) until tapped again. */
+  /** Real-time games: Teach me stays on (Hops keeps coaching) until tapped again. */
   on?: boolean;
-  /** Hop is still working out the move. */
+  /** Hops is still working out the move. */
   busy?: boolean;
 };
 
-/** The one "Teach me" button every game uses: same icon, same label, same spot (next to Hop). */
+/** The one "Teach me" button every game uses: same icon, same label, same spot (next to Hops). */
 export function TeachButton({ label, teach }: { label: string; teach: TeachControl }) {
   return (
     <button

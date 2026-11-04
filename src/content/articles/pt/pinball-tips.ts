@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Toque em **Me ensina** embaixo da mesa e o Hop mira junto com você: ele marca com um anel o próximo tiro que vale a pena, põe um ponto verde-limão no flipper onde a bola deve estar e mostra **JÁ!** na hora certa. A mesa também fica um pouco mais lenta. Jogos com ajuda são treino, então não contam para o recorde.",
+          text: "Toque em **Me ensina** embaixo da mesa e o Hops mira junto com você: ele marca com um anel o próximo tiro que vale a pena, põe um ponto verde-limão no flipper onde a bola deve estar e mostra **JÁ!** na hora certa. A mesa também fica um pouco mais lenta. Jogos com ajuda são treino, então não contam para o recorde.",
         },
         {
           type: "p",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Perto da base** (junto ao eixo): quase reto para cima, nas vitórias-régias e nos bumpers de lótus.",
-            "**No meio:** para cima e para a direita, em direção ao tronco do Hop.",
+            "**No meio:** para cima e para a direita, em direção ao tronco do Hops.",
             "**Perto da ponta:** mais baixa e atravessando a mesa, para o lado direito.",
           ],
         },
@@ -116,13 +116,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "A mesa de pinball inteira com três bolas sobre o flipper esquerdo abaixado: perto do eixo, no meio e perto da ponta. Da bola do eixo, uma seta verde-limão aponta quase reto para cima, para os alvos de vitória-régia; da bola do meio, uma seta aponta para cima e para a direita, para o tronco do Hop; da bola da ponta, uma seta mais baixa atravessa para o lado direito.",
+          alt: "A mesa de pinball inteira com três bolas sobre o flipper esquerdo abaixado: perto do eixo, no meio e perto da ponta. Da bola do eixo, uma seta verde-limão aponta quase reto para cima, para os alvos de vitória-régia; da bola do meio, uma seta aponta para cima e para a direita, para o tronco do Hops; da bola da ponta, uma seta mais baixa atravessa para o lado direito.",
           caption:
             "Três tiros do flipper esquerdo, traçados com a física do próprio jogo. O flipper direito faz o mesmo, espelhado.",
         },
         {
           type: "p",
-          text: "O flipper direito é o espelho. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto para cima e bater **mais tarde** dá o tiro que atravessa a mesa. Aprenda o tempo que acerta o tronco do Hop e você vai começar o multibola com muito mais frequência.",
+          text: "O flipper direito é o espelho. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto para cima e bater **mais tarde** dá o tiro que atravessa a mesa. Aprenda o tempo que acerta o tronco do Hops e você vai começar o multibola com muito mais frequência.",
         },
       ],
     },
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Acenda H-O-P com os três alvos da esquerda e depois acerte o tronco do Hop. Durante o multibola o tronco paga um **jackpot**; depois de cada jackpot, faça uma **órbita** (as voltas que sobem pelas paredes laterais) para acendê-lo de novo e volte ao tronco.",
+          text: "Acenda H-O-P com os três alvos da esquerda e depois acerte o tronco do Hops. Durante o multibola o tronco paga um **jackpot**; depois de cada jackpot, faça uma **órbita** (as voltas que sobem pelas paredes laterais) para acendê-lo de novo e volte ao tronco.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Órbitas, o tronco do Hop, completar H-O-P e derrubar todas as vitórias-régias contam como **tiros grandes**. Faça dois em até 4 segundos um do outro e você ganha um combo que vale 500 × o número do combo, e o número continua subindo enquanto você mantiver a sequência. Uma órbita que volta para um flipper é um bom começo: segure, mire e vá de novo.",
+          text: "Órbitas, o tronco do Hops, completar H-O-P e derrubar todas as vitórias-régias contam como **tiros grandes**. Faça dois em até 4 segundos um do outro e você ganha um combo que vale 500 × o número do combo, e o número continua subindo enquanto você mantiver a sequência. Uma órbita que volta para um flipper é um bom começo: segure, mire e vá de novo.",
         },
       ],
     },

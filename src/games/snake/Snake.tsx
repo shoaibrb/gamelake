@@ -14,6 +14,8 @@ import sh from "../shared/shell.module.css";
 import s from "./snake.module.css";
 import { snakeTeach } from "./strings";
 import { coach, type Coach } from "./teach";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { drawLogoBadge } from "../shared/sponsorDraw";
 
 type Mode = "easy" | "medium" | "hard";
 type P = { x: number; y: number };
@@ -23,7 +25,7 @@ const N = 15; // cells per side
 const STEP: Record<Mode, number> = { easy: 150, medium: 115, hard: 85 };
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3 };
 const DIRS: Record<string, P> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, left: { x: -1, y: 0 }, right: { x: 1, y: 0 } };
-/** "Teach me" slows the snake down by this much, so there's time to read Hop's tip. */
+/** "Teach me" slows the snake down by this much, so there's time to read Hops' tip. */
 const TEACH_SLOW = 1.4;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2600;
@@ -85,7 +87,7 @@ export function Snake({ locale }: { locale: Locale }) {
     mode: "easy" as Mode,
     status: "ready" as "ready" | "playing" | "paused" | "over",
     blink: 0,
-    /** "Teach me" is on: slower steps and Hop's safe way drawn on the water. */
+    /** "Teach me" is on: slower steps and Hops' safe way drawn on the water. */
     teach: false,
     /** Teach me was on at some point while this game was played: its score is practice. */
     coached: false,
@@ -97,6 +99,10 @@ export function Snake({ locale }: { locale: Locale }) {
   const [classic, toggleClassic] = useClassic("snake");
   // the draw loop reads the look from a ref so switching never restarts it
   const classicRef = useRef(false);
+  // the sponsor's logo as the bonus item (gamelake.com only; the Classic look keeps its pixel bonus)
+  const sponsorLogo = useSponsorLogoImage();
+  const logoRef = useRef<HTMLImageElement | null>(null);
+  logoRef.current = sponsorLogo;
   useEffect(() => {
     classicRef.current = classic;
   }, [classic]);
@@ -114,7 +120,7 @@ export function Snake({ locale }: { locale: Locale }) {
     }
   };
 
-  /** Work out Hop's tip for the snake as it is now; a new kind of tip is said out loud (not too often). */
+  /** Work out Hops' tip for the snake as it is now; a new kind of tip is said out loud (not too often). */
   const refreshTip = (quiet = false) => {
     const st = g.current;
     if (!st.teach || st.status === "over" || !st.snake.length) {
@@ -406,7 +412,7 @@ export function Snake({ locale }: { locale: Locale }) {
       }
 
       // food on little lily pads
-      for (const f of st.food) drawFood(ctx, f, cp, now);
+      for (const f of st.food) drawFood(ctx, f, cp, now, logoRef.current);
 
       // snake: interpolated centre points
       const pts = st.snake.map((p, i) => {
@@ -655,7 +661,7 @@ function drawClassic(ctx: CanvasRenderingContext2D, snake: P[], food: Food[], di
   }
 }
 
-function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number) {
+function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: number, logo?: HTMLImageElement | null) {
   const cx = (f.x + 0.5) * cp;
   const cy = (f.y + 0.5) * cp;
   const bob = Math.sin(now / 400 + f.x) * cp * 0.03;
@@ -724,6 +730,18 @@ function drawFood(ctx: CanvasRenderingContext2D, f: Food, cp: number, now: numbe
       ctx.arc(bx, by, r, 0, Math.PI * 2);
       ctx.fill();
     }
+  } else if (logo) {
+    // sponsor's bonus: their logo badge in place of the golden lotus, pulsing and worth the same extra
+    const pulse = 1 + Math.sin(now / 160) * 0.08;
+    ctx.scale(pulse, pulse);
+    ctx.shadowColor = "rgba(255, 210, 90, 0.9)";
+    ctx.shadowBlur = cp * 0.5;
+    ctx.fillStyle = "#ffd75e";
+    ctx.beginPath();
+    ctx.arc(0, 0, cp * 0.36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    drawLogoBadge(ctx, logo, 0, 0, cp * 0.31);
   } else {
     // golden lotus: pulses, worth extra
     const pulse = 1 + Math.sin(now / 160) * 0.08;
@@ -852,7 +870,7 @@ function drawSnake(ctx: CanvasRenderingContext2D, pts: { x: number; y: number }[
   ctx.restore();
 }
 
-/** "Teach me": dots along Hop's safe way, a ring on the food, an arrow for the next step (and a cross on the trap). */
+/** "Teach me": dots along Hops' safe way, a ring on the food, an arrow for the next step (and a cross on the trap). */
 function drawTip(ctx: CanvasRenderingContext2D, tip: Coach, head: P, cp: number, now: number, classic: boolean) {
   const lime = classic ? INK : "#c8f53b";
   const pulse = 0.75 + 0.25 * Math.sin(now / 180);

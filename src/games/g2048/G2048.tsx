@@ -89,7 +89,7 @@ export function G2048({ locale }: { locale: Locale }) {
   const day = useRef<string | null>(null);
   const recorded = useRef(false);
   const [classic, toggleClassic] = useClassic("2048");
-  /** "Teach me": the swipe Hop suggests, the cells he points at, and why. */
+  /** "Teach me": the swipe Hops suggests, the cells he points at, and why. */
   const [lesson, setLesson] = useState<(Lesson2048 & { text: string }) | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -372,7 +372,7 @@ export function G2048({ locale }: { locale: Locale }) {
     sfx.unflag();
   };
 
-  // "Teach me": Hop points the swipe out on the board and says which corner idea it follows.
+  // "Teach me": Hops points the swipe out on the board and says which corner idea it follows.
   const useTeach = () => {
     if (!state || race || over || end || busy.current) return;
     unlock();
@@ -546,7 +546,7 @@ export function G2048({ locale }: { locale: Locale }) {
 
 const ROT: Record<Dir, number> = { right: 0, down: 90, left: 180, up: 270 };
 
-/** A big arrow over the board for the swipe Hop suggests (or a crossed-out one for the swipe to avoid). */
+/** A big arrow over the board for the swipe Hops suggests (or a crossed-out one for the swipe to avoid). */
 function TeachArrow({ dir, size, bad }: { dir: Dir; size: number; bad?: boolean }) {
   const a = size * (bad ? 0.26 : 0.42);
   // the swipe to avoid sits off to the side it points to, so the two never overlap

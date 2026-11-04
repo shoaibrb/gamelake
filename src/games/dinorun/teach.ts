@@ -9,7 +9,7 @@ import {
   type State,
 } from "./engine";
 
-/** What Hop's "Teach me" coach says. */
+/** What Hops' "Teach me" coach says. */
 export type TipKind =
   | "reed"
   | "rock"
@@ -29,7 +29,7 @@ export type Tip = {
   kind: TipKind;
   /** The action to take: a jump (tap or hold), a duck, or nothing. */
   act: "jump" | "hold" | "duck" | "none";
-  /** True when it's time to act; false while Hop says "get ready". */
+  /** True when it's time to act; false while Hops says "get ready". */
   now: boolean;
   /** What to watch (screen x, height above the ground, size). */
   target: { x: number; y: number; w: number; h: number } | null;
@@ -89,7 +89,7 @@ const kindOf = (
 };
 
 /**
- * Hop's coaching for the shore as it is now. He looks ahead with the real engine: for the next
+ * Hops' coaching for the shore as it is now. He looks ahead with the real engine: for the next
  * obstacle he tries a tap jump, a held jump and a duck at different moments, finds the moments that
  * work, and calls "now" once that window is open, early enough for a person to react in time.
  * `memo` keeps the plan (tap or hold) chosen for each obstacle, so the advice doesn't flip as it nears.
@@ -163,7 +163,7 @@ export function coach(
   }
   // a quick tap if that leaves a comfortable moment to press; otherwise a held, higher jump
   // (decided once both windows are fully in range, then kept, so the advice doesn't flip as the
-  // obstacle nears; until then it's too far off to jump anyway, so Hop just says "get ready")
+  // obstacle nears; until then it's too far off to jump anyway, so Hops just says "get ready")
   if (reach + 4 > 60)
     return {
       kind: kindOf(next.kind, next.w, next.y, pair, false),
@@ -194,7 +194,7 @@ export function coach(
   };
 }
 
-/** Hop calls "now" when this many ticks (or fewer) are left to start the move: about a third of a
+/** Hops calls "now" when this many ticks (or fewer) are left to start the move: about a third of a
  * second, so a player who reacts to the call still lands inside the window. */
 const NOW_JUMP = 18;
 const NOW_DUCK = 14;

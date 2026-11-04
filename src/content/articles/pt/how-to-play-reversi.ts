@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as vitórias-régias verdes e começa, e o sapo Hop joga com as flores de lótus cor-de-rosa.",
+          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as vitórias-régias verdes e começa, e o sapo Hops joga com as flores de lótus cor-de-rosa.",
         },
         {
           type: "diagram",
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
             "**Toque num ponto** para colocar a sua vitória-régia. Os pontos sempre mostram todas as jogadas válidas.",
             "**Fácil, Médio ou Difícil.** O Fácil erra bastante e costuma entregar cantos, o Médio pensa duas jogadas à frente, e o Difícil pensa cinco e joga as últimas dez casas com perfeição.",
             "**2 jogadores.** Passe o aparelho a cada vez para jogar com um amigo.",
-            "**Me ensina.** Toque para receber uma dica: o Hop marca uma boa jogada e explica por quê em palavras simples.",
+            "**Me ensina.** Toque para receber uma dica: o Hops marca uma boa jogada e explica por quê em palavras simples.",
           ],
         },
       ],

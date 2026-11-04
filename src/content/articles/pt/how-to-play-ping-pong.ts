@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Quem recebeu primeiro numa partida saca primeiro na seguinte. No GameLake você saca na primeira partida contra o Hop, ele saca primeiro na revanche, e a mesma regra de dois em dois, com saques únicos a partir de 10–10, já vem embutida.",
+          text: "Quem recebeu primeiro numa partida saca primeiro na seguinte. No GameLake você saca na primeira partida contra o Hops, ele saca primeiro na revanche, e a mesma regra de dois em dois, com saques únicos a partir de 10–10, já vem embutida.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo online mantém as partes do ping pong que fazem ele divertido numa tela. Você e o sapo Hop ficam frente a frente numa mesa que flutua no lago. Você desliza a raquete pela sua ponta; a bola vem até você sem quicar na mesa, e se ela passa por uma raquete, o outro jogador ganha o ponto. Quem fizer 11 vence, com 2 de vantagem, e o saque troca a cada dois pontos.",
+          text: "O jogo online mantém as partes do ping pong que fazem ele divertido numa tela. Você e o sapo Hops ficam frente a frente numa mesa que flutua no lago. Você desliza a raquete pela sua ponta; a bola vem até você sem quicar na mesa, e se ela passa por uma raquete, o outro jogador ganha o ponto. Quem fizer 11 vence, com 2 de vantagem, e o saque troca a cada dois pontos.",
         },
         {
           type: "diagram",
@@ -144,12 +144,12 @@ const article: TranslatedArticle = {
             "**Ângulo**: o ponto onde a bola bate na raquete decide a direção, até cerca de 54 graus em relação à reta bem na borda.",
             "**Efeito**: mexa a raquete para o lado ao bater e a bola faz curva no caminho.",
             "**Velocidade**: cada batida do rali deixa a bola um pouco mais rápida, até um rali longo ficar rápido de verdade.",
-            "**Modos**: Fácil, Médio ou Difícil contra o Hop, 2 jogadores num celular (metades de cima e de baixo) ou no teclado (W/S e as setas), ou Online contra um amigo em tempo real.",
+            "**Modos**: Fácil, Médio ou Difícil contra o Hops, 2 jogadores num celular (metades de cima e de baixo) ou no teclado (W/S e as setas), ou Online contra um amigo em tempo real.",
           ],
         },
         {
           type: "p",
-          text: "Está começando? Ligue o **Me ensina** e o Hop desenha onde a bola vai chegar e onde pôr a raquete, com uma frase explicando por quê. Partidas com ajuda são treino e não contam como vitória. Para vencer o Hop no Difícil, leia as nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/).",
+          text: "Está começando? Ligue o **Me ensina** e o Hops desenha onde a bola vai chegar e onde pôr a raquete, com uma frase explicando por quê. Partidas com ajuda são treino e não contam como vitória. Para vencer o Hops no Difícil, leia as nossas [dicas de ping pong](/pt/guias/dicas-de-ping-pong/).",
         },
       ],
     },

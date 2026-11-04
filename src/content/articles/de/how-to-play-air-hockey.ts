@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Ein Airhockeytisch im Hochformat. Die untere Hälfte ist limettengrün hinterlegt: Das ist deine Hälfte, mit deinem Seerosenblatt vor deinem Tor. Hops Seerosenblatt bewacht das Tor oben, und die Perle liegt auf deiner Seite der Mittellinie.",
+          alt: "Ein Airhockeytisch im Hochformat. Die untere Hälfte ist limettengrün hinterlegt: Das ist deine Hälfte, mit deinem Seerosenblatt vor deinem Tor. Hops' Seerosenblatt bewacht das Tor oben, und die Perle liegt auf deiner Seite der Mittellinie.",
           caption:
-            "Deine Hälfte ist die hinterlegte: Nur dort darfst du den Puck spielen. Hop verteidigt das Tor oben.",
+            "Deine Hälfte ist die hinterlegte: Nur dort darfst du den Puck spielen. Hops verteidigt das Tor oben.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Gleich ausprobieren? [Spiel Airhockey kostenlos](/de/spiele/airhockey/) gegen Hop, den Frosch. Auf Leicht ist er langsam und oft einen Tick zu spät, ideal zum Lernen.",
+          text: "Gleich ausprobieren? [Spiel Airhockey kostenlos](/de/spiele/airhockey/) gegen Hops, den Frosch. Auf Leicht ist er langsam und oft einen Tick zu spät, ideal zum Lernen.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hop will die Perle gleich von oben links schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt steht auf dieser Linie etwas vor deinem Tor, in einem limettengrünen Ring.",
+          alt: "Hops will die Perle gleich von oben links schießen. Eine gestrichelte Linie führt von der Mitte deines Tors zur Perle, und dein Seerosenblatt steht auf dieser Linie etwas vor deinem Tor, in einem limettengrünen Ring.",
           caption:
             "Stell dich auf die Linie von der Mitte deines Tors zum Puck, ein kleines Stück davor.",
         },
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Unsicher, wo du stehen oder wohin du schießen sollst? Schalte im Spiel **Zeig's mir** ein: Hop markiert die Stelle für dein Seerosenblatt und zeichnet den Weg der Perle für einen guten Schuss ein, mit einem Satz, der erklärt, warum. Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
+          text: "Unsicher, wo du stehen oder wohin du schießen sollst? Schalte im Spiel **Zeig's mir** ein: Hops markiert die Stelle für dein Seerosenblatt und zeichnet den Weg der Perle für einen guten Schuss ein, mit einem Satz, der erklärt, warum. Matches mit Hilfe sind Training und zählen nicht für deine Bilanz.",
         },
       ],
     },

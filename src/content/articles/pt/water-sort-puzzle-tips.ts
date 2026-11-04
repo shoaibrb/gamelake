@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Menos despejos dão mais estrelas. Iguale a melhor linha do Hop (o **par** da fase) para ganhar três estrelas; ficando até mais ou menos um quarto acima do par, mais um, você ainda ganha duas.",
+          text: "Menos despejos dão mais estrelas. Iguale a melhor linha do Hops (o **par** da fase) para ganhar três estrelas; ficando até mais ou menos um quarto acima do par, mais um, você ainda ganha duas.",
         },
       ],
     },
@@ -205,7 +205,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como ganhar três estrelas?",
-      "Resolva a fase com tantos despejos quanto a melhor linha do Hop (o par), ou menos. Alguns despejos acima do par ainda dão duas estrelas.",
+      "Resolva a fase com tantos despejos quanto a melhor linha do Hops (o par), ou menos. Alguns despejos acima do par ainda dão duas estrelas.",
     ],
   ],
   related: [

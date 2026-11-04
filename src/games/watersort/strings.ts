@@ -80,8 +80,8 @@ const en: WsStrings = {
   winDaily: "Daily sorted!",
   winBody: (m, p) =>
     m <= p
-      ? `${m} pours, as few as Hop's best line!`
-      : `${m} pours. Hop's best line takes ${p}.`,
+      ? `${m} pours, as few as Hops' best line!`
+      : `${m} pours. Hops' best line takes ${p}.`,
   stuckTitle: "No pours left",
   stuckBody:
     "Every jar is blocked. Undo a pour, add a jar or start the level again.",
@@ -182,8 +182,8 @@ const es: WsStrings = {
   winDaily: "¡Diario ordenado!",
   winBody: (m, p) =>
     m <= p
-      ? `¡${m} vertidos, tan pocos como la mejor jugada de Hop!`
-      : `${m} vertidos. La mejor jugada de Hop usa ${p}.`,
+      ? `¡${m} vertidos, tan pocos como la mejor jugada de Hops!`
+      : `${m} vertidos. La mejor jugada de Hops usa ${p}.`,
   stuckTitle: "No quedan vertidos",
   stuckBody:
     "Todos los frascos están bloqueados. Deshaz un vertido, añade un frasco o empieza el nivel de nuevo.",
@@ -275,8 +275,8 @@ const pt: WsStrings = {
   winDaily: "Desafio do dia organizado!",
   winBody: (m, p) =>
     m <= p
-      ? `${m} despejos, tão poucos quanto a melhor linha do Hop!`
-      : `${m} despejos. A melhor linha do Hop usa ${p}.`,
+      ? `${m} despejos, tão poucos quanto a melhor linha do Hops!`
+      : `${m} despejos. A melhor linha do Hops usa ${p}.`,
   stuckTitle: "Nenhum despejo possível",
   stuckBody:
     "Todos os potes estão travados. Desfaça um despejo, adicione um pote ou recomece a fase.",
@@ -364,8 +364,8 @@ const tr: WsStrings = {
   winDaily: "Günlük bulmaca sıralandı!",
   winBody: (m, p) =>
     m <= p
-      ? `${m} dökme, Hop'un en iyi çözümü kadar az!`
-      : `${m} dökme. Hop'un en iyi çözümü ${p} dökme.`,
+      ? `${m} dökme, Hops'un en iyi çözümü kadar az!`
+      : `${m} dökme. Hops'un en iyi çözümü ${p} dökme.`,
   stuckTitle: "Dökülecek yer kalmadı",
   stuckBody:
     "Bütün kavanozlar tıkandı. Bir dökmeyi geri al, kavanoz ekle ya da bölüme baştan başla.",
@@ -455,8 +455,8 @@ const fr: WsStrings = {
   winDaily: "Défi du jour trié !",
   winBody: (m, p) =>
     m <= p
-      ? `${m} versements, aussi peu que la meilleure solution de Hop !`
-      : `${m} versements. La meilleure solution de Hop en compte ${p}.`,
+      ? `${m} versements, aussi peu que la meilleure solution de Hops !`
+      : `${m} versements. La meilleure solution de Hops en compte ${p}.`,
   stuckTitle: "Plus rien à verser",
   stuckBody:
     "Tous les bocaux sont bloqués. Annulez un versement, ajoutez un bocal ou recommencez le niveau.",
@@ -545,8 +545,8 @@ const de: WsStrings = {
   winDaily: "Tagesrätsel sortiert!",
   winBody: (m, p) =>
     m <= p
-      ? `${m} Mal gegossen, so wenig wie Hops bester Weg!`
-      : `${m} Mal gegossen. Hops bester Weg braucht ${p}.`,
+      ? `${m} Mal gegossen, so wenig wie Hops' bester Weg!`
+      : `${m} Mal gegossen. Hops' bester Weg braucht ${p}.`,
   stuckTitle: "Nichts geht mehr",
   stuckBody:
     "Alle Gläser sind blockiert. Nimm einen Zug zurück, hol dir ein Glas dazu oder starte das Level neu.",

@@ -21,11 +21,11 @@ const article: Article = {
   title: "How to Play Ludo Online with Friends (2 to 4 Players)",
   seoTitle: "How to Play Ludo Online with Friends | GameLake",
   description:
-    "Play the Ludo game online with 2 to 4 friends: send one link, start when you're ready and let Hop fill empty seats. Free, no app, no account.",
+    "Play the Ludo game online with 2 to 4 friends: send one link, start when you're ready and let Hops fill empty seats. Free, no app, no account.",
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "To play Ludo online with friends, open [Ludo](/games/ludo/) on GameLake, tap **Online**, choose **Play a friend**, pick **2, 3 or 4 players** and send everyone the same link. The game starts when every seat is taken, or press **Start now with Hop** and Hop the frog fills the empty seats. It's free, runs in the browser on any phone or computer, and nobody needs to download an app or make an account.",
+    "To play Ludo online with friends, open [Ludo](/games/ludo/) on GameLake, tap **Online**, choose **Play a friend**, pick **2, 3 or 4 players** and send everyone the same link. The game starts when every seat is taken, or press **Start now with Hops** and Hops the frog fills the empty seats. It's free, runs in the browser on any phone or computer, and nobody needs to download an app or make an account.",
   sections: [
     {
       heading: "Set up a game with friends",
@@ -37,7 +37,7 @@ const article: Article = {
             "Choose **Play a friend**, then how many players: **2, 3 or 4**.",
             "Tap **Share** to send the link to a family group or chat, or **Copy link**. The preview reads something like \"Ripple318 invited you to play Ludo\".",
             "Each friend who taps the link takes the next free seat. The screen shows how many are at the table, for example \"2 of 4 at the table\".",
-            "When every seat is filled the game starts by itself. If someone can't make it, the host can press **Start now with Hop** once at least one friend has joined, and Hop plays the empty seats.",
+            "When every seat is filled the game starts by itself. If someone can't make it, the host can press **Start now with Hops** once at least one friend has joined, and Hops plays the empty seats.",
           ],
         },
         {
@@ -63,10 +63,10 @@ const article: Article = {
           type: "table",
           head: ["", "Online Ludo"],
           rows: [
-            ["Players", "2, 3 or 4 (Hop can fill empty seats)"],
+            ["Players", "2, 3 or 4 (Hops can fill empty seats)"],
             ["Time per turn", "20 seconds"],
-            ["Run out of time", "3–4 players: Hop moves for you. 2 players: you lose the game"],
-            ["Someone leaves", "In a 3- or 4-player game, Hop takes over their tokens"],
+            ["Run out of time", "3–4 players: Hops moves for you. 2 players: you lose the game"],
+            ["Someone leaves", "In a 3- or 4-player game, Hops takes over their tokens"],
             ["Lost connection", "30 seconds to come back"],
             ["Who starts", "Changes every game"],
           ],
@@ -85,7 +85,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Want a game right now? **Quick match** pairs you with the next person looking for a Ludo game, for a two-player game. If nobody turns up within **20 seconds**, Hop takes the seat. Wins against real people go on the **Online** tab of the leaderboard under the game.",
+          text: "Want a game right now? **Quick match** pairs you with the next person looking for a Ludo game, for a two-player game. If nobody turns up within **20 seconds**, Hops takes the seat. Wins against real people go on the **Online** tab of the leaderboard under the game.",
         },
       ],
     },
@@ -99,7 +99,7 @@ const article: Article = {
             "**Don't stop one to six squares in front of a rival.** That's exactly where any roll can land on you.",
             "**Use the stars.** A token on a star or start square can't be sent home.",
             "**Capture the token that has gone furthest.** Sending it home costs your friend the most.",
-            "**Mind the 20-second clock.** Decide quickly: at a bigger table Hop moves for you when time runs out, and in a two-player game a timeout loses.",
+            "**Mind the 20-second clock.** Decide quickly: at a bigger table Hops moves for you when time runs out, and in a two-player game a timeout loses.",
           ],
         },
         {
@@ -125,7 +125,7 @@ const article: Article = {
     ],
     [
       "How many players can play online Ludo?",
-      "Two to four. If fewer friends join than you chose, the host can press Start now with Hop and Hop plays the empty seats.",
+      "Two to four. If fewer friends join than you chose, the host can press Start now with Hops and Hops plays the empty seats.",
     ],
     [
       "Do my friends need an account?",
@@ -133,7 +133,7 @@ const article: Article = {
     ],
     [
       "What happens if someone leaves in the middle?",
-      "In a three- or four-player game Hop takes over their tokens and the game goes on. In a two-player game, the player who stays wins.",
+      "In a three- or four-player game Hops takes over their tokens and the game goes on. In a two-player game, the player who stays wins.",
     ],
     [
       "Can we play Ludo on one phone instead?",

@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Sur GameLake, chaque grille est générée pour être résolue par la logique dès votre premier coup : c'est l'endroit idéal pour travailler ces formes, car quand vous êtes bloqué, une déduction existe toujours. Touchez **Apprends-moi** et Hop entoure les chiffres à lire et les cases qu'ils décident, puis explique pourquoi avec des mots simples, comme les schémas de cette page.",
+          text: "Sur GameLake, chaque grille est générée pour être résolue par la logique dès votre premier coup : c'est l'endroit idéal pour travailler ces formes, car quand vous êtes bloqué, une déduction existe toujours. Touchez **Apprends-moi** et Hops entoure les chiffres à lire et les cases qu'ils décident, puis explique pourquoi avec des mots simples, comme les schémas de cette page.",
         },
         {
           type: "ol",

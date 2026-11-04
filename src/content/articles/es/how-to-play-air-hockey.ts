@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Una mesa de air hockey en vertical. La mitad de abajo está sombreada en verde lima: es tu mitad, con tu nenúfar delante de tu portería. El nenúfar de Hop protege la portería de arriba, y la perla está en tu lado de la línea central.",
+          alt: "Una mesa de air hockey en vertical. La mitad de abajo está sombreada en verde lima: es tu mitad, con tu nenúfar delante de tu portería. El nenúfar de Hops protege la portería de arriba, y la perla está en tu lado de la línea central.",
           caption:
-            "Tu mitad es la sombreada: solo puedes jugar el disco ahí. Hop defiende la portería de arriba.",
+            "Tu mitad es la sombreada: solo puedes jugar el disco ahí. Hops defiende la portería de arriba.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "¿Quieres probarlo ya? [Juega gratis al Air Hockey](/es/juegos/air-hockey/) contra Hop la rana. En Fácil es lento y a menudo llega tarde, así que es un buen sitio para aprender.",
+          text: "¿Quieres probarlo ya? [Juega gratis al Air Hockey](/es/juegos/air-hockey/) contra Hops la rana. En Fácil es lento y a menudo llega tarde, así que es un buen sitio para aprender.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hop está a punto de golpear la perla desde arriba a la izquierda. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar está sobre esa línea, un poco por delante de tu portería, dentro de un círculo verde lima.",
+          alt: "Hops está a punto de golpear la perla desde arriba a la izquierda. Una línea discontinua va del centro de tu portería a la perla, y tu nenúfar está sobre esa línea, un poco por delante de tu portería, dentro de un círculo verde lima.",
           caption:
             "Colócate en la línea que va del centro de tu portería al disco, un poco adelantado.",
         },
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "¿No sabes dónde ponerte o qué tirar? Activa **Enséñame** en el juego: Hop marca el sitio para tu nenúfar y dibuja el camino de la perla para un buen tiro, con una frase que explica por qué. Los partidos con ayuda son práctica y no cuentan en tu historial.",
+          text: "¿No sabes dónde ponerte o qué tirar? Activa **Enséñame** en el juego: Hops marca el sitio para tu nenúfar y dibuja el camino de la perla para un buen tiro, con una frase que explica por qué. Los partidos con ayuda son práctica y no cuentan en tu historial.",
         },
       ],
     },

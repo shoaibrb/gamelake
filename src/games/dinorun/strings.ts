@@ -21,7 +21,7 @@ export type DinoRunStrings = {
   m: (n: number) => string;
   overTitle: string;
   overBody: string;
-  /** Short words drawn over the obstacle Hop marks in Teach me. */
+  /** Short words drawn over the obstacle Hops marks in Teach me. */
   tags: { jump: string; hold: string; duck: string };
   race: {
     intro: string;
@@ -80,7 +80,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       ready: "Get ready… wait for the marker to turn green.",
       on: {
         reed: "Jump now! Reeds are too tall to run through.",
-        rock: "Jump now! Hop over the rock before you trip on it.",
+        rock: "Jump now! Hops over the rock before you trip on it.",
         logTap: "Jump now! A quick hop clears this short log.",
         logHold: "Jump and hold! This log is long, so you need a big jump.",
         pair: "Jump and hold! Two in a row: one big jump clears both.",

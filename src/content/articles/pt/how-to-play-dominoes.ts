@@ -152,11 +152,11 @@ const article: TranslatedArticle = {
               [3, 1],
               [2, 0],
             ],
-            handLabel: "Mão do Hop: 11 + 4 + 2 = 17 pontos",
+            handLabel: "Mão do Hops: 11 + 4 + 2 = 17 pontos",
           },
           alt: "Três peças de dominó que sobraram numa mão: 6-5, 3-1 e 2-0, somando 17 pontos.",
           caption:
-            "Você bateu primeiro e o Hop ficou com estas três peças na mão, então você marca 17 pontos. A maior parte vem do 6-5 que ele nunca conseguiu soltar.",
+            "Você bateu primeiro e o Hops ficou com estas três peças na mão, então você marca 17 pontos. A maior parte vem do 6-5 que ele nunca conseguiu soltar.",
         },
         {
           type: "p",
@@ -169,16 +169,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O [dominó do GameLake](/pt/jogos/domino/) é para dois jogadores: você contra o sapo Hop. Cada um recebe 7 peças de um jogo duplo seis e as outras 14 formam o monte. Começa a carroça mais alta, ou a peça mais pesada se nenhum dos dois tiver carroça.",
+          text: "O [dominó do GameLake](/pt/jogos/domino/) é para dois jogadores: você contra o sapo Hops. Cada um recebe 7 peças de um jogo duplo seis e as outras 14 formam o monte. Começa a carroça mais alta, ou a peça mais pesada se nenhum dos dois tiver carroça.",
         },
         {
           type: "ul",
           items: [
             "**Compra ou bloqueio.** As regras de compra vêm ligadas. Toque no botão de regras para trocar para o bloqueado, em que você passa em vez de comprar.",
-            "**Fácil, Médio ou Difícil.** O Fácil vai até 50 pontos; o Médio e o Difícil, até 100. No Difícil, o Hop lembra em quais números você não conseguiu jogar.",
+            "**Fácil, Médio ou Difícil.** O Fácil vai até 50 pontos; o Médio e o Difícil, até 100. No Difícil, o Hops lembra em quais números você não conseguiu jogar.",
             "**Jogar uma peça.** As peças que encaixam sobem na sua mão. Toque numa ou arraste até uma ponta; se ela servir nas duas, toque na ponta que quiser.",
-            "**Pontuação.** Bata primeiro e você marca os pontos da mão do Hop. Numa rodada trancada, a mão mais leve ganha e marca os pontos da outra, e empate não marca nada.",
-            "**Me ensina.** Travou? Toque em Me ensina e o Hop destaca uma boa peça e explica o porquê, por exemplo que ela livra você de uma peça pesada ou deixa para ele um número que ele não tem.",
+            "**Pontuação.** Bata primeiro e você marca os pontos da mão do Hops. Numa rodada trancada, a mão mais leve ganha e marca os pontos da outra, e empate não marca nada.",
+            "**Me ensina.** Travou? Toque em Me ensina e o Hops destaca uma boa peça e explica o porquê, por exemplo que ela livra você de uma peça pesada ou deixa para ele um número que ele não tem.",
           ],
         },
       ],
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar dominó em 2 jogadores?",
-      "Dá. Dois jogadores é o jogo clássico: 7 peças para cada um, 14 no monte e vence quem chegar a 100. No GameLake você joga grátis, um contra um, contra o sapo Hop.",
+      "Dá. Dois jogadores é o jogo clássico: 7 peças para cada um, 14 no monte e vence quem chegar a 100. No GameLake você joga grátis, um contra um, contra o sapo Hops.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

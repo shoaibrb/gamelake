@@ -138,7 +138,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Apprends-moi** : Hop entoure le prochain obstacle et crie « saute » ou « baisse-toi » juste à temps, en expliquant pourquoi. Le suivre pendant quelques courses est le moyen le plus rapide d'apprendre le timing. Les courses guidées ne comptent pas pour le record.",
+            "**Apprends-moi** : Hops entoure le prochain obstacle et crie « saute » ou « baisse-toi » juste à temps, en expliquant pourquoi. Le suivre pendant quelques courses est le moyen le plus rapide d'apprendre le timing. Les courses guidées ne comptent pas pour le record.",
             "**Facile** vous donne trois cœurs : une erreur ne met pas fin à la leçon.",
             "Le **Quotidien** est le même parcours pour tout le monde, toute la journée : jouez-le quelques fois et vous en connaîtrez les pièges.",
             "Une **Course** vous met sur le même parcours qu'un autre joueur, à la même vitesse : celui qui fait le moins d'erreurs gagne.",

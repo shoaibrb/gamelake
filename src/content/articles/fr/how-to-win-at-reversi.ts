@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le Reversi (également commercialisé sous la marque Othello) se joue sur un plateau de 8×8 qui commence avec quatre pions au centre, deux de chaque couleur. Sur GameLake, vous jouez les nénuphars verts et commencez ; Hop joue les fleurs de lotus roses.",
+          text: "Le Reversi (également commercialisé sous la marque Othello) se joue sur un plateau de 8×8 qui commence avec quatre pions au centre, deux de chaque couleur. Sur GameLake, vous jouez les nénuphars verts et commencez ; Hops joue les fleurs de lotus roses.",
         },
         {
           type: "ul",
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Affrontez Hop en **Facile**, **Moyen** ou **Difficile**, ou un ami sur le même écran. En Facile, Hop ne regarde qu'un coup à l'avance et offre souvent des coins : c'est l'endroit idéal pour s'entraîner à les prendre. En Moyen, il regarde deux coups à l'avance, et en Difficile cinq, en jouant parfaitement les dix dernières cases.",
+          text: "Affrontez Hops en **Facile**, **Moyen** ou **Difficile**, ou un ami sur le même écran. En Facile, Hops ne regarde qu'un coup à l'avance et offre souvent des coins : c'est l'endroit idéal pour s'entraîner à les prendre. En Moyen, il regarde deux coups à l'avance, et en Difficile cinq, en jouant parfaitement les dix dernières cases.",
         },
         {
           type: "p",
-          text: "Touchez **Apprends-moi** pour un conseil à tout moment. Hop entoure un bon coup et donne la raison la plus simple : prendre un coin, en bloquer un, éviter une case voisine d'un coin vide (anneau orange), vous laisser moins de réponses ou, vers la fin, l'écart exact qu'il a compté pour gagner.",
+          text: "Touchez **Apprends-moi** pour un conseil à tout moment. Hops entoure un bon coup et donne la raison la plus simple : prendre un coin, en bloquer un, éviter une case voisine d'un coin vide (anneau orange), vous laisser moins de réponses ou, vers la fin, l'écart exact qu'il a compté pour gagner.",
         },
       ],
     },

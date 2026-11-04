@@ -45,7 +45,7 @@ export type DominoStrings = {
   roundTie: string;
   domino: string;
   blocked: string;
-  /** "Hop was left holding 23 pips." */
+  /** "Hops was left holding 23 pips." */
   leftWith: (hopLeft: boolean, n: number) => string;
   pipsCompare: (you: number, hop: number) => string;
   gain: (who: string, n: number) => string;
@@ -74,7 +74,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Tap a lifted tile to play it (or drag it to an end). Match the number on an open end. First to empty their hand wins the round and scores the pips left in the other hand.",
     table: "Dominoes table",
     hand: "Your tiles",
-    hopHand: (n) => `Hop has ${n} tile${n === 1 ? "" : "s"}`,
+    hopHand: (n) => `Hops has ${n} tile${n === 1 ? "" : "s"}`,
     boneyard: "Boneyard",
     boneLeft: (n) => `${n} left in the boneyard`,
     rules: "Rules",
@@ -82,7 +82,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Block",
     target: (n) => `First to ${n}`,
     you: "You",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `Round ${n}`,
     mustDraw: "No tile fits. Tap the boneyard to draw one.",
     youPass: "Nothing fits, so you pass.",
@@ -100,19 +100,19 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "One tile left… watch out!",
     youDouble: "A double! Nice one.",
     roundWon: "You win the round!",
-    roundLost: "Hop wins the round",
+    roundLost: "Hops wins the round",
     roundTie: "A tied round",
     domino: "Domino! Every tile played.",
     blocked: "Blocked! Nobody can play, so the lighter hand wins.",
     leftWith: (h, n) =>
       h
-        ? `Hop was left holding ${n} pips.`
+        ? `Hops was left holding ${n} pips.`
         : `You were left holding ${n} pips.`,
-    pipsCompare: (y, h) => `Pips left: you ${y}, Hop ${h}.`,
+    pipsCompare: (y, h) => `Pips left: you ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Next round",
     matchWon: "You won the match!",
-    matchLost: "Hop won the match",
+    matchLost: "Hops won the match",
     rounds: "Rounds",
     points: "Points",
     teach: {
@@ -120,8 +120,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Play your last tile, the ${t}, and win the round!`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `Hop drew when the ends were ${a} and ${b}, so he probably has no ${n}s. Play the ${t} to make an end ${n}.`
-          : `All the other ${n}s are already out, so Hop can't have one. Play the ${t} to make an end ${n}.`,
+          ? `Hops drew when the ends were ${a} and ${b}, so he probably has no ${n}s. Play the ${t} to make an end ${n}.`
+          : `All the other ${n}s are already out, so Hops can't have one. Play the ${t} to make an end ${n}.`,
       double: (t, n) =>
         `Get rid of the double ${n} now: doubles only match one number, so they easily get stuck in your hand.`,
       heavy: (t, p) =>
@@ -152,7 +152,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Toca una ficha levantada para jugarla (o arrástrala a un extremo). Debe coincidir con el número de un extremo abierto. Quien se queda sin fichas gana la ronda y suma los puntos que le quedan al rival.",
     table: "Mesa de dominó",
     hand: "Tus fichas",
-    hopHand: (n) => `Hop tiene ${n} ficha${n === 1 ? "" : "s"}`,
+    hopHand: (n) => `Hops tiene ${n} ficha${n === 1 ? "" : "s"}`,
     boneyard: "Pozo",
     boneLeft: (n) => `Quedan ${n} en el pozo`,
     rules: "Reglas",
@@ -160,7 +160,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Bloqueo",
     target: (n) => `A ${n} puntos`,
     you: "Tú",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `Ronda ${n}`,
     mustDraw: "No te cabe ninguna ficha. Toca el pozo para robar.",
     youPass: "No te cabe nada: pasas.",
@@ -178,19 +178,19 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "Me queda una ficha… ¡cuidado!",
     youDouble: "¡Un doble! Muy bien.",
     roundWon: "¡Ganas la ronda!",
-    roundLost: "Hop gana la ronda",
+    roundLost: "Hops gana la ronda",
     roundTie: "Ronda empatada",
     domino: "¡Dominó! Todas las fichas jugadas.",
     blocked: "¡Tranque! Nadie puede jugar y gana la mano con menos puntos.",
     leftWith: (h, n) =>
       h
-        ? `A Hop le quedaron ${n} puntos.`
+        ? `A Hops le quedaron ${n} puntos.`
         : `Te quedaron ${n} puntos en la mano.`,
-    pipsCompare: (y, h) => `Puntos en mano: tú ${y}, Hop ${h}.`,
+    pipsCompare: (y, h) => `Puntos en mano: tú ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Siguiente ronda",
     matchWon: "¡Ganaste la partida!",
-    matchLost: "Hop ganó la partida",
+    matchLost: "Hops ganó la partida",
     rounds: "Rondas",
     points: "Puntos",
     teach: {
@@ -198,8 +198,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Juega tu última ficha, el ${t}, ¡y gana la ronda!`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `Hop robó cuando los extremos eran ${a} y ${b}, así que seguramente no tiene ningún ${n}. Juega el ${t} para dejar un ${n} en la punta.`
-          : `Ya salieron todos los demás ${n}, así que Hop no puede tener ninguno. Juega el ${t} para dejar un ${n} en la punta.`,
+          ? `Hops robó cuando los extremos eran ${a} y ${b}, así que seguramente no tiene ningún ${n}. Juega el ${t} para dejar un ${n} en la punta.`
+          : `Ya salieron todos los demás ${n}, así que Hops no puede tener ninguno. Juega el ${t} para dejar un ${n} en la punta.`,
       double: (t, n) =>
         `Quítate el doble ${n} ahora: los dobles solo casan con un número y se quedan atascados en la mano.`,
       heavy: (t, p) =>
@@ -230,7 +230,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Toque numa peça levantada para jogá-la (ou arraste até uma ponta). Ela precisa combinar com o número de uma ponta. Quem bater primeiro ganha a rodada e marca os pontos que sobraram na mão do outro.",
     table: "Mesa de dominó",
     hand: "Suas peças",
-    hopHand: (n) => `Hop tem ${n} peça${n === 1 ? "" : "s"}`,
+    hopHand: (n) => `Hops tem ${n} peça${n === 1 ? "" : "s"}`,
     boneyard: "Monte",
     boneLeft: (n) => `${n} no monte`,
     rules: "Regras",
@@ -238,7 +238,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Bloqueio",
     target: (n) => `Até ${n} pontos`,
     you: "Você",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `Rodada ${n}`,
     mustDraw: "Nenhuma peça encaixa. Toque no monte para comprar.",
     youPass: "Nada encaixa, então você passa.",
@@ -256,19 +256,19 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "Só me resta uma peça… cuidado!",
     youDouble: "Uma carroça! Boa.",
     roundWon: "Você ganhou a rodada!",
-    roundLost: "Hop ganhou a rodada",
+    roundLost: "Hops ganhou a rodada",
     roundTie: "Rodada empatada",
     domino: "Bateu! Todas as peças jogadas.",
     blocked: "Trancou! Ninguém pode jogar, e ganha a mão com menos pontos.",
     leftWith: (h, n) =>
       h
-        ? `O Hop ficou com ${n} pontos na mão.`
+        ? `O Hops ficou com ${n} pontos na mão.`
         : `Você ficou com ${n} pontos na mão.`,
-    pipsCompare: (y, h) => `Pontos na mão: você ${y}, Hop ${h}.`,
+    pipsCompare: (y, h) => `Pontos na mão: você ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Próxima rodada",
     matchWon: "Você ganhou a partida!",
-    matchLost: "Hop ganhou a partida",
+    matchLost: "Hops ganhou a partida",
     rounds: "Rodadas",
     points: "Pontos",
     teach: {
@@ -276,8 +276,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Jogue sua última peça, a ${t}, e ganhe a rodada!`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `O Hop comprou quando as pontas eram ${a} e ${b}, então ele provavelmente não tem nenhum ${n}. Jogue a ${t} para deixar uma ponta ${n}.`
-          : `Todos os outros ${n} já saíram, então o Hop não pode ter nenhum. Jogue a ${t} para deixar uma ponta ${n}.`,
+          ? `O Hops comprou quando as pontas eram ${a} e ${b}, então ele provavelmente não tem nenhum ${n}. Jogue a ${t} para deixar uma ponta ${n}.`
+          : `Todos os outros ${n} já saíram, então o Hops não pode ter nenhum. Jogue a ${t} para deixar uma ponta ${n}.`,
       double: (t, n) =>
         `Livre-se da carroça de ${n} agora: ela só combina com um número e costuma encalhar na mão.`,
       heavy: (t, p) =>
@@ -307,7 +307,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Oynamak için yükselen bir taşa dokun (ya da bir uca sürükle). Taş, açık uçlardan birindeki sayıya uymalı. Elini ilk bitiren eli kazanır ve rakibin elinde kalan puanları alır.",
     table: "Domino masası",
     hand: "Taşların",
-    hopHand: (n) => `Hop'un ${n} taşı var`,
+    hopHand: (n) => `Hops'un ${n} taşı var`,
     boneyard: "Pazar",
     boneLeft: (n) => `Pazarda ${n} taş kaldı`,
     rules: "Kurallar",
@@ -315,7 +315,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Bloklu",
     target: (n) => `${n} puana kadar`,
     you: "Sen",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `${n}. el`,
     mustDraw: "Hiçbir taş uymuyor. Taş çekmek için pazara dokun.",
     youPass: "Hiçbir taş uymuyor, pas geçiyorsun.",
@@ -333,17 +333,17 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "Tek taşım kaldı… dikkat et!",
     youDouble: "Bir çift! Güzel.",
     roundWon: "Eli kazandın!",
-    roundLost: "Eli Hop kazandı",
+    roundLost: "Eli Hops kazandı",
     roundTie: "El berabere",
     domino: "Domino! Bütün taşlar oynandı.",
     blocked: "Oyun kilitlendi! Kimse oynayamıyor, eli hafif olan kazanır.",
     leftWith: (h, n) =>
-      h ? `Hop elinde ${n} puanla kaldı.` : `Elinde ${n} puanla kaldın.`,
-    pipsCompare: (y, h) => `Eldeki puan: sen ${y}, Hop ${h}.`,
+      h ? `Hops elinde ${n} puanla kaldı.` : `Elinde ${n} puanla kaldın.`,
+    pipsCompare: (y, h) => `Eldeki puan: sen ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Sonraki el",
     matchWon: "Maçı kazandın!",
-    matchLost: "Maçı Hop kazandı",
+    matchLost: "Maçı Hops kazandı",
     rounds: "El",
     points: "Puan",
     teach: {
@@ -351,8 +351,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Son taşın ${t} taşını oyna ve eli kazan!`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `Uçlar ${a} ve ${b} iken Hop taş çekti, yani muhtemelen hiç ${n}'i yok. ${t} taşını oynayıp ucu ${n} yap.`
-          : `Diğer bütün ${n}'ler çıktı, yani Hop'ta hiç ${n} olamaz. ${t} taşını oynayıp ucu ${n} yap.`,
+          ? `Uçlar ${a} ve ${b} iken Hops taş çekti, yani muhtemelen hiç ${n}'i yok. ${t} taşını oynayıp ucu ${n} yap.`
+          : `Diğer bütün ${n}'ler çıktı, yani Hops'ta hiç ${n} olamaz. ${t} taşını oynayıp ucu ${n} yap.`,
       double: (t, n) =>
         `Çift ${n}'i şimdi elden çıkar: çiftler tek bir sayıya uyar, kolayca elde kalır.`,
       heavy: (t, p) =>
@@ -382,7 +382,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Touchez un domino surélevé pour le jouer (ou faites-le glisser vers un bout). Il doit correspondre au chiffre d'un bout libre. Le premier à vider sa main gagne la manche et marque les points restés chez l'autre.",
     table: "Table de dominos",
     hand: "Vos dominos",
-    hopHand: (n) => `Hop a ${n} domino${n === 1 ? "" : "s"}`,
+    hopHand: (n) => `Hops a ${n} domino${n === 1 ? "" : "s"}`,
     boneyard: "Pioche",
     boneLeft: (n) => `${n} dans la pioche`,
     rules: "Règles",
@@ -390,7 +390,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Bloqué",
     target: (n) => `En ${n} points`,
     you: "Vous",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `Manche ${n}`,
     mustDraw: "Aucun domino ne va. Touchez la pioche pour piocher.",
     youPass: "Rien ne va : vous passez.",
@@ -408,20 +408,20 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "Plus qu'un domino… attention !",
     youDouble: "Un double ! Bien joué.",
     roundWon: "Vous gagnez la manche !",
-    roundLost: "Hop gagne la manche",
+    roundLost: "Hops gagne la manche",
     roundTie: "Manche nulle",
     domino: "Domino ! Tout est posé.",
     blocked:
       "Partie bloquée ! Personne ne peut jouer, la main la plus légère gagne.",
     leftWith: (h, n) =>
       h
-        ? `Hop reste avec ${n} points en main.`
+        ? `Hops reste avec ${n} points en main.`
         : `Vous restez avec ${n} points en main.`,
-    pipsCompare: (y, h) => `Points en main : vous ${y}, Hop ${h}.`,
+    pipsCompare: (y, h) => `Points en main : vous ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Manche suivante",
     matchWon: "Vous gagnez la partie !",
-    matchLost: "Hop gagne la partie",
+    matchLost: "Hops gagne la partie",
     rounds: "Manches",
     points: "Points",
     teach: {
@@ -429,8 +429,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Posez votre dernier domino, le ${t}, et gagnez la manche !`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `Hop a pioché quand les bouts étaient ${a} et ${b}, donc il n'a sûrement pas de ${n}. Jouez le ${t} pour laisser un ${n} au bout.`
-          : `Tous les autres ${n} sont déjà sortis, Hop ne peut pas en avoir. Jouez le ${t} pour laisser un ${n} au bout.`,
+          ? `Hops a pioché quand les bouts étaient ${a} et ${b}, donc il n'a sûrement pas de ${n}. Jouez le ${t} pour laisser un ${n} au bout.`
+          : `Tous les autres ${n} sont déjà sortis, Hops ne peut pas en avoir. Jouez le ${t} pour laisser un ${n} au bout.`,
       double: (t, n) =>
         `Débarrassez-vous du double ${n} maintenant : un double ne va qu'avec un seul chiffre, il reste vite coincé.`,
       heavy: (t, p) =>
@@ -461,7 +461,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     help: "Tippe einen angehobenen Stein an, um ihn zu legen (oder zieh ihn an ein Ende). Er muss zur Zahl an einem offenen Ende passen. Wer zuerst alle Steine los ist, gewinnt die Runde und bekommt die Augen, die der andere noch hält.",
     table: "Domino-Tisch",
     hand: "Deine Steine",
-    hopHand: (n) => `Hop hat ${n} Stein${n === 1 ? "" : "e"}`,
+    hopHand: (n) => `Hops hat ${n} Stein${n === 1 ? "" : "e"}`,
     boneyard: "Talon",
     boneLeft: (n) => `${n} im Talon`,
     rules: "Regeln",
@@ -469,7 +469,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     blockRules: "Block",
     target: (n) => `Bis ${n} Punkte`,
     you: "Du",
-    hop: "Hop",
+    hop: "Hops",
     round: (n) => `Runde ${n}`,
     mustDraw: "Kein Stein passt. Tippe auf den Talon, um zu ziehen.",
     youPass: "Nichts passt, du musst passen.",
@@ -487,19 +487,19 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopLast: "Nur noch ein Stein… pass auf!",
     youDouble: "Ein Pasch! Gut gemacht.",
     roundWon: "Du gewinnst die Runde!",
-    roundLost: "Hop gewinnt die Runde",
+    roundLost: "Hops gewinnt die Runde",
     roundTie: "Unentschiedene Runde",
     domino: "Domino! Alle Steine gelegt.",
     blocked: "Blockiert! Keiner kann legen, die leichtere Hand gewinnt.",
     leftWith: (h, n) =>
       h
-        ? `Hop blieb auf ${n} Augen sitzen.`
+        ? `Hops blieb auf ${n} Augen sitzen.`
         : `Du bliebst auf ${n} Augen sitzen.`,
-    pipsCompare: (y, h) => `Augen auf der Hand: du ${y}, Hop ${h}.`,
+    pipsCompare: (y, h) => `Augen auf der Hand: du ${y}, Hops ${h}.`,
     gain: (who, n) => `${who} +${n}`,
     nextRound: "Nächste Runde",
     matchWon: "Du hast das Match gewonnen!",
-    matchLost: "Hop hat das Match gewonnen",
+    matchLost: "Hops hat das Match gewonnen",
     rounds: "Runden",
     points: "Punkte",
     teach: {
@@ -507,8 +507,8 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
       out: (t) => `Leg deinen letzten Stein, die ${t}, und gewinn die Runde!`,
       block: (t, n, a, b) =>
         a !== undefined
-          ? `Hop musste ziehen, als die Enden ${a} und ${b} waren, also hat er wohl keine ${n}. Leg die ${t}, damit ein Ende ${n} zeigt.`
-          : `Alle anderen ${n}er sind schon gelegt, Hop kann keine haben. Leg die ${t}, damit ein Ende ${n} zeigt.`,
+          ? `Hops musste ziehen, als die Enden ${a} und ${b} waren, also hat er wohl keine ${n}. Leg die ${t}, damit ein Ende ${n} zeigt.`
+          : `Alle anderen ${n}er sind schon gelegt, Hops kann keine haben. Leg die ${t}, damit ein Ende ${n} zeigt.`,
       double: (t, n) =>
         `Werd den ${n}er-Pasch jetzt los: ein Pasch passt nur zu einer Zahl und bleibt leicht auf der Hand liegen.`,
       heavy: (t, p) =>

@@ -43,11 +43,12 @@ import {
 import { airHockeyStrings } from "./strings";
 import { coach, type Tip } from "./teach";
 import s from "./airhockey.module.css";
+import { useSponsorLogoImage } from "../shared/SponsorContext";
 
 type Status = "ready" | "playing" | "paused" | "over";
 
 const STEP_MS = 1000 / HZ;
-/** "Teach me" slows the table down so there's time to read Hop's tip. */
+/** "Teach me" slows the table down so there's time to read Hops' tip. */
 const TEACH_SPEED = 0.72;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2400;
@@ -93,6 +94,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const [classic, toggleClassic] = useClassic("airhockey");
+  const logo = useSponsorLogoImage();
 
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -122,6 +124,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     trail: [] as { x: number; y: number }[],
     squash: { puck: { t: 0, nx: 0, ny: 0 }, m: [0, 0] as [number, number] },
     classic: false,
+    logo: null as HTMLImageElement | null,
     landscape: false,
     reduced: false,
     teach: false,
@@ -182,6 +185,9 @@ export function AirHockey({ locale }: { locale: Locale }) {
   useEffect(() => {
     g.current.classic = classic;
   }, [classic]);
+  useEffect(() => {
+    g.current.logo = logo;
+  }, [logo]);
   useEffect(() => {
     g.current.landscape = landscape;
   }, [landscape]);
@@ -301,7 +307,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const finishRef = useRef(finish);
   finishRef.current = finish;
 
-  /** Sounds, splashes and Hop for what happened in the last tick. */
+  /** Sounds, splashes and Hops for what happened in the last tick. */
   const react = (st: State) => {
     const gg = g.current;
     const look = gg.classic ? "classic" : "lake";
@@ -398,7 +404,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
               pick(scorer === 0 ? t.quips.p1Scores : t.quips.p2Scores),
             );
           else if (gg.teach) {
-            /* the lesson line keeps Hop's bubble */
+            /* the lesson line keeps Hops' bubble */
           } else if (a === WIN_SCORE - 1 && scorer === 0)
             say("nervous", t.quips.matchPoint);
           else if (b === WIN_SCORE - 1 && scorer === 1)
@@ -433,7 +439,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
   const reactRef = useRef(react);
   reactRef.current = react;
 
-  /** Hop's tip for the table as it is now; a new kind of tip is said out loud (not too often). */
+  /** Hops' tip for the table as it is now; a new kind of tip is said out loud (not too often). */
   const refreshTip = () => {
     const gg = g.current;
     if (!gg.teach || gg.mode === "2p" || gg.status === "over") {
@@ -474,7 +480,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
     haptic(4);
   };
 
-  /** Set each mallet's wish for this tick: fingers, mouse, keys, or Hop. */
+  /** Set each mallet's wish for this tick: fingers, mouse, keys, or Hops. */
   const steer = (st: State) => {
     const gg = g.current;
     const twoP = gg.mode === "2p";
@@ -499,7 +505,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
         dy += d.dy;
       }
       if (dx || dy) {
-        // landscape: screen right is towards Hop (world up), screen down is world right
+        // landscape: screen right is towards Hops (world up), screen down is world right
         const wx = gg.landscape ? dy : dx;
         const wy = gg.landscape ? -dx : dy;
         const l = Math.hypot(wx, wy) || 1;
@@ -591,6 +597,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       drawFrame(ctx, {
         st,
         look: gg.classic ? "classic" : "lake",
+        logo: gg.logo,
         landscape: gg.landscape,
         k,
         now,
@@ -745,7 +752,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
 
   /* ---------- layout ---------- */
   // phones: a portrait table filling what's left above the tab bar; wider screens: the table turned
-  // on its side (you on the left, Hop on the right)
+  // on its side (you on the left, Hops on the right)
   const avail = size.avail;
   let fieldW: number;
   let fieldH: number;

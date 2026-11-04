@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die Idee kennst du, wenn du Block Blast oder andere Blockspiele gespielt hast: Formen legen, Linien füllen, Platz schaffen. Die Version auf GameLake nutzt ein 9×9-Brett, auf dem auch die 3×3-Felder als Linien zählen. Bist du dir unsicher, wohin, tippe auf **Zeig's mir**: Hop markiert eine Stelle und erklärt, warum sie gut ist, ob sie eine Linie abräumt, eine fast vollmacht oder ein großes Teil unterbringt, solange noch Platz ist.",
+          text: "Die Idee kennst du, wenn du Block Blast oder andere Blockspiele gespielt hast: Formen legen, Linien füllen, Platz schaffen. Die Version auf GameLake nutzt ein 9×9-Brett, auf dem auch die 3×3-Felder als Linien zählen. Bist du dir unsicher, wohin, tippe auf **Zeig's mir**: Hops markiert eine Stelle und erklärt, warum sie gut ist, ob sie eine Linie abräumt, eine fast vollmacht oder ein großes Teil unterbringt, solange noch Platz ist.",
         },
       ],
     },

@@ -186,7 +186,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Reach the target to count the game as a win, and double or triple it for more stars. If you can't see a good move, tap **Teach me**: Hop highlights a spot and explains why it's good, for example that it clears a line, nearly completes one, or plays a big piece while there's still room. Enjoy puzzles like this? Try our [Bubble Shooter tips](/guides/bubble-shooter-tips/) or [Sudoku for beginners](/guides/how-to-play-sudoku/), which uses the same 9×9 grid of 3×3 boxes.",
+          text: "Reach the target to count the game as a win, and double or triple it for more stars. If you can't see a good move, tap **Teach me**: Hops highlights a spot and explains why it's good, for example that it clears a line, nearly completes one, or plays a big piece while there's still room. Enjoy puzzles like this? Try our [Bubble Shooter tips](/guides/bubble-shooter-tips/) or [Sudoku for beginners](/guides/how-to-play-sudoku/), which uses the same 9×9 grid of 3×3 boxes.",
         },
       ],
     },

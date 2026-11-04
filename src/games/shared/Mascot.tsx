@@ -9,7 +9,7 @@ export type Mood = "idle" | "think" | "nervous" | "happy" | "win" | "lost";
 const MOODS: Mood[] = ["idle", "think", "nervous", "happy", "win", "lost"];
 
 /**
- * Where Hop's head is in each render (percent of the square image), measured
+ * Where Hops' head is in each render (percent of the square image), measured
  * from the cut-out PNGs, so hats sit on his head in every pose.
  */
 const HEAD: Record<Mood, { top: number; cx: number; w: number }> = {
@@ -22,7 +22,7 @@ const HEAD: Record<Mood, { top: number; cx: number; w: number }> = {
 };
 
 /**
- * Hop, the GameLake frog: the same rendered character as the cover art. All
+ * Hops, the GameLake frog: the same rendered character as the cover art. All
  * six moods are stacked and cross-faded so a mood change never flickers.
  */
 export function Mascot({
@@ -48,7 +48,7 @@ export function Mascot({
           <img
             key={m}
             src={`/hop/${m}.webp`}
-            alt={m === mood ? "Hop" : ""}
+            alt={m === mood ? "Hops" : ""}
             width={size}
             height={size}
             className={`${s.img} ${m === mood ? s.on : ""}`}

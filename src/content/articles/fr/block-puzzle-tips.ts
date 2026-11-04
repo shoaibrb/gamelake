@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Atteignez l'objectif pour que la partie compte comme une victoire, et doublez-le ou triplez-le pour gagner plus d'étoiles. Si vous ne voyez pas de bon coup, touchez **Apprends-moi** : Hop met un emplacement en évidence et explique pourquoi il est bon, par exemple parce qu'il efface une ligne, en complète presque une ou place une grosse pièce tant qu'il reste de la place. Vous aimez ce genre de casse-tête ? Essayez nos [astuces Bubble Shooter](/fr/guides/astuces-bubble-shooter/) ou [le sudoku pour débutants](/fr/guides/comment-jouer-au-sudoku/), qui utilise la même grille de 9×9 en carrés de 3×3.",
+          text: "Atteignez l'objectif pour que la partie compte comme une victoire, et doublez-le ou triplez-le pour gagner plus d'étoiles. Si vous ne voyez pas de bon coup, touchez **Apprends-moi** : Hops met un emplacement en évidence et explique pourquoi il est bon, par exemple parce qu'il efface une ligne, en complète presque une ou place une grosse pièce tant qu'il reste de la place. Vous aimez ce genre de casse-tête ? Essayez nos [astuces Bubble Shooter](/fr/guides/astuces-bubble-shooter/) ou [le sudoku pour débutants](/fr/guides/comment-jouer-au-sudoku/), qui utilise la même grille de 9×9 en carrés de 3×3.",
         },
       ],
     },

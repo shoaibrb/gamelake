@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             zones: [[6, 404, 488, 390]],
             maxWidth: 300,
           },
-          alt: "Une table de air hockey en hauteur. La moitié du bas est colorée en vert citron : c'est votre moitié, avec votre nénuphar devant votre but. Le nénuphar de Hop garde le but du haut, et la perle est de votre côté de la ligne centrale.",
+          alt: "Une table de air hockey en hauteur. La moitié du bas est colorée en vert citron : c'est votre moitié, avec votre nénuphar devant votre but. Le nénuphar de Hops garde le but du haut, et la perle est de votre côté de la ligne centrale.",
           caption:
-            "Votre moitié est la partie colorée : vous ne pouvez jouer le palet que là. Hop défend le but du haut.",
+            "Votre moitié est la partie colorée : vous ne pouvez jouer le palet que là. Hops défend le but du haut.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Envie d'essayer tout de suite ? [Jouez gratuitement au Air Hockey](/fr/jeux/air-hockey/) contre Hop la grenouille. En Facile, il est lent et souvent en retard : l'endroit idéal pour apprendre.",
+          text: "Envie d'essayer tout de suite ? [Jouez gratuitement au Air Hockey](/fr/jeux/air-hockey/) contre Hops la grenouille. En Facile, il est lent et souvent en retard : l'endroit idéal pour apprendre.",
         },
       ],
     },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             spots: [[226, 686]],
             maxWidth: 300,
           },
-          alt: "Hop va frapper la perle en haut à gauche. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre nénuphar est sur cette ligne, un peu devant votre but, dans un cercle vert citron.",
+          alt: "Hops va frapper la perle en haut à gauche. Des pointillés vont du milieu de votre but jusqu'à la perle, et votre nénuphar est sur cette ligne, un peu devant votre but, dans un cercle vert citron.",
           caption:
             "Placez-vous sur la ligne entre le milieu de votre but et le palet, un peu en avant.",
         },
@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Vous ne savez pas où vous placer ni quoi tirer ? Activez **Apprends-moi** dans le jeu : Hop marque l'endroit pour votre nénuphar et dessine le trajet de la perle pour un bon tir, avec une phrase pour expliquer pourquoi. Les matchs guidés sont de l'entraînement et ne comptent pas dans votre bilan.",
+          text: "Vous ne savez pas où vous placer ni quoi tirer ? Activez **Apprends-moi** dans le jeu : Hops marque l'endroit pour votre nénuphar et dessine le trajet de la perle pour un bon tir, avec une phrase pour expliquer pourquoi. Les matchs guidés sont de l'entraînement et ne comptent pas dans votre bilan.",
         },
       ],
     },

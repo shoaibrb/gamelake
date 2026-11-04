@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "É assim também que o **Me ensina** do GameLake escolhe: o Hop ilumina o par que libera mais peças e explica por quê, avisa sobre uma gêmea presa embaixo e faz uma busca rápida para a escolha dele nunca deixar o tabuleiro travado. Para mais quebra-cabeças que recompensam pensar um passo à frente, veja as [dicas de Water Sort](/pt/guias/dicas-water-sort/) e [como ganhar no Campo Minado](/pt/guias/como-ganhar-no-campo-minado/).",
+          text: "É assim também que o **Me ensina** do GameLake escolhe: o Hops ilumina o par que libera mais peças e explica por quê, avisa sobre uma gêmea presa embaixo e faz uma busca rápida para a escolha dele nunca deixar o tabuleiro travado. Para mais quebra-cabeças que recompensam pensar um passo à frente, veja as [dicas de Water Sort](/pt/guias/dicas-water-sort/) e [como ganhar no Campo Minado](/pt/guias/como-ganhar-no-campo-minado/).",
         },
       ],
     },

@@ -12,9 +12,9 @@ export type CheckersStrings = {
   woodWins: string;
   /** Tapped a piece that can't move because another piece has to jump. */
   mustJump: string;
-  /** Hop reacts to a multi-jump against him. */
+  /** Hops reacts to a multi-jump against him. */
   ouch: (n: number) => string;
-  /** Hop pulls off a multi-jump. */
+  /** Hops pulls off a multi-jump. */
   combo: (n: number) => string;
   crownYou: string;
   crownHop: string;
@@ -23,7 +23,7 @@ export type CheckersStrings = {
   onlineGreen: string;
   onlineWood: string;
   reason: Record<"captured" | "blocked" | "quiet" | "repeat", string>;
-  /** Name for the other side in Teach me ("Hop", or "your opponent" in 2-player), used as a subject. */
+  /** Name for the other side in Teach me ("Hops", or "your opponent" in 2-player), used as a subject. */
   opp: { hop: string; friend: string };
   teach: Record<LessonKind, (o: string, n: number) => string>;
 };
@@ -55,7 +55,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "40 moves each without a capture",
       repeat: "The same position came up three times",
     },
-    opp: { hop: "Hop", friend: "your opponent" },
+    opp: { hop: "Hops", friend: "your opponent" },
     teach: {
       multi: (_, n) =>
         `Jump with this piece: you must capture anyway, and this one takes ${n} pieces in a row!`,
@@ -112,7 +112,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "40 jugadas cada uno sin capturas",
       repeat: "La misma posición se repitió tres veces",
     },
-    opp: { hop: "Hop", friend: "tu rival" },
+    opp: { hop: "Hops", friend: "tu rival" },
     teach: {
       multi: (_, n) =>
         `Salta con esta ficha: tienes que comer de todos modos, ¡y esta se lleva ${n} fichas seguidas!`,
@@ -168,7 +168,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "40 lances de cada lado sem captura",
       repeat: "A mesma posição se repetiu três vezes",
     },
-    opp: { hop: "o Hop", friend: "o adversário" },
+    opp: { hop: "o Hops", friend: "o adversário" },
     teach: {
       multi: (_, n) =>
         `Pule com esta peça: a captura é obrigatória mesmo, e esta leva ${n} peças seguidas!`,
@@ -224,7 +224,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "Taş alınmadan 40'ar hamle",
       repeat: "Aynı konum üç kez tekrarlandı",
     },
-    opp: { hop: "Hop", friend: "rakibin" },
+    opp: { hop: "Hops", friend: "rakibin" },
     teach: {
       multi: (_, n) =>
         `Bu taşla atla: zaten almak zorundasın ve bu hamle art arda ${n} taş alıyor!`,
@@ -276,7 +276,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "40 coups chacun sans prise",
       repeat: "La même position est revenue trois fois",
     },
-    opp: { hop: "Hop", friend: "l'adversaire" },
+    opp: { hop: "Hops", friend: "l'adversaire" },
     teach: {
       multi: (_, n) =>
         `Sautez avec ce pion : la prise est obligatoire de toute façon, et celle-ci rafle ${n} pièces d'un coup !`,
@@ -332,7 +332,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       quiet: "40 Züge pro Seite ohne Schlagen",
       repeat: "Dieselbe Stellung kam dreimal vor",
     },
-    opp: { hop: "Hop", friend: "dein Gegner" },
+    opp: { hop: "Hops", friend: "dein Gegner" },
     teach: {
       multi: (_, n) =>
         `Spring mit diesem Stein: Schlagen ist sowieso Pflicht, und so holst du ${n} Steine auf einmal!`,

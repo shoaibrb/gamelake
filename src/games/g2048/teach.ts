@@ -1,5 +1,5 @@
 /**
- * "Teach me" for 2048: Hop picks the next swipe with a short look ahead (every swipe, then every spot
+ * "Teach me" for 2048: Hops picks the next swipe with a short look ahead (every swipe, then every spot
  * the new tile could appear in, then the best reply) and names the corner principle behind it.
  */
 import { move, type Dir, type State, type Tile } from "./engine";
@@ -97,7 +97,7 @@ function bigAt(g: G): [number, number] {
   return at;
 }
 
-/** The corner Hop builds in: the big tile's own corner, else the nearest one (bottom-left first). */
+/** The corner Hops builds in: the big tile's own corner, else the nearest one (bottom-left first). */
 function homeCorner(g: G): [number, number] {
   const n = g.length;
   const [r, c] = bigAt(g);
@@ -173,7 +173,7 @@ function chance(g: G, corner: [number, number]): number {
   return sum / free.length;
 }
 
-/** The swipe Hop suggests for this board, and why. Null when no swipe moves anything. */
+/** The swipe Hops suggests for this board, and why. Null when no swipe moves anything. */
 export function teach(s: State): Lesson2048 | null {
   const g = toGrid(s);
   const n = s.n;
@@ -201,7 +201,7 @@ export function teach(s: State): Lesson2048 | null {
   const cornered = isCorner(n, br, bc);
   const ma = maxOf(after);
   const holds = (x: G) => x[corner[0]][corner[1]] === maxOf(x);
-  // the edge line through the corner Hop guards: the fuller of its row and its column
+  // the edge line through the corner Hops guards: the fuller of its row and its column
   const rowCells = Array.from({ length: n }, (_, k) => [corner[0], corner[1] ? n - 1 - k : k] as [number, number]);
   const colCells = Array.from({ length: n }, (_, k) => [corner[0] ? n - 1 - k : k, corner[1]] as [number, number]);
   const fill = (x: G, cells: [number, number][]) => cells.reduce((a, [r, c]) => a + (x[r][c] ? x[r][c] : 0), 0);

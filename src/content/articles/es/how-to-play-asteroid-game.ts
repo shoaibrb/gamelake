@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Hop, la rana, pilota una nave nenúfar por un cielo nocturno lleno de estrellas, las rocas son bultos simpáticos de color lavanda, gris y arena, y los platillos tienen caritas sonrientes. Las reglas son las del arcade clásico.",
+          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Hops, la rana, pilota una nave nenúfar por un cielo nocturno lleno de estrellas, las rocas son bultos simpáticos de color lavanda, gris y arena, y los platillos tienen caritas sonrientes. Las reglas son las del arcade clásico.",
         },
       ],
     },
@@ -110,7 +110,7 @@ const article: TranslatedArticle = {
               ],
             ],
           },
-          alt: "El cielo nocturno con un borde discontinuo. La nave de Hop está cerca del borde derecho apuntando a la derecha; una flecha sale por el borde derecho y otra entra por el izquierdo a la misma altura. Un disparo que salió por la derecha está a punto de dar a una roca mediana junto al borde izquierdo.",
+          alt: "El cielo nocturno con un borde discontinuo. La nave de Hops está cerca del borde derecho apuntando a la derecha; una flecha sale por el borde derecho y otra entra por el izquierdo a la misma altura. Un disparo que salió por la derecha está a punto de dar a una roca mediana junto al borde izquierdo.",
           caption:
             "Si sales por un borde, vuelves por el contrario. Los disparos también, así que la roca de la izquierda se puede alcanzar desde la derecha.",
         },
@@ -257,7 +257,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Activa **Enséñame** y el juego va un poco más lento mientras Hop te ayuda: rodea la roca que está a punto de alcanzarte, dibuja una línea de puntos hasta el sitio donde tu disparo se encontrará con ella y te avisa cuando vuelas demasiado rápido. Las partidas con ayuda son de práctica, así que no cuentan como récord. Para ir más allá de las reglas, lee [nuestros trucos para conseguir un récord](/es/guias/trucos-juego-de-asteroides/).",
+          text: "Activa **Enséñame** y el juego va un poco más lento mientras Hops te ayuda: rodea la roca que está a punto de alcanzarte, dibuja una línea de puntos hasta el sitio donde tu disparo se encontrará con ella y te avisa cuando vuelas demasiado rápido. Las partidas con ayuda son de práctica, así que no cuentan como récord. Para ir más allá de las reglas, lee [nuestros trucos para conseguir un récord](/es/guias/trucos-juego-de-asteroides/).",
         },
       ],
     },

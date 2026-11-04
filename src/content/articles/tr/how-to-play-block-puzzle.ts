@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Block Blast ya da başka blok yerleştirme oyunları oynadıysan fikir tanıdık gelecek: şekilleri yerleştir, çizgileri doldur, yer aç. GameLake'in sürümü, 3×3 karelerin de çizgi sayıldığı 9×9'luk bir tahta kullanır. Nereye gideceğinden emin olmadığında **Öğret**'e dokun: Hop bir yeri işaretler ve neden iyi olduğunu açıklar; bir çizgiyi temizlediğini, birini temizlenmeye yaklaştırdığını ya da hâlâ yer varken büyük bir parçayı yerleştirdiğini.",
+          text: "Block Blast ya da başka blok yerleştirme oyunları oynadıysan fikir tanıdık gelecek: şekilleri yerleştir, çizgileri doldur, yer aç. GameLake'in sürümü, 3×3 karelerin de çizgi sayıldığı 9×9'luk bir tahta kullanır. Nereye gideceğinden emin olmadığında **Öğret**'e dokun: Hops bir yeri işaretler ve neden iyi olduğunu açıklar; bir çizgiyi temizlediğini, birini temizlenmeye yaklaştırdığını ya da hâlâ yer varken büyük bir parçayı yerleştirdiğini.",
         },
       ],
     },

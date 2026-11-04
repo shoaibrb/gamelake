@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Drück unter dem Tisch auf **Zeig's mir**, und Hop zielt mit dir: Er kreist den nächsten lohnenden Schuss ein, setzt einen limettengrünen Punkt auf den Flipper, wo die Kugel sein sollte, und zeigt im richtigen Moment **JETZT!** an. Der Tisch läuft dabei etwas langsamer. Angeleitete Spiele sind Training und zählen deshalb nicht für den Rekord.",
+          text: "Drück unter dem Tisch auf **Zeig's mir**, und Hops zielt mit dir: Er kreist den nächsten lohnenden Schuss ein, setzt einen limettengrünen Punkt auf den Flipper, wo die Kugel sein sollte, und zeigt im richtigen Moment **JETZT!** an. Der Tisch läuft dabei etwas langsamer. Angeleitete Spiele sind Training und zählen deshalb nicht für den Rekord.",
         },
         {
           type: "p",
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Nahe der Basis** (dicht am Drehpunkt): fast senkrecht nach oben, zu den Seerosen und den Lotus-Bumpern.",
-            "**In der Mitte:** nach rechts oben, zu Hops Stamm.",
+            "**In der Mitte:** nach rechts oben, zu Hops' Stamm.",
             "**Nahe der Spitze:** flacher und quer über den Tisch, zur rechten Seite.",
           ],
         },
@@ -116,13 +116,13 @@ const article: TranslatedArticle = {
             ],
             labels: ["drops", "saucer"],
           },
-          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: nahe dem Drehpunkt, in der Mitte und nahe der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast senkrecht nach oben zu den Seerosen-Zielen; von der mittleren Kugel zeigt ein Pfeil nach rechts oben zu Hops Stamm; von der Kugel an der Spitze zeigt ein flacherer Pfeil quer zur rechten Seite.",
+          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: nahe dem Drehpunkt, in der Mitte und nahe der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast senkrecht nach oben zu den Seerosen-Zielen; von der mittleren Kugel zeigt ein Pfeil nach rechts oben zu Hops' Stamm; von der Kugel an der Spitze zeigt ein flacherer Pfeil quer zur rechten Seite.",
           caption:
             "Drei Schüsse vom linken Flipper, nachgezeichnet mit der Physik des Spiels. Der rechte Flipper spiegelt sie.",
         },
         {
           type: "p",
-          text: "Der rechte Flipper ist das Spiegelbild. Weil eine gefangene Kugel von der Basis zur Spitze rollt, sobald du den Flipper fallen lässt, bekommst du mit **früherem** Flippern den Schuss senkrecht nach oben und mit **späterem** den Schuss quer über den Tisch. Lerne das eine Timing, das Hops Stamm trifft, und du startest viel öfter Multiball.",
+          text: "Der rechte Flipper ist das Spiegelbild. Weil eine gefangene Kugel von der Basis zur Spitze rollt, sobald du den Flipper fallen lässt, bekommst du mit **früherem** Flippern den Schuss senkrecht nach oben und mit **späterem** den Schuss quer über den Tisch. Lerne das eine Timing, das Hops' Stamm trifft, und du startest viel öfter Multiball.",
         },
       ],
     },
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lass mit den drei Zielen links H-O-P aufleuchten und schieß dann in Hops Stamm. Im Multiball zahlt der Stamm einen **Jackpot**; nach jedem Jackpot schießt du einen **Orbit** (die Schleifen an den Seitenwänden hinauf), damit er wieder aufleuchtet, und gehst dann zurück zum Stamm.",
+          text: "Lass mit den drei Zielen links H-O-P aufleuchten und schieß dann in Hops' Stamm. Im Multiball zahlt der Stamm einen **Jackpot**; nach jedem Jackpot schießt du einen **Orbit** (die Schleifen an den Seitenwänden hinauf), damit er wieder aufleuchtet, und gehst dann zurück zum Stamm.",
         },
         {
           type: "p",
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Orbits, Hops Stamm, ein komplettes H-O-P und die komplett abgeräumte Seerosen-Reihe zählen alle als **große Schüsse**. Schaffst du zwei innerhalb von 4 Sekunden, bekommst du eine Combo im Wert von 500 × Combo-Zahl, und die Zahl steigt weiter, solange du die Kette fortsetzt. Ein Orbit, der zu einem Flipper zurückkommt, ist ein guter Anfang: fangen, zielen und gleich noch einmal.",
+          text: "Orbits, Hops' Stamm, ein komplettes H-O-P und die komplett abgeräumte Seerosen-Reihe zählen alle als **große Schüsse**. Schaffst du zwei innerhalb von 4 Sekunden, bekommst du eine Combo im Wert von 500 × Combo-Zahl, und die Zahl steigt weiter, solange du die Kette fortsetzt. Ein Orbit, der zu einem Flipper zurückkommt, ist ein guter Anfang: fangen, zielen und gleich noch einmal.",
         },
       ],
     },

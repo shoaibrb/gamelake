@@ -192,7 +192,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dans [Mot mystère](/fr/jeux/mot-mystere/), touchez **Apprends-moi** en Facile ou en Moyen : Hop résume ce que vous savez, puis propose un mot qui respecte tous les indices tout en testant les nouvelles lettres les plus utiles (ou vous dit quand un seul mot convient). Il propose toujours une réponse possible : c'est le choix « respecter ». Si vous pensez à plusieurs autres mots qui conviennent et ne diffèrent qu'à un endroit, c'est le signal pour envisager plutôt un mot départageur. Le Facile permet aussi de révéler une lettre. Le **mot du jour** est le même pour tous et change à minuit, heure locale.",
+          text: "Dans [Mot mystère](/fr/jeux/mot-mystere/), touchez **Apprends-moi** en Facile ou en Moyen : Hops résume ce que vous savez, puis propose un mot qui respecte tous les indices tout en testant les nouvelles lettres les plus utiles (ou vous dit quand un seul mot convient). Il propose toujours une réponse possible : c'est le choix « respecter ». Si vous pensez à plusieurs autres mots qui conviennent et ne diffèrent qu'à un endroit, c'est le signal pour envisager plutôt un mot départageur. Le Facile permet aussi de révéler une lettre. Le **mot du jour** est le même pour tous et change à minuit, heure locale.",
         },
       ],
     },

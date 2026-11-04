@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: '"Perfect play" here means a computer-checked sequence far too long to memorise, so in real games against people (or Hop) the winner is the player who makes fewer mistakes. The principles below are how you make fewer.',
+          text: '"Perfect play" here means a computer-checked sequence far too long to memorise, so in real games against people (or Hops) the winner is the player who makes fewer mistakes. The principles below are how you make fewer.',
         },
       ],
     },
@@ -188,7 +188,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Practise against Hop the frog on GameLake: Easy looks a couple of moves ahead, Medium four and Hard six, so each level tests the ideas above a little harder. You can also play a friend on one device. Who starts swaps each rematch, so you get to practise both the first- and second-player plans. If you enjoy this kind of thinking, try [how to win Tic-Tac-Toe](/guides/how-to-win-tic-tac-toe/), which is built on the same idea of double threats.",
+          text: "Practise against Hops the frog on GameLake: Easy looks a couple of moves ahead, Medium four and Hard six, so each level tests the ideas above a little harder. You can also play a friend on one device. Who starts swaps each rematch, so you get to practise both the first- and second-player plans. If you enjoy this kind of thinking, try [how to win Tic-Tac-Toe](/guides/how-to-win-tic-tac-toe/), which is built on the same idea of double threats.",
         },
       ],
     },

@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Así es también como elige **Enséñame** en GameLake: Hop ilumina la pareja que más fichas libera y te explica por qué, te avisa si hay una gemela atrapada debajo y hace una búsqueda rápida para que su elección nunca deje el tablero atascado. Para más rompecabezas que premian pensar un paso por delante, mira los [trucos para ordenar colores](/es/guias/trucos-ordenar-colores-water-sort/) y [cómo ganar al Buscaminas](/es/guias/como-ganar-buscaminas/).",
+          text: "Así es también como elige **Enséñame** en GameLake: Hops ilumina la pareja que más fichas libera y te explica por qué, te avisa si hay una gemela atrapada debajo y hace una búsqueda rápida para que su elección nunca deje el tablero atascado. Para más rompecabezas que premian pensar un paso por delante, mira los [trucos para ordenar colores](/es/guias/trucos-ordenar-colores-water-sort/) y [cómo ganar al Buscaminas](/es/guias/como-ganar-buscaminas/).",
         },
       ],
     },

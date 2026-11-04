@@ -208,7 +208,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O GameLake segue as regras americanas padrão, então os mesmos hábitos vão funcionar contra o Hop e em qualquer partida de clube ou torneio dessa modalidade.",
+          text: "O GameLake segue as regras americanas padrão, então os mesmos hábitos vão funcionar contra o Hops e em qualquer partida de clube ou torneio dessa modalidade.",
         },
       ],
     },

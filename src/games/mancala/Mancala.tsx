@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { GameShell, Stat, type EndCard } from "../shared/GameShell";
+import { SponsorBoardMark } from "../shared/SponsorMark";
 import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -569,7 +570,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           body,
           cells: [
             { label: two ? t.p1 : t.you, value: String(b[6]) },
-            { label: two ? t.p2 : "Hop", value: String(b[13]) },
+            { label: two ? t.p2 : "Hops", value: String(b[13]) },
             ...(daily ? [] : [{ label: v.wins, value: String(res.tally.w) }]),
           ],
           xp: res.xp,
@@ -591,7 +592,7 @@ export function Mancala({ locale }: { locale: Locale }) {
     );
   };
 
-  /** What Hop says after a move, and whose turn it is now. */
+  /** What Hops says after a move, and whose turn it is now. */
   const narrate = (st: Step, side: Side) => {
     const two = mode === "2p";
     const player = (side + 1) as 1 | 2;
@@ -733,7 +734,7 @@ export function Mancala({ locale }: { locale: Locale }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  const foe = mode === "2p" ? t.foe2p : "Hop";
+  const foe = mode === "2p" ? t.foe2p : "Hops";
   const lessonText = (l: Lesson) => {
     const x = t.teach;
     switch (l.kind) {
@@ -802,7 +803,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           : t.p2
         : sd === 0
           ? t.you
-          : "Hop";
+          : "Hops";
   const turnName = online
     ? view?.status === "playing"
       ? view.turn === view.you
@@ -902,6 +903,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           role="group"
           aria-label={puzzle && mode === "daily" ? t.daily.title : "Mancala"}
         >
+          <SponsorBoardMark locale={locale} size={0.34} opacity={0.2} />
           <svg
             className={s.carving}
             viewBox="0 0 100 40"

@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "¿Cuesta imaginarlo? Activa **Enséñame** y Hop te lo dibuja todo: dónde caerá la perla, un tronco transparente que muestra dónde atraparla y la línea que seguirá hasta el ladrillo que él ha elegido. Las partidas con ayuda son de práctica y no cuentan para la clasificación.",
+          text: "¿Cuesta imaginarlo? Activa **Enséñame** y Hops te lo dibuja todo: dónde caerá la perla, un tronco transparente que muestra dónde atraparla y la línea que seguirá hasta el ladrillo que él ha elegido. Las partidas con ayuda son de práctica y no cuentan para la clasificación.",
         },
       ],
     },

@@ -219,7 +219,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "On GameLake every board is generated so it can be solved by logic from your first tap, which makes it a good place to drill these shapes: when you're stuck, a deduction is always there. Tap **Teach me** and Hop rings the numbers to read and the squares they decide, then explains why in plain words, the same way the diagrams on this page do.",
+          text: "On GameLake every board is generated so it can be solved by logic from your first tap, which makes it a good place to drill these shapes: when you're stuck, a deduction is always there. Tap **Teach me** and Hops rings the numbers to read and the squares they decide, then explains why in plain words, the same way the diagrams on this page do.",
         },
         {
           type: "ol",

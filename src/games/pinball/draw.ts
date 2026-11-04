@@ -1,6 +1,6 @@
 /**
  * Drawing the pinball table on a canvas, in table units (400 × 720). Two looks: the painted lake
- * (lily pads, lotus bumpers, Hop on the apron) and the classic look (a dark 90s desktop table with
+ * (lily pads, lotus bumpers, Hops on the apron) and the classic look (a dark 90s desktop table with
  * chrome rails, red bumpers and glowing inserts). The parts that never move are drawn once into an
  * offscreen canvas per size and look.
  */
@@ -31,6 +31,7 @@ import {
   type Game,
 } from "./engine";
 import type { Aim } from "./teach";
+import { drawLogoBadge } from "../shared/sponsorDraw";
 
 export type Look = "lake" | "classic";
 
@@ -52,7 +53,7 @@ export type Fx = {
   }[];
   /** Plunger pull, 0–1. */
   pull: number;
-  /** Hop on the apron cheers (time of the last cheer) and his mood picture. */
+  /** Hops on the apron cheers (time of the last cheer) and his mood picture. */
   hopAt: number;
   hopMood: "idle" | "happy" | "win" | "nervous" | "lost";
   trail: { x: number; y: number }[][];
@@ -382,7 +383,7 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
     ctx.closePath();
     ctx.fill();
   }
-  // Hop's hollow log (the saucer) sits in a ring of reeds
+  // Hops' hollow log (the saucer) sits in a ring of reeds
   if (look === "lake") {
     ctx.strokeStyle = "#2e7d32";
     ctx.lineWidth = 2.5;
@@ -645,6 +646,8 @@ export function drawDynamic(
   now: number,
   imgs: Imgs,
   launchHint: boolean,
+  /** Sponsor logo for the bumper centres (gamelake.com only). */
+  logo?: HTMLImageElement | null,
 ) {
   const p = PAL[look];
   const fade = (t: number, ms: number) => Math.max(0, 1 - (now - t) / ms);
@@ -822,7 +825,7 @@ export function drawDynamic(
     ctx.stroke();
   });
 
-  /* saucer: Hop's hollow log */
+  /* saucer: Hops' hollow log */
   {
     const { x, y } = SAUCER;
     const t = fade(fx.saucer, 500);
@@ -868,6 +871,8 @@ export function drawDynamic(
     const t = fade(fx.bump[i], 180);
     if (look === "lake") lotus(ctx, b.x, b.y, b.r, t);
     else classicBumper(ctx, b.x, b.y, b.r, t);
+    // the sponsor's logo badge in the middle; the bumper still flashes around it when hit
+    if (logo) drawLogoBadge(ctx, logo, b.x, b.y, b.r * 0.58, { ring: t > 0 ? `rgba(255,255,255,${0.5 + t / 2})` : look === "lake" ? "#f7c6d9" : "#c0c4cc" });
   });
   for (const side of [0, 1]) {
     const X = (x: number) => (side ? 2 * CX - x : x);
@@ -921,7 +926,7 @@ export function drawDynamic(
     }
   }
 
-  /* Hop on the apron */
+  /* Hops on the apron */
   if (look === "lake") {
     const since = now - fx.hopAt;
     const jump = since < 700 ? Math.sin((since / 700) * Math.PI) * 14 : 0;

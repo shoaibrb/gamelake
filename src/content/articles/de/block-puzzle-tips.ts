@@ -187,7 +187,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Erreichst du das Ziel, zählt das Spiel als Sieg, und mit dem Doppelten oder Dreifachen bekommst du mehr Sterne. Siehst du keinen guten Zug, tippe auf **Zeig's mir**: Hop markiert eine Stelle und erklärt, warum sie gut ist, zum Beispiel weil sie eine Linie abräumt, fast eine vervollständigt oder ein großes Teil legt, solange noch Platz ist. Du magst solche Rätsel? Probier unsere [Bubble Shooter Tipps](/de/ratgeber/bubble-shooter-tipps/) oder [Sudoku lösen für Anfänger](/de/ratgeber/sudoku-loesen-fuer-anfaenger/), das dasselbe 9×9-Gitter aus 3×3-Blöcken nutzt.",
+          text: "Erreichst du das Ziel, zählt das Spiel als Sieg, und mit dem Doppelten oder Dreifachen bekommst du mehr Sterne. Siehst du keinen guten Zug, tippe auf **Zeig's mir**: Hops markiert eine Stelle und erklärt, warum sie gut ist, zum Beispiel weil sie eine Linie abräumt, fast eine vervollständigt oder ein großes Teil legt, solange noch Platz ist. Du magst solche Rätsel? Probier unsere [Bubble Shooter Tipps](/de/ratgeber/bubble-shooter-tipps/) oder [Sudoku lösen für Anfänger](/de/ratgeber/sudoku-loesen-fuer-anfaenger/), das dasselbe 9×9-Gitter aus 3×3-Blöcken nutzt.",
         },
       ],
     },

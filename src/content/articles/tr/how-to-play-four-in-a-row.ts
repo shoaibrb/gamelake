@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Öğrenmek için tahtaya hiç ihtiyacın yok: [GameLake'in 4 Taş'ı](/tr/oyunlar/4-tas/) aynı 7×6'lık tabloyu kullanır; senin pulların yeşil, kurbağa Hop'un ya da arkadaşının pulları turuncudur.",
+          text: "Öğrenmek için tahtaya hiç ihtiyacın yok: [GameLake'in 4 Taş'ı](/tr/oyunlar/4-tas/) aynı 7×6'lık tabloyu kullanır; senin pulların yeşil, kurbağa Hops'un ya da arkadaşının pulları turuncudur.",
         },
       ],
     },
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yeşil pulunu bırakmak için bir sütuna dokun (ya da tıkla). **Kurbağa Hop**'a karşı Kolay, Orta ya da Zor oyna: Kolay birkaç hamle, Orta dört, Zor altı hamle ileriyi görür; bu da Zor'u gerçek bir sınav yapar. Aynı telefonda ya da bilgisayarda, sıralar arasında cihazı uzatarak bir arkadaşınla oynamak için **2 oyuncu**'yu seç. Ücretsizdir, tarayıcında çalışır ve indirme gerektirmez.",
+          text: "Yeşil pulunu bırakmak için bir sütuna dokun (ya da tıkla). **Kurbağa Hops**'a karşı Kolay, Orta ya da Zor oyna: Kolay birkaç hamle, Orta dört, Zor altı hamle ileriyi görür; bu da Zor'u gerçek bir sınav yapar. Aynı telefonda ya da bilgisayarda, sıralar arasında cihazı uzatarak bir arkadaşınla oynamak için **2 oyuncu**'yu seç. Ücretsizdir, tarayıcında çalışır ve indirme gerektirmez.",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "4 Taş tek kişiyle oynanır mı?",
-      "Evet. GameLake'te kurbağa Hop'a karşı Kolay, Orta ya da Zor oynayabilir ya da tek cihazda bir arkadaşınla oynamak için 2 oyuncu'yu seçebilirsin.",
+      "Evet. GameLake'te kurbağa Hops'a karşı Kolay, Orta ya da Zor oynayabilir ya da tek cihazda bir arkadaşınla oynamak için 2 oyuncu'yu seçebilirsin.",
     ],
   ],
   related: [

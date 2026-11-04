@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Uma boa ordem para repassar a cada jogada, e mais ou menos a ordem que o Hop usa no Difícil:",
+          text: "Uma boa ordem para repassar a cada jogada, e mais ou menos a ordem que o Hops usa no Difícil:",
         },
         {
           type: "ol",
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Jogando contra o Hop e os amigos",
+      heading: "Jogando contra o Hops e os amigos",
       blocks: [
         {
           type: "p",

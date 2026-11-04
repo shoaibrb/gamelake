@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
             "Escolha **Jogar com um amigo**. O GameLake abre uma mesa só para vocês e mostra um link.",
             "Toque em **Compartilhar** para mandar pelo WhatsApp ou outro app, ou em **Copiar link**. A prévia aparece mais ou menos assim: \"Comet562 convidou você para jogar Xadrez\".",
             "Seu amigo toca no link e chega direto na sua mesa, no navegador do celular ou do computador.",
-            "A partida começa na hora. O Hop avisa com que cor você está nesta partida, e o tabuleiro gira para as suas peças ficarem sempre embaixo.",
+            "A partida começa na hora. O Hops avisa com que cor você está nesta partida, e o tabuleiro gira para as suas peças ficarem sempre embaixo.",
           ],
         },
         {
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o sapo Hop senta no lugar. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
+          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o sapo Hops senta no lugar. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
         },
         {
           type: "tip",
@@ -106,11 +106,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Quem joga de brancas?",
-      "As cores se alternam a cada partida. O Hop avisa no começo se você está de brancas ou de pretas, e as brancas sempre começam.",
+      "As cores se alternam a cada partida. O Hops avisa no começo se você está de brancas ou de pretas, e as brancas sempre começam.",
     ],
     [
       "Dá para desfazer um lance online?",
-      "Não. Desfazer só existe contra o Hop no Fácil e no Médio. Contra uma pessoa, todo lance vale.",
+      "Não. Desfazer só existe contra o Hops no Fácil e no Médio. Contra uma pessoa, todo lance vale.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El jugador que recibió primero en un juego saca primero en el siguiente. En GameLake sacas tú en el primer juego contra Hop, él saca primero en la revancha, y la misma regla de dos y dos, con un saque cada uno desde el 10–10, viene incluida.",
+          text: "El jugador que recibió primero en un juego saca primero en el siguiente. En GameLake sacas tú en el primer juego contra Hops, él saca primero en la revancha, y la misma regla de dos y dos, con un saque cada uno desde el 10–10, viene incluida.",
         },
       ],
     },
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El juego online se queda con lo que hace divertido el ping pong en una pantalla. Te enfrentas a Hop la rana en una mesa que flota en el lago. Deslizas tu paleta por tu fondo; la pelota te llega sin botar en la mesa, y si pasa una paleta, el otro jugador gana el punto. Gana quien llega a 11 con 2 de ventaja, y el saque cambia cada dos puntos.",
+          text: "El juego online se queda con lo que hace divertido el ping pong en una pantalla. Te enfrentas a Hops la rana en una mesa que flota en el lago. Deslizas tu paleta por tu fondo; la pelota te llega sin botar en la mesa, y si pasa una paleta, el otro jugador gana el punto. Gana quien llega a 11 con 2 de ventaja, y el saque cambia cada dos puntos.",
         },
         {
           type: "diagram",
@@ -144,12 +144,12 @@ const article: TranslatedArticle = {
             "**Ángulo**: el punto donde la pelota toca tu paleta decide su dirección, hasta unos 54 grados respecto a la recta en el mismo borde.",
             "**Efecto**: mueve la paleta de lado al golpear y la pelota se curva al cruzar.",
             "**Velocidad**: cada golpe de un peloteo hace la pelota un poco más rápida, hasta que un peloteo largo va a toda velocidad.",
-            "**Modos**: Fácil, Medio o Difícil contra Hop, 2 jugadores en un móvil (mitad de arriba y mitad de abajo) o con teclado (W/S y las flechas), o En línea contra un amigo en tiempo real.",
+            "**Modos**: Fácil, Medio o Difícil contra Hops, 2 jugadores en un móvil (mitad de arriba y mitad de abajo) o con teclado (W/S y las flechas), o En línea contra un amigo en tiempo real.",
           ],
         },
         {
           type: "p",
-          text: "¿Eres nuevo? Activa **Enséñame** y Hop te dibuja adónde llegará la pelota y dónde poner tu paleta, con una frase que explica por qué. Las partidas con ayuda son práctica y no cuentan como victorias. Para ganar a Hop en Difícil, lee nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/).",
+          text: "¿Eres nuevo? Activa **Enséñame** y Hops te dibuja adónde llegará la pelota y dónde poner tu paleta, con una frase que explica por qué. Las partidas con ayuda son práctica y no cuentan como victorias. Para ganar a Hops en Difícil, lee nuestros [trucos de ping pong](/es/guias/trucos-ping-pong/).",
         },
       ],
     },

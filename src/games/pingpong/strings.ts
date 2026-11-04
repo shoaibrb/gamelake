@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import type { LessonKind } from "./engine";
 
-/** Ping Pong text beyond the shared vs-Hop strings. Hop is speaking in `hop` and `teach`. */
+/** Ping Pong text beyond the shared vs-Hops strings. Hops is speaking in `hop` and `teach`. */
 export type PingStrings = {
   help: string;
   helpDesk: string;
@@ -33,9 +33,9 @@ export type PingStrings = {
   /** The score on the end card, e.g. "11–7". */
   quips: {
     start: string[];
-    /** You won a point (Hop is a bit rattled). */
+    /** You won a point (Hops is a bit rattled). */
     yourPoint: string[];
-    /** Hop won a point. */
+    /** Hops won a point. */
     hopPoint: string[];
     longRally: string[];
     fast: string[];
@@ -71,12 +71,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Pause",
     resume: "Play",
     you: "You",
-    hop: "Hop",
+    hop: "Hops",
     p1: "P1",
     p2: "P2",
     serveYou: "Your serve: tap to serve",
     serveYouDesk: "Your serve: click or Space",
-    serveHop: "Hop serves",
+    serveHop: "Hops serves",
     serveP: (n) => `Player ${n} serves`,
     serveThem: (name) => `${name} serves`,
     deuce: "Deuce!",
@@ -148,12 +148,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Pausa",
     resume: "Jugar",
     you: "Tú",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     serveYou: "Tu saque: toca para sacar",
     serveYouDesk: "Tu saque: clic o Espacio",
-    serveHop: "Saca Hop",
+    serveHop: "Saca Hops",
     serveP: (n) => `Saca el jugador ${n}`,
     serveThem: (name) => `Saca ${name}`,
     deuce: "¡Iguales!",
@@ -217,12 +217,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Pausar",
     resume: "Jogar",
     you: "Você",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     serveYou: "Seu saque: toque para sacar",
     serveYouDesk: "Seu saque: clique ou Espaço",
-    serveHop: "Hop saca",
+    serveHop: "Hops saca",
     serveP: (n) => `Jogador ${n} saca`,
     serveThem: (name) => `${name} saca`,
     deuce: "Empate em 10!",
@@ -289,12 +289,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Duraklat",
     resume: "Oyna",
     you: "Sen",
-    hop: "Hop",
+    hop: "Hops",
     p1: "O1",
     p2: "O2",
     serveYou: "Servis sende: dokun",
     serveYouDesk: "Servis sende: tıkla ya da Boşluk",
-    serveHop: "Servis Hop'ta",
+    serveHop: "Servis Hops'ta",
     serveP: (n) => `Servis ${n}. oyuncuda`,
     serveThem: (name) => `Servis ${name}'da`,
     deuce: "Düs!",
@@ -356,12 +356,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Pause",
     resume: "Jouer",
     you: "Vous",
-    hop: "Hop",
+    hop: "Hops",
     p1: "J1",
     p2: "J2",
     serveYou: "À vous de servir : touchez",
     serveYouDesk: "À vous de servir : clic ou Espace",
-    serveHop: "Hop sert",
+    serveHop: "Hops sert",
     serveP: (n) => `Le joueur ${n} sert`,
     serveThem: (name) => `${name} sert`,
     deuce: "Égalité !",
@@ -429,12 +429,12 @@ export const pingStrings: Record<Locale, PingStrings> = {
     pause: "Pause",
     resume: "Weiter",
     you: "Du",
-    hop: "Hop",
+    hop: "Hops",
     p1: "S1",
     p2: "S2",
     serveYou: "Dein Aufschlag: tippen",
     serveYouDesk: "Dein Aufschlag: Klick oder Leertaste",
-    serveHop: "Hop schlägt auf",
+    serveHop: "Hops schlägt auf",
     serveP: (n) => `Spieler ${n} schlägt auf`,
     serveThem: (name) => `${name} schlägt auf`,
     deuce: "Einstand!",

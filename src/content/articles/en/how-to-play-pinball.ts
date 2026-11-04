@@ -62,7 +62,7 @@ const article: Article = {
             "**Slingshots:** the triangles above the flippers. Their rubber sides kick the ball across the table.",
             "**Lanes and rollovers:** narrow channels the ball rolls through. Here, the three lily lanes at the top.",
             "**Targets:** things to hit. Stand-up targets (H, O and P) stay put; drop targets (the lily pads) fall down when hit.",
-            "**Saucer:** a hole that catches the ball for a moment and kicks it back out. On this table it's Hop's hollow log.",
+            "**Saucer:** a hole that catches the ball for a moment and kicks it back out. On this table it's Hops' hollow log.",
             "**Orbits:** long loops around the top of the table, entered from the left or right side.",
             "**Inlanes, outlanes and the drain:** the channels at the bottom. Inlanes feed the ball back to a flipper; outlanes and the gap between the flippers lose it.",
           ],
@@ -117,7 +117,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Stuck for what to do? Press **Teach me** and Hop marks the next shot and the spot on the flipper to hit it from (coached games don't count for best scores). Two things to know from the start. First, a raised flipper **catches** the ball: let it roll down onto a flipper you're holding up and it comes to rest at the bottom of the flipper, so you can take your time. Second, **where** the ball is on the flipper decides where it goes, which the [pinball tips guide](/guides/pinball-tips/) explains with diagrams.",
+          text: "Stuck for what to do? Press **Teach me** and Hops marks the next shot and the spot on the flipper to hit it from (coached games don't count for best scores). Two things to know from the start. First, a raised flipper **catches** the ball: let it roll down onto a flipper you're holding up and it comes to rest at the bottom of the flipper, so you can take your time. Second, **where** the ball is on the flipper decides where it goes, which the [pinball tips guide](/guides/pinball-tips/) explains with diagrams.",
         },
         {
           type: "diagram",
@@ -158,7 +158,7 @@ const article: Article = {
             ],
             ["Orbit (left or right loop)", "1,000 (3,000 during multiball)"],
             [
-              "Hop's log",
+              "Hops' log",
               "750 (2,500 when it starts multiball, 5,000 for a jackpot during multiball)",
             ],
             ["Skill shot", "3,000"],
@@ -198,7 +198,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Hit the **H, O and P** targets on the left to light it, then shoot the ball into **Hop's log** on the right. Hop holds it for a moment while two more balls launch, and you get 12 seconds of ball save to settle in.",
+          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Hit the **H, O and P** targets on the left to light it, then shoot the ball into **Hops' log** on the right. Hops holds it for a moment while two more balls launch, and you get 12 seconds of ball save to settle in.",
         },
         {
           type: "p",
@@ -252,7 +252,7 @@ const article: Article = {
     ],
     [
       "What is multiball in pinball?",
-      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you light it with the H-O-P targets and start it in Hop's log.",
+      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you light it with the H-O-P targets and start it in Hops' log.",
     ],
     [
       "Can I play pinball on my phone?",

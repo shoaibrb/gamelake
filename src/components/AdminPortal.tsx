@@ -1306,12 +1306,30 @@ function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; 
 
 /* ---------------- Sponsors: card backs and buttons ---------------- */
 
-type SponsorJigsawRow = { id: string; title: string; url: string; on: boolean; v: number };
+type SponsorJigsawRow = { id: string; title: string; url: string; on: boolean; v: number; dates?: string[] };
 type SponsorState = {
   buttons: Record<string, { on: boolean; label: string; url: string; tag?: string }>;
   backs: Record<string, number>;
   bgs: Record<string, number>;
+  logos?: Record<string, number>;
   jigsaw: SponsorJigsawRow[];
+};
+/** Where each game shows the sponsor logo besides the end card (shown in the editor so admins know what it does). */
+const LOGO_SPOTS: Record<string, string> = {
+  ludo: "faintly in the middle of the board",
+  mancala: "faintly in the middle of the board",
+  checkers: "faintly in the middle of the board",
+  connect4: "faintly in the middle of the board",
+  reversi: "faintly in the middle of the board",
+  tictactoe: "faintly in the middle of the board",
+  mahjong: "in the middle of the board, under the tiles (it shows as the tiles clear)",
+  airhockey: "in the centre circle of the table",
+  pingpong: "on each half of the table",
+  minigolf: "on a billboard by the course",
+  pinball: "on the bumpers",
+  snake: "as the bonus item",
+  brickbreaker: "on the golden bonus brick",
+  bubbleshooter: "on a bubble in the top row",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",
@@ -1319,8 +1337,31 @@ const SPONSOR_ERRORS: Record<string, string> = {
   bad_image: "Use a PNG, JPG or WebP picture.",
   need_title: "Give the picture a caption (the sponsor's name works).",
   too_many: "That's the limit of 40 sponsor puzzles. Remove one first.",
+  bad_dates: "Use dates like 2026-12-25 (up to 120).",
 };
 const sponsorError = (x: unknown) => (x instanceof ApiError && SPONSOR_ERRORS[x.code]) || "Couldn't save.";
+
+/** Shrink a logo to fit inside max×max, keeping its shape and its transparency (no crop, no background). */
+async function fitLogo(file: File, max = 512): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, no) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = no;
+      i.src = url;
+    });
+    const k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.width * k));
+    c.height = Math.max(1, Math.round(img.height * k));
+    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+    const webp = c.toDataURL("image/webp", 0.9);
+    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/png");
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 /** Crop a picture to W×H (cover) and shrink it, so it looks right in place and loads fast. */
 async function fitPicture(file: File, W: number, H: number): Promise<string> {
@@ -1364,8 +1405,9 @@ function SponsorsPanel() {
     <div className={s.card}>
       <h3>Sponsors per game</h3>
       <p className={s.muted}>
-        Per game: a sponsor button under the game, a backdrop picture behind the board, and for card games a sponsor picture on the card backs. Shown on gamelake.com only (games embedded on other sites
-        keep the normal look). Changes reach players within a minute.
+        Per game: a sponsor button under the game, a logo (on the end card of every game, plus a spot in the game itself on many), a backdrop picture behind the board, and for card
+        games and Dominoes a sponsor picture on the card or tile backs. Shown on gamelake.com only (games embedded on other sites keep the normal look). Changes reach players within a
+        minute.
       </p>
       <div className={s.toolbar}>
         <input placeholder="Find a game" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Find a game" />
@@ -1373,14 +1415,15 @@ function SponsorsPanel() {
       <ul className={s.teamList}>
         {list.map((g) => {
           const b = v.buttons[g.id];
-          const isCards = g.category === "cards";
+          const isCards = g.category === "cards" || g.id === "dominoes";
           return (
             <li key={g.id} className={s.teamRow}>
               <div className={s.teamHead}>
                 <span>
                   <b>{g.name.en}</b>{" "}
-                  {b?.on && <span className={s.roleTag}>Button on</span>} {v.bgs[g.id] ? <span className={s.roleTag}>Backdrop</span> : null}{" "}
-                  {isCards && v.backs[g.id] ? <span className={s.roleTag}>Card back</span> : null}
+                  {b?.on && <span className={s.roleTag}>Button on</span>} {v.logos?.[g.id] ? <span className={s.roleTag}>Logo</span> : null}{" "}
+                  {v.bgs[g.id] ? <span className={s.roleTag}>Backdrop</span> : null}{" "}
+                  {isCards && v.backs[g.id] ? <span className={s.roleTag}>{g.id === "dominoes" ? "Tile back" : "Card back"}</span> : null}
                 </span>
                 <button type="button" className={s.btnGhost} onClick={() => setOpen(open === g.id ? null : g.id)}>
                   {open === g.id ? "Close" : "Edit"}
@@ -1418,7 +1461,7 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
     try {
       onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "PUT", body: { image: pic } }));
       setPic(null);
-      setMsg("Card back saved.");
+      setMsg(tile ? "Tile back saved." : "Card back saved.");
     } catch (x) {
       setMsg(sponsorError(x));
     }
@@ -1426,12 +1469,13 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
   const removeBack = async () => {
     try {
       onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "DELETE" }));
-      setMsg("Card back removed: the normal GameLake back is back.");
+      setMsg(tile ? "Tile back removed: the normal GameLake back is back." : "Card back removed: the normal GameLake back is back.");
     } catch (x) {
       setMsg(sponsorError(x));
     }
   };
   const ver = v.backs[gameId];
+  const tile = gameId === "dominoes";
   return (
     <div className={s.teamEdit}>
       <form onSubmit={saveButton} className={s.teamEdit}>
@@ -1462,6 +1506,16 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
         </div>
       </form>
       <PicturePart
+        title="Logo"
+        hint={`Shown on the end card of this game ("${tag || "Presented by"}" above it, linked to the button's link)${LOGO_SPOTS[gameId] ? `, and ${LOGO_SPOTS[gameId]}` : ""}. A PNG or WebP with a transparent background works best; it keeps its shape.`}
+        w={512}
+        h={512}
+        logo
+        current={v.logos?.[gameId] ? `/api/sponsor-art/logo:${gameId}?v=${v.logos[gameId]}` : null}
+        path={`admin/sponsors/${gameId}/logo`}
+        onSaved={onSaved}
+      />
+      <PicturePart
         title="Backdrop behind the board"
         hint="Replaces the painted lake behind the game (players with the Classic look switched on keep it plain). A wide picture works best; the middle is mostly covered by the board, so keep logos near the edges."
         w={1600}
@@ -1472,30 +1526,34 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
       />
       {cards && (
         <div className={s.teamEdit}>
-          <b>Card back</b>
+          <b>{tile ? "Tile back" : "Card back"}</b>
           <div className={s.backRow}>
             {(pic || ver) && (
               // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
-              <img className={s.backPreview} src={pic ?? `/api/sponsor-back/${gameId}?v=${ver}`} alt="Sponsor card back" width={90} height={126} />
+              <img className={s.backPreview} src={pic ?? `/api/sponsor-back/${gameId}?v=${ver}`} alt={tile ? "Sponsor tile back" : "Sponsor card back"} width={90} height={126} />
             )}
             <div className={s.teamEdit}>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
-                aria-label="Choose a card back picture"
+                aria-label={tile ? "Choose a tile back picture" : "Choose a card back picture"}
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
-                  if (f) setPic(await fitPicture(f, 360, 504).catch(() => null));
+                  if (f) setPic(await (tile ? fitPicture(f, 252, 504) : fitPicture(f, 360, 504)).catch(() => null));
                 }}
               />
-              <small className={s.muted}>Cropped to card shape (5:7). A simple logo on a plain background reads best on small cards.</small>
+              <small className={s.muted}>
+                {tile
+                  ? "Cropped to tile shape (1:2, upright; lying tiles turn it). Shown on face-down dominoes (the boneyard and the other hand), inside the tile's border. A simple logo on a plain background reads best."
+                  : "Cropped to card shape (5:7). A simple logo on a plain background reads best on small cards."}
+              </small>
               <div className={s.actions}>
                 <button type="button" className={s.btn} onClick={upload} disabled={!pic}>
-                  Use this card back
+                  {tile ? "Use this tile back" : "Use this card back"}
                 </button>
                 {ver ? (
                   <button type="button" className={s.btnDanger} onClick={removeBack}>
-                    Remove card back
+                    {tile ? "Remove tile back" : "Remove card back"}
                   </button>
                 ) : null}
               </div>
@@ -1509,7 +1567,26 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
 }
 
 /** Upload / replace / remove one sponsor picture (backdrop). */
-function PicturePart({ title, hint, w, h, current, path, onSaved }: { title: string; hint: string; w: number; h: number; current: string | null; path: string; onSaved: (v: SponsorState) => void }) {
+function PicturePart({
+  title,
+  hint,
+  w,
+  h,
+  logo,
+  current,
+  path,
+  onSaved,
+}: {
+  title: string;
+  hint: string;
+  w: number;
+  h: number;
+  /** Logos keep their shape and transparency (no crop). */
+  logo?: boolean;
+  current: string | null;
+  path: string;
+  onSaved: (v: SponsorState) => void;
+}) {
   const [pic, setPic] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   const upload = async () => {
@@ -1536,7 +1613,7 @@ function PicturePart({ title, hint, w, h, current, path, onSaved }: { title: str
       <div className={s.backRow}>
         {(pic || current) && (
           // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
-          <img className={s.widePreview} src={pic ?? current!} alt={title} width={160} height={Math.round((160 * h) / w)} />
+          <img className={logo ? s.logoPreview : s.widePreview} src={pic ?? current!} alt={title} width={160} height={Math.round((160 * h) / w)} />
         )}
         <div className={s.teamEdit}>
           <input
@@ -1545,7 +1622,7 @@ function PicturePart({ title, hint, w, h, current, path, onSaved }: { title: str
             aria-label={`Choose a picture: ${title}`}
             onChange={async (e) => {
               const f = e.target.files?.[0];
-              if (f) setPic(await fitPicture(f, w, h).catch(() => null));
+              if (f) setPic(await (logo ? fitLogo(f, Math.max(w, h)) : fitPicture(f, w, h)).catch(() => null));
             }}
           />
           <small className={s.muted}>{hint}</small>
@@ -1563,6 +1640,40 @@ function PicturePart({ title, hint, w, h, current, path, onSaved }: { title: str
       </div>
       {msg && <p className={s.msg}>{msg}</p>}
     </div>
+  );
+}
+
+/** The days a sponsor picture is the Daily Jigsaw: a date picker to add one, chips to remove. */
+function JigsawDates({ row, onSave }: { row: SponsorJigsawRow; onSave: (dates: string[]) => void }) {
+  const [add, setAdd] = useState("");
+  const dates = row.dates ?? [];
+  const today = new Date();
+  const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const upcoming = dates.filter((d) => d >= todayKey);
+  const past = dates.length - upcoming.length;
+  return (
+    <span className={s.dateRow}>
+      <small className={s.muted}>Daily Jigsaw on:</small>
+      {upcoming.length === 0 && <small className={s.muted}> no upcoming dates</small>}
+      {upcoming.map((d) => (
+        <button key={d} type="button" className={s.dateChip} onClick={() => onSave(dates.filter((x) => x !== d))} aria-label={`Remove ${d}`}>
+          {d} ×
+        </button>
+      ))}
+      {past > 0 && <small className={s.muted}> ({past} past)</small>}
+      <input type="date" value={add} min={todayKey} onChange={(e) => setAdd(e.target.value)} aria-label="Add a Daily Jigsaw date" />
+      <button
+        type="button"
+        className={s.btnGhost}
+        disabled={!add || dates.includes(add)}
+        onClick={() => {
+          onSave([...dates, add]);
+          setAdd("");
+        }}
+      >
+        Add date
+      </button>
+    </span>
   );
 }
 
@@ -1605,7 +1716,8 @@ function SponsorJigsaw({ v, onSaved }: { v: SponsorState; onSaved: (v: SponsorSt
       <h3>Jigsaw: sponsor puzzles</h3>
       <p className={s.muted}>
         Sponsor pictures with their branding become puzzles: listed first in Jigsaw&apos;s picture picker (with a lime ring) and mixed into new random puzzles. While one is being
-        solved, its caption shows under the board, linked to the sponsor. Pictures are cropped to 4:3.
+        solved, its caption shows under the board, linked to the sponsor. Pictures are cropped to 4:3. Add dates to make a picture the Daily Jigsaw on those days (players&apos; own
+        date; one sponsor picture per day). Games embedded on other sites keep the normal daily picture.
       </p>
       {v.jigsaw.length > 0 && (
         <ul className={s.teamList}>
@@ -1619,6 +1731,7 @@ function SponsorJigsaw({ v, onSaved }: { v: SponsorState; onSaved: (v: SponsorSt
                     <b>{j.title}</b>
                     <br />
                     <small className={s.muted}>{j.url || "no link"}</small>
+                    <JigsawDates row={j} onSave={(dates) => patch(j.id, { dates })} />
                   </span>
                 </span>
                 <span className={s.actions}>
