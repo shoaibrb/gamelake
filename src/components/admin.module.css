@@ -644,3 +644,155 @@ button.tr:hover {
   object-fit: cover;
   background: #fff;
 }
+
+/* breathing room between stacked form parts (field → role pills → permissions → buttons) */
+.field + .pills {
+  margin-top: 16px;
+}
+.card > .pills:first-of-type {
+  margin-top: 4px;
+}
+.widePreview {
+  width: 160px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 2px solid var(--line);
+}
+.thumbPreview {
+  width: 80px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* ---- Portal layout: grouped sidebar + content ---- */
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-6);
+}
+.shell .wrap {
+  margin-top: 0;
+  min-width: 0;
+}
+.side {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-raised);
+}
+.sideHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 800 22px var(--font-display);
+}
+.nav {
+  display: grid;
+  gap: 14px;
+}
+.navGroup {
+  display: grid;
+  gap: 4px;
+}
+.navLabel {
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.navGroup button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+}
+.navGroup button:hover {
+  background: var(--surface-sunken);
+}
+.navGroup button[aria-current="page"] {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+.sectionHead h1 {
+  margin: 0;
+  font: 800 34px/1.1 var(--font-display);
+}
+.sectionHead .muted {
+  margin-top: 8px;
+}
+/* phones and small tablets: the groups become one scrolling strip above the content */
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+    padding: 10px;
+  }
+  .nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navGroup {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+  }
+  .navGroup button {
+    white-space: nowrap;
+  }
+  .navLabel {
+    display: none;
+  }
+  .sectionHead h1 {
+    font-size: 28px;
+  }
+}
+
+/* ---- Analytics ---- */
+.tilesBig {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.tilesBig .tile b {
+  font-size: 36px;
+}
+.report {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 500 14px/1.6 var(--font-sans);
+  white-space: pre-wrap;
+}
+.defs {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.defs b {
+  color: var(--ink);
+}

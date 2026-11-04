@@ -1,8 +1,11 @@
 /**
  * Sponsors, set per game from the admin portal (Sponsors tab):
- * - a button under the game (label + link, shown or hidden), on every game;
- * - a card-back picture for card games (Cards category), stored in D1 and served from
- *   /api/sponsor-back/<game>?v=<version> so browsers can cache it for good.
+ * - a button under the game (sponsor text + label + link, shown or hidden), on every game;
+ * - a backdrop picture behind the board (replaces the painted lake), on every game;
+ * - a card-back picture for card games (Cards category);
+ * - sponsor jigsaw pictures, offered in Jigsaw's picture picker.
+ * Pictures are stored in D1 (`sponsor_art`, keyed "<game>" for card backs, "bg:<game>", "jig:<id>") and served
+ * from /api/sponsor-art/<key>?v=<version>, so browsers cache them for good.
  * Only gamelake.com shows them; embedded games keep the normal look.
  */
 
@@ -13,12 +16,25 @@ export const SPONSOR_SCHEMA = `CREATE TABLE IF NOT EXISTS sponsor_art (
     updated_at INTEGER NOT NULL
   )`;
 
-export type SponsorButton = { on: boolean; label: string; url: string };
-export type SponsorSettings = { buttons: Record<string, SponsorButton>; backs: Record<string, number> };
-/** What the site needs per game (only games with something switched on). */
-export type PublicSponsors = Record<string, { back?: string; button?: { label: string; url: string } }>;
+export type SponsorButton = { on: boolean; label: string; url: string; tag?: string };
+export type SponsorJigsaw = { id: string; title: string; url: string; on: boolean; v: number };
+export type SponsorSettings = {
+  buttons: Record<string, SponsorButton>;
+  /** Card backs: game → picture version. */
+  backs: Record<string, number>;
+  /** Backdrops: game → picture version. */
+  bgs: Record<string, number>;
+  jigsaw: SponsorJigsaw[];
+};
+/** What the site needs (only things switched on). */
+export type PublicSponsors = {
+  games: Record<string, { back?: string; bg?: string; button?: { label: string; url: string; tag?: string } }>;
+  jigsaw: { id: string; title: string; url: string; src: string }[];
+};
 
 export const isGameId = (x: unknown): x is string => typeof x === "string" && /^[a-z0-9]{2,24}$/.test(x);
+export const isArtKey = (x: string) => /^(?:[a-z0-9]{2,24}|bg:[a-z0-9]{2,24}|jig:[a-z0-9]{6,16})$/.test(x);
+export const artUrl = (key: string, v: number) => `/api/sponsor-art/${key}?v=${v}`;
 
 /** Sponsor links: http(s) only, no credentials, sensible length. */
 export function cleanLink(raw: unknown): string | null {
@@ -33,15 +49,15 @@ export function cleanLink(raw: unknown): string | null {
   }
 }
 
-export const cleanLabel = (raw: unknown): string => (typeof raw === "string" ? raw.replace(/\s+/g, " ").trim().slice(0, 40) : "");
+export const cleanLabel = (raw: unknown, max = 40): string => (typeof raw === "string" ? raw.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 export async function readSponsors(db: D1Database): Promise<SponsorSettings> {
   const row = await db.prepare("SELECT value FROM settings WHERE key = 'sponsors'").first<{ value: string }>().catch(() => null);
-  const empty: SponsorSettings = { buttons: {}, backs: {} };
+  const empty: SponsorSettings = { buttons: {}, backs: {}, bgs: {}, jigsaw: [] };
   if (!row) return empty;
   try {
     const v = JSON.parse(row.value) as Partial<SponsorSettings>;
-    return { buttons: v.buttons ?? {}, backs: v.backs ?? {} };
+    return { buttons: v.buttons ?? {}, backs: v.backs ?? {}, bgs: v.bgs ?? {}, jigsaw: Array.isArray(v.jigsaw) ? v.jigsaw : [] };
   } catch {
     return empty;
   }
@@ -55,30 +71,43 @@ export async function writeSponsors(db: D1Database, v: SponsorSettings, now: num
 }
 
 export function publicSponsors(v: SponsorSettings): PublicSponsors {
-  const out: PublicSponsors = {};
-  for (const [game, b] of Object.entries(v.buttons)) {
-    if (b.on && b.label && b.url) out[game] = { ...out[game], button: { label: b.label, url: b.url } };
+  const games: PublicSponsors["games"] = {};
+  const add = (g: string, x: PublicSponsors["games"][string]) => (games[g] = { ...games[g], ...x });
+  for (const [g, b] of Object.entries(v.buttons)) {
+    if (b.on && b.label && b.url) add(g, { button: { label: b.label, url: b.url, ...(b.tag ? { tag: b.tag } : {}) } });
   }
-  for (const [game, ver] of Object.entries(v.backs)) {
-    if (ver) out[game] = { ...out[game], back: `/api/sponsor-back/${game}?v=${ver}` };
-  }
-  return out;
+  for (const [g, ver] of Object.entries(v.backs)) if (ver) add(g, { back: artUrl(g, ver) });
+  for (const [g, ver] of Object.entries(v.bgs)) if (ver) add(g, { bg: artUrl(`bg:${g}`, ver) });
+  const jigsaw = v.jigsaw.filter((j) => j.on).map((j) => ({ id: j.id, title: j.title, url: j.url, src: artUrl(`jig:${j.id}`, j.v) }));
+  return { games, jigsaw };
 }
 
 const MIMES = new Set(["image/webp", "image/png", "image/jpeg"]);
-/** Largest card back accepted (the portal shrinks uploads to ~360×504 webp, far below this). */
-const MAX_BASE64 = 600_000;
+/** Largest picture accepted (the portal shrinks uploads first: card backs 360×504, backdrops 1600×1000, jigsaw 1024×768). */
+export const MAX_IMAGE_CHARS = 950_000;
 
-/** "data:image/webp;base64,…" → parts, or null if it isn't a small picture. */
+/** "data:image/webp;base64,…" → parts, or null if it isn't a picture of a sensible size. */
 export function parseImage(raw: unknown): { mime: string; data: string } | null {
-  if (typeof raw !== "string" || raw.length > MAX_BASE64 + 40) return null;
+  if (typeof raw !== "string" || raw.length > MAX_IMAGE_CHARS + 40) return null;
   const m = /^data:(image\/(?:webp|png|jpeg));base64,([A-Za-z0-9+/=]+)$/.exec(raw);
   if (!m || !MIMES.has(m[1])) return null;
   return { mime: m[1], data: m[2] };
 }
 
-export async function serveBack(db: D1Database, game: string): Promise<Response> {
-  const row = await db.prepare("SELECT mime, data FROM sponsor_art WHERE game = ?").bind(game).first<{ mime: string; data: string }>();
+export async function saveArt(db: D1Database, key: string, img: { mime: string; data: string }, now: number) {
+  await db
+    .prepare("INSERT INTO sponsor_art (game, mime, data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(game) DO UPDATE SET mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at")
+    .bind(key, img.mime, img.data, now)
+    .run();
+}
+
+export async function deleteArt(db: D1Database, key: string) {
+  await db.prepare("DELETE FROM sponsor_art WHERE game = ?").bind(key).run();
+}
+
+export async function serveArt(db: D1Database, key: string): Promise<Response> {
+  if (!isArtKey(key)) return new Response("Not found", { status: 404 });
+  const row = await db.prepare("SELECT mime, data FROM sponsor_art WHERE game = ?").bind(key).first<{ mime: string; data: string }>();
   if (!row) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   const bin = Uint8Array.from(atob(row.data), (c) => c.charCodeAt(0));
   return new Response(bin, {

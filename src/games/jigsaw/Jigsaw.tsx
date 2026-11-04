@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useSponsorJigsaw } from "@/lib/siteConfig";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, mulberry32, todayKey } from "../minesweeper/engine";
@@ -93,6 +94,9 @@ function shuffled(n: number, seed: number) {
   return a;
 }
 
+/** A sponsor's jigsaw picture: a normal Picture plus the sponsor's caption and link. */
+type SponsorPic = Picture & { title: string; url: string };
+
 export function Jigsaw({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = jigStrings[locale];
@@ -100,6 +104,16 @@ export function Jigsaw({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<Mode | "race">("easy");
   const race = mode === "race";
   const embedded = !!useEmbed();
+  // sponsors' jigsaw pictures (admin portal → Sponsors), offered first; gamelake.com only
+  const sponsorRaw = useSponsorJigsaw(!embedded);
+  const sponsorPics = useMemo<SponsorPic[]>(
+    () => sponsorRaw.map((x) => ({ id: `s-${x.id}`, src: x.src, thumb: x.src, aspect: "wide" as const, title: x.title, url: x.url })),
+    [sponsorRaw],
+  );
+  const sponsorRef = useRef<SponsorPic[]>([]);
+  sponsorRef.current = sponsorPics;
+  /** A built-in or sponsor picture by id (a sponsor picture that's gone falls back to a built-in one). */
+  const findPic = useCallback((id: string): Picture => sponsorRef.current.find((x) => x.id === id) ?? pictureById(id), []);
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const raceRound = useRef(0);
@@ -161,16 +175,16 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       let seed: number;
       const day = m === "daily" ? todayKey() : null;
       if (saved) {
-        p = pictureById(saved.pic);
+        p = findPic(saved.pic);
         seed = saved.seed;
       } else if (m === "daily") {
         const d = dailyPick(day!);
         p = d.pic;
         seed = d.seed;
       } else {
-        const others = pictures.filter((x) => x.id !== cur.current.pic);
+        const others = [...sponsorRef.current, ...pictures].filter((x) => x.id !== cur.current.pic);
         p = picId
-          ? pictureById(picId)
+          ? findPic(picId)
           : others[Math.floor(Math.random() * others.length)];
         seed = Math.floor(Math.random() * 2 ** 31);
       }
@@ -206,7 +220,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       setReady(true);
       fit();
     },
-    [c, t.hop.start, say, fit],
+    [c, t.hop.start, say, fit, findPic],
   );
 
   /** Race: nothing on the table until the round's picture is handed out; races are never saved. */
@@ -732,6 +746,20 @@ export function Jigsaw({ locale }: { locale: Locale }) {
                 </button>
               </div>
               <div className={s.thumbs}>
+                {sponsorPics.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    className={`${s.thumb} ${s.thumbSponsor}`}
+                    aria-pressed={p.id === pic.id}
+                    aria-label={p.title}
+                    title={p.title}
+                    onClick={() => void start(mode === "daily" ? "easy" : mode, p.id)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, no image optimizer */}
+                    <img src={p.thumb} alt={p.title} loading="lazy" decoding="async" />
+                  </button>
+                ))}
                 {pictures.map((p, i) => (
                   <button
                     key={p.id}
@@ -755,6 +783,17 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       below={
         <>
         {race && <RaceStrip table={tbl} locale={locale} />}
+        {!race && "title" in pic && (
+          <p className={s.sponsorCredit}>
+            {(pic as SponsorPic).url ? (
+              <a href={(pic as SponsorPic).url} target="_blank" rel="sponsored noopener">
+                {(pic as SponsorPic).title}
+              </a>
+            ) : (
+              (pic as SponsorPic).title
+            )}
+          </p>
+        )}
         <div className={`${sh.controls} ${s.controls}`}>
           
           {aids && (

@@ -10,7 +10,8 @@ import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push"
 import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
-import { SPONSOR_SCHEMA, cleanLabel, cleanLink, isGameId, parseImage, publicSponsors, readSponsors, serveBack, writeSponsors } from "../../server/sponsors";
+import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
+import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
@@ -131,6 +132,7 @@ const DEV_SCHEMA = [
   )`,
   EMBED_BLOCKS_SCHEMA,
   ...VISITOR_SCHEMA,
+  ...ANALYTICS_SCHEMA,
 ];
 const SUBMISSION_CATEGORIES = new Set(["puzzle", "word", "board", "cards", "arcade", "other"]);
 const SUBMISSION_STATUSES = new Set(["new", "reviewing", "accepted", "declined"]);
@@ -148,7 +150,7 @@ const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freec
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`];
+const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, ...ANALYTICS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
@@ -423,6 +425,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       }
     }
     await migrateEmbedSites(db);
+    await migrateCounters(db).catch(() => {});
     ready = true;
   }
 
@@ -602,17 +605,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const ua = req.headers.get("user-agent") ?? "";
       if (/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(ua)) return json({ ok: true });
       const device = /Mobi|Android|iPhone|iPod/i.test(ua) ? "phone" : /iPad|Tablet/i.test(ua) ? "tablet" : "desktop";
-      await db
-        .prepare(
-          "INSERT INTO counters (day, page, kind, locale, device, n) VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT(day, page, kind, locale, device) DO UPDATE SET n = n + 1",
-        )
-        .bind(utcDay(), page, kind, locale, device)
-        .run();
-      // a page view also marks today's anonymous visitor id, so reloads aren't new visitors
-      if (kind === "view") {
-        const today = utcDay();
-        await db.prepare("INSERT OR IGNORE INTO visitor_days (day, vid) VALUES (?, ?)").bind(today, await visitorId(db, req, today, "site")).run();
-      }
+      // daily totals by page/language/device/country, plus today's and this month's anonymous visitor ids
+      // (server/analytics.ts), so reloads and return visits within the month aren't new visitors
+      await recordEvent(db, req, utcDay(), { page, kind, locale, device });
       return json({ ok: true });
     }
 
@@ -725,8 +720,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const sponsors = publicSponsors(await readSponsors(db));
       return json({ ads, sponsors }, 200, { "cache-control": "public, max-age=60" });
     }
-    const back = /^sponsor-back\/([a-z0-9]{2,24})$/.exec(path);
-    if (back && method === "GET") return await serveBack(db, back[1]);
+    const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
+    if (art && method === "GET") return await serveArt(db, art[1]);
 
     // ---- everything below needs a session ----------------------------------
     const user = await currentUser(db, req);
@@ -967,9 +962,6 @@ async function readAds(db: D1Database): Promise<AdSettings> {
 }
 
 async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
-  const day = 86_400;
-  const t = now();
-
   if (path === "me" && method === "GET") return json({ ok: true, username: me.username, role: staff.role, perms: staff.perms });
 
   // ---- sponsors: card backs and buttons ----
@@ -979,68 +971,8 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   if (path.startsWith("staff")) return await staffRoutes(db, path, method, req, me, staff, env);
 
   if (path === "stats" && method === "GET") {
-    const one = async (sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).first<{ n: number }>())?.n ?? 0;
-    const [players, accounts, banned, plays, playsToday, plays7, active1, active7, new7] = await Promise.all([
-      one("SELECT COUNT(*) AS n FROM users"),
-      one("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL"),
-      one("SELECT COUNT(*) AS n FROM users WHERE banned = 1"),
-      one("SELECT COUNT(*) AS n FROM scores"),
-      one("SELECT COUNT(*) AS n FROM scores WHERE created_at > ?", t - day),
-      one("SELECT COUNT(*) AS n FROM scores WHERE created_at > ?", t - 7 * day),
-      one("SELECT COUNT(*) AS n FROM users WHERE seen_at > ?", t - day),
-      one("SELECT COUNT(*) AS n FROM users WHERE seen_at > ?", t - 7 * day),
-      one("SELECT COUNT(*) AS n FROM users WHERE created_at > ?", t - 7 * day),
-    ]);
-    const perGame = await db
-      .prepare("SELECT game, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY game ORDER BY plays DESC")
-      .bind(t - 7 * day)
-      .all<{ game: string; plays: number; players: number }>();
-    const perDay = await db
-      .prepare("SELECT date(created_at, 'unixepoch') AS d, COUNT(*) AS plays, COUNT(DISTINCT user_id) AS players FROM scores WHERE created_at > ? GROUP BY d ORDER BY d")
-      .bind(t - 14 * day)
-      .all<{ d: string; plays: number; players: number }>();
-    const reminders = (await db.prepare("SELECT COUNT(*) AS n FROM push_subs").first<{ n: number }>())?.n ?? 0;
-    const since = utcDay(Date.now() - 6 * 86_400_000);
-    const funnel = await db
-      .prepare("SELECT page, kind, SUM(n) AS n FROM counters WHERE day >= ? GROUP BY page, kind")
-      .bind(since)
-      .all<{ page: string; kind: string; n: number }>();
-    const byLocale = await db
-      .prepare("SELECT locale, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY locale ORDER BY n DESC")
-      .bind(since)
-      .all<{ locale: string; n: number }>();
-    const byDevice = await db
-      .prepare("SELECT device, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY device ORDER BY n DESC")
-      .bind(since)
-      .all<{ device: string; n: number }>();
-    const viewsPerDay = await db
-      .prepare("SELECT day AS d, SUM(n) AS n FROM counters WHERE day >= ? AND kind = 'view' GROUP BY day ORDER BY day")
-      .bind(utcDay(Date.now() - 13 * 86_400_000))
-      .all<{ d: string; n: number }>();
-    // unique visitors per day (anonymous daily ids): one person reloading ten pages is one visitor
-    const visitorsPerDay = await db
-      .prepare("SELECT day AS d, COUNT(*) AS n FROM visitor_days WHERE day >= ? GROUP BY day ORDER BY day")
-      .bind(utcDay(Date.now() - 13 * 86_400_000))
-      .all<{ d: string; n: number }>();
-    return json({
-      visitorsPerDay: visitorsPerDay.results ?? [],
-      players,
-      accounts,
-      banned,
-      plays,
-      playsToday,
-      plays7,
-      active1,
-      active7,
-      new7,
-      perGame: perGame.results ?? [],
-      perDay: perDay.results ?? [],
-      funnel: funnel.results ?? [],
-      byLocale: byLocale.results ?? [],
-      byDevice: byDevice.results ?? [],
-      viewsPerDay: viewsPerDay.results ?? [],
-      reminders,
-    });
+    const n = Number(url.searchParams.get("range") ?? 30);
+    return json(await analytics(db, [7, 30, 90].includes(n) ? n : 30));
   }
 
   if (path === "players" && method === "GET") {
@@ -1381,42 +1313,86 @@ function safeParse(raw: string): unknown {
 
 async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request): Promise<Response> {
   const v = await readSponsors(db);
+  const save = async () => {
+    await writeSponsors(db, v, now());
+    return json(v);
+  };
+  const image = async () => parseImage((await body<{ image: string }>(req, MAX_IMAGE_CHARS + 200)).image);
   if (path === "sponsors" && method === "GET") return json(v);
 
+  // the button under a game: sponsor text, label, link, on/off
   const bm = /^sponsors\/([a-z0-9]{2,24})$/.exec(path);
   if (bm && method === "PUT") {
     const game = bm[1];
     if (!isGameId(game)) return fail(400, "bad_game");
-    const b = await body<{ on: boolean; label: string; url: string }>(req);
+    const b = await body<{ on: boolean; label: string; url: string; tag: string }>(req);
     const label = cleanLabel(b.label);
+    const tag = cleanLabel(b.tag, 30);
     const url = b.url ? cleanLink(b.url) : "";
     if (b.url && !url) return fail(400, "bad_url");
     if (b.on && (!label || !url)) return fail(400, "need_label_and_url");
-    v.buttons[game] = { on: !!b.on, label, url: url ?? "" };
-    await writeSponsors(db, v, now());
-    return json(v);
+    v.buttons[game] = { on: !!b.on, label, url: url ?? "", ...(tag ? { tag } : {}) };
+    return await save();
   }
 
-  const am = /^sponsors\/([a-z0-9]{2,24})\/back$/.exec(path);
+  // pictures for one game: card back ("back") or backdrop ("bg")
+  const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg)$/.exec(path);
   if (am) {
-    const game = am[1];
+    const [, game, kind] = am;
+    const key = kind === "back" ? game : `bg:${game}`;
+    const map = kind === "back" ? v.backs : v.bgs;
     if (method === "PUT") {
-      const b = await body<{ image: string }>(req, 700_000);
-      const img = parseImage(b.image);
+      const img = await image();
       if (!img) return fail(400, "bad_image");
-      await db
-        .prepare("INSERT INTO sponsor_art (game, mime, data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(game) DO UPDATE SET mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at")
-        .bind(game, img.mime, img.data, now())
-        .run();
-      v.backs[game] = now();
-      await writeSponsors(db, v, now());
-      return json(v);
+      await saveArt(db, key, img, now());
+      map[game] = now();
+      return await save();
     }
     if (method === "DELETE") {
-      await db.prepare("DELETE FROM sponsor_art WHERE game = ?").bind(game).run();
-      delete v.backs[game];
-      await writeSponsors(db, v, now());
-      return json(v);
+      await deleteArt(db, key);
+      delete map[game];
+      return await save();
+    }
+  }
+
+  // sponsor jigsaw pictures
+  if (path === "sponsors/jigsaw" && method === "POST") {
+    const raw = await body<{ image: string; title: string; url: string }>(req, MAX_IMAGE_CHARS + 600);
+    const img = parseImage(raw.image);
+    if (!img) return fail(400, "bad_image");
+    const title = cleanLabel(raw.title, 60);
+    if (!title) return fail(400, "need_title");
+    const url = raw.url ? cleanLink(raw.url) : "";
+    if (raw.url && !url) return fail(400, "bad_url");
+    if (v.jigsaw.length >= 40) return fail(400, "too_many");
+    const id = randomToken(6).toLowerCase().replace(/[^a-z0-9]/g, "").padEnd(6, "0").slice(0, 10);
+    await saveArt(db, `jig:${id}`, img, now());
+    v.jigsaw.push({ id, title, url: url ?? "", on: true, v: now() });
+    return await save();
+  }
+  const jm = /^sponsors\/jigsaw\/([a-z0-9]{6,16})$/.exec(path);
+  if (jm) {
+    const j = v.jigsaw.find((x) => x.id === jm[1]);
+    if (!j) return fail(404, "not_found");
+    if (method === "PATCH") {
+      const b = await body<{ title: string; url: string; on: boolean }>(req);
+      if (b.title !== undefined) {
+        const t = cleanLabel(b.title, 60);
+        if (!t) return fail(400, "need_title");
+        j.title = t;
+      }
+      if (b.url !== undefined) {
+        const u = b.url ? cleanLink(b.url) : "";
+        if (b.url && !u) return fail(400, "bad_url");
+        j.url = u ?? "";
+      }
+      if (typeof b.on === "boolean") j.on = b.on;
+      return await save();
+    }
+    if (method === "DELETE") {
+      await deleteArt(db, `jig:${j.id}`);
+      v.jigsaw = v.jigsaw.filter((x) => x !== j);
+      return await save();
     }
   }
   return fail(404, "not_found");

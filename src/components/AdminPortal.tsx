@@ -7,25 +7,7 @@ import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import s from "./admin.module.css";
 
-type Stats = {
-  players: number;
-  accounts: number;
-  banned: number;
-  plays: number;
-  playsToday: number;
-  plays7: number;
-  active1: number;
-  active7: number;
-  new7: number;
-  perGame: { game: string; plays: number; players: number }[];
-  perDay: { d: string; plays: number; players: number }[];
-  funnel: { page: string; kind: string; n: number }[];
-  byLocale: { locale: string; n: number }[];
-  byDevice: { device: string; n: number }[];
-  viewsPerDay: { d: string; n: number }[];
-  visitorsPerDay?: { d: string; n: number }[];
-  reminders: number;
-};
+
 
 const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch" };
 const PAGE_NAMES: Record<string, string> = { home: "Home page", me: "My games page" };
@@ -42,8 +24,8 @@ function DayChart({ title, sub, days, label }: { title: string; sub: string; day
           <span>{max}</span>
           <span>0</span>
         </div>
-        <div className={s.bars}>
-          {days.map((d) => (
+        <div className={s.bars} style={{ gridTemplateColumns: `repeat(${days.length}, 1fr)` }}>
+          {days.map((d, i) => (
             <div key={d.d} className={s.barCol} tabIndex={0}>
               <span className={s.tip}>
                 <b>{new Date(`${d.d}T12:00:00Z`).toLocaleDateString("en", { month: "short", day: "numeric" })}</b>
@@ -51,7 +33,8 @@ function DayChart({ title, sub, days, label }: { title: string; sub: string; day
                 {d.extra ? ` · ${d.extra}` : ""}
               </span>
               <span className={s.bar} style={{ height: `${(d.n / max) * 100}%` }} />
-              <span className={s.barLabel}>{Number(d.d.slice(8))}</span>
+              {/* long ranges: label every 7th day so the numbers don't collide */}
+              <span className={s.barLabel}>{days.length <= 31 || (days.length - 1 - i) % 7 === 0 ? Number(d.d.slice(8)) : ""}</span>
             </div>
           ))}
         </div>
@@ -60,14 +43,6 @@ function DayChart({ title, sub, days, label }: { title: string; sub: string; day
   );
 }
 
-function last14<T extends { d: string }>(rows: T[], make: (d: string, row?: T) => { d: string; n: number; extra?: string }) {
-  const out: { d: string; n: number; extra?: string }[] = [];
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-    out.push(make(d, rows.find((x) => x.d === d)));
-  }
-  return out;
-}
 
 function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] }) {
   const max = Math.max(1, ...rows.map((r) => r.n));
@@ -110,7 +85,24 @@ const SLOT_INFO: Record<string, [string, string]> = {
 type Tab = "overview" | "players" | "scores" | "ads" | "developers" | "sponsors" | "team";
 /** Which permission opens each tab (server/staff.ts checks the same on every request). */
 const TAB_PERM: Record<Tab, string> = { overview: "overview", players: "players", scores: "scores", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
-const TAB_ORDER: Tab[] = ["overview", "players", "scores", "developers", "ads", "sponsors", "team"];
+const TAB_ORDER: Tab[] = ["overview", "players", "scores", "sponsors", "ads", "developers", "team"];
+/** The sidebar: sections grouped by what you're there to do. */
+const NAV: { group: string; tabs: Tab[] }[] = [
+  { group: "Insights", tabs: ["overview"] },
+  { group: "Community", tabs: ["players", "scores"] },
+  { group: "Partners", tabs: ["sponsors", "ads", "developers"] },
+  { group: "Settings", tabs: ["team"] },
+];
+const TAB_INFO: Record<Tab, [string, string]> = {
+  overview: ["Analytics", "Visitors, players and games played, with countries and devices. Numbers you can show sponsors."],
+  players: ["Players", "Find a player, rename, ban or delete."],
+  scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
+  sponsors: ["Sponsors", "Sponsor buttons, backdrops, card backs and jigsaw puzzles, per game."],
+  ads: ["Ads", "AdSense switch, publisher ID and placements."],
+  developers: ["Developers", "Game submissions and the sites that embed our games."],
+  team: ["Team", "Who can use this portal, and what each person may do."],
+};
+const isTab = (x: string): x is Tab => (TAB_ORDER as string[]).includes(x);
 const PERM_INFO: Record<string, [string, string]> = {
   overview: ["Overview", "Visitors, plays and per-game numbers"],
   players: ["Players", "Find, rename, ban and delete players"],
@@ -135,7 +127,9 @@ export function AdminPortal() {
     api<{ role: string; perms: string[] }>("admin/me")
       .then((r) => {
         setMe({ role: r.role, perms: r.perms ?? [] });
-        const first = TAB_ORDER.find((t) => (r.perms ?? []).includes(TAB_PERM[t]));
+        const allowed = (t: Tab) => (r.perms ?? []).includes(TAB_PERM[t]);
+        const fromHash = location.hash.slice(1);
+        const first = isTab(fromHash) && allowed(fromHash) ? fromHash : TAB_ORDER.find(allowed);
         if (first) setTab(first);
         setAccess("ok");
       })
@@ -155,18 +149,38 @@ export function AdminPortal() {
       </div>
     );
 
+  const go = (t: Tab) => {
+    setTab(t);
+    history.replaceState(null, "", `#${t}`);
+    window.scrollTo({ top: 0 });
+  };
+  const groups = NAV.map((g) => ({ ...g, tabs: g.tabs.filter((t) => me?.perms.includes(TAB_PERM[t])) })).filter((g) => g.tabs.length);
+
   return (
-    <div className={s.wrap}>
-      <div className={s.head}>
-        <h1>Admin</h1>
-        <nav className={s.tabs} aria-label="Admin sections">
-          {TAB_ORDER.filter((t) => me?.perms.includes(TAB_PERM[t])).map((t) => (
-            <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>
-              {t[0].toUpperCase() + t.slice(1)}
-            </button>
+    <div className={s.shell}>
+      <aside className={s.side}>
+        <div className={s.sideHead}>
+          <b>Admin</b>
+          {me && <span className={s.roleTag}>{me.role}</span>}
+        </div>
+        <nav aria-label="Admin sections" className={s.nav}>
+          {groups.map((g) => (
+            <div key={g.group} className={s.navGroup}>
+              <span className={s.navLabel}>{g.group}</span>
+              {g.tabs.map((t) => (
+                <button key={t} type="button" aria-current={tab === t ? "page" : undefined} onClick={() => go(t)}>
+                  {TAB_INFO[t][0]}
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
-      </div>
+      </aside>
+      <div className={s.wrap}>
+      <header className={s.sectionHead}>
+        <h1>{TAB_INFO[tab][0]}</h1>
+        <p className={s.muted}>{TAB_INFO[tab][1]}</p>
+      </header>
       {tab === "overview" && <Overview />}
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
@@ -176,110 +190,303 @@ export function AdminPortal() {
       {tab === "team" && <TeamPanel />}
       {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
       {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
+      </div>
     </div>
   );
 }
 
 /* ---------------- Overview ---------------- */
 
-function Overview() {
-  const [st, setSt] = useState<Stats | null>(null);
-  useEffect(() => {
-    api<Stats>("admin/stats").then(setSt).catch(() => {});
-  }, []);
-  if (!st) return <p className={s.muted}>Loading…</p>;
+type Analytics = {
+  range: number;
+  since: string;
+  today: string;
+  month: string;
+  lastMonth: string;
+  monthsSince: string | null;
+  today_: { visitors: number; players: number; games: number };
+  totals: { views: number; starts: number; finishes: number; avgDailyVisitors: number };
+  perDay: { people: { d: string; visitors: number; players: number }[]; traffic: { d: string; views: number; starts: number; finishes: number }[] };
+  months: { month: string; visitors: number; players: number; returning: number }[];
+  countries: { month: string; country: string; n: number }[];
+  devices: { month: string; device: string; n: number }[];
+  byLocale: { locale: string; n: number }[];
+  byGame: { page: string; views: number; starts: number; finishes: number }[];
+  accounts: number;
+  newAccounts: number;
+  reminders: number;
+  embedLoads: number;
+};
 
-  const tiles: [string, number, string?][] = [
-    ["Players today", st.active1],
-    ["Players this week", st.active7],
-    ["Games played today", st.playsToday],
-    ["Games this week", st.plays7],
-    ["New players this week", st.new7],
-    ["All players", st.players, `${st.accounts} with accounts`],
-    ["All games played", st.plays],
-    ["Banned", st.banned],
-    ["Daily reminders on", st.reminders ?? 0],
+const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
+const countryName = (c: string) => (c === "XX" ? "Unknown" : c === "T1" ? "Tor network" : (regionNames?.of(c) ?? c));
+const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString("en", { month: "long", year: "numeric" });
+const pctOf = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
+/** Started per opened can pass 100% (people replay): show that as "×2.0" instead of "200%". */
+const shareOrTimes = (a: number, b: number) => (!b ? "–" : a > b ? `×${(a / b).toFixed(1)}` : pctOf(a, b));
+const n0 = (x: number | null | undefined) => (x ?? 0).toLocaleString("en", { maximumFractionDigits: 1 });
+
+/** One value per day for the last `n` days (missing days are 0). */
+function lastDays<T extends { d: string }>(n: number, rows: T[], make: (d: string, row?: T) => { d: string; n: number; extra?: string }) {
+  const out: { d: string; n: number; extra?: string }[] = [];
+  for (let i = n - 1; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    out.push(make(d, rows.find((x) => x.d === d)));
+  }
+  return out;
+}
+
+function Overview() {
+  const [range, setRange] = useState(30);
+  const [a, setA] = useState<Analytics | null>(null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    setA(null);
+    api<Analytics>(`admin/stats?range=${range}`).then(setA).catch(() => {});
+  }, [range]);
+
+  const rangeBar = (
+    <div className={s.pills} role="group" aria-label="Period">
+      {[7, 30, 90].map((r) => (
+        <button key={r} type="button" aria-pressed={range === r} onClick={() => setRange(r)}>
+          Last {r} days
+        </button>
+      ))}
+    </div>
+  );
+  if (!a)
+    return (
+      <>
+        {rangeBar}
+        <p className={s.muted}>Loading…</p>
+      </>
+    );
+
+  const thisM = a.months.find((m) => m.month === a.month) ?? { month: a.month, visitors: 0, players: 0, returning: 0 };
+  const lastM = a.months.find((m) => m.month === a.lastMonth);
+  const countries = a.countries.filter((c) => c.month === a.month);
+  const devices = a.devices.filter((c) => c.month === a.month);
+  const games = a.byGame.filter((g) => !PAGE_NAMES[g.page]);
+  const people = (d: string) => a.perDay.people.find((x) => x.d === d);
+  const traffic = (d: string) => a.perDay.traffic.find((x) => x.d === d);
+
+  const headline: [string, string, string][] = [
+    [`Unique visitors · ${monthName(a.month)}`, n0(thisM.visitors), lastM ? `${n0(lastM.visitors)} in ${monthName(a.lastMonth)}` : "Each browser counted once this month"],
+    [`Active players · ${monthName(a.month)}`, n0(thisM.players), `${pctOf(thisM.players, thisM.visitors)} of visitors started a game`],
+    [`Games played · last ${a.range} days`, n0(a.totals.starts), `${n0(a.totals.finishes)} finished (${pctOf(a.totals.finishes, a.totals.starts)})`],
+    [`Page views · last ${a.range} days`, n0(a.totals.views), `${n0(a.totals.avgDailyVisitors)} unique visitors a day on average`],
   ];
+  const secondary: [string, string, string?][] = [
+    ["Visitors today", n0(a.today_.visitors)],
+    ["Players today", n0(a.today_.players)],
+    ["Games today", n0(a.today_.games)],
+    ["Returning this month", n0(thisM.returning), `${pctOf(thisM.returning, thisM.visitors)} came back on another day`],
+    ["Registered accounts", n0(a.accounts), `${n0(a.newAccounts)} new in ${a.range} days`],
+    ["Daily reminders on", n0(a.reminders)],
+    [`Embedded plays · ${a.range} days`, n0(a.embedLoads), "Games loaded on other sites"],
+  ];
+
+  /** Plain-text summary for a sponsor email or deck. */
+  const report = () => {
+    const top = (rows: { label: string; n: number }[], total: number) =>
+      rows
+        .slice(0, 5)
+        .map((r) => `${r.label} ${pctOf(r.n, total)}`)
+        .join(", ");
+    return [
+      `GameLake audience · ${monthName(a.month)} (so far)`,
+      `Unique visitors: ${n0(thisM.visitors)}${lastM ? ` (${monthName(a.lastMonth)}: ${n0(lastM.visitors)})` : ""}`,
+      `Active players: ${n0(thisM.players)} (${pctOf(thisM.players, thisM.visitors)} of visitors)`,
+      `Returning visitors: ${pctOf(thisM.returning, thisM.visitors)}`,
+      `Last ${a.range} days: ${n0(a.totals.starts)} games played, ${n0(a.totals.views)} page views, ${n0(a.totals.avgDailyVisitors)} unique visitors a day`,
+      `Top countries: ${top(countries.map((c) => ({ label: countryName(c.country), n: c.n })), thisM.visitors)}`,
+      `Devices: ${top(devices.map((d) => ({ label: d.device || "unknown", n: d.n })), thisM.visitors)}`,
+      `Top games: ${games.slice(0, 5).map((g) => gameName(g.page)).join(", ")}`,
+      `Languages: English, Spanish, Portuguese, Turkish, French, German`,
+      `Measured on gamelake.com without cookies; each browser counted once per day and once per month; bots filtered.`,
+    ].join("\n");
+  };
+  const csv = () => {
+    const rows = [["date", "unique_visitors", "active_players", "page_views", "games_started", "games_finished"]];
+    for (const d of lastDays(a.range, [], (d) => ({ d, n: 0 }))) {
+      const p = people(d.d);
+      const t = traffic(d.d);
+      rows.push([d.d, String(p?.visitors ?? 0), String(p?.players ?? 0), String(t?.views ?? 0), String(t?.starts ?? 0), String(t?.finishes ?? 0)]);
+    }
+    const blob = new Blob([rows.map((r) => r.join(",")).join("\n")], { type: "text/csv" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `gamelake-analytics-${a.since}-to-${a.today}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
 
   return (
     <>
-      <div className={s.tiles}>
-        {tiles.map(([label, n, sub]) => (
+      {rangeBar}
+      <div className={s.tilesBig}>
+        {headline.map(([label, n, sub]) => (
           <div key={label} className={s.tile}>
             <span>{label}</span>
-            <b>{n.toLocaleString()}</b>
+            <b>{n}</b>
+            <small>{sub}</small>
+          </div>
+        ))}
+      </div>
+      <div className={s.tiles}>
+        {secondary.map(([label, n, sub]) => (
+          <div key={label} className={s.tile}>
+            <span>{label}</span>
+            <b>{n}</b>
             {sub && <small>{sub}</small>}
           </div>
         ))}
       </div>
 
-      <DayChart
-        title="Visitors per day"
-        sub="Unique visitors, last 14 days (UTC): a daily-changing anonymous id, no cookies, no stored IP. Hover a bar for page views (every page opened)."
-        label="visitors"
-        days={last14(st.visitorsPerDay ?? [], (d, r) => ({ d, n: r?.n ?? 0, extra: `${st.viewsPerDay.find((v) => v.d === d)?.n ?? 0} page views` }))}
-      />
-      <DayChart
-        title="Games finished per day"
-        sub="Last 14 days (UTC). Hover a bar for players that day."
-        label="games"
-        days={last14(st.perDay, (d, r) => ({ d, n: r?.plays ?? 0, extra: `${r?.players ?? 0} players` }))}
-      />
-
       <section className={s.card}>
-        <h2>Game funnel · last 7 days</h2>
-        <p className={s.muted}>Opened the page → tapped to play → finished a game. A low “played” share means the page doesn’t pull people in; a low “finished” share means the game loses them.</p>
-        {(() => {
-          const pages = Array.from(new Set(st.funnel.map((f) => f.page)));
-          const get = (p: string, k: string) => st.funnel.find((f) => f.page === p && f.kind === k)?.n ?? 0;
-          const rows = pages
-            .map((p) => ({ p, v: get(p, "view"), st: get(p, "start"), f: get(p, "finish") }))
-            .sort((a, b) => b.v - a.v);
-          if (!rows.length) return <p className={s.muted}>No visits recorded yet.</p>;
-          const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
-          return (
-            <div className={s.table}>
-              <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
-                <span>Page</span>
-                <span>Opened</span>
-                <span>Played</span>
-                <span>Finished</span>
-              </div>
-              {rows.map((r) => (
-                <div key={r.p} className={`${s.tr} ${s.funnelRow}`}>
-                  <b>{PAGE_NAMES[r.p] ?? gameName(r.p)}</b>
-                  <span>{r.v.toLocaleString()}</span>
-                  <span>
-                    {r.st.toLocaleString()} <small className={s.dim}>{PAGE_NAMES[r.p] ? "" : pct(r.st, r.v)}</small>
-                  </span>
-                  <span>
-                    {r.f.toLocaleString()} <small className={s.dim}>{PAGE_NAMES[r.p] ? "" : pct(r.f, r.st)}</small>
-                  </span>
-                </div>
-              ))}
-            </div>
-          );
-        })()}
+        <h2>Sponsor report</h2>
+        <p className={s.muted}>A ready summary of this month&apos;s audience to paste into an email or deck, and the daily numbers as a spreadsheet.</p>
+        <pre className={s.report}>{report()}</pre>
+        <div className={s.actions}>
+          <button
+            type="button"
+            className={s.btn}
+            onClick={() => {
+              void navigator.clipboard.writeText(report()).then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 1800);
+              });
+            }}
+          >
+            {copied ? "Copied" : "Copy summary"}
+          </button>
+          <button type="button" className={s.btnGhost} onClick={csv}>
+            Download daily CSV
+          </button>
+        </div>
       </section>
+
+      <DayChart
+        title="Unique visitors per day"
+        sub={`Last ${a.range} days (UTC). Hover a bar for active players and page views.`}
+        label="visitors"
+        days={lastDays(a.range, a.perDay.people, (d, r) => ({ d, n: r?.visitors ?? 0, extra: `${r?.players ?? 0} players · ${traffic(d)?.views ?? 0} page views` }))}
+      />
+      <DayChart
+        title="Games played per day"
+        sub={`Games started, last ${a.range} days (UTC). Hover a bar for games finished.`}
+        label="games"
+        days={lastDays(a.range, a.perDay.traffic, (d, r) => ({ d, n: r?.starts ?? 0, extra: `${r?.finishes ?? 0} finished` }))}
+      />
 
       <div className={s.split}>
         <section className={s.card}>
-          <h2>Languages · 7 days</h2>
-          {st.byLocale.length ? <HBars rows={st.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n }))} /> : <p className={s.muted}>No visits yet.</p>}
+          <h2>Countries · {monthName(a.month)}</h2>
+          <p className={s.muted}>Unique visitors by country, from Cloudflare&apos;s location of each visit (no IP addresses stored).</p>
+          {countries.length ? (
+            <HBars rows={countries.slice(0, 15).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} />
+          ) : (
+            <p className={s.muted}>No visits counted yet this month.</p>
+          )}
         </section>
-        <section className={s.card}>
-          <h2>Devices · 7 days</h2>
-          {st.byDevice.length ? <HBars rows={st.byDevice.map((r) => ({ label: r.device[0].toUpperCase() + r.device.slice(1), n: r.n }))} /> : <p className={s.muted}>No visits yet.</p>}
-        </section>
+        <div className={s.teamWrap}>
+          <section className={s.card}>
+            <h2>Devices · {monthName(a.month)}</h2>
+            {devices.length ? (
+              <HBars rows={devices.map((d) => ({ label: d.device ? d.device[0].toUpperCase() + d.device.slice(1) : "Unknown", n: d.n, sub: pctOf(d.n, thisM.visitors) }))} />
+            ) : (
+              <p className={s.muted}>No visits counted yet this month.</p>
+            )}
+          </section>
+          <section className={s.card}>
+            <h2>Languages · {a.range} days</h2>
+            {a.byLocale.length ? (
+              <HBars rows={a.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n, sub: "page views" }))} />
+            ) : (
+              <p className={s.muted}>No visits yet.</p>
+            )}
+          </section>
+        </div>
       </div>
 
       <section className={s.card}>
-        <h2>Most played this week</h2>
-        {st.perGame.length ? (
-          <HBars rows={st.perGame.map((g) => ({ label: gameName(g.game), n: g.plays, sub: `${g.players} players` }))} />
+        <h2>Games · last {a.range} days</h2>
+        <p className={s.muted}>Page opened → game started → game finished. A low “started” share means the page doesn&apos;t pull people in; a low “finished” share means the game loses them.</p>
+        {games.length ? (
+          <div className={s.table}>
+            <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
+              <span>Game</span>
+              <span>Opened</span>
+              <span>Started</span>
+              <span>Finished</span>
+            </div>
+            {games.map((r) => (
+              <div key={r.page} className={`${s.tr} ${s.funnelRow}`}>
+                <b>{gameName(r.page)}</b>
+                <span>{n0(r.views)}</span>
+                <span>
+                  {n0(r.starts)} <small className={s.dim}>{shareOrTimes(r.starts, r.views)}</small>
+                </span>
+                <span>
+                  {n0(r.finishes)} <small className={s.dim}>{shareOrTimes(r.finishes, r.starts)}</small>
+                </span>
+              </div>
+            ))}
+          </div>
         ) : (
-          <p className={s.muted}>No games played this week yet.</p>
+          <p className={s.muted}>No games played in this period yet.</p>
         )}
+      </section>
+
+      <section className={s.card}>
+        <h2>Month by month</h2>
+        <p className={s.muted}>
+          True unique visitors per calendar month{a.monthsSince ? `, counted since ${new Date(`${a.monthsSince}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}` : ""}.
+        </p>
+        {a.months.length ? (
+          <div className={s.table}>
+            <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
+              <span>Month</span>
+              <span>Unique visitors</span>
+              <span>Active players</span>
+              <span>Returning</span>
+            </div>
+            {a.months.map((m) => (
+              <div key={m.month} className={`${s.tr} ${s.funnelRow}`}>
+                <b>{monthName(m.month)}</b>
+                <span>{n0(m.visitors)}</span>
+                <span>
+                  {n0(m.players)} <small className={s.dim}>{pctOf(m.players, m.visitors)}</small>
+                </span>
+                <span>
+                  {n0(m.returning)} <small className={s.dim}>{pctOf(m.returning, m.visitors)}</small>
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className={s.muted}>Nothing counted yet.</p>
+        )}
+      </section>
+
+      <section className={s.card}>
+        <h2>How these are counted</h2>
+        <ul className={s.defs}>
+          <li>
+            <b>Unique visitor</b>: one browser on one device. Counted once per day and once per calendar month with an anonymous id (a hash of the connection that changes every day and
+            every month and can&apos;t be traced back). No cookies, no IP addresses stored.
+          </li>
+          <li>
+            <b>Active player</b>: a unique visitor who started at least one game. Guest accounts don&apos;t count, so one person on two devices isn&apos;t two players twice over.
+          </li>
+          <li>
+            <b>Games played</b>: games started (and finished) on gamelake.com. Online games count once per player.
+          </li>
+          <li>
+            <b>Returning</b>: a visitor this month who came on two or more different days.
+          </li>
+          <li>Bots and crawlers are left out. Games embedded on other sites are counted separately (Embedded plays).</li>
+        </ul>
       </section>
     </>
   );
@@ -980,7 +1187,7 @@ function TeamPanel() {
   return (
     <div className={s.teamWrap}>
       <section className={s.card}>
-        <h3>Team</h3>
+        <h3>Members</h3>
         <p className={s.muted}>
           Owners: <b>{info.owners.join(", ") || "none"}</b> (full access, set in the ADMIN_USERNAMES setting).
         </p>
@@ -1099,16 +1306,24 @@ function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; 
 
 /* ---------------- Sponsors: card backs and buttons ---------------- */
 
-type SponsorState = { buttons: Record<string, { on: boolean; label: string; url: string }>; backs: Record<string, number> };
+type SponsorJigsawRow = { id: string; title: string; url: string; on: boolean; v: number };
+type SponsorState = {
+  buttons: Record<string, { on: boolean; label: string; url: string; tag?: string }>;
+  backs: Record<string, number>;
+  bgs: Record<string, number>;
+  jigsaw: SponsorJigsawRow[];
+};
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",
   need_label_and_url: "A button that's on needs a label and a link.",
   bad_image: "Use a PNG, JPG or WebP picture.",
+  need_title: "Give the picture a caption (the sponsor's name works).",
+  too_many: "That's the limit of 40 sponsor puzzles. Remove one first.",
 };
 const sponsorError = (x: unknown) => (x instanceof ApiError && SPONSOR_ERRORS[x.code]) || "Couldn't save.";
 
-/** Crop a picture to a card's shape (5:7) and shrink it, so every card back looks right and loads fast. */
-async function toCardBack(file: File): Promise<string> {
+/** Crop a picture to W×H (cover) and shrink it, so it looks right in place and loads fast. */
+async function fitPicture(file: File, W: number, H: number): Promise<string> {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise<HTMLImageElement>((ok, no) => {
@@ -1117,8 +1332,6 @@ async function toCardBack(file: File): Promise<string> {
       i.onerror = no;
       i.src = url;
     });
-    const W = 360;
-    const H = 504;
     const c = document.createElement("canvas");
     c.width = W;
     c.height = H;
@@ -1146,10 +1359,12 @@ function SponsorsPanel() {
   if (!v) return <p className={s.muted}>Loading…</p>;
   const list = games.filter((g) => !filter || g.name.en.toLowerCase().includes(filter.toLowerCase()));
   return (
+    <div className={s.teamWrap}>
+    <SponsorJigsaw v={v} onSaved={setV} />
     <div className={s.card}>
-      <h3>Sponsors</h3>
+      <h3>Sponsors per game</h3>
       <p className={s.muted}>
-        Per game: a sponsor button under the game, and for card games a sponsor picture on the card backs. Shown on gamelake.com only (games embedded on other sites
+        Per game: a sponsor button under the game, a backdrop picture behind the board, and for card games a sponsor picture on the card backs. Shown on gamelake.com only (games embedded on other sites
         keep the normal look). Changes reach players within a minute.
       </p>
       <div className={s.toolbar}>
@@ -1164,7 +1379,8 @@ function SponsorsPanel() {
               <div className={s.teamHead}>
                 <span>
                   <b>{g.name.en}</b>{" "}
-                  {b?.on && <span className={s.roleTag}>Button on</span>} {isCards && v.backs[g.id] ? <span className={s.roleTag}>Card back</span> : null}
+                  {b?.on && <span className={s.roleTag}>Button on</span>} {v.bgs[g.id] ? <span className={s.roleTag}>Backdrop</span> : null}{" "}
+                  {isCards && v.backs[g.id] ? <span className={s.roleTag}>Card back</span> : null}
                 </span>
                 <button type="button" className={s.btnGhost} onClick={() => setOpen(open === g.id ? null : g.id)}>
                   {open === g.id ? "Close" : "Edit"}
@@ -1176,6 +1392,7 @@ function SponsorsPanel() {
         })}
       </ul>
     </div>
+    </div>
   );
 }
 
@@ -1183,13 +1400,14 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
   const cur = v.buttons[gameId] ?? { on: false, label: "", url: "" };
   const [on, setOn] = useState(cur.on);
   const [label, setLabel] = useState(cur.label);
+  const [tag, setTag] = useState(cur.tag ?? "");
   const [url, setUrl] = useState(cur.url);
   const [pic, setPic] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   const saveButton = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}`, { method: "PUT", body: { on, label, url } }));
+      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}`, { method: "PUT", body: { on, label, url, tag } }));
       setMsg("Saved.");
     } catch (x) {
       setMsg(sponsorError(x));
@@ -1225,6 +1443,11 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
           </span>
         </label>
         <label className={s.field}>
+          Small text above the label (up to 30 characters, optional)
+          <input value={tag} maxLength={30} onChange={(e) => setTag(e.target.value)} placeholder="Sponsored by" />
+          <small className={s.muted}>Shown as typed, in every language. Left empty, it says &quot;Sponsored&quot; in the page&apos;s language.</small>
+        </label>
+        <label className={s.field}>
           Button label (up to 40 characters)
           <input value={label} maxLength={40} onChange={(e) => setLabel(e.target.value)} placeholder="Visit our sponsor" />
         </label>
@@ -1238,6 +1461,15 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
           </button>
         </div>
       </form>
+      <PicturePart
+        title="Backdrop behind the board"
+        hint="Replaces the painted lake behind the game (players with the Classic look switched on keep it plain). A wide picture works best; the middle is mostly covered by the board, so keep logos near the edges."
+        w={1600}
+        h={1000}
+        current={v.bgs[gameId] ? `/api/sponsor-art/bg:${gameId}?v=${v.bgs[gameId]}` : null}
+        path={`admin/sponsors/${gameId}/bg`}
+        onSaved={onSaved}
+      />
       {cards && (
         <div className={s.teamEdit}>
           <b>Card back</b>
@@ -1253,7 +1485,7 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
                 aria-label="Choose a card back picture"
                 onChange={async (e) => {
                   const f = e.target.files?.[0];
-                  if (f) setPic(await toCardBack(f).catch(() => null));
+                  if (f) setPic(await fitPicture(f, 360, 504).catch(() => null));
                 }}
               />
               <small className={s.muted}>Cropped to card shape (5:7). A simple logo on a plain background reads best on small cards.</small>
@@ -1273,5 +1505,170 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
       )}
       {msg && <p className={s.msg}>{msg}</p>}
     </div>
+  );
+}
+
+/** Upload / replace / remove one sponsor picture (backdrop). */
+function PicturePart({ title, hint, w, h, current, path, onSaved }: { title: string; hint: string; w: number; h: number; current: string | null; path: string; onSaved: (v: SponsorState) => void }) {
+  const [pic, setPic] = useState<string | null>(null);
+  const [msg, setMsg] = useState("");
+  const upload = async () => {
+    if (!pic) return;
+    try {
+      onSaved(await api<SponsorState>(path, { method: "PUT", body: { image: pic } }));
+      setPic(null);
+      setMsg("Saved.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const remove = async () => {
+    try {
+      onSaved(await api<SponsorState>(path, { method: "DELETE" }));
+      setMsg("Removed.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  return (
+    <div className={s.teamEdit}>
+      <b>{title}</b>
+      <div className={s.backRow}>
+        {(pic || current) && (
+          // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
+          <img className={s.widePreview} src={pic ?? current!} alt={title} width={160} height={Math.round((160 * h) / w)} />
+        )}
+        <div className={s.teamEdit}>
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            aria-label={`Choose a picture: ${title}`}
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (f) setPic(await fitPicture(f, w, h).catch(() => null));
+            }}
+          />
+          <small className={s.muted}>{hint}</small>
+          <div className={s.actions}>
+            <button type="button" className={s.btn} onClick={upload} disabled={!pic}>
+              Use this picture
+            </button>
+            {current ? (
+              <button type="button" className={s.btnDanger} onClick={remove}>
+                Remove
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
+      {msg && <p className={s.msg}>{msg}</p>}
+    </div>
+  );
+}
+
+/** Sponsor jigsaw puzzles: shown first in Jigsaw's picture picker and mixed into new puzzles (gamelake.com only). */
+function SponsorJigsaw({ v, onSaved }: { v: SponsorState; onSaved: (v: SponsorState) => void }) {
+  const [pic, setPic] = useState<string | null>(null);
+  const [title, setTitle] = useState("");
+  const [url, setUrl] = useState("");
+  const [msg, setMsg] = useState("");
+  const add = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!pic) return setMsg("Choose a picture first.");
+    try {
+      onSaved(await api<SponsorState>("admin/sponsors/jigsaw", { method: "POST", body: { image: pic, title, url } }));
+      setPic(null);
+      setTitle("");
+      setUrl("");
+      setMsg("Added. It's in Jigsaw's picture list within a minute.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const patch = async (id: string, b: Partial<SponsorJigsawRow>) => {
+    try {
+      onSaved(await api<SponsorState>(`admin/sponsors/jigsaw/${id}`, { method: "PATCH", body: b }));
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const remove = async (id: string) => {
+    if (!confirm("Remove this sponsor puzzle?")) return;
+    try {
+      onSaved(await api<SponsorState>(`admin/sponsors/jigsaw/${id}`, { method: "DELETE" }));
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  return (
+    <section className={s.card}>
+      <h3>Jigsaw: sponsor puzzles</h3>
+      <p className={s.muted}>
+        Sponsor pictures with their branding become puzzles: listed first in Jigsaw&apos;s picture picker (with a lime ring) and mixed into new random puzzles. While one is being
+        solved, its caption shows under the board, linked to the sponsor. Pictures are cropped to 4:3.
+      </p>
+      {v.jigsaw.length > 0 && (
+        <ul className={s.teamList}>
+          {v.jigsaw.map((j) => (
+            <li key={j.id} className={s.teamRow}>
+              <div className={s.teamHead}>
+                <span className={s.backRow}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- admin preview */}
+                  <img className={s.thumbPreview} src={`/api/sponsor-art/jig:${j.id}?v=${j.v}`} alt={j.title} width={80} height={60} />
+                  <span>
+                    <b>{j.title}</b>
+                    <br />
+                    <small className={s.muted}>{j.url || "no link"}</small>
+                  </span>
+                </span>
+                <span className={s.actions}>
+                  <label className={s.slotOn}>
+                    <input type="checkbox" checked={j.on} onChange={(e) => patch(j.id, { on: e.target.checked })} />
+                    <span>
+                      <b>Shown</b>
+                    </span>
+                  </label>
+                  <button type="button" className={s.btnDanger} onClick={() => remove(j.id)}>
+                    Remove
+                  </button>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form onSubmit={add} className={s.teamEdit}>
+        <b>Add a sponsor puzzle</b>
+        <div className={s.backRow}>
+          {pic && (
+            // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
+            <img className={s.widePreview} src={pic} alt="New sponsor puzzle" width={160} height={120} />
+          )}
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            aria-label="Choose a sponsor puzzle picture"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (f) setPic(await fitPicture(f, 1024, 768).catch(() => null));
+            }}
+          />
+        </div>
+        <label className={s.field}>
+          Caption (shown to players, e.g. the sponsor&apos;s name)
+          <input value={title} maxLength={60} onChange={(e) => setTitle(e.target.value)} required />
+        </label>
+        <label className={s.field}>
+          Link (optional)
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" inputMode="url" />
+        </label>
+        <div className={s.actions}>
+          <button type="submit" className={s.btn}>
+            Add puzzle
+          </button>
+        </div>
+      </form>
+      {msg && <p className={s.msg}>{msg}</p>}
+    </section>
   );
 }

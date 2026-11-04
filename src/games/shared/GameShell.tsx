@@ -1,6 +1,7 @@
 "use client";
 
 import { TeachButton, type TeachControl } from "./TeachButton";
+import { useSponsorBackdrop } from "./SponsorContext";
 import {
   useEffect,
   useRef,
@@ -88,6 +89,8 @@ type Props = {
 /** The frame every GameLake game shares: modes, stats, Hop, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
+  // a sponsor's picture behind the board, when one is set for this game (gamelake.com only)
+  const backdrop = useSponsorBackdrop();
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -233,7 +236,7 @@ export function GameShell(p: Props) {
         ) : (
           <div
             className={`${ms.water} ${ms.scene}`}
-            style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
+            style={{ "--scene": backdrop ? `url(${backdrop})` : `url(/scenes/${p.scene}.webp)` } as CSSProperties}
             aria-hidden="true"
           >
             <span className={ms.waves} />

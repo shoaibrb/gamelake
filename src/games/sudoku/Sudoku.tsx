@@ -1,5 +1,6 @@
 "use client";
 
+import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
@@ -136,6 +137,7 @@ const EMPTY: Grid = new Array(81).fill(0);
 
 export function Sudoku({ locale }: { locale: Locale }) {
   const t = suStrings[locale];
+  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -920,7 +922,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
       >
         <div
           className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": "url(/scenes/sudoku.webp)" } as CSSProperties}
+          style={{ "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/sudoku.webp)" } as CSSProperties}
           aria-hidden="true"
         >
           <span className={ms.caustics} />

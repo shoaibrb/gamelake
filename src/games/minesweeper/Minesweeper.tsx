@@ -1,5 +1,6 @@
 "use client";
 
+import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
@@ -120,6 +121,7 @@ type EndInfo = {
 
 export function Minesweeper({ locale }: { locale: Locale }) {
   const t = msStrings[locale];
+  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setModeState] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -943,7 +945,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             <div
               className={`${s.water} ${s.scene}`}
               style={
-                { "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties
+                { "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/minesweeper.webp)" } as CSSProperties
               }
               aria-hidden="true"
             >

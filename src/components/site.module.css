@@ -573,6 +573,11 @@
 .gameTitle {
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 800;
+  line-height: 1.15;
+}
+/* the line under a game's title (category · blurb) needs air between it and the title */
+.titleBlock .titleRow + .muted {
+  margin-top: 8px;
 }
 .panel {
   background: var(--surface-raised);
@@ -609,13 +614,35 @@
   border-top: 1px solid var(--line);
 }
 .faq summary {
-  padding: 14px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 0;
   font-weight: 700;
+  line-height: 1.4;
   cursor: pointer;
-  list-style-position: outside;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+/* our own arrow, inside the panel: points right, turns down when open */
+.faq summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-right: 2.5px solid var(--splash-text);
+  border-bottom: 2.5px solid var(--splash-text);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.faq[open] summary::before {
+  transform: rotate(45deg);
 }
 .faq p {
-  margin: 0 0 14px;
+  margin: 0 0 16px 20px;
   color: var(--ink-muted);
   line-height: 1.55;
 }

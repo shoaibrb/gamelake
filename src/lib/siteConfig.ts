@@ -2,30 +2,41 @@
 
 import { useEffect, useState } from "react";
 
-/** What /api/config tells the site (cached a minute at the edge). Sponsors per game id. */
-export type SiteSponsors = Record<string, { back?: string; button?: { label: string; url: string } }>;
-type SiteConfig = { sponsors: SiteSponsors };
+/** Sponsor settings from /api/config (cached a minute at the edge); see server/sponsors.ts. */
+export type GameSponsor = { back?: string; bg?: string; button?: { label: string; url: string; tag?: string } };
+export type SponsorJigsawPic = { id: string; title: string; url: string; src: string };
+type SiteConfig = { games: Record<string, GameSponsor>; jigsaw: SponsorJigsawPic[] };
 
+const EMPTY: SiteConfig = { games: {}, jigsaw: [] };
 let pending: Promise<SiteConfig> | null = null;
 function load(): Promise<SiteConfig> {
   if (!pending)
     pending = fetch("/api/config")
-      .then((r) => (r.ok ? r.json() : { sponsors: {} }))
-      .then((j: Partial<SiteConfig>) => ({ sponsors: j.sponsors ?? {} }))
-      .catch(() => ({ sponsors: {} }));
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((j: { sponsors?: Partial<SiteConfig> }) => ({ games: j.sponsors?.games ?? {}, jigsaw: j.sponsors?.jigsaw ?? [] }))
+      .catch(() => EMPTY);
   return pending;
 }
 
-/** This game's sponsor settings, once loaded (undefined until then or when there are none). */
-export function useGameSponsor(gameId: string | null) {
-  const [v, setV] = useState<SiteSponsors[string] | undefined>(undefined);
+function useConfig(on: boolean): SiteConfig | null {
+  const [c, setC] = useState<SiteConfig | null>(null);
   useEffect(() => {
-    if (!gameId) return;
+    if (!on) return;
     let live = true;
-    load().then((c) => live && setV(c.sponsors[gameId]));
+    load().then((x) => live && setC(x));
     return () => {
       live = false;
     };
-  }, [gameId]);
-  return v;
+  }, [on]);
+  return c;
+}
+
+/** This game's sponsor settings, once loaded (undefined until then or when there are none). */
+export function useGameSponsor(gameId: string | null): GameSponsor | undefined {
+  return useConfig(!!gameId)?.games[gameId ?? ""];
+}
+
+/** Sponsor pictures for Jigsaw (empty until loaded, or when `on` is false, e.g. in embeds). */
+export function useSponsorJigsaw(on: boolean): SponsorJigsawPic[] {
+  return useConfig(on)?.jigsaw ?? [];
 }

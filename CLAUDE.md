@@ -47,7 +47,15 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
-to `permFor`. Sponsors (`server/sponsors.ts`): per-game button and card-back image, public via `/api/config`, shown on
-gamelake.com only (not in embeds). Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
+to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
+Sponsors (`server/sponsors.ts`, public via `/api/config`, gamelake.com only, never in embeds): per game a button
+(own small text, label, link), a backdrop picture behind the board (GameShell/`useSponsorBackdrop`), card backs for
+card games (CardBoard/`useSponsorBack`); plus sponsor jigsaw pictures. Pictures live in D1 `sponsor_art`, served from
+`/api/sponsor-art/<key>?v=`. Embeds (`/embed/<id>/` and their options) are for other sites: don't change them
 without asking.
 
+## Analytics
+`server/analytics.ts`: `/api/event` writes daily totals by page/kind/locale/device/country (`traffic`) and anonymous
+daily and monthly visitor ids (`visitor_days`, `visitor_months`; salts in `server/visitors.ts`). No cookies, no stored
+IPs (country comes from Cloudflare per request). "Active player" = visitor who started a game. Don't count people from
+the `users` table (guests duplicate across devices).

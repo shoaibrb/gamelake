@@ -123,3 +123,23 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* sponsor pictures in the picker: a lime ring so they stand out */
+.thumbSponsor {
+  box-shadow: inset 0 0 0 3px var(--splash);
+}
+.thumbSponsor img {
+  padding: 3px;
+  border-radius: 12px;
+}
+/* who the sponsor picture is from, under the board */
+.sponsorCredit {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.sponsorCredit a {
+  color: var(--splash-text);
+}
