@@ -783,7 +783,7 @@ export function Chess({ locale }: { locale: Locale }) {
             </div>
           </div>
         {bar(bottom)}
-        <div ref={movesBox} className={s.moves} aria-label={ui.moves}>
+        <div ref={movesBox} className={`${s.moves} ${sans.length ? "" : s.movesEmpty}`} aria-label={ui.moves}>
             {sans.length === 0 ? (
               <span className={s.noMoves}>{ui.moves}</span>
             ) : (
