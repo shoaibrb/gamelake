@@ -36,13 +36,163 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
 };
 
 /** Board controls and labels. */
-export const chessUi: Record<Locale, { flip: string; moves: string; you: string; evalBar: (v: string) => string }> = {
-  en: { you: "You", flip: "Flip board", moves: "Moves", evalBar: (v) => `Position: ${v} (plus is good for white)` },
-  es: { you: "Tú", flip: "Girar tablero", moves: "Jugadas", evalBar: (v) => `Posición: ${v} (más es bueno para las blancas)` },
-  pt: { you: "Você", flip: "Virar tabuleiro", moves: "Lances", evalBar: (v) => `Posição: ${v} (mais é bom para as brancas)` },
-  tr: { you: "Sen", flip: "Tahtayı çevir", moves: "Hamleler", evalBar: (v) => `Konum: ${v} (artı beyaz için iyi)` },
-  fr: { you: "Vous", flip: "Retourner", moves: "Coups", evalBar: (v) => `Position : ${v} (plus est bon pour les blancs)` },
-  de: { you: "Du", flip: "Brett drehen", moves: "Züge", evalBar: (v) => `Stellung: ${v} (plus ist gut für Weiß)` },
+export type ChessUi = {
+  you: string;
+  flip: string;
+  moves: string;
+  evalBar: (v: string) => string;
+  offerDraw: string;
+  drawOffered: string;
+  resign: string;
+  sure: string;
+  accept: string;
+  decline: string;
+  drawOfferFrom: (name: string) => string;
+  hopAccepts: string;
+  hopDeclines: string;
+  hopTooEarly: string;
+  youResigned: string;
+  resigned: (name: string) => string;
+  drawAgreed: string;
+  youOutOfTime: string;
+  outOfTime: (name: string) => string;
+  wins: (name: string) => string;
+  noClock: string;
+  clock: (min: number, inc: number) => string;
+  review: string;
+  reviewing: (pct: number) => string;
+  accuracy: string;
+  kinds: { best: string; good: string; inaccuracy: string; mistake: string; blunder: string };
+  said: { best: (m: string) => string; good: (m: string) => string; inaccuracy: (m: string) => string; mistake: (m: string) => string; blunder: (m: string) => string };
+  better: (m: string) => string;
+  first: string;
+  prev: string;
+  next: string;
+  last: string;
+  done: string;
+};
+
+export const chessUi: Record<Locale, ChessUi> = {
+  en: {
+    you: "You", flip: "Flip board", moves: "Moves", evalBar: (v) => `Position: ${v} (plus is good for white)`,
+    offerDraw: "Offer draw", drawOffered: "Draw offered", resign: "Resign", sure: "Sure? Tap again", accept: "Accept", decline: "Decline",
+    drawOfferFrom: (n) => `${n} offers a draw`,
+    hopAccepts: "A draw? Sure, let's shake on it!", hopDeclines: "No thanks, I still think I can win!", hopTooEarly: "A draw already? We've hardly started. Let's play on!",
+    youResigned: "You resigned", resigned: (n) => `${n} resigned`, drawAgreed: "Draw agreed",
+    youOutOfTime: "You ran out of time", outOfTime: (n) => `${n} ran out of time`, wins: (n) => `${n} wins!`,
+    noClock: "No clock", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Game review", reviewing: (p) => `Hops is looking at your game… ${p}%`, accuracy: "Accuracy",
+    kinds: { best: "Best", good: "Good", inaccuracy: "Inaccuracy", mistake: "Mistake", blunder: "Blunder" },
+    said: {
+      best: (m) => `${m} was the best move!`,
+      good: (m) => `${m} was a good move.`,
+      inaccuracy: (m) => `${m} was a little inaccurate.`,
+      mistake: (m) => `${m} was a mistake.`,
+      blunder: (m) => `${m} was a blunder!`,
+    },
+    better: (m) => `Better was ${m}.`,
+    first: "First move", prev: "Previous move", next: "Next move", last: "Last move", done: "Done",
+  },
+  es: {
+    you: "Tú", flip: "Girar tablero", moves: "Jugadas", evalBar: (v) => `Posición: ${v} (más es bueno para las blancas)`,
+    offerDraw: "Ofrecer tablas", drawOffered: "Tablas ofrecidas", resign: "Rendirse", sure: "¿Seguro? Toca otra vez", accept: "Aceptar", decline: "Rechazar",
+    drawOfferFrom: (n) => `Oferta de tablas: ${n}`,
+    hopAccepts: "¿Tablas? ¡Claro, choquemos la mano!", hopDeclines: "No, gracias, ¡todavía creo que puedo ganar!", hopTooEarly: "¿Tablas ya? Si apenas empezamos. ¡Sigamos jugando!",
+    youResigned: "Te rendiste", resigned: (n) => `Rendición: ${n}`, drawAgreed: "Tablas de mutuo acuerdo",
+    youOutOfTime: "Se te acabó el tiempo", outOfTime: (n) => `Sin tiempo: ${n}`, wins: (n) => `¡Victoria: ${n}!`,
+    noClock: "Sin reloj", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Revisar partida", reviewing: (p) => `Hops está revisando tu partida… ${p}%`, accuracy: "Precisión",
+    kinds: { best: "Mejor", good: "Buena", inaccuracy: "Imprecisión", mistake: "Error", blunder: "Error grave" },
+    said: {
+      best: (m) => `¡${m} fue la mejor jugada!`,
+      good: (m) => `${m} fue una buena jugada.`,
+      inaccuracy: (m) => `${m} fue un poco imprecisa.`,
+      mistake: (m) => `${m} fue un error.`,
+      blunder: (m) => `¡${m} fue un error grave!`,
+    },
+    better: (m) => `Era mejor ${m}.`,
+    first: "Primera jugada", prev: "Jugada anterior", next: "Jugada siguiente", last: "Última jugada", done: "Listo",
+  },
+  pt: {
+    you: "Você", flip: "Virar tabuleiro", moves: "Lances", evalBar: (v) => `Posição: ${v} (mais é bom para as brancas)`,
+    offerDraw: "Propor empate", drawOffered: "Empate proposto", resign: "Desistir", sure: "Certeza? Toque de novo", accept: "Aceitar", decline: "Recusar",
+    drawOfferFrom: (n) => `Proposta de empate: ${n}`,
+    hopAccepts: "Empate? Claro, vamos apertar as mãos!", hopDeclines: "Não, obrigado, ainda acho que posso ganhar!", hopTooEarly: "Empate já? Mal começamos. Vamos continuar!",
+    youResigned: "Você desistiu", resigned: (n) => `Desistência: ${n}`, drawAgreed: "Empate combinado",
+    youOutOfTime: "Seu tempo acabou", outOfTime: (n) => `Tempo esgotado: ${n}`, wins: (n) => `Vitória: ${n}!`,
+    noClock: "Sem relógio", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Revisar partida", reviewing: (p) => `Hops está revisando sua partida… ${p}%`, accuracy: "Precisão",
+    kinds: { best: "Melhor", good: "Bom", inaccuracy: "Imprecisão", mistake: "Erro", blunder: "Erro grave" },
+    said: {
+      best: (m) => `${m} foi o melhor lance!`,
+      good: (m) => `${m} foi um bom lance.`,
+      inaccuracy: (m) => `${m} foi um pouco impreciso.`,
+      mistake: (m) => `${m} foi um erro.`,
+      blunder: (m) => `${m} foi um erro grave!`,
+    },
+    better: (m) => `Melhor era ${m}.`,
+    first: "Primeiro lance", prev: "Lance anterior", next: "Próximo lance", last: "Último lance", done: "Pronto",
+  },
+  tr: {
+    you: "Sen", flip: "Tahtayı çevir", moves: "Hamleler", evalBar: (v) => `Konum: ${v} (artı beyaz için iyi)`,
+    offerDraw: "Beraberlik teklif et", drawOffered: "Beraberlik teklif edildi", resign: "Terk et", sure: "Emin misin? Tekrar dokun", accept: "Kabul et", decline: "Reddet",
+    drawOfferFrom: (n) => `${n} beraberlik teklif ediyor`,
+    hopAccepts: "Beraberlik mi? Olur, el sıkışalım!", hopDeclines: "Yok, sağ ol, hâlâ kazanabileceğimi düşünüyorum!", hopTooEarly: "Şimdiden beraberlik mi? Daha yeni başladık. Oynamaya devam!",
+    youResigned: "Oyunu terk ettin", resigned: (n) => `${n} oyunu terk etti`, drawAgreed: "Anlaşmalı beraberlik",
+    youOutOfTime: "Süren bitti", outOfTime: (n) => `${n} için süre bitti`, wins: (n) => `${n} kazandı!`,
+    noClock: "Saat yok", clock: (m, i) => (i ? `${m} + ${i}` : `${m} dk`),
+    review: "Oyun analizi", reviewing: (p) => `Hops oyununa bakıyor… %${p}`, accuracy: "İsabet",
+    kinds: { best: "En iyi", good: "İyi", inaccuracy: "Kusur", mistake: "Hata", blunder: "Büyük hata" },
+    said: {
+      best: (m) => `${m} en iyi hamleydi!`,
+      good: (m) => `${m} iyi bir hamleydi.`,
+      inaccuracy: (m) => `${m} biraz kusurluydu.`,
+      mistake: (m) => `${m} bir hataydı.`,
+      blunder: (m) => `${m} büyük bir hataydı!`,
+    },
+    better: (m) => `${m} daha iyiydi.`,
+    first: "İlk hamle", prev: "Önceki hamle", next: "Sonraki hamle", last: "Son hamle", done: "Tamam",
+  },
+  fr: {
+    you: "Vous", flip: "Retourner", moves: "Coups", evalBar: (v) => `Position : ${v} (plus est bon pour les blancs)`,
+    offerDraw: "Proposer nulle", drawOffered: "Nulle proposée", resign: "Abandonner", sure: "Sûr ? Touchez encore", accept: "Accepter", decline: "Refuser",
+    drawOfferFrom: (n) => `Proposition de nulle : ${n}`,
+    hopAccepts: "Nulle ? D'accord, serrons-nous la main !", hopDeclines: "Non merci, je pense encore pouvoir gagner !", hopTooEarly: "Déjà nulle ? On vient à peine de commencer. On continue !",
+    youResigned: "Vous avez abandonné", resigned: (n) => `Abandon : ${n}`, drawAgreed: "Nulle par accord mutuel",
+    youOutOfTime: "Votre temps est écoulé", outOfTime: (n) => `Temps écoulé : ${n}`, wins: (n) => `Victoire : ${n} !`,
+    noClock: "Sans pendule", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Analyse de la partie", reviewing: (p) => `Hops regarde votre partie… ${p} %`, accuracy: "Précision",
+    kinds: { best: "Meilleur", good: "Bon", inaccuracy: "Imprécision", mistake: "Erreur", blunder: "Gaffe" },
+    said: {
+      best: (m) => `${m} était le meilleur coup !`,
+      good: (m) => `${m} était un bon coup.`,
+      inaccuracy: (m) => `${m} était un peu imprécis.`,
+      mistake: (m) => `${m} était une erreur.`,
+      blunder: (m) => `${m} était une gaffe !`,
+    },
+    better: (m) => `${m} était meilleur.`,
+    first: "Premier coup", prev: "Coup précédent", next: "Coup suivant", last: "Dernier coup", done: "Terminé",
+  },
+  de: {
+    you: "Du", flip: "Brett drehen", moves: "Züge", evalBar: (v) => `Stellung: ${v} (plus ist gut für Weiß)`,
+    offerDraw: "Remis anbieten", drawOffered: "Remis angeboten", resign: "Aufgeben", sure: "Sicher? Nochmal tippen", accept: "Annehmen", decline: "Ablehnen",
+    drawOfferFrom: (n) => `${n} bietet Remis an`,
+    hopAccepts: "Remis? Klar, Hand drauf!", hopDeclines: "Nein danke, ich glaube, ich kann noch gewinnen!", hopTooEarly: "Schon Remis? Wir haben doch gerade erst angefangen. Weiterspielen!",
+    youResigned: "Du hast aufgegeben", resigned: (n) => `${n} hat aufgegeben`, drawAgreed: "Remis vereinbart",
+    youOutOfTime: "Deine Zeit ist abgelaufen", outOfTime: (n) => `Zeit abgelaufen für ${n}`, wins: (n) => `${n} gewinnt!`,
+    noClock: "Ohne Uhr", clock: (m, i) => (i ? `${m} + ${i}` : `${m} Min.`),
+    review: "Partieanalyse", reviewing: (p) => `Hops schaut sich deine Partie an… ${p} %`, accuracy: "Genauigkeit",
+    kinds: { best: "Bester", good: "Gut", inaccuracy: "Ungenau", mistake: "Fehler", blunder: "Patzer" },
+    said: {
+      best: (m) => `${m} war der beste Zug!`,
+      good: (m) => `${m} war ein guter Zug.`,
+      inaccuracy: (m) => `${m} war etwas ungenau.`,
+      mistake: (m) => `${m} war ein Fehler.`,
+      blunder: (m) => `${m} war ein Patzer!`,
+    },
+    better: (m) => `Besser war ${m}.`,
+    first: "Erster Zug", prev: "Vorheriger Zug", next: "Nächster Zug", last: "Letzter Zug", done: "Fertig",
+  },
 };
 
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */

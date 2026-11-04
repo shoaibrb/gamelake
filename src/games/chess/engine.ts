@@ -458,3 +458,28 @@ export function teach(s: State): Lesson | null {
   }
   return pick;
 }
+
+/**
+ * Game review: the best move here (by a short search) and the position's score after it, in pawns,
+ * + good for white. Mates count as ±15 so one blunder can't swamp a whole game's numbers.
+ */
+export function analyse(s: State, depth = 2): { move: Move | null; score: number } {
+  const moves = legal(s);
+  if (!moves.length) {
+    const mated = inCheck(s);
+    return { move: null, score: mated ? (s.turn === "w" ? -15 : 15) : 0 };
+  }
+  curBoard = s.b;
+  order(moves);
+  let best = -Infinity;
+  let pick: Move = moves[0];
+  for (const m of moves) {
+    const v = -search(make(s, m), depth - 1, -Infinity, -best, 1);
+    if (v > best) {
+      best = v;
+      pick = m;
+    }
+  }
+  const pawns = Math.max(-15, Math.min(15, best / 100));
+  return { move: pick, score: s.turn === "w" ? pawns : -pawns };
+}

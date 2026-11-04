@@ -15,8 +15,10 @@ import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
-import { assess, botMove, colorOf, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, teach, type Color, type Lesson, type Move, type State } from "./engine";
+import { analyse, assess, botMove, colorOf, explain, fromFEN, inCheck, key, kingSq, legal, make, name, outcome, START, teach, type Color, type Lesson, type Move, type State } from "./engine";
 import { chessOnline, chessTeach, chessUi } from "./strings";
+import { inBook, openingName } from "./openings";
+import { chessSfx } from "./sounds";
 import s from "./chess.module.css";
 
 /** The board while waiting for an opponent: no pieces at all. */
@@ -35,6 +37,22 @@ type OnlineG = {
   /** a draw offer standing from this player, from the opponent, or none */
   draw: "mine" | "theirs" | null;
 };
+
+/** Clock choices for games on this device: none, 3 + 2, 5 minutes, 10 minutes. */
+const TCS: ({ base: number; inc: number } | null)[] = [null, { base: 180_000, inc: 2000 }, { base: 300_000, inc: 0 }, { base: 600_000, inc: 0 }];
+const fullClock = (t: number) => ({ w: TCS[t]?.base ?? 0, b: TCS[t]?.base ?? 0, at: 0 });
+/** 9:41, or 0:08.4 under twenty seconds. */
+function fmtClock(ms: number) {
+  const t = Math.max(0, ms);
+  if (t < 20_000) return `0:${String(Math.floor(t / 1000)).padStart(2, "0")}.${Math.floor((t % 1000) / 100)}`;
+  const sec = Math.ceil(t / 1000);
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+}
+
+type Grade = "best" | "good" | "inaccuracy" | "mistake" | "blunder";
+const GRADE_MARK: Record<Grade, string> = { best: "★", good: "✓", inaccuracy: "?!", mistake: "?", blunder: "??" };
+const bad = (g: Grade) => g === "inaccuracy" || g === "mistake" || g === "blunder";
+type Ending = { result: "w" | "b" | "draw"; reason: "checkmate" | "stalemate" | "fifty" | "material" | "repetition" | "resign" | "agreed" | "time" };
 
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
@@ -112,8 +130,32 @@ export function Chess({ locale }: { locale: Locale }) {
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ui = chessUi[locale];
-  /** The moves so far in standard notation (online: built from the moves the table reports). */
-  const [sans, setSans] = useState<string[]>([]);
+  /** The game so far: every position and the move that led to it (index 0: the start). Online, `lineBase`
+   *  numbers the first one when the game was joined midway. */
+  const [line, setLine] = useState<{ s: State; m: Move | null; san: string }[]>(() => [{ s: fromFEN(START), m: null, san: "" }]);
+  const [lineBase, setLineBase] = useState(0);
+  const lineRef = useRef(line);
+  lineRef.current = line;
+  const sans = useMemo(() => line.slice(1).map((p) => p.san), [line]);
+  /** Looking back at an earlier position (null: the live one). */
+  const [viewPly, setViewPly] = useState<number | null>(null);
+  /** A move queued while the other side thinks, played the moment it's this side's turn (if still legal). */
+  const [premove, setPremove] = useState<{ from: number; to: number } | null>(null);
+  /** Clock for games on this device (index into TCS, 0 = none, remembered), and the time left. */
+  const [tc, setTc] = useState(0);
+  const [clock, setClock] = useState(() => fullClock(0));
+  const [now, setNow] = useState(0);
+  const lowWarned = useRef(false);
+  /** Resigning takes a second tap; a 2-player draw offer waits for the other player's answer. */
+  const [resignArmed, setResignArmed] = useState(false);
+  const [drawAsk, setDrawAsk] = useState<Color | null>(null);
+  const drawTriedAt = useRef(-99);
+  const onlineOffered = useRef(false);
+  /** Game review: Hops' look at every position (best move and score), filled in as he goes. */
+  const [review, setReview] = useState<{ pct: number; evals: { move: Move | null; score: number }[] | null } | null>(null);
+  const reviewId = useRef(0);
+  /** When the table last reported the clocks (online), to count down between reports. */
+  const clockSeen = useRef(0);
   /** Turn the board round (offline games; online, black always sits at the bottom). */
   const [flipped, setFlipped] = useState(false);
   /** A piece being dragged: where it came from and where the pointer is, in board pixels. */
@@ -140,6 +182,13 @@ export function Chess({ locale }: { locale: Locale }) {
       reset("online");
       void table.join(code.toUpperCase());
     }
+    try {
+      const t = Number(localStorage.getItem("gl-chess-clock"));
+      if (t > 0 && t < TCS.length) {
+        setTc(t);
+        setClock(fullClock(t));
+      }
+    } catch {}
     try {
       worker.current = new Worker(new URL("./bot.worker.ts", import.meta.url));
     } catch {
@@ -171,7 +220,17 @@ export function Chess({ locale }: { locale: Locale }) {
       setThinking(false);
       setEnd(null);
       setTally(readTally(`chess-${m}`));
-      setSans([]);
+      setLine([{ s: fromFEN(START), m: null, san: "" }]);
+      setLineBase(0);
+      setViewPly(null);
+      setPremove(null);
+      setClock(fullClock(tc));
+      lowWarned.current = false;
+      setResignArmed(false);
+      setDrawAsk(null);
+      drawTriedAt.current = -99;
+      reviewId.current++;
+      setReview(null);
       setArrows([]);
       setMarks([]);
       setDrag(null);
@@ -180,7 +239,7 @@ export function Chess({ locale }: { locale: Locale }) {
       onlinePrev.current = null;
       say("idle", m === "2p" ? x.white : m === "online" ? o.pickTitle : pick(v.hop.idle));
     },
-    [say, v, x.white, o.pickTitle],
+    [say, v, x.white, o.pickTitle, tc],
   );
 
   const table = useTable({
@@ -209,7 +268,7 @@ export function Chess({ locale }: { locale: Locale }) {
       setProfile(p);
       setTally(readTally("chess-online"));
     },
-    setEnd,
+    setEnd: (e) => onlineEnd(e),
     say,
     fireworks: () => particles.current?.fireworks(),
   });
@@ -230,10 +289,14 @@ export function Chess({ locale }: { locale: Locale }) {
     return { x: b.left - st.left + ((d % 8) + 0.5) * (b.width / 8), y: b.top - st.top + (Math.floor(d / 8) + 0.5) * (b.height / 8) };
   };
 
-  const finish = (n: State, hist: string[]) => {
-    const o = outcome(n, hist);
-    if (!o.over) return false;
+  /** The game is over (checkmate, a draw by the rules, a resignation, an agreed draw or a flag): result, Hops and the end card. */
+  const endGame = (o: Ending) => {
     setOver(true);
+    setThinking(false);
+    reqId.current++;
+    setPremove(null);
+    setDrawAsk(null);
+    setResignArmed(false);
     const result: "won" | "lost" | "draw" = o.result === "draw" ? "draw" : mode === "2p" ? "won" : o.result === "w" ? "won" : "lost";
     const r = finishVs("chess", mode, result, profile);
     setProfile(r.profile);
@@ -249,8 +312,27 @@ export function Chess({ locale }: { locale: Locale }) {
       sfx.boom();
       say("win", pick(v.hop.win));
     } else say("think", v.drawBody);
-    const reason = o.reason === "checkmate" ? x.checkmate : o.reason === "stalemate" ? x.stalemate : v.draw;
-    const title = o.result === "draw" ? v.draw : mode === "2p" ? `${x.checkmate}: ${o.result === "w" ? x.white : x.black}` : o.result === "w" ? v.youWin : v.hopWins;
+    const colour = (c: Color) => (c === "w" ? x.white : x.black);
+    const loser: Color = o.result === "w" ? "b" : "w";
+    const reason =
+      o.reason === "checkmate"
+        ? x.checkmate
+        : o.reason === "stalemate"
+          ? x.stalemate
+          : o.reason === "resign"
+            ? mode === "2p"
+              ? ui.resigned(colour(loser))
+              : ui.youResigned
+            : o.reason === "agreed"
+              ? ui.drawAgreed
+              : o.reason === "time"
+                ? mode === "2p"
+                  ? ui.outOfTime(colour(loser))
+                  : loser === "w"
+                    ? ui.youOutOfTime
+                    : ui.outOfTime("Hops")
+                : v.draw;
+    const title = o.result === "draw" ? v.draw : mode === "2p" ? ui.wins(colour(o.result)) : o.result === "w" ? v.youWin : v.hopWins;
     setTimeout(
       () =>
         setEnd({
@@ -266,16 +348,40 @@ export function Chess({ locale }: { locale: Locale }) {
           hats: r.hats,
           leveled: r.leveled,
           primary: { label: c.playAgain, onClick: () => reset(mode) },
+          secondary: lineRef.current.length > 2 ? { label: ui.review, onClick: () => startReview() } : undefined,
         }),
-      1300,
+      o.reason === "checkmate" ? 1300 : 600,
     );
+  };
+  const finish = (n: State, hist: string[]) => {
+    const o = outcome(n, hist);
+    if (!o.over) return false;
+    endGame(o);
     return true;
+  };
+
+  /** The sound for a move: castle, promotion, check, capture or a plain move. */
+  const moveSound = (m: Move, check: boolean) => {
+    if (check) chessSfx.check();
+    else if (m.promo) chessSfx.promote();
+    else if (m.castle) chessSfx.castle();
+    else if (m.capture) chessSfx.capture();
+    else chessSfx.move();
   };
 
   const apply = (m: Move, by: "human" | "hop") => {
     const n = make(state, m);
     const hist = [...history, key(n)];
-    setSans((l) => [...l, san(state, m)]);
+    const plies = line.length - 1;
+    const t = TCS[tc];
+    if (t) {
+      const at = Date.now();
+      const mover = state.turn;
+      // the clocks start once both sides have moved; then each move takes the time used and adds the increment
+      setClock((ck) => (plies < 1 ? ck : plies === 1 ? { ...ck, at } : { ...ck, [mover]: ck[mover] - (at - ck.at) + t.inc, at }));
+    }
+    setLine((l) => [...l, { s: n, m, san: san(state, m) }]);
+    setViewPly(null);
     setArrows([]);
     setMarks([]);
     setAnim(dropped.current ? null : { m, id: Date.now() });
@@ -289,17 +395,16 @@ export function Chess({ locale }: { locale: Locale }) {
     setLesson(null);
     setTeaching(false);
     const pt = centerOf(m.to);
+    const check = inCheck(n);
+    moveSound(m, check);
     if (m.capture) {
       particles.current?.splash(pt.x, pt.y, 1);
-      sfx.cascade(6);
       haptic([10, 30, 10]);
     } else {
       particles.current?.ripple(pt.x, pt.y, 30, by === "hop" ? "#5FD8F0" : "#C8F53B");
-      sfx.pop(by === "hop" ? 5 : 2);
       haptic(8);
     }
     if (finish(n, hist)) return;
-    const check = inCheck(n);
     if (mode === "2p") say(check ? "nervous" : "idle", check ? x.check : n.turn === "w" ? x.white : x.black);
     else if (by === "human") {
       if (check) say("nervous", x.check);
@@ -360,24 +465,36 @@ export function Chess({ locale }: { locale: Locale }) {
     setPromo(null);
     const m = og.last;
     const prev = onlinePrev.current;
-    if (!og.ply) setSans([]);
-    else if (m && prev && prev.ply === og.ply - 1) setSans((l) => [...l, san(prev.s, m)]);
-    else if (prev?.ply !== og.ply) setSans([]);
+    if (!og.ply) {
+      setLine([{ s: og.s, m: null, san: "" }]);
+      setLineBase(0);
+      reviewId.current++;
+      setReview(null);
+      setViewPly(null);
+    } else if (m && prev && prev.ply === og.ply - 1) setLine((l) => [...l, { s: og.s, m, san: san(prev.s, m) }]);
+    else if (prev?.ply !== og.ply) {
+      // joined (or came back) midway: the list starts here
+      setLine([{ s: og.s, m: og.last, san: "" }]);
+      setLineBase(og.ply);
+      reviewId.current++;
+      setReview(null);
+      setViewPly(null);
+    }
     onlinePrev.current = { s: og.s, ply: og.ply };
     if (!fresh || !m || !og.ply) return;
+    setViewPly(null);
     setArrows([]);
     setMarks([]);
     setAnim(dropped.current ? null : { m, id: Date.now() });
     dropped.current = false;
     const mine = colorOf(og.s.b[m.to]) === myColor;
     const pt = centerOf(m.to);
+    moveSound(m, og.check);
     if (m.capture) {
       particles.current?.splash(pt.x, pt.y, 1);
-      sfx.cascade(6);
       haptic([10, 30, 10]);
     } else {
       particles.current?.ripple(pt.x, pt.y, 30, mine ? "#C8F53B" : "#5FD8F0");
-      sfx.pop(mine ? 2 : 5);
       haptic(8);
     }
     if (og.check && !og.end && round.view.status === "playing") say("nervous", x.check);
@@ -391,9 +508,37 @@ export function Chess({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, round.view?.round, round.view?.status, myColor]);
 
-  const myTurn = online ? round.myTurn && !!og && shown.turn === myColor : !over && !thinking && (mode === "2p" || state.turn === "w");
+  /** Looking back at an earlier move, or reviewing the game: the board is read-only. */
+  const atPly = Math.min(viewPly ?? line.length - 1, line.length - 1);
+  const browsing = !!review || (viewPly !== null && viewPly < line.length - 1);
+  const myTurn =
+    !browsing && (online ? round.myTurn && !!og && shown.turn === myColor : !over && !thinking && (mode === "2p" || state.turn === "w"));
   const moves = myTurn ? legal(shown) : [];
-  const targets = sel !== null ? moves.filter((m) => m.from === sel) : [];
+  /** Premoves: against Hops or online, while the other side is to move. */
+  const meColor: Color = online ? myColor : "w";
+  const canPremove =
+    !browsing &&
+    !promo &&
+    (online ? !!og && round.view?.status === "playing" && shown.turn !== myColor : mode !== "2p" && !over && state.turn === "b");
+  const preMoves = useMemo(() => (canPremove ? legal({ ...shown, turn: meColor, ep: -1 }) : []), [canPremove, shown, meColor]);
+  const pool = myTurn ? moves : preMoves;
+  const targets = sel !== null ? pool.filter((m) => m.from === sel) : [];
+
+  // the queued premove plays the moment it's this side's turn, if it's legal then
+  useEffect(() => {
+    if (!premove || !myTurn) return;
+    const opts = moves.filter((m) => m.from === premove.from && m.to === premove.to);
+    setPremove(null);
+    if (!opts.length) return;
+    choose(opts.find((m) => !m.promo || m.promo.toLowerCase() === "q") ?? opts[0]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [myTurn, shown]);
+  /** Queue a premove (a later one replaces it). */
+  const queue = (from: number, to: number) => {
+    setPremove({ from, to });
+    setSel(null);
+    chessSfx.premove();
+  };
 
   /** Play a move: online it goes to the table, which sends the new board back. */
   const choose = (m: Move) => {
@@ -408,14 +553,24 @@ export function Chess({ locale }: { locale: Locale }) {
     unlock();
     // the click that ends a drag isn't a tap
     if (Date.now() - suppressTap.current < 80) return;
+    if (review) return;
+    // looking back at an earlier move: a tap on the board returns to the game
+    if (browsing) {
+      goTo(line.length - 1);
+      return;
+    }
     if (arrows.length || marks.length) {
       setArrows([]);
       setMarks([]);
     }
-    if (!myTurn) return;
+    if (!myTurn && !canPremove) return;
     const p = shown.b[i];
     if (sel !== null) {
       const opts = targets.filter((m) => m.to === i);
+      if (opts.length && !myTurn) {
+        queue(sel, i);
+        return;
+      }
       if (opts.length > 1) {
         setPromo(opts);
         return;
@@ -425,7 +580,8 @@ export function Chess({ locale }: { locale: Locale }) {
         return;
       }
     }
-    if (p && colorOf(p) === shown.turn && moves.some((m) => m.from === i)) {
+    if (premove && !myTurn) setPremove(null);
+    if (p && colorOf(p) === (myTurn ? shown.turn : meColor) && pool.some((m) => m.from === i)) {
       setSel(i === sel ? null : i);
       sfx.tap();
     } else setSel(null);
@@ -448,9 +604,9 @@ export function Chess({ locale }: { locale: Locale }) {
       return;
     }
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (!myTurn || promo) return;
+    if ((!myTurn && !canPremove) || promo) return;
     const i = squareAt(e.clientX, e.clientY);
-    if (i < 0 || !moves.some((m) => m.from === i)) return;
+    if (i < 0 || !pool.some((m) => m.from === i)) return;
     dragRef.current = { from: i, sx: e.clientX, sy: e.clientY, moved: false, pid: e.pointerId };
   };
   const onBoardMove = (e: RPointerEvent<HTMLDivElement>) => {
@@ -471,6 +627,11 @@ export function Chess({ locale }: { locale: Locale }) {
       const a = rightFrom.current;
       rightFrom.current = null;
       const b = squareAt(e.clientX, e.clientY);
+      // a right-click takes a queued premove back
+      if (premove) {
+        setPremove(null);
+        return;
+      }
       if (a === null || a < 0 || b < 0) return;
       if (a === b) setMarks((l) => (l.includes(a) ? l.filter((q) => q !== a) : [...l, a]));
       else setArrows((l) => (l.some((x) => x.from === a && x.to === b) ? l.filter((x) => !(x.from === a && x.to === b)) : [...l, { from: a, to: b }]));
@@ -482,7 +643,11 @@ export function Chess({ locale }: { locale: Locale }) {
     setDrag(null);
     suppressTap.current = Date.now();
     const to = squareAt(e.clientX, e.clientY);
-    const opts = moves.filter((m) => m.from === d.from && m.to === to);
+    const opts = pool.filter((m) => m.from === d.from && m.to === to);
+    if (opts.length && !myTurn) {
+      queue(d.from, to);
+      return;
+    }
     if (opts.length > 1) {
       setPromo(opts);
       return;
@@ -493,7 +658,7 @@ export function Chess({ locale }: { locale: Locale }) {
       return;
     }
     // dropped somewhere it can't go: the piece goes back and stays picked
-    if (to !== d.from) sfx.unflag();
+    if (to !== d.from) chessSfx.illegal();
   };
 
   const undo = () => {
@@ -504,7 +669,9 @@ export function Chess({ locale }: { locale: Locale }) {
     reqId.current++;
     setStack(stack.slice(0, stack.length - n));
     setHistory(history.slice(0, history.length - n));
-    setSans((l) => l.slice(0, Math.max(0, l.length - n)));
+    setLine((l) => l.slice(0, Math.max(1, l.length - n)));
+    setViewPly(null);
+    setPremove(null);
     setAnim(null);
     setArrows([]);
     setMarks([]);
@@ -518,7 +685,7 @@ export function Chess({ locale }: { locale: Locale }) {
   };
 
   // "Teach me" (solo games against Hops only): the bot worker searches, Hops points at the move and says why.
-  const canTeach = !online && mode !== "2p" && myTurn && !promo;
+  const canTeach = !online && mode !== "2p" && myTurn && !promo && !browsing;
   const showLesson = (l: Lesson | null) => {
     setTeaching(false);
     if (!l) return;
@@ -548,6 +715,253 @@ export function Chess({ locale }: { locale: Locale }) {
     w.postMessage({ id: -id, kind: "teach", state });
   };
 
+  // ---- clocks ----
+  const plies = lineBase + line.length - 1;
+  const oc = online ? og?.clock : undefined;
+  const clockOn = online ? !!oc && (round.view?.status === "playing" || round.view?.status === "over") : !!TCS[tc];
+  const running: Color | null = online
+    ? round.view?.status === "playing"
+      ? (oc?.running ?? null)
+      : null
+    : TCS[tc] && !over && !review && line.length - 1 >= 2
+      ? state.turn
+      : null;
+  const timeLeft = (c: Color) => {
+    if (online) return oc ? oc[c] - (oc.running === c && running === c ? Math.max(0, now - clockSeen.current) : 0) : 0;
+    return clock[c] - (running === c ? Math.max(0, now - clock.at) : 0);
+  };
+  useEffect(() => {
+    clockSeen.current = Date.now();
+    setNow(Date.now());
+  }, [og]);
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setNow(Date.now()), 100);
+    return () => clearInterval(id);
+  }, [running]);
+  // a flag falls (games on this device; online the table decides); and a warning at ten seconds
+  useEffect(() => {
+    if (!running) return;
+    const left = timeLeft(running);
+    const mine = online ? running === myColor : mode === "2p" || running === "w";
+    if (mine && left < 10_000 && left > 0 && !lowWarned.current) {
+      lowWarned.current = true;
+      chessSfx.lowTime();
+    }
+    if (left > 10_000 && mine) lowWarned.current = false;
+    if (!online && left <= 0) endGame({ result: running === "w" ? "b" : "w", reason: "time" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
+  /** Before the first move: tap the clock to pick none, 3 + 2, 5 or 10 minutes. */
+  const canPickClock = !online && !over && line.length === 1;
+  const cycleClock = () => {
+    const t = (tc + 1) % TCS.length;
+    setTc(t);
+    setClock(fullClock(t));
+    sfx.tap();
+    try {
+      localStorage.setItem("gl-chess-clock", String(t));
+    } catch {}
+  };
+  const clockName = TCS[tc] ? ui.clock(TCS[tc]!.base / 60000, TCS[tc]!.inc / 1000) : ui.noClock;
+
+  // ---- resign and draw ----
+  const playing = online ? round.view?.status === "playing" && !!og : !over && !review;
+  const resign = () => {
+    unlock();
+    if (!playing) return;
+    if (!resignArmed) {
+      setResignArmed(true);
+      setTimeout(() => setResignArmed(false), 3000);
+      return;
+    }
+    setResignArmed(false);
+    if (online) {
+      table.send({ t: "act", d: { resign: true } });
+      return;
+    }
+    endGame({ result: mode === "2p" ? (state.turn === "w" ? "b" : "w") : "b", reason: "resign" });
+  };
+  const offerDraw = () => {
+    unlock();
+    if (!playing) return;
+    if (online) {
+      onlineOffered.current = true;
+      table.send({ t: "act", d: { draw: og?.draw === "theirs" ? "accept" : "offer" } });
+      sfx.tap();
+      return;
+    }
+    if (mode === "2p") {
+      setDrawAsk(state.turn);
+      return;
+    }
+    drawTriedAt.current = sans.length;
+    if (sans.length < 20) {
+      say("think", ui.hopTooEarly);
+      return;
+    }
+    // Hops (black) takes a draw when he isn't better
+    if (-assess(state) <= 0.5) {
+      endGame({ result: "draw", reason: "agreed" });
+      say("happy", ui.hopAccepts);
+    } else say("happy", ui.hopDeclines);
+  };
+  /** Don't pester Hops: one offer every few moves. */
+  const drawWait = !online && mode !== "2p" && sans.length - drawTriedAt.current < 6;
+  const answerDraw = (yes: boolean) => {
+    if (online) {
+      table.send({ t: "act", d: { draw: yes ? "accept" : "decline" } });
+      return;
+    }
+    setDrawAsk(null);
+    if (yes) endGame({ result: "draw", reason: "agreed" });
+  };
+  // online: the opponent offers a draw, or Hops answered ours
+  const prevDraw = useRef<string | null>(null);
+  useEffect(() => {
+    if (!online || !og) return;
+    const d = og.draw ?? null;
+    if (d === "theirs" && prevDraw.current !== "theirs") {
+      say("think", ui.drawOfferFrom(round.nameOf(round.view ? 1 - round.view.you : null)));
+      sfx.flag();
+    }
+    if (onlineOffered.current && d === null && !og.end) {
+      // an offer to a seat Hops plays is answered at once: back with no offer standing means no
+      const them = round.view?.seats[1 - (round.view?.you ?? 0)];
+      if (them?.bot) say("happy", ui.hopDeclines);
+    }
+    onlineOffered.current = false;
+    prevDraw.current = d;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [og]);
+  /** Online end card: say why when it was a resignation, an agreed draw or a flag the move noticed. */
+  const ogRef = useRef(og);
+  ogRef.current = og;
+  const onlineEnd = (e: EndCard | null) => {
+    const why = ogRef.current?.end;
+    const rv0 = round.view;
+    if (!e || !rv0 || !why) return setEnd(e);
+    const won = e.result === "won";
+    const them = round.nameOf(1 - rv0.you);
+    const body =
+      why === "resign" ? (won ? ui.resigned(them) : ui.youResigned) : why === "agreed" ? ui.drawAgreed : why === "time" ? (won ? ui.outOfTime(them) : ui.youOutOfTime) : null;
+    setEnd(body ? { ...e, body } : e);
+  };
+
+  // ---- looking back, and the game review ----
+  const goTo = (k: number) => {
+    const n = Math.max(0, Math.min(line.length - 1, k));
+    setAnim(n === atPly + 1 && line[n].m ? { m: line[n].m!, id: Date.now() } : null);
+    setViewPly(n >= line.length - 1 && !review ? null : n);
+    setSel(null);
+    if (n !== atPly) chessSfx.move();
+  };
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      if (e.key === "ArrowLeft") goTo(atPly - 1);
+      else if (e.key === "ArrowRight") goTo(atPly + 1);
+      else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+  const startReview = () => {
+    const l = lineRef.current;
+    if (l.length < 2) return;
+    setEnd(null);
+    setPremove(null);
+    const id = ++reviewId.current;
+    setReview({ pct: 0, evals: null });
+    setViewPly(0);
+    setAnim(null);
+    say("think", ui.reviewing(0));
+    const states = l.map((p) => p.s);
+    const w = worker.current;
+    if (!w) {
+      setReview({ pct: 100, evals: states.map((st) => analyse(st, 2)) });
+      return;
+    }
+    const tag = -1_000_000 - id;
+    const onMsg = (e: MessageEvent<{ id: number; k?: number; of?: number; review?: { move: Move | null; score: number }[] }>) => {
+      if (e.data.id !== tag) return;
+      if (id !== reviewId.current) {
+        w.removeEventListener("message", onMsg);
+        return;
+      }
+      if (e.data.review) {
+        w.removeEventListener("message", onMsg);
+        setReview({ pct: 100, evals: e.data.review });
+        return;
+      }
+      const pct = Math.round((((e.data.k ?? 0) + 1) / (e.data.of ?? 1)) * 100);
+      setReview((r) => (r && !r.evals ? { ...r, pct } : r));
+      say("think", ui.reviewing(pct));
+    };
+    w.addEventListener("message", onMsg);
+    w.postMessage({ id: tag, kind: "review", state: states[0], states });
+  };
+  const endReview = () => {
+    reviewId.current++;
+    setReview(null);
+    setViewPly(null);
+    setAnim(null);
+    say("idle", pick(v.hop.idle));
+  };
+  /** Each move's grade (from the mover's point of view), and the accuracy per side, once Hops has looked. */
+  const grades = useMemo(() => {
+    const ev = review?.evals;
+    if (!ev || ev.length !== line.length) return null;
+    const winPct = (pawns: number) => 50 + 50 * (2 / (1 + Math.exp(-0.368 * pawns)) - 1);
+    const sanList = line.slice(1).map((p) => p.san);
+    return line.slice(1).map((p, k) => {
+      const before = ev[k];
+      const after = ev[k + 1];
+      const mover = line[k].s.turn;
+      const sign = mover === "w" ? 1 : -1;
+      const loss = Math.max(0, sign * (before.score - after.score));
+      const same = !!before.move && !!p.m && before.move.from === p.m.from && before.move.to === p.m.to;
+      // known opening moves are fine whatever a short search thinks of them
+      const book = lineBase === 0 && inBook(sanList.slice(0, k + 1));
+      const grade: Grade = same || loss <= 0.2 ? "best" : book || loss <= 0.7 ? "good" : loss <= 1.5 ? "inaccuracy" : loss <= 3 ? "mistake" : "blunder";
+      const drop = Math.max(0, winPct(sign * before.score) - winPct(sign * after.score));
+      const acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * drop) - 3.1669));
+      return { grade, acc: book ? Math.max(acc, 95) : acc, mover, best: same ? null : before.move };
+    });
+  }, [review, line, lineBase]);
+  const accuracy = (c: Color) => {
+    const l = grades?.filter((g) => g.mover === c) ?? [];
+    return l.length ? Math.round(l.reduce((a, g) => a + g.acc, 0) / l.length) : 0;
+  };
+  const counts = (c: Color) => {
+    const out: Record<Grade, number> = { best: 0, good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
+    for (const g of grades ?? []) if (g.mover === c) out[g.grade]++;
+    return out;
+  };
+  const viewGrade = review && grades && atPly > 0 ? grades[atPly - 1] : null;
+  // Hops says a word about each move as the review steps through it
+  useEffect(() => {
+    if (!review || !grades) return;
+    if (atPly === 0) {
+      say("happy", `${ui.accuracy}: ${accuracy("w")} / ${accuracy("b")}`);
+      return;
+    }
+    const g = grades[atPly - 1];
+    const num = `${Math.floor((lineBase + atPly - 1) / 2) + 1}.${line[atPly - 1].s.turn === "b" ? ".." : ""} ${line[atPly].san}`;
+    let text = ui.said[g.grade](num);
+    if (g.best && bad(g.grade)) {
+      const before = line[atPly - 1].s;
+      text += ` ${ui.better(san(before, g.best))}`;
+      // explain the better move in plain words, for the player's own moves
+      if (mode === "2p" || g.mover === meColor) text += ` ${chessTeach[locale](explain(before, g.best))}`;
+    }
+    say(g.grade === "blunder" || g.grade === "mistake" ? "nervous" : g.grade === "best" ? "happy" : "idle", text);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [review?.evals, atPly]);
+  const opening = useMemo(() => (lineBase === 0 ? openingName(sans, locale) : null), [sans, lineBase, locale]);
+
   const modes: { id: AnyVsMode; label: string }[] = [
     { id: "easy", label: c.easy },
     { id: "medium", label: c.medium },
@@ -555,7 +969,10 @@ export function Chess({ locale }: { locale: Locale }) {
     { id: "2p", label: v.twoPlayer },
     ...(onlineMode(table, embedded, "online", o.online) as { id: AnyVsMode; label: string }[]),
   ];
-  const checkSq = online ? (og?.check ? kingSq(shown.b, shown.turn) : -1) : inCheck(state) ? kingSq(state.b, state.turn) : -1;
+  /** The position on the board: the live game, or an earlier one while looking back or reviewing. */
+  const board: State = browsing ? line[atPly].s : shown;
+  const boardLast = browsing ? line[atPly].m : shownLast;
+  const checkSq = board.b.some(Boolean) && inCheck(board) ? kingSq(board.b, board.turn) : -1;
   const rv = round.view;
   const turnLabel = online
     ? rv?.status === "playing"
@@ -577,13 +994,14 @@ export function Chess({ locale }: { locale: Locale }) {
   const seatColors = seat0White ? ["#f3ead2", "#1d3566"] : ["#1d3566", "#f3ead2"];
 
   // ---- the frame around the board: player bars, the evaluation bar, the move list, slides ----
-  const showEval = !online && mode !== "2p";
+  const showEval = (!online && mode !== "2p") || !!review?.evals;
   const evalScore = useMemo(() => {
+    if (review?.evals) return review.evals[atPly]?.score ?? 0;
     if (!showEval) return 0;
     const o = outcome(state, history);
     if (o.over) return o.result === "draw" ? 0 : o.result === "w" ? 99 : -99;
     return assess(state);
-  }, [showEval, state, history]);
+  }, [showEval, state, history, review, atPly]);
   const evalText = Math.abs(evalScore) >= 99 ? (evalScore > 0 ? "1-0" : "0-1") : `${evalScore >= 0 ? "+" : "−"}${Math.abs(evalScore).toFixed(1)}`;
   /** White's share of the bar: a soft curve so a pawn or two shows but nothing ever fills it before mate. */
   const whiteShare = Math.abs(evalScore) >= 99 ? (evalScore > 0 ? 100 : 0) : Math.round(50 + 45 * Math.tanh(evalScore / 5));
@@ -592,8 +1010,8 @@ export function Chess({ locale }: { locale: Locale }) {
   const bottom: Color = flip ? "b" : "w";
   const bar = (who: Color) => {
     const other: Color = who === "w" ? "b" : "w";
-    const mine = capturedOf(shown.b, who);
-    const theirs = capturedOf(shown.b, other);
+    const mine = capturedOf(board.b, who);
+    const theirs = capturedOf(board.b, other);
     const lead = mine.material - theirs.material;
     let label: string;
     let sub = "";
@@ -606,8 +1024,10 @@ export function Chess({ locale }: { locale: Locale }) {
       label = "Hops";
       sub = mode === "easy" ? c.easy : mode === "medium" ? c.medium : c.hard;
     }
-    const active = !over && !end && shown.turn === who && (!online || rv?.status === "playing");
+    const active = !over && !end && !review && shown.turn === who && (!online || rv?.status === "playing");
     const busy = active && ((!online && mode !== "2p" && who === "b" && thinking) || (online && who !== myColor));
+    const left = timeLeft(who);
+    const picker = canPickClock && who === bottom;
     return (
       <div key={who} className={`${s.player} ${active ? s.playerOn : ""}`} style={{ gridArea: who === top ? "top" : "bot" }}>
         <span className={`${s.avatar} ${who === "w" ? s.avatarW : s.avatarB}`} aria-hidden="true">
@@ -628,6 +1048,15 @@ export function Chess({ locale }: { locale: Locale }) {
           </span>
         </span>
         {busy && <span className={s.dots} aria-hidden="true"><i /><i /><i /></span>}
+        {picker ? (
+          <button type="button" className={s.clockPick} onClick={cycleClock} aria-label={clockName}>
+            <ClockIcon /> {clockName}
+          </button>
+        ) : (
+          clockOn && (
+            <span className={`${s.clock} ${running === who ? s.clockOn : ""} ${running === who && left < 20_000 ? s.clockLow : ""}`}>{fmtClock(left)}</span>
+          )
+        )}
       </div>
     );
   };
@@ -648,6 +1077,113 @@ export function Chess({ locale }: { locale: Locale }) {
     const b = disp(i);
     return { dx: (a % 8) - (b % 8), dy: Math.floor(a / 8) - Math.floor(b / 8), id: anim.id };
   };
+
+  const nav = (
+    <>
+      <button type="button" className={s.navBtn} onClick={() => goTo(0)} disabled={atPly === 0} aria-label={ui.first}>
+        <NavIcon d="M7 5v14M18 6l-7 6 7 6" />
+      </button>
+      <button type="button" className={s.navBtn} onClick={() => goTo(atPly - 1)} disabled={atPly === 0} aria-label={ui.prev}>
+        <NavIcon d="M15 6l-7 6 7 6" />
+      </button>
+      <button type="button" className={s.navBtn} onClick={() => goTo(atPly + 1)} disabled={atPly >= line.length - 1} aria-label={ui.next}>
+        <NavIcon d="M9 6l7 6-7 6" />
+      </button>
+      <button type="button" className={s.navBtn} onClick={() => goTo(line.length - 1)} disabled={atPly >= line.length - 1} aria-label={ui.last}>
+        <NavIcon d="M17 5v14M6 6l7 6-7 6" />
+      </button>
+    </>
+  );
+  const ctl = (label: string, icon: string, onClick: () => void, opts: { disabled?: boolean; on?: boolean; main?: boolean } = {}) => (
+    <button type="button" className={`${s.ctl} ${opts.on ? s.ctlOn : ""} ${opts.main ? s.ctlMain : ""}`} onClick={onClick} disabled={opts.disabled}>
+      <NavIcon d={icon} />
+      <span>{label}</span>
+    </button>
+  );
+  const I_UNDO = "M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3";
+  const I_FLIP = "M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4";
+  const I_DRAW = "M4 20V4l8 4 8-4v16";
+  const I_RESIGN = "M5 21V4h11l-2 4 2 4H5";
+  const I_NEW = "M3 12a9 9 0 1 0 3-6.7M3 4v5h5";
+  const I_REVIEW = "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4";
+  const drawLabel = online && og?.draw === "mine" ? ui.drawOffered : online && og?.draw === "theirs" ? ui.accept : ui.offerDraw;
+  const drawCtl = ctl(drawLabel, I_DRAW, offerDraw, { disabled: !playing || drawWait || (online && og?.draw === "mine") || plies < 2 });
+  const resignCtl = ctl(resignArmed ? ui.sure : ui.resign, I_RESIGN, resign, { disabled: !playing || plies < 1, on: resignArmed });
+  const below = review ? (
+    <div className={s.ctls}>
+      {nav}
+      {ctl(ui.done, "M5 12l5 5L20 7", endReview, { main: true })}
+    </div>
+  ) : online ? (
+    <>
+      <OnlineBar table={table} locale={locale} colors={seatColors} />
+      {rv?.status === "playing" && og ? (
+        <div className={`${s.ctls} ${s.ctls2}`}>
+          {drawCtl}
+          {resignCtl}
+        </div>
+      ) : rv?.status === "over" && line.length > 2 ? (
+        <div className={`${s.ctls} ${s.ctls2}`}>{ctl(ui.review, I_REVIEW, startReview, { main: true })}</div>
+      ) : null}
+    </>
+  ) : (
+    <div className={s.ctls}>
+      {ctl(v.undo, I_UNDO, undo, { disabled: !stack.length || over || thinking || mode === "hard" || !!TCS[tc] })}
+      {ctl(ui.flip, I_FLIP, () => setFlipped((f) => !f))}
+      {over && line.length > 2 ? ctl(ui.review, I_REVIEW, startReview) : drawCtl}
+      {resignCtl}
+      {ctl(c.newGame, I_NEW, () => reset(mode), { main: over })}
+    </div>
+  );
+  /** Move-list entries: a move number before each white move (and before a black first move when joined midway). */
+  const listEntries = sans.map((m, k) => {
+    const ply = lineBase + k;
+    const g = review && grades ? grades[k] : null;
+    return (
+      <span key={k} className={s.mv}>
+        {(ply % 2 === 0 || k === 0) && <i>{Math.floor(ply / 2) + 1}.{ply % 2 === 1 ? ".." : ""}</i>}
+        {k === 0 && ply % 2 === 1 && <i className={s.mvGap} />}
+        <button
+          type="button"
+          className={`${s.mvBtn} ${k + 1 === atPly ? s.mvNow : ""} ${g ? s[`g_${g.grade}`] : ""}`}
+          onClick={() => goTo(k + 1)}
+        >
+          {m}
+          {g && g.grade !== "good" && <sup>{GRADE_MARK[g.grade]}</sup>}
+        </button>
+      </span>
+    );
+  });
+  const summary = review ? (
+    <div className={s.summary}>
+      {!review.evals ? (
+        <div className={s.progress}>
+          <span style={{ width: `${review.pct}%` }} />
+        </div>
+      ) : (
+        <>
+          <div className={s.accRow}>
+            {(["w", "b"] as Color[]).map((c2) => (
+              <div key={c2} className={s.acc}>
+                <b>{accuracy(c2)}</b>
+                <small>{mode === "2p" || online ? (c2 === "w" ? x.white : x.black) : c2 === "w" ? ui.you : "Hops"}</small>
+              </div>
+            ))}
+            <span className={s.accLbl}>{ui.accuracy}</span>
+          </div>
+          <div className={s.kinds}>
+            {(Object.keys(GRADE_MARK) as Grade[]).map((g) => (
+              <div key={g} className={s.kind}>
+                <span className={`${s.badge} ${s[`g_${g}`]}`}>{GRADE_MARK[g]}</span>
+                <b>{counts(meColor)[g]}</b>
+                <small>{ui.kinds[g]}</small>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  ) : null;
 
   return (
     <GameShell
@@ -682,25 +1218,9 @@ export function Chess({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={online || mode === "2p" ? null : (lesson?.text ?? null)}
-      teach={!online && mode !== "2p" ? { onClick: useTeach, disabled: !canTeach || teaching, busy: teaching } : null}
-      overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
-      below={
-        online ? (
-          <OnlineBar table={table} locale={locale} colors={seatColors} />
-        ) : (
-        <div className={sh.controls}>
-          <button type="button" className={sh.btn} onClick={undo} disabled={!stack.length || over || thinking || mode === "hard"}>
-            ↶ {v.undo}
-          </button>
-          <button type="button" className={sh.btn} onClick={() => setFlipped((f) => !f)} aria-pressed={flipped}>
-            ⇅ {ui.flip}
-          </button>
-          <button type="button" className={sh.btn} onClick={() => reset(mode)}>
-            {c.newGame}
-          </button>
-        </div>
-        )
-      }
+      teach={!online && mode !== "2p" && !review ? { onClick: useTeach, disabled: !canTeach || teaching, busy: teaching } : null}
+      overlay={online && !end && !review ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
+      below={below}
     >
       <PieceDefs />
       <div className={s.layout}>
@@ -714,103 +1234,133 @@ export function Chess({ locale }: { locale: Locale }) {
           </div>
         )}
         {bar(top)}
-          <div className={s.boardWrap}>
-            <div
-              ref={boardRef}
-              className={`${s.board} ${drag ? s.dragging : ""}`}
-              role="grid"
-              aria-label="Chess"
-              onPointerDown={onBoardDown}
-              onPointerMove={onBoardMove}
-              onPointerUp={onBoardUp}
-              onPointerCancel={() => {
-                dragRef.current = null;
-                setDrag(null);
-              }}
-              onContextMenu={(e) => e.preventDefault()}
-            >
-              {shown.b.map((_, d) => {
-                const i = disp(d);
-                const p = shown.b[i];
-                const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
-                const target = targets.find((m) => m.to === i);
-                const slide = slideFor(i);
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    role="gridcell"
-                    aria-label={`${name(i)} ${p || ""}`}
-                    className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${shownLast && (shownLast.from === i || shownLast.to === i) ? s.last : ""} ${marks.includes(i) ? s.mark : ""} ${lesson && !online && lesson.move.from === i ? s.teachSrc : ""} ${lesson && !online && lesson.move.to === i ? s.teachTo : ""}`}
-                    onClick={() => tap(i)}
-                  >
-                    {checkSq === i && <span className={s.check} />}
-                    {d % 8 === 0 && <span className={s.rankLbl}>{8 - Math.floor(i / 8)}</span>}
-                    {d >= 56 && <span className={s.fileLbl}>{String.fromCharCode(97 + (i % 8))}</span>}
-                    {p && (
-                      <span
-                        key={slide ? `${i}-${slide.id}` : `${i}${p}`}
-                        className={`${s.pc} ${slide ? s.slide : ""} ${drag?.from === i ? s.lifted : ""}`}
-                        style={slide ? ({ "--fx": `${slide.dx * 100}%`, "--fy": `${slide.dy * 100}%` } as CSSProperties) : undefined}
-                      >
-                        <Piece p={p} />
-                      </span>
-                    )}
-                    {target && <span className={target.capture ? s.ring : s.dot} />}
-                  </button>
-                );
-              })}
-              {(arrows.length > 0 || (lesson && !online)) && (
-                <svg className={s.arrows} viewBox="0 0 800 800" aria-hidden="true">
-                  {arrows.map((a) => (
-                    <Arrow key={`${a.from}-${a.to}`} from={disp(a.from)} to={disp(a.to)} color="#1fd1c1" />
-                  ))}
-                  {lesson && !online && <Arrow from={disp(lesson.move.from)} to={disp(lesson.move.to)} color="#ff8a3d" />}
-                </svg>
-              )}
-              {drag && (
-                <span className={s.ghost} style={{ left: drag.x, top: drag.y }}>
-                  <Piece p={shown.b[drag.from]} />
-                </span>
-              )}
-              {promo && (
-                <div className={s.promo} role="dialog" aria-label={x.promote}>
-                  <p>{x.promote}</p>
-                  <div>
-                    {promo.map((m) => (
-                      <button
-                        key={m.promo}
-                        type="button"
-                        onClick={() => {
-                          setPromo(null);
-                          choose(m);
-                        }}
-                      >
-                        <Piece p={m.promo!} />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
-        {bar(bottom)}
-        <div ref={movesBox} className={`${s.moves} ${sans.length ? "" : s.movesEmpty}`} aria-label={ui.moves}>
-            {sans.length === 0 ? (
-              <span className={s.noMoves}>{ui.moves}</span>
-            ) : (
-              sans.map((m, k) => (
-                <span key={k} className={s.mv}>
-                  {k % 2 === 0 && <i>{k / 2 + 1}.</i>}
-                  <b className={k === sans.length - 1 ? s.mvNow : undefined}>{m}</b>
-                </span>
-              ))
+        <div className={s.boardWrap}>
+          <div
+            ref={boardRef}
+            className={`${s.board} ${drag ? s.dragging : ""}`}
+            role="grid"
+            aria-label="Chess"
+            onPointerDown={onBoardDown}
+            onPointerMove={onBoardMove}
+            onPointerUp={onBoardUp}
+            onPointerCancel={() => {
+              dragRef.current = null;
+              setDrag(null);
+            }}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            {board.b.map((_, d) => {
+              const i = disp(d);
+              const p = board.b[i];
+              const dark = (Math.floor(i / 8) + (i % 8)) % 2 === 1;
+              const target = targets.find((m) => m.to === i);
+              const slide = slideFor(i);
+              const pre = !!premove && (premove.from === i || premove.to === i);
+              const graded = viewGrade && boardLast && boardLast.to === i ? viewGrade.grade : null;
+              const gradedSq = viewGrade && boardLast && (boardLast.from === i || boardLast.to === i) ? viewGrade.grade : null;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  role="gridcell"
+                  aria-label={`${name(i)} ${p || ""}`}
+                  className={`${s.sq} ${dark ? s.dark : s.light} ${sel === i ? s.sel : ""} ${boardLast && (boardLast.from === i || boardLast.to === i) ? s.last : ""} ${gradedSq ? s[`sq_${gradedSq}`] : ""} ${pre ? s.pre : ""} ${marks.includes(i) ? s.mark : ""} ${lesson && !online && lesson.move.from === i ? s.teachSrc : ""} ${lesson && !online && lesson.move.to === i ? s.teachTo : ""}`}
+                  onClick={() => tap(i)}
+                >
+                  {checkSq === i && <span className={s.check} />}
+                  {d % 8 === 0 && <span className={s.rankLbl}>{8 - Math.floor(i / 8)}</span>}
+                  {d >= 56 && <span className={s.fileLbl}>{String.fromCharCode(97 + (i % 8))}</span>}
+                  {p && (
+                    <span
+                      key={slide ? `${i}-${slide.id}` : `${i}${p}`}
+                      className={`${s.pc} ${slide ? s.slide : ""} ${drag?.from === i ? s.lifted : ""}`}
+                      style={slide ? ({ "--fx": `${slide.dx * 100}%`, "--fy": `${slide.dy * 100}%` } as CSSProperties) : undefined}
+                    >
+                      <Piece p={p} />
+                    </span>
+                  )}
+                  {target && <span className={target.capture ? s.ring : s.dot} />}
+                  {graded && graded !== "good" && <span className={`${s.badge} ${s.sqBadge} ${s[`g_${graded}`]}`}>{GRADE_MARK[graded]}</span>}
+                </button>
+              );
+            })}
+            {(arrows.length > 0 || (lesson && !online) || (viewGrade?.best && bad(viewGrade.grade))) && (
+              <svg className={s.arrows} viewBox="0 0 800 800" aria-hidden="true">
+                {arrows.map((a) => (
+                  <Arrow key={`${a.from}-${a.to}`} from={disp(a.from)} to={disp(a.to)} color="#1fd1c1" />
+                ))}
+                {lesson && !online && <Arrow from={disp(lesson.move.from)} to={disp(lesson.move.to)} color="#ff8a3d" />}
+                {viewGrade?.best && bad(viewGrade.grade) && <Arrow from={disp(viewGrade.best.from)} to={disp(viewGrade.best.to)} color="#5fcf6a" />}
+              </svg>
             )}
+            {drag && (
+              <span className={s.ghost} style={{ left: drag.x, top: drag.y }}>
+                <Piece p={board.b[drag.from]} />
+              </span>
+            )}
+            {promo && (
+              <div className={s.promo} role="dialog" aria-label={x.promote}>
+                <p>{x.promote}</p>
+                <div>
+                  {promo.map((m) => (
+                    <button
+                      key={m.promo}
+                      type="button"
+                      onClick={() => {
+                        setPromo(null);
+                        choose(m);
+                      }}
+                    >
+                      <Piece p={m.promo!} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {(drawAsk || (online && og?.draw === "theirs" && rv?.status === "playing")) && (
+              <div className={s.promo} role="dialog" aria-label={ui.offerDraw}>
+                <p>{ui.drawOfferFrom(drawAsk ? (drawAsk === "w" ? x.white : x.black) : round.nameOf(rv ? 1 - rv.you : null))}</p>
+                <div className={s.askBtns}>
+                  <button type="button" onClick={() => answerDraw(true)}>
+                    {ui.accept}
+                  </button>
+                  <button type="button" onClick={() => answerDraw(false)}>
+                    {ui.decline}
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+        {bar(bottom)}
+        <div className={`${s.side} ${sans.length || review ? "" : s.sideEmpty}`}>
+          {summary}
+          {opening && <p className={s.opening}>{opening}</p>}
+          <div ref={movesBox} className={s.moves} aria-label={ui.moves}>
+            {sans.length === 0 ? <span className={s.noMoves}>{ui.moves}</span> : listEntries}
+          </div>
+          {!review && sans.length > 0 && <div className={s.navRow}>{nav}</div>}
         </div>
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
+  );
+}
+
+function NavIcon({ d }: { d: string }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+function ClockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="13" r="8" />
+      <path d="M12 9v4l2.5 2M10 2h4" />
+    </svg>
   );
 }
 
