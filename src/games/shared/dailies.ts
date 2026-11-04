@@ -46,6 +46,7 @@ export const DAILY_BITS = [
   "pyramid",
   "batak",
   "farkle",
+  "wordladder",
 ] as const;
 
 /**

@@ -8,6 +8,32 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  wordladder: {
+    en: {
+      title: "Word Ladder Game: Change One Letter at a Time",
+      description: "Play the Word Ladder game free: change one letter at a time to turn the start word into the target. 3 to 5 letters, a daily ladder and races with friends.",
+    },
+    es: {
+      title: "Escalera de palabras: juego gratis online",
+      description: "Cambia una letra cada vez para convertir una palabra en otra. Palabras de 3 a 5 letras, una escalera diaria y carreras con amigos. Gratis, sin descargas.",
+    },
+    pt: {
+      title: "Escada de palavras: jogo grátis online",
+      description: "Troque uma letra por vez para transformar uma palavra em outra. Palavras de 3 a 5 letras, uma escada diária e corridas com amigos. Grátis, sem download.",
+    },
+    tr: {
+      title: "Kelime Merdiveni: ücretsiz kelime oyunu",
+      description: "Her adımda tek harf değiştirerek bir kelimeyi diğerine çevir. 3 ila 5 harfli kelimeler, günlük merdiven ve arkadaşlarla yarış. Ücretsiz, indirme yok.",
+    },
+    fr: {
+      title: "Échelle de mots : jeu de lettres gratuit",
+      description: "Changez une lettre à la fois pour passer d'un mot à un autre. Mots de 3 à 5 lettres, une échelle du jour et des courses entre amis. Gratuit, sans téléchargement.",
+    },
+    de: {
+      title: "Wortleiter: kostenloses Wortspiel online",
+      description: "Ändere immer nur einen Buchstaben und mach aus einem Wort ein anderes. Wörter mit 3 bis 5 Buchstaben, eine Tagesleiter und Wettläufe mit Freunden.",
+    },
+  },
   groups: {
     en: {
       title: "Word Groups: Free Word Connections Game",

@@ -305,6 +305,29 @@ const pt: GuideSet = {
         ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
       ],
     },
+    wordladder: {
+      intro:
+        "Jogue Escada de palavras grátis: transforme a palavra inicial na palavra final trocando uma letra por vez, e cada passo tem que ser uma palavra de verdade, como GATO, PATO, PANO, PAPO. O Fácil tem palavras de 3 letras, o Médio de 4 e o Difícil de 5, com uma escada diária nova e corridas contra um amigo.",
+      howTo: [
+        "Você começa embaixo, com a palavra inicial. A palavra final espera lá em cima.",
+        "Toque numa letra da sua palavra e depois na nova letra do teclado. Se a palavra existir, ela vira o próximo degrau. Você também pode digitar a palavra inteira e apertar Enviar.",
+        "Troque exatamente uma letra em cada passo, sem mudar as outras de lugar. Palavra fora da lista ou troca de mais de uma letra não vale.",
+        "O par é o menor número de passos possível. Chegue na meta no par para ganhar três estrelas; Desfazer volta um passo quando quiser.",
+        "Mostrar um passo joga o próximo degrau para você, mas custa uma estrela. A escada diária tem 4 letras e é a mesma para todo mundo naquele dia.",
+      ],
+      tips: [
+        "Olhe primeiro a meta e conte as letras que já batem. Troque uma por uma as que são diferentes.",
+        "As vogais são as letras mais difíceis de trocar. Planeje cedo o passo que troca uma vogal.",
+        "Se travar, troque por um passo uma letra que já estava certa: um pequeno desvio costuma abrir o caminho.",
+        "Fique de olho no Hops: ele diz se o passo te deixou mais perto, igual ou mais longe da meta.",
+      ],
+      faq: [
+        ["Como funciona a escada de palavras?", "Você troca uma letra por vez para ir da palavra inicial até a final, e todas as palavras do meio precisam existir. De GATO a PAPO: GATO, PATO, PANO, PAPO."],
+        ["Quem inventou a escada de palavras?", "Lewis Carroll, o autor de Alice no País das Maravilhas, publicou o jogo em 1879 com o nome de \"Doublets\"."],
+        ["A Escada de palavras é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+        ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem a mesma escada e vence quem chegar primeiro na meta."],
+      ],
+    },
     groups: {
       intro:
         "Agrupar Palavras é um jogo grátis de conexões: dezesseis palavras escondem quatro grupos de quatro, e você descobre o que as liga. Algumas palavras cabem em dois grupos, então pense antes de conferir. Com quatro erros a rodada acaba. Tem níveis do Fácil ao Difícil, um desafio Diário novo todo dia e corridas contra um amigo.",

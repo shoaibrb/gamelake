@@ -305,6 +305,29 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
       ],
     },
+    wordladder: {
+      intro:
+        "Spiel Wortleiter kostenlos online: Verwandle das Startwort in das Zielwort, indem du immer nur einen Buchstaben änderst, und jede Stufe muss ein echtes Wort sein, etwa HAUS, MAUS, MAUL, MAUT. Leicht hat Wörter mit 3 Buchstaben, Mittel mit 4 und Schwer mit 5, dazu jeden Tag eine neue Tagesleiter und Wettläufe gegen Freunde.",
+      howTo: [
+        "Du startest unten auf der Leiter mit dem Startwort. Oben wartet das Zielwort.",
+        "Tippe einen Buchstaben deines Worts an und dann den neuen Buchstaben auf der Tastatur. Ist das neue Wort echt, wird es die nächste Sprosse. Du kannst auch ein ganzes Wort tippen und Enter drücken.",
+        "Ändere pro Schritt genau einen Buchstaben, die anderen bleiben an ihrem Platz. Ein Wort, das nicht in der Liste steht, oder mehr als ein geänderter Buchstabe wird abgelehnt.",
+        "Par ist die kleinste mögliche Zahl an Schritten. Schaffst du das Ziel in Par, gibt es drei Sterne; Zurück nimmt jederzeit einen Schritt zurück.",
+        "Schritt zeigen spielt die nächste Sprosse für dich, kostet aber einen Stern. Die Tagesleiter hat 4 Buchstaben und ist an dem Tag für alle gleich.",
+      ],
+      tips: [
+        "Schau zuerst aufs Zielwort und zähl die Buchstaben, die schon passen. Ändere die anderen einen nach dem anderen.",
+        "Vokale lassen sich am schwersten tauschen. Plane den Schritt, der einen Vokal ändert, früh ein.",
+        "Steckst du fest, ändere für einen Schritt einen Buchstaben, der schon stimmt: Ein kleiner Umweg öffnet oft den Weg.",
+        "Hör auf Hops: Er sagt dir, ob ein Schritt dich näher gebracht, auf der Stelle gelassen oder weiter weg geführt hat.",
+      ],
+      faq: [
+        ["Wie funktioniert eine Wortleiter?", "Du änderst immer einen Buchstaben, um vom Startwort zum Zielwort zu kommen, und jedes Wort dazwischen muss es geben. Von HAUS zu MAUT: HAUS, MAUS, MAUL, MAUT."],
+        ["Wer hat die Wortleiter erfunden?", "Lewis Carroll, der Autor von Alice im Wunderland, veröffentlichte sie 1879 unter dem Namen „Doublets“."],
+        ["Ist Wortleiter kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähle Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselbe Leiter, und wer zuerst am Ziel ist, gewinnt."],
+      ],
+    },
     groups: {
       intro:
         "Wortgruppen ist ein kostenloses Wortspiel mit versteckten Verbindungen: In sechzehn Wörtern stecken vier Gruppen zu je vier, und du findest heraus, was sie verbindet. Manche Wörter passen in zwei Gruppen, also erst denken, dann prüfen. Nach vier Fehlern ist die Runde vorbei. Mit Stufen von Leicht bis Schwer, jeden Tag einem neuen Tagesrätsel und Wettläufen gegen Freunde.",

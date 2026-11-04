@@ -305,6 +305,29 @@ const es: GuideSet = {
         ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
       ],
     },
+    wordladder: {
+      intro:
+        "Juega gratis a Escalera de palabras: convierte la palabra inicial en la palabra final cambiando una letra cada vez, y cada paso tiene que ser una palabra real, como GATO, PATO, PALO, PELO. Fácil tiene palabras de 3 letras, Medio de 4 y Difícil de 5, con una escalera diaria nueva y carreras contra un amigo.",
+      howTo: [
+        "Empiezas abajo con la palabra inicial. La palabra meta te espera arriba.",
+        "Toca una letra de tu palabra y luego su nueva letra en el teclado. Si la palabra existe, se convierte en el siguiente peldaño. También puedes escribir la palabra entera y pulsar Enviar.",
+        "Cambia exactamente una letra en cada paso, sin mover las demás. Una palabra que no está en la lista, o cambiar más de una letra, no vale.",
+        "El par es el menor número de pasos posible. Llega a la meta en el par para ganar tres estrellas; Deshacer quita un paso cuando quieras.",
+        "Mostrar un paso juega el siguiente peldaño por ti, pero cuesta una estrella. La escalera diaria es de 4 letras y es la misma para todos ese día.",
+      ],
+      tips: [
+        "Mira primero la meta y cuenta las letras que ya coinciden. Cambia una a una las que son distintas.",
+        "Las vocales son las letras más difíciles de cambiar. Planea pronto el paso que cambia una vocal.",
+        "Si te atascas, cambia durante un paso una letra que ya estaba bien: un pequeño desvío suele abrir el camino.",
+        "Escucha a Hops: te dice si un paso te acercó, te dejó igual o te alejó de la meta.",
+      ],
+      faq: [
+        ["¿Cómo funciona una escalera de palabras?", "Cambias una letra cada vez para pasar de la palabra inicial a la final, y todas las palabras intermedias deben existir. De GATO a PELO: GATO, PATO, PALO, PELO."],
+        ["¿Quién inventó la escalera de palabras?", "Lewis Carroll, el autor de Alicia en el país de las maravillas, la publicó en 1879 con el nombre de \"Doublets\"."],
+        ["¿Escalera de palabras es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis la misma escalera y gana quien llegue primero a la meta."],
+      ],
+    },
     groups: {
       intro:
         "Agrupar palabras es un juego gratis de conexiones: dieciséis palabras esconden cuatro grupos de cuatro y tienes que descubrir qué las une. Algunas palabras encajan en dos grupos, así que piensa antes de comprobar. Con cuatro errores se acaba la ronda. Hay niveles de Fácil a Difícil, un reto Diario nuevo cada día y carreras contra un amigo.",

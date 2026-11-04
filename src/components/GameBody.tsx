@@ -47,6 +47,7 @@ import { Farkle } from "@/games/farkle/Farkle";
 import { Okey } from "@/games/okey/Okey";
 import { Pyramid } from "@/games/pyramid/Pyramid";
 import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
+import { WordLadder } from "@/games/wordladder/WordLadder";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -150,6 +151,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Hearts locale={locale} />
       ) : game.id === "spades" ? (
         <Spades locale={locale} />
+      ) : game.id === "wordladder" ? (
+        <WordLadder locale={locale} />
       ) : game.id === "pyramid" ? (
         <Pyramid locale={locale} />
       ) : game.id === "belote" ? (

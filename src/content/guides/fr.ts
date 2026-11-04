@@ -305,6 +305,29 @@ const fr: GuideSet = {
         ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
       ],
     },
+    wordladder: {
+      intro:
+        "Jouez gratuitement à l'Échelle de mots : transformez le mot de départ en mot d'arrivée en changeant une lettre à la fois, et chaque étape doit être un vrai mot, comme CHAT, CHAR, CHER, CHEF. Facile utilise des mots de 3 lettres, Moyen de 4 et Difficile de 5, avec une échelle du jour et des courses entre amis.",
+      howTo: [
+        "Vous partez du bas de l'échelle avec le mot de départ. Le mot d'arrivée attend tout en haut.",
+        "Touchez une lettre de votre mot, puis sa nouvelle lettre sur le clavier. Si le mot existe, il devient le barreau suivant. Vous pouvez aussi taper un mot entier puis Entrée.",
+        "Changez exactement une lettre par étape, sans déplacer les autres. Un mot absent de la liste, ou plus d'une lettre changée, est refusé.",
+        "Le par est le plus petit nombre d'étapes possible. Arrivez dans le par pour trois étoiles ; Annuler retire une étape quand vous voulez.",
+        "Montrer une étape joue le barreau suivant pour vous, mais coûte une étoile. L'échelle du jour fait 4 lettres et c'est la même pour tout le monde.",
+      ],
+      tips: [
+        "Regardez d'abord le mot d'arrivée et comptez les lettres déjà en place. Changez les autres une par une.",
+        "Les voyelles sont les plus dures à changer. Prévoyez tôt l'étape qui change une voyelle.",
+        "Bloqué ? Changez pour une étape une lettre déjà bonne : un petit détour ouvre souvent le chemin.",
+        "Écoutez Hops : il vous dit si une étape vous a rapproché, laissé au même point ou éloigné de l'arrivée.",
+      ],
+      faq: [
+        ["Comment marche une échelle de mots ?", "On change une lettre à la fois pour aller du mot de départ au mot d'arrivée, et chaque mot intermédiaire doit exister. De CHAT à CHEF : CHAT, CHAR, CHER, CHEF."],
+        ["Qui a inventé l'échelle de mots ?", "Lewis Carroll, l'auteur d'Alice au pays des merveilles, l'a publiée en 1879 sous le nom de « Doublets »."],
+        ["L'Échelle de mots est-elle gratuite ?", "Oui. Elle est gratuite dans le navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez la même échelle et le premier arrivé gagne."],
+      ],
+    },
     groups: {
       intro:
         "Groupes de mots est un jeu gratuit d'associations : seize mots cachent quatre groupes de quatre, à vous de trouver ce qui les relie. Certains mots vont dans deux groupes, alors réfléchissez avant de valider. Quatre erreurs et la manche est finie. Niveaux de Facile à Difficile, une grille du jour chaque jour et des courses contre un ami.",

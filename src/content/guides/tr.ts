@@ -305,6 +305,29 @@ const tr: GuideSet = {
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
       ],
     },
+    wordladder: {
+      intro:
+        "Kelime Merdiveni'ni ücretsiz oyna: her seferinde tek bir harf değiştirerek başlangıç kelimesini hedef kelimeye çevir. Her adım gerçek bir kelime olmalı, örneğin KAL, KAR, KUR, KUŞ. Kolay seviyede 3, Orta'da 4, Zor'da 5 harfli kelimeler var; her gün yeni bir günlük merdiven ve arkadaşlarla yarış seni bekliyor.",
+      howTo: [
+        "Merdivenin altında başlangıç kelimesiyle başlarsın. Hedef kelime en üstte bekler.",
+        "Kelimendeki bir harfe dokun, sonra klavyeden yeni harfini seç. Yeni kelime gerçekse bir sonraki basamak olur. İstersen kelimenin tamamını yazıp Gönder'e de basabilirsin.",
+        "Her adımda tam olarak bir harf değiştir, diğer harflerin yeri değişmez. Listede olmayan bir kelime ya da birden fazla harf değişikliği kabul edilmez.",
+        "Par, merdivenin en az kaç adımda çıkılabileceğidir. Hedefe par sayısında ulaşırsan üç yıldız alırsın; Geri al ile istediğin zaman bir adım geri dönebilirsin.",
+        "Bir adım göster sıradaki basamağı senin yerine oynar ama bir yıldıza mal olur. Günlük merdiven 4 harflidir ve o gün herkes için aynıdır.",
+      ],
+      tips: [
+        "Önce hedefe bak ve zaten tutan harfleri say. Farklı olan harfleri tek tek değiştir.",
+        "Ünlüleri değiştirmek en zorudur. Ünlü değiştiren adımı erkenden planla.",
+        "Takılırsan, doğru olan bir harfi bir adımlığına değiştir: küçük bir sapma çoğu zaman yolu açar.",
+        "Hops'u dinle: her adımın seni hedefe yaklaştırıp yaklaştırmadığını söyler.",
+      ],
+      faq: [
+        ["Kelime merdiveni nasıl oynanır?", "Başlangıç kelimesinden hedef kelimeye her seferinde tek bir harf değiştirerek gidersin ve aradaki tüm kelimeler gerçek olmalıdır. KAL'dan KUŞ'a: KAL, KAR, KUR, KUŞ."],
+        ["Kelime merdivenini kim icat etti?", "Alice Harikalar Diyarında'nın yazarı Lewis Carroll, oyunu 1879'da \"Doublets\" adıyla yayımladı."],
+        ["Kelime Merdiveni ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oynarsın; indirme ve hesap gerekmez."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı, sonra Arkadaşınla oyna'yı seçip bağlantı gönder. İkiniz de aynı merdiveni alırsınız ve hedefe ilk ulaşan kazanır."],
+      ],
+    },
     groups: {
       intro:
         "Kelime Grupları ücretsiz bir kelime bağlantı oyunu: on altı kelimenin içinde dörder kelimelik dört grup saklı, onları neyin bağladığını sen bulursun. Bazı kelimeler iki gruba da uyar, o yüzden kontrol etmeden önce düşün. Dört hatada tur biter. Kolaydan Zora seviyeler, her gün yeni bir Günlük tahta ve arkadaşına karşı yarışlar var.",

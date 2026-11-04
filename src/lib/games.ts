@@ -43,7 +43,8 @@ export type GameArt =
   | "chinesecheckers"
   | "batak"
   | "farkle"
-  | "okey";
+  | "okey"
+  | "wordladder";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -71,6 +72,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "batak",
   "farkle",
   "okey",
+  "wordladder",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -484,6 +486,23 @@ export const games: Game[] = [
       tr: "16 kelimeyi 4 gizli gruba ayır. Dört hata hakkın var.",
       fr: "Classez 16 mots en 4 groupes cachés. Quatre erreurs permises.",
       de: "Ordne 16 Wörter in 4 versteckte Gruppen. Vier Fehler erlaubt.",
+    },
+  },
+  {
+    id: "wordladder",
+    art: "wordladder",
+    category: "word",
+    daily: true,
+    original: true,
+    name: { en: "Word Ladder", es: "Escalera de palabras", pt: "Escada de palavras", tr: "Kelime Merdiveni", fr: "Échelle de mots", de: "Wortleiter" },
+    slug: { en: "word-ladder", es: "escalera-de-palabras", pt: "escada-de-palavras", tr: "kelime-merdiveni", fr: "echelle-de-mots", de: "wortleiter" },
+    blurb: {
+      en: "Change one letter at a time to turn the start word into the target.",
+      es: "Cambia una letra cada vez hasta llegar a la palabra final.",
+      pt: "Troque uma letra por vez até chegar à palavra final.",
+      tr: "Her adımda tek harf değiştir, hedef kelimeye ulaş.",
+      fr: "Changez une lettre à la fois jusqu'au mot d'arrivée.",
+      de: "Ändere immer einen Buchstaben, bis du beim Zielwort bist.",
     },
   },
   {

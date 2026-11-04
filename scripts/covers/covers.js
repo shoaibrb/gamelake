@@ -1679,6 +1679,43 @@ function okey() {
   o += `<g transform="rotate(-4 ${x0 + 8 * step + w / 2} 305)">${okTile(x0 + 8 * step - 1, 284, w + 2, h + 4, "6", 1, { gold: true, glow: true })}</g>`;
   return o;
 }
+/* ---------- Word Ladder: a reed ladder in the lake, COLD climbing to WARM one letter at a time ---------- */
+function wordladder() {
+  const words = ["WARM", "WARD", "CARD", "CORD", "COLD"];
+  const S = 46, g = 7, x0 = 200 - (4 * S + 3 * g) / 2, top = 46, step = 60;
+  let o = sh(200, 352, 150, 14);
+  // the dark water behind the ladder (as in the game), so the lime letters read against the sun
+  o += `<rect x="58" y="34" width="284" height="306" rx="26" fill="#06212B" opacity=".82"/>`;
+  // the two reeds, standing in the water
+  for (const x of [72, 328]) {
+    o += `<rect x="${x - 6}" y="28" width="12" height="328" rx="6" fill="#2F7A22"/>`;
+    o += `<rect x="${x - 6}" y="28" width="8" height="328" rx="4" fill="#79C94C"/>`;
+    for (let y = 70; y < 350; y += 58) o += `<rect x="${x - 7}" y="${y}" width="14" height="4" rx="2" fill="#1F5A0A" opacity=".8"/>`;
+    o += `<ellipse cx="${x}" cy="356" rx="26" ry="6" fill="none" stroke="#8FE8FF" stroke-width="2.5" opacity=".45"/>`;
+  }
+  // reed tips
+  o += `<path d="M72 28 C66 14 70 6 80 2 C78 12 78 20 72 28Z" fill="#79C94C"/><path d="M328 28 C334 14 330 6 320 2 C322 12 322 20 328 28Z" fill="#79C94C"/>`;
+  words.forEach((w, r) => {
+    const y = top + r * step;
+    const below = words[r + 1];
+    // the plank
+    o += `<rect x="64" y="${y + S / 2 - 3}" width="272" height="13" rx="6" fill="#6B4523"/>`;
+    o += `<rect x="64" y="${y + S / 2 - 5}" width="272" height="11" rx="5.5" fill="#B98A52"/>`;
+    for (let i = 0; i < 4; i++) {
+      const x = x0 + i * (S + g);
+      const changedHere = below && below[i] !== w[i];
+      const [face, side, ink] =
+        r === 0 ? ["#FFC93C", "#C98A10", INK] : r === words.length - 1 ? ["#2FC8C0", "#12807C", "#063A3E"] : changedHere ? [LIME, "#5F8400", INK] : [CREAM, CREAM_D, INK];
+      o += slab(x, y, S, S, 11, face, side, 5);
+      o += `<rect x="${f(x + 6)}" y="${f(y + 5)}" width="${f(S * 0.4)}" height="6" rx="3" fill="#fff" opacity=".5"/>`;
+      o += T(x + S / 2, y + S / 2 + 1, w[i], 27, ink);
+    }
+  });
+  // a sparkle at the top: the target is reached
+  const star = (cx, cy, r) => `<path d="M${cx} ${cy - r} L${f(cx + r * 0.28)} ${f(cy - r * 0.28)} L${cx + r} ${cy} L${f(cx + r * 0.28)} ${f(cy + r * 0.28)} L${cx} ${cy + r} L${f(cx - r * 0.28)} ${f(cy + r * 0.28)} L${cx - r} ${cy} L${f(cx - r * 0.28)} ${f(cy - r * 0.28)}Z" fill="#fff"/>`;
+  o += star(352, 50, 11) + star(44, 96, 7) + star(360, 104, 5);
+  return o;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1694,6 +1731,7 @@ const COVERS = {
   mancala,
   scramble,
   groups,
+  wordladder,
   hearts,
   spades,
   pyramid,
