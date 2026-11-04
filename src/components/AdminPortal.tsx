@@ -1330,6 +1330,7 @@ const LOGO_SPOTS: Record<string, string> = {
   snake: "as the bonus item",
   brickbreaker: "on the golden bonus brick",
   bubbleshooter: "on a bubble in the top row",
+  scramble: "faintly behind the letters",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

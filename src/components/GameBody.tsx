@@ -37,6 +37,7 @@ import { AirHockey } from "@/games/airhockey/AirHockey";
 import { DinoRun } from "@/games/dinorun/DinoRun";
 import { PingPong } from "@/games/pingpong/PingPong";
 import { Mancala } from "@/games/mancala/Mancala";
+import { Scramble } from "@/games/scramble/Scramble";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -132,6 +133,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <PingPong locale={locale} />
       ) : game.id === "mancala" ? (
         <Mancala locale={locale} />
+      ) : game.id === "scramble" ? (
+        <Scramble locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

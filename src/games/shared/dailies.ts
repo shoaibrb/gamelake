@@ -39,6 +39,7 @@ export const DAILY_BITS = [
   "whackamole",
   "dinorun",
   "mancala",
+  "scramble",
 ] as const;
 
 /**

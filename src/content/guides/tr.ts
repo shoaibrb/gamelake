@@ -282,6 +282,29 @@ const tr: GuideSet = {
         ["Kelime Avı'nı çevrim içi biriyle oynayabilir miyim?", "Evet. Yarış'ı seç; bağlantı göndermek için Arkadaşınla oyna'ya, Türkçe oyun arayan biriyle yarışmak için Hızlı eşleşme'ye dokun. İkiniz de aynı bulmacayı alırsınız ve ilk bitiren kazanır. Ücretsizdir, hesap gerekmez."],
       ],
     },
+    scramble: {
+      intro:
+        "Anagram'ı ücretsiz oyna: karışık harfleri sıraya koyup her kelimeyi bul, tema da ipucun olsun. Kolaydan Zora her turda sekiz kelime, her gün yeni bir Günlük bulmaca ve arkadaşına karşı yarışlar.",
+      howTo: [
+        "Her turun bir teması var, Meyveler ya da Hayvanlar gibi, ve çözülecek bir dizi kelime.",
+        "Kelimeyi yazmak için harflere sırayla dokun ya da klavyeden yaz. Yerleşen bir harfe dokunursan geri gider.",
+        "Bütün kutular dolunca kelime kontrol edilir. Aynı harflerden oluşan başka gerçek bir kelime de kabul edilir.",
+        "Karıştır harfleri yeniden karıştırır, Geç başka bir kelimeye geçer, İpucu da sıradaki doğru harfi yerine koyar (turda üç tane).",
+        "Kolay'da ilk harfi verilmiş kısa kelimeler var; Orta'da 4–8 harf; Zor'da 6–10 harf. Günlük bulmaca herkes için aynıdır.",
+      ],
+      tips: [
+        "Önce ilk harfi bul. O yerine oturunca kelimenin gerisi çok daha kolay görünür.",
+        "Sık yan yana gelen harflere bak, örneğin -LER/-LAR ya da -LIK gibi ekler.",
+        "Temayı kullan: aklından birkaç uygun kelime geçir, hangisinde bu harfler var bak.",
+        "Takıldın mı? Karıştır. Harfleri başka bir sırada görmek kelimeyi ortaya çıkarır.",
+      ],
+      faq: [
+        ["Anagram nedir?", "Bir kelimenin harfleri yer değiştirilerek elde edilen başka bir dizilimdir. Burada her kelimenin harfleri karışık gelir, sen doğru sıraya koyarsın."],
+        ["Karışık harflerden kelime nasıl bulunur?", "Temadan ve ilk harften başla, sık yan yana gelen harfleri ara, sonra kalan harfleri dene. Harfleri yeniden karıştırmak kelimeyi görmeni kolaylaştırır."],
+        ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik yok."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
+      ],
+    },
     crossword: {
       intro:
         "Her gün yeni bir günlük mini bulmaca, ayrıca Kolay, Orta ve Zor seviyelerde sınırsız yeni bulmaca. Kendi dilinde kısa ve samimi ipuçları; telefonunda ya da bilgisayarında birkaç dakikada çözülür.",

@@ -8,6 +8,32 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  scramble: {
+    en: {
+      title: "Word Scramble: Unscramble Words Free Online",
+      description: "Play Word Scramble free: unscramble the letters to spell words from a theme. Easy to Hard, a new daily puzzle and races with friends. No download.",
+    },
+    es: {
+      title: "Palabras desordenadas: ordénalas gratis",
+      description: "Juego de palabras desordenadas gratis: ordena las letras y forma palabras de un tema. De fácil a difícil, reto diario y carreras con amigos.",
+    },
+    pt: {
+      title: "Anagramas: jogo de palavras embaralhadas",
+      description: "Jogue Anagramas grátis: desembaralhe as letras e forme palavras de um tema. Do fácil ao difícil, desafio diário e corridas com amigos.",
+    },
+    tr: {
+      title: "Anagram: karışık harflerden kelime bul",
+      description: "Anagram oyununu ücretsiz oyna: karışık harfleri sıraya koy, temaya uygun kelimeleri bul. Kolaydan zora, günlük bulmaca ve arkadaşla yarış.",
+    },
+    fr: {
+      title: "Mots mélangés : jeu gratuit en ligne",
+      description: "Jouez aux mots mélangés gratuitement : remettez les lettres dans l'ordre pour retrouver les mots d'un thème. Partie du jour et courses entre amis.",
+    },
+    de: {
+      title: "Buchstabensalat: kostenlos online spielen",
+      description: "Buchstabensalat kostenlos online: Bring die Buchstaben in die richtige Reihenfolge und finde Wörter zum Thema. Tagesrätsel und Wettläufe mit Freunden.",
+    },
+  },
   battleship: {
     en: {
       title: "Sea Battle: Play Online with Friends, Free",

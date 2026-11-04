@@ -282,6 +282,29 @@ const es: GuideSet = {
         ["¿Hay sopa de letras multijugador?", "Sí. Elige Carrera y luego Jugar con un amigo para enviar un enlace, o Partida rápida para competir con alguien que busque partida en español. Los dos tenéis la misma sopa de letras y gana quien termine primero. Es gratis y no necesitas cuenta."],
       ],
     },
+    scramble: {
+      intro:
+        "Juega gratis a Palabras desordenadas: ordena las letras para formar cada palabra, con un tema como pista. Ocho palabras por ronda de Fácil a Difícil, un reto Diario nuevo cada día y carreras contra un amigo.",
+      howTo: [
+        "Cada ronda tiene un tema, como Frutas o Animales, y una serie de palabras desordenadas.",
+        "Toca las letras en orden para formar la palabra, o escríbelas con el teclado. Toca una letra colocada para devolverla.",
+        "Cuando todas las casillas están llenas, se comprueba la palabra. También vale otra palabra real con las mismas letras.",
+        "Mezclar revuelve otra vez las letras, Saltar pasa a otra palabra y una Pista coloca la siguiente letra correcta (tres por ronda).",
+        "Fácil tiene palabras cortas con la primera letra puesta; Medio, de 4 a 8 letras; Difícil, de 6 a 10. El Diario es igual para todos.",
+      ],
+      tips: [
+        "Busca primero la primera letra. Con ella en su sitio, el resto de la palabra se ve mucho mejor.",
+        "Fíjate en las parejas de letras que suelen ir juntas, como CH, LL, RR, QU o las terminaciones -CIÓN y -ADO.",
+        "Usa el tema: piensa en unas cuantas palabras que encajen y comprueba cuál tiene estas letras.",
+        "¿Te atascas? Mezcla. Ver las letras en otro orden hace que la palabra salte a la vista.",
+      ],
+      faq: [
+        ["¿Cómo se ordenan las palabras desordenadas?", "Empieza por el tema y la primera letra, busca parejas de letras habituales y prueba con las que quedan. Mezclar las letras ayuda a ver la palabra de otra forma."],
+        ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
+        ["¿Hay un reto diario?", "Sí. El Diario tiene el mismo tema y las mismas palabras para todos ese día y cuenta para tu racha diaria."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
+      ],
+    },
     crossword: {
       intro:
         "Un minicrucigrama diario gratis y crucigramas nuevos ilimitados en Fácil, Medio y Difícil. Definiciones cortas y sencillas en tu idioma, para resolver en pocos minutos en el móvil o el ordenador.",

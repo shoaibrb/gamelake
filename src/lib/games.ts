@@ -33,7 +33,8 @@ export type GameArt =
   | "airhockey"
   | "dinorun"
   | "pingpong"
-  | "mancala";
+  | "mancala"
+  | "scramble";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -51,6 +52,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "dinorun",
   "pingpong",
   "mancala",
+  "scramble",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -432,6 +434,22 @@ export const games: Game[] = [
       tr: "Gizli kelimelerin hepsini bul.",
       fr: "Trouvez tous les mots cachés.",
       de: "Finde alle versteckten Wörter.",
+    },
+  },
+  {
+    id: "scramble",
+    art: "scramble",
+    category: "word",
+    daily: true,
+    name: { en: "Word Scramble", es: "Palabras desordenadas", pt: "Anagramas", tr: "Anagram", fr: "Mots mélangés", de: "Buchstabensalat" },
+    slug: { en: "word-scramble", es: "palabras-desordenadas", pt: "anagramas", tr: "anagram", fr: "mots-melanges", de: "buchstabensalat" },
+    blurb: {
+      en: "Put the muddled letters back in order to spell each word.",
+      es: "Ordena las letras revueltas para formar cada palabra.",
+      pt: "Coloque as letras embaralhadas em ordem e forme cada palavra.",
+      tr: "Karışık harfleri sıraya koy, her kelimeyi bul.",
+      fr: "Remettez les lettres dans l'ordre pour retrouver chaque mot.",
+      de: "Bring die durcheinandergewirbelten Buchstaben in die richtige Reihenfolge.",
     },
   },
   {

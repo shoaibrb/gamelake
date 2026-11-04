@@ -282,6 +282,29 @@ const pt: GuideSet = {
         ["Tem caça-palavras multiplayer?", "Tem. Escolha Corrida e depois Jogar com um amigo para mandar um link, ou Partida rápida para disputar com alguém que esteja procurando partida em português. Vocês dois recebem o mesmo caça-palavras e vence quem terminar primeiro. É grátis e não precisa de conta."],
       ],
     },
+    scramble: {
+      intro:
+        "Jogue Anagramas grátis: coloque as letras embaralhadas em ordem e forme cada palavra, com um tema como pista. Oito palavras por rodada do Fácil ao Difícil, um desafio Diário novo todo dia e corridas contra um amigo.",
+      howTo: [
+        "Cada rodada tem um tema, como Frutas ou Animais, e uma série de palavras embaralhadas.",
+        "Toque nas letras na ordem certa para formar a palavra, ou digite no teclado. Toque numa letra colocada para devolvê-la.",
+        "Quando todos os espaços estão cheios, a palavra é conferida. Outra palavra de verdade com as mesmas letras também vale.",
+        "Embaralhar mistura as letras de novo, Pular passa para outra palavra e uma Dica coloca a próxima letra certa (três por rodada).",
+        "Fácil tem palavras curtas com a primeira letra no lugar; Médio, de 4 a 8 letras; Difícil, de 6 a 10. O Diário é igual para todos.",
+      ],
+      tips: [
+        "Ache primeiro a primeira letra. Com ela no lugar, o resto da palavra aparece muito mais fácil.",
+        "Procure pares de letras que costumam andar juntos, como CH, LH, NH, QU ou o final -ÇÃO.",
+        "Use o tema: pense em algumas palavras que combinam e veja qual tem essas letras.",
+        "Travou? Embaralhe. Ver as letras em outra ordem faz a palavra saltar aos olhos.",
+      ],
+      faq: [
+        ["O que é um anagrama?", "É uma palavra formada com as letras de outra, em outra ordem. Aqui as letras de cada palavra vêm embaralhadas e você as coloca em ordem."],
+        ["Como desembaralhar palavras?", "Comece pelo tema e pela primeira letra, procure pares de letras comuns e teste as que sobram. Embaralhar de novo ajuda a ver a palavra de outro jeito."],
+        ["É grátis?", "Sim. Dá para jogar grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+        ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
+      ],
+    },
     crossword: {
       intro:
         "Palavras cruzadas grátis: uma minicruzadinha nova todo dia e jogos ilimitados no Fácil, Médio e Difícil. Dicas curtas e simpáticas em português, para resolver em poucos minutos no celular ou no computador.",

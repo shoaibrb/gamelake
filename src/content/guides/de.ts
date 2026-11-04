@@ -282,6 +282,29 @@ const de: GuideSet = {
         ["Gibt es die Wortsuche auch für mehrere Spieler?", "Ja. Wähle Wettlauf und dann Mit Freund spielen, um einen Link zu verschicken, oder Schnelles Spiel, um gegen jemanden anzutreten, der gerade auf Deutsch eine Partie sucht. Ihr bekommt dasselbe Rätsel, und wer zuerst fertig ist, gewinnt. Kostenlos und ohne Konto."],
       ],
     },
+    scramble: {
+      intro:
+        "Spiel Buchstabensalat kostenlos online: Bring die Buchstaben in die richtige Reihenfolge und finde jedes Wort, mit einem Thema als Hinweis. Acht Wörter pro Runde von Leicht bis Schwer, jeden Tag ein neues Tagesrätsel und Wettläufe gegen Freunde.",
+      howTo: [
+        "Jede Runde hat ein Thema, etwa Obst oder Tiere, und eine Reihe durcheinandergewirbelter Wörter.",
+        "Tippe die Buchstaben der Reihe nach an, um das Wort zu bilden, oder schreib sie mit der Tastatur. Tippe einen gesetzten Buchstaben an, um ihn zurückzulegen.",
+        "Sind alle Felder voll, wird das Wort geprüft. Ein anderes echtes Wort aus denselben Buchstaben zählt auch.",
+        "Mischen wirbelt die Buchstaben neu durcheinander, Überspringen geht zum nächsten Wort, und ein Tipp setzt den nächsten richtigen Buchstaben (drei pro Runde).",
+        "Leicht hat kurze Wörter mit vorgegebenem Anfangsbuchstaben, Mittel 4 bis 8 Buchstaben, Schwer 6 bis 10. Das Tagesrätsel ist für alle gleich.",
+      ],
+      tips: [
+        "Such zuerst den Anfangsbuchstaben. Steht er, siehst du den Rest des Worts viel leichter.",
+        "Achte auf Buchstaben, die oft zusammenstehen, wie SCH, CH, EI, IE oder die Endung -EN.",
+        "Nutz das Thema: Überleg dir ein paar passende Wörter und prüf, welches diese Buchstaben hat.",
+        "Hängst du fest? Misch neu. In einer anderen Reihenfolge springt das Wort oft ins Auge.",
+      ],
+      faq: [
+        ["Wie löst man einen Buchstabensalat?", "Fang mit dem Thema und dem Anfangsbuchstaben an, such häufige Buchstabenpaare und probier dann die übrigen Buchstaben. Neu mischen hilft, das Wort anders zu sehen."],
+        ["Ist das kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+        ["Gibt es ein tägliches Rätsel?", "Ja. Das Tagesrätsel hat für alle dasselbe Thema und dieselben Wörter und zählt für deine Serie."],
+        ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
+      ],
+    },
     crossword: {
       intro:
         "Ein kostenloses Mini-Kreuzworträtsel jeden Tag, dazu unbegrenzt neue Rätsel in Leicht, Mittel und Schwer. Kurze, freundliche Hinweise in deiner Sprache, in wenigen Minuten auf Handy oder Computer gelöst.",

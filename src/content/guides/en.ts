@@ -282,6 +282,29 @@ const en: GuideSet = {
         ["Is there a multiplayer word search?", "Yes. Choose Race, then Play a friend to send a link, or Quick match to race someone looking for a game in your language. You both get the same puzzle and the first to finish wins. It's free and needs no account."],
       ],
     },
+    scramble: {
+      intro:
+        "Play Word Scramble free online: unscramble the letters to spell each word, with a theme as your clue. Eight words a round from Easy to Hard, a new Daily scramble every day, and races against a friend.",
+      howTo: [
+        "Each round has a theme, like Fruit or Under the sea, and a row of words to unscramble.",
+        "Tap the floating letters in order to spell the word, or type them on a keyboard. Tap a placed letter to send it back.",
+        "When every slot is full, the word is checked. Another real word made of the same letters counts too.",
+        "Shuffle mixes the letters again, Skip moves to another word, and a Hint puts the next right letter in place (three per round).",
+        "Easy has short words with the first letter given; Medium has 4 to 8 letters; Hard has 6 to 10. The Daily is the same for everyone.",
+      ],
+      tips: [
+        "Find the first letter first. Once it's in place, the rest of the word is much easier to see.",
+        "Look for letter pairs that often go together, like TH, CH, SH, ER or ING.",
+        "Use the theme: list a few words that fit it in your head, then check which one has these letters.",
+        "Stuck? Shuffle. Seeing the letters in a new order often makes the word jump out.",
+      ],
+      faq: [
+        ["How do you unscramble words?", "Start with the theme and the first letter, look for common letter pairs, then try the letters that are left. Shuffling the letters helps you see the word in a new way."],
+        ["Is Word Scramble free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no account."],
+        ["Is there a daily word scramble?", "Yes. The Daily has the same theme and words for everyone that day and counts towards your daily streak."],
+        ["Can I play word scramble with a friend?", "Yes. Choose Race, then Play a friend to send a link. You both get the same letters, and the first to unscramble every word wins."],
+      ],
+    },
     crossword: {
       intro:
         "A free daily mini crossword plus unlimited new puzzles in Easy, Medium and Hard. Short, friendly clues in your own language, solved in a few minutes on your phone or computer.",

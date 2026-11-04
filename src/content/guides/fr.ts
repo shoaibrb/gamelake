@@ -282,6 +282,29 @@ const fr: GuideSet = {
         ["Existe-t-il des mots mêlés multijoueur ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien, ou Partie rapide pour affronter quelqu'un qui cherche une partie en français. Vous avez la même grille et le premier qui termine gagne. C'est gratuit et sans compte."],
       ],
     },
+    scramble: {
+      intro:
+        "Jouez gratuitement aux mots mélangés : remettez les lettres dans l'ordre pour retrouver chaque mot, avec un thème comme indice. Huit mots par manche de Facile à Difficile, une partie du jour chaque jour et des courses contre un ami.",
+      howTo: [
+        "Chaque manche a un thème, comme les fruits ou les animaux, et une série de mots aux lettres mélangées.",
+        "Touchez les lettres dans l'ordre pour écrire le mot, ou tapez-les au clavier. Touchez une lettre placée pour la renvoyer.",
+        "Quand toutes les cases sont pleines, le mot est vérifié. Un autre vrai mot fait des mêmes lettres compte aussi.",
+        "Mélanger remue à nouveau les lettres, Passer change de mot et un Indice place la bonne lettre suivante (trois par manche).",
+        "Facile propose des mots courts avec la première lettre donnée ; Moyen, de 4 à 8 lettres ; Difficile, de 6 à 10. La partie du jour est la même pour tous.",
+      ],
+      tips: [
+        "Cherchez d'abord la première lettre. Une fois en place, le reste du mot se voit beaucoup mieux.",
+        "Repérez les lettres qui vont souvent ensemble, comme CH, OU, AI, QU ou la fin -TION.",
+        "Servez-vous du thème : pensez à quelques mots qui y entrent et voyez lequel a ces lettres.",
+        "Bloqué ? Mélangez. Voir les lettres dans un autre ordre fait souvent apparaître le mot.",
+      ],
+      faq: [
+        ["Comment retrouver un mot aux lettres mélangées ?", "Partez du thème et de la première lettre, cherchez les paires de lettres courantes, puis essayez les lettres qui restent. Mélanger à nouveau aide à voir le mot autrement."],
+        ["Est-ce gratuit ?", "Oui. On joue gratuitement dans le navigateur, sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+        ["Y a-t-il des mots mélangés du jour ?", "Oui. La partie du jour a le même thème et les mêmes mots pour tout le monde et compte pour votre série."],
+        ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
+      ],
+    },
     crossword: {
       intro:
         "Une mini grille de mots croisés gratuite chaque jour, et des grilles illimitées en Facile, Moyen et Difficile. Des définitions courtes et accessibles, écrites en français, à résoudre en quelques minutes sur téléphone ou ordinateur.",

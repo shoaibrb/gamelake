@@ -1287,6 +1287,45 @@ function mancala() {
   return o;
 }
 
+/* ---------- Word Scramble: L O T are home in the answer row; U hops up from the pool, S waits ---------- */
+function scramble() {
+  const word = "LOTUS", s = 56, g = 9, x0 = 200 - (5 * s + 4 * g) / 2, y0 = 62;
+  let o = sh(200, 346, 160, 16);
+  for (let i = 0; i < 5; i++) {
+    const x = x0 + i * (s + g);
+    if (i < 3) {
+      o += slab(x, y0, s, s + 4, 13, "#2FC8C0", "#12807C", 6);
+      o += `<rect x="${x + 7}" y="${y0 + 6}" width="${f(s * 0.42)}" height="${f(s * 0.16)}" rx="${f(s * 0.08)}" fill="#fff" opacity=".45"/>`;
+      o += T(x + s / 2, y0 + s / 2 + 3, word[i], 34, "#063A3E");
+    } else {
+      o += `<rect x="${x + 1.5}" y="${y0 + 1.5}" width="${s - 3}" height="${s + 1}" rx="13" fill="#062E39" fill-opacity=".8" stroke="#1FD1C1" stroke-opacity=".6" stroke-width="3"/>`;
+    }
+  }
+  // the pool the letters float in
+  o += slab(52, 214, 296, 120, 56, "#0E5566", "#062E39", 8);
+  const rip = (cx, cy, rx) =>
+    `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${f(rx * 0.26)}" fill="none" stroke="#8FE8FF" stroke-width="2.5" opacity=".35"/>` +
+    `<ellipse cx="${cx}" cy="${cy}" rx="${f(rx * 0.66)}" ry="${f(rx * 0.17)}" fill="none" stroke="#8FE8FF" stroke-width="2" opacity=".5"/>`;
+  const pebble = (cx, cy, r, ch, rot, edge = "") =>
+    `<g transform="rotate(${rot} ${cx} ${cy})">` +
+    (edge ? `<ellipse cx="${cx}" cy="${cy + 3}" rx="${r + 5}" ry="${f(r * 0.92 + 8)}" fill="${edge}"/>` : "") +
+    `<ellipse cx="${cx}" cy="${cy + 6}" rx="${r}" ry="${f(r * 0.92)}" fill="#5F8400"/>` +
+    `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${f(r * 0.92)}" fill="${LIME}"/>` +
+    `<ellipse cx="${f(cx - r * 0.32)}" cy="${f(cy - r * 0.42)}" rx="${f(r * 0.34)}" ry="${f(r * 0.18)}" fill="#fff" opacity=".6"/>` +
+    T(cx, cy + 2, ch, f(r * 1.15), INK) + `</g>`;
+  o += rip(128, 292, 58) + rip(272, 300, 50);
+  // where L, O and T floated: faint rings on the water
+  [[192, 300], [232, 268], [160, 256]].forEach(([x, y]) => (o += `<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="${LIME}" stroke-width="3" opacity=".3"/>`));
+  o += pebble(126, 274, 32, "S", -8);
+  // the U on its way to the fourth slot
+  const sx = 286, sy = 200, ex = x0 + 3 * (s + g) + s / 2, ey = y0 + s + 16;
+  o += rip(286, 300, 34);
+  o += `<path d="M${sx} ${f(sy + 26)} Q${f(sx + 18)} ${f(sy + 60)} ${sx} ${f(sy + 96)}" fill="none" stroke="#8FE8FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9" opacity=".6"/>`;
+  o += `<path d="M${f(sx - 6)} ${f(sy - 30)} Q${f(sx - 4)} ${f(ey + 10)} ${f(ex + 4)} ${f(ey + 4)}" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 11" opacity=".9"/>`;
+  o += pebble(sx, sy, 31, "U", 12, "#0B4656");
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1299,6 +1338,7 @@ const COVERS = {
   dinorun,
   pingpong,
   mancala,
+  scramble,
 };
 
 const q = new URLSearchParams(location.search);
