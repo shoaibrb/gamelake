@@ -35,6 +35,16 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
   },
 };
 
+/** Board controls and labels. */
+export const chessUi: Record<Locale, { flip: string; moves: string; you: string; evalBar: (v: string) => string }> = {
+  en: { you: "You", flip: "Flip board", moves: "Moves", evalBar: (v) => `Position: ${v} (plus is good for white)` },
+  es: { you: "Tú", flip: "Girar tablero", moves: "Jugadas", evalBar: (v) => `Posición: ${v} (más es bueno para las blancas)` },
+  pt: { you: "Você", flip: "Virar tabuleiro", moves: "Lances", evalBar: (v) => `Posição: ${v} (mais é bom para as brancas)` },
+  tr: { you: "Sen", flip: "Tahtayı çevir", moves: "Hamleler", evalBar: (v) => `Konum: ${v} (artı beyaz için iyi)` },
+  fr: { you: "Vous", flip: "Retourner", moves: "Coups", evalBar: (v) => `Position : ${v} (plus est bon pour les blancs)` },
+  de: { you: "Du", flip: "Brett drehen", moves: "Züge", evalBar: (v) => `Stellung: ${v} (plus ist gut für Weiß)` },
+};
+
 /** "Teach me": the explanation for a suggested move. Pieces come as lowercase letters (p n b r q k). */
 export const chessTeach: Record<Locale, (l: Lesson) => string> = {
   en: (l) => {

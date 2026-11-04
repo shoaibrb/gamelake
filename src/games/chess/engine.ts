@@ -284,6 +284,12 @@ function search(s: State, depth: number, alpha: number, beta: number, ply: numbe
   return best;
 }
 
+/** A quick score of the position for the evaluation bar: pawns, + is good for white (a short capture search). */
+export function assess(s: State): number {
+  const v = quiesce(s, -Infinity, Infinity, 3);
+  return (s.turn === "w" ? v : -v) / 100;
+}
+
 export function botMove(s: State, level: "easy" | "medium" | "hard"): Move {
   const moves = legal(s);
   if (level === "easy" && Math.random() < 0.35) {

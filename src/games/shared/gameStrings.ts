@@ -141,12 +141,12 @@ export const extra = {
     de: { help: "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Verbinde vier in Reihe, Spalte oder Diagonale." },
   },
   chess: {
-    en: { help: "Tap a piece, then a highlighted square. You play white.", check: "Check!", checkmate: "Checkmate", stalemate: "Stalemate", promote: "Promote to", white: "White", black: "Black" },
-    es: { help: "Toca una pieza y luego una casilla marcada. Juegas con blancas.", check: "¡Jaque!", checkmate: "Jaque mate", stalemate: "Ahogado", promote: "Coronar en", white: "Blancas", black: "Negras" },
-    pt: { help: "Toque numa peça e depois numa casa destacada. Você joga de brancas.", check: "Xeque!", checkmate: "Xeque-mate", stalemate: "Afogamento", promote: "Promover a", white: "Brancas", black: "Pretas" },
-    tr: { help: "Bir taşa, sonra işaretli bir kareye dokun. Beyazlarla oynuyorsun.", check: "Şah!", checkmate: "Şah mat", stalemate: "Pat", promote: "Terfi et", white: "Beyaz", black: "Siyah" },
-    fr: { help: "Touchez une pièce, puis une case en surbrillance. Vous jouez les blancs.", check: "Échec !", checkmate: "Échec et mat", stalemate: "Pat", promote: "Promouvoir en", white: "Blancs", black: "Noirs" },
-    de: { help: "Tippe eine Figur an, dann ein markiertes Feld. Du spielst Weiß.", check: "Schach!", checkmate: "Schachmatt", stalemate: "Patt", promote: "Umwandeln in", white: "Weiß", black: "Schwarz" },
+    en: { help: "Tap a piece, then a highlighted square, or drag it there. You play white.", check: "Check!", checkmate: "Checkmate", stalemate: "Stalemate", promote: "Promote to", white: "White", black: "Black" },
+    es: { help: "Toca una pieza y luego una casilla marcada, o arrástrala. Juegas con blancas.", check: "¡Jaque!", checkmate: "Jaque mate", stalemate: "Ahogado", promote: "Coronar en", white: "Blancas", black: "Negras" },
+    pt: { help: "Toque numa peça e depois numa casa destacada, ou arraste-a. Você joga de brancas.", check: "Xeque!", checkmate: "Xeque-mate", stalemate: "Afogamento", promote: "Promover a", white: "Brancas", black: "Pretas" },
+    tr: { help: "Bir taşa, sonra işaretli bir kareye dokun ya da taşı sürükle. Beyazlarla oynuyorsun.", check: "Şah!", checkmate: "Şah mat", stalemate: "Pat", promote: "Terfi et", white: "Beyaz", black: "Siyah" },
+    fr: { help: "Touchez une pièce, puis une case en surbrillance, ou faites-la glisser. Vous jouez les blancs.", check: "Échec !", checkmate: "Échec et mat", stalemate: "Pat", promote: "Promouvoir en", white: "Blancs", black: "Noirs" },
+    de: { help: "Tippe eine Figur an, dann ein markiertes Feld, oder zieh sie dorthin. Du spielst Weiß.", check: "Schach!", checkmate: "Schachmatt", stalemate: "Patt", promote: "Umwandeln in", white: "Weiß", black: "Schwarz" },
   },
   snake: {
     en: { help: "Swipe, use the arrows or the pad to steer. Eat berries, don't bite your tail.", start: "Tap to start", over: "Splash!", overBody: "The snake tied itself in a knot.", length: "Length", paused: "Paused" },
