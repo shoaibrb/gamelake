@@ -125,6 +125,10 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Ludo Game Online: Play Free with Friends",
       description: "Play Ludo online with 2 to 4 friends: send a link, roll the die and race home. Or play Hops and his pond friends. Free on phone or computer, no account.",
     },
+    es: {
+      title: "Parchís online (Ludo) gratis con amigos",
+      description: "Juega al Ludo, el primo del parchís, online con 2 a 4 amigos: envía un enlace, tira el dado y llega a casa. O contra Hops. Gratis y sin cuenta.",
+    },
     pt: {
       title: "Ludo online grátis: jogue com amigos",
       description: "Jogue Ludo online com 2 a 4 amigos: mande um link, jogue o dado e corra para casa. Ou jogue contra o Hops. Grátis no celular ou computador, sem cadastro.",

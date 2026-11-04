@@ -536,7 +536,7 @@ const es: GuideSet = {
     },
     ludo: {
       intro:
-        "Juega al Ludo gratis online contra la rana Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
+        "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la rana Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos jugáis y pulsa Empezar.",
         "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
