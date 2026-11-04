@@ -185,7 +185,13 @@
   background: var(--splash);
   color: var(--on-splash);
 }
+/* letters of the rung being built: see-through pebbles with a dashed lime rim, waiting to be picked */
 .slot {
+  background: rgba(238, 246, 238, 0.1);
+  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.5);
+  outline: 2px dashed rgba(200, 245, 59, 0.55);
+  outline-offset: -2px;
+  color: var(--ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -197,7 +203,7 @@
   cursor: default;
 }
 .slot:focus-visible {
-  outline: 3px solid var(--splash);
+  outline: 3px solid #eef6ee;
   outline-offset: 2px;
 }
 .empty {
@@ -206,7 +212,27 @@
     inset 0 3px 6px rgba(0, 0, 0, 0.45),
     inset 0 0 0 2px rgba(200, 245, 59, 0.3);
 }
+.slot.changed {
+  outline: 0;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, #e2ff7a, #b4e02c);
+  box-shadow: 0 3px 0 rgba(30, 40, 10, 0.5);
+  color: #0a1f2b;
+}
+/* a refused word shakes in red */
+.slot.refused {
+  outline: 0;
+  background: linear-gradient(160deg, #ffb3a7, #ff7a66);
+  box-shadow: 0 3px 0 rgba(90, 20, 10, 0.5);
+  color: #3a0d06;
+}
 .sel {
+  outline: 0;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(160deg, #e2ff7a, #b4e02c);
+  color: #0a1f2b;
   transform: translateY(-4px);
   box-shadow:
     0 0 0 3px var(--splash),
@@ -257,32 +283,6 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.toast {
-  position: absolute;
-  z-index: 3;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(100% - 24px);
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: #eef6ee;
-  color: #0a1f2b;
-  font: 800 15px var(--font-sans);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 6px 18px rgba(2, 18, 26, 0.4);
-  animation: toastIn 0.18s ease-out;
-  pointer-events: none;
-}
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -6px);
-  }
-}
-
 /* ---- keyboard (laid out like Word Guess) ---- */
 .below {
   display: grid;

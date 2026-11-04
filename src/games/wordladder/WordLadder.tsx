@@ -207,7 +207,6 @@ export function WordLadder({ locale }: { locale: Locale }) {
       cells: [
         { label: t.steps, value: `${steps}` },
         { label: t.par, value: `${p.par}` },
-        { label: c.time, value: fmt(secs) },
         { label: c.score, value: score.toLocaleString(locale) },
       ],
       xp: r.xp,
@@ -836,7 +835,7 @@ export function WordLadder({ locale }: { locale: Locale }) {
                         <button
                           key={i}
                           type="button"
-                          className={`${s.tile} ${s.slot} ${ch ? "" : s.empty} ${sel === i && !typed && !bad ? s.sel : ""} ${teachHere && teachHere.pos === i ? s.teach : ""} ${typed && typed[i] && typed[i] !== letters(cur)[i] ? s.changed : ""}`}
+                          className={`${s.tile} ${s.slot} ${ch ? "" : s.empty} ${bad ? s.refused : ""} ${sel === i && !typed && !bad ? s.sel : ""} ${teachHere && teachHere.pos === i ? s.teach : ""} ${typed && typed[i] && typed[i] !== letters(cur)[i] ? s.changed : ""}`}
                           onClick={() => pickLetter(i)}
                           disabled={!playing}
                           aria-pressed={sel === i}
@@ -857,11 +856,10 @@ export function WordLadder({ locale }: { locale: Locale }) {
             </div>
           </div>
         )}
-        {toast && (
-          <div key={toast.n} className={s.toast} role="alert">
-            {toast.text}
-          </div>
-        )}
+        {/* why a step was refused, for screen readers (Hops says it, and the rung shakes) */}
+        <div className="sr-only" role="alert">
+          {toast?.text ?? ""}
+        </div>
       </div>
       {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
