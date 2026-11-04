@@ -28,6 +28,7 @@ import { pingpong } from "./pingpong";
 import { mancala } from "./mancala";
 import { scramble } from "./scramble";
 import { groups } from "./groups";
+import { hearts } from "./hearts";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -57,4 +58,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   mancala,
   scramble,
   groups,
+  hearts,
 };

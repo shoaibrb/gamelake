@@ -893,6 +893,35 @@ const de: GuideSet = {
         ["Ist Kalaha kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    hearts: {
+      intro:
+        "Spiele Hearts kostenlos gegen Hops den Frosch und seine Freunde Pip und Shelly. Gib drei Karten weiter, bediene die Farbe und weiche Herzen und der Pik-Dame aus: Jedes Herz zählt 1 Punkt, die Dame 13. Holst du alle 26, schießt du den Mond. Das Spiel endet, wenn jemand 100 Punkte erreicht, und der niedrigste Stand gewinnt. Wähle Leicht, Mittel oder Schwer, spiel das Tagesblatt oder online mit 2 bis 4 Freunden.",
+      howTo: [
+        "Jede Runde bekommst du 13 Karten. Tippe vor dem Spiel 3 Karten an und drücke Geben. Getauscht wird nach links, nach rechts und nach gegenüber; jede vierte Runde wird nicht getauscht.",
+        "Wer die Kreuz-2 hat, spielt sie im ersten Stich aus. Reihum nach links legt jeder eine Karte.",
+        "Du musst bedienen: Spiel eine Karte der ausgespielten Farbe, wenn du eine hast. Sonst darfst du jede Karte abwerfen, die Gelegenheit für die Pik-Dame oder ein Herz.",
+        "Die höchste Karte der ausgespielten Farbe gewinnt den Stich, und der Gewinner spielt als Nächstes aus. Herz darf erst ausgespielt werden, wenn vorher ein Herz gefallen ist.",
+        "Nach 13 Stichen zählt jedes gewonnene Herz 1 Punkt und die Pik-Dame 13. Holst du alle, schießt du den Mond: du bekommst 0, alle anderen 26. Bei 100 Punkten gewinnt der niedrigste Stand.",
+      ],
+      tips: [
+        "Gib die Pik-Dame weiter, außer du hast vier oder mehr kleinere Pik, hinter denen sie sich verstecken kann. Gib auch Pik-Ass und Pik-König ab: Sie fangen am Ende oft die Dame.",
+        "Gib eine kurze Farbe ab, zum Beispiel zwei Kreuz, damit du blank wirst. Kommt die Farbe, kannst du die Dame oder ein hohes Herz abwerfen.",
+        "Drunter bleiben: Musst du bedienen, spiel die höchste Karte, die noch unter der Gewinnerkarte liegt. So verlierst du den Stich und eine gefährliche Karte.",
+        "Im ersten Stich darf niemand Punkte abwerfen: eine gute Gelegenheit für dein höchstes Kreuz.",
+        "Hast du die Dame nicht, spiel kleine Pik aus. Wer sie hält, muss sie vielleicht spielen, und du liegst sicher darunter.",
+        "Achte auf die Punkte, die jeder in dieser Runde schon hat (die kleine Zahl neben dem Stand). Hat einer alle, nimm selbst ein Herz, um seinen Mond zu verhindern.",
+        "Am Lernen? Drück Zeig's mir: Hops markiert die Karten zum Weitergeben oder Spielen und sagt warum. Gecoachte Spiele sind Übung und zählen nicht als Siege.",
+        "Schalte den klassischen Look ein: grüner Filz, weiße Karten, ein graues Punktefenster und hüpfende Karten, wenn du gewinnst.",
+      ],
+      faq: [
+        ["Wie spielt man Hearts?", "Jeder bekommt 13 Karten, gibt 3 weiter und legt dann pro Stich eine Karte, wobei er die ausgespielte Farbe bedient, wenn er kann. Jedes gewonnene Herz zählt 1 Punkt, die Pik-Dame 13. Erreicht jemand 100 Punkte, gewinnt der Spieler mit den wenigsten."],
+        ["Was heißt den Mond schießen?", "Holst du in einer Runde alle 13 Herzen und die Pik-Dame, schießt du den Mond: Du bekommst 0 Punkte und jeder andere 26."],
+        ["Wie viel zählt die Pik-Dame?", "13 Punkte, so viel wie alle Herzen zusammen. Deshalb geben die meisten sie weiter oder werfen sie in einen Stich, den sie nicht gewinnen können."],
+        ["Wann darf man Herz ausspielen?", "Erst wenn Herz gebrochen ist, also in einem früheren Stich schon ein Herz abgeworfen wurde. Hast du nur noch Herzen, darfst du trotzdem eins ausspielen."],
+        ["Was ist das Tagesblatt?", "Jeden Tag bekommen alle dieselben Karten und dieselben getauschten Karten. Par ist, wie viele Punkte Hops auf deinem Platz holt; schaffst du so viele oder weniger, schlägst du Par."],
+        ["Kann ich Hearts online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, 2, 3 oder 4 Spieler, und schick den Link. Hops und seine Freunde füllen freie Plätze, und der Tisch prüft jeden Zug."],
+      ],
+    },
   },
 };
 

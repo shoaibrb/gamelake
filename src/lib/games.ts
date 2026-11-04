@@ -35,7 +35,8 @@ export type GameArt =
   | "pingpong"
   | "mancala"
   | "scramble"
-  | "groups";
+  | "groups"
+  | "hearts";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -55,6 +56,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "mancala",
   "scramble",
   "groups",
+  "hearts",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -672,6 +674,23 @@ export const games: Game[] = [
       tr: "Taşları dağıt, ekstra hamle kazan, taş topla.",
       fr: "Semez les perles, rejouez et capturez.",
       de: "Perlen verteilen, Extrazüge holen, Steine erbeuten.",
+    },
+  },
+  {
+    id: "hearts",
+    art: "hearts",
+    category: "cards",
+    daily: true,
+    original: true,
+    name: { en: "Hearts", es: "Corazones", pt: "Copas", tr: "Hearts", fr: "Dame de pique", de: "Hearts" },
+    slug: { en: "hearts", es: "juego-corazones", pt: "jogo-de-copas", tr: "hearts", fr: "dame-de-pique", de: "hearts-spielen" },
+    blurb: {
+      en: "Dodge the hearts and the Queen of spades with Hops and friends.",
+      es: "Esquiva los corazones y la reina de picas con Hops y sus amigos.",
+      pt: "Fuja das copas e da dama de espadas com o Hops e amigos.",
+      tr: "Hops ve arkadaşlarıyla kupalardan ve maça kızından kaç.",
+      fr: "Évitez les cœurs et la dame de pique avec Hops et ses amis.",
+      de: "Weiche Herzen und der Pik-Dame aus, mit Hops und Freunden.",
     },
   },
 ];

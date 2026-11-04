@@ -571,7 +571,33 @@ export type DiagramSpec =
   | AirHockeyDiagram
   | DinoRunDiagram
   | PingPongDiagram
-  | MancalaDiagram;
+  | MancalaDiagram
+  | HeartsDiagram;
+
+/**
+ * A Hearts table from above: you at the bottom, Hops left, Pip top, Shelly right (seats 0–3).
+ * Cards are written "Qs", "10h", "Ac", "2d".
+ */
+export type HeartsDiagram = {
+  kind: "hearts";
+  /** The trick by seat ("" = not played yet). */
+  trick?: [string, string, string, string];
+  /** Seat that led the trick (small lime dot under its card). */
+  lead?: number;
+  /** Seat taking the trick: its name turns lime and an arrow points to it. */
+  winner?: number;
+  /** Your hand, left to right. */
+  hand?: string[];
+  /** Cards to ring in lime (the card to play, cards to pass). */
+  ring?: string[];
+  /** Cards to ring in orange (danger). */
+  warn?: string[];
+  /** Arrow from your hand to the player you pass to. */
+  pass?: "left" | "right" | "across";
+  /** Points each seat has, shown after its name. */
+  points?: [number, number, number, number];
+  maxWidth?: number;
+};
 
 /**
  * Mancala board in the game's own order: `board[0..5]` are your pits (bottom row, left to right),

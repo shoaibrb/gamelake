@@ -1,0 +1,577 @@
+import type { Locale } from "@/lib/i18n";
+import type { PassDir, PassWhy, PlayWhy } from "./engine";
+
+export type HeartsStrings = {
+  help: string;
+  /** By position: you (bottom), Hops (left), Pip the duck (top), Shelly the turtle (right). */
+  names: [string, string, string, string];
+  passPick: (dir: PassDir) => string;
+  passBtn: string;
+  dir: Record<PassDir, string>;
+  hold: string;
+  got: (name: string) => string;
+  waitPass: string;
+  lead2c: string;
+  yourTurn: string;
+  thinking: (name: string) => string;
+  follow: string;
+  notBroken: string;
+  firstClean: string;
+  broken: string;
+  tookQueen: (name: string) => string;
+  youQueen: string;
+  youTook: (pts: number) => string;
+  moonYou: string;
+  moonOther: (name: string) => string;
+  handOver: (n: number) => string;
+  thisHand: string;
+  total: string;
+  nextHand: string;
+  results: string;
+  points: string;
+  par: string;
+  dailyIntro: (par: number) => string;
+  dailyWin: (pts: number, par: number) => string;
+  dailyLose: (pts: number, par: number) => string;
+  dailyAgain: string;
+  wins: (name: string) => string;
+  fast: string;
+  moons: string;
+  hands: string;
+  score: string;
+  resume: string;
+  hopTakes: (name: string) => string;
+  ready: string;
+  newHand: (n: number, dir: PassDir) => string;
+  teachPass: Record<PassWhy, string>;
+  teachPlay: Record<PlayWhy, string>;
+};
+
+export const heartsStrings: Record<Locale, HeartsStrings> = {
+  en: {
+    help: "Pass 3 cards, then follow suit. Each heart is 1 point, the Queen of spades is 13. Take all 26 to shoot the moon. At 100 the lowest score wins.",
+    names: ["You", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      d === "across"
+        ? "Pick 3 cards to pass across."
+        : `Pick 3 cards to pass ${d}.`,
+    passBtn: "Pass",
+    dir: { left: "Left", right: "Right", across: "Across", hold: "Keep" },
+    hold: "No passing this hand. The 2♣ leads!",
+    got: (n) => `${n} passed you these 3 cards.`,
+    waitPass: "Waiting for the others to pass…",
+    lead2c: "You have the 2♣: lead it to start!",
+    yourTurn: "Your turn: tap a card to play it.",
+    thinking: (n) => `${n} is thinking…`,
+    follow: "Follow suit: play a card of the suit that was led.",
+    notBroken: "Hearts aren't broken yet: lead another suit.",
+    firstClean: "No points on the first trick: play something else.",
+    broken: "Hearts are broken!",
+    tookQueen: (n) => `${n} took the Queen of spades: 13 points!`,
+    youQueen: "Ouch! You took the Queen of spades.",
+    youTook: (p) => (p === 1 ? "You took 1 point." : `You took ${p} points.`),
+    moonYou: "You shot the moon! Everyone else gets 26.",
+    moonOther: (n) => `${n} shot the moon! Everyone else gets 26.`,
+    handOver: (n) => `Hand ${n} over`,
+    thisHand: "This hand",
+    total: "Total",
+    nextHand: "Next hand",
+    results: "Final scores",
+    points: "Points",
+    par: "Par",
+    dailyIntro: (p) => `Today's deal: take ${p} points or fewer to beat par.`,
+    dailyWin: (pts, par) => `${pts} points, par ${par}: you beat it!`,
+    dailyLose: (pts, par) => `${pts} points, par ${par}. So close!`,
+    dailyAgain: "Play a full game",
+    wins: (n) => `${n} wins!`,
+    fast: "Fast",
+    moons: "Moons",
+    hands: "Hands",
+    score: "Score",
+    resume: "Welcome back! Your game is just as you left it.",
+    hopTakes: (n) => `${n} left, so Hops plays their cards.`,
+    ready: "Waiting for the others…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Hand ${n}: no passing!`
+        : `Hand ${n}: pass ${d === "across" ? "across" : d}.`,
+    teachPass: {
+      queen:
+        "Pass the Queen of spades: she's 13 points, and you don't have enough small spades to hide her.",
+      bigSpade:
+        "Pass your big spade: the Ace or King of spades can end up catching the Queen.",
+      void: "Pass your short suit: with none of it left, you can throw away bad cards when it's led.",
+      bigHeart:
+        "Pass high hearts: they win tricks, and tricks with hearts cost points.",
+      high: "Pass high cards: they win tricks, and tricks can carry points.",
+      moon: "Wow, what a hand! Keep your hearts and pass your smallest cards: you could shoot the moon.",
+    },
+    teachPlay: {
+      twoClubs: "Whoever has the 2 of clubs always starts the hand.",
+      only: "This is the only card you're allowed to play.",
+      duck: "Play your highest card that's still lower than the winning one: you lose the trick and lose a big card.",
+      firstTrick:
+        "Nobody may throw points on the first trick, so it's a safe time to dump a high card.",
+      lastClean:
+        "You're last and this trick has no points: win it with your highest card, for free.",
+      mustWin:
+        "All your cards are higher, so play the lowest: someone after you might still beat it.",
+      dumpQueen:
+        "You can't follow suit: throw away the Queen of spades and give her 13 points away!",
+      dumpBigSpade:
+        "You can't follow suit: drop your big spade so it can't catch the Queen later.",
+      dumpHeart:
+        "You can't follow suit: throw away a high heart while you can.",
+      dumpHigh:
+        "You can't follow suit: throw away your most dangerous high card.",
+      leadLow:
+        "Lead a low card: someone else will most likely have to win this trick.",
+      leadSpades:
+        "Lead a small spade: it helps force the Queen of spades out while you're safe.",
+      leadVoid:
+        "Lead your last card of this suit: next time it's led, you can throw away a bad card.",
+      stopMoon:
+        "Someone is taking every point! Take a point now to stop their moon shot.",
+      moon: "You're going for the moon: win every trick with your strongest cards!",
+    },
+  },
+  es: {
+    help: "Pasa 3 cartas y luego sigue el palo. Cada corazón vale 1 punto y la reina de picas 13. Llévate los 26 para disparar a la luna. A los 100 gana quien tenga menos.",
+    names: ["Tú", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      `Elige 3 cartas para pasar ${d === "left" ? "a la izquierda" : d === "right" ? "a la derecha" : "al frente"}.`,
+    passBtn: "Pasar",
+    dir: {
+      left: "Izquierda",
+      right: "Derecha",
+      across: "Al frente",
+      hold: "Sin pase",
+    },
+    hold: "En esta mano no se pasa. ¡Sale el 2♣!",
+    got: (n) => `${n} te pasó estas 3 cartas.`,
+    waitPass: "Esperando a que pasen los demás…",
+    lead2c: "Tienes el 2♣: ¡sal con él!",
+    yourTurn: "Tu turno: toca una carta para jugarla.",
+    thinking: (n) => `${n} está pensando…`,
+    follow: "Sigue el palo: juega una carta del palo que salió.",
+    notBroken: "Los corazones aún no están rotos: sal con otro palo.",
+    firstClean: "No se pueden dar puntos en la primera baza: juega otra carta.",
+    broken: "¡Corazones rotos!",
+    tookQueen: (n) => `${n} se llevó la reina de picas: ¡13 puntos!`,
+    youQueen: "¡Ay! Te llevaste la reina de picas.",
+    youTook: (p) =>
+      p === 1 ? "Te llevaste 1 punto." : `Te llevaste ${p} puntos.`,
+    moonYou: "¡Disparaste a la luna! Los demás suman 26.",
+    moonOther: (n) => `¡${n} disparó a la luna! Los demás suman 26.`,
+    handOver: (n) => `Fin de la mano ${n}`,
+    thisHand: "Esta mano",
+    total: "Total",
+    nextHand: "Siguiente mano",
+    results: "Resultado final",
+    points: "Puntos",
+    par: "Par",
+    dailyIntro: (p) =>
+      `Reparto del día: llévate ${p} puntos o menos para batir el par.`,
+    dailyWin: (pts, par) => `${pts} puntos, par ${par}: ¡lo batiste!`,
+    dailyLose: (pts, par) => `${pts} puntos, par ${par}. ¡Casi!`,
+    dailyAgain: "Jugar una partida",
+    wins: (n) => `¡Gana ${n}!`,
+    fast: "Rápido",
+    moons: "Lunas",
+    hands: "Manos",
+    score: "Puntos",
+    resume: "¡Hola de nuevo! Tu partida sigue como la dejaste.",
+    hopTakes: (n) => `${n} se fue: Hops juega sus cartas.`,
+    ready: "Esperando a los demás…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Mano ${n}: ¡sin pase!`
+        : `Mano ${n}: pasa ${d === "left" ? "a la izquierda" : d === "right" ? "a la derecha" : "al frente"}.`,
+    teachPass: {
+      queen:
+        "Pasa la reina de picas: vale 13 puntos y no tienes suficientes picas bajas para esconderla.",
+      bigSpade:
+        "Pasa tu pica alta: el as o el rey de picas pueden acabar cazando a la reina.",
+      void: "Pasa tu palo corto: sin cartas de ese palo, podrás tirar cartas malas cuando salga.",
+      bigHeart:
+        "Pasa corazones altos: ganan bazas, y las bazas con corazones dan puntos.",
+      high: "Pasa cartas altas: ganan bazas, y las bazas pueden traer puntos.",
+      moon: "¡Qué mano! Quédate los corazones y pasa tus cartas más bajas: podrías disparar a la luna.",
+    },
+    teachPlay: {
+      twoClubs: "Quien tiene el 2 de tréboles siempre empieza la mano.",
+      only: "Es la única carta que puedes jugar.",
+      duck: "Juega tu carta más alta que siga por debajo de la ganadora: pierdes la baza y te quitas una carta alta.",
+      firstTrick:
+        "En la primera baza nadie puede dar puntos: buen momento para soltar una carta alta.",
+      lastClean:
+        "Juegas el último y la baza no tiene puntos: gánala con tu carta más alta, gratis.",
+      mustWin:
+        "Todas tus cartas son más altas: juega la más baja, alguien detrás aún puede superarla.",
+      dumpQueen:
+        "No puedes seguir el palo: ¡tira la reina de picas y regala sus 13 puntos!",
+      dumpBigSpade:
+        "No puedes seguir el palo: suelta tu pica alta para que no cace a la reina después.",
+      dumpHeart:
+        "No puedes seguir el palo: tira un corazón alto ahora que puedes.",
+      dumpHigh: "No puedes seguir el palo: tira tu carta alta más peligrosa.",
+      leadLow:
+        "Sal con una carta baja: lo más probable es que otro tenga que ganar la baza.",
+      leadSpades:
+        "Sal con una pica baja: ayuda a sacar la reina de picas mientras tú estás a salvo.",
+      leadVoid:
+        "Sal con tu última carta de este palo: la próxima vez podrás tirar una carta mala.",
+      stopMoon:
+        "¡Alguien se está llevando todos los puntos! Llévate uno ahora para frenar su luna.",
+      moon: "Vas a por la luna: ¡gana cada baza con tus cartas más fuertes!",
+    },
+  },
+  pt: {
+    help: "Passe 3 cartas e depois siga o naipe. Cada copas vale 1 ponto e a dama de espadas 13. Leve os 26 para atirar na lua. Aos 100, vence quem tiver menos.",
+    names: ["Você", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      `Escolha 3 cartas para passar ${d === "left" ? "à esquerda" : d === "right" ? "à direita" : "para a frente"}.`,
+    passBtn: "Passar",
+    dir: {
+      left: "Esquerda",
+      right: "Direita",
+      across: "Frente",
+      hold: "Sem passe",
+    },
+    hold: "Nesta mão ninguém passa. O 2♣ começa!",
+    got: (n) => `${n} passou estas 3 cartas para você.`,
+    waitPass: "Esperando os outros passarem…",
+    lead2c: "Você tem o 2♣: comece com ele!",
+    yourTurn: "Sua vez: toque numa carta para jogar.",
+    thinking: (n) => `${n} está pensando…`,
+    follow: "Siga o naipe: jogue uma carta do naipe que saiu.",
+    notBroken: "As copas ainda não foram quebradas: comece com outro naipe.",
+    firstClean: "Na primeira vaza não vale dar pontos: jogue outra carta.",
+    broken: "Copas quebradas!",
+    tookQueen: (n) => `${n} levou a dama de espadas: 13 pontos!`,
+    youQueen: "Ai! Você levou a dama de espadas.",
+    youTook: (p) =>
+      p === 1 ? "Você levou 1 ponto." : `Você levou ${p} pontos.`,
+    moonYou: "Você atirou na lua! Todos os outros levam 26.",
+    moonOther: (n) => `${n} atirou na lua! Todos os outros levam 26.`,
+    handOver: (n) => `Fim da mão ${n}`,
+    thisHand: "Esta mão",
+    total: "Total",
+    nextHand: "Próxima mão",
+    results: "Resultado final",
+    points: "Pontos",
+    par: "Par",
+    dailyIntro: (p) =>
+      `Mão do dia: leve ${p} pontos ou menos para bater o par.`,
+    dailyWin: (pts, par) => `${pts} pontos, par ${par}: você bateu!`,
+    dailyLose: (pts, par) => `${pts} pontos, par ${par}. Quase!`,
+    dailyAgain: "Jogar uma partida",
+    wins: (n) => `${n} vence!`,
+    fast: "Rápido",
+    moons: "Luas",
+    hands: "Mãos",
+    score: "Pontos",
+    resume: "Bem-vindo de volta! Sua partida está como você deixou.",
+    hopTakes: (n) => `${n} saiu, então o Hops joga as cartas.`,
+    ready: "Esperando os outros…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Mão ${n}: sem passe!`
+        : `Mão ${n}: passe ${d === "left" ? "à esquerda" : d === "right" ? "à direita" : "para a frente"}.`,
+    teachPass: {
+      queen:
+        "Passe a dama de espadas: ela vale 13 pontos e você não tem espadas baixas suficientes para escondê-la.",
+      bigSpade:
+        "Passe sua espada alta: o ás ou o rei de espadas podem acabar pegando a dama.",
+      void: "Passe seu naipe curto: sem cartas dele, você descarta cartas ruins quando ele sair.",
+      bigHeart:
+        "Passe copas altas: elas ganham vazas, e vazas com copas custam pontos.",
+      high: "Passe cartas altas: elas ganham vazas, e vazas podem trazer pontos.",
+      moon: "Que mão! Fique com as copas e passe suas cartas mais baixas: dá para atirar na lua.",
+    },
+    teachPlay: {
+      twoClubs: "Quem tem o 2 de paus sempre começa a mão.",
+      only: "Esta é a única carta que você pode jogar.",
+      duck: "Jogue sua carta mais alta que ainda perde para a vencedora: você perde a vaza e se livra de uma carta alta.",
+      firstTrick:
+        "Ninguém pode dar pontos na primeira vaza: boa hora para soltar uma carta alta.",
+      lastClean:
+        "Você é o último e a vaza não tem pontos: ganhe com sua carta mais alta, de graça.",
+      mustWin:
+        "Todas as suas cartas são mais altas: jogue a mais baixa, alguém depois pode cobri-la.",
+      dumpQueen:
+        "Você não tem o naipe: descarte a dama de espadas e dê os 13 pontos a outro!",
+      dumpBigSpade:
+        "Você não tem o naipe: solte sua espada alta para ela não pegar a dama depois.",
+      dumpHeart: "Você não tem o naipe: descarte uma copas alta enquanto pode.",
+      dumpHigh: "Você não tem o naipe: descarte sua carta alta mais perigosa.",
+      leadLow:
+        "Comece com uma carta baixa: provavelmente outro jogador terá de ganhar a vaza.",
+      leadSpades:
+        "Comece com uma espada baixa: isso ajuda a tirar a dama de espadas enquanto você está seguro.",
+      leadVoid:
+        "Jogue sua última carta deste naipe: na próxima vez, você poderá descartar uma carta ruim.",
+      stopMoon:
+        "Alguém está levando todos os pontos! Leve um agora para impedir a lua.",
+      moon: "Você vai atirar na lua: ganhe todas as vazas com suas cartas mais fortes!",
+    },
+  },
+  tr: {
+    help: "3 kart ver, sonra renge uy. Her kupa 1 puan, maça kızı 13 puan. 26 puanın hepsini alırsan aya ateş edersin. 100'e ulaşılınca en az puanı olan kazanır.",
+    names: ["Sen", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      `${d === "left" ? "Soldakine" : d === "right" ? "Sağdakine" : "Karşıdakine"} vermek için 3 kart seç.`,
+    passBtn: "Ver",
+    dir: { left: "Sola", right: "Sağa", across: "Karşıya", hold: "Yok" },
+    hold: "Bu elde kart verilmiyor. 2♣ başlar!",
+    got: (n) => `${n} sana bu 3 kartı verdi.`,
+    waitPass: "Diğerlerinin kart vermesi bekleniyor…",
+    lead2c: "2♣ sende: onunla başla!",
+    yourTurn: "Sıra sende: oynamak için bir karta dokun.",
+    thinking: (n) => `${n} düşünüyor…`,
+    follow: "Renge uy: açılan renkten bir kart oyna.",
+    notBroken: "Kupalar henüz kırılmadı: başka bir renkle aç.",
+    firstClean: "İlk elde puan verilmez: başka bir kart oyna.",
+    broken: "Kupalar kırıldı!",
+    tookQueen: (n) => `${n} maça kızını aldı: 13 puan!`,
+    youQueen: "Eyvah! Maça kızını sen aldın.",
+    youTook: (p) => `${p} puan aldın.`,
+    moonYou: "Aya ateş ettin! Diğer herkes 26 puan alır.",
+    moonOther: (n) => `${n} aya ateş etti! Diğer herkes 26 puan alır.`,
+    handOver: (n) => `${n}. el bitti`,
+    thisHand: "Bu el",
+    total: "Toplam",
+    nextHand: "Sonraki el",
+    results: "Sonuçlar",
+    points: "Puan",
+    par: "Par",
+    dailyIntro: (p) =>
+      `Günün dağıtımı: parı geçmek için en fazla ${p} puan al.`,
+    dailyWin: (pts, par) => `${pts} puan, par ${par}: geçtin!`,
+    dailyLose: (pts, par) => `${pts} puan, par ${par}. Az kaldı!`,
+    dailyAgain: "Tam oyun oyna",
+    wins: (n) => `${n} kazandı!`,
+    fast: "Hızlı",
+    moons: "Ay",
+    hands: "El",
+    score: "Puan",
+    resume: "Tekrar hoş geldin! Oyunun bıraktığın gibi duruyor.",
+    hopTakes: (n) => `${n} ayrıldı, kartlarını Hops oynuyor.`,
+    ready: "Diğerleri bekleniyor…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `${n}. el: kart verilmiyor!`
+        : `${n}. el: ${d === "left" ? "sola" : d === "right" ? "sağa" : "karşıya"} ver.`,
+    teachPass: {
+      queen:
+        "Maça kızını ver: 13 puan ediyor ve onu saklayacak kadar küçük maçan yok.",
+      bigSpade:
+        "Büyük maçanı ver: maça ası ya da papazı sonunda kızı yakalayabilir.",
+      void: "Kısa rengini ver: o renkten kartın kalmazsa, açıldığında kötü kartlarını atabilirsin.",
+      bigHeart: "Büyük kupaları ver: el alırlar, kupalı eller de puan getirir.",
+      high: "Büyük kartları ver: el alırlar, eller de puan taşıyabilir.",
+      moon: "Ne el ama! Kupalarını tut, en küçük kartlarını ver: aya ateş edebilirsin.",
+    },
+    teachPlay: {
+      twoClubs: "Sinek ikilisi kimdeyse eli o başlatır.",
+      only: "Oynayabileceğin tek kart bu.",
+      duck: "Kazanan karttan küçük olan en büyük kartını oyna: eli kaybedersin ve büyük bir karttan kurtulursun.",
+      firstTrick:
+        "İlk elde kimse puan atamaz: büyük bir kartı atmak için güvenli an.",
+      lastClean:
+        "Sonuncusun ve bu elde puan yok: en büyük kartınla al, bedavaya.",
+      mustWin:
+        "Tüm kartların daha büyük: en küçüğünü oyna, senden sonraki biri geçebilir.",
+      dumpQueen: "Renge uyamıyorsun: maça kızını at ve 13 puanı başkasına ver!",
+      dumpBigSpade:
+        "Renge uyamıyorsun: büyük maçanı at ki sonra kızı yakalamasın.",
+      dumpHeart: "Renge uyamıyorsun: fırsat varken büyük bir kupa at.",
+      dumpHigh: "Renge uyamıyorsun: en tehlikeli büyük kartını at.",
+      leadLow:
+        "Küçük bir kartla aç: büyük ihtimalle eli başkası almak zorunda kalır.",
+      leadSpades:
+        "Küçük bir maçayla aç: sen güvendeyken maça kızını dışarı çıkarmaya yardım eder.",
+      leadVoid:
+        "Bu renkteki son kartınla aç: bir dahaki sefere kötü bir kart atabilirsin.",
+      stopMoon:
+        "Biri bütün puanları topluyor! Aya ateşini durdurmak için şimdi bir puan al.",
+      moon: "Aya ateş ediyorsun: en güçlü kartlarınla her eli al!",
+    },
+  },
+  fr: {
+    help: "Passez 3 cartes, puis fournissez la couleur. Chaque cœur vaut 1 point, la dame de pique 13. Prenez les 26 pour faire un grand chelem. À 100, le plus petit score gagne.",
+    names: ["Vous", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      `Choisissez 3 cartes à passer ${d === "left" ? "à gauche" : d === "right" ? "à droite" : "en face"}.`,
+    passBtn: "Passer",
+    dir: { left: "Gauche", right: "Droite", across: "En face", hold: "Aucun" },
+    hold: "Pas d'échange pour cette donne. Le 2♣ commence !",
+    got: (n) => `${n} vous a passé ces 3 cartes.`,
+    waitPass: "On attend que les autres passent…",
+    lead2c: "Vous avez le 2♣ : entamez avec !",
+    yourTurn: "À vous : touchez une carte pour la jouer.",
+    thinking: (n) => `${n} réfléchit…`,
+    follow: "Fournissez : jouez une carte de la couleur demandée.",
+    notBroken:
+      "Les cœurs ne sont pas encore ouverts : entamez une autre couleur.",
+    firstClean: "Pas de points au premier pli : jouez autre chose.",
+    broken: "Les cœurs sont ouverts !",
+    tookQueen: (n) => `${n} a pris la dame de pique : 13 points !`,
+    youQueen: "Aïe ! Vous avez pris la dame de pique.",
+    youTook: (p) =>
+      p === 1 ? "Vous prenez 1 point." : `Vous prenez ${p} points.`,
+    moonYou: "Grand chelem ! Tous les autres prennent 26 points.",
+    moonOther: (n) =>
+      `${n} fait le grand chelem ! Tous les autres prennent 26.`,
+    handOver: (n) => `Fin de la donne ${n}`,
+    thisHand: "Cette donne",
+    total: "Total",
+    nextHand: "Donne suivante",
+    results: "Résultats",
+    points: "Points",
+    par: "Par",
+    dailyIntro: (p) =>
+      `Donne du jour : prenez ${p} points ou moins pour battre le par.`,
+    dailyWin: (pts, par) => `${pts} points, par ${par} : battu !`,
+    dailyLose: (pts, par) => `${pts} points, par ${par}. Presque !`,
+    dailyAgain: "Jouer une partie",
+    wins: (n) => `${n} gagne !`,
+    fast: "Rapide",
+    moons: "Chelems",
+    hands: "Donnes",
+    score: "Score",
+    resume: "Re-bonjour ! Votre partie vous attendait.",
+    hopTakes: (n) => `${n} est parti : Hops joue ses cartes.`,
+    ready: "On attend les autres…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Donne ${n} : pas d'échange !`
+        : `Donne ${n} : passez ${d === "left" ? "à gauche" : d === "right" ? "à droite" : "en face"}.`,
+    teachPass: {
+      queen:
+        "Passez la dame de pique : elle vaut 13 points et vous n'avez pas assez de petits piques pour la cacher.",
+      bigSpade:
+        "Passez votre gros pique : l'as ou le roi de pique peut finir par attraper la dame.",
+      void: "Passez votre couleur courte : sans elle, vous pourrez vous défausser de mauvaises cartes.",
+      bigHeart:
+        "Passez les gros cœurs : ils gagnent des plis, et les plis avec des cœurs coûtent des points.",
+      high: "Passez les cartes hautes : elles gagnent des plis, et les plis peuvent porter des points.",
+      moon: "Quelle main ! Gardez vos cœurs et passez vos plus petites cartes : le grand chelem est possible.",
+    },
+    teachPlay: {
+      twoClubs: "Celui qui a le 2 de trèfle commence toujours la donne.",
+      only: "C'est la seule carte que vous pouvez jouer.",
+      duck: "Jouez votre plus haute carte qui reste sous la gagnante : vous perdez le pli et vous débarrassez d'une grosse carte.",
+      firstTrick:
+        "Personne ne peut donner de points au premier pli : c'est le moment de lâcher une carte haute.",
+      lastClean:
+        "Vous jouez en dernier et le pli n'a pas de points : prenez-le avec votre plus haute carte, gratuitement.",
+      mustWin:
+        "Toutes vos cartes sont plus hautes : jouez la plus basse, quelqu'un après vous peut encore monter.",
+      dumpQueen:
+        "Vous ne pouvez pas fournir : défaussez la dame de pique et offrez ses 13 points !",
+      dumpBigSpade:
+        "Vous ne pouvez pas fournir : lâchez votre gros pique pour qu'il n'attrape pas la dame.",
+      dumpHeart:
+        "Vous ne pouvez pas fournir : défaussez un gros cœur tant que vous pouvez.",
+      dumpHigh:
+        "Vous ne pouvez pas fournir : défaussez votre carte haute la plus dangereuse.",
+      leadLow:
+        "Entamez petit : quelqu'un d'autre devra sans doute prendre ce pli.",
+      leadSpades:
+        "Entamez un petit pique : ça aide à faire tomber la dame de pique pendant que vous êtes à l'abri.",
+      leadVoid:
+        "Jouez votre dernière carte de cette couleur : la prochaine fois, vous pourrez vous défausser.",
+      stopMoon:
+        "Quelqu'un prend tous les points ! Prenez-en un pour stopper son grand chelem.",
+      moon: "Vous visez le grand chelem : gagnez chaque pli avec vos cartes les plus fortes !",
+    },
+  },
+  de: {
+    help: "Gib 3 Karten weiter, dann bediene die Farbe. Jedes Herz zählt 1 Punkt, die Pik-Dame 13. Holst du alle 26, schießt du den Mond. Bei 100 gewinnt der niedrigste Stand.",
+    names: ["Du", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      `Wähle 3 Karten, die du ${d === "left" ? "nach links" : d === "right" ? "nach rechts" : "nach gegenüber"} gibst.`,
+    passBtn: "Geben",
+    dir: { left: "Links", right: "Rechts", across: "Gegenüber", hold: "Keine" },
+    hold: "In dieser Runde wird nicht getauscht. Die Kreuz-2 spielt aus!",
+    got: (n) => `${n} hat dir diese 3 Karten gegeben.`,
+    waitPass: "Warte, bis die anderen getauscht haben…",
+    lead2c: "Du hast die Kreuz-2: spiel sie aus!",
+    yourTurn: "Du bist dran: tippe auf eine Karte.",
+    thinking: (n) => `${n} überlegt…`,
+    follow: "Farbe bedienen: spiel eine Karte der ausgespielten Farbe.",
+    notBroken: "Herz ist noch nicht gebrochen: spiel eine andere Farbe aus.",
+    firstClean: "Im ersten Stich keine Punkte: spiel etwas anderes.",
+    broken: "Herz ist gebrochen!",
+    tookQueen: (n) => `${n} hat die Pik-Dame: 13 Punkte!`,
+    youQueen: "Autsch! Du hast die Pik-Dame bekommen.",
+    youTook: (p) =>
+      p === 1 ? "Du hast 1 Punkt bekommen." : `Du hast ${p} Punkte bekommen.`,
+    moonYou: "Du hast den Mond geschossen! Alle anderen bekommen 26.",
+    moonOther: (n) => `${n} hat den Mond geschossen! Alle anderen bekommen 26.`,
+    handOver: (n) => `Runde ${n} vorbei`,
+    thisHand: "Diese Runde",
+    total: "Gesamt",
+    nextHand: "Nächste Runde",
+    results: "Endstand",
+    points: "Punkte",
+    par: "Par",
+    dailyIntro: (p) =>
+      `Heutiges Blatt: hol ${p} Punkte oder weniger, um Par zu schlagen.`,
+    dailyWin: (pts, par) => `${pts} Punkte, Par ${par}: geschafft!`,
+    dailyLose: (pts, par) => `${pts} Punkte, Par ${par}. Knapp!`,
+    dailyAgain: "Ganzes Spiel spielen",
+    wins: (n) => `${n} gewinnt!`,
+    fast: "Schnell",
+    moons: "Monde",
+    hands: "Runden",
+    score: "Stand",
+    resume: "Willkommen zurück! Dein Spiel wartet auf dich.",
+    hopTakes: (n) => `${n} ist gegangen, Hops spielt die Karten.`,
+    ready: "Warte auf die anderen…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Runde ${n}: kein Tausch!`
+        : `Runde ${n}: ${d === "left" ? "nach links" : d === "right" ? "nach rechts" : "nach gegenüber"} geben.`,
+    teachPass: {
+      queen:
+        "Gib die Pik-Dame weiter: Sie zählt 13 Punkte, und du hast zu wenig kleine Pik, um sie zu verstecken.",
+      bigSpade:
+        "Gib dein hohes Pik weiter: Pik-Ass oder Pik-König können am Ende die Dame fangen.",
+      void: "Gib deine kurze Farbe weiter: Ohne sie kannst du schlechte Karten abwerfen, wenn sie kommt.",
+      bigHeart:
+        "Gib hohe Herzen weiter: Sie gewinnen Stiche, und Stiche mit Herz kosten Punkte.",
+      high: "Gib hohe Karten weiter: Sie gewinnen Stiche, und Stiche können Punkte tragen.",
+      moon: "Was für ein Blatt! Behalte deine Herzen und gib die kleinsten Karten ab: Du könntest den Mond schießen.",
+    },
+    teachPlay: {
+      twoClubs: "Wer die Kreuz-2 hat, beginnt immer die Runde.",
+      only: "Das ist die einzige Karte, die du spielen darfst.",
+      duck: "Spiel deine höchste Karte, die noch unter der Gewinnerkarte liegt: Du verlierst den Stich und eine hohe Karte.",
+      firstTrick:
+        "Im ersten Stich darf niemand Punkte abwerfen: ein sicherer Moment für eine hohe Karte.",
+      lastClean:
+        "Du bist Letzter und der Stich hat keine Punkte: nimm ihn mit deiner höchsten Karte, gratis.",
+      mustWin:
+        "Alle deine Karten sind höher: spiel die niedrigste, jemand nach dir kann noch drüber.",
+      dumpQueen:
+        "Du kannst nicht bedienen: wirf die Pik-Dame ab und verschenk ihre 13 Punkte!",
+      dumpBigSpade:
+        "Du kannst nicht bedienen: wirf dein hohes Pik ab, damit es später nicht die Dame fängt.",
+      dumpHeart:
+        "Du kannst nicht bedienen: wirf ein hohes Herz ab, solange es geht.",
+      dumpHigh:
+        "Du kannst nicht bedienen: wirf deine gefährlichste hohe Karte ab.",
+      leadLow:
+        "Spiel eine niedrige Karte aus: Wahrscheinlich muss jemand anderes den Stich nehmen.",
+      leadSpades:
+        "Spiel ein kleines Pik aus: Das lockt die Pik-Dame heraus, während du sicher bist.",
+      leadVoid:
+        "Spiel deine letzte Karte dieser Farbe: Beim nächsten Mal kannst du eine schlechte Karte abwerfen.",
+      stopMoon:
+        "Jemand holt alle Punkte! Nimm jetzt einen Punkt, um den Mond zu stoppen.",
+      moon: "Du willst den Mond schießen: gewinn jeden Stich mit deinen stärksten Karten!",
+    },
+  },
+};

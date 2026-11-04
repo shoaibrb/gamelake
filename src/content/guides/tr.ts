@@ -893,6 +893,35 @@ const tr: GuideSet = {
         ["Mangala ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
       ],
     },
+    hearts: {
+      intro:
+        "Hearts'ı Hops kurbağa ve arkadaşları Pip ile Shelly'ye karşı ücretsiz oyna. 3 kart ver, renge uy, kupalardan ve maça kızından kaç: her kupa 1 puan, maça kızı 13 puan. 26 puanın hepsini alırsan aya ateş edersin. Biri 100 puana ulaşınca oyun biter ve en az puanı olan kazanır. Kolay, Orta ya da Zor seç, günün dağıtımını dene ya da 2–4 arkadaşınla online oyna.",
+      howTo: [
+        "Her elde 13 kart alırsın. Oynamadan önce vereceğin 3 karta dokun ve Ver'e bas. Sırayla sola, sağa ve karşıya verilir; her dördüncü elde kart verilmez.",
+        "Sinek ikilisi kimdeyse ilk eli onunla açar. Sola doğru herkes bir kart oynar.",
+        "Renge uymak zorunlusun: açılan renkten kartın varsa onu oyna. Yoksa istediğin kartı atabilirsin; maça kızını ya da bir kupayı atmanın tam zamanı.",
+        "Açılan rengin en büyük kartı eli alır ve eli alan bir sonrakini açar. Daha önce bir kupa oynanmadan kupayla açılamaz.",
+        "13 elden sonra aldığın her kupa 1 puan, maça kızı 13 puandır. Hepsini alırsan aya ateş edersin: sen 0, diğerleri 26 puan alır. 100 puanda en az puanı olan kazanır.",
+      ],
+      tips: [
+        "Maça kızını, arkasına saklayacak dört küçük maçan yoksa ver. Maça ası ve papazını da ver: kızı yakalayan genellikle onlardır.",
+        "Kısa bir rengi, örneğin iki sineği ver ki o renkten kartın kalmasın. O renk açıldığında kızı ya da büyük bir kupayı atabilirsin.",
+        "Eğil: renge uymak zorundaysan, kazanan karttan küçük olan en büyük kartını oyna. Eli kaybedersin ve tehlikeli bir karttan kurtulursun.",
+        "İlk elde kimse puan atamaz: en büyük sineğini atmak için bedava fırsat.",
+        "Kız sende değilse küçük maçalarla aç. Kız kimdeyse onu oynamak zorunda kalabilir, sen de altında güvende olursun.",
+        "Her oyuncunun bu elde aldığı puana bak (toplamın yanındaki küçük sayı). Biri bütün puanları topluyorsa, aya ateşini durdurmak için bir kupa al.",
+        "Öğreniyor musun? Öğret'e bas: Hops vermen ya da oynaman gereken kartları gösterir ve nedenini anlatır. Yardımlı oyunlar alıştırmadır, galibiyet sayılmaz.",
+        "Klasik görünümü aç: yeşil çuha, beyaz kartlar, gri puan penceresi ve kazanınca zıplayan kartlar.",
+      ],
+      faq: [
+        ["Hearts nasıl oynanır?", "Her oyuncu 13 kart alır, 3 kart verir ve sonra her elde bir kart oynar; elinde varsa açılan renge uyar. Aldığın her kupa 1 puan, maça kızı 13 puandır. Biri 100'e ulaşınca en az puanı olan kazanır."],
+        ["Aya ateş etmek ne demek?", "Bir elde 13 kupanın hepsini ve maça kızını alırsan aya ateş edersin: o elde sen 0, diğer herkes 26 puan alır."],
+        ["Maça kızı kaç puan?", "13 puan, yani bütün kupalar kadar. Bu yüzden çoğu oyuncu onu verir ya da alamayacağı bir ele atar."],
+        ["Kupayla ne zaman açılabilir?", "Kupalar kırıldıktan sonra, yani biri önceki bir elde kupa oynadıktan sonra. Elinde yalnızca kupa varsa yine de kupayla açabilirsin."],
+        ["Günün dağıtımı nedir?", "Her gün herkes aynı kartları ve aynı verilen kartları alır. Par, senin yerinde oynayan Hops'un aldığı puandır; o kadar ya da daha az alırsan parı geçersin."],
+        ["Arkadaşlarımla online Hearts oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve arkadaşları oturur, masa her hamleyi kontrol eder."],
+      ],
+    },
   },
 };
 

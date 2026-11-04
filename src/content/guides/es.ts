@@ -894,6 +894,35 @@ const es: GuideSet = {
         ["¿El Mancala es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    hearts: {
+      intro:
+        "Juega gratis al juego de Corazones (Hearts) contra la rana Hops y sus amigos Pip y Shelly. Pasa tres cartas, sigue el palo y esquiva los corazones y la reina de picas: cada corazón vale 1 punto y la reina 13. Si te llevas los 26, disparas a la luna. La partida termina cuando alguien llega a 100 y gana quien tenga menos puntos. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega online con 2 a 4 amigos.",
+      howTo: [
+        "En cada mano recibes 13 cartas. Antes de jugar, toca 3 cartas para pasarlas y pulsa Pasar. Se pasa a la izquierda, a la derecha y al frente, y cada cuarta mano no se pasa.",
+        "Quien tiene el 2 de tréboles sale con él en la primera baza. Hacia la izquierda, cada jugador juega una carta.",
+        "Hay que seguir el palo: juega una carta del palo que salió si tienes. Si no tienes, puedes jugar cualquiera, y es tu ocasión de tirar la reina de picas o un corazón.",
+        "La carta más alta del palo que salió gana la baza, y quien la gana sale en la siguiente. No se puede salir con corazones hasta que se haya jugado alguno antes.",
+        "Tras 13 bazas, cada corazón que te llevaste vale 1 punto y la reina de picas 13. Si te llevas todos, disparas a la luna: sumas 0 y los demás 26. A los 100 puntos gana el que tenga menos.",
+      ],
+      tips: [
+        "Pasa la reina de picas salvo que tengas cuatro picas más bajas para esconderla. Pasa también el as y el rey de picas: son las cartas que acaban cazándola.",
+        "Pasa un palo corto, por ejemplo dos tréboles, para quedarte sin él. Cuando salga ese palo podrás tirar la reina o un corazón alto.",
+        "Escóndete: si tienes que jugar el palo, juega tu carta más alta que siga por debajo de la ganadora. Pierdes la baza y te quitas una carta peligrosa.",
+        "En la primera baza nadie puede dar puntos: es un buen momento para soltar tu trébol más alto.",
+        "Si no tienes la reina, sal con picas bajas. Quien la tenga puede verse obligado a jugarla, y tú estás a salvo por debajo.",
+        "Mira los puntos que lleva cada jugador en la mano (el número pequeño junto a su total). Si uno tiene todos los puntos, llévate un corazón para frenar su luna.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops marca las cartas que conviene pasar o jugar y explica por qué. Las partidas con ayuda son de práctica y no cuentan como victorias.",
+        "Activa el aspecto clásico para jugar en un tapete verde, con cartas blancas, ventana de puntos gris y las cartas rebotando cuando ganas.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Corazones?", "Cada jugador recibe 13 cartas, pasa 3 y luego juega una carta por baza, siguiendo el palo que salió si puede. Cada corazón que ganas vale 1 punto y la reina de picas 13. Cuando alguien llega a 100, gana el que tenga menos puntos."],
+        ["¿Qué es disparar a la luna?", "Si te llevas los 13 corazones y la reina de picas en una mano, disparas a la luna: sumas 0 en esa mano y cada uno de los demás suma 26."],
+        ["¿Cuánto vale la reina de picas?", "13 puntos, lo mismo que todos los corazones juntos. Por eso casi todos la pasan o la tiran en una baza que no pueden ganar."],
+        ["¿Cuándo se puede salir con corazones?", "Solo cuando los corazones están rotos, es decir, cuando alguien ya ha jugado un corazón en una baza anterior. Si solo te quedan corazones, puedes salir con uno."],
+        ["¿Qué es el reparto del día?", "Cada día todos reciben las mismas cartas y los mismos pases. El par son los puntos que se lleva Hops jugando en tu lugar; iguálalo o mejóralo para batir el par."],
+        ["¿Puedo jugar a Corazones online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, escoge 2, 3 o 4 jugadores y envía el enlace. Hops y sus amigos ocupan los asientos libres y la mesa comprueba cada jugada."],
+      ],
+    },
   },
 };
 

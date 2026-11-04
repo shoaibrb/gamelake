@@ -79,6 +79,9 @@ import pingPongTips from "./en/ping-pong-tips";
 import pingPongVsTableTennis from "./en/ping-pong-vs-table-tennis";
 import mancalaHowToPlay from "./en/how-to-play-mancala";
 import mancalaStrategy from "./en/mancala-strategy";
+import heartsHowToPlay from "./en/how-to-play-hearts";
+import heartsStrategy from "./en/hearts-strategy";
+import heartsMoon from "./en/shooting-the-moon-hearts";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -163,6 +166,9 @@ export const articles: Article[] = [
   pingPongVsTableTennis,
   mancalaHowToPlay,
   mancalaStrategy,
+  heartsHowToPlay,
+  heartsStrategy,
+  heartsMoon,
 ];
 
 export const guidesPath = "/guides/";

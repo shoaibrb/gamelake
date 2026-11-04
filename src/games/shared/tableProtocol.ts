@@ -57,6 +57,8 @@ export const TABLE_GAMES = {
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
+  // 2–4 people; Hop's pond friends play the hands nobody sits at
+  hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

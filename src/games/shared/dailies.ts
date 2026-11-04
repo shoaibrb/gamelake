@@ -41,6 +41,7 @@ export const DAILY_BITS = [
   "mancala",
   "scramble",
   "groups",
+  "hearts",
 ] as const;
 
 /**
@@ -62,7 +63,7 @@ export const ALL_DAILIES = DAILY_IDS.reduce((m, id) => m | bitOf(id), 0);
  * Score-attack dailies are one attempt a day: finishing counts even without
  * reaching the target (the game itself marks them done either way).
  */
-const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun"]);
+const ONE_SHOT = new Set<string>(["blockpuzzle", "2048", "bubbleshooter", "wordguess", "spacerocks", "pinball", "whackamole", "dinorun", "hearts"]);
 
 /** How many days of daily history are kept (enough for the 7-day strip). */
 const KEEP_DAYS = 35;
@@ -157,6 +158,7 @@ export function legacyDone(game: string, day: string): boolean {
     pinball: "pinball",
     whackamole: "whackamole",
     dinorun: "dinorun",
+    hearts: "hearts",
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {

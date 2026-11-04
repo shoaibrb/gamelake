@@ -36,6 +36,8 @@ export type DiagramStrings = {
   };
   /** Pinball table parts. */
   pinball: Record<PinballPart, string>;
+  /** Hearts table: the bottom seat's name (the others are Hop, Pip and Shelly). */
+  hearts: { you: string };
 };
 
 export const diagramStrings: Record<Locale, DiagramStrings> = {
@@ -67,6 +69,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "After swiping {dir}",
       dirs: { up: "up", down: "down", left: "left", right: "right" },
     },
+    hearts: { you: "You" },
     pinball: {
       lanes: "Lily lanes",
       bumpers: "Lotus bumpers",
@@ -112,6 +115,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Tras deslizar",
       dirs: { up: "arriba", down: "abajo", left: "izquierda", right: "derecha" },
     },
+    hearts: { you: "Tú" },
     pinball: {
       lanes: "Carriles",
       bumpers: "Bumpers de loto",
@@ -157,6 +161,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Depois de deslizar",
       dirs: { up: "cima", down: "baixo", left: "esquerda", right: "direita" },
     },
+    hearts: { you: "Você" },
     pinball: {
       lanes: "Pistas",
       bumpers: "Bumpers de lótus",
@@ -202,6 +207,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Kaydırdıktan sonra",
       dirs: { up: "yukarı", down: "aşağı", left: "sola", right: "sağa" },
     },
+    hearts: { you: "Sen" },
     pinball: {
       lanes: "Nilüfer şeritleri",
       bumpers: "Lotus tamponları",
@@ -247,6 +253,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Après le glissement",
       dirs: { up: "haut", down: "bas", left: "gauche", right: "droite" },
     },
+    hearts: { you: "Vous" },
     pinball: {
       lanes: "Couloirs",
       bumpers: "Bumpers lotus",
@@ -292,6 +299,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       after: "Nach dem Wischen",
       dirs: { up: "hoch", down: "runter", left: "links", right: "rechts" },
     },
+    hearts: { you: "Du" },
     pinball: {
       lanes: "Seerosen-Bahnen",
       bumpers: "Lotus-Bumper",

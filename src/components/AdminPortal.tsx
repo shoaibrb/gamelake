@@ -1332,6 +1332,7 @@ const LOGO_SPOTS: Record<string, string> = {
   bubbleshooter: "on a bubble in the top row",
   scramble: "faintly behind the letters",
   groups: "faintly behind the word tiles",
+  hearts: "faintly in the middle of the table",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

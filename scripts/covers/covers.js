@@ -1359,6 +1359,38 @@ function groups() {
   return o;
 }
 
+/* ---------- 27. Hearts: Hops across a round table, the Queen of spades landing on a trick, your hand fanned below ---------- */
+function hearts() {
+  let o = sh(200, 348, 168, 15, 0.3);
+  // Hops peeking over the far side of the table
+  const hx = 200, hy = 92;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
+  for (const d of [-18, 18])
+    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + (d < 0 ? 2 : 2)}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
+  o += `<path d="M${hx - 11} ${hy + 3} Q${hx} ${hy + 11} ${hx + 11} ${hy + 3}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  // the round green table
+  o += `<ellipse cx="200" cy="222" rx="176" ry="112" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="176" ry="112" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="156" ry="96" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // Hop's cards held up behind the rim
+  for (const [dx, r] of [[-30, -14], [-10, -5], [10, 5], [30, 14]])
+    o += `<g transform="rotate(${r} ${hx + dx} 128)">${card(hx + dx - 15, 104, 30, 42, null)}</g>`;
+  // the trick in the middle: two hearts, a club, and the Queen of spades dropping on top
+  const w = 50, h = 70;
+  o += `<g transform="rotate(-12 150 196)">${card(125, 160, w, h, "9c", true)}</g>`;
+  o += `<g transform="rotate(10 252 192)">${card(227, 156, w, h, "Kh", true)}</g>`;
+  o += `<g transform="rotate(-3 200 172)">${card(175, 136, w, h, "5h", true)}</g>`;
+  o += sh(206, 262, 34, 7, 0.3);
+  o += `<g transform="rotate(7 204 214)">${card(176, 172, 58, 82, "Qs", true)}</g>`;
+  // your hand, fanned at the bottom
+  const hand = ["2c", "As", "Ah", "10h", "7h"];
+  hand.forEach((c, i) => {
+    const r = (i - 2) * 10.5;
+    o += `<g transform="rotate(${r} 200 540)">${card(176, 270, 48, 68, c, true)}</g>`;
+  });
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1373,6 +1405,7 @@ const COVERS = {
   mancala,
   scramble,
   groups,
+  hearts,
 };
 
 const q = new URLSearchParams(location.search);
