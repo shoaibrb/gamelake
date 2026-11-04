@@ -282,7 +282,10 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
           </button>
         ) : null,
       )}
-      {[...pos.entries()].map(([id, p]) => (
+      {/* always the same DOM order (by card), whatever pile a card is in: if React had to move a card's element
+          to follow the piles, the browser would slide the moved cards in from a stale spot (the "card flying in
+          from the side" when a move turns over the card underneath). Stacking comes from z-index alone. */}
+      {[...pos.entries()].sort((a, b) => a[0] - b[0]).map(([id, p]) => (
         <div
           key={id}
           ref={(el) => {
