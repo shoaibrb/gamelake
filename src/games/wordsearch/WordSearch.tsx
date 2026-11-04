@@ -54,6 +54,7 @@ import {
   type Puzzle,
 } from "./engine";
 import { wsStrings, wsTeach } from "./strings";
+import { kidsPic, kidsThemes, smallGridThemes } from "./kidsThemes";
 import s from "./wordsearch.module.css";
 import { isDailyDone, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
@@ -79,9 +80,17 @@ const blank = (): Puzzle => ({ size: 10, letters: new Array(100).fill(""), words
 
 const HINTS_PER_GAME = 3;
 const COMBO_WINDOW_MS = 9000;
-const DIFF_MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4 };
-const PAR: Record<Difficulty, number> = { easy: 90, medium: 180, hard: 300 };
-const SAVE_KEY = "gl-ws-save";
+const DIFF_MULT: Record<Difficulty, number> = { easy: 1, medium: 2, hard: 4, expert: 6, kids1: 1, kids2: 1 };
+const PAR: Record<Difficulty, number> = { easy: 90, medium: 180, hard: 300, expert: 480, kids1: 60, kids2: 100 };
+/**
+ * The variation pages: "hard" (Hard Word Search: Hard and Expert) and "kids" (Word Search for
+ * Kids: 6 × 6 and 8 × 8 with pictures). Each keeps its own saved game; no Daily or race there.
+ */
+export type WsVariant = "hard" | "kids";
+const LEVELS: Record<WsVariant, Difficulty[]> = { hard: ["hard", "expert"], kids: ["kids1", "kids2"] };
+/** Names of the levels only the variation pages have. */
+const EXPERT: Record<Locale, string> = { en: "Expert", es: "Experto", pt: "Expert", tr: "Uzman", fr: "Expert", de: "Experte" };
+const KIDS_LABEL: Record<"kids1" | "kids2", string> = { kids1: "6 × 6", kids2: "8 × 8" };
 /** Highlighter colours for found words (translucent over the letters). */
 const INKS = [
   "#C8F53B",
@@ -133,8 +142,10 @@ function store<T>(key: string, v?: T | null): T | null {
   return null;
 }
 
-export function WordSearch({ locale }: { locale: Locale }) {
+export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVariant }) {
   const t = wsStrings[locale];
+  const SAVE_KEY = variant ? `gl-ws-save-${variant}` : "gl-ws-save";
+  const kids = variant === "kids";
   const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
@@ -223,7 +234,14 @@ export function WordSearch({ locale }: { locale: Locale }) {
         say("idle", false, t.race.intro);
         return;
       }
-      const p = m === "daily" ? dailyPuzzle(locale) : generate(locale, m);
+      const p =
+        m === "daily"
+          ? dailyPuzzle(locale)
+          : m === "kids1"
+            ? generate(locale, m, Math.random, undefined, smallGridThemes(locale))
+            : m === "kids2"
+              ? generate(locale, m, Math.random, undefined, kidsThemes[locale])
+              : generate(locale, m);
       day.current = m === "daily" ? todayKey() : null;
       setMode(m);
       setPuzzle(p);
@@ -363,8 +381,20 @@ export function WordSearch({ locale }: { locale: Locale }) {
     mq.addEventListener("change", onMq);
     const sv = store<Save>(SAVE_KEY);
     const deep = takeDailyLink();
-    const code = new URLSearchParams(window.location.search).get("table");
-    if (code) {
+    const code = variant ? null : new URLSearchParams(window.location.search).get("table");
+    if (variant) {
+      if (sv && sv.locale === locale && (LEVELS[variant] as Mode[]).includes(sv.mode)) {
+        setMode(sv.mode);
+        day.current = null;
+        setPuzzle(sv.puzzle);
+        setFound(sv.found);
+        setOrder(sv.found.map((f, k) => (f ? k : -1)).filter((k) => k >= 0));
+        setElapsed(sv.elapsed);
+        setScore(sv.score);
+        scoreRef.current = sv.score;
+        setHints(sv.hints);
+      } else begin(LEVELS[variant][0]);
+    } else if (code) {
       begin("race");
       void table.join(code.toUpperCase());
     } else if (
@@ -410,7 +440,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
       score,
       hints,
     });
-  }, [status, mode, locale, puzzle, found, elapsed, score, hints, race]);
+  }, [status, mode, locale, puzzle, found, elapsed, score, hints, race, SAVE_KEY]);
 
   useEffect(() => {
     if (combo <= 1) return;
@@ -758,16 +788,19 @@ export function WordSearch({ locale }: { locale: Locale }) {
     .sort((a, b) => a.w.word.localeCompare(b.w.word, locale));
 
   return (
-    <div className={`${ms.root} ${s.root}`}>
+    <div className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`}>
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
-          {([
-            "easy",
-            "medium",
-            "hard",
-            "daily",
-            ...onlineMode(table, embedded, "race", o.race).map((x) => x.id),
-          ] as Mode[]).map((m) => (
+          {(variant
+            ? (LEVELS[variant] as Mode[])
+            : ([
+                "easy",
+                "medium",
+                "hard",
+                "daily",
+                ...onlineMode(table, embedded, "race", o.race).map((x) => x.id),
+              ] as Mode[])
+          ).map((m) => (
             <button
               key={m}
               type="button"
@@ -799,6 +832,10 @@ export function WordSearch({ locale }: { locale: Locale }) {
                 </>
               ) : m === "race" ? (
                 o.race
+              ) : m === "expert" ? (
+                EXPERT[locale]
+              ) : m === "kids1" || m === "kids2" ? (
+                KIDS_LABEL[m]
               ) : (
                 t[m]
               )}
@@ -1168,6 +1205,11 @@ export function WordSearch({ locale }: { locale: Locale }) {
               found[k] ? ({ "--ink": inkOf(k) } as CSSProperties) : undefined
             }
           >
+            {kids && (
+              <span className={s.wordPic} aria-hidden="true">
+                {kidsPic(locale, puzzle.theme.id, w.word)}
+              </span>
+            )}
             {w.word}
           </li>
         ))}

@@ -594,6 +594,46 @@
   font-size: 16px;
   line-height: 1.55;
 }
+/* a game's variations (Spider 4 suits, Turn 3, Hard, for Kids): pills under the intro */
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.variantsLabel {
+  width: 100%;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.variantPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface-raised);
+  box-shadow: inset 0 0 0 1.5px rgba(31, 209, 193, 0.45), 0 3px 0 var(--surface-sunken);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.variantPill:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 0 0 1.5px var(--ripple), 0 4px 0 var(--surface-sunken);
+}
+.variantPill[aria-current="page"] {
+  background: var(--splash);
+  color: var(--on-splash);
+  box-shadow: 0 3px 0 var(--surface-sunken);
+}
 .steps,
 .tips {
   margin: 0;

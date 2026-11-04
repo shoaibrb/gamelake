@@ -41,7 +41,7 @@ import { takeDailyLink } from "../shared/dailies";
 type Mode = "easy" | "medium" | "hard" | "daily";
 const SUITS: Record<Mode, Suits> = { easy: 1, medium: 2, hard: 4, daily: 2 };
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 4, daily: 2 };
-const SAVE = "gl-spider-save";
+const SAVE_MAIN = "gl-spider-save";
 
 type Save = {
   mode: Mode;
@@ -70,8 +70,14 @@ function store<T>(k: string, v?: T | null): T | null {
   return null;
 }
 
-export function Spider({ locale }: { locale: Locale }) {
+/**
+ * `suits`: the "Spider Solitaire 4 suits" / "1 suit" pages. They open on that many suits, name the
+ * levels by their suits, skip the Daily (it lives on the main page) and keep their own saved game.
+ */
+export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
   const c = chrome(locale);
+  const SAVE = suits ? `gl-spider-save-${suits}` : SAVE_MAIN;
+  const start: Mode = suits === 4 ? "hard" : "easy";
   const t = spiderStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const [seed, setSeed] = useState(0);
@@ -131,8 +137,8 @@ export function Spider({ locale }: { locale: Locale }) {
     setProfile(p);
     setDailyDone(!!store(`gl-spider-daily-${todayKey()}`));
     const sv = store<Save>(SAVE);
-    const deep = takeDailyLink();
-    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = suits ? false : takeDailyLink();
+    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey()) && !(suits && sv.mode === "daily")) {
       setMode(sv.mode);
       setSeed(sv.seed);
       day.current = sv.day;
@@ -142,7 +148,7 @@ export function Spider({ locale }: { locale: Locale }) {
       setScore(sv.score);
       setElapsed(sv.elapsed);
       setStatus(sv.moves ? "playing" : "ready");
-    } else begin(deep ? "daily" : "easy");
+    } else begin(deep ? "daily" : start);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -167,7 +173,7 @@ export function Spider({ locale }: { locale: Locale }) {
       score,
       elapsed,
     });
-  }, [state, history, moves, score, elapsed, mode, seed, status]);
+  }, [state, history, moves, score, elapsed, mode, seed, status, SAVE]);
 
   const finish = useCallback(
     (fMoves: number, fScore: number) => {
@@ -223,12 +229,12 @@ export function Spider({ locale }: { locale: Locale }) {
             newBest,
             primary: {
               label: c.playAgain,
-              onClick: () => begin(mode === "daily" ? "easy" : mode),
+              onClick: () => begin(mode === "daily" ? start : mode),
             },
           }),
       });
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
+    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive, SAVE, start],
   );
 
   const commit = useCallback(
@@ -400,12 +406,18 @@ export function Spider({ locale }: { locale: Locale }) {
 
   if (!state) return <div style={{ minHeight: 520 }} />;
 
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-  ];
+  const modes = suits
+    ? [
+        { id: "easy", label: t.suits(1) },
+        { id: "medium", label: t.suits(2) },
+        { id: "hard", label: t.suits(4) },
+      ]
+    : [
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+        { id: "daily", label: c.daily, daily: true, done: dailyDone },
+      ];
 
   return (
     <GameShell

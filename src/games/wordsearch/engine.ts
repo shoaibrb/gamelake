@@ -8,7 +8,11 @@ export const allThemes: Record<Locale, Theme[]> = Object.fromEntries(
   (Object.keys(themes) as Locale[]).map((l) => [l, [...themes[l], ...moreThemes[l]]]),
 ) as Record<Locale, Theme[]>;
 
-export type Difficulty = "easy" | "medium" | "hard";
+/**
+ * easy/medium/hard: the main page. expert: the Hard Word Search page (big grid, decoys).
+ * kids1/kids2: the Word Search for Kids page (small grids, short words, across/down only).
+ */
+export type Difficulty = "easy" | "medium" | "hard" | "expert" | "kids1" | "kids2";
 
 /** Direction as [dRow, dCol]. */
 export type Dir = [number, number];
@@ -23,10 +27,23 @@ const BACKWARDS: Dir[] = [
   [1, -1],
 ];
 
-export const configs: Record<Difficulty, { size: number; words: number; dirs: Dir[] }> = {
+const ALL: Dir[] = [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT, ...BACKWARDS];
+
+/**
+ * `decoys`: how many half-words to plant (the start of a real word, running off somewhere else),
+ * so the eye can't just hunt for first letters. `tightFill`: filler letters come only from the
+ * puzzle's own words, so the grid is full of near-misses.
+ */
+export const configs: Record<
+  Difficulty,
+  { size: number; words: number; dirs: Dir[]; decoys?: number; tightFill?: boolean; minLen?: number }
+> = {
   easy: { size: 8, words: 6, dirs: [RIGHT, DOWN] },
   medium: { size: 10, words: 8, dirs: [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT] },
-  hard: { size: 12, words: 11, dirs: [RIGHT, DOWN, DOWN_RIGHT, UP_RIGHT, ...BACKWARDS] },
+  hard: { size: 12, words: 11, dirs: ALL },
+  expert: { size: 14, words: 12, dirs: ALL, decoys: 9, tightFill: true, minLen: 4 },
+  kids1: { size: 6, words: 4, dirs: [RIGHT] },
+  kids2: { size: 8, words: 6, dirs: [RIGHT, DOWN] },
 };
 
 export type Placement = { word: string; cells: number[] };
@@ -87,14 +104,16 @@ export function generate(
   const cfg = configs[d];
   const theme: Theme = list[themeIndex ?? Math.floor(rand() * list.length)];
   const pool = shuffle(
-    theme.words.filter((w) => lettersOf(w).length <= cfg.size),
+    theme.words.filter((w) => lettersOf(w).length <= cfg.size && lettersOf(w).length >= (cfg.minLen ?? 0)),
     rand,
   );
   // Filler letters drawn from the language's own word lists: natural letter mix.
   const filler = list.flatMap((t) => t.words.flatMap(lettersOf));
 
   let best: Puzzle | null = null;
-  for (let attempt = 0; attempt < 20; attempt++) {
+  let bestScore = -Infinity;
+  // (the main levels keep their 20 tries and fallback, so the daily grids already out never change)
+  for (let attempt = 0, tries = cfg.tightFill ? 60 : 20; attempt < tries; attempt++) {
     const grid: (string | null)[] = new Array(cfg.size * cfg.size).fill(null);
     const words: Placement[] = [];
     const chosen = shuffle(pool.slice(), rand)
@@ -107,12 +126,37 @@ export function generate(
       lettersOf(w).forEach((ch, k) => (grid[cells[k]] = ch));
       words.push({ word: w, cells });
     }
-    const letters = grid.map((g) => g ?? filler[Math.floor(rand() * filler.length)]);
+    if (cfg.decoys) plantDecoys(grid, cfg.size, words, cfg.decoys, rand);
+    const fill = cfg.tightFill ? words.flatMap((w) => lettersOf(w.word)) : filler;
+    const letters = grid.map((g) => g ?? fill[Math.floor(rand() * fill.length)]);
     const p: Puzzle = { size: cfg.size, letters, words, theme: { id: theme.id, name: theme.name } };
-    if (words.length === cfg.words && !hasAccidentalDuplicates(p)) return p;
-    if (!best || words.length > best.words.length) best = p;
+    const dup = hasAccidentalDuplicates(p);
+    if (words.length === cfg.words && !dup) return p;
+    // fall back to the fullest grid, but never one where a word can be found twice
+    const sc = words.length - (cfg.tightFill && dup ? 100 : 0);
+    if (sc > bestScore) {
+      best = p;
+      bestScore = sc;
+    }
   }
   return best!;
+}
+
+/**
+ * Decoys: the first letters of a real word (all but its last one or two), laid in another
+ * direction on empty cells only. If the filler happens to finish one into a whole word, the
+ * duplicate check throws that grid away.
+ */
+function plantDecoys(grid: (string | null)[], size: number, words: Placement[], n: number, rand: () => number) {
+  const long = words.filter((w) => lettersOf(w.word).length >= 5);
+  for (let i = 0, tries = 0; i < n && tries < n * 6 && long.length; tries++) {
+    const L = lettersOf(long[Math.floor(rand() * long.length)].word);
+    const frag = L.slice(0, Math.max(3, L.length - 1 - Math.floor(rand() * 2)));
+    const cells = tryPlace(grid, size, frag.join(""), ALL, rand);
+    if (!cells) continue;
+    frag.forEach((ch, k) => (grid[cells[k]] = ch));
+    i++;
+  }
 }
 
 /** A target word showing up twice (e.g. filler spelling it again) would confuse players. */

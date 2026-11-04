@@ -1,0 +1,109 @@
+import type { Locale } from "@/lib/i18n";
+import type { Theme } from "./words";
+
+/**
+ * Themes for Word Search for Kids: short, everyday words a young reader knows, each with a picture
+ * (shown next to the word in the list). Same spelling rules as words.ts: uppercase, ES keeps Ñ,
+ * PT keeps Ç, TR and DE keep their letters (ß → SS), FR drops accents. 3 to 8 letters, so every
+ * word fits the 8 × 8 grid (themes with five or more words of up to 6 letters also come up on the 6 × 6
+ * one, see `smallGridThemes`). No word sits inside
+ * another word of the same theme (it would turn up twice in the grid).
+ */
+type Pic = [word: string, pic: string];
+type KidsTheme = { id: string; name: string; words: Pic[] };
+
+const raw: Record<Locale, KidsTheme[]> = {
+  en: [
+    { id: "pets", name: "Pets", words: [["CAT", "🐱"], ["DOG", "🐶"], ["FISH", "🐟"], ["BIRD", "🐦"], ["RABBIT", "🐰"], ["MOUSE", "🐭"], ["TURTLE", "🐢"], ["PONY", "🐴"], ["PARROT", "🦜"], ["HAMSTER", "🐹"]] },
+    { id: "farm", name: "On the farm", words: [["COW", "🐮"], ["PIG", "🐷"], ["HEN", "🐔"], ["SHEEP", "🐑"], ["GOAT", "🐐"], ["DUCK", "🦆"], ["HORSE", "🐴"], ["EGG", "🥚"], ["CORN", "🌽"], ["TRACTOR", "🚜"]] },
+    { id: "zoo", name: "At the zoo", words: [["LION", "🦁"], ["TIGER", "🐯"], ["BEAR", "🐻"], ["MONKEY", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["FOX", "🦊"], ["WOLF", "🐺"], ["OWL", "🦉"], ["SNAKE", "🐍"]] },
+    { id: "sea", name: "In the sea", words: [["WHALE", "🐳"], ["CRAB", "🦀"], ["SHARK", "🦈"], ["SEAL", "🦭"], ["OCTOPUS", "🐙"], ["SHELL", "🐚"], ["BOAT", "⛵"], ["WAVE", "🌊"], ["DOLPHIN", "🐬"], ["FISH", "🐟"]] },
+    { id: "fruit", name: "Fruit", words: [["APPLE", "🍎"], ["PEAR", "🍐"], ["GRAPE", "🍇"], ["LEMON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANANA", "🍌"], ["CHERRY", "🍒"], ["PEACH", "🍑"], ["MANGO", "🥭"]] },
+    { id: "food", name: "Yummy food", words: [["CAKE", "🎂"], ["PIZZA", "🍕"], ["BREAD", "🍞"], ["MILK", "🥛"], ["EGG", "🥚"], ["RICE", "🍚"], ["SOUP", "🍲"], ["CHEESE", "🧀"], ["COOKIE", "🍪"], ["HONEY", "🍯"]] },
+    { id: "toys", name: "Toys", words: [["BALL", "⚽"], ["KITE", "🪁"], ["DRUM", "🥁"], ["TEDDY", "🧸"], ["ROBOT", "🤖"], ["TRAIN", "🚂"], ["PUZZLE", "🧩"], ["DICE", "🎲"], ["SKATES", "🛼"], ["BLOCKS", "🧱"]] },
+    { id: "colors", name: "Colours", words: [["RED", "🔴"], ["BLUE", "🔵"], ["GREEN", "🟢"], ["YELLOW", "🟡"], ["PINK", "💗"], ["PURPLE", "🟣"], ["ORANGE", "🟠"], ["BROWN", "🟤"], ["BLACK", "⚫"], ["WHITE", "⚪"]] },
+    { id: "bugs", name: "Bugs", words: [["ANT", "🐜"], ["BEE", "🐝"], ["SNAIL", "🐌"], ["SPIDER", "🕷️"], ["WORM", "🪱"], ["FLY", "🪰"], ["CRICKET", "🦗"], ["LADYBUG", "🐞"], ["MOSQUITO", "🦟"]] },
+    { id: "sky", name: "In the sky", words: [["SUN", "☀️"], ["MOON", "🌙"], ["STAR", "⭐"], ["CLOUD", "☁️"], ["COMET", "☄️"], ["SNOW", "❄️"], ["WIND", "🌬️"], ["RAINBOW", "🌈"], ["STORM", "⛈️"], ["PLANET", "🪐"]] },
+    { id: "go", name: "Things that go", words: [["CAR", "🚗"], ["BUS", "🚌"], ["BIKE", "🚲"], ["TRAIN", "🚆"], ["PLANE", "✈️"], ["BOAT", "⛵"], ["TRUCK", "🚚"], ["ROCKET", "🚀"], ["TAXI", "🚕"], ["SHIP", "🚢"]] },
+  ],
+  es: [
+    { id: "pets", name: "Mascotas", words: [["GATO", "🐱"], ["PERRO", "🐶"], ["PEZ", "🐟"], ["PAJARO", "🐦"], ["CONEJO", "🐰"], ["RATON", "🐭"], ["TORTUGA", "🐢"], ["PONI", "🐴"], ["LORO", "🦜"], ["HAMSTER", "🐹"]] },
+    { id: "farm", name: "La granja", words: [["VACA", "🐮"], ["CERDO", "🐷"], ["GALLINA", "🐔"], ["OVEJA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CABALLO", "🐴"], ["HUEVO", "🥚"], ["MAIZ", "🌽"], ["TRACTOR", "🚜"]] },
+    { id: "zoo", name: "En el zoo", words: [["LEON", "🦁"], ["TIGRE", "🐯"], ["OSO", "🐻"], ["MONO", "🐵"], ["CEBRA", "🦓"], ["PANDA", "🐼"], ["ZORRO", "🦊"], ["LOBO", "🐺"], ["BUHO", "🦉"], ["CULEBRA", "🐍"]] },
+    { id: "sea", name: "En el mar", words: [["BALLENA", "🐳"], ["CANGREJO", "🦀"], ["TIBURON", "🦈"], ["FOCA", "🦭"], ["PULPO", "🐙"], ["CONCHA", "🐚"], ["BARCO", "⛵"], ["OLA", "🌊"], ["DELFIN", "🐬"], ["PEZ", "🐟"]] },
+    { id: "fruit", name: "Frutas", words: [["MANZANA", "🍎"], ["PERA", "🍐"], ["UVA", "🍇"], ["LIMON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["PLATANO", "🍌"], ["CEREZA", "🍒"], ["FRESA", "🍓"], ["PIÑA", "🍍"]] },
+    { id: "food", name: "Comida rica", words: [["TARTA", "🎂"], ["PIZZA", "🍕"], ["PAN", "🍞"], ["LECHE", "🥛"], ["HUEVO", "🥚"], ["ARROZ", "🍚"], ["SOPA", "🍲"], ["QUESO", "🧀"], ["GALLETA", "🍪"], ["MIEL", "🍯"]] },
+    { id: "toys", name: "Juguetes", words: [["PELOTA", "⚽"], ["COMETA", "🪁"], ["TAMBOR", "🥁"], ["OSITO", "🧸"], ["ROBOT", "🤖"], ["TREN", "🚂"], ["PUZLE", "🧩"], ["GLOBO", "🎈"], ["DADO", "🎲"], ["PATINES", "🛼"]] },
+    { id: "colors", name: "Colores", words: [["ROJO", "🔴"], ["AZUL", "🔵"], ["VERDE", "🟢"], ["AMARILLO", "🟡"], ["ROSA", "💗"], ["MORADO", "🟣"], ["NARANJA", "🟠"], ["MARRON", "🟤"], ["NEGRO", "⚫"], ["BLANCO", "⚪"]] },
+    { id: "bugs", name: "Bichos", words: [["HORMIGA", "🐜"], ["ABEJA", "🐝"], ["ORUGA", "🐛"], ["CARACOL", "🐌"], ["ARAÑA", "🕷️"], ["GUSANO", "🪱"], ["MOSCA", "🪰"], ["GRILLO", "🦗"], ["MARIPOSA", "🦋"]] },
+    { id: "sky", name: "En el cielo", words: [["SOL", "☀️"], ["LUNA", "🌙"], ["ESTRELLA", "⭐"], ["NUBE", "☁️"], ["LLUVIA", "🌧️"], ["NIEVE", "❄️"], ["VIENTO", "🌬️"], ["ARCOIRIS", "🌈"], ["RAYO", "⚡"], ["PLANETA", "🪐"]] },
+    { id: "go", name: "Transportes", words: [["COCHE", "🚗"], ["BUS", "🚌"], ["BICI", "🚲"], ["TREN", "🚆"], ["AVION", "✈️"], ["BARCO", "⛵"], ["CAMION", "🚚"], ["COHETE", "🚀"], ["TAXI", "🚕"], ["MOTO", "🏍️"]] },
+  ],
+  pt: [
+    { id: "pets", name: "Bichinhos", words: [["GATO", "🐱"], ["CACHORRO", "🐶"], ["PEIXE", "🐟"], ["PASSARO", "🐦"], ["COELHO", "🐰"], ["RATO", "🐭"], ["HAMSTER", "🐹"], ["PAPAGAIO", "🦜"], ["PONEI", "🐴"]] },
+    { id: "farm", name: "Na fazenda", words: [["VACA", "🐮"], ["PORCO", "🐷"], ["GALINHA", "🐔"], ["OVELHA", "🐑"], ["CABRA", "🐐"], ["PATO", "🦆"], ["CAVALO", "🐴"], ["OVO", "🥚"], ["MILHO", "🌽"], ["TRATOR", "🚜"]] },
+    { id: "zoo", name: "No zoológico", words: [["LEAO", "🦁"], ["TIGRE", "🐯"], ["URSO", "🐻"], ["MACACO", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["RAPOSA", "🦊"], ["LOBO", "🐺"], ["CORUJA", "🦉"], ["COBRA", "🐍"]] },
+    { id: "sea", name: "No mar", words: [["BALEIA", "🐳"], ["SIRI", "🦀"], ["TUBARAO", "🦈"], ["FOCA", "🦭"], ["POLVO", "🐙"], ["CONCHA", "🐚"], ["BARCO", "⛵"], ["ONDA", "🌊"], ["GOLFINHO", "🐬"], ["PEIXE", "🐟"]] },
+    { id: "fruit", name: "Frutas", words: [["MAÇA", "🍎"], ["PERA", "🍐"], ["UVA", "🍇"], ["LIMAO", "🍋"], ["MELAO", "🍈"], ["KIWI", "🥝"], ["BANANA", "🍌"], ["CEREJA", "🍒"], ["MORANGO", "🍓"], ["ABACAXI", "🍍"]] },
+    { id: "food", name: "Comidinhas", words: [["BOLO", "🎂"], ["PIZZA", "🍕"], ["PAO", "🍞"], ["LEITE", "🥛"], ["OVO", "🥚"], ["ARROZ", "🍚"], ["SOPA", "🍲"], ["QUEIJO", "🧀"], ["BISCOITO", "🍪"], ["MEL", "🍯"]] },
+    { id: "toys", name: "Brinquedos", words: [["BOLA", "⚽"], ["PIPA", "🪁"], ["TAMBOR", "🥁"], ["URSINHO", "🧸"], ["ROBO", "🤖"], ["TREM", "🚂"], ["BALAO", "🎈"], ["DADO", "🎲"], ["PATINS", "🛼"], ["BLOCOS", "🧱"]] },
+    { id: "colors", name: "Cores", words: [["VERMELHO", "🔴"], ["AZUL", "🔵"], ["VERDE", "🟢"], ["AMARELO", "🟡"], ["ROSA", "💗"], ["ROXO", "🟣"], ["LARANJA", "🟠"], ["MARROM", "🟤"], ["PRETO", "⚫"], ["BRANCO", "⚪"]] },
+    { id: "bugs", name: "Insetos", words: [["FORMIGA", "🐜"], ["ABELHA", "🐝"], ["LAGARTA", "🐛"], ["CARACOL", "🐌"], ["ARANHA", "🕷️"], ["MINHOCA", "🪱"], ["MOSCA", "🪰"], ["GRILO", "🦗"], ["JOANINHA", "🐞"]] },
+    { id: "sky", name: "No céu", words: [["SOL", "☀️"], ["LUA", "🌙"], ["ESTRELA", "⭐"], ["NUVEM", "☁️"], ["CHUVA", "🌧️"], ["NEVE", "❄️"], ["VENTO", "🌬️"], ["ARCOIRIS", "🌈"], ["RAIO", "⚡"], ["PLANETA", "🪐"]] },
+    { id: "go", name: "Transportes", words: [["CARRO", "🚗"], ["ONIBUS", "🚌"], ["MOTO", "🏍️"], ["TREM", "🚆"], ["AVIAO", "✈️"], ["BARCO", "⛵"], ["CAMINHAO", "🚚"], ["FOGUETE", "🚀"], ["TAXI", "🚕"], ["NAVIO", "🚢"]] },
+  ],
+  tr: [
+    { id: "pets", name: "Evcil hayvanlar", words: [["KEDİ", "🐱"], ["KÖPEK", "🐶"], ["BALIK", "🐟"], ["KUŞ", "🐦"], ["TAVŞAN", "🐰"], ["FARE", "🐭"], ["HAMSTER", "🐹"], ["PAPAĞAN", "🦜"], ["MİDİLLİ", "🐴"]] },
+    { id: "farm", name: "Çiftlikte", words: [["İNEK", "🐮"], ["TAVUK", "🐔"], ["KOYUN", "🐑"], ["KEÇİ", "🐐"], ["ÖRDEK", "🦆"], ["HOROZ", "🐓"], ["YUMURTA", "🥚"], ["MISIR", "🌽"], ["TRAKTÖR", "🚜"]] },
+    { id: "zoo", name: "Hayvanat bahçesi", words: [["ASLAN", "🦁"], ["KAPLAN", "🐯"], ["AYI", "🐻"], ["MAYMUN", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["TİLKİ", "🦊"], ["KURT", "🐺"], ["BAYKUŞ", "🦉"], ["YILAN", "🐍"]] },
+    { id: "sea", name: "Denizde", words: [["BALİNA", "🐳"], ["YENGEÇ", "🦀"], ["FOK", "🦭"], ["AHTAPOT", "🐙"], ["KABUK", "🐚"], ["TEKNE", "⛵"], ["DALGA", "🌊"], ["YUNUS", "🐬"], ["BALIK", "🐟"], ["GEMİ", "🚢"]] },
+    { id: "fruit", name: "Meyveler", words: [["ELMA", "🍎"], ["ARMUT", "🍐"], ["ÜZÜM", "🍇"], ["LİMON", "🍋"], ["KAVUN", "🍈"], ["KİVİ", "🥝"], ["MUZ", "🍌"], ["KİRAZ", "🍒"], ["ÇİLEK", "🍓"], ["ANANAS", "🍍"]] },
+    { id: "food", name: "Lezzetler", words: [["PASTA", "🎂"], ["PİZZA", "🍕"], ["EKMEK", "🍞"], ["SÜT", "🥛"], ["YUMURTA", "🥚"], ["PİLAV", "🍚"], ["ÇORBA", "🍲"], ["PEYNİR", "🧀"], ["KURABİYE", "🍪"], ["BAL", "🍯"]] },
+    { id: "toys", name: "Oyuncaklar", words: [["TOP", "⚽"], ["UÇURTMA", "🪁"], ["DAVUL", "🥁"], ["AYICIK", "🧸"], ["ROBOT", "🤖"], ["TREN", "🚂"], ["BALON", "🎈"], ["ZAR", "🎲"], ["PATEN", "🛼"], ["YAPBOZ", "🧩"]] },
+    { id: "colors", name: "Renkler", words: [["KIRMIZI", "🔴"], ["MAVİ", "🔵"], ["YEŞİL", "🟢"], ["SARI", "🟡"], ["PEMBE", "💗"], ["MOR", "🟣"], ["TURUNCU", "🟠"], ["SİYAH", "⚫"], ["BEYAZ", "⚪"]] },
+    { id: "bugs", name: "Böcekler", words: [["ARI", "🐝"], ["TIRTIL", "🐛"], ["BÖCEK", "🪲"], ["ÖRÜMCEK", "🕷️"], ["SOLUCAN", "🪱"], ["SİNEK", "🪰"], ["KELEBEK", "🦋"], ["ÇEKİRGE", "🦗"]] },
+    { id: "sky", name: "Gökyüzü", words: [["GÜNEŞ", "☀️"], ["YILDIZ", "⭐"], ["BULUT", "☁️"], ["YAĞMUR", "🌧️"], ["KAR", "❄️"], ["RÜZGAR", "🌬️"], ["ŞİMŞEK", "⚡"], ["GEZEGEN", "🪐"], ["HİLAL", "🌙"]] },
+    { id: "go", name: "Taşıtlar", words: [["ARABA", "🚗"], ["OTOBÜS", "🚌"], ["BİSİKLET", "🚲"], ["TREN", "🚆"], ["UÇAK", "✈️"], ["GEMİ", "🚢"], ["KAMYON", "🚚"], ["ROKET", "🚀"], ["TAKSİ", "🚕"], ["MOTOR", "🏍️"]] },
+  ],
+  fr: [
+    { id: "pets", name: "Animaux de compagnie", words: [["CHAT", "🐱"], ["CHIEN", "🐶"], ["POISSON", "🐟"], ["OISEAU", "🐦"], ["LAPIN", "🐰"], ["SOURIS", "🐭"], ["TORTUE", "🐢"], ["PONEY", "🐴"], ["HAMSTER", "🐹"]] },
+    { id: "farm", name: "À la ferme", words: [["VACHE", "🐮"], ["COCHON", "🐷"], ["POULE", "🐔"], ["MOUTON", "🐑"], ["CHEVRE", "🐐"], ["CANARD", "🦆"], ["CHEVAL", "🐴"], ["OEUF", "🥚"], ["MAIS", "🌽"], ["TRACTEUR", "🚜"]] },
+    { id: "zoo", name: "Au zoo", words: [["LION", "🦁"], ["TIGRE", "🐯"], ["OURS", "🐻"], ["SINGE", "🐵"], ["ZEBRE", "🦓"], ["PANDA", "🐼"], ["RENARD", "🦊"], ["LOUP", "🐺"], ["HIBOU", "🦉"], ["SERPENT", "🐍"]] },
+    { id: "sea", name: "Dans la mer", words: [["BALEINE", "🐳"], ["CRABE", "🦀"], ["REQUIN", "🦈"], ["PHOQUE", "🦭"], ["PIEUVRE", "🐙"], ["BATEAU", "⛵"], ["VAGUE", "🌊"], ["DAUPHIN", "🐬"], ["POISSON", "🐟"], ["ETOILE", "⭐"]] },
+    { id: "fruit", name: "Les fruits", words: [["POMME", "🍎"], ["POIRE", "🍐"], ["RAISIN", "🍇"], ["CITRON", "🍋"], ["MELON", "🍈"], ["KIWI", "🥝"], ["BANANE", "🍌"], ["CERISE", "🍒"], ["FRAISE", "🍓"], ["ANANAS", "🍍"]] },
+    { id: "food", name: "Miam miam", words: [["GATEAU", "🎂"], ["PIZZA", "🍕"], ["PAIN", "🍞"], ["LAIT", "🥛"], ["OEUF", "🥚"], ["RIZ", "🍚"], ["SOUPE", "🍲"], ["FROMAGE", "🧀"], ["BISCUIT", "🍪"], ["MIEL", "🍯"]] },
+    { id: "toys", name: "Les jouets", words: [["BALLON", "⚽"], ["TAMBOUR", "🥁"], ["NOUNOURS", "🧸"], ["ROBOT", "🤖"], ["TRAIN", "🚂"], ["PUZZLE", "🧩"], ["ROLLERS", "🛼"], ["CUBES", "🧱"], ["TOUPIE", "🪀"], ["POUPEE", "🪆"]] },
+    { id: "colors", name: "Les couleurs", words: [["ROUGE", "🔴"], ["BLEU", "🔵"], ["VERT", "🟢"], ["JAUNE", "🟡"], ["ROSE", "💗"], ["VIOLET", "🟣"], ["ORANGE", "🟠"], ["MARRON", "🟤"], ["NOIR", "⚫"], ["BLANC", "⚪"]] },
+    { id: "bugs", name: "Petites bêtes", words: [["FOURMI", "🐜"], ["ABEILLE", "🐝"], ["CHENILLE", "🐛"], ["ESCARGOT", "🐌"], ["ARAIGNEE", "🕷️"], ["VER", "🪱"], ["MOUCHE", "🪰"], ["GRILLON", "🦗"], ["PAPILLON", "🦋"]] },
+    { id: "sky", name: "Dans le ciel", words: [["SOLEIL", "☀️"], ["LUNE", "🌙"], ["ETOILE", "⭐"], ["NUAGE", "☁️"], ["PLUIE", "🌧️"], ["NEIGE", "❄️"], ["VENT", "🌬️"], ["ECLAIR", "⚡"], ["PLANETE", "🪐"], ["ORAGE", "⛈️"]] },
+    { id: "go", name: "Ça roule !", words: [["VOITURE", "🚗"], ["BUS", "🚌"], ["VELO", "🚲"], ["TRAIN", "🚆"], ["AVION", "✈️"], ["BATEAU", "⛵"], ["CAMION", "🚚"], ["FUSEE", "🚀"], ["TAXI", "🚕"], ["MOTO", "🏍️"]] },
+  ],
+  de: [
+    { id: "pets", name: "Haustiere", words: [["KATZE", "🐱"], ["HUND", "🐶"], ["FISCH", "🐟"], ["VOGEL", "🐦"], ["HASE", "🐰"], ["MAUS", "🐭"], ["HAMSTER", "🐹"], ["PONY", "🐴"], ["PAPAGEI", "🦜"]] },
+    { id: "farm", name: "Auf dem Bauernhof", words: [["KUH", "🐮"], ["SCHWEIN", "🐷"], ["HUHN", "🐔"], ["SCHAF", "🐑"], ["ZIEGE", "🐐"], ["ENTE", "🦆"], ["PFERD", "🐴"], ["MAIS", "🌽"], ["TRAKTOR", "🚜"], ["HAHN", "🐓"]] },
+    { id: "zoo", name: "Im Zoo", words: [["LÖWE", "🦁"], ["TIGER", "🐯"], ["BÄR", "🐻"], ["AFFE", "🐵"], ["ZEBRA", "🦓"], ["PANDA", "🐼"], ["FUCHS", "🦊"], ["WOLF", "🐺"], ["EULE", "🦉"], ["SCHLANGE", "🐍"]] },
+    { id: "sea", name: "Im Meer", words: [["WAL", "🐳"], ["KRABBE", "🦀"], ["HAI", "🦈"], ["ROBBE", "🦭"], ["KRAKE", "🐙"], ["MUSCHEL", "🐚"], ["BOOT", "⛵"], ["WELLE", "🌊"], ["DELFIN", "🐬"], ["FISCH", "🐟"]] },
+    { id: "fruit", name: "Obst", words: [["APFEL", "🍎"], ["BIRNE", "🍐"], ["TRAUBE", "🍇"], ["ZITRONE", "🍋"], ["MELONE", "🍈"], ["KIWI", "🥝"], ["BANANE", "🍌"], ["KIRSCHE", "🍒"], ["ERDBEERE", "🍓"], ["MANGO", "🥭"]] },
+    { id: "food", name: "Lecker", words: [["KUCHEN", "🎂"], ["PIZZA", "🍕"], ["BROT", "🍞"], ["MILCH", "🥛"], ["REIS", "🍚"], ["SUPPE", "🍲"], ["KÄSE", "🧀"], ["KEKS", "🍪"], ["HONIG", "🍯"], ["NUDELN", "🍝"]] },
+    { id: "toys", name: "Spielzeug", words: [["BALL", "⚽"], ["DRACHEN", "🪁"], ["TROMMEL", "🥁"], ["TEDDY", "🧸"], ["ROBOTER", "🤖"], ["ZUG", "🚂"], ["PUZZLE", "🧩"], ["WÜRFEL", "🎲"], ["PUPPE", "🪆"], ["KREISEL", "🪀"]] },
+    { id: "colors", name: "Farben", words: [["ROT", "🔴"], ["BLAU", "🔵"], ["GRÜN", "🟢"], ["GELB", "🟡"], ["ROSA", "💗"], ["LILA", "🟣"], ["ORANGE", "🟠"], ["BRAUN", "🟤"], ["SCHWARZ", "⚫"], ["WEISS", "⚪"]] },
+    { id: "bugs", name: "Krabbeltiere", words: [["AMEISE", "🐜"], ["BIENE", "🐝"], ["RAUPE", "🐛"], ["SCHNECKE", "🐌"], ["SPINNE", "🕷️"], ["WURM", "🪱"], ["FLIEGE", "🪰"], ["GRILLE", "🦗"], ["KÄFER", "🐞"], ["FALTER", "🦋"]] },
+    { id: "sky", name: "Am Himmel", words: [["SONNE", "☀️"], ["MOND", "🌙"], ["STERN", "⭐"], ["WOLKE", "☁️"], ["REGEN", "🌧️"], ["SCHNEE", "❄️"], ["WIND", "🌬️"], ["BLITZ", "⚡"], ["PLANET", "🪐"], ["GEWITTER", "⛈️"]] },
+    { id: "go", name: "Fahrzeuge", words: [["AUTO", "🚗"], ["BUS", "🚌"], ["FAHRRAD", "🚲"], ["ZUG", "🚆"], ["FLUGZEUG", "✈️"], ["SCHIFF", "🚢"], ["LASTER", "🚚"], ["RAKETE", "🚀"], ["TAXI", "🚕"], ["BOOT", "⛵"]] },
+  ],
+};
+
+/** The kids' themes in the shape the generator takes. */
+export const kidsThemes: Record<Locale, Theme[]> = Object.fromEntries(
+  (Object.keys(raw) as Locale[]).map((l) => [l, raw[l].map((t) => ({ id: t.id, name: t.name, words: t.words.map(([w]) => w) }))]),
+) as Record<Locale, Theme[]>;
+
+/** The picture for a word of a kids' theme, if it has one. */
+export function kidsPic(locale: Locale, themeId: string, word: string): string | undefined {
+  return raw[locale].find((t) => t.id === themeId)?.words.find(([w]) => w === word)?.[1];
+}
+
+/** Themes with enough short words (6 letters or fewer) to vary the 6 × 6 grid. */
+export function smallGridThemes(locale: Locale): Theme[] {
+  return kidsThemes[locale].filter((t) => t.words.filter((w) => Array.from(w).length <= 6).length >= 5);
+}

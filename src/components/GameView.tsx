@@ -18,6 +18,17 @@ import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
 import s from "./site.module.css";
+import { variantAlternates, variantHref, variantsOf, type Variant } from "@/lib/variants";
+
+/** Heading of the row of links to a game's variations (and back to the game). */
+const otherWays: Record<Locale, string> = {
+  en: "Ways to play",
+  es: "Modalidades",
+  pt: "Modalidades",
+  tr: "Oyun türleri",
+  fr: "Variantes",
+  de: "Spielvarianten",
+};
 
 export function gameAlternates(game: Game) {
   return Object.fromEntries(
@@ -28,23 +39,28 @@ export function gameAlternates(game: Game) {
   ) as Record<Locale, string>;
 }
 
-export function GameView({ locale, game }: { locale: Locale; game: Game }) {
+export function GameView({ locale, game, variant }: { locale: Locale; game: Game; variant?: Variant }) {
   const t = getDictionary(locale);
   const next = games.filter((g) => g.id !== game.id).slice(0, 6);
   const gs = guideSet(locale);
   const ownCover = coverImage(game, locale);
-  const guide = gs.games[game.id];
+  // a variation page (e.g. Spider 4 suits) has its own name, pitch, guide and URL; the rest is the game's
+  const name = variant ? variant.name[locale] : game.name[locale];
+  const blurb = variant ? variant.blurb[locale] : game.blurb[locale];
+  const guide = gs.games[variant ? variant.id : game.id];
+  const alternates = variant ? variantAlternates(variant) : gameAlternates(game);
+  const siblings = variantsOf(game.id);
   // Strategy guides published in this language (none: no panel).
   const articles = localizedArticlesForGame(locale, game.id);
-  const url = `${siteUrl}${gameAlternates(game)[locale]}`;
+  const url = `${siteUrl}${alternates[locale]}`;
   const cover = coverUrl(game.art);
   // Structured data: the game itself, its FAQ and the breadcrumb trail.
   const jsonLd = [
     {
       "@context": "https://schema.org",
       "@type": "VideoGame",
-      name: game.name[locale],
-      description: guide?.intro ?? game.blurb[locale],
+      name,
+      description: guide?.intro ?? blurb,
       url,
       inLanguage: hreflang[locale],
       genre: categoryNames[game.category][locale],
@@ -79,10 +95,20 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
           name: "GameLake",
           item: `${siteUrl}${localePath(locale)}`,
         },
+        ...(variant
+          ? [
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: game.name[locale],
+                item: `${siteUrl}${gameAlternates(game)[locale]}`,
+              },
+            ]
+          : []),
         {
           "@type": "ListItem",
-          position: 2,
-          name: game.name[locale],
+          position: variant ? 3 : 2,
+          name,
           item: url,
         },
       ],
@@ -90,7 +116,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
   ];
 
   return (
-    <SiteShell locale={locale} alternates={gameAlternates(game)} compact>
+    <SiteShell locale={locale} alternates={alternates} compact>
       <main className={s.main}>
         <div className={s.gameLayout}>
           <div className={s.gameMain}>
@@ -114,7 +140,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
               locale={locale}
               extra={isEmbeddable(game) ? <EmbedButton locale={locale} game={game} variant="icon" /> : null}
             >
-              <GameBody locale={locale} game={game} />
+              <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>
             <SponsorButton locale={locale} gameId={game.id} />
             <div className={s.titleBlock}>
@@ -132,13 +158,13 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 />
               )}
               <div className={s.titleRow}>
-                <h1 className={s.gameTitle}>{game.name[locale]}</h1>
+                <h1 className={s.gameTitle}>{name}</h1>
                 {game.original && (
                   <span className={s.originalTag}>{t.original}</span>
                 )}
               </div>
               <p className={s.muted}>
-                {categoryNames[game.category][locale]} · {game.blurb[locale]}
+                {categoryNames[game.category][locale]} · {blurb}
               </p>
               {game.credit && (
                 <p className={s.muted}>
@@ -153,9 +179,31 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
                 </p>
               )}
               {guide && <p className={s.intro}>{guide.intro}</p>}
+              {siblings.length > 0 && (
+                <nav className={s.variants} aria-label={otherWays[locale]}>
+                  <span className={s.variantsLabel}>{otherWays[locale]}</span>
+                  <Link
+                    href={gameAlternates(game)[locale]}
+                    className={s.variantPill}
+                    aria-current={variant ? undefined : "page"}
+                  >
+                    {game.name[locale]}
+                  </Link>
+                  {siblings.map((v) => (
+                    <Link
+                      key={v.id}
+                      href={variantHref(locale, v)}
+                      className={s.variantPill}
+                      aria-current={variant?.id === v.id ? "page" : undefined}
+                    >
+                      {v.name[locale]}
+                    </Link>
+                  ))}
+                </nav>
+              )}
             </div>
             <Leaderboard locale={locale} game={game.id} />
-            <PageTracker page={game.id} locale={locale} game />
+            <PageTracker page={variant ? variant.id : game.id} locale={locale} game />
             {guide ? (
               <>
                 <section className={s.panel}>
@@ -199,7 +247,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
             ) : (
               <section className={s.panel}>
                 <h2>{t.howToPlay}</h2>
-                <p className={s.muted}>{game.blurb[locale]}</p>
+                <p className={s.muted}>{blurb}</p>
               </section>
             )}
             <script

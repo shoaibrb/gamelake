@@ -3,11 +3,13 @@ import { GameView, gameAlternates } from "@/components/GameView";
 import { findGameBySlug, games, type Game, coverImage } from "@/lib/games";
 import { gameSeoFor } from "@/lib/gameTitles";
 import { pageMetadata } from "@/lib/seo";
+import { findVariantBySlug, parentOf, validateVariants, variantAlternates, variants } from "@/lib/variants";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return games.map((g) => ({ slug: g.slug.en }));
+  validateVariants();
+  return [...games.map((g) => ({ slug: g.slug.en })), ...variants.map((v) => ({ slug: v.slug.en }))];
 }
 
 /**
@@ -26,6 +28,17 @@ function gameTitle(game: Game) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const variant = findVariantBySlug("en", slug);
+  if (variant) {
+    const parent = parentOf(variant);
+    return pageMetadata({
+      locale: "en",
+      title: `${variant.seo.en.title} | GameLake`,
+      description: variant.seo.en.description,
+      alternates: variantAlternates(variant),
+      image: coverImage(parent, "en"),
+    });
+  }
   const game = findGameBySlug("en", slug);
   if (!game) return {};
   const seo = gameSeoFor(game.id, "en");
@@ -42,6 +55,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const variant = findVariantBySlug("en", slug);
+  if (variant) return <GameView locale="en" game={parentOf(variant)} variant={variant} />;
   const game = findGameBySlug("en", slug);
   if (!game) notFound();
   return <GameView locale="en" game={game} />;

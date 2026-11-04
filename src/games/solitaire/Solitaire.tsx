@@ -41,7 +41,7 @@ import s from "./solitaire.module.css";
 import { takeDailyLink } from "../shared/dailies";
 
 type Mode = "easy" | "medium" | "hard" | "daily";
-const SAVE = "gl-sol-save";
+const SAVE_MAIN = "gl-sol-save";
 const MULT: Record<Mode, number> = { easy: 1, medium: 2, hard: 3, daily: 2 };
 const PAR: Record<Mode, number> = {
   easy: 240,
@@ -127,8 +127,13 @@ function pickSeed(mode: Mode): number {
   return seed;
 }
 
-export function Solitaire({ locale }: { locale: Locale }) {
+/**
+ * `turn3`: the "Klondike Solitaire Turn 3" page. Only the draw-3 deals (Medium and Hard), with its
+ * own saved game so a draw-1 game from the main page never opens here (and the other way round).
+ */
+export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: boolean }) {
   const c = chrome(locale);
+  const SAVE = turn3 ? "gl-sol-save-t3" : SAVE_MAIN;
   const t = solStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const [seed, setSeed] = useState(0);
@@ -196,8 +201,20 @@ export function Solitaire({ locale }: { locale: Locale }) {
       p.dailyLast === todayKey() && !!store(`gl-sol-daily-${todayKey()}`),
     );
     const sv = store<Save>(SAVE);
-    const deep = takeDailyLink();
-    if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
+    const deep = turn3 ? false : takeDailyLink();
+    if (turn3) {
+      if (sv && (sv.mode === "medium" || sv.mode === "hard")) {
+        setMode(sv.mode);
+        setSeed(sv.seed);
+        day.current = null;
+        setState(sv.state);
+        setHistory(sv.history.slice(-60));
+        setMoves(sv.moves);
+        setScore(sv.score);
+        setElapsed(sv.elapsed);
+        setStatus(sv.moves ? "playing" : "ready");
+      } else begin("medium");
+    } else if (sv && (!deep || sv.mode === "daily") && (sv.mode !== "daily" || sv.day === todayKey())) {
       setMode(sv.mode);
       setSeed(sv.seed);
       day.current = sv.day;
@@ -234,7 +251,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       score,
       elapsed,
     });
-  }, [state, history, moves, score, elapsed, mode, seed, status]);
+  }, [state, history, moves, score, elapsed, mode, seed, status, SAVE]);
 
   const finish = useCallback(
     (final: State, fMoves: number, fScore: number) => {
@@ -296,7 +313,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       });
       void final;
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
+    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive, SAVE],
   );
 
   /** Make a move: updates history, score, sounds and Hops. */
@@ -560,12 +577,17 @@ export function Solitaire({ locale }: { locale: Locale }) {
   if (!state) return <div style={{ minHeight: 520 }} />;
 
   const homeCount = state.found.reduce((a, p) => a + p.length, 0);
-  const modes = [
-    { id: "easy", label: c.easy },
-    { id: "medium", label: c.medium },
-    { id: "hard", label: c.hard },
-    { id: "daily", label: c.daily, daily: true, done: dailyDone },
-  ];
+  const modes = turn3
+    ? [
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+      ]
+    : [
+        { id: "easy", label: c.easy },
+        { id: "medium", label: c.medium },
+        { id: "hard", label: c.hard },
+        { id: "daily", label: c.daily, daily: true, done: dailyDone },
+      ];
 
   return (
     <GameShell

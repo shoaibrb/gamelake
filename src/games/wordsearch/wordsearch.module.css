@@ -212,6 +212,31 @@
   text-decoration: line-through;
   text-decoration-thickness: 2px;
 }
+/* Word Search for Kids: a picture beside every word, bigger and friendlier word chips */
+.wordPic {
+  display: inline-block;
+  margin-right: 6px;
+  font-size: 1.35em;
+  line-height: 0;
+  vertical-align: -0.18em;
+  text-decoration: none;
+}
+.kids .word {
+  padding: 8px 14px 8px 10px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+.kids .wordFound .wordPic {
+  animation: wiggle 0.6s ease;
+}
+@keyframes wiggle {
+  25% {
+    transform: rotate(-14deg) scale(1.25);
+  }
+  60% {
+    transform: rotate(10deg) scale(1.2);
+  }
+}
 .wordNew {
   animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   opacity: 1;
@@ -276,6 +301,10 @@
   .word {
     padding: 5px 8px;
     font-size: 12px;
+  }
+  .kids .word {
+    padding: 7px 11px 7px 8px;
+    font-size: 15px;
   }
   .tools {
     display: none;

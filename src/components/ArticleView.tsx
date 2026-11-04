@@ -16,6 +16,7 @@ import { siteUrl } from "@/lib/seo";
 import { Diagram } from "./diagrams/Diagram";
 import { GameArt } from "./GameArt";
 import { gameHref } from "./GameCard";
+import { variantForGuide, variantHref } from "@/lib/variants";
 import { SiteShell } from "./SiteShell";
 import g from "./guides.module.css";
 
@@ -165,8 +166,9 @@ function BlockView({ b, locale }: { b: Block; locale: Locale }) {
 function PlayButton({ article }: { article: LocalizedArticle }) {
   const game = gameOf(article);
   const { locale } = article;
+  const variant = variantForGuide(article.source);
   return (
-    <Link href={gameHref(locale, game)} className={g.play}>
+    <Link href={variant ? variantHref(locale, variant) : gameHref(locale, game)} className={g.play}>
       <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
         <path
           d="M7 4 L20 12 L7 20 Z"
@@ -176,7 +178,7 @@ function PlayButton({ article }: { article: LocalizedArticle }) {
           strokeLinejoin="round"
         />
       </svg>
-      {guideStrings[locale].playGame(game.name[locale])}
+      {guideStrings[locale].playGame(variant ? variant.name[locale] : game.name[locale])}
     </Link>
   );
 }

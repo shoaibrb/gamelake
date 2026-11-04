@@ -39,16 +39,18 @@ import { PingPong } from "@/games/pingpong/PingPong";
 import { Mancala } from "@/games/mancala/Mancala";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
+import type { Variant } from "@/lib/variants";
 
 /**
  * The game itself (with its first-time "How to play" card), as shown inside the
  * player on the game page and inside the embed frame. A server component: each page
  * only loads the code of the one game it renders.
  */
-export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
+export function GameBody({ locale, game, variant }: { locale: Locale; game: Game; variant?: Variant }) {
   const t = getDictionary(locale);
   const gs = guideSet(locale);
-  const guide = gs.games[game.id];
+  const guide = gs.games[variant ? variant.id : game.id] ?? gs.games[game.id];
+  const v = variant?.id;
   return (
     <GameIdProvider id={game.id}>
     <CoachProvider
@@ -56,8 +58,8 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
       coach={
         guide
           ? {
-              id: game.id,
-              title: game.name[locale],
+              id: v ?? game.id,
+              title: variant ? variant.name[locale] : game.name[locale],
               kicker: gs.labels.howToPlay.replace(/\?$/, ""),
               steps: guide.howTo,
             }
@@ -69,7 +71,7 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
       ) : game.id === "sudoku" ? (
         <Sudoku locale={locale} />
       ) : game.id === "wordsearch" ? (
-        <WordSearch locale={locale} />
+        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : undefined} />
       ) : game.id === "tictactoe" ? (
         <TicTacToe locale={locale} />
       ) : game.id === "connect4" ? (
@@ -85,9 +87,9 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
       ) : game.id === "dominoes" ? (
         <Dominoes locale={locale} />
       ) : game.id === "solitaire" ? (
-        <Solitaire locale={locale} />
+        <Solitaire locale={locale} turn3={v === "solitaire-turn-3"} />
       ) : game.id === "spider" ? (
-        <Spider locale={locale} />
+        <Spider locale={locale} suits={v === "spider-4-suits" ? 4 : v === "spider-1-suit" ? 1 : undefined} />
       ) : game.id === "freecell" ? (
         <FreeCell locale={locale} />
       ) : game.id === "mahjong" ? (

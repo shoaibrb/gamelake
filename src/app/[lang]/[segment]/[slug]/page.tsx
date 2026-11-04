@@ -13,6 +13,7 @@ import {
 import { isLocale, prefixedLocales } from "@/lib/i18n";
 import { gameSeoFor } from "@/lib/gameTitles";
 import { pageMetadata, partialMetadata } from "@/lib/seo";
+import { findVariantBySlug, parentOf, variantAlternates, variants } from "@/lib/variants";
 
 /**
  * Localized pages one level under a section segment:
@@ -26,6 +27,7 @@ export function generateStaticParams() {
   validateTranslations();
   return prefixedLocales.flatMap((lang) => [
     ...games.map((g) => ({ lang, segment: gamesSegment[lang], slug: g.slug[lang] })),
+    ...variants.map((v) => ({ lang, segment: gamesSegment[lang], slug: v.slug[lang] })),
     ...localizedArticles(lang).map((a) => ({ lang, segment: guidesSegment[lang], slug: a.slug })),
   ]);
 }
@@ -34,6 +36,8 @@ async function resolve(params: Params) {
   const { lang, segment, slug } = await params;
   if (!isLocale(lang) || lang === "en") return null;
   if (segment === gamesSegment[lang]) {
+    const variant = findVariantBySlug(lang, slug);
+    if (variant) return { kind: "variant" as const, lang, variant };
     const game = findGameBySlug(lang, slug);
     return game ? { kind: "game" as const, lang, game } : null;
   }
@@ -61,6 +65,16 @@ export async function generateMetadata({ params }: { params: Params }) {
       },
     });
   }
+  if (found.kind === "variant") {
+    const { lang, variant } = found;
+    return pageMetadata({
+      locale: lang,
+      title: `${variant.seo[lang].title} | GameLake`,
+      description: variant.seo[lang].description,
+      alternates: variantAlternates(variant),
+      image: coverImage(parentOf(variant), lang),
+    });
+  }
   const { lang, game } = found;
   const seo = gameSeoFor(game.id, lang);
   return pageMetadata({
@@ -76,5 +90,7 @@ export default async function LocaleSectionPage({ params }: { params: Params }) 
   const found = await resolve(params);
   if (!found) notFound();
   if (found.kind === "guide") return <ArticleView article={found.article} />;
+  if (found.kind === "variant")
+    return <GameView locale={found.lang} game={parentOf(found.variant)} variant={found.variant} />;
   return <GameView locale={found.lang} game={found.game} />;
 }
