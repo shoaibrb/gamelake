@@ -79,6 +79,8 @@ import dinosaurGameHighScoreTips from "./dinosaur-game-high-score-tips";
 import howToPlayPingPong from "./how-to-play-ping-pong";
 import pingPongTips from "./ping-pong-tips";
 import pingPongVsTableTennis from "./ping-pong-vs-table-tennis";
+import howToPlayMancala from "./how-to-play-mancala";
+import mancalaStrategy from "./mancala-strategy";
 
 export const translations: TranslatedArticle[] = [
   g5LetterWordGameStrategy,
@@ -156,4 +158,6 @@ export const translations: TranslatedArticle[] = [
   howToPlayPingPong,
   pingPongTips,
   pingPongVsTableTennis,
+  howToPlayMancala,
+  mancalaStrategy,
 ];
