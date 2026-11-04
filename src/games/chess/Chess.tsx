@@ -1010,8 +1010,10 @@ export function Chess({ locale }: { locale: Locale }) {
   const bottom: Color = flip ? "b" : "w";
   const bar = (who: Color) => {
     const other: Color = who === "w" ? "b" : "w";
+    // no pieces yet (online, waiting for a table): nothing has been captured
+    const empty = !board.b.some(Boolean);
     const mine = capturedOf(board.b, who);
-    const theirs = capturedOf(board.b, other);
+    const theirs = empty ? { gone: [] as string[], material: mine.material } : capturedOf(board.b, other);
     const lead = mine.material - theirs.material;
     let label: string;
     let sub = "";
