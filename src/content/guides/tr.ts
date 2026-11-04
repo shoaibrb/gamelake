@@ -1162,6 +1162,35 @@ const tr: GuideSet = {
         ["Bu 101 okey mi?", "Hayır. Bu, eli eksiksiz dizerek bitirdiğin standart okey. Perlerle 101 sayı açarak oynanan 101 okey ayrı bir oyundur."],
       ],
     },
+    golf: {
+      intro:
+        "Golf Solitaire'i ücretsiz online oyna: 35 kart yedi sütunda açık durur; kartları, türü ne olursa olsun, açık destedeki karttan bir büyük ya da bir küçükse desteye atarak sütunları temizlersin. Gerçek golf gibi dokuz delikte oynanır: her delik masada bıraktığın kartları sayar, yani az olan iyidir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve temizlenebilir. Kolay, Orta ya da Zor seç, günün deliğini oyna ya da klasik görünümü aç.",
+      howTo: [
+        "Her sütunun en alttaki kartı serbesttir. Açık destenin üstündeki karttan bir büyük ya da bir küçükse onu desteye at: 7, 6'nın ya da 8'in üstüne gider. Kart türü önemli değil.",
+        "Serbest bir karta dokunarak oyna ya da desteye sürükle. Kolay'da uyan kartlar parlar.",
+        "Hiçbir şey uymuyorsa kapalı desteye dokunup açık desteye yeni bir kart aç. Destenin üstündeki rozet kaç kart kaldığını gösterir.",
+        "Papazlar seviyeye göre değişir: Kolay'da papaz ile as komşudur (Q–K–A–2), Orta'da papazın üstüne kız gelebilir ama sıra başa dönmez, Zor'da ise papazın üstüne hiçbir şey gelmez.",
+        "Delik, sütunlar boşalınca ya da kapalı deste bitip hiçbir şey uymayınca biter. Sütunlarda kalan kart sayısı skorundur; hepsini temizlersen kullanmadığın her deste kartı bir eksi sayılır.",
+        "Bir tur dokuz deliktir ve her deliğin parı 3, 4 ya da 5'tir. Skor kartın birdie'leri daireyle, bogey'leri kareyle gösterir. Turu kazanmak için par ya da altında bitir.",
+      ],
+      tips: [
+        "İki kart uyuyorsa daha uzun seriyi başlatanı oyna. Ardından 5, 4 ve 3'ü oynatan bir 6, hiçbir yere götürmeyen bir 6'dan iyidir.",
+        "Önce uzun sütunlara yüklen. Beş kartlık bir sütun henüz ulaşamadığın dört kartı saklar; kısa sütunlar sonra çabucak biter.",
+        "Gidenleri say: her sayıdan dört kart var. Üç 8 zaten destedeyse, 8 bekleyen bir 7 ya da 9 başka bir çıkış isteyebilir.",
+        "Kapalı desteyi idareli kullan: sütunları temizlediğinde, ihtiyaç duymadığın her deste kartı skorundan bir vuruş daha düşer.",
+        "Zor'da destedeki bir papaz serini bitirir: papazları başka hiçbir şey uymadığında oyna.",
+        "Takıldın mı? Öğret'e bas: Hops çözücüye masayı temizlenebilir tutan hamleyi sorar, onu parlatır ve nedenini tek cümleyle söyler.",
+        "Yeşil çuha ve beyaz kartlar için klasik görünümü aç; bir deliği temizleyince kartlar zıplayarak döküşür.",
+      ],
+      faq: [
+        ["Golf Solitaire nasıl oynanır?", "Yedi sütundan herhangi birinin en alttaki kartını, türü ne olursa olsun, açık destenin üstündeki karttan bir büyük ya da bir küçükse desteye at. Hiçbir şey uymuyorsa kapalı desteden yeni kart aç. Delikte en iyi skor için 35 kartın hepsini temizle."],
+        ["Golf Solitaire'de skor nasıl hesaplanır?", "Golfteki gibi az olan iyidir. Bir delik, sütunlarda kalan kartları sayar; hepsini temizlersen kullanılmayan her deste kartı bir eksi sayılır. Bir tur dokuz deliktir ve her deliğin parı 3, 4 ya da 5'tir."],
+        ["Golf Solitaire'de asın üstüne papaz oynanır mı?", "Kolay'da evet: papaz ile as komşudur, A'nın üstüne K ve K'nin üstüne A gider. Orta'da komşu değiller ama papazın üstüne kız gelebilir. Zor'da papazın üstüne hiçbir şey gelmez; bu en katı geleneksel kuraldır."],
+        ["Her Golf Solitaire oyunu kazanılabilir mi?", "Hayır. Katı kurallarla rastgele dağıtımların yarısından azı temizlenebilir. GameLake'teki her dağıtım, seviyesinin kurallarıyla bir çözücüyle kontrol edildi; hepsi temizlenebilir."],
+        ["Günün deliği nedir?", "Herkes her gün aynı dağıtımı Orta kurallarıyla ve kendi parıyla oynar. Günlük serini sürdürmek ve skorunu arkadaşlarınla karşılaştırmak için temizle."],
+        ["Golf Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve kayıt yok."],
+      ],
+    },
   },
 };
 

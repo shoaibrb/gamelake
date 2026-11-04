@@ -44,7 +44,8 @@ export type GameArt =
   | "batak"
   | "farkle"
   | "okey"
-  | "wordladder";
+  | "wordladder"
+  | "golf";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -73,6 +74,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "farkle",
   "okey",
   "wordladder",
+  "golf",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -835,6 +837,23 @@ export const games: Game[] = [
       tr: "14 taşla seri ve per diz, eli bitir, Hops ve arkadaşlarını yen.",
       fr: "Formez suites et séries avec vos 14 tuiles et battez les amis de Hops.",
       de: "Bilde Reihen und Gruppen aus 14 Steinen und schlag Hops' Freunde.",
+    },
+  },
+  {
+    id: "golf",
+    art: "golf",
+    category: "cards",
+    daily: true,
+    original: true,
+    name: { en: "Golf Solitaire", es: "Solitario Golf", pt: "Paciência Golfe", tr: "Golf Solitaire", fr: "Solitaire Golf", de: "Golf-Solitär" },
+    slug: { en: "golf-solitaire", es: "solitario-golf", pt: "paciencia-golfe", tr: "golf-solitaire", fr: "solitaire-golf", de: "golf-solitaer" },
+    blurb: {
+      en: "Play cards one higher or lower and clear seven columns in nine holes.",
+      es: "Juega cartas una más alta o más baja y despeja siete columnas en nueve hoyos.",
+      pt: "Jogue cartas uma acima ou abaixo e limpe sete colunas em nove buracos.",
+      tr: "Bir büyük ya da bir küçük kartı oyna, dokuz delikte yedi sütunu temizle.",
+      fr: "Jouez une carte au-dessus ou en dessous et videz sept colonnes en neuf trous.",
+      de: "Spiel Karten einen Rang höher oder tiefer und räum in neun Löchern sieben Spalten ab.",
     },
   },
 ];

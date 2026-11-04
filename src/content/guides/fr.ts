@@ -1161,6 +1161,35 @@ const fr: GuideSet = {
         ["Est-ce l'Okey 101 ?", "Non. C'est l'Okey standard, où l'on termine avec une main complète. L'Okey 101, où l'on ouvre avec des combinaisons valant 101 points, est un autre jeu."],
       ],
     },
+    golf: {
+      intro:
+        "Jouez au Solitaire Golf gratuitement en ligne : 35 cartes visibles forment sept colonnes, et vous les videz en posant sur la défausse des cartes d'un rang au-dessus ou en dessous, quelle que soit la couleur. On joue sur neuf trous comme au vrai golf : chaque trou compte les cartes que vous laissez, donc moins, c'est mieux. Chaque donne ici a été vérifiée par un solveur et peut être vidée. Choisissez Facile, Moyen ou Difficile, jouez le trou du jour ou activez le look classique.",
+      howTo: [
+        "La carte du bas de chaque colonne est libre. Posez-la sur la défausse si elle est d'un rang au-dessus ou en dessous de la carte du dessus : un 7 va sur un 6 ou un 8. La couleur ne compte pas.",
+        "Touchez une carte libre pour la jouer, ou faites-la glisser sur la défausse. En Facile, les cartes qui conviennent s'allument.",
+        "Si rien ne va, touchez la pioche pour retourner une nouvelle carte sur la défausse. Le badge de la pioche indique combien de cartes il lui reste.",
+        "Les rois dépendent du niveau : en Facile, le roi et l'as se suivent (Q–K–A–2) ; en Moyen, une dame peut aller sur un roi mais rien ne boucle ; en Difficile, rien ne va sur un roi.",
+        "Le trou se termine quand les colonnes sont vides, ou quand la pioche est épuisée et que rien ne va. Il compte les cartes restées dans les colonnes ; si vous les videz toutes, chaque carte de pioche inutilisée compte moins un.",
+        "Un parcours fait neuf trous, chacun avec un par de 3, 4 ou 5. Votre carte de score entoure les birdies et encadre les bogeys. Finissez dans le par ou en dessous pour gagner le parcours.",
+      ],
+      tips: [
+        "Quand deux cartes conviennent, prenez celle qui lance la plus longue série. Un 6 qui vous permet de jouer 5, 4 et 3 vaut mieux qu'un 6 qui ne mène nulle part.",
+        "Attaquez d'abord les hautes colonnes. Une colonne de cinq cache quatre cartes encore hors d'atteinte ; les courtes se finissent vite ensuite.",
+        "Comptez ce qui est parti : il y a quatre cartes de chaque rang. Si trois 8 sont déjà sur la défausse, un 7 ou un 9 qui attend un 8 aura peut-être besoin d'une autre sortie.",
+        "Ménagez la pioche : une fois les colonnes vidées, chaque carte de pioche dont vous n'avez pas eu besoin retire un coup de plus à votre score.",
+        "En Difficile, un roi sur la défausse arrête votre série : jouez les rois quand plus rien d'autre ne va.",
+        "Bloqué ? Appuyez sur Apprends-moi : Hops demande au solveur le coup qui garde la table gagnable, le met en évidence et explique pourquoi en une phrase.",
+        "Activez le look classique pour le tapis vert et les cartes blanches, avec la cascade de cartes quand vous videz un trou.",
+      ],
+      faq: [
+        ["Comment jouer au Solitaire Golf ?", "Posez la carte du bas de l'une des sept colonnes sur la défausse quand elle est d'un rang au-dessus ou en dessous de la carte du dessus, quelle que soit la couleur. Si rien ne va, retournez une nouvelle carte de la pioche. Videz les 35 cartes pour le meilleur score du trou."],
+        ["Comment se calcule le score au Solitaire Golf ?", "Comme au golf, moins c'est mieux. Un trou compte les cartes restées dans les colonnes ; si vous les videz toutes, chaque carte de pioche inutilisée compte moins un. Un parcours fait neuf trous, chacun avec un par de 3, 4 ou 5."],
+        ["Peut-on jouer un roi sur un as au Solitaire Golf ?", "En Facile, oui : le roi et l'as se suivent, donc K sur A et A sur K conviennent. En Moyen, non, mais une dame peut aller sur un roi. En Difficile, rien ne va sur un roi : c'est la règle traditionnelle la plus stricte."],
+        ["Toutes les parties de Solitaire Golf sont-elles gagnables ?", "Non. Avec les règles strictes, moins de la moitié des donnes au hasard peuvent être vidées. Chaque donne de GameLake a été vérifiée par un solveur selon les règles de son niveau, donc toutes sont gagnables."],
+        ["Qu'est-ce que le trou du jour ?", "Tout le monde reçoit la même donne chaque jour, avec les règles du niveau Moyen et son propre par. Videz-la pour garder votre série quotidienne et comparer votre score avec vos amis."],
+        ["Le Solitaire Golf est-il gratuit ?", "Oui. Jouez gratuitement dans votre navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+      ],
+    },
   },
 };
 

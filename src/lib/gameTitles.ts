@@ -550,6 +550,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Okey kostenlos spielen: Bilde Reihen und Gruppen aus deinen 14 Steinen, setz den Okey klug ein und beende als Erster. Gegen Hops' Bots oder online mit Freunden.",
     },
   },
+  golf: {
+    en: {
+      title: "Golf Solitaire: Play Free Online",
+      description: "Play Golf Solitaire free: move cards one higher or lower and clear all seven columns over nine holes. Every deal is winnable. Easy to Hard, a Daily hole.",
+    },
+    es: {
+      title: "Solitario Golf gratis online",
+      description: "Juega al Solitario Golf gratis: pasa cartas una más alta o más baja y despeja las siete columnas en nueve hoyos. Todo reparto tiene solución. Hoyo del día.",
+    },
+    pt: {
+      title: "Paciência Golfe grátis online",
+      description: "Jogue Paciência Golfe grátis: passe cartas uma acima ou abaixo e limpe sete colunas em nove buracos. Toda mão tem solução. Fácil a difícil, buraco do dia.",
+    },
+    tr: {
+      title: "Golf Solitaire: ücretsiz online oyna",
+      description: "Golf Solitaire'i ücretsiz oyna: bir büyük ya da bir küçük kartı at, dokuz delikte yedi sütunu temizle. Her dağıtım çözülebilir. Günün deliği de var.",
+    },
+    fr: {
+      title: "Solitaire Golf gratuit en ligne",
+      description: "Solitaire Golf gratuit : jouez une carte au-dessus ou en dessous et videz sept colonnes en neuf trous. Chaque donne est gagnable. Trou du jour inclus.",
+    },
+    de: {
+      title: "Golf-Solitär kostenlos online spielen",
+      description: "Golf-Solitär kostenlos: Karten einen Rang höher oder tiefer ablegen und in neun Löchern sieben Spalten abräumen. Jedes Spiel lösbar. Loch des Tages.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

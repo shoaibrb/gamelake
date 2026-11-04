@@ -1162,6 +1162,35 @@ const es: GuideSet = {
         ["¿Es esto el Okey 101?", "No. Este es el Okey normal, en el que cierras con la mano completa. El Okey 101, en el que abres con combinaciones que suman 101 puntos, es otro juego."],
       ],
     },
+    golf: {
+      intro:
+        "Juega al Solitario Golf gratis online: 35 cartas boca arriba forman siete columnas, y las despejas pasando cartas al montón una más alta o una más baja, sin importar el palo. Se juega a nueve hoyos como el golf de verdad: cada hoyo puntúa las cartas que dejas, así que menos es mejor. Todos los repartos están comprobados por un solucionador y se pueden despejar. Elige Fácil, Medio o Difícil, juega el hoyo del día o activa el aspecto clásico.",
+      howTo: [
+        "La carta de abajo de cada columna está libre. Pásala al montón si es una más alta o una más baja que la carta de arriba: un 7 va sobre un 6 o un 8. El palo no importa.",
+        "Toca una carta libre para moverla, o arrástrala al montón. En Fácil se iluminan las cartas que encajan.",
+        "Si nada encaja, toca el mazo para poner una carta nueva en el montón. La etiqueta del mazo indica cuántas cartas le quedan.",
+        "Los reyes dependen del nivel: en Fácil el rey y el as son vecinos (Q–K–A–2), en Medio una reina puede ir sobre un rey pero no se da la vuelta, y en Difícil sobre un rey no va nada.",
+        "El hoyo termina cuando las columnas quedan vacías, o cuando se acaba el mazo y nada encaja. Puntúa las cartas que quedan en las columnas; si las quitas todas, cada carta del mazo que no usaste resta uno.",
+        "Una vuelta son nueve hoyos, cada uno con par 3, 4 o 5. Tu tarjeta rodea los birdies con un círculo y los bogeys con un cuadrado. Termina al par o por debajo para ganar la vuelta.",
+      ],
+      tips: [
+        "Si encajan dos cartas, juega la que empieza la racha más larga. Un 6 que te deja jugar 5, 4 y 3 vale más que un 6 que no lleva a nada.",
+        "Empieza por las columnas altas. Una columna de cinco esconde cuatro cartas que aún no alcanzas; las cortas se terminan rápido después.",
+        "Cuenta lo que ya salió: hay cuatro cartas de cada número. Si ya hay tres 8 en el montón, un 7 o un 9 que espera un 8 puede necesitar otra salida.",
+        "Usa el mazo con cuidado: cuando vacíes las columnas, cada carta del mazo que no necesitaste te quita un golpe más.",
+        "En Difícil, un rey en el montón corta tu racha: juega los reyes cuando no encaje nada más.",
+        "¿Atascado? Pulsa Enséñame: Hops pide al solucionador la jugada que mantiene la mesa despejable, la resalta y te explica por qué en una frase.",
+        "Activa el aspecto clásico para tapete verde y cartas blancas, con la lluvia de cartas al despejar un hoyo.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Solitario Golf?", "Pasa la carta de abajo de cualquiera de las siete columnas al montón si es una más alta o una más baja que la carta de arriba, sea del palo que sea. Si nada encaja, saca una carta nueva del mazo. Despeja las 35 cartas para lograr la mejor puntuación del hoyo."],
+        ["¿Cómo se puntúa el Solitario Golf?", "Como en el golf, menos es mejor. Un hoyo puntúa las cartas que quedan en las columnas; si las quitas todas, cada carta del mazo sin usar resta uno. Una vuelta son nueve hoyos, cada uno con par 3, 4 o 5."],
+        ["¿Se puede poner un rey sobre un as en el Solitario Golf?", "En Fácil, sí: el rey y el as son vecinos, así que la K sobre el A y el A sobre la K encajan. En Medio no lo son, pero una reina puede ir sobre un rey. En Difícil sobre un rey no va nada, la regla tradicional más estricta."],
+        ["¿Se pueden ganar todas las partidas de Solitario Golf?", "No. Con las reglas estrictas, menos de la mitad de los repartos al azar se pueden despejar. Todos los repartos de GameLake están comprobados por un solucionador con las reglas de su nivel, así que todos tienen solución."],
+        ["¿Qué es el hoyo del día?", "Todos juegan el mismo reparto cada día, con las reglas de Medio y su propio par. Despéjalo para mantener tu racha diaria y comparar tu puntuación con tus amigos."],
+        ["¿El Solitario Golf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni registro."],
+      ],
+    },
   },
 };
 

@@ -1161,6 +1161,35 @@ const de: GuideSet = {
         ["Ist das 101 Okey?", "Nein. Das ist das normale Okey, bei dem du mit einer vollständigen Hand beendest. 101 Okey, bei dem man mit Kombinationen im Wert von 101 Punkten auslegt, ist ein anderes Spiel."],
       ],
     },
+    golf: {
+      intro:
+        "Spiel Golf-Solitär kostenlos online: 35 offene Karten liegen in sieben Spalten, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger auf den Ablagestapel legst, egal welche Farbe. Gespielt wird über neun Löcher wie beim echten Golf: Jedes Loch zählt die Karten, die liegen bleiben, also ist weniger besser. Jedes Spiel hier wurde von einem Löser geprüft und lässt sich abräumen. Wähle Leicht, Mittel oder Schwer, spiel das Loch des Tages oder schalte den klassischen Look ein.",
+      howTo: [
+        "Die unterste Karte jeder Spalte ist frei. Leg sie auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte: Eine 7 passt auf eine 6 oder eine 8. Die Farbe ist egal.",
+        "Tippe eine freie Karte an oder zieh sie auf den Ablagestapel. Auf Leicht leuchten die passenden Karten auf.",
+        "Passt nichts, tippe auf den Talon, um eine neue Karte auf den Ablagestapel zu legen. Das Abzeichen am Talon zeigt, wie viele Karten noch darin sind.",
+        "Bei den Königen kommt es auf die Stufe an: Auf Leicht sind König und Ass Nachbarn (Q–K–A–2), auf Mittel darf eine Dame auf einen König, aber nichts geht rundherum, und auf Schwer kommt auf einen König gar nichts.",
+        "Das Loch endet, wenn die Spalten leer sind oder der Talon aufgebraucht ist und nichts mehr passt. Es zählt die Karten, die in den Spalten bleiben; räumst du alle ab, zählt jede ungenutzte Talonkarte minus eins.",
+        "Eine Runde hat neun Löcher, jedes mit Par 3, 4 oder 5. Deine Scorekarte kreist Birdies ein und rahmt Bogeys. Beende die Runde auf Par oder darunter, um zu gewinnen.",
+      ],
+      tips: [
+        "Passen zwei Karten, nimm die, mit der die längere Serie beginnt. Eine 6, nach der du 5, 4 und 3 spielen kannst, ist besser als eine 6, die nirgendwohin führt.",
+        "Nimm dir zuerst die hohen Spalten vor. Eine Fünferspalte verbirgt vier Karten, an die du noch nicht kommst; kurze Spalten sind später schnell erledigt.",
+        "Zähl mit, was weg ist: Es gibt jeden Rang viermal. Liegen schon drei 8er auf dem Ablagestapel, braucht eine 7 oder 9, die auf eine 8 wartet, vielleicht einen anderen Weg.",
+        "Geh sparsam mit dem Talon um: Sind die Spalten leer, zieht jede Talonkarte, die du nicht gebraucht hast, einen weiteren Schlag von deinem Ergebnis ab.",
+        "Auf Schwer beendet ein König auf dem Ablagestapel deine Serie: Spiel Könige, wenn sonst ohnehin nichts passt.",
+        "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach dem Zug, der den Tisch abräumbar hält, hebt ihn hervor und sagt in einer Zeile, warum.",
+        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du ein Loch abgeräumt hast.",
+      ],
+      faq: [
+        ["Wie spielt man Golf-Solitär?", "Leg die unterste Karte einer der sieben Spalten auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte, egal welche Farbe. Passt nichts, zieh eine neue Karte vom Talon. Räum alle 35 Karten ab, um auf dem Loch das beste Ergebnis zu erzielen."],
+        ["Wie wird beim Golf-Solitär gezählt?", "Wie beim Golf ist weniger besser. Ein Loch zählt die Karten, die in den Spalten bleiben; räumst du alle ab, zählt jede ungenutzte Talonkarte minus eins. Eine Runde hat neun Löcher, jedes mit Par 3, 4 oder 5."],
+        ["Darf beim Golf-Solitär ein König auf ein Ass?", "Auf Leicht ja: König und Ass sind Nachbarn, also passen K auf A und A auf K. Auf Mittel nicht, aber eine Dame darf auf einen König. Auf Schwer kommt auf einen König gar nichts, die strengste traditionelle Regel."],
+        ["Ist jedes Golf-Solitär lösbar?", "Nein. Mit den strengen Regeln lässt sich weniger als die Hälfte aller zufälligen Spiele abräumen. Jedes Spiel auf GameLake wurde von einem Löser nach den Regeln seiner Stufe geprüft und ist lösbar."],
+        ["Was ist das Loch des Tages?", "Alle bekommen jeden Tag dasselbe Spiel, mit den Regeln von Mittel und einem eigenen Par. Räum es ab, um deine Tagesserie zu halten und dein Ergebnis mit Freunden zu vergleichen."],
+        ["Ist Golf-Solitär kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+      ],
+    },
   },
 };
 

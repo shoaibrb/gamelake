@@ -1716,6 +1716,35 @@ function wordladder() {
   o += star(352, 50, 11) + star(44, 96, 7) + star(360, 104, 5);
   return o;
 }
+/* ---------- Golf Solitaire: seven columns being cleared, an 8 flying onto the 7 on the pile, a flag on the green ---------- */
+function golf() {
+  const w = 44, h = 62, gx = 6, x0 = 200 - (7 * w + 6 * gx) / 2, top = 44, step = 23;
+  const X = (i) => x0 + i * (w + gx);
+  let o = sh(200, 352, 165, 15, 0.3);
+  const cols = [["Kc", "4h", "9s", "Jd"], ["2s", "Qh", "6c"], ["10d", "3c", "Qs", "5s", "9h"], ["7c", "Jh"], ["9d", "Kh", "4s", "10c"], ["3d", "6s", "Ah"], ["Js", "5d", "2h", "6d"]];
+  cols.forEach((col, i) => {
+    o += sh(X(i) + w / 2, top + (col.length - 1) * step + h + 3, w * 0.45, 4, 0.2);
+    col.forEach((c, k) => (o += card(X(i), top + k * step, w, h, c, k === col.length - 1)));
+  });
+  // the stock and the pile, a little bigger, below
+  const W = 58, H = 81, y = 238;
+  o += sh(76, y + H + 6, 40, 6, 0.3);
+  for (let k = 3; k >= 0; k--) o += card(46 - k * 3, y - k * 2, W, H, null);
+  o += sh(150, y + H + 6, 38, 6, 0.3) + card(118, y + 4, W, H, "6h") + `<g transform="rotate(-4 147 ${y + 40})">${card(120, y, W, H, "7d", true)}</g>`;
+  // the 8 lifting off its column onto the 7
+  const fx = 182, fy = 196;
+  o += sh(fx + W / 2, fy + H + 30, 30, 5, 0.22);
+  o += `<g transform="rotate(12 ${fx + W / 2} ${fy + H / 2})"><rect x="${fx - 5}" y="${fy - 5}" width="${W + 10}" height="${H + 10}" rx="12" fill="${LIME}" opacity=".6"/>${card(fx, fy, W, H, "8s", true)}</g>`;
+  // the green: a lily pad with the hole and the flag
+  const gcx = 316, gcy = 306;
+  o += `<ellipse cx="${gcx}" cy="${gcy + 6}" rx="62" ry="24" fill="#3E9A3A"/><ellipse cx="${gcx}" cy="${gcy}" rx="62" ry="24" fill="#7FD15A"/>`;
+  o += `<ellipse cx="${gcx}" cy="${gcy}" rx="48" ry="16" fill="#8EDB68" opacity=".7"/>`;
+  o += `<ellipse cx="${gcx + 6}" cy="${gcy + 1}" rx="12" ry="5.5" fill="#0D2A24"/>`;
+  o += `<rect x="${gcx + 4}" y="${gcy - 78}" width="4" height="78" rx="2" fill="${CREAM}"/>`;
+  o += `<path d="M${gcx + 8} ${gcy - 78} C${gcx + 26} ${gcy - 76} ${gcx + 34} ${gcy - 68} ${gcx + 48} ${gcy - 66} L${gcx + 8} ${gcy - 52}Z" fill="${LIME}"/>`;
+  o += `<circle cx="${gcx - 24}" cy="${gcy - 2}" r="7" fill="#D7DDD9"/><circle cx="${gcx - 24}" cy="${gcy - 3}" r="6.4" fill="#fff"/>`;
+  return o;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1740,6 +1769,7 @@ const COVERS = {
   batak,
   farkle,
   okey,
+  golf,
 };
 
 const q = new URLSearchParams(location.search);

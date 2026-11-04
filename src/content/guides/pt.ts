@@ -1161,6 +1161,35 @@ const pt: GuideSet = {
         ["Isto é o Okey 101?", "Não. Este é o Okey padrão, em que você bate com a mão completa. O Okey 101, em que se abre com jogos que somam 101 pontos, é outro jogo."],
       ],
     },
+    golf: {
+      intro:
+        "Jogue Paciência Golfe grátis online: 35 cartas viradas para cima formam sete colunas, e você as limpa passando cartas para o monte uma acima ou uma abaixo, seja qual for o naipe. Joga-se em nove buracos como no golfe de verdade: cada buraco conta as cartas que sobram, então menos é melhor. Toda mão aqui foi verificada por um solucionador e pode ser limpa. Escolha Fácil, Médio ou Difícil, jogue o buraco do dia ou ative o visual clássico.",
+      howTo: [
+        "A carta de baixo de cada coluna está livre. Passe-a para o monte se ela for uma acima ou uma abaixo da carta do topo: um 7 vai sobre um 6 ou um 8. O naipe não importa.",
+        "Toque numa carta livre para movê-la, ou arraste-a para o monte. No Fácil, as cartas que encaixam se acendem.",
+        "Quando nada encaixa, toque no monte de compra para virar uma carta nova no monte. A etiqueta mostra quantas cartas ainda restam para comprar.",
+        "Os reis dependem do nível: no Fácil o rei e o ás são vizinhos (Q–K–A–2), no Médio uma dama pode ir sobre um rei mas nada dá a volta, e no Difícil nada vai sobre um rei.",
+        "O buraco termina quando as colunas ficam vazias, ou quando a compra acaba e nada encaixa. Ele conta as cartas que sobraram nas colunas; se tirar todas, cada carta de compra não usada vale menos um.",
+        "Uma volta tem nove buracos, cada um com par 3, 4 ou 5. Seu cartão marca birdies com um círculo e bogeys com um quadrado. Termine no par ou abaixo para vencer a volta.",
+      ],
+      tips: [
+        "Quando duas cartas encaixam, jogue a que começa a sequência mais longa. Um 6 que deixa jogar 5, 4 e 3 vale mais que um 6 que não leva a nada.",
+        "Comece pelas colunas altas. Uma coluna de cinco esconde quatro cartas que você ainda não alcança; as curtas se resolvem rápido depois.",
+        "Conte o que já saiu: há quatro cartas de cada valor. Se três 8 já estão no monte, um 7 ou 9 esperando um 8 pode precisar de outra saída.",
+        "Use a compra com calma: depois de limpar as colunas, cada carta de compra que você não precisou tira mais uma tacada do placar.",
+        "No Difícil, um rei no monte encerra a sequência: jogue os reis quando nada mais encaixar.",
+        "Travou? Toque em Me ensina: o Hops pergunta ao solucionador a jogada que mantém a mesa limpável, destaca a carta e explica o porquê numa frase.",
+        "Ative o visual clássico para feltro verde e cartas brancas, com a cascata de cartas ao limpar um buraco.",
+      ],
+      faq: [
+        ["Como se joga Paciência Golfe?", "Passe a carta de baixo de qualquer uma das sete colunas para o monte quando ela for uma acima ou uma abaixo da carta do topo, seja qual for o naipe. Quando nada encaixa, compre uma carta nova. Limpe as 35 cartas para a melhor pontuação do buraco."],
+        ["Como funciona a pontuação da Paciência Golfe?", "Como no golfe, menos é melhor. Um buraco conta as cartas que sobram nas colunas; se tirar todas, cada carta de compra não usada vale menos um. Uma volta tem nove buracos, cada um com par 3, 4 ou 5."],
+        ["Dá para jogar um rei sobre um ás na Paciência Golfe?", "No Fácil, sim: o rei e o ás são vizinhos, então K sobre A e A sobre K encaixam. No Médio não são, mas uma dama pode ir sobre um rei. No Difícil nada vai sobre um rei, a regra tradicional mais rígida."],
+        ["Toda partida de Paciência Golfe pode ser vencida?", "Não. Com as regras rígidas, menos da metade das mãos aleatórias pode ser limpa. Toda mão no GameLake foi verificada por um solucionador com as regras do seu nível, então todas têm solução."],
+        ["O que é o buraco do dia?", "Todo mundo recebe a mesma mão a cada dia, com as regras do Médio e o seu próprio par. Limpe-a para manter sua sequência diária e comparar sua pontuação com os amigos."],
+        ["A Paciência Golfe é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

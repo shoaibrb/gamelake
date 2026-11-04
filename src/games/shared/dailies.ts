@@ -47,6 +47,7 @@ export const DAILY_BITS = [
   "batak",
   "farkle",
   "wordladder",
+  "golf",
 ] as const;
 
 /**
@@ -165,6 +166,7 @@ export function legacyDone(game: string, day: string): boolean {
     dinorun: "dinorun",
     hearts: "hearts",
     pyramid: "pyr",
+    golf: "golf",
   };
   if (own[game]) return stored(`gl-${own[game]}-daily-${day}`);
   if (game === "wordguess") {
