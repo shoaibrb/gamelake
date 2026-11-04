@@ -868,6 +868,7 @@ export function Mancala({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       lesson={online ? null : (lesson?.text ?? null)}
+      teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#2b5a3f" }}
       overlay={
         online && !end ? (
@@ -883,15 +884,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           />
         ) : (
           <div className={sh.controls}>
-            <button
-              type="button"
-              className={sh.btn}
-              onClick={useTeach}
-              disabled={!canPlay}
-            >
-              🐸 {c.teachBtn}
-            </button>
-            <button
+                        <button
               type="button"
               className={sh.btn}
               onClick={() => reset(mode)}

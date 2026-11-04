@@ -820,6 +820,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
       help={mode === "hard" ? `${t.help} ${t.helpHard}` : t.help}
       coach={{ id: "wordguess", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={lesson?.text ?? null}
+      teach={!race && canTeach ? { onClick: teach, disabled: !playing || flipping } : null}
       overlay={
         race && !end ? (
           table.phase !== "live" ? (
@@ -897,16 +898,7 @@ export function WordGuess({ locale }: { locale: Locale }) {
           </div>
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && <div className={sh.controls}>
-            {canTeach && (
-              <button
-                type="button"
-                className={sh.btn}
-                onClick={teach}
-                disabled={!playing || flipping}
-              >
-                🐸 {c.teachBtn}
-              </button>
-            )}
+            
             {mode === "easy" && (
               <button
                 type="button"

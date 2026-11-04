@@ -1376,6 +1376,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       end={race ? raceEnd : end}
       help={race ? t.helpRace : t.help}
       lesson={canTeach ? lesson : null}
+      teach={!race ? { onClick: useTeach, disabled: !canTeach || thinking } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#0b4d1c" }}
       overlay={
         race && !raceEnd ? (
@@ -1425,15 +1426,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
             </div>
           ) : (
             <div className={sh.controls}>
-              <button
-                type="button"
-                className={`${sh.btn} ${s.ctl}`}
-                onClick={useTeach}
-                disabled={!canTeach || thinking}
-              >
-                🐸 {c.teachBtn}
-              </button>
-              <button
+                            <button
                 type="button"
                 className={`${sh.btn} ${s.ctl} ${s.puttBtn}`}
                 onClick={takePutt}

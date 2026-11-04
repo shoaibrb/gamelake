@@ -556,21 +556,14 @@ export function Reversi({ locale }: { locale: Locale }) {
       end={end}
       help={r.help}
       lesson={online ? null : (lesson?.text ?? null)}
+      teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="reversi" /> : undefined}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={[PAD, LOTUS]} />
         ) : (
         <div className={sh.controls}>
-          <button
-            type="button"
-            className={sh.btn}
-            onClick={useTeach}
-            disabled={!canPlay}
-          >
-            🐸 {c.teachBtn}
-          </button>
-          <button type="button" className={sh.btn} onClick={() => reset(mode)}>
+                    <button type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}
           </button>
         </div>

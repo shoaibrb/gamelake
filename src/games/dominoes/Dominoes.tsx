@@ -866,6 +866,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={lesson?.text}
+      teach={!online ? { onClick: useTeach, disabled: !myTurn } : null}
       overlay={
         online && table.phase !== "live" && !end ? (
           <OnlineOverlay table={table} locale={locale} game="dominoes" />
@@ -982,28 +983,7 @@ export function Dominoes({ locale }: { locale: Locale }) {
             <small>{x.rules}</small>
             {block ? x.blockRules : x.drawRules}
           </button>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.teachBtn}`}
-            onClick={useTeach}
-            disabled={!myTurn}
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-            </svg>
-            {c.teachBtn}
-          </button>
-          <button
+                    <button
             type="button"
             className={sh.btn}
             onClick={() => newMatch(mode, block)}

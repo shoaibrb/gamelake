@@ -1192,18 +1192,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
               <b>{Math.max(best, 0).toLocaleString(locale)}</b>
             </Stat>
           )}
-          {!race && phone && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.pauseBtn} ${teachOn ? s.teachOn : ""}`}
-              onClick={toggleTeach}
-              aria-pressed={teachOn}
-              aria-label={c.teachBtn}
-              title={c.teachBtn}
-            >
-              <span aria-hidden="true">🐸</span>
-            </button>
-          )}
+          
           {!race && phone && (
             <button
               type="button"
@@ -1235,6 +1224,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
       end={race ? raceEnd : end}
       help={race ? t.race.help : t.help}
       lesson={!race && teachOn ? lesson : null}
+      teach={!race ? { onClick: toggleTeach, on: teachOn } : null}
       overlay={
         race && !raceEnd ? (
           table.phase !== "live" ? (
@@ -1253,15 +1243,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           </div>
         ) : phone ? undefined : (
           <div className={sh.controls}>
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl} ${teachOn ? s.teachOn : ""}`}
-              onClick={toggleTeach}
-              aria-pressed={teachOn}
-            >
-              🐸 {c.teachBtn}
-            </button>
-            <button
+                        <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}
               onClick={togglePause}

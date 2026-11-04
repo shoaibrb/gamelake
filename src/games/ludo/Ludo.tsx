@@ -967,6 +967,7 @@ export function Ludo({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       lesson={online ? null : (hint?.text ?? null)}
+      teach={!online ? { onClick: toggleTeach, on: teachOn } : null}
       below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} /> : undefined}
       overlay={
         online ? (
@@ -1093,19 +1094,7 @@ export function Ludo({ locale }: { locale: Locale }) {
           })}
         </div>
         <div className={s.dock}>
-          {online ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              className={`${s.side} ${teachOn ? s.sideOn : ""}`}
-              aria-pressed={teachOn}
-              onClick={toggleTeach}
-            >
-              <span aria-hidden="true">💡</span>
-              {c.teachBtn}
-            </button>
-          )}
+          <span />
           {online ? (
             // the table's die: the last roll, in the colour of whoever rolled it
             <Die

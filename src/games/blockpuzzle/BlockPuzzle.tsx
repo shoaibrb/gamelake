@@ -743,6 +743,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
         ok: t.ok,
       }}
       lesson={lesson?.text ?? null}
+      teach={{ onClick: useTeach, disabled: over || stuck }}
       overlay={
         stuck && peekStuck ? (
           <PeekBar floating locale={locale} onBack={() => setPeekStuck(false)} />
@@ -775,29 +776,7 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
       }
       below={
         <div className={sh.controls}>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.ctl}`}
-            onClick={useTeach}
-            disabled={over || stuck}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              style={{ verticalAlign: "-3px", marginRight: 6 }}
-            >
-              <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-            </svg>
-            {c.teachBtn}
-          </button>
-          {mode === "easy" && (
+                    {mode === "easy" && (
             <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}

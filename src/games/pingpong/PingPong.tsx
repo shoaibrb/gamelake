@@ -1149,18 +1149,7 @@ export function PingPong({ locale }: { locale: Locale }) {
               <b>{tally.w}</b>
             </Stat>
           )}
-          {canTeach && phone && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.pill} ${teachOn ? s.teachOn : ""}`}
-              onClick={toggleTeach}
-              aria-pressed={teachOn}
-              aria-label={c.teachBtn}
-              title={c.teachBtn}
-            >
-              <span aria-hidden="true">🐸</span>
-            </button>
-          )}
+          
           {!online && phone && (
             <button
               type="button"
@@ -1184,6 +1173,7 @@ export function PingPong({ locale }: { locale: Locale }) {
       end={online ? onlineEnd : end}
       help={help}
       lesson={canTeach && teachOn ? lesson : null}
+      teach={canTeach ? { onClick: toggleTeach, on: teachOn } : null}
       overlay={
         online && !onlineEnd ? (
           <OnlineOverlay table={table} locale={locale} game="pingpong" />
@@ -1200,16 +1190,7 @@ export function PingPong({ locale }: { locale: Locale }) {
           />
         ) : phone ? undefined : (
           <div className={sh.controls}>
-            {canTeach && (
-              <button
-                type="button"
-                className={`${sh.btn} ${s.ctl} ${teachOn ? s.teachOn : ""}`}
-                onClick={toggleTeach}
-                aria-pressed={teachOn}
-              >
-                🐸 {c.teachBtn}
-              </button>
-            )}
+            
             <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}

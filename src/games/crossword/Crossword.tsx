@@ -624,6 +624,7 @@ export function Crossword({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={race ? null : (lesson?.text ?? null)}
+      teach={!race ? { onClick: useTeach, disabled: status !== "playing" } : null}
       overlay={
         race && !end ? (
           table.phase !== "live" ? (
@@ -718,15 +719,7 @@ export function Crossword({ locale }: { locale: Locale }) {
             >
               💡 {x.reveal} ({hints})
             </button>
-            <button
-              type="button"
-              className={sh.btn}
-              onClick={useTeach}
-              disabled={status !== "playing"}
-            >
-              🐸 {c.teachBtn}
-            </button>
-            <button
+                        <button
               type="button"
               className={sh.btn}
               onClick={() => begin(mode)}

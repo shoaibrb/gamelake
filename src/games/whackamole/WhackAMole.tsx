@@ -35,7 +35,6 @@ import {
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import sh from "../shared/shell.module.css";
 import {
   advance,
   decodeHits,
@@ -937,21 +936,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
           <Stat label={t.combo} hot={hud.mult > 1}>
             <b>×{hud.mult}</b>
           </Stat>
-          {!race && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.teachBtn} ${teachOn ? s.teachOn : ""}`}
-              aria-pressed={teachOn}
-              aria-label={c.teachBtn}
-              title={c.teachBtn}
-              onClick={toggleTeach}
-            >
-              <span aria-hidden="true">🐸</span>
-              <span className={s.teachLabel} aria-hidden="true">
-                {c.teachBtn}
-              </span>
-            </button>
-          )}
+          
         </>
       }
       mood={mood}
@@ -968,6 +953,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       end={race ? raceEnd : end}
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       lesson={teachOn && !race ? lesson : null}
+      teach={!race ? { onClick: toggleTeach, on: teachOn } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#2a0a08" }}
       overlay={
         race && !raceEnd ? (

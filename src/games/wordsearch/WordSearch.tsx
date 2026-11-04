@@ -1,5 +1,6 @@
 "use client";
 
+import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
@@ -866,6 +867,7 @@ export function WordSearch({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className={ms.playerStrip}>
+          {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: status !== "playing" }} />}
           <span className={ms.levelPill}>
             {t.level} <b>{lvl.level}</b>
           </span>
@@ -1188,23 +1190,9 @@ export function WordSearch({ locale }: { locale: Locale }) {
             {t.hintBtn} · {hints}
           </button>
         </li>}
-        {!race && <li className={s.hintChipItem}>
-          <button
-            type="button"
-            className={s.hintChip}
-            onClick={useTeach}
-            disabled={status !== "playing"}
-          >
-            🐸 {t.teachBtn}
-          </button>
-        </li>}
+        
+      
       </ul>
-
-      {lesson && !race && (
-        <p className={`${ms.lessonNote} ${s.lessonNote}`} role="status">
-          <span aria-hidden="true">🐸</span> {lesson.text}
-        </p>
-      )}
 
       {race && (
         <div className={s.raceBox}>
@@ -1235,15 +1223,6 @@ export function WordSearch({ locale }: { locale: Locale }) {
             {t.hintBtn}
             <small>{t.hintsLeft(hints)}</small>
           </span>
-        </button>
-        <button
-          type="button"
-          className={`${ms.toolBtn} ${s.teachBtn}`}
-          onClick={useTeach}
-          disabled={status !== "playing"}
-        >
-          <span aria-hidden="true">🐸</span>
-          <span>{t.teachBtn}</span>
         </button>
         <button
           type="button"

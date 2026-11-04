@@ -966,7 +966,14 @@
   .endTitle {
     font-size: 28px;
   }
+  /* phones: no room for level and XP next to Hop; the Teach me button stays */
   .playerStrip {
+    margin-bottom: 22px;
+  }
+  .playerStrip > :not(button) {
+    display: none;
+  }
+  .playerStrip:not(:has(> button)) {
     display: none;
   }
   .bottom {

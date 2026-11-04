@@ -1,5 +1,6 @@
 "use client";
 
+import { TeachButton, type TeachControl } from "./TeachButton";
 import {
   useEffect,
   useRef,
@@ -76,8 +77,10 @@ type Props = {
   help: string;
   /** Tailored "How to play" steps; without them the page guide's steps are used. */
   coach?: CoachInfo;
-  /** "Teach me": Hop's explanation of the move he's highlighting, shown right under the lake. */
+  /** "Teach me": Hop's explanation of the move he's highlighting (Hop says it in his bubble; counts for Good student). */
   lesson?: string | null;
+  /** The "Teach me" button, drawn by the shell in the same spot on every game. Leave out where it doesn't apply (online). */
+  teach?: TeachControl | null;
   /** Classic games: the "Classic look" switch (retro skin). */
   classic?: { on: boolean; onToggle: () => void; bg?: string };
 };
@@ -208,6 +211,7 @@ export function GameShell(p: Props) {
           </p>
         </div>
         <div className={ms.playerStrip}>
+          {p.teach && <TeachButton label={t.teachBtn} teach={p.teach} />}
           <span className={ms.levelPill}>
             {t.level} <b>{lvl.level}</b>
           </span>
@@ -373,12 +377,6 @@ export function GameShell(p: Props) {
 
       {p.end && p.profile && peeking && (
         <PeekBar locale={p.locale} onBack={() => setPeeking(false)} primary={p.end.primary} />
-      )}
-
-      {p.lesson && (
-        <p className={s.lessonNote} role="status">
-          <span aria-hidden="true">🐸</span> {p.lesson}
-        </p>
       )}
 
       {p.below}

@@ -595,6 +595,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
       progress={Math.round((homeCount / 52) * 100)}
       end={end}
       lesson={lesson}
+      teach={{ onClick: teach, disabled: status === "won" }}
       help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
       coach={{ id: "solitaire", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       below={
@@ -607,15 +608,7 @@ export function Solitaire({ locale }: { locale: Locale }) {
           >
             ↶ {t.undo}
           </button>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.teach}`}
-            onClick={teach}
-            disabled={status === "won"}
-          >
-            💡 {c.teachBtn}
-          </button>
-          {canAutoFinish(state) && status !== "won" ? (
+                    {canAutoFinish(state) && status !== "won" ? (
             <button
               type="button"
               className={`${sh.btn} ${s.finish}`}

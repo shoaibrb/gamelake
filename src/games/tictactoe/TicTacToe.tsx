@@ -312,34 +312,11 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={canTeach ? (lesson?.text ?? null) : null}
+      teach={canTeach ? { onClick: useTeach, disabled: turn !== "X" || !!win || draw } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
-        ) : canTeach ? (
-          <div className={sh.controls}>
-            <button
-              type="button"
-              className={`${sh.btn} ${s.teachBtn}`}
-              onClick={useTeach}
-              disabled={turn !== "X" || !!win || draw}
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-              </svg>
-              {c.teachBtn}
-            </button>
-          </div>
         ) : undefined
       }
     >

@@ -540,21 +540,8 @@ export function Snake({ locale }: { locale: Locale }) {
             </svg>
             <b>{best.toLocaleString()}</b>
           </Stat>
-          {/* "Teach me" sits with the stats so the steering pad keeps its place on small phones */}
-          <button
-            type="button"
-            className={`${sh.btn} ${s.teachBtn} ${teachOn ? s.teachOn : ""}`}
-            aria-pressed={teachOn}
-            aria-label={c.teachBtn}
-            title={c.teachBtn}
-            onClick={toggleTeach}
-          >
-            <span aria-hidden="true">🐸</span>
-            <span className={s.teachLabel} aria-hidden="true">
-              {c.teachBtn}
-            </span>
-          </button>
-        </>
+          
+                  </>
       }
       mood={mood}
       quip={quip}
@@ -565,6 +552,7 @@ export function Snake({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={teachOn ? lesson : null}
+      teach={{ onClick: toggleTeach, on: teachOn }}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#3b3f3c" }}
       below={
         <div className={`${s.pad} ${classic ? s.padClassic : ""}`} role="group" aria-label="Controls">

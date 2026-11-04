@@ -1,5 +1,6 @@
 "use client";
 
+import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
@@ -916,6 +917,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className={s.playerStrip}>
+          {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: board.status === "won" || board.status === "lost" }} />}
           <span className={s.levelPill}>
             {t.level} <b>{lvl.level}</b>
           </span>
@@ -1304,11 +1306,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       </div>
 
       {/* ---- Bottom controls ---- */}
-      {lesson && (
-        <p className={s.lessonNote} role="status">
-          <span aria-hidden="true">🐸</span> {lesson.text}
-        </p>
-      )}
       {race && (
         <div className={s.raceBox}>
           <RaceStrip table={table} locale={locale} />
@@ -1347,28 +1344,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             {t.flag}
           </button>
         </div>
-        {!race && <button
-          type="button"
-          className={s.toolBtn}
-          onClick={useTeach}
-          disabled={board.status === "won" || board.status === "lost"}
-          title={t.teachBtn}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-          </svg>
-          <span>{t.teachBtn}</span>
-        </button>}
+        
         {!race && <span
           className={`${s.ringSlot} ${ring ? "" : s.ringGone}`}
           title={t.lifeRing}

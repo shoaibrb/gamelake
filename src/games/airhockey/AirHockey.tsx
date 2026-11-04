@@ -17,7 +17,6 @@ import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import { LedNumber, useClassic } from "../shared/Classic";
 import { finishVs, readTally, type VsMode } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
-import sh from "../shared/shell.module.css";
 import { BOT, botTarget, newBot, type Bot } from "./ai";
 import {
   aim,
@@ -794,21 +793,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
               <i className={s.dotHop} aria-hidden="true" />
             </span>
           </Stat>
-          {!twoP && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.teachBtn} ${teachOn ? s.teachOn : ""}`}
-              aria-pressed={teachOn}
-              aria-label={c.teachBtn}
-              title={c.teachBtn}
-              onClick={toggleTeach}
-            >
-              <span aria-hidden="true">🐸</span>
-              <span className={s.teachLabel} aria-hidden="true">
-                {c.teachBtn}
-              </span>
-            </button>
-          )}
+          
         </>
       }
       mood={mood}
@@ -822,6 +807,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
         twoP ? (touch ? t.help2pTouch : t.help2p) : touch ? t.helpTouch : t.help
       }
       lesson={teachOn && !twoP ? lesson : null}
+      teach={!twoP ? { onClick: toggleTeach, on: teachOn } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#2a2d33" }}
       below={
         <div className={s.bar}>

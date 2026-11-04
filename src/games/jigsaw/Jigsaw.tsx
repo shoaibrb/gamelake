@@ -708,6 +708,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
       progress={total ? Math.round((placed / total) * 100) : 0}
       end={end}
       lesson={lesson}
+      teach={!race ? { onClick: teach, disabled: status === "won" || !ready } : null}
       help={race ? t.race.help : t.help}
       overlay={
         race ? (
@@ -755,16 +756,7 @@ export function Jigsaw({ locale }: { locale: Locale }) {
         <>
         {race && <RaceStrip table={tbl} locale={locale} />}
         <div className={`${sh.controls} ${s.controls}`}>
-          {!race && (
-            <button
-              type="button"
-              className={`${sh.btn} ${s.teach}`}
-              onClick={teach}
-              disabled={status === "won" || !ready}
-            >
-              💡 {c.teachBtn}
-            </button>
-          )}
+          
           {aids && (
             <button
               type="button"

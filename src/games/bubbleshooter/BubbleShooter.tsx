@@ -900,17 +900,10 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       lesson={lesson}
+      teach={{ onClick: useTeach, disabled: !!end }}
       below={
         <div className={sh.controls}>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.ctl}`}
-            onClick={useTeach}
-            disabled={!!end}
-          >
-            🐸 {c.teachBtn}
-          </button>
-          <button
+                    <button
             type="button"
             className={`${sh.btn} ${s.ctl}`}
             onClick={doSwap}

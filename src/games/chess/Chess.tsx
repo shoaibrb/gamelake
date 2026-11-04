@@ -437,6 +437,7 @@ export function Chess({ locale }: { locale: Locale }) {
       end={end}
       help={x.help}
       lesson={online || mode === "2p" ? null : (lesson?.text ?? null)}
+      teach={!online && mode !== "2p" ? { onClick: useTeach, disabled: !canTeach || teaching, busy: teaching } : null}
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="chess" /> : undefined}
       below={
         online ? (
@@ -446,14 +447,7 @@ export function Chess({ locale }: { locale: Locale }) {
           <button type="button" className={sh.btn} onClick={undo} disabled={!stack.length || over || thinking || mode === "hard"}>
             ↶ {v.undo}
           </button>
-          {mode !== "2p" && (
-            <button type="button" className={`${sh.btn} ${s.teachBtn}`} onClick={useTeach} disabled={!canTeach || teaching} aria-busy={teaching || undefined}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-              </svg>
-              {c.teachBtn}
-            </button>
-          )}
+          
           <button type="button" className={sh.btn} onClick={() => reset(mode)}>
             {c.newGame}
           </button>

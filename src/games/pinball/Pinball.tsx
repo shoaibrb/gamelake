@@ -1147,6 +1147,7 @@ export function Pinball({ locale }: { locale: Locale }) {
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       coach={{ id: "pinball", title: t.coachTitle, steps: t.coach }}
       lesson={race || !teachOn ? null : lesson}
+      teach={!race ? { onClick: toggleTeach, on: teachOn, disabled: status === "over" } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#0b0b12" }}
       overlay={
         race && !raceEnd ? (
@@ -1165,16 +1166,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           </div>
         ) : (
           <div className={sh.controls}>
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl} ${teachOn ? s.teachOn : ""}`}
-              aria-pressed={teachOn}
-              onClick={toggleTeach}
-              disabled={status === "over"}
-            >
-              🐸 {c.teachBtn}
-            </button>
-            <button
+                        <button
               type="button"
               className={`${sh.btn} ${s.ctl}`}
               onClick={() => (status === "play" ? pause() : resume())}

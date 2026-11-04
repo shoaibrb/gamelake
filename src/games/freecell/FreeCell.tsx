@@ -491,6 +491,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
       )}
       end={end}
       lesson={lesson}
+      teach={{ onClick: teach, disabled: status === "won" }}
       help={`${t.help} ${t.dealNo(seed)}.`}
       below={
         <div className={sh.controls}>
@@ -502,15 +503,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
           >
             ↶ {solStrings[locale].undo}
           </button>
-          <button
-            type="button"
-            className={`${sh.btn} ${s.teach}`}
-            onClick={teach}
-            disabled={status === "won"}
-          >
-            💡 {c.teachBtn}
-          </button>
-          <button type="button" className={sh.btn} onClick={() => begin(mode)}>
+                    <button type="button" className={sh.btn} onClick={() => begin(mode)}>
             {c.newGame}
           </button>
         </div>

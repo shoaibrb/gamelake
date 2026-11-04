@@ -1,5 +1,6 @@
 "use client";
 
+import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
@@ -895,6 +896,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
           </p>
         </div>
         <div className={ms.playerStrip}>
+          {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: status !== "playing" }} />}
           <span className={ms.levelPill}>
             {t.level} <b>{lvl.level}</b>
           </span>
@@ -1211,12 +1213,6 @@ export function Sudoku({ locale }: { locale: Locale }) {
         )}
       </div>
 
-      {lesson && (
-        <p className={`${ms.lessonNote} ${s.lessonNote}`} role="status">
-          <span aria-hidden="true">🐸</span> {lesson.text}
-        </p>
-      )}
-
       {race && (
         <div className={s.raceBox}>
           <RaceStrip table={table} locale={locale} />
@@ -1313,27 +1309,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
             {notesMode ? "ON" : "OFF"}
           </i>
         </button>
-        {!race && <button
-          type="button"
-          className={s.tool}
-          onClick={useTeach}
-          disabled={status !== "playing"}
-        >
-          <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 18 h6 M10 21 h4 M12 3 a6 6 0 0 0 -3.5 10.9 c.8 .7 1.5 1.6 1.5 2.1 h4 c0 -.5 .7 -1.4 1.5 -2.1 A6 6 0 0 0 12 3 Z" />
-          </svg>
-          {t.teachBtn}
-        </button>}
+        
+        
         {!race && <button
           type="button"
           className={`${ms.newBtn} ${s.newBtn}`}

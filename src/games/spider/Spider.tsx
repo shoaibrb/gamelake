@@ -436,6 +436,7 @@ export function Spider({ locale }: { locale: Locale }) {
       end={end}
       help={`${t.help} (${t.suits(SUITS[mode])})`}
       lesson={lesson}
+      teach={{ onClick: useTeach, disabled: status === "won" }}
       below={
         <div className={sh.controls}>
           <button
@@ -446,15 +447,7 @@ export function Spider({ locale }: { locale: Locale }) {
           >
             ↶ {solStrings[locale].undo}
           </button>
-          <button
-            type="button"
-            className={sh.btn}
-            onClick={useTeach}
-            disabled={status === "won"}
-          >
-            🐸 {c.teachBtn}
-          </button>
-          <button
+                    <button
             type="button"
             className={sh.btn}
             onClick={doDeal}

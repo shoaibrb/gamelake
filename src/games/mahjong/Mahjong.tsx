@@ -429,6 +429,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       lesson={lesson}
+      teach={{ onClick: useTeach, disabled: status === "won" }}
       below={
         <div className={sh.controls}>
           <button
@@ -439,15 +440,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
           >
             ↶ {t.undo}
           </button>
-          <button
-            type="button"
-            className={sh.btn}
-            onClick={useTeach}
-            disabled={status === "won"}
-          >
-            🐸 {c.teachBtn}
-          </button>
-          <button
+                    <button
             type="button"
             className={`${sh.btn} ${(available.length === 0 || lesson === t.teach.lost) && left ? s.glow : ""}`}
             onClick={doShuffle}

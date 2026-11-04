@@ -468,6 +468,7 @@ export function G2048({ locale }: { locale: Locale }) {
       }
       coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={race ? null : (lesson?.text ?? null)}
+      teach={!race ? { onClick: useTeach, disabled: over || !!end } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}
       below={
         race ? (
@@ -477,10 +478,7 @@ export function G2048({ locale }: { locale: Locale }) {
           </div>
         ) : (
         <div className={sh.controls}>
-          <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={useTeach} disabled={over || !!end}>
-            🐸 {c.teachBtn}
-          </button>
-          {CAN_UNDO[mode] && (
+                    {CAN_UNDO[mode] && (
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!prev || over}>
               ↶ {t.undo}
             </button>
