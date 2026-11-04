@@ -121,8 +121,8 @@ function makeSpots(n: number): Spot[] {
     x: 13 + (c % 4) * 24.7 + (Math.random() - 0.5) * 7,
     y: 28 + Math.floor(c / 4) * 44 + (Math.random() - 0.5) * 10,
     r: Math.round((Math.random() - 0.5) * 70),
-    fx: Math.round(120 + Math.random() * 120),
-    fy: Math.round(40 + Math.random() * 90),
+    fx: Math.round(40 + Math.random() * 70),
+    fy: Math.round(30 + Math.random() * 50),
     d: k * 35 + Math.round(Math.random() * 40),
   }));
 }
@@ -983,7 +983,9 @@ export function Farkle({ locale }: { locale: Locale }) {
   const bankReady =
     canPickNow && selPts > 0 && (online ? true : canBank(game, game.turnPts + selPts));
   const deadMask = canPickNow && D.dice.length && !tray.rolling ? usable(D.dice) : null;
-  const partLine = selPts > 0 ? partsOf(selFaces).map(t.part).join(" · ") : "";
+  const parts = selPts > 0 ? partsOf(selFaces) : [];
+  // name the combinations, unless the pick is only single 1s and 5s
+  const partLine = parts.some((p) => p.kind !== "one" && p.kind !== "five") ? parts.map(t.part).join(" · ") : "";
   const top = Math.max(...D.scores);
 
   const turnLabel = online
@@ -1000,6 +1002,45 @@ export function Farkle({ locale }: { locale: Locale }) {
           ? v.yourTurn
           : t.turnOf(D.names[game.cur]);
   const curColor = D.active ? COLORS[D.chars[D.cur] ?? 0] : "var(--surface-raised)";
+
+  const sheetEl = sheet ? (
+          <div className={s.sheetLayer} onClick={() => setSheet(false)}>
+            <div className={s.sheet} role="dialog" aria-label={t.sheetTitle} onClick={(e) => e.stopPropagation()}>
+              <h2>{t.sheetTitle}</h2>
+              <ul>
+                {(
+                  [
+                    [[1], t.sheet.one, fmt(100)],
+                    [[5], t.sheet.five, fmt(50)],
+                    [[1, 1, 1], t.sheet.three1, fmt(1000)],
+                    [[4, 4, 4], t.sheet.three, t.faceTimes],
+                    [[3, 3, 3, 3], t.sheet.four, fmt(1000)],
+                    [[6, 6, 6, 6, 6], t.sheet.five5, fmt(2000)],
+                    [[2, 2, 2, 2, 2, 2], t.sheet.six, fmt(3000)],
+                    [[1, 2, 3, 4, 5, 6], t.sheet.straight, fmt(1500)],
+                    [[2, 2, 4, 4, 6, 6], t.sheet.pairs, fmt(1500)],
+                    [[3, 3, 3, 3, 6, 6], t.sheet.fourPair, fmt(1500)],
+                    [[2, 2, 2, 5, 5, 5], t.sheet.triplets, fmt(2500)],
+                  ] as [number[], string, string][]
+                ).map(([dice, label, pts]) => (
+                  <li key={label}>
+                    <span className={s.sheetDice}>
+                      {dice.map((f, k) => (
+                        <FlatDie key={k} value={f} size={15} />
+                      ))}
+                    </span>
+                    <span className={s.sheetLabel}>{label}</span>
+                    <b>{pts}</b>
+                  </li>
+                ))}
+              </ul>
+              <p>{t.sheetNote}</p>
+              <button type="button" className={s.go} onClick={() => setSheet(false)} autoFocus>
+                {t.close}
+              </button>
+            </div>
+          </div>
+  ) : null;
 
   return (
     <GameShell
@@ -1048,7 +1089,8 @@ export function Farkle({ locale }: { locale: Locale }) {
       teach={!online ? { onClick: toggleTeach, on: teachOn } : null}
       below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} /> : undefined}
       overlay={
-        online ? (
+        sheetEl ??
+        (online ? (
           end ? null : (
             <OnlineOverlay table={table} locale={locale} game="farkle" />
           )
@@ -1097,11 +1139,11 @@ export function Farkle({ locale }: { locale: Locale }) {
               </button>
             </div>
           </div>
-        ) : null
+        ) : null)
       }
     >
       <div className={s.wrap}>
-        <div className={s.players} style={{ "--n": D.n + (mode === "daily" ? 1 : 0) } as CSSProperties}>
+        <div className={s.players} data-n={D.n + (mode === "daily" ? 1 : 0)} style={{ "--n": D.n + (mode === "daily" ? 1 : 0) } as CSSProperties}>
           {D.scores.map((sc, i) => {
             const on = D.active && i === D.cur;
             return (
@@ -1198,9 +1240,6 @@ export function Farkle({ locale }: { locale: Locale }) {
               {flash.text}
             </span>
           )}
-          <button type="button" className={s.rulesBtn} onClick={() => setSheet(true)} aria-label={t.rules}>
-            ?
-          </button>
         </div>
 
         <div className={s.aside}>
@@ -1222,9 +1261,12 @@ export function Farkle({ locale }: { locale: Locale }) {
               </em>
             )}
           </span>
+          <button type="button" className={s.rulesBtn} onClick={() => setSheet(true)} aria-label={t.rules}>
+            ?
+          </button>
         </div>
         <p className={s.selLine} aria-live="polite">
-          {sel.length > 0 && canPickNow ? (selPts ? partLine : t.notScoring) : D.minEntry && humanTurn && D.scores[D.cur] === 0 ? t.entryHint : " "}
+          {sel.length > 0 && canPickNow ? (selPts ? partLine || " " : t.notScoring) : D.minEntry && humanTurn && D.scores[D.cur] === 0 ? t.entryHint : " "}
         </p>
 
         <div className={s.dock}>
@@ -1256,44 +1298,6 @@ export function Farkle({ locale }: { locale: Locale }) {
           )}
         </div>
 
-        {sheet && (
-          <div className={s.sheetLayer} onClick={() => setSheet(false)}>
-            <div className={s.sheet} role="dialog" aria-label={t.sheetTitle} onClick={(e) => e.stopPropagation()}>
-              <h2>{t.sheetTitle}</h2>
-              <ul>
-                {(
-                  [
-                    [[1], t.sheet.one, fmt(100)],
-                    [[5], t.sheet.five, fmt(50)],
-                    [[1, 1, 1], t.sheet.three1, fmt(1000)],
-                    [[4, 4, 4], t.sheet.three, t.faceTimes],
-                    [[3, 3, 3, 3], t.sheet.four, fmt(1000)],
-                    [[6, 6, 6, 6, 6], t.sheet.five5, fmt(2000)],
-                    [[2, 2, 2, 2, 2, 2], t.sheet.six, fmt(3000)],
-                    [[1, 2, 3, 4, 5, 6], t.sheet.straight, fmt(1500)],
-                    [[2, 2, 4, 4, 6, 6], t.sheet.pairs, fmt(1500)],
-                    [[3, 3, 3, 3, 6, 6], t.sheet.fourPair, fmt(1500)],
-                    [[2, 2, 2, 5, 5, 5], t.sheet.triplets, fmt(2500)],
-                  ] as [number[], string, string][]
-                ).map(([dice, label, pts]) => (
-                  <li key={label}>
-                    <span className={s.sheetDice}>
-                      {dice.map((f, k) => (
-                        <FlatDie key={k} value={f} size={15} />
-                      ))}
-                    </span>
-                    <span className={s.sheetLabel}>{label}</span>
-                    <b>{pts}</b>
-                  </li>
-                ))}
-              </ul>
-              <p>{t.sheetNote}</p>
-              <button type="button" className={s.go} onClick={() => setSheet(false)} autoFocus>
-                {t.close}
-              </button>
-            </div>
-          </div>
-        )}
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />

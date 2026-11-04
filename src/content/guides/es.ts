@@ -1082,7 +1082,7 @@ const es: GuideSet = {
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo entre 2 y 4 jugadores. Elige cuántos jugáis y pulsa Empezar.",
         "Pulsa Tirar para lanzar seis dados y toca los que puntúan para apartarlos: cada 1 vale 100, cada 5 vale 50 y un trío vale la cara × 100 (tres 1 valen 1.000). Si tocas un dado de un trío, se eligen los tres.",
-        "Las combinaciones grandes valen más: cuatro, cinco o seis iguales valen 1.000, 2.000 o 3.000; la escalera 1–6, tres parejas o cuatro iguales con pareja, 1.500; dos tríos, 2.500. Toca ? en la bandeja para ver la lista completa.",
+        "Las combinaciones grandes valen más: cuatro, cinco o seis iguales valen 1.000, 2.000 o 3.000; la escalera 1–6, tres parejas o cuatro iguales con pareja, 1.500; dos tríos, 2.500. Toca ? junto al total del turno para ver la lista completa.",
         "Después pulsa Tirar para lanzar los dados que te quedan, o Guardar para sumar los puntos del turno a tu marcador. Si una tirada no tiene dados que puntúen es Farkle y pierdes todo el turno. Si puntúan los seis dados, tienes dados calientes: tira los seis otra vez.",
         "El primero que llega a 10.000 marca el objetivo y los demás tienen un último turno para superarlo; gana la puntuación más alta. En el Diario todos tienen los mismos dados: suma todo lo que puedas en 5 turnos y gana a Hops.",
       ],

@@ -1082,7 +1082,7 @@ const tr: GuideSet = {
       howTo: [
         "1 ila 3 bota karşı oynamak için Kolay, Orta ya da Zor'u; tek cihazı 2-4 kişi arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya bas.",
         "Altı zar atmak için At'a bas, sonra puan getiren zarlara dokunup ayır: her 1 100, her 5 50 puan, üçlü ise yüz × 100 puan (üç tane 1 1.000). Bir üçlünün tek zarına dokunursan üçü birden seçilir.",
-        "Büyük kombinasyonlar daha çok getirir: dörtlü, beşli ya da altılı 1.000, 2.000 ya da 3.000; 1–6 kent, üç çift ya da dörtlü + çift 1.500; iki üçlü 2.500. Tam liste için tepsideki ?'e dokun.",
+        "Büyük kombinasyonlar daha çok getirir: dörtlü, beşli ya da altılı 1.000, 2.000 ya da 3.000; 1–6 kent, üç çift ya da dörtlü + çift 1.500; iki üçlü 2.500. Tam liste için tur toplamının yanındaki ?'e dokun.",
         "Sonra kalan zarları atmak için At'a, turun puanını skoruna eklemek için Kasaya koy'a bas. Hiç puan getiren zar çıkmazsa Farkle olur ve turun tamamı gider. Altı zarın hepsi puan getirirse sıcak zarlar: altısını yeniden at.",
         "10.000'e ilk ulaşan hedefi belirler, diğerlerinin onu geçmek için son bir turu olur; en yüksek skor kazanır. Günlük modda herkes aynı zarları alır: 5 turda olabildiğince çok puan topla ve Hops'u geç.",
       ],

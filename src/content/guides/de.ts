@@ -1081,7 +1081,7 @@ const de: GuideSet = {
       howTo: [
         "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzureichen. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf Würfeln, um sechs Würfel zu werfen, und tippe die punktenden Würfel an, um sie beiseitezulegen: jede 1 zählt 100, jede 5 zählt 50 und ein Drilling die Augenzahl × 100 (drei 1er zählen 1.000). Tippst du einen Würfel eines Drillings an, werden alle drei gewählt.",
-        "Größere Kombinationen bringen mehr: vier, fünf oder sechs gleiche zählen 1.000, 2.000 oder 3.000; eine Straße 1–6, drei Paare oder ein Vierling mit Paar 1.500; zwei Drillinge 2.500. Tippe auf ? in der Würfelschale für die ganze Liste.",
+        "Größere Kombinationen bringen mehr: vier, fünf oder sechs gleiche zählen 1.000, 2.000 oder 3.000; eine Straße 1–6, drei Paare oder ein Vierling mit Paar 1.500; zwei Drillinge 2.500. Tippe auf ? neben der Zugsumme für die ganze Liste.",
         "Dann tippst du auf Würfeln, um die restlichen Würfel zu werfen, oder auf Sichern, um die Punkte des Zugs zu deinem Stand zu addieren. Ein Wurf ohne punktenden Würfel ist ein Farkle, und der ganze Zug ist weg. Punkten alle sechs Würfel, hast du heiße Würfel: wirf alle sechs nochmal.",
         "Wer zuerst 10.000 erreicht, setzt die Marke, und alle anderen haben einen letzten Zug, um sie zu überbieten; die höchste Punktzahl gewinnt. In der täglichen Herausforderung bekommen alle dieselben Würfel: hol in 5 Zügen so viel wie möglich und schlag Hops.",
       ],

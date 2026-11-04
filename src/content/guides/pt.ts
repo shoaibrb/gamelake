@@ -1081,7 +1081,7 @@ const pt: GuideSet = {
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar o mesmo aparelho entre 2 e 4 jogadores. Escolha quantos vão jogar e toque em Começar.",
         "Toque em Jogar para lançar seis dados e toque nos dados que pontuam para separá-los: cada 1 vale 100, cada 5 vale 50 e uma trinca vale a face × 100 (três 1 valem 1.000). Tocando um dado de uma trinca, os três são escolhidos.",
-        "Combinações maiores valem mais: quatro, cinco ou seis iguais valem 1.000, 2.000 ou 3.000; a sequência 1–6, três pares ou quatro iguais com um par valem 1.500; duas trincas valem 2.500. Toque em ? na bandeja para ver a lista completa.",
+        "Combinações maiores valem mais: quatro, cinco ou seis iguais valem 1.000, 2.000 ou 3.000; a sequência 1–6, três pares ou quatro iguais com um par valem 1.500; duas trincas valem 2.500. Toque em ? ao lado do total da vez para ver a lista completa.",
         "Depois toque em Jogar para lançar os dados que sobraram, ou em Guardar para somar os pontos da vez ao seu placar. Se uma jogada não tem nenhum dado que pontua, é Farkle e você perde a vez inteira. Se os seis dados pontuarem, são dados quentes: jogue os seis de novo.",
         "O primeiro a chegar a 10.000 define a meta e os outros têm uma última vez para passar; vence a maior pontuação. No Diário todos recebem os mesmos dados: faça o máximo de pontos em 5 vezes e vença o Hops.",
       ],

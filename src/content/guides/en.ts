@@ -1081,7 +1081,7 @@ const en: GuideSet = {
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to pass one device around 2 to 4 players. Pick the number of players and press Start.",
         "Press Roll to throw six dice, then tap the dice that score to set them aside: each 1 is 100, each 5 is 50 and three of a kind is the face × 100 (three 1s are 1,000). Tap one die of a triple and all three are picked.",
-        "Bigger sets score more: four, five or six of a kind are 1,000, 2,000 or 3,000; a straight 1–6, three pairs, or four of a kind with a pair are 1,500; two triplets are 2,500. Tap ? on the tray for the full list.",
+        "Bigger sets score more: four, five or six of a kind are 1,000, 2,000 or 3,000; a straight 1–6, three pairs, or four of a kind with a pair are 1,500; two triplets are 2,500. Tap ? beside the turn total for the full list.",
         "Then press Roll to throw the dice you have left, or Bank to add the turn's points to your score. A roll with no scoring dice is a Farkle and you lose the whole turn. If all six dice score, you have hot dice: roll all six again.",
         "The first player to reach 10,000 sets the target and everyone else gets one last turn to beat it; the highest score wins. In the Daily everyone gets the same dice: score as much as you can in 5 turns and beat Hops.",
       ],

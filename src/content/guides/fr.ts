@@ -1081,7 +1081,7 @@ const fr: GuideSet = {
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 bots, ou Entre amis pour vous passer un même appareil de 2 à 4 joueurs. Choisissez le nombre de joueurs et appuyez sur Commencer.",
         "Appuyez sur Lancer pour jeter six dés, puis touchez les dés qui marquent pour les mettre de côté : chaque 1 vaut 100, chaque 5 vaut 50 et un brelan vaut la valeur × 100 (trois 1 valent 1 000). Touchez un dé d'un brelan et les trois sont choisis.",
-        "Les grosses combinaisons rapportent plus : quatre, cinq ou six dés identiques valent 1 000, 2 000 ou 3 000 ; une suite 1–6, trois paires ou un carré avec une paire valent 1 500 ; deux brelans valent 2 500. Touchez ? sur le plateau pour la liste complète.",
+        "Les grosses combinaisons rapportent plus : quatre, cinq ou six dés identiques valent 1 000, 2 000 ou 3 000 ; une suite 1–6, trois paires ou un carré avec une paire valent 1 500 ; deux brelans valent 2 500. Touchez ? à côté du total du tour pour la liste complète.",
         "Ensuite, appuyez sur Lancer pour jeter les dés qui restent, ou sur Encaisser pour ajouter les points du tour à votre score. Un lancer sans aucun dé qui marque est un Farkle : vous perdez tout le tour. Si les six dés marquent, ce sont des dés chauds : relancez les six.",
         "Le premier à atteindre 10 000 fixe l'objectif et les autres ont un dernier tour pour le battre ; le meilleur score gagne. Dans le défi Du jour, tout le monde a les mêmes dés : marquez le plus possible en 5 tours et battez Hops.",
       ],
