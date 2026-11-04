@@ -1107,6 +1107,38 @@ const tr: GuideSet = {
         ["Farkle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
+    okey: {
+      intro:
+        "Okey oyna, ücretsiz ve üyeliksiz! Kahvehanelerin vazgeçilmez taş oyunu: 106 taş, dört oyuncu. Masada sen, Hops kurbağa ve göletteki arkadaşları Pip ile Shelly varsınız. Taş çek, taş at; 14 taşını seri ve perlere ya da 7 çifte dizip eli ilk sen bitir. Okey her taşın yerine geçer, hangisi olduğunu da gösterge söyler. Kolay, Orta ya da Zor seç ya da arkadaşlarınla online okey oyna: bir masada dört kişiye kadar.",
+      howTo: [
+        "Oyunda 106 taş var: kırmızı, sarı, mavi ve siyah renklerde 1'den 13'e kadar sayılar, her birinden iki tane, bir de iki sahte okey. Dağıtımdan sonra bir taş gösterge olarak açılır.",
+        "Okey, göstergenin aynı renkteki bir üstüdür (13'ten sonra 1 gelir). İki okey de her taşın yerine geçer; sahte okeyler ise okeyin kendi rengini ve sayısını alır. Masanın ortasında okey altın çerçeveyle gösterilir.",
+        "Başlayan oyuncu 15 taş alır ve bir taş atar, diğerlerinde 14 taş vardır. Oyun sağa doğru döner. Sıran gelince ortadaki destenin üstündeki taşı ya da solundaki oyuncunun attığı taşı al, sonra köşene bir taş at.",
+        "Istakanı diz. Seri, aynı renkte en az 3 sıralı taştır (1, 13'ten sonra gelebilir: 12-13-1 gibi); per, aynı sayının farklı renklerdeki 3 ya da 4 taşıdır. Taşları sürükleyerek yerini değiştir ya da Seri diz, Per diz ve Çift diz düğmelerine dokun.",
+        "14 taşın perlere ya da 7 çifte oturunca Bitir'e dokun: 15. taşın ortaya kapanır ve el senindir. Diğer herkes 2 puan kaybeder; okey atarak ya da çiftten bitirirsen 4, ikisi birden olursa 8 puan.",
+        "İlk sırana göstergenin eşi elindeyse Göster'e dokun, diğer herkes 1 puan kaybeder. Herkes 20 puanla başlar (kısa oyunda 10); biri 0'a inince en yüksek puanlı oyuncu kazanır.",
+      ],
+      tips: [
+        "Önce okeyi bul: göstergeye bak, aynı renkte bir üstünü say ve iki okeyi de sakla. Okey atmak, sağındaki oyuncuya bedava joker vermek demektir.",
+        "İki yana açılan ikilileri tut (kırmızı 5-6 hem 4'ü hem 7'yi bekler); arası boş ikililer (kırmızı 5-7) yalnızca 6'yı bekler.",
+        "Solundaki taşa dikkat et: yerden almak ne topladığını herkese gösterir. Bir peri tamamlıyorsa ya da güçlü bir ikiliye oturuyorsa al.",
+        "Sağındakini besleme. Daha önce yerden mavi 8 aldıysa mavi 7, mavi 9 ya da başka bir 8 atmadan önce iki kez düşün.",
+        "Çıkan taşları say. Bir taşın iki kopyası da köşelere atıldıysa onu bekleyen ikili ölüdür; önce onu boz.",
+        "Daha başta beş ya da daha fazla çiftin varsa çifte gitmek çoğu zaman daha hızlıdır ve herkese 4 puan kaybettirir.",
+        "Okeyi bitişe sakla: okey atarak bitirmek kazancını ikiye katlar.",
+        "Öğreniyor musun? Öğret'e bas: Hops alacağın ya da atacağın taşı gösterir ya da bitirebileceğini söyler, nedenini de tek cümleyle açıklar.",
+      ],
+      faq: [
+        ["Okey nasıl oynanır?", "Dört oyuncuya 14'er taş dağıtılır, başlayana 15. Sırayla ortadan ya da solundaki oyuncunun attığı taşı alır, bir taş atarsın. 14 taşını seri ve perlere ya da 7 çifte ilk dizen oyuncu, 15. taşı ortaya kapatarak eli bitirir ve kazanır."],
+        ["Okey taşı hangisi?", "Okey, açık duran göstergenin aynı renkteki bir üstüdür; 13'ten sonra 1 gelir. İki kopyası da jokerdir. İki sahte okey ise okeyin kendi rengini ve sayısını alır."],
+        ["12-13-1 seri olur mu?", "Evet. 1, 13'ten sonra gelebilir, yani 11-12-13-1 geçerli bir seridir. Ama başa dönülmez: 13-1-2 seri sayılmaz."],
+        ["Okeyde puan nasıl hesaplanır?", "Klasik puanlı oyunda herkes 20 puanla başlar. Biri eli bitirince diğer herkes 2 puan kaybeder. Okey atarak ya da çiftten bitirmek herkese 4, ikisi birden 8 puan kaybettirir. İlk sırada göstergeyi göstermek diğer herkese 1 puan kaybettirir. Bir oyuncu 0'a inince en yüksek puanlı oyuncu kazanır."],
+        ["Gösterge göstermek ne demek?", "Açık duran gösterge taşının eşi elindeyse ilk sırana onu gösterebilirsin; diğer herkes 1 puan kaybeder. İlk sıran geçtikten sonra gösteremezsin."],
+        ["Ortada taş biterse ne olur?", "Son taş çekilip atılana kadar kimse bitiremezse el kazanansız biter ve kimse puan kaybetmez."],
+        ["Arkadaşlarımla online okey oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu belirle ve bağlantıyı gönder. Boş yerlere Hops'un gölet arkadaşları oturur, yani masada her zaman dört ıstaka olur. Hızlı eşleşme sana başka bir oyuncu bulur."],
+        ["Bu 101 okey mi?", "Hayır. Bu, eli eksiksiz dizerek bitirdiğin standart okey. Perlerle 101 sayı açarak oynanan 101 okey ayrı bir oyundur."],
+      ],
+    },
   },
 };
 

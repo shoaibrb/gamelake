@@ -69,6 +69,8 @@ export const TABLE_GAMES = {
   chinesecheckers: { kind: "turn", seats: { min: 2, max: 6 }, sizes: [2, 3, 4, 6], turnS: 30 },
   batak: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   farkle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // 2–4 people; Hops' pond friends play the racks nobody sits at
+  okey: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 35 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

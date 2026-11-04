@@ -1106,6 +1106,38 @@ const pt: GuideSet = {
         ["Farkle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
       ],
     },
+    okey: {
+      intro:
+        "Jogue Okey online grátis, o jogo de pedras turco jogado em todo café: 106 pedras e quatro jogadores. Você joga com o Hops, o sapo, e os amigos dele da lagoa, Pip e Shelly. Compre uma pedra, descarte outra e seja o primeiro a arrumar suas 14 pedras em sequências e trincas, ou em sete pares. O okey é coringa, e o indicador mostra qual pedra ele é. Escolha Fácil, Médio ou Difícil, ou jogue Okey online com amigos, até quatro pessoas por mesa.",
+      howTo: [
+        "São 106 pedras: os números de 1 a 13 em vermelho, amarelo, azul e preto, duas de cada, mais dois falsos coringas. Depois da distribuição uma pedra fica virada para cima: o indicador.",
+        "O okey é a pedra seguinte ao indicador na mesma cor (depois do 13 vem o 1). Os dois okeys são coringas e valem por qualquer pedra; os falsos coringas valem pelo número e pela cor do próprio okey. O centro da mesa mostra o okey com uma borda dourada.",
+        "Quem começa recebe 15 pedras e descarta uma; os outros têm 14. O jogo segue para a direita. Na sua vez, pegue a pedra de cima do monte do centro ou a que o jogador da sua esquerda acabou de descartar, e depois descarte uma pedra no seu canto.",
+        "Arrume o seu suporte. Uma sequência são 3 ou mais pedras da mesma cor em ordem (o 1 pode vir depois do 13, como em 12-13-1); uma trinca são 3 ou 4 pedras do mesmo número em cores diferentes. Arraste as pedras para movê-las ou toque em Sequências, Trincas ou Pares para ordenar.",
+        "Quando 14 pedras formarem jogos, ou sete pares, toque em Bater: sua 15ª pedra vai para o centro e a mão é sua. Todos os outros perdem 2 pontos; 4 se você bater descartando o okey ou com sete pares, e 8 com as duas coisas.",
+        "Na sua primeira vez, se você tiver o gêmeo do indicador, toque em Mostrar e todos os outros perdem 1 ponto. Todos começam com 20 pontos (10 numa partida curta); quando alguém chega a 0, vence a maior pontuação.",
+      ],
+      tips: [
+        "Primeiro descubra o okey: olhe o indicador, conte um a mais na mesma cor e guarde os dois okeys. Descartar um é dar um coringa de graça ao jogador da sua direita.",
+        "Prefira duplas que crescem dos dois lados (um 5-6 vermelho espera um 4 ou um 7) a buracos (um 5-7 vermelho precisa exatamente do 6).",
+        "Fique de olho na pedra à sua esquerda: pegá-la mostra a todos o que você está juntando, então pegue quando ela completar um jogo ou encaixar numa boa dupla.",
+        "Não alimente o jogador da sua direita. Se ele pegou um 8 azul antes, pense duas vezes antes de descartar um 7 ou 9 azul, ou outro 8.",
+        "Conte o que já saiu. Se as duas cópias de uma pedra estão nos cantos, o jogo que espera por ela está morto: desfaça-o primeiro.",
+        "Com cinco pares ou mais logo no começo, ir de sete pares costuma ser mais rápido, e custa 4 pontos a todos.",
+        "Guarde o okey para o final: bater descartando o okey dobra a sua vitória.",
+        "Aprendendo? Toque em Me ensina: o Hops aponta a pedra para pegar ou descartar, ou avisa que você pode bater, e explica o motivo numa frase.",
+      ],
+      faq: [
+        ["Como se joga Okey?", "Quatro jogadores recebem 14 pedras cada, e quem começa 15. Na sua vez você pega uma pedra do centro ou a que o vizinho da esquerda acabou de descartar, e descarta uma. O primeiro a arrumar 14 pedras em sequências e trincas, ou sete pares, coloca a 15ª pedra no centro e ganha a mão."],
+        ["Qual é a pedra okey?", "O okey é a pedra seguinte ao indicador virado para cima, na mesma cor; depois do 13 vem o 1. As duas cópias são coringas. Os dois falsos coringas (sahte okey) assumem o número e a cor do próprio okey."],
+        ["O 13 e o 1 podem ficar juntos numa sequência?", "Sim. O 1 pode vir depois do 13, então 11-12-13-1 é uma sequência. Mas não dá para dar a volta: 13-1-2 não vale."],
+        ["Como funciona a pontuação do Okey?", "Na partida clássica por pontos todos começam com 20. Quando alguém bate, cada um dos outros perde 2. Bater descartando o okey, ou com sete pares, custa 4 a todos, e as duas coisas juntas 8. Mostrar o gêmeo do indicador na primeira vez custa 1 aos outros. Quando um jogador chega a 0, vence a maior pontuação."],
+        ["O que é mostrar o indicador?", "Se você tem a outra cópia da pedra indicadora, pode mostrá-la na sua primeira vez e todos os outros perdem 1 ponto. Depois da primeira vez já não dá."],
+        ["O que acontece se as pedras do centro acabarem?", "Se ninguém bater antes de a última pedra ser comprada e descartada, a mão termina sem vencedor e ninguém perde pontos."],
+        ["Posso jogar Okey online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e envie o link. Os amigos da lagoa do Hops ocupam os lugares vazios, então sempre há quatro suportes. Partida rápida encontra outro jogador para você."],
+        ["Isto é o Okey 101?", "Não. Este é o Okey padrão, em que você bate com a mão completa. O Okey 101, em que se abre com jogos que somam 101 pontos, é outro jogo."],
+      ],
+    },
   },
 };
 

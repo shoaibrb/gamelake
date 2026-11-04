@@ -498,6 +498,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Farkle (Zehntausend) kostenlos spielen: sechs Würfel, Risiko oder sichern, als Erster auf 10.000. Gegen Hops, mit Freunden am Handy oder online.",
     },
   },
+  okey: {
+    en: {
+      title: "Okey Game: Play Okey Online Free",
+      description: "Play Okey, the Turkish tile game, free: make runs and groups with your 14 tiles, use the okey well and finish first. Against Hops' bots or online with friends.",
+    },
+    es: {
+      title: "Okey online gratis: el juego de fichas turco",
+      description: "Juega al Okey gratis: forma escaleras y grupos con tus 14 fichas, usa bien el okey y cierra primero. Contra los bots de Hops o en línea con amigos.",
+    },
+    pt: {
+      title: "Okey online grátis: o jogo de pedras turco",
+      description: "Jogue Okey grátis: forme sequências e trincas com suas 14 pedras, use bem o okey e bata primeiro. Contra os bots do Hops ou online com amigos.",
+    },
+    tr: {
+      title: "Okey Oyna: Ücretsiz Online Okey",
+      description: "Okey oyna, üyeliksiz ve indirmeden: 14 taşla seri ve per diz, okeyi iyi kullan, göstergeyi göster, eli ilk sen bitir. Bota karşı ya da arkadaşlarınla online.",
+    },
+    fr: {
+      title: "Okey en ligne gratuit : le jeu de tuiles turc",
+      description: "Jouez à l'Okey gratuitement : formez suites et séries avec vos 14 tuiles, gardez l'okey pour le bon moment et terminez le premier. Contre Hops ou entre amis.",
+    },
+    de: {
+      title: "Okey online spielen: das türkische Steinspiel",
+      description: "Okey kostenlos spielen: Bilde Reihen und Gruppen aus deinen 14 Steinen, setz den Okey klug ein und beende als Erster. Gegen Hops' Bots oder online mit Freunden.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

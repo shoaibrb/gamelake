@@ -1630,6 +1630,55 @@ function farkle() {
   o += sh(168, 214, 22, 4, 0.22) + cubeDie(146, 150, 44, 4, 5, 1, 30);
   return o;
 }
+/* ---------- Okey: Hops peeking over the felt, the stack and the indicator in the middle, your wooden rack with an okey lifting out ---------- */
+const OKC = ["#D7263D", "#E89A0C", "#1F6FD1", INK];
+function okShape(c, cx, cy, r) {
+  const col = OKC[c];
+  if (c === 0) return `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${col}"/>`;
+  if (c === 1) return `<path d="M${f(cx)} ${f(cy - r * 1.05)} L${f(cx + r * 1.1)} ${f(cy + r * 0.9)} L${f(cx - r * 1.1)} ${f(cy + r * 0.9)}Z" fill="${col}"/>`;
+  if (c === 2) return `<rect x="${f(cx - r * 0.85)}" y="${f(cy - r * 0.85)}" width="${f(r * 1.7)}" height="${f(r * 1.7)}" rx="1.2" fill="${col}"/>`;
+  return `<path d="M${f(cx)} ${f(cy - r * 1.1)} L${f(cx + r * 1.1)} ${f(cy)} L${f(cx)} ${f(cy + r * 1.1)} L${f(cx - r * 1.1)} ${f(cy)}Z" fill="${col}"/>`;
+}
+function okTile(x, y, w, h, n, c, opt = {}) {
+  let o = "";
+  if (opt.glow) o += `<rect x="${f(x - 4)}" y="${f(y - 4)}" width="${f(w + 8)}" height="${f(h + 12)}" rx="${f(w * 0.24)}" fill="none" stroke="${LIME}" stroke-width="4"/>`;
+  o += slab(x, y, w, h, w * 0.17, opt.gold ? "#FFF3C4" : CREAM, opt.gold ? "#D8A93A" : CREAM_D, 4);
+  if (opt.gold) o += `<rect x="${f(x + 1.5)}" y="${f(y + 1.5)}" width="${f(w - 3)}" height="${f(h - 3)}" rx="${f(w * 0.14)}" fill="none" stroke="#E2B22A" stroke-width="2.2"/>`;
+  if (opt.back) return slab(x, y, w, h, w * 0.17, "#2C8A6C", "#14503F", 4) + `<circle cx="${f(x + w / 2)}" cy="${f(y + h / 2)}" r="${f(w * 0.22)}" fill="#7CCF52"/>`;
+  return o + T(x + w / 2, y + h * 0.4, n, w * 0.62, OKC[c]) + okShape(c, x + w / 2, y + h * 0.78, w * 0.11);
+}
+function okey() {
+  let o = sh(200, 352, 172, 15, 0.3);
+  // Hops peeking over the far side of the table
+  const hx = 200, hy = 66;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
+  for (const d of [-18, 18])
+    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
+  o += `<path d="M${hx - 11} ${hy + 3} Q${hx} ${hy + 11} ${hx + 11} ${hy + 3}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  // the felt table
+  o += `<ellipse cx="200" cy="200" rx="178" ry="100" fill="#0E5A47"/><ellipse cx="200" cy="190" rx="178" ry="100" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="190" rx="158" ry="84" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // Hops' rack edge behind the rim
+  for (let k = 0; k < 6; k++) o += okTile(147 + k * 18, 100, 15, 20, "", 0, { back: true });
+  o += slab(138, 114, 124, 12, 5, "#A8703C", "#6D3C19", 4);
+  // the middle: the stack and the indicator (yellow 5: the okey is the yellow 6)
+  for (let k = 0; k < 3; k++) o += okTile(128 - k * 3, 150 - k * 5, 36, 48, "", 0, { back: true });
+  o += `<g transform="rotate(-8 222 170)">${okTile(204, 144, 38, 51, "5", 1)}</g>`;
+  // a thrown tile in the corner
+  o += `<g transform="rotate(10 300 186)">${okTile(284, 162, 32, 43, "9", 0)}</g>`;
+  // your wooden rack (ıstaka), two rows of tiles in sets
+  o += slab(16, 244, 368, 104, 14, "#B8793F", "#6D3C19", 8);
+  o += `<rect x="16" y="294" width="368" height="5" fill="#6D3C19" opacity=".75"/><rect x="16" y="299" width="368" height="2" fill="#E8B680" opacity=".45"/>`;
+  const w = 28, h = 38, step = 31.5, x0 = 27;
+  const top = [[4, 0], [5, 0], [6, 0], [7, 0], null, [9, 2], [9, 3], [9, 0], null, [2, 3], [3, 3]];
+  const bottom = [[10, 1], [11, 1], [12, 1], [13, 1], [1, 1], null, [6, 2], [7, 2], null, null, [12, 0]];
+  top.forEach((t, i) => t && (o += okTile(x0 + i * step, 251, w, h, String(t[0]), t[1])));
+  bottom.forEach((t, i) => t && (o += okTile(x0 + i * step, 302, w, h, String(t[0]), t[1])));
+  // the okey (yellow 6, wild) lifting out to finish the blue 6-7-8
+  o += `<g transform="rotate(-4 ${x0 + 8 * step + w / 2} 305)">${okTile(x0 + 8 * step - 1, 284, w + 2, h + 4, "6", 1, { gold: true, glow: true })}</g>`;
+  return o;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1652,6 +1701,7 @@ const COVERS = {
   chinesecheckers,
   batak,
   farkle,
+  okey,
 };
 
 const q = new URLSearchParams(location.search);

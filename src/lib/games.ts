@@ -42,7 +42,8 @@ export type GameArt =
   | "pyramid"
   | "chinesecheckers"
   | "batak"
-  | "farkle";
+  | "farkle"
+  | "okey";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -69,6 +70,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "chinesecheckers",
   "batak",
   "farkle",
+  "okey",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -799,6 +801,21 @@ export const games: Game[] = [
       tr: "Altı zar at, şansını zorla, 10.000'e Hops'tan önce ulaş.",
       fr: "Lancez six dés, tentez votre chance et filez vers 10 000.",
       de: "Sechs Würfel, volles Risiko: Schlag Hops im Rennen auf 10.000.",
+    },
+  },
+  {
+    id: "okey",
+    art: "okey",
+    category: "board",
+    name: { en: "Okey", es: "Okey", pt: "Okey", tr: "Okey", fr: "Okey", de: "Okey" },
+    slug: { en: "okey", es: "okey", pt: "okey", tr: "okey", fr: "okey", de: "okey" },
+    blurb: {
+      en: "Make runs and groups with your 14 tiles and beat Hops' pond friends.",
+      es: "Forma escaleras y grupos con tus 14 fichas y gana a los amigos de Hops.",
+      pt: "Forme sequências e trincas com 14 pedras e vença os amigos do Hops.",
+      tr: "14 taşla seri ve per diz, eli bitir, Hops ve arkadaşlarını yen.",
+      fr: "Formez suites et séries avec vos 14 tuiles et battez les amis de Hops.",
+      de: "Bilde Reihen und Gruppen aus 14 Steinen und schlag Hops' Freunde.",
     },
   },
 ];

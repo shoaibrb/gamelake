@@ -1106,6 +1106,38 @@ const de: GuideSet = {
         ["Ist Farkle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },
+    okey: {
+      intro:
+        "Spiel Okey kostenlos online, das türkische Steinspiel aus jedem Teehaus: 106 Steine und vier Spieler. Du spielst mit Hops dem Frosch und seinen Teichfreunden Pip und Shelly. Zieh einen Stein, wirf einen ab und lege als Erster alle 14 Steine in Reihen und Gruppen oder in sieben Paaren aus. Der Okey ist ein Joker, und der Anzeiger verrät, welcher Stein es ist. Wähle Leicht, Mittel oder Schwer, oder spiel Okey online mit Freunden, bis zu vier Personen an einem Tisch.",
+      howTo: [
+        "Es gibt 106 Steine: die Zahlen 1 bis 13 in Rot, Gelb, Blau und Schwarz, jede zweimal, dazu zwei falsche Joker. Nach dem Austeilen wird ein Stein offen hingelegt: der Anzeiger.",
+        "Der Okey ist der Stein eins über dem Anzeiger in derselben Farbe (nach der 13 kommt die 1). Beide Okeys sind Joker und zählen als jeder Stein; die falschen Joker zählen als Zahl und Farbe des Okeys selbst. In der Tischmitte siehst du den Okey mit goldenem Rand.",
+        "Wer beginnt, bekommt 15 Steine und wirft einen ab; alle anderen haben 14. Gespielt wird nach rechts. Wenn du dran bist, nimm den obersten Stein aus der Mitte oder den Stein, den der Spieler links von dir gerade abgeworfen hat, und wirf dann einen Stein in deine Ecke.",
+        "Sortiere deine Steinbank. Eine Reihe sind 3 oder mehr Steine einer Farbe in Folge (die 1 darf auf die 13 folgen, wie bei 12-13-1); eine Gruppe sind 3 oder 4 Steine mit derselben Zahl in verschiedenen Farben. Zieh Steine, um sie zu verschieben, oder tippe auf Reihen, Gruppen oder Paare zum Sortieren.",
+        "Wenn 14 Steine Kombinationen oder sieben Paare bilden, tippe auf Beenden: Dein 15. Stein kommt in die Mitte und die Runde gehört dir. Alle anderen verlieren 2 Punkte, 4, wenn du mit dem Okey oder mit sieben Paaren beendest, und 8 für beides.",
+        "Hast du in deinem ersten Zug den Zwilling des Anzeigers, tippe auf Zeigen: Alle anderen verlieren 1 Punkt. Alle beginnen mit 20 Punkten (10 im kurzen Spiel); fällt jemand auf 0, gewinnt der höchste Stand.",
+      ],
+      tips: [
+        "Finde zuerst den Okey: Schau auf den Anzeiger, zähl in seiner Farbe eins weiter und behalte beide Okeys. Wer einen abwirft, schenkt dem rechten Nachbarn einen Joker.",
+        "Behalte Paare, die an beiden Enden wachsen können (Rot 5-6 wartet auf die 4 oder die 7), statt Lücken (Rot 5-7 braucht genau die 6).",
+        "Achte auf den Stein links von dir: Wer ihn nimmt, zeigt allen, was er sammelt. Nimm ihn, wenn er eine Kombination vollendet oder zu einem starken Paar passt.",
+        "Füttere nicht den Spieler rechts von dir. Hat er vorhin eine blaue 8 genommen, überleg zweimal, bevor du eine blaue 7, eine blaue 9 oder eine andere 8 abwirfst.",
+        "Zähl, was weg ist. Liegen beide Exemplare eines Steins in den Ecken, ist die Kombination, die darauf wartet, tot: Löse sie zuerst auf.",
+        "Mit fünf oder mehr Paaren schon am Anfang sind sieben Paare oft schneller, und sie kosten alle anderen 4 Punkte.",
+        "Heb den Okey fürs Ende auf: Mit dem Okey zu beenden verdoppelt deinen Gewinn.",
+        "Am Lernen? Drück auf Zeig's mir: Hops zeigt dir den Stein zum Nehmen oder Abwerfen oder sagt dir, dass du beenden kannst, und erklärt in einem Satz, warum.",
+      ],
+      faq: [
+        ["Wie spielt man Okey?", "Vier Spieler bekommen je 14 Steine, wer beginnt 15. Reihum nimmst du einen Stein aus der Mitte oder den, den dein linker Nachbar gerade abgeworfen hat, und wirfst einen ab. Wer zuerst 14 Steine in Reihen und Gruppen oder sieben Paare ordnet, legt den 15. Stein in die Mitte und gewinnt die Runde."],
+        ["Welcher Stein ist der Okey?", "Der Okey ist der Stein eins über dem offenen Anzeiger, in derselben Farbe; nach der 13 kommt die 1. Beide Exemplare sind Joker. Die zwei falschen Joker (sahte okey) nehmen Zahl und Farbe des Okeys selbst an."],
+        ["Dürfen 13 und 1 in einer Reihe zusammen liegen?", "Ja. Die 1 darf auf die 13 folgen, also ist 11-12-13-1 eine Reihe. Rundherum geht es aber nicht: 13-1-2 ist keine Reihe."],
+        ["Wie wird beim Okey gezählt?", "Im klassischen Punktespiel beginnen alle mit 20 Punkten. Beendet jemand, verliert jeder andere 2. Mit dem Okey oder mit sieben Paaren zu beenden kostet alle 4, beides zusammen 8. Den Zwilling des Anzeigers im ersten Zug zu zeigen kostet alle anderen 1. Fällt ein Spieler auf 0, gewinnt der höchste Stand."],
+        ["Was heißt, den Anzeiger zu zeigen?", "Hast du das zweite Exemplar des offenen Anzeigers, darfst du es in deinem ersten Zug zeigen, und alle anderen verlieren 1 Punkt. Nach deinem ersten Zug ist es zu spät."],
+        ["Was passiert, wenn die Mitte leer ist?", "Beendet niemand, bevor der letzte Stein gezogen und abgeworfen ist, endet die Runde ohne Sieger, und niemand verliert Punkte."],
+        ["Kann ich Okey online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, wähle 2, 3 oder 4 Spieler und schick den Link. Hops' Teichfreunde besetzen die freien Plätze, es gibt also immer vier Steinbänke. Schnelles Spiel findet dir einen anderen Spieler."],
+        ["Ist das 101 Okey?", "Nein. Das ist das normale Okey, bei dem du mit einer vollständigen Hand beendest. 101 Okey, bei dem man mit Kombinationen im Wert von 101 Punkten auslegt, ist ein anderes Spiel."],
+      ],
+    },
   },
 };
 
