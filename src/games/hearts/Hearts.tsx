@@ -1429,7 +1429,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 style={style}
                 aria-label={cardName(x.c)}
               >
-                <CardFace c={x.c} classic={classic} />
+                <CardFace c={x.c} classic={classic} compact={geo.cw < 46} />
               </div>
             );
           })}
@@ -1468,7 +1468,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 aria-pressed={passing ? picked : undefined}
                 aria-disabled={myTurn && !legal ? true : undefined}
               >
-                <CardFace c={card} classic={classic} />
+                <CardFace c={card} classic={classic} compact={geo.cw < 46} />
               </button>
             );
           })}

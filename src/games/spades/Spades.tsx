@@ -1158,7 +1158,7 @@ export function Spades({ locale }: { locale: Locale }) {
                     onFocus={() => setSel(card)}
                   >
                     {showHand ? (
-                      <CardFace c={card} classic={classic} />
+                      <CardFace c={card} classic={classic} compact={geo.cw < 46} />
                     ) : sponsorBack ? (
                       <span className={s.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} />
                     ) : (

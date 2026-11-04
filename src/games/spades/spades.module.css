@@ -141,6 +141,8 @@
 }
 .card {
   --w: var(--tw);
+  /* the shared card face sizes itself from --cw */
+  --cw: var(--tw);
   width: var(--tw);
   height: var(--th);
 }
@@ -163,62 +165,23 @@
 }
 .red,
 .black {
-  background: linear-gradient(165deg, #fffdf6 0%, #f4ecd8 100%);
-  border: 1px solid #d9cba6;
+  background: radial-gradient(ellipse at 30% 12%, #ffffff 0%, #fffaf0 45%, #f3ead6 100%);
+  border: 1px solid #dccca4;
+}
+.red::before,
+.black::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--w) * 0.035);
+  border-radius: calc(var(--w) * 0.075);
+  box-shadow: inset 0 0 0 1px rgba(226, 197, 109, 0.55);
+  pointer-events: none;
 }
 .red {
-  color: #d9412e;
+  color: #d7263d;
 }
 .black {
-  color: #1a2f5e;
-}
-/* held cards overlap sideways: rank above suit on the left edge */
-.idx {
-  position: absolute;
-  top: calc(var(--w) * 0.06);
-  left: calc(var(--w) * 0.06);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  line-height: 1;
-}
-.idx b {
-  font: 800 max(11px, calc(var(--w) * 0.3)) / 1 var(--font-display);
-  letter-spacing: -0.05em;
-}
-.idxSuit {
-  width: max(9px, calc(var(--w) * 0.22));
-  height: max(9px, calc(var(--w) * 0.22));
-}
-.pip {
-  position: absolute;
-  right: 11%;
-  bottom: 9%;
-  width: 52%;
-  height: auto;
-  aspect-ratio: 1;
-}
-.court {
-  position: absolute;
-  right: 9%;
-  bottom: 7%;
-  width: 56%;
-  aspect-ratio: 0.8;
-  display: grid;
-  place-items: center;
-  border-radius: calc(var(--w) * 0.08);
-  background: color-mix(in srgb, currentColor 10%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent);
-}
-.court b {
-  font: 800 calc(var(--w) * 0.3) / 1 var(--font-display);
-}
-.courtSuit {
-  width: 42%;
-  height: auto;
-  aspect-ratio: 1;
-  margin-top: -20%;
+  color: #14303a;
 }
 .cface {
   position: absolute;
@@ -230,20 +193,26 @@
   height: 100%;
 }
 .back {
-  background:
-    radial-gradient(circle at 30% 30%, rgba(200, 245, 59, 0.18) 0 12%, transparent 13%),
-    radial-gradient(circle at 72% 64%, rgba(200, 245, 59, 0.14) 0 10%, transparent 11%),
-    linear-gradient(160deg, #22b3a4 0%, #127a74 100%);
-  border: 2px solid #f4ecd8;
+  background: #fff8ea url("/cards/back.svg") center / 100% 100% no-repeat;
+  border: 0;
 }
 .backArt {
+  display: none;
+}
+.classic .back {
+  background: #fff;
+  border: 1px solid #a5a5a5;
+}
+.classic .backArt {
+  display: block;
   position: absolute;
-  inset: 9%;
-  border-radius: calc(var(--w) * 0.07);
-  border: 1.5px solid rgba(244, 236, 216, 0.5);
+  inset: max(1.5px, calc(var(--w) * 0.05));
+  border-radius: calc(var(--w) * 0.04);
+  border: 1px solid #0e2f6b;
   background:
-    radial-gradient(circle at 50% 50%, #c8f53b 0 18%, transparent 19%),
-    radial-gradient(circle at 50% 50%, #0d5c57 0 26%, transparent 27%);
+    repeating-linear-gradient(45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
+    repeating-linear-gradient(-45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
+    radial-gradient(circle at 50% 50%, #2f67c4 0%, #1d4ea1 60%, #163e85 100%);
 }
 .sponsorBack {
   position: absolute;
@@ -635,6 +604,10 @@
 .classic .black {
   background: #fff;
   border-color: #bbb;
+}
+.classic .red::before,
+.classic .black::before {
+  display: none;
 }
 .phone .avatar {
   width: 36px;

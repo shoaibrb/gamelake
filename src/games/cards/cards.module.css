@@ -1,4 +1,4 @@
-/* Cards: cream faces with navy and coral suits, teal lily backs (GameLake palette). */
+/* Cards: ivory faces with navy and red suits, classic courts, lake backs with a lotus (GameLake palette). */
 .board {
   position: relative;
   margin: 0 auto;
@@ -40,80 +40,140 @@
 }
 .red,
 .black {
-  background: linear-gradient(165deg, #fffdf6 0%, #f4ecd8 100%);
-  border: 1px solid #d9cba6;
+  background: radial-gradient(ellipse at 30% 12%, #ffffff 0%, #fffaf0 45%, #f3ead6 100%);
+  border: 1px solid #dccca4;
+}
+/* a gold hairline just inside the edge */
+.red::before,
+.black::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--cw) * 0.035);
+  border-radius: calc(var(--cw) * 0.075);
+  box-shadow: inset 0 0 0 1px rgba(226, 197, 109, 0.55);
+  pointer-events: none;
 }
 .red {
-  color: #d9412e;
+  color: #d7263d;
 }
 .black {
-  color: #1a2f5e;
+  color: #14303a;
 }
-.idx {
+
+/* corner index: rank over suit, top-left, and the same upside down bottom-right */
+.ci {
   position: absolute;
-  top: calc(var(--cw) * 0.05);
-  left: calc(var(--cw) * 0.07);
-  right: calc(var(--cw) * 0.05);
+  left: calc(var(--cw) * 0.055);
+  top: calc(var(--cw) * 0.045);
+  width: calc(var(--cw) * 0.2);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
   line-height: 1;
+  pointer-events: none;
 }
-.idx b {
-  font: 800 max(11px, calc(var(--cw) * 0.34)) / 1 var(--font-display);
-  letter-spacing: -0.05em;
+.ci b {
+  font: 800 max(11px, calc(var(--cw) * 0.3)) / 0.95 var(--font-display);
+  letter-spacing: -0.04em;
 }
-.idxSuit {
-  width: max(9px, calc(var(--cw) * 0.26));
-  height: max(9px, calc(var(--cw) * 0.26));
+.ci b.ciTen {
+  font-size: max(10px, calc(var(--cw) * 0.23));
+  letter-spacing: -0.1em;
+  margin-left: -0.08em;
 }
-.pip {
+.ciSuit {
+  width: max(8px, calc(var(--cw) * 0.16));
+  height: max(8px, calc(var(--cw) * 0.16));
+  margin-top: calc(var(--cw) * 0.025);
+}
+.ciFlip {
+  left: auto;
+  top: auto;
+  right: calc(var(--cw) * 0.055);
+  bottom: calc(var(--cw) * 0.045);
+  transform: rotate(180deg);
+}
+/* a suit in the top-right corner: visible when the card is overlapped from below */
+.cornerSuit {
+  position: absolute;
+  top: calc(var(--cw) * 0.065);
+  right: calc(var(--cw) * 0.065);
+  width: max(9px, calc(var(--cw) * 0.18));
+  height: max(9px, calc(var(--cw) * 0.18));
+  pointer-events: none;
+}
+/* number cards: the classic pip layouts */
+.pips {
+  position: absolute;
+  left: 36%;
+  right: 36%;
+  top: 25%;
+  bottom: 25%;
+  pointer-events: none;
+}
+.pipOne {
+  position: absolute;
+  width: calc(var(--cw) * 0.17);
+  height: calc(var(--cw) * 0.17);
+  transform: translate(-50%, -50%);
+}
+.pipDown {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+/* narrow phone cards: one big suit instead of the pips */
+.bigPip {
   position: absolute;
   right: 12%;
   bottom: 9%;
-  width: 52%;
+  width: 50%;
   height: auto;
   aspect-ratio: 1;
-  opacity: 0.95;
+  pointer-events: none;
 }
-.court {
+.ace {
   position: absolute;
-  right: 9%;
-  bottom: 7%;
-  width: 56%;
-  aspect-ratio: 0.8;
+  left: 22%;
+  right: 22%;
+  top: 50%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
   display: grid;
   place-items: center;
-  border-radius: calc(var(--cw) * 0.08);
-  background: color-mix(in srgb, currentColor 10%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(31, 209, 193, 0.2) 0%, rgba(31, 209, 193, 0) 70%);
+  pointer-events: none;
 }
-.court b {
-  font: 800 calc(var(--cw) * 0.34) / 1 var(--font-display);
+.aceSuit {
+  width: 78%;
+  height: 78%;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18));
 }
-.courtSuit {
-  width: 42%;
-  height: auto;
-  aspect-ratio: 1;
-  margin-top: -20%;
+/* Jacks, Queens and Kings: a double-ended portrait in a gold frame, clear of the corner indexes */
+.portrait {
+  position: absolute;
+  left: 27.5%;
+  right: 27.5%;
+  top: 7%;
+  bottom: 7%;
+  overflow: hidden;
+  border-radius: calc(var(--cw) * 0.05);
+  border: max(1px, calc(var(--cw) * 0.012)) solid #e2c56d;
+  box-shadow: inset 0 0 0 1px #fffaf0;
+  pointer-events: none;
+}
+.portrait svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-/* back: teal with a lily-pad pattern */
+/* back: lake water, lily pads and a lotus inside a gold frame */
 .back {
-  background:
-    radial-gradient(circle at 30% 30%, rgba(200, 245, 59, 0.18) 0 12%, transparent 13%),
-    radial-gradient(circle at 72% 64%, rgba(200, 245, 59, 0.14) 0 10%, transparent 11%),
-    linear-gradient(160deg, #22b3a4 0%, #127a74 100%);
-  border: 2px solid #f4ecd8;
+  background: #fff8ea url("/cards/back.svg") center / 100% 100% no-repeat;
+  border: 0;
 }
 .backArt {
-  position: absolute;
-  inset: 9%;
-  border-radius: calc(var(--cw) * 0.07);
-  border: 1.5px solid rgba(244, 236, 216, 0.5);
-  background:
-    radial-gradient(circle at 50% 50%, #c8f53b 0 18%, transparent 19%),
-    radial-gradient(circle at 50% 50%, #0d5c57 0 26%, transparent 27%);
+  display: none;
 }
 
 /* sponsor card back: the sponsor's picture fills the back inside the white border */
@@ -192,6 +252,10 @@
   background: #fff;
   border: 1px solid #a5a5a5;
 }
+.classic .red::before,
+.classic .black::before {
+  display: none;
+}
 .cface {
   position: absolute;
   inset: 0;
@@ -207,6 +271,8 @@
   border: 1px solid #a5a5a5;
 }
 .classic .backArt {
+  display: block;
+  position: absolute;
   inset: max(1.5px, calc(var(--cw) * 0.05));
   border-radius: calc(var(--cw) * 0.04);
   border: 1px solid #0e2f6b;

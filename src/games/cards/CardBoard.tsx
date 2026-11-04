@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
+import { Face } from "./Face";
 import s from "./cards.module.css";
 import { SUIT_PATHS } from "./suits";
 import { classicFaceSvg } from "./classicFace";
@@ -28,27 +29,6 @@ function ClassicFace({ c }: { c: Card }) {
     classicCache.set(k, html);
   }
   return <span className={s.cface} dangerouslySetInnerHTML={html} />;
-}
-
-function Face({ c }: { c: Card }) {
-  const r = rankOf(c);
-  const suit = suitOf(c);
-  return (
-    <>
-      <span className={s.idx}>
-        <b>{RANKS[r - 1]}</b>
-        <SuitIcon suit={suit} className={s.idxSuit} />
-      </span>
-      {r > 10 ? (
-        <span className={s.court}>
-          <b>{RANKS[r - 1]}</b>
-          <SuitIcon suit={suit} className={s.courtSuit} />
-        </span>
-      ) : (
-        <SuitIcon suit={suit} className={s.pip} />
-      )}
-    </>
-  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -306,7 +286,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
           }}
         >
           {p.up ? (
-            classic ? <ClassicFace c={id} /> : <Face c={id} />
+            classic ? <ClassicFace c={id} /> : <Face c={id} compact={cw < 46} />
           ) : sponsorBack ? (
             <span className={s.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} />
           ) : (

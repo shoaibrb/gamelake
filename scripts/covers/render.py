@@ -33,7 +33,7 @@ def main(only):
         for art in ids:
             if only and art not in only:
                 continue
-            png = page.locator(f'figure[data-id="{art}"] svg').screenshot()
+            png = page.locator(f'figure[data-id="{art}"] svg.cv').screenshot()
             img = Image.open(io.BytesIO(png)).convert("RGB")
             dest = OUT / f"{art}.webp"
             img.save(dest, "WEBP", quality=QUALITY, method=6)
