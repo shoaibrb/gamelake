@@ -157,7 +157,6 @@ const article: TranslatedArticle = {
             "**Facile, Moyen et Difficile** sont des parcours de neuf trous. Facile est entouré de murets et montre une ligne en pointillés pour le début de chaque coup ; Moyen et Difficile ajoutent de l'eau, des troncs, des moulins et des pentes.",
             "**Quotidien :** un nouveau parcours de neuf trous chaque jour, le même pour tous, avec trois trous faciles, trois moyens et trois difficiles.",
             "**2–4 joueurs :** passez-vous un téléphone. Chaque joueur finit le trou à son tour, et la carte commune garde les coups de tout le monde.",
-            "**Course :** jouez les mêmes neuf trous que quelqu'un en ligne, en même temps. Le moins de coups gagne ; finir plus de trous l'emporte sur en finir moins.",
             "**Apprends-moi :** Hops trace une bonne ligne et la bonne force pour votre prochain coup, et explique pourquoi ça marche.",
           ],
         },

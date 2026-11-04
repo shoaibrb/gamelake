@@ -670,7 +670,7 @@ const pt: GuideSet = {
     },
     minigolf: {
       intro:
-        "Jogue mini golf grátis online: dê tacadas sobre vitórias-régias, deques de madeira e caminhos de pedra, tabele nas paredes e acerte o buraco com o menor número de tacadas. Nove buracos por percurso com troncos em movimento, moinhos, rampas, pinos, areia e água. Jogue sozinho, passe o celular para até 4 jogadores ou dispute online. Sem download, feito para celular.",
+        "Jogue mini golf grátis online: dê tacadas sobre vitórias-régias, deques de madeira e caminhos de pedra, tabele nas paredes e acerte o buraco com o menor número de tacadas. Nove buracos por percurso com troncos em movimento, moinhos, rampas, pinos, areia e água. Jogue sozinho ou passe o celular entre até 4 jogadores. Sem download, feito para celular.",
       howTo: [
         "Arraste para trás de qualquer ponto do campo, como um estilingue. A seta mostra a direção e a força: quanto mais você puxa, mais forte a tacada. Solte para tacar.",
         "Coloque a bola no buraco com o menor número de tacadas. Cada buraco tem um par, as tacadas que um bom jogador precisa.",
@@ -691,7 +691,7 @@ const pt: GuideSet = {
         ["O que significa par no mini golf?", "Par é o número de tacadas que um bom jogador deve precisar em um buraco, normalmente 2 ou 3. Uma abaixo é birdie, duas abaixo é eagle e uma acima é bogey. Acertar na primeira tacada é um hole in one."],
         ["O que acontece se a bola cair na água?", "Você leva uma tacada de penalidade e joga de novo do lugar de onde tacou. Ou seja, cair na água custa duas tacadas: a tacada e a penalidade."],
         ["Como fazer um hole in one?", "Escolha buracos com caminho livre até o buraco ou com uma tabela que leve direto a ele, e bata de leve, para a bola parar logo depois do buraco. Bola rápida pula o buraco."],
-        ["Dá para jogar mini golf com amigos?", "Sim. Escolha 2–4 jogadores para passar o celular ou o computador: cada um termina o buraco na sua vez e o cartão guarda as tacadas de todos. Ou escolha Corrida para jogar os mesmos nove buracos que alguém online ao mesmo tempo."],
+        ["Dá para jogar mini golf com amigos?", "Sim. Escolha 2–4 jogadores para passar o celular ou o computador: cada um termina o buraco na sua vez e o cartão guarda as tacadas de todos."],
         ["Tem percurso diário de mini golf?", "Sim. O Diário é um percurso novo de nove buracos todo dia, igual para todos, com três buracos fáceis, três médios e três difíceis."],
         ["Esse jogo de mini golf é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],

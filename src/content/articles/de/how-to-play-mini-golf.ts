@@ -157,7 +157,6 @@ const article: TranslatedArticle = {
             "**Leicht, Mittel und Schwer** sind Plätze mit neun Bahnen. Leicht ist ganz von Banden umgeben und zeigt eine gepunktete Linie für den Anfang jedes Schlags; Mittel und Schwer bringen offenes Wasser, Baumstämme, Windmühlen und Hänge dazu.",
             "**Täglich:** jeden Tag ein neuer Platz mit neun Bahnen, für alle gleich, mit drei leichten, drei mittleren und drei schweren Bahnen.",
             "**2–4 Spieler:** Reicht ein Handy herum. Jeder spielt die Bahn der Reihe nach zu Ende, und die gemeinsame Scorekarte hält alle Schläge fest.",
-            "**Wettlauf:** Spiel gleichzeitig mit jemandem online dieselben neun Bahnen. Die wenigsten Schläge gewinnen; wer mehr Bahnen beendet, liegt vor dem, der weniger schafft.",
             "**Zeig's mir:** Hops zeichnet eine gute Linie und Stärke für deinen nächsten Schlag ein und erklärt, warum sie funktioniert.",
           ],
         },

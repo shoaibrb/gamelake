@@ -670,7 +670,7 @@ const fr: GuideSet = {
     },
     minigolf: {
       intro:
-        "Jouez gratuitement au mini-golf en ligne : faites rouler la balle sur des nénuphars, des pontons en bois et des chemins de pierre, jouez les bandes et rentrez-la dans le trou en un minimum de coups. Neuf trous par parcours avec des troncs qui bougent, des moulins, des pentes, des plots, du sable et de l'eau. Jouez seul, passez le téléphone à 4 joueurs maximum ou affrontez quelqu'un en ligne. Sans téléchargement, pensé pour le mobile.",
+        "Jouez gratuitement au mini-golf en ligne : faites rouler la balle sur des nénuphars, des pontons en bois et des chemins de pierre, jouez les bandes et rentrez-la dans le trou en un minimum de coups. Neuf trous par parcours avec des troncs qui bougent, des moulins, des pentes, des plots, du sable et de l'eau. Jouez seul ou passez le téléphone à 4 joueurs maximum. Sans téléchargement, pensé pour le mobile.",
       howTo: [
         "Tirez vers l'arrière depuis n'importe où sur le terrain, comme un lance-pierre. La flèche montre la direction et la force : plus vous tirez, plus le coup est fort. Lâchez pour jouer.",
         "Mettez la balle dans le trou en un minimum de coups. Chaque trou a un par, le nombre de coups d'un bon joueur.",
@@ -691,7 +691,7 @@ const fr: GuideSet = {
         ["Que veut dire par au mini-golf ?", "Le par est le nombre de coups qu'un bon joueur devrait jouer sur un trou, souvent 2 ou 3 au mini-golf. Un de moins, c'est un birdie, deux de moins un eagle, un de plus un bogey. La rentrer du premier coup, c'est un trou en un."],
         ["Que se passe-t-il si la balle tombe dans l'eau ?", "Vous prenez un coup de pénalité et rejouez depuis l'endroit d'où vous avez tapé. Un plouf coûte donc deux coups : le coup joué et la pénalité."],
         ["Comment faire un trou en un ?", "Choisissez les trous où le chemin vers le trou est dégagé, ou où un seul rebond y mène tout droit, et tapez assez doucement pour que la balle s'arrête juste après le trou. Les balles rapides sautent par-dessus."],
-        ["Peut-on jouer au mini-golf entre amis ?", "Oui. Choisissez 2–4 joueurs pour vous passer un téléphone ou un ordinateur : chacun finit le trou à son tour et la carte garde les coups de tout le monde. Ou choisissez Course pour jouer les mêmes neuf trous que quelqu'un en ligne, en même temps."],
+        ["Peut-on jouer au mini-golf entre amis ?", "Oui. Choisissez 2–4 joueurs pour vous passer un téléphone ou un ordinateur : chacun finit le trou à son tour et la carte garde les coups de tout le monde."],
         ["Y a-t-il un parcours de mini-golf du jour ?", "Oui. Le parcours du jour change chaque jour, il est le même pour tous et compte trois trous faciles, trois moyens et trois difficiles."],
         ["Ce mini-golf est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
       ],

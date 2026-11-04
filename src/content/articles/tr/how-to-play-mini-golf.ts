@@ -157,7 +157,6 @@ const article: TranslatedArticle = {
             "**Kolay, Orta ve Zor** dokuz delikli parkurlardır. Kolay'ın etrafı duvarlıdır ve her vuruşun başlangıcını noktalı bir çizgiyle gösterir; Orta ve Zor açık su, kütükler, yel değirmenleri ve eğimler ekler.",
             "**Günlük:** her gün herkes için aynı olan yeni bir dokuz delikli parkur; üç kolay, üç orta ve üç zor delik.",
             "**2–4 oyuncu:** tek telefonu elden ele geçirin. Her oyuncu sırayla deliği bitirir, ortak skor kartı herkesin vuruşlarını tutar.",
-            "**Yarış:** aynı dokuz deliği çevrim içi biriyle aynı anda oyna. En az vuruş kazanır; daha çok delik bitiren, daha az bitireni yener.",
             "**Öğret:** Hops sıradaki vuruşun için iyi bir çizgi ve güç çizer, neden işe yaradığını da anlatır.",
           ],
         },

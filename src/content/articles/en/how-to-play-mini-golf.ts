@@ -156,7 +156,6 @@ const article: Article = {
             "**Easy, Medium and Hard** are nine-hole courses. Easy is walled in and shows a dotted line for the start of each putt; Medium and Hard add open water, logs, windmills and slopes.",
             "**Daily:** a new nine-hole course every day, the same for everyone, with three easy, three medium and three hard holes.",
             "**2–4 players:** pass one phone around. Each player putts out the hole in turn, and the shared scorecard keeps everyone's strokes.",
-            "**Race:** play the same nine holes as someone online at the same time. Fewest strokes wins; finishing more holes beats finishing fewer.",
             "**Teach me:** Hops draws a good line and power for your next putt and explains why it works.",
           ],
         },

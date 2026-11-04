@@ -671,7 +671,7 @@ const es: GuideSet = {
     },
     minigolf: {
       intro:
-        "Juega gratis al minigolf online: golpea la bola sobre nenúfares, muelles de madera y caminos de piedra, rebótala en las paredes y métela en el hoyo con los menos golpes posibles. Nueve hoyos por recorrido con troncos que se mueven, molinos, cuestas, topes, arena y agua. Juega solo, pasa el móvil a hasta 4 jugadores o compite online. Sin descargas, pensado para móviles.",
+        "Juega gratis al minigolf online: golpea la bola sobre nenúfares, muelles de madera y caminos de piedra, rebótala en las paredes y métela en el hoyo con los menos golpes posibles. Nueve hoyos por recorrido con troncos que se mueven, molinos, cuestas, topes, arena y agua. Juega solo o pasa el móvil entre hasta 4 jugadores. Sin descargas, pensado para móviles.",
       howTo: [
         "Arrastra hacia atrás desde cualquier punto del campo, como un tirachinas. La flecha marca la dirección y la fuerza: cuanto más arrastras, más fuerte es el golpe. Suelta para golpear.",
         "Mete la bola en el hoyo con los menos golpes posibles. Cada hoyo tiene un par, los golpes que necesita un buen jugador.",
@@ -692,7 +692,7 @@ const es: GuideSet = {
         ["¿Qué significa par en el minigolf?", "El par es el número de golpes que debería necesitar un buen jugador en un hoyo, normalmente 2 o 3. Uno menos es un birdie, dos menos un eagle y uno más un bogey. Meterla al primer golpe es un hoyo en uno."],
         ["¿Qué pasa si la bola cae al agua?", "Tienes un golpe de penalización y vuelves a jugar desde donde golpeaste. Un chapuzón cuesta dos golpes en total: el golpe y la penalización."],
         ["¿Cómo se hace un hoyo en uno?", "Elige hoyos con el camino al hoyo despejado o con un rebote que lleve directo a él, y golpea suave, para que la bola se pare justo detrás del hoyo. Las bolas rápidas saltan por encima."],
-        ["¿Puedo jugar al minigolf con amigos?", "Sí. Elige 2–4 jugadores para pasaros un móvil u ordenador: cada uno termina el hoyo por turnos y la tarjeta guarda los golpes de todos. O elige Carrera para jugar los mismos nueve hoyos que alguien online a la vez."],
+        ["¿Puedo jugar al minigolf con amigos?", "Sí. Elige 2–4 jugadores para pasaros un móvil u ordenador: cada uno termina el hoyo por turnos y la tarjeta guarda los golpes de todos."],
         ["¿Hay un recorrido de minigolf diario?", "Sí. El Diario es un recorrido nuevo de nueve hoyos cada día, igual para todos, con tres hoyos fáciles, tres medios y tres difíciles."],
         ["¿Este minigolf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
       ],

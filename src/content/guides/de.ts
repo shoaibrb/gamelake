@@ -670,7 +670,7 @@ const de: GuideSet = {
     },
     minigolf: {
       intro:
-        "Minigolf kostenlos online spielen: Putte den Ball über Seerosenblätter, Holzstege und Steinwege, spiel über die Bande und loche mit so wenigen Schlägen wie möglich ein. Neun Bahnen pro Platz mit treibenden Baumstämmen, Windmühlen, Schrägen, Pfosten, Sand und Wasser. Spiel allein, reich das Handy an bis zu 4 Spieler weiter oder tritt online gegen jemanden an. Ohne Download, fürs Handy gemacht.",
+        "Minigolf kostenlos online spielen: Putte den Ball über Seerosenblätter, Holzstege und Steinwege, spiel über die Bande und loche mit so wenigen Schlägen wie möglich ein. Neun Bahnen pro Platz mit treibenden Baumstämmen, Windmühlen, Schrägen, Pfosten, Sand und Wasser. Spiel allein oder reich das Handy an bis zu 4 Spieler weiter. Ohne Download, fürs Handy gemacht.",
       howTo: [
         "Zieh von irgendwo auf dem Platz nach hinten, wie bei einer Steinschleuder. Der Pfeil zeigt Richtung und Stärke: Je weiter du ziehst, desto fester der Schlag. Loslassen zum Schlagen.",
         "Bring den Ball mit möglichst wenigen Schlägen ins Loch. Jede Bahn hat ein Par: so viele Schläge braucht ein guter Spieler.",
@@ -691,7 +691,7 @@ const de: GuideSet = {
         ["Was bedeutet Par beim Minigolf?", "Par ist die Zahl der Schläge, die ein guter Spieler für eine Bahn brauchen sollte, beim Minigolf meist 2 oder 3. Einer weniger ist ein Birdie, zwei weniger ein Eagle, einer mehr ein Bogey. Mit dem ersten Schlag einlochen ist ein Ass."],
         ["Was passiert, wenn der Ball ins Wasser fällt?", "Du bekommst einen Strafschlag und spielst noch einmal von der Stelle, von der du geschlagen hast. Ein Wasserball kostet also zwei Schläge: den Schlag selbst und die Strafe."],
         ["Wie gelingt ein Ass beim Minigolf?", "Such dir Bahnen mit freiem Weg zum Loch oder mit einem Bandenabpraller, der direkt dorthin führt, und spiel so sanft, dass der Ball knapp hinter dem Loch liegen bliebe. Schnelle Bälle hüpfen übers Loch."],
-        ["Kann ich mit Freunden Minigolf spielen?", "Ja. Wähle 2–4 Spieler und reicht ein Handy oder einen Computer weiter: Jeder spielt die Bahn der Reihe nach zu Ende, und die Scorekarte zählt alle Schläge. Oder wähle Wettlauf, um dieselben neun Bahnen gleichzeitig mit jemandem online zu spielen."],
+        ["Kann ich mit Freunden Minigolf spielen?", "Ja. Wähle 2–4 Spieler und reicht ein Handy oder einen Computer weiter: Jeder spielt die Bahn der Reihe nach zu Ende, und die Scorekarte zählt alle Schläge."],
         ["Gibt es einen täglichen Minigolfplatz?", "Ja. Der Tagesplatz ist jeden Tag ein neuer Platz mit neun Bahnen, für alle gleich: drei leichte, drei mittlere und drei schwere Bahnen."],
         ["Ist dieses Minigolf kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],

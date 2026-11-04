@@ -18,7 +18,6 @@ import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { PixelText, useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
-import { useEmbed } from "../shared/EmbedContext";
 import {
   EmoteBubble,
   OnlineBar,
@@ -29,7 +28,7 @@ import {
 } from "../shared/Online";
 import { fmtTime, onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { useOnlineRound } from "../shared/useOnlineRound";
 import { finishVs } from "../shared/vs";
 import sh from "../shared/shell.module.css";
 import ms from "../minesweeper/minesweeper.module.css";
@@ -129,7 +128,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = golfStrings[locale];
   const o = onlineStrings[locale];
-  const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("easy");
   const [hud, setHud] = useState({
     hole: 0,
@@ -507,9 +505,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     const code = new URLSearchParams(window.location.search).get("table");
     const deep = takeDailyLink();
     const sv = store<Save>(SAVE);
+    // Mini Golf has no online race any more (friends play together with 2–4 players): an old invite link just opens the game
     if (code) {
-      begin("race");
-      void table.join(code.toUpperCase());
+      begin("easy");
     } else if (
       sv &&
       sv.ids?.length &&
@@ -1309,7 +1307,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
     { id: "party", label: t.party },
-    ...onlineMode(table, embedded, "race", o.race),
   ];
 
   const parTotal = hud.ids.length
