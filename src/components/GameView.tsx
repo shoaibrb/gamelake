@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SponsorButton } from "./SponsorButton";
 import { categoryNames, games, gamesSegment, isEmbeddable, type Game, coverImage, coverAlt } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
@@ -115,6 +116,7 @@ export function GameView({ locale, game }: { locale: Locale; game: Game }) {
             >
               <GameBody locale={locale} game={game} />
             </PlayerFrame>
+            <SponsorButton locale={locale} gameId={game.id} />
             <div className={s.titleBlock}>
               {ownCover && (
                 // the game's own picture, so search engines show this game's cover for this page

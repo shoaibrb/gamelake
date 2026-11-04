@@ -1,9 +1,10 @@
 /**
  * The admin page only exists for admins: anyone else gets the site's normal
  * 404 page, signed in or not. Admin status comes from the HttpOnly gl_admin
- * cookie the API sets for admins, checked against the database and the
- * ADMIN_USERNAMES setting on every request.
+ * cookie the API sets for owners and staff, checked against the database (owners in the
+ * ADMIN_USERNAMES setting, admins and moderators in the staff table) on every request.
  */
+import { staffFor } from "../../server/staff";
 interface Env {
   DB?: D1Database;
   ADMIN_USERNAMES?: string;
@@ -28,16 +29,12 @@ async function notFound(env: Env, url: URL) {
 export const onRequest: PagesFunction<Env> = async ({ request, env, next }) => {
   const url = new URL(request.url);
   const token = /(?:^|;\s*)gl_admin=([A-Za-z0-9_-]{20,100})/.exec(request.headers.get("cookie") ?? "")?.[1];
-  const admins = (env.ADMIN_USERNAMES ?? "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  if (!token || !env.DB || !admins.length) return notFound(env, url);
-  const row = await env.DB.prepare("SELECT u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND u.banned = 0")
+  if (!token || !env.DB) return notFound(env, url);
+  const row = await env.DB.prepare("SELECT u.id, u.username FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND u.banned = 0")
     .bind(await sha256(token))
-    .first<{ username: string | null }>()
+    .first<{ id: string; username: string | null }>()
     .catch(() => null);
-  if (!row?.username || !admins.includes(row.username.toLowerCase())) return notFound(env, url);
+  if (!row || !(await staffFor(env.DB, env.ADMIN_USERNAMES, row))) return notFound(env, url);
   const res = await next();
   const out = new Response(res.body, res);
   out.headers.set("cache-control", "no-store");

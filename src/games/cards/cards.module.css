@@ -112,6 +112,16 @@
     radial-gradient(circle at 50% 50%, #0d5c57 0 26%, transparent 27%);
 }
 
+/* sponsor card back: the sponsor's picture fills the back inside the white border */
+.sponsorBack {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-size: cover;
+  background-position: center;
+  background-color: #fff;
+}
+
 .flip {
   animation: flip 0.28s ease-out;
 }

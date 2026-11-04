@@ -1,4 +1,5 @@
 import type { Game } from "@/lib/games";
+import { GameIdProvider } from "@/games/shared/SponsorContext";
 import { coverAlt } from "@/lib/games";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { guideSet } from "@/content/guides";
@@ -49,6 +50,7 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
   const gs = guideSet(locale);
   const guide = gs.games[game.id];
   return (
+    <GameIdProvider id={game.id}>
     <CoachProvider
       locale={locale}
       coach={
@@ -144,5 +146,6 @@ export function GameBody({ locale, game }: { locale: Locale; game: Game }) {
         </div>
       )}
     </CoachProvider>
+    </GameIdProvider>
   );
 }

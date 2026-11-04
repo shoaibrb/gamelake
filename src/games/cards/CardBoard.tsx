@@ -5,6 +5,7 @@ import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
 import s from "./cards.module.css";
 import { SUIT_PATHS } from "./suits";
 import { classicFaceSvg } from "./classicFace";
+import { useSponsorBack } from "../shared/SponsorContext";
 
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
   return (
@@ -128,6 +129,8 @@ function layout(piles: BoardPile[], ch: number) {
 
 export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, classic }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
+  // a sponsor's picture on the card backs (set per game in the admin portal)
+  const sponsorBack = useSponsorBack();
   const els = useRef(new Map<Card, HTMLDivElement>());
   const prevUp = useRef(new Map<Card, boolean>());
   const drag = useRef<{ pile: string; index: number; ids: Card[]; sx: number; sy: number; moved: boolean; pid: number } | null>(null);
@@ -292,7 +295,13 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             }
           }}
         >
-          {p.up ? classic ? <ClassicFace c={id} /> : <Face c={id} /> : <span className={s.backArt} />}
+          {p.up ? (
+            classic ? <ClassicFace c={id} /> : <Face c={id} />
+          ) : sponsorBack ? (
+            <span className={s.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} />
+          ) : (
+            <span className={s.backArt} />
+          )}
         </div>
       ))}
     </div>

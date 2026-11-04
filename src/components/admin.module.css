@@ -565,3 +565,82 @@ button.tr:hover {
     text-align: left;
   }
 }
+
+/* ---- Team ---- */
+.teamWrap {
+  display: grid;
+  gap: 16px;
+}
+.teamList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.teamRow {
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  padding: 10px 12px;
+}
+.teamHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.teamEdit {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+.roleTag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--deep);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.perms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.perm {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  cursor: pointer;
+}
+.perm[data-off] {
+  opacity: 0.45;
+  cursor: default;
+}
+.perm span {
+  display: grid;
+  gap: 2px;
+}
+.perm small {
+  color: var(--ink-muted);
+}
+.backRow {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.backPreview {
+  width: 90px;
+  height: 126px;
+  border-radius: 8px;
+  border: 3px solid #fff;
+  object-fit: cover;
+  background: #fff;
+}

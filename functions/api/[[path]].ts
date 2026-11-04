@@ -10,6 +10,8 @@ import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push"
 import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
+import { SPONSOR_SCHEMA, cleanLabel, cleanLink, isGameId, parseImage, publicSponsors, readSponsors, serveBack, writeSponsors } from "../../server/sponsors";
+import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
 interface Env {
@@ -202,13 +204,9 @@ const GUEST_WORDS = [
 
 let ready = false;
 
-function isAdmin(env: Env, username: string | null) {
-  if (!username) return false;
-  return (env.ADMIN_USERNAMES ?? "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean)
-    .includes(username.toLowerCase());
+/** Owners (ADMIN_USERNAMES) and staff (admins and moderators) may open the admin portal. */
+async function isStaff(db: D1Database, env: Env, user: { id: string; username: string | null; banned?: number }) {
+  return !!(await staffFor(db, env.ADMIN_USERNAMES, user));
 }
 
 /**
@@ -326,11 +324,11 @@ function cleanHttpsUrl(raw: unknown): string | null {
 }
 const badField = (field: string) => json({ error: "bad_field", field }, 400);
 
-async function body<T>(req: Request): Promise<Partial<T>> {
+async function body<T>(req: Request, max = 16_384): Promise<Partial<T>> {
   const len = Number(req.headers.get("content-length") ?? 0);
-  if (len > 16_384) throw new Error("too large");
+  if (len > max) throw new Error("too large");
   const text = await req.text();
-  if (text.length > 16_384) throw new Error("too large");
+  if (text.length > max) throw new Error("too large");
   if (!text) return {};
   const v = JSON.parse(text) as unknown;
   return v && typeof v === "object" ? (v as Partial<T>) : {};
@@ -416,7 +414,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const db = env.DB;
   if (!db) return fail(503, "accounts_offline");
   if (!ready) {
-    await db.batch([...SCHEMA, PUSH_SCHEMA, ...DEV_SCHEMA].map((s) => db.prepare(s)));
+    await db.batch([...SCHEMA, PUSH_SCHEMA, STAFF_SCHEMA, SPONSOR_SCHEMA, ...DEV_SCHEMA].map((s) => db.prepare(s)));
     for (const m of MIGRATIONS) {
       try {
         await db.prepare(m).run();
@@ -516,7 +514,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
           profileAt: row.profile_at,
         },
         200,
-        isAdmin(env, row.username) ? adminCookie(token) : clearAdminCookie,
+        (await isStaff(db, env, row)) ? adminCookie(token) : clearAdminCookie,
       );
     }
 
@@ -724,8 +722,11 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     // ---- public site config (ad placements) ----------------------------------
     if (path === "config" && method === "GET") {
       const ads = await readAds(db);
-      return json({ ads }, 200, { "cache-control": "public, max-age=60" });
+      const sponsors = publicSponsors(await readSponsors(db));
+      return json({ ads, sponsors }, 200, { "cache-control": "public, max-age=60" });
     }
+    const back = /^sponsor-back\/([a-z0-9]{2,24})$/.exec(path);
+    if (back && method === "GET") return await serveBack(db, back[1]);
 
     // ---- everything below needs a session ----------------------------------
     const user = await currentUser(db, req);
@@ -747,7 +748,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
           profileAt: row?.profile_at ?? null,
         },
         200,
-        isAdmin(env, user.username) ? adminCookie(bearer(req)) : clearAdminCookie,
+        (await isStaff(db, env, user)) ? adminCookie(bearer(req)) : clearAdminCookie,
       );
     }
 
@@ -883,8 +884,12 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     // ---- admin --------------------------------------------------------------
     if (path.startsWith("admin/")) {
-      if (!isAdmin(env, user.username)) return fail(404, "not_found");
-      return await admin(db, path.slice(6), method, url, req, user);
+      const staff = await staffFor(db, env.ADMIN_USERNAMES, user);
+      if (!staff) return fail(404, "not_found");
+      const sub = path.slice(6);
+      const need = permFor(sub);
+      if (need && !staff.perms.includes(need)) return fail(403, "no_permission");
+      return await admin(db, sub, method, url, req, user, staff, env);
     }
 
     return fail(404, "not_found");
@@ -961,11 +966,17 @@ async function readAds(db: D1Database): Promise<AdSettings> {
   }
 }
 
-async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User): Promise<Response> {
+async function admin(db: D1Database, path: string, method: string, url: URL, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
   const day = 86_400;
   const t = now();
 
-  if (path === "me" && method === "GET") return json({ ok: true, username: me.username });
+  if (path === "me" && method === "GET") return json({ ok: true, username: me.username, role: staff.role, perms: staff.perms });
+
+  // ---- sponsors: card backs and buttons ----
+  if (path.startsWith("sponsors")) return await sponsorRoutes(db, path, method, req);
+
+  // ---- team: admins and moderators ----
+  if (path.startsWith("staff")) return await staffRoutes(db, path, method, req, me, staff, env);
 
   if (path === "stats" && method === "GET") {
     const one = async (sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).first<{ n: number }>())?.n ?? 0;
@@ -1065,6 +1076,11 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       if (!u) return fail(404, "not_found");
       const scores = await db.prepare("SELECT id, game, mode, score, won, created_at FROM scores WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(id).all();
       return json({ user: u, scores: scores.results ?? [] });
+    }
+    if (method === "PATCH" || method === "DELETE") {
+      // only owners may act on another member of the team
+      const target = await db.prepare("SELECT id, username, banned FROM users WHERE id = ?").bind(id).first<{ id: string; username: string | null; banned: number }>();
+      if (target && staff.role !== "owner" && (await staffFor(db, env.ADMIN_USERNAMES, { ...target, banned: 0 }))) return fail(403, "protected");
     }
     if (method === "PATCH") {
       const b = await body<{ banned: boolean; resetName: boolean; name: string }>(req);
@@ -1268,5 +1284,140 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     return json({ ads });
   }
 
+  return fail(404, "not_found");
+}
+
+/* ---------------- team (admins and moderators) ---------------- */
+
+type StaffRow = { user_id: string; role: string; perms: string; created_at: number; username: string | null; name: string; seen_at: number };
+
+/**
+ * List, add, change and remove team members. Nobody can give out a permission they don't have
+ * themselves, change their own access, or touch an owner (owners are set in ADMIN_USERNAMES).
+ */
+async function staffRoutes(db: D1Database, path: string, method: string, req: Request, me: User, staff: Staff, env: Env): Promise<Response> {
+  const owners = (env.ADMIN_USERNAMES ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const mine = new Set(staff.perms);
+  const within = (perms: string[]) => staff.role === "owner" || perms.every((p) => mine.has(p as (typeof PERMS)[number]));
+
+  if (path === "staff" && method === "GET") {
+    const rows = await db
+      .prepare("SELECT s.user_id, s.role, s.perms, s.created_at, u.username, u.name, u.seen_at FROM staff s JOIN users u ON u.id = s.user_id ORDER BY s.created_at")
+      .all<StaffRow>();
+    return json({
+      owners,
+      perms: PERMS,
+      you: { id: me.id, role: staff.role, perms: staff.perms },
+      rows: (rows.results ?? []).map((r) => ({ id: r.user_id, username: r.username, name: r.name, role: r.role, perms: cleanPerms(safeParse(r.perms)), since: r.created_at, seen: r.seen_at })),
+    });
+  }
+
+  if ((path === "staff" || path === "staff/new") && method === "POST") {
+    const b = await body<{ username: string; password?: string; role: string; perms: string[] }>(req);
+    const role = cleanRole(b.role);
+    const perms = cleanPerms(b.perms);
+    if (!role) return fail(400, "bad_role");
+    if (!within(perms)) return fail(403, "perm_not_yours");
+    const username = cleanUsername(b.username);
+    if (!username) return fail(400, "bad_username");
+    if (owners.some((o) => o.toLowerCase() === username.toLowerCase())) return fail(409, "is_owner");
+    let userId: string;
+    if (path === "staff/new") {
+      // a brand-new account for someone joining the team
+      if (typeof b.password !== "string" || b.password.length < 8 || b.password.length > 200) return fail(400, "bad_password");
+      if (await db.prepare("SELECT 1 FROM users WHERE username = ?").bind(username).first()) return fail(409, "username_taken");
+      userId = crypto.randomUUID();
+      const salt = randomToken(16);
+      await db
+        .prepare("INSERT INTO users (id, name, username, pass_hash, pass_salt, created_at, seen_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(userId, username, username, await hashPassword(b.password, salt), salt, now(), now())
+        .run();
+    } else {
+      const u = await db.prepare("SELECT id, banned FROM users WHERE username = ?").bind(username).first<{ id: string; banned: number }>();
+      if (!u) return fail(404, "no_such_user");
+      if (u.banned) return fail(400, "user_banned");
+      userId = u.id;
+    }
+    if (userId === me.id) return fail(400, "not_yourself");
+    if (await db.prepare("SELECT 1 FROM staff WHERE user_id = ?").bind(userId).first()) return fail(409, "already_staff");
+    await db.prepare("INSERT INTO staff (user_id, role, perms, created_by, created_at) VALUES (?, ?, ?, ?, ?)").bind(userId, role, JSON.stringify(perms), me.id, now()).run();
+    return json({ ok: true, id: userId });
+  }
+
+  const m = /^staff\/([0-9a-f-]{36})$/.exec(path);
+  if (m) {
+    const id = m[1];
+    if (id === me.id) return fail(400, "not_yourself");
+    const row = await db.prepare("SELECT role, perms FROM staff WHERE user_id = ?").bind(id).first<{ role: string; perms: string }>();
+    if (!row) return fail(404, "not_found");
+    // you can only manage people whose access you could have given them
+    if (!within(cleanPerms(safeParse(row.perms)))) return fail(403, "perm_not_yours");
+    if (method === "PATCH") {
+      const b = await body<{ role: string; perms: string[] }>(req);
+      const role = cleanRole(b.role);
+      const perms = cleanPerms(b.perms);
+      if (!role) return fail(400, "bad_role");
+      if (!within(perms)) return fail(403, "perm_not_yours");
+      await db.prepare("UPDATE staff SET role = ?, perms = ? WHERE user_id = ?").bind(role, JSON.stringify(perms), id).run();
+      return json({ ok: true });
+    }
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM staff WHERE user_id = ?").bind(id).run();
+      return json({ ok: true });
+    }
+  }
+  return fail(404, "not_found");
+}
+
+function safeParse(raw: string): unknown {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+/* ---------------- sponsors ---------------- */
+
+async function sponsorRoutes(db: D1Database, path: string, method: string, req: Request): Promise<Response> {
+  const v = await readSponsors(db);
+  if (path === "sponsors" && method === "GET") return json(v);
+
+  const bm = /^sponsors\/([a-z0-9]{2,24})$/.exec(path);
+  if (bm && method === "PUT") {
+    const game = bm[1];
+    if (!isGameId(game)) return fail(400, "bad_game");
+    const b = await body<{ on: boolean; label: string; url: string }>(req);
+    const label = cleanLabel(b.label);
+    const url = b.url ? cleanLink(b.url) : "";
+    if (b.url && !url) return fail(400, "bad_url");
+    if (b.on && (!label || !url)) return fail(400, "need_label_and_url");
+    v.buttons[game] = { on: !!b.on, label, url: url ?? "" };
+    await writeSponsors(db, v, now());
+    return json(v);
+  }
+
+  const am = /^sponsors\/([a-z0-9]{2,24})\/back$/.exec(path);
+  if (am) {
+    const game = am[1];
+    if (method === "PUT") {
+      const b = await body<{ image: string }>(req, 700_000);
+      const img = parseImage(b.image);
+      if (!img) return fail(400, "bad_image");
+      await db
+        .prepare("INSERT INTO sponsor_art (game, mime, data, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(game) DO UPDATE SET mime = excluded.mime, data = excluded.data, updated_at = excluded.updated_at")
+        .bind(game, img.mime, img.data, now())
+        .run();
+      v.backs[game] = now();
+      await writeSponsors(db, v, now());
+      return json(v);
+    }
+    if (method === "DELETE") {
+      await db.prepare("DELETE FROM sponsor_art WHERE game = ?").bind(game).run();
+      delete v.backs[game];
+      await writeSponsors(db, v, now());
+      return json(v);
+    }
+  }
   return fail(404, "not_found");
 }

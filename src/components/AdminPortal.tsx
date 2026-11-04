@@ -107,20 +107,38 @@ const SLOT_INFO: Record<string, [string, string]> = {
   between_games: ["Between games", "Shown on the end card after a game, at most once every 3 minutes."],
 };
 
-type Tab = "overview" | "players" | "scores" | "ads" | "developers";
+type Tab = "overview" | "players" | "scores" | "ads" | "developers" | "sponsors" | "team";
+/** Which permission opens each tab (server/staff.ts checks the same on every request). */
+const TAB_PERM: Record<Tab, string> = { overview: "overview", players: "players", scores: "scores", ads: "ads", developers: "developers", sponsors: "sponsors", team: "staff" };
+const TAB_ORDER: Tab[] = ["overview", "players", "scores", "developers", "ads", "sponsors", "team"];
+const PERM_INFO: Record<string, [string, string]> = {
+  overview: ["Overview", "Visitors, plays and per-game numbers"],
+  players: ["Players", "Find, rename, ban and delete players"],
+  scores: ["Scores", "See and delete scores"],
+  developers: ["Developers", "Game submissions and embed sites"],
+  ads: ["Ads", "AdSense settings and placements"],
+  sponsors: ["Sponsors", "Card backs and sponsor buttons on games"],
+  staff: ["Team", "Add, change and remove admins and moderators"],
+};
 
 export function AdminPortal() {
   const [access, setAccess] = useState<"loading" | "signin" | "denied" | "offline" | "ok">("loading");
   const [tab, setTab] = useState<Tab>("overview");
   const [openPlayer, setOpenPlayer] = useState<string | null>(null);
+  const [me, setMe] = useState<{ role: string; perms: string[] } | null>(null);
 
   useEffect(() => {
     if (!getAccount()?.user.claimed) {
       setAccess("signin");
       return;
     }
-    api("admin/me")
-      .then(() => setAccess("ok"))
+    api<{ role: string; perms: string[] }>("admin/me")
+      .then((r) => {
+        setMe({ role: r.role, perms: r.perms ?? [] });
+        const first = TAB_ORDER.find((t) => (r.perms ?? []).includes(TAB_PERM[t]));
+        if (first) setTab(first);
+        setAccess("ok");
+      })
       .catch((e) => setAccess(e instanceof ApiError && e.code === "not_admin" ? "denied" : e instanceof ApiError && e.status === 401 ? "signin" : "offline"));
   }, []);
 
@@ -142,7 +160,7 @@ export function AdminPortal() {
       <div className={s.head}>
         <h1>Admin</h1>
         <nav className={s.tabs} aria-label="Admin sections">
-          {(["overview", "players", "scores", "ads", "developers"] as Tab[]).map((t) => (
+          {TAB_ORDER.filter((t) => me?.perms.includes(TAB_PERM[t])).map((t) => (
             <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>
               {t[0].toUpperCase() + t.slice(1)}
             </button>
@@ -154,6 +172,9 @@ export function AdminPortal() {
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
       {tab === "ads" && <AdsPanel />}
       {tab === "developers" && <DevelopersPanel />}
+      {tab === "sponsors" && <SponsorsPanel />}
+      {tab === "team" && <TeamPanel />}
+      {me && !me.perms.length && <p className={s.muted}>Your account has no admin sections yet. Ask an owner to give you access.</p>}
       {openPlayer && <PlayerDrawer id={openPlayer} onClose={() => setOpenPlayer(null)} />}
     </div>
   );
@@ -873,5 +894,384 @@ function EmbedSites() {
         </>
       )}
     </section>
+  );
+}
+
+/* ---------------- Team: admins and moderators ---------------- */
+
+type TeamMember = { id: string; username: string | null; name: string; role: "admin" | "moderator"; perms: string[]; since: number; seen: number };
+type TeamInfo = { owners: string[]; perms: string[]; you: { id: string; role: string; perms: string[] }; rows: TeamMember[] };
+
+const TEAM_ERRORS: Record<string, string> = {
+  no_such_user: "No player has that username. Use \"New account\" to create one.",
+  username_taken: "That username is taken. Pick another, or add the existing player instead.",
+  already_staff: "That player is already on the team.",
+  is_owner: "That's an owner (set in ADMIN_USERNAMES); owners already have full access.",
+  bad_username: "Usernames are 3–20 letters, numbers or underscores.",
+  bad_password: "Passwords need at least 8 characters.",
+  perm_not_yours: "You can only give out permissions you have yourself.",
+  not_yourself: "You can't change your own access.",
+  user_banned: "That player is banned. Unban them first.",
+};
+const teamError = (x: unknown) => (x instanceof ApiError && TEAM_ERRORS[x.code]) || "Couldn't save.";
+
+/** Moderators start with the day-to-day tools; admins with everything except managing the team. */
+const ROLE_PRESET: Record<"admin" | "moderator", string[]> = {
+  moderator: ["players", "scores"],
+  admin: ["overview", "players", "scores", "developers", "ads", "sponsors"],
+};
+
+function PermBoxes({ all, value, mine, onChange }: { all: string[]; value: string[]; mine: string[]; onChange: (v: string[]) => void }) {
+  return (
+    <div className={s.perms}>
+      {all.map((p) => (
+        <label key={p} className={s.perm} data-off={!mine.includes(p) || undefined}>
+          <input
+            type="checkbox"
+            checked={value.includes(p)}
+            disabled={!mine.includes(p)}
+            onChange={(e) => onChange(e.target.checked ? [...value, p] : value.filter((x) => x !== p))}
+          />
+          <span>
+            <b>{PERM_INFO[p]?.[0] ?? p}</b>
+            <small>{PERM_INFO[p]?.[1]}</small>
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+}
+
+function TeamPanel() {
+  const [info, setInfo] = useState<TeamInfo | null>(null);
+  const [mode, setMode] = useState<"existing" | "new">("existing");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState<"admin" | "moderator">("moderator");
+  const [perms, setPerms] = useState<string[]>(ROLE_PRESET.moderator);
+  const [msg, setMsg] = useState("");
+  const [editing, setEditing] = useState<string | null>(null);
+
+  const load = useCallback(() => {
+    api<TeamInfo>("admin/staff").then(setInfo).catch(() => setMsg("Couldn't load the team."));
+  }, []);
+  useEffect(load, [load]);
+  if (!info) return <p className={s.muted}>{msg || "Loading…"}</p>;
+  const mine = info.you.role === "owner" ? info.perms : info.you.perms;
+  const pickRole = (r: "admin" | "moderator") => {
+    setRole(r);
+    setPerms(ROLE_PRESET[r].filter((p) => mine.includes(p)));
+  };
+
+  const add = async (e: FormEvent) => {
+    e.preventDefault();
+    setMsg("");
+    try {
+      await api(mode === "new" ? "admin/staff/new" : "admin/staff", { method: "POST", body: { username, password: mode === "new" ? password : undefined, role, perms } });
+      setMsg(mode === "new" ? `Created ${username}. Share the password with them privately; they can sign in right away.` : `${username} is now a ${role}.`);
+      setUsername("");
+      setPassword("");
+      load();
+    } catch (x) {
+      setMsg(teamError(x));
+    }
+  };
+
+  return (
+    <div className={s.teamWrap}>
+      <section className={s.card}>
+        <h3>Team</h3>
+        <p className={s.muted}>
+          Owners: <b>{info.owners.join(", ") || "none"}</b> (full access, set in the ADMIN_USERNAMES setting).
+        </p>
+        {info.rows.length === 0 ? (
+          <p className={s.muted}>No admins or moderators yet.</p>
+        ) : (
+          <ul className={s.teamList}>
+            {info.rows.map((m) => (
+              <TeamRow key={m.id} m={m} all={info.perms} mine={mine} you={info.you.id} open={editing === m.id} onOpen={() => setEditing(editing === m.id ? null : m.id)} onSaved={load} />
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <form className={s.card} onSubmit={add}>
+        <h3>Add to the team</h3>
+        <div className={s.pills} role="group" aria-label="Who">
+          <button type="button" aria-pressed={mode === "existing"} onClick={() => setMode("existing")}>
+            Existing player
+          </button>
+          <button type="button" aria-pressed={mode === "new"} onClick={() => setMode("new")}>
+            New account
+          </button>
+        </div>
+        <label className={s.field}>
+          Username
+          <input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="off" required minLength={3} maxLength={20} />
+        </label>
+        {mode === "new" && (
+          <label className={s.field}>
+            Password (at least 8 characters)
+            <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required minLength={8} />
+          </label>
+        )}
+        <div className={s.pills} role="group" aria-label="Role">
+          <button type="button" aria-pressed={role === "moderator"} onClick={() => pickRole("moderator")}>
+            Moderator
+          </button>
+          <button type="button" aria-pressed={role === "admin"} onClick={() => pickRole("admin")}>
+            Admin
+          </button>
+        </div>
+        <PermBoxes all={info.perms} value={perms} mine={mine} onChange={setPerms} />
+        <div className={s.actions}>
+          <button type="submit" className={s.btn}>
+            {mode === "new" ? "Create account" : "Add to team"}
+          </button>
+        </div>
+        {msg && <p className={s.msg}>{msg}</p>}
+      </form>
+    </div>
+  );
+}
+
+function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; all: string[]; mine: string[]; you: string; open: boolean; onOpen: () => void; onSaved: () => void }) {
+  const [role, setRole] = useState(m.role);
+  const [perms, setPerms] = useState(m.perms);
+  const [msg, setMsg] = useState("");
+  const canManage = m.id !== you && m.perms.every((p) => mine.includes(p));
+  const save = async () => {
+    try {
+      await api(`admin/staff/${m.id}`, { method: "PATCH", body: { role, perms } });
+      setMsg("Saved.");
+      onSaved();
+    } catch (x) {
+      setMsg(teamError(x));
+    }
+  };
+  const remove = async () => {
+    if (!confirm(`Remove ${m.username ?? m.name} from the team? They keep their player account.`)) return;
+    try {
+      await api(`admin/staff/${m.id}`, { method: "DELETE" });
+      onSaved();
+    } catch (x) {
+      setMsg(teamError(x));
+    }
+  };
+  return (
+    <li className={s.teamRow}>
+      <div className={s.teamHead}>
+        <span>
+          <b>{m.username ?? m.name}</b> <span className={s.roleTag}>{m.role}</span>
+          <small className={s.muted}> {m.perms.map((p) => PERM_INFO[p]?.[0] ?? p).join(" · ") || "no sections"}</small>
+        </span>
+        {canManage && (
+          <button type="button" className={s.btnGhost} onClick={onOpen}>
+            {open ? "Close" : "Edit"}
+          </button>
+        )}
+      </div>
+      {open && canManage && (
+        <div className={s.teamEdit}>
+          <div className={s.pills} role="group" aria-label="Role">
+            <button type="button" aria-pressed={role === "moderator"} onClick={() => setRole("moderator")}>
+              Moderator
+            </button>
+            <button type="button" aria-pressed={role === "admin"} onClick={() => setRole("admin")}>
+              Admin
+            </button>
+          </div>
+          <PermBoxes all={all} value={perms} mine={mine} onChange={setPerms} />
+          <div className={s.actions}>
+            <button type="button" className={s.btn} onClick={save}>
+              Save
+            </button>
+            <button type="button" className={s.btnDanger} onClick={remove}>
+              Remove from team
+            </button>
+          </div>
+          {msg && <p className={s.msg}>{msg}</p>}
+        </div>
+      )}
+    </li>
+  );
+}
+
+/* ---------------- Sponsors: card backs and buttons ---------------- */
+
+type SponsorState = { buttons: Record<string, { on: boolean; label: string; url: string }>; backs: Record<string, number> };
+const SPONSOR_ERRORS: Record<string, string> = {
+  bad_url: "Links must start with https:// (or http://).",
+  need_label_and_url: "A button that's on needs a label and a link.",
+  bad_image: "Use a PNG, JPG or WebP picture.",
+};
+const sponsorError = (x: unknown) => (x instanceof ApiError && SPONSOR_ERRORS[x.code]) || "Couldn't save.";
+
+/** Crop a picture to a card's shape (5:7) and shrink it, so every card back looks right and loads fast. */
+async function toCardBack(file: File): Promise<string> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, no) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = no;
+      i.src = url;
+    });
+    const W = 360;
+    const H = 504;
+    const c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    const g = c.getContext("2d")!;
+    const k = Math.max(W / img.width, H / img.height);
+    const w = img.width * k;
+    const h = img.height * k;
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, W, H);
+    g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    const webp = c.toDataURL("image/webp", 0.86);
+    return webp.startsWith("data:image/webp") ? webp : c.toDataURL("image/jpeg", 0.86);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function SponsorsPanel() {
+  const [v, setV] = useState<SponsorState | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [filter, setFilter] = useState("");
+  useEffect(() => {
+    api<SponsorState>("admin/sponsors").then(setV).catch(() => {});
+  }, []);
+  if (!v) return <p className={s.muted}>Loading…</p>;
+  const list = games.filter((g) => !filter || g.name.en.toLowerCase().includes(filter.toLowerCase()));
+  return (
+    <div className={s.card}>
+      <h3>Sponsors</h3>
+      <p className={s.muted}>
+        Per game: a sponsor button under the game, and for card games a sponsor picture on the card backs. Shown on gamelake.com only (games embedded on other sites
+        keep the normal look). Changes reach players within a minute.
+      </p>
+      <div className={s.toolbar}>
+        <input placeholder="Find a game" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Find a game" />
+      </div>
+      <ul className={s.teamList}>
+        {list.map((g) => {
+          const b = v.buttons[g.id];
+          const isCards = g.category === "cards";
+          return (
+            <li key={g.id} className={s.teamRow}>
+              <div className={s.teamHead}>
+                <span>
+                  <b>{g.name.en}</b>{" "}
+                  {b?.on && <span className={s.roleTag}>Button on</span>} {isCards && v.backs[g.id] ? <span className={s.roleTag}>Card back</span> : null}
+                </span>
+                <button type="button" className={s.btnGhost} onClick={() => setOpen(open === g.id ? null : g.id)}>
+                  {open === g.id ? "Close" : "Edit"}
+                </button>
+              </div>
+              {open === g.id && <SponsorEditor gameId={g.id} cards={isCards} v={v} onSaved={setV} />}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: boolean; v: SponsorState; onSaved: (v: SponsorState) => void }) {
+  const cur = v.buttons[gameId] ?? { on: false, label: "", url: "" };
+  const [on, setOn] = useState(cur.on);
+  const [label, setLabel] = useState(cur.label);
+  const [url, setUrl] = useState(cur.url);
+  const [pic, setPic] = useState<string | null>(null);
+  const [msg, setMsg] = useState("");
+  const saveButton = async (e: FormEvent) => {
+    e.preventDefault();
+    try {
+      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}`, { method: "PUT", body: { on, label, url } }));
+      setMsg("Saved.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const upload = async () => {
+    if (!pic) return;
+    try {
+      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "PUT", body: { image: pic } }));
+      setPic(null);
+      setMsg("Card back saved.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const removeBack = async () => {
+    try {
+      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/back`, { method: "DELETE" }));
+      setMsg("Card back removed: the normal GameLake back is back.");
+    } catch (x) {
+      setMsg(sponsorError(x));
+    }
+  };
+  const ver = v.backs[gameId];
+  return (
+    <div className={s.teamEdit}>
+      <form onSubmit={saveButton} className={s.teamEdit}>
+        <label className={s.master}>
+          <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} />
+          <span>
+            <b>Show a sponsor button under this game</b>
+            <small>Opens the link in a new tab, marked as sponsored.</small>
+          </span>
+        </label>
+        <label className={s.field}>
+          Button label (up to 40 characters)
+          <input value={label} maxLength={40} onChange={(e) => setLabel(e.target.value)} placeholder="Visit our sponsor" />
+        </label>
+        <label className={s.field}>
+          Link
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com" inputMode="url" />
+        </label>
+        <div className={s.actions}>
+          <button type="submit" className={s.btn}>
+            Save button
+          </button>
+        </div>
+      </form>
+      {cards && (
+        <div className={s.teamEdit}>
+          <b>Card back</b>
+          <div className={s.backRow}>
+            {(pic || ver) && (
+              // eslint-disable-next-line @next/next/no-img-element -- preview of an upload
+              <img className={s.backPreview} src={pic ?? `/api/sponsor-back/${gameId}?v=${ver}`} alt="Sponsor card back" width={90} height={126} />
+            )}
+            <div className={s.teamEdit}>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                aria-label="Choose a card back picture"
+                onChange={async (e) => {
+                  const f = e.target.files?.[0];
+                  if (f) setPic(await toCardBack(f).catch(() => null));
+                }}
+              />
+              <small className={s.muted}>Cropped to card shape (5:7). A simple logo on a plain background reads best on small cards.</small>
+              <div className={s.actions}>
+                <button type="button" className={s.btn} onClick={upload} disabled={!pic}>
+                  Use this card back
+                </button>
+                {ver ? (
+                  <button type="button" className={s.btnDanger} onClick={removeBack}>
+                    Remove card back
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {msg && <p className={s.msg}>{msg}</p>}
+    </div>
   );
 }
