@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Jouer aux échecs en ligne avec un ami",
   seoTitle: "Jouer aux échecs en ligne avec un ami | GameLake",
   description:
-    "Jouez aux échecs en ligne avec un ami, gratuitement : envoyez un lien, 90 secondes par coup et les couleurs changent à chaque partie. Sans compte ni appli.",
+    "Jouez aux échecs en ligne avec un ami, gratuitement : envoyez un lien, pendule 10 + 5 et les couleurs changent à chaque partie. Sans compte ni appli.",
   published: "2026-11-04",
-  updated: "2026-11-04",
+  updated: "2026-11-05",
   answer:
-    "Pour jouer aux échecs en ligne avec un ami, ouvrez le jeu d'[échecs](/fr/jeux/echecs/) sur GameLake, touchez **En ligne**, choisissez **Jouer avec un ami** et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Chaque coup a un chrono de **90 secondes**, les couleurs changent à chaque partie et toutes les règles (roque, prise en passant, promotion) sont vérifiées pour vous. C'est gratuit et aucun de vous deux n'a besoin de compte.",
+    "Pour jouer aux échecs en ligne avec un ami, ouvrez le jeu d'[échecs](/fr/jeux/echecs/) sur GameLake, touchez **En ligne**, choisissez **Jouer avec un ami** et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Chaque joueur a une pendule de **10 minutes** qui gagne 5 secondes à chaque coup, les couleurs changent à chaque partie et toutes les règles (roque, prise en passant, promotion) sont vérifiées pour vous. Vous pouvez aussi proposer nulle ou abandonner. C'est gratuit et aucun de vous deux n'a besoin de compte.",
   sections: [
     {
       heading: "Inviter un ami, étape par étape",
@@ -42,23 +42,24 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Échecs en ligne"],
           rows: [
-            ["Temps par coup", "90 secondes"],
+            ["Pendule", "10 minutes chacun, plus 5 secondes par coup (10 + 5)"],
             ["Temps écoulé", "La partie revient à l'autre joueur"],
             ["Couleurs", "Elles changent à chaque partie, pour des revanches équitables"],
             ["Règles", "Toutes les règles : roque, prise en passant, promotion, pat"],
             ["Parties nulles", "Pat, triple répétition, règle des 50 coups, matériel insuffisant"],
+            ["Proposer nulle / Abandonner", "L'adversaire accepte ou refuse la nulle ; pour abandonner, touchez deux fois"],
             ["Connexion perdue", "30 secondes pour revenir"],
-            ["Après la partie", "Les deux touchent Revanche ; la table garde le score"],
+            ["Après la partie", "Les deux touchent Revanche ; la table garde le score. L'analyse de la partie note chaque coup"],
           ],
-          caption: "C'est un chrono par coup, pas une pendule pour toute la partie : 90 secondes à chaque coup, quelle que soit la durée de la partie.",
+          caption: "C'est une pendule pour toute la partie, avec incrément : 10 minutes chacun et 5 secondes de plus après chaque coup. Les pendules démarrent après le premier coup de chaque joueur.",
         },
         {
           type: "p",
-          text: "Aucun ami disponible ? **Partie rapide** vous associe à la prochaine personne qui cherche une partie d'échecs. Si personne n'arrive en **20 secondes**, Hops la grenouille prend la place. Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous l'échiquier.",
+          text: "Aucun ami disponible ? **Partie rapide** vous associe à la prochaine personne qui cherche une partie d'échecs. Si personne n'arrive en **20 secondes**, Hops la grenouille prend la place et répond lui-même aux propositions de nulle. Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous l'échiquier.",
         },
         {
           type: "tip",
-          text: "Vous êtes à la même table ? Choisissez plutôt **2 joueurs** : vous partagez le même échiquier sur un seul écran, sans chrono.",
+          text: "Vous êtes à la même table ? Choisissez plutôt **2 joueurs** : vous partagez le même échiquier sur un seul écran, et la pendule est facultative (touchez le bouton de la pendule sur votre barre de joueur).",
         },
       ],
     },
@@ -101,8 +102,8 @@ const article: TranslatedArticle = {
       "Non. GameLake donne automatiquement un pseudo d'invité à chaque joueur. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil.",
     ],
     [
-      "Combien de temps a-t-on pour jouer un coup ?",
-      "90 secondes par coup. Si le chrono arrive à zéro, la partie revient à l'autre joueur.",
+      "Combien de temps a-t-on ?",
+      "10 minutes chacun, plus 5 secondes après chaque coup (10 + 5). Les pendules démarrent après le premier coup de chaque joueur ; si la vôtre arrive à zéro, la partie revient à l'autre joueur.",
     ],
     [
       "Qui a les blancs ?",
@@ -110,7 +111,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on annuler un coup en ligne ?",
-      "Non. L'annulation n'existe que contre Hops, en Facile et en Moyen. Contre une vraie personne, chaque coup compte.",
+      "Non. L'annulation n'existe que contre Hops, en Facile et en Moyen. Contre une vraie personne, chaque coup compte, mais vous pouvez proposer nulle ou abandonner.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

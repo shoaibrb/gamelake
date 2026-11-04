@@ -20,11 +20,11 @@ const article: Article = {
   title: "How to Play Chess Online with a Friend",
   seoTitle: "How to Play Chess Online with a Friend | GameLake",
   description:
-    "Play chess online with a friend for free: send a link, play with a 90-second move clock and swap colours every game. No account, no download.",
+    "Play chess online with a friend for free: send a link, play with a 10 + 5 clock and swap colours every game. No account, no download.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-05",
   answer:
-    "To play chess online with a friend, open [Chess](/games/chess/) on GameLake, tap **Online**, choose **Play a friend** and send them the link. The game starts as soon as they open it. Each move has a **90-second** clock, colours swap every game, and all the rules (castling, en passant, promotion) are checked for you. It's free and neither of you needs an account.",
+    "To play chess online with a friend, open [Chess](/games/chess/) on GameLake, tap **Online**, choose **Play a friend** and send them the link. The game starts as soon as they open it. Each player has a **10-minute** clock that gains 5 seconds after every move, colours swap every game, and all the rules (castling, en passant, promotion) are checked for you. You can also offer a draw or resign. It's free and neither of you needs an account.",
   sections: [
     {
       heading: "Invite a friend, step by step",
@@ -54,23 +54,24 @@ const article: Article = {
           type: "table",
           head: ["", "Online chess"],
           rows: [
-            ["Time per move", "90 seconds"],
+            ["Clock", "10 minutes each, plus 5 seconds per move (10 + 5)"],
             ["Run out of time", "The game goes to the other player"],
             ["Colours", "Swap every game, so rematches stay fair"],
             ["Rules", "Full rules: castling, en passant, promotion, stalemate"],
             ["Draws", "Stalemate, three-fold repetition, the 50-move rule, not enough material"],
+            ["Offer draw / Resign", "Your opponent accepts or declines a draw; resigning takes a second tap"],
             ["Lost connection", "30 seconds to come back"],
-            ["After the game", "Both press Rematch; the table keeps score"],
+            ["After the game", "Both press Rematch; the table keeps score. Game review grades every move"],
           ],
-          caption: "It's a move clock, not a whole-game clock: 90 seconds for every move, however long the game runs.",
+          caption: "It's a whole-game clock with a bonus: 10 minutes each, plus 5 seconds after every move. The clocks start after both players' first moves.",
         },
         {
           type: "p",
-          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hops the frog takes the seat. Wins against real people go on the **Online** tab of the leaderboard under the board.",
+          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hops the frog takes the seat and answers draw offers himself. Wins against real people go on the **Online** tab of the leaderboard under the board.",
         },
         {
           type: "tip",
-          text: "Sitting at the same table? Choose **2 players** instead: you share one board on one screen, without the clock.",
+          text: "Sitting at the same table? Choose **2 players** instead: you share one board on one screen, and the clock is optional (tap the clock button on your player bar).",
         },
       ],
     },
@@ -114,7 +115,7 @@ const article: Article = {
     ],
     [
       "How much time do I get?",
-      "90 seconds for each move. If the clock runs out, the game goes to the other player.",
+      "10 minutes each, plus 5 seconds after every move (10 + 5). The clocks start after both players' first moves; if yours runs out, the game goes to the other player.",
     ],
     [
       "Who plays white?",
@@ -122,7 +123,7 @@ const article: Article = {
     ],
     [
       "Can I undo a move online?",
-      "No. Undo is only available against Hops on Easy and Medium. Against a person, every move counts.",
+      "No. Undo is only available against Hops on Easy and Medium. Against a person, every move counts, but you can offer a draw or resign.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

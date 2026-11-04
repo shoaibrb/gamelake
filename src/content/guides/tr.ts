@@ -501,7 +501,7 @@ const tr: GuideSet = {
       intro:
         "Hops'a karşı üç farklı güç seviyesinde ya da aynı ekranda bir arkadaşına karşı ücretsiz online satranç oyna. Rok, geçerken alma ve terfi dahil bütün kurallar geçerli. Satrancı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Beyazlarla oynuyorsun ve ilk hamle senin. Bir taşa dokunup gidebileceği kareleri gör, sonra işaretli bir kareye dokunarak oyna.",
+        "Beyazlarla oynuyorsun ve ilk hamle senin. Bir taşa dokunup gidebileceği kareleri gör, sonra işaretli bir kareye dokun ya da taşı sürükle.",
         "Her taşın kendine özgü hareketi var: piyon ileri, at L şeklinde, fil çapraz, kale düz çizgide, vezir her yöne, şah ise bir kare gider.",
         "Kazanmak için rakibin şahına kaçış yolu kalmayacak şekilde şah çek (şah mat).",
         "Pat, üç kez aynı pozisyonun tekrarı, 50 hamle kuralı ya da mat için yetersiz taş durumunda oyun berabere biter.",
@@ -512,11 +512,12 @@ const tr: GuideSet = {
         "Şahını güvende tutmak için ilk on hamle içinde rok yap.",
         "Her hamleden önce rakibinin son hamlesinin neyi tehdit ettiğini kendine sor.",
         "Açılışta iyi bir sebep olmadan aynı taşı iki kez oynama.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her hamle için 90 saniyen var. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
+        "Oyun bitince Oyun analizi'ne dokun: Hops her hamleyi En iyi'den Büyük hata'ya kadar değerlendirir, iki tarafın isabetini gösterir ve daha iyi bir hamleyi okla çizer.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her oyuncunun 10 dakikalık bir saati var, her hamlede 5 saniye eklenir. Beraberlik teklif edebilir ya da oyunu terk edebilirsin. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Bilgisayara karşı satranç oynayabilir miyim?", "Evet. Hops Kolay, Orta ve Zor seviyelerde oynar. Zor'da daha derin hesaplar ve hamleleri geri almana izin vermez."],
-        ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç; tahta tek ekranda paylaşılır."],
+        ["İki kişi aynı cihazda oynayabilir mi?", "Evet. 2 oyuncu'yu seç; tahta tek ekranda paylaşılır. İlk hamleden önce saat düğmesine dokunarak süre ekleyebilirsin (3 + 2, 5 ya da 10 dakika)."],
         ["Bu satranç oyunu ücretsiz mi?", "Evet. İndirme ya da hesap gerekmeden tarayıcında ücretsiz oynayabilirsin."],
         ["Satrancı arkadaşımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],

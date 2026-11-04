@@ -501,7 +501,7 @@ const en: GuideSet = {
       intro:
         "Play chess online for free against Hops at three strengths, or against a friend on the same screen. Full rules including castling, en passant and promotion. You can also play chess online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You play white and move first. Tap a piece to see its legal moves, then tap a highlighted square to move.",
+        "You play white and move first. Tap a piece to see its legal moves, then tap a highlighted square, or just drag the piece.",
         "Each piece moves its own way: pawns forward, knights in an L, bishops diagonally, rooks in straight lines, the queen in any direction and the king one square.",
         "Put the enemy king in check with no way out (checkmate) to win.",
         "The game is a draw by stalemate, threefold repetition, the 50-move rule or not enough material to mate.",
@@ -512,11 +512,12 @@ const en: GuideSet = {
         "Castle in the first ten moves to keep your king safe.",
         "Before each move, ask what your opponent's last move threatens.",
         "Don't move the same piece twice in the opening without a good reason.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each move has a 90-second clock. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
+        "After a game, tap Game review: Hops grades every move from best to blunder, shows each side's accuracy and draws a better move as an arrow.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each player has a 10-minute clock plus 5 seconds per move. You can offer a draw or resign. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["Can I play chess against the computer?", "Yes. Hops plays at Easy, Medium and Hard. Hard searches deeper and doesn't let you undo moves."],
-        ["Can two people play on one device?", "Yes. Choose 2 players and the board is shared on one screen."],
+        ["Can two people play on one device?", "Yes. Choose 2 players and the board is shared on one screen. Tap the clock button before the first move to add a clock (3 + 2, 5 or 10 minutes)."],
         ["Is this chess game free?", "Yes. It's free in your browser with no download or account."],
         ["Can I play chess online with a friend?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
         ["Do we need an account to play online?", "No. It's free and there's nothing to sign up for: GameLake gives each player a guest name automatically. There's no open chat, just a few friendly emotes. You can create an account later to keep your progress on another device."],

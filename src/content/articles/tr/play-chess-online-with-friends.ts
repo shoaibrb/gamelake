@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Arkadaşınla online satranç nasıl oynanır?",
   seoTitle: "Arkadaşınla online satranç nasıl oynanır? | GameLake",
   description:
-    "Arkadaşınla ücretsiz online satranç oyna: bağlantıyı gönder, her hamle için 90 saniye, her oyunda renk değişir. Hesap ve indirme gerekmez.",
+    "Arkadaşınla ücretsiz online satranç oyna: bağlantıyı gönder, 10 + 5 saatle oyna, her oyunda renk değişir. Hesap ve indirme gerekmez.",
   published: "2026-11-04",
-  updated: "2026-11-04",
+  updated: "2026-11-05",
   answer:
-    "Arkadaşınla online satranç oynamak için GameLake'te [Satranç](/tr/oyunlar/satranc/) oyununu aç, **Çevrimiçi**'ye dokun, **Arkadaşınla oyna**'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açtığı anda oyun başlar. Her hamle için **90 saniyelik** bir süre vardır, renkler her oyunda değişir ve bütün kuralları (rok, geçerken alma, terfi) oyun senin yerine kontrol eder. Ücretsizdir, ikinizin de hesap açması gerekmez.",
+    "Arkadaşınla online satranç oynamak için GameLake'te [Satranç](/tr/oyunlar/satranc/) oyununu aç, **Çevrimiçi**'ye dokun, **Arkadaşınla oyna**'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açtığı anda oyun başlar. Her oyuncunun **10 dakikalık** bir saati vardır ve her hamleden sonra 5 saniye eklenir; renkler her oyunda değişir ve bütün kuralları (rok, geçerken alma, terfi) oyun senin yerine kontrol eder. İstersen beraberlik teklif edebilir ya da oyunu terk edebilirsin. Ücretsizdir, ikinizin de hesap açması gerekmez.",
   sections: [
     {
       heading: "Arkadaşını adım adım davet et",
@@ -42,23 +42,24 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Online satranç"],
           rows: [
-            ["Hamle başına süre", "90 saniye"],
+            ["Süre", "Her oyuncuya 10 dakika, her hamlede +5 saniye (10 + 5)"],
             ["Süre biterse", "Oyunu rakip kazanır"],
             ["Renkler", "Her oyunda değişir, böylece rövanşlar adil kalır"],
             ["Kurallar", "Bütün kurallar: rok, geçerken alma, terfi, pat"],
             ["Beraberlik", "Pat, üç kez aynı pozisyon, 50 hamle kuralı, mat için yetersiz taş"],
+            ["Beraberlik teklif et / Terk et", "Rakip beraberliği kabul eder ya da reddeder; terk etmek için iki kez dokunursun"],
             ["Bağlantı koparsa", "Geri dönmek için 30 saniye"],
-            ["Oyundan sonra", "İkiniz de Rövanş'a basarsınız; masa skoru tutar"],
+            ["Oyundan sonra", "İkiniz de Rövanş'a basarsınız; masa skoru tutar. Oyun analizi her hamleyi değerlendirir"],
           ],
-          caption: "Bu bir hamle saati, oyun saati değil: oyun ne kadar uzarsa uzasın, her hamle için 90 saniye.",
+          caption: "Artışlı bir oyun saati: her oyuncuya 10 dakika, her hamleden sonra 5 saniye daha. Saatler iki oyuncu da ilk hamlesini yaptıktan sonra başlar.",
         },
         {
           type: "p",
-          text: "Şu an müsait bir arkadaşın yok mu? **Hızlı eşleşme** seni satranç oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine kurbağa Hops oturur. Gerçek kişilere karşı kazandığın oyunlar, tahtanın altındaki sıralamanın **Çevrimiçi** sekmesine yazılır.",
+          text: "Şu an müsait bir arkadaşın yok mu? **Hızlı eşleşme** seni satranç oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine kurbağa Hops oturur ve beraberlik tekliflerini kendisi yanıtlar. Gerçek kişilere karşı kazandığın oyunlar, tahtanın altındaki sıralamanın **Çevrimiçi** sekmesine yazılır.",
         },
         {
           type: "tip",
-          text: "Aynı masada mı oturuyorsunuz? Bunun yerine **2 oyuncu**'yu seçin: tek ekranda tek tahtayı paylaşırsınız ve süre olmaz.",
+          text: "Aynı masada mı oturuyorsunuz? Bunun yerine **2 oyuncu**'yu seçin: tek ekranda tek tahtayı paylaşırsınız; saat isteğe bağlıdır (oyuncu çubuğundaki saat düğmesine dokunun).",
         },
       ],
     },
@@ -101,8 +102,8 @@ const article: TranslatedArticle = {
       "Hayır. GameLake her oyuncuya otomatik olarak bir misafir adı verir. İlerlemeni başka bir cihazda sürdürmek istersen sonradan hesap açabilirsin.",
     ],
     [
-      "Her hamle için ne kadar sürem var?",
-      "Her hamle için 90 saniye. Süre biterse oyunu rakip kazanır.",
+      "Ne kadar sürem var?",
+      "Her oyuncuya 10 dakika, her hamleden sonra 5 saniye daha (10 + 5). Saatler iki oyuncu da ilk hamlesini yaptıktan sonra başlar; senin süren biterse oyunu rakip kazanır.",
     ],
     [
       "Beyazla kim oynar?",
@@ -110,7 +111,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Online oyunda hamle geri alınır mı?",
-      "Hayır. Geri al yalnızca Hops'a karşı Kolay ve Orta seviyede kullanılabilir. Bir insana karşı her hamle sayılır.",
+      "Hayır. Geri al yalnızca Hops'a karşı Kolay ve Orta seviyede kullanılabilir. Bir insana karşı her hamle sayılır, ama beraberlik teklif edebilir ya da oyunu terk edebilirsin.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

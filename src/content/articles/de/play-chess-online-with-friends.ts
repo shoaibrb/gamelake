@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Schach online gegen Freunde spielen, ohne Anmeldung",
   seoTitle: "Schach online gegen Freunde, ohne Anmeldung | GameLake",
   description:
-    "Schach online gegen Freunde spielen, kostenlos und ohne Anmeldung: Link schicken, 90 Sekunden Bedenkzeit pro Zug, Farbwechsel jede Partie. Kein Download.",
+    "Schach online gegen Freunde spielen, kostenlos und ohne Anmeldung: Link schicken, Bedenkzeit 10 + 5, Farbwechsel jede Partie. Kein Download.",
   published: "2026-11-04",
-  updated: "2026-11-04",
+  updated: "2026-11-05",
   answer:
-    "Um Schach online gegen einen Freund zu spielen, öffne [Schach](/de/spiele/schach/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen** und schick ihm den Link. Die Partie beginnt, sobald er ihn öffnet. Für jeden Zug habt ihr **90 Sekunden**, die Farben wechseln jede Partie, und alle Regeln (Rochade, en passant, Umwandlung) werden für euch geprüft. Das ist kostenlos, und keiner von euch braucht ein Konto.",
+    "Um Schach online gegen einen Freund zu spielen, öffne [Schach](/de/spiele/schach/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen** und schick ihm den Link. Die Partie beginnt, sobald er ihn öffnet. Jeder hat **10 Minuten** auf der Uhr und bekommt nach jedem Zug 5 Sekunden dazu, die Farben wechseln jede Partie, und alle Regeln (Rochade, en passant, Umwandlung) werden für euch geprüft. Du kannst auch Remis anbieten oder aufgeben. Das ist kostenlos, und keiner von euch braucht ein Konto.",
   sections: [
     {
       heading: "Freund einladen, Schritt für Schritt",
@@ -42,23 +42,24 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Schach online"],
           rows: [
-            ["Bedenkzeit pro Zug", "90 Sekunden"],
+            ["Bedenkzeit", "10 Minuten pro Spieler, plus 5 Sekunden pro Zug (10 + 5)"],
             ["Zeit abgelaufen", "Die Partie geht an den anderen"],
             ["Farben", "Wechseln jede Partie, damit Revanchen fair bleiben"],
             ["Regeln", "Alle Regeln: Rochade, en passant, Umwandlung, Patt"],
             ["Remis", "Patt, dreifache Stellungswiederholung, 50-Züge-Regel, zu wenig Material zum Mattsetzen"],
+            ["Remis anbieten / Aufgeben", "Der Gegner nimmt das Remis an oder lehnt ab; zum Aufgeben zweimal tippen"],
             ["Verbindung weg", "30 Sekunden, um zurückzukommen"],
-            ["Nach der Partie", "Beide tippen auf Revanche; der Tisch zählt den Spielstand mit"],
+            ["Nach der Partie", "Beide tippen auf Revanche; der Tisch zählt den Spielstand mit. Die Partieanalyse bewertet jeden Zug"],
           ],
-          caption: "Die Uhr läuft pro Zug, nicht für die ganze Partie: 90 Sekunden für jeden Zug, egal wie lange die Partie dauert.",
+          caption: "Die Uhr läuft für die ganze Partie, mit Zeitbonus: 10 Minuten pro Spieler und 5 Sekunden mehr nach jedem Zug. Die Uhren starten, wenn beide ihren ersten Zug gemacht haben.",
         },
         {
           type: "p",
-          text: "Gerade kein Freund frei? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Schach sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops, der Frosch, hin. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Brett.",
+          text: "Gerade kein Freund frei? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Schach sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops, der Frosch, hin und beantwortet Remisangebote selbst. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Brett.",
         },
         {
           type: "tip",
-          text: "Sitzt ihr am selben Tisch? Wähle stattdessen **2 Spieler**: Ihr teilt euch ein Brett auf einem Bildschirm, ganz ohne Uhr.",
+          text: "Sitzt ihr am selben Tisch? Wähle stattdessen **2 Spieler**: Ihr teilt euch ein Brett auf einem Bildschirm, und die Uhr ist freiwillig (tippe auf die Uhr-Taste in deiner Spielerleiste).",
         },
       ],
     },
@@ -102,7 +103,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie viel Bedenkzeit habe ich?",
-      "90 Sekunden pro Zug. Ist die Zeit um, geht die Partie an den anderen.",
+      "10 Minuten pro Spieler, plus 5 Sekunden nach jedem Zug (10 + 5). Die Uhren starten, wenn beide ihren ersten Zug gemacht haben; läuft deine ab, geht die Partie an den anderen.",
     ],
     [
       "Wer spielt Weiß?",
@@ -110,7 +111,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich online einen Zug zurücknehmen?",
-      "Nein. Rückgängig gibt es nur gegen Hops auf Leicht und Mittel. Gegen einen Menschen zählt jeder Zug.",
+      "Nein. Rückgängig gibt es nur gegen Hops auf Leicht und Mittel. Gegen einen Menschen zählt jeder Zug, aber du kannst Remis anbieten oder aufgeben.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

@@ -501,7 +501,7 @@ const es: GuideSet = {
       intro:
         "Juega al ajedrez online gratis contra Hops en tres niveles de fuerza, o contra un amigo en la misma pantalla. Con todas las reglas, incluidos el enroque, la captura al paso y la coronación. También puedes jugar al ajedrez online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Juegas con blancas y mueves primero. Toca una pieza para ver sus movimientos legales y luego toca una casilla resaltada para moverla.",
+        "Juegas con blancas y mueves primero. Toca una pieza para ver sus movimientos legales y luego toca una casilla resaltada, o arrastra la pieza.",
         "Cada pieza se mueve a su manera: los peones hacia delante, el caballo en L, el alfil en diagonal, la torre en línea recta, la dama en cualquier dirección y el rey de una en una casilla.",
         "Para ganar, da jaque al rey rival sin que tenga escapatoria (jaque mate).",
         "La partida es tablas por rey ahogado, triple repetición, la regla de los 50 movimientos o material insuficiente para dar mate.",
@@ -512,11 +512,12 @@ const es: GuideSet = {
         "Enroca en las diez primeras jugadas para tener el rey a salvo.",
         "Antes de cada movimiento, pregúntate qué amenaza la última jugada de tu rival.",
         "En la apertura, no muevas dos veces la misma pieza sin un buen motivo.",
-        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra. Los colores se alternan en cada partida y cada jugada tiene un reloj de 90 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
+        "Al terminar, toca Revisar partida: Hops califica cada jugada, de Mejor a Error grave, muestra la precisión de cada lado y dibuja con una flecha una jugada mejor.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra. Los colores se alternan en cada partida y cada jugador tiene un reloj de 10 minutos que suma 5 segundos por jugada. Puedes ofrecer tablas o rendirte. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
       ],
       faq: [
         ["¿Puedo jugar al ajedrez contra la computadora?", "Sí. Hops juega en Fácil, Medio y Difícil. En Difícil calcula más profundo y no te deja deshacer jugadas."],
-        ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores y el tablero se comparte en una misma pantalla."],
+        ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores y el tablero se comparte en una misma pantalla. Antes de la primera jugada puedes tocar el botón del reloj para añadir uno (3 + 2, 5 o 10 minutos)."],
         ["¿Este juego de ajedrez es gratis?", "Sí. Se juega gratis en el navegador, sin descargas y sin cuenta."],
         ["¿Puedo jugar al ajedrez online con un amigo?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],

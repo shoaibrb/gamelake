@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Cómo jugar ajedrez online con amigos",
   seoTitle: "Cómo jugar al ajedrez online con un amigo | GameLake",
   description:
-    "Juega ajedrez online con un amigo gratis: envíale un enlace, juega con 90 segundos por jugada y cambien de color en cada partida. Sin cuenta ni descargas.",
+    "Juega ajedrez online con un amigo gratis: envíale un enlace, juega con un reloj de 10 + 5 y cambien de color en cada partida. Sin cuenta ni descargas.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-05",
   answer:
-    "Para jugar ajedrez online con un amigo, abre el [Ajedrez](/es/juegos/ajedrez/) de GameLake, toca **En línea**, elige **Jugar con un amigo** y envíale el enlace. La partida empieza en cuanto lo abre. Cada jugada tiene un reloj de **90 segundos**, los colores se alternan en cada partida y el juego revisa todas las reglas (enroque, captura al paso, coronación). Es gratis y nadie necesita crear una cuenta.",
+    "Para jugar ajedrez online con un amigo, abre el [Ajedrez](/es/juegos/ajedrez/) de GameLake, toca **En línea**, elige **Jugar con un amigo** y envíale el enlace. La partida empieza en cuanto lo abre. Cada jugador tiene un reloj de **10 minutos** que suma 5 segundos con cada jugada, los colores se alternan en cada partida y el juego revisa todas las reglas (enroque, captura al paso, coronación). También puedes ofrecer tablas o rendirte. Es gratis y nadie necesita crear una cuenta.",
   sections: [
     {
       heading: "Invita a un amigo, paso a paso",
@@ -42,23 +42,24 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Ajedrez online"],
           rows: [
-            ["Tiempo por jugada", "90 segundos"],
+            ["Reloj", "10 minutos cada uno, más 5 segundos por jugada (10 + 5)"],
             ["Si se acaba el tiempo", "La partida es para el otro jugador"],
             ["Colores", "Se alternan en cada partida, para que la revancha sea justa"],
             ["Reglas", "Completas: enroque, captura al paso, coronación, ahogado"],
             ["Tablas", "Ahogado, triple repetición, regla de las 50 jugadas, material insuficiente"],
+            ["Ofrecer tablas / Rendirse", "El rival acepta o rechaza las tablas; para rendirte, toca dos veces"],
             ["Si se cae la conexión", "30 segundos para volver"],
-            ["Después de la partida", "Los dos tocan Revancha; la mesa lleva el marcador"],
+            ["Después de la partida", "Los dos tocan Revancha; la mesa lleva el marcador. Revisar partida califica cada jugada"],
           ],
-          caption: "Es un reloj por jugada, no por partida: 90 segundos en cada jugada, dure lo que dure la partida.",
+          caption: "Es un reloj por partida con incremento: 10 minutos para cada uno y 5 segundos más tras cada jugada. Los relojes arrancan después de la primera jugada de cada jugador.",
         },
         {
           type: "p",
-          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hops, la rana, ocupa el asiento. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
+          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hops, la rana, ocupa el asiento y responde él mismo a las ofertas de tablas. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
         },
         {
           type: "tip",
-          text: "¿Están en la misma mesa? Elige **2 jugadores**: comparten un tablero en una sola pantalla, sin reloj.",
+          text: "¿Están en la misma mesa? Elige **2 jugadores**: comparten un tablero en una sola pantalla, y el reloj es opcional (toca el botón del reloj en tu barra de jugador).",
         },
       ],
     },
@@ -101,8 +102,8 @@ const article: TranslatedArticle = {
       "No. GameLake da a cada jugador un nombre de invitado automáticamente. Puedes crear una cuenta más tarde si quieres guardar tu progreso en otro dispositivo.",
     ],
     [
-      "¿Cuánto tiempo tengo por jugada?",
-      "90 segundos por jugada. Si el reloj llega a cero, la partida es para el otro jugador.",
+      "¿Cuánto tiempo tengo?",
+      "10 minutos cada uno, más 5 segundos tras cada jugada (10 + 5). Los relojes arrancan después de la primera jugada de cada uno; si el tuyo llega a cero, la partida es para el otro jugador.",
     ],
     [
       "¿Quién juega con blancas?",
@@ -110,7 +111,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Puedo deshacer una jugada online?",
-      "No. Deshacer solo existe contra Hops en Fácil y Medio. Contra una persona, cada jugada cuenta.",
+      "No. Deshacer solo existe contra Hops en Fácil y Medio. Contra una persona, cada jugada cuenta, pero puedes ofrecer tablas o rendirte.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],

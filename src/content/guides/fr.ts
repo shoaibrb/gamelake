@@ -501,7 +501,7 @@ const fr: GuideSet = {
       intro:
         "Jouez aux échecs gratuitement en ligne contre Hops, avec trois niveaux de force, ou contre un ami sur le même écran. Toutes les règles sont respectées, y compris le roque, la prise en passant et la promotion. Vous pouvez aussi jouer aux échecs en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous jouez les blancs et commencez la partie. Touchez une pièce pour voir ses coups possibles, puis une case en surbrillance pour la déplacer.",
+        "Vous jouez les blancs et commencez la partie. Touchez une pièce pour voir ses coups possibles, puis une case en surbrillance, ou faites-la glisser.",
         "Chaque pièce a son propre déplacement : le pion avance, le cavalier se déplace en L, le fou en diagonale, la tour en ligne droite, la dame dans toutes les directions et le roi d'une case.",
         "Mettez le roi adverse en échec sans aucune issue (échec et mat) pour gagner.",
         "La partie est nulle en cas de pat, de triple répétition, de règle des 50 coups ou de matériel insuffisant pour mater.",
@@ -512,11 +512,12 @@ const fr: GuideSet = {
         "Roquez dans les dix premiers coups pour mettre votre roi à l'abri.",
         "Avant chaque coup, demandez-vous ce que menace le dernier coup de votre adversaire.",
         "En ouverture, ne jouez pas deux fois la même pièce sans bonne raison.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque coup a un chrono de 90 secondes. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
+        "Après une partie, touchez Analyse de la partie : Hops note chaque coup, de Meilleur à Gaffe, affiche la précision de chaque camp et dessine un meilleur coup avec une flèche.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque joueur a une pendule de 10 minutes qui gagne 5 secondes par coup. Vous pouvez proposer nulle ou abandonner. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["Peut-on jouer aux échecs contre l'ordinateur ?", "Oui. Hops joue en Facile, Moyen et Difficile. En Difficile, il calcule plus loin et vous ne pouvez pas annuler vos coups."],
-        ["Peut-on jouer à deux sur un seul appareil ?", "Oui. Choisissez 2 joueurs et partagez l'échiquier sur le même écran."],
+        ["Peut-on jouer à deux sur un seul appareil ?", "Oui. Choisissez 2 joueurs et partagez l'échiquier sur le même écran. Avant le premier coup, touchez le bouton de la pendule pour en ajouter une (3 + 2, 5 ou 10 minutes)."],
         ["Ce jeu d'échecs est-il gratuit ?", "Oui. Il est gratuit dans votre navigateur, sans téléchargement ni compte."],
         ["Peut-on jouer aux échecs en ligne avec un ami ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],

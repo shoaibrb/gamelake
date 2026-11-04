@@ -501,7 +501,7 @@ const de: GuideSet = {
       intro:
         "Schach kostenlos online spielen, gegen Hops in drei Spielstärken oder gegen einen Freund am selben Bildschirm. Mit allen Regeln, inklusive Rochade, en passant und Bauernumwandlung. Schach kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du spielst Weiß und hast den ersten Zug. Tippe eine Figur an, um ihre erlaubten Züge zu sehen, und dann ein markiertes Feld, um zu ziehen.",
+        "Du spielst Weiß und hast den ersten Zug. Tippe eine Figur an, um ihre erlaubten Züge zu sehen, und dann ein markiertes Feld, oder ziehe die Figur einfach.",
         "Jede Figur zieht auf ihre eigene Art: Bauern nach vorn, Springer im L, Läufer diagonal, Türme gerade, die Dame in jede Richtung und der König ein Feld weit.",
         "Setz den gegnerischen König so Schach, dass er nicht mehr entkommen kann (Schachmatt), um zu gewinnen.",
         "Unentschieden endet die Partie durch Patt, dreifache Stellungswiederholung, die 50-Züge-Regel oder zu wenig Material zum Mattsetzen.",
@@ -512,11 +512,12 @@ const de: GuideSet = {
         "Rochiere in den ersten zehn Zügen, damit dein König in Sicherheit ist.",
         "Frag dich vor jedem Zug, was der letzte Zug deines Gegners droht.",
         "Zieh in der Eröffnung nicht ohne guten Grund zweimal mit derselben Figur.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und für jeden Zug hast du 90 Sekunden. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
+        "Tippe nach der Partie auf Partieanalyse: Hops bewertet jeden Zug von Bester bis Patzer, zeigt die Genauigkeit beider Seiten und zeichnet einen besseren Zug als Pfeil ein.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und jeder hat 10 Minuten auf der Uhr plus 5 Sekunden pro Zug. Du kannst Remis anbieten oder aufgeben. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Kann ich Schach gegen den Computer spielen?", "Ja. Hops spielt auf Leicht, Mittel und Schwer. Auf Schwer rechnet Hops tiefer, und Züge lassen sich nicht rückgängig machen."],
-        ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler, dann teilt ihr euch das Brett auf einem Bildschirm."],
+        ["Können zwei Personen an einem Gerät spielen?", "Ja. Wähle 2 Spieler, dann teilt ihr euch das Brett auf einem Bildschirm. Vor dem ersten Zug könnt ihr über die Uhr-Taste eine Bedenkzeit wählen (3 + 2, 5 oder 10 Minuten)."],
         ["Ist dieses Schachspiel kostenlos?", "Ja. Du spielst kostenlos im Browser, ohne Download und ohne Konto."],
         ["Kann ich Schach online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],

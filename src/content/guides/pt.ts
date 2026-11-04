@@ -501,7 +501,7 @@ const pt: GuideSet = {
       intro:
         "Jogue xadrez online grátis contra o Hops em três níveis de força, ou contra um amigo na mesma tela. Com todas as regras, incluindo roque, en passant e promoção. Você também pode jogar xadrez online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você joga de brancas e começa. Toque numa peça para ver os lances possíveis e depois numa casa destacada para mover.",
+        "Você joga de brancas e começa. Toque numa peça para ver os lances possíveis e depois numa casa destacada, ou arraste a peça.",
         "Cada peça se move do seu jeito: o peão anda para a frente, o cavalo em L, o bispo na diagonal, a torre em linha reta, a dama em qualquer direção e o rei uma casa.",
         "Dê xeque no rei adversário sem deixar saída (xeque-mate) para vencer.",
         "A partida termina empatada por afogamento, repetição tripla, regra dos 50 lances ou material insuficiente para dar mate.",
@@ -512,11 +512,12 @@ const pt: GuideSet = {
         "Faça o roque nos primeiros dez lances para deixar o rei protegido.",
         "Antes de cada lance, pergunte a si mesmo o que o último lance do adversário está ameaçando.",
         "Na abertura, não mexa a mesma peça duas vezes sem um bom motivo.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada lance tem um relógio de 90 segundos. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
+        "No fim da partida, toque em Revisar partida: o Hops avalia cada lance, de Melhor a Erro grave, mostra a precisão de cada lado e desenha com uma seta um lance melhor.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada jogador tem um relógio de 10 minutos que ganha 5 segundos por lance. Dá para propor empate ou desistir. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Dá para jogar xadrez contra o computador?", "Sim. O Hops joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],
-        ["Duas pessoas podem jogar no mesmo aparelho?", "Sim. Escolha 2 jogadores e o tabuleiro é compartilhado na mesma tela."],
+        ["Duas pessoas podem jogar no mesmo aparelho?", "Sim. Escolha 2 jogadores e o tabuleiro é compartilhado na mesma tela. Antes do primeiro lance, toque no botão do relógio para jogar com tempo (3 + 2, 5 ou 10 minutos)."],
         ["Este jogo de xadrez é grátis?", "Sim. É grátis no navegador, sem baixar nada e sem criar conta."],
         ["Dá para jogar xadrez online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],

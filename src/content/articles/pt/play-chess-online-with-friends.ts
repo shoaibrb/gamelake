@@ -8,11 +8,11 @@ const article: TranslatedArticle = {
   title: "Como jogar xadrez online com amigos",
   seoTitle: "Como jogar xadrez online com um amigo | GameLake",
   description:
-    "Jogue xadrez online com um amigo de graça: mande um link, jogue com 90 segundos por lance e troque de cor a cada partida. Sem cadastro e sem download.",
+    "Jogue xadrez online com um amigo de graça: mande um link, jogue com relógio de 10 + 5 e troque de cor a cada partida. Sem cadastro e sem download.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-05",
   answer:
-    "Para jogar xadrez online com um amigo, abra o [Xadrez](/pt/jogos/xadrez/) no GameLake, toque em **Online**, escolha **Jogar com um amigo** e mande o link. A partida começa assim que ele abrir. Cada lance tem um relógio de **90 segundos**, as cores se alternam a cada partida e todas as regras (roque, en passant, promoção) são conferidas pelo jogo. É grátis e ninguém precisa criar conta.",
+    "Para jogar xadrez online com um amigo, abra o [Xadrez](/pt/jogos/xadrez/) no GameLake, toque em **Online**, escolha **Jogar com um amigo** e mande o link. A partida começa assim que ele abrir. Cada jogador tem um relógio de **10 minutos** que ganha 5 segundos a cada lance, as cores se alternam a cada partida e todas as regras (roque, en passant, promoção) são conferidas pelo jogo. Você também pode propor empate ou desistir. É grátis e ninguém precisa criar conta.",
   sections: [
     {
       heading: "Convide um amigo, passo a passo",
@@ -42,23 +42,24 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["", "Xadrez online"],
           rows: [
-            ["Tempo por lance", "90 segundos"],
+            ["Relógio", "10 minutos para cada um, mais 5 segundos por lance (10 + 5)"],
             ["Se o tempo acabar", "A partida vai para o outro jogador"],
             ["Cores", "Alternam a cada partida, para a revanche ser justa"],
             ["Regras", "Completas: roque, en passant, promoção, afogamento"],
             ["Empates", "Afogamento, repetição tripla, regra dos 50 lances, material insuficiente"],
+            ["Propor empate / Desistir", "O adversário aceita ou recusa o empate; para desistir, toque duas vezes"],
             ["Se cair a conexão", "30 segundos para voltar"],
-            ["Depois da partida", "Os dois tocam em Revanche; a mesa guarda o placar"],
+            ["Depois da partida", "Os dois tocam em Revanche; a mesa guarda o placar. Revisar partida avalia cada lance"],
           ],
-          caption: "É um relógio por lance, não pela partida inteira: 90 segundos a cada lance, por mais longa que seja a partida.",
+          caption: "É um relógio para a partida inteira, com acréscimo: 10 minutos para cada um e mais 5 segundos depois de cada lance. Os relógios começam depois do primeiro lance de cada jogador.",
         },
         {
           type: "p",
-          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o sapo Hops senta no lugar. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
+          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o sapo Hops senta no lugar e responde sozinho às propostas de empate. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
         },
         {
           type: "tip",
-          text: "Estão na mesma mesa? Escolha **2 jogadores**: vocês dividem um tabuleiro na mesma tela, sem relógio.",
+          text: "Estão na mesma mesa? Escolha **2 jogadores**: vocês dividem um tabuleiro na mesma tela, e o relógio é opcional (toque no botão do relógio na sua barra de jogador).",
         },
       ],
     },
@@ -101,8 +102,8 @@ const article: TranslatedArticle = {
       "Não. O GameLake dá um nome de convidado para cada jogador automaticamente. Você pode criar uma conta depois para guardar o progresso em outro aparelho.",
     ],
     [
-      "Quanto tempo tenho para cada lance?",
-      "90 segundos por lance. Se o relógio zerar, a partida vai para o outro jogador.",
+      "Quanto tempo eu tenho?",
+      "10 minutos para cada um, mais 5 segundos depois de cada lance (10 + 5). Os relógios começam depois do primeiro lance de cada jogador; se o seu zerar, a partida vai para o outro jogador.",
     ],
     [
       "Quem joga de brancas?",
@@ -110,7 +111,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para desfazer um lance online?",
-      "Não. Desfazer só existe contra o Hops no Fácil e no Médio. Contra uma pessoa, todo lance vale.",
+      "Não. Desfazer só existe contra o Hops no Fácil e no Médio. Contra uma pessoa, todo lance vale, mas você pode propor empate ou desistir.",
     ],
   ],
   related: ["how-chess-pieces-move", "how-to-set-up-a-chess-board", "how-to-win-chess-in-4-moves"],
