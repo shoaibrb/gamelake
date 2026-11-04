@@ -1075,6 +1075,37 @@ const de: GuideSet = {
         ["Was ist das Tagesblatt?", "Jeden Tag bekommen alle dieselben Karten für eine Runde Batak mit Reizen. Par ist, was Hops auf deinem Platz schafft; erreiche mindestens so viel, um Par zu schlagen."],
       ],
     },
+    farkle: {
+      intro:
+        "Spiel Farkle kostenlos online, das klassische Würfelspiel mit Nervenkitzel, das bei uns als Zehntausend bekannt ist. Wirf sechs Würfel, leg die punktenden beiseite und entscheide: weiterwürfeln für mehr Punkte oder sichern, bevor ein Farkle deinen ganzen Zug zunichtemacht. Würfle mit Hops, dem Frosch, und seinen Teichfreunden um die Wette bis 10.000, reicht das Handy unter 2 bis 4 Spielern weiter oder spiel Farkle online mit Freunden.",
+      howTo: [
+        "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzureichen. Wähle die Spielerzahl und tippe auf Los.",
+        "Tippe auf Würfeln, um sechs Würfel zu werfen, und tippe die punktenden Würfel an, um sie beiseitezulegen: jede 1 zählt 100, jede 5 zählt 50 und ein Drilling die Augenzahl × 100 (drei 1er zählen 1.000). Tippst du einen Würfel eines Drillings an, werden alle drei gewählt.",
+        "Größere Kombinationen bringen mehr: vier, fünf oder sechs gleiche zählen 1.000, 2.000 oder 3.000; eine Straße 1–6, drei Paare oder ein Vierling mit Paar 1.500; zwei Drillinge 2.500. Tippe auf ? in der Würfelschale für die ganze Liste.",
+        "Dann tippst du auf Würfeln, um die restlichen Würfel zu werfen, oder auf Sichern, um die Punkte des Zugs zu deinem Stand zu addieren. Ein Wurf ohne punktenden Würfel ist ein Farkle, und der ganze Zug ist weg. Punkten alle sechs Würfel, hast du heiße Würfel: wirf alle sechs nochmal.",
+        "Wer zuerst 10.000 erreicht, setzt die Marke, und alle anderen haben einen letzten Zug, um sie zu überbieten; die höchste Punktzahl gewinnt. In der täglichen Herausforderung bekommen alle dieselben Würfel: hol in 5 Zügen so viel wie möglich und schlag Hops.",
+      ],
+      tips: [
+        "Mit 6 oder 5 Würfeln würfelst du weiter: ein Farkle kommt nur in etwa 2 % oder 8 % der Würfe. Mit 2 Würfeln sind es 44 %, mit 1 Würfel 67 %, also sichere, außer der Zug ist noch klein.",
+        "Du musst nicht jeden punktenden Würfel beiseitelegen. Mit einer 1 und einer 5 lässt dir die 1 allein fünf Würfel statt vier: das ist sicherer und bringt im Schnitt mehr.",
+        "Gegen Ende hinten? Geh mehr Risiko. Weit vorn? Sichere kleinere Züge und lass die anderen hinterherjagen.",
+        "In der letzten Runde musst du den Führenden überholen, also würfle weiter, bis du vorbei bist: weniger zu sichern ist so gut wie verloren.",
+        "Schalte Zeig's mir ein, und Hops sagt dir, welche Würfel du beiseitelegen und ob du würfeln oder sichern solltest, samt Farkle-Risiko.",
+        "Lieber mit der Hausregel, dass die ersten gesicherten Punkte mindestens 500 sein müssen? Schalte 500 zum Einstieg ein, bevor du auf Los tippst.",
+        "Um online mit Freunden zu spielen, öffne Online, wähle Mit Freund spielen, nimm 2, 3 oder 4 Spieler und schick den Link. Hops kann freie Plätze übernehmen. Der Tisch würfelt für alle, niemand kann schummeln, und jeder Zug hat eine 30-Sekunden-Uhr.",
+      ],
+      faq: [
+        ["Wie spielt man Farkle?", "Wirf sechs Würfel und leg mindestens einen punktenden Würfel beiseite. Dann würfelst du den Rest, um deinen Zug zu vergrößern, oder sicherst die Punkte. Hat ein Wurf nichts, was punktet, ist das ein Farkle und die Punkte des Zugs sind weg. Wer zuerst 10.000 hat, löst eine letzte Runde aus, und die höchste Punktzahl gewinnt."],
+        ["Was zählt bei Farkle?", "Jede 1 zählt 100 und jede 5 zählt 50. Ein Drilling zählt die Augenzahl × 100, nur drei 1er zählen 1.000. Vier, fünf und sechs gleiche zählen 1.000, 2.000 und 3.000. Eine Straße 1–6, drei Paare oder ein Vierling mit Paar zählen 1.500, zwei Drillinge 2.500. Punktende Würfel müssen aus demselben Wurf stammen."],
+        ["Was ist ein Farkle?", "Ein Wurf, in dem kein Würfel punktet: keine 1, keine 5, kein Drilling und keine Kombination aus sechs Würfeln. Dein Zug endet sofort, und alle Punkte, die du in diesem Zug beiseitegelegt hast, sind verloren."],
+        ["Was sind heiße Würfel?", "Hast du in einem Zug alle sechs Würfel als punktende Würfel beiseitegelegt, nimmst du sie alle wieder und wirfst sechs neue, ohne die gesammelten Punkte zu verlieren. Du kannst weitermachen, solange du keinen Farkle wirfst."],
+        ["Wie wahrscheinlich ist ein Farkle?", "Das hängt davon ab, wie viele Würfel du wirfst: etwa 2,3 % mit 6 Würfeln, 7,7 % mit 5, 15,7 % mit 4, 27,8 % mit 3, 44,4 % mit 2 und 66,7 % mit 1."],
+        ["Ist Farkle dasselbe wie Zehntausend?", "Ja, das sind Namen derselben Familie von Würfelspielen, und die Wertung unterscheidet sich von Tisch zu Tisch ein wenig. GameLake nutzt die gängigste moderne Wertung: Wer zuerst 10.000 hat, gewinnt nach einer letzten Runde."],
+        ["Wie gut spielt Hops?", "Auf Leicht spielt er nach Gefühl und sichert bei groben Grenzen. Auf Mittel legt er jeden punktenden Würfel beiseite und sichert, wenn die durchschnittlichen Punkte es nahelegen. Auf Schwer spielt er auf Sieg: Manchmal behält er weniger Würfel, um mehr zu werfen, und wann er sichert, hängt von den übrigen Würfeln und allen Punkteständen ab."],
+        ["Kann ich Farkle online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, nimm 2 bis 4 Spieler und schick den Link. Deine Freunde tippen darauf und spielen von jedem Handy oder Computer mit, ohne App und ohne Konto. Schnelles Spiel findet dir stattdessen einen Gegner."],
+        ["Ist Farkle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
+      ],
+    },
   },
 };
 

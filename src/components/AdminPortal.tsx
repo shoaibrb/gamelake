@@ -1338,6 +1338,7 @@ const LOGO_SPOTS: Record<string, string> = {
   batak: "faintly in the middle of the table",
   pyramid: "faintly behind the pyramid",
   chinesecheckers: "faintly in the middle of the star",
+  farkle: "on the felt of the dice tray, under the dice",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

@@ -1590,6 +1590,46 @@ function chinesecheckers() {
   o += marble(from, 0, 11.5, 7);
   return o;
 }
+/* ---------- Farkle: Hops peeking over a felt dice tray, a triple of 1s set aside, two dice still tumbling ---------- */
+/** A chunky die as a little cube: front face, top and right side in perspective, glossy highlight. */
+function cubeDie(x, y, s, front, top, right, rot = 0, glow = false) {
+  const dx = s * 0.3, dy = s * 0.26, PIP = { 1: [[.5, .5]], 2: [[.27, .27], [.73, .73]], 3: [[.27, .27], [.5, .5], [.73, .73]], 4: [[.27, .27], [.73, .27], [.27, .73], [.73, .73]], 5: [[.27, .27], [.73, .27], [.5, .5], [.27, .73], [.73, .73]], 6: [[.27, .25], [.73, .25], [.27, .5], [.73, .5], [.27, .75], [.73, .75]] };
+  const pips = (v, shade) => PIP[v].map(([u, w]) => `<circle cx="${u}" cy="${w}" r="${v === 1 ? 0.13 : 0.085}" fill="${v === 1 ? "#E0294F" : shade}"/>`).join("");
+  const face = (m, fill, v, shade) => `<g transform="matrix(${m.map(f).join(" ")})"><rect width="1" height="1" rx=".2" fill="${fill}"/>${pips(v, shade)}</g>`;
+  let o = `<g transform="rotate(${rot} ${x + s / 2} ${y + s / 2})">`;
+  if (glow) o += `<rect x="${x - 9}" y="${y - dy - 9}" width="${s + dx + 18}" height="${s + dy + 18}" rx="${s * 0.32}" fill="${LIME}" opacity=".55"/>`;
+  o += face([s, 0, -dx, dy, x + dx, y - dy], "#FFFFFF", top, "#3E5563");
+  o += face([dx, -dy, 0, s, x + s, y], "#CBBE9C", right, "#2A3F4A");
+  o += face([s, 0, 0, s, x, y], CREAM, front, INK);
+  o += `<path d="M${f(x + s * 0.18)} ${f(y + s * 0.1)} h${f(s * 0.3)}" stroke="#fff" stroke-width="${f(s * 0.06)}" stroke-linecap="round" opacity=".8"/>`;
+  return o + `</g>`;
+}
+function farkle() {
+  let o = sh(200, 352, 166, 15, 0.3);
+  // Hops peeking over the far rim
+  const hx = 200, hy = 96;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="40" ry="26" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="39" ry="25" fill="#6FC653"/>`;
+  for (const d of [-19, 19])
+    o += `<circle cx="${hx + d}" cy="${hy - 17}" r="13.5" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 17}" r="10" fill="#fff"/><circle cx="${hx + d + 3}" cy="${hy - 19}" r="4.6" fill="${INK}"/>`;
+  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="9" ry="6" fill="#2C6E2A"/>`;
+  // the wooden tray with its felt
+  o += `<rect x="30" y="128" width="340" height="212" rx="34" fill="#3B220F"/><rect x="30" y="120" width="340" height="212" rx="34" fill="#8A5A32"/>`;
+  o += `<rect x="46" y="136" width="308" height="180" rx="24" fill="#0E5A47"/><rect x="46" y="140" width="308" height="176" rx="24" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="200" rx="130" ry="50" fill="#2E9468" opacity=".35"/>`;
+  // a triple of 1s set aside, glowing lime
+  o += sh(130, 300, 92, 9, 0.35);
+  o += `<rect x="50" y="212" width="204" height="86" rx="22" fill="${LIME}" opacity=".5"/>`;
+  [[60, 236], [122, 236], [184, 236]].forEach(([x, y], i) => (o += cubeDie(x, y, 46, 1, [5, 3, 2][i], [4, 6, 3][i])));
+  // a 5 that just landed
+  o += sh(298, 300, 34, 7, 0.35) + cubeDie(270, 232, 52, 5, 1, 4, 8);
+  // two dice still tumbling through the air
+  o += `<path d="M330 92 Q300 140 282 170" stroke="#EEF6EE" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="2 12" opacity=".7"/>`;
+  o += `<path d="M120 70 Q150 120 168 160" stroke="#EEF6EE" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="2 12" opacity=".7"/>`;
+  o += sh(232, 222, 26, 5, 0.25) + cubeDie(250, 150, 50, 6, 2, 3, -24);
+  o += sh(168, 214, 22, 4, 0.22) + cubeDie(146, 150, 44, 4, 5, 1, 30);
+  return o;
+}
 
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
@@ -1611,6 +1651,7 @@ const COVERS = {
   belote,
   chinesecheckers,
   batak,
+  farkle,
 };
 
 const q = new URLSearchParams(location.search);

@@ -41,7 +41,8 @@ export type GameArt =
   | "belote"
   | "pyramid"
   | "chinesecheckers"
-  | "batak";
+  | "batak"
+  | "farkle";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -67,6 +68,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "belote",
   "chinesecheckers",
   "batak",
+  "farkle",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -781,6 +783,22 @@ export const games: Game[] = [
       tr: "İhaleyi al, kozu seç, sözünü tut.",
       fr: "Remportez l'enchère, choisissez l'atout et faites vos plis.",
       de: "Gewinne das Reizen, bestimme Trumpf und hol deine Stiche.",
+    },
+  },
+  {
+    id: "farkle",
+    art: "farkle",
+    category: "board",
+    daily: true,
+    name: { en: "Farkle", es: "Farkle", pt: "Farkle", tr: "Farkle", fr: "Farkle", de: "Farkle" },
+    slug: { en: "farkle", es: "farkle", pt: "farkle", tr: "farkle", fr: "farkle", de: "farkle" },
+    blurb: {
+      en: "Roll six dice, push your luck and race Hops to 10,000.",
+      es: "Tira seis dados, arriésgate y gana a Hops la carrera a 10.000.",
+      pt: "Jogue seis dados, arrisque e chegue a 10.000 antes do Hops.",
+      tr: "Altı zar at, şansını zorla, 10.000'e Hops'tan önce ulaş.",
+      fr: "Lancez six dés, tentez votre chance et filez vers 10 000.",
+      de: "Sechs Würfel, volles Risiko: Schlag Hops im Rennen auf 10.000.",
     },
   },
 ];

@@ -1075,6 +1075,37 @@ const pt: GuideSet = {
         ["O que é a mão do dia?", "Todo dia todos recebem as mesmas cartas para uma mão de Batak com leilão. O par é o que o Hops marca jogando no seu lugar; marque pelo menos isso para superá-lo."],
       ],
     },
+    farkle: {
+      intro:
+        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops, o sapo, e os amigos da lagoa até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar o mesmo aparelho entre 2 e 4 jogadores. Escolha quantos vão jogar e toque em Começar.",
+        "Toque em Jogar para lançar seis dados e toque nos dados que pontuam para separá-los: cada 1 vale 100, cada 5 vale 50 e uma trinca vale a face × 100 (três 1 valem 1.000). Tocando um dado de uma trinca, os três são escolhidos.",
+        "Combinações maiores valem mais: quatro, cinco ou seis iguais valem 1.000, 2.000 ou 3.000; a sequência 1–6, três pares ou quatro iguais com um par valem 1.500; duas trincas valem 2.500. Toque em ? na bandeja para ver a lista completa.",
+        "Depois toque em Jogar para lançar os dados que sobraram, ou em Guardar para somar os pontos da vez ao seu placar. Se uma jogada não tem nenhum dado que pontua, é Farkle e você perde a vez inteira. Se os seis dados pontuarem, são dados quentes: jogue os seis de novo.",
+        "O primeiro a chegar a 10.000 define a meta e os outros têm uma última vez para passar; vence a maior pontuação. No Diário todos recebem os mesmos dados: faça o máximo de pontos em 5 vezes e vença o Hops.",
+      ],
+      tips: [
+        "Com 6 ou 5 dados, continue jogando: um Farkle só acontece em cerca de 2% ou 8% das jogadas. Com 2 dados são 44% e com 1 dado 67%, então guarde, a não ser que a vez ainda esteja pequena.",
+        "Você não precisa separar todos os dados que pontuam. Com um 1 e um 5, separar só o 1 deixa cinco dados para jogar em vez de quatro: é mais seguro e, em média, rende mais.",
+        "Atrás no fim do jogo? Arrisque mais. Muito na frente? Guarde vezes menores e deixe os outros correrem atrás.",
+        "Na rodada final você precisa passar o líder, então continue jogando até passar: guardar menos é o mesmo que perder.",
+        "Ative Me ensina e o Hops diz quais dados separar e se é melhor jogar ou guardar, com a chance de Farkle.",
+        "Prefere a regra da casa em que os primeiros pontos guardados precisam ser pelo menos 500? Ative 500 para entrar no placar antes de tocar em Começar.",
+        "Para jogar online com amigos, abra Online, escolha Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. O Hops pode ocupar os lugares vazios. A mesa joga os dados por todos, então ninguém consegue trapacear, e cada jogada tem um relógio de 30 segundos.",
+      ],
+      faq: [
+        ["Como se joga Farkle?", "Jogue seis dados e separe pelo menos um dado que pontua. Depois jogue o resto para aumentar a sua vez ou guarde os pontos. Se uma jogada não tem nada que pontua, é Farkle e você perde os pontos da vez. Quem chega primeiro a 10.000 abre uma última rodada, e vence a maior pontuação."],
+        ["O que pontua no Farkle?", "Cada 1 vale 100 e cada 5 vale 50. Uma trinca vale a face × 100, menos três 1, que valem 1.000. Quatro, cinco e seis iguais valem 1.000, 2.000 e 3.000. A sequência 1–6, três pares ou quatro iguais com um par valem 1.500, e duas trincas 2.500. Os dados que pontuam precisam sair na mesma jogada."],
+        ["O que é um Farkle?", "Uma jogada em que nenhum dado pontua: nenhum 1, nenhum 5, nenhuma trinca e nenhuma combinação de seis dados. A sua vez termina na hora e você perde todos os pontos separados naquela vez."],
+        ["O que são dados quentes?", "Quando, na mesma vez, você separou os seis dados como dados que pontuam, pega todos e joga seis de novo, mantendo os pontos que já somou. Dá para continuar enquanto não fizer Farkle."],
+        ["Qual a chance de fazer Farkle?", "Depende de quantos dados você joga: cerca de 2,3% com 6 dados, 7,7% com 5, 15,7% com 4, 27,8% com 3, 44,4% com 2 e 66,7% com 1."],
+        ["Farkle é o mesmo que Dez mil?", "Sim, são nomes da mesma família de jogos de dados, e a pontuação muda um pouco de mesa para mesa. O GameLake usa a pontuação moderna mais comum: vence quem chega primeiro a 10.000, depois de uma rodada final."],
+        ["O Hops joga bem?", "No Fácil ele joga no feeling e guarda com limites aproximados. No Médio separa todos os dados que pontuam e guarda quando a média de pontos manda. No Difícil joga para vencer: às vezes separa menos dados para jogar mais, e decide quando guardar pelos dados que sobraram e pelo placar de todos."],
+        ["Dá para jogar Farkle online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha de 2 a 4 jogadores e mande o link. Seus amigos tocam nele e entram de qualquer celular ou computador, sem app e sem cadastro. A Partida rápida encontra um adversário para você."],
+        ["Farkle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
+      ],
+    },
   },
 };
 

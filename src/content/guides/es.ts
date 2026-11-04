@@ -1076,6 +1076,37 @@ const es: GuideSet = {
         ["¿Qué es el reparto diario?", "Cada día todos reciben las mismas cartas para una mano de Batak con subasta. El par es lo que suma Hops jugando en tu sitio; llega a esa cifra para superarlo."],
       ],
     },
+    farkle: {
+      intro:
+        "Juega gratis a Farkle online, el clásico juego de dados en el que te la juegas, conocido en España y Latinoamérica como Diez mil. Tira seis dados, aparta los que puntúan y decide: vuelve a tirar para sumar más o guarda los puntos antes de que un Farkle te deje sin nada. Compite con Hops la rana y sus amigos de la charca hasta 10.000, pasa el móvil entre 2 y 4 jugadores o juega a Farkle online con amigos.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo entre 2 y 4 jugadores. Elige cuántos jugáis y pulsa Empezar.",
+        "Pulsa Tirar para lanzar seis dados y toca los que puntúan para apartarlos: cada 1 vale 100, cada 5 vale 50 y un trío vale la cara × 100 (tres 1 valen 1.000). Si tocas un dado de un trío, se eligen los tres.",
+        "Las combinaciones grandes valen más: cuatro, cinco o seis iguales valen 1.000, 2.000 o 3.000; la escalera 1–6, tres parejas o cuatro iguales con pareja, 1.500; dos tríos, 2.500. Toca ? en la bandeja para ver la lista completa.",
+        "Después pulsa Tirar para lanzar los dados que te quedan, o Guardar para sumar los puntos del turno a tu marcador. Si una tirada no tiene dados que puntúen es Farkle y pierdes todo el turno. Si puntúan los seis dados, tienes dados calientes: tira los seis otra vez.",
+        "El primero que llega a 10.000 marca el objetivo y los demás tienen un último turno para superarlo; gana la puntuación más alta. En el Diario todos tienen los mismos dados: suma todo lo que puedas en 5 turnos y gana a Hops.",
+      ],
+      tips: [
+        "Con 6 o 5 dados, sigue tirando: un Farkle solo sale alrededor del 2% o el 8% de las veces. Con 2 dados es el 44% y con 1 dado el 67%, así que guarda salvo que el turno sea todavía pequeño.",
+        "No tienes que apartar todos los dados que puntúan. Con un 1 y un 5, apartar solo el 1 te deja cinco dados para tirar en lugar de cuatro: es más seguro y de media suma más.",
+        "¿Vas por detrás al final? Arriésgate más. ¿Vas muy por delante? Guarda turnos más pequeños y que te persigan los demás.",
+        "En la ronda final tienes que superar al líder, así que sigue tirando hasta pasarle: guardar menos es lo mismo que perder.",
+        "Activa Enséñame y Hops te dice qué dados apartar y si tirar o guardar, con la probabilidad de Farkle.",
+        "¿Prefieres la regla de la casa en la que lo primero que guardes debe ser al menos 500? Activa 500 para entrar en el marcador antes de pulsar Empezar.",
+        "Para jugar online con amigos, abre En línea, elige Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Hops puede ocupar los asientos libres. La mesa tira los dados por todos, así que nadie puede hacer trampa, y cada jugada tiene un reloj de 30 segundos.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Farkle?", "Tira seis dados y aparta al menos un dado que puntúe. Luego tira el resto para sumar más en tu turno o guarda los puntos. Si una tirada no tiene nada que puntúe es Farkle y pierdes los puntos del turno. El primero en llegar a 10.000 abre una última ronda y gana la puntuación más alta."],
+        ["¿Qué puntúa en Farkle?", "Cada 1 vale 100 y cada 5 vale 50. Un trío vale la cara × 100, salvo tres 1, que valen 1.000. Cuatro, cinco y seis iguales valen 1.000, 2.000 y 3.000. La escalera 1–6, tres parejas o cuatro iguales con pareja valen 1.500, y dos tríos 2.500. Los dados que puntúan deben salir en la misma tirada."],
+        ["¿Qué es un Farkle?", "Una tirada en la que no puntúa ningún dado: ni un 1, ni un 5, ni un trío, ni una combinación de seis dados. Tu turno termina enseguida y pierdes todos los puntos que habías apartado en ese turno."],
+        ["¿Qué son los dados calientes?", "Cuando en un mismo turno has apartado los seis dados como dados que puntúan, los recoges todos y vuelves a tirar seis, sin perder los puntos que llevas. Puedes seguir mientras no hagas Farkle."],
+        ["¿Qué probabilidad hay de hacer Farkle?", "Depende de cuántos dados tires: alrededor del 2,3% con 6 dados, 7,7% con 5, 15,7% con 4, 27,8% con 3, 44,4% con 2 y 66,7% con 1."],
+        ["¿Farkle es lo mismo que Diez mil?", "Sí, son nombres de la misma familia de juegos de dados, y la puntuación cambia un poco de una mesa a otra. GameLake usa la puntuación moderna más habitual: gana quien llega antes a 10.000, tras una ronda final."],
+        ["¿Qué tan bien juega Hops?", "En Fácil juega a ojo y guarda con límites aproximados. En Medio aparta todos los dados que puntúan y guarda cuando los puntos medios lo aconsejan. En Difícil juega para ganar: a veces aparta menos dados para tirar más, y decide cuándo guardar según los dados que quedan y los marcadores de todos."],
+        ["¿Puedo jugar a Farkle online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, elige de 2 a 4 jugadores y envía el enlace. Tus amigos lo tocan y entran desde cualquier móvil u ordenador, sin app y sin cuenta. Partida rápida te busca un rival."],
+        ["¿Farkle es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si sales a mitad."],
+      ],
+    },
   },
 };
 

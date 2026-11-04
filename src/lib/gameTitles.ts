@@ -472,6 +472,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Batak kostenlos spielen, das türkische Stichspiel: reizen, Trumpf bestimmen und dein Gebot schaffen. Auch zu zweit, leicht bis schwer und Online-Tische.",
     },
   },
+  farkle: {
+    en: {
+      title: "Farkle: Play the Dice Game Free Online",
+      description: "Play Farkle free online: roll six dice, push your luck and race Hops to 10,000. Play friends on one phone or online, with a Daily and Teach me.",
+    },
+    es: {
+      title: "Farkle online gratis: el juego de dados Diez mil",
+      description: "Juega a Farkle (Diez mil) gratis: tira seis dados, arriésgate y llega a 10.000 contra Hops, con amigos en el mismo móvil u online. Sin descargas.",
+    },
+    pt: {
+      title: "Farkle online grátis: jogo de dados Dez mil",
+      description: "Jogue Farkle (Dez mil) grátis: lance seis dados, arrisque e chegue a 10.000 contra o Hops, com amigos no mesmo celular ou online. Sem download.",
+    },
+    tr: {
+      title: "Farkle oyna: ücretsiz online zar oyunu",
+      description: "Farkle'ı ücretsiz oyna: altı zar at, şansını zorla ve 10.000'e ilk sen ulaş. Hops'a karşı, aynı telefonda ya da online arkadaşlarınla.",
+    },
+    fr: {
+      title: "Farkle en ligne gratuit : le jeu de dés 10 000",
+      description: "Jouez au Farkle (Dix mille) gratuitement : lancez six dés, prenez des risques et atteignez 10 000 contre Hops, entre amis ou en ligne.",
+    },
+    de: {
+      title: "Farkle online spielen: Würfelspiel Zehntausend",
+      description: "Farkle (Zehntausend) kostenlos spielen: sechs Würfel, Risiko oder sichern, als Erster auf 10.000. Gegen Hops, mit Freunden am Handy oder online.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

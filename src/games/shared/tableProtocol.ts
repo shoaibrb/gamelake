@@ -68,6 +68,7 @@ export const TABLE_GAMES = {
   // 2, 3, 4 or 6 marble camps; Hops' pond friends play the camps nobody sits at
   chinesecheckers: { kind: "turn", seats: { min: 2, max: 6 }, sizes: [2, 3, 4, 6], turnS: 30 },
   batak: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  farkle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

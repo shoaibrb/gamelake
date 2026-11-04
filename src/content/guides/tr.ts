@@ -1076,6 +1076,37 @@ const tr: GuideSet = {
         ["Günün dağıtımı nedir?", "Her gün herkes aynı kartlarla tek tur İhaleli Batak oynar. Par, Hops'un senin yerinde oynayınca aldığı puandır; en az o kadar puan yaparsan parı geçersin."],
       ],
     },
+    farkle: {
+      intro:
+        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kurbağa Hops ve göldeki arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
+      howTo: [
+        "1 ila 3 bota karşı oynamak için Kolay, Orta ya da Zor'u; tek cihazı 2-4 kişi arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya bas.",
+        "Altı zar atmak için At'a bas, sonra puan getiren zarlara dokunup ayır: her 1 100, her 5 50 puan, üçlü ise yüz × 100 puan (üç tane 1 1.000). Bir üçlünün tek zarına dokunursan üçü birden seçilir.",
+        "Büyük kombinasyonlar daha çok getirir: dörtlü, beşli ya da altılı 1.000, 2.000 ya da 3.000; 1–6 kent, üç çift ya da dörtlü + çift 1.500; iki üçlü 2.500. Tam liste için tepsideki ?'e dokun.",
+        "Sonra kalan zarları atmak için At'a, turun puanını skoruna eklemek için Kasaya koy'a bas. Hiç puan getiren zar çıkmazsa Farkle olur ve turun tamamı gider. Altı zarın hepsi puan getirirse sıcak zarlar: altısını yeniden at.",
+        "10.000'e ilk ulaşan hedefi belirler, diğerlerinin onu geçmek için son bir turu olur; en yüksek skor kazanır. Günlük modda herkes aynı zarları alır: 5 turda olabildiğince çok puan topla ve Hops'u geç.",
+      ],
+      tips: [
+        "6 ya da 5 zarla atmaya devam et: Farkle ihtimali yalnızca yaklaşık yüzde 2 ya da yüzde 8. 2 zarla yüzde 44, 1 zarla yüzde 67, yani tur hâlâ küçük değilse kasaya koy.",
+        "Puan getiren her zarı ayırmak zorunda değilsin. Bir 1 ve bir 5 varsa yalnızca 1'i ayırmak sana dört yerine beş zar bırakır: daha güvenli, ortalamada daha çok puan.",
+        "Sona doğru gerideysen daha çok risk al. Çok öndeysen küçük turları kasaya koy, bırak diğerleri seni kovalasın.",
+        "Son turda lideri geçmen gerekir, o yüzden onu geçene kadar atmaya devam et: daha azını kasaya koymak kaybetmekle aynı.",
+        "Öğret'i aç, Hops hangi zarları ayıracağını ve atman mı kasaya koyman mı gerektiğini Farkle ihtimaliyle birlikte söylesin.",
+        "İlk kasaya koyduğun puanın en az 500 olması kuralını mı seviyorsun? Başla'ya basmadan önce Tabloya girmek için 500'ü aç.",
+        "Arkadaşlarınla online oynamak için Çevrimiçi'ni aç, Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş koltuklara Hops oturabilir. Zarları herkes için masa atar, kimse hile yapamaz; her hamlenin 30 saniyelik saati vardır.",
+      ],
+      faq: [
+        ["Farkle nasıl oynanır?", "Altı zar at ve puan getiren en az bir zarı ayır. Sonra turunu büyütmek için kalanları at ya da puanı kasaya koy. Bir atışta puan getiren hiçbir şey yoksa Farkle olur ve turun puanları gider. 10.000'e ilk ulaşan son turu başlatır, en yüksek skor kazanır."],
+        ["Farkle'da neler puan getirir?", "Her 1 100, her 5 50 puan. Üçlü yüz × 100 puan, yalnızca üç tane 1 1.000 puan. Dörtlü, beşli ve altılı 1.000, 2.000 ve 3.000. 1–6 kent, üç çift ya da dörtlü + çift 1.500, iki üçlü 2.500. Puan getiren zarlar aynı atıştan gelmeli."],
+        ["Farkle nedir?", "Hiçbir zarın puan getirmediği atış: 1 yok, 5 yok, üçlü yok, altı zarlık kombinasyon da yok. Turun hemen biter ve o tur ayırdığın bütün puanlar gider."],
+        ["Sıcak zarlar nedir?", "Aynı turda altı zarın hepsini puan getiren zar olarak ayırdıysan hepsini toplar ve topladığın puanı kaybetmeden altı zarı yeniden atarsın. Farkle yapmadığın sürece devam edebilirsin."],
+        ["Farkle yapma ihtimali nedir?", "Kaç zar attığına bağlı: 6 zarla yaklaşık yüzde 2,3, 5 zarla 7,7, 4 zarla 15,7, 3 zarla 27,8, 2 zarla 44,4 ve 1 zarla 66,7."],
+        ["Farkle, Zilch ya da 10.000 ile aynı oyun mu?", "Evet, aynı zar oyunu ailesinin farklı adları; puanlama masadan masaya biraz değişir. GameLake en yaygın modern puanlamayı kullanır: son turdan sonra 10.000'e ilk ulaşan kazanır."],
+        ["Hops ne kadar iyi oynuyor?", "Kolay'da sezgiyle oynar ve kabaca belli sınırlarda kasaya koyar. Orta'da puan getiren her zarı ayırır ve ortalama puan ne diyorsa ona göre kasaya koyar. Zor'da kazanmak için oynar: bazen daha çok zar atmak için daha az zar ayırır, ne zaman kasaya koyacağını kalan zarlara ve herkesin skoruna göre seçer."],
+        ["Arkadaşlarımla online Farkle oynayabilir miyim?", "Evet. Çevrimiçi'ni, ardından Arkadaşınla oyna'yı seç, 2-4 oyuncu seç ve bağlantıyı gönder. Arkadaşların bağlantıya dokunup uygulama ve hesap olmadan herhangi bir telefon ya da bilgisayardan katılır. Hızlı eşleşme ise sana bir rakip bulur."],
+        ["Farkle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
+      ],
+    },
   },
 };
 
