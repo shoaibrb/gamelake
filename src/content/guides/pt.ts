@@ -24,6 +24,7 @@ const pt: GuideSet = {
         ["Quando muda a palavra do dia?", "À meia-noite, no seu horário. Todo mundo que joga em português recebe a mesma palavra, então dá para comparar resultados com o botão Compartilhar."],
         ["O que significam as cores?", "Laranja: letra certa no lugar certo. Turquesa com ponto: a letra está na palavra, mas em outro lugar. Escuro: a letra não está na palavra."],
         ["Preciso digitar acentos?", "Não. Acentos e cedilha são ignorados, basta digitar as letras."],
+        ["Dá para jogar mais de uma palavra por dia?", "Dá. A palavra do dia é uma só, mas no Fácil, no Médio e no Difícil você pega uma palavra nova para treinar quando quiser."],
       ],
     },
     battleship: {
@@ -272,11 +273,13 @@ const pt: GuideSet = {
         "Procure primeiro as letras raras, como Q, Z, X ou J. Elas saltam aos olhos e mostram onde a palavra pode estar.",
         "Procure as duas primeiras letras da palavra juntas, em vez de só a primeira.",
         "No Difícil, lembre que as palavras podem ir da direita para a esquerda e de baixo para cima.",
+        "Para disputar com alguém, abra a aba Corrida. Jogar com um amigo gera um link para você mandar; Partida rápida encontra a próxima pessoa jogando em português e, se ninguém aparecer em 20 segundos, você joga contra o Hops. Os dois recebem o mesmo caça-palavras, e vence quem achar todas as palavras primeiro.",
       ],
       faq: [
         ["O caça-palavras é grátis?", "Sim, é grátis no navegador, sem baixar nada. Cada partida gera um caça-palavras novo, e ainda tem o desafio Diário."],
         ["Quais temas existem?", "Cada caça-palavras tem um tema, como vida no lago, animais, frutas, clima e esportes, com palavras em português."],
         ["Dá para jogar no celular?", "Sim. Ele foi feito para telas de toque: arraste por cima da palavra ou toque na primeira e na última letra."],
+        ["Tem caça-palavras multiplayer?", "Tem. Escolha Corrida e depois Jogar com um amigo para mandar um link, ou Partida rápida para disputar com alguém que esteja procurando partida em português. Vocês dois recebem o mesmo caça-palavras e vence quem terminar primeiro. É grátis e não precisa de conta."],
       ],
     },
     crossword: {
@@ -555,6 +558,7 @@ const pt: GuideSet = {
         ["Dá para capturar numa estrela?", "Não. Estrelas e casas de saída coloridas são seguras: ali ninguém é capturado e peças de cores diferentes podem dividir a casa."],
         ["Precisa do número exato para terminar?", "Sim. A peça só entra em casa com o número certo. Se o dado for maior, mova outra peça."],
         ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hops, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
+        ["Os bots jogam bem?", "No Fácil eles jogam quase ao acaso, no Médio jogam direitinho, com um deslize de vez em quando, e no Difícil sempre procuram capturas, casas seguras e o caminho mais rápido até o fim."],
         ["O Ludo é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Se você sair no meio, a partida fica salva."],
         ["Dá para jogar Ludo online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. Cabem até quatro pessoas numa mesa. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
         ["Precisa criar conta para jogar online?", "Não. É grátis e não tem cadastro: o GameLake cria um nome de convidado para cada jogador automaticamente. Não há chat aberto, só alguns emojis amigáveis. Se quiser, você pode criar uma conta depois para guardar seu progresso em outro aparelho."],
@@ -698,6 +702,7 @@ const pt: GuideSet = {
         ["Como controlo os flippers no celular?", "Toque e segure a metade esquerda da mesa para o flipper esquerdo e a direita para o direito. Dá para usar os dois polegares. Para lançar, arraste para baixo e solte, ou toque na pista de saída à direita."],
         ["O que é multibola?", "Acenda H-O-P acertando os três alvos da esquerda e coloque a bola no tronco do Hops. Saem mais duas bolas e, enquanto houver mais de uma, o tronco paga um jackpot de 5.000 pontos (vezes o multiplicador)."],
         ["O que é um tiro de habilidade?", "Uma das pistas do topo pisca enquanto a bola está no lançador. Lance com a força certa para a bola passar por ela e ganhe 3.000 pontos."],
+        ["Esse pinball tem tilt?", "Não. Aqui não dá para empurrar nem sacudir a mesa, então você nunca perde uma bola por isso. No Fácil, os rebotes ficam sempre acesos e, depois do lançamento, a bola perdida é devolvida por mais tempo."],
         ["Esse pinball é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
         ["Posso jogar pinball online contra alguém?", "Sim. Escolha Corrida para uma disputa de pontos de 3 minutos: vocês dois têm a mesma mesa e a mesma sorte, e vence a maior pontuação. Envie um link para jogar com um amigo."],
       ],

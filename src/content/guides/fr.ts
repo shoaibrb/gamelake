@@ -24,6 +24,7 @@ const fr: GuideSet = {
         ["Quand le mot du jour change-t-il ?", "À minuit, heure locale. Tous les joueurs en français ont le même mot : comparez vos résultats avec le bouton Partager."],
         ["Que veulent dire les couleurs ?", "Orange : bonne lettre, bonne place. Turquoise avec un point : la lettre est dans le mot mais ailleurs. Foncé : la lettre n'est pas dans le mot."],
         ["Faut-il taper les accents ?", "Non. Les accents et la cédille sont ignorés : tapez simplement les lettres."],
+        ["Peut-on jouer plus d'un mot par jour ?", "Oui. Le mot du jour ne change qu'une fois par jour, mais Facile, Moyen et Difficile vous donnent un nouveau mot d'entraînement quand vous voulez."],
       ],
     },
     battleship: {
@@ -272,11 +273,13 @@ const fr: GuideSet = {
         "Cherchez d'abord les lettres rares comme Q, Z, X ou J. Elles sautent aux yeux et limitent les endroits où le mot peut se trouver.",
         "Repérez les deux premières lettres du mot côte à côte plutôt que la première lettre seule.",
         "En Difficile, n'oubliez pas que les mots peuvent se lire de droite à gauche et de bas en haut.",
+        "Pour affronter quelqu'un, ouvrez l'onglet Course. Jouer avec un ami vous donne un lien à envoyer ; Partie rapide vous met face à la prochaine personne qui cherche une partie en français, et si personne ne se présente en 20 secondes, vous jouez contre Hops. Vous avez la même grille, et le premier à trouver tous les mots gagne.",
       ],
       faq: [
         ["Les mots mêlés sont-ils gratuits ?", "Oui, ils se jouent gratuitement dans votre navigateur, sans téléchargement. Une nouvelle grille est créée à chaque partie, et il y a aussi une grille du jour."],
         ["Quels sont les thèmes proposés ?", "Chaque grille a un thème, par exemple la vie du lac, les animaux, les fruits, la météo ou le sport, avec des mots dans votre langue."],
         ["Puis-je jouer sur mon téléphone ?", "Oui. Le jeu est conçu pour le tactile : faites glisser le doigt sur un mot ou touchez sa première et sa dernière lettre."],
+        ["Existe-t-il des mots mêlés multijoueur ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien, ou Partie rapide pour affronter quelqu'un qui cherche une partie en français. Vous avez la même grille et le premier qui termine gagne. C'est gratuit et sans compte."],
       ],
     },
     crossword: {
@@ -555,6 +558,7 @@ const fr: GuideSet = {
         ["Peut-on prendre un pion sur une étoile ?", "Non. Les étoiles et les cases de départ colorées sont protégées : on ne peut pas y prendre de pion et plusieurs couleurs peuvent s'y côtoyer."],
         ["Faut-il le nombre exact pour arriver ?", "Oui. Un pion n'entre au centre qu'avec le nombre exact. Si le dé est trop fort, jouez un autre pion."],
         ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hops, Pip le canard et Shelly la tortue), ou choisissez Entre amis et passez-vous l'appareil."],
+        ["Les robots jouent-ils bien ?", "En Facile, ils jouent presque au hasard ; en Moyen, ils jouent correctement avec quelques erreurs ; en Difficile, ils cherchent toujours à prendre des pions, à se mettre à l'abri et à rentrer au plus vite."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est gardée si vous partez en cours de route."],
         ["Peut-on jouer aux petits chevaux en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Une table accueille jusqu'à quatre personnes. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
         ["Faut-il un compte pour jouer en ligne ?", "Non. C'est gratuit et sans inscription : GameLake donne automatiquement un pseudo d'invité à chaque joueur. Pas de chat libre, seulement quelques émojis sympathiques. Vous pouvez créer un compte plus tard pour retrouver votre progression sur un autre appareil."],
@@ -698,6 +702,7 @@ const fr: GuideSet = {
         ["Comment utiliser les flips sur mobile ?", "Touchez et maintenez la moitié gauche de la table pour le flip gauche, la moitié droite pour le flip droit. Vous pouvez utiliser les deux pouces. Pour lancer, glissez vers le bas puis lâchez, ou touchez le couloir de lancement à droite."],
         ["Qu'est-ce que le multibille ?", "Allumez H-O-P en touchant les trois cibles de gauche, puis envoyez la bille dans la souche de Hops. Deux billes de plus sont lancées et, tant que vous en avez plusieurs, la souche paie un jackpot de 5 000 points (fois votre multiplicateur)."],
         ["Qu'est-ce qu'un tir d'adresse ?", "Un des couloirs du haut clignote quand la bille est sur le lanceur. Lancez avec la bonne force pour que la bille y passe et gagnez 3 000 points."],
+        ["Ce flipper a-t-il un tilt ?", "Non. Impossible ici de secouer ou de bousculer la table, donc vous ne perdez jamais une bille à cause d'un tilt. En Facile, les kickbacks restent en plus toujours allumés et une bille perdue vous est rendue plus longtemps après le lancement."],
         ["Ce jeu de flipper est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
         ["Peut-on jouer au flipper en ligne contre quelqu'un ?", "Oui. Choisissez Course pour une course aux points de 3 minutes : vous avez la même table et la même chance, et le meilleur score l'emporte. Envoyez un lien pour jouer avec un ami."],
       ],

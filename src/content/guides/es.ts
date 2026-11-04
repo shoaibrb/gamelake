@@ -24,6 +24,7 @@ const es: GuideSet = {
         ["¿Cuándo cambia la palabra diaria?", "A medianoche, en tu hora local. Todos los que juegan en español tienen la misma palabra, así que puedes comparar resultados con el botón Compartir."],
         ["¿Qué significan los colores?", "Naranja: letra correcta en su sitio. Turquesa con punto: la letra está en la palabra pero en otro sitio. Oscuro: la letra no está."],
         ["¿Hay que poner tildes?", "No. Las tildes se ignoran, así que basta con escribir las letras. La Ñ sí cuenta como letra distinta de la N."],
+        ["¿Puedo jugar más de una palabra al día?", "Sí. La palabra diaria es una al día, pero en Fácil, Medio y Difícil tienes una palabra nueva para practicar siempre que quieras."],
       ],
     },
     battleship: {
@@ -272,11 +273,13 @@ const es: GuideSet = {
         "Busca primero las letras poco comunes, como Ñ, Q, Z, X o J. Se ven enseguida y te ayudan a acotar dónde puede estar una palabra.",
         "Busca las dos primeras letras de la palabra juntas, no solo la primera.",
         "En Difícil, recuerda que las palabras pueden ir de derecha a izquierda y de abajo arriba.",
+        "Para competir con alguien, abre la pestaña Carrera. Jugar con un amigo te da un enlace para enviárselo; Partida rápida busca a la siguiente persona que juegue en español y, si nadie aparece en 20 segundos, juegas contra Hops. Los dos tenéis la misma sopa de letras y gana quien encuentre antes todas las palabras.",
       ],
       faq: [
         ["¿La sopa de letras es gratis?", "Sí, se juega gratis en el navegador y sin descargas. Cada partida genera una sopa de letras nueva, y también hay una Diaria."],
         ["¿Qué temas hay?", "Cada sopa de letras tiene un tema, por ejemplo la vida en el lago, animales, frutas, el tiempo o deportes, con palabras en tu idioma."],
         ["¿Puedo jugar en el móvil?", "Sí. Está pensada para pantallas táctiles: desliza el dedo sobre una palabra o toca su primera y su última letra."],
+        ["¿Hay sopa de letras multijugador?", "Sí. Elige Carrera y luego Jugar con un amigo para enviar un enlace, o Partida rápida para competir con alguien que busque partida en español. Los dos tenéis la misma sopa de letras y gana quien termine primero. Es gratis y no necesitas cuenta."],
       ],
     },
     crossword: {
@@ -556,6 +559,7 @@ const es: GuideSet = {
         ["¿Se puede comer en una estrella?", "No. Las estrellas y las casillas de salida son seguras: ahí no se puede comer y pueden compartirlas fichas de distinto color."],
         ["¿Hace falta el número exacto para llegar a casa?", "Sí. Una ficha solo entra en casa con el número justo. Si la tirada es mayor, mueve otra ficha."],
         ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hops, el pato Pip y la tortuga Shelly), o elige Amigos y pasaos el dispositivo."],
+        ["¿Los bots juegan bien?", "En Fácil mueven casi al azar, en Medio juegan con cabeza aunque se equivocan de vez en cuando, y en Difícil siempre buscan comer fichas, casillas seguras y el camino más rápido a casa."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Si sales a mitad, la partida se guarda."],
         ["¿Puedo jugar al Ludo online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. En una mesa caben hasta cuatro personas. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
         ["¿Hace falta una cuenta para jugar online?", "No. Es gratis y no hay que registrarse: GameLake da a cada jugador un nombre de invitado automáticamente. No hay chat abierto, solo unos emojis amistosos. Si quieres, puedes crear una cuenta más tarde para guardar tu progreso en otro dispositivo."],
@@ -699,6 +703,7 @@ const es: GuideSet = {
         ["¿Cómo muevo los flippers en el móvil?", "Toca y mantén la mitad izquierda de la mesa para el flipper izquierdo y la derecha para el derecho. Puedes usar los dos pulgares. Para lanzar, arrastra hacia abajo y suelta, o toca el carril de salida de la derecha."],
         ["¿Qué es el multibola?", "Enciende H-O-P golpeando los tres blancos de la izquierda y mete la bola en el tronco de Hops. Salen dos bolas más y, mientras tengas más de una, el tronco paga un jackpot de 5.000 puntos (por tu multiplicador)."],
         ["¿Qué es un tiro de habilidad?", "Uno de los carriles de arriba parpadea mientras la bola está en el lanzador. Lanza con la fuerza justa para que la bola pase por él y ganarás 3.000 puntos."],
+        ["¿Este pinball tiene tilt?", "No. Aquí no se puede empujar ni sacudir la mesa, así que nunca pierdes una bola por eso. Además, en Fácil los rebotes están siempre encendidos y, tras lanzar, una bola perdida se te devuelve durante más tiempo."],
         ["¿Este pinball es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
         ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tenéis la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
       ],

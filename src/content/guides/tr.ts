@@ -24,6 +24,7 @@ const tr: GuideSet = {
         ["Günün kelimesi ne zaman değişir?", "Senin saatine göre gece yarısı. Türkçe oynayan herkes aynı kelimeyi alır; sonucunu Paylaş düğmesiyle arkadaşlarınla karşılaştırabilirsin."],
         ["Renkler ne anlama geliyor?", "Turuncu: doğru harf, doğru yer. Noktalı turkuaz: harf kelimede var ama başka yerde. Koyu: harf kelimede yok."],
         ["I ile İ aynı harf mi?", "Hayır. Türkçede I ve İ ayrı harflerdir; klavyede ikisi de vardır. Bilgisayar klavyesinde i tuşu İ, ı tuşu I yazar."],
+        ["Günde birden fazla kelime oynayabilir miyim?", "Evet. Günün kelimesi günde bir kez gelir, ama Kolay, Orta ve Zor'da istediğin zaman yeni bir alıştırma kelimesi açabilirsin."],
       ],
     },
     battleship: {
@@ -272,11 +273,13 @@ const tr: GuideSet = {
         "Önce Ğ, J, F ya da Ö gibi az kullanılan harfleri ara. Gözüne hemen çarparlar ve kelimenin nerede olabileceğini daraltırlar.",
         "Sadece ilk harfi değil, kelimenin ilk iki harfini yan yana ara.",
         "Zor'da kelimelerin sağdan sola ve aşağıdan yukarı da gidebileceğini unutma.",
+        "Biriyle yarışmak için Yarış sekmesini aç. Arkadaşınla oyna sana gönderebileceğin bir bağlantı verir; Hızlı eşleşme Türkçe oynayan bir sonraki kişiyi bulur, 20 saniye içinde kimse gelmezse Hops'la oynarsın. İkiniz de aynı bulmacayı alırsınız ve bütün kelimeleri ilk bulan kazanır.",
       ],
       faq: [
         ["Kelime Avı ücretsiz mi?", "Evet, indirmeden tarayıcında ücretsiz oynayabilirsin. Her oyunda yeni bir bulmaca hazırlanır, ayrıca bir de Günlük bulmaca var."],
         ["Hangi temalar var?", "Bulmacalar temalıdır; örneğin göl hayatı, hayvanlar, meyveler, hava durumu ve spor. Kelimeler de senin dilinde."],
         ["Telefonda oynayabilir miyim?", "Evet. Dokunmatik ekran için tasarlandı: kelimenin üzerinden sürükle ya da ilk ve son harfine dokun."],
+        ["Kelime Avı'nı çevrim içi biriyle oynayabilir miyim?", "Evet. Yarış'ı seç; bağlantı göndermek için Arkadaşınla oyna'ya, Türkçe oyun arayan biriyle yarışmak için Hızlı eşleşme'ye dokun. İkiniz de aynı bulmacayı alırsınız ve ilk bitiren kazanır. Ücretsizdir, hesap gerekmez."],
       ],
     },
     crossword: {
@@ -555,6 +558,7 @@ const tr: GuideSet = {
         ["Yıldızın üstündeki taş yenir mi?", "Hayır. Yıldızlar ve renkli başlangıç kareleri güvenlidir: oradaki taş yenmez, farklı renkler aynı kareyi paylaşabilir."],
         ["Eve girmek için tam sayı mı gerekir?", "Evet. Taş eve ancak tam sayıyla girer. Zar fazla gelirse başka bir taşı oynat."],
         ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hops, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
+        ["Botlar ne kadar iyi oynuyor?", "Kolay'da neredeyse rastgele oynarlar, Orta'da mantıklı oynarlar ama ara sıra hata yaparlar, Zor'da ise her zaman taş yemeyi, güvenli kareleri ve eve en kısa yolu ararlar."],
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
         ["Kızma Birader'i arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Bir masada dört kişiye kadar oynanır. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
         ["Online oynamak için hesap gerekiyor mu?", "Hayır. Ücretsiz ve üyelik yok: GameLake her oyuncuya otomatik olarak bir misafir adı verir. Açık sohbet yok, sadece birkaç sevimli emoji var. İstersen ilerlemeni başka bir cihazda sürdürmek için sonradan hesap açabilirsin."],
@@ -698,6 +702,7 @@ const tr: GuideSet = {
         ["Telefonda paletleri nasıl kullanırım?", "Sol palet için masanın sol yarısına, sağ palet için sağ yarısına dokunup basılı tut. İki başparmağını birden kullanabilirsin. Fırlatmak için aşağı sürükleyip bırak ya da sağdaki atış şeridine dokun."],
         ["Çoklu top nedir?", "Soldaki üç hedefe vurarak H-O-P'u yak, sonra topu Hops'un kütüğüne sok. İki top daha fırlar ve birden fazla topun varken kütük 5.000 puanlık jackpot verir (çarpanla birlikte)."],
         ["Ustalık atışı nedir?", "Top fırlatıcıdayken üst şeritlerden biri yanıp söner. Topu tam o şeritten geçecek güçte fırlatırsan 3.000 puan kazanırsın."],
+        ["Bu pinball oyununda tilt var mı?", "Hayır. Burada masayı itmek ya da sarsmak yok, yani bu yüzden asla top kaybetmezsin. Ayrıca Kolay'da geri tepmeler hep açıktır ve fırlattıktan sonra kaybettiğin top daha uzun süre geri verilir."],
         ["Bu pinball oyunu ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve hesap yok."],
         ["Pinball'u çevrim içi biriyle oynayabilir miyim?", "Evet. 3 dakikalık puan yarışı için Yarış'ı seç: ikiniz de aynı masayı ve aynı şansı alırsınız, süre bitince yüksek puan kazanır. Bir arkadaşınla oynamak için bağlantı gönder."],
       ],

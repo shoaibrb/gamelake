@@ -24,6 +24,7 @@ const de: GuideSet = {
         ["Wann wechselt das Tageswort?", "Um Mitternacht nach deiner Ortszeit. Alle, die auf Deutsch spielen, bekommen dasselbe Wort, also kannst du dein Ergebnis mit Teilen vergleichen."],
         ["Was bedeuten die Farben?", "Orange: richtiger Buchstabe am richtigen Platz. Türkis mit Punkt: Der Buchstabe ist im Wort, aber woanders. Dunkel: nicht im Wort."],
         ["Zählen Umlaute als eigene Buchstaben?", "Ja. Ä, Ö und Ü sind eigene Tasten und eigene Buchstaben. Ein A im Tipp passt also nicht auf ein Ä im Lösungswort."],
+        ["Kann ich mehr als ein Wort am Tag spielen?", "Ja. Das Tageswort gibt es einmal am Tag, aber Leicht, Mittel und Schwer geben dir jederzeit ein neues Übungswort."],
       ],
     },
     battleship: {
@@ -272,11 +273,13 @@ const de: GuideSet = {
         "Such zuerst nach seltenen Buchstaben wie Q, Z, X oder J. Sie fallen schnell auf und grenzen ein, wo ein Wort stecken kann.",
         "Halte Ausschau nach den ersten beiden Buchstaben eines Wortes zusammen statt nur nach dem ersten.",
         "Denk bei Schwer daran, dass Wörter auch von rechts nach links und von unten nach oben laufen können.",
+        "Willst du gegen jemanden antreten, öffne den Tab Wettlauf. Mit Freund spielen gibt dir einen Link zum Verschicken; Schnelles Spiel findet die nächste Person, die auf Deutsch spielt, und meldet sich in 20 Sekunden niemand, spielst du gegen Hops. Ihr bekommt beide dasselbe Rätsel, und wer zuerst alle Wörter findet, gewinnt.",
       ],
       faq: [
         ["Ist die Wortsuche kostenlos?", "Ja, du spielst kostenlos im Browser, ohne Download. Jedes Spiel bringt ein neues Rätsel, und es gibt auch ein Tagesrätsel."],
         ["Welche Themen gibt es?", "Die Rätsel haben Themen wie Leben am See, Tiere, Obst, Wetter und Sport, mit Wörtern in deiner Sprache."],
         ["Kann ich auf dem Handy spielen?", "Ja. Die Wortsuche ist für Touchscreens gemacht: Zieh über ein Wort oder tippe auf seinen ersten und letzten Buchstaben."],
+        ["Gibt es die Wortsuche auch für mehrere Spieler?", "Ja. Wähle Wettlauf und dann Mit Freund spielen, um einen Link zu verschicken, oder Schnelles Spiel, um gegen jemanden anzutreten, der gerade auf Deutsch eine Partie sucht. Ihr bekommt dasselbe Rätsel, und wer zuerst fertig ist, gewinnt. Kostenlos und ohne Konto."],
       ],
     },
     crossword: {
@@ -555,6 +558,7 @@ const de: GuideSet = {
         ["Kann man auf einem Stern geschlagen werden?", "Nein. Sterne und farbige Startfelder sind sicher: dort wird niemand geschlagen, und verschiedene Farben dürfen sie teilen."],
         ["Braucht man die genaue Zahl fürs Ziel?", "Ja. Eine Figur kommt nur mit der genauen Zahl ins Ziel. Ist der Wurf zu hoch, zieh eine andere Figur."],
         ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hops, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
+        ["Wie stark sind die Computergegner?", "Leicht zieht fast zufällig, Mittel spielt vernünftig mit gelegentlichen Patzern, und Schwer sucht immer nach Schlagmöglichkeiten, sicheren Feldern und dem schnellsten Weg ins Ziel."],
         ["Ist Ludo kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Verlässt du das Spiel, wird es gespeichert."],
         ["Kann ich Ludo online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. An einem Tisch haben bis zu vier Leute Platz. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
         ["Brauche ich ein Konto, um online zu spielen?", "Nein. Es ist kostenlos und ohne Anmeldung: GameLake gibt jedem Spieler automatisch einen Gastnamen. Einen offenen Chat gibt es nicht, nur ein paar freundliche Emojis. Ein Konto kannst du später anlegen, wenn du deinen Fortschritt auf einem anderen Gerät behalten willst."],
@@ -698,6 +702,7 @@ const de: GuideSet = {
         ["Wie flippere ich auf dem Handy?", "Tippe und halte die linke Tischhälfte für den linken Flipper und die rechte für den rechten. Beide Daumen gleichzeitig gehen auch. Zum Abschießen nach unten ziehen und loslassen, oder auf die Abschussbahn rechts tippen."],
         ["Was ist Multiball?", "Leuchte H-O-P auf, indem du die drei Ziele links triffst, und versenk die Kugel in Hops' Baumstamm. Zwei weitere Kugeln kommen ins Spiel, und solange mehr als eine rollt, zahlt der Stamm einen Jackpot von 5.000 Punkten (mal Multiplikator)."],
         ["Was ist ein Skill Shot?", "Eine der Bahnen oben blinkt, während die Kugel auf dem Abzug liegt. Schieß mit genau der richtigen Kraft, damit die Kugel durch diese Bahn rollt, und du bekommst 3.000 Punkte."],
+        ["Hat dieser Flipper einen Tilt?", "Nein. Rütteln oder Anstoßen gibt es hier nicht, du verlierst also nie eine Kugel durch Tilt. Bei Leicht leuchten die Kickbacks außerdem immer, und nach dem Abschuss bekommst du eine verlorene Kugel länger zurück."],
         ["Ist dieses Flipper-Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Kann ich online gegen jemanden flippern?", "Ja. Wähle Wettlauf für ein 3-Minuten-Punkterennen: ihr bekommt denselben Tisch und dasselbe Glück, und wer mehr Punkte hat, wenn die Zeit um ist, gewinnt. Schick einen Link, um mit Freunden zu spielen."],
       ],
