@@ -6,10 +6,16 @@ import fr from "./fr";
 import pt from "./pt";
 import tr from "./tr";
 import type { GuideSet } from "./types";
+import { variantGuides } from "./variantGuides";
 
 /** Guides per language; a language without its own file falls back to English. */
-const sets: Partial<Record<Locale, GuideSet>> = { en, es, pt, tr, fr, de };
+const base: Partial<Record<Locale, GuideSet>> = { en, es, pt, tr, fr, de };
+
+/** Each language's guides plus the guides of the variation pages (keyed by variation id). */
+const sets = Object.fromEntries(
+  Object.entries(base).map(([l, g]) => [l, { ...g, games: { ...g.games, ...variantGuides[l as Locale] } }]),
+) as Partial<Record<Locale, GuideSet>>;
 
 export function guideSet(locale: Locale): GuideSet {
-  return sets[locale] ?? en;
+  return sets[locale] ?? sets.en!;
 }
