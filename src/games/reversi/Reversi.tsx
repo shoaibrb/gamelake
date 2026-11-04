@@ -579,7 +579,7 @@ export function Reversi({ locale }: { locale: Locale }) {
           role="grid"
           aria-label="Reversi"
         >
-          <SponsorBoardMark locale={locale} size={0.4} opacity={0.16} />
+          <SponsorBoardMark locale={locale} size={0.4} opacity={0.16} z={1} />
           {shown.map((d, i) => {
             const legal = moves.has(i);
             const k = shownWave.order.indexOf(i);

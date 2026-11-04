@@ -696,7 +696,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           setDrag(null);
         }}
       >
-        <SponsorBoardMark locale={locale} size={0.42} opacity={0.15} />
+        <SponsorBoardMark locale={locale} size={0.42} opacity={0.18} z={1} />
         {Array.from({ length: 64 }, (_, d) => {
           const i = disp(d);
           if (!isDark(i))

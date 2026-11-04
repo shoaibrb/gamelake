@@ -346,7 +346,7 @@ export function Connect4({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div ref={board} className={s.frame} role="grid" aria-label="4 in a Row" onPointerLeave={() => setHover(null)}>
-          <SponsorBoardMark locale={locale} size={0.42} opacity={0.14} />
+          <SponsorBoardMark locale={locale} size={0.42} opacity={0.14} z={1} />
           {Array.from({ length: COLS }, (_, col) => (
             <button
               key={col}

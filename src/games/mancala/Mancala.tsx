@@ -903,7 +903,7 @@ export function Mancala({ locale }: { locale: Locale }) {
           role="group"
           aria-label={puzzle && mode === "daily" ? t.daily.title : "Mancala"}
         >
-          <SponsorBoardMark locale={locale} size={0.34} opacity={0.2} />
+          <SponsorBoardMark locale={locale} size={0.36} opacity={0.18} z={2} />
           <svg
             className={s.carving}
             viewBox="0 0 100 40"

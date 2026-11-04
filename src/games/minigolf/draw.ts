@@ -119,10 +119,11 @@ export function billboardSpot(lv: Level): { c: number; r: number; w: number; h: 
 
 /** A sponsor billboard floating on the water: a cream sign in a wooden frame on two posts, the logo inside. */
 function billboard(ctx: CanvasRenderingContext2D, spot: { c: number; r: number; w: number; h: number }, logo: HTMLImageElement) {
-  const x = spot.c + 0.18;
-  const y = spot.r + 0.12;
-  const w = spot.w - 0.36;
-  const h = Math.min(spot.h - 0.38, w / 2.2);
+  const x = spot.c + 0.14;
+  const y = spot.r + 0.05;
+  const w = spot.w - 0.28;
+  // leave room under the sign for its posts
+  const h = Math.min(spot.h - 0.27, w / 2);
   // posts into the water, with ripples
   ctx.strokeStyle = "#5e3518";
   ctx.lineWidth = 0.09;
@@ -130,12 +131,12 @@ function billboard(ctx: CanvasRenderingContext2D, spot: { c: number; r: number; 
   for (const px of [x + w * 0.22, x + w * 0.78]) {
     ctx.beginPath();
     ctx.moveTo(px, y + h);
-    ctx.lineTo(px, y + h + 0.22);
+    ctx.lineTo(px, y + h + 0.18);
     ctx.stroke();
     ctx.strokeStyle = "rgba(255,255,255,0.35)";
     ctx.lineWidth = 0.035;
     ctx.beginPath();
-    ctx.ellipse(px, y + h + 0.24, 0.16, 0.05, 0, 0, Math.PI * 2);
+    ctx.ellipse(px, y + h + 0.19, 0.14, 0.04, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.strokeStyle = "#5e3518";
     ctx.lineWidth = 0.09;
@@ -151,7 +152,7 @@ function billboard(ctx: CanvasRenderingContext2D, spot: { c: number; r: number; 
   box(x + 0.06, y + 0.1, w, h, 0.12, "rgba(3, 30, 40, 0.35)");
   box(x, y, w, h, 0.12, "#8a5530");
   box(x + 0.07, y + 0.07, w - 0.14, h - 0.14, 0.07, "#fbf6ea");
-  drawLogoContain(ctx, logo, x + w / 2, y + h / 2, w - 0.34, h - 0.26);
+  drawLogoContain(ctx, logo, x + w / 2, y + h / 2, w - 0.24, h - 0.18);
 }
 
 export function paintCourse(
