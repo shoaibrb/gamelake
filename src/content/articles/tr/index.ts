@@ -74,6 +74,11 @@ import dinosaurGameHighScoreTips from "./dinosaur-game-high-score-tips";
 import howToPlayPingPong from "./how-to-play-ping-pong";
 import pingPongTips from "./ping-pong-tips";
 import pingPongVsTableTennis from "./ping-pong-vs-table-tennis";
+import howToPlayMancala from "./how-to-play-mancala";
+import mancalaStrategy from "./mancala-strategy";
+import play4InARowOnlineWithFriends from "./play-4-in-a-row-online-with-friends";
+import playChessOnlineWithFriends from "./play-chess-online-with-friends";
+import playLudoOnlineWithFriends from "./play-ludo-online-with-friends";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -155,4 +160,9 @@ export const translations: TranslatedArticle[] = [
   howToPlayPingPong,
   pingPongTips,
   pingPongVsTableTennis,
+  howToPlayMancala,
+  mancalaStrategy,
+  play4InARowOnlineWithFriends,
+  playChessOnlineWithFriends,
+  playLudoOnlineWithFriends,
 ];
