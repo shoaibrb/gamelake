@@ -1,6 +1,6 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
-import { clues } from "./clues";
+import { clues, core } from "./clues";
 
 export type Difficulty = "easy" | "medium" | "hard";
 export type Dir = "across" | "down";
@@ -153,11 +153,12 @@ export function generate(
   locale: Locale,
   d: Difficulty,
   rand: () => number = Math.random,
+  pool: [string, string][] = clues[locale],
 ): Puzzle {
   const { size, words } = CFG[d];
   let best: Placed[] = [];
   for (let k = 0; k < 40 && best.length < words; k++) {
-    const p = attempt(clues[locale], size, words, rand);
+    const p = attempt(pool, size, words, rand);
     if (p.length > best.length) best = p;
   }
   // crop to the used area
@@ -206,12 +207,49 @@ export function generate(
   return { rows, cols, solution, entries, numbers };
 }
 
+/** Words drawn per daily: the day's slice of the word list (see dailyPuzzle). */
+const DAILY_BLOCK = 30;
+/** First day of the rotating daily word list; earlier days keep the puzzles players already saw. */
+const ROTATION_FROM = "2026-11-06";
+
+/** Whole days from 1 Jan 2026 to a "YYYY-MM-DD" key. */
+export function dayIndex(key: string): number {
+  const [y, m, d] = key.split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 1)) / 86_400_000);
+}
+
+/**
+ * Today's crossword. The language's word list is shuffled once per cycle and cut into slices of
+ * DAILY_BLOCK words; each day takes the next slice. So every word turns up at most once a cycle
+ * (about a week at ~200 words), most only every few weeks, and no two days share a word within a cycle.
+ */
 export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
-  return generate(
-    locale,
-    "medium",
-    mulberry32(hashSeed(`gamelake-cw-${locale}-${key}`)),
-  );
+  const rand = mulberry32(hashSeed(`gamelake-cw-${locale}-${key}`));
+  if (key < ROTATION_FROM) return generate(locale, "medium", rand, core[locale]);
+  const all = clues[locale];
+  const blocks = Math.max(1, Math.floor(all.length / DAILY_BLOCK));
+  const day = dayIndex(key);
+  const cycle = Math.floor(day / blocks);
+  const raw = (c: number) => shuffle(all.slice(), mulberry32(hashSeed(`gamelake-cw-${locale}-cycle-${c}`)));
+  // Each cycle's order, worked forward from the first: words from the last two days of the previous
+  // cycle move to the middle of this one, so nothing comes straight back across the change of cycle.
+  const first = Math.floor(dayIndex(ROTATION_FROM) / blocks);
+  let order = raw(Math.min(first, cycle));
+  for (let c = first + 1; c <= cycle; c++) {
+    const tail = new Set(order.slice((blocks - 2) * DAILY_BLOCK, blocks * DAILY_BLOCK).map(([w]) => w));
+    const next = raw(c);
+    const keep = next.filter(([w]) => !tail.has(w));
+    const mid = Math.floor(blocks / 2) * DAILY_BLOCK - DAILY_BLOCK;
+    order = [...keep.slice(0, Math.max(DAILY_BLOCK * 2, mid)), ...next.filter(([w]) => tail.has(w)), ...keep.slice(Math.max(DAILY_BLOCK * 2, mid))];
+  }
+  const b = ((day % blocks) + blocks) % blocks;
+  const slice = order.slice(b * DAILY_BLOCK, (b + 1) * DAILY_BLOCK);
+  let p = generate(locale, "medium", rand, slice);
+  for (let k = 0; k < 4 && p.entries.length < CFG.medium.words; k++) p = generate(locale, "medium", rand, slice);
+  // still short: add the spare words at the end of the cycle (never another day's slice)
+  return p.entries.length >= CFG.medium.words
+    ? p
+    : generate(locale, "medium", rand, [...slice, ...order.slice(blocks * DAILY_BLOCK)]);
 }
 
 /* ---------------- Teach me ---------------- */

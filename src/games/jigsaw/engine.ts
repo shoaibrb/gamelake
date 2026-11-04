@@ -91,9 +91,30 @@ export const dailySeed = (day: string) => hashSeed(`jigsaw-${day}`);
 /** The Daily's picture and cut come from the date, so everybody gets the same puzzle. */
 export function dailyPick(day: string) {
   const rnd = mulberry32(dailySeed(day));
-  const pic = pictures[Math.floor(rnd() * pictures.length)];
-  return { pic, seed: Math.floor(rnd() * 2 ** 31) };
+  const legacy = pictures[Math.floor(rnd() * pictures.length)];
+  const seed = Math.floor(rnd() * 2 ** 31);
+  if (day < ROTATION_FROM) return { pic: legacy, seed };
+  // from ROTATION_FROM: every picture once per round (shuffled per round), never twice in a row
+  const n = pictures.length;
+  const [y, m, d] = day.split("-").map(Number);
+  const idx = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 0, 1)) / 86_400_000);
+  const round = Math.floor(idx / n);
+  const order = (r: number) => {
+    const a = pictures.map((_, i) => i);
+    const rand = mulberry32(hashSeed(`jigsaw-round-${r}`));
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const cur = order(round);
+  if (cur[0] === order(round - 1)[n - 1]) [cur[0], cur[1]] = [cur[1], cur[0]];
+  return { pic: pictures[cur[((idx % n) + n) % n]], seed };
 }
+
+/** First day of the rotating daily pictures; earlier days keep the puzzle players already saw. */
+const ROTATION_FROM = "2026-11-06";
 
 /** How far a tab can stick out of its cell, as a share of the smaller cell side. */
 export const TAB = 0.3;

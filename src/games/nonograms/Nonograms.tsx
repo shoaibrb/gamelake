@@ -12,7 +12,7 @@ import {
 } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
+import { dailyNumber, hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
 import ms from "../minesweeper/minesweeper.module.css";
 import { ClockIcon, GameShell, Stat, type EndCard } from "../shared/GameShell";
 import { chrome } from "../shared/gameStrings";
@@ -120,11 +120,41 @@ function findPuzzle(id: string): Puzzle | null {
   return null;
 }
 
-function choosePuzzle(m: Mode, avoid?: string): Puzzle {
-  if (m === "daily") {
-    const pool = PUZZLES.medium;
-    return pool[hashSeed(`nonograms-${todayKey()}`) % pool.length];
+/** First day of the rotating daily pictures; earlier days keep the picture players already saw. */
+const ROTATION_FROM = "2026-11-06";
+/** How many medium pictures the daily used before the rotation (they stay first in puzzles.json). */
+const FIRST_POOL = 14;
+
+/**
+ * The daily picture: every medium picture once, in an order shuffled per round, before any comes back;
+ * a new round never starts with the picture that ended the last one.
+ */
+function dailyNonogram(key: string): Puzzle {
+  const pool = PUZZLES.medium;
+  if (key < ROTATION_FROM) {
+    const first = pool.slice(0, FIRST_POOL);
+    return first[hashSeed(`nonograms-${key}`) % first.length];
   }
+  const n = pool.length;
+  const [y, mo, d] = key.split("-").map(Number);
+  const day = Math.round((Date.UTC(y, mo - 1, d) - Date.UTC(2026, 0, 1)) / 86_400_000);
+  const round = Math.floor(day / n);
+  const order = (r: number) => {
+    const a = pool.map((_, i) => i);
+    const rand = mulberry32(hashSeed(`nonograms-round-${r}`));
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const cur = order(round);
+  if (cur[0] === order(round - 1)[n - 1]) [cur[0], cur[1]] = [cur[1], cur[0]];
+  return pool[cur[((day % n) + n) % n]];
+}
+
+function choosePuzzle(m: Mode, avoid?: string): Puzzle {
+  if (m === "daily") return dailyNonogram(todayKey());
   const pool = PUZZLES[m];
   const solved = new Set(store<string[]>(SOLVED) ?? []);
   const fresh = pool.filter((p) => !solved.has(p.id) && p.id !== avoid);

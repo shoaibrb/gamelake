@@ -1,10 +1,17 @@
 import type { Locale } from "@/lib/i18n";
+import de from "./bank/de";
+import en from "./bank/en";
+import es from "./bank/es";
+import fr from "./bank/fr";
+import pt from "./bank/pt";
+import tr from "./bank/tr";
 
 /**
  * Word → clue, written the way the grid shows them (uppercase, accents dropped
  * where word-game convention drops them; TR/DE/ES/PT keep their own letters).
  */
-export const clues: Record<Locale, [string, string][]> = {
+/** The original word list: used as-is for daily puzzles before the rotating list started (same puzzles as before). */
+export const core: Record<Locale, [string, string][]> = {
   en: [
     ["FROG", "Green jumper of the pond"],
     ["LILY", "Flower that floats on a pond"],
@@ -248,7 +255,7 @@ export const clues: Record<Locale, [string, string][]> = {
     ["TISCH", "Möbel zum Essen"],
     ["STUHL", "Möbel zum Sitzen"],
     ["UHR", "Zeigt die Zeit"],
-    ["SPIEGEL", "Zeigt dein Spiegelbild"],
+    ["SPIEGEL", "Zeigt dir dein Gesicht"],
     ["FENSTER", "Glas in der Wand"],
     ["OFEN", "Hier backt man Brot"],
     ["KLAVIER", "Instrument mit Tasten"],
@@ -279,3 +286,29 @@ export function normalizeKey(ch: string, locale: Locale): string {
   u = u.normalize("NFD").replace(/[̀-ͯ]/g, "");
   return u.length === 1 ? u : "";
 }
+
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de };
+
+/**
+ * Every word with its clue: the core list plus the language's bank (bank/<locale>.ts), keeping only
+ * words of 3–11 letters typed with that language's keyboard, first clue wins for a repeated word.
+ */
+export const clues: Record<Locale, [string, string][]> = Object.fromEntries(
+  (Object.keys(core) as Locale[]).map((l) => {
+    const allowed = new Set(keyboards[l].join(""));
+    const seen = new Set<string>();
+    const out: [string, string][] = [];
+    const extra = banks[l]
+      .split("\n")
+      .map((line) => line.split("|"))
+      .filter((x): x is [string, string] => x.length === 2 && !!x[0] && !!x[1])
+      .map(([w, c]) => [w.trim(), c.trim()] as [string, string]);
+    for (const [w, c] of [...core[l], ...extra]) {
+      const L = Array.from(w);
+      if (L.length < 3 || L.length > 11 || !L.every((ch) => allowed.has(ch)) || seen.has(w)) continue;
+      seen.add(w);
+      out.push([w, c]);
+    }
+    return [l, out];
+  }),
+) as Record<Locale, [string, string][]>;

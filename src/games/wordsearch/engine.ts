@@ -1,6 +1,12 @@
 import type { Locale } from "@/lib/i18n";
 import { hashSeed, mulberry32, todayKey } from "../minesweeper/engine";
+import { moreThemes } from "./moreThemes";
 import { themes, type Theme } from "./words";
+
+/** Every theme: the first six (words.ts) plus moreThemes.ts. */
+export const allThemes: Record<Locale, Theme[]> = Object.fromEntries(
+  (Object.keys(themes) as Locale[]).map((l) => [l, [...themes[l], ...moreThemes[l]]]),
+) as Record<Locale, Theme[]>;
 
 export type Difficulty = "easy" | "medium" | "hard";
 
@@ -71,9 +77,14 @@ function tryPlace(grid: (string | null)[], size: number, word: string, dirs: Dir
   return pickFrom[Math.floor(rand() * pickFrom.length)].cells;
 }
 
-export function generate(locale: Locale, d: Difficulty, rand: () => number = Math.random, themeIndex?: number): Puzzle {
+export function generate(
+  locale: Locale,
+  d: Difficulty,
+  rand: () => number = Math.random,
+  themeIndex?: number,
+  list: Theme[] = allThemes[locale],
+): Puzzle {
   const cfg = configs[d];
-  const list = themes[locale];
   const theme: Theme = list[themeIndex ?? Math.floor(rand() * list.length)];
   const pool = shuffle(
     theme.words.filter((w) => lettersOf(w).length <= cfg.size),
@@ -130,9 +141,28 @@ function hasAccidentalDuplicates(p: Puzzle): boolean {
   return false;
 }
 
+/** First day of the rotating daily themes; earlier days keep the puzzles players already saw. */
+const ROTATION_FROM = "2026-11-06";
+
+/**
+ * Today's word search. Themes come in a shuffled order that changes every round, so each theme
+ * turns up once per round (22 days) and never two days running; the words picked and the grid
+ * still change every day.
+ */
 export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
   const rand = mulberry32(hashSeed(`gamelake-ws-${locale}-${key}`));
-  return generate(locale, "medium", rand);
+  if (key < ROTATION_FROM) return generate(locale, "medium", rand, undefined, themes[locale]);
+  const list = allThemes[locale];
+  const n = list.length;
+  const [y, m, dd] = key.split("-").map(Number);
+  const day = Math.round((Date.UTC(y, m - 1, dd) - Date.UTC(2026, 0, 1)) / 86_400_000);
+  const round = Math.floor(day / n);
+  const order = (r: number) => shuffle(list.map((_, i) => i), mulberry32(hashSeed(`gamelake-ws-${locale}-round-${r}`)));
+  const cur = order(round);
+  // a new round never starts with the theme that ended the last one
+  const prevLast = order(round - 1)[n - 1];
+  if (cur[0] === prevLast) [cur[0], cur[1]] = [cur[1], cur[0]];
+  return generate(locale, "medium", rand, cur[((day % n) + n) % n]);
 }
 
 /** Cells on the straight line from a to b, or null if not a straight 8-way line. */
