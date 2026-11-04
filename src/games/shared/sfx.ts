@@ -307,7 +307,11 @@ if (typeof document !== "undefined") {
 
 export function haptic(pattern: number | number[]) {
   try {
-    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(pattern);
+    if (typeof navigator === "undefined" || !("vibrate" in navigator)) return;
+    // Browsers refuse (and log a warning) until the player has tapped the page.
+    const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (ua && !ua.hasBeenActive) return;
+    navigator.vibrate(pattern);
   } catch {
     /* not supported */
   }
