@@ -986,12 +986,12 @@ const pt: GuideSet = {
       intro:
         "Jogue Belote grátis online, o clássico jogo de cartas francês, em dupla com o Hops, o sapo, contra Pip e Shelly. Pegue o naipe da carta virada como trunfo ou passe, siga o naipe, corte quando precisar e cante belote e rebelote com o rei e a dama de trunfo. A dupla que pega precisa fazer mais pontos que a defesa ou fica dedans. Vence a primeira dupla a chegar a 1000 (ou 500 ou 1500). Escolha Fácil, Médio ou Difícil, ligue os anúncios se quiser ou jogue Belote online com amigos.",
       howTo: [
-        "A Belote usa 32 cartas, do 7 ao ás. Você e o Hops (em frente) jogam contra Pip e Shelly. Cada um recebe 5 cartas e uma carta é virada no meio.",
-        "Primeira volta: cada jogador, na sua vez, pode pegar o naipe da carta virada como trunfo ou passar. Se todos passarem, na segunda volta dá para escolher outro naipe. Se ninguém pegar, as cartas são dadas de novo.",
-        "Quem pega recebe a carta virada e mais 2; os outros recebem mais 3: todos ficam com 8. Começa o jogador à direita de quem deu, e o jogo segue para a direita.",
-        "É preciso seguir o naipe. Se não tiver, você deve cortar com trunfo, a não ser que seu parceiro esteja ganhando a vaza. Se um adversário cortou, corte mais alto se puder; se não, jogue trunfo mesmo assim. Quando saem de trunfo, é preciso subir se puder.",
-        "No trunfo: J 20, 9 14, ás 11, 10 10, rei 4, dama 3, 8 e 7 nada. Nos outros naipes: ás 11, 10 10, rei 4, dama 3, J 2, 9, 8 e 7 nada. A última vaza vale mais 10 (dix de der): 162 pontos ao todo.",
-        "Rei e dama de trunfo na mesma mão valem 20: diga belote ao jogar o primeiro e rebelote ao jogar o segundo. Quem pegou precisa fazer mais que a defesa ou fica dedans, e a defesa leva os 162. Fazer as 8 vazas é capot: 252 pontos.",
+        "32 cartas, do 7 ao ás. Você e o Hops (em frente) contra Pip e Shelly. Cada um recebe 5 cartas e a seguinte é virada.",
+        "Pegue o naipe da carta virada como trunfo, ou passe. Se todos passarem, na segunda volta dá para escolher outro naipe.",
+        "Quem pega recebe a carta virada e mais 2; os outros, mais 3. O jogo segue para a direita.",
+        "Siga o naipe. Se não puder, corte com trunfo, a não ser que o Hops esteja ganhando. Corte mais alto que o adversário se puder; saindo trunfo, suba.",
+        "Trunfo: J 20, 9 14, ás 11, 10 10, rei 4, dama 3. Outros naipes: ás 11, 10 10, rei 4, dama 3, J 2. Última vaza +10: 162 ao todo.",
+        "Rei + dama de trunfo: belote, +20. Quem pega precisa superar a defesa ou fica dedans (162 para os outros). As 8 vazas: capot, 252.",
       ],
       tips: [
         "Pegue com o J de trunfo e pelo menos mais dois trunfos, sobretudo o 9 ou o ás. Sem o J, só com uma mão muito forte.",

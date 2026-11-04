@@ -805,7 +805,7 @@ export function botPlay(m: Match, seat: number, level: Level, rand: () => number
       // give the partner points: a ten or a big card we can spare
       const side = opts.filter((c) => suitOf(c) !== trump || led === trump);
       const pool = side.length ? side : opts;
-      const keep = (c: Card) => suitOf(c) !== led && master(c) && rankOf(c) === 1;
+      const keep = (c: Card) => suitOf(c) !== led && master(c) && points(c, trump) >= 10;
       const cands = pool.filter((c) => !keep(c) && (suitOf(c) !== trump || led !== trump || !master(c)));
       const from = cands.length ? cands : pool;
       const c = led === trump && following ? lowPts(from, trump) : from.reduce((a, b) => (points(b, trump) > points(a, trump) ? b : a));

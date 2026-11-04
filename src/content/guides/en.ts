@@ -985,12 +985,12 @@ const en: GuideSet = {
       intro:
         "Play Belote free online, the classic French card game, with Hops the frog as your partner against Pip and Shelly. Take the turned card's suit as trump or pass, follow suit, trump when you must, and call belote and rebelote with the King and Queen of trumps. The team that takes has to score more than the defenders or goes dedans. First team to 1000 wins (or 500 or 1500). Choose Easy, Medium or Hard, switch on annonces if you like, or play Belote online with friends.",
       howTo: [
-        "Belote uses 32 cards, 7 to Ace. You and Hops (across from you) play against Pip and Shelly. Everyone gets 5 cards and one card is turned up in the middle.",
-        "First round: each player in turn may take the turned card's suit as trump, or pass. If everyone passes, a second round lets you name any other suit. If all four pass twice, the cards are dealt again.",
-        "Whoever takes gets the turned card and 2 more; everyone else gets 3 more, so all hold 8. The player to the dealer's right leads, and play goes round to the right.",
-        "Follow the suit led. If you can't, you must trump, unless your partner is winning the trick. If an opponent has trumped, trump higher if you can, otherwise still play a trump. When trumps are led you must play a higher trump if you can.",
-        "Trumps rank Jack (20 points), 9 (14), Ace (11), 10 (10), King (4), Queen (3), 8, 7. Other suits: Ace (11), 10 (10), King (4), Queen (3), Jack (2), 9, 8, 7. The last trick is worth 10 more (dix de der): 162 points in all.",
-        "The King and Queen of trumps in one hand score 20: say belote with the first and rebelote with the second. The takers must score more than the defenders, or they are dedans and the defenders score all 162. Winning all 8 tricks is capot: 252.",
+        "32 cards, 7 to Ace. You and Hops (across) play against Pip and Shelly. Everyone gets 5 cards and one is turned up.",
+        "Take the turned card's suit as trump, or pass. If all pass, a second round lets you name another suit.",
+        "The taker gets the turned card and 2 more, the others 3 more. Play goes to the right.",
+        "Follow suit. If you can't, trump, unless Hops is winning the trick. Over-trump an opponent if you can; on a trump lead, play higher.",
+        "Trumps: J 20, 9 14, A 11, 10 10, K 4, Q 3. Other suits: A 11, 10 10, K 4, Q 3, J 2. Last trick +10: 162 in all.",
+        "King + Queen of trumps: belote, +20. The takers must beat the defenders or go dedans (162 to the others). All 8 tricks: capot, 252.",
       ],
       tips: [
         "Take with the Jack of trumps and at least two more trumps, especially the 9 or the Ace. Without the Jack you need a very strong hand.",

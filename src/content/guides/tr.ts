@@ -986,12 +986,12 @@ const tr: GuideSet = {
       intro:
         "Belote'u ücretsiz ve online oyna: klasik Fransız kart oyununda kurbağa Hops ortağın, rakiplerin Pip ve Shelly. Açılan kartın rengini koz olarak al ya da pas geç, renge uy, gerektiğinde kozla kes, kozun K ve Q'suyla belote ve rebelote de. Kozu alan takım savunmadan fazla puan yapmalı, yoksa dedans olur. 1000 puana (ya da 500 veya 1500) ilk ulaşan takım kazanır. Kolay, Orta ya da Zor seç, istersen deklarasyonları aç veya arkadaşlarınla online Belote oyna.",
       howTo: [
-        "Belote 7'den asa 32 kartla oynanır. Sen ve Hops (karşında) Pip ve Shelly'ye karşı oynarsınız. Herkese 5 kart dağıtılır ve ortaya bir kart açılır.",
-        "İlk tur: herkes sırayla açılan kartın rengini koz olarak alabilir ya da pas geçebilir. Herkes pas derse ikinci turda başka bir renk seçilebilir. Kimse almazsa kartlar yeniden dağıtılır.",
-        "Alan oyuncu açılan kartı ve 2 kart daha alır, diğerleri 3 kart: herkesin 8 kartı olur. Dağıtanın sağındaki oyuncu başlar ve oyun sağa doğru döner.",
-        "Açılan renge uymak zorundasın. O renk yoksa kozla kesmelisin, ama el ortağındaysa zorunda değilsin. Rakip kozla kestiyse yapabiliyorsan daha büyük koz at, yoksa yine de koz at. Koz açıldığında yapabiliyorsan büyütmelisin.",
-        "Kozda: J 20, 9 14, as 11, 10 10, K 4, Q 3, 8 ve 7 sıfır. Diğer renklerde: as 11, 10 10, K 4, Q 3, J 2, 9, 8 ve 7 sıfır. Son el 10 puan daha getirir (dix de der): toplam 162 puan.",
-        "Aynı eldeki kozun K ve Q'su 20 puan: ilkini oynarken belote, ikincisini oynarken rebelote de. Alan takım savunmadan fazla yapamazsa dedans olur ve 162 puanın hepsini savunma alır. 8 elin hepsini almak kapottur: 252 puan.",
+        "7'den asa 32 kart. Sen ve Hops (karşında) Pip ve Shelly'ye karşı. Herkese 5 kart dağıtılır ve sıradaki kart açılır.",
+        "Açılan kartın rengini koz olarak al ya da pas geç. Herkes pas derse ikinci turda başka bir renk seçebilirsin.",
+        "Alan oyuncu açılan kartı ve 2 kart daha, diğerleri 3 kart alır. Oyun sağa doğru döner.",
+        "Renge uy. Uyamıyorsan koz at, ama el Hops'taysa gerekmez. Rakibin kozunu geçebiliyorsan geç; koz açılınca büyüt.",
+        "Kozda: J 20, 9 14, as 11, 10 10, K 4, Q 3. Diğer renklerde: as 11, 10 10, K 4, Q 3, J 2. Son el +10: toplam 162.",
+        "Kozun K + Q'su: belote, +20. Alan takım savunmadan fazla yapmalı, yoksa dedans (162 rakibe). 8 elin hepsi: kapot, 252.",
       ],
       tips: [
         "Kozun J'si ve en az iki koz daha varsa al, özellikle 9 ya da as varsa. J olmadan almak için çok güçlü bir el gerekir.",

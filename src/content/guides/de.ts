@@ -986,12 +986,12 @@ const de: GuideSet = {
       intro:
         "Spiel Belote kostenlos online, das klassische französische Kartenspiel, im Team mit Hops dem Frosch gegen Pip und Shelly. Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe, bediene die Farbe, trumpfe, wenn du musst, und sag Belote und Rebelote mit König und Dame in Trumpf. Das Team, das genommen hat, muss mehr Punkte machen als die Verteidiger, sonst ist es dedans. Das erste Team mit 1000 Punkten gewinnt (oder 500 bzw. 1500). Wähle Leicht, Mittel oder Schwer, schalte Meldungen ein oder spiel Belote online mit Freunden.",
       howTo: [
-        "Belote wird mit 32 Karten von 7 bis Ass gespielt. Du und Hops (gegenüber) gegen Pip und Shelly. Jeder bekommt 5 Karten, und eine Karte wird in der Mitte aufgedeckt.",
-        "Erste Runde: Reihum darf jeder die Farbe der aufgedeckten Karte als Trumpf nehmen oder passen. Passen alle, darf in der zweiten Runde eine andere Farbe gewählt werden. Nimmt niemand, wird neu gegeben.",
-        "Wer nimmt, bekommt die aufgedeckte Karte und 2 weitere, alle anderen 3 weitere: Jeder hat 8 Karten. Der Spieler rechts vom Geber spielt aus, und es geht nach rechts herum.",
-        "Farbe muss bedient werden. Kannst du nicht bedienen, musst du trumpfen, außer dein Partner liegt im Stich vorn. Hat ein Gegner getrumpft, trumpfe höher, wenn du kannst, sonst trotzdem mit Trumpf. Wird Trumpf ausgespielt, musst du höher gehen, wenn du kannst.",
-        "In Trumpf: Bube 20, 9 14, Ass 11, 10 10, König 4, Dame 3, 8 und 7 null. In den anderen Farben: Ass 11, 10 10, König 4, Dame 3, Bube 2, 9, 8 und 7 null. Der letzte Stich zählt 10 extra (dix de der): 162 Punkte insgesamt.",
-        "König und Dame in Trumpf auf einer Hand zählen 20: Sag Belote beim ersten und Rebelote beim zweiten. Wer genommen hat, muss mehr machen als die Verteidiger, sonst ist er dedans und die Verteidiger bekommen alle 162. Alle 8 Stiche sind Capot: 252 Punkte.",
+        "32 Karten, 7 bis Ass. Du und Hops (gegenüber) gegen Pip und Shelly. Jeder bekommt 5 Karten, die nächste wird aufgedeckt.",
+        "Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe. Passen alle, darfst du in der zweiten Runde eine andere Farbe wählen.",
+        "Wer nimmt, bekommt die aufgedeckte Karte und 2 weitere, die anderen 3. Gespielt wird nach rechts.",
+        "Farbe bedienen. Sonst trumpfen, außer Hops liegt vorn. Einen Gegner übertrumpfen, wenn du kannst; bei Trumpf höher gehen.",
+        "Trumpf: Bube 20, 9 14, Ass 11, 10 10, König 4, Dame 3. Sonst: Ass 11, 10 10, König 4, Dame 3, Bube 2. Letzter Stich +10: 162 insgesamt.",
+        "König + Dame in Trumpf: Belote, +20. Die Nehmer müssen die Verteidiger übertreffen, sonst dedans (162 für die anderen). Alle 8 Stiche: Capot, 252.",
       ],
       tips: [
         "Nimm mit dem Trumpf-Buben und mindestens zwei weiteren Trümpfen, am besten der 9 oder dem Ass. Ohne Buben brauchst du ein sehr starkes Blatt.",

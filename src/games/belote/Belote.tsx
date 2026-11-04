@@ -145,6 +145,7 @@ function replay(log: Ev[], upto: number) {
         if (passes === 4 && round === 1) {
           round = 2;
           passes = 0;
+          bids.fill(null);
         }
       } else {
         bids[e.s] = e.suit;
@@ -327,6 +328,7 @@ export function Belote({ locale }: { locale: Locale }) {
     setTally(readTally(`belote-${md}`));
     sfx.flag();
     cardSfx.gather();
+    later(600, () => mRef.current === fresh && prompt(fresh));
   };
 
   function chooseMode(md: Mode) {
@@ -745,7 +747,6 @@ export function Belote({ locale }: { locale: Locale }) {
     if (d.takeAt < 0) return og.five;
     const later_ = og.log.slice(shown).filter((e): e is Extract<Ev, { t: "play" }> => e.t === "play" && e.s === me).map((e) => e.c);
     return sortHand([...og.hand, ...later_], og.trump);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, m, og, shown, me, d.takeAt]);
   const counts = online
     ? [0, 1, 2, 3].map((k) => (!og ? 0 : d.taker === null ? 5 : 8 - d.played[k]))
