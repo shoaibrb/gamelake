@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
           items: [
             "Ouvrez le [4 en ligne](/fr/jeux/4-en-ligne/) et touchez **En ligne**, à côté de Facile, Moyen, Difficile et 2 joueurs.",
             "Choisissez **Jouer avec un ami**. GameLake ouvre une table privée et affiche un lien.",
-            "Touchez **Partager** pour l'envoyer par SMS ou messagerie, ou **Copier le lien**. L'aperçu que reçoit votre ami ressemble à « Pebble204 vous invite à jouer à 4 en ligne ».",
+            "Touchez **Partager** pour l'envoyer par SMS ou messagerie, ou **Copier le lien**. L'aperçu que reçoit votre ami ressemble à « Pebble204 vous invite à jouer au 4 en ligne ».",
             "Votre ami touche le lien et arrive directement à votre table, dans son navigateur.",
             "La partie commence aussitôt. Vous jouez le premier coup, puis le premier joueur change à chaque partie.",
           ],

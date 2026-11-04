@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
           items: [
             "Abre el [Ajedrez](/es/juegos/ajedrez/) y toca **En línea**, junto a Fácil, Medio, Difícil y 2 jugadores.",
             "Elige **Jugar con un amigo**. GameLake abre una mesa privada y te muestra un enlace.",
-            "Toca **Compartir** para mandarlo por WhatsApp o cualquier app de mensajes, o **Copiar enlace**. La vista previa dice algo como \"Comet562 te invitó a jugar a Ajedrez\".",
+            "Toca **Compartir** para mandarlo por WhatsApp o cualquier app de mensajes, o **Copiar enlace**. La vista previa dice algo como \"Comet562 te invitó a jugar al ajedrez\".",
             "Tu amigo toca el enlace y llega directo a tu mesa, en el navegador de su celular o su computadora.",
             "La partida empieza enseguida. Hops te dice con qué color juegas esta vez, y el tablero gira para que tus piezas siempre queden abajo.",
           ],

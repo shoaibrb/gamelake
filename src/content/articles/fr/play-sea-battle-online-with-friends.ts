@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
           items: [
             "Ouvrez la [Bataille navale](/fr/jeux/bataille-navale/) et touchez **En ligne**, à côté de Facile, Moyen et Difficile.",
             "Choisissez **Jouer avec un ami**. GameLake ouvre une table privée pour vous deux et affiche un lien.",
-            "Touchez **Partager** pour l'envoyer par SMS, WhatsApp ou toute autre messagerie, ou **Copier le lien** pour le coller vous-même. L'aperçu que reçoit votre ami ressemble à « Lily557 vous invite à jouer à Bataille navale ».",
+            "Touchez **Partager** pour l'envoyer par SMS, WhatsApp ou toute autre messagerie, ou **Copier le lien** pour le coller vous-même. L'aperçu que reçoit votre ami ressemble à « Lily557 vous invite à jouer à la bataille navale ».",
             "Votre ami touche le lien. Le jeu s'ouvre dans son navigateur et il prend place à votre table, sans téléchargement ni inscription.",
             "La bataille commence dès son arrivée. Gardez la page ouverte en attendant.",
           ],

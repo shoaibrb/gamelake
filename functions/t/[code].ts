@@ -60,6 +60,72 @@ const T: Record<Locale, { play: (who: string, game: string) => string; race: (wh
   },
 };
 
+/**
+ * French and Spanish put an article after "jouer à" / "jugar a" ("jouer aux échecs", "jugar al ajedrez"), and the
+ * challenge reads best the same way ("vous défie au sudoku", "te reta al sudoku"). Game id → that phrase.
+ * Games missing here fall back to the plain templates above.
+ */
+const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
+  fr: {
+    chess: "aux échecs",
+    checkers: "aux dames",
+    dominoes: "aux dominos",
+    tictactoe: "au morpion",
+    battleship: "à la bataille navale",
+    ludo: "aux petits chevaux",
+    connect4: "au 4 en ligne",
+    reversi: "au Reversi",
+    mancala: "au mancala",
+    pingpong: "au ping-pong",
+    crossword: "aux mots croisés",
+    wordguess: "au Mot mystère",
+    wordsearch: "aux mots mêlés",
+    sudoku: "au sudoku",
+    minesweeper: "au démineur",
+    nonograms: "au logimage",
+    watersort: "au Water Sort",
+    jigsaw: "au puzzle",
+    "2048": "au 2048",
+    spacerocks: "aux Rochers de l'espace",
+    minigolf: "au mini-golf",
+    brickbreaker: "au casse-briques",
+    pinball: "au flipper",
+    whackamole: "au Tape-taupe",
+    dinorun: "au jeu du dinosaure",
+  },
+  es: {
+    chess: "al ajedrez",
+    checkers: "a las damas",
+    dominoes: "al dominó",
+    tictactoe: "al tres en raya",
+    battleship: "a Hundir la flota",
+    ludo: "al Ludo",
+    connect4: "al 4 en raya",
+    reversi: "al Reversi",
+    mancala: "al Mancala",
+    pingpong: "al ping pong",
+    crossword: "al crucigrama",
+    wordguess: "a Adivina la palabra",
+    wordsearch: "a la sopa de letras",
+    sudoku: "al sudoku",
+    minesweeper: "al buscaminas",
+    nonograms: "a los nonogramas",
+    watersort: "a Ordenar colores",
+    jigsaw: "al rompecabezas",
+    "2048": "al 2048",
+    spacerocks: "a Rocas espaciales",
+    minigolf: "al minigolf",
+    brickbreaker: "al Brick Breaker",
+    pinball: "al pinball",
+    whackamole: "a Golpea al topo",
+    dinorun: "al juego del dinosaurio",
+  },
+};
+const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => string; race: (who: string, g: string) => string }>> = {
+  fr: { play: (w, g) => `${w} vous invite à jouer ${g}`, race: (w, g) => `${w} vous défie ${g}` },
+  es: { play: (w, g) => `${w} te invitó a jugar ${g}`, race: (w, g) => `${w} te reta ${g}` },
+};
+
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, params }) => {
@@ -83,7 +149,9 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const name = game.name[locale];
   const who = info.host || t.someone;
   const race = metaOf(info.game as TableGame).kind === "race";
-  const title = race ? t.race(who, name) : t.play(who, name);
+  const withArticle = WITH_ARTICLE[locale]?.[game.id];
+  const at = withArticle ? ARTICLE_TITLE[locale] : undefined;
+  const title = at && withArticle ? (race ? at.race(who, withArticle) : at.play(who, withArticle)) : race ? t.race(who, name) : t.play(who, name);
   const target = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
   target.searchParams.set("table", code);
   const cover = coverUrl(game.art);
