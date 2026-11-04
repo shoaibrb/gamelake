@@ -22,6 +22,7 @@ import {
   type TableView,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
+import { sendDueReminders } from "../../server/push";
 import { PLUGINS } from "./plugins";
 import type { LivePlugin, RacePlugin, TurnPlugin } from "./plugins/types";
 
@@ -665,5 +666,19 @@ export class Lobby extends DurableObject<Env> {
 export default {
   async fetch(): Promise<Response> {
     return new Response("GameLake tables. Nothing to see here.", { status: 404 });
+  },
+  /** Every 15 minutes: send the daily-puzzle reminders that are due (see server/push.ts). */
+  async scheduled(_event, env, ctx): Promise<void> {
+    if (!env.DB) return;
+    const db = env.DB;
+    ctx.waitUntil(
+      (async () => {
+        // a few rounds per run; each round stays under the outgoing-request cap
+        for (let i = 0; i < 3; i++) {
+          const r = await sendDueReminders(db, 15);
+          if (r.remaining === 0) break;
+        }
+      })(),
+    );
   },
 } satisfies ExportedHandler<Env>;

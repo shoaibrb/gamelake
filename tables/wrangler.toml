@@ -5,6 +5,10 @@ main = "src/index.ts"
 compatibility_date = "2026-06-01"
 workers_dev = false
 
+# Daily-puzzle reminders (push). The GitHub "Daily reminders" job is only a backup: its hourly schedule often skips runs.
+[triggers]
+crons = ["*/15 * * * *"]
+
 [[durable_objects.bindings]]
 name = "TABLE"
 class_name = "Table"

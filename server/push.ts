@@ -63,3 +63,39 @@ export async function sendPush(endpoint: string, v: Vapid): Promise<"ok" | "gone
     return "error";
   }
 }
+
+/** Reminders go out from 9 am until this hour (local), so a late check still reaches people, never at night. */
+const REMIND_FROM = 9;
+const REMIND_UNTIL = 21;
+
+/**
+ * Send today's reminder to every subscriber whose local time is between 9 am and 10 pm and who hasn't had
+ * one today. Safe to call as often as you like (each player gets at most one a day), so a missed or late
+ * run only delays a reminder instead of skipping the day. Sends at most `limit` per call (outgoing request
+ * caps); `remaining` says how many are still due.
+ */
+export async function sendDueReminders(db: D1Database, limit = 40, nowMs = Date.now()) {
+  const v = await vapidKeys(db);
+  const rows = await db.prepare("SELECT endpoint, tz, last_day FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null }>();
+  const all = rows.results ?? [];
+  const due = all.filter((r) => {
+    const local = new Date(nowMs + r.tz * 60_000);
+    const h = local.getUTCHours();
+    return h >= REMIND_FROM && h <= REMIND_UNTIL && r.last_day !== local.toISOString().slice(0, 10);
+  });
+  const batch = due.slice(0, limit);
+  let sent = 0;
+  let gone = 0;
+  for (const r of batch) {
+    const res = await sendPush(r.endpoint, v);
+    const day = new Date(nowMs + r.tz * 60_000).toISOString().slice(0, 10);
+    if (res === "gone") {
+      await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(r.endpoint).run();
+      gone++;
+    } else {
+      await db.prepare("UPDATE push_subs SET last_day = ? WHERE endpoint = ?").bind(day, r.endpoint).run();
+      if (res === "ok") sent++;
+    }
+  }
+  return { sent, gone, remaining: due.length - batch.length, subscribers: all.length };
+}

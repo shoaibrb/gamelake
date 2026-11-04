@@ -6,7 +6,7 @@
  * and password, which lets the same progress load on any device.
  */
 
-import { allowedEndpoint, sendPush, vapidKeys } from "../../server/push";
+import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push";
 import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
@@ -715,32 +715,10 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       return json({ ok: true });
     }
     if (path === "push/tick" && method === "POST") {
-      // called every hour by the GitHub job; sends to everyone for whom it's now 9 am
+      // backup trigger for the GitHub job; the tables Worker's cron calls sendDueReminders directly
       const key = req.headers.get("x-cron-key") ?? "";
       if (!env.CRON_KEY || env.CRON_KEY.length < 20 || !safeEqual(await sha256hex(key), await sha256hex(env.CRON_KEY))) return fail(404, "not_found");
-      const v = await vapidKeys(db);
-      const nowMs = Date.now();
-      const rows = await db.prepare("SELECT endpoint, tz, last_day FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null }>();
-      const due = (rows.results ?? []).filter((r) => {
-        const local = new Date(nowMs + r.tz * 60_000);
-        return local.getUTCHours() === 9 && r.last_day !== local.toISOString().slice(0, 10);
-      });
-      // Pages Functions allow ~50 outgoing requests per call; the job calls again while some remain
-      const batch = due.slice(0, 40);
-      let sent = 0;
-      let gone = 0;
-      for (const r of batch) {
-        const res = await sendPush(r.endpoint, v);
-        const day = new Date(nowMs + r.tz * 60_000).toISOString().slice(0, 10);
-        if (res === "gone") {
-          await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(r.endpoint).run();
-          gone++;
-        } else {
-          await db.prepare("UPDATE push_subs SET last_day = ? WHERE endpoint = ?").bind(day, r.endpoint).run();
-          if (res === "ok") sent++;
-        }
-      }
-      return json({ sent, gone, remaining: due.length - batch.length, subscribers: rows.results?.length ?? 0 });
+      return json(await sendDueReminders(db));
     }
 
     // ---- public site config (ad placements) ----------------------------------

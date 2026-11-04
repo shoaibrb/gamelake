@@ -1,5 +1,6 @@
-# Every hour, ask gamelake.com to send the daily-puzzle reminder to players
-# for whom it is now 9 am. The site only sends each player one reminder a day.
+# Backup for the daily-puzzle reminders. The main sender is the gamelake-tables Worker's
+# cron (every 15 minutes, tables/wrangler.toml); GitHub often skips scheduled runs.
+# Either one sends each player at most one reminder a day, between 9 am and 10 pm local.
 # Needs the repository secret CRON_KEY (Settings > Secrets and variables > Actions).
 name: Daily reminders
 
