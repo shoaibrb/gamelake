@@ -6,6 +6,7 @@ import type { EndCard } from "./GameShell";
 import type { Mood } from "./Mascot";
 import { vsStrings } from "./gameStrings";
 import { fmtTime, onlineStrings } from "./onlineStrings";
+import { wonBy } from "./tableProtocol";
 import type { Profile } from "./profile";
 import { haptic, sfx } from "./sfx";
 import type { TableApi } from "./useTable";
@@ -63,7 +64,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     if (!v || v.status !== "over" || v.round === 0 || recorded.current === v.round) return;
     recorded.current = v.round;
     const w = v.winner;
-    const result: "won" | "lost" | "draw" = w === "draw" || w === null ? "draw" : w === v.you ? "won" : "lost";
+    const result: "won" | "lost" | "draw" = w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you) ? "won" : "lost";
     const r = finishVs(game, "online", result, profile);
     setProfile(r.profile);
     const wname = typeof w === "number" ? nameOf(w) : "";

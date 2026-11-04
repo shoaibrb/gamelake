@@ -1391,6 +1391,26 @@ function hearts() {
   return o;
 }
 
+/* ---------- Spades: the Ace of spades trumps the trick on a felt table, bids on the lily-pad chips ---------- */
+function spades() {
+  let o = sh(200, 350, 168, 15, 0.3);
+  o += `<ellipse cx="200" cy="214" rx="178" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="204" rx="178" ry="118" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="204" rx="158" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // three cards of the trick (hearts led), the Ace of spades cutting in on top
+  const w = 56, h = 80;
+  o += `<g transform="rotate(-16 132 196)">${card(104, 156, w, h, "Kh", true)}</g>`;
+  o += `<g transform="rotate(12 268 190)">${card(240, 150, w, h, "Qh", true)}</g>`;
+  o += `<g transform="rotate(-2 200 150)">${card(172, 104, w, h, "9h", true)}</g>`;
+  o += sh(204, 268, 38, 7, 0.32);
+  o += `<g transform="rotate(6 204 214)">${card(170, 168, 66, 94, "As", true)}</g>`;
+  // bid chips: "4" and "Nil" on lily pads
+  const chip = (cx, cy, txt, fill) =>
+    `<ellipse cx="${cx}" cy="${cy + 4}" rx="26" ry="20" fill="#1F5A0A"/><ellipse cx="${cx}" cy="${cy}" rx="26" ry="20" fill="${fill}"/>` +
+    `<path d="M${cx - 5} ${cy - 20} L${cx + 5} ${cy - 20} L${cx} ${cy - 8}Z" fill="#1D7A55"/>` + T(cx, cy + 3, txt, txt.length > 2 ? 15 : 20, INK);
+  o += chip(70, 292, "4", "#9BE36B") + chip(330, 292, "NIL", LIME);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1406,6 +1426,7 @@ const COVERS = {
   scramble,
   groups,
   hearts,
+  spades,
 };
 
 const q = new URLSearchParams(location.search);

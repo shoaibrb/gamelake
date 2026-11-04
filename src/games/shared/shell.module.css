@@ -111,7 +111,9 @@
   vertical-align: middle;
   cursor: pointer;
 }
-.coachLayer {
+/* doubled so it wins over the end card's .end rule (absolute, z-index 6) whatever order the stylesheets load in:
+   the "How to play" card must sit above any game's own overlays */
+.coachLayer.coachLayer {
   position: fixed;
   z-index: 1000;
   padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));

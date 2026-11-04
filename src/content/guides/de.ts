@@ -922,6 +922,36 @@ const de: GuideSet = {
         ["Kann ich Hearts online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, 2, 3 oder 4 Spieler, und schick den Link. Hops und seine Freunde füllen freie Plätze, und der Tisch prüft jeden Zug."],
       ],
     },
+    spades: {
+      intro:
+        "Spiel Spades kostenlos online im Team mit Hops dem Frosch gegen Pip und Shelly. Sag an, wie viele Stiche du machst, bediene die Farbe und stich mit Pik, das jede andere Farbe schlägt. Erfüllt euer Team die Ansage, gibt es 10 Punkte pro Stich; vermeide zu viele Überstiche oder sag Null an und mach gar keinen Stich. Das erste Team mit 500 Punkten gewinnt, im kurzen Spiel mit 250. Wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel Spades online mit Freunden.",
+      howTo: [
+        "Jeder bekommt 13 Karten. Du sitzt unten, dein Partner Hops dir gegenüber; Pip und Shelly sind das andere Team.",
+        "Sag an, wie viele Stiche du machen willst, von 1 bis 13, oder Null, wenn du keinen machen willst. Deine Ansage und die von Hops ergeben zusammen den Kontrakt eures Teams.",
+        "Der Spieler links vom Geber spielt aus. Bediene die ausgespielte Farbe, wenn du kannst; sonst darfst du jede Karte spielen, auch ein Pik zum Stechen.",
+        "Das höchste Pik gewinnt den Stich, oder wenn kein Pik fiel, die höchste Karte der ausgespielten Farbe. Pik darf erst ausgespielt werden, wenn schon einmal Pik auf eine andere Farbe gespielt wurde.",
+        "Erfüllt ihr den Kontrakt, gibt es 10 Punkte pro angesagtem Stich und 1 Punkt pro Überstich. Verfehlt ihr ihn, verliert ihr 10 Punkte pro angesagtem Stich. Je 10 Überstiche kosten 100 Punkte.",
+        "Eine Null bringt 100 Punkte, wenn der Spieler keinen Stich macht, und kostet 100, wenn er einen macht. Die blinde Null, angesagt ohne die Karten anzusehen, zählt 200 und ist nur erlaubt, wenn dein Team 100 Punkte oder mehr zurückliegt.",
+      ],
+      tips: [
+        "Zähl sichere Stiche: Asse, geschützte Könige (mit einer weiteren Karte der Farbe) und hohe Pik. Für eine lange Pikfarbe kommt etwa einer dazu; sag lieber etwas zu wenig an als zu viel.",
+        "Hör auf Hops' Ansage. Sagt er viel an, braucht euer Team weniger Stiche von dir; sagt er Null, nimm du die Stiche, die ihm zufallen könnten.",
+        "Kurz in einer Farbe? Ist sie weg, kannst du sie mit einem kleinen Pik stechen. Eine oder zwei Karten einer Farbe sind einen Stich wert, wenn du Pik übrig hast.",
+        "Sammle keine Überstiche, die du nicht brauchst. Steht der Kontrakt, spiel niedrig und lass das andere Team die Stiche machen.",
+        "Bring die Gegner zu Fall: Brauchen sie jeden Stich, halte deine hohen Karten zurück und stich ihre Gewinner.",
+        "Null ansagen? Das klappt am besten ohne Asse und Könige, mit wenig Pik und niedrigen Karten in jeder Farbe. Wirf deine höchsten Karten ab, wann immer du nicht bedienen kannst.",
+        "Am Lernen? Drück Zeig's mir: Hops schlägt eine Ansage vor oder hebt die Karte zum Spielen hervor und sagt in einer Zeile, warum. Spiele mit Hilfe sind Übung und zählen nicht als Siege.",
+        "Schalte den klassischen Look ein für einen grünen Filztisch, weiße Karten und ein graues Punktefenster.",
+      ],
+      faq: [
+        ["Wie spielt man Spades?", "Vier Spieler in zwei Zweierteams sagen an, wie viele Stiche sie machen. Dann werden 13 Stiche gespielt, wobei man bedient, wenn man kann; Pik ist immer Trumpf. Erfüllt euer Team die Ansage, gibt es 10 Punkte pro Stich. Das erste Team mit 500 Punkten gewinnt."],
+        ["Wie wird bei Spades gezählt?", "Ein Team, das seine Ansage erfüllt, bekommt 10 Punkte pro angesagtem Stich und 1 Punkt pro Überstich. Ein Team, das sie verfehlt, verliert 10 Punkte pro angesagtem Stich. Null zählt +100 oder −100, blinde Null +200 oder −200."],
+        ["Was sind Überstiche bei Spades?", "Überstiche (englisch Bags) sind die Stiche, die ein Team über seine Ansage hinaus macht. Jeder bringt 1 Punkt, aber je 10 Überstiche kosten 100 Punkte, deshalb lohnt es sich selten, sie absichtlich zu sammeln."],
+        ["Wann darf man Pik ausspielen?", "Erst wenn Pik gebrochen ist, also jemand ein Pik auf eine andere Farbe gespielt hat, weil er nicht bedienen konnte. Hast du nur noch Pik, darfst du trotzdem eins ausspielen."],
+        ["Was ist das Tagesblatt?", "Jeden Tag bekommen alle dieselben Spades-Karten und spielen eine Runde mit Hops. Par ist die Punktzahl, die Hops' Team auf deinem Platz schafft; erreiche sie oder schlag sie."],
+        ["Kann ich Spades online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Zu zweit spielt ihr gegeneinander, jeder mit einem von Hops' Freunden als Partner; zu viert zwei gegen zwei. Hops und seine Freunde füllen freie Plätze. Schnelles Spiel findet dir einen anderen Spieler."],
+      ],
+    },
   },
 };
 

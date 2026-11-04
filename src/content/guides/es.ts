@@ -923,6 +923,36 @@ const es: GuideSet = {
         ["¿Puedo jugar a Corazones online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, escoge 2, 3 o 4 jugadores y envía el enlace. Hops y sus amigos ocupan los asientos libres y la mesa comprueba cada jugada."],
       ],
     },
+    spades: {
+      intro:
+        "Juega a Spades gratis online en pareja con Hops la rana contra Pip y Shelly. Apuesta cuántas bazas harás, sigue el palo y fálla con picas, que ganan a cualquier otro palo. Cumple la apuesta de tu equipo para sumar 10 puntos por baza, evita las bazas de más (sobras) o apuesta Nil y no hagas ninguna. Gana el primer equipo que llega a 500, o a 250 en la partida corta. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega a Spades online con amigos.",
+      howTo: [
+        "Cada jugador recibe 13 cartas. Tú estás abajo y Hops, tu pareja, enfrente; Pip y Shelly forman el otro equipo.",
+        "Apuesta cuántas bazas crees que ganarás, de 1 a 13, o Nil si crees que no harás ninguna. Tu apuesta y la de Hops suman el contrato de tu equipo.",
+        "Sale el jugador a la izquierda del que reparte. Sigue el palo que se jugó si puedes; si no, juega cualquier carta, incluida una pica para fallar.",
+        "Gana la baza la pica más alta o, si nadie jugó picas, la carta más alta del palo de salida. No se puede salir con picas hasta que alguien haya jugado una sobre otro palo.",
+        "Si cumples el contrato sumas 10 puntos por baza apostada, más 1 punto por cada baza de más (una sobra). Si no lo cumples, pierdes 10 puntos por baza apostada. Cada 10 sobras restan 100 puntos.",
+        "Un Nil vale 100 puntos si ese jugador no hace ninguna baza y resta 100 si hace alguna. El Nil a ciegas, apostado sin mirar las cartas, vale 200 y solo se permite si tu equipo pierde por 100 o más.",
+      ],
+      tips: [
+        "Cuenta las bazas seguras: ases, reyes protegidos (con otra carta del palo) y picas altas. Suma una por un palo largo de picas y apuesta un poco por debajo, nunca por encima.",
+        "Fíjate en la apuesta de Hops. Si apuesta alto, tu equipo necesita menos bazas tuyas; si apuesta Nil, gana tú las bazas que a él le podrían caer.",
+        "¿Tienes pocas cartas de un palo? Cuando se te acaben podrás fallar con una pica pequeña. Tener una o dos cartas de un palo vale una baza si te sobran picas.",
+        "No acumules sobras que no necesitas. Cuando el contrato esté asegurado, juega bajo y deja que el otro equipo gane bazas.",
+        "Haz fallar al rival: cuando necesite todas las bazas, guarda tus cartas altas y falla sus cartas ganadoras.",
+        "¿Vas a apostar Nil? Funciona mejor sin ases ni reyes, con pocas picas y cartas bajas en todos los palos. Descarta tus cartas más altas siempre que no puedas seguir el palo.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops te sugiere una apuesta o ilumina la carta que conviene jugar y te dice por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
+        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas y una ventana de puntos gris.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Spades?", "Cuatro jugadores en dos parejas apuestan cuántas bazas harán. Luego se juegan 13 bazas siguiendo el palo cuando se puede; las picas siempre son triunfo. Cumple la apuesta de tu equipo y sumas 10 puntos por baza. Gana el primer equipo que llega a 500 puntos."],
+        ["¿Cómo se puntúa en Spades?", "El equipo que cumple su apuesta suma 10 puntos por baza apostada y 1 punto por cada baza de más. El que no llega pierde 10 puntos por baza apostada. El Nil vale +100 o −100 y el Nil a ciegas +200 o −200."],
+        ["¿Qué son las sobras en Spades?", "Las sobras son las bazas que un equipo hace por encima de su apuesta. Cada una vale 1 punto, pero cada 10 sobras restan 100 puntos, así que buscarlas casi nunca compensa."],
+        ["¿Cuándo se puede salir con picas?", "Solo cuando las picas están rotas, es decir, cuando alguien ha jugado una pica sobre otro palo porque no podía seguirlo. Si solo tienes picas, puedes salir con una igualmente."],
+        ["¿Qué es el reparto del día?", "Cada día todo el mundo recibe el mismo reparto de Spades y juega una mano con Hops. El par es la puntuación que consigue el equipo de Hops jugando en tu asiento; iguálalo o supéralo."],
+        ["¿Puedo jugar a Spades online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Si sois dos, jugáis uno contra otro con los amigos de Hops como pareja; con cuatro, dos contra dos. Hops y sus amigos ocupan los asientos libres. Partida rápida te busca otro jugador."],
+      ],
+    },
   },
 };
 

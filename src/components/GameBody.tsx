@@ -40,6 +40,7 @@ import { Mancala } from "@/games/mancala/Mancala";
 import { Scramble } from "@/games/scramble/Scramble";
 import { Groups } from "@/games/groups/Groups";
 import { Hearts } from "@/games/hearts/Hearts";
+import { Spades } from "@/games/spades/Spades";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -141,6 +142,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Groups locale={locale} />
       ) : game.id === "hearts" ? (
         <Hearts locale={locale} />
+      ) : game.id === "spades" ? (
+        <Spades locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

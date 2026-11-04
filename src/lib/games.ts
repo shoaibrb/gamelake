@@ -36,7 +36,8 @@ export type GameArt =
   | "mancala"
   | "scramble"
   | "groups"
-  | "hearts";
+  | "hearts"
+  | "spades";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -57,6 +58,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "scramble",
   "groups",
   "hearts",
+  "spades",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -691,6 +693,22 @@ export const games: Game[] = [
       tr: "Hops ve arkadaşlarıyla kupalardan ve maça kızından kaç.",
       fr: "Évitez les cœurs et la dame de pique avec Hops et ses amis.",
       de: "Weiche Herzen und der Pik-Dame aus, mit Hops und Freunden.",
+    },
+  },
+  {
+    id: "spades",
+    art: "spades",
+    category: "cards",
+    daily: true,
+    name: { en: "Spades", es: "Spades", pt: "Spades", tr: "Spades", fr: "Spades", de: "Spades" },
+    slug: { en: "spades", es: "spades", pt: "spades", tr: "spades", fr: "spades", de: "spades" },
+    blurb: {
+      en: "Team up with Hops, bid your tricks and trump with spades.",
+      es: "Forma pareja con Hops, apuesta tus bazas y gana con picas.",
+      pt: "Faça dupla com o Hops, aposte suas vazas e corte com espadas.",
+      tr: "Hops'la takım ol, sözünü ver, maçayla kes.",
+      fr: "Faites équipe avec Hops, annoncez vos plis et coupez à pique.",
+      de: "Spiel im Team mit Hops, sag deine Stiche an und stich mit Pik.",
     },
   },
 ];

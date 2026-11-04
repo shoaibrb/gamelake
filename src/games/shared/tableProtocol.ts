@@ -25,6 +25,9 @@ export type GameMeta = {
   byLocale?: boolean;
   /** Seconds per turn (turn games). Default TURN_S. */
   turnS?: number;
+  /** Partnership game (Spades): seats across the table, i and i + 2, win together. `result` names
+   *  either seat of the winning pair; the round counts as a win for both. */
+  partners?: boolean;
 };
 
 /** Every game that can be played at an online table. */
@@ -57,13 +60,17 @@ export const TABLE_GAMES = {
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
-  // 2–4 people; Hop's pond friends play the hands nobody sits at
+  // 2–4 people; Hops' pond friends play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
 export const isTableGame = (g: string): g is TableGame => Object.prototype.hasOwnProperty.call(TABLE_GAMES, g);
 export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
+/** Does a round won by `winner` count as won for `seat`? (Partners across the table win together.) */
+export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number) =>
+  typeof winner === "number" && (winner === seat || (!!metaOf(g).partners && winner % 2 === seat % 2));
 
 /** Seconds a quick-match player waits for someone before Hops takes the seat. */
 export const WAIT_FOR_PLAYER_S = 20;

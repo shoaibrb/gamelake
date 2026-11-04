@@ -20,6 +20,7 @@ import {
   type ServerMsg,
   type TableGame,
   type TableView,
+  wonBy,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { sendDueReminders } from "../../server/push";
@@ -306,7 +307,7 @@ export class Table extends DurableObject<Env> {
     s.reason = reason;
     s.turnEnds = null;
     s.botAt = null;
-    if (winner !== "draw") s.score[winner]++;
+    if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i) && s.score[i]++);
     this.record(s, winner);
   }
 
@@ -323,7 +324,7 @@ export class Table extends DurableObject<Env> {
     const at = Math.floor(Date.now() / 1000);
     const day = new Date().toISOString().slice(0, 10);
     const rows = people.map(({ p, i }) => {
-      const won = winner === i ? 1 : 0;
+      const won = wonBy(s.game, winner, i) ? 1 : 0;
       const score = won ? 300 : winner === "draw" ? 80 : 0;
       return db
         .prepare(

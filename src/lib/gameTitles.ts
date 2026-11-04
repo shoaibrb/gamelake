@@ -342,6 +342,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Kalaha kostenlos online: Steine verteilen, im eigenen Speicher landen und nochmal ziehen, erbeuten. Gegen Hops, mit Freunden online oder im Tagesrätsel.",
     },
   },
+  spades: {
+    en: {
+      title: "Spades Card Game: Play Free Online",
+      description: "Play Spades free online: team up with Hops, bid your tricks, go Nil and trump with spades. Easy to Hard, a Daily deal and online tables with friends.",
+    },
+    es: {
+      title: "Spades online gratis: juego de cartas de picas",
+      description: "Juega a Spades gratis: forma pareja con Hops, apuesta tus bazas, prueba el Nil y gana con picas. De fácil a difícil, reparto diario y mesas online.",
+    },
+    pt: {
+      title: "Spades online grátis: jogo de cartas",
+      description: "Jogue Spades grátis: faça dupla com o Hops, aposte suas vazas, arrisque o Nil e corte com espadas. Do fácil ao difícil, mão diária e mesas online.",
+    },
+    tr: {
+      title: "Spades oyna: ücretsiz eşli kart oyunu",
+      description: "Spades'i ücretsiz oyna: Hops'la takım ol, kaç el alacağını söyle, Nil de ve maçayla kes. Kolaydan zora, günlük dağıtım ve arkadaşlarla online masa.",
+    },
+    fr: {
+      title: "Spades en ligne gratuit : jeu de cartes",
+      description: "Jouez au Spades gratuitement : faites équipe avec Hops, annoncez vos plis, tentez le Nil et coupez à pique. Du facile au difficile, donne du jour.",
+    },
+    de: {
+      title: "Spades online spielen: Kartenspiel gratis",
+      description: "Spades kostenlos spielen: Im Team mit Hops Stiche ansagen, Nil wagen und mit Pik stechen. Leicht bis schwer, Tagesblatt und Online-Tische mit Freunden.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

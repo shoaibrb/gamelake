@@ -922,6 +922,36 @@ const pt: GuideSet = {
         ["Posso jogar Copas online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e envie o link. O Hops e seus amigos ocupam os lugares vazios e a mesa confere cada jogada."],
       ],
     },
+    spades: {
+      intro:
+        "Jogue Spades grátis online em dupla com o Hops, o sapo, contra Pip e Shelly. Aposte quantas vazas vai fazer, siga o naipe e corte com espadas, que vencem qualquer outro naipe. Cumpra a aposta da sua dupla para ganhar 10 pontos por vaza, evite vazas a mais (sobras) ou aposte Nil e não faça nenhuma. Vence a primeira dupla que chegar a 500, ou a 250 na partida curta. Escolha Fácil, Médio ou Difícil, experimente a mão do dia ou jogue Spades online com amigos.",
+      howTo: [
+        "Cada jogador recebe 13 cartas. Você fica embaixo e o Hops, seu parceiro, fica à sua frente; Pip e Shelly formam a outra dupla.",
+        "Aposte quantas vazas acha que vai ganhar, de 1 a 13, ou Nil se acha que não vai fazer nenhuma. A sua aposta e a do Hops somam o contrato da dupla.",
+        "Começa o jogador à esquerda de quem deu as cartas. Siga o naipe que foi jogado se puder; se não puder, jogue qualquer carta, inclusive uma espada para cortar.",
+        "Ganha a vaza a espada mais alta ou, se ninguém jogou espadas, a carta mais alta do naipe de saída. Não se pode sair de espadas até que alguém tenha jogado uma em outro naipe.",
+        "Cumprindo o contrato, você ganha 10 pontos por vaza apostada, mais 1 ponto por vaza a mais (uma sobra). Se não cumprir, perde 10 pontos por vaza apostada. Cada 10 sobras tiram 100 pontos.",
+        "Um Nil vale 100 pontos se o jogador não fizer nenhuma vaza e tira 100 se fizer alguma. O Nil às cegas, apostado sem olhar as cartas, vale 200 e só é permitido quando sua dupla está perdendo por 100 ou mais.",
+      ],
+      tips: [
+        "Conte as vazas certas: ases, reis protegidos (com mais uma carta do naipe) e espadas altas. Some uma por um naipe longo de espadas e aposte um pouco abaixo, nunca acima.",
+        "Preste atenção na aposta do Hops. Se ele apostar alto, a dupla precisa de menos vazas suas; se ele apostar Nil, ganhe você as vazas que poderiam cair para ele.",
+        "Tem poucas cartas de um naipe? Quando acabarem, você pode cortar com uma espada pequena. Ter uma ou duas cartas de um naipe vale uma vaza se sobrarem espadas.",
+        "Não junte sobras que você não precisa. Com o contrato garantido, jogue baixo e deixe a outra dupla ganhar vazas.",
+        "Faça a outra dupla falhar: quando ela precisar de todas as vazas, guarde suas cartas altas e corte as cartas vencedoras dela.",
+        "Vai apostar Nil? Funciona melhor sem ases nem reis, com poucas espadas e cartas baixas em todos os naipes. Descarte suas cartas mais altas sempre que não puder seguir o naipe.",
+        "Aprendendo? Toque em Me ensina: o Hops sugere uma aposta ou destaca a carta a jogar e diz o porquê em uma linha. Partidas com ajuda são treino e não contam como vitórias.",
+        "Ligue o visual clássico para jogar numa mesa de feltro verde com cartas brancas e uma janela de pontos cinza.",
+      ],
+      faq: [
+        ["Como se joga Spades?", "Quatro jogadores em duas duplas apostam quantas vazas vão fazer. Depois jogam 13 vazas, seguindo o naipe quando podem; espadas são sempre trunfo. Cumpra a aposta da dupla e ganhe 10 pontos por vaza. Vence a primeira dupla a chegar a 500 pontos."],
+        ["Como funciona a pontuação no Spades?", "A dupla que cumpre a aposta ganha 10 pontos por vaza apostada e 1 ponto por vaza a mais. A que não cumpre perde 10 pontos por vaza apostada. O Nil vale +100 ou −100 e o Nil às cegas +200 ou −200."],
+        ["O que são sobras no Spades?", "Sobras são as vazas que uma dupla faz além da aposta. Cada uma vale 1 ponto, mas cada 10 sobras tiram 100 pontos, então juntá-las de propósito quase nunca compensa."],
+        ["Quando posso sair de espadas?", "Só depois que as espadas forem quebradas, ou seja, quando alguém tiver jogado uma espada em outro naipe por não ter como segui-lo. Se você só tiver espadas, pode sair com uma mesmo assim."],
+        ["O que é a mão do dia?", "Todo dia todos recebem as mesmas cartas de Spades e jogam uma mão com o Hops. O par é a pontuação que a dupla do Hops faz jogando no seu lugar; iguale ou supere."],
+        ["Posso jogar Spades online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Com dois, vocês jogam um contra o outro, cada um com um amigo do Hops de parceiro; com quatro, é dupla contra dupla. O Hops e os amigos ocupam os lugares vazios. A Partida rápida encontra outro jogador para você."],
+      ],
+    },
   },
 };
 

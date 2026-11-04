@@ -922,6 +922,36 @@ const tr: GuideSet = {
         ["Arkadaşlarımla online Hearts oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve arkadaşları oturur, masa her hamleyi kontrol eder."],
       ],
     },
+    spades: {
+      intro:
+        "Spades'i ücretsiz ve online oyna: kurbağa Hops'la takım olup Pip ve Shelly'ye karşı yarış. Kaç el alacağını söyle, aynı türden kart at ve her türü yenen maçayla kes. Takımının sözünü tutarsan el başına 10 puan kazanırsın; fazla elden (fazlalardan) kaçın ya da Nil deyip hiç el alma. 500 puana ilk ulaşan takım kazanır, kısa oyunda 250. Kolay, Orta ya da Zor seç, günün dağıtımını dene veya arkadaşlarınla online Spades oyna.",
+      howTo: [
+        "Herkese 13 kart dağıtılır. Sen altta oturursun, ortağın Hops karşında; Pip ve Shelly diğer takımdır.",
+        "Kaç el alacağını düşünüyorsan söyle: 1'den 13'e kadar, ya da hiç el almayacaksan Nil. Senin sözün ve Hops'un sözü takımınızın kontratını oluşturur.",
+        "Dağıtanın solundaki oyuncu ilk kartı atar. Elinde varsa açılan türden kart at; yoksa istediğini atabilirsin, kesmek için maça da olabilir.",
+        "Eli en yüksek maça alır; maça atılmadıysa açılan türün en yüksek kartı alır. Biri başka bir türe maça atmadan maçayla el açılamaz.",
+        "Kontratı tutarsan söylediğin her el için 10 puan, fazladan aldığın her el (fazla) için 1 puan alırsın. Tutamazsan söylediğin her el için 10 puan kaybedersin. Her 10 fazla 100 puana mal olur.",
+        "Nil diyen oyuncu hiç el almazsa 100 puan kazanır, bir el alırsa 100 puan kaybeder. Kartlara bakmadan söylenen Kör Nil 200 puan değerindedir ve yalnızca takımın 100 puan ya da daha fazla gerideyken söylenebilir.",
+      ],
+      tips: [
+        "Kesin elleri say: aslar, korunan papazlar (yanında aynı türden bir kart daha olan) ve yüksek maçalar. Uzun bir maça serisi için bir el ekle; sözünü fazla değil, biraz eksik söyle.",
+        "Hops'un sözünü dinle. Yüksek söylerse takım senden daha az el bekler; Nil derse ona kalabilecek elleri sen al.",
+        "Bir türden az kartın mı var? O tür bitince küçük bir maçayla kesebilirsin. Maçan yetiyorsa bir türden bir ya da iki kart tutmak bir el değerindedir.",
+        "İhtiyacın olmayan fazlaları toplama. Kontrat garantiye girince küçük kart at ve elleri rakip takım alsın.",
+        "Rakibi batır: her ele ihtiyaçları olduğunda yüksek kartlarını sakla ve kazanan kartlarını kes.",
+        "Nil mi diyeceksin? As ve papaz yoksa, az maçan varsa ve her türde küçük kartların varsa iyi çalışır. Açılan türden kartın yoksa en yüksek kartlarını at.",
+        "Öğreniyor musun? Öğret'e bas: Hops bir söz önerir ya da atılacak kartı parlatır ve nedenini tek satırda söyler. Yardımlı oyunlar alıştırma sayılır, galibiyete eklenmez.",
+        "Yeşil çuha masada beyaz kartlar ve gri puan penceresi için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Spades nasıl oynanır?", "İkişerli iki takımdaki dört oyuncu kaç el alacaklarını söyler. Sonra 13 el oynanır; elinde varsa açılan türden kart atılır, maça her zaman koz olur. Takımının sözünü tutarsan el başına 10 puan alırsın. 500 puana ilk ulaşan takım kazanır."],
+        ["Spades'te puanlama nasıl yapılır?", "Sözünü tutan takım söylediği her el için 10 puan, her fazla el için 1 puan alır. Tutamayan takım söylediği her el için 10 puan kaybeder. Nil +100 ya da −100, Kör Nil +200 ya da −200'dür."],
+        ["Spades'te fazla nedir?", "Fazlalar, bir takımın sözünden fazla aldığı ellerdir. Her biri 1 puan getirir ama her 10 fazla 100 puan götürür, bu yüzden bilerek toplamak nadiren işe yarar."],
+        ["Maçayla ne zaman el açılır?", "Ancak maça kırıldıktan sonra, yani biri açılan türden kartı olmadığı için başka bir türe maça attıktan sonra. Elinde yalnızca maça varsa yine de maçayla açabilirsin."],
+        ["Günün dağıtımı nedir?", "Her gün herkes aynı Spades dağıtımını alır ve Hops'la bir el oynar. Par, senin yerinde oynayan Hops'un takımının yaptığı puandır; ona eşit ol ya da geç."],
+        ["Arkadaşlarımla online Spades oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İki kişiyseniz birbirinize karşı oynarsınız, ortağınız Hops'un gölden arkadaşları olur; dört kişiyseniz iki iki karşı karşıya. Boş yerlere Hops ve arkadaşları oturur. Hızlı eşleşme sana başka bir oyuncu bulur."],
+      ],
+    },
   },
 };
 
