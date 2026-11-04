@@ -27,6 +27,12 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   /** The seat to move is partway through a turn of several moves (Ludo: rolled, still has to pick a
    * token). When Hops plays a timed-out turn he keeps going until this is false. */
   midTurn?(s: S): boolean;
+  /** Something a seat may do at any time while the round is on, not only on its turn (resign, offer a
+   * draw). Null if it isn't allowed. `bots` says which seats Hops plays, so he can answer at once. */
+  act?(s: S, seat: number, d: unknown, ctx: { bots: boolean[]; rand: Rand }): S | null;
+  /** Games with their own clocks (Chess): when the seat to move runs out of time (epoch ms), or null
+   * for the table's normal turn limit. */
+  deadline?(s: S): number | null;
 }
 
 export type RaceAct<P> = {

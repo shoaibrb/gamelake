@@ -142,6 +142,8 @@ export type TableView = {
 export type ClientMsg =
   | { t: "move"; m: unknown }
   | { t: "race"; d: unknown }
+  /** Turn games: something a seat may do at any time while the round is on (resign, offer a draw). */
+  | { t: "act"; d: unknown }
   | { t: "start" }
   | { t: "emote"; id: number }
   | { t: "rematch" }

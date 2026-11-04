@@ -297,7 +297,8 @@ export class Table extends DurableObject<Env> {
     const turnS = metaOf(s.game).turnS ?? TURN_S;
     const turn = plug.turn(s.g);
     const acting = turn === null ? (plug.pending?.(s.g) ?? []) : [turn];
-    s.turnEnds = Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
+    // a game with its own clocks says when the seat to move runs out of time
+    s.turnEnds = plug.deadline?.(s.g) ?? Date.now() + turnS * 1000 * (turn === null ? 2 : 1);
     s.botAt = acting.some((i) => s.seats[i]?.bot) ? Date.now() + BOT_DELAY_MS : null;
   }
 
@@ -396,6 +397,17 @@ export class Table extends DurableObject<Env> {
         if (!next) return;
         s.g = next;
         this.afterTurn(s);
+        break;
+      }
+      case "act": {
+        // resign, offer a draw…: any seat, any time; the turn clock carries on as it was
+        if (meta.kind !== "turn" || s.status !== "playing") return;
+        const plug = this.turnPlugin(s);
+        const next = plug.act?.(s.g, seat, m.d, { bots: s.seats.map((p) => !!p?.bot), rand });
+        if (!next) return;
+        s.g = next;
+        const res = plug.result(s.g);
+        if (res) this.finish(s, res.winner, res.winner === "draw" ? "draw" : "win");
         break;
       }
       case "race": {

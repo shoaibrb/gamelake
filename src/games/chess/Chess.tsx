@@ -22,7 +22,19 @@ import s from "./chess.module.css";
 /** The board while waiting for an opponent: no pieces at all. */
 const BLANK: State = { b: new Array(64).fill(""), turn: "w", castle: "", ep: -1, half: 0, full: 1 };
 /** The game as the table server sends it (tables/src/plugins/chess.ts). */
-type OnlineG = { s: State; color: Color; last: Move | null; check: boolean; ply: number; end: string | null };
+type OnlineG = {
+  s: State;
+  color: Color;
+  last: Move | null;
+  check: boolean;
+  ply: number;
+  /** checkmate, stalemate, fifty, material, repetition, resign, agreed or time */
+  end: string | null;
+  /** ms left per colour as of `at`; `running` counts down from then (null before Black's first move and once over) */
+  clock: { w: number; b: number; running: Color | null; at: number };
+  /** a draw offer standing from this player, from the opponent, or none */
+  draw: "mine" | "theirs" | null;
+};
 
 function pick<T>(l: T[]) {
   return l[Math.floor(Math.random() * l.length)];
