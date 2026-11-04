@@ -997,7 +997,7 @@ export function ChineseCheckers({ locale }: { locale: Locale }) {
             return (
               <div
                 key={`tag${i}`}
-                className={`${s.tag} ${curPi === i ? s.tagOn : ""}`}
+                className={`${s.tag} ${curPi === i ? s.tagOn : ""} ${nameFor(i).length > 7 ? s.tagLong : ""}`}
                 style={
                   {
                     left: `${((x + BW / 2) / BW) * 100}%`,
