@@ -5,6 +5,8 @@
 }
 .stage {
   display: grid;
+  /* one column that never grows past the frame: a wide board must shrink to fit, not push the frame wider */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
 }
 

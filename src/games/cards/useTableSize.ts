@@ -16,7 +16,9 @@ export function useTableSize(ref: RefObject<HTMLElement | null>, ready: boolean)
     const el = ref.current;
     if (!el) return;
     const measure = () => {
-      const w = el.clientWidth;
+      // content width: the padding isn't room for the table
+      const cs = getComputedStyle(el);
+      const w = Math.floor(el.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
       const h = window.innerHeight;
       const prev = last.current;
       if (w === prev.w && Math.abs(h - prev.avail) < 150) return;
