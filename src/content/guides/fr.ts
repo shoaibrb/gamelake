@@ -952,6 +952,35 @@ const fr: GuideSet = {
         ["Peut-on jouer au Spades en ligne avec des amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien. À deux, vous jouez l'un contre l'autre avec les amis de Hops comme partenaires ; à quatre, c'est deux contre deux. Hops et ses amis prennent les places libres. La partie rapide vous trouve un autre joueur."],
       ],
     },
+    pyramid: {
+      intro:
+        "Jouez au Pyramide Solitaire gratuitement en ligne : 28 cartes face visible forment une pyramide de sept rangées, et vous la videz en retirant des paires de cartes dégagées qui font 13. Le Roi vaut 13 à lui seul. Chaque donne a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile (combien de fois vous pouvez repasser le talon), jouez la donne du jour ou activez le look classique.",
+      howTo: [
+        "Retirez deux cartes dégagées qui font 13. L'As vaut 1, le Valet 11 et la Dame 12 : les paires sont donc As+Dame (Q), 2+Valet (J), 3+10, 4+9, 5+8 et 6+7. Le Roi vaut 13 seul : touchez-le et il disparaît.",
+        "Une carte de la pyramide est dégagée quand aucune carte n'est posée dessus. Les cartes couvertes sont assombries : vous voyez d'un coup d'œil ce qui peut se jouer.",
+        "Touchez une carte puis sa partenaire, ou faites glisser l'une sur l'autre. En Facile, les partenaires de la carte choisie s'allument.",
+        "Touchez le talon pour retourner une carte sur la défausse à côté. La carte du dessus de la défausse se joue aussi : associez-la à une carte de la pyramide, ou seule si c'est un Roi.",
+        "Quand le talon est vide, touchez-le pour retourner la défausse et la repasser : autant de fois que vous voulez en Facile, deux fois en Moyen et pour la donne du jour, une fois en Difficile. Le badge sur le talon indique combien il en reste.",
+        "Videz les 28 cartes de la pyramide pour gagner. Les cartes restées dans le talon ne comptent pas.",
+      ],
+      tips: [
+        "Associez d'abord des cartes de la pyramide entre elles. Celles de la défausse reviennent au tour suivant ; celles de la pyramide ne partent que si vous les associez.",
+        "Travaillez de bas en haut : chaque carte du bas en couvre deux au-dessus, vider les rangées basses dégage le plus de cartes.",
+        "Avant de prendre une paire, regardez ce qu'elle dégage. Si deux paires sont possibles, prenez celle qui libère le plus de cartes, ou celles dont vous avez besoin.",
+        "Méfiez-vous de deux cartes d'une même paire qui se bloquent, comme un 4 posé sur le seul 9 qui reste. Il vous faudra les autres 4 et 9 pour elles : ne les gaspillez pas ailleurs.",
+        "En Moyen et Difficile, utilisez la carte de la défausse quand elle convient : une fois les tours épuisés, elle ne reviendra pas.",
+        "Bloqué ? Touchez Apprends-moi : Hops demande au solveur un coup qui garde la donne gagnable, le met en valeur et explique pourquoi en une ligne. S'il n'y a plus de solution, il vous conseille d'annuler quelques coups.",
+        "Activez le look classique pour un tapis vert, des cartes blanches et les cartes qui rebondissent quand vous videz la pyramide.",
+      ],
+      faq: [
+        ["Comment jouer au Pyramide Solitaire ?", "Retirez des paires de cartes dégagées qui font 13 (As 1, Valet 11, Dame 12) ; les Rois partent seuls. Piochez dans le talon quand il vous faut de nouvelles partenaires, et videz les 28 cartes de la pyramide pour gagner."],
+        ["Quelles cartes font 13 au Pyramide Solitaire ?", "As et Dame, 2 et Valet, 3 et 10, 4 et 9, 5 et 8, 6 et 7. Le Roi vaut 13 à lui seul."],
+        ["Toutes les parties de Pyramide Solitaire peuvent-elles être gagnées ?", "Non, beaucoup de donnes au hasard sont impossibles. Sur GameLake, chaque donne a été vérifiée par un solveur avec les règles de son niveau : toutes peuvent être gagnées."],
+        ["Combien de fois peut-on repasser le talon ?", "Autant que vous voulez en Facile, deux fois en Moyen et pour la donne du jour, et une fois en Difficile."],
+        ["Qu'est-ce que la Pyramide du jour ?", "Chaque jour, tout le monde reçoit la même donne, avec les règles du niveau Moyen. Videz-la pour garder votre série et comparer votre temps avec vos amis."],
+        ["Le Pyramide Solitaire est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni inscription."],
+      ],
+    },
   },
 };
 

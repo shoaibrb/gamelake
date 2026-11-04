@@ -37,7 +37,8 @@ export type GameArt =
   | "scramble"
   | "groups"
   | "hearts"
-  | "spades";
+  | "spades"
+  | "pyramid";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -59,6 +60,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "groups",
   "hearts",
   "spades",
+  "pyramid",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -709,6 +711,23 @@ export const games: Game[] = [
       tr: "Hops'la takım ol, sözünü ver, maçayla kes.",
       fr: "Faites équipe avec Hops, annoncez vos plis et coupez à pique.",
       de: "Spiel im Team mit Hops, sag deine Stiche an und stich mit Pik.",
+    },
+  },
+  {
+    id: "pyramid",
+    art: "pyramid",
+    category: "cards",
+    daily: true,
+    original: true,
+    name: { en: "Pyramid Solitaire", es: "Solitario Pirámide", pt: "Paciência Pirâmide", tr: "Piramit Solitaire", fr: "Pyramide Solitaire", de: "Solitär Pyramide" },
+    slug: { en: "pyramid-solitaire", es: "solitario-piramide", pt: "paciencia-piramide", tr: "piramit-solitaire", fr: "pyramide-solitaire", de: "solitaer-pyramide" },
+    blurb: {
+      en: "Pair cards that add up to 13 and clear the pyramid.",
+      es: "Junta cartas que sumen 13 y despeja la pirámide.",
+      pt: "Junte cartas que somem 13 e limpe a pirâmide.",
+      tr: "Toplamı 13 eden kartları eşle, piramidi temizle.",
+      fr: "Associez des cartes qui font 13 et videz la pyramide.",
+      de: "Lege Paare mit der Summe 13 ab und räum die Pyramide ab.",
     },
   },
 ];

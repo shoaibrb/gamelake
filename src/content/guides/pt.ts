@@ -952,6 +952,35 @@ const pt: GuideSet = {
         ["Posso jogar Spades online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, e mande o link. Com dois, vocês jogam um contra o outro, cada um com um amigo do Hops de parceiro; com quatro, é dupla contra dupla. O Hops e os amigos ocupam os lugares vazios. A Partida rápida encontra outro jogador para você."],
       ],
     },
+    pyramid: {
+      intro:
+        "Jogue Paciência Pirâmide grátis online: 28 cartas viradas para cima formam uma pirâmide de sete fileiras, e você a limpa tirando pares de cartas descobertas que somam 13. O rei vale 13 sozinho. Cada mão foi conferida por um solucionador e pode ser vencida. Escolha Fácil, Médio ou Difícil (quantas vezes você pode passar pelo monte), jogue a mão do dia ou ligue o visual clássico.",
+      howTo: [
+        "Tire duas cartas descobertas que somam 13. O ás vale 1, o valete 11 e a dama 12, então os pares são A+Q, 2+J, 3+10, 4+9, 5+8 e 6+7. O rei vale 13 sozinho: toque nele e ele sai.",
+        "Uma carta da pirâmide está descoberta quando nenhuma carta está em cima dela. As cartas cobertas ficam mais escuras, para você ver de relance o que pode jogar.",
+        "Toque numa carta e depois no par dela, ou arraste uma sobre a outra. No Fácil, os pares da carta escolhida se acendem.",
+        "Toque no monte para virar uma carta no descarte ao lado. A carta de cima do descarte também joga: junte-a com uma carta da pirâmide, ou sozinha se for um rei.",
+        "Quando o monte acabar, toque no monte vazio para virar o descarte e passar por ele de novo: quantas vezes quiser no Fácil, duas no Médio e na mão do dia, uma no Difícil. O selo no monte mostra quantas restam.",
+        "Limpe as 28 cartas da pirâmide para vencer. As cartas que sobrarem no monte não contam.",
+      ],
+      tips: [
+        "Junte primeiro cartas de dentro da pirâmide. As do descarte voltam na próxima passada; as da pirâmide só saem quando você as junta.",
+        "Trabalhe de baixo para cima: cada carta de baixo cobre duas acima, então limpar as fileiras de baixo abre mais cartas.",
+        "Antes de tirar um par, veja o que ele descobre. Se houver dois pares possíveis, escolha o que libera mais cartas ou as que você precisa.",
+        "Cuidado com duas cartas do mesmo par que se bloqueiam, como um 4 em cima do seu único 9. Você vai precisar dos outros 4 e 9 para elas, então não os gaste em outro lugar.",
+        "No Médio e no Difícil, use a carta do descarte quando ela servir: sem passadas sobrando, ela não volta.",
+        "Travou? Toque em Me ensina: o Hops pede ao solucionador uma jogada que mantém a mão vencível, destaca a jogada e diz o porquê em uma linha. Se não houver mais como vencer, ele sugere desfazer algumas jogadas.",
+        "Ligue o visual clássico para jogar no feltro verde com cartas brancas e as cartas quicando quando você limpa a pirâmide.",
+      ],
+      faq: [
+        ["Como se joga Paciência Pirâmide?", "Tire pares de cartas descobertas que somam 13 (ás 1, valete 11, dama 12); os reis saem sozinhos. Vire cartas do monte quando precisar de novos pares e limpe as 28 cartas da pirâmide para vencer."],
+        ["Quais cartas somam 13 na Paciência Pirâmide?", "Ás e dama, 2 e valete, 3 e 10, 4 e 9, 5 e 8, 6 e 7. O rei vale 13 sozinho."],
+        ["Toda partida de Paciência Pirâmide pode ser vencida?", "Não, muitas mãos aleatórias não têm solução. No GameLake cada mão foi conferida por um solucionador com as regras do seu nível, então todas podem ser vencidas."],
+        ["Quantas vezes posso passar pelo monte?", "Quantas quiser no Fácil, duas vezes no Médio e na mão do dia, e uma vez no Difícil."],
+        ["O que é a Pirâmide do dia?", "Todo dia todos recebem a mesma mão, com as regras do Médio. Limpe a pirâmide para manter sua sequência diária e comparar seu tempo com os amigos."],
+        ["A Paciência Pirâmide é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
   },
 };
 

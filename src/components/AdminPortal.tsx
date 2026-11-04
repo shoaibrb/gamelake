@@ -1334,6 +1334,7 @@ const LOGO_SPOTS: Record<string, string> = {
   groups: "faintly behind the word tiles",
   hearts: "faintly in the middle of the table",
   spades: "faintly in the middle of the table",
+  pyramid: "faintly behind the pyramid",
 };
 const SPONSOR_ERRORS: Record<string, string> = {
   bad_url: "Links must start with https:// (or http://).",

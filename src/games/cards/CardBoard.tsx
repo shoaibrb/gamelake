@@ -91,7 +91,13 @@ type Props = {
   ariaLabel: string;
   /** "Classic look": white cards with pips and court cards, lattice backs, outlined spots on green felt. */
   classic?: boolean;
+  /** Extra looks for single cards (Pyramid: the picked card, its partners, covered cards). */
+  marks?: Map<Card, CardMark>;
+  /** Which piles a dragged card may land on (default: any). */
+  canDrop?: (from: string, index: number, to: string) => boolean;
 };
+
+export type CardMark = "selected" | "glow" | "dim" | "matched";
 
 type Pos = { x: number; y: number; z: number; pile: string; index: number; up: boolean };
 
@@ -127,7 +133,7 @@ function layout(piles: BoardPile[], ch: number) {
   return { pos, bottoms };
 }
 
-export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, classic }: Props) {
+export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, classic, marks, canDrop }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
   // a sponsor's picture on the card backs (set per game in the admin portal)
   const sponsorBack = useSponsorBack();
@@ -204,7 +210,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
       if (!el || !p) return;
       el.classList.add(s.dragging);
       el.style.transform = `translate3d(${p.x + dx}px, ${p.y + dy}px, 0)`;
-      el.style.zIndex = String(5000 + k);
+      el.style.zIndex = String(100000 + k);
     });
   };
 
@@ -235,6 +241,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
     let bestArea = 0;
     for (const p of piles) {
       if (p.key === d.pile) continue;
+      if (canDrop && !canDrop(d.pile, d.index, p.key)) continue;
       const top = p.y;
       const bottom = Math.max(bottoms.get(p.key) ?? p.y + ch, p.y + ch);
       const ox = Math.max(0, Math.min(cx + cw, p.x + cw) - Math.max(cx, p.x));
@@ -282,7 +289,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             if (el) els.current.set(id, el);
             else els.current.delete(id);
           }}
-          className={`${s.card} ${p.up ? (isRed(id) ? s.red : s.black) : s.back}`}
+          className={`${s.card} ${p.up ? (isRed(id) ? s.red : s.black) : s.back}${marks?.has(id) ? ` ${s[marks.get(id)!]}` : ""}`}
           style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, zIndex: p.z }}
           onPointerDown={(e) => down(e, p.pile, p.index)}
           role={p.up ? "button" : undefined}

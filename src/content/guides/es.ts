@@ -953,6 +953,35 @@ const es: GuideSet = {
         ["¿Puedo jugar a Spades online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Si sois dos, jugáis uno contra otro con los amigos de Hops como pareja; con cuatro, dos contra dos. Hops y sus amigos ocupan los asientos libres. Partida rápida te busca otro jugador."],
       ],
     },
+    pyramid: {
+      intro:
+        "Juega gratis online al Solitario Pirámide: 28 cartas boca arriba forman una pirámide de siete filas y la despejas quitando parejas de cartas descubiertas que sumen 13. Los reyes valen 13 por sí solos. Cada reparto se ha comprobado con un solucionador y se puede ganar. Elige Fácil, Medio o Difícil (cuántas veces puedes recorrer el mazo), juega el reparto del día o activa el aspecto clásico.",
+      howTo: [
+        "Quita dos cartas descubiertas que sumen 13. El as vale 1, la J 11 y la Q 12, así que las parejas son A+Q, 2+J, 3+10, 4+9, 5+8 y 6+7. El rey vale 13 solo: tócalo y desaparece.",
+        "Una carta de la pirámide está descubierta cuando no tiene ninguna carta encima. Las cartas tapadas se ven más oscuras, así sabes de un vistazo cuáles se pueden jugar.",
+        "Toca una carta y luego su pareja, o arrastra una sobre la otra. En Fácil se iluminan las parejas de la carta que elegiste.",
+        "Toca el mazo para pasar una carta al montón de al lado. La carta de arriba del montón también se juega: júntala con una carta de la pirámide, o sola si es un rey.",
+        "Cuando se acabe el mazo, toca el mazo vacío para dar la vuelta al montón y recorrerlo otra vez: las veces que quieras en Fácil, dos en Medio y en el reparto del día, una en Difícil. La insignia del mazo muestra cuántas te quedan.",
+        "Despeja las 28 cartas de la pirámide para ganar. Las cartas que queden en el mazo no importan.",
+      ],
+      tips: [
+        "Primero junta cartas dentro de la pirámide. Las del montón vuelven en la siguiente vuelta; las de la pirámide solo se van cuando las emparejas.",
+        "Trabaja de abajo arriba: cada carta baja tapa dos de encima, así que despejar las filas de abajo abre más cartas.",
+        "Antes de quitar una pareja, mira qué descubre. Si hay dos posibles, elige la que libera más cartas o las que necesitas.",
+        "Cuidado con dos cartas de la misma pareja que se tapan entre sí, como un 4 sobre su único 9. Necesitarás los otros 4 y 9 para ellas, así que no los gastes en otra parte.",
+        "En Medio y Difícil, usa la carta del montón cuando encaje: si ya no te quedan vueltas, no volverá.",
+        "¿Atascado? Pulsa Enséñame: Hops le pide al solucionador una jugada que mantenga el reparto ganable, la ilumina y te dice por qué en una línea. Si ya no hay forma de ganar, te dice que deshagas algunas jugadas.",
+        "Activa el aspecto clásico para jugar en tapete verde con cartas blancas y las cartas rebotando cuando despejas la pirámide.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Solitario Pirámide?", "Quita parejas de cartas descubiertas que sumen 13 (as 1, J 11, Q 12); los reyes se van solos. Saca cartas del mazo cuando necesites nuevas parejas y despeja las 28 cartas de la pirámide para ganar."],
+        ["¿Qué cartas suman 13 en el Solitario Pirámide?", "As y Q, 2 y J, 3 y 10, 4 y 9, 5 y 8, 6 y 7. El rey vale 13 por sí solo."],
+        ["¿Se pueden ganar todas las partidas del Solitario Pirámide?", "No, muchos repartos al azar no tienen solución. En GameLake cada reparto se ha comprobado con un solucionador según las reglas de su nivel, así que todos se pueden ganar."],
+        ["¿Cuántas veces puedo recorrer el mazo?", "Las que quieras en Fácil, dos veces en Medio y en el reparto del día, y una vez en Difícil."],
+        ["¿Qué es la Pirámide del día?", "Cada día todos reciben el mismo reparto, con las reglas de Medio. Despéjala para mantener tu racha diaria y comparar tu tiempo con amigos."],
+        ["¿El Solitario Pirámide es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registro."],
+      ],
+    },
   },
 };
 

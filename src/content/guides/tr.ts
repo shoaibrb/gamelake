@@ -952,6 +952,35 @@ const tr: GuideSet = {
         ["Arkadaşlarımla online Spades oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İki kişiyseniz birbirinize karşı oynarsınız, ortağınız Hops'un gölden arkadaşları olur; dört kişiyseniz iki iki karşı karşıya. Boş yerlere Hops ve arkadaşları oturur. Hızlı eşleşme sana başka bir oyuncu bulur."],
       ],
     },
+    pyramid: {
+      intro:
+        "Piramit Solitaire'i ücretsiz ve online oyna: 28 açık kart yedi sıralı bir piramit oluşturur; toplamı 13 eden açıktaki kart çiftlerini kaldırarak piramidi temizlersin. Papaz tek başına 13'tür. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç (desteden kaç kez geçebileceğin), günün dağıtımını oyna ya da Klasik görünümü aç.",
+      howTo: [
+        "Toplamı 13 olan, üstü açık iki kartı kaldır. As 1, vale 11, kız 12 sayılır; yani çiftler A+Q, 2+J, 3+10, 4+9, 5+8 ve 6+7'dir. Papaz tek başına 13'tür: ona dokun, gitsin.",
+        "Piramitteki bir kartın üstünde başka kart yoksa o kart açıktır. Kapalı kartlar daha koyu görünür, böylece neyin oynanabileceğini bir bakışta görürsün.",
+        "Bir karta, sonra eşine dokun ya da birini diğerinin üstüne sürükle. Kolay'da seçtiğin kartın eşleri parlar.",
+        "Yanındaki açık desteye bir kart çevirmek için desteye dokun. Açık destenin en üstteki kartı da oynanır: onu piramitteki bir kartla eşle, papazsa tek başına kaldır.",
+        "Deste bitince açık desteyi çevirip yeniden geçmek için boş desteye dokun: Kolay'da istediğin kadar, Orta'da ve günün dağıtımında iki kez, Zor'da bir kez. Destenin üstündeki rozet kaç hakkın kaldığını gösterir.",
+        "Kazanmak için piramitteki 28 kartın hepsini temizle. Destede kalan kartlar önemli değil.",
+      ],
+      tips: [
+        "Önce piramidin içindeki kartları eşle. Açık destedeki kartlar bir sonraki turda geri gelir; piramitteki kartlar ise ancak onları eşlediğinde gider.",
+        "Alt sıralardan yukarı doğru çalış: alttaki her kart üstündeki iki kartı kapatır, bu yüzden alt sıraları temizlemek en çok kartı açar.",
+        "Bir çifti almadan önce neyi açacağına bak. İki çift mümkünse daha çok kartı ya da ihtiyacın olan kartları açanı seç.",
+        "Aynı çiftin iki kartının birbirini kapattığı durumlara dikkat et, örneğin tek 9'un üstünde duran bir 4. Onlar için diğer 4'lere ve 9'lara ihtiyacın olacak, onları başka yerde harcama.",
+        "Orta ve Zor'da açık destedeki kart uyuyorsa hemen kullan: çevirme hakkın bitince geri gelmez.",
+        "Takıldın mı? Öğret'e bas: Hops, dağıtımı kazanılabilir tutan bir hamleyi çözücüye sorar, parlatır ve nedenini tek satırda söyler. Kazanma yolu kalmadıysa birkaç hamleyi geri almanı söyler.",
+        "Yeşil çuha ve beyaz kartlar için Klasik görünümü aç; piramidi temizleyince kartlar zıplar.",
+      ],
+      faq: [
+        ["Piramit Solitaire nasıl oynanır?", "Toplamı 13 eden açık kart çiftlerini kaldır (as 1, vale 11, kız 12); papazlar tek başına gider. Yeni eşlere ihtiyacın olunca desteden kart çevir ve kazanmak için piramitteki 28 kartın hepsini temizle."],
+        ["Piramit Solitaire'de hangi kartlar 13 eder?", "As ve kız, 2 ve vale, 3 ve 10, 4 ve 9, 5 ve 8, 6 ve 7. Papaz tek başına 13'tür."],
+        ["Her Piramit Solitaire oyunu kazanılabilir mi?", "Hayır, rastgele dağıtımların çoğu temizlenemez. GameLake'teki her dağıtım, seviyesinin kurallarıyla bir çözücüde kontrol edildi; hepsi kazanılabilir."],
+        ["Desteden kaç kez geçebilirim?", "Kolay'da istediğin kadar, Orta'da ve günün dağıtımında iki kez, Zor'da bir kez."],
+        ["Günün Piramidi nedir?", "Her gün herkes Orta kurallarıyla aynı dağıtımı alır. Günlük serini sürdürmek ve süreni arkadaşlarınla karşılaştırmak için onu temizle."],
+        ["Piramit Solitaire ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik yok."],
+      ],
+    },
   },
 };
 

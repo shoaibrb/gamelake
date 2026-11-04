@@ -41,6 +41,7 @@ import { Scramble } from "@/games/scramble/Scramble";
 import { Groups } from "@/games/groups/Groups";
 import { Hearts } from "@/games/hearts/Hearts";
 import { Spades } from "@/games/spades/Spades";
+import { Pyramid } from "@/games/pyramid/Pyramid";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -144,6 +145,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Hearts locale={locale} />
       ) : game.id === "spades" ? (
         <Spades locale={locale} />
+      ) : game.id === "pyramid" ? (
+        <Pyramid locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

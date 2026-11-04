@@ -952,6 +952,35 @@ const de: GuideSet = {
         ["Kann ich Spades online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link. Zu zweit spielt ihr gegeneinander, jeder mit einem von Hops' Freunden als Partner; zu viert zwei gegen zwei. Hops und seine Freunde füllen freie Plätze. Schnelles Spiel findet dir einen anderen Spieler."],
       ],
     },
+    pyramid: {
+      intro:
+        "Spiel Solitär Pyramide kostenlos online: 28 offene Karten bilden eine Pyramide aus sieben Reihen, und du räumst sie ab, indem du freie Kartenpaare mit der Summe 13 ablegst. Ein König zählt allein 13. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer (wie oft du durch den Stapel darfst), spiel das Tagesblatt oder schalte den klassischen Look ein.",
+      howTo: [
+        "Lege zwei freie Karten ab, die zusammen 13 ergeben. Ass zählt 1, Bube 11 und Dame 12, die Paare sind also Ass+Dame (Q), 2+Bube (J), 3+10, 4+9, 5+8 und 6+7. Ein König ist allein 13: Tippe ihn an, und er ist weg.",
+        "Eine Pyramidenkarte ist frei, wenn keine Karte auf ihr liegt. Verdeckte Karten sind abgedunkelt, so siehst du sofort, was spielbar ist.",
+        "Tippe eine Karte und dann ihre Partnerin an, oder zieh die eine auf die andere. Auf Leicht leuchten die Partner der gewählten Karte auf.",
+        "Tippe auf den Stapel, um eine Karte auf die Ablage daneben zu legen. Die oberste Karte der Ablage ist auch spielbar: mit einer Pyramidenkarte als Paar oder allein, wenn es ein König ist.",
+        "Ist der Stapel leer, tippe darauf, um die Ablage umzudrehen und noch einmal durchzugehen: auf Leicht beliebig oft, auf Mittel und im Tagesblatt zweimal, auf Schwer einmal. Das Abzeichen am Stapel zeigt, wie oft noch.",
+        "Räum alle 28 Pyramidenkarten ab, um zu gewinnen. Karten, die im Stapel bleiben, zählen nicht.",
+      ],
+      tips: [
+        "Lege zuerst Paare innerhalb der Pyramide ab. Ablagekarten kommen beim nächsten Durchgang wieder; Pyramidenkarten verschwinden nur, wenn du sie paarst.",
+        "Arbeite dich von unten nach oben: Jede untere Karte verdeckt zwei darüber, also macht das Abräumen der unteren Reihen am meisten frei.",
+        "Schau vor jedem Paar, was es freilegt. Gibt es zwei Möglichkeiten, nimm die, die mehr Karten oder genau die benötigten freilegt.",
+        "Vorsicht bei zwei Karten eines Paars, die sich gegenseitig blockieren, etwa eine 4 auf der einzigen 9. Dafür brauchst du die anderen 4er und 9er, verschwende sie nicht anderswo.",
+        "Auf Mittel und Schwer: Nutze eine passende Ablagekarte sofort, denn ohne Durchgänge kommt sie nicht wieder.",
+        "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach einem Zug, der das Spiel lösbar hält, hebt ihn hervor und sagt in einer Zeile, warum. Gibt es keinen Weg mehr zum Sieg, rät er dir, ein paar Züge zurückzunehmen.",
+        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du die Pyramide abgeräumt hast.",
+      ],
+      faq: [
+        ["Wie spielt man Solitär Pyramide?", "Lege freie Kartenpaare mit der Summe 13 ab (Ass 1, Bube 11, Dame 12); Könige gehen allein. Zieh Karten vom Stapel, wenn du neue Partner brauchst, und räum alle 28 Pyramidenkarten ab, um zu gewinnen."],
+        ["Welche Karten ergeben bei Solitär Pyramide 13?", "Ass und Dame, 2 und Bube, 3 und 10, 4 und 9, 5 und 8, 6 und 7. Ein König zählt allein 13."],
+        ["Ist jedes Spiel Solitär Pyramide lösbar?", "Nein, viele zufällige Spiele sind nicht lösbar. Auf GameLake wurde jedes Spiel mit den Regeln seiner Stufe von einem Löser geprüft, also ist jedes lösbar."],
+        ["Wie oft darf ich durch den Stapel?", "Auf Leicht beliebig oft, auf Mittel und im Tagesblatt zweimal, auf Schwer einmal."],
+        ["Was ist die Tagespyramide?", "Jeden Tag bekommen alle dasselbe Spiel, mit den Regeln von Mittel. Räum es ab, um deine Serie zu halten und deine Zeit mit Freunden zu vergleichen."],
+        ["Ist Solitär Pyramide kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+      ],
+    },
   },
 };
 

@@ -1411,6 +1411,29 @@ function spades() {
   return o;
 }
 
+/* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
+function pyramid() {
+  const w = 50, h = 70, gx = 6, step = 34;
+  const rows = [["Kh"], ["9c", "4d"], ["Js", "6h", "10c"], ["2d", "Qs", "7c", "3h"]];
+  let o = sh(200, 352, 165, 15, 0.3);
+  const top = 58;
+  rows.forEach((row, r) => {
+    const x0 = 200 - (row.length * w + (row.length - 1) * gx) / 2;
+    row.forEach((c, i) => {
+      const x = x0 + i * (w + gx), y = top + r * step;
+      o += sh(x + w / 2, y + h + 2, w * 0.42, 4, 0.18) + card(x, y, w, h, c);
+    });
+  });
+  // the pair that just left the bottom row: 8 + 5 = 13
+  const y = 236;
+  for (const [x, c, rot] of [[98, "8s", -12], [252, "5d", 12]]) {
+    o += sh(x + w / 2, y + h + 18, w * 0.5, 5, 0.25);
+    o += `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"><rect x="${x - 5}" y="${y - 5}" width="${w + 10}" height="${h + 10}" rx="12" fill="${LIME}" opacity=".6"/>${card(x, y, w, h, c)}</g>`;
+  }
+  o += `<rect x="160" y="250" width="80" height="44" rx="22" fill="#0B2A33"/>` + T(200, 273, "13", 30, LIME);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1427,6 +1450,7 @@ const COVERS = {
   groups,
   hearts,
   spades,
+  pyramid,
 };
 
 const q = new URLSearchParams(location.search);

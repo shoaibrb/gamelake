@@ -18,7 +18,11 @@
 }
 .card {
   overflow: hidden;
-  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.14s ease-out,
+    scale 0.14s ease-out,
+    filter 0.2s ease-out;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   box-shadow:
@@ -231,5 +235,54 @@
     box-shadow:
       0 0 0 3px #ffd84a,
       0 0 16px rgba(255, 216, 74, 0.9);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Marks on single cards (Pyramid): picked, a partner, covered, paired. */
+/* ------------------------------------------------------------------ */
+.selected {
+  translate: 0 calc(var(--ch) * -0.06);
+  box-shadow:
+    0 0 0 3px #c8f53b,
+    0 10px 18px rgba(2, 18, 26, 0.45);
+}
+.glow {
+  box-shadow:
+    0 0 0 2px rgba(200, 245, 59, 0.75),
+    0 0 14px rgba(200, 245, 59, 0.55);
+}
+.dim {
+  filter: brightness(0.78) saturate(0.85);
+}
+.matched {
+  scale: 1.08;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 22px rgba(200, 245, 59, 0.95);
+}
+.classic .selected {
+  box-shadow:
+    0 0 0 3px #ffd84a,
+    0 8px 14px rgba(0, 0, 0, 0.4);
+}
+.classic .glow {
+  box-shadow:
+    0 0 0 2px rgba(255, 216, 74, 0.8),
+    0 0 12px rgba(255, 216, 74, 0.6);
+}
+.classic .matched {
+  box-shadow:
+    0 0 0 3px #ffd84a,
+    0 0 18px rgba(255, 216, 74, 0.95);
+}
+.classic .dim {
+  filter: brightness(0.86);
+}
+@media (prefers-reduced-motion: reduce) {
+  .selected,
+  .matched {
+    translate: none;
+    scale: none;
   }
 }

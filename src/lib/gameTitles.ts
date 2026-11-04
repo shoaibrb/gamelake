@@ -368,6 +368,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Spades kostenlos spielen: Im Team mit Hops Stiche ansagen, Nil wagen und mit Pik stechen. Leicht bis schwer, Tagesblatt und Online-Tische mit Freunden.",
     },
   },
+  pyramid: {
+    en: {
+      title: "Pyramid Solitaire: Play Free Online",
+      description: "Play Pyramid Solitaire free: pair cards that add up to 13 and clear the pyramid. Every deal is winnable. Easy to Hard, a Daily deal, Teach me. No download.",
+    },
+    es: {
+      title: "Solitario Pirámide gratis online",
+      description: "Juega al Solitario Pirámide gratis: junta cartas que sumen 13 y despeja la pirámide. Todos los repartos tienen solución. Fácil a difícil y reparto del día.",
+    },
+    pt: {
+      title: "Paciência Pirâmide grátis online",
+      description: "Jogue Paciência Pirâmide grátis: junte cartas que somam 13 e limpe a pirâmide. Toda mão tem solução. Do fácil ao difícil, mão do dia e dicas do Hops.",
+    },
+    tr: {
+      title: "Piramit Solitaire: ücretsiz online oyna",
+      description: "Piramit Solitaire'i ücretsiz oyna: toplamı 13 eden kartları eşle, piramidi temizle. Her dağıtım çözülebilir. Kolaydan zora, günün dağıtımı, indirme yok.",
+    },
+    fr: {
+      title: "Pyramide Solitaire gratuit en ligne",
+      description: "Pyramide Solitaire gratuit : associez des cartes qui font 13 et videz la pyramide. Chaque donne est gagnable. Du facile au difficile, donne du jour.",
+    },
+    de: {
+      title: "Solitär Pyramide kostenlos online spielen",
+      description: "Solitär Pyramide kostenlos: Paare mit der Summe 13 ablegen und die Pyramide abräumen. Jedes Spiel lösbar. Leicht bis schwer, Tagesblatt, ohne Download.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

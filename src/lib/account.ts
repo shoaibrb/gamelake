@@ -59,6 +59,7 @@ export const scoreGames = [
   "dinorun",
   "scramble",
   "groups",
+  "pyramid",
 ] as const;
 export const vsGames = ["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades"] as const;
 const boardGames = new Set<string>([...scoreGames, ...vsGames]);
