@@ -81,6 +81,9 @@ import pingPongTips from "./ping-pong-tips";
 import pingPongVsTableTennis from "./ping-pong-vs-table-tennis";
 import howToPlayMancala from "./how-to-play-mancala";
 import mancalaStrategy from "./mancala-strategy";
+import play4InARowOnlineWithFriends from "./play-4-in-a-row-online-with-friends";
+import playLudoOnlineWithFriends from "./play-ludo-online-with-friends";
+import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
 
 export const translations: TranslatedArticle[] = [
   g5LetterWordGameStrategy,
@@ -160,4 +163,7 @@ export const translations: TranslatedArticle[] = [
   pingPongVsTableTennis,
   howToPlayMancala,
   mancalaStrategy,
+  play4InARowOnlineWithFriends,
+  playLudoOnlineWithFriends,
+  playSeaBattleOnlineWithFriends,
 ];
