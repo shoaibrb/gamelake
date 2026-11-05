@@ -1061,8 +1061,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
           <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
         )}
         {race && raceEnd && profile && !peekRace && (
-          <div className={ms.end} role="dialog" aria-label={raceEnd.title}>
-            <div className={ms.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+          <div className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={raceEnd.title}>
+            <div className={`${ms.card} ${ms.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
                 mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
                 size={phone ? 84 : 104}
@@ -1103,14 +1103,14 @@ export function Sudoku({ locale }: { locale: Locale }) {
         )}
         {!race && showEnd && profile && endInfo && !peekWin && (
           <div
-            className={ms.end}
+            className={`${ms.end} ${ms.endSheet}`}
             role="dialog"
             aria-label={status === "won" ? t.won : t.lost}
           >
-            <div className={ms.card} data-result={status}>
+            <div className={`${ms.card} ${ms.endCard}`} data-result={status}>
               <Mascot
                 mood={status === "won" ? "win" : "lost"}
-                size={104}
+                size={40}
                 hat={hat}
               />
               <h2 className={ms.endTitle}>

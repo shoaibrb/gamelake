@@ -917,7 +917,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- Hops + bubble + player strip ---- */}
       <div className={s.hopRow}>
-        <Mascot mood={mood} size={104} hat={hat} />
+        <Mascot mood={mood} size={40} hat={hat} />
         <div className={s.bubbleCol}>
           <p className={s.bubble} aria-live="polite">
             {quip}
@@ -1151,11 +1151,11 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
         )}
         {race && raceEnd && profile && !peekRace && (
-          <div className={s.end} role="dialog" aria-label={raceEnd.title}>
-            <div className={s.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+          <div className={`${s.end} ${s.endSheet}`} role="dialog" aria-label={raceEnd.title}>
+            <div className={`${s.card} ${s.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
                 mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={104}
+                size={40}
                 hat={hat}
               />
               <h2 className={s.endTitle}>{raceEnd.result === "draw" && view?.reason === "draw" ? t.race.bothOut : raceEnd.title}</h2>
@@ -1193,14 +1193,14 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         )}
         {!race && showEnd && profile && endInfo && !peekWin && (
           <div
-            className={s.end}
+            className={`${s.end} ${s.endSheet}`}
             role="dialog"
             aria-label={board.status === "won" ? t.won : t.lost}
           >
-            <div className={s.card} data-result={board.status}>
+            <div className={`${s.card} ${s.endCard}`} data-result={board.status}>
               <Mascot
                 mood={board.status === "won" ? "win" : "lost"}
-                size={104}
+                size={40}
                 hat={hat}
               />
               <h2 className={s.endTitle}>
