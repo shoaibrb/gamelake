@@ -153,46 +153,87 @@ function pad(cx, cy, r, fill = "#6FC653", dark = "#3E9A3A", notch = -0.8) {
     `<path d="M${f(cx)} ${f(cy)} L${f(cx - Math.cos(notch) * r * 0.7)} ${f(cy - Math.sin(notch) * r * 0.7)}" stroke="${dark}" stroke-width="${f(r * 0.1)}" stroke-linecap="round" opacity=".55"/>`;
 }
 
-/* ---------- 1. Minesweeper: lily pads hide the mines; numbers follow the real rules ---------- */
-function minesweeper() {
-  const N = 7, s = 40, x0 = 60, y0 = 50;
-  const mines = new Set(["0,4", "1,0", "2,5", "4,1", "5,4", "6,6", "0,6"]);
-  const isM = (r, c) => mines.has(`${r},${c}`);
-  const num = (r, c) => {
-    let n = 0;
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if ((dr || dc) && isM(r + dr, c + dc)) n++;
-    return n;
-  };
-  // reveal by flood fill from a safe zero, exactly as a click would
-  const open = new Set(), st = [[0, 2]];
-  while (st.length) {
-    const [r, c] = st.pop(), k = `${r},${c}`;
-    if (r < 0 || c < 0 || r >= N || c >= N || open.has(k) || isM(r, c)) continue;
-    open.add(k);
-    if (num(r, c) === 0) for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) st.push([r + dr, c + dc]);
+/* Minesweeper pieces, drawn like the game's Still water squares */
+const MS_NUM = { 1: "#5FE3D6", 2: "#C8F53B", 3: "#FFB35C", 4: "#FF8FB4" };
+function msStone(x, y, s, r = 9) {
+  const g = U("st");
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36B9AF"/><stop offset="1" stop-color="#1D8A84"/></linearGradient></defs>` +
+    `<rect x="${f(x)}" y="${f(y + s * 0.08)}" width="${f(s)}" height="${f(s)}" rx="${r}" fill="#0F5F5B"/>` +
+    `<rect x="${f(x)}" y="${f(y)}" width="${f(s)}" height="${f(s)}" rx="${r}" fill="url(#${g})"/>` +
+    `<rect x="${f(x + s * 0.14)}" y="${f(y + s * 0.12)}" width="${f(s * 0.34)}" height="${f(s * 0.15)}" rx="${f(s * 0.075)}" fill="#fff" opacity=".34"/>`;
+}
+function msOpen(x, y, s, n, r = 8, glow = false) {
+  let o = `<rect x="${f(x)}" y="${f(y)}" width="${f(s)}" height="${f(s)}" rx="${r}" fill="#103845" stroke="#1A4E5F" stroke-width="1.5"/>`;
+  if (n) {
+    if (glow) o += glowAt(x + s / 2, y + s / 2, s * 0.32, MS_NUM[n], 0.55, 7);
+    o += T(x + s / 2, y + s / 2 + 1, n, s * 0.62, MS_NUM[n]);
   }
-  // squares the player has since worked out and opened
-  ["5,0", "5,1", "5,2", "5,3", "6,0", "6,1", "6,2", "6,3", "4,0"].forEach((k) => {
-    const [r, c] = k.split(",").map(Number);
-    if (!isM(r, c)) open.add(k);
-  });
-  const flags = new Set(["0,4", "1,0", "2,5", "4,1"]);
-  const nc = { 1: "#1F6FB2", 2: "#2E8B3E", 3: "#E2364F", 4: "#6B3FA0" };
-  let o = sh(200, 346, 150, 16) + `<g transform="rotate(-5 200 200)">` +
-    slab(x0 - 12, y0 - 12, N * s + 24, N * s + 18, 24, "#16765C", "#0E5A47", 8);
-  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-    const x = x0 + c * s, y = y0 + r * s, k = `${r},${c}`;
-    if (open.has(k)) {
-      o += `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="9" fill="#BDE7E6"/>`;
-      const n = num(r, c);
-      if (n) o += T(x + s / 2, y + s / 2 + 1, n, 28, nc[n]);
-    } else {
-      o += pad(x + s / 2, y + s / 2, s / 2 - 2, "#6FC653", "#3E9A3A", -0.8 + ((r * 7 + c * 3) % 5) * 0.9);
-      if (flags.has(k))
-        o += `<rect x="${x + 15}" y="${y + 8}" width="4" height="25" rx="2" fill="#7A4A22"/><path d="M${x + 19} ${y + 9} L${x + 34} ${y + 15} L${x + 19} ${y + 22}Z" fill="#FF5E7E"/>`;
+  return o;
+}
+function msBuoy(cx, cy, s) {
+  const k = s / 24;
+  return `<g transform="translate(${f(cx - 12 * k)} ${f(cy - 12 * k)}) scale(${f(k)})">` +
+    `<ellipse cx="12" cy="19.4" rx="7.6" ry="2.4" fill="#06151e" opacity=".35"/><path d="M7 18.6 Q12 3.6 17 18.6 Z" fill="#FF6B2C"/>` +
+    `<path d="M12 4.5 Q14.6 11 17 18.6 L14.6 18.6 Q13.4 11 12 4.5Z" fill="#C4481A" opacity=".55"/>` +
+    `<path d="M8.7 13.2 H15.3" stroke="#FFFDF2" stroke-width="2.2"/><circle cx="12" cy="5.4" r="1.8" fill="#FFFDF2"/></g>`;
+}
+function msPuffer(cx, cy, s) {
+  const k = s / 64, id = U("pf");
+  let sp = "";
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; sp += `<path d="M${f(32 + Math.cos(a) * 18)} ${f(33 + Math.sin(a) * 18)} L${f(32 + Math.cos(a) * 28)} ${f(33 + Math.sin(a) * 28)}" stroke="#8A4B0E" stroke-width="3" stroke-linecap="round"/>`; }
+  return `<g transform="translate(${f(cx - 32 * k)} ${f(cy - 33 * k)}) scale(${f(k)})"><defs><radialGradient id="${id}" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#FFF1C4"/><stop offset=".6" stop-color="#FFC93C"/><stop offset="1" stop-color="#C9861A"/></radialGradient></defs>${sp}` +
+    `<path d="M52 33 l9 -7 v14 z" fill="#E08A1F"/><circle cx="32" cy="33" r="20" fill="url(#${id})" stroke="#8A4B0E" stroke-width="1.5"/><ellipse cx="30" cy="42" rx="11" ry="6" fill="#FFF6DA" opacity=".8"/>` +
+    `<circle cx="24" cy="27" r="6" fill="#fff" stroke="#8A4B0E" stroke-width="1.2"/><circle cx="38" cy="27" r="6" fill="#fff" stroke="#8A4B0E" stroke-width="1.2"/><circle cx="25" cy="28" r="3" fill="#06151E"/><circle cx="37" cy="28" r="3" fill="#06151E"/>` +
+    `<path d="M18 19 l10 4 M44 19 l-10 4" stroke="#5E3B1A" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="31" cy="37" rx="4" ry="3" fill="#B8323C"/><circle cx="22" cy="24" r="1.4" fill="#fff"/></g>`;
+}
+/* ---------- 1. Minesweeper (Still water): a corner of the board up close, one square lifting off to show a
+   glowing 3, the pufferfish in the next square, a buoy marking a found one ---------- */
+function minesweeper() {
+  const s = 82, gap = 9, x0 = 46, y0 = 58, W = 4 * s + 3 * gap;
+  let o = ssh(220, 386, 190, 18, 0.5, 10);
+  // ripples where the board sits in the water, behind it
+  o += `<ellipse cx="236" cy="384" rx="196" ry="14" fill="none" stroke="#9AEAEC" stroke-width="2.5" opacity=".2"/>`;
+  o += `<g transform="rotate(-8 200 200)">`;
+  // the board: dark lake panel with a lit rim
+  o += slab(x0 - 22, y0 - 22, W + 44, W + 44, 34, "#0F3341", "#082430", 10);
+  o += `<rect x="${x0 - 22}" y="${y0 - 22}" width="${W + 44}" height="${W + 44}" rx="34" fill="none" stroke="#2F7487" stroke-width="2.5" opacity=".75"/>`;
+  o += `<path d="M${x0 + 10} ${y0 - 20.5} H${x0 + W - 10}" stroke="#9AEAEC" stroke-width="2" stroke-linecap="round" opacity=".35"/>`;
+  o += spot(x0 + s * 1.5, y0 + s * 1.4, 220, 170, 0.09);
+  const cell = (c, r) => [x0 + c * (s + gap), y0 + r * (s + gap)];
+  // an opened square: lake bed with a soft sheen on top
+  const open = (x, y, n, glow) => {
+    let t = msOpen(x, y, s, 0, 14);
+    if (n) {
+      if (glow) t += glowAt(x + s / 2, y + s / 2, s * 0.44, MS_NUM[n], 0.5, 11);
+      t += T(x + s / 2, y + s / 2 + 2, n, s * 0.62, glow ? "#FFC46B" : MS_NUM[n]);
+    }
+    return t;
+  };
+  const layout = { "0,0": 1, "1,0": 1, "2,0": "S", "3,0": "S", "0,1": 2, "1,1": "lift", "2,1": "S", "3,1": "buoy", "0,2": "S", "1,2": "puff", "2,2": "S", "3,2": "S", "0,3": "S", "1,3": "S", "2,3": "S", "3,3": "S" };
+  let lifted = "";
+  for (const [k, v] of Object.entries(layout)) {
+    const [c, r] = k.split(",").map(Number), [x, y] = cell(c, r);
+    if (v === "S") o += msStone(x, y, s, 16);
+    else if (typeof v === "number") o += open(x, y, v, false);
+    else if (v === "buoy") o += msStone(x, y, s, 16) + msBuoy(x + s / 2, y + s / 2 - 2, s * 0.7);
+    else if (v === "puff") {
+      o += open(x, y, 0, false) + glowAt(x + s / 2, y + s / 2, s * 0.3, "#FFC93C", 0.25, 9);
+      o += `<clipPath id="mspfc"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="14"/></clipPath><g clip-path="url(#mspfc)">${msPuffer(x + s / 2 - 2, y + s / 2 + 1, s * 0.66)}</g>`;
+    } else if (v === "lift") {
+      o += open(x, y, 3, true);
+      // light spilling up out of the opened square
+      o += `<path d="M${x + 8} ${y + 6} L${x + s * 0.9} ${y - s * 0.62} L${x + s * 1.5} ${y - s * 0.2} L${x + s - 6} ${y + 14}Z" fill="#FFD9A0" opacity=".08"/>`;
+      // the square itself, lifted and tipped back as it comes off: underside first, then the face
+      const lx = x + s * 0.86, ly = y - s * 0.78;
+      lifted = ssh(x + s * 1.02, y + s * 0.08, s * 0.44, s * 0.1, 0.42, 7) +
+        `<g transform="translate(${lx} ${ly}) rotate(20) scale(.84)">` +
+        `<rect x="0" y="${s * 0.16}" width="${s}" height="${s}" rx="16" fill="#0A4A47"/>` + msStone(0, 0, s, 16) + `</g>` +
+        // drips falling from it
+        `<path d="M${x + s * 0.74} ${y + s * 0.2} q3.4 7 0 10 q-3.4 -3 0 -10Z" fill="#BFF4F0" opacity=".85"/><path d="M${x + s * 0.9} ${y + s * 0.36} q2.6 5 0 7.5 q-2.6 -2.5 0 -7.5Z" fill="#BFF4F0" opacity=".6"/>` +
+        sparkle(x + s * 0.12, y + s * 0.14, 9) + sparkle(x + s * 0.9, y + s * 0.82, 6, "#FFF6C8", 0.85) + sparkle(x + s * 1.62, y - s * 0.62, 5, "#FFF6C8", 0.7);
     }
   }
-  return o + `</g>`;
+  return o + lifted + `</g>`;
 }
 
 /* ---------- 2. Sudoku: a 9×9 grid partly filled, one cell selected ---------- */
