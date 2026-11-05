@@ -51,8 +51,6 @@ export type CribbageStrings = {
   teachPeg: Record<PegWhy, (count: number, run: number) => string>;
   /** "the 5 and the K" style list of cards. */
   and: string;
-  coachTitle: string;
-  coach: string[];
 };
 
 const possessive = (n: string) => (n.endsWith("s") ? `${n}'` : `${n}'s`);
@@ -154,13 +152,6 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Count ${c}: of your cards, this one gives them the least to score with.`,
     },
     and: "and",
-    coachTitle: "How to play Cribbage",
-    coach: [
-      "Pick 2 cards for the crib: an extra hand for the dealer.",
-      "Take turns laying a card. The count can't pass 31: make 15 or 31 for 2, pairs and runs score too.",
-      "Then each hand is counted with the starter card: fifteens, pairs, runs and flushes.",
-      "First to 121 wins. Stuck? Press Teach me.",
-    ],
   },
   es: {
     help: "Echa 2 cartas a la cuna y luego jugad por turnos sin pasar de 31: suma quinces, parejas y escaleras. Después cuenta tu mano con la carta de corte. Gana quien llega antes a 121.",
@@ -254,13 +245,6 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Cuenta ${c}: de tus cartas, esta es la que menos le deja puntuar.`,
     },
     and: "y",
-    coachTitle: "Cómo se juega al cribbage",
-    coach: [
-      "Elige 2 cartas para la cuna: una mano extra para quien reparte.",
-      "Jugad una carta por turno sin pasar de 31: llegar a 15 o a 31 vale 2, y las parejas y escaleras también puntúan.",
-      "Después se cuenta cada mano con la carta de corte: quinces, parejas, escaleras y color.",
-      "Gana quien llega antes a 121. ¿Dudas? Pulsa Enséñame.",
-    ],
   },
   pt: {
     help: "Descarte 2 cartas no crib e depois joguem em turnos sem passar de 31: marque quinzes, pares e sequências. Depois conte sua mão com a carta de corte. Vence quem chegar primeiro a 121.",
@@ -354,13 +338,6 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Contagem ${c}: das suas cartas, esta é a que menos deixa ele pontuar.`,
     },
     and: "e",
-    coachTitle: "Como jogar cribbage",
-    coach: [
-      "Escolha 2 cartas para o crib: uma mão extra para quem dá as cartas.",
-      "Joguem uma carta por vez sem passar de 31: chegar a 15 ou 31 vale 2, e pares e sequências também pontuam.",
-      "Depois cada mão é contada com a carta de corte: quinzes, pares, sequências e naipe.",
-      "Vence quem chegar primeiro a 121. Na dúvida, toque em Me ensina.",
-    ],
   },
   tr: {
     help: "Crib'e 2 kart at, sonra sırayla 31'i geçmeden kart aç: on beş, çift ve seri yaparak puan topla. Sonra elini açık kartla say. 121'e ilk ulaşan kazanır.",
@@ -454,13 +431,6 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Toplam ${c}: kartların içinde rakibe en az puan bırakan bu.`,
     },
     and: "ve",
-    coachTitle: "Cribbage nasıl oynanır",
-    coach: [
-      "Crib için 2 kart seç: dağıtanın ek eli.",
-      "Sırayla birer kart aç, toplam 31'i geçemez: 15 ya da 31 yapmak 2 puan, çift ve seriler de puan getirir.",
-      "Sonra her el açık kartla sayılır: on beşler, çiftler, seriler ve renk.",
-      "121'e ilk ulaşan kazanır. Takıldın mı? Öğret'e bas.",
-    ],
   },
   fr: {
     help: "Écartez 2 cartes au crib, puis posez chacun votre tour sans dépasser 31 : marquez quinze, paires et suites. Comptez ensuite votre main avec la carte de coupe. Le premier à 121 gagne.",
@@ -554,13 +524,6 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Total ${c} : de vos cartes, c'est celle qui lui laisse le moins à marquer.`,
     },
     and: "et",
-    coachTitle: "Comment jouer au cribbage",
-    coach: [
-      "Choisissez 2 cartes pour le crib : une main en plus pour le donneur.",
-      "Posez chacun votre tour une carte sans dépasser 31 : 15 ou 31 valent 2, les paires et les suites marquent aussi.",
-      "Puis chaque main est comptée avec la carte de coupe : quinze, paires, suites et couleur.",
-      "Le premier à 121 gagne. Bloqué ? Touchez Apprends-moi.",
-    ],
   },
   de: {
     help: "Leg 2 Karten in die Krippe, dann legt ihr abwechselnd Karten, ohne 31 zu überschreiten: Fünfzehner, Paare und Folgen zählen. Danach zählst du deine Hand mit der Startkarte. Wer zuerst 121 erreicht, gewinnt.",
@@ -654,12 +617,5 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
       safe: (c) => `Summe ${c}: Von deinen Karten lässt diese ihm am wenigsten zu punkten.`,
     },
     and: "und",
-    coachTitle: "So spielst du Cribbage",
-    coach: [
-      "Wähle 2 Karten für die Krippe: eine Extrahand für den Geber.",
-      "Legt abwechselnd je eine Karte, die Summe darf 31 nicht überschreiten: 15 oder 31 bringen 2, Paare und Folgen punkten auch.",
-      "Danach wird jede Hand mit der Startkarte gezählt: Fünfzehner, Paare, Folgen und Farbe.",
-      "Wer zuerst 121 hat, gewinnt. Unsicher? Drück Zeig's mir.",
-    ],
   },
 };

@@ -6,7 +6,7 @@ import { useSponsorChipData, useSponsorLogo } from "./SponsorContext";
 import s from "./shell.module.css";
 import m from "./sponsorMark.module.css";
 
-const PRESENTED: Record<Locale, string> = {
+export const PRESENTED: Record<Locale, string> = {
   en: "Presented by",
   es: "Presentado por",
   pt: "Apresentado por",

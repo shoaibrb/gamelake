@@ -65,58 +65,163 @@
   }
 }
 
-/* "How to play" card */
+/* "How to play" card: the game's name, at most three short lines, Play, and one footer row.
+   It sizes to its content and never scrolls (a 390×844 phone has plenty of room to spare). */
 .coach {
-  width: min(380px, 100%);
+  width: min(400px, 100%);
+  flex: none;
+  /* auto margins centre it in the layer and stay safe (no cut-off top) if a tiny window makes the layer scroll */
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 22px 18px;
+  border-radius: 20px;
+  background: #16303b;
+  color: var(--ink);
   text-align: left;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: coachIn 0.25s ease-out;
+}
+@keyframes coachIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.coachKicker {
+  margin: 0;
+  font: 700 11.5px/1.2 var(--font-sans);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--splash-text);
 }
 .coachTitle {
-  margin: 4px 0 2px;
-  font: 800 26px var(--font-display);
-  text-align: center;
+  margin: 6px 0 0;
+  font: 700 26px/1.1 var(--font-display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 .coachSteps {
-  margin: 4px 0 12px;
-  padding-left: 1.3em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.coachSteps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font: 500 15px/1.4 var(--font-sans);
+}
+.coachNum {
+  flex: none;
   display: grid;
-  gap: 8px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.coachSteps li::marker {
-  color: var(--splash-text);
-  font-weight: 800;
-}
-.coachBtn {
-  display: inline-grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  margin-right: 8px;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
+  border-radius: 7px;
+  background: #1f3e4b;
+  font: 700 12px/1 var(--font-sans);
+}
+.coachPlay {
+  min-height: 50px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 14px;
   background: var(--splash);
-  color: var(--on-splash);
-  font: 800 15px var(--font-sans);
-  vertical-align: middle;
+  color: #10202a;
+  font: 700 16px var(--font-sans);
   cursor: pointer;
 }
+.coachPlay:hover {
+  filter: brightness(1.05);
+}
+.coachPlay:focus-visible,
+.coachRules:focus-visible,
+.coachSponsor:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.coachFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  font: 600 12.5px/1.2 var(--font-sans);
+  color: var(--ink-muted);
+}
+.coachFoot:empty {
+  display: none;
+}
+.coachRules {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -12px 0 -12px -6px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--splash-text);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.coachRules:hover {
+  text-decoration: underline;
+}
+.coachSponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-left: auto;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.coachSponsor span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.coachSponsor img {
+  display: block;
+  flex: none;
+  max-width: 96px;
+  max-height: 22px;
+  object-fit: contain;
+}
 /* doubled so it wins over the end card's .end rule (absolute, z-index 6) whatever order the stylesheets load in:
-   the "How to play" card must sit above any game's own overlays */
+   the "How to play" card must sit above any game's own overlays. On a very short window the layer
+   scrolls, never the card. */
 .coachLayer.coachLayer {
   position: fixed;
   z-index: 1000;
+  display: flex;
+  overflow-y: auto;
   padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+  background: rgba(8, 20, 26, 0.66);
   backdrop-filter: blur(3px);
 }
-.coachKicker {
-  margin-top: 2px;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--splash-text);
+/* embeds can ask for the light theme */
+:global(html[data-embed-theme="light"]) .coach {
+  background: var(--surface-raised);
+  box-shadow:
+    0 0 0 1px rgba(10, 31, 43, 0.1),
+    0 24px 60px rgba(10, 31, 43, 0.25);
+}
+:global(html[data-embed-theme="light"]) .coachNum {
+  background: var(--surface-sunken);
+}
+@media (prefers-reduced-motion: reduce) {
+  .coach {
+    animation: none;
+  }
 }
 /* Hops' "Teach me" explanation, right under the lake so it's in view with what it talks about */
 /* "Teach me": one button for every game, next to Hops (he says the hint in his bubble) */

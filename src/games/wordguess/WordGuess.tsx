@@ -818,7 +818,6 @@ export function WordGuess({ locale }: { locale: Locale }) {
       progress={Math.round((rows.length / ROWS) * 100)}
       end={end}
       help={mode === "hard" ? `${t.help} ${t.helpHard}` : t.help}
-      coach={{ id: "wordguess", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={lesson?.text ?? null}
       teach={!race && canTeach ? { onClick: teach, disabled: !playing || flipping } : null}
       overlay={
