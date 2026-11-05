@@ -44,6 +44,7 @@ import { Spades } from "@/games/spades/Spades";
 import { Belote } from "@/games/belote/Belote";
 import { Batak } from "@/games/batak/Batak";
 import { Farkle } from "@/games/farkle/Farkle";
+import { Yatzy } from "@/games/yatzy/Yatzy";
 import { Okey } from "@/games/okey/Okey";
 import { Pyramid } from "@/games/pyramid/Pyramid";
 import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
@@ -177,6 +178,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <TriPeaks locale={locale} />
       ) : game.id === "backgammon" ? (
         <Backgammon locale={locale} />
+      ) : game.id === "yatzy" ? (
+        <Yatzy locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

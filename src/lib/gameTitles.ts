@@ -654,6 +654,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Backgammon kostenlos online spielen: Matches auf 1, 3 oder 5 Punkte mit Dopplerwürfel. Gegen Hops von leicht bis schwer, mit Freunden online oder zu zweit.",
     },
   },
+  yatzy: {
+    en: {
+      title: "Yatzy: Play the Dice Game Free Online",
+      description: "Play Yatzy free online: five dice, three rolls, 13 boxes. Beat Hops at three levels, play 2 to 4 friends on one phone or online, plus a Daily.",
+    },
+    es: {
+      title: "Yatzy online gratis: el juego de cinco dados",
+      description: "Juega a Yatzy gratis: cinco dados, tres tiradas y trece casillas. Contra Hops en tres niveles o con amigos en el mismo móvil u online. Sin descargas.",
+    },
+    pt: {
+      title: "Yatzy online grátis: o jogo de cinco dados",
+      description: "Jogue Yatzy grátis: cinco dados, três jogadas e treze casas. Contra o Hops em três níveis ou com amigos no mesmo celular ou online. Sem download.",
+    },
+    tr: {
+      title: "Yatzy oyna: ücretsiz online zar oyunu",
+      description: "Yatzy'yi ücretsiz oyna: beş zar, üç atış, on üç kutu. Hops'a karşı üç seviye, aynı telefonda ya da online arkadaşlarınla. Günlük oyun da var.",
+    },
+    fr: {
+      title: "Yams en ligne gratuit : le jeu de 5 dés",
+      description: "Jouez au Yams en ligne gratuitement : cinq dés, trois lancers, treize cases. Contre Hops en trois niveaux, entre amis sur un téléphone ou en ligne.",
+    },
+    de: {
+      title: "Yatzy online spielen: Würfelspiel kostenlos",
+      description: "Yatzy kostenlos online spielen: fünf Würfel, drei Würfe, 13 Felder. Gegen Hops in drei Stufen, mit Freunden am Handy oder online, dazu ein Tagesspiel.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

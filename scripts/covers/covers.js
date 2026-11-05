@@ -1630,6 +1630,47 @@ function farkle() {
   o += sh(168, 214, 22, 4, 0.22) + cubeDie(146, 150, 44, 4, 5, 1, 30);
   return o;
 }
+/* ---------- Yatzy: five 6s glowing on the felt, Hops cheering over the rim, the score pad with a circled 50 ---------- */
+function yatzy() {
+  let o = sh(200, 354, 170, 14, 0.3);
+  // the score pad, tilted behind the tray: a 50 circled in the Yatzy box
+  o += `<g transform="rotate(9 296 100)">`;
+  o += slab(232, 24, 128, 136, 14, CREAM, CREAM_D, 7);
+  o += `<rect x="232" y="24" width="128" height="22" rx="14" fill="#2FC8C0"/><rect x="232" y="36" width="128" height="10" fill="#2FC8C0"/>`;
+  [["8", 2], ["12", 3], ["50", 5]].forEach(([v, n], i) => {
+    const y = 64 + i * 28;
+    o += `<rect x="244" y="${y + 14}" width="104" height="2" rx="1" fill="${CREAM_D}"/>`;
+    for (let k = 0; k < n; k++) o += `<rect x="${246 + k * 11}" y="${y - 2}" width="9" height="9" rx="2.5" fill="${i === 2 ? "#E0294F" : INK}" opacity="${i === 2 ? 0.9 : 0.55}"/>`;
+    o += T(330, y + 3, v, i === 2 ? 20 : 15, INK);
+  });
+  o += `<ellipse cx="330" cy="123" rx="22" ry="14" fill="none" stroke="${LIME}" stroke-width="4.5"/>`;
+  o += `</g>`;
+  // a pencil leaning on the pad
+  o += `<g transform="rotate(-62 360 70)"><rect x="312" y="64" width="92" height="12" rx="3" fill="#FFC93C"/><rect x="312" y="64" width="92" height="5" rx="2" fill="#FFE08A"/>`;
+  o += `<path d="M312 64 L296 70 L312 76Z" fill="#F2D2A0"/><path d="M301 68.2 L296 70 L301 71.8Z" fill="${INK}"/><rect x="398" y="64" width="10" height="12" rx="3" fill="#FF7AA8"/></g>`;
+  // Hops cheering over the far rim
+  const hx = 128, hy = 132;
+  o += `<path d="M${hx - 34} ${hy + 2} Q${hx - 58} ${hy - 26} ${hx - 52} ${hy - 50}" stroke="#4FAE45" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+  o += `<path d="M${hx + 34} ${hy + 2} Q${hx + 58} ${hy - 26} ${hx + 52} ${hy - 50}" stroke="#4FAE45" stroke-width="12" stroke-linecap="round" fill="none"/>`;
+  o += `<circle cx="${hx - 52}" cy="${hy - 54}" r="9" fill="#6FC653"/><circle cx="${hx + 52}" cy="${hy - 54}" r="9" fill="#6FC653"/>`;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="40" ry="26" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="39" ry="25" fill="#6FC653"/>`;
+  for (const d of [-19, 19])
+    o += `<circle cx="${hx + d}" cy="${hy - 17}" r="13.5" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 17}" r="10" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 15}" r="4.6" fill="${INK}"/>`;
+  o += `<path d="M${hx - 14} ${hy + 2} Q${hx} ${hy + 16} ${hx + 14} ${hy + 2}Z" fill="#2C6E2A"/>`;
+  o += `<ellipse cx="${hx - 27}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 27}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  // the wooden tray with its felt
+  o += `<rect x="24" y="170" width="352" height="172" rx="32" fill="#3B220F"/><rect x="24" y="162" width="352" height="172" rx="32" fill="#8A5A32"/>`;
+  o += `<rect x="39" y="177" width="322" height="142" rx="22" fill="#0E5A47"/><rect x="39" y="181" width="322" height="138" rx="22" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="244" rx="138" ry="44" fill="#2E9468" opacity=".35"/>`;
+  // five of a kind: five 6s in a glowing row
+  o += `<rect x="46" y="204" width="308" height="94" rx="26" fill="${LIME}" opacity=".42"/>`;
+  const dice = [[54, 230, 6, 2, 3, -10], [114, 220, 6, 5, 4, 6], [176, 226, 6, 3, 5, -4], [238, 218, 6, 4, 2, 9], [298, 230, 6, 2, 4, -7]];
+  for (const [x, y, fr, tp, rt, rot] of dice) o += sh(x + 28, 300, 26, 5, 0.3) + cubeDie(x, y, 48, fr, tp, rt, rot);
+  // sparkles
+  const star = (cx, cy, r) => `<path d="M${cx} ${cy - r} L${f(cx + r * 0.28)} ${f(cy - r * 0.28)} L${cx + r} ${cy} L${f(cx + r * 0.28)} ${f(cy + r * 0.28)} L${cx} ${cy + r} L${f(cx - r * 0.28)} ${f(cy + r * 0.28)} L${cx - r} ${cy} L${f(cx - r * 0.28)} ${f(cy - r * 0.28)}Z" fill="#fff"/>`;
+  o += star(40, 120, 10) + star(212, 60, 8) + star(372, 334, 7) + star(28, 236, 6);
+  return o;
+}
 /* ---------- Okey: Hops peeking over the felt, the stack and the indicator in the middle, your wooden rack with an okey lifting out ---------- */
 const OKC = ["#D7263D", "#E89A0C", "#1F6FD1", INK];
 function okShape(c, cx, cy, r) {
@@ -1901,6 +1942,7 @@ const COVERS = {
   tripeaks,
   backgammon,
   hangman,
+  yatzy,
 };
 
 const q = new URLSearchParams(location.search);

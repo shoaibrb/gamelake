@@ -1153,6 +1153,36 @@ const es: GuideSet = {
         ["¿Farkle es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si sales a mitad."],
       ],
     },
+    yatzy: {
+      intro:
+        "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la rana en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo de 2 a 4 jugadores. Elige el número de jugadores, la hoja (Clásica o Escandinava) y pulsa Empezar.",
+        "Pulsa Tirar para lanzar cinco dados. Toca los dados que quieras guardar (se levantan y dicen Guardado) y vuelve a tirar los demás. Puedes tirar hasta tres veces por turno; los puntos del botón Tirar indican cuántas tiradas te quedan.",
+        "Tras cada tirada, las casillas libres de tu hoja muestran lo que valdrían esos dados ahí. Toca una casilla para apuntarla. Cada casilla se usa una sola vez, así que a veces toca poner un 0: tócala dos veces para tacharla.",
+        "Arriba: de Unos a Seises suman los dados de ese número. Si llegas a 63 o más (tres de cada) ganas un bono de 35. Abajo: Trío y Póker (suma de los cinco dados), Full 25, Escalera corta (cuatro seguidos) 30, Escalera larga (cinco seguidos) 40, Yatzy 50 y Suerte (cualquier tirada, suma de todo).",
+        "Cada Yatzy extra después de un 50 vale +100 y hace de comodín. Cuando las 13 casillas están llenas, gana el total más alto. Las pestañas de arriba muestran el total de cada uno; toca una para ver la hoja de ese jugador.",
+      ],
+      tips: [
+        "Busca tres de cada número arriba: suman justo 63 y dan el bono. Un póker de cincos o seises arriba compensa una casilla floja.",
+        "No persigas escaleras desde una pareja: guarda 3-4-5 o 2-3-4-5, pero con una pareja y tres dados sueltos, suele ser mejor quedarte la pareja.",
+        "Usa Suerte como red para una tirada alta que no encaja en ningún sitio, no al principio para un total pequeño.",
+        "Si un turno sale mal, tacha una casilla que te valga poco, como los Unos o, al final de la partida, el Yatzy, en vez de una que suele dar muchos puntos.",
+        "La Escalera larga vale 40 y el Full 25 sean cuales sean los números: apúntalos en cuanto los saques.",
+        "Activa Enséñame y Hops te dice qué dados guardar o en qué casilla apuntar, con el motivo en una línea. Hops en Difícil juega por valor esperado y es un rival duro.",
+        "¿Prefieres las reglas escandinavas? Elige esa hoja antes de empezar: añade Pareja y Doble pareja, solo cuentan los dados iguales, las escaleras son 1-2-3-4-5 (15) y 2-3-4-5-6 (20) y el bono es de 50.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Yatzy?", "En tu turno tiras cinco dados hasta tres veces, guardando los que quieras entre tiradas, y apuntas el resultado en una de las 13 casillas de tu hoja. Cada casilla se usa una vez; tras 13 turnos la hoja está llena y gana el total más alto."],
+        ["¿Cómo se puntúa en Yatzy?", "De Unos a Seises suman los dados de ese número, con un bono de 35 si llegas a 63. Trío y Póker suman los cinco dados, Full 25, Escalera corta 30, Escalera larga 40, Yatzy (cinco iguales) 50 y Suerte la suma de los cinco."],
+        ["¿Qué es el bono de Yatzy?", "Si tus casillas de Unos a Seises suman 63 o más, ganas 35 puntos extra (50 en el Yatzy escandinavo). 63 son tres de cada número."],
+        ["¿Qué pasa si sacas un segundo Yatzy?", "Si tu casilla de Yatzy ya tiene 50, cada Yatzy extra vale +100. Además es comodín: va en su casilla de arriba si está libre; si no, en cualquier casilla de abajo, donde el Full y las escaleras valen su valor completo."],
+        ["¿Yatzy es lo mismo que Yahtzee?", "Es el mismo juego de cinco dados con otro nombre. La hoja clásica usa las 13 casillas de siempre y la escandinava juega las reglas nórdicas con parejas y escaleras fijas."],
+        ["¿Qué probabilidad hay de sacar un Yatzy?", "Con tres tiradas y guardando el número que más se repite, alrededor del 4,6 % de los turnos acaban en cinco iguales. En una sola tirada es solo 6 entre 7.776, un 0,08 %."],
+        ["¿Cuál es la puntuación máxima?", "Sin Yatzys extra, 375 con la hoja clásica y 374 con la escandinava. Con los +100 de cada Yatzy extra, la clásica puede subir mucho más."],
+        ["¿Puedo jugar a Yatzy online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, elige de 2 a 4 jugadores y envía el enlace. La mesa tira los dados por todos, así que nadie puede hacer trampa, y Hops ocupa los asientos vacíos."],
+      ],
+    },
     okey: {
       intro:
         "Juega gratis al Okey online, el juego de fichas turco que se juega en cada café: 106 fichas y cuatro jugadores. Juegas con Hops la rana y sus amigos del estanque, Pip y Shelly. Roba una ficha, tira otra y sé el primero en colocar tus 14 fichas en escaleras y grupos, o en siete parejas. El okey es comodín, y el indicador te dice qué ficha es. Elige Fácil, Medio o Difícil, o juega al Okey en línea con amigos, hasta cuatro personas por mesa.",

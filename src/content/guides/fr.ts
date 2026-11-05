@@ -1152,6 +1152,36 @@ const fr: GuideSet = {
         ["Le Farkle est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous partez en cours de route."],
       ],
     },
+    yatzy: {
+      intro:
+        "Jouez au Yams en ligne gratuitement, le grand classique des jeux de dés à cinq dés : lancez jusqu'à trois fois par tour, gardez les dés que vous voulez et remplissez les 13 cases de votre feuille, des As jusqu'au Yams, cinq dés pareils qui valent 50 points. Battez Hops la grenouille en Facile, Moyen ou Difficile, passez-vous le téléphone de 2 à 4 joueurs, jouez en ligne entre amis ou tentez le défi Du jour, avec les mêmes dés pour tout le monde.",
+      howTo: [
+        "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 bots, ou Entre amis pour vous passer un même appareil de 2 à 4 joueurs. Choisissez le nombre de joueurs, la feuille (Classique ou Scandinave) et appuyez sur Commencer.",
+        "Appuyez sur Lancer pour jeter cinq dés. Touchez les dés à garder (ils se soulèvent et affichent Gardé), puis relancez les autres. Vous avez jusqu'à trois lancers par tour ; les points du bouton Lancer indiquent combien il en reste.",
+        "Après chaque lancer, les cases libres de votre feuille montrent ce que les dés y rapporteraient. Touchez une case pour marquer. Chaque case ne sert qu'une fois, alors il faut parfois y mettre 0 : touchez-la deux fois pour la barrer.",
+        "En haut : des As aux Six, on additionne les dés de ce chiffre. Avec 63 ou plus (trois de chaque), vous gagnez une prime de 35. En bas : Brelan et Carré (total des cinq dés), Full 25, Petite suite (quatre qui se suivent) 30, Grande suite (cinq qui se suivent) 40, Yams 50 et Chance (n'importe quel lancer, total des dés).",
+        "Chaque Yams de plus après un 50 vaut +100 et sert de joker. Quand les 13 cases sont remplies, le meilleur total gagne. Les onglets en haut montrent le total de chacun ; touchez-en un pour voir la feuille de ce joueur.",
+      ],
+      tips: [
+        "Visez trois dés de chaque chiffre en haut : ça fait juste 63 et la prime. Un carré de 5 ou de 6 en haut rattrape une case faible.",
+        "Ne courez pas après une suite à partir d'une paire : gardez 3-4-5 ou 2-3-4-5, mais avec une paire et trois dés isolés, la paire vaut généralement mieux.",
+        "Gardez la Chance comme filet de sécurité pour un gros lancer qui ne rentre nulle part, pas en début de partie pour un petit total.",
+        "Quand un tour tourne mal, barrez une case qui vous rapporte peu, comme les As ou, en fin de partie, le Yams, plutôt qu'une case qui rapporte bien en moyenne.",
+        "La Grande suite vaut 40 et le Full 25 quels que soient les chiffres : marquez-les dès que vous les sortez.",
+        "Activez Apprends-moi et Hops vous dit quels dés garder ou quelle case marquer, avec la raison en une ligne. En Difficile, Hops joue selon l'espérance de points et c'est un adversaire coriace.",
+        "Vous préférez les règles scandinaves ? Choisissez cette feuille avant de commencer : elle ajoute Paire et Double paire, seuls les dés pareils comptent, les suites sont 1-2-3-4-5 (15) et 2-3-4-5-6 (20) et la prime vaut 50.",
+      ],
+      faq: [
+        ["Comment jouer au Yams ?", "À votre tour, lancez cinq dés jusqu'à trois fois en gardant ceux que vous voulez entre les lancers, puis inscrivez le résultat dans une des 13 cases de votre feuille. Chaque case sert une fois ; après 13 tours la feuille est pleine et le meilleur total gagne."],
+        ["Comment compter les points au Yams ?", "Des As aux Six, on additionne les dés de ce chiffre, avec une prime de 35 à partir de 63. Brelan et Carré comptent les cinq dés, Full 25, Petite suite 30, Grande suite 40, Yams (cinq dés pareils) 50 et Chance le total des cinq dés."],
+        ["Comment avoir la prime au Yams ?", "Si vos cases des As aux Six font 63 ou plus, vous gagnez 35 points de plus (50 au Yams scandinave). 63, c'est trois dés de chaque chiffre."],
+        ["Que se passe-t-il si on fait un deuxième Yams ?", "Si votre case Yams contient déjà 50, chaque Yams de plus vaut +100. C'est aussi un joker : il va dans sa case du haut si elle est libre, sinon dans n'importe quelle case du bas, où le Full et les suites comptent pleine valeur."],
+        ["Le Yams, c'est la même chose que le Yahtzee ?", "Oui, c'est le même jeu de cinq dés sous un autre nom. Ici, la feuille classique reprend les 13 cases habituelles et la feuille scandinave joue les règles nordiques avec paires et suites fixes."],
+        ["Quelle est la probabilité de faire un Yams ?", "Avec trois lancers en gardant le chiffre le plus fréquent, environ 4,6 % des tours finissent avec cinq dés pareils. En un seul lancer, c'est seulement 6 sur 7 776, environ 0,08 %."],
+        ["Quel est le score maximum au Yams ?", "Sans Yams supplémentaire, 375 avec la feuille classique et 374 avec la scandinave. Avec les +100 de chaque Yams en plus, la feuille classique peut monter bien plus haut."],
+        ["Peut-on jouer au Yams en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, de 2 à 4 joueurs, et envoyez le lien. La table lance les dés pour tout le monde, donc personne ne peut tricher, et Hops occupe les places libres."],
+      ],
+    },
     okey: {
       intro:
         "Jouez à l'Okey gratuitement en ligne, le jeu de tuiles turc qu'on joue dans tous les cafés : 106 tuiles et quatre joueurs. Vous jouez avec Hops la grenouille et ses amis de la mare, Pip et Shelly. Piochez une tuile, jetez-en une, et soyez le premier à poser vos 14 tuiles en suites et en séries, ou en sept paires. L'okey est un joker, et l'indicateur vous dit quelle tuile c'est. Choisissez Facile, Moyen ou Difficile, ou jouez à l'Okey en ligne entre amis, jusqu'à quatre personnes par table.",

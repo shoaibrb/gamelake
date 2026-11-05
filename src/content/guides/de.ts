@@ -1152,6 +1152,36 @@ const de: GuideSet = {
         ["Ist Farkle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },
+    yatzy: {
+      intro:
+        "Spiel Yatzy kostenlos online, das klassische Würfelspiel mit fünf Würfeln: Würfle pro Zug bis zu dreimal, behalte die Würfel, die du willst, und füll die 13 Felder deines Spielblocks, von den Einsern bis zum Yatzy, fünf gleichen für 50 Punkte. Schlag Hops den Frosch auf Leicht, Mittel oder Schwer, reicht das Handy unter 2 bis 4 Spielern weiter, spiel online mit Freunden oder versuch das Tagesspiel mit denselben Würfeln für alle.",
+      howTo: [
+        "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzugeben. Wähle die Spielerzahl und den Block (Klassisch oder Skandinavisch) und tippe auf Los.",
+        "Tippe auf Würfeln, um fünf Würfel zu werfen. Tippe die Würfel an, die du behalten willst (sie heben sich und zeigen Halten), und würfle die anderen neu. Pro Zug darfst du bis zu dreimal würfeln; die Punkte auf dem Knopf zeigen, wie viele Würfe übrig sind.",
+        "Nach jedem Wurf zeigen die freien Felder deines Blocks, was die Würfel dort bringen würden. Tippe ein Feld zum Eintragen. Jedes Feld zählt nur einmal, also musst du manchmal eine 0 eintragen: tippe das Feld zweimal, um es zu streichen.",
+        "Oben: Einser bis Sechser zählen die Würfel dieser Zahl. Mit 63 oder mehr (drei von jeder Zahl) gibt es 35 Bonuspunkte. Unten: Dreier- und Viererpasch (alle fünf Würfel zusammen), Full House 25, Kleine Straße (vier in Folge) 30, Große Straße (fünf in Folge) 40, Yatzy 50 und Chance (jeder Wurf, alle Würfel zusammen).",
+        "Jedes weitere Yatzy nach einer 50 bringt +100 und ist ein Joker. Sind alle 13 Felder voll, gewinnt die höchste Summe. Die Reiter oben zeigen die Summe aller Spieler; tippe einen an, um dessen Block zu sehen.",
+      ],
+      tips: [
+        "Ziel oben: drei von jeder Zahl. Das ergibt genau 63 und den Bonus. Vier Fünfer oder Sechser oben gleichen ein schwaches Feld wieder aus.",
+        "Jag keiner Straße aus einem Paar hinterher: Behalte 3-4-5 oder 2-3-4-5, aber bei einem Paar und drei einzelnen Würfeln ist das Paar meist besser.",
+        "Heb dir die Chance als Netz für einen hohen Wurf auf, der nirgends passt, statt sie früh für eine kleine Summe zu verbrauchen.",
+        "Läuft ein Zug schlecht, streich ein Feld, das dir wenig bringt, etwa die Einser oder gegen Ende das Yatzy, statt eines Felds, das im Schnitt viele Punkte gibt.",
+        "Große Straße bringt 40 und Full House 25, egal mit welchen Zahlen: trag sie ein, sobald du sie würfelst.",
+        "Schalte Zeig's mir ein, und Hops sagt dir, welche Würfel du behalten oder welches Feld du nehmen sollst, mit dem Grund in einer Zeile. Auf Schwer spielt Hops nach Erwartungswert und ist ein harter Gegner.",
+        "Lieber die skandinavischen Regeln? Wähl diesen Block vor dem Start: Er hat Ein Paar und Zwei Paare, es zählen nur die gleichen Würfel, die Straßen sind 1-2-3-4-5 (15) und 2-3-4-5-6 (20), und der Bonus ist 50.",
+      ],
+      faq: [
+        ["Wie spielt man Yatzy?", "In deinem Zug würfelst du bis zu dreimal mit fünf Würfeln, behältst zwischen den Würfen beliebige Würfel und trägst das Ergebnis in eines der 13 Felder deines Blocks ein. Jedes Feld zählt einmal; nach 13 Zügen ist der Block voll und die höchste Summe gewinnt."],
+        ["Wie wird bei Yatzy gezählt?", "Einser bis Sechser zählen die Würfel dieser Zahl, mit 35 Bonus ab 63. Dreier- und Viererpasch zählen alle fünf Würfel, Full House 25, Kleine Straße 30, Große Straße 40, Yatzy (fünf gleiche) 50 und Chance alle fünf Würfel."],
+        ["Wie bekommt man den Bonus?", "Ergeben deine Felder von den Einsern bis zu den Sechsern 63 oder mehr, gibt es 35 Extrapunkte (50 beim skandinavischen Yatzy). 63 sind genau drei von jeder Zahl."],
+        ["Was passiert bei einem zweiten Yatzy?", "Steht in deinem Yatzy-Feld schon eine 50, bringt jedes weitere Yatzy +100. Es ist außerdem ein Joker: Es kommt in sein eigenes oberes Feld, wenn das frei ist, sonst in ein beliebiges unteres Feld, wo Full House und Straßen den vollen Wert zählen."],
+        ["Ist Yatzy dasselbe wie Kniffel?", "Ja, es ist dasselbe Würfelspiel mit fünf Würfeln unter anderem Namen. Der klassische Block hat die bekannten 13 Felder, der skandinavische spielt die nordischen Regeln mit Paaren und festen Straßen."],
+        ["Wie wahrscheinlich ist ein Yatzy?", "Mit drei Würfen und wenn man die häufigste Zahl behält, enden etwa 4,6 % der Züge mit fünf gleichen. Mit einem einzigen Wurf sind es nur 6 von 7.776, etwa 0,08 %."],
+        ["Was ist die höchste Punktzahl?", "Ohne zusätzliche Yatzys 375 mit dem klassischen und 374 mit dem skandinavischen Block. Mit +100 für jedes weitere Yatzy geht es im klassischen Block noch viel höher."],
+        ["Kann ich Yatzy online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, 2 bis 4 Spieler, und schick den Link. Der Tisch würfelt für alle, so kann niemand schummeln, und Hops besetzt freie Plätze."],
+      ],
+    },
     okey: {
       intro:
         "Spiel Okey kostenlos online, das türkische Steinspiel aus jedem Teehaus: 106 Steine und vier Spieler. Du spielst mit Hops dem Frosch und seinen Teichfreunden Pip und Shelly. Zieh einen Stein, wirf einen ab und lege als Erster alle 14 Steine in Reihen und Gruppen oder in sieben Paaren aus. Der Okey ist ein Joker, und der Anzeiger verrät, welcher Stein es ist. Wähle Leicht, Mittel oder Schwer, oder spiel Okey online mit Freunden, bis zu vier Personen an einem Tisch.",

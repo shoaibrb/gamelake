@@ -50,6 +50,7 @@ export const DAILY_BITS = [
   "golf",
   "tripeaks",
   "hangman",
+  "yatzy",
 ] as const;
 
 /**
@@ -61,7 +62,8 @@ export type DailyId = (typeof DAILY_IDS)[number];
 
 export function bitOf(game: string): number {
   const i = (DAILY_BITS as readonly string[]).indexOf(game);
-  return i < 0 ? 0 : 1 << i;
+  // Bits fit in a 32-bit int: games past index 30 have no bit (they aren't in DAILY_IDS).
+  return i < 0 || i > 30 ? 0 : 1 << i;
 }
 
 /** Every daily finished on one day. */

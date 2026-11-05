@@ -1152,6 +1152,36 @@ const pt: GuideSet = {
         ["Farkle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
       ],
     },
+    yatzy: {
+      intro:
+        "Jogue Yatzy grátis online, o clássico jogo de cinco dados: jogue até três vezes por vez, guarde os dados que quiser e preencha as 13 casas da sua cartela, dos Uns ao Yatzy, cinco iguais que valem 50 pontos. Vença o Hops, o sapo, no Fácil, Médio ou Difícil, passe o celular entre 2 e 4 jogadores, jogue online com amigos ou tente o Diário, com os mesmos dados para todos.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar um só aparelho entre 2 e 4 jogadores. Escolha o número de jogadores, a cartela (Clássica ou Escandinava) e toque em Começar.",
+        "Toque em Jogar para lançar cinco dados. Toque nos dados que quer guardar (eles sobem e mostram Guardado) e jogue os outros de novo. Você pode jogar até três vezes por vez; os pontinhos do botão mostram quantas jogadas restam.",
+        "Depois de cada jogada, as casas livres da cartela mostram quanto aqueles dados valeriam ali. Toque numa casa para marcar. Cada casa é usada uma vez só, então às vezes é preciso marcar 0: toque duas vezes para riscar.",
+        "Em cima: de Uns a Seis somam os dados daquele número. Com 63 ou mais (três de cada) você ganha um bônus de 35. Embaixo: Trinca e Quadra (soma dos cinco dados), Full house 25, Sequência baixa (quatro seguidos) 30, Sequência alta (cinco seguidos) 40, Yatzy 50 e Chance (qualquer jogada, soma de tudo).",
+        "Cada Yatzy extra depois de um 50 vale +100 e funciona como coringa. Quando as 13 casas estão cheias, vence o maior total. As abas no topo mostram o total de cada um; toque numa para ver a cartela daquele jogador.",
+      ],
+      tips: [
+        "Busque três de cada número em cima: isso soma exatamente 63 e garante o bônus. Uma quadra de cincos ou seis em cima compensa uma casa fraca.",
+        "Não corra atrás de sequência a partir de um par: guarde 3-4-5 ou 2-3-4-5, mas com um par e três dados soltos, o par costuma ser melhor.",
+        "Use a Chance como rede de segurança para uma jogada alta que não cabe em lugar nenhum, não cedo para um total pequeno.",
+        "Se a vez der errado, risque uma casa que vale pouco para você, como os Uns ou, no fim da partida, o Yatzy, e não uma que costuma render bem.",
+        "A Sequência alta vale 40 e o Full house 25, não importa os números: marque assim que tirar.",
+        "Ligue o Me ensina e o Hops diz quais dados guardar ou em que casa marcar, com o motivo numa linha. O Hops no Difícil joga por valor esperado e é um rival duro.",
+        "Prefere as regras escandinavas? Escolha essa cartela antes de começar: ela traz Um par e Dois pares, só contam os dados iguais, as sequências são 1-2-3-4-5 (15) e 2-3-4-5-6 (20) e o bônus é 50.",
+      ],
+      faq: [
+        ["Como se joga Yatzy?", "Na sua vez, jogue cinco dados até três vezes, guardando os que quiser entre as jogadas, e marque o resultado numa das 13 casas da cartela. Cada casa é usada uma vez; depois de 13 vezes a cartela está cheia e vence o maior total."],
+        ["Como funciona a pontuação do Yatzy?", "De Uns a Seis somam os dados daquele número, com bônus de 35 a partir de 63. Trinca e Quadra somam os cinco dados, Full house 25, Sequência baixa 30, Sequência alta 40, Yatzy (cinco iguais) 50 e Chance a soma dos cinco."],
+        ["O que é o bônus do Yatzy?", "Se as casas de Uns a Seis somarem 63 ou mais, você ganha 35 pontos extras (50 no Yatzy escandinavo). 63 é três de cada número."],
+        ["O que acontece se eu tirar um segundo Yatzy?", "Se a sua casa de Yatzy já tem 50, cada Yatzy extra vale +100. Ele também é coringa: vai na sua casa de cima se estiver livre; se não, em qualquer casa de baixo, onde Full house e sequências valem o valor cheio."],
+        ["Yatzy é o mesmo que Yahtzee?", "É o mesmo jogo de cinco dados com outro nome. A cartela clássica usa as 13 casas de sempre e a escandinava joga as regras nórdicas, com pares e sequências fixas."],
+        ["Qual a chance de tirar um Yatzy?", "Com três jogadas e guardando o número que mais aparece, cerca de 4,6% das vezes terminam em cinco iguais. Numa única jogada é só 6 em 7.776, cerca de 0,08%."],
+        ["Qual é a pontuação máxima?", "Sem Yatzys extras, 375 na cartela clássica e 374 na escandinava. Com os +100 de cada Yatzy extra, a clássica pode ir muito além."],
+        ["Posso jogar Yatzy online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha de 2 a 4 jogadores e envie o link. A mesa joga os dados por todos, então ninguém consegue trapacear, e o Hops ocupa as cadeiras vazias."],
+      ],
+    },
     okey: {
       intro:
         "Jogue Okey online grátis, o jogo de pedras turco jogado em todo café: 106 pedras e quatro jogadores. Você joga com o Hops, o sapo, e os amigos dele da lagoa, Pip e Shelly. Compre uma pedra, descarte outra e seja o primeiro a arrumar suas 14 pedras em sequências e trincas, ou em sete pares. O okey é coringa, e o indicador mostra qual pedra ele é. Escolha Fácil, Médio ou Difícil, ou jogue Okey online com amigos, até quatro pessoas por mesa.",

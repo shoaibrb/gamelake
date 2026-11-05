@@ -1,0 +1,886 @@
+/* Yatzy on the lake: Farkle's felt dice tray and glossy dice, player tabs on top and the score sheet below
+ * (beside the tray on wide screens). */
+.wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 520px);
+  margin: 2px auto 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  --d: clamp(36px, 10.6vw, 50px);
+}
+
+/* ---------- player tabs ---------- */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 6px;
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 8px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(6, 30, 40, 0.72);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s,
+    background 0.2s;
+}
+.tab:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.tabView {
+  background: rgba(16, 52, 66, 0.92);
+}
+.tabView::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -5px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--pc);
+}
+.tabOn {
+  box-shadow:
+    inset 0 0 0 2.5px var(--pc),
+    0 0 16px -2px var(--pc);
+  transform: translateY(-1px);
+}
+.tabPar {
+  cursor: default;
+  opacity: 0.88;
+  background: rgba(6, 30, 40, 0.5);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+.tabTop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.av {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.pname {
+  overflow: hidden;
+  font: 700 12px var(--font-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.9;
+}
+.ptotal {
+  font: 800 19px/1 var(--font-display);
+  animation: scoreIn 0.45s ease-out;
+}
+.lead {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd84a;
+  box-shadow: 0 0 6px #ffd84a;
+}
+.tabs[data-n="4"] .tab {
+  padding: 5px 6px 6px;
+}
+
+/* ---------- the dice tray ---------- */
+.play {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.tray {
+  position: relative;
+  height: calc(var(--d) * 2 + 34px);
+  border-radius: 22px;
+  background: linear-gradient(160deg, #8a5a32, #5a3519);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 230, 190, 0.35),
+    0 6px 0 #3b220f,
+    0 14px 26px rgba(2, 20, 26, 0.5);
+}
+.felt {
+  position: absolute;
+  inset: 8px;
+  border-radius: 15px;
+  background:
+    radial-gradient(120% 90% at 50% 20%, rgba(255, 255, 255, 0.1), transparent 60%),
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.035) 0 2px, transparent 2px 5px),
+    linear-gradient(170deg, #1f8a6a, #0f5f4b 70%, #0b4c3d);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.trayHint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0.32;
+  pointer-events: none;
+}
+.jokerTag {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 12px;
+  max-width: 88%;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 216, 74, 0.95);
+  color: #2a1c00;
+  font: 700 11.5px/1.25 var(--font-sans);
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* ---------- 3D dice (the cube itself comes from Farkle's Dice) ---------- */
+.die {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: var(--d);
+  height: var(--d);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)));
+  perspective: 420px;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.die:disabled {
+  opacity: 1;
+  color: inherit;
+}
+.die::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 2%;
+  bottom: -9%;
+  height: 26%;
+  border-radius: 50%;
+  background: rgba(0, 25, 18, 0.5);
+  filter: blur(3px);
+}
+.live {
+  cursor: pointer;
+}
+.live::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+}
+.die:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+.thrown {
+  animation: throwIn 0.62s cubic-bezier(0.2, 0.9, 0.3, 1.15) var(--dl, 0ms) both;
+}
+.lift {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.18s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.kept .lift {
+  transform: translateY(-8%) scale(1.04);
+}
+.kept::before {
+  bottom: -20%;
+  opacity: 0.6;
+}
+.kept .lift::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 26%;
+  border: 3px solid #c8f53b;
+  box-shadow: 0 0 14px 3px rgba(200, 245, 59, 0.7);
+}
+.keptTag {
+  position: absolute;
+  left: 50%;
+  bottom: -19px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #c8f53b;
+  color: #0a1f2b;
+  font: 800 9.5px/15px var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.scored {
+  opacity: 0.55;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.86);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.hinted .lift::before,
+.unhint .lift::after {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  border-radius: 26%;
+  border: 3px dashed #ffe066;
+  box-shadow: 0 0 14px 2px rgba(255, 224, 102, 0.7);
+  animation: ring 0.9s ease-in-out infinite;
+}
+.unhint .lift::after {
+  border-color: #ff8a80;
+  box-shadow: 0 0 12px 2px rgba(255, 138, 128, 0.6);
+}
+
+/* ---------- Roll ---------- */
+.dock {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  font: 800 19px var(--font-display);
+  line-height: 1.05;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.32);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    opacity 0.2s;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.32);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.rollBtn {
+  background: linear-gradient(180deg, #d9ff5a, #b4e22a);
+  color: #0a1f2b;
+}
+.btnIcon {
+  display: inline-flex;
+}
+.pips {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 2px;
+}
+.pips i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(10, 31, 43, 0.2);
+  box-shadow: inset 0 0 0 1.5px rgba(10, 31, 43, 0.45);
+}
+.pips .pipOn {
+  background: #0a1f2b;
+  box-shadow: none;
+}
+.btnHint:not(:disabled)::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 20px;
+  border: 3px dashed #ffe066;
+  animation: ring 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+.side {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 56px;
+  min-height: 52px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(6, 30, 40, 0.72);
+  color: #fff;
+  font: 700 11px var(--font-sans);
+  cursor: pointer;
+}
+.sideOn {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+
+/* ---------- the score sheet ---------- */
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(4, 22, 30, 0.72);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--pc) 35%, transparent);
+  transition: box-shadow 0.25s;
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.colHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  padding: 0 4px 0 8px;
+  color: var(--pc);
+  font: 800 10.5px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.helpBtn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 800 13px var(--font-display);
+  cursor: pointer;
+}
+.helpBtn:focus-visible {
+  outline: 3px solid #fff;
+}
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 29px;
+  margin: 0;
+  padding: 0 5px 0 7px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #fff;
+  font: 600 12.5px var(--font-sans);
+  text-align: left;
+  overflow: hidden;
+}
+button.row {
+  cursor: pointer;
+  transition:
+    transform 0.1s,
+    background 0.15s;
+}
+button.row:active {
+  transform: scale(0.97);
+}
+button.row:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+.rowDone {
+  background: rgba(255, 255, 255, 0.1);
+}
+.rowLabel {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.rowDie {
+  display: inline-flex;
+  flex: none;
+}
+.rowName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rowOpen .rowName {
+  opacity: 0.82;
+}
+.rowVal {
+  flex: none;
+  min-width: 28px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font: 800 14px var(--font-sans);
+  text-align: center;
+}
+.rowDone .rowVal {
+  color: #fff;
+}
+.rowCan .rowVal {
+  background: rgba(200, 245, 59, 0.16);
+  color: #c8f53b;
+  box-shadow: inset 0 0 0 1.5px rgba(200, 245, 59, 0.55);
+}
+.rowCan {
+  background: rgba(200, 245, 59, 0.06);
+}
+.rowBest .rowVal {
+  background: #c8f53b;
+  color: #0a1f2b;
+  box-shadow: none;
+}
+.rowZero .rowVal {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+.rowBlocked {
+  opacity: 0.4;
+}
+.rowHint {
+  box-shadow: 0 0 0 2.5px #ffe066;
+  animation: ringRow 0.9s ease-in-out infinite;
+}
+.rowArmed {
+  background: rgba(255, 94, 87, 0.32);
+}
+.rowArmed .rowVal {
+  background: #ff5e57;
+  color: #fff;
+}
+.rowJust {
+  animation: rowPop 0.9s ease-out;
+}
+.rowJust .rowVal {
+  animation: scoreIn 0.6s ease-out;
+}
+.extraTag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ffd84a;
+  color: #2a1c00;
+  font: 800 10px/15px var(--font-sans);
+}
+.rowBonus {
+  background: rgba(255, 216, 74, 0.08);
+}
+.rowBonus .rowVal {
+  color: rgba(255, 216, 74, 0.6);
+}
+.bonusOf {
+  color: rgba(255, 255, 255, 0.6);
+  font: 700 11px var(--font-sans);
+}
+.bonusBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #ffd84a;
+  transition: width 0.6s ease-out;
+}
+.bonusGot {
+  background: rgba(255, 216, 74, 0.22);
+}
+.bonusGot .rowVal {
+  background: #ffd84a;
+  color: #2a1c00;
+}
+.totalRow {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 12px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--pc) 22%, rgba(6, 30, 40, 0.9));
+  color: #fff;
+  font: 800 13px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.totalRow b {
+  font: 800 22px/1 var(--font-display);
+  letter-spacing: 0;
+  animation: scoreIn 0.5s ease-out;
+}
+
+/* ---------- Yatzy! · +25 · +35 ---------- */
+.flash {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+  white-space: nowrap;
+  font: 900 clamp(34px, 10vw, 54px) / 1 var(--font-display);
+  paint-order: stroke fill;
+  -webkit-text-stroke: 6px rgba(10, 31, 43, 0.85);
+}
+.flashYatzy {
+  color: #ffd84a;
+  font-size: clamp(44px, 14vw, 72px);
+  text-shadow: 0 0 22px rgba(255, 140, 40, 0.9);
+  animation: stamp 1.5s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+.flashPts {
+  color: #c8f53b;
+  animation: floatUp 1.05s ease-out forwards;
+}
+.flashBonus {
+  color: #ffd84a;
+  animation: floatUp 1.2s ease-out forwards;
+}
+.flashZero {
+  color: #ff8a80;
+  animation: floatUp 0.95s ease-out forwards;
+}
+
+/* ---------- who's playing ---------- */
+.setupLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 12px;
+  background: rgba(6, 21, 30, 0.5);
+}
+.setup {
+  width: min(370px, 100%);
+  padding: 16px 14px 14px;
+  border-radius: 24px;
+  background: var(--surface-raised);
+  text-align: center;
+  box-shadow:
+    0 10px 0 var(--surface-sunken),
+    0 24px 50px rgba(0, 0, 0, 0.4);
+}
+.setup h2 {
+  margin: 0;
+  font: 800 24px var(--font-display);
+}
+.setup p {
+  margin: 4px 0 12px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.countBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 88px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  cursor: pointer;
+}
+.countBtn[aria-pressed="true"],
+.ruleBtn[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--splash);
+}
+.countBtn b {
+  font: 700 14px var(--font-sans);
+}
+.countBtn small {
+  min-height: 1.2em;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+.faces {
+  display: flex;
+  justify-content: center;
+}
+.face0 {
+  width: 24px;
+  height: 24px;
+}
+.face0 + .face0 {
+  margin-left: -4px;
+}
+.rulesPick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ruleBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 6px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  cursor: pointer;
+}
+.ruleBtn b {
+  font: 700 14px var(--font-sans);
+}
+.ruleBtn small {
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+.go {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 19px var(--font-display);
+  cursor: pointer;
+}
+
+/* ---------- how each box scores ---------- */
+.helpLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 8px;
+  background: rgba(6, 21, 30, 0.6);
+}
+.help {
+  width: min(400px, 100%);
+  margin: auto 0;
+  padding: 12px 14px 10px;
+  border-radius: 20px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.help h2 {
+  margin: 0 0 6px;
+  font: 800 20px var(--font-display);
+  text-align: center;
+}
+.help ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.help li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 8px;
+  padding: 4px 2px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.help li b {
+  font: 700 13px var(--font-sans);
+}
+.helpUpper,
+.helpNote {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.helpNote {
+  margin-top: 8px;
+}
+.help .go {
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+/* ---------- wide screens: the sheet beside the tray ---------- */
+@media (min-width: 760px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 400px);
+    grid-template-areas:
+      "tabs tabs"
+      "play sheet";
+    align-items: start;
+    gap: 10px 12px;
+    width: min(100%, 860px);
+    margin-top: 6px;
+    --d: 54px;
+  }
+  .tabs {
+    grid-area: tabs;
+  }
+  .play {
+    grid-area: play;
+    gap: 10px;
+  }
+  .sheet {
+    grid-area: sheet;
+  }
+  .tray {
+    height: clamp(200px, calc(100dvh - 590px), 260px);
+  }
+  .ptotal {
+    font-size: 22px;
+  }
+  .av {
+    width: 24px;
+    height: 24px;
+  }
+  .pname {
+    font-size: 13.5px;
+  }
+}
+
+@keyframes throwIn {
+  0% {
+    transform: translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1.08);
+  }
+  85% {
+    transform: translate(calc(-50% + var(--dx, 0px) - 3px), calc(-50% + var(--dy, 0px) + 2px)) scale(0.97);
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1);
+  }
+}
+@keyframes ring {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+@keyframes ringRow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(255, 224, 102, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 3px #ffe066, 0 0 12px rgba(255, 224, 102, 0.6);
+  }
+}
+@keyframes rowPop {
+  0% {
+    background: rgba(200, 245, 59, 0.55);
+  }
+  100% {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+@keyframes stamp {
+  0% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(2.4);
+    opacity: 0;
+  }
+  18% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+    opacity: 1;
+  }
+  80% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.92);
+    opacity: 0;
+  }
+}
+@keyframes floatUp {
+  0% {
+    transform: translate(-50%, -20%) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -150%) scale(1);
+    opacity: 0;
+  }
+}
+@keyframes scoreIn {
+  0% {
+    transform: scale(1.25);
+    color: #fff6b0;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thrown,
+  .hinted .lift::before,
+  .unhint .lift::after,
+  .rowHint,
+  .btnHint:not(:disabled)::after {
+    animation: none;
+  }
+}

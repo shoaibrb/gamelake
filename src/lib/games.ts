@@ -48,7 +48,8 @@ export type GameArt =
   | "golf"
   | "tripeaks"
   | "backgammon"
-  | "hangman";
+  | "hangman"
+  | "yatzy";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -81,6 +82,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "tripeaks",
   "backgammon",
   "hangman",
+  "yatzy",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -910,6 +912,22 @@ export const games: Game[] = [
       tr: "15 pulunu evine taşı, açık pulları kır, marsla kazan.",
       fr: "Rentrez vos 15 pions, frappez les pions seuls, doublez la mise.",
       de: "Bring 15 Steine heim, schlag Blots und doppel den Einsatz.",
+    },
+  },
+  {
+    id: "yatzy",
+    art: "yatzy",
+    category: "board",
+    daily: true,
+    name: { en: "Yatzy", es: "Yatzy", pt: "Yatzy", tr: "Yatzy", fr: "Yams", de: "Yatzy" },
+    slug: { en: "yatzy", es: "yatzy", pt: "yatzy", tr: "yatzy", fr: "yams", de: "yatzy" },
+    blurb: {
+      en: "Five dice, three rolls, thirteen boxes: fill your sheet and outscore Hops.",
+      es: "Cinco dados, tres tiradas, trece casillas: llena tu hoja y gana a Hops.",
+      pt: "Cinco dados, três jogadas, treze casas: preencha a cartela e vença o Hops.",
+      tr: "Beş zar, üç atış, on üç kutu: tablonu doldur, Hops'u geç.",
+      fr: "Cinq dés, trois lancers, treize cases : remplissez votre feuille et battez Hops.",
+      de: "Fünf Würfel, drei Würfe, dreizehn Felder: füll deinen Block und schlag Hops.",
     },
   },
 ];

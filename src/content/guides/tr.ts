@@ -1153,6 +1153,36 @@ const tr: GuideSet = {
         ["Farkle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
+    yatzy: {
+      intro:
+        "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kurbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",
+      howTo: [
+        "1-3 bota karşı oynamak için Kolay, Orta veya Zor'u, tek cihazı 2-4 oyuncu arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını ve puan tablosunu (Klasik ya da İskandinav) seçip Başla'ya dokun.",
+        "Beş zarı atmak için At'a dokun. Tutmak istediğin zarlara dokun (yükselip Tut yazarlar), sonra diğerlerini yeniden at. Bir turda en fazla üç kez atabilirsin; At düğmesindeki noktalar kalan atış hakkını gösterir.",
+        "Her atıştan sonra tablondaki boş kutular, bu zarların orada kaç puan edeceğini gösterir. Yazmak için bir kutuya dokun. Her kutu yalnızca bir kez kullanılır; bazen 0 yazmak gerekir: kutuyu çizmek için iki kez dokun.",
+        "Üst bölüm: Birlerden Altılara, o sayıdaki zarlar toplanır. Burada 63 ve üstüne ulaşırsan (her sayıdan üç tane) 35 puan bonus alırsın. Alt bölüm: Üçlü ve Dörtlü (beş zarın toplamı), Full house 25, Küçük kent (art arda dört) 30, Büyük kent (art arda beş) 40, Yatzy 50 ve Şans (her atış, tüm zarların toplamı).",
+        "50'den sonraki her Yatzy +100 değerindedir ve joker olur. 13 kutunun hepsi dolunca en yüksek toplam kazanır. Üstteki sekmeler herkesin toplamını gösterir; bir oyuncunun tablosunu görmek için sekmesine dokun.",
+      ],
+      tips: [
+        "Üst bölümde her sayıdan üç tane hedefle: toplam tam 63 eder ve bonusu getirir. Üstte 5'lerden ya da 6'lardan dörtlü, zayıf bir kutuyu telafi eder.",
+        "Bir çiftten kent kovalamaya kalkma: 3-4-5 ya da 2-3-4-5 dizisini tut, ama bir çift ve üç tek zar varsa genelde çifti tutmak daha iyidir.",
+        "Şans kutusunu, hiçbir yere uymayan yüksek bir atış için yedek olarak sakla; oyunun başında küçük bir toplam için harcama.",
+        "Kötü giden bir turda, ortalamada iyi puan getiren bir kutu yerine sana az değeri olan bir kutuyu çiz: Birler ya da oyunun sonlarında Yatzy gibi.",
+        "Büyük kent hangi sayılarla olursa olsun 40, Full house 25 eder: attığın anda yaz.",
+        "Öğret'i aç, Hops hangi zarları tutacağını ya da hangi kutuya yazacağını tek satırlık bir nedenle söylesin. Zor seviyedeki Hops beklenen değere göre oynar ve zorlu bir rakiptir.",
+        "İskandinav kurallarını mı seviyorsun? Başlamadan o tabloyu seç: Bir çift ve İki çift eklenir, yalnızca aynı zarlar sayılır, kentler 1-2-3-4-5 (15) ve 2-3-4-5-6 (20) olur, bonus 50'dir.",
+      ],
+      faq: [
+        ["Yatzy nasıl oynanır?", "Sıran gelince beş zarı en fazla üç kez atarsın, atışlar arasında istediğin zarları tutarsın ve sonucu tablondaki 13 kutudan birine yazarsın. Her kutu bir kez kullanılır; 13 turdan sonra tablo dolar ve en yüksek toplam kazanır."],
+        ["Yatzy'de puanlar nasıl hesaplanır?", "Birlerden Altılara o sayıdaki zarlar toplanır, 63'e ulaşınca 35 bonus gelir. Üçlü ve Dörtlü beş zarın toplamını, Full house 25, Küçük kent 30, Büyük kent 40, Yatzy (beşi aynı) 50, Şans da beş zarın toplamını verir."],
+        ["Yatzy bonusu nedir?", "Birlerden Altılara kadar olan kutuların toplamı 63 ve üstüyse 35 puan bonus alırsın (İskandinav Yatzy'de 50). 63, her sayıdan üç tane demektir."],
+        ["İkinci bir Yatzy atarsam ne olur?", "Yatzy kutunda zaten 50 varsa, her yeni Yatzy +100 değerindedir. Aynı zamanda jokerdir: boşsa kendi üst kutusuna, değilse herhangi bir alt kutuya yazılır; orada Full house ve kentler tam değer alır."],
+        ["Yatzy ile Yahtzee aynı oyun mu?", "Evet, aynı beş zarlı oyunun farklı adları. Klasik tablo bilinen 13 kutuyu kullanır, İskandinav tablo ise çiftli ve sabit kentli kuzey kurallarıyla oynanır."],
+        ["Yatzy atma olasılığı nedir?", "Üç atış hakkıyla ve en çok gelen sayıyı tutarak oynanan turların yaklaşık %4,6'sı beşi aynı zarla biter. Tek bir atışta ise 7.776'da 6, yani yaklaşık %0,08'dir."],
+        ["Alınabilecek en yüksek puan kaç?", "Ek Yatzy olmadan klasik tabloda 375, İskandinav tabloda 374. Her ek Yatzy'nin +100'ü ile klasik puan çok daha yükseğe çıkabilir."],
+        ["Yatzy'yi arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2-4 oyuncu belirle ve bağlantıyı gönder. Zarları herkes için masa atar, kimse hile yapamaz; boş koltuklara Hops oturur."],
+      ],
+    },
     okey: {
       intro:
         "Okey oyna, ücretsiz ve üyeliksiz! Kahvehanelerin vazgeçilmez taş oyunu: 106 taş, dört oyuncu. Masada sen, Hops kurbağa ve göletteki arkadaşları Pip ile Shelly varsınız. Taş çek, taş at; 14 taşını seri ve perlere ya da 7 çifte dizip eli ilk sen bitir. Okey her taşın yerine geçer, hangisi olduğunu da gösterge söyler. Kolay, Orta ya da Zor seç ya da arkadaşlarınla online okey oyna: bir masada dört kişiye kadar.",
