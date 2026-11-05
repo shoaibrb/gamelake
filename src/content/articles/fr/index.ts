@@ -1,4 +1,18 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_unscramble_words from "./how-to-unscramble-words";
+import t_halloween_word_scramble from "./halloween-word-scramble";
+import t_thanksgiving_word_scramble from "./thanksgiving-word-scramble";
+import t_christmas_word_scramble from "./christmas-word-scramble";
+import t_shooting_the_moon_hearts from "./shooting-the-moon-hearts";
+import t_hearts_strategy from "./hearts-strategy";
+import t_how_to_play_hearts from "./how-to-play-hearts";
+import t_word_groups_strategy from "./word-groups-strategy";
+import t_how_to_play_word_groups from "./how-to-play-word-groups";
+import t_pyramid_solitaire_strategy from "./pyramid-solitaire-strategy";
+import t_how_to_play_pyramid_solitaire from "./how-to-play-pyramid-solitaire";
+import t_spades_strategy from "./spades-strategy";
+import t_spades_scoring from "./spades-scoring";
+import t_how_to_play_spades from "./how-to-play-spades";
 import t_belote_scoring from "./belote-scoring";
 import t_how_to_play_belote from "./how-to-play-belote";
 import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
@@ -169,4 +183,18 @@ export const translations: TranslatedArticle[] = [
   playLudoOnlineWithFriends,
   t_how_to_play_belote,
   t_belote_scoring,
+  t_how_to_play_spades,
+  t_spades_scoring,
+  t_spades_strategy,
+  t_how_to_play_pyramid_solitaire,
+  t_pyramid_solitaire_strategy,
+  t_how_to_play_word_groups,
+  t_word_groups_strategy,
+  t_how_to_play_hearts,
+  t_hearts_strategy,
+  t_shooting_the_moon_hearts,
+  t_christmas_word_scramble,
+  t_thanksgiving_word_scramble,
+  t_halloween_word_scramble,
+  t_how_to_unscramble_words,
 ];
