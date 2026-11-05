@@ -3,6 +3,7 @@
 import { TeachButton, type TeachControl } from "./TeachButton";
 import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
 import { useSponsorAccent } from "./SponsorContext";
+import { SceneBackdrop } from "./SceneBackdrop";
 import {
   useEffect,
   useLayoutEffect,
@@ -306,12 +307,8 @@ export function GameShell(p: Props) {
           // classic look: a plain retro backdrop instead of the painted lake
           <div className={ms.water} style={{ background: p.classic.bg ?? "#c0c0c0" }} aria-hidden="true" />
         ) : (
-          <div
-            className={`${ms.water} ${ms.scene}`}
-            style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
-            aria-hidden="true"
-          >
-            <span className={ms.waves} />
+          <div className={ms.water} aria-hidden="true">
+            <SceneBackdrop scene={p.scene} />
           </div>
         )}
         {p.progress !== undefined && !p.classic?.on && (

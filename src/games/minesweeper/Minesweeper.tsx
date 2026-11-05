@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -941,16 +942,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           <div className={`${s.water} ${s.cDesk}`} aria-hidden="true" />
         ) : (
           <>
-            <div
-              className={`${s.water} ${s.scene}`}
-              style={
-                { "--scene": "url(/scenes/minesweeper.webp)" } as CSSProperties
-              }
-              aria-hidden="true"
-            >
-              <span className={s.caustics} />
-              <span className={s.caustics2} />
-              <span className={s.waves} />
+            <div className={s.water} aria-hidden="true">
+              <SceneBackdrop scene="minesweeper" />
             </div>
             <div className={s.progress} aria-hidden="true">
               <span style={{ width: `${progress}%` }} />

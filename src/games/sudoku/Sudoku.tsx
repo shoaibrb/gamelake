@@ -1,5 +1,6 @@
 "use client";
 
+import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -919,14 +920,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
         ref={stage}
         className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}
       >
-        <div
-          className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": "url(/scenes/sudoku.webp)" } as CSSProperties}
-          aria-hidden="true"
-        >
-          <span className={ms.caustics} />
-          <span className={ms.caustics2} />
-          <span className={ms.waves} />
+        <div className={ms.water} aria-hidden="true">
+          <SceneBackdrop scene="sudoku" />
         </div>
         <div className={ms.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />
