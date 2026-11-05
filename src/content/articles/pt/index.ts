@@ -9,6 +9,9 @@ import t_how_to_play_belote from "./how-to-play-belote";
 import t_belote_scoring from "./belote-scoring";
 import t_how_to_play_chinese_checkers from "./how-to-play-chinese-checkers";
 import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
+import t_how_to_play_word_ladder from "./how-to-play-word-ladder";
+import t_word_ladder_examples from "./word-ladder-examples";
+import t_word_ladder_tips from "./word-ladder-tips";
 import t_how_to_unscramble_words from "./how-to-unscramble-words";
 import t_how_to_play_okey from "./how-to-play-okey";
 import t_okey_strategy from "./okey-strategy";
@@ -229,4 +232,7 @@ export const translations: TranslatedArticle[] = [
   t_belote_scoring,
   t_how_to_play_chinese_checkers,
   t_chinese_checkers_strategy,
+  t_how_to_play_word_ladder,
+  t_word_ladder_examples,
+  t_word_ladder_tips,
 ];

@@ -111,6 +111,9 @@ import ccStrategy from "./en/chinese-checkers-strategy";
 import bgHowToPlay from "./en/how-to-play-backgammon";
 import bgSetup from "./en/how-to-set-up-backgammon";
 import bgStrategy from "./en/backgammon-strategy";
+import wlHowToPlay from "./en/how-to-play-word-ladder";
+import wlExamples from "./en/word-ladder-examples";
+import wlTips from "./en/word-ladder-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -227,6 +230,9 @@ export const articles: Article[] = [
   bgHowToPlay,
   bgSetup,
   bgStrategy,
+  wlHowToPlay,
+  wlExamples,
+  wlTips,
 ];
 
 export const guidesPath = "/guides/";
