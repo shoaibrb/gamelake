@@ -1167,6 +1167,31 @@ const tr: GuideSet = {
         ["Farkle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Kutuyu Kapat'ı ücretsiz online oyna: iki zar at ve hiçbir şey tutmayana kadar toplamı tutan kapakları kapat. Açık kalan kapaklar puanındır, yani az olan iyidir; hepsini kapatırsan hemen kazanırsın. Tek başına bir tur oyna, Hops ve arkadaşlarına karşı yarış, telefonu elden ele ver, online oyna ya da günün zarlarını dene.",
+      howTo: [
+        "Zarları at. 7 ve üstündeki kapaklardan biri açık olduğu sürece iki zar atarsın; hepsi kapanınca bir ya da iki zar seçebilirsin.",
+        "Toplamı tam zar kadar olan açık kapaklara dokun; istediğin kadar kapak kullanabilirsin (9; 9, 8+1, 5+4 ya da 6+2+1 olabilir).",
+        "Yeniden at ve kapatmaya devam et. Hiçbir açık kapak birleşimi zarını tutmazsa turun biter.",
+        "Puanın, açık kalan kapakların toplamıdır. Herkes bir tur oynar ve en düşük puan kazanır.",
+        "Bütün kapakları kapatırsan kutuyu kapatırsın: 0 puan ve anında galibiyet. Uzun kutuda daha zor bir oyun için 1'den 12'ye kapak var.",
+      ],
+      tips: [
+        "Önce yüksek kapakları kapat. 9 ya da 8 ancak büyük bir zarla kapanır, düşük kapaklar ise pek çok şekilde birleşir.",
+        "Seçme şansın varsa açık sayıları dağınık bırak; böylece sonraki zarların daha çoğu tutar.",
+        "7, 8 ve 9 kapandıktan sonra açık kapakların hepsi 6 ya da altındaysa tek zar at: küçük toplamlar çok daha sık tutar.",
+        "Kalanı say: 4'te biten bir tur 12'de biten turu yener; kutuyu kapatamasan bile her kapak önemlidir.",
+        "Takıldın mı? Öğret'e dokun: Hops zarın için en iyi kapakları gösterir ve sonraki zarın ne sıklıkla tutacağını söyler.",
+      ],
+      faq: [
+        ["Kutuyu Kapat nasıl oynanır?", "İki zar at ve toplamı tutan açık kapakları kapat; tek kapak ya da birkaç kapak olabilir. Hiçbir şey tutmayana kadar atmaya devam et. Açık kalan kapaklar puanındır ve en düşük puan kazanır."],
+        ["Ne zaman tek zar atılabilir?", "GameLake'te 7, 8 ve 9 kapandığında (uzun kutuda bunların üstündekiler de) tek zar atabilirsin. Ondan önce her zaman iki zar atılır."],
+        ["Kutuyu kapatmak ne demek?", "Bütün kapakları kapatmak demek. Puanın 0 olur ve diğerleri ne yaparsa yapsın oyunu hemen kazanırsın."],
+        ["En iyi taktik nedir?", "Kapatabildiğin en yüksek kapakları kapat, açık sayıları dağınık tut ve yalnızca küçük kapaklar kalınca tek zara geç. Öğret her zar için en iyi hamleyi gösterir."],
+        ["Arkadaşlarımla oynayabilir miyim?", "Evet. Aynı ekranda 2-4 kişi telefonu elden ele verebilir ya da Online'ı seçip bir bağlantı gönderebilirsin. Hops ve arkadaşlarına karşı ya da tek başına da oynayabilirsin."],
+      ],
+    },
     yatzy: {
       intro:
         "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kaplumbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",

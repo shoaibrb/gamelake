@@ -2232,6 +2232,38 @@ function memory() {
   return o;
 }
 
+/* ---------- Shut the Box: the wooden box, the high tiles already shut, a 6 flipping down for the 5 and 1 on the felt ---------- */
+function shutthebox() {
+  let o = ssh(200, 350, 182, 16, 0.55, 8);
+  // the box: wooden walls, a lit felt floor
+  o += `<rect x="16" y="120" width="368" height="222" rx="28" fill="#3B220F"/>` + wood(`<rect x="16" y="112" width="368" height="222" rx="28"/>`, { grain: 21 });
+  o += `<path d="M40 115 H360" stroke="#F2C48E" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
+  o += felt(`<rect x="34" y="212" width="332" height="106" rx="18"/>`, { spotY: 30 });
+  o += `<rect x="34" y="212" width="332" height="106" rx="18" fill="none" stroke="#06261c" stroke-width="6" opacity=".35"/>`;
+  o += spot(200, 250, 170, 60, 0.18);
+  // the tile rail: nine flaps; shut ones lie flat and show their dark side
+  const shutT = new Set([7, 8, 9]), flip = 6, w = 34, gap = 4, x0 = 200 - (9 * w + 8 * gap) / 2, top = 132, h = 64;
+  o += `<rect x="${f(x0 - 10)}" y="${top + h - 4}" width="${f(9 * w + 8 * gap + 20)}" height="16" rx="6" fill="#5A3416"/>`;
+  for (let n = 1; n <= 9; n++) {
+    const x = x0 + (n - 1) * (w + gap);
+    if (shutT.has(n)) {
+      // folded forward onto the rail: a short dark slab
+      o += slab(x, top + h - 10, w, 18, 5, "#7A4A22", "#4A2A10", 4) + `<rect x="${x + 6}" y="${top + h - 6}" width="${w - 12}" height="3" rx="1.5" fill="#A8703C" opacity=".7"/>`;
+    } else if (n === flip) {
+      // halfway down, lit
+      o += glowAt(x + w / 2, top + h - 6, 30, LIME, 0.5, 12);
+      o += `<g transform="translate(${f(x + w / 2)} ${top + h + 4}) scale(1 .56) translate(${f(-x - w / 2)} ${-top - h - 4})">`;
+      o += slab(x, top, w, h, 6, CREAM, CREAM_D, 5) + T(x + w / 2, top + h * 0.46, n, 30, INK) + `</g>`;
+      o += sparkle(x + w + 6, top + 18, 7) + sparkle(x - 6, top + 30, 5, "#FFF6C8", 0.85);
+    } else o += slab(x, top, w, h, 6, CREAM, CREAM_D, 5) + T(x + w / 2, top + h * 0.46, n, 30, INK);
+  }
+  // the roll: 5 and 1 on the felt, the 6 they make glowing between them
+  o += ssh(146, 304, 30, 6, 0.5, 4) + cubeDie(118, 236, 56, 5, 3, 2, -12);
+  o += ssh(250, 306, 30, 6, 0.5, 4) + cubeDie(222, 242, 56, 1, 2, 4, 10);
+  o += sparkle(212, 232, 8) + sparkle(330, 296, 5, "#FFF6C8", 0.8) + sparkle(70, 290, 6, "#FFF6C8", 0.7);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2264,6 +2296,7 @@ const COVERS = {
   dotsandboxes,
   cribbage,
   memory,
+  shutthebox,
 };
 
 const q = new URLSearchParams(location.search);

@@ -706,6 +706,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Backgammon kostenlos online spielen: Matches auf 1, 3 oder 5 Punkte mit Dopplerwürfel. Gegen Hops von leicht bis schwer, mit Freunden online oder zu zweit.",
     },
   },
+  shutthebox: {
+    en: {
+      title: "Shut the Box: Play the Dice Game Free Online",
+      description: "Play Shut the Box free online: roll two dice and flip down tiles that add up. Solo, against Hops, pass the phone, online, plus a Daily.",
+    },
+    es: {
+      title: "Cierra la Caja: juego de dados gratis online",
+      description: "Juega gratis a Cierra la Caja: tira dos dados y baja las fichas que sumen la tirada. Solo, contra Hops, con amigos u online, y un reto diario.",
+    },
+    pt: {
+      title: "Feche a Caixa: jogo de dados grátis online",
+      description: "Jogue Feche a Caixa grátis: jogue dois dados e abaixe as peças que somam o resultado. Sozinho, contra o Hops, com amigos ou online, e um desafio diário.",
+    },
+    tr: {
+      title: "Kutuyu Kapat: ücretsiz online zar oyunu",
+      description: "Kutuyu Kapat'ı ücretsiz oyna: iki zar at, toplamı tutan kapakları kapat. Tek başına, Hops'a karşı, arkadaşlarınla ya da online, her gün yeni zarlar.",
+    },
+    fr: {
+      title: "Ferme la Boîte : jeu de dés gratuit en ligne",
+      description: "Ferme la Boîte en ligne et gratuit : lancez deux dés, abaissez les tuiles qui font le total. Seul, contre Hops, entre amis ou en ligne, et un défi du jour.",
+    },
+    de: {
+      title: "Klappenspiel online: Shut the Box kostenlos",
+      description: "Klappenspiel kostenlos online: Würfle mit zwei Würfeln und klappe passende Zahlen zu. Allein, gegen Hops, mit Freunden oder online, plus Tagesspiel.",
+    },
+  },
   yatzy: {
     en: {
       title: "Yatzy: Play the Dice Game Free Online",

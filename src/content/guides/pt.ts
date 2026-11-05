@@ -1166,6 +1166,31 @@ const pt: GuideSet = {
         ["Farkle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Sua partida fica salva se você sair no meio."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Jogue Feche a Caixa grátis online: jogue dois dados e abaixe as peças que somam o resultado, até nada encaixar. As peças que ficam abertas são os seus pontos, então menos é melhor, e fechar todas dá a vitória na hora. Jogue uma rodada sozinho, contra o Hops e os amigos, passando o celular, online ou com os dados do dia.",
+      howTo: [
+        "Jogue os dados. Enquanto alguma peça do 7 para cima estiver aberta, você joga dois dados; quando todas estiverem fechadas, pode escolher um ou dois.",
+        "Toque em peças abertas que somam exatamente o resultado, com quantas peças quiser (um 9 pode ser 9, 8+1, 5+4 ou 6+2+1).",
+        "Jogue de novo e continue fechando. Quando nenhuma combinação de peças abertas somar o resultado, a sua rodada acaba.",
+        "Sua pontuação é a soma das peças que continuam abertas. Cada um joga uma rodada e vence a menor pontuação.",
+        "Fechando todas as peças você fecha a caixa: 0 pontos e vitória imediata. A caixa longa tem peças de 1 a 12 para um jogo mais difícil.",
+      ],
+      tips: [
+        "Feche primeiro as peças altas. Um 9 ou um 8 só sai com resultados grandes, enquanto as baixas se combinam de muitos jeitos.",
+        "Quando puder escolher, deixe abertos números variados, para que mais jogadas seguintes encaixem.",
+        "Com o 7, o 8 e o 9 fechados, jogue um dado só se todas as peças abertas forem 6 ou menos: totais pequenos encaixam muito mais.",
+        "Conte o que sobra: uma rodada que termina em 4 vence uma que termina em 12, então cada peça conta mesmo sem fechar a caixa.",
+        "Travou? Toque em Me ensina: o Hops mostra as melhores peças para o seu resultado e quantas vezes a próxima jogada ainda encaixa.",
+      ],
+      faq: [
+        ["Como se joga Feche a Caixa?", "Jogue dois dados e feche peças abertas que somam o total, com uma peça ou várias. Continue jogando até nada encaixar. As peças abertas são os seus pontos e vence a menor pontuação."],
+        ["Quando dá para jogar um dado só?", "No GameLake você pode jogar um dado quando o 7, o 8 e o 9 já estão fechados (e as peças acima deles na caixa longa). Antes disso, sempre se jogam dois."],
+        ["O que significa fechar a caixa?", "Significa fechar todas as peças. Sua pontuação é 0 e você vence na hora, seja qual for a pontuação dos outros."],
+        ["Qual é a melhor estratégia?", "Feche as peças mais altas que puder, deixe números variados abertos e passe para um dado quando só restarem peças pequenas. O Me ensina mostra a melhor jogada para cada resultado."],
+        ["Dá para jogar com amigos?", "Sim. Passe o celular para 2 a 4 jogadores na mesma tela, ou escolha Online e mande um link. Você também pode jogar contra o Hops e os amigos ou uma rodada sozinho."],
+      ],
+    },
     yatzy: {
       intro:
         "Jogue Yatzy grátis online, o clássico jogo de cinco dados: jogue até três vezes por vez, guarde os dados que quiser e preencha as 13 casas da sua cartela, dos Uns ao Yatzy, cinco iguais que valem 50 pontos. Vença o Hops, no Fácil, Médio ou Difícil, passe o celular entre 2 e 4 jogadores, jogue online com amigos ou tente o Diário, com os mesmos dados para todos.",

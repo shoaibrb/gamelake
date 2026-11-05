@@ -1167,6 +1167,31 @@ const es: GuideSet = {
         ["¿Farkle es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta. Tu partida se guarda si sales a mitad."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Juega gratis a Cierra la Caja online: tira dos dados y baja las fichas que sumen la tirada hasta que nada encaje. Las fichas que quedan abiertas son tus puntos, así que menos es mejor, y si las bajas todas ganas al instante. Juega una ronda solo, contra Hops y sus amigos, pasando el móvil, online o con los dados del día.",
+      howTo: [
+        "Tira los dados. Mientras quede abierta alguna ficha del 7 en adelante tiras dos dados; cuando estén todas bajadas puedes elegir uno o dos.",
+        "Toca fichas abiertas que sumen justo la tirada, con tantas fichas como quieras (un 9 puede ser 9, 8+1, 5+4 o 6+2+1).",
+        "Vuelve a tirar y sigue bajando. Cuando ninguna combinación de fichas abiertas sume tu tirada, tu ronda termina.",
+        "Tu puntuación es la suma de las fichas que siguen abiertas. Cada uno juega una ronda y gana la puntuación más baja.",
+        "Si bajas todas las fichas cierras la caja: 0 puntos y victoria inmediata. La caja larga tiene fichas del 1 al 12 para una partida más difícil.",
+      ],
+      tips: [
+        "Baja primero las fichas altas. Un 9 o un 8 solo salen con tiradas grandes, mientras que las bajas se combinan de muchas formas.",
+        "Cuando puedas elegir, deja abiertos números variados para que encajen más tiradas siguientes.",
+        "Con el 7, el 8 y el 9 bajados, tira un solo dado si todas tus fichas abiertas son de 6 o menos: los totales pequeños encajan mucho más.",
+        "Cuenta lo que queda: una ronda que acaba en 4 gana a una que acaba en 12, así que cada ficha cuenta aunque no cierres la caja.",
+        "¿Atascado? Toca Enséñame: Hops te muestra las mejores fichas para tu tirada y cuántas veces encajará la siguiente.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Cierra la Caja?", "Tira dos dados y baja fichas abiertas que sumen el total, con una ficha o varias. Sigue tirando hasta que nada encaje. Las fichas abiertas son tus puntos y gana la puntuación más baja."],
+        ["¿Cuándo se puede tirar un solo dado?", "En GameLake puedes tirar un dado cuando el 7, el 8 y el 9 ya están bajados (y las fichas más altas en la caja larga). Antes siempre se tiran dos."],
+        ["¿Qué significa cerrar la caja?", "Significa bajar todas las fichas. Tu puntuación es 0 y ganas la partida al momento, saquen lo que saquen los demás."],
+        ["¿Cuál es la mejor estrategia?", "Baja las fichas más altas que puedas, deja abiertos números variados y pasa a un dado cuando solo queden fichas pequeñas. Enséñame te muestra la mejor jugada para cada tirada."],
+        ["¿Puedo jugar con amigos?", "Sí. Pasa el móvil para 2 a 4 jugadores en la misma pantalla, o elige En línea y envía un enlace. También puedes jugar contra Hops y sus amigos o una ronda en solitario."],
+      ],
+    },
     yatzy: {
       intro:
         "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la tortuga en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",

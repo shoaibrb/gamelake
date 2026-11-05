@@ -411,6 +411,14 @@ const QUICK: Record<string, Quick> = {
     fr: ["Lancez, puis touchez les dés qui marquent : 1, 5, brelans.", "Relancez le reste pour plus, ou Encaissez vos points.", "Aucun dé ne marque ? Farkle : les points du tour sont perdus."],
     de: ["Würfle und tippe punktende Würfel an: 1er, 5er, Drillinge.", "Würfle den Rest für mehr, oder tippe auf Sichern.", "Kein Würfel punktet? Farkle: Die Punkte des Zugs sind weg."],
   },
+  shutthebox: {
+    en: ["Roll the dice, then tap open tiles that add up to the roll.", "When nothing adds up, the open tiles are your score.", "Lowest score wins. Shut every tile to win at once."],
+    es: ["Tira los dados y toca fichas abiertas que sumen la tirada.", "Si nada suma, las fichas abiertas son tus puntos.", "Gana la puntuación más baja. Bájalas todas y ganas al instante."],
+    pt: ["Jogue os dados e toque nas peças abertas que somam o resultado.", "Quando nada soma, as peças abertas são os seus pontos.", "Vence a menor pontuação. Feche todas para vencer na hora."],
+    tr: ["Zarları at, toplamı tutan açık kapaklara dokun.", "Hiçbiri tutmazsa açık kalan kapaklar puanın olur.", "En düşük puan kazanır. Hepsini kapatırsan hemen kazanırsın."],
+    fr: ["Lancez les dés, puis touchez des tuiles ouvertes qui font le total.", "Quand rien ne colle, les tuiles ouvertes font votre score.", "Le plus petit score gagne. Fermez tout pour gagner d'un coup."],
+    de: ["Würfle und tippe offene Zahlen an, die zusammen den Wurf ergeben.", "Passt nichts mehr, zählen die offenen Zahlen als deine Punkte.", "Die wenigsten Punkte gewinnen. Alle zu, und du gewinnst sofort."],
+  },
   yatzy: {
     en: ["Roll five dice up to three times a turn.", "Tap dice to keep them between rolls.", "Tap a box on your sheet to score the roll."],
     es: ["Tira cinco dados hasta tres veces por turno.", "Toca dados para guardarlos entre tiradas.", "Toca una casilla de tu hoja para anotar la tirada."],

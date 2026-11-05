@@ -1166,6 +1166,31 @@ const de: GuideSet = {
         ["Ist Farkle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Spiel das Klappenspiel (Shut the Box) kostenlos online: Würfle mit zwei Würfeln und klappe Zahlen zu, die zusammen den Wurf ergeben, bis nichts mehr passt. Die offenen Zahlen sind deine Punkte, also ist weniger besser, und wer alle zuklappt, gewinnt sofort. Spiel eine Runde allein, gegen Hops und seine Freunde, reih um am Handy, online oder mit den Würfeln des Tages.",
+      howTo: [
+        "Würfle. Solange eine Zahl ab 7 offen ist, würfelst du mit zwei Würfeln; sind alle zu, kannst du einen oder zwei wählen.",
+        "Tippe offene Zahlen an, die zusammen genau den Wurf ergeben, so viele du willst (eine 9 kann 9, 8+1, 5+4 oder 6+2+1 sein).",
+        "Würfle weiter und klappe weiter zu. Ergibt keine Kombination offener Zahlen deinen Wurf, ist deine Runde vorbei.",
+        "Deine Punkte sind die Summe der offenen Zahlen. Jeder spielt eine Runde, die wenigsten Punkte gewinnen.",
+        "Klappst du alle Zahlen zu, ist die Box zu: 0 Punkte und sofort gewonnen. Die lange Box hat Zahlen von 1 bis 12 für ein schwereres Spiel.",
+      ],
+      tips: [
+        "Klappe zuerst die hohen Zahlen zu. Eine 9 oder 8 schließt nur ein großer Wurf, die kleinen lassen sich vielfach kombinieren.",
+        "Hast du die Wahl, lass verschiedene Zahlen offen, damit mehr der nächsten Würfe passen.",
+        "Sind 7, 8 und 9 zu, würfle mit einem Würfel, sobald alle offenen Zahlen 6 oder kleiner sind: Kleine Summen passen viel öfter.",
+        "Zähl, was übrig bleibt: Eine Runde, die bei 4 endet, schlägt eine mit 12, also zählt jede Zahl, auch wenn die Box nicht zugeht.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops zeigt die besten Zahlen für deinen Wurf und sagt, wie oft der nächste noch passt.",
+      ],
+      faq: [
+        ["Wie spielt man das Klappenspiel?", "Würfle mit zwei Würfeln und klappe offene Zahlen zu, die zusammen die Augensumme ergeben, eine oder mehrere. Würfle weiter, bis nichts mehr passt. Die offenen Zahlen sind deine Punkte, die wenigsten gewinnen."],
+        ["Wann darf man mit einem Würfel würfeln?", "Auf GameLake darfst du mit einem Würfel würfeln, sobald 7, 8 und 9 zu sind (in der langen Box auch die Zahlen darüber). Vorher würfelst du immer mit zwei."],
+        ["Was heißt die Box zuklappen?", "Alle Zahlen zuklappen. Du hast 0 Punkte und gewinnst sofort, egal wie die anderen spielen."],
+        ["Was ist die beste Strategie?", "Klappe die höchsten möglichen Zahlen zu, lass verschiedene Zahlen offen und wechsle zu einem Würfel, wenn nur noch kleine Zahlen übrig sind. Zeig's mir zeigt für jeden Wurf den besten Zug."],
+        ["Kann ich mit Freunden spielen?", "Ja. Reich das Handy für 2 bis 4 Spieler herum oder wähle Online und schick einen Link. Du kannst auch gegen Hops und seine Freunde oder eine Runde allein spielen."],
+      ],
+    },
     yatzy: {
       intro:
         "Spiel Yatzy kostenlos online, das klassische Würfelspiel mit fünf Würfeln: Würfle pro Zug bis zu dreimal, behalte die Würfel, die du willst, und füll die 13 Felder deines Spielblocks, von den Einsern bis zum Yatzy, fünf gleichen für 50 Punkte. Schlag Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, reicht das Handy unter 2 bis 4 Spielern weiter, spiel online mit Freunden oder versuch das Tagesspiel mit denselben Würfeln für alle.",

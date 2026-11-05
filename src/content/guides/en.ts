@@ -1166,6 +1166,31 @@ const en: GuideSet = {
         ["Is Farkle free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Play Shut the Box free online: roll two dice and flip down tiles that add up to the roll, until nothing fits. The tiles left open are your score, so lower is better, and shutting every tile wins at once. Play a solo round, take on Hops and friends, pass the phone, play online or try today's Daily dice.",
+      howTo: [
+        "Roll the dice. While any of the tiles 7 and up are still open you roll two dice; once they are all shut you can choose one die or two.",
+        "Tap open tiles that add up exactly to the roll, using as many tiles as you like (a 9 can be 9, 8+1, 5+4 or 6+2+1).",
+        "Roll again and keep shutting. When no open tiles add up to your roll, your round is over.",
+        "Your score is the sum of the tiles still open. Everyone plays one round and the lowest score wins.",
+        "Shut every tile and you shut the box: a score of 0 and an instant win. The long box has tiles 1 to 12 for a harder game.",
+      ],
+      tips: [
+        "Shut the high tiles first. A 9 or an 8 can only be shut by a big roll, while low tiles can be combined in many ways.",
+        "When a roll gives you a choice, keep your open tiles spread out, so more of the next rolls still fit.",
+        "Once the 7, 8 and 9 are down, roll one die whenever your open tiles are all 6 or lower: small totals fit far more often.",
+        "Count what's left: a round that ends on 4 beats one that ends on 12, so even when you can't shut the box, every tile counts.",
+        "Stuck? Tap Teach me: Hops shows the best tiles for your roll and says how often your next roll will still fit.",
+      ],
+      faq: [
+        ["How do you play Shut the Box?", "Roll two dice and shut open tiles that add up to the total, using one tile or several. Keep rolling until nothing fits. The tiles left open are your score, and the lowest score wins."],
+        ["When can you roll one die?", "On GameLake you may roll one die once the 7, 8 and 9 are all shut (and the tiles above them in the long box). Before that you always roll two."],
+        ["What does shutting the box mean?", "It means shutting every tile. Your score is 0 and you win the game straight away, whatever the others score."],
+        ["What is the best strategy?", "Shut the highest tiles you can, keep a spread of numbers open, and switch to one die once only small tiles are left. Teach me shows the best move for any roll."],
+        ["Can I play Shut the Box with friends?", "Yes. Pass the phone for 2 to 4 players on one screen, or choose Online and send a link. You can also play Hops and his friends, or a solo round."],
+      ],
+    },
     yatzy: {
       intro:
         "Play Yatzy free online, the classic five-dice game: roll up to three times a turn, keep the dice you like and fill the 13 boxes of your score sheet, from Ones to Yatzy, five of a kind for 50 points. Beat Hops the turtle at Easy, Medium or Hard, pass the phone for 2 to 4 players, play friends online, or try the Daily, where everyone gets the same dice.",

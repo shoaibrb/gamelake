@@ -1166,6 +1166,31 @@ const fr: GuideSet = {
         ["Le Farkle est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous partez en cours de route."],
       ],
     },
+    shutthebox: {
+      intro:
+        "Jouez à Ferme la Boîte gratuitement en ligne : lancez deux dés et abaissez les tuiles qui font le total, jusqu'à ce que plus rien ne colle. Les tuiles restées ouvertes font votre score, donc moins c'est mieux, et tout fermer vous fait gagner d'un coup. Jouez une manche seul, contre Hops et ses amis, en passant le téléphone, en ligne ou avec les dés du jour.",
+      howTo: [
+        "Lancez les dés. Tant qu'une tuile de 7 ou plus est encore ouverte, vous lancez deux dés ; quand elles sont toutes fermées, vous pouvez choisir un dé ou deux.",
+        "Touchez des tuiles ouvertes dont la somme fait exactement le total, avec autant de tuiles que vous voulez (un 9 peut être 9, 8+1, 5+4 ou 6+2+1).",
+        "Relancez et continuez à fermer. Quand aucune combinaison de tuiles ouvertes ne fait votre total, votre manche est finie.",
+        "Votre score est la somme des tuiles encore ouvertes. Chacun joue une manche et le plus petit score gagne.",
+        "Fermez toutes les tuiles et vous fermez la boîte : 0 point et victoire immédiate. La grande boîte a des tuiles de 1 à 12 pour une partie plus difficile.",
+      ],
+      tips: [
+        "Fermez d'abord les grandes tuiles. Un 9 ou un 8 ne se ferment qu'avec un gros total, alors que les petites se combinent de mille façons.",
+        "Quand vous avez le choix, gardez des nombres variés ouverts, pour que plus de lancers suivants collent.",
+        "Une fois le 7, le 8 et le 9 fermés, lancez un seul dé dès que vos tuiles ouvertes font toutes 6 ou moins : les petits totaux collent bien plus souvent.",
+        "Comptez ce qui reste : une manche qui finit à 4 bat une manche qui finit à 12, alors chaque tuile compte, même sans fermer la boîte.",
+        "Bloqué ? Touchez Apprends-moi : Hops montre les meilleures tuiles pour votre lancer et dit à quelle fréquence le suivant collera encore.",
+      ],
+      faq: [
+        ["Comment jouer à Ferme la Boîte ?", "Lancez deux dés et fermez des tuiles ouvertes qui font le total, une seule ou plusieurs. Continuez jusqu'à ce que plus rien ne colle. Les tuiles ouvertes font votre score et le plus petit score gagne."],
+        ["Quand peut-on lancer un seul dé ?", "Sur GameLake, vous pouvez lancer un dé une fois le 7, le 8 et le 9 fermés (et les tuiles au-dessus dans la grande boîte). Avant, on lance toujours deux dés."],
+        ["Que veut dire fermer la boîte ?", "C'est fermer toutes les tuiles. Votre score est de 0 et vous gagnez la partie tout de suite, quel que soit le score des autres."],
+        ["Quelle est la meilleure stratégie ?", "Fermez les tuiles les plus hautes possibles, gardez des nombres variés ouverts et passez à un dé quand il ne reste que des petites tuiles. Apprends-moi montre le meilleur coup pour chaque lancer."],
+        ["Peut-on jouer entre amis ?", "Oui. Passez le téléphone de 2 à 4 joueurs sur le même écran, ou choisissez En ligne et envoyez un lien. Vous pouvez aussi affronter Hops et ses amis ou jouer une manche seul."],
+      ],
+    },
     yatzy: {
       intro:
         "Jouez au Yams en ligne gratuitement, le grand classique des jeux de dés à cinq dés : lancez jusqu'à trois fois par tour, gardez les dés que vous voulez et remplissez les 13 cases de votre feuille, des As jusqu'au Yams, cinq dés pareils qui valent 50 points. Battez Hops la tortue en Facile, Moyen ou Difficile, passez-vous le téléphone de 2 à 4 joueurs, jouez en ligne entre amis ou tentez le défi Du jour, avec les mêmes dés pour tout le monde.",

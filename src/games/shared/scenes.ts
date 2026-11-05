@@ -369,6 +369,17 @@ export const SCENES: Record<string, Scene> = {
       ["diamond", 97, 96, 72, 12, 0.055],
     ],
   },
+  shutthebox: {
+    c: ["#2a4a3a", "#1d3529", "#14261d"],
+    tex: "grain",
+    rim: ["#2a1a0e", 9],
+    ink: "#ffe2bf",
+    a: 0.07,
+    marks: [
+      ["pips5", 4, 5, 84, -14],
+      ["pips3", 96, 95, 84, 12],
+    ],
+  },
   cribbage: {
     c: ["#4a3626", "#33251a", "#241a12"],
     tex: "grain",
