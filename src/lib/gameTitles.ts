@@ -732,6 +732,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Klappenspiel kostenlos online: Würfle mit zwei Würfeln und klappe passende Zahlen zu. Allein, gegen Hops, mit Freunden oder online, plus Tagesspiel.",
     },
   },
+  morris: {
+    en: {
+      title: "Nine Men's Morris: Play Free Online",
+      description: "Play Nine Men's Morris free online: make mills, take pieces and block Hops at three levels, play a friend on one device or online. No download.",
+    },
+    es: {
+      title: "Juego del Molino online gratis: Nine Men's Morris",
+      description: "Juega al molino gratis: forma molinos, quita fichas y bloquea a Hops en tres niveles, o juega con un amigo en el mismo móvil u online. Sin descargas.",
+    },
+    pt: {
+      title: "Trilha online grátis: o jogo do moinho",
+      description: "Jogue Trilha grátis: forme trilhas, tire peças e bloqueie o Hops em três níveis, ou jogue com um amigo no mesmo celular ou online. Sem download.",
+    },
+    tr: {
+      title: "Dokuz Taş oyna: ücretsiz online",
+      description: "Dokuz Taş'ı ücretsiz oyna: üçleme yap, taş al ve Hops'u üç seviyede sıkıştır; aynı telefonda ya da online bir arkadaşınla oyna. İndirme yok.",
+    },
+    fr: {
+      title: "Jeu du Moulin en ligne gratuit",
+      description: "Jeu du moulin gratuit : formez des moulins, prenez des pions et bloquez Hops en trois niveaux, ou jouez avec un ami sur le même écran ou en ligne.",
+    },
+    de: {
+      title: "Mühle online spielen: kostenlos",
+      description: "Mühle kostenlos online spielen: Mühlen bauen, Steine nehmen und Hops in drei Stufen einsperren, oder mit Freunden am Handy oder online. Ohne Download.",
+    },
+  },
   yatzy: {
     en: {
       title: "Yatzy: Play the Dice Game Free Online",

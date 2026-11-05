@@ -1191,6 +1191,31 @@ const fr: GuideSet = {
         ["Peut-on jouer entre amis ?", "Oui. Passez le téléphone de 2 à 4 joueurs sur le même écran, ou choisissez En ligne et envoyez un lien. Vous pouvez aussi affronter Hops et ses amis ou jouer une manche seul."],
       ],
     },
+    morris: {
+      intro:
+        "Jouez gratuitement au jeu du moulin en ligne, l'un des plus vieux jeux de plateau du monde. Posez vos neuf pions, faites-les glisser le long des lignes et alignez-en trois pour former un moulin et prendre un pion de Hops. Affrontez Hops en Facile, Moyen ou Difficile, un ami sur le même appareil, ou quelqu'un en ligne.",
+      howTo: [
+        "Le plateau a 24 points sur trois carrés reliés par quatre lignes. Vous jouez les blancs et commencez ; chaque camp a 9 pions.",
+        "D'abord, chacun pose à son tour un pion sur un point libre, jusqu'à ce que les 18 soient sur le plateau.",
+        "Ensuite, chacun fait glisser à son tour un de ses pions le long d'une ligne jusqu'au point libre voisin.",
+        "Trois de vos pions alignés sur une ligne forment un moulin : touchez un pion adverse pour le retirer. Un pion dans un moulin est protégé, sauf si tous le sont.",
+        "Quand un camp n'a plus que trois pions, il peut voler vers n'importe quel point libre (désactivez-le avec Sans vol). Vous gagnez quand l'autre camp n'a plus que deux pions ou ne peut plus bouger.",
+      ],
+      tips: [
+        "Pendant la pose, prenez les points où les lignes se croisent (le milieu des côtés) : ils ont quatre voisins, les coins seulement deux.",
+        "Ne vous précipitez pas pour faire un moulin pendant la pose. Un pion qui coupe un alignement de deux de Hops vaut souvent plus.",
+        "Construisez un double moulin : un pion qui va et vient entre deux moulins prend un pion à chaque coup.",
+        "Gardez vos pions mobiles. Un joueur sans coup possible perd, même avec beaucoup de pions.",
+        "Bloqué ? Touchez Apprends-moi : Hops montre un bon coup et explique pourquoi, comme bloquer un moulin ou en préparer un.",
+      ],
+      faq: [
+        ["Comment gagner au jeu du moulin ?", "Laissez l'autre camp avec seulement deux pions, ou sans coup possible. Chaque moulin fermé lui prend un pion."],
+        ["Qu'est-ce qu'un moulin ?", "Trois pions de la même couleur alignés sur une ligne. En le fermant, vous prenez un pion adverse, mais pas un pion qui est dans un moulin, sauf si tous le sont."],
+        ["Que veut dire voler ?", "Quand un camp n'a plus que trois pions, il peut déplacer un pion vers n'importe quel point libre au lieu de suivre les lignes. Activez Sans vol sous le jeu pour jouer sans cette règle."],
+        ["Une partie peut-elle être nulle ?", "Oui. Une position répétée trois fois, ou 50 coups d'affilée sans moulin, donne une partie nulle."],
+        ["Peut-on jouer avec un ami ?", "Oui. Choisissez 2 joueurs pour jouer sur le même téléphone ou ordinateur, ou En ligne pour envoyer un lien."],
+      ],
+    },
     yatzy: {
       intro:
         "Jouez au Yams en ligne gratuitement, le grand classique des jeux de dés à cinq dés : lancez jusqu'à trois fois par tour, gardez les dés que vous voulez et remplissez les 13 cases de votre feuille, des As jusqu'au Yams, cinq dés pareils qui valent 50 points. Battez Hops la tortue en Facile, Moyen ou Difficile, passez-vous le téléphone de 2 à 4 joueurs, jouez en ligne entre amis ou tentez le défi Du jour, avec les mêmes dés pour tout le monde.",

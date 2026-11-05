@@ -419,6 +419,14 @@ const QUICK: Record<string, Quick> = {
     fr: ["Lancez les dés, puis touchez des tuiles ouvertes qui font le total.", "Quand rien ne colle, les tuiles ouvertes font votre score.", "Le plus petit score gagne. Fermez tout pour gagner d'un coup."],
     de: ["Würfle und tippe offene Zahlen an, die zusammen den Wurf ergeben.", "Passt nichts mehr, zählen die offenen Zahlen als deine Punkte.", "Die wenigsten Punkte gewinnen. Alle zu, und du gewinnst sofort."],
   },
+  morris: {
+    en: ["Place your 9 pieces on the points, then slide them along the lines.", "Three in a row is a mill: tap one of the other side's pieces to take it.", "Win by leaving the other side with two pieces or no move."],
+    es: ["Coloca tus 9 fichas en los puntos y luego muévelas por las líneas.", "Tres en línea es un molino: toca una ficha rival para quitarla.", "Ganas si el rival se queda con dos fichas o sin movimiento."],
+    pt: ["Coloque suas 9 peças nos pontos e depois mova-as pelas linhas.", "Três em linha formam uma trilha: toque numa peça do adversário para tirá-la.", "Vence quem deixa o outro com duas peças ou sem jogada."],
+    tr: ["9 taşını noktalara yerleştir, sonra çizgiler boyunca kaydır.", "Bir çizgide üç taş üçleme yapar: rakibin bir taşına dokunup al.", "Rakibi iki taşla ya da hamlesiz bırakan kazanır."],
+    fr: ["Posez vos 9 pions sur les points, puis faites-les glisser le long des lignes.", "Trois alignés font un moulin : touchez un pion adverse pour le prendre.", "Gagnez en laissant l'autre avec deux pions ou sans coup possible."],
+    de: ["Setz deine 9 Steine auf die Punkte, dann zieh sie entlang der Linien.", "Drei in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen.", "Du gewinnst, wenn der andere nur zwei Steine oder keinen Zug mehr hat."],
+  },
   yatzy: {
     en: ["Roll five dice up to three times a turn.", "Tap dice to keep them between rolls.", "Tap a box on your sheet to score the roll."],
     es: ["Tira cinco dados hasta tres veces por turno.", "Toca dados para guardarlos entre tiradas.", "Toca una casilla de tu hoja para anotar la tirada."],

@@ -1191,6 +1191,31 @@ const pt: GuideSet = {
         ["Dá para jogar com amigos?", "Sim. Passe o celular para 2 a 4 jogadores na mesma tela, ou escolha Online e mande um link. Você também pode jogar contra o Hops e os amigos ou uma rodada sozinho."],
       ],
     },
+    morris: {
+      intro:
+        "Jogue Trilha grátis online, o jogo do moinho, um dos jogos de tabuleiro mais antigos do mundo. Coloque suas nove peças, mova-as pelas linhas e alinhe três para formar uma trilha e tirar uma peça do Hops. Jogue contra o Hops no Fácil, Médio ou Difícil, com um amigo no mesmo aparelho ou online.",
+      howTo: [
+        "O tabuleiro tem 24 pontos em três quadrados ligados por quatro linhas. Você joga com as brancas e começa; cada lado tem 9 peças.",
+        "Primeiro, cada um coloca uma peça por vez em qualquer ponto livre até as 18 estarem no tabuleiro.",
+        "Depois, cada um desliza uma das suas peças por uma linha até o ponto livre ao lado.",
+        "Três peças suas em linha formam uma trilha: toque numa peça do adversário para tirá-la. Peças numa trilha não podem ser tiradas, a não ser que todas estejam.",
+        "Quando um lado fica com três peças, pode voar para qualquer ponto livre (desligue com Sem voar). Você vence quando o adversário fica com duas peças ou sem jogada.",
+      ],
+      tips: [
+        "Na colocação, ocupe os pontos onde as linhas se cruzam (o meio de cada lado): eles têm quatro vizinhos, os cantos só dois.",
+        "Não corra para formar trilha na colocação. Uma peça que corta as duas em linha do Hops costuma valer mais.",
+        "Monte uma trilha dupla: uma peça que vai e volta entre duas trilhas tira uma peça a cada jogada.",
+        "Mantenha suas peças com espaço para mexer. Quem não tem jogada perde, mesmo com muitas peças.",
+        "Travou? Toque em Me ensina: o Hops mostra uma boa jogada e explica por quê, como cortar uma trilha ou preparar outra.",
+      ],
+      faq: [
+        ["Como se ganha na Trilha?", "Deixe o adversário com só duas peças ou sem nenhuma jogada. Cada trilha que você fecha tira uma peça dele."],
+        ["O que é uma trilha?", "Três peças da mesma cor em linha. Ao fechá-la você tira uma peça do adversário, mas não uma que esteja numa trilha, a não ser que todas estejam."],
+        ["O que é voar?", "Quando um lado tem só três peças, pode mover uma para qualquer ponto livre em vez de seguir as linhas. Ligue Sem voar embaixo do jogo para jogar sem essa regra."],
+        ["Pode dar empate?", "Sim. Uma posição que se repete três vezes, ou 50 jogadas seguidas sem trilha, é empate."],
+        ["Dá para jogar com um amigo?", "Sim. Escolha 2 jogadores para jogar no mesmo celular ou computador, ou Online para mandar um link."],
+      ],
+    },
     yatzy: {
       intro:
         "Jogue Yatzy grátis online, o clássico jogo de cinco dados: jogue até três vezes por vez, guarde os dados que quiser e preencha as 13 casas da sua cartela, dos Uns ao Yatzy, cinco iguais que valem 50 pontos. Vença o Hops, no Fácil, Médio ou Difícil, passe o celular entre 2 e 4 jogadores, jogue online com amigos ou tente o Diário, com os mesmos dados para todos.",

@@ -380,6 +380,17 @@ export const SCENES: Record<string, Scene> = {
       ["pips3", 96, 95, 84, 12],
     ],
   },
+  morris: {
+    c: ["#3a3222", "#2a2419", "#1d1912"],
+    tex: "grain",
+    rim: ["#1a130b", 9],
+    ink: "#ffe2bf",
+    a: 0.06,
+    marks: [
+      ["rings", 4, 4, 150, 0],
+      ["rings", 96, 96, 150, 0, 0.045],
+    ],
+  },
   cribbage: {
     c: ["#4a3626", "#33251a", "#241a12"],
     tex: "grain",

@@ -1192,6 +1192,31 @@ const tr: GuideSet = {
         ["Arkadaşlarımla oynayabilir miyim?", "Evet. Aynı ekranda 2-4 kişi telefonu elden ele verebilir ya da Online'ı seçip bir bağlantı gönderebilirsin. Hops ve arkadaşlarına karşı ya da tek başına da oynayabilirsin."],
       ],
     },
+    morris: {
+      intro:
+        "Dünyanın en eski masa oyunlarından Dokuz Taş'ı ücretsiz online oyna. Dokuz taşını yerleştir, çizgiler boyunca kaydır ve üç taşı aynı çizgiye dizerek üçleme yap, Hops'un bir taşını al. Hops'a karşı Kolay, Orta ya da Zor seviyede, aynı cihazda bir arkadaşınla ya da online oyna.",
+      howTo: [
+        "Tahtada, dört çizgiyle birleşen iç içe üç karede 24 nokta vardır. Sen beyazla oynar ve ilk hamleyi yaparsın; iki tarafın da 9 taşı vardır.",
+        "Önce sırayla boş bir noktaya birer taş koyarsınız, 18 taşın hepsi tahtaya girene kadar.",
+        "Sonra sırayla taşlarından birini bir çizgi boyunca yandaki boş noktaya kaydırırsın.",
+        "Bir çizgide üç taşın üçleme yapar: rakibin bir taşına dokunup al. Üçlemedeki taşlar alınamaz, hepsi üçlemedeyse alınabilir.",
+        "Bir tarafın üç taşı kalınca o taraf boş herhangi bir noktaya uçabilir (Uçmak yok ile kapatabilirsin). Rakibin iki taşı kalınca ya da hamlesi olmayınca kazanırsın.",
+      ],
+      tips: [
+        "Yerleştirirken çizgilerin kesiştiği noktaları (kenarların ortası) al: dört komşuları vardır, köşelerin ise iki.",
+        "Yerleştirirken üçleme için acele etme. Hops'un ikili dizisini kesen bir taş çoğu zaman daha değerlidir.",
+        "Çift üçleme kur: iki üçleme arasında gidip gelen bir taş her hamlede bir taş alır.",
+        "Taşlarının hareket alanı kalsın. Hamlesi kalmayan oyuncu, çok taşı olsa bile kaybeder.",
+        "Takıldın mı? Öğret'e dokun: Hops iyi bir hamle gösterip nedenini anlatır; bir üçlemeyi kesmek ya da sonraki tur için açmak gibi.",
+      ],
+      faq: [
+        ["Dokuz Taş nasıl kazanılır?", "Rakibi yalnızca iki taşla ya da hiç hamlesi olmadan bırak. Kapattığın her üçleme rakibinden bir taş alır."],
+        ["Üçleme nedir?", "Aynı renkten üç taşın bir çizgide dizilmesidir. Üçleme kapatınca rakibin bir taşını alırsın; ama hepsi üçlemede değilse üçlemedeki bir taşı alamazsın."],
+        ["Uçmak ne demek?", "Bir tarafın yalnızca üç taşı kalınca, taşını çizgiyi izlemeden herhangi bir boş noktaya götürebilir. Bu kural olmadan oynamak için oyunun altındaki Uçmak yok'u aç."],
+        ["Oyun berabere bitebilir mi?", "Evet. Üç kez tekrar eden bir pozisyon ya da üçlemesiz art arda 50 hamle berabere sayılır."],
+        ["Arkadaşımla oynayabilir miyim?", "Evet. Aynı telefonda ya da bilgisayarda oynamak için 2 oyuncu'yu, bağlantı göndermek için Online'ı seç."],
+      ],
+    },
     yatzy: {
       intro:
         "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kaplumbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",

@@ -2264,6 +2264,45 @@ function shutthebox() {
   return o;
 }
 
+/* ---------- Nine Men's Morris: the wooden board, a glowing mill of ivory pieces, a walnut piece lifted off ---------- */
+function morris() {
+  const cx = 200, cy = 196, R = [140, 94, 48];
+  let o = ssh(200, 352, 176, 16, 0.55, 8);
+  o += `<g transform="rotate(-6 ${cx} ${cy})">`;
+  o += `<rect x="${cx - 168}" y="${cy - 160}" width="336" height="336" rx="30" fill="#3B220F"/>` + wood(`<rect x="${cx - 168}" y="${cy - 168}" width="336" height="336" rx="30"/>`, { top: "#C08A52", bot: "#7A4B22", grain: 9 });
+  o += `<path d="M${cx - 146} ${cy - 165} H${cx + 146}" stroke="#F6D2A0" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
+  o += spot(cx - 20, cy - 40, 200, 160, 0.16);
+  // the grooves: three squares and the four joining lines
+  let g = "";
+  for (const r of R) g += `<rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" rx="3"/>`;
+  g += `<path d="M${cx} ${cy - R[0]} V${cy - R[2]} M${cx} ${cy + R[2]} V${cy + R[0]} M${cx - R[0]} ${cy} H${cx - R[2]} M${cx + R[2]} ${cy} H${cx + R[0]}"/>`;
+  o += `<g fill="none" stroke="#F3C891" stroke-width="5" opacity=".35" transform="translate(0 1.5)">${g}</g><g fill="none" stroke="#3A210C" stroke-width="5" stroke-linecap="round">${g}</g>`;
+  const P = [];
+  for (const r of R) for (const [dx, dy] of [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]) P.push([cx + dx * r, cy + dy * r]);
+  for (const [x, y] of P) o += `<circle cx="${x}" cy="${y}" r="7" fill="#3A210C"/>`;
+  // a piece: ivory maple or dark walnut with a ring groove
+  const piece = (x, y, w, lift = 0) => {
+    const id = U("mp");
+    return ssh(x + 2, y + 15, 22, 6, 0.5, 3) +
+      `<defs><radialGradient id="${id}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${w ? "#FFFDF6" : "#5A6770"}"/><stop offset=".55" stop-color="${w ? "#F1E7D1" : "#2B3238"}"/><stop offset="1" stop-color="${w ? "#D5C5A1" : "#14191D"}"/></radialGradient></defs>` +
+      `<circle cx="${x}" cy="${y + 4 - lift}" r="22" fill="${w ? "#B9A988" : "#0F1418"}"/><circle cx="${x}" cy="${y - lift}" r="22" fill="url(#${id})"/>` +
+      `<circle cx="${x}" cy="${y - lift}" r="15" fill="none" stroke="${w ? "#C9B78F" : "#05080B"}" stroke-width="2" opacity=".75"/>` +
+      `<path d="M${x - 13} ${y - 8 - lift} Q${x - 8} ${y - 16 - lift} ${x} ${y - 18 - lift}" stroke="#fff" stroke-opacity="${w ? 0.75 : 0.3}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  };
+  // the mill along the top of the outer square, glowing
+  const [a, b, c] = [P[0], P[1], P[2]];
+  o += glowAt(cx, a[1], 120, LIME, 0.35, 16);
+  o += `<path d="M${a[0]} ${a[1]} H${c[0]}" stroke="${LIME}" stroke-width="9" stroke-linecap="round" opacity=".9"/>`;
+  for (const p of [a, b, c]) o += piece(p[0], p[1], true);
+  // the rest of the game: a few pieces on each side
+  for (const i of [11, 13, 21]) o += piece(P[i][0], P[i][1], true);
+  for (const i of [3, 9, 12, 17, 22]) o += piece(P[i][0], P[i][1], false);
+  // the mill is closed: the walnut pieces that may be taken now get an orange ring
+  for (const i of [9, 17]) o += `<circle cx="${P[i][0]}" cy="${P[i][1]}" r="29" fill="none" stroke="#FF8A57" stroke-width="4" opacity=".95"/>`;
+  o += sparkle(cx - 92, a[1] - 34, 9) + sparkle(cx + 104, a[1] - 26, 7) + sparkle(P[17][0] + 40, P[17][1] - 30, 6, "#FFF6C8", 0.85);
+  return o + `</g>`;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2297,6 +2336,7 @@ const COVERS = {
   cribbage,
   memory,
   shutthebox,
+  morris,
 };
 
 const q = new URLSearchParams(location.search);

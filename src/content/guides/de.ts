@@ -1191,6 +1191,31 @@ const de: GuideSet = {
         ["Kann ich mit Freunden spielen?", "Ja. Reich das Handy für 2 bis 4 Spieler herum oder wähle Online und schick einen Link. Du kannst auch gegen Hops und seine Freunde oder eine Runde allein spielen."],
       ],
     },
+    morris: {
+      intro:
+        "Spiel Mühle kostenlos online, eines der ältesten Brettspiele der Welt. Setz deine neun Steine, zieh sie entlang der Linien und bring drei in eine Reihe: Das ist eine Mühle, und du nimmst Hops einen Stein. Spiel gegen Hops auf Leicht, Mittel oder Schwer, mit einem Freund am selben Gerät oder online.",
+      howTo: [
+        "Das Brett hat 24 Punkte auf drei ineinander liegenden Quadraten, verbunden durch vier Linien. Du spielst Weiß und fängst an; jede Seite hat 9 Steine.",
+        "Zuerst setzt ihr abwechselnd je einen Stein auf einen freien Punkt, bis alle 18 auf dem Brett sind.",
+        "Danach zieht ihr abwechselnd einen eigenen Stein entlang einer Linie auf den nächsten freien Punkt.",
+        "Drei eigene Steine in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen. Steine in einer Mühle sind geschützt, außer alle stehen in Mühlen.",
+        "Hat eine Seite nur noch drei Steine, darf sie auf jeden freien Punkt springen (mit Ohne Springen abschaltbar). Du gewinnst, wenn der andere nur noch zwei Steine oder keinen Zug mehr hat.",
+      ],
+      tips: [
+        "Besetze beim Setzen die Kreuzungspunkte (die Mitte jeder Seite): Sie haben vier Nachbarn, die Ecken nur zwei.",
+        "Bau beim Setzen nicht hastig eine Mühle. Ein Stein, der Hops' Zweierreihe blockt, ist oft mehr wert.",
+        "Bau eine Zwickmühle: Ein Stein, der zwischen zwei Mühlen hin und her zieht, nimmt bei jedem Zug einen Stein.",
+        "Halte deine Steine beweglich. Wer keinen Zug mehr hat, verliert, auch mit vielen Steinen.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops zeigt einen guten Zug und erklärt warum, etwa eine Mühle blocken oder eine vorbereiten.",
+      ],
+      faq: [
+        ["Wie gewinnt man Mühle?", "Lass dem anderen nur zwei Steine oder keinen Zug mehr. Jede Mühle, die du schließt, nimmt ihm einen Stein."],
+        ["Was ist eine Mühle?", "Drei Steine derselben Farbe in einer Reihe auf einer Linie. Schließt du sie, nimmst du einen gegnerischen Stein, aber keinen aus einer Mühle, außer alle stehen in Mühlen."],
+        ["Was heißt Springen?", "Hat eine Seite nur noch drei Steine, darf sie einen Stein auf jeden freien Punkt setzen statt entlang der Linien zu ziehen. Mit Ohne Springen unter dem Spiel spielst du ohne diese Regel."],
+        ["Kann Mühle unentschieden enden?", "Ja. Eine Stellung, die sich dreimal wiederholt, oder 50 Züge hintereinander ohne Mühle sind ein Remis."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähle 2 Spieler für ein Handy oder einen Computer, oder Online, um einem Freund einen Link zu schicken."],
+      ],
+    },
     yatzy: {
       intro:
         "Spiel Yatzy kostenlos online, das klassische Würfelspiel mit fünf Würfeln: Würfle pro Zug bis zu dreimal, behalte die Würfel, die du willst, und füll die 13 Felder deines Spielblocks, von den Einsern bis zum Yatzy, fünf gleichen für 50 Punkte. Schlag Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, reicht das Handy unter 2 bis 4 Spielern weiter, spiel online mit Freunden oder versuch das Tagesspiel mit denselben Würfeln für alle.",

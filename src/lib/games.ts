@@ -54,7 +54,8 @@ export type GameArt =
   | "cribbage"
   | "memory"
   | "pinochle"
-  | "shutthebox";
+  | "shutthebox"
+  | "morris";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -93,6 +94,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "memory",
   "pinochle",
   "shutthebox",
+  "morris",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -972,6 +974,21 @@ export const games: Game[] = [
       tr: "Beş zar, üç atış, on üç kutu: tablonu doldur, Hops'u geç.",
       fr: "Cinq dés, trois lancers, treize cases : remplissez votre feuille et battez Hops.",
       de: "Fünf Würfel, drei Würfe, dreizehn Felder: füll deinen Block und schlag Hops.",
+    },
+  },
+  {
+    id: "morris",
+    art: "morris",
+    category: "board",
+    name: { en: "Nine Men's Morris", es: "Juego del Molino", pt: "Trilha", tr: "Dokuz Taş", fr: "Jeu du Moulin", de: "Mühle" },
+    slug: { en: "nine-mens-morris", es: "juego-del-molino", pt: "trilha", tr: "dokuz-tas", fr: "jeu-du-moulin", de: "muehle" },
+    blurb: {
+      en: "Make three in a row to take a piece. Leave Hops with two.",
+      es: "Haz tres en línea para quitar una ficha. Deja a Hops con dos.",
+      pt: "Faça três em linha para tirar uma peça. Deixe o Hops com duas.",
+      tr: "Üç taşı dizip rakipten taş al. Hops'a iki taş bırak.",
+      fr: "Alignez trois pions pour en prendre un. Laissez Hops à deux.",
+      de: "Drei in einer Reihe nehmen einen Stein. Lass Hops mit zwei.",
     },
   },
   {

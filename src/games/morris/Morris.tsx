@@ -264,6 +264,7 @@ export function Morris({ locale }: { locale: Locale }) {
         particles.current?.fireworks();
       }, 300);
       if (mode !== "2p") say("lost", pick(x.hop.lost));
+      else say("happy", out.winner === 1 ? x.whiteWins : x.blackWins);
     } else if (result === "lost") {
       sfx.boom();
       haptic([60, 40, 120]);

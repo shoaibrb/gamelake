@@ -1192,6 +1192,31 @@ const es: GuideSet = {
         ["¿Puedo jugar con amigos?", "Sí. Pasa el móvil para 2 a 4 jugadores en la misma pantalla, o elige En línea y envía un enlace. También puedes jugar contra Hops y sus amigos o una ronda en solitario."],
       ],
     },
+    morris: {
+      intro:
+        "Juega gratis al juego del molino online, uno de los juegos de tablero más antiguos del mundo. Coloca tus nueve fichas, muévelas por las líneas y pon tres en línea para hacer un molino y quitar una ficha a Hops. Juega contra Hops en Fácil, Medio o Difícil, con un amigo en el mismo dispositivo u online.",
+      howTo: [
+        "El tablero tiene 24 puntos en tres cuadrados unidos por cuatro líneas. Tú llevas las blancas y empiezas; cada uno tiene 9 fichas.",
+        "Primero colocáis por turnos una ficha en cualquier punto libre hasta que las 18 estén en el tablero.",
+        "Después, por turnos, deslizas una de tus fichas por una línea hasta el punto libre de al lado.",
+        "Tres fichas tuyas en línea forman un molino: toca una ficha rival para quitarla. Las fichas que están en un molino no se pueden quitar, salvo que todas lo estén.",
+        "Cuando a un jugador le quedan tres fichas puede volar a cualquier punto libre (desactívalo con Sin volar). Ganas cuando al rival le quedan dos fichas o no puede moverse.",
+      ],
+      tips: [
+        "Al colocar, ocupa los puntos donde se cruzan las líneas (el centro de cada lado): tienen cuatro vecinos y las esquinas solo dos.",
+        "No te precipites a hacer un molino al colocar. Una ficha que corta las dos en línea de Hops suele valer más.",
+        "Forma un molino doble: una ficha que va y viene entre dos molinos te deja quitar una ficha en cada jugada.",
+        "Mantén tus fichas con movimiento. Quien no puede mover pierde, aunque le queden muchas fichas.",
+        "¿Atascado? Toca Enséñame: Hops te muestra una buena jugada y te explica por qué, como cortar un molino o preparar uno.",
+      ],
+      faq: [
+        ["¿Cómo se gana al molino?", "Deja al rival con solo dos fichas o sin ninguna jugada posible. Cada molino que cierras le quita una ficha."],
+        ["¿Qué es un molino?", "Tres fichas del mismo color en línea. Al cerrarlo quitas una ficha rival, pero no una que esté en un molino, salvo que todas lo estén."],
+        ["¿Qué significa volar?", "Cuando a un jugador le quedan tres fichas, puede mover una a cualquier punto libre en lugar de por las líneas. Activa Sin volar debajo del juego para jugar sin esta regla."],
+        ["¿Puede haber empate?", "Sí. Una posición que se repite tres veces, o 50 jugadas seguidas sin molino, es tablas."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige 2 jugadores para jugar en el mismo móvil u ordenador, o En línea para enviar un enlace a un amigo."],
+      ],
+    },
     yatzy: {
       intro:
         "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la tortuga en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",

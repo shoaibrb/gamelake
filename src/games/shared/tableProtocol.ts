@@ -112,6 +112,7 @@ export const TABLE_GAMES = {
   yatzy: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // 2–4 people on the 5×5 grid; Hops' pond friends play the seats nobody sits at. A turn is one line.
   dotsandboxes: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  morris: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   // one round is a game to 121; both pick their crib cards at the same time
   cribbage: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   // 2–4 people; a turn is one card, so the clock is short
