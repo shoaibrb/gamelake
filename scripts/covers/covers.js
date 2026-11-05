@@ -954,6 +954,7 @@ function spacerocks() {
   const id = U("sky");
   o += `<clipPath id="${id}"><rect x="30" y="44" width="340" height="290" rx="26"/></clipPath><g clip-path="url(#${id})">`;
   o += `<rect x="30" y="250" width="340" height="84" fill="#1A4A6A" opacity=".55"/>`;
+  o += glowAt(110, 150, 80, "#7B4FD6", 0.35, 34) + glowAt(300, 250, 90, "#1FD1C1", 0.22, 36) + glowAt(250, 90, 60, "#FF6B9E", 0.18, 30);
   const r = rng(77);
   for (let i = 0; i < 40; i++) o += `<circle cx="${f(36 + r() * 330)}" cy="${f(50 + r() * 270)}" r="${f(0.8 + r() * r() * 2.6)}" fill="${CREAM}" opacity="${f(0.45 + r() * 0.5)}"/>`;
   // crescent moon
@@ -967,7 +968,7 @@ function spacerocks() {
   // chips flying off where the shot lands
   for (const [x, y, a] of [[236, 150, 20], [244, 186, -30], [228, 170, 60]])
     o += `<path d="M${x - 6} ${y - 4} L${x + 6} ${y - 3} L${x + 2} ${y + 6}Z" fill="#C2B8E6" transform="rotate(${a} ${x} ${y})"/>`;
-  o += `<circle cx="240" cy="168" r="10" fill="none" stroke="#FFF3C4" stroke-width="3" opacity=".8"/>`;
+  o += glowAt(240, 168, 26, "#FFE6A0", 0.7, 10) + `<circle cx="240" cy="168" r="10" fill="none" stroke="#FFF3C4" stroke-width="3" opacity=".8"/>` + sparkle(240, 168, 12, "#FFF6C8");
   // the shots: lime seeds with a glow trail, from the ship to the rock
   for (const [x, y] of [[214, 182], [184, 198]])
     o += `<path d="M${x} ${y} L${x - 16} ${y + 9}" stroke="${LIME}" stroke-width="8" stroke-linecap="round" opacity=".35"/><circle cx="${x}" cy="${y}" r="5.5" fill="${LIME}"/><circle cx="${x - 1.5}" cy="${y - 1.5}" r="2" fill="#fff"/>`;
@@ -978,13 +979,17 @@ function spacerocks() {
     `<ellipse cx="${sx}" cy="${sy + 5}" rx="30" ry="10" fill="#5A2DB0"/><ellipse cx="${sx}" cy="${sy + 1}" rx="30" ry="10" fill="#A673FF"/>` +
     [-16, -5, 6, 17].map((dx) => `<circle cx="${sx + dx}" cy="${sy + 2}" r="2.6" fill="#FFE36B"/>`).join("");
   o += `</g>`;
-  // a lily-pad ship, pointing up and to the right, flame behind
+  // the ship, pointing up and to the right: cream hull, lime nose, teal fins, a glowing window, flame behind
   const cx = 140, cy = 228, a = -28;
+  o += glowAt(cx - 46, cy + 22, 26, "#FFB52E", 0.6, 10);
   o += `<g transform="translate(${cx} ${cy}) rotate(${a}) scale(1.3)">` +
-    `<path d="M-30 -11 Q-62 0 -30 11Z" fill="#FFB52E"/><path d="M-30 -6 Q-48 0 -30 6Z" fill="${LIME}"/>` +
-    `<path d="M0 4 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(4 + Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(4 + Math.sin(Math.PI - 0.38) * 30)}Z" fill="#3E9A3A"/>` +
-    `<path d="M0 0 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(Math.sin(Math.PI - 0.38) * 30)}Z" fill="#6FC653"/>` +
-    `<path d="M44 0 L25 -9 L25 9Z" fill="${CREAM}"/>` +
+    `<path d="M-30 -9 Q-66 0 -30 9Z" fill="#FFB52E"/><path d="M-30 -5 Q-50 0 -30 5Z" fill="#FFF3C4"/>` +
+    `<path d="M-14 -12 L-30 -26 L-26 -8Z M-14 12 L-30 26 L-26 8Z" fill="#1FD1C1"/><path d="M-14 12 L-30 26 L-26 8Z" fill="#14A89B"/>` +
+    `<path d="M-28 -12 H14 Q40 -10 46 0 Q40 10 14 12 H-28 Q-34 0 -28 -12Z" fill="#14303A" opacity=".35" transform="translate(0 3)"/>` +
+    `<path d="M-28 -12 H14 Q40 -10 46 0 Q40 10 14 12 H-28 Q-34 0 -28 -12Z" fill="${CREAM}"/>` +
+    `<path d="M22 -10.4 Q40 -9 46 0 Q40 9 22 10.4Z" fill="${LIME}"/>` +
+    `<path d="M-22 -8 H12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>` +
+    `<circle cx="2" cy="0" r="6.5" fill="#0B4E66"/><circle cx="2" cy="0" r="5" fill="#8FE8FF"/><circle cx="0.4" cy="-1.6" r="1.6" fill="#fff"/>` +
     `</g>`;
   return o;
 }
@@ -1175,13 +1180,14 @@ function whackamole() {
 /* ---------- Air Hockey: a lake table mid-rally, Hops' pad up top, yours below, the pearl banking ---------- */
 function airhockey() {
   const x0 = 96, y0 = 30, W = 208, Hh = 318, rim = 14, gw = 76;
-  let o = sh(200, 352, 150, 14) + slab(x0 - rim, y0 - rim, W + 2 * rim, Hh + 2 * rim, 30, "#A86A33", "#6B3F18", 8);
+  let o = ssh(200, 352, 160, 16, 0.55, 8);
+  o += `<rect x="${x0 - rim}" y="${y0 - rim + 8}" width="${W + 2 * rim}" height="${Hh + 2 * rim}" rx="30" fill="#4A2A12"/>` + wood(`<rect x="${x0 - rim}" y="${y0 - rim}" width="${W + 2 * rim}" height="${Hh + 2 * rim}" rx="30"/>`, { top: "#C68748", bot: "#7A4520", grain: 17 });
   o += `<path d="M${x0 - rim + 6} ${y0 + 20} V${y0 + Hh - 20} M${x0 + W + rim - 6} ${y0 + 20} V${y0 + Hh - 20}" stroke="#7A4A22" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
   // goal mouths
   o += `<rect x="${200 - gw / 2}" y="${y0 - rim - 2}" width="${gw}" height="${rim + 4}" rx="6" fill="#06303C"/>`;
   o += `<rect x="${200 - gw / 2}" y="${y0 + Hh - 2}" width="${gw}" height="${rim + 4}" rx="6" fill="#06303C"/>`;
   // glassy ice surface
-  o += `<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" rx="18" fill="#BDEFEA"/>`;
+  o += felt(`<rect x="${x0}" y="${y0}" width="${W}" height="${Hh}" rx="18"/>`, { light: "#E6FFFB", mid: "#BDEFEA", dark: "#86CFCB", spotX: 40, spotY: 35 });
   o += `<path d="M${x0} ${y0 + 18} q0 -18 18 -18 H${x0 + 120} L${x0} ${y0 + 150}Z" fill="#fff" opacity=".28"/>`;
   o += `<path d="M${x0 + W} ${y0 + Hh - 90} L${x0 + W - 110} ${y0 + Hh} H${x0 + W - 18} q18 0 18 -18Z" fill="#fff" opacity=".2"/>`;
   // markings
@@ -1198,6 +1204,7 @@ function airhockey() {
   const hx = 170, hy = 78;
   o += sh(hx + 3, hy + 7, 30, 27, 0.25) + pad(hx, hy, 30, "#7ED06A", "#2F7F45", -1.57);
   o += `<circle cx="${hx}" cy="${hy}" r="31" fill="none" stroke="#FF8A57" stroke-width="3.5"/>`;
+  o += glowAt(px, py, 30, "#FFF6C8", 0.6, 12) + glowAt(bx, by, 14, LIME, 0.7, 6);
   // the pearl, flying, with a streak
   o += `<path d="M${px - 30} ${py + 35} L${px - 4} ${py + 5}" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35"/>`;
   o += `<circle cx="${px + 2}" cy="${py + 4}" r="13" fill="#0B4E66" opacity=".22"/><circle cx="${px}" cy="${py}" r="13" fill="#D9CFC0"/><circle cx="${px - 1}" cy="${py - 1}" r="11" fill="${CREAM}"/><circle cx="${px - 4.5}" cy="${py - 4.5}" r="3.5" fill="#fff"/><path d="M${px + 5} ${py + 7} a 10 10 0 0 0 6 -9" stroke="#FFAFC8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
@@ -1213,6 +1220,7 @@ function airhockey() {
   }
   o += `<circle cx="${mx}" cy="${my}" r="5" fill="#FFE36B"/>`;
   o += `<path d="M${mx - 40} ${my + 26} l-12 10 M${mx - 26} ${my + 36} l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+  o += sparkle(px + 22, py - 18, 7) + sparkle(bx - 4, by - 18, 5, "#FFF6C8", 0.85);
   return o;
 }
 /* ---------- Dino Run: the coral dino mid-jump over a reed, a dragonfly ahead, berries up high ---------- */
@@ -1275,7 +1283,9 @@ function dinorun() {
 /* ---------- 26. Ping Pong: a table floating on the lake, Hops' paddle at the far end, a curving rally ---------- */
 function pingpong() {
   const cx = 200, cy = 204, tw = 188, th = 236;
-  let o = sh(200, 350, 150, 14, 0.3);
+  let o = ssh(200, 346, 160, 16, 0.55, 8);
+  // the table's reflection and ripples where it floats
+  o += `<ellipse cx="200" cy="334" rx="150" ry="18" fill="#2BB8B4" opacity=".12"/>`;
   // ripples where the table floats
   o += `<ellipse cx="200" cy="336" rx="136" ry="13" fill="none" stroke="#9AEAEC" stroke-width="3" opacity=".35"/>`;
   o += pad(70, 318, 22, "#6FC653", "#3E9A3A", -0.6) + pad(336, 300, 17, "#7FD05A", "#3F8C1E", -2.2);
@@ -1283,7 +1293,7 @@ function pingpong() {
   const x0 = cx - tw / 2, y0 = cy - th / 2;
   // cream rim (two-tone), then the blue-green top with a soft shade
   o += slab(x0 - 8, y0 - 8, tw + 16, th + 16, 18, CREAM, CREAM_D, 9);
-  o += `<rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="12" fill="#178A88"/>`;
+  o += felt(`<rect x="${x0}" y="${y0}" width="${tw}" height="${th}" rx="12"/>`, { light: "#25B3AF", mid: "#178A88", dark: "#0C5C5E", spotX: 40, spotY: 30 });
   o += `<path d="M${x0} ${y0 + th * 0.55} L${x0 + tw} ${y0 + th * 0.25} V${y0 + th - 12} q0 12 -12 12 H${x0 + 12} q-12 0 -12 -12Z" fill="#127274" opacity=".55"/>`;
   o += `<rect x="${x0 + 9}" y="${y0 + 9}" width="${tw - 18}" height="${th - 18}" rx="6" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>`;
   o += `<path d="M${cx} ${y0 + 9} V${y0 + th - 9}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`;
@@ -1303,9 +1313,12 @@ function pingpong() {
   const px = cx - 46, py = y0 + th - 30;
   o += `<path d="M${px + 10} ${py - 16} C${cx - 30} ${cy + 40} ${cx - 70} ${cy - 20} ${cx - 38} ${y0 + 70}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12" opacity=".9"/>`;
   const bx = cx - 38, by = y0 + 70;
-  o += `<ellipse cx="${bx + 8}" cy="${by + 14}" rx="11" ry="6" fill="#0B4E5A" opacity=".35"/>`;
+  o += glowAt(bx, by, 22, "#FFF6C8", 0.55, 10);
+  o += `<path d="M${bx + 4} ${by + 14} C${bx + 8} ${by + 40} ${bx + 22} ${by + 60} ${bx + 18} ${by + 86}" stroke="#fff" stroke-width="14" stroke-linecap="round" fill="none" opacity=".12"/>`;
+  o += ssh(bx + 8, by + 16, 12, 6, 0.45, 3);
   o += `<circle cx="${bx}" cy="${by}" r="12" fill="#E8D7B4"/><circle cx="${bx - 1}" cy="${by - 1.5}" r="10.5" fill="#fff"/><circle cx="${bx - 4}" cy="${by - 5}" r="3" fill="#fff"/>`;
-  o += paddle(px, py, 70, LIME, "#7FA51E", false);
+  o += ssh(px, py + 12, 36, 6, 0.45, 4) + paddle(px, py, 70, LIME, "#7FA51E", false);
+  o += sparkle(bx + 22, by - 14, 7) + sparkle(px + 44, py - 22, 5, "#FFF6C8", 0.8);
   o += `</g>`;
   // a little splash where the last ball went in
   o += `<path d="M318 330 q4 -16 8 0 M330 328 q3 -12 6 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`;
@@ -1548,23 +1561,34 @@ function pyramid() {
 
 /* ---------- Belote: belote-rebelote, the King and Queen of trumps, with the Jack on top; the talon and Hops behind ---------- */
 function belote() {
-  let o = sh(200, 350, 168, 15, 0.3);
-  // the far side of the table, nobody in view
-  const hx = 200, hy = 86;
-  // the green table
-  o += `<ellipse cx="200" cy="222" rx="178" ry="114" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="114" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  let o = ssh(200, 350, 176, 18, 0.55, 8);
+  // the round table: wood rim, lit felt, a stitched line
+  o += wood(`<ellipse cx="200" cy="218" rx="186" ry="122"/>`, { grain: 11 });
+  o += `<path d="M28 202 C38 120 120 98 200 97 C280 98 362 120 372 202" fill="none" stroke="#E0A867" stroke-width="2.5" opacity=".6"/>`;
+  o += felt(`<ellipse cx="200" cy="212" rx="168" ry="106"/>`, { spotY: 40 });
+  o += `<ellipse cx="200" cy="212" rx="152" ry="93" fill="none" stroke="#7FD9A8" stroke-width="1.6" stroke-dasharray="5 6" opacity=".35"/>`;
+  o += spot(220, 206, 150, 86, 0.18);
+  const backs = (cx, cy, rot, n = 4, w = 26) => {
+    let b = ssh(cx, cy + 22, 34, 7, 0.4, 4) + `<g transform="rotate(${rot} ${cx} ${cy})">`;
+    const spread = [[-18, -16], [-6, -5], [6, 5], [18, 16]].slice(0, n);
+    for (const [dx, r] of spread) b += `<g transform="rotate(${r} ${cx + dx} ${cy + 26})">${card(cx + dx - w / 2, cy - 18, w, w * 1.38, null)}</g>`;
+    return b + "</g>";
+  };
+  // your partner across the table and the two opponents
+  o += backs(200, 112, 0) + backs(56, 214, -80, 3) + backs(344, 214, 80, 3);
   // the talon with the turned card (the 9 of hearts) on the left
-  for (let k = 0; k < 3; k++) o += `<g transform="rotate(-8 92 200)">${card(64 - k * 3, 158 - k * 3, 52, 74, null)}</g>`;
-  o += `<g transform="rotate(10 120 214)">${card(98, 176, 50, 70, "9h", true)}</g>`;
+  o += ssh(102, 246, 40, 8, 0.45, 4);
+  for (let k = 0; k < 3; k++) o += `<g transform="rotate(-8 112 210)">${card(84 - k * 3, 168 - k * 3, 50, 70, null)}</g>`;
+  o += `<g transform="rotate(10 134 220)">${card(112, 184, 48, 67, "9h", true)}</g>`;
   // belote and rebelote: King and Queen of hearts fanned, lime glow behind, the Jack of trumps on top
-  o += `<ellipse cx="240" cy="212" rx="96" ry="66" fill="${LIME}" opacity=".16"/>`;
-  o += sh(240, 262, 74, 8, 0.28);
+  o += glowAt(240, 206, 62, LIME, 0.42, 18);
+  o += ssh(242, 266, 76, 10, 0.5, 6);
   o += `<g transform="rotate(-24 210 262)">${card(179, 170, 62, 88, "Kh", true)}</g>`;
   o += `<g transform="rotate(24 270 262)">${card(239, 170, 62, 88, "Qh", true)}</g>`;
   o += `<g transform="rotate(0 240 250)">${card(206, 148, 68, 96, "Jh", true)}</g>`;
+  o += sparkle(286, 146, 9) + sparkle(196, 156, 6, "#FFF6C8", 0.8);
   // a trump chip on a lily pad: hearts are trumps
-  o += `<ellipse cx="330" cy="304" rx="28" ry="21" fill="#1F5A0A"/><ellipse cx="330" cy="300" rx="28" ry="21" fill="#9BE36B"/>`;
+  o += ssh(332, 310, 30, 7, 0.5, 4) + `<ellipse cx="330" cy="304" rx="28" ry="21" fill="#1F5A0A"/><ellipse cx="330" cy="300" rx="28" ry="21" fill="#9BE36B"/>`;
   o += `<path d="M325 279 L335 279 L330 291Z" fill="#1D7A55"/>`;
   o += suitAt("h", 318, 288, 24);
   return o;
@@ -1674,6 +1698,7 @@ function farkle() {
 function yatzy() {
   let o = sh(200, 354, 170, 14, 0.3);
   // the score pad, tilted behind the tray: a 50 circled in the Yatzy box
+  o += ssh(300, 168, 70, 10, 0.45, 6);
   o += `<g transform="rotate(9 296 100)">`;
   o += slab(232, 24, 128, 136, 14, CREAM, CREAM_D, 7);
   o += `<rect x="232" y="24" width="128" height="22" rx="14" fill="#2FC8C0"/><rect x="232" y="36" width="128" height="10" fill="#2FC8C0"/>`;
@@ -1688,16 +1713,19 @@ function yatzy() {
   // a pencil leaning on the pad
   o += `<g transform="rotate(-62 360 70)"><rect x="312" y="64" width="92" height="12" rx="3" fill="#FFC93C"/><rect x="312" y="64" width="92" height="5" rx="2" fill="#FFE08A"/>`;
   o += `<path d="M312 64 L296 70 L312 76Z" fill="#F2D2A0"/><path d="M301 68.2 L296 70 L301 71.8Z" fill="${INK}"/><rect x="398" y="64" width="10" height="12" rx="3" fill="#FF7AA8"/></g>`;
-  // the far rim
-  const hx = 128, hy = 132;
-  // the wooden tray with its felt
-  o += `<rect x="24" y="170" width="352" height="172" rx="32" fill="#3B220F"/><rect x="24" y="162" width="352" height="172" rx="32" fill="#8A5A32"/>`;
-  o += `<rect x="39" y="177" width="322" height="142" rx="22" fill="#0E5A47"/><rect x="39" y="181" width="322" height="138" rx="22" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="244" rx="138" ry="44" fill="#2E9468" opacity=".35"/>`;
+  // the wooden tray: polished rim, lit felt with an inner shadow
+  o += ssh(200, 346, 178, 14, 0.55, 8);
+  o += `<rect x="24" y="170" width="352" height="172" rx="32" fill="#3B220F"/>` + wood(`<rect x="24" y="162" width="352" height="172" rx="32"/>`, { grain: 13 });
+  o += `<path d="M44 165 H356" stroke="#F2C48E" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
+  o += felt(`<rect x="39" y="179" width="322" height="140" rx="22"/>`, { spotY: 35 });
+  o += `<rect x="39" y="179" width="322" height="140" rx="22" fill="none" stroke="#06261c" stroke-width="6" opacity=".35"/>`;
+  o += spot(200, 244, 160, 60, 0.2);
   // five of a kind: five 6s in a glowing row
-  o += `<rect x="46" y="204" width="308" height="94" rx="26" fill="${LIME}" opacity=".42"/>`;
+  o += glowAt(200, 254, 120, LIME, 0.38, 22);
+  o += `<rect x="46" y="204" width="308" height="94" rx="26" fill="none" stroke="${LIME}" stroke-width="3" opacity=".85"/>`;
   const dice = [[54, 230, 6, 2, 3, -10], [114, 220, 6, 5, 4, 6], [176, 226, 6, 3, 5, -4], [238, 218, 6, 4, 2, 9], [298, 230, 6, 2, 4, -7]];
-  for (const [x, y, fr, tp, rt, rot] of dice) o += sh(x + 28, 300, 26, 5, 0.3) + cubeDie(x, y, 48, fr, tp, rt, rot);
+  for (const [x, y, fr, tp, rt, rot] of dice) o += ssh(x + 28, 300, 26, 5, 0.5, 4) + cubeDie(x, y, 48, fr, tp, rt, rot);
+  o += sparkle(104, 210, 8) + sparkle(292, 206, 7) + sparkle(352, 280, 5, "#FFF6C8", 0.8);
   // sparkles
   const star = (cx, cy, r) => `<path d="M${cx} ${cy - r} L${f(cx + r * 0.28)} ${f(cy - r * 0.28)} L${cx + r} ${cy} L${f(cx + r * 0.28)} ${f(cy + r * 0.28)} L${cx} ${cy + r} L${f(cx - r * 0.28)} ${f(cy + r * 0.28)} L${cx - r} ${cy} L${f(cx - r * 0.28)} ${f(cy - r * 0.28)}Z" fill="#fff"/>`;
   o += star(40, 120, 10) + star(212, 60, 8) + star(372, 334, 7) + star(28, 236, 6);
@@ -1721,22 +1749,31 @@ function okTile(x, y, w, h, n, c, opt = {}) {
   return o + T(x + w / 2, y + h * 0.4, n, w * 0.62, OKC[c]) + okShape(c, x + w / 2, y + h * 0.78, w * 0.11);
 }
 function okey() {
-  let o = sh(200, 352, 172, 15, 0.3);
-  // the far side of the table, nobody in view
-  const hx = 200, hy = 66;
-  // the felt table
-  o += `<ellipse cx="200" cy="200" rx="178" ry="100" fill="#0E5A47"/><ellipse cx="200" cy="190" rx="178" ry="100" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="190" rx="158" ry="84" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
-  // Hops' rack edge behind the rim
+  let o = ssh(200, 352, 176, 16, 0.5, 8);
+  // the felt table with a wooden rim
+  o += wood(`<ellipse cx="200" cy="196" rx="188" ry="110"/>`, { grain: 5 });
+  o += `<path d="M26 182 C36 112 118 88 200 87 C282 88 364 112 374 182" fill="none" stroke="#E0A867" stroke-width="2.5" opacity=".6"/>`;
+  o += felt(`<ellipse cx="200" cy="190" rx="170" ry="94"/>`, { spotY: 42 });
+  o += `<ellipse cx="200" cy="190" rx="154" ry="81" fill="none" stroke="#7FD9A8" stroke-width="1.6" stroke-dasharray="5 6" opacity=".35"/>`;
+  o += spot(200, 176, 150, 76, 0.18);
+  // the other players' rack edges round the rim
   for (let k = 0; k < 6; k++) o += okTile(147 + k * 18, 100, 15, 20, "", 0, { back: true });
   o += slab(138, 114, 124, 12, 5, "#A8703C", "#6D3C19", 4);
+  for (const [cx, rot] of [[50, -62], [350, 62]]) {
+    o += `<g transform="rotate(${rot} ${cx} 186)">`;
+    for (let k = 0; k < 4; k++) o += okTile(cx - 36 + k * 18, 170, 15, 20, "", 0, { back: true });
+    o += slab(cx - 42, 184, 84, 10, 4, "#A8703C", "#6D3C19", 3) + "</g>";
+  }
   // the middle: the stack and the indicator (yellow 5: the okey is the yellow 6)
+  o += ssh(140, 206, 34, 7, 0.45, 4) + ssh(226, 204, 30, 7, 0.45, 4) + ssh(304, 214, 24, 6, 0.4, 4);
   for (let k = 0; k < 3; k++) o += okTile(128 - k * 3, 150 - k * 5, 36, 48, "", 0, { back: true });
   o += `<g transform="rotate(-8 222 170)">${okTile(204, 144, 38, 51, "5", 1)}</g>`;
   // a thrown tile in the corner
   o += `<g transform="rotate(10 300 186)">${okTile(284, 162, 32, 43, "9", 0)}</g>`;
   // your wooden rack (ıstaka), two rows of tiles in sets
-  o += slab(16, 244, 368, 104, 14, "#B8793F", "#6D3C19", 8);
+  o += ssh(200, 350, 186, 10, 0.55, 6);
+  o += `<rect x="16" y="252" width="368" height="104" rx="14" fill="#4A2A12"/>` + wood(`<rect x="16" y="244" width="368" height="104" rx="14"/>`, { top: "#C68748", bot: "#7A4520", grain: 3 });
+  o += `<path d="M30 247 H370" stroke="#F2C48E" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>`;
   o += `<rect x="16" y="294" width="368" height="5" fill="#6D3C19" opacity=".75"/><rect x="16" y="299" width="368" height="2" fill="#E8B680" opacity=".45"/>`;
   const w = 28, h = 38, step = 31.5, x0 = 27;
   const top = [[4, 0], [5, 0], [6, 0], [7, 0], null, [9, 2], [9, 3], [9, 0], null, [2, 3], [3, 3]];
@@ -1744,7 +1781,9 @@ function okey() {
   top.forEach((t, i) => t && (o += okTile(x0 + i * step, 251, w, h, String(t[0]), t[1])));
   bottom.forEach((t, i) => t && (o += okTile(x0 + i * step, 302, w, h, String(t[0]), t[1])));
   // the okey (yellow 6, wild) lifting out to finish the blue 6-7-8
+  o += glowAt(x0 + 8 * step + w / 2, 306, 34, "#FFD23F", 0.5, 12);
   o += `<g transform="rotate(-4 ${x0 + 8 * step + w / 2} 305)">${okTile(x0 + 8 * step - 1, 284, w + 2, h + 4, "6", 1, { gold: true, glow: true })}</g>`;
+  o += sparkle(x0 + 8 * step + w + 8, 280, 8) + sparkle(x0 + 8 * step - 8, 290, 5, "#FFF6C8", 0.8);
   return o;
 }
 /* ---------- Word Ladder: a reed ladder in the lake, COLD climbing to WARM one letter at a time ---------- */
