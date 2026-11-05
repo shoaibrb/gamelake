@@ -1071,6 +1071,12 @@ export function Nonograms({ locale }: { locale: Locale }) {
           )
         ) : undefined
       }
+      coach={{
+        id: "nonograms",
+        title: t.coachTitle,
+        steps: t.coach,
+        ok: t.ok,
+      }}
       lesson={lesson?.text ?? null}
       teach={!race ? { onClick: useTeach, disabled: status !== "playing" } : null}
       below={

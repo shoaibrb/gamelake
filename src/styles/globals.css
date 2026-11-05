@@ -1,12 +1,11 @@
 /* GameLake brand tokens — see the GameLake design system. Lake (dark) is the default theme. */
 :root {
-  /* the calm evening palette (Nov 2026): softer slate-teal grounds, lime kept for the one main action */
-  --surface: #0c1b22;
-  --surface-raised: #142c37;
-  --surface-sunken: #0a161c;
-  --line: #1f3a45;
-  --ink: #e9efec;
-  --ink-muted: #9fb3af;
+  --surface: #0a1f2b;
+  --surface-raised: #11303f;
+  --surface-sunken: #06151e;
+  --line: #1e4456;
+  --ink: #eef6ee;
+  --ink-muted: #9db7bf;
   --splash: #c8f53b;
   --on-splash: #0a1f2b;
   --splash-text: #c8f53b;
@@ -30,14 +29,13 @@
   --space-12: 48px;
 
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-full: 9999px;
 
-  /* flat buttons and cards: no toy-like drop under them */
-  --pop: none;
-  --card-pop: none;
+  --pop: 0 4px 0 var(--splash-press);
+  --card-pop: 0 6px 0 var(--surface-sunken);
   --focus-ring: 0 0 0 3px var(--surface), 0 0 0 6px var(--splash);
 
   color-scheme: dark;
@@ -105,7 +103,6 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
 }

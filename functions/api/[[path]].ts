@@ -11,7 +11,6 @@ import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
-import { cleanLook } from "../../src/lib/sponsorLook";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -1343,25 +1342,13 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     return await save();
   }
 
-  // one game's look: "Presented by" chip, table colours, accent colour, end-card line
-  const lm = /^sponsors\/([a-z0-9]{2,24})\/look$/.exec(path);
-  if (lm && method === "PUT") {
-    const game = lm[1];
-    if (!isGameId(game)) return fail(400, "bad_game");
-    const r = cleanLook(await body<Record<string, unknown>>(req));
-    if (!r.ok) return fail(400, r.error);
-    if (Object.keys(r.look).length) v.looks[game] = r.look;
-    else delete v.looks[game];
-    return await save();
-  }
-
-  // pictures for one game: card/tile back ("back") or logo ("logo"); old backdrops ("bg") can only be deleted
+  // pictures for one game: card/tile back ("back"), backdrop ("bg") or logo ("logo")
   const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg|logo)$/.exec(path);
   if (am) {
     const [, game, kind] = am;
     const key = kind === "back" ? game : `${kind}:${game}`;
     const map = kind === "back" ? v.backs : kind === "bg" ? v.bgs : v.logos;
-    if (method === "PUT" && kind !== "bg") {
+    if (method === "PUT") {
       const img = await image();
       if (!img) return fail(400, "bad_image");
       await saveArt(db, key, img, now());

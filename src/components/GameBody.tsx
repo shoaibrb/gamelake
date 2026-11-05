@@ -4,7 +4,6 @@ import { coverAlt } from "@/lib/games";
 import { getDictionary, type Locale } from "@/lib/i18n";
 import { guideSet } from "@/content/guides";
 import { CoachProvider } from "@/games/shared/Coach";
-import { quickStart } from "@/content/quickstart";
 import { Minesweeper } from "@/games/minesweeper/Minesweeper";
 import { Sudoku } from "@/games/sudoku/Sudoku";
 import { WordSearch } from "@/games/wordsearch/WordSearch";
@@ -62,7 +61,7 @@ import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
 
 /**
- * The game itself (with its short first-time "How to play" card), as shown inside the
+ * The game itself (with its first-time "How to play" card), as shown inside the
  * player on the game page and inside the embed frame. A server component: each page
  * only loads the code of the one game it renders.
  */
@@ -81,8 +80,7 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
               id: v ?? game.id,
               title: variant ? variant.name[locale] : game.name[locale],
               kicker: gs.labels.howToPlay.replace(/\?$/, ""),
-              // three short lines for the first-time card; the full guide stays on the page
-              steps: quickStart(locale, v ?? game.id, game.id) ?? guide.howTo.slice(0, 3),
+              steps: guide.howTo,
             }
           : null
       }

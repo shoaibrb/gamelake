@@ -173,6 +173,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     trail: [] as number[],
     squash: { t: 0, nx: 0, ny: 0 },
     postHit: new Map<number, number>(),
+    bg: null as HTMLImageElement | null,
     cache: null as HTMLCanvasElement | null,
     cacheKey: "",
     classicCv: null as HTMLCanvasElement | null,
@@ -301,6 +302,10 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   useEffect(() => {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-minigolf-daily-${todayKey()}`));
+    const img = new Image();
+    img.src = "/scenes/snake-water.webp";
+    img.onload = () => (g.current.cache = null);
+    g.current.bg = img;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     g.current.reduced = mq.matches;
     const code = new URLSearchParams(window.location.search).get("table");
@@ -1006,7 +1011,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       } else {
         const key = `${lv.id}-${pw}-${logoRef.current?.src ?? ""}`;
         if (!gg.cache || gg.cacheKey !== key) {
-          gg.cache = paintCourse(lv, pw, ph, logoRef.current);
+          gg.cache = paintCourse(lv, pw, ph, gg.bg, logoRef.current);
           gg.cacheKey = key;
         }
         ctx.drawImage(gg.cache, 0, 0);

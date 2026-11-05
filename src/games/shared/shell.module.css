@@ -60,171 +60,72 @@
   .root {
     gap: 8px;
   }
+  .hop {
+    margin-bottom: -22px;
+  }
+  .hop p {
+    margin-bottom: 22px;
+    padding: 7px 11px;
+    font-size: 12.5px;
+    line-height: 16px;
+  }
   .stage {
     padding: 6px;
   }
 }
 
-/* "How to play" card: the game's name, at most three short lines, Play, and one footer row.
-   It sizes to its content and never scrolls (a 390×844 phone has plenty of room to spare). */
+/* "How to play" card */
 .coach {
-  width: min(400px, 100%);
-  flex: none;
-  /* auto margins centre it in the layer and stay safe (no cut-off top) if a tiny window makes the layer scroll */
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 22px 22px 18px;
-  border-radius: 20px;
-  background: #16303b;
-  color: var(--ink);
+  width: min(380px, 100%);
   text-align: left;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 24px 60px rgba(0, 0, 0, 0.45);
-  animation: coachIn 0.25s ease-out;
-}
-@keyframes coachIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-.coachKicker {
-  margin: 0;
-  font: 700 11.5px/1.2 var(--font-sans);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--splash-text);
 }
 .coachTitle {
-  margin: 6px 0 0;
-  font: 700 26px/1.1 var(--font-display);
-  letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
+  margin: 4px 0 2px;
+  font: 800 26px var(--font-display);
+  text-align: center;
 }
 .coachSteps {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.coachSteps li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  font: 500 15px/1.4 var(--font-sans);
-}
-.coachNum {
-  flex: none;
+  margin: 4px 0 12px;
+  padding-left: 1.3em;
   display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  margin-top: -1px;
-  border-radius: 7px;
-  background: #1f3e4b;
-  font: 700 12px/1 var(--font-sans);
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
 }
-.coachPlay {
-  min-height: 50px;
+.coachSteps li::marker {
+  color: var(--splash-text);
+  font-weight: 800;
+}
+.coachBtn {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 50%;
   background: var(--splash);
-  color: #10202a;
-  font: 700 16px var(--font-sans);
+  color: var(--on-splash);
+  font: 800 15px var(--font-sans);
+  vertical-align: middle;
   cursor: pointer;
 }
-.coachPlay:hover {
-  filter: brightness(1.05);
-}
-/* a slim ring: Play has focus as soon as the card opens */
-.coachPlay:focus-visible,
-.coachRules:focus-visible,
-.coachSponsor:focus-visible {
-  outline: none;
-  box-shadow:
-    0 0 0 2px #16303b,
-    0 0 0 4px var(--splash);
-}
-.coachFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  font: 600 12.5px/1.2 var(--font-sans);
-  color: var(--ink-muted);
-}
-.coachFoot:empty {
-  display: none;
-}
-.coachRules {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  margin: -12px 0 -12px -6px;
-  padding: 0 6px;
-  border-radius: 8px;
-  color: var(--splash-text);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.coachRules:hover {
-  text-decoration: underline;
-}
-.coachSponsor {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  margin-left: auto;
-  border-radius: 6px;
-  color: inherit;
-  text-decoration: none;
-}
-.coachSponsor span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.coachSponsor img {
-  display: block;
-  flex: none;
-  max-width: 96px;
-  max-height: 22px;
-  object-fit: contain;
-}
 /* doubled so it wins over the end card's .end rule (absolute, z-index 6) whatever order the stylesheets load in:
-   the "How to play" card must sit above any game's own overlays. On a very short window the layer
-   scrolls, never the card. */
+   the "How to play" card must sit above any game's own overlays */
 .coachLayer.coachLayer {
   position: fixed;
   z-index: 1000;
-  display: flex;
-  overflow-y: auto;
   padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
-  background: rgba(8, 20, 26, 0.66);
   backdrop-filter: blur(3px);
 }
-/* embeds can ask for the light theme */
-:global(html[data-embed-theme="light"]) .coach {
-  background: var(--surface-raised);
-  box-shadow:
-    0 0 0 1px rgba(10, 31, 43, 0.1),
-    0 24px 60px rgba(10, 31, 43, 0.25);
-}
-:global(html[data-embed-theme="light"]) .coachNum {
-  background: var(--surface-sunken);
-}
-@media (prefers-reduced-motion: reduce) {
-  .coach {
-    animation: none;
-  }
+.coachKicker {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--splash-text);
 }
 /* Hops' "Teach me" explanation, right under the lake so it's in view with what it talks about */
 /* "Teach me": one button for every game, next to Hops (he says the hint in his bubble) */
@@ -469,149 +370,4 @@ a.endSponsor:focus-visible {
   width: var(--mark-size, 42%);
   height: var(--mark-size, 42%);
   object-fit: contain;
-}
-
-/* ---- Calm refresh (Nov 2026): the compact end card's parts ---- */
-.endHead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 32px;
-}
-.endQuip {
-  min-width: 0;
-  color: var(--ink-muted);
-  font: 600 13.5px/1.3 var(--font-sans);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.endTitleRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.endFoot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding-top: 8px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-.endFoot .seeBoard {
-  margin: 0;
-  padding: 0;
-  min-height: 32px;
-  color: var(--splash-text);
-  font-size: 13px;
-}
-.endFoot .endSponsor {
-  flex-direction: row;
-  gap: 8px;
-  margin: 0 0 0 auto;
-  padding: 4px 8px;
-  max-width: 220px;
-  border-radius: 8px;
-  background: none;
-}
-.endFoot .endSponsor small {
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.endFoot .endSponsor img {
-  max-width: 90px;
-  max-height: 22px;
-}
-.endFoot .endBrand {
-  margin: 0;
-  font-size: 12px;
-}
-
-/* the game itself, inside the lake: no box of its own on the page; in full screen it is scaled down to fit */
-.fit {
-  display: contents;
-}
-:global(html.gl-full) .fit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  width: 100%;
-  transform: scale(var(--fit, 1));
-  transform-origin: 50% 50%;
-}
-
-/* ---- Full screen (Nov 2026): one thin bar along the top, the lake takes the rest of the screen ---- */
-:global(html.gl-full) .root {
-  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
-  gap: 8px;
-}
-/* the modes and stats row is the bar: it spans the screen, with room on the right for sound and exit */
-:global(html.gl-full) .root > :first-child {
-  position: sticky;
-  top: 0;
-  z-index: 8;
-  margin: 0 calc(-1 * max(var(--space-3), env(safe-area-inset-right))) 0
-    calc(-1 * max(var(--space-3), env(safe-area-inset-left)));
-  padding: 8px 150px 8px 12px;
-  min-height: 52px;
-  flex-wrap: nowrap;
-  background: rgba(9, 22, 28, 0.86);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-:global(html.gl-full) .stage {
-  flex: 1 1 0;
-  min-height: 0;
-  /* flex centring lets a too-tall game overflow evenly at both ends, so scaling around its centre fits it exactly */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-:global(html.gl-full) .stage > .fit {
-  flex: none;
-}
-/* the help line under the game is hidden; sound and music move into the bar, beside the exit button */
-:global(html.gl-full) .root > :last-child p {
-  display: none;
-}
-:global(html.gl-full) .root > :last-child > div:last-child {
-  position: fixed;
-  top: calc(8px + env(safe-area-inset-top));
-  right: calc(54px + env(safe-area-inset-right));
-  z-index: 951;
-  display: flex;
-  gap: 6px;
-}
-:global(html.gl-full) .root > :last-child > div:last-child > button[aria-pressed]:not([aria-label]) {
-  /* the Classic look switch stays on the page view; full screen keeps just sound and music */
-  display: none;
-}
-:global(html.gl-full) .root > :last-child > div:last-child button {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #183340;
-}
-/* the line with Hops, Teach me and the level: one slim row in full screen */
-:global(html.gl-full) .hop {
-  min-height: 40px;
-}
-:global(html.gl-full) .hop > :last-child {
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: 0;
-}
-@media (max-width: 640px) {
-  :global(html.gl-full) .root > :first-child {
-    padding-right: 140px;
-  }
-  /* phones: the bar keeps the score and turn; modes are changed outside full screen */
-  :global(html.gl-full) .root > :first-child > :first-child {
-    display: none;
-  }
 }

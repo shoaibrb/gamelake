@@ -34,27 +34,6 @@ const PARTY = [
   "#EEF6EE",
 ];
 
-/** How much the canvas is scaled on screen (1 unless a full-screen game is scaled to fit). */
-function scaleOf(c: HTMLCanvasElement): number {
-  const w = c.offsetWidth;
-  return w ? c.getBoundingClientRect().width / w : 1;
-}
-
-/** A point in the stage's on-screen pixels, as a point on this canvas. */
-function toCanvas(c: HTMLCanvasElement | null, x: number, y: number): [number, number] {
-  if (!c) return [x, y];
-  const fit = c.closest("[data-gl-fit]");
-  if (!fit || !document.documentElement.classList.contains("gl-full")) return [x, y];
-  const k = scaleOf(c) || 1;
-  if (c.offsetParent === fit) {
-    // the canvas covers the scaled game box, while the point is measured from the stage
-    const st = c.closest("[data-gl-stage]")?.getBoundingClientRect();
-    const cr = c.getBoundingClientRect();
-    if (st) return [(x + st.left - cr.left) / k, (y + st.top - cr.top) / k];
-  }
-  return [x / k, y / k];
-}
-
 /** A full-size canvas over the board that draws splashes, ripples and fireworks. */
 export const Particles = forwardRef<ParticlesHandle>(
   function Particles(_, ref) {
@@ -70,11 +49,10 @@ export const Particles = forwardRef<ParticlesHandle>(
       const c = canvas.current!;
       const resize = () => {
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        // sized in layout pixels (a full-screen game may be scaled), drawn sharp at the scaled size
-        const k = scaleOf(c);
-        c.width = c.offsetWidth * dpr * k;
-        c.height = c.offsetHeight * dpr * k;
-        c.getContext("2d")!.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
+        const r = c.getBoundingClientRect();
+        c.width = r.width * dpr;
+        c.height = r.height * dpr;
+        c.getContext("2d")!.setTransform(dpr, 0, 0, dpr, 0, 0);
       };
       resize();
       const ro = new ResizeObserver(resize);
@@ -89,7 +67,8 @@ export const Particles = forwardRef<ParticlesHandle>(
       const c = canvas.current;
       if (!c) return;
       const g = c.getContext("2d")!;
-      g.clearRect(0, 0, c.offsetWidth, c.offsetHeight);
+      const r = c.getBoundingClientRect();
+      g.clearRect(0, 0, r.width, r.height);
       parts.current = parts.current.filter((p) => p.life < p.max);
       for (const p of parts.current) {
         p.life++;
@@ -135,12 +114,7 @@ export const Particles = forwardRef<ParticlesHandle>(
       if (!raf.current) raf.current = requestAnimationFrame(loop);
     };
 
-    // callers give points in the stage's on-screen pixels; in full screen the game may be scaled inside the stage
     const add = (p: Partial<P> & Pick<P, "x" | "y" | "kind">) => {
-      const [x, y] = toCanvas(canvas.current, p.x, p.y);
-      addRaw({ ...p, x, y });
-    };
-    const addRaw = (p: Partial<P> & Pick<P, "x" | "y" | "kind">) => {
       parts.current.push({
         vx: 0,
         vy: 0,
@@ -208,8 +182,7 @@ export const Particles = forwardRef<ParticlesHandle>(
       },
       fireworks() {
         if (reduced.current) return;
-        const cv = canvas.current!;
-        const c = { width: cv.offsetWidth, height: cv.offsetHeight };
+        const c = canvas.current!.getBoundingClientRect();
         for (let b = 0; b < 5; b++) {
           const cx = c.width * (0.2 + Math.random() * 0.6);
           const cy = c.height * (0.15 + Math.random() * 0.4);
@@ -217,7 +190,7 @@ export const Particles = forwardRef<ParticlesHandle>(
             for (let k = 0; k < 46; k++) {
               const a = (k / 46) * Math.PI * 2;
               const sp = 3 + Math.random() * 3;
-              addRaw({
+              add({
                 x: cx,
                 y: cy,
                 kind: "spark",

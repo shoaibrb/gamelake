@@ -7,6 +7,7 @@ export type YatzyStrings = {
   /** The game's name (Yams in French). */
   title: string;
   /** The first-time "How to play" card. */
+  coach: string[];
   help: string;
   friends: string;
   setupTitle: string;
@@ -95,6 +96,7 @@ export type YatzyStrings = {
 export const yatzyStrings: Record<Locale, YatzyStrings> = {
   en: {
     title: "Yatzy",
+    coach: ["Roll five dice up to three times a turn. Tap dice to keep them between rolls.", "Your sheet shows what the roll would score in each open box: tap one to score it.", "Every box is used once. 63 or more in Ones to Sixes earns a bonus.", "Five of a kind is a Yatzy: 50 points! When the sheets are full, the highest total wins."],
     help: "Roll five dice up to three times a turn, keeping any dice you like, then score the roll in one empty box. 63 or more in the top boxes earns a bonus. Every box is used once; the highest total wins.",
     friends: "Friends",
     setupTitle: "Who's playing?",
@@ -179,6 +181,7 @@ export const yatzyStrings: Record<Locale, YatzyStrings> = {
   },
   es: {
     title: "Yatzy",
+    coach: ["Tira cinco dados hasta tres veces por turno. Toca dados para guardarlos entre tiradas.", "Tu hoja muestra lo que valdría la tirada en cada casilla libre: toca una para apuntarla.", "Cada casilla se usa una vez. Con 63 o más de Unos a Seises ganas un bono.", "Cinco iguales es un Yatzy: ¡50 puntos! Con las hojas llenas, gana el total más alto."],
     help: "Tira cinco dados hasta tres veces por turno, guarda los que quieras y apunta la tirada en una casilla libre. Con 63 o más arriba ganas un bono. Cada casilla se usa una vez; gana el total más alto.",
     friends: "Amigos",
     setupTitle: "¿Quién juega?",
@@ -263,6 +266,7 @@ export const yatzyStrings: Record<Locale, YatzyStrings> = {
   },
   pt: {
     title: "Yatzy",
+    coach: ["Jogue cinco dados até três vezes por vez. Toque nos dados para guardá-los entre as jogadas.", "Sua cartela mostra quanto a jogada valeria em cada casa livre: toque numa para marcar.", "Cada casa é usada uma vez. Com 63 ou mais de Uns a Seis você ganha um bônus.", "Cinco iguais é um Yatzy: 50 pontos! Com as cartelas cheias, vence o maior total."],
     help: "Jogue cinco dados até três vezes por vez, guarde os que quiser e marque a jogada numa casa vazia. Com 63 ou mais em cima você ganha um bônus. Cada casa é usada uma vez; vence o maior total.",
     friends: "Amigos",
     setupTitle: "Quem vai jogar?",
@@ -347,6 +351,7 @@ export const yatzyStrings: Record<Locale, YatzyStrings> = {
   },
   tr: {
     title: "Yatzy",
+    coach: ["Her turda beş zarı en fazla üç kez at. Atışlar arasında tutmak istediğin zarlara dokun.", "Tablon, atışın her boş kutuda kaç puan edeceğini gösterir: yazmak için birine dokun.", "Her kutu bir kez kullanılır. Birlerden Altılara 63 ve üstü bonus kazandırır.", "Beşi aynı zar Yatzy'dir: 50 puan! Tablolar dolunca en yüksek toplam kazanır."],
     help: "Her turda beş zarı en fazla üç kez at, istediğin zarları tut, sonra atışı boş bir kutuya yaz. Üst bölümde 63 ve üstü bonus kazandırır. Her kutu bir kez kullanılır; en yüksek toplam kazanır.",
     friends: "Arkadaşlar",
     setupTitle: "Kimler oynuyor?",
@@ -431,6 +436,7 @@ export const yatzyStrings: Record<Locale, YatzyStrings> = {
   },
   fr: {
     title: "Yams",
+    coach: ["Lancez cinq dés jusqu'à trois fois par tour. Touchez les dés à garder entre deux lancers.", "Votre feuille montre ce que vaut le lancer dans chaque case libre : touchez-en une pour marquer.", "Chaque case sert une fois. 63 ou plus des As aux Six donne une prime.", "Cinq dés pareils, c'est un Yams : 50 points ! Quand les feuilles sont pleines, le meilleur total gagne."],
     help: "Lancez cinq dés jusqu'à trois fois par tour, gardez ceux que vous voulez, puis inscrivez le lancer dans une case libre. 63 ou plus en haut donne une prime. Chaque case sert une fois ; le meilleur total gagne.",
     friends: "Entre amis",
     setupTitle: "Qui joue ?",
@@ -515,6 +521,7 @@ export const yatzyStrings: Record<Locale, YatzyStrings> = {
   },
   de: {
     title: "Yatzy",
+    coach: ["Würfle pro Zug bis zu dreimal mit fünf Würfeln. Tippe Würfel an, um sie zu behalten.", "Dein Block zeigt, was der Wurf in jedem freien Feld bringt: tippe eins zum Eintragen.", "Jedes Feld zählt einmal. 63 oder mehr bei Einsern bis Sechsern bringt einen Bonus.", "Fünf gleiche sind ein Yatzy: 50 Punkte! Sind die Blöcke voll, gewinnt die höchste Summe."],
     help: "Würfle pro Zug bis zu dreimal mit fünf Würfeln, behalte beliebige Würfel und trag den Wurf in ein freies Feld ein. 63 oder mehr oben bringt einen Bonus. Jedes Feld zählt einmal; die höchste Summe gewinnt.",
     friends: "Freunde",
     setupTitle: "Wer spielt mit?",

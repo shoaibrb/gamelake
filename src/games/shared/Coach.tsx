@@ -2,65 +2,41 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
-  useId,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
+import { Mascot } from "./Mascot";
 import type { Hat } from "./profile";
-import { useSponsorLogo } from "./SponsorContext";
-import { PRESENTED, SPONSOR_LOGO_ALT } from "./SponsorMark";
 import s from "./shell.module.css";
 
-/** The card's content: the game's name and its three short quick-start lines (src/content/quickstart.ts). */
 export type CoachInfo = {
   id: string;
   title: string;
-  /** The small label above the name ("How to play"). */
   kicker?: string;
   steps: string[];
+  ok?: string;
 };
 
-const PLAY: Record<Locale, string> = {
-  en: "Play",
-  es: "Jugar",
-  pt: "Jogar",
-  tr: "Oyna",
-  fr: "Jouer",
-  de: "Spielen",
+const OK: Record<Locale, string> = {
+  en: "Let's play!",
+  es: "¡A jugar!",
+  pt: "Bora jogar!",
+  tr: "Hadi oynayalım!",
+  fr: "C'est parti !",
+  de: "Los geht's!",
 };
-
-const FULL_RULES: Record<Locale, string> = {
-  en: "Full rules",
-  es: "Reglas completas",
-  pt: "Regras completas",
-  tr: "Tüm kurallar",
-  fr: "Règles complètes",
-  de: "Alle Regeln",
-};
-
-/** The id of the game page's "How to play" guide section (set in GameView), where "Full rules" scrolls to. */
-const RULES_ID = "how-to-play";
-/** Window event that opens the card again (see openCoach). */
-const OPEN_EVENT = "gl-coach-open";
-
-/** Opens the "How to play" card of the game on the page again, e.g. from a help button in the game frame. */
-export function openCoach() {
-  window.dispatchEvent(new Event(OPEN_EVENT));
-}
 
 const Ctx = createContext<{ coach: CoachInfo | null; locale: Locale }>({
   coach: null,
   locale: "en",
 });
 
-/** Every game page hands its quick-start lines down to the game (GameBody). */
+/** Every game page hands its "How to play" steps (from the page guide) down to the game. */
 export function CoachProvider({
   coach,
   locale,
@@ -73,51 +49,25 @@ export function CoachProvider({
   return <Ctx.Provider value={{ coach, locale }}>{children}</Ctx.Provider>;
 }
 
-/** "Presented by [logo]" in one slim line at the foot of the card, when the game has a sponsor logo. */
-function CoachSponsor({ locale }: { locale: Locale }) {
-  const logo = useSponsorLogo();
-  if (!logo) return null;
-  const inner = (
-    <>
-      <span>{logo.tag || PRESENTED[locale]}</span>
-      {/* eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API */}
-      <img src={logo.src} alt={SPONSOR_LOGO_ALT[locale]} />
-    </>
-  );
-  return logo.url ? (
-    <a className={s.coachSponsor} href={logo.url} target="_blank" rel="sponsored noopener">
-      {inner}
-    </a>
-  ) : (
-    <span className={s.coachSponsor}>{inner}</span>
-  );
-}
-
 /**
- * The short "How to play" card that opens by itself the first time someone plays a game
- * (once per game: `gl-coach-<id>`): the game's name, at most three short lines, Play, and a
- * "Full rules" link to the page guide under the game. It never scrolls.
+ * The "How to play" card that opens by itself the first time someone plays a game
+ * (the full guide sits under the game for later).
+ * A game can pass its own tailored steps; otherwise the page guide's steps are used.
  */
 export function CoachHelp({
   coach: own,
+  hat,
   hidden,
 }: {
   coach?: CoachInfo;
-  /** Passed by the game frame; the card no longer draws Hops. */
   hat?: Hat;
   hidden?: boolean;
 }) {
   const ctx = useContext(Ctx);
   const coach = own ?? ctx.coach;
-  const locale = ctx.locale;
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [hasRules, setHasRules] = useState(false);
-  const card = useRef<HTMLDivElement>(null);
-  const back = useRef<Element | null>(null);
-  const titleId = useId();
   const key = coach ? `gl-coach-${coach.id}` : "";
-
   useEffect(() => {
     setMounted(true);
     if (!key) return;
@@ -127,79 +77,21 @@ export function CoachHelp({
       /* storage unavailable */
     }
   }, [key]);
-
-  useEffect(() => {
-    if (!key) return;
-    const reopen = () => {
-      back.current = document.activeElement;
-      setOpen(true);
-    };
-    window.addEventListener(OPEN_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_EVENT, reopen);
-  }, [key]);
-
   useEffect(() => {
     if (!open) return;
-    // embeds and pages without a guide have nowhere to scroll to
-    setHasRules(!!document.getElementById(RULES_ID));
-  }, [open]);
-
-  const close = useCallback(
-    (restoreFocus = true) => {
-      setOpen(false);
-      try {
-        localStorage.setItem(key, "1");
-      } catch {
-        /* storage unavailable */
-      }
-      const el = back.current;
-      back.current = null;
-      if (restoreFocus && el instanceof HTMLElement && el.isConnected) el.focus();
-    },
-    [key],
-  );
-
-  // While the card is open it has the keyboard: Escape closes it, Tab stays inside it, and no key reaches the
-  // game underneath (arrows would move 2048's tiles, Escape would pause Pinball); Enter and Space still press the
-  // focused button. One listener for as long as the card is open, in the capture phase: games re-render every
-  // frame, and a listener swapped during a key event would miss it.
-  useEffect(() => {
-    if (!open || hidden) return;
-    const onKey = (e: KeyboardEvent) => {
-      e.stopPropagation();
-      if (e.key === "Escape") {
-        close();
-        return;
-      }
-      if (e.key !== "Tab" || !card.current) return;
-      const items = card.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      const at = document.activeElement;
-      if (e.shiftKey ? at === first || !card.current.contains(at) : at === last || !card.current.contains(at)) {
-        e.preventDefault();
-        (e.shiftKey ? last : first).focus();
-      }
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [open, hidden, close]);
-
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
   if (!coach) return null;
-
-  const fullRules = () => {
-    close(false);
-    const el = document.getElementById(RULES_ID);
-    if (!el) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
-    el.focus({ preventScroll: true });
+  const close = () => {
+    setOpen(false);
+    try {
+      localStorage.setItem(key, "1");
+    } catch {
+      /* storage unavailable */
+    }
   };
-
-  const steps = coach.steps.slice(0, 3);
-  const sponsor = <CoachSponsor locale={locale} />;
-
   return (
     <>
       {mounted &&
@@ -210,44 +102,28 @@ export function CoachHelp({
             className={`${ms.end} ${s.coachLayer}`}
             role="dialog"
             aria-modal="true"
-            aria-labelledby={titleId}
+            aria-label={coach.title}
             onClick={(e) => e.target === e.currentTarget && close()}
           >
-            <div ref={card} className={s.coach} data-coach={coach.id}>
-              <div>
-                {coach.kicker && <p className={s.coachKicker}>{coach.kicker}</p>}
-                <h2 id={titleId} className={s.coachTitle}>
-                  {coach.title}
-                </h2>
-              </div>
-              <ol className={s.coachSteps} role="list">
-                {steps.map((x, i) => (
-                  <li key={i}>
-                    <span className={s.coachNum} aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <span>{x}</span>
-                  </li>
+            <div className={`${ms.card} ${s.coach}`}>
+              <Mascot mood="happy" size={80} hat={hat} />
+              {coach.kicker && (
+                <span className={s.coachKicker}>{coach.kicker}</span>
+              )}
+              <h2 className={s.coachTitle}>{coach.title}</h2>
+              <ol className={s.coachSteps}>
+                {coach.steps.map((x) => (
+                  <li key={x}>{x}</li>
                 ))}
               </ol>
-              <button type="button" className={s.coachPlay} onClick={() => close()} autoFocus>
-                {PLAY[locale]}
+              <button
+                type="button"
+                className={ms.play}
+                onClick={close}
+                autoFocus
+              >
+                {coach.ok ?? OK[ctx.locale]}
               </button>
-              <div className={s.coachFoot}>
-                {hasRules && (
-                  <a
-                    className={s.coachRules}
-                    href={`#${RULES_ID}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      fullRules();
-                    }}
-                  >
-                    {FULL_RULES[locale]}
-                  </a>
-                )}
-                {sponsor}
-              </div>
             </div>
           </div>,
           document.body,

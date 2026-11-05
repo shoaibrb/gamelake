@@ -207,8 +207,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             <PageTracker page={game.id} locale={locale} game />
             {guide ? (
               <>
-                {/* "Full rules" on the first-time How to play card scrolls here (html's scroll-padding keeps it below the header) and focuses it */}
-                <section id="how-to-play" tabIndex={-1} className={s.panel} style={{ outline: "none" }}>
+                <section className={s.panel}>
                   <h2>{gs.labels.howToPlay}</h2>
                   <ol className={s.steps}>
                     {guide.howTo.map((x) => (

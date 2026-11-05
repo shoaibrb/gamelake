@@ -1045,6 +1045,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={t.help}
+      coach={{ id: "cribbage", title: t.coachTitle, steps: t.coach }}
       lesson={lesson}
       teach={online ? null : { onClick: teachNow, disabled: !(canThrow || myTurn) }}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#0b7a3b" }}

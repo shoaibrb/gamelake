@@ -192,6 +192,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
+  const water = useRef<HTMLImageElement | null>(null);
 
   /** Everything the frame loop touches lives here, so it never waits on React. */
   const g = useRef({
@@ -459,6 +460,9 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     setDesk(window.matchMedia("(hover: hover) and (pointer: fine)").matches);
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-brick-daily-${todayKey()}`));
+    const img = new Image();
+    img.src = "/scenes/snake-water.webp";
+    water.current = img;
     const deep = takeDailyLink();
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
@@ -715,11 +719,13 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     classic: boolean;
     map: Map<string, HTMLCanvasElement>;
     bg: HTMLCanvasElement | null;
+    withImg: boolean;
   }>({
     scale: 0,
     classic: false,
     map: new Map(),
     bg: null,
+    withImg: false,
   });
 
   useEffect(() => {
@@ -823,7 +829,13 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         sp.map.clear();
         sp.bg = null;
       }
-      if (!sp.bg) sp.bg = makeBg(pw, ph, k * dpr, cls);
+      // (drawn again once the water texture has loaded)
+      const imgReady =
+        !!water.current?.complete && !!water.current.naturalWidth;
+      if (!sp.bg || (imgReady && !sp.withImg && !cls)) {
+        sp.bg = makeBg(pw, ph, k * dpr, cls, water.current);
+        sp.withImg = imgReady;
+      }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(sp.bg, 0, 0);
 
@@ -1333,12 +1345,13 @@ function colorsOf(kind: Kind, color: number): string[] {
   return SHELL[color % SHELL.length];
 }
 
-/** The playfield behind the bricks, drawn once per size: shallow water and the deep lake. */
+/** The playfield behind the bricks, drawn once per size: shallow water, a caustic texture, the deep lake. */
 function makeBg(
   pw: number,
   ph: number,
   scale: number,
   classic: boolean,
+  img: HTMLImageElement | null,
 ): HTMLCanvasElement {
   const cv = document.createElement("canvas");
   cv.width = pw;
@@ -1361,6 +1374,25 @@ function makeBg(
   grd.addColorStop(0.9, "#1F9DB4");
   ctx.fillStyle = grd;
   ctx.fillRect(0, 0, W, H);
+  if (img && img.complete && img.naturalWidth) {
+    // the middle of the pool texture (its corners have lily pads), once over the whole field
+    ctx.globalAlpha = 0.38;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const cw = iw * 0.56;
+    ctx.drawImage(
+      img,
+      (iw - cw) / 2,
+      ih * 0.13,
+      cw,
+      Math.min(ih * 0.74, cw * (H / W)),
+      0,
+      0,
+      W,
+      H,
+    );
+    ctx.globalAlpha = 1;
+  }
   // soft shade along the side walls
   const side = ctx.createLinearGradient(0, 0, 10, 0);
   side.addColorStop(0, "rgba(6,40,52,0.28)");

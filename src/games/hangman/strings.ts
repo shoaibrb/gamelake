@@ -3,6 +3,9 @@ import type { Suggestion } from "./engine";
 
 export type HmStrings = {
   help: string;
+  coachTitle: string;
+  coach: string[];
+  ok: string;
   category: string;
   /** No category: a word a friend typed. */
   freeWord: string;
@@ -66,6 +69,13 @@ export type HmStrings = {
 export const hmStrings: Record<Locale, HmStrings> = {
   en: {
     help: "Guess the hidden word one letter at a time. Every miss adds a chalk stroke; when the little figure is finished, he tumbles into the lake. The category is your hint.",
+    coachTitle: "How to play Hangman",
+    coach: [
+      "A hidden word waits on the board, one slot per letter. The category above it is your hint.",
+      "Tap a letter (or type it). If it's in the word, it shows up in every spot it belongs.",
+      "A miss adds a stroke to the chalk drawing. Find the whole word before the figure is finished, or he goes for a swim!",
+    ],
+    ok: "Let's play!",
     category: "Category",
     freeWord: "A friend's word",
     misses: "Misses",
@@ -125,6 +135,13 @@ export const hmStrings: Record<Locale, HmStrings> = {
   },
   es: {
     help: "Adivina la palabra oculta letra a letra. Cada fallo añade un trazo de tiza; cuando el muñequito está completo, se cae al lago. La categoría es tu pista.",
+    coachTitle: "Cómo jugar al ahorcado",
+    coach: [
+      "En la pizarra hay una palabra oculta, con un hueco por letra. La categoría de arriba es tu pista.",
+      "Toca una letra (o escríbela). Si está en la palabra, aparece en todos los huecos donde va.",
+      "Cada fallo añade un trazo al dibujo de tiza. ¡Encuentra la palabra antes de que el muñeco esté completo o se dará un chapuzón!",
+    ],
+    ok: "¡A jugar!",
     category: "Categoría",
     freeWord: "La palabra de un amigo",
     misses: "Fallos",
@@ -184,6 +201,13 @@ export const hmStrings: Record<Locale, HmStrings> = {
   },
   pt: {
     help: "Adivinhe a palavra escondida letra por letra. Cada erro acrescenta um traço de giz; quando o bonequinho fica completo, ele cai no lago. A categoria é a sua dica.",
+    coachTitle: "Como jogar o Jogo da Forca",
+    coach: [
+      "Há uma palavra escondida no quadro, com um espaço para cada letra. A categoria acima é a sua dica.",
+      "Toque numa letra (ou digite). Se ela estiver na palavra, aparece em todos os lugares onde está.",
+      "Cada erro acrescenta um traço ao desenho de giz. Descubra a palavra antes de o boneco ficar completo, senão ele vai dar um mergulho!",
+    ],
+    ok: "Vamos jogar!",
     category: "Categoria",
     freeWord: "A palavra de um amigo",
     misses: "Erros",
@@ -243,6 +267,13 @@ export const hmStrings: Record<Locale, HmStrings> = {
   },
   tr: {
     help: "Gizli kelimeyi harf harf tahmin et. Her yanlış tahmin tebeşir çizimine bir çizgi ekler; küçük adam tamamlanınca göle düşer. Kategori senin ipucun.",
+    coachTitle: "Adam Asmaca nasıl oynanır",
+    coach: [
+      "Tahtada gizli bir kelime var, her harf için bir boşluk. Üstteki kategori senin ipucun.",
+      "Bir harfe dokun (ya da yaz). Harf kelimede varsa, bulunduğu her yerde görünür.",
+      "Her yanlış tahmin tebeşir çizimine bir çizgi ekler. Adam tamamlanmadan kelimeyi bul, yoksa göle düşer!",
+    ],
+    ok: "Hadi oynayalım!",
     category: "Kategori",
     freeWord: "Bir arkadaşın kelimesi",
     misses: "Hatalar",
@@ -302,6 +333,13 @@ export const hmStrings: Record<Locale, HmStrings> = {
   },
   fr: {
     help: "Devinez le mot caché lettre par lettre. Chaque erreur ajoute un trait de craie ; quand le petit bonhomme est complet, il tombe dans le lac. La catégorie est votre indice.",
+    coachTitle: "Comment jouer au pendu",
+    coach: [
+      "Un mot caché attend au tableau, une case par lettre. La catégorie au-dessus est votre indice.",
+      "Touchez une lettre (ou tapez-la). Si elle est dans le mot, elle apparaît partout où elle se trouve.",
+      "Chaque erreur ajoute un trait au dessin à la craie. Trouvez le mot avant que le bonhomme soit complet, sinon il fait plouf !",
+    ],
+    ok: "C'est parti !",
     category: "Catégorie",
     freeWord: "Le mot d'un ami",
     misses: "Erreurs",
@@ -361,6 +399,13 @@ export const hmStrings: Record<Locale, HmStrings> = {
   },
   de: {
     help: "Errate das versteckte Wort Buchstabe für Buchstabe. Jeder Fehler malt einen Kreidestrich dazu; ist das Männchen fertig, plumpst es in den See. Die Kategorie ist dein Tipp.",
+    coachTitle: "So spielst du Galgenmännchen",
+    coach: [
+      "Auf der Tafel wartet ein verstecktes Wort, ein Feld pro Buchstabe. Die Kategorie darüber ist dein Tipp.",
+      "Tippe einen Buchstaben an (oder schreib ihn). Steckt er im Wort, erscheint er an jeder Stelle, an die er gehört.",
+      "Jeder Fehler malt einen Strich an die Kreidezeichnung. Finde das Wort, bevor das Männchen fertig ist, sonst geht es baden!",
+    ],
+    ok: "Los geht's!",
     category: "Kategorie",
     freeWord: "Das Wort eines Freundes",
     misses: "Fehler",

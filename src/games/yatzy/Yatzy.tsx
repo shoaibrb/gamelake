@@ -1232,6 +1232,7 @@ export function Yatzy({ locale }: { locale: Locale }) {
       stageRef={stage}
       end={end}
       help={t.help}
+      coach={{ id: "yatzy", title: t.title, steps: t.coach }}
       lesson={online ? null : (hint?.text ?? null)}
       teach={!online ? { onClick: toggleTeach, on: teachOn } : null}
       below={online ? <OnlineBar table={table} locale={locale} colors={COLORS} /> : undefined}

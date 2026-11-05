@@ -17,7 +17,6 @@ import {
   type Level,
 } from "./engine";
 import { drawLogoContain } from "../shared/sponsorDraw";
-import { paintScene } from "../shared/scenes";
 
 const hash = (a: number, b: number) => {
   let h = (a * 374761393 + b * 668265263) | 0;
@@ -160,6 +159,7 @@ export function paintCourse(
   lv: Level,
   pw: number,
   ph: number,
+  bg: HTMLImageElement | null,
   logo?: HTMLImageElement | null,
 ): HTMLCanvasElement {
   const cv = document.createElement("canvas");
@@ -167,8 +167,20 @@ export function paintCourse(
   cv.height = ph;
   const ctx = cv.getContext("2d")!;
   const k = pw / COLS;
-  // water: calm, with a few faint rings
-  paintScene(ctx, pw, ph, "minigolf-water", { k: pw / 800 });
+  // water
+  if (bg?.complete && bg.naturalWidth) {
+    const sc = Math.max(pw / bg.naturalWidth, ph / bg.naturalHeight);
+    ctx.drawImage(
+      bg,
+      (pw - bg.naturalWidth * sc) / 2,
+      (ph - bg.naturalHeight * sc) / 2,
+      bg.naturalWidth * sc,
+      bg.naturalHeight * sc,
+    );
+  } else {
+    ctx.fillStyle = "#2fb3c4";
+    ctx.fillRect(0, 0, pw, ph);
+  }
   const g = ctx.createLinearGradient(0, 0, 0, ph);
   g.addColorStop(0, "rgba(6, 50, 66, 0.35)");
   g.addColorStop(1, "rgba(6, 40, 56, 0.5)");

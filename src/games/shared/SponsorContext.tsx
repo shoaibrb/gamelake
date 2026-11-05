@@ -17,23 +17,11 @@ function useSiteSponsor() {
 /** The sponsor's card-back picture for this game. */
 export const useSponsorBack = (): string | undefined => useSiteSponsor()?.back;
 
-/** The sponsor's logo for this game: picture, link, small text ("Presented by"…) and the end-card line. */
-export const useSponsorLogo = (): { src: string; url?: string; tag?: string; line?: string } | undefined => useSiteSponsor()?.logo;
+/** The sponsor's backdrop picture for this game (replaces the painted lake behind the board). */
+export const useSponsorBackdrop = (): string | undefined => useSiteSponsor()?.bg;
 
-/** The "Presented by" chip for the game's top bar: logo, link and small text (undefined when it's off). */
-export const useSponsorChipData = (): { src: string; url?: string; tag?: string } | undefined => useSiteSponsor()?.chip;
-
-/**
- * The sponsor's branded table: the board's base colour (`from`) and a second colour for its gradient (`to`,
- * the same as `from` when only one is set). Null when the game has none (keep the normal board).
- */
-export const useSponsorTable = (): { from: string; to: string } | null => useSiteSponsor()?.table ?? null;
-
-/**
- * The sponsor's accent colour for this game and the text colour to put on it (#10202a or #ffffff, whichever
- * contrasts better). Null when the game has none (keep the normal accent).
- */
-export const useSponsorAccent = (): { accent: string; onAccent: string } | null => useSiteSponsor()?.accent ?? null;
+/** The sponsor's logo for this game: picture, link and small text ("Presented by"…). */
+export const useSponsorLogo = (): { src: string; url?: string; tag?: string } | undefined => useSiteSponsor()?.logo;
 
 const logoImages = new Map<string, Promise<HTMLImageElement | null>>();
 function loadLogo(src: string): Promise<HTMLImageElement | null> {

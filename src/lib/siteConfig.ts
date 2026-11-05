@@ -5,15 +5,10 @@ import { useEffect, useState } from "react";
 /** Sponsor settings from /api/config (cached a minute at the edge); see server/sponsors.ts. */
 export type GameSponsor = {
   back?: string;
+  bg?: string;
   button?: { label: string; url: string; tag?: string };
-  /** Logo picture, with the sponsor's link and small text when the button has them, and the end-card line. */
-  logo?: { src: string; url?: string; tag?: string; line?: string };
-  /** "Presented by" chip for the game's top bar (same picture, link and small text as the logo). */
-  chip?: { src: string; url?: string; tag?: string };
-  /** Branded table: the board's base colour and a second colour for its gradient. */
-  table?: { from: string; to: string };
-  /** Accent colour, with the text colour that reads best on it. */
-  accent?: { accent: string; onAccent: string };
+  /** Logo picture, with the sponsor's link and small text when the button has them. */
+  logo?: { src: string; url?: string; tag?: string };
 };
 /** `dates`: days ("YYYY-MM-DD", the player's local date) on which this picture is the Daily Jigsaw. */
 export type SponsorJigsawPic = { id: string; title: string; url: string; src: string; dates?: string[] };

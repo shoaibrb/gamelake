@@ -16,7 +16,6 @@ import { snakeTeach } from "./strings";
 import { coach, type Coach } from "./teach";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { drawLogoBadge } from "../shared/sponsorDraw";
-import { sceneCanvas } from "../shared/scenes";
 
 type Mode = "easy" | "medium" | "hard";
 type P = { x: number; y: number };
@@ -71,8 +70,7 @@ export function Snake({ locale }: { locale: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  // the water field, painted once per size
-  const bg = useRef<HTMLCanvasElement | null>(null);
+  const bg = useRef<HTMLImageElement | null>(null);
   // game state lives in refs so the RAF loop never waits on React
   const g = useRef({
     snake: [] as P[],
@@ -206,6 +204,9 @@ export function Snake({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     setProfile(loadProfile());
+    const img = new Image();
+    img.src = "/scenes/snake-water.webp";
+    bg.current = img;
     reset("easy");
   }, [reset]);
 
@@ -388,9 +389,11 @@ export function Snake({ locale }: { locale: Locale }) {
       }
 
       // water playfield
-      if (!bg.current || bg.current.width !== cv.width)
-        bg.current = sceneCanvas("snake-field", W, W, dpr, { marks: false });
-      ctx.drawImage(bg.current, 0, 0, W, W);
+      if (bg.current?.complete && bg.current.naturalWidth) ctx.drawImage(bg.current, 0, 0, W, W);
+      else {
+        ctx.fillStyle = "#3fc4cf";
+        ctx.fillRect(0, 0, W, W);
+      }
       // faint grid of ripples
       ctx.strokeStyle = "rgba(255,255,255,0.06)";
       ctx.lineWidth = 1;

@@ -736,6 +736,12 @@ export function BlockPuzzle({ locale }: { locale: Locale }) {
       progress={Math.min(100, Math.round((state.score / target) * 100))}
       end={end}
       help={t.help}
+      coach={{
+        id: "blockpuzzle",
+        title: t.coachTitle,
+        steps: t.coach,
+        ok: t.ok,
+      }}
       lesson={lesson?.text ?? null}
       teach={{ onClick: useTeach, disabled: over || stuck }}
       overlay={

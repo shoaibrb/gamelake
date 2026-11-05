@@ -5,7 +5,6 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
-import { ACCENT_BASE, ACCENT_MIN, LOOK_LINE_MAX, cleanHex, cleanLook, contrast, onAccentFor, type SponsorLook } from "@/lib/sponsorLook";
 import s from "./admin.module.css";
 
 
@@ -98,7 +97,7 @@ const TAB_INFO: Record<Tab, [string, string]> = {
   overview: ["Analytics", "Visitors, players and games played, with countries and devices. Numbers you can show sponsors."],
   players: ["Players", "Find a player, rename, ban or delete."],
   scores: ["Scores", "Recent and top scores; remove ones that look wrong."],
-  sponsors: ["Sponsors", "Sponsor buttons, logos, chips, table colours, card backs and jigsaw puzzles, per game."],
+  sponsors: ["Sponsors", "Sponsor buttons, backdrops, card backs and jigsaw puzzles, per game."],
   ads: ["Ads", "AdSense switch, publisher ID and placements."],
   developers: ["Developers", "Game submissions and the sites that embed our games."],
   team: ["Team", "Who can use this portal, and what each person may do."],
@@ -110,7 +109,7 @@ const PERM_INFO: Record<string, [string, string]> = {
   scores: ["Scores", "See and delete scores"],
   developers: ["Developers", "Game submissions and embed sites"],
   ads: ["Ads", "AdSense settings and placements"],
-  sponsors: ["Sponsors", "Sponsor buttons, logos, looks and card backs on games"],
+  sponsors: ["Sponsors", "Card backs and sponsor buttons on games"],
   staff: ["Team", "Add, change and remove admins and moderators"],
 };
 
@@ -1305,16 +1304,14 @@ function TeamRow({ m, all, mine, you, open, onOpen, onSaved }: { m: TeamMember; 
   );
 }
 
-/* ---------------- Sponsors: buttons, logos, looks, card backs ---------------- */
+/* ---------------- Sponsors: card backs and buttons ---------------- */
 
 type SponsorJigsawRow = { id: string; title: string; url: string; on: boolean; v: number; dates?: string[] };
 type SponsorState = {
   buttons: Record<string, { on: boolean; label: string; url: string; tag?: string }>;
   backs: Record<string, number>;
-  /** Old backdrop pictures (no longer shown): only listed so they can be deleted. */
-  bgs?: Record<string, number>;
+  bgs: Record<string, number>;
   logos?: Record<string, number>;
-  looks?: Record<string, SponsorLook>;
   jigsaw: SponsorJigsawRow[];
 };
 /** Where each game shows the sponsor logo besides the end card (shown in the editor so admins know what it does). */
@@ -1360,9 +1357,6 @@ const SPONSOR_ERRORS: Record<string, string> = {
   need_title: "Give the picture a caption (the sponsor's name works).",
   too_many: "That's the limit of 40 sponsor puzzles. Remove one first.",
   bad_dates: "Use dates like 2026-12-25 (up to 120).",
-  bad_color: "Colours are hex codes like #1f6f8b.",
-  need_table_base: "The table's second colour needs a base colour too.",
-  low_contrast: `The accent needs at least ${ACCENT_MIN}:1 contrast against the dark card colour (${ACCENT_BASE}), or buttons and highlights in it get hard to see. Pick a lighter or brighter colour.`,
 };
 const sponsorError = (x: unknown) => (x instanceof ApiError && SPONSOR_ERRORS[x.code]) || "Couldn't save.";
 
@@ -1430,8 +1424,7 @@ function SponsorsPanel() {
     <div className={s.card}>
       <h3>Sponsors per game</h3>
       <p className={s.muted}>
-        Per game: a sponsor button under the game; a logo (on the end card of every game with an optional short line and a Visit link, plus a spot in the game itself on many); a
-        &quot;Presented by&quot; chip with the logo in the game&apos;s top bar; a branded table (the board&apos;s colours); an accent colour for the game&apos;s buttons and highlights; and for card
+        Per game: a sponsor button under the game, a logo (on the end card of every game, plus a spot in the game itself on many), a backdrop picture behind the board, and for card
         games and Dominoes a sponsor picture on the card or tile backs. Shown on gamelake.com only (games embedded on other sites keep the normal look). Changes reach players within a
         minute.
       </p>
@@ -1441,7 +1434,6 @@ function SponsorsPanel() {
       <ul className={s.teamList}>
         {list.map((g) => {
           const b = v.buttons[g.id];
-          const look = v.looks?.[g.id];
           const isCards = g.category === "cards" || g.id === "dominoes";
           return (
             <li key={g.id} className={s.teamRow}>
@@ -1449,8 +1441,7 @@ function SponsorsPanel() {
                 <span>
                   <b>{g.name.en}</b>{" "}
                   {b?.on && <span className={s.roleTag}>Button on</span>} {v.logos?.[g.id] ? <span className={s.roleTag}>Logo</span> : null}{" "}
-                  {look?.chip && v.logos?.[g.id] ? <span className={s.roleTag}>Chip</span> : null} {look?.from ? <span className={s.roleTag}>Table</span> : null}{" "}
-                  {look?.accent ? <span className={s.roleTag}>Accent</span> : null} {look?.line ? <span className={s.roleTag}>End line</span> : null}{" "}
+                  {v.bgs[g.id] ? <span className={s.roleTag}>Backdrop</span> : null}{" "}
                   {isCards && v.backs[g.id] ? <span className={s.roleTag}>{g.id === "dominoes" ? "Tile back" : "Card back"}</span> : null}
                 </span>
                 <button type="button" className={s.btnGhost} onClick={() => setOpen(open === g.id ? null : g.id)}>
@@ -1535,7 +1526,7 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
       </form>
       <PicturePart
         title="Logo"
-        hint={`Shown on the end card of this game ("${tag || "Presented by"}" above it, then the end-card line and a Visit link to the button's link)${LOGO_SPOTS[gameId] ? `, ${LOGO_SPOTS[gameId]}` : ""}, and in the "Presented by" chip when that's on. A PNG or WebP with a transparent background works best; it keeps its shape.`}
+        hint={`Shown on the end card of this game ("${tag || "Presented by"}" above it, linked to the button's link)${LOGO_SPOTS[gameId] ? `, and ${LOGO_SPOTS[gameId]}` : ""}. A PNG or WebP with a transparent background works best; it keeps its shape.`}
         w={512}
         h={512}
         logo
@@ -1543,8 +1534,15 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
         path={`admin/sponsors/${gameId}/logo`}
         onSaved={onSaved}
       />
-      <LookPart gameId={gameId} tag={tag} hasLogo={!!v.logos?.[gameId]} v={v} onSaved={onSaved} />
-      {v.bgs?.[gameId] ? <OldBackdrop gameId={gameId} onSaved={onSaved} /> : null}
+      <PicturePart
+        title="Backdrop behind the board"
+        hint="Replaces the painted lake behind the game (players with the Classic look switched on keep it plain). A wide picture works best; the middle is mostly covered by the board, so keep logos near the edges."
+        w={1600}
+        h={1000}
+        current={v.bgs[gameId] ? `/api/sponsor-art/bg:${gameId}?v=${v.bgs[gameId]}` : null}
+        path={`admin/sponsors/${gameId}/bg`}
+        onSaved={onSaved}
+      />
       {cards && (
         <div className={s.teamEdit}>
           <b>{tile ? "Tile back" : "Card back"}</b>
@@ -1587,137 +1585,7 @@ function SponsorEditor({ gameId, cards, v, onSaved }: { gameId: string; cards: b
   );
 }
 
-/** One colour of a sponsor look: a picker plus its hex code; empty means not used. */
-function ColorField({ label, hint, value, fallback, onChange }: { label: string; hint: string; value: string; fallback: string; onChange: (v: string) => void }) {
-  return (
-    <div className={s.field}>
-      <span>{label}</span>
-      <div className={s.colorRow}>
-        <input type="color" value={cleanHex(value) ?? fallback} onChange={(e) => onChange(e.target.value)} aria-label={`${label}: pick a colour`} />
-        <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="not used" aria-label={`${label}: hex code`} maxLength={7} spellCheck={false} />
-        {value ? (
-          <button type="button" className={s.btnGhost} onClick={() => onChange("")}>
-            Clear
-          </button>
-        ) : null}
-      </div>
-      <small className={s.muted}>{hint}</small>
-    </div>
-  );
-}
-
-/** A game sponsor's look: "Presented by" chip, branded table colours, accent colour and the end-card line. */
-function LookPart({ gameId, tag, hasLogo, v, onSaved }: { gameId: string; tag: string; hasLogo: boolean; v: SponsorState; onSaved: (v: SponsorState) => void }) {
-  const cur = v.looks?.[gameId] ?? {};
-  const [chip, setChip] = useState(!!cur.chip);
-  const [from, setFrom] = useState(cur.from ?? "");
-  const [to, setTo] = useState(cur.to ?? "");
-  const [accent, setAccent] = useState(cur.accent ?? "");
-  const [line, setLine] = useState(cur.line ?? "");
-  const [msg, setMsg] = useState("");
-  const check = cleanLook({ chip, from, to, accent, line });
-  const acc = cleanHex(accent);
-  const ratio = acc ? contrast(acc, ACCENT_BASE) : null;
-  const tableFrom = cleanHex(from);
-  const save = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!check.ok) {
-      setMsg(SPONSOR_ERRORS[check.error]);
-      return;
-    }
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/look`, { method: "PUT", body: check.look }));
-      setMsg("Saved.");
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <form onSubmit={save} className={s.teamEdit}>
-      <b>Look</b>
-      <label className={s.master}>
-        <input type="checkbox" checked={chip} onChange={(e) => setChip(e.target.checked)} />
-        <span>
-          <b>Show a &quot;Presented by&quot; chip in the game&apos;s top bar</b>
-          <small>
-            {`A small chip with "${tag || "Presented by"}" (in the page's language when the button's small text is empty) and the logo, linked to the button's link.`}
-            {hasLogo ? "" : " Needs a logo: upload one above, or the chip stays hidden."}
-          </small>
-        </span>
-      </label>
-      <ColorField
-        label="Table colour"
-        hint="The board's base colour, in place of the usual table or water. Pick a calm, dark-to-mid colour so pieces and text stay easy to see."
-        value={from}
-        fallback="#1f4f5c"
-        onChange={setFrom}
-      />
-      <ColorField
-        label="Second table colour (optional)"
-        hint="The board fades from the table colour into this one. Left empty, the table is one flat colour."
-        value={to}
-        fallback={tableFrom ?? "#16303b"}
-        onChange={setTo}
-      />
-      {tableFrom && (
-        <div className={s.lookPreview} style={{ background: `linear-gradient(135deg, ${tableFrom}, ${cleanHex(to) ?? tableFrom})` }} aria-hidden="true" />
-      )}
-      <ColorField
-        label="Accent colour"
-        hint={`For the game's buttons and highlights. Needs at least ${ACCENT_MIN}:1 contrast against the dark card colour (${ACCENT_BASE}); text on it is dark or white, whichever reads better.`}
-        value={accent}
-        fallback="#f2b86b"
-        onChange={setAccent}
-      />
-      {acc && ratio !== null && (
-        <p className={ratio >= ACCENT_MIN ? s.muted : s.lookWarn}>
-          <span className={s.accentSample} style={{ background: acc, color: onAccentFor(acc) }}>
-            Play
-          </span>{" "}
-          Contrast {ratio.toFixed(1)}:1 against {ACCENT_BASE}.{" "}
-          {ratio >= ACCENT_MIN ? "Fine." : `Too low: it needs at least ${ACCENT_MIN}:1, or it gets lost on the dark cards. Pick a lighter or brighter colour.`}
-        </p>
-      )}
-      <label className={s.field}>
-        End-card line (up to {LOOK_LINE_MAX} characters, optional)
-        <input value={line} maxLength={LOOK_LINE_MAX} onChange={(e) => setLine(e.target.value)} placeholder="Fresh coffee, every morning" />
-        <small className={s.muted}>Shown as typed, in every language, under the logo on the end card, above a Visit link to the button&apos;s link. Needs a logo.</small>
-      </label>
-      <div className={s.actions}>
-        <button type="submit" className={s.btn} disabled={!check.ok}>
-          Save look
-        </button>
-      </div>
-      {!check.ok && check.error !== "low_contrast" && <p className={s.lookWarn}>{SPONSOR_ERRORS[check.error]}</p>}
-      {msg && <p className={s.msg}>{msg}</p>}
-    </form>
-  );
-}
-
-/** An old backdrop picture (no longer offered or shown): only a way to delete it. */
-function OldBackdrop({ gameId, onSaved }: { gameId: string; onSaved: (v: SponsorState) => void }) {
-  const [msg, setMsg] = useState("");
-  const remove = async () => {
-    try {
-      onSaved(await api<SponsorState>(`admin/sponsors/${gameId}/bg`, { method: "DELETE" }));
-    } catch (x) {
-      setMsg(sponsorError(x));
-    }
-  };
-  return (
-    <div className={s.teamEdit}>
-      <small className={s.muted}>This game still has an old backdrop picture stored. Backdrops are no longer shown to players; you can delete it.</small>
-      <div className={s.actions}>
-        <button type="button" className={s.btnDanger} onClick={remove}>
-          Delete old backdrop
-        </button>
-      </div>
-      {msg && <p className={s.msg}>{msg}</p>}
-    </div>
-  );
-}
-
-/** Upload / replace / remove one sponsor picture (logo). */
+/** Upload / replace / remove one sponsor picture (backdrop). */
 function PicturePart({
   title,
   hint,
