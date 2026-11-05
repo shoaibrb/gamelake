@@ -1,6 +1,7 @@
 /* GameLake service worker: makes the site installable and keeps visited pages
    playable offline.
    - Pages (navigations): network first, falling back to the last copy.
+   - Pictures and fonts with fixed names (logo, covers, Hops): network first, the cached copy for offline.
    - Built files under /_next/static: cache first. They are content-hashed and
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
@@ -39,7 +40,23 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
 
-  const isAsset = url.pathname.startsWith("/_next/static/") || /\.(png|webp|svg|woff2?)$/.test(url.pathname);
+  // Pictures and fonts outside /_next/static keep their names when they change (the logo, covers, Hops),
+  // so they come from the network (a quick "not modified" when unchanged) and the cache is only the offline copy.
+  if (!url.pathname.startsWith("/_next/static/") && /\.(png|webp|svg|woff2?)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req, { cache: "no-cache" })
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(ASSETS).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((hit) => hit || Response.error())),
+    );
+    return;
+  }
+  const isAsset = url.pathname.startsWith("/_next/static/");
   if (isAsset) {
     e.respondWith(
       caches.match(req).then(
