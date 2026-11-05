@@ -757,7 +757,33 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       title: "Mühle online spielen: kostenlos",
       description: "Mühle kostenlos online spielen: Mühlen bauen, Steine nehmen und Hops in drei Stufen einsperren, oder mit Freunden am Handy oder online. Ohne Download.",
     },
+  },  truco: {
+    en: {
+      title: "Truco: Play the Argentine Card Game Free Online",
+      description: "Play Truco free online: Spanish deck, Envido and Truco calls, bluff Hops at three levels or play a friend online. Learn as you play. No download.",
+    },
+    es: {
+      title: "Truco online gratis: juego de cartas argentino",
+      description: "Juega al truco gratis: baraja española, envido y truco, farolea contra Hops en tres niveles o juega con un amigo online. Sin descargas.",
+    },
+    pt: {
+      title: "Truco online grátis: jogo de cartas argentino",
+      description: "Jogue truco grátis: baralho espanhol, envido e truco, blefe contra o Hops em três níveis ou jogue com um amigo online. Sem download.",
+    },
+    tr: {
+      title: "Truco oyna: ücretsiz online kart oyunu",
+      description: "Truco'yu ücretsiz oyna: İspanyol destesi, envido ve truco çağrıları; Hops'a üç seviyede blöf yap ya da bir arkadaşınla online oyna.",
+    },
+    fr: {
+      title: "Truco en ligne gratuit : le jeu de cartes argentin",
+      description: "Joue au truco gratuitement : jeu espagnol, envido et truco, bluffe Hops en trois niveaux ou défie un ami en ligne. Sans téléchargement.",
+    },
+    de: {
+      title: "Truco online spielen: kostenlos",
+      description: "Truco kostenlos spielen: spanisches Blatt, Envido- und Truco-Ansagen, bluffe Hops in drei Stufen oder spiel online mit Freunden.",
+    },
   },
+
   yatzy: {
     en: {
       title: "Yatzy: Play the Dice Game Free Online",

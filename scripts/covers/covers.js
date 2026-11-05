@@ -2303,6 +2303,57 @@ function morris() {
   return o + `</g>`;
 }
 
+/* Truco: Spanish cards (swords, clubs, coins, cups) drawn in the lake style. */
+const SP_SUIT = {
+  0: (x, y, k) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)}) translate(-12 -12)"><path d="M12 1.5l1.9 3.6v11.4h-3.8V5.1z" fill="#D9ECF2" stroke="#2C6F8A" stroke-width="1.1" stroke-linejoin="round"/><rect x="6.5" y="16.4" width="11" height="2.4" rx="1.2" fill="#2C6F8A"/><rect x="10.8" y="18.8" width="2.4" height="3.8" rx="1" fill="#8A5A2B"/></g>`,
+  1: (x, y, k) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)}) translate(-12 -12)"><path d="M9 22.5l1.5-13.2c.2-2.1 1-4.9 3.2-6.1 1.7-1 3.6.4 3.1 2.3-.6 2.1-2.3 2.7-3 4.6L12.6 22.5z" fill="#C98A4B" stroke="#7A4A1E" stroke-width="1.1" stroke-linejoin="round"/><circle cx="14" cy="9.8" r="1" fill="#7A4A1E"/><circle cx="13" cy="14.4" r=".9" fill="#7A4A1E"/></g>`,
+  2: (x, y, k) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)}) translate(-12 -12)"><circle cx="12" cy="12" r="9" fill="#FFC93C" stroke="#B07A10" stroke-width="1.3"/><circle cx="12" cy="12" r="4.9" fill="none" stroke="#B07A10" stroke-width="1.1"/><circle cx="12" cy="12" r="1.5" fill="#B07A10"/><path d="M7 8 Q9 5.5 12 5.2" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>`,
+  3: (x, y, k) => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)}) translate(-12 -12)"><path d="M5 3.5h14c0 5.4-2.6 8.8-7 9.3C7.6 12.3 5 8.9 5 3.5z" fill="#E35D4F" stroke="#8F2A20" stroke-width="1.1" stroke-linejoin="round"/><rect x="10.7" y="12.8" width="2.6" height="5.4" fill="#D7A33A"/><rect x="7.2" y="18.2" width="9.6" height="2.6" rx="1.3" fill="#D7A33A" stroke="#8A6416" stroke-width=".8"/></g>`,
+};
+const SP_INK = ["#2C6F8A", "#7A4A1E", "#9A6A00", "#B23A2E"];
+/** A Spanish card at (x, y) top-left, w wide, rotated by r degrees around its centre. */
+function spCard(x, y, w, n, suit, r = 0, extra = "") {
+  const h = w * 1.46, cx = x + w / 2, cy = y + h / 2, id = U("sc");
+  return ssh(cx + 4, y + h + 6, w * 0.55, 8, 0.45, 6) +
+    `<g transform="rotate(${r} ${f(cx)} ${f(cy)})"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EFE5CF"/></linearGradient></defs>` +
+    `<rect x="${f(x)}" y="${f(y + 4)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.12)}" fill="#C9B994"/>` +
+    `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.12)}" fill="url(#${id})"/>` +
+    `<rect x="${f(x + w * 0.07)}" y="${f(y + w * 0.07)}" width="${f(w * 0.86)}" height="${f(h - w * 0.14)}" rx="${f(w * 0.08)}" fill="none" stroke="${SP_INK[suit]}" stroke-opacity=".25" stroke-width="1.5"/>` +
+    `<text x="${f(x + w * 0.16)}" y="${f(y + w * 0.3)}" font-family="Bric" font-weight="800" font-size="${f(w * 0.24)}" fill="${SP_INK[suit]}">${n}</text>` +
+    `<text x="${f(x + w * 0.84)}" y="${f(y + h - w * 0.12)}" text-anchor="end" font-family="Bric" font-weight="800" font-size="${f(w * 0.24)}" fill="${SP_INK[suit]}" transform="rotate(180 ${f(x + w * 0.74)} ${f(y + h - w * 0.2)})">${n}</text>` +
+    SP_SUIT[suit](cx, cy, w / 30) + extra + `</g>`;
+}
+function trucoTable() {
+  return felt(`<rect x="22" y="40" width="356" height="330" rx="40"/>`, { light: "#2E9A6E", mid: "#1D7553", dark: "#0E4A35", spotY: 35 });
+}
+/** A: the winning fan, the three best cards of the deck, with the 1 of swords glowing in the middle. */
+function truco() {
+  let o = ssh(200, 360, 170, 14, 0.5, 8) + trucoTable() + spot(200, 170, 190, 130, 0.14);
+  o += glowAt(200, 190, 120, LIME, 0.28, 18);
+  o += spCard(92, 132, 96, 7, 2, -16) + spCard(212, 132, 96, 1, 1, 16) + spCard(152, 98, 104, 1, 0, 0);
+  o += sparkle(150, 96, 10) + sparkle(266, 110, 7) + sparkle(304, 236, 6, "#FFF6C8", 0.8);
+  return o;
+}
+/** B: the envido: 7 and 6 of coins side by side, a third card face down, a glowing "33" chip. */
+function trucoB() {
+  let o = ssh(200, 360, 170, 14, 0.5, 8) + trucoTable() + spot(200, 180, 190, 130, 0.14);
+  const back = (x, y, r) => `<g transform="rotate(${r} ${x + 44} ${y + 64})">${ssh(x + 48, y + 136, 46, 8, 0.4, 6)}<rect x="${x}" y="${y}" width="88" height="128" rx="11" fill="#136763"/><rect x="${x + 6}" y="${y + 6}" width="76" height="116" rx="8" fill="#1F8A84" stroke="#fff" stroke-opacity=".2" stroke-width="2"/></g>`;
+  o += back(262, 150, 14);
+  o += spCard(66, 128, 94, 7, 2, -8) + spCard(160, 120, 94, 6, 2, 6);
+  o += glowAt(276, 108, 60, LIME, 0.4, 14) + `<circle cx="276" cy="108" r="38" fill="${LIME}"/><text x="276" y="122" text-anchor="middle" font-family="Bric" font-weight="800" font-size="40" fill="#10252E">33</text>`;
+  o += sparkle(236, 74, 8) + sparkle(318, 140, 6);
+  return o;
+}
+/** C: the showdown: two played cards crossing, the 1 of swords beating the 3 of cups. */
+function trucoC() {
+  let o = ssh(200, 360, 170, 14, 0.5, 8) + trucoTable() + spot(200, 190, 190, 130, 0.14);
+  o += spCard(176, 132, 98, 3, 3, 18);
+  o += glowAt(170, 200, 100, LIME, 0.3, 16);
+  o += spCard(104, 110, 106, 1, 0, -12);
+  o += sparkle(96, 102, 9) + sparkle(300, 250, 7) + sparkle(290, 104, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2337,7 +2388,10 @@ const COVERS = {
   memory,
   shutthebox,
   morris,
+  truco,
 };
+// other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
+void trucoB, void trucoC;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");

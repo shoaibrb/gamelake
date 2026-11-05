@@ -55,7 +55,8 @@ export type GameArt =
   | "memory"
   | "pinochle"
   | "shutthebox"
-  | "morris";
+  | "morris"
+  | "truco";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -95,6 +96,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pinochle",
   "shutthebox",
   "morris",
+  "truco",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -1037,6 +1039,22 @@ export const games: Game[] = [
       de: "Reizen, melden und Punkte stechen mit Shelly gegen Hops und Pip.",
     },
   },
+  {
+    id: "truco",
+    art: "truco",
+    category: "cards",
+    name: { en: "Truco", es: "Truco", pt: "Truco", tr: "Truco", fr: "Truco", de: "Truco" },
+    slug: { en: "truco", es: "truco", pt: "truco", tr: "truco", fr: "truco", de: "truco" },
+    blurb: {
+      en: "Call Truco, sing Envido and bluff Hops out of the hand.",
+      es: "Canta truco y envido, y hazle un farol a Hops.",
+      pt: "Peça truco, cante envido e blefe contra o Hops.",
+      tr: "Truco çağır, envido söyle, Hops'a blöf yap.",
+      fr: "Annonce le truco, chante l'envido et bluffe Hops.",
+      de: "Sag Truco an, singe Envido und bluffe Hops aus.",
+    },
+  },
+
 ];
 
 /** Path segment for game pages in each language. */

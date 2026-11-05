@@ -52,6 +52,7 @@ import { Pyramid } from "@/games/pyramid/Pyramid";
 import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
 import { DotsAndBoxes } from "@/games/dotsandboxes/DotsAndBoxes";
 import { Morris } from "@/games/morris/Morris";
+import { Truco } from "@/games/truco/Truco";
 import { WordLadder } from "@/games/wordladder/WordLadder";
 import { Hangman } from "@/games/hangman/Hangman";
 import { Memory } from "@/games/memory/Memory";
@@ -196,6 +197,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Yatzy locale={locale} />
       ) : game.id === "morris" ? (
         <Morris locale={locale} />
+      ) : game.id === "truco" ? (
+        <Truco locale={locale} />
       ) : game.id === "dotsandboxes" ? (
         <DotsAndBoxes locale={locale} />
       ) : game.id === "cribbage" ? (

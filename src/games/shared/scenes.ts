@@ -390,7 +390,17 @@ export const SCENES: Record<string, Scene> = {
       ["rings", 4, 4, 150, 0],
       ["rings", 96, 96, 150, 0, 0.045],
     ],
+  },  truco: {
+    c: ["#1f4a3c", "#16362c", "#0f261f"],
+    tex: "weave",
+    rim: ["#24170e", 10],
+    marks: [
+      // a coin of the oros suit in two far corners
+      ["rings", 4, 5, 110, 0, 0.05],
+      ["rings", 96, 95, 110, 0, 0.05],
+    ],
   },
+
   cribbage: {
     c: ["#4a3626", "#33251a", "#241a12"],
     tex: "grain",

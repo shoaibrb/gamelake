@@ -426,7 +426,15 @@ const QUICK: Record<string, Quick> = {
     tr: ["9 taşını noktalara yerleştir, sonra çizgiler boyunca kaydır.", "Bir çizgide üç taş üçleme yapar: rakibin bir taşına dokunup al.", "Rakibi iki taşla ya da hamlesiz bırakan kazanır."],
     fr: ["Posez vos 9 pions sur les points, puis faites-les glisser le long des lignes.", "Trois alignés font un moulin : touchez un pion adverse pour le prendre.", "Gagnez en laissant l'autre avec deux pions ou sans coup possible."],
     de: ["Setz deine 9 Steine auf die Punkte, dann zieh sie entlang der Linien.", "Drei in einer Reihe sind eine Mühle: Tippe einen gegnerischen Stein an, um ihn zu nehmen.", "Du gewinnst, wenn der andere nur zwei Steine oder keinen Zug mehr hat."],
+  },  truco: {
+    en: ["Win two of three tricks: the 1 of swords beats every card, then the 1 of clubs and the 7s of swords and coins.", "Call Envido in the first trick for points on your two best cards of a suit.", "Call Truco to make the hand worth more. They say Quiero, No quiero or raise."],
+    es: ["Gana dos de tres bazas: el ancho de espadas gana a todo, luego el de bastos y los sietes de espadas y de oros.", "Canta envido en la primera baza por tus dos mejores cartas de un palo.", "Canta truco para que la mano valga más. Responden quiero, no quiero o suben."],
+    pt: ["Ganhe duas de três rodadas: o ás de espadas vence tudo, depois o ás de paus e os setes de espadas e de ouros.", "Peça envido na primeira rodada pelas duas melhores cartas de um naipe.", "Peça truco para a mão valer mais. Respondem quero, não quero ou sobem."],
+    tr: ["Üç elden ikisini al: kılıç ası her kartı yener, sonra sopa ası, kılıç 7 ve altın 7 gelir.", "İlk elde aynı türden en iyi iki kartın için envido çağır.", "Elin değerini artırmak için truco çağır. Rakip kabul, ret ya da yükseltme der."],
+    fr: ["Gagne deux plis sur trois : l'as d'épées bat tout, puis l'as de bâtons et les 7 d'épées et de deniers.", "Annonce l'envido au premier pli pour tes deux meilleures cartes d'une couleur.", "Annonce le truco pour que la main vaille plus. On répond quiero, no quiero ou on relance."],
+    de: ["Hol zwei von drei Stichen: das Schwerter-Ass schlägt alles, dann das Stäbe-Ass und die 7er in Schwertern und Münzen.", "Sag im ersten Stich Envido an, für deine zwei besten Karten einer Farbe.", "Sag Truco an, damit die Hand mehr zählt. Antwort: Quiero, No quiero oder erhöhen."],
   },
+
   yatzy: {
     en: ["Roll five dice up to three times a turn.", "Tap dice to keep them between rolls.", "Tap a box on your sheet to score the roll."],
     es: ["Tira cinco dados hasta tres veces por turno.", "Toca dados para guardarlos entre tiradas.", "Toca una casilla de tu hoja para anotar la tirada."],

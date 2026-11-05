@@ -1216,7 +1216,32 @@ const tr: GuideSet = {
         ["Oyun berabere bitebilir mi?", "Evet. Üç kez tekrar eden bir pozisyon ya da üçlemesiz art arda 50 hamle berabere sayılır."],
         ["Arkadaşımla oynayabilir miyim?", "Evet. Aynı telefonda ya da bilgisayarda oynamak için 2 oyuncu'yu, bağlantı göndermek için Online'ı seç."],
       ],
+    },    truco: {
+      intro:
+        "Arjantin ve Uruguay'ın blöf kart oyunu Truco'yu ücretsiz online oyna. Her elde İspanyol destesinden üç kart alırsın: üç elden ikisini al, aynı türden en iyi iki kartın için envido çağır ve elin değerini artırmak için truco çağır. Hops'a karşı Kolay, Orta ya da Zor seviyede ya da bir arkadaşınla online oyna.",
+      howTo: [
+        "Truco 40 kartlık İspanyol destesiyle oynanır: kılıç, sopa, altın ve kupa; 1'den 7'ye ve 10'dan 12'ye. Herkes üç kart alır.",
+        "Kartların özel bir sırası var. Yüksekten düşüğe: kılıç ası, sopa ası, kılıç 7, altın 7, tüm 3'ler, tüm 2'ler, altın ve kupa asları, 12'ler, 11'ler, 10'lar, diğer 7'ler, 6'lar, 5'ler ve 4'ler.",
+        "Her elde birer kart oynanır, yüksek olan alır. Üç elden ikisini alan eli kazanır. Eşit güçteki kartlar berabere kalır ve sonraki el belirler.",
+        "İlk elde, kartını oynamadan önce envido çağırabilirsin: yüksek envido kazanır. Envidon 20 artı aynı türden en iyi iki kartındır (10, 11 ve 12 sıfır sayılır); aynı türden iki kartın yoksa en yüksek kartındır.",
+        "Sıran geldiğinde truco çağırabilirsin: el artık 2 puan. Rakip kabul eder, reddeder (1 puan alırsın ve el biter) ya da retruco'ya (3) yükseltir; sen de vale cuatro'ya (4) çıkabilirsin. 15'e ya da 30'a ilk ulaşan kazanır.",
+      ],
+      tips: [
+        "Kartlar gelir gelmez envidonu say: 27 ve üstü çağırmaya değer, 30 ve üstü güçlüdür.",
+        "Envido önce gelir: ilk elde truco çağrılırsa yine envido ile yanıt verebilirsin, truco bekler.",
+        "İlk ele orta bir kartla başla. En iyi kartını ikinci ele saklamak çoğu zaman eli kazandırır.",
+        "Ret, sadece çağrıdan önceki değeri kaybettirir: kartların zayıfsa büyük bir yükseltmeyi reddet.",
+        "Takıldın mı? Öğret'e dokun: Hops senin için bir kart ya da çağrı seçer ve nedenini anlatır.",
+      ],
+      faq: [
+        ["Truco'da en yüksek kart hangisi?", "Kılıç ası, ardından sopa ası, kılıç 7 ve altın 7. Sonra tüm 3'ler ve tüm 2'ler gelir."],
+        ["Envido nasıl sayılır?", "Aynı türden iki kart 20 artı numaralarıdır; 10, 11 ve 12 sıfır sayılır, yani en yüksek 33'tür (bir türün 7 ve 6'sı). Aynı türden iki kartın yoksa envidon en yüksek tek kartındır."],
+        ["Bir el berabere biterse ne olur?", "İlk el berabere biterse ikinci el sonucu belirler. İlkini alıp ikincide berabere kalırsan el senindir. Hepsi berabereyse eli başlatan kazanır."],
+        ["Kabul ve ret ne demek?", "Kabul, çağrıyı kabul eder ve oynanır. Ret ise reddeder: çağıran, çağrıdan önceki değeri alır ve reddedilen truco eli bitirir."],
+        ["Truco'yu bir arkadaşımla oynayabilir miyim?", "Evet. Online'ı seç ve bağlantıyı bir arkadaşına gönder; masa sahibi 15 ya da 30 puanlık oyunu seçer."],
+      ],
     },
+
     yatzy: {
       intro:
         "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kaplumbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",

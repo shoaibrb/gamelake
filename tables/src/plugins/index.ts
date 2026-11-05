@@ -40,6 +40,7 @@ import { hangman } from "./hangman";
 import { yatzy } from "./yatzy";
 import { dotsandboxes } from "./dotsandboxes";
 import { morris } from "./morris";
+import { truco } from "./truco";
 import { cribbage } from "./cribbage";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
@@ -85,6 +86,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   yatzy,
   dotsandboxes,
   morris,
+  truco,
   cribbage,
   memory,
   pinochle,
