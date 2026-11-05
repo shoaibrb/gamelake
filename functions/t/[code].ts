@@ -105,6 +105,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     backgammon: "au backgammon",
     dotsandboxes: "à la pipopipette",
     cribbage: "au cribbage",
+    pinochle: "au pinochle",
   },
   es: {
     chess: "al ajedrez",
@@ -145,6 +146,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     backgammon: "al backgammon",
     dotsandboxes: "al timbiriche",
     cribbage: "al cribbage",
+    pinochle: "al pinochle",
   },
 };
 const ARTICLE_TITLE: Partial<Record<Locale, { play: (who: string, g: string) => string; race: (who: string, g: string) => string }>> = {

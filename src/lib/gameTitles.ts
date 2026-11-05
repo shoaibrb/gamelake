@@ -758,6 +758,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Cribbage kostenlos online: sechs Karten bis 121, Fünfzehner, Paare und Folgen zählt das Spiel für dich. Gegen Hops von leicht bis schwer oder mit Freunden.",
     },
   },
+  pinochle: {
+    en: {
+      title: "Pinochle Online: Play Free Partnership Pinochle",
+      description: "Play Pinochle free online: bid, name trumps, show your meld and take counters with your partner. Classic single-deck rules, Easy to Hard and online tables.",
+    },
+    es: {
+      title: "Pinochle online gratis: juego de cartas en pareja",
+      description: "Juega al Pinochle gratis: puja, elige el triunfo, canta tus combinaciones y gana puntos con tu pareja. De fácil a difícil y mesas online con amigos.",
+    },
+    pt: {
+      title: "Pinochle online grátis: jogo de cartas em duplas",
+      description: "Jogue Pinochle grátis: dê lances, escolha o trunfo, mostre suas combinações e faça pontos com o parceiro. Do fácil ao difícil e mesas online.",
+    },
+    tr: {
+      title: "Pinochle Oyna: Ücretsiz Eşli Kart Oyunu",
+      description: "Pinochle oyna, ücretsiz ve indirmeden: ihale ver, kozu seç, perlerini aç ve eşinle puanları topla. Kolaydan zora ve arkadaşlarla online masa.",
+    },
+    fr: {
+      title: "Pinochle en ligne : jeu de cartes en équipe",
+      description: "Jouez au Pinochle gratuitement : enchérissez, choisissez l'atout, montrez vos combinaisons et marquez avec votre partenaire. Du facile au difficile.",
+    },
+    de: {
+      title: "Pinochle online spielen: Kartenspiel im Team",
+      description: "Pinochle kostenlos spielen: reizen, Trumpf bestimmen, Meldungen zeigen und mit deinem Partner Punkte stechen. Leicht bis schwer und Online-Tische.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

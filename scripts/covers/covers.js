@@ -1577,6 +1577,31 @@ function batak() {
   return o;
 }
 
+/* ---------- Pinochle: the pinochle itself (Queen of spades and Jack of diamonds) crossed on the felt with its 40, a run in hearts fanned out as meld, the bid on a plaque ---------- */
+function pinochle() {
+  let o = sh(200, 352, 168, 15, 0.3);
+  o += `<ellipse cx="200" cy="222" rx="180" ry="118" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="180" ry="118" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="160" ry="100" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // the pinochle: a soft lime glow, the Queen of spades and the Jack of diamonds crossed
+  o += `<ellipse cx="200" cy="160" rx="104" ry="74" fill="${LIME}" opacity=".16"/>`;
+  o += sh(200, 222, 80, 9, 0.32);
+  o += `<g transform="rotate(-16 172 176)">${card(128, 86, 80, 112, "Qs", true)}</g>`;
+  o += `<g transform="rotate(14 230 176)">${card(192, 82, 80, 112, "Jd", true)}</g>`;
+  // what it melds, as a round badge on the pair
+  const bx = 294, by = 84;
+  o += `<circle cx="${bx}" cy="${by + 5}" r="27" fill="#7A9A12"/><circle cx="${bx}" cy="${by}" r="27" fill="${LIME}"/>` + T(bx, by + 2, "40", 24, INK);
+  // the run, fanned out along the front as meld: A 10 K Q J of hearts
+  o += sh(232, 344, 84, 8, 0.28);
+  ["Jh", "Qh", "Kh", "10h", "Ah"].forEach((c, i) => {
+    o += `<g transform="rotate(${(i - 2) * 10} 236 440)">${card(208, 236, 54, 76, c, true)}</g>`;
+  });
+  // the bid: a warm plaque on the left
+  const px = 50, py = 272, pw = 82, ph = 46;
+  o += `<rect x="${px}" y="${py + 5}" width="${pw}" height="${ph}" rx="14" fill="#9A6A2E"/><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="14" fill="#F2B86B"/>`;
+  o += `<rect x="${px + 6}" y="${py + 5}" width="${pw - 12}" height="4" rx="2" fill="#fff" opacity=".35"/>` + T(px + pw / 2, py + ph / 2 + 1, "250", 24, INK);
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -2228,6 +2253,7 @@ const COVERS = {
   belote,
   chinesecheckers,
   batak,
+  pinochle,
   farkle,
   okey,
   golf,

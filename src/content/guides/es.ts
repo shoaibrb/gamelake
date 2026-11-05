@@ -1382,6 +1382,36 @@ const es: GuideSet = {
         ["¿El cribbage es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
     },
+    pinochle: {
+      intro:
+        "Juega al Pinochle gratis online, el clásico juego de cartas por parejas de Estados Unidos con una baraja de 48 cartas. Tú y tu pareja Shelly contra Hops y Pip. Puja lo que hará tu pareja, elige el triunfo, canta tus combinaciones y gana las bazas con ases, dieces y reyes. Elige Fácil, Medio o Difícil, aprende con «Enséñame» o juega al Pinochle online con hasta tres amigos.",
+      howTo: [
+        "48 cartas: dos de cada 9, J, Q, K, 10 y A de cada palo, 12 por jugador. Orden: A, 10, K, Q, J, 9. Tu pareja está enfrente.",
+        "Puja lo que hará tu pareja con cantos y bazas. Se empieza en 250 y se sube de 10 en 10; quien pasa ya no vuelve a pujar.",
+        "Quien gana la subasta elige el triunfo y todos muestran sus cantos, como la escalera (150), cuatro ases (100) o el pinochle, Q♠ J♦ (40).",
+        "Sigue el palo y supera la carta que va ganando si puedes. Sin cartas del palo, tienes que fallar con triunfo.",
+        "Ases, dieces y reyes de las bazas valen 10, la última baza 10 más. Llega a tu puja con cantos y puntos o la pierdes. Gana la primera pareja a 1500.",
+      ],
+      tips: [
+        "Cuenta antes de pujar: tus cantos con tu mejor palo de triunfo, unos 100 a 150 de las bazas y un poco por los cantos de tu pareja.",
+        "Un palo de triunfo largo con ases vale más de lo que parece: saca primero los triunfos rivales y tus ases y dieces quedarán a salvo.",
+        "Juega pronto los ases de los otros palos, antes de que los rivales se queden sin ese palo y los fallen.",
+        "Cuando tu pareja tenga la baza segura, echa puntos: un rey o un diez son 10 más para vosotros. Si ganan los rivales, juega un 9, una jota o una dama.",
+        "Hay que superar la carta ganadora, así que salir con una carta baja obliga a los siguientes a gastar sus cartas altas.",
+        "Recuerda los cantos que viste: esas cartas siguen en sus manos. Quien cantó cuatro ases tiene un as de cada palo.",
+        "¿Aprendiendo? Pulsa «Enséñame»: Hops te sugiere una puja, el triunfo o la carta y te dice por qué. Las partidas con ayuda cuentan como práctica, no como victorias.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Pinochle?", "Cuatro jugadores en dos parejas reciben 12 cartas de una baraja de 48. Pujan lo que hará su pareja, quien gana elige el triunfo, todos muestran sus cantos y se juegan 12 bazas: sigue el palo, supera la carta ganadora si puedes y falla con triunfo si no tienes el palo. Ases, dieces y reyes valen 10. La pareja que pujó debe llegar a su puja con cantos más puntos, o la pierde."],
+        ["¿Cuántas cartas tiene una baraja de Pinochle?", "48: dos de cada 9, jota, dama, rey, 10 y as de los cuatro palos. En el Pinochle el 10 va por encima del rey, justo debajo del as."],
+        ["¿Qué es un pinochle en el juego?", "La dama de picas junto con la jota de diamantes, que vale 40 puntos de cantos. Las dos damas de picas con las dos jotas de diamantes forman un pinochle doble, que vale 300."],
+        ["¿Cuánto vale cada canto en el Pinochle?", "Escalera (A, 10, K, Q, J de triunfo) 150; cuatro ases (uno de cada palo) 100, ocho ases 1000; cuatro reyes 80; cuatro damas 60; cuatro jotas 40; pinochle 40, doble 300; matrimonio real (K y Q de triunfo) 40; matrimonio (K y Q de otro palo) 20; dix (9 de triunfo) 10."],
+        ["¿Qué pasa si no cumples la puja?", "Si los cantos más los puntos de bazas de la pareja que pujó no llegan a la puja, no se anota nada en esa mano y se le resta la puja."],
+        ["¿Hay que jugar una carta más alta en el Pinochle?", "Sí. Si puedes seguir el palo, tienes que superar la carta que va ganando cuando puedas, aunque sea la de tu pareja. Si no tienes el palo debes fallar con triunfo, y montar si puedes."],
+        ["¿Puedo jugar al Pinochle online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Las parejas se sientan enfrente, Hops y sus amigos ocupan los asientos libres y la mesa comprueba cada puja y carta. Online se juega a 1000."],
+        ["¿El Pinochle es gratis?", "Sí. Juega gratis en el navegador del móvil, tableta u ordenador, sin descargas ni cuenta. Tu partida se guarda si la dejas a medias."],
+      ],
+    },
   },
 };
 

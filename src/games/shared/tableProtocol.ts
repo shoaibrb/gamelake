@@ -96,7 +96,7 @@ export const TABLE_GAMES = {
   dinorun: { kind: "race", seats: { min: 2, max: 2 }, race: "score", duration: 180 },
   pingpong: { kind: "live", seats: { min: 2, max: 2 } },
   mancala: { kind: "turn", seats: { min: 2, max: 2 } },
-  // 2–4 people; Hops' pond friends play the hands nobody sits at
+  // 2–4 people; bots play the hands nobody sits at
   hearts: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   spades: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
   belote: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
@@ -116,6 +116,8 @@ export const TABLE_GAMES = {
   cribbage: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   // 2–4 people; a turn is one card, so the clock is short
   memory: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // partners across the table; bots play the hands nobody sits at
+  pinochle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;
