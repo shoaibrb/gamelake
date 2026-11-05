@@ -1,4 +1,6 @@
 import type { TranslatedArticle } from "../types";
+import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
+import t_how_to_play_chinese_checkers from "./how-to-play-chinese-checkers";
 import playChessOnlineWithFriends from "./play-chess-online-with-friends";
 import g5LetterWordGameStrategy from "./5-letter-word-game-strategy";
 import bestStartingWords from "./best-starting-words";
@@ -166,4 +168,6 @@ export const translations: TranslatedArticle[] = [
   play4InARowOnlineWithFriends,
   playLudoOnlineWithFriends,
   playSeaBattleOnlineWithFriends,
+  t_how_to_play_chinese_checkers,
+  t_chinese_checkers_strategy,
 ];

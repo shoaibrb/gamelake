@@ -1,4 +1,6 @@
 import type { TranslatedArticle } from "../types";
+import t_belote_scoring from "./belote-scoring";
+import t_how_to_play_belote from "./how-to-play-belote";
 import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
 import play4InARowOnlineWithFriends from "./play-4-in-a-row-online-with-friends";
 import n5LetterWordGameStrategy from "./5-letter-word-game-strategy";
@@ -165,4 +167,6 @@ export const translations: TranslatedArticle[] = [
   mancalaStrategy,
   playChessOnlineWithFriends,
   playLudoOnlineWithFriends,
+  t_how_to_play_belote,
+  t_belote_scoring,
 ];

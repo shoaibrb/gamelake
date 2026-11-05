@@ -576,7 +576,10 @@ export type DiagramSpec =
   | PyramidDiagram
   | LettersDiagram
   | GroupsDiagram
-  | DiceDiagram;
+  | DiceDiagram
+  | OkeyDiagram
+  | StarDiagram
+  | BackgammonDiagram;
 
 /**
  * A Hearts table from above: you at the bottom, Hops left, Pip top, Shelly right (seats 0–3).
@@ -602,8 +605,9 @@ export type HeartsDiagram = {
   points?: [number, number, number, number];
   /** Short text after each seat's name instead of points, e.g. a Spades bid ("bid 4", "nil"); "" for none. */
   tags?: [string, string, string, string];
-  /** Spades seating: Pip on the left, Hops (your partner) across, Shelly on the right. Default: the Hearts table. */
-  seats?: "spades";
+  /** Spades (and Batak) seating: Pip left, Hops across, Shelly right. Belote: Shelly left, Hops across, Pip right.
+   * Default: the Hearts table. Arrays are always by position: bottom, left, top, right. */
+  seats?: "spades" | "belote";
   maxWidth?: number;
 };
 
@@ -876,5 +880,74 @@ export type DiceDiagram = {
     /** Draw the points in orange (a Farkle). */
     farkle?: boolean;
   }[];
+  maxWidth?: number;
+};
+
+/**
+ * Okey tiles. Each row is a rack or a set of example tiles: "r5" red 5, "y12" yellow 12, "b1" blue 1,
+ * "k13" black 13, "J" a false joker, "" a gap. Tiles are named "row,index" for ring / warn / wild.
+ */
+export type OkeyDiagram = {
+  kind: "okey";
+  rows: {
+    tiles: string[];
+    /** Text left of the row. */
+    label?: string;
+    /** Text at the right end of the row (e.g. "✓"). */
+    note?: string;
+    /** Lime bars under finished sets: [first index, last index]. */
+    sets?: [number, number][];
+  }[];
+  /** The face-up indicator, drawn above with an arrow to the okey. */
+  indicator?: string;
+  okey?: string;
+  ring?: string[];
+  warn?: string[];
+  /** Tiles that are the okey (wild), ringed gold. */
+  wild?: string[];
+  maxWidth?: number;
+};
+
+/**
+ * Chinese Checkers star. Holes are "q,r" in the game's axial coordinates (x = q + r/2, y = r·√3/2;
+ * the bottom camp has r > 4, the top camp r < -4). Colours 0–5 are the game's marble colours
+ * (0 pink, 1 lime, 2 yellow, 3 blue, 4 violet, 5 white).
+ */
+export type StarDiagram = {
+  kind: "star";
+  /** Fill whole starting triangles: camp 0 bottom, 1 bottom-left, 2 top-left, 3 top, 4 top-right, 5 bottom-right. */
+  camps?: { camp: number; color: number }[];
+  /** Tint a triangle in a player's colour (their target, say). */
+  tint?: { camp: number; color: number }[];
+  /** Extra marbles "q,r:colour". */
+  marbles?: string[];
+  /** Holes to empty. */
+  empty?: string[];
+  /** A move: the marble's hole, then each landing hole (dashed line, lime ring on the last). */
+  path?: string[];
+  /** Lime dots on holes (where a marble can go). */
+  dots?: string[];
+  /** Orange rings (a blocking marble). */
+  ring?: string[];
+  maxWidth?: number;
+};
+
+/**
+ * Backgammon from your side: points numbered as you see them (1–6 your home board, bottom right).
+ * `you` and `opp` give checkers per point, both in YOUR numbering. Your checkers are green, Hops' brown.
+ */
+export type BackgammonDiagram = {
+  kind: "backgammon";
+  you?: Record<number, number>;
+  opp?: Record<number, number>;
+  /** Checkers on the bar: [yours, theirs]. */
+  bar?: [number, number];
+  /** Points tinted lime / orange. */
+  ring?: number[];
+  warn?: number[];
+  /** Moves from point to point (0 = bear off). */
+  arrows?: [number, number][];
+  /** Dice shown on the right half. */
+  dice?: number[];
   maxWidth?: number;
 };

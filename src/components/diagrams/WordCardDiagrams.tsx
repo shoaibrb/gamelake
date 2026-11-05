@@ -1,4 +1,4 @@
-import type { DiceDiagram, GroupsDiagram, LettersDiagram, PyramidDiagram } from "@/content/articles/types";
+import type { BackgammonDiagram, DiceDiagram, GroupsDiagram, LettersDiagram, OkeyDiagram, PyramidDiagram, StarDiagram } from "@/content/articles/types";
 import { Card } from "./HeartsDiagram";
 import { Arrow, C, Svg } from "./Diagram";
 
@@ -302,6 +302,323 @@ export function Dice({ d, alt }: { d: DiceDiagram; alt: string }) {
           </g>
         );
       })}
+    </Svg>
+  );
+}
+
+const OKEY_COL: Record<string, string> = { r: "#d9412e", y: "#d98a00", b: "#1f6fd1", k: "#14303a" };
+
+function OkeyTile({ x, y, code, w, h, ring }: { x: number; y: number; code: string; w: number; h: number; ring?: "lime" | "orange" | "gold" }) {
+  const joker = code === "J";
+  const c = joker ? "k" : code[0];
+  const n = joker ? "" : code.slice(1);
+  const col = OKEY_COL[c] ?? C.ink;
+  const mx = x + w / 2;
+  const my = y + h * 0.72;
+  const m = w * 0.13;
+  return (
+    <g>
+      {ring && (
+        <rect x={x - 3.5} y={y - 3.5} width={w + 7} height={h + 7} rx={8} fill="none" stroke={ring === "lime" ? C.lime : ring === "gold" ? "#f2b400" : C.orange} strokeWidth={3} />
+      )}
+      <rect x={x} y={y + 3} width={w} height={h} rx={6} fill="#c9b88f" />
+      <rect x={x} y={y} width={w} height={h} rx={6} fill="#fffdf6" />
+      {joker ? (
+        <path
+          d={`M${mx} ${y + h * 0.22} l${w * 0.09} ${h * 0.17} l${w * 0.19} ${h * 0.02} l-${w * 0.14} ${h * 0.13} l${w * 0.05} ${h * 0.2} l-${w * 0.19} -${h * 0.1} l-${w * 0.19} ${h * 0.1} l${w * 0.05} -${h * 0.2} l-${w * 0.14} -${h * 0.13} l${w * 0.19} -${h * 0.02}z`}
+          fill="#2f9c55"
+        />
+      ) : (
+        <>
+          <text x={mx} y={y + h * 0.45} textAnchor="middle" fontSize={h * 0.4} fontWeight={800} fill={col} letterSpacing={n.length > 1 ? -1 : 0}>
+            {n}
+          </text>
+          {c === "r" && <circle cx={mx} cy={my} r={m} fill={col} />}
+          {c === "y" && <path d={`M${mx} ${my - m * 1.1} L${mx + m * 1.1} ${my + m * 0.9} L${mx - m * 1.1} ${my + m * 0.9}Z`} fill={col} />}
+          {c === "b" && <rect x={mx - m * 0.9} y={my - m * 0.9} width={m * 1.8} height={m * 1.8} fill={col} />}
+          {c === "k" && <path d={`M${mx} ${my - m * 1.2} L${mx + m} ${my} L${mx} ${my + m * 1.2} L${mx - m} ${my}Z`} fill={col} />}
+        </>
+      )}
+    </g>
+  );
+}
+
+/**
+ * Okey tiles: rows of tiles (a rack, or example sets), each tile "r5" "y12" "b1" "k13" (red, yellow,
+ * blue, black) or "J" (a false joker); "" leaves a gap. Optional indicator and okey shown above the rows.
+ */
+export function Okey({ d, alt, t }: { d: OkeyDiagram; alt: string; t: { indicator: string; okey: string } }) {
+  const w = 30;
+  const h = 42;
+  const g = 4;
+  const pad = 14;
+  const labelW = d.rows.some((r) => r.label) ? 96 : 0;
+  const maxN = Math.max(...d.rows.map((r) => r.tiles.length), 1);
+  const noteW = Math.max(0, ...d.rows.map((r) => (r.note ? r.note.length * 7.6 + 14 : 0)));
+  const W = Math.max(300, pad * 2 + labelW + maxN * w + (maxN - 1) * g + noteW);
+  const head = d.indicator ? h + 30 : 0;
+  const rowH = h + 18 + (d.rows.some((r) => r.sets) ? 14 : 0);
+  const H = pad * 2 + head + d.rows.length * rowH - 12;
+  const ringOf = (r: number, i: number) =>
+    d.ring?.includes(`${r},${i}`) ? "lime" : d.warn?.includes(`${r},${i}`) ? "orange" : d.wild?.includes(`${r},${i}`) ? "gold" : undefined;
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 460}>
+      <rect width={W} height={H} rx={14} fill={C.deep} />
+      {d.indicator && (
+        <g>
+          <OkeyTile x={W / 2 - w - 40} y={pad} code={d.indicator} w={w} h={h} />
+          <text x={W / 2 - w / 2 - 40} y={pad + h + 18} textAnchor="middle" fontSize={11} fontWeight={800} fill={C.muted}>
+            {t.indicator}
+          </text>
+          <Arrow x1={W / 2 - 34} y1={pad + h / 2} x2={W / 2 + 26} y2={pad + h / 2} color={C.muted} width={2.5} />
+          {d.okey && (
+            <>
+              <OkeyTile x={W / 2 + 34} y={pad} code={d.okey} w={w} h={h} ring="gold" />
+              <text x={W / 2 + 34 + w / 2} y={pad + h + 18} textAnchor="middle" fontSize={11} fontWeight={800} fill="#f2b400">
+                {t.okey}
+              </text>
+            </>
+          )}
+        </g>
+      )}
+      {d.rows.map((row, r) => {
+        const y = pad + head + r * rowH;
+        const x0 = pad + labelW;
+        return (
+          <g key={r}>
+            {row.label && (
+              <text x={pad} y={y + h / 2 + 5} fontSize={12.5} fontWeight={800} fill={C.muted}>
+                {row.label}
+              </text>
+            )}
+            {row.tiles.map((code, i) =>
+              code ? <OkeyTile key={i} x={x0 + i * (w + g)} y={y} code={code} w={w} h={h} ring={ringOf(r, i)} /> : null,
+            )}
+            {(row.sets ?? []).map(([a, b], k) => (
+              <rect key={`s${k}`} x={x0 + a * (w + g)} y={y + h + 9} width={(b - a + 1) * w + (b - a) * g} height={4} rx={2} fill={C.lime} />
+            ))}
+            {row.note && (
+              <text x={x0 + maxN * (w + g) + 8} y={y + h / 2 + 5} fontSize={13} fontWeight={800} fill={C.lime}>
+                {row.note}
+              </text>
+            )}
+          </g>
+        );
+      })}
+    </Svg>
+  );
+}
+
+const STAR_COLS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5", "#A27BFF", "#F2EEE6"];
+const STAR_DARK = ["#A81E44", "#3F7A0C", "#A9710A", "#0F5F8C", "#5530B8", "#8A8478"];
+/** Camps clockwise from the bottom, as in the game: 0 bottom … 3 top … 5 bottom-right. */
+const campOf = (q: number, r: number) => {
+  const s = -q - r;
+  return r > 4 ? 0 : q < -4 ? 1 : s > 4 ? 2 : r < -4 ? 3 : q > 4 ? 4 : s < -4 ? 5 : -1;
+};
+const STAR_HOLES: [number, number][] = (() => {
+  const h: [number, number][] = [];
+  for (let r = -8; r <= 8; r++)
+    for (let q = -8; q <= 8; q++) {
+      const s = -q - r;
+      if (s < -8 || s > 8) continue;
+      if ((q <= 4 && r <= 4 && s <= 4) || (q >= -4 && r >= -4 && s >= -4)) h.push([q, r]);
+    }
+  return h;
+})();
+
+/**
+ * Chinese Checkers star. Holes are "q,r" (axial: x = q + r/2, y = r·√3/2; the bottom camp has r > 4).
+ * `camps` fills whole starting triangles; `marbles` adds "q,r:colour", `empty` clears holes;
+ * `path` draws a step or jump chain from its first hole; `dots` are lime target dots.
+ */
+export function Star({ d, alt }: { d: StarDiagram; alt: string }) {
+  const k = 22;
+  const W = 400;
+  const H = 400;
+  const cx = W / 2;
+  const cy = H / 2;
+  const X = (q: number, r: number) => cx + (q + r / 2) * k;
+  const Y = (q: number, r: number) => cy + r * 0.866 * k;
+  const key = (q: number, r: number) => `${q},${r}`;
+  const at = new Map<string, number>();
+  for (const { camp, color } of d.camps ?? [])
+    for (const [q, r] of STAR_HOLES) if (campOf(q, r) === camp) at.set(key(q, r), color);
+  for (const m of d.marbles ?? []) {
+    const [pos, c] = m.split(":");
+    at.set(pos, Number(c));
+  }
+  for (const e of d.empty ?? []) at.delete(e);
+  const pt = (s: string) => {
+    const [q, r] = s.split(",").map(Number);
+    return { x: X(q, r), y: Y(q, r) };
+  };
+  const tipsAx: [number, number][] = [[-4, 8], [-8, 4], [-4, -4], [4, -8], [8, -4], [4, 4]];
+  const tri = (a: [number, number], b: [number, number], c: [number, number]) =>
+    `${X(...a)},${Y(...a)} ${X(...b)},${Y(...b)} ${X(...c)},${Y(...c)}`;
+  const path = d.path ?? [];
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 420}>
+      <rect width={W} height={H} rx={14} fill={C.deep} />
+      {[0, 1].map((o) => (
+        <polygon
+          key={o}
+          points={tri(tipsAx[o], tipsAx[o + 2], tipsAx[(o + 4) % 6])}
+          fill="#1f7a72"
+          stroke="#1f7a72"
+          strokeWidth={30}
+          strokeLinejoin="round"
+        />
+      ))}
+      {(d.tint ?? []).map(({ camp, color }) => {
+        const t = tipsAx[camp];
+        const far = STAR_HOLES.filter(([q, r]) => campOf(q, r) === camp && Math.max(Math.abs(q - t[0]), Math.abs(r - t[1]), Math.abs(q + r - t[0] - t[1])) === 3);
+        far.sort((a, b) => X(...a) - X(...b) || Y(...a) - Y(...b));
+        return (
+          <polygon key={`t${camp}`} points={tri(t, far[0], far[far.length - 1])} fill={STAR_COLS[color]} stroke={STAR_COLS[color]} strokeWidth={14} strokeLinejoin="round" opacity={0.28} />
+        );
+      })}
+      {STAR_HOLES.map(([q, r]) => (
+        <circle key={`h${q},${r}`} cx={X(q, r)} cy={Y(q, r)} r={5.2} fill="#0b3a3e" />
+      ))}
+      {path.length > 1 &&
+        path.slice(1).map((p, i) => {
+          const a = pt(path[i]);
+          const b = pt(p);
+          return <line key={`p${i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#fff" strokeWidth={2.4} strokeDasharray="4 4" strokeLinecap="round" />;
+        })}
+      {[...at].map(([pos, c]) => {
+        const { x, y } = pt(pos);
+        return (
+          <g key={`m${pos}`}>
+            <circle cx={x} cy={y + 1.6} r={8.4} fill={STAR_DARK[c]} />
+            <circle cx={x} cy={y} r={8.4} fill={STAR_COLS[c]} />
+            <ellipse cx={x - 2.6} cy={y - 3} rx={3} ry={1.9} fill="#fff" opacity={0.65} />
+          </g>
+        );
+      })}
+      {path.slice(1).map((p, i) => {
+        const { x, y } = pt(p);
+        return i === path.length - 2 ? (
+          <circle key={`e${i}`} cx={x} cy={y} r={11} fill="none" stroke={C.lime} strokeWidth={3} />
+        ) : (
+          <circle key={`e${i}`} cx={x} cy={y} r={3.4} fill={C.lime} />
+        );
+      })}
+      {(d.dots ?? []).map((p) => {
+        const { x, y } = pt(p);
+        return <circle key={`d${p}`} cx={x} cy={y} r={4} fill={C.lime} />;
+      })}
+      {(d.ring ?? []).map((p) => {
+        const { x, y } = pt(p);
+        return <circle key={`r${p}`} cx={x} cy={y} r={11.5} fill="none" stroke={C.orange} strokeWidth={3} />;
+      })}
+    </Svg>
+  );
+}
+
+/**
+ * Backgammon board from your side, as in the game: points 1–6 (your home) bottom right, 7–12 bottom left,
+ * 13–18 top left, 19–24 top right; the bar in the middle. Checkers by point in YOUR numbering.
+ */
+export function Backgammon({ d, alt }: { d: BackgammonDiagram; alt: string }) {
+  const W = 420;
+  const H = 300;
+  const m = 12;
+  const bar = 22;
+  const pw = (W - 2 * m - bar) / 12;
+  const ph = 112;
+  const R = Math.min(pw / 2 - 1.5, 13);
+  const colX = (p: number) => {
+    // 1–6 bottom right (right to left), 7–12 bottom left, 13–18 top left (left to right), 19–24 top right
+    const i = p <= 12 ? 12 - p : p - 13; // 0..11 from the left
+    return m + i * pw + (i >= 6 ? bar : 0);
+  };
+  const top = (p: number) => p >= 13;
+  const ring = new Set(d.ring ?? []);
+  const warn = new Set(d.warn ?? []);
+  const checkers: React.ReactNode[] = [];
+  const stack = (p: number, n: number, mine: boolean) => {
+    const x = colX(p) + pw / 2;
+    const show = Math.min(n, 5);
+    for (let k = 0; k < show; k++) {
+      const y = top(p) ? m + R + 1 + k * (2 * R + 1) : H - m - R - 1 - k * (2 * R + 1);
+      checkers.push(
+        <g key={`${mine ? "y" : "o"}${p}-${k}`}>
+          <circle cx={x} cy={y + 1.5} r={R} fill={mine ? "#2f7d1f" : "#3b1f0c"} />
+          <circle cx={x} cy={y} r={R} fill={mine ? "#7ed957" : "#8a4b22"} />
+          <circle cx={x} cy={y} r={R * 0.62} fill="none" stroke={mine ? "#b8f08f" : "#b57643"} strokeWidth={1.4} />
+          {k === show - 1 && n > 5 && (
+            <text x={x} y={y + 4.5} textAnchor="middle" fontSize={12} fontWeight={800} fill={mine ? "#0a1f2b" : "#fff"}>
+              {n}
+            </text>
+          )}
+        </g>,
+      );
+    }
+  };
+  for (const [p, n] of Object.entries(d.you ?? {})) stack(Number(p), n, true);
+  for (const [p, n] of Object.entries(d.opp ?? {})) stack(Number(p), n, false);
+  const center = (p: number) => ({ x: colX(p) + pw / 2, y: top(p) ? m + ph * 0.55 : H - m - ph * 0.55 });
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${W} ${H}`} maxWidth={d.maxWidth ?? 460}>
+      <rect width={W} height={H} rx={12} fill="#7d4b24" />
+      <rect x={m - 4} y={m - 4} width={W - 2 * m + 8} height={H - 2 * m + 8} rx={6} fill="#1d5470" />
+      <rect x={m + 6 * pw} y={m - 4} width={bar} height={H - 2 * m + 8} fill="#5f3518" />
+      {Array.from({ length: 24 }, (_, i) => i + 1).map((p) => {
+        const x0 = colX(p);
+        const isTop = top(p);
+        const base = isTop ? m : H - m;
+        const tip = isTop ? m + ph : H - m - ph;
+        const light = p % 2 === 0;
+        return (
+          <g key={`pt${p}`}>
+            <path
+              d={`M${x0 + 1} ${base} L${x0 + pw / 2} ${tip} L${x0 + pw - 1} ${base}Z`}
+              fill={ring.has(p) ? C.lime : warn.has(p) ? C.orange : light ? "#f1d7a6" : "#e2694a"}
+              opacity={ring.has(p) || warn.has(p) ? 0.85 : 1}
+            />
+            <text x={x0 + pw / 2} y={isTop ? m + ph + 14 : H - m - ph - 6} textAnchor="middle" fontSize={10} fontWeight={700} fill="#cfe3e8">
+              {p}
+            </text>
+          </g>
+        );
+      })}
+      {checkers}
+      {(d.bar ?? [0, 0]).map((n, s) =>
+        n > 0 ? (
+          <g key={`bar${s}`}>
+            <circle cx={m + 6 * pw + bar / 2} cy={H / 2 + (s === 0 ? 20 : -20)} r={R - 1} fill={s === 0 ? "#7ed957" : "#8a4b22"} stroke="#0a1f2b" strokeWidth={1} />
+            {n > 1 && (
+              <text x={m + 6 * pw + bar / 2} y={H / 2 + (s === 0 ? 24 : -16)} textAnchor="middle" fontSize={11} fontWeight={800} fill="#0a1f2b">
+                {n}
+              </text>
+            )}
+          </g>
+        ) : null,
+      )}
+      {(d.arrows ?? []).map(([a, b], k) => {
+        const p = center(a);
+        const q = b === 0 ? { x: W - 2, y: H - m - 20 } : center(b);
+        return <Arrow key={`a${k}`} x1={p.x} y1={p.y} x2={q.x} y2={q.y} color={C.lime} width={3} />;
+      })}
+      {d.dice && (
+        <g>
+          {d.dice.map((f, i) => {
+            const s = 24;
+            const x = m + 9 * pw + bar + (i - d.dice!.length / 2) * (s + 6) + 3;
+            const y = H / 2 - s / 2;
+            return (
+              <g key={`d${i}`}>
+                <rect x={x} y={y} width={s} height={s} rx={5} fill="#fffdf6" stroke="#b9b2a0" />
+                {(PIPS[f] ?? []).map(([px, py], j) => (
+                  <circle key={j} cx={x + px * s} cy={y + py * s} r={2.2} fill="#14303a" />
+                ))}
+              </g>
+            );
+          })}
+        </g>
+      )}
     </Svg>
   );
 }

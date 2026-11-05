@@ -38,6 +38,8 @@ export type DiagramStrings = {
   pinball: Record<PinballPart, string>;
   /** Hearts table: the bottom seat's name (the others are Hop, Pip and Shelly). */
   hearts: { you: string };
+  /** Okey: labels under the face-up indicator tile and the okey (wild) tile. */
+  okey: { indicator: string; okey: string };
 };
 
 export const diagramStrings: Record<Locale, DiagramStrings> = {
@@ -70,6 +72,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "up", down: "down", left: "left", right: "right" },
     },
     hearts: { you: "You" },
+    okey: { indicator: "Indicator", okey: "Okey" },
     pinball: {
       lanes: "Lily lanes",
       bumpers: "Lotus bumpers",
@@ -116,6 +119,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "arriba", down: "abajo", left: "izquierda", right: "derecha" },
     },
     hearts: { you: "Tú" },
+    okey: { indicator: "Indicador", okey: "Okey" },
     pinball: {
       lanes: "Carriles",
       bumpers: "Bumpers de loto",
@@ -162,6 +166,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "cima", down: "baixo", left: "esquerda", right: "direita" },
     },
     hearts: { you: "Você" },
+    okey: { indicator: "Indicador", okey: "Okey" },
     pinball: {
       lanes: "Pistas",
       bumpers: "Bumpers de lótus",
@@ -208,6 +213,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "yukarı", down: "aşağı", left: "sola", right: "sağa" },
     },
     hearts: { you: "Sen" },
+    okey: { indicator: "Gösterge", okey: "Okey" },
     pinball: {
       lanes: "Nilüfer şeritleri",
       bumpers: "Lotus tamponları",
@@ -254,6 +260,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "haut", down: "bas", left: "gauche", right: "droite" },
     },
     hearts: { you: "Vous" },
+    okey: { indicator: "Indicateur", okey: "Okey" },
     pinball: {
       lanes: "Couloirs",
       bumpers: "Bumpers lotus",
@@ -300,6 +307,7 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
       dirs: { up: "hoch", down: "runter", left: "links", right: "rechts" },
     },
     hearts: { you: "Du" },
+    okey: { indicator: "Anzeiger", okey: "Okey" },
     pinball: {
       lanes: "Seerosen-Bahnen",
       bumpers: "Lotus-Bumper",

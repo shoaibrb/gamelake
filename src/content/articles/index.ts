@@ -96,6 +96,14 @@ import groupsStrategy from "./en/word-groups-strategy";
 import farkleRules from "./en/farkle-rules";
 import farkleScoring from "./en/farkle-scoring";
 import farkleStrategy from "./en/farkle-strategy";
+import okeyHowToPlay from "./en/how-to-play-okey";
+import okeyStrategy from "./en/okey-strategy";
+import batakHowToPlay from "./en/how-to-play-batak";
+import batakStrategy from "./en/batak-strategy";
+import beloteHowToPlay from "./en/how-to-play-belote";
+import beloteScoring from "./en/belote-scoring";
+import ccHowToPlay from "./en/how-to-play-chinese-checkers";
+import ccStrategy from "./en/chinese-checkers-strategy";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -197,6 +205,14 @@ export const articles: Article[] = [
   farkleRules,
   farkleScoring,
   farkleStrategy,
+  okeyHowToPlay,
+  okeyStrategy,
+  batakHowToPlay,
+  batakStrategy,
+  beloteHowToPlay,
+  beloteScoring,
+  ccHowToPlay,
+  ccStrategy,
 ];
 
 export const guidesPath = "/guides/";

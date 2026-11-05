@@ -1,4 +1,8 @@
 import type { TranslatedArticle } from "../types";
+import t_batak_strategy from "./batak-strategy";
+import t_how_to_play_batak from "./how-to-play-batak";
+import t_okey_strategy from "./okey-strategy";
+import t_how_to_play_okey from "./how-to-play-okey";
 import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
 import a5LetterWordGameStrategy from "./5-letter-word-game-strategy";
 import bestStartingWords from "./best-starting-words";
@@ -165,4 +169,8 @@ export const translations: TranslatedArticle[] = [
   play4InARowOnlineWithFriends,
   playChessOnlineWithFriends,
   playLudoOnlineWithFriends,
+  t_how_to_play_okey,
+  t_okey_strategy,
+  t_how_to_play_batak,
+  t_batak_strategy,
 ];

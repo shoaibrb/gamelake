@@ -91,6 +91,8 @@ export function Card({
 const SEAT_CHAR = [0, 1, 2, 3];
 /** Spades seats: you, Pip, Hops, Shelly (the Spades game's own faces). */
 const SPADES_CHAR = [0, 2, 1, 3];
+/** Belote seats by position: you, Shelly (left), Hops (across), Pip (right). */
+const BELOTE_CHAR = [0, 3, 1, 2];
 
 export function Hearts({
   d,
@@ -107,7 +109,8 @@ export function Hearts({
   const H = hasHand ? tableH + 92 : tableH;
   const cx = W / 2;
   const cy = 122;
-  const names = d.seats === "spades" ? [you, "Pip", "Hops", "Shelly"] : [you, "Hops", "Pip", "Shelly"];
+  const names =
+    d.seats === "spades" ? [you, "Pip", "Hops", "Shelly"] : d.seats === "belote" ? [you, "Shelly", "Hops", "Pip"] : [you, "Hops", "Pip", "Shelly"];
   const ringOf = (c: string) =>
     d.ring?.includes(c) ? "lime" : d.warn?.includes(c) ? "orange" : undefined;
   // where each seat's name sits, and where its card lands in the trick
@@ -152,7 +155,7 @@ export function Hearts({
         const wl = label.length * 7.4 + (i === 0 ? 14 : 34);
         // keep the label inside the picture (side seats with a long tag would run off the edge)
         const px = Math.min(Math.max(p.x, wl / 2 + 4), W - wl / 2 - 4);
-        const chars = d.seats === "spades" ? SPADES_CHAR : SEAT_CHAR;
+        const chars = d.seats === "spades" ? SPADES_CHAR : d.seats === "belote" ? BELOTE_CHAR : SEAT_CHAR;
         return (
           <g key={i}>
             <rect
