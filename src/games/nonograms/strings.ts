@@ -177,7 +177,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Same picture for everyone today. Can you find it?",
       lineDone: [
         "That line's done!",
-        "Ribbit, nice line!",
+        "Nice line!",
         "Another one finished!",
         "Neat!",
       ],
@@ -306,7 +306,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Hoy todos tienen el mismo dibujo. ¿Lo encuentras?",
       lineDone: [
         "¡Línea lista!",
-        "¡Croac, buena línea!",
+        "¡Buena línea!",
         "¡Otra terminada!",
         "¡Genial!",
       ],
@@ -436,7 +436,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Todo mundo tem o mesmo desenho hoje. Consegue achar?",
       lineDone: [
         "Linha pronta!",
-        "Croac, boa linha!",
+        "Boa linha!",
         "Mais uma completa!",
         "Mandou bem!",
       ],
@@ -563,7 +563,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Bugün herkese aynı resim. Bulabilir misin?",
       lineDone: [
         "Bu çizgi tamam!",
-        "Vrak, güzel çizgi!",
+        "Güzel çizgi!",
         "Bir tane daha bitti!",
         "Harika!",
       ],
@@ -692,7 +692,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Le même dessin pour tout le monde aujourd'hui. Vous le trouvez ?",
       lineDone: [
         "Ligne terminée !",
-        "Croâ, belle ligne !",
+        "Belle ligne !",
         "Encore une de finie !",
         "Bravo !",
       ],
@@ -818,7 +818,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
       daily: "Heute hat jeder dasselbe Bild. Findest du es?",
       lineDone: [
         "Linie fertig!",
-        "Quak, schöne Linie!",
+        "Schöne Linie!",
         "Wieder eine geschafft!",
         "Super!",
       ],

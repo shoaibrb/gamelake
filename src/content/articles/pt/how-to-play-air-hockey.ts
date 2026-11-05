@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Quer experimentar agora? [Jogue Air Hockey grátis](/pt/jogos/air-hockey/) contra o sapo Hops. No Fácil ele é lento e muitas vezes chega um pouco atrasado, o que faz dele um bom lugar para aprender.",
+          text: "Quer experimentar agora? [Jogue Air Hockey grátis](/pt/jogos/air-hockey/) contra o Hops. No Fácil ele é lento e muitas vezes chega um pouco atrasado, o que faz dele um bom lugar para aprender.",
         },
       ],
     },

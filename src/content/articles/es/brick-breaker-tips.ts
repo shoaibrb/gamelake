@@ -92,7 +92,7 @@ const article: TranslatedArticle = {
           items: [
             "Rompe los **ladrillos duros** (piedras y hielo) durante un combo cuando puedas: un bloque de hielo vale 40 puntos, así que con ×5 son 200.",
             "**Tres perlas** es una máquina de combos. Varias perlas rompen ladrillos mientras el combo sube, y el combo solo vuelve a cero cuando una de ellas toca el tronco.",
-            "Los disparos de la **Rana láser** también cuentan: cada ladrillo que rompe suma al combo.",
+            "Los disparos de la **Tortuga láser** también cuentan: cada ladrillo que rompe suma al combo.",
           ],
         },
       ],
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
               "Atrapa la perla, desliza el tronco adonde quieras y levanta el dedo para mandarla justo adonde apuntas.",
             ],
             [
-              "Rana láser",
+              "Tortuga láser",
               "Pon el tronco debajo de una columna de piedras o de hielo y deja que los disparos la vayan deshaciendo.",
             ],
           ],

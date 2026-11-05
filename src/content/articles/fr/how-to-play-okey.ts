@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[L'Okey de GameLake](/fr/jeux/okey/) vous installe à une table avec Hops la grenouille et ses amis de la mare, Pip et Shelly, sur trois niveaux. Touchez **Suites**, **Séries** ou **Paires** pour trier votre chevalet, faites glisser les tuiles pour les ranger et appuyez sur **Apprends-moi** pour que Hops vous montre la tuile à prendre ou à jeter. Vous pouvez aussi inviter jusqu'à trois amis en ligne. Notre [guide de stratégie de l'Okey](/fr/guides/strategie-okey/) explique comment gagner plus de manches.",
+          text: "[L'Okey de GameLake](/fr/jeux/okey/) vous installe à une table avec Hops la tortue et ses amis de la mare, Pip et Shelly, sur trois niveaux. Touchez **Suites**, **Séries** ou **Paires** pour trier votre chevalet, faites glisser les tuiles pour les ranger et appuyez sur **Apprends-moi** pour que Hops vous montre la tuile à prendre ou à jeter. Vous pouvez aussi inviter jusqu'à trois amis en ligne. Notre [guide de stratégie de l'Okey](/fr/guides/strategie-okey/) explique comment gagner plus de manches.",
         },
       ],
     },

@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Online oynamak kayıt tutmayı senin yerine yapar. GameLake'te **kurbağa Hops**'a karşı oynarsın: senin gölün gemilerinle gösterilir, Hops'un gölü gizlidir ve her isabet ile ıska otomatik olarak işaretlenir.",
+          text: "Online oynamak kayıt tutmayı senin yerine yapar. GameLake'te **kaplumbağa Hops**'a karşı oynarsın: senin gölün gemilerinle gösterilir, Hops'un gölü gizlidir ve her isabet ile ıska otomatik olarak işaretlenir.",
         },
       ],
     },

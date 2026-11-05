@@ -169,7 +169,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The quickest way to learn is to play a few games. In [Mancala on GameLake](/games/mancala/) you can play Hops the frog on Easy, Medium or Hard, pass the phone to a friend in 2-player mode, or play someone online. Stones drop one by one so you can follow every move, the counts sit on each pit, and **Teach me** lights up a good pit and tells you why, whether it's an extra turn, a capture or a pile to protect.",
+          text: "The quickest way to learn is to play a few games. In [Mancala on GameLake](/games/mancala/) you can play Hops the turtle on Easy, Medium or Hard, pass the phone to a friend in 2-player mode, or play someone online. Stones drop one by one so you can follow every move, the counts sit on each pit, and **Teach me** lights up a good pit and tells you why, whether it's an extra turn, a capture or a pile to protect.",
         },
         {
           type: "p",

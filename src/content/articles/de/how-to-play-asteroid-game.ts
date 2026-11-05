@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Hops, der Frosch, fliegt ein Seerosen-Raumschiff durch einen sternenklaren Nachthimmel, die Felsen sind freundliche Brocken in Lavendel, Grau und Sand, und die Untertassen haben kleine lächelnde Gesichter. Die Regeln sind die des klassischen Arcade-Spiels.",
+          text: "Auf GameLake heißt das Spiel [Weltraumfelsen](/de/spiele/raumschiff-spiel/). Hops, die Schildkröte, fliegt ein Seerosen-Raumschiff durch einen sternenklaren Nachthimmel, die Felsen sind freundliche Brocken in Lavendel, Grau und Sand, und die Untertassen haben kleine lächelnde Gesichter. Die Regeln sind die des klassischen Arcade-Spiels.",
         },
       ],
     },

@@ -54,7 +54,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play the green lily pads and go first, and Hops the frog plays the pink lotus flowers.",
+          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play the green lily pads and go first, and Hops the turtle plays the pink lotus flowers.",
         },
         {
           type: "diagram",

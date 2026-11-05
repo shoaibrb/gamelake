@@ -176,7 +176,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "[Okey on GameLake](/games/okey/) puts you at a table with Hops the frog and his pond friends Pip and Shelly, at three levels. Tap **Runs**, **Groups** or **Pairs** to sort your rack, drag tiles to arrange them, and press **Teach me** to have Hops point at the tile to take or throw. You can also invite up to three friends online. Our [Okey strategy guide](/guides/okey-strategy/) covers how to win more hands.",
+          text: "[Okey on GameLake](/games/okey/) puts you at a table with Hops the turtle and his pond friends Pip and Shelly, at three levels. Tap **Runs**, **Groups** or **Pairs** to sort your rack, drag tiles to arrange them, and press **Teach me** to have Hops point at the tile to take or throw. You can also invite up to three friends online. Our [Okey strategy guide](/guides/okey-strategy/) covers how to win more hands.",
         },
       ],
     },

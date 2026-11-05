@@ -147,7 +147,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Agree on the variations before you start. Then put the rules to work with our [Farkle strategy guide](/guides/farkle-strategy/), or [play Farkle](/games/farkle/) against Hops the frog.",
+          text: "Agree on the variations before you start. Then put the rules to work with our [Farkle strategy guide](/guides/farkle-strategy/), or [play Farkle](/games/farkle/) against Hops the turtle.",
         },
       ],
     },

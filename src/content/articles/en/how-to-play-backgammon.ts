@@ -124,7 +124,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Ready to play? [Backgammon on GameLake](/games/backgammon/) lets you play Hops the frog at three levels, pass the phone to a friend, or play online with dice rolled by the server. **Teach me** suggests a move and explains why. Then try our [backgammon strategy guide](/guides/backgammon-strategy/).",
+          text: "Ready to play? [Backgammon on GameLake](/games/backgammon/) lets you play Hops the turtle at three levels, pass the phone to a friend, or play online with dice rolled by the server. **Teach me** suggests a move and explains why. Then try our [backgammon strategy guide](/guides/backgammon-strategy/).",
         },
       ],
     },

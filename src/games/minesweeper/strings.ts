@@ -148,7 +148,7 @@ const en: MsStrings = {
   share: "Share",
   copied: "Copied!",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Minesweeper Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak}-day streak\ngamelake.com/games/minesweeper/`,
+    `GameLake Minesweeper Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak}-day streak\ngamelake.com/games/minesweeper/`,
   stars: "Stars",
   next: "Next lake",
   hats: {
@@ -170,7 +170,7 @@ const en: MsStrings = {
   hop: {
     idle: [
       "Pick any pad. The first one is always safe!",
-      "Ribbit. Ready when you are.",
+      "Ready when you are.",
     ],
     think: ["Hmm… count the numbers.", "A 1 means one pufferfish nearby."],
     nervous: [
@@ -181,7 +181,7 @@ const en: MsStrings = {
     happy: [
       "Whoa, look at that splash!",
       "Big clear! Nice one!",
-      "Ribbit-tastic!",
+      "Fantastic!",
     ],
     win: ["You did it! Party on the lake!", "Champion of the pond!"],
     lost: ["Pfft… soaked. Again?", "That pufferfish got us. Rematch?"],
@@ -249,7 +249,7 @@ const es: MsStrings = {
   share: "Compartir",
   copied: "¡Copiado!",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Buscaminas Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/buscaminas/`,
+    `GameLake Buscaminas Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/buscaminas/`,
   stars: "Estrellas",
   next: "Siguiente lago",
   hats: {
@@ -271,7 +271,7 @@ const es: MsStrings = {
   hop: {
     idle: [
       "Elige cualquier nenúfar. ¡El primero siempre es seguro!",
-      "Croac. Cuando quieras.",
+      "Cuando quieras.",
     ],
     think: ["Mmm… cuenta los números.", "Un 1 significa un pez globo cerca."],
     nervous: [
@@ -279,7 +279,7 @@ const es: MsStrings = {
       "¡Uf, por poco!",
       "Me tiemblan las patas…",
     ],
-    happy: ["¡Mira qué salpicón!", "¡Gran despeje!", "¡Croac-tástico!"],
+    happy: ["¡Mira qué salpicón!", "¡Gran despeje!", "¡Fantástico!"],
     win: ["¡Lo lograste! ¡Fiesta en el lago!", "¡Campeón del estanque!"],
     lost: ["Pff… empapado. ¿Otra?", "Ese pez globo nos pilló. ¿Revancha?"],
   },
@@ -346,7 +346,7 @@ const pt: MsStrings = {
   share: "Compartilhar",
   copied: "Copiado!",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Campo Minado Diário #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak} dias seguidos\ngamelake.com/pt/jogos/campo-minado/`,
+    `GameLake Campo Minado Diário #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 ${streak} dias seguidos\ngamelake.com/pt/jogos/campo-minado/`,
   stars: "Estrelas",
   next: "Próximo lago",
   hats: {
@@ -368,7 +368,7 @@ const pt: MsStrings = {
   hop: {
     idle: [
       "Escolha qualquer folha. A primeira é sempre segura!",
-      "Croac. Quando quiser.",
+      "Quando quiser.",
     ],
     think: ["Hmm… conte os números.", "Um 1 quer dizer um baiacu por perto."],
     nervous: [
@@ -376,7 +376,7 @@ const pt: MsStrings = {
       "Ufa, essa foi por pouco!",
       "Minhas patas estão tremendo…",
     ],
-    happy: ["Olha esse respingo!", "Que limpeza!", "Croac-tástico!"],
+    happy: ["Olha esse respingo!", "Que limpeza!", "Fantástico!"],
     win: ["Conseguiu! Festa no lago!", "Campeão da lagoa!"],
     lost: ["Pff… encharcado. De novo?", "O baiacu pegou a gente. Revanche?"],
   },
@@ -443,7 +443,7 @@ const tr: MsStrings = {
   share: "Paylaş",
   copied: "Kopyalandı!",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Mayın Tarlası Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/mayin-tarlasi/`,
+    `GameLake Mayın Tarlası Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/mayin-tarlasi/`,
   stars: "Yıldız",
   next: "Sıradaki göl",
   hats: {
@@ -465,7 +465,7 @@ const tr: MsStrings = {
   hop: {
     idle: [
       "Bir nilüfer seç. İlki her zaman güvenli!",
-      "Vrak. Hazır olduğunda.",
+      "Hazır olduğunda.",
     ],
     think: ["Hmm… sayılara bak.", "1, yakında bir balon balığı demek."],
     nervous: [
@@ -473,7 +473,7 @@ const tr: MsStrings = {
       "Ooo, kıl payı!",
       "Ayak parmaklarım karıncalanıyor…",
     ],
-    happy: ["Şu sıçramaya bak!", "Harika temizlik!", "Vrak-tastik!"],
+    happy: ["Şu sıçramaya bak!", "Harika temizlik!", "Harika!"],
     win: ["Başardın! Gölde parti var!", "Gölün şampiyonu!"],
     lost: [
       "Pöf… sırılsıklam. Bir daha?",
@@ -543,7 +543,7 @@ const fr: MsStrings = {
   share: "Partager",
   copied: "Copié !",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Démineur du jour n°${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/demineur/`,
+    `GameLake Démineur du jour n°${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/demineur/`,
   stars: "Étoiles",
   next: "Lac suivant",
   hats: {
@@ -565,7 +565,7 @@ const fr: MsStrings = {
   hop: {
     idle: [
       "Choisissez un nénuphar. Le premier est toujours sûr !",
-      "Croâ. Quand vous voulez.",
+      "Quand vous voulez.",
     ],
     think: [
       "Hmm… comptez les chiffres.",
@@ -576,7 +576,7 @@ const fr: MsStrings = {
       "Ouf, c'était moins une !",
       "Mes orteils fourmillent…",
     ],
-    happy: ["Regardez cette éclaboussure !", "Joli coup !", "Croâ-tastique !"],
+    happy: ["Regardez cette éclaboussure !", "Joli coup !", "Fantastique !"],
     win: ["Bravo ! Fête sur le lac !", "Champion de la mare !"],
     lost: [
       "Pfff… trempé. On recommence ?",
@@ -647,7 +647,7 @@ const de: MsStrings = {
   share: "Teilen",
   copied: "Kopiert!",
   shareText: (n, diff, time, score, streak) =>
-    `🐸 GameLake Minesweeper Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/minesweeper/`,
+    `GameLake Minesweeper Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/minesweeper/`,
   stars: "Sterne",
   next: "Nächster See",
   hats: {
@@ -669,7 +669,7 @@ const de: MsStrings = {
   hop: {
     idle: [
       "Wähl ein Blatt. Das erste ist immer sicher!",
-      "Quak. Wenn du bereit bist.",
+      "Wenn du bereit bist.",
     ],
     think: [
       "Hmm… zähl die Zahlen.",
@@ -680,7 +680,7 @@ const de: MsStrings = {
       "Uff, das war knapp!",
       "Meine Zehen kribbeln…",
     ],
-    happy: ["Was für ein Platscher!", "Super geräumt!", "Quak-tastisch!"],
+    happy: ["Was für ein Platscher!", "Super geräumt!", "Fantastisch!"],
     win: ["Geschafft! Party auf dem See!", "Champion des Teichs!"],
     lost: [
       "Pff… klatschnass. Nochmal?",

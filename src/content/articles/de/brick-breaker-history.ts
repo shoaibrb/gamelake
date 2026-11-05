@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
             [
               "Fallende Extras",
               "1986",
-              "Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm, Laserfrosch",
+              "Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm, Laserschildkröte",
             ],
             [
               "Harte und unzerbrechliche Steine",

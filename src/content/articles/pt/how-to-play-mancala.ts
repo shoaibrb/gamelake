@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jeito mais rápido de aprender é jogar algumas partidas. No [Mancala do GameLake](/pt/jogos/mancala/) você pode jogar contra o sapo Hops no Fácil, Médio ou Difícil, passar o celular para um amigo no modo 2 jogadores ou jogar com alguém online. As pedras caem uma a uma, então dá para acompanhar cada jogada, a contagem aparece em cada cova e o botão **Me ensina** acende uma boa cova e explica o porquê, seja uma jogada extra, uma captura ou um monte para proteger.",
+          text: "O jeito mais rápido de aprender é jogar algumas partidas. No [Mancala do GameLake](/pt/jogos/mancala/) você pode jogar contra o Hops no Fácil, Médio ou Difícil, passar o celular para um amigo no modo 2 jogadores ou jogar com alguém online. As pedras caem uma a uma, então dá para acompanhar cada jogada, a contagem aparece em cada cova e o botão **Me ensina** acende uma boa cova e explica o porquê, seja uma jogada extra, uma captura ou um monte para proteger.",
         },
         {
           type: "p",

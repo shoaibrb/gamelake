@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Gerade kein Freund frei? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Schach sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops, der Frosch, hin und beantwortet Remisangebote selbst. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Brett.",
+          text: "Gerade kein Freund frei? **Schnelles Spiel** bringt dich mit der nächsten Person zusammen, die eine Partie Schach sucht. Kommt in **20 Sekunden** niemand, setzt sich Hops, die Schildkröte, hin und beantwortet Remisangebote selbst. Siege gegen echte Menschen landen im Tab **Online** der Bestenliste unter dem Brett.",
         },
         {
           type: "tip",

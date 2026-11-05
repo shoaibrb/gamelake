@@ -95,7 +95,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       },
     },
     hop: {
-      start: ["Ready, set, run!", "Go, dino, go!", "Ribbit! Off we go!"],
+      start: ["Ready, set, run!", "Go, dino, go!", "Off we go!"],
       milestone: (m) => `${m} metres! Keep going!`,
       berry: ["Yum, berries!", "Tasty!", "Berry nice!"],
       close: ["Phew, close one!", "Just made it!", "Whoa, nice jump!"],
@@ -157,7 +157,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       start: [
         "Preparados, listos, ¡a correr!",
         "¡Vamos, dino!",
-        "¡Croac! ¡Allá vamos!",
+        "¡Allá vamos!",
       ],
       milestone: (m) => `¡${m} metros! ¡Sigue así!`,
       berry: ["¡Ñam, bayas!", "¡Qué ricas!", "¡Bayas!"],
@@ -220,7 +220,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       start: [
         "Preparar, apontar, correr!",
         "Vai, dino, vai!",
-        "Croac! Lá vamos nós!",
+        "Lá vamos nós!",
       ],
       milestone: (m) => `${m} metros! Continue!`,
       berry: ["Hum, frutinhas!", "Que delícia!", "Frutinha!"],
@@ -341,7 +341,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       start: [
         "À vos marques, prêts, courez !",
         "Allez, dino !",
-        "Coâ ! C'est parti !",
+        "C'est parti !",
       ],
       milestone: (m) => `${m} mètres ! Continue !`,
       berry: ["Miam, des baies !", "Délicieux !", "Des baies !"],
@@ -404,7 +404,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       start: [
         "Auf die Plätze, fertig, los!",
         "Lauf, Dino, lauf!",
-        "Quak! Los geht's!",
+        "Los geht's!",
       ],
       milestone: (m) => `${m} Meter! Weiter so!`,
       berry: ["Mmh, Beeren!", "Lecker!", "Beeren!"],

@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Amiral Battı, rakibin gemilerini kare kare tahmin ederek batırdığın klasik oyundur. GameLake'te kurbağa Hops'a karşı ya da online bir masada gerçek bir kişiye karşı oynayabilirsin. Tanıdığın biriyle oyuna şöyle başlarsın:",
+          text: "Amiral Battı, rakibin gemilerini kare kare tahmin ederek batırdığın klasik oyundur. GameLake'te kaplumbağa Hops'a karşı ya da online bir masada gerçek bir kişiye karşı oynayabilirsin. Tanıdığın biriyle oyuna şöyle başlarsın:",
         },
         {
           type: "ol",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Oyunuma kimse gelmezse ne olur?",
-      "Arkadaş masası bir saate kadar açık kalır. Hızlı eşleşmede 20 saniye içinde kimse gelmezse kurbağa Hops yerine oturur ve ona karşı oynarsın.",
+      "Arkadaş masası bir saate kadar açık kalır. Hızlı eşleşmede 20 saniye içinde kimse gelmezse kaplumbağa Hops yerine oturur ve ona karşı oynarsın.",
     ],
     [
       "Oyundan sonra tekrar oynayabilir miyiz?",

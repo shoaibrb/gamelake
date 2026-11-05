@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Prêt à jouer ? Avec le [backgammon de GameLake](/fr/jeux/backgammon/), vous affrontez Hops la grenouille à trois niveaux, vous passez le téléphone à un ami ou vous jouez en ligne avec des dés lancés par le serveur. **Apprends-moi** vous propose un coup et explique pourquoi. Lisez ensuite notre guide de [stratégie au backgammon](/fr/guides/strategie-backgammon/).",
+          text: "Prêt à jouer ? Avec le [backgammon de GameLake](/fr/jeux/backgammon/), vous affrontez Hops la tortue à trois niveaux, vous passez le téléphone à un ami ou vous jouez en ligne avec des dés lancés par le serveur. **Apprends-moi** vous propose un coup et explique pourquoi. Lisez ensuite notre guide de [stratégie au backgammon](/fr/guides/strategie-backgammon/).",
         },
       ],
     },

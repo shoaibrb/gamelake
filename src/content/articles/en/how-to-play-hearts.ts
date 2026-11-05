@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Unlike most card games, you don't want to win tricks. You want to avoid winning the ones with penalty cards in them: the 13 hearts and the Queen of spades. Points are bad, and the lowest total at the end wins. You can try every rule below in the [GameLake Hearts game](/games/hearts/), where you play against Hops the frog and his pond friends Pip and Shelly.",
+          text: "Unlike most card games, you don't want to win tricks. You want to avoid winning the ones with penalty cards in them: the 13 hearts and the Queen of spades. Points are bad, and the lowest total at the end wins. You can try every rule below in the [GameLake Hearts game](/games/hearts/), where you play against Hops the turtle and his pond friends Pip and Shelly.",
         },
       ],
     },

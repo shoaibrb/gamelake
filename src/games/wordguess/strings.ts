@@ -135,7 +135,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "I'm thinking of a 5-letter word. Can you guess it?",
-      warm: ["Ooh, getting warm!", "Nice clues!", "Ribbit, you're close!"],
+      warm: ["Ooh, getting warm!", "Nice clues!", "You're close!"],
       cold: ["None of those. That helps too!", "Cold water! Try new letters."],
       last: "Last try. You can do it!",
       lost: "Aww. Want another word?",
@@ -198,7 +198,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "Estoy pensando en una palabra de 5 letras. ¿La adivinas?",
-      warm: ["¡Uy, caliente, caliente!", "¡Buenas pistas!", "¡Croac, ya casi!"],
+      warm: ["¡Uy, caliente, caliente!", "¡Buenas pistas!", "¡Ya casi!"],
       cold: [
         "Ninguna de esas. ¡También ayuda!",
         "¡Agua fría! Prueba letras nuevas.",
@@ -267,7 +267,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "Pensei numa palavra de 5 letras. Consegue adivinhar?",
-      warm: ["Opa, está esquentando!", "Boas pistas!", "Croac, quase lá!"],
+      warm: ["Opa, está esquentando!", "Boas pistas!", "Quase lá!"],
       cold: [
         "Nenhuma dessas. Isso também ajuda!",
         "Água fria! Tente letras novas.",
@@ -335,7 +335,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "5 harfli bir kelime tuttum. Bulabilir misin?",
-      warm: ["Ooo, ısınıyor!", "Güzel ipuçları!", "Vrak, çok yakınsın!"],
+      warm: ["Ooo, ısınıyor!", "Güzel ipuçları!", "Çok yakınsın!"],
       cold: ["Hiçbiri yok. Bu da işe yarar!", "Soğuk su! Yeni harfler dene."],
       last: "Son deneme. Yapabilirsin!",
       lost: "Off. Yeni bir kelime ister misin?",
@@ -400,7 +400,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "Je pense à un mot de 5 lettres. Vous le trouvez ?",
-      warm: ["Oh, ça chauffe !", "Jolis indices !", "Croâ, presque !"],
+      warm: ["Oh, ça chauffe !", "Jolis indices !", "Presque !"],
       cold: [
         "Aucune de celles-là. Ça aide aussi !",
         "Eau froide ! Essayez d'autres lettres.",
@@ -467,7 +467,7 @@ export const wgStrings: Record<Locale, WgStrings> = {
     },
     hop: {
       start: "Ich denke an ein Wort mit 5 Buchstaben. Errätst du es?",
-      warm: ["Oh, es wird warm!", "Gute Hinweise!", "Quak, fast!"],
+      warm: ["Oh, es wird warm!", "Gute Hinweise!", "Fast!"],
       cold: [
         "Keiner davon. Das hilft auch!",
         "Kaltes Wasser! Probier neue Buchstaben.",

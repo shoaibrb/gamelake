@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Hops la grenouille pilote un vaisseau nénuphar dans un ciel étoilé, les rochers sont de gentils blocs lavande, gris et sable, et les soucoupes ont de petits visages souriants. Les règles sont celles du classique d'arcade.",
+          text: "Sur GameLake, le jeu s'appelle [Rochers de l'espace](/fr/jeux/jeu-de-vaisseau-spatial/). Hops la tortue pilote un vaisseau nénuphar dans un ciel étoilé, les rochers sont de gentils blocs lavande, gris et sable, et les soucoupes ont de petits visages souriants. Les règles sont celles du classique d'arcade.",
         },
       ],
     },

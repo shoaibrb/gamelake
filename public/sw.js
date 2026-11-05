@@ -77,12 +77,12 @@ self.addEventListener("fetch", (e) => {
    no message content ever passes through a push service. The page stores the
    player's language and where to open in the cache under /__gl_push. */
 const REMINDER = {
-  en: ["New daily puzzles are ready 🐸", "Today's crossword, sudoku and more are waiting. Keep your streak going!"],
-  es: ["Nuevos retos diarios listos 🐸", "El crucigrama, el sudoku y más de hoy te esperan. ¡Mantén tu racha!"],
-  pt: ["Novos desafios do dia prontos 🐸", "As palavras cruzadas, o sudoku e mais de hoje estão esperando. Mantenha a sequência!"],
-  tr: ["Yeni günlük bulmacalar hazır 🐸", "Bugünün bulmacası, sudokusu ve fazlası seni bekliyor. Serini sürdür!"],
-  fr: ["Nouveaux défis du jour prêts 🐸", "Les mots croisés, le sudoku et plus encore vous attendent. Gardez votre série !"],
-  de: ["Neue Tagesrätsel sind da 🐸", "Das heutige Kreuzworträtsel, Sudoku und mehr warten auf dich. Halte deine Serie!"],
+  en: ["New daily puzzles are ready", "Today's crossword, sudoku and more are waiting. Keep your streak going!"],
+  es: ["Nuevos retos diarios listos", "El crucigrama, el sudoku y más de hoy te esperan. ¡Mantén tu racha!"],
+  pt: ["Novos desafios do dia prontos", "As palavras cruzadas, o sudoku e mais de hoje estão esperando. Mantenha a sequência!"],
+  tr: ["Yeni günlük bulmacalar hazır", "Bugünün bulmacası, sudokusu ve fazlası seni bekliyor. Serini sürdür!"],
+  fr: ["Nouveaux défis du jour prêts", "Les mots croisés, le sudoku et plus encore vous attendent. Gardez votre série !"],
+  de: ["Neue Tagesrätsel sind da", "Das heutige Kreuzworträtsel, Sudoku und mehr warten auf dich. Halte deine Serie!"],
 };
 
 self.addEventListener("push", (e) => {

@@ -553,7 +553,7 @@ export function Spades({ locale }: { locale: Locale }) {
         xp: r.xpGained,
         hats: r.newHats,
         leveled: r.leveledUp,
-        share: `${t.yourScore} ${pts} · ${t.par} ${p0} ${pts > p0 ? "🏆" : pts === p0 ? "🤝" : "🐸"}`,
+        share: `${t.yourScore} ${pts} · ${t.par} ${p0} ${pts > p0 ? "🏆" : pts === p0 ? "🤝" : "😅"}`,
         primary: { label: c.playAgain, onClick: () => chooseMode("medium") },
       });
     if (!won) return setTimeout(show, 700);

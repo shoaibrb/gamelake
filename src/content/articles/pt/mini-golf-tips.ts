@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, toque em **Me ensina** e o sapo Hops testa centenas de tacadas com a física real do jogo, fica com as que ainda funcionam se a sua mão tremer um pouco e desenha a melhor linha e a força no percurso. Ele também explica o porquê: \"Tabele na parede da esquerda, para ela voltar rolando até o buraco. Essa linha passa pelo tronco.\" Toque em **Tacar** para jogá-la (em buracos com troncos ou moinhos o Hops espera o momento que planejou) e veja o que acontece, depois tente a próxima sozinho. Uma rodada com o Me ensina conta como treino, então fica fora do seu recorde e do ranking.",
+          text: "No [Mini Golf](/pt/jogos/mini-golf/) do GameLake, toque em **Me ensina** e o Hops testa centenas de tacadas com a física real do jogo, fica com as que ainda funcionam se a sua mão tremer um pouco e desenha a melhor linha e a força no percurso. Ele também explica o porquê: \"Tabele na parede da esquerda, para ela voltar rolando até o buraco. Essa linha passa pelo tronco.\" Toque em **Tacar** para jogá-la (em buracos com troncos ou moinhos o Hops espera o momento que planejou) e veja o que acontece, depois tente a próxima sozinho. Uma rodada com o Me ensina conta como treino, então fica fora do seu recorde e do ranking.",
         },
         {
           type: "p",

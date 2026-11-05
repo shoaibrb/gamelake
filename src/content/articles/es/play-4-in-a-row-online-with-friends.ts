@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El 4 en raya es el clásico juego de soltar fichas en un tablero vertical que muchos conocen como Conecta 4. En GameLake puedes jugar contra Hops, la rana, contra un amigo en la misma pantalla o contra un amigo que esté en otro sitio, en una mesa online:",
+          text: "El 4 en raya es el clásico juego de soltar fichas en un tablero vertical que muchos conocen como Conecta 4. En GameLake puedes jugar contra Hops, la tortuga, contra un amigo en la misma pantalla o contra un amigo que esté en otro sitio, en una mesa online:",
         },
         {
           type: "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Puedo jugar contra alguien al azar?",
-      "Sí. Elige Partida rápida para jugar con la próxima persona que esté buscando partida. Si nadie aparece en 20 segundos, juegas contra Hops, la rana.",
+      "Sí. Elige Partida rápida para jugar con la próxima persona que esté buscando partida. Si nadie aparece en 20 segundos, juegas contra Hops, la tortuga.",
     ],
     [
       "¿Quién empieza en las partidas online?",

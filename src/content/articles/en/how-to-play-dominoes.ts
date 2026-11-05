@@ -168,7 +168,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake's dominoes](/games/dominoes/) is a two-player game: you against Hops the frog. You each get 7 tiles from a double-six set and the other 14 form the boneyard. The highest double starts, or the heaviest tile if neither of you has one.",
+          text: "[GameLake's dominoes](/games/dominoes/) is a two-player game: you against Hops the turtle. You each get 7 tiles from a double-six set and the other 14 form the boneyard. The highest double starts, or the heaviest tile if neither of you has one.",
         },
         {
           type: "ul",
@@ -260,7 +260,7 @@ const article: Article = {
     ],
     [
       "Can you play dominoes with 2 players?",
-      "Yes. Two players is the classic game: 7 tiles each, 14 in the boneyard, first to 100. On GameLake you can play one-on-one against Hops the frog for free.",
+      "Yes. Two players is the classic game: 7 tiles each, 14 in the boneyard, first to 100. On GameLake you can play one-on-one against Hops the turtle for free.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

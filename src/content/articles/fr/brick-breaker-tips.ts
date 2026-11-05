@@ -92,7 +92,7 @@ const article: TranslatedArticle = {
           items: [
             "Cassez les **briques solides** (pierres et glace) pendant un combo si vous pouvez : un bloc de glace vaut 40 points, donc 200 à ×5.",
             "**Trois perles** est une machine à combos. Plusieurs perles cassent des briques pendant que le combo monte, et il ne repart à zéro que quand l'une d'elles touche la bûche.",
-            "Les tirs de la **Grenouille laser** comptent aussi : chaque brique qu'elle casse s'ajoute au combo.",
+            "Les tirs de la **Tortue laser** comptent aussi : chaque brique qu'elle casse s'ajoute au combo.",
           ],
         },
       ],
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
               "Attrapez, glissez où vous voulez, puis levez le doigt pour envoyer la perle exactement où vous visez.",
             ],
             [
-              "Grenouille laser",
+              "Tortue laser",
               "Placez la bûche sous une colonne de pierres ou de glace et laissez les tirs la grignoter.",
             ],
           ],

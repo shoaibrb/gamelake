@@ -63,7 +63,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Try this deal again",
     hop: {
       start: "Pairs that make 13 go. Kings go alone!",
-      nice: ["Thirteen!", "Nice pair!", "Ribbit, clean!", "Down they go!"],
+      nice: ["Thirteen!", "Nice pair!", "Clean!", "Down they go!"],
       king: ["Kings go solo!", "Bye bye, King!"],
       peak: "Only the peak is left!",
       lastPass: "Last trip through the deck. Look carefully!",
@@ -106,7 +106,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Repetir esta mano",
     hop: {
       start: "Las parejas que suman 13 se van. ¡Los reyes, solos!",
-      nice: ["¡Trece!", "¡Buena pareja!", "¡Croac, limpio!", "¡Fuera!"],
+      nice: ["¡Trece!", "¡Buena pareja!", "¡Limpio!", "¡Fuera!"],
       king: ["¡El rey se va solo!", "¡Adiós, rey!"],
       peak: "¡Solo queda la cima!",
       lastPass: "Última vuelta al mazo. ¡Mira bien!",
@@ -149,7 +149,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Jogar esta mão de novo",
     hop: {
       start: "Pares que somam 13 saem. Reis saem sozinhos!",
-      nice: ["Treze!", "Belo par!", "Croac, limpinho!", "Lá se vão!"],
+      nice: ["Treze!", "Belo par!", "Limpinho!", "Lá se vão!"],
       king: ["Rei sai sozinho!", "Tchau, rei!"],
       peak: "Só falta o topo!",
       lastPass: "Última volta no monte. Olhe com atenção!",
@@ -192,7 +192,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Bu eli yeniden oyna",
     hop: {
       start: "13 eden çiftler gider. Papazlar tek başına!",
-      nice: ["On üç!", "Güzel çift!", "Vrak, tertemiz!", "Gitti işte!"],
+      nice: ["On üç!", "Güzel çift!", "Tertemiz!", "Gitti işte!"],
       king: ["Papaz tek başına gider!", "Hoşça kal, papaz!"],
       peak: "Sadece tepe kaldı!",
       lastPass: "Destede son tur. Dikkatli bak!",
@@ -235,7 +235,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Rejouer cette donne",
     hop: {
       start: "Les paires qui font 13 s'en vont. Les rois partent seuls !",
-      nice: ["Treize !", "Belle paire !", "Croâ, propre !", "Et hop, parties !"],
+      nice: ["Treize !", "Belle paire !", "Propre !", "Et hop, parties !"],
       king: ["Le roi part seul !", "Au revoir, le roi !"],
       peak: "Il ne reste que le sommet !",
       lastPass: "Dernier tour de pioche. Regardez bien !",
@@ -278,7 +278,7 @@ export const pyrStrings: Record<Locale, PyrStrings> = {
     retry: "Dieses Spiel wiederholen",
     hop: {
       start: "Paare mit 13 fliegen raus. Könige gehen allein!",
-      nice: ["Dreizehn!", "Schönes Paar!", "Quak, sauber!", "Weg damit!"],
+      nice: ["Dreizehn!", "Schönes Paar!", "Sauber!", "Weg damit!"],
       king: ["Könige gehen allein!", "Tschüss, König!"],
       peak: "Nur noch die Spitze!",
       lastPass: "Letzte Runde durch den Stapel. Schau genau hin!",

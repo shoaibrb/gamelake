@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Hops, la rana, pilota una nave nenúfar por un cielo nocturno lleno de estrellas, las rocas son bultos simpáticos de color lavanda, gris y arena, y los platillos tienen caritas sonrientes. Las reglas son las del arcade clásico.",
+          text: "En GameLake el juego se llama [Rocas espaciales](/es/juegos/juego-de-naves-espaciales/). Hops, la tortuga, pilota una nave nenúfar por un cielo nocturno lleno de estrellas, las rocas son bultos simpáticos de color lavanda, gris y arena, y los platillos tienen caritas sonrientes. Las reglas son las del arcade clásico.",
         },
       ],
     },

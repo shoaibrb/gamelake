@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Sobre GameLake**: nuestro [juego de dominó](/es/juegos/domino/) es el dominó clásico de robar o de bloqueo para dos jugadores, con un juego doble seis, contra Hops, la rana; no es el tren mexicano. Las habilidades de casar y contar fichas son las mismas, así que es una forma rápida de practicar entre noche y noche de juegos en familia.",
+          text: "**Sobre GameLake**: nuestro [juego de dominó](/es/juegos/domino/) es el dominó clásico de robar o de bloqueo para dos jugadores, con un juego doble seis, contra Hops, la tortuga; no es el tren mexicano. Las habilidades de casar y contar fichas son las mismas, así que es una forma rápida de practicar entre noche y noche de juegos en familia.",
         },
       ],
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Puedo jugar al tren mexicano en GameLake?",
-      "No. El dominó de GameLake es el clásico de robar y de bloqueo con un juego doble seis, uno contra uno frente a Hops, la rana, gratis en el navegador.",
+      "No. El dominó de GameLake es el clásico de robar y de bloqueo con un juego doble seis, uno contra uno frente a Hops, la tortuga, gratis en el navegador.",
     ],
   ],
   related: [

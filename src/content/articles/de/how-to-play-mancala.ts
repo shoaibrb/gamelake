@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Am schnellsten lernst du Kalaha, wenn du ein paar Partien spielst. Bei [Kalaha auf GameLake](/de/spiele/kalaha-spiel/) spielst du gegen Hops, den Frosch, auf Leicht, Mittel oder Schwer, gibst im Modus 2 Spieler das Handy an einen Freund weiter oder spielst online gegen jemanden. Die Steine fallen einzeln, sodass du jeden Zug verfolgen kannst, auf jeder Mulde steht, wie viele darin liegen, und **Zeig's mir** leuchtet eine gute Mulde an und sagt dir, warum: Extrazug, Beute oder ein Haufen, den du schützen solltest.",
+          text: "Am schnellsten lernst du Kalaha, wenn du ein paar Partien spielst. Bei [Kalaha auf GameLake](/de/spiele/kalaha-spiel/) spielst du gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, gibst im Modus 2 Spieler das Handy an einen Freund weiter oder spielst online gegen jemanden. Die Steine fallen einzeln, sodass du jeden Zug verfolgen kannst, auf jeder Mulde steht, wie viele darin liegen, und **Zeig's mir** leuchtet eine gute Mulde an und sagt dir, warum: Extrazug, Beute oder ein Haufen, den du schützen solltest.",
         },
         {
           type: "p",

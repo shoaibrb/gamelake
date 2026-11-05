@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Entraînez-vous contre Hops la grenouille sur GameLake : en Facile, il voit deux coups à l'avance, en Moyen quatre et en Difficile six, si bien que chaque niveau met les idées ci-dessus un peu plus à l'épreuve. Vous pouvez aussi affronter un ami sur le même appareil. Le joueur qui commence change à chaque revanche, ce qui permet de s'exercer au plan du premier comme du second joueur. Si ce genre de réflexion vous plaît, lisez [comment gagner au morpion](/fr/guides/comment-gagner-au-morpion/), qui repose sur la même idée de double menace.",
+          text: "Entraînez-vous contre Hops la tortue sur GameLake : en Facile, il voit deux coups à l'avance, en Moyen quatre et en Difficile six, si bien que chaque niveau met les idées ci-dessus un peu plus à l'épreuve. Vous pouvez aussi affronter un ami sur le même appareil. Le joueur qui commence change à chaque revanche, ce qui permet de s'exercer au plan du premier comme du second joueur. Si ce genre de réflexion vous plaît, lisez [comment gagner au morpion](/fr/guides/comment-gagner-au-morpion/), qui repose sur la même idée de double menace.",
         },
       ],
     },

@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Das Onlinespiel behält die Teile von Ping Pong, die auf dem Bildschirm Spaß machen. Du und Hops, der Frosch, steht euch an einem Tisch gegenüber, der auf dem See schwimmt. Du schiebst deinen Schläger an deinem Ende entlang; der Ball kommt ohne Aufspringen auf dem Tisch zu dir, und wenn er an einem Schläger vorbeikommt, bekommt der andere Spieler den Punkt. Bis 11, mit 2 Punkten Vorsprung, und der Aufschlag wechselt alle zwei Punkte.",
+          text: "Das Onlinespiel behält die Teile von Ping Pong, die auf dem Bildschirm Spaß machen. Du und Hops, die Schildkröte, steht euch an einem Tisch gegenüber, der auf dem See schwimmt. Du schiebst deinen Schläger an deinem Ende entlang; der Ball kommt ohne Aufspringen auf dem Tisch zu dir, und wenn er an einem Schläger vorbeikommt, bekommt der andere Spieler den Punkt. Bis 11, mit 2 Punkten Vorsprung, und der Aufschlag wechselt alle zwei Punkte.",
         },
         {
           type: "diagram",

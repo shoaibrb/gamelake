@@ -96,7 +96,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Cards left",
     hop: {
       start: "One higher or one lower, any suit. Clear the columns!",
-      nice: ["Fore!", "Nice run!", "Ribbit, on the green!", "Keep it rolling!"],
+      nice: ["Fore!", "Nice run!", "On the green!", "Keep it rolling!"],
       king: "Nothing goes on a King. Draw a new card!",
       last: "Last card on the table!",
       out: "That's the hole. Let's count the cards.",
@@ -150,7 +150,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Cartas restantes",
     hop: {
       start: "Una más o una menos, de cualquier palo. ¡Despeja las columnas!",
-      nice: ["¡Bola va!", "¡Buena racha!", "¡Croac, al green!", "¡Sigue así!"],
+      nice: ["¡Bola va!", "¡Buena racha!", "¡Al green!", "¡Sigue así!"],
       king: "Sobre un rey no va nada. ¡Saca otra carta!",
       last: "¡Última carta en la mesa!",
       out: "Se acabó el hoyo. Vamos a contar las cartas.",
@@ -204,7 +204,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Cartas restantes",
     hop: {
       start: "Uma acima ou uma abaixo, qualquer naipe. Limpe as colunas!",
-      nice: ["Olha a bola!", "Bela sequência!", "Croac, no green!", "Continua assim!"],
+      nice: ["Olha a bola!", "Bela sequência!", "No green!", "Continua assim!"],
       king: "Nada vai sobre um rei. Compre outra carta!",
       last: "Última carta na mesa!",
       out: "Fim do buraco. Vamos contar as cartas.",
@@ -258,7 +258,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Kalan kart",
     hop: {
       start: "Bir büyük ya da bir küçük, tür fark etmez. Sütunları temizle!",
-      nice: ["Fore!", "Güzel seri!", "Vrak, yeşilde!", "Devam!"],
+      nice: ["Fore!", "Güzel seri!", "Yeşilde!", "Devam!"],
       king: "Papazın üstüne bir şey gelmez. Yeni kart çek!",
       last: "Masada son kart!",
       out: "Delik bitti. Kartları sayalım.",
@@ -312,7 +312,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Cartes restantes",
     hop: {
       start: "Un au-dessus ou un en dessous, toutes couleurs. Videz les colonnes !",
-      nice: ["Fore !", "Belle série !", "Croâ, sur le green !", "Continuez !"],
+      nice: ["Fore !", "Belle série !", "Sur le green !", "Continuez !"],
       king: "Rien ne va sur un roi. Tirez une nouvelle carte !",
       last: "Dernière carte sur la table !",
       out: "Le trou est fini. Comptons les cartes.",
@@ -366,7 +366,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
     cardsLeft: "Karten übrig",
     hop: {
       start: "Einen höher oder einen niedriger, jede Farbe. Räum die Spalten ab!",
-      nice: ["Fore!", "Schöne Serie!", "Quak, aufs Grün!", "Weiter so!"],
+      nice: ["Fore!", "Schöne Serie!", "Aufs Grün!", "Weiter so!"],
       king: "Auf einen König kommt nichts. Zieh eine neue Karte!",
       last: "Letzte Karte auf dem Tisch!",
       out: "Das Loch ist vorbei. Zählen wir die Karten.",

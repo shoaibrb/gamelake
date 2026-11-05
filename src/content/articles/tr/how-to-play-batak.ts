@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Aşağıdaki bütün kuralları [GameLake'te Batak](/tr/oyunlar/batak/) oynayarak, kurbağa Hops ve göletteki arkadaşları Shelly ile Pip'e karşı deneyebilirsin.",
+          text: "Aşağıdaki bütün kuralları [GameLake'te Batak](/tr/oyunlar/batak/) oynayarak, kaplumbağa Hops ve göletteki arkadaşları Shelly ile Pip'e karşı deneyebilirsin.",
         },
       ],
     },

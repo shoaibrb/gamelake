@@ -16,7 +16,7 @@ const fr: LegalSet = {
       {
         heading: "Voici Hops",
         body: [
-          "Hops est la grenouille qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et collectionne des chapeaux à mesure que vous montez de niveau.",
+          "Hops est la tortue qui vit sur le lac. Il vous encourage, transpire quand vous approchez d'un poisson-globe, joue contre vous aux jeux de société et collectionne des chapeaux à mesure que vous montez de niveau.",
         ],
       },
       {

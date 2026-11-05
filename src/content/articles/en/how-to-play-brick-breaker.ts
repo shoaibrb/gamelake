@@ -140,9 +140,9 @@ const article: Article = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Five power-up bubbles in a row: yellow with a double arrow, pink with three dots, blue with a spiral, lime with a cup shape and green with a little frog face.",
+          alt: "Five power-up bubbles in a row: yellow with a double arrow, pink with three dots, blue with a spiral, lime with a cup shape and green with a little turtle face.",
           caption:
-            "From left to right: Long log, Three pearls, Slow pearl, Sticky log and Laser frog.",
+            "From left to right: Long log, Three pearls, Slow pearl, Sticky log and Laser turtle.",
         },
         {
           type: "table",
@@ -169,8 +169,8 @@ const article: Article = {
               "12 seconds",
             ],
             [
-              "Laser frog",
-              "A frog sits on the log and zaps the bricks above it twice a second",
+              "Laser turtle",
+              "A little turtle sits on the log and zaps the bricks above it twice a second",
               "8 seconds",
             ],
           ],

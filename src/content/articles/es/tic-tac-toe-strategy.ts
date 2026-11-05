@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Por simetría solo hay tres primeras jugadas distintas: las cuatro esquinas son la misma jugada girada, y lo mismo pasa con los cuatro laterales. Comprobamos todas las respuestas a cada una con un programa minimax, el mismo tipo de búsqueda completa que usa Hops, la rana, en Difícil, y separamos las respuestas que aguantan el empate de las que pierden contra un juego correcto.",
+          text: "Por simetría solo hay tres primeras jugadas distintas: las cuatro esquinas son la misma jugada girada, y lo mismo pasa con los cuatro laterales. Comprobamos todas las respuestas a cada una con un programa minimax, el mismo tipo de búsqueda completa que usa Hops, la tortuga, en Difícil, y separamos las respuestas que aguantan el empate de las que pierden contra un juego correcto.",
         },
         {
           type: "table",

@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) garde les règles classiques (le premier à 7, chacun sa moitié, le service pour celui qui a encaissé) sur une table de lac, avec un nénuphar pour maillet et une perle pour palet. Vous pouvez affronter Hops la grenouille sur trois niveaux ou un ami sur le même appareil, activer le **Look classique** pour une table d'arcade blanche avec trous d'air et tableau de score à LED, ou activer **Apprends-moi** pour que Hops vous montre où vous placer et quel tir jouer.",
+          text: "Le [Air Hockey de GameLake](/fr/jeux/air-hockey/) garde les règles classiques (le premier à 7, chacun sa moitié, le service pour celui qui a encaissé) sur une table de lac, avec un nénuphar pour maillet et une perle pour palet. Vous pouvez affronter Hops la tortue sur trois niveaux ou un ami sur le même appareil, activer le **Look classique** pour une table d'arcade blanche avec trous d'air et tableau de score à LED, ou activer **Apprends-moi** pour que Hops vous montre où vous placer et quel tir jouer.",
         },
       ],
     },

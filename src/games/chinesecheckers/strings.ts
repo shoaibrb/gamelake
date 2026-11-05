@@ -8,7 +8,7 @@ export type CCStrings = {
   setupFriends: string;
   players: (n: number) => string;
   start: string;
-  /** By character: you, Hops the frog, Pip the duck, Shelly the turtle, Finn the fish, Lily the dragonfly. */
+  /** By character: you, Hops the turtle, Pip the duck, Shelly the snail, Finn the fish, Lily the dragonfly. */
   names: [string, string, string, string, string, string];
   player: (n: number) => string;
   turnOf: (name: string) => string;

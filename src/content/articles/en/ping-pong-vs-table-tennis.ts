@@ -134,7 +134,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Whatever you call it, you can play right now in your browser: the [GameLake ping pong game](/games/ping-pong-game/) puts you against Hops the frog on a table floating on the lake, with Easy, Medium and Hard levels, 2 players on one device, and real-time games against a friend online. It keeps the real scoring (first to 11, win by 2, two serves each) and adds angles off the paddle, spin and a rally that speeds up.",
+          text: "Whatever you call it, you can play right now in your browser: the [GameLake ping pong game](/games/ping-pong-game/) puts you against Hops the turtle on a table floating on the lake, with Easy, Medium and Hard levels, 2 players on one device, and real-time games against a friend online. It keeps the real scoring (first to 11, win by 2, two serves each) and adds angles off the paddle, spin and a rally that speeds up.",
         },
         {
           type: "diagram",

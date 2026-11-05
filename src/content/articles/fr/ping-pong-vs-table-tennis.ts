@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) vous oppose à Hops la grenouille sur une table qui flotte sur le lac, avec les niveaux Facile, Moyen et Difficile, 2 joueurs sur un appareil et des parties en temps réel contre un ami en ligne. Il garde le vrai compte des points (le premier à 11, deux points d'écart, deux services chacun) et ajoute les angles de la raquette, l'effet et des échanges qui accélèrent.",
+          text: "Quel que soit le nom que vous lui donnez, vous pouvez jouer tout de suite dans votre navigateur : le [jeu de ping-pong de GameLake](/fr/jeux/jeu-de-ping-pong/) vous oppose à Hops la tortue sur une table qui flotte sur le lac, avec les niveaux Facile, Moyen et Difficile, 2 joueurs sur un appareil et des parties en temps réel contre un ami en ligne. Il garde le vrai compte des points (le premier à 11, deux points d'écart, deux services chacun) et ajoute les angles de la raquette, l'effet et des échanges qui accélèrent.",
         },
         {
           type: "diagram",

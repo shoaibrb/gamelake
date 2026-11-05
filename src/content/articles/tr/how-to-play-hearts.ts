@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Çoğu iskambil oyununun aksine el almak istemezsin. Ceza kartları taşıyan ellerden kaçarsın: 13 kupa ve maça kızı. Puan kötüdür, en düşük toplam kazanır. Bütün bu kuralları, kurbağa Hops ve göletteki arkadaşları Pip ile Shelly'ye karşı oynadığın [GameLake'te Hearts](/tr/oyunlar/hearts/) oyununda deneyebilirsin.",
+          text: "Çoğu iskambil oyununun aksine el almak istemezsin. Ceza kartları taşıyan ellerden kaçarsın: 13 kupa ve maça kızı. Puan kötüdür, en düşük toplam kazanır. Bütün bu kuralları, kaplumbağa Hops ve göletteki arkadaşları Pip ile Shelly'ye karşı oynadığın [GameLake'te Hearts](/tr/oyunlar/hearts/) oyununda deneyebilirsin.",
         },
       ],
     },

@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Hemen denemek ister misin? Kurbağa Hops'a karşı [ücretsiz Air Hockey oyna](/tr/oyunlar/air-hockey/). Kolay'da yavaştır ve çoğu zaman bir adım geç kalır, öğrenmek için iyi bir yer.",
+          text: "Hemen denemek ister misin? Kaplumbağa Hops'a karşı [ücretsiz Air Hockey oyna](/tr/oyunlar/air-hockey/). Kolay'da yavaştır ve çoğu zaman bir adım geç kalır, öğrenmek için iyi bir yer.",
         },
       ],
     },

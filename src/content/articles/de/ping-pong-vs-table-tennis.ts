@@ -135,7 +135,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Egal wie du es nennst, du kannst gleich im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) stellt dich an einem Tisch, der auf dem See schwimmt, gegen Hops, den Frosch, mit den Levels Leicht, Mittel und Schwer, 2 Spielern an einem Gerät und Echtzeit-Spielen online gegen einen Freund. Es behält die echte Zählweise (bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge) und bringt Winkel über die Schlägerkante, Effet und einen Ballwechsel, der immer schneller wird.",
+          text: "Egal wie du es nennst, du kannst gleich im Browser spielen: Das [Ping-Pong-Spiel von GameLake](/de/spiele/ping-pong-spiel/) stellt dich an einem Tisch, der auf dem See schwimmt, gegen Hops, die Schildkröte, mit den Levels Leicht, Mittel und Schwer, 2 Spielern an einem Gerät und Echtzeit-Spielen online gegen einen Freund. Es behält die echte Zählweise (bis 11, mit 2 Punkten Vorsprung, je zwei Aufschläge) und bringt Winkel über die Schlägerkante, Effet und einen Ballwechsel, der immer schneller wird.",
         },
         {
           type: "diagram",

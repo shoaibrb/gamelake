@@ -41,6 +41,7 @@ import {
   setMusic,
 } from "./sfx";
 import s from "./shell.module.css";
+import { HopsBadge } from "@/components/HopsBadge";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -501,7 +502,7 @@ export function EmbedEndBrand({ locale }: { locale: Locale }) {
   const b = embedBarStrings[locale];
   return (
     <a className={s.endBrand} href={embed.homeUrl} target="_blank" rel="noopener">
-      <span aria-hidden="true">🐸</span> {b.playedOn} · <b>{b.playMore} ↗</b>
+      <HopsBadge size={16} /> {b.playedOn} · <b>{b.playMore} ↗</b>
     </a>
   );
 }
@@ -578,7 +579,7 @@ function ShareButton({
         ? "🏆 "
         : "";
     const numbers = end.cells.map((c) => `${c.label} ${c.value}`).join(" · ");
-    const text = `🐸 GameLake · ${game} · ${modeLabel}\n${end.share ?? `${end.title}\n${stars}${numbers}`}`;
+    const text = `GameLake · ${game} · ${modeLabel}\n${end.share ?? `${end.title}\n${stars}${numbers}`}`;
     try {
       if (
         navigator.share &&

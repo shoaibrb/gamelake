@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Hops la grenouille suit chaque étape. Il vous encourage quand un mot vous rapproche de l'arrivée, parle de **pas de côté** quand c'est un vrai mot qui ne vous rapproche pas, et vous prévient quand une étape vous **éloigne**. Ces commentaires font une bonne boussole sur les longues échelles.",
+          text: "Hops la tortue suit chaque étape. Il vous encourage quand un mot vous rapproche de l'arrivée, parle de **pas de côté** quand c'est un vrai mot qui ne vous rapproche pas, et vous prévient quand une étape vous **éloigne**. Ces commentaires font une bonne boussole sur les longues échelles.",
         },
       ],
     },

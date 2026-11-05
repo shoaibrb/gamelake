@@ -13,7 +13,7 @@ import type { RacePlugin } from "./types";
  * and moving on to the next level once every breakable brick is gone ([2]).
  */
 export type BrickEv = [0, number, number] | [1] | [2];
-/** Bricks can break fast with several balls or the laser frog, but not faster than this on average. */
+/** Bricks can break fast with several balls or the laser turtle, but not faster than this on average. */
 export const MIN_MS_PER_BRICK = 80;
 const BURST = 12;
 const MAX_EVENTS = 200;

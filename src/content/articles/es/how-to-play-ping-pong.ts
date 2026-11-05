@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El juego online se queda con lo que hace divertido el ping pong en una pantalla. Te enfrentas a Hops la rana en una mesa que flota en el lago. Deslizas tu paleta por tu fondo; la pelota te llega sin botar en la mesa, y si pasa una paleta, el otro jugador gana el punto. Gana quien llega a 11 con 2 de ventaja, y el saque cambia cada dos puntos.",
+          text: "El juego online se queda con lo que hace divertido el ping pong en una pantalla. Te enfrentas a Hops la tortuga en una mesa que flota en el lago. Deslizas tu paleta por tu fondo; la pelota te llega sin botar en la mesa, y si pasa una paleta, el otro jugador gana el punto. Gana quien llega a 11 con 2 de ventaja, y el saque cambia cada dos puntos.",
         },
         {
           type: "diagram",

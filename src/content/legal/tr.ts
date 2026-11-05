@@ -16,7 +16,7 @@ const tr: LegalSet = {
       {
         heading: "Hops ile tanış",
         body: [
-          "Hops, gölde yaşayan kurbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
+          "Hops, gölde yaşayan kaplumbağa. Seni destekler, bir balon balığına yaklaştığında terler, masa oyunlarında sana karşı oynar ve sen seviye atladıkça şapka toplar.",
         ],
       },
       {

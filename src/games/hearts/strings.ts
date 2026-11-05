@@ -3,7 +3,7 @@ import type { PassDir, PassWhy, PlayWhy } from "./engine";
 
 export type HeartsStrings = {
   help: string;
-  /** By position: you (bottom), Hops (left), Pip the duck (top), Shelly the turtle (right). */
+  /** By position: you (bottom), Hops (left), Pip the duck (top), Shelly the snail (right). */
   names: [string, string, string, string];
   passPick: (dir: PassDir) => string;
   passBtn: string;

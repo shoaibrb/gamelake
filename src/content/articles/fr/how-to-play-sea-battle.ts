@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En ligne, le jeu tient les comptes pour vous. Sur GameLake, vous jouez contre **Hops la grenouille** : votre lac s'affiche avec vos bateaux, celui de Hops est caché, et chaque tir touché ou à l'eau est noté automatiquement.",
+          text: "En ligne, le jeu tient les comptes pour vous. Sur GameLake, vous jouez contre **Hops la tortue** : votre lac s'affiche avec vos bateaux, celui de Hops est caché, et chaque tir touché ou à l'eau est noté automatiquement.",
         },
       ],
     },

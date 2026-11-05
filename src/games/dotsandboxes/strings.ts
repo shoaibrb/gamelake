@@ -13,7 +13,7 @@ export type DBStrings = {
   playersLabel: string;
   players: (n: number) => string;
   start: string;
-  /** By character: you, Hops the frog, Pip the duck, Shelly the turtle. */
+  /** By character: you, Hops the turtle, Pip the duck, Shelly the snail. */
   names: [string, string, string, string];
   player: (n: number) => string;
   turnOf: (name: string) => string;

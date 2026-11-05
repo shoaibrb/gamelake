@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **sapo Hops**: o seu lago aparece com os seus barcos, o lago do Hops fica escondido, e cada acerto e cada água são marcados automaticamente.",
+          text: "Jogando online, o jogo faz as anotações por você. No GameLake você joga contra o **Hops**: o seu lago aparece com os seus barcos, o lago do Hops fica escondido, e cada acerto e cada água são marcados automaticamente.",
         },
       ],
     },

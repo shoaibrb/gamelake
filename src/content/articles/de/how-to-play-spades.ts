@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ziel ist es, richtig vorherzusagen, wie viele Stiche dein Team macht, und sie dann auch zu machen. Zu wenig ansagen verschenkt Punkte und sammelt Strafen; zu viel ansagen kostet Punkte. Alle Regeln kannst du bei [Spades auf GameLake](/de/spiele/spades/) ausprobieren, wo Hops der Frosch dein Partner gegen Pip und Shelly ist.",
+          text: "Ziel ist es, richtig vorherzusagen, wie viele Stiche dein Team macht, und sie dann auch zu machen. Zu wenig ansagen verschenkt Punkte und sammelt Strafen; zu viel ansagen kostet Punkte. Alle Regeln kannst du bei [Spades auf GameLake](/de/spiele/spades/) ausprobieren, wo Hops, die Schildkröte, dein Partner gegen Pip und Shelly ist.",
         },
         {
           type: "diagram",

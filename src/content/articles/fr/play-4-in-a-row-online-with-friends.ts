@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le 4 en ligne, c'est le jeu de jetons qu'on fait tomber dans une grille, celui que beaucoup connaissent en France sous le nom de Puissance 4. Sur GameLake, vous pouvez y jouer contre Hops la grenouille, à deux sur le même écran, ou contre un ami qui se trouve ailleurs, à une table en ligne :",
+          text: "Le 4 en ligne, c'est le jeu de jetons qu'on fait tomber dans une grille, celui que beaucoup connaissent en France sous le nom de Puissance 4. Sur GameLake, vous pouvez y jouer contre Hops la tortue, à deux sur le même écran, ou contre un ami qui se trouve ailleurs, à une table en ligne :",
         },
         {
           type: "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer contre un inconnu ?",
-      "Oui. Choisissez Partie rapide pour affronter la prochaine personne qui cherche une partie. Si personne n'arrive en 20 secondes, Hops la grenouille joue contre vous.",
+      "Oui. Choisissez Partie rapide pour affronter la prochaine personne qui cherche une partie. Si personne n'arrive en 20 secondes, Hops la tortue joue contre vous.",
     ],
     [
       "Qui commence en ligne ?",

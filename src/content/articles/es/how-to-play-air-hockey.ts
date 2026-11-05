@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "¿Quieres probarlo ya? [Juega gratis al Air Hockey](/es/juegos/air-hockey/) contra Hops la rana. En Fácil es lento y a menudo llega tarde, así que es un buen sitio para aprender.",
+          text: "¿Quieres probarlo ya? [Juega gratis al Air Hockey](/es/juegos/air-hockey/) contra Hops la tortuga. En Fácil es lento y a menudo llega tarde, así que es un buen sitio para aprender.",
         },
       ],
     },

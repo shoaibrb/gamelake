@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake musst du nie raten. Jedes Spielfeld wird so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt. Wenn du feststeckst, gibt es also immer eine Schlussfolgerung zu finden. Tippe auf **Zeig's mir**, und Hops, der Frosch, markiert die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt in einfachen Worten, warum. Außerdem hast du einen Rettungsring, der dich einmal pro Spiel rettet.",
+          text: "Auf GameLake musst du nie raten. Jedes Spielfeld wird so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt. Wenn du feststeckst, gibt es also immer eine Schlussfolgerung zu finden. Tippe auf **Zeig's mir**, und Hops, die Schildkröte, markiert die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt in einfachen Worten, warum. Außerdem hast du einen Rettungsring, der dich einmal pro Spiel rettet.",
         },
       ],
     },

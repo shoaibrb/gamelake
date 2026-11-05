@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Con las piezas en su sitio, el siguiente paso es aprender [cómo se mueve cada pieza de ajedrez](/es/guias/movimientos-piezas-ajedrez/). Si solo quieres jugar, GameLake te prepara el tablero, así que puedes empezar una partida contra Hops, la rana, en Fácil, Medio o Difícil, o jugar contra un amigo en la misma pantalla.",
+          text: "Con las piezas en su sitio, el siguiente paso es aprender [cómo se mueve cada pieza de ajedrez](/es/guias/movimientos-piezas-ajedrez/). Si solo quieres jugar, GameLake te prepara el tablero, así que puedes empezar una partida contra Hops, la tortuga, en Fácil, Medio o Difícil, o jugar contra un amigo en la misma pantalla.",
         },
       ],
     },

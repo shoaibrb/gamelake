@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O 4 em linha é o clássico jogo de soltar peças na grade que muita gente conhece como Lig 4. No GameLake você pode jogar contra o sapo Hops, contra um amigo na mesma tela ou contra um amigo que está longe, numa mesa online:",
+          text: "O 4 em linha é o clássico jogo de soltar peças na grade que muita gente conhece como Lig 4. No GameLake você pode jogar contra o Hops, contra um amigo na mesma tela ou contra um amigo que está longe, numa mesa online:",
         },
         {
           type: "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar com alguém aleatório?",
-      "Dá. Escolha Partida rápida para jogar com a próxima pessoa que estiver procurando. Se ninguém aparecer em 20 segundos, o sapo Hops joga com você.",
+      "Dá. Escolha Partida rápida para jogar com a próxima pessoa que estiver procurando. Se ninguém aparecer em 20 segundos, o Hops joga com você.",
     ],
     [
       "Quem começa no 4 em linha online?",

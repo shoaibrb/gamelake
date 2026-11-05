@@ -29,7 +29,7 @@ const pt: GuideSet = {
     },
     battleship: {
       intro:
-        "Jogue Batalha Naval grátis online contra o sapo Hops: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Batalha Naval grátis online contra o Hops: esconda seus barquinhos de madeira no lago e atirem um de cada vez até uma das frotas ir a pique. O clássico jogo naval de adivinhação, feito para jogar no celular. Você também pode jogar batalha naval online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você e o Hops escondem cinco barcos cada um num lago de 10×10, com tamanhos 5, 4, 3, 3 e 2. Os barcos nunca encostam uns nos outros.",
         "Toque em Embaralhar barcos até gostar da posição e depois toque em Começar batalha.",
@@ -493,7 +493,7 @@ const pt: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Jogo da velha num tabuleiro de bambu: jogue contra o sapo Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogo da velha num tabuleiro de bambu: jogue contra o Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você é o X de bambu e o Hops joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
@@ -517,7 +517,7 @@ const pt: GuideSet = {
     },
     connect4: {
       intro:
-        "4 em Linha online grátis contra o sapo Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "4 em Linha online grátis contra o Hops ou um amigo. Solte suas peças, bloqueie o adversário e seja o primeiro a ligar quatro em linha. É o clássico jogo que muita gente conhece como Lig 4. Você também pode jogar 4 em Linha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Toque numa coluna para soltar uma peça. Ela cai até o espaço vazio mais baixo.",
         "Você joga com as peças verdes e o Hops com as laranja. Cada um solta uma peça por vez.",
@@ -541,7 +541,7 @@ const pt: GuideSet = {
     },
     reversi: {
       intro:
-        "Jogue Reversi grátis online contra o sapo Hops ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Reversi grátis online contra o Hops ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hops joga com as flores de lótus cor-de-rosa.",
         "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hops entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
@@ -596,7 +596,7 @@ const pt: GuideSet = {
     },
     checkers: {
       intro:
-        "Jogue damas online grátis contra o Hops, o sapo, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue damas online grátis contra o Hops, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você joga com as vitórias-régias verdes embaixo e começa; o Hops joga com os discos de madeira. As peças ficam só nas casas de água.",
         "Toque numa peça e depois numa casa brilhante, ou arraste. Uma pedra comum anda uma casa na diagonal para a frente.",
@@ -654,7 +654,7 @@ const pt: GuideSet = {
     },
     ludo: {
       intro:
-        "Jogue Ludo grátis online contra o sapo Hops e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
+        "Jogue Ludo grátis online contra o Hops e os amigos da lagoa, ou passe o celular para 2 a 4 jogadores. Jogue o dado, leve suas quatro peças pela lagoa de vitórias-régias e chegue em casa primeiro. Você também pode jogar Ludo online com amigos, de 2 a 4 jogadores: mande um link e eles entram pelo celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para 2 a 4 pessoas no mesmo aparelho. Escolha o número de jogadores e toque em Começar.",
         "Toque no dado para jogar. Você precisa tirar 6 para levar uma peça da sua lagoa até a casa de saída.",
@@ -675,7 +675,7 @@ const pt: GuideSet = {
         ["O que acontece se eu tirar três 6 seguidos?", "Sua vez acaba na hora e o terceiro 6 não é jogado. O próximo jogador joga o dado."],
         ["Dá para capturar numa estrela?", "Não. Estrelas e casas de saída coloridas são seguras: ali ninguém é capturado e peças de cores diferentes podem dividir a casa."],
         ["Precisa do número exato para terminar?", "Sim. A peça só entra em casa com o número certo. Se o dado for maior, mova outra peça."],
-        ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hops, o pato Pip e a tartaruga Shelly), ou escolha Amigos e passe o aparelho."],
+        ["Quantas pessoas podem jogar?", "De duas a quatro. Contra 1, 2 ou 3 bots (Hops, o pato Pip e o caracol Shelly), ou escolha Amigos e passe o aparelho."],
         ["Os bots jogam bem?", "No Fácil eles jogam quase ao acaso, no Médio jogam direitinho, com um deslize de vez em quando, e no Difícil sempre procuram capturas, casas seguras e o caminho mais rápido até o fim."],
         ["O Ludo é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Se você sair no meio, a partida fica salva."],
         ["Dá para jogar Ludo online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, e mande o link pelo WhatsApp ou por mensagem. Seu amigo toca no link e a partida começa, no celular ou no computador. Cabem até quatro pessoas numa mesa. A Partida rápida encontra um adversário qualquer, e as suas vitórias contra pessoas entram no ranking Online."],
@@ -684,7 +684,7 @@ const pt: GuideSet = {
     },
     dominoes: {
       intro:
-        "Jogue dominó online grátis contra o Hops, o sapo. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download. Você também pode jogar dominó online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue dominó online grátis contra o Hops. Dominó clássico de compra com peças até a carroça de seis: combine as pontas, bata antes dele e chegue a 100 pontos, no Fácil, Médio ou Difícil. Prefere sem comprar? Troque para o dominó bloqueado. Feito para o celular, sem download. Você também pode jogar dominó online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
         "Você e o Hops recebem 7 peças de um jogo de 28 (duplo seis). O resto fica virado para baixo no monte.",
         "Começa quem tiver a carroça mais alta (6-6, depois 5-5…). Se ninguém tiver carroça, começa a peça mais pesada.",
@@ -775,7 +775,7 @@ const pt: GuideSet = {
         "Arraste em qualquer lugar do lago para mover o tronco para os lados. No computador, mova o mouse ou use as setas.",
         "Solte o dedo, clique ou aperte Espaço para lançar a pérola. O ponto do tronco onde ela bate decide o ângulo: o meio manda reto para cima, as pontas mandam para os lados.",
         "Quebre todas as conchas, pedras e blocos de gelo para concluir a fase. Conchas quebram com um golpe, pedras com dois e gelo com três. As rochas com musgo nunca quebram: rebata em volta delas.",
-        "Pegue as bolhas que caem dos blocos quebrados: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Sapo laser. Se perder uma, ela afunda no lago.",
+        "Pegue as bolhas que caem dos blocos quebrados: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Tartaruga laser. Se perder uma, ela afunda no lago.",
         "Se a pérola passar do tronco, você perde uma vida. Conclua as cinco fases de uma dificuldade, ou a fase diária, antes de acabarem as pérolas.",
       ],
       tips: [
@@ -790,7 +790,7 @@ const pt: GuideSet = {
       faq: [
         ["Como se joga Quebra-Blocos?", "Mova o tronco embaixo da pérola para ela voltar para cima e quebre todos os blocos. O ponto onde a pérola cai no tronco define o ângulo. Se ela cair no lago, você perde uma vida."],
         ["Como mirar no Quebra-Blocos?", "Use a parte do tronco onde a pérola cai. O meio manda quase reto para cima; quanto mais perto de uma ponta, mais ela vai para aquele lado, até uns 60 graus."],
-        ["O que fazem os poderes?", "Tronco longo aumenta o tronco, Três pérolas divide a pérola em três, Pérola lenta deixa ela mais devagar, Tronco grudento segura a pérola para você mirar e Sapo laser senta no tronco e dispara nos blocos."],
+        ["O que fazem os poderes?", "Tronco longo aumenta o tronco, Três pérolas divide a pérola em três, Pérola lenta deixa ela mais devagar, Tronco grudento segura a pérola para você mirar e Tartaruga laser senta no tronco e dispara nos blocos."],
         ["O Quebra-Blocos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
         ["Tem fase diária de Quebra-Blocos?", "Sim. Uma fase diária nova aparece todo dia à meia-noite. Ela é igual para todo mundo, então dá para comparar pontos com amigos e no ranking."],
         ["Posso jogar contra um amigo?", "Sim. Escolha Corrida, depois Jogar com um amigo e envie o link. Vocês recebem as mesmas fases e os mesmos poderes por dois minutos e meio, e vence a maior pontuação quando o tempo acabar."],
@@ -909,7 +909,7 @@ const pt: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jogue ping pong grátis online contra o sapo Hops numa mesa que flutua na lagoa. Mova a raquete, dê ângulo com a borda, deslize para dar efeito e vença o rali enquanto a bola acelera. Ganha quem fizer 11 pontos com dois de vantagem. Escolha Fácil, Médio ou Difícil, jogue em 2 no mesmo celular ou teclado, ou jogue online com um amigo em tempo real.",
+        "Jogue ping pong grátis online contra o Hops numa mesa que flutua na lagoa. Mova a raquete, dê ângulo com a borda, deslize para dar efeito e vença o rali enquanto a bola acelera. Ganha quem fizer 11 pontos com dois de vantagem. Escolha Fácil, Médio ou Difícil, jogue em 2 no mesmo celular ou teclado, ou jogue online com um amigo em tempo real.",
       howTo: [
         "Arraste em qualquer lugar da mesa para mover a raquete. No computador, use o mouse, W/S ou as setas.",
         "Rebata a bola para passar pela raquete do Hops. O ponto onde ela bate na raquete define o ângulo: o meio manda reto, as bordas mandam para os lados.",
@@ -937,7 +937,7 @@ const pt: GuideSet = {
     },
     mancala: {
       intro:
-        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o sapo Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
+        "Jogue Mancala grátis online num tabuleiro de madeira entalhada que flutua na lagoa. Pegue as pérolas de uma das suas covas e semeie pelo tabuleiro, uma em cada cova. Se a última cair no seu depósito, você joga de novo; se cair numa cova vazia sua, você captura. Jogue contra o Hops no fácil, médio ou difícil, com um amigo na mesma tela ou online, ou resolva o desafio diário.",
       howTo: [
         "O tabuleiro tem duas fileiras de seis covas com quatro pedras em cada e um depósito em cada ponta. Suas covas são a fileira de baixo e seu depósito é o da direita.",
         "Toque numa das suas covas para pegar todas as pedras dela. Elas são semeadas uma a uma nas covas seguintes: para a direita na sua fileira, no seu depósito e depois pela fileira de cima. O depósito do adversário é pulado.",
@@ -967,7 +967,7 @@ const pt: GuideSet = {
     },
     hearts: {
       intro:
-        "Jogue Copas (Hearts) grátis contra o sapo Hops e seus amigos Pip e Shelly. Passe três cartas, siga o naipe e fuja das copas e da dama de espadas: cada copas vale 1 ponto e a dama 13. Leve os 26 e você atira na lua. O jogo termina quando alguém chega a 100, e vence quem tiver menos pontos. Escolha Fácil, Médio ou Difícil, jogue a mão do dia ou jogue online com 2 a 4 amigos.",
+        "Jogue Copas (Hearts) grátis contra o Hops e seus amigos Pip e Shelly. Passe três cartas, siga o naipe e fuja das copas e da dama de espadas: cada copas vale 1 ponto e a dama 13. Leve os 26 e você atira na lua. O jogo termina quando alguém chega a 100, e vence quem tiver menos pontos. Escolha Fácil, Médio ou Difícil, jogue a mão do dia ou jogue online com 2 a 4 amigos.",
       howTo: [
         "Em cada mão você recebe 13 cartas. Antes de jogar, toque em 3 cartas para passar e aperte Passar. Passa-se à esquerda, à direita e para a frente, e a cada quarta mão ninguém passa.",
         "Quem tem o 2 de paus começa a primeira vaza com ele. Seguindo para a esquerda, cada um joga uma carta.",
@@ -996,7 +996,7 @@ const pt: GuideSet = {
     },
     spades: {
       intro:
-        "Jogue Spades grátis online em dupla com o Hops, o sapo, contra Pip e Shelly. Aposte quantas vazas vai fazer, siga o naipe e corte com espadas, que vencem qualquer outro naipe. Cumpra a aposta da sua dupla para ganhar 10 pontos por vaza, evite vazas a mais (sobras) ou aposte Nil e não faça nenhuma. Vence a primeira dupla que chegar a 500, ou a 250 na partida curta. Escolha Fácil, Médio ou Difícil, experimente a mão do dia ou jogue Spades online com amigos.",
+        "Jogue Spades grátis online em dupla com o Hops, contra Pip e Shelly. Aposte quantas vazas vai fazer, siga o naipe e corte com espadas, que vencem qualquer outro naipe. Cumpra a aposta da sua dupla para ganhar 10 pontos por vaza, evite vazas a mais (sobras) ou aposte Nil e não faça nenhuma. Vence a primeira dupla que chegar a 500, ou a 250 na partida curta. Escolha Fácil, Médio ou Difícil, experimente a mão do dia ou jogue Spades online com amigos.",
       howTo: [
         "Cada jogador recebe 13 cartas. Você fica embaixo e o Hops, seu parceiro, fica à sua frente; Pip e Shelly formam a outra dupla.",
         "Aposte quantas vazas acha que vai ganhar, de 1 a 13, ou Nil se acha que não vai fazer nenhuma. A sua aposta e a do Hops somam o contrato da dupla.",
@@ -1055,7 +1055,7 @@ const pt: GuideSet = {
     },
     belote: {
       intro:
-        "Jogue Belote grátis online, o clássico jogo de cartas francês, em dupla com o Hops, o sapo, contra Pip e Shelly. Pegue o naipe da carta virada como trunfo ou passe, siga o naipe, corte quando precisar e cante belote e rebelote com o rei e a dama de trunfo. A dupla que pega precisa fazer mais pontos que a defesa ou fica dedans. Vence a primeira dupla a chegar a 1000 (ou 500 ou 1500). Escolha Fácil, Médio ou Difícil, ligue os anúncios se quiser ou jogue Belote online com amigos.",
+        "Jogue Belote grátis online, o clássico jogo de cartas francês, em dupla com o Hops, contra Pip e Shelly. Pegue o naipe da carta virada como trunfo ou passe, siga o naipe, corte quando precisar e cante belote e rebelote com o rei e a dama de trunfo. A dupla que pega precisa fazer mais pontos que a defesa ou fica dedans. Vence a primeira dupla a chegar a 1000 (ou 500 ou 1500). Escolha Fácil, Médio ou Difícil, ligue os anúncios se quiser ou jogue Belote online com amigos.",
       howTo: [
         "32 cartas, do 7 ao ás. Você e o Hops (em frente) contra Pip e Shelly. Cada um recebe 5 cartas e a seguinte é virada.",
         "Pegue o naipe da carta virada como trunfo, ou passe. Se todos passarem, na segunda volta dá para escolher outro naipe.",
@@ -1085,7 +1085,7 @@ const pt: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jogue damas chinesas grátis online contra o Hops, o sapo, e os amigos da lagoa, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+        "Jogue damas chinesas grátis online contra o Hops, e os amigos da lagoa, ou passe o celular entre 2, 3, 4 ou 6 jogadores. Pule com suas dez bolinhas pela estrela de seis pontas e seja o primeiro a encher o triângulo do outro lado. Você também pode jogar damas chinesas online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (e os amigos da lagoa numa mesa maior), ou Amigos para jogar num só aparelho. Escolha 2, 3, 4 ou 6 jogadores e toque em Começar.",
         "Na sua vez, mova uma bolinha: toque nela (ou arraste) e depois toque num buraco que brilha. Um pontinho é um passo; um anel é um pulo.",
@@ -1117,7 +1117,7 @@ const pt: GuideSet = {
     },
     batak: {
       intro:
-        "Jogue Batak grátis online, o jogo de vazas favorito da Turquia, contra o sapo Hops e seus amigos da lagoa Shelly e Pip. Ganhe o leilão, escolha o trunfo e faça pelo menos as vazas do seu lance, ou você afunda e perde o lance. Jogue Batak com leilão (İhaleli Batak, cada um por si) ou Batak em duplas (Eşli Batak) com o Hops, escolha Fácil, Médio ou Difícil, tente a mão do dia ou jogue online com até três amigos. Quem conhece Spades ou Whist se sente em casa.",
+        "Jogue Batak grátis online, o jogo de vazas favorito da Turquia, contra o Hops e seus amigos da lagoa Shelly e Pip. Ganhe o leilão, escolha o trunfo e faça pelo menos as vazas do seu lance, ou você afunda e perde o lance. Jogue Batak com leilão (İhaleli Batak, cada um por si) ou Batak em duplas (Eşli Batak) com o Hops, escolha Fácil, Médio ou Difícil, tente a mão do dia ou jogue online com até três amigos. Quem conhece Spades ou Whist se sente em casa.",
       howTo: [
         "Cada jogador recebe 13 cartas. O jogo segue para a direita (sentido anti-horário), como na Turquia, e quem está à direita de quem deu as cartas fala primeiro.",
         "O leilão: diga quantas vazas vai fazer, mais que o último lance, ou passe. Os lances começam em 4 (7 em duplas) e vão até 13. Quem passa sai do leilão; se todos passarem, quem deu as cartas tem que ficar com ele em 4.",
@@ -1148,7 +1148,7 @@ const pt: GuideSet = {
     },
     farkle: {
       intro:
-        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops, o sapo, e os amigos da lagoa até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
+        "Jogue Farkle online grátis, o clássico jogo de dados de arriscar a sorte, também conhecido como Dez mil. Jogue seis dados, separe os que pontuam e decida: jogue de novo para somar mais ou guarde os pontos antes que um Farkle acabe com a sua vez. Dispute com o Hops, e os amigos da lagoa até 10.000, passe o celular entre 2 e 4 jogadores ou jogue Farkle online com amigos.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar o mesmo aparelho entre 2 e 4 jogadores. Escolha quantos vão jogar e toque em Começar.",
         "Toque em Jogar para lançar seis dados e toque nos dados que pontuam para separá-los: cada 1 vale 100, cada 5 vale 50 e uma trinca vale a face × 100 (três 1 valem 1.000). Tocando um dado de uma trinca, os três são escolhidos.",
@@ -1179,7 +1179,7 @@ const pt: GuideSet = {
     },
     yatzy: {
       intro:
-        "Jogue Yatzy grátis online, o clássico jogo de cinco dados: jogue até três vezes por vez, guarde os dados que quiser e preencha as 13 casas da sua cartela, dos Uns ao Yatzy, cinco iguais que valem 50 pontos. Vença o Hops, o sapo, no Fácil, Médio ou Difícil, passe o celular entre 2 e 4 jogadores, jogue online com amigos ou tente o Diário, com os mesmos dados para todos.",
+        "Jogue Yatzy grátis online, o clássico jogo de cinco dados: jogue até três vezes por vez, guarde os dados que quiser e preencha as 13 casas da sua cartela, dos Uns ao Yatzy, cinco iguais que valem 50 pontos. Vença o Hops, no Fácil, Médio ou Difícil, passe o celular entre 2 e 4 jogadores, jogue online com amigos ou tente o Diário, com os mesmos dados para todos.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra 1 a 3 bots, ou Amigos para passar um só aparelho entre 2 e 4 jogadores. Escolha o número de jogadores, a cartela (Clássica ou Escandinava) e toque em Começar.",
         "Toque em Jogar para lançar cinco dados. Toque nos dados que quer guardar (eles sobem e mostram Guardado) e jogue os outros de novo. Você pode jogar até três vezes por vez; os pontinhos do botão mostram quantas jogadas restam.",
@@ -1209,7 +1209,7 @@ const pt: GuideSet = {
     },
     okey: {
       intro:
-        "Jogue Okey online grátis, o jogo de pedras turco jogado em todo café: 106 pedras e quatro jogadores. Você joga com o Hops, o sapo, e os amigos dele da lagoa, Pip e Shelly. Compre uma pedra, descarte outra e seja o primeiro a arrumar suas 14 pedras em sequências e trincas, ou em sete pares. O okey é coringa, e o indicador mostra qual pedra ele é. Escolha Fácil, Médio ou Difícil, ou jogue Okey online com amigos, até quatro pessoas por mesa.",
+        "Jogue Okey online grátis, o jogo de pedras turco jogado em todo café: 106 pedras e quatro jogadores. Você joga com o Hops, e os amigos dele da lagoa, Pip e Shelly. Compre uma pedra, descarte outra e seja o primeiro a arrumar suas 14 pedras em sequências e trincas, ou em sete pares. O okey é coringa, e o indicador mostra qual pedra ele é. Escolha Fácil, Médio ou Difícil, ou jogue Okey online com amigos, até quatro pessoas por mesa.",
       howTo: [
         "São 106 pedras: os números de 1 a 13 em vermelho, amarelo, azul e preto, duas de cada, mais dois falsos coringas. Depois da distribuição uma pedra fica virada para cima: o indicador.",
         "O okey é a pedra seguinte ao indicador na mesma cor (depois do 13 vem o 1). Os dois okeys são coringas e valem por qualquer pedra; os falsos coringas valem pelo número e pela cor do próprio okey. O centro da mesa mostra o okey com uma borda dourada.",
@@ -1299,7 +1299,7 @@ const pt: GuideSet = {
     },
     backgammon: {
       intro:
-        "Jogue gamão grátis online num tabuleiro de madeira que flutua na lagoa. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o sapo Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
+        "Jogue gamão grátis online num tabuleiro de madeira que flutua na lagoa. Role os dados, leve suas 15 pedras pelo tabuleiro, bata nas pedras soltas do adversário e retire todas as suas primeiro. Jogue partidas até 1, 3 ou 5 pontos contra o Hops no fácil, médio ou difícil, com ou sem o dado de dobra, ou contra um amigo na mesma tela ou online.",
       howTo: [
         "Você joga com as pedras verdes e leva todas para a sua casa, embaixo à direita, da casa 24 até a casa 1. O Hops joga com as pedras de madeira no sentido contrário.",
         "No começo, cada um rola um dado. O dado maior começa e joga os dois números. Depois disso, seus dados são rolados sozinhos no início de cada vez.",
@@ -1331,7 +1331,7 @@ const pt: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Jogue o Jogo dos Pontinhos grátis online contra o Hops, o sapo, ou passe o celular para 2 a 4 jogadores. Na sua vez, trace uma linha entre dois pontos; quem fecha o quarto lado de um quadrado fica com ele e joga de novo. Escolha um tabuleiro pequeno, médio ou grande, ou jogue online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+        "Jogue o Jogo dos Pontinhos grátis online contra o Hops, ou passe o celular para 2 a 4 jogadores. Na sua vez, trace uma linha entre dois pontos; quem fecha o quarto lado de um quadrado fica com ele e joga de novo. Escolha um tabuleiro pequeno, médio ou grande, ou jogue online com amigos: mande um link e eles entram de qualquer celular ou computador.",
       howTo: [
         "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos da lagoa entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
         "Na sua vez, trace uma linha entre dois pontos vizinhos: toque no espaço entre eles ou arraste de um ponto ao outro.",

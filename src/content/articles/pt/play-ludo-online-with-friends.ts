@@ -12,7 +12,7 @@ const article: TranslatedArticle = {
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Para jogar Ludo online com amigos, abra o [Ludo](/pt/jogos/ludo/) no GameLake, toque em **Online**, escolha **Jogar com um amigo**, escolha **2, 3 ou 4 jogadores** e mande o mesmo link para todo mundo. A partida começa quando todos os lugares estiverem ocupados, ou toque em **Começar já com o Hops** e o sapo Hops joga nos lugares vazios. É grátis, roda no navegador do celular ou do computador e ninguém precisa baixar aplicativo nem criar conta.",
+    "Para jogar Ludo online com amigos, abra o [Ludo](/pt/jogos/ludo/) no GameLake, toque em **Online**, escolha **Jogar com um amigo**, escolha **2, 3 ou 4 jogadores** e mande o mesmo link para todo mundo. A partida começa quando todos os lugares estiverem ocupados, ou toque em **Começar já com o Hops** e o Hops joga nos lugares vazios. É grátis, roda no navegador do celular ou do computador e ninguém precisa baixar aplicativo nem criar conta.",
   sections: [
     {
       heading: "Monte uma partida com os amigos",

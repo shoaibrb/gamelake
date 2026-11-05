@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O objetivo é prever exatamente quantas vazas a sua dupla vai fazer, e fazê-las. Apostar de menos desperdiça pontos e acumula penalidades; apostar demais faz perder pontos. Você pode testar todas as regras abaixo no [Spades do GameLake](/pt/jogos/spades/), onde o Hops, o sapo, é seu parceiro contra Pip e Shelly.",
+          text: "O objetivo é prever exatamente quantas vazas a sua dupla vai fazer, e fazê-las. Apostar de menos desperdiça pontos e acumula penalidades; apostar demais faz perder pontos. Você pode testar todas as regras abaixo no [Spades do GameLake](/pt/jogos/spades/), onde o Hops, é seu parceiro contra Pip e Shelly.",
         },
         {
           type: "diagram",

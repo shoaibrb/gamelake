@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Online oyun, masa tenisini ekranda eğlenceli kılan kısımları korur. Sen ve kurbağa Hops gölde yüzen bir masada karşı karşıyasınız. Raketini kendi ucunda kaydırırsın; top sana masada sekmeden gelir ve bir raketin arkasına geçerse sayıyı diğer oyuncu alır. 11'e ilk ulaşan kazanır, 2 sayı fark gerekir ve servis her iki sayıda bir değişir.",
+          text: "Online oyun, masa tenisini ekranda eğlenceli kılan kısımları korur. Sen ve kaplumbağa Hops gölde yüzen bir masada karşı karşıyasınız. Raketini kendi ucunda kaydırırsın; top sana masada sekmeden gelir ve bir raketin arkasına geçerse sayıyı diğer oyuncu alır. 11'e ilk ulaşan kazanır, 2 sayı fark gerekir ve servis her iki sayıda bir değişir.",
         },
         {
           type: "diagram",

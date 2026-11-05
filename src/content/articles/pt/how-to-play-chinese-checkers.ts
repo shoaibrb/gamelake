@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Jogue [damas chinesas](/pt/jogos/damas-chinesas/) contra o sapo Hops no **Fácil, Médio ou Difícil**, com os amigos dele da lagoa nas mesas maiores.",
+            "Jogue [damas chinesas](/pt/jogos/damas-chinesas/) contra o Hops no **Fácil, Médio ou Difícil**, com os amigos dele da lagoa nas mesas maiores.",
             "Escolha **Amigos** para passar um só aparelho de mão em mão, ou **Online** e envie um link: 2, 3, 4 ou 6 jogadores.",
             "Toque numa bolinha (ou arraste) e depois num buraco que brilha: um pontinho é um passo, um anel é um pulo.",
             "Travou? **Me ensina** mostra uma boa jogada e diz por quê.",

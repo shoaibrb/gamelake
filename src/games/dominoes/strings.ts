@@ -95,7 +95,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Hmm, I had to draw a tile."
-        : `I had to draw ${n} tiles! Ribbit…`,
+        : `I had to draw ${n} tiles!`,
     hopPass: "I can't play anything. Pass!",
     hopLast: "One tile left… watch out!",
     youDouble: "A double! Nice one.",
@@ -173,7 +173,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Mmm, tuve que robar una ficha."
-        : `¡Tuve que robar ${n} fichas! Croac…`,
+        : `¡Tuve que robar ${n} fichas!`,
     hopPass: "No puedo jugar nada. ¡Paso!",
     hopLast: "Me queda una ficha… ¡cuidado!",
     youDouble: "¡Un doble! Muy bien.",
@@ -251,7 +251,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Hmm, tive que comprar uma peça."
-        : `Tive que comprar ${n} peças! Croac…`,
+        : `Tive que comprar ${n} peças!`,
     hopPass: "Não consigo jogar nada. Passo!",
     hopLast: "Só me resta uma peça… cuidado!",
     youDouble: "Uma carroça! Boa.",
@@ -328,7 +328,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Hmm, bir taş çekmem gerekti."
-        : `${n} taş çekmem gerekti! Vrak…`,
+        : `${n} taş çekmem gerekti!`,
     hopPass: "Hiçbir şey oynayamıyorum. Pas!",
     hopLast: "Tek taşım kaldı… dikkat et!",
     youDouble: "Bir çift! Güzel.",
@@ -403,7 +403,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Hmm, j'ai dû piocher un domino."
-        : `J'ai dû piocher ${n} dominos ! Croâ…`,
+        : `J'ai dû piocher ${n} dominos !`,
     hopPass: "Je ne peux rien jouer. Je passe !",
     hopLast: "Plus qu'un domino… attention !",
     youDouble: "Un double ! Bien joué.",
@@ -482,7 +482,7 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     hopDrew: (n) =>
       n === 1
         ? "Hmm, ich musste einen Stein ziehen."
-        : `Ich musste ${n} Steine ziehen! Quak…`,
+        : `Ich musste ${n} Steine ziehen!`,
     hopPass: "Ich kann nichts legen. Passe!",
     hopLast: "Nur noch ein Stein… pass auf!",
     youDouble: "Ein Pasch! Gut gemacht.",

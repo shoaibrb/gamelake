@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**GameLake hakkında**: [domino oyunumuz](/tr/oyunlar/domino/), çift altılı setle kurbağa Hops'a karşı oynanan klasik iki kişilik çekmeli ya da bloklu dominodur; Meksika Treni değildir. Eşleştirme ve sayma becerileri aynıdır, yani aile oyun geceleri arasında pratik yapmanın hızlı bir yoludur.",
+          text: "**GameLake hakkında**: [domino oyunumuz](/tr/oyunlar/domino/), çift altılı setle kaplumbağa Hops'a karşı oynanan klasik iki kişilik çekmeli ya da bloklu dominodur; Meksika Treni değildir. Eşleştirme ve sayma becerileri aynıdır, yani aile oyun geceleri arasında pratik yapmanın hızlı bir yoludur.",
         },
       ],
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "GameLake'te Meksika Treni oynayabilir miyim?",
-      "Hayır. GameLake'in dominosu, çift altılı setle kurbağa Hops'a karşı bire bir oynanan klasik çekmeli ve bloklu oyundur; tarayıcında ücretsiz.",
+      "Hayır. GameLake'in dominosu, çift altılı setle kaplumbağa Hops'a karşı bire bir oynanan klasik çekmeli ve bloklu oyundur; tarayıcında ücretsiz.",
     ],
   ],
   related: [

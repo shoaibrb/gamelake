@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Hundir la flota es el clásico juego naval de adivinar dónde están los barcos, al que en muchos países llaman batalla naval. En GameLake puedes jugar contra Hops, la rana, o contra una persona de verdad en una mesa online. Así se prepara una partida con alguien que conoces:",
+          text: "Hundir la flota es el clásico juego naval de adivinar dónde están los barcos, al que en muchos países llaman batalla naval. En GameLake puedes jugar contra Hops, la tortuga, o contra una persona de verdad en una mesa online. Así se prepara una partida con alguien que conoces:",
         },
         {
           type: "ol",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué pasa si nadie entra en mi partida?",
-      "La mesa de un amigo sigue abierta hasta una hora mientras esperas. En Partida rápida, si nadie aparece en 20 segundos, Hops, la rana, ocupa el asiento y juegas contra él.",
+      "La mesa de un amigo sigue abierta hasta una hora mientras esperas. En Partida rápida, si nadie aparece en 20 segundos, Hops, la tortuga, ocupa el asiento y juegas contra él.",
     ],
     [
       "¿Se puede jugar otra vez después de una partida?",

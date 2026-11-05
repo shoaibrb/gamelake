@@ -141,9 +141,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Yan yana beş güçlendirme baloncuğu: çift oklu sarı, üç noktalı pembe, sarmallı mavi, fincan şekilli açık yeşil ve küçük kurbağa yüzlü yeşil.",
+          alt: "Yan yana beş güçlendirme baloncuğu: çift oklu sarı, üç noktalı pembe, sarmallı mavi, fincan şekilli açık yeşil ve küçük kaplumbağa yüzlü yeşil.",
           caption:
-            "Soldan sağa: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kurbağa.",
+            "Soldan sağa: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kaplumbağa.",
         },
         {
           type: "table",
@@ -170,8 +170,8 @@ const article: TranslatedArticle = {
               "12 saniye",
             ],
             [
-              "Lazer kurbağa",
-              "Kütüğe bir kurbağa oturur ve saniyede iki kez üstündeki bloklara ateş eder",
+              "Lazer kaplumbağa",
+              "Kütüğe küçük bir kaplumbağa oturur ve saniyede iki kez üstündeki bloklara ateş eder",
               "8 saniye",
             ],
           ],

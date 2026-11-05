@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "You can try every rule below in [Batak on GameLake](/games/batak/), against Hops the frog and his pond friends Shelly and Pip.",
+          text: "You can try every rule below in [Batak on GameLake](/games/batak/), against Hops the turtle and his pond friends Shelly and Pip.",
         },
       ],
     },

@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Legt die Varianten vor dem Start fest. Dann setz die Regeln mit unserer [Farkle-Strategie](/de/ratgeber/farkle-strategie/) um oder [spiel Farkle](/de/spiele/farkle/) gegen Hops, den Frosch.",
+          text: "Legt die Varianten vor dem Start fest. Dann setz die Regeln mit unserer [Farkle-Strategie](/de/ratgeber/farkle-strategie/) um oder [spiel Farkle](/de/spiele/farkle/) gegen Hops, die Schildkröte.",
         },
       ],
     },

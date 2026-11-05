@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Übe auf GameLake gegen Hops, den Frosch: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, so prüft jede Stufe die Ideen oben ein bisschen härter. Du kannst auch auf einem Gerät gegen einen Freund spielen. Wer anfängt, wechselt bei jeder Revanche, so übst du die Pläne als erster und als zweiter Spieler. Wenn dir diese Art zu denken Spaß macht, lies auch [Tic Tac Toe gewinnen](/de/ratgeber/tic-tac-toe-gewinnen/): Es beruht auf derselben Idee der Doppeldrohung.",
+          text: "Übe auf GameLake gegen Hops, die Schildkröte: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, so prüft jede Stufe die Ideen oben ein bisschen härter. Du kannst auch auf einem Gerät gegen einen Freund spielen. Wer anfängt, wechselt bei jeder Revanche, so übst du die Pläne als erster und als zweiter Spieler. Wenn dir diese Art zu denken Spaß macht, lies auch [Tic Tac Toe gewinnen](/de/ratgeber/tic-tac-toe-gewinnen/): Es beruht auf derselben Idee der Doppeldrohung.",
         },
       ],
     },

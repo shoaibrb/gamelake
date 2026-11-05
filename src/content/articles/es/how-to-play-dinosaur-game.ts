@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
             "En **Medio** y **Difícil** la carrera acaba con el primer golpe; Difícil es más rápido desde el principio, con más libélulas y huecos más justos.",
             "El **Diario** es el mismo recorrido para todos los jugadores ese día, así que puedes comparar distancias con tus amigos.",
             "**Carrera** te pone en el mismo recorrido que otro jugador al mismo tiempo. Su dino fantasma corre a tu lado y gana quien llegue más lejos.",
-            "Con **Enséñame**, Hops la rana marca el siguiente obstáculo y te dice «salta» o «agáchate» en el momento justo, con el motivo. Las carreras con ayuda no cuentan para tu récord.",
+            "Con **Enséñame**, Hops la tortuga marca el siguiente obstáculo y te dice «salta» o «agáchate» en el momento justo, con el motivo. Las carreras con ayuda no cuentan para tu récord.",
             "El **Aspecto clásico** cambia a píxeles grises sobre blanco, como el juego del navegador sin conexión, y los colores se invierten de noche.",
           ],
         },

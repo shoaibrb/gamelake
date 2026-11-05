@@ -121,7 +121,7 @@ const article: Article = {
             [
               "Falling power-ups",
               "1986",
-              "Long log, Three pearls, Slow pearl, Sticky log, Laser frog",
+              "Long log, Three pearls, Slow pearl, Sticky log, Laser turtle",
             ],
             [
               "Tough and unbreakable bricks",

@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Les dominos de GameLake](/fr/jeux/dominos/) se jouent à deux : vous contre Hops la grenouille. Chacun reçoit 7 dominos d'un jeu double-six et les 14 autres forment la pioche. Le plus gros double commence, ou le domino le plus lourd si aucun de vous n'a de double.",
+          text: "[Les dominos de GameLake](/fr/jeux/dominos/) se jouent à deux : vous contre Hops la tortue. Chacun reçoit 7 dominos d'un jeu double-six et les 14 autres forment la pioche. Le plus gros double commence, ou le domino le plus lourd si aucun de vous n'a de double.",
         },
         {
           type: "ul",
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer aux dominos à 2 ?",
-      "Oui. À deux, c'est le jeu classique : 7 dominos chacun, 14 dans la pioche, partie en 100 points. Sur GameLake, vous pouvez jouer en tête-à-tête contre Hops la grenouille gratuitement.",
+      "Oui. À deux, c'est le jeu classique : 7 dominos chacun, 14 dans la pioche, partie en 100 points. Sur GameLake, vous pouvez jouer en tête-à-tête contre Hops la tortue gratuitement.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

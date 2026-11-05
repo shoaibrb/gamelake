@@ -173,7 +173,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La forma más rápida de aprender es jugar unas cuantas partidas. En el [Mancala de GameLake](/es/juegos/mancala/) puedes jugar contra Hops, la rana, en Fácil, Medio o Difícil, pasarle el móvil a un amigo en el modo de 2 jugadores o jugar online contra otra persona. Las piedras caen una a una para que puedas seguir cada jugada, el número de piedras aparece en cada hoyo y **Enséñame** ilumina un buen hoyo y te explica por qué, ya sea un turno extra, una captura o un montón que conviene proteger.",
+          text: "La forma más rápida de aprender es jugar unas cuantas partidas. En el [Mancala de GameLake](/es/juegos/mancala/) puedes jugar contra Hops, la tortuga, en Fácil, Medio o Difícil, pasarle el móvil a un amigo en el modo de 2 jugadores o jugar online contra otra persona. Las piedras caen una a una para que puedas seguir cada jugada, el número de piedras aparece en cada hoyo y **Enséñame** ilumina un buen hoyo y te explica por qué, ya sea un turno extra, una captura o un montón que conviene proteger.",
         },
         {
           type: "p",

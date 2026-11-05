@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Simetri sayesinde yalnızca üç farklı ilk hamle vardır: dört köşe döndürülmüş aynı hamledir, dört kenar da öyle. Her birine verilen her cevabı, kurbağa Hops'un Zor'da kullandığı türden tam bir arama olan minimax programıyla kontrol ettik ve cevapları beraberliği koruyanlar ve doğru oyuna karşı kaybettirenler olarak ayırdık.",
+          text: "Simetri sayesinde yalnızca üç farklı ilk hamle vardır: dört köşe döndürülmüş aynı hamledir, dört kenar da öyle. Her birine verilen her cevabı, kaplumbağa Hops'un Zor'da kullandığı türden tam bir arama olan minimax programıyla kontrol ettik ve cevapları beraberliği koruyanlar ve doğru oyuna karşı kaybettirenler olarak ayırdık.",
         },
         {
           type: "table",

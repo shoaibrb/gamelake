@@ -110,7 +110,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Play [Chinese Checkers](/games/chinese-checkers/) against Hops the frog at **Easy, Medium or Hard**, with his pond friends at bigger tables.",
+            "Play [Chinese Checkers](/games/chinese-checkers/) against Hops the turtle at **Easy, Medium or Hard**, with his pond friends at bigger tables.",
             "Choose **Friends** to pass one device around, or go **Online** and send a link: 2, 3, 4 or 6 players.",
             "Tap a marble (or drag it), then a glowing hole: a small dot is a step, a ring is a jump.",
             "Stuck? **Teach me** shows a good move and says why.",

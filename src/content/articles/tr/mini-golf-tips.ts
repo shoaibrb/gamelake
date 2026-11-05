@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda **Öğret**'e bas: Kurbağa Hops gerçek oyun fiziğiyle yüzlerce vuruş dener, elin biraz titrese de işe yarayanları seçer ve en iyi çizgiyle gücü sahaya çizer. Nedenini de söyler: \"Topu sol duvardan sektir; dönüp deliğe doğru yuvarlansın. Bu çizgi kütüğün yanından geçer.\" Oynamak için **Vur**'a dokun (kütüklü ya da değirmenli deliklerde Hops planladığı anı bekler) ve ne olduğunu izle, sonra sıradakini kendin dene. Öğret ile oynanan tur alıştırma sayılır; en iyi skoruna ve sıralamaya girmez.",
+          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda **Öğret**'e bas: Kaplumbağa Hops gerçek oyun fiziğiyle yüzlerce vuruş dener, elin biraz titrese de işe yarayanları seçer ve en iyi çizgiyle gücü sahaya çizer. Nedenini de söyler: \"Topu sol duvardan sektir; dönüp deliğe doğru yuvarlansın. Bu çizgi kütüğün yanından geçer.\" Oynamak için **Vur**'a dokun (kütüklü ya da değirmenli deliklerde Hops planladığı anı bekler) ve ne olduğunu izle, sonra sıradakini kendin dene. Öğret ile oynanan tur alıştırma sayılır; en iyi skoruna ve sıralamaya girmez.",
         },
         {
           type: "p",

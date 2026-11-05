@@ -198,7 +198,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["Ribbit! Pond champions!", "Best team on the lake!"],
+      hopWin: ["Pond champions!", "Best team on the lake!"],
       hopNice: ["Nice trick!", "Great card, partner!", "That's the one!"],
       hopOops: ["Hmm, that one got away.", "Next deal is ours!"],
       dedansUs: ["Oops, we're dedans!", "Dedans… we'll get them next deal."],
@@ -308,7 +308,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["¡Croac! ¡Campeones de la charca!", "¡El mejor equipo del lago!"],
+      hopWin: ["¡Campeones de la charca!", "¡El mejor equipo del lago!"],
       hopNice: ["¡Buena baza!", "¡Gran carta, compañero!", "¡Esa es!"],
       hopOops: ["Vaya, esa se nos escapó.", "¡La próxima mano es nuestra!"],
       dedansUs: ["¡Uy, estamos dedans!", "Dedans… la próxima es nuestra."],
@@ -418,7 +418,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["Croac! Campeões da lagoa!", "Melhor dupla do lago!"],
+      hopWin: ["Campeões da lagoa!", "Melhor dupla do lago!"],
       hopNice: ["Boa vaza!", "Ótima carta, parceiro!", "É essa!"],
       hopOops: ["Hmm, essa escapou.", "A próxima mão é nossa!"],
       dedansUs: ["Ops, ficamos dedans!", "Dedans… a próxima é nossa."],
@@ -528,7 +528,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["Vrak! Gölün şampiyonları!", "Göldeki en iyi takım!"],
+      hopWin: ["Gölün şampiyonları!", "Göldeki en iyi takım!"],
       hopNice: ["Güzel el!", "Harika kart, ortak!", "İşte bu!"],
       hopOops: ["Hmm, o kaçtı.", "Sonraki el bizim!"],
       dedansUs: ["Eyvah, dedans olduk!", "Dedans… sonrakinde alırız."],
@@ -638,7 +638,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["Croâ ! Champions de la mare !", "La meilleure équipe du lac !"],
+      hopWin: ["Champions de la mare !", "La meilleure équipe du lac !"],
       hopNice: ["Joli pli !", "Super carte, partenaire !", "C'est celle-là !"],
       hopOops: ["Hum, celui-là nous a échappé.", "La prochaine donne est pour nous !"],
       dedansUs: ["Aïe, on est dedans !", "Dedans… on se rattrape à la prochaine."],
@@ -748,7 +748,7 @@ export const beloteStrings: Record<Locale, BeloteStrings> = {
       },
     },
     quips: {
-      hopWin: ["Quak! Champions vom Teich!", "Das beste Team am See!"],
+      hopWin: ["Champions vom Teich!", "Das beste Team am See!"],
       hopNice: ["Schöner Stich!", "Super Karte, Partner!", "Genau die!"],
       hopOops: ["Hm, der ging daneben.", "Das nächste Spiel gehört uns!"],
       dedansUs: ["Autsch, wir sind dedans!", "Dedans… nächstes Mal klappt's."],

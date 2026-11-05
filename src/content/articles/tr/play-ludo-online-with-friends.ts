@@ -12,7 +12,7 @@ const article: TranslatedArticle = {
   published: "2026-11-04",
   updated: "2026-11-04",
   answer:
-    "Kızma Birader'i arkadaşlarınla online oynamak için GameLake'te [Kızma Birader](/tr/oyunlar/kizma-birader/) oyununu aç, **Çevrimiçi**'ye dokun, **Arkadaşınla oyna**'yı seç, oyuncu sayısını (**2, 3 ya da 4**) belirle ve herkese aynı bağlantıyı gönder. Bütün yerler dolunca oyun başlar; istersen **Hops ile hemen başla**'ya bas, boş yerlere kurbağa Hops otursun. Ücretsizdir, her telefonda ve bilgisayarda tarayıcıda çalışır; kimsenin uygulama indirmesi ya da hesap açması gerekmez.",
+    "Kızma Birader'i arkadaşlarınla online oynamak için GameLake'te [Kızma Birader](/tr/oyunlar/kizma-birader/) oyununu aç, **Çevrimiçi**'ye dokun, **Arkadaşınla oyna**'yı seç, oyuncu sayısını (**2, 3 ya da 4**) belirle ve herkese aynı bağlantıyı gönder. Bütün yerler dolunca oyun başlar; istersen **Hops ile hemen başla**'ya bas, boş yerlere kaplumbağa Hops otursun. Ücretsizdir, her telefonda ve bilgisayarda tarayıcıda çalışır; kimsenin uygulama indirmesi ya da hesap açması gerekmez.",
   sections: [
     {
       heading: "Arkadaşlarınla bir oyun kur",

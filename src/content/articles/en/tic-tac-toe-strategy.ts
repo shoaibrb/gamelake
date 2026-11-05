@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "By symmetry there are only three different first moves: the four corners are the same move turned around, and so are the four edges. We checked every reply to each one with a minimax program, the same kind of full search Hops the frog uses on Hard, and sorted the replies into the ones that hold a draw and the ones that lose against correct play.",
+          text: "By symmetry there are only three different first moves: the four corners are the same move turned around, and so are the four edges. We checked every reply to each one with a minimax program, the same kind of full search Hops the turtle uses on Hard, and sorted the replies into the ones that hold a draw and the ones that lose against correct play.",
         },
         {
           type: "table",

@@ -9,7 +9,7 @@ export type LudoStrings = {
   players: (n: number) => string;
   start: string;
   you: string;
-  /** Hops' friends, by character: 1 Hops, 2 Pip the duck, 3 Shelly the turtle */
+  /** Hops' friends, by character: 1 Hops, 2 Pip the duck, 3 Shelly the snail */
   names: [string, string, string, string];
   player: (n: number) => string;
   turnOf: (name: string) => string;

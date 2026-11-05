@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El objetivo es acertar cuántas bazas hará tu equipo y hacerlas. Apostar de menos desperdicia puntos y acumula penalizaciones; apostar de más te hace perder puntos. Puedes probar todas estas reglas en [Spades en GameLake](/es/juegos/spades/), donde Hops la rana es tu pareja contra Pip y Shelly.",
+          text: "El objetivo es acertar cuántas bazas hará tu equipo y hacerlas. Apostar de menos desperdicia puntos y acumula penalizaciones; apostar de más te hace perder puntos. Puedes probar todas estas reglas en [Spades en GameLake](/es/juegos/spades/), donde Hops la tortuga es tu pareja contra Pip y Shelly.",
         },
         {
           type: "diagram",

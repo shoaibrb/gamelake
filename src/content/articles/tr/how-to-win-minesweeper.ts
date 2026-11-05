@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te asla tahmin etmen gerekmez. Her tahta ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur, yani takıldıysan bulunacak bir çıkarım mutlaka vardır. **Öğret**'e dokun, kurbağa Hops okunacak sayıları ve onların karar verdiği kareleri yakar ve nedenini sade bir dille açıklar. Ayrıca oyun başına bir kez seni kurtaran bir can simidin de var.",
+          text: "GameLake'te asla tahmin etmen gerekmez. Her tahta ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur, yani takıldıysan bulunacak bir çıkarım mutlaka vardır. **Öğret**'e dokun, kaplumbağa Hops okunacak sayıları ve onların karar verdiği kareleri yakar ve nedenini sade bir dille açıklar. Ayrıca oyun başına bir kez seni kurtaran bir can simidin de var.",
         },
       ],
     },

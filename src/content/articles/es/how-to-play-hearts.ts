@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A diferencia de la mayoría de juegos de cartas, no quieres ganar bazas. Quieres evitar las que llevan cartas de castigo: los 13 corazones y la reina de picas. Los puntos son malos y gana el total más bajo. Puedes probar todas estas reglas en el [juego de Corazones de GameLake](/es/juegos/juego-corazones/), donde juegas contra Hops la rana y sus amigos de la charca, Pip y Shelly.",
+          text: "A diferencia de la mayoría de juegos de cartas, no quieres ganar bazas. Quieres evitar las que llevan cartas de castigo: los 13 corazones y la reina de picas. Los puntos son malos y gana el total más bajo. Puedes probar todas estas reglas en el [juego de Corazones de GameLake](/es/juegos/juego-corazones/), donde juegas contra Hops la tortuga y sus amigos de la charca, Pip y Shelly.",
         },
       ],
     },

@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[O Okey do GameLake](/pt/jogos/okey/) coloca você à mesa com o Hops, o sapo, e os amigos dele da lagoa, Pip e Shelly, em três níveis. Toque em **Sequências**, **Trincas** ou **Pares** para ordenar o suporte, arraste as pedras para arrumá-las e toque em **Me ensina** para o Hops apontar a pedra que você deve pegar ou descartar. Você também pode convidar até três amigos online. Nosso [guia de estratégia de Okey](/pt/guias/estrategia-okey/) mostra como ganhar mais mãos.",
+          text: "[O Okey do GameLake](/pt/jogos/okey/) coloca você à mesa com o Hops, e os amigos dele da lagoa, Pip e Shelly, em três níveis. Toque em **Sequências**, **Trincas** ou **Pares** para ordenar o suporte, arraste as pedras para arrumá-las e toque em **Me ensina** para o Hops apontar a pedra que você deve pegar ou descartar. Você também pode convidar até três amigos online. Nosso [guia de estratégia de Okey](/pt/guias/estrategia-okey/) mostra como ganhar mais mãos.",
         },
       ],
     },

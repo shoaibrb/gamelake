@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Şu an müsait bir arkadaşın yok mu? **Hızlı eşleşme** seni satranç oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine kurbağa Hops oturur ve beraberlik tekliflerini kendisi yanıtlar. Gerçek kişilere karşı kazandığın oyunlar, tahtanın altındaki sıralamanın **Çevrimiçi** sekmesine yazılır.",
+          text: "Şu an müsait bir arkadaşın yok mu? **Hızlı eşleşme** seni satranç oynamak isteyen bir sonraki kişiyle eşleştirir. **20 saniye** içinde kimse gelmezse yerine kaplumbağa Hops oturur ve beraberlik tekliflerini kendisi yanıtlar. Gerçek kişilere karşı kazandığın oyunlar, tahtanın altındaki sıralamanın **Çevrimiçi** sekmesine yazılır.",
         },
         {
           type: "tip",

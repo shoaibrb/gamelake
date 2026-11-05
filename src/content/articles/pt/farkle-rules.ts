@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Combine as variações antes de começar. Depois, coloque as regras em prática com o nosso [guia de estratégia do Farkle](/pt/guias/estrategia-farkle/) ou [jogue Farkle](/pt/jogos/farkle/) contra o Hops, o sapo.",
+          text: "Combine as variações antes de começar. Depois, coloque as regras em prática com o nosso [guia de estratégia do Farkle](/pt/guias/estrategia-farkle/) ou [jogue Farkle](/pt/jogos/farkle/) contra o Hops.",
         },
       ],
     },

@@ -71,7 +71,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
         "Whoa, that's a long trip around the board!",
         "So many stones on the move!",
       ],
-      hopCapture: ["Snap! Those are mine now.", "Ribbit, a tasty capture!"],
+      hopCapture: ["Snap! Those are mine now.", "A tasty capture!"],
       yourCapture: ["Hey, those were my stones!", "Ouch, you got me there!"],
     },
     teach: {
@@ -128,7 +128,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
         "¡Uf, qué vuelta tan larga al tablero!",
         "¡Cuántas piedras en movimiento!",
       ],
-      hopCapture: ["¡Zas! Ahora son mías.", "¡Croac, qué buena captura!"],
+      hopCapture: ["¡Zas! Ahora son mías.", "¡Qué buena captura!"],
       yourCapture: ["¡Eh, eran mis piedras!", "¡Ay, me pillaste!"],
     },
     teach: {
@@ -183,7 +183,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
     theyCapture: (n, k) => `${n} capturou ${k} pedras.`,
     quips: {
       bigSow: ["Uau, que volta longa no tabuleiro!", "Quanta pedra andando!"],
-      hopCapture: ["Nhac! Agora são minhas.", "Croac, que captura gostosa!"],
+      hopCapture: ["Nhac! Agora são minhas.", "Que captura gostosa!"],
       yourCapture: ["Ei, eram minhas pedras!", "Ai, essa doeu!"],
     },
     teach: {
@@ -237,7 +237,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
     theyCapture: (n, k) => `${n} ${k} taş kazandı.`,
     quips: {
       bigSow: ["Vay, tahtada ne uzun bir tur!", "Bir sürü taş yolda!"],
-      hopCapture: ["Hops! Artık benimler.", "Vrak, ne güzel bir av!"],
+      hopCapture: ["Hops! Artık benimler.", "Ne güzel bir av!"],
       yourCapture: ["Hey, onlar benim taşlarımdı!", "Ah, beni yakaladın!"],
     },
     teach: {
@@ -293,7 +293,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
         "Ouah, quel grand tour du plateau !",
         "Que de graines en route !",
       ],
-      hopCapture: ["Clac ! Elles sont à moi.", "Croâ, belle prise !"],
+      hopCapture: ["Clac ! Elles sont à moi.", "Belle prise !"],
       yourCapture: ["Hé, c'étaient mes graines !", "Aïe, bien joué !"],
     },
     teach: {
@@ -352,7 +352,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
       ],
       hopCapture: [
         "Schnapp! Die gehören jetzt mir.",
-        "Quak, ein leckerer Fang!",
+        "Ein leckerer Fang!",
       ],
       yourCapture: ["Hey, das waren meine Steine!", "Autsch, gut gemacht!"],
     },

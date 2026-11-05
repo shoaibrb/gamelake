@@ -29,7 +29,7 @@ const fr: GuideSet = {
     },
     battleship: {
       intro:
-        "Jouez à la Bataille navale gratuitement en ligne contre Hops la grenouille : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez à la Bataille navale gratuitement en ligne contre Hops la tortue : cachez vos bateaux en bois sur le lac, puis tirez chacun votre tour jusqu'à ce qu'une flotte soit coulée. Le grand classique du jeu de devinette naval, pensé pour le mobile. Vous pouvez aussi jouer à la bataille navale en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Hops et vous cachez chacun cinq bateaux sur un lac de 10×10, de 5, 4, 3, 3 et 2 cases. Les bateaux ne se touchent jamais.",
         "Appuyez sur Mélanger les bateaux jusqu'à ce que la disposition vous plaise, puis sur Lancer la bataille.",
@@ -493,7 +493,7 @@ const fr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Le morpion sur un plateau en bambou : affrontez Hops la grenouille sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Le morpion sur un plateau en bambou : affrontez Hops la tortue sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous avez le X en bambou et Hops joue les bouées orange. Chacun à votre tour, placez un symbole dans une case vide.",
         "Alignez trois de vos symboles (à l'horizontale, à la verticale ou en diagonale) pour gagner.",
@@ -517,7 +517,7 @@ const fr: GuideSet = {
     },
     connect4: {
       intro:
-        "Jouez au 4 en ligne gratuitement en ligne contre Hops la grenouille ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez au 4 en ligne gratuitement en ligne contre Hops la tortue ou contre un ami. Lâchez vos jetons, bloquez votre adversaire et soyez le premier à en aligner quatre. C'est le jeu classique que beaucoup connaissent sous le nom de Puissance 4. Vous pouvez aussi jouer au 4 en ligne sur Internet avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Touchez une colonne pour y lâcher un jeton. Il tombe jusqu'à la case libre la plus basse.",
         "Vous jouez les jetons verts et Hops les orange. Chacun à votre tour, un jeton à la fois.",
@@ -541,7 +541,7 @@ const fr: GuideSet = {
     },
     reversi: {
       intro:
-        "Jouez au Reversi gratuitement en ligne contre Hops la grenouille ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez au Reversi gratuitement en ligne contre Hops la tortue ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hops joue les fleurs de lotus roses.",
         "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hops entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
@@ -596,7 +596,7 @@ const fr: GuideSet = {
     },
     checkers: {
       intro:
-        "Jouez aux dames en ligne gratuitement contre Hops la grenouille sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez aux dames en ligne gratuitement contre Hops la tortue sur trois niveaux, ou contre un ami sur le même écran. Ici, ce sont les dames classiques sur 8×8 aux règles anglaises (dames américaines) : prise obligatoire, rafles et pions couronnés. Vous pouvez aussi jouer aux dames en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous jouez les nénuphars verts en bas et commencez ; Hops joue les disques en bois. Les pièces se placent uniquement sur les cases d'eau.",
         "Touchez une pièce puis une case lumineuse, ou faites-la glisser. Un pion avance d'une case en diagonale vers l'avant.",
@@ -654,7 +654,7 @@ const fr: GuideSet = {
     },
     ludo: {
       intro:
-        "Jouez aux petits chevaux gratuitement en ligne contre Hops la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
+        "Jouez aux petits chevaux gratuitement en ligne contre Hops la tortue et ses amis de la mare, ou passez-vous le téléphone de 2 à 4 joueurs. Lancez le dé, faites sauter vos quatre pions sur le chemin de nénuphars et rentrez-les les premiers. Vous pouvez aussi jouer aux petits chevaux en ligne avec vos amis, de 2 à 4 joueurs : envoyez-leur un lien et ils vous rejoignent depuis leur téléphone ou leur ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 robots, ou Entre amis pour jouer de 2 à 4 sur le même appareil. Choisissez le nombre de joueurs puis Commencer.",
         "Touchez le dé pour le lancer. Il faut un 6 pour sortir un pion de votre mare sur sa case de départ.",
@@ -675,7 +675,7 @@ const fr: GuideSet = {
         ["Que se passe-t-il avec trois 6 de suite ?", "Votre tour s'arrête aussitôt et le troisième 6 n'est pas joué. Le joueur suivant lance le dé."],
         ["Peut-on prendre un pion sur une étoile ?", "Non. Les étoiles et les cases de départ colorées sont protégées : on ne peut pas y prendre de pion et plusieurs couleurs peuvent s'y côtoyer."],
         ["Faut-il le nombre exact pour arriver ?", "Oui. Un pion n'entre au centre qu'avec le nombre exact. Si le dé est trop fort, jouez un autre pion."],
-        ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hops, Pip le canard et Shelly la tortue), ou choisissez Entre amis et passez-vous l'appareil."],
+        ["Combien de joueurs ?", "De deux à quatre. Contre 1, 2 ou 3 robots (Hops, Pip le canard et Shelly l'escargot), ou choisissez Entre amis et passez-vous l'appareil."],
         ["Les robots jouent-ils bien ?", "En Facile, ils jouent presque au hasard ; en Moyen, ils jouent correctement avec quelques erreurs ; en Difficile, ils cherchent toujours à prendre des pions, à se mettre à l'abri et à rentrer au plus vite."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est gardée si vous partez en cours de route."],
         ["Peut-on jouer aux petits chevaux en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, et envoyez le lien par SMS ou messagerie. Votre ami le touche et la partie commence sur son téléphone ou son ordinateur. Une table accueille jusqu'à quatre personnes. Partie rapide vous trouve un adversaire au hasard, et vos victoires contre de vraies personnes entrent au classement En ligne."],
@@ -684,7 +684,7 @@ const fr: GuideSet = {
     },
     dominoes: {
       intro:
-        "Jouez aux dominos en ligne gratuitement contre Hops la grenouille. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement. Vous pouvez aussi jouer aux dominos en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez aux dominos en ligne gratuitement contre Hops la tortue. Dominos classiques avec pioche et jeu double-six : assortissez les bouts, videz votre main avant lui et atteignez 100 points, en Facile, Moyen ou Difficile. Vous préférez sans pioche ? Passez en dominos bloqués. Pensé pour le mobile, sans téléchargement. Vous pouvez aussi jouer aux dominos en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
         "Vous et Hops recevez 7 dominos d'un jeu de 28 (double-six). Le reste est posé face cachée dans la pioche.",
         "Celui qui a le plus gros double (6-6, puis 5-5…) le pose en premier. Si personne n'a de double, le domino le plus lourd commence.",
@@ -775,7 +775,7 @@ const fr: GuideSet = {
         "Glissez n'importe où sur le lac pour déplacer la bûche à gauche et à droite. Sur ordinateur, bougez la souris ou utilisez les flèches.",
         "Relâchez le doigt, cliquez ou appuyez sur Espace pour lancer la perle. L'endroit où elle touche la bûche décide de son angle : le milieu l'envoie tout droit, les bouts l'envoient sur le côté.",
         "Cassez tous les coquillages, pierres et blocs de glace pour finir le niveau. Les coquillages cèdent en un coup, les pierres en deux et la glace en trois. Les rochers moussus ne cassent jamais : rebondissez autour.",
-        "Attrapez les bulles qui tombent des briques cassées : Longue bûche, Trois perles, Perle lente, Bûche collante et Grenouille laser. Ratée, une bulle coule dans le lac.",
+        "Attrapez les bulles qui tombent des briques cassées : Longue bûche, Trois perles, Perle lente, Bûche collante et Tortue laser. Ratée, une bulle coule dans le lac.",
         "Si la perle passe sous la bûche, vous perdez une vie. Terminez les cinq niveaux d'une difficulté, ou le niveau du jour, avant de manquer de perles.",
       ],
       tips: [
@@ -790,7 +790,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment jouer au casse-briques ?", "Placez la bûche sous la perle pour qu'elle rebondisse vers le haut et cassez toutes les briques. L'endroit où la perle tombe sur la bûche fixe son angle. Si elle tombe dans le lac, vous perdez une vie."],
         ["Comment viser au casse-briques ?", "Avec la partie de la bûche où tombe la perle. Le milieu l'envoie presque tout droit ; plus on s'approche d'un bout, plus elle part de ce côté, jusqu'à environ 60 degrés."],
-        ["À quoi servent les bonus ?", "Longue bûche élargit la bûche, Trois perles divise la perle en trois, Perle lente la ralentit, Bûche collante la retient pour viser et Grenouille laser s'assoit sur la bûche et tire sur les briques."],
+        ["À quoi servent les bonus ?", "Longue bûche élargit la bûche, Trois perles divise la perle en trois, Perle lente la ralentit, Bûche collante la retient pour viser et Tortue laser s'assoit sur la bûche et tire sur les briques."],
         ["Le casse-briques est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
         ["Y a-t-il un niveau du jour ?", "Oui. Un nouveau niveau du jour arrive chaque nuit à minuit. Il est le même pour tous, donc vous pouvez comparer vos scores avec vos amis et au classement."],
         ["Puis-je jouer contre un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami et envoyez le lien. Vous avez les mêmes niveaux et les mêmes bonus pendant deux minutes et demie, et le meilleur score à la fin du temps gagne."],
@@ -909,7 +909,7 @@ const fr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Jouez au ping-pong gratuitement en ligne contre Hops la grenouille, sur une table qui flotte sur le lac. Faites glisser la raquette, donnez un angle avec le bord, ajoutez de l'effet en glissant et gagnez l'échange pendant que la balle accélère. Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, jouez à 2 sur le même téléphone ou clavier, ou affrontez un ami en ligne en temps réel.",
+        "Jouez au ping-pong gratuitement en ligne contre Hops la tortue, sur une table qui flotte sur le lac. Faites glisser la raquette, donnez un angle avec le bord, ajoutez de l'effet en glissant et gagnez l'échange pendant que la balle accélère. Le premier à 11 points gagne, avec deux points d'écart. Choisissez Facile, Moyen ou Difficile, jouez à 2 sur le même téléphone ou clavier, ou affrontez un ami en ligne en temps réel.",
       howTo: [
         "Glissez n'importe où sur la table pour déplacer la raquette. Sur ordinateur, utilisez la souris, W/S ou les flèches.",
         "Renvoyez la balle au-delà de la raquette de Hops. L'endroit où elle touche la raquette fixe l'angle : le milieu l'envoie tout droit, les bords sur le côté.",
@@ -937,7 +937,7 @@ const fr: GuideSet = {
     },
     mancala: {
       intro:
-        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hops la grenouille en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
+        "Jouez au mancala gratuitement en ligne sur un plateau de bois sculpté qui flotte sur le lac. Prenez les perles d'un de vos trous et semez-les autour du plateau, une par trou. Si la dernière tombe dans votre grenier, vous rejouez ; si elle tombe dans un de vos trous vides, vous capturez. Jouez contre Hops la tortue en facile, moyen ou difficile, à deux sur le même écran ou en ligne, ou relevez le défi du jour.",
       howTo: [
         "Le plateau a deux rangées de six trous de quatre graines chacun, et un grenier à chaque bout. Vos trous sont la rangée du bas et votre grenier est celui de droite.",
         "Touchez un de vos trous pour prendre toutes ses graines. Elles sont semées une à une dans les trous suivants : vers la droite dans votre rangée, dans votre grenier, puis le long de la rangée du haut. Le grenier adverse est sauté.",
@@ -967,7 +967,7 @@ const fr: GuideSet = {
     },
     hearts: {
       intro:
-        "Jouez à la Dame de pique gratuitement contre Hops la grenouille et ses amis Pip et Shelly. Passez trois cartes, fournissez la couleur et évitez les cœurs et la dame de pique : chaque cœur vaut 1 point, la dame 13. Prenez les 26 et vous faites le grand chelem. La partie s'arrête quand quelqu'un atteint 100 points et le plus petit score gagne. Choisissez Facile, Moyen ou Difficile, essayez la donne du jour ou jouez en ligne avec 2 à 4 amis.",
+        "Jouez à la Dame de pique gratuitement contre Hops la tortue et ses amis Pip et Shelly. Passez trois cartes, fournissez la couleur et évitez les cœurs et la dame de pique : chaque cœur vaut 1 point, la dame 13. Prenez les 26 et vous faites le grand chelem. La partie s'arrête quand quelqu'un atteint 100 points et le plus petit score gagne. Choisissez Facile, Moyen ou Difficile, essayez la donne du jour ou jouez en ligne avec 2 à 4 amis.",
       howTo: [
         "À chaque donne vous recevez 13 cartes. Avant de jouer, touchez 3 cartes à passer puis Passer. On passe à gauche, puis à droite, puis en face, et une donne sur quatre sans échange.",
         "Celui qui a le 2 de trèfle l'entame au premier pli. Vers la gauche, chacun joue une carte.",
@@ -996,7 +996,7 @@ const fr: GuideSet = {
     },
     spades: {
       intro:
-        "Jouez au Spades gratuitement en ligne, en équipe avec Hops la grenouille contre Pip et Shelly. Annoncez combien de plis vous ferez, fournissez la couleur et coupez à pique, qui bat toutes les autres couleurs. Réussissez l'annonce de votre équipe pour marquer 10 points par pli, évitez les plis en trop (le surplus), ou annoncez Nil et n'en faites aucun. La première équipe à 500 gagne, ou à 250 en partie courte. Choisissez Facile, Moyen ou Difficile, essayez la donne du jour ou jouez au Spades en ligne avec des amis.",
+        "Jouez au Spades gratuitement en ligne, en équipe avec Hops la tortue contre Pip et Shelly. Annoncez combien de plis vous ferez, fournissez la couleur et coupez à pique, qui bat toutes les autres couleurs. Réussissez l'annonce de votre équipe pour marquer 10 points par pli, évitez les plis en trop (le surplus), ou annoncez Nil et n'en faites aucun. La première équipe à 500 gagne, ou à 250 en partie courte. Choisissez Facile, Moyen ou Difficile, essayez la donne du jour ou jouez au Spades en ligne avec des amis.",
       howTo: [
         "Chacun reçoit 13 cartes. Vous êtes en bas et Hops, votre partenaire, en face ; Pip et Shelly forment l'autre équipe.",
         "Annoncez combien de plis vous pensez faire, de 1 à 13, ou Nil si vous pensez n'en faire aucun. Votre annonce et celle de Hops forment le contrat de votre équipe.",
@@ -1055,7 +1055,7 @@ const fr: GuideSet = {
     },
     belote: {
       intro:
-        "Jouez à la belote en ligne gratuitement, la belote classique comme au café, avec Hops la grenouille comme partenaire contre Pip et Shelly. Prenez à la retourne ou passez, fournissez, coupez quand il le faut, annoncez belote et rebelote avec le roi et la dame d'atout. Le preneur doit faire plus de points que la défense, sinon il est dedans. La première équipe à 1000 points gagne (ou 500, ou 1500). Trois niveaux, les annonces en option, et des parties de belote en ligne entre amis.",
+        "Jouez à la belote en ligne gratuitement, la belote classique comme au café, avec Hops la tortue comme partenaire contre Pip et Shelly. Prenez à la retourne ou passez, fournissez, coupez quand il le faut, annoncez belote et rebelote avec le roi et la dame d'atout. Le preneur doit faire plus de points que la défense, sinon il est dedans. La première équipe à 1000 points gagne (ou 500, ou 1500). Trois niveaux, les annonces en option, et des parties de belote en ligne entre amis.",
       howTo: [
         "32 cartes, du 7 à l'as. Vous et Hops (en face) contre Pip et Shelly. Chacun reçoit 5 cartes, puis on retourne la suivante.",
         "Prenez la couleur de la retourne comme atout, ou passez. Si tout le monde passe, au second tour on peut choisir une autre couleur.",
@@ -1085,7 +1085,7 @@ const fr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Jouez aux dames chinoises gratuitement en ligne contre Hops la grenouille et ses amis de la mare, ou passez-vous le téléphone de 2 à 6 joueurs. Faites sauter vos dix billes à travers l'étoile à six branches et soyez le premier à remplir le triangle d'en face. Vous pouvez aussi jouer aux dames chinoises en ligne entre amis : envoyez un lien, ils rejoignent la partie depuis n'importe quel téléphone ou ordinateur.",
+        "Jouez aux dames chinoises gratuitement en ligne contre Hops la tortue et ses amis de la mare, ou passez-vous le téléphone de 2 à 6 joueurs. Faites sauter vos dix billes à travers l'étoile à six branches et soyez le premier à remplir le triangle d'en face. Vous pouvez aussi jouer aux dames chinoises en ligne entre amis : envoyez un lien, ils rejoignent la partie depuis n'importe quel téléphone ou ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (et ses amis de la mare à plusieurs), ou Entre amis pour jouer sur un seul appareil. Choisissez 2, 3, 4 ou 6 joueurs et appuyez sur Commencer.",
         "À votre tour, déplacez une bille : touchez-la (ou faites-la glisser), puis touchez un trou qui brille. Un petit point est un pas, un anneau est un saut.",
@@ -1117,7 +1117,7 @@ const fr: GuideSet = {
     },
     batak: {
       intro:
-        "Jouez au Batak gratuitement en ligne, le jeu de plis préféré des Turcs, contre Hops la grenouille et ses amis de la mare Shelly et Pip. Remportez l'enchère, choisissez l'atout et faites au moins autant de plis que votre annonce, sinon vous chutez et perdez votre enchère. Jouez le Batak aux enchères (İhaleli Batak, chacun pour soi) ou le Batak en équipe (Eşli Batak) avec Hops, en Facile, Moyen ou Difficile, tentez la donne du jour ou jouez en ligne avec jusqu'à trois amis. Si vous connaissez le Spades ou le whist, vous serez en terrain connu.",
+        "Jouez au Batak gratuitement en ligne, le jeu de plis préféré des Turcs, contre Hops la tortue et ses amis de la mare Shelly et Pip. Remportez l'enchère, choisissez l'atout et faites au moins autant de plis que votre annonce, sinon vous chutez et perdez votre enchère. Jouez le Batak aux enchères (İhaleli Batak, chacun pour soi) ou le Batak en équipe (Eşli Batak) avec Hops, en Facile, Moyen ou Difficile, tentez la donne du jour ou jouez en ligne avec jusqu'à trois amis. Si vous connaissez le Spades ou le whist, vous serez en terrain connu.",
       howTo: [
         "Chacun reçoit 13 cartes. On joue vers la droite (dans le sens inverse des aiguilles d'une montre), comme en Turquie, et le joueur à droite du donneur parle en premier.",
         "L'enchère : annoncez combien de plis vous ferez, plus que la dernière annonce, ou passez. Les enchères commencent à 4 (7 en équipe) et vont jusqu'à 13. Qui passe est hors jeu ; si tout le monde passe, le donneur doit prendre à 4.",
@@ -1148,7 +1148,7 @@ const fr: GuideSet = {
     },
     farkle: {
       intro:
-        "Jouez gratuitement au Farkle en ligne, le grand classique des jeux de dés où l'on tente sa chance, aussi appelé 10 000 ou Dix mille. Lancez six dés, mettez de côté ceux qui marquent et décidez : relancer pour gagner plus, ou encaisser avant qu'un Farkle n'efface votre tour. Faites la course jusqu'à 10 000 contre Hops la grenouille et ses amis de la mare, passez-vous le téléphone de 2 à 4 joueurs ou jouez au Farkle en ligne avec vos amis.",
+        "Jouez gratuitement au Farkle en ligne, le grand classique des jeux de dés où l'on tente sa chance, aussi appelé 10 000 ou Dix mille. Lancez six dés, mettez de côté ceux qui marquent et décidez : relancer pour gagner plus, ou encaisser avant qu'un Farkle n'efface votre tour. Faites la course jusqu'à 10 000 contre Hops la tortue et ses amis de la mare, passez-vous le téléphone de 2 à 4 joueurs ou jouez au Farkle en ligne avec vos amis.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 bots, ou Entre amis pour vous passer un même appareil de 2 à 4 joueurs. Choisissez le nombre de joueurs et appuyez sur Commencer.",
         "Appuyez sur Lancer pour jeter six dés, puis touchez les dés qui marquent pour les mettre de côté : chaque 1 vaut 100, chaque 5 vaut 50 et un brelan vaut la valeur × 100 (trois 1 valent 1 000). Touchez un dé d'un brelan et les trois sont choisis.",
@@ -1179,7 +1179,7 @@ const fr: GuideSet = {
     },
     yatzy: {
       intro:
-        "Jouez au Yams en ligne gratuitement, le grand classique des jeux de dés à cinq dés : lancez jusqu'à trois fois par tour, gardez les dés que vous voulez et remplissez les 13 cases de votre feuille, des As jusqu'au Yams, cinq dés pareils qui valent 50 points. Battez Hops la grenouille en Facile, Moyen ou Difficile, passez-vous le téléphone de 2 à 4 joueurs, jouez en ligne entre amis ou tentez le défi Du jour, avec les mêmes dés pour tout le monde.",
+        "Jouez au Yams en ligne gratuitement, le grand classique des jeux de dés à cinq dés : lancez jusqu'à trois fois par tour, gardez les dés que vous voulez et remplissez les 13 cases de votre feuille, des As jusqu'au Yams, cinq dés pareils qui valent 50 points. Battez Hops la tortue en Facile, Moyen ou Difficile, passez-vous le téléphone de 2 à 4 joueurs, jouez en ligne entre amis ou tentez le défi Du jour, avec les mêmes dés pour tout le monde.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre 1 à 3 bots, ou Entre amis pour vous passer un même appareil de 2 à 4 joueurs. Choisissez le nombre de joueurs, la feuille (Classique ou Scandinave) et appuyez sur Commencer.",
         "Appuyez sur Lancer pour jeter cinq dés. Touchez les dés à garder (ils se soulèvent et affichent Gardé), puis relancez les autres. Vous avez jusqu'à trois lancers par tour ; les points du bouton Lancer indiquent combien il en reste.",
@@ -1209,7 +1209,7 @@ const fr: GuideSet = {
     },
     okey: {
       intro:
-        "Jouez à l'Okey gratuitement en ligne, le jeu de tuiles turc qu'on joue dans tous les cafés : 106 tuiles et quatre joueurs. Vous jouez avec Hops la grenouille et ses amis de la mare, Pip et Shelly. Piochez une tuile, jetez-en une, et soyez le premier à poser vos 14 tuiles en suites et en séries, ou en sept paires. L'okey est un joker, et l'indicateur vous dit quelle tuile c'est. Choisissez Facile, Moyen ou Difficile, ou jouez à l'Okey en ligne entre amis, jusqu'à quatre personnes par table.",
+        "Jouez à l'Okey gratuitement en ligne, le jeu de tuiles turc qu'on joue dans tous les cafés : 106 tuiles et quatre joueurs. Vous jouez avec Hops la tortue et ses amis de la mare, Pip et Shelly. Piochez une tuile, jetez-en une, et soyez le premier à poser vos 14 tuiles en suites et en séries, ou en sept paires. L'okey est un joker, et l'indicateur vous dit quelle tuile c'est. Choisissez Facile, Moyen ou Difficile, ou jouez à l'Okey en ligne entre amis, jusqu'à quatre personnes par table.",
       howTo: [
         "Il y a 106 tuiles : les nombres de 1 à 13 en rouge, jaune, bleu et noir, deux de chaque, plus deux faux jokers. Après la donne, une tuile est retournée face visible : c'est l'indicateur.",
         "L'okey est la tuile qui suit l'indicateur dans la même couleur (après 13 vient 1). Les deux okeys sont des jokers et remplacent n'importe quelle tuile ; les faux jokers valent le nombre et la couleur de l'okey lui-même. Le centre de la table montre l'okey avec un liseré doré.",
@@ -1299,7 +1299,7 @@ const fr: GuideSet = {
     },
     backgammon: {
       intro:
-        "Jouez au backgammon gratuit en ligne sur un plateau de bois qui flotte sur le lac. Lancez les dés, faites courir vos 15 pions autour du plateau, frappez les pions seuls de l'adversaire et sortez les vôtres le premier. Jouez un match en 1, 3 ou 5 points contre Hops la grenouille en facile, moyen ou difficile, avec ou sans videau, ou contre un ami sur le même écran ou en ligne.",
+        "Jouez au backgammon gratuit en ligne sur un plateau de bois qui flotte sur le lac. Lancez les dés, faites courir vos 15 pions autour du plateau, frappez les pions seuls de l'adversaire et sortez les vôtres le premier. Jouez un match en 1, 3 ou 5 points contre Hops la tortue en facile, moyen ou difficile, avec ou sans videau, ou contre un ami sur le même écran ou en ligne.",
       howTo: [
         "Vous jouez les pions verts et les menez vers votre jan intérieur, en bas à droite, de la flèche 24 à la flèche 1. Hops joue les pions en bois dans l'autre sens.",
         "Pour commencer, chacun lance un dé. Le plus haut commence et joue les deux nombres. Ensuite, vos dés sont lancés pour vous au début de chaque tour.",
@@ -1332,7 +1332,7 @@ const fr: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Jouez à la pipopipette gratuitement en ligne contre Hops la grenouille, ou passez-vous le téléphone de 2 à 4 joueurs. Chacun son tour, tracez un trait entre deux points ; celui qui ferme le quatrième côté d'une case la gagne et rejoue. Choisissez une petite, moyenne ou grande grille, ou jouez à la pipopipette en ligne entre amis : envoyez un lien, ils rejoignent depuis n'importe quel téléphone ou ordinateur.",
+        "Jouez à la pipopipette gratuitement en ligne contre Hops la tortue, ou passez-vous le téléphone de 2 à 4 joueurs. Chacun son tour, tracez un trait entre deux points ; celui qui ferme le quatrième côté d'une case la gagne et rejoue. Choisissez une petite, moyenne ou grande grille, ou jouez à la pipopipette en ligne entre amis : envoyez un lien, ils rejoignent depuis n'importe quel téléphone ou ordinateur.",
       howTo: [
         "Choisissez Facile, Moyen ou Difficile pour jouer contre Hops (ses amis de la mare se joignent à 3 ou 4 joueurs), ou Entre amis pour jouer sur un seul appareil. Choisissez une grille de 3×3, 5×5 ou 7×7 cases et touchez Jouer.",
         "À votre tour, tracez un trait entre deux points voisins : touchez l'espace entre eux, ou glissez d'un point au suivant.",

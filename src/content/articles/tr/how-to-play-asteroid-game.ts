@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Kurbağa Hops yıldızlı bir gece göğünde nilüfer yaprağından bir uzay gemisi uçurur; kayalar lavanta, gri ve kum renginde sevimli taş parçalarıdır, uçan dairelerin de küçük gülen yüzleri vardır. Kurallar ise klasik atari salonu kurallarıdır.",
+          text: "GameLake'te bu oyunun adı [Uzay Kayaları](/tr/oyunlar/uzay-oyunu/). Kaplumbağa Hops yıldızlı bir gece göğünde nilüfer yaprağından bir uzay gemisi uçurur; kayalar lavanta, gri ve kum renginde sevimli taş parçalarıdır, uçan dairelerin de küçük gülen yüzleri vardır. Kurallar ise klasik atari salonu kurallarıdır.",
         },
       ],
     },

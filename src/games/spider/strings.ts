@@ -40,7 +40,7 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     solvedBody: "All eight runs are complete. Another web?",
     hop: {
       start: "Line them up from King to Ace!",
-      run: ["A full run! Off it goes!", "Ribbit, run complete!"],
+      run: ["A full run! Off it goes!", "Run complete!"],
       stuck: "Hmm, try dealing a new row, or Undo.",
     },
   },
@@ -70,7 +70,7 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     solvedBody: "Las ocho escaleras están completas. ¿Otra partida?",
     hop: {
       start: "¡Ordénalas de Rey a As!",
-      run: ["¡Escalera completa! ¡Fuera!", "¡Croac, escalera lista!"],
+      run: ["¡Escalera completa! ¡Fuera!", "¡Escalera lista!"],
       stuck: "Mmm, reparte otra fila o deshaz.",
     },
   },
@@ -99,7 +99,7 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     solvedBody: "As oito sequências estão completas. Mais uma?",
     hop: {
       start: "Organize do Rei ao Ás!",
-      run: ["Sequência completa! Lá se vai!", "Croac, sequência pronta!"],
+      run: ["Sequência completa! Lá se vai!", "Sequência pronta!"],
       stuck: "Hmm, distribua outra fileira ou desfaça.",
     },
   },
@@ -158,7 +158,7 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     solvedBody: "Les huit suites sont complètes. Une autre partie ?",
     hop: {
       start: "Du Roi à l'As, c'est parti !",
-      run: ["Suite complète ! Et hop !", "Croâ, suite terminée !"],
+      run: ["Suite complète ! Et hop !", "Suite terminée !"],
       stuck: "Hmm, distribuez une rangée ou annulez.",
     },
   },
@@ -189,7 +189,7 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
     solvedBody: "Alle acht Folgen sind fertig. Noch eine Runde?",
     hop: {
       start: "Vom König bis zum Ass!",
-      run: ["Volle Folge! Weg damit!", "Quak, Folge fertig!"],
+      run: ["Volle Folge! Weg damit!", "Folge fertig!"],
       stuck: "Hmm, gib eine neue Reihe oder geh zurück.",
     },
   },

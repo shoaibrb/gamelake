@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La rana Hops sigue cada paso. Te anima cuando una palabra te deja **más cerca** de la meta, lo llama **paso de lado** cuando es una palabra real pero no te acerca, y te avisa cuando un paso te **aleja**. Esos comentarios son una buena brújula en las escaleras largas.",
+          text: "La tortuga Hops sigue cada paso. Te anima cuando una palabra te deja **más cerca** de la meta, lo llama **paso de lado** cuando es una palabra real pero no te acerca, y te avisa cuando un paso te **aleja**. Esos comentarios son una buena brújula en las escaleras largas.",
         },
       ],
     },

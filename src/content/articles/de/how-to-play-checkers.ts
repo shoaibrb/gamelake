@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die grünen Seerosenblätter und Hops, der Frosch, die dunklen Holzscheiben, und die Steine stehen auf den Wasserfeldern.",
+          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die grünen Seerosenblätter und Hops, die Schildkröte, die dunklen Holzscheiben, und die Steine stehen auf den Wasserfeldern.",
         },
         {
           type: "p",

@@ -199,7 +199,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["Ribbit! Batak champion of the pond!", "What a game!"],
+      win: ["Batak champion of the pond!", "What a game!"],
       nice: ["Nice trick!", "Great card!", "That's the one!"],
       oops: ["Hmm, that one got away.", "Next hand is yours!"],
     },
@@ -302,7 +302,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["¡Croac! ¡Campeón de Batak del estanque!", "¡Vaya partida!"],
+      win: ["¡Campeón de Batak del estanque!", "¡Vaya partida!"],
       nice: ["¡Buena baza!", "¡Gran carta!", "¡Esa es!"],
       oops: ["Vaya, esa se escapó.", "¡La próxima mano es tuya!"],
     },
@@ -405,7 +405,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["Croac! Campeão de Batak da lagoa!", "Que partida!"],
+      win: ["Campeão de Batak da lagoa!", "Que partida!"],
       nice: ["Boa vaza!", "Ótima carta!", "É essa!"],
       oops: ["Hum, essa escapou.", "A próxima mão é sua!"],
     },
@@ -508,7 +508,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["Vrak! Göletin Batak şampiyonu!", "Ne oyundu ama!"],
+      win: ["Göletin Batak şampiyonu!", "Ne oyundu ama!"],
       nice: ["Güzel el!", "Harika kart!", "İşte bu!"],
       oops: ["Hmm, bu kaçtı.", "Sonraki tur senin!"],
     },
@@ -611,7 +611,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["Croâ ! Champion de Batak de la mare !", "Quelle partie !"],
+      win: ["Champion de Batak de la mare !", "Quelle partie !"],
       nice: ["Joli pli !", "Super carte !", "C'est celle-là !"],
       oops: ["Hum, celle-là a filé.", "La prochaine donne est pour vous !"],
     },
@@ -714,7 +714,7 @@ export const batakStrings: Record<Locale, BatakStrings> = {
       },
     },
     quips: {
-      win: ["Quak! Batak-Meister vom Teich!", "Was für ein Spiel!"],
+      win: ["Batak-Meister vom Teich!", "Was für ein Spiel!"],
       nice: ["Schöner Stich!", "Starke Karte!", "Genau die!"],
       oops: ["Hm, der ging daneben.", "Die nächste Runde gehört dir!"],
     },

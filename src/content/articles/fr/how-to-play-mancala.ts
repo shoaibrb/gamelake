@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le plus rapide pour apprendre, c'est de jouer quelques parties. Dans le [Mancala de GameLake](/fr/jeux/mancala/), vous pouvez affronter Hops la grenouille en Facile, Moyen ou Difficile, jouer à deux sur le même téléphone en mode 2 joueurs, ou défier quelqu'un en ligne. Les graines tombent une par une pour que vous suiviez chaque coup, le nombre de graines s'affiche sur chaque trou, et **Apprends-moi** éclaire un bon trou en expliquant pourquoi : coup en plus, capture ou tas à protéger.",
+          text: "Le plus rapide pour apprendre, c'est de jouer quelques parties. Dans le [Mancala de GameLake](/fr/jeux/mancala/), vous pouvez affronter Hops la tortue en Facile, Moyen ou Difficile, jouer à deux sur le même téléphone en mode 2 joueurs, ou défier quelqu'un en ligne. Les graines tombent une par une pour que vous suiviez chaque coup, le nombre de graines s'affiche sur chaque trou, et **Apprends-moi** éclaire un bon trou en expliquant pourquoi : coup en plus, capture ou tas à protéger.",
         },
         {
           type: "p",

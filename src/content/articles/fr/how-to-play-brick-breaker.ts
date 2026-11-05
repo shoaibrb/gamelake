@@ -141,9 +141,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinq bulles de bonus alignées : jaune avec une double flèche, rose avec trois points, bleue avec une spirale, vert citron avec une forme de coupe et verte avec une petite tête de grenouille.",
+          alt: "Cinq bulles de bonus alignées : jaune avec une double flèche, rose avec trois points, bleue avec une spirale, vert citron avec une forme de coupe et verte avec une petite tête de tortue.",
           caption:
-            "De gauche à droite : Longue bûche, Trois perles, Perle lente, Bûche collante et Grenouille laser.",
+            "De gauche à droite : Longue bûche, Trois perles, Perle lente, Bûche collante et Tortue laser.",
         },
         {
           type: "table",
@@ -170,8 +170,8 @@ const article: TranslatedArticle = {
               "12 secondes",
             ],
             [
-              "Grenouille laser",
-              "Une grenouille s'assoit sur la bûche et tire sur les briques au-dessus deux fois par seconde",
+              "Tortue laser",
+              "Une petite tortue s'assoit sur la bûche et tire sur les briques au-dessus deux fois par seconde",
               "8 secondes",
             ],
           ],

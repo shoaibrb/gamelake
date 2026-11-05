@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Contrairement à la plupart des jeux de cartes, vous ne voulez pas gagner de plis. Vous voulez éviter ceux qui contiennent des cartes de pénalité : les 13 cœurs et la dame de pique. Les points sont mauvais, et le plus petit total gagne. Vous pouvez essayer toutes ces règles sur [la Dame de pique de GameLake](/fr/jeux/dame-de-pique/), où vous jouez contre Hops la grenouille et ses amis de la mare, Pip et Shelly.",
+          text: "Contrairement à la plupart des jeux de cartes, vous ne voulez pas gagner de plis. Vous voulez éviter ceux qui contiennent des cartes de pénalité : les 13 cœurs et la dame de pique. Les points sont mauvais, et le plus petit total gagne. Vous pouvez essayer toutes ces règles sur [la Dame de pique de GameLake](/fr/jeux/dame-de-pique/), où vous jouez contre Hops la tortue et ses amis de la mare, Pip et Shelly.",
         },
       ],
     },

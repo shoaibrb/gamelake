@@ -203,7 +203,7 @@ const GUEST_WORDS = [
   "Comet",
   "Mango",
   "Pixel",
-  "Tadpole",
+  "Drift",
   "Breeze",
   "Maple",
   "Otter",

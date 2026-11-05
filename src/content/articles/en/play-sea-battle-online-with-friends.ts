@@ -50,7 +50,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Sea Battle is the classic naval guessing game many people know as Battleship. On GameLake you can play it against Hops the frog, or against a real person at an online table. Here's how to set up a game with someone you know:",
+          text: "Sea Battle is the classic naval guessing game many people know as Battleship. On GameLake you can play it against Hops the turtle, or against a real person at an online table. Here's how to set up a game with someone you know:",
         },
         {
           type: "ol",
@@ -160,7 +160,7 @@ const article: Article = {
     ],
     [
       "What happens if nobody joins my game?",
-      "A friend's table stays open for up to an hour while you wait. In Quick match, if nobody turns up within 20 seconds, Hops the frog takes the seat and you play him instead.",
+      "A friend's table stays open for up to an hour while you wait. In Quick match, if nobody turns up within 20 seconds, Hops the turtle takes the seat and you play him instead.",
     ],
     [
       "Can we play again after a game?",

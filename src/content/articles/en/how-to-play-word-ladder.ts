@@ -64,7 +64,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Hops the frog watches every step. He cheers when a word brings you **closer** to the target, calls it a **sideways step** when it's a real word but no closer, and warns you when a step takes you **further away**. That running commentary is a handy compass on longer ladders.",
+          text: "Hops the turtle watches every step. He cheers when a word brings you **closer** to the target, calls it a **sideways step** when it's a real word but no closer, and warns you when a step takes you **further away**. That running commentary is a handy compass on longer ladders.",
         },
       ],
     },

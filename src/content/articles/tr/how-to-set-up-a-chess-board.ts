@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Taşlar yerine oturunca sıradaki adım [satranç taşlarının nasıl hareket ettiğini](/tr/rehberler/satranc-taslari-nasil-hareket-eder/) öğrenmek. Sadece oynamak istiyorsan GameLake tahtayı senin için dizer; kurbağa Hops'a karşı Kolay, Orta ya da Zor seviyede oyun başlatabilir ya da aynı ekranda bir arkadaşınla oynayabilirsin.",
+          text: "Taşlar yerine oturunca sıradaki adım [satranç taşlarının nasıl hareket ettiğini](/tr/rehberler/satranc-taslari-nasil-hareket-eder/) öğrenmek. Sadece oynamak istiyorsan GameLake tahtayı senin için dizer; kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede oyun başlatabilir ya da aynı ekranda bir arkadaşınla oynayabilirsin.",
         },
       ],
     },

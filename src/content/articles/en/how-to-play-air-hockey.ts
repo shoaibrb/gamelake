@@ -54,7 +54,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Want to try it now? [Play Air Hockey free](/games/air-hockey/) against Hops the frog. On Easy he's slow and often a beat late, which makes it a good place to learn.",
+          text: "Want to try it now? [Play Air Hockey free](/games/air-hockey/) against Hops the turtle. On Easy he's slow and often a beat late, which makes it a good place to learn.",
         },
       ],
     },

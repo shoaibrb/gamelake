@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "[Çin damasını](/tr/oyunlar/cin-damasi/) kurbağa Hops'a karşı **Kolay, Orta ya da Zor** seviyede oyna; daha kalabalık masalarda göldeki arkadaşları da katılır.",
+            "[Çin damasını](/tr/oyunlar/cin-damasi/) kaplumbağa Hops'a karşı **Kolay, Orta ya da Zor** seviyede oyna; daha kalabalık masalarda göldeki arkadaşları da katılır.",
             "Tek cihazı elden ele dolaştırmak için **Arkadaşlar**'ı seç ya da **Çevrimiçi**'ni seçip bir bağlantı gönder: 2, 3, 4 ya da 6 oyuncu.",
             "Bir bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe: küçük nokta adım, halka atlamadır.",
             "Takıldın mı? **Öğret** iyi bir hamle gösterir ve nedenini söyler.",

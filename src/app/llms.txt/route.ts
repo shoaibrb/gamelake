@@ -26,7 +26,7 @@ export function GET() {
     "",
     "> GameLake (gamelake.com) is a free browser games portal with classic puzzle, word, card and board games, built for phones and computers. No download and no account needed. The site is available in English, Spanish, Portuguese, Turkish, French and German.",
     "",
-    "Hops the frog is the site's mascot and the computer opponent in the board games. Every Solitaire deal and Mahjong board on GameLake can be won, Minesweeper boards can always be solved without guessing (with a Teach me button that explains the next move), and Crossword, Sudoku, Solitaire, Mahjong, 2048 and Minesweeper have a daily puzzle shared by all players. The strategy guides explain rules, setup and how to win, with diagrams.",
+    "Hops the turtle is the site's mascot and the computer opponent in the board games. Every Solitaire deal and Mahjong board on GameLake can be won, Minesweeper boards can always be solved without guessing (with a Teach me button that explains the next move), and Crossword, Sudoku, Solitaire, Mahjong, 2048 and Minesweeper have a daily puzzle shared by all players. The strategy guides explain rules, setup and how to win, with diagrams.",
     "",
     "## Games",
     "",

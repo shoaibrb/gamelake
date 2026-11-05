@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Wähle **Leicht**, **Mittel** oder **Schwer**, um gegen einen bis drei Computergegner zu spielen (Hops den Frosch, Pip die Ente und Shelly die Schildkröte), oder **Freunde**, um ein Gerät unter zwei bis vier Leuten weiterzureichen. Tippe auf den Würfel, um zu würfeln, und auf eine leuchtende Figur, um sie zu ziehen; gibt es nur einen möglichen Zug, passiert er von selbst. Schalte **Zeig's mir** ein, und Hops zeigt dir in jedem Zug einen guten Zug und sagt, warum: zum Beispiel, weil er ins Ziel führt, eine Figur schlägt oder eine Figur aus der Gefahr bringt.",
+          text: "Wähle **Leicht**, **Mittel** oder **Schwer**, um gegen einen bis drei Computergegner zu spielen (Hops, die Schildkröte, Pip die Ente und Shelly die Schnecke), oder **Freunde**, um ein Gerät unter zwei bis vier Leuten weiterzureichen. Tippe auf den Würfel, um zu würfeln, und auf eine leuchtende Figur, um sie zu ziehen; gibt es nur einen möglichen Zug, passiert er von selbst. Schalte **Zeig's mir** ein, und Hops zeigt dir in jedem Zug einen guten Zug und sagt, warum: zum Beispiel, weil er ins Ziel führt, eine Figur schlägt oder eine Figur aus der Gefahr bringt.",
         },
       ],
     },

@@ -13,6 +13,7 @@ import type { Locale } from "@/lib/i18n";
 import { todayKey } from "@/games/minesweeper/engine";
 import { isTableGame } from "@/games/shared/tableProtocol";
 import s from "./account.module.css";
+import { HopsBadge } from "@/components/HopsBadge";
 
 type Period = "today" | "week" | "all";
 
@@ -104,7 +105,7 @@ export function Leaderboard({
                 {r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : r.rank}
               </span>
               <span className={s.hat} aria-hidden="true">
-                {hatEmoji[r.hat] ?? "🐸"}
+                {hatEmoji[r.hat] || <HopsBadge size={18} />}
               </span>
               <span className={s.name}>
                 {r.name}

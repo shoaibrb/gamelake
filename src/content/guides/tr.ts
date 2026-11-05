@@ -517,7 +517,7 @@ const tr: GuideSet = {
     },
     connect4: {
       intro:
-        "Kurbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Kaplumbağa Hops'a ya da bir arkadaşına karşı ücretsiz online 4 Taş. Pullarını bırak, rakibini engelle ve dördü yan yana getiren ilk kişi sen ol. Birçok kişinin Connect 4 olarak bildiği klasik oyun. 4 Taş'ı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Pul bırakmak için bir sütuna dokun. Pul, en alttaki boş yere düşer.",
         "Sen yeşil pullarla, Hops turuncu pullarla oynar. Sırayla birer pul bırakın.",
@@ -541,7 +541,7 @@ const tr: GuideSet = {
     },
     reversi: {
       intro:
-        "Reversi'yi Hops kurbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hops'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Reversi'yi Hops kaplumbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hops'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hops pembe lotus çiçekleriyle oynar.",
         "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hops'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
@@ -596,7 +596,7 @@ const tr: GuideSet = {
     },
     checkers: {
       intro:
-        "Hops adlı kurbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Hops adlı kaplumbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hops ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
         "Bir taşa, sonra parlayan bir kareye dokun ya da taşı sürükle. Normal bir taş çapraz olarak bir kare ileri gider.",
@@ -654,7 +654,7 @@ const tr: GuideSet = {
     },
     ludo: {
       intro:
-        "Kızma Birader'i ücretsiz online oyna: kurbağa Hops ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
+        "Kızma Birader'i ücretsiz online oyna: kaplumbağa Hops ve göldeki arkadaşlarına karşı ya da telefonu elden ele vererek 2-4 kişi. Zarı at, dört taşını nilüfer yolunda ilerlet ve herkesten önce eve sok. Kızma Birader'i arkadaşlarınla online da oynayabilirsin, 2 ile 4 kişi: bir bağlantı gönder, telefondan ya da bilgisayardan katılsınlar.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta ya da Zor'u, aynı cihazda 2-4 kişi oynamak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya dokun.",
         "Zar atmak için zara dokun. Bir taşı gölünden başlangıç karesine çıkarmak için 6 atman gerekir.",
@@ -675,7 +675,7 @@ const tr: GuideSet = {
         ["Üst üste üç 6 atarsam ne olur?", "Sıran hemen biter ve üçüncü 6 oynanmaz. Sıra sonraki oyuncuya geçer."],
         ["Yıldızın üstündeki taş yenir mi?", "Hayır. Yıldızlar ve renkli başlangıç kareleri güvenlidir: oradaki taş yenmez, farklı renkler aynı kareyi paylaşabilir."],
         ["Eve girmek için tam sayı mı gerekir?", "Evet. Taş eve ancak tam sayıyla girer. Zar fazla gelirse başka bir taşı oynat."],
-        ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hops, ördek Pip ve kaplumbağa Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
+        ["Kaç kişi oynayabilir?", "İki ile dört kişi. 1, 2 ya da 3 bota (Hops, ördek Pip ve salyangoz Shelly) karşı oyna ya da Arkadaşlar'ı seçip cihazı sırayla verin."],
         ["Botlar ne kadar iyi oynuyor?", "Kolay'da neredeyse rastgele oynarlar, Orta'da mantıklı oynarlar ama ara sıra hata yaparlar, Zor'da ise her zaman taş yemeyi, güvenli kareleri ve eve en kısa yolu ararlar."],
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ya da hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
         ["Kızma Birader'i arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç ve bağlantıyı mesajla gönder. Arkadaşın bağlantıya dokunur ve oyun telefonunda ya da bilgisayarında başlar. Bir masada dört kişiye kadar oynanır. Hızlı eşleşme sana rastgele bir rakip bulur; insanlara karşı kazandığın oyunlar Çevrimiçi sıralamasına yazılır."],
@@ -684,7 +684,7 @@ const tr: GuideSet = {
     },
     dominoes: {
       intro:
-        "Kurbağa Hops'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok. Dominoyu arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Kaplumbağa Hops'a karşı ücretsiz online domino oyna. Çift altılı setle klasik çekmeli domino: uçları eşleştir, elini ondan önce bitir ve 100 puana ulaş; Kolay, Orta ya da Zor. Taş çekmeden mi oynamak istersin? Bloklu dominoya geç. Telefona göre yapıldı, indirme yok. Dominoyu arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen ve Hops 28 taşlık çift altılı setten 7'şer taş alırsınız. Kalanlar kapalı olarak pazarda durur.",
         "En yüksek çifti (6-6, sonra 5-5…) olan oyuna başlar. Kimsede çift yoksa en ağır taş başlar.",
@@ -775,7 +775,7 @@ const tr: GuideSet = {
         "Kütüğü sağa sola kaydırmak için gölün herhangi bir yerinde sürükle. Bilgisayarda fareyi oynat ya da ok tuşlarını kullan.",
         "İnciyi atmak için parmağını kaldır, tıkla ya da Boşluk'a bas. İncinin kütüğe çarptığı yer açısını belirler: orta düz yukarı, uçlar yana gönderir.",
         "Bölümü bitirmek için bütün kabukları, taşları ve buz bloklarını kır. Kabuklar bir vuruşta, taşlar iki, buz üç vuruşta kırılır. Yosunlu kayalar hiç kırılmaz, etraflarından sektir.",
-        "Kırılan bloklardan düşen baloncukları yakala: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kurbağa. Kaçırırsan göle batar.",
+        "Kırılan bloklardan düşen baloncukları yakala: Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük ve Lazer kaplumbağa. Kaçırırsan göle batar.",
         "İnci kütüğün altından düşerse bir can gider. İncilerin bitmeden bir zorluktaki beş bölümü ya da Günlük bölümü bitir.",
       ],
       tips: [
@@ -790,7 +790,7 @@ const tr: GuideSet = {
       faq: [
         ["Blok Kırma nasıl oynanır?", "İnci geri sekerek yukarı gitsin diye kütüğü altına getir ve yukarıdaki bütün blokları kır. İncinin kütüğe düştüğü nokta açısını belirler. Göle düşerse bir can kaybedersin."],
         ["Blok Kırma'da nasıl nişan alınır?", "İncinin düştüğü kütük kısmıyla. Orta neredeyse dik yukarı gönderir; bir uca ne kadar yakınsa o yana o kadar eğilir, yaklaşık 60 dereceye kadar."],
-        ["Güçlendirmeler ne işe yarar?", "Uzun kütük kütüğü genişletir, Üç inci inciyi üçe böler, Yavaş inci yavaşlatır, Yapışkan kütük inciyi tutup nişan almanı sağlar, Lazer kurbağa kütüğe oturup blokları vurur."],
+        ["Güçlendirmeler ne işe yarar?", "Uzun kütük kütüğü genişletir, Üç inci inciyi üçe böler, Yavaş inci yavaşlatır, Yapışkan kütük inciyi tutup nişan almanı sağlar, Lazer kaplumbağa kütüğe oturup blokları vurur."],
         ["Blok Kırma ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
         ["Günlük bir Blok Kırma bölümü var mı?", "Evet. Her gece yarısı yeni bir Günlük bölüm gelir. Herkes için aynıdır, böylece puanını arkadaşlarınla ve sıralamada karşılaştırabilirsin."],
         ["Bir arkadaşıma karşı oynayabilir miyim?", "Evet. Yarış'ı, ardından Arkadaşınla oyna'yı seç ve bağlantıyı gönder. İkiniz de iki buçuk dakika boyunca aynı bölümleri ve aynı güçleri alırsınız; süre bitince en yüksek puan kazanır."],
@@ -937,7 +937,7 @@ const tr: GuideSet = {
     },
     mancala: {
       intro:
-        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kurbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
+        "Mangala oyununu gölde yüzen oymalı ahşap bir tahtada ücretsiz oyna. Kuyularından birindeki inci taşları al ve tahtanın etrafına, her kuyuya birer tane olacak şekilde dağıt. Son taş hazinene düşerse bir daha oynarsın; kendi boş kuyuna düşerse karşıdaki taşları alırsın. Kaplumbağa Hops'a karşı kolay, orta ya da zor seviyede, aynı ekranda ya da online bir arkadaşınla oyna veya günlük bulmacayı çöz.",
       howTo: [
         "Tahtada her biri dört taşlı altışar kuyudan oluşan iki sıra ve iki uçta birer hazine var. Senin kuyuların alt sıra, hazinen de sağdaki.",
         "Kuyularından birine dokunup içindeki bütün taşları al. Taşlar sonraki kuyulara birer birer dağıtılır: kendi sıranda sağa doğru, hazinene ve sonra üst sıra boyunca. Rakibin hazinesi atlanır.",
@@ -967,7 +967,7 @@ const tr: GuideSet = {
     },
     hearts: {
       intro:
-        "Hearts'ı Hops kurbağa ve arkadaşları Pip ile Shelly'ye karşı ücretsiz oyna. 3 kart ver, renge uy, kupalardan ve maça kızından kaç: her kupa 1 puan, maça kızı 13 puan. 26 puanın hepsini alırsan aya ateş edersin. Biri 100 puana ulaşınca oyun biter ve en az puanı olan kazanır. Kolay, Orta ya da Zor seç, günün dağıtımını dene ya da 2–4 arkadaşınla online oyna.",
+        "Hearts'ı Hops kaplumbağa ve arkadaşları Pip ile Shelly'ye karşı ücretsiz oyna. 3 kart ver, renge uy, kupalardan ve maça kızından kaç: her kupa 1 puan, maça kızı 13 puan. 26 puanın hepsini alırsan aya ateş edersin. Biri 100 puana ulaşınca oyun biter ve en az puanı olan kazanır. Kolay, Orta ya da Zor seç, günün dağıtımını dene ya da 2–4 arkadaşınla online oyna.",
       howTo: [
         "Her elde 13 kart alırsın. Oynamadan önce vereceğin 3 karta dokun ve Ver'e bas. Sırayla sola, sağa ve karşıya verilir; her dördüncü elde kart verilmez.",
         "Sinek ikilisi kimdeyse ilk eli onunla açar. Sola doğru herkes bir kart oynar.",
@@ -996,7 +996,7 @@ const tr: GuideSet = {
     },
     spades: {
       intro:
-        "Spades'i ücretsiz ve online oyna: kurbağa Hops'la takım olup Pip ve Shelly'ye karşı yarış. Kaç el alacağını söyle, aynı türden kart at ve her türü yenen maçayla kes. Takımının sözünü tutarsan el başına 10 puan kazanırsın; fazla elden (fazlalardan) kaçın ya da Nil deyip hiç el alma. 500 puana ilk ulaşan takım kazanır, kısa oyunda 250. Kolay, Orta ya da Zor seç, günün dağıtımını dene veya arkadaşlarınla online Spades oyna.",
+        "Spades'i ücretsiz ve online oyna: kaplumbağa Hops'la takım olup Pip ve Shelly'ye karşı yarış. Kaç el alacağını söyle, aynı türden kart at ve her türü yenen maçayla kes. Takımının sözünü tutarsan el başına 10 puan kazanırsın; fazla elden (fazlalardan) kaçın ya da Nil deyip hiç el alma. 500 puana ilk ulaşan takım kazanır, kısa oyunda 250. Kolay, Orta ya da Zor seç, günün dağıtımını dene veya arkadaşlarınla online Spades oyna.",
       howTo: [
         "Herkese 13 kart dağıtılır. Sen altta oturursun, ortağın Hops karşında; Pip ve Shelly diğer takımdır.",
         "Kaç el alacağını düşünüyorsan söyle: 1'den 13'e kadar, ya da hiç el almayacaksan Nil. Senin sözün ve Hops'un sözü takımınızın kontratını oluşturur.",
@@ -1055,7 +1055,7 @@ const tr: GuideSet = {
     },
     belote: {
       intro:
-        "Belote'u ücretsiz ve online oyna: klasik Fransız kart oyununda kurbağa Hops ortağın, rakiplerin Pip ve Shelly. Açılan kartın rengini koz olarak al ya da pas geç, renge uy, gerektiğinde kozla kes, kozun K ve Q'suyla belote ve rebelote de. Kozu alan takım savunmadan fazla puan yapmalı, yoksa dedans olur. 1000 puana (ya da 500 veya 1500) ilk ulaşan takım kazanır. Kolay, Orta ya da Zor seç, istersen deklarasyonları aç veya arkadaşlarınla online Belote oyna.",
+        "Belote'u ücretsiz ve online oyna: klasik Fransız kart oyununda kaplumbağa Hops ortağın, rakiplerin Pip ve Shelly. Açılan kartın rengini koz olarak al ya da pas geç, renge uy, gerektiğinde kozla kes, kozun K ve Q'suyla belote ve rebelote de. Kozu alan takım savunmadan fazla puan yapmalı, yoksa dedans olur. 1000 puana (ya da 500 veya 1500) ilk ulaşan takım kazanır. Kolay, Orta ya da Zor seç, istersen deklarasyonları aç veya arkadaşlarınla online Belote oyna.",
       howTo: [
         "7'den asa 32 kart. Sen ve Hops (karşında) Pip ve Shelly'ye karşı. Herkese 5 kart dağıtılır ve sıradaki kart açılır.",
         "Açılan kartın rengini koz olarak al ya da pas geç. Herkes pas derse ikinci turda başka bir renk seçebilirsin.",
@@ -1085,7 +1085,7 @@ const tr: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Çin damasını Hops kurbağaya ve göldeki arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+        "Çin damasını Hops kaplumbağaya ve göldeki arkadaşlarına karşı ücretsiz oyna ya da telefonu 2, 3, 4 veya 6 oyuncu arasında dolaştır. On bilyenle altı köşeli yıldızın üzerinden atla ve karşıdaki üçgeni ilk dolduran sen ol. Çin damasını arkadaşlarınla online da oynayabilirsin: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
         "Hops'a (ve kalabalık masada göldeki arkadaşlarına) karşı oynamak için Kolay, Orta ya da Zor'u, tek cihazda oynamak için Arkadaşlar'ı seç. 2, 3, 4 ya da 6 oyuncu seç ve Başla'ya bas.",
         "Sıran gelince bir bilye oynat: bilyeye dokun (ya da sürükle), sonra parlayan bir deliğe dokun. Küçük nokta bir adım, halka bir atlayış demek.",
@@ -1117,7 +1117,7 @@ const tr: GuideSet = {
     },
     batak: {
       intro:
-        "Batak oyna: Türkiye'nin en sevilen iskambil oyunlarından biri, ücretsiz ve indirmeden. Kurbağa Hops ve göletteki arkadaşları Shelly ve Pip'e karşı ihaleye gir, kozu seç ve söylediğin kadar el al; alamazsan batarsın! İhaleli Batak (herkes kendine) ya da Hops'la Eşli Batak oyna, Kolay, Orta veya Zor seç, günün dağıtımını dene ya da arkadaşlarınla online Batak oyna.",
+        "Batak oyna: Türkiye'nin en sevilen iskambil oyunlarından biri, ücretsiz ve indirmeden. Kaplumbağa Hops ve göletteki arkadaşları Shelly ve Pip'e karşı ihaleye gir, kozu seç ve söylediğin kadar el al; alamazsan batarsın! İhaleli Batak (herkes kendine) ya da Hops'la Eşli Batak oyna, Kolay, Orta veya Zor seç, günün dağıtımını dene ya da arkadaşlarınla online Batak oyna.",
       howTo: [
         "Herkese 13 kart dağıtılır. Oyun sağa doğru (saat yönünün tersine) döner; ihaleye dağıtanın sağındaki oyuncu başlar.",
         "İhale: kaç el alacağını söyle, son sözden yüksek olmalı, ya da pas de. İhale en az 4'ten (Eşli Batak'ta 7'den) başlar, en çok 13 olur. Pas diyen ihaleden çıkar; herkes pas derse dağıtan ihaleyi 4'ten almak zorundadır.",
@@ -1149,7 +1149,7 @@ const tr: GuideSet = {
     },
     farkle: {
       intro:
-        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kurbağa Hops ve göldeki arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
+        "Farkle'ı ücretsiz online oyna: Zilch ya da 10.000 adıyla da bilinen, şansını zorladığın klasik zar oyunu. Altı zar at, puan getirenleri ayır ve karar ver: daha çok puan için yeniden at ya da bir Farkle turunu silip süpürmeden puanı kasaya koy. Kaplumbağa Hops ve göldeki arkadaşlarıyla 10.000'e yarış, telefonu 2-4 oyuncu arasında dolaştır ya da arkadaşlarınla online Farkle oyna.",
       howTo: [
         "1 ila 3 bota karşı oynamak için Kolay, Orta ya da Zor'u; tek cihazı 2-4 kişi arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını seçip Başla'ya bas.",
         "Altı zar atmak için At'a bas, sonra puan getiren zarlara dokunup ayır: her 1 100, her 5 50 puan, üçlü ise yüz × 100 puan (üç tane 1 1.000). Bir üçlünün tek zarına dokunursan üçü birden seçilir.",
@@ -1180,7 +1180,7 @@ const tr: GuideSet = {
     },
     yatzy: {
       intro:
-        "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kurbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",
+        "Yatzy'yi ücretsiz online oyna: klasik beş zarlı zar oyunu. Her turda en fazla üç kez at, istediğin zarları tut ve puan tablondaki 13 kutuyu doldur; Birlerden Yatzy'ye, yani 50 puanlık beş aynı zara kadar. Kaplumbağa Hops'u Kolay, Orta ya da Zor seviyede yen, telefonu 2-4 oyuncu arasında dolaştır, arkadaşlarınla online oyna ya da herkesin aynı zarları aldığı Günlük oyunu dene.",
       howTo: [
         "1-3 bota karşı oynamak için Kolay, Orta veya Zor'u, tek cihazı 2-4 oyuncu arasında dolaştırmak için Arkadaşlar'ı seç. Oyuncu sayısını ve puan tablosunu (Klasik ya da İskandinav) seçip Başla'ya dokun.",
         "Beş zarı atmak için At'a dokun. Tutmak istediğin zarlara dokun (yükselip Tut yazarlar), sonra diğerlerini yeniden at. Bir turda en fazla üç kez atabilirsin; At düğmesindeki noktalar kalan atış hakkını gösterir.",
@@ -1210,7 +1210,7 @@ const tr: GuideSet = {
     },
     okey: {
       intro:
-        "Okey oyna, ücretsiz ve üyeliksiz! Kahvehanelerin vazgeçilmez taş oyunu: 106 taş, dört oyuncu. Masada sen, Hops kurbağa ve göletteki arkadaşları Pip ile Shelly varsınız. Taş çek, taş at; 14 taşını seri ve perlere ya da 7 çifte dizip eli ilk sen bitir. Okey her taşın yerine geçer, hangisi olduğunu da gösterge söyler. Kolay, Orta ya da Zor seç ya da arkadaşlarınla online okey oyna: bir masada dört kişiye kadar.",
+        "Okey oyna, ücretsiz ve üyeliksiz! Kahvehanelerin vazgeçilmez taş oyunu: 106 taş, dört oyuncu. Masada sen, Hops kaplumbağa ve göletteki arkadaşları Pip ile Shelly varsınız. Taş çek, taş at; 14 taşını seri ve perlere ya da 7 çifte dizip eli ilk sen bitir. Okey her taşın yerine geçer, hangisi olduğunu da gösterge söyler. Kolay, Orta ya da Zor seç ya da arkadaşlarınla online okey oyna: bir masada dört kişiye kadar.",
       howTo: [
         "Oyunda 106 taş var: kırmızı, sarı, mavi ve siyah renklerde 1'den 13'e kadar sayılar, her birinden iki tane, bir de iki sahte okey. Dağıtımdan sonra bir taş gösterge olarak açılır.",
         "Okey, göstergenin aynı renkteki bir üstüdür (13'ten sonra 1 gelir). İki okey de her taşın yerine geçer; sahte okeyler ise okeyin kendi rengini ve sayısını alır. Masanın ortasında okey altın çerçeveyle gösterilir.",
@@ -1300,7 +1300,7 @@ const tr: GuideSet = {
     },
     backgammon: {
       intro:
-        "Ücretsiz online tavla oyna: göl üstünde yüzen ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kurbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
+        "Ücretsiz online tavla oyna: göl üstünde yüzen ahşap bir tavlada zar at, 15 pulunu evine taşı, rakibin açık pullarını kır ve pullarını ilk toplayan sen ol. Hops adlı kaplumbağaya karşı Kolay, Orta ve Zor seviyede 1, 3 ya da 5 sayılık maç yap, aynı ekranda bir arkadaşınla ya da online rakiplerle tavla keyfini çıkar. Mars 2, katmerli mars 3 sayı; istersen katlama zarını da açabilirsin.",
       howTo: [
         "Sen yeşil pullarla oynarsın ve pullarını 24. haneden 1. haneye, sağ alttaki evine doğru yürütürsün. Hops ahşap pullarla ters yönde oynar.",
         "Oyunun başında herkes bir zar atar; büyük atan başlar ve iki zarı da oynar. Sonra her elin başında zarların senin için atılır.",
@@ -1331,7 +1331,7 @@ const tr: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Kutu Kapmaca'yı Hops kurbağaya karşı ücretsiz online oyna ya da telefonu elden ele vererek 2-4 kişi oynayın. Sırayla noktaların arasına çizgi çizin; bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Küçük, orta ya da büyük tahtayı seç veya arkadaşlarınla online oyna: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+        "Kutu Kapmaca'yı Hops kaplumbağaya karşı ücretsiz online oyna ya da telefonu elden ele vererek 2-4 kişi oynayın. Sırayla noktaların arasına çizgi çizin; bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Küçük, orta ya da büyük tahtayı seç veya arkadaşlarınla online oyna: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
       howTo: [
         "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda gölet arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
         "Sıra sendeyken yan yana iki nokta arasına bir çizgi çiz: aralarındaki boşluğa dokun ya da bir noktadan diğerine sürükle.",

@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La bataille navale, c'est le grand classique où l'on coule les navires de l'autre case par case. Sur GameLake, vous pouvez y jouer contre Hops la grenouille, ou contre une vraie personne à une table en ligne. Voici comment lancer une partie avec quelqu'un que vous connaissez :",
+          text: "La bataille navale, c'est le grand classique où l'on coule les navires de l'autre case par case. Sur GameLake, vous pouvez y jouer contre Hops la tortue, ou contre une vraie personne à une table en ligne. Voici comment lancer une partie avec quelqu'un que vous connaissez :",
         },
         {
           type: "ol",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Que se passe-t-il si personne ne rejoint ma partie ?",
-      "La table d'un ami reste ouverte jusqu'à une heure. En Partie rapide, si personne n'arrive en 20 secondes, Hops la grenouille prend la place et vous jouez contre lui.",
+      "La table d'un ami reste ouverte jusqu'à une heure. En Partie rapide, si personne n'arrive en 20 secondes, Hops la tortue prend la place et vous jouez contre lui.",
     ],
     [
       "Peut-on rejouer après une partie ?",

@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pronto para jogar? O [Belote do GameLake](/pt/jogos/belote/) coloca você em dupla com o sapo Hops, com **Me ensina** para dizer se vale pegar e qual carta jogar.",
+          text: "Pronto para jogar? O [Belote do GameLake](/pt/jogos/belote/) coloca você em dupla com o Hops, com **Me ensina** para dizer se vale pegar e qual carta jogar.",
         },
       ],
     },

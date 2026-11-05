@@ -63,7 +63,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   dotsandboxes: {
     en: {
       title: "Dots and Boxes Online: Play Free with Friends",
-      description: "Play Dots and Boxes free: draw lines, close boxes and beat Hops the frog on Easy, Medium or Hard, or play online with 2 to 4 friends. No download.",
+      description: "Play Dots and Boxes free: draw lines, close boxes and beat Hops the turtle on Easy, Medium or Hard, or play online with 2 to 4 friends. No download.",
     },
     es: {
       title: "Timbiriche online gratis: puntos y cajas",
@@ -167,7 +167,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   battleship: {
     en: {
       title: "Sea Battle: Play Online with Friends, Free",
-      description: "Play Sea Battle online with a friend: send a link, hide your boats and fire in turns. Or play Hops the frog. Free on phone or computer, no account.",
+      description: "Play Sea Battle online with a friend: send a link, hide your boats and fire in turns. Or play Hops the turtle. Free on phone or computer, no account.",
     },
     es: {
       title: "Hundir la flota online: batalla naval gratis",
@@ -193,7 +193,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   connect4: {
     en: {
       title: "4 in a Row: Play Online with Friends, Free",
-      description: "Play 4 in a Row online with a friend or a random opponent, or against Hops the frog. Send a link and the game starts. Free, no account, no download.",
+      description: "Play 4 in a Row online with a friend or a random opponent, or against Hops the turtle. Send a link and the game starts. Free, no account, no download.",
     },
     es: {
       title: "4 en raya online con amigos, gratis",
@@ -205,7 +205,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "4 en ligne : jouez sur Internet avec un ami",
-      description: "Jouez au 4 en ligne sur Internet avec un ami ou un inconnu, ou contre Hops la grenouille. Envoyez un lien et la partie commence. Gratuit, sans compte.",
+      description: "Jouez au 4 en ligne sur Internet avec un ami ou un inconnu, ou contre Hops la tortue. Envoyez un lien et la partie commence. Gratuit, sans compte.",
     },
     de: {
       title: "Vier in einer Reihe online mit Freunden",
@@ -215,7 +215,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   tictactoe: {
     en: {
       title: "Tic-Tac-Toe Online Multiplayer, Free",
-      description: "Play Tic-Tac-Toe online with a friend or a random player, against Hops the frog, or two players on one screen. Free, no account, no download.",
+      description: "Play Tic-Tac-Toe online with a friend or a random player, against Hops the turtle, or two players on one screen. Free, no account, no download.",
     },
     tr: {
       title: "XOX online: arkadaşınla ücretsiz oyna",
@@ -223,13 +223,13 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "Morpion en ligne : jouez à deux, gratuit",
-      description: "Jouez au morpion en ligne avec un ami ou un inconnu, contre Hops la grenouille ou à deux sur le même écran. Gratuit, sans compte ni téléchargement.",
+      description: "Jouez au morpion en ligne avec un ami ou un inconnu, contre Hops la tortue ou à deux sur le même écran. Gratuit, sans compte ni téléchargement.",
     },
   },
   dominoes: {
     en: {
       title: "Dominoes Online Multiplayer: Play Free",
-      description: "Play dominoes online with a friend or a random opponent, or against Hops the frog. Classic Draw dominoes to 100 points. Free, no account, no download.",
+      description: "Play dominoes online with a friend or a random opponent, or against Hops the turtle. Classic Draw dominoes to 100 points. Free, no account, no download.",
     },
     tr: {
       title: "Domino online: arkadaşınla ücretsiz oyna",
@@ -237,7 +237,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "Domino en ligne gratuit : jouez avec un ami",
-      description: "Jouez aux dominos en ligne avec un ami ou un inconnu, ou contre Hops la grenouille. Dominos classiques avec pioche, en 100 points. Gratuit, sans compte.",
+      description: "Jouez aux dominos en ligne avec un ami ou un inconnu, ou contre Hops la tortue. Dominos classiques avec pioche, en 100 points. Gratuit, sans compte.",
     },
     de: {
       title: "Domino online spielen, mit Freunden",
@@ -255,7 +255,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "Jeu de dames en ligne gratuit, avec un ami",
-      description: "Jouez aux dames en ligne avec un ami ou un inconnu, ou contre Hops la grenouille. Envoyez un lien et la partie commence. Gratuit, sans compte.",
+      description: "Jouez aux dames en ligne avec un ami ou un inconnu, ou contre Hops la tortue. Envoyez un lien et la partie commence. Gratuit, sans compte.",
     },
     de: {
       title: "Dame online spielen, mit Freunden",

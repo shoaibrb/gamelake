@@ -29,7 +29,7 @@ const de: GuideSet = {
     },
     battleship: {
       intro:
-        "Schiffe versenken kostenlos online spielen, gegen Hops, den Frosch: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Schiffe versenken kostenlos online spielen, gegen Hops, die Schildkröte: Versteck deine Holzboote auf dem See und dann schießt ihr abwechselnd, bis eine Flotte versenkt ist. Das klassische Ratespiel zur See, gemacht fürs Handy. Schiffe versenken kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du und Hops versteckt je fünf Boote auf einem 10×10-See, mit den Längen 5, 4, 3, 3 und 2. Die Boote berühren sich nie.",
         "Tippe auf Boote mischen, bis dir die Aufstellung gefällt, und dann auf Schlacht starten.",
@@ -493,7 +493,7 @@ const de: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hops, den Frosch, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hops, die Schildkröte, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du bist das Bambus-X, Hops spielt die orangen Ringe. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
         "Bring drei deiner Zeichen in eine Reihe (waagerecht, senkrecht oder diagonal), um zu gewinnen.",
@@ -517,7 +517,7 @@ const de: GuideSet = {
     },
     connect4: {
       intro:
-        "Vier in einer Reihe kostenlos online spielen, gegen Hops, den Frosch, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Vier in einer Reihe kostenlos online spielen, gegen Hops, die Schildkröte, oder gegen einen Freund. Lass deine Steine fallen, blocke deinen Gegner und bring als Erster vier in eine Reihe. Es ist das klassische Spiel, das viele als „Vier gewinnt“ kennen. Vier in einer Reihe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Er landet auf dem untersten freien Platz.",
         "Du spielst die grünen Steine, Hops die orangen. Ihr setzt abwechselnd je einen Stein.",
@@ -541,7 +541,7 @@ const de: GuideSet = {
     },
     reversi: {
       intro:
-        "Spiele Reversi kostenlos online gegen Hops den Frosch oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops' rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Reversi kostenlos online gegen Hops, die Schildkröte, oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops' rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hops spielt die rosa Lotusblüten.",
         "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops' Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
@@ -596,7 +596,7 @@ const de: GuideSet = {
     },
     checkers: {
       intro:
-        "Spiele Dame online kostenlos gegen Hops den Frosch in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Dame online kostenlos gegen Hops, die Schildkröte, in drei Stufen oder gegen einen Freund am selben Bildschirm. Gespielt wird die klassische 8×8-Dame nach englischen Regeln (amerikanische Dame): Schlagpflicht, Mehrfachsprünge und gekrönte Damen. Dame kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du spielst die grünen Seerosenblätter unten und fängst an; Hops spielt die dunklen Holzscheiben. Die Steine stehen nur auf den Wasserfeldern.",
         "Tippe einen Stein an und dann ein leuchtendes Feld, oder ziehe ihn einfach. Ein normaler Stein zieht ein Feld schräg nach vorn.",
@@ -654,7 +654,7 @@ const de: GuideSet = {
     },
     ludo: {
       intro:
-        "Spiele Ludo kostenlos online gegen Hops den Frosch und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
+        "Spiele Ludo kostenlos online gegen Hops, die Schildkröte, und seine Teichfreunde oder reich das Handy weiter für 2 bis 4 Spieler. Würfle, lass deine vier Figuren über den Seerosenweg hüpfen und bring sie als Erster ins Ziel. Ludo kannst du auch online mit Freunden spielen, zu zweit bis zu viert: Schick einen Link, und deine Freunde sind vom Handy oder Computer aus dabei.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer für 1 bis 3 Computergegner oder Freunde für 2 bis 4 Leute an einem Gerät. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf den Würfel, um zu würfeln. Mit einer 6 kommt eine Figur aus deinem Teich auf ihr Startfeld.",
@@ -675,7 +675,7 @@ const de: GuideSet = {
         ["Was passiert bei drei Sechsen hintereinander?", "Dein Zug ist sofort vorbei und die dritte 6 wird nicht gezogen. Der nächste Spieler ist dran."],
         ["Kann man auf einem Stern geschlagen werden?", "Nein. Sterne und farbige Startfelder sind sicher: dort wird niemand geschlagen, und verschiedene Farben dürfen sie teilen."],
         ["Braucht man die genaue Zahl fürs Ziel?", "Ja. Eine Figur kommt nur mit der genauen Zahl ins Ziel. Ist der Wurf zu hoch, zieh eine andere Figur."],
-        ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hops, Pip die Ente und Shelly die Schildkröte) oder wähle Freunde und gebt das Gerät reihum weiter."],
+        ["Wie viele können mitspielen?", "Zwei bis vier. Gegen 1, 2 oder 3 Computergegner (Hops, Pip die Ente und Shelly die Schnecke) oder wähle Freunde und gebt das Gerät reihum weiter."],
         ["Wie stark sind die Computergegner?", "Leicht zieht fast zufällig, Mittel spielt vernünftig mit gelegentlichen Patzern, und Schwer sucht immer nach Schlagmöglichkeiten, sicheren Feldern und dem schnellsten Weg ins Ziel."],
         ["Ist Ludo kostenlos?", "Ja. Spiele kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Verlässt du das Spiel, wird es gespeichert."],
         ["Kann ich Ludo online mit Freunden spielen?", "Ja. Wähle Online und dann Mit Freund spielen und schick den Link per Nachricht. Dein Freund tippt darauf, und das Spiel startet auf seinem Handy oder Computer. An einem Tisch haben bis zu vier Leute Platz. Schnelles Spiel sucht dir einen zufälligen Gegner, und deine Siege gegen echte Menschen kommen in die Online-Bestenliste."],
@@ -684,7 +684,7 @@ const de: GuideSet = {
     },
     dominoes: {
       intro:
-        "Spiele Domino online kostenlos gegen Hops, den Frosch. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download. Domino kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Domino online kostenlos gegen Hops, die Schildkröte. Klassisches Domino mit Ziehen und Doppel-Sechs-Set: Leg passend an, werde deine Steine vor ihm los und erreiche 100 Punkte, auf Leicht, Mittel oder Schwer. Lieber ohne Ziehen? Wechsle zum Block-Domino. Für das Handy gemacht, ohne Download. Domino kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
         "Du und Hops bekommt je 7 Steine aus einem Doppel-Sechs-Set mit 28 Steinen. Der Rest liegt verdeckt im Talon.",
         "Wer den höchsten Pasch hat (6-6, dann 5-5…), legt ihn zuerst. Hat keiner einen Pasch, beginnt der schwerste Stein.",
@@ -775,7 +775,7 @@ const de: GuideSet = {
         "Zieh irgendwo auf dem See, um den Baumstamm nach links und rechts zu schieben. Am Computer bewegst du die Maus oder nimmst die Pfeiltasten.",
         "Lass den Finger los, klick oder drück die Leertaste, um die Perle zu starten. Wo sie den Stamm trifft, bestimmt den Winkel: Die Mitte schickt sie gerade nach oben, die Enden zur Seite.",
         "Knack alle Muscheln, Steine und Eisblöcke, um das Level zu schaffen. Muscheln brechen mit einem Treffer, Steine mit zwei, Eis mit drei. Bemooste Felsen brechen nie: Spiel um sie herum.",
-        "Fang die Blasen, die aus geknackten Steinen fallen: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserfrosch. Verpasst du eine, versinkt sie im See.",
+        "Fang die Blasen, die aus geknackten Steinen fallen: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserschildkröte. Verpasst du eine, versinkt sie im See.",
         "Fällt die Perle am Stamm vorbei, verlierst du ein Leben. Schaff alle fünf Level einer Stufe oder das Tageslevel, bevor dir die Perlen ausgehen.",
       ],
       tips: [
@@ -790,7 +790,7 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man Brick Breaker?", "Schieb den Stamm unter die Perle, damit sie nach oben zurückprallt, und knack alle Steine darüber. Wo die Perle auf dem Stamm landet, bestimmt ihren Winkel. Fällt sie in den See, verlierst du ein Leben."],
         ["Wie zielt man bei Brick Breaker?", "Mit der Stelle des Stamms, auf der die Perle landet. Die Mitte schickt sie fast gerade hoch; je näher am Ende, desto schräger fliegt sie zu dieser Seite, bis etwa 60 Grad."],
-        ["Was machen die Extras?", "Langer Stamm macht den Stamm breiter, Drei Perlen teilt die Perle in drei, Langsame Perle bremst sie, Klebestamm hält sie zum Zielen fest und Laserfrosch setzt sich auf den Stamm und schießt auf die Steine."],
+        ["Was machen die Extras?", "Langer Stamm macht den Stamm breiter, Drei Perlen teilt die Perle in drei, Langsame Perle bremst sie, Klebestamm hält sie zum Zielen fest und Laserschildkröte setzt sich auf den Stamm und schießt auf die Steine."],
         ["Ist Brick Breaker kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
         ["Gibt es ein tägliches Brick-Breaker-Level?", "Ja. Jeden Tag um Mitternacht kommt ein neues Tageslevel. Es ist für alle gleich, so kannst du deine Punkte mit Freunden und in der Bestenliste vergleichen."],
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf, dann Mit Freund spielen, und schick den Link. Ihr bekommt zweieinhalb Minuten lang dieselben Level und dieselben Extras, und wer bei Zeitende die meisten Punkte hat, gewinnt."],
@@ -909,7 +909,7 @@ const de: GuideSet = {
     },
     pingpong: {
       intro:
-        "Spiel Ping Pong kostenlos online gegen Hops den Frosch, an einem Tisch, der auf dem See schwimmt. Schieb den Schläger, gib dem Ball mit der Kante einen Winkel, wisch für Effet und gewinn den Ballwechsel, während der Ball immer schneller wird. Wer zuerst 11 Punkte mit zwei Punkten Vorsprung hat, gewinnt. Wähl Leicht, Mittel oder Schwer, spiel zu zweit an einem Handy oder einer Tastatur oder online in Echtzeit gegen Freunde.",
+        "Spiel Ping Pong kostenlos online gegen Hops, die Schildkröte, an einem Tisch, der auf dem See schwimmt. Schieb den Schläger, gib dem Ball mit der Kante einen Winkel, wisch für Effet und gewinn den Ballwechsel, während der Ball immer schneller wird. Wer zuerst 11 Punkte mit zwei Punkten Vorsprung hat, gewinnt. Wähl Leicht, Mittel oder Schwer, spiel zu zweit an einem Handy oder einer Tastatur oder online in Echtzeit gegen Freunde.",
       howTo: [
         "Wisch irgendwo auf dem Tisch, um deinen Schläger zu schieben. Am Computer nimmst du die Maus, W/S oder die Pfeiltasten.",
         "Spiel den Ball an Hops' Schläger vorbei zurück. Wo er deinen Schläger trifft, bestimmt den Winkel: die Mitte schickt ihn gerade, die Kanten zur Seite.",
@@ -937,7 +937,7 @@ const de: GuideSet = {
     },
     mancala: {
       intro:
-        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hops den Frosch auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
+        "Spiel Kalaha kostenlos online auf einem geschnitzten Holzbrett, das auf dem See treibt. Nimm die Perlen aus einer deiner Mulden und verteile sie reihum, in jede Mulde eine. Landet die letzte in deinem Speicher, bist du nochmal dran; landet sie in einer leeren Mulde auf deiner Seite, erbeutest du Steine. Spiel gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, zu zweit an einem Gerät oder online, oder löse das Tagesrätsel.",
       howTo: [
         "Das Brett hat zwei Reihen mit je sechs Mulden und vier Steinen darin, dazu an jedem Ende einen Speicher (die Kalaha). Deine Mulden sind die untere Reihe, dein Speicher ist der rechte.",
         "Tippe auf eine deiner Mulden, um alle Steine darin aufzunehmen. Sie werden einzeln in die folgenden Mulden verteilt: nach rechts durch deine Reihe, in deinen Speicher und weiter durch die obere Reihe. Den Speicher des Gegners überspringst du.",
@@ -967,7 +967,7 @@ const de: GuideSet = {
     },
     hearts: {
       intro:
-        "Spiele Hearts kostenlos gegen Hops den Frosch und seine Freunde Pip und Shelly. Gib drei Karten weiter, bediene die Farbe und weiche Herzen und der Pik-Dame aus: Jedes Herz zählt 1 Punkt, die Dame 13. Holst du alle 26, schießt du den Mond. Das Spiel endet, wenn jemand 100 Punkte erreicht, und der niedrigste Stand gewinnt. Wähle Leicht, Mittel oder Schwer, spiel das Tagesblatt oder online mit 2 bis 4 Freunden.",
+        "Spiele Hearts kostenlos gegen Hops, die Schildkröte, und seine Freunde Pip und Shelly. Gib drei Karten weiter, bediene die Farbe und weiche Herzen und der Pik-Dame aus: Jedes Herz zählt 1 Punkt, die Dame 13. Holst du alle 26, schießt du den Mond. Das Spiel endet, wenn jemand 100 Punkte erreicht, und der niedrigste Stand gewinnt. Wähle Leicht, Mittel oder Schwer, spiel das Tagesblatt oder online mit 2 bis 4 Freunden.",
       howTo: [
         "Jede Runde bekommst du 13 Karten. Tippe vor dem Spiel 3 Karten an und drücke Geben. Getauscht wird nach links, nach rechts und nach gegenüber; jede vierte Runde wird nicht getauscht.",
         "Wer die Kreuz-2 hat, spielt sie im ersten Stich aus. Reihum nach links legt jeder eine Karte.",
@@ -996,7 +996,7 @@ const de: GuideSet = {
     },
     spades: {
       intro:
-        "Spiel Spades kostenlos online im Team mit Hops dem Frosch gegen Pip und Shelly. Sag an, wie viele Stiche du machst, bediene die Farbe und stich mit Pik, das jede andere Farbe schlägt. Erfüllt euer Team die Ansage, gibt es 10 Punkte pro Stich; vermeide zu viele Überstiche oder sag Null an und mach gar keinen Stich. Das erste Team mit 500 Punkten gewinnt, im kurzen Spiel mit 250. Wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel Spades online mit Freunden.",
+        "Spiel Spades kostenlos online im Team mit Hops, der Schildkröte, gegen Pip und Shelly. Sag an, wie viele Stiche du machst, bediene die Farbe und stich mit Pik, das jede andere Farbe schlägt. Erfüllt euer Team die Ansage, gibt es 10 Punkte pro Stich; vermeide zu viele Überstiche oder sag Null an und mach gar keinen Stich. Das erste Team mit 500 Punkten gewinnt, im kurzen Spiel mit 250. Wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel Spades online mit Freunden.",
       howTo: [
         "Jeder bekommt 13 Karten. Du sitzt unten, dein Partner Hops dir gegenüber; Pip und Shelly sind das andere Team.",
         "Sag an, wie viele Stiche du machen willst, von 1 bis 13, oder Null, wenn du keinen machen willst. Deine Ansage und die von Hops ergeben zusammen den Kontrakt eures Teams.",
@@ -1055,7 +1055,7 @@ const de: GuideSet = {
     },
     belote: {
       intro:
-        "Spiel Belote kostenlos online, das klassische französische Kartenspiel, im Team mit Hops dem Frosch gegen Pip und Shelly. Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe, bediene die Farbe, trumpfe, wenn du musst, und sag Belote und Rebelote mit König und Dame in Trumpf. Das Team, das genommen hat, muss mehr Punkte machen als die Verteidiger, sonst ist es dedans. Das erste Team mit 1000 Punkten gewinnt (oder 500 bzw. 1500). Wähle Leicht, Mittel oder Schwer, schalte Meldungen ein oder spiel Belote online mit Freunden.",
+        "Spiel Belote kostenlos online, das klassische französische Kartenspiel, im Team mit Hops, der Schildkröte, gegen Pip und Shelly. Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe, bediene die Farbe, trumpfe, wenn du musst, und sag Belote und Rebelote mit König und Dame in Trumpf. Das Team, das genommen hat, muss mehr Punkte machen als die Verteidiger, sonst ist es dedans. Das erste Team mit 1000 Punkten gewinnt (oder 500 bzw. 1500). Wähle Leicht, Mittel oder Schwer, schalte Meldungen ein oder spiel Belote online mit Freunden.",
       howTo: [
         "32 Karten, 7 bis Ass. Du und Hops (gegenüber) gegen Pip und Shelly. Jeder bekommt 5 Karten, die nächste wird aufgedeckt.",
         "Nimm die Farbe der aufgedeckten Karte als Trumpf oder passe. Passen alle, darfst du in der zweiten Runde eine andere Farbe wählen.",
@@ -1085,7 +1085,7 @@ const de: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Spiel Sternhalma kostenlos online gegen Hops den Frosch und seine Teichfreunde, oder gebt das Handy weiter: 2, 3, 4 oder 6 Spieler. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst Sternhalma auch online mit Freunden spielen: Schick einen Link, und sie machen auf jedem Handy oder Computer mit.",
+        "Spiel Sternhalma kostenlos online gegen Hops, die Schildkröte, und seine Teichfreunde, oder gebt das Handy weiter: 2, 3, 4 oder 6 Spieler. Spring mit deinen zehn Murmeln über den sechszackigen Stern und füll als Erster das Dreieck auf der anderen Seite. Du kannst Sternhalma auch online mit Freunden spielen: Schick einen Link, und sie machen auf jedem Handy oder Computer mit.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer, um gegen Hops (und am größeren Tisch gegen seine Teichfreunde) zu spielen, oder Freunde für ein Gerät. Wähle 2, 3, 4 oder 6 Spieler und tippe auf Los geht's.",
         "Wenn du dran bist, ziehst du eine Murmel: Tippe sie an (oder zieh sie) und dann ein leuchtendes Loch. Ein kleiner Punkt ist ein Schritt, ein Ring ein Sprung.",
@@ -1117,7 +1117,7 @@ const de: GuideSet = {
     },
     batak: {
       intro:
-        "Spiel Batak kostenlos online, das beliebteste Stichspiel der Türkei, gegen Hops den Frosch und seine Teichfreunde Shelly und Pip. Gewinne das Reizen, bestimme Trumpf und mach mindestens so viele Stiche, wie du geboten hast, sonst fällst du durch und verlierst dein Gebot. Spiel Batak mit Reizen (İhaleli Batak, jeder für sich) oder Batak zu zweit (Eşli Batak) mit Hops, wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel online mit bis zu drei Freunden. Wer Spades oder Whist kennt, fühlt sich sofort zu Hause.",
+        "Spiel Batak kostenlos online, das beliebteste Stichspiel der Türkei, gegen Hops, die Schildkröte, und seine Teichfreunde Shelly und Pip. Gewinne das Reizen, bestimme Trumpf und mach mindestens so viele Stiche, wie du geboten hast, sonst fällst du durch und verlierst dein Gebot. Spiel Batak mit Reizen (İhaleli Batak, jeder für sich) oder Batak zu zweit (Eşli Batak) mit Hops, wähle Leicht, Mittel oder Schwer, probier das Tagesblatt oder spiel online mit bis zu drei Freunden. Wer Spades oder Whist kennt, fühlt sich sofort zu Hause.",
       howTo: [
         "Jeder bekommt 13 Karten. Gespielt wird nach rechts (gegen den Uhrzeigersinn), wie in der Türkei, und der Spieler rechts vom Geber bietet zuerst.",
         "Das Reizen: Sag an, wie viele Stiche du machst, mehr als das letzte Gebot, oder passe. Gebote beginnen bei 4 (zu zweit bei 7) und gehen bis 13. Wer passt, ist raus; passen alle anderen, muss der Geber es mit 4 nehmen.",
@@ -1148,7 +1148,7 @@ const de: GuideSet = {
     },
     farkle: {
       intro:
-        "Spiel Farkle kostenlos online, das klassische Würfelspiel mit Nervenkitzel, das bei uns als Zehntausend bekannt ist. Wirf sechs Würfel, leg die punktenden beiseite und entscheide: weiterwürfeln für mehr Punkte oder sichern, bevor ein Farkle deinen ganzen Zug zunichtemacht. Würfle mit Hops, dem Frosch, und seinen Teichfreunden um die Wette bis 10.000, reicht das Handy unter 2 bis 4 Spielern weiter oder spiel Farkle online mit Freunden.",
+        "Spiel Farkle kostenlos online, das klassische Würfelspiel mit Nervenkitzel, das bei uns als Zehntausend bekannt ist. Wirf sechs Würfel, leg die punktenden beiseite und entscheide: weiterwürfeln für mehr Punkte oder sichern, bevor ein Farkle deinen ganzen Zug zunichtemacht. Würfle mit Hops, der Schildkröte, und seinen Teichfreunden um die Wette bis 10.000, reicht das Handy unter 2 bis 4 Spielern weiter oder spiel Farkle online mit Freunden.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzureichen. Wähle die Spielerzahl und tippe auf Los.",
         "Tippe auf Würfeln, um sechs Würfel zu werfen, und tippe die punktenden Würfel an, um sie beiseitezulegen: jede 1 zählt 100, jede 5 zählt 50 und ein Drilling die Augenzahl × 100 (drei 1er zählen 1.000). Tippst du einen Würfel eines Drillings an, werden alle drei gewählt.",
@@ -1179,7 +1179,7 @@ const de: GuideSet = {
     },
     yatzy: {
       intro:
-        "Spiel Yatzy kostenlos online, das klassische Würfelspiel mit fünf Würfeln: Würfle pro Zug bis zu dreimal, behalte die Würfel, die du willst, und füll die 13 Felder deines Spielblocks, von den Einsern bis zum Yatzy, fünf gleichen für 50 Punkte. Schlag Hops den Frosch auf Leicht, Mittel oder Schwer, reicht das Handy unter 2 bis 4 Spielern weiter, spiel online mit Freunden oder versuch das Tagesspiel mit denselben Würfeln für alle.",
+        "Spiel Yatzy kostenlos online, das klassische Würfelspiel mit fünf Würfeln: Würfle pro Zug bis zu dreimal, behalte die Würfel, die du willst, und füll die 13 Felder deines Spielblocks, von den Einsern bis zum Yatzy, fünf gleichen für 50 Punkte. Schlag Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, reicht das Handy unter 2 bis 4 Spielern weiter, spiel online mit Freunden oder versuch das Tagesspiel mit denselben Würfeln für alle.",
       howTo: [
         "Wähle Leicht, Mittel oder Schwer, um gegen 1 bis 3 Bots zu spielen, oder Freunde, um ein Gerät unter 2 bis 4 Spielern weiterzugeben. Wähle die Spielerzahl und den Block (Klassisch oder Skandinavisch) und tippe auf Los.",
         "Tippe auf Würfeln, um fünf Würfel zu werfen. Tippe die Würfel an, die du behalten willst (sie heben sich und zeigen Halten), und würfle die anderen neu. Pro Zug darfst du bis zu dreimal würfeln; die Punkte auf dem Knopf zeigen, wie viele Würfe übrig sind.",
@@ -1209,7 +1209,7 @@ const de: GuideSet = {
     },
     okey: {
       intro:
-        "Spiel Okey kostenlos online, das türkische Steinspiel aus jedem Teehaus: 106 Steine und vier Spieler. Du spielst mit Hops dem Frosch und seinen Teichfreunden Pip und Shelly. Zieh einen Stein, wirf einen ab und lege als Erster alle 14 Steine in Reihen und Gruppen oder in sieben Paaren aus. Der Okey ist ein Joker, und der Anzeiger verrät, welcher Stein es ist. Wähle Leicht, Mittel oder Schwer, oder spiel Okey online mit Freunden, bis zu vier Personen an einem Tisch.",
+        "Spiel Okey kostenlos online, das türkische Steinspiel aus jedem Teehaus: 106 Steine und vier Spieler. Du spielst mit Hops, der Schildkröte, und seinen Teichfreunden Pip und Shelly. Zieh einen Stein, wirf einen ab und lege als Erster alle 14 Steine in Reihen und Gruppen oder in sieben Paaren aus. Der Okey ist ein Joker, und der Anzeiger verrät, welcher Stein es ist. Wähle Leicht, Mittel oder Schwer, oder spiel Okey online mit Freunden, bis zu vier Personen an einem Tisch.",
       howTo: [
         "Es gibt 106 Steine: die Zahlen 1 bis 13 in Rot, Gelb, Blau und Schwarz, jede zweimal, dazu zwei falsche Joker. Nach dem Austeilen wird ein Stein offen hingelegt: der Anzeiger.",
         "Der Okey ist der Stein eins über dem Anzeiger in derselben Farbe (nach der 13 kommt die 1). Beide Okeys sind Joker und zählen als jeder Stein; die falschen Joker zählen als Zahl und Farbe des Okeys selbst. In der Tischmitte siehst du den Okey mit goldenem Rand.",
@@ -1299,7 +1299,7 @@ const de: GuideSet = {
     },
     backgammon: {
       intro:
-        "Spiel Backgammon kostenlos online auf einem Holzbrett, das auf dem See schwimmt. Würfle, zieh deine 15 Steine einmal ums Brett, schlag einzelne Steine deines Gegners und trag als Erster alle ab. Spiel ein Match auf 1, 3 oder 5 Punkte gegen den Frosch Hops auf Leicht, Mittel oder Schwer, mit oder ohne Dopplerwürfel, oder gegen Freunde am selben Bildschirm oder online.",
+        "Spiel Backgammon kostenlos online auf einem Holzbrett, das auf dem See schwimmt. Würfle, zieh deine 15 Steine einmal ums Brett, schlag einzelne Steine deines Gegners und trag als Erster alle ab. Spiel ein Match auf 1, 3 oder 5 Punkte gegen die Schildkröte Hops auf Leicht, Mittel oder Schwer, mit oder ohne Dopplerwürfel, oder gegen Freunde am selben Bildschirm oder online.",
       howTo: [
         "Du spielst die grünen Steine und ziehst sie in dein Heimfeld unten rechts, von Zunge 24 bis Zunge 1. Hops spielt die Holzsteine in die andere Richtung.",
         "Zu Beginn würfelt jeder einen Würfel. Die höhere Zahl beginnt und spielt beide Zahlen. Danach wird zu Beginn jedes Zuges automatisch für dich gewürfelt.",
@@ -1331,7 +1331,7 @@ const de: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Spiel Käsekästchen kostenlos online gegen Hops den Frosch oder reicht das Handy weiter, zu zweit bis zu viert. Abwechselnd zieht ihr Linien zwischen Punkten; wer die vierte Seite eines Kästchens zieht, bekommt es und ist noch mal dran. Wähl ein kleines, mittleres oder großes Spielfeld, oder spiel Käsekästchen online mit Freunden: Link schicken, und sie machen von jedem Handy oder Computer aus mit.",
+        "Spiel Käsekästchen kostenlos online gegen Hops, die Schildkröte, oder reicht das Handy weiter, zu zweit bis zu viert. Abwechselnd zieht ihr Linien zwischen Punkten; wer die vierte Seite eines Kästchens zieht, bekommt es und ist noch mal dran. Wähl ein kleines, mittleres oder großes Spielfeld, oder spiel Käsekästchen online mit Freunden: Link schicken, und sie machen von jedem Handy oder Computer aus mit.",
       howTo: [
         "Wähl Leicht, Mittel oder Schwer, um gegen Hops zu spielen (bei 3 oder 4 Spielern machen seine Teichfreunde mit), oder Freunde, um auf einem Gerät zu spielen. Wähl ein Feld mit 3×3, 5×5 oder 7×7 Kästchen und tippe auf Los geht's.",
         "Wenn du dran bist, zieh eine Linie zwischen zwei benachbarten Punkten: Tippe in die Lücke dazwischen oder zieh von einem Punkt zum nächsten.",

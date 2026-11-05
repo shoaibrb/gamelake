@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hops, la rana, ocupa el asiento y responde él mismo a las ofertas de tablas. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
+          text: "¿Ningún amigo libre ahora? **Partida rápida** te junta con la próxima persona que esté buscando una partida de ajedrez. Si nadie aparece en **20 segundos**, Hops, la tortuga, ocupa el asiento y responde él mismo a las ofertas de tablas. Tus victorias contra personas de verdad suben a la pestaña **En línea** de la clasificación, debajo del tablero.",
         },
         {
           type: "tip",

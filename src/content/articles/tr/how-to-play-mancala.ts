@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Öğrenmenin en hızlı yolu birkaç oyun oynamak. [GameLake'teki Mangala](/tr/oyunlar/mangala/) oyununda kurbağa Hops'a karşı Kolay, Orta ya da Zor seviyede oynayabilir, 2 oyuncu modunda telefonu bir arkadaşına uzatabilir ya da online biriyle karşılaşabilirsin. Taşlar tek tek düştüğü için her hamleyi takip edebilirsin, her kuyunun üstünde de taş sayısı yazar. **Öğret**'e basınca Hops iyi bir kuyuyu parlatır ve nedenini söyler: ekstra hamle mi, taş alma mı, yoksa korunması gereken bir yığın mı.",
+          text: "Öğrenmenin en hızlı yolu birkaç oyun oynamak. [GameLake'teki Mangala](/tr/oyunlar/mangala/) oyununda kaplumbağa Hops'a karşı Kolay, Orta ya da Zor seviyede oynayabilir, 2 oyuncu modunda telefonu bir arkadaşına uzatabilir ya da online biriyle karşılaşabilirsin. Taşlar tek tek düştüğü için her hamleyi takip edebilirsin, her kuyunun üstünde de taş sayısı yazar. **Öğret**'e basınca Hops iyi bir kuyuyu parlatır ve nedenini söyler: ekstra hamle mi, taş alma mı, yoksa korunması gereken bir yığın mı.",
         },
         {
           type: "p",

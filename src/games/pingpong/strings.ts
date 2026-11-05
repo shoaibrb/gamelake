@@ -87,7 +87,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
     quips: {
       start: [
         "Ready? I've been practising all week!",
-        "Ribbit! Let's rally!",
+        "Let's rally!",
         "Best paddle on the lake, that's me.",
       ],
       yourPoint: [
@@ -164,7 +164,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
     quips: {
       start: [
         "¿Listo? ¡He entrenado toda la semana!",
-        "¡Croac! ¡A pelotear!",
+        "¡A pelotear!",
         "La mejor paleta del lago, esa soy yo.",
       ],
       yourPoint: [
@@ -233,7 +233,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
     quips: {
       start: [
         "Pronto? Treinei a semana toda!",
-        "Croac! Vamos trocar bolas!",
+        "Vamos trocar bolas!",
         "A melhor raquete da lagoa sou eu.",
       ],
       yourPoint: [
@@ -372,7 +372,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
     quips: {
       start: [
         "Prêt ? Je me suis entraîné toute la semaine !",
-        "Croâ ! À vos raquettes !",
+        "À vos raquettes !",
         "La meilleure raquette du lac, c'est moi.",
       ],
       yourPoint: [
@@ -445,7 +445,7 @@ export const pingStrings: Record<Locale, PingStrings> = {
     quips: {
       start: [
         "Bereit? Ich hab die ganze Woche geübt!",
-        "Quak! Auf zum Ballwechsel!",
+        "Auf zum Ballwechsel!",
         "Der beste Schläger am See, das bin ich.",
       ],
       yourPoint: [

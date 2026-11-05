@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[El Okey de GameLake](/es/juegos/okey/) te sienta a la mesa con Hops la rana y sus amigos del estanque, Pip y Shelly, en tres niveles. Toca **Escaleras**, **Grupos** o **Parejas** para ordenar tu atril, arrastra las fichas para colocarlas y pulsa **Enséñame** para que Hops te señale qué ficha tomar o tirar. También puedes invitar hasta a tres amigos online. Nuestra [guía de estrategia de Okey](/es/guias/estrategia-okey/) explica cómo ganar más manos.",
+          text: "[El Okey de GameLake](/es/juegos/okey/) te sienta a la mesa con Hops la tortuga y sus amigos del estanque, Pip y Shelly, en tres niveles. Toca **Escaleras**, **Grupos** o **Parejas** para ordenar tu atril, arrastra las fichas para colocarlas y pulsa **Enséñame** para que Hops te señale qué ficha tomar o tirar. También puedes invitar hasta a tres amigos online. Nuestra [guía de estrategia de Okey](/es/guias/estrategia-okey/) explica cómo ganar más manos.",
         },
       ],
     },

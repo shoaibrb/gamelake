@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
             [
               "Poderes que caem",
               "1986",
-              "Tronco longo, Três pérolas, Pérola lenta, Tronco grudento, Sapo laser",
+              "Tronco longo, Três pérolas, Pérola lenta, Tronco grudento, Tartaruga laser",
             ],
             [
               "Blocos resistentes e inquebráveis",

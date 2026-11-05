@@ -177,7 +177,7 @@ export const spadesStrings: Record<Locale, SpadesStrings> = {
       },
     },
     quips: {
-      hopWin: ["Ribbit! Pond champions!", "Best team on the lake!"],
+      hopWin: ["Pond champions!", "Best team on the lake!"],
       hopNice: ["Nice trick!", "Great card, partner!", "That's the one!"],
       hopOops: ["Hmm, that one got away.", "Next trick is ours!"],
     },
@@ -273,7 +273,7 @@ export const spadesStrings: Record<Locale, SpadesStrings> = {
       },
     },
     quips: {
-      hopWin: ["¡Croac! ¡Campeones de la charca!", "¡El mejor equipo del lago!"],
+      hopWin: ["¡Campeones de la charca!", "¡El mejor equipo del lago!"],
       hopNice: ["¡Buena baza!", "¡Gran carta, compañero!", "¡Esa es!"],
       hopOops: ["Mmm, esa se escapó.", "¡La próxima es nuestra!"],
     },
@@ -369,7 +369,7 @@ export const spadesStrings: Record<Locale, SpadesStrings> = {
       },
     },
     quips: {
-      hopWin: ["Ribbit! Campeões da lagoa!", "Melhor dupla do lago!"],
+      hopWin: ["Campeões da lagoa!", "Melhor dupla do lago!"],
       hopNice: ["Boa vaza!", "Ótima carta, parceiro!", "É essa!"],
       hopOops: ["Hum, essa escapou.", "A próxima é nossa!"],
     },
@@ -561,7 +561,7 @@ export const spadesStrings: Record<Locale, SpadesStrings> = {
       },
     },
     quips: {
-      hopWin: ["Croâ ! Champions de la mare !", "La meilleure équipe du lac !"],
+      hopWin: ["Champions de la mare !", "La meilleure équipe du lac !"],
       hopNice: ["Joli pli !", "Super carte, partenaire !", "C'est celle-là !"],
       hopOops: ["Hum, celui-là nous a échappé.", "Le prochain est pour nous !"],
     },
@@ -657,7 +657,7 @@ export const spadesStrings: Record<Locale, SpadesStrings> = {
       },
     },
     quips: {
-      hopWin: ["Quak! Teichmeister!", "Das beste Team am See!"],
+      hopWin: ["Teichmeister!", "Das beste Team am See!"],
       hopNice: ["Schöner Stich!", "Tolle Karte, Partner!", "Genau die!"],
       hopOops: ["Hm, der ist uns entwischt.", "Der nächste gehört uns!"],
     },

@@ -277,7 +277,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       });
       setProfile({ ...p });
       if (mode === "daily") setDailyDone(true);
-      say("win", "Ribbit! 🎉");
+      say("win", "🎉");
       celebrate({
         classic: classicLive.current,
         cascade: cascade.current,

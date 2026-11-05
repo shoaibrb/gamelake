@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Treine contra o sapo Hops no GameLake: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, então cada nível testa as ideias acima com um pouco mais de força. Você também pode jogar com um amigo no mesmo aparelho. Quem começa se alterna a cada revanche, então dá para treinar os planos de primeiro e de segundo jogador. Muita gente conhece este jogo como Lig 4. Se você curte esse tipo de raciocínio, veja [como ganhar no jogo da velha](/pt/guias/como-ganhar-no-jogo-da-velha/), que se baseia na mesma ideia de ameaças duplas.",
+          text: "Treine contra o Hops no GameLake: no Fácil ele pensa umas duas jogadas à frente, no Médio quatro e no Difícil seis, então cada nível testa as ideias acima com um pouco mais de força. Você também pode jogar com um amigo no mesmo aparelho. Quem começa se alterna a cada revanche, então dá para treinar os planos de primeiro e de segundo jogador. Muita gente conhece este jogo como Lig 4. Se você curte esse tipo de raciocínio, veja [como ganhar no jogo da velha](/pt/guias/como-ganhar-no-jogo-da-velha/), que se baseia na mesma ideia de ameaças duplas.",
         },
       ],
     },

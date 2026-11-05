@@ -20,7 +20,7 @@ export type YatzyStrings = {
   classicHint: string;
   nordic: string;
   nordicHint: string;
-  /** You, then Hops' pond friends: Hops, Pip the duck, Shelly the turtle. */
+  /** You, then Hops' pond friends: Hops, Pip the duck, Shelly the snail. */
   names: [string, string, string, string];
   player: (n: number) => string;
   turnOf: (name: string) => string;

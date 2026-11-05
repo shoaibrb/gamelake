@@ -92,7 +92,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Ribbit! Pull back and let it fly!",
+        "Pull back and let it fly!",
         "Ready? Launch the ball!",
         "Let's light up the lake!",
       ],
@@ -180,7 +180,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "¡Croac! ¡Tira y suelta!",
+        "¡Tira y suelta!",
         "¿Listo? ¡Lanza la bola!",
         "¡Vamos a iluminar el lago!",
       ],
@@ -267,7 +267,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Ribbit! Puxa e solta!",
+        "Puxa e solta!",
         "Pronto? Lance a bola!",
         "Vamos iluminar o lago!",
       ],
@@ -439,7 +439,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Croâ ! Tirez et lâchez !",
+        "Tirez et lâchez !",
         "Prêt ? Lancez la bille !",
         "Illuminons le lac !",
       ],
@@ -528,7 +528,7 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Quak! Zieh und lass los!",
+        "Zieh und lass los!",
         "Bereit? Schieß die Kugel ab!",
         "Lass uns den See zum Leuchten bringen!",
       ],

@@ -173,7 +173,7 @@ const own: Record<Locale, Own> = {
         `This one needs an advanced trick, so here's the answer: put ${an(d)} in the glowing square.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 ${streak}-day streak\ngamelake.com/games/sudoku/`,
+      `GameLake Sudoku Daily #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 ${streak}-day streak\ngamelake.com/games/sudoku/`,
     race: {
       intro: "Same Sudoku for both of you. First to fill the grid correctly wins!",
       help: "Same puzzle, no hints, no lives. Fill every square and the table checks your grid. Notes work as usual.",
@@ -182,7 +182,7 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Pick a square. I'll keep score!",
-        "Ribbit. Numbers make me happy.",
+        "Numbers make me happy.",
       ],
       think: [
         "Look for a row that's nearly full.",
@@ -192,7 +192,7 @@ const own: Record<Locale, Own> = {
         "Oops! That number's already nearby.",
         "Careful, one more slip and we're soaked!",
       ],
-      happy: ["Row complete! Ribbit!", "Look at you go!", "That box is done!"],
+      happy: ["Row complete!", "Look at you go!", "That box is done!"],
       win: ["Solved it! Pond genius!", "Every number in its place. Wow!"],
       lost: [
         "Three slips… let's try again.",
@@ -251,7 +251,7 @@ const own: Record<Locale, Own> = {
         `Esta necesita un truco avanzado, así que aquí va la respuesta: pon un ${d} en la casilla que brilla.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sudoku/`,
+      `GameLake Sudoku Diario n.º ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 racha de ${streak} días\ngamelake.com/es/juegos/sudoku/`,
     race: {
       intro: "El mismo sudoku para los dos. ¡Gana quien complete bien la cuadrícula primero!",
       help: "Mismo sudoku, sin pistas ni vidas. Rellena todas las casillas y la mesa revisa tu cuadrícula. Las notas funcionan como siempre.",
@@ -260,14 +260,14 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Elige una casilla. ¡Yo llevo la cuenta!",
-        "Croac. Los números me hacen feliz.",
+        "Los números me hacen feliz.",
       ],
       think: ["Busca una fila casi llena.", "¿Qué número falta en esa caja?"],
       nervous: [
         "¡Ups! Ese número ya está cerca.",
         "Cuidado, un error más y nos mojamos.",
       ],
-      happy: ["¡Fila completa! ¡Croac!", "¡Qué ritmo!", "¡Caja terminada!"],
+      happy: ["¡Fila completa!", "¡Qué ritmo!", "¡Caja terminada!"],
       win: [
         "¡Resuelto! ¡Genio del estanque!",
         "Cada número en su sitio. ¡Guau!",
@@ -328,7 +328,7 @@ const own: Record<Locale, Own> = {
         `Este precisa de um truque avançado, então aqui vai a resposta: coloque um ${d} no quadrado que brilha.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku Diário nº ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/sudoku/`,
+      `GameLake Sudoku Diário nº ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 sequência de ${streak} dias\ngamelake.com/pt/jogos/sudoku/`,
     race: {
       intro: "O mesmo sudoku para os dois. Quem completar a grade certinho primeiro vence!",
       help: "Mesmo sudoku, sem dicas nem vidas. Preencha todas as casas e a mesa confere a sua grade. As notas funcionam como sempre.",
@@ -337,7 +337,7 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Escolha um quadrado. Eu marco os pontos!",
-        "Croac. Números me deixam feliz.",
+        "Números me deixam feliz.",
       ],
       think: [
         "Procure uma linha quase cheia.",
@@ -347,7 +347,7 @@ const own: Record<Locale, Own> = {
         "Opa! Esse número já está por perto.",
         "Cuidado, mais um erro e a gente se molha!",
       ],
-      happy: ["Linha completa! Croac!", "Que ritmo!", "Caixa pronta!"],
+      happy: ["Linha completa!", "Que ritmo!", "Caixa pronta!"],
       win: ["Resolvido! Gênio da lagoa!", "Cada número no lugar. Uau!"],
       lost: [
         "Três erros… vamos de novo.",
@@ -406,7 +406,7 @@ const own: Record<Locale, Own> = {
         `Bu kare ileri bir teknik istiyor, o yüzden cevabı söylüyorum: parlayan kareye ${d} yaz.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · ❌ ${m} · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/sudoku/`,
+      `GameLake Sudoku Günlük #${n} (${diff})\n⏱ ${time} · ⭐ ${score} puan · ❌ ${m} · 🔥 ${streak} günlük seri\ngamelake.com/tr/oyunlar/sudoku/`,
     race: {
       intro: "İkiniz için aynı sudoku. Tabloyu ilk doğru dolduran kazanır!",
       help: "Aynı bulmaca; ipucu da can da yok. Bütün kareleri doldur, tabloyu masa kontrol etsin. Notlar her zamanki gibi çalışır.",
@@ -415,14 +415,14 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Bir kare seç. Puanları ben tutarım!",
-        "Vrak. Sayılar beni mutlu eder.",
+        "Sayılar beni mutlu eder.",
       ],
       think: ["Neredeyse dolu bir satır ara.", "O kutuda hangi sayı eksik?"],
       nervous: [
         "Hops! O sayı zaten yakınlarda.",
         "Dikkat, bir hata daha ve ıslanırız!",
       ],
-      happy: ["Satır tamam! Vrak!", "Harika gidiyorsun!", "O kutu bitti!"],
+      happy: ["Satır tamam!", "Harika gidiyorsun!", "O kutu bitti!"],
       win: ["Çözdün! Gölün dâhisi!", "Her sayı yerinde. Vay!"],
       lost: [
         "Üç hata… bir daha deneyelim.",
@@ -480,7 +480,7 @@ const own: Record<Locale, Own> = {
         `Celle-ci demande une astuce avancée, alors voici la réponse : mettez un ${d} dans la case qui brille.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
+      `GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
     race: {
       intro: "Le même sudoku pour vous deux. Le premier à remplir la grille sans erreur gagne !",
       help: "Même grille, sans indice ni vies. Remplis toutes les cases et la table vérifie ta grille. Les notes marchent comme d'habitude.",
@@ -489,7 +489,7 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Choisissez une case. Je compte les points !",
-        "Croâ. Les chiffres me rendent heureux.",
+        "Les chiffres me rendent heureux.",
       ],
       think: [
         "Cherchez une ligne presque pleine.",
@@ -499,7 +499,7 @@ const own: Record<Locale, Own> = {
         "Oups ! Ce chiffre est déjà à côté.",
         "Attention, encore une erreur et on est trempés !",
       ],
-      happy: ["Ligne complète ! Croâ !", "Quel rythme !", "Région terminée !"],
+      happy: ["Ligne complète !", "Quel rythme !", "Région terminée !"],
       win: [
         "Résolu ! Génie de la mare !",
         "Chaque chiffre à sa place. Waouh !",
@@ -561,7 +561,7 @@ const own: Record<Locale, Own> = {
         `Dafür braucht man einen Profi-Trick, also hier die Lösung: Trag eine ${d} in das leuchtende Feld ein.`,
     },
     shareText: (n, diff, time, score, m, streak) =>
-      `🐸 GameLake Sudoku Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt. · ❌ ${m} · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/sudoku/`,
+      `GameLake Sudoku Tagesrätsel #${n} (${diff})\n⏱ ${time} · ⭐ ${score} Pkt. · ❌ ${m} · 🔥 ${streak}-Tage-Serie\ngamelake.com/de/spiele/sudoku/`,
     race: {
       intro: "Dasselbe Sudoku für euch beide. Wer das Gitter zuerst richtig füllt, gewinnt!",
       help: "Gleiches Rätsel, keine Tipps, keine Leben. Füll jedes Feld, dann prüft der Tisch dein Gitter. Notizen gehen wie immer.",
@@ -570,7 +570,7 @@ const own: Record<Locale, Own> = {
     hop: {
       idle: [
         "Wähl ein Feld. Ich zähle die Punkte!",
-        "Quak. Zahlen machen mich glücklich.",
+        "Zahlen machen mich glücklich.",
       ],
       think: ["Such eine fast volle Zeile.", "Welche Zahl fehlt in dem Block?"],
       nervous: [
@@ -578,7 +578,7 @@ const own: Record<Locale, Own> = {
         "Vorsicht, noch ein Fehler und wir werden nass!",
       ],
       happy: [
-        "Zeile fertig! Quak!",
+        "Zeile fertig!",
         "Du bist super im Flow!",
         "Block erledigt!",
       ],

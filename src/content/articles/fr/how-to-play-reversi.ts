@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La partie commence avec quatre pions sur les quatre cases du centre, disposés en diagonale : les deux pions de chaque joueur ne se touchent que par un coin. La couleur la plus foncée commence. Dans [le Reversi de GameLake](/fr/jeux/reversi/), vous jouez les nénuphars verts et commencez, et Hops la grenouille joue les fleurs de lotus roses.",
+          text: "La partie commence avec quatre pions sur les quatre cases du centre, disposés en diagonale : les deux pions de chaque joueur ne se touchent que par un coin. La couleur la plus foncée commence. Dans [le Reversi de GameLake](/fr/jeux/reversi/), vous jouez les nénuphars verts et commencez, et Hops la tortue joue les fleurs de lotus roses.",
         },
         {
           type: "diagram",

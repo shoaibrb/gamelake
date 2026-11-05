@@ -121,7 +121,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The online game keeps the parts of ping pong that make it fun on a screen. You and Hops the frog face each other on a table floating on the lake. You slide your paddle along your end; the ball comes to you without a table bounce, and if it gets past a paddle, the other player wins the point. First to 11, win by 2, with serves swapping every two points.",
+          text: "The online game keeps the parts of ping pong that make it fun on a screen. You and Hops the turtle face each other on a table floating on the lake. You slide your paddle along your end; the ball comes to you without a table bounce, and if it gets past a paddle, the other player wins the point. First to 11, win by 2, with serves swapping every two points.",
         },
         {
           type: "diagram",

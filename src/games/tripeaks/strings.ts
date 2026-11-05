@@ -63,7 +63,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "Peak!",
     hop: {
       start: "One higher or one lower, any suit. Climb all three peaks!",
-      nice: ["Hop, hop, hop!", "Nice run!", "Up the mountain!", "Ribbit!"],
+      nice: ["Hop, hop, hop!", "Nice run!", "Up the mountain!", "Nice!"],
       streak: (n) => `${n} in a row! Keep going!`,
       peak: "A peak top! The view is great from here.",
       lastPeak: "Only one peak left!",
@@ -103,7 +103,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "¡Pico!",
     hop: {
       start: "Una más o una menos, de cualquier palo. ¡Sube los tres picos!",
-      nice: ["¡Salta, salta!", "¡Buena racha!", "¡Monte arriba!", "¡Croac!"],
+      nice: ["¡Salta, salta!", "¡Buena racha!", "¡Monte arriba!", "¡Bien!"],
       streak: (n) => `¡${n} seguidas! ¡Sigue!`,
       peak: "¡Una cima! Qué vistas desde aquí.",
       lastPeak: "¡Solo queda un pico!",
@@ -143,7 +143,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "Pico!",
     hop: {
       start: "Uma acima ou uma abaixo, qualquer naipe. Suba os três picos!",
-      nice: ["Pula, pula!", "Bela sequência!", "Morro acima!", "Croac!"],
+      nice: ["Pula, pula!", "Bela sequência!", "Morro acima!", "Boa!"],
       streak: (n) => `${n} seguidas! Continua!`,
       peak: "Um cume! Que vista daqui.",
       lastPeak: "Só falta um pico!",
@@ -183,7 +183,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "Tepe!",
     hop: {
       start: "Bir büyük ya da bir küçük, tür fark etmez. Üç tepeye de tırman!",
-      nice: ["Hop, hop, hop!", "Güzel seri!", "Yukarı!", "Vrak!"],
+      nice: ["Hop, hop, hop!", "Güzel seri!", "Yukarı!", "Güzel!"],
       streak: (n) => `Art arda ${n}! Devam!`,
       peak: "Bir zirve! Manzara harika.",
       lastPeak: "Tek tepe kaldı!",
@@ -223,7 +223,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "Pic !",
     hop: {
       start: "Un au-dessus ou un en dessous, toutes couleurs. Grimpez les trois pics !",
-      nice: ["Hop, hop, hop !", "Belle série !", "Vers le sommet !", "Croâ !"],
+      nice: ["Hop, hop, hop !", "Belle série !", "Vers le sommet !", "Joli !"],
       streak: (n) => `${n} d'affilée ! Continuez !`,
       peak: "Un sommet ! Quelle vue d'ici.",
       lastPeak: "Plus qu'un pic !",
@@ -263,7 +263,7 @@ export const tpStrings: Record<Locale, TpStrings> = {
     peakBonus: "Gipfel!",
     hop: {
       start: "Einen höher oder einen niedriger, jede Farbe. Erklimm alle drei Gipfel!",
-      nice: ["Hopp, hopp, hopp!", "Schöne Serie!", "Bergauf!", "Quak!"],
+      nice: ["Hopp, hopp, hopp!", "Schöne Serie!", "Bergauf!", "Stark!"],
       streak: (n) => `${n} am Stück! Weiter!`,
       peak: "Ein Gipfel! Tolle Aussicht von hier.",
       lastPeak: "Nur noch ein Gipfel!",

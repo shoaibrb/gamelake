@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
             [
               "Bonus qui tombent",
               "1986",
-              "Longue bûche, Trois perles, Perle lente, Bûche collante, Grenouille laser",
+              "Longue bûche, Trois perles, Perle lente, Bûche collante, Tortue laser",
             ],
             [
               "Briques solides et incassables",

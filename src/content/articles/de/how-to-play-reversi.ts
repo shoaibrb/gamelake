@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du die grünen Seerosenblätter und fängst an, und Hops, der Frosch, spielt die rosa Lotusblüten.",
+          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du die grünen Seerosenblätter und fängst an, und Hops, die Schildkröte, spielt die rosa Lotusblüten.",
         },
         {
           type: "diagram",

@@ -242,7 +242,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
         daily: mode === "daily" ? todayKey() : null,
       });
       setProfile({ ...p });
-      say("win", "Ribbit! 🎉");
+      say("win", "🎉");
       celebrate({
         classic: classicLive.current,
         cascade: cascade.current,

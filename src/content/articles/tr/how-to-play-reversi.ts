@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen yeşil nilüfer yapraklarıyla oynar ve ilk başlarsın; kurbağa Hops pembe lotus çiçekleriyle oynar.",
+          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen yeşil nilüfer yapraklarıyla oynar ve ilk başlarsın; kaplumbağa Hops pembe lotus çiçekleriyle oynar.",
         },
         {
           type: "diagram",

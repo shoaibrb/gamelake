@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Spiel [Sternhalma](/de/spiele/sternhalma/) gegen Hops den Frosch auf **Leicht, Mittel oder Schwer**, an größeren Tischen mit seinen Teichfreunden.",
+            "Spiel [Sternhalma](/de/spiele/sternhalma/) gegen Hops, die Schildkröte, auf **Leicht, Mittel oder Schwer**, an größeren Tischen mit seinen Teichfreunden.",
             "Wähle **Freunde**, um ein Gerät herumzureichen, oder **Online** und schick einen Link: 2, 3, 4 oder 6 Spieler.",
             "Tippe eine Murmel an (oder zieh sie), dann ein leuchtendes Loch: Ein kleiner Punkt ist ein Schritt, ein Ring ein Sprung.",
             "Keine Idee? **Zeig's mir** zeigt einen guten Zug und sagt, warum.",

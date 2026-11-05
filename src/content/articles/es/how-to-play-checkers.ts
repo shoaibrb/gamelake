@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con los nenúfares verdes y Hops, la rana, con los discos de madera oscura, y las fichas se colocan en las casillas de agua.",
+          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con los nenúfares verdes y Hops, la tortuga, con los discos de madera oscura, y las fichas se colocan en las casillas de agua.",
         },
         {
           type: "p",

@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Pronto para jogar? No [Gamão do GameLake](/pt/jogos/gamao/) você joga contra o sapo Hops em três níveis, passa o celular para um amigo ou joga gamão online com dados rolados pelo servidor. **Me ensina** sugere um lance e explica por quê. Depois, confira nosso guia de [estratégia de gamão](/pt/guias/estrategia-gamao/).",
+          text: "Pronto para jogar? No [Gamão do GameLake](/pt/jogos/gamao/) você joga contra o Hops em três níveis, passa o celular para um amigo ou joga gamão online com dados rolados pelo servidor. **Me ensina** sugere um lance e explica por quê. Depois, confira nosso guia de [estratégia de gamão](/pt/guias/estrategia-gamao/).",
         },
       ],
     },

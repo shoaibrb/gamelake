@@ -67,7 +67,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hops the frog takes the seat and answers draw offers himself. Wins against real people go on the **Online** tab of the leaderboard under the board.",
+          text: "No friend free right now? **Quick match** pairs you with the next person looking for a chess game. If nobody turns up within **20 seconds**, Hops the turtle takes the seat and answers draw offers himself. Wins against real people go on the **Online** tab of the leaderboard under the board.",
         },
         {
           type: "tip",

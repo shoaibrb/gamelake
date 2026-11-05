@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake the game is called [Space Rocks](/games/asteroid-game/). Hops the frog flies a lily-pad spaceship through a starry night sky, the rocks are friendly lumps in lavender, grey and sand, and the saucers have little smiling faces. The rules are the classic arcade ones.",
+          text: "On GameLake the game is called [Space Rocks](/games/asteroid-game/). Hops the turtle flies a lily-pad spaceship through a starry night sky, the rocks are friendly lumps in lavender, grey and sand, and the saucers have little smiling faces. The rules are the classic arcade ones.",
         },
       ],
     },

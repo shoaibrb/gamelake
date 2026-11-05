@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Zu GameLake**: Unser [Domino-Spiel](/de/spiele/domino-spiel/) ist klassisches Domino mit Ziehen oder Block-Domino zu zweit mit einem Doppel-Sechs-Set, gegen Hops, den Frosch, kein Mexican Train. Anlegen und Zählen funktionieren aber gleich, so kannst du zwischen zwei Spieleabenden schnell üben.",
+          text: "**Zu GameLake**: Unser [Domino-Spiel](/de/spiele/domino-spiel/) ist klassisches Domino mit Ziehen oder Block-Domino zu zweit mit einem Doppel-Sechs-Set, gegen Hops, die Schildkröte, kein Mexican Train. Anlegen und Zählen funktionieren aber gleich, so kannst du zwischen zwei Spieleabenden schnell üben.",
         },
       ],
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich auf GameLake Mexican Train spielen?",
-      "Nein. Das Domino auf GameLake ist das klassische Spiel mit Ziehen oder Block mit einem Doppel-Sechs-Set, eins gegen eins gegen Hops, den Frosch, kostenlos im Browser.",
+      "Nein. Das Domino auf GameLake ist das klassische Spiel mit Ziehen oder Block mit einem Doppel-Sechs-Set, eins gegen eins gegen Hops, die Schildkröte, kostenlos im Browser.",
     ],
   ],
   related: [

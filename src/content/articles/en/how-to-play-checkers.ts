@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Checkers (called draughts in Britain) uses the same board as chess: 64 squares in 8 rows of 8, alternating dark and light. Only the **32 dark squares** are ever used. Each player has 12 flat, round pieces in their own colour, so there are **24 pieces** in all. Sets in the US are often red and black; on GameLake you play the green lily pads and Hops the frog plays the dark wood discs, and the pieces stand on the water squares.",
+          text: "Checkers (called draughts in Britain) uses the same board as chess: 64 squares in 8 rows of 8, alternating dark and light. Only the **32 dark squares** are ever used. Each player has 12 flat, round pieces in their own colour, so there are **24 pieces** in all. Sets in the US are often red and black; on GameLake you play the green lily pads and Hops the turtle plays the dark wood discs, and the pieces stand on the water squares.",
         },
         {
           type: "p",

@@ -142,7 +142,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Ready to play? [Belote on GameLake](/games/belote/) pairs you with Hops the frog, with **Teach me** to suggest whether to take and which card to play.",
+          text: "Ready to play? [Belote on GameLake](/games/belote/) pairs you with Hops the turtle, with **Teach me** to suggest whether to take and which card to play.",
         },
       ],
     },

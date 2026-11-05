@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bir ila üç bota (kurbağa Hops, ördek Pip ve kaplumbağa Shelly) karşı oynamak için **Kolay**, **Orta** ya da **Zor**'u, tek bir cihazı elden ele vererek iki ila dört kişi oynamak için **Arkadaşlar**'ı seç. Zar atmak için zara, taşı oynatmak için parlayan bir taşa dokun; tek bir hamle mümkünse kendiliğinden yapılır. **Öğret**'i açarsan Hops her turda iyi bir hamleyi gösterir ve nedenini söyler; örneğin eve girdiğini, taş yediğini ya da bir taşı tehlikeden kurtardığını.",
+          text: "Bir ila üç bota (kaplumbağa Hops, ördek Pip ve salyangoz Shelly) karşı oynamak için **Kolay**, **Orta** ya da **Zor**'u, tek bir cihazı elden ele vererek iki ila dört kişi oynamak için **Arkadaşlar**'ı seç. Zar atmak için zara, taşı oynatmak için parlayan bir taşa dokun; tek bir hamle mümkünse kendiliğinden yapılır. **Öğret**'i açarsan Hops her turda iyi bir hamleyi gösterir ve nedenini söyler; örneğin eve girdiğini, taş yediğini ya da bir taşı tehlikeden kurtardığını.",
         },
       ],
     },

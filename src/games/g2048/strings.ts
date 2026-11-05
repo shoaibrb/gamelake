@@ -43,7 +43,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     reachedBody: "Brilliant. Keep sliding for an even bigger tile, or start fresh.",
     over: "No moves left",
     overBody: "The board is full. Have another go?",
-    hop: { start: "Slide the tiles and merge the twins!", merge: ["Splish, merged!", "Nice one!", "Ribbit!"], big: (v) => `Whoa, a ${v}!`, tight: "Careful, the pond is getting crowded!" },
+    hop: { start: "Slide the tiles and merge the twins!", merge: ["Splish, merged!", "Nice one!", "Nice!"], big: (v) => `Whoa, a ${v}!`, tight: "Careful, the pond is getting crowded!" },
     teach: {
       go: { up: "Swipe up", down: "Swipe down", left: "Swipe left", right: "Swipe right" },
       dir: { up: "up", down: "down", left: "left", right: "right" },
@@ -71,7 +71,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     reachedBody: "Genial. Sigue deslizando para una ficha aún mayor, o empieza de nuevo.",
     over: "No quedan movimientos",
     overBody: "El tablero está lleno. ¿Otra partida?",
-    hop: { start: "¡Desliza las fichas y une las gemelas!", merge: ["¡Splash, unidas!", "¡Muy bien!", "¡Croac!"], big: (v) => `¡Uau, un ${v}!`, tight: "¡Cuidado, el estanque se llena!" },
+    hop: { start: "¡Desliza las fichas y une las gemelas!", merge: ["¡Splash, unidas!", "¡Muy bien!", "¡Bien!"], big: (v) => `¡Uau, un ${v}!`, tight: "¡Cuidado, el estanque se llena!" },
     teach: {
       go: { up: "Desliza hacia arriba", down: "Desliza hacia abajo", left: "Desliza a la izquierda", right: "Desliza a la derecha" },
       dir: { up: "hacia arriba", down: "hacia abajo", left: "a la izquierda", right: "a la derecha" },
@@ -99,7 +99,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     reachedBody: "Demais. Continue deslizando por uma peça ainda maior, ou comece de novo.",
     over: "Sem jogadas",
     overBody: "O tabuleiro encheu. Mais uma?",
-    hop: { start: "Deslize as peças e junte as gêmeas!", merge: ["Splash, juntou!", "Boa!", "Croac!"], big: (v) => `Uau, um ${v}!`, tight: "Cuidado, a lagoa está lotando!" },
+    hop: { start: "Deslize as peças e junte as gêmeas!", merge: ["Splash, juntou!", "Boa!", "Boa!"], big: (v) => `Uau, um ${v}!`, tight: "Cuidado, a lagoa está lotando!" },
     teach: {
       go: { up: "Deslize para cima", down: "Deslize para baixo", left: "Deslize para a esquerda", right: "Deslize para a direita" },
       dir: { up: "para cima", down: "para baixo", left: "para a esquerda", right: "para a direita" },
@@ -155,7 +155,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     reachedBody: "Bravo. Continuez pour une tuile encore plus grande, ou recommencez.",
     over: "Plus de coups",
     overBody: "La grille est pleine. Une autre partie ?",
-    hop: { start: "Glissez les tuiles et fusionnez les jumelles !", merge: ["Plouf, fusionnées !", "Bien joué !", "Croâ !"], big: (v) => `Waouh, un ${v} !`, tight: "Attention, la mare se remplit !" },
+    hop: { start: "Glissez les tuiles et fusionnez les jumelles !", merge: ["Plouf, fusionnées !", "Bien joué !", "Joli !"], big: (v) => `Waouh, un ${v} !`, tight: "Attention, la mare se remplit !" },
     teach: {
       go: { up: "Glissez vers le haut", down: "Glissez vers le bas", left: "Glissez à gauche", right: "Glissez à droite" },
       dir: { up: "vers le haut", down: "vers le bas", left: "à gauche", right: "à droite" },
@@ -183,7 +183,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
     reachedBody: "Stark. Schieb weiter für einen noch größeren Stein oder fang neu an.",
     over: "Keine Züge mehr",
     overBody: "Das Brett ist voll. Noch eine Runde?",
-    hop: { start: "Schieb die Steine und vereine die Zwillinge!", merge: ["Platsch, vereint!", "Gut gemacht!", "Quak!"], big: (v) => `Wow, eine ${v}!`, tight: "Vorsicht, der Teich wird voll!" },
+    hop: { start: "Schieb die Steine und vereine die Zwillinge!", merge: ["Platsch, vereint!", "Gut gemacht!", "Stark!"], big: (v) => `Wow, eine ${v}!`, tight: "Vorsicht, der Teich wird voll!" },
     teach: {
       go: { up: "Wisch nach oben", down: "Wisch nach unten", left: "Wisch nach links", right: "Wisch nach rechts" },
       dir: { up: "nach oben", down: "nach unten", left: "nach links", right: "nach rechts" },

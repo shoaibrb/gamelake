@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Practica contra Hops, la rana, en GameLake: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, así que cada nivel pone un poco más a prueba las ideas de arriba. También puedes jugar contra un amigo en un mismo dispositivo. Quien empieza cambia en cada revancha, así que practicas los planes del primer y del segundo jugador. Si te gusta este tipo de juego, prueba [cómo ganar al tres en raya](/es/guias/como-ganar-tres-en-raya/), que se basa en la misma idea de la doble amenaza.",
+          text: "Practica contra Hops, la tortuga, en GameLake: en Fácil calcula un par de jugadas por adelantado, en Medio cuatro y en Difícil seis, así que cada nivel pone un poco más a prueba las ideas de arriba. También puedes jugar contra un amigo en un mismo dispositivo. Quien empieza cambia en cada revancha, así que practicas los planes del primer y del segundo jugador. Si te gusta este tipo de juego, prueba [cómo ganar al tres en raya](/es/guias/como-ganar-tres-en-raya/), que se basa en la misma idea de la doble amenaza.",
         },
       ],
     },

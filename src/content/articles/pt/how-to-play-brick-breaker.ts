@@ -141,9 +141,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinco bolhas de poder em fila: amarela com uma seta dupla, rosa com três pontos, azul com uma espiral, verde-limão com um formato de copo e verde com uma carinha de sapo.",
+          alt: "Cinco bolhas de poder em fila: amarela com uma seta dupla, rosa com três pontos, azul com uma espiral, verde-limão com um formato de copo e verde com uma carinha de tartaruga.",
           caption:
-            "Da esquerda para a direita: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Sapo laser.",
+            "Da esquerda para a direita: Tronco longo, Três pérolas, Pérola lenta, Tronco grudento e Tartaruga laser.",
         },
         {
           type: "table",
@@ -170,8 +170,8 @@ const article: TranslatedArticle = {
               "12 segundos",
             ],
             [
-              "Sapo laser",
-              "Um sapo senta no tronco e dispara nos blocos acima dele duas vezes por segundo",
+              "Tartaruga laser",
+              "Uma tartaruguinha senta no tronco e dispara nos blocos acima dele duas vezes por segundo",
               "8 segundos",
             ],
           ],

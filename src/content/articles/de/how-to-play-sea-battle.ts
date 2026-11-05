@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hops, den Frosch**: Dein See wird mit deinen Booten gezeigt, Hops' See ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
+          text: "Online übernimmt das Spiel die Buchführung für dich. Auf GameLake spielst du gegen **Hops, die Schildkröte**: Dein See wird mit deinen Booten gezeigt, Hops' See ist verdeckt, und jeder Treffer und jedes Wasser wird automatisch markiert.",
         },
       ],
     },

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**Sobre o GameLake**: o nosso [jogo de dominó](/pt/jogos/domino/) é o dominó clássico de compra ou bloqueado para dois jogadores, com um jogo duplo seis, contra o sapo Hops, e não o Trem Mexicano. As habilidades de combinar e contar são as mesmas, então é um jeito rápido de treinar entre uma noite de jogos em família e outra.",
+          text: "**Sobre o GameLake**: o nosso [jogo de dominó](/pt/jogos/domino/) é o dominó clássico de compra ou bloqueado para dois jogadores, com um jogo duplo seis, contra o Hops, e não o Trem Mexicano. As habilidades de combinar e contar são as mesmas, então é um jeito rápido de treinar entre uma noite de jogos em família e outra.",
         },
       ],
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar Trem Mexicano no GameLake?",
-      "Não. O dominó do GameLake é o clássico de compra e bloqueado com um jogo duplo seis, um contra um contra o sapo Hops, grátis no navegador.",
+      "Não. O dominó do GameLake é o clássico de compra e bloqueado com um jogo duplo seis, um contra um contra o Hops, grátis no navegador.",
     ],
   ],
   related: [

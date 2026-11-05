@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kurbağa Hops her adımı izler. Bir kelime seni hedefe **yaklaştırınca** sevinir, gerçek bir kelime olup seni yaklaştırmayan adıma **yana bir adım** der ve bir adım seni **uzaklaştırırsa** uyarır. Uzun merdivenlerde bu yorumlar iyi bir pusuladır.",
+          text: "Kaplumbağa Hops her adımı izler. Bir kelime seni hedefe **yaklaştırınca** sevinir, gerçek bir kelime olup seni yaklaştırmayan adıma **yana bir adım** der ve bir adım seni **uzaklaştırırsa** uyarır. Uzun merdivenlerde bu yorumlar iyi bir pusuladır.",
         },
       ],
     },

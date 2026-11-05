@@ -12,7 +12,7 @@ const article: TranslatedArticle = {
   published: "2026-11-04",
   updated: "2026-11-04",
   answer:
-    "Si buscas parchís online para jugar con amigos, el Ludo es su primo más cercano y se juega igual de fácil a distancia. Para jugar al Ludo online con amigos, abre el [Ludo](/es/juegos/ludo/) de GameLake, toca **En línea**, elige **Jugar con un amigo**, escoge **2, 3 o 4 jugadores** y manda el mismo enlace a todos. La partida empieza cuando se ocupan todos los asientos o, si falta alguien, pulsa **Empezar ya con Hops** y Hops, la rana, se sienta en los que queden libres. Es gratis, funciona en el navegador de cualquier móvil u ordenador y nadie tiene que descargarse una app ni crear una cuenta.",
+    "Si buscas parchís online para jugar con amigos, el Ludo es su primo más cercano y se juega igual de fácil a distancia. Para jugar al Ludo online con amigos, abre el [Ludo](/es/juegos/ludo/) de GameLake, toca **En línea**, elige **Jugar con un amigo**, escoge **2, 3 o 4 jugadores** y manda el mismo enlace a todos. La partida empieza cuando se ocupan todos los asientos o, si falta alguien, pulsa **Empezar ya con Hops** y Hops, la tortuga, se sienta en los que queden libres. Es gratis, funciona en el navegador de cualquier móvil u ordenador y nadie tiene que descargarse una app ni crear una cuenta.",
   sections: [
     {
       heading: "Cómo preparar una partida con amigos",

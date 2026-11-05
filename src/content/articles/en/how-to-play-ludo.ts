@@ -88,7 +88,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Pick **Easy**, **Medium** or **Hard** to play against one to three bots (Hops the frog, Pip the duck and Shelly the turtle), or **Friends** to pass one device around for two to four players. Tap the die to roll and tap a glowing token to move it; if only one move is possible, it happens by itself. Switch on **Teach me** and Hops points at a good move each turn and says why, for example that it reaches home, captures, or gets a token out of danger.",
+          text: "Pick **Easy**, **Medium** or **Hard** to play against one to three bots (Hops the turtle, Pip the duck and Shelly the snail), or **Friends** to pass one device around for two to four players. Tap the die to roll and tap a glowing token to move it; if only one move is possible, it happens by itself. Switch on **Teach me** and Hops points at a good move each turn and says why, for example that it reaches home, captures, or gets a token out of danger.",
         },
       ],
     },

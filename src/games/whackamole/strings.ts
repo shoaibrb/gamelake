@@ -69,7 +69,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       },
     },
     hop: {
-      start: ["Mallets ready!", "Here come the moles!", "Ribbit, bonk time!"],
+      start: ["Mallets ready!", "Here come the moles!", "Bonk time!"],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Golden mole! Shiny!", "Ka-ching!", "Gold bonk!"],
       turtle: [
@@ -119,7 +119,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       },
     },
     hop: {
-      start: ["¡Mazos listos!", "¡Ahí vienen los topos!", "¡Croac, a golpear!"],
+      start: ["¡Mazos listos!", "¡Ahí vienen los topos!", "¡A golpear!"],
       combo: (m) => `¡Combo ×${m}!`,
       gold: ["¡Topo dorado! ¡Cómo brilla!", "¡Premio!", "¡Golpe de oro!"],
       turtle: [
@@ -172,7 +172,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: [
         "Martelos prontos!",
         "Lá vêm as toupeiras!",
-        "Croac, hora da martelada!",
+        "Hora da martelada!",
       ],
       combo: (m) => `Combo ×${m}!`,
       gold: ["Toupeira dourada! Que brilho!", "Bingo!", "Martelada de ouro!"],
@@ -226,7 +226,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: [
         "Tokmaklar hazır!",
         "Köstebekler geliyor!",
-        "Vrak, vurma zamanı!",
+        "Vurma zamanı!",
       ],
       combo: (m) => `Kombo ×${m}!`,
       gold: ["Altın köstebek! Parıl parıl!", "Şıngırdak!", "Altın vuruş!"],
@@ -280,7 +280,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: [
         "Maillets prêts !",
         "Voici les taupes !",
-        "Croâ, à vos maillets !",
+        "À vos maillets !",
       ],
       combo: (m) => `Combo ×${m} !`,
       gold: ["Taupe dorée ! Ça brille !", "Jackpot !", "Coup en or !"],
@@ -334,7 +334,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       start: [
         "Hämmer bereit!",
         "Da kommen die Maulwürfe!",
-        "Quak, ran an die Hämmer!",
+        "Ran an die Hämmer!",
       ],
       combo: (m) => `Combo ×${m}!`,
       gold: [

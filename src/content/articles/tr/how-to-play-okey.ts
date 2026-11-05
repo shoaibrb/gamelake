@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'te okey](/tr/oyunlar/okey/) seni Hops kurbağa ve göletteki arkadaşları Pip ile Shelly'yle aynı masaya oturtur; üç zorluk seviyesi var. Istakanı dizmek için **Seri diz**, **Per diz** ya da **Çift diz** düğmelerine dokun, taşları sürükleyerek yerini değiştir ve **Öğret**'e basınca Hops alacağın ya da atacağın taşı göstersin. Online olarak üç arkadaşını da davet edebilirsin. Daha çok el kazanmak için [okey taktikleri](/tr/rehberler/okey-taktikleri/) rehberimize göz at.",
+          text: "[GameLake'te okey](/tr/oyunlar/okey/) seni Hops kaplumbağa ve göletteki arkadaşları Pip ile Shelly'yle aynı masaya oturtur; üç zorluk seviyesi var. Istakanı dizmek için **Seri diz**, **Per diz** ya da **Çift diz** düğmelerine dokun, taşları sürükleyerek yerini değiştir ve **Öğret**'e basınca Hops alacağın ya da atacağın taşı göstersin. Online olarak üç arkadaşını da davet edebilirsin. Daha çok el kazanmak için [okey taktikleri](/tr/rehberler/okey-taktikleri/) rehberimize göz at.",
         },
       ],
     },

@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Jugando online, las cuentas se llevan solas. En GameLake juegas contra **Hops, la rana**: tu lago se ve con tus barcos, el lago de Hops está oculto, y cada tocado y cada agua se marcan automáticamente.",
+          text: "Jugando online, las cuentas se llevan solas. En GameLake juegas contra **Hops, la tortuga**: tu lago se ve con tus barcos, el lago de Hops está oculto, y cada tocado y cada agua se marcan automáticamente.",
         },
       ],
     },

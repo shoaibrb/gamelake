@@ -730,7 +730,7 @@ export function tick(st: State, dt = TICK) {
     return true;
   });
 
-  // laser frog: two zaps from the log every 0.4 s
+  // laser turtle: two zaps from the log every 0.4 s
   if (st.fx.laser > 0) {
     st.laserCd -= dt;
     if (st.laserCd <= 0) {

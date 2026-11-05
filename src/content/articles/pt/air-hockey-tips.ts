@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Como o sapo Hops joga em cada nível do Air Hockey do GameLake.",
+            "Como o Hops joga em cada nível do Air Hockey do GameLake.",
         },
         {
           type: "p",

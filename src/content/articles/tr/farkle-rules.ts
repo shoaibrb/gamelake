@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Başlamadan önce hangi kuralları oynayacağınızda anlaşın. Sonra kuralları [Farkle taktikleri rehberimizle](/tr/rehberler/farkle-taktikleri/) uygulamaya dök ya da kurbağa Hops'a karşı [Farkle oyna](/tr/oyunlar/farkle/).",
+          text: "Başlamadan önce hangi kuralları oynayacağınızda anlaşın. Sonra kuralları [Farkle taktikleri rehberimizle](/tr/rehberler/farkle-taktikleri/) uygulamaya dök ya da kaplumbağa Hops'a karşı [Farkle oyna](/tr/oyunlar/farkle/).",
         },
       ],
     },

@@ -16,7 +16,7 @@ const en: LegalSet = {
       {
         heading: "Meet Hops",
         body: [
-          "Hops is the frog who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
+          "Hops is the turtle who lives on the lake. He cheers you on, sweats when you're near a pufferfish, plays against you in board games, and collects hats as you level up.",
         ],
       },
       {

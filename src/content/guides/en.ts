@@ -29,7 +29,7 @@ const en: GuideSet = {
     },
     battleship: {
       intro:
-        "Play Sea Battle free online against Hops the frog: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
+        "Play Sea Battle free online against Hops the turtle: hide your wooden boats on the lake, then take turns firing until one fleet is sunk. The classic naval guessing game, built for phones. You can also play Sea Battle online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You and Hops each hide five boats on a 10×10 lake: lengths 5, 4, 3, 3 and 2. Boats never touch each other.",
         "Shuffle your boats until you like the layout, then press Start battle.",
@@ -493,7 +493,7 @@ const en: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic-Tac-Toe on a bamboo board: play against Hops the frog at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
+        "Tic-Tac-Toe on a bamboo board: play against Hops the turtle at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You are the bamboo X and Hops plays the orange rings. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
@@ -517,7 +517,7 @@ const en: GuideSet = {
     },
     connect4: {
       intro:
-        "Free online 4 in a Row against Hops the frog or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
+        "Free online 4 in a Row against Hops the turtle or a friend. Drop your discs, block your opponent and be first to line up four in a row. It's the classic game many people know as Connect 4. You can also play 4 in a Row online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "Tap a column to drop a disc. It falls to the lowest empty space.",
         "You play the green discs and Hops plays orange. Take turns, one disc each.",
@@ -541,7 +541,7 @@ const en: GuideSet = {
     },
     reversi: {
       intro:
-        "Play Reversi free online against Hops the frog or a friend on the same screen. Place your lily pads to trap Hops' pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
+        "Play Reversi free online against Hops the turtle or a friend on the same screen. Place your lily pads to trap Hops' pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "The board has 8×8 water tiles and starts with four discs in the middle, two of each. You play the green lily pads and move first; Hops plays the pink water lilies.",
         "Tap one of the dots to place a disc. The dots show every legal move: a move must trap at least one line of Hops' discs between your new disc and one you already have, across, up and down or diagonally.",
@@ -596,7 +596,7 @@ const en: GuideSet = {
     },
     checkers: {
       intro:
-        "Play checkers online for free against Hops the frog at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
+        "Play checkers online for free against Hops the turtle at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You play the green lily pads at the bottom and move first; Hops plays the dark wood discs. Pieces only ever stand on the water squares.",
         "Tap a piece, then one of the glowing squares, or just drag it. A normal piece (a man) moves one square diagonally forward.",
@@ -653,7 +653,7 @@ const en: GuideSet = {
     },
     ludo: {
       intro:
-        "Play Ludo free online against Hops the frog and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
+        "Play Ludo free online against Hops the turtle and his pond friends, or pass the phone for 2 to 4 players. Roll the die, hop your four tokens around the lily-pad lake and race them home first. You can also play Ludo online with friends, 2 to 4 players: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to play 2 to 4 people on one device. Pick the number of players and press Start.",
         "Tap the die to roll. You need a 6 to bring a token out of your pond onto its start square.",
@@ -674,7 +674,7 @@ const en: GuideSet = {
         ["What happens if you roll three 6s in a row?", "Your turn ends straight away and the third 6 is not played. The next player rolls."],
         ["Can you capture a token on a star?", "No. Stars and the coloured start squares are safe: tokens there can't be sent home, and different colours can share them."],
         ["Do you need an exact roll to finish?", "Yes. A token can only move into the home triangle with the exact number. If the roll is too big, move another token instead."],
-        ["How many people can play?", "Two to four. Play against 1, 2 or 3 bots (Hops, Pip the duck and Shelly the turtle), or choose Friends and pass the device around for 2 to 4 players."],
+        ["How many people can play?", "Two to four. Play against 1, 2 or 3 bots (Hops, Pip the duck and Shelly the snail), or choose Friends and pass the device around for 2 to 4 players."],
         ["How smart are the bots?", "Easy moves almost at random, Medium plays sensibly with the odd slip, and Hard always looks for captures, safe squares and the quickest way home."],
         ["Is Ludo free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
         ["Can I play Ludo online with friends?", "Yes. Choose Online, then Play a friend, and send the link by message or chat. Your friend taps it and the game starts on their phone or computer. Up to four people can sit at one table. Quick match finds you a random opponent instead, and your wins against people go on the Online leaderboard."],
@@ -683,7 +683,7 @@ const en: GuideSet = {
     },
     dominoes: {
       intro:
-        "Play dominoes online for free against Hops the frog. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download. You can also play dominoes online with a friend: send a link and they join from any phone or computer.",
+        "Play dominoes online for free against Hops the turtle. Classic Draw dominoes with a double-six set: match the ends, empty your hand first and race to 100 points, at Easy, Medium or Hard. Prefer no drawing? Switch to Block dominoes. Made for phones, no download. You can also play dominoes online with a friend: send a link and they join from any phone or computer.",
       howTo: [
         "You and Hops each get 7 tiles from a double-six set of 28. The rest go face down in the boneyard.",
         "Whoever holds the highest double (6-6, then 5-5…) puts it down first. If nobody has a double, the heaviest tile starts.",
@@ -774,7 +774,7 @@ const en: GuideSet = {
         "Drag anywhere on the lake to slide the log left and right. On a computer, move the mouse or use the arrow keys.",
         "Lift your finger, click or press Space to launch the pearl. Where it hits the log decides its angle: the middle sends it straight up, the ends send it off to the side.",
         "Break every shell, stone and ice block to clear the level. Shells break in one hit, stones in two and ice in three. Mossy rocks never break, so bounce around them.",
-        "Catch the bubbles that fall from broken bricks: Long log, Three pearls, Slow pearl, Sticky log and Laser frog. Miss one and it sinks into the lake.",
+        "Catch the bubbles that fall from broken bricks: Long log, Three pearls, Slow pearl, Sticky log and Laser turtle. Miss one and it sinks into the lake.",
         "If the pearl falls past the log you lose a life. Clear all five levels of a difficulty, or today's Daily level, before your pearls run out.",
       ],
       tips: [
@@ -789,7 +789,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play Brick Breaker?", "Move the log under the pearl so it bounces back up, and break all the bricks above you. The spot where the pearl lands on the log sets its angle. If it falls into the lake you lose a life."],
         ["How do you aim in Brick Breaker?", "Use the part of the log the pearl lands on. The middle sends it nearly straight up; the further out towards an end, the more it angles to that side, up to about 60 degrees."],
-        ["What do the power-ups do?", "Long log makes the log wider, Three pearls splits your pearl into three, Slow pearl slows it down, Sticky log catches the pearl so you can aim it, and Laser frog sits on the log and zaps the bricks above."],
+        ["What do the power-ups do?", "Long log makes the log wider, Three pearls splits your pearl into three, Slow pearl slows it down, Sticky log catches the pearl so you can aim it, and Laser turtle sits on the log and zaps the bricks above."],
         ["Is Brick Breaker free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
         ["Is there a daily Brick Breaker level?", "Yes. A new Daily level appears every day at midnight. It's the same for every player, so you can compare scores with friends and on the leaderboard."],
         ["Can I play Brick Breaker against a friend?", "Yes. Choose Race, then Play a friend and send the link. You both get the same levels and the same power-ups for two and a half minutes, and the best score when the clock stops wins."],
@@ -908,7 +908,7 @@ const en: GuideSet = {
     },
     pingpong: {
       intro:
-        "Play Ping Pong free online against Hops the frog on a table floating on the lake. Slide your paddle, angle the ball off its edge, swipe to curve it and win the rally as it speeds up. First to 11 wins, by two clear points. Choose Easy, Medium or Hard, play 2 players on one phone or keyboard, or play a friend online in real time.",
+        "Play Ping Pong free online against Hops the turtle on a table floating on the lake. Slide your paddle, angle the ball off its edge, swipe to curve it and win the rally as it speeds up. First to 11 wins, by two clear points. Choose Easy, Medium or Hard, play 2 players on one phone or keyboard, or play a friend online in real time.",
       howTo: [
         "Drag anywhere on the table to slide your paddle. On a computer, move the mouse or use W/S or the arrow keys.",
         "Hit the ball back past Hops' paddle. Where it meets your paddle sets the angle: the middle sends it straight, the edges send it off to the side.",
@@ -936,7 +936,7 @@ const en: GuideSet = {
     },
     mancala: {
       intro:
-        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the frog on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
+        "Play Mancala free online on a carved wooden board floating on the lake. Pick up the pearls from one of your pits and sow them round the board, one per pit. Land the last one in your store to go again, or in an empty pit of yours to capture. Play Hops the turtle on Easy, Medium or Hard, a friend on the same screen or online, or solve the Daily puzzle.",
       howTo: [
         "The board has two rows of six pits with four stones in each, and a store at each end. Your pits are the bottom row and your store is the one on the right.",
         "Tap one of your pits to pick up all its stones. They are sown one at a time into the next pits, moving right along your row, into your store and on along the top row. Your opponent's store is skipped.",
@@ -966,7 +966,7 @@ const en: GuideSet = {
     },
     hearts: {
       intro:
-        "Play Hearts free online against Hops the frog and his pond friends Pip and Shelly. Pass three cards, follow suit and dodge every heart and the Queen of spades: each heart costs 1 point and the Queen costs 13. Take all 26 and you shoot the moon instead. The game ends when someone reaches 100, and the lowest score wins. Choose Easy, Medium or Hard, try the Daily deal, or play Hearts online with 2 to 4 friends.",
+        "Play Hearts free online against Hops the turtle and his pond friends Pip and Shelly. Pass three cards, follow suit and dodge every heart and the Queen of spades: each heart costs 1 point and the Queen costs 13. Take all 26 and you shoot the moon instead. The game ends when someone reaches 100, and the lowest score wins. Choose Easy, Medium or Hard, try the Daily deal, or play Hearts online with 2 to 4 friends.",
       howTo: [
         "Each hand you get 13 cards. Before playing, tap 3 cards to pass and press Pass. You pass left, then right, then across, and every fourth hand nobody passes.",
         "Whoever holds the 2 of clubs leads it to start the first trick. Going round to the left, everyone plays one card.",
@@ -995,7 +995,7 @@ const en: GuideSet = {
     },
     spades: {
       intro:
-        "Play Spades free online as a team with Hops the frog against Pip and Shelly. Bid how many tricks you'll take, follow suit, and trump with spades, which beat every other suit. Make your team's bid for 10 points a trick, dodge too many extra tricks (bags), or bid Nil and take none at all. First team to 500 wins, or 250 in a short game. Choose Easy, Medium or Hard, try the Daily deal, or play Spades online with friends.",
+        "Play Spades free online as a team with Hops the turtle against Pip and Shelly. Bid how many tricks you'll take, follow suit, and trump with spades, which beat every other suit. Make your team's bid for 10 points a trick, dodge too many extra tricks (bags), or bid Nil and take none at all. First team to 500 wins, or 250 in a short game. Choose Easy, Medium or Hard, try the Daily deal, or play Spades online with friends.",
       howTo: [
         "Everyone gets 13 cards. You sit at the bottom and Hops, your partner, sits across from you; Pip and Shelly are the other team.",
         "Bid how many tricks you think you'll win, from 1 to 13, or Nil if you think you can take none. Your bid and Hops' bid add up to your team's contract.",
@@ -1054,7 +1054,7 @@ const en: GuideSet = {
     },
     belote: {
       intro:
-        "Play Belote free online, the classic French card game, with Hops the frog as your partner against Pip and Shelly. Take the turned card's suit as trump or pass, follow suit, trump when you must, and call belote and rebelote with the King and Queen of trumps. The team that takes has to score more than the defenders or goes dedans. First team to 1000 wins (or 500 or 1500). Choose Easy, Medium or Hard, switch on annonces if you like, or play Belote online with friends.",
+        "Play Belote free online, the classic French card game, with Hops the turtle as your partner against Pip and Shelly. Take the turned card's suit as trump or pass, follow suit, trump when you must, and call belote and rebelote with the King and Queen of trumps. The team that takes has to score more than the defenders or goes dedans. First team to 1000 wins (or 500 or 1500). Choose Easy, Medium or Hard, switch on annonces if you like, or play Belote online with friends.",
       howTo: [
         "32 cards, 7 to Ace. You and Hops (across) play against Pip and Shelly. Everyone gets 5 cards and one is turned up.",
         "Take the turned card's suit as trump, or pass. If all pass, a second round lets you name another suit.",
@@ -1084,7 +1084,7 @@ const en: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Play Chinese Checkers free online against Hops the frog and his pond friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
+        "Play Chinese Checkers free online against Hops the turtle and his pond friends, or pass the phone for 2, 3, 4 or 6 players. Hop your ten marbles across the six-pointed star and be the first to fill the triangle on the other side. You can also play Chinese Checkers online with friends: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play against Hops (and his pond friends at a bigger table), or Friends to play on one device. Pick 2, 3, 4 or 6 players and press Start.",
         "On your turn, move one marble: tap it (or drag it), then tap a glowing hole. A small dot is a step, a ring is a jump.",
@@ -1116,7 +1116,7 @@ const en: GuideSet = {
     },
     batak: {
       intro:
-        "Play Batak free online, the favourite Turkish trick-taking card game, against Hops the frog and his pond friends Shelly and Pip. Win the auction, name trumps and take at least as many tricks as you bid, or you go down and lose your bid. Play Auction Batak (İhaleli Batak, every player for themselves) or Partners Batak (Eşli Batak) with Hops, choose Easy, Medium or Hard, try the Daily deal, or play Batak online with up to three friends. If you know Spades or Whist, you'll feel at home.",
+        "Play Batak free online, the favourite Turkish trick-taking card game, against Hops the turtle and his pond friends Shelly and Pip. Win the auction, name trumps and take at least as many tricks as you bid, or you go down and lose your bid. Play Auction Batak (İhaleli Batak, every player for themselves) or Partners Batak (Eşli Batak) with Hops, choose Easy, Medium or Hard, try the Daily deal, or play Batak online with up to three friends. If you know Spades or Whist, you'll feel at home.",
       howTo: [
         "Everyone gets 13 cards. Play goes round to the right (counter-clockwise), as in Turkey, and the player right of the dealer speaks first.",
         "The auction: bid how many tricks you'll take, higher than the last bid, or pass. Bids start at 4 (7 in Partners Batak) and go up to 13. Once you pass you're out; if everyone else passes, the dealer must take it at 4.",
@@ -1148,7 +1148,7 @@ const en: GuideSet = {
     },
     farkle: {
       intro:
-        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the frog and his pond friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
+        "Play Farkle free online, the classic push-your-luck dice game also known as Zilch or 10,000. Roll six dice, set aside the ones that score and decide: roll again for more points, or bank them before a Farkle wipes out your turn. Race Hops the turtle and his pond friends to 10,000, pass the phone for 2 to 4 players, or play Farkle online with friends.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to pass one device around 2 to 4 players. Pick the number of players and press Start.",
         "Press Roll to throw six dice, then tap the dice that score to set them aside: each 1 is 100, each 5 is 50 and three of a kind is the face × 100 (three 1s are 1,000). Tap one die of a triple and all three are picked.",
@@ -1179,7 +1179,7 @@ const en: GuideSet = {
     },
     yatzy: {
       intro:
-        "Play Yatzy free online, the classic five-dice game: roll up to three times a turn, keep the dice you like and fill the 13 boxes of your score sheet, from Ones to Yatzy, five of a kind for 50 points. Beat Hops the frog at Easy, Medium or Hard, pass the phone for 2 to 4 players, play friends online, or try the Daily, where everyone gets the same dice.",
+        "Play Yatzy free online, the classic five-dice game: roll up to three times a turn, keep the dice you like and fill the 13 boxes of your score sheet, from Ones to Yatzy, five of a kind for 50 points. Beat Hops the turtle at Easy, Medium or Hard, pass the phone for 2 to 4 players, play friends online, or try the Daily, where everyone gets the same dice.",
       howTo: [
         "Choose Easy, Medium or Hard to play against 1 to 3 bots, or Friends to pass one device around 2 to 4 players. Pick the number of players, the score sheet (Classic or Scandinavian) and press Start.",
         "Press Roll to throw five dice. Tap any dice you want to keep (they lift and say Keep), then roll the others. You can roll up to three times a turn; the dots on the Roll button show how many rolls are left.",
@@ -1210,7 +1210,7 @@ const en: GuideSet = {
     },
     okey: {
       intro:
-        "Play Okey free online, the Turkish tile game played in every café: 106 tiles and four players. You play with Hops the frog and his pond friends Pip and Shelly. Draw a tile, throw a tile, and be the first to lay all 14 tiles in runs and groups, or in seven pairs. The okey is wild, and the indicator tells you which tile it is. Choose Easy, Medium or Hard, or play Okey online with friends, up to four people at a table.",
+        "Play Okey free online, the Turkish tile game played in every café: 106 tiles and four players. You play with Hops the turtle and his pond friends Pip and Shelly. Draw a tile, throw a tile, and be the first to lay all 14 tiles in runs and groups, or in seven pairs. The okey is wild, and the indicator tells you which tile it is. Choose Easy, Medium or Hard, or play Okey online with friends, up to four people at a table.",
       howTo: [
         "There are 106 tiles: the numbers 1 to 13 in red, yellow, blue and black, two of each, plus two false jokers. After the deal one tile is turned face up as the indicator.",
         "The okey is the tile one higher than the indicator in the same colour (after 13 comes 1). Both okeys are wild and can stand for any tile; the false jokers stand for the okey's own number and colour. The middle of the table shows the okey with a gold rim.",
@@ -1300,7 +1300,7 @@ const en: GuideSet = {
     },
     backgammon: {
       intro:
-        "Play backgammon free online on a wooden board floating on the lake. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the frog on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
+        "Play backgammon free online on a wooden board floating on the lake. Roll the dice, race your 15 checkers around the board, hit your opponent's lone checkers and bear off first. Play a match to 1, 3 or 5 points against Hops the turtle on Easy, Medium or Hard, with or without the doubling cube, or play a friend on the same screen or online.",
       howTo: [
         "You play the green checkers and move them toward your home board at the bottom right, from point 24 down to point 1. Hops plays the wooden checkers the other way round.",
         "To start, each side rolls one die. The higher die moves first and plays both numbers. After that your dice are rolled for you at the start of every turn.",
@@ -1333,7 +1333,7 @@ const en: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Play Dots and Boxes free online against Hops the frog, or pass the phone for 2 to 4 players. Take turns drawing lines between dots, close the fourth side of a box to claim it and go again. Pick a small, medium or large grid, or play Dots and Boxes online with friends: send a link and they join from any phone or computer.",
+        "Play Dots and Boxes free online against Hops the turtle, or pass the phone for 2 to 4 players. Take turns drawing lines between dots, close the fourth side of a box to claim it and go again. Pick a small, medium or large grid, or play Dots and Boxes online with friends: send a link and they join from any phone or computer.",
       howTo: [
         "Choose Easy, Medium or Hard to play Hops (his pond friends join at 3 or 4 players), or Friends to play on one device. Pick a grid of 3×3, 5×5 or 7×7 boxes and press Start.",
         "On your turn, draw one line between two dots next to each other: tap the gap between them, or drag from one dot to the next.",

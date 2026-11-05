@@ -39,7 +39,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "4 in a Row is the classic disc-dropping game that many people know as Connect 4. GameLake lets you play it against Hops the frog, against a friend on the same screen, or against a friend somewhere else at an online table:",
+          text: "4 in a Row is the classic disc-dropping game that many people know as Connect 4. GameLake lets you play it against Hops the turtle, against a friend on the same screen, or against a friend somewhere else at an online table:",
         },
         {
           type: "ol",
@@ -137,7 +137,7 @@ const article: Article = {
     ],
     [
       "Can I play a random person instead?",
-      "Yes. Choose Quick match to play the next person who's looking. If nobody turns up within 20 seconds, Hops the frog plays you instead.",
+      "Yes. Choose Quick match to play the next person who's looking. If nobody turns up within 20 seconds, Hops the turtle plays you instead.",
     ],
     [
       "Who goes first online?",

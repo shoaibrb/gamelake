@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as vitórias-régias verdes e começa, e o sapo Hops joga com as flores de lótus cor-de-rosa.",
+          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as vitórias-régias verdes e começa, e o Hops joga com as flores de lótus cor-de-rosa.",
         },
         {
           type: "diagram",

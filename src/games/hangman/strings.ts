@@ -86,7 +86,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `A ${n}-letter word from “${cat}”. Pick a letter!`,
       startFree: (n) => `A secret word with ${n} letters. Pick a letter!`,
-      hit: [(ch) => `Yes! ${ch} is in there.`, (ch) => `Ribbit! ${ch} fits.`, (ch) => `Nice one, ${ch} it is!`],
+      hit: [(ch) => `Yes! ${ch} is in there.`, (ch) => `${ch} fits.`, (ch) => `Nice one, ${ch} it is!`],
       hitMany: (ch, n) => `${ch} shows up ${n} times!`,
       miss: [(ch) => `No ${ch}. Keep going!`, (ch) => `${ch} isn't there. Try another!`, (ch) => `Hmm, no ${ch} this time.`],
       last: "Careful! One more miss and he's going for a swim!",
@@ -145,7 +145,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `Una palabra de ${n} letras de «${cat}». ¡Elige una letra!`,
       startFree: (n) => `Una palabra secreta de ${n} letras. ¡Elige una letra!`,
-      hit: [(ch) => `¡Sí! La ${ch} está.`, (ch) => `¡Croac! La ${ch} encaja.`, (ch) => `¡Bien, la ${ch}!`],
+      hit: [(ch) => `¡Sí! La ${ch} está.`, (ch) => `La ${ch} encaja.`, (ch) => `¡Bien, la ${ch}!`],
       hitMany: (ch, n) => `¡La ${ch} aparece ${n} veces!`,
       miss: [(ch) => `No hay ${ch}. ¡Sigue!`, (ch) => `La ${ch} no está. ¡Prueba otra!`, (ch) => `Mmm, esta vez no hay ${ch}.`],
       last: "¡Cuidado! Un fallo más y se va al agua.",
@@ -204,7 +204,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `Uma palavra de ${n} letras de “${cat}”. Escolha uma letra!`,
       startFree: (n) => `Uma palavra secreta de ${n} letras. Escolha uma letra!`,
-      hit: [(ch) => `Isso! Tem ${ch}.`, (ch) => `Croac! O ${ch} encaixa.`, (ch) => `Boa, ${ch}!`],
+      hit: [(ch) => `Isso! Tem ${ch}.`, (ch) => `O ${ch} encaixa.`, (ch) => `Boa, ${ch}!`],
       hitMany: (ch, n) => `O ${ch} aparece ${n} vezes!`,
       miss: [(ch) => `Não tem ${ch}. Continue!`, (ch) => `O ${ch} não está. Tente outra!`, (ch) => `Hmm, desta vez não tem ${ch}.`],
       last: "Cuidado! Mais um erro e ele vai para a água!",
@@ -263,7 +263,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `“${cat}” kategorisinden ${n} harfli bir kelime. Bir harf seç!`,
       startFree: (n) => `${n} harfli gizli bir kelime. Bir harf seç!`,
-      hit: [(ch) => `Evet! ${ch} var.`, (ch) => `Vrak! ${ch} tuttu.`, (ch) => `Güzel, ${ch} doğru!`],
+      hit: [(ch) => `Evet! ${ch} var.`, (ch) => `${ch} tuttu.`, (ch) => `Güzel, ${ch} doğru!`],
       hitMany: (ch, n) => `${ch} tam ${n} kez geçiyor!`,
       miss: [(ch) => `${ch} yok. Devam!`, (ch) => `${ch} kelimede yok. Başka bir harf dene!`, (ch) => `Hmm, bu sefer ${ch} yok.`],
       last: "Dikkat! Bir hata daha yaparsan adam suya düşecek!",
@@ -322,7 +322,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `Un mot de ${n} lettres, catégorie « ${cat} ». Choisissez une lettre !`,
       startFree: (n) => `Un mot secret de ${n} lettres. Choisissez une lettre !`,
-      hit: [(ch) => `Oui ! Il y a un ${ch}.`, (ch) => `Croâ ! Le ${ch} y est.`, (ch) => `Bien vu, le ${ch} !`],
+      hit: [(ch) => `Oui ! Il y a un ${ch}.`, (ch) => `Le ${ch} y est.`, (ch) => `Bien vu, le ${ch} !`],
       hitMany: (ch, n) => `Le ${ch} apparaît ${n} fois !`,
       miss: [(ch) => `Pas de ${ch}. Continuez !`, (ch) => `Le ${ch} n'y est pas. Essayez-en une autre !`, (ch) => `Hmm, pas de ${ch} cette fois.`],
       last: "Attention ! Encore une erreur et il fait plouf !",
@@ -381,7 +381,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
     hop: {
       start: (cat, n) => `Ein Wort mit ${n} Buchstaben aus „${cat}“. Wähl einen Buchstaben!`,
       startFree: (n) => `Ein geheimes Wort mit ${n} Buchstaben. Wähl einen Buchstaben!`,
-      hit: [(ch) => `Ja! ${ch} ist drin.`, (ch) => `Quak! ${ch} passt.`, (ch) => `Gut so, ${ch}!`],
+      hit: [(ch) => `Ja! ${ch} ist drin.`, (ch) => `${ch} passt.`, (ch) => `Gut so, ${ch}!`],
       hitMany: (ch, n) => `${ch} kommt ${n}-mal vor!`,
       miss: [(ch) => `Kein ${ch}. Weiter!`, (ch) => `${ch} ist nicht drin. Probier einen anderen!`, (ch) => `Hm, diesmal kein ${ch}.`],
       last: "Vorsicht! Noch ein Fehler und es geht baden!",

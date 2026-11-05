@@ -1998,7 +1998,7 @@ function drawBubble(
     ctx.lineTo(3 * u, -2.6 * u);
     ctx.stroke();
   } else {
-    // laser frog face
+    // laser turtle face
     ctx.fillStyle = "#3E9A3A";
     ctx.beginPath();
     ctx.ellipse(0, 1 * u, 3.6 * u, 2.4 * u, 0, 0, 7);

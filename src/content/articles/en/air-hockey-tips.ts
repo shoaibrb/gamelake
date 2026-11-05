@@ -156,7 +156,7 @@ const article: Article = {
             ],
           ],
           caption:
-            "How Hops the frog plays on each level of GameLake's Air Hockey.",
+            "How Hops the turtle plays on each level of GameLake's Air Hockey.",
         },
         {
           type: "p",

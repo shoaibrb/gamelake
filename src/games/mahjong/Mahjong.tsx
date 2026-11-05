@@ -222,7 +222,7 @@ export function Mahjong({ locale }: { locale: Locale }) {
         daily: mode === "daily" ? todayKey() : null,
       });
       setProfile({ ...p });
-      say("win", "Ribbit! 🀄🎉");
+      say("win", "🀄🎉");
       setTimeout(() => {
         sfx.win();
         haptic([20, 40, 20, 40, 60]);

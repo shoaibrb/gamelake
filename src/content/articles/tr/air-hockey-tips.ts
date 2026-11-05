@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Kurbağa Hops, GameLake'in Air Hockey oyununda her seviyede nasıl oynar.",
+            "Kaplumbağa Hops, GameLake'in Air Hockey oyununda her seviyede nasıl oynar.",
         },
         {
           type: "p",

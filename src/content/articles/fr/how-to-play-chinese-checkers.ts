@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Jouez aux [dames chinoises](/fr/jeux/dames-chinoises/) contre Hops la grenouille en **Facile, Moyen ou Difficile**, avec ses amis de la mare aux tables plus grandes.",
+            "Jouez aux [dames chinoises](/fr/jeux/dames-chinoises/) contre Hops la tortue en **Facile, Moyen ou Difficile**, avec ses amis de la mare aux tables plus grandes.",
             "Choisissez **Entre amis** pour vous passer un seul appareil, ou **En ligne** et envoyez un lien : 2, 3, 4 ou 6 joueurs.",
             "Touchez une bille (ou faites-la glisser), puis un trou qui brille : un petit point est un pas, un anneau est un saut.",
             "Bloqué ? **Apprends-moi** vous montre un bon coup et vous dit pourquoi.",

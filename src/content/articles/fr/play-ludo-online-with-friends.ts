@@ -12,7 +12,7 @@ const article: TranslatedArticle = {
   published: "2026-11-04",
   updated: "2026-11-04",
   answer:
-    "Pour jouer aux petits chevaux en ligne avec des amis, ouvrez le jeu des [petits chevaux](/fr/jeux/petits-chevaux/) sur GameLake, touchez **En ligne**, choisissez **Jouer avec un ami**, indiquez **2, 3 ou 4 joueurs** et envoyez le même lien à tout le monde. La partie commence quand toutes les places sont prises, ou touchez **Commencer avec Hops** : Hops la grenouille prendra les places libres. C'est gratuit, ça tourne dans le navigateur sur n'importe quel téléphone ou ordinateur, et personne n'a besoin de télécharger une appli ni de créer un compte.",
+    "Pour jouer aux petits chevaux en ligne avec des amis, ouvrez le jeu des [petits chevaux](/fr/jeux/petits-chevaux/) sur GameLake, touchez **En ligne**, choisissez **Jouer avec un ami**, indiquez **2, 3 ou 4 joueurs** et envoyez le même lien à tout le monde. La partie commence quand toutes les places sont prises, ou touchez **Commencer avec Hops** : Hops la tortue prendra les places libres. C'est gratuit, ça tourne dans le navigateur sur n'importe quel téléphone ou ordinateur, et personne n'a besoin de télécharger une appli ni de créer un compte.",
   sections: [
     {
       heading: "Lancer une partie entre amis",

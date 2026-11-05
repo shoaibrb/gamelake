@@ -92,7 +92,7 @@ const article: TranslatedArticle = {
           items: [
             "Zerbrich die **harten Steine** (Steine und Eis) möglichst während einer Combo: Ein Eisblock bringt 40 Punkte, mit ×5 werden daraus 200.",
             "**Drei Perlen** ist eine Combo-Maschine. Mehrere Perlen zerbrechen Steine, während die Combo steigt, und sie wird erst zurückgesetzt, wenn eine davon den Stamm berührt.",
-            "Auch die Schüsse des **Laserfroschs** zählen: Jeder Stein, den er zerbricht, erhöht die Combo.",
+            "Auch die Schüsse der **Laserschildkröte** zählen: Jeder Stein, den er zerbricht, erhöht die Combo.",
           ],
         },
       ],
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
               "Fangen, dorthin schieben, wo du willst, dann den Finger heben und die Perle genau dorthin schicken, wohin du zielst.",
             ],
             [
-              "Laserfrosch",
+              "Laserschildkröte",
               "Stell den Stamm unter eine Spalte aus Steinen oder Eis und lass die Schüsse sich durcharbeiten.",
             ],
           ],

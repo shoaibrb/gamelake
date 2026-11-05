@@ -79,9 +79,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "Splash! Nice shot!",
         "Hey, that one was quick!",
-        "Ribbit… you got me!",
+        "You got me!",
       ],
-      hopScores: ["Goal for Hops!", "Hehe, right past you!", "Ribbit! Got one!"],
+      hopScores: ["Goal for Hops!", "Hehe, right past you!", "Got one!"],
       bigShot: ["Whoa, what a smash!", "That pearl is flying!"],
       save: ["Saved it!", "Not this time!"],
       matchPoint: "Match point for you!",
@@ -140,12 +140,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "¡Splash! ¡Buen tiro!",
         "¡Oye, qué rápido!",
-        "Croac… ¡me pillaste!",
+        "¡Me pillaste!",
       ],
       hopScores: [
         "¡Gol de Hops!",
         "¡Jeje, te pasó por al lado!",
-        "¡Croac! ¡Uno para mí!",
+        "¡Uno para mí!",
       ],
       bigShot: ["¡Uau, qué cañonazo!", "¡Esa perla vuela!"],
       save: ["¡Parada!", "¡Esta vez no!"],
@@ -205,9 +205,9 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "Splash! Belo chute!",
         "Ei, essa foi rápida!",
-        "Croac… você me pegou!",
+        "Você me pegou!",
       ],
-      hopScores: ["Gol do Hops!", "Hehe, passou direto!", "Croac! Marquei!"],
+      hopScores: ["Gol do Hops!", "Hehe, passou direto!", "Marquei!"],
       bigShot: ["Uau, que pancada!", "Essa pérola está voando!"],
       save: ["Defendi!", "Dessa vez não!"],
       matchPoint: "Match point para você!",
@@ -266,12 +266,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "Şap! Güzel vuruş!",
         "Hey, çok hızlıydı!",
-        "Vrak… yakaladın beni!",
+        "Yakaladın beni!",
       ],
       hopScores: [
         "Hops'tan gol!",
         "Hehe, yanından geçti!",
-        "Vrak! Bir tane benden!",
+        "Bir tane benden!",
       ],
       bigShot: ["Vay, ne vuruş!", "O inci uçuyor!"],
       save: ["Kurtardım!", "Bu sefer olmaz!"],
@@ -329,12 +329,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "Plouf ! Joli tir !",
         "Eh, celui-là était rapide !",
-        "Croâ… vous m'avez eu !",
+        "Vous m'avez eu !",
       ],
       hopScores: [
         "But pour Hops !",
         "Hihi, juste à côté de vous !",
-        "Croâ ! Un pour moi !",
+        "Un pour moi !",
       ],
       bigShot: ["Waouh, quelle frappe !", "Cette perle vole !"],
       save: ["Arrêté !", "Pas cette fois !"],
@@ -394,12 +394,12 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
       youScore: [
         "Platsch! Schöner Schuss!",
         "Hey, der war schnell!",
-        "Quak… erwischt!",
+        "Erwischt!",
       ],
       hopScores: [
         "Tor für Hops!",
         "Hehe, knapp vorbei an dir!",
-        "Quak! Einer für mich!",
+        "Einer für mich!",
       ],
       bigShot: ["Wow, was für ein Schuss!", "Die Perle fliegt ja!"],
       save: ["Gehalten!", "Diesmal nicht!"],

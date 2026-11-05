@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oynamaya hazır mısın? [GameLake'te Belote](/tr/oyunlar/belote/) seni kurbağa Hops'la ortak yapar; **Öğret** de almalı mısın, hangi kartı oynamalısın, söyler.",
+          text: "Oynamaya hazır mısın? [GameLake'te Belote](/tr/oyunlar/belote/) seni kaplumbağa Hops'la ortak yapar; **Öğret** de almalı mısın, hangi kartı oynamalısın, söyler.",
         },
       ],
     },

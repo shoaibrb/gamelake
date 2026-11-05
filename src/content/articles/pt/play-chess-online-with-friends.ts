@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o sapo Hops senta no lugar e responde sozinho às propostas de empate. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
+          text: "Nenhum amigo livre agora? A **Partida rápida** junta você com a próxima pessoa que estiver procurando uma partida de xadrez. Se ninguém aparecer em **20 segundos**, o Hops senta no lugar e responde sozinho às propostas de empate. As vitórias contra pessoas de verdade entram na aba **Online** do ranking, embaixo do tabuleiro.",
         },
         {
           type: "tip",

@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Mettez-vous d'accord sur les variantes avant de commencer. Ensuite, mettez les règles en pratique avec notre [guide de stratégie du Farkle](/fr/guides/strategie-farkle/), ou [jouez au Farkle](/fr/jeux/farkle/) contre Hops la grenouille.",
+          text: "Mettez-vous d'accord sur les variantes avant de commencer. Ensuite, mettez les règles en pratique avec notre [guide de stratégie du Farkle](/fr/guides/strategie-farkle/), ou [jouez au Farkle](/fr/jeux/farkle/) contre Hops la tortue.",
         },
       ],
     },

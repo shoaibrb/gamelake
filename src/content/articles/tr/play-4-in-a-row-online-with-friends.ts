@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "4 Taş, birçok kişinin Connect 4 olarak da bildiği klasik pul bırakma oyunudur. GameLake'te kurbağa Hops'a karşı, aynı ekranda bir arkadaşına karşı ya da başka bir yerdeki arkadaşınla online bir masada oynayabilirsin:",
+          text: "4 Taş, birçok kişinin Connect 4 olarak da bildiği klasik pul bırakma oyunudur. GameLake'te kaplumbağa Hops'a karşı, aynı ekranda bir arkadaşına karşı ya da başka bir yerdeki arkadaşınla online bir masada oynayabilirsin:",
         },
         {
           type: "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Tanımadığım biriyle de oynayabilir miyim?",
-      "Evet. Hızlı eşleşme'yi seçersen oyun arayan bir sonraki kişiyle oynarsın. 20 saniye içinde kimse gelmezse kurbağa Hops rakibin olur.",
+      "Evet. Hızlı eşleşme'yi seçersen oyun arayan bir sonraki kişiyle oynarsın. 20 saniye içinde kimse gelmezse kaplumbağa Hops rakibin olur.",
     ],
     [
       "Online oyunda ilk kim başlar?",

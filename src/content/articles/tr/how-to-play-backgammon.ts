@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oynamaya hazır mısın? [GameLake'te Tavla](/tr/oyunlar/tavla/) ile Hops kurbağaya karşı üç seviyede oynayabilir, telefonu bir arkadaşınla paylaşabilir ya da zarları sunucunun attığı online oyunlar oynayabilirsin. **Öğret** bir hamle önerir ve nedenini açıklar. Ardından [tavla taktikleri](/tr/rehberler/tavla-taktikleri/) rehberimize göz at.",
+          text: "Oynamaya hazır mısın? [GameLake'te Tavla](/tr/oyunlar/tavla/) ile Hops kaplumbağaya karşı üç seviyede oynayabilir, telefonu bir arkadaşınla paylaşabilir ya da zarları sunucunun attığı online oyunlar oynayabilirsin. **Öğret** bir hamle önerir ve nedenini açıklar. Ardından [tavla taktikleri](/tr/rehberler/tavla-taktikleri/) rehberimize göz at.",
         },
       ],
     },

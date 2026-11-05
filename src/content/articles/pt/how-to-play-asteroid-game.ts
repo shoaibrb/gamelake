@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). O sapo Hops pilota uma nave de vitória-régia por um céu estrelado, as rochas são pedaços simpáticos em lilás, cinza e areia, e os discos voadores têm carinhas sorridentes. As regras são as do fliperama clássico.",
+          text: "No GameLake o jogo se chama [Rochas Espaciais](/pt/jogos/jogo-de-nave/). O Hops pilota uma nave de vitória-régia por um céu estrelado, as rochas são pedaços simpáticos em lilás, cinza e areia, e os discos voadores têm carinhas sorridentes. As regras são as do fliperama clássico.",
         },
       ],
     },

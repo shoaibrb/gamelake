@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Zum Lernen brauchst du gar kein Brett: [Vier in einer Reihe auf GameLake](/de/spiele/vier-in-einer-reihe/) nutzt dasselbe 7×6-Gitter, mit grünen Steinen für dich und orangen für Hops, den Frosch, oder einen Freund.",
+          text: "Zum Lernen brauchst du gar kein Brett: [Vier in einer Reihe auf GameLake](/de/spiele/vier-in-einer-reihe/) nutzt dasselbe 7×6-Gitter, mit grünen Steinen für dich und orangen für Hops, die Schildkröte, oder einen Freund.",
         },
       ],
     },
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tippe (oder klicke) auf eine Spalte, um deinen grünen Stein einzuwerfen. Spiel gegen **Hops, den Frosch**, auf Leicht, Mittel oder Schwer: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, Schwer ist also eine echte Prüfung. Wähle **2 Spieler**, um am selben Handy oder Computer gegen einen Freund zu spielen und das Gerät nach jedem Zug weiterzugeben. Es ist kostenlos, läuft im Browser und braucht keinen Download.",
+          text: "Tippe (oder klicke) auf eine Spalte, um deinen grünen Stein einzuwerfen. Spiel gegen **Hops, die Schildkröte**, auf Leicht, Mittel oder Schwer: Auf Leicht schaut er ein paar Züge voraus, auf Mittel vier und auf Schwer sechs, Schwer ist also eine echte Prüfung. Wähle **2 Spieler**, um am selben Handy oder Computer gegen einen Freund zu spielen und das Gerät nach jedem Zug weiterzugeben. Es ist kostenlos, läuft im Browser und braucht keinen Download.",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann man Vier in einer Reihe allein spielen?",
-      "Ja. Auf GameLake spielst du gegen Hops, den Frosch, auf Leicht, Mittel oder Schwer, oder du wählst 2 Spieler für eine Partie mit einem Freund an einem Gerät.",
+      "Ja. Auf GameLake spielst du gegen Hops, die Schildkröte, auf Leicht, Mittel oder Schwer, oder du wählst 2 Spieler für eine Partie mit einem Freund an einem Gerät.",
     ],
   ],
   related: [

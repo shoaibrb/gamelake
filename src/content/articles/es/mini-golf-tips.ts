@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el [Minigolf](/es/juegos/minigolf/) de GameLake, pulsa **Enséñame** y Hops, la rana, prueba cientos de golpes con la física real del juego, se queda con los que siguen funcionando aunque te tiemble un poco la mano y dibuja en el campo la mejor línea y la mejor fuerza. También te dice por qué: «Rebota en la pared de la izquierda, para que vuelva rodando hacia el hoyo. Esa línea pasa junto al tronco». Toca **Golpear** para jugarlo (en los hoyos con troncos o molinos, Hops espera al momento que había calculado) y mira qué pasa; luego prueba el siguiente tú solo. Una ronda con Enséñame cuenta como práctica, así que no entra en tu récord ni en la clasificación.",
+          text: "En el [Minigolf](/es/juegos/minigolf/) de GameLake, pulsa **Enséñame** y Hops, la tortuga, prueba cientos de golpes con la física real del juego, se queda con los que siguen funcionando aunque te tiemble un poco la mano y dibuja en el campo la mejor línea y la mejor fuerza. También te dice por qué: «Rebota en la pared de la izquierda, para que vuelva rodando hacia el hoyo. Esa línea pasa junto al tronco». Toca **Golpear** para jugarlo (en los hoyos con troncos o molinos, Hops espera al momento que había calculado) y mira qué pasa; luego prueba el siguiente tú solo. Una ronda con Enséñame cuenta como práctica, así que no entra en tu récord ni en la clasificación.",
         },
         {
           type: "p",

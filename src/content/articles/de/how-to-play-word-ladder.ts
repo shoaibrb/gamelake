@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Frosch Hops schaut bei jedem Schritt zu. Er jubelt, wenn ein Wort dich **näher** ans Ziel bringt, nennt es einen **Schritt zur Seite**, wenn es ein echtes Wort ist, das dich nicht näher bringt, und warnt dich, wenn ein Schritt dich **weiter weg** führt. Diese Kommentare sind auf langen Leitern ein guter Kompass.",
+          text: "Schildkröte Hops schaut bei jedem Schritt zu. Er jubelt, wenn ein Wort dich **näher** ans Ziel bringt, nennt es einen **Schritt zur Seite**, wenn es ein echtes Wort ist, das dich nicht näher bringt, und warnt dich, wenn ein Schritt dich **weiter weg** führt. Diese Kommentare sind auf langen Leitern ein guter Kompass.",
         },
       ],
     },

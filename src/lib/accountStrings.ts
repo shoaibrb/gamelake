@@ -424,7 +424,8 @@ export const accountStrings: Record<Locale, AccountStrings> = {
 };
 
 export const hatEmoji: Record<string, string> = {
-  none: "🐸",
+  /** "none" has no emoji: show the round Hops badge (HopsBadge) instead. */
+  none: "",
   party: "🎉",
   shades: "😎",
   crown: "👑",

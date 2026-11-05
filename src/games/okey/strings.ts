@@ -3,7 +3,7 @@ import type { Finish } from "./engine";
 
 export type OkeyStrings = {
   help: string;
-  /** By seat round the table: you (bottom), Hops (right), Pip the duck (top), Shelly the turtle (left). */
+  /** By seat round the table: you (bottom), Hops (right), Pip the duck (top), Shelly the snail (left). */
   names: [string, string, string, string];
   colors: [string, string, string, string];
   /** "red 7" */

@@ -43,7 +43,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     mustJump:
       "You have to jump! In checkers a capture is a must, so one of the glowing pieces has to take.",
     ouch: (n) => (n >= 3 ? "A triple jump?! Ouch!" : "A double jump! Ouch!"),
-    combo: (n) => (n >= 3 ? "Triple jump! Ribbit!" : "Double jump! Hehe!"),
+    combo: (n) => (n >= 3 ? "Triple jump!" : "Double jump! Hehe!"),
     crownYou: "Uh oh, you got a king! It can move backward now.",
     crownHop: "Crown me! Now I can hop both ways.",
     crowned: "Crowned! A king moves both ways.",
@@ -100,7 +100,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       "¡Tienes que comer! En las damas capturar es obligatorio, así que una de las fichas brillantes debe saltar.",
     ouch: (n) =>
       n >= 3 ? "¡¿Un salto triple?! ¡Ay!" : "¡Un salto doble! ¡Ay!",
-    combo: (n) => (n >= 3 ? "¡Salto triple! ¡Croac!" : "¡Salto doble! ¡Jeje!"),
+    combo: (n) => (n >= 3 ? "¡Salto triple!" : "¡Salto doble! ¡Jeje!"),
     crownYou: "¡Uy, ya tienes una dama! Ahora puede ir hacia atrás.",
     crownHop: "¡Coróname! Ahora salto en las dos direcciones.",
     crowned: "¡Coronada! Una dama se mueve en ambas direcciones.",
@@ -156,7 +156,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     mustJump:
       "Você tem que capturar! Nas damas a captura é obrigatória, então uma das peças brilhantes precisa comer.",
     ouch: (n) => (n >= 3 ? "Captura tripla?! Ai!" : "Captura dupla! Ai!"),
-    combo: (n) => (n >= 3 ? "Captura tripla! Croac!" : "Captura dupla! Hehe!"),
+    combo: (n) => (n >= 3 ? "Captura tripla!" : "Captura dupla! Hehe!"),
     crownYou: "Opa, você fez uma dama! Agora ela anda para trás também.",
     crownHop: "Virei dama! Agora pulo para os dois lados.",
     crowned: "Virou dama! A dama anda para os dois lados.",
@@ -212,7 +212,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
     mustJump:
       "Taş almak zorundasın! Damada almak zorunludur, bu yüzden parlayan taşlardan biri almalı.",
     ouch: (n) => (n >= 3 ? "Üçlü atlama mı?! Ah!" : "Çifte atlama! Ah!"),
-    combo: (n) => (n >= 3 ? "Üçlü atlama! Vrak!" : "Çifte atlama! Hehe!"),
+    combo: (n) => (n >= 3 ? "Üçlü atlama!" : "Çifte atlama! Hehe!"),
     crownYou: "Eyvah, dama çıkardın! Artık geri de gidebilir.",
     crownHop: "Dama oldum! Artık iki yöne de zıplarım.",
     crowned: "Dama oldu! Dama iki yöne de gider.",
@@ -264,7 +264,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       "Vous devez prendre ! Aux dames la prise est obligatoire, donc une des pièces lumineuses doit sauter.",
     ouch: (n) =>
       n >= 3 ? "Une rafle triple ?! Aïe !" : "Une prise double ! Aïe !",
-    combo: (n) => (n >= 3 ? "Rafle triple ! Croâ !" : "Prise double ! Hihi !"),
+    combo: (n) => (n >= 3 ? "Rafle triple !" : "Prise double ! Hihi !"),
     crownYou: "Oh oh, vous avez une dame ! Elle peut reculer maintenant.",
     crownHop: "Je suis dame ! Je saute dans les deux sens.",
     crowned: "Dame ! Elle se déplace dans les deux sens.",
@@ -320,7 +320,7 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
       "Du musst schlagen! Bei Dame ist Schlagen Pflicht, also muss einer der leuchtenden Steine springen.",
     ouch: (n) =>
       n >= 3 ? "Ein Dreifachsprung?! Autsch!" : "Ein Doppelsprung! Autsch!",
-    combo: (n) => (n >= 3 ? "Dreifachsprung! Quak!" : "Doppelsprung! Hehe!"),
+    combo: (n) => (n >= 3 ? "Dreifachsprung!" : "Doppelsprung! Hehe!"),
     crownYou: "Oh oh, du hast eine Dame! Die kann jetzt auch rückwärts.",
     crownHop: "Ich bin Dame! Jetzt hüpfe ich in beide Richtungen.",
     crowned: "Dame! Sie zieht in beide Richtungen.",

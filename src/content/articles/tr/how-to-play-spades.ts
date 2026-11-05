@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Amaç, takımının kaç el alacağını doğru tahmin edip o elleri almaktır. Az söz vermek puan kaçırtır ve ceza biriktirir; fazla söz vermek puan kaybettirir. Bütün bu kuralları, kurbağa Hops'un Pip ve Shelly'ye karşı eşin olduğu [GameLake'te Spades](/tr/oyunlar/spades/) oyununda deneyebilirsin.",
+          text: "Amaç, takımının kaç el alacağını doğru tahmin edip o elleri almaktır. Az söz vermek puan kaçırtır ve ceza biriktirir; fazla söz vermek puan kaybettirir. Bütün bu kuralları, kaplumbağa Hops'un Pip ve Shelly'ye karşı eşin olduğu [GameLake'te Spades](/tr/oyunlar/spades/) oyununda deneyebilirsin.",
         },
         {
           type: "diagram",

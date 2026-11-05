@@ -12,7 +12,7 @@ export type FarkleStrings = {
   /** The "get on the board" rule switch. */
   entryRule: string;
   entryHint: string;
-  /** You, then Hops' pond friends: Hops, Pip the duck, Shelly the turtle. */
+  /** You, then Hops' pond friends: Hops, Pip the duck, Shelly the snail. */
   names: [string, string, string, string];
   player: (n: number) => string;
   turnOf: (name: string) => string;

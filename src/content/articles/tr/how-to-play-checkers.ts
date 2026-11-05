@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen yeşil nilüferlerle, kurbağa Hops ise koyu ahşap taşlarla oynar ve taşlar su karelerinde durur.",
+          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen yeşil nilüferlerle, kaplumbağa Hops ise koyu ahşap taşlarla oynar ve taşlar su karelerinde durur.",
         },
         {
           type: "p",

@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Okey auf GameLake](/de/spiele/okey/) setzt dich mit Hops dem Frosch und seinen Teichfreunden Pip und Shelly an einen Tisch, in drei Stufen. Tippe auf **Reihen**, **Gruppen** oder **Paare**, um deine Steinbank zu sortieren, zieh Steine an ihren Platz und drück auf **Zeig's mir**, damit Hops dir den Stein zum Nehmen oder Abwerfen zeigt. Du kannst auch bis zu drei Freunde online einladen. Unser [Okey-Strategie-Ratgeber](/de/ratgeber/okey-strategie/) zeigt, wie du mehr Runden gewinnst.",
+          text: "[Okey auf GameLake](/de/spiele/okey/) setzt dich mit Hops, der Schildkröte, und seinen Teichfreunden Pip und Shelly an einen Tisch, in drei Stufen. Tippe auf **Reihen**, **Gruppen** oder **Paare**, um deine Steinbank zu sortieren, zieh Steine an ihren Platz und drück auf **Zeig's mir**, damit Hops dir den Stein zum Nehmen oder Abwerfen zeigt. Du kannst auch bis zu drei Freunde online einladen. Unser [Okey-Strategie-Ratgeber](/de/ratgeber/okey-strategie/) zeigt, wie du mehr Runden gewinnst.",
         },
       ],
     },

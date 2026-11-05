@@ -91,7 +91,7 @@ const article: Article = {
           items: [
             "Break the **tough bricks** (stones and ice) during a combo when you can: an ice block is worth 40 points, so ×5 makes it 200.",
             "**Three pearls** is a combo machine. Several pearls break bricks while the combo climbs, and the combo only resets when one of them touches the log.",
-            "The **Laser frog** zaps count too: every brick it breaks adds to the combo.",
+            "The **Laser turtle** zaps count too: every brick it breaks adds to the combo.",
           ],
         },
       ],
@@ -124,7 +124,7 @@ const article: Article = {
               "Catch, slide to where you want, then lift your finger to send the pearl exactly where you aim.",
             ],
             [
-              "Laser frog",
+              "Laser turtle",
               "Park the log under a column of stones or ice and let the zaps chew through it.",
             ],
           ],

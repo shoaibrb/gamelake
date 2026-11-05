@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Alle Regeln unten kannst du in [Batak auf GameLake](/de/spiele/batak/) ausprobieren, gegen Hops den Frosch und seine Teichfreunde Shelly und Pip.",
+          text: "Alle Regeln unten kannst du in [Batak auf GameLake](/de/spiele/batak/) ausprobieren, gegen Hops, die Schildkröte, und seine Teichfreunde Shelly und Pip.",
         },
       ],
     },

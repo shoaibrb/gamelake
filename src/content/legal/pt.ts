@@ -16,7 +16,7 @@ const pt: LegalSet = {
       {
         heading: "Conheça o Hops",
         body: [
-          "O Hops é o sapo que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e coleciona chapéus conforme você sobe de nível.",
+          "O Hops é a tartaruga que mora no lago. Ele torce por você, fica suando quando você está perto de um baiacu, joga contra você nos jogos de tabuleiro e coleciona chapéus conforme você sobe de nível.",
         ],
       },
       {

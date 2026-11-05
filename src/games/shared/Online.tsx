@@ -8,6 +8,7 @@ import { fmtTime, onlineStrings } from "./onlineStrings";
 import { cleanCode, metaOf, showCode, validCode, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
+import { HopsBadge } from "@/components/HopsBadge";
 
 /** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
 export const ONLINE_CLOSE_EVENT = "gl-online-close";
@@ -247,7 +248,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
             </p>
             {big && isHost && seated >= 2 && (
               <button type="button" className={o.choice} onClick={table.start}>
-                <span className={o.choiceIcon} aria-hidden="true">🐸</span>
+                <span className={o.choiceIcon} aria-hidden="true"><HopsBadge size={22} /></span>
                 <span>
                   <b>{t.startNow}</b>
                 </span>
@@ -309,7 +310,7 @@ export function OnlineBar({
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
           <b>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
-          <small>{p?.bot ? "🐸" : `Lv ${p?.level ?? 1}`}</small>
+          <small>{p?.bot ? <HopsBadge size={14} /> : `Lv ${p?.level ?? 1}`}</small>
         </span>
         {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         {two && !right && null}

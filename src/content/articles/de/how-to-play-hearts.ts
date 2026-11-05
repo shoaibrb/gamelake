@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Anders als bei den meisten Kartenspielen willst du keine Stiche gewinnen. Du willst die vermeiden, in denen Strafkarten liegen: die 13 Herzkarten und die Pik-Dame. Punkte sind schlecht, der niedrigste Stand gewinnt. Alle Regeln kannst du bei [Hearts auf GameLake](/de/spiele/hearts-spielen/) ausprobieren, wo du gegen Hops den Frosch und seine Teichfreunde Pip und Shelly spielst.",
+          text: "Anders als bei den meisten Kartenspielen willst du keine Stiche gewinnen. Du willst die vermeiden, in denen Strafkarten liegen: die 13 Herzkarten und die Pik-Dame. Punkte sind schlecht, der niedrigste Stand gewinnt. Alle Regeln kannst du bei [Hearts auf GameLake](/de/spiele/hearts-spielen/) ausprobieren, wo du gegen Hops, die Schildkröte, und seine Teichfreunde Pip und Shelly spielst.",
         },
       ],
     },

@@ -36,6 +36,7 @@ import { DailyReminder } from "./DailyReminder";
 import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
 import s from "./account.module.css";
+import { HopsBadge } from "@/components/HopsBadge";
 
 export function MyGames({ locale }: { locale: Locale }) {
   const t = accountStrings[locale];
@@ -183,7 +184,7 @@ export function MyGames({ locale }: { locale: Locale }) {
                     onClick={() => pickHat(h)}
                     aria-label={h}
                   >
-                    {hatEmoji[h]}
+                    {hatEmoji[h] || <HopsBadge size={24} />}
                   </button>
                 ))}
               </div>

@@ -180,7 +180,7 @@ export const sfx = {
 
 /* ---------------- Ambient lake music ----------------
  * A slow, warm pad cycling through four chords, with a sparse pentatonic
- * music-box melody on top and the odd low "frog" note. Generated live, so it
+ * music-box melody on top and the odd low note. Generated live, so it
  * never repeats exactly and costs nothing to download.
  */
 let musicGain: GainNode | null = null;
@@ -235,7 +235,7 @@ function scheduleBar() {
     osc.start(when);
     osc.stop(when + 1.5);
   }
-  // an occasional low frog croak
+  // an occasional low, slow note
   if (Math.random() < 0.35) {
     const when = t + Math.random() * BAR;
     const osc = a.createOscillator();

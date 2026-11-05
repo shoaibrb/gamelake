@@ -109,7 +109,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Find the word in the letters, then slide your finger across it, or tap its first letter and then its last.",
         "When you find a word, it lights up and is crossed off the list. Find them all to win!",
         "6 × 6 hides 4 words that only run across, from left to right. 8 × 8 hides 6 words that run across and down.",
-        "Stuck? Tap Teach me and Hops the frog shows where a word starts.",
+        "Stuck? Tap Teach me and Hops the turtle shows where a word starts.",
       ],
       tips: [
         "Start with the 6 × 6 grid, then try 8 × 8 when it feels easy.",
@@ -227,7 +227,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Busca la palabra entre las letras y desliza el dedo por encima, o toca su primera letra y luego la última.",
         "Cuando encuentras una palabra, se ilumina y se tacha de la lista. ¡Encuéntralas todas para ganar!",
         "En 6 × 6 hay 4 palabras escondidas que solo van en horizontal, de izquierda a derecha. En 8 × 8 hay 6 palabras en horizontal y en vertical.",
-        "¿Te atascas? Toca Enséñame y Hops, la rana, te enseña dónde empieza una palabra.",
+        "¿Te atascas? Toca Enséñame y Hops, la tortuga, te enseña dónde empieza una palabra.",
       ],
       tips: [
         "Empieza por el tablero de 6 × 6 y pasa al de 8 × 8 cuando te resulte fácil.",
@@ -345,7 +345,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Ache a palavra no meio das letras e deslize o dedo por cima dela, ou toque na primeira letra e depois na última.",
         "Quando você acha uma palavra, ela se ilumina e é riscada da lista. Encontre todas para vencer!",
         "No 6 × 6 há 4 palavras escondidas que só vão na horizontal, da esquerda para a direita. No 8 × 8 há 6 palavras na horizontal e na vertical.",
-        "Travou? Toque em Me ensina e o sapo Hops mostra onde uma palavra começa.",
+        "Travou? Toque em Me ensina e o Hops mostra onde uma palavra começa.",
       ],
       tips: [
         "Comece pela grade de 6 × 6 e passe para a de 8 × 8 quando ficar fácil.",
@@ -463,7 +463,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Kelimeyi harflerin arasında bul, sonra parmağını üstünden kaydır ya da ilk harfine, sonra son harfine dokun.",
         "Bir kelimeyi bulunca parlar ve listeden çizilir. Hepsini bul, kazan!",
         "6 × 6'da yalnızca yatay, soldan sağa giden 4 kelime saklı. 8 × 8'de yatay ve dikey 6 kelime var.",
-        "Takıldın mı? Öğret'e dokun, kurbağa Hops bir kelimenin nerede başladığını göstersin.",
+        "Takıldın mı? Öğret'e dokun, kaplumbağa Hops bir kelimenin nerede başladığını göstersin.",
       ],
       tips: [
         "6 × 6 tabloyla başla, kolay gelince 8 × 8'e geç.",
@@ -581,7 +581,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Trouve le mot dans les lettres, puis fais glisser ton doigt dessus, ou touche sa première lettre puis la dernière.",
         "Quand tu trouves un mot, il s'allume et se barre dans la liste. Trouve-les tous pour gagner !",
         "En 6 × 6, 4 mots sont cachés, seulement à l'horizontale, de gauche à droite. En 8 × 8, 6 mots vont à l'horizontale et à la verticale.",
-        "Bloqué ? Touche Apprends-moi et Hops la grenouille te montre où commence un mot.",
+        "Bloqué ? Touche Apprends-moi et Hops la tortue te montre où commence un mot.",
       ],
       tips: [
         "Commence par la grille de 6 × 6, puis passe au 8 × 8 quand ça devient facile.",
@@ -699,7 +699,7 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
         "Finde das Wort zwischen den Buchstaben und fahr mit dem Finger darüber, oder tippe erst den ersten und dann den letzten Buchstaben an.",
         "Hast du ein Wort gefunden, leuchtet es auf und wird in der Liste durchgestrichen. Finde alle, dann hast du gewonnen!",
         "Bei 6 × 6 sind 4 Wörter versteckt, die nur waagerecht von links nach rechts laufen. Bei 8 × 8 sind es 6 Wörter, waagerecht und senkrecht.",
-        "Kommst du nicht weiter? Tippe auf Zeig's mir, und Hops, der Frosch, zeigt dir, wo ein Wort anfängt.",
+        "Kommst du nicht weiter? Tippe auf Zeig's mir, und Hops, die Schildkröte, zeigt dir, wo ein Wort anfängt.",
       ],
       tips: [
         "Fang mit dem 6 × 6-Gitter an und nimm das 8 × 8-Gitter, wenn es dir leicht fällt.",

@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Schiffe versenken ist der Klassiker, bei dem man Feld für Feld die Flotte des anderen sucht. Auf GameLake spielst du gegen Hops, den Frosch, oder an einem Online-Tisch gegen einen echten Menschen. So startest du eine Partie mit jemandem, den du kennst:",
+          text: "Schiffe versenken ist der Klassiker, bei dem man Feld für Feld die Flotte des anderen sucht. Auf GameLake spielst du gegen Hops, die Schildkröte, oder an einem Online-Tisch gegen einen echten Menschen. So startest du eine Partie mit jemandem, den du kennst:",
         },
         {
           type: "ol",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was passiert, wenn niemand kommt?",
-      "Der Tisch für einen Freund bleibt bis zu einer Stunde offen. Beim Schnellen Spiel setzt sich Hops, der Frosch, hin, wenn in 20 Sekunden niemand kommt.",
+      "Der Tisch für einen Freund bleibt bis zu einer Stunde offen. Beim Schnellen Spiel setzt sich Hops, die Schildkröte, hin, wenn in 20 Sekunden niemand kommt.",
     ],
     [
       "Können wir danach noch eine Runde spielen?",

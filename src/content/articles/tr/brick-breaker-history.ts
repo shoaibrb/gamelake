@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
             [
               "Düşen güçlendirmeler",
               "1986",
-              "Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük, Lazer kurbağa",
+              "Uzun kütük, Üç inci, Yavaş inci, Yapışkan kütük, Lazer kaplumbağa",
             ],
             [
               "Sağlam ve kırılmaz tuğlalar",

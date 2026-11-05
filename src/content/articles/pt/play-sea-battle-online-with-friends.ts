@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A batalha naval é aquele clássico de afundar os navios do outro adivinhando as casas. No GameLake você joga contra o sapo Hops ou contra uma pessoa de verdade numa mesa online. Veja como começar uma partida com alguém que você conhece:",
+          text: "A batalha naval é aquele clássico de afundar os navios do outro adivinhando as casas. No GameLake você joga contra o Hops ou contra uma pessoa de verdade numa mesa online. Veja como começar uma partida com alguém que você conhece:",
         },
         {
           type: "ol",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
     ],
     [
       "E se ninguém entrar na minha partida?",
-      "A mesa de um amigo fica aberta por até uma hora. Na Partida rápida, se ninguém aparecer em 20 segundos, o sapo Hops senta no lugar e você joga contra ele.",
+      "A mesa de um amigo fica aberta por até uma hora. Na Partida rápida, se ninguém aparecer em 20 segundos, o Hops senta no lugar e você joga contra ele.",
     ],
     [
       "Dá para jogar de novo depois?",

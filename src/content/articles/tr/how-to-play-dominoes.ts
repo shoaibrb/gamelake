@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[GameLake'in dominosu](/tr/oyunlar/domino/) iki kişiliktir: sen ve kurbağa Hops. İkiniz de çift altılı setten 7'şer taş alırsınız, kalan 14 taş pazarı oluşturur. En yüksek çift başlar, ikinizde de çift yoksa en ağır taş.",
+          text: "[GameLake'in dominosu](/tr/oyunlar/domino/) iki kişiliktir: sen ve kaplumbağa Hops. İkiniz de çift altılı setten 7'şer taş alırsınız, kalan 14 taş pazarı oluşturur. En yüksek çift başlar, ikinizde de çift yoksa en ağır taş.",
         },
         {
           type: "ul",
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Domino 2 kişiyle oynanır mı?",
-      "Evet. İki kişilik oyun klasik dominodur: kişi başı 7 taş, pazarda 14 taş, 100'e ilk ulaşan kazanır. GameLake'te kurbağa Hops'a karşı bire bir ücretsiz oynayabilirsin.",
+      "Evet. İki kişilik oyun klasik dominodur: kişi başı 7 taş, pazarda 14 taş, 100'e ilk ulaşan kazanır. GameLake'te kaplumbağa Hops'a karşı bire bir ücretsiz oynayabilirsin.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

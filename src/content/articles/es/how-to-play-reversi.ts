@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con los nenúfares verdes y empiezas, y Hops, la rana, juega con las flores de loto rosas.",
+          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con los nenúfares verdes y empiezas, y Hops, la tortuga, juega con las flores de loto rosas.",
         },
         {
           type: "diagram",

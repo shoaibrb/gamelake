@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Por simetria, só existem três primeiras jogadas diferentes: os quatro cantos são a mesma jogada girada, e as quatro laterais também. Conferimos cada resposta a cada uma com um programa minimax, o mesmo tipo de busca completa que o sapo Hops usa no Difícil, e separamos as respostas que seguram o empate das que perdem contra um jogo correto.",
+          text: "Por simetria, só existem três primeiras jogadas diferentes: os quatro cantos são a mesma jogada girada, e as quatro laterais também. Conferimos cada resposta a cada uma com um programa minimax, o mesmo tipo de busca completa que o Hops usa no Difícil, e separamos as respostas que seguram o empate das que perdem contra um jogo correto.",
         },
         {
           type: "table",

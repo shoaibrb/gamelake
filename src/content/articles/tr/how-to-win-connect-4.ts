@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te kurbağa Hops'a karşı çalış: Kolay birkaç hamle, Orta dört, Zor ise altı hamle ileriyi görür; böylece her seviye yukarıdaki fikirleri biraz daha zorlar. Tek bir cihazda bir arkadaşınla da oynayabilirsin. Her rövanşta başlayan değişir, böylece hem ilk hem de ikinci oyuncu planlarını çalışırsın. Bu tür düşünmeyi seviyorsan aynı çifte tehdit fikrine dayanan [XOX nasıl kazanılır](/tr/rehberler/xox-nasil-kazanilir/) rehberine de göz at.",
+          text: "GameLake'te kaplumbağa Hops'a karşı çalış: Kolay birkaç hamle, Orta dört, Zor ise altı hamle ileriyi görür; böylece her seviye yukarıdaki fikirleri biraz daha zorlar. Tek bir cihazda bir arkadaşınla da oynayabilirsin. Her rövanşta başlayan değişir, böylece hem ilk hem de ikinci oyuncu planlarını çalışırsın. Bu tür düşünmeyi seviyorsan aynı çifte tehdit fikrine dayanan [XOX nasıl kazanılır](/tr/rehberler/xox-nasil-kazanilir/) rehberine de göz at.",
         },
       ],
     },

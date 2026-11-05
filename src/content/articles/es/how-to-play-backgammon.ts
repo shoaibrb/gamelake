@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Listo para jugar? En [Backgammon en GameLake](/es/juegos/backgammon/) puedes jugar contra la rana Hops en tres niveles, pasarle el móvil a un amigo o jugar en línea con dados que tira el servidor. **Enséñame** te sugiere una jugada y te explica por qué. Después, prueba nuestra [estrategia de backgammon](/es/guias/estrategia-backgammon/).",
+          text: "¿Listo para jugar? En [Backgammon en GameLake](/es/juegos/backgammon/) puedes jugar contra la tortuga Hops en tres niveles, pasarle el móvil a un amigo o jugar en línea con dados que tira el servidor. **Enséñame** te sugiere una jugada y te explica por qué. Después, prueba nuestra [estrategia de backgammon](/es/guias/estrategia-backgammon/).",
         },
       ],
     },

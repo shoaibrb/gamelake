@@ -195,7 +195,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Drück in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake auf **Zeig's mir**, und Hops, der Frosch, probiert Hunderte Schläge mit der echten Spielphysik aus, behält die, die auch dann noch klappen, wenn deine Hand ein wenig zittert, und zeichnet die beste Linie und Stärke auf den Platz. Er sagt auch, warum: „Spiel über die linke Bande, damit der Ball zurück zum Loch rollt. Diese Linie rollt am Baumstamm vorbei.“ Tippe auf **Schlagen**, um den Schlag zu spielen (auf Bahnen mit Baumstämmen oder Windmühlen wartet Hops auf den Moment, den er geplant hat), schau zu, was passiert, und versuch den nächsten selbst. Eine Runde mit Zeig's mir zählt als Training und taucht deshalb weder bei deinem Rekord noch in der Bestenliste auf.",
+          text: "Drück in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake auf **Zeig's mir**, und Hops, die Schildkröte, probiert Hunderte Schläge mit der echten Spielphysik aus, behält die, die auch dann noch klappen, wenn deine Hand ein wenig zittert, und zeichnet die beste Linie und Stärke auf den Platz. Er sagt auch, warum: „Spiel über die linke Bande, damit der Ball zurück zum Loch rollt. Diese Linie rollt am Baumstamm vorbei.“ Tippe auf **Schlagen**, um den Schlag zu spielen (auf Bahnen mit Baumstämmen oder Windmühlen wartet Hops auf den Moment, den er geplant hat), schau zu, was passiert, und versuch den nächsten selbst. Eine Runde mit Zeig's mir zählt als Training und taucht deshalb weder bei deinem Rekord noch in der Bestenliste auf.",
         },
         {
           type: "p",

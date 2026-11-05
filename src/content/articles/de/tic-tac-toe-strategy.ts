@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wegen der Symmetrie gibt es nur drei verschiedene erste Züge: Die vier Ecken sind gedreht derselbe Zug, die vier Randfelder ebenso. Wir haben jede Antwort auf jeden davon mit einem Minimax-Programm geprüft, derselben Art vollständiger Suche, die Hops, der Frosch, auf Schwer nutzt, und die Antworten sortiert: die, die das Unentschieden halten, und die, die gegen richtiges Spiel verlieren.",
+          text: "Wegen der Symmetrie gibt es nur drei verschiedene erste Züge: Die vier Ecken sind gedreht derselbe Zug, die vier Randfelder ebenso. Wir haben jede Antwort auf jeden davon mit einem Minimax-Programm geprüft, derselben Art vollständiger Suche, die Hops, die Schildkröte, auf Schwer nutzt, und die Antworten sortiert: die, die das Unentschieden halten, und die, die gegen richtiges Spiel verlieren.",
         },
         {
           type: "table",

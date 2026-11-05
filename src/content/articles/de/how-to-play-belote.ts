@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Bereit? [Belote auf GameLake](/de/spiele/belote/) macht Hops den Frosch zu deinem Partner, und **Zeig's mir** sagt dir, ob du nehmen sollst und welche Karte du spielen kannst.",
+          text: "Bereit? [Belote auf GameLake](/de/spiele/belote/) macht Hops, die Schildkröte, zu deinem Partner, und **Zeig's mir** sagt dir, ob du nehmen sollst und welche Karte du spielen kannst.",
         },
       ],
     },

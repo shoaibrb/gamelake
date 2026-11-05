@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[El dominó de GameLake](/es/juegos/domino/) es para dos jugadores: tú contra Hops, la rana. Cada uno recibe 7 fichas de un juego doble seis y las otras 14 forman el pozo. Sale el doble más alto o, si ninguno de los dos tiene doble, la ficha que más puntos suma.",
+          text: "[El dominó de GameLake](/es/juegos/domino/) es para dos jugadores: tú contra Hops, la tortuga. Cada uno recibe 7 fichas de un juego doble seis y las otras 14 forman el pozo. Sale el doble más alto o, si ninguno de los dos tiene doble, la ficha que más puntos suma.",
         },
         {
           type: "ul",
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Se puede jugar al dominó entre 2 personas?",
-      "Sí. El dominó de dos jugadores es el clásico: 7 fichas cada uno, 14 en el pozo y a 100 puntos. En GameLake puedes jugar gratis uno contra uno contra Hops, la rana.",
+      "Sí. El dominó de dos jugadores es el clásico: 7 fichas cada uno, 14 en el pozo y a 100 puntos. En GameLake puedes jugar gratis uno contra uno contra Hops, la tortuga.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

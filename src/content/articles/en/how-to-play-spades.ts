@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The aim is to predict exactly how many tricks your team will take, then take them. Bidding too low wastes points and piles up penalties; bidding too high loses points. You can try every rule below in the [GameLake Spades game](/games/spades/), where Hops the frog is your partner against Pip and Shelly.",
+          text: "The aim is to predict exactly how many tricks your team will take, then take them. Bidding too low wastes points and piles up penalties; bidding too high loses points. You can try every rule below in the [GameLake Spades game](/games/spades/), where Hops the turtle is your partner against Pip and Shelly.",
         },
         {
           type: "diagram",

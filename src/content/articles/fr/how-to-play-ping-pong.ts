@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le jeu en ligne garde ce qui rend le ping-pong amusant sur écran. Vous et Hops la grenouille vous faites face sur une table qui flotte sur le lac. Vous faites glisser votre raquette le long de votre bout de table ; la balle vient vers vous sans rebond sur la table, et si elle passe une raquette, l'autre joueur marque le point. Le premier à 11, avec deux points d'écart, et le service change tous les deux points.",
+          text: "Le jeu en ligne garde ce qui rend le ping-pong amusant sur écran. Vous et Hops la tortue vous faites face sur une table qui flotte sur le lac. Vous faites glisser votre raquette le long de votre bout de table ; la balle vient vers vous sans rebond sur la table, et si elle passe une raquette, l'autre joueur marque le point. Le premier à 11, avec deux points d'écart, et le service change tous les deux points.",
         },
         {
           type: "diagram",

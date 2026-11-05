@@ -25,7 +25,7 @@ const article: Article = {
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "To play Ludo online with friends, open [Ludo](/games/ludo/) on GameLake, tap **Online**, choose **Play a friend**, pick **2, 3 or 4 players** and send everyone the same link. The game starts when every seat is taken, or press **Start now with Hops** and Hops the frog fills the empty seats. It's free, runs in the browser on any phone or computer, and nobody needs to download an app or make an account.",
+    "To play Ludo online with friends, open [Ludo](/games/ludo/) on GameLake, tap **Online**, choose **Play a friend**, pick **2, 3 or 4 players** and send everyone the same link. The game starts when every seat is taken, or press **Start now with Hops** and Hops the turtle fills the empty seats. It's free, runs in the browser on any phone or computer, and nobody needs to download an app or make an account.",
   sections: [
     {
       heading: "Set up a game with friends",

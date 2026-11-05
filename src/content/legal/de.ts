@@ -16,7 +16,7 @@ const de: LegalSet = {
       {
         heading: "Das ist Hops",
         body: [
-          "Hops ist der Frosch, der am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und sammelt Hüte, während du im Level aufsteigst.",
+          "Hops ist die Schildkröte, die am See wohnt. Er feuert dich an, kommt ins Schwitzen, wenn du einem Kugelfisch nahe bist, spielt in Brettspielen gegen dich und sammelt Hüte, während du im Level aufsteigst.",
         ],
       },
       {

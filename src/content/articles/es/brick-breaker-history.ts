@@ -126,7 +126,7 @@ const article: TranslatedArticle = {
             [
               "Potenciadores que caen",
               "1986",
-              "Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso, Rana láser",
+              "Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso, Tortuga láser",
             ],
             [
               "Ladrillos duros e irrompibles",

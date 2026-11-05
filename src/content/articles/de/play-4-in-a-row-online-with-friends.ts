@@ -19,7 +19,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Vier in einer Reihe ist der Klassiker, bei dem man Steine von oben in ein senkrechtes Gitter wirft. Viele kennen es als „Vier gewinnt“. Auf GameLake spielst du es gegen Hops, den Frosch, mit einem Freund am selben Bildschirm oder an einem Online-Tisch mit einem Freund, der ganz woanders sitzt:",
+          text: "Vier in einer Reihe ist der Klassiker, bei dem man Steine von oben in ein senkrechtes Gitter wirft. Viele kennen es als „Vier gewinnt“. Auf GameLake spielst du es gegen Hops, die Schildkröte, mit einem Freund am selben Bildschirm oder an einem Online-Tisch mit einem Freund, der ganz woanders sitzt:",
         },
         {
           type: "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich auch gegen zufällige Gegner spielen?",
-      "Ja. Wähle Schnelles Spiel, dann spielst du gegen die nächste Person, die eine Partie sucht. Kommt in 20 Sekunden niemand, spielt Hops, der Frosch, gegen dich.",
+      "Ja. Wähle Schnelles Spiel, dann spielst du gegen die nächste Person, die eine Partie sucht. Kommt in 20 Sekunden niemand, spielt Hops, die Schildkröte, gegen dich.",
     ],
     [
       "Wer fängt online an?",

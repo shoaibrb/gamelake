@@ -65,7 +65,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Three pearls",
       slow: "Slow pearl",
       sticky: "Sticky log",
-      laser: "Laser frog",
+      laser: "Laser turtle",
     },
     combo: (n) => `Combo ×${n}`,
     race: {
@@ -120,7 +120,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Tres perlas",
       slow: "Perla lenta",
       sticky: "Tronco pegajoso",
-      laser: "Rana láser",
+      laser: "Tortuga láser",
     },
     combo: (n) => `Combo ×${n}`,
     race: {
@@ -175,7 +175,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Três pérolas",
       slow: "Pérola lenta",
       sticky: "Tronco grudento",
-      laser: "Sapo laser",
+      laser: "Tartaruga laser",
     },
     combo: (n) => `Combo ×${n}`,
     race: {
@@ -235,7 +235,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Üç inci",
       slow: "Yavaş inci",
       sticky: "Yapışkan kütük",
-      laser: "Lazer kurbağa",
+      laser: "Lazer kaplumbağa",
     },
     combo: (n) => `Kombo ×${n}`,
     race: {
@@ -291,7 +291,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Trois perles",
       slow: "Perle lente",
       sticky: "Bûche collante",
-      laser: "Grenouille laser",
+      laser: "Tortue laser",
     },
     combo: (n) => `Combo ×${n}`,
     race: {
@@ -351,7 +351,7 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       multi: "Drei Perlen",
       slow: "Langsame Perle",
       sticky: "Klebestamm",
-      laser: "Laserfrosch",
+      laser: "Laserschildkröte",
     },
     combo: (n) => `Combo ×${n}`,
     race: {

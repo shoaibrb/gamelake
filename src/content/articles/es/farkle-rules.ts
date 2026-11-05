@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Conviene acordar las variantes antes de empezar. Luego pon las reglas en práctica con nuestra [guía de estrategia del Farkle](/es/guias/estrategia-farkle/), o [juega al Farkle](/es/juegos/farkle/) contra Hops la rana.",
+          text: "Conviene acordar las variantes antes de empezar. Luego pon las reglas en práctica con nuestra [guía de estrategia del Farkle](/es/guias/estrategia-farkle/), o [juega al Farkle](/es/juegos/farkle/) contra Hops la tortuga.",
         },
       ],
     },

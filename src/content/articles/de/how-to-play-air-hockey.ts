@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Gleich ausprobieren? [Spiel Airhockey kostenlos](/de/spiele/airhockey/) gegen Hops, den Frosch. Auf Leicht ist er langsam und oft einen Tick zu spät, ideal zum Lernen.",
+          text: "Gleich ausprobieren? [Spiel Airhockey kostenlos](/de/spiele/airhockey/) gegen Hops, die Schildkröte. Auf Leicht ist er langsam und oft einen Tick zu spät, ideal zum Lernen.",
         },
       ],
     },

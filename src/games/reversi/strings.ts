@@ -49,7 +49,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "A corner for me! Nobody can flip it.",
-        "Ribbit, that corner is mine for good!",
+        "That corner is mine for good!",
       ],
       cornerYours: ["Oh no, you took a corner!", "Hey, that was my corner!"],
       bigFlip: ["Whoa, so many flips!", "My poor flowers!"],
@@ -93,7 +93,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "¡Una esquina para mí! Nadie puede voltearla.",
-        "¡Croac, esa esquina es mía para siempre!",
+        "¡Esa esquina es mía para siempre!",
       ],
       cornerYours: [
         "¡Oh no, tomaste una esquina!",
@@ -140,7 +140,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "Um canto para mim! Ninguém vira esse.",
-        "Croac, esse canto é meu para sempre!",
+        "Esse canto é meu para sempre!",
       ],
       cornerYours: ["Ah não, você pegou um canto!", "Ei, esse canto era meu!"],
       bigFlip: ["Uau, quantas viradas!", "Minhas pobres flores!"],
@@ -184,7 +184,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "Köşe benim! Kimse onu çeviremez.",
-        "Vrak, o köşe artık hep benim!",
+        "O köşe artık hep benim!",
       ],
       cornerYours: ["Eyvah, köşeyi aldın!", "Hey, o benim köşemdi!"],
       bigFlip: ["Vay, ne çok taş döndü!", "Zavallı çiçeklerim!"],
@@ -227,7 +227,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "Un coin pour moi ! Personne ne peut le retourner.",
-        "Croâ, ce coin est à moi pour de bon !",
+        "Ce coin est à moi pour de bon !",
       ],
       cornerYours: [
         "Oh non, vous avez pris un coin !",
@@ -274,7 +274,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     quips: {
       cornerMine: [
         "Eine Ecke für mich! Die dreht keiner mehr um.",
-        "Quak, die Ecke gehört mir für immer!",
+        "Die Ecke gehört mir für immer!",
       ],
       cornerYours: ["Oh nein, du hast eine Ecke!", "He, das war meine Ecke!"],
       bigFlip: ["Wow, so viele umgedreht!", "Meine armen Blüten!"],

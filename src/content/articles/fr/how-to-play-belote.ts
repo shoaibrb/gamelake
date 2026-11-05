@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Prêt à jouer ? [La belote sur GameLake](/fr/jeux/belote/) vous associe à Hops la grenouille, avec **Apprends-moi** pour savoir s'il faut prendre et quelle carte jouer.",
+          text: "Prêt à jouer ? [La belote sur GameLake](/fr/jeux/belote/) vous associe à Hops la tortue, avec **Apprends-moi** pour savoir s'il faut prendre et quelle carte jouer.",
         },
       ],
     },

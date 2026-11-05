@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "So spielt Hops, der Frosch, auf jedem Level von Airhockey auf GameLake.",
+            "So spielt Hops, die Schildkröte, auf jedem Level von Airhockey auf GameLake.",
         },
         {
           type: "p",

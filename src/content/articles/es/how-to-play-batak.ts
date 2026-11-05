@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Puedes probar todas las reglas de abajo en [el Batak de GameLake](/es/juegos/batak/), contra Hops la rana y sus amigos del estanque, Shelly y Pip.",
+          text: "Puedes probar todas las reglas de abajo en [el Batak de GameLake](/es/juegos/batak/), contra Hops la tortuga y sus amigos del estanque, Shelly y Pip.",
         },
       ],
     },

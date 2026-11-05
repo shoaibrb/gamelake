@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le but est de prévoir combien de plis votre équipe fera, puis de les faire. Annoncer trop peu gaspille des points et accumule des pénalités ; annoncer trop fait perdre des points. Vous pouvez essayer toutes ces règles sur [le Spades de GameLake](/fr/jeux/spades/), où Hops la grenouille est votre partenaire contre Pip et Shelly.",
+          text: "Le but est de prévoir combien de plis votre équipe fera, puis de les faire. Annoncer trop peu gaspille des points et accumule des pénalités ; annoncer trop fait perdre des points. Vous pouvez essayer toutes ces règles sur [le Spades de GameLake](/fr/jeux/spades/), où Hops la tortue est votre partenaire contre Pip et Shelly.",
         },
         {
           type: "diagram",

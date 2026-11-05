@@ -21,7 +21,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "**About GameLake**: our [dominoes game](/games/dominoes/) is classic two-player Draw or Block dominoes with a double-six set, played against Hops the frog, not Mexican Train. The matching and counting skills are the same, so it's a quick way to practise between family game nights.",
+          text: "**About GameLake**: our [dominoes game](/games/dominoes/) is classic two-player Draw or Block dominoes with a double-six set, played against Hops the turtle, not Mexican Train. The matching and counting skills are the same, so it's a quick way to practise between family game nights.",
         },
       ],
     },
@@ -247,7 +247,7 @@ const article: Article = {
     ],
     [
       "Can I play Mexican Train on GameLake?",
-      "No. GameLake's dominoes is the classic Draw and Block game with a double-six set, one-on-one against Hops the frog, free in your browser.",
+      "No. GameLake's dominoes is the classic Draw and Block game with a double-six set, one-on-one against Hops the turtle, free in your browser.",
     ],
   ],
   related: [

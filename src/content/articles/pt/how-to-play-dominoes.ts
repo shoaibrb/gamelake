@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O [dominó do GameLake](/pt/jogos/domino/) é para dois jogadores: você contra o sapo Hops. Cada um recebe 7 peças de um jogo duplo seis e as outras 14 formam o monte. Começa a carroça mais alta, ou a peça mais pesada se nenhum dos dois tiver carroça.",
+          text: "O [dominó do GameLake](/pt/jogos/domino/) é para dois jogadores: você contra o Hops. Cada um recebe 7 peças de um jogo duplo seis e as outras 14 formam o monte. Começa a carroça mais alta, ou a peça mais pesada se nenhum dos dois tiver carroça.",
         },
         {
           type: "ul",
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar dominó em 2 jogadores?",
-      "Dá. Dois jogadores é o jogo clássico: 7 peças para cada um, 14 no monte e vence quem chegar a 100. No GameLake você joga grátis, um contra um, contra o sapo Hops.",
+      "Dá. Dois jogadores é o jogo clássico: 7 peças para cada um, 14 no monte e vence quem chegar a 100. No GameLake você joga grátis, um contra um, contra o Hops.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

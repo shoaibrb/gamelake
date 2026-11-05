@@ -145,9 +145,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Cinco burbujas de potenciador en fila: amarilla con una flecha doble, rosa con tres puntos, azul con una espiral, verde lima con forma de copa y verde con una carita de rana.",
+          alt: "Cinco burbujas de potenciador en fila: amarilla con una flecha doble, rosa con tres puntos, azul con una espiral, verde lima con forma de copa y verde con una carita de tortuga.",
           caption:
-            "De izquierda a derecha: Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso y Rana láser.",
+            "De izquierda a derecha: Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso y Tortuga láser.",
         },
         {
           type: "table",
@@ -174,8 +174,8 @@ const article: TranslatedArticle = {
               "12 segundos",
             ],
             [
-              "Rana láser",
-              "Una rana se sienta en el tronco y dispara a los ladrillos de encima dos veces por segundo",
+              "Tortuga láser",
+              "Una tortuguita se sienta en el tronco y dispara a los ladrillos de encima dos veces por segundo",
               "8 segundos",
             ],
           ],

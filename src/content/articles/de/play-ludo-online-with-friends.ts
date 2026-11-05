@@ -12,7 +12,7 @@ const article: TranslatedArticle = {
   published: "2026-11-01",
   updated: "2026-11-01",
   answer:
-    "Um Ludo online mit Freunden zu spielen, öffne [Ludo](/de/spiele/ludo-spiel/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen**, dann **2, 3 oder 4 Spieler**, und schick allen denselben Link. Die Partie startet, sobald alle Plätze besetzt sind, oder du tippst auf **Jetzt mit Hops starten** und Hops, der Frosch, übernimmt die freien Plätze. Das ist kostenlos, läuft im Browser auf Handy und Computer, und niemand muss eine App laden oder ein Konto anlegen.",
+    "Um Ludo online mit Freunden zu spielen, öffne [Ludo](/de/spiele/ludo-spiel/) auf GameLake, tippe auf **Online**, wähle **Mit Freund spielen**, dann **2, 3 oder 4 Spieler**, und schick allen denselben Link. Die Partie startet, sobald alle Plätze besetzt sind, oder du tippst auf **Jetzt mit Hops starten** und Hops, die Schildkröte, übernimmt die freien Plätze. Das ist kostenlos, läuft im Browser auf Handy und Computer, und niemand muss eine App laden oder ein Konto anlegen.",
   sections: [
     {
       heading: "Eine Runde mit Freunden starten",

@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Envie d'essayer tout de suite ? [Jouez gratuitement au Air Hockey](/fr/jeux/air-hockey/) contre Hops la grenouille. En Facile, il est lent et souvent en retard : l'endroit idéal pour apprendre.",
+          text: "Envie d'essayer tout de suite ? [Jouez gratuitement au Air Hockey](/fr/jeux/air-hockey/) contre Hops la tortue. En Facile, il est lent et souvent en retard : l'endroit idéal pour apprendre.",
         },
       ],
     },

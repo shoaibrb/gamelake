@@ -46,7 +46,7 @@ export const mjStrings: Record<Locale, MjStrings> = {
     solvedBody: "Every tile is matched. Another board?",
     hop: {
       start: "Every board here can be cleared. Find the pairs!",
-      nice: ["Nice pair!", "Splash, gone!", "Ribbit, combo!"],
+      nice: ["Nice pair!", "Splash, gone!", "Combo!"],
       stuck: "No pairs left to pick. Shuffle the board!",
       blocked: "That one is stuck. Free tiles have an open side.",
       noShuffle: "Hmm, even a shuffle can't help. Try Undo.",
@@ -76,7 +76,7 @@ export const mjStrings: Record<Locale, MjStrings> = {
     solvedBody: "Todas las fichas emparejadas. ¿Otro tablero?",
     hop: {
       start: "Todos los tableros se pueden despejar. ¡Busca las parejas!",
-      nice: ["¡Buena pareja!", "¡Splash, fuera!", "¡Croac, combo!"],
+      nice: ["¡Buena pareja!", "¡Splash, fuera!", "¡Combo!"],
       stuck: "No quedan parejas libres. ¡Mezcla el tablero!",
       blocked: "Esa está bloqueada. Las fichas libres tienen un lado abierto.",
       noShuffle: "Mmm, ni mezclando se arregla. Prueba a deshacer.",
@@ -106,7 +106,7 @@ export const mjStrings: Record<Locale, MjStrings> = {
     solvedBody: "Todas as peças combinadas. Mais um?",
     hop: {
       start: "Todo tabuleiro aqui tem solução. Ache os pares!",
-      nice: ["Belo par!", "Splash, foi!", "Croac, combo!"],
+      nice: ["Belo par!", "Splash, foi!", "Combo!"],
       stuck: "Não há pares livres. Embaralhe o tabuleiro!",
       blocked: "Essa está presa. Peças livres têm um lado aberto.",
       noShuffle: "Hmm, nem embaralhando. Tente desfazer.",
@@ -166,7 +166,7 @@ export const mjStrings: Record<Locale, MjStrings> = {
     solvedBody: "Toutes les tuiles sont appariées. Un autre plateau ?",
     hop: {
       start: "Chaque plateau ici peut être terminé. Trouvez les paires !",
-      nice: ["Belle paire !", "Plouf, disparues !", "Croâ, combo !"],
+      nice: ["Belle paire !", "Plouf, disparues !", "Combo !"],
       stuck: "Plus aucune paire libre. Mélangez le plateau !",
       blocked: "Celle-là est bloquée. Une tuile libre a un côté dégagé.",
       noShuffle: "Hmm, même en mélangeant ça ne passe pas. Essayez Annuler.",
@@ -197,7 +197,7 @@ export const mjStrings: Record<Locale, MjStrings> = {
     solvedBody: "Alle Steine sind gepaart. Noch ein Brett?",
     hop: {
       start: "Jedes Brett hier ist lösbar. Finde die Paare!",
-      nice: ["Schönes Paar!", "Platsch, weg!", "Quak, Kombo!"],
+      nice: ["Schönes Paar!", "Platsch, weg!", "Kombo!"],
       stuck: "Keine freien Paare mehr. Misch das Brett!",
       blocked: "Der ist blockiert. Freie Steine haben eine offene Seite.",
       noShuffle: "Hmm, auch Mischen hilft nicht. Versuch Zurück.",

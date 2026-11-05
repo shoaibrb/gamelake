@@ -199,7 +199,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
         daily: mode === "daily" ? todayKey() : null,
       });
       setProfile({ ...p });
-      say("win", "Ribbit! 🕸️🎉");
+      say("win", "🕸️🎉");
       celebrate({
         classic: classicLive.current,
         cascade: cascade.current,

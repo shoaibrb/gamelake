@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "[Domino auf GameLake](/de/spiele/domino-spiel/) ist ein Spiel für zwei: du gegen Hops, den Frosch. Jeder bekommt 7 Steine aus einem Doppel-Sechs-Set, die übrigen 14 bilden den Talon. Der höchste Pasch beginnt, oder der schwerste Stein, wenn keiner von euch einen Pasch hat.",
+          text: "[Domino auf GameLake](/de/spiele/domino-spiel/) ist ein Spiel für zwei: du gegen Hops, die Schildkröte. Jeder bekommt 7 Steine aus einem Doppel-Sechs-Set, die übrigen 14 bilden den Talon. Der höchste Pasch beginnt, oder der schwerste Stein, wenn keiner von euch einen Pasch hat.",
         },
         {
           type: "ul",
@@ -261,7 +261,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann man Domino zu zweit spielen?",
-      "Ja. Zu zweit ist das klassische Spiel: 7 Steine pro Spieler, 14 im Talon, wer zuerst 100 Punkte hat, gewinnt. Auf GameLake kannst du kostenlos eins gegen eins gegen Hops, den Frosch, spielen.",
+      "Ja. Zu zweit ist das klassische Spiel: 7 Steine pro Spieler, 14 im Talon, wer zuerst 100 Punkte hat, gewinnt. Auf GameLake kannst du kostenlos eins gegen eins gegen Hops, die Schildkröte, spielen.",
     ],
   ],
   related: ["how-to-play-ludo", "how-to-play-checkers", "how-to-win-connect-4"],

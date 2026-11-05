@@ -92,7 +92,7 @@ const article: TranslatedArticle = {
           items: [
             "Fırsatın varsa **sağlam blokları** (taş ve buz) bir kombo sırasında kır: bir buz bloğu 40 puandır, ×5 ile 200 olur.",
             "**Üç inci** bir kombo makinesidir. Kombo yükselirken birkaç inci blok kırar ve kombo ancak biri kütüğe değince sıfırlanır.",
-            "**Lazer kurbağa**'nın atışları da sayılır: kırdığı her blok komboya eklenir.",
+            "**Lazer kaplumbağa**'nın atışları da sayılır: kırdığı her blok komboya eklenir.",
           ],
         },
       ],
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
               "Yakala, istediğin yere kaydır, sonra inciyi tam nişan aldığın yere göndermek için parmağını kaldır.",
             ],
             [
-              "Lazer kurbağa",
+              "Lazer kaplumbağa",
               "Kütüğü bir taş ya da buz sütununun altına park et, atışlar onu delip geçsin.",
             ],
           ],

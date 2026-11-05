@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Aucun ami disponible ? **Partie rapide** vous associe à la prochaine personne qui cherche une partie d'échecs. Si personne n'arrive en **20 secondes**, Hops la grenouille prend la place et répond lui-même aux propositions de nulle. Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous l'échiquier.",
+          text: "Aucun ami disponible ? **Partie rapide** vous associe à la prochaine personne qui cherche une partie d'échecs. Si personne n'arrive en **20 secondes**, Hops la tortue prend la place et répond lui-même aux propositions de nulle. Vos victoires contre de vraies personnes comptent dans l'onglet **En ligne** du classement, sous l'échiquier.",
         },
         {
           type: "tip",

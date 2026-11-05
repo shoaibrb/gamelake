@@ -53,7 +53,7 @@ export const solStrings: Record<Locale, SolStrings> = {
     stock: "Draw cards",
     hop: {
       start: "Every deal here can be won. Let's go!",
-      nice: ["Home it goes!", "Nice, another one up!", "Ribbit, good move!"],
+      nice: ["Home it goes!", "Nice, another one up!", "Good move!"],
       flip: ["Ooh, a new card!", "What's under there…?"],
       stuck: "Hmm, I don't see a move. Try Undo?",
       finish: "All cards are open. Let me finish it!",
@@ -102,7 +102,7 @@ export const solStrings: Record<Locale, SolStrings> = {
       nice: [
         "¡A su casa!",
         "¡Bien, otra más arriba!",
-        "¡Croac, buen movimiento!",
+        "¡Buen movimiento!",
       ],
       flip: ["¡Uh, una carta nueva!", "¿Qué habrá debajo…?"],
       stuck: "Mmm, no veo ningún movimiento. ¿Deshacer?",
@@ -150,7 +150,7 @@ export const solStrings: Record<Locale, SolStrings> = {
     stock: "Comprar cartas",
     hop: {
       start: "Toda mão aqui tem solução. Bora!",
-      nice: ["Pra casa!", "Boa, mais uma!", "Croac, ótima jogada!"],
+      nice: ["Pra casa!", "Boa, mais uma!", "Ótima jogada!"],
       flip: ["Opa, carta nova!", "O que será que tem embaixo…?"],
       stuck: "Hmm, não vejo jogada. Que tal Desfazer?",
       finish: "Tudo aberto. Deixa que eu termino!",
@@ -242,7 +242,7 @@ export const solStrings: Record<Locale, SolStrings> = {
     stock: "Piocher",
     hop: {
       start: "Chaque donne ici peut être gagnée. C'est parti !",
-      nice: ["Et hop, rangée !", "Bien, une de plus !", "Croâ, beau coup !"],
+      nice: ["Et hop, rangée !", "Bien, une de plus !", "Beau coup !"],
       flip: [
         "Oh, une nouvelle carte !",
         "Qu'est-ce qui se cache là-dessous… ?",
@@ -291,7 +291,7 @@ export const solStrings: Record<Locale, SolStrings> = {
     stock: "Karten ziehen",
     hop: {
       start: "Jedes Spiel hier ist lösbar. Los geht's!",
-      nice: ["Ab nach Hause!", "Gut, noch eine!", "Quak, starker Zug!"],
+      nice: ["Ab nach Hause!", "Gut, noch eine!", "Starker Zug!"],
       flip: ["Oh, eine neue Karte!", "Was liegt wohl darunter…?"],
       stuck: "Hmm, ich sehe keinen Zug. Zurück?",
       finish: "Alles aufgedeckt. Ich mach den Rest!",

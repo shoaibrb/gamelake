@@ -157,7 +157,7 @@ const article: TranslatedArticle = {
             ],
           ],
           caption:
-            "Comment joue Hops la grenouille à chaque niveau du Air Hockey de GameLake.",
+            "Comment joue Hops la tortue à chaque niveau du Air Hockey de GameLake.",
         },
         {
           type: "p",

@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Ao contrário da maioria dos jogos de cartas, você não quer ganhar vazas. Quer fugir das que trazem cartas de castigo: as 13 cartas de copas e a dama de espadas. Pontos são ruins e vence o menor total. Você pode testar todas essas regras no [jogo de Copas do GameLake](/pt/jogos/jogo-de-copas/), onde joga contra Hops, o sapo, e seus amigos da lagoa, Pip e Shelly.",
+          text: "Ao contrário da maioria dos jogos de cartas, você não quer ganhar vazas. Quer fugir das que trazem cartas de castigo: as 13 cartas de copas e a dama de espadas. Pontos são ruins e vence o menor total. Você pode testar todas essas regras no [jogo de Copas do GameLake](/pt/jogos/jogo-de-copas/), onde joga contra Hops, e seus amigos da lagoa, Pip e Shelly.",
         },
       ],
     },

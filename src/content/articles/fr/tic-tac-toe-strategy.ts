@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Par symétrie, il n'y a que trois premiers coups différents : les quatre coins sont le même coup tourné, et les quatre bords aussi. Nous avons vérifié chaque réponse à chacun avec un programme minimax, le même type de recherche complète qu'utilise Hops la grenouille en Difficile, et classé les réponses entre celles qui tiennent le nul et celles qui perdent face à un jeu correct.",
+          text: "Par symétrie, il n'y a que trois premiers coups différents : les quatre coins sont le même coup tourné, et les quatre bords aussi. Nous avons vérifié chaque réponse à chacun avec un programme minimax, le même type de recherche complète qu'utilise Hops la tortue en Difficile, et classé les réponses entre celles qui tiennent le nul et celles qui perdent face à un jeu correct.",
         },
         {
           type: "table",

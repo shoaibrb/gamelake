@@ -141,9 +141,9 @@ const article: TranslatedArticle = {
             dropScale: 2.2,
             maxWidth: 360,
           },
-          alt: "Fünf Extra-Blasen in einer Reihe: gelb mit Doppelpfeil, rosa mit drei Punkten, blau mit einer Spirale, limettengrün mit einer Becherform und grün mit einem kleinen Froschgesicht.",
+          alt: "Fünf Extra-Blasen in einer Reihe: gelb mit Doppelpfeil, rosa mit drei Punkten, blau mit einer Spirale, limettengrün mit einer Becherform und grün mit einem kleinen Schildkrötengesicht.",
           caption:
-            "Von links nach rechts: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserfrosch.",
+            "Von links nach rechts: Langer Stamm, Drei Perlen, Langsame Perle, Klebestamm und Laserschildkröte.",
         },
         {
           type: "table",
@@ -170,8 +170,8 @@ const article: TranslatedArticle = {
               "12 Sekunden",
             ],
             [
-              "Laserfrosch",
-              "Ein Frosch sitzt auf dem Stamm und schießt zweimal pro Sekunde auf die Steine über ihm",
+              "Laserschildkröte",
+              "Eine kleine Schildkröte sitzt auf dem Stamm und schießt zweimal pro Sekunde auf die Steine über ihm",
               "8 Sekunden",
             ],
           ],

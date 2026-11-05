@@ -90,11 +90,11 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       start: [
         "Ready for lift-off!",
         "Let's clear the sky!",
-        "Ribbit, rocks ahead!",
+        "Rocks ahead!",
       ],
       wave: (n) => `Wave ${n}! Here they come!`,
       clear: ["Sky cleared!", "Wave done, nice flying!", "Spotless sky!"],
-      life: "Extra ship! Ribbit!",
+      life: "Extra ship!",
       saucer: "A saucer! Get it!",
       saucerHit: ["Saucer down!", "Bullseye!", "Got it!"],
       oops: ["Oof! Bumped a rock.", "Splash! Next ship!", "Ouch! Again!"],
@@ -149,7 +149,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       start: [
         "¡Listos para despegar!",
         "¡A limpiar el cielo!",
-        "¡Croac, rocas a la vista!",
+        "¡Rocas a la vista!",
       ],
       wave: (n) => `¡Oleada ${n}! ¡Ahí vienen!`,
       clear: [
@@ -157,7 +157,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
         "¡Oleada superada, buen vuelo!",
         "¡Ni una roca!",
       ],
-      life: "¡Nave extra! ¡Croac!",
+      life: "¡Nave extra!",
       saucer: "¡Un platillo! ¡A por él!",
       saucerHit: ["¡Platillo abatido!", "¡En el blanco!", "¡Lo tengo!"],
       oops: [
@@ -216,11 +216,11 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       start: [
         "Pronto para decolar!",
         "Vamos limpar o céu!",
-        "Croac, rochas à vista!",
+        "Rochas à vista!",
       ],
       wave: (n) => `Onda ${n}! Lá vêm elas!`,
       clear: ["Céu limpo!", "Onda vencida, belo voo!", "Nenhuma rocha!"],
-      life: "Nave extra! Croac!",
+      life: "Nave extra!",
       saucer: "Um disco voador! Pega ele!",
       saucerHit: ["Disco abatido!", "Na mosca!", "Peguei!"],
       oops: ["Ops! Bateu numa rocha.", "Splash! Próxima nave!", "Ai! De novo!"],
@@ -336,11 +336,11 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       start: [
         "Prêt pour le décollage !",
         "On nettoie le ciel !",
-        "Croâ, des rochers en vue !",
+        "Des rochers en vue !",
       ],
       wave: (n) => `Vague ${n} ! Les voilà !`,
       clear: ["Ciel dégagé !", "Vague finie, joli vol !", "Plus un rocher !"],
-      life: "Un vaisseau en plus ! Croâ !",
+      life: "Un vaisseau en plus !",
       saucer: "Une soucoupe ! Attrapez-la !",
       saucerHit: ["Soucoupe touchée !", "En plein dans le mille !", "Eue !"],
       oops: [
@@ -399,7 +399,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       start: [
         "Bereit zum Abheben!",
         "Räumen wir den Himmel auf!",
-        "Quak, Felsen voraus!",
+        "Felsen voraus!",
       ],
       wave: (n) => `Welle ${n}! Da kommen sie!`,
       clear: [
@@ -407,7 +407,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
         "Welle geschafft, schöner Flug!",
         "Kein Felsen mehr!",
       ],
-      life: "Extraschiff! Quak!",
+      life: "Extraschiff!",
       saucer: "Eine Untertasse! Hol sie dir!",
       saucerHit: ["Untertasse erwischt!", "Volltreffer!", "Getroffen!"],
       oops: [

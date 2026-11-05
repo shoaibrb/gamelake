@@ -65,7 +65,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O sapo Hops acompanha cada passo. Ele comemora quando uma palavra te deixa **mais perto** da meta, chama de **passo de lado** quando é uma palavra de verdade mas não aproxima, e avisa quando um passo te deixa **mais longe**. Esses comentários são uma boa bússola nas escadas longas.",
+          text: "O Hops acompanha cada passo. Ele comemora quando uma palavra te deixa **mais perto** da meta, chama de **passo de lado** quando é uma palavra de verdade mas não aproxima, e avisa quando um passo te deixa **mais longe**. Esses comentários são uma boa bússola nas escadas longas.",
         },
       ],
     },

@@ -29,7 +29,7 @@ const es: GuideSet = {
     },
     battleship: {
       intro:
-        "Juega a Hundir la flota gratis online contra Hops, la rana: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega a Hundir la flota gratis online contra Hops, la tortuga: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Hops y tú escondéis cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
         "Pulsa Mezclar barcos hasta que te guste cómo quedan y luego pulsa Empezar batalla.",
@@ -493,7 +493,7 @@ const es: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tres en raya en un tablero de bambú: juega contra Hops, la rana, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Tres en raya en un tablero de bambú: juega contra Hops, la tortuga, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú eres la X de bambú y Hops juega con los aros naranjas. Por turnos, cada uno coloca una ficha en una casilla vacía.",
         "Consigue tres fichas tuyas en línea (en horizontal, en vertical o en diagonal) para ganar.",
@@ -517,7 +517,7 @@ const es: GuideSet = {
     },
     connect4: {
       intro:
-        "4 en raya gratis online contra Hops, la rana, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4. También puedes jugar al 4 en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "4 en raya gratis online contra Hops, la tortuga, o contra un amigo. Suelta tus fichas, bloquea a tu rival y sé el primero en alinear cuatro en raya. Es el clásico juego que muchos conocen como Conecta 4. También puedes jugar al 4 en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Toca una columna para soltar una ficha. Caerá hasta el hueco libre más bajo.",
         "Tú juegas con las fichas verdes y Hops con las naranjas. Por turnos, una ficha cada uno.",
@@ -541,7 +541,7 @@ const es: GuideSet = {
     },
     reversi: {
       intro:
-        "Juega Reversi gratis online contra Hops la rana o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hops, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué. También puedes jugar al Reversi online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega Reversi gratis online contra Hops la tortuga o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hops, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué. También puedes jugar al Reversi online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "El tablero tiene 8×8 casillas de agua y empieza con cuatro fichas en el centro, dos de cada color. Tú juegas con los nenúfares verdes y empiezas; Hops juega con las flores de loto rosas.",
         "Toca uno de los puntos para poner una ficha. Los puntos marcan las jugadas válidas: cada jugada debe encerrar al menos una línea de fichas de Hops entre tu ficha nueva y otra tuya, en horizontal, vertical o diagonal.",
@@ -596,7 +596,7 @@ const es: GuideSet = {
     },
     checkers: {
       intro:
-        "Juega a las damas online gratis contra Hops, la rana, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación. También puedes jugar a las damas online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega a las damas online gratis contra Hops, la tortuga, en tres niveles, o contra un amigo en la misma pantalla. Jugamos las damas clásicas de 8×8 con reglas inglesas (damas americanas): comer es obligatorio, hay capturas múltiples y coronación. También puedes jugar a las damas online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú juegas con los nenúfares verdes de abajo y empiezas; Hops juega con las fichas de madera. Las fichas solo se colocan en las casillas de agua.",
         "Toca una ficha y luego una casilla brillante, o arrástrala. Un peón avanza una casilla en diagonal hacia delante.",
@@ -654,7 +654,7 @@ const es: GuideSet = {
     },
     ludo: {
       intro:
-        "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la rana Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
+        "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la tortuga Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos jugáis y pulsa Empezar.",
         "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
@@ -676,7 +676,7 @@ const es: GuideSet = {
         ["¿Qué pasa si saco tres 6 seguidos?", "Tu turno termina enseguida y el tercer 6 no se juega. Tira el siguiente jugador."],
         ["¿Se puede comer en una estrella?", "No. Las estrellas y las casillas de salida son seguras: ahí no se puede comer y pueden compartirlas fichas de distinto color."],
         ["¿Hace falta el número exacto para llegar a casa?", "Sí. Una ficha solo entra en casa con el número justo. Si la tirada es mayor, mueve otra ficha."],
-        ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hops, el pato Pip y la tortuga Shelly), o elige Amigos y pasaos el dispositivo."],
+        ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hops, el pato Pip y el caracol Shelly), o elige Amigos y pasaos el dispositivo."],
         ["¿Los bots juegan bien?", "En Fácil mueven casi al azar, en Medio juegan con cabeza aunque se equivocan de vez en cuando, y en Difícil siempre buscan comer fichas, casillas seguras y el camino más rápido a casa."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Si sales a mitad, la partida se guarda."],
         ["¿Puedo jugar al Ludo online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. En una mesa caben hasta cuatro personas. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
@@ -685,7 +685,7 @@ const es: GuideSet = {
     },
     dominoes: {
       intro:
-        "Juega al dominó online gratis contra Hops, la rana. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas. También puedes jugar al dominó online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega al dominó online gratis contra Hops, la tortuga. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas. También puedes jugar al dominó online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
         "Tú y Hops recibís 7 fichas de un juego de 28 (doble seis). El resto queda boca abajo en el pozo.",
         "Sale quien tenga el doble más alto (6-6, luego 5-5…). Si nadie tiene dobles, sale la ficha que más pesa.",
@@ -776,7 +776,7 @@ const es: GuideSet = {
         "Arrastra en cualquier parte del lago para mover el tronco a izquierda y derecha. En el ordenador, mueve el ratón o usa las flechas.",
         "Levanta el dedo, haz clic o pulsa Espacio para lanzar la perla. El punto del tronco donde golpea decide el ángulo: el centro la manda recta hacia arriba y los extremos hacia los lados.",
         "Rompe todas las conchas, piedras y bloques de hielo para superar el nivel. Las conchas se rompen de un golpe, las piedras de dos y el hielo de tres. Las rocas con musgo no se rompen nunca: rebota a su alrededor.",
-        "Atrapa las burbujas que caen de los ladrillos rotos: Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso y Rana láser. Si se te escapa una, se hunde en el lago.",
+        "Atrapa las burbujas que caen de los ladrillos rotos: Tronco largo, Tres perlas, Perla lenta, Tronco pegajoso y Tortuga láser. Si se te escapa una, se hunde en el lago.",
         "Si la perla cae por debajo del tronco, pierdes una vida. Supera los cinco niveles de una dificultad, o el nivel diario, antes de quedarte sin perlas.",
       ],
       tips: [
@@ -791,7 +791,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega a Brick Breaker?", "Mueve el tronco bajo la perla para que rebote hacia arriba y rompe todos los ladrillos. El punto donde cae la perla en el tronco fija su ángulo. Si cae al lago, pierdes una vida."],
         ["¿Cómo se apunta en Brick Breaker?", "Con la parte del tronco donde cae la perla. El centro la manda casi recta hacia arriba; cuanto más cerca de un extremo, más se inclina hacia ese lado, hasta unos 60 grados."],
-        ["¿Qué hacen los potenciadores?", "Tronco largo ensancha el tronco, Tres perlas divide la perla en tres, Perla lenta la frena, Tronco pegajoso la atrapa para que apuntes y Rana láser se sienta en el tronco y dispara a los ladrillos."],
+        ["¿Qué hacen los potenciadores?", "Tronco largo ensancha el tronco, Tres perlas divide la perla en tres, Perla lenta la frena, Tronco pegajoso la atrapa para que apuntes y Tortuga láser se sienta en el tronco y dispara a los ladrillos."],
         ["¿Brick Breaker es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
         ["¿Hay un nivel diario de Brick Breaker?", "Sí. Cada día a medianoche aparece un nivel diario nuevo, igual para todos los jugadores, así que puedes comparar puntos con tus amigos y en la clasificación."],
         ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
@@ -910,7 +910,7 @@ const es: GuideSet = {
     },
     pingpong: {
       intro:
-        "Juega al ping pong gratis online contra Hops la rana en una mesa que flota en el lago. Mueve la paleta, da ángulo con el borde, desliza para darle efecto y gana el peloteo mientras la bola se acelera. Gana quien llegue a 11 con dos puntos de ventaja. Elige Fácil, Medio o Difícil, juega 2 jugadores en el mismo móvil o teclado, o juega en línea con un amigo en tiempo real.",
+        "Juega al ping pong gratis online contra Hops la tortuga en una mesa que flota en el lago. Mueve la paleta, da ángulo con el borde, desliza para darle efecto y gana el peloteo mientras la bola se acelera. Gana quien llegue a 11 con dos puntos de ventaja. Elige Fácil, Medio o Difícil, juega 2 jugadores en el mismo móvil o teclado, o juega en línea con un amigo en tiempo real.",
       howTo: [
         "Arrastra en cualquier parte de la mesa para mover la paleta. En el ordenador, usa el ratón, W/S o las flechas.",
         "Devuelve la bola más allá de la paleta de Hops. El punto donde toca la paleta marca el ángulo: el centro la manda recta y los bordes, hacia los lados.",
@@ -938,7 +938,7 @@ const es: GuideSet = {
     },
     mancala: {
       intro:
-        "Juega al Mancala gratis online en un tablero de madera tallada que flota en el lago. Toma las perlas de uno de tus hoyos y siémbralas alrededor del tablero, una en cada hoyo. Si la última cae en tu almacén repites turno; si cae en un hoyo vacío tuyo, capturas. Juega contra la rana Hops en fácil, medio o difícil, con un amigo en la misma pantalla u online, o resuelve el puzle diario.",
+        "Juega al Mancala gratis online en un tablero de madera tallada que flota en el lago. Toma las perlas de uno de tus hoyos y siémbralas alrededor del tablero, una en cada hoyo. Si la última cae en tu almacén repites turno; si cae en un hoyo vacío tuyo, capturas. Juega contra la tortuga Hops en fácil, medio o difícil, con un amigo en la misma pantalla u online, o resuelve el puzle diario.",
       howTo: [
         "El tablero tiene dos filas de seis hoyos con cuatro piedras cada uno y un almacén en cada extremo. Tus hoyos son la fila de abajo y tu almacén es el de la derecha.",
         "Toca uno de tus hoyos para tomar todas sus piedras. Se siembran de una en una en los hoyos siguientes: hacia la derecha por tu fila, en tu almacén y luego por la fila de arriba. El almacén del rival se salta.",
@@ -968,7 +968,7 @@ const es: GuideSet = {
     },
     hearts: {
       intro:
-        "Juega gratis al juego de Corazones (Hearts) contra la rana Hops y sus amigos Pip y Shelly. Pasa tres cartas, sigue el palo y esquiva los corazones y la reina de picas: cada corazón vale 1 punto y la reina 13. Si te llevas los 26, disparas a la luna. La partida termina cuando alguien llega a 100 y gana quien tenga menos puntos. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega online con 2 a 4 amigos.",
+        "Juega gratis al juego de Corazones (Hearts) contra la tortuga Hops y sus amigos Pip y Shelly. Pasa tres cartas, sigue el palo y esquiva los corazones y la reina de picas: cada corazón vale 1 punto y la reina 13. Si te llevas los 26, disparas a la luna. La partida termina cuando alguien llega a 100 y gana quien tenga menos puntos. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega online con 2 a 4 amigos.",
       howTo: [
         "En cada mano recibes 13 cartas. Antes de jugar, toca 3 cartas para pasarlas y pulsa Pasar. Se pasa a la izquierda, a la derecha y al frente, y cada cuarta mano no se pasa.",
         "Quien tiene el 2 de tréboles sale con él en la primera baza. Hacia la izquierda, cada jugador juega una carta.",
@@ -997,7 +997,7 @@ const es: GuideSet = {
     },
     spades: {
       intro:
-        "Juega a Spades gratis online en pareja con Hops la rana contra Pip y Shelly. Apuesta cuántas bazas harás, sigue el palo y fálla con picas, que ganan a cualquier otro palo. Cumple la apuesta de tu equipo para sumar 10 puntos por baza, evita las bazas de más (sobras) o apuesta Nil y no hagas ninguna. Gana el primer equipo que llega a 500, o a 250 en la partida corta. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega a Spades online con amigos.",
+        "Juega a Spades gratis online en pareja con Hops la tortuga contra Pip y Shelly. Apuesta cuántas bazas harás, sigue el palo y fálla con picas, que ganan a cualquier otro palo. Cumple la apuesta de tu equipo para sumar 10 puntos por baza, evita las bazas de más (sobras) o apuesta Nil y no hagas ninguna. Gana el primer equipo que llega a 500, o a 250 en la partida corta. Elige Fácil, Medio o Difícil, prueba el reparto del día o juega a Spades online con amigos.",
       howTo: [
         "Cada jugador recibe 13 cartas. Tú estás abajo y Hops, tu pareja, enfrente; Pip y Shelly forman el otro equipo.",
         "Apuesta cuántas bazas crees que ganarás, de 1 a 13, o Nil si crees que no harás ninguna. Tu apuesta y la de Hops suman el contrato de tu equipo.",
@@ -1056,7 +1056,7 @@ const es: GuideSet = {
     },
     belote: {
       intro:
-        "Juega a la belote gratis online, el clásico juego de cartas francés, en pareja con Hops la rana contra Pip y Shelly. Toma el palo de la carta vuelta como triunfo o pasa, sigue el palo, falla cuando debas y canta belote y rebelote con el rey y la reina de triunfo. El equipo que toma debe sumar más puntos que los defensores o queda dedans. Gana el primer equipo que llega a 1000 (o a 500 o 1500). Elige Fácil, Medio o Difícil, activa los anuncios si quieres o juega a la belote online con amigos.",
+        "Juega a la belote gratis online, el clásico juego de cartas francés, en pareja con Hops la tortuga contra Pip y Shelly. Toma el palo de la carta vuelta como triunfo o pasa, sigue el palo, falla cuando debas y canta belote y rebelote con el rey y la reina de triunfo. El equipo que toma debe sumar más puntos que los defensores o queda dedans. Gana el primer equipo que llega a 1000 (o a 500 o 1500). Elige Fácil, Medio o Difícil, activa los anuncios si quieres o juega a la belote online con amigos.",
       howTo: [
         "32 cartas, del 7 al as. Tú y Hops (enfrente) contra Pip y Shelly. Cada uno recibe 5 cartas y se vuelve la siguiente.",
         "Toma el palo de la carta vuelta como triunfo, o pasa. Si todos pasan, en la segunda vuelta puedes elegir otro palo.",
@@ -1086,7 +1086,7 @@ const es: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Juega a las damas chinas gratis online contra Hops la rana y sus amigos de la charca, o pasad el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
+        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos de la charca, o pasad el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos de la charca si sois más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
         "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un hueco que brille. Un punto pequeño es un paso; un anillo, un salto.",
@@ -1118,7 +1118,7 @@ const es: GuideSet = {
     },
     batak: {
       intro:
-        "Juega a Batak gratis online, el juego de bazas favorito de Turquía, contra la rana Hops y sus amigos del estanque Shelly y Pip. Gana la subasta, elige el triunfo y haz al menos las bazas que pujaste, o te hundes y pierdes tu puja. Juega Batak con subasta (İhaleli Batak, cada uno para sí) o Batak por parejas (Eşli Batak) con Hops, elige Fácil, Medio o Difícil, prueba el reparto diario o juega online con hasta tres amigos. Si conoces el Spades o el Whist, te sentirás como en casa.",
+        "Juega a Batak gratis online, el juego de bazas favorito de Turquía, contra la tortuga Hops y sus amigos del estanque Shelly y Pip. Gana la subasta, elige el triunfo y haz al menos las bazas que pujaste, o te hundes y pierdes tu puja. Juega Batak con subasta (İhaleli Batak, cada uno para sí) o Batak por parejas (Eşli Batak) con Hops, elige Fácil, Medio o Difícil, prueba el reparto diario o juega online con hasta tres amigos. Si conoces el Spades o el Whist, te sentirás como en casa.",
       howTo: [
         "Cada jugador recibe 13 cartas. Se juega hacia la derecha (en sentido antihorario), como en Turquía, y empieza a pujar quien está a la derecha del que reparte.",
         "La subasta: puja cuántas bazas harás, más que la última puja, o pasa. Las pujas empiezan en 4 (7 por parejas) y llegan a 13. Quien pasa queda fuera; si todos pasan, quien reparte tiene que quedársela con 4.",
@@ -1149,7 +1149,7 @@ const es: GuideSet = {
     },
     farkle: {
       intro:
-        "Juega gratis a Farkle online, el clásico juego de dados en el que te la juegas, conocido en España y Latinoamérica como Diez mil. Tira seis dados, aparta los que puntúan y decide: vuelve a tirar para sumar más o guarda los puntos antes de que un Farkle te deje sin nada. Compite con Hops la rana y sus amigos de la charca hasta 10.000, pasa el móvil entre 2 y 4 jugadores o juega a Farkle online con amigos.",
+        "Juega gratis a Farkle online, el clásico juego de dados en el que te la juegas, conocido en España y Latinoamérica como Diez mil. Tira seis dados, aparta los que puntúan y decide: vuelve a tirar para sumar más o guarda los puntos antes de que un Farkle te deje sin nada. Compite con Hops la tortuga y sus amigos de la charca hasta 10.000, pasa el móvil entre 2 y 4 jugadores o juega a Farkle online con amigos.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo entre 2 y 4 jugadores. Elige cuántos jugáis y pulsa Empezar.",
         "Pulsa Tirar para lanzar seis dados y toca los que puntúan para apartarlos: cada 1 vale 100, cada 5 vale 50 y un trío vale la cara × 100 (tres 1 valen 1.000). Si tocas un dado de un trío, se eligen los tres.",
@@ -1180,7 +1180,7 @@ const es: GuideSet = {
     },
     yatzy: {
       intro:
-        "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la rana en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",
+        "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la tortuga en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo de 2 a 4 jugadores. Elige el número de jugadores, la hoja (Clásica o Escandinava) y pulsa Empezar.",
         "Pulsa Tirar para lanzar cinco dados. Toca los dados que quieras guardar (se levantan y dicen Guardado) y vuelve a tirar los demás. Puedes tirar hasta tres veces por turno; los puntos del botón Tirar indican cuántas tiradas te quedan.",
@@ -1210,7 +1210,7 @@ const es: GuideSet = {
     },
     okey: {
       intro:
-        "Juega gratis al Okey online, el juego de fichas turco que se juega en cada café: 106 fichas y cuatro jugadores. Juegas con Hops la rana y sus amigos del estanque, Pip y Shelly. Roba una ficha, tira otra y sé el primero en colocar tus 14 fichas en escaleras y grupos, o en siete parejas. El okey es comodín, y el indicador te dice qué ficha es. Elige Fácil, Medio o Difícil, o juega al Okey en línea con amigos, hasta cuatro personas por mesa.",
+        "Juega gratis al Okey online, el juego de fichas turco que se juega en cada café: 106 fichas y cuatro jugadores. Juegas con Hops la tortuga y sus amigos del estanque, Pip y Shelly. Roba una ficha, tira otra y sé el primero en colocar tus 14 fichas en escaleras y grupos, o en siete parejas. El okey es comodín, y el indicador te dice qué ficha es. Elige Fácil, Medio o Difícil, o juega al Okey en línea con amigos, hasta cuatro personas por mesa.",
       howTo: [
         "Hay 106 fichas: los números del 1 al 13 en rojo, amarillo, azul y negro, dos de cada, y dos falsos comodines. Tras el reparto se pone boca arriba una ficha: el indicador.",
         "El okey es la ficha siguiente al indicador en el mismo color (después del 13 viene el 1). Los dos okeys son comodines y valen por cualquier ficha; los falsos comodines valen por el número y color del propio okey. En el centro de la mesa se ve el okey con un borde dorado.",
@@ -1300,7 +1300,7 @@ const es: GuideSet = {
     },
     backgammon: {
       intro:
-        "Juega al backgammon gratis online en un tablero de madera que flota en el lago. Tira los dados, lleva tus 15 fichas alrededor del tablero, come las fichas sueltas del rival y saca todas las tuyas primero. Juega partidos a 1, 3 o 5 puntos contra la rana Hops en fácil, medio o difícil, con o sin cubo de doblaje, o contra un amigo en la misma pantalla o en línea.",
+        "Juega al backgammon gratis online en un tablero de madera que flota en el lago. Tira los dados, lleva tus 15 fichas alrededor del tablero, come las fichas sueltas del rival y saca todas las tuyas primero. Juega partidos a 1, 3 o 5 puntos contra la tortuga Hops en fácil, medio o difícil, con o sin cubo de doblaje, o contra un amigo en la misma pantalla o en línea.",
       howTo: [
         "Juegas con las fichas verdes y las mueves hacia tu casa, abajo a la derecha, de la punta 24 a la punta 1. Hops juega con las fichas de madera en sentido contrario.",
         "Para empezar, cada uno tira un dado. El dado más alto empieza y juega los dos números. Después, tus dados se tiran solos al comienzo de cada turno.",
@@ -1332,7 +1332,7 @@ const es: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Juega al Timbiriche gratis online contra Hops la rana, o pasad el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazáis líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
+        "Juega al Timbiriche gratis online contra Hops la tortuga, o pasad el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazáis líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra Hops (sus amigos de la charca se unen con 3 o 4 jugadores), o Amigos para jugar en un solo dispositivo. Elige un tablero de 3×3, 5×5 o 7×7 cajas y pulsa Empezar.",
         "En tu turno, traza una línea entre dos puntos vecinos: toca el hueco entre ellos o arrastra de un punto al siguiente.",

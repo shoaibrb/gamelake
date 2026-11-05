@@ -57,6 +57,7 @@ import { golfStrings, lessonText, vsParText } from "./strings";
 import { teachSteps, type Lesson } from "./teach";
 import s from "./minigolf.module.css";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
+import { HopsBadge } from "@/components/HopsBadge";
 
 type Mode = "easy" | "medium" | "hard" | "daily" | "party";
 type Solo = "easy" | "medium" | "hard";
@@ -1250,7 +1251,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
             )}
             {thinking && (
               <div className={s.thinking} aria-hidden="true">
-                🐸 …
+                <HopsBadge size={18} /> …
               </div>
             )}
           </div>

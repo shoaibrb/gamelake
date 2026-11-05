@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as vitórias-régias verdes e o sapo Hops com os discos de madeira escura, e as peças ficam nas casas de água.",
+          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as vitórias-régias verdes e o Hops com os discos de madeira escura, e as peças ficam nas casas de água.",
         },
         {
           type: "p",

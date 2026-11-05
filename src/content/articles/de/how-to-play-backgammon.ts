@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Lust auf eine Partie? Bei [Backgammon auf GameLake](/de/spiele/backgammon/) spielst du gegen den Frosch Hops in drei Stufen, reichst das Handy an einen Freund weiter oder spielst online, wobei der Server würfelt. **Zeig's mir** schlägt dir einen Zug vor und erklärt ihn. Danach lohnt sich unser Ratgeber zur [Backgammon-Strategie](/de/ratgeber/backgammon-strategie/).",
+          text: "Lust auf eine Partie? Bei [Backgammon auf GameLake](/de/spiele/backgammon/) spielst du gegen die Schildkröte Hops in drei Stufen, reichst das Handy an einen Freund weiter oder spielst online, wobei der Server würfelt. **Zeig's mir** schlägt dir einen Zug vor und erklärt ihn. Danach lohnt sich unser Ratgeber zur [Backgammon-Strategie](/de/ratgeber/backgammon-strategie/).",
         },
       ],
     },

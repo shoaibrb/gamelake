@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo online mantém as partes do ping pong que fazem ele divertido numa tela. Você e o sapo Hops ficam frente a frente numa mesa que flutua no lago. Você desliza a raquete pela sua ponta; a bola vem até você sem quicar na mesa, e se ela passa por uma raquete, o outro jogador ganha o ponto. Quem fizer 11 vence, com 2 de vantagem, e o saque troca a cada dois pontos.",
+          text: "O jogo online mantém as partes do ping pong que fazem ele divertido numa tela. Você e o Hops ficam frente a frente numa mesa que flutua no lago. Você desliza a raquete pela sua ponta; a bola vem até você sem quicar na mesa, e se ela passa por uma raquete, o outro jogador ganha o ponto. Quem fizer 11 vence, com 2 de vantagem, e o saque troca a cada dois pontos.",
         },
         {
           type: "diagram",

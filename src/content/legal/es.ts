@@ -16,7 +16,7 @@ const es: LegalSet = {
       {
         heading: "Te presentamos a Hops",
         body: [
-          "Hops es la rana que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
+          "Hops es la tortuga que vive en el lago. Te anima, suda cuando estás cerca de un pez globo, juega contra ti en los juegos de mesa y colecciona sombreros a medida que subes de nivel.",
         ],
       },
       {

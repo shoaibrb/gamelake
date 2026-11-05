@@ -7,6 +7,7 @@ import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { ACCENT_BASE, ACCENT_MIN, LOOK_LINE_MAX, cleanHex, cleanLook, contrast, onAccentFor, type SponsorLook } from "@/lib/sponsorLook";
 import s from "./admin.module.css";
+import { HopsBadge } from "@/components/HopsBadge";
 
 
 
@@ -533,7 +534,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
         {data?.rows.map((p) => (
           <button key={p.id} type="button" className={s.tr} onClick={() => onOpen(p.id)}>
             <span className={s.who}>
-              {hatEmoji[p.hat] ?? "🐸"} <b>{p.name}</b>
+              {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b>
               {p.username ? <em>@{p.username}</em> : <em className={s.dim}>guest</em>}
               {!!p.banned && <i className={s.ban}>banned</i>}
             </span>
@@ -588,7 +589,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
         ) : (
           <>
             <h2>
-              {hatEmoji[d.user.hat] ?? "🐸"} {d.user.name}
+              {hatEmoji[d.user.hat] || <HopsBadge size={16} />} {d.user.name}
             </h2>
             <p className={s.muted}>
               {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}

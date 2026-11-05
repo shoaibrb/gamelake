@@ -29,7 +29,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Playing online does the bookkeeping for you. On GameLake you play against **Hops the frog**: your lake is shown with your boats, Hops' lake is hidden, and every hit and miss is marked automatically.",
+          text: "Playing online does the bookkeeping for you. On GameLake you play against **Hops the turtle**: your lake is shown with your boats, Hops' lake is hidden, and every hit and miss is marked automatically.",
         },
       ],
     },

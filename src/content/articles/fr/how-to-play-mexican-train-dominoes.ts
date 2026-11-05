@@ -22,7 +22,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "**À propos de GameLake** : notre [jeu de dominos](/fr/jeux/dominos/) est le jeu classique à deux, avec pioche ou bloqué, avec un jeu double-six, contre Hops la grenouille, et pas le train mexicain. Mais on y assortit et on y compte de la même façon : c'est un moyen rapide de s'entraîner entre deux soirées jeux en famille.",
+          text: "**À propos de GameLake** : notre [jeu de dominos](/fr/jeux/dominos/) est le jeu classique à deux, avec pioche ou bloqué, avec un jeu double-six, contre Hops la tortue, et pas le train mexicain. Mais on y assortit et on y compte de la même façon : c'est un moyen rapide de s'entraîner entre deux soirées jeux en famille.",
         },
       ],
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer au train mexicain sur GameLake ?",
-      "Non. Les dominos de GameLake sont le jeu classique avec pioche ou bloqué, avec un jeu double-six, en tête-à-tête contre Hops la grenouille, gratuitement dans votre navigateur.",
+      "Non. Les dominos de GameLake sont le jeu classique avec pioche ou bloqué, avec un jeu double-six, en tête-à-tête contre Hops la tortue, gratuitement dans votre navigateur.",
     ],
   ],
   related: [

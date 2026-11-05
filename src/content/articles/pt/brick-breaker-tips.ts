@@ -92,7 +92,7 @@ const article: TranslatedArticle = {
           items: [
             "Quebre os **blocos resistentes** (pedras e gelo) durante um combo quando puder: um bloco de gelo vale 40 pontos, então com ×5 vira 200.",
             "**Três pérolas** é uma máquina de combos. Várias pérolas quebram blocos enquanto o combo sobe, e ele só zera quando uma delas toca no tronco.",
-            "Os disparos do **Sapo laser** também contam: cada bloco que ele quebra soma ao combo.",
+            "Os disparos do **Tartaruga laser** também contam: cada bloco que ele quebra soma ao combo.",
           ],
         },
       ],
@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
               "Pegue, deslize até onde quiser e solte o dedo para mandar a pérola exatamente onde mirou.",
             ],
             [
-              "Sapo laser",
+              "Tartaruga laser",
               "Pare o tronco embaixo de uma coluna de pedras ou gelo e deixe os disparos abrirem caminho.",
             ],
           ],

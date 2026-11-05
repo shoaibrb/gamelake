@@ -143,7 +143,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Listo para jugar? La [Belote de GameLake](/es/juegos/belote/) te pone de pareja con Hops la rana, con **Enséñame** para saber si tomar y qué carta jugar.",
+          text: "¿Listo para jugar? La [Belote de GameLake](/es/juegos/belote/) te pone de pareja con Hops la tortuga, con **Enséñame** para saber si tomar y qué carta jugar.",
         },
       ],
     },
