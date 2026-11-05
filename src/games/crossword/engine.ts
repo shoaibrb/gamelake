@@ -226,6 +226,7 @@ export function dayIndex(key: string): number {
 export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
   const rand = mulberry32(hashSeed(`gamelake-cw-${locale}-${key}`));
   if (key < ROTATION_FROM) return generate(locale, "medium", rand, core[locale]);
+  if (key >= MIXED_FROM) return mixedDaily(locale, key, rand);
   const all = clues[locale];
   const blocks = Math.max(1, Math.floor(all.length / DAILY_BLOCK));
   const day = dayIndex(key);
@@ -250,6 +251,48 @@ export function dailyPuzzle(locale: Locale, key = todayKey()): Puzzle {
   return p.entries.length >= CFG.medium.words
     ? p
     : generate(locale, "medium", rand, [...slice, ...order.slice(blocks * DAILY_BLOCK)]);
+}
+
+/** From this day on the dailies use mixedDaily: smaller word slices that keep re-mixing, so words come back less often. */
+const MIXED_FROM = "2026-11-08";
+/** Words offered per day in mixedDaily (8 are used). */
+const MIX_BLOCK = 20;
+/** Days whose words are mixed together for the next round. */
+const MIX_GROUP = 2;
+
+/**
+ * The language's word list in the order used during one round. Round 0 is a plain shuffle; each later round
+ * shuffles the words only within runs of MIX_GROUP days (the runs shift every round, so words drift through
+ * the whole list over time). A word therefore comes back close to one round after it was offered, never days
+ * later, while each day still meets new company.
+ */
+function mixedOrder(locale: Locale, round: number): [string, string][] {
+  const all = clues[locale];
+  let order = shuffle(all.slice(), mulberry32(hashSeed(`gamelake-cw2-${locale}-0`)));
+  const run = MIX_BLOCK * MIX_GROUP;
+  for (let c = 1; c <= round; c++) {
+    const rand = mulberry32(hashSeed(`gamelake-cw2-${locale}-${c}`));
+    const off = (c % MIX_GROUP) * MIX_BLOCK;
+    const next: [string, string][] = [];
+    const cuts = [0, ...Array.from({ length: Math.ceil(all.length / run) + 1 }, (_, j) => off + j * run).filter((x) => x > 0 && x < all.length), all.length];
+    for (let j = 0; j + 1 < cuts.length; j++) next.push(...shuffle(order.slice(cuts[j], cuts[j + 1]), rand));
+    order = next;
+  }
+  return order;
+}
+
+function mixedDaily(locale: Locale, key: string, rand: () => number): Puzzle {
+  const days = Math.floor(clues[locale].length / MIX_BLOCK);
+  const n = dayIndex(key) - dayIndex(MIXED_FROM);
+  const order = mixedOrder(locale, Math.floor(n / days));
+  const b = n % days;
+  const slice = order.slice(b * MIX_BLOCK, (b + 1) * MIX_BLOCK);
+  let p = generate(locale, "medium", rand, slice);
+  for (let k = 0; k < 6 && p.entries.length < CFG.medium.words; k++) {
+    const q = generate(locale, "medium", rand, slice);
+    if (q.entries.length > p.entries.length) p = q;
+  }
+  return p;
 }
 
 /* ---------------- Teach me ---------------- */

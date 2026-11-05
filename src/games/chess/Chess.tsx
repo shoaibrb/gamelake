@@ -618,6 +618,8 @@ export function Chess({ locale }: { locale: Locale }) {
     if (!d.moved) {
       if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 6) return;
       d.moved = true;
+      // the last move's slide has played: drop it, or the piece would slide in again when this drag ends
+      setAnim(null);
       unlock();
       boardRef.current?.setPointerCapture(e.pointerId);
       setSel(d.from);
@@ -1286,6 +1288,7 @@ export function Chess({ locale }: { locale: Locale }) {
                       key={slide ? `${i}-${slide.id}` : `${i}${p}`}
                       className={`${s.pc} ${slide ? s.slide : ""} ${drag?.from === i ? s.lifted : ""}`}
                       style={slide ? ({ "--fx": `${slide.dx * 100}%`, "--fy": `${slide.dy * 100}%` } as CSSProperties) : undefined}
+                      onAnimationEnd={slide ? () => setAnim((a) => (a?.id === slide.id ? null : a)) : undefined}
                     >
                       <Piece p={p} />
                     </span>

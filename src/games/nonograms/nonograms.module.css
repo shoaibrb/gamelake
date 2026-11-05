@@ -16,7 +16,8 @@
   --clueInk: #0a1f2b;
   position: relative;
   display: grid;
-  padding: 3px;
+  box-sizing: border-box;
+  padding: 3px 9px 9px 3px;
   border-radius: 14px;
   background: var(--paper);
   box-shadow:
@@ -394,8 +395,7 @@
     padding-top: 24px;
   }
   .board {
-    padding: 2px;
-    border-radius: 10px;
+    border-radius: 11px;
   }
   .btn {
     font-size: 13.5px;

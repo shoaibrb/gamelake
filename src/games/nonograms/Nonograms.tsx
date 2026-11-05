@@ -199,6 +199,9 @@ function lessonText(t: NgStrings, l: Lesson) {
   }
 }
 
+/** The paper's padding around clues and grid: 3px top and left, 9px right and bottom (see .board). */
+const FRAME = 12;
+
 /** Rough pixel width of a row clue at a font size (digits are ~0.62em in the display font). */
 const clueW = (cl: number[], f: number) =>
   (cl.length ? cl : [0]).reduce((a, n) => a + String(n).length, 0) * f * 0.62 +
@@ -968,9 +971,11 @@ export function Nonograms({ locale }: { locale: Locale }) {
   const phone = W < 560;
   const maxRuns = Math.max(...clues.cols.map((cl) => Math.max(1, cl.length)));
   const fit = (f: number) => {
-    const rw = Math.ceil(Math.max(...clues.rows.map((cl) => clueW(cl, f))));
-    const ch = Math.ceil(maxRuns * f * 1.12 + 8);
-    const byW = (W - rw - 6) / puzzle.w;
+    // the clue strips are at least a few numbers deep, so the corner is a square with room for the preview
+    const least = Math.ceil(f * 3.4 + 8);
+    const rw = Math.max(least, Math.ceil(Math.max(...clues.rows.map((cl) => clueW(cl, f)))));
+    const ch = Math.max(least, Math.ceil(maxRuns * f * 1.12 + 8));
+    const byW = (W - rw - FRAME) / puzzle.w;
     const byH = phone ? Infinity : (size.avail - 440 - ch) / puzzle.h;
     const cell = Math.floor(Math.min(byW, byH, phone ? 40 : 44));
     return { f, rw, ch, cell };
@@ -980,7 +985,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
   );
   if (L.cell < 20) L = fit(Math.max(8.5, L.f - 1.5));
   if (!phone && L.cell < 24)
-    L = { ...L, cell: Math.min(24, Math.floor((W - L.rw - 6) / puzzle.w)) };
+    L = { ...L, cell: Math.min(24, Math.floor((W - L.rw - FRAME) / puzzle.w)) };
   const cell = Math.max(14, L.cell);
   const boardW = L.rw + cell * puzzle.w;
 
@@ -1139,7 +1144,7 @@ export function Nonograms({ locale }: { locale: Locale }) {
             className={`${s.board} ${won ? s.won : ""}`}
             style={
               {
-                width: boardW + 6,
+                width: boardW + FRAME,
                 "--cell": `${cell}px`,
                 "--clue": `${L.f}px`,
                 gridTemplateColumns: `${L.rw}px ${cell * puzzle.w}px`,

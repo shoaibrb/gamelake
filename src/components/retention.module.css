@@ -830,3 +830,34 @@
     width: auto;
   }
 }
+
+/* Narrow phones: Hops and the ring side by side, the speech bubble full width under them (pointing up at Hops) */
+@media (max-width: 480px) {
+  .todayRow {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    row-gap: 12px;
+  }
+  .hopCol {
+    display: contents;
+  }
+  .ringCol {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .hopBubble {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 0;
+  }
+  .hopBubble::before {
+    left: 40px;
+    top: -7px;
+    margin-top: 0;
+    border: 7px solid transparent;
+    border-top: 0;
+    border-bottom-color: var(--surface);
+  }
+}

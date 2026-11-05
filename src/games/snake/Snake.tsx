@@ -29,6 +29,8 @@ const DIRS: Record<string, P> = { up: { x: 0, y: -1 }, down: { x: 0, y: 1 }, lef
 const TEACH_SLOW = 1.4;
 /** A new coaching line waits at least this long, so each one can be read. */
 const TIP_MS = 2600;
+/** A turn shows within this long: the rest of the current step is sped up to fit. */
+const RUSH_MS = 40;
 const stepFor = (st: { mode: Mode; snake: P[]; teach: boolean }) =>
   Math.round(Math.max(55, STEP[st.mode] - Math.floor(st.snake.length / 5) * 3) * (st.teach ? TEACH_SLOW : 1));
 
@@ -81,6 +83,8 @@ export function Snake({ locale }: { locale: Locale }) {
     food: [] as Food[],
     last: 0,
     acc: 0,
+    /** How much faster the current step runs because a turn is waiting (1 = normal pace). */
+    rush: 1,
     grow: 0,
     score: 0,
     combo: 0,
@@ -174,6 +178,7 @@ export function Snake({ locale }: { locale: Locale }) {
       st.prev = st.snake.map((p) => ({ ...p }));
       st.dir = DIRS.right;
       st.queue = [];
+      st.rush = 1;
       st.food = [];
       st.grow = 0;
       st.score = 0;
@@ -210,6 +215,7 @@ export function Snake({ locale }: { locale: Locale }) {
       st.status = "playing";
       st.last = performance.now();
       st.acc = 0;
+      st.rush = 1;
       setStatus("playing");
       if (!st.teach) say("happy", pick(msStrings[locale].hop.happy));
     }
@@ -223,11 +229,11 @@ export function Snake({ locale }: { locale: Locale }) {
     if (d.x === -lastDir.x && d.y === -lastDir.y) return; // no reversing into yourself
     if (d.x === lastDir.x && d.y === lastDir.y) return;
     if (st.queue.length < 3) st.queue.push(d);
-    // respond right away: if this is the only turn waiting and the snake is already
-    // a third of the way into its step, finish the step now instead of waiting it out
+    // respond right away: the head glides quickly (not jumps) to the middle of its square and turns there,
+    // instead of waiting out the rest of the step
     if (st.status === "playing" && st.queue.length === 1) {
-      const stepMs = stepFor(st);
-      if (st.acc >= stepMs * 0.33) st.acc = stepMs;
+      const left = stepFor(st) - st.acc;
+      st.rush = left > RUSH_MS ? left / RUSH_MS : 1;
     }
     if (st.teach) tipRef.current();
     haptic(4);
@@ -361,9 +367,18 @@ export function Snake({ locale }: { locale: Locale }) {
       if (st.status === "playing") {
         const dt = Math.min(100, now - st.last);
         st.last = now;
-        st.acc += dt;
         const stepMs = stepFor(st);
         let stepped = false;
+        if (st.rush > 1) {
+          // a turn is waiting: finish this step faster, then carry on at the normal pace
+          st.acc += dt * st.rush;
+          if (st.acc >= stepMs) {
+            st.acc = Math.min(stepMs * 0.25, (st.acc - stepMs) / st.rush);
+            st.rush = 1;
+            step();
+            stepped = true;
+          }
+        } else st.acc += dt;
         while (st.acc >= stepMs && st.status === "playing") {
           st.acc -= stepMs;
           step();
@@ -459,6 +474,7 @@ export function Snake({ locale }: { locale: Locale }) {
       st.prev = st.snake.map((p) => ({ ...p }));
       st.dir = DIRS[dir];
       st.queue = [];
+      st.rush = 1;
       st.grow = 0;
       st.food = food.map((f) => ({ ...f, kind: "apple" as const, born: performance.now() }));
       st.tipKind = "";
