@@ -566,3 +566,13 @@ a.endSponsor:focus-visible {
     display: none;
   }
 }
+
+/* full screen on a very short window (see GameShell): the game keeps a playable size and the full-screen
+   view scrolls (the player is the scroller) instead of cutting the game off */
+:global(html.gl-full.gl-tall) .root {
+  height: auto;
+  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+}
+:global(html.gl-full.gl-tall) .stage {
+  flex: none;
+}

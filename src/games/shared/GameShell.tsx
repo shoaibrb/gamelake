@@ -87,6 +87,9 @@ type Props = {
 };
 
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
+/** The smallest a game is shrunk to in full screen; below this the page scrolls instead. */
+const MIN_FIT = 0.6;
+
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
   // a sponsor's colour theme: the main buttons and highlights take the sponsor's accent (gamelake.com only)
@@ -163,16 +166,27 @@ export function GameShell(p: Props) {
       raf = requestAnimationFrame(() => {
         if (!html.classList.contains("gl-full")) {
           fit.style.removeProperty("--fit");
+          html.classList.remove("gl-tall");
           return;
         }
+        const root = stage.parentElement;
         const cs = getComputedStyle(stage);
-        const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        // the room the game has: the window, less the bar, Hops' line and the controls under the lake
+        // (worked out from the window, not the lake, so it gives the same answer in either layout below)
+        const others = root ? root.getBoundingClientRect().height - stage.getBoundingClientRect().height : 0;
+        const availH = window.innerHeight - 12 - others - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         // DOM boards may also grow (up to 1.4×) to use a big screen; canvas games only shrink, since they draw
         // at their own size and would blur
         const canvas = [...fit.querySelectorAll("canvas")].some((c) => c.offsetWidth * c.offsetHeight > 40000);
-        const k = Math.min(canvas ? 1 : 1.4, availH / Math.max(1, fit.scrollHeight), availW / Math.max(1, fit.scrollWidth));
-        fit.style.setProperty("--fit", String(Math.max(0.6, Math.floor(k * 1000) / 1000)));
+        const kW = availW / Math.max(1, fit.scrollWidth);
+        const k = Math.min(canvas ? 1 : 1.4, availH / Math.max(1, fit.scrollHeight), kW);
+        // a very short window (a small laptop zoomed in, a phone on its side): shrinking any further would make
+        // the game too small to play, so it keeps a playable size and the page scrolls instead of cutting it off
+        const tall = k < MIN_FIT;
+        html.classList.toggle("gl-tall", tall);
+        const kk = tall ? Math.min(1, kW) : k;
+        fit.style.setProperty("--fit", String(Math.max(tall ? 0.5 : MIN_FIT, Math.floor(kk * 1000) / 1000)));
       });
     };
     apply();
@@ -182,11 +196,14 @@ export function GameShell(p: Props) {
     const mo = new MutationObserver(apply);
     mo.observe(html, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("gl-relayout", apply);
+    window.addEventListener("resize", apply);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener("gl-relayout", apply);
+      window.removeEventListener("resize", apply);
+      html.classList.remove("gl-tall");
     };
   }, []);
 
