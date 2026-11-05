@@ -2,12 +2,12 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useId,
   useRef,
   useState,
-  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
@@ -144,26 +144,49 @@ export function CoachHelp({
     setHasRules(!!document.getElementById(RULES_ID));
   }, [open]);
 
+  const close = useCallback(
+    (restoreFocus = true) => {
+      setOpen(false);
+      try {
+        localStorage.setItem(key, "1");
+      } catch {
+        /* storage unavailable */
+      }
+      const el = back.current;
+      back.current = null;
+      if (restoreFocus && el instanceof HTMLElement && el.isConnected) el.focus();
+    },
+    [key],
+  );
+
+  // While the card is open it has the keyboard: Escape closes it, Tab stays inside it, and no key reaches the
+  // game underneath (arrows would move 2048's tiles, Escape would pause Pinball); Enter and Space still press the
+  // focused button. One listener for as long as the card is open, in the capture phase: games re-render every
+  // frame, and a listener swapped during a key event would miss it.
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+    if (!open || hidden) return;
+    const onKey = (e: KeyboardEvent) => {
+      e.stopPropagation();
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
+      if (e.key !== "Tab" || !card.current) return;
+      const items = card.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const at = document.activeElement;
+      if (e.shiftKey ? at === first || !card.current.contains(at) : at === last || !card.current.contains(at)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [open, hidden, close]);
 
   if (!coach) return null;
-
-  function close(restoreFocus = true) {
-    setOpen(false);
-    try {
-      localStorage.setItem(key, "1");
-    } catch {
-      /* storage unavailable */
-    }
-    const el = back.current;
-    back.current = null;
-    if (restoreFocus && el instanceof HTMLElement && el.isConnected) el.focus();
-  }
 
   const fullRules = () => {
     close(false);
@@ -172,22 +195,6 @@ export function CoachHelp({
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
     el.focus({ preventScroll: true });
-  };
-
-  // keep Tab inside the card while it's open
-  const trap = (e: ReactKeyboardEvent) => {
-    if (e.key !== "Tab" || !card.current) return;
-    const items = card.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
   };
 
   const steps = coach.steps.slice(0, 3);
@@ -205,7 +212,6 @@ export function CoachHelp({
             aria-modal="true"
             aria-labelledby={titleId}
             onClick={(e) => e.target === e.currentTarget && close()}
-            onKeyDown={trap}
           >
             <div ref={card} className={s.coach} data-coach={coach.id}>
               <div>
