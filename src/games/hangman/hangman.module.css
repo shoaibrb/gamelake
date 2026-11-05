@@ -162,7 +162,7 @@
   display: grid;
   place-items: center;
   width: var(--tile);
-  height: calc(var(--tile) * 1.15);
+  height: calc(var(--tile) * 1.1);
   border-radius: calc(var(--tile) * 0.18);
   background: rgba(6, 30, 40, 0.55);
   box-shadow: inset 0 -3px 0 rgba(238, 246, 238, 0.55);
@@ -279,27 +279,30 @@
 .key[data-pending] {
   opacity: 0.6;
 }
+/* the letter Hops suggests glows (it never moves, so it is easy to tap) */
 .keyTeach {
   box-shadow:
     0 0 0 3px #c8f53b,
     0 3px 0 var(--surface-sunken);
-  animation: nudge 1s ease-in-out infinite;
+  animation: glow 1.1s ease-in-out infinite;
 }
-@keyframes nudge {
+@keyframes glow {
   50% {
-    transform: translateY(-3px);
+    box-shadow:
+      0 0 0 3px #c8f53b,
+      0 0 16px 4px rgba(200, 245, 59, 0.55),
+      0 3px 0 var(--surface-sunken);
   }
 }
 
 /* ---- two players: typing the secret word ---- */
 .setup {
-  position: absolute;
-  inset: 8px;
-  z-index: 4;
+  width: 100%;
   display: grid;
   place-items: center;
 }
 .setupCard {
+  box-sizing: border-box;
   width: min(420px, 100%);
   display: grid;
   gap: 10px;
@@ -327,6 +330,8 @@
   gap: 6px;
 }
 .input {
+  box-sizing: border-box;
+  width: 100%;
   flex: 1;
   min-width: 0;
   height: 46px;

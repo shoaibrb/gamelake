@@ -12,7 +12,7 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
-import { takeDailyLink } from "../shared/dailies";
+import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -83,6 +83,21 @@ function store<T>(k: string, v?: T | null): T | null {
 const saveKey = (l: Locale) => `gl-hm-save-${l}`;
 const dailyKey = (l: Locale) => `gl-hm-daily-${l}-${todayKey()}`;
 const recentKey = (l: Locale) => `gl-hm-recent-${l}`;
+/** Hangman's own daily streak (days in a row with the Daily word found), across languages. */
+const STREAK_KEY = "gl-hm-dstreak";
+type DailyStreak = { last: string; n: number };
+function dailyStreakNow(): number {
+  const d = store<DailyStreak>(STREAK_KEY);
+  return d && (d.last === todayKey() || d.last === dayBefore(todayKey())) ? d.n : 0;
+}
+function noteDaily(won: boolean): number {
+  const d = store<DailyStreak>(STREAK_KEY);
+  const today = todayKey();
+  if (d?.last === today) return d.n;
+  const n = won ? (d && d.last === dayBefore(today) ? d.n + 1 : 1) : 0;
+  store<DailyStreak>(STREAK_KEY, { last: today, n });
+  return n;
+}
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
 const levelOf = (m: Mode): Level => (m === "easy" || m === "medium" || m === "hard" ? m : m === "race" ? RACE_LEVEL : DAILY_LEVEL);
@@ -189,7 +204,6 @@ export function Hangman({ locale }: { locale: Locale }) {
         1400,
       );
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [t],
   );
   const round = useOnlineRound({
@@ -243,7 +257,7 @@ export function Hangman({ locale }: { locale: Locale }) {
           { label: t.word, value: w },
           { label: t.misses, value: `${miss}/${max}` },
           m === "daily"
-            ? { label: t.dailyStreak, value: String(p?.dailyStreak ?? 0) }
+            ? { label: t.dailyStreak, value: String(dailyStreakNow()) }
             : { label: t.streak, value: String(p?.streak ?? 0) },
         ],
         share: shareOf(w, g, won, max, m),
@@ -473,6 +487,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     setProfile({ ...p });
     if (m === "daily") {
       store<DailySave>(dailyKey(locale), { g, done: true, won, xp: r.xpGained });
+      noteDaily(won);
       setDailyDone(true);
     } else store(saveKey(locale), null);
     say(won ? "win" : "lost", won ? t.wonTitles[3 - starsFor(miss, mx)] : m === "daily" ? `${t.hop.splash(word)} ${untilTomorrow()}` : t.hop.splash(word));
@@ -639,10 +654,10 @@ export function Hangman({ locale }: { locale: Locale }) {
 
   const W = Math.max(280, size.w);
   const phone = W < 520;
-  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 610 : 560) - (race ? 90 : 0)) * 1.6)));
+  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (race ? 90 : 0)) * 1.6)));
   const n = pat.length;
   const gap = n > 10 ? 3 : phone ? 5 : 7;
-  const tile = Math.max(18, Math.min(phone ? 40 : 48, Math.floor((W - 8 - gap * Math.max(0, n - 1)) / Math.max(1, n))));
+  const tile = Math.max(18, Math.min(phone ? 38 : 48, Math.floor((W - 8 - gap * Math.max(0, n - 1)) / Math.max(1, n))));
   const twoSetup = mode === "2p" && two.phase === "setup";
   const playing = status === "playing" && !twoSetup && !(race && outNow);
   // the figure goes for a swim only when the misses run out (in a race the other player may simply win first)
@@ -692,9 +707,9 @@ export function Hangman({ locale }: { locale: Locale }) {
             </Stat>
           ) : (
             !race && (
-              <Stat label={mode === "daily" ? t.dailyStreak : t.streak} hot={(mode === "daily" ? profile?.dailyStreak ?? 0 : profile?.streak ?? 0) >= 3}>
+              <Stat label={mode === "daily" ? t.dailyStreak : t.streak} hot={(mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)) >= 3}>
                 <span aria-hidden="true">🔥</span>
-                <b>{mode === "daily" ? (profile?.dailyStreak ?? 0) : (profile?.streak ?? 0)}</b>
+                <b>{mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)}</b>
               </Stat>
             )
           )}
@@ -723,7 +738,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           {race && <RaceStrip table={table} locale={locale} />}
-          <div className={s.kb} role="group" aria-label={t.keyboard}>
+          {!twoSetup && <div className={s.kb} role="group" aria-label={t.keyboard}>
             {kb.map((row, r) => (
               <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
                 {Array.from(row).map((ch) => {
@@ -746,7 +761,7 @@ export function Hangman({ locale }: { locale: Locale }) {
                 })}
               </div>
             ))}
-          </div>
+          </div>}
           {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
           {!race && (
             <div className={sh.controls}>
@@ -761,14 +776,14 @@ export function Hangman({ locale }: { locale: Locale }) {
       <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined}>
         {size.w > 0 && (
           <>
-            <Chalkboard
+            {!twoSetup && <Chalkboard
               strokes={strokesShown(Math.min(misses, max), max)}
               missed={missed}
               state={boardState}
               worried={playing && misses === max - 1}
               label={t.board(Math.max(0, max - misses))}
               width={boardW}
-            />
+            />}
             {!twoSetup && (raceCat || mode === "2p") && (
               <div className={s.cat}>
                 {raceCat ? (
