@@ -463,3 +463,7 @@
   letter-spacing: 0.08em;
   color: #eef6ee;
 }
+/* online: someone else's turn (or your own word), so the letters rest */
+.kb[data-wait] .key:not([data-mark]) {
+  opacity: 0.55;
+}

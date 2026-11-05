@@ -868,7 +868,7 @@ export function Hangman({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           {!setup && (
-            <div className={s.kb} role="group" aria-label={t.keyboard}>
+            <div className={s.kb} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
               {kb.map((row, r) => (
                 <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
                   {Array.from(row).map((ch) => {
