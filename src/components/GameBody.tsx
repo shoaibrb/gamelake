@@ -54,6 +54,7 @@ import { DotsAndBoxes } from "@/games/dotsandboxes/DotsAndBoxes";
 import { WordLadder } from "@/games/wordladder/WordLadder";
 import { Hangman } from "@/games/hangman/Hangman";
 import { Memory } from "@/games/memory/Memory";
+import { ShutTheBox } from "@/games/shutthebox/ShutTheBox";
 import { Golf } from "@/games/golf/Golf";
 import { TriPeaks } from "@/games/tripeaks/TriPeaks";
 import { Backgammon } from "@/games/backgammon/Backgammon";
@@ -168,6 +169,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Hangman locale={locale} />
       ) : game.id === "memory" ? (
         <Memory locale={locale} />
+      ) : game.id === "shutthebox" ? (
+        <ShutTheBox locale={locale} />
       ) : game.id === "pyramid" ? (
         <Pyramid locale={locale} />
       ) : game.id === "belote" ? (

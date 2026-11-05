@@ -53,7 +53,8 @@ export type GameArt =
   | "dotsandboxes"
   | "cribbage"
   | "memory"
-  | "pinochle";
+  | "pinochle"
+  | "shutthebox";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -91,6 +92,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "cribbage",
   "memory",
   "pinochle",
+  "shutthebox",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -555,6 +557,23 @@ export const games: Game[] = [
       tr: "İki kart çevir, çiftleri bul: tek başına, Hops'a karşı, arkadaşlarla ya da çevrimiçi.",
       fr: "Retournez deux cartes, trouvez les paires : en solo, contre Hops, entre amis ou en ligne.",
       de: "Dreh zwei Karten um und finde die Paare: allein, gegen Hops, mit Freunden oder online.",
+    },
+  },
+  {
+    id: "shutthebox",
+    art: "shutthebox",
+    category: "board",
+    daily: true,
+    original: true,
+    name: { en: "Shut the Box", es: "Cierra la Caja", pt: "Feche a Caixa", tr: "Kutuyu Kapat", fr: "Ferme la Boîte", de: "Klappenspiel" },
+    slug: { en: "shut-the-box", es: "cierra-la-caja", pt: "feche-a-caixa", tr: "kutuyu-kapat", fr: "ferme-la-boite", de: "klappenspiel" },
+    blurb: {
+      en: "Roll two dice and flip down tiles that add up. Shut every tile to win at once.",
+      es: "Tira dos dados y baja las fichas que sumen la tirada. Bájalas todas para ganar.",
+      pt: "Jogue dois dados e abaixe as peças que somam o resultado. Feche todas para vencer.",
+      tr: "İki zar at, toplamı tutan kapakları kapat. Hepsini kapatırsan hemen kazanırsın.",
+      fr: "Lancez deux dés et abaissez les tuiles qui font le total. Fermez tout pour gagner.",
+      de: "Würfle mit zwei Würfeln und klappe passende Zahlen zu. Alle zu, und du gewinnst.",
     },
   },
   {
