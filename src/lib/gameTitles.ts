@@ -27,7 +27,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "Échelle de mots : jeu de lettres gratuit",
-      description: "Changez une lettre à la fois pour passer d'un mot à un autre. Mots de 3 à 5 lettres, une échelle du jour et des courses entre amis. Gratuit, sans téléchargement.",
+      description: "Changez une lettre à la fois pour passer d'un mot à un autre. Mots de 3 à 5 lettres, une échelle du jour et des courses entre amis. Gratuit.",
     },
     de: {
       title: "Wortleiter: kostenloses Wortspiel online",
@@ -475,7 +475,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   batak: {
     en: {
       title: "Batak Card Game: Play Free Online",
-      description: "Play Batak free online, the Turkish trick-taking game: bid in the auction, name trumps and make your tricks. Partners Batak too, Easy to Hard and online tables.",
+      description: "Play Batak free, the Turkish trick-taking game: bid in the auction, name trumps and make your tricks. Partners Batak too, Easy to Hard and online tables.",
     },
     es: {
       title: "Batak online gratis: juego de cartas turco",
@@ -527,7 +527,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   okey: {
     en: {
       title: "Okey Game: Play Okey Online Free",
-      description: "Play Okey, the Turkish tile game, free: make runs and groups with your 14 tiles, use the okey well and finish first. Against Hops' bots or online with friends.",
+      description: "Play Okey, the Turkish tile game, free: make runs and groups with your 14 tiles, use the okey well and finish first. Against Hops' bots or online.",
     },
     es: {
       title: "Okey online gratis: el juego de fichas turco",
@@ -539,15 +539,15 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     tr: {
       title: "Okey Oyna: Ücretsiz Online Okey",
-      description: "Okey oyna, üyeliksiz ve indirmeden: 14 taşla seri ve per diz, okeyi iyi kullan, göstergeyi göster, eli ilk sen bitir. Bota karşı ya da arkadaşlarınla online.",
+      description: "Okey oyna, üyeliksiz ve indirmeden: 14 taşla seri ve per diz, okeyi iyi kullan, eli ilk sen bitir. Bota karşı ya da arkadaşlarınla online.",
     },
     fr: {
       title: "Okey en ligne gratuit : le jeu de tuiles turc",
-      description: "Jouez à l'Okey gratuitement : formez suites et séries avec vos 14 tuiles, gardez l'okey pour le bon moment et terminez le premier. Contre Hops ou entre amis.",
+      description: "Jouez à l'Okey gratuitement : formez suites et séries avec vos 14 tuiles, gardez l'okey au bon moment et finissez le premier. Contre Hops ou à plusieurs.",
     },
     de: {
       title: "Okey online spielen: das türkische Steinspiel",
-      description: "Okey kostenlos spielen: Bilde Reihen und Gruppen aus deinen 14 Steinen, setz den Okey klug ein und beende als Erster. Gegen Hops' Bots oder online mit Freunden.",
+      description: "Okey kostenlos spielen: Bilde Reihen und Gruppen aus deinen 14 Steinen, setz den Okey klug ein und beende als Erster. Gegen Hops oder online mit Freunden.",
     },
   },
   golf: {
