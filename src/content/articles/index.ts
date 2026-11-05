@@ -104,6 +104,9 @@ import beloteHowToPlay from "./en/how-to-play-belote";
 import beloteScoring from "./en/belote-scoring";
 import ccHowToPlay from "./en/how-to-play-chinese-checkers";
 import ccStrategy from "./en/chinese-checkers-strategy";
+import bgHowToPlay from "./en/how-to-play-backgammon";
+import bgSetup from "./en/how-to-set-up-backgammon";
+import bgStrategy from "./en/backgammon-strategy";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -213,6 +216,9 @@ export const articles: Article[] = [
   beloteScoring,
   ccHowToPlay,
   ccStrategy,
+  bgHowToPlay,
+  bgSetup,
+  bgStrategy,
 ];
 
 export const guidesPath = "/guides/";
