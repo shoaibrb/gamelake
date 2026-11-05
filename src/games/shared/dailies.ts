@@ -52,6 +52,7 @@ export const DAILY_BITS = [
   "hangman",
   "yatzy",
   "memory",
+  "shutthebox",
 ] as const;
 
 /**

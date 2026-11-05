@@ -83,6 +83,8 @@ export const TABLE_GAMES = {
   cribbage: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   // 2–4 people; a turn is one card, so the clock is short
   memory: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // 2–4 people, one round each on tiles 1–9; a move is one roll or one set of tiles
+  shutthebox: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

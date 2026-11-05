@@ -1345,6 +1345,7 @@ const LOGO_SPOTS: Record<string, string> = {
   okey: "faintly in the middle of the table, behind the stack and the indicator",
   wordladder: "faintly behind the ladder",
   memory: "in the middle of every card back (it takes the lily pad's place)",
+  shutthebox: "inside the wooden box, printed on the green felt under the dice",
   hangman: "in a chalk frame in the top corner of the wooden chalkboard (it takes the chalk sun's place)",
   golf: "faintly behind the seven columns",
   tripeaks: "faintly behind the three peaks",
