@@ -7,7 +7,7 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
-  width: min(100%, 600px, calc(100dvh - 350px));
+  width: min(100%, 600px, max(320px, calc(100dvh - 350px)));
   min-width: min(100%, 280px);
   margin: 4px auto;
   border-radius: 22px;
@@ -146,6 +146,6 @@
 
 @media (max-width: 640px) {
   .field {
-    width: min(100%, calc(100dvh - 320px));
+    width: min(100%, max(320px, calc(100dvh - 320px)));
   }
 }

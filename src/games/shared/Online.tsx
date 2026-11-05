@@ -490,6 +490,11 @@ export function OnlineBar({
       )}
       {!table.connected && <p className={o.notice}>{t.reconnecting}</p>}
       {table.connected && away && v.status === "playing" && <p className={o.notice}>{t.away(away.name)}</p>}
+      {v.status === "playing" && v.size === 2 && v.seats[v.you]?.missed === 1 && (
+        <p className={o.notice} role="status">
+          {t.missedOnce}
+        </p>
+      )}
       {hostNote && (
         <p className={o.notice} role="status">
           {hostNote}

@@ -207,6 +207,37 @@ export function GameShell(p: Props) {
     };
   }, []);
 
+  // a panel on the board (the online lobby, a game's setup card) never scrolls inside the lake: when the lake is
+  // shorter than the panel, the lake grows to fit it
+  useEffect(() => {
+    const stage = fitRef.current?.parentElement;
+    if (!stage) return;
+    let raf = 0;
+    const grow = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        let need = 0;
+        for (const ov of stage.querySelectorAll<HTMLElement>(`:scope > .${ms.end}`)) {
+          if (ov.dataset.fixed !== undefined || ov.classList.contains(ms.endSheet)) continue;
+          const card = ov.firstElementChild as HTMLElement | null;
+          if (card) need = Math.max(need, card.scrollHeight + 32);
+        }
+        const want = need > 0 ? `${need}px` : "";
+        if (stage.style.minHeight !== want) stage.style.minHeight = want;
+      });
+    };
+    grow();
+    const mo = new MutationObserver(grow);
+    mo.observe(stage, { childList: true, subtree: true });
+    const ro = new ResizeObserver(grow);
+    ro.observe(stage);
+    return () => {
+      cancelAnimationFrame(raf);
+      mo.disconnect();
+      ro.disconnect();
+    };
+  }, []);
+
   // the end card never scrolls: when the lake is shorter than the card, lay it over the window instead
   const endRef = useRef<HTMLDivElement>(null);
   const [endFixed, setEndFixed] = useState(false);

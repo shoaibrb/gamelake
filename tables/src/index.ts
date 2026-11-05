@@ -50,6 +50,8 @@ type Player = {
   gone?: boolean;
   /** Hops plays this seat. */
   bot?: boolean;
+  /** Turns in a row this player let run out (2-player games: Hops covers the first, the second loses). */
+  missed?: number;
 };
 
 type Race = {
@@ -453,6 +455,7 @@ export class Table extends DurableObject<Env> {
         const next = plug.move(s.g, seat, m.m, rand, this.ctxOf(s));
         if (!next) return;
         s.g = next;
+        s.seats[seat]!.missed = 0;
         this.afterTurn(s);
         break;
       }
@@ -647,7 +650,13 @@ export class Table extends DurableObject<Env> {
               s.g = after;
               continue;
             }
-            if ((s.size > 2 || turn === null) && this.botPlays(s, i)) {
+            // a 2-player game without its own clocks (chess has those) isn't lost over one slow turn: Hops plays
+            // that turn and the game goes on; a second turn in a row run out loses it
+            const p = s.seats[i];
+            const firstMiss = s.size === 2 && turn !== null && !plug.deadline && !!p && !p.bot && !p.missed;
+            if (firstMiss) p.missed = 1;
+            else if (p) p.missed = (p.missed ?? 0) + 1;
+            if ((s.size > 2 || turn === null || firstMiss) && this.botPlays(s, i)) {
               // a turn of several moves (roll, then pick): Hops finishes it
               for (let k = 0; k < 4 && plug.midTurn?.(s.g) && plug.turn(s.g) === i && this.botPlays(s, i); k++);
               continue;
@@ -676,7 +685,7 @@ export class Table extends DurableObject<Env> {
 
   private view(s: State, you: number): TableView {
     const seat = (p: Player | null): SeatInfo | null =>
-      p ? { name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}) } : null;
+      p ? { name: p.name, hat: p.hat, level: p.level, here: !p.awaySince && !p.gone, ...(p.bot ? { bot: true } : {}), ...(p.missed && !p.bot ? { missed: p.missed } : {}) } : null;
     const meta = metaOf(s.game);
     const v: TableView = {
       code: s.code,

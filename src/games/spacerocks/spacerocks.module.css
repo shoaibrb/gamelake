@@ -6,7 +6,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  width: min(100%, 600px, calc(100dvh - 420px));
+  width: min(100%, 600px, max(320px, calc(100dvh - 420px)));
   min-width: min(100%, 280px);
   margin: 4px auto;
   border-radius: 18px;
@@ -242,6 +242,6 @@
 
 @media (max-width: 640px) {
   .field {
-    width: min(100%, calc(100dvh - 330px));
+    width: min(100%, max(320px, calc(100dvh - 330px)));
   }
 }

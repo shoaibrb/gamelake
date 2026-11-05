@@ -127,7 +127,7 @@
 /* ---------- the board ---------- */
 .board {
   position: relative;
-  width: min(100%, calc(100dvh - 330px), 520px);
+  width: min(100%, max(320px, calc(100dvh - 330px)), 520px);
   min-width: min(100%, 280px);
   aspect-ratio: 1;
   border-radius: 22px;
@@ -391,7 +391,7 @@
     font-size: 14px;
   }
   .board {
-    width: min(100%, calc(100dvh - 360px));
+    width: min(100%, max(320px, calc(100dvh - 360px)));
     border-radius: 18px;
   }
   .piece {

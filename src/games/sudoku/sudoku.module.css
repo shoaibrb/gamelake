@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: clamp(5px, 1.4vw, 9px);
-  width: min(100%, 560px, calc(100dvh - 400px));
+  width: min(100%, 560px, max(320px, calc(100dvh - 400px)));
   min-width: min(100%, 300px);
   margin: 6px auto 2px;
   outline: none;
@@ -333,7 +333,7 @@
     padding: 6px;
   }
   .board {
-    width: min(100%, calc(100dvh - 420px));
+    width: min(100%, max(320px, calc(100dvh - 420px)));
     margin: 4px auto 0;
     gap: 5px;
   }

@@ -7,7 +7,7 @@
   gap: clamp(3px, 0.8vw, 5px);
   width: min(
     100%,
-    calc(var(--cols) * min(58px, (100dvh - 520px) / var(--rows)))
+    calc(var(--cols) * min(58px, max(44px, (100dvh - 520px) / var(--rows))))
   );
   min-width: min(100%, calc(var(--cols) * 30px));
   margin: 6px auto;
@@ -239,7 +239,7 @@
   .board {
     width: min(
       100%,
-      calc(var(--cols) * max(30px, min(50px, (100dvh - 610px) / var(--rows))))
+      calc(var(--cols) * max(34px, min(50px, (100dvh - 610px) / var(--rows))))
     );
     min-width: 0;
   }

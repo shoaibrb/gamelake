@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(0, 1fr));
-  width: min(100%, 460px, calc(100dvh - 380px));
+  width: min(100%, 460px, max(320px, calc(100dvh - 380px)));
   aspect-ratio: 1;
   margin: 8px auto;
   padding: 3%;
@@ -113,7 +113,7 @@
 }
 @media (max-width: 640px) {
   .board {
-    width: min(100%, calc(100dvh - 400px));
+    width: min(100%, max(320px, calc(100dvh - 400px)));
   }
 }
 

@@ -3,7 +3,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 860px, calc((100dvh - 340px) * 1.328));
+  width: min(100%, 860px, max(400px, calc((100dvh - 340px) * 1.328)));
   aspect-ratio: 1458 / 1098;
   margin: 4px auto;
   border-radius: 14px;

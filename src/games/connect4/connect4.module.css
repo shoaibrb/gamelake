@@ -2,7 +2,7 @@
 .wrap {
   position: relative;
   z-index: 1;
-  width: min(100%, 560px, calc((100dvh - 400px) * 7 / 6.6));
+  width: min(100%, 560px, max(320px, calc((100dvh - 400px) * 7 / 6.6)));
   margin: 4px auto 8px;
 }
 .preview {
@@ -136,7 +136,7 @@
 }
 @media (max-width: 640px) {
   .wrap {
-    width: min(100%, calc((100dvh - 420px) * 7 / 6.6));
+    width: min(100%, max(320px, calc((100dvh - 420px) * 7 / 6.6)));
   }
   .frame {
     border-radius: 16px;

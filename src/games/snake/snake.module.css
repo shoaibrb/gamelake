@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   touch-action: none;
-  width: min(100%, 560px, calc(100dvh - 470px));
+  width: min(100%, 560px, max(320px, calc(100dvh - 470px)));
   min-width: min(100%, 280px);
   margin: 4px auto;
   border-radius: 18px;
@@ -94,7 +94,7 @@
     grid-area: down;
   }
   .field {
-    width: min(100%, calc(100dvh - 440px));
+    width: min(100%, max(320px, calc(100dvh - 440px)));
   }
 }
 @media (min-width: 641px) {

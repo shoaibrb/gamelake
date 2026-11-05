@@ -116,7 +116,7 @@ export type PinochleStrings = {
 
 export const pinochleStrings: Record<Locale, PinochleStrings> = {
   en: {
-    help: "Bid what your side will score: meld plus points from tricks. The top bidder names trumps and everyone shows their meld. Follow suit and beat the card winning the trick if you can; out of a suit you must trump. Aces, tens and kings are 10 points each. Make your bid or lose it. First side to 1500 wins.",
+    help: "Bid what your side will score: meld plus points from tricks. The top bidder names trumps and everyone shows their meld. Follow suit and beat the card winning the trick if you can; out of a suit you must trump. Aces, tens and kings are 10 points each. Make your bid or lose it. The first side to reach the goal (1000 or 1500, shown at the top) wins.",
     names: ["You", "Hops", "Shelly", "Pip"],
     suits: ["spades", "hearts", "diamonds", "clubs"],
     us: "Us",
@@ -242,7 +242,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     },
   },
   es: {
-    help: "Puja lo que hará tu pareja: cantos más puntos de bazas. Quien gana la subasta elige el triunfo y todos muestran sus cantos. Sigue el palo y supera la carta que va ganando si puedes; sin cartas del palo, tienes que fallar con triunfo. Ases, dieces y reyes valen 10. Cumple tu puja o la pierdes. Gana la primera pareja que llegue a 1500.",
+    help: "Puja lo que hará tu pareja: cantos más puntos de bazas. Quien gana la subasta elige el triunfo y todos muestran sus cantos. Sigue el palo y supera la carta que va ganando si puedes; sin cartas del palo, tienes que fallar con triunfo. Ases, dieces y reyes valen 10. Cumple tu puja o la pierdes. Gana la primera pareja que llegue a la meta (1000 o 1500, arriba).",
     names: ["Tú", "Hops", "Shelly", "Pip"],
     suits: ["picas", "corazones", "diamantes", "tréboles"],
     us: "Nosotros",
@@ -368,7 +368,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     },
   },
   pt: {
-    help: "Dê um lance com o que sua dupla vai marcar: combinações mais pontos das vazas. Quem ganha o leilão escolhe o trunfo e todos mostram suas combinações. Siga o naipe e supere a carta que está ganhando se puder; sem o naipe, é obrigado a trunfar. Ases, dez e reis valem 10. Cumpra o lance ou perca. Vence a primeira dupla a chegar a 1500.",
+    help: "Dê um lance com o que sua dupla vai marcar: combinações mais pontos das vazas. Quem ganha o leilão escolhe o trunfo e todos mostram suas combinações. Siga o naipe e supere a carta que está ganhando se puder; sem o naipe, é obrigado a trunfar. Ases, dez e reis valem 10. Cumpra o lance ou perca. Vence a primeira dupla a chegar à meta (1000 ou 1500, no alto).",
     names: ["Você", "Hops", "Shelly", "Pip"],
     suits: ["espadas", "copas", "ouros", "paus"],
     us: "Nós",
@@ -494,7 +494,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     },
   },
   tr: {
-    help: "Takımının yapacağı puana ihale ver: açtığın perler artı aldığın ellerin puanları. İhaleyi alan kozu seçer, herkes perlerini açar. Yerdeki renge uy ve elin varsa masadaki en yüksek kartı geç; o renk yoksa koz atmak zorundasın. As, on ve papaz 10 puan. Sözünü tut, yoksa ihaleyi kaybedersin. 1500'e ilk ulaşan takım kazanır.",
+    help: "Takımının yapacağı puana ihale ver: açtığın perler artı aldığın ellerin puanları. İhaleyi alan kozu seçer, herkes perlerini açar. Yerdeki renge uy ve elin varsa masadaki en yüksek kartı geç; o renk yoksa koz atmak zorundasın. As, on ve papaz 10 puan. Sözünü tut, yoksa ihaleyi kaybedersin. Hedefe (1000 ya da 1500, üstte yazar) ilk ulaşan takım kazanır.",
     names: ["Sen", "Hops", "Shelly", "Pip"],
     suits: ["maça", "kupa", "karo", "sinek"],
     us: "Biz",
@@ -620,7 +620,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     },
   },
   fr: {
-    help: "Annoncez ce que votre équipe va marquer : combinaisons plus points des plis. Le preneur choisit l'atout et chacun montre ses combinaisons. Fournissez la couleur et montez sur la carte maîtresse si vous pouvez ; sans la couleur, vous devez couper. As, dix et rois valent 10. Réussissez votre contrat ou perdez-le. La première équipe à 1500 gagne.",
+    help: "Annoncez ce que votre équipe va marquer : combinaisons plus points des plis. Le preneur choisit l'atout et chacun montre ses combinaisons. Fournissez la couleur et montez sur la carte maîtresse si vous pouvez ; sans la couleur, vous devez couper. As, dix et rois valent 10. Réussissez votre contrat ou perdez-le. La première équipe à atteindre l'objectif (1000 ou 1500, affiché en haut) gagne.",
     names: ["Vous", "Hops", "Shelly", "Pip"],
     suits: ["pique", "cœur", "carreau", "trèfle"],
     us: "Nous",
@@ -746,7 +746,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     },
   },
   de: {
-    help: "Reize, was dein Team schafft: Meldungen plus Punkte aus den Stichen. Wer das Reizen gewinnt, bestimmt Trumpf, und alle legen ihre Meldungen offen. Bediene die Farbe und stich die höchste Karte, wenn du kannst; ohne die Farbe musst du trumpfen. Asse, Zehnen und Könige zählen je 10. Schaff dein Gebot oder verlier es. Das erste Team mit 1500 gewinnt.",
+    help: "Reize, was dein Team schafft: Meldungen plus Punkte aus den Stichen. Wer das Reizen gewinnt, bestimmt Trumpf, und alle legen ihre Meldungen offen. Bediene die Farbe und stich die höchste Karte, wenn du kannst; ohne die Farbe musst du trumpfen. Asse, Zehnen und Könige zählen je 10. Schaff dein Gebot oder verlier es. Das erste Team, das das Ziel erreicht (1000 oder 1500, oben angezeigt), gewinnt.",
     names: ["Du", "Hops", "Shelly", "Pip"],
     suits: ["Pik", "Herz", "Karo", "Kreuz"],
     us: "Wir",
