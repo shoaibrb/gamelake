@@ -628,20 +628,25 @@
   font-weight: 800;
   color: var(--ink);
 }
+/* A slim rounded bar inside the top edge, kept clear of the rounded corners so it never bends round them */
 .progress {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 5px;
+  left: 22px;
+  right: 22px;
+  top: 3px;
+  height: 4px;
   z-index: 2;
+  border-radius: 99px;
+  overflow: hidden;
   background: rgba(6, 21, 30, 0.45);
+  pointer-events: none;
 }
 .progress span {
   display: block;
   height: 100%;
+  border-radius: 99px;
   background: var(--splash);
-  box-shadow: 0 0 10px var(--splash);
+  box-shadow: 0 0 8px var(--splash);
   transition: width 0.4s ease-out;
 }
 .hinted {
@@ -1143,6 +1148,8 @@
   border-radius: 18px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: none;
+  /* the backdrop inside follows the frame's corner (18px less the 1px border), so nothing peeks out there */
+  --scene-radius: 17px;
 }
 .end {
   background: rgba(8, 20, 26, 0.62);
