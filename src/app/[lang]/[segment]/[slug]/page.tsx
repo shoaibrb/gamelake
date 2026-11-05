@@ -11,7 +11,7 @@ import {
   validateTranslations,
 } from "@/lib/guides";
 import { isLocale, prefixedLocales } from "@/lib/i18n";
-import { gameSeoFor } from "@/lib/gameTitles";
+import { defaultGameDescription, defaultGameTitle, gameSeoFor } from "@/lib/gameTitles";
 import { pageMetadata, partialMetadata } from "@/lib/seo";
 import { findVariantBySlug, parentOf, variantAlternates, variants } from "@/lib/variants";
 
@@ -79,8 +79,8 @@ export async function generateMetadata({ params }: { params: Params }) {
   const seo = gameSeoFor(game.id, lang);
   return pageMetadata({
     locale: lang,
-    title: `${seo?.title ?? game.name[lang]} | GameLake`,
-    description: seo?.description ?? game.blurb[lang],
+    title: `${seo?.title ?? defaultGameTitle(game.name[lang], lang)} | GameLake`,
+    description: seo?.description ?? defaultGameDescription(game.blurb[lang], lang),
     alternates: gameAlternates(game),
     image: coverImage(game, lang),
   });

@@ -633,3 +633,28 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
 export function gameSeoFor(id: string, locale: Locale) {
   return gameSeo[id]?.[locale];
 }
+
+/** The search title for a game page in another language when `gameSeo` has none: "<name>: play free online" in that
+ *  language, or just the name if that would run past 49 characters. */
+const PLAY_FREE: Record<Exclude<Locale, "en">, (name: string) => string> = {
+  es: (n) => `${n}: juega gratis online`,
+  pt: (n) => `${n}: jogue grátis online`,
+  tr: (n) => `${n}: ücretsiz online oyna`,
+  fr: (n) => `${n} : jouer gratuitement en ligne`,
+  de: (n) => `${n}: kostenlos online spielen`,
+};
+const PLAY_ANYWHERE: Record<Exclude<Locale, "en">, string> = {
+  es: "Juega gratis en el navegador, en el móvil o el ordenador, sin descargas.",
+  pt: "Jogue grátis no navegador, no celular ou no computador, sem download.",
+  tr: "Tarayıcında ücretsiz oyna; telefonda ya da bilgisayarda, indirme yok.",
+  fr: "Jouez gratuitement dans votre navigateur, sur mobile ou ordinateur, sans téléchargement.",
+  de: "Kostenlos im Browser spielen, auf Handy oder Computer, ohne Download.",
+};
+export function defaultGameTitle(name: string, locale: Exclude<Locale, "en">) {
+  const t = PLAY_FREE[locale](name);
+  return t.length <= 49 ? t : name;
+}
+export function defaultGameDescription(blurb: string, locale: Exclude<Locale, "en">) {
+  const d = `${blurb} ${PLAY_ANYWHERE[locale]}`;
+  return d.length <= 155 ? d : blurb;
+}
