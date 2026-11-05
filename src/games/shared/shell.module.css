@@ -141,11 +141,14 @@
 .coachPlay:hover {
   filter: brightness(1.05);
 }
+/* a slim ring: Play has focus as soon as the card opens */
 .coachPlay:focus-visible,
 .coachRules:focus-visible,
 .coachSponsor:focus-visible {
   outline: none;
-  box-shadow: var(--focus-ring);
+  box-shadow:
+    0 0 0 2px #16303b,
+    0 0 0 4px var(--splash);
 }
 .coachFoot {
   display: flex;
