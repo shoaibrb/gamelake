@@ -169,7 +169,10 @@ export function GameShell(p: Props) {
         const cs = getComputedStyle(stage);
         const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        const k = Math.min(1, availH / Math.max(1, fit.scrollHeight), availW / Math.max(1, fit.scrollWidth));
+        // DOM boards may also grow (up to 1.4×) to use a big screen; canvas games only shrink, since they draw
+        // at their own size and would blur
+        const canvas = [...fit.querySelectorAll("canvas")].some((c) => c.offsetWidth * c.offsetHeight > 40000);
+        const k = Math.min(canvas ? 1 : 1.4, availH / Math.max(1, fit.scrollHeight), availW / Math.max(1, fit.scrollWidth));
         fit.style.setProperty("--fit", String(Math.max(0.6, Math.floor(k * 1000) / 1000)));
       });
     };
@@ -296,6 +299,7 @@ export function GameShell(p: Props) {
 
       <div
         ref={p.stageRef}
+        data-gl-stage
         className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""} ${p.classic?.on ? s.stageClassic : ""}`}
       >
         {p.classic?.on ? (
@@ -315,7 +319,7 @@ export function GameShell(p: Props) {
             <span style={{ width: `${p.progress}%` }} />
           </div>
         )}
-        <div ref={fitRef} className={s.fit}>
+        <div ref={fitRef} className={s.fit} data-gl-fit>
           {p.children}
         </div>
         {p.overlay}
@@ -329,7 +333,7 @@ export function GameShell(p: Props) {
                   size={32}
                   hat={hat}
                 />
-                {p.quip && <span className={s.endQuip}>{p.quip}</span>}
+                {p.quip && p.quip !== p.end.title && p.quip !== p.end.body && <span className={s.endQuip}>{p.quip}</span>}
               </div>
               <div className={s.endTitleRow}>
                 <h2 className={ms.endTitle}>{p.end.title}</h2>

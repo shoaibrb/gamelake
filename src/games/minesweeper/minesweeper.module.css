@@ -1556,16 +1556,12 @@
   .endTitle {
     font-size: 27px;
   }
-  .endActions {
-    flex-wrap: wrap;
-  }
   .endActions > .play {
-    flex: 1 0 100%;
     min-height: 50px;
     font-size: 16px;
   }
   .endActions > :not(.play) {
-    flex: 1 1 0;
+    min-height: 50px;
   }
 }
 @keyframes calmSheet {
