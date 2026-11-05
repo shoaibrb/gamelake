@@ -77,6 +77,21 @@ export type OnlineStrings = {
   join: string;
   badCode: string;
   codeGone: string;
+  // the host and the table's settings
+  host: string;
+  youHost: string;
+  makeHost: string;
+  /** Screen readers: the full action on another player's chip. */
+  makeHostOf: (name: string) => string;
+  hostNow: (name: string) => string;
+  youHostNow: string;
+  createTable: string;
+  startNext: string;
+  settings: string;
+  opt: {
+    tc: { label: string; about: (min: number, inc: number) => string };
+    words: { label: string; table: string; host: string; tableBody: string; hostBody: string };
+  };
 };
 
 export const onlineStrings: Record<Locale, OnlineStrings> = {
@@ -153,6 +168,25 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Join",
     badCode: "That doesn't look like a table code. Check it and try again.",
     codeGone: "No open table has that code. Ask your friend for a new one.",
+    host: "Host",
+    youHost: "You're the host",
+    makeHost: "Make host",
+    makeHostOf: (n) => `Make ${n} the host`,
+    hostNow: (n) => `${n} is the host now.`,
+    youHostNow: "You're the host now. You choose the settings.",
+    createTable: "Create table",
+    startNext: "Start the next round",
+    settings: "Settings for the next game",
+    opt: {
+      tc: { label: "Time", about: (m, i) => (i ? `${m} min each, plus ${i} s per move` : `${m} min each`) },
+      words: {
+        label: "Words",
+        table: "GameLake picks",
+        host: "We take turns",
+        tableBody: "Everyone guesses words from the game's lists.",
+        hostBody: "Each round one person types a secret word and the others guess it.",
+      },
+    },
   },
   es: {
     online: "En línea",
@@ -227,6 +261,25 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Unirme",
     badCode: "Eso no parece un código de mesa. Revísalo y vuelve a intentarlo.",
     codeGone: "No hay ninguna mesa abierta con ese código. Pídele uno nuevo a tu amigo.",
+    host: "Anfitrión",
+    youHost: "Eres el anfitrión",
+    makeHost: "Hacer anfitrión",
+    makeHostOf: (n) => `Hacer anfitrión a ${n}`,
+    hostNow: (n) => `${n} es ahora el anfitrión.`,
+    youHostNow: "Ahora eres el anfitrión. Tú eliges los ajustes.",
+    createTable: "Crear mesa",
+    startNext: "Empezar la siguiente ronda",
+    settings: "Ajustes para la próxima partida",
+    opt: {
+      tc: { label: "Tiempo", about: (m, i) => (i ? `${m} min cada uno, más ${i} s por jugada` : `${m} min cada uno`) },
+      words: {
+        label: "Palabras",
+        table: "Las elige GameLake",
+        host: "Por turnos",
+        tableBody: "Todos adivinan palabras de las listas del juego.",
+        hostBody: "En cada ronda una persona escribe una palabra secreta y los demás la adivinan.",
+      },
+    },
   },
   pt: {
     online: "Online",
@@ -301,6 +354,25 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Entrar",
     badCode: "Isso não parece um código de mesa. Confira e tente de novo.",
     codeGone: "Nenhuma mesa aberta tem esse código. Peça um novo ao seu amigo.",
+    host: "Anfitrião",
+    youHost: "Você é o anfitrião",
+    makeHost: "Tornar anfitrião",
+    makeHostOf: (n) => `Tornar ${n} o anfitrião`,
+    hostNow: (n) => `${n} agora é o anfitrião.`,
+    youHostNow: "Agora você é o anfitrião. Você escolhe as configurações.",
+    createTable: "Criar mesa",
+    startNext: "Começar a próxima rodada",
+    settings: "Configurações da próxima partida",
+    opt: {
+      tc: { label: "Tempo", about: (m, i) => (i ? `${m} min cada, mais ${i} s por lance` : `${m} min cada`) },
+      words: {
+        label: "Palavras",
+        table: "O GameLake escolhe",
+        host: "Revezando",
+        tableBody: "Todos adivinham palavras das listas do jogo.",
+        hostBody: "A cada rodada uma pessoa digita uma palavra secreta e os outros adivinham.",
+      },
+    },
   },
   tr: {
     online: "Çevrimiçi",
@@ -375,6 +447,25 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Katıl",
     badCode: "Bu bir masa koduna benzemiyor. Kontrol edip tekrar dene.",
     codeGone: "Bu kodla açık bir masa yok. Arkadaşından yeni bir kod iste.",
+    host: "Masa sahibi",
+    youHost: "Masa sahibi sensin",
+    makeHost: "Masa sahibi yap",
+    makeHostOf: (n) => `${n} masa sahibi olsun`,
+    hostNow: (n) => `Masa sahibi artık ${n}.`,
+    youHostNow: "Artık masa sahibi sensin. Ayarları sen seçersin.",
+    createTable: "Masa aç",
+    startNext: "Sonraki turu başlat",
+    settings: "Sonraki oyunun ayarları",
+    opt: {
+      tc: { label: "Süre", about: (m, i) => (i ? `Kişi başı ${m} dk, her hamlede +${i} sn` : `Kişi başı ${m} dk`) },
+      words: {
+        label: "Kelimeler",
+        table: "GameLake seçsin",
+        host: "Sırayla biz",
+        tableBody: "Herkes oyunun listelerinden gelen kelimeleri tahmin eder.",
+        hostBody: "Her turda biri gizli bir kelime yazar, diğerleri tahmin eder.",
+      },
+    },
   },
   fr: {
     online: "En ligne",
@@ -449,6 +540,25 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Rejoindre",
     badCode: "Ce n'est pas un code de table valide. Vérifiez-le et réessayez.",
     codeGone: "Aucune table ouverte n'a ce code. Demandez-en un nouveau à votre ami.",
+    host: "Hôte",
+    youHost: "Vous êtes l'hôte",
+    makeHost: "Nommer hôte",
+    makeHostOf: (n) => `Nommer ${n} hôte`,
+    hostNow: (n) => `${n} est maintenant l'hôte.`,
+    youHostNow: "Vous êtes maintenant l'hôte. C'est vous qui choisissez les réglages.",
+    createTable: "Créer la table",
+    startNext: "Lancer la manche suivante",
+    settings: "Réglages de la prochaine partie",
+    opt: {
+      tc: { label: "Temps", about: (m, i) => (i ? `${m} min chacun, plus ${i} s par coup` : `${m} min chacun`) },
+      words: {
+        label: "Mots",
+        table: "GameLake choisit",
+        host: "Chacun son tour",
+        tableBody: "Tout le monde devine des mots tirés des listes du jeu.",
+        hostBody: "À chaque manche, une personne tape un mot secret et les autres le devinent.",
+      },
+    },
   },
   de: {
     online: "Online",
@@ -523,8 +633,39 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     join: "Beitreten",
     badCode: "Das sieht nicht wie ein Tischcode aus. Prüf ihn und versuch es noch mal.",
     codeGone: "Kein offener Tisch hat diesen Code. Frag nach einem neuen.",
+    host: "Gastgeber",
+    youHost: "Du bist Gastgeber",
+    makeHost: "Zum Gastgeber machen",
+    makeHostOf: (n) => `${n} zum Gastgeber machen`,
+    hostNow: (n) => `${n} ist jetzt Gastgeber.`,
+    youHostNow: "Du bist jetzt Gastgeber und wählst die Einstellungen.",
+    createTable: "Tisch erstellen",
+    startNext: "Nächste Runde starten",
+    settings: "Einstellungen fürs nächste Spiel",
+    opt: {
+      tc: { label: "Bedenkzeit", about: (m, i) => (i ? `${m} Min. pro Person, plus ${i} s pro Zug` : `${m} Min. pro Person`) },
+      words: {
+        label: "Wörter",
+        table: "GameLake wählt",
+        host: "Abwechselnd wir",
+        tableBody: "Alle raten Wörter aus den Listen des Spiels.",
+        hostBody: "Jede Runde schreibt jemand ein geheimes Wort, die anderen raten es.",
+      },
+    },
   },
 };
+
+/** An option's value in words: the pill text, and a line saying what it means. */
+export function optionText(t: OnlineStrings, key: string, value: string): { pill: string; about: string } {
+  if (key === "tc") {
+    const [m, i] = value.split("+").map(Number);
+    return { pill: value, about: t.opt.tc.about(m, i || 0) };
+  }
+  if (key === "words") return value === "host" ? { pill: t.opt.words.host, about: t.opt.words.hostBody } : { pill: t.opt.words.table, about: t.opt.words.tableBody };
+  return { pill: value, about: "" };
+}
+/** An option's name ("Time", "Words"). */
+export const optionLabel = (t: OnlineStrings, key: string) => (key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key);
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

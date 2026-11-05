@@ -160,7 +160,7 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const home = new URL("/", url).toString();
   if (!validCode(code) || !env.TABLE) return Response.redirect(home, 302);
 
-  let info: { ok: boolean; game?: string; locale?: string; host?: string | null } = { ok: false };
+  let info: { ok: boolean; game?: string; locale?: string; host?: string | null; options?: Record<string, string> } = { ok: false };
   try {
     const r = await env.TABLE.get(env.TABLE.idFromName(code)).fetch("https://table/info");
     info = await r.json();
@@ -177,7 +177,13 @@ export const onRequestGet: PagesFunction<Env, "code"> = async ({ request, env, p
   const race = metaOf(info.game as TableGame).kind === "race";
   const withArticle = WITH_ARTICLE[locale]?.[game.id];
   const at = withArticle ? ARTICLE_TITLE[locale] : undefined;
-  const title = at && withArticle ? (race ? at.race(who, withArticle) : at.play(who, withArticle)) : race ? t.race(who, name) : t.play(who, name);
+  // settings shown as they are (Chess "5+0") go after the title, so the friend sees the time control first
+  const specs = metaOf(info.game as TableGame).options ?? {};
+  const tags = Object.entries(info.options ?? {})
+    .filter(([k, v]) => specs[k]?.tag && typeof v === "string" && specs[k].values.includes(v))
+    .map(([, v]) => v);
+  const base = at && withArticle ? (race ? at.race(who, withArticle) : at.play(who, withArticle)) : race ? t.race(who, name) : t.play(who, name);
+  const title = tags.length ? `${base} (${tags.join(", ")})` : base;
   const target = new URL(localePath(locale, `${gamesSegment[locale]}/${game.slug[locale]}/`), url);
   target.searchParams.set("table", code);
   const cover = coverUrl(game.art);

@@ -9,6 +9,7 @@ import {
   type ClientMsg,
   type ServerMsg,
   type TableGame,
+  type TableOptions,
   type TableView,
 } from "./tableProtocol";
 
@@ -60,6 +61,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   const [problem, setProblem] = useState<TableProblem>(null);
   const [connected, setConnected] = useState(true);
   const [code, setCode] = useState<string | null>(null);
+  /** The options of the table being joined from a link or code, shown while joining (Chess: its time control). */
+  const [joinOptions, setJoinOptions] = useState<TableOptions | null>(null);
   /** Seconds left before Hops sits in (quick match only). */
   const [waitLeft, setWaitLeft] = useState<number | null>(null);
   /** Local clock minus server clock, so countdowns line up. */
@@ -178,11 +181,11 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   );
 
   const sitDown = useCallback(
-    async (path: "match" | "new", size?: number) => {
+    async (path: "match" | "new", size?: number, options?: TableOptions) => {
       setProblem(null);
       setPhase("searching");
       try {
-        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size });
+        const r = await rt<{ code: string; host?: boolean }>(path, { game, locale, size, ...(options ? { options } : {}) });
         quick.current = path === "match";
         connect(r.code);
         if (path === "new") {
@@ -213,8 +216,8 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
   );
 
   const quickMatch = useCallback(() => sitDown("match"), [sitDown]);
-  /** A private table for friends; `size` seats for games that allow more than two. */
-  const invite = useCallback((size?: number) => sitDown("new", size), [sitDown]);
+  /** A private table for friends; `size` seats for games that allow more than two, and the host's options. */
+  const invite = useCallback((size?: number, options?: TableOptions) => sitDown("new", size, options), [sitDown]);
 
   /**
    * Open a table from an invite link (?table=CODE) or a typed code. Returns false if the code isn't for
@@ -226,7 +229,9 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
       setProblem(null);
       setPhase("joining");
       try {
-        const info = await fetch(`/rt/info/${c}`, { cache: "no-store" }).then((r) => r.json() as Promise<{ ok: boolean; game?: string }>);
+        const info = await fetch(`/rt/info/${c}`, { cache: "no-store" }).then(
+          (r) => r.json() as Promise<{ ok: boolean; game?: string; options?: TableOptions }>,
+        );
         if (!info.ok) {
           setProblem("gone");
           reset();
@@ -240,6 +245,7 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
           setPhase("idle");
           return false;
         }
+        setJoinOptions(info.options && typeof info.options === "object" ? info.options : null);
         await ensureSession();
         quick.current = false;
         connect(c);
@@ -298,8 +304,14 @@ export function useTable({ game, locale, onNoOpponent, onEmote, onReply, onLive 
     join,
     leave: reset,
     send,
-    /** Host: start a bigger table now, with Hops in the empty seats. */
+    /** Host: start a bigger table now, with Hops in the empty seats (or the next round without waiting). */
     start: () => send({ t: "start" }),
+    /** Host: hand the host role to the person in `seat`. */
+    makeHost: (seat: number) => send({ t: "host", seat }),
+    /** Host, between games at a private table: new options for the next round. */
+    setOptions: (o: TableOptions) => send({ t: "options", o }),
+    /** The options of the table being joined (before its first state arrives). */
+    joinOptions,
     local,
   };
 }

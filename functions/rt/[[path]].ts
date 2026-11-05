@@ -5,14 +5,15 @@
  * Table and Lobby classes. Until they're set, /rt/status says "offline" and the games hide Online.
  *
  *   GET  /rt/status              → { online }
- *   POST /rt/new    {game,locale,size?} → { code }   a private table to invite friends to
+ *   POST /rt/new    {game,locale,size?,options?} → { code }   a private table to invite friends to
+ *                                 (options: the host's choices, e.g. Chess { tc: "5+0" }; checked by the table)
  *   POST /rt/match  {game,locale}  → { code, host }  quick match
  *   POST /rt/cancel {game,locale,code}               stop waiting in quick match
  *   GET  /rt/info/<code>          → { game, locale, open }
  *   GET  /rt/table/<code>  (WebSocket, subprotocols "gl" + session token)
  */
 import type { Lobby, Table } from "../../tables/src/index";
-import { isTableGame, metaOf, newCode, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
+import { checkOptions, isTableGame, metaOf, newCode, validCode, type TableGame } from "../../src/games/shared/tableProtocol";
 
 interface Env {
   DB?: D1Database;
@@ -95,7 +96,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const user = await me(env.DB, auth?.[1] ?? null);
   if (!user) return json({ error: "no_session" }, 401);
   if (user.banned) return json({ error: "banned" }, 403);
-  let b: { game?: string; locale?: string; code?: string; size?: number };
+  let b: { game?: string; locale?: string; code?: string; size?: number; options?: unknown };
   try {
     b = await req.json();
   } catch {
@@ -105,17 +106,20 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
   const locale = String(b.locale ?? "");
   if (!isTableGame(game) || !LOCALES.has(locale)) return json({ error: "bad_game" }, 400);
 
-  const create = async (size?: number) => {
+  const create = async (size?: number, invite?: { options: unknown }) => {
     const code = newCode();
     await tableStub(code).fetch("https://table/init", {
       method: "POST",
-      body: JSON.stringify({ code, game, locale, size }),
+      body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
     });
     return code;
   };
   const lobby = env.LOBBY.get(env.LOBBY.idFromName(lobbyName(game, locale)));
 
-  if (path === "new") return json({ code: await create(Number(b.size) || undefined) });
+  if (path === "new") {
+    if (b.options !== undefined && !checkOptions(game, b.options)) return json({ error: "bad_options" }, 400);
+    return json({ code: await create(Number(b.size) || undefined, { options: b.options }) });
+  }
   if (path === "match") {
     // ask first without making a table, so most matches don't create one that's thrown away
     const first = await lobby.fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });

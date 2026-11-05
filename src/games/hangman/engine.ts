@@ -14,11 +14,38 @@ export type Level = "easy" | "medium" | "hard";
 export const MISSES: Record<Level, number> = { easy: 8, medium: 7, hard: 6 };
 /** Strokes of the whole drawing: post, plank, head, body, two arms, two legs. */
 export const PARTS = 8;
-/** The Daily and online races are Medium games. */
+/** The Daily and the words the game picks at online tables are Medium. */
 export const DAILY_LEVEL: Level = "medium";
 export const RACE_LEVEL: Level = "medium";
 
 export { alphabet, letters, normalizeKey };
+
+/**
+ * Typed words (2 players on one device, and online tables where people set the words): length limits,
+ * the optional clue, and the online rules. Online, the word-setter sits out; the others take turns on
+ * one shared drawing. A right letter scores a point for every slot it fills, the letter that completes
+ * the word scores `bonus` more, and if the drawing is finished first the setter scores `setterWin`.
+ */
+export const TYPED = { min: 2, max: 14, clue: 32 } as const;
+export const PARTY = { misses: MISSES.medium, bonus: 2, setterWin: 5, setS: 90 } as const;
+
+/** A clue or category typed by a player: plain text, one line, at most TYPED.clue characters. */
+export function cleanClue(raw: string): string {
+  // control and invisible formatting characters become spaces
+  const bad = (c: number) => c < 0x20 || (c >= 0x7f && c <= 0x9f) || (c >= 0x200b && c <= 0x200f) || (c >= 0x2028 && c <= 0x202e) || (c >= 0x2066 && c <= 0x2069);
+  const plain = Array.from(raw.slice(0, 200), (ch) => (bad(ch.codePointAt(0) ?? 0) ? " " : ch)).join("");
+  return Array.from(plain.replace(/\s+/g, " ").trim())
+    .slice(0, TYPED.clue)
+    .join("")
+    .trim();
+}
+
+/** A typed word in the game's alphabet and within the length limits, or null. */
+export function typedWord(raw: string, locale: Locale): string | null {
+  const w = raw.length <= 40 ? toWord(raw.replace(/\s+$/, ""), locale) : null;
+  const n = w ? letters(w).length : 0;
+  return w && n >= TYPED.min && n <= TYPED.max ? w : null;
+}
 
 /** Bring a word into the game's alphabet (upper case, accents handled per language), or null. */
 export function toWord(raw: string, locale: Locale): string | null {

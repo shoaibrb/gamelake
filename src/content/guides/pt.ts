@@ -332,7 +332,7 @@ const pt: GuideSet = {
     },
     hangman: {
       intro:
-        "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e corridas online com amigos.",
+        "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e mesas online para 2 a 6 amigos.",
       howTo: [
         "Embaixo do quadro há uma palavra escondida, com um espaço para cada letra. A categoria acima diz que tipo de palavra é.",
         "Toque numa letra do teclado ou digite. Se ela estiver na palavra, aparece em todos os espaços onde está.",
@@ -350,7 +350,7 @@ const pt: GuideSet = {
         ["Como se joga o jogo da forca?", "Um jogador pensa numa palavra e marca um espaço para cada letra; o outro vai chutando letras. Uma letra certa preenche os seus espaços e uma errada acrescenta um traço ao desenho. Vence quem descobrir a palavra antes de o desenho ficar completo."],
         ["Qual a melhor letra para começar?", "As vogais: A, E e O são as letras mais frequentes em português. Elas mostram rápido o formato da palavra."],
         ["Quantos erros eu tenho?", "Aqui você tem 8 erros no Fácil, 7 no Médio e na palavra do dia, e 6 no Difícil. Os níveis mais difíceis começam com o poste já desenhado."],
-        ["Posso jogar a forca com um amigo?", "Sim. Escolha 2 jogadores para se revezarem digitando palavras secretas no mesmo aparelho, ou Corrida para jogar online: vocês têm a mesma palavra e quem descobrir primeiro vence."],
+        ["Posso jogar a forca com um amigo?", "Sim. Escolha 2 jogadores para se revezarem digitando palavras secretas no mesmo aparelho, ou Online e depois Jogar com um amigo para jogar com 2 a 6 pessoas: uma digita uma palavra secreta, as outras revezam tentando letras e a vez de escolher a palavra passa para a próxima pessoa a cada rodada."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const pt: GuideSet = {
         "Antes de cada lance, pergunte a si mesmo o que o último lance do adversário está ameaçando.",
         "Na abertura, não mexa a mesma peça duas vezes sem um bom motivo.",
         "No fim da partida, toque em Revisar partida: o Hops avalia cada lance, de Melhor a Erro grave, mostra a precisão de cada lado e desenha com uma seta um lance melhor.",
-        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. As cores se alternam a cada partida e cada jogador tem um relógio de 10 minutos que ganha 5 segundos por lance. Dá para propor empate ou desistir. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
+        "Para jogar online com um amigo, abra a aba Online, escolha Jogar com um amigo e envie o link. A partida começa assim que ele abrir. Antes de enviar, você escolhe o relógio: 1, 3 + 2, 5, 10, 10 + 5 ou 30 minutos, e o seu amigo vê antes do primeiro lance. As cores se alternam a cada partida, e a partida rápida usa 10 minutos mais 5 segundos por lance. Dá para propor empate ou desistir. Na Partida rápida você joga com a próxima pessoa que estiver procurando e, se ninguém aparecer em 20 segundos, o Hops senta no lugar.",
       ],
       faq: [
         ["Dá para jogar xadrez contra o computador?", "Sim. O Hops joga no Fácil, no Médio e no Difícil. No Difícil ele calcula mais fundo e não deixa desfazer lances."],

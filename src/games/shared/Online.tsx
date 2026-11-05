@@ -1,11 +1,21 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import ms from "../minesweeper/minesweeper.module.css";
 import { Mascot } from "./Mascot";
-import { fmtTime, onlineStrings } from "./onlineStrings";
-import { cleanCode, metaOf, showCode, validCode, WAIT_FOR_PLAYER_S, type TableGame } from "./tableProtocol";
+import { fmtTime, onlineStrings, optionLabel, optionText, type OnlineStrings } from "./onlineStrings";
+import {
+  cleanCode,
+  defaultOptions,
+  metaOf,
+  showCode,
+  validCode,
+  WAIT_FOR_PLAYER_S,
+  type TableGame,
+  type TableOptions,
+  type TableView,
+} from "./tableProtocol";
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 
@@ -26,12 +36,78 @@ export function useTick(on: boolean, ms = 250) {
   }, [on, ms]);
 }
 
+/** The host's seat (a table server from before hosts existed: the first person at the table). */
+const hostOf = (v: TableView) => (typeof v.host === "number" ? v.host : v.seats.findIndex((p) => p && !p.bot));
+
+/** The seat sizes a host can pick for a game. */
+const sizesOf = (game: TableGame) => {
+  const meta = metaOf(game);
+  return meta.sizes ?? Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k);
+};
+
+/**
+ * A table's options as rows of pills (radio buttons), for the invite screen and, between games, for the
+ * host. `onPick` null: read-only (shows the chosen value and what it means).
+ */
+export function OptionPills({
+  game,
+  t,
+  value,
+  onPick,
+}: {
+  game: TableGame;
+  t: OnlineStrings;
+  value: TableOptions;
+  onPick: ((key: string, v: string) => void) | null;
+}) {
+  const specs = Object.entries(metaOf(game).options ?? {});
+  if (!specs.length) return null;
+  return (
+    <div className={o.opts}>
+      {specs.map(([key, spec]) => {
+        const cur = value[key] ?? spec.default;
+        const about = optionText(t, key, cur).about;
+        if (!onPick)
+          return (
+            <p key={key} className={o.optLine}>
+              <span>{optionLabel(t, key)}</span> <b>{optionText(t, key, cur).pill}</b>
+              {about && <small>{about}</small>}
+            </p>
+          );
+        return (
+          <div key={key} className={o.optGroup} role="radiogroup" aria-label={optionLabel(t, key)}>
+            <span className={o.optName}>{optionLabel(t, key)}</span>
+            <div className={o.pills}>
+              {spec.values.map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  role="radio"
+                  aria-checked={v === cur}
+                  className={`${o.pill} ${v === cur ? o.pillOn : ""}`}
+                  onClick={() => onPick(key, v)}
+                >
+                  {optionText(t, key, v).pill}
+                </button>
+              ))}
+            </div>
+            {about && <small className={o.optAbout}>{about}</small>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** The card over the board while choosing how to play online, looking for someone, or waiting for friends. */
-export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale: Locale; game: TableGame }) {
+export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table: TableApi; locale: Locale; game: TableGame; intro?: string }) {
   const t = onlineStrings[locale];
   const meta = metaOf(game);
   const [copied, setCopied] = useState<"link" | "code" | null>(null);
   const [picking, setPicking] = useState(false);
+  /** Invite screen of a game with options: the host's choices so far. */
+  const [opts, setOpts] = useState<TableOptions>(() => defaultOptions(game, true));
+  const [size, setSize] = useState(meta.seats.min);
   /** Typing in a friend's table code. */
   const [entering, setEntering] = useState(false);
   const [typed, setTyped] = useState("");
@@ -40,7 +116,8 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
   if (phase === "live") return null;
   const race = meta.kind === "race";
   const title = race ? t.pickRaceTitle : t.pickTitle;
-  const intro = race ? (meta.race === "score" ? t.scoreRace(Math.round((meta.duration ?? 180) / 60)) : t.raceIntro) : null;
+  const intro = race ? (meta.race === "score" ? t.scoreRace(Math.round((meta.duration ?? 180) / 60)) : t.raceIntro) : (gameIntro ?? null);
+  const hasOptions = !!meta.options && Object.keys(meta.options).length > 0;
 
   if (phase === "idle")
     return (
@@ -56,7 +133,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
               <Mascot mood="happy" size={72} />
             </span>
           )}
-          <h2 className={o.title}>{picking ? t.seatsTitle : entering ? t.codeTitle : title}</h2>
+          <h2 className={o.title}>{picking ? (hasOptions ? t.playFriend : t.seatsTitle) : entering ? t.codeTitle : title}</h2>
           {!picking && !entering && intro && <p className={ms.endBody}>{intro}</p>}
           {(problem || badCode) && (
             <p className={o.problem} role="alert">
@@ -126,10 +203,43 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
                 {t.cancel}
               </button>
             </form>
+          ) : picking && hasOptions ? (
+            <>
+              {sizesOf(game).length > 1 && (
+                <div className={o.optGroup} role="radiogroup" aria-label={t.seatsTitle}>
+                  <span className={o.optName}>{t.seatsTitle}</span>
+                  <div className={o.pills}>
+                    {sizesOf(game).map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        role="radio"
+                        aria-checked={n === size}
+                        className={`${o.pill} ${n === size ? o.pillOn : ""}`}
+                        onClick={() => setSize(n)}
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <OptionPills game={game} t={t} value={opts} onPick={(k, v) => setOpts((x) => ({ ...x, [k]: v }))} />
+              <button
+                type="button"
+                className={`${ms.play} ${o.create}`}
+                onClick={() => void table.invite(sizesOf(game).length > 1 ? size : undefined, opts)}
+              >
+                {t.createTable}
+              </button>
+              <button type="button" className={o.cancel} onClick={() => setPicking(false)}>
+                {t.cancel}
+              </button>
+            </>
           ) : picking ? (
             <>
               <div className={o.sizes}>
-                {(meta.sizes ?? Array.from({ length: meta.seats.max - meta.seats.min + 1 }, (_, k) => meta.seats.min + k)).map((n) => (
+                {sizesOf(game).map((n) => (
                   <button key={n} type="button" className={o.size} onClick={() => void table.invite(n)}>
                     {t.players(n)}
                   </button>
@@ -151,7 +261,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
               <button
                 type="button"
                 className={o.choice}
-                onClick={() => (meta.seats.max > meta.seats.min ? setPicking(true) : void table.invite())}
+                onClick={() => (meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite())}
               >
                 <span className={o.choiceIcon} aria-hidden="true">🔗</span>
                 <span>
@@ -202,7 +312,8 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
     await copy();
   };
   const seated = view ? view.seats.filter(Boolean).length : 1;
-  const isHost = view ? view.seats.findIndex((p) => p && !p.bot) === view.you : false;
+  const isHost = view ? hostOf(view) === view.you : false;
+  const shownOptions = hasOptions ? (view?.options ?? (phase === "joining" ? table.joinOptions : null)) : null;
   const big = !!view && view.size > 2;
 
   return (
@@ -242,9 +353,22 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
                 {t.share}
               </button>
             </div>
+            {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
             <p className={o.waiting}>
               <span className={o.dots} aria-hidden="true" /> {big ? t.atTable(seated, view!.size) : t.waitingFriend}
             </p>
+            {big && view && (
+              <ul className={o.seated} aria-label={t.atTable(seated, view.size)}>
+                {view.seats.map((p, i) =>
+                  p ? (
+                    <li key={i}>
+                      {i === view.you ? t.you : p.name}
+                      {i === hostOf(view) && <span className={o.hostTag}>{t.host}</span>}
+                    </li>
+                  ) : null,
+                )}
+              </ul>
+            )}
             {big && isHost && seated >= 2 && (
               <button type="button" className={o.choice} onClick={table.start}>
                 <span className={o.choiceIcon} aria-hidden="true">🐸</span>
@@ -257,6 +381,7 @@ export function OnlineOverlay({ table, locale, game }: { table: TableApi; locale
         ) : (
           <>
             <h2 className={o.title}>{phase === "joining" ? t.joining : t.looking}</h2>
+            {shownOptions && <OptionPills game={game} t={t} value={shownOptions} onPick={null} />}
             {big && phase === "waiting" && <p className={ms.endBody}>{t.atTable(seated, view!.size)}</p>}
             {table.waitLeft !== null && (
               <>
@@ -292,12 +417,39 @@ export function OnlineBar({
   const t = onlineStrings[locale];
   const v = table.view;
   useTick(!!v && v.status === "playing", 500);
+  /** The host's list of people to hand the role to is open. */
+  const [handing, setHanding] = useState(false);
+  /** "Ana is the host now", for a few seconds after the role moves. */
+  const [hostNote, setHostNote] = useState<string | null>(null);
+  const prevHost = useRef<number | null>(null);
+  const hostNow = v && table.phase === "live" ? hostOf(v) : null;
+  useEffect(() => {
+    const was = prevHost.current;
+    prevHost.current = hostNow;
+    if (was === null || hostNow === null || was === hostNow || hostNow < 0 || !v || !(v.invite || v.size > 2)) return;
+    setHanding(false);
+    setHostNote(hostNow === v.you ? t.youHostNow : t.hostNow(v.seats[hostNow]?.name ?? ""));
+    const id = setTimeout(() => setHostNote(null), 5000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hostNow]);
   if (!v || table.phase !== "live") return null;
   const left = v.turnEnds ? Math.max(0, Math.ceil((table.local(v.turnEnds) - Date.now()) / 1000)) : null;
   // you first, then the others in seat order
   const order = [v.you, ...v.seats.map((_, i) => i).filter((i) => i !== v.you)];
   const two = v.size === 2;
   const away = v.seats.find((p, i) => i !== v.you && p && !p.here && !p.bot);
+  const host = hostOf(v);
+  const isHost = host === v.you;
+  /** The host role only does something at private tables and bigger ones; elsewhere it isn't shown. */
+  const hostMatters = !!v.invite || v.size > 2;
+  const opts = v.options ?? defaultOptions(v.game);
+  /** Other people at the table, who could be made host. */
+  const people = v.seats.map((p, i) => (i !== v.you && p && !p.bot ? i : -1)).filter((i) => i >= 0);
+  const specs = metaOf(v.game).options ?? {};
+  const hasOptions = Object.keys(specs).length > 0;
+  /** Options worth showing during a game (Chess: the time control). */
+  const tags = Object.keys(specs).filter((k) => specs[k].tag);
 
   const chip = (i: number) => {
     const p = v.seats[i];
@@ -308,7 +460,10 @@ export function OnlineBar({
         {!right && <span className={`${o.disc} ${p && !p.here && !p.bot ? o.gone : ""}`} style={{ background: colors[i % colors.length] }} aria-hidden="true" />}
         {right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
         <span className={o.who}>
-          <b>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+          <span className={o.nameLine}>
+            <b>{i === v.you ? t.you : p?.bot ? t.hop : (p?.name ?? "…")}</b>
+            {hostMatters && i === host && <span className={o.hostTag}>{t.host}</span>}
+          </span>
           <small>{p?.bot ? "🐸" : `Lv ${p?.level ?? 1}`}</small>
         </span>
         {!right && active && left !== null && <span className={`${o.clock} ${left <= 10 ? o.hurry : ""}`}>{t.secs(left)}</span>}
@@ -334,6 +489,41 @@ export function OnlineBar({
       )}
       {!table.connected && <p className={o.notice}>{t.reconnecting}</p>}
       {table.connected && away && v.status === "playing" && <p className={o.notice}>{t.away(away.name)}</p>}
+      {hostNote && (
+        <p className={o.notice} role="status">
+          {hostNote}
+        </p>
+      )}
+      {/* the table's settings: the time control during a game; between games the host may change them */}
+      {hasOptions && v.status === "playing" && tags.length > 0 && <OptionPills game={v.game} t={t} value={opts} onPick={null} />}
+      {hasOptions && v.status === "over" && v.invite && (
+        <div className={o.settings}>
+          <span className={o.optName}>{t.settings}</span>
+          <OptionPills game={v.game} t={t} value={opts} onPick={isHost ? (k, val) => table.setOptions({ [k]: val }) : null} />
+        </div>
+      )}
+      {isHost && v.status === "over" && v.size > 2 && (
+        <button type="button" className={`${ms.ghost} ${o.startNext}`} onClick={table.start}>
+          {t.startNext}
+        </button>
+      )}
+      {hostMatters && isHost && people.length > 0 && (
+        <div className={o.hostRow}>
+          <span>{t.youHost}</span>
+          <button type="button" className={o.hostBtn} aria-expanded={handing} onClick={() => setHanding((x) => !x)}>
+            {t.makeHost}
+          </button>
+          {handing && (
+            <div className={o.pills}>
+              {people.map((i) => (
+                <button key={i} type="button" className={o.pill} aria-label={t.makeHostOf(v.seats[i]?.name ?? "")} onClick={() => table.makeHost(i)}>
+                  {v.seats[i]?.name}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
       <div className={o.emotes} role="group" aria-label="Emotes">
         {t.emotes.map((e, i) => (
           <button key={i} type="button" className={o.emote} onClick={() => table.send({ t: "emote", id: i })}>

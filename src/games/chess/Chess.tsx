@@ -34,6 +34,8 @@ type OnlineG = {
   end: string | null;
   /** ms left per colour as of `at`; `running` counts down from then (null before Black's first move and once over) */
   clock: { w: number; b: number; running: Color | null; at: number };
+  /** the table's time control, ms (older tables don't send it) */
+  tc?: { base: number; inc: number };
   /** a draw offer standing from this player, from the opponent, or none */
   draw: "mine" | "theirs" | null;
 };
@@ -504,7 +506,8 @@ export function Chess({ locale }: { locale: Locale }) {
   // a new round: say which colour you have
   useEffect(() => {
     if (!online || !og || round.view?.status !== "playing" || og.ply !== 0) return;
-    say(myColor === "w" ? "idle" : "think", myColor === "w" ? xo.youWhite : xo.youBlack);
+    const tcAbout = og.tc ? o.opt.tc.about(og.tc.base / 60000, og.tc.inc / 1000) : "";
+    say(myColor === "w" ? "idle" : "think", `${myColor === "w" ? xo.youWhite : xo.youBlack}${tcAbout ? ` ${o.opt.tc.label}: ${tcAbout}.` : ""}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, round.view?.round, round.view?.status, myColor]);
 
@@ -754,6 +757,8 @@ export function Chess({ locale }: { locale: Locale }) {
   }, [now]);
   /** Before the first move: tap the clock to pick none, 3 + 2, 5 or 10 minutes. */
   const canPickClock = !online && !over && line.length === 1;
+  /** Online, before the first move: the table's time control where the picker would be. */
+  const onlineTc = online && og?.tc && og.ply === 0 && round.view?.status === "playing" ? og.tc : null;
   const cycleClock = () => {
     const t = (tc + 1) % TCS.length;
     setTc(t);
@@ -1054,6 +1059,10 @@ export function Chess({ locale }: { locale: Locale }) {
           <button type="button" className={s.clockPick} onClick={cycleClock} aria-label={clockName}>
             <ClockIcon /> {clockName}
           </button>
+        ) : onlineTc && who === bottom ? (
+          <span className={`${s.clockPick} ${s.clockTag}`} title={o.opt.tc.about(onlineTc.base / 60000, onlineTc.inc / 1000)}>
+            <ClockIcon /> {ui.clock(onlineTc.base / 60000, onlineTc.inc / 1000)}
+          </span>
         ) : (
           clockOn && (
             <span className={`${s.clock} ${running === who ? s.clockOn : ""} ${running === who && left < 20_000 ? s.clockLow : ""}`}>{fmtClock(left)}</span>

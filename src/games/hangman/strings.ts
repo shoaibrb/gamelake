@@ -53,13 +53,33 @@ export type HmStrings = {
     survived: (setter: number) => string;
     nextRound: string;
   };
-  /** Online race: both players guess the same word. */
-  race: {
+  /** Online tables: one person sets the word, the others take turns guessing on one drawing. */
+  party: {
     intro: string;
-    youOut: string;
-    theyOut: (name: string) => string;
-    bothOut: string;
+    rules: string;
+    setTitle: string;
+    setBody: string;
+    useWord: string;
+    pickForMe: string;
+    passOn: string;
+    choosing: (name: string) => string;
+    waitBody: string;
+    handTo: string;
+    youChoose: string;
+    yourGuess: string;
+    theirGuess: (name: string) => string;
+    hit: (ch: string, n: number) => string;
+    miss: (ch: string) => string;
+    auto: (name: string) => string;
+    yourWord: string;
+    found: (name: string) => string;
+    foundYou: string;
+    survived: (name: string) => string;
+    survivedYou: string;
+    nobody: string;
     wordWas: (w: string) => string;
+    roundPoints: string;
+    points: string;
   };
 };
 
@@ -115,12 +135,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `Player ${a}'s word won!`,
       nextRound: "Next round",
     },
-    race: {
-      intro: "Race a friend: you both get the same word. First to find it wins!",
-      youOut: "Splash! You're out of misses. Let's see if they find it.",
-      theyOut: (n) => `${n} is out of misses! Take your time.`,
-      bothOut: "Nobody found it",
+    party: {
+      intro: "One person sets a secret word; everyone else takes turns guessing letters on the same drawing. Right letters score points.",
+      rules: "Each right letter scores a point for every box it fills, and the letter that completes the word scores 2 more. If the drawing is finished first, the word-setter scores 5.",
+      setTitle: "Your turn to choose a secret word",
+      setBody: "One word, 2 to 14 letters. The others won't see it.",
+      useWord: "Use this word",
+      pickForMe: "Pick a word for me",
+      passOn: "Let someone else choose",
+      choosing: (n) => `${n} is choosing a word`,
+      waitBody: "Get ready to guess. You take turns, one letter each.",
+      handTo: "Let someone else choose:",
+      youChoose: "Your turn to choose a word. Nobody else can see it.",
+      yourGuess: "Your turn to guess a letter.",
+      theirGuess: (n) => `${n} is guessing.`,
+      hit: (ch, n) => (n > 1 ? `${ch} is in it ${n} times.` : `${ch} is in it.`),
+      miss: (ch) => `No ${ch}.`,
+      auto: (n) => `${n} ran out of time, so Hops tried a letter.`,
+      yourWord: "Your word",
+      found: (n) => `${n} found the word!`,
+      foundYou: "You found the word!",
+      survived: (n) => `Nobody found ${n}'s word`,
+      survivedYou: "Nobody found your word!",
+      nobody: "Nobody found it",
       wordWas: (w) => `The word was ${w}.`,
+      roundPoints: "Your points this round",
+      points: "Points",
     },
   },
   es: {
@@ -174,12 +214,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `¡Gana la palabra del jugador ${a}!`,
       nextRound: "Siguiente ronda",
     },
-    race: {
-      intro: "Echa una carrera: los dos tenéis la misma palabra. ¡Gana quien la encuentre primero!",
-      youOut: "¡Chapuzón! Te quedaste sin fallos. A ver si tu rival la encuentra.",
-      theyOut: (n) => `¡${n} se quedó sin fallos! Tómate tu tiempo.`,
-      bothOut: "Nadie la encontró",
+    party: {
+      intro: "Una persona elige una palabra secreta; los demás adivinan letras por turnos en el mismo dibujo. Cada letra acertada suma puntos.",
+      rules: "Cada letra acertada suma un punto por cada casilla que llena, y la letra que completa la palabra suma 2 más. Si el dibujo se completa antes, quien eligió la palabra suma 5.",
+      setTitle: "Te toca elegir una palabra secreta",
+      setBody: "Una sola palabra de 2 a 14 letras. Los demás no la verán.",
+      useWord: "Usar esta palabra",
+      pickForMe: "Elige una por mí",
+      passOn: "Que elija otra persona",
+      choosing: (n) => `${n} está eligiendo una palabra`,
+      waitBody: "Prepárate para adivinar. Vais por turnos, una letra cada uno.",
+      handTo: "Que elija otra persona:",
+      youChoose: "Te toca elegir una palabra. Nadie más puede verla.",
+      yourGuess: "Te toca adivinar una letra.",
+      theirGuess: (n) => `Le toca a ${n}.`,
+      hit: (ch, n) => (n > 1 ? `La ${ch} está ${n} veces.` : `La ${ch} está.`),
+      miss: (ch) => `No hay ${ch}.`,
+      auto: (n) => `A ${n} se le acabó el tiempo, así que Hops probó una letra.`,
+      yourWord: "Tu palabra",
+      found: (n) => `¡${n} encontró la palabra!`,
+      foundYou: "¡Encontraste la palabra!",
+      survived: (n) => `Nadie encontró la palabra de ${n}`,
+      survivedYou: "¡Nadie encontró tu palabra!",
+      nobody: "Nadie la encontró",
       wordWas: (w) => `La palabra era ${w}.`,
+      roundPoints: "Tus puntos en esta ronda",
+      points: "Puntos",
     },
   },
   pt: {
@@ -233,12 +293,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `A palavra do jogador ${a} venceu!`,
       nextRound: "Próxima rodada",
     },
-    race: {
-      intro: "Desafie um amigo: vocês têm a mesma palavra. Quem descobrir primeiro vence!",
-      youOut: "Tchibum! Seus erros acabaram. Vamos ver se o outro descobre.",
-      theyOut: (n) => `${n} ficou sem erros! Com calma.`,
-      bothOut: "Ninguém descobriu",
+    party: {
+      intro: "Uma pessoa escolhe uma palavra secreta; os outros revezam tentando letras no mesmo desenho. Cada letra certa vale pontos.",
+      rules: "Cada letra certa vale um ponto por casa que preenche, e a letra que completa a palavra vale mais 2. Se o desenho ficar pronto antes, quem escolheu a palavra ganha 5.",
+      setTitle: "Sua vez de escolher uma palavra secreta",
+      setBody: "Uma só palavra de 2 a 14 letras. Os outros não vão vê-la.",
+      useWord: "Usar esta palavra",
+      pickForMe: "Escolha uma para mim",
+      passOn: "Deixar outra pessoa escolher",
+      choosing: (n) => `${n} está escolhendo uma palavra`,
+      waitBody: "Prepare-se para adivinhar. Vocês revezam, uma letra por vez.",
+      handTo: "Deixar outra pessoa escolher:",
+      youChoose: "Sua vez de escolher uma palavra. Ninguém mais pode vê-la.",
+      yourGuess: "Sua vez de tentar uma letra.",
+      theirGuess: (n) => `Vez de ${n}.`,
+      hit: (ch, n) => (n > 1 ? `Tem ${ch}, ${n} vezes.` : `Tem ${ch}.`),
+      miss: (ch) => `Não tem ${ch}.`,
+      auto: (n) => `O tempo de ${n} acabou, então o Hops tentou uma letra.`,
+      yourWord: "Sua palavra",
+      found: (n) => `${n} descobriu a palavra!`,
+      foundYou: "Você descobriu a palavra!",
+      survived: (n) => `Ninguém descobriu a palavra de ${n}`,
+      survivedYou: "Ninguém descobriu a sua palavra!",
+      nobody: "Ninguém descobriu",
       wordWas: (w) => `A palavra era ${w}.`,
+      roundPoints: "Seus pontos nesta rodada",
+      points: "Pontos",
     },
   },
   tr: {
@@ -292,12 +372,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `${a}. oyuncunun kelimesi kazandı!`,
       nextRound: "Sonraki tur",
     },
-    race: {
-      intro: "Arkadaşınla yarış: ikinize de aynı kelime geliyor. İlk bulan kazanır!",
-      youOut: "Şap! Hata hakkın bitti. Bakalım rakibin bulabilecek mi.",
-      theyOut: (n) => `${n} hata hakkını bitirdi! Acele etme.`,
-      bothOut: "Kimse bulamadı",
+    party: {
+      intro: "Biri gizli bir kelime seçer; diğerleri aynı çizim üzerinde sırayla harf tahmin eder. Her doğru harf puan getirir.",
+      rules: "Her doğru harf, doldurduğu her kutu için 1 puan getirir; kelimeyi tamamlayan harf 2 puan daha kazanır. Çizim önce biterse kelimeyi seçen 5 puan alır.",
+      setTitle: "Gizli kelimeyi seçme sırası sende",
+      setBody: "2 ile 14 harf arası tek bir kelime. Diğerleri göremez.",
+      useWord: "Bu kelimeyi kullan",
+      pickForMe: "Benim için seç",
+      passOn: "Başkası seçsin",
+      choosing: (n) => `${n} bir kelime seçiyor`,
+      waitBody: "Tahmine hazırlan. Sırayla oynanır, her seferinde bir harf.",
+      handTo: "Başkası seçsin:",
+      youChoose: "Kelime seçme sırası sende. Kimse göremez.",
+      yourGuess: "Harf tahmin etme sırası sende.",
+      theirGuess: (n) => `Sıra ${n} oyuncusunda.`,
+      hit: (ch, n) => (n > 1 ? `${ch} harfi ${n} kez var.` : `${ch} harfi var.`),
+      miss: (ch) => `${ch} harfi yok.`,
+      auto: (n) => `${n} için süre doldu, Hops bir harf denedi.`,
+      yourWord: "Senin kelimen",
+      found: (n) => `${n} kelimeyi buldu!`,
+      foundYou: "Kelimeyi buldun!",
+      survived: (n) => `${n} oyuncusunun kelimesini kimse bulamadı`,
+      survivedYou: "Kelimeni kimse bulamadı!",
+      nobody: "Kimse bulamadı",
       wordWas: (w) => `Kelime ${w} idi.`,
+      roundPoints: "Bu turdaki puanın",
+      points: "Puan",
     },
   },
   fr: {
@@ -351,12 +451,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `Le mot du joueur ${a} a gagné !`,
       nextRound: "Manche suivante",
     },
-    race: {
-      intro: "Faites la course : vous avez le même mot. Le premier qui le trouve gagne !",
-      youOut: "Plouf ! Plus d'erreurs permises. Voyons si l'autre le trouve.",
-      theyOut: (n) => `${n} n'a plus d'erreurs permises ! Prenez votre temps.`,
-      bothOut: "Personne n'a trouvé",
+    party: {
+      intro: "Une personne choisit un mot secret ; les autres proposent des lettres à tour de rôle sur le même dessin. Chaque bonne lettre rapporte des points.",
+      rules: "Chaque bonne lettre rapporte un point par case remplie, et la lettre qui complète le mot rapporte 2 points de plus. Si le dessin est terminé avant, la personne qui a choisi le mot marque 5 points.",
+      setTitle: "À vous de choisir un mot secret",
+      setBody: "Un seul mot de 2 à 14 lettres. Les autres ne le verront pas.",
+      useWord: "Valider ce mot",
+      pickForMe: "Choisir un mot pour moi",
+      passOn: "Laisser quelqu'un d'autre choisir",
+      choosing: (n) => `${n} choisit un mot`,
+      waitBody: "Préparez-vous à deviner. Chacun son tour, une lettre à la fois.",
+      handTo: "Laisser choisir :",
+      youChoose: "À vous de choisir un mot. Personne d'autre ne peut le voir.",
+      yourGuess: "À vous de proposer une lettre.",
+      theirGuess: (n) => `Au tour de ${n}.`,
+      hit: (ch, n) => (n > 1 ? `Il y a ${n} ${ch}.` : `Il y a un ${ch}.`),
+      miss: (ch) => `Pas de ${ch}.`,
+      auto: (n) => `${n} n'avait plus de temps, Hops a proposé une lettre.`,
+      yourWord: "Votre mot",
+      found: (n) => `${n} a trouvé le mot !`,
+      foundYou: "Vous avez trouvé le mot !",
+      survived: (n) => `Personne n'a trouvé le mot de ${n}`,
+      survivedYou: "Personne n'a trouvé votre mot !",
+      nobody: "Personne n'a trouvé",
       wordWas: (w) => `Le mot était ${w}.`,
+      roundPoints: "Vos points cette manche",
+      points: "Points",
     },
   },
   de: {
@@ -410,12 +530,32 @@ export const hmStrings: Record<Locale, HmStrings> = {
       survived: (a) => `Das Wort von Spieler ${a} hat gewonnen!`,
       nextRound: "Nächste Runde",
     },
-    race: {
-      intro: "Wettlauf mit einem Freund: Ihr bekommt dasselbe Wort. Wer es zuerst findet, gewinnt!",
-      youOut: "Platsch! Keine Fehler mehr frei. Mal sehen, ob dein Gegner es findet.",
-      theyOut: (n) => `${n} hat keine Fehler mehr frei! Lass dir Zeit.`,
-      bothOut: "Niemand hat es gefunden",
+    party: {
+      intro: "Eine Person wählt ein geheimes Wort, alle anderen raten abwechselnd Buchstaben an derselben Zeichnung. Jeder richtige Buchstabe bringt Punkte.",
+      rules: "Jeder richtige Buchstabe bringt einen Punkt pro Feld, das er füllt, und der Buchstabe, der das Wort vollendet, 2 Punkte mehr. Ist die Zeichnung vorher fertig, bekommt die Person mit dem Wort 5 Punkte.",
+      setTitle: "Du wählst das geheime Wort",
+      setBody: "Ein Wort mit 2 bis 14 Buchstaben. Die anderen sehen es nicht.",
+      useWord: "Dieses Wort nehmen",
+      pickForMe: "Wähl eins für mich",
+      passOn: "Jemand anderes soll wählen",
+      choosing: (n) => `${n} wählt ein Wort`,
+      waitBody: "Mach dich bereit zum Raten. Ihr seid abwechselnd dran, ein Buchstabe pro Zug.",
+      handTo: "Jemand anderes soll wählen:",
+      youChoose: "Du wählst ein Wort. Niemand sonst kann es sehen.",
+      yourGuess: "Du bist dran: Rate einen Buchstaben.",
+      theirGuess: (n) => `${n} ist dran.`,
+      hit: (ch, n) => (n > 1 ? `${ch} kommt ${n}-mal vor.` : `${ch} kommt vor.`),
+      miss: (ch) => `Kein ${ch}.`,
+      auto: (n) => `${n} hatte keine Zeit mehr, also hat Hops einen Buchstaben probiert.`,
+      yourWord: "Dein Wort",
+      found: (n) => `${n} hat das Wort gefunden!`,
+      foundYou: "Du hast das Wort gefunden!",
+      survived: (n) => `Niemand hat das Wort von ${n} gefunden`,
+      survivedYou: "Niemand hat dein Wort gefunden!",
+      nobody: "Niemand hat es gefunden",
       wordWas: (w) => `Das Wort war ${w}.`,
+      roundPoints: "Deine Punkte in dieser Runde",
+      points: "Punkte",
     },
   },
 };

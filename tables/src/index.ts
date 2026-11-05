@@ -9,7 +9,9 @@
 import { DurableObject } from "cloudflare:workers";
 import {
   AWAY_S,
+  checkOptions,
   COUNTDOWN_S,
+  defaultOptions,
   EMOTES,
   isTableGame,
   metaOf,
@@ -19,13 +21,14 @@ import {
   type SeatInfo,
   type ServerMsg,
   type TableGame,
+  type TableOptions,
   type TableView,
   wonBy,
 } from "../../src/games/shared/tableProtocol";
 import type { Locale } from "../../src/lib/i18n";
 import { sendDueReminders } from "../../server/push";
 import { PLUGINS } from "./plugins";
-import type { LivePlugin, RacePlugin, TurnPlugin } from "./plugins/types";
+import type { LivePlugin, RacePlugin, TableCtx, TurnPlugin } from "./plugins/types";
 
 export interface Env {
   TABLE: DurableObjectNamespace<Table>;
@@ -80,6 +83,11 @@ type State = {
   turnEnds: number | null;
   botAt: number | null;
   race: Race | null;
+  /** The host's seat (-1 while nobody can be host). See TableView.host. */
+  host: number;
+  options: TableOptions;
+  /** Made with "Play a friend" (the host may change the options), not by quick match. */
+  invite: boolean;
 };
 
 const json = (data: unknown, status = 200) =>
@@ -101,14 +109,49 @@ export class Table extends DurableObject<Env> {
   private async load(): Promise<State | null> {
     if (!this.s) {
       this.s = (await this.ctx.storage.get<State>("s")) ?? null;
+      // a table saved before hosts and options existed
+      if (this.s) {
+        this.s.host ??= -1;
+        this.s.options ??= defaultOptions(this.s.game);
+        this.s.invite ??= false;
+      }
       // woken up mid-round (a restart): the live game carries on from its last saved point
       if (this.s?.status === "playing" && metaOf(this.s.game).kind === "live") this.startLive();
     }
     return this.s;
   }
   private async save() {
-    if (this.s) await this.ctx.storage.put("s", this.s);
+    if (this.s) {
+      this.fixHost(this.s);
+      await this.ctx.storage.put("s", this.s);
+    }
     await this.schedule();
+  }
+
+  /**
+   * Keeps the host role with someone still at the table: when the host leaves (or Hops takes over their
+   * seat), it moves to the next person round the table, so the table never has to be made again.
+   */
+  private fixHost(s: State) {
+    const ok = (i: number) => {
+      const p = s.seats[i];
+      return !!p && !p.bot && !p.gone;
+    };
+    if (s.host >= 0 && ok(s.host)) return;
+    const from = s.host >= 0 ? s.host : s.size - 1;
+    for (let k = 1; k <= s.size; k++) {
+      const i = (from + k) % s.size;
+      if (ok(i)) {
+        s.host = i;
+        return;
+      }
+    }
+    s.host = -1;
+  }
+
+  /** What a turn game is told about the table. */
+  private ctxOf(s: State): TableCtx {
+    return { bots: s.seats.map((p) => !!p?.bot), rand, host: s.host, options: s.options, locale: s.locale };
   }
 
   private turnPlugin(s: State) {
@@ -156,8 +199,11 @@ export class Table extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === "/init" && req.method === "POST") {
-      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number };
+      const b = (await req.json()) as { code: string; game: string; locale: Locale; size?: number; options?: unknown; invite?: boolean };
       if (!isTableGame(b.game)) return json({ error: "bad_game" }, 400);
+      // a private table takes the host's choices (checked here); quick match always plays the defaults
+      const options = b.invite ? checkOptions(b.game, b.options, defaultOptions(b.game, true)) : defaultOptions(b.game);
+      if (!options) return json({ error: "bad_options" }, 400);
       if ((await this.load()) && this.s!.status !== "closed") return json({ ok: true, existed: true });
       const meta = metaOf(b.game);
       let size = Math.max(meta.seats.min, Math.min(meta.seats.max, Math.floor(b.size ?? meta.seats.min)));
@@ -180,6 +226,9 @@ export class Table extends DurableObject<Env> {
         turnEnds: null,
         botAt: null,
         race: null,
+        host: -1,
+        options,
+        invite: !!b.invite,
       };
       await this.save();
       return json({ ok: true });
@@ -187,7 +236,7 @@ export class Table extends DurableObject<Env> {
     if (url.pathname === "/info") {
       const s = await this.load();
       if (!s || s.status === "closed") return json({ ok: false }, 404);
-      const host = s.seats.find((p) => p && !p.bot);
+      const host = s.host >= 0 ? s.seats[s.host] : null;
       return json({
         ok: true,
         game: s.game,
@@ -196,6 +245,7 @@ export class Table extends DurableObject<Env> {
         open: s.status === "waiting" && s.seats.some((x) => !x),
         status: s.status,
         host: host?.name ?? null,
+        options: s.options,
       });
     }
     if (url.pathname === "/ws") return this.join(req);
@@ -251,8 +301,9 @@ export class Table extends DurableObject<Env> {
 
   private start(s: State) {
     const meta = metaOf(s.game);
-    // empty seats (a host starting a bigger table early) go to Hops
-    s.seats = s.seats.map((p, i) => p ?? { uid: `hop-${i}`, name: "Hops", hat: "none", level: 1, awaySince: null, bot: true });
+    // empty seats (a host starting a bigger table early) go to Hops, and so do seats whose player has left
+    s.seats = s.seats.map((p, i) => (p ? (p.gone ? { ...p, bot: true } : p) : { uid: `hop-${i}`, name: "Hops", hat: "none", level: 1, awaySince: null, bot: true }));
+    this.fixHost(s);
     s.status = "playing";
     s.round++;
     s.winner = null;
@@ -261,7 +312,7 @@ export class Table extends DurableObject<Env> {
     s.turnEnds = null;
     s.botAt = null;
     if (meta.kind === "turn") {
-      s.g = this.turnPlugin(s).init(s.size, rand, s.round);
+      s.g = this.turnPlugin(s).init(s.size, rand, s.round, { ...this.ctxOf(s), prev: s.g ?? null });
       s.race = null;
       this.afterTurn(s);
     } else if (meta.kind === "live") {
@@ -310,7 +361,11 @@ export class Table extends DurableObject<Env> {
     s.reason = reason;
     s.turnEnds = null;
     s.botAt = null;
-    if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i) && s.score[i]++);
+    // games that score points add the round's points; the others count rounds won
+    const plug = metaOf(s.game).kind === "turn" ? this.turnPlugin(s) : null;
+    const pts = plug?.points && s.g !== null ? plug.points(s.g) : null;
+    if (pts) s.score = s.score.map((n, i) => n + Math.max(0, Math.floor(Number(pts[i]) || 0)));
+    else if (winner !== "draw") s.score.forEach((_, i) => wonBy(s.game, winner, i) && s.score[i]++);
     this.record(s, winner);
   }
 
@@ -343,7 +398,7 @@ export class Table extends DurableObject<Env> {
     const plug = this.turnPlugin(s);
     const m = plug.bot?.(s.g, seat, rand);
     if (m === undefined || m === null) return false;
-    const next = plug.move(s.g, seat, m, rand);
+    const next = plug.move(s.g, seat, m, rand, this.ctxOf(s));
     if (!next) return false;
     s.g = next;
     return true;
@@ -395,7 +450,7 @@ export class Table extends DurableObject<Env> {
         const turn = plug.turn(s.g);
         const mayAct = turn === null ? (plug.pending?.(s.g) ?? []).includes(seat) : turn === seat;
         if (!mayAct) return;
-        const next = plug.move(s.g, seat, m.m, rand);
+        const next = plug.move(s.g, seat, m.m, rand, this.ctxOf(s));
         if (!next) return;
         s.g = next;
         this.afterTurn(s);
@@ -405,7 +460,7 @@ export class Table extends DurableObject<Env> {
         // resign, offer a draw…: any seat, any time; the turn clock carries on as it was
         if (meta.kind !== "turn" || s.status !== "playing") return;
         const plug = this.turnPlugin(s);
-        const next = plug.act?.(s.g, seat, m.d, { bots: s.seats.map((p) => !!p?.bot), rand });
+        const next = plug.act?.(s.g, seat, m.d, this.ctxOf(s));
         if (!next) return;
         s.g = next;
         const res = plug.result(s.g);
@@ -444,11 +499,31 @@ export class Table extends DurableObject<Env> {
         break;
       }
       case "start": {
-        // the host can start a bigger table early; Hops fills the empty seats
-        if (s.status !== "waiting" || seat !== s.seats.findIndex((p) => p && !p.bot)) return;
-        // …once at least one friend has sat down
-        if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
+        if (seat !== s.host) return;
+        if (s.status === "waiting") {
+          // the host can start a bigger table early; Hops fills the empty seats…
+          // …once at least one friend has sat down
+          if (s.seats.filter(Boolean).length < Math.max(2, meta.seats.min - 1)) return;
+        } else if (s.status !== "over" || s.size <= 2) return;
+        // between rounds at a bigger table the host may start the next one without waiting for everyone
         this.start(s);
+        break;
+      }
+      case "host": {
+        // the host hands the role to another person at the table
+        const to = Math.floor(Number(m.seat));
+        const p = s.seats[to];
+        if (seat !== s.host || to === seat || !p || p.bot || p.gone) return;
+        s.host = to;
+        break;
+      }
+      case "options": {
+        // between games at a private table the host may change the options; everyone confirms again
+        if (seat !== s.host || !s.invite || (s.status !== "over" && s.status !== "waiting")) return;
+        const next = checkOptions(s.game, m.o, s.options);
+        if (!next) return;
+        s.options = next;
+        s.rematch = new Array(s.size).fill(false);
         break;
       }
       case "emote": {
@@ -566,6 +641,12 @@ export class Table extends DurableObject<Env> {
           // out of time: a 2-player game is lost; at a bigger table, or while placing, Hops moves for them
           for (const i of acting) {
             if (s.status !== "playing") break;
+            // the game's own rule first (Hangman: the word passes on, or the guess does)
+            const after = plug.onTimeout?.(s.g, i, this.ctxOf(s));
+            if (after) {
+              s.g = after;
+              continue;
+            }
             if ((s.size > 2 || turn === null) && this.botPlays(s, i)) {
               // a turn of several moves (roll, then pick): Hops finishes it
               for (let k = 0; k < 4 && plug.midTurn?.(s.g) && plug.turn(s.g) === i && this.botPlays(s, i); k++);
@@ -609,6 +690,9 @@ export class Table extends DurableObject<Env> {
       winner: s.winner,
       reason: s.reason,
       rematch: s.rematch,
+      host: s.host,
+      options: s.options,
+      invite: s.invite,
       now: Date.now(),
     };
     if (meta.kind === "turn" && s.round > 0 && s.g !== null) {

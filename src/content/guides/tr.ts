@@ -332,7 +332,7 @@ const tr: GuideSet = {
     },
     hangman: {
       intro:
-        "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve arkadaşlarla çevrimiçi yarış seni bekliyor.",
+        "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve 2 ila 6 arkadaş için çevrimiçi masalar seni bekliyor.",
       howTo: [
         "Tahtanın altında her harf için bir boşluğu olan gizli bir kelime var. Üstteki kategori, kelimenin ne tür bir kelime olduğunu söyler.",
         "Klavyeden bir harfe dokun ya da yaz. Harf kelimede varsa, bulunduğu her boşlukta görünür.",
@@ -350,7 +350,7 @@ const tr: GuideSet = {
         ["Adam asmaca nasıl oynanır?", "Bir oyuncu bir kelime düşünür ve her harf için bir boşluk çizer; diğeri harf tahmin eder. Doğru harf boşluklarına yazılır, yanlış harf çizime bir çizgi ekler. Çizim tamamlanmadan kelimeyi bulan kazanır."],
         ["Hangi harfle başlamak en iyisi?", "Sesli harflerle: A ve E, Türkçede en sık geçen harflerdir. Kelimenin şeklini en hızlı onlar gösterir."],
         ["Kaç hata hakkım var?", "Burada Kolay seviyede 8, Orta'da ve günlük kelimede 7, Zor'da 6 hata hakkın var. Zor seviyeler direk çizilmiş olarak başlar."],
-        ["Adam asmacayı arkadaşımla oynayabilir miyim?", "Evet. Aynı cihazda sırayla gizli kelime yazmak için 2 oyuncu'yu, çevrimiçi oynamak için Yarış'ı seç: ikinize de aynı kelime gelir ve ilk bulan kazanır."],
+        ["Adam asmacayı arkadaşımla oynayabilir miyim?", "Evet. Aynı cihazda sırayla gizli kelime yazmak için 2 oyuncu'yu, 2 ila 6 kişiyle çevrimiçi oynamak için Çevrimiçi'yi, ardından Arkadaşınla oyna'yı seç: biri gizli bir kelime yazar, diğerleri sırayla harf tahmin eder ve kelime seçme sırası her turda bir sonraki kişiye geçer."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const tr: GuideSet = {
         "Her hamleden önce rakibinin son hamlesinin neyi tehdit ettiğini kendine sor.",
         "Açılışta iyi bir sebep olmadan aynı taşı iki kez oynama.",
         "Oyun bitince Oyun analizi'ne dokun: Hops her hamleyi En iyi'den Büyük hata'ya kadar değerlendirir, iki tarafın isabetini gösterir ve daha iyi bir hamleyi okla çizer.",
-        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Renkler her oyunda değişir ve her oyuncunun 10 dakikalık bir saati var, her hamlede 5 saniye eklenir. Beraberlik teklif edebilir ya da oyunu terk edebilirsin. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
+        "Arkadaşınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç ve bağlantıyı gönder. Arkadaşın bağlantıyı açar açmaz oyun başlar. Bağlantıyı göndermeden önce süreyi sen seçersin: 1, 3 + 2, 5, 10, 10 + 5 ya da 30 dakika; arkadaşın bunu ilk hamleden önce görür. Renkler her oyunda değişir; hızlı eşleşmede herkesin 10 dakikası olur ve her hamlede 5 saniye eklenir. Beraberlik teklif edebilir ya da oyunu terk edebilirsin. Hızlı eşleşme seni rakip arayan bir sonraki kişiyle eşleştirir; 20 saniye içinde kimse gelmezse yerine Hops oturur.",
       ],
       faq: [
         ["Bilgisayara karşı satranç oynayabilir miyim?", "Evet. Hops Kolay, Orta ve Zor seviyelerde oynar. Zor'da daha derin hesaplar ve hamleleri geri almana izin vermez."],
