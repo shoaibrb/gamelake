@@ -823,3 +823,8 @@
     font-size: 11px;
   }
 }
+/* online, before the first move: the table's time control, not a button */
+.clockTag {
+  border-style: solid;
+  cursor: default;
+}

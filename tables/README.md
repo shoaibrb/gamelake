@@ -60,7 +60,18 @@ Server (`tables/src/plugins/<id>.ts`, registered in `plugins/index.ts`):
   `input` and are never saved or broadcast on their own (state is saved only when `tick` says something
   changed, e.g. a point). The browser gets them through `useTable({ onLive })`. Ping Pong's referee and
   its lag handling are in `src/games/pingpong/live.ts`.
-- Add the game's meta to `TABLE_GAMES` in `src/games/shared/tableProtocol.ts`.
+- Turn games may also use the table's context (`ctx`: who Hops plays, the host's seat, the table's
+  options and language; `init` also gets the previous round), `onTimeout` (their own rule for a seat that
+  runs out of time, e.g. Hangman passes the word on) and `points` (round points added to the table score,
+  instead of one per round won). See `hangman.ts`.
+- Add the game's meta to `TABLE_GAMES` in `src/games/shared/tableProtocol.ts`. Settings the host picks
+  when inviting (Chess: the time control) go in its `options`; quick match always plays the defaults,
+  and the table checks every value (`checkOptions`).
+
+Every table has a host: the person who made it, shown in the player list. The host starts a bigger table
+early, starts the next round at a bigger table without waiting for everyone, changes the options between
+games at a private table, and can hand the role to someone else ("Make host"). When the host leaves (or
+Hops takes over their seat), the role moves to the next person round the table.
 
 Browser (see `Connect4.tsx` for a turn game, `Crossword.tsx` for a race):
 - `useTable({ game, locale, onNoOpponent, onEmote, onReply })`, then `useOnlineRound(...)` for the

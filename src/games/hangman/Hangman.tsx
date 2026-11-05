@@ -14,7 +14,7 @@ import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
 import sh from "../shared/shell.module.css";
 import { dayBefore, takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
-import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRaceClock } from "../shared/Online";
+import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
@@ -22,7 +22,9 @@ import { Chalkboard, type BoardState } from "./Chalkboard";
 import {
   DAILY_LEVEL,
   MISSES,
-  RACE_LEVEL,
+  PARTY,
+  TYPED,
+  cleanClue,
   dailyIndex,
   guess,
   isSolved,
@@ -35,14 +37,14 @@ import {
   starsFor,
   strokesShown,
   suggest,
-  toWord,
+  typedWord,
   type Level,
 } from "./engine";
 import { hmStrings } from "./strings";
 import { allWords, categoryWords, dailyList, playCategories } from "./words";
 import s from "./hangman.module.css";
 
-type Mode = Level | "daily" | "2p" | "race";
+type Mode = Level | "daily" | "2p" | "online";
 type Status = "playing" | "won" | "lost";
 /** Practice game in progress (one slot per language). */
 type Save = { mode: Level; catId: string; cat: string; word: string; g: string[]; teaches: number };
@@ -50,8 +52,25 @@ type Save = { mode: Level; catId: string; cat: string; word: string; g: string[]
 type DailySave = { g: string[]; done?: boolean; won?: boolean; xp?: number };
 /** Two players on one device: who sets the word this round, and the score. */
 type Two = { setter: 1 | 2; score: [number, number]; phase: "setup" | "play" };
-/** Race: what this seat knows of the table's word. */
-type RaceMine = { g: string[]; p: (string | null)[]; m: number };
+/** Online: the table's round as this seat sees it (tables/src/plugins/hangman.ts). The word itself comes
+ *  only once the round is over, or to the person who set it. */
+type PartyView = {
+  phase: "set" | "guess" | "end";
+  words: "host" | "table";
+  setter: number | null;
+  turn: number | null;
+  len: number;
+  p: (string | null)[];
+  g: string[];
+  by: number[];
+  m: number;
+  max: number;
+  cat: string | null;
+  pts: number[];
+  last: { seat: number; l: string; hit: number; auto?: boolean } | null;
+  solver: number | null;
+  word?: string;
+};
 
 const BONUS: Record<Level | "daily", number> = { easy: 0, medium: 60, hard: 150, daily: 100 };
 const TWO_MISSES = MISSES.medium;
@@ -100,7 +119,7 @@ function noteDaily(won: boolean): number {
 }
 
 const pick = <T,>(xs: T[]) => xs[Math.floor(Math.random() * xs.length)];
-const levelOf = (m: Mode): Level => (m === "easy" || m === "medium" || m === "hard" ? m : m === "race" ? RACE_LEVEL : DAILY_LEVEL);
+const levelOf = (m: Mode): Level => (m === "easy" || m === "medium" || m === "hard" ? m : DAILY_LEVEL);
 
 /** A gentle splash for the last miss. */
 function splashSound() {
@@ -156,17 +175,13 @@ export function Hangman({ locale }: { locale: Locale }) {
     setQuip(q);
   }, []);
 
-  // ---- race: the table picks the word and checks every letter -------------------------------
+  // ---- online: the table keeps the word; one person sets it, the others take turns guessing --------
   const embedded = !!useEmbed();
-  const race = mode === "race";
+  const online = mode === "online";
   const [emote, setEmote] = useState<{ text: string; mine: boolean; key: number } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [rmine, setRmine] = useState<RaceMine>({ g: [], p: [], m: 0 });
-  /** Letters sent to the table that haven't come back yet. */
-  const [pending, setPending] = useState<string[]>([]);
-  const raceRound = useRef(0);
-  const revealed = useRef<string | null>(null);
-  const onReplyRef = useRef<(r: RaceMine & { l: string; hit?: boolean; dup?: boolean }) => void>(() => {});
+  /** The letter sent to the table that hasn't come back yet. */
+  const [pending, setPending] = useState<string | null>(null);
   const beginRef = useRef<(m: Mode, fresh?: boolean) => void>(() => {});
   const table = useTable({
     game: "hangman",
@@ -182,47 +197,65 @@ export function Hangman({ locale }: { locale: Locale }) {
       if (emoteTimer.current) clearTimeout(emoteTimer.current);
       emoteTimer.current = setTimeout(() => setEmote(null), 2200);
     },
-    onReply: (d) => {
-      const r = d as RaceMine & { l?: string; hit?: boolean; dup?: boolean };
-      if (r && typeof r.l === "string" && Array.isArray(r.g)) onReplyRef.current(r as RaceMine & { l: string });
-    },
   });
-  const reasonRef = useRef<string | null>(null);
-  reasonRef.current = table.view?.reason ?? null;
-  const setRaceEnd = useCallback(
+  const viewRef = useRef(table.view);
+  viewRef.current = table.view;
+  /** The online end card says who found the word (or whose word won) and shows the word. */
+  const setPartyEnd = useCallback(
     (e: EndCard | null) => {
       if (!e) return setEnd(null);
-      const w = revealed.current;
-      later(
-        () =>
-          setEnd({
-            ...e,
-            title: e.result === "draw" && reasonRef.current === "draw" ? t.race.bothOut : e.title,
-            body: w ? t.race.wordWas(w) : e.body,
-            cells: w ? [...e.cells, { label: t.word, value: w }] : e.cells,
-          }),
-        1400,
-      );
+      const v = viewRef.current;
+      const g = v?.g as PartyView | undefined;
+      if (!v || !g) return setEnd(e);
+      const me = v.you;
+      const nm = (i: number) => (v.seats[i]?.bot ? o.hop : (v.seats[i]?.name ?? ""));
+      const title =
+        g.solver !== null
+          ? g.solver === me
+            ? t.party.foundYou
+            : t.party.found(nm(g.solver))
+          : g.setter !== null
+            ? g.setter === me
+              ? t.party.survivedYou
+              : t.party.survived(nm(g.setter))
+            : t.party.nobody;
+      const early = v.reason === "left" || v.reason === "timeout";
+      setEnd({
+        ...e,
+        title: early ? e.title : title,
+        body: g.word ? t.party.wordWas(g.word) : e.body,
+        cells: [
+          ...(g.word ? [{ label: t.word, value: g.word }] : []),
+          { label: t.party.roundPoints, value: String(g.pts[me] ?? 0) },
+          ...e.cells,
+        ],
+        primary: e.primary.label === o.rematch ? { ...e.primary, label: t.two.nextRound } : e.primary,
+      });
     },
-    [t],
+    [t, o],
   );
   const round = useOnlineRound({
     table,
     locale,
     game: "hangman",
-    active: race,
+    active: online,
     profile,
     setProfile,
-    setEnd: setRaceEnd,
+    setEnd: setPartyEnd,
     say,
     fireworks: () => particles.current?.fireworks(),
+    narrate: false,
   });
   const view = round.view;
-  const clock = useRaceClock(table, race);
-  const counting = clock.counting;
-  const outNow = !!view?.race?.out?.[view.you];
-  const raceLive = round.live && !counting && !outNow;
-  const pub = (view?.race?.pub ?? null) as { len?: number; cat?: string; max?: number } | null;
+  const pv = online && table.phase === "live" ? (view?.g as PartyView | undefined) : undefined;
+  const me = view?.you ?? -1;
+  const nameOf = round.nameOf;
+  const myTurn = !!pv && round.live && pv.phase === "guess" && pv.turn === me;
+  /** Choosing the word right now. */
+  const iSet = !!pv && pv.phase === "set" && pv.setter === me && view?.status === "playing";
+  const isHost = !!view && view.host === me;
+  /** People (not Hops) who could set the word instead of the current setter. */
+  const setters = view && pv ? view.seats.map((p, i) => (p && !p.bot && i !== pv.setter ? i : -1)).filter((i) => i >= 0) : [];
 
   // ---- words ---------------------------------------------------------------------------------
   const dict = useMemo(() => allWords(locale, everyday), [locale, everyday]);
@@ -284,16 +317,17 @@ export function Hangman({ locale }: { locale: Locale }) {
       setFresh([]);
       setTeaches(0);
       setStatus("playing");
-      if (m === "race") {
+      if (m === "online") {
         setWord("");
         setCat(null);
         setCatId(null);
         setGuessed([]);
-        setRmine({ g: [], p: [], m: 0 });
-        setPending([]);
-        raceRound.current = 0;
-        revealed.current = null;
-        say("idle", t.race.intro);
+        setPending(null);
+        setSecret("");
+        setHint("");
+        setShowSecret(false);
+        setSetupErr(false);
+        say("idle", t.party.intro);
         return;
       }
       if (m === "2p") {
@@ -383,7 +417,7 @@ export function Hangman({ locale }: { locale: Locale }) {
     setDailyDone(done);
     const code = new URLSearchParams(window.location.search).get("table");
     if (code) {
-      begin("race");
+      begin("online");
       void table.join(code.toUpperCase());
       return;
     }
@@ -394,18 +428,14 @@ export function Hangman({ locale }: { locale: Locale }) {
   }, [everyday]);
 
   // ---- playing -------------------------------------------------------------------------------
-  const max = race ? (pub?.max ?? MISSES[RACE_LEVEL]) : mode === "2p" ? TWO_MISSES : MISSES[levelOf(mode)];
-  const pat: (string | null)[] = race
-    ? rmine.p.length
-      ? rmine.p
-      : Array.from({ length: pub?.len ?? 0 }, () => null)
-    : pattern(word, guessed);
-  const tried = race ? rmine.g : guessed;
-  const misses = race ? rmine.m : missesOf(word, guessed);
+  const max = online ? (pv?.max ?? PARTY.misses) : mode === "2p" ? TWO_MISSES : MISSES[levelOf(mode)];
+  const pat: (string | null)[] = online ? (pv?.p ?? []) : pattern(word, guessed);
+  const tried = online ? (pv?.g ?? []) : guessed;
+  const misses = online ? (pv?.m ?? 0) : missesOf(word, guessed);
   const missed = tried.filter((ch) => !pat.includes(ch));
 
-  /** Splashes under the slots that just turned over, and Hops' word on it. */
-  const react = (ch: string, positions: number[], missesNow: number, maxNow: number) => {
+  /** Splashes under the slots that just turned over, and Hops' word on it (unless `talk` is false). */
+  const react = (ch: string, positions: number[], missesNow: number, maxNow: number, talk = true) => {
     if (positions.length) {
       positions.forEach((_, k) => later(() => sfx.pop(k + 2), k * 70));
       haptic(8);
@@ -418,10 +448,11 @@ export function Hangman({ locale }: { locale: Locale }) {
           if (r) particles.current?.splash(r.left - st.left + r.width / 2, r.top - st.top + r.height / 2, 0.55);
         }
       }, 160);
-      say("happy", positions.length > 1 ? t.hop.hitMany(ch, positions.length) : pick(t.hop.hit)(ch));
+      if (talk) say("happy", positions.length > 1 ? t.hop.hitMany(ch, positions.length) : pick(t.hop.hit)(ch));
     } else {
       sfx.unflag();
       haptic([14, 40, 14]);
+      if (!talk) return;
       if (missesNow === maxNow - 1) say("nervous", t.hop.last);
       else if (missesNow < maxNow) say("think", pick(t.hop.miss)(ch));
     }
@@ -499,12 +530,11 @@ export function Hangman({ locale }: { locale: Locale }) {
     if (!ch || end || status !== "playing") return;
     if (mode === "2p" && two.phase !== "play") return;
     unlock();
-    if (race) {
-      if (!raceLive || rmine.g.includes(ch) || pending.includes(ch)) return;
-      setPending((x) => [...x, ch]);
+    if (online) {
+      if (!myTurn || pending || !pv || pv.g.includes(ch)) return;
+      setPending(ch);
       sfx.tap();
-      setLesson(null);
-      table.send({ t: "race", d: { letter: ch } });
+      table.send({ t: "move", m: { letter: ch } });
       return;
     }
     if (!word) return;
@@ -526,75 +556,53 @@ export function Hangman({ locale }: { locale: Locale }) {
   const onLetterRef = useRef(onLetter);
   onLetterRef.current = onLetter;
 
-  // race replies: the table tells us where the letter is (or that it isn't)
-  onReplyRef.current = (r) => {
-    setPending((x) => x.filter((ch) => ch !== r.l));
-    if (r.dup) return;
-    const before = rmine.p;
-    setRmine({ g: r.g, p: r.p, m: r.m });
-    const positions = r.p.map((x, i) => (x === r.l && !before[i] ? i : -1)).filter((i) => i >= 0);
-    react(r.l, positions, r.m, max);
-    if (r.p.length && r.p.every(Boolean)) {
-      setStatus("won");
-      sfx.win();
-      haptic([10, 30, 10, 30, 20]);
-    } else if (r.m >= max) {
-      setStatus("lost");
-      splashSound();
-      say("nervous", t.race.youOut);
-    }
-  };
-
-  // a new race round: a blank word for the table's pick
+  // online: every new letter at the table gets its splash, and Hops says what it was and who's next
+  const seen = useRef<{ key: string; p: (string | null)[] }>({ key: "", p: [] });
   useEffect(() => {
-    if (!race || !view?.race || view.round === raceRound.current) return;
-    raceRound.current = view.round;
-    clearTimers();
-    revealed.current = null;
-    const mine = view.race.mine as RaceMine | undefined;
-    setRmine(mine && Array.isArray(mine.g) ? mine : { g: [], p: [], m: 0 });
-    setPending([]);
-    setFresh([]);
-    setStatus("playing");
-    say("think", o.getReady);
+    if (!online || !pv || !view) return;
+    const key = `${view.round}:${pv.g.length}`;
+    const before = seen.current;
+    seen.current = { key, p: pv.p };
+    setPending(null);
+    if (before.key === key || !pv.last || !pv.g.length || !before.key.startsWith(`${view.round}:`)) return;
+    const positions = pv.p.map((x, i) => (x && !before.p[i] ? i : -1)).filter((i) => i >= 0);
+    const talk = pv.phase === "guess";
+    react(pv.last.l, positions, pv.m, pv.max, false);
+    if (pv.phase === "end" && pv.solver === null) splashSound();
+    if (!talk) return;
+    const what = pv.last.auto ? t.party.auto(nameOf(pv.last.seat)) : positions.length ? t.party.hit(pv.last.l, positions.length) : t.party.miss(pv.last.l);
+    const next = pv.turn === me ? t.party.yourGuess : t.party.theirGuess(nameOf(pv.turn));
+    say(pv.m === pv.max - 1 ? "nervous" : positions.length ? "happy" : "think", `${what} ${next}`);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, view?.round, view?.race]);
-  // back after a dropped connection: the table's letters are the truth
-  const mineView = view?.race?.mine as RaceMine | undefined;
+  }, [online, view?.round, pv?.g.length, pv?.turn]);
+  // online: a new round, someone choosing the word, the guessing starting
   useEffect(() => {
-    if (!race || !mineView || !Array.isArray(mineView.g) || mineView.g.length <= rmine.g.length) return;
-    setRmine(mineView);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, mineView]);
-  useEffect(() => setPending([]), [table.connected]);
-  // the round is over: show the word to everyone
-  useEffect(() => {
-    if (!race || view?.status !== "over") return;
-    const w = (view.race?.reveal as { answer?: string } | undefined)?.answer ?? null;
-    revealed.current = w;
-    const won = view.winner === view.you;
-    setStatus(won ? "won" : "lost");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, view?.status, view?.round]);
-  // left the table (or it closed): a blank board for the next opponent
-  useEffect(() => {
-    if (race && table.phase !== "live" && raceRound.current !== 0) beginRef.current("race");
-  }, [race, table.phase]);
-  const wasCounting = useRef(false);
-  useEffect(() => {
-    if (wasCounting.current && !counting && race && view?.status === "playing") {
-      say("happy", pub?.cat && pub.len ? `${o.go} ${t.hop.start(pub.cat, pub.len)}` : o.go);
+    if (!online || !pv || !view || view.status !== "playing") return;
+    if (pv.phase === "set") {
+      clearTimers();
+      setFresh([]);
+      if (pv.setter === me) {
+        setSecret("");
+        setHint("");
+        setShowSecret(false);
+        setSetupErr(false);
+        say("idle", t.party.youChoose);
+      } else say("think", t.party.choosing(nameOf(pv.setter)));
+    } else if (pv.phase === "guess" && pv.g.length === 0) {
+      clearTimers();
+      setFresh([]);
       sfx.flag();
+      say(pv.turn === me ? "idle" : "think", pv.turn === me ? t.party.yourGuess : t.party.theirGuess(nameOf(pv.turn)));
     }
-    wasCounting.current = counting;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [counting, race, view?.status]);
-  const theyOut = !!view?.race?.out?.some((x, i) => x && i !== view.you);
+  }, [online, view?.round, pv?.phase, pv?.setter]);
+  useEffect(() => setPending(null), [table.connected]);
+  // left the table (or it closed): back to the online card
+  const wasLive = useRef(false);
   useEffect(() => {
-    if (!race || !theyOut || !view || view.status !== "playing" || outNow) return;
-    say("happy", t.race.theyOut(round.nameOf(view.seats.findIndex((_, i) => i !== view.you))));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [race, theyOut]);
+    if (online && wasLive.current && table.phase !== "live") beginRef.current("online");
+    wasLive.current = table.phase === "live";
+  }, [online, table.phase]);
 
   // physical keyboard
   useEffect(() => {
@@ -613,7 +621,7 @@ export function Hangman({ locale }: { locale: Locale }) {
 
   // "Teach me": the letter in the most words that still fit, with one line on why
   const teach = () => {
-    if (status !== "playing" || !word || race) return;
+    if (status !== "playing" || !word || online) return;
     const cw = catId ? categoryWords(locale, catId, everyday) : [];
     const sg = suggest(pat, guessed, cw, dict, order);
     if (!sg) return;
@@ -627,14 +635,14 @@ export function Hangman({ locale }: { locale: Locale }) {
   // two players: the secret word is typed, then hidden
   const startTwo = (e: FormEvent) => {
     e.preventDefault();
-    const w = toWord(secret.replace(/\s+$/, ""), locale);
+    const w = typedWord(secret, locale);
     const n = w ? letters(w).length : 0;
-    if (!w || n < 2 || n > 14) {
+    if (!w) {
       setSetupErr(true);
       sfx.unflag();
       return;
     }
-    const hintText = hint.trim().slice(0, 32);
+    const hintText = cleanClue(hint);
     setWord(w);
     setCat(hintText || null);
     setCatId(null);
@@ -648,26 +656,56 @@ export function Hangman({ locale }: { locale: Locale }) {
     say("idle", `${t.two.guess(guesser)} ${hintText ? t.hop.start(hintText, n) : t.hop.startFree(n)}`);
     sfx.flag();
   };
+  // online: the setter's word goes to the table (checked there too), never to the other players
+  const sendWord = (e: FormEvent) => {
+    e.preventDefault();
+    const w = typedWord(secret, locale);
+    if (!w) {
+      setSetupErr(true);
+      sfx.unflag();
+      return;
+    }
+    table.send({ t: "move", m: { word: w, clue: cleanClue(hint) } });
+    setSecret("");
+    setShowSecret(false);
+    setSetupErr(false);
+    sfx.flag();
+  };
 
   const size = useTableSize(wrap, !!everyday);
   if (!everyday) return <div style={{ minHeight: 640 }} />;
 
   const W = Math.max(280, size.w);
   const phone = W < 520;
-  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (race ? 90 : 0)) * 1.6)));
+  const boardW = Math.round(Math.min(W - 8, phone ? 380 : 470, Math.max(220, (size.avail - (phone ? 690 : 560) - (online ? 90 : 0)) * 1.6)));
   const n = pat.length;
   const gap = n > 10 ? 3 : phone ? 5 : 7;
   const tile = Math.max(18, Math.min(phone ? 38 : 48, Math.floor((W - 8 - gap * Math.max(0, n - 1)) / Math.max(1, n))));
   const twoSetup = mode === "2p" && two.phase === "setup";
-  const playing = status === "playing" && !twoSetup && !(race && outNow);
-  // the figure goes for a swim only when the misses run out (in a race the other player may simply win first)
-  const boardState: BoardState = status === "won" ? "won" : misses >= max ? "lost" : "play";
-  const showWord = status === "lost" ? (race ? revealed.current : word) : null;
+  /** Online, while the word is being chosen: the form for the setter, a note for everyone else. */
+  const partySet = !!pv && pv.phase === "set";
+  const setup = twoSetup || partySet;
+  const playing = online ? myTurn && !pending : status === "playing" && !twoSetup;
+  const partyOver = !!pv && pv.phase === "end";
+  // the figure goes for a swim only when the misses run out
+  const boardState: BoardState = online
+    ? partyOver
+      ? pv.solver !== null
+        ? "won"
+        : "lost"
+      : "play"
+    : status === "won"
+      ? "won"
+      : misses >= max
+        ? "lost"
+        : "play";
+  const won = online ? partyOver && pv.solver !== null : status === "won";
+  const showWord = online ? (partyOver && pv.solver === null ? (pv.word ?? null) : null) : status === "lost" ? word : null;
   const showLetters = showWord ? letters(showWord) : null;
   const keyMark = (ch: string) => (tried.includes(ch) ? (pat.includes(ch) ? "hit" : "miss") : undefined);
-  const canTeach = !race && !twoSetup && (mode !== "2p" || two.phase === "play");
-  const hideBoard = race && (counting || table.phase !== "live");
-  const raceCat = race ? (pub?.cat ?? null) : cat;
+  const canTeach = !online && !twoSetup && (mode !== "2p" || two.phase === "play");
+  const hideBoard = online && table.phase !== "live";
+  const shownCat = online ? (pv?.cat ?? null) : cat;
   const kb = keyboards[locale];
 
   const modes = [
@@ -676,8 +714,106 @@ export function Hangman({ locale }: { locale: Locale }) {
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
     { id: "2p", label: vsStrings[locale].twoPlayer },
-    ...onlineMode(table, embedded, "race", o.race),
+    ...onlineMode(table, embedded, "online", o.online),
   ];
+
+  /** The secret word form: 2 players on this device, or the setter at an online table. */
+  const wordForm = (
+    <form className={s.setup} onSubmit={online ? sendWord : startTwo}>
+      <div className={s.setupCard}>
+        <h2>{online ? t.party.setTitle : t.two.setupTitle(two.setter, two.setter === 1 ? 2 : 1)}</h2>
+        {online && <p className={s.setupBody}>{t.party.setBody}</p>}
+        <label className={s.field}>
+          {t.two.secret}
+          <span className={s.inputRow}>
+            <input
+              className={s.input}
+              type={showSecret ? "text" : "password"}
+              value={secret}
+              onChange={(e) => {
+                setSecret(e.target.value.slice(0, 20));
+                setSetupErr(false);
+              }}
+              autoComplete="off"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              maxLength={20}
+              lang={locale}
+            />
+            <button
+              type="button"
+              className={s.eye}
+              onClick={() => setShowSecret((x) => !x)}
+              aria-label={showSecret ? t.two.hide : t.two.show}
+              aria-pressed={showSecret}
+            >
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <path d="M2 12 C5 6.5 8.5 5 12 5 C15.5 5 19 6.5 22 12 C19 17.5 15.5 19 12 19 C8.5 19 5 17.5 2 12 Z" />
+                <circle cx="12" cy="12" r="3" />
+                {showSecret && <path d="M4 4 L20 20" />}
+              </svg>
+            </button>
+          </span>
+        </label>
+        <label className={s.field}>
+          {t.two.catHint}
+          <input
+            className={s.input}
+            type="text"
+            value={hint}
+            onChange={(e) => setHint(e.target.value.slice(0, TYPED.clue))}
+            maxLength={TYPED.clue}
+            autoComplete="off"
+          />
+        </label>
+        {setupErr && (
+          <p className={s.err} role="alert">
+            {t.two.bad}
+          </p>
+        )}
+        <button type="submit" className={s.go}>
+          {online ? t.party.useWord : t.two.start}
+        </button>
+        {online && (
+          <div className={s.setupMore}>
+            <button type="button" className={s.alt} onClick={() => table.send({ t: "move", m: { random: true } })}>
+              {t.party.pickForMe}
+            </button>
+            {setters.length > 0 && (
+              <button type="button" className={s.alt} onClick={() => table.send({ t: "move", m: { pass: true } })}>
+                {t.party.passOn}
+              </button>
+            )}
+          </div>
+        )}
+        {online && <p className={s.setupRules}>{t.party.rules}</p>}
+      </div>
+    </form>
+  );
+
+  /** Online, someone else is choosing the word; the host may hand the job to another person. */
+  const waitCard = pv && (
+    <div className={s.setup}>
+      <div className={s.setupCard} role="status">
+        <h2>{t.party.choosing(nameOf(pv.setter))}</h2>
+        <p className={s.setupBody}>{t.party.waitBody}</p>
+        {isHost && setters.length > 0 && (
+          <div className={s.handTo}>
+            <span>{t.party.handTo}</span>
+            <div className={s.handPills}>
+              {setters.map((i) => (
+                <button key={i} type="button" className={s.alt} onClick={() => table.send({ t: "act", d: { setter: i } })}>
+                  {i === me ? o.you : nameOf(i)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <p className={s.setupRules}>{t.party.rules}</p>
+      </div>
+    </div>
+  );
 
   return (
     <GameShell
@@ -686,8 +822,8 @@ export function Hangman({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => {
-        if (race && m !== "race") table.leave();
-        if (m === "race") table.setProblem(null);
+        if (online && m !== "online") table.leave();
+        if (m === "online") table.setProblem(null);
         begin(m as Mode, m === "2p");
       }}
       stats={
@@ -705,13 +841,16 @@ export function Hangman({ locale }: { locale: Locale }) {
                 {two.score[0]}–{two.score[1]}
               </b>
             </Stat>
+          ) : online ? (
+            <Stat label={t.party.points}>
+              <span aria-hidden="true">🏅</span>
+              <b>{view && me >= 0 ? (view.score[me] ?? 0) : 0}</b>
+            </Stat>
           ) : (
-            !race && (
-              <Stat label={mode === "daily" ? t.dailyStreak : t.streak} hot={(mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)) >= 3}>
-                <span aria-hidden="true">🔥</span>
-                <b>{mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)}</b>
-              </Stat>
-            )
+            <Stat label={mode === "daily" ? t.dailyStreak : t.streak} hot={(mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)) >= 3}>
+              <span aria-hidden="true">🔥</span>
+              <b>{mode === "daily" ? dailyStreakNow() : (profile?.streak ?? 0)}</b>
+            </Stat>
           )}
         </>
       }
@@ -725,44 +864,37 @@ export function Hangman({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={lesson?.text ?? null}
       teach={canTeach ? { onClick: teach, disabled: !playing } : null}
-      overlay={
-        race && !end ? (
-          table.phase !== "live" ? (
-            <OnlineOverlay table={table} locale={locale} game="hangman" />
-          ) : (
-            <RaceCountdown table={table} locale={locale} game="hangman" />
-          )
-        ) : undefined
-      }
+      overlay={online && !end && table.phase !== "live" ? <OnlineOverlay table={table} locale={locale} game="hangman" intro={t.party.intro} /> : undefined}
       below={
         <div className={s.below}>
-          {race && <RaceStrip table={table} locale={locale} />}
-          {!twoSetup && <div className={s.kb} role="group" aria-label={t.keyboard}>
-            {kb.map((row, r) => (
-              <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
-                {Array.from(row).map((ch) => {
-                  const mk = keyMark(ch);
-                  return (
-                    <button
-                      key={ch}
-                      type="button"
-                      className={`${s.key} ${lesson?.letter === ch ? s.keyTeach : ""}`}
-                      data-mark={mk}
-                      data-pending={pending.includes(ch) || undefined}
-                      disabled={!!mk || !playing}
-                      onPointerDown={(e) => e.preventDefault()}
-                      onClick={() => onLetter(ch)}
-                      aria-label={mk ? `${ch}, ${mk === "hit" ? t.keyHit : t.keyMiss}` : ch}
-                    >
-                      {ch}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>}
-          {race && <OnlineBar table={table} locale={locale} showTurn={false} />}
-          {!race && (
+          {!setup && (
+            <div className={s.kb} role="group" aria-label={t.keyboard} data-wait={(online && !playing) || undefined}>
+              {kb.map((row, r) => (
+                <div key={r} className={s.kbRow} style={{ "--n": Math.max(10, Array.from(row).length) } as CSSProperties}>
+                  {Array.from(row).map((ch) => {
+                    const mk = keyMark(ch);
+                    return (
+                      <button
+                        key={ch}
+                        type="button"
+                        className={`${s.key} ${lesson?.letter === ch ? s.keyTeach : ""}`}
+                        data-mark={mk}
+                        data-pending={pending === ch || undefined}
+                        disabled={!!mk || !playing}
+                        onPointerDown={(e) => e.preventDefault()}
+                        onClick={() => onLetter(ch)}
+                        aria-label={mk ? `${ch}, ${mk === "hit" ? t.keyHit : t.keyMiss}` : ch}
+                      >
+                        {ch}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          )}
+          {online && <OnlineBar table={table} locale={locale} />}
+          {!online && (
             <div className={sh.controls}>
               <button type="button" className={sh.btn} onClick={() => begin(mode === "daily" ? "medium" : mode, mode !== "2p")}>
                 {mode === "daily" ? t.practice : c.newGame}
@@ -773,30 +905,30 @@ export function Hangman({ locale }: { locale: Locale }) {
       }
     >
       <div ref={wrap} className={s.wrap} aria-hidden={hideBoard || undefined}>
-        {size.w > 0 && (
+        {size.w > 0 && !setup && (
           <>
-            {!twoSetup && <Chalkboard
+            <Chalkboard
               strokes={strokesShown(Math.min(misses, max), max)}
               missed={missed}
               state={boardState}
-              worried={playing && misses === max - 1}
+              worried={(online ? !!pv && pv.phase === "guess" : playing) && misses === max - 1}
               label={t.board(Math.max(0, max - misses))}
               width={boardW}
-            />}
-            {!twoSetup && (raceCat || mode === "2p") && (
+            />
+            {(shownCat || mode === "2p" || (online && n > 0)) && (
               <div className={s.cat}>
-                {raceCat ? (
+                {shownCat ? (
                   <>
-                    {t.category}: <b>{raceCat}</b>
+                    {t.category}: <b>{shownCat}</b>
                   </>
                 ) : (
                   t.freeWord
                 )}
               </div>
             )}
-            {!twoSetup && n > 0 && (
+            {n > 0 && (
               <div
-                className={`${s.word} ${status === "won" ? s.won : ""}`}
+                className={`${s.word} ${won ? s.won : ""}`}
                 style={{ "--tile": `${tile}px`, "--gap": `${gap}px` } as CSSProperties}
                 role="group"
                 aria-label={t.word}
@@ -813,7 +945,7 @@ export function Hangman({ locale }: { locale: Locale }) {
                       data-on={ch ? true : undefined}
                       data-missing={miss ? true : undefined}
                       style={{
-                        animationDelay: status === "won" && ch ? `${i * 70}ms` : miss ? `${1200 + i * 60}ms` : fresh.includes(i) ? `${fresh.indexOf(i) * 70}ms` : undefined,
+                        animationDelay: won && ch ? `${i * 70}ms` : miss ? `${1200 + i * 60}ms` : fresh.includes(i) ? `${fresh.indexOf(i) * 70}ms` : undefined,
                       }}
                       aria-label={ch ?? miss ?? t.hidden}
                     >
@@ -823,62 +955,17 @@ export function Hangman({ locale }: { locale: Locale }) {
                 })}
               </div>
             )}
+            {online && pv?.phase === "guess" && pv.word && (
+              <div className={s.yourWord}>
+                {t.party.yourWord}: <b>{pv.word}</b>
+              </div>
+            )}
           </>
         )}
-        {twoSetup && (
-          <form className={s.setup} onSubmit={startTwo}>
-            <div className={s.setupCard}>
-              <h2>{t.two.setupTitle(two.setter, two.setter === 1 ? 2 : 1)}</h2>
-              <label className={s.field}>
-                {t.two.secret}
-                <span className={s.inputRow}>
-                  <input
-                    className={s.input}
-                    type={showSecret ? "text" : "password"}
-                    value={secret}
-                    onChange={(e) => {
-                      setSecret(e.target.value.slice(0, 20));
-                      setSetupErr(false);
-                    }}
-                    autoComplete="off"
-                    autoCapitalize="characters"
-                    autoCorrect="off"
-                    spellCheck={false}
-                    maxLength={20}
-                    lang={locale}
-                  />
-                  <button
-                    type="button"
-                    className={s.eye}
-                    onClick={() => setShowSecret((x) => !x)}
-                    aria-label={showSecret ? t.two.hide : t.two.show}
-                    aria-pressed={showSecret}
-                  >
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-                      <path d="M2 12 C5 6.5 8.5 5 12 5 C15.5 5 19 6.5 22 12 C19 17.5 15.5 19 12 19 C8.5 19 5 17.5 2 12 Z" />
-                      <circle cx="12" cy="12" r="3" />
-                      {showSecret && <path d="M4 4 L20 20" />}
-                    </svg>
-                  </button>
-                </span>
-              </label>
-              <label className={s.field}>
-                {t.two.catHint}
-                <input className={s.input} type="text" value={hint} onChange={(e) => setHint(e.target.value.slice(0, 32))} maxLength={32} autoComplete="off" />
-              </label>
-              {setupErr && (
-                <p className={s.err} role="alert">
-                  {t.two.bad}
-                </p>
-              )}
-              <button type="submit" className={s.go}>
-                {t.two.start}
-              </button>
-            </div>
-          </form>
-        )}
+        {(twoSetup || iSet) && wordForm}
+        {partySet && !iSet && waitCard}
       </div>
-      {race && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
+      {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
     </GameShell>
   );

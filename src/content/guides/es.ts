@@ -332,7 +332,7 @@ const es: GuideSet = {
     },
     hangman: {
       intro:
-        "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y carreras online con amigos.",
+        "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y mesas online para 2 a 6 amigos.",
       howTo: [
         "Bajo la pizarra hay una palabra oculta, con un hueco por letra. La categoría de arriba te dice de qué tipo de palabra se trata.",
         "Toca una letra del teclado o escríbela. Si está en la palabra, aparece en todos los huecos donde va.",
@@ -350,7 +350,7 @@ const es: GuideSet = {
         ["¿Cómo se juega al ahorcado?", "Un jugador piensa una palabra y marca un hueco por cada letra; el otro va diciendo letras. Una letra correcta rellena sus huecos y una incorrecta añade un trazo al dibujo. Gana quien adivina la palabra antes de que el dibujo esté completo."],
         ["¿Con qué letra conviene empezar?", "Con las vocales: la E y la A son las letras más frecuentes en español, seguidas de la O. Muestran rápido la forma de la palabra."],
         ["¿Cuántos fallos tengo?", "Aquí tienes 8 fallos en Fácil, 7 en Medio y en la palabra diaria, y 6 en Difícil. Los niveles difíciles empiezan con el poste ya dibujado."],
-        ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnaros escribiendo palabras secretas en el mismo dispositivo, o Carrera para jugar online: los dos tenéis la misma palabra y gana quien la encuentre primero."],
+        ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnaros escribiendo palabras secretas en el mismo dispositivo, o En línea y luego Jugar con un amigo para jugar de 2 a 6 personas: una escribe una palabra secreta, las demás adivinan letras por turnos y la tarea de elegir la palabra pasa a la siguiente persona en cada ronda."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const es: GuideSet = {
         "Antes de cada movimiento, pregúntate qué amenaza la última jugada de tu rival.",
         "En la apertura, no muevas dos veces la misma pieza sin un buen motivo.",
         "Al terminar, toca Revisar partida: Hops califica cada jugada, de Mejor a Error grave, muestra la precisión de cada lado y dibuja con una flecha una jugada mejor.",
-        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra. Los colores se alternan en cada partida y cada jugador tiene un reloj de 10 minutos que suma 5 segundos por jugada. Puedes ofrecer tablas o rendirte. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra. Antes de enviarlo eliges el reloj: 1, 3 + 2, 5, 10, 10 + 5 o 30 minutos, y tu amigo lo ve antes de la primera jugada. Los colores se alternan en cada partida, y la partida rápida se juega con 10 minutos más 5 segundos por jugada. Puedes ofrecer tablas o rendirte. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
       ],
       faq: [
         ["¿Puedo jugar al ajedrez contra la computadora?", "Sí. Hops juega en Fácil, Medio y Difícil. En Difícil calcula más profundo y no te deja deshacer jugadas."],

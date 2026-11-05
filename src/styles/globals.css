@@ -207,6 +207,10 @@ html.gl-full,
 html.gl-full body {
   overflow: hidden;
 }
+/* full screen, games with their own frame: keep the top row clear of the sound and exit buttons */
+html.gl-full [data-gl-frame] > :first-child {
+  padding-right: 60px;
+}
 
 /* ---- Embedded games (/embed/…) ----
    Set before first paint by the embed page's inline script. Light theme swaps the lake tokens;

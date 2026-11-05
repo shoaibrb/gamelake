@@ -808,7 +808,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
   useFullFit(fullFitRef);
 
   return (
-    <div ref={fullFitRef} data-gl-fit className={`${ms.root} ${s.root}`}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${ms.root} ${s.root}`}>
       {/* ---- Top: mode + stats ---- */}
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>

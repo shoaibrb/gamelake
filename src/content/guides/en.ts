@@ -332,7 +332,7 @@ const en: GuideSet = {
     },
     hangman: {
       intro:
-        "Play Hangman free online: guess the hidden word one letter at a time before the chalk figure is finished. Every word comes with a category as your hint, like Fruit or Birds. Easy gives you 8 misses, Medium 7 and Hard 6, with a new Daily word every day, 2 players on one device and online races against a friend.",
+        "Play Hangman free online: guess the hidden word one letter at a time before the chalk figure is finished. Every word comes with a category as your hint, like Fruit or Birds. Easy gives you 8 misses, Medium 7 and Hard 6, with a new Daily word every day, 2 players on one device and online tables for 2 to 6 friends.",
       howTo: [
         "A hidden word waits under the chalkboard, one slot per letter. The category above it tells you what kind of word it is.",
         "Tap a letter on the keyboard or type it. If it's in the word, it appears in every slot where it belongs.",
@@ -350,7 +350,7 @@ const en: GuideSet = {
         ["How do you play Hangman?", "One player thinks of a word and shows a blank for each letter; the other guesses letters. A right letter fills in its blanks, a wrong one adds a stroke to the drawing. Guess the word before the drawing is finished to win."],
         ["What is the best first letter in Hangman?", "E is the most common letter in English words, followed by A, R, I and O. Starting with vowels shows the shape of the word fastest."],
         ["How many misses do you get?", "Here you get 8 misses on Easy, 7 on Medium and in the Daily, and 6 on Hard. Harder levels start with the post already drawn."],
-        ["Can I play Hangman with a friend?", "Yes. Choose 2 players to take turns typing a secret word on one device, or Race to play online: you both get the same word, and the first to find it wins."],
+        ["Can I play Hangman with a friend?", "Yes. Choose 2 players to take turns typing a secret word on one device, or Online, then Play a friend, to play with 2 to 6 people: one person types a secret word, the others take turns guessing letters, and the job of choosing the word moves round the table every round."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const en: GuideSet = {
         "Before each move, ask what your opponent's last move threatens.",
         "Don't move the same piece twice in the opening without a good reason.",
         "After a game, tap Game review: Hops grades every move from best to blunder, shows each side's accuracy and draws a better move as an arrow.",
-        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Colours swap every game, and each player has a 10-minute clock plus 5 seconds per move. You can offer a draw or resign. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
+        "To play a friend online, open the Online tab, choose Play a friend and send the link. The game starts as soon as they open it. Before sending it you pick the clock: 1, 3 + 2, 5, 10, 10 + 5 or 30 minutes, and your friend sees it before the first move. Colours swap every game, and quick match plays 10 minutes plus 5 seconds per move. You can offer a draw or resign. Quick match pairs you with the next person looking; if nobody turns up in 20 seconds, Hops takes the seat.",
       ],
       faq: [
         ["Can I play chess against the computer?", "Yes. Hops plays at Easy, Medium and Hard. Hard searches deeper and doesn't let you undo moves."],

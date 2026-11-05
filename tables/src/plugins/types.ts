@@ -3,21 +3,35 @@
  * registered in ./index.ts. Plug-ins import the game's own engine from src/games, so the rules the
  * server checks are exactly the rules the browser plays by.
  */
+import type { TableOptions } from "../../../src/games/shared/tableProtocol";
 import type { Locale } from "../../../src/lib/i18n";
 
 export type Rand = () => number;
 
+/** What the table tells a turn game about itself. */
+export type TableCtx = {
+  /** Seats Hops plays right now (empty seats he filled, people who left). */
+  bots: boolean[];
+  rand: Rand;
+  /** The host's seat, or -1. */
+  host: number;
+  /** The table's options (see GameMeta.options). */
+  options: TableOptions;
+  locale: Locale;
+};
+
 /** Players take turns on one shared game. */
 export interface TurnPlugin<S = unknown, M = unknown> {
   kind: "turn";
-  /** A fresh game for `seats` players. `round` (1, 2, …) lets seats take turns going first. */
-  init(seats: number, rand: Rand, round: number): S;
+  /** A fresh game for `seats` players. `round` (1, 2, …) lets seats take turns going first. `ctx.prev` is
+   *  the round before (null in the first), for games that carry something on (Hangman's word-setter). */
+  init(seats: number, rand: Rand, round: number, ctx: TableCtx & { prev: S | null }): S;
   /** Seat to move, or null while everyone acts at once (e.g. placing ships). */
   turn(s: S): number | null;
   /** While turn is null: the seats that still have to act. */
   pending?(s: S): number[];
   /** Apply `m` for `seat` if it's legal; null if not. */
-  move(s: S, seat: number, m: M, rand: Rand): S | null;
+  move(s: S, seat: number, m: M, rand: Rand, ctx: TableCtx): S | null;
   /** Set once the game is decided. */
   result(s: S): { winner: number | "draw" } | null;
   /** The game as `seat` may see it (hide other seats' secrets here). */
@@ -29,7 +43,13 @@ export interface TurnPlugin<S = unknown, M = unknown> {
   midTurn?(s: S): boolean;
   /** Something a seat may do at any time while the round is on, not only on its turn (resign, offer a
    * draw). Null if it isn't allowed. `bots` says which seats Hops plays, so he can answer at once. */
-  act?(s: S, seat: number, d: unknown, ctx: { bots: boolean[]; rand: Rand }): S | null;
+  act?(s: S, seat: number, d: unknown, ctx: TableCtx): S | null;
+  /** `seat` ran out of time. Return the game after it (e.g. the turn passes on), or null for the table's
+   *  usual rule: Hops moves for them at a bigger table, a 2-player game is lost. */
+  onTimeout?(s: S, seat: number, ctx: TableCtx): S | null;
+  /** Games that score points (Hangman): the round's points per seat, added to the table score when the
+   *  round ends, instead of one per round won. */
+  points?(s: S): number[];
   /** Games with their own clocks (Chess): when the seat to move runs out of time (epoch ms), or null
    * for the table's normal turn limit. */
   deadline?(s: S): number | null;

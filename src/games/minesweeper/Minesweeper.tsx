@@ -802,7 +802,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   useFullFit(fullFitRef);
 
   return (
-    <div ref={fullFitRef} data-gl-fit className={s.root}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={s.root}>
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>

@@ -332,7 +332,7 @@ const de: GuideSet = {
     },
     hangman: {
       intro:
-        "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Wettläufe gegen Freunde.",
+        "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Online-Tische für 2 bis 6 Freunde.",
       howTo: [
         "Unter der Tafel wartet ein verstecktes Wort, ein Feld pro Buchstabe. Die Kategorie darüber verrät, was für ein Wort es ist.",
         "Tippe einen Buchstaben auf der Tastatur an oder schreib ihn. Steckt er im Wort, erscheint er in jedem Feld, an das er gehört.",
@@ -350,7 +350,7 @@ const de: GuideSet = {
         ["Wie spielt man Galgenmännchen?", "Ein Spieler denkt sich ein Wort aus und malt für jeden Buchstaben einen Strich; der andere rät Buchstaben. Ein richtiger Buchstabe füllt seine Felder, ein falscher malt einen Strich an die Zeichnung. Wer das Wort findet, bevor die Zeichnung fertig ist, gewinnt."],
         ["Mit welchem Buchstaben fängt man am besten an?", "Mit E, dem häufigsten Buchstaben im Deutschen, danach N, I, S und R. Vokale zeigen am schnellsten die Form des Worts."],
         ["Wie viele Fehler habe ich?", "Hier sind es 8 Fehler auf Leicht, 7 auf Mittel und beim Wort des Tages und 6 auf Schwer. Die schweren Stufen beginnen mit dem schon gemalten Pfosten."],
-        ["Kann ich Galgenmännchen mit Freunden spielen?", "Ja. Wähle 2 Spieler, um euch auf einem Gerät mit geheimen Wörtern abzuwechseln, oder Wettlauf für online: Ihr bekommt dasselbe Wort, und wer es zuerst findet, gewinnt."],
+        ["Kann ich Galgenmännchen mit Freunden spielen?", "Ja. Wähle 2 Spieler, um euch auf einem Gerät mit geheimen Wörtern abzuwechseln, oder Online und dann Mit Freund spielen für 2 bis 6 Personen: Eine Person schreibt ein geheimes Wort, die anderen raten abwechselnd Buchstaben, und das Wortwählen geht jede Runde an die nächste Person weiter."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const de: GuideSet = {
         "Frag dich vor jedem Zug, was der letzte Zug deines Gegners droht.",
         "Zieh in der Eröffnung nicht ohne guten Grund zweimal mit derselben Figur.",
         "Tippe nach der Partie auf Partieanalyse: Hops bewertet jeden Zug von Bester bis Patzer, zeigt die Genauigkeit beider Seiten und zeichnet einen besseren Zug als Pfeil ein.",
-        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Die Farben wechseln jede Partie, und jeder hat 10 Minuten auf der Uhr plus 5 Sekunden pro Zug. Du kannst Remis anbieten oder aufgeben. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
+        "Um online mit einem Freund zu spielen, öffne den Tab Online, wähle Mit Freund spielen und schick den Link. Das Spiel startet, sobald er ihn öffnet. Vorher wählst du die Bedenkzeit: 1, 3 + 2, 5, 10, 10 + 5 oder 30 Minuten, und dein Freund sieht sie vor dem ersten Zug. Die Farben wechseln jede Partie; im schnellen Spiel hat jeder 10 Minuten plus 5 Sekunden pro Zug. Du kannst Remis anbieten oder aufgeben. Mit Schnelles Spiel spielst du gegen die nächste Person, die sucht; kommt in 20 Sekunden niemand, setzt sich Hops hin.",
       ],
       faq: [
         ["Kann ich Schach gegen den Computer spielen?", "Ja. Hops spielt auf Leicht, Mittel und Schwer. Auf Schwer rechnet Hops tiefer, und Züge lassen sich nicht rückgängig machen."],

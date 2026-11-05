@@ -13,6 +13,23 @@
  */
 
 export type TableKind = "turn" | "race" | "live";
+
+/**
+ * A setting the host picks when creating a private table ("Play a friend"), and may change between
+ * games: one of a few fixed values. Quick-match tables always use `default`.
+ */
+export type OptionSpec = {
+  values: readonly string[];
+  /** Used at quick-match tables, and preselected on the invite screen unless `invite` says otherwise. */
+  default: string;
+  /** Preselected on the invite screen, when it differs from `default`. */
+  invite?: string;
+  /** The value is shown as it is (e.g. Chess "5+0") in the online bar and the invite preview. */
+  tag?: boolean;
+};
+/** A table's chosen options: option key → value. */
+export type TableOptions = Record<string, string>;
+
 export type GameMeta = {
   kind: TableKind;
   /** Seats at the table. A table is created for `seats` players (Ludo can be 2–4). */
@@ -30,13 +47,21 @@ export type GameMeta = {
   /** Partnership game (Spades): seats across the table, i and i + 2, win together. `result` names
    *  either seat of the winning pair; the round counts as a win for both. */
   partners?: boolean;
+  /** Settings the host chooses for a private table (Chess: the time control). */
+  options?: Record<string, OptionSpec>;
 };
 
 /** Every game that can be played at an online table. */
 export const TABLE_GAMES = {
   connect4: { kind: "turn", seats: { min: 2, max: 2 } },
   checkers: { kind: "turn", seats: { min: 2, max: 2 } },
-  chess: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 90 },
+  // time control "minutes+seconds per move"; quick match keeps 10+5
+  chess: {
+    kind: "turn",
+    seats: { min: 2, max: 2 },
+    turnS: 90,
+    options: { tc: { values: ["1+0", "3+2", "5+0", "10+0", "10+5", "30+0"], default: "10+5", tag: true } },
+  },
   crossword: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   tictactoe: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 30 },
   reversi: { kind: "turn", seats: { min: 2, max: 2 } },
@@ -45,7 +70,15 @@ export const TABLE_GAMES = {
   scramble: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   groups: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   wordladder: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
-  hangman: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  // 2–6 people: one sets the word (the role moves round the table), the others take turns guessing on
+  // one shared drawing. Quick-match tables get words from the game's lists, never typed by a stranger.
+  hangman: {
+    kind: "turn",
+    seats: { min: 2, max: 6 },
+    turnS: 30,
+    byLocale: true,
+    options: { words: { values: ["table", "host"], default: "table", invite: "host" } },
+  },
   sudoku: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   minesweeper: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
@@ -91,6 +124,36 @@ export const metaOf = (g: TableGame): GameMeta => TABLE_GAMES[g];
 /** Does a round won by `winner` count as won for `seat`? (Partners across the table win together.) */
 export const wonBy = (g: TableGame, winner: number | "draw" | null, seat: number) =>
   typeof winner === "number" && (winner === seat || (!!metaOf(g).partners && winner % 2 === seat % 2));
+
+/** The options a table starts with: every option's default (quick match), or the invite preselection. */
+export function defaultOptions(g: TableGame, invite = false): TableOptions {
+  const o: TableOptions = {};
+  for (const [k, spec] of Object.entries(metaOf(g).options ?? {})) o[k] = (invite && spec.invite) || spec.default;
+  return o;
+}
+
+/**
+ * Options sent by a browser, checked against the game's: unknown keys or values make the whole set
+ * invalid (null). Keys left out keep their value from `base` (or the default).
+ */
+export function checkOptions(g: TableGame, raw: unknown, base?: TableOptions): TableOptions | null {
+  const specs = metaOf(g).options ?? {};
+  const out: TableOptions = { ...defaultOptions(g), ...(base ?? {}) };
+  if (raw === undefined || raw === null) return out;
+  if (typeof raw !== "object" || Array.isArray(raw)) return null;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const spec = Object.prototype.hasOwnProperty.call(specs, k) ? specs[k] : undefined;
+    if (!spec || typeof v !== "string" || !spec.values.includes(v)) return null;
+    out[k] = v;
+  }
+  return out;
+}
+
+/** Chess time control "5+2" → base and increment in ms. */
+export function parseTc(tc: string | undefined): { base: number; inc: number } {
+  const m = /^(\d{1,3})\+(\d{1,2})$/.exec(tc ?? "");
+  return m ? { base: Number(m[1]) * 60_000, inc: Number(m[2]) * 1000 } : { base: 10 * 60_000, inc: 5000 };
+}
 
 /** Seconds a quick-match player waits for someone before Hops takes the seat. */
 export const WAIT_FOR_PLAYER_S = 20;
@@ -150,6 +213,14 @@ export type TableView = {
   winner: number | "draw" | null;
   reason: "win" | "draw" | "solved" | "score" | "timeout" | "left" | null;
   rematch: boolean[];
+  /** The host's seat (-1 if nobody can be host): starts a bigger table early, picks the options between
+   *  games and can hand the role to someone else. The table's creator to begin with; when the host
+   *  leaves, the next person round the table. */
+  host: number;
+  /** The table's options (Chess time control, who sets the Hangman words). */
+  options: TableOptions;
+  /** A private table ("Play a friend"): only these let the host change the options. */
+  invite: boolean;
   /** Server clock (ms) when the view was sent, for countdowns. */
   now: number;
   /** Turn games: whose turn it is (null when both act at once, e.g. placing ships). */
@@ -165,7 +236,12 @@ export type ClientMsg =
   | { t: "race"; d: unknown }
   /** Turn games: something a seat may do at any time while the round is on (resign, offer a draw). */
   | { t: "act"; d: unknown }
+  /** Host: start a bigger table now (Hops fills the empty seats), or the next round without waiting for everyone. */
   | { t: "start" }
+  /** Host: hand the host role to another person's seat. */
+  | { t: "host"; seat: number }
+  /** Host, between games at a private table: change the options for the next round. */
+  | { t: "options"; o: TableOptions }
   | { t: "emote"; id: number }
   | { t: "rematch" }
   | { t: "leave" }

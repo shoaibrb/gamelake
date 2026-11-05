@@ -332,7 +332,7 @@ const fr: GuideSet = {
     },
     hangman: {
       intro:
-        "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des courses en ligne entre amis.",
+        "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des tables en ligne pour 2 à 6 amis.",
       howTo: [
         "Sous le tableau, un mot caché attend, une case par lettre. La catégorie au-dessus indique de quel genre de mot il s'agit.",
         "Touchez une lettre du clavier ou tapez-la. Si elle est dans le mot, elle apparaît dans toutes les cases où elle se trouve.",
@@ -350,7 +350,7 @@ const fr: GuideSet = {
         ["Comment jouer au pendu ?", "Un joueur choisit un mot et trace un tiret par lettre ; l'autre propose des lettres. Une bonne lettre remplit ses cases, une mauvaise ajoute un trait au dessin. On gagne en trouvant le mot avant que le dessin soit terminé."],
         ["Par quelle lettre commencer au pendu ?", "Par le E, la lettre la plus fréquente en français, puis A, S, I et N. Les voyelles révèlent le plus vite la forme du mot."],
         ["Combien d'erreurs ai-je le droit de faire ?", "Ici, 8 en Facile, 7 en Moyen et pour le mot du jour, et 6 en Difficile. Les niveaux plus durs commencent avec le poteau déjà dessiné."],
-        ["Peut-on jouer au pendu à deux ?", "Oui. Choisissez 2 joueurs pour taper chacun votre tour un mot secret sur le même appareil, ou Course pour jouer en ligne : vous avez le même mot, et le premier qui le trouve gagne."],
+        ["Peut-on jouer au pendu à deux ?", "Oui. Choisissez 2 joueurs pour taper chacun votre tour un mot secret sur le même appareil, ou En ligne puis Jouer avec un ami pour jouer de 2 à 6 : une personne tape un mot secret, les autres proposent des lettres à tour de rôle, et le choix du mot passe à la personne suivante à chaque manche."],
       ],
     },
     wordladder: {
@@ -584,7 +584,7 @@ const fr: GuideSet = {
         "Avant chaque coup, demandez-vous ce que menace le dernier coup de votre adversaire.",
         "En ouverture, ne jouez pas deux fois la même pièce sans bonne raison.",
         "Après une partie, touchez Analyse de la partie : Hops note chaque coup, de Meilleur à Gaffe, affiche la précision de chaque camp et dessine un meilleur coup avec une flèche.",
-        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Les couleurs s'échangent à chaque partie et chaque joueur a une pendule de 10 minutes qui gagne 5 secondes par coup. Vous pouvez proposer nulle ou abandonner. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
+        "Pour jouer en ligne avec un ami, ouvrez l'onglet En ligne, choisissez Jouer avec un ami et envoyez-lui le lien. La partie commence dès qu'il l'ouvre. Avant de l'envoyer, vous choisissez la cadence : 1, 3 + 2, 5, 10, 10 + 5 ou 30 minutes, et votre ami la voit avant le premier coup. Les couleurs s'échangent à chaque partie, et la partie rapide se joue en 10 minutes plus 5 secondes par coup. Vous pouvez proposer nulle ou abandonner. Avec Partie rapide, vous affrontez la prochaine personne qui cherche un adversaire ; si personne n'arrive en 20 secondes, Hops prend la place.",
       ],
       faq: [
         ["Peut-on jouer aux échecs contre l'ordinateur ?", "Oui. Hops joue en Facile, Moyen et Difficile. En Difficile, il calcule plus loin et vous ne pouvez pas annuler vos coups."],
