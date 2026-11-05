@@ -25,7 +25,7 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    Daily content must not repeat soon: walk a shuffled list per round (see crossword/wordsearch/nonograms/jigsaw
    `dailyPuzzle`/`dailyPick`), and when changing a daily, start the new order from a future date so today's
    puzzle never changes mid-day.
-3. Cover art in the lake/Hops style (`public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
+3. Cover art in the lake style showing only the game, no mascot (a new function in `scripts/covers/covers.js`; `public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
    the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
