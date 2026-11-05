@@ -1042,8 +1042,8 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
           <PeekBar floating locale={locale} onBack={() => setPeekRace(false)} primary={raceEnd.primary} />
         )}
         {race && raceEnd && profile && !peekRace && (
-          <div className={ms.end} role="dialog" aria-label={raceEnd.title}>
-            <div className={ms.card} data-result={raceEnd.result === "won" ? "won" : "lost"}>
+          <div className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={raceEnd.title}>
+            <div className={`${ms.card} ${ms.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
                 mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
                 size={phone ? 84 : 104}
@@ -1087,9 +1087,9 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
           />
         )}
         {!race && showEnd && profile && endInfo && !peekWin && (
-          <div className={ms.end} role="dialog" aria-label={t.won}>
-            <div className={ms.card} data-result="won">
-              <Mascot mood="win" size={104} hat={hat} />
+          <div className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={t.won}>
+            <div className={`${ms.card} ${ms.endCard}`} data-result="won">
+              <Mascot mood="win" size={40} hat={hat} />
               <h2 className={ms.endTitle}>{t.won}</h2>
               <div
                 className={ms.starsRow}
