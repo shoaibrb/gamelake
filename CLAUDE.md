@@ -26,7 +26,7 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    `dailyPuzzle`/`dailyPick`), and when changing a daily, start the new order from a future date so today's
    puzzle never changes mid-day.
 3. Cover art in the lake/Hops style (`public/covers`, 720×720 webp), add the id to `coversAvailable` (the cover is also
-   the page's og:image and shows beside the title). Scene art in `public/scenes` where the game has a painted lake.
+   the page's og:image and shows beside the title). Its calm backdrop: an entry in `SCENES` (`src/games/shared/scenes.ts`): the game's own gradient and one faint motif at the edges, no pictures.
    Every `<img>` needs alt text in the page's language (`coverAlt` for covers).
 4. Page guide (intro, howTo, tips, faq) in `src/content/guides/{en,es,pt,tr,fr,de}.ts`.
    Its howTo steps also feed the first-time "How to play" card.
