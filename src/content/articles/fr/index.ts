@@ -5,6 +5,8 @@ import t_how_to_play_backgammon from "./how-to-play-backgammon";
 import t_farkle_rules from "./farkle-rules";
 import t_farkle_scoring from "./farkle-scoring";
 import t_farkle_strategy from "./farkle-strategy";
+import t_how_to_play_chinese_checkers from "./how-to-play-chinese-checkers";
+import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
 import t_how_to_unscramble_words from "./how-to-unscramble-words";
 import t_how_to_play_okey from "./how-to-play-okey";
 import t_okey_strategy from "./okey-strategy";
@@ -217,4 +219,6 @@ export const translations: TranslatedArticle[] = [
   t_okey_strategy,
   t_how_to_play_batak,
   t_batak_strategy,
+  t_how_to_play_chinese_checkers,
+  t_chinese_checkers_strategy,
 ];

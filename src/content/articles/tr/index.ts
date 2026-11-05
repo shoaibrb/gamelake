@@ -2,6 +2,10 @@ import type { TranslatedArticle } from "../types";
 import t_farkle_rules from "./farkle-rules";
 import t_farkle_scoring from "./farkle-scoring";
 import t_farkle_strategy from "./farkle-strategy";
+import t_how_to_play_belote from "./how-to-play-belote";
+import t_belote_scoring from "./belote-scoring";
+import t_how_to_play_chinese_checkers from "./how-to-play-chinese-checkers";
+import t_chinese_checkers_strategy from "./chinese-checkers-strategy";
 import t_how_to_unscramble_words from "./how-to-unscramble-words";
 import t_halloween_word_scramble from "./halloween-word-scramble";
 import t_thanksgiving_word_scramble from "./thanksgiving-word-scramble";
@@ -213,4 +217,8 @@ export const translations: TranslatedArticle[] = [
   t_farkle_rules,
   t_farkle_scoring,
   t_farkle_strategy,
+  t_how_to_play_belote,
+  t_belote_scoring,
+  t_how_to_play_chinese_checkers,
+  t_chinese_checkers_strategy,
 ];
