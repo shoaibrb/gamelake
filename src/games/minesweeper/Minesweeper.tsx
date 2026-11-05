@@ -1,5 +1,6 @@
 "use client";
 
+import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
@@ -823,8 +824,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     [board.cells],
   );
 
+  // full screen: shrink the whole game to fit when it is a little taller than the screen
+  const fullFitRef = useRef<HTMLDivElement>(null);
+  useFullFit(fullFitRef);
+
   return (
-    <div className={`${s.root} ${classic ? s.classic : ""}`}>
+    <div ref={fullFitRef} data-gl-fit className={`${s.root} ${classic ? s.classic : ""}`}>
       <LilyDefs />
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>

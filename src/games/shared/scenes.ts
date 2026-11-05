@@ -612,10 +612,9 @@ export const SCENES: Record<string, Scene> = {
       ["capsule", 97, 96, 140, 22],
     ],
   },
+  // the game draws its own chalkboard: behind it a quiet classroom wall, chalk dust and ghost letters, no second frame
   hangman: {
-    c: ["#24403b", "#1b2f2c", "#15241f"],
-    rim: ["#4a3527", 12],
-    strip: ["#3a2a1f", 14],
+    c: ["#22383a", "#192b2c", "#132122"],
     ink: "#e8f0e8",
     a: 0.05,
     blobs: [

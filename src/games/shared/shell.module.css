@@ -587,6 +587,10 @@ a.endSponsor:focus-visible {
   display: flex;
   gap: 6px;
 }
+:global(html.gl-full) .root > :last-child > div:last-child > button[aria-pressed]:not([aria-label]) {
+  /* the Classic look switch stays on the page view; full screen keeps just sound and music */
+  display: none;
+}
 :global(html.gl-full) .root > :last-child > div:last-child button {
   width: 36px;
   height: 36px;
