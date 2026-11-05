@@ -49,8 +49,9 @@ the D1 `staff` table with permissions (`server/staff.ts`: overview, players, sco
 every admin API path maps to one permission (`permFor`) and is checked per request. New admin API routes must be added
 to `permFor`; new portal sections go in `NAV`/`TAB_INFO`/`TAB_PERM` in `AdminPortal.tsx`.
 Sponsors (`server/sponsors.ts`, public via `/api/config`, gamelake.com only, never in embeds): per game a button
-(own small text, label, link), a backdrop picture behind the board (GameShell/`useSponsorBackdrop`), card backs for
-card games (CardBoard/`useSponsorBack`; Dominoes uses the same back as its tile back), and a logo (`useSponsorLogo`,
+(own small text, label, link), a look (`src/lib/sponsorLook.ts`: "Presented by" chip `SponsorChip` in the top bar,
+branded table colours `useSponsorTable`, accent colour `useSponsorAccent` (≥ 3:1 against #16303b), a short end-card line),
+card backs for card games (CardBoard/`useSponsorBack`; Dominoes uses the same back as its tile back), and a logo (`useSponsorLogo`,
 or `useSponsorLogoImage` for canvas games with `src/games/shared/sponsorDraw.ts`). The logo shows on every end card
 (`SponsorEndBrand`, already in GameShell; own-frame games put it next to `EmbedEndBrand`) and in a spot in the game:
 `SponsorBoardMark` in the middle of DOM boards, the table centre (Air Hockey, Ping Pong), Pinball bumpers, a Mini Golf

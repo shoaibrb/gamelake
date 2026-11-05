@@ -1,6 +1,5 @@
 "use client";
 
-import { useSponsorBackdrop } from "../shared/SponsorContext";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -146,7 +145,6 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   const t = wsStrings[locale];
   const SAVE_KEY = variant ? `gl-ws-save-${variant}` : "gl-ws-save";
   const kids = variant === "kids";
-  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -922,7 +920,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
       <div ref={stage} className={`${ms.stage} ${s.stage}`}>
         <div
           className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/wordsearch.webp)" } as CSSProperties}
+          style={{ "--scene": "url(/scenes/wordsearch.webp)" } as CSSProperties}
           aria-hidden="true"
         >
           <span className={ms.caustics} />
