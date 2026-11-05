@@ -1397,7 +1397,7 @@ const fr: GuideSet = {
     },
     pinochle: {
       intro:
-        "Jouez au Pinochle gratuitement en ligne, le grand classique américain des jeux de cartes en équipe, avec un jeu de 48 cartes. Cousin du bésigue, il associe lui aussi la dame de pique et le valet de carreau. Vous et Shelly la tortue affrontez Hops la grenouille et Pip le canard. Annoncez ce que votre équipe va marquer, choisissez l'atout, montrez vos combinaisons et ramassez les plis avec les as, les dix et les rois. Choisissez Facile, Moyen ou Difficile, apprenez avec Apprends-moi ou jouez au Pinochle en ligne avec jusqu'à trois amis.",
+        "Jouez au Pinochle gratuitement en ligne, le grand classique américain des jeux de cartes en équipe, avec un jeu de 48 cartes. Cousin du bésigue, il associe lui aussi la dame de pique et le valet de carreau. Vous et votre partenaire Shelly affrontez Hops et Pip. Annoncez ce que votre équipe va marquer, choisissez l'atout, montrez vos combinaisons et ramassez les plis avec les as, les dix et les rois. Choisissez Facile, Moyen ou Difficile, apprenez avec Apprends-moi ou jouez au Pinochle en ligne avec jusqu'à trois amis.",
       howTo: [
         "48 cartes : deux exemplaires de chaque 9, V, D, R, 10 et As dans chaque couleur, 12 chacun. Ordre : As, 10, R, D, V, 9. Votre partenaire est en face.",
         "Annoncez ce que votre équipe marquera en combinaisons et en plis. On commence à 250 et on monte de 10 ; qui passe ne reparle plus.",
@@ -1422,7 +1422,7 @@ const fr: GuideSet = {
         ["Combien valent les combinaisons au Pinochle ?", "Séquence (As, 10, R, D, V d'atout) 150 ; quatre as (un de chaque couleur) 100, huit as 1000 ; quatre rois 80 ; quatre dames 60 ; quatre valets 40 ; pinochle 40, double 300 ; mariage royal (R et D d'atout) 40 ; mariage (R et D d'une autre couleur) 20 ; dix (9 d'atout) 10."],
         ["Que se passe-t-il si le preneur chute ?", "Si ses combinaisons et les points de ses plis n'atteignent pas l'enchère, l'équipe du preneur ne marque rien sur la donne et l'enchère est retirée de son score."],
         ["Faut-il monter au Pinochle ?", "Oui. Si vous pouvez fournir, vous devez battre la carte maîtresse quand vous le pouvez, même celle de votre partenaire. Sans la couleur, vous devez couper, et surcouper si possible."],
-        ["Peut-on jouer au Pinochle en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, choisissez 2, 3 ou 4 joueurs et envoyez le lien. Les partenaires sont face à face, les amis de la mare de Hops prennent les places libres et la table vérifie chaque enchère et chaque carte. En ligne, on joue en 1000."],
+        ["Peut-on jouer au Pinochle en ligne avec des amis ?", "Oui. Choisissez En ligne puis Jouer avec un ami, choisissez 2, 3 ou 4 joueurs et envoyez le lien. Les partenaires sont face à face, Hops et ses amis prennent les places libres et la table vérifie chaque enchère et chaque carte. En ligne, on joue en 1000."],
         ["Le Pinochle est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur de votre téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous la quittez en cours."],
       ],
     },

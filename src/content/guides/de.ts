@@ -1396,7 +1396,7 @@ const de: GuideSet = {
     },
     pinochle: {
       intro:
-        "Spiel Pinochle kostenlos online, den amerikanischen Kartenklassiker für zwei Teams mit 48 Karten. Pinochle stammt vom schwäbischen Binokel ab, auch hier bringen Pik-Dame und Karo-Bube zusammen Punkte. Du und Shelly die Schildkröte spielt gegen Hops den Frosch und Pip die Ente. Reize, was dein Team schafft, bestimme Trumpf, leg deine Meldungen offen und hol die Stiche mit Assen, Zehnen und Königen. Wähle Leicht, Mittel oder Schwer, lern mit Zeig's mir oder spiel Pinochle online mit bis zu drei Freunden.",
+        "Spiel Pinochle kostenlos online, den amerikanischen Kartenklassiker für zwei Teams mit 48 Karten. Pinochle stammt vom schwäbischen Binokel ab, auch hier bringen Pik-Dame und Karo-Bube zusammen Punkte. Du und deine Partnerin Shelly spielt gegen Hops und Pip. Reize, was dein Team schafft, bestimme Trumpf, leg deine Meldungen offen und hol die Stiche mit Assen, Zehnen und Königen. Wähle Leicht, Mittel oder Schwer, lern mit Zeig's mir oder spiel Pinochle online mit bis zu drei Freunden.",
       howTo: [
         "48 Karten: von jeder Farbe zwei 9, B, D, K, 10 und A, 12 für jeden. Reihenfolge: A, 10, K, D, B, 9. Dein Partner sitzt gegenüber.",
         "Reize, was dein Team mit Meldungen und Stichen schafft. Es geht bei 250 los und in Zehnern höher; wer passt, ist raus.",
@@ -1421,7 +1421,7 @@ const de: GuideSet = {
         ["Wie viel zählen die Meldungen beim Pinochle?", "Familie (A, 10, K, D, B in Trumpf) 150; vier Asse (eins je Farbe) 100, acht Asse 1000; vier Könige 80; vier Damen 60; vier Buben 40; Pinochle 40, doppelt 300; Trumpfpaar (K und D in Trumpf) 40; Paar (K und D einer anderen Farbe) 20; Dix (Trumpf-9) 10."],
         ["Was passiert, wenn der Spielmacher durchfällt?", "Erreichen Meldungen und Stichpunkte des Spielmacher-Teams das Gebot nicht, schreibt es in dieser Runde nichts, und das Gebot wird vom Punktestand abgezogen."],
         ["Muss man beim Pinochle höher spielen?", "Ja. Wenn du bedienen kannst, musst du die Karte, die den Stich gerade gewinnt, schlagen, sofern du kannst, auch die deines Partners. Ohne die Farbe musst du trumpfen und, wenn möglich, überstechen."],
-        ["Kann ich Pinochle online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, wähle 2, 3 oder 4 Spieler und schick den Link. Partner sitzen sich gegenüber, Hops' Freunde vom Teich füllen freie Plätze, und der Tisch prüft jedes Gebot und jede Karte. Online wird bis 1000 gespielt."],
+        ["Kann ich Pinochle online mit Freunden spielen?", "Ja. Wähle Online, dann Mit Freund spielen, wähle 2, 3 oder 4 Spieler und schick den Link. Partner sitzen sich gegenüber, Hops und seine Freunde füllen freie Plätze, und der Tisch prüft jedes Gebot und jede Karte. Online wird bis 1000 gespielt."],
         ["Ist Pinochle kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Dein Spiel wird gespeichert, wenn du mittendrin aufhörst."],
       ],
     },

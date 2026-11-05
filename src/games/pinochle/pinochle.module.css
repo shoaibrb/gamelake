@@ -72,7 +72,7 @@
   max-width: 82px;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: 800;
+  font-weight: 700;
 }
 .chip {
   min-height: 1.2em;
@@ -430,7 +430,7 @@
 .lenBtn[aria-pressed="true"] {
   background: var(--ripple);
   color: var(--on-ripple);
-  font-weight: 800;
+  font-weight: 700;
 }
 .team {
   display: flex;
@@ -449,14 +449,14 @@
   border: 0;
   border-radius: 16px;
   background: var(--splash);
-  box-shadow: 0 4px 0 var(--splash-press);
+  box-shadow: none;
   color: var(--on-splash);
   font: 800 17px var(--font-display);
   cursor: pointer;
 }
 .go:active {
   transform: translateY(2px);
-  box-shadow: 0 2px 0 var(--splash-press);
+  box-shadow: none;
 }
 .sumTable {
   width: 100%;
@@ -479,7 +479,7 @@
   font-weight: 700;
 }
 .sumTable td {
-  font-weight: 800;
+  font-weight: 700;
 }
 .notes {
   display: grid;
@@ -702,7 +702,7 @@
   border: 0;
   border-radius: 10px;
   background: var(--deep);
-  box-shadow: 0 3px 0 var(--surface-sunken);
+  box-shadow: none;
   color: var(--ink);
   font: 800 15px var(--font-display);
   cursor: pointer;
@@ -725,7 +725,7 @@
   border: 0;
   border-radius: 12px;
   background: #fffaf0;
-  box-shadow: 0 3px 0 #c9b98f;
+  box-shadow: none;
   font: 800 11px var(--font-sans);
   cursor: pointer;
 }
@@ -741,7 +741,7 @@
 }
 .trumpBtn:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #c9b98f;
+  box-shadow: none;
 }
 
 /* ---------- the hand's verdict ---------- */
@@ -780,7 +780,7 @@
   border: 0;
   border-radius: 10px;
   background: var(--surface-raised);
-  box-shadow: 0 3px 0 var(--surface-sunken);
+  box-shadow: none;
   color: var(--ink);
   font: 800 20px var(--font-display);
   cursor: pointer;
@@ -794,7 +794,7 @@
 }
 .stepBtn:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--surface-sunken);
+  box-shadow: none;
 }
 .bidValue {
   display: grid;
@@ -820,14 +820,14 @@
   border: 0;
   border-radius: 12px;
   background: var(--splash);
-  box-shadow: 0 3px 0 var(--splash-press);
+  box-shadow: none;
   color: var(--on-splash);
   font: 800 16px var(--font-display);
   cursor: pointer;
 }
 .bidGo:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 var(--splash-press);
+  box-shadow: none;
 }
 .bidGo.hinted {
   box-shadow: 0 0 0 3px #c8f53b, 0 0 14px rgba(200, 245, 59, 0.7);
@@ -1001,7 +1001,7 @@
 }
 .meldTag b {
   color: var(--splash-text);
-  font-weight: 800;
+  font-weight: 700;
 }
 .meldCards {
   display: flex;

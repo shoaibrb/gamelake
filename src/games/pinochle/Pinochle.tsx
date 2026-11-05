@@ -93,9 +93,9 @@ type OnlineGame = {
 
 const SAVE = "gl-pinochle-save";
 const RULES = "gl-pinochle-rules";
-/** Test hook: quicker pond friends (set by the page checks). */
+/** Test hook: quicker bots (set by the page checks). */
 const FAST = "gl-pinochle-fast";
-/** Seat → the pond friend sitting there: 0 you (star), 1 Hops (left), 2 Shelly (across, your partner), 3 Pip (right). */
+/** Seat → who sits there: 0 you (star), 1 Hops (left), 2 Shelly (across, your partner), 3 Pip (right). */
 const CHAR = [0, 1, 3, 2];
 const TARGETS = [1000, TARGET] as const;
 const SUIT_GLYPH = ["♠", "♥", "♦", "♣"];
@@ -247,7 +247,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
   const table = useTable({
     game: "pinochle",
     locale,
-    // quick match found nobody: a normal Medium game with the pond friends
+    // quick match found nobody: a normal Medium game with the bots
     onNoOpponent: () => {
       chooseMode("medium");
       say("happy", o.hopSits);
@@ -426,7 +426,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
     else if (mm.phase === "play") say("idle", mm.trick.length ? t.yourPlay : t.yourLead);
   };
 
-  // ---- offline: the pond friends take their turns ---------------------------------------------------
+  // ---- offline: the bots take their turns ---------------------------------------------------
   useEffect(() => {
     if (online || !m || setup || end || !visible) return;
     if (m.phase !== "bid" && m.phase !== "trump" && m.phase !== "play") return;
@@ -499,11 +499,12 @@ export function Pinochle({ locale }: { locale: Locale }) {
     const show = () =>
       setEnd({
         result: won ? "won" : "lost",
-        title: won ? v.youWin : v.loseBody.split(".")[0] + ".",
-        body: won ? v.winBody : v.loseBody,
+        title: won ? t.endWin : t.endLose,
+        body: won ? t.endWinBody(mm.handNo) : t.endLoseBody(mm.handNo),
         cells: [
           { label: t.us, value: String(mm.score[0]) },
           { label: t.them, value: String(mm.score[1]) },
+          { label: t.hands, value: String(mm.handNo) },
           { label: v.wins, value: String(r.tally.w) },
         ],
         xp: r.xp,
@@ -686,7 +687,7 @@ export function Pinochle({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [online, shown, og?.n]);
 
-  // a player left mid-game and a pond friend took their seat
+  // a player left mid-game and a bot took their seat
   const bots = view ? view.seats.map((p) => !!p?.bot) : [];
   const botsSeen = useRef("");
   useEffect(() => {

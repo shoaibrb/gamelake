@@ -359,6 +359,16 @@ export const SCENES: Record<string, Scene> = {
     rim: ["#2a1d15", 10],
     marks: corners("star8", 96, 0.05),
   },
+  pinochle: {
+    c: ["#1f4a52", "#15343a", "#0f262b"],
+    tex: "weave",
+    rim: ["#2a1d15", 10],
+    marks: [
+      // the pinochle itself: the Queen of spades and the Jack of diamonds, one in each far corner
+      ["spade", 3, 4, 72, -12, 0.055],
+      ["diamond", 97, 96, 72, 12, 0.055],
+    ],
+  },
   cribbage: {
     c: ["#4a3626", "#33251a", "#241a12"],
     tex: "grain",

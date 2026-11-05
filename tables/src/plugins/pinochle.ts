@@ -7,7 +7,7 @@ export const PINOCHLE_ONLINE_TARGET = 1000;
 /**
  * Partnership auction Pinochle for 2–4 people. Engine seat i is table seat i; partners sit across
  * (0 + 2 against 1 + 3). A table of 2 or 3 people leaves engine seats without a table seat: Hops'
- * pond friends play those right here, straight after whatever came before (the browser shows their
+ * bots play those right here, straight after whatever came before (the browser shows their
  * bids and cards one by one from the log). At a full table of 4, the table server's own Hops fills
  * seats nobody took and plays for players who leave, through `bot`.
  *
@@ -30,7 +30,7 @@ type M = { bid?: number; trump?: number; card?: number; ready?: boolean; next?: 
 const rules = { target: PINOCHLE_ONLINE_TARGET };
 const NONE = [false, false, false, false];
 
-/** One move for an engine seat by Hops' pond friends (Medium). */
+/** One move for an engine seat by the bots (Medium). */
 function friendMove(m: Match, seat: number, rand: () => number): Match | null {
   if (m.phase === "bid") return bid(m, seat, botBid(m, seat, "medium", rand).b);
   if (m.phase === "trump") return chooseTrump(m, seat, botTrump(m, seat, "medium").suit);

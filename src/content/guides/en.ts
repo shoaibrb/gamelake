@@ -1398,7 +1398,7 @@ const en: GuideSet = {
     },
     pinochle: {
       intro:
-        "Play Pinochle free online: the classic American partnership card game with a 48-card deck. You and Shelly the turtle team up against Hops the frog and Pip the duck. Bid on what your side can score, name trumps, lay down your meld and win the tricks with aces, tens and kings in them. Choose Easy, Medium or Hard, learn as you go with Teach me, or play Pinochle online with up to three friends.",
+        "Play Pinochle free online: the classic American partnership card game with a 48-card deck. You and your partner Shelly play against Hops and Pip. Bid on what your side can score, name trumps, lay down your meld and win the tricks with aces, tens and kings in them. Choose Easy, Medium or Hard, learn as you go with Teach me, or play Pinochle online with up to three friends.",
       howTo: [
         "48 cards: two of each 9, J, Q, K, 10 and A in every suit, 12 each. Cards rank A, 10, K, Q, J, 9. Your partner sits across.",
         "Bid what your side will score from meld and tricks. Bids start at 250 and go up by 10; a pass is final.",
@@ -1423,7 +1423,7 @@ const en: GuideSet = {
         ["What are the meld values in Pinochle?", "Run (A, 10, K, Q, J of trumps) 150; aces around (one in each suit) 100, double 1000; kings around 80; queens around 60; jacks around 40; pinochle 40, double 300; royal marriage (K and Q of trumps) 40; marriage (K and Q of another suit) 20; dix (9 of trumps) 10."],
         ["What does it mean to be set in Pinochle?", "The bidding side is set when its meld plus the points it takes in tricks come to less than its bid. It scores nothing that hand and the bid is taken off its score."],
         ["Do you have to play a higher card in Pinochle?", "Yes. If you can follow suit you must beat the card winning the trick when you can, even your partner's. If you're out of the suit you must trump, and over-trump if you can."],
-        ["Can I play Pinochle online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Partners sit across, Hops' pond friends fill empty seats and the table checks every bid and card. Online games are played to 1000."],
+        ["Can I play Pinochle online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Partners sit across, Hops and his friends fill empty seats and the table checks every bid and card. Online games are played to 1000."],
         ["Is Pinochle free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
       ],
     },

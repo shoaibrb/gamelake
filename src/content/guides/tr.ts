@@ -1396,7 +1396,7 @@ const tr: GuideSet = {
     },
     pinochle: {
       intro:
-        "Pinochle'ı ücretsiz online oyna: 48 kartlık desteyle oynanan klasik Amerikan eşli kart oyunu. Bezik'i biliyorsan çok tanıdık gelecek: maça kızı ile karo vale burada da birlikte puan getirir. Sen ve kaplumbağa Shelly, kurbağa Hops ve ördek Pip'e karşı. Takımının yapacağı puana ihale ver, kozu seç, perlerini aç ve içinde as, on ve papaz olan elleri al. Kolay, Orta veya Zor seç, Öğret ile oynarken öğren ya da arkadaşlarınla online Pinochle oyna.",
+        "Pinochle'ı ücretsiz online oyna: 48 kartlık desteyle oynanan klasik Amerikan eşli kart oyunu. Bezik'i biliyorsan çok tanıdık gelecek: maça kızı ile karo vale burada da birlikte puan getirir. Sen ve eşin Shelly, Hops ve Pip'e karşı. Takımının yapacağı puana ihale ver, kozu seç, perlerini aç ve içinde as, on ve papaz olan elleri al. Kolay, Orta veya Zor seç, Öğret ile oynarken öğren ya da arkadaşlarınla online Pinochle oyna.",
       howTo: [
         "48 kart: her renkten ikişer 9, J, Q, K, 10 ve A, herkese 12. Sıralama A, 10, K, Q, J, 9. Eşin karşında oturur.",
         "Takımının perlerden ve ellerden yapacağı puana ihale ver. İhale 250'den başlar, 10'ar artar; pas diyen ihaleden çıkar.",
@@ -1421,7 +1421,7 @@ const tr: GuideSet = {
         ["Pinochle'da perler kaç puan?", "Seri (kozda A, 10, K, Q, J) 150; dört as (her renkten bir) 100, sekiz as 1000; dört papaz 80; dört kız 60; dört vale 40; pinochle 40, çift pinochle 300; koz evliliği (kozda K ve Q) 40; evlilik (başka renkte K ve Q) 20; koz dokuzu 10."],
         ["İhale tutmazsa ne olur?", "İhaleyi alan takımın perleri ve ellerden aldığı puanlar ihaleden azsa takım batar: o elde hiç puan yazamaz ve ihale kadar puan kaybeder."],
         ["Pinochle'da büyük kart atmak zorunlu mu?", "Evet. Renge uyabiliyorsan, elinde varsa masadaki en yüksek kartı geçmek zorundasın, eşininkini bile. O renk yoksa koz atmalısın, masadaki kozu geçebiliyorsan geçmelisin."],
-        ["Arkadaşlarımla online Pinochle oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu belirle ve bağlantıyı gönder. Eşler karşılıklı oturur, boş yerlere Hops'un gölet arkadaşları oturur ve masa her ihaleyi ve kartı kontrol eder. Online oyunlar 1000'e kadar oynanır."],
+        ["Arkadaşlarımla online Pinochle oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu belirle ve bağlantıyı gönder. Eşler karşılıklı oturur, boş yerlere Hops ve arkadaşları oturur ve masa her ihaleyi ve kartı kontrol eder. Online oyunlar 1000'e kadar oynanır."],
         ["Pinochle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna, indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
       ],
     },

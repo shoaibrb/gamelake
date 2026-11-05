@@ -1397,7 +1397,7 @@ const es: GuideSet = {
     },
     pinochle: {
       intro:
-        "Juega al Pinochle gratis online, el clásico juego de cartas por parejas de Estados Unidos con una baraja de 48 cartas. Tú y Shelly la tortuga contra Hops la rana y Pip el pato. Puja lo que hará tu pareja, elige el triunfo, canta tus combinaciones y gana las bazas con ases, dieces y reyes. Elige Fácil, Medio o Difícil, aprende con «Enséñame» o juega al Pinochle online con hasta tres amigos.",
+        "Juega al Pinochle gratis online, el clásico juego de cartas por parejas de Estados Unidos con una baraja de 48 cartas. Tú y tu pareja Shelly contra Hops y Pip. Puja lo que hará tu pareja, elige el triunfo, canta tus combinaciones y gana las bazas con ases, dieces y reyes. Elige Fácil, Medio o Difícil, aprende con «Enséñame» o juega al Pinochle online con hasta tres amigos.",
       howTo: [
         "48 cartas: dos de cada 9, J, Q, K, 10 y A de cada palo, 12 por jugador. Orden: A, 10, K, Q, J, 9. Tu pareja está enfrente.",
         "Puja lo que hará tu pareja con cantos y bazas. Se empieza en 250 y se sube de 10 en 10; quien pasa ya no vuelve a pujar.",
@@ -1422,7 +1422,7 @@ const es: GuideSet = {
         ["¿Cuánto vale cada canto en el Pinochle?", "Escalera (A, 10, K, Q, J de triunfo) 150; cuatro ases (uno de cada palo) 100, ocho ases 1000; cuatro reyes 80; cuatro damas 60; cuatro jotas 40; pinochle 40, doble 300; matrimonio real (K y Q de triunfo) 40; matrimonio (K y Q de otro palo) 20; dix (9 de triunfo) 10."],
         ["¿Qué pasa si no cumples la puja?", "Si los cantos más los puntos de bazas de la pareja que pujó no llegan a la puja, no se anota nada en esa mano y se le resta la puja."],
         ["¿Hay que jugar una carta más alta en el Pinochle?", "Sí. Si puedes seguir el palo, tienes que superar la carta que va ganando cuando puedas, aunque sea la de tu pareja. Si no tienes el palo debes fallar con triunfo, y montar si puedes."],
-        ["¿Puedo jugar al Pinochle online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Las parejas se sientan enfrente, los amigos del estanque de Hops ocupan los asientos libres y la mesa comprueba cada puja y carta. Online se juega a 1000."],
+        ["¿Puedo jugar al Pinochle online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Las parejas se sientan enfrente, Hops y sus amigos ocupan los asientos libres y la mesa comprueba cada puja y carta. Online se juega a 1000."],
         ["¿El Pinochle es gratis?", "Sí. Juega gratis en el navegador del móvil, tableta u ordenador, sin descargas ni cuenta. Tu partida se guarda si la dejas a medias."],
       ],
     },
