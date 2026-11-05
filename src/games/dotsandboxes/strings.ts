@@ -94,7 +94,7 @@ const en: DBStrings = {
   bestTurn: "Best turn",
   board: "Dots and Boxes grid",
   line: "Line",
-  onlineStart: "Your colour is pink. Draw lines, close boxes, and don't give away a third side!",
+  onlineStart: "Draw lines, close boxes, and don't give away a third side!",
   onlineGrid: "Online games are played on the 5×5 grid.",
   onlineHopTakes: (n) => `${n} left, so I'll play their lines!`,
   teach: {
@@ -150,7 +150,7 @@ const es: DBStrings = {
   bestTurn: "Mejor turno",
   board: "Tablero de Timbiriche",
   line: "Línea",
-  onlineStart: "Tu color es el rosa. Traza líneas, cierra cajas y no regales un tercer lado.",
+  onlineStart: "Traza líneas, cierra cajas y no regales un tercer lado.",
   onlineGrid: "Online se juega en el tablero de 5×5.",
   onlineHopTakes: (n) => `${n} se fue, así que yo juego sus líneas.`,
   teach: {
@@ -206,7 +206,7 @@ const pt: DBStrings = {
   bestTurn: "Melhor vez",
   board: "Tabuleiro do Jogo dos Pontinhos",
   line: "Linha",
-  onlineStart: "Sua cor é rosa. Trace linhas, feche quadrados e não entregue um terceiro lado!",
+  onlineStart: "Trace linhas, feche quadrados e não entregue um terceiro lado!",
   onlineGrid: "Online, o tabuleiro é de 5×5.",
   onlineHopTakes: (n) => `${n} saiu, então eu jogo as linhas dele!`,
   teach: {
@@ -262,7 +262,7 @@ const tr: DBStrings = {
   bestTurn: "En iyi el",
   board: "Kutu Kapmaca tahtası",
   line: "Çizgi",
-  onlineStart: "Senin rengin pembe. Çizgi çiz, kutu kapat ve üçüncü kenarı verme!",
+  onlineStart: "Çizgi çiz, kutu kapat ve üçüncü kenarı verme!",
   onlineGrid: "Online oyunlar 5×5 tahtada oynanır.",
   onlineHopTakes: (n) => `${n} ayrıldı, onun çizgilerini ben çiziyorum!`,
   teach: {
@@ -318,7 +318,7 @@ const fr: DBStrings = {
   bestTurn: "Meilleur tour",
   board: "Grille de Pipopipette",
   line: "Trait",
-  onlineStart: "Votre couleur est le rose. Tracez, fermez des cases et ne donnez pas de troisième côté !",
+  onlineStart: "Tracez, fermez des cases et ne donnez pas de troisième côté !",
   onlineGrid: "En ligne, on joue sur la grille 5×5.",
   onlineHopTakes: (n) => `${n} est parti, alors je joue ses traits !`,
   teach: {
@@ -374,7 +374,7 @@ const de: DBStrings = {
   bestTurn: "Bester Zug",
   board: "Käsekästchen-Spielfeld",
   line: "Linie",
-  onlineStart: "Deine Farbe ist Pink. Zieh Linien, schließ Kästchen und verschenk keine dritte Seite!",
+  onlineStart: "Zieh Linien, schließ Kästchen und verschenk keine dritte Seite!",
   onlineGrid: "Online wird auf dem 5×5-Feld gespielt.",
   onlineHopTakes: (n) => `${n} ist weg, also ziehe ich seine Linien!`,
   teach: {

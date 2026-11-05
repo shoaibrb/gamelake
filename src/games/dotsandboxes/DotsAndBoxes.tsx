@@ -601,6 +601,12 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
 
   /** The line this browser just sent, shown until the table answers. */
   const [pending, setPending] = useState<number | null>(null);
+  // if the table never answers (a move it refused), free the board again
+  useEffect(() => {
+    if (pending === null) return;
+    const id = window.setTimeout(() => setPending(null), 3000);
+    return () => window.clearTimeout(id);
+  }, [pending]);
   const oSeen = useRef<{ round: number; n: number } | null>(null);
   const oLast = useRef<OnlineG["last"]>(null);
   useEffect(() => {
