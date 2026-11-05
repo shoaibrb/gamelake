@@ -305,6 +305,31 @@ const es: GuideSet = {
         ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
       ],
     },
+    memory: {
+      intro:
+        "Juega al juego de memoria gratis online: gira dos cartas cada vez y encuentra todas las parejas. Elige un tablero de 6 a 18 parejas con animales del estanque o dibujos de la orilla, supera tu récord en Solo, reta a Hops en Fácil, Medio o Difícil, juega con amigos en el mismo dispositivo u online y prueba el tablero diario, el mismo para todos.",
+      howTo: [
+        "Todas las cartas empiezan boca abajo. Toca una carta para darle la vuelta y luego toca otra.",
+        "Si los dos dibujos son iguales, la pareja es tuya y vuelves a jugar. Si no, las dos cartas se dan la vuelta: ¡recuerda dónde estaban!",
+        "En Solo, completa el tablero en el menor número de turnos. Menos turnos dan más estrellas, y se guarda tu récord de cada tamaño.",
+        "Contra Hops o con amigos se juega por turnos. Gana quien tenga más parejas cuando se encuentra la última.",
+        "El tablero diario tiene las mismas 12 parejas para todos ese día, así puedes comparar tus turnos con tus amigos.",
+      ],
+      tips: [
+        "Empieza por una esquina y recorre el tablero en orden: las posiciones seguidas se recuerdan mejor que al azar.",
+        "Di en voz baja el nombre de cada dibujo que aparece (rana, arriba a la izquierda; pato, en el centro) para recordarlo mejor.",
+        "Si la pareja de tu primera carta aún no ha salido, gira una carta que nadie haya visto: así siempre aprendes algo nuevo.",
+        "Fíjate también en los turnos de Hops: cada carta que gira es información gratis para ti.",
+        "¿Atascado? Toca Enséñame y Hops te señala una pareja que ya viste o te dice qué carta probar.",
+      ],
+      faq: [
+        ["¿Cómo se juega al juego de memoria?", "Se ponen todas las cartas boca abajo. En cada turno se giran dos. Si son pareja, te las quedas y vuelves a jugar; si no, se dan la vuelta otra vez. Cuando se encuentran todas, gana quien tenga más parejas."],
+        ["¿Cuántas cartas tiene un juego de memoria?", "Aquí eliges: 12 cartas (6 parejas), 16 (8), 20 (10), 24 (12) o 36 cartas (18 parejas). Los tableros pequeños son ideales para niños; 36 cartas es todo un reto."],
+        ["¿Es bueno el juego de memoria para niños?", "Sí. Buscar parejas entrena la memoria a corto plazo, la concentración y la atención, y los dibujos no necesitan saber leer. Empieza con 6 parejas y sube cuando resulte fácil."],
+        ["¿Cuál es la mejor estrategia?", "Gira cartas nuevas cuando no conozcas ninguna pareja y llévate primero las parejas que ya viste. Recuerda también las cartas que giran tus rivales."],
+        ["¿Puedo jugar con amigos?", "Sí. Elige Amigos para jugar de 2 a 4 por turnos en el mismo dispositivo, o En línea para jugar con amigos desde cualquier sitio con un enlace o un código, o con una partida rápida."],
+      ],
+    },
     hangman: {
       intro:
         "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y carreras online con amigos.",

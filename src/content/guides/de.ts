@@ -305,6 +305,31 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
       ],
     },
+    memory: {
+      intro:
+        "Spiel Paare finden kostenlos online: Dreh immer zwei Karten um und finde alle passenden Paare. Wähl ein Spielfeld mit 6 bis 18 Paaren, mit Teichtieren oder Bildern vom Seeufer, schlag deinen Bestwert allein, tritt gegen Hops in Leicht, Mittel oder Schwer an, spiel mit Freunden an einem Gerät oder online und versuch das Tagesrätsel, das für alle gleich ist.",
+      howTo: [
+        "Alle Karten liegen zu Beginn verdeckt. Tipp eine Karte an, um sie umzudrehen, dann eine zweite.",
+        "Zeigen beide dasselbe Bild, gehört dir das Paar und du bist noch mal dran. Sonst werden beide wieder umgedreht: Merk dir, wo sie lagen!",
+        "Allein räumst du das Spielfeld in möglichst wenigen Zügen ab. Weniger Züge bringen mehr Sterne, und für jede Feldgröße wird dein Bestwert gespeichert.",
+        "Gegen Hops oder Freunde wird abwechselnd gespielt. Wer die meisten Paare hat, wenn das letzte gefunden ist, gewinnt.",
+        "Im Tagesrätsel hat an diesem Tag jeder dieselben 12 Paare, so kannst du deine Züge mit Freunden vergleichen.",
+      ],
+      tips: [
+        "Fang in einer Ecke an und geh das Feld der Reihe nach durch: Plätze nebeneinander merkt man sich leichter als wild verteilte Karten.",
+        "Sag dir die Bilder beim Aufdecken leise vor (Frosch oben links, Ente in der Mitte), dann bleiben sie besser hängen.",
+        "War das Gegenstück deiner ersten Karte noch nicht zu sehen, dreh eine unbekannte Karte um: So lernst du in jedem Fall etwas Neues.",
+        "Schau auch bei Hops' Zügen genau hin: Jede Karte, die er aufdeckt, ist eine kostenlose Information für dich.",
+        "Nicht weiter? Tipp auf Zeig's mir und Hops zeigt dir ein Paar, das du schon gesehen hast, oder sagt dir, welche Karte du probieren sollst.",
+      ],
+      faq: [
+        ["Wie spielt man Paare finden?", "Alle Karten liegen verdeckt. Wer dran ist, dreht zwei Karten um. Ein passendes Paar darf man behalten und noch mal ziehen; zwei verschiedene Bilder werden wieder umgedreht. Sind alle Paare gefunden, gewinnt, wer die meisten hat."],
+        ["Wie viele Karten hat das Spiel?", "Hier wählst du: 12 Karten (6 Paare), 16 (8 Paare), 20 (10 Paare), 24 (12 Paare) oder 36 Karten (18 Paare). Kleine Felder passen gut für kleine Kinder; 36 Karten sind ein echtes Gedächtnistraining."],
+        ["Ist Paare finden gut für Kinder?", "Ja. Paare suchen trainiert das Kurzzeitgedächtnis, die Konzentration und die Aufmerksamkeit, und für die Bilder muss man nicht lesen können. Fang mit 6 Paaren an und steiger dich."],
+        ["Was ist die beste Strategie?", "Dreh neue Karten um, solange du kein Paar kennst, und nimm zuerst die Paare, die du schon gesehen hast. Merk dir auch die Karten, die deine Mitspieler aufdecken."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähl Mit Freunden für 2 bis 4 Spieler abwechselnd an einem Gerät, oder Online, um mit Freunden überall per Link oder Code zu spielen, oder per Schnellspiel."],
+      ],
+    },
     hangman: {
       intro:
         "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Wettläufe gegen Freunde.",

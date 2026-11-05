@@ -305,6 +305,31 @@ const fr: GuideSet = {
         ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
       ],
     },
+    memory: {
+      intro:
+        "Jouez au jeu de mémoire gratuitement en ligne : retournez deux cartes à la fois et trouvez toutes les paires. Choisissez un plateau de 6 à 18 paires avec les animaux de la mare ou les images du bord du lac, battez votre record en Solo, défiez Hops en Facile, Moyen ou Difficile, jouez entre amis sur le même appareil ou en ligne, et tentez le défi du jour, le même pour tous.",
+      howTo: [
+        "Toutes les cartes commencent face cachée. Touchez une carte pour la retourner, puis une deuxième.",
+        "Si les deux images sont identiques, la paire est à vous et vous rejouez. Sinon, les deux cartes se retournent : retenez leur place !",
+        "En Solo, videz le plateau en un minimum de coups. Moins de coups rapportent plus d'étoiles, et votre record est gardé pour chaque taille.",
+        "Contre Hops ou entre amis, chacun joue à son tour. Celui qui a le plus de paires quand la dernière est trouvée gagne.",
+        "Le défi du jour a les mêmes 12 paires pour tout le monde ce jour-là : comparez vos coups avec vos amis.",
+      ],
+      tips: [
+        "Commencez par un coin et avancez dans l'ordre : des places voisines se retiennent mieux que des cartes prises au hasard.",
+        "Nommez les images à mesure qu'elles apparaissent (grenouille en haut à gauche, canard au milieu) pour mieux les retenir.",
+        "Si la paire de votre première carte n'est pas encore sortie, retournez une carte que personne n'a vue : vous apprenez quelque chose à coup sûr.",
+        "Suivez aussi les tours de Hops : chaque carte qu'il retourne est une information gratuite pour vous.",
+        "Bloqué ? Touchez Apprends-moi : Hops vous montre une paire déjà vue ou vous dit quelle carte essayer.",
+      ],
+      faq: [
+        ["Comment jouer au jeu de mémoire ?", "Toutes les cartes sont posées face cachée. À chaque tour, on en retourne deux. Une paire identique est à vous et vous rejouez ; deux images différentes se retournent. Quand toutes les paires sont trouvées, celui qui en a le plus gagne."],
+        ["Combien de cartes compte un jeu de mémoire ?", "Ici, vous choisissez : 12 cartes (6 paires), 16 (8 paires), 20 (10 paires), 24 (12 paires) ou 36 cartes (18 paires). Les petits plateaux conviennent aux jeunes enfants ; 36 cartes, c'est un vrai entraînement."],
+        ["Le jeu de mémoire est-il bon pour les enfants ?", "Oui. Chercher des paires entraîne la mémoire à court terme, la concentration et l'attention, et les images ne demandent pas de savoir lire. Commencez avec 6 paires, puis augmentez."],
+        ["Quelle est la meilleure stratégie ?", "Retournez des cartes inconnues tant que vous ne connaissez aucune paire, et prenez d'abord les paires déjà vues. Retenez aussi les cartes retournées par vos adversaires."],
+        ["Peut-on jouer entre amis ?", "Oui. Choisissez Entre amis pour 2 à 4 joueurs chacun leur tour sur le même appareil, ou En ligne pour jouer avec des amis où qu'ils soient grâce à un lien ou un code, ou en partie rapide."],
+      ],
+    },
     hangman: {
       intro:
         "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des courses en ligne entre amis.",

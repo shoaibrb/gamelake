@@ -305,6 +305,31 @@ const tr: GuideSet = {
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
       ],
     },
+    memory: {
+      intro:
+        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Göl hayvanları ya da göl kıyısı resimleriyle 6 ila 18 çiftlik bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
+      howTo: [
+        "Bütün kartlar kapalı başlar. Bir kartı çevirmek için ona dokun, sonra ikinci bir karta dokun.",
+        "İki resim aynıysa çift senindir ve yeniden oynarsın. Aynı değilse iki kart geri kapanır: yerlerini aklında tut!",
+        "Tek kişilik oyunda tahtayı olabildiğince az turda bitir. Daha az tur daha çok yıldız getirir ve her tahta boyu için en iyi skorun saklanır.",
+        "Hops'a ya da arkadaşlarına karşı sırayla oynanır. Son çift bulunduğunda en çok çifti olan kazanır.",
+        "Günlük tahtada o gün herkes aynı 12 çifti oynar, böylece tur sayını arkadaşlarınla karşılaştırabilirsin.",
+      ],
+      tips: [
+        "Bir köşeden başla ve tahtayı sırayla tara: yan yana yerler rastgele dağılmış kartlardan daha kolay hatırlanır.",
+        "Çıkan resimlerin adını içinden söyle (kurbağa sol üstte, ördek ortada); böylece daha iyi aklında kalır.",
+        "İlk kartının eşi henüz çıkmadıysa kimsenin görmediği bir kartı çevir: her durumda yeni bir şey öğrenirsin.",
+        "Hops'un turlarını da izle: çevirdiği her kart senin için bedava bilgidir.",
+        "Takıldın mı? Öğret'e dokun; Hops daha önce gördüğün bir çifti gösterir ya da hangi kartı denemen gerektiğini söyler.",
+      ],
+      faq: [
+        ["Hafıza oyunu nasıl oynanır?", "Bütün kartlar kapalı dizilir. Her turda iki kart çevrilir. Eşleşirse çift senin olur ve yeniden oynarsın; eşleşmezse kartlar geri kapanır. Bütün çiftler bulununca en çok çifti olan kazanır."],
+        ["Hafıza oyununda kaç kart vardır?", "Burada sen seçersin: 12 kart (6 çift), 16 (8 çift), 20 (10 çift), 24 (12 çift) ya da 36 kart (18 çift). Küçük tahtalar küçük çocuklar için idealdir; 36 kart gerçek bir hafıza antrenmanıdır."],
+        ["Hafıza oyunu çocuklar için faydalı mı?", "Evet. Çift bulmak kısa süreli belleği, dikkati ve odaklanmayı geliştirir; resimler okuma bilmeyi gerektirmez. 6 çiftle başla, kolaylaştıkça büyüt."],
+        ["Hafıza oyununda en iyi strateji nedir?", "Bildiğin bir çift yoksa yeni kartlar çevir, daha önce gördüğün çiftleri önce al. Rakiplerinin çevirdiği kartları da aklında tut."],
+        ["Hafıza oyununu arkadaşlarla oynayabilir miyim?", "Evet. Aynı cihazda sırayla 2 ila 4 kişi için Arkadaşlar'ı, her yerden bağlantı ya da kodla veya hızlı eşleşmeyle oynamak için Çevrimiçi'yi seç."],
+      ],
+    },
     hangman: {
       intro:
         "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve arkadaşlarla çevrimiçi yarış seni bekliyor.",

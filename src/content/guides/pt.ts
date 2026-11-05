@@ -305,6 +305,31 @@ const pt: GuideSet = {
         ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
       ],
     },
+    memory: {
+      intro:
+        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com bichos do lago ou figuras da beira do lago, bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
+      howTo: [
+        "Todas as cartas começam viradas para baixo. Toque em uma carta para virá-la e depois em outra.",
+        "Se as duas figuras forem iguais, o par é seu e você joga de novo. Se não forem, as duas cartas voltam: lembre onde elas estavam!",
+        "No Solo, complete o tabuleiro no menor número de jogadas. Menos jogadas valem mais estrelas, e seu recorde de cada tamanho fica salvo.",
+        "Contra o Hops ou com amigos, cada um joga na sua vez. Vence quem tiver mais pares quando o último par for encontrado.",
+        "O tabuleiro diário tem os mesmos 12 pares para todo mundo no dia, então dá para comparar as jogadas com os amigos.",
+      ],
+      tips: [
+        "Comece por um canto e siga o tabuleiro em ordem: posições em sequência são mais fáceis de lembrar do que cartas soltas.",
+        "Diga o nome de cada figura que aparece (sapo, em cima à esquerda; pato, no meio) para guardar melhor.",
+        "Se o par da sua primeira carta ainda não apareceu, vire uma carta que ninguém viu: assim você sempre descobre algo novo.",
+        "Preste atenção nas jogadas do Hops também: cada carta que ele vira é informação de graça para você.",
+        "Travou? Toque em Me ensina e o Hops mostra um par que você já viu ou diz qual carta tentar.",
+      ],
+      faq: [
+        ["Como se joga o jogo da memória?", "Todas as cartas ficam viradas para baixo. Na sua vez, vire duas. Se formarem um par, ele é seu e você joga de novo; se não, as cartas voltam. Quando todos os pares forem encontrados, vence quem tiver mais pares."],
+        ["Quantas cartas tem o jogo da memória?", "Aqui você escolhe: 12 cartas (6 pares), 16 (8 pares), 20 (10 pares), 24 (12 pares) ou 36 cartas (18 pares). Tabuleiros pequenos são ótimos para crianças; 36 cartas é um belo desafio."],
+        ["O jogo da memória é bom para crianças?", "Sim. Procurar pares treina a memória de curto prazo, a concentração e a atenção, e as figuras não exigem leitura. Comece com 6 pares e aumente quando ficar fácil."],
+        ["Qual a melhor estratégia no jogo da memória?", "Vire cartas novas sempre que não souber nenhum par e pegue primeiro os pares que você já viu. Lembre também das cartas que os adversários viram."],
+        ["Dá para jogar o jogo da memória com amigos?", "Sim. Escolha Amigos para 2 a 4 jogadores se revezando no mesmo aparelho, ou Online para jogar com amigos de qualquer lugar por link ou código, ou numa partida rápida."],
+      ],
+    },
     hangman: {
       intro:
         "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e corridas online com amigos.",

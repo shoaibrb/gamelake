@@ -2043,6 +2043,70 @@ function cribbage() {
   return o;
 }
 
+/* ---------- Memory Match: a board of cards by the lake, a found pair of frogs glowing, one card mid-flip ---------- */
+/* the card pictures, copied from src/games/memory/art.ts (100×100 each) */
+const MEM_ART = {
+  frog: "<ellipse cx=\"50\" cy=\"88\" rx=\"32\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M20 70 C18 50 32 40 50 40 C68 40 82 50 80 70 C79 82 66 87 50 87 C34 87 21 82 20 70Z\" fill=\"#3F9A30\"/><path d=\"M22 68 C21 50 33 41 50 41 C67 41 79 50 78 68 C77 79 65 83 50 83 C35 83 23 79 22 68Z\" fill=\"#5DC04A\"/><ellipse cx=\"50\" cy=\"68\" rx=\"17\" ry=\"12\" fill=\"#D6F59A\"/><path d=\"M16 46 C16 31 31 25 50 25 C69 25 84 31 84 46 C84 58 69 63 50 63 C31 63 16 58 16 46Z\" fill=\"#5DC04A\"/><circle cx=\"32\" cy=\"27\" r=\"12\" fill=\"#5DC04A\"/><circle cx=\"68\" cy=\"27\" r=\"12\" fill=\"#5DC04A\"/><circle cx=\"32\" cy=\"27\" r=\"8\" fill=\"#fff\"/><circle cx=\"33\" cy=\"27.6\" r=\"4.4\" fill=\"#14303A\"/><circle cx=\"34.76\" cy=\"25.56\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"68\" cy=\"27\" r=\"8\" fill=\"#fff\"/><circle cx=\"67\" cy=\"27.6\" r=\"4.4\" fill=\"#14303A\"/><circle cx=\"68.76\" cy=\"25.56\" r=\"1.6\" fill=\"#fff\"/><path d=\"M37 48 Q50 57 63 48\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"24\" cy=\"48\" rx=\"5.5\" ry=\"3.2\" fill=\"#FF8FA3\" opacity=\".75\"/><ellipse cx=\"76\" cy=\"48\" rx=\"5.5\" ry=\"3.2\" fill=\"#FF8FA3\" opacity=\".75\"/><path d=\"M14 88 C14 82 22 80 30 83 L34 88Z\" fill=\"#3F9A30\"/><path d=\"M86 88 C86 82 78 80 70 83 L66 88Z\" fill=\"#3F9A30\"/>",
+  duck: "<ellipse cx=\"50\" cy=\"89\" rx=\"34\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M8 54 L20 58 L14 64Z\" fill=\"#2B2F36\"/><path d=\"M6 62 L18 62 L14 68Z\" fill=\"#fff\"/><path d=\"M12 64 C14 56 26 56 38 58 L66 58 C80 58 88 66 86 75 C84 85 70 89 48 89 C28 89 12 80 12 64Z\" fill=\"#A9B1BC\"/><path d=\"M16 64 C18 59 28 59 38 61 L64 61 C76 61 82 67 81 74 C79 81 68 84 48 84 C30 84 16 78 16 64Z\" fill=\"#D7DCE3\"/><path d=\"M30 66 C40 60 58 62 64 70 C56 77 38 76 30 66Z\" fill=\"#8F99A6\"/><path d=\"M40 70 C46 68 52 68 56 71 L54 74 C48 72 44 72 40 73Z\" fill=\"#3F6FD8\"/><path d=\"M62 60 C72 58 84 62 86 72 C80 76 70 74 62 62Z\" fill=\"#8C5A3C\"/><path d=\"M66 60 C62 52 62 40 66 32 C70 20 88 20 90 34 C92 44 84 50 78 58Z\" fill=\"#2E8F5A\"/><path d=\"M64 58 C68 54 76 54 80 56 L79 60 C74 59 68 59 64 62Z\" fill=\"#fff\"/><path d=\"M88 32 C96 30 99 34 98 37 C96 40 91 40 87 39Z\" fill=\"#F5B700\"/><circle cx=\"80\" cy=\"31\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"80.6\" cy=\"31.6\" r=\"1.9800000000000002\" fill=\"#14303A\"/><circle cx=\"81.392\" cy=\"30.352\" r=\"0.7200000000000001\" fill=\"#fff\"/>",
+  lotus: "<path d=\"M14 86 q9 -5 18 0 t18 0 t18 0 t18 0\" fill=\"none\" stroke=\"#7FD3E6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"76\" rx=\"34\" ry=\"8\" fill=\"#3F9A30\"/><path d=\"M50 74 C34 74 16 66 12 52 C26 50 40 56 50 70 C60 56 74 50 88 52 C84 66 66 74 50 74Z\" fill=\"#F48FB1\"/><path d=\"M50 72 C38 64 30 50 34 30 C44 36 50 50 50 66 C50 50 56 36 66 30 C70 50 62 64 50 72Z\" fill=\"#EC6A98\"/><path d=\"M50 70 C42 56 42 36 50 18 C58 36 58 56 50 70Z\" fill=\"#E2457F\"/><path d=\"M50 66 C46 56 46 42 50 30 C54 42 54 56 50 66Z\" fill=\"#F48FB1\" opacity=\".7\"/><ellipse cx=\"50\" cy=\"66\" rx=\"6\" ry=\"3\" fill=\"#FFD23F\"/>",
+  koi: "<ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M14 50 C24 30 54 26 70 40 L84 30 C88 30 88 34 86 38 L80 50 L86 62 C88 66 88 70 84 70 L70 60 C54 74 24 70 14 50Z\" fill=\"#E25B1C\"/><path d=\"M17 50 C27 33 53 30 68 42 L72 50 L68 58 C53 70 27 67 17 50Z\" fill=\"#F57C2A\"/><path d=\"M30 36 C38 34 46 38 46 46 C38 50 32 46 30 36Z\" fill=\"#FFF8EA\"/><path d=\"M48 56 C54 52 62 54 64 60 C58 64 50 62 48 56Z\" fill=\"#FFF8EA\"/><path d=\"M40 30 C46 22 56 22 60 32Z\" fill=\"#E25B1C\"/><path d=\"M40 66 C46 74 54 74 56 66Z\" fill=\"#E25B1C\"/><circle cx=\"25\" cy=\"47\" r=\"4\" fill=\"#fff\"/><circle cx=\"24.2\" cy=\"47.6\" r=\"2.2\" fill=\"#14303A\"/><circle cx=\"25.08\" cy=\"46.28\" r=\"0.8\" fill=\"#fff\"/><path d=\"M18 55 Q22 57 24 55\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 40 Q56 48 52 56\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+};
+
+function memCardBack(x, y, w, h) {
+  const id = U("mb");
+  let o = `<rect x="${f(x)}" y="${f(y + 6)}" width="${f(w)}" height="${f(h)}" rx="13" fill="#063341"/>`;
+  o += `<defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#1D8FA8"/><stop offset="1" stop-color="#0D5164"/></linearGradient></defs>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="13" fill="url(#${id})"/>`;
+  const cx = x + w / 2, cy = y + h / 2;
+  o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(w * 0.36)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"/>`;
+  o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(w * 0.47)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>`;
+  o += pad(cx, cy, w * 0.2, LIME, "#7FA200", -0.45);
+  return o;
+}
+function memCardFace(x, y, w, h, art, glow = false) {
+  let o = "";
+  if (glow) o += `<rect x="${f(x - 7)}" y="${f(y - 7)}" width="${f(w + 14)}" height="${f(h + 20)}" rx="19" fill="#0B4656"/><rect x="${f(x - 5)}" y="${f(y - 5)}" width="${f(w + 10)}" height="${f(h + 16)}" rx="17" fill="${LIME}"/>`;
+  o += slab(x, y, w, h, 13, CREAM, CREAM_D, 6);
+  const s = (w * 0.88) / 100;
+  o += `<g transform="translate(${f(x + (w - 100 * s) / 2)} ${f(y + (h - 100 * s) / 2)}) scale(${f(s)})">${art}</g>`;
+  if (glow) {
+    // a found pair: a little check badge on the corner
+    const bx = x + w - 4, by = y + 4;
+    o += `<circle cx="${f(bx)}" cy="${f(by + 2)}" r="13" fill="#0B4656"/><circle cx="${f(bx)}" cy="${f(by)}" r="13" fill="${INK}"/>`;
+    o += `<path d="M${f(bx - 6)} ${f(by)} L${f(bx - 1.5)} ${f(by + 4.5)} L${f(bx + 6.5)} ${f(by - 4.5)}" fill="none" stroke="${LIME}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return o;
+}
+function memory() {
+  const W = 84, H = 96, G = 14;
+  const x0 = 200 - (3 * W + 2 * G) / 2, y0 = 30;
+  const at = (c, r) => [x0 + c * (W + G), y0 + r * (H + G)];
+  let o = sh(200, 362, 150, 13);
+  const layout = [
+    ["back", "frog", "back"],
+    ["duck", "flip", "frog"],
+    ["back", "lotus", "back"],
+  ];
+  layout.forEach((row, r) =>
+    row.forEach((k, c) => {
+      const [x, y] = at(c, r);
+      if (k === "back") o += memCardBack(x, y, W, H);
+      else if (k === "flip") {
+        // a card caught mid-turn: narrow, showing its cream edge, with a swoosh either side
+        const w = W * 0.34, cx = x + W / 2;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 8)} L${f(cx + w / 2)} ${f(y + 2)} L${f(cx + w / 2)} ${f(y + H + 2)} L${f(cx - w / 2)} ${f(y + H + 8)}Z" fill="#D9C9A3"/>`;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 4)} L${f(cx + w / 2 - 6)} ${f(y)} L${f(cx + w / 2 - 6)} ${f(y + H)} L${f(cx - w / 2)} ${f(y + H + 4)}Z" fill="${CREAM}"/>`;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 4)} L${f(cx - w / 2 + 9)} ${f(y + 3.4)} L${f(cx - w / 2 + 9)} ${f(y + H + 3.4)} L${f(cx - w / 2)} ${f(y + H + 4)}Z" fill="#1D8FA8"/>`;
+        o += `<path d="M${f(cx - W * 0.62)} ${f(y + H * 0.3)} Q${f(cx - W * 0.42)} ${f(y + H * 0.5)} ${f(cx - W * 0.62)} ${f(y + H * 0.7)} M${f(cx + W * 0.62)} ${f(y + H * 0.3)} Q${f(cx + W * 0.42)} ${f(y + H * 0.5)} ${f(cx + W * 0.62)} ${f(y + H * 0.7)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`;
+      } else o += memCardFace(x, y, W, H, MEM_ART[k], k === "frog");
+    }),
+  );
+  // sparkles by the found pair
+  const star4 = (x, y, s) => `<path d="M${x} ${y - s} L${f(x + s * 0.28)} ${f(y - s * 0.28)} L${x + s} ${y} L${f(x + s * 0.28)} ${f(y + s * 0.28)} L${x} ${y + s} L${f(x - s * 0.28)} ${f(y + s * 0.28)} L${x - s} ${y} L${f(x - s * 0.28)} ${f(y - s * 0.28)}Z" fill="${LIME}"/>`;
+  o += star4(156, 20, 10) + star4(370, 228, 9) + star4(52, 262, 8);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2073,6 +2137,7 @@ const COVERS = {
   yatzy,
   dotsandboxes,
   cribbage,
+  memory,
 };
 
 const q = new URLSearchParams(location.search);

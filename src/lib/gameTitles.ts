@@ -8,6 +8,32 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  memory: {
+    en: {
+      title: "Memory Match Game: Play Free Online",
+      description: "Play Memory Match free online: flip two cards and find the pairs. Boards of 6 to 18 pairs, a daily board, Hops at three levels, friends and online.",
+    },
+    es: {
+      title: "Juego de memoria: encuentra las parejas gratis",
+      description: "Juega al juego de memoria gratis: gira dos cartas y encuentra las parejas. De 6 a 18 parejas, reto diario, contra Hops, con amigos y online.",
+    },
+    pt: {
+      title: "Jogo da Memória: jogue grátis online",
+      description: "Jogo da memória grátis online: vire duas cartas e ache os pares. Tabuleiros de 6 a 18 pares, desafio diário, contra o Hops, com amigos e online.",
+    },
+    tr: {
+      title: "Hafıza Oyunu: kart eşleştirme, ücretsiz",
+      description: "Hafıza oyunu oyna: iki kart çevir, çiftleri bul. 6 ila 18 çiftlik tahtalar, günlük tahta, Hops'a karşı üç seviye, arkadaşlarla ve çevrimiçi.",
+    },
+    fr: {
+      title: "Jeu de mémoire gratuit : trouvez les paires",
+      description: "Jouez au jeu de mémoire gratuitement : retournez deux cartes et trouvez les paires. De 6 à 18 paires, défi du jour, contre Hops, entre amis et en ligne.",
+    },
+    de: {
+      title: "Paare finden: Gedächtnisspiel kostenlos",
+      description: "Paare finden kostenlos online: Dreh zwei Karten um und finde die Paare. 6 bis 18 Paare, Tagesrätsel, gegen Hops in drei Stufen, mit Freunden und online.",
+    },
+  },
   hangman: {
     en: {
       title: "Hangman Game: Play Free Online",
