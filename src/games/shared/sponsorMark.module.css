@@ -1,0 +1,66 @@
+/* ---- Sponsor: "Presented by" chip in the game's top bar ---- */
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  max-width: 100%;
+  padding: 0 10px;
+  box-sizing: border-box;
+  border-radius: 9px;
+  background: #183340;
+  color: #e9efec;
+  font: 600 12px var(--font-sans);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* phones: a 44px tall tap area around the 32px chip */
+a.chip::before {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+a.chip:hover {
+  background: #1f3e4b;
+}
+a.chip:focus-visible {
+  outline: 2px solid #c8f53b;
+  outline-offset: 2px;
+}
+.chipText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chipLogo {
+  display: block;
+  flex: none;
+  height: auto;
+  width: auto;
+  max-height: 18px;
+  max-width: 96px;
+  object-fit: contain;
+}
+
+/* ---- Sponsor: line and "Visit" link on the end card ---- */
+.endLine {
+  max-width: 100%;
+  font: 500 13px var(--font-sans);
+  color: #e9efec;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.endVisit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font: 600 13px var(--font-sans);
+  color: #e9efec;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.endVisit:hover {
+  color: #ffffff;
+}

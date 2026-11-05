@@ -2,9 +2,6 @@ import type { Locale } from "@/lib/i18n";
 
 export type WsStrings = {
   help: string;
-  coachTitle: string;
-  coach: string[];
-  ok: string;
   undo: string;
   undoLeft: string;
   extra: string;
@@ -57,13 +54,6 @@ const cap = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 /** Colour order matters: small levels use the first few, so these are the easiest to tell apart. */
 const en: WsStrings = {
   help: "Tap a jar, then tap another to pour. Water only goes onto the same colour or into an empty jar. Fill every jar with one colour to win.",
-  coachTitle: "How to play Water Sort",
-  coach: [
-    "Tap a jar to pick it up, then tap another jar to pour into it.",
-    "Water can only go onto the same colour, or into an empty jar, and each jar holds 4 layers.",
-    "Sort the pond: every jar full of one colour (or empty). Stuck? Undo, add a jar, or tap Teach me.",
-  ],
-  ok: "Let's pour!",
   undo: "Undo",
   undoLeft: "Undos left",
   extra: "+ Jar",
@@ -159,13 +149,6 @@ const esC = [
 ];
 const es: WsStrings = {
   help: "Toca un frasco y luego otro para verter. El agua solo cae sobre el mismo color o en un frasco vacío. Llena cada frasco de un solo color para ganar.",
-  coachTitle: "Cómo jugar a ordenar colores",
-  coach: [
-    "Toca un frasco para levantarlo y luego toca otro para verter en él.",
-    "El agua solo puede caer sobre el mismo color o en un frasco vacío, y cada frasco tiene 4 capas.",
-    "Ordena el estanque: cada frasco lleno de un color (o vacío). ¿Atascado? Deshaz, añade un frasco o toca Enséñame.",
-  ],
-  ok: "¡A verter!",
   undo: "Deshacer",
   undoLeft: "Deshacer restantes",
   extra: "+ Frasco",
@@ -252,13 +235,6 @@ const ptC = [
 ];
 const pt: WsStrings = {
   help: "Toque em um pote e depois em outro para despejar. A água só cai sobre a mesma cor ou em um pote vazio. Encha cada pote com uma só cor para vencer.",
-  coachTitle: "Como jogar Water Sort",
-  coach: [
-    "Toque em um pote para pegá-lo e depois toque em outro para despejar nele.",
-    "A água só cai sobre a mesma cor ou em um pote vazio, e cada pote tem 4 camadas.",
-    "Organize a lagoa: cada pote cheio de uma cor (ou vazio). Travou? Desfaça, adicione um pote ou toque em Me ensina.",
-  ],
-  ok: "Bora despejar!",
   undo: "Desfazer",
   undoLeft: "Desfazer restantes",
   extra: "+ Pote",
@@ -341,13 +317,6 @@ const trC = [
 ];
 const tr: WsStrings = {
   help: "Bir kavanoza dokun, sonra dökmek için başka birine dokun. Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür. Kazanmak için her kavanozu tek renkle doldur.",
-  coachTitle: "Su Sıralama nasıl oynanır",
-  coach: [
-    "Bir kavanozu almak için ona dokun, sonra içine dökmek için başka bir kavanoza dokun.",
-    "Su yalnızca aynı rengin üstüne ya da boş bir kavanoza dökülür ve her kavanoz 4 katman alır.",
-    "Göleti sırala: her kavanoz tek renkle dolu (ya da boş). Takıldın mı? Geri al, kavanoz ekle ya da Öğret'e dokun.",
-  ],
-  ok: "Dökelim!",
   undo: "Geri al",
   undoLeft: "Kalan geri alma",
   extra: "+ Kavanoz",
@@ -432,13 +401,6 @@ const frThe = (c: number) =>
   /^[aeiouy]/.test(frC[c]) ? `l'${frC[c]}` : `le ${frC[c]}`;
 const fr: WsStrings = {
   help: "Touchez un bocal, puis un autre pour verser. L'eau ne va que sur la même couleur ou dans un bocal vide. Remplissez chaque bocal d'une seule couleur pour gagner.",
-  coachTitle: "Comment jouer à Water Sort",
-  coach: [
-    "Touchez un bocal pour le prendre, puis touchez un autre bocal pour verser dedans.",
-    "L'eau ne va que sur la même couleur ou dans un bocal vide, et chaque bocal contient 4 couches.",
-    "Triez la mare : chaque bocal plein d'une seule couleur (ou vide). Bloqué ? Annulez, ajoutez un bocal ou touchez Apprends-moi.",
-  ],
-  ok: "On verse !",
   undo: "Annuler",
   undoLeft: "Annulations restantes",
   extra: "+ Bocal",
@@ -522,13 +484,6 @@ const deC = [
 ];
 const de: WsStrings = {
   help: "Tipp ein Glas an, dann ein anderes, um umzugießen. Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas. Füll jedes Glas mit nur einer Farbe, um zu gewinnen.",
-  coachTitle: "So spielst du Water Sort",
-  coach: [
-    "Tipp ein Glas an, um es hochzunehmen, dann tipp ein anderes Glas an, um hineinzugießen.",
-    "Wasser passt nur auf dieselbe Farbe oder in ein leeres Glas, und jedes Glas fasst 4 Schichten.",
-    "Sortier den Teich: Jedes Glas voll mit einer Farbe (oder leer). Festgefahren? Zurück, Glas dazu oder Zeig's mir antippen.",
-  ],
-  ok: "Los geht's!",
   undo: "Zurück",
   undoLeft: "Übrige Züge zurück",
   extra: "+ Glas",

@@ -1,0 +1,871 @@
+/**
+ * The calm backdrops behind the boards, drawn in code (no pictures): a soft gradient in the game's own colours with
+ * light from above, plus one quiet motif that belongs to that game, very faint and kept to the edges.
+ * Every game has its own entry (looked up by game id); the older shared scene ids are kept as fallbacks so a new
+ * game that only passes `scene="..."` still gets a fitting backdrop. Used by `SceneBackdrop` (DOM) and by
+ * `paintScene` / `sceneCanvas` for games that draw their field on a canvas.
+ */
+
+/** One stroke or shape of a motif, in a 100×100 box, drawn in the scene's ink. */
+export type Prim = {
+  /** SVG path data. */
+  d?: string;
+  /** A single glyph (ghost letters, digits), centred on x/y. */
+  t?: string;
+  x?: number;
+  y?: number;
+  /** Font size of `t`, in box units. */
+  fs?: number;
+  /** Filled instead of stroked. */
+  f?: boolean;
+  /** Stroke width in box units (default 1.4). */
+  w?: number;
+  /** Opacity of this part, relative to the mark (default 1). */
+  o?: number;
+  /** Dash pattern, e.g. "3 5". */
+  dash?: string;
+};
+
+/**
+ * A motif placed on the backdrop: art, x/y, size in px (desktop), rotation, opacity. x/y work like
+ * background-position: 0 puts the motif flush with the left/top edge, 100 flush with the right/bottom, 50 centres it.
+ */
+export type Mark = [art: string, x: number, y: number, size: number, rot?: number, alpha?: number];
+
+/** Soft glow: centre x/y in %, radius in px (desktop), colour, and an optional height/width ratio (an oval). */
+export type Blob = [x: number, y: number, r: number, color: string, oval?: number];
+
+/** Fine surface textures (CSS only on the page; canvases skip them). */
+export type Tex = "weave" | "grain" | "mow" | "dots" | "grid" | "ruled" | "lattice";
+
+export type Scene = {
+  /** Base gradient: top, middle, bottom (lighter at the top: light from above). */
+  c: [string, string, string];
+  /** Colour of the motif (default a soft white). */
+  ink?: string;
+  /** Opacity of the motif (default 0.06). */
+  a?: number;
+  blobs?: Blob[];
+  tex?: Tex;
+  /** A frame around the table: colour and width in px (desktop). */
+  rim?: [string, number];
+  /** Stitching just inside the rim (leather dice trays). */
+  stitch?: boolean;
+  /** A darker strip along the bottom (a shelf, a chalk tray): colour and height in px (desktop). */
+  strip?: [string, number];
+  marks?: Mark[];
+};
+
+/* ---------- path helpers (100×100 box) ---------- */
+const n = (v: number) => Math.round(v * 100) / 100;
+const ell = (x: number, y: number, rx: number, ry: number) =>
+  `M${n(x - rx)} ${n(y)}a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0Z`;
+const cir = (x: number, y: number, r: number) => ell(x, y, r, r);
+const rr = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${n(x + r)} ${n(y)}H${n(x + w - r)}Q${n(x + w)} ${n(y)} ${n(x + w)} ${n(y + r)}V${n(y + h - r)}Q${n(x + w)} ${n(
+    y + h,
+  )} ${n(x + w - r)} ${n(y + h)}H${n(x + r)}Q${n(x)} ${n(y + h)} ${n(x)} ${n(y + h - r)}V${n(y + r)}Q${n(x)} ${n(
+    y,
+  )} ${n(x + r)} ${n(y)}Z`;
+
+/** A corner spider web: threads from the top-left corner and sagging rings between them. */
+function web(): Prim[] {
+  const angles = [6, 24, 42, 60, 78].map((a) => (a * Math.PI) / 180);
+  const out: Prim[] = [{ d: angles.map((a) => `M0 0L${n(Math.cos(a) * 110)} ${n(Math.sin(a) * 110)}`).join("") }];
+  for (const r of [26, 46, 68, 92]) {
+    let d = "";
+    angles.forEach((a, i) => {
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) d += `M${n(x)} ${n(y)}`;
+      else {
+        const m = (a + angles[i - 1]) / 2;
+        d += `Q${n(Math.cos(m) * r * 0.9)} ${n(Math.sin(m) * r * 0.9)} ${n(x)} ${n(y)}`;
+      }
+    });
+    out.push({ d, w: 1.1 });
+  }
+  return out;
+}
+
+/** A small pyramid of card outlines (rows of 1–4). */
+function cardPyramid(): Prim[] {
+  let d = "";
+  for (let row = 0; row < 4; row++)
+    for (let i = 0; i <= row; i++) d += rr(50 - row * 10 + i * 20 - 8, 8 + row * 21, 16, 22, 2.5);
+  return [{ d, w: 1.2 }];
+}
+
+function dots(pts: [number, number][], r: number): Prim {
+  return { d: pts.map(([x, y]) => cir(x, y, r)).join(""), f: true };
+}
+
+/** Small squares on a grid (tetrominoes, pixel art). */
+function cells(pts: [number, number][], size: number, fill = false): Prim {
+  return { d: pts.map(([x, y]) => rr(x * size, y * size, size - 2, size - 2, 1.5)).join(""), f: fill, w: 1.2 };
+}
+
+/* ---------- the motifs ---------- */
+export const ART: Record<string, Prim[]> = {
+  rings: [{ d: ell(50, 50, 46, 17), w: 1.2 }, { d: ell(50, 50, 31, 11.5), w: 1.2, o: 0.8 }, { d: ell(50, 50, 16, 6), w: 1.2, o: 0.6 }],
+  reeds: [
+    { d: "M28 102C29 78 27 54 22 26M40 102C40 80 43 60 50 36M52 102C51 86 48 70 41 56M64 102C65 88 69 74 78 60M72 102C72 92 74 84 80 76", w: 1.6 },
+    { d: ell(22.6, 30, 2.4, 8) + ell(49, 40, 2.4, 8), f: true },
+  ],
+  heart: [{ d: "M50 82C20 60 12 42 22 30C31 20 44 24 50 36C56 24 69 20 78 30C88 42 80 60 50 82Z", w: 1.6 }],
+  spade: [{ d: "M50 14C30 36 16 48 22 62C27 72 40 72 48 64L44 84H56L52 64C60 72 73 72 78 62C84 48 70 36 50 14Z", w: 1.6 }],
+  club: [{ d: cir(50, 32, 13) + cir(34, 55, 13) + cir(66, 55, 13) + "M47 60L43 84H57L53 60", w: 1.6 }],
+  diamond: [{ d: "M50 14L76 50L50 86L24 50Z", w: 1.6 }],
+  web: web(),
+  cells: [{ d: rr(14, 14, 32, 32, 4) + rr(54, 14, 32, 32, 4) + rr(14, 54, 32, 32, 4) + rr(54, 54, 32, 32, 4), w: 1.3 }],
+  pyramid: cardPyramid(),
+  peaks: [
+    { d: "M0 70L18 44L30 58L48 22L64 50L76 36L100 66", w: 1.4 },
+    { d: "M0 88L22 66L40 80L60 58L80 76L100 62", w: 1.2, o: 0.6 },
+  ],
+  flag: [{ d: "M48 88V18M48 18L74 27L48 36", w: 1.6 }, { d: ell(48, 88, 16, 4.5), w: 1.3 }],
+  star8: [{ d: "M22 22H78V78H22Z" + "M50 10L90 50L50 90L10 50Z" + cir(50, 50, 12), w: 1.3 }],
+  pegs: [
+    dots(Array.from({ length: 10 }, (_, i) => [5 + i * 10, 40] as [number, number]), 1.8),
+    dots(Array.from({ length: 10 }, (_, i) => [5 + i * 10, 52] as [number, number]), 1.8),
+  ],
+  memory: [{ d: rr(16, 14, 38, 52, 5), w: 1.4 }, { d: rr(44, 34, 38, 52, 5), w: 1.4, o: 0.75 }],
+  pips5: [{ d: rr(14, 14, 72, 72, 12), w: 1.5 }, dots([[32, 32], [68, 32], [50, 50], [32, 68], [68, 68]], 6)],
+  pips3: [{ d: rr(14, 14, 72, 72, 12), w: 1.5 }, dots([[32, 32], [50, 50], [68, 68]], 6)],
+  bamboo: [
+    { d: "M10 104V-4M22 104V-4", w: 1.3 },
+    { d: "M8 22Q16 26 24 22M8 50Q16 54 24 50M8 78Q16 82 24 78", w: 1.3 },
+    { d: "M23 34C36 24 52 22 68 26C54 34 38 37 23 34Z" + "M23 64C34 58 46 58 56 62C45 67 33 68 23 64Z", w: 1.2 },
+  ],
+  domino: [
+    { d: rr(28, 6, 44, 88, 7) + "M32 50H68", w: 1.4 },
+    dots([[39, 18], [50, 28], [61, 38], [39, 62], [61, 62], [39, 82], [61, 82]], 3.6),
+  ],
+  rack: [
+    { d: rr(4, 66, 92, 16, 3), w: 1.4 },
+    { d: rr(9, 40, 14, 22, 2) + rr(26, 40, 14, 22, 2) + rr(43, 40, 14, 22, 2) + rr(60, 40, 14, 22, 2) + rr(77, 40, 14, 22, 2), w: 1.2 },
+    dots([[16, 47], [33, 47], [50, 47], [67, 47], [84, 47]], 2.2),
+  ],
+  points: [
+    {
+      d: [0, 1, 2, 3, 4, 5].map((i) => `M${i * 17} 100L${i * 17 + 8} 30L${i * 17 + 16} 100`).join(""),
+      w: 1.3,
+    },
+  ],
+  holes: [{ d: [0, 1, 2, 3, 4].map((i) => cir(50, 10 + i * 20, 7.5)).join(""), w: 1.4 }],
+  xo: [{ d: "M14 16Q28 28 42 44M41 15Q29 30 15 43", w: 2 }, { d: cir(68, 68, 15), w: 2 }],
+  box: [
+    dots([[20, 20], [50, 20], [80, 20], [20, 50], [50, 50], [80, 50], [20, 80], [50, 80], [80, 80]], 2.6),
+    { d: "M20 20H50V50H20ZM50 50H80V80", w: 1.5 },
+    { d: "M22 22H48V48H22Z", f: true, o: 0.35 },
+  ],
+  star6: [{ d: "M50 6L88 72H12Z" + "M50 94L12 28H88Z", w: 1.3 }, dots([[50, 50]], 3)],
+  discs: [{ d: cir(30, 40, 14), w: 1.5 }, { d: cir(60, 62, 14), f: true, o: 0.7 }, { d: cir(76, 28, 11), w: 1.5 }],
+  bowl: [
+    { d: ell(50, 56, 40, 24), w: 1.4 },
+    { d: ell(38, 54, 5, 3.6) + ell(50, 60, 5, 3.6) + ell(60, 50, 5, 3.6) + ell(46, 46, 5, 3.6), f: true, o: 0.8 },
+  ],
+  sonar: [
+    { d: "M0 70A30 30 0 0 1 30 100M0 45A55 55 0 0 1 55 100M0 20A80 80 0 0 1 80 100", w: 1.3 },
+    { d: "M0 100L66 34", w: 1, o: 0.7 },
+    dots([[40, 70], [58, 44]], 2.2),
+  ],
+  grid3: [
+    { d: "M10 10H90V90H10ZM36.7 10V90M63.3 10V90M10 36.7H90M10 63.3H90", w: 1.3 },
+    { t: "5", x: 23.3, y: 24, fs: 16 },
+    { t: "3", x: 50, y: 50, fs: 16 },
+    { t: "8", x: 76.7, y: 77, fs: 16 },
+  ],
+  pixels: [
+    cells([[1, 4], [2, 3], [2, 4], [3, 2], [3, 3], [3, 4], [4, 1], [4, 2], [4, 3], [4, 4], [5, 2], [5, 3], [5, 4], [6, 3], [6, 4]], 13, true),
+    { d: rr(10, 10, 84, 84, 3), w: 1, o: 0.6 },
+  ],
+  stack: [
+    { d: rr(8, 46, 36, 36, 6), w: 1.4 },
+    { d: rr(30, 18, 36, 36, 6), w: 1.4 },
+    { d: rr(56, 50, 36, 36, 6), w: 1.4 },
+    { t: "2", x: 26, y: 64, fs: 18 },
+    { t: "4", x: 48, y: 36, fs: 18 },
+    { t: "8", x: 74, y: 68, fs: 18 },
+  ],
+  tetro: [cells([[1, 1], [2, 1], [3, 1], [2, 2]], 14), cells([[3, 4], [4, 4], [4, 5], [5, 5]], 14)],
+  piece: [
+    {
+      d: "M20 30H40C38 22 42 15 50 15C58 15 62 22 60 30H80V50C88 48 94 53 94 60C94 67 88 72 80 70V90H60C62 82 57 77 50 77C43 77 38 82 40 90H20V70C28 72 33 67 33 60C33 53 28 48 20 50Z",
+      w: 1.5,
+    },
+  ],
+  xword: [
+    cells([[0, 0], [1, 0], [2, 0], [0, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [3, 2], [1, 3], [2, 3]], 22),
+    cells([[1, 1], [3, 0], [0, 3]], 22, true),
+  ],
+  venn: [{ d: cir(38, 40, 24) + cir(62, 40, 24) + cir(50, 62, 24), w: 1.3 }],
+  capsule: [
+    { d: "M22 38H78A12 12 0 0 1 78 62H22A12 12 0 0 1 22 38Z", w: 1.5 },
+    { t: "S", x: 30, y: 51, fs: 15 },
+    { t: "E", x: 50, y: 51, fs: 15 },
+    { t: "A", x: 70, y: 51, fs: 15 },
+  ],
+  tiles: [
+    { d: rr(6, 34, 26, 26, 4) + rr(37, 28, 26, 26, 4) + rr(68, 38, 26, 26, 4), w: 1.4 },
+    { t: "A", x: 19, y: 48, fs: 16 },
+    { t: "R", x: 50, y: 42, fs: 16 },
+    { t: "T", x: 81, y: 52, fs: 16 },
+  ],
+  row5: [
+    { d: [0, 1, 2, 3, 4].map((i) => rr(3 + i * 19.2, 41, 16, 16, 2.5)).join(""), w: 1.3 },
+    { d: rr(41.4, 41, 16, 16, 2.5), f: true, o: 0.45 },
+  ],
+  ladder: [{ d: "M32 -4V104M68 -4V104" + [8, 26, 44, 62, 80, 98].map((y) => `M32 ${y}H68`).join(""), w: 1.4 }],
+  curve: [
+    { d: "M-4 64C14 52 26 76 44 64S74 50 104 62", w: 1.5 },
+    { d: "M-4 78C16 68 28 90 48 78S78 66 104 76", w: 1.2, o: 0.6 },
+  ],
+  bubbles: [
+    { d: cir(30, 70, 14) + cir(58, 44, 9) + cir(74, 18, 6) + cir(40, 30, 4) + cir(82, 64, 11), w: 1.3 },
+    { d: "M22 64A9 9 0 0 1 28 59M53 40A6 6 0 0 1 57 37", w: 1.3, o: 0.8 },
+  ],
+  stars: [
+    dots([[8, 12], [30, 6], [52, 22], [76, 10], [92, 30], [18, 40], [64, 46], [84, 62], [10, 72], [40, 66], [58, 86], [90, 90], [28, 92]], 0.9),
+    dots([[40, 18], [70, 30], [24, 58], [76, 80]], 1.5),
+  ],
+  planet: [{ d: cir(50, 50, 17), w: 1.4 }, { d: "M14 62C10 54 40 40 66 36C92 32 94 40 84 46", w: 1.2 }],
+  bumper: [{ d: cir(50, 50, 30), w: 1.5 }, { d: cir(50, 50, 20), w: 1.2, o: 0.7 }, { d: cir(50, 50, 6), f: true }],
+  mound: [
+    { d: "M4 92Q50 38 96 92", w: 1.5 },
+    { d: "M24 92Q50 66 76 92", w: 1.2, o: 0.6 },
+    { d: "M8 100Q10 90 6 82M14 100Q15 88 19 80M86 100Q85 90 89 82M92 100Q94 88 90 80", w: 1.3 },
+  ],
+  rink: [
+    { d: "M100 20A80 80 0 0 0 20 100", w: 1.4 },
+    { d: "M100 52A48 48 0 0 0 52 100", w: 1.2, o: 0.6 },
+    dots([[74, 74]], 3),
+  ],
+  hills: [
+    { d: "M0 100C8 84 18 64 32 62C46 60 54 50 68 50C82 50 92 70 100 100Z", f: true, o: 0.7 },
+    { d: "M0 100C14 88 30 78 48 80C66 82 84 76 100 100Z", f: true },
+  ],
+  rally: [{ d: "M6 82Q50 -6 94 70", w: 1.4, dash: "3 5" }, { d: cir(94, 70, 4), f: true }],
+  wall: [
+    {
+      d:
+        "M0 18H100M0 40H100M0 62H100M0 84H100" +
+        "M20 18V40M56 18V40M92 18V40M2 40V62M38 40V62M74 40V62M20 62V84M56 62V84M92 62V84",
+      w: 1.2,
+    },
+  ],
+  yard: [{ d: "M0 62A62 62 0 0 0 62 0", w: 1.4 }, { d: "M0 40A40 40 0 0 0 40 0", w: 1.2, o: 0.6 }],
+};
+
+/** Art keys starting with "ltr:" are a single glyph: ghost letters on the chalkboard. */
+export function artFor(key: string): Prim[] {
+  if (key.startsWith("ltr:")) return [{ t: key.slice(4), x: 50, y: 52, fs: 72 }];
+  return ART[key] ?? [];
+}
+
+/* ---------- the scenes ---------- */
+const FELT_RIM = "#2a1e17";
+const corners = (art: string, size: number, alpha?: number): Mark[] => [
+  [art, 3, 4, size, -12, alpha],
+  [art, 97, 4, size, 12, alpha],
+  [art, 3, 96, size, 12, alpha],
+  [art, 97, 96, size, -12, alpha],
+];
+
+export const SCENES: Record<string, Scene> = {
+  /* --- card tables: felt, a fine weave and a wooden rim; each table its own cloth and corner sign --- */
+  solitaire: {
+    c: ["#1e5446", "#143a31", "#0e2822"],
+    tex: "weave",
+    rim: [FELT_RIM, 10],
+    a: 0.05,
+    marks: [
+      ["spade", 3, 4, 70, -14],
+      ["heart", 97, 4, 70, 14],
+      ["diamond", 3, 96, 70, 10],
+      ["club", 97, 96, 70, -10],
+    ],
+  },
+  spider: {
+    c: ["#1f4d4a", "#14332f", "#0e2523"],
+    tex: "weave",
+    rim: ["#261c16", 10],
+    a: 0.055,
+    marks: [
+      ["web", 0, 0, 230, 0],
+      ["web", 100, 100, 190, 180, 0.045],
+    ],
+  },
+  freecell: {
+    c: ["#1d4652", "#132f38", "#0d2229"],
+    tex: "weave",
+    rim: ["#241b15", 10],
+    marks: [
+      ["cells", 3, 96, 100, -8],
+      ["cells", 97, 96, 100, 8],
+    ],
+  },
+  pyramid: {
+    c: ["#2f4a33", "#1f3324", "#16251a"],
+    tex: "weave",
+    rim: ["#2b2016", 10],
+    marks: [
+      ["pyramid", 3, 97, 140, -6],
+      ["pyramid", 97, 97, 140, 6],
+    ],
+  },
+  tripeaks: {
+    c: ["#283f5a", "#1b2b40", "#131e2e"],
+    tex: "weave",
+    rim: ["#221a15", 10],
+    marks: [
+      ["peaks", 1, 100, 230, 0],
+      ["peaks", 99, 100, 230, 0, 0.045],
+    ],
+  },
+  golf: {
+    c: ["#24563a", "#173d29", "#102d1e"],
+    tex: "mow",
+    rim: [FELT_RIM, 10],
+    marks: [
+      ["flag", 3, 96, 120, -6],
+      ["flag", 97, 4, 90, 8, 0.045],
+    ],
+  },
+  hearts: {
+    c: ["#4a2433", "#331824", "#24111a"],
+    tex: "weave",
+    rim: ["#2a1a14", 10],
+    marks: corners("heart", 74, 0.055),
+  },
+  spades: {
+    c: ["#1f3352", "#15233a", "#0f192a"],
+    tex: "weave",
+    rim: ["#221a15", 10],
+    marks: corners("spade", 74, 0.055),
+  },
+  belote: {
+    c: ["#2e4436", "#1f2f25", "#16221b"],
+    tex: "lattice",
+    rim: ["#2e2018", 10],
+    marks: [
+      ["club", 3, 4, 66, -12, 0.05],
+      ["club", 97, 96, 66, 168, 0.05],
+    ],
+  },
+  batak: {
+    c: ["#1b4d3f", "#123629", "#0d271e"],
+    tex: "weave",
+    rim: ["#2a1d15", 10],
+    marks: corners("star8", 96, 0.05),
+  },
+  cribbage: {
+    c: ["#4a3626", "#33251a", "#241a12"],
+    tex: "grain",
+    rim: ["#1a120d", 8],
+    ink: "#ffe2bf",
+    a: 0.07,
+    marks: [
+      ["pegs", 4, 2, 200, 0],
+      ["pegs", 96, 98, 200, 0],
+    ],
+  },
+  memory: {
+    c: ["#283152", "#1b2139", "#141829"],
+    blobs: [[50, -10, 360, "rgba(120, 130, 220, 0.12)"]],
+    marks: [
+      ["memory", 3, 4, 110, -14],
+      ["memory", 97, 96, 110, 14],
+      ["memory", 98, 4, 80, 22, 0.04],
+    ],
+  },
+
+  /* --- dice trays: felt, a leather rim with stitching, pips in the corners --- */
+  yatzy: {
+    c: ["#1f3a52", "#152839", "#0f1d2a"],
+    tex: "weave",
+    rim: ["#3b2a1f", 10],
+    stitch: true,
+    marks: [
+      ["pips5", 4, 5, 84, -16],
+      ["pips3", 96, 95, 84, 14],
+    ],
+  },
+  farkle: {
+    c: ["#4a2a26", "#331c19", "#251412"],
+    tex: "weave",
+    rim: ["#2a1a14", 10],
+    stitch: true,
+    marks: [
+      ["pips3", 96, 5, 84, 16],
+      ["pips5", 4, 95, 84, -12],
+    ],
+  },
+
+  /* --- tiles --- */
+  mahjong: {
+    c: ["#1d4a44", "#12302c", "#0d2421"],
+    blobs: [[50, -6, 320, "rgba(255, 226, 170, 0.06)"]],
+    marks: [
+      ["bamboo", 0, 80, 260, 0, 0.055],
+      ["bamboo", 100, 20, 220, 180, 0.045],
+    ],
+  },
+  dominoes: {
+    c: ["#273443", "#1a232d", "#131a22"],
+    blobs: [[50, -8, 320, "rgba(255, 236, 200, 0.05)"]],
+    marks: [
+      ["domino", 4, 6, 100, 62],
+      ["domino", 96, 94, 100, -58],
+    ],
+  },
+  okey: {
+    c: ["#1b4250", "#122d37", "#0d2129"],
+    tex: "weave",
+    rim: ["#2a1d15", 10],
+    marks: [
+      ["rack", 3, 98, 140, 0],
+      ["rack", 97, 98, 140, 0, 0.045],
+    ],
+  },
+  backgammon: {
+    c: ["#3a2622", "#281a17", "#1c1210"],
+    tex: "weave",
+    rim: ["#17100b", 10],
+    ink: "#ffe2bf",
+    marks: [
+      ["points", 3, 0, 150, 180],
+      ["points", 97, 100, 150, 0],
+    ],
+  },
+
+  /* --- board games: the evening lake, each in its own light --- */
+  chess: {
+    c: ["#1b4152", "#10262f", "#0c1e26"],
+    marks: [
+      ["rings", 0, 4, 220, 0],
+      ["rings", 100, 96, 240, 0],
+      ["rings", 96, 3, 110, 0, 0.04],
+    ],
+  },
+  checkers: {
+    c: ["#1e4848", "#12302f", "#0d2423"],
+    marks: [
+      ["reeds", 1, 100, 190, 0],
+      ["reeds", 99, 100, 160, 0, 0.045],
+      ["rings", 98, 4, 160, 0, 0.045],
+    ],
+  },
+  reversi: {
+    c: ["#1a4636", "#112f24", "#0c231a"],
+    marks: [
+      ["discs", 3, 4, 110, 0],
+      ["discs", 97, 96, 110, 180],
+    ],
+  },
+  connect4: {
+    c: ["#1d3260", "#142344", "#0e1830"],
+    marks: [
+      ["holes", 0, 50, 300, 0, 0.05],
+      ["holes", 100, 50, 300, 0, 0.05],
+    ],
+  },
+  tictactoe: {
+    c: ["#2a3546", "#1c2533", "#151c27"],
+    tex: "grid",
+    marks: [
+      ["xo", 3, 4, 110, -8],
+      ["xo", 97, 96, 110, 172],
+    ],
+  },
+  dotsandboxes: {
+    c: ["#22344a", "#172433", "#111b26"],
+    tex: "dots",
+    marks: [
+      ["box", 3, 4, 100, 0],
+      ["box", 97, 96, 100, 90],
+    ],
+  },
+  ludo: {
+    c: ["#2a3050", "#1c2038", "#151829"],
+    blobs: [
+      [0, 0, 170, "rgba(229, 90, 90, 0.1)"],
+      [100, 0, 170, "rgba(90, 190, 120, 0.085)"],
+      [100, 100, 170, "rgba(240, 200, 90, 0.085)"],
+      [0, 100, 170, "rgba(90, 145, 235, 0.1)"],
+    ],
+    marks: [
+      ["yard", 0, 0, 170, 0],
+      ["yard", 100, 0, 170, 90],
+      ["yard", 100, 100, 170, 180],
+      ["yard", 0, 100, 170, 270],
+    ],
+  },
+  chinesecheckers: {
+    c: ["#232a50", "#181d38", "#11152a"],
+    marks: [
+      ["star6", 3, 4, 110, 0],
+      ["star6", 97, 96, 110, 30],
+      ["stars", 100, 0, 180, 0, 0.08],
+      ["stars", 0, 100, 180, 90, 0.08],
+    ],
+  },
+  mancala: {
+    c: ["#3d2e26", "#2a201a", "#1e1713"],
+    tex: "grain",
+    ink: "#ffe2bf",
+    marks: [
+      ["bowl", 3, 4, 120, -8],
+      ["bowl", 97, 96, 120, 8],
+    ],
+  },
+  battleship: {
+    c: ["#14304a", "#0c2033", "#08172a"],
+    tex: "grid",
+    marks: [
+      ["sonar", 0, 100, 300, 0, 0.06],
+      ["sonar", 100, 0, 220, 180, 0.05],
+    ],
+  },
+
+  /* --- puzzles --- */
+  sudoku: {
+    c: ["#243849", "#182733", "#121d27"],
+    marks: [
+      ["grid3", 3, 4, 110, -8],
+      ["grid3", 97, 96, 110, 8],
+    ],
+  },
+  nonograms: {
+    c: ["#2c3340", "#1e232d", "#161a22"],
+    tex: "grid",
+    marks: [
+      ["pixels", 3, 96, 110, 0],
+      ["pixels", 97, 4, 90, 0, 0.045],
+    ],
+  },
+  minesweeper: {
+    c: ["#1f4038", "#142b25", "#0e201b"],
+    marks: [
+      ["reeds", 0, 100, 200, 0],
+      ["reeds", 100, 100, 170, 0, 0.045],
+      ["rings", 98, 4, 170, 0, 0.045],
+    ],
+  },
+  "2048": {
+    c: ["#3a3226", "#29231b", "#1e1913"],
+    ink: "#ffe9c8",
+    marks: [
+      ["stack", 3, 4, 110, -6],
+      ["stack", 97, 96, 110, 6],
+    ],
+  },
+  blockpuzzle: {
+    c: ["#1f3d4a", "#152a33", "#0f1f26"],
+    marks: [
+      ["tetro", 3, 4, 120, 0],
+      ["tetro", 97, 96, 120, 90],
+    ],
+  },
+  jigsaw: {
+    c: ["#2b3346", "#1d2331", "#151a25"],
+    blobs: [[50, -8, 340, "rgba(255, 220, 160, 0.07)"]],
+    marks: [
+      ["piece", 3, 4, 110, -14],
+      ["piece", 97, 96, 110, 18],
+      ["piece", 98, 4, 70, 40, 0.04],
+    ],
+  },
+  watersort: {
+    c: ["#152043", "#111a33", "#0d1428"],
+    blobs: [
+      [20, 8, 320, "rgba(42, 58, 116, 0.55)"],
+      [82, 30, 300, "rgba(28, 53, 97, 0.6)"],
+      [6, 22, 46, "rgba(255, 196, 120, 0.2)"],
+      [94, 16, 38, "rgba(255, 150, 190, 0.17)"],
+      [92, 62, 52, "rgba(110, 220, 210, 0.15)"],
+      [8, 70, 40, "rgba(255, 150, 190, 0.15)"],
+      [60, 4, 30, "rgba(255, 196, 120, 0.16)"],
+    ],
+    strip: ["#0a1022", 34],
+  },
+  crossword: {
+    c: ["#1f2a44", "#151d31", "#0f1524"],
+    marks: [
+      ["xword", 3, 4, 110, -8],
+      ["xword", 97, 96, 110, 8],
+    ],
+  },
+  groups: {
+    c: ["#2d2546", "#1f1931", "#161224"],
+    marks: [
+      ["venn", 3, 4, 120, 0],
+      ["venn", 97, 96, 120, 180],
+    ],
+  },
+  wordsearch: {
+    c: ["#463b2c", "#342b20", "#272017"],
+    tex: "ruled",
+    ink: "#fff1d6",
+    marks: [
+      ["capsule", 3, 4, 140, -18],
+      ["capsule", 97, 96, 140, 22],
+    ],
+  },
+  // the game draws its own chalkboard: behind it a quiet classroom wall, chalk dust and ghost letters, no second frame
+  hangman: {
+    c: ["#22383a", "#192b2c", "#132122"],
+    ink: "#e8f0e8",
+    a: 0.05,
+    blobs: [
+      [16, 44, 150, "rgba(255, 255, 255, 0.035)", 0.32],
+      [84, 58, 170, "rgba(255, 255, 255, 0.03)", 0.3],
+      [70, 14, 120, "rgba(255, 255, 255, 0.025)", 0.35],
+    ],
+    marks: [
+      ["ltr:A", 4, 6, 90, -12],
+      ["ltr:g", 96, 10, 80, 10],
+      ["ltr:R", 3, 88, 80, 8],
+      ["ltr:e", 97, 86, 90, -6],
+    ],
+  },
+  scramble: {
+    c: ["#2c4038", "#1e2d27", "#16221d"],
+    ink: "#fff1d6",
+    marks: [
+      ["tiles", 3, 4, 120, -10],
+      ["tiles", 97, 96, 120, 10],
+    ],
+  },
+  wordguess: {
+    c: ["#22303c", "#17212a", "#11191f"],
+    marks: [
+      ["row5", 3, 4, 150, -6],
+      ["row5", 97, 96, 150, 6],
+    ],
+  },
+  wordladder: {
+    c: ["#1d3d4a", "#132a33", "#0e1f26"],
+    marks: [
+      ["ladder", 0, 20, 220, 0, 0.05],
+      ["ladder", 100, 80, 220, 0, 0.05],
+    ],
+  },
+
+  /* --- arcade --- */
+  snake: {
+    c: ["#1b3f33", "#122b23", "#0d201a"],
+    marks: [
+      ["curve", 0, 3, 200, 0],
+      ["curve", 100, 97, 200, 180],
+    ],
+  },
+  bubbleshooter: {
+    c: ["#1a3150", "#122238", "#0d1a2b"],
+    marks: [
+      ["bubbles", 3, 98, 140, 0],
+      ["bubbles", 97, 2, 120, 180, 0.045],
+    ],
+  },
+  brickbreaker: {
+    c: ["#2a2f3d", "#1d212b", "#161920"],
+    marks: [
+      ["wall", 0, 0, 170, 0],
+      ["wall", 100, 100, 170, 0, 0.045],
+    ],
+  },
+  spacerocks: {
+    c: ["#141a33", "#0e1226", "#0a0d1c"],
+    a: 0.09,
+    marks: [
+      ["stars", 2, 3, 220, 0],
+      ["stars", 98, 97, 220, 90],
+      ["stars", 98, 3, 180, 45, 0.07],
+      ["stars", 2, 97, 180, 135, 0.07],
+      ["planet", 97, 94, 120, -14, 0.06],
+    ],
+  },
+  minigolf: {
+    c: ["#1f4a36", "#153325", "#0f261b"],
+    tex: "mow",
+    marks: [
+      ["flag", 3, 96, 120, -6],
+      ["flag", 97, 4, 90, 6, 0.045],
+    ],
+  },
+  pinball: {
+    c: ["#251f44", "#1a1631", "#131024"],
+    blobs: [[50, -8, 300, "rgba(150, 120, 255, 0.1)"]],
+    marks: [
+      ["bumper", 3, 4, 110, 0],
+      ["bumper", 97, 96, 110, 0],
+      ["bumper", 98, 12, 60, 0, 0.04],
+    ],
+  },
+  whackamole: {
+    c: ["#2f3a26", "#20281a", "#181e13"],
+    marks: [
+      ["mound", 2, 100, 150, 0],
+      ["mound", 98, 100, 150, 0, 0.045],
+    ],
+  },
+  airhockey: {
+    c: ["#1f3a4f", "#142838", "#0e1e2a"],
+    marks: [
+      ["rink", 0, 0, 220, 0],
+      ["rink", 100, 100, 220, 180],
+    ],
+  },
+  dinorun: {
+    c: ["#3b2f45", "#2a2236", "#1d1826"],
+    a: 0.07,
+    marks: [
+      ["hills", 0, 100, 240, 0, 0.06],
+      ["hills", 100, 100, 200, 0, 0.045],
+      ["stars", 50, 0, 260, 0, 0.08],
+    ],
+  },
+  pingpong: {
+    c: ["#1d3a5c", "#132840", "#0e1d2f"],
+    blobs: [
+      [20, -4, 220, "rgba(200, 225, 255, 0.08)"],
+      [80, -4, 220, "rgba(200, 225, 255, 0.08)"],
+    ],
+    marks: [
+      ["rally", 3, 96, 140, 0],
+      ["rally", 97, 4, 120, 180, 0.045],
+    ],
+  },
+
+  /* --- fields drawn on a canvas (the board itself, so no motif behind the play) --- */
+  "snake-field": { c: ["#215663", "#184550", "#123842"] },
+  "bubbleshooter-field": { c: ["#1f4762", "#183a52", "#122d42"] },
+  "minigolf-water": {
+    c: ["#2b6f7d", "#215a68", "#1a4a57"],
+    marks: [
+      ["rings", 4, 6, 200, 0, 0.07],
+      ["rings", 96, 94, 220, 0, 0.07],
+      ["rings", 96, 6, 120, 0, 0.05],
+    ],
+  },
+
+  /* --- a plain evening lake for anything else --- */
+  lake: {
+    c: ["#1b4152", "#10262f", "#0c1e26"],
+    marks: [
+      ["rings", 0, 4, 200, 0],
+      ["rings", 100, 96, 220, 0],
+    ],
+  },
+};
+
+/** Older shared scene ids that aren't a game of their own. */
+const ALIAS: Record<string, string> = { "snake-water": "lake", g2048: "2048" };
+
+/** Which scene a game gets: its own when it has one, else the one for the scene id it passed, else the lake. */
+export function sceneId(game: string | null | undefined, scene?: string): string {
+  if (game && SCENES[game]) return game;
+  const id = scene ? ALIAS[scene] ?? scene : "lake";
+  return SCENES[id] ? id : "lake";
+}
+
+export const resolveScene = (game: string | null | undefined, scene?: string): Scene => SCENES[sceneId(game, scene)];
+
+/** Top and bottom colour of every scene, e.g. for the area around the stage in full screen. */
+export const SCENE_TINT: Record<string, { from: string; to: string }> = Object.fromEntries(
+  Object.entries(SCENES).map(([k, v]) => [k, { from: v.c[0], to: v.c[2] }]),
+);
+
+/* ---------- canvas ---------- */
+type Ctx = CanvasRenderingContext2D;
+
+function drawPrims(ctx: Ctx, prims: Prim[], ink: string) {
+  for (const p of prims) {
+    ctx.save();
+    ctx.globalAlpha *= p.o ?? 1;
+    if (p.t) {
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${p.fs ?? 16}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(p.t, p.x ?? 50, p.y ?? 50);
+    } else if (p.d) {
+      const path = new Path2D(p.d);
+      if (p.f) {
+        ctx.fillStyle = ink;
+        ctx.fill(path);
+      } else {
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = p.w ?? 1.4;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        if (p.dash) ctx.setLineDash(p.dash.split(/\s+/).map(Number));
+        ctx.stroke(path);
+      }
+    }
+    ctx.restore();
+  }
+}
+
+/**
+ * Paint a scene onto a canvas area of w×h (in the context's current units). `k` scales the motif sizes
+ * (1 = desktop px); `marks: false` paints only the colours, for fields the play happens on.
+ */
+export function paintScene(ctx: Ctx, w: number, h: number, id: string, opt: { k?: number; marks?: boolean } = {}) {
+  const sc = resolveScene(id, id);
+  const k = opt.k ?? 1;
+  ctx.save();
+  const base = ctx.createLinearGradient(0, 0, 0, h);
+  base.addColorStop(0, sc.c[0]);
+  base.addColorStop(0.55, sc.c[1]);
+  base.addColorStop(1, sc.c[2]);
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, w, h);
+  // light from above
+  const r0 = Math.max(w, h) * 0.75;
+  const top = ctx.createRadialGradient(w / 2, -h * 0.08, 0, w / 2, -h * 0.08, r0);
+  top.addColorStop(0, "rgba(255, 255, 255, 0.07)");
+  top.addColorStop(1, "rgba(255, 255, 255, 0)");
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, w, h);
+  for (const [x, y, r, col, oval = 1] of sc.blobs ?? []) {
+    const cx = (x / 100) * w;
+    const cy = (y / 100) * h;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, oval);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * k);
+    g.addColorStop(0, col);
+    g.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(-cx, -cy / oval, w, h / oval);
+    ctx.restore();
+  }
+  if (opt.marks !== false)
+    for (const [art, x, y, size, rot = 0, alpha] of sc.marks ?? []) {
+      ctx.save();
+      ctx.globalAlpha = alpha ?? sc.a ?? 0.06;
+      // placed like background-position, then turned about its own centre
+      const px = size * k;
+      ctx.translate((x / 100) * (w - px) + px / 2, (y / 100) * (h - px) + px / 2);
+      ctx.rotate((rot * Math.PI) / 180);
+      ctx.scale(px / 100, px / 100);
+      ctx.translate(-50, -50);
+      drawPrims(ctx, artFor(art), sc.ink ?? "#ffffff");
+      ctx.restore();
+    }
+  ctx.restore();
+}
+
+/** A ready canvas of the scene, w×h at the given pixel scale (cache it: it is meant to be drawn every frame). */
+export function sceneCanvas(id: string, w: number, h: number, scale = 1, opt: { k?: number; marks?: boolean } = {}) {
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w * scale));
+  cv.height = Math.max(1, Math.round(h * scale));
+  const ctx = cv.getContext("2d");
+  if (ctx) {
+    ctx.scale(scale, scale);
+    paintScene(ctx, w, h, id, opt);
+  }
+  return cv;
+}

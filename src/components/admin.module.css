@@ -831,3 +831,41 @@ button.tr:hover {
 .defs b {
   color: var(--ink);
 }
+
+/* sponsor look: colour fields, table preview, accent check */
+.colorRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.field .colorRow input[type="color"] {
+  width: 52px;
+  min-height: 42px;
+  padding: 4px;
+  cursor: pointer;
+}
+.field .colorRow input:not([type="color"]) {
+  width: 130px;
+  font-family: ui-monospace, monospace;
+}
+.lookPreview {
+  width: 220px;
+  max-width: 100%;
+  height: 64px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+}
+.lookWarn {
+  margin: 0;
+  font-size: 14px;
+  color: #f2b86b;
+}
+.accentSample {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}

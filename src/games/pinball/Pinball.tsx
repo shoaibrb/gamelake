@@ -1151,7 +1151,6 @@ export function Pinball({ locale }: { locale: Locale }) {
       progress={race ? Math.round((hud.score / topScore) * 100) : undefined}
       end={race ? raceEnd : end}
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
-      coach={{ id: "pinball", title: t.coachTitle, steps: t.coach }}
       lesson={race || !teachOn ? null : lesson}
       teach={!race ? { onClick: toggleTeach, on: teachOn, disabled: status === "over" } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#0b0b12" }}

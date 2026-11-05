@@ -1,6 +1,7 @@
 "use client";
 
-import { useSponsorBackdrop } from "../shared/SponsorContext";
+import { useFullFit } from "../shared/useFullFit";
+import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -146,7 +147,6 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
   const t = wsStrings[locale];
   const SAVE_KEY = variant ? `gl-ws-save-${variant}` : "gl-ws-save";
   const kids = variant === "kids";
-  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -451,6 +451,9 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     return () => clearTimeout(id);
   }, [combo, score]);
 
+  // full screen: shrink the whole game to fit when it is a little taller than the screen
+  const fullFitRef = useRef<HTMLDivElement>(null);
+  useFullFit(fullFitRef);
   if (!puzzle) return <div className={ms.root} style={{ minHeight: 480 }} />;
   const size = puzzle.size;
 
@@ -787,8 +790,9 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
     .map((w, k) => ({ w, k }))
     .sort((a, b) => a.w.word.localeCompare(b.w.word, locale));
 
+
   return (
-    <div className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`}>
+    <div ref={fullFitRef} data-gl-fit className={`${ms.root} ${s.root} ${kids ? s.kids : ""}`}>
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
           {(variant
@@ -920,14 +924,8 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
       </div>
 
       <div ref={stage} className={`${ms.stage} ${s.stage}`}>
-        <div
-          className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/wordsearch.webp)" } as CSSProperties}
-          aria-hidden="true"
-        >
-          <span className={ms.caustics} />
-          <span className={ms.caustics2} />
-          <span className={ms.waves} />
+        <div className={ms.water} aria-hidden="true">
+          <SceneBackdrop scene="wordsearch" />
         </div>
         <div className={ms.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />

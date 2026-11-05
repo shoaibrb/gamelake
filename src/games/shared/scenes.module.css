@@ -1,0 +1,107 @@
+/* Calm backdrops behind the boards (SceneBackdrop): gradients, a fine texture and faint motifs at the edges. */
+
+.root {
+  /* --k scales the motifs and glows (1 = desktop), --kr the rim */
+  --k: 1;
+  --kr: 1;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--scene-radius, 23px);
+  pointer-events: none;
+  contain: strict;
+}
+@media (max-width: 640px) {
+  .root {
+    --k: 0.62;
+    --kr: 0.5;
+  }
+}
+
+.mark {
+  position: absolute;
+  width: calc(var(--s) * var(--k));
+  height: calc(var(--s) * var(--k));
+  /* placed like background-position (0 = flush left/top, 100 = flush right/bottom), turned about its centre */
+  transform: translate(var(--tx), var(--ty)) rotate(var(--r, 0deg));
+  overflow: visible;
+}
+.glyph {
+  font-family: var(--font-display, Georgia, serif);
+  font-weight: 700;
+}
+
+/* ---------- textures ---------- */
+.tex {
+  position: absolute;
+  inset: 0;
+}
+/* the textures that would sit behind the board fade out towards the middle */
+.dots,
+.grid,
+.ruled,
+.lattice {
+  -webkit-mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, transparent 50%, #000 100%);
+  mask-image: radial-gradient(ellipse 70% 66% at 50% 50%, transparent 50%, #000 100%);
+}
+/* card felt: a fine diagonal weave */
+.weave {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 5px);
+}
+/* wood: long grain lines */
+.grain {
+  background:
+    repeating-linear-gradient(178deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 13px),
+    repeating-linear-gradient(182deg, rgba(0, 0, 0, 0.055) 0 2px, transparent 2px 31px);
+}
+/* a mown lawn: broad, barely different stripes */
+.mow {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 64px, transparent 64px 128px);
+}
+.dots {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1.3px, transparent 1.9px) 0 0 / 24px 24px;
+}
+.grid {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 26px 26px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 26px 26px;
+}
+.ruled {
+  background:
+    linear-gradient(90deg, transparent 38px, rgba(255, 170, 150, 0.08) 38px 39px, transparent 39px),
+    repeating-linear-gradient(180deg, transparent 0 27px, rgba(255, 255, 255, 0.055) 27px 28px);
+}
+.lattice {
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 30px);
+}
+
+/* ---------- frame and shelf ---------- */
+.rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 calc(var(--rw) * var(--kr)) var(--rc),
+    inset 0 0 0 calc(var(--rw) * var(--kr) + 1px) rgba(255, 255, 255, 0.06),
+    inset 0 0 26px calc(var(--rw) * var(--kr)) rgba(0, 0, 0, 0.28);
+}
+.stitch::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--rw) * var(--kr) + 5px);
+  border: 1.5px dashed rgba(255, 236, 210, 0.1);
+  border-radius: calc(var(--scene-radius, 23px) - var(--rw) * var(--kr) - 5px);
+}
+.strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--sh) * (0.5 + var(--k) / 2));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 3px), var(--sc);
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.22);
+}

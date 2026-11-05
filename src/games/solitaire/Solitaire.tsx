@@ -619,7 +619,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       lesson={lesson}
       teach={{ onClick: teach, disabled: status === "won" }}
       help={`${t.help} ${mode === "easy" || mode === "daily" ? t.draw1 : t.draw3}.`}
-      coach={{ id: "solitaire", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       below={
         <div className={sh.controls}>
           <button

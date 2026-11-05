@@ -1,6 +1,7 @@
 "use client";
 
-import { useSponsorBackdrop } from "../shared/SponsorContext";
+import { useFullFit } from "../shared/useFullFit";
+import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -138,7 +139,6 @@ const EMPTY: Grid = new Array(81).fill(0);
 
 export function Sudoku({ locale }: { locale: Locale }) {
   const t = suStrings[locale];
-  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -803,8 +803,12 @@ export function Sudoku({ locale }: { locale: Locale }) {
   const hideGrid = race && (counting || table.phase !== "live");
   const modeList: Mode[] = ["easy", "medium", "hard", "daily", ...onlineMode(table, embedded, "race", o.race).map((x) => x.id as Mode)];
 
+  // full screen: shrink the whole game to fit when it is a little taller than the screen
+  const fullFitRef = useRef<HTMLDivElement>(null);
+  useFullFit(fullFitRef);
+
   return (
-    <div className={`${ms.root} ${s.root}`}>
+    <div ref={fullFitRef} data-gl-fit className={`${ms.root} ${s.root}`}>
       {/* ---- Top: mode + stats ---- */}
       <div className={ms.top}>
         <div className={ms.seg} role="group" aria-label={t.difficulty}>
@@ -921,14 +925,8 @@ export function Sudoku({ locale }: { locale: Locale }) {
         ref={stage}
         className={`${ms.stage} ${s.stage} ${shake ? ms.shake : ""}`}
       >
-        <div
-          className={`${ms.water} ${ms.scene}`}
-          style={{ "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/sudoku.webp)" } as CSSProperties}
-          aria-hidden="true"
-        >
-          <span className={ms.caustics} />
-          <span className={ms.caustics2} />
-          <span className={ms.waves} />
+        <div className={ms.water} aria-hidden="true">
+          <SceneBackdrop scene="sudoku" />
         </div>
         <div className={ms.progress} aria-hidden="true">
           <span style={{ width: `${progress}%` }} />

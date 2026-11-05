@@ -466,7 +466,6 @@ export function G2048({ locale }: { locale: Locale }) {
           )
         ) : undefined
       }
-      coach={{ id: "2048", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={race ? null : (lesson?.text ?? null)}
       teach={!race ? { onClick: useTeach, disabled: over || !!end } : null}
       classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}

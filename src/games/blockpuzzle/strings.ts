@@ -23,9 +23,6 @@ export type BpStrings = {
   stuckBody: string;
   finish: string;
   lines: string;
-  coachTitle: string;
-  coach: string[];
-  ok: string;
   teach: {
     clear: (lines: string, many: boolean) => string;
     almost: (line: string, gaps: number) => string;
@@ -146,13 +143,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "No piece fits. You still have one undo: take back your last move and try another spot.",
     finish: "Finish game",
     lines: "Lines",
-    coachTitle: "How to play Block Puzzle",
-    coach: [
-      "Drag one of the three pieces onto the board. When all three are used, you get three new ones.",
-      "Fill a whole row, column or 3×3 box and it clears. Clear several at once, or keep clearing move after move, for big bonuses.",
-      "Pieces can't be turned. The game ends when none of your pieces fits, so keep space open for the big ones!",
-    ],
-    ok: "Let's play!",
     teach: {
       clear: (lines, many) =>
         `This fills ${lines} and clears ${many ? "them all at once for a combo bonus" : "it"}.`,
@@ -209,13 +199,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "No cabe ninguna pieza. Aún te queda un deshacer: retira tu último movimiento y prueba otro sitio.",
     finish: "Terminar partida",
     lines: "Líneas",
-    coachTitle: "Cómo jugar al rompecabezas de bloques",
-    coach: [
-      "Arrastra una de las tres piezas al tablero. Cuando uses las tres, te llegan tres nuevas.",
-      "Llena una fila, una columna o un cuadro de 3×3 entero y se borra. Borra varias a la vez, o sigue borrando jugada tras jugada, para ganar grandes bonus.",
-      "Las piezas no se pueden girar. La partida acaba cuando no cabe ninguna, ¡así que deja sitio para las grandes!",
-    ],
-    ok: "¡A jugar!",
     teach: {
       clear: (lines, many) =>
         `Esta pieza llena ${lines} y ${many ? "se borran a la vez, con bonus de combo" : "se borra"}.`,
@@ -272,13 +255,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "Nenhuma peça cabe. Você ainda tem um desfazer: volte a última jogada e tente outro lugar.",
     finish: "Terminar jogo",
     lines: "Linhas",
-    coachTitle: "Como jogar o quebra-cabeça de blocos",
-    coach: [
-      "Arraste uma das três peças para o tabuleiro. Quando usar as três, chegam três novas.",
-      "Complete uma linha, uma coluna ou um quadrado 3×3 inteiro e ele some. Limpe vários de uma vez, ou continue limpando jogada após jogada, para ganhar bônus.",
-      "As peças não giram. O jogo acaba quando nenhuma cabe, então guarde espaço para as grandes!",
-    ],
-    ok: "Bora jogar!",
     teach: {
       clear: (lines, many) =>
         `Esta peça completa ${lines} e limpa ${many ? "tudo de uma vez, com bônus de combo" : "na hora"}.`,
@@ -330,13 +306,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "Hiçbir parça sığmıyor. Hâlâ bir geri alma hakkın var: son hamleni geri al ve başka bir yer dene.",
     finish: "Oyunu bitir",
     lines: "Çizgi",
-    coachTitle: "Blok bulmaca nasıl oynanır",
-    coach: [
-      "Üç parçadan birini tahtaya sürükle. Üçünü de kullanınca üç yeni parça gelir.",
-      "Bir satırı, sütunu ya da 3×3 kutuyu tamamen doldur, temizlensin. Aynı anda birkaçını temizle ya da her hamlede temizlemeye devam et, büyük bonus kazan.",
-      "Parçalar döndürülemez. Hiçbir parça sığmayınca oyun biter, o yüzden büyük parçalara yer bırak!",
-    ],
-    ok: "Hadi oynayalım!",
     teach: {
       clear: (lines, many) =>
         `Bu parça ${lines} doldurur ve ${many ? "hepsini birden temizler, kombo bonusu kazanırsın" : "temizler"}.`,
@@ -389,13 +358,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "Aucune pièce ne rentre. Il vous reste une annulation : reprenez votre dernier coup et essayez ailleurs.",
     finish: "Terminer la partie",
     lines: "Lignes",
-    coachTitle: "Comment jouer au jeu de blocs",
-    coach: [
-      "Faites glisser une des trois pièces sur la grille. Une fois les trois posées, trois nouvelles arrivent.",
-      "Remplissez une ligne, une colonne ou un carré 3×3 en entier et il s'efface. Effacez-en plusieurs d'un coup, ou à chaque coup, pour de gros bonus.",
-      "Les pièces ne tournent pas. La partie se termine quand aucune ne rentre : gardez de la place pour les grandes !",
-    ],
-    ok: "C'est parti !",
     teach: {
       clear: (lines, many) =>
         `Cette pièce complète ${lines} et ${many ? "les efface d'un coup avec un bonus combo" : "l'efface"}.`,
@@ -452,13 +414,6 @@ export const bpStrings: Record<Locale, BpStrings> = {
       "Kein Teil passt. Du hast noch ein Zurück: Nimm deinen letzten Zug zurück und probier eine andere Stelle.",
     finish: "Spiel beenden",
     lines: "Linien",
-    coachTitle: "So spielst du Block Puzzle",
-    coach: [
-      "Zieh eins der drei Teile aufs Brett. Sind alle drei gelegt, kommen drei neue.",
-      "Füll eine ganze Reihe, Spalte oder ein 3×3-Feld, dann verschwindet es. Räum mehrere auf einmal oder Zug um Zug ab, das gibt dicke Boni.",
-      "Teile lassen sich nicht drehen. Das Spiel endet, wenn keins mehr passt, also lass Platz für die großen!",
-    ],
-    ok: "Los geht's!",
     teach: {
       clear: (lines, many) =>
         `Dieses Teil füllt ${lines}, ${many ? "und alles verschwindet auf einmal, mit Kombo-Bonus" : "und schon wird abgeräumt"}.`,
