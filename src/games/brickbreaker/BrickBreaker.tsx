@@ -11,6 +11,7 @@ import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
 import { dailyNumber, todayKey } from "../minesweeper/engine";
 import { GameShell, Stat, StarIcon, type EndCard } from "../shared/GameShell";
+import { drawHopsPeek } from "../shared/hopsDraw";
 import { chrome } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
@@ -1949,30 +1950,8 @@ function drawLog(
     }
   }
   if (st.fx.laser > 0) {
-    // laser frog: Hops' little cousin sits on the log
-    const fy = y - 3.2;
-    ctx.fillStyle = "#3E9A3A";
-    ctx.beginPath();
-    ctx.ellipse(cx, fy + 1.2, 5.4, 3.6, 0, 0, 7);
-    ctx.fill();
-    ctx.fillStyle = "#7CD64F";
-    ctx.beginPath();
-    ctx.ellipse(cx, fy, 5, 3.4, 0, 0, 7);
-    ctx.fill();
-    for (const s of [-1, 1]) {
-      ctx.fillStyle = "#7CD64F";
-      ctx.beginPath();
-      ctx.arc(cx + s * 2.8, fy - 2.6, 1.8, 0, 7);
-      ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.arc(cx + s * 2.8, fy - 2.7, 1.2, 0, 7);
-      ctx.fill();
-      ctx.fillStyle = "#0A1F2B";
-      ctx.beginPath();
-      ctx.arc(cx + s * 2.9, fy - 2.6, 0.6, 0, 7);
-      ctx.fill();
-    }
+    // laser turtle: Hops' little cousin sits on the log
+    drawHopsPeek(ctx, cx, y - 4.6, 0.17, null, { lid: 0.3 });
     // blasters at the zap points
     ctx.fillStyle = "#C8F53B";
     for (const s of [-1, 1]) {

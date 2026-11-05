@@ -12,6 +12,7 @@ import {
   type Ship,
   type State,
 } from "./engine";
+import { drawHopsTop } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 export type Look = "lake" | "classic";
@@ -362,29 +363,11 @@ function drawShipLake(
     ctx.lineTo(R * 0.82, R * 0.3);
     ctx.closePath();
     ctx.fill();
-    // Hops, seen from above, looking ahead
-    ctx.fillStyle = "#2F8F3A";
-    ctx.beginPath();
-    ctx.ellipse(-R * 0.05, R * 0.05, R * 0.5, R * 0.42, 0, 0, TAU);
-    ctx.fill();
-    ctx.fillStyle = "#8BD86A";
-    ctx.beginPath();
-    ctx.ellipse(-R * 0.08, 0, R * 0.5, R * 0.42, 0, 0, TAU);
-    ctx.fill();
-    for (const s of [-1, 1]) {
-      ctx.fillStyle = "#8BD86A";
-      ctx.beginPath();
-      ctx.arc(R * 0.3, s * R * 0.24, R * 0.2, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(R * 0.34, s * R * 0.24, R * 0.13, 0, TAU);
-      ctx.fill();
-      ctx.fillStyle = "#06151e";
-      ctx.beginPath();
-      ctx.arc(R * 0.39, s * R * 0.24, R * 0.07, 0, TAU);
-      ctx.fill();
-    }
+    // Hops, seen from above, riding his ship
+    ctx.save();
+    ctx.translate(-R * 0.12, 0);
+    drawHopsTop(ctx, R * 0.46);
+    ctx.restore();
     ctx.restore();
   });
 }

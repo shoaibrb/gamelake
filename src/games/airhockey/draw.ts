@@ -7,6 +7,7 @@
  */
 import { GOAL_W, H, MALLET_R, PUCK_R, W, type State } from "./engine";
 import { drawLogoContain } from "../shared/sponsorDraw";
+import { drawHopsKnob } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 /** Rim around the playing surface, world units. */
@@ -419,7 +420,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
       ctx.beginPath();
       ctx.arc(m.x, m.y, R + 1, 0, Math.PI * 2);
       ctx.stroke();
-      if (seat === 1 && !o.twoP) frogKnob(ctx, m.x, m.y, R * 0.42, st.puck);
+      if (seat === 1 && !o.twoP) drawHopsKnob(ctx, m.x, m.y, R * 0.42, st.puck);
       else
         flower(
           ctx,
@@ -508,49 +509,6 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
       ctx.fill();
     }
     ctx.restore();
-  }
-}
-
-function frogKnob(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  look: { x: number; y: number },
-) {
-  const g = ctx.createRadialGradient(
-    x - r * 0.3,
-    y - r * 0.3,
-    r * 0.1,
-    x,
-    y,
-    r,
-  );
-  g.addColorStop(0, "#b8f06a");
-  g.addColorStop(1, "#4fa83a");
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fill();
-  // two eyes that follow the pearl
-  const a = Math.atan2(look.y - y, look.x - x);
-  for (const side of [-1, 1]) {
-    const ex = x + side * r * 0.55;
-    const ey = y - r * 0.15;
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(ex, ey, r * 0.42, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#0a1f2b";
-    ctx.beginPath();
-    ctx.arc(
-      ex + Math.cos(a) * r * 0.16,
-      ey + Math.sin(a) * r * 0.16,
-      r * 0.2,
-      0,
-      Math.PI * 2,
-    );
-    ctx.fill();
   }
 }
 

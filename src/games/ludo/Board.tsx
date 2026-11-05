@@ -9,7 +9,7 @@ import {
   type Player,
 } from "./engine";
 
-/** Token colours by character: you (or player 1), Hops the frog, Pip the duck, Shelly the turtle. */
+/** Token colours by character: you (or player 1), Hops the turtle, Pip the duck, Shelly the snail. */
 export const COLORS = ["#FF5E7E", "#B6EE2E", "#FFC93C", "#3FB2F5"];
 const DARK = ["#B8264A", "#4E8A12", "#B9820C", "#14709F"];
 const MUTED = "#3A6C79";
@@ -224,7 +224,7 @@ export const Board = memo(function Board({ players }: { players: Player[] }) {
   );
 });
 
-/** A round toy token with a little face: a star (you), Hops' frog eyes, Pip's beak, Shelly's shell. */
+/** A round toy token with a little face: a star (you), Hops' eyes, Pip's beak, Shelly's snail spiral. */
 export const TokenArt = memo(function TokenArt({ char }: { char: number }) {
   const c = COLORS[char];
   const d = DARK[char];
@@ -273,18 +273,13 @@ export const TokenArt = memo(function TokenArt({ char }: { char: number }) {
       )}
       {char === 3 && (
         <>
-          <polygon
-            points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5"
+          <path
+            d="M0.6 0.4 A1.2 1.2 0 1 1 -0.8 -1 A2.6 2.6 0 1 1 2.6 1.6 A4.2 4.2 0 1 1 -4.6 -2.2 A5.8 5.8 0 1 1 5.6 3.4"
+            transform="scale(1.15)"
             fill="none"
             stroke="#fff"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M0 -7 V-14 M6 -3.5 L12 -7 M6 3.5 L12 7 M0 7 V13 M-6 3.5 L-12 7 M-6 -3.5 L-12 -7"
-            stroke="#fff"
-            strokeWidth="1.6"
-            opacity=".7"
+            strokeWidth="2.2"
+            strokeLinecap="round"
           />
         </>
       )}

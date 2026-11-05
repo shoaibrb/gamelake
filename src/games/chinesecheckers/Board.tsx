@@ -203,7 +203,7 @@ const STAR = (() => {
   return `M${pts.join("L")}Z`;
 })();
 
-/** Each character's symbol on its marbles: star, frog eyes, beak triangle, shell hexagon, fish diamond, wing cross. */
+/** Each character's symbol on its marbles: star, Hops' eyes, beak triangle, Shelly's snail spiral, fish diamond, wing cross. */
 function Glyph({ char }: { char: number }) {
   const fill = SYM[char];
   switch (char) {
@@ -219,7 +219,7 @@ function Glyph({ char }: { char: number }) {
     case 2:
       return <polygon points="0,-7 7.6,6 -7.6,6" fill={fill} strokeLinejoin="round" stroke={fill} strokeWidth={1.4} />;
     case 3:
-      return <polygon points="7.2,0 3.6,6.24 -3.6,6.24 -7.2,0 -3.6,-6.24 3.6,-6.24" fill={fill} />;
+      return <path d="M0.6 0.4 A1.2 1.2 0 1 1 -0.8 -1 A2.6 2.6 0 1 1 2.6 1.6 A4.2 4.2 0 1 1 -4.6 -2.2 A5.8 5.8 0 1 1 5.6 3.4" fill="none" stroke={fill} strokeWidth={2.4} strokeLinecap="round" />;
     case 4:
       return <polygon points="0,-8.4 6.6,0 0,8.4 -6.6,0" fill={fill} />;
     default:

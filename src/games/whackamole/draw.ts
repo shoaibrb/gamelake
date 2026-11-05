@@ -11,6 +11,7 @@ import {
   type Level,
   type State,
 } from "./engine";
+import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 export const WORLD = 1000;
@@ -1067,7 +1068,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.restore();
   }
 
-  // Hops' pointer: a little frog face bobbing over the hole to tap
+  // Hops' pointer: his face, peeking out of his shell, bobbing over the hole to tap
   if (tip && tip.hole !== null && holes[tip.hole]) {
     const h = holes[tip.hole];
     const bob = f.reduced ? 0 : Math.sin(now / 140) * 8;
@@ -1076,19 +1077,8 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(1.4 * h.s, 1.4 * h.s);
-    ellipse(ctx, 0, -6, 54, 50, "rgba(10,31,43,0.35)");
-    ellipse(ctx, 0, 0, 40, 32, "#6FC653");
-    ellipse(ctx, -18, -24, 14, 14, "#6FC653");
-    ellipse(ctx, 18, -24, 14, 14, "#6FC653");
-    ellipse(ctx, -18, -24, 8, 8, "#ffffff");
-    ellipse(ctx, 18, -24, 8, 8, "#ffffff");
-    ellipse(ctx, -16, -23, 4, 4, "#14303A");
-    ellipse(ctx, 16, -23, 4, 4, "#14303A");
-    ctx.strokeStyle = "#14303A";
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.arc(0, 2, 14, 0.2, Math.PI - 0.2);
-    ctx.stroke();
+    ellipse(ctx, 0, -6, 70, 56, "rgba(10,31,43,0.35)");
+    drawHopsPeek(ctx, 0, -6, 2, { x: -60, y: 90 }, { lid: 0.3 });
     // arrow down-left to the hole
     ctx.fillStyle = tip.kind === "gold" ? "#FFD23F" : "#C8F53B";
     ctx.strokeStyle = "#14303A";

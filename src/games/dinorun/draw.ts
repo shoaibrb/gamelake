@@ -14,6 +14,7 @@ import {
   type Obstacle,
   type State,
 } from "./engine";
+import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 export type Look = "lake" | "classic";
@@ -307,7 +308,7 @@ function lilyPad(
   }
 }
 
-/** Hops on a lily pad with a little flag, cheering as you pass each 100 m. */
+/** Hops on a lily pad with a little flag, cheering (slowly, he's a turtle) as you pass each 100 m. */
 function hopCheer(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -318,7 +319,7 @@ function hopCheer(
   reduced: boolean,
 ) {
   lilyPad(ctx, x, y + 6, 22, "#57B947", false);
-  const hopUp = near && !reduced ? Math.abs(Math.sin(now / 120)) * 6 : 0;
+  const hopUp = near && !reduced ? Math.abs(Math.sin(now / 260)) * 2 : 0;
   const by = y - hopUp;
   // flag
   ctx.strokeStyle = INK;
@@ -336,47 +337,8 @@ function hopCheer(
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillText(`${m}`, x + 31, by - 28.5);
-  // Hops
-  ctx.fillStyle = "#6FC653";
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 1.8;
-  ctx.beginPath();
-  ctx.ellipse(x, by - 4, 11, 9, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  for (const ex of [-5, 5]) {
-    ctx.fillStyle = "#6FC653";
-    ctx.beginPath();
-    ctx.arc(x + ex, by - 12, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    ctx.arc(x + ex, by - 12, 2.6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = INK;
-    ctx.beginPath();
-    ctx.arc(x + ex + 0.6, by - 12, 1.3, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.arc(x, by - 4, 4, 0.2, Math.PI - 0.2);
-  ctx.stroke();
-  // waving arm
-  const wave = near && !reduced ? Math.sin(now / 90) * 0.5 : 0;
-  ctx.strokeStyle = "#4E9E3A";
-  ctx.lineWidth = 3;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(x + 8, by - 3);
-  ctx.lineTo(
-    x + 13 + Math.cos(-1.1 + wave) * 2,
-    by - 8 + Math.sin(-1.1 + wave) * 6,
-  );
-  ctx.stroke();
-  ctx.lineCap = "butt";
+  // Hops, peeking out of his shell; he grins when you pass
+  drawHopsPeek(ctx, x - 1, by - 8, 0.5, null, { outline: true, happy: near });
 }
 
 function drawShoreLake(ctx: CanvasRenderingContext2D, f: Frame, night: number) {

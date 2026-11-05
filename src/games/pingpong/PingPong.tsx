@@ -21,6 +21,7 @@ import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
+import { drawHopsPeek } from "../shared/hopsDraw";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import sh from "../shared/shell.module.css";
 import {
@@ -1472,43 +1473,13 @@ function drawBall(
   ctx.stroke();
 }
 
-/** Hops' head peeking over his end of the table (drawn around 0, 0), eyes on the ball. */
+/** Hops peeking out of his shell over his end of the table (drawn around 0, 0), eyes on the ball. */
 function drawHop(
   ctx: CanvasRenderingContext2D,
   ball: { x: number; y: number } | null,
   now: number,
 ) {
-  const x = 0;
-  const y = 6 + Math.sin(now / 420) * 1.2;
-  ctx.fillStyle = "#3E9A3A";
-  ctx.beginPath();
-  ctx.ellipse(x, y + 3, 19, 13, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.fillStyle = "#5BC236";
-  ctx.beginPath();
-  ctx.ellipse(x, y, 18, 12, 0, 0, Math.PI * 2);
-  ctx.fill();
-  for (const dx of [-9, 9]) {
-    ctx.fillStyle = "#5BC236";
-    ctx.beginPath();
-    ctx.arc(x + dx, y - 7, 6.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = "#FFF";
-    ctx.beginPath();
-    ctx.arc(x + dx, y - 7, 4.6, 0, Math.PI * 2);
-    ctx.fill();
-    const ax = ball ? Math.max(-1.6, Math.min(1.6, (ball.x - x - dx) / 40)) : 0;
-    const ay = ball ? Math.max(-1.2, Math.min(1.6, (ball.y - y) / 120)) : 0;
-    ctx.fillStyle = "#14202A";
-    ctx.beginPath();
-    ctx.arc(x + dx + ax, y - 7 + ay, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.strokeStyle = "#1E5A22";
-  ctx.lineWidth = 1.4;
-  ctx.beginPath();
-  ctx.arc(x, y - 1, 6, 0.2 * Math.PI, 0.8 * Math.PI);
-  ctx.stroke();
+  drawHopsPeek(ctx, 0, 4 + Math.sin(now / 420) * 1.2, 0.85, ball);
 }
 
 function drawLesson(
