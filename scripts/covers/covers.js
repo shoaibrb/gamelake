@@ -1478,6 +1478,30 @@ function batak() {
   return o;
 }
 
+/* ---------- Pinochle: the pinochle itself (Queen of spades and Jack of diamonds) in the middle, a run in hearts laid down as meld, the bid on a lily pad ---------- */
+function pinochle() {
+  let o = sh(200, 352, 168, 15, 0.3);
+  o += `<ellipse cx="200" cy="222" rx="178" ry="116" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="116" fill="#1D7A55"/>`;
+  o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
+  // the run, laid down as meld along the front: A 10 K Q J of hearts
+  ["Jh", "Qh", "Kh", "10h", "Ah"].forEach((c, i) => {
+    o += `<g transform="rotate(${(i - 2) * 11} 252 420)">${card(228, 248, 48, 68, c, true)}</g>`;
+  });
+  // the pinochle: lime glow, the Queen of spades and the Jack of diamonds crossed
+  o += `<ellipse cx="196" cy="170" rx="96" ry="70" fill="${LIME}" opacity=".18"/>`;
+  o += sh(198, 224, 74, 9, 0.32);
+  o += `<g transform="rotate(-17 170 190)">${card(130, 104, 74, 104, "Qs", true)}</g>`;
+  o += `<g transform="rotate(15 226 190)">${card(186, 100, 74, 104, "Jd", true)}</g>`;
+  // the meld it scores, as a badge on the pair
+  const bx = 284, by = 96;
+  o += `<circle cx="${bx}" cy="${by + 5}" r="28" fill="#7A9A12"/><circle cx="${bx}" cy="${by}" r="28" fill="${LIME}"/>` + T(bx, by + 2, "40", 25, INK);
+  // the bid on a lily pad
+  const cx = 86, cy = 296;
+  o += `<ellipse cx="${cx}" cy="${cy + 5}" rx="40" ry="26" fill="#1F5A0A"/><ellipse cx="${cx}" cy="${cy}" rx="40" ry="26" fill="#9BE36B"/>`;
+  o += `<path d="M${cx - 6} ${cy - 26} L${cx + 6} ${cy - 26} L${cx} ${cy - 11}Z" fill="#1D7A55"/>` + T(cx, cy + 3, "250", 24, INK);
+  return o;
+}
+
 /* ---------- Pyramid Solitaire: a pyramid of cards on the lake, an 8 and a 5 lifting off together as a 13 ---------- */
 function pyramid() {
   const w = 50, h = 70, gx = 6, step = 34;
@@ -2121,6 +2145,7 @@ const COVERS = {
   belote,
   chinesecheckers,
   batak,
+  pinochle,
   farkle,
   okey,
   golf,

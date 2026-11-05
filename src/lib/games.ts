@@ -52,7 +52,8 @@ export type GameArt =
   | "yatzy"
   | "dotsandboxes"
   | "cribbage"
-  | "memory";
+  | "memory"
+  | "pinochle";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -89,6 +90,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "dotsandboxes",
   "cribbage",
   "memory",
+  "pinochle",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -982,6 +984,21 @@ export const games: Game[] = [
       tr: "On beş iki, on beş dört: 121'e Hops'tan önce ulaş.",
       fr: "Quinze deux, quinze quatre : filez à 121 avant Hops.",
       de: "Fünfzehn zwei, fünfzehn vier: Steck dich vor Hops auf 121.",
+    },
+  },
+  {
+    id: "pinochle",
+    art: "pinochle",
+    category: "cards",
+    name: { en: "Pinochle", es: "Pinochle", pt: "Pinochle", tr: "Pinochle", fr: "Pinochle", de: "Pinochle" },
+    slug: { en: "pinochle", es: "pinochle", pt: "pinochle", tr: "pinochle", fr: "pinochle", de: "pinochle" },
+    blurb: {
+      en: "Bid, meld and take your counters with Shelly against Hops and Pip.",
+      es: "Puja, canta y gana puntos con Shelly contra Hops y Pip.",
+      pt: "Dê lances, mostre combinações e faça pontos com Shelly contra Hops e Pip.",
+      tr: "İhale ver, perlerini aç, Shelly ile Hops ve Pip'e karşı puanları topla.",
+      fr: "Enchérissez, montrez vos combinaisons et ramassez les points avec Shelly contre Hops et Pip.",
+      de: "Reizen, melden und Punkte stechen mit Shelly gegen Hops und Pip.",
     },
   },
 ];

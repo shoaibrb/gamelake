@@ -1339,6 +1339,7 @@ const LOGO_SPOTS: Record<string, string> = {
   spades: "faintly in the middle of the table",
   belote: "faintly in the middle of the table, under the trick and the turned card",
   batak: "faintly in the middle of the table",
+  pinochle: "faintly in the middle of the table, under the trick",
   pyramid: "faintly behind the pyramid",
   chinesecheckers: "faintly in the middle of the star",
   farkle: "on the felt of the dice tray, under the dice",

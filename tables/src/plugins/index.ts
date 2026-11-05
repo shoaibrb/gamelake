@@ -41,6 +41,7 @@ import { yatzy } from "./yatzy";
 import { dotsandboxes } from "./dotsandboxes";
 import { cribbage } from "./cribbage";
 import { memory } from "./memory";
+import { pinochle } from "./pinochle";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -83,4 +84,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   dotsandboxes,
   cribbage,
   memory,
+  pinochle,
 };

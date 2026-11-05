@@ -1394,6 +1394,37 @@ const pt: GuideSet = {
         ["O cribbage é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
+    pinochle: {
+      intro:
+        "Jogue Pinochle grátis online, o clássico jogo de cartas em duplas dos Estados Unidos, com um baralho de 48 cartas. Você e Shelly, a tartaruga, contra Hops, o sapo, e Pip, o pato. Dê lances com o que sua dupla vai marcar, escolha o trunfo, mostre suas combinações e ganhe as vazas com ases, dez e reis. Escolha Fácil, Médio ou Difícil, aprenda com o Me ensina ou jogue Pinochle online com até três amigos.",
+      howTo: [
+        "48 cartas: dois de cada 9, J, Q, K, 10 e A de cada naipe, 12 para cada um. Ordem: A, 10, K, Q, J, 9. Seu parceiro senta à frente.",
+        "Dê lances com o que sua dupla vai marcar em combinações e vazas. Começa em 250 e sobe de 10 em 10; quem passa sai do leilão.",
+        "Quem ganha o leilão escolhe o trunfo e todos mostram as combinações, como a sequência (150), quatro ases (100) ou o pinochle, Q♠ J♦ (40).",
+        "Siga o naipe e supere a carta que está ganhando se puder. Sem o naipe, é obrigado a trunfar.",
+        "Ases, dez e reis nas vazas valem 10, a última vaza mais 10. Chegue ao lance com combinações e pontos ou perca o lance. Vence a primeira dupla a 1500.",
+      ],
+      tips: [
+        "Conte antes do lance: suas combinações com o melhor naipe de trunfo, uns 100 a 150 das vazas e um pouco pelas combinações do parceiro.",
+        "Um naipe de trunfo longo com ases vale mais do que parece: puxe primeiro os trunfos dos adversários e seus ases e dez ficam seguros.",
+        "Jogue cedo os ases dos outros naipes, antes que os adversários fiquem sem o naipe e trunfem.",
+        "Quando o parceiro tiver a vaza garantida, jogue pontos: um rei ou um dez são mais 10 para a dupla. Se os adversários estão ganhando, jogue um 9, valete ou dama.",
+        "É obrigatório superar a carta que está ganhando, então sair com uma carta baixa força os próximos a gastar as cartas altas.",
+        "Lembre das combinações que viu: essas cartas continuam na mão deles. Quem mostrou quatro ases tem um ás de cada naipe.",
+        "Aprendendo? Toque em Me ensina: Hops sugere um lance, o trunfo ou a carta e explica por quê. Partidas com ajuda contam como treino, não como vitória.",
+        "Ative o visual Clássico para uma mesa de feltro verde e cartas brancas.",
+      ],
+      faq: [
+        ["Como se joga Pinochle?", "Quatro jogadores em duas duplas recebem 12 cartas de um baralho de 48. Eles dão lances com o que a dupla vai marcar, quem ganha escolhe o trunfo, todos mostram as combinações e são jogadas 12 vazas: siga o naipe, supere a carta que está ganhando se puder e trunfe quando não tiver o naipe. Ases, dez e reis valem 10. A dupla do lance precisa chegar ao lance com combinações mais pontos, ou perde o lance."],
+        ["Quantas cartas tem um baralho de Pinochle?", "48: dois de cada 9, valete, dama, rei, 10 e ás dos quatro naipes. No Pinochle o 10 vale mais que o rei, logo abaixo do ás."],
+        ["O que é um pinochle no jogo?", "A dama de espadas junto com o valete de ouros, que vale 40 pontos de combinação. As duas damas de espadas com os dois valetes de ouros formam um pinochle duplo, que vale 300."],
+        ["Quanto vale cada combinação no Pinochle?", "Sequência (A, 10, K, Q, J de trunfo) 150; quatro ases (um de cada naipe) 100, oito ases 1000; quatro reis 80; quatro damas 60; quatro valetes 40; pinochle 40, duplo 300; casamento real (K e Q de trunfo) 40; casamento (K e Q de outro naipe) 20; dix (9 de trunfo) 10."],
+        ["O que acontece se a dupla não cumprir o lance?", "Se as combinações mais os pontos das vazas da dupla do lance não chegarem ao lance, ela não marca nada naquela mão e o valor do lance é tirado do placar."],
+        ["É obrigatório jogar uma carta maior no Pinochle?", "Sim. Se puder seguir o naipe, você tem que superar a carta que está ganhando quando puder, mesmo a do parceiro. Sem o naipe, é obrigado a trunfar, e sobretrunfar se puder."],
+        ["Posso jogar Pinochle online com amigos?", "Sim. Escolha Online e depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. Os parceiros sentam frente a frente, os amigos da lagoa de Hops ocupam os lugares vazios e a mesa confere cada lance e carta. Online, a partida vai até 1000."],
+        ["O Pinochle é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta. Sua partida fica salva se você sair no meio."],
+      ],
+    },
   },
 };
 

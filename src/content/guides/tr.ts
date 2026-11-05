@@ -1394,6 +1394,37 @@ const tr: GuideSet = {
         ["Cribbage ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
+    pinochle: {
+      intro:
+        "Pinochle'ı ücretsiz online oyna: 48 kartlık desteyle oynanan klasik Amerikan eşli kart oyunu. Bezik'i biliyorsan çok tanıdık gelecek: maça kızı ile karo vale burada da birlikte puan getirir. Sen ve kaplumbağa Shelly, kurbağa Hops ve ördek Pip'e karşı. Takımının yapacağı puana ihale ver, kozu seç, perlerini aç ve içinde as, on ve papaz olan elleri al. Kolay, Orta veya Zor seç, Öğret ile oynarken öğren ya da arkadaşlarınla online Pinochle oyna.",
+      howTo: [
+        "48 kart: her renkten ikişer 9, J, Q, K, 10 ve A, herkese 12. Sıralama A, 10, K, Q, J, 9. Eşin karşında oturur.",
+        "Takımının perlerden ve ellerden yapacağı puana ihale ver. İhale 250'den başlar, 10'ar artar; pas diyen ihaleden çıkar.",
+        "İhaleyi alan kozu seçer, herkes perlerini açar: seri (150), dört as (100) ya da pinochle, Q♠ J♦ (40) gibi.",
+        "Renge uy ve masadaki en yüksek kartı geçebiliyorsan geç. O renk yoksa koz atmak zorundasın.",
+        "Ellerdeki as, on ve papaz 10 puan, son el 10 puan daha. Perler ve puanlarla ihaleye ulaş, yoksa ihaleyi kaybedersin. 1500'e ilk ulaşan takım kazanır.",
+      ],
+      tips: [
+        "İhaleden önce say: en iyi rengin koz olunca perlerin, ellerden yaklaşık 100-150 puan ve eşinin perleri için biraz daha.",
+        "Uzun ve aslı bir koz rengi göründüğünden değerlidir: önce rakiplerin kozlarını topla, sonra asların ve onların güvende olur.",
+        "Diğer renklerdeki aslarını erken oyna, rakipler o renkten kesilip kozlamadan önce.",
+        "Eşin eli kesin alacaksa üstüne puanlı kart at: papaz ya da on takımına 10 puan daha demek. Eli rakip alıyorsa 9, vale ya da kız oyna.",
+        "Masadaki en yüksek kartı geçmek zorunlu, yani küçük bir kartla başlarsan senden sonrakiler büyük kartlarını harcamak zorunda kalır.",
+        "Gördüğün perleri unutma: o kartlar hâlâ ellerinde. Dört as açan oyuncunun her renkten bir ası var.",
+        "Öğreniyor musun? Öğret'e bas: Hops bir ihale, koz ya da oynanacak kart önerir ve nedenini tek cümleyle söyler. Yardımlı oyunlar alıştırma sayılır, galibiyet sayılmaz.",
+        "Yeşil çuha masa ve beyaz kartlar için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Pinochle nasıl oynanır?", "İki takım halinde dört oyuncu 48 kartlık desteden 12'şer kart alır. Takımlarının yapacağı puana ihale verirler, ihaleyi alan kozu seçer, herkes perlerini açar ve 12 el oynanır: renge uy, masadaki en yüksek kartı geçebiliyorsan geç, o renk yoksa kozla. Ellerdeki as, on ve papaz 10 puandır. İhaleyi alan takım perler artı puanlarla ihaleye ulaşmalı, yoksa ihale kadar puan kaybeder."],
+        ["Pinochle destesinde kaç kart var?", "48: dört rengin her birinde ikişer 9, vale, kız, papaz, 10 ve as. Pinochle'da 10 papazdan büyüktür, asın hemen altındadır."],
+        ["Pinochle Bezik'e benziyor mu?", "Evet, ikisi akraba oyunlardır. Maça kızı ile karo vale Bezik'teki gibi birlikte puan getirir (burada adı pinochle, 40 puan), evlilikler ve dört as gibi perler de benzer. Pinochle ise eşli oynanır, ihaleyle koz seçilir ve her el bir kerede açılır."],
+        ["Pinochle'da perler kaç puan?", "Seri (kozda A, 10, K, Q, J) 150; dört as (her renkten bir) 100, sekiz as 1000; dört papaz 80; dört kız 60; dört vale 40; pinochle 40, çift pinochle 300; koz evliliği (kozda K ve Q) 40; evlilik (başka renkte K ve Q) 20; koz dokuzu 10."],
+        ["İhale tutmazsa ne olur?", "İhaleyi alan takımın perleri ve ellerden aldığı puanlar ihaleden azsa takım batar: o elde hiç puan yazamaz ve ihale kadar puan kaybeder."],
+        ["Pinochle'da büyük kart atmak zorunlu mu?", "Evet. Renge uyabiliyorsan, elinde varsa masadaki en yüksek kartı geçmek zorundasın, eşininkini bile. O renk yoksa koz atmalısın, masadaki kozu geçebiliyorsan geçmelisin."],
+        ["Arkadaşlarımla online Pinochle oynayabilir miyim?", "Evet. Çevrimiçi'ni, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu belirle ve bağlantıyı gönder. Eşler karşılıklı oturur, boş yerlere Hops'un gölet arkadaşları oturur ve masa her ihaleyi ve kartı kontrol eder. Online oyunlar 1000'e kadar oynanır."],
+        ["Pinochle ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcından ücretsiz oyna, indirme ve hesap gerekmez. Yarıda bırakırsan oyunun kaydedilir."],
+      ],
+    },
   },
 };
 
