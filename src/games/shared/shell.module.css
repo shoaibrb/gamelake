@@ -425,9 +425,22 @@ a.endSponsor:focus-visible {
   font-size: 12px;
 }
 
+/* the game itself, inside the lake: no box of its own on the page; in full screen it is scaled down to fit */
+.fit {
+  display: contents;
+}
+:global(html.gl-full) .fit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  transform: scale(var(--fit, 1));
+  transform-origin: 50% 50%;
+}
+
 /* ---- Full screen (Nov 2026): one thin bar along the top, the lake takes the rest of the screen ---- */
 :global(html.gl-full) .root {
-  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
   gap: 8px;
 }
 /* the modes and stats row is the bar: it spans the screen, with room on the right for sound and exit */
@@ -444,8 +457,15 @@ a.endSponsor:focus-visible {
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 :global(html.gl-full) .stage {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-height: 0;
+  /* flex centring lets a too-tall game overflow evenly at both ends, so scaling around its centre fits it exactly */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:global(html.gl-full) .stage > .fit {
+  flex: none;
 }
 /* the help line under the game is hidden; sound and music move into the bar, beside the exit button */
 :global(html.gl-full) .root > :last-child p {

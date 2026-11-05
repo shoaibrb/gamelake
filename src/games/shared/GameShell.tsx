@@ -150,6 +150,44 @@ export function GameShell(p: Props) {
 
   const [peeking, setPeeking] = useEndPeek(p.end);
 
+  // full screen: the game fills the space under the bar; if it's a little taller than the screen it is
+  // shrunk to fit (never stretched), so nothing scrolls
+  const fitRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const fit = fitRef.current;
+    const stage = fit?.parentElement;
+    if (!fit || !stage) return;
+    const html = document.documentElement;
+    let raf = 0;
+    const apply = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        if (!html.classList.contains("gl-full")) {
+          fit.style.removeProperty("--fit");
+          return;
+        }
+        const cs = getComputedStyle(stage);
+        const availH = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        const k = Math.min(1, availH / Math.max(1, fit.scrollHeight), availW / Math.max(1, fit.scrollWidth));
+        fit.style.setProperty("--fit", String(Math.max(0.6, Math.floor(k * 1000) / 1000)));
+      });
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(stage);
+    ro.observe(fit);
+    const mo = new MutationObserver(apply);
+    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("gl-relayout", apply);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("gl-relayout", apply);
+    };
+  }, []);
+
   // the end card never scrolls: when the lake is shorter than the card, lay it over the window instead
   const endRef = useRef<HTMLDivElement>(null);
   const [endFixed, setEndFixed] = useState(false);
@@ -165,6 +203,11 @@ export function GameShell(p: Props) {
     if (!card || !stage) return;
     const fit = () => setEndFixed(stage.clientHeight < card.offsetHeight + 24);
     fit();
+    // bring the card into view when the lake is taller than the window
+    requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
     return () => ro.disconnect();
@@ -272,7 +315,9 @@ export function GameShell(p: Props) {
             <span style={{ width: `${p.progress}%` }} />
           </div>
         )}
-        {p.children}
+        <div ref={fitRef} className={s.fit}>
+          {p.children}
+        </div>
         {p.overlay}
 
         {p.end && p.profile && !peeking && (
