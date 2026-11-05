@@ -18,8 +18,12 @@ from export_hops import MOODS
 PUB = HERE.parent.parent / "public"
 X = 'xmlns="http://www.w3.org/2000/svg"'
 
-def svg(inner, size=400):
-    return f'<svg {X} viewBox="0 0 400 400" width="{size}" height="{size}">{inner}</svg>'
+# The moods are cropped to the turtle (x 40–360, y 84–404 of the 400 art box) so he fills the square
+# like the old renders did. Mascot.tsx's HEAD table is measured in this crop.
+POSE_BOX = "40 84 320 320"
+
+def svg(inner, size=400, box="0 0 400 400"):
+    return f'<svg {X} viewBox="{box}" width="{size}" height="{size}">{inner}</svg>'
 
 def main():
     icon = svg(face_icon("ic", "B"))
@@ -36,7 +40,7 @@ def main():
             return Image.open(io.BytesIO(pg.screenshot(omit_background=transparent)))
         (PUB / "hop").mkdir(exist_ok=True)
         for mood, e in MOODS.items():
-            shot(svg(hops(e, mood)), 512, True).save(PUB / "hop" / f"{mood}.webp", "WEBP", quality=90, method=6)
+            shot(svg(hops(e, mood), box=POSE_BOX), 512, True).save(PUB / "hop" / f"{mood}.webp", "WEBP", quality=90, method=6)
         for name, size in (("apple-touch-icon.png", 180), ("icon-192.png", 192), ("icon-512.png", 512)):
             shot(icon, size, False).convert("RGB").save(PUB / name, optimize=True)
         b.close()

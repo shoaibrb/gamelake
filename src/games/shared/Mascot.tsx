@@ -10,20 +10,22 @@ const MOODS: Mood[] = ["idle", "think", "nervous", "happy", "win", "lost"];
 
 /**
  * Where Hops' head is in each render (percent of the square image), measured
- * from the cut-out PNGs, so hats sit on his head in every pose.
+ * from scripts/mascot (pose crop x 40–360, y 84–404), so hats sit on his head
+ * in every pose. `top` is where a hat's brim goes, `eyes` where eyewear sits.
+ * In "lost" he is inside his shell, so hats sit on the shell.
  */
-const HEAD: Record<Mood, { top: number; cx: number; w: number }> = {
-  idle: { top: 1.4, cx: 53.6, w: 55.2 },
-  think: { top: 4.2, cx: 49.8, w: 55.2 },
-  nervous: { top: 0.3, cx: 49.7, w: 45.1 },
-  happy: { top: 4.9, cx: 49.1, w: 55.9 },
-  win: { top: 4.2, cx: 49.5, w: 51.7 },
-  lost: { top: 0.3, cx: 49.1, w: 46.9 },
+const HEAD: Record<Mood, { top: number; cx: number; w: number; eyes: number }> = {
+  idle: { top: 20, cx: 50, w: 58.8, eyes: 31 },
+  think: { top: 20.5, cx: 48.5, w: 58.8, eyes: 31.5 },
+  nervous: { top: 27, cx: 50, w: 58.8, eyes: 38 },
+  happy: { top: 20, cx: 49, w: 58.8, eyes: 31 },
+  win: { top: 17.5, cx: 50, w: 58.8, eyes: 28.6 },
+  lost: { top: 11.5, cx: 50, w: 62, eyes: 60 },
 };
 
 /**
- * Hops, the GameLake frog: the same rendered character as the cover art. All
- * six moods are stacked and cross-faded so a mood change never flickers.
+ * Hops, the GameLake turtle (drawn by scripts/mascot). All six moods are
+ * stacked and cross-faded so a mood change never flickers.
  */
 export function Mascot({
   mood,
@@ -60,7 +62,6 @@ export function Mascot({
           <HatArt hat={shown} head={h} wobble={mood === "win"} />
         )}
       </div>
-      {mood === "nervous" && <span className={s.sweat} />}
     </div>
   );
 }
@@ -71,7 +72,7 @@ function HatArt({
   wobble,
 }: {
   hat: Hat;
-  head: { top: number; cx: number; w: number };
+  head: { top: number; cx: number; w: number; eyes: number };
   wobble: boolean;
 }) {
   // Hats sit on top of the head; eyewear sits across the eyes.
@@ -82,7 +83,7 @@ function HatArt({
   const style: CSSProperties = eyewear
     ? {
         left: `${head.cx - w / 2}%`,
-        top: `${head.top + 17}%`,
+        top: `${head.eyes - 2}%`,
         width: `${w}%`,
         height: `${hgt}%`,
       }

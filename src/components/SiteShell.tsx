@@ -18,25 +18,11 @@ import { developersPath } from "@/lib/developerStrings";
 import { categoryNames, games, gamesSegment, type Category } from "@/lib/games";
 import s from "./site.module.css";
 
+/** The GameLake mark: Hops' face on a lime tile (public/icon.svg, drawn by scripts/mascot). */
 export function LogoMark({ size = 40 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="18" fill="#C8F53B" />
-      <path
-        d="M26 12 L48 25 L26 38 Z"
-        fill="#0A1F2B"
-        stroke="#0A1F2B"
-        strokeWidth="5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M10 51 q5.5 -5 11 0 t11 0 t11 0 t11 0"
-        fill="none"
-        stroke="#0A1F2B"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/icon.svg" width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ display: "block" }} />
   );
 }
 
