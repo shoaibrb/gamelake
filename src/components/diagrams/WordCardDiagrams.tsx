@@ -42,8 +42,10 @@ export function Pyramid({ d, alt }: { d: PyramidDiagram; alt: string }) {
       pos.set(code, { x, y });
       const dim = covered(r, i) && !ringOf(code);
       cards.push(
-        <g key={code} opacity={dim ? 0.55 : 1}>
+        <g key={code}>
           <Card x={x} y={y} code={code} ring={ringOf(code)} w={PW} h={PH} />
+          {/* dimmed with a solid shade, so the cards underneath don't show through */}
+          {dim && <rect x={x} y={y} width={PW} height={PH} rx={5} fill={C.deep} opacity={0.45} />}
         </g>,
       );
     });
