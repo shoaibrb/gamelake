@@ -108,23 +108,27 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
 
   const create = async (size?: number, invite?: { options: unknown }) => {
     const code = newCode();
-    await tableStub(code).fetch("https://table/init", {
+    const r = await tableStub(code).fetch("https://table/init", {
       method: "POST",
       body: JSON.stringify({ code, game, locale, size, ...(invite ? { invite: true, options: invite.options } : {}) }),
     });
-    return code;
+    // the table server didn't take it (e.g. a new game the server hasn't been updated for yet):
+    // say "unavailable" now instead of handing out a code that is already closed
+    return r.ok ? code : null;
   };
   const lobby = env.LOBBY.get(env.LOBBY.idFromName(lobbyName(game, locale)));
 
   if (path === "new") {
     if (b.options !== undefined && !checkOptions(game, b.options)) return json({ error: "bad_options" }, 400);
-    return json({ code: await create(Number(b.size) || undefined, { options: b.options }) });
+    const code = await create(Number(b.size) || undefined, { options: b.options });
+    return code ? json({ code }) : json({ error: "tables_offline" }, 503);
   }
   if (path === "match") {
     // ask first without making a table, so most matches don't create one that's thrown away
     const first = await lobby.fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
     if (first.ok) return json(await first.json());
     const fresh = await create();
+    if (!fresh) return json({ error: "tables_offline" }, 503);
     const r = await lobby.fetch("https://lobby/match", {
       method: "POST",
       body: JSON.stringify({ uid: user.id, fresh }),
