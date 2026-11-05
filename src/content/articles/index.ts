@@ -87,6 +87,10 @@ import spadesScoring from "./en/spades-scoring";
 import spadesStrategy from "./en/spades-strategy";
 import pyramidHowToPlay from "./en/how-to-play-pyramid-solitaire";
 import pyramidStrategy from "./en/pyramid-solitaire-strategy";
+import golfHowToPlay from "./en/how-to-play-golf-solitaire";
+import golfStrategy from "./en/golf-solitaire-strategy";
+import tripeaksHowToPlay from "./en/how-to-play-tripeaks-solitaire";
+import tripeaksStrategy from "./en/tripeaks-solitaire-strategy";
 import scrambleChristmas from "./en/christmas-word-scramble";
 import scrambleThanksgiving from "./en/thanksgiving-word-scramble";
 import scrambleHalloween from "./en/halloween-word-scramble";
@@ -199,6 +203,10 @@ export const articles: Article[] = [
   spadesStrategy,
   pyramidHowToPlay,
   pyramidStrategy,
+  golfHowToPlay,
+  golfStrategy,
+  tripeaksHowToPlay,
+  tripeaksStrategy,
   scrambleHowTo,
   scrambleChristmas,
   scrambleThanksgiving,

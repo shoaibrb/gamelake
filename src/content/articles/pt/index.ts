@@ -24,6 +24,10 @@ import t_word_groups_strategy from "./word-groups-strategy";
 import t_how_to_play_word_groups from "./how-to-play-word-groups";
 import t_pyramid_solitaire_strategy from "./pyramid-solitaire-strategy";
 import t_how_to_play_pyramid_solitaire from "./how-to-play-pyramid-solitaire";
+import t_how_to_play_golf_solitaire from "./how-to-play-golf-solitaire";
+import t_golf_solitaire_strategy from "./golf-solitaire-strategy";
+import t_how_to_play_tripeaks_solitaire from "./how-to-play-tripeaks-solitaire";
+import t_tripeaks_solitaire_strategy from "./tripeaks-solitaire-strategy";
 import t_spades_strategy from "./spades-strategy";
 import t_spades_scoring from "./spades-scoring";
 import t_how_to_play_spades from "./how-to-play-spades";
@@ -198,6 +202,10 @@ export const translations: TranslatedArticle[] = [
   t_spades_strategy,
   t_how_to_play_pyramid_solitaire,
   t_pyramid_solitaire_strategy,
+  t_how_to_play_golf_solitaire,
+  t_golf_solitaire_strategy,
+  t_how_to_play_tripeaks_solitaire,
+  t_tripeaks_solitaire_strategy,
   t_how_to_play_word_groups,
   t_word_groups_strategy,
   t_how_to_play_hearts,
