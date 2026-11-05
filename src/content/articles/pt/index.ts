@@ -2,6 +2,9 @@ import type { TranslatedArticle } from "../types";
 import t_backgammon_strategy from "./backgammon-strategy";
 import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
 import t_how_to_play_backgammon from "./how-to-play-backgammon";
+import t_farkle_rules from "./farkle-rules";
+import t_farkle_scoring from "./farkle-scoring";
+import t_farkle_strategy from "./farkle-strategy";
 import t_how_to_unscramble_words from "./how-to-unscramble-words";
 import t_halloween_word_scramble from "./halloween-word-scramble";
 import t_thanksgiving_word_scramble from "./thanksgiving-word-scramble";
@@ -199,4 +202,7 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_backgammon,
   t_how_to_set_up_backgammon,
   t_backgammon_strategy,
+  t_farkle_rules,
+  t_farkle_scoring,
+  t_farkle_strategy,
 ];
