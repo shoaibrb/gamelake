@@ -6,6 +6,10 @@ import t_farkle_rules from "./farkle-rules";
 import t_farkle_scoring from "./farkle-scoring";
 import t_farkle_strategy from "./farkle-strategy";
 import t_how_to_unscramble_words from "./how-to-unscramble-words";
+import t_how_to_play_okey from "./how-to-play-okey";
+import t_okey_strategy from "./okey-strategy";
+import t_how_to_play_batak from "./how-to-play-batak";
+import t_batak_strategy from "./batak-strategy";
 import t_halloween_word_scramble from "./halloween-word-scramble";
 import t_thanksgiving_word_scramble from "./thanksgiving-word-scramble";
 import t_christmas_word_scramble from "./christmas-word-scramble";
@@ -209,4 +213,8 @@ export const translations: TranslatedArticle[] = [
   t_farkle_rules,
   t_farkle_scoring,
   t_farkle_strategy,
+  t_how_to_play_okey,
+  t_okey_strategy,
+  t_how_to_play_batak,
+  t_batak_strategy,
 ];
