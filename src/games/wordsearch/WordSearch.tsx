@@ -904,7 +904,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`}>
-        <Mascot mood={mood} size={phone ? 62 : 104} hat={hat} />
+        <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
         <div className={ms.bubbleCol}>
           <p className={ms.bubble} aria-live="polite">
             {quip}
@@ -1046,7 +1046,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
             <div className={`${ms.card} ${ms.endCard}`} data-result={raceEnd.result === "won" ? "won" : "lost"}>
               <Mascot
                 mood={raceEnd.result === "won" ? "win" : raceEnd.result === "lost" ? "lost" : "think"}
-                size={phone ? 84 : 104}
+                size={40}
                 hat={hat}
               />
               <h2 className={ms.endTitle}>{raceEnd.title}</h2>
