@@ -305,6 +305,29 @@ const fr: GuideSet = {
         ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
       ],
     },
+    hangman: {
+      intro:
+        "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des courses en ligne entre amis.",
+      howTo: [
+        "Sous le tableau, un mot caché attend, une case par lettre. La catégorie au-dessus indique de quel genre de mot il s'agit.",
+        "Touchez une lettre du clavier ou tapez-la. Si elle est dans le mot, elle apparaît dans toutes les cases où elle se trouve.",
+        "Sinon, un trait de craie s'ajoute : le poteau, le plongeoir, puis la tête, le corps, les bras et les jambes du bonhomme.",
+        "Trouvez le mot entier avant d'épuiser vos erreurs. À la dernière, le bonhomme bascule du plongeoir dans le lac : plouf !",
+        "Moins d'erreurs rapportent plus d'étoiles. Le mot du jour est le même pour tout le monde ce jour-là ; à deux, l'un tape un mot secret que l'autre doit deviner.",
+      ],
+      tips: [
+        "Commencez par les voyelles : E et A sont dans presque tous les mots et révèlent vite leur forme.",
+        "Essayez ensuite les consonnes courantes, comme S, R, N, T et L, avant les rares comme K, W et Z.",
+        "Servez-vous de la catégorie : dès que quelques lettres apparaissent, pensez aux mots de ce groupe qui collent aux cases.",
+        "Bloqué ? Touchez Apprends-moi et Hops propose la lettre présente dans le plus de mots encore possibles.",
+      ],
+      faq: [
+        ["Comment jouer au pendu ?", "Un joueur choisit un mot et trace un tiret par lettre ; l'autre propose des lettres. Une bonne lettre remplit ses cases, une mauvaise ajoute un trait au dessin. On gagne en trouvant le mot avant que le dessin soit terminé."],
+        ["Par quelle lettre commencer au pendu ?", "Par le E, la lettre la plus fréquente en français, puis A, S, I et N. Les voyelles révèlent le plus vite la forme du mot."],
+        ["Combien d'erreurs ai-je le droit de faire ?", "Ici, 8 en Facile, 7 en Moyen et pour le mot du jour, et 6 en Difficile. Les niveaux plus durs commencent avec le poteau déjà dessiné."],
+        ["Peut-on jouer au pendu à deux ?", "Oui. Choisissez 2 joueurs pour taper chacun votre tour un mot secret sur le même appareil, ou Course pour jouer en ligne : vous avez le même mot, et le premier qui le trouve gagne."],
+      ],
+    },
     wordladder: {
       intro:
         "Jouez gratuitement à l'Échelle de mots : transformez le mot de départ en mot d'arrivée en changeant une lettre à la fois, et chaque étape doit être un vrai mot, comme CHAT, CHAR, CHER, CHEF. Facile utilise des mots de 3 lettres, Moyen de 4 et Difficile de 5, avec une échelle du jour et des courses entre amis.",

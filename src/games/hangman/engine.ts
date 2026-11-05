@@ -1,0 +1,169 @@
+import type { Locale } from "@/lib/i18n";
+import { hashSeed, mulberry32 } from "../minesweeper/engine";
+import { alphabet, letters, normalizeKey } from "../wordguess/engine";
+
+/**
+ * Hangman: guess the hidden word letter by letter before the chalk figure is finished.
+ * Words are written in each language's own alphabet, as in Word Guess: es keeps Ñ, de keeps Ä Ö Ü
+ * (ß is written SS), tr uses the 29 Turkish letters, and fr / pt drop their accents (É → E, Ç → C).
+ */
+
+export type Level = "easy" | "medium" | "hard";
+
+/** Misses allowed: the last one sends the little chalk figure into the lake. */
+export const MISSES: Record<Level, number> = { easy: 8, medium: 7, hard: 6 };
+/** Strokes of the whole drawing: post, plank, head, body, two arms, two legs. */
+export const PARTS = 8;
+/** The Daily and online races are Medium games. */
+export const DAILY_LEVEL: Level = "medium";
+export const RACE_LEVEL: Level = "medium";
+
+export { alphabet, letters, normalizeKey };
+
+/** Bring a word into the game's alphabet (upper case, accents handled per language), or null. */
+export function toWord(raw: string, locale: Locale): string | null {
+  const src = (locale === "de" ? raw.replace(/ß/g, "SS").replace(/ẞ/g, "SS") : raw).normalize("NFC").trim();
+  const out: string[] = [];
+  for (const ch of letters(src)) {
+    const k = normalizeKey(ch, locale);
+    if (!k) return null;
+    out.push(k);
+  }
+  return out.length ? out.join("") : null;
+}
+
+/** The word as the guesser sees it: a letter where it has been found, null where it is still hidden. */
+export function pattern(word: string, guessed: readonly string[]): (string | null)[] {
+  return letters(word).map((ch) => (guessed.includes(ch) ? ch : null));
+}
+
+export function missesOf(word: string, guessed: readonly string[]): number {
+  const w = new Set(letters(word));
+  return guessed.filter((ch) => !w.has(ch)).length;
+}
+
+export function isSolved(word: string, guessed: readonly string[]): boolean {
+  return letters(word).every((ch) => guessed.includes(ch));
+}
+
+/** How many strokes of the drawing show: harder levels start with the post (and plank) already drawn. */
+export function strokesShown(misses: number, max: number): number {
+  return Math.max(0, Math.min(PARTS, PARTS - max + misses));
+}
+
+/** Stars by misses: none or one = 3, up to half the allowance = 2, more = 1. */
+export function starsFor(misses: number, max: number): number {
+  return misses <= 1 ? 3 : misses <= Math.floor(max / 2) ? 2 : 1;
+}
+
+/** A guess applied to a game: the new letter list, or null if it is not a new letter of this alphabet. */
+export function guess(guessed: readonly string[], ch: string, locale: Locale): string[] | null {
+  const k = normalizeKey(ch, locale);
+  if (!k || guessed.includes(k)) return null;
+  return [...guessed, k];
+}
+
+/** Could `cand` be the hidden word, given the letters shown and every letter already tried? */
+export function fits(cand: string, pat: readonly (string | null)[], guessed: ReadonlySet<string>): boolean {
+  const c = letters(cand);
+  if (c.length !== pat.length) return false;
+  for (let i = 0; i < c.length; i++) {
+    const p = pat[i];
+    if (p ? c[i] !== p : guessed.has(c[i])) return false;
+  }
+  return true;
+}
+
+export type Suggestion = {
+  letter: string;
+  /** Words that still fit and contain the letter. */
+  have: number;
+  /** Words that still fit. */
+  fit: number;
+  /** "cat": counted among the category's words; "dict": among all the language's words; "freq": just a common letter. */
+  from: "cat" | "dict" | "freq";
+};
+
+/** Letter frequency (share of words containing it) for a list, most common first. */
+export function letterOrder(words: readonly string[], locale: Locale): string[] {
+  const n = new Map<string, number>();
+  for (const w of words) for (const ch of new Set(letters(w))) n.set(ch, (n.get(ch) ?? 0) + 1);
+  return Array.from(alphabet[locale]).sort((a, b) => (n.get(b) ?? 0) - (n.get(a) ?? 0));
+}
+
+/**
+ * "Teach me": the letter found in the most words that still fit the pattern and the misses. Words of the
+ * shown category count first; if none fits (a word typed by a friend), every word of the language; if still
+ * none, the most common letter not tried yet.
+ */
+export function suggest(
+  pat: readonly (string | null)[],
+  guessed: readonly string[],
+  catWords: readonly string[],
+  dict: readonly string[],
+  order: readonly string[],
+): Suggestion | null {
+  const g = new Set(guessed);
+  const open = order.filter((ch) => !g.has(ch));
+  if (!open.length || pat.every(Boolean)) return null;
+  const rank = new Map(order.map((ch, i) => [ch, i]));
+  const tryList = (list: readonly string[], from: "cat" | "dict"): Suggestion | null => {
+    const pool = [...new Set(list)].filter((w) => fits(w, pat, g));
+    if (!pool.length) return null;
+    let best: Suggestion | null = null;
+    for (const ch of open) {
+      const have = pool.filter((w) => w.includes(ch)).length;
+      if (!have) continue;
+      if (!best || have > best.have || (have === best.have && (rank.get(ch) ?? 99) < (rank.get(best.letter) ?? 99)))
+        best = { letter: ch, have, fit: pool.length, from };
+    }
+    return best;
+  };
+  return tryList(catWords, "cat") ?? tryList(dict, "dict") ?? { letter: open[0], have: 0, fit: 0, from: "freq" };
+}
+
+export type WordPick = { catId: string; cat: string; word: string };
+
+/** Fisher–Yates with a seeded generator. */
+export function shuffled<T>(xs: readonly T[], rand: () => number): T[] {
+  const a = xs.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** First day of the daily order. A new order (changed lists) must start from a later date, never today. */
+const DAILY_FROM = Date.UTC(2026, 10, 6);
+
+/**
+ * Today's word: every word of the Daily list in a shuffled order per round, one a day, so a word comes
+ * back only after all the others have been played (and never two days running across rounds).
+ */
+export function dailyIndex(n: number, locale: Locale, day: string): number {
+  const [y, m, d] = day.split("-").map(Number);
+  const idx = Math.round((Date.UTC(y, m - 1, d) - DAILY_FROM) / 86_400_000);
+  const round = Math.floor(idx / n);
+  const order = (r: number) => shuffled(Array.from({ length: n }, (_, i) => i), mulberry32(hashSeed(`hangman-${locale}-round-${r}`)));
+  const cur = order(round);
+  if (n > 1 && cur[0] === order(round - 1)[n - 1]) [cur[0], cur[1]] = [cur[1], cur[0]];
+  return cur[((idx % n) + n) % n];
+}
+
+/** A random word: a category first (so big categories don't crowd out small ones), then a word in it. */
+export function randomPick(
+  cats: readonly { id: string; name: string; words: readonly string[] }[],
+  rand: () => number,
+  avoid: readonly string[] = [],
+): WordPick {
+  const skip = new Set(avoid);
+  for (let tries = 0; tries < 40; tries++) {
+    const c = cats[Math.floor(rand() * cats.length)];
+    const fresh = c.words.filter((w) => !skip.has(w));
+    if (!fresh.length) continue;
+    return { catId: c.id, cat: c.name, word: fresh[Math.floor(rand() * fresh.length)] };
+  }
+  const c = cats[Math.floor(rand() * cats.length)];
+  return { catId: c.id, cat: c.name, word: c.words[Math.floor(rand() * c.words.length)] };
+}

@@ -48,6 +48,7 @@ import { Okey } from "@/games/okey/Okey";
 import { Pyramid } from "@/games/pyramid/Pyramid";
 import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
 import { WordLadder } from "@/games/wordladder/WordLadder";
+import { Hangman } from "@/games/hangman/Hangman";
 import { Golf } from "@/games/golf/Golf";
 import { TriPeaks } from "@/games/tripeaks/TriPeaks";
 import { Backgammon } from "@/games/backgammon/Backgammon";
@@ -156,6 +157,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Spades locale={locale} />
       ) : game.id === "wordladder" ? (
         <WordLadder locale={locale} />
+      ) : game.id === "hangman" ? (
+        <Hangman locale={locale} />
       ) : game.id === "pyramid" ? (
         <Pyramid locale={locale} />
       ) : game.id === "belote" ? (

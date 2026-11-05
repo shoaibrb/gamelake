@@ -305,6 +305,29 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
       ],
     },
+    hangman: {
+      intro:
+        "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Wettläufe gegen Freunde.",
+      howTo: [
+        "Unter der Tafel wartet ein verstecktes Wort, ein Feld pro Buchstabe. Die Kategorie darüber verrät, was für ein Wort es ist.",
+        "Tippe einen Buchstaben auf der Tastatur an oder schreib ihn. Steckt er im Wort, erscheint er in jedem Feld, an das er gehört.",
+        "Wenn nicht, kommt ein Kreidestrich dazu: der Pfosten, das Sprungbrett, dann Kopf, Körper, Arme und Beine des Männchens.",
+        "Finde das ganze Wort, bevor deine Fehler aufgebraucht sind. Beim letzten Fehler kippt das Männchen vom Brett in den See: Platsch!",
+        "Weniger Fehler bringen mehr Sterne. Das Wort des Tages ist an dem Tag für alle gleich; zu zweit schreibt einer ein geheimes Wort, und der andere rät.",
+      ],
+      tips: [
+        "Fang mit den Vokalen an: E und A stecken in fast jedem Wort und zeigen schnell seine Form.",
+        "Probier dann häufige Konsonanten wie N, R, S, T und H, bevor du seltene wie Q, X oder Y versuchst.",
+        "Nutze die Kategorie: Sobald ein paar Buchstaben stehen, denk an Wörter aus dieser Gruppe, die in die Lücken passen.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir, und Hops schlägt den Buchstaben vor, der in den meisten noch passenden Wörtern steckt.",
+      ],
+      faq: [
+        ["Wie spielt man Galgenmännchen?", "Ein Spieler denkt sich ein Wort aus und malt für jeden Buchstaben einen Strich; der andere rät Buchstaben. Ein richtiger Buchstabe füllt seine Felder, ein falscher malt einen Strich an die Zeichnung. Wer das Wort findet, bevor die Zeichnung fertig ist, gewinnt."],
+        ["Mit welchem Buchstaben fängt man am besten an?", "Mit E, dem häufigsten Buchstaben im Deutschen, danach N, I, S und R. Vokale zeigen am schnellsten die Form des Worts."],
+        ["Wie viele Fehler habe ich?", "Hier sind es 8 Fehler auf Leicht, 7 auf Mittel und beim Wort des Tages und 6 auf Schwer. Die schweren Stufen beginnen mit dem schon gemalten Pfosten."],
+        ["Kann ich Galgenmännchen mit Freunden spielen?", "Ja. Wähle 2 Spieler, um euch auf einem Gerät mit geheimen Wörtern abzuwechseln, oder Wettlauf für online: Ihr bekommt dasselbe Wort, und wer es zuerst findet, gewinnt."],
+      ],
+    },
     wordladder: {
       intro:
         "Spiel Wortleiter kostenlos online: Verwandle das Startwort in das Zielwort, indem du immer nur einen Buchstaben änderst, und jede Stufe muss ein echtes Wort sein, etwa HAUS, MAUS, MAUL, MAUT. Leicht hat Wörter mit 3 Buchstaben, Mittel mit 4 und Schwer mit 5, dazu jeden Tag eine neue Tagesleiter und Wettläufe gegen Freunde.",

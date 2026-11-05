@@ -1341,6 +1341,7 @@ const LOGO_SPOTS: Record<string, string> = {
   farkle: "on the felt of the dice tray, under the dice",
   okey: "faintly in the middle of the table, behind the stack and the indicator",
   wordladder: "faintly behind the ladder",
+  hangman: "in a chalk frame in the top corner of the wooden chalkboard (it takes the chalk sun's place)",
   golf: "faintly behind the seven columns",
   tripeaks: "faintly behind the three peaks",
   backgammon: "faintly in the middle of the left half of the board",

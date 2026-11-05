@@ -305,6 +305,29 @@ const tr: GuideSet = {
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
       ],
     },
+    hangman: {
+      intro:
+        "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve arkadaşlarla çevrimiçi yarış seni bekliyor.",
+      howTo: [
+        "Tahtanın altında her harf için bir boşluğu olan gizli bir kelime var. Üstteki kategori, kelimenin ne tür bir kelime olduğunu söyler.",
+        "Klavyeden bir harfe dokun ya da yaz. Harf kelimede varsa, bulunduğu her boşlukta görünür.",
+        "Yoksa tebeşir çizimine bir çizgi eklenir: direk, tahta iskele, sonra küçük adamın başı, gövdesi, kolları ve bacakları.",
+        "Hata hakkın bitmeden kelimenin tamamını bul. Son hatada adam iskeleden göle düşer: şap!",
+        "Daha az hata daha çok yıldız getirir. Günlük kelime o gün herkes için aynıdır; iki kişilik modda biri gizli bir kelime yazar, diğeri tahmin eder.",
+      ],
+      tips: [
+        "Sesli harflerle başla: A, E ve İ çoğu kelimede vardır ve kelimenin şeklini hemen gösterir.",
+        "Sonra K, L, R, N ve M gibi yaygın sessiz harfleri dene; Ğ, J ve F gibi nadir harfleri sona bırak.",
+        "Kategoriyi kullan: birkaç harf göründüğünde, o gruptan boşluklara uyan kelimeleri düşün.",
+        "Takıldın mı? Öğret'e dokun, Hops hâlâ uyan en çok kelimede geçen harfi önersin.",
+      ],
+      faq: [
+        ["Adam asmaca nasıl oynanır?", "Bir oyuncu bir kelime düşünür ve her harf için bir boşluk çizer; diğeri harf tahmin eder. Doğru harf boşluklarına yazılır, yanlış harf çizime bir çizgi ekler. Çizim tamamlanmadan kelimeyi bulan kazanır."],
+        ["Hangi harfle başlamak en iyisi?", "Sesli harflerle: A ve E, Türkçede en sık geçen harflerdir. Kelimenin şeklini en hızlı onlar gösterir."],
+        ["Kaç hata hakkım var?", "Burada Kolay seviyede 8, Orta'da ve günlük kelimede 7, Zor'da 6 hata hakkın var. Zor seviyeler direk çizilmiş olarak başlar."],
+        ["Adam asmacayı arkadaşımla oynayabilir miyim?", "Evet. Aynı cihazda sırayla gizli kelime yazmak için 2 oyuncu'yu, çevrimiçi oynamak için Yarış'ı seç: ikinize de aynı kelime gelir ve ilk bulan kazanır."],
+      ],
+    },
     wordladder: {
       intro:
         "Kelime Merdiveni'ni ücretsiz oyna: her seferinde tek bir harf değiştirerek başlangıç kelimesini hedef kelimeye çevir. Her adım gerçek bir kelime olmalı, örneğin KAL, KAR, KUR, KUŞ. Kolay seviyede 3, Orta'da 4, Zor'da 5 harfli kelimeler var; her gün yeni bir günlük merdiven ve arkadaşlarla yarış seni bekliyor.",

@@ -45,6 +45,7 @@ export const TABLE_GAMES = {
   scramble: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   groups: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   wordladder: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
+  hangman: { kind: "race", seats: { min: 2, max: 2 }, race: "first", byLocale: true },
   sudoku: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   minesweeper: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },
   nonograms: { kind: "race", seats: { min: 2, max: 2 }, race: "first" },

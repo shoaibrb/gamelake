@@ -1826,6 +1826,54 @@ function backgammon() {
   return o;
 }
 
+/* ---------- Hangman: the chalkboard by the lake, a cheerful chalk figure on the diving plank, the word on tiles ---------- */
+function hangman() {
+  const CH = "#F4F1E6";
+  let o = sh(200, 360, 150, 14);
+  // the wooden board with its chalk ledge
+  o += `<rect x="40" y="40" width="320" height="214" rx="22" fill="#4A2E14"/>`;
+  o += `<rect x="40" y="34" width="320" height="212" rx="22" fill="#A8743F"/>`;
+  for (const y of [60, 140, 214]) o += `<path d="M48 ${y} q70 -6 150 1 t156 -2" stroke="#7B4F27" stroke-width="2" fill="none" opacity=".5"/>`;
+  o += `<rect x="56" y="48" width="288" height="176" rx="12" fill="#1E3D37"/>`;
+  o += `<rect x="232" y="230" width="34" height="9" rx="4.5" fill="${CH}"/><rect x="274" y="231" width="22" height="8" rx="4" fill="#FFC9A8"/>`;
+  const st = `fill="none" stroke="${CH}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+  // the lake in chalk
+  let wave = "M66 204";
+  for (let x = 66; x < 330; x += 22) wave += ` q11 -8 22 0`;
+  o += `<path d="${wave}" fill="none" stroke="#9FE3F0" stroke-width="4" stroke-linecap="round"/>`;
+  // the post with a pennant, the diving plank and its brace
+  o += `<path d="M112 210 V72 M112 72 L138 81 L112 90 M112 146 H232 M112 170 L140 146" ${st}/>`;
+  // the little figure, cheering on the end of the plank
+  const fx = 206;
+  o += `<circle cx="${fx}" cy="88" r="15" ${st}/>`;
+  o += `<circle cx="${fx - 5}" cy="85" r="2" fill="${CH}"/><circle cx="${fx + 5}" cy="85" r="2" fill="${CH}"/>`;
+  o += `<path d="M${fx - 7} 93 Q${fx} 100 ${fx + 7} 93" fill="none" stroke="${CH}" stroke-width="3" stroke-linecap="round"/>`;
+  o += `<path d="M${fx} 103 V126 M${fx} 112 L${fx - 22} 100 M${fx} 112 L${fx + 22} 100 M${fx} 126 L${fx - 9} 145 M${fx} 126 L${fx + 9} 145" ${st}/>`;
+  // chalk sun and two missed letters
+  o += `<circle cx="300" cy="80" r="13" fill="none" stroke="${CH}" stroke-width="3.5" opacity=".8"/>`;
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4;
+    o += `<path d="M${f(300 + Math.cos(a) * 19)} ${f(80 + Math.sin(a) * 19)} L${f(300 + Math.cos(a) * 25)} ${f(80 + Math.sin(a) * 25)}" stroke="${CH}" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  }
+  o += T(158, 70, "S", 22, CH, 'opacity=".85"') + T(180, 70, "T", 22, CH, 'opacity=".85"');
+  // the word on cream tiles: L A _ E
+  const S = 58, g = 12, x0 = 200 - (4 * S + 3 * g) / 2, y = 272;
+  ["L", "A", "", "E"].forEach((ch, i) => {
+    const x = x0 + i * (S + g);
+    if (ch) {
+      o += slab(x, y, S, S + 6, 12, CREAM, CREAM_D, 6);
+      o += `<rect x="${f(x + 7)}" y="${y + 6}" width="${f(S * 0.4)}" height="6" rx="3" fill="#fff" opacity=".7"/>`;
+      o += T(x + S / 2, y + (S + 6) / 2 + 1, ch, 34, INK);
+    } else {
+      o += `<rect x="${f(x)}" y="${y}" width="${S}" height="${S + 6}" rx="12" fill="#06212B" opacity=".75"/>`;
+      o += `<rect x="${f(x + 10)}" y="${y + S - 6}" width="${S - 20}" height="5" rx="2.5" fill="${CH}" opacity=".8"/>`;
+    }
+  });
+  // a little lime sparkle by the word
+  o += `<path d="M352 270 L355 279 L364 282 L355 285 L352 294 L349 285 L340 282 L349 279Z" fill="${LIME}"/>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1852,6 +1900,7 @@ const COVERS = {
   golf,
   tripeaks,
   backgammon,
+  hangman,
 };
 
 const q = new URLSearchParams(location.search);

@@ -8,6 +8,32 @@ import type { Locale } from "./i18n";
  * Trademarks never appear here (CLAUDE.md rule 7).
  */
 export const gameSeo: Record<string, Partial<Record<Locale, { title: string; description: string }>>> = {
+  hangman: {
+    en: {
+      title: "Hangman Game: Play Free Online",
+      description: "Play Hangman free online: guess the word letter by letter with a category hint. Easy to Hard, a daily word, 2 players on one device and online races.",
+    },
+    es: {
+      title: "Ahorcado: juego gratis online",
+      description: "Juega al ahorcado gratis: adivina la palabra letra a letra con una categoría de pista. Tres niveles, palabra diaria, 2 jugadores y carreras online.",
+    },
+    pt: {
+      title: "Jogo da Forca: jogue grátis online",
+      description: "Jogue o jogo da forca grátis: adivinhe a palavra letra por letra com a categoria como dica. Três níveis, palavra do dia, 2 jogadores e corridas online.",
+    },
+    tr: {
+      title: "Adam Asmaca: ücretsiz kelime oyunu",
+      description: "Adam asmaca oyna: kelimeyi kategori ipucuyla harf harf tahmin et. Üç seviye, günlük kelime, aynı cihazda iki kişi ve çevrimiçi yarış. Ücretsiz.",
+    },
+    fr: {
+      title: "Jeu du pendu gratuit en ligne",
+      description: "Jouez au pendu gratuitement : devinez le mot lettre par lettre grâce à la catégorie. Trois niveaux, un mot du jour, à deux sur un appareil et en ligne.",
+    },
+    de: {
+      title: "Galgenmännchen: kostenlos online spielen",
+      description: "Spiel Galgenmännchen kostenlos: Errate das Wort Buchstabe für Buchstabe, mit Kategorie als Tipp. Drei Stufen, Wort des Tages, zu zweit und online.",
+    },
+  },
   wordladder: {
     en: {
       title: "Word Ladder Game: Change One Letter at a Time",

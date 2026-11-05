@@ -305,6 +305,29 @@ const pt: GuideSet = {
         ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
       ],
     },
+    hangman: {
+      intro:
+        "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e corridas online com amigos.",
+      howTo: [
+        "Embaixo do quadro há uma palavra escondida, com um espaço para cada letra. A categoria acima diz que tipo de palavra é.",
+        "Toque numa letra do teclado ou digite. Se ela estiver na palavra, aparece em todos os espaços onde está.",
+        "Se não estiver, um traço de giz é acrescentado: o poste, o trampolim e depois a cabeça, o corpo, os braços e as pernas do boneco.",
+        "Descubra a palavra inteira antes de os erros acabarem. No último erro, o boneco cai do trampolim no lago: tchibum!",
+        "Menos erros valem mais estrelas. A palavra do dia é a mesma para todos naquele dia; com 2 jogadores, um digita uma palavra secreta e o outro adivinha.",
+      ],
+      tips: [
+        "Comece pelas vogais: A, E e O estão em quase todas as palavras e mostram logo o formato da palavra.",
+        "Depois tente as consoantes mais comuns, como S, R, M, N e T, antes das raras como K, W e Y.",
+        "Use a categoria: quando algumas letras aparecerem, pense em palavras daquele grupo que caibam nos espaços.",
+        "Empacou? Toque em Me ensina e o Hops sugere a letra que aparece em mais palavras que ainda servem.",
+      ],
+      faq: [
+        ["Como se joga o jogo da forca?", "Um jogador pensa numa palavra e marca um espaço para cada letra; o outro vai chutando letras. Uma letra certa preenche os seus espaços e uma errada acrescenta um traço ao desenho. Vence quem descobrir a palavra antes de o desenho ficar completo."],
+        ["Qual a melhor letra para começar?", "As vogais: A, E e O são as letras mais frequentes em português. Elas mostram rápido o formato da palavra."],
+        ["Quantos erros eu tenho?", "Aqui você tem 8 erros no Fácil, 7 no Médio e na palavra do dia, e 6 no Difícil. Os níveis mais difíceis começam com o poste já desenhado."],
+        ["Posso jogar a forca com um amigo?", "Sim. Escolha 2 jogadores para se revezarem digitando palavras secretas no mesmo aparelho, ou Corrida para jogar online: vocês têm a mesma palavra e quem descobrir primeiro vence."],
+      ],
+    },
     wordladder: {
       intro:
         "Jogue Escada de palavras grátis: transforme a palavra inicial na palavra final trocando uma letra por vez, e cada passo tem que ser uma palavra de verdade, como GATO, PATO, PANO, PAPO. O Fácil tem palavras de 3 letras, o Médio de 4 e o Difícil de 5, com uma escada diária nova e corridas contra um amigo.",

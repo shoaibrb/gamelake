@@ -1,0 +1,409 @@
+/* Hangman: a chalk drawing on a wooden board by the lake, the word on cream tiles below it,
+   and the language's keyboard. Hits turn lime, misses fade out (and are crossed), so colour is
+   never the only clue. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- the chalkboard ---- */
+.chalk {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(2, 18, 26, 0.45));
+  overflow: visible;
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 0.5s ease-out both;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.water {
+  stroke: #9fe3f0;
+  stroke-width: 2.6;
+}
+.missLetter {
+  font: 800 15px var(--font-display, sans-serif);
+  animation: chalkIn 0.35s ease-out both;
+}
+@keyframes chalkIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.missed {
+  opacity: 0.9;
+}
+.face {
+  animation: chalkIn 0.4s 0.3s ease-out both;
+}
+.logo image {
+  opacity: 0.92;
+}
+.figure {
+  transform-box: view-box;
+  transform-origin: 150px 104px;
+}
+/* the last miss: he tips off the plank into the lake */
+.fall {
+  animation: fall 0.9s 0.35s cubic-bezier(0.5, 0, 0.75, 0.4) both;
+}
+@keyframes fall {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  25% {
+    transform: rotate(14deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(40px, 58px) rotate(95deg);
+    opacity: 0;
+  }
+}
+.splash {
+  transform-box: view-box;
+  transform-origin: 188px 152px;
+  animation: splash 0.9s 1.15s ease-out both;
+}
+@keyframes splash {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+/* …and bobs up in a swim ring, smiling */
+.bob {
+  animation:
+    popUp 0.5s 1.7s ease-out both,
+    bob 2.4s 2.2s ease-in-out infinite;
+}
+@keyframes popUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+.cheer {
+  animation: cheer 0.55s 0.2s ease-in-out 3;
+}
+@keyframes cheer {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.sparkles {
+  animation: twinkle 1.2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---- category and word ---- */
+.cat {
+  max-width: 100%;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(6, 30, 40, 0.72);
+  box-shadow: inset 0 0 0 1.5px rgba(200, 245, 59, 0.45);
+  color: #eef6ee;
+  font: 700 14px/1.25 var(--font-sans);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cat b {
+  color: #c8f53b;
+  font-weight: 800;
+}
+.word {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  max-width: 100%;
+}
+.slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: calc(var(--tile) * 1.15);
+  border-radius: calc(var(--tile) * 0.18);
+  background: rgba(6, 30, 40, 0.55);
+  box-shadow: inset 0 -3px 0 rgba(238, 246, 238, 0.55);
+  color: #14303a;
+  font: 800 calc(var(--tile) * 0.58) / 1 var(--font-display);
+}
+.slot[data-on] {
+  background: #fff8ea;
+  box-shadow:
+    inset 0 2px 0 #fff,
+    0 4px 0 #d9c9a3;
+  animation: flipIn 0.42s ease-out both;
+}
+.slot[data-missing] {
+  background: #ffd9c2;
+  color: #b23a06;
+  box-shadow: 0 4px 0 #e0a07a;
+  animation: flipIn 0.42s ease-out both;
+}
+@keyframes flipIn {
+  0% {
+    transform: rotateY(90deg) scale(0.9);
+  }
+  60% {
+    transform: rotateY(0) scale(1.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+.won .slot[data-on] {
+  animation: hop 0.5s ease both;
+}
+@keyframes hop {
+  40% {
+    transform: translateY(-30%);
+  }
+}
+
+/* ---- keyboard ---- */
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.kb {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.kbRow {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.key {
+  --w: calc((100% - (var(--n) - 1) * 5px) / var(--n));
+  position: relative;
+  flex: 0 1 var(--w);
+  min-width: 0;
+  max-width: 54px;
+  height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--surface-sunken);
+  font: 800 19px/1 var(--font-sans);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+}
+.key:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--surface-sunken);
+}
+.key:focus-visible {
+  outline: 3px solid var(--splash);
+  outline-offset: 1px;
+}
+.key:disabled {
+  cursor: default;
+}
+.key[data-mark="hit"] {
+  background: #c8f53b;
+  color: #0a1f2b;
+  box-shadow: 0 3px 0 #5f8400;
+}
+.key[data-mark="miss"] {
+  background: var(--surface-sunken);
+  color: var(--ink);
+  opacity: 0.35;
+  box-shadow: none;
+}
+.key[data-mark="miss"]::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-18deg);
+}
+.key[data-pending] {
+  opacity: 0.6;
+}
+.keyTeach {
+  box-shadow:
+    0 0 0 3px #c8f53b,
+    0 3px 0 var(--surface-sunken);
+  animation: nudge 1s ease-in-out infinite;
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---- two players: typing the secret word ---- */
+.setup {
+  position: absolute;
+  inset: 8px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+}
+.setupCard {
+  width: min(420px, 100%);
+  display: grid;
+  gap: 10px;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: rgba(6, 30, 40, 0.95);
+  box-shadow:
+    inset 0 0 0 2px rgba(200, 245, 59, 0.35),
+    0 14px 30px rgba(2, 18, 26, 0.55);
+  color: #eef6ee;
+}
+.setupCard h2 {
+  margin: 0 0 2px;
+  font: 800 17px/1.3 var(--font-display);
+  text-align: center;
+}
+.field {
+  display: grid;
+  gap: 5px;
+  font: 700 13px var(--font-sans);
+  color: rgba(238, 246, 238, 0.8);
+}
+.inputRow {
+  display: flex;
+  gap: 6px;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #eef6ee;
+  color: #0a1f2b;
+  font: 800 18px var(--font-sans);
+  letter-spacing: 0.06em;
+}
+.input:focus-visible {
+  outline: 3px solid #c8f53b;
+  outline-offset: 1px;
+}
+.eye {
+  flex: 0 0 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.err {
+  margin: 0;
+  color: #ffb08a;
+  font: 700 13px/1.35 var(--font-sans);
+}
+.go {
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 16px var(--font-sans);
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 6px 0 4px;
+    gap: 8px;
+  }
+  .cat {
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+  .kb {
+    gap: 6px;
+  }
+  .kbRow {
+    gap: 4px;
+  }
+  .key {
+    --w: calc((100% - (var(--n) - 1) * 4px) / var(--n));
+    height: 50px;
+    font-size: 17px;
+    border-radius: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw,
+  .missLetter,
+  .face,
+  .fall,
+  .splash,
+  .bob,
+  .cheer,
+  .sparkles,
+  .slot[data-on],
+  .slot[data-missing],
+  .keyTeach {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -305,6 +305,29 @@ const es: GuideSet = {
         ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
       ],
     },
+    hangman: {
+      intro:
+        "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y carreras online con amigos.",
+      howTo: [
+        "Bajo la pizarra hay una palabra oculta, con un hueco por letra. La categoría de arriba te dice de qué tipo de palabra se trata.",
+        "Toca una letra del teclado o escríbela. Si está en la palabra, aparece en todos los huecos donde va.",
+        "Si no está, se añade un trazo de tiza: el poste, el trampolín y luego la cabeza, el cuerpo, los brazos y las piernas del muñeco.",
+        "Encuentra la palabra entera antes de quedarte sin fallos. Con el último fallo, el muñeco se cae del trampolín al lago: ¡chapuzón!",
+        "Menos fallos dan más estrellas. La palabra diaria es la misma para todos ese día; con 2 jugadores, uno escribe una palabra secreta y el otro la adivina.",
+      ],
+      tips: [
+        "Empieza por las vocales: la A, la E y la O están en casi todas las palabras y muestran enseguida su forma.",
+        "Después prueba las consonantes más comunes, como S, R, N, L y D, antes que las raras como K, W o X.",
+        "Usa la categoría: cuando ya veas algunas letras, piensa en palabras de ese grupo que encajen en los huecos.",
+        "¿Atascado? Toca Enséñame y Hops te sugiere la letra que está en más palabras que aún encajan.",
+      ],
+      faq: [
+        ["¿Cómo se juega al ahorcado?", "Un jugador piensa una palabra y marca un hueco por cada letra; el otro va diciendo letras. Una letra correcta rellena sus huecos y una incorrecta añade un trazo al dibujo. Gana quien adivina la palabra antes de que el dibujo esté completo."],
+        ["¿Con qué letra conviene empezar?", "Con las vocales: la E y la A son las letras más frecuentes en español, seguidas de la O. Muestran rápido la forma de la palabra."],
+        ["¿Cuántos fallos tengo?", "Aquí tienes 8 fallos en Fácil, 7 en Medio y en la palabra diaria, y 6 en Difícil. Los niveles difíciles empiezan con el poste ya dibujado."],
+        ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnaros escribiendo palabras secretas en el mismo dispositivo, o Carrera para jugar online: los dos tenéis la misma palabra y gana quien la encuentre primero."],
+      ],
+    },
     wordladder: {
       intro:
         "Juega gratis a Escalera de palabras: convierte la palabra inicial en la palabra final cambiando una letra cada vez, y cada paso tiene que ser una palabra real, como GATO, PATO, PALO, PELO. Fácil tiene palabras de 3 letras, Medio de 4 y Difícil de 5, con una escalera diaria nueva y carreras contra un amigo.",

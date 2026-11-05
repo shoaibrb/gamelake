@@ -47,7 +47,8 @@ export type GameArt =
   | "wordladder"
   | "golf"
   | "tripeaks"
-  | "backgammon";
+  | "backgammon"
+  | "hangman";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -79,6 +80,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "golf",
   "tripeaks",
   "backgammon",
+  "hangman",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -509,6 +511,23 @@ export const games: Game[] = [
       tr: "Her adımda tek harf değiştir, hedef kelimeye ulaş.",
       fr: "Changez une lettre à la fois jusqu'au mot d'arrivée.",
       de: "Ändere immer einen Buchstaben, bis du beim Zielwort bist.",
+    },
+  },
+  {
+    id: "hangman",
+    art: "hangman",
+    category: "word",
+    daily: true,
+    original: true,
+    name: { en: "Hangman", es: "Ahorcado", pt: "Jogo da Forca", tr: "Adam Asmaca", fr: "Pendu", de: "Galgenmännchen" },
+    slug: { en: "hangman", es: "ahorcado", pt: "jogo-da-forca", tr: "adam-asmaca", fr: "jeu-du-pendu", de: "galgenmaennchen" },
+    blurb: {
+      en: "Guess the hidden word letter by letter before the chalk figure takes a splash.",
+      es: "Adivina la palabra oculta letra a letra antes de que el muñeco se dé un chapuzón.",
+      pt: "Adivinhe a palavra escondida letra por letra antes que o boneco caia na água.",
+      tr: "Tebeşir adam suya düşmeden gizli kelimeyi harf harf bul.",
+      fr: "Devinez le mot caché lettre par lettre avant que le bonhomme fasse plouf.",
+      de: "Errate das geheime Wort Buchstabe für Buchstabe, bevor das Männchen baden geht.",
     },
   },
   {

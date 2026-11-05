@@ -99,6 +99,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     farkle: "au Farkle",
     okey: "à l'okey",
     wordladder: "à l'Échelle de mots",
+    hangman: "au pendu",
     backgammon: "au backgammon",
   },
   es: {
@@ -134,6 +135,7 @@ const WITH_ARTICLE: Partial<Record<Locale, Record<string, string>>> = {
     farkle: "al Farkle",
     okey: "al okey",
     wordladder: "a la Escalera de palabras",
+    hangman: "al ahorcado",
     backgammon: "al backgammon",
   },
 };
