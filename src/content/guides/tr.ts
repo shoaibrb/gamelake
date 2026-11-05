@@ -1336,6 +1336,39 @@ const tr: GuideSet = {
         ["Kutu Kapmaca ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme yok, hesap yok. Oyunun ortasında çıkarsan oyunun kaydedilir."],
       ],
     },
+    cribbage: {
+      intro:
+        "Cribbage'ı göl üzerinde gerçek bir çivili tahtayla, kurbağa Hops'a karşı ücretsiz online oyna. Crib'e iki kart at, 31'e giderken on beşler, çiftler ve serilerle puan topla, sonra elini açık kartla say; Hops da yüksek sesle sayar: on beş iki, on beş dört. 121'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç veya bir arkadaşınla online oyna.",
+      howTo: [
+        "Sen ve Hops 6'şar kart alırsınız. Crib'e atmak için 2 kart seç; crib, kartları dağıtan oyuncunun ek elidir. Dağıtan her elde değişir.",
+        "Desteden bir kart açılır: açık kart. Bu kart iki el ve crib için beşinci kart sayılır. Vale çıkarsa dağıtan 2 puan alır (His Heels).",
+        "Kart açma: dağıtmayan oyuncudan başlayarak sırayla birer kart açarsınız ve toplam artar. Toplamı 15 ya da 31 yapmak 2, çift 2, üçlü 6, dörtlü 12, üç veya daha fazla kartlık seri kart başına 1 puandır.",
+        "Toplam 31'i geçemez. Oynayamazsan bu bir Go'dur ve diğer oyuncu devam eder; son kartı açan 1 puan alır (tam 31'de 2). Sonra toplam 0'dan başlar; en son kart da 1 puandır.",
+        "Sayım: önce dağıtmayan, sonra dağıtan, en son crib sayılır; hepsi açık kartla birlikte. Toplamı 15 olan her kart grubu 2, her çift 2, her seri kart başına 1, eldeki 4 kart aynı renkse 4 (açık kartla 5; crib için 5'i de aynı olmalı) ve açık kartın renginde vale 1 puandır (His Nobs).",
+        "Arkadaki çivin, aldığın puan kadar öndekinin önüne atlar. 121'e ilk ulaşan, elin ortasında bile olsa hemen kazanır. Hops 91'e ulaşmadan kazanırsan skunk, 61'e ulaşmadan kazanırsan çifte skunk olur.",
+      ],
+      tips: [
+        "Kendi crib'ine birlikte işe yarayan kartlar at: bir 5, bir çift, toplamı 15 olan iki kart ya da birbirine yakın kartlar. Hops'un crib'ine papaz ile 9 gibi birbirinden uzak kartlar at; mümkünse asla 5 atma.",
+        "Puan getiren kartları tut: 10'luk kartlarla beşler, çiftler ve seriler. 10'luk kartlar 10, vale, kız ve papazdır; yani bir 5 birçok açık kartla 15 eder.",
+        "Mümkünse 5'ten küçük bir kartla başla: Hops'un sonraki kartı 15 yapamaz.",
+        "Toplamı 5'te ya da 21'de bırakmamaya çalış: destede 10 sayılan on altı kart var ve Hops'a 15 ya da 31 verir.",
+        "Hops'un kartıyla çift yapmadan önce iki kez düşün: üçlüyle 6 puan alarak karşılık verebilir.",
+        "Toplamın sonuna doğru için küçük bir kart sakla: sana 31'i ya da Go puanını getirebilir.",
+        "Öğreniyor musun? Öğret'e bas: Hops crib'e atılacak en iyi iki kartı ya da açılacak en iyi kartı seçer ve nedenini söyler. Yardımlı oyunlar alıştırma sayılır.",
+        "Daha hızlı turlar ve sayımlar için Hızlı'yı, yeşil çuha ve tahta bir cribbage tahtası için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Cribbage nasıl oynanır?", "İki oyuncu 6'şar kart alır ve 2'sini dağıtanın crib'ine atar; sonra bir açık kart çevrilir. Sırayla 31'i geçmeden kart açılır; on beşler, çiftler, seriler ve son kart puan getirir. Ardından iki el ve crib açık kartla sayılır. Puanlar tahtada çivilerle işaretlenir ve 121'e ilk ulaşan kazanır."],
+        ["Cribbage eli nasıl sayılır?", "Toplamı 15 olan her kart grubu 2, her çift 2, üç veya daha uzun her seri kart başına 1, eldeki 4 kart aynı renkse 4 (açık kart da aynıysa 5) ve açık kartın renginde vale 1 puandır. Sayarken yüksek sesle söylenir: on beş iki, on beş dört, bir çift altı…"],
+        ["Cribbage'da en yüksek el hangisi?", "29 puan: elde üç tane 5 ve dördüncü rengin valesi, açık kart olarak da o rengin 5'i. Sekiz tane on beş, dörtlü ve His Nobs eder."],
+        ["Cribbage'da skunk nedir?", "Rakip 91 puana ulaşmadan kazanmak skunk, 61'e ulaşmadan kazanmak çifte skunk'tır. İki çizgi de tahtada işaretlidir ve oyun sonu kartında gösterilir."],
+        ["His Heels ve His Nobs nedir?", "His Heels: açık kart vale ise dağıtan hemen 2 puan alır. His Nobs: bir elde ya da crib'de açık kartla aynı renkteki vale sayımda 1 puan değerindedir."],
+        ["Cribbage'da Go ne demek?", "31'i geçmeden kart açamadığında Go dersin. Diğer oyuncu açabildiği kartları açar ve son kartı açan 1 puan alır (tam 31'de 2). Sonra toplam yeniden başlar. Oyun Go'yu senin yerine söyler."],
+        ["Arkadaşımla online cribbage oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder ya da Hızlı eşleşme'yi kullan. 121'e kadar her oyun bir turdur. Masa kartları karıştırıp dağıtır, sayıma kadar kartlarını gizler ve her hamleyi kontrol eder; her sıra için 30 saniyen var. Kimse gelmezse yeri Hops alır."],
+        ["Hops ne kadar güçlü?", "Kolay seviyede Hops o an puan getireni tutar ve dikkatsiz oynar. Orta seviyede açık kartı hesaba katar ve sana kolay puan bırakmaz. Zor seviyede her atışı olası 46 açık kartın hepsiyle, crib dahil hesaplar ve kart açmayı elin sonuna kadar planlar."],
+        ["Cribbage ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
+      ],
+    },
   },
 };
 

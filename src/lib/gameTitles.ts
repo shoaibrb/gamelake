@@ -706,6 +706,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Yatzy kostenlos online spielen: fünf Würfel, drei Würfe, 13 Felder. Gegen Hops in drei Stufen, mit Freunden am Handy oder online, dazu ein Tagesspiel.",
     },
   },
+  cribbage: {
+    en: {
+      title: "Cribbage Online Free: Play Hops or a Friend",
+      description: "Play cribbage free online: six-card cribbage to 121, fifteens, pairs and runs counted for you. Beat Hops from Easy to Hard or play a friend online.",
+    },
+    es: {
+      title: "Cribbage online gratis: juega contra Hops",
+      description: "Juega al cribbage gratis: seis cartas hasta 121, con conteo automático de quinces, parejas y escaleras. Contra Hops de fácil a difícil o con amigos online.",
+    },
+    pt: {
+      title: "Cribbage online grátis: jogue contra o Hops",
+      description: "Jogue cribbage grátis: seis cartas até 121, com contagem automática de quinzes, pares e sequências. Contra o Hops do fácil ao difícil ou com amigos online.",
+    },
+    tr: {
+      title: "Cribbage oyna: ücretsiz online kart oyunu",
+      description: "Cribbage'ı ücretsiz oyna: 121'e kadar altı kartlı klasik cribbage, on beşler, çiftler ve seriler otomatik sayılır. Hops'a karşı ya da arkadaşlarınla.",
+    },
+    fr: {
+      title: "Cribbage en ligne gratuit : jouez contre Hops",
+      description: "Jouez au cribbage gratuitement : six cartes jusqu'à 121, comptage automatique des quinze, paires et suites. Trois niveaux contre Hops ou entre amis.",
+    },
+    de: {
+      title: "Cribbage online spielen: kostenlos, ohne Download",
+      description: "Cribbage kostenlos online: sechs Karten bis 121, Fünfzehner, Paare und Folgen zählt das Spiel für dich. Gegen Hops von leicht bis schwer oder mit Freunden.",
+    },
+  },
 };
 
 export function gameSeoFor(id: string, locale: Locale) {

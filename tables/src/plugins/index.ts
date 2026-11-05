@@ -39,6 +39,7 @@ import { backgammon } from "./backgammon";
 import { hangman } from "./hangman";
 import { yatzy } from "./yatzy";
 import { dotsandboxes } from "./dotsandboxes";
+import { cribbage } from "./cribbage";
 
 export const PLUGINS: Record<TableGame, Plugin> = {
   connect4,
@@ -79,4 +80,5 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   hangman,
   yatzy,
   dotsandboxes,
+  cribbage,
 };

@@ -1337,6 +1337,39 @@ const es: GuideSet = {
         ["¿El Timbiriche es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta. Si te vas a mitad de partida, se guarda."],
       ],
     },
+    cribbage: {
+      intro:
+        "Juega al cribbage gratis online contra Hops, la rana, con un tablero de clavijas de verdad sobre el lago. Echa dos cartas a la cuna, suma quinces, parejas y escaleras camino de 31 y luego cuenta tu mano con la carta de corte mientras Hops la canta en voz alta: quince dos, quince cuatro. Gana quien llega antes a 121. Elige fácil, medio o difícil, o juega online con un amigo.",
+      howTo: [
+        "Tú y Hops recibís 6 cartas cada uno. Elige 2 para echarlas a la cuna, una mano extra que es de quien reparte. El reparto cambia en cada mano.",
+        "Se da la vuelta a una carta del mazo: la carta de corte. Cuenta como quinta carta para las dos manos y para la cuna. Si es una jota, quien reparte se apunta 2 (His Heels).",
+        "Juego de cartas: empezando por quien no reparte, jugáis una carta por turno y se va sumando el total. Llegar a 15 o a 31 vale 2, una pareja 2, un trío 6, un póker 12 y una escalera de tres o más cartas 1 por carta.",
+        "La cuenta no puede pasar de 31. Si no puedes jugar, es un Go y el otro sigue; quien juega la última carta se apunta 1 (2 si llega justo a 31). Después la cuenta vuelve a 0, y la última carta de todas vale 1.",
+        "El recuento: primero cuenta quien no reparte, luego quien reparte y por último la cuna, siempre con la carta de corte. Cada grupo de cartas que suma 15 vale 2, cada pareja 2, cada escalera 1 por carta, 4 cartas del mismo palo en la mano 4 (5 con la de corte; la cuna necesita las 5) y la jota del palo de la carta de corte 1 (His Nobs).",
+        "Tu clavija de atrás salta por delante de la otra tantos agujeros como puntos haces. El primero en llegar a 121 gana al momento, aunque sea a mitad de mano. Si ganas antes de que Hops llegue a 91 es un skunk; antes de 61, un doble skunk.",
+      ],
+      tips: [
+        "En tu propia cuna, echa cartas que se lleven bien: un 5, una pareja, dos cartas que sumen 15 o cartas seguidas. En la cuna de Hops, echa cartas lejanas, como un rey y un 9, y nunca un 5 si puedes evitarlo.",
+        "Quédate con las cartas que puntúan: cincos con cartas de 10, parejas y escaleras. Las cartas de 10 son el 10, la jota, la reina y el rey, así que un 5 hace 15 con muchas cartas de corte.",
+        "Sal con una carta menor que 5 cuando puedas: nada de lo que juegue Hops después puede hacer 15.",
+        "Intenta no dejar la cuenta en 5 o en 21: dieciséis cartas del mazo valen 10 y le darían a Hops 15 o 31.",
+        "Piénsalo antes de emparejar la carta de Hops: puede responder con un trío por 6.",
+        "Guarda una carta baja para el final de la cuenta: te puede dar el 31 o el punto del Go.",
+        "¿Aprendiendo? Pulsa Enséñame: Hops elige las dos mejores cartas para la cuna, o la mejor carta para jugar, y te explica por qué. Las partidas con ayuda cuentan como práctica.",
+        "Activa Rápido para turnos y recuentos más ágiles, o el Aspecto clásico para un tapete verde y un tablero de madera.",
+      ],
+      faq: [
+        ["¿Cómo se juega al cribbage?", "Cada jugador recibe 6 cartas y echa 2 a la cuna de quien reparte; luego se descubre una carta de corte. Por turnos se juegan cartas sin pasar de 31, sumando puntos por quinces, parejas, escaleras y la última carta. Después se cuentan las dos manos y la cuna con la carta de corte. Los puntos se marcan en un tablero y gana quien llega antes a 121."],
+        ["¿Cómo se cuenta una mano de cribbage?", "Cada grupo de cartas que suma 15 vale 2, cada pareja 2, cada escalera de tres o más 1 por carta, 4 cartas del mismo palo en la mano 4 (5 si la de corte también lo es) y la jota del palo de la carta de corte 1. Se canta sobre la marcha: quince dos, quince cuatro, una pareja seis…"],
+        ["¿Cuál es la mejor mano del cribbage?", "29 puntos: tres cincos y la jota del cuarto palo en la mano, con el 5 de ese palo como carta de corte. Son ocho quinces, un póker y His Nobs."],
+        ["¿Qué es un skunk en el cribbage?", "Ganar antes de que el rival llegue a 91 puntos es un skunk, y antes de 61, un doble skunk. Las dos líneas están marcadas en el tablero y la tarjeta final lo indica."],
+        ["¿Qué son His Heels y His Nobs?", "His Heels: si la carta de corte es una jota, quien reparte se apunta 2 en el acto. His Nobs: la jota del mismo palo que la carta de corte, en una mano o en la cuna, vale 1 en el recuento."],
+        ["¿Qué significa Go en el cribbage?", "Cuando no puedes jugar sin pasar de 31, dices Go. El otro jugador juega las cartas que pueda y quien juegue la última se apunta 1 (o 2 si llega justo a 31). Luego la cuenta empieza de nuevo. El juego dice Go por ti."],
+        ["¿Puedo jugar al cribbage online con un amigo?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace, o usa la partida rápida. Cada partida a 121 es una ronda. La mesa baraja y reparte, oculta tus cartas hasta el recuento y comprueba cada jugada; tienes 30 segundos por turno. Si no llega nadie, Hops ocupa el asiento."],
+        ["¿Qué tan fuerte juega Hops?", "En fácil, Hops se queda con lo que puntúa en el momento y juega sin mucho cuidado. En medio tiene en cuenta la carta de corte y evita regalarte puntos. En difícil calcula cada descarte con las 46 cartas de corte posibles, cuna incluida, y planea sus jugadas hasta el final de la mano."],
+        ["¿El cribbage es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
+      ],
+    },
   },
 };
 

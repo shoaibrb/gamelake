@@ -54,6 +54,7 @@ import { Hangman } from "@/games/hangman/Hangman";
 import { Golf } from "@/games/golf/Golf";
 import { TriPeaks } from "@/games/tripeaks/TriPeaks";
 import { Backgammon } from "@/games/backgammon/Backgammon";
+import { Cribbage } from "@/games/cribbage/Cribbage";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 import type { Variant } from "@/lib/variants";
@@ -183,6 +184,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Yatzy locale={locale} />
       ) : game.id === "dotsandboxes" ? (
         <DotsAndBoxes locale={locale} />
+      ) : game.id === "cribbage" ? (
+        <Cribbage locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

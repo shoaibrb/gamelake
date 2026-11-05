@@ -1,0 +1,665 @@
+import type { Locale } from "@/lib/i18n";
+import type { CribNote, ItemKind, PegKind, PegWhy } from "./engine";
+
+export type CribbageStrings = {
+  help: string;
+  you: string;
+  /** "Your crib" / "Hops' crib" (the crib belongs to the dealer). */
+  cribOf: (name: string, you: boolean) => string;
+  crib: string;
+  count: string;
+  starter: string;
+  pickTwo: (crib: string) => string;
+  toCrib: string;
+  waitThrow: (name: string) => string;
+  cutCard: (card: string) => string;
+  heels: (name: string, you: boolean) => string;
+  yourTurn: (count: number) => string;
+  thinking: (name: string) => string;
+  tooHigh: (count: number) => string;
+  notYet: string;
+  saysGo: (name: string, you: boolean) => string;
+  /** Short call-outs over the pile. */
+  call: (k: PegKind, n: number, pts: number) => string;
+  go: string;
+  goPoint: string;
+  lastPoint: string;
+  heelsCall: string;
+  /** The show: whose count it is. */
+  showOf: (name: string, you: boolean, crib: boolean) => string;
+  /** One line of the count, with the running total ("Fifteen 2", "a pair is 4"…). */
+  line: (k: ItemKind, n: number, total: number) => string;
+  nineteen: string;
+  showSum: (who: string, total: number) => string;
+  nextDeal: string;
+  results: string;
+  waitNext: (name: string) => string;
+  tapSkip: string;
+  wins: (name: string) => string;
+  skunk: (name: string) => string;
+  doubleSkunk: (name: string) => string;
+  skunkLabel: string;
+  doubleSkunkLabel: string;
+  score: string;
+  deal: string;
+  fast: string;
+  resume: string;
+  board: string;
+  pegsAt: (name: string, n: number) => string;
+  teachDiscard: (toss: string, keep: string, now: number, avg: string) => string;
+  cribNote: Record<CribNote, (crib: string) => string>;
+  teachPeg: Record<PegWhy, (count: number, run: number) => string>;
+  /** "the 5 and the K" style list of cards. */
+  and: string;
+  coachTitle: string;
+  coach: string[];
+};
+
+const possessive = (n: string) => (n.endsWith("s") ? `${n}'` : `${n}'s`);
+const lower = (x: string) => x.charAt(0).toLowerCase() + x.slice(1);
+/** German genitive of a name: "Pips", but "Hops'". */
+const deGen = (n: string) => (/[sßxz]$/i.test(n) ? `${n}'` : `${n}s`);
+const trRun: Record<number, string> = { 3: "3'lü", 4: "4'lü", 5: "5'li", 6: "6'lı", 7: "7'li" };
+
+export const cribbageStrings: Record<Locale, CribbageStrings> = {
+  en: {
+    help: "Throw 2 cards to the crib, then take turns laying cards without going past 31: score fifteens, pairs and runs. Then count your hand with the starter. First to 121 wins.",
+    you: "You",
+    cribOf: (n, y) => (y ? "Your crib" : `${possessive(n)} crib`),
+    crib: "Crib",
+    count: "Count",
+    starter: "Starter",
+    pickTwo: (c) => `Pick 2 cards for ${c === "Your crib" ? "your crib" : c}.`,
+    toCrib: "To the crib",
+    waitThrow: (n) => `Waiting for ${n} to throw…`,
+    cutCard: (c) => `The starter is ${c}.`,
+    heels: (n, y) => (y ? "A Jack is cut: His Heels, 2 for you!" : `A Jack is cut: His Heels, 2 for ${n}!`),
+    yourTurn: (c) => (c ? `Your turn: the count is ${c}.` : "Your turn: lead a card."),
+    thinking: (n) => `${n} is thinking…`,
+    tooHigh: (c) => `That would go past 31: the count is ${c}.`,
+    notYet: "Wait for your turn.",
+    saysGo: (n, y) => (y ? "You can't play: Go!" : `${n} can't play: Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15 for ${p}`
+        : k === "thirtyone"
+          ? `31 for ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Pair for ${p}`
+              : n === 3
+                ? `Three of a kind for ${p}`
+                : `Four of a kind for ${p}`
+            : `Run of ${n} for ${p}`,
+    go: "Go",
+    goPoint: "1 for the go",
+    lastPoint: "1 for last card",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Your crib" : `${possessive(n)} crib`) : y ? "Your hand" : `${possessive(n)} hand`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Fifteen ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `a pair is ${t}`
+            : n === 3
+              ? `three of a kind is ${t}`
+              : `four of a kind is ${t}`
+          : k === "run"
+            ? `a run of ${n} is ${t}`
+            : k === "flush"
+              ? `a ${n}-card flush is ${t}`
+              : `his nobs is ${t}`,
+    nineteen: "Nineteen! (That's cribbage for zero.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Next deal",
+    results: "Results",
+    waitNext: (n) => `Waiting for ${n}…`,
+    tapSkip: "Tap to count faster",
+    wins: (n) => `${n} wins!`,
+    skunk: (n) => `Skunk! ${n} didn't reach 91.`,
+    doubleSkunk: (n) => `Double skunk! ${n} didn't even reach 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Double skunk",
+    score: "Score",
+    deal: "Deals",
+    fast: "Fast",
+    resume: "Welcome back! Your game is just as you left it.",
+    board: "Cribbage board",
+    pegsAt: (n, x) => `${n}: ${x} points`,
+    teachDiscard: (t, k, now, avg) => `Throw ${t} and keep ${k}: ${now} points already, about ${avg} on average after the cut.`,
+    cribNote: {
+      mine15: () => "The two you throw make 15 together, in your own crib.",
+      minePair: () => "And the pair you throw stays in your own crib.",
+      mine5: () => "A 5 in your own crib is gold: every ten-card makes 15 with it.",
+      mineRun: () => "Close cards like these can make a run in your own crib.",
+      mine: () => "They go to your own crib, so nothing is lost.",
+      theirsSafe: (c) => `They're far apart, so they give ${c} very little.`,
+      theirs5: (c) => `A 5 helps ${c}, but the cards you keep are worth even more.`,
+      theirs: (c) => `It gives ${c} a little, but your hand is worth more this way.`,
+    },
+    teachPeg: {
+      only: () => "It's the only card you can play without going past 31.",
+      thirtyone: () => "Exactly 31: 2 points!",
+      fifteen: () => "It makes the count 15: 2 points.",
+      pair: () => "Pair their card: 2 points.",
+      pairRoyal: () => "Three of a kind: 6 points!",
+      double: () => "Four of a kind: 12 points!",
+      run: (_c, r) => `It makes a run of ${r}: ${r} points.`,
+      leadLow: () => "Lead a low card: with 4 or less, nothing they play can make 15.",
+      leadPair: () => "Lead from your pair: if they pair it, you can make three of a kind for 6.",
+      lead: () => "A safe lead: it gives them the fewest ways to score.",
+      avoid: (c) => `Count ${c}: it stays off 5 and 21, where any ten-card would score for them.`,
+      squeeze: (c) => `Count ${c}: so close to 31 that they'll likely have to say Go.`,
+      safe: (c) => `Count ${c}: of your cards, this one gives them the least to score with.`,
+    },
+    and: "and",
+    coachTitle: "How to play Cribbage",
+    coach: [
+      "Pick 2 cards for the crib: an extra hand for the dealer.",
+      "Take turns laying a card. The count can't pass 31: make 15 or 31 for 2, pairs and runs score too.",
+      "Then each hand is counted with the starter card: fifteens, pairs, runs and flushes.",
+      "First to 121 wins. Stuck? Press Teach me.",
+    ],
+  },
+  es: {
+    help: "Echa 2 cartas a la cuna y luego jugad por turnos sin pasar de 31: suma quinces, parejas y escaleras. Después cuenta tu mano con la carta de corte. Gana quien llega antes a 121.",
+    you: "Tú",
+    cribOf: (n, y) => (y ? "Tu cuna" : `Cuna de ${n}`),
+    crib: "Cuna",
+    count: "Cuenta",
+    starter: "Corte",
+    pickTwo: (c) => `Elige 2 cartas para ${c === "Tu cuna" ? "tu cuna" : `la ${lower(c)}`}.`,
+    toCrib: "A la cuna",
+    waitThrow: (n) => `Esperando a que ${n} eche sus cartas…`,
+    cutCard: (c) => `La carta de corte es ${c}.`,
+    heels: (n, y) => (y ? "¡Sale una jota! His Heels: 2 para ti." : `¡Sale una jota! His Heels: 2 para ${n}.`),
+    yourTurn: (c) => (c ? `Te toca: la cuenta va en ${c}.` : "Te toca: sal con una carta."),
+    thinking: (n) => `${n} está pensando…`,
+    tooHigh: (c) => `Pasarías de 31: la cuenta va en ${c}.`,
+    notYet: "Espera tu turno.",
+    saysGo: (n, y) => (y ? "No puedes jugar: ¡Go!" : `${n} no puede jugar: ¡Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15: ${p}`
+        : k === "thirtyone"
+          ? `31: ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Pareja: ${p}`
+              : n === 3
+                ? `Trío: ${p}`
+                : `Póker: ${p}`
+            : `Escalera de ${n}: ${p}`,
+    go: "Go",
+    goPoint: "1 por el go",
+    lastPoint: "1 por la última",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Tu cuna" : `Cuna de ${n}`) : y ? "Tu mano" : `Mano de ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Quince, ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `una pareja, ${t}`
+            : n === 3
+              ? `un trío, ${t}`
+              : `un póker, ${t}`
+          : k === "run"
+            ? `escalera de ${n}, ${t}`
+            : k === "flush"
+              ? `color de ${n}, ${t}`
+              : `la jota del palo (nobs), ${t}`,
+    nineteen: "¡Diecinueve! (Así se dice cero en el cribbage.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Siguiente mano",
+    results: "Resultado",
+    waitNext: (n) => `Esperando a ${n}…`,
+    tapSkip: "Toca para contar más rápido",
+    wins: (n) => `¡Gana ${n}!`,
+    skunk: (n) => `¡Skunk! ${n} no llegó a 91.`,
+    doubleSkunk: (n) => `¡Doble skunk! ${n} ni siquiera llegó a 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Doble skunk",
+    score: "Puntos",
+    deal: "Manos",
+    fast: "Rápido",
+    resume: "¡Hola de nuevo! Tu partida está tal como la dejaste.",
+    board: "Tablero de cribbage",
+    pegsAt: (n, x) => `${n}: ${x} puntos`,
+    teachDiscard: (t, k, now, avg) => `Echa ${t} y quédate ${k}: ya son ${now} puntos, y unos ${avg} de media tras el corte.`,
+    cribNote: {
+      mine15: () => "Las dos que echas suman 15 juntas, en tu propia cuna.",
+      minePair: () => "Y la pareja que echas se queda en tu propia cuna.",
+      mine5: () => "Un 5 en tu cuna vale oro: cualquier carta de 10 hace 15 con él.",
+      mineRun: () => "Cartas seguidas como estas pueden hacer escalera en tu cuna.",
+      mine: () => "Van a tu propia cuna, así que no pierdes nada.",
+      theirsSafe: (c) => `Están lejos una de otra, así que dan muy poco a la ${lower(c)}.`,
+      theirs5: (c) => `Un 5 ayuda a la ${lower(c)}, pero lo que te quedas vale todavía más.`,
+      theirs: (c) => `Dan algo a la ${lower(c)}, pero así tu mano vale más.`,
+    },
+    teachPeg: {
+      only: () => "Es la única carta que puedes jugar sin pasar de 31.",
+      thirtyone: () => "Justo 31: ¡2 puntos!",
+      fifteen: () => "Deja la cuenta en 15: 2 puntos.",
+      pair: () => "Haz pareja con su carta: 2 puntos.",
+      pairRoyal: () => "Trío: ¡6 puntos!",
+      double: () => "Póker: ¡12 puntos!",
+      run: (_c, r) => `Hace una escalera de ${r}: ${r} puntos.`,
+      leadLow: () => "Sal con una carta baja: con 4 o menos, nada de lo que jueguen hace 15.",
+      leadPair: () => "Sal de tu pareja: si te la emparejan, harás trío por 6.",
+      lead: () => "Una salida segura: le da las menores opciones de puntuar.",
+      avoid: (c) => `Cuenta ${c}: evita el 5 y el 21, donde cualquier carta de 10 le daría puntos.`,
+      squeeze: (c) => `Cuenta ${c}: tan cerca de 31 que seguramente tendrá que decir Go.`,
+      safe: (c) => `Cuenta ${c}: de tus cartas, esta es la que menos le deja puntuar.`,
+    },
+    and: "y",
+    coachTitle: "Cómo se juega al cribbage",
+    coach: [
+      "Elige 2 cartas para la cuna: una mano extra para quien reparte.",
+      "Jugad una carta por turno sin pasar de 31: llegar a 15 o a 31 vale 2, y las parejas y escaleras también puntúan.",
+      "Después se cuenta cada mano con la carta de corte: quinces, parejas, escaleras y color.",
+      "Gana quien llega antes a 121. ¿Dudas? Pulsa Enséñame.",
+    ],
+  },
+  pt: {
+    help: "Descarte 2 cartas no crib e depois joguem em turnos sem passar de 31: marque quinzes, pares e sequências. Depois conte sua mão com a carta de corte. Vence quem chegar primeiro a 121.",
+    you: "Você",
+    cribOf: (n, y) => (y ? "Seu crib" : `Crib de ${n}`),
+    crib: "Crib",
+    count: "Contagem",
+    starter: "Corte",
+    pickTwo: (c) => `Escolha 2 cartas para o ${lower(c)}.`,
+    toCrib: "Para o crib",
+    waitThrow: (n) => `Esperando ${n} descartar…`,
+    cutCard: (c) => `A carta de corte é ${c}.`,
+    heels: (n, y) => (y ? "Saiu um valete! His Heels: 2 para você." : `Saiu um valete! His Heels: 2 para ${n}.`),
+    yourTurn: (c) => (c ? `Sua vez: a contagem está em ${c}.` : "Sua vez: jogue a primeira carta."),
+    thinking: (n) => `${n} está pensando…`,
+    tooHigh: (c) => `Passaria de 31: a contagem está em ${c}.`,
+    notYet: "Espere a sua vez.",
+    saysGo: (n, y) => (y ? "Você não pode jogar: Go!" : `${n} não pode jogar: Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15: ${p}`
+        : k === "thirtyone"
+          ? `31: ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Par: ${p}`
+              : n === 3
+                ? `Trinca: ${p}`
+                : `Quadra: ${p}`
+            : `Sequência de ${n}: ${p}`,
+    go: "Go",
+    goPoint: "1 pelo go",
+    lastPoint: "1 pela última",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Seu crib" : `Crib de ${n}`) : y ? "Sua mão" : `Mão de ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Quinze, ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `um par, ${t}`
+            : n === 3
+              ? `uma trinca, ${t}`
+              : `uma quadra, ${t}`
+          : k === "run"
+            ? `sequência de ${n}, ${t}`
+            : k === "flush"
+              ? `naipe de ${n}, ${t}`
+              : `valete do naipe (nobs), ${t}`,
+    nineteen: "Dezenove! (É como se diz zero no cribbage.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Próxima mão",
+    results: "Resultado",
+    waitNext: (n) => `Esperando ${n}…`,
+    tapSkip: "Toque para contar mais rápido",
+    wins: (n) => `${n} venceu!`,
+    skunk: (n) => `Skunk! ${n} não chegou a 91.`,
+    doubleSkunk: (n) => `Skunk duplo! ${n} nem chegou a 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Skunk duplo",
+    score: "Pontos",
+    deal: "Mãos",
+    fast: "Rápido",
+    resume: "Bem-vindo de volta! Sua partida está como você deixou.",
+    board: "Tabuleiro de cribbage",
+    pegsAt: (n, x) => `${n}: ${x} pontos`,
+    teachDiscard: (t, k, now, avg) => `Descarte ${t} e fique com ${k}: já são ${now} pontos, cerca de ${avg} em média depois do corte.`,
+    cribNote: {
+      mine15: () => "As duas que você descarta somam 15 juntas, no seu próprio crib.",
+      minePair: () => "E o par que você descarta fica no seu próprio crib.",
+      mine5: () => "Um 5 no seu crib vale ouro: qualquer carta de 10 faz 15 com ele.",
+      mineRun: () => "Cartas próximas como estas podem fazer sequência no seu crib.",
+      mine: () => "Elas vão para o seu próprio crib, então nada se perde.",
+      theirsSafe: (c) => `Estão longe uma da outra, então dão muito pouco ao ${lower(c)}.`,
+      theirs5: (c) => `Um 5 ajuda o ${lower(c)}, mas o que você guarda vale ainda mais.`,
+      theirs: (c) => `Dá um pouco ao ${lower(c)}, mas assim sua mão vale mais.`,
+    },
+    teachPeg: {
+      only: () => "É a única carta que você pode jogar sem passar de 31.",
+      thirtyone: () => "Exatamente 31: 2 pontos!",
+      fifteen: () => "Deixa a contagem em 15: 2 pontos.",
+      pair: () => "Faça par com a carta dele: 2 pontos.",
+      pairRoyal: () => "Trinca: 6 pontos!",
+      double: () => "Quadra: 12 pontos!",
+      run: (_c, r) => `Faz uma sequência de ${r}: ${r} pontos.`,
+      leadLow: () => "Abra com uma carta baixa: com 4 ou menos, nada que ele jogue faz 15.",
+      leadPair: () => "Abra com uma do seu par: se ele fizer par, você faz trinca por 6.",
+      lead: () => "Uma saída segura: dá a ele o menor número de jeitos de pontuar.",
+      avoid: (c) => `Contagem ${c}: fica longe do 5 e do 21, onde qualquer carta de 10 pontuaria para ele.`,
+      squeeze: (c) => `Contagem ${c}: tão perto de 31 que ele provavelmente vai ter de dizer Go.`,
+      safe: (c) => `Contagem ${c}: das suas cartas, esta é a que menos deixa ele pontuar.`,
+    },
+    and: "e",
+    coachTitle: "Como jogar cribbage",
+    coach: [
+      "Escolha 2 cartas para o crib: uma mão extra para quem dá as cartas.",
+      "Joguem uma carta por vez sem passar de 31: chegar a 15 ou 31 vale 2, e pares e sequências também pontuam.",
+      "Depois cada mão é contada com a carta de corte: quinzes, pares, sequências e naipe.",
+      "Vence quem chegar primeiro a 121. Na dúvida, toque em Me ensina.",
+    ],
+  },
+  tr: {
+    help: "Crib'e 2 kart at, sonra sırayla 31'i geçmeden kart aç: on beş, çift ve seri yaparak puan topla. Sonra elini açık kartla say. 121'e ilk ulaşan kazanır.",
+    you: "Sen",
+    cribOf: (n, y) => (y ? "Senin crib'in" : `${n}'un crib'i`),
+    crib: "Crib",
+    count: "Toplam",
+    starter: "Açık kart",
+    pickTwo: (c) => `${c} için 2 kart seç.`,
+    toCrib: "Crib'e at",
+    waitThrow: (n) => `${n} kartlarını atıyor…`,
+    cutCard: (c) => `Açık kart: ${c}.`,
+    heels: (n, y) => (y ? "Vale açıldı! His Heels: sana 2 puan." : `Vale açıldı! His Heels: ${n}'a 2 puan.`),
+    yourTurn: (c) => (c ? `Sıra sende: toplam ${c}.` : "Sıra sende: bir kartla başla."),
+    thinking: (n) => `${n} düşünüyor…`,
+    tooHigh: (c) => `31'i geçersin: toplam ${c}.`,
+    notYet: "Sıranı bekle.",
+    saysGo: (n, y) => (y ? "Oynayamıyorsun: Go!" : `${n} oynayamıyor: Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15: ${p} puan`
+        : k === "thirtyone"
+          ? `31: ${p} puan`
+          : k === "pair"
+            ? n === 2
+              ? `Çift: ${p} puan`
+              : n === 3
+                ? `Üçlü: ${p} puan`
+                : `Dörtlü: ${p} puan`
+            : `${trRun[n] ?? n} seri: ${p} puan`,
+    go: "Go",
+    goPoint: "Go için 1",
+    lastPoint: "Son kart için 1",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Senin crib'in" : `${n}'un crib'i`) : y ? "Senin elin" : `${n}'un eli`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `On beş, ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `bir çift, ${t}`
+            : n === 3
+              ? `üçlü, ${t}`
+              : `dörtlü, ${t}`
+          : k === "run"
+            ? `${trRun[n] ?? n} seri, ${t}`
+            : k === "flush"
+              ? `${n} kart aynı renk, ${t}`
+              : `açık kartın renginde vale (nobs), ${t}`,
+    nineteen: "On dokuz! (Cribbage'da sıfıra böyle denir.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Sonraki el",
+    results: "Sonuç",
+    waitNext: (n) => `${n} bekleniyor…`,
+    tapSkip: "Daha hızlı saymak için dokun",
+    wins: (n) => `${n} kazandı!`,
+    skunk: (n) => `Skunk! ${n} 91'e ulaşamadı.`,
+    doubleSkunk: (n) => `Çifte skunk! ${n} 61'e bile ulaşamadı.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Çifte skunk",
+    score: "Puan",
+    deal: "El",
+    fast: "Hızlı",
+    resume: "Tekrar hoş geldin! Oyunun bıraktığın gibi duruyor.",
+    board: "Cribbage tahtası",
+    pegsAt: (n, x) => `${n}: ${x} puan`,
+    teachDiscard: (t, k, now, avg) => `${t} kartlarını at, ${k} kalsın: şimdiden ${now} puan, açık karttan sonra ortalama ${avg} civarı.`,
+    cribNote: {
+      mine15: () => "Attığın iki kart birlikte 15 ediyor, üstelik kendi crib'inde.",
+      minePair: () => "Attığın çift de kendi crib'inde kalıyor.",
+      mine5: () => "Kendi crib'inde bir 5 altın değerinde: her 10'luk kartla 15 eder.",
+      mineRun: () => "Böyle yakın kartlar kendi crib'inde seri yapabilir.",
+      mine: () => "Kendi crib'ine gidiyorlar, yani hiçbir şey kaybolmuyor.",
+      theirsSafe: (c) => `Birbirlerinden uzaklar, ${c} için pek işe yaramazlar.`,
+      theirs5: (c) => `Bir 5 ${c} için iyidir ama elinde tuttukların daha da değerli.`,
+      theirs: (c) => `${c} biraz kazanır ama böyle elin daha değerli.`,
+    },
+    teachPeg: {
+      only: () => "31'i geçmeden oynayabileceğin tek kart bu.",
+      thirtyone: () => "Tam 31: 2 puan!",
+      fifteen: () => "Toplamı 15 yapar: 2 puan.",
+      pair: () => "Onun kartıyla çift yap: 2 puan.",
+      pairRoyal: () => "Üçlü: 6 puan!",
+      double: () => "Dörtlü: 12 puan!",
+      run: (_c, r) => `${trRun[r] ?? r} seri yapar: ${r} puan.`,
+      leadLow: () => "Küçük bir kartla başla: 4 veya altında, rakibin hiçbir kartla 15 yapamaz.",
+      leadPair: () => "Çiftinden birini aç: rakip çift yaparsa sen üçlüyle 6 alırsın.",
+      lead: () => "Güvenli bir başlangıç: rakibe en az puan fırsatı verir.",
+      avoid: (c) => `Toplam ${c}: 5 ve 21'den uzak durur, orada her 10'luk kart rakibe puan verir.`,
+      squeeze: (c) => `Toplam ${c}: 31'e o kadar yakın ki rakip büyük ihtimalle Go demek zorunda kalır.`,
+      safe: (c) => `Toplam ${c}: kartların içinde rakibe en az puan bırakan bu.`,
+    },
+    and: "ve",
+    coachTitle: "Cribbage nasıl oynanır",
+    coach: [
+      "Crib için 2 kart seç: dağıtanın ek eli.",
+      "Sırayla birer kart aç, toplam 31'i geçemez: 15 ya da 31 yapmak 2 puan, çift ve seriler de puan getirir.",
+      "Sonra her el açık kartla sayılır: on beşler, çiftler, seriler ve renk.",
+      "121'e ilk ulaşan kazanır. Takıldın mı? Öğret'e bas.",
+    ],
+  },
+  fr: {
+    help: "Écartez 2 cartes au crib, puis posez chacun votre tour sans dépasser 31 : marquez quinze, paires et suites. Comptez ensuite votre main avec la carte de coupe. Le premier à 121 gagne.",
+    you: "Vous",
+    cribOf: (n, y) => (y ? "Votre crib" : `Crib de ${n}`),
+    crib: "Crib",
+    count: "Total",
+    starter: "Coupe",
+    pickTwo: (c) => `Choisissez 2 cartes pour ${c === "Votre crib" ? "votre crib" : `le ${lower(c)}`}.`,
+    toCrib: "Au crib",
+    waitThrow: (n) => `${n} choisit ses cartes…`,
+    cutCard: (c) => `La carte de coupe est ${c}.`,
+    heels: (n, y) => (y ? "Un valet est coupé : His Heels, 2 pour vous !" : `Un valet est coupé : His Heels, 2 pour ${n} !`),
+    yourTurn: (c) => (c ? `À vous : le total est de ${c}.` : "À vous : entamez avec une carte."),
+    thinking: (n) => `${n} réfléchit…`,
+    tooHigh: (c) => `Vous dépasseriez 31 : le total est de ${c}.`,
+    notYet: "Attendez votre tour.",
+    saysGo: (n, y) => (y ? "Vous ne pouvez pas jouer : Go !" : `${n} ne peut pas jouer : Go !`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15 : ${p}`
+        : k === "thirtyone"
+          ? `31 : ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Paire : ${p}`
+              : n === 3
+                ? `Brelan : ${p}`
+                : `Carré : ${p}`
+            : `Suite de ${n} : ${p}`,
+    go: "Go",
+    goPoint: "1 pour le go",
+    lastPoint: "1 pour la dernière",
+    heelsCall: "His Heels : 2",
+    showOf: (n, y, c) => (c ? (y ? "Votre crib" : `Crib de ${n}`) : y ? "Votre main" : `Main de ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Quinze, ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `une paire, ${t}`
+            : n === 3
+              ? `un brelan, ${t}`
+              : `un carré, ${t}`
+          : k === "run"
+            ? `une suite de ${n}, ${t}`
+            : k === "flush"
+              ? `une couleur de ${n}, ${t}`
+              : `le valet de la couleur (nobs), ${t}`,
+    nineteen: "Dix-neuf ! (C'est zéro, au cribbage.)",
+    showSum: (w, t) => `${w} : ${t}`,
+    nextDeal: "Donne suivante",
+    results: "Résultat",
+    waitNext: (n) => `On attend ${n}…`,
+    tapSkip: "Touchez pour compter plus vite",
+    wins: (n) => `${n} gagne !`,
+    skunk: (n) => `Skunk ! ${n} n'a pas atteint 91.`,
+    doubleSkunk: (n) => `Double skunk ! ${n} n'a même pas atteint 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Double skunk",
+    score: "Score",
+    deal: "Donnes",
+    fast: "Rapide",
+    resume: "Bon retour ! Votre partie vous attend telle quelle.",
+    board: "Planche de cribbage",
+    pegsAt: (n, x) => `${n} : ${x} points`,
+    teachDiscard: (t, k, now, avg) => `Écartez ${t} et gardez ${k} : déjà ${now} points, environ ${avg} en moyenne après la coupe.`,
+    cribNote: {
+      mine15: () => "Les deux cartes écartées font 15 ensemble, dans votre propre crib.",
+      minePair: () => "Et la paire écartée reste dans votre propre crib.",
+      mine5: () => "Un 5 dans votre crib, c'est de l'or : chaque carte de 10 fait 15 avec lui.",
+      mineRun: () => "Des cartes proches comme celles-ci peuvent faire une suite dans votre crib.",
+      mine: () => "Elles vont dans votre propre crib : rien n'est perdu.",
+      theirsSafe: (c) => `Elles sont éloignées, elles n'apportent presque rien au ${lower(c)}.`,
+      theirs5: (c) => `Un 5 aide le ${lower(c)}, mais ce que vous gardez vaut encore plus.`,
+      theirs: (c) => `Cela donne un peu au ${lower(c)}, mais votre main vaut plus ainsi.`,
+    },
+    teachPeg: {
+      only: () => "C'est la seule carte que vous pouvez jouer sans dépasser 31.",
+      thirtyone: () => "Pile 31 : 2 points !",
+      fifteen: () => "Le total passe à 15 : 2 points.",
+      pair: () => "Faites la paire avec sa carte : 2 points.",
+      pairRoyal: () => "Brelan : 6 points !",
+      double: () => "Carré : 12 points !",
+      run: (_c, r) => `Cela fait une suite de ${r} : ${r} points.`,
+      leadLow: () => "Entamez petit : avec 4 ou moins, aucune carte adverse ne fait 15.",
+      leadPair: () => "Entamez dans votre paire : s'il fait la paire, vous faites le brelan pour 6.",
+      lead: () => "Une entame sûre : elle lui laisse le moins de façons de marquer.",
+      avoid: (c) => `Total ${c} : on évite 5 et 21, où n'importe quelle carte de 10 lui ferait marquer.`,
+      squeeze: (c) => `Total ${c} : si près de 31 qu'il devra sans doute dire Go.`,
+      safe: (c) => `Total ${c} : de vos cartes, c'est celle qui lui laisse le moins à marquer.`,
+    },
+    and: "et",
+    coachTitle: "Comment jouer au cribbage",
+    coach: [
+      "Choisissez 2 cartes pour le crib : une main en plus pour le donneur.",
+      "Posez chacun votre tour une carte sans dépasser 31 : 15 ou 31 valent 2, les paires et les suites marquent aussi.",
+      "Puis chaque main est comptée avec la carte de coupe : quinze, paires, suites et couleur.",
+      "Le premier à 121 gagne. Bloqué ? Touchez Apprends-moi.",
+    ],
+  },
+  de: {
+    help: "Leg 2 Karten in die Krippe, dann legt ihr abwechselnd Karten, ohne 31 zu überschreiten: Fünfzehner, Paare und Folgen zählen. Danach zählst du deine Hand mit der Startkarte. Wer zuerst 121 erreicht, gewinnt.",
+    you: "Du",
+    cribOf: (n, y) => (y ? "Deine Krippe" : `${deGen(n)} Krippe`),
+    crib: "Krippe",
+    count: "Summe",
+    starter: "Startkarte",
+    pickTwo: (c) => `Wähle 2 Karten für ${c === "Deine Krippe" ? "deine Krippe" : c}.`,
+    toCrib: "In die Krippe",
+    waitThrow: (n) => `${n} wählt noch…`,
+    cutCard: (c) => `Die Startkarte ist ${c}.`,
+    heels: (n, y) => (y ? "Ein Bube als Startkarte: His Heels, 2 für dich!" : `Ein Bube als Startkarte: His Heels, 2 für ${n}!`),
+    yourTurn: (c) => (c ? `Du bist dran: Die Summe ist ${c}.` : "Du bist dran: Spiel eine Karte aus."),
+    thinking: (n) => `${n} überlegt…`,
+    tooHigh: (c) => `Das wäre über 31: Die Summe ist ${c}.`,
+    notYet: "Warte, bis du dran bist.",
+    saysGo: (n, y) => (y ? "Du kannst nicht legen: Go!" : `${n} kann nicht legen: Go!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15: ${p}`
+        : k === "thirtyone"
+          ? `31: ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Paar: ${p}`
+              : n === 3
+                ? `Drilling: ${p}`
+                : `Vierling: ${p}`
+            : `Folge von ${n}: ${p}`,
+    go: "Go",
+    goPoint: "1 fürs Go",
+    lastPoint: "1 für die letzte",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "Deine Krippe" : `${deGen(n)} Krippe`) : y ? "Deine Hand" : `${deGen(n)} Hand`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Fünfzehn, ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `ein Paar, ${t}`
+            : n === 3
+              ? `ein Drilling, ${t}`
+              : `ein Vierling, ${t}`
+          : k === "run"
+            ? `eine Folge von ${n}, ${t}`
+            : k === "flush"
+              ? `${n} in einer Farbe, ${t}`
+              : `der Bube in Farbe (Nobs), ${t}`,
+    nineteen: "Neunzehn! (So sagt man beim Cribbage zu null.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Nächstes Spiel",
+    results: "Ergebnis",
+    waitNext: (n) => `Warte auf ${n}…`,
+    tapSkip: "Tippen, um schneller zu zählen",
+    wins: (n) => `${n} gewinnt!`,
+    skunk: (n) => `Skunk! ${n} hat 91 nicht erreicht.`,
+    doubleSkunk: (n) => `Doppel-Skunk! ${n} hat nicht mal 61 erreicht.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Doppel-Skunk",
+    score: "Punkte",
+    deal: "Spiele",
+    fast: "Schnell",
+    resume: "Willkommen zurück! Deine Partie ist noch genau so wie vorher.",
+    board: "Cribbage-Brett",
+    pegsAt: (n, x) => `${n}: ${x} Punkte`,
+    teachDiscard: (t, k, now, avg) => `Leg ${t} ab und behalte ${k}: schon ${now} Punkte, im Schnitt etwa ${avg} nach der Startkarte.`,
+    cribNote: {
+      mine15: () => "Die zwei abgelegten Karten ergeben zusammen 15, in deiner eigenen Krippe.",
+      minePair: () => "Und das abgelegte Paar bleibt in deiner eigenen Krippe.",
+      mine5: () => "Eine 5 in der eigenen Krippe ist Gold wert: Jede Zehnerkarte macht mit ihr 15.",
+      mineRun: () => "Nahe Karten wie diese können in deiner Krippe eine Folge bilden.",
+      mine: () => "Sie gehen in deine eigene Krippe, es geht also nichts verloren.",
+      theirsSafe: (c) => `Sie liegen weit auseinander und bringen ${c} kaum etwas.`,
+      theirs5: (c) => `Eine 5 hilft ${c}, aber was du behältst, ist noch mehr wert.`,
+      theirs: (c) => `Das gibt ${c} ein wenig, aber so ist deine Hand mehr wert.`,
+    },
+    teachPeg: {
+      only: () => "Das ist die einzige Karte, die du legen kannst, ohne über 31 zu kommen.",
+      thirtyone: () => "Genau 31: 2 Punkte!",
+      fifteen: () => "Damit ist die Summe 15: 2 Punkte.",
+      pair: () => "Mach ein Paar mit seiner Karte: 2 Punkte.",
+      pairRoyal: () => "Drilling: 6 Punkte!",
+      double: () => "Vierling: 12 Punkte!",
+      run: (_c, r) => `Das gibt eine Folge von ${r}: ${r} Punkte.`,
+      leadLow: () => "Spiel klein aus: Bei 4 oder weniger kann keine Karte des Gegners 15 machen.",
+      leadPair: () => "Spiel aus deinem Paar aus: Paart er, machst du den Drilling für 6.",
+      lead: () => "Ein sicheres Ausspiel: Es lässt ihm die wenigsten Wege zu punkten.",
+      avoid: (c) => `Summe ${c}: weg von 5 und 21, wo jede Zehnerkarte für ihn punkten würde.`,
+      squeeze: (c) => `Summe ${c}: so nah an 31, dass er wohl Go sagen muss.`,
+      safe: (c) => `Summe ${c}: Von deinen Karten lässt diese ihm am wenigsten zu punkten.`,
+    },
+    and: "und",
+    coachTitle: "So spielst du Cribbage",
+    coach: [
+      "Wähle 2 Karten für die Krippe: eine Extrahand für den Geber.",
+      "Legt abwechselnd je eine Karte, die Summe darf 31 nicht überschreiten: 15 oder 31 bringen 2, Paare und Folgen punkten auch.",
+      "Danach wird jede Hand mit der Startkarte gezählt: Fünfzehner, Paare, Folgen und Farbe.",
+      "Wer zuerst 121 hat, gewinnt. Unsicher? Drück Zeig's mir.",
+    ],
+  },
+};

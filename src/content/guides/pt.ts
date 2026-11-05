@@ -1336,6 +1336,39 @@ const pt: GuideSet = {
         ["O Jogo dos Pontinhos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Se você sair no meio, o jogo fica salvo."],
       ],
     },
+    cribbage: {
+      intro:
+        "Jogue cribbage grátis online contra o Hops, o sapo, com um tabuleiro de pinos de verdade sobre o lago. Descarte duas cartas no crib, marque quinzes, pares e sequências a caminho do 31 e depois conte sua mão com a carta de corte enquanto o Hops canta em voz alta: quinze dois, quinze quatro. Vence quem chegar primeiro a 121. Escolha fácil, médio ou difícil, ou jogue online com um amigo.",
+      howTo: [
+        "Você e o Hops recebem 6 cartas cada um. Escolha 2 para descartar no crib, uma mão extra que pertence a quem dá as cartas. Quem dá as cartas muda a cada mão.",
+        "Uma carta do baralho é virada: a carta de corte. Ela conta como quinta carta para as duas mãos e para o crib. Se for um valete, quem deu as cartas marca 2 (His Heels).",
+        "Jogo das cartas: começando por quem não deu as cartas, vocês jogam uma carta por vez e o total vai somando. Chegar a 15 ou a 31 vale 2, um par 2, uma trinca 6, uma quadra 12 e uma sequência de três ou mais cartas 1 por carta.",
+        "A contagem não pode passar de 31. Se você não puder jogar, é um Go e o outro continua; quem jogou por último marca 1 (2 se chegar a 31 exatos). Depois a contagem volta a 0, e a última carta de todas vale 1.",
+        "A contagem das mãos: primeiro conta quem não deu as cartas, depois quem deu e por fim o crib, sempre com a carta de corte. Cada grupo de cartas que soma 15 vale 2, cada par 2, cada sequência 1 por carta, 4 cartas do mesmo naipe na mão 4 (5 com a de corte; o crib precisa das 5) e o valete do naipe da carta de corte 1 (His Nobs).",
+        "Seu pino de trás salta à frente do outro tantos furos quantos pontos você marca. O primeiro a chegar a 121 vence na hora, mesmo no meio da mão. Se você vencer antes de o Hops chegar a 91, é um skunk; antes de 61, um skunk duplo.",
+      ],
+      tips: [
+        "No seu próprio crib, descarte cartas que combinam: um 5, um par, duas cartas que somam 15 ou cartas próximas. No crib do Hops, descarte cartas distantes, como um rei e um 9, e nunca um 5 se puder evitar.",
+        "Fique com as cartas que pontuam: cincos com cartas de 10, pares e sequências. As cartas de 10 são o 10, o valete, a dama e o rei, então um 5 faz 15 com muitas cartas de corte.",
+        "Abra com uma carta menor que 5 quando puder: nada que o Hops jogar em seguida faz 15.",
+        "Evite deixar a contagem em 5 ou 21: dezesseis cartas do baralho valem 10 e dariam ao Hops 15 ou 31.",
+        "Pense duas vezes antes de fazer par com a carta do Hops: ele pode responder com uma trinca por 6.",
+        "Guarde uma carta baixa para o fim da contagem: ela pode render o 31 ou o ponto do Go.",
+        "Aprendendo? Toque em Me ensina: o Hops escolhe as duas melhores cartas para o crib, ou a melhor carta para jogar, e explica por quê. Partidas com ajuda contam como treino.",
+        "Ligue o Rápido para turnos e contagens mais ágeis, ou o Visual clássico para um feltro verde e um tabuleiro de madeira.",
+      ],
+      faq: [
+        ["Como se joga cribbage?", "Cada jogador recebe 6 cartas e descarta 2 no crib de quem deu as cartas; depois uma carta de corte é virada. Em turnos, jogam-se cartas sem passar de 31, marcando pontos por quinzes, pares, sequências e pela última carta. Depois as duas mãos e o crib são contados com a carta de corte. Os pontos são marcados num tabuleiro, e vence quem chegar primeiro a 121."],
+        ["Como se conta uma mão de cribbage?", "Cada grupo de cartas que soma 15 vale 2, cada par 2, cada sequência de três ou mais 1 por carta, 4 cartas do mesmo naipe na mão 4 (5 se a de corte também for) e o valete do naipe da carta de corte 1. Conta-se em voz alta: quinze dois, quinze quatro, um par seis…"],
+        ["Qual é a maior mão do cribbage?", "29 pontos: três cincos e o valete do quarto naipe na mão, com o 5 desse naipe como carta de corte. São oito quinzes, uma quadra e His Nobs."],
+        ["O que é um skunk no cribbage?", "Vencer antes de o adversário chegar a 91 pontos é um skunk, e antes de 61, um skunk duplo. As duas linhas aparecem no tabuleiro e o cartão final mostra quando acontece."],
+        ["O que são His Heels e His Nobs?", "His Heels: se a carta de corte for um valete, quem deu as cartas marca 2 na hora. His Nobs: o valete do mesmo naipe da carta de corte, numa mão ou no crib, vale 1 na contagem."],
+        ["O que significa Go no cribbage?", "Quando você não pode jogar sem passar de 31, diz Go. O outro jogador joga as cartas que puder, e quem jogar por último marca 1 (ou 2 se chegar a 31 exatos). Depois a contagem recomeça. O jogo diz Go por você."],
+        ["Posso jogar cribbage online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link, ou use a Partida rápida. Cada jogo até 121 é uma rodada. A mesa embaralha e dá as cartas, esconde suas cartas até a contagem e confere cada jogada; você tem 30 segundos por vez. Se ninguém aparecer, o Hops ocupa o lugar."],
+        ["O Hops joga bem?", "No fácil, o Hops fica com o que pontua na hora e joga sem muito cuidado. No médio ele pensa na carta de corte e evita dar pontos fáceis. No difícil ele calcula cada descarte com as 46 cartas de corte possíveis, crib incluído, e planeja as jogadas até o fim da mão."],
+        ["O cribbage é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
+      ],
+    },
   },
 };
 

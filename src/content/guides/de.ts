@@ -1336,6 +1336,39 @@ const de: GuideSet = {
         ["Ist Käsekästchen kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Gehst du mitten im Spiel, wird es gespeichert."],
       ],
     },
+    cribbage: {
+      intro:
+        "Spiel Cribbage kostenlos online gegen Hops, den Frosch, mit einem echten Steckbrett auf dem See. Leg zwei Karten in die Krippe, sammle auf dem Weg zur 31 Punkte für Fünfzehner, Paare und Folgen und zähl danach deine Hand mit der Startkarte, während Hops laut mitzählt: Fünfzehn zwei, fünfzehn vier. Wer zuerst 121 erreicht, gewinnt. Wähle Leicht, Mittel oder Schwer oder spiel online mit Freunden.",
+      howTo: [
+        "Du und Hops bekommt je 6 Karten. Wähle 2 davon für die Krippe, eine zusätzliche Hand, die dem Geber gehört. Der Geber wechselt jedes Spiel.",
+        "Eine Karte vom Stapel wird aufgedeckt: die Startkarte. Sie zählt als fünfte Karte für beide Hände und die Krippe. Ist sie ein Bube, bekommt der Geber 2 Punkte (His Heels).",
+        "Das Auslegen: Beginnend mit dem, der nicht gibt, legt ihr abwechselnd je eine Karte und die Summe wächst. 15 oder 31 zu erreichen bringt 2, ein Paar 2, ein Drilling 6, ein Vierling 12 und eine Folge aus drei oder mehr Karten 1 pro Karte.",
+        "Die Summe darf 31 nicht überschreiten. Kannst du nicht legen, ist es ein Go und der andere macht weiter; wer zuletzt gelegt hat, bekommt 1 (2 für genau 31). Dann beginnt die Summe wieder bei 0, und die allerletzte Karte bringt 1.",
+        "Die Wertung: Zuerst zählt der Nicht-Geber, dann der Geber, dann die Krippe, jeweils mit der Startkarte. Jede Kartengruppe mit der Summe 15 bringt 2, jedes Paar 2, jede Folge 1 pro Karte, 4 Karten einer Farbe auf der Hand 4 (mit passender Startkarte 5; die Krippe braucht alle 5) und der Bube in der Farbe der Startkarte 1 (His Nobs).",
+        "Dein hinterer Stecker springt um so viele Löcher vor den vorderen, wie du Punkte machst. Wer zuerst 121 erreicht, gewinnt sofort, auch mitten im Spiel. Gewinnst du, bevor Hops 91 erreicht, ist das ein Skunk, vor 61 ein Doppel-Skunk.",
+      ],
+      tips: [
+        "In die eigene Krippe gehören Karten, die zusammenpassen: eine 5, ein Paar, zwei Karten mit der Summe 15 oder nahe beieinander liegende Karten. In Hops' Krippe legst du weit auseinander liegende Karten wie einen König und eine 9, und möglichst nie eine 5.",
+        "Behalte die Karten, die punkten: Fünfen mit Zehnerkarten, Paare und Folgen. Zehnerkarten sind 10, Bube, Dame und König, also macht eine 5 mit vielen Startkarten 15.",
+        "Spiel möglichst eine Karte unter 5 aus: Dann kann Hops' nächste Karte keine 15 machen.",
+        "Lass die Summe nicht bei 5 oder 21 stehen: Sechzehn Karten im Stapel zählen 10 und würden Hops 15 oder 31 bringen.",
+        "Überleg zweimal, bevor du Hops' Karte paarst: Er kann mit einem Drilling für 6 antworten.",
+        "Heb dir eine kleine Karte für das Ende der Runde auf: Sie kann dir die 31 oder den Punkt fürs Go bringen.",
+        "Am Lernen? Drück Zeig's mir: Hops wählt die zwei besten Karten für die Krippe oder die beste Karte zum Legen und sagt, warum. Gecoachte Partien zählen als Übung.",
+        "Schalte Schnell ein für flottere Züge und Wertungen, oder den Klassischen Look für grünen Filz und ein Holzbrett.",
+      ],
+      faq: [
+        ["Wie spielt man Cribbage?", "Jeder Spieler bekommt 6 Karten und legt 2 in die Krippe des Gebers, dann wird eine Startkarte aufgedeckt. Abwechselnd werden Karten gelegt, ohne 31 zu überschreiten; Fünfzehner, Paare, Folgen und die letzte Karte bringen Punkte. Danach werden beide Hände und die Krippe mit der Startkarte gezählt. Die Punkte werden auf einem Brett gesteckt, und wer zuerst 121 erreicht, gewinnt."],
+        ["Wie zählt man eine Cribbage-Hand?", "Jede Kartengruppe mit der Summe 15 bringt 2, jedes Paar 2, jede Folge aus drei oder mehr Karten 1 pro Karte, 4 Karten einer Farbe auf der Hand 4 (5, wenn die Startkarte passt) und der Bube in der Farbe der Startkarte 1. Man zählt laut mit: Fünfzehn zwei, fünfzehn vier, ein Paar sechs …"],
+        ["Was ist die höchste Hand beim Cribbage?", "29 Punkte: drei Fünfen und der Bube der vierten Farbe auf der Hand, dazu die 5 dieser Farbe als Startkarte. Das sind acht Fünfzehner, ein Vierling und His Nobs."],
+        ["Was ist ein Skunk beim Cribbage?", "Gewinnt man, bevor der Gegner 91 Punkte hat, ist das ein Skunk, vor 61 ein Doppel-Skunk. Beide Linien sind auf dem Brett markiert, und die Endkarte zeigt es an."],
+        ["Was sind His Heels und His Nobs?", "His Heels: Ist die Startkarte ein Bube, bekommt der Geber sofort 2 Punkte. His Nobs: Der Bube in der Farbe der Startkarte bringt in einer Hand oder der Krippe 1 Punkt."],
+        ["Was bedeutet Go beim Cribbage?", "Kannst du keine Karte legen, ohne über 31 zu kommen, sagst du Go. Der andere legt alle Karten, die noch gehen, und wer zuletzt gelegt hat, bekommt 1 (oder 2 für genau 31). Dann beginnt die Summe von vorn. Das Spiel sagt Go für dich."],
+        ["Kann ich online mit Freunden Cribbage spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link, oder nutze Schnelles Spiel. Jede Partie bis 121 ist eine Runde. Der Tisch mischt und gibt, hält deine Karten bis zur Wertung verdeckt und prüft jeden Zug; du hast 30 Sekunden pro Zug. Kommt niemand, setzt sich Hops an den Platz."],
+        ["Wie stark ist Hops?", "Auf Leicht behält Hops, was sofort punktet, und legt eher sorglos. Auf Mittel denkt er an die Startkarte und schenkt dir keine leichten Punkte. Auf Schwer rechnet er jedes Ablegen über alle 46 möglichen Startkarten durch, Krippe eingeschlossen, und plant sein Auslegen bis zum Ende des Spiels."],
+        ["Ist Cribbage kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
+      ],
+    },
   },
 };
 

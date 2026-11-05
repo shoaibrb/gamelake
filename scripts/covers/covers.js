@@ -1991,6 +1991,58 @@ function dotsandboxes() {
   return o;
 }
 
+/* ---------- Cribbage: a wooden pegging board with leapfrogging pegs, Hops peeking over it, the 29 hand in front ---------- */
+function cribbage() {
+  let o = sh(200, 350, 168, 15, 0.3);
+  // Hops peeking over the far edge of the board
+  const hx = 200, hy = 66;
+  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
+  for (const d of [-18, 18])
+    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
+  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
+  // the board: three streets, a lane for each player, holes in groups of five
+  const bx = 26, by = 78, bw = 348, bh = 128;
+  o += sh(200, 218, 170, 10, 0.3) + slab(bx, by, bw, bh, 20, "#8A6234", "#4A3118", 9);
+  o += `<rect x="${bx + 6}" y="${by + 5}" width="${bw - 12}" height="5" rx="2.5" fill="#A87A45" opacity=".7"/>`;
+  const x0 = bx + 40, step = 8, gap = 5;
+  const xOf = (i) => x0 + i * step + Math.floor(i / 5) * gap;
+  const xEnd = xOf(29);
+  const lanes = [-8, 8];
+  const rows = [by + 30, by + 66, by + 102];
+  rows.forEach((y) => {
+    o += `<rect x="${f(x0 - 12)}" y="${y - 17}" width="${f(xEnd - x0 + 24)}" height="34" rx="17" fill="#6B4220"/>`;
+    o += `<rect x="${f(x0 - 12)}" y="${y - 17}" width="${f(xEnd - x0 + 24)}" height="3" rx="1.5" fill="#4A2A10" opacity=".7"/>`;
+    for (const l of lanes) for (let i = 0; i < 30; i++) o += `<circle cx="${f(xOf(i))}" cy="${y + l}" r="2.3" fill="#2B1606"/>`;
+  });
+  // the finish: a lily pad at the end of the last street
+  o += pad(xEnd + 27, rows[2], 13, "#9BE36B", "#4E9A2E");
+  o += `<circle cx="${f(xEnd + 27)}" cy="${rows[2]}" r="3" fill="#2B1606"/>`;
+  // start holes on the left
+  for (const l of lanes) o += `<circle cx="${bx + 16}" cy="${rows[0] + l}" r="2.3" fill="#2B1606"/><circle cx="${bx + 24}" cy="${rows[0] + l}" r="2.3" fill="#2B1606"/>`;
+  const peg = (x, y, face, dark) =>
+    `<ellipse cx="${f(x + 1)}" cy="${f(y + 4.5)}" rx="7" ry="3.4" fill="#2B1606" opacity=".55"/>` +
+    `<circle cx="${f(x)}" cy="${f(y + 2)}" r="7.4" fill="${dark}"/><circle cx="${f(x)}" cy="${f(y)}" r="7.4" fill="${face}"/>` +
+    `<ellipse cx="${f(x - 2.4)}" cy="${f(y - 2.6)}" rx="2.6" ry="1.7" fill="#fff" opacity=".75"/>`;
+  // Hops' green pegs on the far lane, your gold pegs on the near one; the gold back peg leaps ahead
+  o += peg(xOf(8), rows[1] - 8, "#74C64A", "#2F7A1E") + peg(xOf(17), rows[1] - 8, "#74C64A", "#2F7A1E");
+  const ax = xOf(4), ay = rows[1] + 8, tx = xOf(22), ty = rows[1] + 8;
+  o += peg(xOf(13), rows[1] + 8, "#FFC93C", "#B8860B");
+  o += `<path d="M${f(ax)} ${f(ay - 9)} Q${f((ax + tx) / 2)} ${f(ay - 52)} ${f(tx)} ${f(ty - 10)}" fill="none" stroke="${LIME}" stroke-width="3" stroke-dasharray="5 5"/>`;
+  o += `<circle cx="${f(ax)}" cy="${f(ay)}" r="5" fill="none" stroke="${LIME}" stroke-width="2" opacity=".6"/>`;
+  o += peg(tx, ty, "#FFC93C", "#B8860B");
+  // the best hand there is: three 5s and the Jack, with a 5 turned up as the starter
+  o += `<ellipse cx="186" cy="300" rx="120" ry="58" fill="${LIME}" opacity=".14"/>`;
+  o += sh(176, 352, 96, 9, 0.3);
+  const hand = ["5h", "5c", "5d", "Js"];
+  hand.forEach((c, i) => {
+    const r = (i - 1.5) * 11;
+    o += `<g transform="rotate(${r} 166 470)">${card(138, 238, 58, 82, c, true)}</g>`;
+  });
+  o += sh(318, 344, 34, 7, 0.3);
+  o += `<g transform="rotate(9 316 300)">${card(288, 256, 58, 82, "5s", true)}</g>`;
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2020,6 +2072,7 @@ const COVERS = {
   hangman,
   yatzy,
   dotsandboxes,
+  cribbage,
 };
 
 const q = new URLSearchParams(location.search);
