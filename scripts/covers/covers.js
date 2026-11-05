@@ -42,6 +42,52 @@ const SUIT = {
   c: "M10 1 A4.7 4.7 0 0 1 13.6 8.8 A4.7 4.7 0 1 1 11.6 15.4 L13.2 19.6 H6.8 L8.4 15.4 A4.7 4.7 0 1 1 6.4 8.8 A4.7 4.7 0 0 1 10 1Z",
 };
 const RED = "#D7263D";
+/* ---------- rich materials (lit felt, wood rims, soft shadows, glow) ---------- */
+/** A soft, blurred contact shadow. */
+const ssh = (cx, cy, rx, ry, o = 0.45, blur = 6) => {
+  const id = U("ss");
+  return `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${blur}"/></filter>` +
+    `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="#02121a" opacity="${o}" filter="url(#${id})"/>`;
+};
+/** A blurred glow. */
+const glowAt = (cx, cy, r, color, o = 0.6, blur = 14) => {
+  const id = U("gw");
+  return `<filter id="${id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${blur}"/></filter>` +
+    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${color}" opacity="${o}" filter="url(#${id})"/>`;
+};
+/** A four-point sparkle. */
+const sparkle = (x, y, r, color = "#FFF6C8", o = 1) =>
+  `<path d="M${f(x)} ${f(y - r)} Q${f(x + r * 0.16)} ${f(y - r * 0.16)} ${f(x + r)} ${f(y)} Q${f(x + r * 0.16)} ${f(y + r * 0.16)} ${f(x)} ${f(y + r)} Q${f(x - r * 0.16)} ${f(y + r * 0.16)} ${f(x - r)} ${f(y)} Q${f(x - r * 0.16)} ${f(y - r * 0.16)} ${f(x)} ${f(y - r)}Z" fill="${color}" opacity="${o}"/>`;
+/** Felt texture + lighting for a shape given as SVG markup (`shape` must be a single element without fill). */
+function felt(shape, { light = "#2FA572", mid = "#1B7A54", dark = "#0B4A37", spotX = 50, spotY = 30 } = {}) {
+  const g = U("fg"), n = U("fn"), c = U("fc"), v = U("fv");
+  return `<defs><radialGradient id="${g}" cx="${spotX}%" cy="${spotY}%" r="80%"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient>` +
+    `<filter id="${n}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .09 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>` +
+    `<clipPath id="${c}">${shape}</clipPath>` +
+    `<radialGradient id="${v}" cx="50%" cy="45%" r="62%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient></defs>` +
+    shape.replace("/>", ` fill="url(#${g})"/>`) +
+    `<g clip-path="url(#${c})"><rect width="400" height="400" fill="#fff" filter="url(#${n})"/>${shape.replace("/>", ` fill="url(#${v})"/>`)}</g>`;
+}
+/** Polished wood: vertical gradient, grain lines and a top highlight, for a shape given as markup. */
+function wood(shape, { top = "#B07A45", bot = "#6B4220", grain = 7 } = {}) {
+  const g = U("wg"), c = U("wc");
+  let lines = "";
+  const r = rng(grain);
+  for (let i = 0; i < 26; i++) {
+    const y = 20 + i * 15 + r() * 8, a = 3 + r() * 5;
+    lines += `<path d="M0 ${f(y)} C100 ${f(y - a)} 200 ${f(y + a)} 400 ${f(y - a * 0.5)}" stroke="#3B220F" stroke-width="${f(0.8 + r() * 1.2)}" opacity="${f(0.12 + r() * 0.12)}" fill="none"/>`;
+  }
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient><clipPath id="${c}">${shape}</clipPath></defs>` +
+    shape.replace("/>", ` fill="url(#${g})"/>`) + `<g clip-path="url(#${c})">${lines}</g>`;
+}
+/** An overhead spotlight pool. */
+const spot = (cx, cy, rx, ry, o = 0.16) => {
+  const id = U("sp");
+  return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFF6D6" stop-opacity="${o}"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
+};
+/** A small heart shape (for little floating hearts). */
+const heartAt = (x, y, s, color = RED, o = 1) => `<path d="${SUIT.h}" transform="translate(${f(x - s / 2)} ${f(y - s / 2)}) scale(${f(s / 20)})" fill="${color}" opacity="${o}"/>`;
+
 const suitAt = (s, x, y, size) =>
   `<path d="${SUIT[s]}" transform="translate(${f(x)} ${f(y)}) scale(${f(size / 20)})" fill="${s === "h" || s === "d" ? RED : INK}"/>`;
 
@@ -1391,30 +1437,42 @@ function groups() {
 
 /* ---------- 27. Hearts: Hops across a round table, the Queen of spades landing on a trick, your hand fanned below ---------- */
 function hearts() {
-  let o = sh(200, 348, 168, 15, 0.3);
-  // the far side of the table, nobody in view
-  const hx = 200, hy = 92;
-  // the round green table
-  o += `<ellipse cx="200" cy="222" rx="176" ry="112" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="176" ry="112" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="212" rx="156" ry="96" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
-  // Hop's cards held up behind the rim
-  for (const [dx, r] of [[-30, -14], [-10, -5], [10, 5], [30, 14]])
-    o += `<g transform="rotate(${r} ${hx + dx} 128)">${card(hx + dx - 15, 104, 30, 42, null)}</g>`;
-  // the trick in the middle: two hearts, a club, and the Queen of spades dropping on top
+  let o = ssh(200, 350, 176, 18, 0.55, 8);
+  // the round table: wood rim, lit felt, a stitched line
+  o += wood(`<ellipse cx="200" cy="216" rx="184" ry="120"/>`);
+  o += `<path d="M30 200 C40 120 120 98 200 97 C280 98 360 120 370 200" fill="none" stroke="#E0A867" stroke-width="2.5" opacity=".6"/>`;
+  o += felt(`<ellipse cx="200" cy="210" rx="166" ry="104"/>`, { spotY: 38 });
+  o += `<ellipse cx="200" cy="210" rx="150" ry="91" fill="none" stroke="#7FD9A8" stroke-width="1.6" stroke-dasharray="5 6" opacity=".35"/>`;
+  o += spot(200, 196, 150, 86, 0.18);
+  // three opponents' hands held up round the table
+  const backs = (cx, cy, rot) => {
+    let b = ssh(cx, cy + 22, 34, 7, 0.4, 4) + `<g transform="rotate(${rot} ${cx} ${cy})">`;
+    for (const [dx, r] of [[-18, -16], [-6, -5], [6, 5], [18, 16]]) b += `<g transform="rotate(${r} ${cx + dx} ${cy + 26})">${card(cx + dx - 13, cy - 18, 26, 36, null)}</g>`;
+    return b + "</g>";
+  };
+  o += backs(200, 108, 0) + backs(62, 196, -78) + backs(338, 196, 78);
+  // the trick: two hearts and a club, with the Queen of spades crashing down on top
   const w = 50, h = 70;
-  o += `<g transform="rotate(-12 150 196)">${card(125, 160, w, h, "9c", true)}</g>`;
-  o += `<g transform="rotate(10 252 192)">${card(227, 156, w, h, "Kh", true)}</g>`;
-  o += `<g transform="rotate(-3 200 172)">${card(175, 136, w, h, "5h", true)}</g>`;
-  o += sh(206, 262, 34, 7, 0.3);
+  o += ssh(152, 236, 30, 8, 0.4, 4) + `<g transform="rotate(-14 150 196)">${card(125, 160, w, h, "9c", true)}</g>`;
+  o += ssh(254, 232, 30, 8, 0.4, 4) + `<g transform="rotate(12 252 192)">${card(227, 156, w, h, "Kh", true)}</g>`;
+  o += ssh(202, 214, 28, 7, 0.4, 4) + `<g transform="rotate(-4 200 172)">${card(175, 136, w, h, "5h", true)}</g>`;
+  // the Queen's fall: a purple glow and speed lines
+  o += glowAt(206, 216, 46, "#8C5CF0", 0.55, 16);
+  o += ssh(208, 266, 36, 8, 0.5, 5);
   o += `<g transform="rotate(7 204 214)">${card(176, 172, 58, 82, "Qs", true)}</g>`;
+  o += sparkle(250, 168, 8, "#E9DDFF") + sparkle(160, 176, 5, "#E9DDFF", 0.8);
+  // hearts drifting up off the trick
+  o += heartAt(122, 140, 14, RED, 0.85) + heartAt(286, 132, 11, RED, 0.75) + heartAt(300, 104, 8, RED, 0.5);
   // your hand, fanned at the bottom
   const hand = ["2c", "As", "Ah", "10h", "7h"];
+  o += ssh(200, 352, 120, 12, 0.5, 8);
   hand.forEach((c, i) => {
     const r = (i - 2) * 10.5;
     o += `<g transform="rotate(${r} 200 540)">${card(176, 270, 48, 68, c, true)}</g>`;
   });
   return o;
 }
+
 
 /* ---------- Spades: the Ace of spades trumps the trick on a felt table, bids on the lily-pad chips ---------- */
 function spades() {
@@ -1587,26 +1645,31 @@ function cubeDie(x, y, s, front, top, right, rot = 0, glow = false) {
   return o + `</g>`;
 }
 function farkle() {
-  let o = sh(200, 352, 166, 15, 0.3);
-  // the far rim
-  const hx = 200, hy = 96;
-  // the wooden tray with its felt
-  o += `<rect x="30" y="128" width="340" height="212" rx="34" fill="#3B220F"/><rect x="30" y="120" width="340" height="212" rx="34" fill="#8A5A32"/>`;
-  o += `<rect x="46" y="136" width="308" height="180" rx="24" fill="#0E5A47"/><rect x="46" y="140" width="308" height="176" rx="24" fill="#1D7A55"/>`;
-  o += `<ellipse cx="200" cy="200" rx="130" ry="50" fill="#2E9468" opacity=".35"/>`;
+  let o = ssh(200, 350, 176, 18, 0.55, 8);
+  // the wooden tray: polished rim, lit felt with an inner shadow
+  o += wood(`<rect x="26" y="116" width="348" height="222" rx="38"/>`);
+  o += `<rect x="27" y="117" width="346" height="220" rx="37" fill="none" stroke="#E7B27A" stroke-width="2" opacity=".5"/>`;
+  o += felt(`<rect x="46" y="136" width="308" height="182" rx="24"/>`, { spotY: 30 });
+  o += `<rect x="46" y="136" width="308" height="182" rx="24" fill="none" stroke="#06261c" stroke-width="6" opacity=".35"/>`;
+  o += spot(200, 200, 160, 90, 0.2);
   // a triple of 1s set aside, glowing lime
-  o += sh(130, 300, 92, 9, 0.35);
-  o += `<rect x="50" y="212" width="204" height="86" rx="22" fill="${LIME}" opacity=".5"/>`;
-  [[60, 236], [122, 236], [184, 236]].forEach(([x, y], i) => (o += cubeDie(x, y, 46, 1, [5, 3, 2][i], [4, 6, 3][i])));
-  // a 5 that just landed
-  o += sh(298, 300, 34, 7, 0.35) + cubeDie(270, 232, 52, 5, 1, 4, 8);
-  // two dice still tumbling through the air
-  o += `<path d="M330 92 Q300 140 282 170" stroke="#EEF6EE" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="2 12" opacity=".7"/>`;
-  o += `<path d="M120 70 Q150 120 168 160" stroke="#EEF6EE" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="2 12" opacity=".7"/>`;
-  o += sh(232, 222, 26, 5, 0.25) + cubeDie(250, 150, 50, 6, 2, 3, -24);
-  o += sh(168, 214, 22, 4, 0.22) + cubeDie(146, 150, 44, 4, 5, 1, 30);
+  o += glowAt(152, 262, 70, LIME, 0.45, 18);
+  o += `<rect x="54" y="214" width="200" height="86" rx="22" fill="none" stroke="${LIME}" stroke-width="3" opacity=".9"/>`;
+  o += ssh(152, 302, 96, 9, 0.5, 5);
+  [[64, 238], [124, 238], [184, 238]].forEach(([x, y], i) => (o += cubeDie(x, y, 46, 1, [5, 3, 2][i], [4, 6, 3][i])));
+  o += sparkle(250, 214, 9) + sparkle(62, 222, 6, "#FFF6C8", 0.8);
+  // a 5 that just landed, with a little skid
+  o += `<path d="M262 300 Q290 304 318 300" stroke="#9FE3BE" stroke-width="3" stroke-linecap="round" fill="none" opacity=".4"/>`;
+  o += ssh(300, 302, 34, 7, 0.5, 4) + cubeDie(274, 234, 52, 5, 1, 4, 8);
+  // two dice tumbling through the air, with motion trails
+  const trail = (d) => `<path d="${d}" stroke="#EAF7F0" stroke-width="10" stroke-linecap="round" fill="none" opacity=".14"/><path d="${d}" stroke="#EAF7F0" stroke-width="3" stroke-linecap="round" fill="none" stroke-dasharray="2 10" opacity=".7"/>`;
+  o += trail("M344 56 Q314 110 290 150") + trail("M104 50 Q134 104 156 146");
+  o += ssh(240, 232, 28, 6, 0.4, 5) + cubeDie(252, 146, 50, 6, 2, 3, -24);
+  o += ssh(172, 226, 24, 5, 0.38, 5) + cubeDie(146, 146, 44, 4, 5, 1, 30);
+  o += sparkle(316, 110, 6, "#FFF6C8", 0.9) + sparkle(116, 92, 5, "#FFF6C8", 0.7);
   return o;
 }
+
 /* ---------- Yatzy: five 6s glowing on the felt, Hops cheering over the rim, the score pad with a circled 50 ---------- */
 function yatzy() {
   let o = sh(200, 354, 170, 14, 0.3);
