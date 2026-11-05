@@ -1,7 +1,8 @@
 "use client";
 
 import { TeachButton, type TeachControl } from "./TeachButton";
-import { SponsorEndBrand } from "./SponsorMark";
+import { SponsorChip, SponsorEndBrand } from "./SponsorMark";
+import { useSponsorAccent } from "./SponsorContext";
 import {
   useEffect,
   useLayoutEffect,
@@ -89,6 +90,8 @@ type Props = {
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
+  // a sponsor's colour theme: the main buttons and highlights take the sponsor's accent (gamelake.com only)
+  const accent = useSponsorAccent();
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -184,7 +187,14 @@ export function GameShell(p: Props) {
   const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
 
   return (
-    <div className={`${ms.root} ${s.root}`}>
+    <div
+      className={`${ms.root} ${s.root}`}
+      style={
+        accent
+          ? ({ "--splash": accent.accent, "--splash-text": accent.accent, "--on-splash": accent.onAccent } as CSSProperties)
+          : undefined
+      }
+    >
       <div className={ms.top}>
         <div ref={segRef} className={ms.seg} role="group" aria-label={t.difficulty}>
           {p.modes.map((m) => (
@@ -215,7 +225,10 @@ export function GameShell(p: Props) {
             </button>
           ))}
         </div>
-        <div className={ms.stats}>{p.stats}</div>
+        <div className={ms.stats}>
+          <SponsorChip locale={p.locale} />
+          {p.stats}
+        </div>
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`}>
