@@ -29,7 +29,7 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı kurbağa Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen ve Hops, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
@@ -305,6 +305,31 @@ const tr: GuideSet = {
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış'ı seç, sonra Arkadaşınla oyna ile bağlantı gönder. İkiniz de aynı harfleri alırsınız; bütün kelimeleri önce çözen kazanır."],
       ],
     },
+    memory: {
+      intro:
+        "Hafıza oyununu ücretsiz oyna: her seferinde iki kart çevir ve bütün eşleri bul. Göl hayvanları ya da göl kıyısı resimleriyle 6 ila 18 çiftlik bir tahta seç, tek başına rekorunu geç, Hops'a Kolay, Orta ya da Zor seviyede meydan oku, arkadaşlarınla aynı cihazda ya da çevrimiçi oyna ve herkes için aynı olan günlük tahtayı dene.",
+      howTo: [
+        "Bütün kartlar kapalı başlar. Bir kartı çevirmek için ona dokun, sonra ikinci bir karta dokun.",
+        "İki resim aynıysa çift senindir ve yeniden oynarsın. Aynı değilse iki kart geri kapanır: yerlerini aklında tut!",
+        "Tek kişilik oyunda tahtayı olabildiğince az turda bitir. Daha az tur daha çok yıldız getirir ve her tahta boyu için en iyi skorun saklanır.",
+        "Hops'a ya da arkadaşlarına karşı sırayla oynanır. Son çift bulunduğunda en çok çifti olan kazanır.",
+        "Günlük tahtada o gün herkes aynı 12 çifti oynar, böylece tur sayını arkadaşlarınla karşılaştırabilirsin.",
+      ],
+      tips: [
+        "Bir köşeden başla ve tahtayı sırayla tara: yan yana yerler rastgele dağılmış kartlardan daha kolay hatırlanır.",
+        "Çıkan resimlerin adını içinden söyle (balıkçıl sol üstte, ördek ortada); böylece daha iyi aklında kalır.",
+        "İlk kartının eşi henüz çıkmadıysa kimsenin görmediği bir kartı çevir: her durumda yeni bir şey öğrenirsin.",
+        "Hops'un turlarını da izle: çevirdiği her kart senin için bedava bilgidir.",
+        "Takıldın mı? Öğret'e dokun; Hops daha önce gördüğün bir çifti gösterir ya da hangi kartı denemen gerektiğini söyler.",
+      ],
+      faq: [
+        ["Hafıza oyunu nasıl oynanır?", "Bütün kartlar kapalı dizilir. Her turda iki kart çevrilir. Eşleşirse çift senin olur ve yeniden oynarsın; eşleşmezse kartlar geri kapanır. Bütün çiftler bulununca en çok çifti olan kazanır."],
+        ["Hafıza oyununda kaç kart vardır?", "Burada sen seçersin: 12 kart (6 çift), 16 (8 çift), 20 (10 çift), 24 (12 çift) ya da 36 kart (18 çift). Küçük tahtalar küçük çocuklar için idealdir; 36 kart gerçek bir hafıza antrenmanıdır."],
+        ["Hafıza oyunu çocuklar için faydalı mı?", "Evet. Çift bulmak kısa süreli belleği, dikkati ve odaklanmayı geliştirir; resimler okuma bilmeyi gerektirmez. 6 çiftle başla, kolaylaştıkça büyüt."],
+        ["Hafıza oyununda en iyi strateji nedir?", "Bildiğin bir çift yoksa yeni kartlar çevir, daha önce gördüğün çiftleri önce al. Rakiplerinin çevirdiği kartları da aklında tut."],
+        ["Hafıza oyununu arkadaşlarla oynayabilir miyim?", "Evet. Aynı cihazda sırayla 2 ila 4 kişi için Arkadaşlar'ı, her yerden bağlantı ya da kodla veya hızlı eşleşmeyle oynamak için Çevrimiçi'yi seç."],
+      ],
+    },
     hangman: {
       intro:
         "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve arkadaşlarla çevrimiçi yarış seni bekliyor.",
@@ -468,7 +493,7 @@ const tr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Bambu tahtada XOX: kurbağa Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Bambu tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen bambu X'sin, Hops ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
@@ -884,7 +909,7 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Gölde yüzen bir masada kurbağa Hops'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
+        "Gölde yüzen bir masada Hops'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
       howTo: [
         "Raketini kaydırmak için masada herhangi bir yere sürükle. Bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan.",
         "Topu Hops'un raketinin arkasına geçecek şekilde geri gönder. Topun rakete değdiği yer açıyı belirler: orta düz gönderir, kenarlar yana gönderir.",
@@ -1334,6 +1359,39 @@ const tr: GuideSet = {
         ["Hops ne kadar akıllı?", "Kolay'da rahat oynar, bazen kutu kaptırır. Orta'da boştaki her kutuyu alır ve üçüncü kenar vermez. Zor'da zincirleri ve halkaları sayar, uzun zincir kuralıyla kontrol için savaşır ve oyun sonunda çifte hamle yapar."],
         ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve gölet arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
         ["Kutu Kapmaca ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme yok, hesap yok. Oyunun ortasında çıkarsan oyunun kaydedilir."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Cribbage'ı göl üzerinde gerçek bir çivili tahtayla, Hops'a karşı ücretsiz online oyna. Crib'e iki kart at, 31'e giderken on beşler, çiftler ve serilerle puan topla, sonra elini açık kartla say; Hops da yüksek sesle sayar: on beş iki, on beş dört. 121'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç veya bir arkadaşınla online oyna.",
+      howTo: [
+        "Sen ve Hops 6'şar kart alırsınız. Crib'e atmak için 2 kart seç; crib, kartları dağıtan oyuncunun ek elidir. Dağıtan her elde değişir.",
+        "Desteden bir kart açılır: açık kart. Bu kart iki el ve crib için beşinci kart sayılır. Vale çıkarsa dağıtan 2 puan alır (His Heels).",
+        "Kart açma: dağıtmayan oyuncudan başlayarak sırayla birer kart açarsınız ve toplam artar. Toplamı 15 ya da 31 yapmak 2, çift 2, üçlü 6, dörtlü 12, üç veya daha fazla kartlık seri kart başına 1 puandır.",
+        "Toplam 31'i geçemez. Oynayamazsan bu bir Go'dur ve diğer oyuncu devam eder; son kartı açan 1 puan alır (tam 31'de 2). Sonra toplam 0'dan başlar; en son kart da 1 puandır.",
+        "Sayım: önce dağıtmayan, sonra dağıtan, en son crib sayılır; hepsi açık kartla birlikte. Toplamı 15 olan her kart grubu 2, her çift 2, her seri kart başına 1, eldeki 4 kart aynı renkse 4 (açık kartla 5; crib için 5'i de aynı olmalı) ve açık kartın renginde vale 1 puandır (His Nobs).",
+        "Arkadaki çivin, aldığın puan kadar öndekinin önüne atlar. 121'e ilk ulaşan, elin ortasında bile olsa hemen kazanır. Hops 91'e ulaşmadan kazanırsan skunk, 61'e ulaşmadan kazanırsan çifte skunk olur.",
+      ],
+      tips: [
+        "Kendi crib'ine birlikte işe yarayan kartlar at: bir 5, bir çift, toplamı 15 olan iki kart ya da birbirine yakın kartlar. Hops'un crib'ine papaz ile 9 gibi birbirinden uzak kartlar at; mümkünse asla 5 atma.",
+        "Puan getiren kartları tut: 10'luk kartlarla beşler, çiftler ve seriler. 10'luk kartlar 10, vale, kız ve papazdır; yani bir 5 birçok açık kartla 15 eder.",
+        "Mümkünse 5'ten küçük bir kartla başla: Hops'un sonraki kartı 15 yapamaz.",
+        "Toplamı 5'te ya da 21'de bırakmamaya çalış: destede 10 sayılan on altı kart var ve Hops'a 15 ya da 31 verir.",
+        "Hops'un kartıyla çift yapmadan önce iki kez düşün: üçlüyle 6 puan alarak karşılık verebilir.",
+        "Toplamın sonuna doğru için küçük bir kart sakla: sana 31'i ya da Go puanını getirebilir.",
+        "Öğreniyor musun? Öğret'e bas: Hops crib'e atılacak en iyi iki kartı ya da açılacak en iyi kartı seçer ve nedenini söyler. Yardımlı oyunlar alıştırma sayılır.",
+        "Daha hızlı turlar ve sayımlar için Hızlı'yı, yeşil çuha ve tahta bir cribbage tahtası için Klasik görünümü aç.",
+      ],
+      faq: [
+        ["Cribbage nasıl oynanır?", "İki oyuncu 6'şar kart alır ve 2'sini dağıtanın crib'ine atar; sonra bir açık kart çevrilir. Sırayla 31'i geçmeden kart açılır; on beşler, çiftler, seriler ve son kart puan getirir. Ardından iki el ve crib açık kartla sayılır. Puanlar tahtada çivilerle işaretlenir ve 121'e ilk ulaşan kazanır."],
+        ["Cribbage eli nasıl sayılır?", "Toplamı 15 olan her kart grubu 2, her çift 2, üç veya daha uzun her seri kart başına 1, eldeki 4 kart aynı renkse 4 (açık kart da aynıysa 5) ve açık kartın renginde vale 1 puandır. Sayarken yüksek sesle söylenir: on beş iki, on beş dört, bir çift altı…"],
+        ["Cribbage'da en yüksek el hangisi?", "29 puan: elde üç tane 5 ve dördüncü rengin valesi, açık kart olarak da o rengin 5'i. Sekiz tane on beş, dörtlü ve His Nobs eder."],
+        ["Cribbage'da skunk nedir?", "Rakip 91 puana ulaşmadan kazanmak skunk, 61'e ulaşmadan kazanmak çifte skunk'tır. İki çizgi de tahtada işaretlidir ve oyun sonu kartında gösterilir."],
+        ["His Heels ve His Nobs nedir?", "His Heels: açık kart vale ise dağıtan hemen 2 puan alır. His Nobs: bir elde ya da crib'de açık kartla aynı renkteki vale sayımda 1 puan değerindedir."],
+        ["Cribbage'da Go ne demek?", "31'i geçmeden kart açamadığında Go dersin. Diğer oyuncu açabildiği kartları açar ve son kartı açan 1 puan alır (tam 31'de 2). Sonra toplam yeniden başlar. Oyun Go'yu senin yerine söyler."],
+        ["Arkadaşımla online cribbage oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç ve bağlantıyı gönder ya da Hızlı eşleşme'yi kullan. 121'e kadar her oyun bir turdur. Masa kartları karıştırıp dağıtır, sayıma kadar kartlarını gizler ve her hamleyi kontrol eder; her sıra için 30 saniyen var. Kimse gelmezse yeri Hops alır."],
+        ["Hops ne kadar güçlü?", "Kolay seviyede Hops o an puan getireni tutar ve dikkatsiz oynar. Orta seviyede açık kartı hesaba katar ve sana kolay puan bırakmaz. Zor seviyede her atışı olası 46 açık kartın hepsiyle, crib dahil hesaplar ve kart açmayı elin sonuna kadar planlar."],
+        ["Cribbage ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve hesap gerekmez."],
       ],
     },
   },

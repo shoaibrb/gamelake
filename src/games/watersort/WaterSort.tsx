@@ -949,12 +949,6 @@ export function WaterSort({ locale }: { locale: Locale }) {
       }
       end={end}
       help={race ? t.race.help : t.help}
-      coach={{
-        id: "watersort",
-        title: t.coachTitle,
-        steps: t.coach,
-        ok: t.ok,
-      }}
       lesson={lesson?.text ?? null}
       teach={!race ? { onClick: teach, disabled: busy || won } : null}
       overlay={

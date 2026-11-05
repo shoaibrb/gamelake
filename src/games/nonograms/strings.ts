@@ -27,9 +27,6 @@ export type NgStrings = {
   lostBody: string;
   retry: string;
   next: string;
-  coachTitle: string;
-  coach: string[];
-  ok: string;
   names: Names;
   teach: {
     wrong: (line: string) => string;
@@ -90,15 +87,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
       "Three wrong squares this time. The picture is still waiting for you!",
     retry: "Try again",
     next: "Next picture",
-    coachTitle: "How to play Nonograms",
-    coach: [
-      'The numbers beside each row and above each column are the blocks of filled squares in that line, in order. "3 1" means a block of 3, a gap, then a block of 1.',
-      "There's always at least one empty square between two blocks.",
-      "Tap or drag to fill squares. Switch to ✕ (or press and hold) to mark squares you know are empty.",
-      "Fill every line so its numbers match and the hidden picture appears in colour!",
-      "Stuck? Teach me shows the next square you can work out, and explains why.",
-    ],
-    ok: "Let's draw!",
     names: {
       heart: "A heart!",
       house: "A little house!",
@@ -228,15 +216,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
       "Tres casillas equivocadas esta vez. ¡El dibujo te sigue esperando!",
     retry: "Reintentar",
     next: "Siguiente dibujo",
-    coachTitle: "Cómo jugar a los nonogramas",
-    coach: [
-      'Los números junto a cada fila y sobre cada columna son los bloques de casillas pintadas de esa línea, en orden. "3 1" significa un bloque de 3, un hueco y un bloque de 1.',
-      "Entre dos bloques siempre hay al menos una casilla vacía.",
-      "Toca o arrastra para pintar. Cambia a ✕ (o mantén pulsado) para marcar las casillas que sabes que están vacías.",
-      "Cuando todas las líneas cumplen sus números, ¡aparece el dibujo en color!",
-      "¿Atascado? Enséñame te muestra la siguiente casilla que puedes deducir y te explica por qué.",
-    ],
-    ok: "¡A dibujar!",
     names: {
       heart: "¡Un corazón!",
       house: "¡Una casita!",
@@ -367,15 +346,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
       "Três quadrados errados desta vez. O desenho continua esperando por você!",
     retry: "Tentar de novo",
     next: "Próximo desenho",
-    coachTitle: "Como jogar Nonograma",
-    coach: [
-      'Os números ao lado de cada linha e acima de cada coluna são os blocos de quadrados pintados daquela linha, em ordem. "3 1" quer dizer um bloco de 3, um espaço e um bloco de 1.',
-      "Entre dois blocos sempre há pelo menos um quadrado vazio.",
-      "Toque ou arraste para pintar. Mude para ✕ (ou segure o dedo) para marcar quadrados que você sabe que estão vazios.",
-      "Quando todas as linhas batem com os números, o desenho aparece colorido!",
-      "Travou? O Me ensina mostra o próximo quadrado que dá para descobrir e explica por quê.",
-    ],
-    ok: "Bora desenhar!",
     names: {
       heart: "Um coração!",
       house: "Uma casinha!",
@@ -503,15 +473,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
     lostBody: "Bu sefer üç yanlış kare. Resim hâlâ seni bekliyor!",
     retry: "Tekrar dene",
     next: "Sonraki resim",
-    coachTitle: "Nonogram nasıl oynanır",
-    coach: [
-      "Her satırın yanındaki ve her sütunun üstündeki sayılar o çizgideki boyalı kare bloklarıdır, sırasıyla. \"3 1\" önce 3'lük bir blok, bir boşluk, sonra 1'lik bir blok demek.",
-      "İki blok arasında her zaman en az bir boş kare vardır.",
-      "Boyamak için dokun ya da sürükle. Boş olduğunu bildiğin kareler için ✕'e geç (ya da basılı tut).",
-      "Bütün çizgiler sayılarına uyunca gizli resim renkli olarak ortaya çıkar!",
-      "Takıldın mı? Öğret düğmesi, bulabileceğin sıradaki kareyi gösterir ve nedenini anlatır.",
-    ],
-    ok: "Hadi çizelim!",
     names: {
       heart: "Bir kalp!",
       house: "Küçük bir ev!",
@@ -641,15 +602,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
       "Trois cases fausses cette fois. Le dessin vous attend toujours !",
     retry: "Réessayer",
     next: "Dessin suivant",
-    coachTitle: "Comment jouer au logimage",
-    coach: [
-      "Les nombres à côté de chaque ligne et au-dessus de chaque colonne sont les blocs de cases remplies de cette ligne, dans l'ordre. « 3 1 » veut dire un bloc de 3, un espace, puis un bloc de 1.",
-      "Il y a toujours au moins une case vide entre deux blocs.",
-      "Touchez ou glissez pour remplir. Passez en ✕ (ou appuyez longuement) pour marquer les cases que vous savez vides.",
-      "Quand toutes les lignes respectent leurs nombres, le dessin caché apparaît en couleur !",
-      "Bloqué ? Apprends-moi montre la prochaine case que l'on peut déduire et explique pourquoi.",
-    ],
-    ok: "On dessine !",
     names: {
       heart: "Un cœur !",
       house: "Une petite maison !",
@@ -777,15 +729,6 @@ export const ngStrings: Record<Locale, NgStrings> = {
     lostBody: "Diesmal drei falsche Felder. Das Bild wartet noch auf dich!",
     retry: "Nochmal",
     next: "Nächstes Bild",
-    coachTitle: "So spielst du Nonogramme",
-    coach: [
-      "Die Zahlen neben jeder Zeile und über jeder Spalte sind die Blöcke gefüllter Felder in dieser Linie, der Reihe nach. „3 1“ heißt: ein Block aus 3, eine Lücke, dann ein Block aus 1.",
-      "Zwischen zwei Blöcken ist immer mindestens ein leeres Feld.",
-      "Tippe oder wische, um Felder zu füllen. Wechsle zu ✕ (oder halte gedrückt), um Felder zu markieren, die sicher leer sind.",
-      "Stimmen alle Linien mit ihren Zahlen, erscheint das versteckte Bild in Farbe!",
-      "Hängst du fest? „Zeig's mir“ zeigt das nächste Feld, das du herausfinden kannst, und erklärt warum.",
-    ],
-    ok: "Los geht's!",
     names: {
       heart: "Ein Herz!",
       house: "Ein kleines Haus!",

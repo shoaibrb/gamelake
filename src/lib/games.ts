@@ -50,7 +50,9 @@ export type GameArt =
   | "backgammon"
   | "hangman"
   | "yatzy"
-  | "dotsandboxes";
+  | "dotsandboxes"
+  | "cribbage"
+  | "memory";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -85,6 +87,8 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "hangman",
   "yatzy",
   "dotsandboxes",
+  "cribbage",
+  "memory",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -535,6 +539,23 @@ export const games: Game[] = [
     },
   },
   {
+    id: "memory",
+    art: "memory",
+    category: "puzzle",
+    daily: true,
+    original: true,
+    name: { en: "Memory Match", es: "Juego de Memoria", pt: "Jogo da Memória", tr: "Hafıza Oyunu", fr: "Jeu de Mémoire", de: "Paare finden" },
+    slug: { en: "memory-match", es: "juego-de-memoria", pt: "jogo-da-memoria", tr: "hafiza-oyunu", fr: "jeu-de-memoire", de: "paare-finden" },
+    blurb: {
+      en: "Flip two cards, find the pairs: solo, against Hops, with friends or online.",
+      es: "Gira dos cartas y encuentra las parejas: solo, contra Hops, con amigos u online.",
+      pt: "Vire duas cartas e encontre os pares: sozinho, contra o Hops, com amigos ou online.",
+      tr: "İki kart çevir, çiftleri bul: tek başına, Hops'a karşı, arkadaşlarla ya da çevrimiçi.",
+      fr: "Retournez deux cartes, trouvez les paires : en solo, contre Hops, entre amis ou en ligne.",
+      de: "Dreh zwei Karten um und finde die Paare: allein, gegen Hops, mit Freunden oder online.",
+    },
+  },
+  {
     id: "battleship",
     art: "battleship",
     category: "board",
@@ -945,6 +966,22 @@ export const games: Game[] = [
       tr: "Çizgi çiz, kutuları kapat, en çok kutuyu sen al.",
       fr: "Tracez des traits, fermez des cases, prenez-en le plus.",
       de: "Linien ziehen, Kästchen schließen, die meisten holen.",
+    },
+  },
+  {
+    id: "cribbage",
+    art: "cribbage",
+    category: "cards",
+    original: true,
+    name: { en: "Cribbage", es: "Cribbage", pt: "Cribbage", tr: "Cribbage", fr: "Cribbage", de: "Cribbage" },
+    slug: { en: "cribbage", es: "cribbage", pt: "cribbage", tr: "cribbage", fr: "cribbage", de: "cribbage" },
+    blurb: {
+      en: "Fifteen two, fifteen four: peg your way to 121 before Hops.",
+      es: "Quince dos, quince cuatro: llega a 121 antes que Hops.",
+      pt: "Quinze dois, quinze quatro: chegue a 121 antes do Hops.",
+      tr: "On beş iki, on beş dört: 121'e Hops'tan önce ulaş.",
+      fr: "Quinze deux, quinze quatre : filez à 121 avant Hops.",
+      de: "Fünfzehn zwei, fünfzehn vier: Steck dich vor Hops auf 121.",
     },
   },
 ];

@@ -361,14 +361,20 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
   function effects(n: number, line: number, claimed: number[], char: number, chain: number, mine: boolean) {
     const [mx, my] = mid(n, line);
     const pt = stageXY(n, mx, my);
-    particles.current?.ripple(pt.x, pt.y, 18, COLORS[char % 4]);
+    particles.current?.ripple(pt.x, pt.y, 10, COLORS[char % 4]);
     sfx.snap();
     if (mine) haptic(6);
     if (!claimed.length) return;
+    // calm effects: a soft ring per box, and one splash when a run reaches five boxes
     claimed.forEach((b) => {
       const p = stageXY(n, (b % n) + 0.5, Math.floor(b / n) + 0.5);
-      particles.current?.burst(p.x, p.y);
+      particles.current?.ripple(p.x, p.y, 16, COLORS[char % 4]);
     });
+    if (chain < 5 && chain + claimed.length >= 5) {
+      const b = claimed[claimed.length - 1];
+      const p = stageXY(n, (b % n) + 0.5, Math.floor(b / n) + 0.5);
+      particles.current?.burst(p.x, p.y);
+    }
     sfx.pop(Math.min(9, 2 + chain));
     if (chain + claimed.length >= 3) sfx.cascade(Math.min(10, chain + claimed.length));
     if (mine) haptic([12, 30, 12]);
@@ -601,6 +607,12 @@ export function DotsAndBoxes({ locale }: { locale: Locale }) {
 
   /** The line this browser just sent, shown until the table answers. */
   const [pending, setPending] = useState<number | null>(null);
+  // if the table never answers (a move it refused), free the board again
+  useEffect(() => {
+    if (pending === null) return;
+    const id = window.setTimeout(() => setPending(null), 3000);
+    return () => window.clearTimeout(id);
+  }, [pending]);
   const oSeen = useRef<{ round: number; n: number } | null>(null);
   const oLast = useRef<OnlineG["last"]>(null);
   useEffect(() => {

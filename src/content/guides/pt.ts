@@ -305,6 +305,31 @@ const pt: GuideSet = {
         ["Dá para jogar com um amigo?", "Sim. Escolha Corrida e depois Jogar com um amigo para mandar um link. Vocês recebem as mesmas letras, e quem desembaralhar todas primeiro vence."],
       ],
     },
+    memory: {
+      intro:
+        "Jogue o jogo da memória grátis online: vire duas cartas por vez e encontre todos os pares. Escolha um tabuleiro de 6 a 18 pares com bichos do lago ou figuras da beira do lago, bata seu recorde no Solo, enfrente o Hops no Fácil, Médio ou Difícil, jogue com amigos no mesmo aparelho ou online e tente o tabuleiro diário, igual para todo mundo.",
+      howTo: [
+        "Todas as cartas começam viradas para baixo. Toque em uma carta para virá-la e depois em outra.",
+        "Se as duas figuras forem iguais, o par é seu e você joga de novo. Se não forem, as duas cartas voltam: lembre onde elas estavam!",
+        "No Solo, complete o tabuleiro no menor número de jogadas. Menos jogadas valem mais estrelas, e seu recorde de cada tamanho fica salvo.",
+        "Contra o Hops ou com amigos, cada um joga na sua vez. Vence quem tiver mais pares quando o último par for encontrado.",
+        "O tabuleiro diário tem os mesmos 12 pares para todo mundo no dia, então dá para comparar as jogadas com os amigos.",
+      ],
+      tips: [
+        "Comece por um canto e siga o tabuleiro em ordem: posições em sequência são mais fáceis de lembrar do que cartas soltas.",
+        "Diga o nome de cada figura que aparece (garça, em cima à esquerda; pato, no meio) para guardar melhor.",
+        "Se o par da sua primeira carta ainda não apareceu, vire uma carta que ninguém viu: assim você sempre descobre algo novo.",
+        "Preste atenção nas jogadas do Hops também: cada carta que ele vira é informação de graça para você.",
+        "Travou? Toque em Me ensina e o Hops mostra um par que você já viu ou diz qual carta tentar.",
+      ],
+      faq: [
+        ["Como se joga o jogo da memória?", "Todas as cartas ficam viradas para baixo. Na sua vez, vire duas. Se formarem um par, ele é seu e você joga de novo; se não, as cartas voltam. Quando todos os pares forem encontrados, vence quem tiver mais pares."],
+        ["Quantas cartas tem o jogo da memória?", "Aqui você escolhe: 12 cartas (6 pares), 16 (8 pares), 20 (10 pares), 24 (12 pares) ou 36 cartas (18 pares). Tabuleiros pequenos são ótimos para crianças; 36 cartas é um belo desafio."],
+        ["O jogo da memória é bom para crianças?", "Sim. Procurar pares treina a memória de curto prazo, a concentração e a atenção, e as figuras não exigem leitura. Comece com 6 pares e aumente quando ficar fácil."],
+        ["Qual a melhor estratégia no jogo da memória?", "Vire cartas novas sempre que não souber nenhum par e pegue primeiro os pares que você já viu. Lembre também das cartas que os adversários viram."],
+        ["Dá para jogar o jogo da memória com amigos?", "Sim. Escolha Amigos para 2 a 4 jogadores se revezando no mesmo aparelho, ou Online para jogar com amigos de qualquer lugar por link ou código, ou numa partida rápida."],
+      ],
+    },
     hangman: {
       intro:
         "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e corridas online com amigos.",
@@ -1334,6 +1359,39 @@ const pt: GuideSet = {
         ["O Hops joga bem?", "No Fácil ele joga relaxado e às vezes entrega quadrados. No Médio pega todo quadrado livre e evita terceiros lados. No Difícil conta correntes e ciclos, luta pelo controle com a regra da corrente longa e faz a jogada dupla no final."],
         ["Dá para jogar online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. O Hops e os amigos ocupam os lugares vazios. A Partida rápida encontra outro jogador. Não precisa de conta."],
         ["O Jogo dos Pontinhos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Se você sair no meio, o jogo fica salvo."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Jogue cribbage grátis online contra o Hops, com um tabuleiro de pinos de verdade sobre o lago. Descarte duas cartas no crib, marque quinzes, pares e sequências a caminho do 31 e depois conte sua mão com a carta de corte enquanto o Hops canta em voz alta: quinze dois, quinze quatro. Vence quem chegar primeiro a 121. Escolha fácil, médio ou difícil, ou jogue online com um amigo.",
+      howTo: [
+        "Você e o Hops recebem 6 cartas cada um. Escolha 2 para descartar no crib, uma mão extra que pertence a quem dá as cartas. Quem dá as cartas muda a cada mão.",
+        "Uma carta do baralho é virada: a carta de corte. Ela conta como quinta carta para as duas mãos e para o crib. Se for um valete, quem deu as cartas marca 2 (His Heels).",
+        "Jogo das cartas: começando por quem não deu as cartas, vocês jogam uma carta por vez e o total vai somando. Chegar a 15 ou a 31 vale 2, um par 2, uma trinca 6, uma quadra 12 e uma sequência de três ou mais cartas 1 por carta.",
+        "A contagem não pode passar de 31. Se você não puder jogar, é um Go e o outro continua; quem jogou por último marca 1 (2 se chegar a 31 exatos). Depois a contagem volta a 0, e a última carta de todas vale 1.",
+        "A contagem das mãos: primeiro conta quem não deu as cartas, depois quem deu e por fim o crib, sempre com a carta de corte. Cada grupo de cartas que soma 15 vale 2, cada par 2, cada sequência 1 por carta, 4 cartas do mesmo naipe na mão 4 (5 com a de corte; o crib precisa das 5) e o valete do naipe da carta de corte 1 (His Nobs).",
+        "Seu pino de trás salta à frente do outro tantos furos quantos pontos você marca. O primeiro a chegar a 121 vence na hora, mesmo no meio da mão. Se você vencer antes de o Hops chegar a 91, é um skunk; antes de 61, um skunk duplo.",
+      ],
+      tips: [
+        "No seu próprio crib, descarte cartas que combinam: um 5, um par, duas cartas que somam 15 ou cartas próximas. No crib do Hops, descarte cartas distantes, como um rei e um 9, e nunca um 5 se puder evitar.",
+        "Fique com as cartas que pontuam: cincos com cartas de 10, pares e sequências. As cartas de 10 são o 10, o valete, a dama e o rei, então um 5 faz 15 com muitas cartas de corte.",
+        "Abra com uma carta menor que 5 quando puder: nada que o Hops jogar em seguida faz 15.",
+        "Evite deixar a contagem em 5 ou 21: dezesseis cartas do baralho valem 10 e dariam ao Hops 15 ou 31.",
+        "Pense duas vezes antes de fazer par com a carta do Hops: ele pode responder com uma trinca por 6.",
+        "Guarde uma carta baixa para o fim da contagem: ela pode render o 31 ou o ponto do Go.",
+        "Aprendendo? Toque em Me ensina: o Hops escolhe as duas melhores cartas para o crib, ou a melhor carta para jogar, e explica por quê. Partidas com ajuda contam como treino.",
+        "Ligue o Rápido para turnos e contagens mais ágeis, ou o Visual clássico para um feltro verde e um tabuleiro de madeira.",
+      ],
+      faq: [
+        ["Como se joga cribbage?", "Cada jogador recebe 6 cartas e descarta 2 no crib de quem deu as cartas; depois uma carta de corte é virada. Em turnos, jogam-se cartas sem passar de 31, marcando pontos por quinzes, pares, sequências e pela última carta. Depois as duas mãos e o crib são contados com a carta de corte. Os pontos são marcados num tabuleiro, e vence quem chegar primeiro a 121."],
+        ["Como se conta uma mão de cribbage?", "Cada grupo de cartas que soma 15 vale 2, cada par 2, cada sequência de três ou mais 1 por carta, 4 cartas do mesmo naipe na mão 4 (5 se a de corte também for) e o valete do naipe da carta de corte 1. Conta-se em voz alta: quinze dois, quinze quatro, um par seis…"],
+        ["Qual é a maior mão do cribbage?", "29 pontos: três cincos e o valete do quarto naipe na mão, com o 5 desse naipe como carta de corte. São oito quinzes, uma quadra e His Nobs."],
+        ["O que é um skunk no cribbage?", "Vencer antes de o adversário chegar a 91 pontos é um skunk, e antes de 61, um skunk duplo. As duas linhas aparecem no tabuleiro e o cartão final mostra quando acontece."],
+        ["O que são His Heels e His Nobs?", "His Heels: se a carta de corte for um valete, quem deu as cartas marca 2 na hora. His Nobs: o valete do mesmo naipe da carta de corte, numa mão ou no crib, vale 1 na contagem."],
+        ["O que significa Go no cribbage?", "Quando você não pode jogar sem passar de 31, diz Go. O outro jogador joga as cartas que puder, e quem jogar por último marca 1 (ou 2 se chegar a 31 exatos). Depois a contagem recomeça. O jogo diz Go por você."],
+        ["Posso jogar cribbage online com um amigo?", "Sim. Escolha Online, depois Jogar com um amigo, e envie o link, ou use a Partida rápida. Cada jogo até 121 é uma rodada. A mesa embaralha e dá as cartas, esconde suas cartas até a contagem e confere cada jogada; você tem 30 segundos por vez. Se ninguém aparecer, o Hops ocupa o lugar."],
+        ["O Hops joga bem?", "No fácil, o Hops fica com o que pontua na hora e joga sem muito cuidado. No médio ele pensa na carta de corte e evita dar pontos fáceis. No difícil ele calcula cada descarte com as 46 cartas de corte possíveis, crib incluído, e planeja as jogadas até o fim da mão."],
+        ["O cribbage é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem conta."],
       ],
     },
   },

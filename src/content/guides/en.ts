@@ -305,6 +305,31 @@ const en: GuideSet = {
         ["Can I play word scramble with a friend?", "Yes. Choose Race, then Play a friend to send a link. You both get the same letters, and the first to unscramble every word wins."],
       ],
     },
+    memory: {
+      intro:
+        "Play Memory Match free online: turn over two cards at a time and find every matching pair. Pick a board from 6 to 18 pairs with pond critters or lakeside pictures, beat your best in Solo, take on Hops at Easy, Medium or Hard, play friends on one device or online, and try the same Daily board as everyone else.",
+      howTo: [
+        "All the cards start face down. Tap a card to turn it over, then tap a second one.",
+        "If the two pictures match, the pair is yours and you go again. If they don't, both cards turn back over, so remember where they were!",
+        "In Solo, clear the board in as few turns as you can. Fewer turns earn more stars, and your best score for each board size is kept.",
+        "Against Hops or friends, players take turns. Whoever has the most pairs when the last pair is found wins.",
+        "The Daily board has the same 12 pairs for everyone that day, so you can compare turns with friends.",
+      ],
+      tips: [
+        "Start in a corner and work across the board in order: places in a row are easier to remember than a random scatter.",
+        "Name the pictures to yourself as they turn up (heron, top left; duck, middle) to remember them better.",
+        "If your first card's twin hasn't shown up yet, turn a card nobody has seen: you learn something new either way.",
+        "Watch Hops' turns too: every card he turns over is free information for you.",
+        "Stuck? Tap Teach me and Hops points to a pair you've already seen, or tells you which card to try.",
+      ],
+      faq: [
+        ["How do you play the memory game?", "Lay all the cards face down. On each turn, turn over two cards. A matching pair is yours and you play again; two different pictures go back face down. When every pair is found, the player with the most pairs wins."],
+        ["How many cards are in a memory game?", "Here you choose: 12 cards (6 pairs), 16 (8 pairs), 20 (10 pairs), 24 (12 pairs) or 36 cards (18 pairs). Small boards suit young children; 36 cards is a real memory workout."],
+        ["Is the memory game good for kids?", "Yes. Matching pairs trains short-term memory, concentration and attention, and the pond pictures need no reading. Start with 6 pairs and move up when it gets easy."],
+        ["What is the best memory game strategy?", "Turn new cards whenever you don't know a pair, and take the pairs you've already seen first. Remember the cards your opponents turn over, too."],
+        ["Can I play the memory game with friends?", "Yes. Choose Friends for 2 to 4 players taking turns on one device, or Online to play friends anywhere with a link or a code, or with a quick match."],
+      ],
+    },
     hangman: {
       intro:
         "Play Hangman free online: guess the hidden word one letter at a time before the chalk figure is finished. Every word comes with a category as your hint, like Fruit or Birds. Easy gives you 8 misses, Medium 7 and Hard 6, with a new Daily word every day, 2 players on one device and online races against a friend.",
@@ -1336,6 +1361,39 @@ const en: GuideSet = {
         ["How smart is Hops?", "Easy plays casually and sometimes gives boxes away. Medium takes every free box and avoids third sides. Hard counts chains and loops, fights for control with the long chain rule and double-crosses you in the endgame."],
         ["Can I play Dots and Boxes online with friends?", "Yes. Choose Online, then Play a friend, pick 2, 3 or 4 players and send the link. Hops and his pond friends fill empty seats. Quick match finds you another player instead. No account needed."],
         ["Is Dots and Boxes free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account. Your game is saved if you leave mid-way."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Play cribbage free online against Hops, with a real pegging board on the lake. Throw two cards to the crib, peg fifteens, pairs and runs on the way to 31, then count your hand with the starter while Hops counts it out loud: fifteen two, fifteen four. First to 121 wins. Choose Easy, Medium or Hard, or play a friend online.",
+      howTo: [
+        "You and Hops get 6 cards each. Pick 2 to throw into the crib, a spare hand that belongs to the dealer. The deal changes every hand.",
+        "A card from the deck is turned up: the starter. It counts as a fifth card for both hands and the crib. If it's a Jack, the dealer pegs 2 (His Heels).",
+        "Pegging: starting with the player who didn't deal, take turns laying a card while the total adds up. Make 15 or 31 for 2, a pair for 2, three of a kind for 6, four of a kind for 12, and a run of three or more cards for 1 per card.",
+        "The count can't go past 31. If you can't play, it's a Go and the other player keeps going; the last to play pegs 1 (2 for exactly 31). Then the count starts again from 0, and the very last card pegs 1.",
+        "The show: the non-dealer counts first, then the dealer, then the crib, each with the starter. Each set of cards adding up to 15 is 2, a pair 2, a run 1 per card, a 4-card flush in the hand 4 (5 with the starter; the crib needs all 5), and the Jack of the starter's suit 1 (His Nobs).",
+        "Your back peg jumps ahead of the front one by the points you score. The first to 121 wins at once, even in the middle of a hand. Win before Hops reaches 91 and it's a skunk; before 61, a double skunk.",
+      ],
+      tips: [
+        "In your own crib, throw cards that work together: a 5, a pair, two cards that make 15, or cards close in rank. In Hops' crib, throw cards far apart, like a King and a 9, and never a 5 if you can help it.",
+        "Keep the cards that score: fives with ten-cards, pairs and runs. Ten-cards are the 10, Jack, Queen and King, so a 5 makes 15 with lots of starters.",
+        "Lead a card lower than 5 when you can: nothing Hops plays next can make 15.",
+        "Try not to leave the count at 5 or 21: sixteen cards in the deck count 10 and would give Hops 15 or 31.",
+        "Think twice before pairing Hops' card: he may answer with three of a kind for 6.",
+        "Keep a low card for late in the count: it can get you 31 or the point for the go.",
+        "Learning? Press Teach me: Hops picks the two best cards to throw, or the best card to peg, and says why. Coached games count as practice.",
+        "Switch on Fast for quicker turns and counts, or the Classic look for green felt and a wooden board.",
+      ],
+      faq: [
+        ["How do you play cribbage?", "Two players get 6 cards each and throw 2 into the dealer's crib, then a starter card is turned up. Players take turns laying cards without going past 31, scoring for fifteens, pairs, runs and the last card. Then each hand and the crib are counted with the starter. Points are pegged on a board, and the first to 121 wins."],
+        ["How do you count a cribbage hand?", "Every set of cards adding up to 15 scores 2, every pair 2, each run of three or more 1 per card, a 4-card flush in the hand 4 (5 if the starter matches) and the Jack of the starter's suit 1. Players say it as they go: fifteen two, fifteen four, a pair is six, and so on."],
+        ["What is the highest hand in cribbage?", "29: three 5s and the Jack of the fourth suit in your hand, with the 5 of that suit as the starter. That's eight fifteens, four of a kind and His Nobs."],
+        ["What is a skunk in cribbage?", "Winning before the loser reaches 91 points is a skunk, and before 61 a double skunk. Lines on the board mark both, and the end card shows it when it happens."],
+        ["What are His Heels and His Nobs?", "His Heels: if the starter is a Jack, the dealer pegs 2 at once. His Nobs: the Jack of the starter's suit in a hand or the crib is worth 1 in the show."],
+        ["What does Go mean in cribbage?", "When you can't lay a card without going past 31, you say Go. The other player lays any cards they can, and whoever played last pegs 1 (or 2 for exactly 31). Then the count starts again. The game says Go for you."],
+        ["Can I play cribbage online with a friend?", "Yes. Choose Online, then Play a friend, and send the link, or use Quick match. Each game to 121 is one round. The table shuffles and deals, keeps your cards hidden until the show and checks every play; you have 30 seconds a turn. If nobody turns up, Hops takes the seat."],
+        ["How strong is Hops?", "On Easy Hops keeps whatever scores right away and pegs carelessly. On Medium he thinks about the starter and avoids handing you easy points. On Hard he weighs every throw over all 46 possible starters, crib included, and plans his pegging to the end of the hand."],
+        ["Is cribbage free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
     },
   },

@@ -305,6 +305,31 @@ const de: GuideSet = {
         ["Kann ich gegen Freunde spielen?", "Ja. Wähl Wettlauf und dann Mit Freund spielen, um einen Link zu schicken. Ihr bekommt dieselben Buchstaben, und wer zuerst alle Wörter entwirrt, gewinnt."],
       ],
     },
+    memory: {
+      intro:
+        "Spiel Paare finden kostenlos online: Dreh immer zwei Karten um und finde alle passenden Paare. Wähl ein Spielfeld mit 6 bis 18 Paaren, mit Teichtieren oder Bildern vom Seeufer, schlag deinen Bestwert allein, tritt gegen Hops in Leicht, Mittel oder Schwer an, spiel mit Freunden an einem Gerät oder online und versuch das Tagesrätsel, das für alle gleich ist.",
+      howTo: [
+        "Alle Karten liegen zu Beginn verdeckt. Tipp eine Karte an, um sie umzudrehen, dann eine zweite.",
+        "Zeigen beide dasselbe Bild, gehört dir das Paar und du bist noch mal dran. Sonst werden beide wieder umgedreht: Merk dir, wo sie lagen!",
+        "Allein räumst du das Spielfeld in möglichst wenigen Zügen ab. Weniger Züge bringen mehr Sterne, und für jede Feldgröße wird dein Bestwert gespeichert.",
+        "Gegen Hops oder Freunde wird abwechselnd gespielt. Wer die meisten Paare hat, wenn das letzte gefunden ist, gewinnt.",
+        "Im Tagesrätsel hat an diesem Tag jeder dieselben 12 Paare, so kannst du deine Züge mit Freunden vergleichen.",
+      ],
+      tips: [
+        "Fang in einer Ecke an und geh das Feld der Reihe nach durch: Plätze nebeneinander merkt man sich leichter als wild verteilte Karten.",
+        "Sag dir die Bilder beim Aufdecken leise vor (Reiher oben links, Ente in der Mitte), dann bleiben sie besser hängen.",
+        "War das Gegenstück deiner ersten Karte noch nicht zu sehen, dreh eine unbekannte Karte um: So lernst du in jedem Fall etwas Neues.",
+        "Schau auch bei Hops' Zügen genau hin: Jede Karte, die er aufdeckt, ist eine kostenlose Information für dich.",
+        "Nicht weiter? Tipp auf Zeig's mir und Hops zeigt dir ein Paar, das du schon gesehen hast, oder sagt dir, welche Karte du probieren sollst.",
+      ],
+      faq: [
+        ["Wie spielt man Paare finden?", "Alle Karten liegen verdeckt. Wer dran ist, dreht zwei Karten um. Ein passendes Paar darf man behalten und noch mal ziehen; zwei verschiedene Bilder werden wieder umgedreht. Sind alle Paare gefunden, gewinnt, wer die meisten hat."],
+        ["Wie viele Karten hat das Spiel?", "Hier wählst du: 12 Karten (6 Paare), 16 (8 Paare), 20 (10 Paare), 24 (12 Paare) oder 36 Karten (18 Paare). Kleine Felder passen gut für kleine Kinder; 36 Karten sind ein echtes Gedächtnistraining."],
+        ["Ist Paare finden gut für Kinder?", "Ja. Paare suchen trainiert das Kurzzeitgedächtnis, die Konzentration und die Aufmerksamkeit, und für die Bilder muss man nicht lesen können. Fang mit 6 Paaren an und steiger dich."],
+        ["Was ist die beste Strategie?", "Dreh neue Karten um, solange du kein Paar kennst, und nimm zuerst die Paare, die du schon gesehen hast. Merk dir auch die Karten, die deine Mitspieler aufdecken."],
+        ["Kann ich mit Freunden spielen?", "Ja. Wähl Mit Freunden für 2 bis 4 Spieler abwechselnd an einem Gerät, oder Online, um mit Freunden überall per Link oder Code zu spielen, oder per Schnellspiel."],
+      ],
+    },
     hangman: {
       intro:
         "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Wettläufe gegen Freunde.",
@@ -1334,6 +1359,39 @@ const de: GuideSet = {
         ["Wie gut spielt Hops?", "Auf Leicht spielt er locker und verschenkt manchmal Kästchen. Auf Mittel nimmt er jedes freie Kästchen und vermeidet dritte Seiten. Auf Schwer zählt er Ketten und Ringe, kämpft mit der Lange-Ketten-Regel um die Kontrolle und spielt am Ende den Doppeltrick."],
         ["Kann ich Käsekästchen online mit Freunden spielen?", "Ja. Wähl Online, dann Mit Freund spielen und 2, 3 oder 4 Spieler und schick den Link. Hops und seine Teichfreunde besetzen freie Plätze. Schnelles Spiel findet einen anderen Spieler für dich. Kein Konto nötig."],
         ["Ist Käsekästchen kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Gehst du mitten im Spiel, wird es gespeichert."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Spiel Cribbage kostenlos online gegen Hops, mit einem echten Steckbrett auf dem See. Leg zwei Karten in die Krippe, sammle auf dem Weg zur 31 Punkte für Fünfzehner, Paare und Folgen und zähl danach deine Hand mit der Startkarte, während Hops laut mitzählt: Fünfzehn zwei, fünfzehn vier. Wer zuerst 121 erreicht, gewinnt. Wähle Leicht, Mittel oder Schwer oder spiel online mit Freunden.",
+      howTo: [
+        "Du und Hops bekommt je 6 Karten. Wähle 2 davon für die Krippe, eine zusätzliche Hand, die dem Geber gehört. Der Geber wechselt jedes Spiel.",
+        "Eine Karte vom Stapel wird aufgedeckt: die Startkarte. Sie zählt als fünfte Karte für beide Hände und die Krippe. Ist sie ein Bube, bekommt der Geber 2 Punkte (His Heels).",
+        "Das Auslegen: Beginnend mit dem, der nicht gibt, legt ihr abwechselnd je eine Karte und die Summe wächst. 15 oder 31 zu erreichen bringt 2, ein Paar 2, ein Drilling 6, ein Vierling 12 und eine Folge aus drei oder mehr Karten 1 pro Karte.",
+        "Die Summe darf 31 nicht überschreiten. Kannst du nicht legen, ist es ein Go und der andere macht weiter; wer zuletzt gelegt hat, bekommt 1 (2 für genau 31). Dann beginnt die Summe wieder bei 0, und die allerletzte Karte bringt 1.",
+        "Die Wertung: Zuerst zählt der Nicht-Geber, dann der Geber, dann die Krippe, jeweils mit der Startkarte. Jede Kartengruppe mit der Summe 15 bringt 2, jedes Paar 2, jede Folge 1 pro Karte, 4 Karten einer Farbe auf der Hand 4 (mit passender Startkarte 5; die Krippe braucht alle 5) und der Bube in der Farbe der Startkarte 1 (His Nobs).",
+        "Dein hinterer Stecker springt um so viele Löcher vor den vorderen, wie du Punkte machst. Wer zuerst 121 erreicht, gewinnt sofort, auch mitten im Spiel. Gewinnst du, bevor Hops 91 erreicht, ist das ein Skunk, vor 61 ein Doppel-Skunk.",
+      ],
+      tips: [
+        "In die eigene Krippe gehören Karten, die zusammenpassen: eine 5, ein Paar, zwei Karten mit der Summe 15 oder nahe beieinander liegende Karten. In Hops' Krippe legst du weit auseinander liegende Karten wie einen König und eine 9, und möglichst nie eine 5.",
+        "Behalte die Karten, die punkten: Fünfen mit Zehnerkarten, Paare und Folgen. Zehnerkarten sind 10, Bube, Dame und König, also macht eine 5 mit vielen Startkarten 15.",
+        "Spiel möglichst eine Karte unter 5 aus: Dann kann Hops' nächste Karte keine 15 machen.",
+        "Lass die Summe nicht bei 5 oder 21 stehen: Sechzehn Karten im Stapel zählen 10 und würden Hops 15 oder 31 bringen.",
+        "Überleg zweimal, bevor du Hops' Karte paarst: Er kann mit einem Drilling für 6 antworten.",
+        "Heb dir eine kleine Karte für das Ende der Runde auf: Sie kann dir die 31 oder den Punkt fürs Go bringen.",
+        "Am Lernen? Drück Zeig's mir: Hops wählt die zwei besten Karten für die Krippe oder die beste Karte zum Legen und sagt, warum. Gecoachte Partien zählen als Übung.",
+        "Schalte Schnell ein für flottere Züge und Wertungen, oder den Klassischen Look für grünen Filz und ein Holzbrett.",
+      ],
+      faq: [
+        ["Wie spielt man Cribbage?", "Jeder Spieler bekommt 6 Karten und legt 2 in die Krippe des Gebers, dann wird eine Startkarte aufgedeckt. Abwechselnd werden Karten gelegt, ohne 31 zu überschreiten; Fünfzehner, Paare, Folgen und die letzte Karte bringen Punkte. Danach werden beide Hände und die Krippe mit der Startkarte gezählt. Die Punkte werden auf einem Brett gesteckt, und wer zuerst 121 erreicht, gewinnt."],
+        ["Wie zählt man eine Cribbage-Hand?", "Jede Kartengruppe mit der Summe 15 bringt 2, jedes Paar 2, jede Folge aus drei oder mehr Karten 1 pro Karte, 4 Karten einer Farbe auf der Hand 4 (5, wenn die Startkarte passt) und der Bube in der Farbe der Startkarte 1. Man zählt laut mit: Fünfzehn zwei, fünfzehn vier, ein Paar sechs …"],
+        ["Was ist die höchste Hand beim Cribbage?", "29 Punkte: drei Fünfen und der Bube der vierten Farbe auf der Hand, dazu die 5 dieser Farbe als Startkarte. Das sind acht Fünfzehner, ein Vierling und His Nobs."],
+        ["Was ist ein Skunk beim Cribbage?", "Gewinnt man, bevor der Gegner 91 Punkte hat, ist das ein Skunk, vor 61 ein Doppel-Skunk. Beide Linien sind auf dem Brett markiert, und die Endkarte zeigt es an."],
+        ["Was sind His Heels und His Nobs?", "His Heels: Ist die Startkarte ein Bube, bekommt der Geber sofort 2 Punkte. His Nobs: Der Bube in der Farbe der Startkarte bringt in einer Hand oder der Krippe 1 Punkt."],
+        ["Was bedeutet Go beim Cribbage?", "Kannst du keine Karte legen, ohne über 31 zu kommen, sagst du Go. Der andere legt alle Karten, die noch gehen, und wer zuletzt gelegt hat, bekommt 1 (oder 2 für genau 31). Dann beginnt die Summe von vorn. Das Spiel sagt Go für dich."],
+        ["Kann ich online mit Freunden Cribbage spielen?", "Ja. Wähle Online, dann Mit Freund spielen, und schick den Link, oder nutze Schnelles Spiel. Jede Partie bis 121 ist eine Runde. Der Tisch mischt und gibt, hält deine Karten bis zur Wertung verdeckt und prüft jeden Zug; du hast 30 Sekunden pro Zug. Kommt niemand, setzt sich Hops an den Platz."],
+        ["Wie stark ist Hops?", "Auf Leicht behält Hops, was sofort punktet, und legt eher sorglos. Auf Mittel denkt er an die Startkarte und schenkt dir keine leichten Punkte. Auf Schwer rechnet er jedes Ablegen über alle 46 möglichen Startkarten durch, Krippe eingeschlossen, und plant sein Auslegen bis zum Ende des Spiels."],
+        ["Ist Cribbage kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
   },

@@ -4,9 +4,6 @@ import type { Knowledge, Suggestion } from "./engine";
 export type WgStrings = {
   help: string;
   helpHard: string;
-  coachTitle: string;
-  coach: string[];
-  ok: string;
   enter: string;
   back: string;
   notInList: string;
@@ -105,13 +102,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "Type a real 5-letter word and press Enter. Orange = right spot, teal = in the word but somewhere else, dark = not in the word.",
     helpHard:
       "Hard: every orange letter must stay in its spot, and every teal letter must be used again.",
-    coachTitle: "How to play Word Guess",
-    coach: [
-      "Guess the hidden 5-letter word. Type any real word and press Enter.",
-      "Orange tile: right letter, right spot. Teal tile: the letter is in the word, but in another spot. Dark tile: not in the word.",
-      "Use the clues to find the word in 6 tries. The Daily word is the same for everyone and changes every day.",
-    ],
-    ok: "Let's play!",
     enter: "Enter",
     back: "Delete",
     notInList: "Not in the word list",
@@ -175,13 +165,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "Escribe una palabra de 5 letras y pulsa Enviar. Naranja = sitio correcto, turquesa = está en la palabra pero en otro sitio, oscuro = no está.",
     helpHard:
       "Difícil: cada letra naranja debe quedarse en su sitio y cada letra turquesa debe volver a usarse.",
-    coachTitle: "Cómo jugar a Adivina la palabra",
-    coach: [
-      "Adivina la palabra oculta de 5 letras. Escribe cualquier palabra real y pulsa Enviar.",
-      "Casilla naranja: letra correcta en su sitio. Turquesa: la letra está en la palabra, pero en otro sitio. Oscura: no está en la palabra.",
-      "Usa las pistas para encontrarla en 6 intentos. La palabra diaria es la misma para todos y cambia cada día.",
-    ],
-    ok: "¡A jugar!",
     enter: "Enviar",
     back: "Borrar",
     notInList: "No está en la lista de palabras",
@@ -251,13 +234,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "Digite uma palavra de 5 letras e toque em Enviar. Laranja = lugar certo, turquesa = está na palavra, mas em outro lugar, escuro = não está.",
     helpHard:
       "Difícil: cada letra laranja fica no lugar e cada letra turquesa precisa ser usada de novo.",
-    coachTitle: "Como jogar Adivinhe a Palavra",
-    coach: [
-      "Adivinhe a palavra secreta de 5 letras. Digite qualquer palavra de verdade e toque em Enviar.",
-      "Quadrado laranja: letra certa no lugar certo. Turquesa: a letra está na palavra, mas em outro lugar. Escuro: não está na palavra.",
-      "Use as pistas para achar a palavra em 6 tentativas. Os acentos não contam. A palavra do dia é a mesma para todos e muda todo dia.",
-    ],
-    ok: "Bora jogar!",
     enter: "Enviar",
     back: "Apagar",
     notInList: "Não está na lista de palavras",
@@ -326,13 +302,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "5 harfli gerçek bir kelime yaz ve Gir'e bas. Turuncu = doğru yer, turkuaz = kelimede var ama başka yerde, koyu = kelimede yok.",
     helpHard:
       "Zor: turuncu harfler yerinde kalmalı, turkuaz harfler yeniden kullanılmalı.",
-    coachTitle: "Kelime Tahmin nasıl oynanır",
-    coach: [
-      "Gizli 5 harfli kelimeyi tahmin et. Gerçek bir kelime yaz ve Gir'e bas.",
-      "Turuncu kare: doğru harf, doğru yer. Turkuaz: harf kelimede var ama başka yerde. Koyu: harf kelimede yok.",
-      "İpuçlarını kullanarak kelimeyi 6 denemede bul. Günün kelimesi herkes için aynıdır ve her gün değişir.",
-    ],
-    ok: "Hadi oynayalım!",
     enter: "Gir",
     back: "Sil",
     notInList: "Kelime listesinde yok",
@@ -398,13 +367,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "Tapez un mot de 5 lettres et validez. Orange = bonne place, turquoise = dans le mot mais ailleurs, foncé = absent. Les accents ne comptent pas.",
     helpHard:
       "Difficile : chaque lettre orange reste à sa place et chaque lettre turquoise doit être réutilisée.",
-    coachTitle: "Comment jouer à Mot mystère",
-    coach: [
-      "Trouvez le mot mystère de 5 lettres. Tapez un vrai mot et appuyez sur Valider.",
-      "Case orange : bonne lettre, bonne place. Turquoise : la lettre est dans le mot, mais ailleurs. Foncée : la lettre n'est pas dans le mot.",
-      "Servez-vous des indices pour trouver le mot en 6 essais. Pas d'accents à taper. Le mot du jour est le même pour tous et change chaque jour.",
-    ],
-    ok: "C'est parti !",
     enter: "Valider",
     back: "Effacer",
     notInList: "Ce mot n'est pas dans la liste",
@@ -472,13 +434,6 @@ export const wgStrings: Record<Locale, WgStrings> = {
     help: "Tippe ein echtes Wort mit 5 Buchstaben und drücke Enter. Orange = richtiger Platz, Türkis = im Wort, aber woanders, dunkel = nicht im Wort.",
     helpHard:
       "Schwer: Jeder orange Buchstabe bleibt an seinem Platz, jeder türkise muss wieder vorkommen.",
-    coachTitle: "So spielst du Wörter raten",
-    coach: [
-      "Errate das geheime Wort mit 5 Buchstaben. Tippe ein echtes Wort und drücke Enter.",
-      "Orange: richtiger Buchstabe am richtigen Platz. Türkis: Der Buchstabe ist im Wort, aber woanders. Dunkel: nicht im Wort.",
-      "Nutze die Hinweise und finde das Wort in 6 Versuchen. Ä, Ö und Ü sind eigene Buchstaben. Das Tageswort ist für alle gleich und wechselt täglich.",
-    ],
-    ok: "Los geht's!",
     enter: "Enter",
     back: "Löschen",
     notInList: "Nicht in der Wortliste",

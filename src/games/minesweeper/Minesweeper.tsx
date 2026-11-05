@@ -1,6 +1,7 @@
 "use client";
 
-import { useSponsorBackdrop } from "../shared/SponsorContext";
+import { useFullFit } from "../shared/useFullFit";
+import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
 import { SponsorEndBrand } from "../shared/SponsorMark";
@@ -122,7 +123,6 @@ type EndInfo = {
 
 export function Minesweeper({ locale }: { locale: Locale }) {
   const t = msStrings[locale];
-  const backdrop = useSponsorBackdrop();
   const o = onlineStrings[locale];
   const [mode, setModeState] = useState<Mode>("easy");
   const diff: Difficulty = mode === "daily" || mode === "race" ? "medium" : mode;
@@ -824,8 +824,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     [board.cells],
   );
 
+  // full screen: shrink the whole game to fit when it is a little taller than the screen
+  const fullFitRef = useRef<HTMLDivElement>(null);
+  useFullFit(fullFitRef);
+
   return (
-    <div className={`${s.root} ${classic ? s.classic : ""}`}>
+    <div ref={fullFitRef} data-gl-fit className={`${s.root} ${classic ? s.classic : ""}`}>
       <LilyDefs />
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
@@ -943,16 +947,8 @@ export function Minesweeper({ locale }: { locale: Locale }) {
           <div className={`${s.water} ${s.cDesk}`} aria-hidden="true" />
         ) : (
           <>
-            <div
-              className={`${s.water} ${s.scene}`}
-              style={
-                { "--scene": backdrop ? `url(${backdrop})` : "url(/scenes/minesweeper.webp)" } as CSSProperties
-              }
-              aria-hidden="true"
-            >
-              <span className={s.caustics} />
-              <span className={s.caustics2} />
-              <span className={s.waves} />
+            <div className={s.water} aria-hidden="true">
+              <SceneBackdrop scene="minesweeper" />
             </div>
             <div className={s.progress} aria-hidden="true">
               <span style={{ width: `${progress}%` }} />

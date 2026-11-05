@@ -305,6 +305,31 @@ const fr: GuideSet = {
         ["Peut-on jouer avec un ami ?", "Oui. Choisissez Course, puis Jouer avec un ami pour envoyer un lien. Vous avez les mêmes lettres, et le premier à retrouver tous les mots gagne."],
       ],
     },
+    memory: {
+      intro:
+        "Jouez au jeu de mémoire gratuitement en ligne : retournez deux cartes à la fois et trouvez toutes les paires. Choisissez un plateau de 6 à 18 paires avec les animaux de la mare ou les images du bord du lac, battez votre record en Solo, défiez Hops en Facile, Moyen ou Difficile, jouez entre amis sur le même appareil ou en ligne, et tentez le défi du jour, le même pour tous.",
+      howTo: [
+        "Toutes les cartes commencent face cachée. Touchez une carte pour la retourner, puis une deuxième.",
+        "Si les deux images sont identiques, la paire est à vous et vous rejouez. Sinon, les deux cartes se retournent : retenez leur place !",
+        "En Solo, videz le plateau en un minimum de coups. Moins de coups rapportent plus d'étoiles, et votre record est gardé pour chaque taille.",
+        "Contre Hops ou entre amis, chacun joue à son tour. Celui qui a le plus de paires quand la dernière est trouvée gagne.",
+        "Le défi du jour a les mêmes 12 paires pour tout le monde ce jour-là : comparez vos coups avec vos amis.",
+      ],
+      tips: [
+        "Commencez par un coin et avancez dans l'ordre : des places voisines se retiennent mieux que des cartes prises au hasard.",
+        "Nommez les images à mesure qu'elles apparaissent (héron en haut à gauche, canard au milieu) pour mieux les retenir.",
+        "Si la paire de votre première carte n'est pas encore sortie, retournez une carte que personne n'a vue : vous apprenez quelque chose à coup sûr.",
+        "Suivez aussi les tours de Hops : chaque carte qu'il retourne est une information gratuite pour vous.",
+        "Bloqué ? Touchez Apprends-moi : Hops vous montre une paire déjà vue ou vous dit quelle carte essayer.",
+      ],
+      faq: [
+        ["Comment jouer au jeu de mémoire ?", "Toutes les cartes sont posées face cachée. À chaque tour, on en retourne deux. Une paire identique est à vous et vous rejouez ; deux images différentes se retournent. Quand toutes les paires sont trouvées, celui qui en a le plus gagne."],
+        ["Combien de cartes compte un jeu de mémoire ?", "Ici, vous choisissez : 12 cartes (6 paires), 16 (8 paires), 20 (10 paires), 24 (12 paires) ou 36 cartes (18 paires). Les petits plateaux conviennent aux jeunes enfants ; 36 cartes, c'est un vrai entraînement."],
+        ["Le jeu de mémoire est-il bon pour les enfants ?", "Oui. Chercher des paires entraîne la mémoire à court terme, la concentration et l'attention, et les images ne demandent pas de savoir lire. Commencez avec 6 paires, puis augmentez."],
+        ["Quelle est la meilleure stratégie ?", "Retournez des cartes inconnues tant que vous ne connaissez aucune paire, et prenez d'abord les paires déjà vues. Retenez aussi les cartes retournées par vos adversaires."],
+        ["Peut-on jouer entre amis ?", "Oui. Choisissez Entre amis pour 2 à 4 joueurs chacun leur tour sur le même appareil, ou En ligne pour jouer avec des amis où qu'ils soient grâce à un lien ou un code, ou en partie rapide."],
+      ],
+    },
     hangman: {
       intro:
         "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des courses en ligne entre amis.",
@@ -1335,6 +1360,39 @@ const fr: GuideSet = {
         ["Hops joue-t-il bien ?", "En Facile, il joue détendu et donne parfois des cases. En Moyen, il prend toutes les cases libres et évite les troisièmes côtés. En Difficile, il compte les chaînes et les boucles, se bat pour le contrôle avec la règle des longues chaînes et fait le coup double en fin de partie."],
         ["Peut-on jouer en ligne entre amis ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, 2, 3 ou 4 joueurs, et envoyez le lien. Hops et ses amis prennent les places libres. Partie rapide vous trouve un autre joueur. Pas besoin de compte."],
         ["La pipopipette est-elle gratuite ?", "Oui. Jouez gratuitement dans le navigateur, sur téléphone, tablette ou ordinateur, sans téléchargement ni compte. Votre partie est sauvegardée si vous partez en cours de route."],
+      ],
+    },
+    cribbage: {
+      intro:
+        "Jouez au cribbage gratuitement en ligne contre Hops, avec une vraie planche à fiches sur le lac. Écartez deux cartes au crib, marquez quinze, paires et suites en route vers 31, puis comptez votre main avec la carte de coupe pendant que Hops annonce à voix haute : quinze deux, quinze quatre. Le premier à 121 gagne. Choisissez Facile, Moyen ou Difficile, ou jouez en ligne avec un ami.",
+      howTo: [
+        "Hops et vous recevez 6 cartes chacun. Choisissez-en 2 à écarter au crib, une main en plus qui appartient au donneur. Le donneur change à chaque donne.",
+        "Une carte du paquet est retournée : la carte de coupe. Elle compte comme cinquième carte pour les deux mains et pour le crib. Si c'est un valet, le donneur marque 2 (His Heels).",
+        "Le jeu de la carte : en commençant par celui qui ne donne pas, posez chacun votre tour une carte pendant que le total grimpe. Atteindre 15 ou 31 vaut 2, une paire 2, un brelan 6, un carré 12 et une suite de trois cartes ou plus 1 par carte.",
+        "Le total ne peut pas dépasser 31. Si vous ne pouvez pas jouer, c'est un Go et l'autre continue ; le dernier à poser marque 1 (2 pour 31 pile). Le total repart alors de 0, et la toute dernière carte vaut 1.",
+        "Le décompte : celui qui ne donne pas compte d'abord, puis le donneur, puis le crib, toujours avec la carte de coupe. Chaque groupe de cartes faisant 15 vaut 2, chaque paire 2, chaque suite 1 par carte, 4 cartes de la même couleur en main 4 (5 avec la coupe ; le crib doit avoir les 5) et le valet de la couleur de la coupe 1 (His Nobs).",
+        "Votre fiche arrière saute devant l'autre d'autant de trous que vous marquez de points. Le premier à 121 gagne aussitôt, même au milieu d'une donne. Gagnez avant que Hops atteigne 91 et c'est un skunk ; avant 61, un double skunk.",
+      ],
+      tips: [
+        "Dans votre propre crib, écartez des cartes qui vont ensemble : un 5, une paire, deux cartes qui font 15 ou des cartes proches. Dans le crib de Hops, écartez des cartes éloignées, comme un roi et un 9, et jamais un 5 si vous pouvez l'éviter.",
+        "Gardez les cartes qui marquent : les 5 avec des cartes de 10, les paires et les suites. Les cartes de 10 sont le 10, le valet, la dame et le roi : un 5 fait donc 15 avec beaucoup de coupes.",
+        "Entamez avec une carte inférieure à 5 quand vous le pouvez : rien de ce que Hops posera ensuite ne fera 15.",
+        "Évitez de laisser le total à 5 ou à 21 : seize cartes du paquet valent 10 et donneraient 15 ou 31 à Hops.",
+        "Réfléchissez avant de faire la paire sur la carte de Hops : il peut répondre par un brelan pour 6.",
+        "Gardez une petite carte pour la fin du total : elle peut vous rapporter 31 ou le point du Go.",
+        "Vous apprenez ? Touchez Apprends-moi : Hops choisit les deux meilleures cartes à écarter, ou la meilleure carte à poser, et dit pourquoi. Les parties guidées comptent comme entraînement.",
+        "Activez Rapide pour des tours et des décomptes plus vifs, ou le Look classique pour un tapis vert et une planche en bois.",
+      ],
+      faq: [
+        ["Comment jouer au cribbage ?", "Chaque joueur reçoit 6 cartes et en écarte 2 au crib du donneur, puis une carte de coupe est retournée. Chacun son tour, on pose des cartes sans dépasser 31 en marquant des points pour les quinze, les paires, les suites et la dernière carte. Ensuite, les deux mains et le crib sont comptés avec la coupe. Les points sont marqués sur une planche, et le premier à 121 gagne."],
+        ["Comment compter une main au cribbage ?", "Chaque groupe de cartes faisant 15 vaut 2, chaque paire 2, chaque suite de trois cartes ou plus 1 par carte, 4 cartes de la même couleur en main 4 (5 si la coupe aussi) et le valet de la couleur de la coupe 1. On l'annonce au fur et à mesure : quinze deux, quinze quatre, une paire six…"],
+        ["Quelle est la meilleure main au cribbage ?", "29 points : trois 5 et le valet de la quatrième couleur en main, avec le 5 de cette couleur en carte de coupe. Cela fait huit quinze, un carré et His Nobs."],
+        ["Qu'est-ce qu'un skunk au cribbage ?", "Gagner avant que l'adversaire atteigne 91 points est un skunk, et avant 61 un double skunk. Les deux lignes sont tracées sur la planche, et la carte de fin l'indique."],
+        ["Que sont His Heels et His Nobs ?", "His Heels : si la carte de coupe est un valet, le donneur marque 2 aussitôt. His Nobs : le valet de la même couleur que la coupe, dans une main ou le crib, vaut 1 au décompte."],
+        ["Que veut dire Go au cribbage ?", "Quand vous ne pouvez pas poser de carte sans dépasser 31, vous dites Go. L'autre joueur pose les cartes qu'il peut, et le dernier à poser marque 1 (ou 2 pour 31 pile). Puis le total repart de zéro. Le jeu dit Go pour vous."],
+        ["Puis-je jouer au cribbage en ligne avec un ami ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, et envoyez le lien, ou lancez une Partie rapide. Chaque partie jusqu'à 121 est une manche. La table mélange et distribue, cache vos cartes jusqu'au décompte et vérifie chaque coup ; vous avez 30 secondes par tour. Si personne ne vient, Hops prend la place."],
+        ["Hops joue-t-il bien ?", "En Facile, Hops garde ce qui marque tout de suite et pose ses cartes sans trop réfléchir. En Moyen, il tient compte de la coupe et évite de vous offrir des points. En Difficile, il évalue chaque écart sur les 46 coupes possibles, crib compris, et prépare son jeu jusqu'à la fin de la donne."],
+        ["Le cribbage est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
       ],
     },
   },

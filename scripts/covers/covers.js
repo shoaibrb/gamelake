@@ -2057,6 +2057,115 @@ function dotsandboxes() {
   return o;
 }
 
+/* ---------- Cribbage: a wooden pegging board with pegs racing to the finish, the 29 hand in front ---------- */
+function cribbage() {
+  let o = sh(200, 350, 168, 15, 0.3);
+  // the board: three streets, a lane for each player, holes in groups of five
+  const bx = 26, by = 78, bw = 348, bh = 128;
+  o += sh(200, 218, 170, 10, 0.3) + slab(bx, by, bw, bh, 20, "#8A6234", "#4A3118", 9);
+  o += `<rect x="${bx + 6}" y="${by + 5}" width="${bw - 12}" height="5" rx="2.5" fill="#A87A45" opacity=".7"/>`;
+  const x0 = bx + 40, step = 8, gap = 5;
+  const xOf = (i) => x0 + i * step + Math.floor(i / 5) * gap;
+  const xEnd = xOf(29);
+  const lanes = [-8, 8];
+  const rows = [by + 30, by + 66, by + 102];
+  rows.forEach((y) => {
+    o += `<rect x="${f(x0 - 12)}" y="${y - 17}" width="${f(xEnd - x0 + 24)}" height="34" rx="17" fill="#6B4220"/>`;
+    o += `<rect x="${f(x0 - 12)}" y="${y - 17}" width="${f(xEnd - x0 + 24)}" height="3" rx="1.5" fill="#4A2A10" opacity=".7"/>`;
+    for (const l of lanes) for (let i = 0; i < 30; i++) o += `<circle cx="${f(xOf(i))}" cy="${y + l}" r="2.3" fill="#2B1606"/>`;
+  });
+  // the finish: a lily pad at the end of the last street
+  o += pad(xEnd + 27, rows[2], 13, "#9BE36B", "#4E9A2E");
+  o += `<circle cx="${f(xEnd + 27)}" cy="${rows[2]}" r="3" fill="#2B1606"/>`;
+  // start holes on the left
+  for (const l of lanes) o += `<circle cx="${bx + 16}" cy="${rows[0] + l}" r="2.3" fill="#2B1606"/><circle cx="${bx + 24}" cy="${rows[0] + l}" r="2.3" fill="#2B1606"/>`;
+  const peg = (x, y, face, dark) =>
+    `<ellipse cx="${f(x + 1)}" cy="${f(y + 4.5)}" rx="7" ry="3.4" fill="#2B1606" opacity=".55"/>` +
+    `<circle cx="${f(x)}" cy="${f(y + 2)}" r="7.4" fill="${dark}"/><circle cx="${f(x)}" cy="${f(y)}" r="7.4" fill="${face}"/>` +
+    `<ellipse cx="${f(x - 2.4)}" cy="${f(y - 2.6)}" rx="2.6" ry="1.7" fill="#fff" opacity=".75"/>`;
+  // green pegs on the far lane, gold pegs on the near one; the gold back peg moves ahead
+  o += peg(xOf(8), rows[1] - 8, "#74C64A", "#2F7A1E") + peg(xOf(17), rows[1] - 8, "#74C64A", "#2F7A1E");
+  const ax = xOf(4), ay = rows[1] + 8, tx = xOf(22), ty = rows[1] + 8;
+  o += peg(xOf(13), rows[1] + 8, "#FFC93C", "#B8860B");
+  o += `<path d="M${f(ax)} ${f(ay - 9)} Q${f((ax + tx) / 2)} ${f(ay - 52)} ${f(tx)} ${f(ty - 10)}" fill="none" stroke="${LIME}" stroke-width="3" stroke-dasharray="5 5"/>`;
+  o += `<circle cx="${f(ax)}" cy="${f(ay)}" r="5" fill="none" stroke="${LIME}" stroke-width="2" opacity=".6"/>`;
+  o += peg(tx, ty, "#FFC93C", "#B8860B");
+  // the best hand there is: three 5s and the Jack, with a 5 turned up as the starter
+  o += `<ellipse cx="186" cy="300" rx="120" ry="58" fill="${LIME}" opacity=".14"/>`;
+  o += sh(176, 352, 96, 9, 0.3);
+  const hand = ["5h", "5c", "5d", "Js"];
+  hand.forEach((c, i) => {
+    const r = (i - 1.5) * 11;
+    o += `<g transform="rotate(${r} 166 470)">${card(138, 238, 58, 82, c, true)}</g>`;
+  });
+  o += sh(318, 344, 34, 7, 0.3);
+  o += `<g transform="rotate(9 316 300)">${card(288, 256, 58, 82, "5s", true)}</g>`;
+  return o;
+}
+
+/* ---------- Memory Match: a board of cards by the lake, a found pair of koi glowing, one card mid-flip ---------- */
+/* the card pictures, copied from src/games/memory/art.ts (100×100 each) */
+const MEM_ART = {
+  duck: "<ellipse cx=\"50\" cy=\"89\" rx=\"34\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M8 54 L20 58 L14 64Z\" fill=\"#2B2F36\"/><path d=\"M6 62 L18 62 L14 68Z\" fill=\"#fff\"/><path d=\"M12 64 C14 56 26 56 38 58 L66 58 C80 58 88 66 86 75 C84 85 70 89 48 89 C28 89 12 80 12 64Z\" fill=\"#A9B1BC\"/><path d=\"M16 64 C18 59 28 59 38 61 L64 61 C76 61 82 67 81 74 C79 81 68 84 48 84 C30 84 16 78 16 64Z\" fill=\"#D7DCE3\"/><path d=\"M30 66 C40 60 58 62 64 70 C56 77 38 76 30 66Z\" fill=\"#8F99A6\"/><path d=\"M40 70 C46 68 52 68 56 71 L54 74 C48 72 44 72 40 73Z\" fill=\"#3F6FD8\"/><path d=\"M62 60 C72 58 84 62 86 72 C80 76 70 74 62 62Z\" fill=\"#8C5A3C\"/><path d=\"M66 60 C62 52 62 40 66 32 C70 20 88 20 90 34 C92 44 84 50 78 58Z\" fill=\"#2E8F5A\"/><path d=\"M64 58 C68 54 76 54 80 56 L79 60 C74 59 68 59 64 62Z\" fill=\"#fff\"/><path d=\"M88 32 C96 30 99 34 98 37 C96 40 91 40 87 39Z\" fill=\"#F5B700\"/><circle cx=\"80\" cy=\"31\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"80.6\" cy=\"31.6\" r=\"1.9800000000000002\" fill=\"#14303A\"/><circle cx=\"81.392\" cy=\"30.352\" r=\"0.7200000000000001\" fill=\"#fff\"/>",
+  lotus: "<path d=\"M14 86 q9 -5 18 0 t18 0 t18 0 t18 0\" fill=\"none\" stroke=\"#7FD3E6\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"50\" cy=\"76\" rx=\"34\" ry=\"8\" fill=\"#3F9A30\"/><path d=\"M50 74 C34 74 16 66 12 52 C26 50 40 56 50 70 C60 56 74 50 88 52 C84 66 66 74 50 74Z\" fill=\"#F48FB1\"/><path d=\"M50 72 C38 64 30 50 34 30 C44 36 50 50 50 66 C50 50 56 36 66 30 C70 50 62 64 50 72Z\" fill=\"#EC6A98\"/><path d=\"M50 70 C42 56 42 36 50 18 C58 36 58 56 50 70Z\" fill=\"#E2457F\"/><path d=\"M50 66 C46 56 46 42 50 30 C54 42 54 56 50 66Z\" fill=\"#F48FB1\" opacity=\".7\"/><ellipse cx=\"50\" cy=\"66\" rx=\"6\" ry=\"3\" fill=\"#FFD23F\"/>",
+  koi: "<ellipse cx=\"50\" cy=\"86\" rx=\"30\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M14 50 C24 30 54 26 70 40 L84 30 C88 30 88 34 86 38 L80 50 L86 62 C88 66 88 70 84 70 L70 60 C54 74 24 70 14 50Z\" fill=\"#E25B1C\"/><path d=\"M17 50 C27 33 53 30 68 42 L72 50 L68 58 C53 70 27 67 17 50Z\" fill=\"#F57C2A\"/><path d=\"M30 36 C38 34 46 38 46 46 C38 50 32 46 30 36Z\" fill=\"#FFF8EA\"/><path d=\"M48 56 C54 52 62 54 64 60 C58 64 50 62 48 56Z\" fill=\"#FFF8EA\"/><path d=\"M40 30 C46 22 56 22 60 32Z\" fill=\"#E25B1C\"/><path d=\"M40 66 C46 74 54 74 56 66Z\" fill=\"#E25B1C\"/><circle cx=\"25\" cy=\"47\" r=\"4\" fill=\"#fff\"/><circle cx=\"24.2\" cy=\"47.6\" r=\"2.2\" fill=\"#14303A\"/><circle cx=\"25.08\" cy=\"46.28\" r=\"0.8\" fill=\"#fff\"/><path d=\"M18 55 Q22 57 24 55\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 40 Q56 48 52 56\" fill=\"none\" stroke=\"#C2410C\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>",
+};
+
+function memCardBack(x, y, w, h) {
+  const id = U("mb");
+  let o = `<rect x="${f(x)}" y="${f(y + 6)}" width="${f(w)}" height="${f(h)}" rx="13" fill="#063341"/>`;
+  o += `<defs><linearGradient id="${id}" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#1D8FA8"/><stop offset="1" stop-color="#0D5164"/></linearGradient></defs>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="13" fill="url(#${id})"/>`;
+  const cx = x + w / 2, cy = y + h / 2;
+  o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(w * 0.36)}" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="3"/>`;
+  o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(w * 0.47)}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="3"/>`;
+  o += pad(cx, cy, w * 0.2, LIME, "#7FA200", -0.45);
+  return o;
+}
+function memCardFace(x, y, w, h, art, glow = false) {
+  let o = "";
+  if (glow) o += `<rect x="${f(x - 7)}" y="${f(y - 7)}" width="${f(w + 14)}" height="${f(h + 20)}" rx="19" fill="#0B4656"/><rect x="${f(x - 5)}" y="${f(y - 5)}" width="${f(w + 10)}" height="${f(h + 16)}" rx="17" fill="${LIME}"/>`;
+  o += slab(x, y, w, h, 13, CREAM, CREAM_D, 6);
+  const s = (w * 0.88) / 100;
+  o += `<g transform="translate(${f(x + (w - 100 * s) / 2)} ${f(y + (h - 100 * s) / 2)}) scale(${f(s)})">${art}</g>`;
+  if (glow) {
+    // a found pair: a little check badge on the corner
+    const bx = x + w - 4, by = y + 4;
+    o += `<circle cx="${f(bx)}" cy="${f(by + 2)}" r="13" fill="#0B4656"/><circle cx="${f(bx)}" cy="${f(by)}" r="13" fill="${INK}"/>`;
+    o += `<path d="M${f(bx - 6)} ${f(by)} L${f(bx - 1.5)} ${f(by + 4.5)} L${f(bx + 6.5)} ${f(by - 4.5)}" fill="none" stroke="${LIME}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return o;
+}
+function memory() {
+  const W = 84, H = 96, G = 14;
+  const x0 = 200 - (3 * W + 2 * G) / 2, y0 = 30;
+  const at = (c, r) => [x0 + c * (W + G), y0 + r * (H + G)];
+  let o = sh(200, 362, 150, 13);
+  const layout = [
+    ["back", "koi", "back"],
+    ["duck", "flip", "koi"],
+    ["back", "lotus", "back"],
+  ];
+  layout.forEach((row, r) =>
+    row.forEach((k, c) => {
+      const [x, y] = at(c, r);
+      if (k === "back") o += memCardBack(x, y, W, H);
+      else if (k === "flip") {
+        // a card caught mid-turn: narrow, showing its cream edge, with a swoosh either side
+        const w = W * 0.34, cx = x + W / 2;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 8)} L${f(cx + w / 2)} ${f(y + 2)} L${f(cx + w / 2)} ${f(y + H + 2)} L${f(cx - w / 2)} ${f(y + H + 8)}Z" fill="#D9C9A3"/>`;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 4)} L${f(cx + w / 2 - 6)} ${f(y)} L${f(cx + w / 2 - 6)} ${f(y + H)} L${f(cx - w / 2)} ${f(y + H + 4)}Z" fill="${CREAM}"/>`;
+        o += `<path d="M${f(cx - w / 2)} ${f(y + 4)} L${f(cx - w / 2 + 9)} ${f(y + 3.4)} L${f(cx - w / 2 + 9)} ${f(y + H + 3.4)} L${f(cx - w / 2)} ${f(y + H + 4)}Z" fill="#1D8FA8"/>`;
+        o += `<path d="M${f(cx - W * 0.62)} ${f(y + H * 0.3)} Q${f(cx - W * 0.42)} ${f(y + H * 0.5)} ${f(cx - W * 0.62)} ${f(y + H * 0.7)} M${f(cx + W * 0.62)} ${f(y + H * 0.3)} Q${f(cx + W * 0.42)} ${f(y + H * 0.5)} ${f(cx + W * 0.62)} ${f(y + H * 0.7)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>`;
+      } else o += memCardFace(x, y, W, H, MEM_ART[k], k === "koi");
+    }),
+  );
+  // sparkles by the found pair
+  const star4 = (x, y, s) => `<path d="M${x} ${y - s} L${f(x + s * 0.28)} ${f(y - s * 0.28)} L${x + s} ${y} L${f(x + s * 0.28)} ${f(y + s * 0.28)} L${x} ${y + s} L${f(x - s * 0.28)} ${f(y + s * 0.28)} L${x - s} ${y} L${f(x - s * 0.28)} ${f(y - s * 0.28)}Z" fill="${LIME}"/>`;
+  o += star4(156, 20, 10) + star4(370, 228, 9) + star4(52, 262, 8);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -2086,6 +2195,8 @@ const COVERS = {
   hangman,
   yatzy,
   dotsandboxes,
+  cribbage,
+  memory,
 };
 
 const q = new URLSearchParams(location.search);

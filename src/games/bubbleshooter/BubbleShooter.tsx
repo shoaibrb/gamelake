@@ -48,6 +48,7 @@ import s from "./bubbleshooter.module.css";
 import { takeDailyLink } from "../shared/dailies";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { drawLogoBadge } from "../shared/sponsorDraw";
+import { sceneCanvas } from "../shared/scenes";
 
 /** Bubble colours, each with its own symbol so the game works without telling colours apart. */
 const COLOURS = [
@@ -135,7 +136,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
     land: null as { r: number; c: number; t: number } | null,
     swapT: 0,
     k: 20,
-    bg: null as HTMLImageElement | null,
     bgCache: null as HTMLCanvasElement | null,
     sprites: new Map<string, HTMLCanvasElement>(),
     finished: false,
@@ -194,10 +194,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
   useEffect(() => {
     setProfile(loadProfile());
     setDailyDone(!!store(`gl-bubble-daily-${todayKey()}`));
-    const img = new Image();
-    img.src = "/scenes/snake-water.webp";
-    img.onload = () => (g.current.bgCache = null);
-    g.current.bg = img;
     begin(takeDailyLink() ? "daily" : "easy");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -617,7 +613,7 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
       gg.vdrops += (st.drops - gg.vdrops) * Math.min(1, dt * 10);
 
       // background
-      if (!gg.bgCache) gg.bgCache = paintBackground(pw, ph, gg.bg);
+      if (!gg.bgCache) gg.bgCache = sceneCanvas("bubbleshooter-field", pw, ph, 1, { marks: false });
       ctx.drawImage(gg.bgCache, 0, 0);
 
       ctx.setTransform(k, 0, 0, k, 0, 0);
@@ -982,34 +978,6 @@ export function BubbleShooter({ locale }: { locale: Locale }) {
 }
 
 /* ---------------- drawing ---------------- */
-
-function paintBackground(
-  pw: number,
-  ph: number,
-  img: HTMLImageElement | null,
-): HTMLCanvasElement {
-  const c = document.createElement("canvas");
-  c.width = pw;
-  c.height = ph;
-  const ctx = c.getContext("2d")!;
-  if (img?.complete && img.naturalWidth) {
-    const sc = Math.max(pw / img.naturalWidth, ph / img.naturalHeight);
-    const w = img.naturalWidth * sc;
-    const h = img.naturalHeight * sc;
-    ctx.drawImage(img, (pw - w) / 2, (ph - h) / 2, w, h);
-  } else {
-    ctx.fillStyle = "#3fc4cf";
-    ctx.fillRect(0, 0, pw, ph);
-  }
-  // deepen the water so the bubbles pop out
-  const grd = ctx.createLinearGradient(0, 0, 0, ph);
-  grd.addColorStop(0, "rgba(6, 40, 56, 0.55)");
-  grd.addColorStop(0.75, "rgba(6, 50, 66, 0.25)");
-  grd.addColorStop(1, "rgba(4, 30, 40, 0.5)");
-  ctx.fillStyle = grd;
-  ctx.fillRect(0, 0, pw, ph);
-  return c;
-}
 
 function drawCeiling(ctx: CanvasRenderingContext2D, top: number) {
   // a reed mat that slides down as the ceiling drops

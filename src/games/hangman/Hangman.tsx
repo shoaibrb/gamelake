@@ -723,7 +723,6 @@ export function Hangman({ locale }: { locale: Locale }) {
       progress={n ? Math.round((pat.filter(Boolean).length / n) * 100) : 0}
       end={end}
       help={t.help}
-      coach={{ id: "hangman", title: t.coachTitle, steps: t.coach, ok: t.ok }}
       lesson={lesson?.text ?? null}
       teach={canTeach ? { onClick: teach, disabled: !playing } : null}
       overlay={

@@ -11,6 +11,7 @@ import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
+import { cleanLook } from "../../src/lib/sponsorLook";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
@@ -146,7 +147,7 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
-const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "mancala", "scramble", "groups", "hearts", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes"]);
+const PAGES = new Set(["home", "me", "battleship", "solitaire", "spider", "freecell", "mahjong", "2048", "minesweeper", "sudoku", "wordsearch", "crossword", "snake", "tictactoe", "connect4", "chess", "bubbleshooter", "blockpuzzle", "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes", "spacerocks", "minigolf", "brickbreaker", "pinball", "whackamole", "airhockey", "dinorun", "pingpong", "mancala", "scramble", "groups", "hearts", "spades", "pyramid", "belote", "chinesecheckers", "batak", "farkle", "okey", "wordladder", "golf", "tripeaks", "backgammon", "hangman", "yatzy", "dotsandboxes", "cribbage", "memory"]);
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
@@ -189,7 +190,7 @@ const SCORE_GAMES = new Set([
   "tripeaks",
   "hangman",
 ]);
-const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes"]);
+const VS_GAMES = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory"]);
 const MODES = new Set(["easy", "medium", "hard", "daily"]);
 const MAX_SCORE = 1_000_000;
 const GUEST_WORDS = [
@@ -1342,13 +1343,25 @@ async function sponsorRoutes(db: D1Database, path: string, method: string, req: 
     return await save();
   }
 
-  // pictures for one game: card/tile back ("back"), backdrop ("bg") or logo ("logo")
+  // one game's look: "Presented by" chip, table colours, accent colour, end-card line
+  const lm = /^sponsors\/([a-z0-9]{2,24})\/look$/.exec(path);
+  if (lm && method === "PUT") {
+    const game = lm[1];
+    if (!isGameId(game)) return fail(400, "bad_game");
+    const r = cleanLook(await body<Record<string, unknown>>(req));
+    if (!r.ok) return fail(400, r.error);
+    if (Object.keys(r.look).length) v.looks[game] = r.look;
+    else delete v.looks[game];
+    return await save();
+  }
+
+  // pictures for one game: card/tile back ("back") or logo ("logo"); old backdrops ("bg") can only be deleted
   const am = /^sponsors\/([a-z0-9]{2,24})\/(back|bg|logo)$/.exec(path);
   if (am) {
     const [, game, kind] = am;
     const key = kind === "back" ? game : `${kind}:${game}`;
     const map = kind === "back" ? v.backs : kind === "bg" ? v.bgs : v.logos;
-    if (method === "PUT") {
+    if (method === "PUT" && kind !== "bg") {
       const img = await image();
       if (!img) return fail(400, "bad_image");
       await saveArt(db, key, img, now());
