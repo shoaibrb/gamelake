@@ -613,6 +613,7 @@
 .optLine small {
   flex-basis: 100%;
   font-size: 13px;
+  text-align: center;
 }
 .create {
   width: 100%;
