@@ -1304,6 +1304,38 @@ const de: GuideSet = {
         ["Ist Backgammon kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
     },
+    dotsandboxes: {
+      intro:
+        "Spiel Käsekästchen kostenlos online gegen Hops den Frosch oder reicht das Handy weiter, zu zweit bis zu viert. Abwechselnd zieht ihr Linien zwischen Punkten; wer die vierte Seite eines Kästchens zieht, bekommt es und ist noch mal dran. Wähl ein kleines, mittleres oder großes Spielfeld, oder spiel Käsekästchen online mit Freunden: Link schicken, und sie machen von jedem Handy oder Computer aus mit.",
+      howTo: [
+        "Wähl Leicht, Mittel oder Schwer, um gegen Hops zu spielen (bei 3 oder 4 Spielern machen seine Teichfreunde mit), oder Freunde, um auf einem Gerät zu spielen. Wähl ein Feld mit 3×3, 5×5 oder 7×7 Kästchen und tippe auf Los geht's.",
+        "Wenn du dran bist, zieh eine Linie zwischen zwei benachbarten Punkten: Tippe in die Lücke dazwischen oder zieh von einem Punkt zum nächsten.",
+        "Ziehst du die vierte Seite eines Kästchens, gehört es dir: Es färbt sich in deiner Farbe und du bist noch mal dran.",
+        "Dein Zug endet mit einer Linie, die kein Kästchen schließt. Eine Linie, die einem Kästchen die dritte Seite gibt, schenkt es dem nächsten Spieler.",
+        "Sind alle Kästchen vergeben, gewinnt, wer die meisten hat.",
+      ],
+      tips: [
+        "Zieh am Anfang nie die dritte Seite eines Kästchens: Der nächste Spieler schnappt es sich einfach.",
+        "Früher oder später verschenkt jede Linie Kästchen. Dann gib zuerst die kürzeste Kette her.",
+        "Gib eine Kette aus zwei Kästchen mit ihrer mittleren Linie her, dann kann man sie dir nicht zurückgeben.",
+        "Der Doppeltrick: Öffnet dein Gegner eine lange Kette, nimm alle Kästchen außer den letzten zwei und lass die beiden mit einer Linie dazwischen liegen. Er nimmt sie, muss dann aber die nächste Kette für dich öffnen.",
+        "Lange-Ketten-Regel (zwei Spieler): Auf allen drei Feldern hier (gerade Anzahl Punkte) will, wer angefangen hat, eine gerade Zahl langer Ketten (3 oder mehr Kästchen), der andere eine ungerade. Kämpf darum, solange es sichere Linien gibt.",
+        "Die Kontrolle über einen Ring kostet doppelt so viel: vier Kästchen statt zwei.",
+        "Du hängst fest? Tippe auf Zeig's mir: Hops zeigt eine gute Linie und sagt, warum, zum Beispiel „Diese Linie verschenkt nichts“.",
+        "Um online mit Freunden zu spielen, öffne den Tab Online, wähl Mit Freund spielen und 2, 3 oder 4 Spieler und schick den Link. Online wird auf dem 5×5-Feld gespielt, mit 30 Sekunden pro Linie.",
+      ],
+      faq: [
+        ["Wie spielt man Käsekästchen?", "Man beginnt mit einem Gitter aus Punkten. Abwechselnd zieht jeder eine Linie zwischen zwei benachbarten Punkten. Wer die vierte Seite eines Kästchens zieht, bekommt es und ist noch mal dran. Sind alle Kästchen vergeben, gewinnt, wer die meisten hat."],
+        ["Ist man nach einem Kästchen noch mal dran?", "Ja. Schließt du ein Kästchen (oder zwei auf einmal), musst du noch eine Linie ziehen. Dein Zug endet mit der ersten Linie, die kein Kästchen schließt."],
+        ["Was ist die beste Strategie bei Käsekästchen?", "Verschenk keine dritte Seite, solange du es vermeiden kannst. Verschenkt jede Linie Kästchen, gib zuerst die kürzesten Ketten her und behalte die Kontrolle über die langen: Nimm von jeder Kette, die dein Gegner öffnet, alle außer zwei und gib ihm die letzten zwei zurück, damit er die nächste öffnen muss."],
+        ["Was ist die Lange-Ketten-Regel?", "Eine Regel für zwei Spieler, die zeigt, wer die langen Ketten bekommt. Auf einem Feld mit einer geraden Anzahl Punkte, wie allen drei Feldern hier, will der erste Spieler eine gerade Zahl langer Ketten (3 oder mehr Kästchen), der zweite eine ungerade."],
+        ["Was ist der Doppeltrick?", "Nimmst du alle Kästchen einer Kette außer den letzten zwei und lässt die beiden mit einer Linie dazwischen liegen, schließt dein Gegner beide mit einer Linie. Danach muss er noch mal ziehen und öffnet dir fast immer eine neue Kette."],
+        ["Wie heißt Käsekästchen in anderen Sprachen?", "Auf Englisch heißt es Dots and Boxes, auf Spanisch Timbiriche, auf Portugiesisch Jogo dos Pontinhos, auf Türkisch Kutu Kapmaca und auf Französisch Pipopipette. Der französische Mathematiker Édouard Lucas hat das Spiel 1889 als Erster beschrieben."],
+        ["Wie gut spielt Hops?", "Auf Leicht spielt er locker und verschenkt manchmal Kästchen. Auf Mittel nimmt er jedes freie Kästchen und vermeidet dritte Seiten. Auf Schwer zählt er Ketten und Ringe, kämpft mit der Lange-Ketten-Regel um die Kontrolle und spielt am Ende den Doppeltrick."],
+        ["Kann ich Käsekästchen online mit Freunden spielen?", "Ja. Wähl Online, dann Mit Freund spielen und 2, 3 oder 4 Spieler und schick den Link. Hops und seine Teichfreunde besetzen freie Plätze. Schnelles Spiel findet einen anderen Spieler für dich. Kein Konto nötig."],
+        ["Ist Käsekästchen kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto. Gehst du mitten im Spiel, wird es gespeichert."],
+      ],
+    },
   },
 };
 

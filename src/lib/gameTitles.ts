@@ -34,6 +34,32 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
       description: "Spiel Galgenmännchen kostenlos: Errate das Wort Buchstabe für Buchstabe, mit Kategorie als Tipp. Drei Stufen, Wort des Tages, zu zweit und online.",
     },
   },
+  dotsandboxes: {
+    en: {
+      title: "Dots and Boxes Online: Play Free with Friends",
+      description: "Play Dots and Boxes free: draw lines, close boxes and beat Hops the frog on Easy, Medium or Hard, or play online with 2 to 4 friends. No download.",
+    },
+    es: {
+      title: "Timbiriche online gratis: puntos y cajas",
+      description: "Juega al Timbiriche gratis: traza líneas, cierra cajas y gana a Hops en fácil, medio o difícil, o juega online con 2 a 4 amigos. Sin descargas.",
+    },
+    pt: {
+      title: "Jogo dos Pontinhos online grátis com amigos",
+      description: "Jogue o Jogo dos Pontinhos grátis: trace linhas, feche quadrados e vença o Hops no fácil, médio ou difícil, ou jogue online com 2 a 4 amigos.",
+    },
+    tr: {
+      title: "Kutu Kapmaca online: ücretsiz oyna",
+      description: "Kutu Kapmaca'yı ücretsiz oyna: çizgi çiz, kutuları kapat. Hops'u kolay, orta ya da zor seviyede yen veya 2-4 arkadaşınla online oyna. İndirme yok.",
+    },
+    fr: {
+      title: "Pipopipette en ligne : jeu des petits carrés",
+      description: "Jouez à la pipopipette gratuitement : tracez des traits, fermez des cases et battez Hops (facile, moyen, difficile), ou jouez en ligne de 2 à 4.",
+    },
+    de: {
+      title: "Käsekästchen online spielen: kostenlos",
+      description: "Käsekästchen kostenlos spielen: Linien ziehen, Kästchen schließen und Hops auf leicht, mittel oder schwer schlagen, oder online mit 2 bis 4 Freunden.",
+    },
+  },
   wordladder: {
     en: {
       title: "Word Ladder Game: Change One Letter at a Time",

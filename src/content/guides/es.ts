@@ -1305,6 +1305,38 @@ const es: GuideSet = {
         ["¿El backgammon es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
       ],
     },
+    dotsandboxes: {
+      intro:
+        "Juega al Timbiriche gratis online contra Hops la rana, o pasad el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazáis líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
+      howTo: [
+        "Elige Fácil, Medio o Difícil para jugar contra Hops (sus amigos de la charca se unen con 3 o 4 jugadores), o Amigos para jugar en un solo dispositivo. Elige un tablero de 3×3, 5×5 o 7×7 cajas y pulsa Empezar.",
+        "En tu turno, traza una línea entre dos puntos vecinos: toca el hueco entre ellos o arrastra de un punto al siguiente.",
+        "Si trazas el cuarto lado de una caja, es tuya: se llena con tu color y vuelves a jugar.",
+        "Tu turno termina con una línea que no cierra ninguna caja. Una línea que deja una caja con tres lados se la regala al siguiente jugador.",
+        "Cuando todas las cajas tienen dueño, gana quien tenga más.",
+      ],
+      tips: [
+        "Al principio, nunca traces el tercer lado de una caja: el siguiente jugador se la lleva sin más.",
+        "Tarde o temprano todas las líneas regalan cajas. Entonces regala primero la cadena más corta.",
+        "Entrega una cadena de dos cajas por su línea del medio, así no te la pueden devolver.",
+        "La doble jugada: cuando tu rival abre una cadena larga, llévate todas las cajas menos las dos últimas y déjalas con una línea entre ellas. Tu rival se las lleva, pero luego tiene que abrirte la siguiente cadena.",
+        "Regla de la cadena larga (dos jugadores): en los tres tableros de aquí (con un número par de puntos), quien empezó quiere un número par de cadenas largas (3 cajas o más) y el otro, un número impar. Lucha por ello mientras queden líneas seguras.",
+        "Mantener el control en un ciclo cuesta el doble: cuatro cajas en lugar de dos.",
+        "¿Atascado? Pulsa Enséñame y Hops te muestra una buena línea y te dice por qué, como «Esta línea no regala nada».",
+        "Para jugar online con amigos, abre la pestaña En línea, elige Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. En línea se juega en el tablero de 5×5, con 30 segundos por línea.",
+      ],
+      faq: [
+        ["¿Cómo se juega al Timbiriche?", "Se empieza con una cuadrícula de puntos. Por turnos, cada jugador traza una línea entre dos puntos vecinos. Quien traza el cuarto lado de una caja se la queda y vuelve a jugar. Cuando todas las cajas tienen dueño, gana quien tenga más."],
+        ["¿Se vuelve a jugar al cerrar una caja?", "Sí. Si cierras una caja (o dos a la vez), tienes que trazar otra línea. Tu turno termina con la primera línea que no cierra ninguna caja."],
+        ["¿Cuál es la mejor estrategia en el juego de puntos y cajas?", "No regales terceros lados mientras puedas evitarlo. Cuando todas las líneas regalen cajas, entrega primero las cadenas más cortas y quédate con el control de las largas: de cada cadena que abra tu rival, llévate todas menos dos y devuélvele esas dos, para que tenga que abrir la siguiente."],
+        ["¿Qué es la regla de la cadena larga?", "Una regla para dos jugadores que indica quién se llevará las cadenas largas. En una cuadrícula con un número par de puntos, como los tres tableros de aquí, el primer jugador quiere que el número de cadenas largas (3 cajas o más) sea par, y el segundo, que sea impar."],
+        ["¿Qué es la doble jugada en el Timbiriche?", "Cuando te llevas todas las cajas de una cadena menos las dos últimas y las dejas con una línea entre ellas, tu rival puede cerrar las dos con una sola línea. Después tiene que volver a jugar y casi siempre te abre otra cadena."],
+        ["¿Cómo se llama este juego en otros países?", "En inglés es Dots and Boxes, en portugués Jogo dos Pontinhos, en turco Kutu Kapmaca, en francés Pipopipette y en alemán Käsekästchen. En español también se conoce como puntos y cajas. El matemático francés Édouard Lucas lo describió por primera vez en 1889."],
+        ["¿Qué tan listo es Hops?", "En Fácil juega relajado y a veces regala cajas. En Medio se lleva todas las cajas libres y evita los terceros lados. En Difícil cuenta cadenas y ciclos, lucha por el control con la regla de la cadena larga y te hace la doble jugada al final."],
+        ["¿Puedo jugar al Timbiriche online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Hops y sus amigos ocupan los asientos libres. Con Partida rápida juegas contra otra persona. No hace falta cuenta."],
+        ["¿El Timbiriche es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta. Si te vas a mitad de partida, se guarda."],
+      ],
+    },
   },
 };
 

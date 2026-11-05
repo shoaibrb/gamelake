@@ -1,0 +1,363 @@
+/* Dots and Boxes on the lake: glowing pebble dots on dark water, lines that snap in each player's colour,
+   claimed boxes tinted with their owner's badge, and player bars with the scores above the grid. */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 560px, max(290px, calc(100dvh - 470px)));
+  margin: 0 auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- player bars ---------- */
+.bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.barsMany {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 9px 5px 5px;
+  border-radius: 999px;
+  background: rgba(5, 26, 34, 0.72);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.barOn {
+  box-shadow:
+    inset 0 0 0 2.5px var(--pc),
+    0 0 14px 1px color-mix(in srgb, var(--pc) 60%, transparent);
+}
+.barAva {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.barOn .barAva {
+  animation: bob 0.9s ease-in-out infinite;
+}
+.barName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font: 700 13px/1.1 var(--font-sans);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.barScore {
+  flex: none;
+  min-width: 1.4em;
+  color: var(--pc);
+  font: 800 20px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* 3 or 4 players: a compact two-line chip (badge and score, then the name) */
+.barsMany .bar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "ava score"
+    "name name";
+  gap: 1px 4px;
+  padding: 4px 8px 4px 5px;
+  border-radius: 14px;
+}
+.barsMany .barAva {
+  grid-area: ava;
+  width: 20px;
+  height: 20px;
+}
+.barsMany .barName {
+  grid-area: name;
+  font-size: 11px;
+  text-align: center;
+}
+.barsMany .barScore {
+  grid-area: score;
+  font-size: 17px;
+}
+
+/* ---------- the grid ---------- */
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(200, 245, 59, 0.08), transparent 60%),
+    radial-gradient(circle at 30% 25%, #0f4b5a, #072b36 70%);
+  box-shadow:
+    inset 0 0 0 2px rgba(191, 246, 242, 0.08),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.3);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.board:focus-visible {
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.boardLive {
+  cursor: pointer;
+}
+.svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.guides line,
+.guidesLive line {
+  stroke: #bff6f2;
+  stroke-width: 0.03;
+  stroke-linecap: round;
+  stroke-dasharray: 0.035 0.09;
+  opacity: 0.16;
+  transition: opacity 0.3s;
+}
+.guidesLive line {
+  opacity: 0.3;
+}
+.line {
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  animation: snap 0.24s cubic-bezier(0.3, 0.9, 0.4, 1.15) both;
+}
+.lineLast {
+  opacity: 1;
+}
+.trail {
+  stroke-linecap: round;
+  opacity: 0.28;
+  animation: trailIn 0.5s ease-out both;
+}
+.preview {
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.hintLine {
+  stroke: #ffe066;
+  stroke-linecap: round;
+  stroke-dasharray: 0.12 0.1;
+  animation: march 0.9s linear infinite;
+}
+.kbLine {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 0.08 0.07;
+  opacity: 0.9;
+}
+.box {
+  transform-box: view-box;
+  animation: claim 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+/* ---------- controls ---------- */
+.fastOn {
+  background: var(--splash);
+  color: var(--on-splash);
+}
+
+/* ---------- setup ---------- */
+.setupLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(6, 21, 30, 0.5);
+}
+.setup {
+  width: min(390px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 16px 14px 14px;
+  border-radius: 24px;
+  background: var(--surface-raised);
+  text-align: center;
+  box-shadow:
+    0 10px 0 var(--surface-sunken),
+    0 24px 50px rgba(0, 0, 0, 0.4);
+}
+.setup h2 {
+  margin: 0;
+  font: 800 23px var(--font-display);
+}
+.setup p {
+  margin: 3px 0 8px;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.setupLabel {
+  margin: 10px 0 6px;
+  color: var(--ink-muted);
+  font: 800 11.5px var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sizes,
+.counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.sizeBtn,
+.countBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface-sunken);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sizeBtn[aria-pressed="true"],
+.countBtn[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--splash);
+}
+.sizeBtn b,
+.countBtn b {
+  font: 700 14px var(--font-sans);
+}
+.sizeBtn small {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+/* a tiny grid of dots for each size */
+.mini {
+  display: grid;
+  gap: 1.5px;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #0b3a47;
+  place-items: center;
+}
+.mini i {
+  width: 100%;
+  max-width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d8f7ee;
+  box-shadow: 0 0 3px rgba(200, 245, 59, 0.8);
+}
+.faces {
+  display: flex;
+  justify-content: center;
+}
+.face0 {
+  width: 22px;
+  height: 22px;
+}
+.face0 + .face0 {
+  margin-left: -5px;
+}
+.go {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--splash);
+  color: var(--on-splash);
+  font: 800 19px var(--font-display);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .wrap {
+    width: min(100%, 560px, max(300px, calc(100dvh - 445px)));
+  }
+}
+@media (min-width: 700px) {
+  .barName {
+    font-size: 15px;
+  }
+  .barAva {
+    width: 30px;
+    height: 30px;
+  }
+  .barsMany .barName {
+    font-size: 13px;
+  }
+}
+
+@keyframes snap {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.4;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes trailIn {
+  0% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.28;
+  }
+}
+@keyframes claim {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -0.44;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .box,
+  .trail,
+  .hintLine,
+  .barOn .barAva {
+    animation: none;
+  }
+}

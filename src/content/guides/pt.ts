@@ -1304,6 +1304,38 @@ const pt: GuideSet = {
         ["O gamão é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
     },
+    dotsandboxes: {
+      intro:
+        "Jogue o Jogo dos Pontinhos grátis online contra o Hops, o sapo, ou passe o celular para 2 a 4 jogadores. Na sua vez, trace uma linha entre dois pontos; quem fecha o quarto lado de um quadrado fica com ele e joga de novo. Escolha um tabuleiro pequeno, médio ou grande, ou jogue online com amigos: mande um link e eles entram de qualquer celular ou computador.",
+      howTo: [
+        "Escolha Fácil, Médio ou Difícil para jogar contra o Hops (os amigos da lagoa entram com 3 ou 4 jogadores), ou Amigos para jogar num só aparelho. Escolha um tabuleiro de 3×3, 5×5 ou 7×7 quadrados e toque em Começar.",
+        "Na sua vez, trace uma linha entre dois pontos vizinhos: toque no espaço entre eles ou arraste de um ponto ao outro.",
+        "Fechou o quarto lado de um quadrado? Ele é seu: fica com a sua cor e você joga de novo.",
+        "Sua vez termina com uma linha que não fecha nenhum quadrado. Uma linha que deixa um quadrado com três lados entrega esse quadrado ao próximo jogador.",
+        "Quando todos os quadrados forem fechados, vence quem tiver mais.",
+      ],
+      tips: [
+        "No começo, nunca trace o terceiro lado de um quadrado: o próximo jogador simplesmente o pega.",
+        "Mais cedo ou mais tarde toda linha entrega quadrados. Aí entregue primeiro a corrente mais curta.",
+        "Entregue uma corrente de dois quadrados pela linha do meio, assim ninguém pode devolvê-la para você.",
+        "A jogada dupla: quando o rival abre uma corrente longa, pegue todos os quadrados menos os dois últimos e deixe os dois com uma linha entre eles. O rival fica com eles, mas depois tem que abrir a próxima corrente para você.",
+        "Regra da corrente longa (dois jogadores): nos três tabuleiros daqui (com número par de pontos), quem começou quer um número par de correntes longas (3 quadrados ou mais), e o outro, um número ímpar. Lute por isso enquanto houver linhas seguras.",
+        "Manter o controle de um ciclo custa o dobro: quatro quadrados em vez de dois.",
+        "Travou? Toque em Me ensina e o Hops mostra uma boa linha e explica por quê, como \"Esta linha não entrega nada\".",
+        "Para jogar online com amigos, abra a aba Online, escolha Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. Online o tabuleiro é de 5×5, com 30 segundos por linha.",
+      ],
+      faq: [
+        ["Como se joga o Jogo dos Pontinhos?", "Começa com uma grade de pontos. Cada jogador, na sua vez, traça uma linha entre dois pontos vizinhos. Quem traça o quarto lado de um quadrado fica com ele e joga de novo. Quando todos os quadrados forem fechados, vence quem tiver mais."],
+        ["Quem fecha um quadrado joga de novo?", "Sim. Fechou um quadrado (ou dois de uma vez), tem que traçar outra linha. Sua vez termina com a primeira linha que não fecha nenhum quadrado."],
+        ["Qual a melhor estratégia para ganhar?", "Não entregue terceiros lados enquanto puder evitar. Quando toda linha entregar quadrados, dê primeiro as correntes mais curtas e fique com o controle das longas: de cada corrente que o rival abrir, pegue todos menos dois e devolva esses dois, para ele ter que abrir a próxima."],
+        ["O que é a regra da corrente longa?", "Uma regra para dois jogadores que mostra quem vai ficar com as correntes longas. Numa grade com número par de pontos, como os três tabuleiros daqui, o primeiro jogador quer um número par de correntes longas (3 quadrados ou mais) e o segundo, um número ímpar."],
+        ["O que é a jogada dupla?", "Quando você pega todos os quadrados de uma corrente menos os dois últimos e os deixa com uma linha entre eles, o rival fecha os dois com uma só linha. Depois ele tem que jogar de novo e quase sempre abre outra corrente para você."],
+        ["Como esse jogo se chama em outros países?", "Em inglês é Dots and Boxes, em espanhol Timbiriche, em turco Kutu Kapmaca, em francês Pipopipette e em alemão Käsekästchen. O matemático francês Édouard Lucas o descreveu pela primeira vez em 1889."],
+        ["O Hops joga bem?", "No Fácil ele joga relaxado e às vezes entrega quadrados. No Médio pega todo quadrado livre e evita terceiros lados. No Difícil conta correntes e ciclos, luta pelo controle com a regra da corrente longa e faz a jogada dupla no final."],
+        ["Dá para jogar online com amigos?", "Sim. Escolha Online, depois Jogar com um amigo, escolha 2, 3 ou 4 jogadores e mande o link. O Hops e os amigos ocupam os lugares vazios. A Partida rápida encontra outro jogador. Não precisa de conta."],
+        ["O Jogo dos Pontinhos é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro. Se você sair no meio, o jogo fica salvo."],
+      ],
+    },
   },
 };
 

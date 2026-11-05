@@ -1915,6 +1915,82 @@ function hangman() {
   return o;
 }
 
+/* ---------- Dots and Boxes: pebble dots on a dark pond, pink and lime lines, a box snapping shut with a sparkle ---------- */
+function dotsandboxes() {
+  const PINK = "#FF5E7E", PINK_D = "#A81E44", GREEN = "#B6EE2E", GREEN_D = "#3F7A0C";
+  const N = 4, S = 60, x0 = 80, y0 = 76;
+  const P = (x, y) => [x0 + x * S, y0 + y * S];
+  let o = sh(200, 368, 150, 13);
+  // wooden frame and the dark water inside
+  o += slab(42, 38, 316, 316, 30, "#C9955A", "#7A4A22", 10);
+  o += `<rect x="50" y="46" width="300" height="300" rx="24" fill="#D9A86A"/>`;
+  const w = U("w");
+  o += `<defs><radialGradient id="${w}" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#11505F"/><stop offset="1" stop-color="#072B36"/></radialGradient></defs>`;
+  o += `<rect x="58" y="54" width="284" height="284" rx="19" fill="url(#${w})"/>`;
+  // claimed boxes: [row, col, colour]
+  const boxes = [[0, 0, "p"], [0, 1, "p"], [1, 0, "p"], [2, 3, "l"], [3, 3, "l"], [3, 2, "l"]];
+  const fillBox = (r, c, k, glow = false) => {
+    const [x, y] = P(c, r);
+    const col = k === "p" ? PINK : GREEN;
+    let b = `<rect x="${x + 5}" y="${y + 5}" width="${S - 10}" height="${S - 10}" rx="9" fill="${col}" opacity="${glow ? 0.7 : 0.42}"/>`;
+    const cx = x + S / 2, cy = y + S / 2;
+    b += `<circle cx="${cx}" cy="${cy + 2}" r="14" fill="${k === "p" ? PINK_D : GREEN_D}"/><circle cx="${cx}" cy="${cy}" r="14" fill="${col}"/>`;
+    if (k === "p") b += `<path d="${star(cx, cy + 1, 9)}" fill="#fff"/>`;
+    else b += `<circle cx="${cx - 5}" cy="${cy}" r="3.6" fill="${INK}"/><circle cx="${cx + 5}" cy="${cy}" r="3.6" fill="${INK}"/>`;
+    b += `<ellipse cx="${cx - 5}" cy="${cy - 7}" rx="5" ry="2.6" fill="#fff" opacity=".55" transform="rotate(-30 ${cx - 5} ${cy - 7})"/>`;
+    return b;
+  };
+  boxes.forEach(([r, c, k]) => (o += fillBox(r, c, k)));
+  o += fillBox(1, 1, "p", true);
+  // faint guides everywhere a line can go
+  for (let y = 0; y <= N; y++)
+    for (let x = 0; x <= N; x++) {
+      const [ax, ay] = P(x, y);
+      if (x < N) o += `<line x1="${ax}" y1="${ay}" x2="${ax + S}" y2="${ay}" stroke="#BFF6F2" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".28"/>`;
+      if (y < N) o += `<line x1="${ax}" y1="${ay}" x2="${ax}" y2="${ay + S}" stroke="#BFF6F2" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" opacity=".28"/>`;
+    }
+  // drawn lines: ["h" | "v", row, col, colour]
+  const L = [
+    ["h", 0, 0, "p"], ["h", 1, 0, "l"], ["v", 0, 0, "p"], ["v", 0, 1, "p"],
+    ["h", 0, 1, "l"], ["h", 1, 1, "p"], ["v", 0, 2, "p"],
+    ["h", 2, 0, "l"], ["v", 1, 0, "p"], ["v", 1, 1, "l"], ["h", 2, 1, "l"],
+    ["h", 2, 3, "l"], ["h", 3, 3, "p"], ["v", 2, 3, "l"], ["v", 2, 4, "l"],
+    ["h", 4, 3, "l"], ["v", 3, 3, "l"], ["v", 3, 4, "p"],
+    ["h", 3, 2, "p"], ["h", 4, 2, "l"], ["v", 3, 2, "l"],
+    ["h", 0, 3, "l"], ["v", 0, 4, "p"], ["h", 4, 0, "l"], ["v", 2, 0, "p"], ["v", 3, 0, "l"], ["h", 4, 1, "p"],
+  ];
+  const seg = (d, r, c) => {
+    const [ax, ay] = P(c, r);
+    return d === "h" ? [ax, ay, ax + S, ay] : [ax, ay, ax, ay + S];
+  };
+  const line = (d, r, c, k, wd = 11) => {
+    const [a, b, e, g] = seg(d, r, c);
+    const col = k === "p" ? PINK : GREEN, dark = k === "p" ? PINK_D : GREEN_D;
+    return `<line x1="${a}" y1="${b + 3}" x2="${e}" y2="${g + 3}" stroke="${dark}" stroke-width="${wd}" stroke-linecap="round"/>` +
+      `<line x1="${a}" y1="${b}" x2="${e}" y2="${g}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`;
+  };
+  L.forEach(([d, r, c, k]) => (o += line(d, r, c, k)));
+  // the line that just snapped shut box (1, 1): a white glow under it
+  const [nx1, ny1, nx2, ny2] = seg("v", 1, 2);
+  o += `<line x1="${nx1}" y1="${ny1}" x2="${nx2}" y2="${ny2}" stroke="#fff" stroke-width="30" stroke-linecap="round" opacity=".22"/>`;
+  o += `<line x1="${nx1}" y1="${ny1}" x2="${nx2}" y2="${ny2}" stroke="#fff" stroke-width="20" stroke-linecap="round" opacity=".35"/>`;
+  o += line("v", 1, 2, "p", 12);
+  // the pebble dots
+  for (let y = 0; y <= N; y++)
+    for (let x = 0; x <= N; x++) {
+      const [ax, ay] = P(x, y);
+      o += `<circle cx="${ax}" cy="${ay}" r="15" fill="${LIME}" opacity=".16"/><circle cx="${ax}" cy="${ay + 2.5}" r="8.5" fill="#03161d" opacity=".5"/>` +
+        `<circle cx="${ax}" cy="${ay}" r="8.5" fill="#E4FBF4"/><circle cx="${ax - 2.6}" cy="${ay - 2.8}" r="3" fill="#fff"/>`;
+    }
+  // sparkles around the new box
+  const [bx, by] = P(1.5, 1.5);
+  [[-40, -38, 8], [44, -40, 7], [52, 30, 9], [-36, 40, 6], [6, -54, 5.5]].forEach(([dx, dy, r]) => {
+    const x = bx + dx, y = by + dy;
+    o += `<path d="M${x} ${y - r * 1.8} L${x + r * 0.45} ${y - r * 0.45} L${x + r * 1.8} ${y} L${x + r * 0.45} ${y + r * 0.45} L${x} ${y + r * 1.8} L${x - r * 0.45} ${y + r * 0.45} L${x - r * 1.8} ${y} L${x - r * 0.45} ${y - r * 0.45}Z" fill="#FFF6C8"/>`;
+  });
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
@@ -1943,6 +2019,7 @@ const COVERS = {
   backgammon,
   hangman,
   yatzy,
+  dotsandboxes,
 };
 
 const q = new URLSearchParams(location.search);

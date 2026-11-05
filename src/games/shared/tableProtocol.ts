@@ -77,6 +77,8 @@ export const TABLE_GAMES = {
   backgammon: { kind: "turn", seats: { min: 2, max: 2 }, turnS: 60 },
   // 2–4 people; a turn is up to three rolls and a score
   yatzy: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
+  // 2–4 people on the 5×5 grid; Hops' pond friends play the seats nobody sits at. A turn is one line.
+  dotsandboxes: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
 } satisfies Record<string, GameMeta>;
 
 export type TableGame = keyof typeof TABLE_GAMES;

@@ -1304,6 +1304,38 @@ const tr: GuideSet = {
         ["Tavla oynamak ücretsiz mi?", "Evet. İndirme ya da üyelik olmadan telefonda, tablette ve bilgisayarda tarayıcından ücretsiz tavla oyna."],
       ],
     },
+    dotsandboxes: {
+      intro:
+        "Kutu Kapmaca'yı Hops kurbağaya karşı ücretsiz online oyna ya da telefonu elden ele vererek 2-4 kişi oynayın. Sırayla noktaların arasına çizgi çizin; bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Küçük, orta ya da büyük tahtayı seç veya arkadaşlarınla online oyna: bir bağlantı gönder, herhangi bir telefon ya da bilgisayardan katılsınlar.",
+      howTo: [
+        "Hops'a karşı oynamak için Kolay, Orta ya da Zor'u (3 ya da 4 oyuncuda gölet arkadaşları da katılır), tek cihazda oynamak için Arkadaşlar'ı seç. 3×3, 5×5 ya da 7×7 kutuluk bir tahta seç ve Başla'ya dokun.",
+        "Sıra sendeyken yan yana iki nokta arasına bir çizgi çiz: aralarındaki boşluğa dokun ya da bir noktadan diğerine sürükle.",
+        "Bir kutunun dördüncü kenarını çizersen kutu senin olur: senin rengine boyanır ve bir daha oynarsın.",
+        "Kutu kapatmayan bir çizgiyle sıran biter. Bir kutuya üçüncü kenarını veren çizgi, o kutuyu sıradaki oyuncuya hediye eder.",
+        "Bütün kutular alınınca en çok kutusu olan kazanır.",
+      ],
+      tips: [
+        "Başlarda bir kutunun üçüncü kenarını asla çizme: sıradaki oyuncu onu hemen alır.",
+        "Er geç her çizgi kutu kaptırır. O zaman önce en kısa zinciri ver.",
+        "İki kutuluk bir zinciri ortadaki çizgisiyle ver, böylece sana geri veremezler.",
+        "Çifte hamle: rakibin uzun bir zincir açınca son iki kutu hariç hepsini al, o ikisini aralarında tek çizgi kalacak şekilde bırak. Rakibin onları alır ama sonra sıradaki zinciri sana açmak zorunda kalır.",
+        "Uzun zincir kuralı (iki oyuncu): buradaki üç tahtada da (nokta sayısı çift) ilk başlayan, uzun zincir (3 ya da daha fazla kutu) sayısının çift olmasını, diğer oyuncu tek olmasını ister. Güvenli çizgiler varken bunun için savaş.",
+        "Halkada kontrolü tutmak iki kat pahalıdır: iki yerine dört kutu.",
+        "Takıldın mı? Öğret'e dokun, Hops iyi bir çizgi gösterip nedenini söyler, örneğin \"Bu çizgi hiçbir şey kaptırmaz\".",
+        "Arkadaşlarınla online oynamak için Çevrimiçi sekmesini aç, Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Online oyunlar 5×5 tahtada, her çizgi için 30 saniyeyle oynanır.",
+      ],
+      faq: [
+        ["Kutu Kapmaca nasıl oynanır?", "Noktalardan oluşan bir tahtayla başlanır. Oyuncular sırayla yan yana iki nokta arasına bir çizgi çizer. Bir kutunun dördüncü kenarını çizen kutuyu alır ve bir daha oynar. Bütün kutular alınınca en çok kutusu olan kazanır."],
+        ["Kutu kapatınca bir daha oynanır mı?", "Evet. Bir kutu (ya da aynı anda iki kutu) kapatırsan bir çizgi daha çizmek zorundasın. Sıran, kutu kapatmayan ilk çizgiyle biter."],
+        ["Kutu Kapmaca'yı kazanmanın stratejisi nedir?", "Kaçınabildiğin sürece üçüncü kenar verme. Her çizgi kutu kaptırmaya başlayınca önce en kısa zincirleri ver ve uzun zincirlerin kontrolünü al: rakibin açtığı her zincirde iki kutu hariç hepsini al, son ikisini geri ver; böylece sıradaki zinciri rakibin açmak zorunda kalır."],
+        ["Uzun zincir kuralı nedir?", "İki oyuncu için uzun zincirleri kimin alacağını gösteren bir kural. Buradaki üç tahta gibi nokta sayısı çift olan bir tahtada ilk oyuncu uzun zincir (3 ya da daha fazla kutu) sayısının çift, ikinci oyuncu tek olmasını ister."],
+        ["Çifte hamle nedir?", "Bir zincirin son iki kutusu hariç hepsini alıp o ikisini aralarında tek çizgiyle bırakırsan rakibin ikisini tek çizgiyle kapatabilir. Sonra yine oynamak zorundadır ve çoğu zaman sana yeni bir zincir açar."],
+        ["Bu oyunun başka dillerde adı ne?", "İngilizcede Dots and Boxes, İspanyolcada Timbiriche, Portekizcede Jogo dos Pontinhos, Fransızcada Pipopipette, Almancada Käsekästchen denir. Oyunu ilk kez 1889'da Fransız matematikçi Édouard Lucas anlattı."],
+        ["Hops ne kadar akıllı?", "Kolay'da rahat oynar, bazen kutu kaptırır. Orta'da boştaki her kutuyu alır ve üçüncü kenar vermez. Zor'da zincirleri ve halkaları sayar, uzun zincir kuralıyla kontrol için savaşır ve oyun sonunda çifte hamle yapar."],
+        ["Arkadaşlarımla online oynayabilir miyim?", "Evet. Çevrimiçi'yi, sonra Arkadaşınla oyna'yı seç, 2, 3 ya da 4 oyuncu seç ve bağlantıyı gönder. Boş yerlere Hops ve gölet arkadaşları oturur. Hızlı eşleşme seni başka bir oyuncuyla eşleştirir. Hesap gerekmez."],
+        ["Kutu Kapmaca ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme yok, hesap yok. Oyunun ortasında çıkarsan oyunun kaydedilir."],
+      ],
+    },
   },
 };
 

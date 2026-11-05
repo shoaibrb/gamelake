@@ -48,6 +48,7 @@ import { Yatzy } from "@/games/yatzy/Yatzy";
 import { Okey } from "@/games/okey/Okey";
 import { Pyramid } from "@/games/pyramid/Pyramid";
 import { ChineseCheckers } from "@/games/chinesecheckers/ChineseCheckers";
+import { DotsAndBoxes } from "@/games/dotsandboxes/DotsAndBoxes";
 import { WordLadder } from "@/games/wordladder/WordLadder";
 import { Hangman } from "@/games/hangman/Hangman";
 import { Golf } from "@/games/golf/Golf";
@@ -180,6 +181,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Backgammon locale={locale} />
       ) : game.id === "yatzy" ? (
         <Yatzy locale={locale} />
+      ) : game.id === "dotsandboxes" ? (
+        <DotsAndBoxes locale={locale} />
       ) : (
         <div className={s.stage}>
           <div className={s.stageArt}>

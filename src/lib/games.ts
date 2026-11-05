@@ -49,7 +49,8 @@ export type GameArt =
   | "tripeaks"
   | "backgammon"
   | "hangman"
-  | "yatzy";
+  | "yatzy"
+  | "dotsandboxes";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -83,6 +84,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "backgammon",
   "hangman",
   "yatzy",
+  "dotsandboxes",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -928,6 +930,21 @@ export const games: Game[] = [
       tr: "Beş zar, üç atış, on üç kutu: tablonu doldur, Hops'u geç.",
       fr: "Cinq dés, trois lancers, treize cases : remplissez votre feuille et battez Hops.",
       de: "Fünf Würfel, drei Würfe, dreizehn Felder: füll deinen Block und schlag Hops.",
+    },
+  },
+  {
+    id: "dotsandboxes",
+    art: "dotsandboxes",
+    category: "board",
+    name: { en: "Dots and Boxes", es: "Timbiriche", pt: "Jogo dos Pontinhos", tr: "Kutu Kapmaca", fr: "Pipopipette", de: "Käsekästchen" },
+    slug: { en: "dots-and-boxes", es: "timbiriche", pt: "jogo-dos-pontinhos", tr: "kutu-kapmaca", fr: "pipopipette", de: "kaesekaestchen" },
+    blurb: {
+      en: "Draw lines, close boxes and claim the most squares.",
+      es: "Traza líneas, cierra cajas y quédate con la mayoría.",
+      pt: "Trace linhas, feche quadrados e fique com a maioria.",
+      tr: "Çizgi çiz, kutuları kapat, en çok kutuyu sen al.",
+      fr: "Tracez des traits, fermez des cases, prenez-en le plus.",
+      de: "Linien ziehen, Kästchen schließen, die meisten holen.",
     },
   },
 ];
