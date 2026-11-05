@@ -932,15 +932,13 @@ function spacerocks() {
     `<ellipse cx="${sx}" cy="${sy + 5}" rx="30" ry="10" fill="#5A2DB0"/><ellipse cx="${sx}" cy="${sy + 1}" rx="30" ry="10" fill="#A673FF"/>` +
     [-16, -5, 6, 17].map((dx) => `<circle cx="${sx + dx}" cy="${sy + 2}" r="2.6" fill="#FFE36B"/>`).join("");
   o += `</g>`;
-  // Hops' lily-pad ship, pointing up and to the right, flame behind
+  // a lily-pad ship, pointing up and to the right, flame behind
   const cx = 140, cy = 228, a = -28;
   o += `<g transform="translate(${cx} ${cy}) rotate(${a}) scale(1.3)">` +
     `<path d="M-30 -11 Q-62 0 -30 11Z" fill="#FFB52E"/><path d="M-30 -6 Q-48 0 -30 6Z" fill="${LIME}"/>` +
     `<path d="M0 4 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(4 + Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(4 + Math.sin(Math.PI - 0.38) * 30)}Z" fill="#3E9A3A"/>` +
     `<path d="M0 0 L${f(Math.cos(Math.PI + 0.38) * 30)} ${f(Math.sin(Math.PI + 0.38) * 30)} A30 30 0 1 1 ${f(Math.cos(Math.PI - 0.38) * 30)} ${f(Math.sin(Math.PI - 0.38) * 30)}Z" fill="#6FC653"/>` +
     `<path d="M44 0 L25 -9 L25 9Z" fill="${CREAM}"/>` +
-    `<ellipse cx="-2" cy="2" rx="15" ry="13" fill="#2F8F3A"/><ellipse cx="-3" cy="0" rx="15" ry="13" fill="#8BD86A"/>` +
-    [-1, 1].map((s) => `<circle cx="9" cy="${s * 7}" r="6" fill="#8BD86A"/><circle cx="10" cy="${s * 7}" r="4" fill="#fff"/><circle cx="12" cy="${s * 7}" r="2.1" fill="#06151E"/>`).join("") +
     `</g>`;
   return o;
 }
@@ -1150,12 +1148,10 @@ function airhockey() {
   const px = 236, py = 212, bx = x0 + W - 11, by = 136;
   o += `<path d="M172 286 L${px} ${py} L${bx} ${by} L214 ${y0 + 4}" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="1 10" stroke-linecap="round"/>`;
   o += `<circle cx="${bx}" cy="${by}" r="5" fill="${LIME}"/>`;
-  // Hops' lily pad, his eyes on the pearl
+  // the far mallet: a lily pad with a coral ring
   const hx = 170, hy = 78;
   o += sh(hx + 3, hy + 7, 30, 27, 0.25) + pad(hx, hy, 30, "#7ED06A", "#2F7F45", -1.57);
   o += `<circle cx="${hx}" cy="${hy}" r="31" fill="none" stroke="#FF8A57" stroke-width="3.5"/>`;
-  o += `<circle cx="${hx}" cy="${hy + 1}" r="11.5" fill="#4FA83A"/><circle cx="${hx}" cy="${hy}" r="11" fill="#9BE05A"/>`;
-  for (const ex of [hx - 6, hx + 6]) o += `<circle cx="${ex}" cy="${hy - 2}" r="4.6" fill="#fff"/><circle cx="${ex + 1.8}" cy="${hy - 0.4}" r="2.2" fill="${INK}"/>`;
   // the pearl, flying, with a streak
   o += `<path d="M${px - 30} ${py + 35} L${px - 4} ${py + 5}" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".35"/>`;
   o += `<circle cx="${px + 2}" cy="${py + 4}" r="13" fill="#0B4E66" opacity=".22"/><circle cx="${px}" cy="${py}" r="13" fill="#D9CFC0"/><circle cx="${px - 1}" cy="${py - 1}" r="11" fill="${CREAM}"/><circle cx="${px - 4.5}" cy="${py - 4.5}" r="3.5" fill="#fff"/><path d="M${px + 5} ${py + 7} a 10 10 0 0 0 6 -9" stroke="#FFAFC8" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
@@ -1250,12 +1246,8 @@ function pingpong() {
   o += `<rect x="${x0 - 16}" y="${cy - 5}" width="${tw + 32}" height="9" rx="2" fill="${CREAM}"/>`;
   for (let x = x0 - 12; x < x0 + tw + 14; x += 8) o += `<path d="M${x} ${cy - 5} V${cy + 4}" stroke="#178A88" stroke-width="1.2" opacity=".5"/>`;
   o += `<rect x="${x0 - 24}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/><rect x="${x0 + tw + 14}" y="${cy - 9}" width="10" height="17" rx="3" fill="#7A4A2A"/>`;
-  // Hops peeking over the far end, behind his orange paddle
+  // the far end: the orange paddle
   const hx = cx + 38, hy = y0 - 22;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="34" ry="22" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="33" ry="21" fill="#6FC653"/>`;
-  for (const d of [-16, 16])
-    o += `<circle cx="${hx + d}" cy="${hy - 14}" r="12" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 14}" r="8.5" fill="#fff"/><circle cx="${hx + d - 2}" cy="${hy - 11}" r="4" fill="${INK}"/>`;
-  o += `<path d="M${hx - 10} ${hy + 2} Q${hx} ${hy + 10} ${hx + 10} ${hy + 2}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
   const paddle = (x, y, w, face, side, handleUp) =>
     `<rect x="${x - 6}" y="${handleUp ? y - 26 : y + 6}" width="12" height="26" rx="5" fill="#8A5634"/>` +
     `<rect x="${x - w / 2}" y="${y - 7}" width="${w}" height="16" rx="8" fill="${side}"/><rect x="${x - w / 2}" y="${y - 10}" width="${w}" height="16" rx="8" fill="${face}"/>` +
@@ -1400,13 +1392,8 @@ function groups() {
 /* ---------- 27. Hearts: Hops across a round table, the Queen of spades landing on a trick, your hand fanned below ---------- */
 function hearts() {
   let o = sh(200, 348, 168, 15, 0.3);
-  // Hops peeking over the far side of the table
+  // the far side of the table, nobody in view
   const hx = 200, hy = 92;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
-  for (const d of [-18, 18])
-    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + (d < 0 ? 2 : 2)}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
-  o += `<path d="M${hx - 11} ${hy + 3} Q${hx} ${hy + 11} ${hx + 11} ${hy + 3}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
   // the round green table
   o += `<ellipse cx="200" cy="222" rx="176" ry="112" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="176" ry="112" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="212" rx="156" ry="96" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
@@ -1504,13 +1491,8 @@ function pyramid() {
 /* ---------- Belote: belote-rebelote, the King and Queen of trumps, with the Jack on top; the talon and Hops behind ---------- */
 function belote() {
   let o = sh(200, 350, 168, 15, 0.3);
-  // Hops peeking over the far side of the table
+  // the far side of the table, nobody in view
   const hx = 200, hy = 86;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
-  for (const d of [-18, 18])
-    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
-  o += `<path d="M${hx - 12} ${hy + 2} Q${hx} ${hy + 13} ${hx + 12} ${hy + 2}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
   // the green table
   o += `<ellipse cx="200" cy="222" rx="178" ry="114" fill="#0E5A47"/><ellipse cx="200" cy="212" rx="178" ry="114" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="212" rx="158" ry="98" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
@@ -1606,13 +1588,8 @@ function cubeDie(x, y, s, front, top, right, rot = 0, glow = false) {
 }
 function farkle() {
   let o = sh(200, 352, 166, 15, 0.3);
-  // Hops peeking over the far rim
+  // the far rim
   const hx = 200, hy = 96;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="40" ry="26" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="39" ry="25" fill="#6FC653"/>`;
-  for (const d of [-19, 19])
-    o += `<circle cx="${hx + d}" cy="${hy - 17}" r="13.5" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 17}" r="10" fill="#fff"/><circle cx="${hx + d + 3}" cy="${hy - 19}" r="4.6" fill="${INK}"/>`;
-  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="9" ry="6" fill="#2C6E2A"/>`;
   // the wooden tray with its felt
   o += `<rect x="30" y="128" width="340" height="212" rx="34" fill="#3B220F"/><rect x="30" y="120" width="340" height="212" rx="34" fill="#8A5A32"/>`;
   o += `<rect x="46" y="136" width="308" height="180" rx="24" fill="#0E5A47"/><rect x="46" y="140" width="308" height="176" rx="24" fill="#1D7A55"/>`;
@@ -1648,16 +1625,8 @@ function yatzy() {
   // a pencil leaning on the pad
   o += `<g transform="rotate(-62 360 70)"><rect x="312" y="64" width="92" height="12" rx="3" fill="#FFC93C"/><rect x="312" y="64" width="92" height="5" rx="2" fill="#FFE08A"/>`;
   o += `<path d="M312 64 L296 70 L312 76Z" fill="#F2D2A0"/><path d="M301 68.2 L296 70 L301 71.8Z" fill="${INK}"/><rect x="398" y="64" width="10" height="12" rx="3" fill="#FF7AA8"/></g>`;
-  // Hops cheering over the far rim
+  // the far rim
   const hx = 128, hy = 132;
-  o += `<path d="M${hx - 34} ${hy + 2} Q${hx - 58} ${hy - 26} ${hx - 52} ${hy - 50}" stroke="#4FAE45" stroke-width="12" stroke-linecap="round" fill="none"/>`;
-  o += `<path d="M${hx + 34} ${hy + 2} Q${hx + 58} ${hy - 26} ${hx + 52} ${hy - 50}" stroke="#4FAE45" stroke-width="12" stroke-linecap="round" fill="none"/>`;
-  o += `<circle cx="${hx - 52}" cy="${hy - 54}" r="9" fill="#6FC653"/><circle cx="${hx + 52}" cy="${hy - 54}" r="9" fill="#6FC653"/>`;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="40" ry="26" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="39" ry="25" fill="#6FC653"/>`;
-  for (const d of [-19, 19])
-    o += `<circle cx="${hx + d}" cy="${hy - 17}" r="13.5" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 17}" r="10" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 15}" r="4.6" fill="${INK}"/>`;
-  o += `<path d="M${hx - 14} ${hy + 2} Q${hx} ${hy + 16} ${hx + 14} ${hy + 2}Z" fill="#2C6E2A"/>`;
-  o += `<ellipse cx="${hx - 27}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 27}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
   // the wooden tray with its felt
   o += `<rect x="24" y="170" width="352" height="172" rx="32" fill="#3B220F"/><rect x="24" y="162" width="352" height="172" rx="32" fill="#8A5A32"/>`;
   o += `<rect x="39" y="177" width="322" height="142" rx="22" fill="#0E5A47"/><rect x="39" y="181" width="322" height="138" rx="22" fill="#1D7A55"/>`;
@@ -1690,13 +1659,8 @@ function okTile(x, y, w, h, n, c, opt = {}) {
 }
 function okey() {
   let o = sh(200, 352, 172, 15, 0.3);
-  // Hops peeking over the far side of the table
+  // the far side of the table, nobody in view
   const hx = 200, hy = 66;
-  o += `<ellipse cx="${hx}" cy="${hy + 6}" rx="38" ry="25" fill="#3E9A3A"/><ellipse cx="${hx}" cy="${hy}" rx="37" ry="24" fill="#6FC653"/>`;
-  for (const d of [-18, 18])
-    o += `<circle cx="${hx + d}" cy="${hy - 16}" r="13" fill="#6FC653"/><circle cx="${hx + d}" cy="${hy - 16}" r="9.5" fill="#fff"/><circle cx="${hx + d + 2}" cy="${hy - 13}" r="4.4" fill="${INK}"/>`;
-  o += `<path d="M${hx - 11} ${hy + 3} Q${hx} ${hy + 11} ${hx + 11} ${hy + 3}" stroke="#2C6E2A" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  o += `<ellipse cx="${hx - 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/><ellipse cx="${hx + 26}" cy="${hy + 2}" rx="6" ry="4" fill="#FF5E7E" opacity=".45"/>`;
   // the felt table
   o += `<ellipse cx="200" cy="200" rx="178" ry="100" fill="#0E5A47"/><ellipse cx="200" cy="190" rx="178" ry="100" fill="#1D7A55"/>`;
   o += `<ellipse cx="200" cy="190" rx="158" ry="84" fill="none" stroke="#2E9468" stroke-width="3" opacity=".7"/>`;
