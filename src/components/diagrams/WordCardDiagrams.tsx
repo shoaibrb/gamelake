@@ -221,11 +221,13 @@ export function Groups({ d, alt }: { d: GroupsDiagram; alt: string }) {
         const y = pad + solved.length * (barH + g) + Math.floor(i / 4) * (ch + g);
         const picked = d.picked?.includes(w);
         const warn = d.warn?.includes(w);
+        // shrink long or wide words (AKKORDEON, SCHILDKRÖTE) so they stay inside the tile
+        const wfs = Math.min(fs, Math.floor((cw - 10) / (w.length * 0.72)));
         return (
           <g key={`w${i}`}>
             <rect x={x} y={y + 3} width={cw} height={ch} rx={9} fill={picked ? "#5f8400" : "#a8956a"} />
             <rect x={x} y={y} width={cw} height={ch} rx={9} fill={picked ? C.lime : "#f7efd9"} stroke={warn ? C.orange : "none"} strokeWidth={3} />
-            <text x={x + cw / 2} y={y + ch / 2 + fs * 0.36} textAnchor="middle" fontSize={fs} fontWeight={800} fill="#14303a">
+            <text x={x + cw / 2} y={y + ch / 2 + wfs * 0.36} textAnchor="middle" fontSize={wfs} fontWeight={800} fill="#14303a">
               {w}
             </text>
           </g>

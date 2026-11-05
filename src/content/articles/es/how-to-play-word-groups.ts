@@ -25,7 +25,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada partida empieza con dieciséis palabras en una cuadrícula de 4 × 4, en orden aleatorio. Entre ellas se esconden exactamente **cuatro grupos de cuatro**. Un grupo puede ser una categoría sencilla (frutas), una descripción (tienen cáscara), una palabra que completa un hueco (PEZ ___) o un juego de palabras (palabras que esconden un animal). El juego se hizo popular con Connections del New York Times; [Agrupar palabras](/es/juegos/agrupar-palabras/) en GameLake es nuestra propia versión, con tableros escritos en seis idiomas.",
+          text: "Cada partida empieza con dieciséis palabras en una cuadrícula de 4 × 4, en orden aleatorio. Entre ellas se esconden exactamente **cuatro grupos de cuatro**. Un grupo puede ser una categoría sencilla (frutas), una descripción (tienen una cáscara dura), una palabra que completa un hueco (PEZ ___) o un juego de palabras (palabras que esconden un animal). El juego se hizo popular con Connections del New York Times; [Agrupar palabras](/es/juegos/agrupar-palabras/) en GameLake es nuestra propia versión, con tableros escritos en seis idiomas.",
         },
         {
           type: "diagram",
@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
           head: ["Color", "Nivel", "Ejemplo"],
           rows: [
             ["Lima", "Categoría sencilla", "Frutas: KIWI, MANGO, CEREZA, LIMÓN"],
-            ["Turquesa", "Tienen o hacen algo", "Tienen cáscara o caparazón: HUEVO, CARACOL, TORTUGA, COCO"],
+            ["Turquesa", "Tienen o hacen algo", "Tienen cáscara dura o caparazón: HUEVO, CARACOL, TORTUGA, COCO"],
             ["Naranja", "Completa el hueco", "PEZ ___: ESPADA, PAYASO, LUNA, MARTILLO"],
             ["Violeta", "Juego de palabras", "Esconden un animal: ZAPATO, GLOBO, PIRATA, GRANADA"],
           ],
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El juego es difícil porque algunas palabras **encajan en más de un grupo**. En el ejemplo hay seis frutas (KIWI, MANGO, CEREZA, LIMÓN, COCO y GRANADA), pero solo cuatro pueden formar el grupo de frutas. El COCO tiene cáscara, y ese grupo lo necesita: sin él solo hay tres cosas con cáscara. GRANADA esconde una RANA, y el grupo de animales ocultos también la necesita. Así que las frutas son las otras cuatro.",
+          text: "El juego es difícil porque algunas palabras **encajan en más de un grupo**. En el ejemplo hay seis frutas (KIWI, MANGO, CEREZA, LIMÓN, COCO y GRANADA), pero solo cuatro pueden formar el grupo de frutas. El COCO tiene una cáscara dura, y ese grupo lo necesita: sin él solo hay tres cosas con cáscara dura o caparazón. GRANADA esconde una RANA, y el grupo de animales ocultos también la necesita. Así que las frutas son las otras cuatro.",
         },
         {
           type: "diagram",
