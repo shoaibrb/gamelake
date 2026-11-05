@@ -60,15 +60,6 @@
   .root {
     gap: 8px;
   }
-  .hop {
-    margin-bottom: -22px;
-  }
-  .hop p {
-    margin-bottom: 22px;
-    padding: 7px 11px;
-    font-size: 12.5px;
-    line-height: 16px;
-  }
   .stage {
     padding: 6px;
   }
@@ -370,4 +361,112 @@ a.endSponsor:focus-visible {
   width: var(--mark-size, 42%);
   height: var(--mark-size, 42%);
   object-fit: contain;
+}
+
+/* ---- Calm refresh (Nov 2026): the compact end card's parts ---- */
+.endHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+}
+.endQuip {
+  min-width: 0;
+  color: var(--ink-muted);
+  font: 600 13.5px/1.3 var(--font-sans);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.endTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.endFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.endFoot .seeBoard {
+  margin: 0;
+  padding: 0;
+  min-height: 32px;
+  color: var(--splash-text);
+  font-size: 13px;
+}
+.endFoot .endSponsor {
+  flex-direction: row;
+  gap: 8px;
+  margin: 0 0 0 auto;
+  padding: 4px 8px;
+  max-width: 220px;
+  border-radius: 8px;
+  background: none;
+}
+.endFoot .endSponsor small {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.endFoot .endSponsor img {
+  max-width: 90px;
+  max-height: 22px;
+}
+.endFoot .endBrand {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ---- Full screen (Nov 2026): one thin bar along the top, the lake takes the rest of the screen ---- */
+:global(html.gl-full) .root {
+  min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
+  gap: 8px;
+}
+/* the modes and stats row is the bar: it spans the screen, with room on the right for sound and exit */
+:global(html.gl-full) .root > :first-child {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  margin: 0 calc(-1 * max(var(--space-3), env(safe-area-inset-right))) 0
+    calc(-1 * max(var(--space-3), env(safe-area-inset-left)));
+  padding: 8px 150px 8px 12px;
+  min-height: 52px;
+  flex-wrap: nowrap;
+  background: rgba(9, 22, 28, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+:global(html.gl-full) .stage {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+/* the help line under the game is hidden; sound and music move into the bar, beside the exit button */
+:global(html.gl-full) .root > :last-child p {
+  display: none;
+}
+:global(html.gl-full) .root > :last-child > div:last-child {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(54px + env(safe-area-inset-right));
+  z-index: 951;
+  display: flex;
+  gap: 6px;
+}
+:global(html.gl-full) .root > :last-child > div:last-child button {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #183340;
+}
+@media (max-width: 640px) {
+  :global(html.gl-full) .root > :first-child {
+    padding-right: 140px;
+  }
 }

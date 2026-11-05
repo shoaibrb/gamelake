@@ -1,10 +1,10 @@
 "use client";
 
 import { TeachButton, type TeachControl } from "./TeachButton";
-import { useSponsorBackdrop } from "./SponsorContext";
 import { SponsorEndBrand } from "./SponsorMark";
 import {
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -19,7 +19,7 @@ import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
 import { ClassicSwitch } from "./Classic";
 import { PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
-import { ACH_EVENT, ACHIEVEMENTS } from "./achievements";
+import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { embedBarStrings } from "@/lib/developerStrings";
 import { useEmbed } from "./EmbedContext";
@@ -27,7 +27,6 @@ import {
   levelFromXp,
   nextHatGoal,
   noteTeach,
-  saveProfile,
   type Hat,
   type Profile,
 } from "./profile";
@@ -90,8 +89,6 @@ type Props = {
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
 export function GameShell(p: Props) {
   const t = chrome(p.locale);
-  // a sponsor's picture behind the board, when one is set for this game (gamelake.com only)
-  const backdrop = useSponsorBackdrop();
   const [muted, setMutedState] = useState(false);
   const [music, setMusicState] = useState(false);
   const [phone, setPhone] = useState(false);
@@ -150,6 +147,26 @@ export function GameShell(p: Props) {
 
   const [peeking, setPeeking] = useEndPeek(p.end);
 
+  // the end card never scrolls: when the lake is shorter than the card, lay it over the window instead
+  const endRef = useRef<HTMLDivElement>(null);
+  const [endFixed, setEndFixed] = useState(false);
+  const showEnd = !!(p.end && p.profile && !peeking);
+  useLayoutEffect(() => {
+    const el = endRef.current;
+    if (!showEnd || !el) {
+      setEndFixed(false);
+      return;
+    }
+    const card = el.firstElementChild as HTMLElement | null;
+    const stage = el.parentElement;
+    if (!card || !stage) return;
+    const fit = () => setEndFixed(stage.clientHeight < card.offsetHeight + 24);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(stage);
+    return () => ro.disconnect();
+  }, [showEnd]);
+
   // the online card's ×: switch to the game's normal mode (Medium if it has one)
   const { modes, onMode } = p;
   useEffect(() => {
@@ -165,12 +182,6 @@ export function GameShell(p: Props) {
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
   const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
-  const chooseHat = (h: Hat) => {
-    if (!p.profile) return;
-    const np = { ...p.profile, hat: h };
-    saveProfile(np);
-    p.onProfile(np);
-  };
 
   return (
     <div className={`${ms.root} ${s.root}`}>
@@ -208,7 +219,7 @@ export function GameShell(p: Props) {
       </div>
 
       <div className={`${ms.hopRow} ${s.hop}`}>
-        <Mascot mood={p.mood} size={phone ? 62 : 104} hat={hat} />
+        <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
         <div className={ms.bubbleCol}>
           <p className={ms.bubble} aria-live="polite">
             {p.quip}
@@ -237,7 +248,7 @@ export function GameShell(p: Props) {
         ) : (
           <div
             className={`${ms.water} ${ms.scene}`}
-            style={{ "--scene": backdrop ? `url(${backdrop})` : `url(/scenes/${p.scene}.webp)` } as CSSProperties}
+            style={{ "--scene": `url(/scenes/${p.scene}.webp)` } as CSSProperties}
             aria-hidden="true"
           >
             <span className={ms.waves} />
@@ -252,97 +263,62 @@ export function GameShell(p: Props) {
         {p.overlay}
 
         {p.end && p.profile && !peeking && (
-          <div className={ms.end} role="dialog" aria-label={p.end.title}>
-            <div
-              className={ms.card}
-              data-result={p.end.result === "won" ? "won" : "lost"}
-            >
-              <Mascot
-                mood={
-                  p.end.result === "won"
-                    ? "win"
-                    : p.end.result === "lost"
-                      ? "lost"
-                      : "think"
-                }
-                size={104}
-                hat={hat}
-              />
-              <h2 className={ms.endTitle}>{p.end.title}</h2>
-              {p.end.stars !== undefined && p.end.result === "won" ? (
-                <div
-                  className={ms.starsRow}
-                  aria-label={`${t.stars}: ${p.end.stars}`}
-                >
-                  {[1, 2, 3].map((k) => (
-                    <svg
-                      key={k}
-                      width="34"
-                      height="34"
-                      viewBox="0 0 24 24"
-                      className={
-                        k <= (p.end?.stars ?? 0) ? ms.starOn : ms.starOff
-                      }
-                      style={{ animationDelay: `${k * 160}ms` }}
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
-                        fill="currentColor"
-                      />
-                    </svg>
+          <div ref={endRef} className={`${ms.end} ${ms.endSheet}`} role="dialog" aria-label={p.end.title} data-fixed={endFixed || undefined}>
+            <div className={`${ms.card} ${ms.endCard}`} data-result={p.end.result === "won" ? "won" : "lost"}>
+              <div className={s.endHead}>
+                <Mascot
+                  mood={p.end.result === "won" ? "win" : p.end.result === "lost" ? "lost" : "think"}
+                  size={32}
+                  hat={hat}
+                />
+                {p.quip && <span className={s.endQuip}>{p.quip}</span>}
+              </div>
+              <div className={s.endTitleRow}>
+                <h2 className={ms.endTitle}>{p.end.title}</h2>
+                {p.end.stars !== undefined && p.end.result === "won" && (
+                  <div className={ms.starsRow} aria-label={`${t.stars}: ${p.end.stars}`}>
+                    {[1, 2, 3].map((k) => (
+                      <svg
+                        key={k}
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        className={k <= (p.end?.stars ?? 0) ? ms.starOn : ms.starOff}
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M12 2 l2.9 6.3 6.9 .7 -5.2 4.6 1.5 6.8 -6.1 -3.5 -6.1 3.5 1.5 -6.8 -5.2 -4.6 6.9 -.7 z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                )}
+              </div>
+              {p.end.body && !(p.end.stars !== undefined && p.end.result === "won") && (
+                <p className={ms.endBody}>{p.end.body}</p>
+              )}
+              {p.end.cells.length > 0 && (
+                <div className={ms.endGrid}>
+                  {p.end.cells.slice(0, 4).map((c) => (
+                    <span key={c.label}>
+                      <small>{c.label}</small>
+                      <b>{c.value}</b>
+                    </span>
                   ))}
                 </div>
-              ) : (
-                p.end.body && <p className={ms.endBody}>{p.end.body}</p>
               )}
-              <div className={ms.endGrid}>
-                {p.end.cells.map((c) => (
-                  <span key={c.label}>
-                    <small>{c.label}</small>
-                    <b>{c.value}</b>
-                  </span>
-                ))}
-              </div>
               <div className={ms.badges}>
                 <span className={ms.xpBadge}>{t.xpGained(p.end.xp)}</span>
-                {p.end.leveled && (
-                  <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>
-                )}
-                {p.end.newBest && (
-                  <span className={ms.hotBadge}>{t.newBest}</span>
-                )}
-                {p.end.hats.length > 0 && (
-                  <span className={ms.hatBadge}>{t.newHat}</span>
-                )}
+                {p.end.leveled && <span className={ms.hotBadge}>{t.levelUp(lvl.level)}</span>}
+                {p.end.newBest && <span className={ms.hotBadge}>{t.newBest}</span>}
+                {p.end.hats.length > 0 && <span className={ms.hatBadge}>{t.newHat}</span>}
                 {roundAch.map((id) => (
-                  <span key={id} className={s.achBadge}>
-                    {ACHIEVEMENTS.find((a) => a.id === id)?.icon}{" "}
+                  <span key={id} className={ms.hatBadge}>
                     {achNames[id]?.[0] ?? id}
                   </span>
                 ))}
               </div>
-              {p.profile.hats.length > 1 && (
-                <div
-                  className={ms.hatPicker}
-                  role="group"
-                  aria-label={t.newHat}
-                >
-                  {p.profile.hats.map((h) => (
-                    <button
-                      key={h}
-                      type="button"
-                      aria-pressed={hat === h}
-                      className={ms.hatBtn}
-                      onClick={() => chooseHat(h)}
-                      title={t.hats[h]}
-                      aria-label={t.hats[h]}
-                    >
-                      <Mascot mood="idle" size={40} hat={h} />
-                    </button>
-                  ))}
-                </div>
-              )}
               {goal && <p className={ms.nextHat}>{t.nextHat(goal)}</p>}
               <div className={ms.endActions}>
                 <ShareButton
@@ -355,26 +331,19 @@ export function GameShell(p: Props) {
                   }
                 />
                 {p.end.secondary && (
-                  <button
-                    type="button"
-                    className={ms.ghost}
-                    onClick={p.end.secondary.onClick}
-                  >
+                  <button type="button" className={ms.ghost} onClick={p.end.secondary.onClick}>
                     {p.end.secondary.label}
                   </button>
                 )}
-                <button
-                  type="button"
-                  className={ms.play}
-                  onClick={p.end.primary.onClick}
-                  autoFocus
-                >
+                <button type="button" className={ms.play} onClick={p.end.primary.onClick} autoFocus>
                   {p.end.primary.label}
                 </button>
               </div>
-              <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
-              <SponsorEndBrand locale={p.locale} />
-              <EmbedEndBrand locale={p.locale} />
+              <div className={s.endFoot}>
+                <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
+                <SponsorEndBrand locale={p.locale} />
+                <EmbedEndBrand locale={p.locale} />
+              </div>
             </div>
           </div>
         )}
@@ -567,8 +536,14 @@ function ShareButton({
     }
   };
   return (
-    <button type="button" className={ms.ghost} onClick={share}>
-      {copied ? t.copied : `↗ ${t.share}`}
+    <button type="button" className={ms.ghost} onClick={share} aria-label={t.share} title={t.share}>
+      {copied ? (
+        t.copied
+      ) : (
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M9 11V2M5.5 5.5 9 2l3.5 3.5M3 10v5h12v-5" />
+        </svg>
+      )}
     </button>
   );
 }

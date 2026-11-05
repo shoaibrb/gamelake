@@ -495,16 +495,22 @@
   border-radius: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  /* room at the top for the exit button, so it never covers the game's own buttons */
-  padding: calc(54px + env(safe-area-inset-top)) max(var(--space-3), env(safe-area-inset-right))
-    calc(var(--space-4) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
+  /* the game's own top row becomes the thin bar along the top (see shell.module.css); the exit button sits at its end */
+  padding: env(safe-area-inset-top) max(var(--space-3), env(safe-area-inset-right))
+    calc(var(--space-3) + env(safe-area-inset-bottom)) max(var(--space-3), env(safe-area-inset-left));
   background: var(--surface);
 }
 .fullBtnOn {
   position: fixed;
-  top: calc(10px + env(safe-area-inset-top));
+  top: calc(8px + env(safe-area-inset-top));
   right: calc(10px + env(safe-area-inset-right));
   z-index: 950;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #183340;
+  color: var(--ink);
+  box-shadow: none;
 }
 .stage {
   position: relative;
