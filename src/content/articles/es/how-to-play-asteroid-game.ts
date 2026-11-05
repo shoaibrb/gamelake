@@ -227,34 +227,8 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Aspecto clásico y Enséñame",
+      heading: "Enséñame",
       blocks: [
-        {
-          type: "p",
-          text: "Rocas espaciales es la versión propia de GameLake del clásico arcade de 1979 Asteroids. Activa el **Aspecto clásico** debajo del juego para cambiar el lago nocturno por líneas blancas brillantes sobre una pantalla negra, con un marcador de estilo vectorial en la esquina, como en un viejo monitor vectorial. Las reglas no cambian.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "El Aspecto clásico: rocas dibujadas con contorno blanco, una nave triangular con una pequeña llama, dos disparos cuadrados y un platillo de contorno sobre fondo negro.",
-          caption:
-            "Aspecto clásico: el mismo juego dibujado con líneas vectoriales brillantes.",
-        },
         {
           type: "p",
           text: "Activa **Enséñame** y el juego va un poco más lento mientras Hops te ayuda: rodea la roca que está a punto de alcanzarte, dibuja una línea de puntos hasta el sitio donde tu disparo se encontrará con ella y te avisa cuando vuelas demasiado rápido. Las partidas con ayuda son de práctica, así que no cuentan como récord. Para ir más allá de las reglas, lee [nuestros trucos para conseguir un récord](/es/guias/trucos-juego-de-asteroides/).",

@@ -218,9 +218,9 @@ const pt: GuideSet = {
     },
     minesweeper: {
       intro:
-        "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das vitórias-régias. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
+        "O Campo Minado clássico, refeito para o celular: limpe o lago sem acordar os baiacus escondidos debaixo das casas. Todo tabuleiro pode ser resolvido só com lógica, então você nunca precisa chutar.",
       howTo: [
-        "Toque em qualquer vitória-régia para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço de água.",
+        "Toque em qualquer casa para cavar. O primeiro toque é sempre seguro e costuma abrir um bom pedaço de água.",
         "O número mostra quantos baiacus encostam naquele quadrado, contando as diagonais.",
         "Quando tiver certeza de que uma folha esconde um baiacu, segure o dedo nela (ou mude para o modo Bandeira) para marcá-la.",
         "Abra todas as folhas seguras para limpar o lago. Se tocar num baiacu, o jogo acaba.",
@@ -235,7 +235,7 @@ const pt: GuideSet = {
       faq: [
         ["O Campo Minado é grátis?", "Sim. O Campo Minado do GameLake é grátis e roda no navegador do celular, tablet ou computador, sem baixar nada e sem cadastro."],
         ["Em algum momento eu preciso chutar?", "Não. Todo tabuleiro é gerado para ser resolvido com lógica desde o primeiro toque."],
-        ["Como coloco uma bandeira no celular?", "Segure o dedo sobre uma vitória-régia, ou troque o botão de modo para Bandeira e toque."],
+        ["Como coloco uma bandeira no celular?", "Segure o dedo sobre uma casa, ou troque o botão de modo para Bandeira e toque."],
         ["O que é o lago Diário?", "Um tabuleiro por dia, igual para todos os jogadores. Seu tempo e sua pontuação entram no ranking do dia, e resolver todo dia aumenta a sua sequência."],
       ],
     },
@@ -734,7 +734,7 @@ const pt: GuideSet = {
       faq: [
         ["Como jogar o jogo de nave no celular?", "Escolha Mirar ou Controle embaixo do céu. Com Mirar, toque onde quer atirar e a nave vira e atira sozinha; segure Voar para se mover. Com Controle você tem botões de girar e voar à esquerda e Atirar à direita."],
         ["Rochas Espaciais é grátis?", "Sim. É grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
-        ["É o jogo de fliperama original?", "Não. Rochas Espaciais é um jogo próprio do GameLake no estilo do clássico de fliperama de 1979 Asteroids, com regras parecidas: inércia, bordas que dão a volta, rochas que se partem, discos voadores e naves extras. Ligue o Visual clássico para ver linhas brancas na tela preta."],
+        ["É o jogo de fliperama original?", "Não. Rochas Espaciais é um jogo próprio do GameLake no estilo do clássico de fliperama de 1979 Asteroids, com regras parecidas: inércia, bordas que dão a volta, rochas que se partem, discos voadores e naves extras."],
         ["Quantos pontos vale cada rocha?", "As grandes 20, as médias 50 e as pequenas 100. Os discos valem 200 (grande) ou 1.000 (pequeno)."],
         ["O que muda entre Fácil, Médio e Difícil?", "O Fácil tem 5 naves, rochas mais lentas, discos tranquilos e uma área de colisão menor. O Médio é como o fliperama. O Difícil começa com mais rochas, mais rápidas, e discos pequenos de boa mira desde a onda 2."],
         ["O que é a onda diária?", "Todo dia todo mundo joga a mesma partida no Médio, com as mesmas rochas em cada onda. Jogue para manter sua sequência diária e comparar pontuações."],
@@ -785,7 +785,6 @@ const pt: GuideSet = {
         "Não corra atrás de todas as bolhas. Olhe primeiro para a pérola e só pegue um poder quando ela estiver lá em cima.",
         "O tronco grudento segura a pérola para você mirar: mova o tronco e solte o dedo para lançá-la onde quiser.",
         "Aprendendo? Toque em Me ensina: o Hops desenha onde a pérola vai cair, um tronco transparente onde pegá-la e a linha até o bloco que ela vai acertar. A pérola fica um pouco mais lenta e partidas com ajuda são treino, então não entram no ranking.",
-        "Ative o Visual clássico para ver uma tela retrô de fliperama com fileiras de blocos coloridos, uma raquete reta e uma bola quadrada.",
       ],
       faq: [
         ["Como se joga Quebra-Blocos?", "Mova o tronco embaixo da pérola para ela voltar para cima e quebre todos os blocos. O ponto onde a pérola cai no tronco define o ângulo. Se ela cair no lago, você perde uma vida."],
@@ -850,12 +849,11 @@ const pt: GuideSet = {
         ["O que muda no Fácil, Médio e Difícil?", "O Fácil tem 6 buracos e toupeiras lentas que ficam de fora quase dois segundos. O Médio tem 9 buracos e até três toupeiras ao mesmo tempo. O Difícil tem 9 buracos, toupeiras que no fim se escondem em meio segundo e mais tartarugas."],
         ["Dá para jogar com um amigo?", "Sim. Abra a aba Corrida e mande o link para o seu amigo, ou espere uma partida rápida. Vocês dois recebem exatamente as mesmas toupeiras na mesma hora durante 60 segundos, veem a pontuação do outro ao vivo e quem fizer mais pontos vence."],
         ["O que é a rodada diária?", "Todo dia todo mundo joga a mesma rodada Média, com as mesmas toupeiras saindo dos mesmos buracos. Jogue para manter sua sequência diária e comparar pontuações."],
-        ["Tem uma versão clássica de fliperama?", "Ligue o Visual clássico embaixo do jogo para ver uma máquina de fliperama vermelha com números luminosos para os pontos e o tempo. As regras são as mesmas."],
       ],
     },
     airhockey: {
       intro:
-        "Jogue Air Hockey grátis online: deslize sua vitória-régia por uma mesa de lago cristalina e acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence. Hops no Fácil, Médio e Difícil, 2 jogadores no mesmo celular ou computador, um modo Me ensina e um Visual clássico retrô. Sem download, feito para o celular.",
+        "Jogue Air Hockey grátis online: deslize sua vitória-régia por uma mesa de lago cristalina e acerte a pérola no gol do Hops. Quem fizer 7 primeiro vence. Hops no Fácil, Médio e Difícil, 2 jogadores no mesmo celular ou computador e um modo Me ensina. Sem download, feito para o celular.",
       howTo: [
         "Arraste sua vitória-régia na sua metade da mesa (a de baixo no celular, a esquerda no computador). Com mouse, é só mover; também dá para usar W A S D ou as setas.",
         "Acerte a pérola no gol do Hops, a abertura do outro lado da mesa. Você não pode passar da linha do meio, então espere a pérola vir para o seu lado.",
@@ -870,7 +868,6 @@ const pt: GuideSet = {
         "Uma pérola lenta do seu lado é um chute livre: fique atrás dela, mire no lado do gol que o Hops não cobre e bata.",
         "No Fácil, o Hops não consegue ler tabelas. No Difícil consegue, então misture chutes retos e tabelas para confundi-lo.",
         "Aprendendo? Toque em Me ensina: o Hops marca onde ficar ou qual chute dar, com uma linha pontilhada para a pérola e uma frase explicando o porquê. A pérola fica um pouco mais lenta e as partidas com ajuda são treino, então não contam no seu histórico.",
-        "Ative o Visual clássico para jogar numa mesa de fliperama branca com furinhos de ar, rebatedores vermelho e azul e placar de LED.",
       ],
       faq: [
         ["Como se joga Air Hockey?", "Cada jogador tem um rebatedor (aqui, uma vitória-régia) na sua metade da mesa. Acerte o disco (a pérola) no gol adversário e não deixe entrar no seu. Cada gol vale um ponto e quem fizer 7 primeiro vence."],
@@ -883,7 +880,7 @@ const pt: GuideSet = {
     },
     dinorun: {
       intro:
-        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar pela margem do lago. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador, com um visual clássico em pixels.",
+        "Jogue o jogo do dinossauro grátis: em Dino Run um dino fofo corre sem parar pela margem do lago. Pule juncos, pedras e troncos, abaixe sob as libélulas e vá o mais longe que puder enquanto a velocidade sobe e o dia vira noite. Funciona no celular e no computador.",
       howTo: [
         "Toque na margem (ou aperte Espaço ou ↑) para pular. Segure para um pulo mais alto e mais longo: você vai precisar dele nos troncos compridos e em dois obstáculos seguidos.",
         "Deslize para baixo (ou aperte ↓, ou o botão de abaixar no celular) para abaixar. Abaixe sob as libélulas na altura da cabeça; as baixas você pula e as altas passam por cima.",
@@ -902,7 +899,6 @@ const pt: GuideSet = {
         ["Como jogar o jogo do dinossauro?", "Toque ou aperte Espaço para pular e deslize para baixo ou aperte ↓ para abaixar. Pule juncos, pedras e troncos, abaixe sob as libélulas e continue correndo o máximo que puder. Quanto mais longe, maior a pontuação."],
         ["O jogo do dinossauro tem fim?", "Não, é um jogo de corrida infinita: o percurso nunca acaba. A velocidade sobe até um máximo, então a corrida termina quando você bate em alguma coisa."],
         ["Como pular mais alto?", "Segure o pulo (mantenha o dedo na tela ou segure o Espaço) em vez de só tocar. Quanto mais você segura, por um instante, mais alto e longo é o pulo."],
-        ["Tem um visual clássico?", "Sim. Ligue o Visual clássico para ver pixels cinza no fundo branco, no estilo do famoso jogo do dinossauro sem internet dos navegadores, com dino e obstáculos próprios em pixels. À noite as cores se invertem."],
         ["Dá para apostar corrida com um amigo?", "Sim. Escolha Corrida para correr o mesmo percurso que outro jogador ao mesmo tempo. Você vê o dino fantasma dele ao seu lado, e vence quem for mais longe. O servidor repete cada pulo e cada abaixada para conferir a distância, então ninguém consegue trapacear."],
         ["É grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
       ],
@@ -924,7 +920,6 @@ const pt: GuideSet = {
         "Depois de cada batida, volte para o meio. De lá você alcança os dois lados.",
         "Nos ralis longos a bola não para de acelerar, então comece a se mexer assim que o Hops bater.",
         "Aprendendo? Toque em Me ensina: o Hops desenha o caminho da bola, um ponto brilhando onde ela vai chegar e uma raquete fantasma onde a sua deve ficar, com uma frase explicando por quê. O jogo fica um pouco mais lento e as partidas com ajuda são treino: não contam como vitória.",
-        "Ligue o Visual clássico para uma tela de fliperama em preto e branco, com raquetes retas, bola quadrada e números de pixel.",
       ],
       faq: [
         ["Como se joga ping pong online?", "Mova a raquete para a bola bater nela e passar pela do adversário. No celular arraste; no computador use o mouse, W/S ou as setas. Você ganha um ponto sempre que a bola passa da outra raquete; vence quem fizer 11 com dois de vantagem."],
@@ -952,7 +947,6 @@ const pt: GuideSet = {
         "Não deixe um montão de frente para uma cova vazia do adversário. Mova as pedras ou coloque uma pedra na cova vazia dele para bloquear a captura.",
         "Guarde algumas pedras do seu lado no fim. Quando uma fileira esvazia, as pedras restantes vão para o dono, então uma fileira cheia no final vale pontos.",
         "Travou? Toque em Me ensina: o Hops acende a melhor cova e explica o porquê, seja jogada extra, captura ou uma cova para proteger. Partidas com ajuda contam como treino.",
-        "Ative o visual clássico para jogar num tabuleiro de madeira escura com pedras de vidro.",
       ],
       faq: [
         ["Como se joga Mancala?", "Na sua vez, pegue todas as pedras de uma das suas seis covas e semeie uma a uma nas covas seguintes, no sentido anti-horário, passando pelo seu depósito mas não pelo do adversário. Se a última cair no seu depósito, jogue de novo; se cair numa cova vazia sua, capture as pedras da frente. O jogo acaba quando um lado fica vazio e vence quem tiver mais pedras."],
@@ -983,7 +977,6 @@ const pt: GuideSet = {
         "Se você não tem a dama, comece com espadas baixas. Quem a tem pode ser obrigado a jogá-la, e você fica seguro por baixo.",
         "Veja quantos pontos cada um levou na mão (o número pequeno ao lado do total). Se alguém tem todos, leve uma copas para impedir a lua.",
         "Aprendendo? Toque em Me ensina: o Hops destaca as cartas para passar ou jogar e explica por quê. Partidas com ajuda são treino e não contam como vitórias.",
-        "Ligue o visual clássico para jogar no feltro verde, com cartas brancas, janela de pontos cinza e as cartas quicando quando você vence.",
       ],
       faq: [
         ["Como se joga Copas?", "Cada jogador recebe 13 cartas, passa 3 e depois joga uma carta por vaza, seguindo o naipe que saiu quando pode. Cada copas que você ganha vale 1 ponto e a dama de espadas 13. Quando alguém chega a 100, vence quem tem menos pontos."],
@@ -1013,7 +1006,6 @@ const pt: GuideSet = {
         "Faça a outra dupla falhar: quando ela precisar de todas as vazas, guarde suas cartas altas e corte as cartas vencedoras dela.",
         "Vai apostar Nil? Funciona melhor sem ases nem reis, com poucas espadas e cartas baixas em todos os naipes. Descarte suas cartas mais altas sempre que não puder seguir o naipe.",
         "Aprendendo? Toque em Me ensina: o Hops sugere uma aposta ou destaca a carta a jogar e diz o porquê em uma linha. Partidas com ajuda são treino e não contam como vitórias.",
-        "Ligue o visual clássico para jogar numa mesa de feltro verde com cartas brancas e uma janela de pontos cinza.",
       ],
       faq: [
         ["Como se joga Spades?", "Quatro jogadores em duas duplas apostam quantas vazas vão fazer. Depois jogam 13 vazas, seguindo o naipe quando podem; espadas são sempre trunfo. Cumpra a aposta da dupla e ganhe 10 pontos por vaza. Vence a primeira dupla a chegar a 500 pontos."],
@@ -1026,7 +1018,7 @@ const pt: GuideSet = {
     },
     pyramid: {
       intro:
-        "Jogue Paciência Pirâmide grátis online: 28 cartas viradas para cima formam uma pirâmide de sete fileiras, e você a limpa tirando pares de cartas descobertas que somam 13. O rei vale 13 sozinho. Cada mão foi conferida por um solucionador e pode ser vencida. Escolha Fácil, Médio ou Difícil (quantas vezes você pode passar pelo monte), jogue a mão do dia ou ligue o visual clássico.",
+        "Jogue Paciência Pirâmide grátis online: 28 cartas viradas para cima formam uma pirâmide de sete fileiras, e você a limpa tirando pares de cartas descobertas que somam 13. O rei vale 13 sozinho. Cada mão foi conferida por um solucionador e pode ser vencida. Escolha Fácil, Médio ou Difícil (quantas vezes você pode passar pelo monte) ou jogue a mão do dia.",
       howTo: [
         "Tire duas cartas descobertas que somam 13. O ás vale 1, o valete 11 e a dama 12, então os pares são A+Q, 2+J, 3+10, 4+9, 5+8 e 6+7. O rei vale 13 sozinho: toque nele e ele sai.",
         "Uma carta da pirâmide está descoberta quando nenhuma carta está em cima dela. As cartas cobertas ficam mais escuras, para você ver de relance o que pode jogar.",
@@ -1042,7 +1034,6 @@ const pt: GuideSet = {
         "Cuidado com duas cartas do mesmo par que se bloqueiam, como um 4 em cima do seu único 9. Você vai precisar dos outros 4 e 9 para elas, então não os gaste em outro lugar.",
         "No Médio e no Difícil, use a carta do descarte quando ela servir: sem passadas sobrando, ela não volta.",
         "Travou? Toque em Me ensina: o Hops pede ao solucionador uma jogada que mantém a mão vencível, destaca a jogada e diz o porquê em uma linha. Se não houver mais como vencer, ele sugere desfazer algumas jogadas.",
-        "Ligue o visual clássico para jogar no feltro verde com cartas brancas e as cartas quicando quando você limpa a pirâmide.",
       ],
       faq: [
         ["Como se joga Paciência Pirâmide?", "Tire pares de cartas descobertas que somam 13 (ás 1, valete 11, dama 12); os reis saem sozinhos. Vire cartas do monte quando precisar de novos pares e limpe as 28 cartas da pirâmide para vencer."],
@@ -1071,7 +1062,6 @@ const pt: GuideSet = {
         "Não saia com um 10 enquanto o ás do naipe ainda estiver fora: seriam 21 pontos de presente.",
         "Conte os trunfos: são 8. Depois que o J e o 9 caírem, seu ás de trunfo é o maior.",
         "Aprendendo? Toque em Me ensina: o Hops diz se é para pegar ou passar, ou destaca a carta a jogar, e explica o porquê em uma linha. Partidas com ajuda são treino e não contam como vitórias.",
-        "Ligue o visual clássico para jogar numa mesa de feltro verde com cartas brancas.",
       ],
       faq: [
         ["Como se joga Belote?", "A Belote é jogada por quatro pessoas, em duas duplas, com 32 cartas. Depois de escolher o trunfo, joga-se 8 vazas, seguindo o naipe e cortando quando não se tem. As cartas somam 162 pontos por mão, e a dupla que pegou precisa fazer mais que a outra. Vence a primeira dupla a chegar a 1000 pontos."],
@@ -1134,7 +1124,6 @@ const pt: GuideSet = {
         "Repare em quem não consegue subir: quem segue com uma carta baixa mostrou que não tem nada maior naquele naipe.",
         "Curto num naipe? Quando ele acabar você terá que trunfar, e seus trunfos pequenos fazem vazas.",
         "Aprendendo? Toque em Me ensina: o Hops sugere o lance, o trunfo ou a carta e diz por quê numa linha. Partidas com ajuda são treino e não contam como vitória.",
-        "Ative o visual clássico para jogar num feltro verde com cartas brancas.",
       ],
       faq: [
         ["Como se joga Batak?", "Quatro jogadores recebem 13 cartas e dizem quantas vazas vão fazer. Quem dá o maior lance escolhe o trunfo e sai. É preciso seguir o naipe e superar a carta da mesa se puder, e trunfar quando faltar o naipe. Quem ganhou o leilão marca suas vazas se cumprir e perde o lance se não; os outros marcam suas vazas."],
@@ -1241,7 +1230,7 @@ const pt: GuideSet = {
     },
     golf: {
       intro:
-        "Jogue Paciência Golfe grátis online: 35 cartas viradas para cima formam sete colunas, e você as limpa passando cartas para o monte uma acima ou uma abaixo, seja qual for o naipe. Joga-se em nove buracos como no golfe de verdade: cada buraco conta as cartas que sobram, então menos é melhor. Toda mão aqui foi verificada por um solucionador e pode ser limpa. Escolha Fácil, Médio ou Difícil, jogue o buraco do dia ou ative o visual clássico.",
+        "Jogue Paciência Golfe grátis online: 35 cartas viradas para cima formam sete colunas, e você as limpa passando cartas para o monte uma acima ou uma abaixo, seja qual for o naipe. Joga-se em nove buracos como no golfe de verdade: cada buraco conta as cartas que sobram, então menos é melhor. Toda mão aqui foi verificada por um solucionador e pode ser limpa. Escolha Fácil, Médio ou Difícil ou jogue o buraco do dia.",
       howTo: [
         "A carta de baixo de cada coluna está livre. Passe-a para o monte se ela for uma acima ou uma abaixo da carta do topo: um 7 vai sobre um 6 ou um 8. O naipe não importa.",
         "Toque numa carta livre para movê-la, ou arraste-a para o monte. No Fácil, as cartas que encaixam se acendem.",
@@ -1257,7 +1246,6 @@ const pt: GuideSet = {
         "Use a compra com calma: depois de limpar as colunas, cada carta de compra que você não precisou tira mais uma tacada do placar.",
         "No Difícil, um rei no monte encerra a sequência: jogue os reis quando nada mais encaixar.",
         "Travou? Toque em Me ensina: o Hops pergunta ao solucionador a jogada que mantém a mesa limpável, destaca a carta e explica o porquê numa frase.",
-        "Ative o visual clássico para feltro verde e cartas brancas, com a cascata de cartas ao limpar um buraco.",
       ],
       faq: [
         ["Como se joga Paciência Golfe?", "Passe a carta de baixo de qualquer uma das sete colunas para o monte quando ela for uma acima ou uma abaixo da carta do topo, seja qual for o naipe. Quando nada encaixa, compre uma carta nova. Limpe as 35 cartas para a melhor pontuação do buraco."],
@@ -1270,7 +1258,7 @@ const pt: GuideSet = {
     },
     tripeaks: {
       intro:
-        "Jogue Paciência TriPeaks grátis online: 28 cartas formam três picos sobrepostos, e você os limpa jogando cartas uma acima ou uma abaixo da carta do monte, seja qual for o naipe. Sequências longas valem cada vez mais e cada cume dá bônus. Toda mão aqui foi verificada por um solucionador e tem solução. Escolha Fácil, Médio ou Difícil, jogue a mão do dia ou ative o visual clássico.",
+        "Jogue Paciência TriPeaks grátis online: 28 cartas formam três picos sobrepostos, e você os limpa jogando cartas uma acima ou uma abaixo da carta do monte, seja qual for o naipe. Sequências longas valem cada vez mais e cada cume dá bônus. Toda mão aqui foi verificada por um solucionador e tem solução. Escolha Fácil, Médio ou Difícil ou jogue a mão do dia.",
       howTo: [
         "A fileira de baixo, com dez cartas, começa virada para cima. Uma carta pode ser jogada quando nada a cobre: toque nela ou arraste-a para o monte.",
         "Ela precisa ser uma acima ou uma abaixo da carta do topo do monte: um 9 vai sobre um 8 ou um 10. O naipe não importa. No Fácil e no Médio o rei e o ás são vizinhos (Q–K–A–2); no Difícil não.",
@@ -1286,7 +1274,6 @@ const pt: GuideSet = {
         "Trabalhe nos três picos. Um pico deixado de lado mantém suas cartas fechadas até o fim.",
         "Compre só quando nada útil encaixar: cada carta de compra que você não precisar vale pontos quando vencer.",
         "Travou? Toque em Me ensina: o Hops pergunta ao solucionador uma jogada que mantém a mão vencível, destaca a carta e explica o porquê numa frase, sem revelar nenhuma carta fechada.",
-        "Ative o visual clássico para feltro verde e cartas brancas, com a cascata de cartas quando você vence.",
       ],
       faq: [
         ["Como se joga Paciência TriPeaks?", "Jogue no monte qualquer carta virada para cima e descoberta que seja uma acima ou uma abaixo da carta do topo, seja qual for o naipe. As cartas viram quando ficam livres. Quando nada encaixa, compre uma carta. Limpe os três picos para vencer."],
@@ -1380,7 +1367,7 @@ const pt: GuideSet = {
         "Pense duas vezes antes de fazer par com a carta do Hops: ele pode responder com uma trinca por 6.",
         "Guarde uma carta baixa para o fim da contagem: ela pode render o 31 ou o ponto do Go.",
         "Aprendendo? Toque em Me ensina: o Hops escolhe as duas melhores cartas para o crib, ou a melhor carta para jogar, e explica por quê. Partidas com ajuda contam como treino.",
-        "Ligue o Rápido para turnos e contagens mais ágeis, ou o Visual clássico para um feltro verde e um tabuleiro de madeira.",
+        "Ligue o Rápido para turnos e contagens mais ágeis.",
       ],
       faq: [
         ["Como se joga cribbage?", "Cada jogador recebe 6 cartas e descarta 2 no crib de quem deu as cartas; depois uma carta de corte é virada. Em turnos, jogam-se cartas sem passar de 31, marcando pontos por quinzes, pares, sequências e pela última carta. Depois as duas mãos e o crib são contados com a carta de corte. Os pontos são marcados num tabuleiro, e vence quem chegar primeiro a 121."],

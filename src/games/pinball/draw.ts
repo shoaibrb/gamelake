@@ -1,8 +1,7 @@
 /**
- * Drawing the pinball table on a canvas, in table units (400 × 720). Two looks: the painted lake
- * (lily pads, lotus bumpers, Hops on the apron) and the classic look (a dark 90s desktop table with
- * chrome rails, red bumpers and glowing inserts). The parts that never move are drawn once into an
- * offscreen canvas per size and look.
+ * Drawing the pinball table on a canvas, in table units (400 × 720): the painted lake
+ * (lily pads, lotus bumpers, Hops on the apron). The parts that never move are drawn once into an
+ * offscreen canvas per size.
  */
 import {
   ARCH,
@@ -33,7 +32,6 @@ import {
 import type { Aim } from "./teach";
 import { drawLogoBadge } from "../shared/sponsorDraw";
 
-export type Look = "lake" | "classic";
 
 export type Fx = {
   bump: number[];
@@ -92,43 +90,23 @@ type Pal = {
   warm: string;
   text: string;
 };
-const PAL: Record<Look, Pal> = {
-  lake: {
-    frame: "#0a2a33",
-    waterTop: "#38c6cf",
-    waterBot: "#0f7383",
-    lane: "#0d5f6c",
-    rail: "#f3ecd2",
-    railEdge: "#0a1f2b",
-    post: "#f3ecd2",
-    sling: "#f3ecd2",
-    slingFace: "#ff6b2c",
-    flipper: "#c8f53b",
-    flipperEdge: "#0a1f2b",
-    rubber: "#4b8a12",
-    lit: "#c8f53b",
-    unlit: "rgba(10, 31, 43, 0.35)",
-    warm: "#ffc93c",
-    text: "#0a1f2b",
-  },
-  classic: {
-    frame: "#0b0b12",
-    waterTop: "#262b7a",
-    waterBot: "#0a0c2c",
-    lane: "#07081c",
-    rail: "#d5d9e2",
-    railEdge: "#3a3f4c",
-    post: "#e8e8e8",
-    sling: "#f4f4f4",
-    slingFace: "#d0161c",
-    flipper: "#f6f6f2",
-    flipperEdge: "#555b66",
-    rubber: "#d0161c",
-    lit: "#ffd23a",
-    unlit: "rgba(255, 210, 58, 0.16)",
-    warm: "#ff8a1c",
-    text: "#ffffff",
-  },
+const PAL: Pal = {
+  frame: "#0a2a33",
+  waterTop: "#38c6cf",
+  waterBot: "#0f7383",
+  lane: "#0d5f6c",
+  rail: "#f3ecd2",
+  railEdge: "#0a1f2b",
+  post: "#f3ecd2",
+  sling: "#f3ecd2",
+  slingFace: "#ff6b2c",
+  flipper: "#c8f53b",
+  flipperEdge: "#0a1f2b",
+  rubber: "#4b8a12",
+  lit: "#c8f53b",
+  unlit: "rgba(10, 31, 43, 0.35)",
+  warm: "#ffc93c",
+  text: "#0a1f2b",
 };
 
 /* ---------------- the parts that never move ---------------- */
@@ -189,8 +167,8 @@ export function lilyPad(
   ctx.restore();
 }
 
-export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
-  const p = PAL[look];
+export function drawStatic(ctx: CanvasRenderingContext2D) {
+  const p = PAL;
   ctx.fillStyle = p.frame;
   ctx.fillRect(0, 0, TW, TH);
 
@@ -203,69 +181,48 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
   ctx.fillStyle = water;
   ctx.fill();
   ctx.clip();
-  if (look === "lake") {
-    // soft light ripples and a few lily pads painted on the water
-    ctx.strokeStyle = "rgba(255,255,255,0.10)";
-    ctx.lineWidth = 2;
-    const ripples = [
-      [92, 250, 30],
-      [270, 420, 26],
-      [120, 470, 22],
-      [250, 140, 18],
-      [300, 560, 20],
-      [70, 360, 16],
-    ];
-    for (const [x, y, r] of ripples) {
-      for (let k = 0; k < 2; k++) {
-        ctx.beginPath();
-        ctx.ellipse(x, y, r + k * 10, (r + k * 10) * 0.45, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-    }
-    const pads = [
-      [96, 420, 16, 0.4],
-      [276, 470, 13, 2.2],
-      [232, 520, 10, 1.2],
-      [128, 548, 9, 4.0],
-      [300, 175, 12, 3.1],
-    ];
-    for (const [x, y, r, a] of pads)
-      lilyPad(
-        ctx,
-        x,
-        y,
-        r,
-        r * 0.8,
-        a,
-        "rgba(111, 210, 58, 0.35)",
-        "rgba(10,31,43,0.12)",
-      );
-    // a sandy bank along the bottom, under the flippers
-    const sand = ctx.createLinearGradient(0, 640, 0, TH);
-    sand.addColorStop(0, "rgba(243, 236, 210, 0)");
-    sand.addColorStop(1, "rgba(243, 236, 210, 0.35)");
-    ctx.fillStyle = sand;
-    ctx.fillRect(0, 640, TW, 80);
-  } else {
-    // classic: a starry deep-space playfield with painted rays
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    let s = 7;
-    for (let k = 0; k < 70; k++) {
-      s = (s * 9301 + 49297) % 233280;
-      const x = 14 + (s / 233280) * 340;
-      s = (s * 9301 + 49297) % 233280;
-      const y = 10 + (s / 233280) * 640;
-      ctx.fillRect(x, y, k % 5 === 0 ? 1.6 : 0.9, k % 5 === 0 ? 1.6 : 0.9);
-    }
-    ctx.strokeStyle = "rgba(120, 140, 255, 0.10)";
-    ctx.lineWidth = 14;
-    for (let k = 0; k < 7; k++) {
+  // soft light ripples and a few lily pads painted on the water
+  ctx.strokeStyle = "rgba(255,255,255,0.10)";
+  ctx.lineWidth = 2;
+  const ripples = [
+    [92, 250, 30],
+    [270, 420, 26],
+    [120, 470, 22],
+    [250, 140, 18],
+    [300, 560, 20],
+    [70, 360, 16],
+  ];
+  for (const [x, y, r] of ripples) {
+    for (let k = 0; k < 2; k++) {
       ctx.beginPath();
-      ctx.moveTo(CX, 520);
-      ctx.lineTo(CX + (k - 3) * 70, 40);
+      ctx.ellipse(x, y, r + k * 10, (r + k * 10) * 0.45, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
   }
+  const pads = [
+    [96, 420, 16, 0.4],
+    [276, 470, 13, 2.2],
+    [232, 520, 10, 1.2],
+    [128, 548, 9, 4.0],
+    [300, 175, 12, 3.1],
+  ];
+  for (const [x, y, r, a] of pads)
+    lilyPad(
+      ctx,
+      x,
+      y,
+      r,
+      r * 0.8,
+      a,
+      "rgba(111, 210, 58, 0.35)",
+      "rgba(10,31,43,0.12)",
+    );
+  // a sandy bank along the bottom, under the flippers
+  const sand = ctx.createLinearGradient(0, 640, 0, TH);
+  sand.addColorStop(0, "rgba(243, 236, 210, 0)");
+  sand.addColorStop(1, "rgba(243, 236, 210, 0.35)");
+  ctx.fillStyle = sand;
+  ctx.fillRect(0, 640, TW, 80);
   // shooter lane
   ctx.fillStyle = p.lane;
   ctx.fillRect(LANE.x0, LANE.top, LANE.x1 - LANE.x0, TH);
@@ -341,7 +298,7 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
     ctx.lineTo(sep[1][0], TH);
     ctx.closePath();
     ctx.fillStyle =
-      look === "lake" ? "rgba(10, 42, 51, 0.55)" : "rgba(0,0,0,0.55)";
+      "rgba(10, 42, 51, 0.55)";
     ctx.fill();
   }
   // top lane posts
@@ -366,7 +323,7 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
   for (const x of [44, 2 * CX - 44]) {
     ctx.beginPath();
     ctx.arc(x, 490, 5, 0, Math.PI * 2);
-    ctx.fillStyle = look === "lake" ? "#ff6b2c" : "#d0161c";
+    ctx.fillStyle = "#ff6b2c";
     ctx.fill();
     ctx.strokeStyle = p.railEdge;
     ctx.lineWidth = 2;
@@ -374,7 +331,7 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
   }
   // lane labels: small arrows under the top lanes
   ctx.fillStyle =
-    look === "lake" ? "rgba(10,31,43,0.3)" : "rgba(255,255,255,0.18)";
+    "rgba(10,31,43,0.3)";
   for (const x of LANES) {
     ctx.beginPath();
     ctx.moveTo(x, 132);
@@ -384,24 +341,22 @@ export function drawStatic(ctx: CanvasRenderingContext2D, look: Look) {
     ctx.fill();
   }
   // Hops' hollow log (the saucer) sits in a ring of reeds
-  if (look === "lake") {
-    ctx.strokeStyle = "#2e7d32";
-    ctx.lineWidth = 2.5;
-    ctx.lineCap = "round";
-    for (let k = 0; k < 6; k++) {
-      const a = -2.6 + k * 0.35;
-      const bx = SAUCER.x + Math.cos(a) * 20;
-      const by = SAUCER.y + Math.sin(a) * 20;
-      ctx.beginPath();
-      ctx.moveTo(bx, by);
-      ctx.quadraticCurveTo(
-        bx + Math.cos(a) * 6,
-        by - 6,
-        bx + Math.cos(a) * 9,
-        by - 14,
-      );
-      ctx.stroke();
-    }
+  ctx.strokeStyle = "#2e7d32";
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  for (let k = 0; k < 6; k++) {
+    const a = -2.6 + k * 0.35;
+    const bx = SAUCER.x + Math.cos(a) * 20;
+    const by = SAUCER.y + Math.sin(a) * 20;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.quadraticCurveTo(
+      bx + Math.cos(a) * 6,
+      by - 6,
+      bx + Math.cos(a) * 9,
+      by - 14,
+    );
+    ctx.stroke();
   }
 }
 
@@ -514,53 +469,6 @@ function lotus(
   }
 }
 
-function classicBumper(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  r: number,
-  flash: number,
-) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.fillStyle = "rgba(0,0,0,0.5)";
-  ctx.beginPath();
-  ctx.arc(3, 4, r + 2, 0, Math.PI * 2);
-  ctx.fill();
-  // skirt
-  ctx.beginPath();
-  ctx.arc(0, 0, r + 1, 0, Math.PI * 2);
-  ctx.fillStyle = "#e8e8e8";
-  ctx.fill();
-  ctx.strokeStyle = "#555";
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  // cap
-  const cap = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 1, 0, 0, r * 0.85);
-  cap.addColorStop(0, flash > 0.2 ? "#ffffff" : "#ff7b6b");
-  cap.addColorStop(1, flash > 0.2 ? "#ffd23a" : "#c01218");
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.78, 0, Math.PI * 2);
-  ctx.fillStyle = cap;
-  ctx.fill();
-  ctx.beginPath();
-  ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
-  ctx.fillStyle = "#ffd23a";
-  ctx.fill();
-  ctx.restore();
-  if (flash > 0) {
-    ctx.save();
-    ctx.shadowColor = "#ffd23a";
-    ctx.shadowBlur = 18 * flash;
-    ctx.strokeStyle = `rgba(255,210,58,${flash})`;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.arc(x, y, r + 4, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-  }
-}
-
 function flipperShape(
   ctx: CanvasRenderingContext2D,
   f: number,
@@ -603,7 +511,7 @@ function flipperShape(
   ctx.restore();
 }
 
-function ball(ctx: CanvasRenderingContext2D, x: number, y: number, look: Look) {
+function ball(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.fillStyle = "rgba(0,0,0,0.28)";
   ctx.beginPath();
   ctx.ellipse(x + 3, y + 5, R, R * 0.8, 0, 0, Math.PI * 2);
@@ -616,16 +524,9 @@ function ball(ctx: CanvasRenderingContext2D, x: number, y: number, look: Look) {
     y,
     R * 1.05,
   );
-  if (look === "lake") {
-    gr.addColorStop(0, "#ffffff");
-    gr.addColorStop(0.35, "#e6f2f4");
-    gr.addColorStop(1, "#7f97a0");
-  } else {
-    gr.addColorStop(0, "#ffffff");
-    gr.addColorStop(0.3, "#c9ced8");
-    gr.addColorStop(0.7, "#6d7482");
-    gr.addColorStop(1, "#2a2f3a");
-  }
+  gr.addColorStop(0, "#ffffff");
+  gr.addColorStop(0.35, "#e6f2f4");
+  gr.addColorStop(1, "#7f97a0");
   ctx.fillStyle = gr;
   ctx.beginPath();
   ctx.arc(x, y, R, 0, Math.PI * 2);
@@ -642,14 +543,13 @@ export function drawDynamic(
   ctx: CanvasRenderingContext2D,
   g: Game,
   fx: Fx,
-  look: Look,
   now: number,
   imgs: Imgs,
   launchHint: boolean,
   /** Sponsor logo for the bumper centres (gamelake.com only). */
   logo?: HTMLImageElement | null,
 ) {
-  const p = PAL[look];
+  const p = PAL;
   const fade = (t: number, ms: number) => Math.max(0, 1 - (now - t) / ms);
 
   /* inserts */
@@ -664,13 +564,11 @@ export function drawDynamic(
   [2, 3, 4, 5].forEach((n, k) => {
     const x = CX - 36 + k * 24;
     const y = 520;
-    lamp(ctx, x, y, 9, g.mult >= n, p, look === "lake" ? "#ffc93c" : "#ff8a1c");
+    lamp(ctx, x, y, 9, g.mult >= n, p, "#ffc93c");
     ctx.fillStyle =
       g.mult >= n
         ? p.text
-        : look === "lake"
-          ? "rgba(10,31,43,0.55)"
-          : "rgba(255,255,255,0.4)";
+        : "rgba(10,31,43,0.55)";
     ctx.font = "800 10px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -686,13 +584,11 @@ export function drawDynamic(
       9,
       g.hop[i] || flash > 0,
       p,
-      look === "lake" ? "#ff7aa8" : "#3ad0ff",
+      "#ff7aa8",
     );
     ctx.fillStyle = g.hop[i]
       ? p.text
-      : look === "lake"
-        ? "rgba(10,31,43,0.6)"
-        : "rgba(255,255,255,0.5)";
+      : "rgba(10,31,43,0.6)";
     ctx.font = "900 11px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -709,7 +605,7 @@ export function drawDynamic(
       9,
       g.kick[side],
       p,
-      look === "lake" ? "#c8f53b" : "#3ad0ff",
+      "#c8f53b",
       now,
       false,
     );
@@ -717,21 +613,19 @@ export function drawDynamic(
   // shoot-again lily under the flippers
   const saving = ballSaveOn(g) || (g.saveArm > 0 && !canLaunch(g));
   const armed = g.saveArm > 0 && canLaunch(g);
-  if (look === "lake")
-    lilyPad(
-      ctx,
-      CX,
-      694,
-      13,
-      9,
-      -Math.PI / 2 - 0.1,
-      saving && Math.floor(now / 250) % 2 === 0
-        ? "#c8f53b"
-        : armed
-          ? "#8bc34a"
-          : "rgba(10,31,43,0.3)",
-    );
-  else lamp(ctx, CX, 694, 9, saving || armed, p, "#ff3b30", saving, now);
+  lilyPad(
+    ctx,
+    CX,
+    694,
+    13,
+    9,
+    -Math.PI / 2 - 0.1,
+    saving && Math.floor(now / 250) % 2 === 0
+      ? "#c8f53b"
+      : armed
+        ? "#8bc34a"
+        : "rgba(10,31,43,0.3)",
+  );
   // the saucer's arrow: multiball lit (orange) or jackpot lit (lime)
   const sauOn = g.mbLit || (g.multiball && g.jackpotLit);
   arrowInsert(
@@ -763,50 +657,36 @@ export function drawDynamic(
   DROPS.forEach((x, i) => {
     const down = g.drops[i];
     const t = fade(fx.drop[i], 300);
-    if (look === "lake") {
-      if (down)
-        lilyPad(
-          ctx,
-          x,
-          DROP_Y + 2,
-          DROP_W / 2 - 2,
-          4,
-          0,
-          "rgba(63, 140, 30, 0.35)",
-          "rgba(0,0,0,0)",
-        );
-      else {
-        ctx.fillStyle = "rgba(4,40,50,0.3)";
-        ctx.fillRect(x - DROP_W / 2 + 2, DROP_Y + 1, DROP_W - 2, 6);
-        lilyPad(
-          ctx,
-          x,
-          DROP_Y - 3,
-          DROP_W / 2,
-          7,
-          0.0,
-          t > 0 ? "#d6ff8a" : "#6fd23a",
-          "rgba(10,31,43,0.35)",
-        );
-        ctx.strokeStyle = "#0a1f2b";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(x - DROP_W / 2 + 1, DROP_Y);
-        ctx.lineTo(x + DROP_W / 2 - 1, DROP_Y);
-        ctx.stroke();
-      }
-    } else {
-      ctx.fillStyle = down ? "rgba(255,210,58,0.15)" : "#ffd23a";
-      ctx.fillRect(
-        x - DROP_W / 2 + 1,
-        DROP_Y - (down ? 1 : 5),
-        DROP_W - 2,
-        down ? 2 : 6,
+    if (down)
+      lilyPad(
+        ctx,
+        x,
+        DROP_Y + 2,
+        DROP_W / 2 - 2,
+        4,
+        0,
+        "rgba(63, 140, 30, 0.35)",
+        "rgba(0,0,0,0)",
       );
-      if (!down) {
-        ctx.fillStyle = "#b8860b";
-        ctx.fillRect(x - DROP_W / 2 + 1, DROP_Y, DROP_W - 2, 1.5);
-      }
+    else {
+      ctx.fillStyle = "rgba(4,40,50,0.3)";
+      ctx.fillRect(x - DROP_W / 2 + 2, DROP_Y + 1, DROP_W - 2, 6);
+      lilyPad(
+        ctx,
+        x,
+        DROP_Y - 3,
+        DROP_W / 2,
+        7,
+        0.0,
+        t > 0 ? "#d6ff8a" : "#6fd23a",
+        "rgba(10,31,43,0.35)",
+      );
+      ctx.strokeStyle = "#0a1f2b";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x - DROP_W / 2 + 1, DROP_Y);
+      ctx.lineTo(x + DROP_W / 2 - 1, DROP_Y);
+      ctx.stroke();
     }
   });
   HOPS.forEach((y, i) => {
@@ -814,9 +694,7 @@ export function drawDynamic(
     ctx.fillStyle =
       t > 0
         ? "#ffffff"
-        : look === "lake"
-          ? "#ff7aa8"
-          : ["#d0161c", "#ffd23a", "#3ad0ff"][i];
+        : "#ff7aa8";
     ctx.strokeStyle = p.railEdge;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -829,34 +707,22 @@ export function drawDynamic(
   {
     const { x, y } = SAUCER;
     const t = fade(fx.saucer, 500);
-    if (look === "lake") {
-      ctx.fillStyle = "#8a5a2b";
-      ctx.beginPath();
-      ctx.arc(x, y, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#5b3716";
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(255, 220, 160, 0.45)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(x, y, 12.5, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = "#2b1a0a";
-      ctx.beginPath();
-      ctx.arc(x, y, 10, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      const gr = ctx.createRadialGradient(x, y, 2, x, y, 16);
-      gr.addColorStop(0, "#000");
-      gr.addColorStop(0.6, "#111");
-      gr.addColorStop(0.75, "#d5d9e2");
-      gr.addColorStop(1, "#555");
-      ctx.fillStyle = gr;
-      ctx.beginPath();
-      ctx.arc(x, y, 16, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.fillStyle = "#8a5a2b";
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#5b3716";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 220, 160, 0.45)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(x, y, 12.5, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#2b1a0a";
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
     if (t > 0) {
       ctx.strokeStyle = `rgba(200, 245, 59, ${t})`;
       ctx.lineWidth = 3;
@@ -869,10 +735,9 @@ export function drawDynamic(
   /* bumpers and sling faces */
   BUMPERS.forEach((b, i) => {
     const t = fade(fx.bump[i], 180);
-    if (look === "lake") lotus(ctx, b.x, b.y, b.r, t);
-    else classicBumper(ctx, b.x, b.y, b.r, t);
+    lotus(ctx, b.x, b.y, b.r, t);
     // the sponsor's logo badge in the middle; the bumper still flashes around it when hit
-    if (logo) drawLogoBadge(ctx, logo, b.x, b.y, b.r * 0.58, { ring: t > 0 ? `rgba(255,255,255,${0.5 + t / 2})` : look === "lake" ? "#f7c6d9" : "#c0c4cc" });
+    if (logo) drawLogoBadge(ctx, logo, b.x, b.y, b.r * 0.58, { ring: t > 0 ? `rgba(255,255,255,${0.5 + t / 2})` : "#f7c6d9"});
   });
   for (const side of [0, 1]) {
     const X = (x: number) => (side ? 2 * CX - x : x);
@@ -895,7 +760,7 @@ export function drawDynamic(
   {
     const top = LANE.rest + fx.pull * 26;
     const x = LANE.ball;
-    ctx.strokeStyle = look === "lake" ? "#c9d6d9" : "#9aa0ab";
+    ctx.strokeStyle = "#c9d6d9";
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let k = 0; k <= 8; k++) {
@@ -903,7 +768,7 @@ export function drawDynamic(
       ctx.lineTo(x + (k % 2 ? 7 : -7), yy);
     }
     ctx.stroke();
-    ctx.fillStyle = look === "lake" ? "#ff6b2c" : "#d0161c";
+    ctx.fillStyle = "#ff6b2c";
     ctx.beginPath();
     ctx.roundRect(x - 12, top, 24, 6, 2);
     ctx.fill();
@@ -927,16 +792,14 @@ export function drawDynamic(
   }
 
   /* Hops on the apron */
-  if (look === "lake") {
-    const since = now - fx.hopAt;
-    const jump = since < 700 ? Math.sin((since / 700) * Math.PI) * 14 : 0;
-    const img = imgs[fx.hopMood] ?? imgs.idle;
-    lilyPad(ctx, 76, 702, 26, 9, -Math.PI / 2 - 0.2, "#4caf50");
-    if (img?.complete && img.naturalWidth) {
-      const sz = 56;
-      const sq = since < 120 ? 1 - since / 600 : 1;
-      ctx.drawImage(img, 76 - sz / 2, 704 - sz * sq - jump, sz, sz * sq);
-    }
+  const since = now - fx.hopAt;
+  const jump = since < 700 ? Math.sin((since / 700) * Math.PI) * 14 : 0;
+  const img = imgs[fx.hopMood] ?? imgs.idle;
+  lilyPad(ctx, 76, 702, 26, 9, -Math.PI / 2 - 0.2, "#4caf50");
+  if (img?.complete && img.naturalWidth) {
+    const sz = 56;
+    const sq = since < 120 ? 1 - since / 600 : 1;
+    ctx.drawImage(img, 76 - sz / 2, 704 - sz * sq - jump, sz, sz * sq);
   }
 
   /* flippers */
@@ -952,15 +815,13 @@ export function drawDynamic(
     if (sp > 900 && !b.held) {
       tr.forEach((q, k) => {
         ctx.fillStyle =
-          look === "lake"
-            ? `rgba(255,255,255,${0.05 * k})`
-            : `rgba(255,210,58,${0.06 * k})`;
+          `rgba(255,255,255,${0.05 * k})`;
         ctx.beginPath();
         ctx.arc(q.x, q.y, R * (0.5 + k * 0.08), 0, Math.PI * 2);
         ctx.fill();
       });
     }
-    ball(ctx, b.x, b.y, look);
+    ball(ctx, b.x, b.y);
   });
   fx.trail.length = g.balls.length;
 
@@ -980,9 +841,9 @@ export function drawDynamic(
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
     ctx.lineWidth = q.big ? 5 : 3;
-    ctx.strokeStyle = look === "lake" ? "#0a1f2b" : "#000";
+    ctx.strokeStyle = "#0a1f2b";
     ctx.strokeText(q.text, 0, 0);
-    ctx.fillStyle = q.color ?? (look === "lake" ? "#ffffff" : "#ffd23a");
+    ctx.fillStyle = q.color ?? "#ffffff";
     ctx.fillText(q.text, 0, 0);
     ctx.restore();
   }
@@ -995,9 +856,8 @@ export function drawTeach(
   now: number,
   flipNow: boolean,
   flipWord: string,
-  look: Look,
 ) {
-  const lime = look === "lake" ? "#c8f53b" : "#ffd23a";
+  const lime = "#c8f53b";
   const pulse = 0.5 + 0.5 * Math.sin(now / 160);
   ctx.save();
   // the path, dotted, fading towards the target

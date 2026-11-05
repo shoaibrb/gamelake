@@ -227,34 +227,8 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Visual clássico e Me ensina",
+      heading: "Me ensina",
       blocks: [
-        {
-          type: "p",
-          text: "Rochas Espaciais é a versão do GameLake para o clássico de fliperama de 1979 Asteroids. Ligue o **Visual clássico** embaixo do jogo para trocar o lago noturno por linhas brancas brilhantes numa tela preta, com o placar em estilo vetorial no canto, como num antigo monitor vetorial. As regras não mudam.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "O Visual clássico: rochas em contorno branco, uma nave triangular com uma pequena chama, dois tiros quadrados e um disco em contorno sobre fundo preto.",
-          caption:
-            "Visual clássico: o mesmo jogo desenhado com linhas vetoriais brilhantes.",
-        },
         {
           type: "p",
           text: "Ligue o **Me ensina** e o jogo fica um pouco mais lento enquanto o Hops treina você: ele marca com um anel a rocha que está para chegar, desenha uma linha pontilhada até o ponto onde o seu tiro vai encontrá-la e avisa quando você está voando rápido demais. Partidas com ajuda são treino, então não valem recorde. Para estratégia além das regras, leia as nossas [dicas para fazer mais pontos](/pt/guias/dicas-jogo-de-asteroides/).",

@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Modlar, Öğret ve Klasik görünüm",
+      heading: "Modlar ve Öğret",
       blocks: [
         {
           type: "ul",
@@ -212,7 +212,6 @@ const article: TranslatedArticle = {
             "**Günlük**, o gün her oyuncu için aynı parkurdur; böylece mesafeleri arkadaşlarınla karşılaştırabilirsin.",
             "**Yarış** seni başka bir oyuncuyla aynı anda aynı parkura koyar. Onun hayalet dinozoru yanında koşar ve en uzağa giden kazanır.",
             '**Öğret**\'te kaplumbağa Hops sıradaki engeli işaretler ve doğru anda nedenini de söyleyerek "zıpla" ya da "eğil" diye bağırır. Yardımlı koşular rekora sayılmaz.',
-            "**Klasik görünüm**, internetsiz tarayıcı oyunundaki gibi beyaz üstüne gri piksellere geçer; gece renkler ters döner.",
           ],
         },
         {

@@ -113,7 +113,7 @@ const article: Article = {
                 focus: ["1,1", "1,2", "1,3"],
               },
               alt: "Five closed squares above the numbers 1, 1, 2, 1, 1. The middle 1-2-1 is ringed.",
-              caption: "A 1-2-1 along a wall of pads.",
+              caption: "A 1-2-1 along a wall of closed squares.",
             },
             {
               diagram: {
@@ -166,7 +166,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "**Flagging** marks a square you're sure is a mine. On a computer that's usually a right-click; on GameLake you can also long-press a lily pad or switch the mode button to Flag. Flags are optional (you win by opening every safe square, not by flagging every mine), but they make the next step possible.",
+          text: "**Flagging** marks a square you're sure is a mine. On a computer that's usually a right-click; on GameLake you can also long-press a square or switch the mode button to Flag. Flags are optional (you win by opening every safe square, not by flagging every mine), but they make the next step possible.",
         },
         {
           type: "p",
@@ -237,7 +237,7 @@ const article: Article = {
     ],
     [
       "How do you flag in Minesweeper?",
-      "Right-click a square on a computer. On GameLake you can also long-press a lily pad, or switch the mode button to Flag and tap.",
+      "Right-click a square on a computer. On GameLake you can also long-press a square, or switch the mode button to Flag and tap.",
     ],
     [
       "What does 1-2-1 mean in Minesweeper?",

@@ -252,7 +252,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Empieza en Fácil: el tablero de 5×5 tiene nueve casillas más, así que puedes practicar la esquina y la cadena sin que te aplaste. Pasa a Medio cuando llegues a 2048 ahí. Cuando consigas 2048, puedes pulsar **Seguir** e ir a por 4096 con exactamente el mismo método. ¿Prefieres las fichas beis del original? Activa el **Aspecto clásico**.",
+          text: "Empieza en Fácil: el tablero de 5×5 tiene nueve casillas más, así que puedes practicar la esquina y la cadena sin que te aplaste. Pasa a Medio cuando llegues a 2048 ahí. Cuando consigas 2048, puedes pulsar **Seguir** e ir a por 4096 con exactamente el mismo método.",
         },
         {
           type: "p",

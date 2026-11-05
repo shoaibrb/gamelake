@@ -1,5 +1,5 @@
 /**
- * Space Rocks drawing: the night-lake look and the Classic vector look.
+ * Space Rocks drawing: the night-lake look.
  * Everything is drawn in world units (the canvas transform scales 1000 units to the canvas width).
  */
 import {
@@ -15,7 +15,6 @@ import {
 import { drawHopsTop } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
-export type Look = "lake" | "classic";
 
 /** Short-lived bits drawn over the game: rock chunks, sparks, rings and "+50" labels. */
 export type Bit = {
@@ -49,7 +48,6 @@ function fontFamily(): string {
   return displayFont;
 }
 const INK = "#14303A";
-const LINE = "#eef3ff";
 
 /* ---------------- rock shapes (client only, so Math.sin is fine here) ---------------- */
 
@@ -76,24 +74,12 @@ const ROCK_COL: Record<number, [string, string, string]> = {
 
 const spriteCache = new Map<string, HTMLCanvasElement>();
 
-function rockPath(
-  ctx: CanvasRenderingContext2D,
-  shape: number,
-  R: number,
-  smooth: boolean,
-) {
+function rockPath(ctx: CanvasRenderingContext2D, shape: number, R: number) {
   const pts = SHAPES[shape % SHAPES.length].map((f, i, a) => {
     const t = (i / a.length) * TAU;
-    // the vector look wants sharper, more jagged outlines than the lake's soft lumps
-    const k = smooth ? f : 0.58 + ((f - 0.78) / 0.3) * 0.5;
-    return [Math.cos(t) * R * k, Math.sin(t) * R * k];
+    return [Math.cos(t) * R * f, Math.sin(t) * R * f];
   });
   ctx.beginPath();
-  if (!smooth) {
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.closePath();
-    return;
-  }
   const mid = (i: number) => {
     const a = pts[i % pts.length];
     const b = pts[(i + 1) % pts.length];
@@ -129,15 +115,15 @@ function rockSprite(
   // darker copy below for depth, then the face, then a light cap
   g.save();
   g.translate(R * 0.06, R * 0.12);
-  rockPath(g, shape, R, true);
+  rockPath(g, shape, R);
   g.fillStyle = dark;
   g.fill();
   g.restore();
-  rockPath(g, shape, R, true);
+  rockPath(g, shape, R);
   g.fillStyle = face;
   g.fill();
   g.save();
-  rockPath(g, shape, R, true);
+  rockPath(g, shape, R);
   g.clip();
   g.fillStyle = light;
   g.globalAlpha = 0.55;
@@ -176,7 +162,7 @@ function rockSprite(
   }
   g.restore();
   g.globalAlpha = 0.35;
-  rockPath(g, shape, R, true);
+  rockPath(g, shape, R);
   g.lineWidth = Math.max(1.5, R * 0.06);
   g.strokeStyle = INK;
   g.stroke();
@@ -416,209 +402,10 @@ function drawSaucerLake(ctx: CanvasRenderingContext2D, s: Saucer, now: number) {
   });
 }
 
-/* ---------------- Classic vector pieces ---------------- */
-
-/** Stroke a path twice: a wide faint pass for the phosphor glow, then the thin bright line. */
-function glow(ctx: CanvasRenderingContext2D, path: () => void, w = 2) {
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(200, 220, 255, 0.22)";
-  ctx.lineWidth = w * 3.2;
-  path();
-  ctx.stroke();
-  ctx.strokeStyle = LINE;
-  ctx.lineWidth = w;
-  path();
-  ctx.stroke();
-}
-
-/** Vector digits on a 4 × 6 grid, drawn as strokes like an old vector monitor. */
-const DIGITS: Record<string, number[][][]> = {
-  "0": [
-    [
-      [0, 0],
-      [4, 0],
-      [4, 6],
-      [0, 6],
-      [0, 0],
-    ],
-  ],
-  "1": [
-    [
-      [2, 0],
-      [2, 6],
-    ],
-  ],
-  "2": [
-    [
-      [0, 0],
-      [4, 0],
-      [4, 3],
-      [0, 3],
-      [0, 6],
-      [4, 6],
-    ],
-  ],
-  "3": [
-    [
-      [0, 0],
-      [4, 0],
-      [4, 6],
-      [0, 6],
-    ],
-    [
-      [0, 3],
-      [4, 3],
-    ],
-  ],
-  "4": [
-    [
-      [0, 0],
-      [0, 3],
-      [4, 3],
-    ],
-    [
-      [4, 0],
-      [4, 6],
-    ],
-  ],
-  "5": [
-    [
-      [4, 0],
-      [0, 0],
-      [0, 3],
-      [4, 3],
-      [4, 6],
-      [0, 6],
-    ],
-  ],
-  "6": [
-    [
-      [0, 0],
-      [0, 6],
-      [4, 6],
-      [4, 3],
-      [0, 3],
-    ],
-  ],
-  "7": [
-    [
-      [0, 0],
-      [4, 0],
-      [4, 6],
-    ],
-  ],
-  "8": [
-    [
-      [0, 0],
-      [4, 0],
-      [4, 6],
-      [0, 6],
-      [0, 0],
-    ],
-    [
-      [0, 3],
-      [4, 3],
-    ],
-  ],
-  "9": [
-    [
-      [4, 3],
-      [0, 3],
-      [0, 0],
-      [4, 0],
-      [4, 6],
-    ],
-  ],
-};
-export function vectorText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  h: number,
-  align: "left" | "center" | "right" = "left",
-) {
-  const u = h / 6;
-  const w = text.length * 6 * u - 2 * u;
-  const ox = align === "left" ? x : align === "center" ? x - w / 2 : x - w;
-  glow(
-    ctx,
-    () => {
-      ctx.beginPath();
-      let cx = ox;
-      for (const ch of text) {
-        for (const line of DIGITS[ch] ?? [])
-          line.forEach(([a, b], i) =>
-            i
-              ? ctx.lineTo(cx + a * u, y + b * u)
-              : ctx.moveTo(cx + a * u, y + b * u),
-          );
-        cx += 6 * u;
-      }
-    },
-    Math.max(1.5, h / 9),
-  );
-}
-
-function classicShipPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  a: number,
-  s = 1,
-  flame = false,
-) {
-  const c = Math.cos(a);
-  const n = Math.sin(a);
-  const P = (px: number, py: number): [number, number] => [
-    x + (px * c - py * n) * s,
-    y + (px * n + py * c) * s,
-  ];
-  const pts = [P(19, 0), P(-13, -12), P(-8, -9), P(-8, 9), P(-13, 12)];
-  ctx.moveTo(...pts[0]);
-  ctx.lineTo(...pts[1]);
-  ctx.moveTo(...pts[2]);
-  ctx.lineTo(...pts[3]);
-  ctx.moveTo(...pts[4]);
-  ctx.lineTo(...pts[0]);
-  if (flame) {
-    ctx.moveTo(...P(-8, -5));
-    ctx.lineTo(...P(-8 - 10 - Math.random() * 8, 0));
-    ctx.lineTo(...P(-8, 5));
-  }
-}
-
-function classicSaucerPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  R: number,
-) {
-  const k = R / 24;
-  const P = (px: number, py: number): [number, number] => [
-    x + px * k,
-    y + py * k,
-  ];
-  ctx.moveTo(...P(-24, 2));
-  ctx.lineTo(...P(24, 2));
-  ctx.lineTo(...P(14, 10));
-  ctx.lineTo(...P(-14, 10));
-  ctx.lineTo(...P(-24, 2));
-  ctx.lineTo(...P(-12, -6));
-  ctx.lineTo(...P(12, -6));
-  ctx.lineTo(...P(24, 2));
-  ctx.moveTo(...P(-12, -6));
-  ctx.lineTo(...P(-6, -14));
-  ctx.lineTo(...P(6, -14));
-  ctx.lineTo(...P(12, -6));
-}
-
 /* ---------------- the frame ---------------- */
 
 export type Frame = {
   st: State;
-  look: Look;
   now: number;
   /** Canvas pixels per world unit (CSS px × device pixel ratio / 1000). */
   px: number;
@@ -627,8 +414,6 @@ export type Frame = {
   recoil: number;
   reduced: boolean;
   tip: Tip | null;
-  /** Classic look: the best score shown at the top. */
-  best: number;
   /** Big text in the middle ("Wave 3"), with its age in ms. */
   banner: { text: string; at: number } | null;
   /** Where the player is touching to aim (world units), for a small crosshair. */
@@ -636,13 +421,9 @@ export type Frame = {
 };
 
 export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
-  const { st, look, now } = f;
-  const classic = look === "classic";
+  const { st, now } = f;
   ctx.setTransform(f.px, 0, 0, f.px, 0, 0);
-  if (classic) {
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, WORLD, WORLD);
-  } else ctx.drawImage(sky(f.px), 0, 0, WORLD, WORLD);
+  ctx.drawImage(sky(f.px), 0, 0, WORLD, WORLD);
 
   if (f.shake > 0 && !f.reduced)
     ctx.translate(
@@ -650,28 +431,21 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
       (Math.random() - 0.5) * f.shake,
     );
 
-  if (!classic) {
-    // bright stars twinkle
-    for (let i = 0; i < STARS.length; i += 6) {
-      const s = STARS[i];
-      const a = f.reduced ? 0.8 : 0.45 + 0.45 * Math.sin(now / 700 + s.tw);
-      ctx.fillStyle = `rgba(255, 250, 225, ${a})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r * 0.9 + 0.6, 0, TAU);
-      ctx.fill();
-    }
+  // bright stars twinkle
+  for (let i = 0; i < STARS.length; i += 6) {
+    const s = STARS[i];
+    const a = f.reduced ? 0.8 : 0.45 + 0.45 * Math.sin(now / 700 + s.tw);
+    ctx.fillStyle = `rgba(255, 250, 225, ${a})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r * 0.9 + 0.6, 0, TAU);
+    ctx.fill();
   }
 
   // rocks
-  for (const r of st.rocks) drawRock(ctx, r, st.tick, f.px, classic);
+  for (const r of st.rocks) drawRock(ctx, r, st.tick, f.px);
 
   // shots
   for (const s of st.shots) {
-    if (classic) {
-      ctx.fillStyle = LINE;
-      ctx.fillRect(s.x - 3.5, s.y - 3.5, 7, 7);
-      continue;
-    }
     const col = s.foe ? "#FF7AA8" : "#C8F53B";
     ctx.strokeStyle = s.foe
       ? "rgba(255, 122, 168, 0.35)"
@@ -695,37 +469,17 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
   // saucer
   if (st.saucer) {
     const s = st.saucer;
-    if (classic)
-      glow(ctx, () => {
-        ctx.beginPath();
-        classicSaucerPath(ctx, s.x, s.y, SAUCER_R[s.small ? "small" : "big"]);
-      });
-    else drawSaucerLake(ctx, s, now);
+    drawSaucerLake(ctx, s, now);
   }
 
   // the ship
   const sh = st.ship;
   if (!sh.dead) {
-    if (classic) {
-      if (!(sh.inv > 0 && sh.inv % 16 < 6))
-        glow(ctx, () => {
-          ctx.beginPath();
-          around(sh.x, sh.y, 34, (x, y) =>
-            classicShipPath(
-              ctx,
-              x,
-              y,
-              (sh.a / 1024) * TAU,
-              1.4,
-              sh.thrust && Math.random() < 0.7,
-            ),
-          );
-        });
-    } else drawShipLake(ctx, sh, now, f.recoil);
+    drawShipLake(ctx, sh, now, f.recoil);
   }
 
   // Teach me: ring what to watch and dot the line to where the shot should go
-  if (f.tip && !sh.dead) drawTip(ctx, f.tip, sh, now, classic);
+  if (f.tip && !sh.dead) drawTip(ctx, f.tip, sh, now);
 
   // chunks, sparks, rings and points
   for (const b of f.bits) {
@@ -750,31 +504,19 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
       ctx.save();
       ctx.translate(b.x, b.y);
       ctx.rotate((b.rot ?? 0) + t * 4);
-      if (classic) {
-        ctx.strokeStyle = LINE;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(-b.size, 0);
-        ctx.lineTo(b.size, 0);
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = b.color;
-        ctx.beginPath();
-        ctx.moveTo(-b.size, -b.size * 0.6);
-        ctx.lineTo(b.size * 0.9, -b.size * 0.4);
-        ctx.lineTo(b.size * 0.3, b.size * 0.8);
-        ctx.closePath();
-        ctx.fill();
-      }
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.moveTo(-b.size, -b.size * 0.6);
+      ctx.lineTo(b.size * 0.9, -b.size * 0.4);
+      ctx.lineTo(b.size * 0.3, b.size * 0.8);
+      ctx.closePath();
+      ctx.fill();
       ctx.restore();
     } else {
-      ctx.fillStyle = classic ? LINE : b.color;
-      if (classic) ctx.fillRect(b.x - 1.5, b.y - 1.5, 3, 3);
-      else {
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.size * (1 - t * 0.5), 0, TAU);
-        ctx.fill();
-      }
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.size * (1 - t * 0.5), 0, TAU);
+      ctx.fill();
     }
   }
   ctx.globalAlpha = 1;
@@ -782,9 +524,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
 
   // the aim marker under the player's finger
   if (f.aimAt && !sh.dead) {
-    ctx.strokeStyle = classic
-      ? "rgba(238, 243, 255, 0.6)"
-      : "rgba(200, 245, 59, 0.8)";
+    ctx.strokeStyle = "rgba(200, 245, 59, 0.8)";
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(f.aimAt.x, f.aimAt.y, 22, 0, TAU);
@@ -799,28 +539,6 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
     ctx.stroke();
   }
 
-  // Classic look: the score, the ships left and the best score, in vector digits
-  if (classic) {
-    vectorText(ctx, String(st.score).padStart(2, "0"), 40, 34, 46);
-    for (let i = 0; i < Math.min(st.lives - (sh.dead ? 0 : 1), 8); i++)
-      glow(
-        ctx,
-        () => {
-          ctx.beginPath();
-          classicShipPath(ctx, 52 + i * 30, 112, -Math.PI / 2, 0.8);
-        },
-        1.6,
-      );
-    vectorText(
-      ctx,
-      String(f.best).padStart(2, "0"),
-      WORLD / 2,
-      38,
-      26,
-      "center",
-    );
-  }
-
   // the wave banner
   if (f.banner) {
     const age = now - f.banner.at;
@@ -833,18 +551,12 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
       ctx.scale(pop, pop);
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      if (classic) {
-        ctx.font = "400 64px ui-monospace, 'Courier New', monospace";
-        ctx.fillStyle = LINE;
-        ctx.fillText(f.banner.text.toUpperCase(), 0, 0);
-      } else {
-        ctx.font = `800 84px ${fontFamily()}`;
-        ctx.lineWidth = 12;
-        ctx.strokeStyle = "rgba(6, 21, 30, 0.55)";
-        ctx.strokeText(f.banner.text, 0, 0);
-        ctx.fillStyle = "#C8F53B";
-        ctx.fillText(f.banner.text, 0, 0);
-      }
+      ctx.font = `800 84px ${fontFamily()}`;
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = "rgba(6, 21, 30, 0.55)";
+      ctx.strokeText(f.banner.text, 0, 0);
+      ctx.fillStyle = "#C8F53B";
+      ctx.fillText(f.banner.text, 0, 0);
       ctx.restore();
     }
   }
@@ -855,23 +567,9 @@ function drawRock(
   r: Rock,
   tick: number,
   px: number,
-  classic: boolean,
 ) {
   const R = ROCK_R[r.size];
   const rot = r.id * 0.7 + tick * spinOf(r.id);
-  if (classic) {
-    glow(ctx, () => {
-      ctx.beginPath();
-      around(r.x, r.y, R, (x, y) => {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rot * 0.3);
-        rockPath(ctx, r.shape, R, false);
-        ctx.restore();
-      });
-    });
-    return;
-  }
   const sp = rockSprite(r.shape, r.size, px);
   const span = R * 2.6;
   around(r.x, r.y, R * 1.3, (x, y) => {
@@ -888,14 +586,13 @@ function drawTip(
   tip: Tip,
   sh: Ship,
   now: number,
-  classic: boolean,
 ) {
-  const lime = classic ? "rgba(238, 243, 255, 0.9)" : "#C8F53B";
+  const lime = "#C8F53B";
   const pulse = 0.5 + 0.5 * Math.sin(now / 160);
   ctx.save();
   if (tip.target) {
     ctx.strokeStyle =
-      tip.kind === "threat" ? (classic ? LINE : "#FF6B2C") : lime;
+      tip.kind === "threat" ? "#FF6B2C" : lime;
     ctx.lineWidth = 4;
     ctx.setLineDash([14, 10]);
     ctx.beginPath();

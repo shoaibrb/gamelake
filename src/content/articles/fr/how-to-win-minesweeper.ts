@@ -114,7 +114,7 @@ const article: TranslatedArticle = {
                 focus: ["1,1", "1,2", "1,3"],
               },
               alt: "Cinq cases fermées au-dessus des chiffres 1, 1, 2, 1, 1. Le 1-2-1 du milieu est entouré.",
-              caption: "Un 1-2-1 le long d'un mur de nénuphars.",
+              caption: "Un 1-2-1 le long d'un mur de cases fermées.",
             },
             {
               diagram: {
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Poser un drapeau** marque une case dont vous êtes sûr qu'elle cache une mine. Sur ordinateur, c'est en général un clic droit ; sur GameLake, vous pouvez aussi faire un appui long sur un nénuphar ou passer le bouton de mode sur Drapeau. Les drapeaux sont facultatifs (on gagne en ouvrant toutes les cases sûres, pas en marquant toutes les mines), mais ils rendent possible l'étape suivante.",
+          text: "**Poser un drapeau** marque une case dont vous êtes sûr qu'elle cache une mine. Sur ordinateur, c'est en général un clic droit ; sur GameLake, vous pouvez aussi faire un appui long sur une case ou passer le bouton de mode sur Drapeau. Les drapeaux sont facultatifs (on gagne en ouvrant toutes les cases sûres, pas en marquant toutes les mines), mais ils rendent possible l'étape suivante.",
         },
         {
           type: "p",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment poser un drapeau au démineur ?",
-      "Clic droit sur une case sur ordinateur. Sur GameLake, vous pouvez aussi faire un appui long sur un nénuphar, ou passer le bouton de mode sur Drapeau puis toucher la case.",
+      "Clic droit sur une case sur ordinateur. Sur GameLake, vous pouvez aussi faire un appui long sur une case, ou passer le bouton de mode sur Drapeau puis toucher la case.",
     ],
     [
       "Que signifie 1-2-1 au démineur ?",

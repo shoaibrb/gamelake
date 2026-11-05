@@ -21,7 +21,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -164,7 +163,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [classic, toggleClassic] = useClassic("whackamole");
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -181,7 +179,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     mallet: null as Mallet,
     hover: null as { x: number; y: number } | null,
     shake: 0,
-    classic: false,
     reduced: false,
     touch: false,
     best: 0,
@@ -408,9 +405,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    g.current.classic = classic;
-  }, [classic]);
 
   /* ---------- game flow ---------- */
 
@@ -506,7 +500,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
     );
     if (won) {
       setTimeout(() => sfx.win(), 450);
-      if (!gg.classic && !gg.reduced) particles.current?.fireworks();
+      if (!gg.reduced) particles.current?.fireworks();
     }
     gg.tip = null;
     setTimeout(
@@ -571,7 +565,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
   const react = (st: State) => {
     const gg = g.current;
     const holes = layout(st.level);
-    const lake = !gg.classic;
     for (const ev of st.ev) {
       const at = strikePoint(holes[ev.hole]);
       if (ev.k === "escape") {
@@ -600,10 +593,8 @@ export function WhackAMole({ locale }: { locale: Locale }) {
         gg.shake = Math.max(gg.shake, 8);
         haptic(18);
         gg.bits.push(textBit(at.x, at.y - 70, `+${ev.pts}`, "#FFD23F", 74, 60));
-        if (lake) {
-          const p = toStage(at.x, at.y);
-          particles.current?.ripple(p.x, p.y, 80, "#FFD23F");
-        }
+        const p = toStage(at.x, at.y);
+        particles.current?.ripple(p.x, p.y, 80, "#FFD23F");
         if (!gg.teach) say("happy", pick(t.hop.gold));
       } else {
         moleSfx.bonk(ev.mult);
@@ -731,7 +722,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       drawFrame(ctx, {
         st,
         gt: gg.gt,
-        look: gg.classic ? "classic" : "lake",
         now,
         px: (W * dpr) / WORLD,
         bits: gg.bits,
@@ -954,7 +944,6 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       lesson={teachOn && !race ? lesson : null}
       teach={!race ? { onClick: toggleTeach, on: teachOn } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#2a0a08" }}
       overlay={
         race && !raceEnd ? (
           table.phase !== "live" ? (
@@ -976,7 +965,7 @@ export function WhackAMole({ locale }: { locale: Locale }) {
       }
     >
       <div
-        className={`${s.field} ${classic ? s.classic : ""} ${touch ? "" : s.mallet}`}
+        className={`${s.field} ${touch ? "" : s.mallet}`}
         style={hideField ? { filter: "blur(8px)" } : undefined}
         onPointerDown={onDown}
         onPointerMove={onMove}

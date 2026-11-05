@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, rankOf, type Card } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -156,8 +156,6 @@ export function Golf({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("golf");
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -176,9 +174,8 @@ export function Golf({ locale }: { locale: Locale }) {
       setEnd(null);
       setHintCards([]);
       setLesson(null);
-      cascade.current?.clear();
     },
-    [cascade],
+    [],
   );
 
   const begin = useCallback(
@@ -363,9 +360,6 @@ export function Golf({ locale }: { locale: Locale }) {
       if (cleared) {
         say("win", t.hop.cleared);
         celebrate({
-          classic: classicLive.current,
-          cascade: cascade.current,
-          table: () => ({ board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null, ...table.current }),
           cheer: () => {
             sfx.win();
             haptic([20, 40, 20, 40, 60]);
@@ -382,7 +376,7 @@ export function Golf({ locale }: { locale: Locale }) {
         setTimeout(show, last ? 0 : 400);
       }
     },
-    [round, finishRound, say, t, cascade, classicLive],
+    [round, finishRound, say, t],
   );
 
   const nextHole = useCallback(() => {
@@ -550,7 +544,7 @@ export function Golf({ locale }: { locale: Locale }) {
         slotLabel: "",
       },
       {
-        // the pile: every played card ends here, and the Classic look's win cascade launches from it
+        // the pile: every played card ends here
         key: "done",
         x: wasteX,
         y: rowY,
@@ -563,7 +557,6 @@ export function Golf({ locale }: { locale: Locale }) {
   }, [state, geo, stockX, wasteX]);
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   // on Easy the cards that fit glow
@@ -638,7 +631,6 @@ export function Golf({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round(((TABLE - tableLeft(state)) / TABLE) * 100)}
       end={end}
       lesson={lesson}
@@ -655,7 +647,6 @@ export function Golf({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <div className={s.table} style={{ width: geo.width, height: geo.height } as CSSProperties}>
@@ -675,7 +666,7 @@ export function Golf({ locale }: { locale: Locale }) {
               canDrop={canDrop}
               marks={marks}
               hint={hintCards}
-              classic={classic}
+             
               ariaLabel={t.help}
             />
             <span className={s.badge} style={{ left: stockX + geo.cw - 14, top: geo.rowY - 9 }} title={t.deck} aria-label={`${t.deck}: ${state.stock.length}`}>
@@ -731,7 +722,6 @@ export function Golf({ locale }: { locale: Locale }) {
         )}
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

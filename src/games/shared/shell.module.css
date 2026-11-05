@@ -271,51 +271,6 @@
     font-size: 13px;
   }
 }
-/* Stage in a game's classic look: plain backdrop, plain frame */
-.stageClassic {
-  border-color: rgba(0, 0, 0, 0.35);
-}
-/* "Classic look" switch */
-.classicBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border: 0;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--ink);
-  font: 700 13px var(--font-sans);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.classicKnob {
-  position: relative;
-  width: 30px;
-  height: 18px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.18);
-  transition: background 0.2s;
-}
-.classicKnob::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s;
-}
-.classicOn .classicKnob {
-  background: var(--splash);
-}
-.classicOn .classicKnob::after {
-  transform: translateX(12px);
-  background: #0a1f2b;
-}
-
 /* Achievement unlocked during this round (end card) */
 .achBadge {
   padding: 4px 10px;
@@ -586,10 +541,6 @@ a.endSponsor:focus-visible {
   z-index: 951;
   display: flex;
   gap: 6px;
-}
-:global(html.gl-full) .root > :last-child > div:last-child > button[aria-pressed]:not([aria-label]) {
-  /* the Classic look switch stays on the page view; full screen keeps just sound and music */
-  display: none;
 }
 :global(html.gl-full) .root > :last-child > div:last-child button {
   width: 36px;

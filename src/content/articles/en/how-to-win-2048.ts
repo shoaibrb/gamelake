@@ -251,7 +251,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Start on Easy: the 5×5 board has nine more squares, so you can practise the corner and the chain without being crushed. Move to Medium once you reach 2048 there. When you make 2048 you can press **Keep going** and push on for 4096 with exactly the same method. Prefer the beige tiles of the original? Turn on **Classic look**.",
+          text: "Start on Easy: the 5×5 board has nine more squares, so you can practise the corner and the chain without being crushed. Move to Medium once you reach 2048 there. When you make 2048 you can press **Keep going** and push on for 4096 with exactly the same method.",
         },
         {
           type: "p",

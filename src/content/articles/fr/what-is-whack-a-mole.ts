@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Facile a 6 trous et des taupes lentes, Moyen et Difficile en ont 9. Un interrupteur Look classique transforme la prairie en borne d'arcade rouge aux chiffres lumineux, un clin d'œil aux machines des débuts. Il y a une manche **Quotidien** qui donne à tout le monde les mêmes taupes, et un mode **Course** où deux joueurs ont la même manche en même temps et voient le score de l'autre. Pour marquer plus, lisez nos [astuces de tape-taupe](/fr/guides/astuces-tape-taupe/), ou [jouez au Tape-taupe](/fr/jeux/tape-taupe/) tout de suite.",
+          text: "Facile a 6 trous et des taupes lentes, Moyen et Difficile en ont 9. Il y a une manche **Quotidien** qui donne à tout le monde les mêmes taupes, et un mode **Course** où deux joueurs ont la même manche en même temps et voient le score de l'autre. Pour marquer plus, lisez nos [astuces de tape-taupe](/fr/guides/astuces-tape-taupe/), ou [jouez au Tape-taupe](/fr/jeux/tape-taupe/) tout de suite.",
         },
       ],
     },

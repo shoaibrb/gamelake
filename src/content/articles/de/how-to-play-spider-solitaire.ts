@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Auf GameLake tippst du eine Karte an, damit sie an die beste Stelle wandert (zuerst auf eine Karte derselben Farbe), oder ziehst sie. Bei **Zeig's mir** markiert Hops einen guten Zug und sagt, warum, zum Beispiel weil er eine verdeckte Karte umdreht oder eine Spalte leert. Mit dem klassischen Look bekommst du außerdem einen grünen Filztisch. Kennst du die Regeln, lies die [Spider Solitär Strategie](/de/ratgeber/spider-solitaer-strategie/), um öfter zu gewinnen.",
+          text: "Auf GameLake tippst du eine Karte an, damit sie an die beste Stelle wandert (zuerst auf eine Karte derselben Farbe), oder ziehst sie. Bei **Zeig's mir** markiert Hops einen guten Zug und sagt, warum, zum Beispiel weil er eine verdeckte Karte umdreht oder eine Spalte leert. Kennst du die Regeln, lies die [Spider Solitär Strategie](/de/ratgeber/spider-solitaer-strategie/), um öfter zu gewinnen.",
         },
       ],
     },

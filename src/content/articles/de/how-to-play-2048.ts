@@ -187,7 +187,6 @@ const article: TranslatedArticle = {
             "**Steuerung:** Auf Handy oder Tablet wischen; am Computer die Pfeiltasten oder W, A, S, D.",
             "**Täglich:** Alle bekommen dieselben neuen Kacheln an denselben Stellen, die Tageswertung ist also ein faires Rennen. Sie wechselt um Mitternacht.",
             "**Weiterspielen:** Hast du 2048 gebaut, mach weiter bis 4096 oder fang ein neues Spiel an.",
-            "**Klassischer Look:** wechselt zu den beigen Kacheln des ursprünglichen Webspiels.",
           ],
         },
       ],

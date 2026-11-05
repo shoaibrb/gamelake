@@ -369,9 +369,6 @@ export function SeaBattle({ d, alt }: { d: SeaBattleDiagram; alt: string }) {
 
 /* ---------------- Snake ---------------- */
 
-const LCD = "#b4c48c";
-const LCD_INK = "#2b3326";
-
 function SnakeFood({
   x,
   y,
@@ -445,7 +442,6 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
     const [x, y] = rc(k);
     return { x: pad + x * S + S / 2, y: pad + y * S + S / 2 };
   };
-  const classic = !!d.classic;
   // split the body where it wraps around an edge
   const runs: { x: number; y: number }[][] = [];
   d.body.forEach((k, i) => {
@@ -471,21 +467,10 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
       <rect
         width={W}
         height={H}
-        rx={classic ? 6 : 16}
-        fill={classic ? LCD : "#2a9cab"}
+        rx={16}
+        fill={"#2a9cab"}
       />
-      {classic
-        ? Array.from({ length: d.cols * d.rows }, (_, i) => (
-            <rect
-              key={i}
-              x={pad + (i % d.cols) * S + 2}
-              y={pad + Math.floor(i / d.cols) * S + 2}
-              width={S - 4}
-              height={S - 4}
-              fill="rgba(43,51,38,0.06)"
-            />
-          ))
-        : Array.from({ length: d.cols + d.rows - 2 }, (_, i) =>
+      {Array.from({ length: d.cols + d.rows - 2 }, (_, i) =>
             i < d.cols - 1 ? (
               <line
                 key={i}
@@ -512,7 +497,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
           y={2.5}
           width={W - 5}
           height={H - 5}
-          rx={classic ? 4 : 14}
+          rx={14}
           fill="none"
           stroke={C.orange}
           strokeWidth={5}
@@ -520,47 +505,6 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
       )}
       {(d.food ?? []).map((f) => {
         const p = cell(f.at);
-        if (classic) {
-          const s = S / 4;
-          const dots =
-            f.kind === "apple"
-              ? [
-                  [1, 0],
-                  [0, 1],
-                  [1, 1],
-                  [2, 1],
-                  [1, 2],
-                ]
-              : f.kind === "berry"
-                ? [
-                    [1, 0],
-                    [0, 1],
-                    [2, 1],
-                    [1, 2],
-                  ]
-                : [
-                    [0, 0],
-                    [2, 0],
-                    [0, 1],
-                    [1, 1],
-                    [2, 1],
-                    [0, 2],
-                    [2, 2],
-                  ];
-          return (
-            <g key={f.at} fill={LCD_INK}>
-              {dots.map(([a, b]) => (
-                <rect
-                  key={`${a}${b}`}
-                  x={p.x - 1.5 * s + a * s + 0.5}
-                  y={p.y - 1.5 * s + b * s + 0.5}
-                  width={s - 1}
-                  height={s - 1}
-                />
-              ))}
-            </g>
-          );
-        }
         return (
           <g key={f.at}>
             <circle
@@ -574,21 +518,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
           </g>
         );
       })}
-      {classic
-        ? d.body.map((k) => {
-            const p = cell(k);
-            return (
-              <rect
-                key={k}
-                x={p.x - S / 2 + 2}
-                y={p.y - S / 2 + 2}
-                width={S - 4}
-                height={S - 4}
-                fill={LCD_INK}
-              />
-            );
-          })
-        : runs.map((run, i) =>
+      {runs.map((run, i) =>
             run.length === 1 ? (
               <circle
                 key={i}
@@ -626,7 +556,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
             .map((p) => `${p.x},${p.y}`)
             .join(" ")}
           fill="none"
-          stroke={classic ? LCD_INK : C.lime}
+          stroke={C.lime}
           strokeWidth={4}
           strokeDasharray="2 9"
           strokeLinecap="round"
@@ -634,15 +564,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
         />
       )}
       {hp &&
-        (classic ? (
-          <rect
-            x={hp.x + dir.x * S * 0.18 + dir.y * S * 0.16 - 3}
-            y={hp.y + dir.y * S * 0.18 - dir.x * S * 0.16 - 3}
-            width={6}
-            height={6}
-            fill={LCD}
-          />
-        ) : (
+        (
           <g>
             <circle
               cx={hp.x}
@@ -668,7 +590,7 @@ export function Snake({ d, alt }: { d: SnakeDiagram; alt: string }) {
               );
             })}
           </g>
-        ))}
+        )}
       {(d.danger ?? []).map((k) => {
         const p = cell(k);
         return (

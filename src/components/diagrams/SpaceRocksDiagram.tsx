@@ -15,7 +15,6 @@ const ROCK: Record<number, [string, string, string]> = {
   2: ["#B49A86", "#7F6656", "#D8C2AF"],
   1: ["#E2B866", "#A97F2C", "#F7DA98"],
 };
-const LINE = "#eef3ff";
 
 /** A lumpy outline, the same every render for the same rock. */
 function rockPath(
@@ -52,27 +51,12 @@ function Ship({
   at,
   heading,
   thrust,
-  classic,
 }: {
   at: Pt;
   heading: number;
   thrust?: boolean;
-  classic: boolean;
 }) {
   const R = SHIP_R * 1.45;
-  if (classic)
-    return (
-      <g
-        transform={`translate(${at[0]} ${at[1]}) rotate(${heading}) scale(1.4)`}
-        fill="none"
-        stroke={LINE}
-        strokeWidth={2.4}
-        strokeLinecap="round"
-      >
-        <path d="M19 0 L-13 -12 M-8 -9 L-8 9 M-13 12 L19 0" />
-        {thrust && <path d="M-8 -5 L-22 0 L-8 5" />}
-      </g>
-    );
   return (
     <g transform={`translate(${at[0]} ${at[1]}) rotate(${heading})`}>
       {thrust && (
@@ -109,7 +93,6 @@ function Ship({
 
 export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
   const [wx, wy, ww, wh] = d.window ?? [0, 0, WORLD, WORLD];
-  const classic = !!d.classic;
   const stars = Array.from({ length: 60 }, (_, i) => {
     const x = (i * 379 + 47) % WORLD;
     const y = (i * 613 + 211) % WORLD;
@@ -134,10 +117,9 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
         width={ww}
         height={wh}
         rx={Math.min(ww, wh) * 0.04}
-        fill={classic ? "#000" : "url(#sr-sky)"}
+        fill={"url(#sr-sky)"}
       />
-      {!classic &&
-        stars
+      {stars
           .filter(
             (s) => s.x >= wx && s.x <= wx + ww && s.y >= wy && s.y <= wy + wh,
           )
@@ -159,7 +141,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           height={wh - 12}
           rx={Math.min(ww, wh) * 0.035}
           fill="none"
-          stroke={classic ? LINE : C.ripple}
+          stroke={C.ripple}
           strokeWidth={5}
           strokeDasharray="22 16"
           opacity={0.7}
@@ -172,7 +154,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           y1={a[1]}
           x2={b[0]}
           y2={b[1]}
-          stroke={classic ? LINE : C.lime}
+          stroke={C.lime}
           strokeWidth={6}
           strokeDasharray="10 14"
           strokeLinecap="round"
@@ -183,15 +165,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
         const [face, dark, light] = ROCK[r.size];
         return (
           <g key={i}>
-            {classic ? (
-              <path
-                d={rockPath(r.at[0], r.at[1], R, i + r.size, false)}
-                fill="none"
-                stroke={LINE}
-                strokeWidth={3}
-                strokeLinejoin="round"
-              />
-            ) : (
+            {(
               <>
                 <path
                   d={rockPath(
@@ -241,7 +215,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
                 y1={r.at[1]}
                 x2={r.at[0] + r.v[0]}
                 y2={r.at[1] + r.v[1]}
-                color={classic ? LINE : C.cream}
+                color={C.cream}
                 width={7}
               />
             )}
@@ -252,7 +226,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
                 textAnchor="middle"
                 fontSize={40}
                 fontWeight={800}
-                fill={classic ? LINE : C.text}
+                fill={C.text}
               >
                 {r.label}
               </text>
@@ -264,16 +238,6 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
         (() => {
           const [x, y] = d.saucer.at;
           const R = SAUCER_R[d.saucer.small ? "small" : "big"];
-          if (classic)
-            return (
-              <path
-                transform={`translate(${x} ${y}) scale(${R / 24})`}
-                d="M-24 2 L24 2 L14 10 L-14 10 Z M-24 2 L-12 -6 L12 -6 L24 2 M-12 -6 L-6 -14 L6 -14 L12 -6"
-                fill="none"
-                stroke={LINE}
-                strokeWidth={2.4}
-              />
-            );
           return (
             <g transform={`translate(${x} ${y})`}>
               <path
@@ -304,9 +268,7 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           );
         })()}
       {(d.shots ?? []).map(([x, y], i) =>
-        classic ? (
-          <rect key={i} x={x - 4} y={y - 4} width={8} height={8} fill={LINE} />
-        ) : (
+        (
           <circle key={i} cx={x} cy={y} r={9} fill={C.lime} />
         ),
       )}
@@ -315,7 +277,6 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           at={d.ship.at}
           heading={d.ship.heading}
           thrust={d.ship.thrust}
-          classic={classic}
         />
       )}
       {(d.arrows ?? []).map((a, i) => (
@@ -326,14 +287,11 @@ export function SpaceRocks({ d, alt }: { d: SpaceRocksDiagram; alt: string }) {
           x2={a.to[0]}
           y2={a.to[1]}
           color={
-            classic
-              ? LINE
-              : a.color === "orange"
+            a.color === "orange"
                 ? C.orange
                 : a.color === "cream"
                   ? C.cream
-                  : C.lime
-          }
+                  : C.lime}
           width={8}
         />
       ))}

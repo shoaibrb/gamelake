@@ -252,7 +252,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Fang auf Leicht an: Das 5×5-Feld hat neun Felder mehr, so übst du Ecke und Kette, ohne erdrückt zu werden. Wechsle zu Mittel, sobald du dort 2048 schaffst. Hast du 2048 gebaut, kannst du auf **Weiterspielen** tippen und mit genau derselben Methode auf 4096 zusteuern. Dir gefallen die beigen Kacheln des Originals besser? Schalte den **klassischen Look** ein.",
+          text: "Fang auf Leicht an: Das 5×5-Feld hat neun Felder mehr, so übst du Ecke und Kette, ohne erdrückt zu werden. Wechsle zu Mittel, sobald du dort 2048 schaffst. Hast du 2048 gebaut, kannst du auf **Weiterspielen** tippen und mit genau derselben Methode auf 4096 zusteuern.",
         },
         {
           type: "p",

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, type Card } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -171,8 +171,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("pyramid");
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -197,10 +195,9 @@ export function Pyramid({ locale }: { locale: Locale }) {
       setEnd(null);
       setHintCards([]);
       setLesson(null);
-      cascade.current?.clear();
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t, say, cascade],
+    [c, t, say],
   );
 
   useEffect(() => {
@@ -261,9 +258,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
       setProfile({ ...p });
       say("win", t.hop.nice[0]);
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: () => ({ board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null, ...table.current }),
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -288,7 +282,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
           }),
       });
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
+    [elapsed, mode, profile, say, t, c, locale, begin],
   );
 
   const undo = useCallback(() => {
@@ -561,7 +555,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
         slotLabel: "",
       },
       {
-        // the cleared cards; Classic look's win cascade launches from here
+        // the cleared cards
         key: "done",
         x: col(6),
         y: rowY,
@@ -574,7 +568,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
   }, [state, geo, t.turnOver, t.deck]);
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   // covered cards dim; the picked card lifts; on Easy its partners glow
@@ -624,7 +617,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round((total / SIZE) * 100)}
       end={end}
       lesson={lesson}
@@ -641,7 +633,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <div className={s.table} style={{ width: geo.width, height: geo.height } as CSSProperties}>
@@ -661,7 +652,7 @@ export function Pyramid({ locale }: { locale: Locale }) {
               canDrop={canDrop}
               marks={marks}
               hint={hintCards}
-              classic={classic}
+             
               ariaLabel={t.help}
             />
             <span
@@ -679,7 +670,6 @@ export function Pyramid({ locale }: { locale: Locale }) {
         </span>
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

@@ -112,21 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O tênis de mesa também virou um dos primeiríssimos videogames: os primeiros consoles caseiros e fliperamas dos anos 1970 o transformaram em duas raquetes e uma bola quadrada numa tela preta. Esse visual retrô continua vivo no **Visual clássico** do jogo do GameLake.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "Uma tela preta com uma raquete branca retangular em cima e outra embaixo, uma rede branca tracejada no meio e uma bola branca quadrada.",
-          caption:
-            "O jogo do GameLake no Visual clássico, o estilo dos primeiros videogames de tênis de mesa.",
+          text: "O tênis de mesa também virou um dos primeiríssimos videogames: os primeiros consoles caseiros e fliperamas dos anos 1970 o transformaram em duas raquetes e uma bola quadrada numa tela preta.",
         },
       ],
     },

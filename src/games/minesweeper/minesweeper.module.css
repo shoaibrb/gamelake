@@ -153,7 +153,7 @@
   margin: 0;
   background: transparent;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: 9px;
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   touch-action: manipulation;
@@ -163,113 +163,106 @@
   outline-offset: 1px;
 }
 
-/* Lily pad: shared SVG symbols, no filters (keeps phones smooth) */
-.pad {
+/* Still water: closed squares are smooth teal stones, opened ones are the dark lake bed.
+   Nothing here relies on an animation to end up visible, so Reduce Motion shows the same board. */
+.tile[data-state="pad"],
+.tile[data-state="flag"] {
+  background: linear-gradient(180deg, #2aa59d 0%, #1d8a84 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(6, 60, 58, 0.35),
+    0 3px 0 #0f5f5b;
+  transition: transform 0.12s ease-out, filter 0.12s ease-out;
+}
+/* a soft highlight in the top-left corner, like light on wet stone */
+.tile[data-state="pad"]::before,
+.tile[data-state="flag"]::before {
+  content: "";
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  display: block;
-  overflow: visible;
-  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.tile:hover .pad {
-  transform: translateY(-2px) scale(1.05);
-}
-.tile:active .pad {
-  transform: translateY(2px) scale(0.92);
-}
-/* When dug, the pad tips and sinks into the water, revealing the sand */
-.padGone {
-  pointer-events: none;
-  z-index: 3;
-  animation: padgone 0.42s cubic-bezier(0.55, 0, 0.75, 0.3) forwards;
-  animation-delay: var(--delay);
-}
-
-/* A lotus on some pads, for life */
-.lotus {
-  position: absolute;
-  right: 0;
-  top: -4%;
-  width: 46%;
-  z-index: 1;
+  left: 14%;
+  top: 12%;
+  width: 34%;
+  height: 16%;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.32);
   pointer-events: none;
 }
+@media (hover: hover) {
+  .tile[data-state="pad"]:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+}
+.tile[data-state="pad"]:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 1px 0 #0e5b57;
+}
 
-/* Flag planted in a pad */
+/* Flag: a small orange marker buoy on the square */
 .flag {
   position: absolute;
-  inset: -2% 8% 12% 14%;
+  inset: 16%;
   z-index: 2;
-  animation: plant 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform-origin: 30% 92%;
+  animation: plant 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .flag svg {
   display: block;
-  overflow: visible;
+}
+/* after a loss, a buoy that was on a safe square gets a cross */
+.wrongFlag {
+  position: absolute;
+  inset: 18%;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, transparent 44%, #ff7aa8 44%, #ff7aa8 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, #ff7aa8 44%, #ff7aa8 56%, transparent 56%);
 }
 
-/* Opened: clear shallow water over the lake bed; numbers sit on glowing stones */
+/* Opened: the calm, dark lake bed */
 .tile[data-state="open"],
 .tile[data-state="mine"],
 .tile[data-state="boom"] {
   cursor: default;
-  border-radius: 8px;
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.22), transparent 45%),
-    linear-gradient(160deg, rgba(120, 225, 230, 0.32), rgba(20, 110, 130, 0.38));
-  box-shadow:
-    inset 0 2px 6px rgba(4, 32, 43, 0.45),
-    inset 0 -1px 0 rgba(200, 255, 250, 0.35);
-  animation: sink 0.36s cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
-  animation-delay: calc(var(--delay) + 60ms);
+  background: #113a48;
+  box-shadow: inset 0 0 0 1px #184b5c;
+  animation: sink 0.22s ease-out both;
+  animation-delay: var(--delay);
 }
 .tile[data-state="open"][data-alt] {
-  background:
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.18), transparent 45%),
-    linear-gradient(160deg, rgba(100, 210, 220, 0.28), rgba(14, 95, 115, 0.42));
+  background: #0f3542;
 }
 .tile[data-state="boom"] {
-  background: radial-gradient(circle at 50% 50%, #fff0c2 0%, #ff8a57 50%, #d93d12 100%);
-  box-shadow: 0 0 0 3px rgba(255, 138, 87, 0.55), 0 0 18px rgba(255, 138, 87, 0.6);
-  animation: boomflash 0.6s ease-out both;
+  background: radial-gradient(circle at 50% 50%, #ffb38f 0%, #ff6b4a 60%, #c93a1c 100%);
+  box-shadow: 0 0 0 2px rgba(255, 138, 87, 0.6), 0 0 16px rgba(255, 138, 87, 0.55);
+  animation: boomflash 0.5s ease-out both;
   z-index: 2;
 }
 .tile[data-state="mine"] {
-  background:
-    radial-gradient(circle at 50% 55%, rgba(255, 140, 60, 0.35), transparent 70%),
-    linear-gradient(160deg, rgba(120, 225, 230, 0.3), rgba(20, 110, 130, 0.4));
-  animation: sink 0.34s both;
+  background: radial-gradient(circle at 50% 55%, rgba(255, 140, 60, 0.22), transparent 70%), #113a48;
   animation-delay: var(--mine-delay);
 }
 
-/* The number: a round golden stone glowing under the water */
+/* The number: bright, plain digits, one calm colour each */
 .num {
   position: absolute;
-  inset: 12%;
+  inset: 0;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 28%, #fff4c2 0%, #f7c75a 38%, #c98a1c 78%, #8f5a0c 100%);
-  box-shadow:
-    0 0 10px rgba(255, 200, 90, 0.55),
-    inset 0 -3px 4px rgba(90, 50, 0, 0.35);
-  font: 800 clamp(13px, 3.6vw, 24px) / 1 var(--font-display);
+  font: 800 clamp(14px, 4vw, 24px) / 1 var(--font-display);
   letter-spacing: -0.02em;
-  text-shadow: 0 1px 0 rgba(255, 245, 210, 0.8);
-  animation: numpop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  animation-delay: calc(var(--delay) + 160ms);
+  font-variant-numeric: tabular-nums;
 }
-.tile[data-n="1"] .num { color: #0a5f7a; }
-.tile[data-n="2"] .num { color: #236b0c; }
-.tile[data-n="3"] .num { color: #a8300a; }
-.tile[data-n="4"] .num { color: #4a2f9e; }
-.tile[data-n="5"] .num { color: #8f1027; }
-.tile[data-n="6"] .num { color: #0a6b60; }
-.tile[data-n="7"] .num { color: #222; }
-.tile[data-n="8"] .num { color: #444; }
+.tile[data-n="1"] .num { color: #5fe3d6; }
+.tile[data-n="2"] .num { color: #c8f53b; }
+.tile[data-n="3"] .num { color: #ffb35c; }
+.tile[data-n="4"] .num { color: #ff8fb4; }
+.tile[data-n="5"] .num { color: #c3aeff; }
+.tile[data-n="6"] .num { color: #8fe8ff; }
+.tile[data-n="7"] .num { color: #fffdf2; }
+.tile[data-n="8"] .num { color: #b9cdd4; }
 
 .puffer {
   position: absolute;
@@ -449,16 +442,6 @@
   }
   100% {
     transform: none;
-    opacity: 1;
-  }
-}
-@keyframes numpop {
-  0% {
-    transform: scale(0.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
     opacity: 1;
   }
 }
@@ -661,14 +644,14 @@
   box-shadow: 0 0 10px var(--splash);
   transition: width 0.4s ease-out;
 }
-.hinted .pad {
-  animation: hintBob 0.6s ease-in-out infinite alternate;
+.hinted {
+  z-index: 4;
 }
 .hinted::after {
   content: "";
   position: absolute;
   inset: -6%;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 3px solid var(--splash);
   box-shadow: 0 0 14px var(--splash);
   pointer-events: none;
@@ -872,7 +855,7 @@
   align-items: center;
   gap: 10px;
 }
-/* The help text keeps a readable width: when the switches next to it (Classic look, sound)
+/* The help text keeps a readable width: when the switches next to it (sound, music)
    would squeeze it into a narrow column on a phone, they wrap onto their own line instead. */
 .footerRow .hint {
   flex: 1 1 220px;
@@ -891,14 +874,6 @@
   }
   to {
     transform: scale(1.05);
-  }
-}
-@keyframes hintBob {
-  from {
-    transform: rotate(var(--rot)) translateY(0);
-  }
-  to {
-    transform: rotate(var(--rot)) translateY(-4px) scale(1.06);
   }
 }
 @keyframes hintRing {
@@ -1013,20 +988,6 @@
   }
 }
 
-@keyframes padgone {
-  0% {
-    transform: none;
-    opacity: 1;
-  }
-  35% {
-    transform: translateY(-6%) scale(1.06) rotate(-6deg);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(18%) scale(0.35) rotate(25deg);
-    opacity: 0;
-  }
-}
 
 /* Gentle moving waves over the whole lake: one layer, transform only */
 .waves {
@@ -1100,14 +1061,14 @@
   font: 800 11px var(--font-sans);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
 }
-.teachMine .pad {
-  animation: hintBob 0.6s ease-in-out infinite alternate;
+.teachMine {
+  z-index: 4;
 }
 .teachMine::after {
   content: "";
   position: absolute;
   inset: -6%;
-  border-radius: 50%;
+  border-radius: 12px;
   border: 3px solid #ff8a57;
   box-shadow: 0 0 14px #ff8a57;
   pointer-events: none;
@@ -1124,182 +1085,6 @@
   font-size: 14.5px;
   line-height: 1.45;
   animation: fade 0.25s ease-out;
-}
-
-/* ---------- Classic look: grey window, bevelled squares, LED counters, face button ---------- */
-.cNone {
-  display: contents;
-}
-.cDesk {
-  background: #0f7b78;
-}
-.classic .stage {
-  container-type: inline-size;
-  border-color: rgba(0, 0, 0, 0.35);
-}
-.cWin {
-  position: relative;
-  z-index: 1;
-  width: fit-content;
-  margin: 0 auto;
-  padding: 6px;
-  background: #c0c0c0;
-  border: 3px solid;
-  border-color: #fff #808080 #808080 #fff;
-  box-shadow: 0 0 0 1px #000, 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-.cHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-  padding: 5px 6px;
-  border: 2px solid;
-  border-color: #808080 #fff #fff #808080;
-}
-.cLed {
-  display: block;
-  padding: 2px 3px;
-  background: #000;
-  border: 1px solid;
-  border-color: #808080 #fff #fff #808080;
-}
-.cLed svg {
-  display: block;
-  height: 30px;
-  width: auto;
-  aspect-ratio: 39 / 22;
-}
-.cFace {
-  display: block;
-  width: 40px;
-  height: 40px;
-  padding: 5px;
-  border: 0;
-  background: #c0c0c0;
-  box-shadow:
-    inset 3px 3px 0 #fff,
-    inset -3px -3px 0 #808080,
-    0 0 0 1px #808080;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.cFace:active {
-  padding: 6px 4px 4px 6px;
-  box-shadow:
-    inset 1px 1px 0 #808080,
-    0 0 0 1px #808080;
-}
-.cFace svg {
-  display: block;
-}
-.cWell {
-  display: block;
-  border: 3px solid;
-  border-color: #808080 #fff #fff #808080;
-}
-.cWell .board {
-  /* square size: as big as fits the stage width and the screen height, never above 44px */
-  --cs: max(16px, min(44px, (100dvh - 410px) / var(--rows), (100cqw - 26px) / var(--cols)));
-  --bv: max(2px, calc(var(--cs) * 0.11));
-  gap: 0;
-  width: calc(var(--cols) * var(--cs));
-  min-width: 0;
-  margin: 0;
-}
-.cWell .tile[data-c] {
-  border-radius: 0;
-  background: #c0c0c0;
-  animation: none;
-  z-index: auto;
-  box-shadow:
-    inset var(--bv) var(--bv) 0 #fff,
-    inset calc(var(--bv) * -1) calc(var(--bv) * -1) 0 #808080;
-}
-.cWell .tile[data-c="up"]:active {
-  box-shadow: inset 1px 1px 0 #808080;
-}
-.cWell .tile[data-c="down"],
-.cWell .tile[data-c="boom"] {
-  box-shadow: inset 1px 1px 0 #808080;
-  cursor: default;
-}
-.cWell .tile[data-c="boom"] {
-  background: #ff0000;
-}
-.cIcon {
-  position: absolute;
-  inset: 16%;
-  display: block;
-  pointer-events: none;
-}
-.cIcon svg {
-  display: block;
-}
-.cNum {
-  position: absolute;
-  top: 24%;
-  left: 50%;
-  height: 52%;
-  translate: -50% 0;
-  pointer-events: none;
-}
-.cWell .tile[data-n="1"] { color: #0000ff; }
-.cWell .tile[data-n="2"] { color: #008000; }
-.cWell .tile[data-n="3"] { color: #ff0000; }
-.cWell .tile[data-n="4"] { color: #000080; }
-.cWell .tile[data-n="5"] { color: #800000; }
-.cWell .tile[data-n="6"] { color: #008080; }
-.cWell .tile[data-n="7"] { color: #000000; }
-.cWell .tile[data-n="8"] { color: #808080; }
-/* Teach me: square rings that read on the grey squares */
-.cWell .teachSrc,
-.cWell .hinted,
-.cWell .teachMine {
-  z-index: 4;
-}
-.cWell .teachSrc::after,
-.cWell .hinted::after,
-.cWell .teachMine::after {
-  inset: 0;
-  border-radius: 2px;
-}
-.cWell .hinted::after {
-  border-color: #12a312;
-  box-shadow: 0 0 10px rgba(18, 163, 18, 0.8);
-}
-.cWell .teachSrc::after {
-  border-color: #000080;
-  box-shadow: 0 0 8px rgba(0, 0, 128, 0.6);
-}
-.cWell .teachSrc[data-tag]::before {
-  background: #000080;
-  color: #fff;
-}
-@media (max-width: 640px) {
-  .cWin {
-    padding: 4px;
-    border-width: 2px;
-  }
-  .cHead {
-    margin-bottom: 4px;
-    padding: 4px;
-  }
-  .cLed svg {
-    height: 24px;
-  }
-  .cFace {
-    width: 34px;
-    height: 34px;
-    padding: 4px;
-  }
-  .cWell {
-    border-width: 2px;
-  }
-  .cWell .board {
-    --cs: max(16px, min(44px, (100dvh - 400px) / var(--rows), (100cqw - 16px) / var(--cols)));
-  }
 }
 
 /* race: progress bars above the controls, the table bar below them */

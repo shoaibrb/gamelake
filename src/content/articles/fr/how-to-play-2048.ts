@@ -187,7 +187,6 @@ const article: TranslatedArticle = {
             "**Commandes :** glissez sur téléphone ou tablette ; sur ordinateur, utilisez les flèches ou Z, Q, S, D (W, A, S, D sur un clavier QWERTY).",
             "**Quotidien :** tout le monde reçoit les mêmes nouvelles tuiles aux mêmes endroits, les scores du jour sont donc une course équitable. Il change à minuit.",
             "**Continuer :** une fois la tuile 2048 formée, continuez vers 4096 ou lancez une nouvelle partie.",
-            "**Look classique :** passe aux tuiles beiges du jeu web d'origine.",
           ],
         },
       ],

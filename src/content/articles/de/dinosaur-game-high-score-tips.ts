@@ -125,7 +125,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Alle 700 Meter wird das Ufer eine Weile lang Nacht. An den Hindernissen ändert sich nichts, aber die neuen Farben sind ein klassischer Moment, die Konzentration zu verlieren, besonders im Klassischen Look, wo Schwarz und Weiß die Plätze tauschen. Rechne damit und behalte den rechten Rand im Blick.",
+          text: "Alle 700 Meter wird das Ufer eine Weile lang Nacht. An den Hindernissen ändert sich nichts, aber die neuen Farben sind ein klassischer Moment, die Konzentration zu verlieren. Rechne damit und behalte den rechten Rand im Blick.",
         },
         {
           type: "p",

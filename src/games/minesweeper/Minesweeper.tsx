@@ -9,7 +9,6 @@ import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -18,7 +17,6 @@ import {
 } from "react";
 import { CoachHelp } from "@/games/shared/Coach";
 import type { Locale } from "@/lib/i18n";
-import { ClassicSwitch, LedNumber, PixelText, useClassic } from "../shared/Classic";
 import { Mascot, type Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import {
@@ -155,9 +153,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const [endInfo, setEndInfo] = useState<EndInfo | null>(null);
   const [copied, setCopied] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
-  const [classic, toggleClassic] = useClassic("minesweeper");
-  // classic look: the face button says "oh" while a square is held down
-  const [pressing, setPressing] = useState(false);
 
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -199,17 +194,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     return () => releaseMusic();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  useEffect(() => {
-    if (!pressing) return;
-    const off = () => setPressing(false);
-    window.addEventListener("pointerup", off);
-    window.addEventListener("pointercancel", off);
-    return () => {
-      window.removeEventListener("pointerup", off);
-      window.removeEventListener("pointercancel", off);
-    };
-  }, [pressing]);
 
   // Timer
   useEffect(() => {
@@ -389,8 +373,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [race, theyOut]);
 
-  // splashes and ripples belong to the lake; the classic look stays still (the win fireworks stay)
-  const fx = () => (classic ? null : particles.current);
+  const fx = () => particles.current;
 
   const centerOf = (i: number) => {
     const el = tiles.current[i];
@@ -712,7 +695,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const onDown = (i: number) => (e: PointerEvent<HTMLButtonElement>) => {
     if (e.button === 2) return;
     unlock();
-    if (board.status !== "won" && board.status !== "lost" && !board.cells[i].open) setPressing(true);
     press.current.fired = false;
     press.current.x = e.clientX;
     press.current.y = e.clientY;
@@ -815,22 +797,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   const hat: Hat = profile?.hat ?? "none";
   const goal = profile ? nextHatGoal(profile, locale) : null;
 
-  const tileStyle = useMemo(
-    () =>
-      board.cells.map((_, i) => ({
-        "--rot": `${(i * 73) % 360}deg`,
-        "--bob": `${((i * 37) % 23) / 10}s`,
-      })) as CSSProperties[],
-    [board.cells],
-  );
-
   // full screen: shrink the whole game to fit when it is a little taller than the screen
   const fullFitRef = useRef<HTMLDivElement>(null);
   useFullFit(fullFitRef);
 
   return (
-    <div ref={fullFitRef} data-gl-fit className={`${s.root} ${classic ? s.classic : ""}`}>
-      <LilyDefs />
+    <div ref={fullFitRef} data-gl-fit className={s.root}>
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>
         <div className={s.seg} role="group" aria-label={t.difficulty}>
@@ -943,50 +915,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
 
       {/* ---- The lake ---- */}
       <div ref={stage} className={`${s.stage} ${shake ? s.shake : ""}`}>
-        {classic ? (
-          <div className={`${s.water} ${s.cDesk}`} aria-hidden="true" />
-        ) : (
-          <>
-            <div className={s.water} aria-hidden="true">
-              <SceneBackdrop scene="minesweeper" />
-            </div>
-            <div className={s.progress} aria-hidden="true">
-              <span style={{ width: `${progress}%` }} />
-            </div>
-          </>
-        )}
-        {/* Classic look: a grey window with LED counters and a face button; otherwise these wrappers vanish */}
-        <div className={classic ? s.cWin : s.cNone}>
-        {classic && (
-          <div className={s.cHead}>
-            <span className={s.cLed} title={t.mines}>
-              <LedNumber value={minesLeft} />
-            </span>
-            <button
-              type="button"
-              className={s.cFace}
-              onClick={() => !race && newGame()}
-              aria-label={t.newGame}
-              title={t.newGame}
-            >
-              <ClassicFace
-                look={
-                  board.status === "won"
-                    ? "cool"
-                    : board.status === "lost"
-                      ? "dead"
-                      : pressing
-                        ? "oh"
-                        : "smile"
-                }
-              />
-            </button>
-            <span className={s.cLed} title={t.time}>
-              <LedNumber value={elapsed} />
-            </span>
-          </div>
-        )}
-        <div className={classic ? s.cWell : s.cNone}>
+        <div className={s.water} aria-hidden="true">
+          <SceneBackdrop scene="minesweeper" />
+        </div>
+        <div className={s.progress} aria-hidden="true">
+          <span style={{ width: `${progress}%` }} />
+        </div>
         <div
           className={s.board}
           style={
@@ -1013,15 +947,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 ? "flag"
                 : "pad";
             const over = board.status === "lost";
-            const cState = !cell.open
-              ? over && cell.flag && !cell.mine
-                ? "down"
-                : "up"
-              : cell.mine && cell.flag && over
-                ? "up"
-                : boom === i
-                  ? "boom"
-                  : "down";
             const label = `${t.cell(r, c)}${cell.flag ? `, ${t.flag}` : ""}${cell.open && !cell.mine ? `, ${cell.adj || "0"}` : ""}`;
             return (
               <button
@@ -1044,7 +969,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     : undefined
                 }
                 data-state={state}
-                data-c={classic ? cState : undefined}
                 data-n={cell.open ? cell.adj : undefined}
                 data-alt={
                   (Math.floor(i / board.cols) + (i % board.cols)) % 2 === 1
@@ -1053,7 +977,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                 }
                 style={
                   {
-                    ...tileStyle[i],
                     "--delay": `${delays[i] ?? 0}ms`,
                     "--mine-delay": `${boom !== null && cell.mine && i !== boom ? 200 + ((i * 53) % 900) : 0}ms`,
                   } as CSSProperties
@@ -1067,43 +990,12 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                   doFlag(i);
                 }}
               >
-                {classic ? (
-                  <>
-                    {cell.flag && (!cell.open || cell.mine) && (
-                      <span className={s.cIcon}>
-                        {over && !cell.mine ? <ClassicMine crossed /> : <ClassicFlag />}
-                      </span>
-                    )}
-                    {cell.open && cell.mine && !cell.flag && (
-                      <span className={s.cIcon}>
-                        <ClassicMine />
-                      </span>
-                    )}
-                    {cell.open && !cell.mine && cell.adj > 0 && (
-                      <PixelText text={String(cell.adj)} className={s.cNum} />
-                    )}
-                  </>
-                ) : (
-                  <>
-                {(!cell.open || !cell.mine) && (
-                  <svg
-                    className={`${s.pad} ${cell.open ? s.padGone : ""}`}
-                    viewBox="0 0 100 100"
-                    aria-hidden="true"
-                  >
-                    <LilyPad i={i} />
-                  </svg>
-                )}
-                {!cell.open && !cell.flag && (i * 7) % 13 === 5 && (
-                  <span className={s.lotus}>
-                    <Lotus />
-                  </span>
-                )}
                 {cell.flag && !cell.open && (
                   <span className={s.flag}>
-                    <FlagIcon big />
+                    <Buoy />
                   </span>
                 )}
+                {cell.flag && over && !cell.mine && <span className={s.wrongFlag} aria-hidden="true" />}
                 {cell.open && !cell.mine && cell.adj > 0 && (
                   <span className={s.num}>{cell.adj}</span>
                 )}
@@ -1112,13 +1004,9 @@ export function Minesweeper({ locale }: { locale: Locale }) {
                     <Puffer angry={boom === i} />
                   </span>
                 )}
-                  </>
-                )}
               </button>
             );
           })}
-        </div>
-        </div>
         </div>
         <Particles ref={particles} />
         <div className={s.popups} aria-hidden="true">
@@ -1370,7 +1258,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
             : t.hint}
         </p>
         <div className={s.audio}>
-          <ClassicSwitch locale={locale} on={classic} onToggle={toggleClassic} />
           <button
             type="button"
             className={s.icon}
@@ -1444,131 +1331,6 @@ export function Minesweeper({ locale }: { locale: Locale }) {
         {t.best}: {best !== null ? fmtTime(best) : "-"}
       </span>
     </div>
-  );
-}
-
-/**
- * The lily pad, drawn once and reused by every tile with <use>. Keeping the
- * gradient, veins and notch in one symbol (no per-tile filters or masks) is
- * what keeps 200+ pads smooth on phones.
- */
-function LilyDefs() {
-  const pad = "M50 50 L93 36 A44 44 0 1 1 85 25 Z";
-  // the underside has a wider notch so none of it shows through the top's cut-out
-  const underPad = "M50 50 L93 41 A44 44 0 1 1 82.7 20.6 Z";
-  return (
-    <svg
-      width="0"
-      height="0"
-      style={{ position: "absolute" }}
-      aria-hidden="true"
-    >
-      <defs>
-        <radialGradient id="gl-lily-a" cx="36%" cy="30%" r="78%">
-          <stop offset="0%" stopColor="#C6F56A" />
-          <stop offset="40%" stopColor="#86D23A" />
-          <stop offset="80%" stopColor="#4C9C24" />
-          <stop offset="100%" stopColor="#37801A" />
-        </radialGradient>
-        <radialGradient id="gl-lily-b" cx="36%" cy="30%" r="78%">
-          <stop offset="0%" stopColor="#B4EC5C" />
-          <stop offset="40%" stopColor="#74C232" />
-          <stop offset="80%" stopColor="#3F8C1E" />
-          <stop offset="100%" stopColor="#2E7016" />
-        </radialGradient>
-        <radialGradient id="gl-lily-shadow" cx="50%" cy="50%" r="50%">
-          <stop offset="60%" stopColor="#04202B" stopOpacity=".45" />
-          <stop offset="100%" stopColor="#04202B" stopOpacity="0" />
-        </radialGradient>
-        {/* Unrotated: soft shadow under the pad and a faint ripple ring on the water */}
-        <symbol id="gl-lily-base" viewBox="0 0 100 100">
-          <ellipse
-            cx="51"
-            cy="58"
-            rx="50"
-            ry="45"
-            fill="url(#gl-lily-shadow)"
-          />
-        </symbol>
-        {/* The pad's edge, shown a few px lower so the pad has thickness */}
-        <symbol id="gl-lily-under" viewBox="0 0 100 100">
-          <path d={underPad} fill="#245E12" />
-        </symbol>
-        {[
-          ["gl-lily-top-a", "gl-lily-a"],
-          ["gl-lily-top-b", "gl-lily-b"],
-        ].map(([id, fill]) => (
-          <symbol key={id} id={id} viewBox="0 0 100 100">
-            <path d={pad} fill={`url(#${fill})`} />
-            <g fill="none" strokeLinecap="round">
-              <path
-                d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58"
-                stroke="#2F7A1C"
-                strokeOpacity=".35"
-                strokeWidth="2.4"
-              />
-              <path
-                d="M50 50 Q46 28 50 7 M50 50 Q34 34 20 18 M50 50 Q28 48 7 46 M50 50 Q32 64 17 80 M50 50 Q50 72 47 94 M50 50 Q66 70 79 83 M50 50 Q72 56 93 58"
-                stroke="#D8FF9A"
-                strokeOpacity=".35"
-                strokeWidth="0.9"
-                transform="translate(-0.8 -0.8)"
-              />
-            </g>
-            <path
-              d={pad}
-              fill="none"
-              stroke="#1E5410"
-              strokeOpacity=".55"
-              strokeWidth="1.4"
-            />
-            <path
-              d="M14 46 A36 36 0 0 1 40 15"
-              stroke="#F2FFD0"
-              strokeOpacity=".55"
-              strokeWidth="4"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <circle cx="50" cy="50" r="2.6" fill="#2F7A1C" opacity=".5" />
-          </symbol>
-        ))}
-        <radialGradient id="gl-dew" cx="35%" cy="30%" r="70%">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="60%" stopColor="#E4FFF8" stopOpacity=".8" />
-          <stop offset="100%" stopColor="#9FE6D8" stopOpacity=".5" />
-        </radialGradient>
-        <symbol id="gl-dew-drop" viewBox="0 0 100 100">
-          <circle
-            cx="66"
-            cy="68"
-            r="5.5"
-            fill="url(#gl-dew)"
-            stroke="#3E8F1E"
-            strokeOpacity=".4"
-            strokeWidth=".8"
-          />
-          <circle cx="64.5" cy="66.3" r="1.6" fill="#FFFFFF" />
-        </symbol>
-      </defs>
-    </svg>
-  );
-}
-
-/** One lily pad: shadow and ripple stay put, the leaf itself turns per tile. */
-function LilyPad({ i }: { i: number }) {
-  const rot = (i * 73) % 360;
-  const top = (i * 5) % 3 === 0 ? "#gl-lily-top-b" : "#gl-lily-top-a";
-  return (
-    <>
-      <use href="#gl-lily-base" />
-      <use
-        href="#gl-lily-under"
-        transform={`translate(0 3.5) rotate(${rot} 50 50)`}
-      />
-      <use href={top} transform={`rotate(${rot} 50 50)`} />
-      {i % 4 === 1 && <use href="#gl-dew-drop" />}
-    </>
   );
 }
 
@@ -1672,79 +1434,14 @@ function LifeRing({ size }: { size: number }) {
   );
 }
 
-function Lotus() {
-  return (
-    <svg viewBox="0 0 40 32" width="100%" aria-hidden="true">
-      <path d="M20 28 C10 28 4 22 4 17 C10 18 14 21 20 28 Z" fill="#E85D8E" />
-      <path d="M20 28 C30 28 36 22 36 17 C30 18 26 21 20 28 Z" fill="#E85D8E" />
-      <path d="M20 28 C12 22 10 12 13 6 C18 10 20 18 20 28 Z" fill="#FF8FB4" />
-      <path d="M20 28 C28 22 30 12 27 6 C22 10 20 18 20 28 Z" fill="#FF8FB4" />
-      <path d="M20 28 C16 20 16 9 20 2 C24 9 24 20 20 28 Z" fill="#FFC2D6" />
-      <path
-        d="M20 6 C21.5 11 21.5 18 20 24"
-        stroke="#FFFFFF"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        opacity=".7"
-        fill="none"
-      />
-      <circle cx="20" cy="24" r="2.4" fill="#FFC93C" />
-    </svg>
-  );
-}
-
-/* ---------- Classic look drawings (our own simple SVGs) ---------- */
-
-/** The round restart button's face: smiling, "oh" while a square is held, shades on a win, dazed on a loss. */
-function ClassicFace({ look }: { look: "smile" | "oh" | "cool" | "dead" }) {
+/** A flag on a square: a small orange marker buoy. */
+function Buoy() {
   return (
     <svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="#ffd400" stroke="#000" strokeWidth="1.2" />
-      {look === "cool" ? (
-        <>
-          <path d="M3.4 9.2 H20.6" stroke="#000" strokeWidth="1.3" />
-          <path d="M5.2 9 H10.8 L10.2 12.6 Q7.8 14 5.8 12.6 Z M13.2 9 H18.8 L18.2 12.6 Q15.8 14 13.8 12.6 Z" fill="#000" />
-        </>
-      ) : look === "dead" ? (
-        <path d="M6.6 7.6 L9.8 10.8 M9.8 7.6 L6.6 10.8 M14.2 7.6 L17.4 10.8 M17.4 7.6 L14.2 10.8" stroke="#000" strokeWidth="1.4" strokeLinecap="square" />
-      ) : (
-        <>
-          <rect x="7.2" y="7.6" width="2.4" height="2.8" fill="#000" />
-          <rect x="14.4" y="7.6" width="2.4" height="2.8" fill="#000" />
-        </>
-      )}
-      {look === "oh" ? (
-        <ellipse cx="12" cy="16.2" rx="2.2" ry="2.6" fill="#000" />
-      ) : look === "dead" ? (
-        <path d="M7.6 17.6 Q12 13.4 16.4 17.6" fill="none" stroke="#000" strokeWidth="1.5" />
-      ) : (
-        <path d="M7 14.4 Q12 19.4 17 14.4" fill="none" stroke="#000" strokeWidth="1.5" />
-      )}
-    </svg>
-  );
-}
-
-/** A black round mine with eight spikes and a white glint; crossed out when it marks a wrong flag. */
-function ClassicMine({ crossed }: { crossed?: boolean }) {
-  return (
-    <svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true">
-      <path d="M8 1.5 V14.5 M1.5 8 H14.5" stroke="#000" strokeWidth="1.3" />
-      <path d="M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5" stroke="#000" strokeWidth="1.4" />
-      <circle cx="8" cy="8" r="4.6" fill="#000" />
-      <rect x="5.5" y="5.5" width="2" height="2" fill="#fff" />
-      {crossed && <path d="M2 2 L14 14 M14 2 L2 14" stroke="#e00000" strokeWidth="1.6" />}
-    </svg>
-  );
-}
-
-/** A red pennant on a thin black pole with a stepped base. */
-function ClassicFlag() {
-  return (
-    <svg viewBox="0 0 16 16" width="100%" height="100%" aria-hidden="true">
-      <path d="M9.6 2.4 V9 L3.6 5.7 Z" fill="#e00000" />
-      <rect x="8.6" y="2.4" width="1.4" height="9" fill="#000" />
-      <rect x="6" y="10.8" width="6.6" height="1.4" fill="#000" />
-      <rect x="4.4" y="12" width="9.8" height="1.8" fill="#000" />
+      <ellipse cx="12" cy="19.4" rx="7.6" ry="2.4" fill="#06151e" opacity=".35" />
+      <path d="M7 18.6 Q12 3.6 17 18.6 Z" fill="#ff6b2c" />
+      <path d="M8.7 13.2 H15.3" stroke="#fffdf2" strokeWidth="2.2" />
+      <circle cx="12" cy="5.4" r="1.8" fill="#fffdf2" />
     </svg>
   );
 }

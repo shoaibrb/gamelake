@@ -112,21 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Le tennis de table a aussi été l'un des tout premiers jeux vidéo : les premières consoles de salon et bornes d'arcade des années 1970 l'ont réduit à deux raquettes et une balle carrée sur écran noir. Ce look rétro vit encore dans le **Look classique** du jeu de GameLake.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "Un écran noir avec une raquette rectangulaire blanche en haut et une en bas, un filet blanc en pointillés au milieu et une balle blanche carrée.",
-          caption:
-            "Le jeu de GameLake en Look classique, dans le style des premiers jeux vidéo de tennis de table.",
+          text: "Le tennis de table a aussi été l'un des tout premiers jeux vidéo : les premières consoles de salon et bornes d'arcade des années 1970 l'ont réduit à deux raquettes et une balle carrée sur écran noir.",
         },
       ],
     },

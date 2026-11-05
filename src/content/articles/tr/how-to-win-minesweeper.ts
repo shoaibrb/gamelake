@@ -114,7 +114,7 @@ const article: TranslatedArticle = {
                 focus: ["1,1", "1,2", "1,3"],
               },
               alt: "1, 1, 2, 1, 1 sayılarının üstünde beş kapalı kare. Ortadaki 1-2-1 halkalı.",
-              caption: "Bir nilüfer duvarı boyunca 1-2-1.",
+              caption: "Kapalı karelerden bir duvar boyunca 1-2-1.",
             },
             {
               diagram: {
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Bayrak koymak**, mayın olduğundan emin olduğun bir kareyi işaretler. Bilgisayarda bu genellikle sağ tıktır; GameLake'te bir nilüfere basılı da tutabilir ya da mod düğmesini Bayrak'a alabilirsin. Bayraklar zorunlu değildir (her mayına bayrak koyarak değil, her güvenli kareyi açarak kazanırsın), ama bir sonraki adımı mümkün kılarlar.",
+          text: "**Bayrak koymak**, mayın olduğundan emin olduğun bir kareyi işaretler. Bilgisayarda bu genellikle sağ tıktır; GameLake'te bir kareye basılı da tutabilir ya da mod düğmesini Bayrak'a alabilirsin. Bayraklar zorunlu değildir (her mayına bayrak koyarak değil, her güvenli kareyi açarak kazanırsın), ama bir sonraki adımı mümkün kılarlar.",
         },
         {
           type: "p",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Mayın Tarlası'nda bayrak nasıl konur?",
-      "Bilgisayarda kareye sağ tıkla. GameLake'te bir nilüfere basılı da tutabilir ya da mod düğmesini Bayrak'a alıp dokunabilirsin.",
+      "Bilgisayarda kareye sağ tıkla. GameLake'te bir kareye basılı da tutabilir ya da mod düğmesini Bayrak'a alıp dokunabilirsin.",
     ],
     [
       "Mayın Tarlası'nda 1-2-1 ne demek?",

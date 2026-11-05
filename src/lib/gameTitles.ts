@@ -397,7 +397,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
   dinorun: {
     en: {
       title: "Dino Run: Free Dinosaur Game Online",
-      description: "Jump the reeds, duck the dragonflies and run as far as you can. A free dinosaur game for phone and computer, with a pixel Classic look and races.",
+      description: "Jump the reeds, duck the dragonflies and run as far as you can. A free dinosaur game for phone and computer, with daily runs and races.",
     },
     es: {
       title: "Juego del dinosaurio gratis: Dino Run",
@@ -405,7 +405,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     pt: {
       title: "Jogo do Dinossauro grátis: Dino Run",
-      description: "Pule juncos, abaixe sob as libélulas e corra o mais longe que puder. Jogo do dinossauro grátis no celular e no PC, com visual clássico e corridas.",
+      description: "Pule juncos, abaixe sob as libélulas e corra o mais longe que puder. Jogo do dinossauro grátis no celular e no PC, com corridas online.",
     },
     tr: {
       title: "Dinozor Oyunu: Dino Run, ücretsiz oyna",
@@ -417,7 +417,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     de: {
       title: "Dino-Spiel kostenlos online: Dino Run",
-      description: "Über Schilf springen, unter Libellen ducken und so weit laufen wie möglich. Kostenloses Dino-Spiel für Handy und PC, mit klassischem Pixel-Look.",
+      description: "Über Schilf springen, unter Libellen ducken und so weit laufen wie möglich. Kostenloses Dino-Spiel für Handy und PC, ohne Download.",
     },
   },
   mancala: {

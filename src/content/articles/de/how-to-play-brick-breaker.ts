@@ -209,10 +209,6 @@ const article: TranslatedArticle = {
           ],
         },
         {
-          type: "p",
-          text: "Unter dem Spiel gibt es außerdem den Schalter **Klassischer Look**: Er macht aus dem See einen Retro-Arcade-Bildschirm mit bunten Steinreihen auf Schwarz, einem flachen Schläger und einem eckigen Ball.",
-        },
-        {
           type: "tip",
           text: "Neu im Spiel? Drück auf **Zeig's mir**. Jedes Mal, wenn die Perle fällt, zeichnet Hops ein, wo sie herunterkommt, einen blassen Stamm, der zeigt, wo du sie fangen solltest, und die Linie, die sie dann zu einem Stein nimmt, den er ausgesucht hat, und sagt es in einem Satz. Die Perle fliegt etwas langsamer, und eine Runde mit Hilfe zählt als Training und taucht deshalb nicht in der Bestenliste auf.",
         },

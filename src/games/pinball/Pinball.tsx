@@ -15,7 +15,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { PixelText, useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -56,7 +55,6 @@ import {
   newFx,
   type Fx,
   type Imgs,
-  type Look,
 } from "./draw";
 import { coach, flipNow, type Aim } from "./teach";
 import { pinballStrings } from "./strings";
@@ -129,7 +127,6 @@ export function Pinball({ locale }: { locale: Locale }) {
   const [shake, setShake] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
   const [touch, setTouch] = useState(false);
-  const [dmd, setDmd] = useState<string | null>(null);
   const [teachOn, setTeachOn] = useState(false);
   const [lesson, setLesson] = useState<string | null>(null);
   const [emote, setEmote] = useState<{
@@ -142,11 +139,6 @@ export function Pinball({ locale }: { locale: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const [classic, toggleClassic] = useClassic("pinball");
-  const look = useRef<Look>("lake");
-  useEffect(() => {
-    look.current = classic ? "classic" : "lake";
-  }, [classic]);
 
   // the game lives in refs so the animation loop never waits on React
   const g = useRef<Game>(newGame("medium", 1));
@@ -201,10 +193,6 @@ export function Pinball({ locale }: { locale: Locale }) {
     r.quipAt = now;
     setMood(m);
     setQuip(q);
-  }, []);
-  const flashDmd = useCallback((text: string) => {
-    setDmd(text);
-    setTimeout(() => setDmd((cur) => (cur === text ? null : cur)), 1600);
   }, []);
 
   const syncHud = useCallback(() => {
@@ -264,7 +252,6 @@ export function Pinball({ locale }: { locale: Locale }) {
       setMode(m);
       setEnd(null);
       setRaceEnd(null);
-      setDmd(null);
       setBest(m === "race" ? 0 : (store<number>(bestKey(m)) ?? 0));
       if (m === "race") say("idle", t.race.intro, true);
       else if (m === "daily")
@@ -468,8 +455,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           haptic(6);
           {
             const p = toStage(e.x, e.y);
-            if (look.current === "lake")
-              particles.current?.splash(p.x, p.y, 0.5);
+            particles.current?.splash(p.x, p.y, 0.5);
           }
           break;
         case "drops":
@@ -496,14 +482,12 @@ export function Pinball({ locale }: { locale: Locale }) {
           popup(CX, 150, `×${e.i}`, true, "#ffc93c");
           say("win", h.mult(e.i ?? 2), true);
           cheer("happy");
-          flashDmd(`${e.i}X`);
           break;
         case "skill":
           popup(e.x, e.y + 40, `+${e.v}`, true, "#ffc93c");
           sfx.win();
           say("win", h.skill, true);
           cheer("win");
-          flashDmd(t.dmd.skill);
           break;
         case "saucer":
           F.saucer = now;
@@ -518,7 +502,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           say("win", h.multiball, true);
           cheer("win");
           bigShake();
-          flashDmd(t.dmd.multiball);
           break;
         case "jackpot":
           F.saucer = now;
@@ -529,7 +512,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           say("win", h.jackpot, true);
           cheer("win");
           bigShake();
-          flashDmd(t.dmd.jackpot);
           break;
         case "jpLit":
           say("happy", h.jpLit, true);
@@ -544,7 +526,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           sfx.cascade(6 + (e.i ?? 2) * 2);
           say("happy", h.combo(e.i ?? 2), true);
           cheer("happy");
-          flashDmd(`${t.dmd.combo} ${e.i}X`);
           break;
         case "kickback":
           sfx.flag();
@@ -561,7 +542,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           sfx.flag();
           say("happy", h.saved, true);
           cheer("happy");
-          flashDmd(t.dmd.save);
           break;
         case "whack":
           haptic(4);
@@ -571,7 +551,7 @@ export function Pinball({ locale }: { locale: Locale }) {
           break;
         case "drain": {
           const p = toStage(Math.min(e.x, LANE.x0 - 10), TH - 6);
-          if (look.current === "lake") particles.current?.splash(p.x, p.y, 1.2);
+          particles.current?.splash(p.x, p.y, 1.2);
           if ((e.i ?? 0) === 0) {
             sfx.boom();
             haptic([50, 30, 90]);
@@ -599,7 +579,6 @@ export function Pinball({ locale }: { locale: Locale }) {
         case "newBall":
           if (st.left === 1) say("nervous", h.lastBall, true);
           else say("idle", h.newBall(e.i ?? 1, RULES[st.mode].balls), true);
-          flashDmd(`${t.dmd.ball} ${e.i}`);
           break;
         case "over":
           gameOver();
@@ -657,7 +636,6 @@ export function Pinball({ locale }: { locale: Locale }) {
       true,
     );
     if (stars >= 2) particles.current?.fireworks();
-    flashDmd(t.dmd.gameOver);
     setTimeout(
       () =>
         setEnd({
@@ -764,7 +742,7 @@ export function Pinball({ locale }: { locale: Locale }) {
       const ctx = cv.getContext("2d");
       if (!ctx) return;
       const k = (W / TW) * dpr;
-      const key = `${look.current}-${pw}`;
+      const key = `${pw}`;
       const layer = staticLayer.current;
       if (layer.key !== key || !layer.c) {
         const off = document.createElement("canvas");
@@ -773,7 +751,7 @@ export function Pinball({ locale }: { locale: Locale }) {
         const oc = off.getContext("2d");
         if (oc) {
           oc.setTransform(k, 0, 0, k, 0, 0);
-          drawStatic(oc, look.current);
+          drawStatic(oc);
         }
         layer.c = off;
         layer.key = key;
@@ -785,7 +763,6 @@ export function Pinball({ locale }: { locale: Locale }) {
         ctx,
         st,
         fx.current,
-        look.current,
         now,
         imgs.current,
         canLaunch(st) && r.status === "play",
@@ -798,7 +775,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           now,
           flipNow(st, r.aim),
           t.teach.flip,
-          look.current,
         );
     };
     raf = requestAnimationFrame(frame);
@@ -1153,7 +1129,6 @@ export function Pinball({ locale }: { locale: Locale }) {
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       lesson={race || !teachOn ? null : lesson}
       teach={!race ? { onClick: toggleTeach, on: teachOn, disabled: status === "over" } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#0b0b12" }}
       overlay={
         race && !raceEnd ? (
           table.phase !== "live" ? (
@@ -1191,29 +1166,10 @@ export function Pinball({ locale }: { locale: Locale }) {
       }
     >
       <div
-        className={`${s.field} ${classic ? s.classic : ""}`}
+        className={s.field}
         style={hideTable ? { filter: "blur(8px)" } : undefined}
         aria-hidden={hideTable || undefined}
       >
-        {classic && (
-          <div className={s.dmd} aria-hidden="true">
-            <span className={s.dmdBall}>
-              {t.dmd.ball}{" "}
-              <PixelText
-                text={String(Math.min(hud.ball, hud.of))}
-                className={s.dmdSmall}
-              />
-            </span>
-            {dmd ? (
-              <span className={s.dmdMsg}>{dmd}</span>
-            ) : (
-              <PixelText text={String(hud.score)} className={s.dmdScore} />
-            )}
-            <span className={s.dmdBall}>
-              {hud.mult > 1 ? `${hud.mult}X` : ""}
-            </span>
-          </div>
-        )}
         <canvas
           ref={canvas}
           className={s.canvas}

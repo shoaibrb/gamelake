@@ -112,21 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El tenis de mesa también fue uno de los primeros videojuegos: las primeras consolas domésticas y máquinas recreativas de los años 70 lo convirtieron en dos paletas y una pelota cuadrada sobre una pantalla negra. Ese aire retro sigue vivo en el **Aspecto clásico** del juego de GameLake.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "Una pantalla negra con una paleta rectangular blanca arriba y otra abajo, una red blanca discontinua en el centro y una pelota blanca cuadrada.",
-          caption:
-            "El juego de GameLake con el Aspecto clásico, al estilo de los primeros videojuegos de tenis de mesa.",
+          text: "El tenis de mesa también fue uno de los primeros videojuegos: las primeras consolas domésticas y máquinas recreativas de los años 70 lo convirtieron en dos paletas y una pelota cuadrada sobre una pantalla negra.",
         },
       ],
     },

@@ -130,30 +130,6 @@ const article: Article = {
       ],
     },
     {
-      heading: "GameLake's Classic look",
-      blocks: [
-        {
-          type: "p",
-          text: "GameLake's Snake normally swims across a painted lake, eating apples, berries and golden lotus flowers. Turn on **Classic look** and it switches to a tribute to those old phone screens: a greenish-grey background, a snake made of dark square pixels, pixel-art food, and a snake that blinks a few times after it crashes, as old phones did. The rules and scoring don't change, only the look.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "The lake look: a green snake on blue-green water, with a red apple and orange berries on small lily pads.",
-              caption: "The lake look.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "The same position in the Classic look: a dark pixel snake on a greenish-grey screen, with the food drawn as small pixel shapes.",
-              caption: "The same moment in Classic look.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "Playing Snake on GameLake",
       blocks: [
         {
@@ -212,10 +188,6 @@ const article: Article = {
     [
       "Why does the snake get longer?",
       "Every bite of food adds length, which is the whole challenge: the longer the snake, the less free space you have, until one wrong turn ends the run.",
-    ],
-    [
-      "Can I play the old-style Snake on GameLake?",
-      "Yes. Turn on Classic look for a pixel snake on a greenish phone-style screen. The rules stay the same.",
     ],
   ],
   related: [

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { label, rankOf } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -160,9 +160,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("solitaire");
-  // where the foundations are, for the classic win cascade
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -185,12 +182,11 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       setElapsed(0);
       setStatus("ready");
       setEnd(null);
-      cascade.current?.clear();
       setFinishing(false);
       setLesson(null);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say, cascade],
+    [c, t.hop.start, say],
   );
 
   // restore a saved game, or deal a fresh one
@@ -279,12 +275,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       if (mode === "daily") setDailyDone(true);
       say("win", "🎉");
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: () => ({
-          board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null,
-          ...table.current,
-        }),
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -313,7 +303,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       });
       void final;
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive, SAVE],
+    [elapsed, mode, profile, say, t, c, locale, begin, SAVE],
   );
 
   /** Make a move: updates history, score, sounds and Hops. */
@@ -529,7 +519,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
   }, [state, geo, t.recycle]);
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   const canPick = useCallback(
@@ -613,7 +602,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round((homeCount / 52) * 100)}
       end={end}
       lesson={lesson}
@@ -650,7 +638,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
@@ -663,7 +650,7 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
             onTap={onTap}
             onDrop={onDrop}
             hint={hintCards}
-            classic={classic}
+           
             ariaLabel="Solitaire"
           />
         )}
@@ -672,7 +659,6 @@ export function Solitaire({ locale, turn3 = false }: { locale: Locale; turn3?: b
         </span>
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

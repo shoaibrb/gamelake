@@ -203,7 +203,7 @@ const article: Article = {
       ],
     },
     {
-      heading: "Modes, Teach me and the Classic look",
+      heading: "Modes and Teach me",
       blocks: [
         {
           type: "ul",
@@ -213,7 +213,6 @@ const article: Article = {
             "The **Daily** is the same course for every player that day, so you can compare distances with friends.",
             "**Race** puts you on the same course as another player at the same time. Their ghost dino runs beside you, and whoever gets furthest wins.",
             '**Teach me** has Hops the turtle mark the next obstacle and call "jump" or "duck" at the right moment, with the reason. Coached runs don\'t count for your best score.',
-            "**Classic look** switches to grey pixels on white, like the offline browser game, with the colours flipping at night.",
           ],
         },
         {

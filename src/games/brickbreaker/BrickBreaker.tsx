@@ -17,7 +17,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { PixelText, useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -111,14 +110,6 @@ const SHELL = [
   ["#D6C6FF", "#9A7BF0", "#5E43B3"],
   ["#FFB48A", "#FF7A3D", "#B8481A"],
 ];
-const CLASSIC_ROWS = [
-  "#d0463b",
-  "#d07a2e",
-  "#c4a52a",
-  "#3faa4c",
-  "#3a7fd0",
-  "#9b4fd0",
-];
 const POWER_COL: Record<Power, string> = {
   wide: "#FFC93C",
   multi: "#FF7AA8",
@@ -178,15 +169,10 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [classic, toggleClassic] = useClassic("brickbreaker");
-  const classicRef = useRef(false);
   // the sponsor's logo on the golden shells (gamelake.com only); sprites redraw by key when it arrives
   const sponsorLogo = useSponsorLogoImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
   logoRef.current = sponsorLogo;
-  useEffect(() => {
-    classicRef.current = classic;
-  }, [classic]);
 
   const wrap = useRef<HTMLDivElement>(null);
   const size = useTableSize(wrap, true);
@@ -506,7 +492,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
     if (won) {
       sfx.win();
       haptic([20, 40, 20, 40, 60]);
-      if (!classicRef.current) particles.current?.fireworks();
+      particles.current?.fireworks();
       say("win", t.hop.win);
     } else {
       sfx.boom();
@@ -567,7 +553,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   // ---- game events: sound, juice, Hops ---------------------------------------------------------------
   const onEvents = (st: State) => {
     const gg = g.current;
-    const fxOn = !classicRef.current;
     const few = reduced.current;
     const now = performance.now();
     const quiet = now - gg.quipAt < 2200;
@@ -579,44 +564,42 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
             if (e.kind === "ice") sfx.cascade(6);
             else sfx.pop(Math.min(12, e.combo + (e.kind === "stone" ? -2 : 0)));
             haptic(e.combo >= 6 ? 12 : 6);
-            if (fxOn) {
-              const cols = colorsOf(e.kind, e.color);
-              const n = few ? 4 : e.kind === "ice" ? 12 : 9;
-              for (let k = 0; k < n; k++) {
-                const a = Math.random() * Math.PI * 2;
-                const v = 30 + Math.random() * 70;
-                gg.shards.push({
-                  x: e.x,
-                  y: e.y,
-                  vx: Math.cos(a) * v,
-                  vy: Math.sin(a) * v - 30,
-                  life: 0,
-                  max: 0.5 + Math.random() * 0.4,
-                  size: 1.6 + Math.random() * 2.2,
-                  color: cols[k % cols.length],
-                  rot: Math.random() * 6,
-                  vr: (Math.random() - 0.5) * 12,
-                });
-              }
-              gg.pops.push({
+            const cols = colorsOf(e.kind, e.color);
+            const n = few ? 4 : e.kind === "ice" ? 12 : 9;
+            for (let k = 0; k < n; k++) {
+              const a = Math.random() * Math.PI * 2;
+              const v = 30 + Math.random() * 70;
+              gg.shards.push({
                 x: e.x,
                 y: e.y,
-                text: `+${e.points}`,
+                vx: Math.cos(a) * v,
+                vy: Math.sin(a) * v - 30,
                 life: 0,
-                big: false,
-                color: "#FFFFFF",
+                max: 0.5 + Math.random() * 0.4,
+                size: 1.6 + Math.random() * 2.2,
+                color: cols[k % cols.length],
+                rot: Math.random() * 6,
+                vr: (Math.random() - 0.5) * 12,
               });
-              if (e.combo >= 4 && e.combo % 3 === 1) {
-                gg.pops.push({
-                  x: W / 2,
-                  y: H * 0.55,
-                  text: t.combo(Math.min(5, 1 + Math.floor((e.combo - 1) / 3))),
-                  life: 0,
-                  big: true,
-                  color: "#C8F53B",
-                });
-                if (!few) gg.shake = Math.max(gg.shake, 0.12);
-              }
+            }
+            gg.pops.push({
+              x: e.x,
+              y: e.y,
+              text: `+${e.points}`,
+              life: 0,
+              big: false,
+              color: "#FFFFFF",
+            });
+            if (e.combo >= 4 && e.combo % 3 === 1) {
+              gg.pops.push({
+                x: W / 2,
+                y: H * 0.55,
+                text: t.combo(Math.min(5, 1 + Math.floor((e.combo - 1) / 3))),
+                life: 0,
+                big: true,
+                color: "#C8F53B",
+              });
+              if (!few) gg.shake = Math.max(gg.shake, 0.12);
             }
             if (e.combo >= 6 && !quiet) say("happy", pick(t.hop.combo));
           } else {
@@ -635,24 +618,23 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         case "catch":
           sfx.flag();
           haptic([8, 20, 8]);
-          if (fxOn)
-            gg.pops.push({
-              x: e.x,
-              y: PADDLE_Y - 10,
-              text: t.power[e.kind],
-              life: 0,
-              big: false,
-              color: POWER_COL[e.kind],
-            });
+          gg.pops.push({
+            x: e.x,
+            y: PADDLE_Y - 10,
+            text: t.power[e.kind],
+            life: 0,
+            big: false,
+            color: POWER_COL[e.kind],
+          });
           say("happy", t.hop.catch(t.power[e.kind]));
           break;
         case "miss":
           sfx.unflag();
-          if (fxOn) splashAt(e.x, 0.5);
+          splashAt(e.x, 0.5);
           if (!quiet) say("nervous", pick(t.hop.splash));
           break;
         case "splash":
-          if (fxOn) splashAt(e.x, 1.1);
+          splashAt(e.x, 1.1);
           break;
         case "life":
           if (gg.mode === "race") {
@@ -713,12 +695,10 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
   // ---- the frame loop ------------------------------------------------------------------------------
   const sprites = useRef<{
     scale: number;
-    classic: boolean;
     map: Map<string, HTMLCanvasElement>;
     bg: HTMLCanvasElement | null;
   }>({
     scale: 0,
-    classic: false,
     map: new Map(),
     bg: null,
   });
@@ -773,7 +753,7 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
             gg.bannerT = 1.4;
             sfx.win();
             say("win", pick(t.hop.clear));
-            if (!classicRef.current) particles.current?.fireworks();
+            particles.current?.fireworks();
             syncHudRef.current();
           } else if (st.over) {
             syncHudRef.current();
@@ -816,15 +796,13 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         cv.height = ph;
       }
       const ctx = cv.getContext("2d")!;
-      const cls = classicRef.current;
       const sp = sprites.current;
-      if (sp.scale !== k * dpr || sp.classic !== cls) {
+      if (sp.scale !== k * dpr) {
         sp.scale = k * dpr;
-        sp.classic = cls;
         sp.map.clear();
         sp.bg = null;
       }
-      if (!sp.bg) sp.bg = makeBg(pw, ph, k * dpr, cls);
+      if (!sp.bg) sp.bg = makeBg(pw, ph, k * dpr);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(sp.bg, 0, 0);
 
@@ -840,14 +818,13 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           : 0;
       ctx.setTransform(k * dpr, 0, 0, k * dpr, sx, sy);
 
-      if (!cls) drawWaves(ctx, now);
+      drawWaves(ctx, now);
       if (st) {
         for (const b of st.bricks)
-          if (b.alive) drawBrick(ctx, sp.map, b, k * dpr, cls, logoRef.current);
+          if (b.alive) drawBrick(ctx, sp.map, b, k * dpr, logoRef.current);
         if (gg.teach && gg.aim && gg.status !== "over")
-          drawAim(ctx, st, gg.aim, now, cls);
-        if (cls) drawClassicField(ctx, st, now);
-        else drawLakeField(ctx, st, gg, now, dt, reduced.current);
+          drawAim(ctx, st, gg.aim, now);
+        drawLakeField(ctx, st, gg, now, dt, reduced.current);
       }
       // banner
       if (gg.bannerT > 0) {
@@ -857,12 +834,10 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         ctx.globalAlpha = a;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = cls
-          ? "bold 15px ui-monospace, monospace"
-          : "800 17px var(--font-display, system-ui)";
+        ctx.font = "800 17px var(--font-display, system-ui)";
         ctx.lineWidth = 4;
-        ctx.strokeStyle = cls ? "#000" : "rgba(6,30,40,0.75)";
-        ctx.fillStyle = cls ? "#fff" : "#FFF8EA";
+        ctx.strokeStyle = "rgba(6,30,40,0.75)";
+        ctx.fillStyle = "#FFF8EA";
         ctx.strokeText(gg.banner, W / 2, H * 0.44);
         ctx.fillText(gg.banner, W / 2, H * 0.44);
         ctx.restore();
@@ -1229,7 +1204,6 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
           )
         ) : undefined
       }
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#1b1b1b" }}
       below={
         race ? (
           <div className={s.raceBox}>
@@ -1268,29 +1242,9 @@ export function BrickBreaker({ locale }: { locale: Locale }) {
         aria-hidden={hideField || undefined}
       >
         <div
-          className={`${s.field} ${classic ? s.classic : ""}`}
+          className={`${s.field}`}
           style={{ width: fieldW }}
         >
-          {classic && (
-            <div className={s.head} aria-hidden="true">
-              <PixelText
-                text={String(score).padStart(5, "0")}
-                className={s.headNum}
-              />
-              <span className={s.headLives}>
-                {Array.from(
-                  { length: Math.max(0, Math.min(7, lives)) },
-                  (_, i) => (
-                    <i key={i} />
-                  ),
-                )}
-              </span>
-              <PixelText
-                text={String(mode === "daily" ? 1 : levelNo)}
-                className={s.headNum}
-              />
-            </div>
-          )}
           <canvas
             ref={canvas}
             className={s.canvas}
@@ -1339,23 +1293,12 @@ function makeBg(
   pw: number,
   ph: number,
   scale: number,
-  classic: boolean,
 ): HTMLCanvasElement {
   const cv = document.createElement("canvas");
   cv.width = pw;
   cv.height = ph;
   const ctx = cv.getContext("2d")!;
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
-  if (classic) {
-    ctx.fillStyle = "#000";
-    ctx.fillRect(0, 0, W, H);
-    // grey walls along the top and sides
-    ctx.fillStyle = "#8a8a8a";
-    ctx.fillRect(0, 0, W, 3);
-    ctx.fillRect(0, 0, 2, H);
-    ctx.fillRect(W - 2, 0, 2, H);
-    return cv;
-  }
   const grd = ctx.createLinearGradient(0, 0, 0, H);
   grd.addColorStop(0, "#9AEAEC");
   grd.addColorStop(0.55, "#46C6D2");
@@ -1427,14 +1370,11 @@ function drawBrick(
   map: Map<string, HTMLCanvasElement>,
   b: Brick,
   scale: number,
-  classic: boolean,
   /** Sponsor logo: the golden shell carries it in place of its pearl (lake look only). */
   logo?: HTMLImageElement | null,
 ) {
-  const withLogo = !classic && b.kind === "gold" && !!logo;
-  const key = classic
-    ? `c${b.kind}${b.row % 6}${b.hp}`
-    : `${b.kind}${b.color}${b.hp}${withLogo ? `|${logo!.src}` : ""}`;
+  const withLogo = b.kind === "gold" && !!logo;
+  const key = `${b.kind}${b.color}${b.hp}${withLogo ? `|${logo!.src}` : ""}`;
   let spr = map.get(key);
   if (!spr) {
     spr = document.createElement("canvas");
@@ -1442,8 +1382,7 @@ function drawBrick(
     spr.height = Math.ceil(BH * scale);
     const c = spr.getContext("2d")!;
     c.setTransform(scale, 0, 0, scale, 0, 0);
-    if (classic) paintClassicBrick(c, b);
-    else paintBrick(c, b, withLogo ? logo : null);
+    paintBrick(c, b, withLogo ? logo : null);
     map.set(key, spr);
   }
   ctx.drawImage(spr, b.x, b.y, BW, BH);
@@ -1451,29 +1390,9 @@ function drawBrick(
     ctx.save();
     ctx.globalAlpha = 0.6 * (1 - b.hit / 0.12);
     ctx.fillStyle = "#fff";
-    if (classic) ctx.fillRect(b.x + 1, b.y + 1, BW - 2, BH - 2);
-    else {
-      rr(ctx, b.x + 1, b.y + 1, BW - 2, BH - 2, 3);
-      ctx.fill();
-    }
+    rr(ctx, b.x + 1, b.y + 1, BW - 2, BH - 2, 3);
+    ctx.fill();
     ctx.restore();
-  }
-}
-
-function paintClassicBrick(c: CanvasRenderingContext2D, b: Brick) {
-  if (b.kind === "rock") {
-    c.fillStyle = "#9a9a9a";
-    c.fillRect(0.5, 0.5, BW - 1, BH - 1);
-    c.fillStyle = "#6a6a6a";
-    c.fillRect(0.5, BH - 2.5, BW - 1, 2);
-    return;
-  }
-  c.fillStyle = b.kind === "gold" ? "#e8e8e8" : CLASSIC_ROWS[b.row % 6];
-  c.fillRect(0.5, 0.5, BW - 1, BH - 1);
-  // tougher bricks show a dark band per hit still needed
-  for (let k = 1; k < b.hp; k++) {
-    c.fillStyle = "rgba(0,0,0,0.38)";
-    c.fillRect(2.5, 1.5 + (k - 1) * 3, BW - 5, 1.5);
   }
 }
 
@@ -1631,76 +1550,6 @@ type G = {
   shards: Shard[];
   pops: Pop[];
 };
-
-/** Classic look: a flat paddle, square balls, plain capsules. No particles or effects. */
-function drawClassicField(
-  ctx: CanvasRenderingContext2D,
-  st: State,
-  now: number,
-) {
-  const p = st.paddle;
-  ctx.fillStyle = st.fx.sticky > 0 ? "#7fd36b" : "#4fb3e8";
-  ctx.fillRect(p.x - p.w / 2, PADDLE_Y, p.w, PADDLE_H - 2);
-  if (st.fx.laser > 0) {
-    ctx.fillStyle = "#e8e8e8";
-    ctx.fillRect(p.x - p.w * 0.32 - 1, PADDLE_Y - 3, 2, 3);
-    ctx.fillRect(p.x + p.w * 0.32 - 1, PADDLE_Y - 3, 2, 3);
-  }
-  ctx.fillStyle = "#ffffff";
-  for (const s of st.shots) ctx.fillRect(s.x - 0.75, s.y - 4, 1.5, 6);
-  for (const b of st.balls)
-    ctx.fillRect(
-      Math.round(b.x - BALL_R),
-      Math.round(b.y - BALL_R),
-      BALL_R * 2,
-      BALL_R * 2,
-    );
-  for (const d of st.drops) {
-    ctx.fillStyle = CLASSIC_POW[d.kind];
-    ctx.fillRect(d.x - 8, d.y - 3.5, 16, 7);
-    ctx.fillStyle = "#000";
-    drawPixelGlyph(ctx, d.kind, d.x, d.y);
-  }
-  // power-up timers as small bars along the bottom
-  let bx = 4;
-  for (const k of POWERS) {
-    if (st.fx[k] <= 0) continue;
-    ctx.fillStyle = CLASSIC_POW[k];
-    ctx.fillRect(bx, H - 6, 22 * (st.fx[k] / FX_MAX[k]), 3);
-    bx += 26;
-  }
-  void now;
-}
-const CLASSIC_POW: Record<Power, string> = {
-  wide: "#d0463b",
-  multi: "#3a7fd0",
-  slow: "#3faa4c",
-  sticky: "#c4a52a",
-  laser: "#9b4fd0",
-};
-const GLYPH: Record<Power, string[]> = {
-  wide: ["#...#", "##.##", "#...#"],
-  multi: ["#.#.#", ".....", "#.#.#"],
-  slow: ["###..", "..#..", "..###"],
-  sticky: ["#...#", "#...#", "#####"],
-  laser: ["#.#.#", "#.#.#", "#.#.#"],
-};
-function drawPixelGlyph(
-  ctx: CanvasRenderingContext2D,
-  k: Power,
-  cx: number,
-  cy: number,
-) {
-  const g = GLYPH[k];
-  const u = 1.2;
-  const x0 = cx - (g[0].length * u) / 2;
-  const y0 = cy - (g.length * u) / 2;
-  g.forEach((row, r) =>
-    [...row].forEach(
-      (ch, c) => ch === "#" && ctx.fillRect(x0 + c * u, y0 + r * u, u, u),
-    ),
-  );
-}
 
 /** The lake look: a log, pearls with trails, power-up bubbles, shards and score pops. */
 function drawLakeField(
@@ -2026,15 +1875,14 @@ function drawAim(
   st: State,
   a: Aim,
   now: number,
-  classic: boolean,
 ) {
-  const lime = classic ? "#e8e8e8" : "#C8F53B";
+  const lime = "#C8F53B";
   const pulse = 0.65 + 0.35 * Math.sin(now / 160);
   ctx.save();
   ctx.lineWidth = 1.1;
   ctx.setLineDash([1.5, 3.5]);
   ctx.lineCap = "round";
-  ctx.strokeStyle = classic ? "rgba(232,232,232,0.5)" : "rgba(255,255,255,0.7)";
+  ctx.strokeStyle = "rgba(255,255,255,0.7)";
   ctx.beginPath();
   a.down.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
   ctx.stroke();
@@ -2059,7 +1907,7 @@ function drawAim(
   ctx.lineWidth = 1;
   ctx.globalAlpha = 0.85;
   ctx.setLineDash([2, 2]);
-  rr(ctx, a.paddleX - w / 2, PADDLE_Y, w, PADDLE_H, classic ? 0 : PADDLE_H / 2);
+  rr(ctx, a.paddleX - w / 2, PADDLE_Y, w, PADDLE_H, PADDLE_H / 2);
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = lime;

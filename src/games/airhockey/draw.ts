@@ -1,8 +1,6 @@
 /**
- * Drawing the air hockey table on a canvas, in world units (see engine.ts). Two looks:
- *  - "lake": a glassy ice-water table in a wooden rim, lily-pad mallets and a pearl puck.
- *  - "classic": a white arcade table with air holes, red and blue lines, red and blue mallets,
- *    a yellow puck.
+ * Drawing the air hockey table on a canvas, in world units (see engine.ts): a glassy ice-water
+ * table in a wooden rim, lily-pad mallets and a pearl puck.
  * The static table is drawn once per size into an offscreen canvas; each frame adds the moving parts.
  */
 import { GOAL_W, H, MALLET_R, PUCK_R, W, type State } from "./engine";
@@ -15,7 +13,6 @@ export const M = 24;
 /** Canvas aspect (height / width) of the portrait table, rim included. */
 export const ASPECT = (H + 2 * M) / (W + 2 * M);
 
-export type Look = "lake" | "classic";
 export type Fx = {
   kind: "drop" | "ring";
   x: number;
@@ -29,7 +26,6 @@ export type Fx = {
 };
 export type DrawOpts = {
   st: State;
-  look: Look;
   landscape: boolean;
   /** Pixels per world unit (backing store). */
   k: number;
@@ -91,28 +87,26 @@ let cache: { key: string; cv: HTMLCanvasElement } | null = null;
 
 /** The table without anything moving on it. */
 function tableLayer(
-  look: Look,
   k: number,
   landscape: boolean,
   pw: number,
   ph: number,
   logo?: HTMLImageElement | null,
 ) {
-  const key = `${look}|${k.toFixed(4)}|${landscape}|${pw}|${ph}|${logo?.src ?? ""}`;
+  const key = `${k.toFixed(4)}|${landscape}|${pw}|${ph}|${logo?.src ?? ""}`;
   if (cache?.key === key) return cache.cv;
   const cv = document.createElement("canvas");
   cv.width = pw;
   cv.height = ph;
   const ctx = cv.getContext("2d")!;
   worldTransform(ctx, k, landscape);
-  if (look === "classic") classicTable(ctx);
-  else lakeTable(ctx);
+  lakeTable(ctx);
   if (logo) {
     // the sponsor's logo in the centre circle, upright however the table is turned
     ctx.save();
     ctx.translate(W / 2, H / 2);
     if (landscape) ctx.rotate(-Math.PI / 2);
-    drawLogoContain(ctx, logo, 0, 0, 100, 100, look === "classic" ? 0.5 : 0.6);
+    drawLogoContain(ctx, logo, 0, 0, 100, 100, 0.6);
     ctx.restore();
   }
   cache = { key, cv };
@@ -226,59 +220,6 @@ function lakeTable(ctx: CanvasRenderingContext2D) {
   }
 }
 
-function classicTable(ctx: CanvasRenderingContext2D) {
-  // black rail with a silver edge
-  rr(ctx, -M, -M, W + 2 * M, H + 2 * M, 30);
-  ctx.fillStyle = "#1d1f24";
-  ctx.fill();
-  rr(ctx, -M + 3, -M + 3, W + 2 * M - 6, H + 2 * M - 6, 27);
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = "#8c9098";
-  ctx.stroke();
-  for (const y of [-M, H]) {
-    ctx.fillStyle = "#000";
-    ctx.fillRect(W / 2 - GOAL_W / 2, y - (y < 0 ? 4 : 0), GOAL_W, M + 4);
-  }
-  ctx.fillStyle = "#f3f5f7";
-  rr(ctx, 0, 0, W, H, 14);
-  ctx.fill();
-  ctx.save();
-  ctx.clip();
-  // air holes
-  ctx.fillStyle = "#c9ced6";
-  for (let y = 12; y < H; y += 20)
-    for (let x = 12; x < W; x += 20) {
-      ctx.beginPath();
-      ctx.arc(x, y, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  // red centre line and circle, blue lines and creases
-  ctx.strokeStyle = "#d2232a";
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.moveTo(0, H / 2);
-  ctx.lineTo(W, H / 2);
-  ctx.stroke();
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.arc(W / 2, H / 2, 70, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = "#1f4fd1";
-  for (const y of [H * 0.25, H * 0.75]) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(W, y);
-    ctx.stroke();
-  }
-  ctx.beginPath();
-  ctx.arc(W / 2, 0, GOAL_W / 2 + 12, 0, Math.PI);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(W / 2, H, GOAL_W / 2 + 12, Math.PI, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
-}
-
 function pad(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -347,25 +288,22 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, cv.width, cv.height);
   ctx.drawImage(
-    tableLayer(o.look, o.k, o.landscape, cv.width, cv.height, o.logo),
+    tableLayer(o.k, o.landscape, cv.width, cv.height, o.logo),
     0,
     0,
   );
   worldTransform(ctx, o.k, o.landscape);
   const st = o.st;
-  const lake = o.look === "lake";
 
   // the coach's marks under everything that moves
-  if (o.tip) tipMarks(ctx, o, lake);
+  if (o.tip) tipMarks(ctx, o);
 
   // trail
   if (o.trail.length > 1 && !o.reduced) {
     for (let i = 0; i < o.trail.length; i++) {
       const t = o.trail[i];
       const a = (i + 1) / o.trail.length;
-      ctx.fillStyle = lake
-        ? `rgba(255,255,255,${0.32 * a})`
-        : `rgba(255,212,0,${0.25 * a})`;
+      ctx.fillStyle = `rgba(255,255,255,${0.32 * a})`;
       ctx.beginPath();
       ctx.arc(t.x, t.y, PUCK_R * (0.45 + 0.5 * a), 0, Math.PI * 2);
       ctx.fill();
@@ -403,57 +341,32 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
     ctx.ellipse(m.x + 5, m.y + 7, MALLET_R, MALLET_R * 0.92, 0, 0, Math.PI * 2);
     ctx.fill();
     const R = MALLET_R * scale;
-    if (lake) {
-      // the notch faces the player's own goal
-      const notch = seat === 0 ? Math.PI / 2 : -Math.PI / 2;
-      pad(
+    // the notch faces the player's own goal
+    const notch = seat === 0 ? Math.PI / 2 : -Math.PI / 2;
+    pad(
+      ctx,
+      m.x,
+      m.y,
+      R,
+      notch,
+      seat === 0 ? "#b6ef5a" : "#7ed06a",
+      seat === 0 ? "#4f9e2c" : "#2f7f45",
+    );
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = seat === 0 ? "#c8f53b" : "#ff8a57";
+    ctx.beginPath();
+    ctx.arc(m.x, m.y, R + 1, 0, Math.PI * 2);
+    ctx.stroke();
+    if (seat === 1 && !o.twoP) drawHopsKnob(ctx, m.x, m.y, R * 0.42, st.puck);
+    else
+      flower(
         ctx,
         m.x,
         m.y,
-        R,
-        notch,
-        seat === 0 ? "#b6ef5a" : "#7ed06a",
-        seat === 0 ? "#4f9e2c" : "#2f7f45",
+        R * 0.5,
+        seat === 0 ? "#ff8fb4" : "#ffc35a",
+        seat === 0 ? "#ffe36b" : "#fff3c4",
       );
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = seat === 0 ? "#c8f53b" : "#ff8a57";
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, R + 1, 0, Math.PI * 2);
-      ctx.stroke();
-      if (seat === 1 && !o.twoP) drawHopsKnob(ctx, m.x, m.y, R * 0.42, st.puck);
-      else
-        flower(
-          ctx,
-          m.x,
-          m.y,
-          R * 0.5,
-          seat === 0 ? "#ff8fb4" : "#ffc35a",
-          seat === 0 ? "#ffe36b" : "#fff3c4",
-        );
-    } else {
-      const base = seat === 0 ? "#d2232a" : "#1f4fd1";
-      const dark = seat === 0 ? "#8e1016" : "#122f80";
-      ctx.fillStyle = dark;
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, R, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = base;
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, R * 0.86, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = dark;
-      ctx.beginPath();
-      ctx.arc(m.x, m.y, R * 0.46, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = base;
-      ctx.beginPath();
-      ctx.arc(m.x - R * 0.06, m.y - R * 0.06, R * 0.36, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.beginPath();
-      ctx.arc(m.x - R * 0.16, m.y - R * 0.18, R * 0.12, 0, Math.PI * 2);
-      ctx.fill();
-    }
   }
 
   // puck (hidden while it sits in a goal)
@@ -472,50 +385,39 @@ export function drawFrame(ctx: CanvasRenderingContext2D, o: DrawOpts) {
       ctx.scale(1 - 0.22 * sq.t, 1 + 0.12 * sq.t);
       ctx.rotate(-a);
     }
-    if (lake) {
-      const g = ctx.createRadialGradient(
-        -PUCK_R * 0.35,
-        -PUCK_R * 0.4,
-        PUCK_R * 0.1,
-        0,
-        0,
-        PUCK_R,
-      );
-      g.addColorStop(0, "#ffffff");
-      g.addColorStop(0.55, "#f4ece0");
-      g.addColorStop(1, "#cbbfae");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(0, 0, PUCK_R, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,170,200,0.55)";
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(0, 0, PUCK_R * 0.7, 0.3, 1.6);
-      ctx.stroke();
-      ctx.strokeStyle = "rgba(120,100,80,0.35)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(0, 0, PUCK_R - 0.8, 0, Math.PI * 2);
-      ctx.stroke();
-    } else {
-      ctx.fillStyle = "#c79a00";
-      ctx.beginPath();
-      ctx.arc(0, 0, PUCK_R, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffd400";
-      ctx.beginPath();
-      ctx.arc(0, 0, PUCK_R * 0.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const g = ctx.createRadialGradient(
+      -PUCK_R * 0.35,
+      -PUCK_R * 0.4,
+      PUCK_R * 0.1,
+      0,
+      0,
+      PUCK_R,
+    );
+    g.addColorStop(0, "#ffffff");
+    g.addColorStop(0.55, "#f4ece0");
+    g.addColorStop(1, "#cbbfae");
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, PUCK_R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,170,200,0.55)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(0, 0, PUCK_R * 0.7, 0.3, 1.6);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(120,100,80,0.35)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, PUCK_R - 0.8, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
   }
 }
 
-function tipMarks(ctx: CanvasRenderingContext2D, o: DrawOpts, lake: boolean) {
+function tipMarks(ctx: CanvasRenderingContext2D, o: DrawOpts) {
   const tip = o.tip!;
   const pulse = o.reduced ? 0.5 : 0.5 + 0.5 * Math.sin(o.now / 180);
-  const col = lake ? "rgba(200,245,59," : "rgba(20,160,60,";
+  const col = "rgba(200,245,59,";
   if (tip.path) {
     ctx.strokeStyle = `${col}0.9)`;
     ctx.lineWidth = 5;
@@ -581,15 +483,11 @@ export function hitFx(
   x: number,
   y: number,
   power: number,
-  look: Look,
   reduced: boolean,
 ): Fx[] {
   const out: Fx[] = [];
   const n = reduced ? 3 : Math.min(14, 4 + Math.round(power / 140));
-  const colors =
-    look === "lake"
-      ? ["#ffffff", "#bff3ff", "#c8f53b"]
-      : ["#ffffff", "#ffd400"];
+  const colors = ["#ffffff", "#bff3ff", "#c8f53b"];
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2;
     const v = 2 + Math.random() * (2 + power / 300);
@@ -614,7 +512,7 @@ export function hitFx(
     life: 0,
     max: 22,
     size: 30 + power / 30,
-    color: look === "lake" ? "#ffffff" : "#ffd400",
+    color: "#ffffff",
   });
   return out;
 }
@@ -623,16 +521,12 @@ export function hitFx(
 export function goalFx(
   x: number,
   top: boolean,
-  look: Look,
   reduced: boolean,
 ): Fx[] {
   const out: Fx[] = [];
   const y = top ? 0 : H;
   const n = reduced ? 6 : 34;
-  const colors =
-    look === "lake"
-      ? ["#ffffff", "#8fe8ff", "#c8f53b", "#ff8fb4"]
-      : ["#ffffff", "#ffd400", "#d2232a"];
+  const colors = ["#ffffff", "#8fe8ff", "#c8f53b", "#ff8fb4"];
   for (let i = 0; i < n; i++) {
     const a = (top ? Math.PI / 2 : -Math.PI / 2) + (Math.random() - 0.5) * 2.4;
     const v = 3 + Math.random() * 7;
@@ -658,7 +552,7 @@ export function goalFx(
       life: -i * 6,
       max: 34,
       size: 70 + i * 40,
-      color: look === "lake" ? "#ffffff" : "#d2232a",
+      color: "#ffffff",
     });
   return out;
 }

@@ -175,12 +175,18 @@ h3 {
   }
 }
 
+/* Reduce Motion: animations jump straight to their last frame instead of being switched off.
+   Switching them off ("animation: none") left things in their first state: Minesweeper's
+   pads stayed over the numbers and Hops never appeared. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    transition: none !important;
-    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

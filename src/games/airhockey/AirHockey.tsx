@@ -14,7 +14,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, noise, sfx, tone, unlock } from "../shared/sfx";
-import { LedNumber, useClassic } from "../shared/Classic";
 import { finishVs, readTally, type VsMode } from "../shared/vs";
 import { useTableSize } from "../cards/useTableSize";
 import { BOT, botTarget, newBot, type Bot } from "./ai";
@@ -93,7 +92,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     seat: 0 | 1;
     key: number;
   } | null>(null);
-  const [classic, toggleClassic] = useClassic("airhockey");
   const logo = useSponsorLogoImage();
 
   const wrap = useRef<HTMLDivElement>(null);
@@ -123,7 +121,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     fx: [] as Fx[],
     trail: [] as { x: number; y: number }[],
     squash: { puck: { t: 0, nx: 0, ny: 0 }, m: [0, 0] as [number, number] },
-    classic: false,
     logo: null as HTMLImageElement | null,
     landscape: false,
     reduced: false,
@@ -182,9 +179,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    g.current.classic = classic;
-  }, [classic]);
   useEffect(() => {
     g.current.logo = logo;
   }, [logo]);
@@ -257,7 +251,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
       setTimeout(() => {
         sfx.win();
         haptic([20, 40, 20, 40, 60]);
-        if (!gg.classic) particles.current?.fireworks();
+        particles.current?.fireworks();
       }, 300);
     } else {
       sfx.boom();
@@ -310,13 +304,12 @@ export function AirHockey({ locale }: { locale: Locale }) {
   /** Sounds, splashes and Hops for what happened in the last tick. */
   const react = (st: State) => {
     const gg = g.current;
-    const look = gg.classic ? "classic" : "lake";
     const twoP = gg.mode === "2p";
     for (const ev of st.ev) {
       switch (ev.k) {
         case "hit": {
           const pw = ev.power;
-          gg.fx.push(...hitFx(ev.x, ev.y, pw, look, gg.reduced));
+          gg.fx.push(...hitFx(ev.x, ev.y, pw, gg.reduced));
           gg.squash.m[ev.seat] = 1;
           const d = Math.hypot(st.puck.x - ev.x, st.puck.y - ev.y) || 1;
           gg.squash.puck = {
@@ -368,14 +361,14 @@ export function AirHockey({ locale }: { locale: Locale }) {
             ny: ev.y === 0 || ev.y === H ? 1 : 0,
           };
           if (!gg.reduced && ev.power > 500)
-            gg.fx.push(...hitFx(ev.x, ev.y, ev.power * 0.4, look, true));
+            gg.fx.push(...hitFx(ev.x, ev.y, ev.power * 0.4, true));
           break;
         case "post":
           tone(1400, 0.06, { type: "sine", vol: 0.05 });
           break;
         case "goal": {
           const scorer = ev.seat;
-          gg.fx.push(...goalFx(ev.x, scorer === 0, look, gg.reduced));
+          gg.fx.push(...goalFx(ev.x, scorer === 0, gg.reduced));
           setBanner({ text: t.goal, seat: scorer, key: performance.now() });
           if (!gg.reduced) {
             setShake(true);
@@ -412,7 +405,7 @@ export function AirHockey({ locale }: { locale: Locale }) {
           else if (scorer === 0) say("lost", pick(t.quips.youScore));
           else say("win", pick(t.quips.hopScores));
           // the canvas splash also ripples the lake around the table
-          if (!gg.classic && !gg.reduced && stage.current && canvas.current) {
+          if (!gg.reduced && stage.current && canvas.current) {
             const r = canvas.current.getBoundingClientRect();
             const sr = stage.current.getBoundingClientRect();
             const top = scorer === 0;
@@ -596,7 +589,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
         (gg.landscape ? cv.width / (H + 2 * M) : cv.width / (W + 2 * M)) || 1;
       drawFrame(ctx, {
         st,
-        look: gg.classic ? "classic" : "lake",
         logo: gg.logo,
         landscape: gg.landscape,
         k,
@@ -815,7 +807,6 @@ export function AirHockey({ locale }: { locale: Locale }) {
       }
       lesson={teachOn && !twoP ? lesson : null}
       teach={!twoP ? { onClick: toggleTeach, on: teachOn } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#2a2d33" }}
       below={
         <div className={s.bar}>
           {!touch && <span className={s.keys}>{twoP ? t.keys2p : t.keys}</span>}
@@ -833,21 +824,8 @@ export function AirHockey({ locale }: { locale: Locale }) {
       }
     >
       <div ref={wrap} className={s.wrap}>
-        {classic && (
-          <div className={s.board} style={{ width: fieldW }} aria-hidden="true">
-            <span className={s.boardSide}>
-              <i className={s.boardRed} />
-              <LedNumber value={score[0]} className={s.led} />
-            </span>
-            <span className={s.boardMid}>{t.firstTo(WIN_SCORE)}</span>
-            <span className={s.boardSide}>
-              <LedNumber value={score[1]} className={s.led} />
-              <i className={s.boardBlue} />
-            </span>
-          </div>
-        )}
         <div
-          className={`${s.field} ${classic ? s.classic : ""}`}
+          className={s.field}
           style={{ width: fieldW, height: fieldH }}
           onPointerDown={onDown}
           onPointerMove={onMove}

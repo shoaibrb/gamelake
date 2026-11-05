@@ -329,8 +329,6 @@ export type SnakeDiagram = {
   path?: string[];
   /** Cells to ring in orange (where the snake would crash or get trapped). */
   danger?: string[];
-  /** Draw in the game's Classic look (old phone screen). */
-  classic?: boolean;
 };
 
 /** Word search grid, one string of letters per row. Cells are 0-based "r,c". */
@@ -682,8 +680,6 @@ export type PingPongDiagram = {
   from?: number;
   to?: number;
   maxWidth?: number;
-  /** The game's Classic look (white on black). */
-  classic?: boolean;
 };
 
 type Pt = [number, number];
@@ -708,8 +704,6 @@ export type SpaceRocksDiagram = {
   arrows?: { from: Pt; to: Pt; color?: "lime" | "orange" | "cream" }[];
   /** Dashed border: the edges wrap around. */
   wrap?: boolean;
-  /** Draw in the game's Classic look (white vector lines on black). */
-  classic?: boolean;
 };
 
 /**
@@ -758,8 +752,6 @@ export type DinoRunDiagram = {
   /** Short labels (numbers or symbols only, e.g. "1"), at [x, height]. */
   labels?: { x: number; h: number; text: string }[];
   night?: boolean;
-  /** Draw in the game's Classic look (grey on white). */
-  classic?: boolean;
 };
 
 export type Block =

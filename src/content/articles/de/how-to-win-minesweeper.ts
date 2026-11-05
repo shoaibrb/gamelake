@@ -114,7 +114,7 @@ const article: TranslatedArticle = {
                 focus: ["1,1", "1,2", "1,3"],
               },
               alt: "Fünf geschlossene Felder über den Zahlen 1, 1, 2, 1, 1. Das mittlere 1-2-1 ist umrandet.",
-              caption: "Ein 1-2-1 entlang einer Wand aus Seerosenblättern.",
+              caption: "Ein 1-2-1 entlang einer Wand aus geschlossenen Feldern.",
             },
             {
               diagram: {
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Mit einer **Flagge** markierst du ein Feld, von dem du sicher weißt, dass es eine Mine ist. Am Computer geht das meist mit einem Rechtsklick; auf GameLake kannst du auch lange auf ein Seerosenblatt drücken oder den Modus-Button auf Flagge stellen. Flaggen sind freiwillig (du gewinnst, indem du jedes sichere Feld aufdeckst, nicht indem du jede Mine markierst), aber sie machen den nächsten Schritt möglich.",
+          text: "Mit einer **Flagge** markierst du ein Feld, von dem du sicher weißt, dass es eine Mine ist. Am Computer geht das meist mit einem Rechtsklick; auf GameLake kannst du auch lange auf ein Feld drücken oder den Modus-Button auf Flagge stellen. Flaggen sind freiwillig (du gewinnst, indem du jedes sichere Feld aufdeckst, nicht indem du jede Mine markierst), aber sie machen den nächsten Schritt möglich.",
         },
         {
           type: "p",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie setzt man bei Minesweeper eine Flagge?",
-      "Am Computer per Rechtsklick auf ein Feld. Auf GameLake kannst du auch lange auf ein Seerosenblatt drücken oder den Modus-Button auf Flagge stellen und tippen.",
+      "Am Computer per Rechtsklick auf ein Feld. Auf GameLake kannst du auch lange auf ein Feld drücken oder den Modus-Button auf Flagge stellen und tippen.",
     ],
     [
       "Was bedeutet 1-2-1 bei Minesweeper?",

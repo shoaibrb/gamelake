@@ -131,30 +131,6 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Der klassische Look auf GameLake",
-      blocks: [
-        {
-          type: "p",
-          text: "Normalerweise schwimmt Snake auf GameLake über einen gemalten See und frisst Äpfel, Beeren und goldene Lotusblüten. Schalte den **klassischen Look** ein, und es wird zur Hommage an die alten Handybildschirme: ein grünlich-grauer Hintergrund, eine Schlange aus dunklen quadratischen Pixeln, Pixel-Futter und eine Schlange, die nach einem Crash ein paarmal blinkt, wie auf den alten Handys. Regeln und Punkte ändern sich nicht, nur das Aussehen.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "Der See-Look: eine grüne Schlange auf blaugrünem Wasser, mit einem roten Apfel und orangen Beeren auf kleinen Seerosenblättern.",
-              caption: "Der See-Look.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "Dieselbe Stellung im klassischen Look: eine dunkle Pixelschlange auf einem grünlich-grauen Bildschirm, das Futter als kleine Pixelformen.",
-              caption: "Derselbe Moment im klassischen Look.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "Snake spielen auf GameLake",
       blocks: [
         {
@@ -213,10 +189,6 @@ const article: TranslatedArticle = {
     [
       "Warum wird die Schlange länger?",
       "Jeder Bissen macht sie länger, und genau das ist die Herausforderung: Je länger die Schlange, desto weniger freien Platz hast du, bis eine falsche Kurve die Runde beendet.",
-    ],
-    [
-      "Kann ich auf GameLake das alte Snake spielen?",
-      "Ja. Schalte den klassischen Look ein, dann bekommst du eine Pixelschlange auf einem grünlichen Bildschirm wie bei alten Handys. Die Regeln bleiben gleich.",
     ],
   ],
   related: [

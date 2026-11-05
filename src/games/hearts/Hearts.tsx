@@ -28,13 +28,7 @@ import { dailyNumber } from "../minesweeper/engine";
 import { useTableSize } from "../cards/useTableSize";
 import { useSponsorBack } from "../shared/SponsorContext";
 import { SponsorBoardMark } from "../shared/SponsorMark";
-import {
-  Cascade,
-  ClassicFelt,
-  celebrate,
-  useClassicCards,
-} from "../cards/Cascade";
-import type { BoardPile } from "../cards/CardBoard";
+import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
 import { CardFace } from "./CardFace";
 import cs from "../cards/cards.module.css";
@@ -225,12 +219,6 @@ export function Hearts({ locale }: { locale: Locale }) {
   const stage = useRef<HTMLDivElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const board = useRef<HTMLDivElement>(null);
-  const {
-    classic,
-    toggle: toggleClassic,
-    cascade,
-    live: classicLive,
-  } = useClassicCards("hearts");
 
   const gameRef = useRef<Game | null>(null);
   const uiRef = useRef<Ui>("pass");
@@ -320,7 +308,6 @@ export function Hearts({ locale }: { locale: Locale }) {
     selRef.current = [];
     setSel([]);
     practice.current = false;
-    cascade.current?.clear();
     if (m === "daily") {
       const day = todayKey();
       const already = store<{ pts: number; par: number }>(
@@ -613,9 +600,6 @@ export function Hearts({ locale }: { locale: Locale }) {
     if (youWon) {
       say("lost", pick(v.hop.lost));
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: winTable,
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -670,9 +654,6 @@ export function Hearts({ locale }: { locale: Locale }) {
     if (won) {
       say("lost", t.dailyWin(pts, dl.par));
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: winTable,
         cheer: () => sfx.win(),
         lake: () => particles.current?.fireworks(),
         show: () => setEnd(card),
@@ -683,25 +664,6 @@ export function Hearts({ locale }: { locale: Locale }) {
     }
   }
 
-  /** The classic win: every card, one pile per suit in the middle, bounces off the table. */
-  const winTable = () => {
-    const g = geoRef.current;
-    const piles: BoardPile[] = [0, 1, 2, 3].map((d) => {
-      const at = trickXY(g, d);
-      // Kings fly first, like the old desktop games
-      return {
-        key: `found${d}`,
-        x: at.x,
-        y: at.y,
-        cards: Array.from({ length: 13 }, (_, r) => ({
-          id: d * 13 + r,
-          up: true,
-        })),
-        slot: "none" as const,
-      };
-    });
-    return { board: board.current, piles, cw: g.tw, ch: g.th };
-  };
 
   /* ---------------------------------------------------------------- */
   /* Taps                                                               */
@@ -1308,7 +1270,6 @@ export function Hearts({ locale }: { locale: Locale }) {
               disabled: !game || !(ui === "pass" || (ui === "play" && game.hand.turn === 0)),
             }
       }
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#0b7a3b" }}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} colors={COLORS} />
@@ -1322,11 +1283,10 @@ export function Hearts({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         <div
           ref={board}
-          className={`${s.table} ${classic ? `${cs.classic} ${s.classic}` : ""}`}
+          className={s.table}
           style={
             {
               width: geo.W,
@@ -1429,7 +1389,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 style={style}
                 aria-label={cardName(x.c)}
               >
-                <CardFace c={x.c} classic={classic} compact={geo.cw < 46} />
+                <CardFace c={x.c} compact={geo.cw < 46} />
               </div>
             );
           })}
@@ -1468,7 +1428,7 @@ export function Hearts({ locale }: { locale: Locale }) {
                 aria-pressed={passing ? picked : undefined}
                 aria-disabled={myTurn && !legal ? true : undefined}
               >
-                <CardFace c={card} classic={classic} compact={geo.cw < 46} />
+                <CardFace c={card} compact={geo.cw < 46} />
               </button>
             );
           })}
@@ -1511,7 +1471,7 @@ export function Hearts({ locale }: { locale: Locale }) {
       {(summary || (online && og?.done && !oBusy && !end)) && (
         <div className={s.sumLayer}>
           <div
-            className={`${s.sum} ${classic ? s.sumClassic : ""}`}
+            className={`${s.sum}`}
             role="dialog"
             aria-label={t.handOver(summary?.handNo ?? og?.handNo ?? 1)}
           >
@@ -1595,7 +1555,6 @@ export function Hearts({ locale }: { locale: Locale }) {
         />
       )}
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

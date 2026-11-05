@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cada 700 metros la orilla se hace de noche durante un rato. Los obstáculos no cambian, pero los colores nuevos son un momento clásico para despistarse, sobre todo con el Aspecto clásico, donde el negro y el blanco se intercambian. Espéralo y no apartes la vista del borde derecho.",
+          text: "Cada 700 metros la orilla se hace de noche durante un rato. Los obstáculos no cambian, pero los colores nuevos son un momento clásico para despistarse. Espéralo y no apartes la vista del borde derecho.",
         },
         {
           type: "p",

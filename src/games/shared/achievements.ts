@@ -40,7 +40,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: "games-all", icon: "🗺️", goal: 24, value: (c) => c.allGames.filter((g) => c.p.played.includes(g)).length },
   { id: "sol-fast", icon: "⏱️", goal: 1, value: (c) => n(c, "solFast") },
   { id: "teach-10", icon: "🎓", goal: 10, value: (c) => n(c, "teach") },
-  { id: "classic-win", icon: "🕹️", goal: 1, value: (c) => n(c, "classic") },
   { id: "level-5", icon: "⭐", goal: 5, value: (c) => c.level },
   { id: "level-10", icon: "🌠", goal: 10, value: (c) => c.level },
   { id: "hats-5", icon: "🎩", goal: 5, value: (c) => c.p.hats.filter((h) => h !== "none").length },

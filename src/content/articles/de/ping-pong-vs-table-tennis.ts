@@ -112,21 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Tischtennis wurde auch zu einem der allerersten Videospiele: Frühe Heimkonsolen und Arcade-Automaten der 1970er machten daraus zwei Schläger und einen eckigen Ball auf schwarzem Bildschirm. Dieser Retro-Look lebt im **Klassischen Look** des Spiels von GameLake weiter.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "Ein schwarzer Bildschirm mit je einem weißen rechteckigen Schläger oben und unten, einem gestrichelten weißen Netz in der Mitte und einem eckigen weißen Ball.",
-          caption:
-            "Das Spiel von GameLake im Klassischen Look, im Stil der ersten Tischtennis-Videospiele.",
+          text: "Tischtennis wurde auch zu einem der allerersten Videospiele: Frühe Heimkonsolen und Arcade-Automaten der 1970er machten daraus zwei Schläger und einen eckigen Ball auf schwarzem Bildschirm.",
         },
       ],
     },

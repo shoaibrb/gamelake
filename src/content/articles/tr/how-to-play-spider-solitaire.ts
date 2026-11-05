@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "GameLake'te bir kartı en iyi yere (önce aynı türden bir karta) göndermek için ona dokun ya da sürükle. **Öğret**'te Hops iyi bir hamleyi işaretler ve nedenini söyler; örneğin gizli bir kartı açtığını ya da bir sütunu boşalttığını. Yeşil çuha masa için Klasik görünümü de açabilirsin. Kuralları öğrendikten sonra daha çok oyun kazanmak için [Spider Solitaire taktikleri](/tr/rehberler/spider-solitaire-taktikleri/) rehberini oku.",
+          text: "GameLake'te bir kartı en iyi yere (önce aynı türden bir karta) göndermek için ona dokun ya da sürükle. **Öğret**'te Hops iyi bir hamleyi işaretler ve nedenini söyler; örneğin gizli bir kartı açtığını ya da bir sütunu boşalttığını. Kuralları öğrendikten sonra daha çok oyun kazanmak için [Spider Solitaire taktikleri](/tr/rehberler/spider-solitaire-taktikleri/) rehberini oku.",
         },
       ],
     },

@@ -114,7 +114,7 @@ const article: TranslatedArticle = {
                 focus: ["1,1", "1,2", "1,3"],
               },
               alt: "Cinco casillas cerradas encima de los números 1, 1, 2, 1, 1. El 1-2-1 del medio está marcado.",
-              caption: "Un 1-2-1 junto a una pared de nenúfares.",
+              caption: "Un 1-2-1 junto a una pared de casillas cerradas.",
             },
             {
               diagram: {
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Poner una bandera** marca una casilla que sabes con seguridad que es una mina. En el ordenador suele ser con el botón derecho; en GameLake también puedes mantener pulsado un nenúfar o cambiar el botón de modo a Bandera. Las banderas son opcionales (ganas abriendo todas las casillas seguras, no marcando todas las minas), pero hacen posible el siguiente paso.",
+          text: "**Poner una bandera** marca una casilla que sabes con seguridad que es una mina. En el ordenador suele ser con el botón derecho; en GameLake también puedes mantener pulsada una casilla o cambiar el botón de modo a Bandera. Las banderas son opcionales (ganas abriendo todas las casillas seguras, no marcando todas las minas), pero hacen posible el siguiente paso.",
         },
         {
           type: "p",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se pone una bandera en el Buscaminas?",
-      "Con el botón derecho en el ordenador. En GameLake también puedes mantener pulsado un nenúfar, o cambiar el botón de modo a Bandera y tocar.",
+      "Con el botón derecho en el ordenador. En GameLake también puedes mantener pulsada una casilla, o cambiar el botón de modo a Bandera y tocar.",
     ],
     [
       "¿Qué significa 1-2-1 en el Buscaminas?",

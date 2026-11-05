@@ -18,15 +18,7 @@
     0 0 0 4px rgba(255, 255, 255, 0.18),
     0 10px 24px rgba(2, 20, 26, 0.45);
 }
-.fieldClassic {
-  border-radius: 0;
-  box-shadow:
-    0 0 0 4px #000,
-    0 0 0 8px #c0c0c0;
-}
-.fieldClassic .canvas {
-  image-rendering: pixelated;
-}
+
 .canvas {
   display: block;
   width: 100%;
@@ -63,16 +55,7 @@
   font: 700 14px var(--font-sans);
   opacity: 0.9;
 }
-.bannerClassic {
-  border-radius: 0;
-  background: #000;
-  border: 3px solid #fff;
-}
-.bannerClassic b {
-  color: #ffe24a;
-  font-family: ui-monospace, "Courier New", monospace;
-  text-transform: uppercase;
-}
+
 @keyframes bannerIn {
   0% {
     opacity: 0;
@@ -113,10 +96,6 @@
 .statLabel {
   font: 700 12px var(--font-sans);
   color: var(--ink-muted);
-}
-.pixel {
-  height: 16px;
-  color: #ff1a0d;
 }
 
 /* control labels stay on one line on narrow phones */

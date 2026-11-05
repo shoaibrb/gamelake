@@ -124,7 +124,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tous les 700 mètres, la rive passe à la nuit pendant un moment. Rien ne change pour les obstacles, mais les nouvelles couleurs sont un moment classique pour perdre sa concentration, surtout en Look classique où le noir et le blanc s'inversent. Attendez-vous-y, et gardez les yeux sur le bord droit.",
+          text: "Tous les 700 mètres, la rive passe à la nuit pendant un moment. Rien ne change pour les obstacles, mais les nouvelles couleurs sont un moment classique pour perdre sa concentration. Attendez-vous-y, et gardez les yeux sur le bord droit.",
         },
         {
           type: "p",

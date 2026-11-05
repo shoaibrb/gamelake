@@ -218,24 +218,24 @@ const de: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Minesweeper, der Klassiker, neu gebaut fürs Handy: Räume den See, ohne die Kugelfische unter den Seerosenblättern zu wecken. Jedes Spielfeld lässt sich rein logisch lösen, Raten ist also nie nötig.",
+        "Minesweeper, der Klassiker, neu gebaut fürs Handy: Räume den See, ohne die Kugelfische unter den Feldern zu wecken. Jedes Spielfeld lässt sich rein logisch lösen, Raten ist also nie nötig.",
       howTo: [
-        "Tippe auf ein beliebiges Seerosenblatt, um zu graben. Der erste Tipp ist immer sicher und deckt meist gleich eine große Wasserfläche auf.",
+        "Tippe auf ein beliebiges Feld, um zu graben. Der erste Tipp ist immer sicher und deckt meist gleich eine große Wasserfläche auf.",
         "Eine Zahl zeigt dir, wie viele Kugelfische an dieses Feld grenzen, diagonal mitgezählt.",
-        "Bist du sicher, dass unter einem Blatt ein Kugelfisch steckt, drück lange darauf (oder wechsle in den Modus Flagge), um es zu markieren.",
-        "Deck alle sicheren Blätter auf, dann ist der See geräumt. Erwischst du einen Kugelfisch, ist das Spiel vorbei.",
+        "Bist du sicher, dass unter einem Feld ein Kugelfisch steckt, drück lange darauf (oder wechsle in den Modus Flagge), um es zu markieren.",
+        "Deck alle sicheren Felder auf, dann ist der See geräumt. Erwischst du einen Kugelfisch, ist das Spiel vorbei.",
         "Wähle Leicht (9×9, 10 Kugelfische), Mittel (14×10, 21) oder Schwer (18×12, 36) oder spiel das Tagesrätsel, das für alle gleich ist.",
       ],
       tips: [
-        "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Blatt, liegt genau dort ein Kugelfisch.",
-        "Sind um eine Zahl schon alle Kugelfische mit Flaggen markiert, sind alle übrigen Blätter drumherum sicher.",
+        "Fang an den Rändern der offenen Wasserflächen an: Grenzt eine 1 nur an ein einziges geschlossenes Feld, liegt genau dort ein Kugelfisch.",
+        "Sind um eine Zahl schon alle Kugelfische mit Flaggen markiert, sind alle übrigen Felder drumherum sicher.",
         "Achte entlang von Wänden auf die Muster 1-2-1 und 1-2-2-1. Sie lösen sich immer auf dieselbe Weise auf.",
-        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops markiert die Zahlen, auf die es ankommt, und die Blätter, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
+        "Du kommst nicht weiter? Tippe auf Zeig's mir: Hops markiert die Zahlen, auf die es ankommt, und die Felder, die sie bestimmen, und erklärt warum, und der Rettungsring bewahrt dich einmal pro Spiel vor dem Aus.",
       ],
       faq: [
         ["Ist Minesweeper hier kostenlos?", "Ja. Minesweeper auf GameLake kannst du kostenlos im Browser spielen, auf Handy, Tablet und Computer, ohne Download und ohne Anmeldung."],
         ["Muss ich jemals raten?", "Nein. Jedes Spielfeld wird so erzeugt, dass es sich ab deinem ersten Tipp logisch lösen lässt."],
-        ["Wie setze ich auf dem Handy eine Flagge?", "Drück lange auf ein Seerosenblatt oder stell den Modus-Button auf Flagge und tippe dann."],
+        ["Wie setze ich auf dem Handy eine Flagge?", "Drück lange auf ein Feld oder stell den Modus-Button auf Flagge und tippe dann."],
         ["Was ist das Tagesrätsel?", "Ein Spielfeld pro Tag, für alle Spieler gleich. Deine Zeit und deine Punkte landen in der heutigen Bestenliste, und wenn du es jeden Tag löst, wächst deine Serie."],
       ],
     },
@@ -734,7 +734,7 @@ const de: GuideSet = {
       faq: [
         ["Wie spielt man das Raumschiff-Spiel am Handy?", "Wähle unter dem Himmel Zielen oder Tasten. Bei Zielen tippst du dorthin, wohin du schießen willst, und das Schiff dreht sich und schießt von selbst; halte Fliegen zum Bewegen. Bei Tasten hast du links Drehen und Fliegen und rechts Feuer."],
         ["Ist Weltraumfelsen kostenlos?", "Ja. Du spielst kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
-        ["Ist das der originale Arcade-Klassiker?", "Nein. Weltraumfelsen ist ein eigenes GameLake-Spiel im Stil des Arcade-Klassikers Asteroids von 1979, mit ähnlichen Regeln: Trägheit, Ränder, die ineinander übergehen, zerbrechende Felsen, Untertassen und Extraschiffe. Schalte den Klassischen Look ein für weiße Vektorlinien auf schwarzem Bildschirm."],
+        ["Ist das der originale Arcade-Klassiker?", "Nein. Weltraumfelsen ist ein eigenes GameLake-Spiel im Stil des Arcade-Klassikers Asteroids von 1979, mit ähnlichen Regeln: Trägheit, Ränder, die ineinander übergehen, zerbrechende Felsen, Untertassen und Extraschiffe."],
         ["Wie viele Punkte bringt jeder Felsen?", "Große 20, mittlere 50 und kleine 100. Untertassen bringen 200 (groß) oder 1.000 (klein)."],
         ["Was ist bei Leicht, Mittel und Schwer anders?", "Leicht hat 5 Schiffe, langsamere Felsen, sanfte Untertassen und eine kleinere Trefferzone. Mittel spielt sich wie in der Spielhalle. Schwer beginnt mit mehr und schnelleren Felsen und treffsicheren kleinen Untertassen ab Welle 2."],
         ["Was ist die Tageswelle?", "Jeden Tag spielen alle dasselbe Spiel auf Mittel, mit denselben Felsen in jeder Welle. Spiel sie, um deine Tagesserie zu halten und Punkte zu vergleichen."],
@@ -785,7 +785,6 @@ const de: GuideSet = {
         "Jag nicht jeder Blase hinterher. Behalte zuerst die Perle im Blick und schnapp dir ein Extra nur, wenn die Perle weit oben ist.",
         "Der Klebestamm hält die Perle fest, damit du zielen kannst: Stamm verschieben, dann loslassen und sie dorthin schicken, wo du willst.",
         "Am Lernen? Drück Zeig's mir: Hops zeichnet, wo die Perle landet, einen blassen Stamm, wo du sie fängst, und die Linie zum Stein, den sie trifft. Die Perle ist etwas langsamer, und gecoachte Runden sind Training, also nicht in der Bestenliste.",
-        "Schalt den Klassischen Look ein für einen Retro-Automatenbildschirm mit bunten Steinreihen, flachem Schläger und eckigem Ball.",
       ],
       faq: [
         ["Wie spielt man Brick Breaker?", "Schieb den Stamm unter die Perle, damit sie nach oben zurückprallt, und knack alle Steine darüber. Wo die Perle auf dem Stamm landet, bestimmt ihren Winkel. Fällt sie in den See, verlierst du ein Leben."],
@@ -850,12 +849,11 @@ const de: GuideSet = {
         ["Was ist bei Leicht, Mittel und Schwer anders?", "Leicht hat 6 Löcher und langsame Maulwürfe, die fast zwei Sekunden draußen bleiben. Mittel hat 9 Löcher und bis zu drei Maulwürfe gleichzeitig. Schwer hat 9 Löcher, Maulwürfe, die gegen Ende nach einer halben Sekunde verschwinden, und mehr Schildkröten."],
         ["Kann ich mit einem Freund spielen?", "Ja. Öffne den Tab Wettlauf und schick deinem Freund den Link, oder warte auf ein schnelles Spiel. Ihr bekommt 60 Sekunden lang genau dieselben Maulwürfe im selben Moment, seht die Punkte des anderen live, und wer mehr Punkte hat, gewinnt."],
         ["Was ist die Tagesrunde?", "Jeden Tag spielen alle dieselbe mittlere Runde, mit denselben Maulwürfen aus denselben Löchern. Spiel sie, um deine Tagesserie zu halten und Punkte zu vergleichen."],
-        ["Gibt es einen klassischen Spielautomaten-Look?", "Schalte unter dem Spiel Klassischer Look ein: Dann siehst du einen roten Spielautomaten mit leuchtend roten Ziffern für Punkte und Zeit. Die Regeln bleiben gleich."],
       ],
     },
     airhockey: {
       intro:
-        "Spiel Airhockey kostenlos online: Schieb dein Seerosenblatt über einen gläsernen Seetisch und schieß die Perle in Hops' Tor. Wer zuerst 7 Tore hat, gewinnt. Hops auf Leicht, Mittel und Schwer, 2 Spieler an einem Handy oder Computer, ein Zeig's-mir-Coach und ein klassischer Retro-Look. Ohne Download, fürs Handy gemacht.",
+        "Spiel Airhockey kostenlos online: Schieb dein Seerosenblatt über einen gläsernen Seetisch und schieß die Perle in Hops' Tor. Wer zuerst 7 Tore hat, gewinnt. Hops auf Leicht, Mittel und Schwer, 2 Spieler an einem Handy oder Computer und ein Zeig's-mir-Coach. Ohne Download, fürs Handy gemacht.",
       howTo: [
         "Zieh dein Seerosenblatt auf deiner Tischhälfte (auf dem Handy unten, am Computer links). Mit der Maus musst du sie nur bewegen; du kannst auch mit W A S D oder den Pfeiltasten steuern.",
         "Schieß die Perle in Hops' Tor, die Lücke am anderen Ende des Tisches. Über die Mittellinie darfst du nicht, also warte, bis die Perle auf deine Seite kommt.",
@@ -870,7 +868,6 @@ const de: GuideSet = {
         "Eine langsame Perle auf deiner Seite ist ein Freischuss: Stell dich dahinter, ziel auf die Torseite, die Hops nicht deckt, und schlag zu.",
         "Auf Leicht kann Hops Bandenschüsse nicht lesen. Auf Schwer schon, also misch gerade Schüsse und Banden.",
         "Am Lernen? Drück Zeig's mir: Hops markiert, wo du stehen oder welchen Schuss du spielen sollst, mit einer gepunkteten Linie für die Perle und einem Satz, warum. Die Perle ist etwas langsamer, und Spiele mit Hilfe sind Training, sie zählen nicht für deine Bilanz.",
-        "Schalt den klassischen Look ein für einen weißen Spielhallentisch mit Luftlöchern, roten und blauen Schlägern und LED-Anzeige.",
       ],
       faq: [
         ["Wie spielt man Airhockey?", "Jeder Spieler hat einen Schläger (hier ein Seerosenblatt) auf seiner Tischhälfte. Schieß den Puck (die Perle) ins gegnerische Tor und lass ihn nicht in dein eigenes. Jedes Tor zählt einen Punkt, wer zuerst 7 hat, gewinnt."],
@@ -883,7 +880,7 @@ const de: GuideSet = {
     },
     dinorun: {
       intro:
-        "Spiel das Dino-Spiel kostenlos online: In Dino Run rennt ein niedlicher kleiner Dino am Seeufer entlang, immer weiter. Spring über Schilf, Steine und Baumstämme, duck dich unter Libellen und lauf so weit du kannst, während das Tempo steigt und der Tag zur Nacht wird. Läuft auf Handy und Computer, mit klassischem Pixel-Look.",
+        "Spiel das Dino-Spiel kostenlos online: In Dino Run rennt ein niedlicher kleiner Dino am Seeufer entlang, immer weiter. Spring über Schilf, Steine und Baumstämme, duck dich unter Libellen und lauf so weit du kannst, während das Tempo steigt und der Tag zur Nacht wird. Läuft auf Handy und Computer.",
       howTo: [
         "Tippe aufs Ufer (oder drücke Leertaste oder ↑) zum Springen. Halte gedrückt für einen höheren, weiteren Sprung: Den brauchst du für lange Stämme und für zwei Hindernisse hintereinander.",
         "Wische nach unten (oder drücke ↓ oder die Duck-Taste am Handy) zum Ducken. Duck dich unter Libellen auf Kopfhöhe; tief fliegende überspringst du, hoch fliegende fliegen über dich hinweg.",
@@ -902,7 +899,6 @@ const de: GuideSet = {
         ["Wie spielt man das Dino-Spiel?", "Tippe oder drücke die Leertaste zum Springen und wische nach unten oder drücke ↓ zum Ducken. Spring über Schilf, Steine und Stämme, duck dich unter Libellen und lauf so lange wie möglich. Je weiter du kommst, desto höher die Punktzahl."],
         ["Hat das Dino-Spiel ein Ende?", "Nein, es ist ein Endlos-Lauf: Die Strecke hört nie auf. Das Tempo steigt bis zu einer Höchstgeschwindigkeit, und der Lauf endet, wenn du gegen etwas stößt."],
         ["Wie springt man höher?", "Halte den Sprung (Finger auf dem Bildschirm lassen oder Leertaste halten), statt nur kurz zu tippen. Je länger du kurz hältst, desto höher und weiter wird der Sprung."],
-        ["Gibt es einen klassischen Look?", "Ja. Schalte den klassischen Look ein für graue Pixel auf weißem Grund, im Stil des bekannten Offline-Dino-Spiels in Webbrowsern, mit eigenem Pixel-Dino und eigenen Hindernissen. Nachts kehren sich die Farben um."],
         ["Kann ich gegen Freunde laufen?", "Ja. Wähle Rennen und lauf gleichzeitig mit einem anderen Spieler dieselbe Strecke. Du siehst seinen Geister-Dino neben dir, und wer am weitesten kommt, gewinnt. Der Server spielt jeden Sprung nach und prüft die Strecke, Schummeln geht also nicht."],
         ["Ist das Spiel kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Konto."],
       ],
@@ -924,7 +920,6 @@ const de: GuideSet = {
         "Geh nach jedem Schlag zurück in die Mitte. Von dort erreichst du beide Seiten.",
         "In langen Ballwechseln wird der Ball immer schneller, also beweg dich, sobald Hops schlägt.",
         "Noch am Lernen? Drück „Zeig's mir“: Hops zeichnet den Weg des Balls, einen leuchtenden Punkt, wo er ankommt, und einen Geisterschläger, wo deiner hinmuss, mit einem Satz zum Warum. Das Spiel läuft etwas langsamer, und begleitete Spiele sind Training: Sie zählen nicht als Sieg.",
-        "Schalt den Klassischen Look ein für einen schwarz-weißen Arcade-Bildschirm mit flachen Schlägern, eckigem Ball und großen Pixelzahlen.",
       ],
       faq: [
         ["Wie spielt man Ping Pong online?", "Beweg deinen Schläger so, dass der Ball davon abprallt und am Schläger des Gegners vorbeifliegt. Am Handy wischen, am Computer Maus, W/S oder Pfeiltasten. Jedes Mal, wenn der Ball am anderen Schläger vorbeikommt, gibt es einen Punkt; wer zuerst 11 mit zwei Punkten Vorsprung hat, gewinnt."],
@@ -952,7 +947,6 @@ const de: GuideSet = {
         "Lass keinen großen Haufen gegenüber einer leeren Mulde des Gegners liegen. Zieh ihn weg oder leg einen Stein in die leere Mulde, damit nichts erbeutet werden kann.",
         "Halte gegen Ende Steine auf deiner Seite. Wenn eine Reihe leer ist, gehören die übrigen Steine ihrem Besitzer, eine volle Reihe am Schluss bringt also Punkte.",
         "Nicht weiter? Drück auf Zeig's mir: Hops leuchtet die beste Mulde an und sagt, warum: Extrazug, Beute oder eine Mulde, die du schützen solltest. Spiele mit Hilfe zählen als Training.",
-        "Schalte den klassischen Look ein für ein dunkles Holzbrett mit Glassteinen.",
       ],
       faq: [
         ["Wie spielt man Kalaha?", "Wenn du dran bist, nimmst du alle Steine aus einer deiner sechs Mulden und verteilst sie einzeln gegen den Uhrzeigersinn auf die folgenden Mulden, auch in deinen Speicher, aber nicht in den des Gegners. Endet der letzte Stein in deinem Speicher, ziehst du nochmal; endet er in deiner leeren Mulde, erbeutest du die Steine gegenüber. Ist eine Seite leer, endet das Spiel und die meisten Steine gewinnen."],
@@ -983,7 +977,6 @@ const de: GuideSet = {
         "Hast du die Dame nicht, spiel kleine Pik aus. Wer sie hält, muss sie vielleicht spielen, und du liegst sicher darunter.",
         "Achte auf die Punkte, die jeder in dieser Runde schon hat (die kleine Zahl neben dem Stand). Hat einer alle, nimm selbst ein Herz, um seinen Mond zu verhindern.",
         "Am Lernen? Drück Zeig's mir: Hops markiert die Karten zum Weitergeben oder Spielen und sagt warum. Gecoachte Spiele sind Übung und zählen nicht als Siege.",
-        "Schalte den klassischen Look ein: grüner Filz, weiße Karten, ein graues Punktefenster und hüpfende Karten, wenn du gewinnst.",
       ],
       faq: [
         ["Wie spielt man Hearts?", "Jeder bekommt 13 Karten, gibt 3 weiter und legt dann pro Stich eine Karte, wobei er die ausgespielte Farbe bedient, wenn er kann. Jedes gewonnene Herz zählt 1 Punkt, die Pik-Dame 13. Erreicht jemand 100 Punkte, gewinnt der Spieler mit den wenigsten."],
@@ -1013,7 +1006,6 @@ const de: GuideSet = {
         "Bring die Gegner zu Fall: Brauchen sie jeden Stich, halte deine hohen Karten zurück und stich ihre Gewinner.",
         "Null ansagen? Das klappt am besten ohne Asse und Könige, mit wenig Pik und niedrigen Karten in jeder Farbe. Wirf deine höchsten Karten ab, wann immer du nicht bedienen kannst.",
         "Am Lernen? Drück Zeig's mir: Hops schlägt eine Ansage vor oder hebt die Karte zum Spielen hervor und sagt in einer Zeile, warum. Spiele mit Hilfe sind Übung und zählen nicht als Siege.",
-        "Schalte den klassischen Look ein für einen grünen Filztisch, weiße Karten und ein graues Punktefenster.",
       ],
       faq: [
         ["Wie spielt man Spades?", "Vier Spieler in zwei Zweierteams sagen an, wie viele Stiche sie machen. Dann werden 13 Stiche gespielt, wobei man bedient, wenn man kann; Pik ist immer Trumpf. Erfüllt euer Team die Ansage, gibt es 10 Punkte pro Stich. Das erste Team mit 500 Punkten gewinnt."],
@@ -1026,7 +1018,7 @@ const de: GuideSet = {
     },
     pyramid: {
       intro:
-        "Spiel Solitär Pyramide kostenlos online: 28 offene Karten bilden eine Pyramide aus sieben Reihen, und du räumst sie ab, indem du freie Kartenpaare mit der Summe 13 ablegst. Ein König zählt allein 13. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer (wie oft du durch den Stapel darfst), spiel das Tagesblatt oder schalte den klassischen Look ein.",
+        "Spiel Solitär Pyramide kostenlos online: 28 offene Karten bilden eine Pyramide aus sieben Reihen, und du räumst sie ab, indem du freie Kartenpaare mit der Summe 13 ablegst. Ein König zählt allein 13. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer (wie oft du durch den Stapel darfst) oder spiel das Tagesblatt.",
       howTo: [
         "Lege zwei freie Karten ab, die zusammen 13 ergeben. Ass zählt 1, Bube 11 und Dame 12, die Paare sind also Ass+Dame (Q), 2+Bube (J), 3+10, 4+9, 5+8 und 6+7. Ein König ist allein 13: Tippe ihn an, und er ist weg.",
         "Eine Pyramidenkarte ist frei, wenn keine Karte auf ihr liegt. Verdeckte Karten sind abgedunkelt, so siehst du sofort, was spielbar ist.",
@@ -1042,7 +1034,6 @@ const de: GuideSet = {
         "Vorsicht bei zwei Karten eines Paars, die sich gegenseitig blockieren, etwa eine 4 auf der einzigen 9. Dafür brauchst du die anderen 4er und 9er, verschwende sie nicht anderswo.",
         "Auf Mittel und Schwer: Nutze eine passende Ablagekarte sofort, denn ohne Durchgänge kommt sie nicht wieder.",
         "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach einem Zug, der das Spiel lösbar hält, hebt ihn hervor und sagt in einer Zeile, warum. Gibt es keinen Weg mehr zum Sieg, rät er dir, ein paar Züge zurückzunehmen.",
-        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du die Pyramide abgeräumt hast.",
       ],
       faq: [
         ["Wie spielt man Solitär Pyramide?", "Lege freie Kartenpaare mit der Summe 13 ab (Ass 1, Bube 11, Dame 12); Könige gehen allein. Zieh Karten vom Stapel, wenn du neue Partner brauchst, und räum alle 28 Pyramidenkarten ab, um zu gewinnen."],
@@ -1071,7 +1062,6 @@ const de: GuideSet = {
         "Spiel keine 10 aus, solange das Ass der Farbe noch draußen ist: das wären 21 Punkte für die Gegner.",
         "Zähl die Trümpfe mit: es gibt 8. Sind Bube und 9 gefallen, ist dein Trumpf-Ass das höchste.",
         "Am Lernen? Drück Zeig's mir: Hops sagt, ob du nehmen oder passen sollst, oder hebt die Karte zum Spielen hervor, und erklärt in einer Zeile, warum. Spiele mit Hilfe sind Übung und zählen nicht als Siege.",
-        "Schalte den klassischen Look ein für einen grünen Filztisch und weiße Karten.",
       ],
       faq: [
         ["Wie spielt man Belote?", "Belote spielen vier Personen in zwei Teams mit 32 Karten. Nachdem Trumpf bestimmt ist, werden 8 Stiche gespielt: Farbe bedienen, sonst trumpfen. Die Karten zählen 162 Punkte pro Spiel, und das Team, das genommen hat, muss mehr machen als das andere. Das erste Team mit 1000 Punkten gewinnt."],
@@ -1134,7 +1124,6 @@ const de: GuideSet = {
         "Achte darauf, wer nicht höher kann: Wer mit einer kleinen Karte bedient, hat gezeigt, dass er in dieser Farbe nichts Höheres hat.",
         "Kurz in einer Farbe? Ist sie weg, musst du stechen, und deine kleinen Trümpfe machen Stiche.",
         "Am Lernen? Tippe auf Zeig's mir: Hops schlägt das Gebot, den Trumpf oder die Karte vor und sagt in einem Satz, warum. Spiele mit Hilfe zählen als Übung, nicht als Sieg.",
-        "Schalte den Klassik-Look ein für einen grünen Filztisch mit weißen Karten.",
       ],
       faq: [
         ["Wie spielt man Batak?", "Vier Spieler bekommen je 13 Karten und bieten, wie viele Stiche sie machen. Wer am höchsten bietet, bestimmt Trumpf und spielt aus. Man muss bedienen und über die Karte auf dem Tisch gehen, wenn man kann, und stechen, wenn man die Farbe nicht hat. Der Spielmacher schreibt seine Stiche, wenn er sein Gebot schafft, sonst verliert er das Gebot; die anderen schreiben ihre Stiche."],
@@ -1241,7 +1230,7 @@ const de: GuideSet = {
     },
     golf: {
       intro:
-        "Spiel Golf-Solitär kostenlos online: 35 offene Karten liegen in sieben Spalten, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger auf den Ablagestapel legst, egal welche Farbe. Gespielt wird über neun Löcher wie beim echten Golf: Jedes Loch zählt die Karten, die liegen bleiben, also ist weniger besser. Jedes Spiel hier wurde von einem Löser geprüft und lässt sich abräumen. Wähle Leicht, Mittel oder Schwer, spiel das Loch des Tages oder schalte den klassischen Look ein.",
+        "Spiel Golf-Solitär kostenlos online: 35 offene Karten liegen in sieben Spalten, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger auf den Ablagestapel legst, egal welche Farbe. Gespielt wird über neun Löcher wie beim echten Golf: Jedes Loch zählt die Karten, die liegen bleiben, also ist weniger besser. Jedes Spiel hier wurde von einem Löser geprüft und lässt sich abräumen. Wähle Leicht, Mittel oder Schwer oder spiel das Loch des Tages.",
       howTo: [
         "Die unterste Karte jeder Spalte ist frei. Leg sie auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte: Eine 7 passt auf eine 6 oder eine 8. Die Farbe ist egal.",
         "Tippe eine freie Karte an oder zieh sie auf den Ablagestapel. Auf Leicht leuchten die passenden Karten auf.",
@@ -1257,7 +1246,6 @@ const de: GuideSet = {
         "Geh sparsam mit dem Talon um: Sind die Spalten leer, zieht jede Talonkarte, die du nicht gebraucht hast, einen weiteren Schlag von deinem Ergebnis ab.",
         "Auf Schwer beendet ein König auf dem Ablagestapel deine Serie: Spiel Könige, wenn sonst ohnehin nichts passt.",
         "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach dem Zug, der den Tisch abräumbar hält, hebt ihn hervor und sagt in einer Zeile, warum.",
-        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du ein Loch abgeräumt hast.",
       ],
       faq: [
         ["Wie spielt man Golf-Solitär?", "Leg die unterste Karte einer der sieben Spalten auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte, egal welche Farbe. Passt nichts, zieh eine neue Karte vom Talon. Räum alle 35 Karten ab, um auf dem Loch das beste Ergebnis zu erzielen."],
@@ -1270,7 +1258,7 @@ const de: GuideSet = {
     },
     tripeaks: {
       intro:
-        "Spiel TriPeaks-Solitär kostenlos online: 28 Karten bilden drei überlappende Gipfel, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger als die Karte auf dem Ablagestapel spielst, egal welche Farbe. Lange Serien bringen immer mehr Punkte, und jede Gipfelkarte gibt einen Bonus. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer, spiel das Tagesblatt oder schalte den klassischen Look ein.",
+        "Spiel TriPeaks-Solitär kostenlos online: 28 Karten bilden drei überlappende Gipfel, und du räumst sie ab, indem du Karten einen Rang höher oder niedriger als die Karte auf dem Ablagestapel spielst, egal welche Farbe. Lange Serien bringen immer mehr Punkte, und jede Gipfelkarte gibt einen Bonus. Jedes Spiel hier wurde von einem Löser geprüft und ist lösbar. Wähle Leicht, Mittel oder Schwer oder spiel das Tagesblatt.",
       howTo: [
         "Die untere Reihe mit zehn Karten liegt von Anfang an offen. Eine Karte ist spielbar, wenn nichts auf ihr liegt: Tippe sie an oder zieh sie auf den Ablagestapel.",
         "Sie muss einen Rang höher oder niedriger sein als die oberste Karte des Ablagestapels: Eine 9 passt auf eine 8 oder eine 10. Die Farbe ist egal. Auf Leicht und Mittel sind König und Ass Nachbarn (Q–K–A–2), auf Schwer nicht.",
@@ -1286,7 +1274,6 @@ const de: GuideSet = {
         "Kümmere dich um alle drei Gipfel. Ein vergessener Gipfel hält seine verdeckten Karten bis zum Schluss fest.",
         "Zieh nur, wenn nichts Sinnvolles passt: Jede Talonkarte, die du nicht brauchst, bringt beim Sieg Punkte.",
         "Festgefahren? Drück Zeig's mir: Hops fragt den Löser nach einem Zug, der das Spiel lösbar hält, hebt ihn hervor und sagt in einer Zeile, warum, ohne eine verdeckte Karte zu verraten.",
-        "Schalte den klassischen Look ein für grünen Filz, weiße Karten und hüpfende Karten, wenn du gewinnst.",
       ],
       faq: [
         ["Wie spielt man TriPeaks-Solitär?", "Leg jede offene Karte, auf der nichts liegt, auf den Ablagestapel, wenn sie einen Rang höher oder niedriger ist als dessen oberste Karte, egal welche Farbe. Karten drehen sich um, sobald sie frei liegen. Passt nichts, zieh eine Karte vom Talon. Räum alle drei Gipfel ab, um zu gewinnen."],
@@ -1380,7 +1367,7 @@ const de: GuideSet = {
         "Überleg zweimal, bevor du Hops' Karte paarst: Er kann mit einem Drilling für 6 antworten.",
         "Heb dir eine kleine Karte für das Ende der Runde auf: Sie kann dir die 31 oder den Punkt fürs Go bringen.",
         "Am Lernen? Drück Zeig's mir: Hops wählt die zwei besten Karten für die Krippe oder die beste Karte zum Legen und sagt, warum. Gecoachte Partien zählen als Übung.",
-        "Schalte Schnell ein für flottere Züge und Wertungen, oder den Klassischen Look für grünen Filz und ein Holzbrett.",
+        "Schalte Schnell ein für flottere Züge und Wertungen.",
       ],
       faq: [
         ["Wie spielt man Cribbage?", "Jeder Spieler bekommt 6 Karten und legt 2 in die Krippe des Gebers, dann wird eine Startkarte aufgedeckt. Abwechselnd werden Karten gelegt, ohne 31 zu überschreiten; Fünfzehner, Paare, Folgen und die letzte Karte bringen Punkte. Danach werden beide Hände und die Krippe mit der Startkarte gezählt. Die Punkte werden auf einem Brett gesteckt, und wer zuerst 121 erreicht, gewinnt."],

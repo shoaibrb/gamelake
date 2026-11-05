@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import {
@@ -98,9 +98,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("spider");
-  // where the foundations are, for the classic win cascade
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -124,12 +121,11 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
       setElapsed(0);
       setStatus("ready");
       setEnd(null);
-      cascade.current?.clear();
       setLesson(null);
       setHintCards([]);
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t.hop.start, say, cascade],
+    [c, t.hop.start, say],
   );
 
   useEffect(() => {
@@ -201,12 +197,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
       setProfile({ ...p });
       say("win", "🕸️🎉");
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: () => ({
-          board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null,
-          ...table.current,
-        }),
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -234,7 +224,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
           }),
       });
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive, SAVE, start],
+    [elapsed, mode, profile, say, t, c, locale, begin, SAVE, start],
   );
 
   const commit = useCallback(
@@ -363,7 +353,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
     key.startsWith("tab") ? Number(key.slice(3)) : -1;
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   const canPick = useCallback(
@@ -443,7 +432,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round((state.done.length / 8) * 100)}
       end={end}
       help={`${t.help} (${t.suits(SUITS[mode])})`}
@@ -470,7 +458,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
@@ -483,7 +470,7 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
             onTap={onTap}
             onDrop={onDrop}
             hint={hintCards}
-            classic={classic}
+           
             ariaLabel="Spider Solitaire"
           />
         )}
@@ -492,7 +479,6 @@ export function Spider({ locale, suits }: { locale: Locale; suits?: 1 | 4 }) {
         </span>
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

@@ -208,10 +208,6 @@ const article: Article = {
           ],
         },
         {
-          type: "p",
-          text: "There's also a **Classic look** switch under the game: it turns the lake into a retro arcade screen with coloured brick rows on black, a flat paddle and a square ball.",
-        },
-        {
           type: "tip",
           text: "New to the game? Press **Teach me**. Each time the pearl falls, Hops draws where it will come down, a faint log showing where to catch it, and the line it will then take to a brick he picked, and says it in one sentence. The pearl moves a little slower, and a coached run counts as practice, so it stays off the leaderboard.",
         },

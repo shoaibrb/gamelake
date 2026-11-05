@@ -252,7 +252,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kolay'la başla: 5×5'lik tahtada dokuz kare fazladır, böylece ezilmeden köşeyi ve zinciri çalışabilirsin. Orada 2048'e ulaşınca Orta'ya geç. 2048'i yaptığında **Devam et**'e basıp tam olarak aynı yöntemle 4096'ya yüklenebilirsin. Özgün oyunun bej taşlarını mı tercih edersin? **Klasik görünüm**'ü aç.",
+          text: "Kolay'la başla: 5×5'lik tahtada dokuz kare fazladır, böylece ezilmeden köşeyi ve zinciri çalışabilirsin. Orada 2048'e ulaşınca Orta'ya geç. 2048'i yaptığında **Devam et**'e basıp tam olarak aynı yöntemle 4096'ya yüklenebilirsin.",
         },
         {
           type: "p",

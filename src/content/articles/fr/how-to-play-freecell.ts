@@ -184,7 +184,6 @@ const article: TranslatedArticle = {
             "**Toucher pour déplacer :** touchez une carte et elle va au meilleur endroit : sur une fondation si possible, puis sur une colonne, une colonne vide, puis une cellule libre. Vous pouvez aussi faire glisser les cartes.",
             "**Rangement automatique :** les As et les 2 montent tout seuls, comme toute carte dont les deux cartes de l'autre teinte d'un rang inférieur sont déjà rangées, puisque plus rien ne pourrait avoir besoin de s'y poser.",
             "**Annuler et Apprends-moi :** annulez jusqu'à 60 coups, ou laissez Hops surligner un bon coup et expliquer pourquoi, par exemple quelle petite carte il permet de dégager.",
-            "**Look classique :** passez à un tapis de feutre vert si vous préférez le style traditionnel.",
           ],
         },
         {

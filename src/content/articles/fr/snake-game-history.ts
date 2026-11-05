@@ -131,30 +131,6 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Le Look classique de GameLake",
-      blocks: [
-        {
-          type: "p",
-          text: "Le serpent de GameLake nage d'habitude sur un lac peint, en mangeant des pommes, des baies et des lotus dorés. Activez le **Look classique** et il rend hommage aux vieux écrans de téléphone : un fond gris-vert, un serpent en pixels carrés foncés, une nourriture en pixel art, et un serpent qui clignote quelques fois après s'être cogné, comme sur les anciens téléphones. Les règles et le score ne changent pas, seulement l'apparence.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "L'apparence lac : un serpent vert sur une eau bleu-vert, avec une pomme rouge et des baies orange sur de petits nénuphars.",
-              caption: "L'apparence lac.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "La même position avec le Look classique : un serpent en pixels foncés sur un écran gris-vert, avec la nourriture dessinée en petites formes pixelisées.",
-              caption: "Le même moment avec le Look classique.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "Jouer au jeu du serpent sur GameLake",
       blocks: [
         {
@@ -213,10 +189,6 @@ const article: TranslatedArticle = {
     [
       "Pourquoi le serpent s'allonge-t-il ?",
       "Chaque bouchée le rallonge, et c'est tout le défi : plus le serpent est long, moins il reste de place libre, jusqu'à ce qu'un mauvais virage mette fin à la partie.",
-    ],
-    [
-      "Peut-on jouer au jeu du serpent à l'ancienne sur GameLake ?",
-      "Oui. Activez le Look classique pour un serpent en pixels sur un écran verdâtre façon téléphone. Les règles restent les mêmes.",
     ],
   ],
   related: [

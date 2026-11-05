@@ -131,30 +131,6 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "O Visual clássico do GameLake",
-      blocks: [
-        {
-          type: "p",
-          text: "Normalmente, o jogo da cobrinha do GameLake nada por um lago pintado, comendo maçãs, frutinhas e lótus douradas. Ligue o **Visual clássico** e ele vira uma homenagem àquelas telas de celular antigas: um fundo cinza-esverdeado, uma cobrinha feita de pixels quadrados escuros, comida em pixel art e uma cobrinha que pisca algumas vezes depois de bater, como nos celulares antigos. As regras e a pontuação não mudam, só o visual.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "O visual do lago: uma cobrinha verde sobre água azul-esverdeada, com uma maçã vermelha e frutinhas laranja em pequenas vitórias-régias.",
-              caption: "O visual do lago.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "A mesma posição no Visual clássico: uma cobrinha de pixels escuros numa tela cinza-esverdeada, com a comida desenhada como pequenas formas de pixels.",
-              caption: "O mesmo momento no Visual clássico.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "Jogando o jogo da cobrinha no GameLake",
       blocks: [
         {
@@ -213,10 +189,6 @@ const article: TranslatedArticle = {
     [
       "Por que a cobrinha cresce?",
       "Cada mordida acrescenta tamanho, e esse é todo o desafio: quanto mais comprida a cobrinha, menos espaço livre você tem, até que uma curva errada acaba a partida.",
-    ],
-    [
-      "Dá para jogar o jogo da cobrinha à moda antiga no GameLake?",
-      "Dá. Ligue o Visual clássico para ter uma cobrinha de pixels numa tela esverdeada estilo celular antigo. As regras continuam as mesmas.",
     ],
   ],
   related: [

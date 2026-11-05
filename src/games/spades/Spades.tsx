@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as RPointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import { mulberry32, suitOf, type Card } from "../cards/cards";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
-import type { BoardPile } from "../cards/CardBoard";
+import { celebrate } from "../cards/Cascade";
 import { useTableSize } from "../cards/useTableSize";
 import { useSponsorBack } from "../shared/SponsorContext";
 import { SponsorBoardMark } from "../shared/SponsorMark";
@@ -185,7 +184,6 @@ export function Spades({ locale }: { locale: Locale }) {
   const wrap = useRef<HTMLDivElement>(null);
   const center = useRef<HTMLDivElement>(null);
   const seatEls = useRef<(HTMLDivElement | null)[]>([null, null, null, null]);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("spades");
   const size = useTableSize(wrap, true);
 
   const later = (ms: number, fn: () => void) => timers.current.push(window.setTimeout(fn, ms));
@@ -296,7 +294,6 @@ export function Spades({ locale }: { locale: Locale }) {
     setSetup(false);
     setSel(null);
     setSweep("gone");
-    cascade.current?.clear();
     coached.current = false;
     seedRef.current = (Math.random() * 2 ** 31) >>> 0;
     parRef.current = null;
@@ -316,7 +313,6 @@ export function Spades({ locale }: { locale: Locale }) {
     setSetup(false);
     setSel(null);
     setSweep("gone");
-    cascade.current?.clear();
     coached.current = false;
     const day = todayKey();
     seedRef.current = hashSeed(`gamelake-spades-${day}`);
@@ -516,9 +512,6 @@ export function Spades({ locale }: { locale: Locale }) {
       return;
     }
     celebrate({
-      classic: classicLive.current,
-      cascade: cascade.current,
-      table: winTable,
       cheer: () => {
         sfx.win();
         haptic([20, 40, 20, 40, 60]);
@@ -558,9 +551,6 @@ export function Spades({ locale }: { locale: Locale }) {
       });
     if (!won) return setTimeout(show, 700);
     celebrate({
-      classic: classicLive.current,
-      cascade: cascade.current,
-      table: winTable,
       cheer: () => {
         sfx.win();
         haptic([20, 40, 20, 40, 60]);
@@ -569,21 +559,6 @@ export function Spades({ locale }: { locale: Locale }) {
       show,
     });
   }
-
-  /** Where the classic win launches its cards from: one pile per suit, at the four trick spots. */
-  const winTable = () => {
-    const board = center.current;
-    const w = board?.clientWidth ?? 200;
-    const h = board?.clientHeight ?? 160;
-    const piles: BoardPile[] = [0, 1, 2, 3].map((k) => ({
-      key: `found${k}`,
-      x: w * [0.5, 0.25, 0.5, 0.75][k] - geo.tw / 2,
-      y: h * [0.72, 0.5, 0.28, 0.5][k] - geo.th / 2,
-      cards: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((r) => ({ id: k * 13 + r, up: true })),
-      slot: "foundation" as const,
-    }));
-    return { board, piles, cw: geo.tw, ch: geo.th };
-  };
 
   // ---- the player's moves -------------------------------------------------------------------------
   const myTurnOffline = !online && !!m && m.turn === 0 && (m.phase === "bid" || m.phase === "play") && !setup && !end;
@@ -973,7 +948,6 @@ export function Spades({ locale }: { locale: Locale }) {
               disabled: !m || !myTurnOffline || !!setup || blindOffer,
             }
       }
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#0b7a3b" }}
       below={
         online ? (
           <OnlineBar table={table} locale={locale} />
@@ -1056,8 +1030,7 @@ export function Spades({ locale }: { locale: Locale }) {
         ) : null
       }
     >
-      {classic && <ClassicFelt />}
-      <div ref={wrap} className={`${s.wrap} ${classic ? s.classic : ""} ${geo.phone ? s.phone : ""}`} style={{ "--cw": `${geo.cw}px`, "--ch": `${geo.ch}px`, "--tw": `${geo.tw}px`, "--th": `${geo.th}px` } as CSSProperties}>
+      <div ref={wrap} className={`${s.wrap} ${geo.phone ? s.phone : ""}`} style={{ "--cw": `${geo.cw}px`, "--ch": `${geo.ch}px`, "--tw": `${geo.tw}px`, "--th": `${geo.th}px` } as CSSProperties}>
         {showTable ? (
           <>
             <div className={s.tableGrid}>
@@ -1071,7 +1044,7 @@ export function Spades({ locale }: { locale: Locale }) {
                     <CardView
                       key={`${p.c}`}
                       c={p.c}
-                      classic={classic}
+                     
                       className={`${s.tcard} ${s[`from${r}`]} ${won && p.s === trickWinner ? s.winner : ""} ${won && sweep === "sweeping" ? s[`to${rel(trickWinner!)}`] : ""}`}
                       style={{ zIndex: k + 1 }}
                     />
@@ -1158,7 +1131,7 @@ export function Spades({ locale }: { locale: Locale }) {
                     onFocus={() => setSel(card)}
                   >
                     {showHand ? (
-                      <CardFace c={card} classic={classic} compact={geo.cw < 46} />
+                      <CardFace c={card} compact={geo.cw < 46} />
                     ) : sponsorBack ? (
                       <span className={s.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} />
                     ) : (
@@ -1235,7 +1208,6 @@ export function Spades({ locale }: { locale: Locale }) {
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

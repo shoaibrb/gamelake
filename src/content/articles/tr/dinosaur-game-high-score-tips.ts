@@ -126,7 +126,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Her 700 metrede kıyı bir süreliğine geceye döner. Engellerde hiçbir şey değişmez ama yeni renkler dikkatin dağılması için klasik bir andır, özellikle siyahla beyazın yer değiştirdiği Klasik görünümde. Bunu bekle ve gözünü sağ kenardan ayırma.",
+          text: "Her 700 metrede kıyı bir süreliğine geceye döner. Engellerde hiçbir şey değişmez ama yeni renkler dikkatin dağılması için klasik bir andır. Bunu bekle ve gözünü sağ kenardan ayırma.",
         },
         {
           type: "p",

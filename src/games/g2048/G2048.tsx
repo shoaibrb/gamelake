@@ -10,7 +10,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { useClassic } from "../shared/Classic";
 import sh from "../shared/shell.module.css";
 import { canMove, maxTile, move, settle, start, type Dir, type State } from "./engine";
 import { g2048Strings } from "./strings";
@@ -88,7 +87,6 @@ export function G2048({ locale }: { locale: Locale }) {
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const day = useRef<string | null>(null);
   const recorded = useRef(false);
-  const [classic, toggleClassic] = useClassic("2048");
   /** "Teach me": the swipe Hops suggests, the cells he points at, and why. */
   const [lesson, setLesson] = useState<(Lesson2048 & { text: string }) | null>(null);
 
@@ -468,7 +466,6 @@ export function G2048({ locale }: { locale: Locale }) {
       }
       lesson={race ? null : (lesson?.text ?? null)}
       teach={!race ? { onClick: useTeach, disabled: over || !!end } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#faf8ef" }}
       below={
         race ? (
           <div className={s.raceBox}>
@@ -497,7 +494,7 @@ export function G2048({ locale }: { locale: Locale }) {
       >
         {size.w > 0 && (
           <div
-            className={`${s.board} ${classic ? s.classic : ""}`}
+            className={`${s.board}`}
             style={{ width: boardPx, height: boardPx, "--cell": `${cell}px`, "--gap": `${gap}px`, "--n": state.n } as CSSProperties}
             onPointerDown={down}
             onPointerUp={up}

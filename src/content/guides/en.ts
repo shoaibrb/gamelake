@@ -218,24 +218,24 @@ const en: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Classic Minesweeper, rebuilt for phones: clear the lake without waking the pufferfish hiding under the lily pads. Every board can be solved by logic alone, so you never have to guess.",
+        "Classic Minesweeper, rebuilt for phones: clear the lake without waking the pufferfish hiding under the squares. Every board can be solved by logic alone, so you never have to guess.",
       howTo: [
-        "Tap any lily pad to dig. Your first tap is always safe and usually opens a big patch of water.",
+        "Tap any square to dig. Your first tap is always safe and usually opens a big patch of water.",
         "A number shows how many pufferfish touch that square, including diagonals.",
-        "When you're sure a pad hides a pufferfish, long-press it (or switch to Flag mode) to mark it.",
-        "Open every safe pad to clear the lake. Tapping a pufferfish ends the game.",
+        "When you're sure a square hides a pufferfish, long-press it (or switch to Flag mode) to mark it.",
+        "Open every safe square to clear the lake. Tapping a pufferfish ends the game.",
         "Pick Easy (9×9, 10 pufferfish), Medium (14×10, 21) or Hard (18×12, 36), or play the Daily lake that's the same for everyone.",
       ],
       tips: [
-        "Start from the edges of open water: a 1 touching only one closed pad means that pad is a pufferfish.",
-        "If a number already has all its pufferfish flagged, every other pad around it is safe.",
+        "Start from the edges of open water: a 1 touching only one closed square means that square is a pufferfish.",
+        "If a number already has all its pufferfish flagged, every other square around it is safe.",
         "Look for 1-2-1 and 1-2-2-1 patterns along walls; they always resolve the same way.",
-        "Stuck? Tap Teach me: Hops lights up the numbers to read and the pads they decide, and explains why, and the life ring saves you once per game.",
+        "Stuck? Tap Teach me: Hops lights up the numbers to read and the squares they decide, and explains why, and the life ring saves you once per game.",
       ],
       faq: [
         ["Is this Minesweeper free?", "Yes. GameLake Minesweeper is free in your browser on phone, tablet and computer, with no download and no sign-up."],
         ["Do I ever have to guess?", "No. Every board is generated so it can be solved with logic from your first tap."],
-        ["How do I place a flag on a phone?", "Long-press a lily pad, or switch the mode button to Flag and tap."],
+        ["How do I place a flag on a phone?", "Long-press a square, or switch the mode button to Flag and tap."],
         ["What is the Daily lake?", "One board per day, the same for every player. Your time and score go on today's leaderboard, and solving it every day builds your streak."],
       ],
     },
@@ -733,7 +733,7 @@ const en: GuideSet = {
       faq: [
         ["How do you play the asteroid game on a phone?", "Pick Aim or Pad under the sky. With Aim, touch where you want to shoot and the ship turns and fires on its own; hold Fly to move. With Pad you get turn and fly buttons on the left and a Fire button on the right."],
         ["Is Space Rocks free?", "Yes. It's free in your browser on phone, tablet or computer, with no download and no account."],
-        ["Is this the original arcade game?", "No. Space Rocks is GameLake's own game in the style of the 1979 arcade classic Asteroids, with the same kind of rules: momentum, screen wrap, rocks that split, saucers and extra ships. Switch on Classic look for white vector lines on a black screen."],
+        ["Is this the original arcade game?", "No. Space Rocks is GameLake's own game in the style of the 1979 arcade classic Asteroids, with the same kind of rules: momentum, screen wrap, rocks that split, saucers and extra ships."],
         ["How many points is each rock worth?", "Big rocks 20, medium rocks 50 and small rocks 100. Saucers are worth 200 (big) or 1,000 (small)."],
         ["What's different on Easy, Medium and Hard?", "Easy has 5 ships, slower rocks, gentle saucers and a smaller hit area. Medium plays like the arcade. Hard starts with more, faster rocks and sharp-shooting small saucers from wave 2."],
         ["What is the Daily wave?", "Every day everyone gets the same Medium game, with the same rocks in every wave. Play it to keep your daily streak going and compare scores."],
@@ -784,7 +784,6 @@ const en: GuideSet = {
         "Don't chase every bubble. Keep your eye on the pearl first and only grab a power-up when the pearl is high up.",
         "Sticky log lets you catch the pearl and aim it: move the log, then lift your finger to send it where you want.",
         "Learning? Press Teach me: Hops draws where the pearl will come down, a faint log where to catch it and the line to the brick it will hit. The pearl moves a bit slower, and coached runs are practice, so they stay off the leaderboard.",
-        "Switch on the Classic look for a retro arcade screen with coloured brick rows, a flat paddle and a square ball.",
       ],
       faq: [
         ["How do you play Brick Breaker?", "Move the log under the pearl so it bounces back up, and break all the bricks above you. The spot where the pearl lands on the log sets its angle. If it falls into the lake you lose a life."],
@@ -849,12 +848,11 @@ const en: GuideSet = {
         ["What's different on Easy, Medium and Hard?", "Easy has 6 holes and slow moles that stay up for almost two seconds. Medium has 9 holes and up to three moles at once. Hard has 9 holes, moles that hide in about half a second by the end, and more turtles."],
         ["Can I play Whack-a-Mole with a friend?", "Yes. Open the Race tab and send your friend the link, or wait for a quick match. You both get exactly the same moles at the same moments for 60 seconds, you see each other's score live, and the most points wins."],
         ["What is the Daily round?", "Every day everyone gets the same Medium round, with the same moles popping up in the same holes. Play it to keep your daily streak going and compare scores with friends."],
-        ["Is there a classic arcade version?", "Switch on Classic look under the game for a red arcade-cabinet skin with glowing red digits for your score and time. The rules stay the same."],
       ],
     },
     airhockey: {
       intro:
-        "Play Air Hockey free online: slide your lily pad across a glassy lake table and smash the pearl into Hops' goal. First to 7 wins. Easy, Medium and Hard Hops, 2 players on one phone or computer, a Teach me coach and a retro Classic look. No download, made for phones.",
+        "Play Air Hockey free online: slide your lily pad across a glassy lake table and smash the pearl into Hops' goal. First to 7 wins. Easy, Medium and Hard Hops, 2 players on one phone or computer and a Teach me coach. No download, made for phones.",
       howTo: [
         "Drag your lily pad on your half of the table (the bottom half on a phone, the left half on a computer). With a mouse, just move it; you can also steer with W A S D or the arrow keys.",
         "Hit the pearl into Hops' goal, the gap in the far end of the table. You can't cross the centre line, so wait for the pearl to come to your side.",
@@ -869,7 +867,6 @@ const en: GuideSet = {
         "A slow pearl on your side is a free shot: line up behind it, aim for the side of the goal Hops isn't covering, then swing.",
         "On Easy, Hops can't read bank shots. On Hard, he can, so mix straight shots and banks to keep him guessing.",
         "Learning? Press Teach me: Hops marks where to stand or the shot to take, with a dotted line for the pearl and one line saying why. The pearl moves a bit slower, and coached matches are practice, so they don't count for your record.",
-        "Switch on the Classic look for a white arcade table with air holes, red and blue mallets and an LED scoreboard.",
       ],
       faq: [
         ["How do you play Air Hockey?", "Each player has a mallet (here, a lily pad) on their own half of the table. Hit the puck (the pearl) into the other player's goal and stop it going into yours. Every goal scores a point, and the first to 7 wins."],
@@ -882,7 +879,7 @@ const en: GuideSet = {
     },
     dinorun: {
       intro:
-        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along the lakeshore. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers, with a pixel Classic look.",
+        "Play the dinosaur game free online: Dino Run is an endless runner where a cute little dino races along the lakeshore. Jump the reeds, rocks and logs, duck under the dragonflies and see how far you can go as the speed climbs and day turns to night. Works on phones and computers.",
       howTo: [
         "Tap the shore (or press Space or ↑) to jump. Hold it down for a higher, longer jump: you'll need that for long logs and for two obstacles in a row.",
         "Swipe down (or press ↓, or the duck button on phones) to duck. Duck under dragonflies flying at head height; low ones you jump, high ones fly over you.",
@@ -901,7 +898,6 @@ const en: GuideSet = {
         ["How do you play the dinosaur game?", "Tap or press Space to jump and swipe down or press ↓ to duck. Jump over reeds, rocks and logs, duck under dragonflies, and keep running as long as you can. The further you run, the higher your score."],
         ["Does the dinosaur game ever end?", "No, it's an endless runner: the course never runs out. It keeps speeding up until it reaches its top speed, so the run ends when you bump into something."],
         ["How do you jump higher in Dino Run?", "Hold the jump (keep your finger down, or hold Space) instead of tapping. The longer you hold, up to a short moment, the higher and longer the jump."],
-        ["Is there a Classic look?", "Yes. Switch on Classic look for grey pixels on a white background, in the style of the famous offline dinosaur game in web browsers, with its own pixel dino and obstacles. The colours flip at night, too."],
         ["Can I race a friend?", "Yes. Choose Race to run the same course as another player at the same time. You see their ghost dino running beside you, and whoever runs furthest wins. The table replays every jump and duck to check the distance, so scores can't be faked."],
         ["Is Dino Run free?", "Yes. Play free in your browser on phone, tablet or computer, with no download and no account."],
       ],
@@ -923,7 +919,6 @@ const en: GuideSet = {
         "After every hit, slide back towards the middle. From there you can reach a shot to either side.",
         "In long rallies the ball keeps speeding up, so start moving as soon as Hops hits it.",
         "Learning? Press Teach me: Hops draws the ball's path, a glowing spot where it will arrive and a ghost paddle where yours should be, with one line on why. The game slows down a little, and coached games are practice, so they don't count as wins.",
-        "Switch on the Classic look for a black-and-white arcade screen with blocky paddles, a square ball and big pixel numbers.",
       ],
       faq: [
         ["How do you play ping pong online?", "Move your paddle so the ball bounces off it and back past your opponent. Drag on a phone, or use the mouse, W/S or the arrow keys on a computer. Win a point every time the ball gets past the other paddle; first to 11 with a two-point lead wins."],
@@ -951,7 +946,6 @@ const en: GuideSet = {
         "Don't leave a big pile across from one of your opponent's empty pits. Move it, or drop a stone into their empty pit to block the capture.",
         "Keep some stones on your side late in the game. When a row empties, the stones left go to their owner, so a full row at the end is worth points.",
         "Stuck? Press Teach me: Hops lights up the best pit and says why, whether it's an extra turn, a capture or a pit to protect. Coached games count as practice.",
-        "Switch on the Classic look for a dark wooden board with glass stones.",
       ],
       faq: [
         ["How do you play Mancala?", "On your turn, pick up all the stones from one of your six pits and sow them one by one into the following pits, counter-clockwise, including your own store but not your opponent's. Land the last one in your store to play again, or in an empty pit of yours to capture the stones opposite. The game ends when one side is empty, and the most stones wins."],
@@ -982,7 +976,6 @@ const en: GuideSet = {
         "If you don't have the Queen, lead low spades. Whoever holds her may be forced to play her, and you are safe below her.",
         "Watch the points each player has taken this hand (the small number by their score). If one player has every point so far, take a heart yourself to stop them shooting the moon.",
         "Learning? Press Teach me: Hops highlights the cards to pass or the card to play and says why in one line. Coached games are practice, so they don't count as wins.",
-        "Switch on the Classic look for a green felt table, white cards with pips and a grey score window, with the bouncing-cards finish when you win.",
       ],
       faq: [
         ["How do you play Hearts?", "Each player gets 13 cards, passes 3, and then plays one card per trick, following the suit that was led when they can. Every heart you win is 1 point and the Queen of spades is 13. When someone reaches 100 points, the player with the fewest points wins."],
@@ -1012,7 +1005,6 @@ const en: GuideSet = {
         "Set the other team: when they need every trick, hold on to your high cards and trump their winners.",
         "Bidding Nil? It works best with no Aces or Kings, few spades and low cards in every suit. Throw away your highest cards whenever you can't follow suit.",
         "Learning? Press Teach me: Hops suggests a bid or highlights the card to play and says why in one line. Coached games are practice, so they don't count as wins.",
-        "Switch on the Classic look for a green felt table with white cards and a grey score window.",
       ],
       faq: [
         ["How do you play Spades?", "Four players in two teams of two each bid how many tricks they'll take. Then you play 13 tricks, following suit when you can; spades are always trump. Make your team's bid to score 10 points a trick. The first team to 500 points wins."],
@@ -1025,7 +1017,7 @@ const en: GuideSet = {
     },
     pyramid: {
       intro:
-        "Play Pyramid Solitaire free online: 28 cards sit face up in a seven-row pyramid, and you clear it by removing pairs of uncovered cards that add up to 13. Kings are 13 on their own. Every deal here has been checked by a solver and can be won. Choose Easy, Medium or Hard (how often you may go through the deck), play the Daily deal, or switch on the Classic look.",
+        "Play Pyramid Solitaire free online: 28 cards sit face up in a seven-row pyramid, and you clear it by removing pairs of uncovered cards that add up to 13. Kings are 13 on their own. Every deal here has been checked by a solver and can be won. Choose Easy, Medium or Hard (how often you may go through the deck) or play the Daily deal.",
       howTo: [
         "Remove two uncovered cards that add up to 13. An Ace counts 1, a Jack 11 and a Queen 12, so the pairs are A+Q, 2+J, 3+10, 4+9, 5+8 and 6+7. A King is 13 alone: tap it and it's gone.",
         "A pyramid card is uncovered when no card lies on top of it. Covered cards are dimmed, so you can see at a glance what can play.",
@@ -1041,7 +1033,6 @@ const en: GuideSet = {
         "Watch out for two cards of the same pair blocking each other, like a 4 lying on its only 9. You'll need the other 4s and 9s for them, so don't spend those elsewhere.",
         "On Medium and Hard, use a pile card when it fits: once you're out of turns it won't come back.",
         "Stuck? Press Teach me: Hops asks the solver for a move that keeps the deal winnable, highlights it and says why in one line. If no winning line is left, he tells you to undo a few moves.",
-        "Switch on the Classic look for green felt and white cards, with the bouncing-cards finish when you clear the pyramid.",
       ],
       faq: [
         ["How do you play Pyramid Solitaire?", "Remove pairs of uncovered cards that add up to 13 (Ace 1, Jack 11, Queen 12); Kings go on their own. Turn cards from the deck when you need new partners, and clear all 28 pyramid cards to win."],
@@ -1070,7 +1061,6 @@ const en: GuideSet = {
         "Don't lead a 10 while the Ace of that suit is still out: you'd hand the other team 21 points.",
         "Keep count of trumps: there are 8 in all. Once the Jack and 9 have gone, your Ace of trumps is the master.",
         "Learning? Press Teach me: Hops suggests whether to take or pass, or highlights the card to play, and says why in one line. Coached games are practice, so they don't count as wins.",
-        "Switch on the Classic look for a green felt table with white cards.",
       ],
       faq: [
         ["How do you play Belote?", "Belote is played by four players in two teams with 32 cards. After a round of bidding to choose trumps, you play 8 tricks, following suit and trumping when you can't. Card points add up to 162 per deal, and the team that chose trumps must score more than the other team. The first team to 1000 points wins."],
@@ -1133,7 +1123,6 @@ const en: GuideSet = {
         "Watch who can't go higher. A player who follows with a small card has shown they have nothing bigger in that suit.",
         "Short in a side suit? Once it's gone you have to trump it, which turns small trumps into tricks.",
         "Learning? Press Teach me: Hops suggests a bid, the trump suit or the card to play and says why in one line. Coached games are practice, so they don't count as wins.",
-        "Switch on the Classic look for a green felt table and white cards.",
       ],
       faq: [
         ["How do you play Batak?", "Four players get 13 cards each and bid how many tricks they'll take. The highest bidder names trumps and leads. You must follow suit and beat the card on the table if you can, and trump when you're out of a suit. The bidder scores the tricks taken if the bid is made and loses the bid if not; the others score their tricks."],
@@ -1242,7 +1231,7 @@ const en: GuideSet = {
     },
     golf: {
       intro:
-        "Play Golf Solitaire free online: 35 cards lie face up in seven columns, and you clear them by moving cards onto the pile one rank higher or lower, whatever the suit. It's played over nine holes like real golf: each hole scores the cards you leave behind, so lower is better. Every deal here has been checked by a solver and can be cleared. Choose Easy, Medium or Hard, play the Daily hole, or switch on the Classic look.",
+        "Play Golf Solitaire free online: 35 cards lie face up in seven columns, and you clear them by moving cards onto the pile one rank higher or lower, whatever the suit. It's played over nine holes like real golf: each hole scores the cards you leave behind, so lower is better. Every deal here has been checked by a solver and can be cleared. Choose Easy, Medium or Hard or play the Daily hole.",
       howTo: [
         "The bottom card of each column is free. Move it onto the pile if it's one higher or one lower than the pile's top card: a 7 goes on a 6 or an 8. Suits don't matter.",
         "Tap a free card to move it, or drag it onto the pile. On Easy the cards that fit light up.",
@@ -1258,7 +1247,6 @@ const en: GuideSet = {
         "Use the stock sparingly: once the columns are empty, every stock card you didn't need takes one more stroke off your score.",
         "On Hard a King on the pile ends your run, so play Kings when nothing else fits anyway.",
         "Stuck? Press Teach me: Hops asks the solver for the move that keeps the table clearable, highlights it and says why in one line.",
-        "Switch on the Classic look for green felt and white cards, with the bouncing-cards finish when you clear a hole.",
       ],
       faq: [
         ["How do you play Golf Solitaire?", "Move the bottom card of any of the seven columns onto the pile when it's one rank higher or lower than the pile's top card, whatever the suit. When nothing fits, turn a new card from the stock. Clear all 35 cards for the best score on the hole."],
@@ -1271,7 +1259,7 @@ const en: GuideSet = {
     },
     tripeaks: {
       intro:
-        "Play TriPeaks Solitaire free online: 28 cards make three overlapping peaks, and you clear them by playing cards one rank higher or lower than the pile, whatever the suit. Long runs score more and more, and every peak top is a bonus. Every deal here has been checked by a solver and can be won. Choose Easy, Medium or Hard, play the Daily deal, or switch on the Classic look.",
+        "Play TriPeaks Solitaire free online: 28 cards make three overlapping peaks, and you clear them by playing cards one rank higher or lower than the pile, whatever the suit. Long runs score more and more, and every peak top is a bonus. Every deal here has been checked by a solver and can be won. Choose Easy, Medium or Hard or play the Daily deal.",
       howTo: [
         "The bottom row of ten cards starts face up. A card can be played when nothing covers it: tap it, or drag it onto the pile.",
         "It must be one higher or one lower than the pile's top card: a 9 goes on an 8 or a 10. Suits don't matter. On Easy and Medium Kings and Aces are neighbours (Q–K–A–2); on Hard they aren't.",
@@ -1287,7 +1275,6 @@ const en: GuideSet = {
         "Work on all three peaks. A peak you ignore keeps its face-down cards locked until the very end.",
         "Draw only when nothing useful fits: every stock card you don't need is worth points when you win.",
         "Stuck? Press Teach me: Hops asks the solver for a move that keeps the deal winnable, highlights it and says why in one line, without giving away a face-down card.",
-        "Switch on the Classic look for green felt and white cards, with the bouncing-cards finish when you win.",
       ],
       faq: [
         ["How do you play TriPeaks Solitaire?", "Play any uncovered face-up card onto the pile when it's one rank higher or lower than the top card, whatever the suit. Cards turn face up when they're uncovered. When nothing fits, turn a card from the stock. Clear all three peaks to win."],
@@ -1382,7 +1369,7 @@ const en: GuideSet = {
         "Think twice before pairing Hops' card: he may answer with three of a kind for 6.",
         "Keep a low card for late in the count: it can get you 31 or the point for the go.",
         "Learning? Press Teach me: Hops picks the two best cards to throw, or the best card to peg, and says why. Coached games count as practice.",
-        "Switch on Fast for quicker turns and counts, or the Classic look for green felt and a wooden board.",
+        "Switch on Fast for quicker turns and counts.",
       ],
       faq: [
         ["How do you play cribbage?", "Two players get 6 cards each and throw 2 into the dealer's crib, then a starter card is turned up. Players take turns laying cards without going past 31, scoring for fifteens, pairs, runs and the last card. Then each hand and the crib are counted with the starter. Points are pegged on a board, and the first to 121 wins."],

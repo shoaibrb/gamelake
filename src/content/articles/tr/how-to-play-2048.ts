@@ -187,7 +187,6 @@ const article: TranslatedArticle = {
             "**Kontroller:** telefonda ya da tablette kaydır; bilgisayarda ok tuşlarını ya da W, A, S, D'yi kullan.",
             "**Günlük:** herkes aynı yerlerde aynı yeni taşları alır, yani günlük puanlar adil bir yarıştır. Gece yarısı değişir.",
             "**Devam et:** 2048'i yaptıktan sonra 4096 için sürdür ya da yeni bir oyun başlat.",
-            "**Klasik görünüm:** özgün web oyununun bej taşlarına geçer.",
           ],
         },
       ],

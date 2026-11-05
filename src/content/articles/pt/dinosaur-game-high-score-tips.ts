@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A cada 700 metros a margem fica noturna por um tempo. Nada muda nos obstáculos, mas as cores novas são um momento clássico para perder o foco, principalmente no Visual clássico, em que o preto e o branco trocam de lugar. Esteja preparado e mantenha os olhos na borda direita.",
+          text: "A cada 700 metros a margem fica noturna por um tempo. Nada muda nos obstáculos, mas as cores novas são um momento clássico para perder o foco. Esteja preparado e mantenha os olhos na borda direita.",
         },
         {
           type: "p",

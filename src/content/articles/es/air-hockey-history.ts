@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) mantiene las reglas clásicas (gana quien llega a 7, cada uno en su mitad, saca quien recibe el gol) en una mesa de lago, con un nenúfar como mazo y una perla como disco. Puedes jugar contra Hops la tortuga en tres niveles o contra un amigo en el mismo dispositivo, activar el **Aspecto clásico** para tener una mesa de recreativa blanca con agujeros de aire y marcador LED, o activar **Enséñame** para que Hops te muestre dónde ponerte y qué tiro hacer.",
+          text: "El [Air Hockey de GameLake](/es/juegos/air-hockey/) mantiene las reglas clásicas (gana quien llega a 7, cada uno en su mitad, saca quien recibe el gol) en una mesa de lago, con un nenúfar como mazo y una perla como disco. Puedes jugar contra Hops la tortuga en tres niveles o contra un amigo en el mismo dispositivo, o activar **Enséñame** para que Hops te muestre dónde ponerte y qué tiro hacer.",
         },
       ],
     },

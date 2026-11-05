@@ -16,7 +16,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { PixelText, useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
 import { finishVs } from "../shared/vs";
 import sh from "../shared/shell.module.css";
@@ -46,11 +45,8 @@ import {
   type Shot,
 } from "./engine";
 import {
-  drawClassicDynamic,
   drawDynamic,
-  paintClassic,
   paintCourse,
-  PX,
   type Dyn,
 } from "./draw";
 import { golfStrings, lessonText, vsParText } from "./strings";
@@ -133,9 +129,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const [partyPick, setPartyPick] = useState(false);
-  const [classic, toggleClassic] = useClassic("minigolf");
-  const classicRef = useRef(false);
-  classicRef.current = classic;
   // the sponsor's billboard on the course (gamelake.com only)
   const sponsorLogo = useSponsorLogoImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
@@ -176,8 +169,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     postHit: new Map<number, number>(),
     cache: null as HTMLCanvasElement | null,
     cacheKey: "",
-    classicCv: null as HTMLCanvasElement | null,
-    lowCv: null as HTMLCanvasElement | null,
     guide: null as {
       key: string;
       path: Float32Array | null;
@@ -233,7 +224,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       gg.trail = [];
       gg.postHit.clear();
       gg.cache = null;
-      gg.classicCv = null;
       gg.turn = gg.cards.findIndex((cd) => cd.hole === h);
       if (gg.turn < 0) gg.turn = 0;
       clearAim();
@@ -991,34 +981,19 @@ export function MiniGolf({ locale }: { locale: Locale }) {
             : "#ffffff",
       };
 
-      if (classicRef.current) {
-        if (!gg.classicCv) gg.classicCv = paintClassic(lv);
-        if (!gg.lowCv) {
-          gg.lowCv = document.createElement("canvas");
-          gg.lowCv.width = COLS * PX;
-          gg.lowCv.height = ROWS * PX;
-        }
-        const lctx = gg.lowCv.getContext("2d")!;
-        lctx.drawImage(gg.classicCv, 0, 0);
-        drawClassicDynamic(lctx, lv, dyn);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(gg.lowCv, 0, 0, pw, ph);
-        ctx.imageSmoothingEnabled = true;
-      } else {
-        const key = `${lv.id}-${pw}-${logoRef.current?.src ?? ""}`;
-        if (!gg.cache || gg.cacheKey !== key) {
-          gg.cache = paintCourse(lv, pw, ph, logoRef.current);
-          gg.cacheKey = key;
-        }
-        ctx.drawImage(gg.cache, 0, 0);
-        ctx.setTransform(k, 0, 0, k, 0, 0);
-        drawDynamic(ctx, lv, dyn);
+      const key = `${lv.id}-${pw}-${logoRef.current?.src ?? ""}`;
+      if (!gg.cache || gg.cacheKey !== key) {
+        gg.cache = paintCourse(lv, pw, ph, logoRef.current);
+        gg.cacheKey = key;
       }
+      ctx.drawImage(gg.cache, 0, 0);
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      drawDynamic(ctx, lv, dyn);
 
       // aiming: power arrow from the ball, Easy's dotted guide, Hops' suggested line
       ctx.setTransform(k, 0, 0, k, 0, 0);
       if (ball && card && !rl && !gg.sink && !gg.busy) {
-        if (gg.teach) drawTeach(ctx, gg.teach, now, classicRef.current);
+        if (gg.teach) drawTeach(ctx, gg.teach, now);
         if (gg.aim) {
           if (gg.mode === "easy") {
             const gk = `${gg.aim.a},${Math.round(gg.aim.p)},${lv.logs.length + lv.mills.length ? Math.floor(gg.tick / 6) : 0}`;
@@ -1043,7 +1018,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
                 stop: Math.min(r.ticks, hit ? hit.k + 40 : r.ticks),
               };
             }
-            drawGuide(ctx, gg.guide.path, gg.guide.stop, classicRef.current);
+            drawGuide(ctx, gg.guide.path, gg.guide.stop);
           }
           drawArrow(
             ctx,
@@ -1051,7 +1026,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
             card.y,
             gg.aim.a,
             gg.aim.p / POW,
-            classicRef.current,
           );
         }
       }
@@ -1059,12 +1033,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
   }, []);
-
-  // classic switch: repaint
-  useEffect(() => {
-    g.current.classicCv = null;
-    g.current.cache = null;
-  }, [classic]);
 
   // the banner fades by itself
   useEffect(() => {
@@ -1127,11 +1095,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
           </Stat>
           <Stat label={t.strokes}>
             <span className={s.statLabel}>{t.strokes}</span>
-            {classic ? (
-              <PixelText text={String(hud.cur)} className={s.pixel} />
-            ) : (
-              <b>{hud.cur}</b>
-            )}
+            <b>{hud.cur}</b>
           </Stat>
           <Stat label={t.total} hot={doneStrokes > 0 && doneStrokes < parTotal}>
             <span className={s.statLabel}>{t.total}</span>
@@ -1158,7 +1122,6 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={canTeach ? lesson : null}
       teach={{ onClick: useTeach, disabled: !canTeach || thinking }}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#0b4d1c" }}
       overlay={
         partyPick ? (
           <div className={ms.end} role="dialog" aria-label={t.howMany}>
@@ -1226,7 +1189,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
         {size.w > 0 && (
           <div
             ref={field}
-            className={`${s.field} ${classic ? s.fieldClassic : ""}`}
+            className={`${s.field}`}
             style={{ width: fieldW, height: Math.round(fieldW * ASPECT) }}
           >
             <canvas
@@ -1242,7 +1205,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
             {banner && (
               <div
                 key={banner.key}
-                className={`${s.banner} ${classic ? s.bannerClassic : ""}`}
+                className={`${s.banner}`}
                 aria-live="polite"
               >
                 <b>{banner.big}</b>
@@ -1270,26 +1233,25 @@ function drawArrow(
   y: number,
   a: number,
   p: number,
-  classic: boolean,
 ) {
   const [dx, dy] = dirOf(a);
   const len = 0.45 + p * 1.9;
   const col = p < 0.4 ? "#c8f53b" : p < 0.75 ? "#ffc93c" : "#ff6b2c";
   ctx.save();
-  ctx.lineCap = classic ? "butt" : "round";
-  ctx.strokeStyle = classic ? "#000" : "rgba(6, 21, 30, 0.45)";
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(6, 21, 30, 0.45)";
   ctx.lineWidth = 0.2;
   ctx.beginPath();
   ctx.moveTo(x + dx * 0.25, y + dy * 0.25);
   ctx.lineTo(x + dx * len, y + dy * len);
   ctx.stroke();
-  ctx.strokeStyle = classic ? "#fff" : col;
+  ctx.strokeStyle = col;
   ctx.lineWidth = 0.12;
   ctx.stroke();
   // head
   const hx = x + dx * (len + 0.18);
   const hy = y + dy * (len + 0.18);
-  ctx.fillStyle = classic ? "#fff" : col;
+  ctx.fillStyle = col;
   ctx.beginPath();
   ctx.moveTo(hx, hy);
   ctx.lineTo(hx - dx * 0.3 - dy * 0.17, hy - dy * 0.3 + dx * 0.17);
@@ -1297,7 +1259,7 @@ function drawArrow(
   ctx.closePath();
   ctx.fill();
   // power ring around the ball
-  ctx.strokeStyle = classic ? "#fff" : col;
+  ctx.strokeStyle = col;
   ctx.lineWidth = 0.06;
   ctx.beginPath();
   ctx.arc(x, y, 0.32, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2);
@@ -1309,7 +1271,6 @@ function drawGuide(
   ctx: CanvasRenderingContext2D,
   path: Float32Array | null,
   stop: number,
-  classic: boolean,
 ) {
   if (!path) return;
   ctx.save();
@@ -1327,10 +1288,9 @@ function drawGuide(
     if (dist >= next) {
       next += 0.32;
       ctx.globalAlpha = Math.max(0.15, 0.85 - dist / 12);
-      ctx.fillStyle = classic ? "#fff" : "#eef6ee";
+      ctx.fillStyle = "#eef6ee";
       ctx.beginPath();
-      if (classic) ctx.rect(x - 0.06, y - 0.06, 0.12, 0.12);
-      else ctx.arc(x, y, 0.06, 0, Math.PI * 2);
+      ctx.arc(x, y, 0.06, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -1341,7 +1301,6 @@ function drawTeach(
   ctx: CanvasRenderingContext2D,
   l: Lesson,
   now: number,
-  classic: boolean,
 ) {
   const path = l.roll.path;
   if (!path) return;
@@ -1353,11 +1312,11 @@ function drawTeach(
   for (let k = 0; k < n; k += 3)
     (k ? ctx.lineTo : ctx.moveTo).call(ctx, path[k * 2], path[k * 2 + 1]);
   ctx.lineTo(path[(n - 1) * 2], path[(n - 1) * 2 + 1]);
-  ctx.strokeStyle = classic ? "#000" : "rgba(6, 21, 30, 0.45)";
+  ctx.strokeStyle = "rgba(6, 21, 30, 0.45)";
   ctx.lineWidth = 0.16;
   ctx.setLineDash([0.02, 0.3]);
   ctx.stroke();
-  ctx.strokeStyle = classic ? "#ffe24a" : "#C8F53B";
+  ctx.strokeStyle = "#C8F53B";
   ctx.lineWidth = 0.1;
   ctx.lineDashOffset = -now / 140;
   ctx.stroke();
@@ -1366,7 +1325,7 @@ function drawTeach(
   const ex = path[(n - 1) * 2];
   const ey = path[(n - 1) * 2 + 1];
   const pulse = 0.6 + 0.4 * Math.sin(now / 170);
-  ctx.strokeStyle = classic ? "#ffe24a" : "#C8F53B";
+  ctx.strokeStyle = "#C8F53B";
   ctx.lineWidth = 0.07;
   ctx.globalAlpha = 0.5 + 0.5 * pulse;
   ctx.beginPath();

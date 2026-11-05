@@ -226,33 +226,8 @@ const article: Article = {
       ],
     },
     {
-      heading: "Classic look and Teach me",
+      heading: "Teach me",
       blocks: [
-        {
-          type: "p",
-          text: "Space Rocks is GameLake's own take on the 1979 arcade classic Asteroids. Switch on **Classic look** under the game to swap the night lake for white glowing lines on a black screen, with a vector-style score in the corner, much like an old vector monitor. The rules don't change.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "The Classic look: white outline rocks, a triangle ship with a small flame, two square shots and an outline saucer on a black background.",
-          caption: "Classic look: the same game drawn as glowing vector lines.",
-        },
         {
           type: "p",
           text: "Turn on **Teach me** and the game slows down a little while Hops coaches you: he rings the rock that's about to reach you, draws a dotted line to the spot where your shot will meet it, and tells you when you're flying too fast. Coached games are practice, so they don't set a best score. For strategy beyond the rules, read [our tips for a high score](/guides/asteroid-game-tips/).",

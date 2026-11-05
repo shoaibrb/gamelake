@@ -179,7 +179,6 @@ const article: TranslatedArticle = {
             "**Enséñame**: Hops marca las tres cartas que pasaría, o la carta que jugaría, y te explica por qué en una frase corta. Las partidas con ayuda son de práctica y no cuentan como victorias.",
             "**Diario**: todo el mundo recibe el mismo reparto y los mismos pases cada día. Juega una mano e intenta superar el par, los puntos que se lleva Hops jugando en tu sitio.",
             "**En línea**: juega con un amigo o en una mesa de hasta cuatro personas. Hops y sus amigos ocupan los sitios libres, y la mesa comprueba cada carta, así que nadie puede hacer trampa.",
-            "**Aspecto clásico**: un tapete verde, cartas blancas y una ventana de puntos gris, como el Corazones que venía con los ordenadores de antes.",
           ],
         },
         {

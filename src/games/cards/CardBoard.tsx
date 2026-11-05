@@ -5,7 +5,6 @@ import { RANKS, isRed, rankOf, suitOf, type Card } from "./cards";
 import { Face } from "./Face";
 import s from "./cards.module.css";
 import { SUIT_PATHS } from "./suits";
-import { classicFaceSvg } from "./classicFace";
 import { useSponsorBack } from "../shared/SponsorContext";
 
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
@@ -18,18 +17,6 @@ export function SuitIcon({ suit, className }: { suit: number; className?: string
 
 const SUIT_NAMES = ["spades", "hearts", "diamonds", "clubs"];
 export const cardName = (c: Card) => `${RANKS[rankOf(c) - 1]} of ${SUIT_NAMES[suitOf(c)]}`;
-
-/* Classic faces are the same SVG for every copy of a card: build each once. */
-const classicCache = new Map<number, { __html: string }>();
-function ClassicFace({ c }: { c: Card }) {
-  const k = c % 52;
-  let html = classicCache.get(k);
-  if (!html) {
-    html = { __html: classicFaceSvg(k) };
-    classicCache.set(k, html);
-  }
-  return <span className={s.cface} dangerouslySetInnerHTML={html} />;
-}
 
 /* ------------------------------------------------------------------ */
 /* Board                                                               */
@@ -69,8 +56,6 @@ type Props = {
   hint?: Card[];
   className?: string;
   ariaLabel: string;
-  /** "Classic look": white cards with pips and court cards, lattice backs, outlined spots on green felt. */
-  classic?: boolean;
   /** Extra looks for single cards (Pyramid: the picked card, its partners, covered cards). */
   marks?: Map<Card, CardMark>;
   /** Which piles a dragged card may land on (default: any). */
@@ -113,7 +98,7 @@ function layout(piles: BoardPile[], ch: number) {
   return { pos, bottoms };
 }
 
-export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, classic, marks, canDrop }: Props) {
+export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop, hint, className, ariaLabel, marks, canDrop }: Props) {
   const { pos, bottoms } = useMemo(() => layout(piles, ch), [piles, ch]);
   // a sponsor's picture on the card backs (set per game in the admin portal)
   const sponsorBack = useSponsorBack();
@@ -239,7 +224,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
   return (
     <div
       ref={board}
-      className={`${s.board} ${classic ? s.classic : ""} ${className ?? ""}`}
+      className={`${s.board} ${className ?? ""}`}
       style={{ width, height, "--cw": `${cw}px`, "--ch": `${ch}px` } as CSSProperties}
       role="group"
       aria-label={ariaLabel}
@@ -286,7 +271,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
           }}
         >
           {p.up ? (
-            classic ? <ClassicFace c={id} /> : <Face c={id} compact={cw < 46} />
+            <Face c={id} compact={cw < 46} />
           ) : sponsorBack ? (
             <span className={s.sponsorBack} style={{ backgroundImage: `url(${sponsorBack})` }} />
           ) : (

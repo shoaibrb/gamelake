@@ -137,20 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Envie d'un défi rétro ? Activez le **Look classique** pour un écran d'arcade noir et blanc avec des raquettes carrées et de grands chiffres pixelisés ; la physique reste la même. Et quand vous êtes prêt, emmenez vos angles en ligne et affrontez un ami en temps réel. Pour les règles et le compte des points, voyez les [règles du ping-pong](/fr/guides/regles-du-ping-pong/).",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "La même table en noir et blanc : des raquettes rectangulaires blanches, un filet en pointillés et des pointillés qui partent du bord gauche de la raquette du bas et rebondissent sur le mur de gauche.",
-          caption: "Le Look classique : le même jeu, sur un écran d'arcade rétro.",
+          text: "Quand vous êtes prêt, emmenez vos angles en ligne et affrontez un ami en temps réel. Pour les règles et le compte des points, voyez les [règles du ping-pong](/fr/guides/regles-du-ping-pong/).",
         },
       ],
     },

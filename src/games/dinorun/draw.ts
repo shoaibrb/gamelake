@@ -1,6 +1,5 @@
 /**
- * Dino Run drawing: the lake shore (a cute, colourful look) and the Classic look (grey pixels on
- * white, our own pixel dino and obstacles). Plain canvas 2D, no images, nothing allocated per frame
+ * Dino Run drawing: the lake shore, a cute, colourful look. Plain canvas 2D, no images, nothing allocated per frame
  * beyond a few gradients, so it holds 60 fps on a phone.
  */
 import {
@@ -17,7 +16,6 @@ import {
 import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
-export type Look = "lake" | "classic";
 
 /** A particle, in world units (y is screen y). */
 export type Bit = {
@@ -43,7 +41,6 @@ export type Ghost = {
 
 export type Frame = {
   st: State;
-  look: Look;
   now: number;
   /** Canvas pixels per world unit. */
   px: number;
@@ -55,9 +52,6 @@ export type Frame = {
   tip: Tip | null;
   tags: { jump: string; hold: string; duck: string };
   ghost: Ghost | null;
-  /** Classic look's score line. */
-  score: number;
-  best: number;
   /** The run is over: the dino shows its dizzy face. */
   crashed: boolean;
 };
@@ -897,24 +891,21 @@ function pill(
   bg: string,
   fg: string,
   size = 12,
-  mono = false,
 ) {
-  ctx.font = mono
-    ? `700 ${size}px ui-monospace, "Courier New", monospace`
-    : `800 ${size}px system-ui, sans-serif`;
+  ctx.font = `800 ${size}px system-ui, sans-serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   const w = ctx.measureText(text).width + size;
   const h = size + 8;
   const left = Math.max(4, Math.min(VIEW_W - w - 4, x - w / 2));
   ctx.fillStyle = bg;
-  rr(ctx, left, y - h / 2, w, h, mono ? 2 : h / 2);
+  rr(ctx, left, y - h / 2, w, h, h / 2);
   ctx.fill();
   ctx.fillStyle = fg;
   ctx.fillText(text, left + w / 2, y + 0.5);
 }
 
-function drawTip(ctx: CanvasRenderingContext2D, f: Frame, classic: boolean) {
+function drawTip(ctx: CanvasRenderingContext2D, f: Frame) {
   const tip = f.tip;
   if (!tip || !tip.target) return;
   const t = tip.target;
@@ -927,7 +918,7 @@ function drawTip(ctx: CanvasRenderingContext2D, f: Frame, classic: boolean) {
   const color = tip.act === "none" ? "#1FC7C1" : tip.now ? LIME : ORANGE;
   ctx.save();
   ctx.lineWidth = tip.now ? 3.5 : 2.5;
-  ctx.strokeStyle = classic ? (tip.now ? "#2f9e44" : "#e8590c") : color;
+  ctx.strokeStyle = color;
   if (!tip.now) ctx.setLineDash([6, 5]);
   rr(ctx, x, y, w, h, 8);
   ctx.stroke();
@@ -945,16 +936,9 @@ function drawTip(ctx: CanvasRenderingContext2D, f: Frame, classic: boolean) {
       x + w / 2,
       Math.max(16, y - 14),
       arrow + label,
-      classic
-        ? tip.now
-          ? "#2f9e44"
-          : "#e8590c"
-        : tip.now
-          ? LIME
-          : "rgba(10,31,43,0.82)",
-      classic ? "#fff" : tip.now ? INK : "#FFF8EA",
+      tip.now ? LIME : "rgba(10,31,43,0.82)",
+      tip.now ? INK : "#FFF8EA",
       tip.now ? 14 : 12,
-      classic,
     );
   }
   ctx.restore();
@@ -972,12 +956,10 @@ function ghostAt(f: Frame): { x: number; y: number } | null {
   return { x, y: GROUND_Y - 10 + bob };
 }
 
-/** The ghost's body (in the look's own coordinates) or its name tag (world units). */
+/** The ghost's body or its name tag (world units). */
 function drawGhost(
   ctx: CanvasRenderingContext2D,
   f: Frame,
-  classic: boolean,
-  fg: string,
   part: "body" | "label",
 ) {
   const gh = f.ghost;
@@ -987,17 +969,15 @@ function drawGhost(
     if (!at) return;
     ctx.save();
     ctx.globalAlpha = 0.45;
-    if (classic) classicDino(ctx, f, at.x, at.y, "air", 0, fg, true);
-    else
-      dinoLake(
-        ctx,
-        at.x,
-        at.y,
-        gh.out ? "crash" : "run",
-        f.st.run / 9,
-        0,
-        GHOST_PAL,
-      );
+    dinoLake(
+      ctx,
+      at.x,
+      at.y,
+      gh.out ? "crash" : "run",
+      f.st.run / 9,
+      0,
+      GHOST_PAL,
+    );
     ctx.restore();
     return;
   }
@@ -1010,10 +990,9 @@ function drawGhost(
       ahead ? VIEW_W - 46 : 46,
       40,
       ahead ? `${gh.name} · ${text} →` : `← ${gh.name} · ${text}`,
-      classic ? fg : "rgba(10,31,43,0.75)",
-      classic ? "#fff" : "#FFF8EA",
+      "rgba(10,31,43,0.75)",
+      "#FFF8EA",
       11,
-      classic,
     );
     return;
   }
@@ -1023,10 +1002,9 @@ function drawGhost(
     x + DINO.w / 2,
     y - DINO.h - 14,
     gh.label ? `${gh.name} · ${gh.label}` : gh.name,
-    classic ? fg : "rgba(58,90,140,0.85)",
+    "rgba(58,90,140,0.85)",
     "#fff",
     11,
-    classic,
   );
 }
 
@@ -1088,7 +1066,7 @@ function drawLake(ctx: CanvasRenderingContext2D, f: Frame) {
     else flyLake(ctx, o, f.now, f.reduced);
     ctx.restore();
   }
-  drawGhost(ctx, f, false, INK, "body");
+  drawGhost(ctx, f, "body");
   // shadow under the dino, smaller the higher it is
   const sh = Math.max(0.3, 1 - st.h / 140);
   ctx.fillStyle = "rgba(10,31,43,0.18)";
@@ -1109,402 +1087,8 @@ function drawLake(ctx: CanvasRenderingContext2D, f: Frame) {
   ctx.globalAlpha = 1;
   drawFrontLake(ctx, f, night);
   drawBits(ctx, f.bits);
-  drawGhost(ctx, f, false, INK, "label");
-  drawTip(ctx, f, false);
-}
-
-/* ================================================================================================
- * The Classic look: grey pixels on white (and white on near-black at night), our own pixel art
- * ============================================================================================== */
-
-/** Our pixel dino: a chubby little one with a round head and three back spikes. 20 × 22 pixels. */
-const DINO_BODY = [
-  "............######..",
-  "...........########.",
-  "..........##.#######",
-  "..........##.#######",
-  "..........##########",
-  "..........##########",
-  "..........#####.....",
-  "..........########..",
-  "...#.#.#.######.....",
-  "..########.#####....",
-  ".###############.##.",
-  "################.#..",
-  "################....",
-  "###############.....",
-  "..#############.....",
-  "...###########......",
-  "....#########.......",
-];
-const DINO_LEGS = [
-  ["....###...###.......", "....##.....##.......", "....###....###......"],
-  ["....###...###.......", "....##.....###......", "....###.............."],
-  ["....###...###.......", "....###....##........", "...........###......"],
-];
-const DINO_CRASH_EYE = 2;
-const DINO_DUCK = [
-  "..........................",
-  "...#.#.#.#.........######.",
-  "..##########......########",
-  ".#################.#.######",
-  "##########################",
-  "##########################",
-  "#####################.....",
-  ".###################.##...",
-  "..#################.#.....",
-  "...###...###..............",
-  "...##.....##..............",
-  "...###....###.............",
-];
-const DUCK_LEGS_B = [
-  "...###...###..............",
-  "...##.....###.............",
-  "...###.....................",
-];
-
-const FLY_A = [
-  ".....##..........",
-  "....####.........",
-  "....#####........",
-  ".##..####........",
-  "#####################",
-  ".#################.#.",
-  "..##.............",
-];
-const FLY_B = [
-  ".##..............",
-  "#####################",
-  ".#################.#.",
-  "....#####........",
-  "....####.........",
-  ".....##..........",
-  ".................",
-];
-const CLOUD = [
-  "..........######.......",
-  "......####......##.....",
-  "..####............###..",
-  ".#...................#.",
-  "#######################",
-];
-const FONT: Record<string, string[]> = {
-  "0": ["###", "#.#", "#.#", "#.#", "###"],
-  "1": [".#.", "##.", ".#.", ".#.", "###"],
-  "2": ["###", "..#", "###", "#..", "###"],
-  "3": ["###", "..#", ".##", "..#", "###"],
-  "4": ["#.#", "#.#", "###", "..#", "..#"],
-  "5": ["###", "#..", "###", "..#", "###"],
-  "6": ["###", "#..", "###", "#.#", "###"],
-  "7": ["###", "..#", ".#.", ".#.", ".#."],
-  "8": ["###", "#.#", "###", "#.#", "###"],
-  "9": ["###", "#.#", "###", "..#", "###"],
-  H: ["#.#", "#.#", "###", "#.#", "#.#"],
-  I: ["###", ".#.", ".#.", ".#.", "###"],
-  " ": ["...", "...", "...", "...", "..."],
-};
-
-/** World units per pixel of the classic art. */
-const P = 2.5;
-/** The classic ink colour of the last frame (it flips at night), for the tags drawn afterwards. */
-let classicFg = "#535353";
-
-/** Fill a bitmap (rows of "#") with its bottom-left corner at device (x, y), `s` device px per pixel. */
-function blit(
-  ctx: CanvasRenderingContext2D,
-  rows: string[],
-  x: number,
-  y: number,
-  s: number,
-  flipX = false,
-) {
-  const top = y - rows.length * s;
-  for (let r = 0; r < rows.length; r++) {
-    const row = rows[r];
-    let c = 0;
-    while (c < row.length) {
-      if (row[c] !== "#") {
-        c++;
-        continue;
-      }
-      let e = c;
-      while (e < row.length && row[e] === "#") e++;
-      const cx = flipX ? row.length - e : c;
-      ctx.fillRect(x + cx * s, top + r * s, (e - c) * s, s);
-      c = e;
-    }
-  }
-}
-
-function classicDino(
-  ctx: CanvasRenderingContext2D,
-  f: Frame,
-  wx: number,
-  wy: number,
-  pose: "run" | "duck" | "air" | "crash",
-  frame: number,
-  fg: string,
-  ghost = false,
-) {
-  const px = f.px;
-  const s = Math.max(1, Math.round(P * px));
-  const x = Math.round(wx * px);
-  const y = Math.round(wy * px);
-  ctx.fillStyle = fg;
-  if (pose === "duck") {
-    blit(
-      ctx,
-      frame % 2 ? [...DINO_DUCK.slice(0, 9), ...DUCK_LEGS_B] : DINO_DUCK,
-      x,
-      y,
-      s,
-    );
-    return;
-  }
-  const legs = pose === "run" ? DINO_LEGS[1 + (frame % 2)] : DINO_LEGS[0];
-  blit(ctx, [...DINO_BODY, ...legs], x, y, s);
-  if (pose === "crash" && !ghost) {
-    // the eye turns into a big round "o"
-    const top = y - (DINO_BODY.length + 3) * s;
-    ctx.fillRect(x + 11 * s, top + (DINO_CRASH_EYE - 1) * s, 3 * s, 3 * s);
-    ctx.clearRect(x + 12 * s, top + DINO_CRASH_EYE * s, s, s);
-  }
-}
-
-/** A classic reed: a stem with a cattail head, as pixels. */
-function classicReed(
-  ctx: CanvasRenderingContext2D,
-  o: Obstacle,
-  px: number,
-  s: number,
-) {
-  const n = o.v;
-  for (let i = 0; i < n; i++) {
-    const cxW =
-      o.x + (n === 1 ? o.w / 2 : 7 + (i * (o.w - 14)) / Math.max(1, n - 1));
-    const h = o.h - (i % 2) * 5;
-    const rows = Math.round(h / P);
-    const bx = Math.round(cxW * px) - Math.floor(1.5 * s);
-    const by = Math.round(GROUND_Y * px);
-    // stem 1 px wide, head 3 px wide and 6 tall, a leaf on one side
-    for (let r = 0; r < rows; r++) {
-      const fromTop = r;
-      const yy = by - (rows - r) * s;
-      if (fromTop >= 1 && fromTop < 7) ctx.fillRect(bx, yy, 3 * s, s);
-      else ctx.fillRect(bx + s, yy, s, s);
-      if (fromTop === 0) ctx.fillRect(bx + s, yy, s, s);
-      const leaf = rows - r;
-      if (leaf > 2 && leaf < 8 && (i + leaf) % 1 === 0) {
-        const off = Math.floor((leaf - 2) / 2);
-        ctx.fillRect(bx - off * s, yy, s, s);
-      }
-    }
-  }
-}
-
-function classicRock(
-  ctx: CanvasRenderingContext2D,
-  o: Obstacle,
-  px: number,
-  s: number,
-) {
-  const cols = Math.round(o.w / P);
-  const rows = Math.round(o.h / P);
-  const x0 = Math.round(o.x * px);
-  const y0 = Math.round(GROUND_Y * px);
-  for (let r = 0; r < rows; r++) {
-    // a rounded dome: narrower towards the top
-    const t = (rows - r) / rows;
-    const inset = Math.round(
-      (cols / 2) * (1 - Math.sqrt(Math.max(0, 1 - (1 - t) * (1 - t)))) * 0.9,
-    );
-    const yy = y0 - (rows - r) * s;
-    ctx.fillRect(x0 + inset * s, yy, (cols - inset * 2) * s, s);
-  }
-  // two speckles
-  ctx.clearRect(
-    x0 + Math.round(cols * 0.35) * s,
-    y0 - Math.round(rows * 0.6) * s,
-    s,
-    s,
-  );
-  ctx.clearRect(
-    x0 + Math.round(cols * 0.65) * s,
-    y0 - Math.round(rows * 0.35) * s,
-    s,
-    s,
-  );
-}
-
-function classicLog(
-  ctx: CanvasRenderingContext2D,
-  o: Obstacle,
-  px: number,
-  s: number,
-  bg: string,
-) {
-  const cols = Math.round(o.w / P);
-  const rows = Math.round(o.h / P);
-  const x0 = Math.round(o.x * px);
-  const y0 = Math.round(GROUND_Y * px);
-  for (let r = 0; r < rows; r++) {
-    const edge = r === 0 || r === rows - 1 ? 1 : 0;
-    ctx.fillRect(x0 + edge * s, y0 - (rows - r) * s, (cols - edge * 2) * s, s);
-  }
-  // the cut end: a ring, and bark marks
-  ctx.fillStyle = bg;
-  const ex = x0 + (cols - 4) * s;
-  for (let r = 2; r < rows - 2; r++) {
-    if (r === 2 || r === rows - 3)
-      ctx.fillRect(ex + s, y0 - (rows - r) * s, s, s);
-    else {
-      ctx.fillRect(ex, y0 - (rows - r) * s, s, s);
-      ctx.fillRect(ex + 2 * s, y0 - (rows - r) * s, s, s);
-    }
-  }
-  for (let c = 3; c < cols - 7; c += 5)
-    ctx.fillRect(x0 + c * s, y0 - (rows - 2) * s, 2 * s, s);
-}
-
-function classicText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  rightX: number,
-  topY: number,
-  s: number,
-) {
-  let x = rightX - text.length * 4 * s;
-  for (const ch of text) {
-    const g = FONT[ch];
-    if (g) blit(ctx, g, x, topY + 5 * s, s);
-    x += 4 * s;
-  }
-}
-
-function drawClassic(ctx: CanvasRenderingContext2D, f: Frame) {
-  const st = f.st;
-  const px = f.px;
-  const s = Math.max(1, Math.round(P * px));
-  const night = nightOf(st);
-  // like the old offline games: the colours flip at night (in a few steps, not a smooth fade)
-  const t = Math.round(night * 4) / 4;
-  const bg = mix("#f7f7f7", "#202124", t);
-  const fg = mix("#535353", "#d6d6d6", t);
-  const W = Math.round(VIEW_W * px);
-  const H = Math.round(VIEW_H * px);
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = fg;
-  // moon and stars at night
-  if (t > 0) {
-    ctx.globalAlpha = t;
-    const mx = Math.round(440 * px);
-    const my = Math.round(40 * px);
-    blit(
-      ctx,
-      ["..###.", ".####.", "####..", "####..", ".####.", "..###."],
-      mx,
-      my + 6 * s,
-      s,
-    );
-    for (let i = 0; i < 6; i++) {
-      const sx = Math.round(
-        ((((STARS[i].x - st.run * 0.02) % VIEW_W) + VIEW_W) % VIEW_W) * px,
-      );
-      ctx.fillRect(sx, Math.round(STARS[i].y * 0.6 * px), s, s);
-    }
-    ctx.globalAlpha = 1;
-  }
-  // clouds
-  ctx.globalAlpha = 0.6;
-  const co = st.run * 0.1;
-  for (let k = Math.floor(co / 260) - 1; k < Math.floor(co / 260) + 4; k++) {
-    const x = Math.round((k * 260 - co + hash(k) * 120) * px);
-    const y = Math.round((50 + hash(k + 9) * 80) * px);
-    blit(ctx, CLOUD, x, y, Math.max(1, Math.round(s * 0.8)));
-  }
-  ctx.globalAlpha = 1;
-  // the ground: a line with little bumps and specks that scroll past
-  const gy = Math.round(GROUND_Y * px);
-  ctx.fillRect(
-    0,
-    gy - Math.round(s * 0.4),
-    W,
-    Math.max(1, Math.round(s * 0.5)),
-  );
-  const go = st.run;
-  for (let k = Math.floor(go / 18) - 1; k < Math.floor(go / 18) + 34; k++) {
-    const x = Math.round((k * 18 - go) * px);
-    const r = hash(k + 3);
-    if (r < 0.12) ctx.fillRect(x, gy - Math.round(s * 1.2), s * 2, s);
-    if (r > 0.3)
-      ctx.fillRect(
-        x + Math.round(hash(k) * 10 * px),
-        gy + Math.round((4 + hash(k + 1) * 14) * px),
-        s * (r > 0.8 ? 2 : 1),
-        Math.max(1, Math.round(s * 0.6)),
-      );
-  }
-  // berries: small pixel diamonds
-  for (const b of st.food) {
-    if (b.got) continue;
-    blit(
-      ctx,
-      [".#.", "###", ".#."],
-      Math.round((b.x - 4) * px),
-      Math.round((GROUND_Y - b.y + 4) * px),
-      s,
-    );
-  }
-  // obstacles
-  for (const o of st.obs) {
-    if (o.x > VIEW_W + 10) continue;
-    ctx.globalAlpha = o.hit ? 0.35 : 1;
-    ctx.fillStyle = fg;
-    if (o.kind === "reed") classicReed(ctx, o, px, s);
-    else if (o.kind === "rock") classicRock(ctx, o, px, s);
-    else if (o.kind === "log") classicLog(ctx, o, px, s, bg);
-    else {
-      const fr = f.reduced ? 0 : Math.floor(f.now / 160 + o.id) % 2;
-      blit(
-        ctx,
-        fr ? FLY_B : FLY_A,
-        Math.round(o.x * px),
-        Math.round((GROUND_Y - o.y) * px),
-        s,
-        false,
-      );
-    }
-  }
-  ctx.globalAlpha = 1;
-  // the ghost and the dino
-  classicFg = fg;
-  drawGhost(ctx, f, true, fg, "body");
-  const blink = st.safe > 0 && Math.floor(st.safe / 6) % 2 === 0;
-  if (!blink) {
-    const frame = Math.floor(st.run / 34);
-    classicDino(
-      ctx,
-      f,
-      DINO_X,
-      GROUND_Y - st.h,
-      poseOf(st, f.crashed),
-      frame,
-      fg,
-    );
-  }
-  // score line: HI best, then the score, in our pixel font
-  const fs = Math.max(1, Math.round(1.8 * px));
-  const pad = (n: number) =>
-    String(Math.min(99999, Math.max(0, n))).padStart(5, "0");
-  ctx.fillStyle = fg;
-  classicText(
-    ctx,
-    `HI ${pad(f.best)}  ${pad(f.score)}`,
-    W - Math.round(14 * px),
-    Math.round(14 * px),
-    fs,
-  );
+  drawGhost(ctx, f, "label");
+  drawTip(ctx, f);
 }
 
 /* ---------------- one frame ---------------- */
@@ -1513,16 +1097,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
   const px = f.px;
   const sx = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * 0.5 : 0;
   const sy = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * 0.5 : 0;
-  if (f.look === "classic") {
-    ctx.setTransform(1, 0, 0, 1, Math.round(sx * px), Math.round(sy * px));
-    drawClassic(ctx, f);
-    // the teach marker and labels are drawn in world units on top
-    ctx.setTransform(px, 0, 0, px, sx * px, sy * px);
-    drawGhost(ctx, f, true, classicFg, "label");
-    drawTip(ctx, f, true);
-  } else {
-    ctx.setTransform(px, 0, 0, px, sx * px, sy * px);
-    drawLake(ctx, f);
-  }
+  ctx.setTransform(px, 0, 0, px, sx * px, sy * px);
+  drawLake(ctx, f);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
 }

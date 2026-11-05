@@ -131,30 +131,6 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "El aspecto clásico de GameLake",
-      blocks: [
-        {
-          type: "p",
-          text: "Normalmente, el Snake de GameLake nada por un lago pintado comiendo manzanas, bayas y lotos dorados. Activa el **Aspecto clásico** y cambia a un homenaje a aquellas pantallas de móvil antiguas: un fondo gris verdoso, una serpiente de píxeles cuadrados oscuros, comida en pixel art y una serpiente que parpadea unas cuantas veces después de chocar, como en los teléfonos de antes. Las reglas y la puntuación no cambian, solo el aspecto.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "El aspecto del lago: una serpiente verde sobre agua azul verdosa, con una manzana roja y bayas naranjas sobre pequeños nenúfares.",
-              caption: "El aspecto del lago.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "La misma posición con el aspecto clásico: una serpiente de píxeles oscuros sobre una pantalla gris verdosa, con la comida dibujada como pequeñas formas de píxeles.",
-              caption: "El mismo momento con el aspecto clásico.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "Jugar a Snake en GameLake",
       blocks: [
         {
@@ -213,10 +189,6 @@ const article: TranslatedArticle = {
     [
       "¿Por qué la serpiente se hace más larga?",
       "Cada bocado de comida añade longitud, y en eso consiste el reto: cuanto más larga es la serpiente, menos espacio libre tienes, hasta que un giro equivocado termina la partida.",
-    ],
-    [
-      "¿Puedo jugar al Snake de estilo antiguo en GameLake?",
-      "Sí. Activa el Aspecto clásico para ver una serpiente de píxeles en una pantalla verdosa como la de los móviles de antes. Las reglas no cambian.",
     ],
   ],
   related: [

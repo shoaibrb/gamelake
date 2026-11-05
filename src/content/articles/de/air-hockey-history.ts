@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) behält die klassischen Regeln (wer zuerst 7 hat, gewinnt, jeder auf seiner Hälfte, Anstoß für den, der das Tor kassiert hat) auf einem See-Tisch, mit einem Seerosenblatt als Schläger und einer Perle als Puck. Du kannst auf drei Levels gegen Hops, die Schildkröte, spielen oder gegen einen Freund am selben Gerät, den **Klassischen Look** für einen weißen Arcade-Tisch mit Luftlöchern und LED-Anzeige einschalten oder mit **Zeig's mir** Hops zeigen lassen, wo du stehen und welchen Schuss du nehmen solltest.",
+          text: "[Airhockey auf GameLake](/de/spiele/airhockey/) behält die klassischen Regeln (wer zuerst 7 hat, gewinnt, jeder auf seiner Hälfte, Anstoß für den, der das Tor kassiert hat) auf einem See-Tisch, mit einem Seerosenblatt als Schläger und einer Perle als Puck. Du kannst auf drei Levels gegen Hops, die Schildkröte, spielen oder gegen einen Freund am selben Gerät oder mit **Zeig's mir** Hops zeigen lassen, wo du stehen und welchen Schuss du nehmen solltest.",
         },
       ],
     },

@@ -252,7 +252,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Commencez en Facile : la grille de 5×5 a neuf cases de plus, vous pouvez donc vous exercer au coin et à la chaîne sans être submergé. Passez en Moyen une fois 2048 atteint là. Quand vous formez 2048, appuyez sur **Continuer** pour viser 4096 avec exactement la même méthode. Vous préférez les tuiles beiges de l'original ? Activez le **Look classique**.",
+          text: "Commencez en Facile : la grille de 5×5 a neuf cases de plus, vous pouvez donc vous exercer au coin et à la chaîne sans être submergé. Passez en Moyen une fois 2048 atteint là. Quand vous formez 2048, appuyez sur **Continuer** pour viser 4096 avec exactement la même méthode.",
         },
         {
           type: "p",

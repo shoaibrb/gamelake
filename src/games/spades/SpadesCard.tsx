@@ -2,15 +2,13 @@
 
 import { memo, type CSSProperties } from "react";
 import { RANKS, isRed, rankOf, suitOf, type Card } from "../cards/cards";
-import { classicFaceSvg } from "../cards/classicFace";
 import { SUIT_PATHS } from "../cards/suits";
 import { Face } from "../cards/Face";
 import s from "./spades.module.css";
 
 /**
  * A playing card for Spades. Lake look: the shared card face (rank above suit in the corner, which also
- * suits held cards overlapping sideways). Classic look: the shared classic face with its top index
- * swapped for a left-edge one.
+ * suits held cards overlapping sideways).
  */
 export function SuitIcon({ suit, className }: { suit: number; className?: string }) {
   return (
@@ -20,29 +18,7 @@ export function SuitIcon({ suit, className }: { suit: number; className?: string
   );
 }
 
-const FONT = "Georgia,'Times New Roman',Times,serif";
-const cache = new Map<number, { __html: string }>();
-/** The classic face with a rank-over-suit index on the left edge. */
-export function classicHandSvg(c: Card) {
-  let html = cache.get(c);
-  if (html) return html;
-  const rank = RANKS[rankOf(c) - 1];
-  const suit = suitOf(c);
-  const raw = classicFaceSvg(c);
-  // drop the shared face's top index (rank top-left, suit top-right)
-  const stripped = raw.replace(/<text x="6" y="31"[^>]*>[^<]*<\/text><path transform="translate\(75\.5 9\.5\) scale\(0\.19\)" d="[^"]*"\/>/, "");
-  const ten = rank === "10";
-  const k = 15 / 100;
-  const idx =
-    `<text x="13" y="24" font-size="23" text-anchor="middle" font-family="${FONT}" font-weight="700"${ten ? ' textLength="22" lengthAdjust="spacingAndGlyphs"' : ""}>${rank}</text>` +
-    `<path transform="translate(5.5 28) scale(${k})" d="${SUIT_PATHS[suit]}"/>`;
-  html = { __html: stripped.replace(/<g fill="[^"]*" color="[^"]*" font-family="[^"]*" font-weight="700">/, (g) => g + idx) };
-  cache.set(c, html);
-  return html;
-}
-
-export const CardFace = memo(function CardFace({ c, classic, compact }: { c: Card; classic: boolean; compact?: boolean }) {
-  if (classic) return <span className={s.cface} dangerouslySetInnerHTML={classicHandSvg(c)} />;
+export const CardFace = memo(function CardFace({ c, compact }: { c: Card; compact?: boolean }) {
   return <Face c={c} compact={compact} />;
 });
 
@@ -50,19 +26,17 @@ export const CardFace = memo(function CardFace({ c, classic, compact }: { c: Car
 export function CardView({
   c,
   up = true,
-  classic,
   className,
   style,
 }: {
   c: Card;
   up?: boolean;
-  classic: boolean;
   className?: string;
   style?: CSSProperties;
 }) {
   return (
     <span className={`${s.card} ${up ? (isRed(c) ? s.red : s.black) : s.back} ${className ?? ""}`} style={style}>
-      {up ? <CardFace c={c} classic={classic} /> : <span className={s.backArt} />}
+      {up ? <CardFace c={c} /> : <span className={s.backArt} />}
     </span>
   );
 }

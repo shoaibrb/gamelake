@@ -52,20 +52,18 @@ function Dino({
   x,
   h,
   pose,
-  classic,
   faded,
 }: {
   x: number;
   h: number;
   pose: Pose;
-  classic: boolean;
   faded?: boolean;
 }) {
-  const ink = classic ? "#535353" : C.ink;
-  const body = classic ? "#535353" : "#FF8A57";
-  const belly = classic ? "#535353" : "#FFE3B8";
-  const spike = classic ? "#535353" : "#FFC94D";
-  const stroke = classic ? "none" : ink;
+  const ink = C.ink;
+  const body = "#FF8A57";
+  const belly = "#FFE3B8";
+  const spike = "#FFC94D";
+  const stroke = ink;
   const sw = 2.2;
   const y = Y(h);
   if (pose === "duck")
@@ -135,9 +133,9 @@ function Dino({
           r={4.6}
           fill="#fff"
           stroke={stroke}
-          strokeWidth={classic ? 0 : 2}
+          strokeWidth={2}
         />
-        <circle cx={52.4} cy={-19.6} r={2.4} fill={classic ? "#535353" : ink} />
+        <circle cx={52.4} cy={-19.6} r={2.4} fill={ink} />
       </g>
     );
   const len = pose === "air" ? 8 : 12;
@@ -223,10 +221,10 @@ function Dino({
         r={4.8}
         fill="#fff"
         stroke={stroke}
-        strokeWidth={classic ? 0 : 2}
+        strokeWidth={2}
       />
-      <circle cx={37.4} cy={-40.6} r={2.5} fill={classic ? "#535353" : ink} />
-      {!classic && (
+      <circle cx={37.4} cy={-40.6} r={2.5} fill={ink} />
+      {(
         <path
           d="M36.2 -32.6 A4 4 0 0 0 43.6 -33.4"
           fill="none"
@@ -241,9 +239,8 @@ function Dino({
 
 type Ob = NonNullable<DinoRunDiagram["obstacles"]>[number];
 
-function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
-  const ink = classic ? "none" : C.ink;
-  const g = classic ? "#535353" : null;
+function Obstacle({ o }: { o: Ob }) {
+  const ink = C.ink;
   if (o.kind === "reed") {
     const n = o.n ?? 2;
     const w = o.w ?? (n === 1 ? 16 : n === 2 ? 32 : 46);
@@ -258,7 +255,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
             <g key={i}>
               <path
                 d={`M${cx - 1} ${GROUND_Y} Q${cx - 9} ${Y(hh * 0.4)} ${cx - 11 + i * 2} ${Y(hh * 0.7)} Q${cx - 3} ${Y(hh * 0.4)} ${cx + 2} ${GROUND_Y}Z`}
-                fill={g ?? "#4FAE3E"}
+                fill={"#4FAE3E"}
                 stroke={ink}
                 strokeWidth={2}
               />
@@ -267,10 +264,10 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
                 y1={GROUND_Y}
                 x2={cx}
                 y2={Y(hh - 2)}
-                stroke={g ?? C.ink}
+                stroke={C.ink}
                 strokeWidth={5}
               />
-              {!classic && (
+              {(
                 <line
                   x1={cx}
                   y1={GROUND_Y}
@@ -286,7 +283,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
                 width={9}
                 height={17}
                 rx={4.5}
-                fill={g ?? "#9A5B2C"}
+                fill={"#9A5B2C"}
                 stroke={ink}
                 strokeWidth={2}
               />
@@ -302,7 +299,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
     return (
       <path
         d={`M${o.x} ${GROUND_Y} Q${o.x - 1} ${Y(h * 0.75)} ${o.x + w * 0.35} ${Y(h)} Q${o.x + w * 0.8} ${Y(h + 2)} ${o.x + w} ${Y(h * 0.35)} Q${o.x + w + 2} ${Y(2)} ${o.x + w} ${GROUND_Y}Z`}
-        fill={g ?? "#93A8B5"}
+        fill={"#93A8B5"}
         stroke={ink}
         strokeWidth={2}
       />
@@ -319,7 +316,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
           width={w}
           height={h}
           rx={h / 2}
-          fill={g ?? "#B3753A"}
+          fill={"#B3753A"}
           stroke={ink}
           strokeWidth={2}
         />
@@ -328,8 +325,8 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
           cy={Y(h / 2)}
           rx={h * 0.32}
           ry={h / 2 - 1}
-          fill={classic ? "#f7f7f7" : "#F2C27F"}
-          stroke={classic ? "#535353" : C.ink}
+          fill={"#F2C27F"}
+          stroke={C.ink}
           strokeWidth={2}
         />
       </g>
@@ -346,8 +343,8 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
         cy={cy - 9}
         rx={5}
         ry={10}
-        fill={classic ? "#bdbdbd" : "#DCF5FF"}
-        stroke={classic ? "none" : "rgba(10,31,43,0.6)"}
+        fill={"#DCF5FF"}
+        stroke={"rgba(10,31,43,0.6)"}
         strokeWidth={1.2}
         transform={`rotate(20 ${o.x + 18} ${cy - 9})`}
       />
@@ -356,8 +353,8 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
         cy={cy - 8}
         rx={4.5}
         ry={8.5}
-        fill={classic ? "#bdbdbd" : "#DCF5FF"}
-        stroke={classic ? "none" : "rgba(10,31,43,0.6)"}
+        fill={"#DCF5FF"}
+        stroke={"rgba(10,31,43,0.6)"}
         strokeWidth={1.2}
         transform={`rotate(25 ${o.x + 27} ${cy - 8})`}
       />
@@ -367,7 +364,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
         width={(o.w ?? 42) - 12}
         height={7}
         rx={3.5}
-        fill={g ?? "#7B61FF"}
+        fill={"#7B61FF"}
         stroke={ink}
         strokeWidth={2}
       />
@@ -375,7 +372,7 @@ function Obstacle({ o, classic }: { o: Ob; classic: boolean }) {
         cx={o.x + 8}
         cy={cy}
         r={7.5}
-        fill={g ?? "#7B61FF"}
+        fill={"#7B61FF"}
         stroke={ink}
         strokeWidth={2}
       />
@@ -404,13 +401,12 @@ function bbox(o: Ob): [number, number, number, number] {
 }
 
 export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
-  const classic = !!d.classic;
-  const night = !!d.night && !classic;
+  const night = !!d.night;
   const [x0, x1] = d.window ?? [0, 560];
   const w = x1 - x0;
   const top = GROUND_Y - TOP;
   const H = TOP + BELOW;
-  const id = `dr${x0}${x1}${(d.obstacles ?? []).length}${(d.jumps ?? []).length}${classic ? "c" : ""}${night ? "n" : ""}`;
+  const id = `dr${x0}${x1}${(d.obstacles ?? []).length}${(d.jumps ?? []).length}${""}${night ? "n" : ""}`;
   const dino = d.dino ?? {};
   return (
     <Svg
@@ -422,18 +418,16 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
         <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
           <stop
             offset="0"
-            stopColor={classic ? "#f7f7f7" : night ? "#0b1d3c" : "#7fd6e6"}
+            stopColor={night ? "#0b1d3c" : "#7fd6e6"}
           />
           <stop
             offset="1"
-            stopColor={classic ? "#f7f7f7" : night ? "#24466f" : "#dcf6ea"}
+            stopColor={night ? "#24466f" : "#dcf6ea"}
           />
         </linearGradient>
       </defs>
       <rect x={x0} y={top} width={w} height={H} fill={`url(#${id}s)`} />
-      {classic ? (
-        <rect x={x0} y={GROUND_Y - 1} width={w} height={2} fill="#535353" />
-      ) : (
+      {(
         <>
           <rect
             x={x0}
@@ -478,15 +472,15 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
               cx={b.x + dx}
               cy={Y(b.y) + dy}
               r={4.4}
-              fill={classic ? "#535353" : i % 2 ? "#FF4F8B" : "#5B6CFF"}
-              stroke={classic ? "none" : C.ink}
+              fill={i % 2 ? "#FF4F8B" : "#5B6CFF"}
+              stroke={C.ink}
               strokeWidth={1.5}
             />
           ))}
         </g>
       ))}
       {(d.obstacles ?? []).map((o, i) => (
-        <Obstacle key={i} o={o} classic={classic} />
+        <Obstacle key={i} o={o} />
       ))}
       {(d.obstacles ?? []).map((o, i) => {
         if (!o.ring) return null;
@@ -502,13 +496,8 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
             fill="none"
             stroke={
               o.ring === "lime"
-                ? classic
-                  ? "#2f9e44"
-                  : C.lime
-                : classic
-                  ? "#e8590c"
-                  : C.orange
-            }
+                ? C.lime
+                : C.orange}
             strokeWidth={3.5}
             strokeDasharray={o.ring === "orange" ? "6 5" : undefined}
           />
@@ -518,12 +507,8 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
         const pts = jumpPath(j.x, j.v, j.hold ?? 0);
         const color =
           j.color === "orange"
-            ? classic
-              ? "#e8590c"
-              : C.orange
-            : classic
-              ? "#2f9e44"
-              : night
+            ? C.orange
+            : night
                 ? C.lime
                 : "#fff";
         // the path of the middle of the dino's feet
@@ -548,7 +533,6 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
           x={gd.x}
           h={gd.h}
           pose={gd.pose ?? "air"}
-          classic={classic}
           faded
         />
       ))}
@@ -557,7 +541,6 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
           x={dino.x ?? DINO_X}
           h={dino.h ?? 0}
           pose={dino.pose ?? "run"}
-          classic={classic}
         />
       )}
       {(d.arrows ?? []).map((a, i) => (
@@ -568,16 +551,13 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
           x2={a.to[0]}
           y2={Y(a.to[1])}
           color={
-            classic
-              ? "#535353"
-              : a.color === "orange"
+            a.color === "orange"
                 ? C.orange
                 : a.color === "cream"
                   ? C.cream
                   : night
                     ? C.lime
-                    : C.ink
-          }
+                    : C.ink}
           width={3}
         />
       ))}
@@ -590,7 +570,7 @@ export function DinoRun({ d, alt }: { d: DinoRunDiagram; alt: string }) {
           dominantBaseline="central"
           fontSize={14}
           fontWeight={800}
-          fill={classic ? "#535353" : night ? C.text : C.ink}
+          fill={night ? C.text : C.ink}
         >
           {l.text}
         </text>

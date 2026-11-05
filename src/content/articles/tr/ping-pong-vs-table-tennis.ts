@@ -112,21 +112,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Masa tenisi aynı zamanda ilk video oyunlarından biri oldu: 1970'lerin ilk ev konsolları ve atari makineleri onu siyah bir ekranda iki raket ve kare bir topa dönüştürdü. O retro görünüm GameLake oyununun **Klasik görünüm**'ünde yaşamaya devam ediyor.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "Üstte ve altta birer beyaz dikdörtgen raket, ortadan geçen kesikli beyaz bir file ve kare beyaz bir top olan siyah bir ekran.",
-          caption:
-            "Klasik görünümüyle GameLake oyunu: ilk masa tenisi video oyunlarının tarzı.",
+          text: "Masa tenisi aynı zamanda ilk video oyunlarından biri oldu: 1970'lerin ilk ev konsolları ve atari makineleri onu siyah bir ekranda iki raket ve kare bir topa dönüştürdü.",
         },
       ],
     },

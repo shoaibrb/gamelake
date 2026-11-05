@@ -84,29 +84,6 @@
     transform: scale(1.7);
   }
 }
-.boardClassic {
-  background: linear-gradient(180deg, #b07a43 0%, #8a5a2b 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 230, 190, 0.35),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
-    0 4px 10px rgba(0, 0, 0, 0.35);
-}
-.boardClassic .street {
-  stroke: rgba(60, 30, 10, 0.4);
-}
-.boardClassic .turnArc {
-  stroke: rgba(60, 30, 10, 0.18);
-}
-.boardClassic .hole {
-  fill: #2b1606;
-  stroke: rgba(255, 220, 170, 0.35);
-}
-.boardClassic .holeNum {
-  fill: rgba(40, 20, 5, 0.6);
-}
-.boardClassic .skunk text {
-  stroke: #8a5a2b;
-}
 
 /* ---------- name plates ---------- */
 .plate {
@@ -461,106 +438,6 @@
   color: var(--on-splash);
   font: 800 19px var(--font-display);
   cursor: pointer;
-}
-.showClassic {
-  border-radius: 0;
-  background: #c0c0c0;
-  color: #000;
-  box-shadow:
-    inset -1px -1px #0a0a0a,
-    inset 1px 1px #dfdfdf,
-    inset -2px -2px #808080,
-    inset 2px 2px #fff,
-    6px 6px 0 rgba(0, 0, 0, 0.35);
-  font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
-}
-.showClassic .showHead {
-  font-family: Tahoma, Verdana, sans-serif;
-  font-size: 15px;
-}
-.showClassic .running {
-  border-radius: 0;
-  background: #000080;
-  color: #fff;
-  font-family: Tahoma, Verdana, sans-serif;
-  font-size: 18px;
-}
-.showClassic .lines li,
-.showClassic .tab {
-  border-radius: 0;
-  background: #fff;
-  color: #000;
-  box-shadow:
-    inset 1px 1px #808080,
-    inset -1px -1px #fff;
-  font-family: Tahoma, Verdana, sans-serif;
-}
-.showClassic .tab b {
-  color: #000;
-}
-.showClassic .tabOn {
-  background: #000080;
-  color: #fff;
-}
-.showClassic .tabOn b {
-  color: #fff;
-}
-.showClassic .lineNew {
-  background: #ffe36e !important;
-}
-.showClassic .skip,
-.showClassic .wait {
-  color: #000;
-}
-.showClassic .go {
-  width: auto;
-  min-width: 120px;
-  min-height: 34px;
-  border-radius: 0;
-  background: #c0c0c0;
-  color: #000;
-  font: 400 13px Tahoma, Verdana, sans-serif;
-  box-shadow:
-    inset -1px -1px #0a0a0a,
-    inset 1px 1px #fff,
-    inset -2px -2px #808080,
-    inset 2px 2px #dfdfdf;
-}
-.showClassic .showFoot {
-  text-align: center;
-}
-
-/* ---------- classic look on the table ---------- */
-.classic .plate {
-  border-radius: 0;
-  background: transparent;
-  font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
-  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.55);
-}
-.classic .avatar {
-  display: none;
-}
-.classic .pts {
-  font-family: Tahoma, Verdana, sans-serif;
-}
-.classic .plateTurn {
-  box-shadow: none;
-  background: #000080;
-}
-.classic .count {
-  border-radius: 0;
-  background: #c0c0c0;
-  color: #000;
-  font-family: Tahoma, Verdana, sans-serif;
-  box-shadow:
-    inset -1px -1px #404040,
-    inset 1px 1px #fff;
-}
-.classic .countHigh b {
-  color: #c00;
-}
-.classic .picked {
-  box-shadow: 0 0 0 2px #000080;
 }
 
 /* ---------- under the table ---------- */

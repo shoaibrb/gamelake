@@ -218,24 +218,24 @@ const fr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Le démineur classique, repensé pour le mobile : dégagez le lac sans réveiller les poissons-globes cachés sous les nénuphars. Chaque grille se résout uniquement par la logique, vous n'aurez jamais à deviner.",
+        "Le démineur classique, repensé pour le mobile : dégagez le lac sans réveiller les poissons-globes cachés sous les cases. Chaque grille se résout uniquement par la logique, vous n'aurez jamais à deviner.",
       howTo: [
-        "Touchez un nénuphar pour creuser. Le premier coup est toujours sans danger et dégage souvent une grande étendue d'eau.",
+        "Touchez une case pour creuser. Le premier coup est toujours sans danger et dégage souvent une grande étendue d'eau.",
         "Un chiffre indique combien de poissons-globes touchent cette case, diagonales comprises.",
-        "Quand vous êtes sûr qu'un nénuphar cache un poisson-globe, faites un appui long dessus (ou passez en mode Drapeau) pour le marquer.",
-        "Ouvrez tous les nénuphars sans danger pour dégager le lac. Si vous touchez un poisson-globe, la partie est perdue.",
+        "Quand vous êtes sûr qu'une case cache un poisson-globe, faites un appui long dessus (ou passez en mode Drapeau) pour le marquer.",
+        "Ouvrez toutes les cases sans danger pour dégager le lac. Si vous touchez un poisson-globe, la partie est perdue.",
         "Choisissez Facile (9×9, 10 poissons-globes), Moyen (14×10, 21) ou Difficile (18×12, 36), ou jouez la grille du jour, la même pour tout le monde.",
       ],
       tips: [
-        "Partez des bords des zones dégagées : un 1 qui ne touche qu'un seul nénuphar fermé signifie que ce nénuphar cache un poisson-globe.",
+        "Partez des bords des zones dégagées : un 1 qui ne touche qu'une seule case fermée signifie que cette case cache un poisson-globe.",
         "Si un chiffre a déjà tous ses poissons-globes marqués d'un drapeau, toutes les autres cases autour de lui sont sûres.",
         "Repérez les motifs 1-2-1 et 1-2-2-1 le long des bords : ils se résolvent toujours de la même façon.",
-        "Bloqué ? Touchez Apprends-moi : Hops éclaire les nombres à lire et les nénuphars qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
+        "Bloqué ? Touchez Apprends-moi : Hops éclaire les nombres à lire et les cases qu'ils décident, et explique pourquoi, et la bouée vous sauve une fois par partie.",
       ],
       faq: [
         ["Ce démineur est-il gratuit ?", "Oui. Le Démineur GameLake se joue gratuitement en ligne dans votre navigateur, sur téléphone, tablette et ordinateur, sans téléchargement ni inscription."],
         ["Faut-il parfois deviner ?", "Non. Chaque grille est générée pour pouvoir être résolue par la logique dès votre premier coup."],
-        ["Comment poser un drapeau sur téléphone ?", "Faites un appui long sur un nénuphar, ou passez le bouton de mode sur Drapeau puis touchez la case."],
+        ["Comment poser un drapeau sur téléphone ?", "Faites un appui long sur une case, ou passez le bouton de mode sur Drapeau puis touchez la case."],
         ["Qu'est-ce que la grille du jour ?", "Une grille par jour, identique pour tous les joueurs. Votre temps et votre score entrent dans le classement du jour, et en la résolvant chaque jour vous allongez votre série."],
       ],
     },
@@ -734,7 +734,7 @@ const fr: GuideSet = {
       faq: [
         ["Comment jouer sur mobile ?", "Choisissez Viser ou Manette sous le ciel. Avec Viser, touchez là où tirer et le vaisseau se tourne et tire tout seul ; maintenez Voler pour avancer. Avec Manette, vous avez les boutons tourner et voler à gauche et Tirer à droite."],
         ["Rochers de l'espace est-il gratuit ?", "Oui. Il est gratuit dans le navigateur du téléphone, de la tablette ou de l'ordinateur, sans téléchargement ni compte."],
-        ["Est-ce le jeu d'arcade original ?", "Non. Rochers de l'espace est un jeu GameLake dans l'esprit du classique d'arcade de 1979 Asteroids, avec des règles proches : inertie, bords qui se rejoignent, rochers qui se brisent, soucoupes et vaisseaux bonus. Activez le Look classique pour des traits blancs sur écran noir."],
+        ["Est-ce le jeu d'arcade original ?", "Non. Rochers de l'espace est un jeu GameLake dans l'esprit du classique d'arcade de 1979 Asteroids, avec des règles proches : inertie, bords qui se rejoignent, rochers qui se brisent, soucoupes et vaisseaux bonus."],
         ["Combien de points vaut chaque rocher ?", "Gros 20, moyen 50 et petit 100. Les soucoupes valent 200 (grande) ou 1 000 (petite)."],
         ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Facile donne 5 vaisseaux, des rochers plus lents, des soucoupes calmes et une zone d'impact plus petite. Moyen se joue comme en arcade. Difficile commence avec plus de rochers, plus rapides, et de petites soucoupes précises dès la vague 2."],
         ["Qu'est-ce que la vague du jour ?", "Chaque jour, tout le monde joue la même partie en Moyen, avec les mêmes rochers à chaque vague. Jouez-la pour garder votre série et comparer les scores."],
@@ -785,7 +785,6 @@ const fr: GuideSet = {
         "Ne courez pas après chaque bulle. Gardez l'œil sur la perle et n'attrapez un bonus que lorsqu'elle est haut.",
         "La bûche collante retient la perle pour viser : déplacez la bûche, puis relâchez pour l'envoyer où vous voulez.",
         "Vous apprenez ? Appuyez sur Apprends-moi : Hops dessine où la perle va tomber, une bûche transparente où la rattraper et la ligne jusqu'à la brique visée. La perle ralentit un peu, et les parties guidées sont de l'entraînement, donc hors classement.",
-        "Activez le Look classique pour un écran d'arcade rétro avec des rangées de briques colorées, une raquette plate et une balle carrée.",
       ],
       faq: [
         ["Comment jouer au casse-briques ?", "Placez la bûche sous la perle pour qu'elle rebondisse vers le haut et cassez toutes les briques. L'endroit où la perle tombe sur la bûche fixe son angle. Si elle tombe dans le lac, vous perdez une vie."],
@@ -850,12 +849,11 @@ const fr: GuideSet = {
         ["Qu'est-ce qui change entre Facile, Moyen et Difficile ?", "Facile a 6 trous et des taupes lentes qui restent dehors presque deux secondes. Moyen a 9 trous et jusqu'à trois taupes à la fois. Difficile a 9 trous, des taupes qui se cachent en une demi-seconde vers la fin et plus de tortues."],
         ["Peut-on jouer avec un ami ?", "Oui. Ouvrez l'onglet Course et envoyez le lien à votre ami, ou attendez une partie rapide. Vous avez exactement les mêmes taupes au même moment pendant 60 secondes, vous voyez le score de l'autre en direct et le plus de points gagne."],
         ["Qu'est-ce que la manche du jour ?", "Chaque jour, tout le monde joue la même manche Moyen, avec les mêmes taupes qui sortent des mêmes trous. Jouez-la pour garder votre série quotidienne et comparer vos scores."],
-        ["Y a-t-il une version borne d'arcade ?", "Activez Look classique sous le jeu pour une borne d'arcade rouge avec des chiffres lumineux pour le score et le temps. Les règles restent les mêmes."],
       ],
     },
     airhockey: {
       intro:
-        "Jouez gratuitement au Air Hockey en ligne : faites glisser votre nénuphar sur une table de lac vitrée et envoyez la perle dans le but de Hops. Le premier à 7 gagne. Hops en Facile, Moyen et Difficile, 2 joueurs sur le même téléphone ou ordinateur, un coach Apprends-moi et un Look classique rétro. Sans téléchargement, pensé pour le mobile.",
+        "Jouez gratuitement au Air Hockey en ligne : faites glisser votre nénuphar sur une table de lac vitrée et envoyez la perle dans le but de Hops. Le premier à 7 gagne. Hops en Facile, Moyen et Difficile, 2 joueurs sur le même téléphone ou ordinateur et un coach Apprends-moi. Sans téléchargement, pensé pour le mobile.",
       howTo: [
         "Faites glisser votre nénuphar sur votre moitié de table (celle du bas sur téléphone, celle de gauche sur ordinateur). À la souris, il suffit de la bouger ; vous pouvez aussi utiliser Z Q S D, W A S D ou les flèches.",
         "Envoyez la perle dans le but de Hops, l'ouverture au bout de la table. Vous ne pouvez pas dépasser la ligne centrale : attendez que la perle vienne de votre côté.",
@@ -870,7 +868,6 @@ const fr: GuideSet = {
         "Une perle lente de votre côté, c'est un tir gratuit : placez-vous derrière, visez le côté du but que Hops ne couvre pas, puis frappez.",
         "En Facile, Hops ne sait pas lire les tirs en bande. En Difficile, si : alternez tirs droits et bandes pour le surprendre.",
         "Vous apprenez ? Appuyez sur Apprends-moi : Hops indique où vous placer ou quel tir jouer, avec des pointillés pour la perle et une phrase pour expliquer pourquoi. La perle va un peu moins vite, et les matchs coachés sont de l'entraînement : ils ne comptent pas dans votre bilan.",
-        "Activez le Look classique pour une table d'arcade blanche avec trous d'air, maillets rouge et bleu et tableau de score à LED.",
       ],
       faq: [
         ["Comment jouer au Air Hockey ?", "Chaque joueur a un maillet (ici, un nénuphar) sur sa moitié de table. Envoyez le palet (la perle) dans le but adverse et empêchez-le d'entrer dans le vôtre. Chaque but vaut un point, et le premier à 7 gagne."],
@@ -883,7 +880,7 @@ const fr: GuideSet = {
     },
     dinorun: {
       intro:
-        "Jouez gratuitement au jeu du dinosaure : dans Dino Run, un adorable petit dino court sans s'arrêter au bord du lac. Sautez les roseaux, les rochers et les rondins, baissez-vous sous les libellules et allez le plus loin possible pendant que la vitesse monte et que le jour laisse place à la nuit. Sur mobile et ordinateur, avec un look classique en pixels.",
+        "Jouez gratuitement au jeu du dinosaure : dans Dino Run, un adorable petit dino court sans s'arrêter au bord du lac. Sautez les roseaux, les rochers et les rondins, baissez-vous sous les libellules et allez le plus loin possible pendant que la vitesse monte et que le jour laisse place à la nuit. Sur mobile et ordinateur.",
       howTo: [
         "Touchez la rive (ou appuyez sur Espace ou ↑) pour sauter. Maintenez pour un saut plus haut et plus long : il le faut pour les longs rondins et pour deux obstacles à la suite.",
         "Glissez vers le bas (ou appuyez sur ↓, ou sur le bouton sur mobile) pour vous baisser. Baissez-vous sous les libellules à hauteur de tête ; les basses se sautent et les hautes passent au-dessus.",
@@ -902,7 +899,6 @@ const fr: GuideSet = {
         ["Comment jouer au jeu du dinosaure ?", "Touchez l'écran ou appuyez sur Espace pour sauter, glissez vers le bas ou appuyez sur ↓ pour vous baisser. Sautez les roseaux, rochers et rondins, passez sous les libellules et courez le plus longtemps possible. Plus vous allez loin, plus le score est élevé."],
         ["Le jeu du dinosaure a-t-il une fin ?", "Non, c'est un jeu de course infinie : le parcours ne s'arrête jamais. La vitesse augmente jusqu'à un maximum, et la course se termine quand vous heurtez un obstacle."],
         ["Comment sauter plus haut ?", "Maintenez le saut (gardez le doigt sur l'écran ou la touche Espace enfoncée) au lieu de toucher brièvement. Plus vous maintenez, pendant un court instant, plus le saut est haut et long."],
-        ["Y a-t-il un look classique ?", "Oui. Activez le Look classique pour des pixels gris sur fond blanc, dans le style du célèbre jeu du dinosaure hors ligne des navigateurs, avec notre propre dino et nos obstacles en pixels. La nuit, les couleurs s'inversent."],
         ["Peut-on faire la course avec un ami ?", "Oui. Choisissez Course pour courir le même parcours qu'un autre joueur en même temps. Vous voyez son dino fantôme à côté de vous, et celui qui va le plus loin gagne. Le serveur rejoue chaque saut pour vérifier la distance : impossible de tricher."],
         ["Est-ce gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
       ],
@@ -924,7 +920,6 @@ const fr: GuideSet = {
         "Après chaque coup, revenez vers le centre. De là, vous atteignez les deux côtés.",
         "Dans les longs échanges la balle accélère sans cesse : bougez dès que Hops frappe.",
         "Vous apprenez ? Appuyez sur Apprends-moi : Hops dessine le trajet de la balle, un point lumineux là où elle arrivera et une raquette fantôme là où doit être la vôtre, avec une phrase pour expliquer. Le jeu ralentit un peu et les parties guidées sont un entraînement : elles ne comptent pas comme victoires.",
-        "Activez le Look classique pour un écran d'arcade en noir et blanc, avec des raquettes plates, une balle carrée et de grands chiffres pixelisés.",
       ],
       faq: [
         ["Comment jouer au ping-pong en ligne ?", "Déplacez la raquette pour que la balle rebondisse dessus et passe celle de l'adversaire. Sur téléphone, glissez ; sur ordinateur, utilisez la souris, W/S ou les flèches. Vous marquez un point chaque fois que la balle passe l'autre raquette ; le premier à 11 avec deux points d'écart gagne."],
@@ -952,7 +947,6 @@ const fr: GuideSet = {
         "Ne laissez pas un gros tas en face d'un trou vide adverse. Déplacez-le, ou posez une graine dans son trou vide pour bloquer la capture.",
         "Gardez des graines de votre côté en fin de partie. Quand une rangée se vide, les graines restantes reviennent à leur propriétaire : une rangée pleine à la fin rapporte des points.",
         "Bloqué ? Appuyez sur Apprends-moi : Hops éclaire le meilleur trou et explique pourquoi, coup en plus, capture ou trou à protéger. Les parties guidées comptent comme entraînement.",
-        "Activez le look classique pour un plateau de bois foncé avec des billes de verre.",
       ],
       faq: [
         ["Comment jouer au mancala ?", "À votre tour, prenez toutes les graines d'un de vos six trous et semez-les une à une dans les trous suivants, dans le sens inverse des aiguilles d'une montre, en passant par votre grenier mais pas par celui de l'adversaire. Finissez dans votre grenier pour rejouer, ou dans un de vos trous vides pour capturer les graines d'en face. La partie s'arrête quand un côté est vide ; le plus de graines gagne."],
@@ -983,7 +977,6 @@ const fr: GuideSet = {
         "Si vous n'avez pas la dame, entamez de petits piques. Celui qui la tient peut être forcé de la jouer, et vous êtes à l'abri en dessous.",
         "Surveillez les points pris pendant la donne (le petit nombre à côté du score). Si un joueur les a tous, prenez un cœur pour stopper son grand chelem.",
         "Vous apprenez ? Touchez Apprends-moi : Hops montre les cartes à passer ou à jouer et explique pourquoi. Les parties aidées sont des entraînements et ne comptent pas comme victoires.",
-        "Activez le look classique pour un tapis vert, des cartes blanches, une fenêtre de score grise et les cartes qui rebondissent quand vous gagnez.",
       ],
       faq: [
         ["Comment jouer à la Dame de pique ?", "Chaque joueur reçoit 13 cartes, en passe 3, puis joue une carte par pli en fournissant la couleur demandée quand il peut. Chaque cœur pris vaut 1 point et la dame de pique 13. Quand quelqu'un atteint 100, le joueur qui a le moins de points gagne."],
@@ -1013,7 +1006,6 @@ const fr: GuideSet = {
         "Faites chuter l'adversaire : quand il lui faut tous les plis, gardez vos grosses cartes et coupez ses cartes maîtresses.",
         "Vous annoncez Nil ? Ça marche mieux sans As ni Rois, avec peu de piques et des petites cartes partout. Défaussez vos plus grosses cartes dès que vous ne pouvez pas fournir.",
         "Vous apprenez ? Touchez Apprends-moi : Hops propose une annonce ou met en valeur la carte à jouer et explique pourquoi en une ligne. Les parties aidées sont de l'entraînement et ne comptent pas comme victoires.",
-        "Activez le look classique pour un tapis vert, des cartes blanches et une fenêtre de score grise.",
       ],
       faq: [
         ["Comment jouer au Spades ?", "Quatre joueurs en deux équipes de deux annoncent combien de plis ils feront. On joue ensuite 13 plis en fournissant la couleur quand on peut ; le pique est toujours atout. Réussissez l'annonce de votre équipe pour marquer 10 points par pli. La première équipe à 500 points gagne."],
@@ -1026,7 +1018,7 @@ const fr: GuideSet = {
     },
     pyramid: {
       intro:
-        "Jouez au Pyramide Solitaire gratuitement en ligne : 28 cartes face visible forment une pyramide de sept rangées, et vous la videz en retirant des paires de cartes dégagées qui font 13. Le Roi vaut 13 à lui seul. Chaque donne a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile (combien de fois vous pouvez repasser le talon), jouez la donne du jour ou activez le look classique.",
+        "Jouez au Pyramide Solitaire gratuitement en ligne : 28 cartes face visible forment une pyramide de sept rangées, et vous la videz en retirant des paires de cartes dégagées qui font 13. Le Roi vaut 13 à lui seul. Chaque donne a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile (combien de fois vous pouvez repasser le talon) ou jouez la donne du jour.",
       howTo: [
         "Retirez deux cartes dégagées qui font 13. L'As vaut 1, le Valet 11 et la Dame 12 : les paires sont donc As+Dame (Q), 2+Valet (J), 3+10, 4+9, 5+8 et 6+7. Le Roi vaut 13 seul : touchez-le et il disparaît.",
         "Une carte de la pyramide est dégagée quand aucune carte n'est posée dessus. Les cartes couvertes sont assombries : vous voyez d'un coup d'œil ce qui peut se jouer.",
@@ -1042,7 +1034,6 @@ const fr: GuideSet = {
         "Méfiez-vous de deux cartes d'une même paire qui se bloquent, comme un 4 posé sur le seul 9 qui reste. Il vous faudra les autres 4 et 9 pour elles : ne les gaspillez pas ailleurs.",
         "En Moyen et Difficile, utilisez la carte de la défausse quand elle convient : une fois les tours épuisés, elle ne reviendra pas.",
         "Bloqué ? Touchez Apprends-moi : Hops demande au solveur un coup qui garde la donne gagnable, le met en valeur et explique pourquoi en une ligne. S'il n'y a plus de solution, il vous conseille d'annuler quelques coups.",
-        "Activez le look classique pour un tapis vert, des cartes blanches et les cartes qui rebondissent quand vous videz la pyramide.",
       ],
       faq: [
         ["Comment jouer au Pyramide Solitaire ?", "Retirez des paires de cartes dégagées qui font 13 (As 1, Valet 11, Dame 12) ; les Rois partent seuls. Piochez dans le talon quand il vous faut de nouvelles partenaires, et videz les 28 cartes de la pyramide pour gagner."],
@@ -1071,7 +1062,6 @@ const fr: GuideSet = {
         "N'entamez pas un 10 tant que l'as de la couleur n'est pas tombé : vous offririez 21 points aux adversaires.",
         "Comptez les atouts : il y en a 8. Une fois le valet et le 9 tombés, votre as d'atout est maître.",
         "Pour apprendre, appuyez sur Apprends-moi : Hops vous dit s'il faut prendre ou passer, ou montre la carte à jouer, en une phrase. Les parties aidées comptent comme entraînement, pas comme victoires.",
-        "Activez le look classique pour un tapis vert et des cartes blanches.",
       ],
       faq: [
         ["Comment jouer à la belote ?", "La belote se joue à quatre, en deux équipes, avec 32 cartes. Après les enchères qui désignent l'atout, on joue 8 plis en fournissant et en coupant quand on n'a pas la couleur. Les cartes valent 162 points par donne, et l'équipe du preneur doit en faire plus que la défense. La première équipe à 1000 points gagne."],
@@ -1134,7 +1124,6 @@ const fr: GuideSet = {
         "Repérez qui ne peut pas monter : un joueur qui fournit une petite carte a montré qu'il n'a rien de plus fort dans cette couleur.",
         "Court dans une couleur ? Une fois vide, vous devrez couper, et vos petits atouts feront des plis.",
         "Vous apprenez ? Touchez Apprends-moi : Hops propose l'enchère, l'atout ou la carte à jouer et explique pourquoi en une ligne. Les parties aidées comptent comme entraînement, pas comme victoires.",
-        "Activez le look classique pour un tapis vert et des cartes blanches.",
       ],
       faq: [
         ["Comment jouer au Batak ?", "Quatre joueurs reçoivent 13 cartes et annoncent combien de plis ils feront. Le plus offrant choisit l'atout et entame. Il faut fournir et monter sur la carte posée si on peut, et couper quand on n'a plus la couleur. Le preneur marque ses plis s'il réussit et perd son enchère s'il chute ; les autres marquent leurs plis."],
@@ -1241,7 +1230,7 @@ const fr: GuideSet = {
     },
     golf: {
       intro:
-        "Jouez au Solitaire Golf gratuitement en ligne : 35 cartes visibles forment sept colonnes, et vous les videz en posant sur la défausse des cartes d'un rang au-dessus ou en dessous, quelle que soit la couleur. On joue sur neuf trous comme au vrai golf : chaque trou compte les cartes que vous laissez, donc moins, c'est mieux. Chaque donne ici a été vérifiée par un solveur et peut être vidée. Choisissez Facile, Moyen ou Difficile, jouez le trou du jour ou activez le look classique.",
+        "Jouez au Solitaire Golf gratuitement en ligne : 35 cartes visibles forment sept colonnes, et vous les videz en posant sur la défausse des cartes d'un rang au-dessus ou en dessous, quelle que soit la couleur. On joue sur neuf trous comme au vrai golf : chaque trou compte les cartes que vous laissez, donc moins, c'est mieux. Chaque donne ici a été vérifiée par un solveur et peut être vidée. Choisissez Facile, Moyen ou Difficile ou jouez le trou du jour.",
       howTo: [
         "La carte du bas de chaque colonne est libre. Posez-la sur la défausse si elle est d'un rang au-dessus ou en dessous de la carte du dessus : un 7 va sur un 6 ou un 8. La couleur ne compte pas.",
         "Touchez une carte libre pour la jouer, ou faites-la glisser sur la défausse. En Facile, les cartes qui conviennent s'allument.",
@@ -1257,7 +1246,6 @@ const fr: GuideSet = {
         "Ménagez la pioche : une fois les colonnes vidées, chaque carte de pioche dont vous n'avez pas eu besoin retire un coup de plus à votre score.",
         "En Difficile, un roi sur la défausse arrête votre série : jouez les rois quand plus rien d'autre ne va.",
         "Bloqué ? Appuyez sur Apprends-moi : Hops demande au solveur le coup qui garde la table gagnable, le met en évidence et explique pourquoi en une phrase.",
-        "Activez le look classique pour le tapis vert et les cartes blanches, avec la cascade de cartes quand vous videz un trou.",
       ],
       faq: [
         ["Comment jouer au Solitaire Golf ?", "Posez la carte du bas de l'une des sept colonnes sur la défausse quand elle est d'un rang au-dessus ou en dessous de la carte du dessus, quelle que soit la couleur. Si rien ne va, retournez une nouvelle carte de la pioche. Videz les 35 cartes pour le meilleur score du trou."],
@@ -1270,7 +1258,7 @@ const fr: GuideSet = {
     },
     tripeaks: {
       intro:
-        "Jouez au Solitaire TriPeaks gratuitement en ligne : 28 cartes forment trois pics qui se chevauchent, et vous les videz en jouant des cartes d'un rang au-dessus ou en dessous de la défausse, quelle que soit la couleur. Les longues séries rapportent de plus en plus et chaque sommet donne un bonus. Chaque donne ici a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile, jouez la donne du jour ou activez le look classique.",
+        "Jouez au Solitaire TriPeaks gratuitement en ligne : 28 cartes forment trois pics qui se chevauchent, et vous les videz en jouant des cartes d'un rang au-dessus ou en dessous de la défausse, quelle que soit la couleur. Les longues séries rapportent de plus en plus et chaque sommet donne un bonus. Chaque donne ici a été vérifiée par un solveur et peut être gagnée. Choisissez Facile, Moyen ou Difficile ou jouez la donne du jour.",
       howTo: [
         "La rangée du bas, de dix cartes, commence face visible. Une carte se joue quand rien ne la recouvre : touchez-la ou faites-la glisser sur la défausse.",
         "Elle doit être d'un rang au-dessus ou en dessous de la carte du dessus : un 9 va sur un 8 ou un 10. La couleur ne compte pas. En Facile et Moyen, le roi et l'as se suivent (Q–K–A–2) ; en Difficile, non.",
@@ -1286,7 +1274,6 @@ const fr: GuideSet = {
         "Travaillez les trois pics. Un pic négligé garde ses cartes cachées bloquées jusqu'à la fin.",
         "Ne tirez que si rien d'utile ne va : chaque carte de pioche dont vous n'avez pas besoin rapporte des points quand vous gagnez.",
         "Bloqué ? Appuyez sur Apprends-moi : Hops demande au solveur un coup qui garde la donne gagnable, le met en évidence et explique pourquoi en une phrase, sans dévoiler de carte cachée.",
-        "Activez le look classique pour le tapis vert et les cartes blanches, avec la cascade de cartes quand vous gagnez.",
       ],
       faq: [
         ["Comment jouer au Solitaire TriPeaks ?", "Jouez sur la défausse toute carte visible et non recouverte qui est d'un rang au-dessus ou en dessous de la carte du dessus, quelle que soit la couleur. Les cartes se retournent quand elles sont dégagées. Si rien ne va, retournez une carte de la pioche. Videz les trois pics pour gagner."],
@@ -1381,7 +1368,7 @@ const fr: GuideSet = {
         "Réfléchissez avant de faire la paire sur la carte de Hops : il peut répondre par un brelan pour 6.",
         "Gardez une petite carte pour la fin du total : elle peut vous rapporter 31 ou le point du Go.",
         "Vous apprenez ? Touchez Apprends-moi : Hops choisit les deux meilleures cartes à écarter, ou la meilleure carte à poser, et dit pourquoi. Les parties guidées comptent comme entraînement.",
-        "Activez Rapide pour des tours et des décomptes plus vifs, ou le Look classique pour un tapis vert et une planche en bois.",
+        "Activez Rapide pour des tours et des décomptes plus vifs.",
       ],
       faq: [
         ["Comment jouer au cribbage ?", "Chaque joueur reçoit 6 cartes et en écarte 2 au crib du donneur, puis une carte de coupe est retournée. Chacun son tour, on pose des cartes sans dépasser 31 en marquant des points pour les quinze, les paires, les suites et la dernière carte. Ensuite, les deux mains et le crib sont comptés avec la coupe. Les points sont marqués sur une planche, et le premier à 121 gagne."],

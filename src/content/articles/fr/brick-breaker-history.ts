@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Rangées de briques colorées",
               "1976",
-              "Des coquillages de six couleurs, plus le Look classique",
+              "Des coquillages de six couleurs",
             ],
             ["Plusieurs balles", "1978", "Le bonus Trois perles"],
             [
@@ -133,7 +133,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En plus, GameLake ajoute ce que les bornes d'arcade ne pouvaient pas offrir : un nouveau niveau Quotidien chaque jour, des combos jusqu'à ×5, un mode Apprends-moi où Hops montre où rattraper la balle, et des courses en ligne contre un ami sur les mêmes niveaux. Activez le **Look classique** pour voir le lac se changer en rangées colorées sur écran noir, comme sur les bornes des années 1970.",
+          text: "En plus, GameLake ajoute ce que les bornes d'arcade ne pouvaient pas offrir : un nouveau niveau Quotidien chaque jour, des combos jusqu'à ×5, un mode Apprends-moi où Hops montre où rattraper la balle, et des courses en ligne contre un ami sur les mêmes niveaux.",
         },
       ],
     },

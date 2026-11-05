@@ -209,10 +209,6 @@ const article: TranslatedArticle = {
           ],
         },
         {
-          type: "p",
-          text: "Oyunun altında bir de **Klasik görünüm** düğmesi var: gölü siyah zemin üzerinde renkli blok sıraları, düz bir raket ve kare bir topla retro bir atari ekranına çevirir.",
-        },
-        {
           type: "tip",
           text: "Oyunda yeni misin? **Öğret**'e bas. İnci her düştüğünde Hops nereye ineceğini, onu yakalaman gereken yeri gösteren soluk bir kütüğü ve incinin sonra seçtiği bir bloğa gideceği çizgiyi çizer, bunu tek cümleyle de söyler. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır, sıralamaya girmez.",
         },

@@ -19,7 +19,6 @@ import { chrome } from "./gameStrings";
 import { dailyNumber } from "../minesweeper/engine";
 import { Mascot, type Mood } from "./Mascot";
 import { CoachHelp, type CoachInfo } from "./Coach";
-import { ClassicSwitch } from "./Classic";
 import { PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
@@ -85,8 +84,6 @@ type Props = {
   lesson?: string | null;
   /** The "Teach me" button, drawn by the shell in the same spot on every game. Leave out where it doesn't apply (online). */
   teach?: TeachControl | null;
-  /** Classic games: the "Classic look" switch (retro skin). */
-  classic?: { on: boolean; onToggle: () => void; bg?: string };
 };
 
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
@@ -302,17 +299,12 @@ export function GameShell(p: Props) {
       <div
         ref={p.stageRef}
         data-gl-stage
-        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""} ${p.classic?.on ? s.stageClassic : ""}`}
+        className={`${ms.stage} ${s.stage} ${p.shake ? ms.shake : ""}`}
       >
-        {p.classic?.on ? (
-          // classic look: a plain retro backdrop instead of the painted lake
-          <div className={ms.water} style={{ background: p.classic.bg ?? "#c0c0c0" }} aria-hidden="true" />
-        ) : (
-          <div className={ms.water} aria-hidden="true">
-            <SceneBackdrop scene={p.scene} />
-          </div>
-        )}
-        {p.progress !== undefined && !p.classic?.on && (
+        <div className={ms.water} aria-hidden="true">
+          <SceneBackdrop scene={p.scene} />
+        </div>
+        {p.progress !== undefined && (
           <div className={ms.progress} aria-hidden="true">
             <span style={{ width: `${p.progress}%` }} />
           </div>
@@ -421,7 +413,6 @@ export function GameShell(p: Props) {
           {p.help}
         </p>
         <div className={ms.audio}>
-          {p.classic && <ClassicSwitch locale={p.locale} on={p.classic.on} onToggle={p.classic.onToggle} />}
           <button
             type="button"
             className={ms.icon}

@@ -137,20 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Quer um desafio retrô? Ligue o **Visual clássico** para uma tela de fliperama em preto e branco, com raquetes retas e números grandes de pixel; a física continua a mesma. E quando estiver pronto, leve os seus ângulos para o Online e jogue com um amigo em tempo real. Para as regras e a contagem, veja [as regras do ping pong](/pt/guias/regras-do-ping-pong/).",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "A mesma mesa em preto e branco: raquetes brancas retangulares, uma rede tracejada e uma linha pontilhada que sai da borda esquerda da raquete de baixo e rebate na parede esquerda.",
-          caption: "O Visual clássico: o mesmo jogo, numa tela retrô de fliperama.",
+          text: "Quando estiver pronto, leve os seus ângulos para o Online e jogue com um amigo em tempo real. Para as regras e a contagem, veja [as regras do ping pong](/pt/guias/regras-do-ping-pong/).",
         },
       ],
     },

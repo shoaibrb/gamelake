@@ -210,7 +210,6 @@ const article: Article = {
             "**Teach me**: Hops highlights the three cards he'd pass, or the card he'd play, and explains why in one short sentence. Coached games are practice, so they don't count as wins.",
             "**Daily**: everyone in the world gets the same deal and the same passes each day. Play one hand and try to beat par, the points Hops takes when he plays your seat.",
             "**Online**: play a friend or a table of up to four people. Hops and his friends fill any empty seats, and the table checks every card, so nobody can cheat.",
-            "**Classic look**: a green felt table, white cards and a grey score window, like the Hearts that came with old desktop computers.",
           ],
         },
         {

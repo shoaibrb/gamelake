@@ -109,7 +109,7 @@ const en: MsStrings = {
   newBest: "New record!",
   sound: "Sound",
   music: "Music",
-  hint: "Tap a lily pad to dig. Long-press or switch to Flag to mark a pufferfish.",
+  hint: "Tap a square to dig. Long-press or switch to Flag to mark a pufferfish.",
   daily: "Daily",
   dailyTitle: (n) => `Daily #${n}`,
   dailyDone: "Today's lake is cleared. New puzzle at midnight.",
@@ -122,24 +122,24 @@ const en: MsStrings = {
   teachBtn: "Teach me",
   teach: {
     start:
-      "Tap any pad to start. Your first tap is always safe and opens up an area. The middle is a good spot!",
+      "Tap any square to start. Your first tap is always safe and opens up an area. The middle is a good spot!",
     wrongFlag:
-      "Psst, this flag is on a safe pad, so the numbers around it won't add up. Long-press it to take it off.",
+      "Psst, this flag is on a safe square, so the numbers around it won't add up. Long-press it to take it off.",
     safe: (n) =>
-      `This ${n} already has ${n === 1 ? "its pufferfish" : `all ${n} pufferfish`} flagged. So every other pad touching it is safe: tap the glowing ones!`,
+      `This ${n} already has ${n === 1 ? "its pufferfish" : `all ${n} pufferfish`} flagged. So every other square touching it is safe: tap the glowing ones!`,
     mines: (n) =>
-      `This ${n} touches exactly ${n} closed ${n === 1 ? "pad" : "pads"}, so ${n === 1 ? "it has" : "they all have"} to be ${n === 1 ? "a pufferfish" : "pufferfish"}. Long-press the orange ${n === 1 ? "one" : "ones"} to flag ${n === 1 ? "it" : "them"}.`,
+      `This ${n} touches exactly ${n} closed ${n === 1 ? "square" : "squares"}, so ${n === 1 ? "it has" : "they all have"} to be ${n === 1 ? "a pufferfish" : "pufferfish"}. Long-press the orange ${n === 1 ? "one" : "ones"} to flag ${n === 1 ? "it" : "them"}.`,
     pairSafe:
-      "Compare A and B. Every closed pad next to A also touches B, and both still need the same number of pufferfish. So B's other pads are empty: tap the glowing ones!",
+      "Compare A and B. Every closed square next to A also touches B, and both still need the same number of pufferfish. So B's other squares are empty: tap the glowing ones!",
     pairMines: (k) =>
-      `Compare A and B. B still needs ${k} more ${k === 1 ? "pufferfish" : "pufferfish"} than A, and B has exactly ${k} closed ${k === 1 ? "pad" : "pads"} that A can't see. So ${k === 1 ? "that pad is a pufferfish" : "those are all pufferfish"}: flag the orange ${k === 1 ? "one" : "ones"}.`,
-    peek: "This is a tricky spot: no number gives the answer on its own. I peeked for you, the glowing pad is safe.",
+      `Compare A and B. B still needs ${k} more ${k === 1 ? "pufferfish" : "pufferfish"} than A, and B has exactly ${k} closed ${k === 1 ? "square" : "squares"} that A can't see. So ${k === 1 ? "that square is a pufferfish" : "those are all pufferfish"}: flag the orange ${k === 1 ? "one" : "ones"}.`,
+    peek: "This is a tricky spot: no number gives the answer on its own. I peeked for you, the glowing square is safe.",
   },
   lifeRing: "Life ring",
   lifeRingUsed: "Life ring used!",
   lifeRingBody:
     "Hops pulled you out. That pufferfish is flagged now. One per game!",
-  noGuess: "No guessing needed: every pad can be worked out.",
+  noGuess: "No guessing needed: every square can be worked out.",
   cleared: "cleared",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
@@ -161,15 +161,15 @@ const en: MsStrings = {
   },
   cell: (r, c) => `Row ${r}, column ${c}`,
   race: {
-    intro: "Same lake for both of you, and the middle is already open. Clear every safe pad first to win!",
-    help: "One pufferfish and you're out, no life ring. The table opens the pads; flags are yours to place.",
+    intro: "Same lake for both of you, and the middle is already open. Clear every safe square first to win!",
+    help: "One pufferfish and you're out, no life ring. The table opens the squares; flags are yours to place.",
     youOut: "Splash! You're out of this race. Let's see if they can finish…",
     theyOut: (n) => `${n} woke a pufferfish! Clear the lake to win.`,
     bothOut: "Both of you woke a pufferfish. Nobody wins this lake!",
   },
   hop: {
     idle: [
-      "Pick any pad. The first one is always safe!",
+      "Pick any square. The first one is always safe!",
       "Ready when you are.",
     ],
     think: ["Hmm… count the numbers.", "A 1 means one pufferfish nearby."],
@@ -210,7 +210,7 @@ const es: MsStrings = {
   newBest: "¡Nuevo récord!",
   sound: "Sonido",
   music: "Música",
-  hint: "Toca un nenúfar para cavar. Mantén pulsado o cambia a Bandera para marcar un pez globo.",
+  hint: "Toca una casilla para cavar. Mantén pulsado o cambia a Bandera para marcar un pez globo.",
   daily: "Diario",
   dailyTitle: (n) => `Diario n.º ${n}`,
   dailyDone: "El lago de hoy está despejado. Nuevo puzzle a medianoche.",
@@ -223,24 +223,24 @@ const es: MsStrings = {
   teachBtn: "Enséñame",
   teach: {
     start:
-      "Toca cualquier nenúfar para empezar. El primer toque siempre es seguro y abre una zona. ¡El centro es buen sitio!",
+      "Toca cualquier casilla para empezar. El primer toque siempre es seguro y abre una zona. ¡El centro es buen sitio!",
     wrongFlag:
-      "Psst, esta bandera está en un nenúfar seguro, así que los números de alrededor no cuadran. Mantenla pulsada para quitarla.",
+      "Psst, esta bandera está en una casilla segura, así que los números de alrededor no cuadran. Mantenla pulsada para quitarla.",
     safe: (n) =>
-      `Este ${n} ya tiene ${n === 1 ? "su pez globo marcado" : `sus ${n} peces globo marcados`}. Así que los demás nenúfares que lo tocan son seguros: ¡toca los que brillan!`,
+      `Este ${n} ya tiene ${n === 1 ? "su pez globo marcado" : `sus ${n} peces globo marcados`}. Así que las demás casillas que lo tocan son seguras: ¡toca las que brillan!`,
     mines: (n) =>
-      `Este ${n} toca exactamente ${n} ${n === 1 ? "nenúfar cerrado, así que tiene que ser un pez globo" : "nenúfares cerrados, así que todos son peces globo"}. Mantén pulsado ${n === 1 ? "el naranja para marcarlo" : "cada naranja para marcarlos"}.`,
+      `Este ${n} toca exactamente ${n} ${n === 1 ? "casilla cerrada, así que tiene que ser un pez globo" : "casillas cerradas, así que todas son peces globo"}. Mantén pulsado ${n === 1 ? "la naranja para marcarla" : "cada naranja para marcarlas"}.`,
     pairSafe:
-      "Compara A y B. Todos los nenúfares cerrados junto a A también tocan B, y los dos necesitan aún los mismos peces globo. Así que los demás nenúfares de B están vacíos: ¡toca los que brillan!",
+      "Compara A y B. Todas las casillas cerradas junto a A también tocan B, y los dos necesitan aún los mismos peces globo. Así que las demás casillas de B están vacías: ¡toca las que brillan!",
     pairMines: (k) =>
-      `Compara A y B. B necesita ${k} ${k === 1 ? "pez globo más" : "peces globo más"} que A, y B tiene justo ${k} ${k === 1 ? "nenúfar cerrado" : "nenúfares cerrados"} que A no ve. ${k === 1 ? "Ese es un pez globo: márcalo" : "Todos son peces globo: márcalos"} (los naranjas).`,
-    peek: "Este punto es difícil: ningún número da la respuesta por sí solo. He echado un vistazo por ti: el nenúfar que brilla es seguro.",
+      `Compara A y B. B necesita ${k} ${k === 1 ? "pez globo más" : "peces globo más"} que A, y B tiene justo ${k} ${k === 1 ? "casilla cerrada" : "casillas cerradas"} que A no ve. ${k === 1 ? "Ese es un pez globo: márcalo" : "Todos son peces globo: márcalos"} (las naranjas).`,
+    peek: "Este punto es difícil: ningún número da la respuesta por sí solo. He echado un vistazo por ti: la casilla que brilla es segura.",
   },
   lifeRing: "Salvavidas",
   lifeRingUsed: "¡Salvavidas usado!",
   lifeRingBody:
     "Hops te sacó del agua. Ese pez globo ya está marcado. ¡Uno por partida!",
-  noGuess: "Sin adivinar: todos los nenúfares se pueden deducir.",
+  noGuess: "Sin adivinar: todas las casillas se pueden deducir.",
   cleared: "despejado",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `¡Nivel ${n}!`,
@@ -262,15 +262,15 @@ const es: MsStrings = {
   },
   cell: (r, c) => `Fila ${r}, columna ${c}`,
   race: {
-    intro: "El mismo lago para los dos, con el centro ya abierto. ¡Gana quien limpie primero todos los nenúfares seguros!",
-    help: "Un pez globo y quedas fuera, sin salvavidas. La mesa abre los nenúfares; las banderas las pones tú.",
+    intro: "El mismo lago para los dos, con el centro ya abierto. ¡Gana quien limpie primero todas las casillas seguras!",
+    help: "Un pez globo y quedas fuera, sin salvavidas. La mesa abre las casillas; las banderas las pones tú.",
     youOut: "¡Chof! Quedas fuera de esta carrera. A ver si el otro termina…",
     theyOut: (n) => `¡${n} despertó a un pez globo! Limpia el lago para ganar.`,
     bothOut: "Los dos despertasteis a un pez globo. ¡Este lago no lo gana nadie!",
   },
   hop: {
     idle: [
-      "Elige cualquier nenúfar. ¡El primero siempre es seguro!",
+      "Elige cualquier casilla. ¡La primera siempre es segura!",
       "Cuando quieras.",
     ],
     think: ["Mmm… cuenta los números.", "Un 1 significa un pez globo cerca."],
@@ -307,7 +307,7 @@ const pt: MsStrings = {
   newBest: "Novo recorde!",
   sound: "Som",
   music: "Música",
-  hint: "Toque numa vitória-régia para cavar. Segure ou mude para Bandeira para marcar um baiacu.",
+  hint: "Toque numa casa para cavar. Segure ou mude para Bandeira para marcar um baiacu.",
   daily: "Diário",
   dailyTitle: (n) => `Diário #${n}`,
   dailyDone: "O lago de hoje está limpo. Novo desafio à meia-noite.",
@@ -320,18 +320,18 @@ const pt: MsStrings = {
   teachBtn: "Me ensina",
   teach: {
     start:
-      "Toque em qualquer vitória-régia para começar. O primeiro toque é sempre seguro e abre uma área. O meio é um bom lugar!",
+      "Toque em qualquer casa para começar. O primeiro toque é sempre seguro e abre uma área. O meio é um bom lugar!",
     wrongFlag:
-      "Psiu, esta bandeira está numa vitória-régia segura, então os números em volta não batem. Segure para tirá-la.",
+      "Psiu, esta bandeira está numa casa segura, então os números em volta não batem. Segure para tirá-la.",
     safe: (n) =>
-      `Este ${n} já tem ${n === 1 ? "seu baiacu marcado" : `seus ${n} baiacus marcados`}. Então as outras vitórias-régias encostadas nele são seguras: toque nas que brilham!`,
+      `Este ${n} já tem ${n === 1 ? "seu baiacu marcado" : `seus ${n} baiacus marcados`}. Então as outras casas encostadas nele são seguras: toque nas que brilham!`,
     mines: (n) =>
-      `Este ${n} encosta em exatamente ${n} ${n === 1 ? "vitória-régia fechada, então ela tem que ser um baiacu" : "vitórias-régias fechadas, então todas são baiacus"}. Segure ${n === 1 ? "a laranja para marcá-la" : "cada laranja para marcá-las"}.`,
+      `Este ${n} encosta em exatamente ${n} ${n === 1 ? "casa fechada, então ela tem que ser um baiacu" : "casas fechadas, então todas são baiacus"}. Segure ${n === 1 ? "a laranja para marcá-la" : "cada laranja para marcá-las"}.`,
     pairSafe:
-      "Compare A e B. Toda vitória-régia fechada ao lado de A também encosta em B, e os dois ainda precisam do mesmo número de baiacus. Então as outras de B estão vazias: toque nas que brilham!",
+      "Compare A e B. Toda casa fechada ao lado de A também encosta em B, e os dois ainda precisam do mesmo número de baiacus. Então as outras de B estão vazias: toque nas que brilham!",
     pairMines: (k) =>
-      `Compare A e B. B ainda precisa de ${k} ${k === 1 ? "baiacu" : "baiacus"} a mais que A, e B tem exatamente ${k} ${k === 1 ? "vitória-régia fechada" : "vitórias-régias fechadas"} que A não vê. ${k === 1 ? "Ela é um baiacu: marque-a" : "Todas são baiacus: marque-as"} (as laranjas).`,
-    peek: "Esse ponto é difícil: nenhum número dá a resposta sozinho. Dei uma espiada por você: a vitória-régia que brilha é segura.",
+      `Compare A e B. B ainda precisa de ${k} ${k === 1 ? "baiacu" : "baiacus"} a mais que A, e B tem exatamente ${k} ${k === 1 ? "casa fechada" : "casas fechadas"} que A não vê. ${k === 1 ? "Ela é um baiacu: marque-a" : "Todas são baiacus: marque-as"} (as laranjas).`,
+    peek: "Esse ponto é difícil: nenhum número dá a resposta sozinho. Dei uma espiada por você: a casa que brilha é segura.",
   },
   lifeRing: "Boia",
   lifeRingUsed: "Boia usada!",
@@ -359,7 +359,7 @@ const pt: MsStrings = {
   },
   cell: (r, c) => `Linha ${r}, coluna ${c}`,
   race: {
-    intro: "O mesmo lago para os dois, com o meio já aberto. Quem limpar primeiro todas as vitórias-régias seguras vence!",
+    intro: "O mesmo lago para os dois, com o meio já aberto. Quem limpar primeiro todas as casas seguras vence!",
     help: "Um baiacu e você está fora, sem boia. A mesa abre as folhas; as bandeiras ficam por sua conta.",
     youOut: "Tchibum! Você saiu desta corrida. Vamos ver se o outro termina…",
     theyOut: (n) => `${n} acordou um baiacu! Limpe o lago para vencer.`,
@@ -404,7 +404,7 @@ const tr: MsStrings = {
   newBest: "Yeni rekor!",
   sound: "Ses",
   music: "Müzik",
-  hint: "Kazmak için bir nilüfere dokun. Balon balığını işaretlemek için basılı tut ya da Bayrak moduna geç.",
+  hint: "Kazmak için bir kareye dokun. Balon balığını işaretlemek için basılı tut ya da Bayrak moduna geç.",
   daily: "Günlük",
   dailyTitle: (n) => `Günlük #${n}`,
   dailyDone: "Bugünün gölü temizlendi. Yeni bulmaca gece yarısı.",
@@ -417,24 +417,24 @@ const tr: MsStrings = {
   teachBtn: "Öğret",
   teach: {
     start:
-      "Başlamak için herhangi bir nilüfere dokun. İlk dokunuş her zaman güvenlidir ve bir alan açar. Orta iyi bir yer!",
+      "Başlamak için herhangi bir kareye dokun. İlk dokunuş her zaman güvenlidir ve bir alan açar. Orta iyi bir yer!",
     wrongFlag:
-      "Psst, bu bayrak güvenli bir nilüferin üstünde, o yüzden çevredeki sayılar tutmuyor. Kaldırmak için basılı tut.",
+      "Psst, bu bayrak güvenli bir karenin üstünde, o yüzden çevredeki sayılar tutmuyor. Kaldırmak için basılı tut.",
     safe: (n) =>
-      `Bu ${n} sayısının ${n === 1 ? "balon balığı" : `${n} balon balığının hepsi`} zaten işaretli. Yani ona değen diğer nilüferler güvenli: parlayanlara dokun!`,
+      `Bu ${n} sayısının ${n === 1 ? "balon balığı" : `${n} balon balığının hepsi`} zaten işaretli. Yani ona değen diğer kareler güvenli: parlayanlara dokun!`,
     mines: (n) =>
-      `Bu ${n} tam olarak ${n} kapalı nilüfere değiyor, yani ${n === 1 ? "o bir balon balığı olmalı" : "hepsi balon balığı olmalı"}. İşaretlemek için turuncu ${n === 1 ? "olana" : "olanlara"} basılı tut.`,
+      `Bu ${n} tam olarak ${n} kapalı kareye değiyor, yani ${n === 1 ? "o bir balon balığı olmalı" : "hepsi balon balığı olmalı"}. İşaretlemek için turuncu ${n === 1 ? "olana" : "olanlara"} basılı tut.`,
     pairSafe:
-      "A ile B'yi karşılaştır. A'nın yanındaki her kapalı nilüfer B'ye de değiyor ve ikisinin de hâlâ aynı sayıda balon balığına ihtiyacı var. Yani B'nin diğer nilüferleri boş: parlayanlara dokun!",
+      "A ile B'yi karşılaştır. A'nın yanındaki her kapalı kare B'ye de değiyor ve ikisinin de hâlâ aynı sayıda balon balığına ihtiyacı var. Yani B'nin diğer kareleri boş: parlayanlara dokun!",
     pairMines: (k) =>
-      `A ile B'yi karşılaştır. B'nin A'dan ${k} fazla balon balığına ihtiyacı var ve B'nin A'nın göremediği tam ${k} kapalı nilüferi var. ${k === 1 ? "Yani o bir balon balığı" : "Yani hepsi balon balığı"}: turuncuları işaretle.`,
-    peek: "Burası zor bir yer: hiçbir sayı tek başına cevabı vermiyor. Senin için bir göz attım, parlayan nilüfer güvenli.",
+      `A ile B'yi karşılaştır. B'nin A'dan ${k} fazla balon balığına ihtiyacı var ve B'nin A'nın göremediği tam ${k} kapalı karesi var. ${k === 1 ? "Yani o bir balon balığı" : "Yani hepsi balon balığı"}: turuncuları işaretle.`,
+    peek: "Burası zor bir yer: hiçbir sayı tek başına cevabı vermiyor. Senin için bir göz attım, parlayan kare güvenli.",
   },
   lifeRing: "Can simidi",
   lifeRingUsed: "Can simidi kullanıldı!",
   lifeRingBody:
     "Hops seni sudan çıkardı. O balon balığı artık işaretli. Oyun başına bir tane!",
-  noGuess: "Tahmin yok: her nilüfer mantıkla bulunabilir.",
+  noGuess: "Tahmin yok: her kare mantıkla bulunabilir.",
   cleared: "temizlendi",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Seviye ${n}!`,
@@ -456,15 +456,15 @@ const tr: MsStrings = {
   },
   cell: (r, c) => `Satır ${r}, sütun ${c}`,
   race: {
-    intro: "İkiniz için aynı göl, ortası zaten açık. Tüm güvenli nilüferleri ilk açan kazanır!",
-    help: "Tek balon balığı ve oyun dışısın, can simidi yok. Nilüferleri masa açar; bayrakları sen koyarsın.",
+    intro: "İkiniz için aynı göl, ortası zaten açık. Tüm güvenli kareleri ilk açan kazanır!",
+    help: "Tek balon balığı ve oyun dışısın, can simidi yok. Kareleri masa açar; bayrakları sen koyarsın.",
     youOut: "Şapır! Bu yarışta yoksun. Bakalım o bitirebilecek mi…",
     theyOut: (n) => `${n} bir balon balığını uyandırdı! Gölü temizle, kazan.`,
     bothOut: "İkiniz de bir balon balığını uyandırdınız. Bu gölü kimse kazanamadı!",
   },
   hop: {
     idle: [
-      "Bir nilüfer seç. İlki her zaman güvenli!",
+      "Bir kare seç. İlki her zaman güvenli!",
       "Hazır olduğunda.",
     ],
     think: ["Hmm… sayılara bak.", "1, yakında bir balon balığı demek."],
@@ -504,7 +504,7 @@ const fr: MsStrings = {
   newBest: "Nouveau record !",
   sound: "Son",
   music: "Musique",
-  hint: "Touchez un nénuphar pour creuser. Appui long ou mode Drapeau pour marquer un poisson-globe.",
+  hint: "Touchez une case pour creuser. Appui long ou mode Drapeau pour marquer un poisson-globe.",
   daily: "Du jour",
   dailyTitle: (n) => `Grille du jour n°${n}`,
   dailyDone: "Le lac du jour est dégagé. Nouvelle grille à minuit.",
@@ -517,24 +517,24 @@ const fr: MsStrings = {
   teachBtn: "Apprends-moi",
   teach: {
     start:
-      "Touchez n'importe quel nénuphar pour commencer. Le premier coup est toujours sûr et ouvre une zone. Le milieu, c'est bien !",
+      "Touchez n'importe quelle case pour commencer. Le premier coup est toujours sûr et ouvre une zone. Le milieu, c'est bien !",
     wrongFlag:
-      "Psst, ce drapeau est sur un nénuphar sûr, donc les nombres autour ne collent pas. Appui long dessus pour l'enlever.",
+      "Psst, ce drapeau est sur une case sûre, donc les nombres autour ne collent pas. Appui long dessus pour l'enlever.",
     safe: (n) =>
-      `Ce ${n} a déjà ${n === 1 ? "son poisson-globe marqué" : `ses ${n} poissons-globes marqués`}. Donc tous les autres nénuphars qui le touchent sont sûrs : touchez ceux qui brillent !`,
+      `Ce ${n} a déjà ${n === 1 ? "son poisson-globe marqué" : `ses ${n} poissons-globes marqués`}. Donc toutes les autres cases qui le touchent sont sûres : touchez celles qui brillent !`,
     mines: (n) =>
-      `Ce ${n} touche exactement ${n} ${n === 1 ? "nénuphar fermé, c'est donc forcément un poisson-globe" : "nénuphars fermés, ce sont donc tous des poissons-globes"}. Appui long sur ${n === 1 ? "l'orange pour le marquer" : "chaque orange pour les marquer"}.`,
+      `Ce ${n} touche exactement ${n} ${n === 1 ? "case fermée, elle cache donc forcément un poisson-globe" : "cases fermées, elles cachent donc toutes un poisson-globe"}. Appui long sur ${n === 1 ? "l'orange pour la marquer" : "chaque orange pour les marquer"}.`,
     pairSafe:
-      "Comparez A et B. Chaque nénuphar fermé à côté de A touche aussi B, et les deux ont encore besoin du même nombre de poissons-globes. Donc les autres nénuphars de B sont vides : touchez ceux qui brillent !",
+      "Comparez A et B. Chaque case fermée à côté de A touche aussi B, et les deux ont encore besoin du même nombre de poissons-globes. Donc les autres cases de B sont vides : touchez celles qui brillent !",
     pairMines: (k) =>
-      `Comparez A et B. B a besoin de ${k} ${k === 1 ? "poisson-globe" : "poissons-globes"} de plus que A, et B a exactement ${k} ${k === 1 ? "nénuphar fermé" : "nénuphars fermés"} que A ne voit pas. ${k === 1 ? "C'est donc un poisson-globe : marquez-le" : "Ce sont donc des poissons-globes : marquez-les"} (en orange).`,
-    peek: "Coin difficile : aucun nombre ne donne la réponse à lui seul. J'ai jeté un œil pour vous, le nénuphar qui brille est sûr.",
+      `Comparez A et B. B a besoin de ${k} ${k === 1 ? "poisson-globe" : "poissons-globes"} de plus que A, et B a exactement ${k} ${k === 1 ? "case fermée" : "cases fermées"} que A ne voit pas. ${k === 1 ? "Elle cache donc un poisson-globe : marquez-la" : "Ce sont donc des poissons-globes : marquez-les"} (en orange).`,
+    peek: "Coin difficile : aucun nombre ne donne la réponse à lui seul. J'ai jeté un œil pour vous, la case qui brille est sûre.",
   },
   lifeRing: "Bouée",
   lifeRingUsed: "Bouée utilisée !",
   lifeRingBody:
     "Hops vous a repêché. Ce poisson-globe est marqué. Une seule par partie !",
-  noGuess: "Aucune devinette : chaque nénuphar se déduit.",
+  noGuess: "Aucune devinette : chaque case se déduit.",
   cleared: "dégagé",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Niveau ${n} !`,
@@ -556,15 +556,15 @@ const fr: MsStrings = {
   },
   cell: (r, c) => `Ligne ${r}, colonne ${c}`,
   race: {
-    intro: "Le même lac pour vous deux, avec le centre déjà ouvert. Le premier à dégager tous les nénuphars sûrs gagne !",
-    help: "Un poisson-globe et tu es éliminé, pas de bouée. La table ouvre les nénuphars ; les drapeaux, c'est toi qui les poses.",
+    intro: "Le même lac pour vous deux, avec le centre déjà ouvert. Le premier à dégager toutes les cases sûres gagne !",
+    help: "Un poisson-globe et tu es éliminé, pas de bouée. La table ouvre les cases ; les drapeaux, c'est toi qui les poses.",
     youOut: "Plouf ! Tu es éliminé de cette course. Voyons si l'autre va finir…",
     theyOut: (n) => `${n} a réveillé un poisson-globe ! Dégage le lac pour gagner.`,
     bothOut: "Vous avez réveillé un poisson-globe tous les deux. Personne ne gagne ce lac !",
   },
   hop: {
     idle: [
-      "Choisissez un nénuphar. Le premier est toujours sûr !",
+      "Choisissez une case. La première est toujours sûre !",
       "Quand vous voulez.",
     ],
     think: [
@@ -608,7 +608,7 @@ const de: MsStrings = {
   newBest: "Neuer Rekord!",
   sound: "Ton",
   music: "Musik",
-  hint: "Tippe auf ein Seerosenblatt zum Graben. Lange drücken oder Flagge wählen, um einen Kugelfisch zu markieren.",
+  hint: "Tippe auf ein Feld zum Graben. Lange drücken oder Flagge wählen, um einen Kugelfisch zu markieren.",
   daily: "Täglich",
   dailyTitle: (n) => `Tagesrätsel #${n}`,
   dailyDone: "Der See von heute ist geräumt. Neues Rätsel um Mitternacht.",
@@ -621,24 +621,24 @@ const de: MsStrings = {
   teachBtn: "Zeig's mir",
   teach: {
     start:
-      "Tippe auf irgendein Seerosenblatt, um zu starten. Der erste Tipp ist immer sicher und öffnet einen Bereich. Die Mitte ist gut!",
+      "Tippe auf irgendein Feld, um zu starten. Der erste Tipp ist immer sicher und öffnet einen Bereich. Die Mitte ist gut!",
     wrongFlag:
-      "Psst, diese Flagge liegt auf einem sicheren Blatt, darum gehen die Zahlen drumherum nicht auf. Lange drücken, um sie zu entfernen.",
+      "Psst, diese Flagge liegt auf einem sicheren Feld, darum gehen die Zahlen drumherum nicht auf. Lange drücken, um sie zu entfernen.",
     safe: (n) =>
-      `Diese ${n} hat ${n === 1 ? "ihren Kugelfisch" : `alle ${n} Kugelfische`} schon markiert. Also sind alle anderen Blätter daneben sicher: tippe auf die leuchtenden!`,
+      `Diese ${n} hat ${n === 1 ? "ihren Kugelfisch" : `alle ${n} Kugelfische`} schon markiert. Also sind alle anderen Felder daneben sicher: tippe auf die leuchtenden!`,
     mines: (n) =>
-      `Diese ${n} berührt genau ${n} ${n === 1 ? "geschlossenes Blatt, also muss dort ein Kugelfisch sein" : "geschlossene Blätter, also sind das alles Kugelfische"}. Drück lange auf ${n === 1 ? "das orangefarbene, um es" : "die orangefarbenen, um sie"} zu markieren.`,
+      `Diese ${n} berührt genau ${n} ${n === 1 ? "geschlossenes Feld, also muss dort ein Kugelfisch sein" : "geschlossene Felder, also sind das alles Kugelfische"}. Drück lange auf ${n === 1 ? "das orangefarbene, um es" : "die orangefarbenen, um sie"} zu markieren.`,
     pairSafe:
-      "Vergleiche A und B. Jedes geschlossene Blatt neben A berührt auch B, und beide brauchen noch gleich viele Kugelfische. Also sind die übrigen Blätter von B leer: tippe auf die leuchtenden!",
+      "Vergleiche A und B. Jedes geschlossene Feld neben A berührt auch B, und beide brauchen noch gleich viele Kugelfische. Also sind die übrigen Felder von B leer: tippe auf die leuchtenden!",
     pairMines: (k) =>
-      `Vergleiche A und B. B braucht noch ${k} ${k === 1 ? "Kugelfisch" : "Kugelfische"} mehr als A, und B hat genau ${k} ${k === 1 ? "geschlossenes Blatt" : "geschlossene Blätter"}, die A nicht sieht. ${k === 1 ? "Dort ist also ein Kugelfisch: markiere ihn" : "Das sind also alles Kugelfische: markiere sie"} (orange).`,
-    peek: "Knifflige Stelle: Keine Zahl verrät die Antwort allein. Ich hab für dich geschummelt, das leuchtende Blatt ist sicher.",
+      `Vergleiche A und B. B braucht noch ${k} ${k === 1 ? "Kugelfisch" : "Kugelfische"} mehr als A, und B hat genau ${k} ${k === 1 ? "geschlossenes Feld" : "geschlossene Felder"}, die A nicht sieht. ${k === 1 ? "Dort ist also ein Kugelfisch: markiere ihn" : "Das sind also alles Kugelfische: markiere sie"} (orange).`,
+    peek: "Knifflige Stelle: Keine Zahl verrät die Antwort allein. Ich hab für dich geschummelt, das leuchtende Feld ist sicher.",
   },
   lifeRing: "Rettungsring",
   lifeRingUsed: "Rettungsring benutzt!",
   lifeRingBody:
     "Hops hat dich rausgezogen. Der Kugelfisch ist jetzt markiert. Einer pro Spiel!",
-  noGuess: "Kein Raten nötig: jedes Blatt lässt sich logisch bestimmen.",
+  noGuess: "Kein Raten nötig: jedes Feld lässt sich logisch bestimmen.",
   cleared: "geräumt",
   xpGained: (n) => `+${n} XP`,
   levelUp: (n) => `Level ${n}!`,
@@ -660,15 +660,15 @@ const de: MsStrings = {
   },
   cell: (r, c) => `Zeile ${r}, Spalte ${c}`,
   race: {
-    intro: "Derselbe See für euch beide, die Mitte ist schon offen. Wer zuerst alle sicheren Seerosen aufdeckt, gewinnt!",
-    help: "Ein Kugelfisch und du bist raus, kein Rettungsring. Der Tisch deckt die Blätter auf, die Fahnen setzt du selbst.",
+    intro: "Derselbe See für euch beide, die Mitte ist schon offen. Wer zuerst alle sicheren Felder aufdeckt, gewinnt!",
+    help: "Ein Kugelfisch und du bist raus, kein Rettungsring. Der Tisch deckt die Felder auf, die Fahnen setzt du selbst.",
     youOut: "Platsch! Für dich ist das Rennen vorbei. Mal sehen, ob der andere es schafft…",
     theyOut: (n) => `${n} hat einen Kugelfisch geweckt! Räum den See ab und du gewinnst.`,
     bothOut: "Ihr habt beide einen Kugelfisch geweckt. Diesen See gewinnt keiner!",
   },
   hop: {
     idle: [
-      "Wähl ein Blatt. Das erste ist immer sicher!",
+      "Wähl ein Feld. Das erste ist immer sicher!",
       "Wenn du bereit bist.",
     ],
     think: [

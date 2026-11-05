@@ -137,20 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "¿Te apetece un reto retro? Activa el **Aspecto clásico** para jugar en una pantalla arcade en blanco y negro, con paletas cuadradas y números grandes pixelados; la física es la misma. Y cuando estés listo, lleva tus ángulos a la red y juega con un amigo en tiempo real. Para las reglas y la puntuación, consulta [las reglas del ping pong](/es/guias/reglas-del-ping-pong/).",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "La misma mesa en blanco y negro: paletas rectangulares blancas, una red discontinua y una línea de puntos que sale del borde izquierdo de la paleta de abajo y rebota en la pared izquierda.",
-          caption: "El Aspecto clásico: el mismo juego en una pantalla arcade retro.",
+          text: "Cuando estés listo, lleva tus ángulos a la red y juega con un amigo en tiempo real. Para las reglas y la puntuación, consulta [las reglas del ping pong](/es/guias/reglas-del-ping-pong/).",
         },
       ],
     },

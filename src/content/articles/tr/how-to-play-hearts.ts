@@ -179,7 +179,6 @@ const article: TranslatedArticle = {
             "**Öğret**: Hops geçeceği üç kartı ya da atacağı kartı işaretler ve nedenini kısa bir cümleyle anlatır. Yardımlı oyunlar alıştırmadır ve galibiyet sayılmaz.",
             "**Günlük**: herkes her gün aynı dağıtımı ve aynı geçişleri alır. Bir dağıtım oyna ve Hops'un senin yerinde oynayınca aldığı puanları, yani pari geçmeye çalış.",
             "**Çevrimiçi**: bir arkadaşınla ya da en fazla dört kişilik bir masada oyna. Boş yerleri Hops ve arkadaşları doldurur, masa her kartı denetler; kimse hile yapamaz.",
-            "**Klasik görünüm**: yeşil çuha, beyaz kartlar ve gri bir puan penceresi, eski bilgisayarlarla gelen Hearts gibi.",
           ],
         },
         {

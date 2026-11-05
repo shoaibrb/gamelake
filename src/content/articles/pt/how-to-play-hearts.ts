@@ -179,7 +179,6 @@ const article: TranslatedArticle = {
             "**Me ensina**: Hops marca as três cartas que passaria, ou a carta que jogaria, e explica por quê numa frase curta. Partidas com ajuda são de treino e não contam como vitórias.",
             "**Diário**: todo mundo recebe a mesma distribuição e os mesmos passes a cada dia. Jogue uma mão e tente bater o par, os pontos que Hops leva jogando no seu lugar.",
             "**Online**: jogue com um amigo ou numa mesa de até quatro pessoas. Hops e os amigos ocupam os lugares livres, e a mesa confere cada carta, então ninguém consegue trapacear.",
-            "**Visual clássico**: um feltro verde, cartas brancas e uma janela de pontos cinza, como o Copas que vinha nos computadores antigos.",
           ],
         },
         {

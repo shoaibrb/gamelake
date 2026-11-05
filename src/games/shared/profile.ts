@@ -36,7 +36,7 @@ export type Profile = {
   dailyCats: string[];
   /** Ids of every game played at least once. */
   played: string[];
-  /** Small counters for achievements: hard, vs, classic, solFast, teach. */
+  /** Small counters for achievements: hard, vs, solFast, teach. */
   counts: Record<string, number>;
   /** Unlocked achievements: id → day key. */
   ach: Record<string, string>;
@@ -204,14 +204,6 @@ export type GameResult = {
   practice?: boolean;
 };
 
-function classicOn(game: string): boolean {
-  try {
-    return localStorage.getItem(`gl-classic-${game}`) === "1";
-  } catch {
-    return false;
-  }
-}
-
 const VS = new Set(["tictactoe", "connect4", "chess", "battleship", "checkers", "reversi", "ludo", "dominoes", "airhockey", "pingpong", "mancala", "hearts", "spades", "belote", "chinesecheckers", "batak", "farkle", "okey", "backgammon", "yatzy", "dotsandboxes", "cribbage", "memory"]);
 
 /** "Teach me" was used: count it for the achievement. Returns the updated profile. */
@@ -252,7 +244,6 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
     const bump = (k: string) => (p.counts = { ...p.counts, [k]: (p.counts[k] ?? 0) + 1 });
     if (mode === "hard" || mode === "expert") bump("hard");
     if (VS.has(game) && mode !== "2p" && mode !== "online" && !r.practice) bump("vs");
-    if (classicOn(game)) bump("classic");
     if (game === "solitaire" && r.secs && r.secs < 180) bump("solFast");
   } else {
     p.losses++;

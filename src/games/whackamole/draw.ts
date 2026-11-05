@@ -1,12 +1,11 @@
 /**
- * Whack-a-Mole drawing: the lake shore (or the Classic arcade cabinet), the holes, moles, golden
+ * Whack-a-Mole drawing: the lake shore, the holes, moles, golden
  * moles, the sleepy turtle, the mallet and the sparkles. Everything is in a 1000 × 1000 world,
  * scaled to the canvas (`px` canvas pixels per world unit).
  */
 import {
   RISE_MS,
   SINK_MS,
-  ROUND_MS,
   type Kind,
   type Level,
   type State,
@@ -15,7 +14,6 @@ import { drawHopsPeek } from "../shared/hopsDraw";
 import type { Tip } from "./teach";
 
 export const WORLD = 1000;
-export type Look = "lake" | "classic";
 export type Hole = { x: number; y: number; s: number };
 
 /** Where the holes are: 2 rows of 3 on Easy, 3 × 3 otherwise (back rows a little smaller). */
@@ -407,44 +405,8 @@ function drawLakeBg(ctx: CanvasRenderingContext2D, level: Level) {
   }
 }
 
-function drawClassicBg(ctx: CanvasRenderingContext2D) {
-  // the cabinet's playfield deck, with the score panel on top (digits drawn every frame)
-  const deck = ctx.createLinearGradient(0, 0, 0, WORLD);
-  deck.addColorStop(0, "#E0342A");
-  deck.addColorStop(1, "#A9150F");
-  ctx.fillStyle = deck;
-  ctx.fillRect(0, 0, WORLD, WORLD);
-  // bulb-studded yellow trim
-  ctx.fillStyle = "#FFD21F";
-  ctx.fillRect(0, 196, WORLD, 22);
-  ctx.fillRect(0, 0, 22, WORLD);
-  ctx.fillRect(WORLD - 22, 0, 22, WORLD);
-  ctx.fillRect(0, WORLD - 22, WORLD, 22);
-  ctx.fillStyle = "#14090a";
-  ctx.beginPath();
-  ctx.roundRect(46, 28, WORLD - 92, 150, 18);
-  ctx.fill();
-  ctx.strokeStyle = "#5a5a5a";
-  ctx.lineWidth = 6;
-  ctx.stroke();
-  // diagonal stripes on the deck
-  ctx.save();
-  ctx.beginPath();
-  ctx.rect(22, 218, WORLD - 44, WORLD - 240);
-  ctx.clip();
-  ctx.strokeStyle = "rgba(255,255,255,0.06)";
-  ctx.lineWidth = 40;
-  for (let x = -1000; x < WORLD; x += 110) {
-    ctx.beginPath();
-    ctx.moveTo(x, WORLD);
-    ctx.lineTo(x + 900, 200);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function background(look: Look, level: Level, size: number): HTMLCanvasElement {
-  const key = `${look}|${level}|${size}`;
+function background(level: Level, size: number): HTMLCanvasElement {
+  const key = `${level}|${size}`;
   let c = bgCache.get(key);
   if (c) return c;
   c = document.createElement("canvas");
@@ -452,26 +414,19 @@ function background(look: Look, level: Level, size: number): HTMLCanvasElement {
   c.height = size;
   const ctx = c.getContext("2d")!;
   ctx.scale(size / WORLD, size / WORLD);
-  if (look === "lake") drawLakeBg(ctx, level);
-  else drawClassicBg(ctx);
+  drawLakeBg(ctx, level);
   // the hole openings (behind the moles)
   for (const h of layout(level)) {
     ctx.save();
     ctx.translate(h.x, h.y);
     ctx.scale(h.s, h.s);
-    if (look === "lake") {
-      ellipse(ctx, 0, 30, 150, 46, "rgba(40,90,30,0.25)");
-      ellipse(ctx, 0, 6, 146, 62, "#A2683C");
-      ellipse(ctx, 0, -2, 140, 56, "#B97B48");
-      const g = ctx.createRadialGradient(0, -10, 10, 0, 0, 120);
-      g.addColorStop(0, "#1E1009");
-      g.addColorStop(1, "#4A2C17");
-      ellipse(ctx, 0, 0, 116, 42, g as unknown as string);
-    } else {
-      ellipse(ctx, 0, 8, 146, 60, "#7d7d84");
-      ellipse(ctx, 0, 0, 142, 56, "#d9dbe0");
-      ellipse(ctx, 0, 0, 120, 44, "#0a0a0a");
-    }
+    ellipse(ctx, 0, 30, 150, 46, "rgba(40,90,30,0.25)");
+    ellipse(ctx, 0, 6, 146, 62, "#A2683C");
+    ellipse(ctx, 0, -2, 140, 56, "#B97B48");
+    const g = ctx.createRadialGradient(0, -10, 10, 0, 0, 120);
+    g.addColorStop(0, "#1E1009");
+    g.addColorStop(1, "#4A2C17");
+    ellipse(ctx, 0, 0, 116, 42, g as unknown as string);
     ctx.restore();
   }
   if (bgCache.size > 12) bgCache.clear();
@@ -488,7 +443,7 @@ type Pal = {
   nose: string;
   paw: string;
 };
-const PAL: Record<"mole" | "gold" | "classic" | "classicGold", Pal> = {
+const PAL: Record<"mole" | "gold", Pal> = {
   mole: {
     body: "#8E5B3B",
     shade: "#6B402A",
@@ -503,35 +458,17 @@ const PAL: Record<"mole" | "gold" | "classic" | "classicGold", Pal> = {
     nose: "#FF7AA8",
     paw: "#FFE08A",
   },
-  classic: {
-    body: "#6E4122",
-    shade: "#4E2C16",
-    face: "#C8925F",
-    nose: "#1a1a1a",
-    paw: "#C8925F",
-  },
-  classicGold: {
-    body: "#E8B10E",
-    shade: "#B88400",
-    face: "#FFE07A",
-    nose: "#1a1a1a",
-    paw: "#FFE07A",
-  },
 };
 
 /** A mole standing in its hole, origin at the hole centre, full height ~180. */
 function drawMole(
   ctx: CanvasRenderingContext2D,
   kind: "mole" | "gold",
-  look: Look,
   dizzy: boolean,
   now: number,
   blink: boolean,
 ) {
-  const c =
-    PAL[
-      look === "classic" ? (kind === "gold" ? "classicGold" : "classic") : kind
-    ];
+  const c = PAL[kind];
   // body
   ctx.beginPath();
   ctx.moveTo(-66, 40);
@@ -545,8 +482,7 @@ function drawMole(
   ctx.save();
   ctx.clip();
   ellipse(ctx, 70, -40, 34, 160, c.shade);
-  if (look === "lake")
-    ellipse(ctx, -34, -128, 16, 24, "rgba(255,255,255,0.22)");
+  ellipse(ctx, -34, -128, 16, 24, "rgba(255,255,255,0.22)");
   ctx.restore();
   // tuft
   ctx.strokeStyle = c.shade;
@@ -563,10 +499,8 @@ function drawMole(
   // face patch
   ellipse(ctx, 0, -72, 44, 38, c.face);
   // cheeks
-  if (look === "lake") {
-    ellipse(ctx, -44, -84, 12, 8, "rgba(255,120,150,0.45)");
-    ellipse(ctx, 44, -84, 12, 8, "rgba(255,120,150,0.45)");
-  }
+  ellipse(ctx, -44, -84, 12, 8, "rgba(255,120,150,0.45)");
+  ellipse(ctx, 44, -84, 12, 8, "rgba(255,120,150,0.45)");
   // eyes
   if (dizzy) {
     ctx.strokeStyle = "#1b1b1b";
@@ -588,20 +522,13 @@ function drawMole(
       ctx.quadraticCurveTo(ex, -106, ex + 10, -112);
       ctx.stroke();
     }
-  } else if (look === "classic") {
-    for (const ex of [-24, 24]) {
-      ellipse(ctx, ex, -114, 16, 19, "#ffffff");
-      ellipse(ctx, ex + 3, -110, 8, 10, "#111");
-    }
-  } else {
-    for (const ex of [-24, 24]) {
-      ellipse(ctx, ex, -113, 11, 13, "#1b1b1b");
-      ellipse(ctx, ex + 4, -118, 4, 4.5, "#ffffff");
-    }
+  } else for (const ex of [-24, 24]) {
+    ellipse(ctx, ex, -113, 11, 13, "#1b1b1b");
+    ellipse(ctx, ex + 4, -118, 4, 4.5, "#ffffff");
   }
   // nose and teeth
   ellipse(ctx, 0, -90, 16, 11, c.nose);
-  if (look === "lake") ellipse(ctx, -4, -93, 5, 3, "rgba(255,255,255,0.6)");
+  ellipse(ctx, -4, -93, 5, 3, "rgba(255,255,255,0.6)");
   ctx.fillStyle = "#ffffff";
   ctx.beginPath();
   ctx.roundRect(-11, -76, 10, 14, 3);
@@ -615,7 +542,7 @@ function drawMole(
   ctx.stroke();
   // a little crown on the golden mole
   if (kind === "gold") {
-    ctx.fillStyle = look === "classic" ? "#ffffff" : "#FFF3B0";
+    ctx.fillStyle = "#FFF3B0";
     ctx.strokeStyle = "#C98600";
     ctx.lineWidth = 4;
     ctx.beginPath();
@@ -642,12 +569,11 @@ function drawMole(
 /** The sleepy turtle: a green shell, a nightcap and a happy dozing face. */
 function drawTurtle(
   ctx: CanvasRenderingContext2D,
-  look: Look,
   startled: boolean,
   now: number,
 ) {
-  const shell = look === "classic" ? "#2E9E3E" : "#4FB35C";
-  const dark = look === "classic" ? "#1D6E2A" : "#2F8040";
+  const shell = "#4FB35C";
+  const dark = "#2F8040";
   // shell dome
   ctx.beginPath();
   ctx.moveTo(-96, 30);
@@ -684,7 +610,7 @@ function drawTurtle(
   ctx.roundRect(-100, -14, 200, 22, 11);
   ctx.fill();
   // head in front
-  ellipse(ctx, 0, -12, 46, 40, look === "classic" ? "#7CCB52" : "#A6E07A");
+  ellipse(ctx, 0, -12, 46, 40, "#A6E07A");
   if (startled) {
     for (const ex of [-17, 17]) {
       ellipse(ctx, ex, -20, 11, 13, "#ffffff");
@@ -724,7 +650,7 @@ function drawTurtle(
   // Zzz
   if (!startled) {
     const z = (now / 900) % 1;
-    ctx.fillStyle = look === "classic" ? "#ffffff" : "#EAF6FF";
+    ctx.fillStyle = "#EAF6FF";
     ctx.strokeStyle = "#2a4a6a";
     ctx.lineWidth = 5;
     ctx.font = `900 ${Math.round(30 + z * 12)}px system-ui, sans-serif`;
@@ -746,34 +672,23 @@ function dizzyStars(ctx: CanvasRenderingContext2D, y: number, now: number) {
 }
 
 /** The front lip of a hole, drawn over the bottom of whatever is in it. */
-function holeLip(ctx: CanvasRenderingContext2D, look: Look) {
+function holeLip(ctx: CanvasRenderingContext2D) {
   ctx.beginPath();
-  if (look === "lake") {
-    ctx.ellipse(0, -2, 140, 56, 0, 0, Math.PI);
-    ctx.ellipse(0, 0, 116, 42, 0, Math.PI, 0, true);
-    ctx.closePath();
-    ctx.fillStyle = "#B97B48";
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(0, 6, 146, 62, 0, 0, Math.PI);
-    ctx.ellipse(0, 4, 138, 54, 0, Math.PI, 0, true);
-    ctx.closePath();
-    ctx.fillStyle = "#A2683C";
-    ctx.fill();
-    // pebbles
-    ellipse(ctx, -84, 38, 9, 6, "#8A5530");
-    ellipse(ctx, 70, 44, 7, 5, "#8A5530");
-    ellipse(ctx, 18, 52, 6, 4, "#CF9560");
-  } else {
-    ctx.ellipse(0, 0, 142, 56, 0, 0, Math.PI);
-    ctx.ellipse(0, 0, 120, 44, 0, Math.PI, 0, true);
-    ctx.closePath();
-    const g = ctx.createLinearGradient(0, 0, 0, 56);
-    g.addColorStop(0, "#f5f6f8");
-    g.addColorStop(1, "#9a9ca3");
-    ctx.fillStyle = g;
-    ctx.fill();
-  }
+  ctx.ellipse(0, -2, 140, 56, 0, 0, Math.PI);
+  ctx.ellipse(0, 0, 116, 42, 0, Math.PI, 0, true);
+  ctx.closePath();
+  ctx.fillStyle = "#B97B48";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(0, 6, 146, 62, 0, 0, Math.PI);
+  ctx.ellipse(0, 4, 138, 54, 0, Math.PI, 0, true);
+  ctx.closePath();
+  ctx.fillStyle = "#A2683C";
+  ctx.fill();
+  // pebbles
+  ellipse(ctx, -84, 38, 9, 6, "#8A5530");
+  ellipse(ctx, 70, 44, 7, 5, "#8A5530");
+  ellipse(ctx, 18, 52, 6, 4, "#CF9560");
 }
 
 /* ---------- the mallet ---------- */
@@ -788,7 +703,6 @@ function drawMallet(
   y: number,
   angle: number,
   squash: number,
-  look: Look,
   alpha: number,
 ) {
   const hx = x + 150;
@@ -799,14 +713,14 @@ function drawMallet(
   ctx.rotate(angle);
   ctx.translate(-hx, -hy);
   // handle
-  ctx.strokeStyle = look === "classic" ? "#C8102E" : "#E9A866";
+  ctx.strokeStyle = "#E9A866";
   ctx.lineCap = "round";
   ctx.lineWidth = 24;
   ctx.beginPath();
   ctx.moveTo(x + 10, y + 6);
   ctx.lineTo(hx + 10, hy + 6);
   ctx.stroke();
-  ctx.strokeStyle = look === "classic" ? "#1b1b1b" : "#3E9A3A";
+  ctx.strokeStyle = "#3E9A3A";
   ctx.lineWidth = 28;
   ctx.beginPath();
   ctx.moveTo(hx - 34, hy - 22);
@@ -816,9 +730,9 @@ function drawMallet(
   ctx.translate(x, y);
   ctx.rotate(Math.atan2(110, 150) - Math.PI / 2);
   ctx.scale(1 + squash * 0.12, 1 - squash * 0.12);
-  const body = look === "classic" ? "#2a2a2a" : "#FF5A5F";
-  const band = look === "classic" ? "#555" : "#FFD23F";
-  const end = look === "classic" ? "#3c3c3c" : "#FF8A8D";
+  const body = "#FF5A5F";
+  const band = "#FFD23F";
+  const end = "#FF8A8D";
   ctx.fillStyle = body;
   ctx.beginPath();
   ctx.roundRect(-74, -46, 148, 92, 22);
@@ -835,94 +749,12 @@ function drawMallet(
   ctx.restore();
 }
 
-/* ---------- 7-segment digits for the Classic panel ---------- */
-
-const SEG: Record<string, [number, number][]> = {
-  a: [
-    [1.6, 1],
-    [10.4, 1],
-    [8.6, 2.9],
-    [3.4, 2.9],
-  ],
-  b: [
-    [11, 1.6],
-    [11, 10.4],
-    [9.1, 9.4],
-    [9.1, 3.4],
-  ],
-  c: [
-    [11, 11.6],
-    [11, 20.4],
-    [9.1, 18.6],
-    [9.1, 12.6],
-  ],
-  d: [
-    [3.4, 19.1],
-    [8.6, 19.1],
-    [10.4, 21],
-    [1.6, 21],
-  ],
-  e: [
-    [1, 11.6],
-    [2.9, 12.6],
-    [2.9, 18.6],
-    [1, 20.4],
-  ],
-  f: [
-    [1, 1.6],
-    [2.9, 3.4],
-    [2.9, 9.4],
-    [1, 10.4],
-  ],
-  g: [
-    [1.9, 11],
-    [3.4, 10.05],
-    [8.6, 10.05],
-    [10.1, 11],
-    [8.6, 11.95],
-    [3.4, 11.95],
-  ],
-};
-const LIT: Record<string, string> = {
-  "0": "abcdef",
-  "1": "bc",
-  "2": "abged",
-  "3": "abgcd",
-  "4": "fgbc",
-  "5": "afgcd",
-  "6": "afgedc",
-  "7": "abc",
-  "8": "abcdefg",
-  "9": "abcdfg",
-};
-function led(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  x: number,
-  y: number,
-  h: number,
-  on: string,
-  off: string,
-) {
-  const k = h / 22;
-  [...text].forEach((ch, i) => {
-    for (const [name, pts] of Object.entries(SEG)) {
-      ctx.beginPath();
-      pts.forEach(([px, py]) => ctx.lineTo(x + (i * 13 + px) * k, y + py * k));
-      ctx.closePath();
-      ctx.fillStyle = LIT[ch]?.includes(name) ? on : off;
-      ctx.fill();
-    }
-  });
-}
-
 /* ---------- one frame ---------- */
 
 export type Frame = {
   st: State;
   /** Game time, ms since the round started. */
   gt: number;
-  look: Look;
   now: number;
   px: number;
   bits: Bit[];
@@ -937,44 +769,15 @@ export type Frame = {
 };
 
 export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
-  const { st, gt, look, now, px } = f;
+  const { st, gt, now, px } = f;
   const size = Math.round(WORLD * px);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const sx = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * px : 0;
   const sy = f.shake && !f.reduced ? (Math.random() - 0.5) * f.shake * px : 0;
-  ctx.drawImage(background(look, st.level, size), sx, sy);
+  ctx.drawImage(background(st.level, size), sx, sy);
   ctx.setTransform(px, 0, 0, px, sx, sy);
 
   const holes = layout(st.level);
-  if (look === "classic") {
-    const score = String(Math.min(99999, st.score)).padStart(5, "0");
-    const secs = String(
-      Math.max(0, Math.ceil((ROUND_MS - gt) / 1000)),
-    ).padStart(2, "0");
-    led(ctx, score, 96, 58, 92, "#ff1a0d", "#2a0503");
-    led(
-      ctx,
-      secs,
-      740,
-      58,
-      92,
-      secs <= "10" && Math.floor(now / 250) % 2 ? "#ffd21f" : "#ff1a0d",
-      "#2a0503",
-    );
-    // star and clock marks beside the digits
-    ctx.fillStyle = "#FFD21F";
-    starPath(ctx, 70, 104, 18);
-    ctx.fill();
-    ctx.strokeStyle = "#FFD21F";
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.arc(700, 104, 20, 0, Math.PI * 2);
-    ctx.moveTo(700, 104);
-    ctx.lineTo(700, 92);
-    ctx.moveTo(700, 104);
-    ctx.lineTo(710, 110);
-    ctx.stroke();
-  }
 
   // Teach me: rings round the hole to tap and the turtle to leave alone (under the creatures)
   const tip = f.tip;
@@ -1046,16 +849,16 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
         ctx.translate(0, -30);
       }
       const blink = !dizzy && Math.floor((now + i * 977) / 120) % 28 === 0;
-      if (p.kind === "turtle") drawTurtle(ctx, look, dizzy, now);
-      else drawMole(ctx, p.kind, look, dizzy, now, blink);
+      if (p.kind === "turtle") drawTurtle(ctx, dizzy, now);
+      else drawMole(ctx, p.kind, dizzy, now, blink);
       if (dizzy && squash === 0 && p.kind !== "turtle")
         dizzyStars(ctx, -190, now);
       ctx.restore();
     }
-    holeLip(ctx, look);
+    holeLip(ctx);
     if (f.keys && f.keys[hi]) {
       ctx.fillStyle =
-        look === "classic" ? "rgba(0,0,0,0.55)" : "rgba(10,31,43,0.45)";
+        "rgba(10,31,43,0.45)";
       ctx.beginPath();
       ctx.roundRect(-24, 62, 48, 40, 10);
       ctx.fill();
@@ -1147,7 +950,7 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
         ctx.textBaseline = "middle";
         ctx.lineWidth = 9;
         ctx.lineJoin = "round";
-        ctx.strokeStyle = look === "classic" ? "#000" : "#14303A";
+        ctx.strokeStyle = "#14303A";
         ctx.strokeText(b.text ?? "", b.x, b.y);
         ctx.fillStyle = b.color;
         ctx.fillText(b.text ?? "", b.x, b.y);
@@ -1173,6 +976,6 @@ export function drawFrame(ctx: CanvasRenderingContext2D, f: Frame) {
       if (!f.hover) alpha = 1 - v;
     }
     const at = f.hover && u >= SWING[0] + SWING[1] ? f.hover : m;
-    drawMallet(ctx, at.x, at.y, angle, squash, look, alpha);
-  } else if (f.hover) drawMallet(ctx, f.hover.x, f.hover.y, -0.55, 0, look, 1);
+    drawMallet(ctx, at.x, at.y, angle, squash, alpha);
+  } else if (f.hover) drawMallet(ctx, f.hover.x, f.hover.y, -0.55, 0, 1);
 }

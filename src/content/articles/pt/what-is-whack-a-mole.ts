@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O Fácil tem 6 buracos e toupeiras lentas; o Médio e o Difícil têm 9. O botão Visual clássico transforma o gramado num gabinete de fliperama vermelho com números luminosos, uma homenagem às máquinas que começaram tudo. Há o **Diário**, uma rodada que dá as mesmas toupeiras para todo mundo e um modo **Corrida** em que dois jogadores recebem a mesma rodada ao mesmo tempo e veem a pontuação um do outro. Para fazer mais pontos, leia as [dicas do jogo da toupeira](/pt/guias/dicas-jogo-da-toupeira/), ou simplesmente [jogue Acerte a Toupeira](/pt/jogos/whack-a-mole/) agora.",
+          text: "O Fácil tem 6 buracos e toupeiras lentas; o Médio e o Difícil têm 9. Há o **Diário**, uma rodada que dá as mesmas toupeiras para todo mundo e um modo **Corrida** em que dois jogadores recebem a mesma rodada ao mesmo tempo e veem a pontuação um do outro. Para fazer mais pontos, leia as [dicas do jogo da toupeira](/pt/guias/dicas-jogo-da-toupeira/), ou simplesmente [jogue Acerte a Toupeira](/pt/jogos/whack-a-mole/) agora.",
         },
       ],
     },

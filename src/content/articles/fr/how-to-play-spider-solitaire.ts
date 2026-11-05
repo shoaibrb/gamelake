@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, touchez une carte pour l'envoyer au meilleur endroit (une carte de même couleur d'abord), ou faites-la glisser. Avec **Apprends-moi**, Hops surligne un bon coup et dit pourquoi, par exemple parce qu'il retourne une carte cachée ou vide une colonne. Vous pouvez aussi activer le Look classique pour un tapis de feutre vert. Une fois les règles connues, lisez [la stratégie du Spider Solitaire](/fr/guides/astuces-spider-solitaire/) pour gagner plus de parties.",
+          text: "Sur GameLake, touchez une carte pour l'envoyer au meilleur endroit (une carte de même couleur d'abord), ou faites-la glisser. Avec **Apprends-moi**, Hops surligne un bon coup et dit pourquoi, par exemple parce qu'il retourne une carte cachée ou vide une colonne. Une fois les règles connues, lisez [la stratégie du Spider Solitaire](/fr/guides/astuces-spider-solitaire/) pour gagner plus de parties.",
         },
       ],
     },

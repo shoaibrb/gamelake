@@ -22,7 +22,6 @@ import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
-import { useClassic } from "../shared/Classic";
 import { isDailyDone, takeDailyLink, todayKey } from "../shared/dailies";
 import sh from "../shared/shell.module.css";
 import {
@@ -136,14 +135,6 @@ function spot(k: number, store: boolean): { x: number; y: number } {
 }
 
 const LAKE = ["#fff8ee", "#ffd3e2", "#c4f0ec", "#e2d4ff", "#fff0bf"];
-const GLASS = [
-  "#2f7fe0",
-  "#25b56a",
-  "#e2443b",
-  "#f0b21c",
-  "#9455cf",
-  "#18b3c6",
-];
 
 export function Mancala({ locale }: { locale: Locale }) {
   const c = chrome(locale);
@@ -151,7 +142,6 @@ export function Mancala({ locale }: { locale: Locale }) {
   const t = mcStrings[locale];
   const o = onlineStrings[locale];
   const embedded = !!useEmbed();
-  const [classic, toggleClassic] = useClassic("mancala");
   const [mode, setMode] = useState<Mode>("easy");
   const [board, setBoard] = useState<Board>(start);
   const [turn, setTurn] = useState<Side>(0);
@@ -397,7 +387,7 @@ export function Mancala({ locale }: { locale: Locale }) {
               p.x,
               p.y,
               14,
-              classic ? "#f6e3b4" : "#bff4ff",
+              "#bff4ff",
             );
           }
         },
@@ -818,7 +808,7 @@ export function Mancala({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
 
-  const palette = classic ? GLASS : LAKE;
+  const palette = LAKE;
   const hotSet = new Set(frame?.hot ?? []);
   const cells = Array.from({ length: 14 }, (_, i) => i);
   const handSlot = frame?.hand ? slot(frame.hand.at, me) : null;
@@ -870,7 +860,6 @@ export function Mancala({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={online ? null : (lesson?.text ?? null)}
       teach={!online ? { onClick: useTeach, disabled: !canPlay } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#2b5a3f" }}
       overlay={
         online && !end ? (
           <OnlineOverlay table={table} locale={locale} game="mancala" />
@@ -896,7 +885,7 @@ export function Mancala({ locale }: { locale: Locale }) {
         )
       }
     >
-      <div className={`${s.wrap} ${classic ? s.classic : ""}`}>
+      <div className={`${s.wrap}`}>
         <div
           ref={boardRef}
           className={s.board}
@@ -918,7 +907,7 @@ export function Mancala({ locale }: { locale: Locale }) {
               fill="none"
             />
           </svg>
-          {!classic && <LilyMark />}
+          <LilyMark />
           {cells.map((i) => {
             const sl = slot(i, me);
             const n = shown[i];

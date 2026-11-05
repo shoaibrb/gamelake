@@ -227,33 +227,8 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Look classique et Apprends-moi",
+      heading: "Apprends-moi",
       blocks: [
-        {
-          type: "p",
-          text: "Rochers de l'espace est la version GameLake du classique d'arcade de 1979, Asteroids. Activez le **Look classique** sous le jeu pour remplacer le lac nocturne par des traits blancs lumineux sur écran noir, avec un score en style vectoriel dans le coin, comme sur un vieux moniteur vectoriel. Les règles ne changent pas.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "Le Look classique : des rochers en contour blanc, un vaisseau triangulaire avec une petite flamme, deux tirs carrés et une soucoupe en contour sur fond noir.",
-          caption: "Look classique : le même jeu, dessiné en traits vectoriels lumineux.",
-        },
         {
           type: "p",
           text: "Activez **Apprends-moi** et le jeu ralentit un peu pendant que Hops vous guide : il entoure le rocher qui va vous atteindre, trace des pointillés jusqu'à l'endroit où votre tir le rencontrera et vous prévient quand vous volez trop vite. Les parties guidées sont de l'entraînement : elles ne comptent pas comme record. Pour aller plus loin que les règles, lisez [nos astuces pour un gros score](/fr/guides/astuces-jeu-asteroides/).",

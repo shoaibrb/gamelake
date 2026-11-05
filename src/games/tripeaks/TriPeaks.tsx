@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, type BoardPile, type CardMark } from "../cards/CardBoard";
 import { label, mulberry32, type Card } from "../cards/cards";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
@@ -163,8 +163,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("tripeaks");
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
   const popId = useRef(0);
 
@@ -192,10 +190,9 @@ export function TriPeaks({ locale }: { locale: Locale }) {
       setHintCards([]);
       setLesson(null);
       setPop(null);
-      cascade.current?.clear();
       say("idle", m === "daily" ? c.dailyTitle(dailyNumber()) : t.hop.start);
     },
-    [c, t, say, cascade],
+    [c, t, say],
   );
 
   useEffect(() => {
@@ -257,9 +254,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
       setProfile({ ...p });
       say("win", t.hop.nice[0]);
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: () => ({ board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null, ...table.current }),
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -284,7 +278,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
           }),
       });
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
+    [elapsed, mode, profile, say, t, c, locale, begin],
   );
 
   // Undo is also offered on the end card made before the last move re-rendered: it reads the latest values from here
@@ -530,7 +524,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
         slotLabel: "",
       },
       {
-        // the pile: every played card ends here, and the Classic look's win cascade launches from it
+        // the pile: every played card ends here
         key: "done",
         x: Math.round(mid - cw / 2),
         y: rowY,
@@ -543,7 +537,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
   }, [state, geo]);
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   // on Easy the cards that fit glow
@@ -595,7 +588,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round((gone / SIZE) * 100)}
       end={end}
       lesson={lesson}
@@ -612,7 +604,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <div className={s.table} style={{ width: geo.width, height: geo.height } as CSSProperties}>
@@ -632,7 +623,7 @@ export function TriPeaks({ locale }: { locale: Locale }) {
               canDrop={canDrop}
               marks={marks}
               hint={hintCards}
-              classic={classic}
+             
               ariaLabel={t.help}
             />
             <span className={s.badge} style={{ left: stockX + geo.cw - 14, top: geo.rowY - 9 }} title={t.deck} aria-label={`${t.deck}: ${state.stock.length}`}>
@@ -655,7 +646,6 @@ export function TriPeaks({ locale }: { locale: Locale }) {
         </span>
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

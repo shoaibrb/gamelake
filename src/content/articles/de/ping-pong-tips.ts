@@ -137,20 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Lust auf eine Retro-Herausforderung? Schalte den **Klassischen Look** ein, dann bekommst du einen Schwarz-Weiß-Arcade-Bildschirm mit eckigen Schlägern und großen Pixelziffern; die Physik bleibt gleich. Und wenn du so weit bist, nimm deine Winkel mit online und spiel in Echtzeit gegen einen Freund. Regeln und Zählweise findest du bei den [Ping-Pong-Regeln](/de/ratgeber/ping-pong-regeln/).",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "Derselbe Tisch in Schwarz-Weiß: weiße rechteckige Schläger, ein gestricheltes Netz und eine gepunktete Linie von der linken Kante des unteren Schlägers, die von der linken Wand abprallt.",
-          caption: "Der Klassische Look: dasselbe Spiel, Retro-Arcade-Bildschirm.",
+          text: "Wenn du so weit bist, nimm deine Winkel mit online und spiel in Echtzeit gegen einen Freund. Regeln und Zählweise findest du bei den [Ping-Pong-Regeln](/de/ratgeber/ping-pong-regeln/).",
         },
       ],
     },

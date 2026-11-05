@@ -184,7 +184,6 @@ const article: TranslatedArticle = {
             "**Toca para mover:** toca una carta y va al mejor sitio: a casa si puede, luego a una columna, luego a una columna vacía y luego a una celda libre. También puedes arrastrar las cartas.",
             "**A casa automáticamente:** los Ases y los 2 suben solos, y también cualquier carta en cuanto las dos cartas de color contrario con un punto menos ya están en casa, porque ninguna carta podría necesitarla ya como apoyo.",
             "**Deshacer y Enséñame:** deshaz hasta 60 movimientos, o deja que Hops te marque un buen movimiento y te explique por qué, por ejemplo qué carta baja desentierra.",
-            "**Aspecto clásico:** cambia a un tapete verde si prefieres el estilo tradicional.",
           ],
         },
         {

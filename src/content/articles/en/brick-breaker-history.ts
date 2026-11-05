@@ -115,7 +115,7 @@ const article: Article = {
             [
               "Rows of coloured bricks",
               "1976",
-              "Shells in six colours, plus the Classic look",
+              "Shells in six colours",
             ],
             ["More than one ball", "1978", "Three pearls power-up"],
             [
@@ -132,7 +132,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On top of that GameLake adds things the arcades couldn't: a new Daily level every day, combos up to ×5, a Teach me mode where Hops shows where to catch the ball, and online races against a friend on the same levels. Switch on the **Classic look** to see the lake turn into coloured rows on a black screen, like the cabinets of the 1970s.",
+          text: "On top of that GameLake adds things the arcades couldn't: a new Daily level every day, combos up to ×5, a Teach me mode where Hops shows where to catch the ball, and online races against a friend on the same levels.",
         },
       ],
     },

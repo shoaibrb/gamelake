@@ -1,6 +1,5 @@
 /*
- * Belote: you and Hops across the table against Pip (right) and Shelly (left), on the lake (or green
- * felt in the classic look). Play goes to the right, as in France. Card sizes come from the component:
+ * Belote: you and Hops across the table against Pip (right) and Shelly (left), on the lake. Play goes to the right, as in France. Card sizes come from the component:
  * --cw/--ch for your hand, --tw/--th on the table.
  */
 .wrap {
@@ -188,15 +187,7 @@
 .black {
   color: #14303a;
 }
-.cface {
-  position: absolute;
-  inset: 0;
-}
-.cface svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
+
 .back {
   background: #fff8ea url("/cards/back.svg") center / 100% 100% no-repeat;
   border: 0;
@@ -204,21 +195,7 @@
 .backArt {
   display: none;
 }
-.classic .back {
-  background: #fff;
-  border: 1px solid #a5a5a5;
-}
-.classic .backArt {
-  display: block;
-  position: absolute;
-  inset: max(1.5px, calc(var(--w) * 0.05));
-  border-radius: calc(var(--w) * 0.04);
-  border: 1px solid #0e2f6b;
-  background:
-    repeating-linear-gradient(45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
-    repeating-linear-gradient(-45deg, transparent 0 calc(var(--w) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--w) * 0.075) calc(var(--w) * 0.095)),
-    radial-gradient(circle at 50% 50%, #2f67c4 0%, #1d4ea1 60%, #163e85 100%);
-}
+
 .sponsorBack {
   position: absolute;
   inset: 0;
@@ -459,9 +436,6 @@
   border-radius: inherit;
   box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.75);
   pointer-events: none;
-}
-.classic .trumpCard::after {
-  box-shadow: inset 0 0 0 2px rgba(214, 160, 30, 0.85);
 }
 
 /* a call at a seat: Belote! Rebelote! Tierce! */
@@ -730,19 +704,6 @@
   background: #fffaf0;
 }
 
-/* ---------- classic look and phones ---------- */
-.classic .center {
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0) 70%);
-}
-.classic .red,
-.classic .black {
-  background: #fff;
-  border-color: #bbb;
-}
-.classic .red::before,
-.classic .black::before {
-  display: none;
-}
 .phone .avatar {
   width: 36px;
   height: 36px;

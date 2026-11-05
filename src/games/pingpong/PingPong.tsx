@@ -14,9 +14,8 @@ import { chrome, vsStrings } from "../shared/gameStrings";
 import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, type Profile } from "../shared/profile";
-import { haptic, sfx, tone, unlock } from "../shared/sfx";
+import { haptic, sfx, unlock } from "../shared/sfx";
 import { finishVs, readTally, type AnyVsMode, type Tally } from "../shared/vs";
-import { useClassic } from "../shared/Classic";
 import { useEmbed } from "../shared/EmbedContext";
 import { EmoteBubble, OnlineBar, OnlineOverlay } from "../shared/Online";
 import { onlineStrings } from "../shared/onlineStrings";
@@ -124,9 +123,6 @@ export function PingPong({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [classic, toggleClassic] = useClassic("pingpong");
-  const classicRef = useRef(false);
-  classicRef.current = classic;
   // the sponsor's logo, printed on each half of the table (gamelake.com only)
   const sponsorLogo = useSponsorLogoImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
@@ -352,7 +348,7 @@ export function PingPong({ locale }: { locale: Locale }) {
     if (result === "won") {
       sfx.win();
       haptic([20, 40, 20, 40, 60]);
-      if (!classicRef.current) particles.current?.fireworks();
+      particles.current?.fireworks();
       if (m !== "2p") say("lost", pick(v.hop.lost));
       else say("happy", winner === 0 ? v.p1Wins : v.p2Wins);
     } else {
@@ -411,16 +407,12 @@ export function PingPong({ locale }: { locale: Locale }) {
     maxSpeed: number,
   ) => {
     const gg = g.current;
-    const cls = classicRef.current;
     gg.squash[side] = 1;
-    if (cls) tone(side === 0 ? 480 : 440, 0.05, { type: "square", vol: 0.08 });
-    else {
-      sfx.pop(Math.min(10, Math.round((speed - 300) / 40)) - 2);
-      if (!reduced.current) {
-        const p = worldToStage(x, lineY(side));
-        if (p)
-          particles.current?.ripple(p.x, p.y, 26, side === 0 ? LIME : ORANGE);
-      }
+    sfx.pop(Math.min(10, Math.round((speed - 300) / 40)) - 2);
+    if (!reduced.current) {
+      const p = worldToStage(x, lineY(side));
+      if (p)
+        particles.current?.ripple(p.x, p.y, 26, side === 0 ? LIME : ORANGE);
     }
     if (humanSides().includes(side)) haptic(8);
     const now = performance.now();
@@ -431,7 +423,7 @@ export function PingPong({ locale }: { locale: Locale }) {
       say("nervous", pick(t.quips.fast));
     } else if (!quiet && Math.abs(spin) > 330 && humanSides().includes(side))
       say("think", pick(t.quips.spin));
-    if (rally >= 5 && rally % 5 === 0 && !cls)
+    if (rally >= 5 && rally % 5 === 0)
       gg.pops.push({
         x: W / 2,
         y: H / 2,
@@ -444,17 +436,15 @@ export function PingPong({ locale }: { locale: Locale }) {
   /** A point was won (`to`); the score is already updated in `sc`. */
   const onPoint = (to: Side, sc: [number, number]) => {
     const gg = g.current;
-    const cls = classicRef.current;
-    gg.splashPending = !cls;
+    gg.splashPending = true;
     setScore([sc[0], sc[1]]);
     const me = mySide();
     const mine = gg.mode === "2p" ? true : to === me;
-    if (cls) tone(mine ? 760 : 160, 0.22, { type: "square", vol: 0.08 });
-    else if (mine) sfx.flag();
+    if (mine) sfx.flag();
     else sfx.unflag();
     if (!mine) {
       haptic([30, 30, 50]);
-      if (!reduced.current && !cls) gg.shake = 0.25;
+      if (!reduced.current) gg.shake = 0.25;
     }
     const gp = gamePoint(sc);
     const deuce = sc[0] >= 10 && sc[0] === sc[1];
@@ -663,9 +653,7 @@ export function PingPong({ locale }: { locale: Locale }) {
               gm.tune.max,
             );
           else if (e.t === "rail") {
-            if (classicRef.current)
-              tone(240, 0.035, { type: "square", vol: 0.06 });
-            else sfx.tap();
+            sfx.tap();
           } else if (e.t === "serve") {
             sfx.tap();
             gg.fastSaid = false;
@@ -688,7 +676,6 @@ export function PingPong({ locale }: { locale: Locale }) {
     const splash = (b: Ball) => {
       const gg = g.current;
       gg.splashPending = false;
-      if (classicRef.current) return;
       const p = worldToStage(b.x, b.y > H / 2 ? H + 14 : -14);
       if (p) particles.current?.splash(p.x, p.y, reduced.current ? 0.5 : 1);
       sfx.pop(-6);
@@ -708,7 +695,6 @@ export function PingPong({ locale }: { locale: Locale }) {
       }
       gg.view.k = gg.view.land ? cw / WH : cw / WW;
       const ctx = cv.getContext("2d")!;
-      const cls = classicRef.current;
       const V = gg.view;
       // what to draw: the game on this device, or the live table
       const onl = gg.mode === "online";
@@ -734,7 +720,7 @@ export function PingPong({ locale }: { locale: Locale }) {
       if (gg.status === "over" && onl && !liveOnRef.current) ball = null;
 
       // trail
-      if (ball && rallyBall && !cls && !reduced.current) {
+      if (ball && rallyBall && !reduced.current) {
         gg.trail.push({ x: ball.x, y: ball.y });
         if (gg.trail.length > 9) gg.trail.shift();
       } else gg.trail = [];
@@ -754,23 +740,18 @@ export function PingPong({ locale }: { locale: Locale }) {
         f * dpr + sy,
       );
 
-      if (cls) drawClassicTable(ctx);
-      else drawLakeTable(ctx, now);
+      drawLakeTable(ctx, now);
 
       // big score numbers on each half, upright
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, sx, sy);
       for (const side of [0, 1] as Side[]) {
         const at = toPx(V, W / 2, side === 0 ? H * 0.75 : H * 0.25);
-        if (cls)
-          drawPixelNumber(ctx, sc[side], at.x, at.y, Math.max(4, V.k * 7));
-        else {
-          ctx.font = `800 ${Math.round(V.k * 64)}px var(--font-display, system-ui)`;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillStyle = "rgba(255, 248, 234, 0.22)";
-          ctx.fillText(String(sc[side]), at.x, at.y);
-        }
+        ctx.font = `800 ${Math.round(V.k * 64)}px var(--font-display, system-ui)`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "rgba(255, 248, 234, 0.22)";
+        ctx.fillText(String(sc[side]), at.x, at.y);
       }
       // sponsor logo once on each half, between the score and the net, faint enough to keep the ball easy to see
       const logo = logoRef.current;
@@ -778,7 +759,7 @@ export function PingPong({ locale }: { locale: Locale }) {
         const box = V.k * 46;
         for (const y of [H * 0.62, H * 0.38]) {
           const at = toPx(V, W / 2, y);
-          drawLogoContain(ctx, logo, at.x, at.y, box * 1.6, box, cls ? 0.3 : 0.26);
+          drawLogoContain(ctx, logo, at.x, at.y, box * 1.6, box, 0.26);
         }
       }
       ctx.restore();
@@ -786,13 +767,10 @@ export function PingPong({ locale }: { locale: Locale }) {
       // "Teach me": the ball's way to you, the spot and the ghost paddle
       const l =
         gg.teach && !onl && gm && gm.phase !== "over" ? gg.lesson : null;
-      if (l) drawLesson(ctx, l, pads[0], padW[0], now, cls);
+      if (l) drawLesson(ctx, l, pads[0], padW[0], now);
 
       // Hops peeks over his end of the table
-      if (
-        !cls &&
-        (gg.mode === "easy" || gg.mode === "medium" || gg.mode === "hard")
-      ) {
+      if (gg.mode === "easy" || gg.mode === "medium" || gg.mode === "hard") {
         // drawn upright, whichever way the table is turned
         const at = toPx(V, pads[1], -20);
         const eye = ball ? toPx(V, ball.x, ball.y) : null;
@@ -822,7 +800,6 @@ export function PingPong({ locale }: { locale: Locale }) {
           pads[side],
           padW[side],
           gg.squash[side],
-          cls,
           side === (onl ? gg.you : 0) ? LIME : ORANGE,
           gg.mode === "2p",
         );
@@ -830,22 +807,21 @@ export function PingPong({ locale }: { locale: Locale }) {
 
       // ball
       if (ball) {
-        if (!cls)
-          gg.trail.forEach((p, i) => {
-            ctx.globalAlpha = ((i + 1) / gg.trail.length) * 0.22;
-            ctx.fillStyle = "#FFF8EA";
-            ctx.beginPath();
-            ctx.arc(
-              p.x,
-              p.y,
-              R * (0.5 + (i / gg.trail.length) * 0.5),
-              0,
-              Math.PI * 2,
-            );
-            ctx.fill();
-          });
+        gg.trail.forEach((p, i) => {
+          ctx.globalAlpha = ((i + 1) / gg.trail.length) * 0.22;
+          ctx.fillStyle = "#FFF8EA";
+          ctx.beginPath();
+          ctx.arc(
+            p.x,
+            p.y,
+            R * (0.5 + (i / gg.trail.length) * 0.5),
+            0,
+            Math.PI * 2,
+          );
+          ctx.fill();
+        });
         ctx.globalAlpha = 1;
-        drawBall(ctx, ball, cls, rallyBall);
+        drawBall(ctx, ball, rallyBall);
       }
 
       // pops (rally counts)
@@ -1195,7 +1171,6 @@ export function PingPong({ locale }: { locale: Locale }) {
           <OnlineOverlay table={table} locale={locale} game="pingpong" />
         ) : undefined
       }
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#111" }}
       below={
         online ? (
           <OnlineBar
@@ -1237,7 +1212,7 @@ export function PingPong({ locale }: { locale: Locale }) {
         aria-hidden={hideField || undefined}
       >
         <div
-          className={`${s.field} ${classic ? s.classic : ""}`}
+          className={s.field}
           style={{ width: fieldW, height: fieldH }}
         >
           <canvas
@@ -1383,32 +1358,16 @@ function drawLakeTable(ctx: CanvasRenderingContext2D, now: number) {
   ctx.fill();
 }
 
-function drawClassicTable(ctx: CanvasRenderingContext2D) {
-  ctx.fillStyle = "#000";
-  ctx.fillRect(-MX - 2, -MY - 2, WW + 4, WH + 4);
-  ctx.fillStyle = "#e8e8e8";
-  // side walls and the dashed net
-  ctx.fillRect(-6, -MY, 4, WH);
-  ctx.fillRect(W + 2, -MY, 4, WH);
-  for (let x = 2; x < W; x += 16) ctx.fillRect(x, H / 2 - 2, 8, 4);
-}
-
 function drawPaddle(
   ctx: CanvasRenderingContext2D,
   side: Side,
   x: number,
   w: number,
   squash: number,
-  cls: boolean,
   color: string,
   twoP: boolean,
 ) {
   const y = padY(side);
-  if (cls) {
-    ctx.fillStyle = "#e8e8e8";
-    ctx.fillRect(x - w / 2, y - PT / 2, w, PT);
-    return;
-  }
   const sw = w * (1 + 0.1 * squash);
   const sh2 = PT * (1 - 0.3 * squash);
   const out = side === 0 ? 1 : -1;
@@ -1430,14 +1389,8 @@ function drawPaddle(
 function drawBall(
   ctx: CanvasRenderingContext2D,
   b: Ball,
-  cls: boolean,
   moving: boolean,
 ) {
-  if (cls) {
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(b.x - R, b.y - R, 2 * R, 2 * R);
-    return;
-  }
   // a little hop over the table: the ball rises between the paddles and its shadow drifts away
   const p = Math.min(1, Math.max(0, (b.y - lineY(1)) / (lineY(0) - lineY(1))));
   const z = moving ? Math.sin(p * Math.PI * 2) ** 2 : 0;
@@ -1488,16 +1441,13 @@ function drawLesson(
   padX: number,
   padW: number,
   now: number,
-  cls: boolean,
 ) {
-  const glow = cls ? "#e8e8e8" : "#C8F53B";
+  const glow = "#C8F53B";
   if (l.path.length > 1) {
     ctx.save();
     ctx.setLineDash([3, 6]);
     ctx.lineDashOffset = -now / 40;
-    ctx.strokeStyle = cls
-      ? "rgba(232,232,232,0.6)"
-      : "rgba(255, 248, 234, 0.75)";
+    ctx.strokeStyle = "rgba(255, 248, 234, 0.75)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(l.path[0].x, l.path[0].y);
@@ -1521,7 +1471,7 @@ function drawLesson(
     ctx.setLineDash([4, 3]);
     ctx.strokeStyle = glow;
     ctx.lineWidth = 2;
-    rrect(ctx, l.goX - padW / 2, y - PT / 2, padW, PT, cls ? 0 : PT / 2);
+    rrect(ctx, l.goX - padW / 2, y - PT / 2, padW, PT, PT / 2);
     ctx.stroke();
     ctx.restore();
     if (Math.abs(l.goX - padX) > 8) {
@@ -1544,36 +1494,3 @@ function drawLesson(
   }
 }
 
-/** Chunky 3×5 pixel digits for the classic score. */
-const DIGITS: Record<string, string> = {
-  "0": "111101101101111",
-  "1": "010110010010111",
-  "2": "111001111100111",
-  "3": "111001111001111",
-  "4": "101101111001001",
-  "5": "111100111001111",
-  "6": "111100111101111",
-  "7": "111001001001001",
-  "8": "111101111101111",
-  "9": "111101111001111",
-};
-function drawPixelNumber(
-  ctx: CanvasRenderingContext2D,
-  n: number,
-  cx: number,
-  cy: number,
-  px: number,
-) {
-  const text = String(n);
-  const w = text.length * 4 * px - px;
-  let x0 = Math.round(cx - w / 2);
-  const y0 = Math.round(cy - 2.5 * px);
-  ctx.fillStyle = "rgba(232,232,232,0.85)";
-  for (const ch of text) {
-    const bits = DIGITS[ch];
-    for (let i = 0; i < 15; i++)
-      if (bits[i] === "1")
-        ctx.fillRect(x0 + (i % 3) * px, y0 + Math.floor(i / 3) * px, px, px);
-    x0 += 4 * px;
-  }
-}

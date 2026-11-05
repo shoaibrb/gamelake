@@ -111,21 +111,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Table tennis also became one of the very first video games: early home consoles and arcade machines of the 1970s turned it into two paddles and a square ball on a black screen. That retro look lives on in the **Classic look** of the GameLake game.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 170,
-            hop: 120,
-            ball: [210, 150],
-            classic: true,
-            maxWidth: 280,
-          },
-          alt: "A black screen with a white rectangular paddle at the top and the bottom, a dashed white net across the middle and a square white ball.",
-          caption:
-            "The GameLake game in its Classic look, the style of the first table tennis video games.",
+          text: "Table tennis also became one of the very first video games: early home consoles and arcade machines of the 1970s turned it into two paddles and a square ball on a black screen.",
         },
       ],
     },

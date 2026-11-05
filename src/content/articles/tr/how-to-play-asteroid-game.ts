@@ -227,33 +227,8 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Klasik görünüm ve Öğret",
+      heading: "Öğret",
       blocks: [
-        {
-          type: "p",
-          text: "Uzay Kayaları, 1979'un klasik atari oyunu Asteroids'in GameLake'e özgü bir yorumudur. Gece gölü yerine siyah ekranda parlayan beyaz çizgiler ve köşede vektör tarzı bir puan görmek için oyunun altındaki **Klasik görünüm**'ü aç; eski vektör monitörlerine çok benzer. Kurallar değişmez.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "Klasik görünüm: siyah zemin üzerinde beyaz çizgili kayalar, küçük bir alevi olan üçgen bir gemi, iki kare atış ve çizgiyle çizilmiş bir uçan daire.",
-          caption: "Klasik görünüm: aynı oyun, parlayan vektör çizgileriyle.",
-        },
         {
           type: "p",
           text: "**Öğret**'i açarsan oyun biraz yavaşlar ve Hops sana koçluk yapar: sana ulaşmak üzere olan kayayı halkayla gösterir, atışının onunla buluşacağı noktaya noktalı bir çizgi çizer ve fazla hızlı uçtuğunda seni uyarır. Yardımlı oyunlar alıştırmadır, rekor sayılmaz. Kuralların ötesindeki taktikler için [yüksek puan ipuçlarımızı](/tr/rehberler/uzay-oyunu-taktikleri/) oku.",

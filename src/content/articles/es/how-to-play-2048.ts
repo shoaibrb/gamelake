@@ -187,7 +187,6 @@ const article: TranslatedArticle = {
             "**Controles:** desliza el dedo en el móvil o la tableta; en el ordenador usa las flechas o W, A, S, D.",
             "**Diario:** a todo el mundo le salen las mismas fichas nuevas en los mismos sitios, así que las puntuaciones diarias son una carrera justa. Cambia a medianoche.",
             "**Seguir:** después de conseguir 2048, sigue a por 4096 o empieza una partida nueva.",
-            "**Aspecto clásico:** cambia a las fichas beis del juego web original.",
           ],
         },
       ],

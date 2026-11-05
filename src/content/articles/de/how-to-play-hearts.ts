@@ -179,7 +179,6 @@ const article: TranslatedArticle = {
             "**Zeig's mir**: Hops markiert die drei Karten, die er weitergeben würde, oder die Karte, die er spielen würde, und erklärt in einem kurzen Satz warum. Partien mit Hilfe sind Übung und zählen nicht als Siege.",
             "**Täglich**: Alle bekommen jeden Tag dasselbe Blatt und dieselben Weitergaben. Spiel ein Spiel und versuch, das Par zu schlagen, also die Punkte, die Hops auf deinem Platz bekommt.",
             "**Online**: Spiel mit einem Freund oder an einem Tisch mit bis zu vier Leuten. Hops und seine Freunde füllen freie Plätze, und der Tisch prüft jede Karte, also kann niemand schummeln.",
-            "**Klassischer Look**: grüner Filz, weiße Karten und ein graues Punktefenster, wie das Hearts auf alten Computern.",
           ],
         },
         {

@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Les modes, Apprends-moi et le Look classique",
+      heading: "Les modes et Apprends-moi",
       blocks: [
         {
           type: "ul",
@@ -210,7 +210,6 @@ const article: TranslatedArticle = {
             "Le **Quotidien** est le même parcours pour tous les joueurs ce jour-là : vous pouvez comparer vos distances avec vos amis.",
             "La **Course** vous met sur le même parcours qu'un autre joueur, en même temps. Son dino fantôme court à côté de vous, et celui qui va le plus loin gagne.",
             "Avec **Apprends-moi**, Hops la tortue marque le prochain obstacle et crie « saute » ou « baisse-toi » au bon moment, en expliquant pourquoi. Les courses guidées ne comptent pas pour le record.",
-            "Le **Look classique** passe en pixels gris sur fond blanc, comme le jeu hors ligne des navigateurs, avec des couleurs inversées la nuit.",
           ],
         },
         {

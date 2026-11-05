@@ -131,30 +131,6 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "GameLake'in Klasik görünümü",
-      blocks: [
-        {
-          type: "p",
-          text: "GameLake'in Yılan oyunu normalde boyalı bir gölde yüzer; elma, böğürtlen ve altın nilüfer yer. **Klasik görünüm**'ü açarsan o eski telefon ekranlarına bir saygı duruşuna geçer: yeşilimsi gri bir arka plan, koyu kare piksellerden bir yılan, piksel sanatı yiyecekler ve tıpkı eski telefonlardaki gibi çarptıktan sonra birkaç kez yanıp sönen bir yılan. Kurallar ve puanlama değişmez, yalnızca görünüm.",
-        },
-        {
-          type: "diagrams",
-          items: [
-            {
-              diagram: { kind: "snake", ...scene },
-              alt: "Göl görünümü: mavi-yeşil suda yeşil bir yılan; küçük nilüfer yapraklarının üstünde kırmızı bir elma ve turuncu böğürtlenler.",
-              caption: "Göl görünümü.",
-            },
-            {
-              diagram: { kind: "snake", ...scene, classic: true },
-              alt: "Klasik görünümde aynı pozisyon: yeşilimsi gri bir ekranda koyu piksel bir yılan, yiyecekler küçük piksel şekiller olarak çizilmiş.",
-              caption: "Klasik görünümde aynı an.",
-            },
-          ],
-        },
-      ],
-    },
-    {
       heading: "GameLake'te Yılan oyunu oynamak",
       blocks: [
         {
@@ -213,10 +189,6 @@ const article: TranslatedArticle = {
     [
       "Yılan neden uzar?",
       "Her lokma uzunluk ekler ve bütün zorluk da budur: yılan ne kadar uzunsa o kadar az boş alanın kalır, ta ki yanlış bir dönüş oyunu bitirene kadar.",
-    ],
-    [
-      "GameLake'te eski tarz Yılan oyunu oynayabilir miyim?",
-      "Evet. Yeşilimsi, telefon tarzı bir ekranda piksel bir yılan için Klasik görünüm'ü aç. Kurallar aynı kalır.",
     ],
   ],
   related: [

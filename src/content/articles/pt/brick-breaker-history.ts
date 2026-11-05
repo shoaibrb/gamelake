@@ -116,7 +116,7 @@ const article: TranslatedArticle = {
             [
               "Fileiras de blocos coloridos",
               "1976",
-              "Conchas em seis cores, mais o Visual clássico",
+              "Conchas em seis cores",
             ],
             ["Mais de uma bola", "1978", "Poder Três pérolas"],
             [
@@ -133,7 +133,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Além disso, o GameLake acrescenta coisas que os fliperamas não tinham: uma fase diária nova todo dia, combos até ×5, o modo Me ensina, em que o Hops mostra onde pegar a bola, e corridas online contra um amigo nas mesmas fases. Ligue o **Visual clássico** para ver o lago virar fileiras coloridas numa tela preta, como as máquinas dos anos 1970.",
+          text: "Além disso, o GameLake acrescenta coisas que os fliperamas não tinham: uma fase diária nova todo dia, combos até ×5, o modo Me ensina, em que o Hops mostra onde pegar a bola, e corridas online contra um amigo nas mesmas fases.",
         },
       ],
     },

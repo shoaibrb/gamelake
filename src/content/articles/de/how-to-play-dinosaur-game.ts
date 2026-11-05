@@ -201,7 +201,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Modi, Zeig's mir und der Klassische Look",
+      heading: "Modi und Zeig's mir",
       blocks: [
         {
           type: "ul",
@@ -211,7 +211,6 @@ const article: TranslatedArticle = {
             "Im Modus **Täglich** laufen an diesem Tag alle dieselbe Strecke, so kannst du Distanzen mit Freunden vergleichen.",
             "Beim **Wettlauf** läufst du gleichzeitig mit jemand anderem dieselbe Strecke. Sein Geister-Dino läuft neben dir, und wer am weitesten kommt, gewinnt.",
             "Bei **Zeig's mir** markiert Hops, die Schildkröte, das nächste Hindernis und ruft im richtigen Moment „Spring!“ oder „Ducken!“, mit Begründung. Läufe mit Hilfe zählen nicht für deinen Rekord.",
-            "Der **Klassische Look** schaltet auf graue Pixel auf Weiß um, wie beim Offline-Browserspiel, und nachts kehren sich die Farben um.",
           ],
         },
         {

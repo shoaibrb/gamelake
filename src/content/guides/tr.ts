@@ -218,24 +218,24 @@ const tr: GuideSet = {
     },
     minesweeper: {
       intro:
-        "Bildiğin klasik Mayın Tarlası, bu kez telefona göre yeniden tasarlandı: nilüferlerin altında saklanan balon balıklarını uyandırmadan gölü temizle. Her tahta sadece mantıkla çözülebilir, yani asla tahmin yürütmek zorunda kalmazsın.",
+        "Bildiğin klasik Mayın Tarlası, bu kez telefona göre yeniden tasarlandı: karelerin altında saklanan balon balıklarını uyandırmadan gölü temizle. Her tahta sadece mantıkla çözülebilir, yani asla tahmin yürütmek zorunda kalmazsın.",
       howTo: [
-        "Kazmak için herhangi bir nilüfere dokun. İlk dokunuşun her zaman güvenlidir ve genelde geniş bir su alanı açar.",
+        "Kazmak için herhangi bir kareye dokun. İlk dokunuşun her zaman güvenlidir ve genelde geniş bir su alanı açar.",
         "Bir karedeki sayı, çaprazlar da dahil o kareye değen balon balığı sayısını gösterir.",
-        "Bir nilüferin altında balon balığı olduğundan eminsen basılı tut (ya da Bayrak moduna geç) ve işaretle.",
-        "Güvenli nilüferlerin hepsini açınca göl temizlenir. Bir balon balığına dokunursan oyun biter.",
+        "Bir karenin altında balon balığı olduğundan eminsen basılı tut (ya da Bayrak moduna geç) ve işaretle.",
+        "Güvenli karelerin hepsini açınca göl temizlenir. Bir balon balığına dokunursan oyun biter.",
         "Kolay (9×9, 10 balon balığı), Orta (14×10, 21) veya Zor (18×12, 36) seç ya da herkes için aynı olan Günlük gölü oyna.",
       ],
       tips: [
-        "Açık suyun kenarlarından başla: yalnızca tek bir kapalı nilüfere değen 1, o nilüferin balon balığı olduğunu gösterir.",
-        "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer nilüferlerin hepsi güvenlidir.",
+        "Açık suyun kenarlarından başla: yalnızca tek bir kapalı kareye değen 1, o karenin balon balığı olduğunu gösterir.",
+        "Bir sayının etrafındaki balon balıklarının hepsi zaten bayraklıysa, çevresindeki diğer karelerin hepsi güvenlidir.",
         "Duvar boyunca 1-2-1 ve 1-2-2-1 dizilimlerine dikkat et; bunlar her zaman aynı şekilde çözülür.",
-        "Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları ve karar verdikleri nilüferleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
+        "Takıldın mı? Öğret'e dokun: Hops bakman gereken sayıları ve karar verdikleri kareleri gösterip nedenini anlatır, can simidi de oyun başına bir kez seni kurtarır.",
       ],
       faq: [
         ["Mayın Tarlası ücretsiz mi?", "Evet. GameLake Mayın Tarlası'nı telefonda, tablette ve bilgisayarda tarayıcından ücretsiz oynayabilirsin; indirme ya da üyelik gerekmez."],
         ["Hiç tahmin yapmam gerekir mi?", "Hayır. Her tahta, ilk dokunuşundan itibaren mantıkla çözülebilecek şekilde oluşturulur."],
-        ["Telefonda nasıl bayrak koyarım?", "Nilüfere basılı tut ya da mod düğmesini Bayrak'a alıp dokun."],
+        ["Telefonda nasıl bayrak koyarım?", "Kareye basılı tut ya da mod düğmesini Bayrak'a alıp dokun."],
         ["Günlük göl nedir?", "Her gün tek bir tahta, bütün oyuncular için aynı. Süren ve puanın günün liderlik tablosuna girer; her gün çözersen serin büyür."],
       ],
     },
@@ -734,7 +734,7 @@ const tr: GuideSet = {
       faq: [
         ["Uzay oyunu telefonda nasıl oynanır?", "Gökyüzünün altında Nişan ya da Kumanda'yı seç. Nişan'da ateş etmek istediğin yere dokun, gemi kendisi döner ve ateş eder; hareket için Uç'a basılı tut. Kumanda'da solda dönme ve uçma, sağda Ateş tuşu olur."],
         ["Uzay Kayaları ücretsiz mi?", "Evet. Telefon, tablet ya da bilgisayarda tarayıcıdan ücretsiz oynanır; indirme ve üyelik gerekmez."],
-        ["Bu orijinal atari oyunu mu?", "Hayır. Uzay Kayaları, 1979'un klasik atari oyunu Asteroids tarzında GameLake'in kendi oyunu; kuralları benzer: kayma, kenarlardan geçme, bölünen kayalar, uçan daireler ve fazladan gemiler. Siyah ekranda beyaz çizgiler için Klasik görünüm'ü aç."],
+        ["Bu orijinal atari oyunu mu?", "Hayır. Uzay Kayaları, 1979'un klasik atari oyunu Asteroids tarzında GameLake'in kendi oyunu; kuralları benzer: kayma, kenarlardan geçme, bölünen kayalar, uçan daireler ve fazladan gemiler."],
         ["Her kaya kaç puan?", "Büyükler 20, ortancalar 50, küçükler 100 puan. Uçan daireler 200 (büyük) ya da 1.000 (küçük) puan."],
         ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 5 gemi, daha yavaş kayalar, sakin uçan daireler ve daha küçük bir çarpışma alanı var. Orta, atari salonundaki gibi oynar. Zor daha çok ve daha hızlı kayayla başlar, 2. dalgadan itibaren isabetli küçük daireler gelir."],
         ["Günlük dalga nedir?", "Her gün herkes Orta'da aynı oyunu oynar; her dalgada aynı kayalar gelir. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
@@ -785,7 +785,6 @@ const tr: GuideSet = {
         "Her baloncuğun peşinden koşma. Önce inciye bak, güçlendirmeyi ancak inci yukarıdayken al.",
         "Yapışkan kütük inciyi tutar, sen de nişan alırsın: kütüğü oynat, sonra parmağını kaldırıp istediğin yere gönder.",
         "Öğreniyor musun? Öğret'e bas: Hops incinin nereye düşeceğini, onu yakalaman gereken yeri soluk bir kütükle ve vuracağı bloğa giden çizgiyi çizer. İnci biraz yavaşlar; yardımlı oyunlar alıştırma sayılır ve sıralamaya girmez.",
-        "Renkli blok sıraları, düz bir raket ve kare bir topla retro bir atari ekranı için Klasik görünümü aç.",
       ],
       faq: [
         ["Blok Kırma nasıl oynanır?", "İnci geri sekerek yukarı gitsin diye kütüğü altına getir ve yukarıdaki bütün blokları kır. İncinin kütüğe düştüğü nokta açısını belirler. Göle düşerse bir can kaybedersin."],
@@ -850,12 +849,11 @@ const tr: GuideSet = {
         ["Kolay, Orta ve Zor arasındaki fark ne?", "Kolay'da 6 delik ve neredeyse iki saniye dışarıda kalan yavaş köstebekler var. Orta'da 9 delik ve aynı anda üç köstebeğe kadar çıkar. Zor'da 9 delik var, köstebekler sona doğru yarım saniyede saklanır ve daha çok kaplumbağa çıkar."],
         ["Arkadaşımla oynayabilir miyim?", "Evet. Yarış sekmesini aç ve arkadaşına bağlantıyı gönder ya da hızlı eşleşmeyi bekle. 60 saniye boyunca ikiniz de aynı anda aynı köstebekleri görürsünüz, birbirinizin puanını canlı izlersiniz ve en çok puanı yapan kazanır."],
         ["Günlük tur nedir?", "Her gün herkes aynı Orta turu oynar; aynı köstebekler aynı deliklerden çıkar. Günlük serini sürdürmek ve puanları karşılaştırmak için oyna."],
-        ["Klasik atari makinesi görünümü var mı?", "Oyunun altındaki Klasik görünüm düğmesini aç: puan ve süre için parlayan kırmızı rakamlı, kırmızı bir atari makinesi görünümü gelir. Kurallar aynı kalır."],
       ],
     },
     airhockey: {
       intro:
-        "Air Hockey'i ücretsiz online oyna: nilüferini cam gibi bir göl masasında kaydır ve inciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır. Kolay, Orta ve Zor Hops, aynı telefonda ya da bilgisayarda 2 oyuncu, bir Öğret koçu ve retro Klasik görünüm. İndirme yok, telefon için yapıldı. Hava hokeyi ya da masa hokeyi diye de bilinir.",
+        "Air Hockey'i ücretsiz online oyna: nilüferini cam gibi bir göl masasında kaydır ve inciyi Hops'un kalesine at. 7'ye ilk ulaşan kazanır. Kolay, Orta ve Zor Hops, aynı telefonda ya da bilgisayarda 2 oyuncu ve bir Öğret koçu. İndirme yok, telefon için yapıldı. Hava hokeyi ya da masa hokeyi diye de bilinir.",
       howTo: [
         "Nilüferini masanın kendi yarında sürükle (telefonda alt yarı, bilgisayarda sol yarı). Fareyle sadece oynatman yeter; W A S D ya da ok tuşlarıyla da yönetebilirsin.",
         "İnciyi masanın öbür ucundaki boşluğa, Hops'un kalesine at. Orta çizgiyi geçemezsin, o yüzden incinin senin tarafına gelmesini bekle.",
@@ -870,7 +868,6 @@ const tr: GuideSet = {
         "Senin tarafında yavaşlayan inci bedava şuttur: arkasına geç, Hops'un kapatmadığı köşeye nişan al ve vur.",
         "Kolay'da Hops bant vuruşlarını okuyamaz. Zor'da okur, o yüzden düz şutlarla bant vuruşlarını karıştır.",
         "Öğreniyor musun? Öğret'e bas: Hops nerede durman ya da hangi şutu çekmen gerektiğini işaretler, inci için noktalı bir çizgi çizer ve nedenini tek cümleyle söyler. İnci biraz yavaşlar; yardımlı maçlar antrenmandır, kayıtlarına sayılmaz.",
-        "Hava delikli beyaz bir salon masası, kırmızı ve mavi raketler ve LED skor tabelası için Klasik görünümü aç.",
       ],
       faq: [
         ["Air Hockey nasıl oynanır?", "Her oyuncunun masanın kendi yarısında bir raketi (burada bir nilüfer) vardır. Diski (inciyi) rakibin kalesine at ve kendi kalene girmesini engelle. Her gol bir sayıdır, 7'ye ilk ulaşan kazanır."],
@@ -883,7 +880,7 @@ const tr: GuideSet = {
     },
     dinorun: {
       intro:
-        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor göl kıyısında durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır, piksel Klasik görünümü de var.",
+        "Dinozor oyununu ücretsiz oyna: Dino Run'da sevimli küçük bir dinozor göl kıyısında durmadan koşar. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından eğilerek geç; hız arttıkça ve gündüz geceye dönerken olabildiğince uzağa git. Telefonda ve bilgisayarda çalışır.",
       howTo: [
         "Zıplamak için kıyıya dokun (ya da Boşluk veya ↑ tuşuna bas). Daha yüksek ve uzun bir zıplama için basılı tut: uzun kütüklerde ve arka arkaya iki engelde buna ihtiyacın olacak.",
         "Eğilmek için aşağı kaydır (ya da ↓ tuşuna veya telefondaki eğil düğmesine bas). Baş hizasındaki yusufçukların altından eğilerek geç; alçaktakilerin üstünden atla, yüksektekiler zaten üstünden geçer.",
@@ -902,7 +899,6 @@ const tr: GuideSet = {
         ["Dinozor oyunu nasıl oynanır?", "Zıplamak için dokun ya da Boşluk'a bas, eğilmek için aşağı kaydır ya da ↓ tuşuna bas. Sazların, kayaların ve kütüklerin üstünden atla, yusufçukların altından geç ve olabildiğince uzun koş. Ne kadar uzağa gidersen puanın o kadar yüksek olur."],
         ["Dinozor oyununun sonu var mı?", "Hayır, sonsuz bir koşu oyunu: parkur hiç bitmez. Hız en yüksek seviyeye kadar artar, koşu bir şeye çarptığında biter."],
         ["Daha yüksek nasıl zıplanır?", "Dokunup bırakmak yerine zıplamayı basılı tut (parmağını ekranda tut ya da Boşluk'u basılı tut). Kısa bir süre boyunca ne kadar uzun tutarsan zıplama o kadar yüksek ve uzun olur."],
-        ["Klasik görünüm var mı?", "Evet. Klasik görünümü açınca, tarayıcılardaki ünlü internetsiz dinozor oyununun tarzında beyaz zemin üzerinde gri pikseller görürsün; dinozor ve engeller bizim kendi piksel çizimlerimiz. Gece renkler de ters döner."],
         ["Arkadaşımla yarışabilir miyim?", "Evet. Yarış'ı seçince başka bir oyuncuyla aynı anda aynı parkurda koşarsın. Onun hayalet dinozorunu yanında görürsün, en uzağa giden kazanır. Sunucu her zıplamayı ve eğilmeyi tekrar oynatıp mesafeyi kontrol eder, yani hile yapılamaz."],
         ["Ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıda ücretsiz oyna; indirme ve üyelik gerekmez."],
       ],
@@ -924,7 +920,6 @@ const tr: GuideSet = {
         "Her vuruştan sonra ortaya doğru dön. Oradan iki tarafa da yetişirsin.",
         "Uzun rallilerde top sürekli hızlanır, bu yüzden Hops vurur vurmaz hareket etmeye başla.",
         "Öğreniyor musun? Öğret'e bas: Hops topun yolunu, geleceği yerde parlayan bir noktayı ve raketinin olması gereken yerde bir hayalet raketi çizer, nedenini de tek cümleyle söyler. Oyun biraz yavaşlar ve yardımlı oyunlar antrenman sayılır, galibiyete yazılmaz.",
-        "Siyah beyaz, eski usul bir oyun salonu ekranı için Klasik görünümü aç: düz raketler, kare top ve büyük piksel rakamlar.",
       ],
       faq: [
         ["Online masa tenisi nasıl oynanır?", "Raketini top ona çarpıp rakibin raketinin arkasına geçecek şekilde oynat. Telefonda sürükle; bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan. Top diğer raketi her geçtiğinde bir sayı alırsın; 2 farkla 11'e ilk ulaşan kazanır."],
@@ -952,7 +947,6 @@ const tr: GuideSet = {
         "Rakibin boş kuyusunun karşısında büyük bir yığın bırakma. Ya taşları oyna ya da rakibin boş kuyusuna bir taş düşürüp tehlikeyi kapat.",
         "Oyunun sonuna doğru kendi tarafında taş tut. Bir sıra boşalınca kalan taşlar sahibine gider, yani sonda dolu bir sıra puan demektir.",
         "Takıldın mı? Öğret'e bas: Hops en iyi kuyuyu parlatır ve nedenini söyler; ekstra hamle mi, taş alma mı, korunacak bir kuyu mu. Yardımlı oyunlar antrenman sayılır.",
-        "Koyu ahşap tahta ve cam taşlar için Klasik görünümü aç.",
       ],
       faq: [
         ["Mangala nasıl oynanır?", "Sıran gelince altı kuyundan birindeki bütün taşları al ve sonraki kuyulara saat yönünün tersine birer birer dağıt; kendi hazinene de taş bırak ama rakibin hazinesini atla. Son taş hazinene düşerse bir daha oyna, kendi boş kuyuna düşerse karşıdaki taşları al. Bir taraf boşalınca oyun biter ve en çok taşı olan kazanır."],
@@ -983,7 +977,6 @@ const tr: GuideSet = {
         "Kız sende değilse küçük maçalarla aç. Kız kimdeyse onu oynamak zorunda kalabilir, sen de altında güvende olursun.",
         "Her oyuncunun bu elde aldığı puana bak (toplamın yanındaki küçük sayı). Biri bütün puanları topluyorsa, aya ateşini durdurmak için bir kupa al.",
         "Öğreniyor musun? Öğret'e bas: Hops vermen ya da oynaman gereken kartları gösterir ve nedenini anlatır. Yardımlı oyunlar alıştırmadır, galibiyet sayılmaz.",
-        "Klasik görünümü aç: yeşil çuha, beyaz kartlar, gri puan penceresi ve kazanınca zıplayan kartlar.",
       ],
       faq: [
         ["Hearts nasıl oynanır?", "Her oyuncu 13 kart alır, 3 kart verir ve sonra her elde bir kart oynar; elinde varsa açılan renge uyar. Aldığın her kupa 1 puan, maça kızı 13 puandır. Biri 100'e ulaşınca en az puanı olan kazanır."],
@@ -1013,7 +1006,6 @@ const tr: GuideSet = {
         "Rakibi batır: her ele ihtiyaçları olduğunda yüksek kartlarını sakla ve kazanan kartlarını kes.",
         "Nil mi diyeceksin? As ve papaz yoksa, az maçan varsa ve her türde küçük kartların varsa iyi çalışır. Açılan türden kartın yoksa en yüksek kartlarını at.",
         "Öğreniyor musun? Öğret'e bas: Hops bir söz önerir ya da atılacak kartı parlatır ve nedenini tek satırda söyler. Yardımlı oyunlar alıştırma sayılır, galibiyete eklenmez.",
-        "Yeşil çuha masada beyaz kartlar ve gri puan penceresi için Klasik görünümü aç.",
       ],
       faq: [
         ["Spades nasıl oynanır?", "İkişerli iki takımdaki dört oyuncu kaç el alacaklarını söyler. Sonra 13 el oynanır; elinde varsa açılan türden kart atılır, maça her zaman koz olur. Takımının sözünü tutarsan el başına 10 puan alırsın. 500 puana ilk ulaşan takım kazanır."],
@@ -1026,7 +1018,7 @@ const tr: GuideSet = {
     },
     pyramid: {
       intro:
-        "Piramit Solitaire'i ücretsiz ve online oyna: 28 açık kart yedi sıralı bir piramit oluşturur; toplamı 13 eden açıktaki kart çiftlerini kaldırarak piramidi temizlersin. Papaz tek başına 13'tür. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç (desteden kaç kez geçebileceğin), günün dağıtımını oyna ya da Klasik görünümü aç.",
+        "Piramit Solitaire'i ücretsiz ve online oyna: 28 açık kart yedi sıralı bir piramit oluşturur; toplamı 13 eden açıktaki kart çiftlerini kaldırarak piramidi temizlersin. Papaz tek başına 13'tür. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç (desteden kaç kez geçebileceğin) ya da günün dağıtımını oyna.",
       howTo: [
         "Toplamı 13 olan, üstü açık iki kartı kaldır. As 1, vale 11, kız 12 sayılır; yani çiftler A+Q, 2+J, 3+10, 4+9, 5+8 ve 6+7'dir. Papaz tek başına 13'tür: ona dokun, gitsin.",
         "Piramitteki bir kartın üstünde başka kart yoksa o kart açıktır. Kapalı kartlar daha koyu görünür, böylece neyin oynanabileceğini bir bakışta görürsün.",
@@ -1042,7 +1034,6 @@ const tr: GuideSet = {
         "Aynı çiftin iki kartının birbirini kapattığı durumlara dikkat et, örneğin tek 9'un üstünde duran bir 4. Onlar için diğer 4'lere ve 9'lara ihtiyacın olacak, onları başka yerde harcama.",
         "Orta ve Zor'da açık destedeki kart uyuyorsa hemen kullan: çevirme hakkın bitince geri gelmez.",
         "Takıldın mı? Öğret'e bas: Hops, dağıtımı kazanılabilir tutan bir hamleyi çözücüye sorar, parlatır ve nedenini tek satırda söyler. Kazanma yolu kalmadıysa birkaç hamleyi geri almanı söyler.",
-        "Yeşil çuha ve beyaz kartlar için Klasik görünümü aç; piramidi temizleyince kartlar zıplar.",
       ],
       faq: [
         ["Piramit Solitaire nasıl oynanır?", "Toplamı 13 eden açık kart çiftlerini kaldır (as 1, vale 11, kız 12); papazlar tek başına gider. Yeni eşlere ihtiyacın olunca desteden kart çevir ve kazanmak için piramitteki 28 kartın hepsini temizle."],
@@ -1071,7 +1062,6 @@ const tr: GuideSet = {
         "O rengin ası daha çıkmadıysa 10 ile başlama: rakibe 21 puan hediye edersin.",
         "Kozları say: toplam 8 tane. J ve 9 çıktıktan sonra kozun ası en büyüktür.",
         "Öğreniyor musun? Öğret'e bas: Hops almalı mı pas mı geçmeli söyler ya da atılacak kartı parlatır ve nedenini tek satırda anlatır. Yardımlı oyunlar alıştırma sayılır, galibiyete eklenmez.",
-        "Yeşil çuha masada beyaz kartlar için Klasik görünümü aç.",
       ],
       faq: [
         ["Belote nasıl oynanır?", "Belote dört kişiyle, iki takım hâlinde, 32 kartla oynanır. Koz seçildikten sonra 8 el oynanır; renge uyulur, uyulamıyorsa kozla kesilir. Kartlar her dağıtımda 162 puan eder ve kozu alan takım rakipten fazla puan yapmalıdır. 1000 puana ilk ulaşan takım kazanır."],
@@ -1134,7 +1124,6 @@ const tr: GuideSet = {
         "Kimin yükseltemediğine dikkat et: küçük kart atan oyuncunun o türde daha büyüğü yok demektir.",
         "Bir türde kısa mısın? O tür bitince koz atmak zorunda kalırsın, küçük kozların da el alır.",
         "Öğreniyor musun? Öğret'e bas: Hops ihaleyi, kozu ya da atılacak kartı önerir ve tek cümleyle nedenini söyler. Yardımlı oyunlar alıştırma sayılır, galibiyete yazılmaz.",
-        "Yeşil çuha masa ve beyaz kartlar için Klasik görünümü aç.",
       ],
       faq: [
         ["Batak nasıl oynanır?", "Dört oyuncuya 13'er kart dağıtılır ve herkes kaç el alacağını söyler. İhaleyi alan kozu seçer ve ilk kartı atar. Yerdeki türden atmak ve yerdekini geçmek zorundasın; o tür yoksa koz atarsın. Sözünü tutan aldığı elleri yazar, tutamayan batar ve ihale kadar puan kaybeder; diğerleri aldıkları elleri yazar."],
@@ -1242,7 +1231,7 @@ const tr: GuideSet = {
     },
     golf: {
       intro:
-        "Golf Solitaire'i ücretsiz online oyna: 35 kart yedi sütunda açık durur; kartları, türü ne olursa olsun, açık destedeki karttan bir büyük ya da bir küçükse desteye atarak sütunları temizlersin. Gerçek golf gibi dokuz delikte oynanır: her delik masada bıraktığın kartları sayar, yani az olan iyidir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve temizlenebilir. Kolay, Orta ya da Zor seç, günün deliğini oyna ya da klasik görünümü aç.",
+        "Golf Solitaire'i ücretsiz online oyna: 35 kart yedi sütunda açık durur; kartları, türü ne olursa olsun, açık destedeki karttan bir büyük ya da bir küçükse desteye atarak sütunları temizlersin. Gerçek golf gibi dokuz delikte oynanır: her delik masada bıraktığın kartları sayar, yani az olan iyidir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve temizlenebilir. Kolay, Orta ya da Zor seç ya da günün deliğini oyna.",
       howTo: [
         "Her sütunun en alttaki kartı serbesttir. Açık destenin üstündeki karttan bir büyük ya da bir küçükse onu desteye at: 7, 6'nın ya da 8'in üstüne gider. Kart türü önemli değil.",
         "Serbest bir karta dokunarak oyna ya da desteye sürükle. Kolay'da uyan kartlar parlar.",
@@ -1258,7 +1247,6 @@ const tr: GuideSet = {
         "Kapalı desteyi idareli kullan: sütunları temizlediğinde, ihtiyaç duymadığın her deste kartı skorundan bir vuruş daha düşer.",
         "Zor'da destedeki bir papaz serini bitirir: papazları başka hiçbir şey uymadığında oyna.",
         "Takıldın mı? Öğret'e bas: Hops çözücüye masayı temizlenebilir tutan hamleyi sorar, onu parlatır ve nedenini tek cümleyle söyler.",
-        "Yeşil çuha ve beyaz kartlar için klasik görünümü aç; bir deliği temizleyince kartlar zıplayarak döküşür.",
       ],
       faq: [
         ["Golf Solitaire nasıl oynanır?", "Yedi sütundan herhangi birinin en alttaki kartını, türü ne olursa olsun, açık destenin üstündeki karttan bir büyük ya da bir küçükse desteye at. Hiçbir şey uymuyorsa kapalı desteden yeni kart aç. Delikte en iyi skor için 35 kartın hepsini temizle."],
@@ -1271,7 +1259,7 @@ const tr: GuideSet = {
     },
     tripeaks: {
       intro:
-        "TriPeaks Solitaire'i ücretsiz online oyna: 28 kart iç içe geçmiş üç tepe oluşturur; türü ne olursa olsun açık destedeki karttan bir büyük ya da bir küçük kartları oynayarak tepeleri temizlersin. Uzun seriler giderek daha çok puan getirir, her zirve de bonus verir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç, günün dağıtımını oyna ya da klasik görünümü aç.",
+        "TriPeaks Solitaire'i ücretsiz online oyna: 28 kart iç içe geçmiş üç tepe oluşturur; türü ne olursa olsun açık destedeki karttan bir büyük ya da bir küçük kartları oynayarak tepeleri temizlersin. Uzun seriler giderek daha çok puan getirir, her zirve de bonus verir. Buradaki her dağıtım bir çözücüyle kontrol edildi ve kazanılabilir. Kolay, Orta ya da Zor seç ya da günün dağıtımını oyna.",
       howTo: [
         "On kartlık alt sıra açık başlar. Üstünde kart olmayan bir kart oynanabilir: dokun ya da desteye sürükle.",
         "Açık destenin üstündeki karttan bir büyük ya da bir küçük olmalı: 9, 8'in ya da 10'un üstüne gider. Kart türü önemli değil. Kolay ve Orta'da papaz ile as komşudur (Q–K–A–2); Zor'da değildir.",
@@ -1287,7 +1275,6 @@ const tr: GuideSet = {
         "Üç tepeyle de ilgilen. Unuttuğun bir tepe, kapalı kartlarını sonuna kadar kilitli tutar.",
         "Yalnızca işe yarar bir şey uymadığında kart çek: ihtiyaç duymadığın her deste kartı kazandığında puan getirir.",
         "Takıldın mı? Öğret'e bas: Hops çözücüye dağıtımı kazanılabilir tutan bir hamleyi sorar, onu parlatır ve hiçbir kapalı kartı ele vermeden nedenini tek cümleyle söyler.",
-        "Yeşil çuha ve beyaz kartlar için klasik görünümü aç; kazanınca kartlar zıplayarak döküşür.",
       ],
       faq: [
         ["TriPeaks Solitaire nasıl oynanır?", "Üstü açık ve üstünde kart olmayan herhangi bir kartı, türü ne olursa olsun, açık destenin üstündeki karttan bir büyük ya da bir küçükse desteye oyna. Kartlar üstleri açılınca döner. Hiçbir şey uymuyorsa desteden kart aç. Kazanmak için üç tepeyi de temizle."],
@@ -1380,7 +1367,7 @@ const tr: GuideSet = {
         "Hops'un kartıyla çift yapmadan önce iki kez düşün: üçlüyle 6 puan alarak karşılık verebilir.",
         "Toplamın sonuna doğru için küçük bir kart sakla: sana 31'i ya da Go puanını getirebilir.",
         "Öğreniyor musun? Öğret'e bas: Hops crib'e atılacak en iyi iki kartı ya da açılacak en iyi kartı seçer ve nedenini söyler. Yardımlı oyunlar alıştırma sayılır.",
-        "Daha hızlı turlar ve sayımlar için Hızlı'yı, yeşil çuha ve tahta bir cribbage tahtası için Klasik görünümü aç.",
+        "Daha hızlı turlar ve sayımlar için Hızlı'yı aç.",
       ],
       faq: [
         ["Cribbage nasıl oynanır?", "İki oyuncu 6'şar kart alır ve 2'sini dağıtanın crib'ine atar; sonra bir açık kart çevrilir. Sırayla 31'i geçmeden kart açılır; on beşler, çiftler, seriler ve son kart puan getirir. Ardından iki el ve crib açık kartla sayılır. Puanlar tahtada çivilerle işaretlenir ve 121'e ilk ulaşan kazanır."],

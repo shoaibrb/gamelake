@@ -218,24 +218,24 @@ const es: GuideSet = {
     },
     minesweeper: {
       intro:
-        "El Buscaminas de siempre, rehecho para el móvil: despeja el lago sin despertar a los peces globo escondidos bajo los nenúfares. Todos los tableros se resuelven solo con lógica, así que nunca tendrás que adivinar.",
+        "El Buscaminas de siempre, rehecho para el móvil: despeja el lago sin despertar a los peces globo escondidos bajo las casillas. Todos los tableros se resuelven solo con lógica, así que nunca tendrás que adivinar.",
       howTo: [
-        "Toca cualquier nenúfar para cavar. El primer toque siempre es seguro y casi siempre abre una buena zona de agua.",
+        "Toca cualquier casilla para cavar. El primer toque siempre es seguro y casi siempre abre una buena zona de agua.",
         "Cada número indica cuántos peces globo tocan esa casilla, contando también las diagonales.",
-        "Cuando tengas claro que un nenúfar esconde un pez globo, mantenlo pulsado (o cambia al modo Bandera) para marcarlo.",
-        "Abre todos los nenúfares seguros para despejar el lago. Si tocas un pez globo, se acaba la partida.",
+        "Cuando tengas claro que una casilla esconde un pez globo, mantenla pulsada (o cambia al modo Bandera) para marcarla.",
+        "Abre todas las casillas seguras para despejar el lago. Si tocas un pez globo, se acaba la partida.",
         "Elige Fácil (9×9, 10 peces globo), Medio (14×10, 21) o Difícil (18×12, 36), o juega el lago Diario, que es el mismo para todo el mundo.",
       ],
       tips: [
-        "Empieza por los bordes del agua abierta: un 1 que solo toca un nenúfar cerrado significa que ahí hay un pez globo.",
-        "Si un número ya tiene todos sus peces globo marcados con bandera, el resto de nenúfares a su alrededor son seguros.",
+        "Empieza por los bordes del agua abierta: un 1 que solo toca una casilla cerrada significa que ahí hay un pez globo.",
+        "Si un número ya tiene todos sus peces globo marcados con bandera, el resto de casillas a su alrededor son seguras.",
         "Fíjate en los patrones 1-2-1 y 1-2-2-1 junto a las paredes: siempre se resuelven de la misma forma.",
-        "¿Atascado? Toca Enséñame: Hops ilumina los números que debes mirar y los nenúfares que deciden, y te explica por qué, y el salvavidas te rescata una vez por partida.",
+        "¿Atascado? Toca Enséñame: Hops ilumina los números que debes mirar y las casillas que deciden, y te explica por qué, y el salvavidas te rescata una vez por partida.",
       ],
       faq: [
         ["¿El Buscaminas es gratis?", "Sí. El Buscaminas de GameLake se juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registrarte."],
         ["¿Alguna vez tengo que adivinar?", "No. Cada tablero se genera para que puedas resolverlo con lógica desde el primer toque."],
-        ["¿Cómo pongo una bandera en el móvil?", "Mantén pulsado un nenúfar o cambia el botón de modo a Bandera y toca."],
+        ["¿Cómo pongo una bandera en el móvil?", "Mantén pulsada una casilla o cambia el botón de modo a Bandera y toca."],
         ["¿Qué es el lago Diario?", "Un tablero al día, igual para todos los jugadores. Tu tiempo y tu puntuación entran en la clasificación del día, y si lo resuelves cada día vas sumando racha."],
       ],
     },
@@ -735,7 +735,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega en el móvil?", "Elige Apuntar o Mando debajo del cielo. Con Apuntar, toca donde quieras disparar y la nave gira y dispara sola; mantén Volar para moverte. Con Mando tienes botones de girar y volar a la izquierda y Disparar a la derecha."],
         ["¿Rocas espaciales es gratis?", "Sí. Es gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin cuenta."],
-        ["¿Es el juego arcade original?", "No. Rocas espaciales es un juego propio de GameLake al estilo del clásico arcade de 1979 Asteroids, con reglas parecidas: inercia, bordes que dan la vuelta, rocas que se parten, platillos y naves extra. Activa el Aspecto clásico para ver líneas blancas sobre fondo negro."],
+        ["¿Es el juego arcade original?", "No. Rocas espaciales es un juego propio de GameLake al estilo del clásico arcade de 1979 Asteroids, con reglas parecidas: inercia, bordes que dan la vuelta, rocas que se parten, platillos y naves extra."],
         ["¿Cuántos puntos vale cada roca?", "Las grandes 20, las medianas 50 y las pequeñas 100. Los platillos valen 200 (grande) o 1.000 (pequeño)."],
         ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil tiene 5 naves, rocas más lentas, platillos tranquilos y una zona de choque más pequeña. Medio juega como el arcade. Difícil empieza con más rocas y más rápidas, y platillos pequeños con buena puntería desde la oleada 2."],
         ["¿Qué es la oleada diaria?", "Cada día todo el mundo juega la misma partida en Medio, con las mismas rocas en cada oleada. Juégala para mantener tu racha diaria y comparar puntuaciones."],
@@ -786,7 +786,6 @@ const es: GuideSet = {
         "No persigas todas las burbujas. Vigila primero la perla y coge un potenciador solo cuando la perla esté arriba.",
         "El tronco pegajoso atrapa la perla para que puedas apuntar: mueve el tronco y levanta el dedo para lanzarla donde quieras.",
         "¿Aprendiendo? Pulsa Enséñame: Hops dibuja dónde caerá la perla, un tronco transparente donde atraparla y la línea hasta el ladrillo que golpeará. La perla va un poco más lenta y las partidas con ayuda son de práctica, así que no cuentan para la clasificación.",
-        "Activa el Aspecto clásico para ver una pantalla retro de recreativa con filas de ladrillos de colores, una pala plana y una bola cuadrada.",
       ],
       faq: [
         ["¿Cómo se juega a Brick Breaker?", "Mueve el tronco bajo la perla para que rebote hacia arriba y rompe todos los ladrillos. El punto donde cae la perla en el tronco fija su ángulo. Si cae al lago, pierdes una vida."],
@@ -851,12 +850,11 @@ const es: GuideSet = {
         ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil tiene 6 agujeros y topos lentos que se quedan fuera casi dos segundos. Medio tiene 9 agujeros y hasta tres topos a la vez. Difícil tiene 9 agujeros, topos que al final se esconden en medio segundo y más tortugas."],
         ["¿Puedo jugar con un amigo?", "Sí. Abre la pestaña Carrera y envía el enlace a tu amigo, o espera una partida rápida. Los dos tenéis exactamente los mismos topos en el mismo momento durante 60 segundos, veis la puntuación del otro en directo y gana quien haga más puntos."],
         ["¿Qué es la ronda diaria?", "Cada día todo el mundo juega la misma ronda Media, con los mismos topos saliendo por los mismos agujeros. Juégala para mantener tu racha diaria y comparar puntuaciones."],
-        ["¿Hay una versión clásica de máquina recreativa?", "Activa Aspecto clásico debajo del juego para ver una máquina recreativa roja con números luminosos para los puntos y el tiempo. Las reglas son las mismas."],
       ],
     },
     airhockey: {
       intro:
-        "Juega gratis al Air Hockey online: desliza tu nenúfar por una mesa de lago cristalina y mete la perla en la portería de Hops. Gana quien llegue antes a 7. Hops en Fácil, Medio y Difícil, 2 jugadores en un mismo móvil u ordenador, un modo Enséñame y un Aspecto clásico retro. Sin descargas, hecho para el móvil.",
+        "Juega gratis al Air Hockey online: desliza tu nenúfar por una mesa de lago cristalina y mete la perla en la portería de Hops. Gana quien llegue antes a 7. Hops en Fácil, Medio y Difícil, 2 jugadores en un mismo móvil u ordenador y un modo Enséñame. Sin descargas, hecho para el móvil.",
       howTo: [
         "Arrastra tu nenúfar por tu mitad de la mesa (la de abajo en el móvil, la izquierda en el ordenador). Con ratón, basta con moverlo; también puedes usar W A S D o las flechas.",
         "Mete la perla en la portería de Hops, el hueco al otro lado de la mesa. No puedes pasar de la línea central, así que espera a que la perla llegue a tu lado.",
@@ -871,7 +869,6 @@ const es: GuideSet = {
         "Una perla lenta en tu lado es un tiro gratis: colócate detrás, apunta al lado de la portería que Hops no cubre y golpea.",
         "En Fácil, Hops no sabe leer las carambolas. En Difícil sí, así que mezcla tiros rectos y por banda para despistarlo.",
         "¿Aprendiendo? Pulsa Enséñame: Hops marca dónde ponerte o qué tiro hacer, con una línea de puntos para la perla y una frase que explica por qué. La perla va un poco más lenta y los partidos con ayuda son práctica, así que no cuentan en tu historial.",
-        "Activa el Aspecto clásico para jugar en una mesa de recreativa blanca con agujeros de aire, mazos rojo y azul y marcador LED.",
       ],
       faq: [
         ["¿Cómo se juega al Air Hockey?", "Cada jugador tiene un mazo (aquí, un nenúfar) en su mitad de la mesa. Mete el disco (la perla) en la portería contraria y evita que entre en la tuya. Cada gol vale un punto y gana quien llegue antes a 7."],
@@ -884,7 +881,7 @@ const es: GuideSet = {
     },
     dinorun: {
       intro:
-        "Juega gratis al juego del dinosaurio: en Dino Run un dino muy simpático corre por la orilla del lago sin parar. Salta juncos, rocas y troncos, agáchate bajo las libélulas y llega lo más lejos posible mientras sube la velocidad y el día se hace noche. Funciona en el móvil y en el ordenador, con un aspecto clásico en píxeles.",
+        "Juega gratis al juego del dinosaurio: en Dino Run un dino muy simpático corre por la orilla del lago sin parar. Salta juncos, rocas y troncos, agáchate bajo las libélulas y llega lo más lejos posible mientras sube la velocidad y el día se hace noche. Funciona en el móvil y en el ordenador.",
       howTo: [
         "Toca la orilla (o pulsa Espacio o ↑) para saltar. Mantén pulsado para un salto más alto y largo: lo necesitarás para los troncos largos y para dos obstáculos seguidos.",
         "Desliza hacia abajo (o pulsa ↓, o el botón de agacharse en el móvil) para agacharte. Agáchate bajo las libélulas que vuelan a la altura de la cabeza; las bajas se saltan y las altas pasan por encima.",
@@ -903,7 +900,6 @@ const es: GuideSet = {
         ["¿Cómo se juega al juego del dinosaurio?", "Toca o pulsa Espacio para saltar y desliza hacia abajo o pulsa ↓ para agacharte. Salta juncos, rocas y troncos, agáchate bajo las libélulas y aguanta corriendo todo lo que puedas. Cuanto más lejos, más puntos."],
         ["¿El juego del dinosaurio tiene final?", "No, es un juego de correr infinito: el recorrido nunca se acaba. La velocidad sube hasta un máximo, así que la partida termina cuando chocas con algo."],
         ["¿Cómo se salta más alto?", "Mantén pulsado el salto (deja el dedo apoyado o mantén Espacio) en lugar de dar un toque. Cuanto más lo mantienes, durante un momento, más alto y largo es el salto."],
-        ["¿Hay un aspecto clásico?", "Sí. Activa Aspecto clásico para ver píxeles grises sobre fondo blanco, al estilo del famoso juego del dinosaurio sin conexión de los navegadores, con su propio dino y obstáculos en píxeles. De noche los colores se invierten."],
         ["¿Puedo echar una carrera con un amigo?", "Sí. Elige Carrera para correr el mismo recorrido que otro jugador a la vez. Verás su dino fantasma a tu lado, y gana quien llegue más lejos. El servidor repite cada salto y cada agachada para comprobar la distancia, así que no se puede hacer trampa."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
       ],
@@ -925,7 +921,6 @@ const es: GuideSet = {
         "Después de cada golpe, vuelve hacia el centro. Desde ahí llegas a cualquier lado.",
         "En los peloteos largos la bola no para de acelerar, así que muévete en cuanto Hops golpee.",
         "¿Aprendiendo? Pulsa Enséñame: Hops dibuja el camino de la bola, un punto que brilla donde llegará y una paleta fantasma donde debe ir la tuya, con una frase que explica por qué. El juego va un poco más lento y las partidas guiadas son práctica: no cuentan como victorias.",
-        "Activa el Aspecto clásico para ver una pantalla arcade en blanco y negro, con paletas cuadradas, bola cuadrada y números pixelados.",
       ],
       faq: [
         ["¿Cómo se juega al ping pong online?", "Mueve la paleta para que la bola rebote y pase la del rival. En el móvil arrastra; en el ordenador usa el ratón, W/S o las flechas. Ganas un punto cada vez que la bola pasa la otra paleta; gana quien llegue a 11 con dos de ventaja."],
@@ -953,7 +948,6 @@ const es: GuideSet = {
         "No dejes un montón grande frente a un hoyo vacío del rival. Muévelo, o deja una piedra en su hoyo vacío para bloquear la captura.",
         "Guarda algunas piedras en tu lado al final. Cuando una fila se vacía, las piedras que quedan van a su dueño, así que una fila llena al final vale puntos.",
         "¿Atascado? Pulsa Enséñame: Hops ilumina el mejor hoyo y te dice por qué, sea un turno extra, una captura o un hoyo que proteger. Las partidas guiadas cuentan como práctica.",
-        "Activa el aspecto clásico para jugar en un tablero de madera oscura con piedras de cristal.",
       ],
       faq: [
         ["¿Cómo se juega al Mancala?", "En tu turno, toma todas las piedras de uno de tus seis hoyos y siémbralas una a una en los hoyos siguientes, en sentido antihorario, pasando por tu almacén pero no por el del rival. Si la última cae en tu almacén, repites; si cae en un hoyo vacío tuyo, capturas las piedras de enfrente. La partida acaba cuando un lado se vacía y gana quien tenga más piedras."],
@@ -984,7 +978,6 @@ const es: GuideSet = {
         "Si no tienes la reina, sal con picas bajas. Quien la tenga puede verse obligado a jugarla, y tú estás a salvo por debajo.",
         "Mira los puntos que lleva cada jugador en la mano (el número pequeño junto a su total). Si uno tiene todos los puntos, llévate un corazón para frenar su luna.",
         "¿Aprendiendo? Pulsa Enséñame: Hops marca las cartas que conviene pasar o jugar y explica por qué. Las partidas con ayuda son de práctica y no cuentan como victorias.",
-        "Activa el aspecto clásico para jugar en un tapete verde, con cartas blancas, ventana de puntos gris y las cartas rebotando cuando ganas.",
       ],
       faq: [
         ["¿Cómo se juega a Corazones?", "Cada jugador recibe 13 cartas, pasa 3 y luego juega una carta por baza, siguiendo el palo que salió si puede. Cada corazón que ganas vale 1 punto y la reina de picas 13. Cuando alguien llega a 100, gana el que tenga menos puntos."],
@@ -1014,7 +1007,6 @@ const es: GuideSet = {
         "Haz fallar al rival: cuando necesite todas las bazas, guarda tus cartas altas y falla sus cartas ganadoras.",
         "¿Vas a apostar Nil? Funciona mejor sin ases ni reyes, con pocas picas y cartas bajas en todos los palos. Descarta tus cartas más altas siempre que no puedas seguir el palo.",
         "¿Aprendiendo? Pulsa Enséñame: Hops te sugiere una apuesta o ilumina la carta que conviene jugar y te dice por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
-        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas y una ventana de puntos gris.",
       ],
       faq: [
         ["¿Cómo se juega a Spades?", "Cuatro jugadores en dos parejas apuestan cuántas bazas harán. Luego se juegan 13 bazas siguiendo el palo cuando se puede; las picas siempre son triunfo. Cumple la apuesta de tu equipo y sumas 10 puntos por baza. Gana el primer equipo que llega a 500 puntos."],
@@ -1027,7 +1019,7 @@ const es: GuideSet = {
     },
     pyramid: {
       intro:
-        "Juega gratis online al Solitario Pirámide: 28 cartas boca arriba forman una pirámide de siete filas y la despejas quitando parejas de cartas descubiertas que sumen 13. Los reyes valen 13 por sí solos. Cada reparto se ha comprobado con un solucionador y se puede ganar. Elige Fácil, Medio o Difícil (cuántas veces puedes recorrer el mazo), juega el reparto del día o activa el aspecto clásico.",
+        "Juega gratis online al Solitario Pirámide: 28 cartas boca arriba forman una pirámide de siete filas y la despejas quitando parejas de cartas descubiertas que sumen 13. Los reyes valen 13 por sí solos. Cada reparto se ha comprobado con un solucionador y se puede ganar. Elige Fácil, Medio o Difícil (cuántas veces puedes recorrer el mazo) o juega el reparto del día.",
       howTo: [
         "Quita dos cartas descubiertas que sumen 13. El as vale 1, la J 11 y la Q 12, así que las parejas son A+Q, 2+J, 3+10, 4+9, 5+8 y 6+7. El rey vale 13 solo: tócalo y desaparece.",
         "Una carta de la pirámide está descubierta cuando no tiene ninguna carta encima. Las cartas tapadas se ven más oscuras, así sabes de un vistazo cuáles se pueden jugar.",
@@ -1043,7 +1035,6 @@ const es: GuideSet = {
         "Cuidado con dos cartas de la misma pareja que se tapan entre sí, como un 4 sobre su único 9. Necesitarás los otros 4 y 9 para ellas, así que no los gastes en otra parte.",
         "En Medio y Difícil, usa la carta del montón cuando encaje: si ya no te quedan vueltas, no volverá.",
         "¿Atascado? Pulsa Enséñame: Hops le pide al solucionador una jugada que mantenga el reparto ganable, la ilumina y te dice por qué en una línea. Si ya no hay forma de ganar, te dice que deshagas algunas jugadas.",
-        "Activa el aspecto clásico para jugar en tapete verde con cartas blancas y las cartas rebotando cuando despejas la pirámide.",
       ],
       faq: [
         ["¿Cómo se juega al Solitario Pirámide?", "Quita parejas de cartas descubiertas que sumen 13 (as 1, J 11, Q 12); los reyes se van solos. Saca cartas del mazo cuando necesites nuevas parejas y despeja las 28 cartas de la pirámide para ganar."],
@@ -1072,7 +1063,6 @@ const es: GuideSet = {
         "No salgas con un 10 mientras el as de ese palo siga fuera: regalarías 21 puntos.",
         "Cuenta los triunfos: hay 8. Cuando hayan caído la J y el 9, tu as de triunfo manda.",
         "¿Aprendiendo? Pulsa Enséñame: Hops te dice si tomar o pasar, o ilumina la carta que conviene jugar, y te explica por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
-        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas.",
       ],
       faq: [
         ["¿Cómo se juega a la belote?", "La belote se juega entre cuatro, en dos parejas, con 32 cartas. Tras elegir el triunfo, se juegan 8 bazas siguiendo el palo y fallando cuando no se tiene. Las cartas suman 162 puntos por mano y el equipo que tomó debe hacer más que el otro. Gana la primera pareja que llega a 1000 puntos."],
@@ -1135,7 +1125,6 @@ const es: GuideSet = {
         "Fíjate en quién no puede subir: quien sigue con una carta baja ha mostrado que no tiene nada más alto en ese palo.",
         "¿Corto en un palo? Cuando se acabe tendrás que fallar, y tus triunfos pequeños harán bazas.",
         "¿Aprendiendo? Pulsa Enséñame: Hops sugiere la puja, el triunfo o la carta y explica por qué en una línea. Las partidas con ayuda son de práctica y no cuentan como victorias.",
-        "Activa el aspecto clásico para jugar en un tapete verde con cartas blancas.",
       ],
       faq: [
         ["¿Cómo se juega al Batak?", "Cuatro jugadores reciben 13 cartas y pujan cuántas bazas harán. Quien puja más alto elige el triunfo y sale. Hay que seguir el palo y superar la carta de la mesa si se puede, y fallar con triunfo si no tienes el palo. Quien ganó la subasta suma sus bazas si cumple y pierde la puja si no; los demás suman sus bazas."],
@@ -1242,7 +1231,7 @@ const es: GuideSet = {
     },
     golf: {
       intro:
-        "Juega al Solitario Golf gratis online: 35 cartas boca arriba forman siete columnas, y las despejas pasando cartas al montón una más alta o una más baja, sin importar el palo. Se juega a nueve hoyos como el golf de verdad: cada hoyo puntúa las cartas que dejas, así que menos es mejor. Todos los repartos están comprobados por un solucionador y se pueden despejar. Elige Fácil, Medio o Difícil, juega el hoyo del día o activa el aspecto clásico.",
+        "Juega al Solitario Golf gratis online: 35 cartas boca arriba forman siete columnas, y las despejas pasando cartas al montón una más alta o una más baja, sin importar el palo. Se juega a nueve hoyos como el golf de verdad: cada hoyo puntúa las cartas que dejas, así que menos es mejor. Todos los repartos están comprobados por un solucionador y se pueden despejar. Elige Fácil, Medio o Difícil o juega el hoyo del día.",
       howTo: [
         "La carta de abajo de cada columna está libre. Pásala al montón si es una más alta o una más baja que la carta de arriba: un 7 va sobre un 6 o un 8. El palo no importa.",
         "Toca una carta libre para moverla, o arrástrala al montón. En Fácil se iluminan las cartas que encajan.",
@@ -1258,7 +1247,6 @@ const es: GuideSet = {
         "Usa el mazo con cuidado: cuando vacíes las columnas, cada carta del mazo que no necesitaste te quita un golpe más.",
         "En Difícil, un rey en el montón corta tu racha: juega los reyes cuando no encaje nada más.",
         "¿Atascado? Pulsa Enséñame: Hops pide al solucionador la jugada que mantiene la mesa despejable, la resalta y te explica por qué en una frase.",
-        "Activa el aspecto clásico para tapete verde y cartas blancas, con la lluvia de cartas al despejar un hoyo.",
       ],
       faq: [
         ["¿Cómo se juega al Solitario Golf?", "Pasa la carta de abajo de cualquiera de las siete columnas al montón si es una más alta o una más baja que la carta de arriba, sea del palo que sea. Si nada encaja, saca una carta nueva del mazo. Despeja las 35 cartas para lograr la mejor puntuación del hoyo."],
@@ -1271,7 +1259,7 @@ const es: GuideSet = {
     },
     tripeaks: {
       intro:
-        "Juega al Solitario TriPeaks gratis online: 28 cartas forman tres picos que se solapan, y los despejas jugando cartas una más alta o una más baja que la del montón, sin importar el palo. Las rachas largas puntúan cada vez más y cada cima da una bonificación. Todos los repartos están comprobados por un solucionador y tienen solución. Elige Fácil, Medio o Difícil, juega el reparto del día o activa el aspecto clásico.",
+        "Juega al Solitario TriPeaks gratis online: 28 cartas forman tres picos que se solapan, y los despejas jugando cartas una más alta o una más baja que la del montón, sin importar el palo. Las rachas largas puntúan cada vez más y cada cima da una bonificación. Todos los repartos están comprobados por un solucionador y tienen solución. Elige Fácil, Medio o Difícil o juega el reparto del día.",
       howTo: [
         "La fila de abajo, de diez cartas, empieza boca arriba. Una carta se puede jugar cuando nada la tapa: tócala o arrástrala al montón.",
         "Tiene que ser una más alta o una más baja que la carta de arriba del montón: un 9 va sobre un 8 o un 10. El palo no importa. En Fácil y Medio el rey y el as son vecinos (Q–K–A–2); en Difícil no.",
@@ -1287,7 +1275,6 @@ const es: GuideSet = {
         "Trabaja los tres picos. Un pico que dejas de lado mantiene sus cartas tapadas hasta el final.",
         "Saca solo cuando no encaje nada útil: cada carta del mazo que no necesites vale puntos al ganar.",
         "¿Atascado? Pulsa Enséñame: Hops pide al solucionador una jugada que mantiene la partida ganable, la resalta y te explica por qué en una frase, sin desvelar ninguna carta tapada.",
-        "Activa el aspecto clásico para tapete verde y cartas blancas, con la lluvia de cartas al ganar.",
       ],
       faq: [
         ["¿Cómo se juega al Solitario TriPeaks?", "Juega al montón cualquier carta boca arriba que no esté tapada si es una más alta o una más baja que la de arriba, sea del palo que sea. Las cartas se dan la vuelta al quedar libres. Si nada encaja, saca una carta del mazo. Despeja los tres picos para ganar."],
@@ -1381,7 +1368,7 @@ const es: GuideSet = {
         "Piénsalo antes de emparejar la carta de Hops: puede responder con un trío por 6.",
         "Guarda una carta baja para el final de la cuenta: te puede dar el 31 o el punto del Go.",
         "¿Aprendiendo? Pulsa Enséñame: Hops elige las dos mejores cartas para la cuna, o la mejor carta para jugar, y te explica por qué. Las partidas con ayuda cuentan como práctica.",
-        "Activa Rápido para turnos y recuentos más ágiles, o el Aspecto clásico para un tapete verde y un tablero de madera.",
+        "Activa Rápido para turnos y recuentos más ágiles.",
       ],
       faq: [
         ["¿Cómo se juega al cribbage?", "Cada jugador recibe 6 cartas y echa 2 a la cuna de quien reparte; luego se descubre una carta de corte. Por turnos se juegan cartas sin pasar de 31, sumando puntos por quinces, parejas, escaleras y la última carta. Después se cuentan las dos manos y la cuna con la carta de corte. Los puntos se marcan en un tablero y gana quien llega antes a 121."],

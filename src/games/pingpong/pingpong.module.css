@@ -117,30 +117,3 @@
   white-space: nowrap;
 }
 
-/* ---------- Classic look: a black-and-white arcade screen ---------- */
-.field.classic {
-  border-radius: 4px;
-  background: #000;
-  box-shadow:
-    0 0 0 6px #222,
-    0 0 0 8px #4a4a4a,
-    0 10px 24px rgba(0, 0, 0, 0.5);
-}
-.classic .startHint,
-.classic .serveTip {
-  border: 2px solid #e8e8e8;
-  border-radius: 0;
-  background: #000;
-  color: #e8e8e8;
-  font:
-    700 14px ui-monospace,
-    "Courier New",
-    monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  animation: none;
-}
-.classic .serveTip {
-  font-size: 11px;
-  padding: 3px 8px;
-}

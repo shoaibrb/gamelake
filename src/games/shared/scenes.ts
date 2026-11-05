@@ -545,7 +545,7 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   minesweeper: {
-    c: ["#1f4038", "#142b25", "#0e201b"],
+    c: ["#14404f", "#0e2f3b", "#0a222c"],
     marks: [
       ["reeds", 0, 100, 200, 0],
       ["reeds", 100, 100, 170, 0, 0.045],

@@ -252,7 +252,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Comece no Fácil: o tabuleiro 5×5 tem nove quadrados a mais, então dá para treinar o canto e a corrente sem ser esmagado. Passe para o Médio quando chegar ao 2048 lá. Quando fizer 2048, você pode tocar em **Continuar** e seguir atrás do 4096 exatamente com o mesmo método. Prefere as peças bege do original? Ligue o **Visual clássico**.",
+          text: "Comece no Fácil: o tabuleiro 5×5 tem nove quadrados a mais, então dá para treinar o canto e a corrente sem ser esmagado. Passe para o Médio quando chegar ao 2048 lá. Quando fizer 2048, você pode tocar em **Continuar** e seguir atrás do 4096 exatamente com o mesmo método.",
         },
         {
           type: "p",

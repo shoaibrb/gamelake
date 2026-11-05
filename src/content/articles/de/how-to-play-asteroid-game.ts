@@ -227,33 +227,8 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Klassischer Look und Zeig's mir",
+      heading: "Zeig's mir",
       blocks: [
-        {
-          type: "p",
-          text: "Weltraumfelsen ist GameLakes eigene Version des Arcade-Klassikers Asteroids von 1979. Schalte unter dem Spiel den **Klassischen Look** ein, und der nächtliche See wird zu weiß leuchtenden Linien auf schwarzem Bildschirm, mit einer Punktzahl im Vektorstil in der Ecke, ganz wie auf einem alten Vektormonitor. Die Regeln ändern sich nicht.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "spacerocks",
-            classic: true,
-            window: [150, 150, 700, 500],
-            ship: { at: [500, 420], heading: -60, thrust: true },
-            rocks: [
-              { at: [300, 260], size: 3 },
-              { at: [700, 300], size: 2 },
-              { at: [640, 560], size: 1 },
-            ],
-            shots: [
-              [545, 340],
-              [575, 290],
-            ],
-            saucer: { at: [380, 560] },
-          },
-          alt: "Der Klassische Look: weiße Umriss-Felsen, ein dreieckiges Schiff mit kleiner Flamme, zwei quadratische Schüsse und eine Umriss-Untertasse auf schwarzem Hintergrund.",
-          caption: "Klassischer Look: dasselbe Spiel, gezeichnet aus leuchtenden Vektorlinien.",
-        },
         {
           type: "p",
           text: "Schalte **Zeig's mir** ein, dann wird das Spiel etwas langsamer und Hops hilft dir: Er kreist den Felsen ein, der dir gleich gefährlich wird, zeichnet eine gepunktete Linie zu der Stelle, an der dein Schuss ihn trifft, und sagt dir, wenn du zu schnell fliegst. Spiele mit Hilfe sind Training und zählen deshalb nicht als Rekord. Strategie über die Regeln hinaus findest du in [unseren Tipps für einen Highscore](/de/ratgeber/asteroid-spiel-tipps/).",

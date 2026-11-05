@@ -15,7 +15,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { useClassic } from "../shared/Classic";
 import { takeDailyLink, todayKey } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -138,7 +137,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [classic, toggleClassic] = useClassic("dinorun");
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -166,7 +164,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
     bits: [] as Bit[],
     shake: 0,
     squash: 0,
-    classic: false,
     reduced: false,
     best: 0,
     teach: false,
@@ -403,9 +400,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    g.current.classic = classic;
-  }, [classic]);
 
   /* ---------- game flow ---------- */
 
@@ -487,7 +481,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
     );
     if (newBest && prevBest > 0) {
       sfx.win();
-      if (!gg.classic && !gg.reduced) particles.current?.fireworks();
+      if (!gg.reduced) particles.current?.fireworks();
     }
     gg.tip = null;
     setTimeout(
@@ -526,72 +520,67 @@ export function DinoRun({ locale }: { locale: Locale }) {
   /** What happened in the last tick: sounds, dust, sparkles and Hops. */
   const react = (st: State) => {
     const gg = g.current;
-    const cl = gg.classic;
-    const lake = !cl;
     for (const ev of st.ev) {
       switch (ev.k) {
         case "jump":
-          if (ev.high) runSfx.high(cl);
+          if (ev.high) runSfx.high();
           else {
-            runSfx.jump(cl);
+            runSfx.jump();
             gg.squash = -1;
-            if (lake) gg.bits.push(...dustBits(DINO_X + 4, 4, gg.reduced));
+            gg.bits.push(...dustBits(DINO_X + 4, 4, gg.reduced));
           }
           break;
         case "land":
-          runSfx.land(cl, ev.drop);
+          runSfx.land(ev.drop);
           gg.squash = Math.min(1, ev.drop / 9);
-          if (lake) gg.bits.push(...dustBits(DINO_X + 4, 6, gg.reduced));
+          gg.bits.push(...dustBits(DINO_X + 4, 6, gg.reduced));
           break;
         case "duck":
-          runSfx.duck(cl);
+          runSfx.duck();
           break;
         case "berry":
-          runSfx.berry(cl, ev.n);
-          if (lake) {
-            gg.bits.push(
-              ...burstBits(
-                ev.x,
-                GROUND_Y - ev.y,
-                ["#5B6CFF", "#FF4F8B", "#FFE36B"],
-                gg.reduced,
-                8,
-              ),
-            );
-            gg.bits.push(
-              textBit(ev.x, GROUND_Y - ev.y - 14, "+10", "#FFE36B", 14),
-            );
-          }
+          runSfx.berry(ev.n);
+          gg.bits.push(
+            ...burstBits(
+              ev.x,
+              GROUND_Y - ev.y,
+              ["#5B6CFF", "#FF4F8B", "#FFE36B"],
+              gg.reduced,
+              8,
+            ),
+          );
+          gg.bits.push(
+            textBit(ev.x, GROUND_Y - ev.y - 14, "+10", "#FFE36B", 14),
+          );
           if (ev.n === 5 && !gg.teach) say("happy", pick(t.hop.berry));
           break;
         case "close":
           if (!gg.teach && Math.random() < 0.5) say("happy", pick(t.hop.close));
           break;
         case "milestone":
-          runSfx.milestone(cl);
+          runSfx.milestone();
           haptic(6);
           if (!gg.teach) say("happy", t.hop.milestone(ev.m));
-          if (lake && !gg.reduced) {
+          if (!gg.reduced) {
             const p = toStage(DINO_X + 60, 230);
             particles.current?.ripple(p.x, p.y, 60, "#C8F53B");
           }
           break;
         case "hit": {
           const over = ev.lives <= 0;
-          if (over) runSfx.crash(cl);
-          else runSfx.bump(cl);
+          if (over) runSfx.crash();
+          else runSfx.bump();
           haptic(over ? [50, 40, 90] : 30);
           gg.shake = over ? 14 : 8;
-          if (lake)
-            gg.bits.push(
-              ...burstBits(
-                ev.x,
-                GROUND_Y - ev.y,
-                ["#FFF8EA", "#FFC94D", "#FF8A57"],
-                gg.reduced,
-                over ? 16 : 10,
-              ),
-            );
+          gg.bits.push(
+            ...burstBits(
+              ev.x,
+              GROUND_Y - ev.y,
+              ["#FFF8EA", "#FFC94D", "#FF8A57"],
+              gg.reduced,
+              over ? 16 : 10,
+            ),
+          );
           if (!gg.reduced) {
             setShake(true);
             setTimeout(() => setShake(false), 380);
@@ -726,7 +715,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
         if (racing && (st.over || now - gg.raceAt > 1000)) flushRef.current();
         // running dust
         if (
-          !gg.classic &&
           st.ground &&
           !st.over &&
           Math.random() < 0.08 * (fdt / STEP_MS)
@@ -741,7 +729,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
       const ctx = cv.getContext("2d")!;
       drawFrame(ctx, {
         st,
-        look: gg.classic ? "classic" : "lake",
         now,
         px: wPx / VIEW_W,
         bits: gg.bits,
@@ -751,8 +738,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
         tip: gg.teach && gg.status !== "over" ? gg.tip : null,
         tags: t.tags,
         ghost: gg.ghost,
-        score: scoreOf(st),
-        best: Math.max(gg.best, gg.mode === "race" ? 0 : scoreOf(st)),
         crashed: st.over,
       });
     };
@@ -942,7 +927,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
     !race && (status === "ready" || status === "paused") && !end;
 
   const controls = (
-    <div className={`${s.bar} ${classic ? s.barClassic : ""}`}>
+    <div className={`${s.bar}`}>
       <span className={s.keys}>{touch ? t.hint : "Space / ↑ · ↓ · P"}</span>
       {!race && (
         <button
@@ -1007,7 +992,6 @@ export function DinoRun({ locale }: { locale: Locale }) {
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       lesson={teachOn && !race ? lesson : null}
       teach={!race ? { onClick: toggleTeach, on: teachOn } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#f7f7f7" }}
       overlay={
         race && !raceEnd ? (
           table.phase !== "live" ? (
@@ -1030,7 +1014,7 @@ export function DinoRun({ locale }: { locale: Locale }) {
       }
     >
       <div
-        className={`${s.field} ${classic ? s.classic : ""}`}
+        className={`${s.field}`}
         style={hideShore ? { filter: "blur(8px)" } : undefined}
         onPointerDown={onDown}
         onPointerMove={onMove}

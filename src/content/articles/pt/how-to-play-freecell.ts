@@ -184,7 +184,6 @@ const article: TranslatedArticle = {
             "**Toque para mover:** toque numa carta e ela vai para o melhor lugar: para casa, se der, depois para uma coluna, depois para uma coluna vazia e por último para uma célula livre. Você também pode arrastar as cartas.",
             "**Para casa sozinhas:** Ases e 2 sobem sozinhos, e o mesmo acontece com qualquer carta quando as duas cartas de cor oposta um valor abaixo já estão em casa, já que nada mais poderia precisar dela como apoio.",
             "**Desfazer e Me ensina:** desfaça até 60 jogadas, ou deixe o Hops destacar uma boa jogada e explicar por quê, como qual carta baixa ela desenterra.",
-            "**Visual clássico:** troque para uma mesa de feltro verde se preferir o estilo tradicional.",
           ],
         },
         {

@@ -234,77 +234,6 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* "Classic look": white cards, pips and court cards, lattice backs,   */
-/* thin outlined spots on green felt.                                  */
-/* ------------------------------------------------------------------ */
-.classic .card,
-.classic .slot {
-  border-radius: calc(var(--cw) * 0.07);
-}
-.classic .card {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-.classic .dragging {
-  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.4);
-}
-.classic .red,
-.classic .black {
-  background: #fff;
-  border: 1px solid #a5a5a5;
-}
-.classic .red::before,
-.classic .black::before {
-  display: none;
-}
-.cface {
-  position: absolute;
-  inset: 0;
-}
-.cface svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-/* back: our own blue diamond lattice inside a white border */
-.classic .back {
-  background: #fff;
-  border: 1px solid #a5a5a5;
-}
-.classic .backArt {
-  display: block;
-  position: absolute;
-  inset: max(1.5px, calc(var(--cw) * 0.05));
-  border-radius: calc(var(--cw) * 0.04);
-  border: 1px solid #0e2f6b;
-  background:
-    repeating-linear-gradient(45deg, transparent 0 calc(var(--cw) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--cw) * 0.075) calc(var(--cw) * 0.095)),
-    repeating-linear-gradient(-45deg, transparent 0 calc(var(--cw) * 0.075), rgba(255, 255, 255, 0.42) calc(var(--cw) * 0.075) calc(var(--cw) * 0.095)),
-    radial-gradient(circle at 50% 50%, #2f67c4 0%, #1d4ea1 60%, #163e85 100%);
-  box-shadow:
-    inset 0 0 0 calc(var(--cw) * 0.03) #1d4ea1,
-    inset 0 0 0 calc(var(--cw) * 0.045) rgba(255, 255, 255, 0.5);
-}
-.classic .slot {
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  background: rgba(0, 40, 14, 0.12);
-  color: rgba(255, 255, 255, 0.4);
-  font-family: Georgia, "Times New Roman", serif;
-}
-.classic .slot_foundation {
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.classic .hinted {
-  animation-name: hintedClassic;
-}
-@keyframes hintedClassic {
-  50% {
-    box-shadow:
-      0 0 0 3px #ffd84a,
-      0 0 16px rgba(255, 216, 74, 0.9);
-  }
-}
-
-/* ------------------------------------------------------------------ */
 /* Marks on single cards (Pyramid): picked, a partner, covered, paired. */
 /* ------------------------------------------------------------------ */
 .selected {
@@ -327,24 +256,7 @@
     0 0 0 3px #fff,
     0 0 22px rgba(200, 245, 59, 0.95);
 }
-.classic .selected {
-  box-shadow:
-    0 0 0 3px #ffd84a,
-    0 8px 14px rgba(0, 0, 0, 0.4);
-}
-.classic .glow {
-  box-shadow:
-    0 0 0 2px rgba(255, 216, 74, 0.8),
-    0 0 12px rgba(255, 216, 74, 0.6);
-}
-.classic .matched {
-  box-shadow:
-    0 0 0 3px #ffd84a,
-    0 0 18px rgba(255, 216, 74, 0.95);
-}
-.classic .dim {
-  filter: brightness(0.86);
-}
+
 @media (prefers-reduced-motion: reduce) {
   .selected,
   .matched {

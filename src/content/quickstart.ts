@@ -118,7 +118,7 @@ const QUICK: Record<string, Quick> = {
   minesweeper: {
     en: ["Tap a square to dig. Your first tap is always safe.", "A number counts the pufferfish touching that square.", "Long-press (or use Flag) to mark a pufferfish."],
     es: ["Toca una casilla para cavar. El primer toque es seguro.", "Cada número cuenta los peces globo que la tocan.", "Mantén pulsado (o usa Bandera) para marcar un pez globo."],
-    pt: ["Toque num quadrado para cavar. O primeiro toque é seguro.", "Cada número conta os baiacus que encostam nele.", "Segure o dedo (ou use Bandeira) para marcar um baiacu."],
+    pt: ["Toque numa casa para cavar. O primeiro toque é seguro.", "Cada número conta os baiacus que encostam nela.", "Segure o dedo (ou use Bandeira) para marcar um baiacu."],
     tr: ["Kazmak için bir kareye dokun. İlk dokunuş hep güvenlidir.", "Sayı, o kareye değen balon balıklarını gösterir.", "Balon balığını işaretlemek için basılı tut (ya da Bayrak)."],
     fr: ["Touchez une case pour creuser. Le premier coup est sans danger.", "Un chiffre compte les poissons-globes qui touchent la case.", "Appui long (ou mode Drapeau) pour marquer un poisson-globe."],
     de: ["Tippe auf ein Feld zum Graben. Der erste Tipp ist sicher.", "Eine Zahl zählt die Kugelfische rund um das Feld.", "Drück lange (oder nimm Flagge), um einen Kugelfisch zu markieren."],

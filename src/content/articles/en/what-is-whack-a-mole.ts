@@ -108,7 +108,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Easy has 6 holes and slow moles, Medium and Hard have 9. A Classic look switch turns the meadow into a red arcade cabinet with glowing digits, a nod to the machines that started it all. There's a **Daily** round that gives everyone the same moles, and a **Race** mode where two players get the same round at the same time and watch each other's score. For ways to score higher, read the [Whack-a-Mole tips](/guides/whack-a-mole-tips/), or just [play Whack-a-Mole](/games/whack-a-mole/) now.",
+          text: "Easy has 6 holes and slow moles, Medium and Hard have 9. There's a **Daily** round that gives everyone the same moles, and a **Race** mode where two players get the same round at the same time and watch each other's score. For ways to score higher, read the [Whack-a-Mole tips](/guides/whack-a-mole-tips/), or just [play Whack-a-Mole](/games/whack-a-mole/) now.",
         },
       ],
     },

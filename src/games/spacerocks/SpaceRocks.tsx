@@ -15,7 +15,6 @@ import type { Mood } from "../shared/Mascot";
 import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
-import { useClassic } from "../shared/Classic";
 import { takeDailyLink } from "../shared/dailies";
 import { useEmbed } from "../shared/EmbedContext";
 import {
@@ -115,7 +114,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   } | null>(null);
   const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const scheme: Scheme = chosen ?? (mode === "easy" ? "aim" : "pad");
-  const [classic, toggleClassic] = useClassic("spacerocks");
 
   const canvas = useRef<HTMLCanvasElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -136,7 +134,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
     shake: 0,
     recoil: 0,
     banner: null as { text: string; at: number } | null,
-    classic: false,
     reduced: false,
     best: 0,
     teach: false,
@@ -351,10 +348,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    g.current.classic = classic;
-  }, [classic]);
-
   /* ---------- game flow ---------- */
 
   const start = useCallback(() => {
@@ -429,7 +422,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
     );
     if (won) {
       sfx.win();
-      if (!gg.classic) particles.current?.fireworks();
+      particles.current?.fireworks();
     }
     gg.tip = null;
     setTimeout(
@@ -467,7 +460,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   /** What happened in the last tick: sounds, sparkles and Hops. */
   const react = (st: State) => {
     const gg = g.current;
-    const lake = !gg.classic;
     for (const ev of st.ev) {
       switch (ev.k) {
         case "rock": {
@@ -477,7 +469,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
             gg.shake = Math.max(gg.shake, 8);
             haptic(8);
           }
-          if (ev.pts >= 100 && lake)
+          if (ev.pts >= 100)
             gg.bits.push({
               x: ev.x,
               y: ev.y,
@@ -525,10 +517,8 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
             });
             if (!gg.teach) say("happy", pick(t.hop.saucerHit));
             haptic(12);
-            if (lake) {
-              const p = toStage(ev.x, ev.y);
-              particles.current?.ripple(p.x, p.y, 70, "#C8F53B");
-            }
+            const p = toStage(ev.x, ev.y);
+            particles.current?.ripple(p.x, p.y, 70, "#C8F53B");
           }
           break;
         case "die":
@@ -587,7 +577,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
       gg.cleared = st.cleared;
       sfx.cascade(16);
       if (!gg.teach) say("win", pick(t.hop.clear));
-      if (lake && !gg.reduced) particles.current?.fireworks();
+      if (!gg.reduced) particles.current?.fireworks();
     }
   };
   const reactRef = useRef(react);
@@ -725,7 +715,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
       const ctx = cv.getContext("2d")!;
       drawFrame(ctx, {
         st,
-        look: gg.classic ? "classic" : "lake",
         now,
         px: (W * dpr) / WORLD,
         bits: gg.bits,
@@ -733,7 +722,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
         recoil: gg.recoil,
         reduced: gg.reduced,
         tip: gg.teach && gg.status !== "over" ? gg.tip : null,
-        best: Math.max(gg.best, st.score),
         banner: gg.banner,
         aimAt:
           gg.aim && gg.status === "playing"
@@ -914,7 +902,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
     !race && (status === "ready" || status === "paused") && !end;
 
   const controls = (
-    <div className={`${s.bar} ${classic ? s.barClassic : ""}`}>
+    <div className={`${s.bar}`}>
       {touch ? (
         <div className={s.scheme} role="group" aria-label={t.controls}>
           <button
@@ -953,7 +941,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
   const touchPad =
     touch && status !== "over" ? (
       <div
-        className={`${s.overlay} ${classic ? s.barClassic : ""}`}
+        className={`${s.overlay}`}
         role="group"
         aria-label={t.controls}
       >
@@ -1051,7 +1039,6 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
       help={race ? t.race.help : touch ? t.helpTouch : t.help}
       lesson={teachOn && !race ? lesson : null}
       teach={!race ? { onClick: toggleTeach, on: teachOn } : null}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#05070d" }}
       overlay={
         race && !raceEnd ? (
           table.phase !== "live" ? (
@@ -1074,7 +1061,7 @@ export function SpaceRocks({ locale }: { locale: Locale }) {
       }
     >
       <div
-        className={`${s.field} ${classic ? s.classic : ""}`}
+        className={`${s.field}`}
         style={hideSky ? { filter: "blur(8px)" } : undefined}
         onPointerDown={onSkyDown}
         onPointerMove={onSkyMove}

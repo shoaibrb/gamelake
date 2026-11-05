@@ -179,7 +179,6 @@ const article: TranslatedArticle = {
             "**Apprends-moi** : Hops met en évidence les trois cartes qu'il passerait, ou la carte qu'il jouerait, et explique pourquoi en une phrase courte. Les parties avec aide sont de l'entraînement et ne comptent pas comme victoires.",
             "**Défi du jour** : tout le monde reçoit la même donne et les mêmes échanges chaque jour. Jouez une donne et essayez de battre le par, les points que prend Hops en jouant à votre place.",
             "**En ligne** : jouez avec un ami ou à une table de quatre maximum. Hops et ses amis occupent les places libres, et la table vérifie chaque carte : personne ne peut tricher.",
-            "**Look classique** : un tapis vert, des cartes blanches et une fenêtre de score grise, comme la Dame de pique des vieux ordinateurs.",
           ],
         },
         {

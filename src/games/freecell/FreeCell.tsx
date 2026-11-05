@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { useTableSize } from "../cards/useTableSize";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
+import { celebrate } from "../cards/Cascade";
 import { CardBoard, SuitIcon, type BoardPile } from "../cards/CardBoard";
 import { dailyNumber, hashSeed, todayKey } from "../minesweeper/engine";
 import {
@@ -139,9 +139,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
   const size = useTableSize(wrap, !!state);
   const stage = useRef<HTMLDivElement>(null);
   const particles = useRef<ParticlesHandle>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("freecell");
-  // where the foundations are, for the classic win cascade
-  const table = useRef<{ piles: BoardPile[]; cw: number; ch: number }>({ piles: [], cw: 0, ch: 0 });
   const day = useRef<string | null>(null);
 
   const say = useCallback((m: Mood, q: string) => {
@@ -162,7 +159,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
       setElapsed(0);
       setStatus("ready");
       setEnd(null);
-      cascade.current?.clear();
       setLesson(null);
       say(
         "idle",
@@ -171,7 +167,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
           : `${t.dealNo(sd)} · ${t.hop.start}`,
       );
     },
-    [c, t, say, cascade],
+    [c, t, say],
   );
 
   useEffect(() => {
@@ -244,12 +240,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
       setProfile({ ...p });
       say("win", "🎉");
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: () => ({
-          board: wrap.current?.querySelector<HTMLElement>('[role="group"]') ?? null,
-          ...table.current,
-        }),
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -277,7 +267,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
           }),
       });
     },
-    [elapsed, mode, profile, say, t, c, locale, begin, cascade, classicLive],
+    [elapsed, mode, profile, say, t, c, locale, begin],
   );
 
   const play = useCallback(
@@ -423,7 +413,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
   }, [state, geo]);
 
   useEffect(() => {
-    table.current = { piles, cw: geo.cw, ch: geo.ch };
   }, [piles, geo]);
 
   const canPick = useCallback(
@@ -485,7 +474,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
       profile={profile}
       onProfile={setProfile}
       stageRef={stage}
-      classic={{ on: classic, onToggle: toggleClassic }}
       progress={Math.round(
         (state.found.reduce((a, p) => a + p.length, 0) / 52) * 100,
       )}
@@ -509,7 +497,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
         </div>
       }
     >
-      {classic && <ClassicFelt />}
       <div ref={wrap} className={s.wrap}>
         {size.w > 0 && (
           <CardBoard
@@ -522,7 +509,7 @@ export function FreeCell({ locale }: { locale: Locale }) {
             onTap={onTap}
             onDrop={onDrop}
             hint={hintCards}
-            classic={classic}
+           
             ariaLabel="FreeCell"
           />
         )}
@@ -531,7 +518,6 @@ export function FreeCell({ locale }: { locale: Locale }) {
         </span>
       </div>
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Kolay'da 6 delik ve yavaş köstebekler var, Orta ve Zor'da 9 delik. Klasik görünüm düğmesi çayırı parlayan rakamlı kırmızı bir atari kabinine çevirir; her şeyi başlatan makinelere bir selam. Herkese aynı köstebekleri veren bir **Günlük** tur ve iki oyuncunun aynı turu aynı anda oynayıp birbirinin puanını izlediği bir **Yarış** modu da var. Daha yüksek puan için [köstebek oyunu taktiklerini](/tr/rehberler/kostebek-oyunu-taktikleri/) oku ya da hemen [Köstebek Vurma oyna](/tr/oyunlar/kostebek-oyunu/).",
+          text: "Kolay'da 6 delik ve yavaş köstebekler var, Orta ve Zor'da 9 delik. Herkese aynı köstebekleri veren bir **Günlük** tur ve iki oyuncunun aynı turu aynı anda oynayıp birbirinin puanını izlediği bir **Yarış** modu da var. Daha yüksek puan için [köstebek oyunu taktiklerini](/tr/rehberler/kostebek-oyunu-taktikleri/) oku ya da hemen [Köstebek Vurma oyna](/tr/oyunlar/kostebek-oyunu/).",
         },
       ],
     },

@@ -109,85 +109,11 @@
   }
 }
 
-/* ---------- Classic look: a dark 90s desktop table with an orange dot-matrix display ---------- */
-.field.classic {
-  width: min(100%, 440px, calc((100dvh - 290px) * 0.5556));
-  border-radius: 6px;
-  background: #0b0b12;
-  box-shadow:
-    0 0 0 3px #4a4f5c,
-    0 0 0 6px #17181d,
-    0 0 0 8px #6b7080,
-    0 12px 28px rgba(0, 0, 0, 0.6);
-}
-.dmd {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  height: 38px;
-  padding: 0 10px;
-  background: #140700;
-  color: #ff8a1c;
-  border-bottom: 3px solid #2a2d36;
-  text-shadow: 0 0 6px rgba(255, 138, 28, 0.7);
-  font:
-    700 13px/1 ui-monospace,
-    "Courier New",
-    monospace;
-  letter-spacing: 0.08em;
-  overflow: hidden;
-}
 /* the dots of the matrix */
-.dmd::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, transparent 0 0.9px, #140700 1.3px) 0 0 /
-    3px 3px;
-  opacity: 0.55;
-  pointer-events: none;
-}
-.dmdScore {
-  height: 20px;
-  filter: drop-shadow(0 0 4px rgba(255, 138, 28, 0.8));
-}
-.dmdSmall {
-  height: 11px;
-  vertical-align: -1px;
-}
-.dmdBall {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 52px;
-  font-size: 11px;
-}
-.dmdBall:last-child {
-  justify-content: flex-end;
-}
-.dmdMsg {
-  font-size: 17px;
-  font-weight: 800;
-  white-space: nowrap;
-  animation: blink 0.35s steps(2) 3;
-}
+
 @keyframes blink {
   50% {
     opacity: 0.25;
   }
 }
-.classic .startHint,
-.classic .launchHint {
-  border-radius: 2px;
-  background: #140700;
-  color: #ff8a1c;
-  font-family: ui-monospace, "Courier New", monospace;
-  box-shadow: 0 0 0 2px #ff8a1c;
-}
-@media (max-width: 640px) {
-  .field.classic {
-    width: min(100% - 12px, calc((100dvh - 330px) * 0.5556));
-  }
-}
+

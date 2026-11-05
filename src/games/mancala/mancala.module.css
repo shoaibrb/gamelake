@@ -1,5 +1,4 @@
-/* A carved driftwood board floating on the lake: water-filled bowls holding pearls.
-   Classic look: a dark walnut board with glass stones on a green cloth. */
+/* A carved driftwood board floating on the lake: water-filled bowls holding pearls. */
 .wrap {
   position: relative;
   z-index: 1;
@@ -347,80 +346,6 @@
   .lily {
     width: 9%;
   }
-}
-
-/* ---- Classic look: walnut board, glass stones ---- */
-.classic .board {
-  --wood: #6e3f1f;
-  --wood-d: #4a2611;
-  --wood-l: #8b552c;
-  --rim: #2e1708;
-  --grain: rgba(25, 10, 2, 0.28);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 210, 160, 0.3),
-    inset 0 -5px 0 rgba(20, 8, 0, 0.45),
-    0 0 0 2px #241005,
-    0 10px 0 2px #1a0b03,
-    0 18px 28px rgba(0, 0, 0, 0.5);
-}
-.classic .bowl {
-  background:
-    radial-gradient(
-      70% 55% at 40% 30%,
-      rgba(255, 220, 180, 0.12),
-      transparent 60%
-    ),
-    radial-gradient(90% 90% at 50% 45%, #5a3017, #2b1306);
-  box-shadow:
-    inset 0 6px 9px rgba(0, 0, 0, 0.7),
-    0 1px 0 rgba(255, 210, 160, 0.35);
-}
-.classic .legal {
-  box-shadow:
-    inset 0 6px 9px rgba(0, 0, 0, 0.7),
-    0 0 0 3px rgba(255, 226, 140, 0.9);
-}
-.classic .storeOn {
-  box-shadow:
-    inset 0 6px 9px rgba(0, 0, 0, 0.7),
-    0 0 0 2px rgba(255, 226, 140, 0.6);
-}
-.classic .stone {
-  background:
-    radial-gradient(
-      circle at 32% 28%,
-      rgba(255, 255, 255, 0.95) 0 10%,
-      transparent 26%
-    ),
-    radial-gradient(
-      circle at 62% 72%,
-      color-mix(in srgb, var(--c) 40%, #fff) 0 12%,
-      transparent 34%
-    ),
-    radial-gradient(
-      circle at 50% 50%,
-      color-mix(in srgb, var(--c) 82%, transparent) 0 62%,
-      color-mix(in srgb, var(--c) 60%, #000) 100%
-    );
-  border-radius: 46% 54% 50% 50%;
-  box-shadow:
-    0 1.5px 2px rgba(0, 0, 0, 0.6),
-    inset 0 0 2px rgba(255, 255, 255, 0.35);
-}
-.classic .count {
-  background: #f4e6c8;
-  color: #2b1306;
-  box-shadow:
-    0 0 0 2px #2e1708,
-    0 2px 0 2px #1a0b03;
-}
-.classic .hand {
-  background: #f4e6c8;
-  color: #2b1306;
-}
-.classic .carving {
-  color: rgba(255, 210, 160, 0.18);
 }
 
 @media (prefers-reduced-motion: reduce) {

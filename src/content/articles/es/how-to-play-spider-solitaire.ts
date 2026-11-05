@@ -202,7 +202,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "En GameLake, toca una carta para mandarla al mejor sitio (primero a una carta del mismo palo) o arrástrala. Con **Enséñame**, Hops marca un buen movimiento y te dice por qué, por ejemplo porque destapa una carta oculta o vacía una columna. También puedes activar el Aspecto clásico para jugar sobre un tapete verde. Cuando conozcas las reglas, lee [estrategia para el Solitario Spider](/es/guias/estrategia-solitario-spider/) para ganar más partidas.",
+          text: "En GameLake, toca una carta para mandarla al mejor sitio (primero a una carta del mismo palo) o arrástrala. Con **Enséñame**, Hops marca un buen movimiento y te dice por qué, por ejemplo porque destapa una carta oculta o vacía una columna. Cuando conozcas las reglas, lee [estrategia para el Solitario Spider](/es/guias/estrategia-solitario-spider/) para ganar más partidas.",
         },
       ],
     },

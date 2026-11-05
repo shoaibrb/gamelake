@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Colocar bandeira** marca um quadrado que você tem certeza de que é mina. No computador, normalmente é com o botão direito do mouse; no GameLake você também pode segurar o dedo numa vitória-régia ou mudar o botão de modo para Bandeira. As bandeiras são opcionais (você vence abrindo todos os quadrados seguros, não marcando todas as minas), mas elas tornam possível o próximo passo.",
+          text: "**Colocar bandeira** marca um quadrado que você tem certeza de que é mina. No computador, normalmente é com o botão direito do mouse; no GameLake você também pode segurar o dedo num quadrado ou mudar o botão de modo para Bandeira. As bandeiras são opcionais (você vence abrindo todos os quadrados seguros, não marcando todas as minas), mas elas tornam possível o próximo passo.",
         },
         {
           type: "p",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Como colocar bandeira no Campo Minado?",
-      "No computador, clique com o botão direito num quadrado. No GameLake você também pode segurar o dedo numa vitória-régia, ou mudar o botão de modo para Bandeira e tocar.",
+      "No computador, clique com o botão direito num quadrado. No GameLake você também pode segurar o dedo num quadrado, ou mudar o botão de modo para Bandeira e tocar.",
     ],
     [
       "O que significa 1-2-1 no Campo Minado?",

@@ -17,8 +17,7 @@ import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
 import { useTableSize } from "../cards/useTableSize";
 import { useSponsorBack } from "../shared/SponsorContext";
-import { Cascade, ClassicFelt, celebrate, useClassicCards } from "../cards/Cascade";
-import type { BoardPile } from "../cards/CardBoard";
+import { celebrate } from "../cards/Cascade";
 import { cardName } from "../cards/CardBoard";
 import { CardFace } from "../hearts/CardFace";
 import cs from "../cards/cards.module.css";
@@ -208,7 +207,6 @@ export function Cribbage({ locale }: { locale: Locale }) {
   const particles = useRef<ParticlesHandle>(null);
   const stage = useRef<HTMLDivElement>(null);
   const board = useRef<HTMLDivElement>(null);
-  const { classic, toggle: toggleClassic, cascade, live: classicLive } = useClassicCards("cribbage");
 
   const gameRef = useRef<Game | null>(null);
   const profileRef = useRef<Profile | null>(null);
@@ -608,7 +606,6 @@ export function Cribbage({ locale }: { locale: Locale }) {
     setHint(null);
     setSel([]);
     practice.current = false;
-    cascade.current?.clear();
     setTally(readTally(`cribbage-${m}`));
     localId.current++;
     // a fresh game starts on a clean table, then its first events play out
@@ -678,9 +675,6 @@ export function Cribbage({ locale }: { locale: Locale }) {
     if (youWon) {
       say("lost", pickOne(vs.hop.lost));
       celebrate({
-        classic: classicLive.current,
-        cascade: cascade.current,
-        table: winTable,
         cheer: () => {
           sfx.win();
           haptic([20, 40, 20, 40, 60]);
@@ -695,19 +689,6 @@ export function Cribbage({ locale }: { locale: Locale }) {
     }
   }
 
-  /** The classic win: every card, a pile per suit along the middle, bounces off the table. */
-  const winTable = () => {
-    const g = geoRef.current;
-    const m = midXY(g);
-    const piles: BoardPile[] = [0, 1, 2, 3].map((k) => ({
-      key: `found${k}`,
-      x: m.pileL + k * (g.tw + 6),
-      y: m.y,
-      cards: Array.from({ length: 13 }, (_, r) => ({ id: k * 13 + r, up: true })),
-      slot: "none" as const,
-    }));
-    return { board: board.current, piles, cw: g.tw, ch: g.th };
-  };
 
   /* ---------------------------------------------------------------- */
   /* Taps                                                               */
@@ -1047,15 +1028,13 @@ export function Cribbage({ locale }: { locale: Locale }) {
       help={t.help}
       lesson={lesson}
       teach={online ? null : { onClick: teachNow, disabled: !(canThrow || myTurn) }}
-      classic={{ on: classic, onToggle: toggleClassic, bg: "#0b7a3b" }}
       below={online ? <OnlineBar table={table} locale={locale} colors={me === 0 ? [ME_COLOR, oppColor] : [oppColor, ME_COLOR]} /> : undefined}
       overlay={online ? end ? null : <OnlineOverlay table={table} locale={locale} game="cribbage" /> : null}
     >
-      {classic && <ClassicFelt />}
       <div className={s.wrap}>
         <div
           ref={board}
-          className={`${s.table} ${classic ? `${cs.classic} ${s.classic}` : ""}`}
+          className={s.table}
           style={{ width: geo.W, height: geo.H } as CSSProperties}
           role="group"
           aria-label={t.help}
@@ -1068,7 +1047,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
               height={geo.boardH}
               top={{ pegs: disp.pegs[opp], color: oppColor, label: t.pegsAt(oppName, disp.scores[opp]) }}
               bottom={{ pegs: disp.pegs[me], color: ME_COLOR, label: t.pegsAt(t.you, disp.scores[me]) }}
-              classic={classic}
+             
               locale={locale}
               label={t.board}
             />
@@ -1118,7 +1097,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
               aria-label={p.c !== null ? cardName(p.c) : undefined}
               aria-hidden={p.c === null ? true : undefined}
             >
-              {p.c !== null ? <CardFace c={p.c} classic={classic} compact={p.w < 46} /> : renderBack()}
+              {p.c !== null ? <CardFace c={p.c} compact={p.w < 46} /> : renderBack()}
             </div>
           ))}
 
@@ -1175,7 +1154,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
                 aria-pressed={discarding ? picked : undefined}
                 aria-disabled={myTurn && !ok ? true : undefined}
               >
-                <CardFace c={card} classic={classic} compact={geo.cw < 46} />
+                <CardFace c={card} compact={geo.cw < 46} />
               </button>
             );
           })}
@@ -1183,7 +1162,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
           {/* the show: each hand counted out loud, with the cards that score lit up */}
           {sc && (
             <div
-              className={`${s.show} ${classic ? s.showClassic : ""}`}
+              className={`${s.show}`}
               style={{ top: geo.topY, height: geo.H - geo.topY }}
               role="dialog"
               aria-label={t.showOf(oppName, sc.p === me, sc.crib)}
@@ -1222,7 +1201,7 @@ export function Cribbage({ locale }: { locale: Locale }) {
                     style={{ width: geo.tw, height: geo.th, "--cw": `${geo.tw}px`, "--ch": `${geo.th}px`, animationDelay: `${i * 60}ms` } as CSSProperties}
                   >
                     <span className={`${cs.card} ${isRed(cc) ? cs.red : cs.black} ${lit.has(cc) ? s.lit : ""}`} aria-label={cardName(cc)}>
-                      <CardFace c={cc} classic={classic} compact={geo.tw < 46} />
+                      <CardFace c={cc} compact={geo.tw < 46} />
                     </span>
                   </span>
                 ))}
@@ -1287,7 +1266,6 @@ export function Cribbage({ locale }: { locale: Locale }) {
       </div>
       {online && <EmoteBubble key={emote?.key} text={emote?.text ?? null} mine={!!emote?.mine} />}
       <Particles ref={particles} />
-      <Cascade ref={cascade} />
     </GameShell>
   );
 }

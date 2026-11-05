@@ -136,20 +136,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Want a retro challenge? Switch on the **Classic look** for a black-and-white arcade screen with square paddles and big pixel numbers; the physics stay the same. And when you're ready, take your angles online and play a friend in real time. For the rules and scoring, see [how to play ping pong](/guides/how-to-play-ping-pong/).",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "The same table in black and white: white rectangular paddles, a dashed net and a dotted line from the left edge of the bottom paddle bouncing off the left wall.",
-          caption: "The Classic look: same game, retro arcade screen.",
+          text: "When you're ready, take your angles online and play a friend in real time. For the rules and scoring, see [how to play ping pong](/guides/how-to-play-ping-pong/).",
         },
       ],
     },

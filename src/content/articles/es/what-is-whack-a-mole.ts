@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Fácil tiene 6 agujeros y topos lentos; Medio y Difícil tienen 9. El interruptor de **Aspecto clásico** convierte el prado en una máquina recreativa roja con números luminosos, un guiño a las máquinas con las que empezó todo. Hay una ronda **Diaria** que da a todo el mundo los mismos topos y un modo **Carrera** en el que dos jugadores juegan la misma ronda a la vez y ven la puntuación del otro. Para hacer más puntos, lee los [trucos de whack a mole](/es/guias/trucos-whack-a-mole/), o directamente [juega a Golpea al topo](/es/juegos/whack-a-mole/) ahora.",
+          text: "Fácil tiene 6 agujeros y topos lentos; Medio y Difícil tienen 9. Hay una ronda **Diaria** que da a todo el mundo los mismos topos y un modo **Carrera** en el que dos jugadores juegan la misma ronda a la vez y ven la puntuación del otro. Para hacer más puntos, lee los [trucos de whack a mole](/es/guias/trucos-whack-a-mole/), o directamente [juega a Golpea al topo](/es/juegos/whack-a-mole/) ahora.",
         },
       ],
     },

@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Modos, Me ensina e o Visual clássico",
+      heading: "Modos e Me ensina",
       blocks: [
         {
           type: "ul",
@@ -207,7 +207,6 @@ const article: TranslatedArticle = {
             "O **Diário** é o mesmo percurso para todos os jogadores naquele dia, então dá para comparar distâncias com os amigos.",
             "A **Corrida** coloca você no mesmo percurso que outro jogador ao mesmo tempo. O dino fantasma dele corre ao seu lado, e vence quem for mais longe.",
             'No **Me ensina**, o Hops marca o próximo obstáculo e avisa "pule" ou "abaixe" na hora certa, com o motivo. Corridas com ajuda não contam como recorde.',
-            "O **Visual clássico** muda para pixels cinza no fundo branco, como o jogo sem internet dos navegadores, com as cores se invertendo à noite.",
           ],
         },
         {

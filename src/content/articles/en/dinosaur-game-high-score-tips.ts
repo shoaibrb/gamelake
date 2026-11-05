@@ -129,7 +129,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every 700 metres the shore turns to night for a while. Nothing about the obstacles changes, but the new colours are a classic moment to lose focus, especially in the Classic look where black and white swap places. Expect it, and keep your eyes on the right edge.",
+          text: "Every 700 metres the shore turns to night for a while. Nothing about the obstacles changes, but the new colours are a classic moment to lose focus. Expect it, and keep your eyes on the right edge.",
         },
         {
           type: "p",

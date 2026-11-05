@@ -137,20 +137,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Retro bir meydan okuma mı istiyorsun? Kare raketleri ve büyük piksel rakamlarıyla siyah beyaz bir oyun salonu ekranı için **Klasik görünüm**'ü aç; fizik aynı kalır. Hazır olunca da açılarını online'a taşı ve bir arkadaşınla gerçek zamanlı oyna. Kurallar ve puanlama için [masa tenisi kuralları](/tr/rehberler/masa-tenisi-kurallari/) yazısına bak.",
-        },
-        {
-          type: "diagram",
-          diagram: {
-            kind: "pingpong",
-            you: 200,
-            hop: 230,
-            shot: { u: -0.7 },
-            classic: true,
-            maxWidth: 300,
-          },
-          alt: "Aynı masa siyah beyaz: beyaz dikdörtgen raketler, kesikli bir file ve alttaki raketin sol kenarından çıkıp sol duvardan seken noktalı bir çizgi.",
-          caption: "Klasik görünüm: aynı oyun, retro oyun salonu ekranı.",
+          text: "Hazır olunca açılarını online'a taşı ve bir arkadaşınla gerçek zamanlı oyna. Kurallar ve puanlama için [masa tenisi kuralları](/tr/rehberler/masa-tenisi-kurallari/) yazısına bak.",
         },
       ],
     },

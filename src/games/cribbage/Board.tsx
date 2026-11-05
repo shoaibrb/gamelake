@@ -19,7 +19,6 @@ export const CribBoard = memo(function CribBoard({
   height: H,
   top,
   bottom,
-  classic,
   locale,
   label,
 }: {
@@ -29,7 +28,6 @@ export const CribBoard = memo(function CribBoard({
   top: Track;
   /** The lane drawn on the lower side (you). */
   bottom: Track;
-  classic: boolean;
   locale: Locale;
   label: string;
 }) {
@@ -42,13 +40,13 @@ export const CribBoard = memo(function CribBoard({
   for (const [, lane] of tracks) for (let n = 1; n <= 120; n++) holes.push(g.hole(n, lane));
   const ends = [g.xOf(0) - g.step * 0.9, g.xOf(39) + g.step * 0.9];
   return (
-    <div className={`${s.board} ${classic ? s.boardClassic : ""}`} style={{ width: W, height: H }} role="img" aria-label={`${label}. ${top.label}. ${bottom.label}.`}>
+    <div className={`${s.board}`} style={{ width: W, height: H }} role="img" aria-label={`${label}. ${top.label}. ${bottom.label}.`}>
       <SponsorBoardMark locale={locale} size={0.5} opacity={0.16} />
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" className={s.boardSvg}>
         <defs>
           <linearGradient id="cb-street" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={classic ? "#a8743f" : "rgba(143,232,255,.16)"} />
-            <stop offset="1" stopColor={classic ? "#8a5a2b" : "rgba(31,209,193,.08)"} />
+            <stop offset="0" stopColor={"rgba(143,232,255,.16)"} />
+            <stop offset="1" stopColor={"rgba(31,209,193,.08)"} />
           </linearGradient>
         </defs>
         {/* the turns between streets: right side after 40, left side after 80 */}
@@ -74,7 +72,7 @@ export const CribBoard = memo(function CribBoard({
               className={s.street}
             />
             {tracks.map(([t, lane], i) => (
-              <line key={i} x1={ends[0] + g.step * 0.4} x2={ends[1] - g.step * 0.4} y1={cy + lane} y2={cy + lane} stroke={t.color} strokeOpacity={classic ? 0.35 : 0.22} strokeWidth={g.hr * 2.6} strokeLinecap="round" />
+              <line key={i} x1={ends[0] + g.step * 0.4} x2={ends[1] - g.step * 0.4} y1={cy + lane} y2={cy + lane} stroke={t.color} strokeOpacity={0.22} strokeWidth={g.hr * 2.6} strokeLinecap="round" />
             ))}
           </g>
         ))}

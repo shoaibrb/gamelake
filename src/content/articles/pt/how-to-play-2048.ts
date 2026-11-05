@@ -187,7 +187,6 @@ const article: TranslatedArticle = {
             "**Controles:** deslize o dedo no celular ou tablet; no computador use as setas ou W, A, S, D.",
             "**Diário:** todo mundo recebe as mesmas peças novas nos mesmos lugares, então a pontuação do dia é uma disputa justa. Ele muda à meia-noite.",
             "**Continuar:** depois de fazer 2048, siga atrás do 4096 ou comece uma partida nova.",
-            "**Visual clássico:** troca para as peças bege do jogo original da web.",
           ],
         },
       ],

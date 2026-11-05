@@ -55,19 +55,13 @@ function Paddle({
   side,
   color,
   w,
-  classic,
 }: {
   x: number;
   side: 0 | 1;
   color: string;
   w: number;
-  classic?: boolean;
 }) {
   const y = padY(side);
-  if (classic)
-    return (
-      <rect x={x - w / 2} y={y - PT / 2} width={w} height={PT} fill="#e8e8e8" />
-    );
   return (
     <g>
       <rect
@@ -108,7 +102,6 @@ function Paddle({
 }
 
 export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
-  const cls = !!d.classic;
   const w = TUNE.medium.padW[0];
   const you = d.you ?? W / 2;
   const hop = d.hop ?? W / 2;
@@ -117,7 +110,7 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
   const t = d.shot
     ? trace(you, d.shot.u, d.shot.swipe ?? 0, d.shot.rally ?? 1)
     : null;
-  const line = cls ? "#e8e8e8" : "rgba(255,255,255,0.85)";
+  const line = "rgba(255,255,255,0.85)";
   return (
     <Svg
       alt={alt}
@@ -130,9 +123,9 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
         width={W + 32}
         height={bottom - top}
         rx={12}
-        fill={cls ? "#000" : "#3BBBCB"}
+        fill={"#3BBBCB"}
       />
-      {!cls && (
+      {(
         <g>
           <rect
             x={-4}
@@ -164,15 +157,6 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
           <rect x={-8} y={H / 2 - 3} width={W + 16} height={5} fill="#FFF8EA" />
         </g>
       )}
-      {cls && (
-        <g fill="#e8e8e8">
-          <rect x={-6} y={top} width={4} height={bottom - top} />
-          <rect x={W + 2} y={top} width={4} height={bottom - top} />
-          {Array.from({ length: 19 }, (_, i) => (
-            <rect key={i} x={2 + i * 16} y={H / 2 - 2} width={8} height={4} />
-          ))}
-        </g>
-      )}
       {d.zones &&
         [-1, -0.5, 0, 0.5, 1].map((u) => {
           const x = you + u * (w / 2 + R);
@@ -197,7 +181,7 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
               .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
               .join(" ")}
             fill="none"
-            stroke={cls ? "#e8e8e8" : "#FFF8EA"}
+            stroke={"#FFF8EA"}
             strokeWidth={3}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -212,7 +196,7 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
               cy={t.end.y}
               r={R * 2.2}
               fill="none"
-              stroke={cls ? "#e8e8e8" : LIME}
+              stroke={LIME}
               strokeWidth={2.5}
             />
           )}
@@ -224,7 +208,7 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
           y={padY(0) - PT / 2}
           width={w}
           height={PT}
-          rx={cls ? 0 : PT / 2}
+          rx={PT / 2}
           fill="none"
           stroke={LIME}
           strokeWidth={2}
@@ -237,20 +221,11 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
           side={1}
           color={ORANGE}
           w={TUNE.medium.padW[1]}
-          classic={cls}
         />
       )}
-      <Paddle x={you} side={0} color={LIME} w={w} classic={cls} />
+      <Paddle x={you} side={0} color={LIME} w={w} />
       {d.ball &&
-        (cls ? (
-          <rect
-            x={d.ball[0] - R}
-            y={d.ball[1] - R}
-            width={2 * R}
-            height={2 * R}
-            fill="#fff"
-          />
-        ) : (
+        (
           <g>
             <ellipse
               cx={d.ball[0] + 2}
@@ -268,7 +243,7 @@ export function PingPong({ d, alt }: { d: PingPongDiagram; alt: string }) {
               strokeWidth={0.8}
             />
           </g>
-        ))}
+        )}
       {d.shot && (
         // where it left your paddle
         <circle

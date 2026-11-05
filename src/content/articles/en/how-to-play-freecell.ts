@@ -183,7 +183,6 @@ const article: Article = {
             "**Tap to move:** tap a card and it goes to the best place: home if it can, then onto a column, then an empty column, then a free cell. You can also drag cards.",
             "**Auto home:** Aces and 2s fly up on their own, and so does any card once both opposite-colour cards one rank lower are home, since nothing could ever need it as a resting place.",
             "**Undo and Teach me:** undo up to 60 moves, or let Hops highlight a good move and explain why, such as which low card it digs out.",
-            "**Classic look:** switch to a green felt table if you prefer the traditional style.",
           ],
         },
         {

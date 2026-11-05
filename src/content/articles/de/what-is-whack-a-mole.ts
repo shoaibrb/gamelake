@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Leicht hat 6 Löcher und langsame Maulwürfe, Mittel und Schwer haben 9. Der Schalter Klassischer Look verwandelt die Wiese in einen roten Arcade-Automaten mit leuchtenden Ziffern, eine Verbeugung vor den Automaten, mit denen alles anfing. Im Modus **Täglich** bekommen alle dieselben Maulwürfe, und im Modus **Wettlauf** spielen zwei gleichzeitig dieselbe Runde und sehen die Punkte des anderen. Wie du mehr Punkte holst, steht in den [Tipps zu Hau den Maulwurf](/de/ratgeber/hau-den-maulwurf-tipps/), oder du [spielst Hau den Maulwurf](/de/spiele/hau-den-maulwurf/) einfach gleich.",
+          text: "Leicht hat 6 Löcher und langsame Maulwürfe, Mittel und Schwer haben 9. Im Modus **Täglich** bekommen alle dieselben Maulwürfe, und im Modus **Wettlauf** spielen zwei gleichzeitig dieselbe Runde und sehen die Punkte des anderen. Wie du mehr Punkte holst, steht in den [Tipps zu Hau den Maulwurf](/de/ratgeber/hau-den-maulwurf-tipps/), oder du [spielst Hau den Maulwurf](/de/spiele/hau-den-maulwurf/) einfach gleich.",
         },
       ],
     },

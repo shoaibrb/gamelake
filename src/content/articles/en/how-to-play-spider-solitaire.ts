@@ -201,7 +201,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "On GameLake, tap a card to send it to the best spot (a same-suit card first), or drag it. **Teach me** has Hops highlight a good move and say why, for example that it turns over a hidden card or empties a column. You can also switch on the Classic look for a green felt table. Once you know the rules, read [Spider Solitaire strategy](/guides/spider-solitaire-strategy/) to win more games.",
+          text: "On GameLake, tap a card to send it to the best spot (a same-suit card first), or drag it. **Teach me** has Hops highlight a good move and say why, for example that it turns over a hidden card or empties a column. Once you know the rules, read [Spider Solitaire strategy](/guides/spider-solitaire-strategy/) to win more games.",
         },
       ],
     },

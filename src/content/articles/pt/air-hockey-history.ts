@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "O [Air Hockey do GameLake](/pt/jogos/air-hockey/) mantém as regras clássicas (quem fizer 7 primeiro vence, cada um na sua metade, saque para quem sofreu o gol) numa mesa de lago, com uma vitória-régia como rebatedor e uma pérola como disco. Você pode jogar contra o Hops em três níveis ou contra um amigo no mesmo aparelho, ligar o **Visual clássico** para uma mesa de fliperama branca com furinhos de ar e placar de LED, ou ativar o **Me ensina** para o Hops mostrar onde ficar e qual chute dar.",
+          text: "O [Air Hockey do GameLake](/pt/jogos/air-hockey/) mantém as regras clássicas (quem fizer 7 primeiro vence, cada um na sua metade, saque para quem sofreu o gol) numa mesa de lago, com uma vitória-régia como rebatedor e uma pérola como disco. Você pode jogar contra o Hops em três níveis ou contra um amigo no mesmo aparelho, ou ativar o **Me ensina** para o Hops mostrar onde ficar e qual chute dar.",
         },
       ],
     },

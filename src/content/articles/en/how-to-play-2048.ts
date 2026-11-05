@@ -186,7 +186,6 @@ const article: Article = {
             "**Controls:** swipe on a phone or tablet; on a computer use the arrow keys or W, A, S, D.",
             "**Daily:** everyone gets the same new tiles in the same places, so daily scores are a fair race. It changes at midnight.",
             "**Keep going:** after you make 2048, carry on for 4096 or start a new game.",
-            "**Classic look:** switches to the beige tiles of the original web game.",
           ],
         },
       ],
