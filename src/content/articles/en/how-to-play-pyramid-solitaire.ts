@@ -133,7 +133,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Ready for tactics? Our [Pyramid Solitaire strategy guide](/guides/pyramid-solitaire-strategy/) covers which pair to take first and how to avoid locking yourself out. Or [play Pyramid Solitaire](/games/pyramid/) now and press **Teach me** whenever you're stuck.",
+          text: "Ready for tactics? Our [Pyramid Solitaire strategy guide](/guides/pyramid-solitaire-strategy/) covers which pair to take first and how to avoid locking yourself out. Or [play Pyramid Solitaire](/games/pyramid-solitaire/) now and press **Teach me** whenever you're stuck.",
         },
       ],
     },

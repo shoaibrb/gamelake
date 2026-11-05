@@ -77,7 +77,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "A theme is the most powerful hint you'll get. If the theme is **Fruit**, list a few fruits in your head and check them against the letters: LEMON, MELON, MANGO… Most puzzles, including [Word Scramble on GameLake](/games/scramble/), give you a theme for exactly this reason.",
+          text: "A theme is the most powerful hint you'll get. If the theme is **Fruit**, list a few fruits in your head and check them against the letters: LEMON, MELON, MANGO… Most puzzles, including [Word Scramble on GameLake](/games/word-scramble/), give you a theme for exactly this reason.",
         },
         {
           type: "diagram",
@@ -119,7 +119,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Unscrambling gets faster with practice, because you start recognising letter patterns without thinking. A daily puzzle is the easiest habit: GameLake's [Daily Word Scramble](/games/scramble/) has a new theme for everyone each day. For seasonal practice, try our [Christmas](/guides/christmas-word-scramble/), [Thanksgiving](/guides/thanksgiving-word-scramble/) and [Halloween](/guides/halloween-word-scramble/) word scrambles, with answers.",
+          text: "Unscrambling gets faster with practice, because you start recognising letter patterns without thinking. A daily puzzle is the easiest habit: GameLake's [Daily Word Scramble](/games/word-scramble/) has a new theme for everyone each day. For seasonal practice, try our [Christmas](/guides/christmas-word-scramble/), [Thanksgiving](/guides/thanksgiving-word-scramble/) and [Halloween](/guides/halloween-word-scramble/) word scrambles, with answers.",
         },
       ],
     },

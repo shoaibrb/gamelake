@@ -24,7 +24,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Each puzzle starts with sixteen words in a 4 × 4 grid, in a random order. Hidden among them are exactly **four groups of four**. A group can be a plain category (fruit), a description (things with shells), a word that fits a blank (___FISH) or wordplay (words hiding an animal). The puzzle was made popular by the New York Times' Connections; [Word Groups](/games/groups/) on GameLake is our own version, with boards written in six languages.",
+          text: "Each puzzle starts with sixteen words in a 4 × 4 grid, in a random order. Hidden among them are exactly **four groups of four**. A group can be a plain category (fruit), a description (things with shells), a word that fits a blank (___FISH) or wordplay (words hiding an animal). The puzzle was made popular by the New York Times' Connections; [Word Groups](/games/word-grouping-game/) on GameLake is our own version, with boards written in six languages.",
         },
         {
           type: "diagram",

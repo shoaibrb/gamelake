@@ -120,7 +120,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Want more? [Word Scramble on GameLake](/games/scramble/) deals eight new words from a theme every round, with Easy, Medium and Hard levels, a Daily puzzle and races against a friend.",
+          text: "Want more? [Word Scramble on GameLake](/games/word-scramble/) deals eight new words from a theme every round, with Easy, Medium and Hard levels, a Daily puzzle and races against a friend.",
         },
       ],
     },

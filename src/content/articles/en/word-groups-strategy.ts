@@ -114,7 +114,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "New to the game? Start with [how to play Word Groups](/guides/how-to-play-word-groups/), or [play a board now](/games/groups/). There's a new Daily every day.",
+          text: "New to the game? Start with [how to play Word Groups](/guides/how-to-play-word-groups/), or [play a board now](/games/word-grouping-game/). There's a new Daily every day.",
         },
       ],
     },

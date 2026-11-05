@@ -130,7 +130,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "New to the game? Start with [how to play Pyramid Solitaire](/guides/how-to-play-pyramid-solitaire/), then [try a deal](/games/pyramid/). Every deal can be won.",
+          text: "New to the game? Start with [how to play Pyramid Solitaire](/guides/how-to-play-pyramid-solitaire/), then [try a deal](/games/pyramid-solitaire/). Every deal can be won.",
         },
       ],
     },
