@@ -317,7 +317,7 @@ const fr: GuideSet = {
       ],
       tips: [
         "Commencez par un coin et avancez dans l'ordre : des places voisines se retiennent mieux que des cartes prises au hasard.",
-        "Nommez les images à mesure qu'elles apparaissent (grenouille en haut à gauche, canard au milieu) pour mieux les retenir.",
+        "Nommez les images à mesure qu'elles apparaissent (héron en haut à gauche, canard au milieu) pour mieux les retenir.",
         "Si la paire de votre première carte n'est pas encore sortie, retournez une carte que personne n'a vue : vous apprenez quelque chose à coup sûr.",
         "Suivez aussi les tours de Hops : chaque carte qu'il retourne est une information gratuite pour vous.",
         "Bloqué ? Touchez Apprends-moi : Hops vous montre une paire déjà vue ou vous dit quelle carte essayer.",
@@ -1364,7 +1364,7 @@ const fr: GuideSet = {
     },
     cribbage: {
       intro:
-        "Jouez au cribbage gratuitement en ligne contre Hops la grenouille, avec une vraie planche à fiches sur le lac. Écartez deux cartes au crib, marquez quinze, paires et suites en route vers 31, puis comptez votre main avec la carte de coupe pendant que Hops annonce à voix haute : quinze deux, quinze quatre. Le premier à 121 gagne. Choisissez Facile, Moyen ou Difficile, ou jouez en ligne avec un ami.",
+        "Jouez au cribbage gratuitement en ligne contre Hops, avec une vraie planche à fiches sur le lac. Écartez deux cartes au crib, marquez quinze, paires et suites en route vers 31, puis comptez votre main avec la carte de coupe pendant que Hops annonce à voix haute : quinze deux, quinze quatre. Le premier à 121 gagne. Choisissez Facile, Moyen ou Difficile, ou jouez en ligne avec un ami.",
       howTo: [
         "Hops et vous recevez 6 cartes chacun. Choisissez-en 2 à écarter au crib, une main en plus qui appartient au donneur. Le donneur change à chaque donne.",
         "Une carte du paquet est retournée : la carte de coupe. Elle compte comme cinquième carte pour les deux mains et pour le crib. Si c'est un valet, le donneur marque 2 (His Heels).",

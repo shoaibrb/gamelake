@@ -317,7 +317,7 @@ const de: GuideSet = {
       ],
       tips: [
         "Fang in einer Ecke an und geh das Feld der Reihe nach durch: Plätze nebeneinander merkt man sich leichter als wild verteilte Karten.",
-        "Sag dir die Bilder beim Aufdecken leise vor (Frosch oben links, Ente in der Mitte), dann bleiben sie besser hängen.",
+        "Sag dir die Bilder beim Aufdecken leise vor (Reiher oben links, Ente in der Mitte), dann bleiben sie besser hängen.",
         "War das Gegenstück deiner ersten Karte noch nicht zu sehen, dreh eine unbekannte Karte um: So lernst du in jedem Fall etwas Neues.",
         "Schau auch bei Hops' Zügen genau hin: Jede Karte, die er aufdeckt, ist eine kostenlose Information für dich.",
         "Nicht weiter? Tipp auf Zeig's mir und Hops zeigt dir ein Paar, das du schon gesehen hast, oder sagt dir, welche Karte du probieren sollst.",
@@ -1363,7 +1363,7 @@ const de: GuideSet = {
     },
     cribbage: {
       intro:
-        "Spiel Cribbage kostenlos online gegen Hops, den Frosch, mit einem echten Steckbrett auf dem See. Leg zwei Karten in die Krippe, sammle auf dem Weg zur 31 Punkte für Fünfzehner, Paare und Folgen und zähl danach deine Hand mit der Startkarte, während Hops laut mitzählt: Fünfzehn zwei, fünfzehn vier. Wer zuerst 121 erreicht, gewinnt. Wähle Leicht, Mittel oder Schwer oder spiel online mit Freunden.",
+        "Spiel Cribbage kostenlos online gegen Hops, mit einem echten Steckbrett auf dem See. Leg zwei Karten in die Krippe, sammle auf dem Weg zur 31 Punkte für Fünfzehner, Paare und Folgen und zähl danach deine Hand mit der Startkarte, während Hops laut mitzählt: Fünfzehn zwei, fünfzehn vier. Wer zuerst 121 erreicht, gewinnt. Wähle Leicht, Mittel oder Schwer oder spiel online mit Freunden.",
       howTo: [
         "Du und Hops bekommt je 6 Karten. Wähle 2 davon für die Krippe, eine zusätzliche Hand, die dem Geber gehört. Der Geber wechselt jedes Spiel.",
         "Eine Karte vom Stapel wird aufgedeckt: die Startkarte. Sie zählt als fünfte Karte für beide Hände und die Krippe. Ist sie ein Bube, bekommt der Geber 2 Punkte (His Heels).",

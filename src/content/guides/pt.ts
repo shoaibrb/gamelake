@@ -317,7 +317,7 @@ const pt: GuideSet = {
       ],
       tips: [
         "Comece por um canto e siga o tabuleiro em ordem: posições em sequência são mais fáceis de lembrar do que cartas soltas.",
-        "Diga o nome de cada figura que aparece (sapo, em cima à esquerda; pato, no meio) para guardar melhor.",
+        "Diga o nome de cada figura que aparece (garça, em cima à esquerda; pato, no meio) para guardar melhor.",
         "Se o par da sua primeira carta ainda não apareceu, vire uma carta que ninguém viu: assim você sempre descobre algo novo.",
         "Preste atenção nas jogadas do Hops também: cada carta que ele vira é informação de graça para você.",
         "Travou? Toque em Me ensina e o Hops mostra um par que você já viu ou diz qual carta tentar.",
@@ -1363,7 +1363,7 @@ const pt: GuideSet = {
     },
     cribbage: {
       intro:
-        "Jogue cribbage grátis online contra o Hops, o sapo, com um tabuleiro de pinos de verdade sobre o lago. Descarte duas cartas no crib, marque quinzes, pares e sequências a caminho do 31 e depois conte sua mão com a carta de corte enquanto o Hops canta em voz alta: quinze dois, quinze quatro. Vence quem chegar primeiro a 121. Escolha fácil, médio ou difícil, ou jogue online com um amigo.",
+        "Jogue cribbage grátis online contra o Hops, com um tabuleiro de pinos de verdade sobre o lago. Descarte duas cartas no crib, marque quinzes, pares e sequências a caminho do 31 e depois conte sua mão com a carta de corte enquanto o Hops canta em voz alta: quinze dois, quinze quatro. Vence quem chegar primeiro a 121. Escolha fácil, médio ou difícil, ou jogue online com um amigo.",
       howTo: [
         "Você e o Hops recebem 6 cartas cada um. Escolha 2 para descartar no crib, uma mão extra que pertence a quem dá as cartas. Quem dá as cartas muda a cada mão.",
         "Uma carta do baralho é virada: a carta de corte. Ela conta como quinta carta para as duas mãos e para o crib. Se for um valete, quem deu as cartas marca 2 (His Heels).",

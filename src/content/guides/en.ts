@@ -317,7 +317,7 @@ const en: GuideSet = {
       ],
       tips: [
         "Start in a corner and work across the board in order: places in a row are easier to remember than a random scatter.",
-        "Name the pictures to yourself as they turn up (frog, top left; duck, middle) to remember them better.",
+        "Name the pictures to yourself as they turn up (heron, top left; duck, middle) to remember them better.",
         "If your first card's twin hasn't shown up yet, turn a card nobody has seen: you learn something new either way.",
         "Watch Hops' turns too: every card he turns over is free information for you.",
         "Stuck? Tap Teach me and Hops points to a pair you've already seen, or tells you which card to try.",
@@ -1365,7 +1365,7 @@ const en: GuideSet = {
     },
     cribbage: {
       intro:
-        "Play cribbage free online against Hops the frog, with a real pegging board on the lake. Throw two cards to the crib, peg fifteens, pairs and runs on the way to 31, then count your hand with the starter while Hops counts it out loud: fifteen two, fifteen four. First to 121 wins. Choose Easy, Medium or Hard, or play a friend online.",
+        "Play cribbage free online against Hops, with a real pegging board on the lake. Throw two cards to the crib, peg fifteens, pairs and runs on the way to 31, then count your hand with the starter while Hops counts it out loud: fifteen two, fifteen four. First to 121 wins. Choose Easy, Medium or Hard, or play a friend online.",
       howTo: [
         "You and Hops get 6 cards each. Pick 2 to throw into the crib, a spare hand that belongs to the dealer. The deal changes every hand.",
         "A card from the deck is turned up: the starter. It counts as a fifth card for both hands and the crib. If it's a Jack, the dealer pegs 2 (His Heels).",

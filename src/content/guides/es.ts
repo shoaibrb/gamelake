@@ -317,7 +317,7 @@ const es: GuideSet = {
       ],
       tips: [
         "Empieza por una esquina y recorre el tablero en orden: las posiciones seguidas se recuerdan mejor que al azar.",
-        "Di en voz baja el nombre de cada dibujo que aparece (rana, arriba a la izquierda; pato, en el centro) para recordarlo mejor.",
+        "Di en voz baja el nombre de cada dibujo que aparece (garza, arriba a la izquierda; pato, en el centro) para recordarlo mejor.",
         "Si la pareja de tu primera carta aún no ha salido, gira una carta que nadie haya visto: así siempre aprendes algo nuevo.",
         "Fíjate también en los turnos de Hops: cada carta que gira es información gratis para ti.",
         "¿Atascado? Toca Enséñame y Hops te señala una pareja que ya viste o te dice qué carta probar.",
@@ -1364,7 +1364,7 @@ const es: GuideSet = {
     },
     cribbage: {
       intro:
-        "Juega al cribbage gratis online contra Hops, la rana, con un tablero de clavijas de verdad sobre el lago. Echa dos cartas a la cuna, suma quinces, parejas y escaleras camino de 31 y luego cuenta tu mano con la carta de corte mientras Hops la canta en voz alta: quince dos, quince cuatro. Gana quien llega antes a 121. Elige fácil, medio o difícil, o juega online con un amigo.",
+        "Juega al cribbage gratis online contra Hops, con un tablero de clavijas de verdad sobre el lago. Echa dos cartas a la cuna, suma quinces, parejas y escaleras camino de 31 y luego cuenta tu mano con la carta de corte mientras Hops la canta en voz alta: quince dos, quince cuatro. Gana quien llega antes a 121. Elige fácil, medio o difícil, o juega online con un amigo.",
       howTo: [
         "Tú y Hops recibís 6 cartas cada uno. Elige 2 para echarlas a la cuna, una mano extra que es de quien reparte. El reparto cambia en cada mano.",
         "Se da la vuelta a una carta del mazo: la carta de corte. Cuenta como quinta carta para las dos manos y para la cuna. Si es una jota, quien reparte se apunta 2 (His Heels).",

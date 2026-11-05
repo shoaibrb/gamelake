@@ -10,7 +10,7 @@ export type Track = { pegs: [number, number]; color: string; label: string };
 
 /**
  * A cribbage board in the lake look: three streets of 40 holes in groups of five, each street with a lane
- * per player, running out, back and out again to the finish hole at 121. Two pegs per player leapfrog
+ * per player, running out, back and out again to the finish hole at 121. Two pegs per player leap past
  * each other: the back peg jumps ahead of the front one by the points just scored, so you can always see
  * how many that was. Skunk lines mark 61 and 91. A sponsor's logo sits faintly in the middle.
  */

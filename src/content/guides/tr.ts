@@ -29,7 +29,7 @@ const tr: GuideSet = {
     },
     battleship: {
       intro:
-        "Amiral Battı'yı kurbağa Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Amiral Battı'yı Hops'a karşı ücretsiz online oyna: tahta gemilerini göle sakla, sonra filolardan biri batana kadar sırayla ateş edin. Telefon için tasarlanmış klasik deniz savaşı tahmin oyunu. Amiral Battı'yı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen ve Hops, 10×10'luk bir göle beşer gemi saklarsınız; gemilerin uzunlukları 5, 4, 3, 3 ve 2. Gemiler asla birbirine değmez.",
         "Dizilişi beğenene kadar Gemileri karıştır'a dokun, ardından Savaşı başlat'a bas.",
@@ -317,7 +317,7 @@ const tr: GuideSet = {
       ],
       tips: [
         "Bir köşeden başla ve tahtayı sırayla tara: yan yana yerler rastgele dağılmış kartlardan daha kolay hatırlanır.",
-        "Çıkan resimlerin adını içinden söyle (kurbağa sol üstte, ördek ortada); böylece daha iyi aklında kalır.",
+        "Çıkan resimlerin adını içinden söyle (balıkçıl sol üstte, ördek ortada); böylece daha iyi aklında kalır.",
         "İlk kartının eşi henüz çıkmadıysa kimsenin görmediği bir kartı çevir: her durumda yeni bir şey öğrenirsin.",
         "Hops'un turlarını da izle: çevirdiği her kart senin için bedava bilgidir.",
         "Takıldın mı? Öğret'e dokun; Hops daha önce gördüğün bir çifti gösterir ya da hangi kartı denemen gerektiğini söyler.",
@@ -493,7 +493,7 @@ const tr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Bambu tahtada XOX: kurbağa Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Bambu tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
         "Sen bambu X'sin, Hops ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
@@ -909,7 +909,7 @@ const tr: GuideSet = {
     },
     pingpong: {
       intro:
-        "Gölde yüzen bir masada kurbağa Hops'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
+        "Gölde yüzen bir masada Hops'a karşı ücretsiz online masa tenisi oyna. Raketini kaydır, kenarıyla topa açı ver, falso için kaydırarak vur ve top hızlanırken ralliyi kazan. 2 sayı farkla 11'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç, aynı telefonda veya klavyede 2 kişi oyna ya da bir arkadaşınla gerçek zamanlı online oyna.",
       howTo: [
         "Raketini kaydırmak için masada herhangi bir yere sürükle. Bilgisayarda fareyi, W/S'yi ya da ok tuşlarını kullan.",
         "Topu Hops'un raketinin arkasına geçecek şekilde geri gönder. Topun rakete değdiği yer açıyı belirler: orta düz gönderir, kenarlar yana gönderir.",
@@ -1363,7 +1363,7 @@ const tr: GuideSet = {
     },
     cribbage: {
       intro:
-        "Cribbage'ı göl üzerinde gerçek bir çivili tahtayla, kurbağa Hops'a karşı ücretsiz online oyna. Crib'e iki kart at, 31'e giderken on beşler, çiftler ve serilerle puan topla, sonra elini açık kartla say; Hops da yüksek sesle sayar: on beş iki, on beş dört. 121'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç veya bir arkadaşınla online oyna.",
+        "Cribbage'ı göl üzerinde gerçek bir çivili tahtayla, Hops'a karşı ücretsiz online oyna. Crib'e iki kart at, 31'e giderken on beşler, çiftler ve serilerle puan topla, sonra elini açık kartla say; Hops da yüksek sesle sayar: on beş iki, on beş dört. 121'e ilk ulaşan kazanır. Kolay, Orta ya da Zor seç veya bir arkadaşınla online oyna.",
       howTo: [
         "Sen ve Hops 6'şar kart alırsınız. Crib'e atmak için 2 kart seç; crib, kartları dağıtan oyuncunun ek elidir. Dağıtan her elde değişir.",
         "Desteden bir kart açılır: açık kart. Bu kart iki el ve crib için beşinci kart sayılır. Vale çıkarsa dağıtan 2 puan alır (His Heels).",

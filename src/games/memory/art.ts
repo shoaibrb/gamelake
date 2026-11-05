@@ -15,17 +15,25 @@ const water = (y = 84, color = "#7FD3E6") =>
   line(`M14 ${y} q9 -5 18 0 t18 0 t18 0 t18 0`, color, 3.2);
 
 export const ART: string[] = [
-  // 0 frog
-  shadow(50, 88, 32) +
-    `<path d="M20 70 C18 50 32 40 50 40 C68 40 82 50 80 70 C79 82 66 87 50 87 C34 87 21 82 20 70Z" fill="#3F9A30"/>` +
-    `<path d="M22 68 C21 50 33 41 50 41 C67 41 79 50 78 68 C77 79 65 83 50 83 C35 83 23 79 22 68Z" fill="#5DC04A"/>` +
-    `<ellipse cx="50" cy="68" rx="17" ry="12" fill="#D6F59A"/>` +
-    `<path d="M16 46 C16 31 31 25 50 25 C69 25 84 31 84 46 C84 58 69 63 50 63 C31 63 16 58 16 46Z" fill="#5DC04A"/>` +
-    `<circle cx="32" cy="27" r="12" fill="#5DC04A"/><circle cx="68" cy="27" r="12" fill="#5DC04A"/>` +
-    eye(32, 27, 8, 1) + eye(68, 27, 8, -1) +
-    line("M37 48 Q50 57 63 48", INK, 3) +
-    `<ellipse cx="24" cy="48" rx="5.5" ry="3.2" fill="#FF8FA3" opacity=".75"/><ellipse cx="76" cy="48" rx="5.5" ry="3.2" fill="#FF8FA3" opacity=".75"/>` +
-    `<path d="M14 88 C14 82 22 80 30 83 L34 88Z" fill="#3F9A30"/><path d="M86 88 C86 82 78 80 70 83 L66 88Z" fill="#3F9A30"/>`,
+  // 0 ladybug
+  shadow(50, 88, 30) +
+    line("M24 52 L13 47 M22 64 L11 66 M27 76 L17 83 M76 52 L87 47 M78 64 L89 66 M73 76 L83 83", INK, 3) +
+    `<circle cx="50" cy="31" r="14" fill="${INK}"/>` +
+    line("M44 20 Q40 10 33 10", INK, 2.6) +
+    line("M56 20 Q60 10 67 10", INK, 2.6) +
+    dot(33, 10, 3) +
+    dot(67, 10, 3) +
+    `<circle cx="44.5" cy="27" r="2.8" fill="#fff"/><circle cx="55.5" cy="27" r="2.8" fill="#fff"/>` +
+    `<ellipse cx="50" cy="61" rx="30" ry="26" fill="#B92A28"/>` +
+    `<ellipse cx="50" cy="59" rx="29" ry="25" fill="#E8453C"/>` +
+    line("M50 36 L50 83", INK, 2.6) +
+    dot(37, 50, 5.2) +
+    dot(63, 50, 5.2) +
+    dot(34, 66, 4.6) +
+    dot(66, 66, 4.6) +
+    dot(43, 77, 3.6) +
+    dot(57, 77, 3.6) +
+    `<ellipse cx="37" cy="44" rx="7" ry="3.6" fill="#fff" opacity=".35" transform="rotate(-32 37 44)"/>`,
   // 1 duck (mallard)
   shadow(50, 89, 34) +
     `<path d="M8 54 L20 58 L14 64Z" fill="#2B2F36"/><path d="M6 62 L18 62 L14 68Z" fill="#fff"/>` +
