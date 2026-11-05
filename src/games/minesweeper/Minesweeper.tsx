@@ -829,7 +829,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
   useFullFit(fullFitRef);
 
   return (
-    <div ref={fullFitRef} data-gl-fit className={`${s.root} ${classic ? s.classic : ""}`}>
+    <div ref={fullFitRef} data-gl-fit data-gl-frame className={`${s.root} ${classic ? s.classic : ""}`}>
       <LilyDefs />
       {/* ---- Top: mode + stats ---- */}
       <div className={s.top}>

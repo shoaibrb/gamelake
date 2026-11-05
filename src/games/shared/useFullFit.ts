@@ -7,7 +7,7 @@ import { useEffect, type RefObject } from "react";
  * little taller than the screen, scale it down to fit (never up), so the full-screen view doesn't scroll.
  * GameShell does the same for the board alone.
  */
-export function useFullFit(ref: RefObject<HTMLElement | null>) {
+export function useFullFit(ref: RefObject<HTMLElement | null>, ready = true) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -51,5 +51,5 @@ export function useFullFit(ref: RefObject<HTMLElement | null>) {
       window.removeEventListener("gl-relayout", apply);
       reset();
     };
-  }, [ref]);
+  }, [ref, ready]);
 }
