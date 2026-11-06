@@ -159,9 +159,6 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               )}
               <div className={s.titleRow}>
                 <h1 className={s.gameTitle}>{name}</h1>
-                {game.original && (
-                  <span className={s.originalTag}>{t.original}</span>
-                )}
               </div>
               <p className={s.muted}>
                 {categoryNames[game.category][locale]} · {blurb}

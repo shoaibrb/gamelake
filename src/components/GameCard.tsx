@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryNames, gamesSegment, type Game, coverAlt } from "@/lib/games";
-import { getDictionary, localePath, type Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import s from "./site.module.css";
 
@@ -22,11 +22,6 @@ export function GameCard({
       <div className={s.thumb}>
         <GameArt art={game.art} alt={coverAlt(locale, game.name[locale])} />
         {badge && <span className={s.cardBadge}>{badge}</span>}
-        {game.original && (
-          <span className={s.originalRibbon}>
-            {getDictionary(locale).original}
-          </span>
-        )}
       </div>
       <p className={s.cardTitle}>{game.name[locale]}</p>
       <p className={s.cardMeta}>{categoryNames[game.category][locale]}</p>
