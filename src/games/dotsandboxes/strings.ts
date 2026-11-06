@@ -297,7 +297,7 @@ const fr: DBStrings = {
   names: ["Vous", "Hops", "Pip", "Shelly"],
   player: (n) => `Joueur ${n}`,
   turnOf: (n) => `Au tour de ${n}`,
-  passTo: (n) => `${n} : à toi !`,
+  passTo: (n) => `${n} : à vous !`,
   thinking: (n) => `${n} réfléchit…`,
   pick: "À vous : touchez entre deux points pour tracer un trait.",
   again: "Case pour vous ! Tracez un autre trait.",

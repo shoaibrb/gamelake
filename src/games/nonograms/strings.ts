@@ -679,7 +679,7 @@ export const ngStrings: Record<Locale, NgStrings> = {
     },
     race: {
       intro: "Les mêmes indices pour vous deux. Le premier à dessiner l'image gagne !",
-      help: "Mêmes indices, rien n'est vérifié avant la fin. Quand chaque ligne colle à ses chiffres, la table vérifie ton dessin.",
+      help: "Mêmes indices, rien n'est vérifié avant la fin. Quand chaque ligne colle à ses chiffres, la table vérifie votre dessin.",
       notYet: "Presque ! Certaines lignes ne collent pas encore à leurs chiffres.",
     },
     hop: {

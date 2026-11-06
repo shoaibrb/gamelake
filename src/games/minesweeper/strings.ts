@@ -557,8 +557,8 @@ const fr: MsStrings = {
   cell: (r, c) => `Ligne ${r}, colonne ${c}`,
   race: {
     intro: "Le même lac pour vous deux, avec le centre déjà ouvert. Le premier à dégager toutes les cases sûres gagne !",
-    help: "Un poisson-globe et tu es éliminé, pas de bouée. La table ouvre les cases ; les drapeaux, c'est toi qui les poses.",
-    youOut: "Plouf ! Tu es éliminé de cette course. Voyons si l'autre va finir…",
+    help: "Un poisson-globe et vous êtes éliminé, pas de bouée. La table ouvre les cases ; les drapeaux, c'est vous qui les posez.",
+    youOut: "Plouf ! Vous êtes éliminé de cette course. Voyons si l'autre va finir…",
     theyOut: (n) => `${n} a réveillé un poisson-globe ! Dégage le lac pour gagner.`,
     bothOut: "Vous avez réveillé un poisson-globe tous les deux. Personne ne gagne ce lac !",
   },

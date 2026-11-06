@@ -282,7 +282,7 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
     hopAgain: "Pile dans mon grenier : je rejoue !",
     playerAgain: (p) => `Grenier ! Le joueur ${p} rejoue.`,
     youCapture: (n) => `Vous capturez ${n} graines !`,
-    hopCapture: (n) => `Hops, je capture ${n} graines !`,
+    hopCapture: (n) => `Et hop, je capture ${n} graines !`,
     playerCapture: (p, n) => `Le joueur ${p} capture ${n} graines !`,
     sweep:
       "Une rangée est vide ! Les graines restantes vont dans le grenier de leur propriétaire.",

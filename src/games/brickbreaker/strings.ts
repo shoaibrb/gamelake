@@ -472,7 +472,7 @@ export const brickTeach: Record<Locale, BrickTeach> = {
   },
   fr: {
     hello:
-      "Je te montre où rattraper la perle. Glisse la bûche sur la bûche transparente et suis les pointillés !",
+      "Je vous montre où rattraper la perle. Glissez la bûche sur la bûche transparente et suivez les pointillés !",
     spots: [
       "le bout gauche",
       "le côté gauche",

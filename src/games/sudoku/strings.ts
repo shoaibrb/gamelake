@@ -483,8 +483,8 @@ const own: Record<Locale, Own> = {
       `GameLake Sudoku du jour n° ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pts · ❌ ${m} · 🔥 série de ${streak} jours\ngamelake.com/fr/jeux/sudoku/`,
     race: {
       intro: "Le même sudoku pour vous deux. Le premier à remplir la grille sans erreur gagne !",
-      help: "Même grille, sans indice ni vies. Remplis toutes les cases et la table vérifie ta grille. Les notes marchent comme d'habitude.",
-      wrong: (n) => (n === 1 ? "1 case est fausse. Trouve-la !" : `${n} cases sont fausses. À toi de les débusquer !`),
+      help: "Même grille, sans indice ni vies. Remplissez toutes les cases et la table vérifie votre grille. Les notes marchent comme d'habitude.",
+      wrong: (n) => (n === 1 ? "1 case est fausse. Trouvez-la !" : `${n} cases sont fausses. À vous de les débusquer !`),
     },
     hop: {
       idle: [

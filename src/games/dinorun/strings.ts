@@ -306,7 +306,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     m: (n) => `${n} m`,
     overTitle: "Boum !",
     overBody: "Votre dino a trébuché. On recourt ?",
-    tags: { jump: "SAUTE !", hold: "TIENS !", duck: "BAISSE-TOI !" },
+    tags: { jump: "SAUTEZ !", hold: "TENEZ !", duck: "BAISSEZ-VOUS !" },
     race: {
       intro: "La même rive pour vous deux. Le plus loin gagne !",
       help: "Vous courez tous les deux le même parcours à la même vitesse. Le dino fantôme est votre adversaire. Celui qui va le plus loin gagne (3 minutes au maximum).",
@@ -317,24 +317,24 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
         "Je marque le prochain obstacle et je dis quand sauter ou se baisser. Les courses guidées sont de l'entraînement : pas de record.",
       practice:
         "Les courses guidées sont de l'entraînement, cette distance n'est donc pas gardée comme record.",
-      ready: "Prépare-toi… attends que la marque devienne verte.",
+      ready: "Préparez-vous… attendez que la marque devienne verte.",
       on: {
-        reed: "Saute ! Les roseaux sont trop hauts pour passer en courant.",
-        rock: "Saute ! Passe par-dessus le rocher avant de trébucher.",
-        logTap: "Saute ! Un petit saut suffit pour ce rondin court.",
-        logHold: "Saute et tiens ! Ce rondin est long, il faut un grand saut.",
-        pair: "Saute et tiens ! Deux à la suite : un grand saut passe les deux.",
-        flyLow: "Saute ! Cette libellule vole bas, passe par-dessus.",
+        reed: "Sautez ! Les roseaux sont trop hauts pour passer en courant.",
+        rock: "Sautez ! Passez par-dessus le rocher avant de trébucher.",
+        logTap: "Sautez ! Un petit saut suffit pour ce rondin court.",
+        logHold: "Sautez et tenez ! Ce rondin est long, il faut un grand saut.",
+        pair: "Sautez et tenez ! Deux à la suite : un grand saut passe les deux.",
+        flyLow: "Sautez ! Cette libellule vole bas, passez par-dessus.",
         flyMid:
-          "Baisse-toi ! Cette libellule est à hauteur de tête : passe dessous.",
+          "Baissez-vous ! Cette libellule est à hauteur de tête : passez dessous.",
         flyHigh:
-          "Continue de courir : cette libellule vole bien au-dessus de toi.",
-        drop: "Glisse vers le bas ! Redescends vite et atterris avant le suivant.",
+          "Continuez de courir : cette libellule vole bien au-dessus de vous.",
+        drop: "Glissez vers le bas ! Redescendez vite et atterrissez avant le suivant.",
         berries:
-          "La voie est libre. Saute pour attraper les baies en hauteur !",
-        clear: "La voie est libre. Continue et surveille la droite.",
+          "La voie est libre. Sautez pour attraper les baies en hauteur !",
+        clear: "La voie est libre. Continuez et surveillez la droite.",
         bigJump:
-          "Saute et tiens ! À cette vitesse, un grand saut passe plus facilement.",
+          "Sautez et tenez ! À cette vitesse, un grand saut passe plus facilement.",
       },
     },
     hop: {

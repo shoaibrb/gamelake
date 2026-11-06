@@ -776,7 +776,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     fr: {
       title: "Truco en ligne gratuit : le jeu de cartes argentin",
-      description: "Joue au truco gratuitement : jeu espagnol, envido et truco, bluffe Hops en trois niveaux ou défie un ami en ligne. Sans téléchargement.",
+      description: "Jouez au truco gratuitement : jeu espagnol, envido et truco, bluffez Hops en trois niveaux ou défiez un ami en ligne. Sans téléchargement.",
     },
     de: {
       title: "Truco online spielen: kostenlos",
