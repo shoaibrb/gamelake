@@ -6,7 +6,8 @@ import {
 } from "@/content/articles";
 import { guideStrings } from "@/lib/guideStrings";
 import { guideLocales, guidesIndexPath, localizedArticles } from "@/lib/guides";
-import { localeNames } from "@/lib/i18n";
+import { localeNames, locales } from "@/lib/i18n";
+import { CATEGORIES, categoryCopy, categoryPath, gamesIn } from "@/lib/categories";
 import { gameAlternates } from "@/components/GameView";
 import { guideSet } from "@/content/guides";
 import { games } from "@/lib/games";
@@ -27,6 +28,13 @@ export function GET() {
     "> GameLake (gamelake.com) is a free browser games portal with classic puzzle, word, card and board games, built for phones and computers. No download and no account needed. The site is available in English, Spanish, Portuguese, Turkish, French and German.",
     "",
     "Hops the turtle is the site's mascot and the computer opponent in the board games. Every Solitaire deal and Mahjong board on GameLake can be won, Minesweeper boards can always be solved without guessing (with a Teach me button that explains the next move), and Crossword, Sudoku, Solitaire, Mahjong, 2048 and Minesweeper have a daily puzzle shared by all players. The strategy guides explain rules, setup and how to win, with diagrams.",
+    "",
+    "## Categories",
+    "",
+    ...CATEGORIES.map(
+      (c) =>
+        `- [${categoryCopy("en", c).h1}](${siteUrl}${categoryPath("en", c)}): ${gamesIn(c).length} games: ${gamesIn(c).map((g) => g.name.en).join(", ")}. Also in ${locales.filter((l) => l !== "en").map((l) => `${localeNames[l]} (${siteUrl}${categoryPath(l, c)})`).join(", ")}.`,
+    ),
     "",
     "## Games",
     "",

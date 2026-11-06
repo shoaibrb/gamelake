@@ -1283,3 +1283,13 @@
 .filterBar ~ div [hidden] {
   display: none !important;
 }
+.catLink {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+.catLink:hover {
+  color: var(--ink);
+}

@@ -17,6 +17,7 @@ import { hreflang } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
+import { categoryPath } from "@/lib/categories";
 import s from "./site.module.css";
 import { variantAlternates, variantHref, variantsOf, type Variant } from "@/lib/variants";
 
@@ -95,11 +96,17 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
           name: "GameLake",
           item: `${siteUrl}${localePath(locale)}`,
         },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: getDictionary(locale).footer.cats[game.category],
+          item: `${siteUrl}${categoryPath(locale, game.category)}`,
+        },
         ...(variant
           ? [
               {
                 "@type": "ListItem",
-                position: 2,
+                position: 3,
                 name: game.name[locale],
                 item: `${siteUrl}${gameAlternates(game)[locale]}`,
               },
@@ -107,7 +114,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
           : []),
         {
           "@type": "ListItem",
-          position: variant ? 3 : 2,
+          position: variant ? 4 : 3,
           name,
           item: url,
         },
@@ -161,7 +168,10 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <h1 className={s.gameTitle}>{name}</h1>
               </div>
               <p className={s.muted}>
-                {categoryNames[game.category][locale]} · {blurb}
+                <Link href={categoryPath(locale, game.category)} className={s.catLink}>
+                  {getDictionary(locale).footer.cats[game.category]}
+                </Link>{" "}
+                · {blurb}
               </p>
               {game.credit && (
                 <p className={s.muted}>
