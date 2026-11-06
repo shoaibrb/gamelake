@@ -129,6 +129,8 @@ import t_best_cribbage_hand_and_strategy from "./best-cribbage-hand-and-strategy
 import t_how_to_play_hangman from "./how-to-play-hangman";
 import t_hard_hangman_words from "./hard-hangman-words";
 import t_good_hangman_words from "./good-hangman-words";
+import t_how_to_play_yatzy from "./how-to-play-yatzy";
+import t_yatzy_strategy from "./yatzy-strategy";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -265,4 +267,6 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_hangman,
   t_hard_hangman_words,
   t_good_hangman_words,
+  t_how_to_play_yatzy,
+  t_yatzy_strategy,
 ];
