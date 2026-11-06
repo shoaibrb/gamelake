@@ -99,6 +99,12 @@ import t_how_to_play_pinochle from "./how-to-play-pinochle";
 import t_pinochle_scoring_and_meld from "./pinochle-scoring-and-meld";
 import t_pinochle_bidding_strategy from "./pinochle-bidding-strategy";
 import t_shut_the_box_strategy from "./shut-the-box-strategy";
+import t_how_to_play_cribbage from "./how-to-play-cribbage";
+import t_cribbage_scoring from "./cribbage-scoring";
+import t_best_cribbage_hand_and_strategy from "./best-cribbage-hand-and-strategy";
+import t_how_to_play_hangman from "./how-to-play-hangman";
+import t_hard_hangman_words from "./hard-hangman-words";
+import t_good_hangman_words from "./good-hangman-words";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -254,4 +260,10 @@ export const translations: TranslatedArticle[] = [
   t_pinochle_scoring_and_meld,
   t_pinochle_bidding_strategy,
   t_shut_the_box_strategy,
+  t_how_to_play_cribbage,
+  t_cribbage_scoring,
+  t_best_cribbage_hand_and_strategy,
+  t_how_to_play_hangman,
+  t_hard_hangman_words,
+  t_good_hangman_words,
 ];
