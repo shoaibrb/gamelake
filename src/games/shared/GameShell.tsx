@@ -222,6 +222,13 @@ export function GameShell(p: Props) {
           const card = ov.firstElementChild as HTMLElement | null;
           if (card) need = Math.max(need, card.scrollHeight + 32);
         }
+        // a game's own setup panel on a layer over the lake (Dots and Boxes, Yatzy, …)
+        for (const d of stage.querySelectorAll<HTMLElement>("[role=dialog]")) {
+          const layer = d.parentElement;
+          if (!layer || layer === stage || d.classList.contains(ms.end) || layer.classList.contains(ms.end)) continue;
+          if (getComputedStyle(layer).position !== "absolute" || layer.offsetHeight < stage.clientHeight * 0.8) continue;
+          need = Math.max(need, d.scrollHeight + 32);
+        }
         const want = need > 0 ? `${need}px` : "";
         if (stage.style.minHeight !== want) stage.style.minHeight = want;
       });
