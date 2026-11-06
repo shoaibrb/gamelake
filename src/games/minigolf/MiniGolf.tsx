@@ -27,7 +27,8 @@ import {
 } from "../shared/Online";
 import { fmtTime, onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
-import { useOnlineRound } from "../shared/useOnlineRound";
+import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { useEmbed } from "../shared/EmbedContext";
 import { finishVs } from "../shared/vs";
 import sh from "../shared/shell.module.css";
 import ms from "../minesweeper/minesweeper.module.css";
@@ -125,6 +126,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = golfStrings[locale];
   const o = onlineStrings[locale];
+  const embedded = !!useEmbed();
   const [mode, setMode] = useState<Mode>("easy");
   const [hud, setHud] = useState({
     hole: 0,
@@ -1274,6 +1276,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     { id: "hard", label: c.hard },
     { id: "daily", label: c.daily, daily: true, done: dailyDone },
     { id: "party", label: t.party },
+    ...onlineMode(table, embedded, "race", o.race),
   ];
 
   const parTotal = hud.ids.length
