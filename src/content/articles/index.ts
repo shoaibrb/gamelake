@@ -97,6 +97,15 @@ import scrambleHalloween from "./en/halloween-word-scramble";
 import scrambleHowTo from "./en/how-to-unscramble-words";
 import groupsHowToPlay from "./en/how-to-play-word-groups";
 import groupsStrategy from "./en/word-groups-strategy";
+import stbHowToPlay from "./en/how-to-play-shut-the-box";
+import stbStrategy from "./en/shut-the-box-strategy";
+import morrisHowToPlay from "./en/how-to-play-nine-mens-morris";
+import morrisStrategy from "./en/nine-mens-morris-strategy";
+import pinochleHowToPlay from "./en/how-to-play-pinochle";
+import pinochleScoring from "./en/pinochle-scoring-and-meld";
+import pinochleBidding from "./en/pinochle-bidding-strategy";
+import trucoHowToPlay from "./en/how-to-play-truco";
+import trucoStrategy from "./en/truco-strategy";
 import farkleRules from "./en/farkle-rules";
 import farkleScoring from "./en/farkle-scoring";
 import farkleStrategy from "./en/farkle-strategy";
@@ -233,6 +242,15 @@ export const articles: Article[] = [
   wlHowToPlay,
   wlExamples,
   wlTips,
+  stbHowToPlay,
+  stbStrategy,
+  morrisHowToPlay,
+  morrisStrategy,
+  pinochleHowToPlay,
+  pinochleScoring,
+  pinochleBidding,
+  trucoHowToPlay,
+  trucoStrategy,
 ];
 
 export const guidesPath = "/guides/";

@@ -1,4 +1,6 @@
 import type { TranslatedArticle } from "../types";
+import t_truco_strategy from "./truco-strategy";
+import t_how_to_play_truco from "./how-to-play-truco";
 import t_backgammon_strategy from "./backgammon-strategy";
 import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
 import t_how_to_play_backgammon from "./how-to-play-backgammon";
@@ -120,6 +122,8 @@ import play4InARowOnlineWithFriends from "./play-4-in-a-row-online-with-friends"
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
 export const translations: TranslatedArticle[] = [
+  t_truco_strategy,
+  t_how_to_play_truco,
   castlingEnPassantStalemate,
   checkersRulesJumpsKings,
   howChessPiecesMove,
