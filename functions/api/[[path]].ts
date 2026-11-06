@@ -13,7 +13,7 @@ import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
 import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
 import { cleanLook } from "../../src/lib/sponsorLook";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
-import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, permFor, staffFor, type Staff } from "../../server/staff";
+import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
 import { isOwnSite, normalizeHost, siteFromRaw, siteOf } from "../../src/lib/embedHost";
 
 interface Env {
@@ -980,7 +980,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
 
   if (path === "stats" && method === "GET") {
     const n = Number(url.searchParams.get("range") ?? 30);
-    return json(await analytics(db, [7, 30, 90].includes(n) ? n : 30));
+    return json(await analytics(db, [7, 30, 90].includes(n) ? n : 30, ownerNames(env.ADMIN_USERNAMES)));
   }
 
   if (path === "players" && method === "GET") {

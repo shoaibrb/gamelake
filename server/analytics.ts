@@ -93,10 +93,12 @@ export async function recordEvent(db: D1Database, req: Request, day: string, e: 
 
 const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
 
+export type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; seen_at: number; plays: number };
+
 export type Analytics = Awaited<ReturnType<typeof analytics>>;
 
 /** Everything the Analytics section shows, for the last `range` days (UTC) plus calendar months. */
-export async function analytics(db: D1Database, range: number) {
+export async function analytics(db: D1Database, range: number, owners: string[] = []) {
   const nowMs = Date.now();
   const today = dayKey(nowMs);
   const since = dayKey(nowMs - (range - 1) * 86_400_000);
@@ -105,8 +107,12 @@ export async function analytics(db: D1Database, range: number) {
   const lastMonth = new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7);
   const all = async <T>(sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).all<T>()).results ?? [];
   const one = async (sql: string, ...a: (string | number)[]) => (await db.prepare(sql).bind(...a).first<{ n: number }>())?.n ?? 0;
+  // The owner and the team are left out of the player counts and lists, so testing the site doesn't inflate them.
+  const ownerMarks = owners.length ? owners.map(() => "?").join(",") : "''";
+  const notStaff = `u.id NOT IN (SELECT user_id FROM staff) AND LOWER(COALESCE(u.username, '')) NOT IN (${ownerMarks})`;
+  const sinceTs = Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000);
 
-  const [perDayPeople, perDayTraffic, totals, byLocale, byGame, months, countries, devices, todayV, todayP, accounts, newAccounts, reminders, embedLoads, firstDay] =
+  const [perDayPeople, perDayTraffic, totals, byLocale, byGame, months, countries, devices, todayV, todayP, accounts, newAccounts, reminders, embedLoads, firstDay, topPlayers, newPlayers] =
     await Promise.all([
       all<{ d: string; visitors: number; players: number }>(
         "SELECT day AS d, COUNT(*) AS visitors, SUM(played) AS players FROM visitor_days WHERE day >= ? GROUP BY day ORDER BY day",
@@ -145,11 +151,26 @@ export async function analytics(db: D1Database, range: number) {
       ),
       one("SELECT COUNT(*) AS n FROM visitor_days WHERE day = ?", today),
       one("SELECT COUNT(*) AS n FROM visitor_days WHERE day = ? AND played = 1", today),
-      one("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL"),
-      one("SELECT COUNT(*) AS n FROM users WHERE username IS NOT NULL AND created_at >= ?", Math.floor(Date.parse(`${since}T00:00:00Z`) / 1000)),
+      one(`SELECT COUNT(*) AS n FROM users u WHERE u.username IS NOT NULL AND ${notStaff}`, ...owners),
+      one(`SELECT COUNT(*) AS n FROM users u WHERE u.username IS NOT NULL AND u.created_at >= ? AND ${notStaff}`, sinceTs, ...owners),
       one("SELECT COUNT(*) AS n FROM push_subs"),
       one("SELECT COALESCE(SUM(n), 0) AS n FROM embed_counters WHERE day >= ?", since),
       db.prepare("SELECT MIN(day) AS d FROM visitor_months").first<{ d: string | null }>().catch(() => null),
+      // People, not browsers: only registered accounts are listed, so one person on two devices appears once.
+      all<PlayerRow>(
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.seen_at, COUNT(*) AS plays
+         FROM scores s JOIN users u ON u.id = s.user_id
+         WHERE s.created_at >= ? AND u.username IS NOT NULL AND u.banned = 0 AND ${notStaff}
+         GROUP BY u.id ORDER BY plays DESC, u.seen_at DESC LIMIT 5`,
+        sinceTs,
+        ...owners,
+      ),
+      all<PlayerRow>(
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.seen_at, (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
+         FROM users u WHERE u.username IS NOT NULL AND u.banned = 0 AND ${notStaff}
+         ORDER BY u.created_at DESC LIMIT 5`,
+        ...owners,
+      ),
     ]);
 
   const sum = (xs: { visitors: number }[]) => xs.reduce((a, x) => a + x.visitors, 0);
@@ -173,5 +194,7 @@ export async function analytics(db: D1Database, range: number) {
     newAccounts,
     reminders,
     embedLoads,
+    topPlayers,
+    newPlayers,
   };
 }

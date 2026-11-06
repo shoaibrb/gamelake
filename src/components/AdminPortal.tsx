@@ -12,7 +12,15 @@ import { HopsBadge } from "@/components/HopsBadge";
 
 
 const LOCALE_NAMES: Record<string, string> = { en: "English", es: "Español", pt: "Português", tr: "Türkçe", fr: "Français", de: "Deutsch" };
-const PAGE_NAMES: Record<string, string> = { home: "Home page", me: "My games page" };
+const PAGE_NAMES: Record<string, string> = {
+  home: "Home page",
+  me: "My games page",
+  "cat-board": "Board games page",
+  "cat-cards": "Card games page",
+  "cat-puzzle": "Puzzle games page",
+  "cat-word": "Word games page",
+  "cat-arcade": "Arcade games page",
+};
 
 /** 14 daily bars (UTC), one series, hover for the value. */
 function DayChart({ title, sub, days, label }: { title: string; sub: string; days: { d: string; n: number; extra?: string }[]; label: string }) {
@@ -183,7 +191,7 @@ export function AdminPortal() {
         <h1>{TAB_INFO[tab][0]}</h1>
         <p className={s.muted}>{TAB_INFO[tab][1]}</p>
       </header>
-      {tab === "overview" && <Overview />}
+      {tab === "overview" && <Overview onPlayers={() => go("players")} />}
       {tab === "players" && <Players onOpen={setOpenPlayer} />}
       {tab === "scores" && <Scores onOpen={setOpenPlayer} />}
       {tab === "ads" && <AdsPanel />}
@@ -218,7 +226,11 @@ type Analytics = {
   newAccounts: number;
   reminders: number;
   embedLoads: number;
+  topPlayers: PlayerRow[];
+  newPlayers: PlayerRow[];
 };
+type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; seen_at: number; plays: number };
+type Sub = "overview" | "audience" | "games" | "trends" | "sponsor";
 
 const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
 const countryName = (c: string) => (c === "XX" ? "Unknown" : c === "T1" ? "Tor network" : (regionNames?.of(c) ?? c));
@@ -238,8 +250,9 @@ function lastDays<T extends { d: string }>(n: number, rows: T[], make: (d: strin
   return out;
 }
 
-function Overview() {
+function Overview({ onPlayers }: { onPlayers: () => void }) {
   const [range, setRange] = useState(30);
+  const [sub, setSub] = useState<Sub>("overview");
   const [a, setA] = useState<Analytics | null>(null);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -323,6 +336,22 @@ function Overview() {
     URL.revokeObjectURL(link.href);
   };
 
+  const subs: [Sub, string][] = [
+    ["overview", "Overview"],
+    ["audience", "Audience"],
+    ["games", "Games"],
+    ["trends", "Trends"],
+    ["sponsor", "Sponsor report"],
+  ];
+  const todayRows = secondary.filter(([label]) => label !== "Registered accounts" && label !== "Daily reminders on");
+  const topLink = (label: string, to: Sub) => (
+    <button type="button" className={s.linkBtn} onClick={() => setSub(to)}>
+      {label}
+    </button>
+  );
+  const deviceRows = devices.map((d) => ({ label: d.device ? d.device[0].toUpperCase() + d.device.slice(1) : "Unknown", n: d.n, sub: pctOf(d.n, thisM.visitors) }));
+  const languageRows = a.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n, sub: "page views" }));
+
   return (
     <>
       {rangeBar}
@@ -335,96 +364,313 @@ function Overview() {
           </div>
         ))}
       </div>
-      <div className={s.tiles}>
-        {secondary.map(([label, n, sub]) => (
-          <div key={label} className={s.tile}>
-            <span>{label}</span>
-            <b>{n}</b>
-            {sub && <small>{sub}</small>}
-          </div>
+
+      <div className={s.subtabs} role="tablist" aria-label="Analytics sections">
+        {subs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={sub === id} className={s.subtab} onClick={() => setSub(id)}>
+            {label}
+            {id === "games" && <span className={s.count}>{games.length}</span>}
+          </button>
         ))}
       </div>
 
-      <section className={s.card}>
-        <h2>Sponsor report</h2>
-        <p className={s.muted}>A ready summary of this month&apos;s audience to paste into an email or deck, and the daily numbers as a spreadsheet.</p>
-        <pre className={s.report}>{report()}</pre>
-        <div className={s.actions}>
-          <button
-            type="button"
-            className={s.btn}
-            onClick={() => {
-              void navigator.clipboard.writeText(report()).then(() => {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1800);
-              });
-            }}
-          >
-            {copied ? "Copied" : "Copy summary"}
-          </button>
-          <button type="button" className={s.btnGhost} onClick={csv}>
-            Download daily CSV
-          </button>
-        </div>
-      </section>
+      {sub === "overview" && (
+        <>
+          <div className={s.twoCol}>
+            <DayChart
+              title="Unique visitors per day"
+              sub={`Last ${a.range} days (UTC). Hover a bar for active players and page views.`}
+              label="visitors"
+              days={lastDays(a.range, a.perDay.people, (d, r) => ({ d, n: r?.visitors ?? 0, extra: `${r?.players ?? 0} players · ${traffic(d)?.views ?? 0} page views` }))}
+            />
+            <section className={s.card}>
+              <h2>Today</h2>
+              <div className={s.todayList}>
+                {todayRows.map(([label, n, sub2]) => (
+                  <div key={label} className={s.todayRow}>
+                    <span>
+                      {label}
+                      {sub2 && <small>{sub2}</small>}
+                    </span>
+                    <b>{n}</b>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
 
-      <DayChart
-        title="Unique visitors per day"
-        sub={`Last ${a.range} days (UTC). Hover a bar for active players and page views.`}
-        label="visitors"
-        days={lastDays(a.range, a.perDay.people, (d, r) => ({ d, n: r?.visitors ?? 0, extra: `${r?.players ?? 0} players · ${traffic(d)?.views ?? 0} page views` }))}
-      />
-      <DayChart
-        title="Games played per day"
-        sub={`Games started, last ${a.range} days (UTC). Hover a bar for games finished.`}
-        label="games"
-        days={lastDays(a.range, a.perDay.traffic, (d, r) => ({ d, n: r?.starts ?? 0, extra: `${r?.finishes ?? 0} finished` }))}
-      />
+          <div className={s.threeCol}>
+            <section className={s.card}>
+              <div className={s.cardHead}>
+                <h2>Top 5 games</h2>
+                {topLink(`See all ${games.length}`, "games")}
+              </div>
+              {games.length ? <HBars rows={games.slice(0, 5).map((g) => ({ label: gameName(g.page), n: g.starts, sub: "games started" }))} /> : <p className={s.muted}>No games played in this period yet.</p>}
+            </section>
+            <section className={s.card}>
+              <div className={s.cardHead}>
+                <h2>Top countries</h2>
+                {topLink("Audience", "audience")}
+              </div>
+              {countries.length ? <HBars rows={countries.slice(0, 5).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} /> : <p className={s.muted}>No visits counted yet this month.</p>}
+            </section>
+            <section className={s.card}>
+              <div className={s.cardHead}>
+                <h2>Devices and languages</h2>
+                {topLink("Audience", "audience")}
+              </div>
+              {deviceRows.length ? <HBars rows={deviceRows} /> : <p className={s.muted}>No visits counted yet this month.</p>}
+              <div className={s.chips}>
+                {a.byLocale.map((r) => (
+                  <span key={r.locale} className={s.chip}>
+                    {LOCALE_NAMES[r.locale] ?? r.locale} <small>{pctOf(r.n, a.byLocale.reduce((t, x) => t + x.n, 0))}</small>
+                  </span>
+                ))}
+              </div>
+            </section>
+          </div>
 
-      <div className={s.split}>
-        <section className={s.card}>
-          <h2>Countries · {monthName(a.month)}</h2>
-          <p className={s.muted}>Unique visitors by country, from Cloudflare&apos;s location of each visit (no IP addresses stored).</p>
-          {countries.length ? (
-            <HBars rows={countries.slice(0, 15).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} />
-          ) : (
-            <p className={s.muted}>No visits counted yet this month.</p>
-          )}
-        </section>
-        <div className={s.teamWrap}>
           <section className={s.card}>
-            <h2>Devices · {monthName(a.month)}</h2>
-            {devices.length ? (
-              <HBars rows={devices.map((d) => ({ label: d.device ? d.device[0].toUpperCase() + d.device.slice(1) : "Unknown", n: d.n, sub: pctOf(d.n, thisM.visitors) }))} />
+            <div className={s.cardHead}>
+              <h2>Players</h2>
+              <button type="button" className={s.linkBtn} onClick={onPlayers}>
+                Search all players
+              </button>
+            </div>
+            <div className={s.tiles}>
+              <div className={s.tile}>
+                <span>Registered accounts</span>
+                <b>{n0(a.accounts)}</b>
+                <small>
+                  {n0(a.newAccounts)} new in {a.range} days
+                </small>
+              </div>
+              <div className={s.tile}>
+                <span>Players today</span>
+                <b>{n0(a.today_.players)}</b>
+                <small>browsers that started a game</small>
+              </div>
+              <div className={s.tile}>
+                <span>Daily reminders on</span>
+                <b>{n0(a.reminders)}</b>
+              </div>
+            </div>
+            <div className={s.split}>
+              <PlayerList title={`Most active · last ${a.range} days`} rows={a.topPlayers} empty="No account has played in this period yet." />
+              <PlayerList title="Newest accounts" rows={a.newPlayers} empty="No accounts yet." />
+            </div>
+            <p className={s.muted}>Only registered accounts are listed, so one person on two devices appears once. You and the team are left out.</p>
+          </section>
+        </>
+      )}
+
+      {sub === "audience" && (
+        <div className={s.split}>
+          <section className={s.card}>
+            <h2>Countries · {monthName(a.month)}</h2>
+            <p className={s.muted}>Unique visitors by country, from Cloudflare&apos;s location of each visit (no IP addresses stored).</p>
+            {countries.length ? (
+              <HBars rows={countries.slice(0, 30).map((c) => ({ label: countryName(c.country), n: c.n, sub: pctOf(c.n, thisM.visitors) }))} />
             ) : (
               <p className={s.muted}>No visits counted yet this month.</p>
             )}
           </section>
+          <div className={s.teamWrap}>
+            <section className={s.card}>
+              <h2>Devices · {monthName(a.month)}</h2>
+              {deviceRows.length ? <HBars rows={deviceRows} /> : <p className={s.muted}>No visits counted yet this month.</p>}
+            </section>
+            <section className={s.card}>
+              <h2>Languages · {a.range} days</h2>
+              {languageRows.length ? <HBars rows={languageRows} /> : <p className={s.muted}>No visits yet.</p>}
+            </section>
+          </div>
+        </div>
+      )}
+
+      {sub === "games" && <GamesFunnel rows={games} range={a.range} />}
+
+      {sub === "trends" && (
+        <>
+          <DayChart
+            title="Games played per day"
+            sub={`Games started, last ${a.range} days (UTC). Hover a bar for games finished.`}
+            label="games"
+            days={lastDays(a.range, a.perDay.traffic, (d, r) => ({ d, n: r?.starts ?? 0, extra: `${r?.finishes ?? 0} finished` }))}
+          />
           <section className={s.card}>
-            <h2>Languages · {a.range} days</h2>
-            {a.byLocale.length ? (
-              <HBars rows={a.byLocale.map((r) => ({ label: LOCALE_NAMES[r.locale] ?? r.locale, n: r.n, sub: "page views" }))} />
+            <h2>Month by month</h2>
+            <p className={s.muted}>
+              True unique visitors per calendar month{a.monthsSince ? `, counted since ${new Date(`${a.monthsSince}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}` : ""}.
+            </p>
+            {a.months.length ? (
+              <div className={s.table}>
+                <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
+                  <span>Month</span>
+                  <span>Unique visitors</span>
+                  <span>Active players</span>
+                  <span>Returning</span>
+                </div>
+                {a.months.map((m) => (
+                  <div key={m.month} className={`${s.tr} ${s.funnelRow}`}>
+                    <b>{monthName(m.month)}</b>
+                    <span>{n0(m.visitors)}</span>
+                    <span>
+                      {n0(m.players)} <small className={s.dim}>{pctOf(m.players, m.visitors)}</small>
+                    </span>
+                    <span>
+                      {n0(m.returning)} <small className={s.dim}>{pctOf(m.returning, m.visitors)}</small>
+                    </span>
+                  </div>
+                ))}
+              </div>
             ) : (
-              <p className={s.muted}>No visits yet.</p>
+              <p className={s.muted}>Nothing counted yet.</p>
             )}
           </section>
-        </div>
-      </div>
+        </>
+      )}
 
-      <section className={s.card}>
-        <h2>Games · last {a.range} days</h2>
-        <p className={s.muted}>Page opened → game started → game finished. A low “started” share means the page doesn&apos;t pull people in; a low “finished” share means the game loses them.</p>
-        {games.length ? (
-          <div className={s.table}>
-            <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
-              <span>Game</span>
-              <span>Opened</span>
-              <span>Started</span>
-              <span>Finished</span>
+      {sub === "sponsor" && (
+        <>
+          <section className={s.card}>
+            <h2>Sponsor report</h2>
+            <p className={s.muted}>A ready summary of this month&apos;s audience to paste into an email or deck, and the daily numbers as a spreadsheet.</p>
+            <pre className={s.report}>{report()}</pre>
+            <div className={s.actions}>
+              <button
+                type="button"
+                className={s.btn}
+                onClick={() => {
+                  void navigator.clipboard.writeText(report()).then(() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1800);
+                  });
+                }}
+              >
+                {copied ? "Copied" : "Copy summary"}
+              </button>
+              <button type="button" className={s.btnGhost} onClick={csv}>
+                Download daily CSV
+              </button>
             </div>
-            {games.map((r) => (
-              <div key={r.page} className={`${s.tr} ${s.funnelRow}`}>
-                <b>{gameName(r.page)}</b>
+          </section>
+          <section className={s.card}>
+            <h2>How these are counted</h2>
+            <ul className={s.defs}>
+              <li>
+                <b>Unique visitor</b>: one browser on one device. Counted once per day and once per calendar month with an anonymous id (a hash of the connection that changes every day and
+                every month and can&apos;t be traced back). No cookies, no IP addresses stored.
+              </li>
+              <li>
+                <b>Active player</b>: a unique visitor who started at least one game. Guest accounts don&apos;t count, so one person on two devices isn&apos;t two players twice over.
+              </li>
+              <li>
+                <b>Games played</b>: games started (and finished) on gamelake.com. Online games count once per player.
+              </li>
+              <li>
+                <b>Returning</b>: a visitor this month who came on two or more different days.
+              </li>
+              <li>Bots and crawlers are left out. Games embedded on other sites are counted separately (Embedded plays).</li>
+            </ul>
+          </section>
+        </>
+      )}
+    </>
+  );
+}
+
+type FunnelRow = { page: string; views: number; starts: number; finishes: number };
+const GAMES_PER_PAGE = 15;
+const catLabel = (c: string) => (c ? c[0].toUpperCase() + c.slice(1) : "Other");
+
+/** Games table: search, category chips, sort and pages, so it stays short however many games there are. */
+function GamesFunnel({ rows, range }: { rows: FunnelRow[]; range: number }) {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("all");
+  const [sort, setSort] = useState("opened");
+  const [page, setPage] = useState(0);
+  const catOf = (id: string) => games.find((g) => g.id === id)?.category ?? "other";
+  const cats = Array.from(new Set(rows.map((r) => catOf(r.page))));
+  const noteOf = (r: FunnelRow) => (r.views >= 20 && r.starts / r.views < 0.4 ? "Low start rate" : r.starts >= 20 && r.finishes / r.starts < 0.25 ? "Few finish" : "");
+
+  const needle = q.trim().toLowerCase();
+  const rate = (a: number, b: number) => (b ? a / b : Infinity);
+  const shown = rows
+    .filter((r) => (cat === "all" || catOf(r.page) === cat) && (!needle || gameName(r.page).toLowerCase().includes(needle)))
+    .sort((x, y) =>
+      sort === "started"
+        ? y.starts - x.starts
+        : sort === "startRate"
+          ? rate(x.starts, x.views) - rate(y.starts, y.views)
+          : sort === "finishRate"
+            ? rate(x.finishes, x.starts) - rate(y.finishes, y.starts)
+            : y.views - x.views,
+    );
+  const pages = Math.max(1, Math.ceil(shown.length / GAMES_PER_PAGE));
+  const at = Math.min(page, pages - 1);
+  const slice = shown.slice(at * GAMES_PER_PAGE, (at + 1) * GAMES_PER_PAGE);
+
+  return (
+    <section className={s.card}>
+      <h2>Games · last {range} days</h2>
+      <p className={s.muted}>Page opened → game started → game finished. A low “started” share means the page doesn&apos;t pull people in; a low “finished” share means the game loses them.</p>
+      <div className={s.toolbar}>
+        <input
+          type="search"
+          placeholder={`Search ${rows.length} games`}
+          aria-label="Search games"
+          value={q}
+          onChange={(e) => {
+            setQ(e.target.value);
+            setPage(0);
+          }}
+        />
+        <select
+          aria-label="Sort games"
+          value={sort}
+          onChange={(e) => {
+            setSort(e.target.value);
+            setPage(0);
+          }}
+        >
+          <option value="opened">Most opened</option>
+          <option value="started">Most started</option>
+          <option value="startRate">Lowest start rate</option>
+          <option value="finishRate">Lowest finish rate</option>
+        </select>
+      </div>
+      <div className={s.pills} role="group" aria-label="Category">
+        {["all", ...cats].map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={cat === c}
+            onClick={() => {
+              setCat(c);
+              setPage(0);
+            }}
+          >
+            {c === "all" ? "All" : catLabel(c)} <small>{c === "all" ? rows.length : rows.filter((r) => catOf(r.page) === c).length}</small>
+          </button>
+        ))}
+      </div>
+      {slice.length ? (
+        <div className={s.table}>
+          <div className={`${s.tr} ${s.th} ${s.gamesRow}`}>
+            <span>Game</span>
+            <span>Opened</span>
+            <span>Started</span>
+            <span>Finished</span>
+            <span>Note</span>
+          </div>
+          {slice.map((r) => {
+            const note = noteOf(r);
+            return (
+              <div key={r.page} className={`${s.tr} ${s.gamesRow}`}>
+                <span>
+                  <b>{gameName(r.page)}</b> <small className={s.dim}>{catLabel(catOf(r.page))}</small>
+                </span>
                 <span>{n0(r.views)}</span>
                 <span>
                   {n0(r.starts)} <small className={s.dim}>{shareOrTimes(r.starts, r.views)}</small>
@@ -432,65 +678,59 @@ function Overview() {
                 <span>
                   {n0(r.finishes)} <small className={s.dim}>{shareOrTimes(r.finishes, r.starts)}</small>
                 </span>
+                <span>{note && <i className={s.noteTag}>{note}</i>}</span>
               </div>
+            );
+          })}
+        </div>
+      ) : (
+        <p className={s.muted}>No games match.</p>
+      )}
+      <div className={s.pager}>
+        <span className={s.muted}>
+          {shown.length ? `Showing ${at * GAMES_PER_PAGE + 1} to ${at * GAMES_PER_PAGE + slice.length} of ${shown.length}` : ""}
+        </span>
+        {pages > 1 && (
+          <div className={s.pills}>
+            <button type="button" aria-label="Previous page" disabled={at === 0} onClick={() => setPage(at - 1)}>
+              ‹
+            </button>
+            {Array.from({ length: pages }, (_, i) => (
+              <button key={i} type="button" aria-pressed={i === at} aria-label={`Page ${i + 1}`} onClick={() => setPage(i)}>
+                {i + 1}
+              </button>
             ))}
+            <button type="button" aria-label="Next page" disabled={at === pages - 1} onClick={() => setPage(at + 1)}>
+              ›
+            </button>
           </div>
-        ) : (
-          <p className={s.muted}>No games played in this period yet.</p>
         )}
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section className={s.card}>
-        <h2>Month by month</h2>
-        <p className={s.muted}>
-          True unique visitors per calendar month{a.monthsSince ? `, counted since ${new Date(`${a.monthsSince}T12:00:00Z`).toLocaleDateString("en", { day: "numeric", month: "long", year: "numeric" })}` : ""}.
-        </p>
-        {a.months.length ? (
-          <div className={s.table}>
-            <div className={`${s.tr} ${s.th} ${s.funnelRow}`}>
-              <span>Month</span>
-              <span>Unique visitors</span>
-              <span>Active players</span>
-              <span>Returning</span>
-            </div>
-            {a.months.map((m) => (
-              <div key={m.month} className={`${s.tr} ${s.funnelRow}`}>
-                <b>{monthName(m.month)}</b>
-                <span>{n0(m.visitors)}</span>
-                <span>
-                  {n0(m.players)} <small className={s.dim}>{pctOf(m.players, m.visitors)}</small>
-                </span>
-                <span>
-                  {n0(m.returning)} <small className={s.dim}>{pctOf(m.returning, m.visitors)}</small>
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className={s.muted}>Nothing counted yet.</p>
-        )}
-      </section>
-
-      <section className={s.card}>
-        <h2>How these are counted</h2>
-        <ul className={s.defs}>
-          <li>
-            <b>Unique visitor</b>: one browser on one device. Counted once per day and once per calendar month with an anonymous id (a hash of the connection that changes every day and
-            every month and can&apos;t be traced back). No cookies, no IP addresses stored.
-          </li>
-          <li>
-            <b>Active player</b>: a unique visitor who started at least one game. Guest accounts don&apos;t count, so one person on two devices isn&apos;t two players twice over.
-          </li>
-          <li>
-            <b>Games played</b>: games started (and finished) on gamelake.com. Online games count once per player.
-          </li>
-          <li>
-            <b>Returning</b>: a visitor this month who came on two or more different days.
-          </li>
-          <li>Bots and crawlers are left out. Games embedded on other sites are counted separately (Embedded plays).</li>
+function PlayerList({ title, rows, empty }: { title: string; rows: PlayerRow[]; empty: string }) {
+  return (
+    <div>
+      <h3 className={s.listTitle}>{title}</h3>
+      {rows.length ? (
+        <ul className={s.playerList}>
+          {rows.map((p) => (
+            <li key={p.id}>
+              <span className={s.who}>
+                {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b> <em>@{p.username}</em>
+              </span>
+              <span>Level {p.level}</span>
+              <span>{n0(p.plays)} games</span>
+              <span className={s.dim}>{ago(p.seen_at)}</span>
+            </li>
+          ))}
         </ul>
-      </section>
-    </>
+      ) : (
+        <p className={s.muted}>{empty}</p>
+      )}
+    </div>
   );
 }
 
