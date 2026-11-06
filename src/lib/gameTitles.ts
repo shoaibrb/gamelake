@@ -349,23 +349,23 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     es: {
       title: "Minigolf online gratis",
-      description: "Juega al minigolf online gratis: nueve hoyos con molinos, troncos, cuestas y agua. Recorrido diario, con amigos de 2 a 4 jugadores. Sin descargas.",
+      description: "Juega al minigolf online gratis: nueve hoyos con molinos, troncos, cuestas y agua. Recorrido diario, de 2 a 4 jugadores y carreras online. Sin descargas.",
     },
     pt: {
       title: "Mini Golf online grátis",
-      description: "Jogue mini golf grátis online: nove buracos com moinhos, troncos, rampas e água. Percurso diário, com amigos de 2 a 4 jogadores. Sem download.",
+      description: "Jogue mini golf grátis online: nove buracos com moinhos, troncos, rampas e água. Percurso diário, de 2 a 4 jogadores e corridas online. Sem download.",
     },
     tr: {
       title: "Mini Golf oyna: ücretsiz online oyun",
-      description: "Ücretsiz mini golf oyna: yel değirmenleri, kütükler, eğimler ve su ile dokuz delik. Günlük parkur, arkadaşlarla 2-4 oyuncu. İndirme yok.",
+      description: "Ücretsiz mini golf oyna: yel değirmenleri, kütükler, eğimler ve su ile dokuz delik. Günlük parkur, 2-4 oyuncu ve online yarış. İndirme yok.",
     },
     fr: {
       title: "Mini-golf en ligne gratuit",
-      description: "Jouez au mini-golf en ligne gratuitement : neuf trous avec moulins, troncs, pentes et eau. Parcours du jour, entre amis de 2 à 4 joueurs.",
+      description: "Jouez au mini-golf en ligne gratuitement : neuf trous avec moulins, troncs, pentes et eau. Parcours du jour, de 2 à 4 joueurs et courses en ligne.",
     },
     de: {
       title: "Minigolf spielen: kostenlos online",
-      description: "Minigolf kostenlos online: neun Bahnen mit Windmühlen, Baumstämmen, Schrägen und Wasser. Tagesplatz, mit Freunden zu zweit bis viert, ohne Download.",
+      description: "Minigolf kostenlos online spielen: neun Bahnen mit Windmühlen, Baumstämmen, Schrägen und Wasser. Tagesplatz, 2–4 Spieler und Online-Rennen. Ohne Download.",
     },
   },
   whackamole: {

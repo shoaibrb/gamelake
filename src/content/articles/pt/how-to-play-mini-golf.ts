@@ -157,6 +157,7 @@ const article: TranslatedArticle = {
             "**Fácil, Médio e Difícil** são percursos de nove buracos. O Fácil é todo cercado e mostra uma linha pontilhada no começo de cada tacada; o Médio e o Difícil têm água aberta, troncos, moinhos e rampas.",
             "**Diário:** um percurso novo de nove buracos todo dia, igual para todos, com três buracos fáceis, três médios e três difíceis.",
             "**2–4 jogadores:** passe um celular de mão em mão. Cada jogador termina o buraco na sua vez, e o cartão compartilhado guarda as tacadas de todos.",
+            "**Corrida:** jogue os mesmos nove buracos que alguém online ao mesmo tempo. Vence quem usar menos tacadas; terminar mais buracos vence terminar menos.",
             "**Me ensina:** o Hops desenha uma boa linha e a força para a sua próxima tacada e explica por que funciona.",
           ],
         },

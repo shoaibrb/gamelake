@@ -120,7 +120,7 @@ const en: GolfStrings = {
   practice:
     "Hops' Teach me putts helped this round, so it's practice: it stays off your best score and the leaderboard.",
   race: {
-    intro: "Same nine holes for both of you. Fewest strokes wins.",
+    intro: "Same nine holes for everyone. Fewest strokes wins.",
     holes: (d, o) => `${d}/${o} holes`,
     finished: (s) => `Finished in ${s} strokes. Waiting for the others…`,
     wait: "Waiting for the others to finish…",
@@ -212,7 +212,7 @@ const es: GolfStrings = {
   practice:
     "Esta ronda usó los golpes de Enséñame de Hops, así que es de práctica: no cuenta para tu récord ni para la clasificación.",
   race: {
-    intro: "Los mismos nueve hoyos para los dos. Gana quien use menos golpes.",
+    intro: "Los mismos nueve hoyos para todos. Gana quien use menos golpes.",
     holes: (d, o) => `${d}/${o} hoyos`,
     finished: (s) => `Terminaste en ${s} golpes. Esperando a los demás…`,
     wait: "Esperando a que terminen los demás…",
@@ -314,7 +314,7 @@ const pt: GolfStrings = {
     "Esta rodada usou as tacadas do Me ensina do Hops, então é treino: não conta para o seu recorde nem para o ranking.",
   race: {
     intro:
-      "Os mesmos nove buracos para vocês dois. Vence quem usar menos tacadas.",
+      "Os mesmos nove buracos para todos. Vence quem usar menos tacadas.",
     holes: (d, o) => `${d}/${o} buracos`,
     finished: (s) => `Terminou com ${s} tacadas. Esperando os outros…`,
     wait: "Esperando os outros terminarem…",
@@ -416,7 +416,7 @@ const tr: GolfStrings = {
   practice:
     "Bu turda Hops'un Öğret vuruşları kullanıldı, yani antrenman sayılır: en iyi skoruna ve sıralamaya girmez.",
   race: {
-    intro: "İkiniz için de aynı dokuz delik. En az vuruşla bitiren kazanır.",
+    intro: "Herkes için aynı dokuz delik. En az vuruşla bitiren kazanır.",
     holes: (d, o) => `${d}/${o} delik`,
     finished: (s) => `${s} vuruşta bitirdin. Diğerleri bekleniyor…`,
     wait: "Diğerlerinin bitirmesi bekleniyor…",
@@ -508,7 +508,7 @@ const fr: GolfStrings = {
   practice:
     "Cette partie a utilisé les coups d'Apprends-moi de Hops : c'est de l'entraînement, hors record et hors classement.",
   race: {
-    intro: "Les mêmes neuf trous pour vous deux. Le moins de coups gagne.",
+    intro: "Les mêmes neuf trous pour tout le monde. Le moins de coups gagne.",
     holes: (d, o) => `${d}/${o} trous`,
     finished: (s) => `Terminé en ${s} coups. On attend les autres…`,
     wait: "On attend que les autres finissent…",
@@ -615,7 +615,7 @@ const de: GolfStrings = {
   practice:
     "In dieser Runde hat Hops' Zeig's mir geholfen, also ist sie Training: Sie zählt nicht für deinen Rekord und die Bestenliste.",
   race: {
-    intro: "Dieselben neun Bahnen für euch beide. Wenigste Schläge gewinnen.",
+    intro: "Dieselben neun Bahnen für alle. Wenigste Schläge gewinnen.",
     holes: (d, o) => `${d}/${o} Bahnen`,
     finished: (s) => `Fertig mit ${s} Schlägen. Warte auf die anderen…`,
     wait: "Warte, bis die anderen fertig sind…",

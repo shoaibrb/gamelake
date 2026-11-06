@@ -742,7 +742,7 @@ const tr: GuideSet = {
     },
     minigolf: {
       intro:
-        "Mini golfü ücretsiz online oyna: topu nilüferlerin, ahşap iskelelerin ve taş yolların üzerinden vur, duvarlardan sektir ve en az vuruşla deliğe sok. Her parkurda dokuz delik; hareket eden kütükler, yel değirmenleri, eğimler, tamponlar, kum ve su var. Tek başına oyna ya da telefonu 4 oyuncuya kadar elden ele geçir. İndirme yok, telefona uygun.",
+        "Mini golfü ücretsiz online oyna: topu nilüferlerin, ahşap iskelelerin ve taş yolların üzerinden vur, duvarlardan sektir ve en az vuruşla deliğe sok. Her parkurda dokuz delik; hareket eden kütükler, yel değirmenleri, eğimler, tamponlar, kum ve su var. Tek başına oyna, telefonu 4 oyuncuya kadar elden ele geçir ya da online yarış. İndirme yok, telefona uygun.",
       howTo: [
         "Sapan gerer gibi sahanın herhangi bir yerinden geri sürükle. Ok, yönü ve gücü gösterir: ne kadar çok çekersen vuruş o kadar sert olur. Vurmak için bırak.",
         "Topu en az vuruşla deliğe sok. Her deliğin bir parı vardır: iyi bir oyuncunun ihtiyaç duyduğu vuruş sayısı.",
@@ -763,7 +763,7 @@ const tr: GuideSet = {
         ["Mini golfte par ne demek?", "Par, iyi bir oyuncunun bir delik için ihtiyaç duyduğu vuruş sayısıdır; mini golfte genelde 2 ya da 3'tür. Parın bir altı birdie, iki altı eagle, bir üstü bogey'dir. İlk vuruşta sokmak tek vuruşta deliktir."],
         ["Top suya düşerse ne olur?", "Bir ceza vuruşu alırsın ve vurduğun yerden tekrar oynarsın. Yani suya düşmek toplam iki vuruşa mal olur: vuruşun kendisi ve ceza."],
         ["Tek vuruşta delik nasıl yapılır?", "Deliğe giden yolu açık olan ya da tek bir duvar sekmesiyle doğrudan deliğe giden delikleri seç, topun deliğin hemen gerisinde duracağı kadar yumuşak vur. Hızlı toplar deliğin üstünden atlar."],
-        ["Arkadaşlarımla mini golf oynayabilir miyim?", "Evet. Tek telefonu ya da bilgisayarı elden ele geçirmek için 2–4 oyuncu seç: herkes sırayla deliği bitirir, skor kartı herkesin vuruşunu tutar."],
+        ["Arkadaşlarımla mini golf oynayabilir miyim?", "Evet. Tek telefonu ya da bilgisayarı elden ele geçirmek için 2–4 oyuncu seç: herkes sırayla deliği bitirir, skor kartı herkesin vuruşunu tutar. Ya da aynı dokuz deliği biriyle aynı anda online oynamak için Yarış'ı seç."],
         ["Günlük mini golf parkuru var mı?", "Evet. Günlük, her gün herkes için aynı olan yeni bir dokuz delikli parkurdur: üç kolay, üç orta ve üç zor delik."],
         ["Bu mini golf oyunu ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik gerekmez."],
       ],

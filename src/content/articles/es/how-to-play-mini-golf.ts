@@ -157,6 +157,7 @@ const article: TranslatedArticle = {
             "**Fácil, Medio y Difícil** son recorridos de nueve hoyos. Fácil tiene paredes por todas partes y una línea de puntos que muestra el comienzo de cada golpe; Medio y Difícil añaden agua abierta, troncos, molinos y cuestas.",
             "**Diario:** un recorrido nuevo de nueve hoyos cada día, igual para todos, con tres hoyos fáciles, tres medios y tres difíciles.",
             "**2–4 jugadores:** pasaos un mismo móvil. Cada jugador termina el hoyo por turnos y la tarjeta compartida guarda los golpes de todos.",
+            "**Carrera:** juega los mismos nueve hoyos que alguien online a la vez. Gana quien use menos golpes; terminar más hoyos gana a terminar menos.",
             "**Enséñame:** Hops dibuja una buena línea y una buena fuerza para tu próximo golpe y te explica por qué funciona.",
           ],
         },
