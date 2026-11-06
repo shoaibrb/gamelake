@@ -73,7 +73,7 @@ function HBars({ rows }: { rows: { label: string; n: number; sub?: string }[] })
     </div>
   );
 }
-type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; created_at: number; seen_at: number; plays?: number };
+type Player = { id: string; name: string; username: string | null; level: number; hat: string; banned: number; country?: string | null; created_at: number; seen_at: number; plays?: number };
 type Score = { id: number; game: string; mode: string; score: number; won: number; created_at: number; user_id?: string; name?: string; username?: string | null; banned?: number };
 type Ads = { enabled: boolean; client: string; slots: Record<string, { on: boolean; id: string }> };
 
@@ -232,7 +232,7 @@ type Analytics = {
   topPlayers: PlayerRow[];
   newPlayers: PlayerRow[];
 };
-type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; seen_at: number; plays: number };
+type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; country?: string | null; seen_at: number; plays: number };
 type Sub = "overview" | "audience" | "games" | "trends" | "sponsor";
 
 const regionNames = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames(["en"], { type: "region" }) : null;
@@ -713,6 +713,21 @@ function GamesFunnel({ rows, range }: { rows: FunnelRow[]; range: number }) {
   );
 }
 
+/** Small flag image (public/flags, drawn the same on every device) with the country name for hover and screen readers. */
+function Flag({ code }: { code?: string | null }) {
+  if (!code || !/^[A-Za-z]{2}$/.test(code)) return null;
+  let name = code.toUpperCase();
+  try {
+    name = new Intl.DisplayNames(["en"], { type: "region" }).of(name) ?? name;
+  } catch {
+    /* keep the code */
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/flags/${code.toLowerCase()}.svg`} alt={name} title={name} width={18} height={12} style={{ borderRadius: 2, verticalAlign: "-1px" }} />
+  );
+}
+
 function PlayerList({ title, rows, empty }: { title: string; rows: PlayerRow[]; empty: string }) {
   return (
     <div>
@@ -722,7 +737,7 @@ function PlayerList({ title, rows, empty }: { title: string; rows: PlayerRow[]; 
           {rows.map((p) => (
             <li key={p.id}>
               <span className={s.who}>
-                {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b> <em>@{p.username}</em>
+                {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b> <em>@{p.username}</em> <Flag code={p.country} />
               </span>
               <span>Level {p.level}</span>
               <span>{n0(p.plays)} games</span>
@@ -779,6 +794,7 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
             <span className={s.who}>
               {hatEmoji[p.hat] || <HopsBadge size={16} />} <b>{p.name}</b>
               {p.username ? <em>@{p.username}</em> : <em className={s.dim}>guest</em>}
+              <Flag code={p.country} />
               {!!p.banned && <i className={s.ban}>banned</i>}
             </span>
             <span>{p.level}</span>
@@ -835,7 +851,7 @@ function PlayerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               {hatEmoji[d.user.hat] || <HopsBadge size={16} />} {d.user.name}
             </h2>
             <p className={s.muted}>
-              {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
+              <Flag code={d.user.country} /> {d.user.username ? `@${d.user.username}` : "Guest"} · Level {d.user.level} · joined {ago(d.user.created_at)} · seen {ago(d.user.seen_at)}
               {!!d.user.banned && (
                 <>
                   {" "}

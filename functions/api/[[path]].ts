@@ -10,7 +10,7 @@ import { allowedEndpoint, sendDueReminders, vapidKeys } from "../../server/push"
 import { isTableGame } from "../../src/games/shared/tableProtocol";
 import { EMBED_BLOCKS_SCHEMA, embedBlocks, findBlock, invalidateEmbedBlocks } from "../../server/embedBlocks";
 import { VISITOR_SCHEMA, visitorId } from "../../server/visitors";
-import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, migrateCounters, recordEvent } from "../../server/analytics";
+import { ANALYTICS_MIGRATIONS, ANALYTICS_SCHEMA, analytics, countryOf, migrateCounters, recordEvent } from "../../server/analytics";
 import { cleanLook } from "../../src/lib/sponsorLook";
 import { MAX_IMAGE_CHARS, SPONSOR_SCHEMA, cleanDates, cleanLabel, cleanLink, deleteArt, isGameId, parseImage, publicSponsors, readSponsors, saveArt, serveArt, writeSponsors } from "../../server/sponsors";
 import { PERMS, STAFF_SCHEMA, cleanPerms, cleanRole, ownerNames, permFor, staffFor, type Staff } from "../../server/staff";
@@ -33,6 +33,15 @@ type User = {
   level: number;
   created_at: number;
 };
+
+/** Two-letter country from Cloudflare for a player's profile (never the IP or a city); null when unknown. */
+function playerCountry(req: Request): string | null {
+  const c = countryOf(req);
+  return c === "XX" || c === "T1" ? null : c;
+}
+
+/** EU/EEA, UK, Switzerland (ePrivacy/GDPR), plus Türkiye and Brazil (our Turkish and Portuguese readers' laws). */
+const CONSENT_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH TR BR".split(" "));
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -151,7 +160,7 @@ const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "ca
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, ...ANALYTICS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
@@ -457,9 +466,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const name = `${GUEST_WORDS[Math.floor(Math.random() * GUEST_WORDS.length)]}${100 + Math.floor(Math.random() * 900)}`;
       await db
         .prepare(
-          "INSERT INTO users (id, name, created_at, seen_at) VALUES (?, ?, ?, ?)",
+          "INSERT INTO users (id, name, created_at, seen_at, country) VALUES (?, ?, ?, ?, ?)",
         )
-        .bind(id, name, now(), now())
+        .bind(id, name, now(), now(), playerCountry(req))
         .run();
       const token = await newSession(db, id);
       return json({
@@ -728,6 +737,10 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       const sponsors = publicSponsors(await readSponsors(db));
       return json({ ads, sponsors }, 200, { "cache-control": "public, max-age=60" });
     }
+    // Where the law asks for an opt-in before analytics cookies. Nothing is stored; the country is not kept.
+    if (path === "region" && method === "GET") {
+      return json({ ask: CONSENT_REGIONS.has(countryOf(req)) || countryOf(req) === "XX" }, 200, { "cache-control": "no-store" });
+    }
     const art = /^sponsor-(?:art|back)\/([a-z0-9:]{2,40})$/.exec(path);
     if (art && method === "GET") return await serveArt(db, art[1]);
 
@@ -737,8 +750,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
     if (path === "me" && method === "GET") {
       await db
-        .prepare("UPDATE users SET seen_at = ? WHERE id = ?")
-        .bind(now(), user.id)
+        .prepare("UPDATE users SET seen_at = ?, country = COALESCE(?, country) WHERE id = ?")
+        .bind(now(), playerCountry(req), user.id)
         .run();
       const row = await db
         .prepare("SELECT profile, profile_at FROM users WHERE id = ?")
@@ -818,9 +831,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       if (!cols) return fail(400, "bad_profile");
       await db
         .prepare(
-          "UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, seen_at = ? WHERE id = ?",
+          "UPDATE users SET profile = ?, profile_at = ?, hat = ?, level = ?, seen_at = ?, country = COALESCE(?, country) WHERE id = ?",
         )
-        .bind(cols.text, now(), cols.hat, cols.level, now(), user.id)
+        .bind(cols.text, now(), cols.hat, cols.level, now(), playerCountry(req), user.id)
         .run();
       return json({ ok: true, hat: cols.hat, level: cols.level });
     }
@@ -998,7 +1011,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
     if (filter === "banned") where += " AND u.banned = 1";
     const rows = await db
       .prepare(
-        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.created_at, u.seen_at,
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.banned, u.country, u.created_at, u.seen_at,
           (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
          FROM users u WHERE ${where} ORDER BY u.seen_at DESC LIMIT 50 OFFSET ?`,
       )
@@ -1012,7 +1025,7 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
   if (pm) {
     const id = pm[1];
     if (method === "GET") {
-      const u = await db.prepare("SELECT id, name, username, level, hat, banned, created_at, seen_at FROM users WHERE id = ?").bind(id).first();
+      const u = await db.prepare("SELECT id, name, username, level, hat, banned, country, created_at, seen_at FROM users WHERE id = ?").bind(id).first();
       if (!u) return fail(404, "not_found");
       const scores = await db.prepare("SELECT id, game, mode, score, won, created_at FROM scores WHERE user_id = ? ORDER BY created_at DESC LIMIT 50").bind(id).all();
       return json({ user: u, scores: scores.results ?? [] });

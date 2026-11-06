@@ -4,13 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Locale } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n";
-import { CONSENT_EVENT, getConsent, isIgnored, loadAnalytics, openConsent, setConsent } from "@/lib/consent";
+import { CONSENT_EVENT, getConsent, isIgnored, loadAnalytics, mustAsk, openConsent, setConsent } from "@/lib/consent";
 import s from "./consent.module.css";
 
 const TEXT: Record<Locale, { title: string; body: string; accept: string; decline: string; more: string; settings: string }> = {
   en: {
     title: "Cookies",
-    body: "We'd like to use Google Analytics cookies to see which games people enjoy. Games work the same either way, and nothing is loaded unless you accept.",
+    body: "We use analytics cookies to see which games are loved. Your choice, either way.",
     accept: "Accept",
     decline: "Decline",
     more: "Privacy policy",
@@ -18,7 +18,7 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
   },
   es: {
     title: "Cookies",
-    body: "Nos gustaría usar cookies de Google Analytics para saber qué juegos disfruta la gente. Los juegos funcionan igual y no se carga nada si no aceptas.",
+    body: "Usamos cookies de analítica para saber qué juegos gustan. Tú decides.",
     accept: "Aceptar",
     decline: "Rechazar",
     more: "Política de privacidad",
@@ -26,7 +26,7 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
   },
   pt: {
     title: "Cookies",
-    body: "Gostaríamos de usar cookies do Google Analytics para saber de que jogos as pessoas gostam. Os jogos funcionam da mesma forma e nada é carregado se você não aceitar.",
+    body: "Usamos cookies de análise para saber de que jogos gostam. A escolha é sua.",
     accept: "Aceitar",
     decline: "Recusar",
     more: "Política de privacidade",
@@ -34,7 +34,7 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
   },
   tr: {
     title: "Çerezler",
-    body: "Hangi oyunların sevildiğini görmek için Google Analytics çerezleri kullanmak istiyoruz. Oyunlar her iki durumda da aynı çalışır; kabul etmezseniz hiçbir şey yüklenmez.",
+    body: "Hangi oyunların sevildiğini görmek için analiz çerezleri kullanırız. Seçim sizin.",
     accept: "Kabul et",
     decline: "Reddet",
     more: "Gizlilik politikası",
@@ -42,7 +42,7 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
   },
   fr: {
     title: "Cookies",
-    body: "Nous aimerions utiliser les cookies de Google Analytics pour savoir quels jeux plaisent. Les jeux fonctionnent de la même façon et rien n'est chargé si vous n'acceptez pas.",
+    body: "Nous utilisons des cookies de mesure pour savoir quels jeux plaisent. À vous de choisir.",
     accept: "Accepter",
     decline: "Refuser",
     more: "Politique de confidentialité",
@@ -50,7 +50,7 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
   },
   de: {
     title: "Cookies",
-    body: "Wir möchten Google-Analytics-Cookies verwenden, um zu sehen, welche Spiele gefallen. Die Spiele funktionieren in beiden Fällen gleich, und ohne deine Zustimmung wird nichts geladen.",
+    body: "Wir nutzen Analyse-Cookies, um zu sehen, welche Spiele gefallen. Du entscheidest.",
     accept: "Akzeptieren",
     decline: "Ablehnen",
     more: "Datenschutzerklärung",
@@ -77,11 +77,21 @@ export function ConsentBanner({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     if (isIgnored()) return;
-    loadAnalytics();
-    if (getConsent() === null) setOpen(true);
+    let alive = true;
+    // asked once per browser: after any choice this never shows again (except via the footer link)
+    if (getConsent() === null) {
+      mustAsk().then((ask) => {
+        if (!alive) return;
+        if (ask) setOpen(true);
+        else loadAnalytics(true);
+      });
+    } else loadAnalytics();
     const reopen = () => setOpen(true);
     window.addEventListener(CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(CONSENT_EVENT, reopen);
+    return () => {
+      alive = false;
+      window.removeEventListener(CONSENT_EVENT, reopen);
+    };
   }, []);
 
   if (!open) return null;

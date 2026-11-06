@@ -93,7 +93,7 @@ export async function recordEvent(db: D1Database, req: Request, day: string, e: 
 
 const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
 
-export type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; seen_at: number; plays: number };
+export type PlayerRow = { id: string; name: string; username: string; level: number; hat: string; country: string | null; seen_at: number; plays: number };
 
 export type Analytics = Awaited<ReturnType<typeof analytics>>;
 
@@ -158,7 +158,7 @@ export async function analytics(db: D1Database, range: number, owners: string[] 
       db.prepare("SELECT MIN(day) AS d FROM visitor_months").first<{ d: string | null }>().catch(() => null),
       // People, not browsers: only registered accounts are listed, so one person on two devices appears once.
       all<PlayerRow>(
-        `SELECT u.id, u.name, u.username, u.level, u.hat, u.seen_at, COUNT(*) AS plays
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.country, u.seen_at, COUNT(*) AS plays
          FROM scores s JOIN users u ON u.id = s.user_id
          WHERE s.created_at >= ? AND u.username IS NOT NULL AND u.banned = 0 AND ${notStaff}
          GROUP BY u.id ORDER BY plays DESC, u.seen_at DESC LIMIT 5`,
@@ -166,7 +166,7 @@ export async function analytics(db: D1Database, range: number, owners: string[] 
         ...owners,
       ),
       all<PlayerRow>(
-        `SELECT u.id, u.name, u.username, u.level, u.hat, u.seen_at, (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
+        `SELECT u.id, u.name, u.username, u.level, u.hat, u.country, u.seen_at, (SELECT COUNT(*) FROM scores s WHERE s.user_id = u.id) AS plays
          FROM users u WHERE u.username IS NOT NULL AND u.banned = 0 AND ${notStaff}
          ORDER BY u.created_at DESC LIMIT 5`,
         ...owners,

@@ -66,7 +66,7 @@ const en: LegalSet = {
       {
         heading: "What is stored on our servers",
         body: [
-          "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, chosen hat and game progress, so it can be restored on another device.",
+          "Player profile: a random player ID, your nickname (a random one like \"Ripple902\" until you change it), your level, chosen hat and game progress, so it can be restored on another device. We also keep an approximate country (a two-letter code from Cloudflare, never your IP address or city), shown to our team next to your profile.",
           "Account (only if you create one): your username and a securely hashed password. We never store your password itself, and we don't ask for an email address.",
           "Scores: the game, mode, score, whether you won and when you played, so leaderboards and your history work. Your nickname, hat and level are shown publicly on leaderboards.",
           "Anonymous usage counts: each day we count how many times pages are opened and games are started and finished, by language and type of device (phone, tablet or desktop). These counts are not linked to you, your device or your IP address. To tell visitors apart from page views, each visit also gets a daily visitor code: a one-way code made from your IP address and browser type mixed with a random key that changes every day and is then deleted. We never store the IP address; the code can't be traced back to you, is different every day and is deleted after 35 days.",
@@ -90,7 +90,7 @@ const en: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake does not use cookies for playing. We set one security cookie for site administrators. With your consent only, we also use Google Analytics (by Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. A banner asks you once; \"Decline\" works as well as \"Accept\", nothing from Google loads before you accept, and you can change your mind at any time with \"Cookie settings\" in the footer (declining deletes the cookies). If we add advertising in the future, we will ask for your consent where the law requires it and update this policy first.",
+          "GameLake does not use cookies for playing. We set one security cookie for site administrators. We also use Google Analytics (Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. Where the law requires your consent (the EU/EEA, the UK, Switzerland, Türkiye and Brazil) we ask once, with a small notice, and nothing from Google loads unless you accept; \"Decline\" works as well as \"Accept\". Elsewhere, including the United States, Google Analytics runs unless you opt out. Everywhere you can change your choice at any time with \"Cookie settings\" in the footer (declining deletes the cookies), and we honour the Global Privacy Control signal from your browser. If we add advertising in the future, we will ask for your consent where the law requires it and update this policy first.",
         ],
       },
       {

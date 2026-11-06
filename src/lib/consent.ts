@@ -2,12 +2,13 @@
  * Cookie choice and the "don't count this browser" flag.
  *
  * - Our own counters (src/lib/track.ts) use no cookies and need no consent.
- * - Google Analytics sets cookies, so it is loaded only after the visitor says yes.
+ * - Google Analytics sets cookies: loaded only after "yes" where an opt-in is required (mustAsk), elsewhere until "no".
  * - The ignore flag keeps the owner, staff and test runs out of both counts.
  */
 export const GA_ID = "G-SGMZ52QJ81";
 const CONSENT_KEY = "gl_consent";
 const IGNORE_KEY = "gl_ignore";
+const REGION_KEY = "gl_region";
 export const CONSENT_EVENT = "gl-consent-open";
 
 export type Consent = "yes" | "no" | null;
@@ -56,12 +57,40 @@ export function setConsent(value: "yes" | "no") {
   else clearGoogleCookies();
 }
 
+/**
+ * Does this visitor need to be asked? Only where the law requires an opt-in (EU/EEA, UK, Switzerland, Türkiye,
+ * Brazil). Elsewhere, including the US, analytics runs unless they opt out (footer "Cookie settings") or send the
+ * Global Privacy Control signal. If the country can't be worked out we ask, to be safe. Cached for a day.
+ */
+export async function mustAsk(): Promise<boolean> {
+  try {
+    const c = JSON.parse(read(REGION_KEY) || "null") as { ask: boolean; at: number } | null;
+    if (c && Date.now() - c.at < 864e5) return c.ask;
+  } catch {
+    /* fetch below */
+  }
+  try {
+    const r = await fetch("/api/region", { cache: "no-store" });
+    const ask = !!(await r.json()).ask;
+    write(REGION_KEY, JSON.stringify({ ask, at: Date.now() }));
+    return ask;
+  } catch {
+    return true;
+  }
+}
+
+export function globalPrivacyControl(): boolean {
+  return !!(navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl;
+}
+
 let loaded = false;
 
-/** Loads Google Analytics once, and only if the visitor agreed and isn't on the ignore list. */
-export function loadAnalytics() {
+/** Loads Google Analytics once: after a "yes", or (outside opt-in regions) when there was no "no". */
+export function loadAnalytics(optOutRegion = false) {
   if (typeof window === "undefined" || loaded) return;
-  if (isIgnored() || getConsent() !== "yes") return;
+  if (isIgnored()) return;
+  const c = getConsent();
+  if (c === "no" || (c !== "yes" && !(optOutRegion && !globalPrivacyControl()))) return;
   loaded = true;
   const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void };
   w.dataLayer = w.dataLayer || [];
