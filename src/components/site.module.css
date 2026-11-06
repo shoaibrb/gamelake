@@ -1293,3 +1293,29 @@
 .catLink:hover {
   color: var(--ink);
 }
+.filterSubs .filterChip {
+  min-height: 32px;
+  font-size: 13px;
+  background: transparent;
+}
+.filterSubs .filterChip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+/* category pages: one block per genre */
+.genreSection + .genreSection {
+  margin-top: var(--space-8);
+}
+.genreTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 var(--space-3);
+  font: 800 22px / 1.2 var(--font-display);
+}
+.genreTitle span {
+  font: 700 14px var(--font-sans);
+  color: var(--ink-muted);
+}

@@ -210,3 +210,61 @@ export function categoryCopy(locale: Locale, cat: Category) {
   ];
   return { h1: w.h1(p), title: `${w.title(p)} | GameLake`, description, intro, faq, list };
 }
+
+/* ---------- Genres: the sections inside each category ---------- */
+
+type L = Record<Locale, string>;
+export type Genre = { id: string; category: Category; name: L; games: string[] };
+
+/**
+ * Every game belongs to exactly one genre (checked below, so a new game that isn't
+ * listed here stops the build). Order here = order on the guides, category and
+ * developers pages.
+ */
+export const GENRES: Genre[] = [
+  { id: "strategy", category: "board", games: ["chess", "checkers", "reversi", "morris", "connect4", "tictactoe", "dotsandboxes", "battleship", "mancala"],
+    name: { en: "Strategy classics", es: "Clásicos de estrategia", pt: "Clássicos de estratégia", tr: "Klasik strateji oyunları", fr: "Classiques de stratégie", de: "Strategie-Klassiker" } },
+  { id: "race", category: "board", games: ["ludo", "backgammon", "chinesecheckers"],
+    name: { en: "Race games", es: "Juegos de recorrido", pt: "Jogos de percurso", tr: "Yarış oyunları", fr: "Jeux de parcours", de: "Laufspiele" } },
+  { id: "dice", category: "board", games: ["shutthebox", "farkle", "yatzy"],
+    name: { en: "Dice games", es: "Juegos de dados", pt: "Jogos de dados", tr: "Zar oyunları", fr: "Jeux de dés", de: "Würfelspiele" } },
+  { id: "tiles", category: "board", games: ["dominoes", "okey"],
+    name: { en: "Tile games", es: "Juegos de fichas", pt: "Jogos de peças", tr: "Taş oyunları", fr: "Jeux de tuiles", de: "Steinspiele" } },
+  { id: "solitaire", category: "cards", games: ["solitaire", "spider", "freecell", "pyramid", "golf", "tripeaks"],
+    name: { en: "Solitaire", es: "Solitarios", pt: "Paciências", tr: "Solitaire oyunları", fr: "Réussites", de: "Patiencen" } },
+  { id: "tricks", category: "cards", games: ["hearts", "spades", "belote", "batak", "pinochle"],
+    name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele" } },
+  { id: "cardclassics", category: "cards", games: ["cribbage", "truco"],
+    name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker" } },
+  { id: "logic", category: "puzzle", games: ["sudoku", "nonograms", "minesweeper"],
+    name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel" } },
+  { id: "match", category: "puzzle", games: ["mahjong", "memory", "watersort"],
+    name: { en: "Match and sort", es: "Emparejar y ordenar", pt: "Combinar e ordenar", tr: "Eşleştir ve sırala", fr: "Associer et trier", de: "Zuordnen und sortieren" } },
+  { id: "pieces", category: "puzzle", games: ["2048", "blockpuzzle", "jigsaw"],
+    name: { en: "Pieces and numbers", es: "Piezas y números", pt: "Peças e números", tr: "Parçalar ve sayılar", fr: "Pièces et nombres", de: "Teile und Zahlen" } },
+  { id: "grids", category: "word", games: ["crossword", "wordsearch"],
+    name: { en: "Crosswords and word search", es: "Crucigramas y sopas de letras", pt: "Palavras cruzadas e caça-palavras", tr: "Bulmaca ve kelime avı", fr: "Mots croisés et mots mêlés", de: "Kreuzworträtsel und Suchsel" } },
+  { id: "guess", category: "word", games: ["wordguess", "hangman", "groups"],
+    name: { en: "Guess the word", es: "Adivina la palabra", pt: "Adivinhe a palavra", tr: "Kelimeyi tahmin et", fr: "Devinez le mot", de: "Wörter raten" } },
+  { id: "wordplay", category: "word", games: ["scramble", "wordladder"],
+    name: { en: "Letter games", es: "Juegos de letras", pt: "Jogos de letras", tr: "Harf oyunları", fr: "Jeux de lettres", de: "Buchstabenspiele" } },
+  { id: "arcadeclassics", category: "arcade", games: ["snake", "spacerocks", "brickbreaker", "bubbleshooter", "pinball"],
+    name: { en: "Arcade classics", es: "Clásicos arcade", pt: "Clássicos de arcade", tr: "Klasik arcade oyunları", fr: "Classiques d'arcade", de: "Arcade-Klassiker" } },
+  { id: "sports", category: "arcade", games: ["minigolf", "airhockey", "pingpong"],
+    name: { en: "Sports games", es: "Juegos de deportes", pt: "Jogos de esporte", tr: "Spor oyunları", fr: "Jeux de sport", de: "Sportspiele" } },
+  { id: "reflex", category: "arcade", games: ["whackamole", "dinorun"],
+    name: { en: "Quick reflexes", es: "Reflejos rápidos", pt: "Reflexos rápidos", tr: "Hızlı refleksler", fr: "Réflexes", de: "Reaktionsspiele" } },
+];
+
+const genreById = new Map<string, Genre>();
+for (const ge of GENRES) for (const id of ge.games) genreById.set(id, ge);
+for (const g of games) {
+  const ge = genreById.get(g.id);
+  if (!ge) throw new Error(`Game "${g.id}" has no genre: add it to GENRES in src/lib/categories.ts`);
+  if (ge.category !== g.category) throw new Error(`Game "${g.id}" is in genre "${ge.id}" (${ge.category}) but its category is ${g.category}`);
+}
+
+export const genreOf = (gameId: string): Genre => genreById.get(gameId)!;
+export const genresIn = (cat: Category): Genre[] => GENRES.filter((ge) => ge.category === cat);
+/** A genre's games as Game objects, in the genre's order (only ones that exist). */
+export const gamesOfGenre = (ge: Genre): Game[] => ge.games.flatMap((id) => games.filter((g) => g.id === id));

@@ -25,7 +25,8 @@ export function ListFilter({
 }: {
   placeholder: string;
   all: string;
-  cats: { id: string; label: string }[];
+  /** Category chips; a category's `genres` show as a second row once it is picked. */
+  cats: { id: string; label: string; genres?: { id: string; label: string }[] }[];
   empty: string;
   /** Live result line, e.g. n => `${n} guides`. Must be serialisable: pass the words. */
   count: { one: string; many: string };
@@ -38,6 +39,7 @@ export function ListFilter({
   const ref = useRef<HTMLDivElement>(null);
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
+  const [genre, setGenre] = useState("");
   const [shown, setShown] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const [total, setTotal] = useState(0);
@@ -52,7 +54,7 @@ export function ListFilter({
     const capped = !!limit && !open && !q && !cat;
     setTotal(items.length);
     items.forEach((el, i) => {
-      const inCat = !cat || el.dataset.fCat === cat;
+      const inCat = (!cat || el.dataset.fCat === cat) && (!genre || el.dataset.fGenre === genre);
       const nameHit = has(norm(el.dataset.fName ?? ""));
       let subHits = 0;
       const subs = el.querySelectorAll<HTMLElement>("[data-f-sub]");
@@ -69,8 +71,9 @@ export function ListFilter({
       g.hidden = !g.querySelector("[data-f-item]:not([hidden])");
     });
     setShown(q || cat ? n : null);
-  }, [q, cat, open, limit]);
+  }, [q, cat, genre, open, limit]);
 
+  const subs = cats.find((c) => c.id === cat)?.genres ?? [];
   return (
     <div>
       <div className={s.filterBar} role="search">
@@ -89,12 +92,30 @@ export function ListFilter({
               type="button"
               className={s.filterChip}
               aria-pressed={cat === c.id}
-              onClick={() => setCat(c.id)}
+              onClick={() => {
+                setCat(c.id);
+                setGenre("");
+              }}
             >
               {c.label}
             </button>
           ))}
         </div>
+        {subs.length > 0 && (
+          <div className={`${s.filterChips} ${s.filterSubs}`}>
+            {subs.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                className={s.filterChip}
+                aria-pressed={genre === g.id}
+                onClick={() => setGenre(genre === g.id ? "" : g.id)}
+              >
+                {g.label}
+              </button>
+            ))}
+          </div>
+        )}
         {shown !== null && (
           <p className={s.filterCount} aria-live="polite">
             {shown === 0 ? empty : (shown === 1 ? count.one : count.many).replace("{n}", String(shown))}

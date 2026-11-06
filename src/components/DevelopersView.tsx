@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { embeddableGames, coverAlt } from "@/lib/games";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, genreOf, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { getDictionary, locales, type Locale } from "@/lib/i18n";
 import { developersPath, developersStrings } from "@/lib/developerStrings";
@@ -116,13 +116,19 @@ export function DevelopersView({ locale }: { locale: Locale }) {
               all={PICK[locale].all}
               empty={PICK[locale].empty}
               count={PICK[locale].count}
-              cats={CATEGORIES.filter((c) => list.some((g) => g.category === c)).map((c) => ({ id: c, label: getDictionary(locale).footer.cats[c] }))}
+              cats={CATEGORIES.filter((c) => list.some((g) => g.category === c)).map((c) => ({
+                id: c,
+                label: getDictionary(locale).footer.cats[c],
+                genres: genresIn(c)
+                  .filter((ge) => list.some((g) => genreOf(g.id) === ge))
+                  .map((ge) => ({ id: ge.id, label: ge.name[locale] })),
+              }))}
               limit={12}
               more={PICK[locale].more}
             >
               <ul className={d.gameRows}>
                 {list.map((g) => (
-                  <li key={g.id} className={d.gameRow} data-f-item data-f-cat={g.category} data-f-text={`${g.name[locale]} ${g.name.en} ${g.id}`}>
+                  <li key={g.id} className={d.gameRow} data-f-item data-f-cat={g.category} data-f-genre={genreOf(g.id).id} data-f-text={`${g.name[locale]} ${g.name.en} ${g.id}`}>
                     <Link href={gameHref(locale, g)} className={d.gameRowThumb} tabIndex={-1} aria-hidden="true">
                       <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
                     </Link>

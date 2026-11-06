@@ -17,6 +17,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 1. Engine + component + strings (all 6 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
 2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameBody.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
+   Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
+   the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 6 locales.
    Games are embeddable by default (Embed button, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in

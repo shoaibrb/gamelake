@@ -6,6 +6,8 @@ import {
   categoryCopy,
   categoryPath,
   categoryWords,
+  gamesOfGenre,
+  genresIn,
 } from "@/lib/categories";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -88,18 +90,26 @@ export function CategoryView({ locale, category }: { locale: Locale; category: C
           <p className={g.answer}>{c.intro}</p>
         </div>
 
-        <section aria-label={w.count(c.list.length)}>
-          <div className={s.grid}>
-            {c.list.map((game) => (
-              <GameCard
-                key={game.id}
-                game={game}
-                locale={locale}
-                badge={game.daily ? t.nav.daily.toUpperCase() : undefined}
-              />
-            ))}
-          </div>
-        </section>
+        {genresIn(category).map((ge) => {
+          const list = gamesOfGenre(ge);
+          return (
+            <section key={ge.id} className={s.genreSection} aria-labelledby={`ge-${ge.id}`}>
+              <h2 id={`ge-${ge.id}`} className={s.genreTitle}>
+                {ge.name[locale]} <span>{w.count(list.length)}</span>
+              </h2>
+              <div className={s.grid}>
+                {list.map((game) => (
+                  <GameCard
+                    key={game.id}
+                    game={game}
+                    locale={locale}
+                    badge={game.daily ? t.nav.daily.toUpperCase() : undefined}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })}
 
         {guides.length > 0 && (
           <section className={s.section} aria-labelledby="cat-guides">
