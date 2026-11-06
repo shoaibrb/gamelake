@@ -131,6 +131,11 @@ import t_hard_hangman_words from "./hard-hangman-words";
 import t_good_hangman_words from "./good-hangman-words";
 import t_how_to_play_yatzy from "./how-to-play-yatzy";
 import t_yatzy_strategy from "./yatzy-strategy";
+import t_how_to_play_dots_and_boxes from "./how-to-play-dots-and-boxes";
+import t_how_to_win_dots_and_boxes from "./how-to-win-dots-and-boxes";
+import t_how_to_play_memory_card_game from "./how-to-play-memory-card-game";
+import t_memory_game_tips from "./memory-game-tips";
+import t_crossword_tips from "./crossword-tips";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -269,4 +274,9 @@ export const translations: TranslatedArticle[] = [
   t_good_hangman_words,
   t_how_to_play_yatzy,
   t_yatzy_strategy,
+  t_how_to_play_dots_and_boxes,
+  t_how_to_win_dots_and_boxes,
+  t_how_to_play_memory_card_game,
+  t_memory_game_tips,
+  t_crossword_tips,
 ];
