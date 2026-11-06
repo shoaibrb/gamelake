@@ -2354,8 +2354,153 @@ function trucoC() {
   return o;
 }
 
+/* ---------- Redraw options (mockups for Shoaib) ---------- */
+/** Chess B: a close-up corner of a wooden board, a knight forking king and queen, the fork lit. */
+function chessB() {
+  const s = 62, x0 = 76, y0 = 64;
+  let o = ssh(200, 356, 168, 16, 0.55, 8);
+  o += wood(`<rect x="${x0 - 22}" y="${y0 - 22}" width="${4 * s + 44}" height="${4 * s + 44}" rx="26"/>`, { top: "#B98652", bot: "#6E4422", grain: 3 });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const light = (r + c) % 2 === 0;
+    o += `<rect x="${x0 + c * s}" y="${y0 + r * s}" width="${s}" height="${s}" fill="${light ? "#F1E7CF" : "#3C8A8F"}"/>`;
+  }
+  o += spot(200, 170, 170, 130, 0.18);
+  // the knight's two targets
+  const at = (c, r) => [x0 + c * s + s / 2, y0 + r * s + s / 2];
+  const [kx, ky] = at(1, 2), [qx, qy] = at(0, 0), [tx, ty] = at(2, 0);
+  o += glowAt(kx, ky, 54, LIME, 0.35, 14);
+  o += `<path d="M${kx} ${ky} L${qx} ${qy} M${kx} ${ky} L${tx} ${ty}" stroke="${LIME}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 10" opacity=".95"/>`;
+  for (const [x, y] of [[qx, qy], [tx, ty]]) o += `<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#FF8A57" stroke-width="5" opacity=".95"/>`;
+  const big = (t, c, r, white) => piece(t, x0 + c * s + s / 2 - 27, y0 + (r + 1) * s - 6 - 50, 54, white);
+  o += big("q", 0, 0, false) + big("k", 2, 0, false) + big("p", 3, 1, false) + big("p", 0, 3, true) + big("n", 1, 2, true) + big("r", 3, 3, true);
+  o += sparkle(kx + 40, ky - 46, 9) + sparkle(qx - 6, qy - 44, 6, "#FFF6C8", 0.85);
+  return o;
+}
+/** Solitaire B: a lit felt table, a long run cascading King to 9 and the Ace flying to its foundation. */
+function solitaireB() {
+  let o = ssh(200, 356, 172, 16, 0.55, 8);
+  o += wood(`<rect x="18" y="40" width="364" height="320" rx="34"/>`);
+  o += felt(`<rect x="32" y="54" width="336" height="292" rx="24"/>`, { spotY: 30 });
+  o += spot(200, 150, 160, 110, 0.18);
+  const w = 66, h = 92;
+  // foundations along the top: the lotus slot and a hearts ace landing
+  o += `<rect x="248" y="70" width="${w}" height="${h}" rx="8" fill="none" stroke="#9BE3BF" stroke-width="2" stroke-dasharray="5 5" opacity=".6"/>`;
+  o += glowAt(281, 116, 50, LIME, 0.35, 14);
+  o += ssh(284, 172, 32, 6, 0.4, 4) + `<g transform="rotate(-8 281 116)">${card(248, 70, w, h, "Ah", true)}</g>`;
+  o += `<path d="M150 210 C180 170 220 130 240 110" stroke="${LIME}" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" fill="none" opacity=".8"/>`;
+  // a face-down stock and the long run
+  o += card(70, 70, w, h, null) + card(74, 74, w, h, null);
+  const run = ["Ks", "Qh", "Jc", "10d", "9s"];
+  run.forEach((c, i) => (o += card(104, 176 + i * 21, 58, 82, c, i === run.length - 1)));
+  o += card(186, 186, 58, 82, null) + card(186, 200, 58, 82, "7h", true);
+  o += sparkle(318, 82, 9) + sparkle(236, 168, 6);
+  return o;
+}
+/** Sudoku B: a sheet on a wooden desk, a 3x3 box in close-up with pencil marks and the solved cell glowing. */
+function sudokuB() {
+  let o = wood(`<rect x="0" y="0" width="400" height="400"/>`, { top: "#B07A45", bot: "#7A4B22", grain: 5 });
+  o += ssh(206, 352, 168, 14, 0.5, 10);
+  o += `<g transform="rotate(-5 200 200)">` + `<rect x="54" y="56" width="292" height="292" rx="10" fill="#FFFDF6"/>`;
+  const s = 88, x0 = 68, y0 = 70;
+  const grid = [["5", "", "3"], ["", "", "8"], ["2", "", ""]];
+  const notes = { "0,1": "1 4", "1,0": "4 6 9", "1,1": "", "2,1": "6 9", "2,2": "4 6" };
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const x = x0 + c * s, y = y0 + r * s;
+    if (r === 1 && c === 1) {
+      o += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#ECFAC0"/>` + glowAt(x + s / 2, y + s / 2, 46, LIME, 0.45, 12);
+      o += `<text x="${x + s / 2}" y="${y + s / 2 + 22}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="60" fill="#1D8A84">7</text>`;
+    } else if (grid[r][c]) o += `<text x="${x + s / 2}" y="${y + s / 2 + 20}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="56" fill="#14303A">${grid[r][c]}</text>`;
+    else if (notes[`${r},${c}`]) o += `<text x="${x + 10}" y="${y + 24}" font-family="Bric" font-weight="800" font-size="17" fill="#6F8D97" letter-spacing="3">${notes[`${r},${c}`]}</text>`;
+  }
+  for (let i = 0; i <= 3; i++) o += `<path d="M${x0 + i * s} ${y0} V${y0 + 3 * s} M${x0} ${y0 + i * s} H${x0 + 3 * s}" stroke="#14303A" stroke-width="${i % 3 === 0 ? 4 : 1.6}" stroke-linecap="round"/>`;
+  o += `</g>`;
+  // the pencil
+  o += ssh(300, 330, 70, 8, 0.4, 5) + `<g transform="rotate(-38 300 300)"><rect x="236" y="290" width="130" height="20" rx="4" fill="#FFC93C"/><rect x="236" y="290" width="130" height="7" rx="3" fill="#FFE08A"/><rect x="352" y="290" width="18" height="20" rx="3" fill="#F28B9B"/><rect x="346" y="290" width="7" height="20" fill="#C9CED2"/><path d="M236 290 L210 300 L236 310 Z" fill="#E9C9A0"/><path d="M216 298 L210 300 L216 302 Z" fill="#14303A"/></g>`;
+  o += sparkle(250, 170, 8) + sparkle(130, 240, 5, "#FFF6C8", 0.8);
+  return o;
+}
+
+/** Chess C: checkmate. A big white queen lit from above, the black king tipped over at her feet. */
+function chessC() {
+  let o = ssh(200, 360, 170, 14, 0.55, 8);
+  o += felt(`<rect x="22" y="36" width="356" height="330" rx="38"/>`, { light: "#1E5A6E", mid: "#123E4E", dark: "#0A2632", spotY: 30 });
+  // a slice of board seen at an angle: squares squashed into a floor
+  o += `<g transform="translate(200 292) scale(1 .42) rotate(45)">`;
+  for (let r = -2; r < 2; r++) for (let c = -2; c < 2; c++) {
+    const light = (r + c + 6) % 2 === 0;
+    o += `<rect x="${c * 64}" y="${r * 64}" width="64" height="64" fill="${light ? "#F1E7CF" : "#3C8A8F"}"/>`;
+  }
+  o += `</g>`;
+  o += spot(196, 170, 140, 170, 0.22) + glowAt(194, 214, 74, LIME, 0.22, 20);
+  // the tipped king, lying on its side
+  o += ssh(276, 318, 52, 9, 0.45, 5) + `<g transform="rotate(78 270 300)">${piece("k", 232, 236, 80, false)}</g>`;
+  // the queen, big and lit
+  o += ssh(190, 316, 58, 10, 0.55, 6) + piece("q", 120, 108, 150, true);
+  o += sparkle(126, 120, 11) + sparkle(270, 140, 8) + sparkle(110, 230, 6, "#FFF6C8", 0.8);
+  return o;
+}
+/** Chess D: the whole board tilted in perspective, lit from above, the first move e4 glowing. */
+function chessD() {
+  let o = ssh(200, 360, 176, 16, 0.55, 8);
+  o += wood(`<rect x="18" y="40" width="364" height="320" rx="34"/>`, { top: "#7A4B26", bot: "#4A2B13", grain: 4 });
+  const s = 34, x0 = -136, y0 = -136;
+  o += `<g transform="translate(200 214) matrix(1 0 -0.18 0.62 0 0)">`;
+  o += `<rect x="${x0 - 16}" y="${y0 - 16}" width="${8 * s + 32}" height="${8 * s + 32}" rx="18" fill="#6E4422"/><rect x="${x0 - 12}" y="${y0 - 16}" width="${8 * s + 24}" height="${8 * s + 24}" rx="16" fill="#A8743F"/>`;
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    const light = (r + c) % 2 === 0;
+    let fill = light ? "#F1E7CF" : "#3C8A8F";
+    if ((r === 6 || r === 4) && c === 4) fill = light ? "#ECFAC0" : "#9CC94A";
+    o += `<rect x="${x0 + c * s}" y="${y0 + r * s}" width="${s}" height="${s}" fill="${fill}"/>`;
+  }
+  o += `</g>`;
+  o += spot(200, 180, 190, 110, 0.2);
+  // pieces stand upright on the tilted board: map a square to screen space
+  const at = (c, r) => { const x = x0 + c * s + s / 2, y = y0 + r * s + s / 2; return [200 + x - 0.18 * y, 214 + 0.62 * y]; };
+  const back = "rnbqkbnr";
+  const put = (t, c, r, white, k = 1) => { const [x, y] = at(c, r); const z = (0.75 + (r / 7) * 0.45) * k; return piece(t, x - 20 * z, y - 36 * z, 40 * z, white); };
+  for (let c = 0; c < 8; c++) o += put(back[c], c, 0, false);
+  for (let c = 0; c < 8; c++) o += put("p", c, 1, false);
+  for (let c = 0; c < 8; c++) if (c !== 4) o += put("p", c, 6, true);
+  const [ex, ey] = at(4, 4);
+  o += glowAt(ex, ey - 6, 40, LIME, 0.5, 12) + put("p", 4, 4, true, 1.05);
+  for (let c = 0; c < 8; c++) o += put(back[c], c, 7, true);
+  o += sparkle(ex + 26, ey - 46, 8);
+  return o;
+}
+/** Solitaire C: the win. Four Kings crown the foundations and cards bounce across the felt leaving trails. */
+function solitaireC() {
+  let o = ssh(200, 356, 172, 16, 0.55, 8);
+  o += wood(`<rect x="18" y="40" width="364" height="320" rx="34"/>`);
+  o += felt(`<rect x="32" y="54" width="336" height="292" rx="24"/>`, { spotY: 28 });
+  o += spot(200, 120, 170, 90, 0.2);
+  const w = 62, h = 86;
+  ["Ks", "Kh", "Kc", "Kd"].forEach((c, i) => (o += glowAt(80 + i * 80, 112, 34, LIME, 0.22, 10) + card(49 + i * 80, 70, w, h, c, true)));
+  // bouncing cards: a trail of ghost copies along an arc
+  const trail = (c, pts) => pts.map(([x, y, op], i) => `<g opacity="${op}">${card(x, y, 50, 70, c, i === pts.length - 1)}</g>`).join("");
+  o += trail("Qh", [[70, 190, 0.18], [96, 222, 0.28], [122, 244, 0.42], [148, 252, 0.6], [174, 246, 1]]);
+  o += trail("Jc", [[312, 196, 0.18], [286, 230, 0.3], [262, 256, 0.45], [238, 266, 1]]);
+  o += sparkle(110, 64, 9) + sparkle(352, 70, 7) + sparkle(210, 230, 6);
+  return o;
+}
+/** Solitaire D: the reveal. A column's last face-down card flips over to show an Ace, light spilling from it. */
+function solitaireD() {
+  let o = ssh(200, 356, 172, 16, 0.55, 8);
+  o += wood(`<rect x="18" y="40" width="364" height="320" rx="34"/>`);
+  o += felt(`<rect x="32" y="54" width="336" height="292" rx="24"/>`, { spotY: 40 });
+  const w = 70, h = 98;
+  // the column beside: a neat run
+  ["10h", "9c", "8d"].forEach((c, i) => (o += card(250, 82 + i * 28, w, h, c, i === 2)));
+  // the flipping card: face-down cards stacked, the top one turning, the Ace beneath glowing
+  o += card(84, 82, w, h, null) + card(84, 94, w, h, null);
+  o += glowAt(150, 220, 80, LIME, 0.45, 18) + spot(150, 220, 120, 90, 0.22);
+  o += ssh(152, 312, 40, 7, 0.4, 4) + card(116, 186, w, h, "As", true);
+  o += `<g transform="translate(116 186) skewY(-14) scale(.38 1)">${card(0, -20, w, h, null)}</g>`;
+  o += sparkle(200, 176, 9) + sparkle(104, 214, 7) + sparkle(196, 282, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
 const COVERS = {
-  minesweeper, sudoku, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
+  minesweeper, sudoku: sudokuB, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
   2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
   spacerocks,
   minigolf,
@@ -2391,7 +2536,7 @@ const COVERS = {
   truco,
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
-void trucoB, void trucoC;
+void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
