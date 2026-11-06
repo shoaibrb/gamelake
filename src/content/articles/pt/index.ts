@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_card_games_for_couples from "./card-games-for-couples";
 import t_truco_strategy from "./truco-strategy";
 import t_how_to_play_truco from "./how-to-play-truco";
 import t_backgammon_strategy from "./backgammon-strategy";
@@ -279,4 +280,5 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_memory_card_game,
   t_memory_game_tips,
   t_crossword_tips,
+  t_card_games_for_couples,
 ];

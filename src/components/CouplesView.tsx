@@ -23,6 +23,9 @@ import c from "./couples.module.css";
 import g from "./guides.module.css";
 import s from "./site.module.css";
 
+/** English slugs of guides written for couples, shown first on the couples page. */
+const COUPLES_GUIDES = ["card-games-for-couples"];
+
 export function couplesMetadata(locale: Locale) {
   const w = couplesWords[locale];
   const m = moodWords[locale];
@@ -47,7 +50,10 @@ export function CouplesView({ locale }: { locale: Locale }) {
   const home = localePath(locale);
   const url = `${siteUrl}${couplesPath(locale)}`;
   const all = couplesAll();
-  const guides = all.flatMap((game) => localizedArticlesForGame(locale, game.id).map((a) => ({ a, game })));
+  // couples guides first, then the games' own guides
+  const guides = all
+    .flatMap((game) => localizedArticlesForGame(locale, game.id).map((a) => ({ a, game })))
+    .sort((x, y) => Number(COUPLES_GUIDES.includes(y.a.source)) - Number(COUPLES_GUIDES.includes(x.a.source)));
   const plain = w.intro.replace(/\*\*/g, "");
   const jsonLd = [
     {

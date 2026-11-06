@@ -126,6 +126,7 @@ import wlTips from "./en/word-ladder-tips";
 import cribHowToPlay from "./en/how-to-play-cribbage";
 import cribScoring from "./en/cribbage-scoring";
 import cribBest from "./en/best-cribbage-hand-and-strategy";
+import cardGamesCouples from "./en/card-games-for-couples";
 import hangHard from "./en/hard-hangman-words";
 import hangGood from "./en/good-hangman-words";
 import hangHowTo from "./en/how-to-play-hangman";
@@ -267,6 +268,7 @@ export const articles: Article[] = [
   cribHowToPlay,
   cribScoring,
   cribBest,
+  cardGamesCouples,
   hangHowTo,
   hangHard,
   hangGood,
