@@ -9,6 +9,7 @@ import {
 import { dailyAlternates } from "@/components/DailyHubView";
 import { developersAlternates } from "@/components/DevelopersView";
 import { games } from "@/lib/games";
+import { CATEGORIES, categoryAlternates } from "@/lib/categories";
 import { variantAlternates, variants } from "@/lib/variants";
 import { hreflang, locales, localePath, type Locale } from "@/lib/i18n";
 import { siteUrl } from "@/lib/seo";
@@ -71,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...entries(home, 1),
     ...games.flatMap((g) => entries(gameAlternates(g), 0.8)),
     ...variants.flatMap((v) => entries(variantAlternates(v), 0.7)),
+    ...CATEGORIES.flatMap((c) => entries(categoryAlternates(c), 0.9)),
     ...entries(dailyAlternates, 0.9),
     ...entries(developersAlternates, 0.4),
     ...["about", "privacy", "terms"].flatMap((k) => entries(page(k), 0.3)),

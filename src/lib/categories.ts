@@ -1,0 +1,212 @@
+import { games, type Category, type Game } from "./games";
+import { localePath, locales, type Locale } from "./i18n";
+import { listFormat } from "./guideStrings";
+import { isTableGame } from "@/games/shared/tableProtocol";
+
+/** Category pages, in the order the site lists them. */
+export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
+
+/** URL segment of each category page, per language (the term people search for). */
+export const categorySlug: Record<Category, Record<Locale, string>> = {
+  board: { en: "board-games", es: "juegos-de-mesa", pt: "jogos-de-tabuleiro", tr: "masa-oyunlari", fr: "jeux-de-societe", de: "brettspiele" },
+  cards: { en: "card-games", es: "juegos-de-cartas", pt: "jogos-de-cartas", tr: "kart-oyunlari", fr: "jeux-de-cartes", de: "kartenspiele" },
+  puzzle: { en: "puzzle-games", es: "juegos-de-logica", pt: "jogos-de-quebra-cabeca", tr: "zeka-oyunlari", fr: "jeux-de-reflexion", de: "denkspiele" },
+  word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele" },
+  arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele" },
+};
+
+/** The category as people say it: "board games", "juegos de mesa", "Brettspiele". */
+export const categoryPhrase: Record<Category, Record<Locale, string>> = {
+  board: { en: "board games", es: "juegos de mesa", pt: "jogos de tabuleiro", tr: "masa oyunları", fr: "jeux de société", de: "Brettspiele" },
+  cards: { en: "card games", es: "juegos de cartas", pt: "jogos de cartas", tr: "kart oyunları", fr: "jeux de cartes", de: "Kartenspiele" },
+  puzzle: { en: "puzzle games", es: "juegos de lógica", pt: "jogos de quebra-cabeça", tr: "zeka oyunları", fr: "jeux de réflexion", de: "Denkspiele" },
+  word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele" },
+  arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele" },
+};
+
+export const categoryPath = (locale: Locale, cat: Category) => localePath(locale, `${categorySlug[cat][locale]}/`);
+export const categoryAlternates = (cat: Category) =>
+  Object.fromEntries(locales.map((l) => [l, categoryPath(l, cat)])) as Record<Locale, string>;
+export const categoryFromSlug = (locale: Locale, slug: string): Category | undefined =>
+  CATEGORIES.find((c) => categorySlug[c][locale] === slug);
+
+export const gamesIn = (cat: Category): Game[] => games.filter((g) => g.category === cat);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const titleCase = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+
+type Words = {
+  h1: (p: string) => string;
+  title: (p: string) => string;
+  description: (n: number, p: string, top: string) => string;
+  intro: (n: number, p: string, list: string) => string;
+  online: (list: string) => string;
+  daily: (list: string) => string;
+  breadcrumb: string;
+  allGames: string;
+  guidesH2: string;
+  moreH2: string;
+  faqH2: string;
+  faq: {
+    which: (p: string) => [string, (list: string) => string];
+    phone: (p: string) => [string, string];
+    friends: (p: string) => [string, (list: string) => string];
+    account: [string, string];
+  };
+  count: (n: number) => string;
+};
+
+export const categoryWords: Record<Locale, Words> = {
+  en: {
+    h1: (p) => `Free ${titleCase(p)} Online`,
+    title: (p) => `Free ${titleCase(p)} Online, No Download`,
+    description: (n, p, top) => `Play ${n} free ${p} on GameLake: ${top}. No download, no sign-up, on phone and computer.`,
+    intro: (n, p, list) => `GameLake has ${n} free ${p} you can play right now: ${list}. They run in your browser on a phone, tablet or computer, with no download and no sign-up.`,
+    online: (list) => ` ${list} can also be played online with a friend.`,
+    daily: (list) => ` ${list} have a new Daily puzzle every day.`,
+    breadcrumb: "Breadcrumb",
+    allGames: "All games",
+    guidesH2: "Guides",
+    moreH2: "More categories",
+    faqH2: "Frequently asked questions",
+    faq: {
+      which: (p) => [`What free ${p} can I play on GameLake?`, (list) => `${list}. New games are added every week.`],
+      phone: (p) => [`Can I play ${p} on my phone?`, "Yes. Every game on GameLake is made for touch screens and also works with a mouse and keyboard. It plays in your browser, so there's no app to install."],
+      friends: (p) => [`Can I play ${p} with friends online?`, (list) => `Yes: ${list} have online tables. Choose Online, send the link or the 6-letter code, and your friend joins straight away.`],
+      account: ["Do I need an account?", "No. You can play every game as a guest; an account only keeps your scores and progress safe across devices."],
+    },
+    count: (n) => `${n} games`,
+  },
+  es: {
+    h1: (p) => `${cap(p)} gratis online`,
+    title: (p) => `${cap(p)} gratis online sin descargar`,
+    description: (n, p, top) => `Juega gratis a ${n} ${p} en GameLake: ${top}. Sin descargas ni registro, en móvil y ordenador.`,
+    intro: (n, p, list) => `GameLake tiene ${n} ${p} gratis para jugar ahora mismo: ${list}. Funcionan en el navegador del móvil, la tableta o el ordenador, sin descargas y sin registro.`,
+    online: (list) => ` ${list} también se pueden jugar online con un amigo.`,
+    daily: (list) => ` ${list} tienen un reto diario nuevo cada día.`,
+    breadcrumb: "Ruta de navegación",
+    allGames: "Todos los juegos",
+    guidesH2: "Guías",
+    moreH2: "Más categorías",
+    faqH2: "Preguntas frecuentes",
+    faq: {
+      which: (p) => [`¿Qué ${p} gratis hay en GameLake?`, (list) => `${list}. Cada semana añadimos juegos nuevos.`],
+      phone: (p) => [`¿Puedo jugar a ${p} en el móvil?`, "Sí. Todos los juegos de GameLake están hechos para pantallas táctiles y también funcionan con ratón y teclado. Se juegan en el navegador, sin instalar ninguna app."],
+      friends: (p) => [`¿Puedo jugar a ${p} online con amigos?`, (list) => `Sí: ${list} tienen mesas online. Elige En línea, envía el enlace o el código de 6 letras y tu amigo entra al momento.`],
+      account: ["¿Necesito una cuenta?", "No. Puedes jugar a todo como invitado; la cuenta solo sirve para guardar tus puntuaciones y tu progreso en todos tus dispositivos."],
+    },
+    count: (n) => `${n} juegos`,
+  },
+  pt: {
+    h1: (p) => `${cap(p)} grátis online`,
+    title: (p) => `${cap(p)} grátis online sem download`,
+    description: (n, p, top) => `Jogue ${n} ${p} grátis no GameLake: ${top}. Sem download nem cadastro, no celular e no computador.`,
+    intro: (n, p, list) => `O GameLake tem ${n} ${p} grátis para jogar agora: ${list}. Eles rodam no navegador do celular, tablet ou computador, sem download e sem cadastro.`,
+    online: (list) => ` ${list} também podem ser jogados online com um amigo.`,
+    daily: (list) => ` ${list} têm um desafio diário novo todo dia.`,
+    breadcrumb: "Navegação",
+    allGames: "Todos os jogos",
+    guidesH2: "Guias",
+    moreH2: "Mais categorias",
+    faqH2: "Perguntas frequentes",
+    faq: {
+      which: (p) => [`Quais ${p} grátis tem no GameLake?`, (list) => `${list}. Jogos novos chegam toda semana.`],
+      phone: (p) => [`Dá para jogar ${p} no celular?`, "Sim. Todos os jogos do GameLake são feitos para telas de toque e também funcionam com mouse e teclado. Você joga no navegador, sem instalar app."],
+      friends: (p) => [`Dá para jogar ${p} online com amigos?`, (list) => `Sim: ${list} têm mesas online. Escolha Online, envie o link ou o código de 6 letras e seu amigo entra na hora.`],
+      account: ["Preciso de uma conta?", "Não. Você pode jogar tudo como convidado; a conta só serve para guardar suas pontuações e seu progresso em todos os aparelhos."],
+    },
+    count: (n) => `${n} jogos`,
+  },
+  tr: {
+    h1: (p) => `Ücretsiz ${p}`,
+    title: (p) => `${cap(p)}: ücretsiz online oyna, indirmeden`,
+    description: (n, p, top) => `GameLake'te ${n} ücretsiz ${p.replace(/ları$|leri$/, "u")} oyna: ${top}. İndirme ve üyelik yok, telefonda ve bilgisayarda.`,
+    intro: (n, p, list) => `GameLake'te hemen oynayabileceğin ${n} ücretsiz ${p} var: ${list}. Hepsi telefon, tablet ya da bilgisayarda tarayıcıda çalışır; indirme ve üyelik gerekmez.`,
+    online: (list) => ` ${list} bir arkadaşınla çevrim içi de oynanabilir.`,
+    daily: (list) => ` ${list} her gün yeni bir Günün bulmacasıyla gelir.`,
+    breadcrumb: "Sayfa yolu",
+    allGames: "Tüm oyunlar",
+    guidesH2: "Rehberler",
+    moreH2: "Diğer kategoriler",
+    faqH2: "Sık sorulan sorular",
+    faq: {
+      which: (p) => [`GameLake'te hangi ücretsiz ${p} var?`, (list) => `${list}. Her hafta yeni oyunlar ekleniyor.`],
+      phone: (p) => [`${cap(p)} telefonda oynanır mı?`, "Evet. GameLake'teki tüm oyunlar dokunmatik ekran için yapıldı, fare ve klavyeyle de çalışır. Tarayıcıda oynanır, uygulama kurmana gerek yok."],
+      friends: (p) => [`${cap(p)} arkadaşlarla çevrim içi oynanır mı?`, (list) => `Evet: ${list} çevrim içi masalara sahip. Çevrim içi'yi seç, bağlantıyı ya da 6 harfli kodu gönder, arkadaşın hemen katılsın.`],
+      account: ["Hesap açmam gerekiyor mu?", "Hayır. Tüm oyunları misafir olarak oynayabilirsin; hesap sadece puanlarını ve ilerlemeni cihazlar arasında korur."],
+    },
+    count: (n) => `${n} oyun`,
+  },
+  fr: {
+    h1: (p) => `${cap(p)} gratuits en ligne`,
+    title: (p) => `${cap(p)} gratuits en ligne`,
+    description: (n, p, top) => `Jouez à ${n} ${p} gratuits sur GameLake : ${top}. Sans téléchargement ni inscription, sur mobile et ordinateur.`,
+    intro: (n, p, list) => `GameLake propose ${n} ${p} gratuits à lancer tout de suite : ${list}. Ils tournent dans le navigateur du mobile, de la tablette ou de l'ordinateur, sans téléchargement ni inscription.`,
+    online: (list) => ` ${list} se jouent aussi en ligne avec un ami.`,
+    daily: (list) => ` ${list} proposent un nouveau défi du jour chaque jour.`,
+    breadcrumb: "Fil d'Ariane",
+    allGames: "Tous les jeux",
+    guidesH2: "Guides",
+    moreH2: "Autres catégories",
+    faqH2: "Questions fréquentes",
+    faq: {
+      which: (p) => [`Quels ${p} gratuits trouve-t-on sur GameLake ?`, (list) => `${list}. De nouveaux jeux arrivent chaque semaine.`],
+      phone: (p) => [`Peut-on jouer aux ${p} sur mobile ?`, "Oui. Tous les jeux de GameLake sont faits pour les écrans tactiles et fonctionnent aussi à la souris et au clavier. On joue dans le navigateur, sans appli à installer."],
+      friends: (p) => [`Peut-on jouer aux ${p} en ligne avec des amis ?`, (list) => `Oui : ${list} ont des tables en ligne. Choisissez En ligne, envoyez le lien ou le code à 6 lettres, et votre ami vous rejoint aussitôt.`],
+      account: ["Faut-il un compte ?", "Non. Tous les jeux se jouent en invité ; un compte sert seulement à garder vos scores et votre progression sur tous vos appareils."],
+    },
+    count: (n) => `${n} jeux`,
+  },
+  de: {
+    h1: (p) => `${p} kostenlos online spielen`,
+    title: (p) => `${p} kostenlos online spielen`,
+    description: (n, p, top) => `${n} ${p} kostenlos auf GameLake: ${top}. Ohne Download und ohne Anmeldung, auf Handy und Computer.`,
+    intro: (n, p, list) => `Auf GameLake gibt es ${n} kostenlose ${p}, die du sofort spielen kannst: ${list}. Sie laufen im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung.`,
+    online: (list) => ` ${list} kannst du auch online mit Freunden spielen.`,
+    daily: (list) => ` ${list} haben jeden Tag ein neues Tagesrätsel.`,
+    breadcrumb: "Brotkrümelnavigation",
+    allGames: "Alle Spiele",
+    guidesH2: "Ratgeber",
+    moreH2: "Weitere Kategorien",
+    faqH2: "Häufige Fragen",
+    faq: {
+      which: (p) => [`Welche kostenlosen ${p} gibt es auf GameLake?`, (list) => `${list}. Jede Woche kommen neue Spiele dazu.`],
+      phone: (p) => [`Kann ich ${p} auf dem Handy spielen?`, "Ja. Alle Spiele auf GameLake sind für Touchscreens gemacht und funktionieren auch mit Maus und Tastatur. Du spielst im Browser, ohne App."],
+      friends: (p) => [`Kann ich ${p} online mit Freunden spielen?`, (list) => `Ja: ${list} haben Online-Tische. Wähl Online, schick den Link oder den 6-stelligen Code, und dein Freund ist sofort dabei.`],
+      account: ["Brauche ich ein Konto?", "Nein. Du kannst alles als Gast spielen; ein Konto sichert nur deine Punkte und deinen Fortschritt auf allen Geräten."],
+    },
+    count: (n) => `${n} Spiele`,
+  },
+};
+
+const MORE: Record<Locale, string> = { en: "more", es: "más", pt: "mais", tr: "daha fazlası", fr: "d'autres", de: "weitere" };
+
+/** Everything a category page says, worked out from the games it holds (so it never goes stale). */
+export function categoryCopy(locale: Locale, cat: Category) {
+  const w = categoryWords[locale];
+  const p = categoryPhrase[cat][locale];
+  const list = gamesIn(cat);
+  const names = list.map((g) => g.name[locale]);
+  const online = list.filter((g) => isTableGame(g.id)).map((g) => g.name[locale]);
+  const daily = list.filter((g) => g.daily).map((g) => g.name[locale]);
+  const fmt = (xs: string[]) => listFormat(locale, xs);
+  /** First few names, then "and more" when the list is longer. */
+  const some = (xs: string[], k: number) => fmt(xs.length > k ? [...xs.slice(0, k - 1), MORE[locale]] : xs);
+  // description: as many names as fit in 155 characters
+  let description = "";
+  for (let k = Math.min(4, names.length); k >= 1; k--) {
+    description = w.description(names.length, p, fmt(k < names.length ? [...names.slice(0, k), MORE[locale]] : names));
+    if (description.length <= 155) break;
+  }
+  const intro =
+    w.intro(names.length, p, some(names, 6)) +
+    (online.length ? w.online(some(online, 5)) : "") +
+    (daily.length ? w.daily(some(daily, 4)) : "");
+  const [q1, a1] = w.faq.which(p);
+  const [q2, a2] = w.faq.phone(p);
+  const faq: [string, string][] = [
+    [q1, a1(fmt(names))],
+    [q2, a2],
+    online.length ? (() => { const [q, a] = w.faq.friends(p); return [q, a(fmt(online))] as [string, string]; })() : w.faq.account,
+  ];
+  return { h1: w.h1(p), title: `${w.title(p)} | GameLake`, description, intro, faq, list };
+}

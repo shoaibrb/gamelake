@@ -16,7 +16,20 @@ import { AchievementToast } from "./AchievementToast";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
 import { games, gamesSegment, type Category, type Game } from "@/lib/games";
+import { HeaderMenu } from "./HeaderMenu";
+import { CategoryIcon, catColors } from "./CategoryIcon";
+import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
 import s from "./site.module.css";
+
+/** "Language", in each language (the language menu's name for screen readers). */
+const LANGUAGE_LABEL: Record<Locale, string> = {
+  en: "Language",
+  es: "Idioma",
+  pt: "Idioma",
+  tr: "Dil",
+  fr: "Langue",
+  de: "Sprache",
+};
 
 /** The GameLake mark: Hops' face on a lime tile (public/icon.svg, drawn by scripts/mascot). */
 export function LogoMark({ size = 40 }: { size?: number }) {
@@ -35,7 +48,7 @@ type ShellProps = {
   children: ReactNode;
 };
 
-/** Footer category links, in this order (each is a section of the home page). */
+/** Category links (header Games menu and footer), in this order; each has its own page. */
 const FOOTER_CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
 /** Well-known games for the footer's "Popular" line. */
 const POPULAR_IDS = [
@@ -76,27 +89,59 @@ export function SiteShell({
           t={{ label: t.searchLabel, placeholder: t.searchPlaceholder, ...t.search }}
         />
         <nav className={s.nav} aria-label="Main">
-          <Link href={`${localePath(locale)}#new`}>{t.nav.new}</Link>
+          <HeaderMenu summary={t.search.games}>
+            <div className={s.menuCats}>
+              {FOOTER_CATEGORIES.map((cat) => (
+                <Link key={cat} href={categoryPath(locale, cat)} className={s.menuCat}>
+                  <span className={s.menuCatIcon} style={{ background: catColors[cat] }}>
+                    <CategoryIcon category={cat} />
+                  </span>
+                  <span>
+                    {t.footer.cats[cat]}
+                    <small>{categoryWords[locale].count(gamesIn(cat).length)}</small>
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className={s.menuFoot}>
+              <Link href={`${localePath(locale)}#new`}>{categoryWords[locale].allGames} ({games.length})</Link>
+            </div>
+          </HeaderMenu>
           <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
-          <Link href={`${localePath(locale)}#board`}>{t.nav.board}</Link>
+          {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
           <Link href={localePath(locale, "me/")} rel="nofollow">{t.nav.myGames}</Link>
         </nav>
         <InstallCard t={t.install} compact />
-        <nav className={s.langSelect} aria-label="Language">
-          {locales.map((l) => (
-            <Link
-              key={l}
-              href={alternates[l]}
-              className={s.langLink}
-              aria-current={l === locale ? "true" : undefined}
-              hrefLang={l}
-              lang={l}
-            >
-              {l.toUpperCase()}
-              <span className="sr-only"> {localeNames[l]}</span>
-            </Link>
-          ))}
-        </nav>
+        <HeaderMenu
+          className={s.langMenu}
+          align="right"
+          label={`${LANGUAGE_LABEL[locale]}: ${localeNames[locale]}`}
+          summary={
+            <>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12 H21 M12 3 C15 6 15 18 12 21 C9 18 9 6 12 3" />
+              </svg>
+              <span>{locale.toUpperCase()}</span>
+            </>
+          }
+        >
+          <nav aria-label={LANGUAGE_LABEL[locale]} className={s.langList}>
+            {locales.map((l) => (
+              <Link
+                key={l}
+                href={alternates[l]}
+                className={s.langItem}
+                aria-current={l === locale ? "true" : undefined}
+                hrefLang={l}
+                lang={l}
+              >
+                <span>{localeNames[l]}</span>
+                <small>{l.toUpperCase()}</small>
+              </Link>
+            ))}
+          </nav>
+        </HeaderMenu>
       </header>
       <ServiceWorker />
       {children}
@@ -106,10 +151,9 @@ export function SiteShell({
             <Link href={localePath(locale)} className={s.footerLogo} aria-label="GameLake home">
               <span className={s.footerWordmark}>gamelake</span>
             </Link>
-            {/* categories live as sections of the home page, which lists every game */}
             <nav className={s.footerRow} aria-label={t.search.games}>
               {FOOTER_CATEGORIES.map((cat) => (
-                <Link key={cat} href={`${localePath(locale)}#${cat}`}>
+                <Link key={cat} href={categoryPath(locale, cat)}>
                   {t.footer.cats[cat]}
                 </Link>
               ))}

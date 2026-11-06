@@ -63,26 +63,149 @@
   color: var(--ink);
   text-decoration: none;
 }
-.langSelect {
-  margin-left: auto;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
+/* Header pop-up menus (HeaderMenu): Games and Language */
+.menu {
+  position: relative;
 }
-.langLink {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  text-decoration: none;
-  padding: 6px 8px;
-  border-radius: var(--radius-sm);
-  min-height: 32px;
+.menuBtn {
+  list-style: none;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 10px;
+  margin: 0 -10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  color: var(--ink);
 }
-.langLink[aria-current="true"] {
+.menuBtn::-webkit-details-marker {
+  display: none;
+}
+.menuBtn:hover,
+.menu[open] > .menuBtn {
+  background: var(--surface-raised);
+}
+.menuCaret {
+  transition: transform 0.15s;
+  opacity: 0.7;
+}
+.menu[open] .menuCaret {
+  transform: rotate(180deg);
+}
+.menuPop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -10px;
+  z-index: 40;
+  min-width: 400px;
+  padding: 8px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.menuRight {
+  left: auto;
+  right: 0;
+  min-width: 200px;
+}
+.menuCats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.nav .menuCat,
+.menuCat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.menuCat:hover,
+.menuCat:focus-visible {
+  background: var(--surface-raised);
+}
+.menuCat small {
+  display: block;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.menuCatIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
   color: var(--on-splash);
+  flex: none;
+}
+.menuCatIcon svg {
+  width: 18px;
+  height: 18px;
+}
+.menuFoot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+  padding: 8px 8px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.nav .menuFoot a {
+  color: var(--splash-text, var(--splash));
+  font-weight: 700;
+}
+.langMenu {
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 14px;
+}
+.langMenu > .menuBtn {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 0 12px;
+}
+.langList {
+  display: grid;
+  gap: 2px;
+}
+.langItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+}
+.langItem small {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.langItem:hover,
+.langItem:focus-visible {
+  background: var(--surface-raised);
+}
+.langItem[aria-current="true"] {
   background: var(--splash);
+  color: var(--on-splash);
+}
+.langItem[aria-current="true"] small {
+  color: inherit;
 }
 
 /* Live search dropdown (HeaderSearch) */
@@ -839,37 +962,16 @@
     flex-wrap: nowrap;
     justify-content: space-between;
   }
+  .header:not(.headerCompact) .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
   .headerCompact .search {
     display: none;
   }
-  .headerCompact .langSelect {
-    margin-left: 0;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    gap: 2px;
-  }
-  .headerCompact .langLink {
-    padding: 6px 6px;
-    font-size: 12px;
-  }
   .headerCompact .wordmark {
     font-size: 22px;
-  }
-}
-/* small phones: logo + six language links must fit one row without scrolling */
-@media (max-width: 380px) {
-  .headerCompact .logo {
-    gap: 6px;
-  }
-  .headerCompact .logo svg {
-    width: 34px;
-    height: 34px;
-  }
-  .headerCompact .wordmark {
-    font-size: 20px;
-  }
-  .headerCompact .langLink {
-    padding: 6px 5px;
   }
 }
 @media (max-width: 640px) {
@@ -1095,4 +1197,89 @@
 }
 .sponsorBtn:hover {
   box-shadow: inset 0 0 0 2px var(--splash), 0 3px 0 var(--surface-sunken);
+}
+
+.seeAll {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--splash-text, var(--splash));
+  text-decoration: none;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.seeAll:hover {
+  text-decoration: underline;
+}
+
+/* ListFilter: search + category chips over a long list (guides, developers) */
+.filterBar {
+  position: sticky;
+  top: var(--header-h, 0px);
+  z-index: 5;
+  display: grid;
+  gap: 10px;
+  padding: 12px 0;
+  margin-bottom: var(--space-4);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.filterInput {
+  width: 100%;
+  max-width: 520px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: 600 16px var(--font-sans);
+}
+.filterChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filterChips::-webkit-scrollbar {
+  display: none;
+}
+.filterChip {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 700 14px var(--font-sans);
+  cursor: pointer;
+}
+.filterChip[aria-pressed="true"] {
+  background: var(--splash);
+  border-color: var(--splash);
+  color: var(--on-splash);
+}
+.filterCount {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.moreBtn {
+  display: block;
+  margin: var(--space-4) auto 0;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: 700 15px var(--font-sans);
+  cursor: pointer;
+}
+/* ListFilter hides items with the hidden attribute; keep it winning over display: flex/grid */
+.filterBar ~ div [hidden] {
+  display: none !important;
 }

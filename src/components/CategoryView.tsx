@@ -1,0 +1,159 @@
+import Link from "next/link";
+import type { Category } from "@/lib/games";
+import {
+  CATEGORIES,
+  categoryAlternates,
+  categoryCopy,
+  categoryPath,
+  categoryWords,
+} from "@/lib/categories";
+import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
+import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
+import { pageMetadata, siteUrl } from "@/lib/seo";
+import { CategoryIcon, catColors } from "./CategoryIcon";
+import { GameCard, gameHref } from "./GameCard";
+import { SiteShell } from "./SiteShell";
+import { PageTracker } from "./PageTracker";
+import g from "./guides.module.css";
+import s from "./site.module.css";
+
+export function categoryMetadata(locale: Locale, cat: Category) {
+  const c = categoryCopy(locale, cat);
+  return pageMetadata({
+    locale,
+    title: c.title,
+    description: c.description,
+    alternates: categoryAlternates(cat),
+  });
+}
+
+export function CategoryView({ locale, category }: { locale: Locale; category: Category }) {
+  const t = getDictionary(locale);
+  const w = categoryWords[locale];
+  const c = categoryCopy(locale, category);
+  const home = localePath(locale);
+  const url = `${siteUrl}${categoryPath(locale, category)}`;
+  const guides = c.list.flatMap((game) =>
+    localizedArticlesForGame(locale, game.id).map((a) => ({ a, game })),
+  );
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: c.h1,
+      description: c.description,
+      url,
+      inLanguage: hreflang[locale],
+      publisher: { "@type": "Organization", name: "GameLake", url: siteUrl },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: c.list.length,
+        itemListElement: c.list.map((game, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${siteUrl}${gameHref(locale, game)}`,
+          name: game.name[locale],
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: c.faq.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "GameLake", item: `${siteUrl}${home}` },
+        { "@type": "ListItem", position: 2, name: t.footer.cats[category], item: url },
+      ],
+    },
+  ];
+  return (
+    <SiteShell locale={locale} alternates={categoryAlternates(category)}>
+      <PageTracker page={`cat-${category}`} locale={locale} />
+      <main className={g.main}>
+        <div className={g.indexHead}>
+          <nav aria-label={w.breadcrumb} className={g.crumbs}>
+            <Link href={home}>GameLake</Link>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">{t.footer.cats[category]}</span>
+          </nav>
+          <h1 className={g.title}>{c.h1}</h1>
+          <p className={g.answer}>{c.intro}</p>
+        </div>
+
+        <section aria-label={w.count(c.list.length)}>
+          <div className={s.grid}>
+            {c.list.map((game) => (
+              <GameCard
+                key={game.id}
+                game={game}
+                locale={locale}
+                badge={game.daily ? t.nav.daily.toUpperCase() : undefined}
+              />
+            ))}
+          </div>
+        </section>
+
+        {guides.length > 0 && (
+          <section className={s.section} aria-labelledby="cat-guides">
+            <div className={s.sectionHead}>
+              <h2 id="cat-guides" className={s.sectionTitle}>{w.guidesH2}</h2>
+            </div>
+            <ul className={g.cards}>
+              {guides.slice(0, 12).map(({ a, game }) => (
+                <li key={a.slug}>
+                  <Link href={localizedArticlePath(a)} className={g.card}>
+                    <strong>{a.title}</strong>
+                    <span>{game.name[locale]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className={s.section} aria-labelledby="cat-faq">
+          <div className={s.sectionHead}>
+            <h2 id="cat-faq" className={s.sectionTitle}>{w.faqH2}</h2>
+          </div>
+          <div className={g.faq}>
+            {c.faq.map(([q, a]) => (
+              <div key={q} className={g.faqItem}>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={s.section} aria-labelledby="cat-more">
+          <div className={s.sectionHead}>
+            <h2 id="cat-more" className={s.sectionTitle}>{w.moreH2}</h2>
+          </div>
+          <div className={s.cats}>
+            {CATEGORIES.filter((x) => x !== category).map((x) => (
+              <Link key={x} href={categoryPath(locale, x)} className={s.cat}>
+                <span className={s.catIcon} style={{ background: catColors[x] }}>
+                  <CategoryIcon category={x} />
+                </span>
+                {t.footer.cats[x]}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      </main>
+    </SiteShell>
+  );
+}

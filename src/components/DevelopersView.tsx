@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { embeddableGames, coverAlt } from "@/lib/games";
-import { locales, type Locale } from "@/lib/i18n";
+import { CATEGORIES } from "@/lib/categories";
+import { ListFilter } from "./ListFilter";
+import { getDictionary, locales, type Locale } from "@/lib/i18n";
 import { developersPath, developersStrings } from "@/lib/developerStrings";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { EmbedButton } from "./EmbedDialog";
@@ -27,6 +29,16 @@ const PARAMS: { key: "lang" | "theme" | "accent" | "bg" | "radius" | "mode"; val
   { key: "mode", values: "daily" },
 ];
 
+/** Words for the game picker. */
+const PICK: Record<Locale, { placeholder: string; all: string; empty: string; count: { one: string; many: string }; more: { all: string; less: string } }> = {
+  en: { placeholder: "Find a game to embed", all: "All", empty: "No games found", count: { one: "1 game", many: "{n} games" }, more: { all: "Show all {n} games", less: "Show fewer" } },
+  es: { placeholder: "Busca un juego para insertar", all: "Todos", empty: "No hay juegos", count: { one: "1 juego", many: "{n} juegos" }, more: { all: "Ver los {n} juegos", less: "Ver menos" } },
+  pt: { placeholder: "Procure um jogo para incorporar", all: "Todos", empty: "Nenhum jogo encontrado", count: { one: "1 jogo", many: "{n} jogos" }, more: { all: "Ver os {n} jogos", less: "Ver menos" } },
+  tr: { placeholder: "Yerleştirilecek oyunu bul", all: "Tümü", empty: "Oyun bulunamadı", count: { one: "1 oyun", many: "{n} oyun" }, more: { all: "{n} oyunun hepsini gör", less: "Daha az göster" } },
+  fr: { placeholder: "Trouver un jeu à intégrer", all: "Tous", empty: "Aucun jeu trouvé", count: { one: "1 jeu", many: "{n} jeux" }, more: { all: "Voir les {n} jeux", less: "Voir moins" } },
+  de: { placeholder: "Spiel zum Einbetten finden", all: "Alle", empty: "Keine Spiele gefunden", count: { one: "1 Spiel", many: "{n} Spiele" }, more: { all: "Alle {n} Spiele zeigen", less: "Weniger zeigen" } },
+};
+
 /** "For developers": embed our games, and send us yours. */
 export function DevelopersView({ locale }: { locale: Locale }) {
   const t = developersStrings[locale];
@@ -49,6 +61,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
             <nav className={d.jump} aria-label={t.h1}>
               <a href="#embed">{t.jumpEmbed}</a>
               <a href="#contribute">{t.jumpContribute}</a>
+              <a href="#submit">{t.form.h2}</a>
             </nav>
           </header>
 
@@ -57,93 +70,107 @@ export function DevelopersView({ locale }: { locale: Locale }) {
             {t.embed.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className={d.cardBox}>
-              <h3>{t.embed.rulesH3}</h3>
+            <details className={d.fold} open>
+              <summary>{t.embed.rulesH3}</summary>
               <ul className={d.list}>
                 {t.embed.rules.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
               </ul>
-            </div>
-            <h3>{t.embed.paramsH3}</h3>
-            <p className={s.muted}>
-              {t.embed.paramsIntro} <code>https://gamelake.com/embed/solitaire/?lang=es&amp;theme=light</code>
-            </p>
-            <div className={d.tableWrap}>
-              <table className={`${d.table} gl-stack`}>
-                <thead>
-                  <tr>
-                    {t.embed.cols.map((c) => (
-                      <th key={c} scope="col">
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {PARAMS.map((p) => (
-                    <tr key={p.key}>
-                      <th scope="row">
-                        <code>{p.key}</code>
-                      </th>
-                      <td data-label={t.embed.cols[1]}>
-                        <code>{p.values}</code>
-                      </td>
-                      <td data-label={t.embed.cols[2]}>{t.embed.params[p.key]}</td>
+            </details>
+            <details className={d.fold}>
+              <summary>{t.embed.paramsH3}</summary>
+              <p className={s.muted}>
+                {t.embed.paramsIntro} <code>https://gamelake.com/embed/solitaire/?lang=es&amp;theme=light</code>
+              </p>
+              <div className={d.tableWrap}>
+                <table className={`${d.table} gl-stack`}>
+                  <thead>
+                    <tr>
+                      {t.embed.cols.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {PARAMS.map((p) => (
+                      <tr key={p.key}>
+                        <th scope="row">
+                          <code>{p.key}</code>
+                        </th>
+                        <td data-label={t.embed.cols[1]}>
+                          <code>{p.values}</code>
+                        </td>
+                        <td data-label={t.embed.cols[2]}>{t.embed.params[p.key]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
             <h3>{t.embed.gamesH3}</h3>
-            <div className={d.gameGrid}>
-              {list.map((g) => (
-                <div key={g.id} className={d.gameCard}>
-                  <Link href={gameHref(locale, g)} className={d.gameThumb} tabIndex={-1} aria-hidden="true">
-                    <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
-                  </Link>
-                  <Link href={gameHref(locale, g)}>
-                    <strong>{g.name[locale]}</strong>
-                  </Link>
-                  <EmbedButton locale={locale} game={g} variant="button" />
-                </div>
-              ))}
-            </div>
+            <ListFilter
+              placeholder={PICK[locale].placeholder}
+              all={PICK[locale].all}
+              empty={PICK[locale].empty}
+              count={PICK[locale].count}
+              cats={CATEGORIES.filter((c) => list.some((g) => g.category === c)).map((c) => ({ id: c, label: getDictionary(locale).footer.cats[c] }))}
+              limit={12}
+              more={PICK[locale].more}
+            >
+              <ul className={d.gameRows}>
+                {list.map((g) => (
+                  <li key={g.id} className={d.gameRow} data-f-item data-f-cat={g.category} data-f-text={`${g.name[locale]} ${g.name.en} ${g.id}`}>
+                    <Link href={gameHref(locale, g)} className={d.gameRowThumb} tabIndex={-1} aria-hidden="true">
+                      <GameArt art={g.art} alt={coverAlt(locale, g.name[locale])} />
+                    </Link>
+                    <Link href={gameHref(locale, g)} className={d.gameRowName}>
+                      {g.name[locale]}
+                    </Link>
+                    <EmbedButton locale={locale} game={g} variant="button" />
+                  </li>
+                ))}
+              </ul>
+            </ListFilter>
           </section>
 
           <section id="contribute" className={d.section}>
             <h2>{t.contribute.h2}</h2>
             <p>{t.contribute.intro}</p>
-            <div className={d.twoCol}>
-              <div className={d.cardBox}>
-                <h3>{t.contribute.acceptH3}</h3>
+            <div className={d.folds}>
+              <details className={d.fold} open>
+                <summary>{t.contribute.acceptH3}</summary>
                 <ul className={d.list}>
                   {t.contribute.accept.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-              </div>
-              <div className={d.cardBox}>
-                <h3>{t.contribute.getH3}</h3>
+              </details>
+              <details className={d.fold}>
+                <summary>{t.contribute.getH3}</summary>
                 <ul className={d.list}>
                   {t.contribute.get.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-              </div>
-            </div>
-            <div className={d.cardBox}>
-              <h3>{t.contribute.licenceH3}</h3>
-              <ul className={d.list}>
-                {t.contribute.licence.map((x) => (
-                  <li key={x}>{x}</li>
+              </details>
+              <details className={d.fold}>
+                <summary>{t.contribute.licenceH3}</summary>
+                <ul className={d.list}>
+                  {t.contribute.licence.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </details>
+              <details className={d.fold}>
+                <summary>{t.contribute.reviewH3}</summary>
+                {t.contribute.review.map((p) => (
+                  <p key={p}>{p}</p>
                 ))}
-              </ul>
+              </details>
             </div>
-            <h3>{t.contribute.reviewH3}</h3>
-            {t.contribute.review.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
           </section>
 
           <section id="submit" className={d.section}>

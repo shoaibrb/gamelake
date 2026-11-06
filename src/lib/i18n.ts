@@ -88,8 +88,8 @@ export type Dictionary = {
 
 const en: Dictionary = {
   tagline: "No downloads. No waiting. Just dive in.",
-  searchPlaceholder: "Search games",
-  searchLabel: "Search games",
+  searchPlaceholder: "Search games and guides",
+  searchLabel: "Search games and guides",
   search: { games: "Games", guides: "Guides", noGames: "No games found", daily: "Daily" },
   nav: { new: "New", daily: "Daily", board: "Board games", myGames: "My games" },
   getApp: "Get the app",
@@ -125,8 +125,8 @@ const en: Dictionary = {
 
 const es: Dictionary = {
   tagline: "Sin descargas. Sin esperas. Solo sumérgete.",
-  searchPlaceholder: "Buscar juegos",
-  searchLabel: "Buscar juegos",
+  searchPlaceholder: "Buscar juegos y guías",
+  searchLabel: "Buscar juegos y guías",
   search: { games: "Juegos", guides: "Guías", noGames: "No se encontraron juegos", daily: "Diario" },
   nav: { new: "Nuevos", daily: "Diarios", board: "Juegos de mesa", myGames: "Mis juegos" },
   getApp: "Instalar app",
@@ -162,8 +162,8 @@ const es: Dictionary = {
 
 const pt: Dictionary = {
   tagline: "Sem downloads. Sem espera. É só mergulhar.",
-  searchPlaceholder: "Buscar jogos",
-  searchLabel: "Buscar jogos",
+  searchPlaceholder: "Buscar jogos e guias",
+  searchLabel: "Buscar jogos e guias",
   search: { games: "Jogos", guides: "Guias", noGames: "Nenhum jogo encontrado", daily: "Diário" },
   nav: { new: "Novos", daily: "Diários", board: "Jogos de tabuleiro", myGames: "Meus jogos" },
   getApp: "Instalar app",
@@ -199,8 +199,8 @@ const pt: Dictionary = {
 
 const tr: Dictionary = {
   tagline: "İndirme yok. Bekleme yok. Hemen dal.",
-  searchPlaceholder: "Oyun ara",
-  searchLabel: "Oyun ara",
+  searchPlaceholder: "Oyun ve rehber ara",
+  searchLabel: "Oyun ve rehber ara",
   search: { games: "Oyunlar", guides: "Rehberler", noGames: "Oyun bulunamadı", daily: "Günlük" },
   nav: { new: "Yeni", daily: "Günlük", board: "Masa oyunları", myGames: "Oyunlarım" },
   getApp: "Uygulamayı yükle",
@@ -236,8 +236,8 @@ const tr: Dictionary = {
 
 const fr: Dictionary = {
   tagline: "Pas de téléchargement. Pas d'attente. Plongez.",
-  searchPlaceholder: "Rechercher un jeu",
-  searchLabel: "Rechercher un jeu",
+  searchPlaceholder: "Rechercher jeux et guides",
+  searchLabel: "Rechercher jeux et guides",
   search: { games: "Jeux", guides: "Guides", noGames: "Aucun jeu trouvé", daily: "Du jour" },
   nav: { new: "Nouveautés", daily: "Du jour", board: "Jeux de société", myGames: "Mes jeux" },
   getApp: "Installer l'app",
@@ -273,8 +273,8 @@ const fr: Dictionary = {
 
 const de: Dictionary = {
   tagline: "Kein Download. Kein Warten. Einfach eintauchen.",
-  searchPlaceholder: "Spiele suchen",
-  searchLabel: "Spiele suchen",
+  searchPlaceholder: "Spiele und Ratgeber suchen",
+  searchLabel: "Spiele und Ratgeber suchen",
   search: { games: "Spiele", guides: "Ratgeber", noGames: "Keine Spiele gefunden", daily: "Täglich" },
   nav: { new: "Neu", daily: "Täglich", board: "Brettspiele", myGames: "Meine Spiele" },
   getApp: "App installieren",

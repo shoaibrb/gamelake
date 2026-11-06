@@ -8,6 +8,7 @@
  * hreflang and sitemap entries for languages that actually exist are emitted.
  */
 import { articles } from "@/content/articles";
+import { CATEGORIES, categoryPath } from "./categories";
 import { translations as de } from "@/content/articles/de";
 import { translations as es } from "@/content/articles/es";
 import { translations as fr } from "@/content/articles/fr";
@@ -180,6 +181,7 @@ export function internalPathExists(path: string): boolean {
     if (clean === guidesIndexPath(l) && hasGuides(l)) return true;
     if (games.some((g) => clean === localePath(l, `${gamesSegment[l]}/${g.slug[l]}/`))) return true;
     if (byLocale[l].some((a) => clean === localizedArticlePath(a))) return true;
+    if (CATEGORIES.some((c) => clean === categoryPath(l, c))) return true;
     if (["about/", "privacy/", "terms/", "me/"].some((p) => clean === localePath(l, p))) return true;
   }
   return false;
