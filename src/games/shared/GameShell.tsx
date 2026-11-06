@@ -229,7 +229,12 @@ export function GameShell(p: Props) {
           if (getComputedStyle(layer).position !== "absolute" || layer.offsetHeight < stage.clientHeight * 0.8) continue;
           need = Math.max(need, d.scrollHeight + 32);
         }
-        const want = need > 0 ? `${need}px` : "";
+        // a little room to spare, and never shrink by just a few pixels: a card on the edge of needing a
+        // scrollbar would otherwise rewrap, change height and make the lake (and everything under it) bounce
+        let px = need > 0 ? Math.ceil(need) + 8 : 0;
+        const cur = parseFloat(stage.style.minHeight) || 0;
+        if (px && cur && px < cur && cur - px < 48) px = cur;
+        const want = px ? `${px}px` : "";
         if (stage.style.minHeight !== want) stage.style.minHeight = want;
       });
     };
