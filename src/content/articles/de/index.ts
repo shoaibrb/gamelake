@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
 import t_backgammon_strategy from "./backgammon-strategy";
 import t_how_to_set_up_backgammon from "./how-to-set-up-backgammon";
 import t_how_to_play_backgammon from "./how-to-play-backgammon";
@@ -120,6 +121,7 @@ import playChessOnlineWithFriends from "./play-chess-online-with-friends";
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_shut_the_box,
   n5LetterWordGameStrategy,
   bestStartingWords,
   blockPuzzleTips,

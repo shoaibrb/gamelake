@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
 import t_truco_strategy from "./truco-strategy";
 import t_how_to_play_truco from "./how-to-play-truco";
 import t_backgammon_strategy from "./backgammon-strategy";
@@ -123,6 +124,7 @@ import playLudoOnlineWithFriends from "./play-ludo-online-with-friends";
 import playSeaBattleOnlineWithFriends from "./play-sea-battle-online-with-friends";
 
 export const translations: TranslatedArticle[] = [
+  t_how_to_play_shut_the_box,
   t_truco_strategy,
   t_how_to_play_truco,
   g5LetterWordGameStrategy,
