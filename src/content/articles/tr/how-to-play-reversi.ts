@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen yeşil nilüfer yapraklarıyla oynar ve ilk başlarsın; kaplumbağa Hops pembe lotus çiçekleriyle oynar.",
+          text: "Oyun, ortadaki dört kareye çapraz dizilmiş dört taşla başlar: her oyuncunun iki taşı yalnızca köşeden değer. Koyu renk ilk oynar. [GameLake'in Reversi'sinde](/tr/oyunlar/reversi/) sen siyahlarla oynar ve ilk başlarsın; kaplumbağa Hops beyazlarla oynar.",
         },
         {
           type: "diagram",
@@ -73,9 +73,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "Reversi'nin başlangıç pozisyonu: d4 ve e5'te pembe taşlar, e4 ve d5'te yeşil taşlar. Noktalar yeşilin dört geçerli ilk hamlesini gösteriyor: d3, c4, f5 ve e6.",
+          alt: "Reversi'nin başlangıç pozisyonu: d4 ve e5'te beyaz taşlar, e4 ve d5'te siyah taşlar. Noktalar siyahın dört geçerli ilk hamlesini gösteriyor: d3, c4, f5 ve e6.",
           caption:
-            "Başlangıç pozisyonu. Yeşilin dört olası ilk hamlesi noktalarla işaretli ve her biri bir pembe taşı çeviriyor.",
+            "Başlangıç pozisyonu. Siyahın dört olası ilk hamlesi noktalarla işaretli ve her biri bir beyaz taşı çeviriyor.",
         },
       ],
     },
@@ -108,9 +108,9 @@ const article: TranslatedArticle = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "Sıranın yeşilde olduğu bir oyun ortası Reversi pozisyonu. Noktalar yeşilin geçerli hamlelerini gösteriyor; f6 açık yeşil halkalı.",
+              alt: "Sıranın siyahta olduğu bir oyun ortası Reversi pozisyonu. Noktalar siyahın geçerli hamlelerini gösteriyor; f6 açık yeşil halkalı.",
               caption:
-                "Sıra yeşilde. Noktalar bütün geçerli hamleler; f6'yı (halkalı) oynayacağız.",
+                "Sıra siyahta. Noktalar bütün geçerli hamleler; f6'yı (halkalı) oynayacağız.",
             },
             {
               diagram: {
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "Yeşil f6'yı oynadıktan sonra aynı pozisyon. Az önce yeşile dönen üç taş çerçeveli: çaprazdaki d4 ve e5 ile yeni taşın yanındaki e6.",
+              alt: "Siyah f6'yı oynadıktan sonra aynı pozisyon. Az önce siyaha dönen üç taş çerçeveli: çaprazdaki d4 ve e5 ile yeni taşın yanındaki e6.",
               caption:
                 "f6 iki sırayı sıkıştırıyor: c3'e kadar çaprazdaki e5 ve d4 ile d6'ya kadar sıradaki e6. Üçü de dönüyor.",
             },
@@ -140,9 +140,9 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "Sekiz yeşil ve dört pembe taşın olduğu bir Reversi pozisyonu. Noktalar pembenin geçerli hamleleri olan a3, b4 ve d6 karelerini gösteriyor.",
+          alt: "Sekiz siyah ve dört beyaz taşın olduğu bir Reversi pozisyonu. Noktalar beyazın geçerli hamleleri olan a3, b4 ve d6 karelerini gösteriyor.",
           caption:
-            "Yeşilin iki kat taşı var ama hiç geçerli hamlesi yok, çünkü hiçbir boş kare bir pembe taşı sıkıştırmıyor. Yeşil pas geçer, pembe noktalı karelerden birine oynar.",
+            "Siyahın iki kat taşı var ama hiç geçerli hamlesi yok, çünkü hiçbir boş kare bir beyaz taşı sıkıştırmıyor. Siyah pas geçer, beyaz noktalı karelerden birine oynar.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "Başlangıç",
-              "Ortada çapraz dizilmiş dört taş. Koyu renk (GameLake'te yeşil) ilk oynar.",
+              "Ortada çapraz dizilmiş dört taş. Koyu renk (GameLake'te de siyah) ilk oynar.",
             ],
             [
               "Geçerli hamle",
@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Nilüfer yaprağını koymak için **bir noktaya dokun**. Noktalar her zaman bütün geçerli hamleleri gösterir.",
+            "Taşını koymak için **bir noktaya dokun**. Noktalar her zaman bütün geçerli hamleleri gösterir.",
             "**Kolay, Orta ya da Zor.** Kolay bolca hata yapar ve sık sık köşe verir, Orta iki hamle ileriyi görür, Zor ise beş hamle ileriyi görür ve son on kareyi kusursuz oynar.",
             "**2 oyuncu.** Bir arkadaşınla oynamak için sıralar arasında cihazı uzat.",
             "**Öğret.** İpucu için bas: Hops iyi bir hamleyi işaretler ve nedenini sade bir dille açıklar.",
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Reversi'de ilk kim başlar?",
-      "Koyu renk, geleneksel olarak siyah. GameLake'te yeşil nilüfer yaprakları ilk oynar.",
+      "Koyu renk, geleneksel olarak siyah. GameLake'te de siyahlar ilk oynar.",
     ],
     [
       "Reversi'de pas geçilebilir mi?",

@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O Reversi (também vendido com o nome comercial Othello) é jogado num tabuleiro 8×8 que começa com quatro peças no meio, duas de cada cor. No GameLake você joga com as vitórias-régias verdes e começa; o Hops joga com as flores de lótus cor-de-rosa.",
+          text: "O Reversi (também vendido com o nome comercial Othello) é jogado num tabuleiro 8×8 que começa com quatro peças no meio, duas de cada cor. No GameLake você joga com as pretas e começa; o Hops joga com as brancas.",
         },
         {
           type: "ul",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "A posição inicial do Reversi: peças cor-de-rosa em d4 e e5, peças verdes em e4 e d5. Pontos marcam as quatro primeiras jogadas válidas do verde: d3, c4, f5 e e6.",
+          alt: "A posição inicial do Reversi: peças brancas em d4 e e5, peças pretas em e4 e d5. Pontos marcam as quatro primeiras jogadas válidas do preto: d3, c4, f5 e e6.",
           caption:
-            "O começo. O verde tem quatro primeiras jogadas (pontos), e cada uma vira exatamente uma peça.",
+            "O começo. O preto tem quatro primeiras jogadas (pontos), e cada uma vira exatamente uma peça.",
         },
       ],
     },
@@ -156,8 +156,8 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "Uma posição de Reversi. O canto a1 está vazio. O verde poderia jogar em b2, a casa X, virando a peça cor-de-rosa de c3.",
-              caption: "Vez do verde. b2 vira c3, então parece inofensivo...",
+              alt: "Uma posição de Reversi. O canto a1 está vazio. O preto poderia jogar em b2, a casa X, virando a peça branca de c3.",
+              caption: "Vez do preto. b2 vira c3, então parece inofensivo...",
             },
             {
               diagram: {
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "A mesma posição depois que o verde joga em b2. Agora o rosa pode jogar no canto a1, virando as peças verdes de b2, c3 e d4 pela diagonal até a sua peça em e5.",
+              alt: "A mesma posição depois que o preto joga em b2. Agora o branco pode jogar no canto a1, virando as peças pretas de b2, c3 e d4 pela diagonal até a sua peça em e5.",
               caption:
-                "...mas agora o rosa pega o canto a1 e vira de volta b2, c3 e d4.",
+                "...mas agora o branco pega o canto a1 e vira de volta b2, c3 e d4.",
             },
           ],
         },
@@ -194,9 +194,9 @@ const article: TranslatedArticle = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "Uma posição de meio de partida no Reversi, vez do verde, com seis jogadas válidas marcadas. c3 está circulada em laranja e d6 em verde-limão.",
+          alt: "Uma posição de meio de partida no Reversi, vez do preto, com seis jogadas válidas marcadas. c3 está circulada em laranja e d6 em verde-limão.",
           caption:
-            "Vez do verde. c3 vira 4 peças, mas deixa 15 respostas para o rosa. d6 vira só 1 e deixa o rosa com apenas 6.",
+            "Vez do preto. c3 vira 4 peças, mas deixa 15 respostas para o branco. d6 vira só 1 e deixa o branco com apenas 6.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quem começa no Reversi?",
-      "Tradicionalmente, o lado escuro começa. No GameLake, as vitórias-régias verdes (você) começam.",
+      "Tradicionalmente, o lado escuro começa. No GameLake, as pretas (você) começam.",
     ],
     [
       "O Reversi pode terminar empatado?",

@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "En el [tres en raya de GameLake](/es/juegos/tres-en-raya/) tú juegas con la X de bambú y Hops con los aros naranjas, y la primera jugada cambia después de cada partida, así que practicas los dos lados de cada apertura. En **Fácil** Hops hace una jugada al azar más veces que no, y en **Medio** más o menos una de cada cuatro jugadas es al azar, así que esos niveles son donde dan fruto las trampas de esta guía. En **Difícil** explora todas las posiciones, así que un empate ahí significa que te has defendido a la perfección. También puedes elegir **2 jugadores** para probar la apertura en lateral con un amigo.",
+          text: "En el [tres en raya de GameLake](/es/juegos/tres-en-raya/) tú juegas con la X coral y Hops con la O turquesa, y la primera jugada cambia después de cada partida, así que practicas los dos lados de cada apertura. En **Fácil** Hops hace una jugada al azar más veces que no, y en **Medio** más o menos una de cada cuatro jugadas es al azar, así que esos niveles son donde dan fruto las trampas de esta guía. En **Difícil** explora todas las posiciones, así que un empate ahí significa que te has defendido a la perfección. También puedes elegir **2 jugadores** para probar la apertura en lateral con un amigo.",
         },
       ],
     },

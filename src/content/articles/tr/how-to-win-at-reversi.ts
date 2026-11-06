@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (Othello markasıyla da satılır), ortada her renkten ikişer olmak üzere dört taşla başlayan 8×8'lik bir tahtada oynanır. GameLake'te sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hops pembe lotus çiçekleriyle oynar.",
+          text: "Reversi (Othello markasıyla da satılır), ortada her renkten ikişer olmak üzere dört taşla başlayan 8×8'lik bir tahtada oynanır. GameLake'te sen siyahlarla oynar ve ilk hamleyi yaparsın; Hops beyazlarla oynar.",
         },
         {
           type: "ul",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "Reversi'nin başlangıç pozisyonu: d4 ve e5'te pembe taşlar, e4 ve d5'te yeşil taşlar. Noktalar yeşilin dört geçerli ilk hamlesini gösteriyor: d3, c4, f5 ve e6.",
+          alt: "Reversi'nin başlangıç pozisyonu: d4 ve e5'te beyaz taşlar, e4 ve d5'te siyah taşlar. Noktalar siyahın dört geçerli ilk hamlesini gösteriyor: d3, c4, f5 ve e6.",
           caption:
-            "Başlangıç. Yeşilin dört ilk hamlesi var (noktalar) ve her biri tam bir taş çeviriyor.",
+            "Başlangıç. Siyahın dört ilk hamlesi var (noktalar) ve her biri tam bir taş çeviriyor.",
         },
       ],
     },
@@ -156,8 +156,8 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "Bir Reversi pozisyonu. a1 köşesi boş. Yeşil X karesi olan b2'ye oynayabilir; bu c3'teki pembe taşı çevirir.",
-              caption: "Sıra yeşilde. b2, c3'ü çeviriyor, yani zararsız görünüyor...",
+              alt: "Bir Reversi pozisyonu. a1 köşesi boş. Siyah X karesi olan b2'ye oynayabilir; bu c3'teki beyaz taşı çevirir.",
+              caption: "Sıra siyahta. b2, c3'ü çeviriyor, yani zararsız görünüyor...",
             },
             {
               diagram: {
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "Yeşil b2'ye oynadıktan sonra aynı pozisyon. Artık pembe a1 köşesine oynayıp çapraz boyunca e5'teki taşına kadar b2, c3 ve d4'teki yeşil taşları çevirebilir.",
+              alt: "Siyah b2'ye oynadıktan sonra aynı pozisyon. Artık beyaz a1 köşesine oynayıp çapraz boyunca e5'teki taşına kadar b2, c3 ve d4'teki siyah taşları çevirebilir.",
               caption:
-                "...ama şimdi pembe a1 köşesini alıyor ve b2, c3 ile d4'ü geri çeviriyor.",
+                "...ama şimdi beyaz a1 köşesini alıyor ve b2, c3 ile d4'ü geri çeviriyor.",
             },
           ],
         },
@@ -194,9 +194,9 @@ const article: TranslatedArticle = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "Sıranın yeşilde olduğu ve altı geçerli hamlenin işaretli olduğu bir oyun ortası Reversi pozisyonu. c3 turuncu, d6 açık yeşil halkayla işaretli.",
+          alt: "Sıranın siyahta olduğu ve altı geçerli hamlenin işaretli olduğu bir oyun ortası Reversi pozisyonu. c3 turuncu, d6 açık yeşil halkayla işaretli.",
           caption:
-            "Sıra yeşilde. c3 4 taş çeviriyor ama pembeye 15 cevap bırakıyor. d6 yalnızca 1 taş çeviriyor ve pembeye sadece 6 cevap bırakıyor.",
+            "Sıra siyahta. c3 4 taş çeviriyor ama beyaza 15 cevap bırakıyor. d6 yalnızca 1 taş çeviriyor ve beyaza sadece 6 cevap bırakıyor.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Reversi'de ilk kim başlar?",
-      "Geleneksel olarak koyu renk ilk oynar. GameLake'te yeşil nilüfer yaprakları (sen) ilk oynar.",
+      "Geleneksel olarak koyu renk ilk oynar. GameLake'te siyahlar (sen) ilk oynar.",
     ],
     [
       "Reversi berabere bitebilir mi?",

@@ -47,8 +47,9 @@ function pick<T>(l: T[]) {
 /** When the first disc starts turning, and the gap between discs in the wave. */
 const FLIP0 = 140;
 const STEP = 75;
-const PAD = "#8be05f";
-const LOTUS = "#ff8fbf";
+/** Disc colours for sparkles and the online bar: black moves first, white second. */
+const BLACK = "#3A4652";
+const WHITE = "#F4F6F7";
 
 /** What the table server sends for a Reversi game (see tables/src/plugins/reversi.ts). */
 type OnlineGame = { board: Board; n: number; last: number | null; flipped: number[]; passed: number | null };
@@ -283,7 +284,7 @@ export function Reversi({ locale }: { locale: Locale }) {
     setWave({ n: moveNo.current, order: flipped });
     setLesson(null);
     setBusy(true);
-    const color = who === 1 ? PAD : LOTUS;
+    const color = who === 1 ? BLACK : WHITE;
     const pt = pointOf(i);
     sfx.pop(who === 1 ? 2 : 6);
     haptic(12);
@@ -374,7 +375,7 @@ export function Reversi({ locale }: { locale: Locale }) {
   });
   const view = round.view;
   const g = view?.g as OnlineGame | undefined;
-  /** Seat 0 plays the lily pads, seat 1 the lotus flowers. */
+  /** Seat 0 plays black, seat 1 white. */
   const mySide: Side = view?.you === 1 ? 2 : 1;
   const shown: Board = online ? (g?.board?.length === 64 ? g.board : EMPTY) : board;
   const shownTurn: Side = online ? (view?.turn === 1 ? 2 : 1) : turn;
@@ -392,7 +393,7 @@ export function Reversi({ locale }: { locale: Locale }) {
     seenMove.current = key;
     const i = g.last;
     const who = g.board[i] as Side;
-    const color = who === 1 ? PAD : LOTUS;
+    const color = who === 1 ? BLACK : WHITE;
     const pt = pointOf(i);
     sfx.pop(who === 1 ? 2 : 6);
     haptic(12);
@@ -491,8 +492,8 @@ export function Reversi({ locale }: { locale: Locale }) {
         ? r.you
         : round.nameOf(view.you === 0 ? 1 : 0)
       : sd === 1
-        ? r.pads
-        : r.lotus;
+        ? r.black
+        : r.white;
   const turnName = online
     ? view?.status === "playing"
       ? view.turn === view.you
@@ -561,7 +562,7 @@ export function Reversi({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="reversi" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={[PAD, LOTUS]} />
+          <OnlineBar table={table} locale={locale} colors={[BLACK, WHITE]} />
         ) : (
         <div className={sh.controls}>
                     <button type="button" className={sh.btn} onClick={() => reset(mode)}>
@@ -588,7 +589,7 @@ export function Reversi({ locale }: { locale: Locale }) {
                 key={i}
                 type="button"
                 role="gridcell"
-                aria-label={`${name(i)}${d ? ` ${d === 1 ? r.pads : r.lotus}` : ""}`}
+                aria-label={`${name(i)}${d ? ` ${d === 1 ? r.black : r.white}` : ""}`}
                 aria-disabled={!legal}
                 className={`${s.tile} ${legal ? s.legal : ""} ${shownLast === i ? s.last : ""} ${!online && lesson?.move === i ? s.teachGo : ""} ${!online && lesson?.avoid === i ? s.teachAvoid : ""}`}
                 onClick={() => tap(i)}
@@ -610,7 +611,7 @@ export function Reversi({ locale }: { locale: Locale }) {
                 )}
                 {legal && (
                   <span
-                    className={`${s.dot} ${shownTurn === 1 ? s.dotPad : s.dotLotus}`}
+                    className={`${s.dot} ${shownTurn === 1 ? s.dotBlack : s.dotWhite}`}
                   />
                 )}
               </button>
@@ -637,17 +638,17 @@ function Disc({
 }) {
   return (
     <span
-      className={`${s.disc} ${side === 2 ? s.isLotus : ""} ${flip ? (side === 2 ? s.toLotus : s.toPad) : ""} ${placed ? s.placed : ""}`}
+      className={`${s.disc} ${side === 2 ? s.isWhite : ""} ${flip ? (side === 2 ? s.toWhite : s.toBlack) : ""} ${placed ? s.placed : ""}`}
       style={{ "--d": `${delay}ms` } as CSSProperties}
     >
       <span className={`${s.face} ${s.front}`}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
-          <use href="#rv-pad" />
+          <use href="#rv-black" />
         </svg>
       </span>
       <span className={`${s.face} ${s.back}`}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
-          <use href="#rv-lotus" />
+          <use href="#rv-white" />
         </svg>
       </span>
     </span>
@@ -657,88 +658,36 @@ function Disc({
 function DiscIcon({ side }: { side: Side }) {
   return (
     <svg className={s.icon} viewBox="0 0 100 100" aria-hidden="true">
-      <use href={side === 1 ? "#rv-pad" : "#rv-lotus"} />
+      <use href={side === 1 ? "#rv-black" : "#rv-white"} />
     </svg>
   );
 }
 
-/** The two faces: a green lily pad with its notch, and a pink water lily in bloom. */
+/** The two faces: glossy black and white discs with a rounded edge and a highlight (as on the cover). */
 function DiscDefs() {
-  const petals = (
-    n: number,
-    rx: number,
-    ry: number,
-    cy: number,
-    fill: string,
-    rot = 0,
-  ) =>
-    Array.from({ length: n }, (_, k) => (
-      <ellipse
-        key={`${n}-${k}`}
-        cx="50"
-        cy={cy}
-        rx={rx}
-        ry={ry}
-        fill={fill}
-        transform={`rotate(${rot + (360 / n) * k} 50 50)`}
-      />
-    ));
+  const face = (id: string, edge: string, rim: string, hi: number) => (
+    <symbol id={id} viewBox="0 0 100 100">
+      <circle cx="50" cy="53" r="45" fill={edge} />
+      <circle cx="50" cy="49" r="45" fill={`url(#${id}G)`} />
+      <circle cx="50" cy="49" r="44" fill="none" stroke={rim} strokeWidth="2" opacity=".6" />
+      <path d="M22 36 A32 30 0 0 1 46 19" stroke="#fff" strokeWidth="6" strokeLinecap="round" fill="none" opacity={hi} />
+    </symbol>
+  );
   return (
-    <svg
-      width="0"
-      height="0"
-      style={{ position: "absolute" }}
-      aria-hidden="true"
-    >
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
       <defs>
-        <radialGradient id="rv-padG" cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#c9f78a" />
-          <stop offset="0.45" stopColor="#6fcf3f" />
-          <stop offset="1" stopColor="#2f7d1f" />
+        <radialGradient id="rv-blackG" cx="36%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#56626E" />
+          <stop offset="0.55" stopColor="#222B33" />
+          <stop offset="1" stopColor="#0E1418" />
         </radialGradient>
-        <radialGradient id="rv-lotusG" cx="38%" cy="32%" r="75%">
-          <stop offset="0" stopColor="#ffe3ef" />
-          <stop offset="0.5" stopColor="#ff9cc6" />
-          <stop offset="1" stopColor="#d9437f" />
+        <radialGradient id="rv-whiteG" cx="36%" cy="30%" r="80%">
+          <stop offset="0" stopColor="#FFFFFF" />
+          <stop offset="0.6" stopColor="#F1F3F5" />
+          <stop offset="1" stopColor="#D2D8DD" />
         </radialGradient>
-        <symbol id="rv-pad" viewBox="0 0 100 100">
-          <path
-            d="M50 50 L59 5 A46 46 0 1 1 41 5 Z"
-            fill="url(#rv-padG)"
-            stroke="#1f5c16"
-            strokeWidth="2.5"
-            strokeLinejoin="round"
-          />
-          <g
-            stroke="#b6ef7a"
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.7"
-          >
-            <path d="M50 50 L50 90 M50 50 L20 78 M50 50 L80 78 M50 50 L10 46 M50 50 L90 46 M50 50 L22 18 M50 50 L78 18" />
-          </g>
-          <circle cx="50" cy="50" r="4" fill="#2f7d1f" />
-        </symbol>
-        <symbol id="rv-lotus" viewBox="0 0 100 100">
-          <circle
-            cx="50"
-            cy="50"
-            r="46"
-            fill="url(#rv-lotusG)"
-            stroke="#a8285e"
-            strokeWidth="2.5"
-          />
-          {petals(8, 9, 20, 24, "#fff0f6", 22.5)}
-          {petals(6, 7, 14, 32, "#ffc2dc")}
-          <circle
-            cx="50"
-            cy="50"
-            r="10"
-            fill="#ffd34d"
-            stroke="#e0a21a"
-            strokeWidth="2"
-          />
-        </symbol>
+        {face("rv-black", "#05080A", "#6B7783", 0.35)}
+        {face("rv-white", "#A9B2B9", "#FFFFFF", 0.9)}
       </defs>
     </svg>
   );

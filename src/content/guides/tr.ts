@@ -493,9 +493,9 @@ const tr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Bambu tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Yumuşak kil tahtada XOX: Hops'a karşı üç seviyede oyna ya da telefonu arkadaşına uzatıp aynı ekranda birlikte oynayın. XOX'u arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen bambu X'sin, Hops ise turuncu simitlerle oynar. Sırayla boş bir kareye birer işaret koyun.",
+        "Sen mercan rengi X'sin, Hops ise turkuaz O ile oynar. Sırayla boş bir kareye birer işaret koyun.",
         "Kazanmak için üç işaretini yan yana, alt alta ya da çapraz olarak diz.",
         "Dokuz karenin hepsi dolar ve kimse üçlü yapamazsa oyun berabere biter.",
         "Hops'a karşı Kolay, Orta veya Zor'u seç ya da aynı cihazda arkadaşınla oynamak için 2 oyuncu'yu seç.",
@@ -541,9 +541,9 @@ const tr: GuideSet = {
     },
     reversi: {
       intro:
-        "Reversi'yi Hops kaplumbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Nilüfer yapraklarınla Hops'un pembe lotus çiçeklerini sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
+        "Reversi'yi Hops kaplumbağaya ya da aynı ekranda bir arkadaşına karşı ücretsiz oyna. Siyah taşlarınla Hops'un beyaz taşlarını sıkıştır, onları kendi rengine çevir ve oyunu tahtada en çok taşla bitir. Kolay, Orta ve Zor seviyeler; ayrıca iyi bir hamleyi gösterip nedenini anlatan bir Öğret düğmesi var. Reversi'yi arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Tahta 8×8 su karesinden oluşur ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen yeşil nilüfer yapraklarıyla oynar ve ilk hamleyi yaparsın; Hops pembe lotus çiçekleriyle oynar.",
+        "Tahta 8×8 karelik yeşil bir çuhadır ve ortada her renkten ikişer olmak üzere dört taşla başlar. Sen siyahlarla oynar ve ilk hamleyi yaparsın; Hops beyazlarla oynar.",
         "Taş koymak için noktalardan birine dokun. Noktalar geçerli hamleleri gösterir: her hamle, yeni taşınla mevcut bir taşın arasında Hops'un taşlarından en az bir sırayı yatay, dikey ya da çapraz olarak sıkıştırmalıdır.",
         "Sıkışan bütün taşlar aynı anda her yönde senin rengine döner. Tek bir hamle birkaç sırayı birden çevirebilir.",
         "Geçerli hamlen yoksa pas geçersin ve Hops tekrar oynar. İki taraf da oynayamadığında, genellikle tahta dolunca, oyun biter.",

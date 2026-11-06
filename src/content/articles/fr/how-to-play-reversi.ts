@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La partie commence avec quatre pions sur les quatre cases du centre, disposés en diagonale : les deux pions de chaque joueur ne se touchent que par un coin. La couleur la plus foncée commence. Dans [le Reversi de GameLake](/fr/jeux/reversi/), vous jouez les nénuphars verts et commencez, et Hops la tortue joue les fleurs de lotus roses.",
+          text: "La partie commence avec quatre pions sur les quatre cases du centre, disposés en diagonale : les deux pions de chaque joueur ne se touchent que par un coin. La couleur la plus foncée commence. Dans [le Reversi de GameLake](/fr/jeux/reversi/), vous jouez les noirs et commencez, et Hops la tortue joue les blancs.",
         },
         {
           type: "diagram",
@@ -73,9 +73,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "La position de départ du Reversi : pions roses en d4 et e5, pions verts en e4 et d5. Des points marquent les quatre premiers coups possibles du vert : d3, c4, f5 et e6.",
+          alt: "La position de départ du Reversi : pions blancs en d4 et e5, pions noirs en e4 et d5. Des points marquent les quatre premiers coups possibles du noir : d3, c4, f5 et e6.",
           caption:
-            "La position de départ. Les quatre premiers coups possibles du vert sont marqués d'un point, et chacun retourne un pion rose.",
+            "La position de départ. Les quatre premiers coups possibles du noir sont marqués d'un point, et chacun retourne un pion blanc.",
         },
       ],
     },
@@ -108,9 +108,9 @@ const article: TranslatedArticle = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "Une position de milieu de partie, au vert de jouer. Des points marquent les coups possibles du vert ; f6 est entouré en vert clair.",
+              alt: "Une position de milieu de partie, au noir de jouer. Des points marquent les coups possibles du noir ; f6 est entouré en vert clair.",
               caption:
-                "Au vert de jouer. Les points montrent tous les coups possibles ; nous jouons f6 (entouré).",
+                "Au noir de jouer. Les points montrent tous les coups possibles ; nous jouons f6 (entouré).",
             },
             {
               diagram: {
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "La même position après f6. Trois pions qui viennent de passer au vert sont soulignés : d4 et e5 sur la diagonale, et e6 à côté du nouveau pion.",
+              alt: "La même position après f6. Trois pions qui viennent de passer au noir sont soulignés : d4 et e5 sur la diagonale, et e6 à côté du nouveau pion.",
               caption:
                 "f6 encercle deux lignes : e5 et d4 sur la diagonale jusqu'à c3, et e6 sur la rangée jusqu'à d6. Les trois se retournent.",
             },
@@ -140,9 +140,9 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "Une position de Reversi avec huit pions verts et quatre pions roses. Des points marquent trois cases, a3, b4 et d6 : ce sont les coups possibles du rose.",
+          alt: "Une position de Reversi avec huit pions noirs et quatre pions blancs. Des points marquent trois cases, a3, b4 et d6 : ce sont les coups possibles du blanc.",
           caption:
-            "Le vert a deux fois plus de pions mais aucun coup possible, car aucune case vide n'encercle de pion rose. Le vert passe, et le rose joue l'une des cases marquées.",
+            "Le noir a deux fois plus de pions mais aucun coup possible, car aucune case vide n'encercle de pion blanc. Le noir passe, et le blanc joue l'une des cases marquées.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "Départ",
-              "Quatre pions au centre, en diagonale. La couleur foncée (le vert sur GameLake) commence.",
+              "Quatre pions au centre, en diagonale. La couleur foncée (le noir, sur GameLake aussi) commence.",
             ],
             [
               "Coup permis",
@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Touchez un point** pour poser votre nénuphar. Les points montrent toujours tous les coups possibles.",
+            "**Touchez un point** pour poser votre pion. Les points montrent toujours tous les coups possibles.",
             "**Facile, Moyen ou Difficile.** Facile fait beaucoup d'erreurs et offre souvent les coins, Moyen voit deux coups à l'avance, et Difficile cinq, en jouant parfaitement les dix dernières cases.",
             "**2 joueurs.** Passez-vous l'appareil à chaque tour pour affronter un ami.",
             "**Apprends-moi.** Touchez-le pour un conseil : Hops marque un bon coup et explique pourquoi avec des mots simples.",
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qui commence au Reversi ?",
-      "La couleur foncée, traditionnellement le noir. Sur GameLake, ce sont les nénuphars verts qui commencent.",
+      "La couleur foncée, traditionnellement le noir. Sur GameLake aussi, ce sont les noirs qui commencent.",
     ],
     [
       "Peut-on passer son tour au Reversi ?",

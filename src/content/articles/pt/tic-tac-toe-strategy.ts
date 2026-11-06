@@ -226,7 +226,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No [jogo da velha do GameLake](/pt/jogos/jogo-da-velha/) você joga com o X de bambu e o Hops com as boias laranja, e a primeira jogada troca a cada partida, então você treina os dois lados de cada abertura. No **Fácil** o Hops faz uma jogada aleatória na maioria das vezes, e no **Médio** mais ou menos uma jogada em cada quatro é aleatória, então é nesses níveis que as armadilhas deste guia compensam. O **Difícil** analisa todas as posições, então um empate ali quer dizer que você defendeu com perfeição. Você também pode escolher **2 jogadores** para testar a abertura na lateral com um amigo.",
+          text: "No [jogo da velha do GameLake](/pt/jogos/jogo-da-velha/) você joga com o X coral e o Hops com o O turquesa, e a primeira jogada troca a cada partida, então você treina os dois lados de cada abertura. No **Fácil** o Hops faz uma jogada aleatória na maioria das vezes, e no **Médio** mais ou menos uma jogada em cada quatro é aleatória, então é nesses níveis que as armadilhas deste guia compensam. O **Difícil** analisa todas as posições, então um empate ali quer dizer que você defendeu com perfeição. Você também pode escolher **2 jogadores** para testar a abertura na lateral com um amigo.",
         },
       ],
     },

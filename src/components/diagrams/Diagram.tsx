@@ -2076,6 +2076,7 @@ const rvSq = (s: string): [number, number] => [
   RV_FILES.indexOf(s[0]),
 ];
 
+/** A Reversi disc as in the game: glossy black (moves first, "G" in the data) or white ("P"). */
 function ReversiDisc({
   cx,
   cy,
@@ -2085,26 +2086,19 @@ function ReversiDisc({
   cy: number;
   green: boolean;
 }) {
+  const black = green;
   return (
     <g>
-      <circle cx={cx} cy={cy + 2} r={15} fill={C.ink} opacity={0.35} />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={15}
-        fill={green ? "#6fcf3f" : "#ff9cc6"}
-        stroke={green ? "#1f5c16" : "#a8285e"}
-        strokeWidth={2}
+      <circle cx={cx} cy={cy + 2.5} r={15} fill={black ? "#05080A" : "#A9B2B9"} />
+      <circle cx={cx} cy={cy} r={15} fill={black ? "#222B33" : "#F4F6F7"} />
+      <path
+        d={`M${cx - 9} ${cy - 6} A11 10 0 0 1 ${cx - 1} ${cy - 11}`}
+        stroke="#fff"
+        strokeWidth={2.6}
+        strokeLinecap="round"
+        fill="none"
+        opacity={black ? 0.35 : 0.9}
       />
-      {green ? (
-        <path
-          d={`M${cx} ${cy} L${cx + 13} ${cy - 6} A15 15 0 0 0 ${cx + 6} ${cy - 13} Z`}
-          fill={C.water}
-          opacity={0.55}
-        />
-      ) : (
-        <circle cx={cx} cy={cy} r={5} fill="#ffd34d" stroke="#e0a21a" />
-      )}
     </g>
   );
 }
@@ -2125,7 +2119,7 @@ function Reversi({ d, alt }: { d: ReversiDiagram; alt: string }) {
         width={8 * S + 10}
         height={8 * S + 10}
         rx={10}
-        fill="#8a6234"
+        fill="#0b4a33"
       />
       {Array.from({ length: 8 }, (_, r) => (
         <g key={`lab${r}`}>
@@ -2164,8 +2158,8 @@ function Reversi({ d, alt }: { d: ReversiDiagram; alt: string }) {
                 y={y + 1}
                 width={S - 2}
                 height={S - 2}
-                rx={5}
-                fill={(r + c) % 2 ? "#2394a3" : "#2fa6b2"}
+                rx={2}
+                fill="#1f8a5a"
               />
               {ch !== "." && (
                 <ReversiDisc cx={x + S / 2} cy={y + S / 2} green={ch === "G"} />

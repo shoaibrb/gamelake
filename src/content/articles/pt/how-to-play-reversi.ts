@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as vitórias-régias verdes e começa, e o Hops joga com as flores de lótus cor-de-rosa.",
+          text: "A partida começa com quatro peças nas quatro casas do centro, dispostas na diagonal: as duas peças de cada jogador só se tocam pela ponta. A cor mais escura começa. No [Reversi do GameLake](/pt/jogos/reversi/) você joga com as pretas e começa, e o Hops joga com as brancas.",
         },
         {
           type: "diagram",
@@ -73,9 +73,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "A posição inicial do Reversi: peças cor-de-rosa em d4 e e5, peças verdes em e4 e d5. Pontos marcam as quatro primeiras jogadas válidas do verde: d3, c4, f5 e e6.",
+          alt: "A posição inicial do Reversi: peças brancas em d4 e e5, peças pretas em e4 e d5. Pontos marcam as quatro primeiras jogadas válidas do preto: d3, c4, f5 e e6.",
           caption:
-            "A posição inicial. As quatro primeiras jogadas possíveis do verde estão marcadas com pontos, e cada uma vira uma peça cor-de-rosa.",
+            "A posição inicial. As quatro primeiras jogadas possíveis do preto estão marcadas com pontos, e cada uma vira uma peça branca.",
         },
       ],
     },
@@ -108,9 +108,9 @@ const article: TranslatedArticle = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "Uma posição de meio de partida no Reversi, vez do verde. Pontos marcam as jogadas válidas do verde; f6 está marcada em verde-limão.",
+              alt: "Uma posição de meio de partida no Reversi, vez do preto. Pontos marcam as jogadas válidas do preto; f6 está marcada em verde-limão.",
               caption:
-                "Vez do verde. Os pontos são todas as jogadas válidas; vamos jogar em f6 (marcada).",
+                "Vez do preto. Os pontos são todas as jogadas válidas; vamos jogar em f6 (marcada).",
             },
             {
               diagram: {
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "A mesma posição depois que o verde joga em f6. Três peças que acabaram de virar verdes estão contornadas: d4 e e5 na diagonal, e e6 ao lado da peça nova.",
+              alt: "A mesma posição depois que o preto joga em f6. Três peças que acabaram de virar pretas estão contornadas: d4 e e5 na diagonal, e e6 ao lado da peça nova.",
               caption:
                 "f6 cerca duas linhas: e5 e d4 na diagonal até c3, e e6 na linha até d6. As três viram.",
             },
@@ -140,9 +140,9 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "Uma posição de Reversi com oito peças verdes e quatro peças cor-de-rosa. Pontos marcam três casas, a3, b4 e d6, que são as jogadas válidas do rosa.",
+          alt: "Uma posição de Reversi com oito peças pretas e quatro peças brancas. Pontos marcam três casas, a3, b4 e d6, que são as jogadas válidas do branco.",
           caption:
-            "O verde tem o dobro de peças, mas nenhuma jogada válida, porque nenhuma casa vazia cerca uma peça cor-de-rosa. O verde passa, e o rosa joga numa das casas com ponto.",
+            "O preto tem o dobro de peças, mas nenhuma jogada válida, porque nenhuma casa vazia cerca uma peça branca. O preto passa, e o branco joga numa das casas com ponto.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "Começo",
-              "Quatro peças no centro, dispostas na diagonal. A cor mais escura (o verde, no GameLake) começa.",
+              "Quatro peças no centro, dispostas na diagonal. A cor mais escura (o preto, também no GameLake) começa.",
             ],
             [
               "Jogada válida",
@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Toque num ponto** para colocar a sua vitória-régia. Os pontos sempre mostram todas as jogadas válidas.",
+            "**Toque num ponto** para colocar a sua peça. Os pontos sempre mostram todas as jogadas válidas.",
             "**Fácil, Médio ou Difícil.** O Fácil erra bastante e costuma entregar cantos, o Médio pensa duas jogadas à frente, e o Difícil pensa cinco e joga as últimas dez casas com perfeição.",
             "**2 jogadores.** Passe o aparelho a cada vez para jogar com um amigo.",
             "**Me ensina.** Toque para receber uma dica: o Hops marca uma boa jogada e explica por quê em palavras simples.",
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quem começa no Reversi?",
-      "A cor mais escura, tradicionalmente o preto. No GameLake começam as vitórias-régias verdes.",
+      "A cor mais escura, tradicionalmente o preto. No GameLake também começam as pretas.",
     ],
     [
       "Dá para passar a vez no Reversi?",

@@ -54,7 +54,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play the green lily pads and go first, and Hops the turtle plays the pink lotus flowers.",
+          text: "The game starts with four discs on the four centre squares, set out diagonally: each player's two discs touch only at a corner. The darker colour moves first. In [GameLake's Reversi](/games/reversi/) you play black and go first, and Hops the turtle plays white.",
         },
         {
           type: "diagram",
@@ -72,9 +72,9 @@ const article: Article = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "The Reversi starting position: pink discs on d4 and e5, green discs on e4 and d5. Dots mark green's four legal first moves: d3, c4, f5 and e6.",
+          alt: "The Reversi starting position: white discs on d4 and e5, black discs on e4 and d5. Dots mark black's four legal first moves: d3, c4, f5 and e6.",
           caption:
-            "The starting position. Green's four possible first moves are marked with dots, and each flips one pink disc.",
+            "The starting position. Black's four possible first moves are marked with dots, and each flips one white disc.",
         },
       ],
     },
@@ -107,9 +107,9 @@ const article: Article = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "A mid-game Reversi position with green to move. Dots mark green's legal moves; f6 is ringed in lime.",
+              alt: "A mid-game Reversi position with black to move. Dots mark black's legal moves; f6 is ringed in lime.",
               caption:
-                "Green to move. The dots are every legal move; we'll play f6 (ringed).",
+                "Black to move. The dots are every legal move; we'll play f6 (ringed).",
             },
             {
               diagram: {
@@ -117,7 +117,7 @@ const article: Article = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "The same position after green plays f6. Three discs that just flipped to green are outlined: d4 and e5 on the diagonal, and e6 beside the new disc.",
+              alt: "The same position after black plays f6. Three discs that just flipped to black are outlined: d4 and e5 on the diagonal, and e6 beside the new disc.",
               caption:
                 "f6 traps two lines: e5 and d4 on the diagonal up to c3, and e6 on the row to d6. All three flip.",
             },
@@ -139,9 +139,9 @@ const article: Article = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "A Reversi position with eight green discs and four pink discs. Dots mark three squares, a3, b4 and d6, which are pink's legal moves.",
+          alt: "A Reversi position with eight black discs and four white discs. Dots mark three squares, a3, b4 and d6, which are white's legal moves.",
           caption:
-            "Green has twice as many discs but no legal move, because no empty square traps a pink disc. Green passes, and Pink plays one of the dotted squares.",
+            "Black has twice as many discs but no legal move, because no empty square traps a white disc. Black passes, and White plays one of the dotted squares.",
         },
         {
           type: "p",
@@ -171,7 +171,7 @@ const article: Article = {
           rows: [
             [
               "Start",
-              "Four discs in the centre, placed diagonally. The darker colour (green on GameLake) moves first.",
+              "Four discs in the centre, placed diagonally. The darker colour (black on GameLake too) moves first.",
             ],
             [
               "Legal move",
@@ -206,7 +206,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Tap a dot** to place your lily pad. The dots always show every legal move.",
+            "**Tap a dot** to place your disc. The dots always show every legal move.",
             "**Easy, Medium or Hard.** Easy makes plenty of mistakes and often gives away corners, Medium looks two moves ahead, and Hard looks five moves ahead and plays the last ten squares perfectly.",
             "**2 players.** Pass the device between turns to play a friend.",
             "**Teach me.** Press it for a hint: Hops marks a good move and explains why in plain words.",
@@ -235,7 +235,7 @@ const article: Article = {
     ],
     [
       "Who goes first in Reversi?",
-      "The darker colour, traditionally black. On GameLake the green lily pads move first.",
+      "The darker colour, traditionally black. On GameLake black moves first too.",
     ],
     [
       "Can you pass in Reversi?",

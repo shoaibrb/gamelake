@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du die grünen Seerosenblätter und fängst an, und Hops, die Schildkröte, spielt die rosa Lotusblüten.",
+          text: "Das Spiel beginnt mit vier Steinen auf den vier mittleren Feldern, diagonal angeordnet: Die zwei Steine jedes Spielers berühren sich nur an einer Ecke. Die dunklere Farbe fängt an. Bei [Reversi auf GameLake](/de/spiele/reversi/) spielst du Schwarz und fängst an, und Hops, die Schildkröte, spielt Weiß.",
         },
         {
           type: "diagram",
@@ -73,9 +73,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "Die Startstellung bei Reversi: rosa Steine auf d4 und e5, grüne Steine auf e4 und d5. Punkte markieren die vier erlaubten ersten Züge von Grün: d3, c4, f5 und e6.",
+          alt: "Die Startstellung bei Reversi: weiße Steine auf d4 und e5, schwarze Steine auf e4 und d5. Punkte markieren die vier erlaubten ersten Züge von Schwarz: d3, c4, f5 und e6.",
           caption:
-            "Die Startstellung. Die vier möglichen ersten Züge von Grün sind mit Punkten markiert, und jeder dreht einen rosa Stein um.",
+            "Die Startstellung. Die vier möglichen ersten Züge von Schwarz sind mit Punkten markiert, und jeder dreht einen weißen Stein um.",
         },
       ],
     },
@@ -108,9 +108,9 @@ const article: TranslatedArticle = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "Eine Reversi-Stellung im Mittelspiel, Grün ist am Zug. Punkte markieren die erlaubten Züge von Grün; f6 ist grün umrandet.",
+              alt: "Eine Reversi-Stellung im Mittelspiel, Schwarz ist am Zug. Punkte markieren die erlaubten Züge von Schwarz; f6 ist grün umrandet.",
               caption:
-                "Grün ist am Zug. Die Punkte sind alle erlaubten Züge; wir spielen f6 (umrandet).",
+                "Schwarz ist am Zug. Die Punkte sind alle erlaubten Züge; wir spielen f6 (umrandet).",
             },
             {
               diagram: {
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "Dieselbe Stellung, nachdem Grün f6 gespielt hat. Drei Steine, die gerade auf Grün umgedreht wurden, sind umrandet: d4 und e5 auf der Diagonale und e6 neben dem neuen Stein.",
+              alt: "Dieselbe Stellung, nachdem Schwarz f6 gespielt hat. Drei Steine, die gerade auf Schwarz umgedreht wurden, sind umrandet: d4 und e5 auf der Diagonale und e6 neben dem neuen Stein.",
               caption:
                 "f6 schließt zwei Reihen ein: e5 und d4 auf der Diagonale bis c3 und e6 in der Reihe bis d6. Alle drei drehen sich um.",
             },
@@ -140,9 +140,9 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "Eine Reversi-Stellung mit acht grünen und vier rosa Steinen. Punkte markieren drei Felder, a3, b4 und d6, die erlaubten Züge von Rosa.",
+          alt: "Eine Reversi-Stellung mit acht schwarzen und vier weißen Steinen. Punkte markieren drei Felder, a3, b4 und d6, die erlaubten Züge von Weiß.",
           caption:
-            "Grün hat doppelt so viele Steine, aber keinen erlaubten Zug, weil kein leeres Feld einen rosa Stein einschließt. Grün passt, und Rosa spielt eins der Felder mit Punkt.",
+            "Schwarz hat doppelt so viele Steine, aber keinen erlaubten Zug, weil kein leeres Feld einen weißen Stein einschließt. Schwarz passt, und Weiß spielt eins der Felder mit Punkt.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "Start",
-              "Vier Steine in der Mitte, diagonal angeordnet. Die dunklere Farbe (auf GameLake Grün) fängt an.",
+              "Vier Steine in der Mitte, diagonal angeordnet. Die dunklere Farbe (auch auf GameLake Schwarz) fängt an.",
             ],
             [
               "Erlaubter Zug",
@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tippe auf einen Punkt**, um dein Seerosenblatt zu setzen. Die Punkte zeigen immer alle erlaubten Züge.",
+            "**Tippe auf einen Punkt**, um deinen Stein zu setzen. Die Punkte zeigen immer alle erlaubten Züge.",
             "**Leicht, Mittel oder Schwer.** Auf Leicht macht Hops viele Fehler und verschenkt oft Ecken, auf Mittel schaut er zwei Züge voraus, und auf Schwer schaut er fünf Züge voraus und spielt die letzten zehn Felder perfekt.",
             "**2 Spieler.** Gebt das Gerät nach jedem Zug weiter, um gegen einen Freund zu spielen.",
             "**Zeig's mir.** Tippe darauf für einen Tipp: Hops markiert einen guten Zug und erklärt in einfachen Worten, warum.",
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wer fängt bei Reversi an?",
-      "Die dunklere Farbe, traditionell Schwarz. Auf GameLake fangen die grünen Seerosenblätter an.",
+      "Die dunklere Farbe, traditionell Schwarz. Auch auf GameLake fängt Schwarz an.",
     ],
     [
       "Darf man bei Reversi passen?",

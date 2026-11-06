@@ -493,9 +493,9 @@ const es: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tres en raya en un tablero de bambú: juega contra Hops, la tortuga, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Tres en raya en un tablero de arcilla suave: juega contra Hops, la tortuga, en tres niveles, o pasa el móvil y juega contra un amigo en la misma pantalla. También puedes jugar al tres en raya online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Tú eres la X de bambú y Hops juega con los aros naranjas. Por turnos, cada uno coloca una ficha en una casilla vacía.",
+        "Tú eres la X coral y Hops juega con la O turquesa. Por turnos, cada uno coloca una ficha en una casilla vacía.",
         "Consigue tres fichas tuyas en línea (en horizontal, en vertical o en diagonal) para ganar.",
         "Si se llenan las nueve casillas sin que nadie haga tres en raya, la partida acaba en empate.",
         "Elige Fácil, Medio o Difícil contra Hops, o 2 jugadores para jugar contra un amigo en el mismo dispositivo.",
@@ -541,9 +541,9 @@ const es: GuideSet = {
     },
     reversi: {
       intro:
-        "Juega Reversi gratis online contra Hops la tortuga o contra un amigo en la misma pantalla. Coloca tus nenúfares para encerrar las flores de loto rosas de Hops, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué. También puedes jugar al Reversi online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
+        "Juega Reversi gratis online contra Hops la tortuga o contra un amigo en la misma pantalla. Coloca tus fichas negras para encerrar las blancas de Hops, dales la vuelta y termina con más fichas en el tablero. Fácil, Medio y Difícil, con un botón Enséñame que te muestra una buena jugada y te explica por qué. También puedes jugar al Reversi online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "El tablero tiene 8×8 casillas de agua y empieza con cuatro fichas en el centro, dos de cada color. Tú juegas con los nenúfares verdes y empiezas; Hops juega con las flores de loto rosas.",
+        "El tablero es de tapete verde, de 8×8 casillas, y empieza con cuatro fichas en el centro, dos de cada color. Tú juegas con las negras y empiezas; Hops juega con las blancas.",
         "Toca uno de los puntos para poner una ficha. Los puntos marcan las jugadas válidas: cada jugada debe encerrar al menos una línea de fichas de Hops entre tu ficha nueva y otra tuya, en horizontal, vertical o diagonal.",
         "Todas las fichas encerradas se voltean a tu color, en todas las direcciones a la vez. Una sola jugada puede voltear varias líneas.",
         "Si no tienes ninguna jugada válida, pasas y Hops vuelve a jugar. La partida termina cuando ninguno de los dos puede mover, normalmente con el tablero lleno.",

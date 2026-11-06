@@ -493,9 +493,9 @@ const fr: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Le morpion sur un plateau en bambou : affrontez Hops la tortue sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Le morpion sur un plateau en argile douce : affrontez Hops la tortue sur trois niveaux, ou passez-vous le téléphone pour jouer à deux sur le même écran. Vous pouvez aussi jouer au morpion en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Vous avez le X en bambou et Hops joue les bouées orange. Chacun à votre tour, placez un symbole dans une case vide.",
+        "Vous avez le X corail et Hops joue le O turquoise. Chacun à votre tour, placez un symbole dans une case vide.",
         "Alignez trois de vos symboles (à l'horizontale, à la verticale ou en diagonale) pour gagner.",
         "Si les neuf cases sont remplies sans alignement de trois, la partie se termine par une égalité.",
         "Choisissez Facile, Moyen ou Difficile contre Hops, ou 2 joueurs pour affronter un ami sur le même appareil.",
@@ -541,9 +541,9 @@ const fr: GuideSet = {
     },
     reversi: {
       intro:
-        "Jouez au Reversi gratuitement en ligne contre Hops la tortue ou contre un ami sur le même écran. Posez vos nénuphars pour encercler les fleurs de lotus roses de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
+        "Jouez au Reversi gratuitement en ligne contre Hops la tortue ou contre un ami sur le même écran. Posez vos pions noirs pour encercler les blancs de Hops, retournez-les et finissez avec le plus de pions sur le plateau. Facile, Moyen et Difficile, avec un bouton Apprends-moi qui montre un bon coup et explique pourquoi. Vous pouvez aussi jouer au Reversi en ligne avec un ami : envoyez-lui un lien et il vous rejoint depuis son téléphone ou son ordinateur.",
       howTo: [
-        "Le plateau compte 8×8 cases d'eau et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les nénuphars verts et commencez ; Hops joue les fleurs de lotus roses.",
+        "Le plateau est un tapis vert de 8×8 cases et commence avec quatre pions au centre, deux de chaque couleur. Vous jouez les noirs et commencez ; Hops joue les blancs.",
         "Touchez un des points pour poser un pion. Les points montrent les coups possibles : chaque coup doit encercler au moins une ligne de pions de Hops entre votre nouveau pion et un autre des vôtres, à l'horizontale, à la verticale ou en diagonale.",
         "Tous les pions encerclés se retournent à votre couleur, dans toutes les directions à la fois. Un seul coup peut retourner plusieurs lignes.",
         "Si vous n'avez aucun coup possible, vous passez et Hops rejoue. La partie se termine quand plus personne ne peut jouer, en général quand le plateau est plein.",

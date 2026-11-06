@@ -249,7 +249,7 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   });
   const view = round.view;
   const g = view?.g as { board: Cell[]; last: number | null; line: number[] | null } | undefined;
-  /** Seat 0 plays the bamboo X, seat 1 the rings. */
+  /** Seat 0 plays the coral X, seat 1 the teal O. */
   const myMark: Mark = view?.you === 1 ? "O" : "X";
   const shown: Cell[] = online ? (g?.board?.length === 9 ? g.board : empty()) : board;
   const shownLast = online ? (g?.last ?? null) : last;
@@ -317,20 +317,19 @@ export function TicTacToe({ locale }: { locale: Locale }) {
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="tictactoe" /> : undefined}
       below={
         online ? (
-          <OnlineBar table={table} locale={locale} colors={["#C8F53B", "#FF8A57"]} />
+          <OnlineBar table={table} locale={locale} colors={["#FF7A6B", "#2EC4B6"]} />
         ) : undefined
       }
     >
       <div className={s.board} role="grid" aria-label="Tic-Tac-Toe">
         <SponsorBoardMark locale={locale} size={0.5} opacity={0.14} />
-        <div className={s.bamboo} aria-hidden="true">
+        <div className={s.grid} aria-hidden="true">
           {[1, 2].map((k) => (
-            <span key={`v${k}`} className={`${s.pole} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />
+            <span key={`v${k}`} className={`${s.groove} ${s.v}`} style={{ left: `${(k * 100) / 3}%` }} />
           ))}
           {[1, 2].map((k) => (
-            <span key={`h${k}`} className={`${s.pole} ${s.h}`} style={{ top: `${(k * 100) / 3}%` }} />
+            <span key={`h${k}`} className={`${s.groove} ${s.h}`} style={{ top: `${(k * 100) / 3}%` }} />
           ))}
-          <span className={s.frame} />
         </div>
         {shown.map((v2, i) => (
           <button
@@ -356,45 +355,29 @@ export function TicTacToe({ locale }: { locale: Locale }) {
   );
 }
 
-/** Two crossed bamboo sticks. */
+/** A soft clay X in coral, with a darker underside for depth (as on the cover). */
 function XMark({ size }: { size?: number }) {
+  const bar = (rot: number, fill: string, dy = 0) => (
+    <rect x="10" y={38 + dy} width="80" height="24" rx="12" fill={fill} transform={`rotate(${rot} 50 ${50 + dy})`} />
+  );
   return (
     <svg viewBox="0 0 100 100" width={size ?? "78%"} height={size ?? "78%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      <defs>
-        <linearGradient id="gl-bam" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#5f8f1c" />
-          <stop offset=".35" stopColor="#b9e65a" />
-          <stop offset=".6" stopColor="#8cc53a" />
-          <stop offset="1" stopColor="#4d7a14" />
-        </linearGradient>
-      </defs>
-      {[45, -45].map((r) => (
-        <g key={r} transform={`rotate(${r} 50 50)`}>
-          <rect x="41" y="4" width="18" height="92" rx="9" fill="url(#gl-bam)" stroke="#3b5f0e" strokeWidth="2" />
-          <path d="M41 32 h18 M41 66 h18" stroke="#3b5f0e" strokeWidth="3" />
-          <path d="M45 8 v20 M45 37 v24" stroke="#e8ffb0" strokeWidth="2.5" strokeLinecap="round" opacity=".6" />
-        </g>
-      ))}
+      {bar(45, "#D9493F", 7)}
+      {bar(-45, "#D9493F", 7)}
+      {bar(45, "#FF7A6B")}
+      {bar(-45, "#FF7A6B")}
+      <path d="M26 21 L40 35" stroke="#FFB3A8" strokeWidth="6" strokeLinecap="round" opacity=".9" />
     </svg>
   );
 }
 
-/** An orange lifebuoy ring. */
+/** A soft clay O in teal, with a darker underside for depth (as on the cover). */
 function Ring({ size }: { size?: number }) {
   return (
     <svg viewBox="0 0 100 100" width={size ?? "80%"} height={size ?? "80%"} className={size ? undefined : `gl-pop ${s.mark}`} aria-hidden="true">
-      <defs>
-        <radialGradient id="gl-ring" cx="40%" cy="35%" r="70%">
-          <stop offset="0" stopColor="#ffc59a" />
-          <stop offset=".5" stopColor="#ff7a33" />
-          <stop offset="1" stopColor="#c2410c" />
-        </radialGradient>
-      </defs>
-      <circle cx="50" cy="50" r="33" fill="none" stroke="url(#gl-ring)" strokeWidth="22" />
-      <circle cx="50" cy="50" r="33" fill="none" stroke="#fff6e8" strokeWidth="22" strokeDasharray="10 41.8" strokeDashoffset="5" opacity=".9" />
-      <circle cx="50" cy="50" r="44" fill="none" stroke="#8a2d06" strokeWidth="1.5" opacity=".5" />
-      <circle cx="50" cy="50" r="22" fill="none" stroke="#8a2d06" strokeWidth="1.5" opacity=".5" />
-      <path d="M28 34 Q36 22 50 20" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" opacity=".55" />
+      <circle cx="50" cy="56" r="30" fill="none" stroke="#178F86" strokeWidth="22" />
+      <circle cx="50" cy="49" r="30" fill="none" stroke="#2EC4B6" strokeWidth="22" />
+      <path d="M24 34 A30 30 0 0 1 44 19.5" stroke="#A6F0E8" strokeWidth="6" strokeLinecap="round" fill="none" opacity=".9" />
     </svg>
   );
 }

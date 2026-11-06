@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con los nenúfares verdes y empiezas, y Hops, la tortuga, juega con las flores de loto rosas.",
+          text: "La partida empieza con cuatro fichas en las cuatro casillas centrales, colocadas en diagonal: las dos fichas de cada jugador solo se tocan por una esquina. Empieza el color más oscuro. En el [Reversi de GameLake](/es/juegos/reversi/) tú juegas con las negras y empiezas, y Hops, la tortuga, juega con las blancas.",
         },
         {
           type: "diagram",
@@ -73,9 +73,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "La posición inicial del Reversi: fichas rosas en d4 y e5, fichas verdes en e4 y d5. Unos puntos marcan las cuatro primeras jugadas legales de las verdes: d3, c4, f5 y e6.",
+          alt: "La posición inicial del Reversi: fichas blancas en d4 y e5, fichas negras en e4 y d5. Unos puntos marcan las cuatro primeras jugadas legales de las negras: d3, c4, f5 y e6.",
           caption:
-            "La posición inicial. Las cuatro primeras jugadas posibles de las verdes están marcadas con puntos, y cada una voltea una ficha rosa.",
+            "La posición inicial. Las cuatro primeras jugadas posibles de las negras están marcadas con puntos, y cada una voltea una ficha blanca.",
         },
       ],
     },
@@ -108,9 +108,9 @@ const article: TranslatedArticle = {
                 dots: ["b4", "f4", "b5", "b6", "d7", "e8", "f8"],
                 good: ["f6"],
               },
-              alt: "Una posición de medio juego de Reversi en la que mueven las verdes. Unos puntos marcan las jugadas legales de las verdes; f6 está rodeada en verde.",
+              alt: "Una posición de medio juego de Reversi en la que mueven las negras. Unos puntos marcan las jugadas legales de las negras; f6 está rodeada en verde.",
               caption:
-                "Mueven las verdes. Los puntos son todas las jugadas legales; jugaremos f6 (rodeada).",
+                "Mueven las negras. Los puntos son todas las jugadas legales; jugaremos f6 (rodeada).",
             },
             {
               diagram: {
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 rows: after,
                 flips: ["d4", "e5", "e6"],
               },
-              alt: "La misma posición después de que las verdes jueguen f6. Tres fichas que acaban de pasar a verde están remarcadas: d4 y e5 en la diagonal, y e6 al lado de la ficha nueva.",
+              alt: "La misma posición después de que las negras jueguen f6. Tres fichas que acaban de pasar a negro están remarcadas: d4 y e5 en la diagonal, y e6 al lado de la ficha nueva.",
               caption:
                 "f6 encierra dos líneas: e5 y d4 en la diagonal hasta c3, y e6 en la fila hasta d6. Se voltean las tres.",
             },
@@ -140,9 +140,9 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "reversi", rows: pass, dots: ["a3", "b4", "d6"] },
-          alt: "Una posición de Reversi con ocho fichas verdes y cuatro rosas. Unos puntos marcan tres casillas, a3, b4 y d6, que son las jugadas legales de las rosas.",
+          alt: "Una posición de Reversi con ocho fichas negras y cuatro blancas. Unos puntos marcan tres casillas, a3, b4 y d6, que son las jugadas legales de las blancas.",
           caption:
-            "Las verdes tienen el doble de fichas pero ninguna jugada legal, porque ninguna casilla vacía encierra una ficha rosa. Las verdes pasan y las rosas juegan en una de las casillas con punto.",
+            "Las negras tienen el doble de fichas pero ninguna jugada legal, porque ninguna casilla vacía encierra una ficha blanca. Las negras pasan y las blancas juegan en una de las casillas con punto.",
         },
         {
           type: "p",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "Comienzo",
-              "Cuatro fichas en el centro, colocadas en diagonal. Empieza el color más oscuro (las verdes en GameLake).",
+              "Cuatro fichas en el centro, colocadas en diagonal. Empieza el color más oscuro (las negras, también en GameLake).",
             ],
             [
               "Jugada legal",
@@ -207,7 +207,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Toca un punto** para colocar tu nenúfar. Los puntos siempre muestran todas las jugadas legales.",
+            "**Toca un punto** para colocar tu ficha. Los puntos siempre muestran todas las jugadas legales.",
             "**Fácil, Medio o Difícil.** En Fácil comete muchos errores y suele regalar esquinas, en Medio mira dos jugadas por delante y en Difícil cinco, y juega a la perfección las últimas diez casillas.",
             "**2 jugadores.** Pasa el dispositivo entre turnos para jugar contra un amigo.",
             "**Enséñame.** Púlsalo para pedir una pista: Hops marca una buena jugada y te explica por qué con palabras sencillas.",
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Quién empieza en el Reversi?",
-      "El color más oscuro, tradicionalmente las negras. En GameLake empiezan los nenúfares verdes.",
+      "El color más oscuro, tradicionalmente las negras. En GameLake también empiezan las negras.",
     ],
     [
       "¿Se puede pasar en el Reversi?",

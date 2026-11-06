@@ -125,12 +125,12 @@ export const vsStrings: Record<Locale, VsStrings> = {
 /** Game-specific extras. */
 export const extra = {
   tictactoe: {
-    en: { help: "Get three in a row before Hops does. You are the bamboo X, Hops plays the rings." },
-    es: { help: "Haz tres en raya antes que Hops. Tú eres la X de bambú, Hops juega con los aros." },
-    pt: { help: "Faça três em linha antes do Hops. Você é o X de bambu, o Hops joga com as boias." },
-    tr: { help: "Hops'tan önce üçünü yan yana getir. Sen bambu X'sin, Hops simitlerle oynar." },
-    fr: { help: "Alignez trois symboles avant Hops. Vous êtes le X en bambou, Hops joue les bouées." },
-    de: { help: "Bring drei in eine Reihe, bevor Hops es tut. Du bist das Bambus-X, Hops spielt die Ringe." },
+    en: { help: "Get three in a row before Hops does. You are the coral X, Hops plays the teal O." },
+    es: { help: "Haz tres en raya antes que Hops. Tú eres la X coral, Hops juega con la O turquesa." },
+    pt: { help: "Faça três em linha antes do Hops. Você é o X coral, o Hops joga com o O turquesa." },
+    tr: { help: "Hops'tan önce üçünü yan yana getir. Sen mercan rengi X'sin, Hops turkuaz O ile oynar." },
+    fr: { help: "Alignez trois symboles avant Hops. Vous êtes le X corail, Hops joue le O turquoise." },
+    de: { help: "Bring drei in eine Reihe, bevor Hops es tut. Du bist das korallenrote X, Hops spielt das türkise O." },
   },
   connect4: {
     en: { help: "Tap a column to drop a disc. Connect four in a row, column or diagonal." },

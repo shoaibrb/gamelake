@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El Reversi (que también se vende con la marca Othello) se juega en un tablero de 8×8 que empieza con cuatro fichas en el centro, dos de cada color. En GameLake tú juegas con los nenúfares verdes y empiezas; Hops juega con las flores de loto rosas.",
+          text: "El Reversi (que también se vende con la marca Othello) se juega en un tablero de 8×8 que empieza con cuatro fichas en el centro, dos de cada color. En GameLake tú juegas con las negras y empiezas; Hops juega con las blancas.",
         },
         {
           type: "ul",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "La posición inicial del Reversi: fichas rosas en d4 y e5, fichas verdes en e4 y d5. Unos puntos marcan las cuatro primeras jugadas legales de las verdes: d3, c4, f5 y e6.",
+          alt: "La posición inicial del Reversi: fichas blancas en d4 y e5, fichas negras en e4 y d5. Unos puntos marcan las cuatro primeras jugadas legales de las negras: d3, c4, f5 y e6.",
           caption:
-            "El comienzo. Las verdes tienen cuatro primeras jugadas (puntos), y cada una voltea exactamente una ficha.",
+            "El comienzo. Las negras tienen cuatro primeras jugadas (puntos), y cada una voltea exactamente una ficha.",
         },
       ],
     },
@@ -156,8 +156,8 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "Una posición de Reversi. La esquina a1 está vacía. Las verdes podrían jugar en b2, la casilla X, que voltearía la ficha rosa de c3.",
-              caption: "Mueven las verdes. b2 voltea c3, así que parece inofensiva...",
+              alt: "Una posición de Reversi. La esquina a1 está vacía. Las negras podrían jugar en b2, la casilla X, que voltearía la ficha blanca de c3.",
+              caption: "Mueven las negras. b2 voltea c3, así que parece inofensiva...",
             },
             {
               diagram: {
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "La misma posición después de que las verdes jueguen en b2. Ahora las rosas pueden jugar en la esquina a1 y voltear las fichas verdes de b2, c3 y d4 a lo largo de la diagonal hasta su ficha de e5.",
+              alt: "La misma posición después de que las negras jueguen en b2. Ahora las blancas pueden jugar en la esquina a1 y voltear las fichas negras de b2, c3 y d4 a lo largo de la diagonal hasta su ficha de e5.",
               caption:
-                "...pero ahora las rosas toman la esquina a1 y les dan la vuelta a b2, c3 y d4.",
+                "...pero ahora las blancas toman la esquina a1 y les dan la vuelta a b2, c3 y d4.",
             },
           ],
         },
@@ -194,9 +194,9 @@ const article: TranslatedArticle = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "Una posición de medio juego de Reversi en la que mueven las verdes, con seis jugadas legales marcadas. c3 está rodeada en naranja y d6 en verde.",
+          alt: "Una posición de medio juego de Reversi en la que mueven las negras, con seis jugadas legales marcadas. c3 está rodeada en naranja y d6 en verde.",
           caption:
-            "Mueven las verdes. c3 voltea 4 fichas pero le deja a las rosas 15 respuestas. d6 voltea solo 1 y le deja solo 6.",
+            "Mueven las negras. c3 voltea 4 fichas pero le deja a las blancas 15 respuestas. d6 voltea solo 1 y le deja solo 6.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Quién empieza en el Reversi?",
-      "Tradicionalmente empiezan las fichas oscuras. En GameLake empiezan los nenúfares verdes (tú).",
+      "Tradicionalmente empiezan las fichas oscuras. En GameLake empiezan las negras (tú).",
     ],
     [
       "¿El Reversi puede terminar en empate?",

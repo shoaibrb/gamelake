@@ -493,9 +493,9 @@ const pt: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Jogo da velha num tabuleiro de bambu: jogue contra o Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogo da velha num tabuleiro de argila macia: jogue contra o Hops em três níveis, ou passe o celular e desafie um amigo na mesma tela. Você também pode jogar jogo da velha online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você é o X de bambu e o Hops joga com as boias laranja. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
+        "Você é o X coral e o Hops joga com o O turquesa. Cada um, na sua vez, coloca uma marca num quadrado vazio.",
         "Faça três marcas em linha (na horizontal, na vertical ou na diagonal) para vencer.",
         "Se os nove quadrados forem preenchidos sem ninguém fazer três em linha, dá empate (deu velha).",
         "Escolha Fácil, Médio ou Difícil contra o Hops, ou 2 jogadores para jogar com um amigo no mesmo aparelho.",
@@ -541,9 +541,9 @@ const pt: GuideSet = {
     },
     reversi: {
       intro:
-        "Jogue Reversi grátis online contra o Hops ou contra um amigo na mesma tela. Coloque suas vitórias-régias para cercar as flores de lótus cor-de-rosa do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
+        "Jogue Reversi grátis online contra o Hops ou contra um amigo na mesma tela. Coloque suas peças pretas para cercar as brancas do Hops, vire-as para o seu lado e termine com mais peças no tabuleiro. Fácil, Médio e Difícil, com um botão Me ensina que mostra uma boa jogada e explica por quê. Você também pode jogar Reversi online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "O tabuleiro tem 8×8 casas de água e começa com quatro peças no centro, duas de cada cor. Você joga com as vitórias-régias verdes e começa; o Hops joga com as flores de lótus cor-de-rosa.",
+        "O tabuleiro é de feltro verde, com 8×8 casas, e começa com quatro peças no centro, duas de cada cor. Você joga com as pretas e começa; o Hops joga com as brancas.",
         "Toque num dos pontos para colocar uma peça. Os pontos mostram as jogadas válidas: cada jogada precisa cercar pelo menos uma linha de peças do Hops entre a peça nova e outra sua, na horizontal, vertical ou diagonal.",
         "Todas as peças cercadas viram para a sua cor, em todas as direções ao mesmo tempo. Uma jogada pode virar várias linhas.",
         "Se você não tiver jogada válida, passa a vez e o Hops joga de novo. A partida acaba quando ninguém pode jogar, geralmente com o tabuleiro cheio.",

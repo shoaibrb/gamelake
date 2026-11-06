@@ -3,12 +3,12 @@ import type { Locale } from "@/lib/i18n";
 export type ReversiStrings = {
   help: string;
   /** Names of the two disc sides, for the counters. */
-  pads: string;
+  black: string;
   /** Short labels for the end card: you / player 1 / player 2. */
   you: string;
   p1: string;
   p2: string;
-  lotus: string;
+  white: string;
   /** What the opponent is called in a lesson: Hops, or the other player in a 2-player game. */
   foe2p: string;
   youPass: string;
@@ -33,9 +33,9 @@ export type ReversiStrings = {
 
 export const rvStrings: Record<Locale, ReversiStrings> = {
   en: {
-    help: "Tap a dot to place a disc. Trap Hops' lotus flowers between your lily pads to flip them.",
-    pads: "Lily pads",
-    lotus: "Lotus flowers",
+    help: "Tap a dot to place a disc. Trap Hops' white discs between your black ones to flip them.",
+    black: "Black",
+    white: "White",
     you: "You",
     p1: "Player 1",
     p2: "Player 2",
@@ -52,7 +52,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "That corner is mine for good!",
       ],
       cornerYours: ["Oh no, you took a corner!", "Hey, that was my corner!"],
-      bigFlip: ["Whoa, so many flips!", "My poor flowers!"],
+      bigFlip: ["Whoa, so many flips!", "My poor discs!"],
     },
     teach: {
       corner: "Take the corner: corner discs can never be flipped back.",
@@ -77,9 +77,9 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   es: {
-    help: "Toca un punto para poner una ficha. Atrapa las flores de loto de Hops entre tus nenúfares para darles la vuelta.",
-    pads: "Nenúfares",
-    lotus: "Flores de loto",
+    help: "Toca un punto para poner una ficha. Encierra las fichas blancas de Hops entre tus negras para darles la vuelta.",
+    black: "Negras",
+    white: "Blancas",
     you: "Tú",
     p1: "Jugador 1",
     p2: "Jugador 2",
@@ -99,7 +99,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "¡Oh no, tomaste una esquina!",
         "¡Oye, esa esquina era mía!",
       ],
-      bigFlip: ["¡Uau, cuántas fichas volteadas!", "¡Mis pobres flores!"],
+      bigFlip: ["¡Uau, cuántas fichas volteadas!", "¡Mis pobres fichas!"],
     },
     teach: {
       corner:
@@ -124,9 +124,9 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   pt: {
-    help: "Toque num ponto para colocar uma peça. Prenda as flores de lótus do Hops entre suas vitórias-régias para virá-las.",
-    pads: "Vitórias-régias",
-    lotus: "Flores de lótus",
+    help: "Toque num ponto para colocar uma peça. Prenda as peças brancas do Hops entre as suas pretas para virá-las.",
+    black: "Pretas",
+    white: "Brancas",
     you: "Você",
     p1: "Jogador 1",
     p2: "Jogador 2",
@@ -143,7 +143,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "Esse canto é meu para sempre!",
       ],
       cornerYours: ["Ah não, você pegou um canto!", "Ei, esse canto era meu!"],
-      bigFlip: ["Uau, quantas viradas!", "Minhas pobres flores!"],
+      bigFlip: ["Uau, quantas viradas!", "Minhas pobres peças!"],
     },
     teach: {
       corner: "Pegue o canto: peças no canto nunca podem ser viradas de volta.",
@@ -168,9 +168,9 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   tr: {
-    help: "Taş koymak için bir noktaya dokun. Hops'un lotus çiçeklerini nilüfer yapraklarının arasına sıkıştırıp çevir.",
-    pads: "Nilüfer yaprakları",
-    lotus: "Lotus çiçekleri",
+    help: "Taş koymak için bir noktaya dokun. Hops'un beyaz taşlarını kendi siyah taşlarının arasına sıkıştırıp çevir.",
+    black: "Siyah",
+    white: "Beyaz",
     you: "Sen",
     p1: "1. oyuncu",
     p2: "2. oyuncu",
@@ -187,7 +187,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "O köşe artık hep benim!",
       ],
       cornerYours: ["Eyvah, köşeyi aldın!", "Hey, o benim köşemdi!"],
-      bigFlip: ["Vay, ne çok taş döndü!", "Zavallı çiçeklerim!"],
+      bigFlip: ["Vay, ne çok taş döndü!", "Zavallı taşlarım!"],
     },
     teach: {
       corner: "Köşeyi al: köşedeki taşlar bir daha asla çevrilemez.",
@@ -211,9 +211,9 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   fr: {
-    help: "Touchez un point pour poser un pion. Coincez les fleurs de lotus de Hops entre vos nénuphars pour les retourner.",
-    pads: "Nénuphars",
-    lotus: "Fleurs de lotus",
+    help: "Touchez un point pour poser un pion. Coincez les pions blancs de Hops entre vos pions noirs pour les retourner.",
+    black: "Noirs",
+    white: "Blancs",
     you: "Vous",
     p1: "Joueur 1",
     p2: "Joueur 2",
@@ -233,7 +233,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "Oh non, vous avez pris un coin !",
         "Hé, c'était mon coin !",
       ],
-      bigFlip: ["Ouah, que de pions retournés !", "Mes pauvres fleurs !"],
+      bigFlip: ["Ouah, que de pions retournés !", "Mes pauvres pions !"],
     },
     teach: {
       corner:
@@ -258,9 +258,9 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
     },
   },
   de: {
-    help: "Tippe auf einen Punkt, um einen Stein zu setzen. Schließe Hops' Lotusblüten zwischen deinen Seerosenblättern ein, um sie umzudrehen.",
-    pads: "Seerosenblätter",
-    lotus: "Lotusblüten",
+    help: "Tippe auf einen Punkt, um einen Stein zu setzen. Schließe Hops' weiße Steine zwischen deinen schwarzen ein, um sie umzudrehen.",
+    black: "Schwarz",
+    white: "Weiß",
     you: "Du",
     p1: "Spieler 1",
     p2: "Spieler 2",
@@ -277,7 +277,7 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         "Die Ecke gehört mir für immer!",
       ],
       cornerYours: ["Oh nein, du hast eine Ecke!", "He, das war meine Ecke!"],
-      bigFlip: ["Wow, so viele umgedreht!", "Meine armen Blüten!"],
+      bigFlip: ["Wow, so viele umgedreht!", "Meine armen Steine!"],
     },
     teach: {
       corner:

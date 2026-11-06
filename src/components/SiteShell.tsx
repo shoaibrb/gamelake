@@ -22,7 +22,7 @@ import s from "./site.module.css";
 export function LogoMark({ size = 40 }: { size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/icon.svg" width={size} height={size} alt="" aria-hidden="true" draggable={false} style={{ display: "block" }} />
+    <img src="/icon.svg" width={size} height={size} alt="GameLake" aria-hidden="true" draggable={false} style={{ display: "block" }} />
   );
 }
 
@@ -79,7 +79,7 @@ export function SiteShell({
           <Link href={`${localePath(locale)}#new`}>{t.nav.new}</Link>
           <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
           <Link href={`${localePath(locale)}#board`}>{t.nav.board}</Link>
-          <Link href={localePath(locale, "me/")}>{t.nav.myGames}</Link>
+          <Link href={localePath(locale, "me/")} rel="nofollow">{t.nav.myGames}</Link>
         </nav>
         <InstallCard t={t.install} compact />
         <nav className={s.langSelect} aria-label="Language">

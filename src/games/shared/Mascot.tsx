@@ -50,7 +50,7 @@ export function Mascot({
           <img
             key={m}
             src={`/hop/${m}.webp`}
-            alt={m === mood ? "Hops" : ""}
+            alt="Hops"
             width={size}
             height={size}
             className={`${s.img} ${m === mood ? s.on : ""}`}

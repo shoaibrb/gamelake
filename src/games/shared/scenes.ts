@@ -513,8 +513,8 @@ export const SCENES: Record<string, Scene> = {
     ],
   },
   tictactoe: {
-    c: ["#2a3546", "#1c2533", "#151c27"],
-    tex: "grid",
+    c: ["#5a3440", "#40232e", "#2d1820"],
+    blobs: [[50, -8, 340, "rgba(255, 190, 160, 0.12)"]],
     marks: [
       ["xo", 3, 4, 110, -8],
       ["xo", 97, 96, 110, 172],

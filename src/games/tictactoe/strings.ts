@@ -3,7 +3,7 @@ import type { LessonKind } from "./engine";
 
 /** Tic-tac-toe text that isn't in gameStrings and onlineStrings: the online table and "Teach me". */
 export type TttStrings = {
-  /** Label over your own mark in the top bar: the bamboo X or the ring. */
+  /** Label over your own mark in the top bar: the coral X or the teal O. */
   youPlay: string;
   /** "Teach me": why Hops highlights that square. Only shown when playing against Hops. */
   teach: Record<LessonKind, string>;
@@ -14,7 +14,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "You play",
     teach: {
       win: "Win now! You already have two in this line, so the glowing square makes three in a row.",
-      block: "Block here! I have two rings in a row and I'd win on this square next turn.",
+      block: "Block here! I have two O's in a row and I'd win on this square next turn.",
       blockOne:
         "Uh oh, I have two ways to win and you can only block one. Block this one and hope I miss the other! Next time, watch out for forks earlier.",
       fork: "Make a fork! This square gives you two lines of two at once. I can only block one, so you win with the other.",
@@ -32,7 +32,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "Juegas con",
     teach: {
       win: "¡Gana ya! Ya tienes dos en esta línea: la casilla que brilla hace tres en raya.",
-      block: "¡Bloquea aquí! Tengo dos aros seguidos y ganaría en esta casilla en mi próximo turno.",
+      block: "¡Bloquea aquí! Tengo dos O seguidas y ganaría en esta casilla en mi próximo turno.",
       blockOne:
         "Uy, tengo dos formas de ganar y solo puedes tapar una. ¡Tapa esta y cruza los dedos! La próxima vez, vigila las dobles amenazas antes.",
       fork: "¡Haz una doble amenaza! Esta casilla te da dos líneas de dos a la vez. Solo puedo tapar una, así que ganas con la otra.",
@@ -49,7 +49,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "Você joga com",
     teach: {
       win: "Ganhe agora! Você já tem dois nesta linha: o quadrado brilhando faz três em linha.",
-      block: "Bloqueie aqui! Tenho duas boias seguidas e venceria neste quadrado na próxima jogada.",
+      block: "Bloqueie aqui! Tenho dois O seguidos e venceria neste quadrado na próxima jogada.",
       blockOne:
         "Ih, tenho dois jeitos de ganhar e você só pode bloquear um. Bloqueie este e torça! Da próxima vez, fique de olho nas ameaças duplas mais cedo.",
       fork: "Faça uma ameaça dupla! Este quadrado te dá duas linhas de dois de uma vez. Só consigo bloquear uma, então você ganha com a outra.",
@@ -66,7 +66,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "Senin işaretin",
     teach: {
       win: "Hemen kazan! Bu çizgide zaten iki taşın var, parlayan kare üçünü yan yana getirir.",
-      block: "Burayı kapat! İki simidim yan yana ve bir sonraki hamlede bu karede kazanırım.",
+      block: "Burayı kapat! İki O'm yan yana ve bir sonraki hamlede bu karede kazanırım.",
       blockOne:
         "Eyvah, kazanmak için iki yolum var ve sen sadece birini kapatabilirsin. Bunu kapat ve şansını dene! Bir dahaki sefere çifte tehditleri daha erken fark et.",
       fork: "Çifte tehdit kur! Bu kare sana aynı anda iki tane ikili çizgi verir. Ben sadece birini kapatabilirim, sen diğeriyle kazanırsın.",
@@ -83,7 +83,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "Vous jouez",
     teach: {
       win: "Gagnez tout de suite ! Vous avez déjà deux symboles sur cette ligne : la case qui brille en fait trois.",
-      block: "Bloquez ici ! J'ai deux bouées alignées et je gagnerais sur cette case au prochain tour.",
+      block: "Bloquez ici ! J'ai deux O alignés et je gagnerais sur cette case au prochain tour.",
       blockOne:
         "Aïe, j'ai deux façons de gagner et vous ne pouvez en bloquer qu'une. Bloquez celle-ci en croisant les doigts ! La prochaine fois, repérez les doubles menaces plus tôt.",
       fork: "Faites une double menace ! Cette case vous donne deux lignes de deux d'un coup. Je ne peux en bloquer qu'une, vous gagnez avec l'autre.",
@@ -100,7 +100,7 @@ export const tttStrings: Record<Locale, TttStrings> = {
     youPlay: "Du spielst",
     teach: {
       win: "Jetzt gewinnen! Du hast schon zwei in dieser Linie, das leuchtende Feld macht drei in einer Reihe.",
-      block: "Blockier hier! Ich habe zwei Ringe in einer Reihe und würde nächsten Zug auf diesem Feld gewinnen.",
+      block: "Blockier hier! Ich habe zwei O in einer Reihe und würde nächsten Zug auf diesem Feld gewinnen.",
       blockOne:
         "Oje, ich habe zwei Wege zum Sieg und du kannst nur einen blockieren. Blockier diesen und drück die Daumen! Achte nächstes Mal früher auf Zwickmühlen.",
       fork: "Bau eine Zwickmühle! Dieses Feld gibt dir auf einmal zwei Linien mit je zwei. Ich kann nur eine blockieren, mit der anderen gewinnst du.",

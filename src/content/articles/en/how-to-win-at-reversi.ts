@@ -50,7 +50,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (also sold under the brand name Othello) is played on an 8×8 board that starts with four discs in the middle, two of each colour. On GameLake you play the green lily pads and move first; Hops plays the pink lotus flowers.",
+          text: "Reversi (also sold under the brand name Othello) is played on an 8×8 board that starts with four discs in the middle, two of each colour. On GameLake you play black and move first; Hops plays white.",
         },
         {
           type: "ul",
@@ -76,9 +76,9 @@ const article: Article = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "The Reversi starting position: pink discs on d4 and e5, green discs on e4 and d5. Dots mark green's four legal first moves: d3, c4, f5 and e6.",
+          alt: "The Reversi starting position: white discs on d4 and e5, black discs on e4 and d5. Dots mark black's four legal first moves: d3, c4, f5 and e6.",
           caption:
-            "The start. Green has four first moves (dots), and each one flips exactly one disc.",
+            "The start. Black has four first moves (dots), and each one flips exactly one disc.",
         },
       ],
     },
@@ -155,8 +155,8 @@ const article: Article = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "A Reversi position. The a1 corner is empty. Green could play b2, the X-square, which would flip the pink disc on c3.",
-              caption: "Green to move. b2 flips c3, so it looks harmless...",
+              alt: "A Reversi position. The a1 corner is empty. Black could play b2, the X-square, which would flip the white disc on c3.",
+              caption: "Black to move. b2 flips c3, so it looks harmless...",
             },
             {
               diagram: {
@@ -165,9 +165,9 @@ const article: Article = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "The same position after green plays b2. Now pink can play in the a1 corner, flipping the green discs on b2, c3 and d4 along the diagonal up to its disc on e5.",
+              alt: "The same position after black plays b2. Now white can play in the a1 corner, flipping the black discs on b2, c3 and d4 along the diagonal up to its disc on e5.",
               caption:
-                "...but now pink takes the a1 corner and flips b2, c3 and d4 back.",
+                "...but now white takes the a1 corner and flips b2, c3 and d4 back.",
             },
           ],
         },
@@ -193,9 +193,9 @@ const article: Article = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "A middle-game Reversi position with green to move and six legal moves marked. c3 is ringed in orange and d6 in lime.",
+          alt: "A middle-game Reversi position with black to move and six legal moves marked. c3 is ringed in orange and d6 in lime.",
           caption:
-            "Green to move. c3 flips 4 discs but leaves pink 15 replies. d6 flips just 1 and leaves pink only 6.",
+            "Black to move. c3 flips 4 discs but leaves white 15 replies. d6 flips just 1 and leaves white only 6.",
         },
         {
           type: "p",
@@ -258,7 +258,7 @@ const article: Article = {
     ],
     [
       "Who goes first in Reversi?",
-      "The dark side traditionally moves first. On GameLake, the green lily pads (you) move first.",
+      "The dark side traditionally moves first. On GameLake, black (you) moves first.",
     ],
     [
       "Can Reversi end in a draw?",

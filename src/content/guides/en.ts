@@ -493,9 +493,9 @@ const en: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic-Tac-Toe on a bamboo board: play against Hops the turtle at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
+        "Tic-Tac-Toe on a soft clay board: play against Hops the turtle at three levels, or pass the phone and play a friend on the same screen. You can also play Tic-Tac-Toe online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You are the bamboo X and Hops plays the orange rings. Take turns placing one mark in an empty square.",
+        "You are the coral X and Hops plays the teal O. Take turns placing one mark in an empty square.",
         "Get three of your marks in a row (across, down or diagonally) to win.",
         "If all nine squares fill up with no line of three, the game is a draw.",
         "Choose Easy, Medium or Hard against Hops, or 2 players to play a friend on one device.",
@@ -541,9 +541,9 @@ const en: GuideSet = {
     },
     reversi: {
       intro:
-        "Play Reversi free online against Hops the turtle or a friend on the same screen. Place your lily pads to trap Hops' pink water lilies, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
+        "Play Reversi free online against Hops the turtle or a friend on the same screen. Place your black discs to trap Hops' white ones, flip them to your side and finish with the most discs on the board. Easy, Medium and Hard, with a Teach me button that shows a good move and explains why. You can also play Reversi online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "The board has 8×8 water tiles and starts with four discs in the middle, two of each. You play the green lily pads and move first; Hops plays the pink water lilies.",
+        "The board is green felt, 8×8 squares, and starts with four discs in the middle, two of each. You play black and move first; Hops plays white.",
         "Tap one of the dots to place a disc. The dots show every legal move: a move must trap at least one line of Hops' discs between your new disc and one you already have, across, up and down or diagonally.",
         "Every trapped disc flips over to your colour, in every direction at once. One move can flip several lines.",
         "If you have no legal move, you pass and Hops goes again. The game ends when neither side can move, usually when the board is full.",

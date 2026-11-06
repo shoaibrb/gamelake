@@ -187,7 +187,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
   pt: {
     hub: {
       title: "Desafios diários",
-      metaTitle: "Desafios diários: palavras cruzadas, sudoku, paciência e mais | GameLake",
+      metaTitle: "Desafios diários: palavras cruzadas, sudoku e mais | GameLake",
       metaDescription: "Todos os desafios diários grátis num só lugar: palavras cruzadas, sudoku, paciência, mahjong, 2048, campo minado e mais. Novos todo dia, com uma sequência para manter.",
       intro: "Desafios novos todo dia. Termine qualquer um para manter sua sequência.",
       progress: (n, of) => `${n} de ${of} feitos`,
@@ -254,7 +254,7 @@ export const retentionStrings: Record<Locale, RetentionStrings> = {
   tr: {
     hub: {
       title: "Günlük bulmacalar",
-      metaTitle: "Günlük bulmacalar: bulmaca, sudoku, solitaire ve daha fazlası | GameLake",
+      metaTitle: "Günlük bulmacalar: bulmaca, sudoku ve dahası | GameLake",
       metaDescription: "Tüm ücretsiz günlük bulmacalar tek yerde: bulmaca, sudoku, solitaire, mahjong, 2048, mayın tarlası ve daha fazlası. Her gün yenileri ve sürdürülecek bir seri.",
       intro: "Her gün yeni bulmacalar. Serini sürdürmek için herhangi birini bitir.",
       progress: (n, of) => `${of} bulmacadan ${n} tamam`,

@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le Reversi (également commercialisé sous la marque Othello) se joue sur un plateau de 8×8 qui commence avec quatre pions au centre, deux de chaque couleur. Sur GameLake, vous jouez les nénuphars verts et commencez ; Hops joue les fleurs de lotus roses.",
+          text: "Le Reversi (également commercialisé sous la marque Othello) se joue sur un plateau de 8×8 qui commence avec quatre pions au centre, deux de chaque couleur. Sur GameLake, vous jouez les noirs et commencez ; Hops joue les blancs.",
         },
         {
           type: "ul",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "La position de départ du Reversi : pions roses en d4 et e5, pions verts en e4 et d5. Des points marquent les quatre premiers coups possibles du vert : d3, c4, f5 et e6.",
+          alt: "La position de départ du Reversi : pions blancs en d4 et e5, pions noirs en e4 et d5. Des points marquent les quatre premiers coups possibles du noir : d3, c4, f5 et e6.",
           caption:
-            "Le départ. Le vert a quatre premiers coups possibles (points), et chacun retourne exactement un pion.",
+            "Le départ. Le noir a quatre premiers coups possibles (points), et chacun retourne exactement un pion.",
         },
       ],
     },
@@ -156,8 +156,8 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "Une position de Reversi. Le coin a1 est vide. Le vert pourrait jouer en b2, la case X, ce qui retournerait le pion rose en c3.",
-              caption: "Au vert de jouer. b2 retourne c3, ça a l'air sans danger…",
+              alt: "Une position de Reversi. Le coin a1 est vide. Le noir pourrait jouer en b2, la case X, ce qui retournerait le pion blanc en c3.",
+              caption: "Au noir de jouer. b2 retourne c3, ça a l'air sans danger…",
             },
             {
               diagram: {
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "La même position après que le vert a joué b2. Le rose peut maintenant jouer dans le coin a1 et retourner les pions verts en b2, c3 et d4 le long de la diagonale, jusqu'à son pion en e5.",
+              alt: "La même position après que le noir a joué b2. Le blanc peut maintenant jouer dans le coin a1 et retourner les pions noirs en b2, c3 et d4 le long de la diagonale, jusqu'à son pion en e5.",
               caption:
-                "…mais le rose prend maintenant le coin a1 et reprend b2, c3 et d4.",
+                "…mais le blanc prend maintenant le coin a1 et reprend b2, c3 et d4.",
             },
           ],
         },
@@ -194,9 +194,9 @@ const article: TranslatedArticle = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "Une position de milieu de partie, au vert de jouer, avec six coups possibles marqués. c3 est entouré en orange et d6 en vert clair.",
+          alt: "Une position de milieu de partie, au noir de jouer, avec six coups possibles marqués. c3 est entouré en orange et d6 en vert clair.",
           caption:
-            "Au vert de jouer. c3 retourne 4 pions mais laisse 15 réponses au rose. d6 n'en retourne qu'un et ne lui en laisse que 6.",
+            "Au noir de jouer. c3 retourne 4 pions mais laisse 15 réponses au blanc. d6 n'en retourne qu'un et ne lui en laisse que 6.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qui commence au Reversi ?",
-      "Traditionnellement, le camp foncé commence. Sur GameLake, ce sont les nénuphars verts (vous) qui commencent.",
+      "Traditionnellement, le camp foncé commence. Sur GameLake, ce sont les noirs (vous) qui commencent.",
     ],
     [
       "Une partie de Reversi peut-elle finir à égalité ?",

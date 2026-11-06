@@ -493,9 +493,9 @@ const de: GuideSet = {
     },
     tictactoe: {
       intro:
-        "Tic Tac Toe auf einem Bambusbrett: Spiel gegen Hops, die Schildkröte, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Tic Tac Toe auf einem weichen Tonbrett: Spiel gegen Hops, die Schildkröte, in drei Stufen, oder gib das Handy weiter und spiel gegen einen Freund am selben Bildschirm. Tic Tac Toe kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Du bist das Bambus-X, Hops spielt die orangen Ringe. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
+        "Du bist das korallenrote X, Hops spielt das türkise O. Ihr setzt abwechselnd ein Zeichen in ein freies Feld.",
         "Bring drei deiner Zeichen in eine Reihe (waagerecht, senkrecht oder diagonal), um zu gewinnen.",
         "Sind alle neun Felder voll, ohne dass jemand drei in einer Reihe hat, endet das Spiel unentschieden.",
         "Wähle Leicht, Mittel oder Schwer gegen Hops, oder 2 Spieler, um auf einem Gerät gegen einen Freund zu spielen.",
@@ -541,9 +541,9 @@ const de: GuideSet = {
     },
     reversi: {
       intro:
-        "Spiele Reversi kostenlos online gegen Hops, die Schildkröte, oder gegen einen Freund am selben Bildschirm. Setze deine Seerosenblätter so, dass du Hops' rosa Lotusblüten einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
+        "Spiele Reversi kostenlos online gegen Hops, die Schildkröte, oder gegen einen Freund am selben Bildschirm. Setze deine schwarzen Steine so, dass du Hops' weiße einschließt, dreh sie auf deine Seite und hab am Ende die meisten Steine auf dem Brett. Leicht, Mittel und Schwer, dazu ein Zeig's-mir-Knopf, der einen guten Zug zeigt und erklärt, warum. Reversi kannst du auch online mit Freunden spielen: Schick einen Link, und dein Freund ist vom Handy oder Computer aus dabei.",
       howTo: [
-        "Das Brett hat 8×8 Wasserfelder und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst die grünen Seerosenblätter und fängst an; Hops spielt die rosa Lotusblüten.",
+        "Das Brett ist grüner Filz mit 8×8 Feldern und beginnt mit vier Steinen in der Mitte, zwei von jeder Farbe. Du spielst Schwarz und fängst an; Hops spielt Weiß.",
         "Tippe auf einen der Punkte, um einen Stein zu setzen. Die Punkte zeigen alle erlaubten Züge: Jeder Zug muss mindestens eine Reihe von Hops' Steinen zwischen deinem neuen und einem deiner vorhandenen Steine einschließen, waagerecht, senkrecht oder diagonal.",
         "Alle eingeschlossenen Steine drehen sich auf deine Farbe, in allen Richtungen gleichzeitig. Ein Zug kann mehrere Reihen umdrehen.",
         "Hast du keinen erlaubten Zug, musst du passen und Hops ist nochmal dran. Das Spiel endet, wenn keiner mehr ziehen kann, meistens wenn das Brett voll ist.",

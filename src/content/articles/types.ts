@@ -202,8 +202,8 @@ export type LudoDiagram = {
 };
 
 /**
- * Reversi board, 8 strings of 8 characters, row 1 at the top: "G" green lily pad
- * (moves first), "P" pink lotus, "." empty. Squares are named a1 (top left) to h8.
+ * Reversi board, 8 strings of 8 characters, row 1 at the top: "G" a black disc
+ * (moves first), "P" a white disc, "." empty. Squares are named a1 (top left) to h8.
  */
 export type ReversiDiagram = {
   kind: "reversi";

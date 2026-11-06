@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Reversi (auch unter dem Markennamen Othello verkauft) wird auf einem 8×8-Brett gespielt, das mit vier Steinen in der Mitte beginnt, zwei von jeder Farbe. Auf GameLake spielst du die grünen Seerosenblätter und fängst an; Hops spielt die rosa Lotusblüten.",
+          text: "Reversi (auch unter dem Markennamen Othello verkauft) wird auf einem 8×8-Brett gespielt, das mit vier Steinen in der Mitte beginnt, zwei von jeder Farbe. Auf GameLake spielst du Schwarz und fängst an; Hops spielt Weiß.",
         },
         {
           type: "ul",
@@ -77,9 +77,9 @@ const article: TranslatedArticle = {
             ],
             dots: ["d3", "c4", "f5", "e6"],
           },
-          alt: "Die Startstellung bei Reversi: rosa Steine auf d4 und e5, grüne Steine auf e4 und d5. Punkte markieren die vier erlaubten ersten Züge von Grün: d3, c4, f5 und e6.",
+          alt: "Die Startstellung bei Reversi: weiße Steine auf d4 und e5, schwarze Steine auf e4 und d5. Punkte markieren die vier erlaubten ersten Züge von Schwarz: d3, c4, f5 und e6.",
           caption:
-            "Der Start. Grün hat vier erste Züge (Punkte), und jeder dreht genau einen Stein um.",
+            "Der Start. Schwarz hat vier erste Züge (Punkte), und jeder dreht genau einen Stein um.",
         },
       ],
     },
@@ -156,8 +156,8 @@ const article: TranslatedArticle = {
           items: [
             {
               diagram: { kind: "reversi", rows: xBefore, bad: ["b2"] },
-              alt: "Eine Reversi-Stellung. Die Ecke a1 ist leer. Grün könnte auf b2 setzen, das X-Feld, und damit den rosa Stein auf c3 umdrehen.",
-              caption: "Grün ist am Zug. b2 dreht c3 um und sieht harmlos aus …",
+              alt: "Eine Reversi-Stellung. Die Ecke a1 ist leer. Schwarz könnte auf b2 setzen, das X-Feld, und damit den weißen Stein auf c3 umdrehen.",
+              caption: "Schwarz ist am Zug. b2 dreht c3 um und sieht harmlos aus …",
             },
             {
               diagram: {
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
                 good: ["a1"],
                 flips: ["b2", "c3", "d4"],
               },
-              alt: "Dieselbe Stellung, nachdem Grün b2 gespielt hat. Jetzt kann Rosa in die Ecke a1 setzen und die grünen Steine auf b2, c3 und d4 entlang der Diagonale bis zu ihrem Stein auf e5 umdrehen.",
+              alt: "Dieselbe Stellung, nachdem Schwarz b2 gespielt hat. Jetzt kann Weiß in die Ecke a1 setzen und die schwarzen Steine auf b2, c3 und d4 entlang der Diagonale bis zu ihrem Stein auf e5 umdrehen.",
               caption:
-                "… aber jetzt nimmt Rosa die Ecke a1 und dreht b2, c3 und d4 zurück.",
+                "… aber jetzt nimmt Weiß die Ecke a1 und dreht b2, c3 und d4 zurück.",
             },
           ],
         },
@@ -194,9 +194,9 @@ const article: TranslatedArticle = {
             good: ["d6"],
             bad: ["c3"],
           },
-          alt: "Eine Reversi-Stellung im Mittelspiel, Grün ist am Zug und hat sechs markierte erlaubte Züge. c3 ist orange umrandet und d6 grün.",
+          alt: "Eine Reversi-Stellung im Mittelspiel, Schwarz ist am Zug und hat sechs markierte erlaubte Züge. c3 ist orange umrandet und d6 grün.",
           caption:
-            "Grün ist am Zug. c3 dreht 4 Steine um, lässt Rosa aber 15 Antworten. d6 dreht nur 1 um und lässt Rosa nur 6.",
+            "Schwarz ist am Zug. c3 dreht 4 Steine um, lässt Weiß aber 15 Antworten. d6 dreht nur 1 um und lässt Weiß nur 6.",
         },
         {
           type: "p",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wer fängt bei Reversi an?",
-      "Traditionell beginnt die dunkle Seite. Auf GameLake fangen die grünen Seerosenblätter (du) an.",
+      "Traditionell beginnt die dunkle Seite. Auf GameLake fängt Schwarz (du) an.",
     ],
     [
       "Kann Reversi unentschieden enden?",
