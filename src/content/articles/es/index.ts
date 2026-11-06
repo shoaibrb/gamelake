@@ -93,6 +93,12 @@ import sudokuWhenStuck from "./sudoku-when-stuck";
 import ticTacToeStrategy from "./tic-tac-toe-strategy";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
 import wordSearchForKids from "./word-search-for-kids";
+import t_how_to_play_nine_mens_morris from "./how-to-play-nine-mens-morris";
+import t_nine_mens_morris_strategy from "./nine-mens-morris-strategy";
+import t_how_to_play_pinochle from "./how-to-play-pinochle";
+import t_pinochle_scoring_and_meld from "./pinochle-scoring-and-meld";
+import t_pinochle_bidding_strategy from "./pinochle-bidding-strategy";
+import t_shut_the_box_strategy from "./shut-the-box-strategy";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -242,4 +248,10 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_word_ladder,
   t_word_ladder_examples,
   t_word_ladder_tips,
+  t_how_to_play_nine_mens_morris,
+  t_nine_mens_morris_strategy,
+  t_how_to_play_pinochle,
+  t_pinochle_scoring_and_meld,
+  t_pinochle_bidding_strategy,
+  t_shut_the_box_strategy,
 ];

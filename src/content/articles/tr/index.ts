@@ -114,6 +114,15 @@ import mancalaStrategy from "./mancala-strategy";
 import play4InARowOnlineWithFriends from "./play-4-in-a-row-online-with-friends";
 import playChessOnlineWithFriends from "./play-chess-online-with-friends";
 import playLudoOnlineWithFriends from "./play-ludo-online-with-friends";
+import t_how_to_play_nine_mens_morris from "./how-to-play-nine-mens-morris";
+import t_nine_mens_morris_strategy from "./nine-mens-morris-strategy";
+import t_how_to_play_pinochle from "./how-to-play-pinochle";
+import t_pinochle_scoring_and_meld from "./pinochle-scoring-and-meld";
+import t_pinochle_bidding_strategy from "./pinochle-bidding-strategy";
+import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
+import t_shut_the_box_strategy from "./shut-the-box-strategy";
+import t_how_to_play_truco from "./how-to-play-truco";
+import t_truco_strategy from "./truco-strategy";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -235,4 +244,13 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_word_ladder,
   t_word_ladder_examples,
   t_word_ladder_tips,
+  t_how_to_play_nine_mens_morris,
+  t_nine_mens_morris_strategy,
+  t_how_to_play_pinochle,
+  t_pinochle_scoring_and_meld,
+  t_pinochle_bidding_strategy,
+  t_how_to_play_shut_the_box,
+  t_shut_the_box_strategy,
+  t_how_to_play_truco,
+  t_truco_strategy,
 ];
