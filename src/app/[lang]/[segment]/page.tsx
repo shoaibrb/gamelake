@@ -3,6 +3,8 @@ import { DailyHubView, dailyMetadata } from "@/components/DailyHubView";
 import { GuidesIndexView, guidesIndexMeta } from "@/components/GuidesIndexView";
 import { DevelopersView, developersMetadata } from "@/components/DevelopersView";
 import { developersSegment } from "@/lib/developerStrings";
+import { CouplesView, couplesMetadata } from "@/components/CouplesView";
+import { couplesSegment } from "@/lib/couples";
 import { dailySegment } from "@/lib/dailyRoute";
 import { guideLocales, guidesIndexAlternates, guidesSegment } from "@/lib/guides";
 import { isLocale, prefixedLocales, type Locale } from "@/lib/i18n";
@@ -31,11 +33,12 @@ export function generateStaticParams() {
   const cats = prefixedLocales.flatMap((lang) =>
     CATEGORIES.map((c) => ({ lang, segment: categorySlug[c][lang] })),
   );
-  return [...daily, ...guides, ...developers, ...cats];
+  const couples = prefixedLocales.map((lang) => ({ lang, segment: couplesSegment[lang] }));
+  return [...daily, ...guides, ...developers, ...cats, ...couples];
 }
 
 type Resolved =
-  | { lang: Locale; page: "daily" | "guides" | "developers" }
+  | { lang: Locale; page: "daily" | "guides" | "developers" | "couples" }
   | { lang: Locale; page: "category"; category: Category }
   | null;
 
@@ -44,6 +47,7 @@ async function resolve(params: Params): Promise<Resolved> {
   if (!isLocale(lang) || lang === "en") return null;
   if (segment === dailySegment[lang]) return { lang, page: "daily" };
   if (segment === developersSegment[lang]) return { lang, page: "developers" };
+  if (segment === couplesSegment[lang]) return { lang, page: "couples" };
   const category = categoryFromSlug(lang, segment);
   if (category) return { lang, page: "category", category };
   if (segment === guidesSegment[lang] && guideLocales().includes(lang))
@@ -56,6 +60,7 @@ export async function generateMetadata({ params }: { params: Params }) {
   if (!r) return {};
   if (r.page === "daily") return dailyMetadata(r.lang);
   if (r.page === "developers") return developersMetadata(r.lang);
+  if (r.page === "couples") return couplesMetadata(r.lang);
   if (r.page === "category") return categoryMetadata(r.lang, r.category);
   return partialMetadata({
     locale: r.lang,
@@ -68,6 +73,7 @@ export default async function LocaleSegmentPage({ params }: { params: Params }) 
   const r = await resolve(params);
   if (!r) notFound();
   if (r.page === "developers") return <DevelopersView locale={r.lang} />;
+  if (r.page === "couples") return <CouplesView locale={r.lang} />;
   if (r.page === "category") return <CategoryView locale={r.lang} category={r.category} />;
   return r.page === "daily" ? (
     <DailyHubView locale={r.lang} />

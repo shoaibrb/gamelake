@@ -16,6 +16,7 @@ import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
+import { couplesPath, couplesWords } from "@/lib/couples";
 import { games, gamesSegment, type Category, type Game } from "@/lib/games";
 import { HeaderMenu } from "./HeaderMenu";
 import { CategoryIcon, catColors } from "./CategoryIcon";
@@ -159,6 +160,7 @@ export function SiteShell({
                 </Link>
               ))}
               <Link href={dailyHubPath(locale)}>{t.nav.daily}</Link>
+              <Link href={couplesPath(locale)}>{couplesWords[locale].nav}</Link>
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>

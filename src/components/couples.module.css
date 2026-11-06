@@ -1,0 +1,39 @@
+.group + .group {
+  margin-top: var(--space-8);
+}
+.groupText {
+  margin: 4px 0 var(--space-4);
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 22px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.tag {
+  margin: 0 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ink-muted);
+}
+.steps {
+  margin: var(--space-3) 0 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  line-height: 24px;
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
