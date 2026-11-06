@@ -37,3 +37,203 @@
     gap: 12px;
   }
 }
+
+/* Colour looks: Playful uses the brand lime, Soft a dusk plum with rose. Only the couples page. */
+.wrap {
+  --cp-accent: #c8f53b;
+  --cp-on: #0a1f2b;
+  --cp-edge: #7fa200;
+  --cp-second: #1fd1c1;
+  --cp-hero: #1d5470;
+  --cp-wing: #f4fbfb;
+  --cp-wingline: #bfe0e0;
+}
+.wrap[data-couples-mood="soft"] {
+  --cp-accent: #ffb8c9;
+  --cp-on: #0e1b2c;
+  --cp-edge: #c77e93;
+  --cp-second: #c9b6ff;
+  --cp-hero: #3b2a52;
+  --cp-wing: #fff1f4;
+  --cp-wingline: #ffb8c9;
+}
+.hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  margin-top: var(--space-4);
+  padding: 48px;
+  border-radius: 28px;
+  background: var(--cp-hero);
+  color: #eef6ee;
+  overflow: hidden;
+}
+.heroText {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.chip {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: var(--cp-accent);
+  color: var(--cp-on);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-weight: 800;
+  font-size: 48px;
+  line-height: 52px;
+  letter-spacing: -0.03em;
+}
+.heroAnswer {
+  margin: 0;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 26px;
+}
+.heroBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 14px;
+  background: var(--cp-accent);
+  color: var(--cp-on);
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--cp-edge);
+}
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 2px solid rgba(238, 246, 238, 0.55);
+  color: #eef6ee;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+}
+.heroArt {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 0;
+  height: 300px;
+  max-width: 400px;
+}
+.heroArt svg.hearts {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hops {
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 84px;
+  height: 84px;
+}
+.hops svg,
+.hops img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.hops svg.wings {
+  left: -25%;
+  top: -7.8%;
+  width: 150%;
+  height: 109.4%;
+}
+.bubble {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  width: calc(100% - 110px);
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(10, 31, 43, 0.55);
+  font-size: 14px;
+  line-height: 20px;
+}
+.mood {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: rgba(6, 21, 30, 0.55);
+  z-index: 2;
+}
+.mood button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: #eef6ee;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mood button[aria-pressed="true"] {
+  background: var(--cp-accent);
+  color: var(--cp-on);
+}
+.stepNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--cp-accent);
+  color: var(--cp-on);
+  font-weight: 800;
+}
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  line-height: 24px;
+}
+@media (max-width: 640px) {
+  .hero {
+    padding: 56px 20px 24px;
+  }
+  .heroTitle {
+    font-size: 36px;
+    line-height: 40px;
+  }
+  .heroArt {
+    height: 240px;
+  }
+}

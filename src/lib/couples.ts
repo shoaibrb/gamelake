@@ -380,3 +380,13 @@ export function couplesGames(ids: string[]): Game[] {
 export const couplesTag = (id: string, locale: Locale): string => tag[id]?.[L.indexOf(locale)] ?? "";
 export const couplesOnline = (g: Game) => isTableGame(g.id);
 export const couplesAll = (): Game[] => couplesGames(couplesGroups.flatMap((g) => g.ids));
+
+/** Labels of the colour-look switch on the couples page (en, es, pt, tr, fr, de). */
+export const moodWords: Record<Locale, { group: string; playful: string; soft: string; cta: string; how: string; hops: string }> = {
+  en: { group: "Colour look", playful: "Playful", soft: "Soft", cta: "Play together", how: "How it works", hops: "Hops the turtle in a cupid look" },
+  es: { group: "Estilo de color", playful: "Divertido", soft: "Suave", cta: "Jugar juntos", how: "Cómo funciona", hops: "Hops la tortuga con look de cupido" },
+  pt: { group: "Estilo de cor", playful: "Divertido", soft: "Suave", cta: "Jogar juntos", how: "Como funciona", hops: "Hops, a tartaruga, com visual de cupido" },
+  tr: { group: "Renk stili", playful: "Neşeli", soft: "Yumuşak", cta: "Birlikte oyna", how: "Nasıl çalışır", hops: "Kupid görünümlü kaplumbağa Hops" },
+  fr: { group: "Style de couleur", playful: "Ludique", soft: "Doux", cta: "Jouer ensemble", how: "Comment ça marche", hops: "Hops la tortue en look de cupidon" },
+  de: { group: "Farbstil", playful: "Verspielt", soft: "Sanft", cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
+};
