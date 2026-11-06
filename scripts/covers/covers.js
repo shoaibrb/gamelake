@@ -1130,37 +1130,58 @@ function brickbreaker() {
 
 /* ---------- 25. Pinball: a lake table from above, lotus bumpers, lime flippers, the ball in flight ---------- */
 function pinball() {
-  const x0 = 96, x1 = 304, top = 36, bot = 338, w = x1 - x0, r = w / 2;
-  const shape = (dx, dy) => `M${x0 + dx} ${bot + dy} V${top + r + dy} A${r} ${r} 0 0 1 ${x1 + dx} ${top + r + dy} V${bot + dy}Z`;
-  const shadow = sh(200, 358, 160, 14);
-  let o = "";
-  // cabinet rail (two-tone) and the water playfield
-  o += `<path d="${shape(0, 8)}" fill="#B9A77C"/><path d="${shape(0, 0)}" fill="${CREAM}"/>`;
-  const inset = () => `M${x0 + 10} ${bot - 5} V${top + r} A${r - 10} ${r - 10} 0 0 1 ${x1 - 10} ${top + r} V${bot - 5}Z`;
-  o += `<path d="${inset()}" fill="#2BB3C0"/>`;
-  o += `<path d="M${x0 + 9} ${bot - 70} C150 ${bot - 92} 250 ${bot - 52} ${x1 - 9} ${bot - 76} V${bot - 4} H${x0 + 9}Z" fill="#1E97A6" opacity=".6"/>`;
-  // shooter lane and plunger on the right
-  o += `<rect x="${x1 - 34}" y="${top + r + 10}" width="6" height="${bot - top - r - 14}" rx="3" fill="${CREAM}"/>`;
-  o += `<rect x="${x1 - 25}" y="${bot - 30}" width="14" height="7" rx="2" fill="#FF6B2C"/>`;
-  // top lanes: three lit lights between posts
-  [160, 192, 224].forEach((x, i) => (o += `<circle cx="${x}" cy="96" r="6" fill="${i === 1 ? "#FFC93C" : LIME}"/>`));
-  [144, 176, 208, 240].forEach((x) => (o += `<rect x="${x - 3}" y="70" width="6" height="22" rx="3" fill="${CREAM}"/>`));
-  // lotus bumpers on their pads
-  [[160, 140], [228, 140], [194, 186]].forEach(([x, y]) => (o += pad(x, y + 3, 22, "#4FAE3A", "#2F7A1E", 0.6) + lotus(x, y, 16)));
-  // lily pad targets
-  [150, 176, 202, 228].forEach((x, i) => (o += i === 1 ? pad(x, 238, 9, "#2F7A1E", "#2F7A1E", 0.2) : pad(x, 236, 11, "#86D94A", "#3E8A17", -1.57)));
-  // slingshots
-  o += `<path d="M120 252 V292 L146 308Z" fill="${CREAM}"/><path d="M120 252 L146 308" stroke="#FF6B2C" stroke-width="5" stroke-linecap="round"/>`;
-  o += `<path d="M262 252 V292 L236 308Z" fill="${CREAM}"/><path d="M262 252 L236 308" stroke="#FF6B2C" stroke-width="5" stroke-linecap="round"/>`;
-  // flippers: left one swinging up
-  const flipper = (px, py, ang) =>
-    `<g transform="translate(${px} ${py}) rotate(${ang})"><path d="M0 -10 L44 -5 A5 5 0 0 1 44 5 L0 10 A10 10 0 0 1 0 -10Z" fill="#7FA61F" transform="translate(0 4)"/>` +
-    `<path d="M0 -10 L44 -5 A5 5 0 0 1 44 5 L0 10 A10 10 0 0 1 0 -10Z" fill="${LIME}"/><circle r="3" fill="${INK}"/></g>`;
-  o += flipper(150, 318, -24) + flipper(232, 318, 180 + 28);
-  // the ball in flight, with a little trail
-  [[176, 268, 0.18], [180, 252, 0.3], [184, 236, 0.45]].forEach(([x, y, a]) => (o += `<circle cx="${x}" cy="${y}" r="8" fill="#fff" opacity="${a}"/>`));
-  o += `<circle cx="190" cy="216" r="12" fill="#7F97A0"/><circle cx="189" cy="214.5" r="11" fill="#EEF4F5"/><circle cx="185.5" cy="210.5" r="3.8" fill="#fff"/>`;
-  return shadow + `<g transform="translate(200 186) scale(1.19) translate(-200 -186)">${o}</g>`;
+  // Midnight Lake, up close and tilted: the flipper has just fired, the ball is rocketing off a lantern bumper
+  // with the lighthouse beam sweeping across the night table
+  const bg = U("pb"), gl = U("pg"), beam = U("pm"), clip = U("pc"), lan = U("pl");
+  let o = `<defs><linearGradient id="${bg}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#071433"/><stop offset=".55" stop-color="#123E6E"/><stop offset="1" stop-color="#168A82"/></linearGradient>` +
+    `<radialGradient id="${gl}"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>` +
+    `<linearGradient id="${beam}" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF3C8" stop-opacity="0"/></linearGradient>` +
+    `<radialGradient id="${lan}" cx="40%" cy="38%"><stop offset="0" stop-color="#FFF6D0"/><stop offset=".45" stop-color="#FFC93C"/><stop offset="1" stop-color="#F08A1C"/></radialGradient>` +
+    `<clipPath id="${clip}"><rect x="34" y="26" width="332" height="338" rx="30"/></clipPath></defs>`;
+  o += sh(200, 372, 150, 12, 0.45);
+  // the tilted table: two-tone cream rail, then the night playfield
+  o += `<g transform="rotate(-9 200 200)">`;
+  o += `<rect x="26" y="26" width="348" height="354" rx="38" fill="#B9A77C"/><rect x="26" y="18" width="348" height="354" rx="38" fill="${CREAM}"/>`;
+  o += `<g clip-path="url(#${clip})"><rect x="34" y="26" width="332" height="338" fill="url(#${bg})"/>`;
+  const rr = rng(7);
+  for (let i = 0; i < 26; i++) o += `<circle cx="${f(40 + rr() * 320)}" cy="${f(30 + rr() * 150)}" r="${f(0.8 + rr() * 1.5)}" fill="#fff" opacity="${f(0.35 + rr() * 0.55)}"/>`;
+  // moon and the lighthouse with its beam sweeping across the table
+  o += `<circle cx="96" cy="70" r="40" fill="url(#${gl})"/><circle cx="96" cy="70" r="17" fill="#FFF3C8"/><circle cx="90" cy="65" r="3" fill="#F2DFA0"/><circle cx="102" cy="76" r="2.2" fill="#F2DFA0"/>`;
+  o += `<path d="M336 78 L40 196 L40 300 Z" fill="url(#${beam})"/>`;
+  o += `<path d="M326 112 L331 64 H345 L350 112Z" fill="${CREAM}"/><rect x="329" y="78" width="18" height="8" fill="#FF6B2C"/><rect x="329" y="94" width="18" height="7" fill="#FF6B2C"/>` +
+    `<rect x="327" y="50" width="22" height="15" rx="3" fill="#FFE27A"/><path d="M324 51 L338 36 L352 51Z" fill="#FF6B2C"/>`;
+  // the lighthouse ramp sweeping up to the right, chevrons lit
+  o += `<path d="M150 380 C190 300 250 210 330 120" fill="none" stroke="#BFF6EE" stroke-width="40" stroke-linecap="round" opacity=".22"/>`;
+  o += `<path d="M150 380 C190 300 250 210 330 120" fill="none" stroke="#BFF6EE" stroke-width="3" opacity=".55" transform="translate(-20 0)"/><path d="M150 380 C190 300 250 210 330 120" fill="none" stroke="#BFF6EE" stroke-width="3" opacity=".55" transform="translate(20 0)"/>`;
+  [[205, 290], [240, 240], [278, 190]].forEach(([x, y], i) => (o += `<path d="M${x - 10} ${y + 8} L${x} ${y - 4} L${x + 10} ${y + 8}" fill="none" stroke="${i === 2 ? LIME : "#FFB347"}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(38 ${x} ${y})"/>`));
+  // the Whirlpool, half in view on the left
+  o += `<circle cx="70" cy="250" r="44" fill="#0A2E4A"/>`;
+  [36, 26, 16].forEach((r, i) => (o += `<path d="M${70 - r} 250 a${r} ${r} 0 0 1 ${r * 1.6} ${-r * 0.8}" fill="none" stroke="#7FE7D6" stroke-width="${3.5 - i * 0.6}" stroke-linecap="round" opacity="${0.9 - i * 0.15}"/>`));
+  o += `<circle cx="70" cy="250" r="7" fill="#020B14"/>`;
+  // M-O-O-N lamps along the right
+  [196, 220, 244, 268].forEach((y, i) => (o += `<rect x="344" y="${y - 8}" width="8" height="16" rx="3" fill="${i < 3 ? "#FF6B2C" : "#5A3A2A"}"/>`));
+  // the lantern bumper the ball just hit, with an impact burst
+  o += `<path d="${star(228, 112, 74)}" fill="#FFD84A" opacity=".95"/>`;
+  o += `<circle cx="228" cy="118" r="46" fill="#04121C"/><circle cx="228" cy="112" r="46" fill="#0A1A2A"/><circle cx="228" cy="112" r="46" fill="none" stroke="#2BB5B0" stroke-width="7"/>` +
+    `<circle cx="228" cy="112" r="30" fill="url(#${lan})"/><circle cx="218" cy="102" r="8" fill="#fff" opacity=".85"/>`;
+  [[0, 62], [40, 58], [-40, 60], [80, 56]].forEach(([a, d]) => { const t = (a - 90) * Math.PI / 180; o += `<path d="M${f(228 + Math.cos(t + 1.9) * d)} ${f(112 + Math.sin(t + 1.9) * d)} l${f(Math.cos(t + 1.9) * 14)} ${f(Math.sin(t + 1.9) * 14)}" stroke="#FFE36B" stroke-width="5" stroke-linecap="round"/>`; });
+  // a second lantern cut off at the top left
+  o += `<circle cx="140" cy="38" r="30" fill="#0A1A2A" stroke="#2BB5B0" stroke-width="6"/><circle cx="140" cy="38" r="18" fill="url(#${lan})"/>`;
+  // drop targets
+  [120, 146, 172].forEach((x, i) => (o += `<rect x="${x - 10}" y="${300 + i * 4}" width="20" height="12" rx="3" fill="${CREAM}" transform="rotate(9 ${x} ${306 + i * 4})"/><rect x="${x - 10}" y="${300 + i * 4}" width="20" height="4" rx="2" fill="#FF6B2C" transform="rotate(9 ${x} ${306 + i * 4})"/>`));
+  o += `</g></g>`;
+  // the flipper, big in the foreground, just fired, with swing lines
+  o += `<path d="M58 352 A150 150 0 0 1 120 250" fill="none" stroke="${LIME}" stroke-width="5" stroke-linecap="round" opacity=".35"/><path d="M78 362 A130 130 0 0 1 132 274" fill="none" stroke="${LIME}" stroke-width="4" stroke-linecap="round" opacity=".25"/>`;
+  o += `<g transform="translate(70 352) rotate(-34)"><path d="M0 -24 L150 -11 A11 11 0 0 1 150 11 L0 24 A24 24 0 0 1 0 -24Z" fill="#7FA61F" transform="translate(0 8)"/>` +
+    `<path d="M0 -24 L150 -11 A11 11 0 0 1 150 11 L0 24 A24 24 0 0 1 0 -24Z" fill="${LIME}"/><path d="M4 -16 L138 -6" stroke="#E6FF9A" stroke-width="5" stroke-linecap="round" opacity=".7"/><circle r="8" fill="${INK}"/><circle r="3" fill="${LIME}"/></g>`;
+  // the ball rocketing up, with a trail back towards the flipper tip
+  [[150, 268, 9, 0.14], [162, 246, 11, 0.22], [174, 224, 13, 0.32], [186, 203, 15, 0.45]].forEach(([x, y, r, a]) => (o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#DFF7FF" opacity="${a}"/>`));
+  o += `<path d="M150 236 L184 176 M168 252 L204 188 M130 244 L160 192" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  o += `<circle cx="202" cy="180" r="21" fill="#5F7A85"/><circle cx="200" cy="176" r="20" fill="#EEF4F5"/><circle cx="193" cy="168" r="7" fill="#fff"/><path d="M186 186 A16 16 0 0 0 212 190" stroke="#B9CBD2" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  // sparkles and the score pop
+  [[262, 56, 9, "#FFE36B"], [290, 150, 7, "#fff"], [176, 128, 6, LIME]].forEach(([x, y, r, c]) => (o += `<path d="${star(x, y, r)}" fill="${c}"/>`));
+  o += `<g transform="rotate(-9 300 300)">` + T(300, 303, "7,500", 34, "#06202B") + T(300, 300, "7,500", 34, LIME) + `</g>`;
+  return o;
 }
 
 /* ---------- 25. Whack-a-Mole: a meadow with mud holes, a mole being bonked, gold and the sleepy turtle ---------- */
