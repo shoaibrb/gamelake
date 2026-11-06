@@ -13,6 +13,7 @@ type ScoreName =
 
 export type GolfStrings = {
   help: string;
+  helpRace: string;
   hole: string;
   par: string;
   strokes: string;
@@ -40,6 +41,15 @@ export type GolfStrings = {
   card: string;
   /** A round coached by Teach me: practice, off best scores and leaderboards. */
   practice: string;
+  race: {
+    intro: string;
+    holes: (done: number, of: number) => string;
+    finished: (strokes: number) => string;
+    wait: string;
+    youWin: (you: number, them: number) => string;
+    theyWin: (name: string, them: number, you: number) => string;
+    draw: (n: number) => string;
+  };
   teach: {
     power: Record<Power, string>;
     side: Record<Side, string>;
@@ -71,6 +81,8 @@ export type GolfStrings = {
 
 const en: GolfStrings = {
   help: "Drag back from anywhere to aim and set the power, then let go. Fewest strokes wins.",
+  helpRace:
+    "Same nine holes for everyone. Fewest strokes wins; finish before the clock runs out.",
   hole: "Hole",
   par: "Par",
   strokes: "Strokes",
@@ -107,6 +119,15 @@ const en: GolfStrings = {
   card: "Scorecard",
   practice:
     "Hops' Teach me putts helped this round, so it's practice: it stays off your best score and the leaderboard.",
+  race: {
+    intro: "Same nine holes for both of you. Fewest strokes wins.",
+    holes: (d, o) => `${d}/${o} holes`,
+    finished: (s) => `Finished in ${s} strokes. Waiting for the others…`,
+    wait: "Waiting for the others to finish…",
+    youWin: (y, t) => `You win: ${y} strokes to ${t}!`,
+    theyWin: (n, t, y) => `${n} wins: ${t} strokes to your ${y}.`,
+    draw: (n) => `Dead heat: ${n} strokes each!`,
+  },
   teach: {
     power: { soft: "a soft", medium: "medium", firm: "a firm", full: "full" },
     side: { left: "left", right: "right", top: "top", bottom: "bottom" },
@@ -152,6 +173,8 @@ const en: GolfStrings = {
 
 const es: GolfStrings = {
   help: "Arrastra hacia atrás desde cualquier punto para apuntar y elegir la fuerza, y suelta. Gana quien use menos golpes.",
+  helpRace:
+    "Los mismos nueve hoyos para todos. Gana quien use menos golpes; termina antes de que acabe el tiempo.",
   hole: "Hoyo",
   par: "Par",
   strokes: "Golpes",
@@ -188,6 +211,15 @@ const es: GolfStrings = {
   card: "Tarjeta",
   practice:
     "Esta ronda usó los golpes de Enséñame de Hops, así que es de práctica: no cuenta para tu récord ni para la clasificación.",
+  race: {
+    intro: "Los mismos nueve hoyos para los dos. Gana quien use menos golpes.",
+    holes: (d, o) => `${d}/${o} hoyos`,
+    finished: (s) => `Terminaste en ${s} golpes. Esperando a los demás…`,
+    wait: "Esperando a que terminen los demás…",
+    youWin: (y, t) => `¡Ganas: ${y} golpes contra ${t}!`,
+    theyWin: (n, t, y) => `Gana ${n}: ${t} golpes contra tus ${y}.`,
+    draw: (n) => `¡Empate: ${n} golpes cada uno!`,
+  },
   teach: {
     power: {
       soft: "un golpe suave",
@@ -242,6 +274,8 @@ const es: GolfStrings = {
 
 const pt: GolfStrings = {
   help: "Arraste para trás de qualquer ponto para mirar e escolher a força, e solte. Vence quem usar menos tacadas.",
+  helpRace:
+    "Os mesmos nove buracos para todos. Vence quem usar menos tacadas; termine antes de o tempo acabar.",
   hole: "Buraco",
   par: "Par",
   strokes: "Tacadas",
@@ -278,6 +312,16 @@ const pt: GolfStrings = {
   card: "Cartão",
   practice:
     "Esta rodada usou as tacadas do Me ensina do Hops, então é treino: não conta para o seu recorde nem para o ranking.",
+  race: {
+    intro:
+      "Os mesmos nove buracos para vocês dois. Vence quem usar menos tacadas.",
+    holes: (d, o) => `${d}/${o} buracos`,
+    finished: (s) => `Terminou com ${s} tacadas. Esperando os outros…`,
+    wait: "Esperando os outros terminarem…",
+    youWin: (y, t) => `Você venceu: ${y} tacadas contra ${t}!`,
+    theyWin: (n, t, y) => `${n} venceu: ${t} tacadas contra suas ${y}.`,
+    draw: (n) => `Empate: ${n} tacadas cada!`,
+  },
   teach: {
     power: {
       soft: "uma tacada leve",
@@ -333,6 +377,8 @@ const pt: GolfStrings = {
 
 const tr: GolfStrings = {
   help: "Nişan almak ve gücü ayarlamak için herhangi bir yerden geri sürükle, sonra bırak. En az vuruşla bitiren kazanır.",
+  helpRace:
+    "Herkes için aynı dokuz delik. En az vuruşla bitiren kazanır; süre dolmadan bitir.",
   hole: "Delik",
   par: "Par",
   strokes: "Vuruş",
@@ -369,6 +415,15 @@ const tr: GolfStrings = {
   card: "Skor kartı",
   practice:
     "Bu turda Hops'un Öğret vuruşları kullanıldı, yani antrenman sayılır: en iyi skoruna ve sıralamaya girmez.",
+  race: {
+    intro: "İkiniz için de aynı dokuz delik. En az vuruşla bitiren kazanır.",
+    holes: (d, o) => `${d}/${o} delik`,
+    finished: (s) => `${s} vuruşta bitirdin. Diğerleri bekleniyor…`,
+    wait: "Diğerlerinin bitirmesi bekleniyor…",
+    youWin: (y, t) => `Kazandın: ${y} vuruşa karşı ${t}!`,
+    theyWin: (n, t, y) => `${n} kazandı: ${t} vuruş, seninki ${y}.`,
+    draw: (n) => `Berabere: ikiniz de ${n} vuruş!`,
+  },
   teach: {
     power: { soft: "hafif", medium: "orta", firm: "sert", full: "tam güç" },
     side: { left: "sol", right: "sağ", top: "üst", bottom: "alt" },
@@ -414,6 +469,8 @@ const tr: GolfStrings = {
 
 const fr: GolfStrings = {
   help: "Tirez vers l'arrière depuis n'importe où pour viser et doser, puis lâchez. Le moins de coups gagne.",
+  helpRace:
+    "Les mêmes neuf trous pour tout le monde. Le moins de coups gagne ; finissez avant la fin du chrono.",
   hole: "Trou",
   par: "Par",
   strokes: "Coups",
@@ -450,6 +507,15 @@ const fr: GolfStrings = {
   card: "Carte",
   practice:
     "Cette partie a utilisé les coups d'Apprends-moi de Hops : c'est de l'entraînement, hors record et hors classement.",
+  race: {
+    intro: "Les mêmes neuf trous pour vous deux. Le moins de coups gagne.",
+    holes: (d, o) => `${d}/${o} trous`,
+    finished: (s) => `Terminé en ${s} coups. On attend les autres…`,
+    wait: "On attend que les autres finissent…",
+    youWin: (y, t) => `Vous gagnez : ${y} coups contre ${t} !`,
+    theyWin: (n, t, y) => `${n} gagne : ${t} coups contre vos ${y}.`,
+    draw: (n) => `Égalité : ${n} coups chacun !`,
+  },
   teach: {
     power: {
       soft: "un coup doux",
@@ -510,6 +576,8 @@ const fr: GolfStrings = {
 
 const de: GolfStrings = {
   help: "Von irgendwo zurückziehen, um zu zielen und die Stärke zu wählen, dann loslassen. Wenigste Schläge gewinnen.",
+  helpRace:
+    "Dieselben neun Bahnen für alle. Wenigste Schläge gewinnen; fertig werden, bevor die Zeit abläuft.",
   hole: "Bahn",
   par: "Par",
   strokes: "Schläge",
@@ -546,6 +614,15 @@ const de: GolfStrings = {
   card: "Scorekarte",
   practice:
     "In dieser Runde hat Hops' Zeig's mir geholfen, also ist sie Training: Sie zählt nicht für deinen Rekord und die Bestenliste.",
+  race: {
+    intro: "Dieselben neun Bahnen für euch beide. Wenigste Schläge gewinnen.",
+    holes: (d, o) => `${d}/${o} Bahnen`,
+    finished: (s) => `Fertig mit ${s} Schlägen. Warte auf die anderen…`,
+    wait: "Warte, bis die anderen fertig sind…",
+    youWin: (y, t) => `Du gewinnst: ${y} Schläge zu ${t}!`,
+    theyWin: (n, t, y) => `${n} gewinnt: ${t} Schläge zu deinen ${y}.`,
+    draw: (n) => `Gleichstand: je ${n} Schläge!`,
+  },
   teach: {
     power: {
       soft: "einem sanften",

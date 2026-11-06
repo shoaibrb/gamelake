@@ -1,9 +1,10 @@
 /**
  * Mini Golf engine: the course tiles, the ball physics and the shots.
  *
- * Pure TypeScript with no browser APIs (the guide diagrams roll their putts with it too). The physics
- * runs on a fixed 120 Hz step and uses only + − × ÷ and Math.sqrt (all exactly rounded in IEEE doubles),
- * plus our own sine below instead of Math.sin, whose last digit may differ between browsers. Same shot in, same roll out, on every device.
+ * Pure TypeScript with no browser APIs, so the table server replays exactly what the browser plays
+ * (tables/src/plugins/minigolf.ts). The physics runs on a fixed 120 Hz step and uses only + − × ÷ and
+ * Math.sqrt (all exactly rounded in IEEE doubles), plus our own sine below instead of Math.sin, whose
+ * last digit may differ between browsers. Same shot in, same roll out, on every device.
  *
  * Units: one tile = 1. x grows to the right, y grows downwards. Ticks count 120ths of a second since the
  * hole started; moving logs and windmill sails are a pure function of the tick.
@@ -127,7 +128,7 @@ const SLOPE_DIR: [number, number][] = [
   [-1, 0],
 ];
 
-/** A hole from its map. A trailing "m" on the id mirrors it left-to-right (Daily variety). */
+/** A hole from its map. A trailing "m" on the id mirrors it left-to-right (Daily and race variety). */
 export function level(id: string): Level {
   const mirror = id.endsWith("m");
   const def = HOLES.find((h) => h.id === (mirror ? id.slice(0, -1) : id));
@@ -267,6 +268,17 @@ export type Roll = {
   path: Float32Array | null;
   events: Ev[];
 };
+
+export const validShot = (s: Shot) =>
+  Number.isInteger(s.a) &&
+  s.a >= 0 &&
+  s.a < ANG &&
+  Number.isInteger(s.p) &&
+  s.p >= 1 &&
+  s.p <= POW &&
+  Number.isInteger(s.t) &&
+  s.t >= 0 &&
+  s.t < 1e9;
 
 /** Roll a putt from (sx, sy) to the end: into the cup, into the water, or to a stop. */
 export function roll(
@@ -552,7 +564,7 @@ function mulberry(seed: number) {
 }
 
 /**
- * A mixed course from a seed (the Daily): three easy, three medium and three hard holes,
+ * A mixed course from a seed (the Daily and online races): three easy, three medium and three hard holes,
  * each one maybe mirrored, played from easy to hard.
  */
 export function mixCourse(seed: number): string[] {
@@ -608,7 +620,7 @@ export function scoreName(
 export const starsFor = (total: number, par: number) =>
   total <= par ? 3 : total <= par + 5 ? 2 : 1;
 
-/* ---------------- one player's way round a course ---------------- */
+/* ---------------- one player's way round a course (shared with the race table) ---------------- */
 
 export type Card = {
   /** Holes of the course. */
@@ -670,3 +682,15 @@ export function playShot(
 export const total = (strokes: number[]) => strokes.reduce((a, b) => a + b, 0);
 export const parOf = (ids: string[]) =>
   ids.reduce((a, id) => a + level(id).par, 0);
+
+/**
+ * Race score: every finished hole is worth 100, minus its strokes. More holes always beats fewer,
+ * and on the same number of holes, fewer strokes wins. Decoded again for the race strip.
+ */
+export const raceScore = (strokes: number[]) =>
+  strokes.length * 100 - total(strokes);
+export function raceDecode(score: number): { holes: number; strokes: number } {
+  if (score <= 0) return { holes: 0, strokes: 0 };
+  const holes = Math.ceil(score / 100);
+  return { holes, strokes: holes * 100 - score };
+}

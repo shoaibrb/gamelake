@@ -17,6 +17,17 @@ import { Particles, type ParticlesHandle } from "../shared/Particles";
 import { loadProfile, recordGame, type Profile } from "../shared/profile";
 import { haptic, sfx, unlock } from "../shared/sfx";
 import { takeDailyLink } from "../shared/dailies";
+import {
+  EmoteBubble,
+  OnlineBar,
+  OnlineOverlay,
+  RaceCountdown,
+  SEAT_COLORS,
+  useRaceClock,
+} from "../shared/Online";
+import { fmtTime, onlineStrings } from "../shared/onlineStrings";
+import { useTable } from "../shared/useTable";
+import { useOnlineRound } from "../shared/useOnlineRound";
 import { finishVs } from "../shared/vs";
 import sh from "../shared/shell.module.css";
 import ms from "../minesweeper/minesweeper.module.css";
@@ -35,6 +46,7 @@ import {
   newCard,
   parOf,
   playShot,
+  raceDecode,
   roll,
   scoreName,
   starsFor,
@@ -55,7 +67,7 @@ import s from "./minigolf.module.css";
 import { useSponsorLogoImage } from "../shared/SponsorContext";
 import { HopsBadge } from "@/components/HopsBadge";
 
-type Mode = "easy" | "medium" | "hard" | "daily" | "party";
+type Mode = "easy" | "medium" | "hard" | "daily" | "party" | "race";
 type Solo = "easy" | "medium" | "hard";
 const ASPECT = ROWS / COLS;
 /** A drag this long (in tiles) is a full-power putt. */
@@ -72,6 +84,15 @@ type Save = {
   turn: number;
   day: string | null;
   coached?: boolean;
+};
+/** The race as the table hands it out: one seed for everyone. */
+type RacePub = { seed: number };
+type RaceMine = {
+  hole: number;
+  cur: number;
+  x: number;
+  y: number;
+  strokes: number[];
 };
 
 function store<T>(k: string, v?: T | null): T | null {
@@ -103,6 +124,7 @@ type Rolling = {
 export function MiniGolf({ locale }: { locale: Locale }) {
   const c = chrome(locale);
   const t = golfStrings[locale];
+  const o = onlineStrings[locale];
   const [mode, setMode] = useState<Mode>("easy");
   const [hud, setHud] = useState({
     hole: 0,
@@ -117,6 +139,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const [quip, setQuip] = useState(t.hop.start[0]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [end, setEnd] = useState<EndCard | null>(null);
+  const [raceEnd, setRaceEnd] = useState<EndCard | null>(null);
   const [shake, setShake] = useState(false);
   const [dailyDone, setDailyDone] = useState(false);
   const [best, setBest] = useState<number | null>(null);
@@ -129,6 +152,12 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     key: number;
   } | null>(null);
   const [partyPick, setPartyPick] = useState(false);
+  const [emote, setEmote] = useState<{
+    text: string;
+    mine: boolean;
+    key: number;
+  } | null>(null);
+  const emoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // the sponsor's billboard on the course (gamelake.com only)
   const sponsorLogo = useSponsorLogoImage();
   const logoRef = useRef<HTMLImageElement | null>(null);
@@ -175,6 +204,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       stop: number;
     } | null,
     reduced: false,
+    /** Race: the round on screen, and whether this seat's card is done. */
+    raceRound: 0,
+    raceDone: false,
   });
 
   const say = useCallback((m: Mood, q: string) => {
@@ -239,11 +271,23 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       gg.rolling = null;
       gg.finished = false;
       gg.busy = false;
+      gg.raceDone = false;
       gg.coached = !!resume?.coached;
       setMode(m);
       setEnd(null);
+      setRaceEnd(null);
       setBanner(null);
       setPartyPick(false);
+      if (m === "race") {
+        // an empty pad until the table hands out the course; races are never saved
+        gg.ids = mixCourse(1);
+        gg.cards = [newCard(gg.ids)];
+        gg.raceRound = 0;
+        gg.busy = true;
+        loadHole(0);
+        say("idle", t.race.intro);
+        return;
+      }
       if (resume) {
         gg.ids = resume.ids;
         gg.cards = resume.cards;
@@ -287,6 +331,159 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     },
     [c, t, say, loadHole, sync, showBanner],
   );
+  const beginRef = useRef(begin);
+  beginRef.current = begin;
+
+  /* ---------------- online race ---------------- */
+  const table = useTable({
+    game: "minigolf",
+    locale,
+    onNoOpponent: () => {
+      beginRef.current("medium");
+      setTimeout(() => say("happy", o.hopSits), 80);
+    },
+    onEmote: (seat, id) => {
+      const mine = seat === table.view?.you;
+      setEmote({ text: o.emotes[id] ?? "", mine, key: Date.now() });
+      if (!mine) sfx.pop(4);
+      if (emoteTimer.current) clearTimeout(emoteTimer.current);
+      emoteTimer.current = setTimeout(() => setEmote(null), 2200);
+    },
+  });
+  const race = mode === "race";
+  /** A stroke race is a score race underneath (score = 100 per hole minus strokes): say it in strokes. */
+  const raceSummary = (): { text: string; mine: string } | null => {
+    const v = table.view;
+    const r = v?.race;
+    if (!v || !r) return null;
+    const mine = raceDecode(r.scores[v.you] ?? 0);
+    const others = v.seats.map((_, i) => i).filter((i) => i !== v.you);
+    const name = (i: number) =>
+      v.seats[i]?.bot ? o.hop : (v.seats[i]?.name ?? "…");
+    const n = gRef.current.ids.length;
+    const all = [v.you, ...others].map((i) => ({
+      i,
+      ...raceDecode(r.scores[i] ?? 0),
+    }));
+    let text: string;
+    if (all.every((x) => x.holes === n)) {
+      const w = v.winner;
+      // the best of the others (at a bigger table the runner-up, not just whoever sits next)
+      const them = others
+        .map((i) => raceDecode(r.scores[i] ?? 0))
+        .sort((a, b) => a.strokes - b.strokes)[0] ?? mine;
+      text =
+        w === v.you
+          ? t.race.youWin(mine.strokes, them.strokes)
+          : typeof w === "number"
+            ? t.race.theyWin(
+                name(w),
+                raceDecode(r.scores[w] ?? 0).strokes,
+                mine.strokes,
+              )
+            : t.race.draw(mine.strokes);
+    } else
+      text = all
+        .map(
+          (x) =>
+            `${x.i === v.you ? o.you : name(x.i)}: ${x.strokes} (${t.race.holes(x.holes, n)})`,
+        )
+        .join(" · ");
+    return { text, mine: `${mine.strokes} · ${t.race.holes(mine.holes, n)}` };
+  };
+  const gRef = g;
+  const announced = useRef(0);
+  const raceSay = useCallback(
+    (m: Mood, text: string) => {
+      const v = table.view;
+      // the round's result: say it in strokes, not in race points
+      if (v?.status === "over" && v.race && announced.current !== v.round) {
+        announced.current = v.round;
+        say(m, raceSummary()?.text ?? text);
+        return;
+      }
+      say(m, text);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [say, table.view],
+  );
+  const raceSetEnd = useCallback(
+    (e: EndCard | null) => {
+      if (!e) return setRaceEnd(null);
+      const sum = raceSummary();
+      setRaceEnd({
+        ...e,
+        body: sum?.text ?? e.body,
+        cells: [e.cells[0], { label: t.strokes, value: sum?.mine ?? "" }],
+      });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [table.view, t],
+  );
+  const round = useOnlineRound({
+    table,
+    locale,
+    game: "minigolf",
+    active: race,
+    profile,
+    setProfile,
+    setEnd: raceSetEnd,
+    say: raceSay,
+    fireworks: () => particles.current?.fireworks(),
+  });
+  const view = round.view;
+  const clock = useRaceClock(table, race);
+  const counting = clock.counting;
+  const racePub = clock.race?.pub as RacePub | undefined;
+  const raceLive = round.live && !counting;
+  const raceLiveRef = useRef(false);
+  raceLiveRef.current = raceLive;
+
+  // a new race round (or back after a reload): the table's course, and the card it already has
+  useEffect(() => {
+    const gg = g.current;
+    if (!race || !racePub || !view || view.round === gg.raceRound) return;
+    gg.raceRound = view.round;
+    gg.ids = mixCourse(racePub.seed);
+    const m = view.race?.mine as RaceMine | undefined;
+    const card = newCard(gg.ids);
+    if (m && Array.isArray(m.strokes))
+      Object.assign(card, {
+        hole: m.hole,
+        cur: m.cur,
+        x: m.x,
+        y: m.y,
+        strokes: m.strokes,
+      });
+    gg.cards = [card];
+    gg.raceDone = card.hole >= gg.ids.length;
+    gg.busy = false;
+    gg.rolling = null;
+    loadHole(Math.min(card.hole, gg.ids.length - 1));
+    g.current.cards = [card];
+    sync();
+    say("think", o.getReady);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [race, view?.round, racePub]);
+  // left the table (or it closed): back to an empty pad for the next opponent
+  useEffect(() => {
+    if (race && table.phase !== "live" && g.current.raceRound !== 0)
+      beginRef.current("race");
+  }, [race, table.phase]);
+  const wasCounting = useRef(false);
+  useEffect(() => {
+    if (
+      wasCounting.current &&
+      !counting &&
+      race &&
+      view?.status === "playing"
+    ) {
+      say("happy", o.go);
+      sfx.flag();
+      showBanner(`${t.hole} 1`, `${t.par} ${g.current.lv?.par ?? 2}`);
+    }
+    wasCounting.current = counting;
+  }, [counting, race, view?.status, say, o.go, showBanner, t]);
 
   /* ---------------- start up ---------------- */
   useEffect(() => {
@@ -297,9 +494,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     const code = new URLSearchParams(window.location.search).get("table");
     const deep = takeDailyLink();
     const sv = store<Save>(SAVE);
-    // Mini Golf has no online race any more (friends play together with 2–4 players): an old invite link just opens the game
     if (code) {
-      begin("easy");
+      begin("race");
+      void table.join(code.toUpperCase());
     } else if (
       sv &&
       sv.ids?.length &&
@@ -314,7 +511,7 @@ export function MiniGolf({ locale }: { locale: Locale }) {
 
   const save = useCallback(() => {
     const gg = g.current;
-    if (gg.finished) return;
+    if (gg.mode === "race" || gg.finished) return;
     store<Save>(SAVE, {
       mode: gg.mode,
       ids: gg.ids,
@@ -463,6 +660,22 @@ export function MiniGolf({ locale }: { locale: Locale }) {
   const advance = useCallback(() => {
     const gg = g.current;
     const h = Math.min(...gg.cards.map((cd) => cd.hole));
+    if (gg.mode === "race") {
+      if (gg.cards[0].hole >= gg.ids.length) {
+        gg.raceDone = true;
+        gg.busy = true;
+        say("happy", t.race.finished(total(gg.cards[0].strokes)));
+        sync();
+        return;
+      }
+      loadHole(gg.cards[0].hole);
+      showBanner(
+        `${t.hole} ${gg.cards[0].hole + 1}`,
+        `${t.par} ${gg.lv?.par ?? 2}`,
+      );
+      gg.busy = false;
+      return;
+    }
     if (h >= gg.ids.length) {
       sync();
       finishCourse();
@@ -581,6 +794,8 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       partyPickRef.current
     )
       return false;
+    if (gg.mode === "race" && (!raceLiveRef.current || gg.raceDone))
+      return false;
     return true;
   };
   const partyPickRef = useRef(false);
@@ -616,16 +831,18 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       clearAim();
       sfx.snap();
       haptic(8);
+      // the race table rolls the same putt and keeps the official card
+      if (gg.mode === "race") table.send({ t: "race", d: shot });
       // the stroke shows straight away
       setHud((h) => ({ ...h, cur: card.cur + 1 }));
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [clearAim, end],
+    [clearAim, table, end],
   );
 
   const useTeach = () => {
     const gg = g.current;
-    if (!canPutt() || gg.thinking) return;
+    if (!canPutt() || gg.mode === "race" || gg.thinking) return;
     unlock();
     const card = gg.cards[gg.turn];
     const lv = gg.lv!;
@@ -1064,8 +1281,9 @@ export function MiniGolf({ locale }: { locale: Locale }) {
     : 0;
   const myCard = hud.cards[hud.turn];
   const doneStrokes = myCard ? total(myCard.strokes) : 0;
+  const hideCourse = race && (counting || table.phase !== "live");
   const holeNo = Math.min(hud.hole + 1, hud.holes);
-  const canTeach = !end;
+  const canTeach = !race && !end;
 
   return (
     <GameShell
@@ -1074,6 +1292,8 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       modes={modes}
       mode={mode}
       onMode={(m) => {
+        if (race && m !== "race") table.leave();
+        if (m === "race") table.setProblem(null);
         if (m === "party") {
           begin("party", 2);
           setPartyPick(true);
@@ -1118,12 +1338,18 @@ export function MiniGolf({ locale }: { locale: Locale }) {
           ? Math.round(((myCard?.strokes.length ?? 0) / hud.holes) * 100)
           : 0
       }
-      end={end}
-      help={t.help}
+      end={race ? raceEnd : end}
+      help={race ? t.helpRace : t.help}
       lesson={canTeach ? lesson : null}
-      teach={{ onClick: useTeach, disabled: !canTeach || thinking }}
+      teach={!race ? { onClick: useTeach, disabled: !canTeach || thinking } : null}
       overlay={
-        partyPick ? (
+        race && !raceEnd ? (
+          table.phase !== "live" ? (
+            <OnlineOverlay table={table} locale={locale} game="minigolf" />
+          ) : (
+            <RaceCountdown table={table} locale={locale} game="minigolf" />
+          )
+        ) : partyPick ? (
           <div className={ms.end} role="dialog" aria-label={t.howMany}>
             <div className={`${ms.card} ${s.pickCard}`}>
               <h2 className={s.pickTitle}>{t.howMany}</h2>
@@ -1152,28 +1378,40 @@ export function MiniGolf({ locale }: { locale: Locale }) {
       }
       below={
         <>
-          <div className={sh.controls}>
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl} ${s.puttBtn}`}
-              onClick={takePutt}
-              disabled={!hasAim}
-              title={lesson ? t.teach.take : t.putt}
-            >
-              ⛳ {t.putt}
-            </button>
-            <button
-              type="button"
-              className={`${sh.btn} ${s.ctl}`}
-              onClick={() =>
-                mode === "party"
-                  ? (begin("party", 2), setPartyPick(true))
-                  : begin(mode)
-              }
-            >
-              {t.newCourse}
-            </button>
-          </div>
+          {race ? (
+            <div className={s.raceBox}>
+              <GolfRaceStrip
+                locale={locale}
+                table={table}
+                holes={hud.holes}
+                clockLeft={clock.left}
+              />
+              <OnlineBar table={table} locale={locale} showTurn={false} />
+            </div>
+          ) : (
+            <div className={sh.controls}>
+                            <button
+                type="button"
+                className={`${sh.btn} ${s.ctl} ${s.puttBtn}`}
+                onClick={takePutt}
+                disabled={!hasAim}
+                title={lesson ? t.teach.take : t.putt}
+              >
+                ⛳ {t.putt}
+              </button>
+              <button
+                type="button"
+                className={`${sh.btn} ${s.ctl}`}
+                onClick={() =>
+                  mode === "party"
+                    ? (begin("party", 2), setPartyPick(true))
+                    : begin(mode)
+                }
+              >
+                {t.newCourse}
+              </button>
+            </div>
+          )}
           <Scorecard
             locale={locale}
             ids={hud.ids}
@@ -1185,7 +1423,12 @@ export function MiniGolf({ locale }: { locale: Locale }) {
         </>
       }
     >
-      <div ref={wrap} className={s.wrap}>
+      <div
+        ref={wrap}
+        className={s.wrap}
+        style={hideCourse ? { filter: "blur(8px)" } : undefined}
+        aria-hidden={hideCourse || undefined}
+      >
         {size.w > 0 && (
           <div
             ref={field}
@@ -1220,6 +1463,13 @@ export function MiniGolf({ locale }: { locale: Locale }) {
           </div>
         )}
       </div>
+      {race && (
+        <EmoteBubble
+          key={emote?.key}
+          text={emote?.text ?? null}
+          mine={!!emote?.mine}
+        />
+      )}
       <Particles ref={particles} />
     </GameShell>
   );
@@ -1431,6 +1681,61 @@ function Scorecard({
           🏆 {chrome(locale).best}: <b>{best}</b>
         </p>
       )}
+    </div>
+  );
+}
+
+/** Everyone's holes and strokes during a race, and the clock. */
+function GolfRaceStrip({
+  locale,
+  table,
+  holes,
+  clockLeft,
+}: {
+  locale: Locale;
+  table: ReturnType<typeof useTable>;
+  holes: number;
+  clockLeft: number | null;
+}) {
+  const t = golfStrings[locale];
+  const o = onlineStrings[locale];
+  const v = table.view;
+  if (!v?.race || table.phase !== "live") return null;
+  const r = v.race;
+  const order = [v.you, ...v.seats.map((_, i) => i).filter((i) => i !== v.you)];
+  return (
+    <div className={s.raceBars}>
+      {clockLeft !== null && v.status === "playing" && (
+        <div className={s.raceClock}>
+          <span>{o.timeLeft}</span>
+          <b className={clockLeft <= 30 ? s.hurry : ""}>
+            {fmtTime(clockLeft * 1000)}
+          </b>
+        </div>
+      )}
+      {order.map((i, n) => {
+        const p = v.seats[i];
+        const d = raceDecode(r.scores[i] ?? 0);
+        return (
+          <div key={i} className={s.raceRow}>
+            <span>
+              {i === v.you ? o.you : p?.bot ? o.hop : (p?.name ?? "…")}
+            </span>
+            <span className={s.raceBar}>
+              <span
+                style={{
+                  width: `${Math.round((d.holes / Math.max(1, holes)) * 100)}%`,
+                  background: SEAT_COLORS[n % SEAT_COLORS.length],
+                }}
+              />
+            </span>
+            <b>
+              {d.strokes} · {d.holes}/{holes}
+            </b>
+          </div>
+        );
+      })}
+      <p className={s.raceNote}>{t.strokes}</p>
     </div>
   );
 }
