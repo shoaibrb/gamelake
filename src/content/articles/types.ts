@@ -535,7 +535,31 @@ export type PinballDiagram = {
   labels?: PinballPart[];
 };
 
+/** Dots and Boxes board (see DotsBoxesDiagram.tsx for the line and box codes). */
+export type DotsBoxesDiagram = {
+  kind: "dotsboxes";
+  cols: number;
+  rows: number;
+  /** rows + 1 strings of cols characters: "." none, "-" drawn, "g" draw now (lime), "x" gives boxes away (orange). */
+  h: string[];
+  /** rows strings of cols + 1 characters: "." none, "|" drawn, "g" draw now, "x" gives boxes away. */
+  v: string[];
+  /** rows strings of cols characters: "." open, "Y" yours, "H" Hops', "c" chain, "!" about to be taken. */
+  boxes?: string[];
+};
+
+/** Memory Match cards: "?" face down, a picture number (0–35) face up, "-" a found pair's empty place. */
+export type MemoryDiagram = {
+  kind: "memory";
+  cells: string[][];
+  /** "r,c" places to ring lime / orange. */
+  ring?: string[];
+  warn?: string[];
+};
+
 export type DiagramSpec =
+  | DotsBoxesDiagram
+  | MemoryDiagram
   | PinballDiagram
   | G2048Diagram
   | SeaBattleDiagram

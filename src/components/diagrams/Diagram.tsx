@@ -38,6 +38,8 @@ import { AirHockey } from "./AirHockeyDiagram";
 import { DinoRun } from "./DinoRunDiagram";
 import { PingPong } from "./PingPongDiagram";
 import { Mancala } from "./MancalaDiagram";
+import { DotsBoxes } from "./DotsBoxesDiagram";
+import { Memory } from "./MemoryDiagram";
 import { Hearts } from "./HeartsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
@@ -3627,6 +3629,10 @@ export function Diagram({
       return <DinoRun d={spec} alt={alt} />;
     case "pingpong":
       return <PingPong d={spec} alt={alt} />;
+    case "dotsboxes":
+      return <DotsBoxes d={spec} alt={alt} />;
+    case "memory":
+      return <Memory d={spec} alt={alt} />;
     case "mancala":
       return <Mancala d={spec} alt={alt} t={t.mancala} />;
     case "hearts":

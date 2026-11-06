@@ -123,6 +123,19 @@ import bgStrategy from "./en/backgammon-strategy";
 import wlHowToPlay from "./en/how-to-play-word-ladder";
 import wlExamples from "./en/word-ladder-examples";
 import wlTips from "./en/word-ladder-tips";
+import cribHowToPlay from "./en/how-to-play-cribbage";
+import cribScoring from "./en/cribbage-scoring";
+import cribBest from "./en/best-cribbage-hand-and-strategy";
+import hangHard from "./en/hard-hangman-words";
+import hangGood from "./en/good-hangman-words";
+import hangHowTo from "./en/how-to-play-hangman";
+import yatzyHowTo from "./en/how-to-play-yatzy";
+import yatzyStrategy from "./en/yatzy-strategy";
+import dabHowTo from "./en/how-to-play-dots-and-boxes";
+import dabWin from "./en/how-to-win-dots-and-boxes";
+import memHowTo from "./en/how-to-play-memory-card-game";
+import memTips from "./en/memory-game-tips";
+import cwTips from "./en/crossword-tips";
 import type { Article } from "./types";
 
 /** English strategy guides, in the order they're listed on /guides/. */
@@ -251,6 +264,19 @@ export const articles: Article[] = [
   pinochleBidding,
   trucoHowToPlay,
   trucoStrategy,
+  cribHowToPlay,
+  cribScoring,
+  cribBest,
+  hangHowTo,
+  hangHard,
+  hangGood,
+  yatzyHowTo,
+  yatzyStrategy,
+  dabHowTo,
+  dabWin,
+  memHowTo,
+  memTips,
+  cwTips,
 ];
 
 export const guidesPath = "/guides/";
