@@ -95,10 +95,10 @@ export type Connect4Diagram = {
 };
 
 /**
- * Checkers board, 8 strings of 8 characters, top row first (Hops / wood at the top,
- * you / green at the bottom): "g" green man, "G" green king, "w" wood man, "W" wood king,
+ * Checkers board, 8 strings of 8 characters, top row first (Hops / ivory at the top,
+ * you / teal at the bottom): "g" teal man, "G" teal king, "w" ivory man, "W" ivory king,
  * "." empty. Squares are 0-based "r,c" from the top left; pieces stand on squares where
- * r + c is odd (the water squares).
+ * r + c is odd (the dark plum squares).
  */
 export type CheckersDiagram = {
   kind: "checkers";

@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Ein grüner Stein mit einem leeren Feld dahinter. Ein Holzstein springt schräg über ihn und schlägt ihn.",
+              alt: "Ein türkiser Stein mit einem leeren Feld dahinter. Ein Elfenbeinstein springt schräg über ihn und schlägt ihn.",
               caption:
-                "Ungedeckt: Das Feld hinter dem grünen Stein ist frei, also kann Holz ihn überspringen.",
+                "Ungedeckt: Das Feld hinter dem türkisen Stein ist frei, also kann Elfenbein ihn überspringen.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "Derselbe grüne Stein, jetzt mit einem zweiten grünen Stein auf dem Feld schräg dahinter, sodass der Holzstein nirgends landen kann.",
+              alt: "Derselbe türkise Stein, jetzt mit einem zweiten türkisen Stein auf dem Feld schräg dahinter, sodass der Elfenbeinstein nirgends landen kann.",
               caption:
                 "Gedeckt: Ein zweiter Stein besetzt das Landefeld, der Sprung ist unmöglich.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Grün zieht einen Stein in die Lücke zwischen zwei Holzsteinen, wo einer von ihnen ihn überspringen muss.",
+              alt: "Türkis zieht einen Stein in die Lücke zwischen zwei Elfenbeinsteinen, wo einer von ihnen ihn überspringen muss.",
               caption:
-                "Schritt 1: Grün zieht absichtlich nach vorn. Der einzige erlaubte Zug für Holz ist, ihn zu schlagen.",
+                "Schritt 1: Türkis zieht absichtlich nach vorn. Der einzige erlaubte Zug für Elfenbein ist, ihn zu schlagen.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Nach dem erzwungenen Sprung von Holz ist sein Stein direkt vor einem grünen Stein gelandet. Grün macht einen Doppelsprung und schlägt zwei Holzsteine.",
+              alt: "Nach dem erzwungenen Sprung von Elfenbein ist sein Stein direkt vor einem türkisen Stein gelandet. Türkis macht einen Doppelsprung und schlägt zwei Elfenbeinsteine.",
               caption:
-                "Schritt 2: Holz musste direkt vor dem hinteren grünen Stein landen, und Grün springt doppelt. Einen Stein gegeben, zwei genommen.",
+                "Schritt 2: Elfenbein musste direkt vor dem hinteren türkisen Stein landen, und Türkis springt doppelt. Einen Stein gegeben, zwei genommen.",
             },
           ],
         },
@@ -191,9 +191,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "Ein Damebrett mit zwei grünen Damen und einer Holzdame. Die zwei Feldpaare in der Ecke unten rechts und oben links sind markiert; die Holzdame steht im Paar unten rechts.",
+          alt: "Ein Damebrett mit zwei türkisen Damen und einer Elfenbeindame. Die zwei Feldpaare in der Ecke unten rechts und oben links sind markiert; die Elfenbeindame steht im Paar unten rechts.",
           caption:
-            "Die beiden Doppelecken sind markiert. Die einzelne Dame von Holz ist in eine geflüchtet, wo sie zwischen zwei Feldern hin- und herziehen kann.",
+            "Die beiden Doppelecken sind markiert. Die einzelne Dame von Elfenbein ist in eine geflüchtet, wo sie zwischen zwei Feldern hin- und herziehen kann.",
         },
       ],
     },

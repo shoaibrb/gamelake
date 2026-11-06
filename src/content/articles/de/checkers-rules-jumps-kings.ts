@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Ein grüner Stein unten links überspringt drei Holzsteine nacheinander: zweimal nach rechts oben, dann nach links oben in die oberste Reihe, wo er zur Dame gekrönt wird.",
+          alt: "Ein türkiser Stein unten links überspringt drei Elfenbeinsteine nacheinander: zweimal nach rechts oben, dann nach links oben in die oberste Reihe, wo er zur Dame gekrönt wird.",
           caption:
-            "Ein Dreifachsprung. Grün überspringt drei Holzsteine in einem Zug, wechselt beim letzten Sprung die Richtung und landet auf der letzten Reihe, wo er Dame wird.",
+            "Ein Dreifachsprung. Türkis überspringt drei Elfenbeinsteine in einem Zug, wechselt beim letzten Sprung die Richtung und landet auf der letzten Reihe, wo er Dame wird.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Zwei grüne Steine haben jeweils einen Holzstein schräg vor sich mit einem leeren Feld dahinter, beide können also springen. Ein dritter grüner Stein dahinter hat einen normalen Zug, der mit einem Kreuz markiert ist, weil er nicht erlaubt ist.",
+          alt: "Zwei türkise Steine haben jeweils einen Elfenbeinstein schräg vor sich mit einem leeren Feld dahinter, beide können also springen. Ein dritter türkiser Stein dahinter hat einen normalen Zug, der mit einem Kreuz markiert ist, weil er nicht erlaubt ist.",
           caption:
-            "Grün kann mit jedem der umrandeten Steine schlagen und wählt selbst. Ein normaler Zug wie der durchgekreuzte ist nicht erlaubt, solange ein Sprung möglich ist.",
+            "Türkis kann mit jedem der umrandeten Steine schlagen und wählt selbst. Ein normaler Zug wie der durchgekreuzte ist nicht erlaubt, solange ein Sprung möglich ist.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Ein grüner Stein mit einem Holzstein schräg hinter sich. Der Stein kann auf die zwei Felder vor ihm ziehen, aber das Feld für den Rückwärtssprung ist durchgekreuzt.",
+              alt: "Ein türkiser Stein mit einem Elfenbeinstein schräg hinter sich. Der Stein kann auf die zwei Felder vor ihm ziehen, aber das Feld für den Rückwärtssprung ist durchgekreuzt.",
               caption:
                 "Ein Stein darf nicht rückwärts schlagen: Nur die zwei Züge nach vorn sind erlaubt.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "Dieselbe Stellung mit einer grünen Dame statt eines Steins. Die Dame springt rückwärts über den Holzstein und schlägt ihn.",
+              alt: "Dieselbe Stellung mit einer türkisen Dame statt eines Steins. Die Dame springt rückwärts über den Elfenbeinstein und schlägt ihn.",
               caption:
                 "Eine Dame darf es: gleiche Stellung, aber jetzt ist der Sprung rückwärts ein Schlag (und Pflicht).",
             },

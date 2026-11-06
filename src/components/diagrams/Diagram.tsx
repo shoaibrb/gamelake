@@ -1143,35 +1143,31 @@ function Connect4({ d, alt }: { d: Connect4Diagram; alt: string }) {
 
 const sqOf = (k: string) => k.split(",").map(Number) as [number, number];
 
+/** A checker as in the game: ridged teal ("g", you) or ivory ("w", Hops), a gold crown for kings. */
 function CheckersPiece({ cx, cy, ch }: { cx: number; cy: number; ch: string }) {
-  const green = ch === "g" || ch === "G";
+  const teal = ch === "g" || ch === "G";
   const king = ch === "G" || ch === "W";
-  const rim = green ? "#2f8a3a" : "#3d210c";
+  const [face, edge, ridge] = teal ? ["#22B3A5", "#127A70", "#1A968A"] : ["#F4EBD6", "#B9A57E", "#D9C9A3"];
   return (
     <g>
-      <circle cx={cx} cy={cy + 2.5} r={16} fill={C.ink} opacity={0.35} />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={16}
-        fill={green ? "#6cc24a" : "#6e3f1d"}
-        stroke={rim}
-        strokeWidth={2.5}
-      />
-      <circle
-        cx={cx}
-        cy={cy}
-        r={10.5}
+      <circle cx={cx + 1} cy={cy + 4} r={16} fill="#1b0f2e" opacity={0.35} />
+      <circle cx={cx} cy={cy + 3} r={16} fill={edge} />
+      <circle cx={cx} cy={cy} r={16} fill={face} />
+      <circle cx={cx} cy={cy} r={11.5} fill="none" stroke={ridge} strokeWidth={1.8} />
+      <circle cx={cx} cy={cy} r={7.5} fill="none" stroke={ridge} strokeWidth={1.3} strokeOpacity={0.7} />
+      <path
+        d={`M${cx - 11} ${cy - 5} A12 12 0 0 1 ${cx - 3} ${cy - 12}`}
+        stroke="#fff"
+        strokeWidth={2.2}
+        strokeLinecap="round"
         fill="none"
-        stroke={rim}
-        strokeOpacity={0.55}
-        strokeWidth={1.8}
+        opacity={teal ? 0.6 : 0.9}
       />
       {king && (
         <path
           d={`M${cx - 9} ${cy + 5} L${cx - 10} ${cy - 5} L${cx - 4.5} ${cy - 0.5} L${cx} ${cy - 8} L${cx + 4.5} ${cy - 0.5} L${cx + 10} ${cy - 5} L${cx + 9} ${cy + 5} Z`}
           fill="#ffc93c"
-          stroke={C.ink}
+          stroke="#8a5300"
           strokeWidth={1.4}
           strokeLinejoin="round"
         />
@@ -1206,7 +1202,7 @@ function Checkers({
         width={8 * S + 10}
         height={8 * S + 10}
         rx={8}
-        fill="#6b4220"
+        fill="#2a1c45"
       />
       {Array.from({ length: 64 }, (_, i) => {
         const r = Math.floor(i / 8);
@@ -1218,7 +1214,7 @@ function Checkers({
             y={top + r * S}
             width={S}
             height={S}
-            fill={(r + c) % 2 ? "#17707f" : "#d2a46b"}
+            fill={(r + c) % 2 ? "#5b3a78" : "#f6e9f0"}
           />
         );
       })}
@@ -1328,7 +1324,7 @@ function Checkers({
           <text x={w / 2} y={16} fill={C.muted}>
             {t.top}
           </text>
-          <text x={w / 2} y={h - 7} fill={C.padLight}>
+          <text x={w / 2} y={h - 7} fill="#5FD8C8">
             {t.bottom}
           </text>
         </g>

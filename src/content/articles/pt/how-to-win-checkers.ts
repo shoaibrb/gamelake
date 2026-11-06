@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Uma pedra verde com uma casa vazia atrás dela. Uma peça de madeira pula por cima dela na diagonal e a captura.",
+              alt: "Uma pedra turquesa com uma casa vazia atrás dela. Uma peça marfim pula por cima dela na diagonal e a captura.",
               caption:
-                "Solta: a casa atrás da pedra verde está vazia, então a madeira pode capturá-la.",
+                "Solta: a casa atrás da pedra turquesa está vazia, então o marfim pode capturá-la.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "A mesma pedra verde, agora com uma segunda pedra verde na casa diagonal atrás dela, então a peça de madeira não tem onde parar.",
+              alt: "A mesma pedra turquesa, agora com uma segunda pedra turquesa na casa diagonal atrás dela, então a peça marfim não tem onde parar.",
               caption:
                 "Apoiada: uma segunda pedra ocupa a casa de pouso, então a captura é impossível.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "O verde avança uma pedra para o espaço entre duas peças de madeira, onde uma delas vai ter que capturá-la.",
+              alt: "O turquesa avança uma pedra para o espaço entre duas peças marfim, onde uma delas vai ter que capturá-la.",
               caption:
-                "Passo 1: o verde avança de propósito. O único lance válido da madeira é capturar.",
+                "Passo 1: o turquesa avança de propósito. O único lance válido do marfim é capturar.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Depois da captura obrigatória da madeira, a peça dela parou na frente de uma pedra verde. O verde faz uma captura dupla e leva duas peças de madeira.",
+              alt: "Depois da captura obrigatória do marfim, a peça dela parou na frente de uma pedra turquesa. O turquesa faz uma captura dupla e leva duas peças marfim.",
               caption:
-                "Passo 2: a madeira teve que parar bem na frente da peça de trás do verde, e o verde faz captura dupla. Uma peça entregue, duas capturadas.",
+                "Passo 2: o marfim teve que parar bem na frente da peça de trás do turquesa, e o turquesa faz captura dupla. Uma peça entregue, duas capturadas.",
             },
           ],
         },
@@ -191,9 +191,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "Um tabuleiro de damas com duas damas verdes e uma dama de madeira. Os dois pares de casas nos cantos inferior direito e superior esquerdo estão destacados; a dama de madeira está no par de baixo, à direita.",
+          alt: "Um tabuleiro de damas com duas damas turquesa e uma dama marfim. Os dois pares de casas nos cantos inferior direito e superior esquerdo estão destacados; a dama marfim está no par de baixo, à direita.",
           caption:
-            "Os dois cantos duplos estão destacados. A dama solitária da madeira fugiu para um deles, onde pode ir e voltar entre duas casas.",
+            "Os dois cantos duplos estão destacados. A dama solitária do marfim fugiu para um deles, onde pode ir e voltar entre duas casas.",
         },
       ],
     },

@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen yeşil nilüferlerle, kaplumbağa Hops ise koyu ahşap taşlarla oynar ve taşlar su karelerinde durur.",
+          text: "Bu rehber, dünyada en çok oynanan çapraz hareketli damayı (Amerikan ya da İngiliz daması) anlatır; taşları düz giden Türk daması farklı bir oyundur. Satrançla aynı tahta kullanılır: 8 sıra ve 8 sütundan oluşan, koyu ve açık renkleri sırayla dizilmiş 64 kare. Yalnızca **32 koyu kare** kullanılır. Her oyuncunun kendi renginde 12 yassı, yuvarlak taşı vardır, yani toplam **24 taş** bulunur. ABD'deki setler çoğu zaman kırmızı ve siyahtır; GameLake'te sen turkuaz taşlarla, kaplumbağa Hops ise fildişi taşlarla oynar ve taşlar koyu mor karelerde durur.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Oyunun başında bir dama tahtası. On iki ahşap taş üstteki üç sıranın koyu karelerini, on iki yeşil taş alttaki üç sıranın koyu karelerini dolduruyor. Ortadaki iki sıra boş ve sol alt köşedeki kare koyu.",
+          alt: "Oyunun başında bir dama tahtası. On iki fildişi taş üstteki üç sıranın koyu karelerini, on iki turkuaz taş alttaki üç sıranın koyu karelerini dolduruyor. Ortadaki iki sıra boş ve sol alt köşedeki kare koyu.",
           caption:
             "Başlangıç dizilişi: koyu karelerde 12'şer taş, ortada iki boş sıra ve her oyuncunun sol alt köşesinde koyu bir kare.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Resmi Amerikan kurallarına göre **koyu renkli taşlarla oynayan oyuncu önce başlar**. Gündelik oyunlarda pek çok aile bir renk seçer ya da yazı tura atar, sonra sırayla oynar. GameLake'te her zaman yeşil başlar ve bir arkadaşına karşı istediğin kadar rövanş yapabilirsin.",
+          text: "Resmi Amerikan kurallarına göre **koyu renkli taşlarla oynayan oyuncu önce başlar**. Gündelik oyunlarda pek çok aile bir renk seçer ya da yazı tura atar, sonra sırayla oynar. GameLake'te her zaman turkuaz başlar ve bir arkadaşına karşı istediğin kadar rövanş yapabilirsin.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Yeşil bir taş ve önündeki iki çapraz koyu karede iki açık yeşil nokta.",
+              alt: "Turkuaz bir taş ve önündeki iki çapraz koyu karede iki açık yeşil nokta.",
               caption:
                 "Bir taşın en fazla iki hamlesi vardır: sola ya da sağa, çapraz olarak bir kare ileri.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Yeşil bir taş, hemen önündeki ahşap taşın üzerinden çapraz atlayıp arkasındaki boş kareye iniyor. Ahşap taş turuncu halkayla işaretli.",
+              alt: "Turkuaz bir taş, hemen önündeki fildişi taşın üzerinden çapraz atlayıp arkasındaki boş kareye iniyor. Fildişi taş turuncu halkayla işaretli.",
               caption:
                 "Taş almak: rakip taşın üzerinden hemen arkasındaki boş kareye atla. Üzerinden atlanan taş tahtadan çıkarılır.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Karşı uca bir sıra uzaklıktaki yeşil bir taş çapraz giderek en üst sıraya çıkıyor.",
+              alt: "Karşı uca bir sıra uzaklıktaki turkuaz bir taş çapraz giderek en üst sıraya çıkıyor.",
               caption: "Karşı sıraya ulaş, taşın dama olsun.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Tahtanın ortasında yeşil bir dama ve çevresindeki dört çapraz karede açık yeşil noktalar.",
+              alt: "Tahtanın ortasında turkuaz bir dama ve çevresindeki dört çapraz karede açık yeşil noktalar.",
               caption:
                 "Dama dört çapraz yönün herhangi birine bir kare gider.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "Ahşabın sağ üstte tek bir taşı kalmış. Önündeki iki karede yeşil taşlar var ve atlayacağı kare de dolu, bu yüzden hareket edemiyor.",
+          alt: "Fildişinin sağ üstte tek bir taşı kalmış. Önündeki iki karede turkuaz taşlar var ve atlayacağı kare de dolu, bu yüzden hareket edemiyor.",
           caption:
-            "Sıra ahşapta, ama son taşı kapanmış: önündeki iki kare dolu ve atlayamıyor da. Yeşil kazanır.",
+            "Sıra fildişinde, ama son taşı kapanmış: önündeki iki kare dolu ve atlayamıyor da. Turkuaz kazanır.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Damada hangi renk önce başlar?",
-      "Resmi kurallara göre koyu renkli taşlar (genellikle siyah) önce oynar. Gündelik oyunlarda çoğu zaman anlaşılır ya da yazı tura atılır. GameLake'te yeşil başlar.",
+      "Resmi kurallara göre koyu renkli taşlar (genellikle siyah) önce oynar. Gündelik oyunlarda çoğu zaman anlaşılır ya da yazı tura atılır. GameLake'te turkuaz başlar.",
     ],
     [
       "Dama taşları geri gidebilir mi?",

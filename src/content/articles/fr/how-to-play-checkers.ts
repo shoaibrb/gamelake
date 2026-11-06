@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Cette version du jeu de dames (les dames anglaises, appelées checkers aux États-Unis) utilise le même plateau que les échecs : 64 cases sur 8 rangées de 8, foncées et claires en alternance. Attention, en France et en Belgique on joue surtout aux dames internationales sur 10×10 ; ici, c'est le jeu sur 8×8. Seules les **32 cases foncées** servent. Chaque joueur a 12 pions plats et ronds de sa couleur, soit **24 pions** en tout. Les jeux sont souvent rouges et noirs, ou blancs et noirs ; sur GameLake, vous jouez les nénuphars verts et Hops la tortue les disques en bois foncé, et les pièces se posent sur les cases d'eau.",
+          text: "Cette version du jeu de dames (les dames anglaises, appelées checkers aux États-Unis) utilise le même plateau que les échecs : 64 cases sur 8 rangées de 8, foncées et claires en alternance. Attention, en France et en Belgique on joue surtout aux dames internationales sur 10×10 ; ici, c'est le jeu sur 8×8. Seules les **32 cases foncées** servent. Chaque joueur a 12 pions plats et ronds de sa couleur, soit **24 pions** en tout. Les jeux sont souvent rouges et noirs, ou blancs et noirs ; sur GameLake, vous jouez les pions turquoise et Hops la tortue les pions ivoire, et les pièces se posent sur les cases foncées couleur prune.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Un damier en début de partie. Douze pions en bois occupent les cases foncées des trois rangées du haut et douze pions verts celles des trois rangées du bas. Les deux rangées du milieu sont vides, et la case du coin en bas à gauche est foncée.",
+          alt: "Un damier en début de partie. Douze pions ivoire occupent les cases foncées des trois rangées du haut et douze pions turquoise celles des trois rangées du bas. Les deux rangées du milieu sont vides, et la case du coin en bas à gauche est foncée.",
           caption:
             "La position de départ : 12 pions chacun sur les cases foncées, deux rangées vides au milieu et une case foncée dans le coin en bas à gauche de chaque joueur.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Selon les règles officielles américaines, c'est le joueur qui a **les pions les plus foncés qui commence**. Entre amis, beaucoup de familles choisissent simplement une couleur ou tirent à pile ou face, puis alternent. Sur GameLake, les verts commencent toujours, et contre un ami vous pouvez enchaîner autant de revanches que vous voulez.",
+          text: "Selon les règles officielles américaines, c'est le joueur qui a **les pions les plus foncés qui commence**. Entre amis, beaucoup de familles choisissent simplement une couleur ou tirent à pile ou face, puis alternent. Sur GameLake, les turquoise commencent toujours, et contre un ami vous pouvez enchaîner autant de revanches que vous voulez.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Un pion vert avec deux points vert clair sur les deux cases foncées en diagonale devant lui.",
+              alt: "Un pion turquoise avec deux points vert clair sur les deux cases foncées en diagonale devant lui.",
               caption:
                 "Un pion a au plus deux coups : une case en diagonale vers l'avant, à gauche ou à droite.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Un pion vert saute en diagonale par-dessus un pion en bois juste devant lui et se pose sur la case vide derrière. Le pion en bois est entouré en orange.",
+              alt: "Un pion turquoise saute en diagonale par-dessus un pion ivoire juste devant lui et se pose sur la case vide derrière. Le pion ivoire est entouré en orange.",
               caption:
                 "Une prise : sautez par-dessus la pièce adverse jusqu'à la case vide juste derrière. La pièce sautée est retirée.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Un pion vert à une rangée du bout avance en diagonale sur la rangée du haut.",
+              alt: "Un pion turquoise à une rangée du bout avance en diagonale sur la rangée du haut.",
               caption: "Atteignez la dernière rangée et votre pion va à dame.",
             },
             {
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "Le bois n'a plus qu'un pion, en haut à droite. Les deux cases devant lui sont occupées par des pions verts, et la case où il atterrirait en sautant est prise aussi : il ne peut pas bouger.",
+          alt: "L'ivoire n'a plus qu'un pion, en haut à droite. Les deux cases devant lui sont occupées par des pions turquoise, et la case où il atterrirait en sautant est prise aussi : il ne peut pas bouger.",
           caption:
-            "Au bois de jouer, mais son dernier pion est bloqué : les deux cases devant lui sont prises et il ne peut pas sauter non plus. Les verts gagnent.",
+            "À l'ivoire de jouer, mais son dernier pion est bloqué : les deux cases devant lui sont prises et il ne peut pas sauter non plus. Les turquoise gagnent.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quelle couleur commence aux dames ?",
-      "Selon les règles officielles de cette version, les pions les plus foncés (souvent les noirs) commencent. Entre amis, on se met souvent d'accord ou on tire à pile ou face. Sur GameLake, les verts commencent.",
+      "Selon les règles officielles de cette version, les pions les plus foncés (souvent les noirs) commencent. Entre amis, on se met souvent d'accord ou on tire à pile ou face. Sur GameLake, les turquoise commencent.",
     ],
     [
       "Les pions peuvent-ils reculer aux dames ?",

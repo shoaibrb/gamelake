@@ -55,8 +55,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Your store", foe: "Hops' store" },
     checkers: {
-      top: "Wood (Hops) moves down the board",
-      bottom: "Green (you) moves up and goes first",
+      top: "Ivory (Hops) moves down the board",
+      bottom: "Teal (you) moves up and goes first",
     },
     jigsaw: {
       corner: "Corner",
@@ -102,8 +102,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Tu almacén", foe: "Almacén de Hops" },
     checkers: {
-      top: "Madera (Hops) baja por el tablero",
-      bottom: "Verde (tú) sube y sale primero",
+      top: "Marfil (Hops) baja por el tablero",
+      bottom: "Turquesa (tú) sube y sale primero",
     },
     jigsaw: {
       corner: "Esquina",
@@ -149,8 +149,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Seu depósito", foe: "Depósito do Hops" },
     checkers: {
-      top: "Madeira (Hops) desce o tabuleiro",
-      bottom: "Verde (você) sobe e começa",
+      top: "Marfim (Hops) desce o tabuleiro",
+      bottom: "Turquesa (você) sobe e começa",
     },
     jigsaw: {
       corner: "Canto",
@@ -196,8 +196,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Senin hazinen", foe: "Hops'un hazinesi" },
     checkers: {
-      top: "Ahşap (Hops) aşağı doğru ilerler",
-      bottom: "Yeşil (sen) yukarı çıkar, önce oynar",
+      top: "Fildişi (Hops) aşağı doğru ilerler",
+      bottom: "Turkuaz (sen) yukarı çıkar, önce oynar",
     },
     jigsaw: {
       corner: "Köşe",
@@ -243,8 +243,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Votre grenier", foe: "Grenier de Hops" },
     checkers: {
-      top: "Bois (Hops) descend le plateau",
-      bottom: "Vert (vous) monte et commence",
+      top: "Ivoire (Hops) descend le plateau",
+      bottom: "Turquoise (vous) monte et commence",
     },
     jigsaw: {
       corner: "Coin",
@@ -290,8 +290,8 @@ export const diagramStrings: Record<Locale, DiagramStrings> = {
     },
     mancala: { you: "Dein Speicher", foe: "Hops' Speicher" },
     checkers: {
-      top: "Holz (Hops) zieht nach unten",
-      bottom: "Grün (du) zieht nach oben und beginnt",
+      top: "Elfenbein (Hops) zieht nach unten",
+      bottom: "Türkis (du) zieht nach oben und beginnt",
     },
     jigsaw: {
       corner: "Ecke",

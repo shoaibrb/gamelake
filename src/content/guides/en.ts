@@ -598,7 +598,7 @@ const en: GuideSet = {
       intro:
         "Play checkers online for free against Hops the turtle at three levels, or against a friend on the same screen. Classic 8×8 American checkers (English draughts) with forced jumps, multi-jumps and kings, built for phones. You can also play checkers online with a friend: send a link and they join from any phone or computer.",
       howTo: [
-        "You play the green lily pads at the bottom and move first; Hops plays the dark wood discs. Pieces only ever stand on the water squares.",
+        "You play the teal checkers at the bottom and move first; Hops plays ivory. Pieces only ever stand on the dark plum squares.",
         "Tap a piece, then one of the glowing squares, or just drag it. A normal piece (a man) moves one square diagonally forward.",
         "Jump over an enemy piece diagonally onto the empty square behind it to capture it. If you can capture, you must, and you keep jumping while you can. Pieces that have to jump get a dashed orange ring.",
         "Reach the far row and your piece is crowned king. Kings move and jump diagonally forwards and backwards, one square at a time.",

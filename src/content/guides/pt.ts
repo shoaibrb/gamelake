@@ -598,7 +598,7 @@ const pt: GuideSet = {
       intro:
         "Jogue damas online grátis contra o Hops, em três níveis, ou contra um amigo na mesma tela. Aqui é o jogo de damas clássico 8×8 com regras inglesas (damas americanas): captura obrigatória, capturas em sequência e dama coroada. Você também pode jogar damas online com um amigo: mande um link e ele entra pelo celular ou computador.",
       howTo: [
-        "Você joga com as vitórias-régias verdes embaixo e começa; o Hops joga com os discos de madeira. As peças ficam só nas casas de água.",
+        "Você joga com as peças turquesa embaixo e começa; o Hops joga com as cor de marfim. As peças ficam só nas casas escuras cor de ameixa.",
         "Toque numa peça e depois numa casa brilhante, ou arraste. Uma pedra comum anda uma casa na diagonal para a frente.",
         "Pule na diagonal por cima de uma peça adversária até a casa vazia atrás dela para capturá-la. Se dá para capturar, é obrigatório, e você continua pulando enquanto puder. Peças que precisam capturar ganham um anel laranja tracejado.",
         "Chegou à última fila, a peça vira dama: ela anda e captura na diagonal para a frente e para trás, uma casa por vez.",

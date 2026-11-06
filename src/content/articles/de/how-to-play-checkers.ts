@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die grünen Seerosenblätter und Hops, die Schildkröte, die dunklen Holzscheiben, und die Steine stehen auf den Wasserfeldern.",
+          text: "Dame (auf Englisch checkers oder draughts) nutzt dasselbe Brett wie Schach: 64 Felder in 8 Reihen zu je 8, abwechselnd dunkel und hell. Gespielt wird nur auf den **32 dunklen Feldern**. Jeder Spieler hat 12 flache, runde Steine in seiner Farbe, zusammen also **24 Steine**. Klassische Sets sind oft schwarz und weiß oder rot und schwarz; auf GameLake spielst du die türkisen Steine und Hops, die Schildkröte, die elfenbeinfarbenen, und die Steine stehen auf den dunklen pflaumenfarbenen Feldern.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Ein Damebrett zu Beginn einer Partie. Zwölf Holzsteine stehen auf den dunklen Feldern der oberen drei Reihen und zwölf grüne Steine auf den dunklen Feldern der unteren drei Reihen. Die zwei mittleren Reihen sind leer, und das Eckfeld unten links ist dunkel.",
+          alt: "Ein Damebrett zu Beginn einer Partie. Zwölf Elfenbeinsteine stehen auf den dunklen Feldern der oberen drei Reihen und zwölf türkise Steine auf den dunklen Feldern der unteren drei Reihen. Die zwei mittleren Reihen sind leer, und das Eckfeld unten links ist dunkel.",
           caption:
             "Die Startaufstellung: je 12 Steine auf den dunklen Feldern, zwei leere Reihen in der Mitte und ein dunkles Feld in der linken unteren Ecke jedes Spielers.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nach den offiziellen amerikanischen Regeln **zieht der Spieler mit den dunkleren Steinen zuerst**. In lockeren Runden wählen viele Familien einfach eine Farbe oder werfen eine Münze und ziehen dann abwechselnd. Auf GameLake fängt immer Grün an, und gegen einen Freund kannst du so oft Revanche spielen, wie du willst.",
+          text: "Nach den offiziellen amerikanischen Regeln **zieht der Spieler mit den dunkleren Steinen zuerst**. In lockeren Runden wählen viele Familien einfach eine Farbe oder werfen eine Münze und ziehen dann abwechselnd. Auf GameLake fängt immer Türkis an, und gegen einen Freund kannst du so oft Revanche spielen, wie du willst.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Ein grüner Stein mit zwei grünen Punkten auf den beiden dunklen Feldern schräg vor ihm.",
+              alt: "Ein türkiser Stein mit zwei grünen Punkten auf den beiden dunklen Feldern schräg vor ihm.",
               caption:
                 "Ein Stein hat höchstens zwei Züge: ein Feld schräg nach vorn, links oder rechts.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Ein grüner Stein springt schräg über einen Holzstein direkt vor ihm und landet auf dem leeren Feld dahinter. Der Holzstein ist orange umkreist.",
+              alt: "Ein türkiser Stein springt schräg über einen Elfenbeinstein direkt vor ihm und landet auf dem leeren Feld dahinter. Der Elfenbeinstein ist orange umkreist.",
               caption:
                 "Schlagen: Spring über den gegnerischen Stein auf das leere Feld direkt dahinter. Der übersprungene Stein wird entfernt.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Ein grüner Stein eine Reihe vor der gegenüberliegenden Seite zieht schräg in die oberste Reihe.",
+              alt: "Ein türkiser Stein eine Reihe vor der gegenüberliegenden Seite zieht schräg in die oberste Reihe.",
               caption: "Erreich die letzte Reihe, und dein Stein wird zur Dame.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Eine grüne Dame in der Mitte des Bretts mit grünen Punkten auf allen vier schrägen Nachbarfeldern.",
+              alt: "Eine türkise Dame in der Mitte des Bretts mit grünen Punkten auf allen vier schrägen Nachbarfeldern.",
               caption:
                 "Eine Dame zieht ein Feld in jede der vier schrägen Richtungen.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "Holz hat oben rechts nur noch einen Stein. Beide Felder vor ihm sind mit grünen Steinen besetzt, und auch das Feld, auf das er springen müsste, ist belegt, er kann also nicht ziehen.",
+          alt: "Elfenbein hat oben rechts nur noch einen Stein. Beide Felder vor ihm sind mit türkisen Steinen besetzt, und auch das Feld, auf das er springen müsste, ist belegt, er kann also nicht ziehen.",
           caption:
-            "Holz ist am Zug, aber sein letzter Stein ist blockiert: Beide Felder davor sind besetzt, und springen kann er auch nicht. Grün gewinnt.",
+            "Elfenbein ist am Zug, aber sein letzter Stein ist blockiert: Beide Felder davor sind besetzt, und springen kann er auch nicht. Türkis gewinnt.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Welche Farbe fängt bei Dame an?",
-      "Nach den offiziellen Regeln ziehen die dunkleren Steine (meist Schwarz) zuerst. In lockeren Runden einigt man sich oft einfach oder wirft eine Münze. Auf GameLake fängt Grün an.",
+      "Nach den offiziellen Regeln ziehen die dunkleren Steine (meist Schwarz) zuerst. In lockeren Runden einigt man sich oft einfach oder wirft eine Münze. Auf GameLake fängt Türkis an.",
     ],
     [
       "Dürfen Steine bei Dame rückwärts ziehen?",

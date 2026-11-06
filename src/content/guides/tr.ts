@@ -598,7 +598,7 @@ const tr: GuideSet = {
       intro:
         "Hops adlı kaplumbağaya karşı üç seviyede ya da aynı ekranda bir arkadaşına karşı ücretsiz online dama oyna. Burada klasik 8×8 Amerikan daması (İngiliz daması) oynanır: taşlar çapraz gider, almak zorunludur, art arda alma ve dama çıkarma vardır. Damayı arkadaşınla online da oynayabilirsin: bir bağlantı gönder, telefondan ya da bilgisayardan katılsın.",
       howTo: [
-        "Sen alttaki yeşil nilüferlerle oynarsın ve ilk sen başlarsın; Hops ahşap taşlarla oynar. Taşlar yalnızca su karelerinde durur.",
+        "Sen alttaki turkuaz taşlarla oynarsın ve ilk sen başlarsın; Hops fildişi taşlarla oynar. Taşlar yalnızca koyu mor karelerde durur.",
         "Bir taşa, sonra parlayan bir kareye dokun ya da taşı sürükle. Normal bir taş çapraz olarak bir kare ileri gider.",
         "Rakip taşın üzerinden çapraz atlayıp arkasındaki boş kareye inerek onu alırsın. Alabiliyorsan almak zorundasın ve alabildiğin sürece atlamaya devam edersin. Almak zorunda olan taşlarda kesikli turuncu bir halka görünür.",
         "Son sıraya ulaşan taş dama olur. Dama ileri ve geri çapraz olarak birer kare gider ve alır.",

@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con los nenúfares verdes y Hops, la tortuga, con los discos de madera oscura, y las fichas se colocan en las casillas de agua.",
+          text: "Las damas usan el mismo tablero que el ajedrez: 64 casillas en 8 filas de 8, alternando oscuras y claras. Solo se usan las **32 casillas oscuras**. Cada jugador tiene 12 fichas planas y redondas de su color, así que hay **24 fichas** en total. Los juegos de toda la vida suelen ser de fichas blancas y negras (o rojas y negras); en GameLake tú juegas con las fichas turquesa y Hops, la tortuga, con las de color marfil, y las fichas se colocan en las casillas oscuras de color ciruela.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Un tablero de damas al principio de la partida. Doce fichas de madera ocupan las casillas oscuras de las tres filas de arriba y doce fichas verdes las casillas oscuras de las tres filas de abajo. Las dos filas centrales están vacías y la casilla de la esquina inferior izquierda es oscura.",
+          alt: "Un tablero de damas al principio de la partida. Doce fichas marfil ocupan las casillas oscuras de las tres filas de arriba y doce fichas turquesa las casillas oscuras de las tres filas de abajo. Las dos filas centrales están vacías y la casilla de la esquina inferior izquierda es oscura.",
           caption:
             "La posición inicial: 12 fichas cada uno en las casillas oscuras, dos filas vacías en el centro y una casilla oscura en la esquina inferior izquierda de cada jugador.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Según las reglas oficiales americanas, **empiezan las fichas más oscuras**. En las partidas informales, muchas familias simplemente eligen color o lo echan a cara o cruz y luego se turnan. En GameLake siempre empiezan las verdes, y contra un amigo puedes pedir la revancha todas las veces que quieras.",
+          text: "Según las reglas oficiales americanas, **empiezan las fichas más oscuras**. En las partidas informales, muchas familias simplemente eligen color o lo echan a cara o cruz y luego se turnan. En GameLake siempre empiezan las turquesas, y contra un amigo puedes pedir la revancha todas las veces que quieras.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Un peón verde con dos puntos verdes en las dos casillas oscuras que tiene delante en diagonal.",
+              alt: "Un peón turquesa con dos puntos verdes en las dos casillas oscuras que tiene delante en diagonal.",
               caption:
                 "Un peón tiene como mucho dos movimientos: una casilla en diagonal hacia delante, a la izquierda o a la derecha.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Un peón verde salta en diagonal por encima de una ficha de madera que tiene justo delante y cae en la casilla vacía de detrás. La ficha de madera está rodeada en naranja.",
+              alt: "Un peón turquesa salta en diagonal por encima de una ficha marfil que tiene justo delante y cae en la casilla vacía de detrás. La ficha marfil está rodeada en naranja.",
               caption:
                 "Una captura: salta por encima de la ficha rival hasta la casilla vacía justo detrás. La ficha saltada sale del tablero.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Un peón verde a una fila del otro extremo avanza en diagonal hasta la fila de arriba.",
+              alt: "Un peón turquesa a una fila del otro extremo avanza en diagonal hasta la fila de arriba.",
               caption: "Llega a la última fila y tu peón corona como dama.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Una dama verde en el centro del tablero con puntos verdes en las cuatro casillas diagonales que la rodean.",
+              alt: "Una dama turquesa en el centro del tablero con puntos verdes en las cuatro casillas diagonales que la rodean.",
               caption:
                 "La dama se mueve una casilla en cualquiera de las cuatro direcciones diagonales.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "A la madera le queda un peón arriba a la derecha. Las dos casillas que tiene delante están ocupadas por fichas verdes y la casilla a la que saltaría también, así que no puede moverse.",
+          alt: "Al marfil le queda un peón arriba a la derecha. Las dos casillas que tiene delante están ocupadas por fichas turquesa y la casilla a la que saltaría también, así que no puede moverse.",
           caption:
-            "Le toca a la madera, pero su último peón está bloqueado: las dos casillas de delante están ocupadas y tampoco puede saltar. Ganan las verdes.",
+            "Le toca al marfil, pero su último peón está bloqueado: las dos casillas de delante están ocupadas y tampoco puede saltar. Ganan las turquesas.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué color empieza en las damas?",
-      "Según las reglas oficiales, empiezan las fichas más oscuras (normalmente las negras). En las partidas informales se suele acordar o echar a cara o cruz. En GameLake empiezan las verdes.",
+      "Según las reglas oficiales, empiezan las fichas más oscuras (normalmente las negras). En las partidas informales se suele acordar o echar a cara o cruz. En GameLake empiezan las turquesas.",
     ],
     [
       "¿Las fichas de las damas pueden ir hacia atrás?",

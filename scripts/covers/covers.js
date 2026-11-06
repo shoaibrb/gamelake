@@ -3302,9 +3302,88 @@ function nonogramsB() {
   return nonogramsN(true);
 }
 
+/* ---------- Checkers: a low close view of a jump, teal against ivory on plum and blush (Nov 2026) ---------- */
+const CKP = {
+  red: { top: "#FF8A8A", mid: "#E03A45", edge: "#9E1E2B", ridge: "#B8252F", hi: 0.75 },
+  black: { top: "#5A6370", mid: "#262D36", edge: "#0B0F14", ridge: "#46505C", hi: 0.35 },
+  ivory: { top: "#FFFFFF", mid: "#F1E6CC", edge: "#B9A57E", ridge: "#D9C9A3", hi: 0.9 },
+  coal: { top: "#6A707A", mid: "#33383F", edge: "#14171B", ridge: "#4E555E", hi: 0.35 },
+};
+
+CKP.coral = { top: "#FFB0A2", mid: "#FF6F61", edge: "#C2463B", ridge: "#E0574A", hi: 0.8 };
+CKP.teal = { top: "#8FF0E4", mid: "#22B3A5", edge: "#127A70", ridge: "#1A968A", hi: 0.75 };
+CKP.gold = { top: "#FFE9A6", mid: "#F5B52E", edge: "#B57A0C", ridge: "#D9960F", hi: 0.85 };
+CKP.navy = { top: "#6C7FB8", mid: "#2D3E70", edge: "#141D3A", ridge: "#4A5C94", hi: 0.4 };
+const CKT = {
+  cherry: { bg: ["#33457E", "#121937"], glow: "#6F86E0", frame: "#1F2A4A", rim: "#3B4C85", dark: "#7E1E2C", light: "#F6E7CF", p1: CKP.red, p2: CKP.black },
+  sage: { bg: ["#F7E7D2", "#E9C9A6"], glow: "#FFFFFF", frame: "#3F5F4B", rim: "#6E9479", dark: "#5E8C6A", light: "#F7EEDC", p1: CKP.coral, p2: CKP.coal },
+  navy: { bg: ["#FFE2C4", "#F2A97E"], glow: "#FFF4E6", frame: "#1C2850", rim: "#3B4C85", dark: "#2D3E70", light: "#F3E3C3", p1: CKP.gold, p2: CKP.ivory },
+  plum: { bg: ["#3B2A5C", "#1B1230"], glow: "#B48CFF", frame: "#2A1C45", rim: "#6B4FA0", dark: "#5B3A78", light: "#F6E9F0", p1: CKP.teal, p2: CKP.ivory },
+};
+/** A stacked checker: the edge (thickness) below, the face with two grooves, a highlight; a gold crown for kings. */
+function ckToken(cx, cy, r, P, sq = 1, king = false) {
+  const ry = r * sq, d = r * 0.32;
+  const [gd, gu] = rg(P.top, P.mid, 36, 30, 80);
+  let o = gd + ssh(cx + r * 0.08, cy + d + ry * 0.55, r * 1.02, ry * 0.5, 0.45, Math.max(2, r * 0.12));
+  o += `<ellipse cx="${f(cx)}" cy="${f(cy + d)}" rx="${f(r)}" ry="${f(ry)}" fill="${P.edge}"/>`;
+  o += `<rect x="${f(cx - r)}" y="${f(cy)}" width="${f(r * 2)}" height="${f(d)}" fill="${P.edge}"/>`;
+  // ridges around the edge
+  for (let k = 1; k < 3; k++) o += `<ellipse cx="${f(cx)}" cy="${f(cy + (d * k) / 3)}" rx="${f(r)}" ry="${f(ry)}" fill="none" stroke="${P.ridge}" stroke-width="${f(r * 0.05)}" opacity=".7"/>`;
+  o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(ry)}" fill="${gu}"/>`;
+  o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r * 0.72)}" ry="${f(ry * 0.72)}" fill="none" stroke="${P.ridge}" stroke-width="${f(r * 0.07)}"/>`;
+  o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r * 0.48)}" ry="${f(ry * 0.48)}" fill="none" stroke="${P.ridge}" stroke-width="${f(r * 0.05)}" opacity=".7"/>`;
+  o += `<path d="M${f(cx - r * 0.7)} ${f(cy - ry * 0.35)} A${f(r * 0.78)} ${f(ry * 0.78)} 0 0 1 ${f(cx - r * 0.15)} ${f(cy - ry * 0.78)}" stroke="#fff" stroke-width="${f(r * 0.1)}" stroke-linecap="round" fill="none" opacity="${P.hi}"/>`;
+  if (king) {
+    const s = r * 0.62, x = cx - s / 2, y = cy - ry * 0.12 - s * 0.62;
+    o += `<path d="M${f(x)} ${f(y + s * 0.62)} L${f(x - s * 0.04)} ${f(y + s * 0.12)} L${f(x + s * 0.28)} ${f(y + s * 0.38)} L${f(x + s / 2)} ${f(y)} L${f(x + s * 0.72)} ${f(y + s * 0.38)} L${f(x + s * 1.04)} ${f(y + s * 0.12)} L${f(x + s)} ${f(y + s * 0.62)}Z" fill="#FFC93C" stroke="#B8860B" stroke-width="${f(r * 0.05)}" stroke-linejoin="round"/>`;
+    o += `<rect x="${f(x)}" y="${f(y + s * 0.58)}" width="${f(s)}" height="${f(s * 0.16)}" rx="${f(s * 0.05)}" fill="#E8A400"/>`;
+    for (const t of [0, 0.5, 1]) o += `<circle cx="${f(x + s * t + (t === 0 ? -s * 0.04 : t === 1 ? s * 0.04 : 0))}" cy="${f(t === 0.5 ? y : y + s * 0.12)}" r="${f(s * 0.07)}" fill="#FFF2B0"/>`;
+  }
+  return o;
+}
+
+/** Perspective board helper: returns quad corners for cell (i,j) and a cell-centre function. */
+function ckPersp(hy, spanTop, spanBot, depth) {
+  const P = (u, v) => { const k = Math.pow(v, 1.5); const y = hy + k * depth; const half = spanTop + k * (spanBot - spanTop); return [200 - half + u * half * 2, y, 0.55 + k * 0.85]; };
+  return P;
+}
+
+function ckCoverA(T = CKT.cherry) {
+  let o = bgFill(T.bg[0], T.bg[1], { light: T.glow, lo: 0.35, lx: 50, ly: 10, vig: 0.25 });
+  o += glowAt(200, 80, 120, T.glow, 0.35, 30);
+  const P = ckPersp(96, 120, 300, 330);
+  // frame
+  const a = P(0, 0), b = P(1, 0), c = P(1, 1.08), d = P(0, 1.08);
+  o += `<path d="M${f(a[0] - 14)} ${f(a[1] - 10)} L${f(b[0] + 14)} ${f(b[1] - 10)} L${f(c[0] + 40)} ${f(c[1])} L${f(d[0] - 40)} ${f(d[1])}Z" fill="${T.frame}"/>`;
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) {
+    const p1 = P(i / 8, j / 8), p2 = P((i + 1) / 8, j / 8), p3 = P((i + 1) / 8, (j + 1) / 8), p4 = P(i / 8, (j + 1) / 8);
+    o += `<path d="M${f(p1[0])} ${f(p1[1])} L${f(p2[0])} ${f(p2[1])} L${f(p3[0])} ${f(p3[1])} L${f(p4[0])} ${f(p4[1])}Z" fill="${(i + j) % 2 ? T.dark : T.light}"/>`;
+  }
+  o += spot(210, 260, 260, 140, 0.16);
+  const C = (i, j) => { const a2 = P((i + 0.5) / 8, j / 8), b2 = P((i + 0.5) / 8, (j + 1) / 8); return [(a2[0] + b2[0]) / 2, (a2[1] + b2[1]) / 2 - 2, (a2[2] + b2[2]) / 2]; };
+  const put = (i, j, P2, king = false) => { const [x, y, k] = C(i, j); return ckToken(x, y, 21 * k, P2, 0.58, king); };
+  // far pieces (black), then nearer ones
+  const far = [[1, 0], [3, 0], [5, 0], [7, 0], [0, 1], [4, 1], [6, 1], [1, 2], [5, 2]];
+  for (const [i, j] of far) o += put(i, j, T.p2);
+  o += put(6, 3, T.p1, true);
+  o += put(3, 4, T.p2);
+  for (const [i, j] of [[0, 5], [6, 5], [1, 6], [5, 6], [7, 6], [0, 7], [4, 7]]) o += put(i, j, T.p1);
+  // the jump: red from (2,5) over black (3,4) to (4,3), drawn lifted mid-air
+  const [sx, sy] = C(2, 5), [ex, ey, ek] = C(4, 3);
+  o += `<path d="M${f(sx)} ${f(sy - 8)} Q${f((sx + ex) / 2)} ${f((sy + ey) / 2 - 130)} ${f(ex)} ${f(ey - 10)}" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none" opacity=".85"/>`;
+  o += `<ellipse cx="${f(ex)}" cy="${f(ey + 2)}" rx="${f(22 * ek)}" ry="${f(12 * ek)}" fill="none" stroke="#FFD23F" stroke-width="3.5"/>`;
+  const mx = (sx + ex) / 2 + 4, my = (sy + ey) / 2 - 62;
+  o += ckToken(mx, my, 30 * ek, T.p1, 0.66);
+  o += sparkle(mx + 40, my - 30, 10) + sparkle(318, 40, 7, "#FFF6C8", 0.85) + sparkle(70, 60, 6, "#FFF6C8", 0.7);
+  return o;
+}
+function checkersN() {
+  return ckCoverA(CKT.plum);
+}
+
 const COVERS = {
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
-  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers,
+  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
   bubbleshooter: bubbleshooterN, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf,
@@ -3342,6 +3421,7 @@ const COVERS = {
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen
 void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
+void checkers;
 void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);

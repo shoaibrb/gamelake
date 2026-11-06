@@ -36,9 +36,9 @@ const article: Article = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "A green man near the bottom left jumps three wood pieces in a row: up and right twice, then up and left onto the top row, where it is crowned.",
+          alt: "A teal man near the bottom left jumps three ivory pieces in a row: up and right twice, then up and left onto the top row, where it is crowned.",
           caption:
-            "A triple jump. Green jumps three wood pieces in one move, changing direction for the last hop, and lands on the far row to be crowned.",
+            "A triple jump. Teal jumps three ivory pieces in one move, changing direction for the last hop, and lands on the far row to be crowned.",
         },
         {
           type: "h3",
@@ -86,9 +86,9 @@ const article: Article = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Two green men each have a wood piece diagonally in front of them with an empty square behind, so both can jump. A third green man behind them has a normal move marked with a cross because it is not allowed.",
+          alt: "Two teal men each have a ivory piece diagonally in front of them with an empty square behind, so both can jump. A third teal man behind them has a normal move marked with a cross because it is not allowed.",
           caption:
-            "Green can capture with either ringed piece and chooses which. A normal move, like the crossed one, isn't allowed while a jump is available.",
+            "Teal can capture with either ringed piece and chooses which. A normal move, like the crossed one, isn't allowed while a jump is available.",
         },
         {
           type: "h3",
@@ -131,7 +131,7 @@ const article: Article = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "A green man with a wood piece diagonally behind it. The man can move to the two squares in front, but the backward jump square is crossed out.",
+              alt: "A teal man with a ivory piece diagonally behind it. The man can move to the two squares in front, but the backward jump square is crossed out.",
               caption:
                 "A man can't capture backwards: only the two forward moves are allowed.",
             },
@@ -151,7 +151,7 @@ const article: Article = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "The same position with a green king instead of a man. The king jumps backwards over the wood piece and captures it.",
+              alt: "The same position with a teal king instead of a man. The king jumps backwards over the ivory piece and captures it.",
               caption:
                 "A king can: same position, but now the jump backwards is a capture (and compulsory).",
             },

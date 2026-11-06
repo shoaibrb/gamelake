@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Uma pedra verde perto do canto inferior esquerdo pula três peças de madeira seguidas: duas vezes para cima e para a direita, depois para cima e para a esquerda até a fileira de cima, onde é coroada.",
+          alt: "Uma pedra turquesa perto do canto inferior esquerdo pula três peças marfim seguidas: duas vezes para cima e para a direita, depois para cima e para a esquerda até a fileira de cima, onde é coroada.",
           caption:
-            "Uma captura tripla. O verde pula três peças de madeira num só lance, muda de direção no último pulo e chega à última fileira para ser coroado.",
+            "Uma captura tripla. O turquesa pula três peças marfim num só lance, muda de direção no último pulo e chega à última fileira para ser coroado.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Duas pedras verdes têm, cada uma, uma peça de madeira na diagonal à frente com uma casa vazia atrás, então as duas podem capturar. Uma terceira pedra verde, atrás delas, tem um lance normal marcado com um X porque ele não é permitido.",
+          alt: "Duas pedras turquesa têm, cada uma, uma peça marfim na diagonal à frente com uma casa vazia atrás, então as duas podem capturar. Uma terceira pedra turquesa, atrás delas, tem um lance normal marcado com um X porque ele não é permitido.",
           caption:
-            "O verde pode capturar com qualquer uma das peças marcadas e escolhe qual. Um lance normal, como o do X, não é permitido enquanto houver uma captura.",
+            "O turquesa pode capturar com qualquer uma das peças marcadas e escolhe qual. Um lance normal, como o do X, não é permitido enquanto houver uma captura.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Uma pedra verde com uma peça de madeira na diagonal atrás dela. A pedra pode ir para as duas casas da frente, mas a casa da captura para trás está marcada com um X.",
+              alt: "Uma pedra turquesa com uma peça marfim na diagonal atrás dela. A pedra pode ir para as duas casas da frente, mas a casa da captura para trás está marcada com um X.",
               caption:
                 "A pedra não captura para trás: só os dois lances para a frente são permitidos.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "A mesma posição com uma dama verde no lugar da pedra. A dama pula para trás por cima da peça de madeira e a captura.",
+              alt: "A mesma posição com uma dama turquesa no lugar da pedra. A dama pula para trás por cima da peça marfim e a captura.",
               caption:
                 "A dama pode: mesma posição, mas agora o pulo para trás é uma captura (e é obrigatório).",
             },

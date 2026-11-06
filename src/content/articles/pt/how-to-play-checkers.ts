@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as vitórias-régias verdes e o Hops com os discos de madeira escura, e as peças ficam nas casas de água.",
+          text: "O jogo de damas usa o mesmo tabuleiro do xadrez: 64 casas em 8 fileiras de 8, alternando escuras e claras. Só as **32 casas escuras** são usadas. Cada jogador tem 12 peças redondas e achatadas da sua cor, então são **24 peças** no total. Os jogos de tabuleiro costumam ter peças brancas e pretas (ou vermelhas e pretas); no GameLake você joga com as peças turquesa e o Hops com as cor de marfim, e as peças ficam nas casas escuras cor de ameixa.",
         },
         {
           type: "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
             ],
             sides: true,
           },
-          alt: "Um tabuleiro de damas no início da partida. Doze peças de madeira ocupam as casas escuras das três fileiras de cima e doze peças verdes ocupam as casas escuras das três fileiras de baixo. As duas fileiras do meio estão vazias, e a casa do canto inferior esquerdo é escura.",
+          alt: "Um tabuleiro de damas no início da partida. Doze peças marfim ocupam as casas escuras das três fileiras de cima e doze peças turquesa ocupam as casas escuras das três fileiras de baixo. As duas fileiras do meio estão vazias, e a casa do canto inferior esquerdo é escura.",
           caption:
             "A posição inicial: 12 peças de cada lado nas casas escuras, duas fileiras vazias no meio e uma casa escura no canto inferior esquerdo de cada jogador.",
         },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nas regras oficiais americanas, quem joga com as **peças mais escuras começa**. Nas partidas em família, muita gente simplesmente escolhe uma cor ou tira no cara ou coroa e depois vai alternando. No GameLake, o verde sempre começa, e contra um amigo você pode pedir revanche quantas vezes quiser.",
+          text: "Nas regras oficiais americanas, quem joga com as **peças mais escuras começa**. Nas partidas em família, muita gente simplesmente escolhe uma cor ou tira no cara ou coroa e depois vai alternando. No GameLake, o turquesa sempre começa, e contra um amigo você pode pedir revanche quantas vezes quiser.",
         },
       ],
     },
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
                 highlight: ["5,2"],
                 dots: ["4,1", "4,3"],
               },
-              alt: "Uma pedra verde com dois pontos verde-limão nas duas casas escuras na diagonal à frente dela.",
+              alt: "Uma pedra turquesa com dois pontos verde-limão nas duas casas escuras na diagonal à frente dela.",
               caption:
                 "Uma pedra tem no máximo dois lances: uma casa na diagonal para a frente, à esquerda ou à direita.",
             },
@@ -118,7 +118,7 @@ const article: TranslatedArticle = {
                 paths: [["5,2", "3,4"]],
                 captures: ["4,3"],
               },
-              alt: "Uma pedra verde pula na diagonal por cima de uma peça de madeira que está logo à frente dela e para na casa vazia depois. A peça de madeira está circulada em laranja.",
+              alt: "Uma pedra turquesa pula na diagonal por cima de uma peça marfim que está logo à frente dela e para na casa vazia depois. A peça marfim está circulada em laranja.",
               caption:
                 "Uma captura: pule por cima da peça adversária até a casa vazia logo atrás dela. A peça pulada sai do tabuleiro.",
             },
@@ -176,7 +176,7 @@ const article: TranslatedArticle = {
                 ],
                 paths: [["1,2", "0,1"]],
               },
-              alt: "Uma pedra verde a uma fileira do outro lado anda na diagonal até a fileira de cima.",
+              alt: "Uma pedra turquesa a uma fileira do outro lado anda na diagonal até a fileira de cima.",
               caption: "Chegou à última fileira, a sua pedra é coroada dama.",
             },
             {
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
                 ],
                 dots: ["3,2", "3,4", "5,2", "5,4"],
               },
-              alt: "Uma dama verde no meio do tabuleiro, com pontos verde-limão nas quatro casas diagonais em volta dela.",
+              alt: "Uma dama turquesa no meio do tabuleiro, com pontos verde-limão nas quatro casas diagonais em volta dela.",
               caption:
                 "A dama anda uma casa em qualquer uma das quatro diagonais.",
             },
@@ -225,9 +225,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["1,6"],
           },
-          alt: "A madeira tem só uma pedra, perto do canto superior direito. As duas casas à frente dela têm peças verdes, e a casa para onde ela pularia também está ocupada, então ela não pode se mexer.",
+          alt: "O marfim tem só uma pedra, perto do canto superior direito. As duas casas à frente dela têm peças turquesa, e a casa para onde ela pularia também está ocupada, então ela não pode se mexer.",
           caption:
-            "Vez da madeira, mas a última pedra está bloqueada: as duas casas da frente estão ocupadas e ela também não pode capturar. O verde vence.",
+            "Vez do marfim, mas a última pedra está bloqueada: as duas casas da frente estão ocupadas e ela também não pode capturar. O turquesa vence.",
         },
         {
           type: "p",
@@ -267,7 +267,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qual cor começa no jogo de damas?",
-      "Nas regras oficiais, as peças mais escuras (normalmente as pretas) começam. Nas partidas informais, muita gente simplesmente combina ou tira no cara ou coroa. No GameLake, o verde começa.",
+      "Nas regras oficiais, as peças mais escuras (normalmente as pretas) começam. Nas partidas informais, muita gente simplesmente combina ou tira no cara ou coroa. No GameLake, o turquesa começa.",
     ],
     [
       "As peças de damas podem andar para trás?",

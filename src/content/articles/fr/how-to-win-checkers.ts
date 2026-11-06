@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
                 paths: [["3,2", "5,4"]],
                 captures: ["4,3"],
               },
-              alt: "Un pion vert avec une case vide derrière lui. Un pion en bois saute par-dessus en diagonale et le prend.",
+              alt: "Un pion turquoise avec une case vide derrière lui. Un pion ivoire saute par-dessus en diagonale et le prend.",
               caption:
-                "En prise : la case derrière le pion vert est vide, le bois peut donc le sauter.",
+                "En prise : la case derrière le pion turquoise est vide, l'ivoire peut donc le sauter.",
             },
             {
               diagram: {
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
                 ],
                 highlight: ["5,4"],
               },
-              alt: "Le même pion vert, avec cette fois un second pion vert sur la case en diagonale derrière lui : le pion en bois n'a nulle part où atterrir.",
+              alt: "Le même pion turquoise, avec cette fois un second pion turquoise sur la case en diagonale derrière lui : le pion ivoire n'a nulle part où atterrir.",
               caption:
                 "Couvert : un second pion occupe la case d'arrivée, la prise est impossible.",
             },
@@ -118,9 +118,9 @@ const article: TranslatedArticle = {
                 paths: [["5,4", "4,3"]],
                 highlight: ["5,4"],
               },
-              alt: "Le vert avance un pion dans le trou entre deux pions en bois, où l'un d'eux sera obligé de le prendre.",
+              alt: "Le turquoise avance un pion dans le trou entre deux pions ivoire, où l'un d'eux sera obligé de le prendre.",
               caption:
-                "Étape 1 : le vert avance exprès. Le seul coup légal du bois est de le prendre.",
+                "Étape 1 : le turquoise avance exprès. Le seul coup légal de l'ivoire est de le prendre.",
             },
             {
               diagram: {
@@ -138,9 +138,9 @@ const article: TranslatedArticle = {
                 paths: [["6,5", "4,3", "2,5"]],
                 captures: ["5,4", "3,4"],
               },
-              alt: "Après la prise forcée du bois, sa pièce a atterri devant un pion vert. Le vert fait une prise double et enlève deux pions en bois.",
+              alt: "Après la prise forcée de l'ivoire, sa pièce a atterri devant un pion turquoise. Le turquoise fait une prise double et enlève deux pions ivoire.",
               caption:
-                "Étape 2 : le bois a dû atterrir juste devant le pion arrière du vert, qui prend deux pièces d'un coup. Un pion donné, deux pris.",
+                "Étape 2 : l'ivoire a dû atterrir juste devant le pion arrière du turquoise, qui prend deux pièces d'un coup. Un pion donné, deux pris.",
             },
           ],
         },
@@ -191,9 +191,9 @@ const article: TranslatedArticle = {
             ],
             highlight: ["7,6", "6,7", "0,1", "1,0"],
           },
-          alt: "Un damier avec deux dames vertes et une dame en bois. Les deux paires de cases des coins en bas à droite et en haut à gauche sont mises en évidence ; la dame en bois est dans la paire en bas à droite.",
+          alt: "Un damier avec deux dames vertes et une dame ivoire. Les deux paires de cases des coins en bas à droite et en haut à gauche sont mises en évidence ; la dame ivoire est dans la paire en bas à droite.",
           caption:
-            "Les deux coins doubles sont mis en évidence. La dame seule du bois s'est réfugiée dans l'un d'eux, où elle peut aller et venir entre deux cases.",
+            "Les deux coins doubles sont mis en évidence. La dame seule de l'ivoire s'est réfugiée dans l'un d'eux, où elle peut aller et venir entre deux cases.",
         },
       ],
     },

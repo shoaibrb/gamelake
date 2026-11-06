@@ -319,7 +319,7 @@ export function Checkers({ locale }: { locale: Locale }) {
               pt.x,
               pt.y,
               30,
-              side === 1 ? "#C8F53B" : "#FFB36B",
+              side === 1 ? "#8FF0E4" : "#FFF6E2",
             );
             sfx.pop(side === 1 ? 2 : 5);
             haptic(8);
@@ -387,7 +387,7 @@ export function Checkers({ locale }: { locale: Locale }) {
     );
   };
 
-  // Hops plays wood (the top side)
+  // Hops plays ivory (the top side)
   useEffect(() => {
     if (mode === "2p" || mode === "online" || state.turn !== -1 || over || busy) return;
     setThinking(true);
@@ -620,9 +620,9 @@ export function Checkers({ locale }: { locale: Locale }) {
         ? v.yourTurn
         : v.hopTurn;
   const lessonPath = lesson ? lesson.move.path : [];
-  // seat colours for the bar: whoever has green this round shows green
-  const seat0Green = !rv || (rv.you === 0) === (mySide === 1);
-  const seatColors = seat0Green ? ["#6cc24a", "#8a5a30"] : ["#8a5a30", "#6cc24a"];
+  // seat colours for the bar: whoever has teal this round shows teal
+  const seat0Teal = !rv || (rv.you === 0) === (mySide === 1);
+  const seatColors = seat0Teal ? ["#22B3A5", "#F1E6CC"] : ["#F1E6CC", "#22B3A5"];
   const lastSquares = last ? [last.from, ...last.path] : [];
 
   return (
@@ -640,7 +640,7 @@ export function Checkers({ locale }: { locale: Locale }) {
         <>
           <span className={sh.turn}>
             <span
-              className={`${sh.turnDot} ${state.turn === 1 ? s.dotG : s.dotW}`}
+              className={`${sh.turnDot} ${state.turn === 1 ? s.dotT : s.dotI}`}
             />
             {turnLabel || "—"}
           </span>
@@ -703,7 +703,7 @@ export function Checkers({ locale }: { locale: Locale }) {
             return (
               <span
                 key={i}
-                className={`${s.sq} ${s.plank}`}
+                className={`${s.sq} ${s.light}`}
                 style={{ "--k": i % 3 } as CSSProperties}
               />
             );
@@ -711,7 +711,7 @@ export function Checkers({ locale }: { locale: Locale }) {
           const p = view.b[i];
           const cls = [
             s.sq,
-            s.water,
+            s.dark,
             sel === i ? s.sel : "",
             lastSquares.includes(i) ? s.last : "",
             lesson && lesson.move.from === i ? s.teachSrc : "",
@@ -777,104 +777,39 @@ export function Checkers({ locale }: { locale: Locale }) {
   );
 }
 
-/* ---------------- Pieces: green lily pads (you) and dark wood discs (Hops) ---------------- */
+/* ---------------- Pieces: ridged checkers, teal (you) and ivory (Hops), as on the cover ---------------- */
+
+const FACE = {
+  teal: { top: "#8FF0E4", mid: "#22B3A5", edge: "#127A70", ridge: "#1A968A", hi: 0.75 },
+  ivory: { top: "#FFFFFF", mid: "#F1E6CC", edge: "#B9A57E", ridge: "#D9C9A3", hi: 0.9 },
+};
 
 function Disc({ v, seed }: { v: number; seed: number }) {
   const king = isKing(v);
-  const green = v > 0;
-  const turn = (seed * 47) % 360;
+  const P = v > 0 ? FACE.teal : FACE.ivory;
+  const id = v > 0 ? "gl-ck-teal" : "gl-ck-ivory";
+  void seed;
   return (
     <svg viewBox="0 0 100 100" className={`${s.disc} ${king ? s.king : ""}`}>
       <defs>
-        <radialGradient id="gl-ck-pad" cx=".38" cy=".32" r=".75">
-          <stop offset="0" stopColor="#c6f27a" />
-          <stop offset=".55" stopColor="#6cc24a" />
-          <stop offset="1" stopColor="#2f8a3a" />
-        </radialGradient>
-        <radialGradient id="gl-ck-wood" cx=".38" cy=".32" r=".8">
-          <stop offset="0" stopColor="#a66a3a" />
-          <stop offset=".6" stopColor="#6e3f1d" />
-          <stop offset="1" stopColor="#45250f" />
+        <radialGradient id={id} cx=".36" cy=".3" r=".8">
+          <stop offset="0" stopColor={P.top} />
+          <stop offset="1" stopColor={P.mid} />
         </radialGradient>
         <linearGradient id="gl-ck-gold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe48a" />
           <stop offset="1" stopColor="#f0a020" />
         </linearGradient>
       </defs>
-      <ellipse cx="50" cy="58" rx="40" ry="38" fill="#06151e" opacity=".35" />
-      {green ? (
-        <g transform={`rotate(${turn} 50 50)`}>
-          <path
-            d="M50 54 L56.9 14.6 A40 40 0 1 1 43.1 14.6 Z"
-            fill="#256f2e"
-            transform="translate(0 4)"
-          />
-          <path
-            d="M50 50 L56.9 10.6 A40 40 0 1 1 43.1 10.6 Z"
-            fill="url(#gl-ck-pad)"
-            stroke="#1f5e27"
-            strokeWidth="2"
-            strokeLinejoin="round"
-          />
-          {[40, 100, 160, 220, 280, 330].map((a) => (
-            <path
-              key={a}
-              d={`M50 50 L${50 + 33 * Math.cos(((a - 90) * Math.PI) / 180)} ${50 + 33 * Math.sin(((a - 90) * Math.PI) / 180)}`}
-              stroke="#2f8a3a"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              opacity=".55"
-            />
-          ))}
-        </g>
-      ) : (
-        <g>
-          <circle cx="50" cy="54" r="40" fill="#2e180a" />
-          <circle
-            cx="50"
-            cy="50"
-            r="40"
-            fill="url(#gl-ck-wood)"
-            stroke="#2a1608"
-            strokeWidth="2"
-          />
-          <circle
-            cx="50"
-            cy="50"
-            r="30"
-            fill="none"
-            stroke="#3d210c"
-            strokeWidth="1.6"
-            opacity=".5"
-          />
-          <circle
-            cx="50"
-            cy="50"
-            r="20"
-            fill="none"
-            stroke="#3d210c"
-            strokeWidth="1.4"
-            opacity=".45"
-          />
-          <circle
-            cx="50"
-            cy="50"
-            r="10"
-            fill="none"
-            stroke="#3d210c"
-            strokeWidth="1.2"
-            opacity=".4"
-          />
-        </g>
-      )}
-      <path
-        d="M26 34 Q34 22 48 19"
-        stroke="#fff"
-        strokeOpacity={green ? 0.55 : 0.3}
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
+      <ellipse cx="52" cy="60" rx="41" ry="38" fill="#1b0f2e" opacity=".4" />
+      {/* the edge (thickness), with its ridges, then the face with two grooves */}
+      <circle cx="50" cy="57" r="40" fill={P.edge} />
+      <circle cx="50" cy="54.5" r="40" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
+      <circle cx="50" cy="52" r="40" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
+      <circle cx="50" cy="50" r="40" fill={`url(#${id})`} />
+      <circle cx="50" cy="50" r="29" fill="none" stroke={P.ridge} strokeWidth="2.8" />
+      <circle cx="50" cy="50" r="19" fill="none" stroke={P.ridge} strokeWidth="2" opacity=".7" />
+      <path d="M22 38 A31 31 0 0 1 44 20" stroke="#fff" strokeOpacity={P.hi} strokeWidth="4.5" fill="none" strokeLinecap="round" />
       {king && (
         <g>
           <path

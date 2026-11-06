@@ -37,9 +37,9 @@ const article: TranslatedArticle = {
             paths: [["6,1", "4,3", "2,5", "0,3"]],
             captures: ["5,2", "3,4", "1,4"],
           },
-          alt: "Un pion vert en bas à gauche saute trois pions en bois d'affilée : deux fois vers le haut à droite, puis vers le haut à gauche jusqu'à la rangée du haut, où il va à dame.",
+          alt: "Un pion turquoise en bas à gauche saute trois pions ivoire d'affilée : deux fois vers le haut à droite, puis vers le haut à gauche jusqu'à la rangée du haut, où il va à dame.",
           caption:
-            "Une rafle de trois pièces. Le vert saute trois pions en bois en un seul coup, change de direction pour le dernier saut et arrive sur la dernière rangée, où il va à dame.",
+            "Une rafle de trois pièces. Le turquoise saute trois pions ivoire en un seul coup, change de direction pour le dernier saut et arrive sur la dernière rangée, où il va à dame.",
         },
         {
           type: "h3",
@@ -87,9 +87,9 @@ const article: TranslatedArticle = {
             ],
             crosses: ["5,4"],
           },
-          alt: "Deux pions verts ont chacun un pion en bois en diagonale devant eux avec une case vide derrière : les deux peuvent prendre. Un troisième pion vert, derrière eux, a un coup normal barré d'une croix car il est interdit.",
+          alt: "Deux pions turquoise ont chacun un pion ivoire en diagonale devant eux avec une case vide derrière : les deux peuvent prendre. Un troisième pion turquoise, derrière eux, a un coup normal barré d'une croix car il est interdit.",
           caption:
-            "Le vert peut prendre avec l'une ou l'autre des pièces entourées, au choix. Un coup normal, comme celui qui est barré, est interdit tant qu'une prise est possible.",
+            "Le turquoise peut prendre avec l'une ou l'autre des pièces entourées, au choix. Un coup normal, comme celui qui est barré, est interdit tant qu'une prise est possible.",
         },
         {
           type: "h3",
@@ -132,7 +132,7 @@ const article: TranslatedArticle = {
                 dots: ["2,3", "2,5"],
                 crosses: ["5,2"],
               },
-              alt: "Un pion vert avec un pion en bois en diagonale derrière lui. Le pion peut aller sur les deux cases devant lui, mais la case du saut en arrière est barrée.",
+              alt: "Un pion turquoise avec un pion ivoire en diagonale derrière lui. Le pion peut aller sur les deux cases devant lui, mais la case du saut en arrière est barrée.",
               caption:
                 "Un pion ne peut pas prendre en arrière : seuls les deux coups vers l'avant sont permis.",
             },
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
                 paths: [["3,4", "5,2"]],
                 captures: ["4,3"],
               },
-              alt: "La même position avec une dame verte au lieu d'un pion. La dame saute en arrière par-dessus le pion en bois et le prend.",
+              alt: "La même position avec une dame verte au lieu d'un pion. La dame saute en arrière par-dessus le pion ivoire et le prend.",
               caption:
                 "Une dame, si : même position, mais cette fois le saut en arrière est une prise (et elle est obligatoire).",
             },
