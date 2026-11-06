@@ -139,7 +139,7 @@ export function Connect4({ locale }: { locale: Locale }) {
         setEnd({
           result: mode === "2p" && w ? "won" : result,
           title,
-          body: result === "won" ? v.winBody : result === "lost" ? v.loseBody : v.drawBody,
+          body: result === "won" ? (mode === "2p" ? undefined : v.winBody) : result === "lost" ? v.loseBody : v.drawBody,
           cells: [
             { label: v.wins, value: String(r.tally.w) },
             { label: v.losses, value: String(r.tally.l) },

@@ -340,7 +340,7 @@ export function Chess({ locale }: { locale: Locale }) {
         setEnd({
           result: mode === "2p" && o.result !== "draw" ? "won" : result,
           title,
-          body: `${reason}. ${result === "won" ? v.winBody : result === "lost" ? v.loseBody : v.drawBody}`,
+          body: `${reason}. ${result === "won" ? (mode === "2p" ? "" : v.winBody) : result === "lost" ? v.loseBody : v.drawBody}`.trim(),
           cells: [
             { label: v.wins, value: String(r.tally.w) },
             { label: v.losses, value: String(r.tally.l) },
