@@ -44,7 +44,7 @@ const de: LegalSet = {
   privacy: {
     title: "Datenschutzerklärung",
     description: "Was GameLake speichert, warum, und wie du es löschen kannst.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "Kurz gesagt",
@@ -90,13 +90,13 @@ const de: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake verwendet für Spieler keine Cookies. Das einzige Cookie, das wir setzen, ist ein Sicherheits-Cookie für Website-Administratoren. Falls wir in Zukunft Werbung einführen, bitten wir dich, wo das Gesetz es verlangt, um deine Einwilligung, bevor Werbe-Cookies verwendet werden, und aktualisieren vorher diese Datenschutzerklärung.",
+          "GameLake verwendet zum Spielen keine Cookies. Wir setzen ein Sicherheits-Cookie für Website-Administratoren. Nur mit deiner Einwilligung nutzen wir außerdem Google Analytics (von Google Ireland Limited und Google LLC), das die Cookies _ga und _ga_ mit einem Code setzt. Sie halten bis zu 2 Jahre und helfen uns zu sehen, welche Seiten und Spiele genutzt werden, mit anonymisierter IP-Adresse. Ein Banner fragt dich einmal; \"Ablehnen\" gilt genauso wie \"Akzeptieren\", vor deiner Zustimmung wird nichts von Google geladen, und du kannst deine Entscheidung jederzeit über \"Cookie-Einstellungen\" im Footer ändern (Ablehnen löscht die Cookies). Falls wir in Zukunft Werbung einführen, bitten wir dich, wo das Gesetz es verlangt, um deine Einwilligung und aktualisieren vorher diese Datenschutzerklärung.",
         ],
       },
       {
         heading: "Wer sonst noch Daten verarbeitet",
         body: [
-          "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Mit niemandem sonst teilen wir deine Daten.",
+          "Die Website wird von Cloudflare gehostet, das die Seiten ausliefert und die Datenbank speichert. Wie jeder Webhoster verarbeitet Cloudflare deine IP-Adresse, um die Website auszuliefern und vor Angriffen zu schützen. Wenn du Analyse-Cookies akzeptierst, erhält außerdem Google (Google Analytics) deine Seitenaufrufe und eine anonymisierte IP-Adresse und handelt als unser Auftragsverarbeiter; die Daten können mit den Standardgarantien von Google in Länder außerhalb deines Landes übermittelt werden. Darüber hinaus teilen wir deine Daten mit niemandem sonst.",
         ],
       },
       {

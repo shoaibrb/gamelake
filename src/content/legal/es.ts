@@ -44,7 +44,7 @@ const es: LegalSet = {
   privacy: {
     title: "Política de privacidad",
     description: "Qué guarda GameLake, por qué y cómo eliminarlo.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "En resumen",
@@ -90,13 +90,13 @@ const es: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake no usa cookies para los jugadores. La única cookie que establecemos es una cookie de seguridad para los administradores del sitio. Si en el futuro añadimos publicidad, te pediremos tu consentimiento cuando la ley lo exija antes de usar cualquier cookie publicitaria, y antes actualizaremos esta política.",
+          "GameLake no usa cookies para jugar. Establecemos una cookie de seguridad para los administradores del sitio. Solo con tu consentimiento usamos además Google Analytics (de Google Ireland Limited y Google LLC), que establece las cookies _ga y _ga_ seguida de un código. Duran hasta 2 años y nos ayudan a ver qué páginas y juegos se usan, con tu dirección IP anonimizada. Un aviso te pregunta una vez; \"Rechazar\" funciona igual que \"Aceptar\", nada de Google se carga antes de que aceptes y puedes cambiar de opinión cuando quieras en \"Ajustes de cookies\", al pie de la página (al rechazar se borran las cookies). Si en el futuro añadimos publicidad, te pediremos tu consentimiento cuando la ley lo exija y antes actualizaremos esta política.",
         ],
       },
       {
         heading: "Quién más trata los datos",
         body: [
-          "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. No compartimos tus datos con nadie más.",
+          "El sitio está alojado en Cloudflare, que entrega las páginas y almacena la base de datos. Como cualquier proveedor de alojamiento web, Cloudflare trata tu dirección IP para entregar el sitio y protegerlo de ataques. Si aceptas las cookies de analítica, Google (Google Analytics) también recibe tus visitas a páginas y una dirección IP anonimizada, y actúa como nuestro encargado del tratamiento; los datos pueden transferirse fuera de tu país con las garantías estándar de Google. Aparte de eso, no compartimos tus datos con nadie más.",
         ],
       },
       {

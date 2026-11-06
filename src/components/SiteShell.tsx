@@ -13,6 +13,7 @@ import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
 import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
+import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import { developersPath } from "@/lib/developerStrings";
 import { games, gamesSegment, type Category, type Game } from "@/lib/games";
@@ -176,6 +177,7 @@ export function SiteShell({
               <Link href={developersPath(locale)}>{t.footer.developers}</Link>
               <a href="mailto:hello@gamelake.com">{t.footer.contact}</a>
               <Link href={localePath(locale, "privacy/")}>{t.footer.privacy}</Link>
+              <CookieSettingsLink locale={locale} />
               <Link href={localePath(locale, "terms/")}>{t.footer.terms}</Link>
               <a href="https://escenders.com" rel="noopener">
                 {t.footer.operated}
@@ -185,6 +187,7 @@ export function SiteShell({
         </div>
       </footer>
       <AchievementToast locale={locale} />
+      <ConsentBanner locale={locale} />
       <TabBar locale={locale} />
     </>
   );

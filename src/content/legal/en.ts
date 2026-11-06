@@ -44,7 +44,7 @@ const en: LegalSet = {
   privacy: {
     title: "Privacy Policy",
     description: "What GameLake stores, why, and how to delete it.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "The short version",
@@ -90,13 +90,13 @@ const en: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake does not use cookies for players. The only cookie we set is a security cookie for site administrators. If we add advertising in the future, we will ask for your consent where the law requires it before any advertising cookies are used, and update this policy first.",
+          "GameLake does not use cookies for playing. We set one security cookie for site administrators. With your consent only, we also use Google Analytics (by Google Ireland Limited and Google LLC), which sets the cookies _ga and _ga_ followed by a code. They last up to 2 years and help us see which pages and games people use, with your IP address anonymised. A banner asks you once; \"Decline\" works as well as \"Accept\", nothing from Google loads before you accept, and you can change your mind at any time with \"Cookie settings\" in the footer (declining deletes the cookies). If we add advertising in the future, we will ask for your consent where the law requires it and update this policy first.",
         ],
       },
       {
         heading: "Who else processes data",
         body: [
-          "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. We don't share your data with anyone else.",
+          "The site is hosted by Cloudflare, which delivers the pages and stores the database. Like any web host, Cloudflare processes your IP address to deliver the site and protect it from attacks. If you accept analytics cookies, Google (Google Analytics) also receives your page views and an anonymised IP address, and acts as our processor; data may be transferred outside your country under Google's standard safeguards. Otherwise we don't share your data with anyone else.",
         ],
       },
       {

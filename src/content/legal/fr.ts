@@ -44,7 +44,7 @@ const fr: LegalSet = {
   privacy: {
     title: "Politique de confidentialité",
     description: "Ce que GameLake enregistre, pourquoi, et comment le supprimer.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "En bref",
@@ -90,13 +90,13 @@ const fr: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "GameLake n'utilise pas de cookies pour les joueurs. Le seul cookie que nous déposons est un cookie de sécurité destiné aux administrateurs du site. Si nous ajoutons de la publicité à l'avenir, nous vous demanderons votre consentement, lorsque la loi l'exige, avant d'utiliser tout cookie publicitaire, et nous mettrons d'abord à jour cette politique.",
+          "GameLake n'utilise pas de cookies pour jouer. Nous déposons un cookie de sécurité pour les administrateurs du site. Uniquement avec votre consentement, nous utilisons aussi Google Analytics (de Google Ireland Limited et Google LLC), qui dépose les cookies _ga et _ga_ suivi d'un code. Ils durent jusqu'à 2 ans et nous aident à voir quelles pages et quels jeux sont utilisés, avec votre adresse IP anonymisée. Un bandeau vous interroge une seule fois ; \"Refuser\" fonctionne aussi bien qu'\"Accepter\", rien de Google ne se charge avant votre accord et vous pouvez changer d'avis à tout moment avec \"Réglages des cookies\" en bas de page (refuser supprime les cookies). Si nous ajoutons de la publicité à l'avenir, nous vous demanderons votre consentement lorsque la loi l'exige et nous mettrons d'abord à jour cette politique.",
         ],
       },
       {
         heading: "Qui d'autre traite les données",
         body: [
-          "Le site est hébergé par Cloudflare, qui diffuse les pages et stocke la base de données. Comme tout hébergeur web, Cloudflare traite votre adresse IP pour diffuser le site et le protéger contre les attaques. Nous ne partageons vos données avec personne d'autre.",
+          "Le site est hébergé par Cloudflare, qui diffuse les pages et stocke la base de données. Comme tout hébergeur web, Cloudflare traite votre adresse IP pour diffuser le site et le protéger contre les attaques. Si vous acceptez les cookies de mesure d'audience, Google (Google Analytics) reçoit aussi vos pages vues et une adresse IP anonymisée, et agit comme notre sous-traitant ; les données peuvent être transférées hors de votre pays avec les garanties standard de Google. En dehors de cela, nous ne partageons vos données avec personne d'autre.",
         ],
       },
       {

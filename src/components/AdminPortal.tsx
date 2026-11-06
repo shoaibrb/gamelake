@@ -6,6 +6,7 @@ import { ApiError, api, getAccount } from "@/lib/account";
 import { hatEmoji } from "@/lib/accountStrings";
 import { games } from "@/lib/games";
 import { ACCENT_BASE, ACCENT_MIN, LOOK_LINE_MAX, cleanHex, cleanLook, contrast, onAccentFor, type SponsorLook } from "@/lib/sponsorLook";
+import { setIgnored } from "@/lib/consent";
 import s from "./admin.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
 
@@ -137,6 +138,8 @@ export function AdminPortal() {
     api<{ role: string; perms: string[] }>("admin/me")
       .then((r) => {
         setMe({ role: r.role, perms: r.perms ?? [] });
+        // owners and staff are never counted in analytics from this browser
+        setIgnored(true);
         const allowed = (t: Tab) => (r.perms ?? []).includes(TAB_PERM[t]);
         const fromHash = location.hash.slice(1);
         const first = isTab(fromHash) && allowed(fromHash) ? fromHash : TAB_ORDER.find(allowed);

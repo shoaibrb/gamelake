@@ -1,0 +1,74 @@
+.banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  background: #11303f;
+  color: #eef6ee;
+  border: 1px solid #1e4456;
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.text {
+  margin: 0;
+  flex: 1;
+}
+.more {
+  color: #c8f53b;
+  text-decoration: underline;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+/* Accept and Decline are deliberately identical */
+.btn {
+  min-height: 44px;
+  min-width: 96px;
+  padding: 0 16px;
+  background: transparent;
+  color: #eef6ee;
+  border: 1.5px solid #9db7bf;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: #c8f53b;
+}
+.btn:focus-visible,
+.more:focus-visible,
+.settingsLink:focus-visible {
+  outline: 2px solid #c8f53b;
+  outline-offset: 2px;
+}
+.settingsLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .banner {
+    flex-direction: column;
+    align-items: stretch;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .buttons .btn {
+    flex: 1;
+  }
+}

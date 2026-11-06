@@ -44,7 +44,7 @@ const pt: LegalSet = {
   privacy: {
     title: "Política de Privacidade",
     description: "O que o GameLake armazena, por quê e como apagar.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "Resumindo",
@@ -90,13 +90,13 @@ const pt: LegalSet = {
       {
         heading: "Cookies",
         body: [
-          "O GameLake não usa cookies para jogadores. O único cookie que definimos é um cookie de segurança para os administradores do site. Se adicionarmos publicidade no futuro, pediremos o seu consentimento, quando a lei exigir, antes de usar qualquer cookie de publicidade, e atualizaremos esta política antes.",
+          "O GameLake não usa cookies para jogar. Definimos um cookie de segurança para os administradores do site. Apenas com o seu consentimento, usamos também o Google Analytics (da Google Ireland Limited e da Google LLC), que define os cookies _ga e _ga_ seguido de um código. Duram até 2 anos e ajudam-nos a ver que páginas e jogos são usados, com o seu endereço IP anonimizado. Um aviso pergunta uma só vez; \"Recusar\" funciona tão bem como \"Aceitar\", nada da Google é carregado antes de aceitar e pode mudar de ideias a qualquer momento em \"Definições de cookies\", no rodapé (ao recusar, os cookies são apagados). Se adicionarmos publicidade no futuro, pediremos o seu consentimento quando a lei exigir e atualizaremos esta política antes.",
         ],
       },
       {
         heading: "Quem mais trata os dados",
         body: [
-          "O site é hospedado pela Cloudflare, que entrega as páginas e armazena o banco de dados. Como qualquer serviço de hospedagem, a Cloudflare trata o seu endereço IP para entregar o site e protegê-lo contra ataques. Não compartilhamos seus dados com mais ninguém.",
+          "O site é hospedado pela Cloudflare, que entrega as páginas e armazena o banco de dados. Como qualquer serviço de hospedagem, a Cloudflare trata o seu endereço IP para entregar o site e protegê-lo contra ataques. Se aceitar os cookies de análise, a Google (Google Analytics) também recebe as suas visitas a páginas e um endereço IP anonimizado, e atua como nosso subcontratante; os dados podem ser transferidos para fora do seu país com as garantias padrão da Google. Fora isso, não compartilhamos seus dados com mais ninguém.",
         ],
       },
       {

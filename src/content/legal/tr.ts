@@ -44,7 +44,7 @@ const tr: LegalSet = {
   privacy: {
     title: "Gizlilik Politikası",
     description: "GameLake neleri, neden saklar ve bunları nasıl silebilirsiniz.",
-    updated: "2026-11-01",
+    updated: "2026-11-07",
     sections: [
       {
         heading: "Kısaca",
@@ -90,13 +90,13 @@ const tr: LegalSet = {
       {
         heading: "Çerezler",
         body: [
-          "GameLake oyuncular için çerez kullanmaz. Yerleştirdiğimiz tek çerez, site yöneticileri için bir güvenlik çerezidir. Gelecekte reklam eklersek, herhangi bir reklam çerezi kullanılmadan önce yasanın gerektirdiği durumlarda onayınızı isteyecek ve önce bu politikayı güncelleyeceğiz.",
+          "GameLake oynamak için çerez kullanmaz. Site yöneticileri için tek bir güvenlik çerezi yerleştiririz. Yalnızca onayınızla, ayrıca Google Analytics'i (Google Ireland Limited ve Google LLC) kullanırız; bu hizmet _ga ve _ga_ ile başlayıp bir kodla devam eden çerezleri yerleştirir. En fazla 2 yıl kalırlar ve IP adresiniz anonimleştirilerek hangi sayfaların ve oyunların kullanıldığını görmemize yardımcı olurlar. Bir bildirim size bir kez sorar; \"Reddet\", \"Kabul et\" kadar geçerlidir, kabul etmeden Google'dan hiçbir şey yüklenmez ve alt bilgideki \"Çerez ayarları\" ile istediğiniz zaman fikrinizi değiştirebilirsiniz (reddetmek çerezleri siler). Gelecekte reklam eklersek, yasanın gerektirdiği durumlarda onayınızı isteyecek ve önce bu politikayı güncelleyeceğiz.",
         ],
       },
       {
         heading: "Verileri başka kimler işler",
         body: [
-          "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Verilerinizi başka hiç kimseyle paylaşmayız.",
+          "Site, sayfaları sunan ve veritabanını saklayan Cloudflare tarafından barındırılmaktadır. Her web barındırma hizmeti gibi Cloudflare da siteyi sunmak ve saldırılara karşı korumak için IP adresinizi işler. Analiz çerezlerini kabul ederseniz Google (Google Analytics) de sayfa görüntülemelerinizi ve anonimleştirilmiş bir IP adresini alır ve veri işleyicimiz olarak hareket eder; veriler Google'ın standart güvenceleriyle ülkeniz dışına aktarılabilir. Bunun dışında verilerinizi başka hiç kimseyle paylaşmayız.",
         ],
       },
       {
