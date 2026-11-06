@@ -2499,9 +2499,813 @@ function solitaireD() {
   return o;
 }
 
+/* ---------- Nov 2026 redraws: each game its own palette, a close angled view ---------- */
+
+/** Full-bleed backdrop: vertical gradient, a soft light from the top left and a vignette. */
+function bgFill(top, bot, { light = "#FFFFFF", lo = 0.28, lx = 30, ly = 18, vig = 0.28 } = {}) {
+  const g = U("bg"), l = U("bl"), v = U("bv");
+  return `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>` +
+    `<radialGradient id="${l}" cx="${lx}%" cy="${ly}%" r="60%"><stop offset="0" stop-color="${light}" stop-opacity="${lo}"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="${v}" cx="50%" cy="48%" r="72%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${vig}"/></radialGradient></defs>` +
+    `<rect width="400" height="400" fill="url(#${g})"/><rect width="400" height="400" fill="url(#${l})"/><rect width="400" height="400" fill="url(#${v})"/>`;
+}
+/** A gradient id from top to bottom colour (for faces). */
+function lg(a, b, x2 = 0, y2 = 1) {
+  const id = U("lg");
+  return [`<defs><linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`, `url(#${id})`];
+}
+function rg(a, b, cx = 38, cy = 32, r = 70) {
+  const id = U("rg");
+  return [`<defs><radialGradient id="${id}" cx="${cx}%" cy="${cy}%" r="${r}%"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>`, `url(#${id})`];
+}
+
+/* ---------- Tic-tac-toe: soft clay X and O on a cream board, peach sky ---------- */
+function clayX(cx, cy, s, face = "#FF7A6B", side = "#D9493F", hi = "#FFB3A8") {
+  const w = s * 0.3, L = s;
+  const bar = (rot, fill, dy = 0) => `<rect x="${f(cx - L / 2)}" y="${f(cy - w / 2 + dy)}" width="${f(L)}" height="${f(w)}" rx="${f(w / 2)}" fill="${fill}" transform="rotate(${rot} ${f(cx)} ${f(cy + dy)})"/>`;
+  return bar(45, side, s * 0.09) + bar(-45, side, s * 0.09) + bar(45, face) + bar(-45, face) +
+    `<path d="M${f(cx - L * 0.3)} ${f(cy - L * 0.36)} L${f(cx - L * 0.12)} ${f(cy - L * 0.18)}" stroke="${hi}" stroke-width="${f(w * 0.26)}" stroke-linecap="round" opacity=".9"/>`;
+}
+function clayO(cx, cy, s, face = "#2EC4B6", side = "#178F86", hi = "#A6F0E8") {
+  const r = s * 0.36, w = s * 0.28;
+  return `<circle cx="${f(cx)}" cy="${f(cy + s * 0.09)}" r="${f(r)}" fill="none" stroke="${side}" stroke-width="${f(w)}"/>` +
+    `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="none" stroke="${face}" stroke-width="${f(w)}"/>` +
+    `<path d="M${f(cx - r * 0.86)} ${f(cy - r * 0.5)} A${f(r)} ${f(r)} 0 0 1 ${f(cx - r * 0.2)} ${f(cy - r * 0.98)}" stroke="${hi}" stroke-width="${f(w * 0.26)}" stroke-linecap="round" fill="none" opacity=".9"/>`;
+}
+function tictactoeN() {
+  let o = bgFill("#FFE3CF", "#F59E86", { light: "#FFF8EE", lo: 0.6, vig: 0.18 });
+  // a couple of soft round clouds of colour in the back
+  o += glowAt(330, 70, 60, "#FFF3E6", 0.7, 20) + glowAt(60, 340, 70, "#FFC3B0", 0.6, 24);
+  o += ssh(204, 360, 160, 16, 0.32, 12);
+  o += `<g transform="rotate(-7 200 205)">`;
+  o += slab(52, 58, 296, 296, 46, "#FFF7EC", "#E8CDB6", 12);
+  o += `<rect x="52" y="58" width="296" height="296" rx="46" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`;
+  // grooved grid
+  const x0 = 72, y0 = 78, s = 85.3;
+  for (let i = 1; i < 3; i++) {
+    o += `<rect x="${f(x0 + i * s - 4)}" y="${y0 + 6}" width="8" height="${f(3 * s - 12)}" rx="4" fill="#EBD5C1"/><rect x="${f(x0 + i * s - 4)}" y="${y0 + 6}" width="8" height="4" rx="2" fill="#D9BCA3"/>`;
+    o += `<rect x="${x0 + 6}" y="${f(y0 + i * s - 4)}" width="${f(3 * s - 12)}" height="8" rx="4" fill="#EBD5C1"/><rect x="${x0 + 6}" y="${f(y0 + i * s - 4)}" width="${f(3 * s - 12)}" height="3" rx="1.5" fill="#D9BCA3"/>`;
+  }
+  const c = (i, j) => [x0 + s * (i + 0.5), y0 + s * (j + 0.5)];
+  const put = (k, i, j) => { const [x, y] = c(i, j); return ssh(x, y + s * 0.36, s * 0.3, s * 0.07, 0.25, 4) + (k === "x" ? clayX(x, y - 3, s * 0.62) : clayO(x, y - 3, s * 0.62)); };
+  o += put("x", 0, 0) + put("x", 1, 0) + put("o", 2, 0) + put("o", 1, 1) + put("x", 2, 2) + put("x", 2, 1);
+  // the winning glow along the middle column
+  o += `<path d="M${f(c(1, 0)[0])} ${f(c(1, 0)[1] - 30)} V${f(c(1, 2)[1] + 26)}" stroke="#FFD23F" stroke-width="10" stroke-linecap="round" opacity=".0"/>`;
+  o += `</g>`;
+  // the O being placed: hovering over the last square, with its shadow below
+  o += ssh(116, 322, 30, 7, 0.3, 5);
+  o += `<g transform="rotate(-14 104 252)">${clayO(104, 252, 78)}</g>`;
+  o += sparkle(160, 222, 10, "#FFFFFF") + sparkle(60, 214, 6, "#FFFFFF", 0.85) + sparkle(312, 90, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- 2048: chunky tiles merging into a glowing 2048, sunset gradient ---------- */
+function tile3d(x, y, s, n, face, side, ink, rot = 0, extra = "") {
+  const fs = String(n).length >= 4 ? s * 0.36 : String(n).length === 3 ? s * 0.42 : s * 0.52;
+  return `<g transform="rotate(${rot} ${f(x + s / 2)} ${f(y + s / 2)})">` + slab(x, y, s, s, s * 0.2, face, side, s * 0.1) +
+    `<rect x="${f(x + s * 0.08)}" y="${f(y + s * 0.06)}" width="${f(s * 0.84)}" height="${f(s * 0.16)}" rx="${f(s * 0.08)}" fill="#fff" opacity=".22"/>` +
+    T(x + s / 2, y + s / 2 + s * 0.02, n, fs, ink) + extra + `</g>`;
+}
+function g2048N() {
+  let o = bgFill("#FFC36B", "#FF6F61", { light: "#FFF5D6", lo: 0.55, lx: 50, ly: 30, vig: 0.22 });
+  // soft rays from the centre
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2, b = a + 0.13;
+    o += `<path d="M200 190 L${f(200 + Math.cos(a) * 420)} ${f(190 + Math.sin(a) * 420)} L${f(200 + Math.cos(b) * 420)} ${f(190 + Math.sin(b) * 420)}Z" fill="#FFF3D0" opacity=".12"/>`;
+  }
+  // smaller tiles drifting at the edges
+  o += ssh(70, 118, 34, 6, 0.25, 5) + tile3d(30, 40, 78, 128, "#FFE9B8", "#E2B866", "#B4512D", -14);
+  o += ssh(338, 112, 30, 6, 0.25, 5) + tile3d(298, 36, 70, 8, "#FFFFFF", "#E8D3BC", "#E0663F", 12);
+  o += ssh(70, 372, 36, 7, 0.25, 6) + tile3d(24, 280, 86, 512, "#FF9F43", "#C9681A", "#FFFFFF", 10);
+  o += ssh(336, 376, 36, 7, 0.25, 6) + tile3d(292, 288, 82, 64, "#FF6B6B", "#C2393F", "#FFFFFF", -9);
+  // the two 1024s sliding together, with motion marks
+  o += `<path d="M44 214 H96 M54 236 H100 M304 214 H356 M300 236 H346" stroke="#FFF6E0" stroke-width="7" stroke-linecap="round" opacity=".55"/>`;
+  // the merged 2048
+  o += glowAt(200, 206, 120, "#FFF2A8", 0.9, 26);
+  o += ssh(204, 326, 110, 14, 0.38, 10);
+  o += tile3d(106, 108, 192, 2048, "#FFD23F", "#D99A12", "#7A3E0C", -4,
+    `<rect x="${106 + 8}" y="${108 + 8}" width="176" height="176" rx="34" fill="none" stroke="#FFF2B0" stroke-width="4" opacity=".7"/>`);
+  o += sparkle(292, 120, 14) + sparkle(116, 296, 9, "#FFFFFF", 0.9) + sparkle(312, 262, 7, "#FFFFFF", 0.85) + sparkle(110, 102, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- 4 in a Row: close-up of a blue board, a disc dropping in, lemon backdrop ---------- */
+function c4Disc(cx, cy, r, kind) {
+  const P = kind === "r" ? ["#FF8A80", "#EF4444", "#B91C1C"] : ["#FFF1A6", "#FFC93C", "#D6930A"];
+  const [d, u] = rg(P[0], P[1], 36, 30, 78);
+  return d + `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${P[2]}"/><circle cx="${f(cx)}" cy="${f(cy - r * 0.06)}" r="${f(r * 0.94)}" fill="${u}"/>` +
+    `<circle cx="${f(cx)}" cy="${f(cy - r * 0.06)}" r="${f(r * 0.62)}" fill="none" stroke="${P[2]}" stroke-width="${f(r * 0.08)}" opacity=".35"/>` +
+    `<path d="M${f(cx - r * 0.55)} ${f(cy - r * 0.4)} A${f(r * 0.72)} ${f(r * 0.72)} 0 0 1 ${f(cx - r * 0.05)} ${f(cy - r * 0.72)}" stroke="#fff" stroke-width="${f(r * 0.14)}" stroke-linecap="round" fill="none" opacity=".6"/>`;
+}
+function connect4N() {
+  let o = bgFill("#FFF1B8", "#FFC86B", { light: "#FFFFFF", lo: 0.6, vig: 0.2 });
+  o += `<g transform="rotate(-8 200 200)">`;
+  const s = 74, cols = 5, rows = 4, x0 = 26, y0 = 140, W = cols * s + 20, H = rows * s + 20;
+  // board with holes (mask), drawn after the discs that sit in it
+  const m = U("m");
+  let holes = "";
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) holes += `<circle cx="${x0 + 10 + s * (c + 0.5)}" cy="${y0 + 10 + s * (r + 0.5)}" r="${s * 0.38}" fill="#000"/>`;
+  const grid = ["....", ".y..", "ryr.", "yrry", "rryy"]; // columns, top to bottom: only rows 0..3
+  const layout = [
+    [".", ".", "y", "r"],
+    [".", ".", "r", "y"],
+    [".", "y", "y", "r"],
+    [".", "r", "r", "y"],
+    ["y", "r", "y", "r"],
+  ];
+  void grid;
+  // the back of the slots, darker blue
+  o += `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="26" fill="#123C9C"/>`;
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+    const k = layout[c][r];
+    if (k !== ".") o += c4Disc(x0 + 10 + s * (c + 0.5), y0 + 10 + s * (r + 0.5), s * 0.4, k);
+  }
+  const [bd, bu] = lg("#4D86FF", "#2251D6");
+  o += bd + `<defs><mask id="${m}"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="26" fill="#fff"/>${holes}</mask></defs>`;
+  o += `<rect x="${x0}" y="${y0 + 12}" width="${W}" height="${H}" rx="26" fill="#173FA8" mask="url(#${m})" transform="translate(0 0)"/>`;
+  o += `<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="26" fill="${bu}" mask="url(#${m})"/>`;
+  // hole rims
+  for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) o += `<circle cx="${x0 + 10 + s * (c + 0.5)}" cy="${y0 + 10 + s * (r + 0.5)}" r="${s * 0.38}" fill="none" stroke="#7FA8FF" stroke-width="2.5" opacity=".55"/>`;
+  o += `<path d="M${x0 + 24} ${y0 + 3} H${x0 + W - 24}" stroke="#A9C4FF" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
+  // the disc dropping into column 1
+  const dx = x0 + 10 + s * 1.5;
+  o += `<path d="M${dx - 14} ${y0 - 112} V${y0 - 74} M${dx + 14} ${y0 - 120} V${y0 - 84}" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+  o += c4Disc(dx, y0 - 34, s * 0.42, "r");
+  o += `</g>`;
+  o += sparkle(318, 64, 11, "#FFFFFF") + sparkle(64, 92, 7, "#FFFFFF", 0.85);
+  return o;
+}
+
+/* ---------- Reversi: big glossy discs on dark-emerald felt, one mid-flip ---------- */
+function rvDisc(cx, cy, r, white) {
+  const top = white ? rg("#FFFFFF", "#D9DEE2", 36, 30, 80) : rg("#4A5560", "#0E1418", 36, 30, 80);
+  const edge = white ? "#AEB6BC" : "#05080A";
+  return ssh(cx, cy + r * 0.32, r * 1.02, r * 0.5, 0.5, 5) + top[0] +
+    `<ellipse cx="${f(cx)}" cy="${f(cy + r * 0.14)}" rx="${f(r)}" ry="${f(r * 0.86)}" fill="${edge}"/>` +
+    `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(r * 0.86)}" fill="${top[1]}"/>` +
+    `<path d="M${f(cx - r * 0.6)} ${f(cy - r * 0.3)} A${f(r * 0.7)} ${f(r * 0.6)} 0 0 1 ${f(cx - r * 0.05)} ${f(cy - r * 0.62)}" stroke="#fff" stroke-width="${f(r * 0.13)}" stroke-linecap="round" fill="none" opacity="${white ? 0.9 : 0.35}"/>`;
+}
+function reversiN() {
+  let o = felt(`<rect x="0" y="0" width="400" height="400"/>`, { light: "#2E9E6B", mid: "#17734C", dark: "#08402A", spotX: 46, spotY: 34 });
+  // board lines in perspective (a simple trapezoid grid)
+  const top = 30, bot = 420, l0 = 40, r0 = 360, l1 = -90, r1 = 490;
+  const N = 6;
+  const yAt = (t) => top + (bot - top) * (t * t * 0.35 + t * 0.65);
+  let g = "";
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const y = yAt(t);
+    const xl = l0 + (l1 - l0) * ((y - top) / (bot - top)), xr = r0 + (r1 - r0) * ((y - top) / (bot - top));
+    g += `<path d="M${f(xl)} ${f(y)} H${f(xr)}" />`;
+    const xt = l0 + (r0 - l0) * t, xb = l1 + (r1 - l1) * t;
+    g += `<path d="M${f(xt)} ${top} L${f(xb)} ${bot}"/>`;
+  }
+  o += `<g stroke="#0A3B26" stroke-width="3.5" opacity=".75">${g}</g><g stroke="#4FC08A" stroke-width="1.2" opacity=".25" transform="translate(0 2)">${g}</g>`;
+  o += spot(200, 180, 230, 170, 0.14);
+  // cell centre on the perspective grid
+  const at = (i, j) => {
+    const ty = (j + 0.5) / N, y = yAt(ty), k = (y - top) / (bot - top);
+    const xl = l0 + (l1 - l0) * k, xr = r0 + (r1 - r0) * k;
+    return [xl + (xr - xl) * ((i + 0.5) / N), y, 0.7 + k * 0.6];
+  };
+  const discs = [[1, 1, 0], [2, 1, 1], [4, 1, 0], [1, 2, 1], [2, 2, 1], [3, 2, 0], [4, 3, 1], [2, 3, 0], [3, 3, 1], [1, 4, 0], [4, 4, 0], [0, 3, 1], [5, 2, 1]];
+  for (const [i, j, w] of discs.sort((a, b) => a[1] - b[1])) { const [x, y, k] = at(i, j); o += rvDisc(x, y, 26 * k, !!w); }
+  // the flipping disc above (3,4): half black, half white, tipped on its edge
+  const [fx, fy, fk] = at(3, 4);
+  const R = 34 * fk;
+  o += ssh(fx, fy + 6, R * 0.9, R * 0.3, 0.45, 7);
+  o += `<g transform="translate(${f(fx)} ${f(fy - 82)}) rotate(-24)">` +
+    `<ellipse cx="0" cy="9" rx="${f(R)}" ry="${f(R * 0.62)}" fill="#0E1418"/>` +
+    `<rect x="${f(-R)}" y="0" width="${f(R * 2)}" height="9" fill="#0E1418"/>` +
+    `<ellipse cx="0" cy="0" rx="${f(R)}" ry="${f(R * 0.62)}" fill="#F4F6F7"/><ellipse cx="0" cy="0" rx="${f(R)}" ry="${f(R * 0.62)}" fill="none" stroke="#C9D0D5" stroke-width="2"/>` +
+    `<path d="M${f(-R * 0.6)} ${f(-R * 0.18)} A${f(R * 0.6)} ${f(R * 0.25)} 0 0 1 ${f(-R * 0.05)} ${f(-R * 0.34)}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
+  o += `<path d="M${f(fx + 52)} ${f(fy - 120)} C${f(fx + 86)} ${f(fy - 92)} ${f(fx + 84)} ${f(fy - 48)} ${f(fx + 60)} ${f(fy - 24)}" stroke="#E8FFF2" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>` +
+    `<path d="M${f(fx + 48)} ${f(fy - 30)} L${f(fx + 60)} ${f(fy - 22)} L${f(fx + 66)} ${f(fy - 38)}" stroke="#E8FFF2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".7"/>`;
+  o += sparkle(fx - 50, fy - 110, 9) + sparkle(fx + 30, fy - 140, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
+/* ---------- Snake: a friendly green snake curling toward a shiny apple, sunny sand board ---------- */
+function snakeN() {
+  // board: big sand checker in a slight tilt, full bleed
+  let o = `<rect width="400" height="400" fill="#F3DC9A"/>`;
+  o += `<g transform="rotate(-6 200 200)">`;
+  const s = 66;
+  for (let i = -2; i < 9; i++) for (let j = -2; j < 9; j++) if ((i + j) % 2 === 0) o += `<rect x="${i * s}" y="${j * s}" width="${s}" height="${s}" fill="#ECCF83"/>`;
+  o += `</g>`;
+  o += bgFill("rgba(0,0,0,0)", "rgba(0,0,0,0)", { light: "#FFF8E0", lo: 0.55, vig: 0.25 }).replace(/<rect width="400" height="400" fill="url\(#bg\d+\)"\/>/, "");
+  o += `<g transform="rotate(-6 200 200) translate(-46 -26)">`;
+  const C = (i, j) => [f(i * s + s / 2), f(j * s + s / 2)];
+  const cells = [[-1, 4], [0, 4], [1, 4], [1, 3], [1, 2], [2, 2], [3, 2], [3, 3], [3, 4], [4, 4], [5, 4], [5, 3]];
+  const d = "M" + cells.map((c) => C(...c).join(" ")).join(" L");
+  // shadow, side, body, belly light, spots
+  o += `<path d="${d}" stroke="#7A5A1E" stroke-opacity=".28" stroke-width="56" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 12)"/>`;
+  o += `<path d="${d}" stroke="#2E8F3A" stroke-width="54" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 6)"/>`;
+  o += `<path d="${d}" stroke="#4CC85A" stroke-width="54" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<path d="${d}" stroke="#8BE58F" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(-4 -9)" opacity=".75"/>`;
+  o += `<path d="${d}" stroke="#2E9E43" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="0 30" transform="translate(3 6)" opacity=".75"/>`;
+  // head at (5,3) looking up toward the apple at (5,1)
+  const [hx, hy] = C(5, 3).map(Number);
+  o += `<ellipse cx="${hx}" cy="${hy - 14 + 6}" rx="38" ry="40" fill="#2E8F3A"/><ellipse cx="${hx}" cy="${hy - 14}" rx="38" ry="40" fill="#4CC85A"/>`;
+  o += `<ellipse cx="${hx - 10}" cy="${hy - 34}" rx="14" ry="8" fill="#8BE58F" opacity=".7"/>`;
+  for (const ex of [-15, 15]) o += `<circle cx="${hx + ex}" cy="${hy - 30}" r="11.5" fill="#fff"/><circle cx="${hx + ex}" cy="${hy - 33}" r="6.5" fill="#14303A"/><circle cx="${hx + ex - 2}" cy="${hy - 35.5}" r="2.2" fill="#fff"/>`;
+  o += `<circle cx="${hx - 22}" cy="${hy - 12}" r="5" fill="#FF8FA3" opacity=".55"/><circle cx="${hx + 22}" cy="${hy - 12}" r="5" fill="#FF8FA3" opacity=".55"/>`;
+  o += `<path d="M${hx} ${hy - 54} V${hy - 70} M${hx} ${hy - 70} L${hx - 6} ${hy - 78} M${hx} ${hy - 70} L${hx + 6} ${hy - 78}" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>`;
+  // apple
+  const [ax, ay] = C(5, 1).map(Number);
+  o += glowAt(ax, ay - 14, 44, "#FFF6C8", 0.6, 14);
+  o += ssh(ax, ay + 26, 30, 7, 0.3, 5);
+  const ap = rg("#FF8A7A", "#D92B2B", 34, 30, 80);
+  o += ap[0] + `<path d="M${ax} ${ay - 20} C${ax - 18} ${ay - 34} ${ax - 42} ${ay - 22} ${ax - 38} ${ay + 2} C${ax - 34} ${ay + 28} ${ax - 14} ${ay + 32} ${ax} ${ay + 24} C${ax + 14} ${ay + 32} ${ax + 34} ${ay + 28} ${ax + 38} ${ay + 2} C${ax + 42} ${ay - 22} ${ax + 18} ${ay - 34} ${ax} ${ay - 20}Z" fill="${ap[1]}"/>`;
+  o += `<path d="M${ax - 22} ${ay - 12} C${ax - 26} ${ay - 2} ${ax - 24} ${ay + 6} ${ax - 18} ${ay + 12}" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>`;
+  o += `<path d="M${ax} ${ay - 20} C${ax + 1} ${ay - 30} ${ax + 3} ${ay - 36} ${ax + 6} ${ay - 40}" stroke="#7A4B22" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+  o += `<path d="M${ax + 6} ${ay - 34} C${ax + 18} ${ay - 48} ${ax + 34} ${ay - 44} ${ax + 38} ${ay - 38} C${ax + 28} ${ay - 28} ${ax + 14} ${ay - 28} ${ax + 6} ${ay - 34}Z" fill="#4CC85A"/>`;
+  o += `</g>`;
+  o += sparkle(358, 40, 9, "#FFFFFF") + sparkle(300, 30, 5, "#FFFFFF", 0.8);
+  return o;
+}
+
+
+/* ---------- shared: a card with a soft drop shadow, optionally rotated ---------- */
+function cardR(x, y, w, h, c, rot = 0, big = true, shadow = 0.35) {
+  return `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h / 2)})">` +
+    `<rect x="${f(x + 3)}" y="${f(y + 7)}" width="${w}" height="${h}" rx="${f(w * 0.11)}" fill="#000" opacity="${shadow}" filter="url(#cshadow)"/>` + card(x, y, w, h, c, big) + `</g>`;
+}
+const CSHADOW = `<defs><filter id="cshadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+
+/* ---------- Chess: golden-hour board running to the horizon, big sculpted pieces up front ---------- */
+function pieceN(t, x, y, size, white) {
+  const k = size / 40;
+  const [a, b, rim, side] = white ? ["#FFFDF6", "#E3CFA6", "#FFFFFF", "#A8875A"] : ["#5A4A6E", "#1C1428", "#C9A7FF", "#0C0812"];
+  const [d, u] = lg(a, b, 1, 0.25);
+  const det = DETAIL[t] ? `<g stroke="${side}" fill="${side}" opacity=".7">${DETAIL[t]}</g>` : "";
+  return d + `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})">` +
+    `<g fill="${side}" stroke="${side}" stroke-width="2" stroke-linejoin="round" transform="translate(.8 1.4)">${PIECE[t]}</g>` +
+    `<g fill="${u}">${PIECE[t]}</g>` +
+    `<g fill="none" stroke="${rim}" stroke-width=".9" opacity="${white ? 0.6 : 0.55}" transform="translate(-.5 -.3)" clip-path="none">${PIECE[t].replace(/<(path|circle|ellipse|rect)/g, '<$1 fill="none"')}</g>${det}</g>`;
+}
+function chessN() {
+  // sky
+  let o = bgFill("#B9A6E8", "#FFB98A", { light: "#FFE7C2", lo: 0.7, lx: 70, ly: 28, vig: 0 });
+  o += glowAt(300, 118, 70, "#FFF0C8", 0.9, 22);
+  // the board in perspective from y=130 (horizon) down past the frame
+  const hy = 132, N = 8;
+  const P = (u, v) => { // u: 0..1 across, v: 0..1 depth (0 far)
+    const y = hy + Math.pow(v, 1.9) * 330;
+    const half = 120 + Math.pow(v, 1.9) * 470;
+    return [200 - half + u * half * 2, y];
+  };
+  let sq = "";
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const a = P(i / N, j / N), b = P((i + 1) / N, j / N), c = P((i + 1) / N, (j + 1) / N), d = P(i / N, (j + 1) / N);
+    sq += `<path d="M${f(a[0])} ${f(a[1])} L${f(b[0])} ${f(b[1])} L${f(c[0])} ${f(c[1])} L${f(d[0])} ${f(d[1])}Z" fill="${(i + j) % 2 ? "#B98552" : "#F6E7C8"}"/>`;
+  }
+  o += `<path d="M${f(P(0, 0)[0])} ${hy} L${f(P(1, 0)[0])} ${hy} L${f(P(1, 0)[0] + 6)} ${hy + 6} L${f(P(0, 0)[0] - 6)} ${hy + 6}Z" fill="#7A4B22"/>`;
+  o += sq;
+  // light falling across it and haze at the horizon
+  const [hd, hu] = lg("#FFD9B0", "#FFD9B0");
+  o += hd + `<defs><linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD7B4" stop-opacity=".75"/><stop offset="1" stop-color="#FFD7B4" stop-opacity="0"/></linearGradient></defs><rect x="0" y="${hy}" width="400" height="70" fill="url(#haze)"/>`;
+  void hu;
+  o += spot(250, 300, 260, 120, 0.18);
+  // pieces: far ones small, a big white knight up front, the black queen a little behind it
+  const at = (i, j, sz, t, w) => { const [x, y] = P((i + 0.5) / N, (j + 0.78) / N); return ssh(x + sz * 0.06, y - sz * 0.03, sz * 0.32, sz * 0.06, 0.4, 3) + pieceN(t, x - sz / 2, y - sz * 0.93, sz, w); };
+  o += at(2, 1, 30, "p", false) + at(5, 1, 30, "r", false) + at(4, 2, 40, "p", false) + at(1, 3, 52, "p", true);
+  o += at(5, 4, 120, "q", false);
+  o += ssh(150, 382, 92, 18, 0.45, 10) + pieceN("n", 26, 150, 248, true);
+  o += sparkle(318, 92, 10, "#FFFFFF") + sparkle(84, 72, 6, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- Solitaire: the winning card cascade bouncing across royal-blue felt ---------- */
+function solitaireN() {
+  let o = CSHADOW + felt(`<rect x="0" y="0" width="400" height="400"/>`, { light: "#4D7BE8", mid: "#2A4FB5", dark: "#152A6E", spotX: 50, spotY: 30 });
+  o += spot(200, 160, 260, 200, 0.12);
+  // the four foundations, all finished
+  ["Ks", "Kh", "Kc", "Kd"].forEach((c, k) => { o += cardR(34 + k * 86, 30, 70, 98, c, 0, true, 0.3); });
+  // one card bouncing out of the foundation, leaving a ribbon of copies behind it
+  const w = 74, h = 104, pts = [];
+  for (let i = 0; i < 26; i++) {
+    const t = i / 25, x = 50 + t * 300;
+    const b1 = t < 0.55 ? Math.cos((t / 0.55) * Math.PI / 2) : Math.sin(((t - 0.55) / 0.45) * Math.PI) * 0.55;
+    pts.push([x, 330 - b1 * 210]);
+  }
+  pts.forEach(([x, y], i) => { o += card(x - w / 2, y - h / 2, w, h, "Qh", i === pts.length - 1); });
+  o += sparkle(200, 150, 12) + sparkle(110, 226, 7, "#FFF6C8", 0.85) + sparkle(352, 210, 8, "#FFF6C8", 0.85);
+  return o;
+}
+
+/* ---------- Spider: a full K→A run fanned in an arc on plum felt, a faint web behind ---------- */
+function spiderN() {
+  let o = CSHADOW + felt(`<rect x="0" y="0" width="400" height="400"/>`, { light: "#8F5BB8", mid: "#5E3487", dark: "#2E1747", spotX: 50, spotY: 36 });
+  // a soft web in the top corner
+  let web = "";
+  const cx = -6, cy = -8;
+  for (let a = 0; a <= 90; a += 15) { const r = (a * Math.PI) / 180; web += `<path d="M${cx} ${cy} L${f(cx + Math.cos(r) * 260)} ${f(cy + Math.sin(r) * 260)}"/>`; }
+  for (let R = 40; R <= 240; R += 38) {
+    let d = "";
+    for (let a = 0; a <= 90; a += 15) { const r = (a * Math.PI) / 180; const x = cx + Math.cos(r) * R, y = cy + Math.sin(r) * R; d += a === 0 ? `M${f(x)} ${f(y)}` : ` Q${f(cx + Math.cos(r - 0.13) * R * 0.9)} ${f(cy + Math.sin(r - 0.13) * R * 0.9)} ${f(x)} ${f(y)}`; }
+    web += `<path d="${d}"/>`;
+  }
+  o += `<g stroke="#F0DCFF" stroke-width="1.6" fill="none" opacity=".22">${web}</g>`;
+  o += spot(210, 250, 240, 180, 0.12);
+  // thirteen spades fanned from K to A
+  const ranks = ["K", "Q", "J", "10", "9", "8", "7", "6", "5", "4", "3", "2", "A"];
+  const w = 86, h = 120, px = 200, py = 548, R = 340;
+  ranks.forEach((r, i) => {
+    const a = -25.2 + i * 4.2;
+    const rad = ((a - 90) * Math.PI) / 180;
+    const x = px + Math.cos(rad) * R - w / 2, y = py + Math.sin(rad) * R - h / 2;
+    o += cardR(x, y, w, h, r + "s", a, i === ranks.length - 1, 0.3);
+  });
+  o += glowAt(px + Math.cos(((42 - 90) * Math.PI) / 180) * R, py + Math.sin(((42 - 90) * Math.PI) / 180) * R, 40, "#FFF2B0", 0.0, 10);
+  // a small friendly spider hanging on its thread
+  o += `<path d="M330 0 V96" stroke="#F0DCFF" stroke-width="1.6" opacity=".7"/>`;
+  o += `<g transform="translate(330 108)"><g stroke="#1A0E26" stroke-width="3" fill="none" stroke-linecap="round">` +
+    [-1, 1].map((sx) => `<path d="M${sx * 6} -4 q${sx * 12} -10 ${sx * 18} -2"/><path d="M${sx * 7} 0 q${sx * 13} -4 ${sx * 20} 4"/><path d="M${sx * 7} 4 q${sx * 12} 2 ${sx * 17} 12"/><path d="M${sx * 5} 8 q${sx * 9} 6 ${sx * 11} 16"/>`).join("") +
+    `</g><ellipse cx="0" cy="2" rx="12" ry="13" fill="#2A1840"/><circle cx="-4.5" cy="-1" r="4" fill="#fff"/><circle cx="4.5" cy="-1" r="4" fill="#fff"/><circle cx="-4" cy="0" r="2" fill="#14303A"/><circle cx="5" cy="0" r="2" fill="#14303A"/><ellipse cx="-4" cy="-6" rx="4" ry="2" fill="#6E4B96" opacity=".7"/></g>`;
+  o += sparkle(110, 150, 8, "#FFF6C8", 0.9) + sparkle(372, 190, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
+/* ---------- FreeCell: four glowing free cells on burgundy felt, a card lifting into one ---------- */
+function freecellN() {
+  let o = CSHADOW + felt(`<rect x="0" y="0" width="400" height="400"/>`, { light: "#C2465A", mid: "#8E2440", dark: "#4A0F22", spotX: 50, spotY: 30 });
+  o += spot(200, 120, 240, 140, 0.13);
+  const w = 74, h = 104, gap = 16, x0 = (400 - (4 * w + 3 * gap)) / 2, yT = 34;
+  for (let k = 0; k < 4; k++) {
+    const x = x0 + k * (w + gap);
+    o += `<rect x="${x}" y="${yT}" width="${w}" height="${h}" rx="9" fill="#3A0A1A" opacity=".45"/><rect x="${x}" y="${yT}" width="${w}" height="${h}" rx="9" fill="none" stroke="#FFC9D3" stroke-width="2.4" stroke-dasharray="7 6" opacity=".75"/>`;
+  }
+  o += cardR(x0, yT, w, h, "Qd", 0, true, 0.3) + cardR(x0 + 3 * (w + gap), yT, w, h, "7c", 0, true, 0.3);
+  // the empty cell 2 glows: the card is on its way up into it
+  const tx = x0 + 2 * (w + gap);
+  o += glowAt(tx + w / 2, yT + h / 2, 46, "#FFE3A0", 0.55, 14);
+  // columns below, cascading, large
+  const cw = 92, ch = 128, cg = 8, cx0 = (400 - (4 * cw + 3 * cg)) / 2, cy = 172;
+  const cols = [["Ks", "Qh", "Jc"], ["9d", "8s", "7h"], ["5c", "4h"], ["10s", "9h", "8c"]];
+  cols.forEach((col, i) => col.forEach((c, k) => { o += cardR(cx0 + i * (cw + cg), cy + k * 40, cw, ch, c, 0, k === col.length - 1, 0.35); }));
+  // the lifted card: the 4h rising toward the free cell, tipped
+  o += `<path d="M${tx + 30} ${cy + 150} C${tx + 10} ${cy + 70} ${tx + 40} ${yT + h + 40} ${tx + w / 2} ${yT + h + 8}" stroke="#FFE3A0" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round" fill="none" opacity=".8"/>`;
+  o += cardR(tx - 2, yT + 48, w + 4, h + 6, "6s", 8, true, 0.45);
+  o += sparkle(tx + w + 10, yT + 40, 10) + sparkle(tx - 14, yT + 120, 6, "#FFF6C8", 0.85);
+  return o;
+}
+
+/* ---------- Dominoes: a curving chain toppling across a warm table ---------- */
+const DPIPS = { 0: [], 1: [[0.5, 0.5]], 2: [[0.25, 0.25], [0.75, 0.75]], 3: [[0.25, 0.25], [0.5, 0.5], [0.75, 0.75]], 4: [[0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]], 5: [[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]], 6: [[0.25, 0.22], [0.75, 0.22], [0.25, 0.5], [0.75, 0.5], [0.25, 0.78], [0.75, 0.78]] };
+const DCOL = ["#14303A", "#EF4444", "#F59E0B", "#10B981", "#3B82F6", "#8B5CF6", "#EC4899"];
+function dominoUp(x, y, w, a, b, rot = 0) {
+  // a standing domino seen from the front, with a little depth to the right
+  const h = w * 2, d = w * 0.16;
+  let o = `<g transform="rotate(${rot} ${f(x + w / 2)} ${f(y + h)})">`;
+  o += `<path d="M${f(x + w)} ${f(y + 4)} l${f(d)} ${f(-d * 0.6)} V${f(y + h - d * 0.6 - 2)} l${f(-d)} ${f(d * 0.6)}Z" fill="#C9B88F"/>`;
+  o += `<path d="M${f(x + 4)} ${f(y)} l${f(d)} ${f(-d * 0.6)} H${f(x + w + d - 4)} l${f(-d)} ${f(d * 0.6)}Z" fill="#FFFFFF"/>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.14)}" fill="#FFF9EC" stroke="#D9C9A3" stroke-width="1.2"/>`;
+  o += `<path d="M${f(x + w * 0.16)} ${f(y + h / 2)} H${f(x + w * 0.84)}" stroke="#C9B88F" stroke-width="${f(w * 0.05)}" stroke-linecap="round"/>`;
+  for (const [n, oy] of [[a, 0], [b, w]]) for (const [px, py] of DPIPS[n]) o += `<circle cx="${f(x + px * w)}" cy="${f(y + oy + py * w)}" r="${f(w * 0.085)}" fill="${DCOL[n]}"/>`;
+  return o + `</g>`;
+}
+function dominoesN() {
+  let o = bgFill("#FFD9B8", "#F28C6B", { light: "#FFF4E6", lo: 0.6, vig: 0.22 });
+  o += spot(200, 230, 260, 150, 0.2);
+  // the chain along a curve from the back right to the front left: [x, y(base), w, rot]
+  const n = 11, pairs = [[6, 6], [5, 3], [4, 4], [2, 6], [1, 5], [3, 3], [6, 2], [5, 5], [4, 1], [2, 2], [6, 4]];
+  const items = [];
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const x = 300 - t * 250 + Math.sin(t * Math.PI) * 90, base = 128 + t * 250;
+    const w = 26 + t * 54;
+    const rot = i < 3 ? -72 + i * 20 : i < 4 ? -14 : 0; // the far ones are already falling
+    items.push([x, base, w, rot, pairs[i]]);
+  }
+  for (const [x, base, w, rot, [a, b]] of items) {
+    o += ssh(x + w * 0.5 + (rot ? -w * 0.8 : w * 0.25), base + 2, w * (rot ? 1.2 : 0.75), w * 0.14, 0.32, 4);
+    o += dominoUp(x, base - w * 2, w, a, b, rot);
+  }
+  // a little motion near the falling end
+  o += `<path d="M262 92 q14 -18 34 -16 M250 112 q10 -12 24 -12" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>`;
+  o += sparkle(84, 96, 10, "#FFFFFF") + sparkle(350, 300, 7, "#FFFFFF", 0.85);
+  return o;
+}
+
+/* ---------- Mahjong: a close stack of chunky tiles on red lacquer, a matched pair lifting ---------- */
+function mjTile(x, y, w, h, t, glow = false) {
+  const d = w * 0.14;
+  let o = `<rect x="${f(x + d)}" y="${f(y + d)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.16)}" fill="#1F7A55"/>`;
+  o += `<rect x="${f(x + d * 0.5)}" y="${f(y + d * 0.5)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.16)}" fill="#E9DDBF"/>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(w * 0.16)}" fill="${glow ? "#FFFBE6" : "#FFF9EC"}" stroke="${glow ? "#FFD23F" : "#E2D3AE"}" stroke-width="${glow ? 3 : 1.2}"/>`;
+  o += `<rect x="${f(x + w * 0.1)}" y="${f(y + w * 0.08)}" width="${f(w * 0.8)}" height="${f(w * 0.08)}" rx="${f(w * 0.04)}" fill="#fff" opacity=".9"/>`;
+  const k = w / 40;
+  return o + `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)}) translate(${f(-x)} ${f(-y)})">${mjFace(x, y, 40, h / k, t)}</g>`;
+}
+function mahjongN() {
+  let o = bgFill("#E04A4F", "#7A1424", { light: "#FFC9A8", lo: 0.45, vig: 0.3 });
+  // faint gold cloud scrolls
+  const cloud = (x, y, s) => `<path d="M${x} ${y} c${s * 0.2} ${-s * 0.5} ${s * 0.8} ${-s * 0.5} ${s} 0 c${s * 0.2} ${-s * 0.4} ${s * 0.8} ${-s * 0.4} ${s} 0 M${x + s * 0.5} ${y} a${s * 0.18} ${s * 0.18} 0 1 1 ${s * 0.3} ${-s * 0.1}" stroke="#FFD27A" stroke-width="4" fill="none" stroke-linecap="round" opacity=".22"/>`;
+  o += cloud(24, 64, 70) + cloud(286, 40, 60) + cloud(300, 360, 60) + cloud(10, 380, 50);
+  const w = 82, h = 106, gx = 5;
+  const T0 = [{ n: 3, i: "lotus" }, { n: 2, i: "leaf" }, { wind: 1 }, { n: 7, i: "fish" }, { flake: 1 }, { n: 4, i: "leaf" }, { n: 8, i: "lotus" }, { n: 6, i: "fish" }];
+  o += ssh(200, 384, 175, 18, 0.45, 12);
+  let k = 0;
+  // base: 4 × 2, lower on the frame
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) o += mjTile(22 + c * (w + gx), 160 + r * (h + gx), w, h, T0[k++]);
+  // second layer: 2 tiles raised and set back, with the shadow they throw
+  o += ssh(22 + 2 * (w + gx) + 8, 140 + h + 18, w + 30, 10, 0.35, 7);
+  o += mjTile(22 + (w + gx) - 2, 140, w, h, { n: 9, i: "lotus" }) + mjTile(22 + 2 * (w + gx) - 2, 140, w, h, { n: 1, i: "leaf" });
+  // the matched pair lifted up top, glowing
+  o += glowAt(200, 70, 90, "#FFE28A", 0.55, 20);
+  o += `<g transform="rotate(-9 140 70)">${mjTile(96, 18, w * 0.9, h * 0.9, { n: 5, i: "lotus" }, true)}</g>`;
+  o += `<g transform="rotate(10 260 70)">${mjTile(226, 14, w * 0.9, h * 0.9, { n: 5, i: "lotus" }, true)}</g>`;
+  o += sparkle(200, 40, 11) + sparkle(76, 40, 7, "#FFF6C8", 0.9) + sparkle(338, 112, 7, "#FFF6C8", 0.8);
+  return o;
+}
+
+/* ---------- Jigsaw: big pieces of a sunset-balloon picture, the last one floating in ---------- */
+function jgPath(x, y, s, [t, r, b, l]) {
+  const n = s * 0.2, q = s * 0.36;
+  const edge = (x0, y0, dx, dy, k) => {
+    // from (x0,y0) along (dx,dy) of length s; k: 1 tab out (to the left of travel), -1 hole, 0 flat
+    const px = -dy, py = dx; // left normal (unit, since dx/dy are 0/±1)
+    if (!k) return ` L${f(x0 + dx * s)} ${f(y0 + dy * s)}`;
+    const P = (a, o) => `${f(x0 + dx * a + px * o * k)} ${f(y0 + dy * a + py * o * k)}`;
+    return ` L${P(q, 0)} C${P(q + n * 0.2, n * 0.5)} ${P(s / 2 - n * 1.1, n * 0.6)} ${P(s / 2 - n * 0.9, n * 1.2)} C${P(s / 2 - n * 0.6, n * 1.9)} ${P(s / 2 + n * 0.6, n * 1.9)} ${P(s / 2 + n * 0.9, n * 1.2)} C${P(s / 2 + n * 1.1, n * 0.6)} ${P(s - q - n * 0.2, n * 0.5)} ${P(s - q, 0)} L${P(s, 0)}`;
+  };
+  return `M${f(x)} ${f(y)}` + edge(x, y, 1, 0, -t) + edge(x + s, y, 0, 1, -r) + edge(x + s, y + s, -1, 0, -b) + edge(x, y + s, 0, -1, -l) + "Z";
+}
+function jgPicture(x, y, w, h) {
+  const [d1, u1] = lg("#FFB36B", "#FF6F91");
+  let o = d1 + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${u1}"/>`;
+  o += `<circle cx="${x + w * 0.62}" cy="${y + h * 0.5}" r="${w * 0.15}" fill="#FFE8A3"/>`;
+  o += `<path d="M${x} ${y + h * 0.62} L${x + w * 0.18} ${y + h * 0.44} L${x + w * 0.36} ${y + h * 0.6} L${x + w * 0.56} ${y + h * 0.38} L${x + w * 0.8} ${y + h * 0.58} L${x + w} ${y + h * 0.46} V${y + h} H${x}Z" fill="#9B5DE5"/>`;
+  o += `<path d="M${x} ${y + h * 0.78} C${x + w * 0.2} ${y + h * 0.66} ${x + w * 0.4} ${y + h * 0.74} ${x + w * 0.6} ${y + h * 0.68} S${x + w * 0.9} ${y + h * 0.72} ${x + w} ${y + h * 0.66} V${y + h} H${x}Z" fill="#5B3FA8"/>`;
+  o += `<path d="M${x} ${y + h * 0.9} C${x + w * 0.3} ${y + h * 0.84} ${x + w * 0.6} ${y + h * 0.92} ${x + w} ${y + h * 0.86} V${y + h} H${x}Z" fill="#3A2878"/>`;
+  // the balloon
+  const bx = x + w * 0.3, by = y + h * 0.24, br = w * 0.1;
+  o += `<path d="M${bx - br} ${by} A${br} ${br * 1.1} 0 1 1 ${bx + br} ${by} C${bx + br} ${by + br * 0.7} ${bx + br * 0.3} ${by + br * 1.2} ${bx + br * 0.25} ${by + br * 1.4} H${bx - br * 0.25} C${bx - br * 0.3} ${by + br * 1.2} ${bx - br} ${by + br * 0.7} ${bx - br} ${by}Z" fill="#2EC4B6"/>`;
+  o += `<path d="M${bx} ${by - br * 1.1} C${bx - br * 0.5} ${by - br * 0.6} ${bx - br * 0.5} ${by + br * 0.8} ${bx} ${by + br * 1.4} C${bx + br * 0.5} ${by + br * 0.8} ${bx + br * 0.5} ${by - br * 0.6} ${bx} ${by - br * 1.1}Z" fill="#FFD23F"/>`;
+  o += `<rect x="${bx - br * 0.22}" y="${by + br * 1.62}" width="${br * 0.44}" height="${br * 0.36}" rx="2" fill="#8A5A2A"/><path d="M${bx - br * 0.24} ${by + br * 1.4} L${bx - br * 0.2} ${by + br * 1.62} M${bx + br * 0.24} ${by + br * 1.4} L${bx + br * 0.2} ${by + br * 1.62}" stroke="#8A5A2A" stroke-width="1.5"/>`;
+  o += `<path d="M${x + w * 0.72} ${y + h * 0.2} q8 -6 16 0 q8 -6 16 0 M${x + w * 0.78} ${y + h * 0.28} q6 -4 12 0 q6 -4 12 0" stroke="#7A2E4D" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  return o;
+}
+function jigsawN() {
+  let o = bgFill("#E6FBF4", "#8EDCC8", { light: "#FFFFFF", lo: 0.6, vig: 0.18 });
+  const s = 96, X0 = 30, Y0 = 72, cols = 3, rows = 3;
+  // edges: horizontal seams h[r][c] (between row r and r+1), vertical v[r][c] (between col c and c+1)
+  const H = [[1, -1, 1], [-1, 1, -1]], V = [[1, -1], [-1, 1], [1, -1]];
+  const edges = (c, r) => [r ? -H[r - 1][c] : 0, c < cols - 1 ? V[r][c] : 0, r < rows - 1 ? H[r][c] : 0, c ? -V[r][c - 1] : 0];
+  const pic = jgPicture(X0, Y0, s * cols, s * rows);
+  o += ssh(200, Y0 + s * rows + 12, 170, 14, 0.35, 10);
+  o += `<g transform="rotate(-4 200 220)">`;
+  const miss = "2,2";
+  let floater = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const d = jgPath(X0 + c * s, Y0 + r * s, s, edges(c, r)), id = U("jc");
+    if (`${c},${r}` === miss) { o += `<path d="${d}" fill="#3E7F73" opacity=".55"/><path d="${d}" fill="none" stroke="#2A5F55" stroke-width="2"/>`; floater = d; continue; }
+    o += `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3B2A6A" transform="translate(0 4)" opacity=".5"/><g clip-path="url(#${id})">${pic}</g><path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".55"/>`;
+  }
+  o += `</g>`;
+  // the floating last piece, lifted up and to the right with a soft shadow below the gap
+  const fid = U("jc");
+  o += ssh(X0 + 2.5 * s + 70, Y0 + 2.5 * s + 76, 50, 12, 0.3, 8);
+  o += `<g transform="translate(70 18) rotate(16 ${X0 + 2.5 * s} ${Y0 + 2.5 * s})"><defs><clipPath id="${fid}"><path d="${floater}"/></clipPath></defs>` +
+    `<path d="${floater}" fill="#3B2A6A" transform="translate(3 9)" opacity=".45"/><g clip-path="url(#${fid})">${pic}</g><path d="${floater}" fill="none" stroke="#fff" stroke-width="2.2" opacity=".8"/></g>`;
+  o += sparkle(366, 230, 11, "#FFFFFF") + sparkle(350, 60, 6, "#FFFFFF", 0.9) + sparkle(40, 50, 7, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- Nonograms: a pixel heart appearing on a tilted puzzle card, mint backdrop ---------- */
+function nonogramsN(boat = false) {
+  let o = bgFill("#E9F7FF", "#9CCBF2", { light: "#FFFFFF", lo: 0.6, vig: 0.18 });
+  // faint graph paper
+  let g = "";
+  for (let i = 0; i <= 400; i += 20) g += `<path d="M${i} 0 V400 M0 ${i} H400"/>`;
+  o += `<g stroke="#5D9BD6" stroke-width="1" opacity=".18">${g}</g>`;
+  const heart = boat
+    ? ["0000100000", "0000110000", "0000111000", "0000111100", "0000111110", "0000100000", "1111111111", "0111111110", "0011111100", "0000000000"]
+    : ["0110001100", "1111011110", "1111111111", "1111111111", "0111111110", "0011111100", "0001111000", "0000110000", "0000000000", "0000000000"];
+  const s = 27, x0 = 112, y0 = 104, N = 10;
+  o += ssh(220, 386, 160, 14, 0.35, 10);
+  o += `<g transform="rotate(-6 220 230)">`;
+  o += slab(x0 - 84, y0 - 82, s * N + 102, s * N + 100, 22, "#FFFFFF", "#C9DCEB", 9);
+  // clues
+  const rowsClue = heart.map((r) => (r.match(/1+/g) || ["0"]).map((m) => m.length || 0).join(" ")).map((c) => c === "" ? "0" : c);
+  heart.forEach((_, i) => { o += `<text x="${x0 - 10}" y="${y0 + i * s + s / 2 + 6}" text-anchor="end" font-family="Bric" font-weight="800" font-size="13" fill="#5A7387">${rowsClue[i] || 0}</text>`; });
+  for (let c = 0; c < N; c++) {
+    const col = heart.map((r) => r[c]).join("");
+    const clue = (col.match(/1+/g) || ["0"]).map((m) => m.length);
+    clue.forEach((n, k) => { o += `<text x="${x0 + c * s + s / 2}" y="${y0 - 10 - (clue.length - 1 - k) * 16}" text-anchor="middle" font-family="Bric" font-weight="800" font-size="13" fill="${c === (boat ? 7 : 6) ? "#E5484D" : "#5A7387"}">${n}</text>`; });
+  }
+  // cells: most of the heart filled, a few left, X marks on known blanks
+  const notYet = new Set([boat ? "7,7" : "6,5"]);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const x = x0 + c * s, y = y0 + r * s, on = heart[r][c] === "1";
+    if (on && !notYet.has(`${c},${r}`)) {
+      const pal = boat ? (r >= 6 ? ["#FFB15C", "#E8862A"] : c === 4 && r === 5 ? ["#8A5A2A", "#6B4220"] : ["#4FA3FF", "#2F7BE0"]) : [r < 3 ? "#FF7A85" : "#F2545B", r < 3 ? "#F2545B" : "#D63A4A"];
+      const [d, u] = lg(pal[0], pal[1]);
+      o += d + `<rect x="${x + 2}" y="${y + 2}" width="${s - 4}" height="${s - 4}" rx="5" fill="${u}"/><rect x="${x + 5}" y="${y + 4}" width="${s - 13}" height="4" rx="2" fill="#fff" opacity=".35"/>`;
+    } else if (!on && r < (boat ? 9 : 8)) o += `<path d="M${x + 9} ${y + 9} l${s - 18} ${s - 18} M${x + s - 9} ${y + 9} l${-(s - 18)} ${s - 18}" stroke="#B5C8D6" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
+  for (let i = 0; i <= N; i++) o += `<path d="M${x0 + i * s} ${y0} V${y0 + N * s} M${x0} ${y0 + i * s} H${x0 + N * s}" stroke="${i % 5 === 0 ? "#3D5A70" : "#C3D3E0"}" stroke-width="${i % 5 === 0 ? 2.4 : 1.2}"/>`;
+  // the cell being filled right now
+  const fx = x0 + (boat ? 7 : 6) * s, fy = y0 + (boat ? 7 : 5) * s;
+  o += glowAt(fx + s / 2, fy + s / 2, 26, "#FFD23F", 0.7, 9) + `<rect x="${fx + 2}" y="${fy + 2}" width="${s - 4}" height="${s - 4}" rx="6" fill="#FF9AA2" stroke="#FFD23F" stroke-width="3"/>`;
+  if (boat) o += `<rect x="${fx + 2}" y="${fy + 2}" width="${s - 4}" height="${s - 4}" rx="5" fill="#FFB15C" opacity=".85"/>`;
+  o += `</g>`;
+  o += sparkle(338, 238, 10, "#FFFFFF") + sparkle(60, 340, 7, "#FFFFFF", 0.85);
+  return o;
+}
+
+/* ---------- Bubble Shooter: glossy candy bubbles, one flying up to pop a cluster, sky backdrop ---------- */
+const BUBN = { r: ["#FF8A8A", "#E53E4F", "#A61E35"], y: ["#FFF29A", "#FFC93C", "#C98A07"], g: ["#A6F28B", "#3FC75A", "#1F7A35"], b: ["#9AD8FF", "#3B8FF0", "#1D4FA8"], p: ["#E3B5FF", "#A35BE8", "#5E2A9C"] };
+function gloss(cx, cy, r, k) {
+  const [a, b, c] = BUBN[k], [d, u] = rg(a, b, 35, 30, 75);
+  return d + `<circle cx="${f(cx)}" cy="${f(cy + r * 0.06)}" r="${f(r)}" fill="${c}"/><circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.97)}" fill="${u}"/>` +
+    `<ellipse cx="${f(cx - r * 0.34)}" cy="${f(cy - r * 0.4)}" rx="${f(r * 0.3)}" ry="${f(r * 0.18)}" fill="#fff" opacity=".85" transform="rotate(-35 ${f(cx - r * 0.34)} ${f(cy - r * 0.4)})"/>` +
+    `<circle cx="${f(cx + r * 0.42)}" cy="${f(cy + r * 0.36)}" r="${f(r * 0.1)}" fill="#fff" opacity=".45"/>`;
+}
+function bubbleshooterN() {
+  let o = bgFill("#7ED0FF", "#C7B4FF", { light: "#FFFFFF", lo: 0.5, lx: 60, ly: 70, vig: 0.15 });
+  const cloud = (x, y, s, op) => `<g fill="#fff" opacity="${op}"><circle cx="${x}" cy="${y}" r="${s}"/><circle cx="${x + s}" cy="${y - s * 0.4}" r="${s * 1.2}"/><circle cx="${x + s * 2.1}" cy="${y}" r="${s * 0.9}"/><rect x="${x}" y="${y}" width="${s * 2.1}" height="${s * 0.9}"/></g>`;
+  o += cloud(40, 300, 26, 0.5) + cloud(270, 330, 30, 0.45);
+  const R = 31, rows = ["rrybbpg", "yrrbpgg", "ybbppgr", "gyypprr"], pop = new Set(["4,2", "5,2", "4,1", "3,2"]);
+  rows.forEach((row, j) => {
+    [...row].forEach((k, i) => {
+      if (pop.has(`${i},${j}`)) return;
+      const cx = 20 + i * R * 2 + (j % 2 ? R : 0) - 6, cy = 18 + j * R * 1.74;
+      o += gloss(cx, cy, R - 1, k);
+    });
+  });
+  // the pop: a burst ring and flying droplets where the purple cluster was
+  const px = 20 + 4 * R * 2 - 6 - R * 0.5, py = 18 + 2 * R * 1.74 - 18;
+  o += glowAt(px, py, 50, "#FFF2B0", 0.75, 14);
+  for (let a = 0; a < 360; a += 40) { const r = (a * Math.PI) / 180; o += `<path d="M${f(px + Math.cos(r) * 34)} ${f(py + Math.sin(r) * 34)} L${f(px + Math.cos(r) * 52)} ${f(py + Math.sin(r) * 52)}" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".85"/>`; }
+  o += gloss(px - 46, py + 40, 9, "p") + gloss(px + 50, py + 30, 7, "p") + gloss(px + 8, py + 58, 8, "p");
+  // aim line and the launcher with the next bubble
+  o += `<path d="M200 344 L${f(px + 10)} ${f(py + 64)}" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 16" opacity=".9"/>`;
+  o += ssh(200, 392, 70, 10, 0.3, 6);
+  o += `<path d="M138 400 C140 360 170 336 200 336 C230 336 260 360 262 400Z" fill="#5E4BC2"/><path d="M152 400 C154 370 176 352 200 352 C224 352 246 370 248 400Z" fill="#7B66E0"/>`;
+  o += gloss(200, 344, 30, "p");
+  o += gloss(282, 376, 18, "y");
+  o += sparkle(352, 210, 10, "#FFFFFF") + sparkle(60, 230, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Water Sort: tall glass tubes up close, one pouring into another, dusk lavender ---------- */
+function wsTube(x, y, w, h, layers, rot = 0, fillTo = 4) {
+  const id = U("wt"), seg = (h - w * 0.5 - 18) / 4;
+  const shape = `M${x} ${y} V${f(y + h - w / 2)} A${f(w / 2)} ${f(w / 2)} 0 0 0 ${f(x + w)} ${f(y + h - w / 2)} V${y}`;
+  let liq = "";
+  layers.slice(0, fillTo).forEach((c, i) => {
+    const top = y + h - (i + 1) * seg - 4;
+    const [d, u] = lg(c[0], c[1], 1, 0);
+    liq += d + `<rect x="${x}" y="${f(top)}" width="${w}" height="${f(seg + (i === 0 ? w : 1))}" fill="${u}"/>`;
+    if (i === layers.slice(0, fillTo).length - 1) liq += `<ellipse cx="${x + w / 2}" cy="${f(top)}" rx="${w / 2}" ry="4" fill="${c[0]}"/>`;
+  });
+  return `<g transform="rotate(${rot} ${x + w / 2} ${y + h / 2})"><defs><clipPath id="${id}"><path d="${shape}Z"/></clipPath></defs>` +
+    `<path d="${shape}Z" fill="#FFFFFF" opacity=".16"/><g clip-path="url(#${id})">${liq}</g>` +
+    `<path d="${shape}" fill="none" stroke="#FFFFFF" stroke-width="4" opacity=".85" stroke-linejoin="round"/>` +
+    `<rect x="${x - 6}" y="${y - 8}" width="${w + 12}" height="12" rx="6" fill="#FFFFFF" opacity=".9"/>` +
+    `<path d="M${x + w * 0.2} ${y + 20} V${f(y + h - w * 0.6)}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>`;
+}
+function watersortN() {
+  let o = bgFill("#B9A2FF", "#5B3FC4", { light: "#FFD9F2", lo: 0.45, lx: 40, ly: 20, vig: 0.25 });
+  for (const [x, y, r, op] of [[60, 60, 26, 0.18], [340, 90, 18, 0.2], [320, 300, 34, 0.12], [40, 280, 14, 0.2], [210, 40, 10, 0.25]]) o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${op}"/>`;
+  const P = { pk: ["#FF9AC8", "#F2509A"], tl: ["#7FF0DE", "#1FB8A6"], yl: ["#FFF08A", "#FFC23C"], or: ["#FFB27A", "#FF7A3C"], bl: ["#8EC5FF", "#3D7BF0"] };
+  o += ssh(200, 384, 170, 14, 0.4, 10);
+  const w = 66, h = 250;
+  o += wsTube(40, 120, w, h, [P.tl, P.pk, P.yl, P.bl]);
+  o += wsTube(150, 120, w, h, [P.pk, P.pk, P.pk], 0, 3);
+  o += wsTube(260, 140, w, h - 20, [P.or, P.tl, P.or]);
+  // the pouring tube, tipped over the middle one, and the stream
+  o += `<path d="M195 104 C192 116 186 130 184 160 L184 250" stroke="#F2509A" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M192 108 C189 120 184 134 182 160" stroke="#FFC6E0" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  o += wsTube(245, -15, 54, 170, [P.yl, P.pk], -115, 2);
+  o += `<circle cx="194" cy="258" r="5" fill="#FFC6E0"/><circle cx="174" cy="262" r="3" fill="#FFC6E0"/>`;
+  o += sparkle(120, 90, 10, "#FFFFFF") + sparkle(350, 50, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Daily Crossword: the morning puzzle on a tilted card, a mug and today's date ---------- */
+function crosswordN() {
+  let o = bgFill("#FFF0C2", "#FFB46B", { light: "#FFFFFF", lo: 0.7, lx: 70, ly: 12, vig: 0.18 });
+  // morning sun glow and soft window light stripes
+  o += glowAt(340, 40, 80, "#FFF8DC", 0.9, 26);
+  o += `<g fill="#FFFFFF" opacity=".16"><path d="M220 0 L300 0 L120 400 L40 400Z"/><path d="M330 0 L370 0 L190 400 L150 400Z"/></g>`;
+  const s = 50, x0 = 66, y0 = 96, N = 5;
+  const grid = ["SUN#T", "#PEAR", "MOON#", "A#OAK", "PLUM#"];
+  const nums = { "0,0": 1, "4,0": 2, "1,1": 3, "0,2": 4, "2,3": 5, "0,4": 6 };
+  o += ssh(200, 384, 150, 14, 0.35, 10);
+  o += `<g transform="rotate(-8 200 220)">`;
+  o += slab(x0 - 24, y0 - 24, s * N + 48, s * N + 48, 18, "#FFFFFF", "#E2D3AE", 9);
+  const active = new Set(["1,1", "2,1", "3,1", "4,1"]);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const ch = grid[r][c], x = x0 + c * s, y = y0 + r * s;
+    if (ch === "#") { o += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#2B2A4C"/>`; continue; }
+    const on = active.has(`${c},${r}`);
+    o += `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${on ? (c === 3 ? "#FFD23F" : "#FFF1A8") : "#FFFDF6"}"/>`;
+    if (nums[`${c},${r}`]) o += `<text x="${x + 4}" y="${y + 13}" font-family="Bric" font-weight="800" font-size="11" fill="#8A8FA8">${nums[`${c},${r}`]}</text>`;
+    if (!(r === 1 && c === 4)) o += T(x + s / 2, y + s / 2 + 4, ch, 28, "#2B2A4C");
+  }
+  for (let i = 0; i <= N; i++) o += `<path d="M${x0 + i * s} ${y0} V${y0 + N * s} M${x0} ${y0 + i * s} H${x0 + N * s}" stroke="#2B2A4C" stroke-width="${i % N === 0 ? 3 : 1.6}"/>`;
+  // a blinking caret in the last empty square
+  o += `<rect x="${x0 + 4 * s + s / 2 - 2}" y="${y0 + s + 12}" width="4" height="${s - 24}" rx="2" fill="#2B2A4C"/>`;
+  o += `</g>`;
+  // the date card: a little tear-off calendar page, clipped to the top left
+  o += `<g transform="rotate(-10 70 70)">` + ssh(74, 120, 40, 6, 0.3, 5) + slab(28, 22, 92, 96, 14, "#FFFFFF", "#E2D3AE", 6) +
+    `<path d="M28 36 Q28 22 42 22 H106 Q120 22 120 36 V48 H28Z" fill="#F2545B"/>` + `<circle cx="52" cy="30" r="4" fill="#fff" opacity=".8"/><circle cx="96" cy="30" r="4" fill="#fff" opacity=".8"/>` +
+    T(74, 86, "6", 44, "#2B2A4C") + `</g>`;
+  // the mug, bottom right
+  o += ssh(330, 384, 56, 10, 0.35, 7);
+  o += `<path d="M366 318 a26 22 0 1 1 0 44" stroke="#5DBBAF" stroke-width="11" fill="none"/>`;
+  o += `<path d="M278 300 H370 V360 Q370 384 346 384 H302 Q278 384 278 360Z" fill="#7FD3C5"/><path d="M278 300 H370 V312 H278Z" fill="#5DBBAF"/><ellipse cx="324" cy="300" rx="46" ry="10" fill="#6B3E1E"/><ellipse cx="318" cy="298" rx="18" ry="3" fill="#A06A3E"/>`;
+  o += `<path d="M300 288 q-10 -16 0 -30 q10 -14 0 -28 M326 284 q-10 -16 0 -30 q10 -14 0 -28" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  o += sparkle(250, 64, 9, "#FFFFFF") + sparkle(366, 150, 6, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Word Guess: chunky letter tiles on a calm evening navy, the winning row flipping in ---------- */
+function wgTile(x, y, s, ch, k, sy = 1) {
+  const P = { g: ["#6ED36A", "#3FA84A", "#2B7A35", "#fff"], y: ["#FFE07A", "#F2B92C", "#B88207", "#fff"], x: ["#9AA3BA", "#6D7690", "#4C536A", "#fff"], e: ["#FFFFFF", "#ECEEF5", "#BFC5D6", "#2B3150"] }[k];
+  const [d, u] = lg(P[0], P[1]);
+  const h = s * sy, yy = y + (s - h) / 2;
+  return d + `<rect x="${f(x)}" y="${f(yy + s * 0.08)}" width="${f(s)}" height="${f(h)}" rx="${f(s * 0.16)}" fill="${P[2]}"/>` +
+    `<rect x="${f(x)}" y="${f(yy)}" width="${f(s)}" height="${f(h)}" rx="${f(s * 0.16)}" fill="${u}"/>` +
+    (sy > 0.4 ? `<g transform="translate(0 ${f(yy + h / 2)}) scale(1 ${f(sy)}) translate(0 ${f(-(y + s / 2))})">${T(x + s / 2, y + s / 2 + s * 0.03, ch, s * 0.58, P[3])}</g>` : "") +
+    `<rect x="${f(x + s * 0.1)}" y="${f(yy + s * 0.07)}" width="${f(s * 0.8)}" height="${f(Math.max(2, h * 0.12))}" rx="${f(s * 0.06)}" fill="#fff" opacity=".25"/>`;
+}
+function wordguessN() {
+  let o = bgFill("#4B4FB0", "#1E2058", { light: "#9AA8FF", lo: 0.35, lx: 50, ly: 20, vig: 0.25 });
+  for (const [x, y, r] of [[40, 40, 2.5], [90, 22, 1.8], [350, 30, 2.2], [372, 120, 1.6], [24, 150, 1.6], [300, 60, 1.4]]) o += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".7"/>`;
+  const s = 58, g = 8, x0 = (400 - (5 * s + 4 * g)) / 2;
+  const rows = [["CRANE", "xxgxg"], ["SLOPE", "xgxxg"], ["GLAZE", "gggxg"]];
+  o += `<g transform="rotate(-6 200 210)">`;
+  rows.forEach(([w, k], j) => [...w].forEach((ch, i) => { o += wgTile(x0 + i * (s + g), 56 + j * (s + g), s, ch, k[i]); }));
+  // the winning row turning over, tile by tile
+  const win = "GLADE", y = 56 + 3 * (s + g) + 10;
+  const sy = [1, 1, 1, 0.35, 0];
+  o += glowAt(200, y + s / 2, 140, "#8BF08A", 0.35, 22);
+  [...win].forEach((ch, i) => {
+    if (sy[i] === 0) o += wgTile(x0 + i * (s + g), y, s, "", "e");
+    else o += wgTile(x0 + i * (s + g), y, s, ch, "g", sy[i]);
+  });
+  o += `</g>`;
+  o += sparkle(76, 316, 11) + sparkle(350, 236, 8, "#FFF6C8", 0.9) + sparkle(330, 380, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
+/* ---------- Word Search: a lemon page of letters, two found words in marker, a magnifier ---------- */
+function wordsearchN() {
+  let o = bgFill("#FFF6B8", "#FFD45C", { light: "#FFFFFF", lo: 0.6, vig: 0.15 });
+  const rows = ["BREEZEQK", "SUNNYXPO", "WAVYTIDE", "KITECLAM", "SHELLOMP", "QSANDUFR", "PIERNOWS", "GULLSRAF"];
+  const s = 44, x0 = 30, y0 = 34;
+  o += `<g transform="rotate(-5 200 200)">`;
+  o += ssh(206, 396, 170, 12, 0.3, 10);
+  o += slab(x0 - 16, y0 - 16, 8 * s + 32, 8 * s + 32, 22, "#FFFFFF", "#E8D79A", 8);
+  // found words: SUNNY (row 1), KITE (row 3, left), SHELL (row 4) and a diagonal
+  const cap = (c0, r0, c1, r1, col) => `<path d="M${x0 + c0 * s + s / 2} ${y0 + r0 * s + s / 2} L${x0 + c1 * s + s / 2} ${y0 + r1 * s + s / 2}" stroke="${col}" stroke-width="${s * 0.82}" stroke-linecap="round" opacity=".55"/>`;
+  o += cap(0, 1, 4, 1, "#FF8FB1") + cap(0, 3, 3, 3, "#7FD3F0") + cap(1, 5, 4, 5, "#9BE37F");
+  rows.forEach((row, r) => [...row].forEach((ch, c) => { o += T(x0 + c * s + s / 2, y0 + r * s + s / 2 + 2, ch, 25, "#33385C"); }));
+  o += `</g>`;
+  // the magnifier over WAVE… row 2
+  const mx = 280, my = 252, R = 66;
+  const mid = U("mg");
+  o += ssh(mx + 60, my + 110, 60, 10, 0.3, 8);
+  o += `<g transform="rotate(38 ${mx} ${my})"><rect x="${mx - 13}" y="${my + R}" width="26" height="96" rx="12" fill="#7A3E9D"/><rect x="${mx - 13}" y="${my + R}" width="9" height="96" rx="4" fill="#A26BC4"/><rect x="${mx - 17}" y="${my + R - 6}" width="34" height="16" rx="5" fill="#C9A44A"/></g>`;
+  void mid;
+  o += `<circle cx="${mx}" cy="${my}" r="${R}" fill="#BFE9FF" opacity=".28"/>`;
+  o += `<circle cx="${mx}" cy="${my}" r="${R}" fill="none" stroke="#C9A44A" stroke-width="10"/><circle cx="${mx}" cy="${my}" r="${R - 6}" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/>`;
+  o += `<path d="M${mx - 44} ${my - 22} A${R - 16} ${R - 16} 0 0 1 ${mx - 16} ${my - 48}" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  o += sparkle(354, 40, 10, "#FFFFFF") + sparkle(40, 380, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/* ---------- Word Ladder: a wooden ladder climbing from cool to warm, COLD at the bottom to WARM in the sun ---------- */
+function wordladderN() {
+  let o = bgFill("#FFC27A", "#6FA8E8", { light: "#FFF2C2", lo: 0.8, lx: 50, ly: 0, vig: 0.15 });
+  o += glowAt(200, -10, 110, "#FFF3B0", 0.95, 30);
+  const cloud = (x, y, s, op) => `<g fill="#fff" opacity="${op}"><circle cx="${x}" cy="${y}" r="${s}"/><circle cx="${x + s}" cy="${y - s * 0.45}" r="${s * 1.2}"/><circle cx="${x + s * 2.1}" cy="${y}" r="${s * 0.9}"/><rect x="${x}" y="${y}" width="${s * 2.1}" height="${s * 0.9}"/></g>`;
+  o += cloud(20, 250, 22, 0.55) + cloud(300, 300, 26, 0.5) + cloud(318, 120, 16, 0.45);
+  // rails, narrowing toward the top
+  const railL = (t) => 70 + t * 40, railR = (t) => 330 - t * 40; // t: 0 bottom … 1 top
+  const Y = (t) => 410 - t * 400;
+  for (const [x0, x1] of [[railL(0), railL(1)], [railR(0), railR(1)]]) {
+    o += `<path d="M${x0} ${Y(0)} L${x1} ${Y(1)}" stroke="#7A4B22" stroke-width="20" stroke-linecap="round"/><path d="M${x0 - 4} ${Y(0)} L${x1 - 4} ${Y(1)}" stroke="#B07A45" stroke-width="7" stroke-linecap="round"/>`;
+  }
+  const words = [["COLD", -1], ["CORD", 2], ["CARD", 1], ["WARD", 0], ["WARM", 3]];
+  words.forEach(([w, ch], i) => {
+    const t = 0.1 + i * 0.19, y = Y(t), xl = railL(t) - 4, xr = railR(t) + 4, k = 1 - t * 0.22;
+    const ts = 46 * k, g = 6 * k, W = 4 * ts + 3 * g, x0 = 200 - W / 2;
+    o += `<rect x="${xl}" y="${y - 6}" width="${xr - xl}" height="14" rx="7" fill="#6B3E1E"/>`;
+    [...w].forEach((c, j) => {
+      const hot = j === ch, top = i === words.length - 1;
+      const face = top ? "#FFD23F" : hot ? "#FFFFFF" : "#FFF6E6", side = top ? "#D99A12" : "#D9C9A3";
+      o += slab(x0 + j * (ts + g), y - ts / 2 - 4, ts, ts, ts * 0.2, face, side, ts * 0.1) + T(x0 + j * (ts + g) + ts / 2, y - 4 + ts * 0.03, c, ts * 0.6, hot ? "#E5484D" : top ? "#7A3E0C" : "#2B3150");
+    });
+  });
+  o += sparkle(110, 60, 10, "#FFFFFF") + sparkle(300, 40, 7, "#FFFFFF", 0.9);
+  return o;
+}
+
+/** Three of the game's own card pictures (src/games/memory/art.ts: 0 ladybug, 14 butterfly, 17 owl). */
+const MEM_ART_N = { 0: "<ellipse cx=\"50\" cy=\"88\" rx=\"30\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M24 52 L13 47 M22 64 L11 66 M27 76 L17 83 M76 52 L87 47 M78 64 L89 66 M73 76 L83 83\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"31\" r=\"14\" fill=\"#14303A\"/><path d=\"M44 20 Q40 10 33 10\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M56 20 Q60 10 67 10\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"33\" cy=\"10\" r=\"3\" fill=\"#14303A\"/><circle cx=\"67\" cy=\"10\" r=\"3\" fill=\"#14303A\"/><circle cx=\"44.5\" cy=\"27\" r=\"2.8\" fill=\"#fff\"/><circle cx=\"55.5\" cy=\"27\" r=\"2.8\" fill=\"#fff\"/><ellipse cx=\"50\" cy=\"61\" rx=\"30\" ry=\"26\" fill=\"#B92A28\"/><ellipse cx=\"50\" cy=\"59\" rx=\"29\" ry=\"25\" fill=\"#E8453C\"/><path d=\"M50 36 L50 83\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"37\" cy=\"50\" r=\"5.2\" fill=\"#14303A\"/><circle cx=\"63\" cy=\"50\" r=\"5.2\" fill=\"#14303A\"/><circle cx=\"34\" cy=\"66\" r=\"4.6\" fill=\"#14303A\"/><circle cx=\"66\" cy=\"66\" r=\"4.6\" fill=\"#14303A\"/><circle cx=\"43\" cy=\"77\" r=\"3.6\" fill=\"#14303A\"/><circle cx=\"57\" cy=\"77\" r=\"3.6\" fill=\"#14303A\"/><ellipse cx=\"37\" cy=\"44\" rx=\"7\" ry=\"3.6\" fill=\"#fff\" opacity=\".35\" transform=\"rotate(-32 37 44)\"/>", 14: "<ellipse cx=\"50\" cy=\"89\" rx=\"20\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M48 46 C40 24 22 14 12 22 C4 30 12 46 26 50 C34 52 42 50 48 48Z\" fill=\"#C2367F\"/><path d=\"M52 46 C60 24 78 14 88 22 C96 30 88 46 74 50 C66 52 58 50 52 48Z\" fill=\"#C2367F\"/><path d=\"M47 46 C40 28 24 20 16 26 C10 32 16 44 28 47 C36 49 42 48 47 47Z\" fill=\"#E255A1\"/><path d=\"M53 46 C60 28 76 20 84 26 C90 32 84 44 72 47 C64 49 58 48 53 47Z\" fill=\"#E255A1\"/><path d=\"M48 52 C38 54 24 60 24 72 C24 80 34 80 40 74 C44 70 46 62 48 54Z\" fill=\"#C2367F\"/><path d=\"M52 52 C62 54 76 60 76 72 C76 80 66 80 60 74 C56 70 54 62 52 54Z\" fill=\"#C2367F\"/><circle cx=\"26\" cy=\"34\" r=\"4.4\" fill=\"#FFD23F\"/><circle cx=\"74\" cy=\"34\" r=\"4.4\" fill=\"#FFD23F\"/><circle cx=\"34\" cy=\"68\" r=\"3\" fill=\"#FFD23F\"/><circle cx=\"66\" cy=\"68\" r=\"3\" fill=\"#FFD23F\"/><rect x=\"46\" y=\"36\" width=\"8\" height=\"40\" rx=\"4\" fill=\"#14303A\"/><path d=\"M48 38 Q44 26 38 22 M52 38 Q56 26 62 22\" fill=\"none\" stroke=\"#14303A\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", 17: "<ellipse cx=\"50\" cy=\"90\" rx=\"28\" ry=\"5.5\" fill=\"#14303A\" opacity=\".14\"/><path d=\"M22 46 C22 24 36 16 50 16 C64 16 78 24 78 46 L78 70 C78 84 66 90 50 90 C34 90 22 84 22 70Z\" fill=\"#8A5A2B\"/><path d=\"M22 22 L32 30 L24 36Z M78 22 L68 30 L76 36Z\" fill=\"#8A5A2B\"/><path d=\"M34 60 C34 52 42 50 50 50 C58 50 66 52 66 60 L66 72 C66 82 58 86 50 86 C42 86 34 82 34 72Z\" fill=\"#E9CFA0\"/><path d=\"M42 62 L45 65 L48 62 M52 62 L55 65 L58 62 M42 72 L45 75 L48 72 M52 72 L55 75 L58 72\" fill=\"none\" stroke=\"#B98A55\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"38\" cy=\"38\" r=\"11\" fill=\"#E9CFA0\"/><circle cx=\"62\" cy=\"38\" r=\"11\" fill=\"#E9CFA0\"/><circle cx=\"38\" cy=\"38\" r=\"7.5\" fill=\"#FFB020\"/><circle cx=\"62\" cy=\"38\" r=\"7.5\" fill=\"#FFB020\"/><circle cx=\"38\" cy=\"38\" r=\"4.2\" fill=\"#14303A\"/><circle cx=\"62\" cy=\"38\" r=\"4.2\" fill=\"#14303A\"/><circle cx=\"39.5\" cy=\"36.5\" r=\"1.4\" fill=\"#fff\"/><circle cx=\"63.5\" cy=\"36.5\" r=\"1.4\" fill=\"#fff\"/><path d=\"M46 44 L54 44 L50 52Z\" fill=\"#F07A2A\"/><path d=\"M40 88 L38 93 M46 89 L46 94 M54 89 L54 94 M60 88 L62 93\" stroke=\"#F07A2A\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>" };
+
+/* ---------- Memory Match: a fresh card back (indigo with a gold sunburst), a found pair and a card mid-turn ---------- */
+function memBackN(x, y, w, h) {
+  const id = U("mb"), c = U("mc");
+  let o = `<rect x="${f(x)}" y="${f(y + 7)}" width="${f(w)}" height="${f(h)}" rx="14" fill="#1B1650"/>`;
+  o += `<defs><linearGradient id="${id}" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#5B4FE0"/><stop offset="1" stop-color="#2E2585"/></linearGradient><clipPath id="${c}"><rect x="${f(x + 7)}" y="${f(y + 7)}" width="${f(w - 14)}" height="${f(h - 14)}" rx="9"/></clipPath></defs>`;
+  o += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="14" fill="#FFF6E2"/><rect x="${f(x + 7)}" y="${f(y + 7)}" width="${f(w - 14)}" height="${f(h - 14)}" rx="9" fill="url(#${id})"/>`;
+  const cx = x + w / 2, cy = y + h / 2;
+  let rays = "";
+  for (let a = 0; a < 360; a += 22.5) { const r = (a * Math.PI) / 180, r2 = ((a + 9) * Math.PI) / 180; rays += `<path d="M${f(cx)} ${f(cy)} L${f(cx + Math.cos(r) * w)} ${f(cy + Math.sin(r) * w)} L${f(cx + Math.cos(r2) * w)} ${f(cy + Math.sin(r2) * w)}Z"/>`; }
+  o += `<g clip-path="url(#${c})" fill="#FFFFFF" opacity=".08">${rays}</g>`;
+  o += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(w * 0.24)}" fill="none" stroke="#FFC93C" stroke-width="3"/>`;
+  o += `<path d="M${f(cx)} ${f(cy - w * 0.15)} L${f(cx + w * 0.045)} ${f(cy - w * 0.045)} L${f(cx + w * 0.15)} ${f(cy)} L${f(cx + w * 0.045)} ${f(cy + w * 0.045)} L${f(cx)} ${f(cy + w * 0.15)} L${f(cx - w * 0.045)} ${f(cy + w * 0.045)} L${f(cx - w * 0.15)} ${f(cy)} L${f(cx - w * 0.045)} ${f(cy - w * 0.045)}Z" fill="#FFC93C"/>`;
+  for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) o += `<circle cx="${f(cx + dx * w * 0.3)}" cy="${f(cy + dy * h * 0.36)}" r="2.6" fill="#FFC93C" opacity=".8"/>`;
+  return o;
+}
+function memFaceN(x, y, w, h, art, glow) {
+  let o = glow ? glowAt(x + w / 2, y + h / 2, w * 0.7, "#FFE28A", 0.6, 14) : "";
+  o += slab(x, y, w, h, 14, "#FFFBF0", "#E2D3AE", 7);
+  if (glow) o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#FFC93C" stroke-width="4"/>`;
+  const s = (w * 0.86) / 100;
+  return o + `<g transform="translate(${f(x + (w - 100 * s) / 2)} ${f(y + (h - 100 * s) / 2)}) scale(${f(s)})">${art}</g>`;
+}
+function memoryN() {
+  let o = bgFill("#FFC8DD", "#F28AB3", { light: "#FFF2F7", lo: 0.6, vig: 0.18 });
+  const A = MEM_ART_N;
+  const W = 94, H = 114, G = 14, x0 = 200 - (3 * W + 2 * G) / 2 + 4, y0 = 16;
+  o += `<g transform="rotate(-5 200 200)">`;
+  const at = (c, r) => [x0 + c * (W + G), y0 + r * (H + G)];
+  const layout = [["back", "fox", "back"], ["owl", "flip", "back"], ["back", "owl", "back"]];
+  void layout;
+  const L = [[["b"], [A[0], 0], ["b"]], [[A[17], 1], ["flip"], ["b"]], [["b"], [A[17], 1], [A[14], 0]]];
+  L.forEach((row, r) => row.forEach((k, c) => {
+    const [x, y] = at(c, r);
+    if (k[0] === "b") o += memBackN(x, y, W, H);
+    else if (k[0] === "flip") {
+      const w = W * 0.3, cx = x + W / 2;
+      o += `<path d="M${f(cx - w / 2)} ${f(y + 10)} L${f(cx + w / 2)} ${f(y + 2)} L${f(cx + w / 2)} ${f(y + H + 2)} L${f(cx - w / 2)} ${f(y + H + 10)}Z" fill="#E2D3AE"/>`;
+      o += `<path d="M${f(cx - w / 2)} ${f(y + 6)} L${f(cx + w / 2 - 7)} ${f(y)} L${f(cx + w / 2 - 7)} ${f(y + H)} L${f(cx - w / 2)} ${f(y + H + 6)}Z" fill="#FFFBF0"/>`;
+      o += `<path d="M${f(cx - w / 2)} ${f(y + 6)} L${f(cx - w / 2 + 10)} ${f(y + 5)} L${f(cx - w / 2 + 10)} ${f(y + H + 5)} L${f(cx - w / 2)} ${f(y + H + 6)}Z" fill="#4A3FC8"/>`;
+      o += `<path d="M${f(cx - W * 0.6)} ${f(y + H * 0.3)} Q${f(cx - W * 0.4)} ${f(y + H * 0.5)} ${f(cx - W * 0.6)} ${f(y + H * 0.7)} M${f(cx + W * 0.6)} ${f(y + H * 0.3)} Q${f(cx + W * 0.4)} ${f(y + H * 0.5)} ${f(cx + W * 0.6)} ${f(y + H * 0.7)}" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/>`;
+    } else o += memFaceN(x, y, W, H, k[0], k[1] === 1);
+  }));
+  o += `</g>`;
+  o += sparkle(40, 210, 10, "#FFFFFF") + sparkle(372, 300, 8, "#FFFFFF", 0.9) + sparkle(200, 392, 6, "#FFFFFF", 0.8);
+  return o;
+}
+
+/* ---------- Snake (B): as in the game: lime snake with teal stripes on dark water, apple on its lily pad ---------- */
+function snakeB() {
+  const [wd, wu] = rg("#2E7A88", "#123842", 45, 40, 75);
+  let o = wd + `<rect width="400" height="400" fill="${wu}"/>`;
+  const s = 72;
+  o += `<g transform="rotate(-8 200 200)">`;
+  let grid = "";
+  for (let i = -3; i < 10; i++) grid += `<path d="M${i * s} -200 V600 M-200 ${i * s} H600"/>`;
+  o += `<g stroke="#fff" stroke-width="1.4" opacity=".07">${grid}</g>`;
+  for (const [x, y, r] of [[80, 330, 40], [330, 90, 30], [300, 360, 26]]) o += `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.4}" fill="none" stroke="#9AEAEC" stroke-width="2" opacity=".18"/>`;
+  const C = (i, j) => [i * s + s / 2, j * s + s / 2];
+  // tail first … head last (head at 3,2 heading right toward the apple at 4,2)
+  const cells = [[-1, 4], [0, 4], [1, 4], [2, 4], [2, 3], [1, 3], [0, 3], [0, 2], [0, 1], [1, 1], [2, 1], [2, 2], [3, 2]];
+  const d = "M" + cells.map((c) => C(...c).join(" ")).join(" L");
+  const W = s * 0.86;
+  o += `<path d="${d}" stroke="#04283A" stroke-opacity=".35" stroke-width="${W}" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(${s * 0.08} ${s * 0.14})"/>`;
+  o += `<path d="${d}" stroke="#6FD23A" stroke-width="${W}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  o += `<path d="${d}" stroke="#1FC4B6" stroke-width="${W}" fill="none" stroke-dasharray="${s * 0.32} ${s * 0.48}" stroke-linejoin="round"/>`;
+  o += `<path d="${d}" stroke="#F0FFC8" stroke-opacity=".45" stroke-width="${s * 0.16}" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(${-s * 0.12} ${-s * 0.14})"/>`;
+  // head, facing right
+  const [hx, hy] = C(3, 2), r = s * 0.5;
+  const [hd, hu] = rg("#D6FF8A", "#3A8A14", 35, 25, 90);
+  o += hd + `<ellipse cx="${hx + r * 0.1}" cy="${hy}" rx="${r * 0.95}" ry="${r * 0.85}" fill="${hu}"/>`;
+  o += `<path d="M${hx + r * 0.95} ${hy} H${hx + r * 1.35} L${hx + r * 1.5} ${hy - r * 0.12} M${hx + r * 1.35} ${hy} L${hx + r * 1.5} ${hy + r * 0.12}" stroke="#E5263F" stroke-width="${s * 0.06}" stroke-linecap="round" fill="none"/>`;
+  for (const side of [-1, 1]) o += `<circle cx="${hx + r * 0.35}" cy="${hy + side * r * 0.42}" r="${r * 0.32}" fill="#fff"/><circle cx="${hx + r * 0.45}" cy="${hy + side * r * 0.42}" r="${r * 0.17}" fill="#06151E"/><circle cx="${hx + r * 0.5}" cy="${hy + side * r * 0.42 - r * 0.07}" r="${r * 0.06}" fill="#fff"/>`;
+  // the apple on its lily pad, as the game serves it
+  const [ax, ay] = C(4, 2);
+  o += `<ellipse cx="${ax + s * 0.04}" cy="${ay + s * 0.18}" rx="${s * 0.46}" ry="${s * 0.36}" fill="#04283A" opacity=".25"/>`;
+  const [pd, pu] = rg("#9BE36B", "#3F8C1E", 35, 35, 70);
+  const pr = s * 0.46, py = ay + s * 0.12;
+  o += pd + `<path d="M${ax} ${py} L${f(ax + Math.cos(0.35) * pr)} ${f(py + Math.sin(0.35) * pr)} A${pr} ${pr} 0 1 1 ${f(ax + Math.cos(-0.05) * pr)} ${f(py + Math.sin(-0.05) * pr)}Z" fill="${pu}"/>`;
+  o += glowAt(ax, ay - s * 0.05, s * 0.5, "#FFF6C8", 0.35, 12);
+  const R = s * 0.38, [ad, au] = rg("#FF9A9A", "#8F0C16", 35, 30, 85);
+  o += ad + `<path d="M${ax} ${ay - R * 0.7} C${ax - R * 0.5} ${ay - R * 1.1} ${ax - R * 1.15} ${ay - R * 0.7} ${ax - R} ${ay + R * 0.05} C${ax - R * 0.9} ${ay + R * 0.8} ${ax - R * 0.4} ${ay + R * 0.95} ${ax} ${ay + R * 0.75} C${ax + R * 0.4} ${ay + R * 0.95} ${ax + R * 0.9} ${ay + R * 0.8} ${ax + R} ${ay + R * 0.05} C${ax + R * 1.15} ${ay - R * 0.7} ${ax + R * 0.5} ${ay - R * 1.1} ${ax} ${ay - R * 0.7}Z" fill="${au}"/>`;
+  o += `<path d="M${ax - R * 0.55} ${ay - R * 0.35} Q${ax - R * 0.7} ${ay + R * 0.05} ${ax - R * 0.5} ${ay + R * 0.35}" stroke="#fff" stroke-width="${R * 0.16}" stroke-linecap="round" fill="none" opacity=".55"/>`;
+  o += `<path d="M${ax} ${ay - R * 0.7} Q${ax + R * 0.05} ${ay - R * 1.1} ${ax + R * 0.2} ${ay - R * 1.25}" stroke="#5A3A12" stroke-width="${R * 0.14}" stroke-linecap="round" fill="none"/>`;
+  o += `<path d="M${ax + R * 0.15} ${ay - R * 1.05} C${ax + R * 0.5} ${ay - R * 1.5} ${ax + R * 1} ${ay - R * 1.35} ${ax + R * 1.05} ${ay - R * 1.15} C${ax + R * 0.75} ${ay - R * 0.85} ${ax + R * 0.4} ${ay - R * 0.85} ${ax + R * 0.15} ${ay - R * 1.05}Z" fill="#5FB32A"/>`;
+  o += `</g>`;
+  o += sparkle(366, 150, 10) + sparkle(340, 228, 6, "#FFF6C8", 0.85) + sparkle(56, 50, 7, "#FFF6C8", 0.7);
+  return o;
+}
+
+/* ---------- Nonograms (B): a little sailboat appearing, square by square ---------- */
+function nonogramsB() {
+  return nonogramsN(true);
+}
+
 const COVERS = {
-  minesweeper, sudoku: sudokuB, wordsearch, crossword, tictactoe, connect4, snake, chess, solitaire, spider, freecell, mahjong,
-  2048: g2048, battleship, wordguess, blockpuzzle, checkers, bubbleshooter, jigsaw, ludo, reversi, watersort, nonograms, dominoes,
+  minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake, chess: chessN,
+  solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers,
+  bubbleshooter: bubbleshooterN, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms, dominoes: dominoesN,
   spacerocks,
   minigolf,
   brickbreaker,
@@ -2530,12 +3334,14 @@ const COVERS = {
   yatzy,
   dotsandboxes,
   cribbage,
-  memory,
+  memory: memoryN,
   shutthebox,
   morris,
   truco,
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
+// earlier designs kept for reference, and drafts not yet chosen
+void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snakeN, void nonogramsN, void wordladderN, void snakeB, void nonogramsB;
 void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
