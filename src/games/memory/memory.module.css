@@ -111,37 +111,41 @@
   -webkit-backface-visibility: hidden;
 }
 .back {
-  color: var(--splash);
-  box-shadow:
-    0 4px 0 #052430,
-    inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+  /* the night-indigo back with the gold star, as on the cover: a cream rim around an indigo panel */
+  background: #fff6e2;
+  box-shadow: 0 4px 0 #1b1650;
 }
 .back::before {
-  /* ripples and a sprinkle of dots */
+  /* the indigo panel with faint rays */
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: calc(var(--cw) * 0.09);
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.08) 0deg 9deg, transparent 9deg 22.5deg),
+    linear-gradient(155deg, #5b4fe0 0%, #2e2585 100%);
+}
+.back::after {
+  /* four little gold dots near the corners */
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 50%, transparent 0 40%, rgba(255, 255, 255, 0.1) 41% 44%, transparent 45% 57%, rgba(255, 255, 255, 0.07) 58% 61%, transparent 62%),
-    radial-gradient(rgba(255, 255, 255, 0.1) 1.2px, transparent 1.8px) 0 0 / 10px 10px;
-}
-.back_critters {
-  background: linear-gradient(155deg, #1d8fa8 0%, #0f5a6e 70%, #0b4655 100%);
-}
-.back_garden {
-  background: linear-gradient(155deg, #2f8a52 0%, #1b5a35 70%, #154a2b 100%);
-}
-.back_mixed {
-  background: linear-gradient(155deg, #6464c4 0%, #33357e 70%, #282a66 100%);
+    radial-gradient(circle at 20% 14%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
+    radial-gradient(circle at 80% 14%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
+    radial-gradient(circle at 20% 86%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%),
+    radial-gradient(circle at 80% 86%, rgba(255, 201, 60, 0.85) 0 3%, transparent 3.4%);
 }
 .emblem {
   position: relative;
-  width: 44%;
+  z-index: 1;
+  width: 54%;
   height: auto;
   filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
 }
 .backLogo {
   position: relative;
+  z-index: 1;
   max-width: 66%;
   max-height: 46%;
   padding: 4px;
@@ -438,9 +442,7 @@
     width: 26px;
   }
   .back {
-    box-shadow:
-      0 3px 0 #052430,
-      inset 0 0 0 1.5px rgba(255, 255, 255, 0.1);
+    box-shadow: 0 3px 0 #1b1650;
   }
   .front {
     box-shadow: 0 3px 0 #d9c9a3;

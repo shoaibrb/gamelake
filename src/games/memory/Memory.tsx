@@ -157,17 +157,15 @@ const Card = memo(function Card(p: CardProps) {
       aria-disabled={!p.live || undefined}
     >
       <span className={s.inner}>
-        <span className={`${s.face} ${s.back} ${s[`back_${p.theme}`]}`} aria-hidden="true">
+        <span className={`${s.face} ${s.back}`} aria-hidden="true">
           {p.logo ? (
             // the sponsor's logo in the middle of every card back (gamelake.com only)
             // eslint-disable-next-line @next/next/no-img-element -- sponsor picture served by the API
             <img className={s.backLogo} src={p.logo} alt={p.logoAlt} />
           ) : (
             <svg className={s.emblem} viewBox="0 0 40 40" aria-hidden="true">
-              <path d="M20 20.5 L36.4 17.6 C37 28.5 29.6 36 20 36 C10.6 36 4 29 4 20.5 C4 11.2 11.2 5 20 5 C26.8 5 32 8.4 34.6 13.4Z" fill="currentColor" />
-              <path d="M20 20.5 L9.5 11.5 M20 20.5 L7 27 M20 20.5 L24 33.5" stroke="rgba(0,0,0,.16)" strokeWidth="1.3" strokeLinecap="round" />
-              <path d="M27 27.5 C24 27.5 22 25.8 21.6 23.6 C23.6 23.4 25.6 24.4 27 26.4 C28.4 24.4 30.4 23.4 32.4 23.6 C32 25.8 30 27.5 27 27.5Z" fill="#F48FB1" />
-              <path d="M27 27 C25.4 25 25.4 21.6 27 19.2 C28.6 21.6 28.6 25 27 27Z" fill="#E2457F" />
+              <circle cx="20" cy="20" r="16" fill="none" stroke="#FFC93C" strokeWidth="2" />
+              <path d="M20 10 L23 17 L30 20 L23 23 L20 30 L17 23 L10 20 L17 17Z" fill="#FFC93C" />
             </svg>
           )}
         </span>
