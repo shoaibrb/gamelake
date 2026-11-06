@@ -7,22 +7,36 @@ import {
   DROP_Y,
   DROPS,
   FLIP,
-  HOP_X,
-  HOPS,
   HZ,
   LANES,
   LANE_Y,
+  MOON_X,
+  MOONS,
   PIVOTS,
   R,
-  SAUCER,
+  RAMPS,
+  WHIRL,
   cos,
+  missionOf,
+  newBall,
   newGame,
   sin,
   step,
+  whirlOpen,
   type Game,
 } from "./engine";
 
-export type Goal = "mb" | "jackpot" | "orbit" | "hop" | "lanes" | "drops";
+export type Goal =
+  | "jackpot"
+  | "relight"
+  | "lock"
+  | "drops"
+  | "bay"
+  | "light"
+  | "moon"
+  | "orbit"
+  | "lanes"
+  | "final";
 export type Aim = {
   goal: Goal;
   /** What to hit. */
@@ -60,26 +74,16 @@ function trace(): Shot[] {
     for (let u = 0.12; u <= 0.95; u += 0.06) {
       const g = newGame("medium", 7);
       const spot = spotOn(f, u);
-      g.balls = [
-        {
-          x: spot.x,
-          y: spot.y,
-          vx: 0,
-          vy: 0,
-          held: 0,
-          noCap: 0,
-          auto: -1,
-          still: 0,
-          over: 0,
-        },
-      ];
+      // the Whirlpool open, so shots into it are traced to the hole
+      g.drops = [true, true, true];
+      g.balls = [newBall(spot.x, spot.y)];
       const path: [number, number][] = [[spot.x, spot.y]];
-      for (let k = 1; k <= HZ * 0.9 && g.balls.length; k++) {
+      for (let k = 1; k <= HZ * 1.1 && g.balls.length; k++) {
         step(g, f ? 2 : 1, 0);
         g.ev.length = 0;
         const b = g.balls[0];
         if (b && k % 6 === 0) path.push([b.x, b.y]);
-        if (b?.held) break;
+        if (b?.held || (b && b.ramp >= 0 && b.rs > 60)) break;
       }
       out.push({ f, u, spot, path });
     }
@@ -87,41 +91,36 @@ function trace(): Shot[] {
   return out;
 }
 
-/** The next thing worth shooting for, from what's lit on the table. */
-export function goalOf(g: Game): {
-  goal: Goal;
-  targets: { x: number; y: number }[];
-} {
-  if (g.multiball && g.jackpotLit)
-    return { goal: "jackpot", targets: [SAUCER] };
-  if (g.multiball)
-    return {
-      goal: "orbit",
-      targets: [
-        { x: 31, y: 330 },
-        { x: 337, y: 340 },
-      ],
-    };
-  if (g.mbLit) return { goal: "mb", targets: [SAUCER] };
-  const hops = HOPS.map((y, i) =>
-    g.hop[i] ? null : { x: HOP_X + 10, y },
-  ).filter((p): p is { x: number; y: number } => !!p);
-  const drops = DROPS.map((x, i) =>
-    g.drops[i] ? null : { x, y: DROP_Y + 10 },
-  ).filter((p): p is { x: number; y: number } => !!p);
-  // the kickbacks first when they're out (they save balls), then the multiplier, then multiball
-  if (!g.kick[0] && !g.kick[1] && drops.length)
-    return { goal: "drops", targets: drops };
-  if (g.mult < 3 && !g.lanes.every(Boolean))
-    return {
-      goal: "lanes",
-      targets: LANES.map((x, i) =>
-        g.lanes[i] ? null : { x, y: LANE_Y + 30 },
-      ).filter((p): p is { x: number; y: number } => !!p),
-    };
-  if (hops.length) return { goal: "hop", targets: hops };
-  if (drops.length) return { goal: "drops", targets: drops };
-  return { goal: "lanes", targets: LANES.map((x) => ({ x, y: LANE_Y + 30 })) };
+/** The mouths of the ramps, the right orbit and the Whirlpool: what the shots aim at. */
+const BAY = { x: (RAMPS[0].mouth.x0 + RAMPS[0].mouth.x1) / 2, y: RAMPS[0].mouth.y - 6 };
+const LIGHT = { x: (RAMPS[1].mouth.x0 + RAMPS[1].mouth.x1) / 2, y: RAMPS[1].mouth.y - 6 };
+const ORBIT = { x: 476, y: 520 };
+type P = { x: number; y: number };
+const some = (l: (P | null)[]) => l.filter((p): p is P => !!p);
+
+/** The next thing worth shooting for, from what's lit on the table and the current mission. */
+export function goalOf(g: Game): { goal: Goal; targets: P[] } {
+  if (g.multiball && g.jackpotLit) return { goal: "jackpot", targets: [WHIRL] };
+  if (g.multiball) return { goal: "relight", targets: [LIGHT, BAY] };
+  const drops = some(DROPS.map((x, i) => (g.drops[i] ? null : { x, y: DROP_Y + 12 })));
+  const moons = some(MOONS.map((y, i) => (g.moon[i] ? null : { x: MOON_X - 12, y })));
+  switch (missionOf(g)) {
+    case "lanes":
+      return {
+        goal: "lanes",
+        targets: some(LANES.map((x, i) => (g.lanes[i] ? null : { x, y: LANE_Y + 40 }))),
+      };
+    case "bay":
+      return { goal: "bay", targets: [BAY] };
+    case "lock":
+      return whirlOpen(g) ? { goal: "lock", targets: [WHIRL] } : { goal: "drops", targets: drops };
+    case "light":
+      return { goal: "light", targets: [LIGHT] };
+    case "moon":
+      return { goal: "moon", targets: moons.length ? moons : [{ x: MOON_X - 12, y: MOONS[0] }] };
+    default:
+      return { goal: "final", targets: [BAY, LIGHT, ORBIT, ...(whirlOpen(g) ? [WHIRL] : [])] };
+  }
 }
 
 /** The best shot for the next goal: the flipper spot whose traced path passes closest to a target. */
@@ -161,7 +160,8 @@ export function flipNow(g: Game, aim: Aim): boolean {
   return g.balls.some(
     (b) =>
       !b.held &&
-      (b.x - aim.spot.x) ** 2 + (b.y - aim.spot.y) ** 2 < 16 * 16 &&
-      b.vy > -150,
+      b.ramp < 0 &&
+      (b.x - aim.spot.x) ** 2 + (b.y - aim.spot.y) ** 2 < 22 * 22 &&
+      b.vy > -210,
   );
 }

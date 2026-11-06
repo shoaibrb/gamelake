@@ -5,8 +5,8 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  /* the table is 400 × 720: as wide as the height left on screen allows */
-  width: min(100%, 440px, max(250px, calc((100dvh - 250px) * 0.5556)));
+  /* the table is 560 × 1000: as wide as the height left on screen allows */
+  width: min(100%, 440px, max(250px, calc((100dvh - 290px) * 0.56)));
   min-width: min(100%, 240px);
   margin: 4px auto;
   border-radius: 22px 22px 14px 14px;
@@ -19,7 +19,7 @@
 .canvas {
   display: block;
   width: 100%;
-  aspect-ratio: 400 / 720;
+  aspect-ratio: 560 / 1000;
   touch-action: none;
   outline: none;
   cursor: pointer;
@@ -105,7 +105,7 @@
 }
 @media (max-width: 640px) {
   .field {
-    width: min(100%, max(250px, calc((100dvh - 290px) * 0.5556)));
+    width: min(100%, max(250px, calc((100dvh - 330px) * 0.56)));
   }
 }
 
@@ -117,3 +117,33 @@
   }
 }
 
+
+.mission {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0 auto 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #06100d;
+  border: 1px solid #2c4b57;
+  color: #c8f03c;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+}
+.mission b {
+  font-weight: 800;
+  color: #f5efdc;
+}
+.missionProg {
+  font-variant-numeric: tabular-nums;
+  color: #ffb46b;
+  font-weight: 700;
+}

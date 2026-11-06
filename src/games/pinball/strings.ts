@@ -28,12 +28,15 @@ export type PinballStrings = {
     skill: string;
     lane: string;
     mult: (n: number) => string;
-    hopAll: string;
-    mbLit: string;
+    lock: (n: number) => string;
+    whirlOpen: string;
     multiball: string;
     jackpot: string;
     jpLit: string;
-    drops: string;
+    rampBay: string;
+    rampLight: string;
+    rampBack: string;
+    moonAll: string;
     kickback: string;
     saved: string;
     drain: string[];
@@ -42,9 +45,16 @@ export type PinballStrings = {
     bumper: string[];
     orbit: string;
     newBall: (n: number, of: number) => string;
+    mission: (name: string) => string;
+    next: (name: string) => string;
+    final: string;
+    finalAgain: string;
     /** Hops' advice after a lost ball. */
     tips: string[];
   };
+  /** The six missions' short names, in order. */
+  missions: [string, string, string, string, string, string];
+  missionLabel: string;
   /** "Teach me": coached practice. `goal(goal, side)` is one sentence naming the shot and the flipper. */
   teach: {
     hello: string;
@@ -98,29 +108,45 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       ],
       launch: ["Wheee!", "There it goes!", "Up and around!"],
       skill: "Skill shot! Right in the lit lane!",
-      lane: "Lily lane!",
-      mult: (n) => `All three lanes! Scores ×${n}!`,
-      hopAll: "H-O-P! That's my name!",
-      mbLit: "Multiball is lit! Shoot my log!",
+      lane: "Top lane!",
+      mult: (n) => `L-A-K-E! Scores ×${n}!`,
+      lock: (n) => `Ball locked! ${n} of 3.`,
+      whirlOpen: "The Whirlpool is open: lock a ball in it!",
       multiball: "MULTIBALL! Keep them all up!",
       jackpot: "JACKPOT!",
-      jpLit: "Jackpot's lit in my log again!",
-      drops: "All the lily pads down!",
+      jpLit: "The jackpot is lit in the Whirlpool again!",
+      rampBay: "Into Reed Bay!",
+      rampLight: "Up to the lighthouse!",
+      rampBack: "Not quite up the ramp. Hit it harder!",
+      moonAll: "M-O-O-N! The kickback is lit!",
       kickback: "Kickback! Back you go!",
       saved: "Saved it! Have that one back.",
       drain: ["Oh no, down the drain!", "Splash… it got away.", "So close!"],
       lastBall: "Last ball. You can do it!",
       combo: (n) => `Combo ×${n}!`,
       bumper: ["Boing!", "Bonk!", "Pop pop!"],
-      orbit: "Round the lake!",
+      orbit: "All the way round!",
       newBall: (n, of) => `Ball ${n} of ${of}. Here we go!`,
+      mission: (name) => `Mission complete: ${name}!`,
+      next: (name) => `Next mission: ${name}.`,
+      final: "Midnight Lake! Ramps, the loop and the Whirlpool all score big. Make three!",
+      finalAgain: "Midnight Lake starts again. Three big shots!",
       tips: [
         "Tip: hold a flipper up to catch the ball, then aim.",
-        "Tip: light all three top lanes to raise the multiplier.",
-        "Tip: hit H, O and P, then shoot my log for multiball!",
-        "Tip: knock down all four lily pads to light the kickbacks.",
+        "Tip: light all four top lanes to raise the multiplier.",
+        "Tip: knock down the three drop targets, then lock balls in the Whirlpool for multiball.",
+        "Tip: spell M-O-O-N on the right to light the kickback.",
       ],
     },
+    missions: [
+      "Light L-A-K-E",
+      "25 bounces in Reed Bay",
+      "Lock 3 in the Whirlpool",
+      "5 Lighthouse ramps",
+      "Spell M-O-O-N",
+      "Midnight Lake: 3 big shots",
+    ],
+    missionLabel: "Mission",
     teach: {
       hello:
         "Teach me is on: I'll show you what to shoot for and when to flip. Coached games don't count for best scores.",
@@ -129,16 +155,16 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "FLIP!",
       goal: (goal, side) =>
         ({
-          drops:
-            "Knock down the lily pads to light the kickbacks: flip the {s} flipper when the ball reaches the lime dot.",
-          lanes:
-            "Go for the top lanes to raise your multiplier: flip the {s} flipper when the ball reaches the lime dot.",
-          hop: "Hit the H-O-P targets to light multiball: flip the {s} flipper when the ball reaches the lime dot.",
-          mb: "Multiball is lit, so shoot my log: flip the {s} flipper when the ball reaches the lime dot.",
-          jackpot:
-            "The jackpot is lit in my log: flip the {s} flipper when the ball reaches the lime dot.",
-          orbit:
-            "Shoot an orbit to relight the jackpot: flip the {s} flipper when the ball reaches the lime dot.",
+          jackpot: "The jackpot is lit in the Whirlpool: flip the {s} flipper when the ball reaches the lime dot.",
+          relight: "Shoot a ramp to relight the jackpot: flip the {s} flipper when the ball reaches the lime dot.",
+          lock: "The Whirlpool is open, so lock a ball in it: flip the {s} flipper when the ball reaches the lime dot.",
+          drops: "Knock down the drop targets to open the Whirlpool: flip the {s} flipper when the ball reaches the lime dot.",
+          bay: "Shoot the Reed Bay ramp: flip the {s} flipper when the ball reaches the lime dot.",
+          light: "Shoot the Lighthouse ramp: flip the {s} flipper when the ball reaches the lime dot.",
+          moon: "Hit the M-O-O-N targets: flip the {s} flipper when the ball reaches the lime dot.",
+          orbit: "Loop the ball round the top: flip the {s} flipper when the ball reaches the lime dot.",
+          lanes: "Go for the top lanes to light L-A-K-E: flip the {s} flipper when the ball reaches the lime dot.",
+          final: "Midnight Lake: every ramp, loop and Whirlpool shot scores big. Flip the {s} flipper when the ball reaches the lime dot.",
         })[goal].replace("{s}", ["left", "right"][side]),
     },
     dmd: {
@@ -186,29 +212,45 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       ],
       launch: ["¡Yuju!", "¡Allá va!", "¡Arriba y a dar la vuelta!"],
       skill: "¡Tiro de habilidad! ¡Justo en el carril encendido!",
-      lane: "¡Carril de nenúfar!",
-      mult: (n) => `¡Los tres carriles! ¡Puntos ×${n}!`,
-      hopAll: "¡H-O-P! ¡Ese soy yo!",
-      mbLit: "¡Multibola encendido! ¡Apunta a mi tronco!",
-      multiball: "¡MULTIBOLA! ¡Mantenlas todas arriba!",
+      lane: "¡Carril de arriba!",
+      mult: (n) => `¡L-A-K-E! ¡Puntos ×${n}!`,
+      lock: (n) => `¡Bola retenida! ${n} de 3.`,
+      whirlOpen: "¡El Remolino está abierto: retén una bola dentro!",
+      multiball: "¡MULTIBOLA! ¡Mantenlas todas en juego!",
       jackpot: "¡JACKPOT!",
-      jpLit: "¡El jackpot vuelve a estar en mi tronco!",
-      drops: "¡Todos los nenúfares abajo!",
+      jpLit: "¡El jackpot vuelve a estar en el Remolino!",
+      rampBay: "¡A la Bahía de Juncos!",
+      rampLight: "¡Hasta el faro!",
+      rampBack: "No llegó arriba de la rampa. ¡Dale más fuerte!",
+      moonAll: "¡M-O-O-N! ¡Rebote encendido!",
       kickback: "¡Rebote! ¡De vuelta arriba!",
       saved: "¡Salvada! Aquí la tienes otra vez.",
       drain: ["¡Oh no, se coló!", "Splash… se escapó.", "¡Por poco!"],
       lastBall: "Última bola. ¡Tú puedes!",
       combo: (n) => `¡Combo ×${n}!`,
       bumper: ["¡Boing!", "¡Bonk!", "¡Pop pop!"],
-      orbit: "¡Vuelta al lago!",
+      orbit: "¡La vuelta completa!",
       newBall: (n, of) => `Bola ${n} de ${of}. ¡Vamos!`,
+      mission: (name) => `¡Misión cumplida: ${name}!`,
+      next: (name) => `Siguiente misión: ${name}.`,
+      final: "¡Lago de medianoche! Las rampas, la vuelta y el Remolino dan muchos puntos. ¡Consigue tres!",
+      finalAgain: "El Lago de medianoche empieza de nuevo. ¡Tres tiros grandes!",
       tips: [
         "Consejo: mantén un flipper arriba para atrapar la bola y apuntar.",
-        "Consejo: enciende los tres carriles de arriba para subir el multiplicador.",
-        "Consejo: golpea H, O y P y mete la bola en mi tronco para el multibola.",
-        "Consejo: tumba los cuatro nenúfares para encender los rebotes.",
+        "Consejo: enciende los cuatro carriles de arriba para subir el multiplicador.",
+        "Consejo: tumba las tres dianas abatibles y retén bolas en el Remolino para el multibola.",
+        "Consejo: completa M-O-O-N a la derecha para encender el rebote.",
       ],
     },
+    missions: [
+      "Enciende L-A-K-E",
+      "25 rebotes en la Bahía de Juncos",
+      "Retén 3 en el Remolino",
+      "5 rampas del faro",
+      "Completa M-O-O-N",
+      "Lago de medianoche: 3 tiros grandes",
+    ],
+    missionLabel: "Misión",
     teach: {
       hello:
         "Enséñame está activado: te mostraré a qué apuntar y cuándo golpear. Las partidas con ayuda no cuentan para el récord.",
@@ -217,16 +259,16 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "¡YA!",
       goal: (goal, side) =>
         ({
-          drops:
-            "Tumba los nenúfares para encender los rebotes: golpea con el flipper {s} cuando la bola llegue al punto verde.",
-          lanes:
-            "Ve a por los carriles de arriba para subir el multiplicador: golpea con el flipper {s} cuando la bola llegue al punto verde.",
-          hop: "Golpea los blancos H-O-P para encender el multibola: usa el flipper {s} cuando la bola llegue al punto verde.",
-          mb: "El multibola está encendido, apunta a mi tronco: golpea con el flipper {s} cuando la bola llegue al punto verde.",
-          jackpot:
-            "El jackpot está en mi tronco: golpea con el flipper {s} cuando la bola llegue al punto verde.",
-          orbit:
-            "Haz una órbita para volver a encender el jackpot: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          jackpot: "El jackpot está en el Remolino: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          relight: "Lanza a una rampa para volver a encender el jackpot: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          lock: "El Remolino está abierto, retén una bola dentro: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          drops: "Tumba las dianas abatibles para abrir el Remolino: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          bay: "Lanza a la rampa de la Bahía de Juncos: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          light: "Lanza a la rampa del faro: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          moon: "Golpea las dianas M-O-O-N: usa el flipper {s} cuando la bola llegue al punto verde.",
+          orbit: "Haz que la bola dé la vuelta por arriba: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          lanes: "Ve a por los carriles de arriba para encender L-A-K-E: golpea con el flipper {s} cuando la bola llegue al punto verde.",
+          final: "Lago de medianoche: cada rampa, vuelta o tiro al Remolino da muchos puntos. Golpea con el flipper {s} cuando la bola llegue al punto verde.",
         })[goal].replace("{s}", ["izquierdo", "derecho"][side]),
     },
     dmd: {
@@ -273,29 +315,45 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       ],
       launch: ["Uhuuu!", "Lá vai ela!", "Sobe e dá a volta!"],
       skill: "Tiro de habilidade! Bem na pista acesa!",
-      lane: "Pista da vitória-régia!",
-      mult: (n) => `As três pistas! Pontos ×${n}!`,
-      hopAll: "H-O-P! Esse sou eu!",
-      mbLit: "Multibola aceso! Mire no meu tronco!",
+      lane: "Pista de cima!",
+      mult: (n) => `L-A-K-E! Pontos ×${n}!`,
+      lock: (n) => `Bola presa! ${n} de 3.`,
+      whirlOpen: "O Redemoinho está aberto: prenda uma bola nele!",
       multiball: "MULTIBOLA! Segure todas em jogo!",
       jackpot: "JACKPOT!",
-      jpLit: "O jackpot voltou para o meu tronco!",
-      drops: "Todas as folhas no chão!",
+      jpLit: "O jackpot voltou para o Redemoinho!",
+      rampBay: "Para a Baía dos Juncos!",
+      rampLight: "Até o farol!",
+      rampBack: "Não subiu a rampa toda. Bata mais forte!",
+      moonAll: "M-O-O-N! Rebote aceso!",
       kickback: "Rebote! Volta pra cima!",
       saved: "Salvei! Toma a bola de volta.",
       drain: ["Ah não, caiu!", "Splash… escapou.", "Quase!"],
       lastBall: "Última bola. Você consegue!",
       combo: (n) => `Combo ×${n}!`,
       bumper: ["Boing!", "Bonk!", "Pop pop!"],
-      orbit: "Volta no lago!",
+      orbit: "A volta completa!",
       newBall: (n, of) => `Bola ${n} de ${of}. Lá vamos nós!`,
+      mission: (name) => `Missão cumprida: ${name}!`,
+      next: (name) => `Próxima missão: ${name}.`,
+      final: "Lago da meia-noite! As rampas, a volta e o Redemoinho valem muitos pontos. Acerte três!",
+      finalAgain: "O Lago da meia-noite começa de novo. Três tiros grandes!",
       tips: [
         "Dica: segure um flipper erguido para prender a bola e mirar.",
-        "Dica: acenda as três pistas do topo para subir o multiplicador.",
-        "Dica: acerte H, O e P e mire no meu tronco para o multibola!",
-        "Dica: derrube as quatro vitórias-régias para acender os rebotes.",
+        "Dica: acenda as quatro pistas do topo para subir o multiplicador.",
+        "Dica: derrube os três alvos e prenda bolas no Redemoinho para o multibola.",
+        "Dica: complete M-O-O-N à direita para acender o rebote.",
       ],
     },
+    missions: [
+      "Acenda L-A-K-E",
+      "25 batidas na Baía dos Juncos",
+      "Prenda 3 no Redemoinho",
+      "5 rampas do farol",
+      "Complete M-O-O-N",
+      "Lago da meia-noite: 3 tiros grandes",
+    ],
+    missionLabel: "Missão",
     teach: {
       hello:
         "Me ensina está ligado: vou mostrar onde mirar e quando bater. Jogos com ajuda não contam para o recorde.",
@@ -303,16 +361,16 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "JÁ!",
       goal: (goal, side) =>
         ({
-          drops:
-            "Derrube as vitórias-régias para acender os rebotes: bata com o flipper {s} quando a bola chegar ao ponto verde.",
-          lanes:
-            "Mire nas pistas do topo para subir o multiplicador: bata com o flipper {s} quando a bola chegar ao ponto verde.",
-          hop: "Acerte os alvos H-O-P para acender o multibola: bata com o flipper {s} quando a bola chegar ao ponto verde.",
-          mb: "O multibola está aceso, mire no meu tronco: bata com o flipper {s} quando a bola chegar ao ponto verde.",
-          jackpot:
-            "O jackpot está aceso no meu tronco: bata com o flipper {s} quando a bola chegar ao ponto verde.",
-          orbit:
-            "Faça uma órbita para reacender o jackpot: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          jackpot: "O jackpot está no Redemoinho: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          relight: "Acerte uma rampa para reacender o jackpot: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          lock: "O Redemoinho está aberto, prenda uma bola nele: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          drops: "Derrube os alvos para abrir o Redemoinho: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          bay: "Acerte a rampa da Baía dos Juncos: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          light: "Acerte a rampa do farol: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          moon: "Acerte os alvos M-O-O-N: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          orbit: "Faça a bola dar a volta por cima: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          lanes: "Mire nas pistas do topo para acender L-A-K-E: bata com o flipper {s} quando a bola chegar ao ponto verde.",
+          final: "Lago da meia-noite: cada rampa, volta ou tiro no Redemoinho vale muito. Bata com o flipper {s} quando a bola chegar ao ponto verde.",
         })[goal].replace("{s}", ["esquerdo", "direito"][side]),
     },
     dmd: {
@@ -353,35 +411,51 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Vırak! Çek ve bırak!",
+        "Geri çek ve bırak!",
         "Hazır mısın? Topu fırlat!",
-        "Gölü ışıl ışıl yapalım!",
+        "Hadi gölü aydınlatalım!",
       ],
-      launch: ["Yuhuu!", "İşte gidiyor!", "Yukarı ve etrafından!"],
-      skill: "Ustalık atışı! Tam yanan şeritte!",
-      lane: "Nilüfer şeridi!",
-      mult: (n) => `Üç şerit birden! Puanlar ×${n}!`,
-      hopAll: "H-O-P! Bu benim adım!",
-      mbLit: "Çoklu top hazır! Kütüğüme nişan al!",
+      launch: ["Vuhuu!", "İşte gidiyor!", "Yukarı ve etrafından!"],
+      skill: "Beceri atışı! Tam yanan şeritte!",
+      lane: "Üst şerit!",
+      mult: (n) => `L-A-K-E! Puanlar ×${n}!`,
+      lock: (n) => `Top kilitlendi! 3'te ${n}.`,
+      whirlOpen: "Girdap açık: içine bir top kilitle!",
       multiball: "ÇOKLU TOP! Hepsini oyunda tut!",
       jackpot: "JACKPOT!",
-      jpLit: "Jackpot yine kütüğümde!",
-      drops: "Bütün nilüferler devrildi!",
+      jpLit: "Jackpot yine Girdap'ta yanıyor!",
+      rampBay: "Sazlık Koyu'na!",
+      rampLight: "Deniz fenerine kadar!",
+      rampBack: "Rampanın tepesine çıkamadı. Daha sert vur!",
+      moonAll: "M-O-O-N! Geri tepme yandı!",
       kickback: "Geri tepme! Yukarı dön!",
       saved: "Kurtardım! Al bakalım tekrar.",
       drain: ["Eyvah, kaçtı!", "Şap… gitti.", "Az kalsın!"],
       lastBall: "Son top. Yapabilirsin!",
       combo: (n) => `Kombo ×${n}!`,
       bumper: ["Boing!", "Bonk!", "Pıt pıt!"],
-      orbit: "Gölün etrafında!",
-      newBall: (n, of) => `Top ${n}/${of}. Hadi bakalım!`,
+      orbit: "Tam tur!",
+      newBall: (n, of) => `${of} toptan ${n}. top. Hadi bakalım!`,
+      mission: (name) => `Görev tamam: ${name}!`,
+      next: (name) => `Sıradaki görev: ${name}.`,
+      final: "Gece Yarısı Gölü! Rampalar, tur ve Girdap çok puan veriyor. Üç tane yap!",
+      finalAgain: "Gece Yarısı Gölü yeniden başlıyor. Üç büyük atış!",
       tips: [
-        "İpucu: topu yakalamak için paleti yukarıda tut, sonra nişan al.",
-        "İpucu: çarpanı artırmak için üstteki üç şeridi de yak.",
-        "İpucu: H, O ve P'ye vur, sonra çoklu top için kütüğüme gönder!",
-        "İpucu: geri tepmeleri yakmak için dört nilüferi de devir.",
+        "İpucu: topu yakalamak için bir flipper'ı yukarıda tut, sonra nişan al.",
+        "İpucu: çarpanı artırmak için üstteki dört şeridi de yak.",
+        "İpucu: üç düşen hedefi devir, sonra çoklu top için Girdap'a top kilitle.",
+        "İpucu: geri tepmeyi yakmak için sağdaki M-O-O-N hedeflerini tamamla.",
       ],
     },
+    missions: [
+      "L-A-K-E'yi yak",
+      "Sazlık Koyu'nda 25 sekme",
+      "Girdap'a 3 top kilitle",
+      "5 kez fener rampası",
+      "M-O-O-N'u tamamla",
+      "Gece Yarısı Gölü: 3 büyük atış",
+    ],
+    missionLabel: "Görev",
     teach: {
       hello:
         "Öğret açık: neye nişan alacağını ve ne zaman vuracağını göstereceğim. Yardımlı oyunlar rekora sayılmaz.",
@@ -389,16 +463,16 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "VUR!",
       goal: (goal, side) =>
         ({
-          drops:
-            "Geri tepmeleri yakmak için nilüferleri devir: top yeşil noktaya gelince {s} paletle vur.",
-          lanes:
-            "Çarpanı artırmak için üst şeritlere git: top yeşil noktaya gelince {s} paletle vur.",
-          hop: "Çoklu topu yakmak için H-O-P hedeflerine vur: top yeşil noktaya gelince {s} paletle vur.",
-          mb: "Çoklu top hazır, kütüğüme nişan al: top yeşil noktaya gelince {s} paletle vur.",
-          jackpot:
-            "Jackpot kütüğümde yanıyor: top yeşil noktaya gelince {s} paletle vur.",
-          orbit:
-            "Jackpot'u yeniden yakmak için yörüngeye at: top yeşil noktaya gelince {s} paletle vur.",
+          jackpot: "Jackpot Girdap'ta yanıyor: top yeşil noktaya gelince {s} flipper'a bas.",
+          relight: "Jackpot'u yeniden yakmak için bir rampaya at: top yeşil noktaya gelince {s} flipper'a bas.",
+          lock: "Girdap açık, içine bir top kilitle: top yeşil noktaya gelince {s} flipper'a bas.",
+          drops: "Girdap'ı açmak için düşen hedefleri devir: top yeşil noktaya gelince {s} flipper'a bas.",
+          bay: "Sazlık Koyu rampasına at: top yeşil noktaya gelince {s} flipper'a bas.",
+          light: "Fener rampasına at: top yeşil noktaya gelince {s} flipper'a bas.",
+          moon: "M-O-O-N hedeflerini vur: top yeşil noktaya gelince {s} flipper'a bas.",
+          orbit: "Topu yukarıdan tam tur attır: top yeşil noktaya gelince {s} flipper'a bas.",
+          lanes: "L-A-K-E'yi yakmak için üst şeritlere git: top yeşil noktaya gelince {s} flipper'a bas.",
+          final: "Gece Yarısı Gölü: her rampa, tur ve Girdap atışı çok puan veriyor. Top yeşil noktaya gelince {s} flipper'a bas.",
         })[goal].replace("{s}", ["sol", "sağ"][side]),
     },
     dmd: {
@@ -441,33 +515,49 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       start: [
         "Tirez et lâchez !",
         "Prêt ? Lancez la bille !",
-        "Illuminons le lac !",
+        "On illumine le lac !",
       ],
-      launch: ["Youpi !", "La voilà partie !", "En haut et tout autour !"],
+      launch: ["Youpi !", "Et c'est parti !", "Ça monte et ça tourne !"],
       skill: "Tir d'adresse ! Pile dans le couloir allumé !",
-      lane: "Couloir nénuphar !",
-      mult: (n) => `Les trois couloirs ! Points ×${n} !`,
-      hopAll: "H-O-P ! C'est mon nom !",
-      mbLit: "Multibille allumé ! Visez ma souche !",
+      lane: "Couloir du haut !",
+      mult: (n) => `L-A-K-E ! Points ×${n} !`,
+      lock: (n) => `Bille bloquée ! ${n} sur 3.`,
+      whirlOpen: "Le Tourbillon est ouvert : bloquez-y une bille !",
       multiball: "MULTIBILLE ! Gardez-les toutes en jeu !",
       jackpot: "JACKPOT !",
-      jpLit: "Le jackpot est rallumé dans ma souche !",
-      drops: "Tous les nénuphars sont tombés !",
+      jpLit: "Le jackpot est de nouveau allumé dans le Tourbillon !",
+      rampBay: "Direction la Baie des Roseaux !",
+      rampLight: "Jusqu'au phare !",
+      rampBack: "La bille n'est pas montée jusqu'en haut. Frappez plus fort !",
+      moonAll: "M-O-O-N ! Le kickback est allumé !",
       kickback: "Kickback ! On remonte !",
       saved: "Sauvée ! Je vous la rends.",
       drain: ["Oh non, perdue !", "Plouf… elle s'est échappée.", "Presque !"],
       lastBall: "Dernière bille. Vous pouvez le faire !",
       combo: (n) => `Combo ×${n} !`,
       bumper: ["Boing !", "Bonk !", "Pop pop !"],
-      orbit: "Le tour du lac !",
+      orbit: "Le grand tour !",
       newBall: (n, of) => `Bille ${n} sur ${of}. C'est parti !`,
+      mission: (name) => `Mission accomplie : ${name} !`,
+      next: (name) => `Mission suivante : ${name}.`,
+      final: "Lac de minuit ! Les rampes, la boucle et le Tourbillon rapportent gros. Réussissez-en trois !",
+      finalAgain: "Le Lac de minuit recommence. Trois gros tirs !",
       tips: [
-        "Astuce : gardez un flip levé pour attraper la bille, puis visez.",
-        "Astuce : allumez les trois couloirs du haut pour monter le multiplicateur.",
-        "Astuce : touchez H, O et P, puis visez ma souche pour le multibille !",
-        "Astuce : faites tomber les quatre nénuphars pour allumer les kickbacks.",
+        "Astuce : gardez un flipper levé pour bloquer la bille, puis visez.",
+        "Astuce : allumez les quatre couloirs du haut pour augmenter le multiplicateur.",
+        "Astuce : faites tomber les trois cibles, puis bloquez des billes dans le Tourbillon pour la multibille.",
+        "Astuce : complétez M-O-O-N à droite pour allumer le kickback.",
       ],
     },
+    missions: [
+      "Allumer L-A-K-E",
+      "25 rebonds dans la Baie des Roseaux",
+      "Bloquer 3 billes dans le Tourbillon",
+      "5 rampes du phare",
+      "Compléter M-O-O-N",
+      "Lac de minuit : 3 gros tirs",
+    ],
+    missionLabel: "Mission",
     teach: {
       hello:
         "Apprends-moi est activé : je vous montre quoi viser et quand flipper. Les parties aidées ne comptent pas pour le record.",
@@ -476,17 +566,17 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "FLIP !",
       goal: (goal, side) =>
         ({
-          drops:
-            "Faites tomber les nénuphars pour allumer les kickbacks : flippez à {s} quand la bille arrive sur le point vert.",
-          lanes:
-            "Visez les couloirs du haut pour monter le multiplicateur : flippez à {s} quand la bille arrive sur le point vert.",
-          hop: "Touchez les cibles H-O-P pour allumer le multibille : flippez à {s} quand la bille arrive sur le point vert.",
-          mb: "Le multibille est allumé, visez ma souche : flippez à {s} quand la bille arrive sur le point vert.",
-          jackpot:
-            "Le jackpot est allumé dans ma souche : flippez à {s} quand la bille arrive sur le point vert.",
-          orbit:
-            "Faites une orbite pour rallumer le jackpot : flippez à {s} quand la bille arrive sur le point vert.",
-        })[goal].replace("{s}", ["gauche", "droite"][side]),
+          jackpot: "Le jackpot est dans le Tourbillon : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          relight: "Visez une rampe pour rallumer le jackpot : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          lock: "Le Tourbillon est ouvert, bloquez-y une bille : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          drops: "Faites tomber les cibles pour ouvrir le Tourbillon : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          bay: "Visez la rampe de la Baie des Roseaux : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          light: "Visez la rampe du phare : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          moon: "Touchez les cibles M-O-O-N : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          orbit: "Faites faire le tour du haut à la bille : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          lanes: "Visez les couloirs du haut pour allumer L-A-K-E : actionnez le flipper {s} quand la bille arrive sur le point vert.",
+          final: "Lac de minuit : chaque rampe, boucle ou tir dans le Tourbillon rapporte gros. Actionnez le flipper {s} quand la bille arrive sur le point vert.",
+        })[goal].replace("{s}", ["gauche", "droit"][side]),
     },
     dmd: {
       ball: "BILLE",
@@ -528,35 +618,51 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
     },
     hop: {
       start: [
-        "Zieh und lass los!",
+        "Zurückziehen und loslassen!",
         "Bereit? Schieß die Kugel ab!",
         "Lass uns den See zum Leuchten bringen!",
       ],
-      launch: ["Juhu!", "Da fliegt sie!", "Hoch und rundherum!"],
+      launch: ["Juhu!", "Und los!", "Hoch und einmal rum!"],
       skill: "Skill Shot! Genau in die leuchtende Bahn!",
-      lane: "Seerosen-Bahn!",
-      mult: (n) => `Alle drei Bahnen! Punkte ×${n}!`,
-      hopAll: "H-O-P! So heiße ich!",
-      mbLit: "Multiball bereit! Ziel auf meinen Stamm!",
-      multiball: "MULTIBALL! Halte alle im Spiel!",
+      lane: "Obere Bahn!",
+      mult: (n) => `L-A-K-E! Punkte ×${n}!`,
+      lock: (n) => `Kugel gefangen! ${n} von 3.`,
+      whirlOpen: "Der Strudel ist offen: Fang dort eine Kugel!",
+      multiball: "MULTIBALL! Halt sie alle im Spiel!",
       jackpot: "JACKPOT!",
-      jpLit: "Der Jackpot leuchtet wieder in meinem Stamm!",
-      drops: "Alle Seerosen umgeworfen!",
+      jpLit: "Der Jackpot leuchtet wieder im Strudel!",
+      rampBay: "Ab in die Schilfbucht!",
+      rampLight: "Hoch zum Leuchtturm!",
+      rampBack: "Nicht ganz die Rampe hoch. Schlag fester!",
+      moonAll: "M-O-O-N! Der Kickback leuchtet!",
       kickback: "Kickback! Wieder hoch mit dir!",
       saved: "Gerettet! Hier hast du sie zurück.",
-      drain: ["Oh nein, durchgefallen!", "Platsch… weg ist sie.", "So knapp!"],
+      drain: ["Oh nein, weg ist sie!", "Platsch… entwischt.", "Knapp daneben!"],
       lastBall: "Letzte Kugel. Du schaffst das!",
       combo: (n) => `Combo ×${n}!`,
       bumper: ["Boing!", "Bonk!", "Plopp plopp!"],
-      orbit: "Einmal um den See!",
+      orbit: "Einmal ganz rum!",
       newBall: (n, of) => `Kugel ${n} von ${of}. Los geht's!`,
+      mission: (name) => `Mission geschafft: ${name}!`,
+      next: (name) => `Nächste Mission: ${name}.`,
+      final: "Mitternachtssee! Rampen, die Runde oben und der Strudel bringen viele Punkte. Schaff drei!",
+      finalAgain: "Der Mitternachtssee beginnt von vorn. Drei große Treffer!",
       tips: [
-        "Tipp: Halte einen Flipper oben, um die Kugel zu fangen, dann ziel.",
-        "Tipp: Leuchte alle drei Bahnen oben auf, um den Multiplikator zu erhöhen.",
-        "Tipp: Triff H, O und P, dann ziel auf meinen Stamm für Multiball!",
-        "Tipp: Wirf alle vier Seerosen um, damit die Kickbacks leuchten.",
+        "Tipp: Halt einen Flipper oben, um die Kugel zu fangen, und ziel dann.",
+        "Tipp: Lass alle vier oberen Bahnen leuchten, um den Multiplikator zu erhöhen.",
+        "Tipp: Wirf die drei Fallziele um und fang dann Kugeln im Strudel für den Multiball.",
+        "Tipp: Mach M-O-O-N rechts komplett, damit der Kickback leuchtet.",
       ],
     },
+    missions: [
+      "L-A-K-E leuchten lassen",
+      "25 Treffer in der Schilfbucht",
+      "3 Kugeln im Strudel fangen",
+      "5-mal Leuchtturm-Rampe",
+      "M-O-O-N komplett",
+      "Mitternachtssee: 3 große Treffer",
+    ],
+    missionLabel: "Mission",
     teach: {
       hello:
         "Zeig's mir ist an: Ich zeige dir, worauf du zielst und wann du flipperst. Angeleitete Spiele zählen nicht für den Rekord.",
@@ -565,16 +671,16 @@ export const pinballStrings: Record<Locale, PinballStrings> = {
       flip: "JETZT!",
       goal: (goal, side) =>
         ({
-          drops:
-            "Wirf die Seerosen um, damit die Kickbacks leuchten: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
-          lanes:
-            "Ziel auf die Bahnen oben, um den Multiplikator zu erhöhen: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
-          hop: "Triff die H-O-P-Ziele für Multiball: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
-          mb: "Multiball leuchtet, also ziel auf meinen Stamm: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
-          jackpot:
-            "Der Jackpot leuchtet in meinem Stamm: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
-          orbit:
-            "Schieß einen Orbit, um den Jackpot wieder aufzuleuchten: flipper mit dem {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          jackpot: "Der Jackpot leuchtet im Strudel: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          relight: "Triff eine Rampe, damit der Jackpot wieder leuchtet: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          lock: "Der Strudel ist offen, fang dort eine Kugel: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          drops: "Wirf die Fallziele um, damit der Strudel aufgeht: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          bay: "Triff die Rampe zur Schilfbucht: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          light: "Triff die Leuchtturm-Rampe: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          moon: "Triff die M-O-O-N-Ziele: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          orbit: "Schick die Kugel oben einmal rum: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          lanes: "Ziel auf die oberen Bahnen, damit L-A-K-E leuchtet: Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
+          final: "Mitternachtssee: Jede Rampe, Runde oder jeder Strudel-Treffer bringt viele Punkte. Drück den {s} Flipper, wenn die Kugel den grünen Punkt erreicht.",
         })[goal].replace("{s}", ["linken", "rechten"][side]),
     },
     dmd: {

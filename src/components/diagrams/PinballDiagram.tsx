@@ -1,24 +1,32 @@
 import type { PinballDiagram, PinballPart } from "@/content/articles/types";
 import {
   ARCH_PTS,
+  BAY_BUMPERS,
+  BAY_FLOOR,
+  BAY_WALL,
+  BUBBLE,
   BUMPERS,
   CX,
   DROP_W,
   DROP_Y,
   DROPS,
   FLIP,
-  HOP_X,
-  HOPS,
+  INNER_PTS,
   LANE,
+  LANE_POSTS,
   LANES,
-  ORBIT_GUIDE,
+  MOON_X,
+  MOONS,
   PIVOTS,
   R,
-  SAUCER,
+  RAMP_MOUTHS,
+  RAMPS,
+  RORBIT,
   SEPARATOR,
   SLING,
   TH,
   TW,
+  WHIRL,
 } from "@/games/pinball/engine";
 import type { DiagramStrings } from "./strings";
 import { Arrow, C, Svg } from "./Diagram";
@@ -39,54 +47,41 @@ const SPOTS: Record<
   PinballPart,
   { at: [number, number]; to: [number, number][] }
 > = {
-  lanes: { at: [184, 34], to: [[184, 70]] },
-  bumpers: { at: [184, 290], to: [[184, 262]] },
-  hop: { at: [118, 410], to: [[66, 372]] },
-  drops: { at: [184, 380], to: [[184, 352]] },
-  saucer: { at: [292, 244], to: [[292, 278]] },
-  orbits: { at: [80, 172], to: [[30, 250]] },
+  lanes: { at: [274, 236], to: [[274, 204]] },
+  bumpers: { at: [300, 410], to: [[290, 380]] },
+  moon: { at: [380, 600], to: [[444, 520]] },
+  drops: { at: [262, 676], to: [[262, 632]] },
+  whirlpool: { at: [262, 456], to: [[262, 498]] },
+  bay: { at: [110, 660], to: [[90, 520]] },
+  ramps: {
+    at: [290, 560],
+    to: [
+      [197, 490],
+      [374, 500],
+    ],
+  },
+  orbits: { at: [150, 74], to: [[58, 300]] },
   slings: {
-    at: [184, 470],
+    at: [259, 800],
     to: [
-      [90, 530],
-      [278, 530],
+      [134, 800],
+      [384, 800],
     ],
   },
-  inlanes: { at: [118, 470], to: [[58, 520]] },
-  outlanes: { at: [60, 690], to: [[28, 640]] },
+  inlanes: { at: [140, 700], to: [[74, 760]] },
+  outlanes: { at: [420, 690], to: [[485, 760]] },
   flippers: {
-    at: [184, 590],
+    at: [259, 860],
     to: [
-      [150, 640],
-      [218, 640],
+      [205, 922],
+      [313, 922],
     ],
   },
-  plunger: { at: [330, 690], to: [[372, 700]] },
-  drain: { at: [184, 712], to: [[184, 690]] },
-  mult: { at: [184, 548], to: [[184, 530]] },
-  kickbacks: { at: [80, 620], to: [[34, 610]] },
+  plunger: { at: [440, 965], to: [[515, 941]] },
+  drain: { at: [259, 985], to: [[259, 955]] },
+  mult: { at: [259, 724], to: [[259, 748]] },
+  kickbacks: { at: [440, 860], to: [[485, 900]] },
 };
-
-function Lotus({ x, y, r }: { x: number; y: number; r: number }) {
-  return (
-    <g>
-      <circle cx={x + 2} cy={y + 3} r={r + 3} fill="#3f8c1e" />
-      <circle cx={x} cy={y} r={r + 2} fill="#5fae2c" />
-      {Array.from({ length: 8 }, (_, k) => (
-        <ellipse
-          key={k}
-          cx={x}
-          cy={y - r * 0.5}
-          rx={r * 0.34}
-          ry={r * 0.52}
-          fill={k % 2 ? "#ffb3cd" : "#ff7aa8"}
-          transform={`rotate(${k * 45} ${x} ${y})`}
-        />
-      ))}
-      <circle cx={x} cy={y} r={r * 0.3} fill="#ffc93c" />
-    </g>
-  );
-}
 
 function Flipper({ f, up }: { f: number; up: boolean }) {
   const pv = PIVOTS[f];
@@ -95,8 +90,8 @@ function Flipper({ f, up }: { f: number; up: boolean }) {
   const d = `M0 ${-r1} L${L} ${-r2} A${r2} ${r2} 0 0 1 ${L} ${r2} L0 ${r1} A${r1} ${r1} 0 0 1 0 ${-r1}Z`;
   return (
     <g transform={`translate(${pv.x} ${pv.y}) rotate(${(a * 180) / Math.PI})`}>
-      <path d={d} fill={C.lime} stroke="#4b8a12" strokeWidth={3} />
-      <circle r={3.2} fill={C.ink} />
+      <path d={d} fill={C.lime} stroke={C.cream} strokeWidth={3} />
+      <circle r={5} fill={C.ink} />
     </g>
   );
 }
@@ -111,9 +106,9 @@ export function Pinball({
   t: DiagramStrings["pinball"];
 }) {
   const flippersOnly = d.view === "flippers";
-  const y0 = flippersOnly ? 440 : 0;
+  const y0 = flippersOnly ? 640 : 0;
   const h = TH - y0;
-  const rail = (pts: number[][], w = 5) => (
+  const rail = (pts: number[][], w = 6, color: string = C.cream) => (
     <>
       <path
         d={line(pts)}
@@ -126,195 +121,192 @@ export function Pinball({
       <path
         d={line(pts)}
         fill="none"
-        stroke={C.cream}
+        stroke={color}
         strokeWidth={w}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
     </>
   );
-  const sling = (side: number) => {
-    const X = (x: number) => (side ? mx(x) : x);
-    const pts = [SLING.a, SLING.b, SLING.c].map(([x, y]) => [X(x), y]);
-    return (
-      <g key={`s${side}`}>
-        <path
-          d={`${line(pts)}Z`}
-          fill={C.cream}
-          stroke={C.ink}
-          strokeWidth={3}
-          strokeLinejoin="round"
-        />
-        <path
-          d={line([pts[0], pts[2]])}
-          stroke={C.orange}
-          strokeWidth={4}
-          strokeLinecap="round"
-        />
-      </g>
-    );
-  };
   const flip = d.flippers ?? ["down", "down"];
+  const lantern = (x: number, y: number, r: number, key: string) => (
+    <g key={key}>
+      <circle cx={x} cy={y} r={r + 2} fill="#0a1a2a" stroke="#2bb5b0" strokeWidth={4} />
+      <circle cx={x} cy={y} r={r - 6} fill="#ffd76a" />
+      <circle cx={x - (r - 6) * 0.3} cy={y - (r - 6) * 0.32} r={(r - 6) * 0.22} fill="#fff" />
+    </g>
+  );
   return (
     <Svg
       alt={alt}
       viewBox={`0 ${y0} ${TW} ${h}`}
-      maxWidth={flippersOnly ? 460 : 340}
+      maxWidth={flippersOnly ? 460 : 380}
     >
       <defs>
-        <linearGradient id="pbWater" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#38c6cf" />
-          <stop offset="1" stopColor="#0f7383" />
+        <linearGradient id="pbLake" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#081631" />
+          <stop offset="0.42" stopColor="#10305a" />
+          <stop offset="0.78" stopColor="#11566a" />
+          <stop offset="1" stopColor="#167a76" />
         </linearGradient>
       </defs>
-      <rect x={0} y={y0} width={TW} height={h} fill={C.water} rx={16} />
+      <rect x={0} y={y0} width={TW} height={h} fill="#0b161c" rx={24} />
       <path
-        d={`M12 ${TH} ${line(ARCH_PTS).replace("M", "L")} L${LANE.x1} ${TH}Z`}
-        fill="url(#pbWater)"
+        d={`M24 ${TH} ${line(ARCH_PTS).replace("M", "L")} L536 ${TH}Z`}
+        fill="url(#pbLake)"
       />
       <rect
         x={LANE.x0}
         y={LANE.top}
         width={LANE.x1 - LANE.x0}
         height={TH - LANE.top}
-        fill="#0d5f6c"
+        fill="rgba(6,18,26,0.55)"
       />
-      {rail(ARCH_PTS, 6)}
-      {rail(
-        [
-          [12, 190],
-          [12, TH],
-        ],
-        6,
-      )}
-      {rail(
-        [
-          [LANE.x1, 190],
-          [LANE.x1, TH],
-        ],
-        6,
-      )}
+      <path
+        d={`${line([[24, 404], ...BAY_WALL.slice(0, -1), ...BAY_FLOOR.slice().reverse()])}Z`}
+        fill="rgba(10,42,74,0.7)"
+      />
+      {rail(ARCH_PTS)}
+      {rail([
+        [24, 300],
+        [24, TH],
+      ])}
+      {rail([
+        [536, 300],
+        [536, TH],
+      ])}
       {rail([
         [LANE.x0, LANE.top],
         [LANE.x0, TH],
       ])}
+      {rail(INNER_PTS)}
+      {rail([
+        [RORBIT.x, RORBIT.top],
+        [RORBIT.x, RORBIT.bottom],
+      ])}
+      {rail(BAY_WALL.slice(0, -1), 5, "#9fe0ff")}
+      {rail(BAY_FLOOR, 5, "#9fe0ff")}
       {[0, 1].map((side) => {
         const X = (x: number) => (side ? mx(x) : x);
+        const sl = [SLING.a, SLING.b, SLING.c].map(([x, y]) => [X(x), y]);
         return (
           <g key={side}>
-            {rail(
-              [
-                [X(ORBIT_GUIDE.x), ORBIT_GUIDE.top + (side ? 26 : 0)],
-                [X(ORBIT_GUIDE.x), ORBIT_GUIDE.bottom],
-              ],
-              6,
-            )}
-            {rail([
-              [X(12), 430],
-              [X(30), 460],
-            ])}
             {rail(SEPARATOR.map(([x, y]) => [X(x), y]))}
-            {sling(side)}
-            <circle
-              cx={X(44)}
-              cy={490}
-              r={5}
+            {rail([
+              [X(92), 640],
+              [X(92), 812],
+            ])}
+            <path
+              d={`${line(sl)}Z`}
               fill={C.orange}
-              stroke={C.ink}
-              strokeWidth={2}
+              stroke={C.cream}
+              strokeWidth={4}
+              strokeLinejoin="round"
             />
           </g>
         );
       })}
-      {[124, 164, 204, 244].map((x) => (
-        <g key={x}>
-          {rail(
-            [
-              [x, 60],
-              [x, 100],
-            ],
-            6,
-          )}
+      {RAMP_MOUTHS.map((m, k) => (
+        <g key={`m${k}`}>
+          {rail([m[0], m[1]])}
+          {rail([m[2], m[3]])}
         </g>
       ))}
-      {LANES.map((x) => (
-        <circle key={x} cx={x} cy={112} r={6.5} fill={C.lime} opacity={0.9} />
+      {LANE_POSTS.map((x) => (
+        <g key={`p${x}`}>
+          {rail([
+            [x, 116],
+            [x, 156],
+          ])}
+        </g>
       ))}
-      {BUMPERS.map((b) => (
-        <Lotus key={b.x * 1000 + b.y} x={b.x} y={b.y} r={b.r} />
-      ))}
-      {DROPS.map((x) => (
-        <ellipse
-          key={x}
-          cx={x}
-          cy={DROP_Y - 3}
-          rx={DROP_W / 2}
-          ry={7}
-          fill="#6fd23a"
-          stroke={C.ink}
-          strokeWidth={1.5}
-        />
-      ))}
-      {HOPS.map((y, i) => (
-        <g key={y}>
-          <rect
-            x={HOP_X - 3}
-            y={y - 12}
-            width={7}
-            height={24}
-            rx={2}
-            fill="#ff7aa8"
-            stroke={C.ink}
-            strokeWidth={1.5}
-          />
-          <circle cx={HOP_X + 22} cy={y} r={9} fill="#ff7aa8" />
-          <text
-            x={HOP_X + 22}
-            y={y + 4}
-            textAnchor="middle"
-            fontSize={11}
-            fontWeight={900}
-            fill={C.ink}
-          >
-            {"HOP"[i]}
+      {LANES.map((x, i) => (
+        <g key={`l${x}`}>
+          <circle cx={x} cy={186} r={13} fill={C.lime} stroke={C.ink} strokeWidth={2} />
+          <text x={x} y={191} textAnchor="middle" fontSize={14} fontWeight={800} fill={C.ink}>
+            {"LAKE"[i]}
           </text>
         </g>
       ))}
       <circle
-        cx={SAUCER.x}
-        cy={SAUCER.y}
-        r={16}
-        fill="#8a5a2b"
-        stroke="#5b3716"
+        cx={WHIRL.x}
+        cy={WHIRL.y}
+        r={40}
+        fill="none"
+        stroke="#7fe7d6"
         strokeWidth={2}
+        strokeDasharray="16 10"
       />
-      <circle cx={SAUCER.x} cy={SAUCER.y} r={10} fill="#2b1a0a" />
-      {[2, 3, 4, 5].map((n, k) => (
-        <g key={n}>
-          <circle
-            cx={CX - 36 + k * 24}
-            cy={520}
-            r={9}
-            fill="rgba(10,31,43,0.35)"
+      <circle cx={WHIRL.x} cy={WHIRL.y} r={WHIRL.r} fill="#020b14" stroke={C.lime} strokeWidth={3} />
+      {DROPS.map((x) => (
+        <rect
+          key={`d${x}`}
+          x={x - DROP_W / 2}
+          y={DROP_Y - 6}
+          width={DROP_W}
+          height={12}
+          fill={C.cream}
+          stroke={C.ink}
+          strokeWidth={2}
+        />
+      ))}
+      {MOONS.map((y, i) => (
+        <g key={`mo${y}`}>
+          <rect
+            x={MOON_X - 4}
+            y={y - 12}
+            width={9}
+            height={24}
+            rx={3}
+            fill={C.orange}
+            stroke={C.ink}
+            strokeWidth={2}
           />
-          <text
-            x={CX - 36 + k * 24}
-            y={524}
-            textAnchor="middle"
-            fontSize={10}
-            fontWeight={800}
-            fill={C.ink}
-          >
-            ×{n}
+          <circle cx={MOON_X - 24} cy={y} r={9} fill="#3a2f12" />
+          <text x={MOON_X - 24} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={900} fill="#ffd76a">
+            {"MOON"[i]}
           </text>
         </g>
       ))}
+      {BUMPERS.map((b, k) => lantern(b.x, b.y, b.r, `b${k}`))}
+      {BAY_BUMPERS.map((b, k) => (
+        <circle
+          key={`bb${k}`}
+          cx={b.x}
+          cy={b.y}
+          r={b.r}
+          fill="#d9f86a"
+          stroke="#56c8ff"
+          strokeWidth={3}
+        />
+      ))}
+      {lantern(BUBBLE.x, BUBBLE.y, BUBBLE.r, "bubble")}
+      {[2, 3, 4, 5].map((n, k) => (
+        <g key={`x${n}`}>
+          <circle cx={208 + k * 34} cy={762} r={14} fill="#173a4a" stroke={C.ink} strokeWidth={2} />
+          <text x={208 + k * 34} y={767} textAnchor="middle" fontSize={12} fontWeight={800} fill="#9fc3cd">
+            {n}×
+          </text>
+        </g>
+      ))}
+      {RAMPS.map((rp, k) => (
+        <path
+          key={`r${k}`}
+          d={line(rp.pts)}
+          fill="none"
+          stroke={k ? "rgba(191,246,238,0.6)" : "rgba(159,224,255,0.6)"}
+          strokeWidth={26}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      ))}
+      <circle cx={RAMPS[1].pts[11][0]} cy={RAMPS[1].pts[11][1]} r={16} fill="#ffd76a" stroke={C.ink} strokeWidth={3} />
       {/* plunger */}
       <rect
-        x={LANE.ball - 12}
+        x={LANE.ball - 15}
         y={LANE.rest}
-        width={24}
-        height={6}
+        width={30}
+        height={8}
         rx={2}
         fill={C.orange}
       />
@@ -330,9 +322,9 @@ export function Pinball({
               x2={s.pts[j + 1][0]}
               y2={s.pts[j + 1][1]}
               stroke={s.bad ? C.orange : C.lime}
-              strokeWidth={5}
+              strokeWidth={7}
               strokeLinecap="round"
-              strokeDasharray="2 9"
+              strokeDasharray="2 12"
             />
           ))}
           {s.pts.length > 1 && (
@@ -358,13 +350,13 @@ export function Pinball({
             stroke={C.ink}
             strokeWidth={1}
           />
-          <circle cx={b.x - 3} cy={b.y - 3} r={2.6} fill="#fff" />
+          <circle cx={b.x - 3.5} cy={b.y - 3.5} r={3} fill="#fff" />
         </g>
       ))}
       {(d.labels ?? []).map((part) => {
         const sp = SPOTS[part];
         const text = t[part];
-        const w = text.length * 7.4 + 16;
+        const w = text.length * 9.6 + 20;
         return (
           <g key={part}>
             {sp.to.map(([x, y], j) => (
@@ -393,7 +385,7 @@ export function Pinball({
                 <circle
                   cx={x}
                   cy={y}
-                  r={3.5}
+                  r={4.5}
                   fill="#fff"
                   stroke={C.ink}
                   strokeWidth={1.5}
@@ -402,18 +394,18 @@ export function Pinball({
             ))}
             <rect
               x={sp.at[0] - w / 2}
-              y={sp.at[1] - 11}
+              y={sp.at[1] - 14}
               width={w}
-              height={22}
-              rx={11}
+              height={28}
+              rx={14}
               fill={C.ink}
               opacity={0.88}
             />
             <text
               x={sp.at[0]}
-              y={sp.at[1] + 4.5}
+              y={sp.at[1] + 6}
               textAnchor="middle"
-              fontSize={13}
+              fontSize={17}
               fontWeight={800}
               fill={C.text}
             >

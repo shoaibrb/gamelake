@@ -33,6 +33,8 @@ import {
   CX,
   HZ,
   LANE,
+  MISSION_GOAL,
+  MISSIONS,
   RULES,
   TH,
   TW,
@@ -117,6 +119,8 @@ export function Pinball({ locale }: { locale: Locale }) {
     mult: 1,
     launch: true,
     multiball: false,
+    mission: 0,
+    mProg: 0,
   });
   const [best, setBest] = useState(0);
   const [mood, setMood] = useState<Mood>("idle");
@@ -205,13 +209,17 @@ export function Pinball({ locale }: { locale: Locale }) {
         mult: st.mult,
         launch: canLaunch(st),
         multiball: st.multiball,
+        mission: st.mission,
+        mProg: st.mProg,
       };
       return h.score === n.score &&
         h.ball === n.ball &&
         h.of === n.of &&
         h.mult === n.mult &&
         h.launch === n.launch &&
-        h.multiball === n.multiball
+        h.multiball === n.multiball &&
+        h.mission === n.mission &&
+        h.mProg === n.mProg
         ? h
         : n;
     });
@@ -435,19 +443,27 @@ export function Pinball({ locale }: { locale: Locale }) {
           F.sling[e.i ?? 0] = now;
           sfx.snap();
           break;
-        case "hop":
-          F.hop[e.i ?? 0] = now;
+        case "bay":
+          F.bay[e.i ?? 0] = now;
+          sfx.pop(5 + (e.i ?? 0));
+          haptic(6);
+          break;
+        case "bubble":
+          F.bubble = now;
+          sfx.pop(2);
+          haptic(8);
+          popup(e.x, e.y - 34, `+${e.v}`);
+          break;
+        case "moon":
+          F.moon[e.i ?? 0] = now;
           sfx.flag();
-          popup(e.x + 20, e.y, `+${e.v}`);
+          popup(e.x - 30, e.y, `+${e.v}`);
           break;
-        case "hopAll":
-          popup(e.x + 50, e.y - 20, "H-O-P!", true, "#ff7aa8");
+        case "moonAll":
+          popup(e.x - 60, e.y - 20, "M-O-O-N!", true, "#ffb46b");
           sfx.cascade(16);
-          say("win", h.hopAll, true);
+          say("win", h.moonAll, true);
           cheer("win");
-          break;
-        case "mbLit":
-          say("happy", h.mbLit, true);
           break;
         case "drop":
           F.drop[e.i ?? 0] = now;
@@ -459,10 +475,11 @@ export function Pinball({ locale }: { locale: Locale }) {
           }
           break;
         case "drops":
-          popup(e.x, e.y - 30, `+${e.v}`, true, "#c8f53b");
+          popup(e.x, e.y - 40, `+${e.v}`, true, "#c8f03c");
           sfx.cascade(12);
-          say("happy", h.drops, true);
-          cheer("happy");
+          break;
+        case "whirlOpen":
+          say("happy", h.whirlOpen, true);
           break;
         case "dropsUp":
           sfx.flag();
@@ -472,31 +489,76 @@ export function Pinball({ locale }: { locale: Locale }) {
         case "lane":
           F.lane[e.i ?? 0] = now;
           sfx.flag();
-          popup(e.x, e.y + 30, `+${e.v}`);
+          popup(e.x, e.y + 40, `+${e.v}`);
           say("happy", h.lane);
           break;
         case "lanesAll":
           sfx.cascade(10);
           break;
         case "mult":
-          popup(CX, 150, `×${e.i}`, true, "#ffc93c");
+          popup(CX, 220, `×${e.i}`, true, "#ffc93c");
           say("win", h.mult(e.i ?? 2), true);
           cheer("happy");
           break;
         case "skill":
-          popup(e.x, e.y + 40, `+${e.v}`, true, "#ffc93c");
+          popup(e.x, e.y + 50, `+${e.v}`, true, "#ffc93c");
           sfx.win();
           say("win", h.skill, true);
           cheer("win");
           break;
-        case "saucer":
-          F.saucer = now;
+        case "spin":
+          F.spin = now;
+          F.spinN = e.i ?? 1;
+          sfx.tap();
+          break;
+        case "lock":
+          F.whirl = now;
           sfx.pop(1);
-          popup(e.x, e.y - 26, `+${e.v}`);
+          popup(e.x, e.y - 34, `+${e.v}`);
+          say("happy", h.lock(e.i ?? 1), true);
+          break;
+        case "whirl":
+          F.whirl = now;
+          sfx.pop(1);
+          popup(e.x, e.y - 34, `+${e.v}`);
+          break;
+        case "kickOut":
+          sfx.snap();
+          break;
+        case "rampIn":
+          sfx.cascade(3);
+          break;
+        case "rampBack":
+          say("think", h.rampBack);
+          break;
+        case "ramp":
+          F.ramp[e.i ?? 0] = now;
+          sfx.cascade(e.i ? 14 : 10);
+          haptic(10);
+          popup(e.i ? 420 : 140, e.i ? 340 : 400, `+${e.v}`, true, e.i ? "#ffb46b" : "#9fe0ff");
+          say("happy", e.i ? h.rampLight : h.rampBay);
+          break;
+        case "mission":
+          popup(CX, 440, t.missions[e.i ?? 0], true, "#c8f03c");
+          particles.current?.fireworks();
+          sfx.win();
+          haptic([30, 30, 60]);
+          say("win", h.mission(t.missions[e.i ?? 0]), true);
+          cheer("win");
+          break;
+        case "mStart":
+          if ((e.i ?? 0) === 5) setTimeout(() => say("happy", h.final, true), 1600);
+          else if (st.tick > 10) setTimeout(() => say("think", h.next(t.missions[e.i ?? 0]), true), 1600);
+          break;
+        case "finalAgain":
+          say("think", h.finalAgain, true);
+          break;
+        case "finalShot":
+          popup(e.x, e.y - 40, `+${e.v}`, true, "#ffb46b");
           break;
         case "multiball":
-          F.saucer = now;
-          popup(CX, 300, t.dmd.multiball, true, "#c8f53b");
+          F.whirl = now;
+          popup(CX, 380, t.dmd.multiball, true, "#c8f03c");
           sfx.win();
           haptic([30, 30, 60]);
           say("win", h.multiball, true);
@@ -504,8 +566,8 @@ export function Pinball({ locale }: { locale: Locale }) {
           bigShake();
           break;
         case "jackpot":
-          F.saucer = now;
-          popup(CX, 280, `${t.dmd.jackpot}!`, true, "#ffc93c");
+          F.whirl = now;
+          popup(CX, 360, `${t.dmd.jackpot}!`, true, "#ffc93c");
           particles.current?.fireworks();
           sfx.win();
           haptic([40, 30, 80]);
@@ -985,7 +1047,7 @@ export function Pinball({ locale }: { locale: Locale }) {
     e.currentTarget.setPointerCapture(e.pointerId);
     fitView();
     const p = tableXY(e);
-    const lane = canLaunch(g.current) && p.x > LANE.x0 - 14 && p.y > 360;
+    const lane = canLaunch(g.current) && p.x > LANE.x0 - 14 && p.y > 500;
     const side = lane ? -1 : p.x < TW / 2 ? 0 : 1;
     pointers.current.set(e.pointerId, { side, x0: e.clientX, y0: e.clientY });
     if (side < 0) {
@@ -1165,6 +1227,15 @@ export function Pinball({ locale }: { locale: Locale }) {
         )
       }
     >
+      <div className={s.mission} aria-live="polite">
+        <b>
+          {t.missionLabel} {hud.mission + 1}/6
+        </b>
+        <span>{t.missions[hud.mission]}</span>
+        <span className={s.missionProg}>
+          {hud.mProg}/{MISSION_GOAL[MISSIONS[hud.mission]]}
+        </span>
+      </div>
       <div
         className={s.field}
         style={hideTable ? { filter: "blur(8px)" } : undefined}

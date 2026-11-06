@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Pinball tips that add up fast: flip one flipper at a time, catch the ball, aim with the flipper, build the multiplier early and make multiball count.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-06",
   answer:
     "To get better at pinball, **stop flipping both flippers at once**, **catch the ball** on a raised flipper so you can aim, and learn **where on the flipper** to hit the ball to send it where you want. Then play the rules: **build the multiplier early** on every ball, use ball save to take risks, and save your best shooting for **multiball**, where the jackpots are.",
   sections: [
@@ -38,14 +38,14 @@ const article: Article = {
             kind: "pinball",
             view: "flippers",
             flippers: ["up", "down"],
-            balls: [{ x: 116, y: 609 }],
+            balls: [{ x: 163, y: 878 }],
             shots: [
               {
                 pts: [
-                  [58, 505],
-                  [62, 560],
-                  [98, 592],
-                  [112, 603],
+                  [74, 690],
+                  [74, 790],
+                  [118, 845],
+                  [150, 868],
                 ],
               },
             ],
@@ -75,9 +75,9 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Near the base** (close to the pivot): almost straight up, into the lily pads and the lotus bumpers.",
-            "**In the middle:** up and to the right, towards Hops' log.",
-            "**Near the tip:** flatter and right across the table, towards the right-hand side.",
+            "**Near the base** (close to the pivot): almost straight up, into the three drop targets.",
+            "**In the middle:** up and to the right, into the Lighthouse ramp.",
+            "**Near the tip:** flatter and right across the table, up the right side and round the loop over the top.",
           ],
         },
         {
@@ -86,42 +86,43 @@ const article: Article = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 130, y: 619 },
-              { x: 146, y: 627 },
-              { x: 161, y: 634 },
+              { x: 191, y: 896 },
+              { x: 214, y: 912 },
+              { x: 226, y: 920 },
             ],
             shots: [
               {
                 pts: [
-                  [138, 600],
-                  [164, 514],
-                  [186, 410],
+                  [196, 878],
+                  [227, 775],
+                  [258, 650],
                 ],
               },
               {
                 pts: [
-                  [156, 610],
-                  [220, 485],
-                  [278, 352],
+                  [222, 892],
+                  [306, 700],
+                  [376, 506],
                 ],
               },
               {
                 pts: [
-                  [172, 618],
-                  [273, 494],
-                  [318, 440],
+                  [240, 902],
+                  [350, 741],
+                  [474, 578],
+                  [480, 420],
                 ],
               },
             ],
-            labels: ["drops", "saucer"],
+            labels: ["drops", "ramps", "orbits"],
           },
-          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the lily pad targets; from the middle ball an arrow points up and right at Hops' log; from the tip ball a flatter arrow points across to the right side.",
+          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets; from the middle ball an arrow points up and right into the Lighthouse ramp; from the tip ball a flatter arrow crosses the table and turns up the right side into the loop.",
           caption:
-            "Three shots from the left flipper, traced with the game's own physics. The right flipper mirrors them.",
+            "Three shots from the left flipper, traced with the game's own physics.",
         },
         {
           type: "p",
-          text: "The right flipper is the mirror image. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the one timing that hits Hops' log and you'll start multiball far more often.",
+          text: "The right flipper works the same way: near its base it sends the ball up into the Whirlpool and the bumpers, and from the middle it feeds the **Reed Bay ramp**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two ramp timings and the missions come much faster.",
         },
       ],
     },
@@ -130,15 +131,15 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every point on the table is multiplied by the multiplier, from ×1 up to ×5, and it resets when the ball drains. That makes the three **lily lanes** at the top the best early target on every ball: light all three to go up one step.",
+          text: "Every point on the table is multiplied by the multiplier, from ×1 up to ×5, and it resets when the ball drains. That makes the four **L-A-K-E lanes** at the top the best early target on every ball: light all four to go up one step.",
         },
         {
           type: "tip",
-          text: "Each flip moves the lit lanes one step sideways. When the ball is heading back to the top, tap a flipper to slide the dark lane under it.",
+          text: "Each flip moves the lit lanes one step sideways. When the ball is heading back to the top, tap a flipper to slide a dark lane under it.",
         },
         {
           type: "p",
-          text: "A jackpot is worth 5,000 at ×1 but 25,000 at ×5, so a few minutes spent on the lanes before going for multiball pays back many times.",
+          text: "A jackpot is worth 7,500 at ×1 but 37,500 at ×5, so a minute spent on the lanes before going for multiball pays back many times.",
         },
       ],
     },
@@ -147,11 +148,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "While the ball waits on the plunger, one top lane blinks orange. Hitting it on the launch scores **3,000** and lights a lane for the multiplier at the same time. Note how far you pulled when you get it and repeat that pull: the same pull sends the ball to the same lane.",
+          text: "While the ball waits on the plunger, one top lane blinks. Hitting it on the launch scores **5,000** and lights a lane for the multiplier at the same time. Note how far you pulled when you get it and repeat that pull: the same pull sends the ball to the same lane.",
         },
         {
           type: "p",
-          text: "Right after the launch, **ball save** is running (the lily pad between the flippers blinks): 15 seconds on Easy, 8 on Medium, 4 on Hard. This is the moment for risky shots like the orbits, because a drain costs nothing yet.",
+          text: "Right after the launch, **ball save** is running (the light between the flippers blinks): 15 seconds on Easy, 8 on Medium, 4 on Hard. This is the moment for risky shots like the loop and the ramps, because a drain costs nothing yet.",
         },
       ],
     },
@@ -160,7 +161,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Balls are lost in two places: straight down the middle between the flippers, and down the **outlanes** along the side walls. The middle you can defend with the flippers. The outlanes you can't, except with a **kickback**: the lit arrow at the foot of an outlane fires the ball back up once.",
+          text: "Balls are lost in two places: straight down the middle between the flippers, and down the **outlane** on the right, between the right slingshot and the shooter lane. The middle you can defend with the flippers. The outlane you can't, except with the **kickback**: the lit arrow at the foot of the outlane fires the ball back up once. The left side is safe: Reed Bay always empties into the left inlane.",
         },
         {
           type: "diagram",
@@ -170,30 +171,30 @@ const article: Article = {
             shots: [
               {
                 pts: [
-                  [34, 470],
-                  [28, 560],
-                  [28, 650],
+                  [478, 690],
+                  [478, 800],
+                  [478, 890],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [184, 560],
-                  [184, 640],
-                  [184, 700],
+                  [259, 800],
+                  [259, 890],
+                  [259, 975],
                 ],
                 bad: true,
               },
             ],
             labels: ["outlanes", "kickbacks", "drain"],
           },
-          alt: "The bottom of the pinball table with two orange arrows: one down the left outlane along the wall, one straight down between the flippers into the drain. Labels mark the outlane, the kickback arrow and the drain.",
+          alt: "The bottom of the pinball table with two orange arrows: one down the right outlane beside the shooter lane, one straight down between the flippers into the drain. Labels mark the outlane, the kickback arrow and the drain.",
           caption:
             "The two ways to lose a ball. A lit kickback saves one outlane ball.",
         },
         {
           type: "p",
-          text: "Knocking down all **four lily pads** in the middle lights both kickbacks, so on Medium and Hard it's worth clearing that bank early on every ball. On Easy the kickbacks are always lit and relight themselves.",
+          text: "Spelling **M-O-O-N** with the four targets on the right lights the kickback, so on Medium and Hard it's worth doing early on every ball. On Easy the kickback starts lit and relights itself.",
         },
       ],
     },
@@ -202,20 +203,24 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Light H-O-P with the three targets on the left, then shoot Hops' log. During multiball the log pays a **jackpot**; after each jackpot, shoot an **orbit** (the loops up either side wall) to light it again, then go back to the log.",
+          text: "Knock down the three drop targets to open the Whirlpool, then lock a ball in it. Do that three times and multiball starts with the jackpot lit. Shoot the Whirlpool for the **jackpot**; after each one, make a **ramp** or the **loop** to light it again, then go back to the Whirlpool.",
         },
         {
           type: "p",
-          text: "With three balls bouncing around it's easy to panic. Try this: **cradle one ball** on a flipper and keep it there while you play the others with the other flipper. When things calm down, shoot the cradled ball at the log. The 12-second ball save at the start of multiball means early drains are free.",
+          text: "With three balls bouncing around it's easy to panic. Try this: **cradle one ball** on a flipper and keep it there while you play the others with the other flipper. When things calm down, shoot the cradled ball where you need it. The 12-second ball save at the start of multiball means early drains are free.",
         },
       ],
     },
     {
-      heading: "8. String your big shots into combos",
+      heading: "8. Follow the missions and string combos",
       blocks: [
         {
           type: "p",
-          text: "Orbits, Hops' log, finishing H-O-P and finishing the lily pad bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as you keep the chain going. An orbit that comes back down to a flipper is a good start: catch it, aim, and go again.",
+          text: "The bar above the table shows your current mission, and each one pays a bonus from 5,000 up to 50,000. The missions point you at the shots that matter, in a sensible order: lanes first, then Reed Bay, the Whirlpool, the Lighthouse, M-O-O-N and finally **Midnight Lake**, where every ramp, loop and Whirlpool shot is worth 10,000 for 40 seconds. Progress isn't lost when a ball drains, so keep chipping away.",
+        },
+        {
+          type: "p",
+          text: "The ramps, the loop, the Whirlpool, M-O-O-N and the drop target bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as the chain goes on. The Lighthouse ramp is a good start: it drops the ball back to the right flipper, ready for the next shot.",
         },
       ],
     },
@@ -239,7 +244,7 @@ const article: Article = {
     ],
     [
       "Can you nudge the table on GameLake?",
-      "No, there's no nudging or tilt in this game, so you can't save or lose a ball by shaking. Kickbacks and ball save do that job instead.",
+      "No, there's no nudging or tilt in this game, so you can't save or lose a ball by shaking. The kickback and ball save do that job instead.",
     ],
     [
       "What's a good pinball score on GameLake?",

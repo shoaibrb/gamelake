@@ -505,9 +505,11 @@ export type BrickBreakerDiagram = {
 export type PinballPart =
   | "lanes"
   | "bumpers"
-  | "hop"
+  | "moon"
   | "drops"
-  | "saucer"
+  | "whirlpool"
+  | "bay"
+  | "ramps"
   | "orbits"
   | "slings"
   | "inlanes"

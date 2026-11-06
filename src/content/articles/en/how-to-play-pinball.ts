@@ -6,9 +6,9 @@ const article: Article = {
   title: "How to Play Pinball: Rules, Controls and Scoring",
   seoTitle: "How to Play Pinball: Rules, Controls & Scoring | GameLake",
   description:
-    "How to play pinball: launch with the plunger, keep the ball alive with the flippers, score on bumpers, lanes and targets, and earn multiball. Free online.",
+    "How to play pinball: launch with the plunger, keep the ball alive with the flippers, score on bumpers, ramps and targets, and earn multiball. Free online.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-06",
   answer:
     "To play pinball, **launch the ball with the plunger**, then keep it in play with the **two flippers** at the bottom. Everything the ball touches (bumpers, targets, lanes, ramps or holes) scores points. If the ball falls past the flippers it **drains**; you usually get **three balls**, and the game ends when the last one drains. The goal is the highest score.",
   sections: [
@@ -17,7 +17,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Pinball is played on a sloping table with a steel ball. Gravity pulls the ball down towards you, and your only way to send it back up is a pair of flat paddles called **flippers**. Around the table are things to hit, each worth points, and most tables have a set of goals (light these lanes, knock down those targets) that unlock bigger rewards.",
+          text: "Pinball is played on a sloping table with a steel ball. Gravity pulls the ball down towards you, and your only way to send it back up is a pair of flat paddles called **flippers**. Around the table are things to hit, each worth points, and most tables have a set of goals (light these lanes, knock down those targets, make that ramp) that unlock bigger rewards.",
         },
         {
           type: "p",
@@ -30,7 +30,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Every table is different, but most share the same basic parts. Here they are on GameLake's lake table:",
+          text: "Every table is different, but most share the same basic parts. Here they are on GameLake's Midnight Lake table:",
         },
         {
           type: "diagram",
@@ -40,16 +40,17 @@ const article: Article = {
             labels: [
               "lanes",
               "bumpers",
-              "hop",
+              "bay",
+              "ramps",
+              "whirlpool",
+              "moon",
               "drops",
-              "saucer",
-              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "GameLake's pinball table seen from above. At the top, three lanes between four posts. Below them, three pink lotus bumpers. On the left wall, three pink targets marked H, O and P. In the middle, a row of four lily pad targets. On the right, a round log hole. Two side channels run up the left and right walls. Near the bottom, two triangular slingshots above two lime-green flippers, with the drain between the flippers.",
+          alt: "GameLake's Midnight Lake pinball table seen from above. At the top, four lanes marked L, A, K and E under a moon. Below them, three lantern bumpers. On the left, Reed Bay: a pool with three small bumpers and a ramp curving into it. In the middle, the round Whirlpool behind three drop targets. On the right, a ramp up to a lighthouse and four targets marked M, O, O and N. Near the bottom, two triangular slingshots above two lime-green flippers, with the drain between the flippers.",
           caption:
             "The main parts of the table. The shooter lane with the plunger runs up the right-hand side.",
         },
@@ -58,13 +59,14 @@ const article: Article = {
           items: [
             "**Plunger and shooter lane:** the spring on the right that launches each new ball.",
             "**Flippers:** your controls. Each one swings up when you press its button.",
-            "**Bumpers:** round posts that kick the ball away when it touches them. On GameLake they're lotus flowers.",
+            "**Bumpers:** round posts that kick the ball away when it touches them. Here, three glowing lanterns in the middle, one more at the top left and three small ones in Reed Bay.",
             "**Slingshots:** the triangles above the flippers. Their rubber sides kick the ball across the table.",
-            "**Lanes and rollovers:** narrow channels the ball rolls through. Here, the three lily lanes at the top.",
-            "**Targets:** things to hit. Stand-up targets (H, O and P) stay put; drop targets (the lily pads) fall down when hit.",
-            "**Saucer:** a hole that catches the ball for a moment and kicks it back out. On this table it's Hops' hollow log.",
-            "**Orbits:** long loops around the top of the table, entered from the left or right side.",
-            "**Inlanes, outlanes and the drain:** the channels at the bottom. Inlanes feed the ball back to a flipper; outlanes and the gap between the flippers lose it.",
+            "**Lanes and rollovers:** narrow channels the ball rolls through. Here, the four L-A-K-E lanes at the top.",
+            "**Ramps:** raised tracks the ball has to be shot up with enough speed. One curves into Reed Bay, the other climbs to the lighthouse and drops the ball back to the right flipper.",
+            "**Targets:** things to hit. Stand-up targets (M, O, O and N) stay put; drop targets (the three in the middle) fall down when hit.",
+            "**Lock hole:** a hole that holds the ball. On this table it's the Whirlpool, which only opens once all three drop targets are down.",
+            "**Orbits and spinner:** the long loop around the top of the table. The spinner in the left side of the loop spins as the ball passes and scores for every turn.",
+            "**Inlanes, outlanes and the drain:** the channels at the bottom. Inlanes feed the ball back to a flipper; the outlane on the right and the gap between the flippers lose it.",
           ],
         },
       ],
@@ -92,7 +94,7 @@ const article: Article = {
         },
         {
           type: "tip",
-          text: "Many tables reward a perfect launch with a **skill shot**. On GameLake one of the three top lanes blinks orange while the ball waits. Launch with just the right pull to drop through that lane for **3,000 points**.",
+          text: "Many tables reward a perfect launch with a **skill shot**. On GameLake one of the four top lanes blinks while the ball waits. Launch with just the right pull to drop through that lane for **5,000 points**.",
         },
       ],
     },
@@ -125,10 +127,10 @@ const article: Article = {
             kind: "pinball",
             view: "flippers",
             flippers: ["up", "down"],
-            balls: [{ x: 116, y: 609 }],
+            balls: [{ x: 163, y: 878 }],
             labels: ["inlanes", "outlanes", "slings"],
           },
-          alt: "The bottom of the pinball table. The left flipper is raised and the ball rests where the flipper meets the inlane above it. Labels point to the left inlane, the left outlane against the wall, and the slingshots.",
+          alt: "The bottom of the pinball table. The left flipper is raised and the ball rests where the flipper meets the inlane above it. Labels point to the left inlane, the outlane on the right against the shooter lane, and the slingshots.",
           caption:
             "Holding the left flipper up catches the ball where the flipper meets the inlane.",
         },
@@ -146,30 +148,33 @@ const article: Article = {
           head: ["What you hit", "Points"],
           rows: [
             ["Slingshot", "30"],
-            ["Lotus bumper", "100"],
-            ["Lily pad drop target", "400 (all four: +2,000)"],
+            ["Spinner", "50 for every turn"],
+            ["Lantern bumper", "100 (Reed Bay bumper 150, top-left bumper 250)"],
+            ["Drop target", "400 (all three: +2,000 and the Whirlpool opens)"],
             [
-              "H, O or P target",
-              "500 when it lights (all three: +1,500 and multiball is lit)",
+              "M, O, O or N target",
+              "500 when it lights (all four: +2,500 and the kickback lights)",
             ],
             [
-              "Top lily lane",
-              "500 when it lights (all three: +1,000 and the multiplier goes up)",
+              "Top L-A-K-E lane",
+              "500 when it lights (all four: +1,500 and the multiplier goes up)",
             ],
-            ["Orbit (left or right loop)", "1,000 (3,000 during multiball)"],
+            ["The loop over the top", "1,000 (3,000 during multiball)"],
+            ["Reed Bay ramp", "1,500 (3,000 during multiball)"],
+            ["Lighthouse ramp", "2,000 (4,000 during multiball)"],
             [
-              "Hops' log",
-              "750 (2,500 when it starts multiball, 5,000 for a jackpot during multiball)",
+              "Whirlpool",
+              "1,500 for a lock, 5,000 when it starts multiball, 7,500 for a jackpot",
             ],
-            ["Skill shot", "3,000"],
-            ["Combo (two big shots within 4 seconds)", "500 × the combo count"],
+            ["Skill shot", "5,000"],
+            ["Combo (big shots within 4 seconds)", "500 × the combo count"],
           ],
           caption:
             "Every score is multiplied by the current multiplier (×1 to ×5).",
         },
         {
           type: "p",
-          text: "The **multiplier** is the most important number on the table. Each time you light all three top lanes it goes up by one, to a maximum of **×5**, and it multiplies everything, jackpots included. It resets to ×1 when the ball drains, so build it early on every ball. Flipping also shifts which top lanes are lit, so you can move the dark lane under a falling ball.",
+          text: "The **multiplier** is the most important number on the table. Each time you light all four top lanes it goes up by one, to a maximum of **×5**, and it multiplies everything, jackpots included. It resets to ×1 when the ball drains, so build it early on every ball. Flipping also shifts which top lanes are lit, so you can move a dark lane under a falling ball.",
         },
         {
           type: "p",
@@ -178,17 +183,48 @@ const article: Article = {
       ],
     },
     {
-      heading: "Draining, ball save and kickbacks",
+      heading: "Missions",
       blocks: [
         {
           type: "p",
-          text: "A ball is lost when it falls between the flippers (down the middle) or down an **outlane**, the outer channel against each side wall. The inner channel next to it, the **inlane**, is safe: it rolls the ball back onto a flipper.",
+          text: "The bar above the table always shows your current **mission**. Finish it for a big bonus and the next one starts. They come in this order:",
+        },
+        {
+          type: "table",
+          head: ["Mission", "What to do", "Bonus"],
+          rows: [
+            ["1", "Light all four L-A-K-E lanes", "5,000"],
+            ["2", "Bounce off the Reed Bay bumpers 25 times", "7,500"],
+            ["3", "Lock 3 balls in the Whirlpool", "10,000"],
+            ["4", "Make the Lighthouse ramp 5 times", "15,000"],
+            ["5", "Spell M-O-O-N with the targets on the right", "20,000"],
+            [
+              "6",
+              "Midnight Lake: 3 big shots (ramps, the loop or the Whirlpool) in 40 seconds, each worth 10,000",
+              "50,000",
+            ],
+          ],
+          caption:
+            "Mission bonuses are multiplied too. After the sixth, the missions start again and pay double, then triple, and so on.",
+        },
+        {
+          type: "p",
+          text: "Missions carry on from ball to ball, so a drain doesn't cost you the progress you've made. Only the top lanes are cleared when a ball is lost.",
+        },
+      ],
+    },
+    {
+      heading: "Draining, ball save and the kickback",
+      blocks: [
+        {
+          type: "p",
+          text: "A ball is lost when it falls between the flippers (down the middle) or down the **outlane** on the right, the outer channel between the right slingshot and the shooter lane. The inner channels, the **inlanes**, are safe: they roll the ball back onto a flipper. The left side has no outlane at all: Reed Bay empties into the left inlane.",
         },
         {
           type: "ul",
           items: [
-            "**Ball save:** for the first few seconds after each launch, a lost ball is put straight back in play. The lily pad between the flippers blinks while it's on (15 seconds on Easy, 8 on Medium, 4 on Hard).",
-            "**Kickbacks:** when the arrow at the foot of an outlane is lit, a ball that falls in is fired back up. Knock down all four lily pads to light both. On Easy they're always lit and relight themselves.",
+            "**Ball save:** for the first few seconds after each launch, a lost ball is put straight back in play. The light between the flippers blinks while it's on (15 seconds on Easy, 8 on Medium, 4 on Hard).",
+            "**Kickback:** when the arrow at the foot of the right outlane is lit, a ball that falls in is fired back up. Spell M-O-O-N to light it. On Easy it starts lit and relights itself.",
           ],
         },
       ],
@@ -198,11 +234,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Hit the **H, O and P** targets on the left to light it, then shoot the ball into **Hops' log** on the right. Hops holds it for a moment while two more balls launch, and you get 12 seconds of ball save to settle in.",
+          text: "Multiball means more than one ball on the table at once, and it's where the biggest scores are. Knock down the **three drop targets** to open the **Whirlpool**, then shoot the ball into it to lock it. The targets come back up after each lock. Lock a third ball and two more balls launch, with 12 seconds of ball save to settle in.",
         },
         {
           type: "p",
-          text: "While at least two balls are in play, the log pays a **jackpot** of 5,000 points (times your multiplier). After a jackpot, shoot an orbit to light it again. Multiball ends when you're down to one ball.",
+          text: "Multiball starts with the **jackpot** lit: shoot the Whirlpool for 7,500 points (times your multiplier). After a jackpot, make a ramp or the loop to light it again. The ramps and the loop also pay double while multiball lasts. It ends when you're down to one ball.",
         },
       ],
     },
@@ -213,7 +249,7 @@ const article: Article = {
           type: "table",
           head: ["Mode", "Balls", "Ball save", "What's different"],
           rows: [
-            ["Easy", "5", "15 s", "Gentler slope, kickbacks always on"],
+            ["Easy", "5", "15 s", "Gentler slope, kickback always on"],
             ["Medium", "3", "8 s", "The standard table"],
             ["Hard", "3", "4 s", "Steeper, faster table"],
             [
@@ -244,7 +280,7 @@ const article: Article = {
     ],
     [
       "How many balls do you get in pinball?",
-      "Most games give you three balls. On GameLake you get three on Medium and Hard, and five on Easy. Ball save and kickbacks can give a lost ball back.",
+      "Most games give you three balls. On GameLake you get three on Medium and Hard, and five on Easy. Ball save and the kickback can give a lost ball back.",
     ],
     [
       "What is a drain in pinball?",
@@ -252,7 +288,7 @@ const article: Article = {
     ],
     [
       "What is multiball in pinball?",
-      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you light it with the H-O-P targets and start it in Hops' log.",
+      "Multiball is a mode with two or more balls in play at once, usually with jackpots worth far more than normal shots. On GameLake you start it by locking three balls in the Whirlpool, which opens when the three drop targets are down.",
     ],
     [
       "Can I play pinball on my phone?",
