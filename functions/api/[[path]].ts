@@ -43,6 +43,13 @@ function playerCountry(req: Request): string | null {
 /** EU/EEA, UK, Switzerland (ePrivacy/GDPR), plus Türkiye and Brazil (our Turkish and Portuguese readers' laws). */
 const CONSENT_REGIONS = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH TR BR".split(" "));
 
+/** Guests with no games and not seen for this long can be cleaned up from the admin Players tab. */
+const EMPTY_GUEST_DAYS = 30;
+const EMPTY_GUESTS_SQL = (() => {
+  const from = "FROM users u WHERE u.username IS NULL AND u.banned = 0 AND u.seen_at < ? AND NOT EXISTS (SELECT 1 FROM scores s WHERE s.user_id = u.id)";
+  return { count: `SELECT COUNT(*) AS n ${from}`, ids: `SELECT u.id ${from}` };
+})();
+
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
@@ -1006,8 +1013,13 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       where += " AND (u.name LIKE ? OR u.username LIKE ? OR u.id = ?)";
       args.push(`%${q}%`, `%${q}%`, q);
     }
+    // Guests who never finished a game (a new device, cleared storage, a bot) are clutter, not players:
+    // they are kept out of "All" and "Guests" and listed under "Empty guests" instead.
+    const noPlays = "NOT EXISTS (SELECT 1 FROM scores s WHERE s.user_id = u.id)";
+    if (filter === "all") where += ` AND NOT (u.username IS NULL AND ${noPlays})`;
     if (filter === "accounts") where += " AND u.username IS NOT NULL";
-    if (filter === "guests") where += " AND u.username IS NULL";
+    if (filter === "guests") where += ` AND u.username IS NULL AND NOT ${noPlays}`;
+    if (filter === "empty") where += ` AND u.username IS NULL AND ${noPlays}`;
     if (filter === "banned") where += " AND u.banned = 1";
     const rows = await db
       .prepare(
@@ -1018,7 +1030,19 @@ async function admin(db: D1Database, path: string, method: string, url: URL, req
       .bind(...args, page * 50)
       .all();
     const total = (await db.prepare(`SELECT COUNT(*) AS n FROM users u WHERE ${where}`).bind(...args).first<{ n: number }>())?.n ?? 0;
-    return json({ rows: rows.results ?? [], total });
+    const emptyIdle = (await db.prepare(EMPTY_GUESTS_SQL.count).bind(now() - EMPTY_GUEST_DAYS * 86400).first<{ n: number }>())?.n ?? 0;
+    return json({ rows: rows.results ?? [], total, emptyIdle });
+  }
+
+  // Removes guests who never finished a game and haven't been seen for a while (the privacy policy says idle guests may be removed).
+  if (path === "players/cleanup" && method === "POST") {
+    const cutoff = now() - EMPTY_GUEST_DAYS * 86400;
+    const n = (await db.prepare(EMPTY_GUESTS_SQL.count).bind(cutoff).first<{ n: number }>())?.n ?? 0;
+    await db.batch([
+      db.prepare(`DELETE FROM sessions WHERE user_id IN (${EMPTY_GUESTS_SQL.ids})`).bind(cutoff),
+      db.prepare(`DELETE FROM users WHERE id IN (${EMPTY_GUESTS_SQL.ids})`).bind(cutoff),
+    ]);
+    return json({ ok: true, removed: n });
   }
 
   const pm = /^players\/([0-9a-f-]{36})$/.exec(path);

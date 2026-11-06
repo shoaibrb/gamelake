@@ -757,10 +757,11 @@ function PlayerList({ title, rows, empty }: { title: string; rows: PlayerRow[]; 
 function Players({ onOpen }: { onOpen: (id: string) => void }) {
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState("all");
-  const [data, setData] = useState<{ rows: Player[]; total: number } | null>(null);
+  const [data, setData] = useState<{ rows: Player[]; total: number; emptyIdle?: number } | null>(null);
+  const [note, setNote] = useState("");
 
   const load = useCallback(() => {
-    api<{ rows: Player[]; total: number }>(`admin/players?${new URLSearchParams({ q, filter })}`)
+    api<{ rows: Player[]; total: number; emptyIdle?: number }>(`admin/players?${new URLSearchParams({ q, filter })}`)
       .then(setData)
       .catch(() => {});
   }, [q, filter]);
@@ -774,14 +775,37 @@ function Players({ onOpen }: { onOpen: (id: string) => void }) {
       <div className={s.toolbar}>
         <input type="search" placeholder="Search name, username or ID" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search players" />
         <div className={s.pills}>
-          {["all", "accounts", "guests", "banned"].map((f) => (
+          {["all", "accounts", "guests", "empty", "banned"].map((f) => (
             <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f[0].toUpperCase() + f.slice(1)}
+              {f === "empty" ? "Empty guests" : f[0].toUpperCase() + f.slice(1)}
             </button>
           ))}
         </div>
       </div>
-      <p className={s.muted}>{data ? `${data.total.toLocaleString()} players` : "Loading…"}</p>
+      <p className={s.muted}>
+        {data ? `${data.total.toLocaleString()} ${filter === "empty" ? "guests with no games" : "players"}` : "Loading…"}
+        {filter === "all" && " · guests who never finished a game are under Empty guests"}
+      </p>
+      {filter === "empty" && !!data?.emptyIdle && (
+        <p>
+          <button
+            type="button"
+            className={s.linkBtn}
+            onClick={() => {
+              if (!window.confirm(`Remove ${data.emptyIdle} guests who never finished a game and haven't visited for 30+ days?`)) return;
+              api<{ removed: number }>("admin/players/cleanup", { method: "POST" })
+                .then((r) => {
+                  setNote(`Removed ${r.removed.toLocaleString()} empty guests.`);
+                  load();
+                })
+                .catch(() => setNote("Couldn't remove them."));
+            }}
+          >
+            Remove {data.emptyIdle.toLocaleString()} empty guests (idle 30+ days)
+          </button>
+        </p>
+      )}
+      {note && <p className={s.muted}>{note}</p>}
       <div className={s.table}>
         <div className={`${s.tr} ${s.th}`}>
           <span>Player</span>
