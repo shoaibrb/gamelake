@@ -3303,9 +3303,9 @@ function nonogramsB() {
 }
 
 const COVERS = {
-  minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake, chess: chessN,
+  minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers,
-  bubbleshooter: bubbleshooterN, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms, dominoes: dominoesN,
+  bubbleshooter: bubbleshooterN, jigsaw: jigsawN, ludo, reversi: reversiN, watersort: watersortN, nonograms: nonogramsB, dominoes: dominoesN,
   spacerocks,
   minigolf,
   brickbreaker,
@@ -3317,7 +3317,7 @@ const COVERS = {
   mancala,
   scramble,
   groups,
-  wordladder,
+  wordladder: wordladderN,
   hearts,
   spades,
   pyramid,
@@ -3341,7 +3341,7 @@ const COVERS = {
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen
-void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snakeN, void nonogramsN, void wordladderN, void snakeB, void nonogramsB;
+void wordsearch, void crossword, void tictactoe, void connect4, void chess, void solitaire, void spider, void freecell, void mahjong, void g2048, void wordguess, void bubbleshooter, void jigsaw, void reversi, void watersort, void dominoes, void memory, void snake, void snakeN, void nonograms, void wordladder;
 void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
