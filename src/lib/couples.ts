@@ -182,7 +182,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Free online games for couples: Would You Rather, How Well Do You Know Me, 36 Questions and two-player classics, even long distance. No sign-up.",
     intro:
-      "The best online games for couples are simple two-player games you can start in seconds: **4 in a Row, Dots and Boxes, Mancala, Mini Golf and Ping Pong** all work well. On GameLake they're free, run in your browser on any phone or computer, and have online tables, so you can play together on the same couch or from different countries.",
+      "The best online games for couples mix talking and playing: question games like **Would You Rather, Deep Questions, Truth or Dare and Never Have I Ever** to get closer, and two-player classics like **4 in a Row, Mini Golf and Ping Pong** for a friendly match. On GameLake they're all free, run in your browser on any phone or computer, and have online tables, so you can play together on the same couch or from different countries.",
     breadcrumb: "Breadcrumb",
     nav: "Couples games",
     groups: {
@@ -217,7 +217,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Juegos online gratis para parejas: ¿Qué prefieres?, ¿Cuánto me conoces?, las 36 preguntas y clásicos para dos, también a distancia. Sin registro.",
     intro:
-      "Los mejores juegos online para parejas son los de dos jugadores que se empiezan en segundos: **4 en raya, Timbiriche, Mancala, Minigolf y Ping Pong** funcionan muy bien. En GameLake son gratis, se juegan en el navegador desde cualquier móvil u ordenador y tienen mesas online, así que pueden jugar en el mismo sofá o desde países distintos.",
+      "Los mejores juegos online para parejas mezclan charla y juego: juegos de preguntas como **¿Qué prefieres?, Preguntas profundas, Verdad o reto y Yo nunca nunca** para conocerse mejor, y clásicos para dos como **4 en raya, Minigolf y Ping Pong** para una partida amistosa. En GameLake son todos gratis, se juegan en el navegador desde cualquier móvil u ordenador y tienen mesas online, así que pueden jugar en el mismo sofá o desde países distintos.",
     breadcrumb: "Ruta de navegación",
     nav: "Juegos para parejas",
     groups: {
@@ -252,7 +252,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Jogos online grátis para casais: Você Prefere, O quanto você me conhece? e clássicos para dois, até à distância. Sem download nem cadastro.",
     intro:
-      "Os melhores jogos online para casais são os de dois jogadores que começam em segundos: **4 em Linha, Jogo dos Pontinhos, Mancala, Mini Golf e Ping Pong** funcionam muito bem. No GameLake são grátis, rodam no navegador em qualquer celular ou computador e têm mesas online, então vocês podem jogar no mesmo sofá ou de países diferentes.",
+      "Os melhores jogos online para casais misturam conversa e diversão: jogos de perguntas como **Você Prefere, Perguntas profundas, Verdade ou desafio e Eu nunca** para se aproximarem, e clássicos para dois como **4 em Linha, Mini Golf e Ping Pong** para uma partida amistosa. No GameLake são todos grátis, rodam no navegador em qualquer celular ou computador e têm mesas online, então vocês podem jogar no mesmo sofá ou de países diferentes.",
     breadcrumb: "Navegação",
     nav: "Jogos para casais",
     groups: {
@@ -287,7 +287,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Çiftler için ücretsiz online oyunlar: Hangisini Seçerdin ve Beni Ne Kadar Tanıyorsun gibi soru oyunları ve iki kişilik klasikler, uzak mesafeden bile. İndirme ve üyelik yok.",
     intro:
-      "Çiftler için en iyi online oyunlar saniyeler içinde başlayan iki kişilik oyunlardır: **4 Taş, Kutu Kapmaca, Mangala, Mini Golf ve Masa Tenisi** çok iyi çalışır. GameLake'te hepsi ücretsizdir, her telefonda ve bilgisayarda tarayıcıda açılır ve online masalar vardır; aynı koltukta ya da farklı ülkelerden birlikte oynayabilirsiniz.",
+      "Çiftler için en iyi online oyunlar sohbeti ve oyunu bir araya getirir: yakınlaşmak için **Hangisini Seçerdin?, Derin Sorular, Doğruluk mu Cesaret mi ve Ben Hiç** gibi soru oyunları, dostça bir maç için **4 Taş, Mini Golf ve Masa Tenisi** gibi iki kişilik klasikler. GameLake'te hepsi ücretsizdir, her telefonda ve bilgisayarda tarayıcıda açılır ve online masalar vardır; aynı koltukta ya da farklı ülkelerden birlikte oynayabilirsiniz.",
     breadcrumb: "Gezinti yolu",
     nav: "Çiftler için oyunlar",
     groups: {
@@ -322,7 +322,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Jeux en ligne gratuits pour couples : Tu préfères, Me connais-tu bien ? et autres jeux de questions, plus des classiques à deux, même à distance. Sans inscription.",
     intro:
-      "Les meilleurs jeux en ligne pour couples sont des jeux à deux qui se lancent en quelques secondes : **4 en ligne, Pipopipette, Mancala, Mini-golf et Ping-pong** fonctionnent très bien. Sur GameLake, ils sont gratuits, se jouent dans le navigateur sur n'importe quel téléphone ou ordinateur et ont des tables en ligne : vous pouvez jouer sur le même canapé ou depuis deux pays différents.",
+      "Les meilleurs jeux en ligne pour couples mêlent discussion et jeu : des jeux de questions comme **Tu préfères ?, Questions profondes, Action ou vérité et Je n'ai jamais** pour se rapprocher, et des classiques à deux comme **4 en ligne, Mini-golf et Ping-pong** pour une partie amicale. Sur GameLake, ils sont tous gratuits, se jouent dans le navigateur sur n'importe quel téléphone ou ordinateur et ont des tables en ligne : vous pouvez jouer sur le même canapé ou depuis deux pays différents.",
     breadcrumb: "Fil d'Ariane",
     nav: "Jeux pour couples",
     groups: {
@@ -357,7 +357,7 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     description:
       "Kostenlose Online-Spiele für Paare: Fragespiele wie „Würdest du eher?“ und „Wie gut kennst du mich?“, dazu Klassiker für zwei, auch auf Distanz.",
     intro:
-      "Die besten Online-Spiele für Paare sind einfache Spiele für zwei, die in Sekunden starten: **Vier in einer Reihe, Käsekästchen, Kalaha, Minigolf und Ping Pong** funktionieren sehr gut. Bei GameLake sind sie kostenlos, laufen im Browser auf jedem Handy und Computer und haben Online-Tische, ihr könnt also auf demselben Sofa oder aus verschiedenen Ländern spielen.",
+      "Die besten Online-Spiele für Paare verbinden Reden und Spielen: Fragespiele wie **Würdest du eher?, Tiefgründige Fragen, Wahrheit oder Pflicht und Ich hab noch nie**, um sich näherzukommen, und Klassiker für zwei wie **Vier in einer Reihe, Minigolf und Ping Pong** für eine freundschaftliche Runde. Bei GameLake sind alle kostenlos, laufen im Browser auf jedem Handy und Computer und haben Online-Tische, ihr könnt also auf demselben Sofa oder aus verschiedenen Ländern spielen.",
     breadcrumb: "Brotkrümelnavigation",
     nav: "Spiele für Paare",
     groups: {
@@ -397,11 +397,11 @@ export const couplesOnline = (g: Game) => isTableGame(g.id);
 export const couplesAll = (): Game[] => couplesGames(couplesGroups.flatMap((g) => g.ids));
 
 /** Labels of the colour-look switch on the couples page (en, es, pt, tr, fr, de). */
-export const moodWords: Record<Locale, { group: string; playful: string; soft: string; cta: string; how: string; hops: string }> = {
-  en: { group: "Colour look", playful: "Playful", soft: "Soft", cta: "Play together", how: "How it works", hops: "Hops the turtle in a cupid look" },
-  es: { group: "Estilo de color", playful: "Divertido", soft: "Suave", cta: "Jugar juntos", how: "Cómo funciona", hops: "Hops la tortuga con look de cupido" },
-  pt: { group: "Estilo de cor", playful: "Divertido", soft: "Suave", cta: "Jogar juntos", how: "Como funciona", hops: "Hops, a tartaruga, com visual de cupido" },
-  tr: { group: "Renk stili", playful: "Neşeli", soft: "Yumuşak", cta: "Birlikte oyna", how: "Nasıl çalışır", hops: "Kupid görünümlü kaplumbağa Hops" },
-  fr: { group: "Style de couleur", playful: "Ludique", soft: "Doux", cta: "Jouer ensemble", how: "Comment ça marche", hops: "Hops la tortue, déguisée en Cupidon" },
-  de: { group: "Farbstil", playful: "Verspielt", soft: "Sanft", cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
+export const moodWords: Record<Locale, { cta: string; how: string; hops: string }> = {
+  en: { cta: "Play together", how: "How it works", hops: "Hops the turtle in a cupid look" },
+  es: { cta: "Jugar juntos", how: "Cómo funciona", hops: "Hops la tortuga con look de cupido" },
+  pt: { cta: "Jogar juntos", how: "Como funciona", hops: "Hops, a tartaruga, com visual de cupido" },
+  tr: { cta: "Birlikte oyna", how: "Nasıl çalışır", hops: "Kupid görünümlü kaplumbağa Hops" },
+  fr: { cta: "Jouer ensemble", how: "Comment ça marche", hops: "Hops la tortue, déguisée en Cupidon" },
+  de: { cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
 };

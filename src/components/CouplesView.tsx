@@ -10,7 +10,6 @@ import {
   couplesAll,
   moodWords,
 } from "@/lib/couples";
-import { MoodSwitch } from "./MoodSwitch";
 import { CATEGORIES, categoryPath } from "@/lib/categories";
 import { localizedArticlePath, localizedArticlesForGame } from "@/lib/guides";
 import { getDictionary, hreflang, localePath, type Locale } from "@/lib/i18n";
@@ -96,14 +95,13 @@ export function CouplesView({ locale }: { locale: Locale }) {
   return (
     <SiteShell locale={locale} alternates={couplesAlternates}>
       <PageTracker page="couples" locale={locale} />
-      <main className={`${g.main} ${c.wrap}`} data-couples-mood="playful">
+      <main className={`${g.main} ${c.wrap}`}>
         <nav aria-label={w.breadcrumb} className={g.crumbs}>
           <Link href={home}>GameLake</Link>
           <span aria-hidden="true">›</span>
           <span aria-current="page">{w.nav}</span>
         </nav>
         <section className={c.hero} aria-labelledby="cp-title">
-          <MoodSwitch labels={{ group: m.group, playful: m.playful, soft: m.soft }} />
           <div className={c.heroText}>
             <span className={c.chip}>{w.nav}</span>
             <h1 id="cp-title" className={c.heroTitle}>{w.h1}</h1>

@@ -61,7 +61,7 @@
   }
 }
 
-/* Colour looks: Playful uses the brand lime, Soft a dusk plum with rose. Only the couples page. */
+/* Couples page colours (brand lime on deep teal). */
 .wrap {
   --cp-accent: #c8f53b;
   --cp-on: #0a1f2b;
@@ -70,15 +70,6 @@
   --cp-hero: #1d5470;
   --cp-wing: #f4fbfb;
   --cp-wingline: #bfe0e0;
-}
-.wrap[data-couples-mood="soft"] {
-  --cp-accent: #ffb8c9;
-  --cp-on: #0e1b2c;
-  --cp-edge: #c77e93;
-  --cp-second: #c9b6ff;
-  --cp-hero: #3b2a52;
-  --cp-wing: #fff1f4;
-  --cp-wingline: #ffb8c9;
 }
 .hero {
   position: relative;
@@ -202,33 +193,6 @@
   background: rgba(10, 31, 43, 0.55);
   font-size: 14px;
   line-height: 20px;
-}
-.mood {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 9999px;
-  background: rgba(6, 21, 30, 0.55);
-  z-index: 2;
-}
-.mood button {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 9999px;
-  background: transparent;
-  color: #eef6ee;
-  font-family: inherit;
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-}
-.mood button[aria-pressed="true"] {
-  background: var(--cp-accent);
-  color: var(--cp-on);
 }
 .stepNum {
   display: inline-flex;
