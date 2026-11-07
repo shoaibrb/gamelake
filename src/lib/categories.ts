@@ -6,6 +6,8 @@ import { isTableGame } from "@/games/shared/tableProtocol";
 
 /** Category pages, in the order the site lists them. */
 export const CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
+/** Every category games can be in, for lists grouped by category (the couples games have the couples hub, not a category page). */
+export const LISTED_CATEGORIES: Category[] = [...CATEGORIES, "couples"];
 
 /** URL segment of each category page, per language (the term people search for). */
 export const categorySlug: Record<Category, Record<Locale, string>> = {
@@ -14,6 +16,8 @@ export const categorySlug: Record<Category, Record<Locale, string>> = {
   puzzle: { en: "puzzle-games", es: "juegos-de-logica", pt: "jogos-de-quebra-cabeca", tr: "zeka-oyunlari", fr: "jeux-de-reflexion", de: "denkspiele" },
   word: { en: "word-games", es: "juegos-de-palabras", pt: "jogos-de-palavras", tr: "kelime-oyunlari", fr: "jeux-de-mots", de: "wortspiele" },
   arcade: { en: "arcade-games", es: "juegos-arcade", pt: "jogos-de-arcade", tr: "arcade-oyunlari", fr: "jeux-d-arcade", de: "arcade-spiele" },
+  // not a category page: its link is the couples hub (src/lib/couples.ts couplesSegment)
+  couples: { en: "couples-games", es: "juegos-para-parejas", pt: "jogos-para-casais", tr: "ciftler-icin-oyunlar", fr: "jeux-pour-couples", de: "spiele-fuer-paare" },
 };
 
 /** The category as people say it: "board games", "juegos de mesa", "Brettspiele". */
@@ -23,6 +27,7 @@ export const categoryPhrase: Record<Category, Record<Locale, string>> = {
   puzzle: { en: "puzzle games", es: "juegos de lógica", pt: "jogos de quebra-cabeça", tr: "zeka oyunları", fr: "jeux de réflexion", de: "Denkspiele" },
   word: { en: "word games", es: "juegos de palabras", pt: "jogos de palavras", tr: "kelime oyunları", fr: "jeux de mots", de: "Wortspiele" },
   arcade: { en: "arcade games", es: "juegos arcade", pt: "jogos de arcade", tr: "arcade oyunları", fr: "jeux d'arcade", de: "Arcade-Spiele" },
+  couples: { en: "couples games", es: "juegos para parejas", pt: "jogos para casais", tr: "çiftler için oyunlar", fr: "jeux pour couples", de: "Spiele für Paare" },
 };
 
 export const categoryPath = (locale: Locale, cat: Category) => localePath(locale, `${categorySlug[cat][locale]}/`);
@@ -237,7 +242,7 @@ export const GENRES: Genre[] = [
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele" } },
   { id: "cardclassics", category: "cards", games: ["cribbage", "truco"],
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker" } },
-  { id: "together", category: "board", games: ["thisorthat", ...coupleIds],
+  { id: "together", category: "couples", games: ["thisorthat", ...coupleIds],
     name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei" } },
   { id: "logic", category: "puzzle", games: ["sudoku", "nonograms", "minesweeper"],
     name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel" } },

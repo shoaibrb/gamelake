@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { coverAlt } from "@/lib/games";
-import { CATEGORIES, categoryPath, categoryWords, gamesOfGenre, genresIn } from "@/lib/categories";
+import { LISTED_CATEGORIES, categoryPath, categoryWords, gamesOfGenre, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { guideStrings, listFormat } from "@/lib/guideStrings";
 import {
@@ -42,7 +42,7 @@ export function GuidesIndexView({ locale = "en" }: { locale?: Locale }) {
   const t = guideStrings[locale];
   const dict = getDictionary(locale);
   const withGuides = gamesWithLocalizedGuides(locale);
-  const cats = CATEGORIES.filter((c) => withGuides.some((x) => x.category === c));
+  const cats = LISTED_CATEGORIES.filter((c) => withGuides.some((x) => x.category === c));
   const indexPath = guidesIndexPath(locale);
   const url = `${siteUrl}${indexPath}`;
   const home = localePath(locale);

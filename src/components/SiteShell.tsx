@@ -19,6 +19,7 @@ import { developersPath } from "@/lib/developerStrings";
 import { games, gamesSegment, type Category, type Game } from "@/lib/games";
 import { HeaderMenu } from "./HeaderMenu";
 import { CouplesHeart } from "./CouplesHeart";
+import { LangFlag } from "./LangFlag";
 import { couplesAll, couplesPath, couplesPromo, couplesWords } from "@/lib/couples";
 import { CategoryIcon, catColors } from "./CategoryIcon";
 import { categoryPath, categoryWords, gamesIn } from "@/lib/categories";
@@ -148,21 +149,35 @@ export function SiteShell({
               {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
             </nav>
           </div>
-          {/* languages live in the footer (like Poki), keeping the header free for games */}
-          <nav className={`${s.footerRow} ${s.footerLangs}`} aria-label={LANGUAGE_LABEL[locale]}>
-            <span className={s.footerLabel}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12 H21 M12 3 C15 6 15 18 12 21 C9 18 9 6 12 3" />
-              </svg>
-              {LANGUAGE_LABEL[locale]}:
-            </span>
-            {locales.map((l) => (
-              <Link key={l} href={alternates[l]} hrefLang={l} lang={l} aria-current={l === locale ? "true" : undefined}>
-                {localeNames[l]}
-              </Link>
-            ))}
-          </nav>
+          {/* languages live in the footer (like Poki), keeping the header free for games; opens upwards */}
+          <div className={s.footerLangRow}>
+            <HeaderMenu
+              className={s.footerLang}
+              label={`${LANGUAGE_LABEL[locale]}: ${localeNames[locale]}`}
+              summary={
+                <>
+                  <LangFlag locale={locale} />
+                  <span>{localeNames[locale]}</span>
+                </>
+              }
+            >
+              <nav aria-label={LANGUAGE_LABEL[locale]} className={s.langList}>
+                {locales.map((l) => (
+                  <Link
+                    key={l}
+                    href={alternates[l]}
+                    className={s.langItem}
+                    aria-current={l === locale ? "true" : undefined}
+                    hrefLang={l}
+                    lang={l}
+                  >
+                    <LangFlag locale={l} />
+                    <span>{localeNames[l]}</span>
+                  </Link>
+                ))}
+              </nav>
+            </HeaderMenu>
+          </div>
           <nav className={s.footerRow} aria-label={t.footer.popular}>
             <span className={s.footerLabel}>{t.footer.popular}:</span>
             {popular.map((g) => (

@@ -10,7 +10,7 @@ import type { Scene } from "@/games/shared/scenes";
 export const coupleGames: Game[] = DECKS.map((d) => ({
   id: d.id,
   art: d.id as GameArt,
-  category: "board",
+  category: "couples",
   original: true,
   name: d.name,
   slug: d.slug,

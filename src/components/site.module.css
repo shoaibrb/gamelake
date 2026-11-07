@@ -275,17 +275,6 @@
   color: var(--splash-text, var(--splash));
   font-weight: 700;
 }
-.langMenu {
-  margin-left: auto;
-  font-weight: 700;
-  font-size: 14px;
-}
-.langMenu > .menuBtn {
-  margin: 0;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-full);
-  padding: 0 12px;
-}
 .langList {
   display: grid;
   gap: 2px;
@@ -1039,14 +1028,39 @@
 }
 
 /* Footer */
-.footerLangs .footerLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.footerLangRow {
+  display: flex;
+  margin: 0 0 var(--space-4);
 }
-.footerLangs a[aria-current="true"] {
-  color: var(--splash);
+.footerLang.menu {
+  position: relative;
+}
+.footerLang > .menuBtn {
+  margin: 0;
+  padding: 0 14px;
+  gap: 8px;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--line);
   font-weight: 700;
+  font-size: 14px;
+}
+/* the footer menu opens upwards */
+.footerLang .menuPop {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  min-width: 220px;
+}
+.footerLang[open] .menuCaret {
+  transform: none;
+}
+.footerLang .menuCaret {
+  transform: rotate(180deg);
+}
+.footerLang .langItem {
+  justify-content: flex-start;
+  gap: 10px;
 }
 .footer {
   background: var(--surface-sunken);

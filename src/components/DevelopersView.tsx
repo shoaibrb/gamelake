@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { embeddableGames, coverAlt } from "@/lib/games";
-import { CATEGORIES, genreOf, genresIn } from "@/lib/categories";
+import { LISTED_CATEGORIES, genreOf, genresIn } from "@/lib/categories";
 import { ListFilter } from "./ListFilter";
 import { getDictionary, locales, type Locale } from "@/lib/i18n";
 import { developersPath, developersStrings } from "@/lib/developerStrings";
@@ -116,7 +116,7 @@ export function DevelopersView({ locale }: { locale: Locale }) {
               all={PICK[locale].all}
               empty={PICK[locale].empty}
               count={PICK[locale].count}
-              cats={CATEGORIES.filter((c) => list.some((g) => g.category === c)).map((c) => ({
+              cats={LISTED_CATEGORIES.filter((c) => list.some((g) => g.category === c)).map((c) => ({
                 id: c,
                 label: getDictionary(locale).footer.cats[c],
                 genres: genresIn(c)

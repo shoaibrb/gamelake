@@ -75,7 +75,7 @@ export type GameArt =
   | "mostlikely"
   | "memories";
 
-export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
+export type Category = "puzzle" | "word" | "board" | "cards" | "arcade" | "couples";
 
 /** Games that have a cover at /public/covers/<art>.webp (drawn by scripts/covers). */
 export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
@@ -1076,7 +1076,7 @@ export const games: Game[] = [
   {
     id: "thisorthat",
     art: "thisorthat",
-    category: "board",
+    category: "couples",
     daily: true,
     original: true,
     name: { en: "This or That", es: "Esto o Aquello", pt: "Isto ou Aquilo", tr: "Bu mu Şu mu", fr: "Ceci ou Cela", de: "Dies oder Das" },
@@ -1119,4 +1119,5 @@ export const categoryNames: Record<Category, Record<Locale, string>> = {
   board: { en: "Board", es: "De mesa", pt: "Tabuleiro", tr: "Masa", fr: "Société", de: "Brettspiele" },
   cards: { en: "Cards", es: "Cartas", pt: "Cartas", tr: "Kart", fr: "Cartes", de: "Karten" },
   arcade: { en: "Arcade", es: "Arcade", pt: "Arcade", tr: "Arcade", fr: "Arcade", de: "Arcade" },
+  couples: { en: "Couples", es: "Parejas", pt: "Casais", tr: "Çiftler", fr: "Couples", de: "Paare" },
 };

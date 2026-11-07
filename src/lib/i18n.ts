@@ -68,7 +68,7 @@ export type Dictionary = {
     contact: string;
     operated: string;
     /** Category links in the footer's first row. */
-    cats: { board: string; cards: string; puzzle: string; word: string; arcade: string };
+    cats: { board: string; cards: string; puzzle: string; word: string; arcade: string; couples: string };
     /** Label before the footer's line of popular games. */
     popular: string;
   };
@@ -108,7 +108,7 @@ const en: Dictionary = {
   comingSoonBody: "This game is being built. It will play smoothly on phone and desktop, with no download.",
   howToPlay: "How to play",
   backToGames: "Back to games",
-  footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact", operated: "Operated by Escenders", cats: { board: "Board games", cards: "Card games", puzzle: "Puzzles", word: "Word games", arcade: "Arcade" }, popular: "Popular" },
+  footer: { about: "About", developers: "For developers", privacy: "Privacy", terms: "Terms", contact: "Contact", operated: "Operated by Escenders", cats: { board: "Board games", cards: "Card games", puzzle: "Puzzles", word: "Word games", arcade: "Arcade", couples: "Couples games" }, popular: "Popular" },
   tabs: { home: "Home", browse: "Browse", daily: "Daily", myGames: "My games" },
   install: {
     title: "Add GameLake to your home screen.",
@@ -145,7 +145,7 @@ const es: Dictionary = {
   comingSoonBody: "Estamos creando este juego. Funcionará en el móvil y en el ordenador, sin descargas.",
   howToPlay: "Cómo jugar",
   backToGames: "Volver a los juegos",
-  footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto", operated: "Gestionado por Escenders", cats: { board: "Juegos de mesa", cards: "Juegos de cartas", puzzle: "Puzzles", word: "Juegos de palabras", arcade: "Arcade" }, popular: "Populares" },
+  footer: { about: "Acerca de", developers: "Desarrolladores", privacy: "Privacidad", terms: "Términos", contact: "Contacto", operated: "Gestionado por Escenders", cats: { board: "Juegos de mesa", cards: "Juegos de cartas", puzzle: "Puzzles", word: "Juegos de palabras", arcade: "Arcade", couples: "Juegos para parejas" }, popular: "Populares" },
   tabs: { home: "Inicio", browse: "Explorar", daily: "Diarios", myGames: "Mis juegos" },
   install: {
     title: "Añade GameLake a tu pantalla de inicio.",
@@ -182,7 +182,7 @@ const pt: Dictionary = {
   comingSoonBody: "Este jogo está sendo criado. Vai rodar no celular e no computador, sem download.",
   howToPlay: "Como jogar",
   backToGames: "Voltar aos jogos",
-  footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato", operated: "Operado pela Escenders", cats: { board: "Jogos de tabuleiro", cards: "Jogos de cartas", puzzle: "Quebra-cabeças", word: "Jogos de palavras", arcade: "Arcade" }, popular: "Populares" },
+  footer: { about: "Sobre", developers: "Para desenvolvedores", privacy: "Privacidade", terms: "Termos", contact: "Contato", operated: "Operado pela Escenders", cats: { board: "Jogos de tabuleiro", cards: "Jogos de cartas", puzzle: "Quebra-cabeças", word: "Jogos de palavras", arcade: "Arcade", couples: "Jogos para casais" }, popular: "Populares" },
   tabs: { home: "Início", browse: "Explorar", daily: "Diários", myGames: "Meus jogos" },
   install: {
     title: "Adicione o GameLake à tela inicial.",
@@ -219,7 +219,7 @@ const tr: Dictionary = {
   comingSoonBody: "Bu oyun hazırlanıyor. Telefonda ve bilgisayarda, indirmeden oynanacak.",
   howToPlay: "Nasıl oynanır",
   backToGames: "Oyunlara dön",
-  footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim", operated: "Escenders tarafından işletilir", cats: { board: "Masa oyunları", cards: "Kart oyunları", puzzle: "Zeka oyunları", word: "Kelime oyunları", arcade: "Arcade" }, popular: "Popüler" },
+  footer: { about: "Hakkında", developers: "Geliştiriciler", privacy: "Gizlilik", terms: "Koşullar", contact: "İletişim", operated: "Escenders tarafından işletilir", cats: { board: "Masa oyunları", cards: "Kart oyunları", puzzle: "Zeka oyunları", word: "Kelime oyunları", arcade: "Arcade", couples: "Çiftler için oyunlar" }, popular: "Popüler" },
   tabs: { home: "Ana sayfa", browse: "Keşfet", daily: "Günlük", myGames: "Oyunlarım" },
   install: {
     title: "GameLake'i ana ekranına ekle.",
@@ -256,7 +256,7 @@ const fr: Dictionary = {
   comingSoonBody: "Ce jeu est en préparation. Il fonctionnera sur mobile et sur ordinateur, sans téléchargement.",
   howToPlay: "Comment jouer",
   backToGames: "Retour aux jeux",
-  footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact", operated: "Exploité par Escenders", cats: { board: "Jeux de société", cards: "Jeux de cartes", puzzle: "Jeux de réflexion", word: "Jeux de mots", arcade: "Arcade" }, popular: "Populaires" },
+  footer: { about: "À propos", developers: "Développeurs", privacy: "Confidentialité", terms: "Conditions", contact: "Contact", operated: "Exploité par Escenders", cats: { board: "Jeux de société", cards: "Jeux de cartes", puzzle: "Jeux de réflexion", word: "Jeux de mots", arcade: "Arcade", couples: "Jeux pour couples" }, popular: "Populaires" },
   tabs: { home: "Accueil", browse: "Explorer", daily: "Du jour", myGames: "Mes jeux" },
   install: {
     title: "Ajoutez GameLake à votre écran d'accueil.",
@@ -293,7 +293,7 @@ const de: Dictionary = {
   comingSoonBody: "Dieses Spiel ist in Arbeit. Es läuft auf Handy und Computer, ohne Download.",
   howToPlay: "So wird gespielt",
   backToGames: "Zurück zu den Spielen",
-  footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt", operated: "Betrieben von Escenders", cats: { board: "Brettspiele", cards: "Kartenspiele", puzzle: "Denkspiele", word: "Wortspiele", arcade: "Arcade" }, popular: "Beliebt" },
+  footer: { about: "Über uns", developers: "Für Entwickler", privacy: "Datenschutz", terms: "Nutzungsbedingungen", contact: "Kontakt", operated: "Betrieben von Escenders", cats: { board: "Brettspiele", cards: "Kartenspiele", puzzle: "Denkspiele", word: "Wortspiele", arcade: "Arcade", couples: "Spiele für Paare" }, popular: "Beliebt" },
   tabs: { home: "Start", browse: "Entdecken", daily: "Täglich", myGames: "Meine Spiele" },
   install: {
     title: "GameLake auf den Startbildschirm legen.",
