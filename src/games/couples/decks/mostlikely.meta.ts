@@ -1,0 +1,169 @@
+import type { DeckMeta } from "../types";
+
+export const mostlikely: DeckMeta = {
+  "id": "mostlikely",
+  "kind": "talk",
+  "name": {
+    "en": "Who's More Likely To",
+    "es": "Quién es más probable que",
+    "pt": "Quem é mais provável",
+    "tr": "Hangimiz Daha Olası?",
+    "fr": "Qui est le plus susceptible de",
+    "de": "Wer würde eher?"
+  },
+  "slug": {
+    "en": "whos-more-likely-to-questions",
+    "es": "quien-es-mas-probable-que-preguntas-para-parejas",
+    "pt": "quem-e-mais-provavel-perguntas-para-casais",
+    "tr": "hangimiz-daha-olasi-sorular",
+    "fr": "qui-est-le-plus-susceptible-de-questions-couple",
+    "de": "wer-wurde-eher-fragen-fur-paare"
+  },
+  "blurb": {
+    "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
+    "es": "Cuenten hasta tres y señalen: ¿tú o tu pareja? 100 preguntas divertidas de «quién es más probable que» para parejas.",
+    "pt": "Contem até três e apontem: você ou seu par? 100 perguntas divertidas de «quem é mais provável» para casais.",
+    "tr": "Üçe kadar sayın ve gösterin: sen mi, partnerin mi? Çiftler için 100 eğlenceli «hangimiz daha olası» sorusu.",
+    "fr": "Comptez jusqu'à trois et pointez : toi ou ton partenaire ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
+    "de": "Zählt bis drei und zeigt: du oder dein Partner? 100 lustige „Wer würde eher“-Fragen für Paare."
+  },
+  "quickstart": {
+    "en": [
+      "Read the card, then count to three together.",
+      "Both point at who you think it is: you or your partner.",
+      "Agree or not, tell the story behind it and laugh."
+    ],
+    "es": [
+      "Lean la carta y cuenten hasta tres juntos.",
+      "Los dos señalan a quién creen que es: tú o tu pareja.",
+      "Coincidan o no, cuenten la historia y rían."
+    ],
+    "pt": [
+      "Leiam a carta e contem até três juntos.",
+      "Os dois apontam quem acham que é: você ou seu par.",
+      "Concordando ou não, contem a história e riam."
+    ],
+    "tr": [
+      "Kartı okuyun, sonra birlikte üçe kadar sayın.",
+      "İkiniz de kimin olduğunu düşündüğünüzü gösterin: sen ya da partnerin.",
+      "Aynı fikirde olun ya da olmayın, hikâyesini anlatıp gülün."
+    ],
+    "fr": [
+      "Lisez la carte, puis comptez jusqu'à trois ensemble.",
+      "Pointez tous les deux qui vous pensez que c'est : vous ou l'autre.",
+      "D'accord ou pas, racontez l'histoire et riez."
+    ],
+    "de": [
+      "Lest die Karte und zählt zusammen bis drei.",
+      "Zeigt beide auf den, den ihr meint: euch selbst oder den anderen.",
+      "Einig oder nicht: erzählt die Geschichte dazu und lacht."
+    ]
+  },
+  "intro": {
+    "en": "Each card asks who is more likely to do something. Read it out loud, count to three, then both point at who you think it is: yourself or your partner. Agree or not, there is always a story to tell.",
+    "es": "Cada carta pregunta quién es más probable que haga algo. Léanla en voz alta, cuenten hasta tres y señalen los dos a quien creen que es: ustedes mismos o su pareja. Coincidan o no, siempre hay una historia que contar.",
+    "pt": "Cada carta pergunta quem é mais provável de fazer algo. Leiam em voz alta, contem até três e os dois apontam quem acham que é: você mesmo ou seu par. Concordando ou não, sempre tem uma história para contar.",
+    "tr": "Her kart, kimin bir şeyi yapma ihtimalinin daha yüksek olduğunu sorar. Yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi. Aynı fikirde olsanız da olmasanız da anlatacak bir hikâye çıkar.",
+    "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne que vous pensez : vous-même ou votre partenaire. D'accord ou non, il y a toujours une histoire à raconter.",
+    "de": "Jede Karte fragt, wer eher etwas tun würde. Lest sie laut vor, zählt bis drei und zeigt dann beide auf den, den ihr meint: auf euch selbst oder auf den anderen. Ob ihr euch einig seid oder nicht, es gibt immer eine Geschichte dazu."
+  },
+  "hint": {
+    "en": "Read it out loud, count to three and both point: you or your partner.",
+    "es": "Léela en voz alta, cuenten hasta tres y señalen: tú o tu pareja.",
+    "pt": "Leia em voz alta, contem até três e apontem: você ou seu par.",
+    "tr": "Yüksek sesle oku, üçe kadar sayın ve gösterin: sen ya da partnerin.",
+    "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : toi ou l'autre.",
+    "de": "Lies sie laut vor, zählt bis drei und zeigt: du oder dein Partner."
+  },
+  "packs": [
+    {
+      "id": "ml_daily",
+      "name": {
+        "en": "Daily life",
+        "es": "Del día a día",
+        "pt": "Dia a dia",
+        "tr": "Günlük hayat",
+        "fr": "Au quotidien",
+        "de": "Alltag"
+      },
+      "eg": {
+        "en": "Keys, being late, cooking",
+        "es": "Llaves, tardanzas, cocinar",
+        "pt": "Chaves, atrasos, cozinha",
+        "tr": "Anahtar, geç kalma, yemek",
+        "fr": "Clés, retards, cuisine",
+        "de": "Schlüssel, Verspätung, Kochen"
+      }
+    },
+    {
+      "id": "ml_fun",
+      "name": {
+        "en": "Just for fun",
+        "es": "Para reírse",
+        "pt": "Só diversão",
+        "tr": "Sadece eğlence",
+        "fr": "Pour rire",
+        "de": "Nur zum Spaß"
+      },
+      "eg": {
+        "en": "Dancing, karaoke, pranks",
+        "es": "Baile, karaoke, bromas",
+        "pt": "Dança, karaokê, pegadinhas",
+        "tr": "Dans, karaoke, şakalar",
+        "fr": "Danse, karaoké, blagues",
+        "de": "Tanzen, Karaoke, Streiche"
+      }
+    },
+    {
+      "id": "ml_love",
+      "name": {
+        "en": "Love and romance",
+        "es": "Amor y romance",
+        "pt": "Amor e romance",
+        "tr": "Aşk ve romantizm",
+        "fr": "Amour et tendresse",
+        "de": "Liebe und Romantik"
+      },
+      "eg": {
+        "en": "Sweet gestures, surprises",
+        "es": "Detalles, sorpresas",
+        "pt": "Gestos fofos, surpresas",
+        "tr": "Tatlı jestler, sürprizler",
+        "fr": "Gestes doux, surprises",
+        "de": "Gesten, Überraschungen"
+      }
+    },
+    {
+      "id": "ml_life",
+      "name": {
+        "en": "Big life",
+        "es": "Grandes planes",
+        "pt": "Vida e sonhos",
+        "tr": "Büyük hayatlar",
+        "fr": "Grande vie",
+        "de": "Große Pläne"
+      },
+      "eg": {
+        "en": "Adventure, money, dreams",
+        "es": "Aventura, dinero, sueños",
+        "pt": "Aventura, dinheiro, sonhos",
+        "tr": "Macera, para, hayaller",
+        "fr": "Aventure, argent, rêves",
+        "de": "Abenteuer, Geld, Träume"
+      }
+    }
+  ],
+  "rounds": [
+    12,
+    20
+  ],
+  "scene": {
+    "mark": "heart",
+    "c": [
+      "#2d6b5f",
+      "#164a48",
+      "#0d2f35"
+    ],
+    "glow": "rgba(200,245,59,0.10)"
+  }
+};

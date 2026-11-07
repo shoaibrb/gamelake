@@ -1,0 +1,143 @@
+import type { Locale } from "@/lib/i18n";
+import type { DeckGuide } from "../types";
+
+export const GUIDE: Record<Locale, DeckGuide> = {
+  en: {
+    intro:
+      "Play Our Story: Memory Lane free online with your partner: relationship questions that take you back to how you met, your best moments and the dreams ahead. Play on one phone, or together online with a link. It's a lovely way to celebrate an anniversary or Valentine's Day, and it works just as well for new couples as for long-time ones. 80 cards in four packs: How it began, Favourite moments, Growing together and Looking ahead.",
+    howTo: [
+      "Choose a pack (or Mix) and how many cards you'd like, then press Start. On one phone you take turns reading; online each of you uses your own phone.",
+      "Read the card out loud. Each of you tells your side of the story, as short or as long as you like.",
+      "Notice the differences. Remembering the same day in two ways is half the fun.",
+      "Tap Next when you're ready for the next card, or stop whenever the conversation wants to wander.",
+      "At the end, keep going with a fresh set, or pick the pack that matches your mood.",
+    ],
+    tips: [
+      "There are no right answers. If you remember it differently, tell yours and listen to theirs.",
+      "Looking at old photos while you play brings back details you'd both forgotten.",
+      "For an anniversary, start with How it began and finish with Looking ahead.",
+      "Take the Looking ahead cards as a chance to plan something small for next month.",
+    ],
+    faq: [
+      ["What is Our Story: Memory Lane?", "It's a free card game of relationship memory questions for couples. You read each card aloud and tell your side of the story: how you met, favourite moments, what you've learned and what's ahead."],
+      ["Is it good for an anniversary or Valentine's Day?", "Yes, that's what it was made for. The cards work for any anniversary, from your first few months to many years, and nothing assumes marriage or kids."],
+      ["Can we play it online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone and see the same card at the same time. It's free, with no download or account, on phone or computer."],
+      ["How many questions are there?", "There are 80 cards in four packs of 20: How it began, Favourite moments, Growing together and Looking ahead. A game uses 10 or 20 of them."],
+    ],
+  },
+  es: {
+    intro:
+      "Juega gratis online con tu pareja a Nuestra historia: recuerdos, preguntas de pareja que los llevan a cómo se conocieron, a sus mejores momentos y a los sueños que vienen. Pueden jugar en un solo móvil o juntos online con un enlace. Es una forma preciosa de celebrar un aniversario o San Valentín, y funciona igual de bien para parejas nuevas que de toda la vida. 80 cartas en cuatro packs: Cómo empezó, Momentos favoritos, Creciendo juntos y Mirando adelante.",
+    howTo: [
+      "Elijan un pack (o Mezcla) y cuántas cartas quieren, y pulsen Empezar. En un solo móvil se turnan para leer; online cada uno usa su propio móvil.",
+      "Lean la carta en voz alta. Cada uno cuenta su parte de la historia, tan corta o larga como quiera.",
+      "Fíjense en las diferencias. Recordar el mismo día de dos maneras es media diversión.",
+      "Pulsen Siguiente cuando quieran pasar a otra carta, o paren cuando la conversación quiera irse por otro lado.",
+      "Al final, sigan con un nuevo conjunto o elijan el pack que vaya con su ánimo.",
+    ],
+    tips: [
+      "No hay respuestas correctas. Si lo recuerdas distinto, cuenta tu versión y escucha la suya.",
+      "Mirar fotos antiguas mientras juegan trae detalles que los dos habían olvidado.",
+      "Para un aniversario, empiecen con Cómo empezó y terminen con Mirando adelante.",
+      "Usen las cartas de Mirando adelante para planear algo pequeño para el mes que viene.",
+    ],
+    faq: [
+      ["¿Qué es Nuestra historia: recuerdos?", "Es un juego de cartas gratis con preguntas de recuerdos para parejas. Leen cada carta en voz alta y cuentan su parte: cómo se conocieron, momentos favoritos, lo que han aprendido y lo que viene."],
+      ["¿Sirve para un aniversario o San Valentín?", "Sí, está pensado para eso. Las cartas valen para cualquier aniversario, desde los primeros meses hasta muchos años, y nada da por hecho el matrimonio ni los hijos."],
+      ["¿Podemos jugar online en pareja?", "Sí. Elijan Juntos online, creen una mesa y envíen el enlace a su pareja. Cada uno usa su móvil y ven la misma carta a la vez. Es gratis, sin descargas ni cuenta, en móvil u ordenador."],
+      ["¿Cuántas preguntas hay?", "Hay 80 cartas en cuatro packs de 20: Cómo empezó, Momentos favoritos, Creciendo juntos y Mirando adelante. Una partida usa 10 o 20."],
+    ],
+  },
+  pt: {
+    intro:
+      "Jogue grátis online com seu par Nossa história: memórias, perguntas de casal que levam vocês a como se conheceram, aos melhores momentos e aos sonhos que vêm pela frente. Dá para jogar em um só celular ou juntos online, por link. É um jeito lindo de comemorar um aniversário de namoro ou o Dia dos Namorados, e funciona tão bem para casais novos quanto para os de longa data. 80 cartas em quatro pacotes: Como começou, Momentos favoritos, Crescendo juntos e Olhando adiante.",
+    howTo: [
+      "Escolham um pacote (ou Mistura) e quantas cartas querem, e toquem em Começar. Em um só celular vocês se revezam na leitura; online cada um usa o seu.",
+      "Leiam a carta em voz alta. Cada um conta a sua parte da história, curta ou longa, como preferir.",
+      "Reparem nas diferenças. Lembrar do mesmo dia de dois jeitos é metade da graça.",
+      "Toquem em Próxima quando quiserem outra carta, ou parem quando a conversa quiser seguir outro caminho.",
+      "No fim, continuem com um novo conjunto ou escolham o pacote que combina com o clima.",
+    ],
+    tips: [
+      "Não existe resposta certa. Se você lembra diferente, conte a sua versão e ouça a do outro.",
+      "Olhar fotos antigas enquanto jogam traz de volta detalhes que os dois tinham esquecido.",
+      "Para um aniversário, comecem com Como começou e terminem com Olhando adiante.",
+      "Usem as cartas de Olhando adiante para planejar algo pequeno para o mês que vem.",
+    ],
+    faq: [
+      ["O que é Nossa história: memórias?", "É um jogo de cartas grátis com perguntas de memórias para casais. Vocês leem cada carta em voz alta e contam a sua parte: como se conheceram, momentos favoritos, o que aprenderam e o que vem pela frente."],
+      ["Serve para aniversário de namoro ou Dia dos Namorados?", "Sim, foi feito para isso. As cartas servem para qualquer aniversário, dos primeiros meses a muitos anos, e nada pressupõe casamento ou filhos."],
+      ["Podemos jogar online como casal?", "Podem. Escolham Juntos online, criem uma mesa e mandem o link para o seu par. Cada um usa o próprio celular e vocês veem a mesma carta ao mesmo tempo. É grátis, sem baixar nada nem criar conta, no celular ou no computador."],
+      ["Quantas perguntas existem?", "São 80 cartas em quatro pacotes de 20: Como começou, Momentos favoritos, Crescendo juntos e Olhando adiante. Uma partida usa 10 ou 20."],
+    ],
+  },
+  tr: {
+    intro:
+      "Hikâyemiz: Anılar oyununu partnerinle ücretsiz online oyna: nasıl tanıştığınıza, en güzel anlarınıza ve önünüzdeki hayallere götüren ilişki soruları. Tek telefonda ya da bir bağlantıyla birlikte online oynayabilirsiniz. Yıldönümünü ya da Sevgililer Günü'nü kutlamanın güzel bir yolu; yeni çiftlerde de yıllardır birlikte olanlarda da işe yarar. Dört pakette 80 kart: Nasıl başladı, Favori anlar, Birlikte büyümek ve İleriye bakış.",
+    howTo: [
+      "Bir paket (ya da Karışık) ve kaç kart istediğinizi seçip Başla'ya basın. Tek telefonda sırayla okursunuz; online oynarken herkes kendi telefonunu kullanır.",
+      "Kartı yüksek sesle okuyun. İkiniz de hikâyenin kendi tarafını, kısa ya da uzun, anlatın.",
+      "Farklılıklara dikkat edin. Aynı günü iki farklı şekilde hatırlamak işin yarı eğlencesi.",
+      "Yeni karta geçmek istediğinizde Sonraki'ye basın ya da sohbet başka yere kayarsa durun.",
+      "Sonunda yeni bir setle devam edin veya ruh halinize uyan paketi seçin.",
+    ],
+    tips: [
+      "Doğru cevap yok. Sen farklı hatırlıyorsan kendi versiyonunu anlat, partnerinkini de dinle.",
+      "Oynarken eski fotoğraflara bakmak ikinizin de unuttuğu ayrıntıları geri getirir.",
+      "Yıldönümü için Nasıl başladı ile başlayıp İleriye bakış ile bitirin.",
+      "İleriye bakış kartlarını gelecek ay için küçük bir plan yapmak adına kullanın.",
+    ],
+    faq: [
+      ["Hikâyemiz: Anılar nedir?", "Çiftler için ücretsiz bir kart oyunu; anı soruları içerir. Her kartı yüksek sesle okuyup kendi tarafını anlatırsın: nasıl tanıştınız, favori anlar, neler öğrendiniz ve önünüzde ne var."],
+      ["Yıldönümü ya da Sevgililer Günü için uygun mu?", "Evet, tam bunun için hazırlandı. Kartlar ilk aylardan yıllar sonrasına kadar her yıldönümüne uyar; evlilik ya da çocuk varsayılmaz."],
+      ["Çift olarak online oynayabilir miyiz?", "Evet. Birlikte online'ı seçin, bir masa kurun ve bağlantıyı partnerine gönderin. Her biriniz kendi telefonunu kullanırsınız ve aynı kartı aynı anda görürsünüz. Ücretsiz; indirme ya da hesap gerekmez, telefonda ve bilgisayarda çalışır."],
+      ["Kaç soru var?", "Her biri 20 kartlık dört pakette 80 kart var: Nasıl başladı, Favori anlar, Birlikte büyümek ve İleriye bakış. Bir oyun 10 ya da 20 kart kullanır."],
+    ],
+  },
+  fr: {
+    intro:
+      "Jouez gratuitement en ligne avec votre partenaire à Notre histoire : souvenirs, des questions de couple qui vous ramènent à votre rencontre, à vos plus beaux moments et aux rêves à venir. Sur un seul téléphone, ou ensemble en ligne avec un lien. C'est une belle façon de fêter un anniversaire de couple ou la Saint-Valentin, aussi bien pour de nouveaux amoureux que pour un couple de longue date. 80 cartes en quatre paquets : Comment tout a commencé, Moments préférés, Grandir ensemble et Vers l'avenir.",
+    howTo: [
+      "Choisissez un paquet (ou Mélange) et le nombre de cartes, puis appuyez sur Commencer. Sur un seul téléphone, vous lisez à tour de rôle ; en ligne, chacun utilise le sien.",
+      "Lisez la carte à voix haute. Chacun raconte sa version de l'histoire, courte ou longue, comme il veut.",
+      "Remarquez les différences. Se souvenir du même jour de deux façons, c'est la moitié du plaisir.",
+      "Appuyez sur Suivante quand vous voulez passer à la carte d'après, ou arrêtez-vous si la conversation part ailleurs.",
+      "À la fin, continuez avec un nouveau jeu ou choisissez le paquet qui correspond à votre humeur.",
+    ],
+    tips: [
+      "Il n'y a pas de bonne réponse. Si tu te souviens autrement, raconte ta version et écoute la sienne.",
+      "Regarder de vieilles photos en jouant fait revenir des détails que vous aviez oubliés tous les deux.",
+      "Pour un anniversaire, commencez par Comment tout a commencé et finissez par Vers l'avenir.",
+      "Profitez des cartes Vers l'avenir pour prévoir une petite chose le mois prochain.",
+    ],
+    faq: [
+      ["Qu'est-ce que Notre histoire : souvenirs ?", "C'est un jeu de cartes gratuit avec des questions de souvenirs pour les couples. Vous lisez chaque carte à voix haute et racontez votre version : votre rencontre, vos moments préférés, ce que vous avez appris et ce qui vous attend."],
+      ["Convient-il pour un anniversaire ou la Saint-Valentin ?", "Oui, c'est fait pour ça. Les cartes conviennent à tous les anniversaires, des premiers mois à de nombreuses années, et rien ne suppose mariage ou enfants."],
+      ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et vous voyez la même carte en même temps. C'est gratuit, sans téléchargement ni compte, sur téléphone ou ordinateur."],
+      ["Combien y a-t-il de questions ?", "Il y a 80 cartes en quatre paquets de 20 : Comment tout a commencé, Moments préférés, Grandir ensemble et Vers l'avenir. Une partie en utilise 10 ou 20."],
+    ],
+  },
+  de: {
+    intro:
+      "Spiel Unsere Geschichte: Erinnerungen kostenlos online mit deinem Partner oder deiner Partnerin: Beziehungsfragen, die euch zurück zum Kennenlernen, zu euren schönsten Momenten und zu den Träumen von morgen führen. Auf einem Handy oder gemeinsam online per Link. Eine schöne Art, einen Jahrestag oder den Valentinstag zu feiern, für frische Paare genauso wie für langjährige. 80 Karten in vier Paketen: Wie alles begann, Lieblingsmomente, Gemeinsam wachsen und Der Blick nach vorn.",
+    howTo: [
+      "Wählt ein Paket (oder Mix) und die Zahl der Karten und tippt auf Start. Auf einem Handy lest ihr abwechselnd; online nutzt jeder sein eigenes.",
+      "Lest die Karte laut vor. Jeder erzählt seine Seite der Geschichte, kurz oder lang, wie er mag.",
+      "Achtet auf die Unterschiede. Denselben Tag auf zwei Arten zu erinnern, ist der halbe Spaß.",
+      "Tippt auf Weiter, wenn ihr die nächste Karte wollt, oder hört auf, wenn das Gespräch woanders hinwill.",
+      "Am Ende spielt ihr mit einem neuen Satz weiter oder wählt das Paket, das zu eurer Stimmung passt.",
+    ],
+    tips: [
+      "Es gibt keine richtigen Antworten. Erinnerst du dich anders, erzähl deine Version und hör die des anderen.",
+      "Beim Spielen alte Fotos anzuschauen bringt Details zurück, die ihr beide vergessen hattet.",
+      "Für einen Jahrestag startet mit Wie alles begann und endet mit Der Blick nach vorn.",
+      "Nutzt die Karten aus Der Blick nach vorn, um etwas Kleines für nächsten Monat zu planen.",
+    ],
+    faq: [
+      ["Was ist Unsere Geschichte: Erinnerungen?", "Ein kostenloses Kartenspiel mit Erinnerungsfragen für Paare. Ihr lest jede Karte laut vor und erzählt eure Seite: wie ihr euch kennengelernt habt, Lieblingsmomente, was ihr gelernt habt und was vor euch liegt."],
+      ["Passt es zu einem Jahrestag oder zum Valentinstag?", "Ja, dafür ist es gemacht. Die Karten passen zu jedem Jahrestag, von den ersten Monaten bis zu vielen Jahren, und nichts setzt Ehe oder Kinder voraus."],
+      ["Können wir es als Paar online spielen?", "Ja. Wähle Gemeinsam online, erstelle einen Tisch und schick deinem Partner den Link. Jeder nutzt sein eigenes Handy und ihr seht gleichzeitig dieselbe Karte. Kostenlos, ohne Download und Konto, am Handy oder Computer."],
+      ["Wie viele Fragen gibt es?", "Es gibt 80 Karten in vier Paketen mit je 20: Wie alles begann, Lieblingsmomente, Gemeinsam wachsen und Der Blick nach vorn. Ein Spiel nutzt 10 oder 20 davon."],
+    ],
+  },
+};

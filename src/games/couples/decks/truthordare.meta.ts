@@ -50,7 +50,7 @@ export const truthordare: DeckMeta = {
     },
     {
       id: "td_silly",
-      name: { en: "Silly", es: "Tonto", pt: "Bobo", tr: "Komik", fr: "Délire", de: "Albern" },
+      name: { en: "Silly", es: "Tonterías", pt: "Bobeira", tr: "Komik", fr: "Délire", de: "Albern" },
       eg: { en: "Goofy mix of both", es: "Mezcla disparatada", pt: "Mistura maluca", tr: "Komik karışım", fr: "Mélange déjanté", de: "Alberner Mix" },
     },
   ],

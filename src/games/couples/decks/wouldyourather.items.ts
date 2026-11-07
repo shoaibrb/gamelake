@@ -148,7 +148,7 @@ export const ITEMS: Item[] = [
     de: ["Was wäre dir lieber…", "Nie Schlaf brauchen", "Nie Hunger haben"],
   } },
   { p: "wy_fun", t: {
-    en: ["Would you rather burst into…", "Dance instead of walking", "Song instead of talking"],
+    en: ["Would you rather…", "Dance instead of walking", "Sing instead of talking"],
     es: ["¿Qué preferirías hacer…?", "Bailar en vez de caminar", "Cantar en vez de hablar"],
     pt: ["Você preferiria…", "Dançar em vez de andar", "Cantar em vez de falar"],
     tr: ["Hangisini tercih ederdin…", "Yürümek yerine dans etmek", "Konuşmak yerine şarkı söylemek"],
@@ -317,6 +317,14 @@ export const ITEMS: Item[] = [
     fr: ["Tu préfères…", "Revivre votre premier rendez-vous", "Imaginer un tout nouveau rendez-vous de rêve"],
     de: ["Was wäre dir lieber…", "Euer erstes Date nochmal erleben", "Ein neues Traumdate planen"],
   } },
+  { p: "wy_love", t: {
+    en: ["Would you rather plan…", "A surprise for your partner", "A surprise with your partner"],
+    es: ["¿Qué prefieres planear…?", "Una sorpresa para tu pareja", "Una sorpresa junto a tu pareja"],
+    pt: ["O que você prefere planejar…", "Uma surpresa para o seu par", "Uma surpresa junto com o seu par"],
+    tr: ["Hangisini planlamak isterdin…", "Partnerine bir sürpriz", "Partnerinle birlikte bir sürpriz"],
+    fr: ["Tu préfères préparer…", "Une surprise pour l'autre", "Une surprise avec l'autre"],
+    de: ["Was planst du lieber…", "Eine Überraschung für den anderen", "Eine Überraschung zusammen"],
+  } },
 
   // ---- wy_life: home, money-light, travel, work-life ----
   { p: "wy_life", t: {
@@ -471,6 +479,14 @@ export const ITEMS: Item[] = [
     fr: ["Tu préfères…", "Recevoir des amis chez vous", "Avoir la maison rien que pour vous"],
     de: ["Was wäre dir lieber…", "Freunde zu Hause einladen", "Das Zuhause ganz für euch haben"],
   } },
+  { p: "wy_life", t: {
+    en: ["Would you rather have…", "A cozy tiny home", "A big house in the countryside"],
+    es: ["¿Qué preferirías tener…?", "Una casita pequeña y acogedora", "Una casa grande en el campo"],
+    pt: ["Você preferiria ter…", "Uma casinha pequena e aconchegante", "Uma casa grande no campo"],
+    tr: ["Hangisini tercih ederdin…", "Küçük ve sıcacık bir ev", "Kırda büyük bir ev"],
+    fr: ["Tu préférerais avoir…", "Une petite maison douillette", "Une grande maison à la campagne"],
+    de: ["Was wäre dir lieber…", "Ein gemütliches Tiny House", "Ein großes Haus auf dem Land"],
+  } },
 
   // ---- wy_wild: bold adventurous dilemmas, still sweet ----
   { p: "wy_wild", t: {
@@ -624,5 +640,13 @@ export const ITEMS: Item[] = [
     tr: ["Hangisine çıkmak isterdin…", "Bu geceden başlayan araba yolculuğu", "Yarın istediğin yere uçuş"],
     fr: ["Tu préfères partir pour…", "Un road trip dès ce soir", "Un vol vers n'importe où demain"],
     de: ["Was wäre dir lieber…", "Ein Roadtrip, der heute Nacht startet", "Ein Flug irgendwohin morgen"],
+  } },
+  { p: "wy_wild", t: {
+    en: ["Would you rather…", "Learn a new language together", "Learn a new instrument together"],
+    es: ["¿Qué prefieres…?", "Aprender un idioma juntos", "Aprender un instrumento juntos"],
+    pt: ["Você prefere…", "Aprender um idioma juntos", "Aprender um instrumento juntos"],
+    tr: ["Hangisini seçerdin…", "Birlikte yeni bir dil öğrenmek", "Birlikte yeni bir enstrüman öğrenmek"],
+    fr: ["Tu préfères…", "Apprendre une langue ensemble", "Apprendre un instrument ensemble"],
+    de: ["Was wäre dir lieber…", "Zusammen eine Sprache lernen", "Zusammen ein Instrument lernen"],
   } },
 ];

@@ -1,0 +1,143 @@
+import type { Locale } from "@/lib/i18n";
+import type { DeckGuide } from "../types";
+
+export const GUIDE: Record<Locale, DeckGuide> = {
+  en: {
+    intro:
+      "Play Who's More Likely To free online with your partner: read a card, count to three and both point at who you think it is, yourself or your partner. It's a light, funny way to see how you each see the other. Play on one phone, or together online with a link. It's free, with no download or account, and works on phone and computer. 100 cards in four packs: Daily life, Just for fun, Love and romance and Big life.",
+    howTo: [
+      "Choose a pack (or Mix) and how many cards, then press Start. On one phone you sit side by side; online each of you uses your own phone.",
+      "Read the card out loud. Each one is a question like \"Who is more likely to forget the keys?\"",
+      "Count to three together, then both point at who you think it is: yourself or your partner.",
+      "Look at where you pointed. Agree or not, tell the story that goes with it and have a laugh.",
+      "Tap Next card for the next one. Switch packs any time for a different mood.",
+    ],
+    tips: [
+      "Point on three, not before. The fun is seeing both fingers land at the same time.",
+      "Pointing at yourself is allowed and often the funniest answer.",
+      "Ask for the story: \"When was the last time?\" turns a quick point into a good chat.",
+      "Try Love and romance on a quiet evening and Just for fun with friends around for a game night.",
+    ],
+    faq: [
+      ["How do you play Who's More Likely To with a partner?", "One of you reads a card out loud, you count to three, and you both point at the person you think is more likely: yourself or your partner. Then talk about it. There are no points and no winners."],
+      ["Can we play Who's More Likely To online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone and see the same cards at the same time."],
+      ["How many questions are there?", "There are 100 cards in four packs: Daily life, Just for fun, Love and romance and Big life. A game uses 12 or 20 of them."],
+      ["Is it free?", "Yes. It's free, you don't need to download anything or create an account, and it works on phones and computers."],
+    ],
+  },
+  es: {
+    intro:
+      "Juega gratis a «Quién es más probable que» con tu pareja: lee una carta, cuenten hasta tres y señalen los dos a quien crean que es, ustedes mismos o su pareja. Es una forma ligera y divertida de ver cómo se ve cada uno. Se juega en un solo móvil o juntos en línea con un enlace. Es gratis, sin descargas ni cuenta, y funciona en móvil y ordenador. 100 cartas en cuatro packs: Del día a día, Para reírse, Amor y romance y Grandes planes.",
+    howTo: [
+      "Elige un pack (o Mezcla) y cuántas cartas, y pulsa Empezar. En un móvil se sientan juntos; en línea cada uno usa el suyo.",
+      "Lean la carta en voz alta. Cada una es una pregunta como «¿Quién tiene más probabilidades de olvidar las llaves?».",
+      "Cuenten hasta tres juntos y señalen los dos a quien crean que es: ustedes mismos o su pareja.",
+      "Miren adónde señalaron. Coincidan o no, cuenten la historia que va con eso y rían.",
+      "Toca Siguiente carta para pasar a la próxima. Cambia de pack cuando quieras para otro ambiente.",
+    ],
+    tips: [
+      "Señalen a la de tres, no antes. Lo divertido es ver los dos dedos aparecer a la vez.",
+      "Señalarse a uno mismo vale y suele ser la respuesta más graciosa.",
+      "Pide la historia: «¿Cuándo fue la última vez?» convierte un gesto rápido en una buena charla.",
+      "Prueba Amor y romance en una noche tranquila y Para reírse en una noche de juegos con amigos.",
+    ],
+    faq: [
+      ["¿Cómo se juega a «Quién es más probable que» en pareja?", "Uno lee una carta en voz alta, cuentan hasta tres y los dos señalan a la persona que crean más probable: ustedes mismos o su pareja. Después conversen. No hay puntos ni ganadores."],
+      ["¿Podemos jugar en línea como pareja?", "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y ven las mismas cartas a la vez."],
+      ["¿Cuántas preguntas hay?", "Hay 100 cartas en cuatro packs: Del día a día, Para reírse, Amor y romance y Grandes planes. Una partida usa 12 o 20."],
+      ["¿Es gratis?", "Sí. Es gratis, no hace falta descargar nada ni crear una cuenta, y funciona en móvil y ordenador."],
+    ],
+  },
+  pt: {
+    intro:
+      "Jogue «Quem é mais provável» de graça com seu par: leia uma carta, contem até três e os dois apontam quem acham que é, você mesmo ou seu par. É um jeito leve e engraçado de ver como cada um enxerga o outro. Dá para jogar num celular só ou juntos online com um link. É grátis, sem baixar nada nem criar conta, e funciona no celular e no computador. 100 cartas em quatro pacotes: Dia a dia, Só diversão, Amor e romance e Vida e sonhos.",
+    howTo: [
+      "Escolha um pacote (ou Mistura) e quantas cartas, e toque em Começar. Num celular vocês sentam lado a lado; online cada um usa o seu.",
+      "Leiam a carta em voz alta. Cada uma é uma pergunta como «Quem tem mais chance de esquecer as chaves?».",
+      "Contem até três juntos e os dois apontam quem acham que é: você mesmo ou seu par.",
+      "Vejam para onde apontaram. Concordando ou não, contem a história por trás e riam.",
+      "Toque em Próxima carta para ir à seguinte. Troque de pacote quando quiser para mudar o clima.",
+    ],
+    tips: [
+      "Aponte no três, não antes. A graça é ver os dois dedos aparecendo ao mesmo tempo.",
+      "Apontar para si mesmo vale e costuma ser a resposta mais engraçada.",
+      "Peça a história: «Quando foi a última vez?» transforma um gesto rápido em uma boa conversa.",
+      "Experimente Amor e romance numa noite tranquila e Só diversão numa noite de jogos com amigos.",
+    ],
+    faq: [
+      ["Como se joga «Quem é mais provável» em casal?", "Um lê uma carta em voz alta, vocês contam até três e os dois apontam quem acham mais provável: você mesmo ou seu par. Depois conversem. Não há pontos nem vencedores."],
+      ["Podemos jogar online como casal?", "Sim. Escolha Juntos online, crie uma mesa e envie o link para seu par. Cada um usa o seu celular e vocês veem as mesmas cartas ao mesmo tempo."],
+      ["Quantas perguntas existem?", "São 100 cartas em quatro pacotes: Dia a dia, Só diversão, Amor e romance e Vida e sonhos. Uma partida usa 12 ou 20."],
+      ["É grátis?", "Sim. É grátis, não precisa baixar nada nem criar conta, e funciona no celular e no computador."],
+    ],
+  },
+  tr: {
+    intro:
+      "Partnerinle «Hangimiz Daha Olası?» oyununu ücretsiz oyna: bir kart oku, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin, kendinizi ya da partnerinizi. Birbirinizi nasıl gördüğünüzü hafif ve eğlenceli bir şekilde keşfetmenin yolu. Tek telefonda ya da bir bağlantıyla birlikte çevrimiçi oynayabilirsiniz. Ücretsiz, indirme ya da hesap gerekmez, telefonda ve bilgisayarda çalışır. Dört pakette 100 kart: Günlük hayat, Sadece eğlence, Aşk ve romantizm ve Büyük hayatlar.",
+    howTo: [
+      "Bir paket (ya da Karışık) ve kart sayısı seç, Başla'ya bas. Tek telefonda yan yana oturursunuz; çevrimiçi herkes kendi telefonunu kullanır.",
+      "Kartı yüksek sesle okuyun. Her kart «Hangimizin anahtarı unutma ihtimali daha yüksek?» gibi bir sorudur.",
+      "Birlikte üçe kadar sayın, sonra ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi.",
+      "Nereyi gösterdiğinize bakın. Aynı fikirde olun ya da olmayın, hikâyesini anlatın ve gülün.",
+      "Sıradaki için Sonraki kart'a dokun. Havayı değiştirmek için istediğin zaman paket değiştir.",
+    ],
+    tips: [
+      "Üçte gösterin, öncesinde değil. Eğlence, iki parmağın aynı anda uzanmasını görmekte.",
+      "Kendini göstermek serbest ve çoğu zaman en komik cevap.",
+      "Hikâyeyi sor: «En son ne zaman oldu?» hızlı bir işareti güzel bir sohbete çevirir.",
+      "Sakin bir akşam Aşk ve romantizm, arkadaşlarla oyun gecesi Sadece eğlence iyi gider.",
+    ],
+    faq: [
+      ["Partnerle «Hangimiz Daha Olası?» nasıl oynanır?", "Biriniz bir kartı yüksek sesle okur, üçe kadar sayarsınız ve ikiniz de daha olası olduğunu düşündüğünüz kişiyi gösterirsiniz: kendinizi ya da partnerinizi. Sonra konuşun. Puan ve kazanan yok."],
+      ["Çift olarak çevrimiçi oynayabilir miyiz?", "Evet. Birlikte çevrimiçi'yi seç, bir masa kur ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunuzu kullanır ve aynı kartları aynı anda görürsünüz."],
+      ["Kaç soru var?", "Dört pakette 100 kart var: Günlük hayat, Sadece eğlence, Aşk ve romantizm ve Büyük hayatlar. Bir oyun 12 ya da 20 kart kullanır."],
+      ["Ücretsiz mi?", "Evet. Ücretsiz, hiçbir şey indirmeniz ya da hesap açmanız gerekmez, telefonda ve bilgisayarda çalışır."],
+    ],
+  },
+  fr: {
+    intro:
+      "Jouez gratuitement à « Qui est le plus susceptible de » avec votre partenaire : lisez une carte, comptez jusqu'à trois et pointez tous les deux la personne que vous pensez, vous-même ou l'autre. C'est une façon légère et drôle de voir comment chacun voit l'autre. Sur un seul téléphone, ou ensemble en ligne avec un lien. C'est gratuit, sans téléchargement ni compte, et ça marche sur téléphone et ordinateur. 100 cartes en quatre packs : Au quotidien, Pour rire, Amour et tendresse et Grande vie.",
+    howTo: [
+      "Choisissez un pack (ou Mélange) et le nombre de cartes, puis appuyez sur Commencer. Sur un téléphone, vous êtes côte à côte ; en ligne, chacun utilise le sien.",
+      "Lisez la carte à voix haute. Chacune est une question comme « Qui est le plus susceptible d'oublier les clés ? ».",
+      "Comptez jusqu'à trois ensemble, puis pointez tous les deux la personne que vous pensez : vous-même ou votre partenaire.",
+      "Regardez qui vous avez pointé. D'accord ou non, racontez l'histoire qui va avec et riez.",
+      "Touchez Carte suivante pour passer à la suivante. Changez de pack quand vous voulez pour changer d'ambiance.",
+    ],
+    tips: [
+      "Pointez sur trois, pas avant. Le plaisir, c'est de voir les deux doigts arriver en même temps.",
+      "Se pointer soi-même est permis, et c'est souvent la réponse la plus drôle.",
+      "Demandez l'histoire : « C'était quand, la dernière fois ? » transforme un geste rapide en vraie discussion.",
+      "Essayez Amour et tendresse un soir calme et Pour rire pour une soirée jeux entre amis.",
+    ],
+    faq: [
+      ["Comment jouer à « Qui est le plus susceptible de » en couple ?", "L'un de vous lit une carte à voix haute, vous comptez jusqu'à trois et vous pointez tous les deux la personne qui vous semble la plus susceptible : vous-même ou votre partenaire. Puis discutez. Pas de points, pas de gagnant."],
+      ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun utilise son téléphone et vous voyez les mêmes cartes en même temps."],
+      ["Combien y a-t-il de questions ?", "Il y a 100 cartes en quatre packs : Au quotidien, Pour rire, Amour et tendresse et Grande vie. Une partie en utilise 12 ou 20."],
+      ["Est-ce gratuit ?", "Oui. C'est gratuit, sans rien télécharger ni créer de compte, et ça marche sur téléphone et ordinateur."],
+    ],
+  },
+  de: {
+    intro:
+      "Spielt „Wer würde eher“ kostenlos mit eurem Partner: Lest eine Karte, zählt bis drei und zeigt beide auf den, den ihr meint, auf euch selbst oder auf den anderen. So seht ihr locker und lustig, wie ihr euch gegenseitig seht. Spielt auf einem Handy oder gemeinsam online per Link. Es ist kostenlos, ohne Download oder Konto, und läuft auf Handy und Computer. 100 Karten in vier Paketen: Alltag, Nur zum Spaß, Liebe und Romantik und Große Pläne.",
+    howTo: [
+      "Wähle ein Paket (oder Mix) und die Zahl der Karten, dann tippe auf Start. Auf einem Handy sitzt ihr nebeneinander; online nutzt jeder sein eigenes.",
+      "Lest die Karte laut vor. Jede ist eine Frage wie „Wer von uns würde eher vergessen, wo der Schlüssel liegt?“.",
+      "Zählt zusammen bis drei und zeigt dann beide auf den, den ihr meint: auf euch selbst oder auf den anderen.",
+      "Schaut, wohin ihr gezeigt habt. Ob ihr euch einig seid oder nicht, erzählt die Geschichte dazu und lacht.",
+      "Tippe auf Nächste Karte für die nächste. Wechsle jederzeit das Paket, wenn ihr eine andere Stimmung wollt.",
+    ],
+    tips: [
+      "Zeigt bei drei, nicht vorher. Der Spaß ist, beide Finger gleichzeitig zu sehen.",
+      "Auf sich selbst zu zeigen ist erlaubt und oft die lustigste Antwort.",
+      "Fragt nach der Geschichte: „Wann war das zuletzt?“ macht aus einem schnellen Zeigen ein gutes Gespräch.",
+      "Probiert Liebe und Romantik an einem ruhigen Abend und Nur zum Spaß für den Spieleabend mit Freunden.",
+    ],
+    faq: [
+      ["Wie spielt man „Wer würde eher“ als Paar?", "Einer liest eine Karte laut vor, ihr zählt bis drei und zeigt beide auf die Person, die ihr eher meint: euch selbst oder den anderen. Dann redet darüber. Es gibt keine Punkte und keine Gewinner."],
+      ["Können wir als Paar online spielen?", "Ja. Wähle Gemeinsam online, erstelle einen Tisch und schicke deinem Partner den Link. Jeder nutzt sein eigenes Handy und ihr seht dieselben Karten gleichzeitig."],
+      ["Wie viele Fragen gibt es?", "Es gibt 100 Karten in vier Paketen: Alltag, Nur zum Spaß, Liebe und Romantik und Große Pläne. Ein Spiel nutzt 12 oder 20 davon."],
+      ["Ist es kostenlos?", "Ja. Es ist kostenlos, ihr müsst nichts herunterladen oder ein Konto anlegen, und es läuft auf Handy und Computer."],
+    ],
+  },
+};
