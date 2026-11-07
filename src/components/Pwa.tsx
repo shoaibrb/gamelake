@@ -126,10 +126,10 @@ export function InstallCard({
   if (compact) {
     return (
       <>
-        <button type="button" className={s.installBtn} onClick={install}>
+        <button type="button" className={s.installBtn} onClick={install} aria-label={t.button} title={t.button}>
           <svg
-            width="16"
-            height="16"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -140,7 +140,6 @@ export function InstallCard({
           >
             <path d="M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19" />
           </svg>
-          {t.button}
         </button>
         {showIos && <IosSheet t={t} onClose={() => setShowIos(false)} />}
       </>

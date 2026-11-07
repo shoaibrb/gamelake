@@ -16,6 +16,8 @@ import { dailyHubPath } from "@/lib/dailyRoute";
 import { DAILY_IDS } from "@/games/shared/dailies";
 import { categoryPath } from "@/lib/categories";
 import { CategoryIcon, catColors } from "./CategoryIcon";
+import { CouplesHeart } from "./CouplesHeart";
+import { couplesAll, couplesPath, couplesPromo, couplesShowcase, couplesWords } from "@/lib/couples";
 import s from "./site.module.css";
 
 export function HomeView({ locale }: { locale: Locale }) {
@@ -135,6 +137,31 @@ export function HomeView({ locale }: { locale: Locale }) {
                 {categoryNames[c][locale]}
               </Link>
             ))}
+            <Link href={couplesPath(locale)} className={s.cat}>
+              <span className={s.catIcon} style={{ background: "#ffb8c9", color: "#2a1530" }}>
+                <CouplesHeart />
+              </span>
+              {couplesPromo[locale].link}
+            </Link>
+          </div>
+        </section>
+
+        <section className={s.couplesStrip} aria-labelledby="couples-title">
+          <div className={s.couplesHead}>
+            <div>
+              <span className={s.couplesBadge}>{couplesPromo[locale].badge}</span>
+              <h2 id="couples-title">{couplesWords[locale].nav}</h2>
+              <p>{couplesPromo[locale].sub}</p>
+            </div>
+            <Link href={couplesPath(locale)} className={s.couplesCta}>
+              {couplesPromo[locale].cta(couplesAll().length)} →
+            </Link>
+          </div>
+          <div className={s.couplesRow}>
+            {couplesShowcase.map((id) => {
+              const g = games.find((x) => x.id === id);
+              return g ? <GameCard key={id} game={g} locale={locale} /> : null;
+            })}
           </div>
         </section>
 

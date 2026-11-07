@@ -405,3 +405,15 @@ export const moodWords: Record<Locale, { cta: string; how: string; hops: string 
   fr: { cta: "Jouer ensemble", how: "Comment ça marche", hops: "Hops la tortue, déguisée en Cupidon" },
   de: { cta: "Zusammen spielen", how: "So funktioniert's", hops: "Schildkröte Hops im Amor-Look" },
 };
+
+/** The couples section promoted elsewhere on the site: header link, Games menu tile, home strip. */
+export const couplesPromo: Record<Locale, { link: string; count: (n: number) => string; badge: string; sub: string; cta: (n: number) => string }> = {
+  en: { link: "Couples", count: (n) => `${n} games for two`, badge: "New · For two", sub: "Questions, dares and two-player classics. Same phone or online.", cta: (n) => `See all ${n} games` },
+  es: { link: "Parejas", count: (n) => `${n} juegos para dos`, badge: "Nuevo · Para dos", sub: "Preguntas, retos y clásicos para dos. En el mismo móvil u online.", cta: (n) => `Ver los ${n} juegos` },
+  pt: { link: "Casais", count: (n) => `${n} jogos para dois`, badge: "Novo · Para dois", sub: "Perguntas, desafios e clássicos para dois. No mesmo celular ou online.", cta: (n) => `Ver os ${n} jogos` },
+  tr: { link: "Çiftler", count: (n) => `İki kişilik ${n} oyun`, badge: "Yeni · İki kişilik", sub: "Sorular, cesaret görevleri ve iki kişilik klasikler. Aynı telefonda ya da online.", cta: (n) => `${n} oyunun hepsini gör` },
+  fr: { link: "Couples", count: (n) => `${n} jeux à deux`, badge: "Nouveau · À deux", sub: "Questions, défis et classiques à deux. Sur le même téléphone ou en ligne.", cta: (n) => `Voir les ${n} jeux` },
+  de: { link: "Paare", count: (n) => `${n} Spiele zu zweit`, badge: "Neu · Zu zweit", sub: "Fragen, Mutproben und Klassiker für zwei. Auf einem Handy oder online.", cta: (n) => `Alle ${n} Spiele ansehen` },
+};
+/** The six question games shown in the home strip. */
+export const couplesShowcase = ["thisorthat", "wouldyourather", "truthordare", "deepquestions", "neverhaveiever", "mostlikely"];

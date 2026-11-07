@@ -63,6 +63,25 @@
   color: var(--ink);
   text-decoration: none;
 }
+/* Couples link in the header (rose pill); hidden on narrower desktops, where the Games menu tile covers it */
+.nav .navCouples {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 9999px;
+  background: #ffb8c9;
+  color: #2a1530;
+  font-weight: 700;
+}
+.nav .navCouples:hover {
+  background: #ffc9d6;
+}
+@media (max-width: 1100px) {
+  .nav .navCouples {
+    display: none;
+  }
+}
 /* Header pop-up menus (HeaderMenu): Games and Language */
 .menu {
   position: relative;
@@ -112,7 +131,7 @@
   min-width: 200px;
 }
 /* Narrow desktops/tablets: long labels (fr, de) push the Games pop-up past the screen edge, so anchor it to the header */
-@media (max-width: 1000px) {
+@media (max-width: 1200px) {
   .menu {
     position: static;
   }
@@ -143,6 +162,87 @@
 .menuCat:hover,
 .menuCat:focus-visible {
   background: var(--surface-raised);
+}
+.nav .menuCouples,
+.menuCouples {
+  grid-column: 1 / -1;
+  background: #3b2a52;
+}
+.menuCouples:hover,
+.menuCouples:focus-visible {
+  background: #4a3566;
+}
+/* Home: the couples strip */
+.couplesStrip {
+  margin-top: var(--space-8);
+  padding: 22px;
+  border-radius: 24px;
+  background: #3b2a52;
+  color: #eef6ee;
+}
+.couplesHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.couplesBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #ffb8c9;
+  color: #2a1530;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.couplesHead h2 {
+  margin: 8px 0 4px;
+  font: 800 26px / 1.15 var(--font-display);
+}
+.couplesHead p {
+  margin: 0;
+  color: #e6d9f2;
+  font-size: 15px;
+}
+.couplesCta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #c8f53b;
+  color: #0a1f2b;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #7fa200;
+}
+.couplesRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .couplesRow {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(150px, 42%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+  }
+  .couplesRow > * {
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 640px) {
+  .couplesStrip {
+    padding: 18px 14px;
+    border-radius: 20px;
+  }
 }
 .menuCat small {
   display: block;
@@ -826,9 +926,11 @@
 .installBtn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  width: 44px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0;
   border: 0;
   border-radius: var(--radius-md);
   box-shadow: inset 0 0 0 2px var(--line);
@@ -937,6 +1039,15 @@
 }
 
 /* Footer */
+.footerLangs .footerLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.footerLangs a[aria-current="true"] {
+  color: var(--splash);
+  font-weight: 700;
+}
 .footer {
   background: var(--surface-sunken);
   border-top: 1px solid var(--line);
