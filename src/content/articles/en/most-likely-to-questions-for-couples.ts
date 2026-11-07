@@ -5,7 +5,7 @@ const article: Article = {
   "game": "mostlikely",
   "title": "Most Likely To Questions for Couples: 56 Funny and Sweet Ones",
   "seoTitle": "Most Likely To Questions for Couples (56) | GameLake",
-  "description": "56 most likely to questions for couples, from silly daily habits to sweet and big-dream ones, plus how to play and tease kindly. Play free online, even long distance.",
+  "description": "56 most likely to questions for couples, from silly habits to big dreams, plus how to play and tease kindly. Play free online, even long distance.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "The best **most likely to questions for couples** are short, specific and a little teasing: read one aloud, count to three and both point at who it is. Below are 56 ready-to-use questions in four moods, plus simple rules to keep it kind. Want them dealt for you? [Play it free online](/games/whos-more-likely-to-questions/) on one phone or together with an invite link.",

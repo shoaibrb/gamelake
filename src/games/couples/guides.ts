@@ -12,6 +12,7 @@ import { GUIDE as wouldyouratherGuide } from "./decks/wouldyourather.guide";
 import { GUIDE as knowmeGuide } from "./decks/knowme.guide";
 import { GUIDE as neverhaveieverGuide } from "./decks/neverhaveiever.guide";
 import { GUIDE as hottakesGuide } from "./decks/hottakes.guide";
+import { GUIDE as lovelanguageGuide } from "./decks/lovelanguage.guide";
 import { GUIDE as truthordareGuide } from "./decks/truthordare.guide";
 import { GUIDE as mostlikelyGuide } from "./decks/mostlikely.guide";
 
@@ -29,6 +30,7 @@ export const COUPLE_GUIDES: Record<string, Record<Locale, DeckGuide>> = {
   knowme: knowmeGuide,
   neverhaveiever: neverhaveieverGuide,
   hottakes: hottakesGuide,
+  lovelanguage: lovelanguageGuide,
   truthordare: truthordareGuide,
   mostlikely: mostlikelyGuide,
 };

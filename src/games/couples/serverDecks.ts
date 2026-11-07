@@ -28,6 +28,8 @@ import { neverhaveiever } from "./decks/neverhaveiever.meta";
 import { ITEMS as neverhaveieverItems } from "./decks/neverhaveiever.items";
 import { hottakes } from "./decks/hottakes.meta";
 import { ITEMS as hottakesItems } from "./decks/hottakes.items";
+import { lovelanguage } from "./decks/lovelanguage.meta";
+import { ITEMS as lovelanguageItems } from "./decks/lovelanguage.items";
 import { truthordare } from "./decks/truthordare.meta";
 import { ITEMS as truthordareItems } from "./decks/truthordare.items";
 import { mostlikely } from "./decks/mostlikely.meta";
@@ -46,6 +48,7 @@ export const SERVER_DECKS: { meta: DeckMeta; items: Item[] }[] = [
   { meta: knowme, items: knowmeItems },
   { meta: neverhaveiever, items: neverhaveieverItems },
   { meta: hottakes, items: hottakesItems },
+  { meta: lovelanguage, items: lovelanguageItems },
   { meta: truthordare, items: truthordareItems },
   { meta: mostlikely, items: mostlikelyItems },
 ];

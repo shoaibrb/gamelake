@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "mostlikely",
   "title": "„Wer würde eher“-Fragen für Paare: 56 lustige und liebe Fragen",
   "seoTitle": "„Wer würde eher“-Fragen für Paare (56) | GameLake",
-  "description": "56 „Wer würde eher“-Fragen für Paare, vom Alltagschaos bis zu großen Träumen, dazu Spielregeln und liebevolles Necken. Kostenlos online spielen, auch auf Distanz.",
+  "description": "56 „Wer würde eher“-Fragen für Paare, vom Alltag bis zu großen Träumen, mit Regeln und liebevollem Necken. Kostenlos online spielen, auch auf Distanz.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Die besten **„Wer würde eher“-Fragen für Paare** sind kurz, konkret und ein bisschen neckend: laut vorlesen, bis drei zählen und beide auf den zeigen, den ihr meint. Unten findest du 56 fertige Fragen in vier Stimmungen und einfache Regeln fürs liebevolle Necken. Lieber alles fertig gemischt? [Spielt kostenlos online](/de/spiele/wer-wurde-eher-fragen-fur-paare/) auf einem Handy oder zusammen per Einladungslink.",

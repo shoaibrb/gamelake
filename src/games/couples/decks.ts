@@ -11,6 +11,7 @@ import { wouldyourather } from "./decks/wouldyourather.meta";
 import { knowme } from "./decks/knowme.meta";
 import { neverhaveiever } from "./decks/neverhaveiever.meta";
 import { hottakes } from "./decks/hottakes.meta";
+import { lovelanguage } from "./decks/lovelanguage.meta";
 import { truthordare } from "./decks/truthordare.meta";
 import { mostlikely } from "./decks/mostlikely.meta";
 
@@ -19,4 +20,4 @@ export const COUPLE_IDS = ["fallinlove", "deepquestions", "datenight", "firstdat
 export type CoupleId = (typeof COUPLE_IDS)[number];
 
 /** Every couples question game (light: names, packs, scene). The cards load separately (registry.ts). */
-export const DECKS: DeckMeta[] = [fallinlove, deepquestions, datenight, firstdate, longdistance, flirty, memories, redgreen, wouldyourather, knowme, neverhaveiever, hottakes, truthordare, mostlikely];
+export const DECKS: DeckMeta[] = [fallinlove, deepquestions, datenight, firstdate, longdistance, flirty, memories, redgreen, wouldyourather, knowme, neverhaveiever, hottakes, lovelanguage, truthordare, mostlikely];

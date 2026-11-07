@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   game: "neverhaveiever",
   title: "Questions Je n'ai jamais pour couples : 48 questions saines à jouer en ligne",
   seoTitle: "Questions Je n'ai jamais pour couples (sages) | GameLake",
-  description: "48 questions Je n'ai jamais pour couples, sages et douces, par pack ; comment jouer sans alcool et une version gratuite en ligne à jouer avec votre partenaire.",
+  description: "48 questions Je n'ai jamais pour couples, sages et douces, par pack ; jouer sans alcool et une version gratuite en ligne à deux.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer: "Les **questions Je n'ai jamais pour couples** marchent le mieux quand elles sont sages, drôles et suivies d'une histoire. Voici 48 questions douces en quatre packs (moments gênants, amour, voyages et passé), et des façons simples de jouer sans alcool. Envie de répondre et de deviner la réponse de l'autre ? [Jouez gratuitement en ligne à Je n'ai jamais pour couples](/fr/jeux/je-n-ai-jamais-pour-couples/).",
