@@ -50,7 +50,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
 ## Offline downloads and the Android app
-Any game can be downloaded for offline play (button beside Embed; My games › Downloads). `scripts/offline-manifest.mjs`
+In the Android app only, any game can be downloaded for offline play (button in the full-screen bar; My games ›
+Downloads; the website shows none of it). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
 `src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
 there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),
