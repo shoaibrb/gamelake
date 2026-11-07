@@ -61,15 +61,17 @@
   }
 }
 
-/* Couples page colours (brand lime on deep teal). */
+/* Couples page colours: dusk plum with rose accents (matches the couples covers), brand lime for the buttons. */
 .wrap {
   --cp-accent: #c8f53b;
   --cp-on: #0a1f2b;
   --cp-edge: #7fa200;
-  --cp-second: #1fd1c1;
-  --cp-hero: #1d5470;
-  --cp-wing: #f4fbfb;
-  --cp-wingline: #bfe0e0;
+  --cp-rose: #ffb8c9;
+  --cp-rose-on: #2a1530;
+  --cp-second: #c9b6ff;
+  --cp-hero: #3b2a52;
+  --cp-wing: #fff1f4;
+  --cp-wingline: #ffb8c9;
 }
 .hero {
   position: relative;
@@ -96,8 +98,8 @@
   align-self: flex-start;
   padding: 6px 12px;
   border-radius: 9999px;
-  background: var(--cp-accent);
-  color: var(--cp-on);
+  background: var(--cp-rose);
+  color: var(--cp-rose-on);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -202,8 +204,8 @@
   height: 36px;
   flex-shrink: 0;
   border-radius: 9999px;
-  background: var(--cp-accent);
-  color: var(--cp-on);
+  background: var(--cp-rose);
+  color: var(--cp-rose-on);
   font-weight: 800;
 }
 .step {

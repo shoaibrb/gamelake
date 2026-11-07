@@ -117,7 +117,7 @@ export function CouplesView({ locale }: { locale: Locale }) {
             <svg className={c.hearts} viewBox="0 0 400 300">
               <path transform="translate(40 -50) scale(14)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="none" stroke="rgba(238,246,238,0.28)" strokeWidth="3" vectorEffect="non-scaling-stroke" />
               <path transform="translate(70 -17) scale(11.4)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="none" stroke="var(--cp-second)" strokeWidth="4" vectorEffect="non-scaling-stroke" opacity="0.85" />
-              <path transform="translate(100 18) scale(8.6)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="var(--cp-accent)" />
+              <path transform="translate(100 18) scale(8.6)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="var(--cp-rose)" />
               <circle cx="186" cy="128" r="22" fill="none" stroke="var(--cp-on)" strokeWidth="6" />
               <circle cx="220" cy="128" r="22" fill="none" stroke="var(--cp-on)" strokeWidth="6" />
             </svg>
