@@ -282,7 +282,7 @@ const fr: RcStrings = {
   startBank: "Rive de départ",
   safeBank: "Rive sûre",
   boatHolds: (n) => `La barque porte ${n}`,
-  cross: "Traverser la rivière",
+  cross: "Traverser le fleuve",
   undo: "Annuler",
   restart: "Recommencer",
   nextLevel: "Niveau suivant",
@@ -290,7 +290,7 @@ const fr: RcStrings = {
   levelList: "Tous les niveaux",
   ruleFox: "Ne laissez jamais sur une rive plus de renards que de poules, sinon les poules sont mangées.",
   ruleCorn: "Le fermier rame. Ne laissez jamais le renard avec la poule, ni la poule avec le maïs.",
-  intro: "Touchez les animaux pour les mettre dans la barque, puis traversez la rivière.",
+  intro: "Touchez les animaux pour les mettre dans la barque, puis traversez le fleuve.",
   boatFull: (n) => `La barque ne porte que ${n}.`,
   boatEmpty: "Il faut quelqu'un pour ramer. Mettez d'abord un animal dans la barque.",
   otherBank: "La barque est sur l'autre rive.",
@@ -312,14 +312,14 @@ const fr: RcStrings = {
   body: (s, p) => (s <= p ? `${s} traversées, le minimum possible.` : `${s} traversées. Le mieux possible est ${p}.`),
   unlocked: (n) => `Niveau ${n} débloqué`,
   allDone: "Vous avez terminé tous les niveaux.",
-  dailyDone: "La rivière du jour est faite. Revenez demain pour une nouvelle.",
-  dailyIntro: (p) => `La rivière du jour. Saurez-vous faire le par (${p}) ?`,
+  dailyDone: "Le fleuve du jour est terminé. Revenez demain pour un nouveau.",
+  dailyIntro: (p) => `Le fleuve du jour. Saurez-vous égaler le par (${p}) ?`,
   animal: (k, w) => `${k === "fox" ? "Renard" : k === "chicken" ? "Poule" : "Maïs"}, ${w}`,
   inBoat: "dans la barque",
-  scene: "Une rivière avec la rive de départ à gauche, la rive sûre à droite et une petite barque",
-  starsOf: (g, t) => `${g} étoiles sur ${t}`,
+  scene: "Un fleuve avec la rive de départ à gauche, la rive sûre à droite et une petite barque",
+  starsOf: (g, t) => `${g} ${g > 1 ? "étoiles" : "étoile"} sur ${t}`,
   locked: "Verrouillé",
-  help: "Tout le monde commence sur la rive de départ. Touchez un animal de la rive où se trouve la barque pour l'embarquer, puis appuyez sur Traverser la rivière. S'il y a plus de renards que de poules sur une rive, les poules sont mangées. Amenez tout le monde sur la rive sûre en un minimum de traversées.",
+  help: "Tout le monde commence sur la rive de départ. Touchez un animal de la rive où se trouve la barque pour l'embarquer, puis appuyez sur Traverser le fleuve. S'il y a plus de renards que de poules sur une rive, les poules sont mangées. Amenez tout le monde sur la rive sûre en un minimum de traversées.",
 };
 
 const de: RcStrings = {
@@ -327,7 +327,7 @@ const de: RcStrings = {
   levelsBtn: "Level",
   levelN: (n) => `Level ${n}`,
   name: { corn: "Fuchs, Huhn und Mais", two: "Zwei und zwei", three2: "Drei Hühner, zwei Füchse", three: "Drei und drei", four: "Vier und vier", five: "Fünf und fünf", six: "Sechs und sechs" },
-  note: { corn: "Der Bauer rudert, immer ein Fahrgast", three: "Das klassische Rätsel" },
+  note: { corn: "Der Bauer rudert, ein Fahrgast pro Fahrt", three: "Das klassische Rätsel" },
   sub: (c, f, cap) => `${c} Hühner, ${f} Füchse · Boot fasst ${cap}`,
   moves: "Überfahrten",
   par: "Par",
@@ -355,14 +355,14 @@ const de: RcStrings = {
   undone: "Zurückgenommen. Versuch es anders.",
   teachMove: (p, toSafe) => {
     const list = p.map((x) => (x.k === "corn" ? "den Mais" : x.n === 1 ? (x.k === "fox" ? "den Fuchs" : "das Huhn") : `${x.n} ${x.k === "fox" ? "Füchse" : "Hühner"}`)).join(" und ");
-    return toSafe ? `Fahre mit ${list} ans sichere Ufer.` : `Bring ${list} zurück ans Startufer.`;
+    return toSafe ? `Bring ${list} ans sichere Ufer.` : `Bring ${list} zurück ans Startufer.`;
   },
   teachAlone: (toSafe) => (toSafe ? "Rudere allein hinüber und lass alle, wo sie sind." : "Rudere allein zurück zum Startufer."),
   teachStuck: "Von hier gibt es keinen Ausweg. Nimm ein paar Überfahrten zurück.",
   wonPar: "Perfekte Überfahrt!",
   wonNear: "Alle sind drüben!",
   wonOver: "Endlich am anderen Ufer!",
-  body: (s, p) => (s <= p ? `${s} Überfahrten, so wenige wie möglich.` : `${s} Überfahrten. Das Beste wären ${p}.`),
+  body: (s, p) => (s <= p ? `${s === 1 ? "1 Überfahrt" : `${s} Überfahrten`}, so wenige wie möglich.` : `${s} Überfahrten. Das Beste wären ${p}.`),
   unlocked: (n) => `Level ${n} freigeschaltet`,
   allDone: "Du hast alle Level geschafft.",
   dailyDone: "Der heutige Fluss ist geschafft. Morgen gibt es einen neuen.",
@@ -372,7 +372,7 @@ const de: RcStrings = {
   scene: "Ein Fluss mit dem Startufer links, dem sicheren Ufer rechts und einem kleinen Boot",
   starsOf: (g, t) => `${g} von ${t} Sternen`,
   locked: "Gesperrt",
-  help: "Alle starten am Startufer. Tippe ein Tier am Ufer des Boots an, um es einzuladen, und drücke Fluss überqueren. Sind an einem Ufer mehr Füchse als Hühner, werden die Hühner gefressen. Bring alle mit möglichst wenigen Überfahrten ans sichere Ufer.",
+  help: "Alle starten am Startufer. Tippe ein Tier an, das am selben Ufer wie das Boot steht, um es einzuladen, und drücke Fluss überqueren. Sind an einem Ufer mehr Füchse als Hühner, werden die Hühner gefressen. Bring alle mit möglichst wenigen Überfahrten ans sichere Ufer.",
 };
 
 export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de };
