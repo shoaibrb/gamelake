@@ -1,3 +1,4 @@
+import { splashLinks } from "@/lib/splash";
 import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
 import { appModeScript } from "@/lib/appModeScript";
@@ -27,6 +28,9 @@ export function RootHtml({
         <link rel="stylesheet" href={fontsHref} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
+        {splashLinks.map((l) => (
+          <link key={l.href} rel="apple-touch-startup-image" href={l.href} media={l.media} />
+        ))}
         <meta name="mobile-web-app-capable" content="yes" />
         {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
         <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
