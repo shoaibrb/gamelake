@@ -61,6 +61,7 @@ export const scoreGames = [
   "groups",
   "pyramid",
   "wordladder",
+  "rivercrossing",
   "golf",
   "tripeaks",
   "hangman",

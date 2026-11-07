@@ -54,6 +54,7 @@ import { DotsAndBoxes } from "@/games/dotsandboxes/DotsAndBoxes";
 import { Morris } from "@/games/morris/Morris";
 import { Truco } from "@/games/truco/Truco";
 import { WordLadder } from "@/games/wordladder/WordLadder";
+import { RiverCrossing } from "@/games/rivercrossing/RiverCrossing";
 import { Hangman } from "@/games/hangman/Hangman";
 import { Memory } from "@/games/memory/Memory";
 import { ThisOrThat } from "@/games/thisorthat/ThisOrThat";
@@ -170,6 +171,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Spades locale={locale} />
       ) : game.id === "wordladder" ? (
         <WordLadder locale={locale} />
+      ) : game.id === "rivercrossing" ? (
+        <RiverCrossing locale={locale} />
       ) : game.id === "hangman" ? (
         <Hangman locale={locale} />
       ) : game.id === "memory" ? (

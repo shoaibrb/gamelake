@@ -560,6 +560,7 @@ export type MemoryDiagram = {
 };
 
 export type DiagramSpec =
+  | CrossingDiagram
   | DotsBoxesDiagram
   | MemoryDiagram
   | PinballDiagram
@@ -779,6 +780,18 @@ export type DinoRunDiagram = {
   /** Short labels (numbers or symbols only, e.g. "1"), at [x, height]. */
   labels?: { x: number; h: number; text: string }[];
   night?: boolean;
+};
+
+/**
+ * River Crossing, one row per crossing. Counts are [chickens, foxes, corn]. A row shows who stands on each bank
+ * and, when the boat is about to sail, `load` and `dir` (the way it goes). The last row has no `dir`.
+ * `start` and `safe` are the bank names (translated); `ring` marks a row (lime = good, orange = a loss).
+ */
+export type CrossingDiagram = {
+  kind: "crossing";
+  start: string;
+  safe: string;
+  rows: { l: number[]; r: number[]; load: number[]; dir?: "r" | "l"; ring?: "lime" | "orange" }[];
 };
 
 export type Block =

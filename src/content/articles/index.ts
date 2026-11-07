@@ -107,6 +107,7 @@ import pinochleBidding from "./en/pinochle-bidding-strategy";
 import trucoHowToPlay from "./en/how-to-play-truco";
 import trucoStrategy from "./en/truco-strategy";
 import farkleRules from "./en/farkle-rules";
+import missionariesCannibals from "./en/missionaries-and-cannibals-solution";
 import farkleScoring from "./en/farkle-scoring";
 import farkleStrategy from "./en/farkle-strategy";
 import okeyHowToPlay from "./en/how-to-play-okey";
@@ -208,6 +209,7 @@ export const articles: Article[] = [
   reversiHowToPlay,
   reversiWin,
   waterSortHowToPlay,
+  missionariesCannibals,
   waterSortTips,
   nonogramsSolve,
   nonogramsTechniques,

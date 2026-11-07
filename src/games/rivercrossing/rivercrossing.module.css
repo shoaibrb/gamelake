@@ -1,0 +1,295 @@
+/*
+ * River Crossing: a picture of a river drawn behind real buttons. The board is 480 x 340 picture units; every
+ * animal and the boat is placed in percentages of that box, so everything scales together.
+ * Animals are real buttons (the tap area is bigger than the drawing). Foxes face the river on the start bank
+ * and look back across it from the safe bank.
+ */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 6px 0 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.rules {
+  width: min(100%, 480px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.rule {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: rgba(6, 21, 30, 0.55);
+  color: var(--ink);
+  font: 700 12px/1.3 var(--font-sans);
+}
+.holds {
+  position: absolute;
+  top: 3%;
+  left: 3%;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: rgba(6, 21, 30, 0.6);
+  color: #c8f53b;
+  font: 800 11.5px var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.board {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 480 / 340;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #16303b;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    0 12px 30px rgba(2, 14, 20, 0.45);
+}
+.mark {
+  position: absolute;
+  left: 29%;
+  width: 42%;
+  top: 56%;
+  height: 40%;
+  pointer-events: none;
+}
+.bankName {
+  position: absolute;
+  bottom: 3.4%;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: rgba(6, 21, 30, 0.55);
+  color: #eaf4f5;
+  font: 800 10.5px var(--font-sans);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.bankL {
+  left: 2%;
+}
+.bankR {
+  right: 2%;
+}
+.animal {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+  transition:
+    transform 0.15s,
+    opacity 0.2s,
+    filter 0.2s;
+}
+.animal::before,
+.passenger::before {
+  content: "";
+  position: absolute;
+  inset: -4px -3px -2px;
+}
+.canTap {
+  cursor: pointer;
+}
+.canTap:hover,
+.canTap:focus-visible {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 4px 0 rgba(200, 245, 59, 0.55));
+  outline: none;
+}
+.dim {
+  opacity: 0.55;
+}
+.boat {
+  position: absolute;
+  transition: left 0.9s cubic-bezier(0.45, 0.05, 0.35, 1);
+  animation: bob 2.6s ease-in-out infinite;
+}
+.sailing {
+  animation: bobFast 0.5s ease-in-out infinite;
+}
+.passenger {
+  position: absolute;
+  bottom: 80%;
+  transform: translateX(-50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.lit {
+  filter: drop-shadow(0 0 6px rgba(200, 245, 59, 0.95));
+}
+.cross {
+  width: min(100%, 480px);
+  min-height: 54px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--accent, #c8f53b);
+  color: #0b1a22;
+  font: 800 17px var(--font-sans);
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.cross:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+.cross:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.crossGlow {
+  animation: glow 1s ease-in-out infinite;
+}
+.shake {
+  animation: shake 0.42s;
+}
+.parTag {
+  font: 800 10px var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9db7bf;
+}
+.below {
+  width: 100%;
+}
+.ctl {
+  min-height: 48px;
+}
+
+/* the level list */
+.picker {
+  width: min(100%, 480px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lvl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(6, 21, 30, 0.6);
+  color: #eaf4f5;
+  text-align: left;
+  cursor: pointer;
+  min-height: 58px;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+}
+.lvl:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px rgba(200, 245, 59, 0.6);
+}
+.lvlHere {
+  box-shadow: inset 0 0 0 2px #c8f53b;
+}
+.lvlLocked {
+  opacity: 0.5;
+  cursor: default;
+}
+.lvlNum {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #16303b;
+  font: 800 16px var(--font-display);
+}
+.lvlText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lvlText b {
+  font: 800 15px var(--font-sans);
+}
+.lvlText small {
+  font: 600 12px var(--font-sans);
+  color: #9db7bf;
+}
+.lvlStars {
+  flex: none;
+  letter-spacing: 1px;
+  font-size: 18px;
+}
+.starOn {
+  color: #ffd84a;
+}
+.starOff {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: 1.4px;
+  }
+}
+@keyframes bobFast {
+  0%,
+  100% {
+    margin-top: -1px;
+  }
+  50% {
+    margin-top: 2px;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.28),
+      0 0 0 0 rgba(200, 245, 59, 0.7);
+  }
+  50% {
+    box-shadow:
+      0 5px 0 rgba(0, 0, 0, 0.28),
+      0 0 0 9px rgba(200, 245, 59, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boat,
+  .sailing,
+  .crossGlow,
+  .shake {
+    animation: none;
+  }
+  .boat {
+    transition-duration: 0.01s;
+  }
+}

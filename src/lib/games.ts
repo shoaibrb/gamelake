@@ -24,6 +24,7 @@ export type GameArt =
   | "reversi"
   | "ludo"
   | "watersort"
+  | "rivercrossing"
   | "nonograms"
   | "dominoes"
   | "spacerocks"
@@ -83,6 +84,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "solitaire", "spider", "freecell", "mahjong", "2048", "battleship", "bubbleshooter", "blockpuzzle",
   "checkers", "jigsaw", "wordguess", "reversi", "ludo", "watersort", "nonograms", "dominoes",
   "spacerocks",
+  "rivercrossing",
   "minigolf",
   "brickbreaker",
   "pinball",
@@ -450,6 +452,22 @@ export const games: Game[] = [
       tr: "Her kavanoz tek renk olana kadar renkli suyu dök.",
       fr: "Versez l'eau colorée jusqu'à un bocal par couleur.",
       de: "Gieß farbiges Wasser, bis jedes Glas einfarbig ist.",
+    },
+  },
+  {
+    id: "rivercrossing",
+    art: "rivercrossing",
+    category: "puzzle",
+    daily: true,
+    name: { en: "River Crossing", es: "Cruzar el río", pt: "Travessia do Rio", tr: "Nehri Geç", fr: "Traversée du fleuve", de: "Flussüberquerung" },
+    slug: { en: "river-crossing", es: "cruzar-el-rio", pt: "travessia-do-rio", tr: "nehri-gec", fr: "traversee-du-fleuve", de: "flussueberquerung" },
+    blurb: {
+      en: "Row foxes and chickens across the river without anyone being eaten.",
+      es: "Cruza zorros y gallinas el río sin que nadie se coma a nadie.",
+      pt: "Atravesse raposas e galinhas o rio sem que ninguém seja comido.",
+      tr: "Tilkileri ve tavukları kimse yenmeden nehrin karşısına geçir.",
+      fr: "Faites traverser renards et poules sans que personne soit mangé.",
+      de: "Bring Füchse und Hühner über den Fluss, ohne dass jemand gefressen wird.",
     },
   },
   {

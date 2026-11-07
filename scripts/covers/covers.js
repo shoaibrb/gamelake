@@ -3105,6 +3105,101 @@ function watersortN() {
   return o;
 }
 
+/* ---------- River Crossing: a fox, a hen and a boat on a lake-green river ---------- */
+function rivercrossing() {
+  const P = U("rc");
+  const grads = `<defs>
+<linearGradient id="${P}fox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAA85A"/><stop offset="1" stop-color="#E8761F"/></linearGradient>
+<linearGradient id="${P}tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A04B"/><stop offset="1" stop-color="#D9691A"/></linearGradient>
+<linearGradient id="${P}hen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E1E9ED"/></linearGradient>
+<linearGradient id="${P}hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B97A44"/><stop offset="1" stop-color="#8C5530"/></linearGradient>
+<linearGradient id="${P}water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34A0C0"/><stop offset="1" stop-color="#114760"/></linearGradient>
+<linearGradient id="${P}grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63AD5E"/><stop offset="1" stop-color="#3B7A48"/></linearGradient>
+</defs>`;
+  const foxSym = `<g id="${P}f">
+          <ellipse cx="38" cy="49.6" rx="27" ry="2.4" fill="rgba(0,0,0,0.25)" />
+          <path d="M21 31 C9 36 0 27 2 13 C4 6 11 5 14 9 C20 13 26 20 28 27 Z" fill="url(#${P}tail)" />
+          <path d="M6 22 C5 18 6 15 8 13 C12 17 17 22 21 27 C15 29 10 27 6 22 Z" fill="#C85A12" opacity="0.35" />
+          <path d="M2 13 C3 7 9 5 14 9 C13 13 8 16 2 13 Z" fill="#FFF3E2" />
+          <path d="M3.5 12 l3 2 l1 -3 l3 3 l2 -3" stroke="#EBD2B3" stroke-width="1" fill="none" stroke-linecap="round" />
+          <rect x="25" y="37" width="5.5" height="11.5" rx="2.7" fill="#6B3B20" />
+          <rect x="49.5" y="37" width="5.5" height="11.5" rx="2.7" fill="#6B3B20" />
+          <path d="M25 44 h5.5 v3.8 a2.75 2.75 0 0 1 -5.5 0 Z M49.5 44 h5.5 v3.8 a2.75 2.75 0 0 1 -5.5 0 Z" fill="#241610" />
+          <ellipse cx="37" cy="30" rx="19.5" ry="10.8" fill="url(#${P}fox)" />
+          <path d="M20 26 C26 20 40 19 52 24" stroke="#C85A12" stroke-width="2" fill="none" opacity="0.35" stroke-linecap="round" />
+          <ellipse cx="27" cy="32" rx="8.5" ry="7" fill="#EE8128" />
+          <path d="M21 33 C24 29 30 29 33 34" stroke="#C85A12" stroke-width="1.4" fill="none" opacity="0.5" stroke-linecap="round" />
+          <rect x="30.5" y="37" width="6" height="11.5" rx="3" fill="#E8761F" />
+          <rect x="44" y="37" width="6" height="11.5" rx="3" fill="#E8761F" />
+          <path d="M30.5 43.5 h6 v3.8 a3 3 0 0 1 -6 0 Z M44 43.5 h6 v3.8 a3 3 0 0 1 -6 0 Z" fill="#241610" />
+          <path d="M44 28 C52 28 56 33 53 38 C49 41 42 40 40 35 Z" fill="#FFF3E2" />
+          <path d="M42 38.2 l2 3 l2 -3 l2 3 l2 -3" stroke="#EBD2B3" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M52 14 L58.5 3 L62.5 14 Z" fill="#C85A12" />
+          <path d="M46 17 L48.5 2.5 L57 13 Z" fill="#E8761F" />
+          <path d="M49 14 L49.8 7.5 L54.5 12.5 Z" fill="#3A2A22" />
+          <path d="M50 13 L50.4 9.5 L53 12 Z" fill="#F2B7A8" />
+          <circle cx="54" cy="22" r="8.6" fill="url(#${P}fox)" />
+          <path d="M47 25 l-3 2 l4 1 l-2 3 l5 -1 Z" fill="#FFF3E2" />
+          <path d="M58 21 C63 21 68 24 70.4 27.4 C68 31 62 32 57 30 Z" fill="#F7A04B" />
+          <path d="M56.5 27 C61 27.6 66 28.2 70 28.6 C67 31.8 61 32.4 57 30.4 Z" fill="#FFF3E2" />
+          <ellipse cx="70.2" cy="27.6" rx="2.2" ry="1.8" fill="#1B1210" />
+          <circle cx="69.6" cy="26.9" r="0.6" fill="#FFFFFF" />
+          <path d="M63 30.2 q3 1.4 5.5 -0.6" stroke="#3A2A22" stroke-width="0.9" fill="none" stroke-linecap="round" />
+          <path d="M56 19.4 q2.2 -1.8 4.4 0" stroke="#3A2A22" stroke-width="1.1" fill="none" stroke-linecap="round" />
+          <ellipse cx="58" cy="21.5" rx="1.8" ry="2" fill="#1B1210" />
+          <circle cx="58.6" cy="20.8" r="0.7" fill="#FFFFFF" />
+          <path d="M64 28 l5 -2 M64 29 l5.4 0.2" stroke="rgba(255,255,255,0.75)" stroke-width="0.6" stroke-linecap="round" />
+        </g>`;
+  const henSym = `<g id="${P}h">
+          <ellipse cx="28" cy="54.6" rx="17" ry="2" fill="rgba(0,0,0,0.25)" />
+          <path d="M23 43 V52 M31 43 V52" stroke="#F2A81C" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <path d="M23 52 l-4.5 1.6 M23 52 l4.5 1.6 M23 52 v2.4 M31 52 l-4.5 1.6 M31 52 l4.5 1.6 M31 52 v2.4" stroke="#F2A81C" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <path d="M14 29 C4 28 0 16 5 8 C9 15 13 20 18 25 Z" fill="#C3CFD5" />
+          <path d="M12 31 C3 33 -2 24 0 17 C5 21 10 24 16 27 Z" fill="#E4ECEF" />
+          <path d="M15 27 C7 22 6 12 12 6 C13 13 16 19 21 24 Z" fill="#F6F9FA" />
+          <path d="M5 8 C7 11 9 14 11 16 M12 6 C13 9 15 13 17 16" stroke="#AFBDC4" stroke-width="1" fill="none" stroke-linecap="round" />
+          <ellipse cx="27" cy="32" rx="16.5" ry="13.2" fill="url(#${P}hen)" />
+          <path d="M36 30 q3 1 3 4 q-3 0 -4 -2 M34 35 q3 1 3 4 q-3 0 -4 -2" stroke="#D2DCE1" fill="none" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M14 31 C18 22 32 23 37 32 C34 41 20 42 14 31 Z" fill="#E9EFF2" />
+          <path d="M16 29 C21 25 30 25 35 30" stroke="#D0DADF" stroke-width="1.2" fill="none" stroke-linecap="round" />
+          <path d="M18 33 q3 3 6 1 M23 36 q3 3 6 0 M28 36.5 q3 2 5 -1" stroke="#B9C7CE" stroke-width="1.4" fill="none" stroke-linecap="round" />
+          <path d="M31 28 C30 20 33 14 38 11 L45 15 C46 21 44 28 40 32 Z" fill="#FFFFFF" />
+          <path d="M33 26 q3 2 5 -1 q2 3 5 0" stroke="#D2DCE1" fill="none" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="41" cy="16" r="7.2" fill="#FFFFFF" />
+          <circle cx="37.2" cy="9.4" r="3" fill="#E5384F" />
+          <circle cx="41.2" cy="8" r="3.4" fill="#E5384F" />
+          <circle cx="45" cy="10.2" r="2.8" fill="#E5384F" />
+          <circle cx="40.6" cy="6.9" r="0.9" fill="#FF8A99" />
+          <circle cx="36.6" cy="8.4" r="0.7" fill="#FF8A99" />
+          <path d="M46 14.6 L54.5 18 L46.4 18.4 Z" fill="#F5B31B" />
+          <path d="M46.4 18.4 L53 18.2 L46.6 21 Z" fill="#E09A0E" />
+          <path d="M45 21 C48 21 48 27 45 28.2 C42 27 42 22 45 21 Z" fill="#E5384F" />
+          <circle cx="42.8" cy="15.2" r="1.8" fill="#16303B" />
+          <circle cx="43.3" cy="14.6" r="0.6" fill="#FFFFFF" />
+          <circle cx="39.4" cy="19" r="1.8" fill="#FFB1B1" opacity="0.6" />
+          <circle cx="20" cy="27" r="0.6" fill="#C9D4D9" />
+          <circle cx="25" cy="25" r="0.6" fill="#C9D4D9" />
+          <circle cx="29" cy="27" r="0.6" fill="#C9D4D9" />
+        </g>`;
+  let o = bgFill("#9ED8E0", "#2B7C95", { light: "#FFF4C7", lo: 0.55, lx: 78, ly: 14, vig: 0.22 }) + grads;
+  // sun, hills
+  o += `<circle cx="318" cy="84" r="30" fill="#FFF4C7"/>`;
+  o += `<path d="M0 200 C60 160 120 178 190 190 C260 202 310 160 400 176 V260 H0Z" fill="#3B7A78"/><path d="M0 226 C80 200 160 214 240 220 C310 226 360 204 400 210 V270 H0Z" fill="#2F6A63"/>`;
+  // river and banks
+  o += `<path d="M120 236 H280 V400 H120Z" fill="url(#${P}water)"/>`;
+  o += `<path d="M0 232 H112 Q128 234 132 262 Q134 300 120 340 L108 400 H0Z" fill="url(#${P}grass)"/><path d="M400 232 H288 Q272 234 268 262 Q266 300 280 340 L292 400 H400Z" fill="url(#${P}grass)"/>`;
+  o += `<g stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"><path d="M140 300 q10 -6 20 0 t20 0"/><path d="M210 270 q10 -6 20 0 t20 0"/><path d="M150 360 q10 -6 20 0 t20 0"/><path d="M220 350 q10 -6 20 0 t20 0"/></g>`;
+  // the animals: fox on the start bank, hen on the safe bank looking back, another on the boat
+  o += `<defs>${foxSym}${henSym}</defs>`;
+  o += `<g transform="translate(22 262) scale(1.55)"><use href="#${P}f"/></g>`;
+  o += `<g transform="translate(378 262) scale(-1.4 1.4)"><use href="#${P}h"/></g>`;
+  // boat
+  o += `<g transform="translate(138 262)"><path d="M0 14 H124 C118 52 98 72 74 74 H50 C26 72 6 52 0 14Z" fill="url(#${P}hull)"/><path d="M8 32 H116 M16 48 H108" stroke="#7E4A24" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><rect x="-2" y="8" width="128" height="11" rx="5.5" fill="#CF9258"/><g transform="translate(36 -36) scale(1.15)"><use href="#${P}h"/></g></g>`;
+  o += `<path d="M130 340 q16 -9 32 0 t32 0 t32 0 t32 0" stroke="#fff" stroke-opacity=".6" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  o += sparkle(70, 70, 9, "#FFFFFF", 0.8) + sparkle(352, 156, 7, "#FFFFFF", 0.7);
+  return o;
+}
+
 /* ---------- Daily Crossword: the morning puzzle on a tilted card, a mug and today's date ---------- */
 function crosswordN() {
   let o = bgFill("#FFF0C2", "#FFB46B", { light: "#FFFFFF", lo: 0.7, lx: 70, ly: 12, vig: 0.18 });
@@ -3459,6 +3554,7 @@ const COVERS = {
   morris,
   truco,
   thisorthat: thisorthatN,
+  rivercrossing,
   ...(window.COUPLE_COVERS || {}),
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)

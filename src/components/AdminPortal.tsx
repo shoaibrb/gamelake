@@ -1613,6 +1613,7 @@ const LOGO_SPOTS: Record<string, string> = {
   airhockey: "in the centre circle of the table",
   pingpong: "on each half of the table",
   minigolf: "on a billboard by the course",
+  rivercrossing: "on the water, between the two banks",
   pinball: "on the bumpers",
   snake: "as the bonus item",
   brickbreaker: "on the golden bonus brick",

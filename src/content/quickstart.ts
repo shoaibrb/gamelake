@@ -237,6 +237,14 @@ const QUICK: Record<string, Quick> = {
     fr: ["Trouvez quatre mots qui ont un point commun.", "Touchez quatre mots, puis Valider.", "Chaque erreur vous coûte un de vos quatre essais."],
     de: ["Finde vier Wörter mit einer Gemeinsamkeit.", "Tippe vier Wörter an und dann Prüfen.", "Jeder Fehler kostet einen deiner vier Versuche."],
   },
+  rivercrossing: {
+    en: ["Get every animal across the river without anyone being eaten.", "Tap animals to load the boat, then press Cross the river.", "Never leave a bank with more foxes than chickens."],
+    es: ["Pasa a todos los animales al otro lado del río sin que nadie sea devorado.", "Toca los animales para subirlos a la barca y pulsa Cruzar el río.", "Nunca dejes en una orilla más zorros que gallinas."],
+    pt: ["Leve todos os bichos para o outro lado do rio sem que ninguém seja comido.", "Toque nos bichos para colocá-los no barco e aperte Atravessar o rio.", "Nunca deixe numa margem mais raposas do que galinhas."],
+    tr: ["Hiçbir hayvan yenmeden hepsini nehrin karşısına geçir.", "Hayvanlara dokunup tekneye bindir, sonra Nehri geç'e bas.", "Bir kıyıda tilkiler tavuklardan fazla olmasın."],
+    fr: ["Faites passer tous les animaux sur l'autre rive sans que personne soit mangé.", "Touchez les animaux pour les mettre dans la barque, puis Traverser la rivière.", "Ne laissez jamais plus de renards que de poules sur une rive."],
+    de: ["Bring alle Tiere über den Fluss, ohne dass jemand gefressen wird.", "Tippe die Tiere ins Boot und drücke dann Fluss überqueren.", "Lass nie mehr Füchse als Hühner an einem Ufer zurück."],
+  },
   wordladder: {
     en: ["Change one letter at a time to reach the top word.", "Tap a letter, then its new letter on the keyboard.", "Every step must be a real word."],
     es: ["Cambia una letra cada vez hasta llegar a la palabra de arriba.", "Toca una letra y luego la nueva en el teclado.", "Cada paso tiene que ser una palabra real."],
