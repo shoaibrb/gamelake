@@ -22,7 +22,6 @@ import {
   type OfflineState,
 } from "@/lib/offline";
 import { offlineStrings } from "@/lib/offlineStrings";
-import { useAppMode } from "@/lib/appMode";
 import { gameHref } from "./GameCard";
 import o from "./offline.module.css";
 
@@ -71,9 +70,8 @@ export function OfflineDownloadButton({ locale, game, place }: { locale: Locale;
   const state = useOfflineState();
   const [supported, setSupported] = useState(false);
   const [open, setOpen] = useState(false);
-  const app = useAppMode();
   useEffect(() => setSupported(offlineSupported()), []);
-  if (!supported || !app) return null;
+  if (!supported) return null;
   const ready = !!state.games[game.id];
   return (
     <>
@@ -229,9 +227,8 @@ export function OfflineDownloads({ locale }: { locale: Locale }) {
   const [failed, setFailed] = useState(false);
   const abort = useRef<AbortController | null>(null);
   useEffect(() => setSupported(offlineSupported()), []);
-  const app = useAppMode();
   useEffect(() => () => abort.current?.abort(), []);
-  if (supported === null || !app) return null;
+  if (supported === null) return null;
 
   const saved = Object.entries(state.games)
     .map(([id, s]) => ({ game: byId(id), s }))
@@ -338,11 +335,9 @@ export function OfflineWatcher({ locale }: { locale: Locale }) {
   const state = useOfflineState();
   const pathname = usePathname();
   const gamePaths = useMemo(allGamePaths, []);
-  const app = useAppMode();
   useOfflineRefresh();
 
   useEffect(() => {
-    if (!app) return;
     const savedPages = new Set(Object.values(state.games).flatMap((g) => g.pages));
     const links = document.querySelectorAll<HTMLAnchorElement>("a[href]");
     for (const a of links) {
@@ -358,9 +353,9 @@ export function OfflineWatcher({ locale }: { locale: Locale }) {
         a.removeAttribute("title");
       }
     }
-  }, [app, online, state, pathname, gamePaths, t.needsNet]);
+  }, [online, state, pathname, gamePaths, t.needsNet]);
 
-  if (online || !app) return null;
+  if (online) return null;
   return (
     <div className={o.banner} role="status">
       <NoWifiIcon />
@@ -379,8 +374,7 @@ export function HomeTop({ locale }: { locale: Locale }) {
     .map(byId)
     .filter((g): g is Game => !!g);
   const state = useOfflineState();
-  const app = useAppMode();
-  const ready = (app ? Object.entries(state.games) : [])
+  const ready = Object.entries(state.games)
     .sort((a, b) => b[1].at - a[1].at)
     .map(([id]) => byId(id))
     .filter((g): g is Game => !!g);

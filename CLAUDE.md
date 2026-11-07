@@ -15,11 +15,11 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 
 ## Checklist for every new game
 1. Engine + component + strings (all 6 locales) in `src/games/<id>/`, framed by `src/games/shared/GameShell.tsx`.
-2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameBody.tsx`,
+2. Register it: `src/lib/games.ts` (names/slugs per locale, category), `src/components/GameSwitch.tsx`,
    `src/lib/account.ts` (scoreGames/vsGames) and the API sets in `functions/api/[[path]].ts`.
    Give it a genre in `GENRES` (`src/lib/categories.ts`, the build fails without one): genres are the sections on
    the guides, category (/board-games/ …) and developers pages. A new genre needs its name in all 6 locales.
-   Games are embeddable by default (Embed button, `/embed/<id>/` with the GameLake bar); only
+   Games are embeddable by default (listed with an Embed button on the For Developers page only, `/embed/<id>/` with the GameLake bar); only
    third-party/distributor games set `embeddable: false`. Contributed games set `credit`.
    If it has a Daily mode: `daily: true` in games.ts, append the id to the END of `DAILY_BITS` in
    `src/games/shared/dailies.ts` (never reorder it: saved history uses the bit order), add it to `DAILY_IDS` only if
@@ -49,9 +49,17 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Page weight
+Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
+file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game) and `next.config.ts`
+puts each `src/games/<id>/` folder in its own `chunks/game-<id>` file, so a game page loads only its game (about 1.6 MB, was
+12.8 MB). A new game needs a line in `GameSwitch`, not `GameBody`. Offline downloads save each game's own code with that game.
+Check `out/games/<slug>/index.html` script sizes after big changes.
+
 ## Offline downloads and the Android app
-In the Android app only, any game can be downloaded for offline play (button in the full-screen bar; My games ›
-Downloads; the website shows none of it). `scripts/offline-manifest.mjs`
+Any game can be downloaded for offline play, on the website and in the Android app (corner button on the player,
+and in the app's full-screen bar; My games › Downloads). The Embed button is NOT on game pages: embedding lives only on
+the For Developers page (`DevelopersView`). `scripts/offline-manifest.mjs`
 runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
 `src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
 there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),

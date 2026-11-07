@@ -1,0 +1,199 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import type { ReactNode } from "react";
+import type { Locale } from "@/lib/i18n";
+
+/**
+ * Picks the game by id. Each game is loaded on demand (next/dynamic from a client component), so a game
+ * page downloads only its own game's code instead of all of them. `v` is the page variant id.
+ */
+const GameIdProvider = dynamic(() => import("@/games/shared/SponsorContext").then((m) => m.GameIdProvider));
+const CoachProvider = dynamic(() => import("@/games/shared/Coach").then((m) => m.CoachProvider));
+const Minesweeper = dynamic(() => import("@/games/minesweeper/Minesweeper").then((m) => m.Minesweeper));
+const Sudoku = dynamic(() => import("@/games/sudoku/Sudoku").then((m) => m.Sudoku));
+const WordSearch = dynamic(() => import("@/games/wordsearch/WordSearch").then((m) => m.WordSearch));
+const TicTacToe = dynamic(() => import("@/games/tictactoe/TicTacToe").then((m) => m.TicTacToe));
+const Connect4 = dynamic(() => import("@/games/connect4/Connect4").then((m) => m.Connect4));
+const Snake = dynamic(() => import("@/games/snake/Snake").then((m) => m.Snake));
+const Chess = dynamic(() => import("@/games/chess/Chess").then((m) => m.Chess));
+const Checkers = dynamic(() => import("@/games/checkers/Checkers").then((m) => m.Checkers));
+const Dominoes = dynamic(() => import("@/games/dominoes/Dominoes").then((m) => m.Dominoes));
+const Crossword = dynamic(() => import("@/games/crossword/Crossword").then((m) => m.Crossword));
+const Solitaire = dynamic(() => import("@/games/solitaire/Solitaire").then((m) => m.Solitaire));
+const Spider = dynamic(() => import("@/games/spider/Spider").then((m) => m.Spider));
+const FreeCell = dynamic(() => import("@/games/freecell/FreeCell").then((m) => m.FreeCell));
+const Mahjong = dynamic(() => import("@/games/mahjong/Mahjong").then((m) => m.Mahjong));
+const G2048 = dynamic(() => import("@/games/g2048/G2048").then((m) => m.G2048));
+const BlockPuzzle = dynamic(() => import("@/games/blockpuzzle/BlockPuzzle").then((m) => m.BlockPuzzle));
+const Jigsaw = dynamic(() => import("@/games/jigsaw/Jigsaw").then((m) => m.Jigsaw));
+const Nonograms = dynamic(() => import("@/games/nonograms/Nonograms").then((m) => m.Nonograms));
+const Battleship = dynamic(() => import("@/games/battleship/Battleship").then((m) => m.Battleship));
+const BubbleShooter = dynamic(() => import("@/games/bubbleshooter/BubbleShooter").then((m) => m.BubbleShooter));
+const WordGuess = dynamic(() => import("@/games/wordguess/WordGuess").then((m) => m.WordGuess));
+const Reversi = dynamic(() => import("@/games/reversi/Reversi").then((m) => m.Reversi));
+const Ludo = dynamic(() => import("@/games/ludo/Ludo").then((m) => m.Ludo));
+const WaterSort = dynamic(() => import("@/games/watersort/WaterSort").then((m) => m.WaterSort));
+const SpaceRocks = dynamic(() => import("@/games/spacerocks/SpaceRocks").then((m) => m.SpaceRocks));
+const MiniGolf = dynamic(() => import("@/games/minigolf/MiniGolf").then((m) => m.MiniGolf));
+const BrickBreaker = dynamic(() => import("@/games/brickbreaker/BrickBreaker").then((m) => m.BrickBreaker));
+const Pinball = dynamic(() => import("@/games/pinball/Pinball").then((m) => m.Pinball));
+const WhackAMole = dynamic(() => import("@/games/whackamole/WhackAMole").then((m) => m.WhackAMole));
+const AirHockey = dynamic(() => import("@/games/airhockey/AirHockey").then((m) => m.AirHockey));
+const DinoRun = dynamic(() => import("@/games/dinorun/DinoRun").then((m) => m.DinoRun));
+const PingPong = dynamic(() => import("@/games/pingpong/PingPong").then((m) => m.PingPong));
+const Mancala = dynamic(() => import("@/games/mancala/Mancala").then((m) => m.Mancala));
+const Scramble = dynamic(() => import("@/games/scramble/Scramble").then((m) => m.Scramble));
+const Groups = dynamic(() => import("@/games/groups/Groups").then((m) => m.Groups));
+const Hearts = dynamic(() => import("@/games/hearts/Hearts").then((m) => m.Hearts));
+const Spades = dynamic(() => import("@/games/spades/Spades").then((m) => m.Spades));
+const Belote = dynamic(() => import("@/games/belote/Belote").then((m) => m.Belote));
+const Batak = dynamic(() => import("@/games/batak/Batak").then((m) => m.Batak));
+const Pinochle = dynamic(() => import("@/games/pinochle/Pinochle").then((m) => m.Pinochle));
+const Farkle = dynamic(() => import("@/games/farkle/Farkle").then((m) => m.Farkle));
+const Yatzy = dynamic(() => import("@/games/yatzy/Yatzy").then((m) => m.Yatzy));
+const Okey = dynamic(() => import("@/games/okey/Okey").then((m) => m.Okey));
+const Pyramid = dynamic(() => import("@/games/pyramid/Pyramid").then((m) => m.Pyramid));
+const ChineseCheckers = dynamic(() => import("@/games/chinesecheckers/ChineseCheckers").then((m) => m.ChineseCheckers));
+const DotsAndBoxes = dynamic(() => import("@/games/dotsandboxes/DotsAndBoxes").then((m) => m.DotsAndBoxes));
+const Morris = dynamic(() => import("@/games/morris/Morris").then((m) => m.Morris));
+const Truco = dynamic(() => import("@/games/truco/Truco").then((m) => m.Truco));
+const WordLadder = dynamic(() => import("@/games/wordladder/WordLadder").then((m) => m.WordLadder));
+const RiverCrossing = dynamic(() => import("@/games/rivercrossing/RiverCrossing").then((m) => m.RiverCrossing));
+const Hangman = dynamic(() => import("@/games/hangman/Hangman").then((m) => m.Hangman));
+const Memory = dynamic(() => import("@/games/memory/Memory").then((m) => m.Memory));
+const ThisOrThat = dynamic(() => import("@/games/thisorthat/ThisOrThat").then((m) => m.ThisOrThat));
+const CoupleGame = dynamic(() => import("@/games/couples/CoupleGame").then((m) => m.CoupleGame));
+const ShutTheBox = dynamic(() => import("@/games/shutthebox/ShutTheBox").then((m) => m.ShutTheBox));
+const Golf = dynamic(() => import("@/games/golf/Golf").then((m) => m.Golf));
+const TriPeaks = dynamic(() => import("@/games/tripeaks/TriPeaks").then((m) => m.TriPeaks));
+const Backgammon = dynamic(() => import("@/games/backgammon/Backgammon").then((m) => m.Backgammon));
+const Cribbage = dynamic(() => import("@/games/cribbage/Cribbage").then((m) => m.Cribbage));
+
+export function GameSwitch({ id, locale, v, deck, fallback }: { id: string; locale: Locale; v?: string; deck: boolean; fallback: ReactNode }) {
+  return (
+    <>
+      {id === "minesweeper" ? (
+        <Minesweeper locale={locale} />
+      ) : id === "sudoku" ? (
+        <Sudoku locale={locale} />
+      ) : id === "wordsearch" ? (
+        <WordSearch locale={locale} variant={v === "wordsearch-hard" ? "hard" : v === "wordsearch-kids" ? "kids" : undefined} />
+      ) : id === "tictactoe" ? (
+        <TicTacToe locale={locale} />
+      ) : id === "connect4" ? (
+        <Connect4 locale={locale} />
+      ) : id === "snake" ? (
+        <Snake locale={locale} />
+      ) : id === "reversi" ? (
+        <Reversi locale={locale} />
+      ) : id === "chess" ? (
+        <Chess locale={locale} />
+      ) : id === "checkers" ? (
+        <Checkers locale={locale} />
+      ) : id === "dominoes" ? (
+        <Dominoes locale={locale} />
+      ) : id === "solitaire" ? (
+        <Solitaire locale={locale} turn3={v === "solitaire-turn-3"} />
+      ) : id === "spider" ? (
+        <Spider locale={locale} suits={v === "spider-4-suits" ? 4 : v === "spider-1-suit" ? 1 : undefined} />
+      ) : id === "freecell" ? (
+        <FreeCell locale={locale} />
+      ) : id === "mahjong" ? (
+        <Mahjong locale={locale} />
+      ) : id === "jigsaw" ? (
+        <Jigsaw locale={locale} />
+      ) : id === "2048" ? (
+        <G2048 locale={locale} />
+      ) : id === "bubbleshooter" ? (
+        <BubbleShooter locale={locale} />
+      ) : id === "pinball" ? (
+        <Pinball locale={locale} />
+      ) : id === "watersort" ? (
+        <WaterSort locale={locale} />
+      ) : id === "blockpuzzle" ? (
+        <BlockPuzzle locale={locale} />
+      ) : id === "nonograms" ? (
+        <Nonograms locale={locale} />
+      ) : id === "battleship" ? (
+        <Battleship locale={locale} />
+      ) : id === "ludo" ? (
+        <Ludo locale={locale} />
+      ) : id === "crossword" ? (
+        <Crossword locale={locale} />
+      ) : id === "whackamole" ? (
+        <WhackAMole locale={locale} />
+      ) : id === "wordguess" ? (
+        <WordGuess locale={locale} />
+      ) : id === "spacerocks" ? (
+        <SpaceRocks locale={locale} />
+      ) : id === "minigolf" ? (
+        <MiniGolf locale={locale} />
+      ) : id === "brickbreaker" ? (
+        <BrickBreaker locale={locale} />
+      ) : id === "airhockey" ? (
+        <AirHockey locale={locale} />
+      ) : id === "dinorun" ? (
+        <DinoRun locale={locale} />
+      ) : id === "pingpong" ? (
+        <PingPong locale={locale} />
+      ) : id === "mancala" ? (
+        <Mancala locale={locale} />
+      ) : id === "scramble" ? (
+        <Scramble locale={locale} />
+      ) : id === "groups" ? (
+        <Groups locale={locale} />
+      ) : id === "hearts" ? (
+        <Hearts locale={locale} />
+      ) : id === "spades" ? (
+        <Spades locale={locale} />
+      ) : id === "wordladder" ? (
+        <WordLadder locale={locale} />
+      ) : id === "rivercrossing" ? (
+        <RiverCrossing locale={locale} />
+      ) : id === "hangman" ? (
+        <Hangman locale={locale} />
+      ) : id === "memory" ? (
+        <Memory locale={locale} />
+      ) : deck ? (
+        <CoupleGame id={id} locale={locale} />
+      ) : id === "thisorthat" ? (
+        <ThisOrThat locale={locale} />
+      ) : id === "shutthebox" ? (
+        <ShutTheBox locale={locale} />
+      ) : id === "pyramid" ? (
+        <Pyramid locale={locale} />
+      ) : id === "belote" ? (
+        <Belote locale={locale} />
+      ) : id === "chinesecheckers" ? (
+        <ChineseCheckers locale={locale} />
+      ) : id === "batak" ? (
+        <Batak locale={locale} />
+      ) : id === "pinochle" ? (
+        <Pinochle locale={locale} />
+      ) : id === "farkle" ? (
+        <Farkle locale={locale} />
+      ) : id === "okey" ? (
+        <Okey locale={locale} />
+      ) : id === "golf" ? (
+        <Golf locale={locale} />
+      ) : id === "tripeaks" ? (
+        <TriPeaks locale={locale} />
+      ) : id === "backgammon" ? (
+        <Backgammon locale={locale} />
+      ) : id === "yatzy" ? (
+        <Yatzy locale={locale} />
+      ) : id === "morris" ? (
+        <Morris locale={locale} />
+      ) : id === "truco" ? (
+        <Truco locale={locale} />
+      ) : id === "dotsandboxes" ? (
+        <DotsAndBoxes locale={locale} />
+      ) : id === "cribbage" ? (
+        <Cribbage locale={locale} />
+      ) : (
+        fallback
+      )}
+    </>
+  );
+}

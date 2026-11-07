@@ -36,13 +36,23 @@ const buildId = readFileSync(".next/BUILD_ID", "utf8").trim();
 // Every built file: the ones a page names directly, plus the ones loaded later (word lists, decks...).
 const allStatic = walk("_next/static").map((p) => `/${p}`);
 const common = new Set();
+// A game's own code (chunks/game-<folder>...) is saved with that game only; see next.config.ts "perGame".
+const isGameCode = (f) => f.startsWith("/_next/static/chunks/game-");
+const gameCode = {}; // id → its own code files
 for (const id of Object.keys(src.games)) {
+  gameCode[id] = new Set();
   for (const paths of Object.values(src.games[id].pages)) {
-    for (const p of paths) for (const r of staticRefs(read(`${p}index.html`))) common.add(r.replace(/[?#].*$/, ""));
+    for (const p of paths)
+      for (const raw of staticRefs(read(`${p}index.html`))) {
+        const r = raw.replace(/[?#].*$/, "");
+        (isGameCode(r) ? gameCode[id] : common).add(r);
+      }
   }
 }
+const claimed = new Set(Object.values(gameCode).flatMap((s) => [...s]));
 for (const f of allStatic) {
   // chunks no page names are loaded on demand (a game's word list, a couples deck): every game may need them
+  if (isGameCode(f) && claimed.has(f)) continue;
   if (f.startsWith("/_next/static/chunks/") || f.startsWith("/_next/static/media/")) common.add(f);
 }
 for (const css of [...common].filter((f) => f.endsWith(".css")))
@@ -57,7 +67,7 @@ const commonBytes = known.reduce((n, f) => n + fileSize(f), 0);
 
 const games = {};
 for (const [id, g] of Object.entries(src.games)) {
-  const extra = [g.cover, ...g.folders.flatMap((d) => walk(d.replace(/^\/|\/$/g, "")).map((f) => `/${f}`))].filter(Boolean);
+  const extra = [...gameCode[id], g.cover, ...g.folders.flatMap((d) => walk(d.replace(/^\/|\/$/g, "")).map((f) => `/${f}`))].filter(Boolean);
   games[id] = {};
   for (const [locale, paths] of Object.entries(g.pages)) {
     const files = [...new Set([...paths.flatMap(pageFiles), ...extra])].filter((f) => exists(f.endsWith("/") ? `${f}index.html` : f));
@@ -65,7 +75,11 @@ for (const [id, g] of Object.entries(src.games)) {
   }
 }
 
-writeFileSync(join(OUT, "offline.json"), JSON.stringify({ v: buildId, common: known, commonBytes, games }));
+// The browser asks for "[slug]" folders as %5Bslug%5D, and the saved copy is found by that exact address.
+const enc = (f) => f.replace(/\[/g, "%5B").replace(/\]/g, "%5D");
+for (const g of Object.values(games)) for (const l of Object.values(g)) l.files = l.files.map(enc);
+
+writeFileSync(join(OUT, "offline.json"), JSON.stringify({ v: buildId, common: known.map(enc), commonBytes, games }));
 unlinkSync(join(OUT, "offline-games.json"));
 console.log(
   `offline.json: ${Object.keys(games).length} games, shared files ${known.length} (${(commonBytes / 1e6).toFixed(1)} MB)`,

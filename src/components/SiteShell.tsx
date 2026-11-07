@@ -37,7 +37,8 @@ const LANGUAGE_LABEL: Record<Locale, string> = {
   de: "Sprache",
 };
 
-export { LogoMark } from "./LogoMark";
+import { LogoMark } from "./LogoMark";
+export { LogoMark };
 
 type ShellProps = {
   locale: Locale;

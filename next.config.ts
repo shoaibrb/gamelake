@@ -18,6 +18,24 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   env: { NEXT_PUBLIC_BUILD: buildId() },
+  // One script file per game (src/games/<id>/), so a game page loads only its own game and not
+  // every game's code. Shared code (games/shared, games/cards ...) stays in the common files.
+  webpack(config, { isServer }) {
+    if (!isServer) {
+      const groups = config.optimization.splitChunks.cacheGroups;
+      groups.perGame = {
+        test: /[\\/]src[\\/]games[\\/](?!shared[\\/]|cards[\\/])[^\\/]+[\\/]/,
+        name(module: { resource?: string }) {
+          const m = /[\\/]src[\\/]games[\\/]([^\\/]+)[\\/]/.exec(module.resource ?? "");
+          return `game-${m ? m[1] : "x"}`;
+        },
+        chunks: "all",
+        enforce: true,
+        priority: 50,
+      };
+    }
+    return config;
+  },
 };
 
 export default nextConfig;

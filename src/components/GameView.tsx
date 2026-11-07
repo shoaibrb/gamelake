@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { SponsorButton } from "./SponsorButton";
-import { categoryNames, games, gamesSegment, isEmbeddable, type Game, coverImage, coverAlt } from "@/lib/games";
+import { categoryNames, games, gamesSegment, type Game, coverImage, coverAlt } from "@/lib/games";
 import { getDictionary, locales, localePath, type Locale } from "@/lib/i18n";
 import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
-import { EmbedButton } from "./EmbedDialog";
 import { OfflineDownloadButton } from "./Offline";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
@@ -158,12 +157,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </Link>
             <PlayerFrame
               locale={locale}
-              extra={
-                <>
-                  {isEmbeddable(game) && <EmbedButton locale={locale} game={game} variant="icon" />}
-                  <OfflineDownloadButton locale={locale} game={game} place={isEmbeddable(game) ? "corner" : "cornerAlone"} />
-                </>
-              }
+              extra={<OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />}
               appExtra={<OfflineDownloadButton locale={locale} game={game} place="bar" />}
             >
               <GameBody locale={locale} game={game} variant={variant} />
