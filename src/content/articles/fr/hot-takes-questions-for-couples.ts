@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "hottakes",
   "title": "Avis tranchés pour couples : 44 opinions légères à débattre",
   "seoTitle": "Avis tranchés pour couples : 44 idées | GameLake",
-  "description": "44 avis tranchés légers pour couples, par paquet, avec des règles pour débattre gentiment. Jouez gratuitement en ligne avec votre partenaire, même à distance.",
+  "description": "44 avis tranchés légers pour couples, par paquet, avec des règles pour débattre gentiment. Jouez gratuitement en ligne, même à distance.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Les meilleures **questions d'avis tranchés pour couples** sont des opinions légères et drôles avec lesquelles on peut être d'accord ou non, comme « L'ananas a sa place sur la pizza », suivies d'une devinette sur ce que pense l'autre. Voici 44 avis du jeu, par paquet, avec des règles pour débattre gentiment. Vous pouvez [y jouer gratuitement en ligne](/fr/jeux/avis-tranches-pour-couples/) sur un seul téléphone ou à deux avec un lien d'invitation.",

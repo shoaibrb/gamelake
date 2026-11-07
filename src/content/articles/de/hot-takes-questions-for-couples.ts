@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "hottakes",
   "title": "Hot-Takes-Fragen für Paare: 44 leichte Meinungen zum Diskutieren",
   "seoTitle": "Hot-Takes-Fragen für Paare: 44 Ideen | GameLake",
-  "description": "44 leichte Hot Takes für Paare, nach Paketen sortiert, mit Regeln für einen freundlichen Streit. Kostenlos online mit deinem Partner spielen, auch auf Distanz.",
+  "description": "44 leichte Hot Takes für Paare, nach Paketen, mit Regeln für freundlichen Streit. Kostenlos online mit deinem Partner spielen, auch auf Distanz.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Die besten **Hot-Takes-Fragen für Paare** sind leichte, lustige Meinungen, denen man zustimmen oder widersprechen kann, etwa „Ananas gehört auf die Pizza“, gefolgt von einem Tipp, wo dein Partner steht. Hier findest du 44 aus dem Spiel, nach Paketen sortiert, plus Regeln für einen freundlichen Streit. Du kannst sie [kostenlos online spielen](/de/spiele/hot-takes-fuer-paare/), auf einem Handy oder zusammen per Einladungslink.",
