@@ -1,0 +1,143 @@
+import type { Locale } from "@/lib/i18n";
+import type { DeckGuide } from "../types";
+
+export const GUIDE: Record<Locale, DeckGuide> = {
+  en: {
+    intro:
+      "Play Love Language Match free online with your partner: no download, no account, on a phone or a computer. Each card describes a moment, and you each pick the answer that would make you feel most loved, then guess your partner's pick. It is built on the popular idea of love languages, made known by a 1990s book: words, time, gifts, help and touch. Play on one phone, or together online with a link. 60 cards in four packs: Ordinary days, Hard times, Celebrations and Missing each other.",
+    howTo: [
+      "Choose a pack (or Mix) and 8 or 12 rounds, then press Start. On one phone you pass it over; online each of you uses your own phone.",
+      "Read the situation and tap the answer that would mean the most to you. Your pick stays secret until the reveal.",
+      "Then guess which answer your partner picked. Every right guess scores a point.",
+      "The reveal shows both picks. Matching picks are sweet; different picks are something new to ask about.",
+      "At the end you see how well you read each other. Tap Keep discovering for fresh cards.",
+    ],
+    tips: [
+      "There are no right or wrong answers. Most people like all of them a little; you are just choosing what lands best today.",
+      "Ask \"why that one?\" after each reveal. That is where the good conversations are.",
+      "Try Hard times when one of you has had a rough week, and Missing each other if you live apart.",
+      "Use what you learn: a small thing in your partner's favorite way beats a big thing in yours.",
+    ],
+    faq: [
+      ["What is a love language?", "It is a popular way of describing how people like to receive love: kind words, quality time, thoughtful gifts, helpful acts or physical touch. It started with a 1990s book and is a fun conversation starter, not a scientific test."],
+      ["How do you play Love Language Match with a partner?", "Each round you both secretly pick the answer that would mean the most to you, then guess your partner's pick. After the reveal you see matches, surprises and who guessed right."],
+      ["Can we play it online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone and the answers are revealed at the same moment."],
+      ["How many cards are there?", "There are 60 cards in four packs of 15: Ordinary days, Hard times, Celebrations and Missing each other. A game uses 8 or 12 of them."],
+    ],
+  },
+  es: {
+    intro:
+      "Juega gratis al test de los lenguajes del amor con tu pareja: sin descargas ni cuenta, en el móvil o el ordenador. Cada carta describe un momento y cada uno elige la respuesta con la que se sentiría más querido; luego adivinan la elección del otro. Se basa en la idea popular de los lenguajes del amor, difundida por un libro de los años noventa: palabras, tiempo, regalos, ayuda y contacto. Juega en un móvil o juntos online con un enlace. 60 cartas en cuatro packs: Días normales, Momentos difíciles, Celebraciones y Extrañándonos.",
+    howTo: [
+      "Elige un pack (o Mezcla) y 8 o 12 rondas, y pulsa Empezar. En un móvil se lo pasan; online cada uno usa el suyo.",
+      "Lee la situación y toca la respuesta que más te importaría. Tu elección queda en secreto hasta el reveal.",
+      "Luego adivina qué respuesta eligió tu pareja. Cada acierto suma un punto.",
+      "El reveal muestra las dos elecciones. Coincidir es bonito; elegir distinto es algo nuevo que preguntar.",
+      "Al final ves cuánto se leen el uno al otro. Pulsa Seguir descubriendo para cartas nuevas.",
+    ],
+    tips: [
+      "No hay respuestas buenas ni malas. A casi todo el mundo le gustan todas un poco; solo eliges la que hoy suena mejor.",
+      "Pregunta \"¿por qué esa?\" después de cada reveal. Ahí están las buenas conversaciones.",
+      "Prueba Momentos difíciles si uno de los dos ha tenido una mala semana, y Extrañándonos si viven lejos.",
+      "Usa lo que aprendas: un detalle pequeño a la manera favorita de tu pareja vale más que algo grande a la tuya.",
+    ],
+    faq: [
+      ["¿Qué es un lenguaje del amor?", "Es una forma popular de describir cómo nos gusta recibir cariño: palabras amables, tiempo de calidad, regalos pensados, ayuda en lo práctico o contacto físico. Nació en un libro de los noventa y sirve para conversar, no es un test científico."],
+      ["¿Cómo se juega en pareja?", "En cada ronda eligen en secreto la respuesta que más les importaría y luego adivinan la del otro. Tras el reveal ven coincidencias, sorpresas y quién acertó."],
+      ["¿Podemos jugar online como pareja?", "Sí. Elige Juntos online, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se revelan a la vez."],
+      ["¿Cuántas cartas hay?", "Hay 60 cartas en cuatro packs de 15: Días normales, Momentos difíciles, Celebraciones y Extrañándonos. Una partida usa 8 o 12."],
+    ],
+  },
+  pt: {
+    intro:
+      "Jogue grátis o teste das linguagens do amor com seu par: sem download nem cadastro, no celular ou no computador. Cada carta descreve um momento e cada um escolhe a resposta que o faria se sentir mais amado; depois adivinham a escolha do outro. Ele parte da ideia popular das linguagens do amor, difundida por um livro dos anos 1990: palavras, tempo, presentes, ajuda e toque. Jogue em um celular ou juntos online por link. 60 cartas em quatro pacotes: Dias comuns, Momentos difíceis, Comemorações e Com saudade.",
+    howTo: [
+      "Escolha um pacote (ou Misturar) e 8 ou 12 rodadas, e toque em Começar. Em um celular vocês passam o aparelho; online cada um usa o seu.",
+      "Leia a situação e toque na resposta que mais significaria para você. Sua escolha fica secreta até a revelação.",
+      "Depois adivinhe qual resposta seu par escolheu. Cada acerto vale um ponto.",
+      "A revelação mostra as duas escolhas. Escolhas iguais são fofas; diferentes são algo novo para perguntar.",
+      "No fim vocês veem o quanto se leem. Toque em Continuar descobrindo para cartas novas.",
+    ],
+    tips: [
+      "Não há resposta certa ou errada. A maioria gosta de todas um pouco; você só escolhe a que combina mais com hoje.",
+      "Pergunte \"por que essa?\" depois de cada revelação. É aí que estão as boas conversas.",
+      "Experimente Momentos difíceis quando um dos dois teve uma semana pesada, e Com saudade se moram longe.",
+      "Use o que descobrir: um gesto pequeno na forma favorita do seu par vale mais que um grande na sua.",
+    ],
+    faq: [
+      ["O que é uma linguagem do amor?", "É uma forma popular de descrever como cada pessoa gosta de receber carinho: palavras gentis, tempo de qualidade, presentes pensados, ajuda prática ou toque físico. Surgiu em um livro dos anos 1990 e serve para puxar conversa, não é um teste científico."],
+      ["Como jogar em casal?", "A cada rodada vocês escolhem em segredo a resposta que mais significaria e depois adivinham a do outro. Na revelação aparecem coincidências, surpresas e quem acertou."],
+      ["Dá para jogar online como casal?", "Dá. Escolha Juntos online, crie uma mesa e envie o link ao seu par. Cada um joga no seu celular e as respostas são reveladas ao mesmo tempo."],
+      ["Quantas cartas existem?", "São 60 cartas em quatro pacotes de 15: Dias comuns, Momentos difíceis, Comemorações e Com saudade. Uma partida usa 8 ou 12."],
+    ],
+  },
+  tr: {
+    intro:
+      "Aşk Dilleri Testi'ni partnerinle ücretsiz oyna: indirme ve hesap yok, telefonda ya da bilgisayarda. Her kart bir anı anlatır; ikiniz de kendinizi en çok sevilmiş hissettirecek cevabı seçer, sonra birbirinizin seçimini tahmin edersiniz. Oyun, 1990'lardaki bir kitapla yaygınlaşan aşk dilleri fikrine dayanır: sözler, zaman, hediyeler, yardım ve dokunuş. Tek telefonda ya da bağlantıyla birlikte çevrimiçi oynayın. Dört pakette 60 kart: Sıradan günler, Zor zamanlar, Kutlamalar ve Birbirimizi özlerken.",
+    howTo: [
+      "Bir paket (ya da Karışık) ve 8 veya 12 tur seç, Başla'ya bas. Tek telefonda sırayla uzatırsınız; çevrimiçi herkes kendi telefonunu kullanır.",
+      "Durumu oku ve senin için en anlamlı cevaba dokun. Seçimin açıklamaya kadar gizli kalır.",
+      "Sonra partnerinin hangi cevabı seçtiğini tahmin et. Her doğru tahmin bir puan.",
+      "Açıklama iki seçimi de gösterir. Aynı seçim tatlıdır; farklı seçim sorulacak yeni bir şeydir.",
+      "Sonunda birbirinizi ne kadar iyi okuduğunuzu görürsünüz. Yeni kartlar için Keşfetmeye devam et'e dokun.",
+    ],
+    tips: [
+      "Doğru ya da yanlış cevap yok. Çoğu kişi hepsini biraz sever; sen sadece bugün en çok hoşuna gideni seçersin.",
+      "Her açıklamadan sonra \"Neden bu?\" diye sor. Güzel sohbetler orada başlar.",
+      "Birinizin haftası zorsa Zor zamanlar'ı, ayrı yaşıyorsanız Birbirimizi özlerken'i deneyin.",
+      "Öğrendiklerinizi kullanın: partnerinin sevdiği yoldan küçük bir şey, kendi yolunuzdan büyük bir şeyden değerlidir.",
+    ],
+    faq: [
+      ["Aşk dili nedir?", "İnsanların sevgiyi nasıl almak istediğini anlatan popüler bir fikirdir: güzel sözler, kaliteli zaman, düşünceli hediyeler, yardım etmek ya da fiziksel temas. 1990'larda bir kitapla yayıldı; bilimsel bir test değil, sohbet başlatıcıdır."],
+      ["Partnerle nasıl oynanır?", "Her turda ikiniz de gizlice sizin için en anlamlı cevabı seçer, sonra diğerinin seçimini tahmin edersiniz. Açıklamada eşleşmeleri, sürprizleri ve doğru tahminleri görürsünüz."],
+      ["Çift olarak çevrimiçi oynayabilir miyiz?", "Evet. Birlikte çevrimiçi'yi seç, bir masa oluştur ve bağlantıyı partnerine gönder. Herkes kendi telefonundan oynar, cevaplar aynı anda açılır."],
+      ["Kaç kart var?", "Her biri 15 kartlık dört pakette 60 kart var: Sıradan günler, Zor zamanlar, Kutlamalar ve Birbirimizi özlerken. Bir oyun 8 ya da 12 kart kullanır."],
+    ],
+  },
+  fr: {
+    intro:
+      "Jouez gratuitement au test des langages de l'amour avec votre partenaire : sans téléchargement ni compte, sur téléphone ou ordinateur. Chaque carte décrit un moment, et chacun choisit la réponse qui le ferait se sentir le plus aimé, puis devine le choix de l'autre. Le jeu s'appuie sur l'idée populaire des langages de l'amour, diffusée par un livre des années 1990 : les mots, le temps, les cadeaux, l'aide et le toucher. Jouez sur un seul téléphone ou à distance avec un lien. 60 cartes en quatre paquets : Jours ordinaires, Moments difficiles, Célébrations et Quand on se manque.",
+    howTo: [
+      "Choisissez un paquet (ou Mélange) et 8 ou 12 manches, puis appuyez sur Commencer. Sur un téléphone, vous vous le passez ; en ligne, chacun utilise le sien.",
+      "Lisez la situation et touchez la réponse qui compterait le plus pour vous. Votre choix reste secret jusqu'à la révélation.",
+      "Devinez ensuite la réponse choisie par votre partenaire. Chaque bonne réponse rapporte un point.",
+      "La révélation montre les deux choix. Des choix identiques sont touchants ; des choix différents sont une nouvelle chose à demander.",
+      "À la fin, vous voyez à quel point vous vous lisez. Touchez Continuer à découvrir pour de nouvelles cartes.",
+    ],
+    tips: [
+      "Il n'y a ni bonne ni mauvaise réponse. La plupart des gens les aiment toutes un peu ; vous choisissez celle qui touche le plus aujourd'hui.",
+      "Demandez \"pourquoi celle-là ?\" après chaque révélation. C'est là que naissent les belles conversations.",
+      "Essayez Moments difficiles quand l'un de vous a eu une semaine dure, et Quand on se manque si vous vivez loin l'un de l'autre.",
+      "Servez-vous de ce que vous apprenez : une petite attention dans la manière préférée de l'autre vaut mieux qu'une grande dans la vôtre.",
+    ],
+    faq: [
+      ["Qu'est-ce qu'un langage de l'amour ?", "C'est une façon populaire de décrire comment chacun aime recevoir de l'affection : les mots doux, le temps de qualité, les cadeaux réfléchis, les services rendus ou le contact physique. L'idée vient d'un livre des années 1990 ; c'est un bon point de départ pour discuter, pas un test scientifique."],
+      ["Comment jouer à deux ?", "À chaque manche, vous choisissez en secret la réponse qui compterait le plus, puis vous devinez celle de l'autre. À la révélation, vous voyez les accords, les surprises et qui a deviné juste."],
+      ["Peut-on jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les réponses se révèlent en même temps."],
+      ["Combien y a-t-il de cartes ?", "Il y a 60 cartes en quatre paquets de 15 : Jours ordinaires, Moments difficiles, Célébrations et Quand on se manque. Une partie en utilise 8 ou 12."],
+    ],
+  },
+  de: {
+    intro:
+      "Spiele den Liebessprachen-Test kostenlos mit deinem Partner: ohne Download und Konto, am Handy oder am Computer. Jede Karte beschreibt einen Moment, und jeder wählt die Antwort, bei der er sich am meisten geliebt fühlen würde, und rät dann die Wahl des anderen. Das Spiel beruht auf der beliebten Idee der Liebessprachen, bekannt durch ein Buch aus den 1990ern: Worte, Zeit, Geschenke, Hilfe und Berührung. Spielt an einem Handy oder gemeinsam online per Link. 60 Karten in vier Paketen: Ganz normale Tage, Schwere Zeiten, Feiern und Wenn wir uns vermissen.",
+    howTo: [
+      "Wähle ein Paket (oder Mix) und 8 oder 12 Runden, dann tippe auf Start. An einem Handy reicht ihr es weiter; online nutzt jeder sein eigenes.",
+      "Lies die Situation und tippe auf die Antwort, die dir am meisten bedeuten würde. Deine Wahl bleibt bis zur Auflösung geheim.",
+      "Rate dann, welche Antwort dein Partner gewählt hat. Jeder Treffer gibt einen Punkt.",
+      "Die Auflösung zeigt beide Antworten. Gleiche Wahlen sind schön; verschiedene sind etwas Neues zum Nachfragen.",
+      "Am Ende seht ihr, wie gut ihr euch lest. Tippe auf Weiter entdecken für neue Karten.",
+    ],
+    tips: [
+      "Es gibt keine richtigen oder falschen Antworten. Die meisten mögen alle ein bisschen; du wählst nur, was heute am besten passt.",
+      "Frag nach jeder Auflösung \"Warum diese?\". Dort entstehen die schönen Gespräche.",
+      "Probiert Schwere Zeiten, wenn einer von euch eine harte Woche hatte, und Wenn wir uns vermissen, wenn ihr getrennt wohnt.",
+      "Nutzt, was ihr lernt: eine kleine Geste auf die Lieblingsart des anderen schlägt eine große auf eure eigene.",
+    ],
+    faq: [
+      ["Was ist eine Liebessprache?", "Das ist eine beliebte Art zu beschreiben, wie Menschen Zuneigung am liebsten empfangen: liebe Worte, gemeinsame Zeit, durchdachte Geschenke, Hilfe im Alltag oder Berührung. Die Idee wurde durch ein Buch aus den 1990ern bekannt; sie ist ein guter Gesprächsstarter, aber kein wissenschaftlicher Test."],
+      ["Wie spielt man es zu zweit?", "In jeder Runde wählt ihr geheim die Antwort, die euch am meisten bedeuten würde, und ratet dann die des anderen. In der Auflösung seht ihr Übereinstimmungen, Überraschungen und wer richtig lag."],
+      ["Können wir es als Paar online spielen?", "Ja. Wähle Gemeinsam online, erstelle einen Tisch und schicke deinem Partner den Link. Jeder spielt am eigenen Handy, und die Antworten werden gleichzeitig aufgedeckt."],
+      ["Wie viele Karten gibt es?", "Es gibt 60 Karten in vier Paketen zu je 15: Ganz normale Tage, Schwere Zeiten, Feiern und Wenn wir uns vermissen. Ein Spiel nutzt 8 oder 12."],
+    ],
+  },
+};
