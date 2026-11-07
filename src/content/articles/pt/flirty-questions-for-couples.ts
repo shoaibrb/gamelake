@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "flirty",
   "title": "Perguntas de flerte para casais: 50 ideias fofas e divertidas para o seu par",
   "seoTitle": "Perguntas de flerte para casais: 50 ideias | GameLake",
-  "description": "50 perguntas de flerte para fazer ao seu par, de elogios fofos a provocações e encontros dos sonhos, com dicas para flertar à distância e um jogo grátis para dois.",
+  "description": "50 perguntas de flerte para o seu par, de elogios fofos a provocações e encontros dos sonhos, com dicas para flertar à distância e um jogo grátis.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "As melhores **perguntas de flerte para casais** são calorosas, específicas e um pouco travessas: convidam a um elogio, uma risada ou um sonho, não a uma prova. Aqui estão 50 para ler em voz alta hoje à noite, do fofo ao divertido e ao romântico, e você também pode [jogar grátis como jogo de cartas](/pt/jogos/perguntas-de-flerte-para-casais/) em um só celular ou de duas cidades diferentes.",

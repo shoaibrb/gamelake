@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "flirty",
   "title": "Questions coquines pour couples : 50 idées tendres et espiègles pour votre partenaire",
   "seoTitle": "Questions coquines pour couples : 50 idées | GameLake",
-  "description": "50 questions coquines à poser à votre partenaire, des compliments tendres aux taquineries et rendez-vous rêvés, avec des astuces pour flirter à distance et un jeu gratuit.",
+  "description": "50 questions coquines pour votre partenaire, des compliments tendres aux taquineries et rendez-vous rêvés, avec astuces pour flirter à distance et un jeu gratuit.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Les meilleures **questions coquines pour couples** sont chaleureuses, précises et un peu malicieuses : elles invitent à un compliment, un fou rire ou une rêverie, pas à un interrogatoire. Voici 50 questions à lire à voix haute ce soir, du tendre à l'espiègle puis au romantique, et vous pouvez aussi [y jouer gratuitement comme à un jeu de cartes](/fr/jeux/questions-coquines-pour-couples/) sur un seul téléphone ou depuis deux villes différentes.",

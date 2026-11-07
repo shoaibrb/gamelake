@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "flirty",
   "title": "Çiftler İçin Flörtöz Sorular: Partnerine Sorabileceğin 50 Tatlı ve Oyuncu Soru",
   "seoTitle": "Çiftler İçin Flörtöz Sorular: 50 Fikir | GameLake",
-  "description": "Partnerine sorabileceğin 50 flörtöz soru: tatlı iltifatlardan oyuncu takılmalara ve hayalî randevulara, uzaktan flört ipuçları ve ücretsiz bir iki kişilik oyunla.",
+  "description": "Partnerine sorabileceğin 50 flörtöz soru: tatlı iltifatlar, oyuncu takılmalar, hayalî randevular, uzaktan flört ipuçları ve ücretsiz iki kişilik oyun.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "En iyi **çiftler için flörtöz sorular** sıcak, somut ve biraz da haylazdır: sınav gibi değil, bir iltifata, bir kahkahaya ya da bir hayale davet eder. Aşağıda bu akşam sesli okuyabileceğin 50 soru var; tatlıdan oyuncuya ve romantiğe doğru sıralı. İstersen bunları tek telefonda ya da iki ayrı şehirden [ücretsiz kart oyunu olarak](/tr/oyunlar/cifter-icin-florturoz-sorular/) da oynayabilirsin.",

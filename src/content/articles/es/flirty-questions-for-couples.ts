@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "flirty",
   "title": "Preguntas coquetas para parejas: 50 ideas dulces y juguetonas para tu pareja",
   "seoTitle": "Preguntas coquetas para parejas: 50 ideas | GameLake",
-  "description": "50 preguntas coquetas para hacerle a tu pareja, de piropos dulces a bromas y citas soñadas, con consejos para coquetear a distancia y un juego gratis para dos.",
+  "description": "50 preguntas coquetas para tu pareja, de piropos dulces a bromas y citas soñadas, con consejos para coquetear a distancia y un juego gratis para dos.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Las mejores **preguntas coquetas para parejas** son cálidas, concretas y un poco pícaras: invitan a un piropo, una risa o un sueño, no a un examen. Aquí tienes 50 para leer en voz alta esta noche, de lo dulce a lo juguetón y lo romántico, y también puedes [jugarlas gratis como juego de cartas](/es/juegos/preguntas-coquetas-para-parejas/) en un solo móvil o desde dos ciudades distintas.",
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
             "Manda una pregunta por mensaje por la tarde y háblenla por la noche. La espera también es parte del juego.",
             "Responde con un detalle concreto (“el jersey verde, el del hilo suelto”) en vez de un “estás guapo/a” genérico.",
             "Prueben las notas de voz. Escuchar una risa o una pausa es mucho más íntimo que otro bloque de texto.",
-            "¿Quieres más ideas para los días de distancia? Mira también nuestras [preguntas para parejas](/es/juegos-para-parejas/)."
+            "¿Quieres más ideas para los días de distancia? Mira también nuestros [juegos para parejas](/es/juegos-para-parejas/)."
           ]
         }
       ]
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Son preguntas explícitas?",
-      "No. Son dulces y juguetonas, solo para mayores de 13: piropos, bromas y sueños románticos. Siempre se puede saltar una carta."
+      "No. Son dulces y juguetonas, aptas para todos los públicos: piropos, bromas y sueños románticos. Siempre se puede saltar una carta."
     ]
   ],
   "related": [

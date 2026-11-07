@@ -37,9 +37,9 @@
   // 5 touch: a hug
   [x, y] = pts[4];
   o += disc(x, y, "#FFF6E8");
-  o += `<circle cx="${f(x - 10)}" cy="${f(y - 14)}" r="9" fill="#1FD1C1"/><circle cx="${f(x + 10)}" cy="${f(y - 14)}" r="9" fill="#D94F78"/>`;
-  o += `<path d="M${f(x - 24)} ${f(y + 18)}c-2-18 4-26 14-26h20c10 0 16 8 14 26z" fill="#12A193"/>`;
-  o += `<path d="M${f(x - 24)} ${f(y + 18)}c10-14 38-14 48 0" fill="none" stroke="#FFD23F" stroke-width="7" stroke-linecap="round"/>`;
+  o += `<path d="M${f(x - 28)} ${f(y + 24)}c0-16 3-28 15-28s13 12 13 28z" fill="#12A193"/><path d="M${f(x + 28)} ${f(y + 24)}c0-16-3-28-15-28s-13 12-13 28z" fill="#D94F78"/>`;
+  o += `<circle cx="${f(x - 11)}" cy="${f(y - 15)}" r="9.5" fill="#1FD1C1"/><circle cx="${f(x + 11)}" cy="${f(y - 15)}" r="9.5" fill="#FF7AA2"/>`;
+  o += `<path d="M${f(x - 27)} ${f(y + 3)}q27 12 54 0M${f(x - 27)} ${f(y + 13)}q27-12 54 0" fill="none" stroke="#FFD23F" stroke-width="6" stroke-linecap="round"/>`;
   o += sparkle(cx + 8, cy - 118, 8, "#FFF6C8", 0.0) + sparkle(54, 56, 8, "#FFF6C8", 0.85) + sparkle(350, 350, 7, "#FFF6C8", 0.8) + sparkle(342, 62, 6, "#FFF6C8", 0.7);
   return o;
 };

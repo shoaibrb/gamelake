@@ -5,7 +5,7 @@ const article: Article = {
   "game": "flirty",
   "title": "Flirty Questions for Couples: 50 Sweet and Playful Ones to Ask Your Partner",
   "seoTitle": "Flirty Questions for Couples: 50 to Ask | GameLake",
-  "description": "50 flirty questions to ask your partner, from sweet compliments to playful banter and dreamy dates, plus tips for flirting by text and a free online game for two.",
+  "description": "50 flirty questions to ask your partner, from sweet compliments to playful banter and dreamy dates, plus tips for flirting by text and a free game for two.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "The best **flirty questions for couples** are warm, specific and a little cheeky: they invite a compliment, a laugh or a daydream rather than a quiz answer. Below are 50 you can read aloud tonight, sorted from sweet to playful to romantic, and you can also [play them free online as a card game](/games/flirty-questions-for-couples/) on one phone or from two different cities.",

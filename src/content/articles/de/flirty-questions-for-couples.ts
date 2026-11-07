@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "flirty",
   "title": "Flirty Fragen für Paare: 50 süße und freche Fragen für deinen Partner",
   "seoTitle": "Flirty Fragen für Paare: 50 Ideen | GameLake",
-  "description": "50 flirty Fragen für deinen Partner, von süßen Komplimenten über freches Geplänkel bis zu Traum-Dates, mit Tipps fürs Flirten per Bildschirm und einem Gratis-Spiel.",
+  "description": "50 flirty Fragen für deinen Partner: süße Komplimente, freches Geplänkel, Traum-Dates, Tipps fürs Flirten auf Distanz und ein kostenloses Spiel für zwei.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Die besten **flirty Fragen für Paare** sind warm, konkret und ein bisschen frech: Sie laden zu einem Kompliment, einem Lachen oder einem Tagtraum ein, nicht zu einem Verhör. Hier sind 50 zum Vorlesen für heute Abend, von süß über verspielt bis romantisch, und du kannst sie auch [kostenlos als Kartenspiel spielen](/de/spiele/flirty-fragen-fuer-paare/), auf einem Handy oder aus zwei verschiedenen Städten.",
