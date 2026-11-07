@@ -111,6 +111,17 @@
   right: 0;
   min-width: 200px;
 }
+/* Narrow desktops/tablets: long labels (fr, de) push the Games pop-up past the screen edge, so anchor it to the header */
+@media (max-width: 1000px) {
+  .menu {
+    position: static;
+  }
+  .menuPop:not(.menuRight) {
+    left: var(--space-6);
+    right: var(--space-6);
+    min-width: 0;
+  }
+}
 .menuCats {
   display: grid;
   grid-template-columns: 1fr 1fr;
