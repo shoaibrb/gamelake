@@ -159,7 +159,8 @@ const PUSH_SCHEMA = `CREATE TABLE IF NOT EXISTS push_subs (
     locale TEXT NOT NULL,
     tz INTEGER NOT NULL,
     last_day TEXT,
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    fails INTEGER NOT NULL DEFAULT 0
   )`;
 
 const EVENT_KINDS = new Set(["view", "start", "finish"]);
@@ -167,7 +168,7 @@ const PAGES = new Set(["home", "me", "cat-board", "cat-cards", "cat-puzzle", "ca
 const LOCALES = new Set(["en", "es", "pt", "tr", "fr", "de"]);
 
 /** Columns added after launch; each is applied once and ignored if present. */
-const MIGRATIONS = [`ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS];
+const MIGRATIONS = [`ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN banned INTEGER NOT NULL DEFAULT 0`, `ALTER TABLE users ADD COLUMN country TEXT`, ...ANALYTICS_MIGRATIONS];
 
 /** Ad placements the site knows how to render; the admin portal switches them on and off. */
 const AD_SLOTS = ["home_top", "home_mid", "game_below", "game_side", "between_games"] as const;
@@ -733,7 +734,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       return json({ ok: true });
     }
     if (path === "push/tick" && method === "POST") {
-      // backup trigger for the GitHub job; the tables Worker's cron calls sendDueReminders directly
+      // manual trigger; the tables Worker cron (every 15 minutes) calls sendDueReminders directly
       const key = req.headers.get("x-cron-key") ?? "";
       if (!env.CRON_KEY || env.CRON_KEY.length < 20 || !safeEqual(await sha256hex(key), await sha256hex(env.CRON_KEY))) return fail(404, "not_found");
       return json(await sendDueReminders(db));

@@ -29,19 +29,57 @@ async function rememberTarget(locale: string, url: string) {
   await c.put("/__gl_push", new Response(JSON.stringify({ locale, url }), { headers: { "content-type": "application/json" } }));
 }
 
+const sameKey = (a: ArrayBuffer | null | undefined, b: Uint8Array) => {
+  if (!a) return false;
+  const x = new Uint8Array(a);
+  return x.length === b.length && x.every((v, i) => v === b[i]);
+};
+
+const tellServer = (endpoint: string, locale: string) =>
+  fetch("/api/push/subscribe", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ endpoint, locale, tz: -new Date().getTimezoneOffset() }),
+  });
+
+/**
+ * Reminders stop silently when the browser swaps a subscription for a new one, or when the server lost the old
+ * one. Whenever the page opens with reminders on, tell the server the current address again (it is a harmless
+ * upsert), and move to the site's current key if the subscription was made with another.
+ */
+export async function syncPush(locale: string): Promise<void> {
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    let sub = await reg?.pushManager.getSubscription();
+    if (!reg || !sub) return;
+    const { key } = (await fetch("/api/push/key").then((r) => r.json())) as { key: string };
+    const bytes = urlB64ToBytes(key);
+    if (!sameKey(sub.options.applicationServerKey, bytes)) {
+      await sub.unsubscribe();
+      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+    }
+    await tellServer(sub.endpoint, locale);
+  } catch {
+    /* offline or blocked: try again next visit */
+  }
+}
+
 export async function enablePush(locale: string, url: string): Promise<PushState> {
   const perm = await Notification.requestPermission();
   if (perm !== "granted") return perm === "denied" ? "denied" : "off";
   const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/sw.js"));
   await navigator.serviceWorker.ready;
   const { key } = (await fetch("/api/push/key").then((r) => r.json())) as { key: string };
-  const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToBytes(key) }));
+  const bytes = urlB64ToBytes(key);
+  let sub = await reg.pushManager.getSubscription();
+  // a subscription made with another key can never receive our pushes: start over
+  if (sub && !sameKey(sub.options.applicationServerKey, bytes)) {
+    await sub.unsubscribe();
+    sub = null;
+  }
+  sub = sub ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes }));
   await rememberTarget(locale, url);
-  const res = await fetch("/api/push/subscribe", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ endpoint: sub.endpoint, locale, tz: -new Date().getTimezoneOffset() }),
-  });
+  const res = await tellServer(sub.endpoint, locale);
   if (!res.ok) throw new Error("subscribe failed");
   return "on";
 }

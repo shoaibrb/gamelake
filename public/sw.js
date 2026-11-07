@@ -138,6 +138,33 @@ self.addEventListener("push", (e) => {
   );
 });
 
+/* The browser can swap or expire a push subscription at any time. Take the new one and tell the server, or
+   reminders stop without anyone noticing. */
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil(
+    (async () => {
+      const cfg = await caches
+        .open("gl-push")
+        .then((c) => c.match("/__gl_push"))
+        .then((r) => (r ? r.json() : {}))
+        .catch(() => ({}));
+      const key = e.oldSubscription && e.oldSubscription.options && e.oldSubscription.options.applicationServerKey;
+      let applicationServerKey = key;
+      if (!applicationServerKey) {
+        const { key: k } = await fetch("/api/push/key").then((r) => r.json());
+        const pad = "=".repeat((4 - (k.length % 4)) % 4);
+        applicationServerKey = Uint8Array.from(atob((k + pad).replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
+      }
+      const sub = e.newSubscription || (await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey }));
+      await fetch("/api/push/subscribe", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ endpoint: sub.endpoint, locale: cfg.locale || "en", tz: -new Date().getTimezoneOffset() }),
+      });
+    })().catch(() => {}),
+  );
+});
+
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || "/";

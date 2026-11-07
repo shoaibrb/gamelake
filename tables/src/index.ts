@@ -782,10 +782,18 @@ export default {
     ctx.waitUntil(
       (async () => {
         // a few rounds per run; each round stays under the outgoing-request cap
+        let sent = 0, gone = 0, failed = 0, subscribers = 0;
         for (let i = 0; i < 3; i++) {
           const r = await sendDueReminders(db, 15);
+          sent += r.sent; gone += r.gone; failed += r.failed; subscribers = r.subscribers;
           if (r.remaining === 0) break;
         }
+        // the last run, so "are reminders running?" can be answered from the database
+        const at = Math.floor(Date.now() / 1000);
+        await db
+          .prepare("INSERT INTO settings (key, value, updated_at) VALUES ('push_last', ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at")
+          .bind(JSON.stringify({ at, sent, gone, failed, subscribers }), at)
+          .run();
       })(),
     );
   },

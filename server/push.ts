@@ -50,18 +50,36 @@ export function allowedEndpoint(raw: unknown): string | null {
   }
 }
 
-/** Send one empty push. Returns false when the subscription is gone for good. */
-export async function sendPush(endpoint: string, v: Vapid): Promise<"ok" | "gone" | "error"> {
+/**
+ * Send one empty push. "gone": the subscription is dead for good (delete it). "bad": the push service
+ * refused us (400/401/403, for example a subscription made with another key). "retry": a passing problem
+ * (busy, 5xx, no network), so try again later.
+ */
+export async function sendPush(endpoint: string, v: Vapid): Promise<"ok" | "gone" | "bad" | "retry"> {
   try {
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { authorization: await vapidHeader(endpoint, v), ttl: "43200", urgency: "normal", "content-length": "0" },
+      // high: a daily reminder is time-sensitive; with "normal" Android can hold it back for hours while the phone idles
+      headers: { authorization: await vapidHeader(endpoint, v), ttl: "43200", urgency: "high", "content-length": "0" },
     });
     if (res.status === 404 || res.status === 410) return "gone";
-    return res.ok ? "ok" : "error";
+    if (res.ok) return "ok";
+    return res.status === 400 || res.status === 401 || res.status === 403 ? "bad" : "retry";
   } catch {
-    return "error";
+    return "retry";
   }
+}
+
+let failsColumn = false;
+/** The `fails` column is newer than the table: add it once (the API adds it too; a repeat is harmless). */
+async function ensureFailsColumn(db: D1Database) {
+  if (failsColumn) return;
+  try {
+    await db.prepare("ALTER TABLE push_subs ADD COLUMN fails INTEGER NOT NULL DEFAULT 0").run();
+  } catch {
+    /* already there */
+  }
+  failsColumn = true;
 }
 
 /** Reminders go out from 9 am until this hour (local), so a late check still reaches people, never at night. */
@@ -75,27 +93,43 @@ const REMIND_UNTIL = 21;
  * caps); `remaining` says how many are still due.
  */
 export async function sendDueReminders(db: D1Database, limit = 40, nowMs = Date.now()) {
+  await ensureFailsColumn(db);
   const v = await vapidKeys(db);
-  const rows = await db.prepare("SELECT endpoint, tz, last_day FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null }>();
+  const rows = await db.prepare("SELECT endpoint, tz, last_day, fails FROM push_subs").all<{ endpoint: string; tz: number; last_day: string | null; fails: number }>();
   const all = rows.results ?? [];
-  const due = all.filter((r) => {
-    const local = new Date(nowMs + r.tz * 60_000);
-    const h = local.getUTCHours();
-    return h >= REMIND_FROM && h <= REMIND_UNTIL && r.last_day !== local.toISOString().slice(0, 10);
-  });
+  const due = all
+    .filter((r) => {
+      const local = new Date(nowMs + r.tz * 60_000);
+      const h = local.getUTCHours();
+      return h >= REMIND_FROM && h <= REMIND_UNTIL && r.last_day !== local.toISOString().slice(0, 10);
+    })
+    // players whose last sends worked go first, so a pile of dead subscriptions can never starve them
+    .sort((a, b) => a.fails - b.fails);
   const batch = due.slice(0, limit);
   let sent = 0;
   let gone = 0;
+  let failed = 0;
   for (const r of batch) {
     const res = await sendPush(r.endpoint, v);
     const day = new Date(nowMs + r.tz * 60_000).toISOString().slice(0, 10);
     if (res === "gone") {
       await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(r.endpoint).run();
       gone++;
+    } else if (res === "ok") {
+      await db.prepare("UPDATE push_subs SET last_day = ?, fails = 0 WHERE endpoint = ?").bind(day, r.endpoint).run();
+      sent++;
     } else {
-      await db.prepare("UPDATE push_subs SET last_day = ? WHERE endpoint = ?").bind(day, r.endpoint).run();
-      if (res === "ok") sent++;
+      // A failed send does NOT use up the day: it is tried again on the next run. After 3 failures in a row
+      // it waits until tomorrow, and a subscription the push service has refused for 14 days is dropped.
+      failed++;
+      const fails = r.fails + 1;
+      if (res === "bad" && fails >= 14) {
+        await db.prepare("DELETE FROM push_subs WHERE endpoint = ?").bind(r.endpoint).run();
+        gone++;
+      } else {
+        await db.prepare("UPDATE push_subs SET fails = ?, last_day = ? WHERE endpoint = ?").bind(fails, fails >= 3 ? day : r.last_day, r.endpoint).run();
+      }
     }
   }
-  return { sent, gone, remaining: due.length - batch.length, subscribers: all.length };
+  return { sent, gone, failed, remaining: due.length - batch.length, subscribers: all.length };
 }

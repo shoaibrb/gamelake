@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { disablePush, enablePush, pushState, type PushState } from "@/lib/push";
+import { disablePush, enablePush, pushState, syncPush, type PushState } from "@/lib/push";
 import type { Locale } from "@/lib/i18n";
 import { dailyHubPath } from "@/lib/dailyRoute";
 import s from "./account.module.css";
@@ -23,8 +23,13 @@ export function DailyReminder({ locale, compact }: { locale: Locale; compact?: b
   const [err, setErr] = useState("");
 
   useEffect(() => {
-    pushState().then(setState).catch(() => setState("unsupported"));
-  }, []);
+    pushState()
+      .then((st) => {
+        setState(st);
+        if (st === "on") void syncPush(locale);
+      })
+      .catch(() => setState("unsupported"));
+  }, [locale]);
 
   if (state === null || state === "unsupported") return null;
   // the home page only offers the button; explanations live on My games
