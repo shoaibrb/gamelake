@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   slug: "jeux-pour-couple-a-distance",
   game: "longdistance",
   title: "Jeux pour couple à distance : 18 jeux en ligne gratuits à faire ensemble",
-  seoTitle: "Jeux pour couple à distance en ligne | GameLake",
+  seoTitle: "Jeux pour couple à distance : 18 jeux gratuits | GameLake",
   description: "18 jeux gratuits pour couple à distance : jeux de questions et classiques avec un seul lien, un programme de soirée jeux en visio et des jeux par message.",
   published: "2026-11-07",
   updated: "2026-11-07",
@@ -25,15 +25,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**[Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/)** : 100 cartes en quatre paquets, de la journée à raconter jusqu'aux projets pour la première étreinte, plus de petites choses à faire devant la caméra.",
+            "**[Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/)** : 100 cartes en quatre packs, de la journée à raconter jusqu'aux projets pour la première étreinte, plus de petites choses à faire devant la caméra.",
             "**[Ceci ou Cela](/fr/jeux/ceci-ou-cela/)** : chacun choisit en secret, puis devine le choix de l'autre. Cinq minutes, beaucoup de rires et cinq nouvelles questions chaque jour.",
             "**[Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/)** : vous répondez pour vous, l'autre essaie de deviner, et vous découvrez qui connaît le mieux qui.",
             "**[Tu préfères ? pour couples](/fr/jeux/tu-preferes-pour-couples/)** : deux options, un choix secret chacun et une révélation qui finit presque toujours en anecdote.",
             "**[36 questions pour tomber amoureux](/fr/jeux/36-questions-pour-tomber-amoureux/)** : le célèbre ensemble de questions qui deviennent peu à peu plus personnelles. À réserver à un long appel, sans se presser.",
-            "**[Test des langages de l'amour](/fr/jeux/test-langages-de-l-amour/)** : choisissez ce qui vous fait vous sentir aimé(e) et devinez le choix de l'autre. Le paquet Quand on se manque est écrit pour les périodes de séparation.",
+            "**[Test des langages de l'amour](/fr/jeux/test-langages-de-l-amour/)** : choisissez ce qui vous fait vous sentir aimé(e) et devinez le choix de l'autre. Le pack « Quand on se manque » est écrit pour les périodes de séparation.",
             "**[Qui est le plus susceptible de](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/)** : comptez jusqu'à trois et pointez la caméra du doigt. Rapide, drôle et parfait pour un appel court.",
             "**[Avis tranchés pour couples](/fr/jeux/avis-tranches-pour-couples/)** : d'accord ou pas d'accord avec de petits avis sur la cuisine, l'amour et les habitudes, puis devinez la réponse de l'autre.",
-            "**[Action ou vérité pour couples](/fr/jeux/action-ou-verite-pour-couples/)** : des vérités douces et des défis amusants, avec un paquet Délire pour les soirs où vous avez besoin de rire."
+            "**[Action ou vérité pour couples](/fr/jeux/action-ou-verite-pour-couples/)** : des vérités douces et des défis amusants, avec un pack « Délire » pour les soirs où vous avez besoin de rire."
           ]
         },
         {
@@ -64,8 +64,8 @@ const article: TranslatedArticle = {
           "items": [
             "Lancez un appel vidéo ou vocal dans votre application habituelle, pour vous entendre pendant la partie.",
             "Ouvrez le jeu sur GameLake et choisissez **En ligne**, puis **Jouer avec un ami** et **Créer la table**.",
-            "Envoyez à votre partenaire le lien d'invitation, ou dictez-lui le code à 6 caractères. Il ou elle l'ouvre sur son propre téléphone ou ordinateur : sans téléchargement et sans compte.",
-            "Choisissez un paquet (ou **Mélange**) et appuyez sur **Commencer**. Dans les jeux de conversation, lisez chacun votre tour la carte à voix haute et appuyez sur **Carte suivante** quand vous êtes prêts tous les deux. Dans les jeux de devinettes, chacun choisit sa réponse en secret avant la révélation.",
+            "Envoyez à votre partenaire le lien d'invitation, ou dictez-lui le code à 6 caractères. Votre partenaire l'ouvre sur son propre téléphone ou ordinateur, sans téléchargement ni compte.",
+            "Choisissez un pack (ou **Mélange**) et appuyez sur **Commencer**. Dans les jeux de conversation, lisez chacun votre tour la carte à voix haute et appuyez sur **Carte suivante** quand vous êtes prêts tous les deux. Dans les jeux de devinettes, chacun choisit sa réponse en secret avant la révélation.",
             "Quand la manche est terminée, appuyez sur **Rejouer**, ou sur **Nouvelles cartes** dans les jeux de conversation, pour un nouveau jeu."
           ]
         },
@@ -80,7 +80,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Elles viennent directement du paquet [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/). Certaines sont des questions, d'autres de petites choses à faire devant la caméra."
+          "text": "Elles viennent directement du jeu [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/). Certaines sont des questions, d'autres de petites choses à faire devant la caméra."
         },
         {
           "type": "ul",
@@ -109,13 +109,13 @@ const article: TranslatedArticle = {
           "rows": [
             [
               "0–10 min",
-              "**Ceci ou Cela**, un paquet court",
+              "**Ceci ou Cela**, un pack court",
               "Un échauffement léger pendant que vous vous installez."
             ],
             [
               "10–30 min",
-              "**Questions pour couple à distance**, Au quotidien ou Jeux en appel",
-              "Montrez-vous où vous êtes et lancez les rires."
+              "**Questions pour couple à distance**, packs « Au quotidien » ou « Jeux en appel »",
+              "Une petite visite des lieux et les premiers fous rires."
             ],
             [
               "30–50 min",
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Les 10 dernières min",
-              "**Questions pour couple à distance**, Notre avenir",
+              "**Questions pour couple à distance**, pack « Notre avenir »",
               "Terminez sur des projets dont vous avez envie tous les deux."
             ]
           ],
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Tu préférerais recevoir : une lettre d'amour manuscrite ou une playlist faite pour toi ?",
-            "Après une journée difficile, tu préfères : un long câlin silencieux ou une longue et bonne discussion ?",
+            "Après une journée difficile, tu préfères : un long câlin silencieux ou une bonne discussion sans se presser ?",
             "Tu préférerais trouver : un mot glissé dans ton manteau ou un texto surprise à midi ?",
             "Tu préférerais pouvoir : voler où tu veux ou devenir invisible ?",
             "Tu préférerais avoir : ton générique partout où tu vas ou un narrateur pour ta vie ?",
@@ -161,7 +161,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Ceci ou cela"
+          "text": "Ceci ou Cela"
         },
         {
           "type": "ul",
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Je n'ai jamais envoyé un emoji cœur pour ensuite me prendre la tête",
+            "Je n'ai jamais envoyé un emoji cœur, puis passé des heures à me demander si c'était trop",
             "Je n'ai jamais été trop nerveux(se) pour répondre tout de suite à un message",
             "Je ne me suis jamais endormi(e) au téléphone avec quelqu'un qui me plaisait",
             "Je n'ai jamais relu de vieux messages de quelqu'un qui comptait pour moi",
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Deux favoris des couples à distance pour la discussion"
+          "text": "Deux classiques des couples à distance, par message"
         },
         {
           "type": "ul",
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "À quels jeux peut-on jouer par message ?",
-      "Tu préfères, Ceci ou cela et Je n'ai jamais marchent très bien dans une discussion : envoyez une question, attendez la réponse, puis envoyez la vôtre. Deux vérités et un mensonge sur votre semaine est une autre idée facile."
+      "Tu préfères, Ceci ou Cela et Je n'ai jamais marchent très bien dans une discussion : envoyez une question, attendez la réponse, puis envoyez la vôtre. Deux vérités et un mensonge sur votre semaine est une autre idée facile."
     ],
     [
       "Quels jeux conviennent à une visio de couple à distance ?",
@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Et si nous vivons dans des fuseaux horaires différents ?",
-      "Gardez un jeu court pour les heures où vous êtes tous les deux disponibles, comme une manche de Ceci ou Cela, et réservez les plus longs, comme le Backgammon ou les cartes Notre avenir, au week-end."
+      "Gardez un jeu court pour les heures où vous êtes tous les deux disponibles, comme une manche de Ceci ou Cela, et réservez les plus longs, comme le backgammon ou les cartes du pack « Notre avenir », au week-end."
     ]
   ],
   related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],

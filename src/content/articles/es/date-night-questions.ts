@@ -94,7 +94,7 @@ const article: TranslatedArticle = {
             "Háganse un cumplido sincero, algo que no hayan dicho antes.",
             "¿Qué detalle mío te hace sentir querido o querida y cuidado o cuidada?",
             "Tómense de la mano un minuto sin hablar y luego digan qué notaron.",
-            "Termina la frase: me siento más cerca de ti cuando...",
+            "Termina la frase: me siento más cerca de ti cuando…",
             "¿Cuál fue el momento en que te sentiste seguro o segura conmigo por primera vez?",
             "Tres palabras para describir cómo te hago sentir. ¡Adelante!",
             "Escribe una nota de amor de una línea en una servilleta o en el móvil y entrégasela a tu pareja.",

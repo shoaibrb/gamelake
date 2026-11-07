@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Test de los lenguajes del amor gratis para parejas: los cinco lenguajes, señales de cada uno, 44 preguntas de situaciones e ideas para el día a día.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Un **test de los lenguajes del amor** te ayuda a ver cuál de estas cinco formas cotidianas de demostrar cariño te llega más: palabras de afirmación, tiempo de calidad, regalos, actos de servicio y contacto físico. Lo más útil es hacerlo en pareja: eliges lo que más significaría para ti en momentos reales, adivinas lo que ha elegido tu pareja y luego hablan de las diferencias. Aquí tienes una autoevaluación rápida, 44 preguntas de situaciones e ideas para cada lenguaje, o puedes [hacer el test de los lenguajes del amor gratis en línea en pareja](/es/juegos/test-lenguajes-del-amor/).",
+  answer: "Un **test de los lenguajes del amor** te ayuda a ver cuál de estas cinco formas cotidianas de demostrar cariño te llega más: palabras de afirmación, tiempo de calidad, regalos, actos de servicio y contacto físico. Lo más útil es hacerlo en pareja: eliges lo que más significaría para ti en momentos reales, adivinas lo que ha elegido tu pareja y luego hablan los dos de las diferencias. Aquí tienes una autoevaluación rápida, 44 preguntas de situaciones e ideas para cada lenguaje, o puedes [hacer el test de los lenguajes del amor gratis en línea en pareja](/es/juegos/test-lenguajes-del-amor/).",
   sections: [
     {
       heading: "Los cinco lenguajes del amor de un vistazo",
@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "A casi todo el mundo le gustan los cinco. La idea es simplemente que uno o dos llegan con más fuerza a cada persona y que en una pareja no suelen coincidir. Saber cuáles prefiere tu pareja ayuda a que tu cariño le llegue de la forma que mejor lo entiende.",
+          text: "A casi todo el mundo le gustan los cinco. La idea es que a cada persona le llegan con más fuerza uno o dos, y que en una pareja no suelen coincidir. Saber cuáles prefiere tu pareja ayuda a que tu cariño le llegue de la forma que mejor lo entiende.",
         },
       ],
     },
@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Cada carta describe un momento, como un día difícil, un cumpleaños o un domingo tranquilo, con cuatro formas en que tu pareja podría demostrarte cariño.",
-            "Cada uno elige en secreto la respuesta que más significaría para sí en ese momento.",
+            "Cada uno elige en secreto la respuesta que más le llegaría en ese momento.",
             "Luego cada uno adivina la elección del otro.",
             "Después se muestran las dos elecciones. Coincidir es bonito; elegir distinto es lo mejor, porque les da algo nuevo que preguntarse.",
           ],
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
           type: "p",
           text: "Lee estas señales. El lenguaje con el que más te identifiques probablemente sea uno de los tuyos. Mucha gente se reconoce en dos.",
         },
-        { type: "h3", text: "Tu lenguaje puede ser las palabras de afirmación si…" },
+        { type: "h3", text: "Tu lenguaje puede ser el de las palabras de afirmación si…" },
         {
           type: "ul",
           items: [
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
             "Notas cuando nadie menciona tu esfuerzo.",
           ],
         },
-        { type: "h3", text: "Tu lenguaje puede ser el tiempo de calidad si…" },
+        { type: "h3", text: "Tu lenguaje puede ser el del tiempo de calidad si…" },
         {
           type: "ul",
           items: [
@@ -79,7 +79,7 @@ const article: TranslatedArticle = {
             "Los paseos largos y las cenas sin prisa te parecen la mejor forma de amor.",
           ],
         },
-        { type: "h3", text: "Tu lenguaje pueden ser los regalos si…" },
+        { type: "h3", text: "Tu lenguaje puede ser el de los regalos si…" },
         {
           type: "ul",
           items: [
@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
             "Que se olviden de tu cumpleaños o de un aniversario te parece más que un despiste.",
           ],
         },
-        { type: "h3", text: "Tu lenguaje pueden ser los actos de servicio si…" },
+        { type: "h3", text: "Tu lenguaje puede ser el de los actos de servicio si…" },
         {
           type: "ul",
           items: [
@@ -99,7 +99,7 @@ const article: TranslatedArticle = {
             "Te molesta más una ayuda prometida que no llega que la falta de cumplidos.",
           ],
         },
-        { type: "h3", text: "Tu lenguaje puede ser el contacto físico si…" },
+        { type: "h3", text: "Tu lenguaje puede ser el del contacto físico si…" },
         {
           type: "ul",
           items: [
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Son cartas del juego, agrupadas en sus cuatro packs. Lean la pregunta, elijan cada uno la respuesta que más significaría para sí y adivinen la del otro antes de mostrarla.",
+          text: "Son cartas del juego, agrupadas en sus cuatro packs. Lean la pregunta, elijan cada uno la respuesta que más le llegaría y adivinen la del otro antes de mostrarla.",
         },
         { type: "h3", text: "Días normales" },
         { type: "ol", items: [
@@ -223,8 +223,8 @@ const article: TranslatedArticle = {
           items: [
             "Abre el [test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/) y elige **Mismo móvil** o **En línea**.",
             "Elige un pack (o **Mezcla**) y 8 o 12 rondas, y toca **Empezar**.",
-            "En un solo móvil, elige en secreto y pásale el móvil a tu pareja. En línea, toca **Jugar con un amigo** y luego **Crear mesa**, y envíale el enlace de invitación o el código de 6 caracteres. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "Elige tu respuesta, adivina la de tu pareja y vean las dos al mostrarse.",
+            "En un solo móvil, elige en secreto y pásale el móvil a tu pareja. En línea, toca **Jugar con un amigo** y luego **Crear mesa**, y envíale el enlace de invitación o el código de 6 caracteres. Puede unirse desde su móvil o su ordenador, sin crear una cuenta.",
+            "Elige tu respuesta, adivina la de tu pareja y miren las dos cuando se muestren.",
             "Al final, toca **Jugar otra vez** o **Seguir descubriendo** para tener cartas nuevas.",
           ],
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los cinco lenguajes del amor vienen de un libro de 1992 del consejero Gary Chapman, y desde entonces la idea se ha convertido en una forma popular de hablar en pareja de lo que nos hace sentir que nos quieren. La investigación sobre el modelo es dispar: los estudios indican que la mayoría de la gente valora las cinco formas y no encaja limpiamente en un solo tipo, y que coincidir en el «lenguaje» por sí solo no predice una relación feliz. Por eso conviene tomar cualquier test de los lenguajes del amor, también el nuestro, como una herramienta para conversar y no como un test científico. Su verdadero valor es la pregunta que abre: ¿qué gesto te llegaría hoy al corazón?",
+          text: "Los cinco lenguajes del amor vienen de un libro de 1992 del consejero Gary Chapman, y desde entonces la idea se ha convertido en una forma popular de hablar en pareja de lo que nos hace sentir que nos quieren. La investigación sobre el modelo da resultados dispares: los estudios indican que la mayoría de la gente valora las cinco formas y no encaja limpiamente en un solo tipo, y que coincidir en el «lenguaje» por sí solo no predice una relación feliz. Por eso conviene tomar cualquier test de los lenguajes del amor, también el nuestro, como una herramienta para conversar y no como un test científico. Su verdadero valor es la pregunta que abre: ¿qué gesto te llegaría hoy al corazón?",
         },
       ],
     },
@@ -255,15 +255,15 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Hay un test de los lenguajes del amor gratis para parejas?",
-      "Sí. Nuestro [test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/) es gratis, sin descargas ni cuenta. Cada uno elige lo que más significaría para sí y luego adivina la respuesta del otro.",
+      "Sí. Nuestro [test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/) es gratis, sin descargas ni cuenta. Cada uno elige lo que más le llegaría y luego adivina la respuesta del otro.",
     ],
     [
       "¿Podemos hacer el test en línea o a distancia?",
-      "Sí. Elige **En línea**, toca **Jugar con un amigo**, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran a la vez. El pack Echándonos de menos está pensado para cuando están lejos.",
+      "Sí. Elige **En línea**, toca **Jugar con un amigo**, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran a la vez. El pack «Echándonos de menos» está pensado para cuando están lejos.",
     ],
     [
       "¿El test de los lenguajes del amor es científico?",
-      "No. Es una idea popular, no un test psicológico validado, y la investigación sobre ella es dispar. Funciona mejor como una forma amable de empezar a hablar de cómo le gusta a cada uno recibir cariño.",
+      "No. Es una idea popular, no un test psicológico validado, y los estudios sobre ella dan resultados dispares. Funciona mejor como una forma amable de empezar a hablar de cómo le gusta a cada uno recibir cariño.",
     ],
     [
       "¿Y si tenemos lenguajes del amor distintos?",

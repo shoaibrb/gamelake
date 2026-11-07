@@ -260,7 +260,7 @@ const article: TranslatedArticle = {
             [
               "Premiers rendez-vous et premières discussions",
               "**Mieux la connaître** et **Drôles et décalées**",
-              "Légères et simples, elles en apprennent beaucoup, et vite."
+              "Légères et simples, et on en apprend vite beaucoup."
             ],
             [
               "Par message",

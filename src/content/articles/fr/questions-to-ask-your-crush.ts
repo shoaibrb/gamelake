@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "firstdate",
   "title": "Questions à poser à son crush : plus de 80 idées drôles, complices et profondes",
   "seoTitle": "80+ questions à poser à son crush | GameLake",
-  "description": "85 questions à poser à son crush, étape par étape : brise-glaces, choix drôles, questions plus profondes et un brin de flirt. Conseils par message et en vrai.",
+  "description": "85 questions à poser à son crush, étape par étape : brise-glaces, choix drôles, questions profondes et un brin de flirt. Conseils par message et en vrai.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Les meilleures **questions à poser à son crush** commencent légères et ne deviennent plus profondes que lorsque la conversation s'y prête : d'abord des brise-glaces faciles, puis des questions de choix amusantes, puis des questions curieuses sur ce qui compte pour la personne, et un peu de flirt seulement si elle y répond. Voici 85 questions en quatre étapes. Vous pouvez les lire sur cette page ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/questions-premier-rendez-vous/), sur un seul téléphone ou en ligne, où que vous soyez.",
