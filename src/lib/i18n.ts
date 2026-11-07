@@ -37,6 +37,7 @@ export function localePath(locale: Locale, path = ""): string {
 
 export type Dictionary = {
   tagline: string;
+  heroBody: string;
   searchPlaceholder: string;
   searchLabel: string;
   /** Live search dropdown under the header search box. */
@@ -87,7 +88,8 @@ export type Dictionary = {
 };
 
 const en: Dictionary = {
-  tagline: "No downloads. No waiting. Just dive in.",
+  tagline: "Come play by the lake.",
+  heroBody: "Free puzzles, cards, word and board games. Play in your browser, or download your favourites to play offline.",
   searchPlaceholder: "Search games and guides",
   searchLabel: "Search games and guides",
   search: { games: "Games", guides: "Guides", noGames: "No games found", daily: "Daily" },
@@ -119,12 +121,13 @@ const en: Dictionary = {
     close: "Done",
     installed: "Installed",
   },
-  metaTitle: "GameLake: free online games, no downloads",
-  metaDescription: "Play free browser games on GameLake: crossword, sudoku, minesweeper, chess and more. Works on phone and desktop, no download needed.",
+  metaTitle: "GameLake: free online games to play anywhere",
+  metaDescription: "Play free browser games on GameLake: crossword, sudoku, minesweeper, chess and more. Play on phone or desktop, in your browser or offline.",
 };
 
 const es: Dictionary = {
-  tagline: "Sin descargas. Sin esperas. Solo sumérgete.",
+  tagline: "Ven a jugar junto al lago.",
+  heroBody: "Juegos gratis de puzles, cartas, palabras y mesa. Juega en tu navegador o descarga tus favoritos para jugar sin conexión.",
   searchPlaceholder: "Buscar juegos y guías",
   searchLabel: "Buscar juegos y guías",
   search: { games: "Juegos", guides: "Guías", noGames: "No se encontraron juegos", daily: "Diario" },
@@ -156,12 +159,13 @@ const es: Dictionary = {
     close: "Listo",
     installed: "Instalado",
   },
-  metaTitle: "GameLake: juegos online gratis, sin descargas",
-  metaDescription: "Juega gratis en GameLake: crucigramas, sudoku, buscaminas, ajedrez y más. En el móvil y el ordenador, sin descargar nada.",
+  metaTitle: "GameLake: juegos online gratis para jugar donde quieras",
+  metaDescription: "Juega gratis en GameLake: crucigramas, sudoku, buscaminas, ajedrez y más. En el móvil o el ordenador, en el navegador o sin conexión.",
 };
 
 const pt: Dictionary = {
-  tagline: "Sem downloads. Sem espera. É só mergulhar.",
+  tagline: "Venha jogar à beira do lago.",
+  heroBody: "Jogos grátis de quebra-cabeças, cartas, palavras e tabuleiro. Jogue no navegador ou baixe seus favoritos para jogar offline.",
   searchPlaceholder: "Buscar jogos e guias",
   searchLabel: "Buscar jogos e guias",
   search: { games: "Jogos", guides: "Guias", noGames: "Nenhum jogo encontrado", daily: "Diário" },
@@ -193,12 +197,13 @@ const pt: Dictionary = {
     close: "Pronto",
     installed: "Instalado",
   },
-  metaTitle: "GameLake: jogos online grátis, sem download",
-  metaDescription: "Jogue grátis no GameLake: palavras cruzadas, sudoku, campo minado, xadrez e mais. No celular e no computador, sem baixar nada.",
+  metaTitle: "GameLake: jogos online grátis para jogar onde quiser",
+  metaDescription: "Jogue grátis no GameLake: palavras cruzadas, sudoku, campo minado, xadrez e mais. No celular ou no computador, no navegador ou offline.",
 };
 
 const tr: Dictionary = {
-  tagline: "İndirme yok. Bekleme yok. Hemen dal.",
+  tagline: "Gel, gölün kıyısında oyna.",
+  heroBody: "Ücretsiz bulmaca, kart, kelime ve masa oyunları. Tarayıcında oyna ya da favorilerini indirip çevrimdışı oyna.",
   searchPlaceholder: "Oyun ve rehber ara",
   searchLabel: "Oyun ve rehber ara",
   search: { games: "Oyunlar", guides: "Rehberler", noGames: "Oyun bulunamadı", daily: "Günlük" },
@@ -230,12 +235,13 @@ const tr: Dictionary = {
     close: "Tamam",
     installed: "Yüklendi",
   },
-  metaTitle: "GameLake: ücretsiz online oyunlar, indirmeden oyna",
-  metaDescription: "GameLake'te ücretsiz oyna: bulmaca, sudoku, mayın tarlası, satranç ve daha fazlası. Telefonda ve bilgisayarda, indirmeden.",
+  metaTitle: "GameLake: her yerde oynayabileceğin ücretsiz online oyunlar",
+  metaDescription: "GameLake'te ücretsiz oyna: bulmaca, sudoku, mayın tarlası, satranç ve daha fazlası. Telefonda veya bilgisayarda, tarayıcıda ya da çevrimdışı.",
 };
 
 const fr: Dictionary = {
-  tagline: "Pas de téléchargement. Pas d'attente. Plongez.",
+  tagline: "Venez jouer au bord du lac.",
+  heroBody: "Jeux gratuits de puzzles, de cartes, de mots et de plateau. Jouez dans votre navigateur ou téléchargez vos préférés pour jouer hors ligne.",
   searchPlaceholder: "Rechercher jeux et guides",
   searchLabel: "Rechercher jeux et guides",
   search: { games: "Jeux", guides: "Guides", noGames: "Aucun jeu trouvé", daily: "Du jour" },
@@ -267,12 +273,13 @@ const fr: Dictionary = {
     close: "Fermer",
     installed: "Installé",
   },
-  metaTitle: "GameLake : jeux en ligne gratuits, sans téléchargement",
-  metaDescription: "Jouez gratuitement sur GameLake : mots croisés, sudoku, démineur, échecs et plus. Sur mobile et ordinateur, sans rien télécharger.",
+  metaTitle: "GameLake : jeux en ligne gratuits, où que vous soyez",
+  metaDescription: "Jouez gratuitement sur GameLake : mots croisés, sudoku, démineur, échecs et plus. Sur mobile ou ordinateur, dans le navigateur ou hors ligne.",
 };
 
 const de: Dictionary = {
-  tagline: "Kein Download. Kein Warten. Einfach eintauchen.",
+  tagline: "Komm spielen am See.",
+  heroBody: "Kostenlose Rätsel-, Karten-, Wort- und Brettspiele. Spiel im Browser oder lade deine Favoriten herunter und spiel offline.",
   searchPlaceholder: "Spiele und Ratgeber suchen",
   searchLabel: "Spiele und Ratgeber suchen",
   search: { games: "Spiele", guides: "Ratgeber", noGames: "Keine Spiele gefunden", daily: "Täglich" },
@@ -304,8 +311,8 @@ const de: Dictionary = {
     close: "Fertig",
     installed: "Installiert",
   },
-  metaTitle: "GameLake: kostenlose Online-Spiele ohne Download",
-  metaDescription: "Spiele kostenlos auf GameLake: Kreuzworträtsel, Sudoku, Minesweeper, Schach und mehr. Auf Handy und Computer, ohne Download.",
+  metaTitle: "GameLake: kostenlose Online-Spiele für überall",
+  metaDescription: "Spiele kostenlos auf GameLake: Kreuzworträtsel, Sudoku, Minesweeper, Schach und mehr. Auf Handy oder Computer, im Browser oder offline.",
 };
 
 export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de };

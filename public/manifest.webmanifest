@@ -2,7 +2,7 @@
   "id": "/",
   "name": "GameLake",
   "short_name": "GameLake",
-  "description": "Free browser games. No downloads. No waiting. Just dive in.",
+  "description": "Free browser games. Come play by the lake.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

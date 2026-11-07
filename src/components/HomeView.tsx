@@ -45,8 +45,8 @@ export function HomeView({ locale }: { locale: Locale }) {
           }}
         />
         <HomeTop locale={locale} />
-        <section className={s.hero} aria-label={t.dailyBadge}>
-          <div id="daily" className={s.daily}>
+        <section className={s.hero} aria-label={t.tagline}>
+          <div className={s.daily}>
             <svg
               className={s.dailyRings}
               viewBox="0 0 400 300"
@@ -67,9 +67,8 @@ export function HomeView({ locale }: { locale: Locale }) {
               ))}
             </svg>
             <div className={s.dailyText}>
-              <span className={s.badge}>{t.dailyBadge}</span>
-              <h1 className={s.heroTitle}>{t.dailyTitle}</h1>
-              <p className={s.heroBody}>{t.dailyBody}</p>
+              <h1 className={s.heroTitle}>{t.tagline}</h1>
+              <p className={s.heroBody}>{t.heroBody}</p>
             </div>
             <Link href={gameHref(locale, daily)} className={s.playButton}>
               <svg
@@ -88,7 +87,6 @@ export function HomeView({ locale }: { locale: Locale }) {
               </svg>
               {t.dailyCta}
             </Link>
-            <DailyReminder locale={locale} compact />
           </div>
           <Link href={gameHref(locale, featured)} className={s.featured}>
             <div className={s.featuredArt}>
@@ -141,13 +139,16 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <TodayStrip
-          locale={locale}
-          items={dailyItems(locale)}
-          allGames={games.map((g) => g.id)}
-          dailyCategories={dailyCategories}
-          hubHref={dailyHubPath(locale)}
-        />
+        <div id="daily">
+          <TodayStrip
+            locale={locale}
+            items={dailyItems(locale)}
+            allGames={games.map((g) => g.id)}
+            dailyCategories={dailyCategories}
+            hubHref={dailyHubPath(locale)}
+          />
+          <DailyReminder locale={locale} compact />
+        </div>
 
         <section className={s.couplesStrip} aria-labelledby="couples-title">
           <div className={s.couplesHead}>
