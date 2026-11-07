@@ -170,7 +170,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Öffnet [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) und wählt **Ein Handy** oder **Online**.",
-            "Wählt ein Paket (oder **Mix**) und 10 oder 20 Karten und tippt dann auf „Start“.",
+            "Wählt ein Paket (oder **Mix**) und 10 oder 20 Karten und tippt dann auf „Los geht’s“.",
             "Online schickt einer von euch den Einladungslink oder den Code. Die andere Person steigt per Handy oder Computer ein, ganz ohne Konto.",
             "Lest jede Karte laut vor, antwortet in euren eigenen Worten, hakt einmal nach und tippt auf „Nächste Karte“."
           ]

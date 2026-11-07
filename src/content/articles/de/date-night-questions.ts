@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
           "rows": [
             [
               "**0 bis 5**",
-              "Stimmung machen: Handys auf „Nicht stören“, eine Kerze, etwas zu trinken. Dann auf „Start“ tippen.",
+              "Stimmung machen: Handys auf „Nicht stören“, eine Kerze, etwas zu trinken. Dann auf „Los geht’s“ tippen.",
               "Noch keine, erst mal ankommen"
             ],
             [

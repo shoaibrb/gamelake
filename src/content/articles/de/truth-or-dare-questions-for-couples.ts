@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
           "items": [
             "Öffnet [Wahrheit oder Pflicht für Paare](/de/spiele/wahrheit-oder-pflicht-fuer-paare/). Kein Download und kein Konto nötig.",
             "Wählt ein Paket (Wahrheit, Pflicht, Albern oder „Mix“) und 12 oder 20 Karten.",
-            "Mit **Ein Handy** tippt ihr auf „Start“ und reicht das Handy hin und her. Auf Distanz wählt ihr **Online**, erstellt einen Tisch und schickt der anderen Person den Link.",
+            "Mit **Ein Handy** tippt ihr auf „Los geht’s“ und reicht das Handy hin und her. Auf Distanz wählt ihr **Online**, erstellt einen Tisch und schickt der anderen Person den Link.",
             "Lest jede Karte laut vor, antwortet oder macht die Aufgabe zusammen. Mit „Nächste Karte“ könnt ihr jede Karte überspringen.",
             "Zum Schluss tippt ihr auf **Nochmal spielen** oder holt euch mit **Neue Karten** ein anderes Paket."
           ]

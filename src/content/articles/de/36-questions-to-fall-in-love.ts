@@ -188,7 +188,7 @@ const article: TranslatedArticle = {
           "items": [
             "Öffnet [36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/) und wählt, wie ihr spielt: „Ein Handy“, das ihr weiterreicht, oder „Online“ von zwei Geräten aus.",
             "Online erstellt einer von euch einen Tisch und schickt den Einladungslink. Die andere Person tritt mit dem eigenen Handy oder Computer bei, ohne Konto und ohne Download.",
-            "Tippt auf „Start“. Ihr seht beide dieselbe Karte zur selben Zeit, immer in der ursprünglichen Reihenfolge.",
+            "Tippt auf „Los geht’s“. Ihr seht beide dieselbe Karte zur selben Zeit, immer in der ursprünglichen Reihenfolge.",
             "Lest abwechselnd vor, antwortet beide und tippt auf „Nächste Karte“. Hops gibt euch ab und zu einen sanften Anstoß."
           ]
         },

@@ -196,7 +196,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Öffnet [Unsere Geschichte: Erinnerungen](/de/spiele/fragen-zum-jahrestag-fuer-paare/) und wählt ein Paket (oder „Mix“) und die Anzahl der Karten.",
-            "Mit „Ein Handy“ tippt ihr auf „Start“ und lest abwechselnd vor. Feiert ihr auf Distanz, wählt **Online**: Einer von euch erstellt einen Tisch und schickt den Einladungslink.",
+            "Mit „Ein Handy“ tippt ihr auf „Los geht’s“ und lest abwechselnd vor. Feiert ihr auf Distanz, wählt **Online**: Einer von euch erstellt einen Tisch und schickt den Einladungslink.",
             "Die andere Person öffnet den Link auf dem eigenen Handy oder Computer. Kein Download, kein Konto, und ihr seht gleichzeitig dieselbe Karte.",
             "Lest jede Karte laut vor, erzählt eure Seite der Geschichte und tippt auf „Nächste Karte“.",
             "Beendet den Abend mit dem Paket „Der Blick nach vorn“ und schreibt euren Brief."

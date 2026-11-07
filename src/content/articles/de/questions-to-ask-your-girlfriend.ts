@@ -289,7 +289,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Öffne [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/) (oder ein anderes Spiel aus den Gruppen oben) und wähle **Ein Handy** oder **Online**.",
-            "Wähle ein Paket (oder **Mix**) und die Zahl der Runden oder Karten und tippe dann auf „Start“.",
+            "Wähle ein Paket (oder **Mix**) und die Zahl der Runden oder Karten und tippe dann auf „Los geht’s“.",
             "Online tippst du auf **Mit Freunden spielen**, dann auf **Tisch erstellen**, und schickst ihr den Einladungslink oder den 6-stelligen Code. Sie steigt per Handy oder Computer ein, ganz ohne Konto.",
             "In den Kartenspielen zum Reden lest ihr jede Karte laut vor, antwortet, hakt einmal nach und tippt auf „Nächste Karte“. Bei „Wie gut kennst du mich?“ und „Hot Takes für Paare“ antwortet ihr beide heimlich, ratet die Wahl der anderen Person und vergleicht dann."
           ]
