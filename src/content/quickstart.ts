@@ -503,7 +503,7 @@ const QUICK: Record<string, Quick> = {
   },
   cribbage: {
     en: ["Pick 2 cards for the crib, the dealer's extra hand.", "Lay cards in turn up to 31. Making 15 or 31 scores 2.", "Then count your hand. First to 121 wins."],
-    es: ["Elige 2 cartas para la cuna, la mano extra de quien reparte.", "Jugad cartas por turno hasta 31. Hacer 15 o 31 vale 2.", "Luego cuenta tu mano. Gana quien llega antes a 121."],
+    es: ["Elige 2 cartas para la cuna, la mano extra de quien reparte.", "Jueguen cartas por turno hasta 31. Hacer 15 o 31 vale 2.", "Luego cuenta tu mano. Gana quien llega antes a 121."],
     pt: ["Escolha 2 cartas para o crib, a mão extra de quem dá.", "Joguem cartas na vez até 31. Fazer 15 ou 31 vale 2.", "Depois conte sua mão. Ganha quem chegar a 121 primeiro."],
     tr: ["Krib için 2 kart seç: dağıtanın fazladan eli.", "Sırayla 31'e kadar kart aç. 15 ya da 31 yapmak 2 puan.", "Sonra elini say. 121'e ilk ulaşan kazanır."],
     fr: ["Choisissez 2 cartes pour le crib, la main en plus du donneur.", "Posez vos cartes tour à tour jusqu'à 31. Faire 15 ou 31 rapporte 2.", "Comptez ensuite votre main. Le premier à 121 gagne."],

@@ -61,7 +61,7 @@ export const g2048Strings: Record<Locale, G2048Strings> = {
   es: {
     race: {
       intro: "Las mismas fichas para los dos. ¡Gana la mejor puntuación en 3 minutos!",
-      help: "Los dos recibís las mismas fichas con los mismos movimientos. Gana la mejor puntuación cuando se acaba el tiempo. En la carrera no se puede deshacer.",
+      help: "Los dos reciben las mismas fichas con los mismos movimientos. Gana la mejor puntuación cuando se acaba el tiempo. En la carrera no se puede deshacer.",
     },
     help: "Desliza (o usa las flechas) para mover todas las fichas. Dos fichas iguales que se tocan se unen en una. ¡Llega a 2048!",
     best: "Récord",

@@ -4,15 +4,15 @@ const article: TranslatedArticle = {
   source: "long-distance-relationship-games",
   slug: "jogos-para-casais-a-distancia",
   game: "longdistance",
-  title: "Jogos para casais a distância: 18 jogos online grátis para jogar juntos",
-  seoTitle: "Jogos para casais a distância online | GameLake",
-  description: "18 jogos grátis para casais a distância: perguntas e clássicos com um só link, um roteiro de noite de jogos por vídeo e jogos para brincar por mensagem.",
+  title: "Jogos para casais à distância: 18 jogos online grátis para jogar juntos",
+  seoTitle: "Jogos online para casais à distância: 18 grátis | GameLake",
+  description: "18 jogos grátis para casais à distância: perguntas e clássicos com um só link, um roteiro de noite de jogos por vídeo e jogos para brincar por mensagem.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Os melhores **jogos para casais a distância** são os que vocês jogam ao mesmo tempo, de dois lugares diferentes, com um só link e sem baixar nada. Comece por [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis feito para casais que estão longe, e some uma rodada rápida de Isto ou Aquilo e um clássico como 4 em Linha. Abaixo estão 18 jogos grátis, como montar tudo durante uma chamada e alguns jogos para brincar por mensagem.",
+  answer: "Os melhores **jogos para casais à distância** são os que vocês jogam ao mesmo tempo, de dois lugares diferentes, com um só link e sem baixar nada. Comece por [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis feito para casais que estão longe, e some uma rodada rápida de Isto ou Aquilo e um clássico como 4 em Linha. Abaixo estão 18 jogos grátis, como montar tudo durante uma chamada e alguns jogos para brincar por mensagem.",
   sections: [
     {
-      "heading": "Os 18 melhores jogos para casais a distância",
+      "heading": "Os 18 melhores jogos para casais à distância",
       "blocks": [
         {
           "type": "p",
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             "**[36 perguntas para se apaixonar](/pt/jogos/36-perguntas-para-se-apaixonar/)**: o conhecido conjunto de perguntas que ficam mais pessoais aos poucos. O melhor para uma chamada longa e sem pressa.",
             "**[Teste das linguagens do amor](/pt/jogos/teste-linguagens-do-amor/)**: escolha o que faz você se sentir amado ou amada e adivinhe a escolha do seu par. O pacote Com saudade foi escrito para os períodos de distância.",
             "**[Quem é mais provável](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/)**: contem até três e apontem para a câmera. Rápido, bobo e perfeito para uma chamada curta.",
-            "**[Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/)**: diga se concorda ou discorda de pequenas opiniões sobre comida, amor e hábitos, e depois adivinhe o que o seu par respondeu.",
+            "**[Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/)**: diga se concorda ou discorda de opiniões brincalhonas sobre comida, amor e hábitos, e depois adivinhe o que o seu par respondeu.",
             "**[Verdade ou desafio para casais](/pt/jogos/verdade-ou-desafio-para-casais/)**: verdades leves e desafios divertidos, com um pacote Bobeira para quando os dois precisarem rir."
           ]
         },
@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
             "**[Batalha Naval](/pt/jogos/batalha-naval/)**: escondam suas frotas e anunciem os tiros. Fica ainda melhor quando dá para ver o rosto um do outro.",
             "**[Mini Golf](/pt/jogos/mini-golf/)**: joguem o mesmo percurso lado a lado, comparem os resultados e comemorem, ou reclamem, a cada tacada.",
             "**[Ping Pong](/pt/jogos/jogo-de-ping-pong/)**: o único em tempo real desta lista, com trocas de bola rápidas jogadas ao vivo de dois lugares diferentes.",
-            "**[Mancala](/pt/jogos/mancala/)**: um antigo jogo de contar que se aprende em um minuto e continua surpreendentemente tático.",
+            "**[Mancala](/pt/jogos/mancala/)**: um jogo milenar de contar sementes que se aprende em um minuto e continua surpreendentemente tático.",
             "**[Gamão](/pt/jogos/gamao/)**: dados, sorte e um pouco de estratégia, ideal para uma noite mais longa.",
             "**[Cribbage](/pt/jogos/cribbage/)**: um clássico de cartas para dois, para casais que gostam de contar pontos juntos.",
             "**[Xadrez](/pt/jogos/xadrez/)**: para uma noite tranquila e pensativa. Comentem as jogadas ou mantenham a cara séria."
@@ -64,7 +64,7 @@ const article: TranslatedArticle = {
           "items": [
             "Iniciem uma chamada de vídeo ou de voz no aplicativo que vocês costumam usar, para se ouvirem enquanto jogam.",
             "Abra o jogo no GameLake e escolha **Online**, depois **Jogar com um amigo** e **Criar mesa**.",
-            "Mande para o seu par o link do convite ou leia o código de 6 caracteres. Ele abre no próprio celular ou computador: sem download e sem conta.",
+            "Mande para o seu par o link do convite ou leia o código de 6 caracteres. Seu par abre no próprio celular ou computador, sem download e sem conta.",
             "Escolham um pacote (ou **Mistura**) e toquem em **Começar**. Nos jogos de conversa, revezem para ler cada carta em voz alta e toquem em **Próxima carta** quando os dois estiverem prontos. Nos jogos de adivinhar, cada um escolhe a sua resposta em segredo antes da revelação.",
             "Quando a rodada terminar, toquem em **Jogar de novo**, ou em **Cartas novas** nos jogos de conversa, para um conjunto novo."
           ]
@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
             [
               "Últimos 10 min",
               "**Perguntas para namoro à distância**, Nosso futuro",
-              "Terminem com planos que os dois esperem com carinho."
+              "Terminem com planos para os dois sonharem juntos."
             ]
           ],
           "caption": "Pouco tempo? Escolham só uma linha. Vivem em fusos horários diferentes? Deixem os jogos mais longos para o fim de semana."
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sem tempo para uma chamada? Estas propostas dos nossos jogos funcionam igualmente bem num chat. Mande uma, espere a resposta e depois conte a sua."
+          "text": "Sem tempo para uma chamada? Estas propostas dos nossos jogos funcionam muito bem por mensagem. Mande uma, espere a resposta e depois conte a sua."
         },
         {
           "type": "h3",
@@ -190,13 +190,13 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Dois favoritos de quem namora à distância para o chat"
+          "text": "Dois clássicos dos casais à distância para mandar por mensagem"
         },
         {
           "type": "ul",
           "items": [
             "Duas verdades e uma mentira sobre a sua semana. Eu adivinho a mentira.",
-            "Quais são três itens da nossa lista de desejos em comum? Vamos adicionar mais uma agora."
+            "Quais são três itens da nossa lista de desejos em comum? Vamos adicionar mais um agora."
           ]
         },
         {
@@ -208,11 +208,11 @@ const article: TranslatedArticle = {
   ],
   faq: [
     [
-      "Quais são os melhores jogos online para casais a distância?",
+      "Quais são os melhores jogos online para casais à distância?",
       "Os que abrem de dois lugares com um só link e fazem vocês conversarem. Nossas primeiras indicações são Perguntas para namoro à distância, Isto ou Aquilo e O quanto você me conhece?, além de clássicos com mesas online, como 4 em Linha, Batalha Naval e Mini Golf."
     ],
     [
-      "Como jogar online junto, de dois lugares diferentes?",
+      "Como jogar online juntos, cada um em um lugar?",
       "Abra o jogo, escolha **Online**, toque em **Jogar com um amigo** e em **Criar mesa**, e mande para o seu par o link ou o código de 6 caracteres. Iniciem uma chamada ao mesmo tempo para conversar enquanto jogam."
     ],
     [

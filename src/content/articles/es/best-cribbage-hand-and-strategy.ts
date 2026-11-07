@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
     {
       heading: "Jugar según el marcador",
       blocks: [
-        { type: "p", text: "Al final, el marcador decide cómo jugar. Un jugador suma de media unos 26 puntos cada dos manos (jugada, mano y cuna), así que mira a qué distancia de 121 estáis tú y tu rival:" },
+        { type: "p", text: "Al final, el marcador decide cómo jugar. Un jugador suma de media unos 26 puntos cada dos manos (jugada, mano y cuna), así que mira a qué distancia de 121 están tú y tu rival:" },
         {
           type: "ul",
           items: [

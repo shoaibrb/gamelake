@@ -61,7 +61,7 @@ export const ITEMS: Item[] = [
     p: "ll_daily",
     t: {
       en: ["When you walk in the door, you hope for...", "Their full attention", "A kiss and a squeeze", "A job already done", "A small treat waiting for me"],
-      es: ["Al llegar a casa, te gustaría encontrar...", "Toda su atención", "Un beso y un achuchón", "Una tarea ya hecha", "Un detallito esperándome"],
+      es: ["Al llegar a casa, te gustaría encontrar…", "Toda su atención", "Un beso y un achuchón", "Una tarea ya hecha", "Un detallito esperándome"],
       pt: ["Quando você chega em casa, adoraria…", "Atenção total por um tempo", "Um beijo e um abraço", "Algo já resolvido", "Um mimo me esperando"],
       tr: ["Eve girince umduğun şey...", "Tüm ilgisini bana vermesi", "Öpücük ve sıkı sarılma", "Hallolmuş bir iş", "Beni bekleyen küçük sürpriz"],
       fr: ["En rentrant, tu espères…", "Toute son attention un moment", "Un bisou et une étreinte", "Un truc déjà réglé", "Une petite surprise"],
@@ -94,7 +94,7 @@ export const ITEMS: Item[] = [
     p: "ll_daily",
     t: {
       en: ["Out of the blue, you'd love...", "A \"love you\" voice note", "\"Free tonight? Let's go out\"", "A tiny gift for no reason", "A surprise hug from behind"],
-      es: ["Sin venir a cuento, te encantaría...", "Un audio con un «te quiero»", "«¿Salimos esta noche?»", "Un regalito sin motivo", "Un abrazo sorpresa por detrás"],
+      es: ["Sin venir a cuento, te encantaría…", "Un audio con un «te quiero»", "«¿Salimos esta noche?»", "Un regalito sin motivo", "Un abrazo sorpresa por detrás"],
       pt: ["Do nada, você adoraria…", "Um áudio dizendo \"te amo\"", "\"Livre hoje? Vamos sair?\"", "Um presentinho sem motivo", "Abraço surpresa por trás"],
       tr: ["Durup dururken en çok hoşuna giden...", "\"Seni seviyorum\" sesli mesajı", "\"Akşam boş musun? Çıkalım\"", "Sebepsiz küçük hediye", "Arkadan sürpriz sarılma"],
       fr: ["Sans prévenir, tu adorerais…", "Un vocal « je t'aime »", "« Libre ce soir ? On sort ? »", "Un petit cadeau sans raison", "Un câlin surprise"],
@@ -204,7 +204,7 @@ export const ITEMS: Item[] = [
     p: "ll_hard",
     t: {
       en: ["You had a rough day at work. You'd want...", "A small treat to cheer me up", "A cuddle on the couch", "To hear \"that sounds so hard\"", "A long evening to unwind"],
-      es: ["Has tenido un mal día en el trabajo. Querrías...", "Un detalle para animarme", "Un abrazo en el sofá", "Oír «qué día tan duro»", "Una noche para desconectar"],
+      es: ["Has tenido un mal día en el trabajo. Querrías…", "Un detalle para animarme", "Un abrazo en el sofá", "Oír «qué día tan duro»", "Una noche para desconectar"],
       pt: ["Você teve um dia difícil no trabalho. Você quer…", "Um mimo para me animar", "Um chamego no sofá", "Ouvir \"nossa, que difícil\"", "Uma noite longa para relaxar"],
       tr: ["İşte zor bir gün geçirdin. İstediğin şey...", "Neşelendiren küçük ikram", "Kanepede sarılmak", "\"Çok zor olmuş\" demesi", "Rahatlayacağım uzun bir akşam"],
       fr: ["Grosse journée au travail. Tu voudrais…", "Une gâterie pour me remonter", "Un câlin sur le canapé", "Entendre « ça a dû être dur »", "Une soirée pour décompresser"],
@@ -237,7 +237,7 @@ export const ITEMS: Item[] = [
     p: "ll_hard",
     t: {
       en: ["You can't sleep from worry. You'd like...", "Soothing words in the dark", "An arm around me", "A warm drink brought to me", "Cosy warm socks"],
-      es: ["Las preocupaciones no te dejan dormir. Te gustaría...", "Palabras tranquilas a oscuras", "Un brazo rodeándome", "Que me traiga algo caliente", "Unos calcetines calentitos"],
+      es: ["Las preocupaciones no te dejan dormir. Te gustaría…", "Palabras tranquilas a oscuras", "Un brazo rodeándome", "Que me traiga algo caliente", "Unos calcetines calentitos"],
       pt: ["A preocupação tira seu sono. O que ajudaria?", "Palavras calmas no escuro", "Um braço ao meu redor", "Uma bebida quente pra mim", "Meias quentinhas"],
       tr: ["Endişeden uyuyamıyorsun. İstediğin...", "Karanlıkta yatıştıran sözler", "Omzuma atılan bir kol", "Bana getirilen sıcak içecek", "Sıcacık çoraplar"],
       fr: ["Les soucis t'empêchent de dormir. Tu aimerais…", "Des mots doux dans le noir", "Un bras autour de moi", "Une boisson chaude apportée", "Des chaussettes bien chaudes"],
@@ -303,7 +303,7 @@ export const ITEMS: Item[] = [
     p: "ll_hard",
     t: {
       en: ["You're low on energy. You'd love...", "A warm blanket cuddle", "Encouraging words", "Their company, doing nothing", "Them running my errands"],
-      es: ["Estás sin energía. Te encantaría...", "Abrazos bajo la manta", "Palabras de ánimo", "Su compañía sin hacer nada", "Que me haga los recados"],
+      es: ["Estás sin energía. Te encantaría…", "Abrazos bajo la manta", "Palabras de ánimo", "Su compañía sin hacer nada", "Que me haga los recados"],
       pt: ["Você está sem energia. O que ajudaria?", "Chamego debaixo da coberta", "Palavras de incentivo", "Companhia, sem fazer nada", "Resolver meus recados"],
       tr: ["Enerjin düşük. En çok istediğin...", "Battaniye altında sarılmak", "Cesaret veren sözler", "Hiçbir şey yapmadan yanımda olması", "İşlerimi onun halletmesi"],
       fr: ["Tu manques d'énergie. Tu adorerais…", "Un câlin sous la couverture", "Des mots d'encouragement", "Sa compagnie, sans rien faire", "Qu'on fasse mes courses"],
@@ -325,7 +325,7 @@ export const ITEMS: Item[] = [
     p: "ll_hard",
     t: {
       en: ["You're sick on the couch. Best care is...", "Sweet messages checking in", "Them taking over everything", "A surprise to cheer me up", "A film watched beside me"],
-      es: ["Pasas el día malo en el sofá. El mejor cuidado es...", "Mensajes dulces de ánimo", "Que se encargue de todo", "Una sorpresa que anime", "Ver una peli a mi lado"],
+      es: ["Pasas el día malo en el sofá. El mejor cuidado es…", "Mensajes dulces de ánimo", "Que se encargue de todo", "Una sorpresa que anime", "Ver una peli a mi lado"],
       pt: ["Você está doente no sofá. O melhor cuidado é…", "Mensagens fofas de carinho", "Cuidar de tudo por mim", "Uma surpresa para animar", "Assistir a um filme comigo"],
       tr: ["Kanepede hastasın. En iyi bakım...", "Halimi soran tatlı mesajlar", "Her şeyi üstlenmesi", "Neşelendiren sürpriz", "Yanımda film izlemesi"],
       fr: ["Tu es malade sur le canapé. Le meilleur soin :", "Des petits messages doux", "Qu'on s'occupe de tout", "Une surprise réconfortante", "Un film regardé à mes côtés"],
@@ -336,7 +336,7 @@ export const ITEMS: Item[] = [
     p: "ll_party",
     t: {
       en: ["It's your birthday. The best gift is...", "A gift picked with real care", "A day planned just for us", "Waking up to a big hug", "Everything organised for me"],
-      es: ["Es tu cumpleaños. El mejor regalo es...", "Un regalo pensado de verdad", "Un día planeado para los dos", "Despertar con un gran abrazo", "Todo organizado para mí"],
+      es: ["Es tu cumpleaños. El mejor regalo es…", "Un regalo pensado de verdad", "Un día planeado para los dos", "Despertar con un gran abrazo", "Todo organizado para mí"],
       pt: ["É seu aniversário. O melhor presente é…", "Um presente bem pensado", "Um dia planejado para nós", "Acordar com um abraço enorme", "Tudo organizado para mim"],
       tr: ["Doğum günün. En güzel hediye...", "Özenle seçilmiş bir hediye", "İkimize planlanmış bir gün", "Kocaman sarılmayla uyanmak", "Her şeyin ayarlanmış olması"],
       fr: ["C'est ton anniversaire. Le plus beau cadeau :", "Un cadeau vraiment bien pensé", "Un jour rien que pour nous", "Un gros câlin au réveil", "Tout organisé pour moi"],
@@ -369,7 +369,7 @@ export const ITEMS: Item[] = [
     p: "ll_party",
     t: {
       en: ["On your birthday morning, you'd love...", "A day off together", "A wrapped surprise", "A hug that lasts a while", "A card with real words inside"],
-      es: ["La mañana de tu cumple, te encantaría...", "Un día libre juntos", "Una sorpresa envuelta", "Un abrazo que dure un rato", "Una tarjeta con palabras"],
+      es: ["La mañana de tu cumple, te encantaría…", "Un día libre juntos", "Una sorpresa envuelta", "Un abrazo que dure un rato", "Una tarjeta con palabras"],
       pt: ["Na manhã do seu aniversário, você adoraria…", "Um dia de folga juntos", "Uma surpresa embrulhada", "Um abraço bem demorado", "Um cartão carinhoso"],
       tr: ["Doğum günü sabahı en çok istediğin...", "Birlikte izinli bir gün", "Paketlenmiş bir sürpriz", "Uzun süren bir sarılma", "Sözlerle dolu bir kart"],
       fr: ["Le matin de ton anniversaire, tu adorerais…", "Un jour de congé à deux", "Une surprise emballée", "Un câlin qui dure", "Une carte avec de vrais mots"],
@@ -391,7 +391,7 @@ export const ITEMS: Item[] = [
     p: "ll_party",
     t: {
       en: ["A promotion or big milestone! You'd want...", "A big, happy hug", "A weekend away to celebrate", "A keepsake to remember it", "A celebration they arranged"],
-      es: ["¡Un ascenso o gran logro! Querrías...", "Un abrazo grande y feliz", "Un finde fuera para celebrar", "Un recuerdo para guardarlo", "Una celebración organizada"],
+      es: ["¡Un ascenso o gran logro! Querrías…", "Un abrazo grande y feliz", "Un finde fuera para celebrar", "Un recuerdo para guardarlo", "Una celebración organizada"],
       pt: ["Uma promoção ou grande conquista! O que você gostaria?", "Um abraço grande e feliz", "Fim de semana para comemorar", "Uma lembrança para guardar", "Uma comemoração organizada"],
       tr: ["Terfi ya da büyük bir dönüm noktası! İstediğin...", "Kocaman, mutlu sarılma", "Hafta sonu kutlama kaçamağı", "O günü hatırlatan bir hatıra", "Onun hazırladığı kutlama"],
       fr: ["Une promotion ou une grande étape ! Tu voudrais…", "Un gros câlin joyeux", "Un week-end pour fêter ça", "Un souvenir de ce moment", "Une fête organisée pour moi"],
@@ -435,7 +435,7 @@ export const ITEMS: Item[] = [
     p: "ll_party",
     t: {
       en: ["Your favourite holiday is here. You'd cherish...", "A gift with a story", "Our own little traditions", "A card with a sweet note", "Them handling the hosting"],
-      es: ["Llega tu fiesta favorita del año. Te encantaría...", "Un regalo con historia", "Nuestras pequeñas tradiciones", "Una tarjeta con nota dulce", "Que se ocupe de los invitados"],
+      es: ["Llega tu fiesta favorita del año. Te encantaría…", "Un regalo con historia", "Nuestras pequeñas tradiciones", "Una tarjeta con nota dulce", "Que se ocupe de los invitados"],
       pt: ["Chegou seu feriado favorito. O que você valorizaria?", "Um presente com história", "Nossas pequenas tradições", "Um cartão com bilhete fofo", "Cuidar de receber todo mundo"],
       tr: ["En sevdiğin bayram geldi. En çok neye sevinirsin?", "Hikâyesi olan hediye", "Bize ait küçük gelenekler", "Tatlı notlu kart", "Misafirleri onun ağırlaması"],
       fr: ["Ta fête préférée arrive. Tu chérirais…", "Un cadeau qui a une histoire", "Nos petites traditions", "Une carte avec un mot doux", "Qu'on gère la réception"],
@@ -479,7 +479,7 @@ export const ITEMS: Item[] = [
     p: "ll_party",
     t: {
       en: ["A fun surprise for you could be...", "Being swept into a dance", "A voice note from them", "A secret date they planned", "A tiny wrapped present"],
-      es: ["Una sorpresa divertida para ti sería...", "Que me saquen a bailar", "Un audio suyo", "Una cita secreta planeada", "Un regalito envuelto"],
+      es: ["Una sorpresa divertida para ti sería…", "Que me saquen a bailar", "Un audio suyo", "Una cita secreta planeada", "Un regalito envuelto"],
       pt: ["Uma surpresa divertida para você seria…", "Um convite para dançar", "Um áudio carinhoso", "Um encontro secreto planejado", "Um presentinho embrulhado"],
       tr: ["Seni eğlendirecek bir sürpriz şu olabilir...", "Bir anda dansa kaldırılmak", "Ondan bir sesli mesaj", "Planladığı gizli buluşma", "Küçük, paketli hediye"],
       fr: ["Une surprise sympa pour toi, ce serait…", "Être entraîné dans une danse", "Un vocal de sa part", "Un rendez-vous secret", "Un tout petit cadeau emballé"],
@@ -513,7 +513,7 @@ export const ITEMS: Item[] = [
     t: {
       en: ["A long day apart. What do you want from them?", "A surprise delivery", "A good-night message", "To be held when we meet", "Booking something for us"],
       es: ["Un día largo sin verse. ¿Qué te gustaría?", "Una entrega sorpresa", "Un mensaje de buenas noches", "Un abrazo al vernos", "Reservar algo para nosotros"],
-      pt: ["Um dia longo longe. O que você gostaria?", "Uma entrega-surpresa", "Uma mensagem de boa noite", "Um abraço quando nos virmos", "Reservar algo para nós"],
+      pt: ["Um dia inteiro longe. O que você gostaria?", "Uma entrega-surpresa", "Uma mensagem de boa noite", "Um abraço quando nos virmos", "Reservar algo para nós"],
       tr: ["Uzun bir gün ayrısınız. Ondan ne istersin?", "Sürpriz bir teslimat", "İyi geceler mesajı", "Buluşunca sarılmak", "Bizim için bir şey ayarlamak"],
       fr: ["Une longue journée loin l'un de l'autre. Qu'aimerais-tu ?", "Une livraison surprise", "Un message de bonne nuit", "Un câlin quand on se retrouve", "Réserver un truc pour nous"],
       de: ["Ein langer Tag getrennt. Was wünschst du dir?", "Eine Überraschungslieferung", "Eine Gute-Nacht-Nachricht", "Beim Treffen gehalten werden", "Etwas für uns buchen"],
@@ -534,7 +534,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["They're away. You'd love to get...", "A long, loving message", "A nightly call, scheduled", "A package with something kind", "A hug the moment they're back"],
-      es: ["Tu pareja está fuera. Te encantaría recibir...", "Un mensaje largo y cariñoso", "Una llamada fija cada noche", "Un paquete con algo pensado", "Un abrazo al volver"],
+      es: ["Tu pareja está fuera. Te encantaría recibir…", "Un mensaje largo y cariñoso", "Una llamada fija cada noche", "Un paquete con algo pensado", "Un abrazo al volver"],
       pt: ["Seu par viajou. Você adoraria receber…", "Uma mensagem longa de amor", "Uma ligação noturna marcada", "Um pacote com algo pensado", "Um abraço assim que voltar"],
       tr: ["Partnerin uzakta. Ne almak isterdin?", "Uzun, sevgi dolu mesaj", "Her gece ayarlı bir konuşma", "Özenle hazırlanmış bir paket", "Döner dönmez sarılmak"],
       fr: ["L'autre est en voyage. Tu adorerais recevoir…", "Un long message d'amour", "Un appel prévu chaque soir", "Un colis avec une attention", "Un câlin dès le retour"],
@@ -589,7 +589,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["A long-distance anniversary. You'd love...", "A heartfelt letter", "A big hug planned soon", "A gift that lands on the day", "A dressed-up video date"],
-      es: ["Un aniversario a distancia. Te encantaría...", "Una carta sincera", "Un abrazo grande pronto", "Un regalo que llegue ese día", "Una videocita bien arreglados"],
+      es: ["Un aniversario a distancia. Te encantaría…", "Una carta sincera", "Un abrazo grande pronto", "Un regalo que llegue ese día", "Una videocita bien arreglados"],
       pt: ["Um aniversário à distância. Você adoraria…", "Uma carta sincera", "Abraço enorme planejado", "Um presente que chega no dia", "Encontro por vídeo, arrumados"],
       tr: ["Uzakta geçen bir yıl dönümü. En çok isterdin...", "İçten bir mektup", "Yakında kocaman sarılma", "O gün gelen bir hediye", "Süslenip görüntülü buluşma"],
       fr: ["Un anniversaire de couple à distance. Tu adorerais…", "Une lettre sincère", "Un gros câlin bientôt prévu", "Un cadeau livré le jour J", "Un rendez-vous vidéo chic"],
@@ -600,7 +600,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["Counting down to a reunion, you'd treasure...", "A plan for our time together", "A daily countdown note", "Trip details sorted for me", "A treat for the wait"],
-      es: ["Mientras cuentan los días para verse, te encantaría...", "Un plan para estar juntos", "Una nota diaria de cuenta atrás", "Detalles del viaje resueltos", "Un detalle para la espera"],
+      es: ["Mientras cuentan los días para verse, te encantaría…", "Un plan para estar juntos", "Una nota diaria de cuenta atrás", "Detalles del viaje resueltos", "Un detalle para la espera"],
       pt: ["Contando os dias para o reencontro, você valorizaria…", "Um plano para o tempo juntos", "Um bilhete por dia até lá", "Detalhes da viagem resolvidos", "Um mimo para a espera"],
       tr: ["Kavuşmaya geri sayarken değer vereceğin...", "Birlikte geçecek günlere plan", "Her gün geri sayım notu", "Yol işlerini halletmesi", "Beklerken küçük sürpriz"],
       fr: ["En comptant les jours avant les retrouvailles, tu chérirais…", "Un plan pour être ensemble", "Un petit mot de décompte", "Les détails du voyage réglés", "Une attention pour patienter"],

@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "perguntas-para-fazer-para-o-crush",
   "game": "firstdate",
   "title": "Perguntas para fazer para o crush: mais de 80 ideias divertidas, de flerte e profundas",
-  "seoTitle": "Perguntas para fazer para o crush: 80+ | GameLake",
+  "seoTitle": "80+ perguntas para fazer para o crush | GameLake",
   "description": "85 perguntas para fazer para o crush por etapas: quebra-gelo, Isto ou Aquilo, mais profundas e um toque de flerte. Com dicas por mensagem e ao vivo.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Comece por cima e só desça de etapa quando a conversa estiver fluindo e os dois estiverem curtindo. Faça uma pergunta, escute com atenção e responda você também, para parecer uma conversa e não um interrogatório. Ninguém precisa responder nada: \"prefiro pular\" é sempre uma ótima resposta. São as mesmas cartas que você encontra nos jogos."
+          "text": "Comece pela primeira etapa e só avance quando a conversa estiver fluindo e os dois estiverem curtindo. Faça uma pergunta, escute com atenção e responda você também, para parecer uma conversa e não um interrogatório. Ninguém precisa responder nada: \"prefiro pular\" é sempre uma ótima resposta. São as mesmas cartas que você encontra nos jogos."
         },
         {
           "type": "h3",
@@ -36,7 +36,7 @@ const article: TranslatedArticle = {
             "Café, chá ou outra coisa para começar a manhã?",
             "Qual pequeno detalhe sempre melhora o seu dia?",
             "Qual foi a última série que você não conseguiu parar de assistir?",
-            "Você é de acordar cedo ou de virar a noite? Vale a verdade.",
+            "Você é de acordar cedo ou de virar a noite? Sem mentir!",
             "O que você adorava fazer nos fins de semana quando era criança?",
             "Qual é a sua comida de conforto de sempre?",
             "Qual música não sai da sua cabeça ultimamente?",
@@ -147,7 +147,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Leves, divertidas e fáceis de deixar passar. Use só quando seu crush estiver claramente curtindo o papo e entrando no clima, e largue com naturalidade se ele ou ela parecer em dúvida ou mudar de assunto. De [Perguntas de flerte para casais](/pt/jogos/perguntas-de-flerte-para-casais/)."
+          "text": "Leves, divertidas e fáceis de deixar passar. Use só quando seu crush estiver claramente curtindo o papo e entrando no clima, e deixe pra lá com naturalidade se a pessoa parecer em dúvida ou mudar de assunto. De [Perguntas de flerte para casais](/pt/jogos/perguntas-de-flerte-para-casais/)."
         },
         {
           "type": "ol",
@@ -181,10 +181,10 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Mande uma pergunta por vez e deixe a pessoa responder no tempo dela. Demorar algumas horas para responder é totalmente normal.",
-            "Fique nos quebra-gelos e nas perguntas de escolher entre duas opções: são rápidas de responder no celular e divertidas de responder.",
+            "Fique nos quebra-gelos e nas perguntas de escolher entre duas opções: são rápidas de responder pelo celular e rendem boas risadas.",
             "Responda também à sua própria pergunta, para parecer um papo e não um teste.",
             "O tom é difícil de ler por escrito, então use um emoji ou uma piada para manter as perguntas de flerte leves.",
-            "Se as respostas ficarem curtas ou a pessoa sumir, diminua o ritmo. Duas ou três perguntas seguidas sem resposta já é demais."
+            "Se as respostas ficarem curtas ou a pessoa sumir, diminua o ritmo. Mandar duas ou três perguntas seguidas sem resposta já é demais."
           ]
         },
         {
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "O consentimento vale para os dois lados. Se uma pergunta recebe uma piada ou uma resposta bem curta em vez de uma resposta de verdade, entenda o recado com carinho e siga em frente."
+          "text": "O consentimento vale para os dois lados. Se a pessoa responde com uma piada ou com poucas palavras em vez de responder de verdade, entenda o recado com carinho e mude de assunto."
         }
       ]
     },
@@ -218,7 +218,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Detalhes sobre ex-namorados ou relacionamentos passados.",
-            "O que ela sente por você. Se quiser saber, convide para um café e fale pessoalmente, com carinho e sem pressão.",
+            "O que a pessoa sente por você. Se quiser saber, convide para um café e fale pessoalmente, com carinho e sem pressão.",
             "Assuntos pesados como dinheiro, saúde, problemas de família, religião ou política, a menos que a pessoa puxe o assunto.",
             "Casamento, filhos ou para onde isso está indo.",
             "Qualquer coisa sobre o corpo ou a vida íntima, além de um elogio gentil.",
@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Qual etapa para cada momento",
+      "heading": "Qual etapa usar em cada momento",
       "blocks": [
         {
           "type": "table",
@@ -260,7 +260,7 @@ const article: TranslatedArticle = {
               "Perguntas de flerte para casais"
             ]
           ],
-          "caption": "Só desça de etapa quando for natural. Não tem pressa."
+          "caption": "Só avance de etapa quando for natural. Sem pressa."
         }
       ]
     },
@@ -306,7 +306,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar um jogo de perguntas online, e é grátis?",
-      "Dá. Perguntas para o primeiro encontro traz quebra-gelos, perguntas mais profundas e mais, e você joga em um só celular ou online enviando um link de convite. É grátis, sem download e sem conta."
+      "Dá. Perguntas para o primeiro encontro traz quebra-gelos, perguntas mais profundas e muito mais, e você joga em um só celular ou online enviando um link de convite. É grátis, sem download e sem conta."
     ]
   ],
   "related": [

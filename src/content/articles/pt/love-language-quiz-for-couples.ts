@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Quase todo mundo gosta das cinco. A ideia é só que uma ou duas costumam tocar mais forte em cada pessoa, e que os casais muitas vezes diferem. Saber as preferidas do seu par ajuda o seu carinho a chegar do jeito que ele entende melhor.",
+          text: "Quase todo mundo gosta das cinco. A ideia é só que uma ou duas costumam tocar mais forte em cada pessoa, e que os casais muitas vezes diferem. Saber as preferidas do seu par ajuda o seu carinho a chegar do jeito certo.",
         },
       ],
     },
@@ -57,16 +57,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Leia os sinais abaixo. A linguagem em que você mais concordar com a cabeça provavelmente é uma das suas. Muita gente se reconhece em duas.",
+          text: "Leia os sinais abaixo. A linguagem em que você mais se reconhecer provavelmente é uma das suas. Muita gente se identifica com duas.",
         },
         { type: "h3", text: "Sua linguagem pode ser palavras de afirmação se…" },
         {
           type: "ul",
           items: [
-            "Você guarda mensagens carinhosas e relê.",
+            "Você guarda mensagens carinhosas e relê de vez em quando.",
             "Um \"tenho orgulho de você\" sincero muda o seu dia inteiro.",
-            "Palavras duras ficam com você mais tempo do que gostaria.",
-            "Você percebe quando o seu esforço passa em branco.",
+            "Palavras duras ficam na sua cabeça por mais tempo do que você gostaria.",
+            "Você percebe quando o seu esforço passa despercebido.",
           ],
         },
         { type: "h3", text: "Sua linguagem pode ser tempo de qualidade se…" },
@@ -84,18 +84,18 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Você guarda lembrancinhas: um ingresso, uma pedrinha, um bilhete.",
-            "Um \"vi isto e lembrei de você\" derrete você, não importa quanto custou.",
+            "Um \"vi isto e lembrei de você\" derrete o seu coração, não importa quanto custou.",
             "Você pensa muito ao escolher presentes para os outros.",
-            "Esquecerem seu aniversário ou uma data especial parece mais do que um descuido.",
+            "Quando esquecem seu aniversário ou uma data especial, parece mais do que um descuido.",
           ],
         },
         { type: "h3", text: "Sua linguagem pode ser atos de serviço se…" },
         {
           type: "ul",
           items: [
-            "A louça lavada sem você pedir parece profundamente romântica.",
+            "Encontrar a louça lavada sem ter pedido parece puro romance.",
             "\"Deixa que eu resolvo\" é uma das suas frases preferidas.",
-            "Você se sente mais cuidado quando a sua carga fica mais leve.",
+            "Nada diz \"eu cuido de você\" como alguém aliviar a sua carga.",
             "Uma ajuda prometida que não vem incomoda mais do que a falta de elogios.",
           ],
         },
@@ -106,7 +106,7 @@ const article: TranslatedArticle = {
             "Um abraço longo resolve mais do que qualquer palavra.",
             "Você procura a mão do seu par sem pensar.",
             "Sentar junto no sofá importa mais do que o que vocês assistem.",
-            "Dias sem contato deixam você com a sensação de distância, mesmo lado a lado.",
+            "Dias sem um toque deixam você se sentindo distante, mesmo lado a lado.",
           ],
         },
         {
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
         { type: "h3", text: "Com saudade" },
         { type: "ol", items: [
             "**Vocês sentem saudade. O que mais ajuda?** Uma videochamada longa / Enfim, o abraço do reencontro / Resolver algo para mim / Um pacotinho pelo correio",
-            "**Um dia longo longe. O que você gostaria?** Uma entrega-surpresa / Uma mensagem de boa noite / Um abraço quando nos virmos / Reservar algo para nós",
+            "**Um dia inteiro longe. O que você gostaria?** Uma entrega-surpresa / Uma mensagem de boa noite / Um abraço quando nos virmos / Reservar algo para nós",
             "**Com saudade. O que levanta seu ânimo?** Ajuda com algo travado / Uma ligação sem pressa / Um áudio de manhã / Contar os dias para o abraço",
             "**Seu par viajou. Você adoraria receber…** Uma mensagem longa de amor / Uma ligação noturna marcada / Um pacote com algo pensado / Um abraço assim que voltar",
             "**Como você gosta de ficar perto à distância?** Um filme juntos online / Uma encomenda-surpresa / Tirar uma tarefa de mim / Recadinhos todo dia",
@@ -188,8 +188,8 @@ const article: TranslatedArticle = {
           items: [
             "Depois de cada revelação, perguntem \"por que essa?\". Os motivos costumam ser mais interessantes do que a escolha.",
             "Responda pensando em hoje, não na sua versão ideal. As necessidades mudam com o estresse, a distância e as fases da vida.",
-            "Reparem nas surpresas: errar o palpite não é fracasso, é a coisa mais útil que vocês descobrem.",
-            "Escolham uma ideia pequena da tabela abaixo para o outro e testem nesta semana.",
+            "Reparem nas surpresas: errar o palpite não é fracasso, é justamente o que mais ensina.",
+            "Cada um escolhe na tabela abaixo uma ideia pequena para o outro e testa nesta semana.",
           ],
         },
         {
@@ -223,14 +223,14 @@ const article: TranslatedArticle = {
           items: [
             "Abra o [teste das linguagens do amor](/pt/jogos/teste-linguagens-do-amor/) e escolha **Mesmo celular** ou **Online**.",
             "Escolha um pacote (ou **Mistura**) e 8 ou 12 rodadas, e toque em **Começar**.",
-            "Em um só celular, escolha em segredo e passe o aparelho ao seu par. Online, toque em **Jogar com um amigo** e depois em **Criar mesa**, e envie ao seu par o link de convite ou o código de 6 caracteres. Ele entra pelo celular ou pelo computador, sem precisar de conta.",
+            "Em um só celular, escolha em segredo e passe o aparelho ao seu par. Online, toque em **Jogar com um amigo** e depois em **Criar mesa**, e envie ao seu par o link de convite ou o código de 6 caracteres. Seu par entra pelo celular ou pelo computador, sem precisar de conta.",
             "Escolha a sua resposta, adivinhe a do seu par e vejam as duas na revelação.",
             "No fim, toque em **Jogar de novo** ou **Continuar descobrindo** para ter cartas novas.",
           ],
         },
         {
           type: "p",
-          text: "O jogo tem 60 cartas em quatro pacotes de 15. Se vocês gostam de adivinhar as respostas um do outro, experimentem [o quanto você conhece seu par](/pt/guias/o-quanto-voce-conhece-seu-par/) e as nossas [perguntas Isto ou Aquilo para casais](/pt/guias/isto-ou-aquilo-para-casais/); para conversas mais longas, vejam as [perguntas profundas para casais](/pt/guias/perguntas-profundas-para-casais/) ou todos os [jogos para casais](/pt/jogos-para-casais/).",
+          text: "O jogo tem 60 cartas em quatro pacotes de 15. Se vocês gostam de adivinhar as respostas um do outro, experimentem o guia [O quanto você conhece seu par](/pt/guias/o-quanto-voce-conhece-seu-par/) e as nossas [perguntas Isto ou Aquilo para casais](/pt/guias/isto-ou-aquilo-para-casais/); para conversas mais longas, vejam as [perguntas profundas para casais](/pt/guias/perguntas-profundas-para-casais/) ou todos os [jogos para casais](/pt/jogos-para-casais/).",
         },
       ],
     },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "As cinco linguagens do amor vêm de um livro de 1992 do conselheiro Gary Chapman, e desde então a ideia virou uma forma popular de os casais conversarem sobre o que os faz sentir-se queridos. A pesquisa sobre o modelo é dividida: os estudos sugerem que a maioria das pessoas valoriza as cinco formas e não se encaixa direitinho em um só tipo, e que ter a mesma \"linguagem\" não basta para prever um relacionamento feliz. Por isso, trate qualquer teste das linguagens do amor, inclusive o nosso, como uma ferramenta de conversa e não como um teste científico. O valor dele está na pergunta que abre: o que faria você se sentir amado hoje?",
+          text: "As cinco linguagens do amor vêm de um livro de 1992 do conselheiro Gary Chapman, e desde então a ideia virou uma forma popular de os casais conversarem sobre o que os faz se sentirem amados. A pesquisa sobre o modelo é dividida: os estudos sugerem que a maioria das pessoas valoriza as cinco formas e não se encaixa direitinho em um só tipo, e que ter a mesma \"linguagem\" não basta para prever um relacionamento feliz. Por isso, trate qualquer teste das linguagens do amor, inclusive o nosso, como uma ferramenta de conversa e não como um teste científico. O valor dele está na pergunta que abre: que gesto faria você sentir mais amor hoje?",
         },
       ],
     },
@@ -263,7 +263,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O teste das linguagens do amor é científico?",
-      "Não. É uma ideia popular, não um teste psicológico validado, e a pesquisa sobre ela é dividida. Funciona melhor como um jeito leve de começar uma conversa sobre o que faz cada um de vocês se sentir amado.",
+      "Não. É uma ideia popular, não um teste psicológico validado, e a pesquisa sobre ela é dividida. Funciona melhor como um jeito leve de começar uma conversa sobre o que faz cada um de vocês sentir o carinho do outro.",
     ],
     [
       "E se tivermos linguagens do amor diferentes?",

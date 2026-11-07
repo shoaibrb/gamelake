@@ -126,7 +126,7 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
     tags: { jump: "¡SALTA!", hold: "¡MANTÉN!", duck: "¡ABAJO!" },
     race: {
       intro: "La misma orilla para los dos. ¡Gana quien llegue más lejos!",
-      help: "Los dos corréis el mismo recorrido a la misma velocidad. El dino fantasma es tu rival. Gana quien llegue más lejos (3 minutos como máximo).",
+      help: "Los dos corren el mismo recorrido a la misma velocidad. El dino fantasma es tu rival. Gana quien llegue más lejos (3 minutos como máximo).",
       ghostOut: (m) => `fuera a los ${m} m`,
     },
     teach: {

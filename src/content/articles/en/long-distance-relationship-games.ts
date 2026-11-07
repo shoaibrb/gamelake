@@ -208,7 +208,7 @@ const article: Article = {
   faq: [
     [
       "What are the best online games for long distance couples?",
-      "Games you can open from two places with one link and that get you talking. Our top picks are Long Distance Relationship Questions, This or That and How Well Do You Know Me?, plus classics with online tables such as 4 in a Row, Sea Battle and Mini Golf."
+      "Ones you can open from two places with a single link, and that get you talking. Our top picks are Long Distance Relationship Questions, This or That and How Well Do You Know Me?, plus classics with online tables such as 4 in a Row, Sea Battle and Mini Golf."
     ],
     [
       "How do you play games together online from two places?",

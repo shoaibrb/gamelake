@@ -123,7 +123,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "**Diario**: una escalera de 4 letras al día, la misma para todos los que juegan en español. Cada día llega una nueva, y una escalera no se repite hasta que han salido todas las demás.",
-            "**Carrera**: elige Carrera y luego **Partida rápida** para jugar contra la próxima persona que esté buscando, o **Jugar con un amigo** para enviarle un enlace o un código. Tras una breve cuenta atrás los dos tenéis la misma escalera de 4 letras, una barra muestra lo cerca que está cada uno y gana quien llegue primero a la meta.",
+            "**Carrera**: elige Carrera y luego **Partida rápida** para jugar contra la próxima persona que esté buscando, o **Jugar con un amigo** para enviarle un enlace o un código. Tras una breve cuenta atrás los dos tienen la misma escalera de 4 letras, una barra muestra lo cerca que está cada uno y gana quien llegue primero a la meta.",
           ],
         },
         {

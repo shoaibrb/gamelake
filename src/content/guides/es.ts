@@ -31,7 +31,7 @@ const es: GuideSet = {
       intro:
         "Juega a Hundir la flota gratis online contra Hops, la tortuga: esconde tus barquitos de madera en el lago y dispara por turnos hasta que una de las dos flotas se vaya a pique. Es la batalla naval de toda la vida (como se la conoce en Latinoamérica), pensada para jugar en el móvil. También puedes jugar a Hundir la flota online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Hops y tú escondéis cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
+        "Hops y tú esconden cinco barcos cada uno en un lago de 10×10, de 5, 4, 3, 3 y 2 casillas. Los barcos nunca se tocan entre sí.",
         "Pulsa Mezclar barcos hasta que te guste cómo quedan y luego pulsa Empezar batalla.",
         "Toca una casilla del lago de Hops para disparar. Un marcador naranja significa tocado y un aro blanco, agua.",
         "Si tocas un barco (o lo hundes), vuelves a disparar. Cuando fallas, le toca a Hops disparar a tu lago.",
@@ -42,7 +42,7 @@ const es: GuideSet = {
         "Después de un tocado, dispara a las cuatro casillas de alrededor y, en cuanto consigas el segundo, sigue esa línea.",
         "Como los barcos nunca se tocan, las casillas que rodean a un barco hundido están vacías. No malgastes disparos ahí.",
         "Al final de la partida, piensa dónde podría caber el barco más grande que siga a flote y apunta ahí.",
-        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra: los dos colocáis vuestros barcos a la vez y pulsáis ¡Listo!; después cada disparo tiene un reloj de 30 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
+        "Para jugar online con un amigo, abre la pestaña En línea, elige Jugar con un amigo y envíale el enlace. La partida empieza en cuanto lo abra: los dos colocan sus barcos a la vez y pulsan ¡Listo!; después cada disparo tiene un reloj de 30 segundos. Con Partida rápida juegas con la próxima persona que esté buscando, y si nadie aparece en 20 segundos, Hops ocupa el asiento.",
       ],
       faq: [
         ["¿Hundir la flota es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas y sin crear cuenta."],
@@ -273,13 +273,13 @@ const es: GuideSet = {
         "Busca primero las letras poco comunes, como Ñ, Q, Z, X o J. Se ven enseguida y te ayudan a acotar dónde puede estar una palabra.",
         "Busca las dos primeras letras de la palabra juntas, no solo la primera.",
         "En Difícil, recuerda que las palabras pueden ir de derecha a izquierda y de abajo arriba.",
-        "Para competir con alguien, abre la pestaña Carrera. Jugar con un amigo te da un enlace para enviárselo; Partida rápida busca a la siguiente persona que juegue en español y, si nadie aparece en 20 segundos, juegas contra Hops. Los dos tenéis la misma sopa de letras y gana quien encuentre antes todas las palabras.",
+        "Para competir con alguien, abre la pestaña Carrera. Jugar con un amigo te da un enlace para enviárselo; Partida rápida busca a la siguiente persona que juegue en español y, si nadie aparece en 20 segundos, juegas contra Hops. Los dos tienen la misma sopa de letras y gana quien encuentre antes todas las palabras.",
       ],
       faq: [
         ["¿La sopa de letras es gratis?", "Sí, se juega gratis en el navegador y sin descargas. Cada partida genera una sopa de letras nueva, y también hay una Diaria."],
         ["¿Qué temas hay?", "Cada sopa de letras tiene un tema, por ejemplo la vida en el lago, animales, frutas, el tiempo o deportes, con palabras en tu idioma."],
         ["¿Puedo jugar en el móvil?", "Sí. Está pensada para pantallas táctiles: desliza el dedo sobre una palabra o toca su primera y su última letra."],
-        ["¿Hay sopa de letras multijugador?", "Sí. Elige Carrera y luego Jugar con un amigo para enviar un enlace, o Partida rápida para competir con alguien que busque partida en español. Los dos tenéis la misma sopa de letras y gana quien termine primero. Es gratis y no necesitas cuenta."],
+        ["¿Hay sopa de letras multijugador?", "Sí. Elige Carrera y luego Jugar con un amigo para enviar un enlace, o Partida rápida para competir con alguien que busque partida en español. Los dos tienen la misma sopa de letras y gana quien termine primero. Es gratis y no necesitas cuenta."],
       ],
     },
     scramble: {
@@ -302,7 +302,7 @@ const es: GuideSet = {
         ["¿Cómo se ordenan las palabras desordenadas?", "Empieza por el tema y la primera letra, busca parejas de letras habituales y prueba con las que quedan. Mezclar las letras ayuda a ver la palabra de otra forma."],
         ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
         ["¿Hay un reto diario?", "Sí. El Diario tiene el mismo tema y las mismas palabras para todos ese día y cuenta para tu racha diaria."],
-        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas letras y gana quien ordene antes todas las palabras."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tienen las mismas letras y gana quien ordene antes todas las palabras."],
       ],
     },
     memory: {
@@ -375,7 +375,7 @@ const es: GuideSet = {
         ["¿Cómo se juega al ahorcado?", "Un jugador piensa una palabra y marca un hueco por cada letra; el otro va diciendo letras. Una letra correcta rellena sus huecos y una incorrecta añade un trazo al dibujo. Gana quien adivina la palabra antes de que el dibujo esté completo."],
         ["¿Con qué letra conviene empezar?", "Con las vocales: la E y la A son las letras más frecuentes en español, seguidas de la O. Muestran rápido la forma de la palabra."],
         ["¿Cuántos fallos tengo?", "Aquí tienes 8 fallos en Fácil, 7 en Medio y en la palabra diaria, y 6 en Difícil. Los niveles difíciles empiezan con el poste ya dibujado."],
-        ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnaros escribiendo palabras secretas en el mismo dispositivo, o En línea y luego Jugar con un amigo para jugar de 2 a 6 personas: una escribe una palabra secreta, las demás adivinan letras por turnos y la tarea de elegir la palabra pasa a la siguiente persona en cada ronda."],
+        ["¿Puedo jugar al ahorcado con un amigo?", "Sí. Elige 2 jugadores para turnarse escribiendo palabras secretas en el mismo dispositivo, o En línea y luego Jugar con un amigo para jugar de 2 a 6 personas: una escribe una palabra secreta, las demás adivinan letras por turnos y la tarea de elegir la palabra pasa a la siguiente persona en cada ronda."],
       ],
     },
     wordladder: {
@@ -398,7 +398,7 @@ const es: GuideSet = {
         ["¿Cómo funciona una escalera de palabras?", "Cambias una letra cada vez para pasar de la palabra inicial a la final, y todas las palabras intermedias deben existir. De GATO a PELO: GATO, PATO, PALO, PELO."],
         ["¿Quién inventó la escalera de palabras?", "Lewis Carroll, el autor de Alicia en el país de las maravillas, la publicó en 1879 con el nombre de \"Doublets\"."],
         ["¿Escalera de palabras es gratis?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
-        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis la misma escalera y gana quien llegue primero a la meta."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tienen la misma escalera y gana quien llegue primero a la meta."],
       ],
     },
     groups: {
@@ -420,7 +420,7 @@ const es: GuideSet = {
       faq: [
         ["¿Cómo se juega a agrupar palabras?", "Hay que encontrar cuatro grupos de cuatro palabras con algo en común. Eliges cuatro palabras y compruebas; puedes fallar cuatro veces antes de que acabe la ronda."],
         ["¿Hay un reto diario?", "Sí. El tablero Diario es igual para todos ese día y puedes compartir tu resultado con cuadros de colores sin desvelar las respuestas."],
-        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tenéis las mismas palabras y gana quien encuentre antes los cuatro grupos."],
+        ["¿Puedo jugar con un amigo?", "Sí. Elige Carrera y luego Jugar con un amigo para enviarle un enlace. Los dos tienen las mismas palabras y gana quien encuentre antes los cuatro grupos."],
         ["¿Es gratis?", "Sí. Se juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
       ],
     },
@@ -681,7 +681,7 @@ const es: GuideSet = {
       intro:
         "Juega gratis al Ludo, el primo del parchís que se juega en todo el mundo, online contra la tortuga Hops y sus amigos de la charca, o pasa el móvil para jugar de 2 a 4 personas. Tira el dado, lleva tus cuatro fichas por el lago de nenúfares y métenlas en casa antes que nadie. También puedes jugar al Ludo online con amigos, de 2 a 4 jugadores: envíales un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos jugáis y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para jugar de 2 a 4 personas en un mismo dispositivo. Elige cuántos juegan y pulsa Empezar.",
         "Toca el dado para tirar. Necesitas un 6 para sacar una ficha de tu charca a su casilla de salida.",
         "Toca una ficha que brille para avanzarla lo que marque el dado. Si solo hay un movimiento posible, se mueve sola.",
         "Con un 6 vuelves a tirar, pero tres 6 seguidos te hacen perder el turno. Cae sobre una ficha rival para mandarla a su charca. Las estrellas y las salidas son seguras.",
@@ -701,7 +701,7 @@ const es: GuideSet = {
         ["¿Qué pasa si saco tres 6 seguidos?", "Tu turno termina enseguida y el tercer 6 no se juega. Tira el siguiente jugador."],
         ["¿Se puede comer en una estrella?", "No. Las estrellas y las casillas de salida son seguras: ahí no se puede comer y pueden compartirlas fichas de distinto color."],
         ["¿Hace falta el número exacto para llegar a casa?", "Sí. Una ficha solo entra en casa con el número justo. Si la tirada es mayor, mueve otra ficha."],
-        ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hops, el pato Pip y el caracol Shelly), o elige Amigos y pasaos el dispositivo."],
+        ["¿Cuántos pueden jugar?", "De dos a cuatro. Contra 1, 2 o 3 bots (Hops, el pato Pip y el caracol Shelly), o elige Amigos y pásense el dispositivo."],
         ["¿Los bots juegan bien?", "En Fácil mueven casi al azar, en Medio juegan con cabeza aunque se equivocan de vez en cuando, y en Difícil siempre buscan comer fichas, casillas seguras y el camino más rápido a casa."],
         ["¿Es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta. Si sales a mitad, la partida se guarda."],
         ["¿Puedo jugar al Ludo online con amigos?", "Sí. Elige En línea y luego Jugar con un amigo, y envía el enlace por mensaje. Tu amigo lo toca y la partida empieza en su móvil o en su ordenador. En una mesa caben hasta cuatro personas. Partida rápida te busca un rival al azar, y tus victorias contra personas suben a la clasificación En línea."],
@@ -712,7 +712,7 @@ const es: GuideSet = {
       intro:
         "Juega al dominó online gratis contra Hops, la tortuga. Dominó clásico de robar con fichas hasta el doble seis: casa las puntas, quédate sin fichas antes que él y llega a 100 puntos, en Fácil, Medio o Difícil. ¿Prefieres sin robar? Cambia al dominó de bloqueo. Hecho para el móvil, sin descargas. También puedes jugar al dominó online con un amigo: envíale un enlace y entra desde cualquier móvil u ordenador.",
       howTo: [
-        "Tú y Hops recibís 7 fichas de un juego de 28 (doble seis). El resto queda boca abajo en el pozo.",
+        "Tú y Hops reciben 7 fichas de un juego de 28 (doble seis). El resto queda boca abajo en el pozo.",
         "Sale quien tenga el doble más alto (6-6, luego 5-5…). Si nadie tiene dobles, sale la ficha que más pesa.",
         "En tu turno, juega una ficha cuyo número coincida con una de las dos puntas. Las fichas que puedes jugar se levantan: tócala o arrástrala a una punta. Si cabe en las dos, toca la punta que quieras.",
         "¿No te cabe ninguna? Toca el pozo y roba hasta que te quepa una. Si el pozo está vacío, pasas. Con reglas de bloqueo no se roba: simplemente pasas.",
@@ -755,7 +755,7 @@ const es: GuideSet = {
         "Dispara a los platillos en cuanto aparezcan. Te disparan, y el pequeño apunta hacia ti.",
         "Tus disparos también cruzan los bordes, así que puedes darle a una roca al otro lado del cielo.",
         "¿Te cuesta? Activa Enséñame: Hops rodea la roca a vigilar y dibuja una línea de puntos hasta donde debe ir tu disparo. Las partidas con ayuda son de práctica y no cuentan como récord.",
-        "Para competir online con alguien, abre la pestaña Carrera. Los dos tenéis las mismas rocas durante 3 minutos y gana la mejor puntuación.",
+        "Para competir online con alguien, abre la pestaña Carrera. Los dos tienen las mismas rocas durante 3 minutos y gana la mejor puntuación.",
       ],
       faq: [
         ["¿Cómo se juega en el móvil?", "Elige Apuntar o Mando debajo del cielo. Con Apuntar, toca donde quieras disparar y la nave gira y dispara sola; mantén Volar para moverte. Con Mando tienes botones de girar y volar a la izquierda y Disparar a la derecha."],
@@ -789,7 +789,7 @@ const es: GuideSet = {
         ["¿Qué significa par en el minigolf?", "El par es el número de golpes que debería necesitar un buen jugador en un hoyo, normalmente 2 o 3. Uno menos es un birdie, dos menos un eagle y uno más un bogey. Meterla al primer golpe es un hoyo en uno."],
         ["¿Qué pasa si la bola cae al agua?", "Tienes un golpe de penalización y vuelves a jugar desde donde golpeaste. Un chapuzón cuesta dos golpes en total: el golpe y la penalización."],
         ["¿Cómo se hace un hoyo en uno?", "Elige hoyos con el camino al hoyo despejado o con un rebote que lleve directo a él, y golpea suave, para que la bola se pare justo detrás del hoyo. Las bolas rápidas saltan por encima."],
-        ["¿Puedo jugar al minigolf con amigos?", "Sí. Elige 2–4 jugadores para pasaros un móvil u ordenador: cada uno termina el hoyo por turnos y la tarjeta guarda los golpes de todos. O elige Carrera para jugar los mismos nueve hoyos que alguien online a la vez."],
+        ["¿Puedo jugar al minigolf con amigos?", "Sí. Elige 2–4 jugadores para pasarse un móvil u ordenador: cada uno termina el hoyo por turnos y la tarjeta guarda los golpes de todos. O elige Carrera para jugar los mismos nueve hoyos que alguien online a la vez."],
         ["¿Hay un recorrido de minigolf diario?", "Sí. El Diario es un recorrido nuevo de nueve hoyos cada día, igual para todos, con tres hoyos fáciles, tres medios y tres difíciles."],
         ["¿Este minigolf es gratis?", "Sí. Juega gratis en el navegador del móvil, la tablet o el ordenador, sin descargas ni cuenta."],
       ],
@@ -818,7 +818,7 @@ const es: GuideSet = {
         ["¿Qué hacen los potenciadores?", "Tronco largo ensancha el tronco, Tres perlas divide la perla en tres, Perla lenta la frena, Tronco pegajoso la atrapa para que apuntes y Tortuga láser se sienta en el tronco y dispara a los ladrillos."],
         ["¿Brick Breaker es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
         ["¿Hay un nivel diario de Brick Breaker?", "Sí. Cada día a medianoche aparece un nivel diario nuevo, igual para todos los jugadores, así que puedes comparar puntos con tus amigos y en la clasificación."],
-        ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tenéis los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
+        ["¿Puedo jugar contra un amigo?", "Sí. Elige Carrera, luego Jugar con un amigo y envía el enlace. Los dos tienen los mismos niveles y potenciadores durante dos minutos y medio, y gana la mejor puntuación al acabar el tiempo."],
       ],
     },
     pinball: {
@@ -848,7 +848,7 @@ const es: GuideSet = {
         ["¿Qué es un tiro de habilidad?", "Uno de los carriles de arriba parpadea mientras la bola está en el lanzador. Lanza con la fuerza justa para que la bola pase por él y ganarás 5.000 puntos."],
         ["¿Este pinball tiene tilt?", "No. Aquí no se puede empujar ni sacudir la mesa, así que nunca pierdes una bola por eso. Además, en Fácil el rebote está siempre encendido y, tras lanzar, una bola perdida se te devuelve durante más tiempo."],
         ["¿Este pinball es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
-        ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tenéis la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
+        ["¿Puedo jugar al pinball online contra alguien?", "Sí. Elige Carrera para una carrera de puntos de 3 minutos: los dos tienen la misma mesa y la misma suerte, y gana la puntuación más alta. Envía un enlace para jugar con un amigo."],
       ],
     },
     whackamole: {
@@ -874,7 +874,7 @@ const es: GuideSet = {
         ["¿Es gratis este juego del topo?", "Sí. Es gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
         ["¿Cómo se consigue una puntuación alta?", "Haz combos. Cinco golpes seguidos duplican los puntos y veinte seguidos los multiplican por cuatro, así que no dejar escapar ningún topo vale más que la rapidez sola. Coge todos los topos dorados y no toques nunca a la tortuga."],
         ["¿Qué cambia entre Fácil, Medio y Difícil?", "Fácil tiene 6 agujeros y topos lentos que se quedan fuera casi dos segundos. Medio tiene 9 agujeros y hasta tres topos a la vez. Difícil tiene 9 agujeros, topos que al final se esconden en medio segundo y más tortugas."],
-        ["¿Puedo jugar con un amigo?", "Sí. Abre la pestaña Carrera y envía el enlace a tu amigo, o espera una partida rápida. Los dos tenéis exactamente los mismos topos en el mismo momento durante 60 segundos, veis la puntuación del otro en directo y gana quien haga más puntos."],
+        ["¿Puedo jugar con un amigo?", "Sí. Abre la pestaña Carrera y envía el enlace a tu amigo, o espera una partida rápida. Los dos tienen exactamente los mismos topos en el mismo momento durante 60 segundos, ven la puntuación del otro en directo y gana quien haga más puntos."],
         ["¿Qué es la ronda diaria?", "Cada día todo el mundo juega la misma ronda Media, con los mismos topos saliendo por los mismos agujeros. Juégala para mantener tu racha diaria y comparar puntuaciones."],
       ],
     },
@@ -952,7 +952,7 @@ const es: GuideSet = {
         ["¿Cómo se juega al ping pong online?", "Mueve la paleta para que la bola rebote y pase la del rival. En el móvil arrastra; en el ordenador usa el ratón, W/S o las flechas. Ganas un punto cada vez que la bola pasa la otra paleta; gana quien llegue a 11 con dos de ventaja."],
         ["¿Cómo se le da efecto a la bola?", "Mueve la paleta de lado justo cuando golpea la bola. Cuanto más rápido deslices, más se curva la bola."],
         ["¿Pueden jugar dos personas en el mismo dispositivo?", "Sí. Elige 2 jugadores: en el móvil, el jugador 1 arrastra en la mitad de abajo y el jugador 2 en la de arriba. En el ordenador la mesa se pone de lado y el jugador 1 usa W y S, y el jugador 2 las flechas."],
-        ["¿Puedo jugar al ping pong online con un amigo?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Los dos jugáis a la vez, cada uno en su pantalla; la mesa lleva el marcador y decide cada golpe, así que es justo incluso con una conexión lenta. Partida rápida te busca un rival al azar."],
+        ["¿Puedo jugar al ping pong online con un amigo?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Los dos juegan a la vez, cada uno en su pantalla; la mesa lleva el marcador y decide cada golpe, así que es justo incluso con una conexión lenta. Partida rápida te busca un rival al azar."],
         ["¿Qué tan difícil es Hops?", "En Fácil Hops es lento y calcula mal la bola a menudo, ideal para empezar. Medio es un partido igualado, y en Difícil reacciona rápido, apunta lejos de ti y le da efecto."],
         ["¿Este juego de ping pong es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas y sin cuenta."],
       ],
@@ -1040,7 +1040,7 @@ const es: GuideSet = {
         ["¿Qué son las sobras en Spades?", "Las sobras son las bazas que un equipo hace por encima de su apuesta. Cada una vale 1 punto, pero cada 10 sobras restan 100 puntos, así que buscarlas casi nunca compensa."],
         ["¿Cuándo se puede salir con picas?", "Solo cuando las picas están rotas, es decir, cuando alguien ha jugado una pica sobre otro palo porque no podía seguirlo. Si solo tienes picas, puedes salir con una igualmente."],
         ["¿Qué es el reparto del día?", "Cada día todo el mundo recibe el mismo reparto de Spades y juega una mano con Hops. El par es la puntuación que consigue el equipo de Hops jugando en tu asiento; iguálalo o supéralo."],
-        ["¿Puedo jugar a Spades online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Si sois dos, jugáis uno contra otro con los amigos de Hops como pareja; con cuatro, dos contra dos. Hops y sus amigos ocupan los asientos libres. Partida rápida te busca otro jugador."],
+        ["¿Puedo jugar a Spades online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, y envía el enlace. Si son dos, juegan uno contra otro con los amigos de Hops como pareja; con cuatro, dos contra dos. Hops y sus amigos ocupan los asientos libres. Partida rápida te busca otro jugador."],
       ],
     },
     pyramid: {
@@ -1102,9 +1102,9 @@ const es: GuideSet = {
     },
     chinesecheckers: {
       intro:
-        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos de la charca, o pasad el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
+        "Juega a las damas chinas gratis online contra Hops la tortuga y sus amigos de la charca, o pasen el móvil entre 2, 3, 4 o 6 jugadores. Salta con tus diez canicas por la estrella de seis puntas y sé el primero en llenar el triángulo de enfrente. También puedes jugar a las damas chinas online con amigos: envía un enlace y se unen desde cualquier móvil u ordenador.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos de la charca si sois más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra Hops (y sus amigos de la charca si son más), o Amigos para jugar en un solo dispositivo. Elige 2, 3, 4 o 6 jugadores y pulsa Empezar.",
         "En tu turno mueve una canica: tócala (o arrástrala) y luego toca un hueco que brille. Un punto pequeño es un paso; un anillo, un salto.",
         "Un paso lleva la canica a un hueco vacío justo al lado. Un salto pasa por encima de una canica de cualquier color hasta el hueco vacío que hay justo detrás.",
         "Después de un salto puedes seguir saltando desde donde caes, todas las veces que puedas y en cualquier dirección. Las canicas saltadas se quedan en el tablero: no se come nada.",
@@ -1157,7 +1157,7 @@ const es: GuideSet = {
         ["¿Qué es el İhaleli Batak?", "Es el Batak con subasta, la forma más popular en Turquía: se puja por el derecho a elegir el triunfo y cada uno juega para sí. En GameLake las pujas empiezan en 4, el mínimo habitual online."],
         ["¿Hay que jugar una carta más alta en el Batak?", "Sí. Si tienes el palo de salida, debes jugar más alto que la carta más alta de ese palo en la mesa cuando puedas. Si no lo tienes, debes fallar con triunfo, y montar si ya hay un triunfo y puedes superarlo."],
         ["¿Cuándo se puede salir con triunfo?", "Solo cuando ya se ha jugado un triunfo en una baza anterior (el triunfo está roto) o cuando solo te quedan triunfos."],
-        ["¿Qué es el Batak por parejas?", "Es el Eşli Batak: tú y Hops, sentados frente a frente, contra Shelly y Pip. Vuestras bazas cuentan juntas, también para el contrato, y las pujas empiezan en 7."],
+        ["¿Qué es el Batak por parejas?", "Es el Eşli Batak: tú y Hops, sentados frente a frente, contra Shelly y Pip. Las bazas de los dos cuentan juntas, también para el contrato, y las pujas empiezan en 7."],
         ["¿Puedo jugar al Batak online con amigos?", "Sí. Elige En línea, luego Jugar con un amigo, elige 2, 3 o 4 jugadores y envía el enlace. Los amigos del estanque de Hops ocupan los asientos libres y la mesa comprueba cada puja y cada carta."],
         ["¿Qué es el reparto diario?", "Cada día todos reciben las mismas cartas para una mano de Batak con subasta. El par es lo que suma Hops jugando en tu sitio; llega a esa cifra para superarlo."],
       ],
@@ -1166,7 +1166,7 @@ const es: GuideSet = {
       intro:
         "Juega gratis a Farkle online, el clásico juego de dados en el que te la juegas, conocido en España y Latinoamérica como Diez mil. Tira seis dados, aparta los que puntúan y decide: vuelve a tirar para sumar más o guarda los puntos antes de que un Farkle te deje sin nada. Compite con Hops la tortuga y sus amigos de la charca hasta 10.000, pasa el móvil entre 2 y 4 jugadores o juega a Farkle online con amigos.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo entre 2 y 4 jugadores. Elige cuántos jugáis y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasarse un mismo dispositivo entre 2 y 4 jugadores. Elige cuántos juegan y pulsa Empezar.",
         "Pulsa Tirar para lanzar seis dados y toca los que puntúan para apartarlos: cada 1 vale 100, cada 5 vale 50 y un trío vale la cara × 100 (tres 1 valen 1.000). Si tocas un dado de un trío, se eligen los tres.",
         "Las combinaciones grandes valen más: cuatro, cinco o seis iguales valen 1.000, 2.000 o 3.000; la escalera 1–6, tres parejas o cuatro iguales con pareja, 1.500; dos tríos, 2.500. Toca ? junto al total del turno para ver la lista completa.",
         "Después pulsa Tirar para lanzar los dados que te quedan, o Guardar para sumar los puntos del turno a tu marcador. Si una tirada no tiene dados que puntúen es Farkle y pierdes todo el turno. Si puntúan los seis dados, tienes dados calientes: tira los seis otra vez.",
@@ -1223,7 +1223,7 @@ const es: GuideSet = {
         "Juega gratis al juego del molino online, uno de los juegos de tablero más antiguos del mundo. Coloca tus nueve fichas, muévelas por las líneas y pon tres en línea para hacer un molino y quitar una ficha a Hops. Juega contra Hops en Fácil, Medio o Difícil, con un amigo en el mismo dispositivo u online.",
       howTo: [
         "El tablero tiene 24 puntos en tres cuadrados unidos por cuatro líneas. Tú llevas las blancas y empiezas; cada uno tiene 9 fichas.",
-        "Primero colocáis por turnos una ficha en cualquier punto libre hasta que las 18 estén en el tablero.",
+        "Primero colocan por turnos una ficha en cualquier punto libre hasta que las 18 estén en el tablero.",
         "Después, por turnos, deslizas una de tus fichas por una línea hasta el punto libre de al lado.",
         "Tres fichas tuyas en línea forman un molino: toca una ficha rival para quitarla. Las fichas que están en un molino no se pueden quitar, salvo que todas lo estén.",
         "Cuando a un jugador le quedan tres fichas puede volar a cualquier punto libre (desactívalo con Sin volar). Ganas cuando al rival le quedan dos fichas o no puede moverse.",
@@ -1270,9 +1270,9 @@ const es: GuideSet = {
 
     yatzy: {
       intro:
-        "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la tortuga en Fácil, Medio o Difícil, pasad el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",
+        "Juega gratis a Yatzy online, el clásico juego de cinco dados: tira hasta tres veces por turno, guarda los dados que quieras y llena las 13 casillas de tu hoja, de los Unos al Yatzy, cinco iguales que valen 50 puntos. Gana a Hops la tortuga en Fácil, Medio o Difícil, pasen el móvil de 2 a 4 jugadores, juega con amigos online o prueba el Diario, con los mismos dados para todos.",
       howTo: [
-        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasaros un mismo dispositivo de 2 a 4 jugadores. Elige el número de jugadores, la hoja (Clásica o Escandinava) y pulsa Empezar.",
+        "Elige Fácil, Medio o Difícil para jugar contra 1 a 3 bots, o Amigos para pasarse un mismo dispositivo de 2 a 4 jugadores. Elige el número de jugadores, la hoja (Clásica o Escandinava) y pulsa Empezar.",
         "Pulsa Tirar para lanzar cinco dados. Toca los dados que quieras guardar (se levantan y dicen Guardado) y vuelve a tirar los demás. Puedes tirar hasta tres veces por turno; los puntos del botón Tirar indican cuántas tiradas te quedan.",
         "Tras cada tirada, las casillas libres de tu hoja muestran lo que valdrían esos dados ahí. Toca una casilla para apuntarla. Cada casilla se usa una sola vez, así que a veces toca poner un 0: tócala dos veces para tacharla.",
         "Arriba: de Unos a Seises suman los dados de ese número. Si llegas a 63 o más (tres de cada) ganas un bono de 35. Abajo: Trío y Póker (suma de los cinco dados), Full 25, Escalera corta (cuatro seguidos) 30, Escalera larga (cinco seguidos) 40, Yatzy 50 y Suerte (cualquier tirada, suma de todo).",
@@ -1420,7 +1420,7 @@ const es: GuideSet = {
     },
     dotsandboxes: {
       intro:
-        "Juega al Timbiriche gratis online contra Hops la tortuga, o pasad el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazáis líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
+        "Juega al Timbiriche gratis online contra Hops la tortuga, o pasen el móvil para jugar de 2 a 4. Es el clásico juego de puntos y cajas: por turnos trazan líneas entre puntos, y quien cierra el cuarto lado de una caja se la queda y vuelve a jugar. Elige un tablero pequeño, mediano o grande, o juega al Timbiriche en línea con amigos: envía un enlace y entran desde cualquier móvil u ordenador.",
       howTo: [
         "Elige Fácil, Medio o Difícil para jugar contra Hops (sus amigos de la charca se unen con 3 o 4 jugadores), o Amigos para jugar en un solo dispositivo. Elige un tablero de 3×3, 5×5 o 7×7 cajas y pulsa Empezar.",
         "En tu turno, traza una línea entre dos puntos vecinos: toca el hueco entre ellos o arrastra de un punto al siguiente.",
@@ -1454,9 +1454,9 @@ const es: GuideSet = {
       intro:
         "Juega al cribbage gratis online contra Hops, con un tablero de clavijas de verdad sobre el lago. Echa dos cartas a la cuna, suma quinces, parejas y escaleras camino de 31 y luego cuenta tu mano con la carta de corte mientras Hops la canta en voz alta: quince dos, quince cuatro. Gana quien llega antes a 121. Elige fácil, medio o difícil, o juega online con un amigo.",
       howTo: [
-        "Tú y Hops recibís 6 cartas cada uno. Elige 2 para echarlas a la cuna, una mano extra que es de quien reparte. El reparto cambia en cada mano.",
+        "Tú y Hops reciben 6 cartas cada uno. Elige 2 para echarlas a la cuna, una mano extra que es de quien reparte. El reparto cambia en cada mano.",
         "Se da la vuelta a una carta del mazo: la carta de corte. Cuenta como quinta carta para las dos manos y para la cuna. Si es una jota, quien reparte se apunta 2 (His Heels).",
-        "Juego de cartas: empezando por quien no reparte, jugáis una carta por turno y se va sumando el total. Llegar a 15 o a 31 vale 2, una pareja 2, un trío 6, un póker 12 y una escalera de tres o más cartas 1 por carta.",
+        "Juego de cartas: empezando por quien no reparte, juegan una carta por turno y se va sumando el total. Llegar a 15 o a 31 vale 2, una pareja 2, un trío 6, un póker 12 y una escalera de tres o más cartas 1 por carta.",
         "La cuenta no puede pasar de 31. Si no puedes jugar, es un Go y el otro sigue; quien juega la última carta se apunta 1 (2 si llega justo a 31). Después la cuenta vuelve a 0, y la última carta de todas vale 1.",
         "El recuento: primero cuenta quien no reparte, luego quien reparte y por último la cuna, siempre con la carta de corte. Cada grupo de cartas que suma 15 vale 2, cada pareja 2, cada escalera 1 por carta, 4 cartas del mismo palo en la mano 4 (5 con la de corte; la cuna necesita las 5) y la jota del palo de la carta de corte 1 (His Nobs).",
         "Tu clavija de atrás salta por delante de la otra tantos agujeros como puntos haces. El primero en llegar a 121 gana al momento, aunque sea a mitad de mano. Si ganas antes de que Hops llegue a 91 es un skunk; antes de 61, un doble skunk.",
@@ -1497,7 +1497,7 @@ const es: GuideSet = {
         "Cuenta antes de pujar: tus cantos con tu mejor palo de triunfo, unos 100 a 150 de las bazas y un poco por los cantos de tu pareja.",
         "Un palo de triunfo largo con ases vale más de lo que parece: saca primero los triunfos rivales y tus ases y dieces quedarán a salvo.",
         "Juega pronto los ases de los otros palos, antes de que los rivales se queden sin ese palo y los fallen.",
-        "Cuando tu pareja tenga la baza segura, echa puntos: un rey o un diez son 10 más para vosotros. Si ganan los rivales, juega un 9, una jota o una dama.",
+        "Cuando tu pareja tenga la baza segura, echa puntos: un rey o un diez son 10 más para ustedes. Si ganan los rivales, juega un 9, una jota o una dama.",
         "Hay que superar la carta ganadora, así que salir con una carta baja obliga a los siguientes a gastar sus cartas altas.",
         "Recuerda los cantos que viste: esas cartas siguen en sus manos. Quien cantó cuatro ases tiene un as de cada palo.",
         "¿Aprendiendo? Pulsa «Enséñame»: Hops te sugiere una puja, el triunfo o la carta y te dice por qué. Las partidas con ayuda cuentan como práctica, no como victorias.",

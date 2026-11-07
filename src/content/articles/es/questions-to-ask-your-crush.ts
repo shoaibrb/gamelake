@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "preguntas-para-hacerle-a-tu-crush",
   "game": "firstdate",
   "title": "Preguntas para hacerle a tu crush: más de 80 ideas divertidas, coquetas y profundas",
-  "seoTitle": "Preguntas para hacerle a tu crush: 80+ | GameLake",
+  "seoTitle": "80+ preguntas para hacerle a tu crush | GameLake",
   "description": "85 preguntas para hacerle a tu crush por etapas: rompehielos, Esto o Aquello, más profundas y coquetas. Con consejos por mensaje y en persona.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Empieza por arriba y baja de etapa solo cuando la charla fluya y los dos lo estén pasando bien. Haz una pregunta, escucha con atención y contesta tú también, para que parezca una conversación y no un interrogatorio. Nadie tiene que responder nada: «prefiero pasar» siempre es una buena respuesta. Son las mismas cartas que encontrarás en los juegos."
+          "text": "Empieza por arriba y pasa a la siguiente etapa solo cuando la charla fluya y los dos lo estén pasando bien. Haz una pregunta, escucha con atención y contesta tú también, para que parezca una conversación y no un interrogatorio. Nadie tiene que responder nada: «prefiero pasar» siempre es una buena respuesta. Son las mismas cartas que encontrarás en los juegos."
         },
         {
           "type": "h3",
@@ -57,35 +57,35 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Elegir entre dos opciones no tiene respuestas incorrectas y ayuda a mantener viva la charla, sobre todo cuando se queda en silencio. Vienen de [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/) y de [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/)."
+          "text": "Elegir entre dos opciones no tiene respuestas incorrectas y ayuda a mantener viva la charla, sobre todo cuando empieza a decaer. Vienen de [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/) y de [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/)."
         },
         {
           "type": "p",
-          "text": "**¿Qué preferirías…?** (elige una de cada pareja)"
+          "text": "**¿Qué prefieres?** Elige una opción de cada pareja."
         },
         {
           "type": "ul",
           "items": [
-            "Tortitas en cada comida / Pizza en cada comida",
-            "Volar a donde quieras / Volverte invisible",
-            "Palomitas sin fin / Chuches sin fin",
-            "Un dragón del tamaño de un gato / Un gato del tamaño de un dragón",
-            "Helado para desayunar / Tarta para desayunar",
-            "Hablar con los animales / Hablar todos los idiomas",
-            "Supervelocidad / Superfuerza",
-            "Solo dulces / Solo cosas saladas",
-            "Siendo estrella del pop / Siendo chef de fama mundial",
-            "Pausar el tiempo / Retroceder diez minutos",
-            "Junto al mar / En las montañas",
-            "Un día lento y tranquilo / Un día lleno de planes",
-            "Un jardín grande / Una terraza en la azotea",
-            "Madrugar y tener mañanas largas / Trasnochar y tener noches largas",
-            "Planear cada detalle del viaje / Improvisarlo todo",
-            "Bailar bajo la lluvia / Ver llover bajo una manta",
-            "En una cafetería acogedora / Con un maratón de pelis en casa",
-            "Un hobby nuevo cada mes / Dominar un solo hobby durante años",
-            "Fauna en un safari / Pingüinos y glaciares",
-            "En una ciudad sorpresa / En una playa sorpresa"
+            "¿Qué preferirías tener…? Tortitas en cada comida / Pizza en cada comida",
+            "¿Qué preferirías poder hacer…? Volar a donde quieras / Volverte invisible",
+            "En una noche de pelis, ¿qué prefieres…? Palomitas sin fin / Chuches sin fin",
+            "¿Qué preferirías tener…? Un dragón del tamaño de un gato / Un gato del tamaño de un dragón",
+            "¿Qué prefieres…? Helado para desayunar / Tarta para desayunar",
+            "¿Qué prefieres…? Hablar con los animales / Hablar todos los idiomas",
+            "¿Qué preferirías tener…? Supervelocidad / Superfuerza",
+            "¿Qué preferirías comer…? Solo dulces / Solo cosas saladas",
+            "¿Cómo preferirías pasar un día…? Siendo estrella del pop / Siendo chef de fama mundial",
+            "¿Qué preferirías poder hacer…? Pausar el tiempo / Retroceder diez minutos",
+            "¿Dónde preferirías vivir…? Junto al mar / En las montañas",
+            "En un sábado libre, ¿qué prefieres…? Un día lento y tranquilo / Un día lleno de planes",
+            "¿Qué preferirías tener…? Un jardín grande / Una terraza en la azotea",
+            "¿Qué prefieres…? Madrugar y tener mañanas largas / Trasnochar y tener noches largas",
+            "¿Qué prefieres…? Planear cada detalle del viaje / Improvisarlo todo",
+            "¿Qué prefieres…? Bailar bajo la lluvia / Ver llover bajo una manta",
+            "¿Dónde preferirías una cita…? En una cafetería acogedora / Con un maratón de pelis en casa",
+            "¿Qué preferirías…? Probar un hobby nuevo cada mes / Dominar un solo hobby durante años",
+            "¿Qué preferirías ver…? Fauna en un safari / Pingüinos y glaciares",
+            "¿Dónde preferirías aterrizar…? En una ciudad sorpresa / En una playa sorpresa"
           ]
         },
         {
@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
             "Manda una pregunta cada vez y deja que responda a su ritmo. Que tarde unas horas en contestar es de lo más normal.",
             "Quédate con las de romper el hielo y las de elegir entre dos opciones: son rápidas de contestar desde el móvil y divertidas de responder.",
             "Contesta tú también a tu propia pregunta, para que parezca una charla y no un test.",
-            "El tono cuesta de leer por escrito, así que añade un emoji o una broma para que las preguntas coquetas sigan siendo ligeras.",
+            "Por escrito cuesta captar el tono, así que añade un emoji o una broma para que las preguntas coquetas sigan siendo ligeras.",
             "Si responde con mensajes cortos o se queda en silencio, afloja. Dos o tres preguntas seguidas sin respuesta son demasiadas."
           ]
         },
@@ -218,12 +218,12 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Detalles sobre sus ex o sus relaciones pasadas.",
-            "Qué siente por ti. Si quieres saberlo, invítale a un café y dilo cara a cara, con cariño y sin presión.",
-            "Temas pesados como el dinero, la salud, los problemas familiares, la religión o la política, a menos que los saque ella o él.",
+            "Qué siente por ti. Si es lo que te ronda la cabeza, invítale a un café y cuéntale tú lo que sientes, cara a cara, con cariño y sin presión.",
+            "Temas pesados como el dinero, la salud, los problemas familiares, la religión o la política, a menos que saque el tema esa persona.",
             "Matrimonio, hijos o hacia dónde va esto.",
             "Cualquier cosa sobre su cuerpo o su vida privada, más allá de un cumplido amable.",
-            "Dónde vive exactamente o cuál es su rutina diaria. Ya lo contará cuando se sienta cómodo o cómoda.",
-            "Cualquier cosa que lo ponga en un aprieto, como «¿Por qué no me has contestado?»."
+            "Dónde vive exactamente o cuál es su rutina diaria. Ya te lo contará cuando haya confianza.",
+            "Cualquier cosa que le ponga en un aprieto, como «¿Por qué no me has contestado?»."
           ]
         }
       ]
@@ -260,7 +260,7 @@ const article: TranslatedArticle = {
               "Preguntas coquetas para parejas"
             ]
           ],
-          "caption": "Baja de etapa solo cuando salga con naturalidad. No hay prisa."
+          "caption": "Pasa a la siguiente etapa solo cuando surja con naturalidad. No hay prisa."
         }
       ]
     },
@@ -272,13 +272,13 @@ const article: TranslatedArticle = {
           "items": [
             "Abre [Preguntas para una primera cita](/es/juegos/preguntas-para-una-primera-cita/) y elige **Mismo móvil** o **En línea**.",
             "Elige un pack (o **Mezcla**) y 10 o 20 cartas, y toca **Empezar**.",
-            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale el enlace de invitación o el código. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "Lean cada carta en voz alta, respondan con sus palabras, hagan una pregunta más y toquen **Siguiente carta**. Salta las que no te apetezca contestar."
+            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale el enlace de invitación o el código. Puede unirse desde su móvil o su ordenador, sin crear una cuenta.",
+            "Lean cada carta en voz alta, respondan con sus palabras, tiren del hilo con una pregunta más y toquen **Siguiente carta**. Sáltense las que no les apetezca contestar."
           ]
         },
         {
           "type": "p",
-          "text": "Propónselo solo si le apetece; algo como «¿Probamos un juego rápido de preguntas?» funciona muy bien. Si te gusta el formato de adivinar, [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/) y [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/) te dejan elegir y adivinar la respuesta del otro, y [Preguntas coquetas para parejas](/es/juegos/preguntas-coquetas-para-parejas/) tiene las cartas coquetas. Más ideas: nuestras [preguntas para una primera cita](/es/guias/preguntas-primera-cita/), las [preguntas de Esto o Aquello](/es/guias/preguntas-esto-o-aquello-para-parejas/) o la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
+          "text": "Propónselo sin presión; algo como «¿Probamos un juego rápido de preguntas?» funciona muy bien. Si te gusta el formato de adivinar, [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/) y [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/) les dejan elegir y adivinar la respuesta de la otra persona, y [Preguntas coquetas para parejas](/es/juegos/preguntas-coquetas-para-parejas/) tiene las cartas coquetas. Más ideas: nuestras [preguntas para una primera cita](/es/guias/preguntas-primera-cita/), las [preguntas de Esto o Aquello](/es/guias/preguntas-esto-o-aquello-para-parejas/) o la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
         }
       ]
     }
@@ -290,7 +290,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué preguntas divertidas se le pueden hacer a tu crush por mensaje?",
-      "Las de «¿qué prefieres?» y las de elegir entre dos opciones funcionan mejor, porque se contestan rápido y dan pie a bromear. Manda una cada vez y contéstala tú también."
+      "Las de «¿Qué prefieres?» y las opiniones picantes son las que mejor funcionan, porque se contestan rápido y dan pie a bromear. Manda una cada vez y contéstala tú también."
     ],
     [
       "¿Cómo hacerle preguntas a tu crush sin que resulte incómodo?",
@@ -302,11 +302,11 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué no se debe preguntar a tu crush?",
-      "Evita lo que lo ponga en un aprieto o sea privado: detalles de sus ex, qué siente por ti, temas pesados, dónde vive exactamente o cualquier cosa sobre su cuerpo. Déjalo para más adelante o para cuando lo saque esa persona."
+      "Evita lo que le ponga en un aprieto o sea privado: detalles de sus ex, qué siente por ti, temas pesados, dónde vive exactamente o cualquier cosa sobre su cuerpo. Déjalo para más adelante o para cuando lo saque esa persona."
     ],
     [
       "¿Podemos jugar en línea a un juego de preguntas y es gratis?",
-      "Sí. Preguntas para una primera cita tiene las preguntas para romper el hielo, otras más profundas y más, y se juega en un solo móvil o en línea mandando un enlace de invitación. Es gratis, sin descargas y sin cuenta."
+      "Sí. «Preguntas para una primera cita» tiene preguntas para romper el hielo, otras más profundas y muchas más, y se juega en un solo móvil o en línea mandando un enlace de invitación. Es gratis, sin descargas y sin cuenta."
     ]
   ],
   "related": [

@@ -21,7 +21,7 @@ export const mostlikely: DeckMeta = {
   },
   "blurb": {
     "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
-    "es": "Contad hasta tres y señalad: ¿tú o tu pareja? 100 preguntas divertidas de «quién es más probable que» para parejas.",
+    "es": "Cuenten hasta tres y señalen: ¿tú o tu pareja? 100 preguntas divertidas de «quién es más probable que» para parejas.",
     "pt": "Contem até três e apontem: você ou seu par? 100 perguntas divertidas de \"quem é mais provável\" para casais.",
     "tr": "Üçe kadar sayın ve gösterin: sen mi, partnerin mi? Çiftler için 100 eğlenceli «hangimiz daha olası» sorusu.",
     "fr": "Comptez jusqu'à trois et pointez : toi ou l'autre ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
@@ -34,9 +34,9 @@ export const mostlikely: DeckMeta = {
       "Agree or not, tell the story behind it and laugh."
     ],
     "es": [
-      "Leed la carta y contad hasta tres juntos.",
-      "Los dos señaláis a quien creéis: a ti o a tu pareja.",
-      "Coincidáis o no, contad la historia y reíos."
+      "Lean la carta y cuenten juntos hasta tres.",
+      "Señalen los dos a quien crean: a ti o a tu pareja.",
+      "Coincidan o no, cuenten la historia y ríanse."
     ],
     "pt": [
       "Leiam a carta e contem até três juntos.",
@@ -61,7 +61,7 @@ export const mostlikely: DeckMeta = {
   },
   "intro": {
     "en": "Each card asks who is more likely to do something. Read it out loud, count to three, then both point at who you think it is: yourself or your partner. Agree or not, there is always a story to tell.",
-    "es": "Cada carta pregunta quién de los dos es más probable que haga algo. Leedla en voz alta, contad hasta tres y señalad los dos a quien creáis: a vosotros mismos o al otro. Coincidáis o no, siempre hay una historia que contar.",
+    "es": "Cada carta pregunta quién de los dos es más probable que haga algo. Léanla en voz alta, cuenten hasta tres y señalen los dos a quien crean: a sí mismos o al otro. Coincidan o no, siempre hay una historia que contar.",
     "pt": "Cada carta pergunta quem tem mais chance de fazer algo. Leiam em voz alta, contem até três e os dois apontam quem acham que é: você ou seu par. Concordando ou não, sempre tem uma história para contar.",
     "tr": "Her kart, kimin bir şeyi yapma ihtimalinin daha yüksek olduğunu sorar. Yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi. Aynı fikirde olsanız da olmasanız da anlatacak bir hikâye çıkar.",
     "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne qui vous semble la bonne : vous-même ou l'autre. D'accord ou non, il y a toujours une histoire à raconter.",
@@ -69,7 +69,7 @@ export const mostlikely: DeckMeta = {
   },
   "hint": {
     "en": "Read it out loud, count to three and both point: you or your partner.",
-    "es": "Léela en voz alta, contad hasta tres y señalad: ¿tú o tu pareja?",
+    "es": "Léanla en voz alta, cuenten hasta tres y señalen: ¿tú o tu pareja?",
     "pt": "Leia em voz alta, contem até três e apontem: você ou seu par.",
     "tr": "Yüksek sesle okuyun, üçe kadar sayın ve gösterin: kendiniz mi, partneriniz mi?",
     "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : vous ou l'autre.",

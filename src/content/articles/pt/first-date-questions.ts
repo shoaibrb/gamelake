@@ -25,7 +25,7 @@ const article: TranslatedArticle = {
           "Com o que você trabalha e do que mais gosta nisso?",
           "Café, chá ou outra coisa para começar a manhã?",
           "Qual pequeno detalhe sempre melhora o seu dia?",
-          "Você é de acordar cedo ou de virar a noite? Vale a verdade.",
+          "Você é de acordar cedo ou de virar a noite? Sem mentir!",
           "Qual é a sua comida de conforto de sempre?",
           "Qual é o primeiro lugar da sua cidade aonde você levaria uma visita?",
           "Você cozinha? Qual é o prato que mais te dá orgulho?",

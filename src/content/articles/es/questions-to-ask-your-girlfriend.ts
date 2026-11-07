@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Elige un momento tranquilo, lee una en voz alta y respóndela tú también: funciona mejor como un intercambio que como un interrogatorio. Salta las que no encajen. Todas son cartas reales de nuestros juegos gratis para parejas, y cada grupo indica de cuál, para que puedas seguir jugando allí."
+          "text": "Elige un momento tranquilo, lee una en voz alta y respóndela tú también: funciona mejor como un intercambio que como un interrogatorio. Sáltate las que no encajen. Todas son cartas reales de nuestros juegos gratis para parejas, y cada grupo indica de cuál, para que puedas seguir jugando allí."
         },
         {
           "type": "h3",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Del juego [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/), packs «Favoritos» y «Hábitos diarios». Pídele que elija la respuesta que más va con ella y adivina antes de que la diga. Las opciones van entre paréntesis."
+          "text": "Del juego [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/), packs «Favoritos» y «Hábitos diarios». Pídele que elija la respuesta que más la represente e intenta adivinarla antes de que te la diga. Las opciones van entre paréntesis."
         },
         {
           "type": "ol",
@@ -234,10 +234,10 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Asigna un grupo a cada momento de la noche: las divertidas mientras llega la comida, las de ustedes con el postre y las del futuro en el paseo de vuelta.",
+            "Asigna un grupo a cada momento de la noche: las divertidas mientras llega la comida, las de «Sobre ustedes» con el postre y las del futuro en el paseo de vuelta.",
             "Guarden los móviles, salvo que jueguen las cartas desde uno solo.",
             "Túrnense para elegir la siguiente pregunta.",
-            "Termina con algo cálido: dile una cosa que hayas disfrutado de ella esta noche."
+            "Termina con algo bonito: dile qué es lo que más has disfrutado de estar con ella esta noche."
           ]
         },
         {
@@ -278,7 +278,7 @@ const article: TranslatedArticle = {
               "En una llamada hay tiempo y atención para respuestas más largas."
             ]
           ],
-          "caption": "No hay un orden obligatorio. Sigue su estado de ánimo."
+          "caption": "No hay un orden obligatorio. Déjense llevar por el momento."
         }
       ]
     },
@@ -290,8 +290,8 @@ const article: TranslatedArticle = {
           "items": [
             "Abre [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/) (o cualquier juego de los grupos de arriba) y elige **Mismo móvil** o **En línea**.",
             "Elige un pack (o **Mezcla**) y el número de rondas o cartas, y toca **Empezar**.",
-            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale el enlace de invitación o el código de 6 caracteres. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "En los mazos de cartas, lean cada carta en voz alta, respondan, hagan una pregunta más y toquen **Siguiente carta**. En ¿Cuánto me conoces? y Opiniones picantes para parejas cada uno responde en secreto, adivina lo que eligió el otro y después lo comparan."
+            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale el enlace de invitación o el código de 6 caracteres. Ella puede unirse desde su móvil o su ordenador, sin crear una cuenta.",
+            "En los juegos de conversación, lean cada carta en voz alta, respondan, tiren del hilo con una pregunta más y toquen **Siguiente carta**. En «¿Cuánto me conoces?» y «Opiniones picantes para parejas», cada uno responde en secreto, adivina lo que eligió el otro y después lo comparan."
           ]
         },
         {
@@ -305,7 +305,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Hace tiempo que se estudia cómo compartir cosas personales poco a poco ayuda a sentirse cerca. Un estudio conocido de 1997, del psicólogo Arthur Aron y su equipo, pidió a parejas de desconocidos que respondieran 36 preguntas cada vez más personales, y después dijeron sentirse más cerca. Eso no significa que una lista de preguntas cree amor. Sí sugiere que turnarse, escuchar y abrirse un poco más cada vez es una buena forma de conectar, que es como están pensadas estas cartas."
+          "text": "Hace tiempo que se estudia cómo abrirse poco a poco ayuda a sentirse más cerca. Un estudio conocido de 1997, del psicólogo Arthur Aron y su equipo, pidió a parejas de desconocidos que respondieran 36 preguntas cada vez más personales, y después dijeron sentirse más cerca. Eso no significa que una lista de preguntas cree amor. Sí sugiere que turnarse, escuchar y abrirse un poco más cada vez es una buena forma de conectar, y así están pensadas estas cartas."
         }
       ]
     }
@@ -313,23 +313,23 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "¿Qué preguntas se le pueden hacer a tu novia?",
-      "Las buenas son concretas y abiertas, como «¿Cuándo te sientes más tú?» o «¿Qué tienes en tu lista de «algún día» que casi no le has contado a nadie?». Invitan a contar una historia, no a decir sí o no. Esta guía tiene 116, agrupadas en seis temas."
+      "Las buenas son concretas y abiertas, como «¿Cuándo te sientes más tú?» o «¿Qué tienes en tu lista de “algún día” que casi no le has contado a nadie?». Invitan a contar una historia, no a decir sí o no. Esta guía tiene 116, agrupadas en seis temas."
     ],
     [
       "¿Qué preguntas hacerle a tu novia por mensaje?",
-      "Las cortas y con opciones, enviadas de una en una, como las de gustos y opiniones picantes. Mantén un tono ligero y juguetón, y deja las profundas para una llamada o una noche juntos."
+      "Las cortas y con opciones, de una en una, como las de gustos o las opiniones picantes. Mantén un tono ligero y juguetón, y deja las profundas para una llamada o una noche juntos."
     ],
     [
       "¿Qué preguntar a tu novia al principio de la relación?",
-      "Empieza por Para conocerla mejor y Divertidas y absurdas: gustos, costumbres y elecciones ligeras. Pasa a Preguntas profundas y El futuro cuando los dos estén a gusto."
+      "Empieza por «Para conocerla mejor» y «Divertidas y absurdas»: gustos, costumbres y elecciones ligeras. Pasa a «Preguntas profundas» y «El futuro» cuando los dos se sientan a gusto."
     ],
     [
       "¿Cómo se juega con cartas en lugar de solo leer las preguntas?",
-      "Abre el juego, elige Mismo móvil o En línea, escoge un pack y toca Empezar. Lean cada carta en voz alta y respondan con sus palabras; en los juegos de adivinar, respondan en secreto y adivinen lo que eligió el otro."
+      "Abre el juego, elige **Mismo móvil** o **En línea**, escoge un pack y toca **Empezar**. Lean cada carta en voz alta y respondan con sus palabras; en los juegos de adivinar, respondan en secreto y adivinen lo que eligió el otro."
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. Elige **En línea**, toca **Jugar con un amigo**, crea una mesa y mándale el enlace o el código. Los dos ven la misma carta a la vez, desde cualquier lugar."
+      "Sí. Elige **En línea**, toca **Jugar con un amigo**, crea una mesa y mándale el enlace o el código. Los dos ven la misma carta a la vez, estén donde estén."
     ],
     [
       "¿Es gratis?",

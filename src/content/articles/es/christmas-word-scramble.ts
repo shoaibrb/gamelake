@@ -112,7 +112,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lee las palabras desordenadas en voz alta y da un punto a quien grite primero la respuesta, o haced equipos y competid con la lista difícil. Para imprimir los pasatiempos, usa el botón de imprimir del navegador: las soluciones están en su propia sección al final, así puedes dejar de imprimir antes.",
+          text: "Lee las palabras desordenadas en voz alta y da un punto a quien grite primero la respuesta, o hagan equipos y compitan con la lista difícil. Para imprimir los pasatiempos, usa el botón de imprimir del navegador: las soluciones están en su propia sección al final, así puedes dejar de imprimir antes.",
         },
         {
           type: "p",

@@ -222,7 +222,7 @@ const article: Article = {
             [
               "1. Pick a slot",
               "1 min",
-              "Same day and time each week, phones away, a drink in hand. Sunday evening works for many couples."
+              "Same time each week, phones away and a drink in hand (Sunday evening suits many couples)."
             ],
             [
               "2. Appreciate",
@@ -237,7 +237,7 @@ const article: Article = {
             [
               "4. Ask for one thing",
               "3 min",
-              "Each say one small thing that would help next week. Agree on it, or offer another idea."
+              "Each name one small thing that would help next week, and agree on it together."
             ],
             [
               "5. Finish light",
@@ -349,11 +349,11 @@ const article: Article = {
     ],
     [
       "What questions should we ask each other every week?",
-      "Try two or three from the weekly check-in group, such as what you appreciated, what helped most this week, and one small thing that would help next week. Keep it to about 20 minutes and end on something light."
+      "Try two or three from the weekly check-in group, such as one way you could support each other better, what you wish you had more time for, and one thing that would make you feel loved this week. Keep it to about 20 minutes and end on something light."
     ],
     [
       "How do you play the question cards online?",
-      "Open the game, choose Online, tap Play a friend and Create table, then send your partner the link or code. You see the same card at the same time, read it aloud and answer in your own words. There are no points."
+      "Open the game, choose Online, tap Play a friend and Create table, then send your partner the link or code. You see the same card at the same time, read it aloud and answer in your own words. Deep Questions for Couples keeps no score."
     ],
     [
       "What if a question leads to an argument?",

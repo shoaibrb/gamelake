@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
     {
       heading: "Un ejemplo resuelto",
       blocks: [
-        { type: "p", text: "Tu equipo puja **300** con corazones de triunfo. Tú cantas una escalera (150) y tu compañera un pinochle (40): **190 de cantos**. En las bazas ganáis 13 cartas que puntúan más la última baza: **140**. Total 330 ≥ 300, así que os anotáis 330. Si solo hubierais hecho 100 en bazas (290 en total), no habríais cumplido y os anotaríais **−300**." },
+        { type: "p", text: "Tu equipo puja **300** con corazones de triunfo. Tú cantas una escalera (150) y tu compañera un pinochle (40): **190 de cantos**. En las bazas ganan 13 cartas que puntúan más la última baza: **140**. Total 330 ≥ 300, así que se anotan 330. Si solo hubieran hecho 100 en bazas (290 en total), no habrían cumplido y se anotarían **−300**." },
         { type: "tip", text: "Antes de pujar, suma tus cantos y cuenta con que tu compañero aporte entre 20 y 40 más. Entre equipos parejos, las bazas suelen repartirse más o menos 125–125." },
       ],
     },

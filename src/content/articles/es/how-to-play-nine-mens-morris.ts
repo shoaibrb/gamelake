@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Reglas del Juego del Molino para principiantes: el tablero, colocar y mover fichas, los molinos, quitar fichas, volar con tres y cómo ganar.",
   published: "2026-11-06",
   updated: "2026-11-06",
-  answer: "En el Juego del Molino cada jugador tiene **9 fichas**. Primero las **colocáis** por turnos en los 24 puntos del tablero y después las **deslizáis** por las líneas hasta un punto vecino libre. Tres fichas tuyas en línea forman un **molino**, que te deja **quitar una ficha a tu rival**. Ganas cuando a tu rival le quedan **dos fichas** o **no puede mover**.",
+  answer: "En el Juego del Molino cada jugador tiene **9 fichas**. Primero las **colocan** por turnos en los 24 puntos del tablero y después las **deslizan** por las líneas hasta un punto vecino libre. Tres fichas tuyas en línea forman un **molino**, que te deja **quitar una ficha a tu rival**. Ganas cuando a tu rival le quedan **dos fichas** o **no puede mover**.",
   sections: [
     {
       heading: "El tablero",
@@ -27,7 +27,7 @@ const article: TranslatedArticle = {
     },
     {
       heading: "Fase 1: colocar",
-      blocks: [{ type: "p", text: "Por turnos, poned una ficha en cualquier punto libre hasta que las 18 estén en el tablero. Ya durante la colocación, tres en línea forman un molino." }],
+      blocks: [{ type: "p", text: "Por turnos, pongan una ficha en cualquier punto libre hasta que las 18 estén en el tablero. Ya durante la colocación, tres en línea forman un molino." }],
     },
     {
       heading: "Fase 2: mover",

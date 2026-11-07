@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
             "Elige dos palabras de la misma longitud que vayan juntas: una pareja (RANA, SAPO), un tema (PEZ, MAR) o algo divertido (NIEVE, QUESO).",
             "Intenta unirlas, escribiendo cada paso debajo del anterior.",
             "Cuando encuentres una escalera, busca otra más corta. La más corta que encuentres es tu par.",
-            "Intercámbiala con un amigo y mirad quién la sube en menos pasos.",
+            "Intercámbiala con un amigo y miren quién la sube en menos pasos.",
           ],
         },
         {

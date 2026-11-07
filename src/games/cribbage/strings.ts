@@ -154,7 +154,7 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
     and: "and",
   },
   es: {
-    help: "Echa 2 cartas a la cuna y luego jugad por turnos sin pasar de 31: suma quinces, parejas y escaleras. Después cuenta tu mano con la carta de corte. Gana quien llega antes a 121.",
+    help: "Echa 2 cartas a la cuna y luego jueguen por turnos sin pasar de 31: suma quinces, parejas y escaleras. Después cuenta tu mano con la carta de corte. Gana quien llega antes a 121.",
     you: "Tú",
     cribOf: (n, y) => (y ? "Tu cuna" : `Cuna de ${n}`),
     crib: "Cuna",

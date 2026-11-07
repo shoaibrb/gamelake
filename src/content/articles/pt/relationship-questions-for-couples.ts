@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "perguntas-para-casais",
   "game": "deepquestions",
   "title": "Perguntas para casais: mais de 100 perguntas para fazer ao seu par",
-  "seoTitle": "Perguntas para casais: mais de 100 | GameLake",
+  "seoTitle": "Perguntas para casais: 100+ ideias para conversar | GameLake",
   "description": "Mais de 100 perguntas para casais: conversa semanal, valores, proximidade, reconciliação, futuro e diversão. Com rotina de 20 minutos e jogo grátis online.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Escolham um grupo, leiam uma pergunta em voz alta e respondam com suas palavras. Pulem o que não quiserem responder. Todas as perguntas abaixo são cartas reais dos jogos para casais do GameLake, então vocês também podem jogá-las como cartas."
+          "text": "Escolham um grupo, leiam uma pergunta em voz alta e respondam com suas palavras. Pulem o que não quiserem responder. Todas as perguntas abaixo são cartas reais dos jogos para casais do GameLake, então também dá para jogá-las online."
         },
         {
           "type": "h3",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Para dizer em voz alta o que é mais terno. Nas cartas das linguagens do amor, cada um escolhe a resposta que mais combina com seu jeito de sentir. De [36 perguntas para se apaixonar](/pt/jogos/36-perguntas-para-se-apaixonar/), [Nossa história: memórias](/pt/jogos/perguntas-de-aniversario-de-namoro/), [Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) e [Teste das linguagens do amor](/pt/jogos/teste-linguagens-do-amor/)."
+          "text": "Para dizer em voz alta as coisas mais carinhosas. Nas cartas das linguagens do amor, cada um escolhe a resposta que mais combina com seu jeito de sentir. De [36 perguntas para se apaixonar](/pt/jogos/36-perguntas-para-se-apaixonar/), [Nossa história: memórias](/pt/jogos/perguntas-de-aniversario-de-namoro/), [Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) e [Teste das linguagens do amor](/pt/jogos/teste-linguagens-do-amor/)."
         },
         {
           "type": "ol",
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Desacordos e reconciliação com calma"
+          "text": "Desentendimentos e reconciliação"
         },
         {
           "type": "p",
@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Para rir no fim de uma conversa. Com as cartas de bandeira vermelha ou verde, digam o que é para cada um e por quê. De [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/) e [Bandeira vermelha ou verde](/pt/jogos/bandeira-vermelha-ou-verde/)."
+          "text": "Para rir no fim de uma conversa. Nas cartas de Bandeira vermelha ou verde, cada um diz se o hábito é bandeira verde ou vermelha, e por quê. De [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/) e [Bandeira vermelha ou verde](/pt/jogos/bandeira-vermelha-ou-verde/)."
         },
         {
           "type": "ol",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             [
               "1. Escolham um horário",
               "1 min",
-              "No mesmo dia e hora toda semana, sem celulares e com algo para beber. Domingo à noite funciona para muitos casais."
+              "Mesmo dia e hora toda semana, sem celular e com algo para beber (domingo à noite costuma funcionar)."
             ],
             [
               "2. Agradeçam",
@@ -231,14 +231,14 @@ const article: TranslatedArticle = {
               "Cada um diz uma coisa que valorizou no outro nesta semana."
             ],
             [
-              "3. Façam o check-in",
+              "3. Conversem",
               "10 min",
               "Peguem duas ou três perguntas de **Perguntas para o papo semanal**, ou uma de outro grupo."
             ],
             [
               "4. Peçam uma coisa",
               "3 min",
-              "Cada um diz algo pequeno que ajudaria na próxima semana. Combinem como fazer ou proponham outra ideia."
+              "Cada um pede algo pequeno para a próxima semana, e vocês combinam como fazer."
             ],
             [
               "5. Terminem leve",
@@ -256,7 +256,7 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Guardem os celulares ou deixem-nos virados para baixo. A atenção é o maior presente.",
+            "Guardem os celulares ou deixem a tela virada para baixo. A atenção é o maior presente.",
             "Deixe seu par terminar. Uma pausa não é um convite para interromper.",
             "Faça mais uma pergunta antes de contar a sua resposta: \"Como foi?\" ou \"Conta mais.\"",
             "Fale por você (\"Eu me senti...\", \"Eu adoraria...\") em vez de \"você sempre...\".",
@@ -270,7 +270,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Que grupo para cada momento",
+      "heading": "Qual tema escolher para cada momento",
       "blocks": [
         {
           "type": "table",
@@ -296,14 +296,14 @@ const article: TranslatedArticle = {
               "O que é terno fica mais fácil de dizer quando vocês estão à vontade."
             ],
             [
-              "**Desacordos e reconciliação**",
+              "**Desentendimentos e reconciliação**",
               "Depois de um momento tenso, já com calma",
               "Mantêm o foco no que ajuda, não na culpa."
             ],
             [
               "**Futuro e planos**",
               "Ano novo, uma viagem ou uma decisão importante",
-              "Sonhos pedem muitas perguntas e planos em comum."
+              "Sonhar juntos rende muitas perguntas e planos em comum."
             ],
             [
               "**Perguntas divertidas**",
@@ -329,7 +329,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) tem 100 perguntas em quatro pacotes e não há pontos: ele só leva vocês de carta em carta. Se vocês também gostam de jogos de adivinhar, experimentem nossas [perguntas Isto ou Aquilo para casais](/pt/guias/isto-ou-aquilo-para-casais/), o [quanto você conhece seu par](/pt/guias/o-quanto-voce-conhece-seu-par/) ou a lista completa de [jogos para casais](/pt/jogos-para-casais/)."
+          "text": "[Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) tem 100 perguntas em quatro pacotes e não tem pontuação: é só ir de carta em carta. Se vocês também gostam de jogos de adivinhar, experimentem nossas [perguntas Isto ou Aquilo para casais](/pt/guias/isto-ou-aquilo-para-casais/), o guia [O quanto você conhece seu par](/pt/guias/o-quanto-voce-conhece-seu-par/) ou a lista completa de [jogos para casais](/pt/jogos-para-casais/)."
         }
       ]
     },
@@ -346,7 +346,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quais são boas perguntas para fazer ao seu par?",
-      "As boas são abertas e específicas, como \"O que eu faço de pequeno que faz você se sentir amado?\" ou \"Para o que você queria que a gente tivesse mais tempo?\". Elas pedem histórias e necessidades, não sim ou não. Este guia tem 107, agrupadas por objetivo."
+      "As boas são abertas e específicas, como \"De que maneira eu poderia te apoiar melhor agora?\" ou \"Para o que você gostaria que tivéssemos mais tempo?\". Elas pedem histórias e necessidades, não sim ou não. Este guia tem 107, agrupadas por objetivo."
     ],
     [
       "Que perguntas podemos fazer um ao outro toda semana?",
@@ -358,7 +358,7 @@ const article: TranslatedArticle = {
     ],
     [
       "E se uma pergunta virar discussão?",
-      "Façam uma pausa. Voltem à pergunta quando os dois estiverem calmos, ou pulem. O grupo de desacordos e reconciliação é para momentos de calma, e as cartas não substituem o apoio de um profissional se vocês estiverem passando por um momento difícil."
+      "Façam uma pausa. Voltem à pergunta quando os dois estiverem calmos, ou pulem. O grupo de desentendimentos e reconciliação é para momentos de calma, e as cartas não substituem o apoio de um profissional se vocês estiverem passando por um momento difícil."
     ],
     [
       "Podemos jogar online ou à distância?",

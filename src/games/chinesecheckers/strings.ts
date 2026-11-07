@@ -106,7 +106,7 @@ const es: CCStrings = {
   friends: "Amigos",
   setupTitle: "¿Quién juega?",
   setupBots: "Tú contra Hops y sus amigos de la charca.",
-  setupFriends: "Pasad el móvil: todos juegan en esta pantalla.",
+  setupFriends: "Pasen el móvil: todos juegan en esta pantalla.",
   players: (n) => `${n} jugadores`,
   start: "Empezar",
   names: ["Tú", "Hops", "Pip", "Shelly", "Finn", "Lily"],

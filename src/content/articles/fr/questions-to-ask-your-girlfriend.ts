@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "116 questions à poser à sa copine, par thème : mieux la connaître, profondes, drôles, tendres, sur vous deux et l'avenir. Astuces et jeu en ligne gratuit.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Les meilleures **questions à poser à sa copine** sont précises, curieuses et faciles à raconter en une histoire : un coup de cœur, un souvenir, un projet, une petite taquinerie. Voici 116 questions en six thèmes, de la découverte à l'humour, à la tendresse et à l'avenir. Vous pouvez les lire ici ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/me-connais-tu-bien-quiz/), sur un seul téléphone ou à distance.",
+  "answer": "Les meilleures **questions à poser à sa copine** sont précises et curieuses, et elles appellent une petite histoire : un coup de cœur, un souvenir, un projet, une taquinerie. Voici 116 questions en six thèmes, de la découverte à l'humour, à la tendresse et à l'avenir. Vous pouvez les lire ici ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/me-connais-tu-bien-quiz/), sur un seul téléphone ou à distance.",
   "sections": [
     {
       "heading": "116 questions à poser à sa copine, par thème",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Du jeu [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/), paquets « Favoris » et « Habitudes ». Demandez-lui de choisir la réponse qui lui ressemble le plus, et devinez avant qu'elle ne la dise. Les options sont entre parenthèses."
+          "text": "Du jeu [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/), packs « Favoris » et « Habitudes ». Demandez-lui de choisir la réponse qui lui ressemble le plus, et devinez avant qu'elle ne la dise. Les options sont entre parenthèses."
         },
         {
           "type": "ol",
@@ -38,17 +38,17 @@ const article: TranslatedArticle = {
             "À l'écran, j'adore les histoires… (Vraiment drôles / Pleines de mystère / Qui font chaud au cœur / D'aventures épiques)",
             "Un jour de pluie, j'ai envie de… (Lire avec un thé chaud / Enchaîner des séries / Cuisiner un bon plat / Faire une longue sieste)",
             "Ma façon préférée d'écouter de la musique : (Au casque en marchant / Fort dans la voiture / En concert / En fond en cuisinant)",
-            "Quand je suis stressé(e), je… (Me tais / Dis tout / Range ou nettoie / Grignote)",
-            "Le matin, je suis… (Debout dès la 1re sonnerie / Roi/reine du snooze / Lent(e), café d'abord / Joyeux(se) à l'excès)",
+            "Quand je suis stressée, je… (Me tais / Dis tout / Range ou nettoie / Grignote)",
+            "Le matin, je suis… (Debout dès la 1re sonnerie / Reine du snooze / Lente, café d'abord / Joyeuse à l'excès)",
             "Quand je n'arrive pas à dormir, je… (Scrolle sur mon téléphone / Laisse mes pensées filer / Lis un peu / Vais chercher un snack)",
             "Après une longue journée, je veux… (Canapé et série / Marcher ou faire du sport / Cuisiner un bon dîner / Voir des amis)",
             "Mon heure de coucher habituelle : (Avant 22 h / Vers 23 h / Après minuit / Quand je m'endors)",
             "Quand les plans changent à la dernière minute… (Je m'adapte / Il me faut un instant / Je refais vite un plan / Au fond, j'adore)",
             "Mon style de messages : (Réponses instantanées / Je réponds quand je peux / Des vocaux / Mèmes et émojis)",
             "Me préparer pour sortir me prend… (10 minutes / Environ 30 minutes / Une heure ou plus / Ça dépend du plan)",
-            "Quand je suis très heureux(se), je… (Chante ou fredonne / Ris aux éclats / Le dis à tout le monde / Souris en silence)",
+            "Quand je suis très heureuse, je… (Chante ou fredonne / Ris aux éclats / Le dis à tout le monde / Souris en silence)",
             "Quand je fais la queue, je… (Scrolle sur mon téléphone / Observe les gens / Rêvasse / M'impatiente)",
-            "Pour me ressourcer, il me faut… (Du temps seul(e) / Du temps avec toi / Du temps entre amis / Du temps dans la nature)",
+            "Pour me ressourcer, il me faut… (Du temps seule / Du temps avec toi / Du temps entre amis / Du temps dans la nature)",
             "Dans un désaccord, j'ai tendance à… (Le dire tout de suite / Me calmer d'abord / Réfléchir, puis parler / Faire une blague)",
             "En rentrant, je commence par… (Enfiler du confortable / Ouvrir le frigo / Me jeter sur le canapé / Mettre de la musique)"
           ]
@@ -79,7 +79,7 @@ const article: TranslatedArticle = {
             "Qu'y a-t-il sur ta liste « un jour » dont tu n'as presque parlé à personne ?",
             "Qu'est-ce qui t'inquiète un peu dans le fait de vieillir, et qu'est-ce qui t'enthousiasme ?",
             "Quel rêve as-tu laissé de côté et voudrais-tu peut-être ressusciter ?",
-            "Qu'est-ce qui te rendrait fier(ère) en repensant à cette décennie ?"
+            "Qu'est-ce qui te rendrait fière en repensant à cette décennie ?"
           ]
         },
         {
@@ -126,13 +126,13 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Que te fait mon rire ?",
+            "Qu'est-ce que ça te fait, quand je ris ?",
             "Quelle petite manie à moi trouves-tu adorable ?",
             "Quel compliment aimerais-tu me faire plus souvent ?",
             "Qu'est-ce que tu aimes le plus dans notre façon de parler ensemble ?",
             "Quel souvenir de nous te fait sourire quand personne ne te voit ?",
             "Que ressens-tu quand j'entre dans la pièce ?",
-            "Avec moi, quand te sens-tu le plus spécial(e) ?",
+            "Avec moi, quand te sens-tu le plus spéciale ?",
             "Si tu pouvais figer un moment avec moi, lequel choisirais-tu ?",
             "Quelle est la phrase la plus ringarde qui marcherait vraiment sur toi ?",
             "Que m'enverrais-tu à 17 h pour avoir toute mon attention ?",
@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "De [Notre histoire : souvenirs](/fr/jeux/questions-anniversaire-de-couple/) et du paquet « Nous deux » de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/)."
+          "text": "De [Notre histoire : souvenirs](/fr/jeux/questions-anniversaire-de-couple/) et du pack « Nous deux » de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/)."
         },
         {
           "type": "ol",
@@ -164,7 +164,7 @@ const article: TranslatedArticle = {
             "Que retiens-tu de notre premier rendez-vous : où on est allés, ce qu'on a mangé, de quoi on a parlé ?",
             "Quel petit détail des débuts n'as-tu jamais oublié ?",
             "Quelle chanson, quel endroit ou quelle odeur te ramène direct à nos débuts ?",
-            "Quand t'es-tu senti(e) complètement toi-même avec moi pour la première fois ?",
+            "Quand t'es-tu sentie complètement toi-même avec moi pour la première fois ?",
             "Te souviens-tu de la première fois où l'un de nous a dit « je t'aime » ? Qu'as-tu ressenti ?",
             "Quelle blague n'est comprise que par nous deux, et comment est-elle née ?",
             "Quel endroit te semble maintenant être « le nôtre » ?",
@@ -172,7 +172,7 @@ const article: TranslatedArticle = {
             "Quel moment tranquille à deux mettrais-tu dans un bocal pour le garder toujours ?",
             "À quel moment étions-nous totalement en phase sans dire un mot ?",
             "Quelle petite manie à moi as-tu fini par adorer avec le temps ?",
-            "Qu'as-tu appris de moi et dont tu es content(e) aujourd'hui ?",
+            "Qu'as-tu appris de moi et dont tu es contente aujourd'hui ?",
             "Quelle épreuve avons-nous surmontée ensemble et qui nous a rendus plus forts ?",
             "Quand as-tu compris que tu pouvais vraiment compter sur moi ?",
             "Comment nous sommes-nous changés l'un l'autre, en bien ?",
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Du paquet « Vers l'avenir » de [Notre histoire : souvenirs](/fr/jeux/questions-anniversaire-de-couple/) et du paquet « Rêves » de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/)."
+          "text": "Du pack « Vers l'avenir » de [Notre histoire : souvenirs](/fr/jeux/questions-anniversaire-de-couple/) et du pack « Rêves » de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/)."
         },
         {
           "type": "ol",
@@ -206,7 +206,7 @@ const article: TranslatedArticle = {
             "Mes vacances de rêve : (Une plage / Un city break / Une rando en montagne / Un road trip)",
             "Ma maison de rêve : (Une maison en bord de mer / Une cabane dans les bois / Un appart en ville / Une ferme à la campagne)",
             "Ce que j'aimerais le plus voir : (Les aurores boréales / Des ruines antiques / Une grande ville célèbre / Une cascade géante)",
-            "Dans cinq ans, j'espère… (Vivre ailleurs / Être posé(e) et heureux(se) / Évoluer dans ma carrière / Faire ce que j'aime)",
+            "Dans cinq ans, j'espère… (Vivre ailleurs / Être posée et heureuse / Évoluer dans ma carrière / Faire ce que j'aime)",
             "Ma retraite de rêve : (Voyager sans cesse / Un jardin et du calme / Au bord de la mer / Pleine de passions)",
             "Un jour, j'aimerais qu'on… (Fasse un grand voyage / Se crée un chez-nous / Apprenne un truc ensemble / Voie un lever de soleil)",
             "Le voyage que je ferais demain : (Une semaine à la plage / D'île en île / En train à travers un pays / Un chalet sous la neige)"
@@ -260,7 +260,7 @@ const article: TranslatedArticle = {
             [
               "Premiers rendez-vous et premières discussions",
               "**Mieux la connaître** et **Drôles et décalées**",
-              "Légères, faciles à répondre, et on apprend beaucoup vite."
+              "Légères et simples, elles en apprennent beaucoup, et vite."
             ],
             [
               "Par message",
@@ -270,7 +270,7 @@ const article: TranslatedArticle = {
             [
               "Soirée en amoureux",
               "**Tendres et complices**, puis **Sur vous deux**",
-              "On passe de l'espiègle au proche."
+              "On passe de la taquinerie à la tendresse."
             ],
             [
               "Appel à distance",
@@ -289,7 +289,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Ouvrez [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/) (ou n'importe quel jeu des groupes ci-dessus) et choisissez **Même téléphone** ou **En ligne**.",
-            "Choisissez un paquet (ou **Mélange**) et le nombre de manches ou de cartes, puis touchez **Commencer**.",
+            "Choisissez un pack (ou **Mélange**) et le nombre de manches ou de cartes, puis touchez **Commencer**.",
             "En ligne, touchez **Jouer avec un ami** puis **Créer la table**, et envoyez-lui le lien d'invitation ou le code à 6 caractères. Elle vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
             "Dans les jeux de cartes à discuter, lisez chaque carte à voix haute, répondez, posez une question de plus, puis touchez **Carte suivante**. Dans Me connais-tu bien ? et Avis tranchés pour couples, chacun répond en secret, devine le choix de l'autre, puis vous comparez."
           ]
@@ -301,11 +301,11 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Pourquoi poser des questions aide",
+      "heading": "Pourquoi les questions rapprochent",
       "blocks": [
         {
           "type": "p",
-          "text": "Les chercheurs étudient depuis longtemps la façon dont se confier peu à peu rapproche deux personnes. Une étude connue de 1997, menée par le psychologue Arthur Aron et ses collègues, a demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles ; elles ont ensuite dit se sentir plus proches. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Mais parler chacun son tour, écouter et s'ouvrir un peu plus à chaque fois semble une bonne façon de se rapprocher, et c'est ainsi que ces cartes sont pensées."
+          "text": "Les chercheurs étudient depuis longtemps la façon dont des confidences de plus en plus personnelles rapprochent deux personnes. Une étude connue de 1997, menée par le psychologue Arthur Aron et ses collègues, a demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles ; elles ont ensuite dit se sentir plus proches. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Mais parler chacun son tour, écouter et s'ouvrir un peu plus à chaque fois semble une bonne façon de se rapprocher, et c'est ainsi que ces cartes sont pensées."
         }
       ]
     }
@@ -313,7 +313,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quelles sont de bonnes questions à poser à sa copine ?",
-      "Les bonnes questions sont précises et ouvertes, comme « Quand te sens-tu le plus toi-même ? » ou « Qu'y a-t-il sur ta liste « un jour » dont tu n'as presque parlé à personne ? » Elles appellent une histoire, pas un oui ou un non. Ce guide en propose 116, classées en six thèmes."
+      "Les bonnes questions sont précises et ouvertes, comme « Quand te sens-tu le plus toi-même ? » ou « Qu'y a-t-il sur ta liste “un jour” dont tu n'as presque parlé à personne ? » Elles appellent une histoire, pas un oui ou un non. Ce guide en propose 116, classées en six thèmes."
     ],
     [
       "Quelles questions poser à sa copine par message ?",
@@ -325,7 +325,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment jouer avec des cartes plutôt que de simplement lire les questions ?",
-      "Ouvrez le jeu, choisissez Même téléphone ou En ligne, un paquet, puis touchez Commencer. Lisez chaque carte à voix haute et répondez avec vos mots ; dans les jeux où l'on devine, répondez en secret et devinez le choix de l'autre."
+      "Ouvrez le jeu, choisissez Même téléphone ou En ligne, puis un pack, et touchez Commencer. Lisez chaque carte à voix haute et répondez avec vos mots ; dans les jeux où l'on devine, répondez en secret et devinez le choix de l'autre."
     ],
     [
       "Peut-on jouer en ligne ou à distance ?",

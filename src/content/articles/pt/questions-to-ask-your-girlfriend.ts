@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Escolha um momento tranquilo, leia uma em voz alta e responda você também: funciona melhor como uma troca do que como um interrogatório. Pule as que não combinarem. Todas são cartas de verdade dos nossos jogos grátis para casais, e cada grupo diz de qual, para vocês continuarem jogando por lá."
+          "text": "Escolha um momento tranquilo, leia uma em voz alta e responda você também: funciona melhor como uma troca do que como um interrogatório. Pule as que não combinarem. Todas são cartas de verdade dos nossos jogos grátis para casais, e cada grupo indica de qual jogo vem, para vocês continuarem jogando por lá."
         },
         {
           "type": "h3",
@@ -247,7 +247,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Qual grupo para cada momento",
+      "heading": "Qual tema escolher para cada momento",
       "blocks": [
         {
           "type": "table",
@@ -264,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Por mensagem",
-              "Gostos e **Opiniões polêmicas**",
+              "**Gostos** e **Opiniões polêmicas**",
               "São curtas e as opções de resposta já vêm prontas."
             ],
             [
@@ -278,7 +278,7 @@ const article: TranslatedArticle = {
               "Numa ligação há tempo e atenção para respostas mais longas."
             ]
           ],
-          "caption": "Não há ordem obrigatória. Siga o humor dela."
+          "caption": "Não há ordem obrigatória. Siga o clima da conversa."
         }
       ]
     },
@@ -305,7 +305,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Há tempos se estuda como compartilhar coisas pessoais aos poucos ajuda as pessoas a se sentirem próximas. Um estudo conhecido de 1997, do psicólogo Arthur Aron e colegas, pediu que duplas de desconhecidos respondessem a 36 perguntas cada vez mais pessoais, e depois elas disseram se sentir mais próximas. Isso não significa que uma lista de perguntas crie amor. Sugere que revezar, ouvir e se abrir um pouco mais a cada vez é um bom jeito de criar conexão, e foi assim que estas cartas foram pensadas."
+          "text": "Há tempos se estuda como compartilhar coisas pessoais aos poucos ajuda as pessoas a se sentirem próximas. Um estudo conhecido de 1997, do psicólogo Arthur Aron e colegas, pediu que duplas de desconhecidos respondessem a 36 perguntas cada vez mais pessoais, e no fim os participantes disseram se sentir mais próximos. Isso não significa que uma lista de perguntas crie amor. Sugere que revezar, ouvir e se abrir um pouco mais a cada vez é um bom jeito de criar conexão, e foi assim que estas cartas foram pensadas."
         }
       ]
     }
@@ -313,7 +313,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quais são boas perguntas para fazer à namorada?",
-      "As boas são específicas e abertas, como “Quando você sente que é mais você?” ou “O que está na sua lista de \"um dia eu faço\" que você quase nunca contou a ninguém?”. Elas convidam a contar uma história, não a dizer sim ou não. Este guia tem 116, agrupadas em seis temas."
+      "As boas são específicas e abertas, como “Quando você sente que é mais você?” ou “O que está na sua lista de ‘um dia eu faço’ que você quase nunca contou a ninguém?”. Elas convidam a contar uma história, não a dizer sim ou não. Este guia tem 116, agrupadas em seis temas."
     ],
     [
       "Quais perguntas fazer à namorada por mensagem?",

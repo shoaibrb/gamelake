@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Es la flota más habitual, y significa que en 17 de las 100 casillas hay un barco escondido. Algunas versiones en papel usan más barcos y más pequeños; acordad...",
+          text: "Es la flota más habitual, y significa que en 17 de las 100 casillas hay un barco escondido. Algunas versiones en papel usan más barcos y más pequeños; acuerden...",
         },
       ],
     },

@@ -15,7 +15,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Pick the theme that fits the moment, read one aloud and let the conversation wander. Every question below is a real card from one of our free couples games, so you can also play them as cards. Skip anything he (or you) don't feel like answering."
+          "text": "Pick the theme that fits the moment, read one aloud and let the conversation wander. Every question below is a real card from one of our free couples games, so you can also play them as cards. Either of you can skip anything you'd rather not answer."
         },
         {
           "type": "h3",
@@ -280,7 +280,7 @@ const article: Article = {
             [
               "Long drive or a call from far away",
               "**The future** and the **quiz**",
-              "They keep the talk moving; the quiz also works online."
+              "They keep the conversation flowing, even from far away."
             ]
           ],
           "caption": "There is no required order. Follow the mood."
@@ -302,7 +302,7 @@ const article: Article = {
         },
         {
           "type": "p",
-          "text": "Across the six games used here there are more than 500 cards to explore. For more ideas, try our guides to [How Well Do You Know Me? questions](/guides/how-well-do-you-know-me-questions/), [deep questions for couples](/guides/deep-questions-for-couples/) and [first date questions](/guides/first-date-questions/), or browse all [games for couples](/couples-games/)."
+          "text": "Across the six games quoted here, there are more than 500 cards to explore. For more ideas, try our guides to [How Well Do You Know Me? questions](/guides/how-well-do-you-know-me-questions/), [deep questions for couples](/guides/deep-questions-for-couples/) and [first date questions](/guides/first-date-questions/), or browse all [games for couples](/couples-games/)."
         }
       ]
     }

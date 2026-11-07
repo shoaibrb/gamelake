@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Presque tout le monde aime les cinq. L'idée est simplement qu'un ou deux résonnent plus fort chez chacun, et que les partenaires diffèrent souvent. Connaître les préférés de l'autre aide votre affection à lui arriver comme il la comprend le mieux.",
+          text: "Presque tout le monde aime les cinq. L'idée est simplement qu'un ou deux comptent davantage pour chacun, et que les deux partenaires n'ont souvent pas les mêmes. Connaître ceux de l'autre vous aide à lui montrer votre affection d'une façon qui lui parle vraiment.",
         },
       ],
     },
@@ -43,12 +43,12 @@ const article: TranslatedArticle = {
             "Chaque carte décrit un moment, comme une journée difficile, un anniversaire ou un dimanche tranquille, avec quatre façons dont votre partenaire pourrait montrer son amour.",
             "Chacun choisit en secret la réponse qui compterait le plus pour lui à ce moment-là.",
             "Ensuite, chacun devine le choix de l'autre.",
-            "La révélation montre les deux choix. Se rejoindre est doux ; choisir différemment est le meilleur, car c'est quelque chose de nouveau à demander.",
+            "La révélation montre les deux choix. Tomber d'accord, c'est doux ; choisir différemment, c'est encore mieux, car cela vous donne une nouvelle question à vous poser.",
           ],
         },
         {
           type: "p",
-          text: "Après 8 ou 12 cartes, un schéma apparaît souvent : peut-être l'un de vous choisit toujours les câlins, et l'autre une tâche en moins sur sa liste. Il n'y a ni bonne réponse ni point pour celui qui aime le plus, seulement pour la façon dont vous vous lisez.",
+          text: "Après 8 ou 12 cartes, un schéma apparaît souvent : peut-être l'un de vous choisit toujours les câlins, et l'autre une tâche en moins sur sa liste. Il n'y a pas de bonne réponse, et personne ne gagne de points pour « aimer le plus » : les points récompensent seulement votre façon de deviner l'autre.",
         },
       ],
     },
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lisez les signes ci-dessous. Le langage dans lequel vous hochez le plus la tête est probablement l'un des vôtres. Beaucoup de gens se reconnaissent dans deux.",
+          text: "Lisez les signes ci-dessous. Le langage devant lequel vous hochez le plus la tête est probablement l'un des vôtres. Beaucoup de gens se reconnaissent dans deux.",
         },
         { type: "h3", text: "Les paroles valorisantes sont peut-être votre langage si…" },
         {
@@ -85,7 +85,7 @@ const article: TranslatedArticle = {
           items: [
             "Vous gardez de petits souvenirs : un billet, un galet, un mot.",
             "Un « j'ai vu ça et j'ai pensé à toi » vous touche, quel qu'en soit le prix.",
-            "Vous réfléchissez beaucoup en choisissant des cadeaux pour les autres.",
+            "Vous prenez beaucoup de soin à choisir les cadeaux des autres.",
             "Un anniversaire ou une date oubliés vous paraissent plus qu'un simple oubli.",
           ],
         },
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
           items: [
             "La vaisselle faite sans que vous l'ayez demandé vous paraît profondément romantique.",
             "« Laisse, je m'en occupe » est l'une de vos phrases préférées.",
-            "Vous vous sentez le plus soutenu quand votre charge s'allège.",
+            "Pour vous, le vrai soutien, c'est qu'on allège votre charge.",
             "Une aide promise qui ne vient pas vous dérange plus que l'absence de compliments.",
           ],
         },
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ce sont des cartes du jeu, regroupées selon ses quatre paquets. Lisez la question, choisissez chacun la réponse qui compterait le plus pour vous, puis devinez celle de l'autre avant la révélation.",
+          text: "Ce sont des cartes du jeu, regroupées selon ses quatre packs. Lisez la question, choisissez chacun la réponse qui compterait le plus pour vous, puis devinez celle de l'autre avant la révélation.",
         },
         { type: "h3", text: "Jours ordinaires" },
         { type: "ol", items: [
@@ -181,20 +181,20 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Comment en tirer le meilleur",
+      heading: "Comment en tirer le meilleur parti",
       blocks: [
         {
           type: "ul",
           items: [
             "Après chaque révélation, demandez-vous « Pourquoi celle-là ? ». Les raisons sont souvent plus intéressantes que le choix.",
             "Répondez pour aujourd'hui, pas pour la version idéale de vous. Les besoins changent avec le stress, la distance et les étapes de la vie.",
-            "Remarquez les surprises : se tromper n'est pas un échec, c'est ce que vous apprendrez de plus utile.",
+            "Remarquez les surprises : se tromper n'est pas un échec, c'est là que vous apprendrez le plus.",
             "Choisissez dans le tableau ci-dessous une petite idée pour l'autre et essayez-la cette semaine.",
           ],
         },
         {
           type: "tip",
-          text: "Un petit geste dans le langage de votre partenaire compte souvent plus qu'un grand dans le vôtre. S'il aime les services rendus, sortir les poubelles peut valoir plus qu'un bouquet.",
+          text: "Un petit geste dans le langage de votre partenaire compte souvent plus qu'un grand dans le vôtre. Si son langage, ce sont les services rendus, sortir les poubelles peut valoir plus qu'un bouquet.",
         },
       ],
     },
@@ -222,15 +222,15 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Ouvrez le [test des langages de l'amour](/fr/jeux/test-langages-de-l-amour/) et choisissez **Même téléphone** ou **En ligne**.",
-            "Choisissez un paquet (ou **Mélange**) et 8 ou 12 manches, puis touchez **Commencer**.",
-            "Sur un seul téléphone, choisissez en secret et passez-le à votre partenaire. En ligne, touchez **Jouer avec un ami**, puis **Créer la table**, et envoyez à votre partenaire le lien d'invitation ou le code de 6 caractères. Il ou elle rejoint depuis son téléphone ou son ordinateur, sans compte.",
+            "Choisissez un pack (ou **Mélange**) et 8 ou 12 manches, puis touchez **Commencer**.",
+            "Sur un seul téléphone, choisissez en secret et passez-le à votre partenaire. En ligne, touchez **Jouer avec un ami**, puis **Créer la table**, et envoyez à votre partenaire le lien d'invitation ou le code à 6 caractères. Votre partenaire vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
             "Choisissez votre réponse, devinez celle de votre partenaire, puis découvrez les deux à la révélation.",
             "À la fin, touchez **Rejouer** ou **Continuer à découvrir** pour avoir de nouvelles cartes.",
           ],
         },
         {
           type: "p",
-          text: "Le jeu compte 60 cartes réparties en quatre paquets de 15. Si vous aimez deviner les réponses de l'autre, essayez [à quel point connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) et nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/) ; pour des discussions plus longues, voyez les [questions profondes pour couples](/fr/guides/questions-profondes-pour-couples/) ou tous les [jeux pour couples](/fr/jeux-pour-couples/).",
+          text: "Le jeu compte 60 cartes réparties en quatre packs de 15. Si vous aimez deviner les réponses de l'autre, essayez [à quel point connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) et nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/) ; pour des discussions plus longues, voyez les [questions profondes pour couples](/fr/guides/questions-profondes-pour-couples/) ou tous les [jeux pour couples](/fr/jeux-pour-couples/).",
         },
       ],
     },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les cinq langages de l'amour viennent d'un livre de 1992 du conseiller Gary Chapman, et l'idée est devenue depuis une façon populaire pour les couples de parler de ce qui les fait se sentir aimés. La recherche sur le modèle est partagée : les études suggèrent que la plupart des gens apprécient les cinq façons et n'entrent pas proprement dans un seul type, et que partager le même « langage » ne suffit pas à prédire une relation heureuse. Considérez donc tout test des langages de l'amour, le nôtre compris, comme un outil de conversation et non comme un test scientifique. Sa vraie valeur est la question qu'il ouvre : qu'est-ce qui vous ferait vous sentir aimé aujourd'hui ?",
+          text: "Les cinq langages de l'amour viennent d'un livre de 1992 du conseiller Gary Chapman, et l'idée est devenue depuis une façon populaire pour les couples de parler de ce qui les fait se sentir aimés. Les études sur ce modèle sont mitigées : elles suggèrent que la plupart des gens apprécient les cinq façons et ne se rangent pas dans un seul type, et que partager le même « langage » ne suffit pas à prédire une relation heureuse. Considérez donc tout test des langages de l'amour, le nôtre compris, comme un outil de conversation et non comme un test scientifique. Sa vraie valeur est la question qu'il ouvre : qu'est-ce qui vous donnerait, aujourd'hui, le sentiment d'être aimé ?",
         },
       ],
     },
@@ -259,15 +259,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on faire le test en ligne ou à distance ?",
-      "Oui. Choisissez **En ligne**, touchez **Jouer avec un ami**, créez la table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les réponses se révèlent au même moment. Le paquet Quand on se manque est pensé pour les moments loin l'un de l'autre.",
+      "Oui. Choisissez **En ligne**, touchez **Jouer avec un ami**, créez la table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les réponses se révèlent au même moment. Le pack « Quand on se manque » est pensé pour les moments loin l'un de l'autre.",
     ],
     [
       "Le test des langages de l'amour est-il scientifique ?",
-      "Non. C'est une idée populaire, pas un test psychologique validé, et la recherche à son sujet est partagée. Il fonctionne mieux comme une façon amicale d'entamer une conversation sur ce qui fait se sentir aimé chacun de vous.",
+      "Non. C'est une idée populaire, pas un test psychologique validé, et les études à son sujet sont mitigées. Il fonctionne mieux comme une façon bienveillante d'entamer une conversation sur ce qui donne à chacun de vous le sentiment d'être aimé.",
     ],
     [
       "Et si nos langages de l'amour sont différents ?",
-      "C'est très courant et il n'y a pas lieu de s'inquiéter. Cela veut simplement dire que vous montrez votre affection de manières différentes. Connaître les préférés de votre partenaire vous permet de choisir des gestes qui lui parviennent, et à lui de faire de même pour vous.",
+      "C'est très courant et il n'y a pas lieu de s'inquiéter. Cela veut simplement dire que vous montrez votre affection de manières différentes. Connaître les préférés de votre partenaire vous permet de choisir des gestes qui le touchent vraiment, et inversement.",
     ],
   ],
   related: ["how-well-do-you-know-your-partner", "deep-questions-for-couples", "long-distance-relationship-questions"],

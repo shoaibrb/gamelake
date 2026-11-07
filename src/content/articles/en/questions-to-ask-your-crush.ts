@@ -5,7 +5,7 @@ const article: Article = {
   "game": "firstdate",
   "title": "Questions to Ask Your Crush: 80+ Fun, Flirty and Deep Ideas",
   "seoTitle": "Questions to Ask Your Crush: 80+ Ideas | GameLake",
-  "description": "85 questions to ask your crush, by stage: easy openers, this-or-that, getting deeper and a little flirty. Plus text vs in-person tips.",
+  "description": "85 questions to ask your crush, by stage: easy openers, this-or-that, getting deeper and a little flirty. Plus tips for texting and talking in person.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "The best **questions to ask your crush** start light and only get deeper when the conversation does: easy openers first, then playful this-or-that questions, then curious ones about what matters to them, and a little flirting only if they join in. Below are 85 of them in four stages. You can read them here or [play them free online as cards](/games/first-date-questions/), on one phone or from anywhere.",
@@ -202,7 +202,7 @@ const article: Article = {
         },
         {
           "type": "tip",
-          "text": "Consent works both ways. If a question gets a joke or a very short answer instead of a real one, take the hint kindly and move on."
+          "text": "Reading the room matters more than finding the perfect question. If a question gets a joke or a very short answer instead of a real one, take the hint kindly and move on."
         }
       ]
     },
@@ -222,7 +222,7 @@ const article: Article = {
             "Marriage, kids or where this is going.",
             "Anything about their body or their private life, beyond a kind compliment.",
             "Where exactly they live or what their daily routine is. Let them share that when they are comfortable.",
-            "Anything that puts them on the spot, like \"Why haven't you replied?\"."
+            "Anything that puts them on the spot, like \"Why haven't you replied?\""
           ]
         }
       ]
@@ -277,7 +277,7 @@ const article: Article = {
         },
         {
           "type": "p",
-          "text": "Only suggest it if they are up for it, something like \"Want to try a quick question game?\" works well. If you like the guessing format, [Would You Rather for Couples](/games/would-you-rather-for-couples/) and [Hot Takes for Couples](/games/hot-takes-questions/) let you each pick and guess the other's answer, and [Flirty Questions for Couples](/games/flirty-questions-for-couples/) has the flirty cards. More ideas: our [first date questions](/guides/first-date-questions/), [This or That questions](/guides/this-or-that-questions-for-couples/) or the full list of [games for couples](/couples-games/)."
+          "text": "Suggest it lightly and only if they seem up for it: something like \"Want to try a quick question game?\" works well. If you like the guessing format, [Would You Rather for Couples](/games/would-you-rather-for-couples/) and [Hot Takes for Couples](/games/hot-takes-questions/) let you each pick and guess the other's answer, and [Flirty Questions for Couples](/games/flirty-questions-for-couples/) has the flirty cards. More ideas: our [first date questions](/guides/first-date-questions/), [This or That questions](/guides/this-or-that-questions-for-couples/) or the full list of [games for couples](/couples-games/)."
         }
       ]
     }
@@ -285,7 +285,7 @@ const article: Article = {
   "faq": [
     [
       "What are good questions to ask your crush?",
-      "Good ones are light, open and easy to answer, like \"What's the best thing you've eaten this week?\" or \"Which hobby could you talk about for hours?\". Start there, then move to this-or-that questions, and only go deeper or flirtier when they clearly enjoy it."
+      "Good ones are light, open and easy to answer, like \"What's the best thing you've eaten this week?\" or \"Which hobby could you happily talk about for hours?\" Start there, then move to this-or-that questions, and only go deeper or flirtier when they clearly enjoy it."
     ],
     [
       "What are fun questions to ask your crush over text?",
@@ -297,7 +297,7 @@ const article: Article = {
     ],
     [
       "How do you flirt with your crush using questions?",
-      "Keep it light and playful, like asking for their best cheesy line or what the most charming thing is that someone could do on a date. Watch how they respond: if they flirt back, carry on, and if not, move to a lighter topic."
+      "Keep it light and playful: ask for their best pick-up line, or which cheesy line would actually work on them. Watch how they respond: if they flirt back, carry on, and if not, move to a lighter topic."
     ],
     [
       "What should you not ask your crush?",

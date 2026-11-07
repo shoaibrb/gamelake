@@ -128,7 +128,7 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
     race: {
       intro:
         "Las mismas rocas para los dos. ¡Gana la mejor puntuación en 3 minutos!",
-      help: "Los dos jugáis la misma partida en Medio: las mismas rocas y platillos salen con el mismo juego. Gana la mejor puntuación al acabar el tiempo. Si pierdes tu última nave, tu puntuación se queda.",
+      help: "Los dos juegan la misma partida en Medio: las mismas rocas y platillos salen con el mismo juego. Gana la mejor puntuación al acabar el tiempo. Si pierdes tu última nave, tu puntuación se queda.",
     },
     teach: {
       hello:

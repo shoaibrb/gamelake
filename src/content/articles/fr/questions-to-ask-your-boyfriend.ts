@@ -37,11 +37,11 @@ const article: TranslatedArticle = {
             "Tu cuisines ? Quel est le plat qui fait ta fierté ?",
             "Comment décompresses-tu après une longue journée ?",
             "Quel a été ton tout premier job, et qu'est-ce qu'il t'a appris ?",
-            "Quelle passion pourrais-tu raconter pendant des heures ?",
+            "De quelle passion pourrais-tu parler pendant des heures ?",
             "Y a-t-il un plat que tu détestais et que tu adores maintenant ?",
             "Qu'est-ce qui compte le plus pour toi dans une amitié ?",
             "Comment aimes-tu qu'on te soutienne quand la journée est difficile ?",
-            "De quoi es-tu fier(ère), alors qu'on ne te pose jamais la question ?",
+            "De quoi es-tu fier, alors qu'on ne te pose jamais la question ?",
             "Quand tu n'es pas d'accord avec quelqu'un, qu'est-ce qui t'aide à en parler ?",
             "Qu'est-ce qui te donne de l'énergie, et qu'est-ce qui t'en vole sans que tu t'en rendes compte ?",
             "De combien de temps pour toi as-tu besoin dans une semaine normale ?"
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Questions coquines, sans dépasser la ligne"
+          "text": "Questions coquines (mais pas trop)"
         },
         {
           "type": "p",
@@ -161,7 +161,7 @@ const article: TranslatedArticle = {
             "Quand t'ai-je fait rire à ne plus pouvoir t'arrêter ?",
             "Quelle petite manie à moi as-tu fini par adorer avec le temps ?",
             "Qu'as-tu découvert sur moi depuis qu'on est ensemble qui t'a surpris ?",
-            "Qu'est-ce qui te rend le plus fier(ère) quand tu penses à nous deux ?",
+            "Qu'est-ce qui te rend le plus fier quand tu penses à nous deux ?",
             "Quand as-tu compris que tu pouvais vraiment compter sur moi ?",
             "Qu'y a-t-il entre nous que tu n'échangerais pour rien au monde ?"
           ]
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Tiré de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/) : il choisit la réponse qui lui ressemble, vous devinez. Plus de détails plus bas."
+          "text": "Tiré de [Me connais-tu bien ?](/fr/jeux/me-connais-tu-bien-quiz/) : il choisit la réponse qui lui ressemble, et vous devinez laquelle. Plus de détails plus bas."
         },
         {
           "type": "ol",
@@ -213,7 +213,7 @@ const article: TranslatedArticle = {
             "Mes vacances de rêve : Une plage / Un city break / Une rando en montagne / Un road trip",
             "Le super-pouvoir que je choisirais : Voler / L'invisibilité / Lire dans les pensées / Voyager dans le temps",
             "Une petite peur que j'ai : Le vide / Les araignées et insectes / L'eau profonde / Parler en public",
-            "Ma première impression de toi : Drôle / Posé / Sûr de toi / Mystérieux",
+            "Ma première impression de toi : Drôle / Posé(e) / Sûr(e) de toi / Mystérieux(se)",
             "Je me sens le plus aimé avec… Des mots doux / Du temps ensemble / Des cadeaux attentionnés / Des câlins",
             "Je dirais qu'on est… Meilleurs amis / Complices / Une équipe soudée / Une aventure continue"
           ]
@@ -221,7 +221,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Comment poser des questions sans qu'on dirait un interrogatoire",
+      "heading": "Comment lui poser des questions sans que ça tourne à l'interrogatoire",
       "blocks": [
         {
           "type": "ul",
@@ -235,7 +235,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Essayez un rythme simple : pour chaque question profonde, posez-en deux légères. L'ambiance reste détendue et les réponses plus profondes viennent plus naturellement."
+          "text": "Essayez un rythme simple : pour chaque question profonde, posez-en deux légères. L'ambiance reste détendue et les confidences viennent plus naturellement."
         }
       ]
     },
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Le jeu compte 80 cartes réparties en quatre packs. Comme il parle de petites choses du quotidien, il est aussi une façon simple de commencer quand la relation est récente."
+          "text": "Le jeu compte 80 cartes réparties en quatre packs. Comme il parle de petites choses du quotidien, c'est aussi une façon simple de commencer quand la relation est toute récente."
         }
       ]
     },
@@ -266,7 +266,7 @@ const article: TranslatedArticle = {
             [
               "Premières semaines ou premiers rendez-vous",
               "**Pour mieux le connaître** et **Drôles et décalées**",
-              "Légères, faciles à répondre et sans pression."
+              "Légères, simples et sans pression."
             ],
             [
               "Soirée tranquille à la maison",

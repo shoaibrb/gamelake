@@ -160,7 +160,7 @@ export const farkleStrings: Record<Locale, FarkleStrings> = {
     friends: "Amigos",
     setupTitle: "¿Quién juega?",
     setupBots: "Tú contra Hops y sus amigos de la charca.",
-    setupFriends: "Pasad el móvil: todos juegan en esta pantalla.",
+    setupFriends: "Pasen el móvil: todos juegan en esta pantalla.",
     players: (n) => `${n} jugadores`,
     start: "Empezar",
     entryRule: "500 para entrar en el marcador",

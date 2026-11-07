@@ -77,7 +77,7 @@ export const ITEMS: Item[] = [
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather live with…", "A theme song everywhere you go", "A narrator for your life"],
-    es: ["¿Qué preferirías tener…?", "Tu propia sintonía allá donde vayas", "Una voz que narre tu vida"],
+    es: ["¿Qué preferirías tener…?", "Tu propia banda sonora allá donde vayas", "Una voz que narre tu vida"],
     pt: ["Você preferiria ter…", "Uma trilha sonora própria", "Um narrador para a sua vida"],
     tr: ["Hangisiyle yaşamak isterdin…", "Her yerde çalan kendi müziğin", "Hayatını anlatan bir anlatıcı"],
     fr: ["Tu préférerais avoir…", "Ton générique partout où tu vas", "Un narrateur pour ta vie"],
@@ -202,7 +202,7 @@ export const ITEMS: Item[] = [
     es: ["Tras un día duro, ¿qué prefieres…?", "Un abrazo largo y callado", "Una buena charla, sin prisa"],
     pt: ["Depois de um dia difícil, você prefere…", "Um abraço longo e quieto", "Uma boa conversa longa"],
     tr: ["Zor bir günün ardından hangisi iyi gelir…", "Uzun, sessiz bir sarılma", "Uzun, güzel bir sohbet"],
-    fr: ["Après une journée difficile, tu préfères…", "Un long câlin silencieux", "Une longue et bonne discussion"],
+    fr: ["Après une journée difficile, tu préfères…", "Un long câlin silencieux", "Une bonne discussion sans se presser"],
     de: ["Was wäre dir nach einem harten Tag lieber?", "Eine lange, stille Umarmung", "Ein langes, gutes Gespräch"],
   } },
   { p: "wy_love", t: {
@@ -369,7 +369,7 @@ export const ITEMS: Item[] = [
   } },
   { p: "wy_life", t: {
     en: ["Would you rather be…", "An early bird with long mornings", "A night owl with long evenings"],
-    es: ["¿Qué prefieres ser…?", "Madrugar y tener mañanas largas", "Trasnochar y tener noches largas"],
+    es: ["¿Qué prefieres…?", "Madrugar y tener mañanas largas", "Trasnochar y tener noches largas"],
     pt: ["Você prefere…", "Acordar cedo, manhãs longas", "Dormir tarde, noites longas"],
     tr: ["Hangisi olurdun…", "Sabahların tadını çıkaran erkenci", "Gecelerin tadını çıkaran gece kuşu"],
     fr: ["Tu préfères être…", "Lève-tôt, pour de longues matinées", "Couche-tard, pour de longues soirées"],
@@ -579,7 +579,7 @@ export const ITEMS: Item[] = [
   } },
   { p: "wy_wild", t: {
     en: ["Would you rather…", "Try a new hobby every month", "Master one hobby for years"],
-    es: ["¿Qué preferirías hacer…?", "Un hobby nuevo cada mes", "Dominar un solo hobby durante años"],
+    es: ["¿Qué preferirías…?", "Probar un hobby nuevo cada mes", "Dominar un solo hobby durante años"],
     pt: ["O que você preferiria fazer…", "Um hobby novo a cada mês", "Dominar um só hobby por anos"],
     tr: ["Hangisini tercih ederdin…", "Her ay yeni bir hobi denemek", "Yıllarca tek bir hobide ustalaşmak"],
     fr: ["Tu préférerais…", "Un nouveau hobby chaque mois", "Maîtriser un seul hobby pendant des années"],

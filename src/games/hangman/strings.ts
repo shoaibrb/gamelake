@@ -223,7 +223,7 @@ export const hmStrings: Record<Locale, HmStrings> = {
       pickForMe: "Elige una por mí",
       passOn: "Que elija otra persona",
       choosing: (n) => `${n} está eligiendo una palabra`,
-      waitBody: "Prepárate para adivinar. Vais por turnos, una letra cada uno.",
+      waitBody: "Prepárate para adivinar. Van por turnos, una letra cada uno.",
       handTo: "Que elija otra persona:",
       youChoose: "Te toca elegir una palabra. Nadie más puede verla.",
       yourGuess: "Te toca adivinar una letra.",

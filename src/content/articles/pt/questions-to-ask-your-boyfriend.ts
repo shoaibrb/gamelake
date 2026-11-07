@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "109 perguntas para fazer ao namorado por tema: conhecê-lo, profundas, divertidas, de flerte, sobre vocês e o futuro. Com dicas e um jogo grátis.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **perguntas para fazer ao namorado** são abertas e específicas, e pedem uma história em vez de um sim ou um não. Aqui estão 109 delas em sete temas: das leves para conhecê-lo às profundas, divertidas, de flerte e sobre o futuro. Você pode ler nesta página ou [jogar grátis online como cartas](/pt/jogos/o-quanto-voce-me-conhece/) e transformar tudo numa partida de O quanto você me conhece?",
+  "answer": "As melhores **perguntas para fazer ao namorado** são abertas e específicas, e pedem uma história em vez de um sim ou um não. Aqui estão 109 delas em sete temas: das leves para conhecê-lo às profundas, divertidas, de flerte e sobre o futuro. Você pode ler tudo nesta página ou transformar as perguntas num jogo: [jogue grátis online](/pt/jogos/o-quanto-voce-me-conhece/) com as cartas de O quanto você me conhece?",
   "sections": [
     {
       "heading": "109 perguntas para fazer ao namorado, por tema",
       "blocks": [
         {
           "type": "p",
-          "text": "Escolha o tema que combina com o momento, leia uma em voz alta e deixe a conversa fluir. Todas são cartas reais dos nossos jogos gratuitos para casais, então você também pode jogá-las como cartas. Pule qualquer uma que ele (ou você) não queira responder."
+          "text": "Escolha o tema que combina com o momento, leia uma em voz alta e deixe a conversa fluir. Todas são cartas reais dos nossos jogos grátis para casais, então também dá para jogá-las online. Pule qualquer uma que ele (ou você) não queira responder."
         },
         {
           "type": "h3",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
           "items": [
             "Com o que você trabalha e do que mais gosta nisso?",
             "Como é a sua cidade natal e do que você sente falta de lá?",
-            "Você é de acordar cedo ou de virar a noite? Vale a verdade.",
+            "Você é de acordar cedo ou de virar a noite? Sem mentir!",
             "O que você adorava fazer nos fins de semana quando era criança?",
             "Qual é a sua comida de conforto de sempre?",
             "Você cozinha? Qual é o prato que mais te dá orgulho?",
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "De [Perguntas de flerte para casais](/pt/jogos/perguntas-de-flerte-para-casais/): doces e provocantes, sem nunca passar do ponto."
+          "text": "De [Perguntas de flerte para casais](/pt/jogos/perguntas-de-flerte-para-casais/): doces e provocantes, sem nada explícito."
         },
         {
           "type": "ol",
@@ -253,7 +253,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Qual tema para qual momento",
+      "heading": "Qual tema escolher para cada momento",
       "blocks": [
         {
           "type": "table",
@@ -315,15 +315,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Como fazer perguntas ao namorado sem parecer um interrogatório?",
-      "Revezem, responda você também, faça mais uma pergunta e tente enquanto fazem outra coisa, como cozinhar ou caminhar. Misturar perguntas leves e profundas também ajuda."
+      "Responda você também, revezem as perguntas, puxe o fio da resposta com mais uma pergunta e aproveite quando estiverem fazendo outra coisa, como cozinhar ou caminhar. Misturar perguntas leves e profundas também ajuda."
     ],
     [
       "O que perguntar ao namorado para conhecê-lo melhor?",
       "Comece pelo grupo \"Para conhecê-lo melhor\": trabalho, cidade natal, comida de conforto, como ele relaxa. Passe para as profundas e as sobre o futuro quando os dois estiverem à vontade."
     ],
     [
-      "Como se joga O quanto você me conhece? com o namorado?",
-      "Cada um escolhe a resposta que mais combina com você e depois adivinha a do outro; as respostas aparecem ao mesmo tempo. Dá para jogar em um só celular ou online."
+      "Como jogar “O quanto você me conhece?” com o namorado?",
+      "Cada um escolhe a resposta que mais combina consigo e depois adivinha a do outro; as respostas aparecem ao mesmo tempo. Dá para jogar em um só celular ou online."
     ],
     [
       "Dá para jogar online ou à distância?",

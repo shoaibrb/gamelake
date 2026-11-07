@@ -5,7 +5,7 @@ const article: Article = {
   "game": "knowme",
   "title": "Questions to Ask Your Girlfriend: 116 Ideas by Theme",
   "seoTitle": "Questions to Ask Your Girlfriend: 100+ Ideas | GameLake",
-  "description": "116 questions to ask your girlfriend, by theme: get to know her, deep, fun, flirty, about us and future. Text and date night tips, free to play online.",
+  "description": "116 questions to ask your girlfriend, by theme: getting to know her, deep, fun, flirty, about us and the future. Plus texting and date night tips.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "The best **questions to ask your girlfriend** are specific, curious and easy to answer with a story: a favourite, a memory, a plan, a little tease. Below are 116 of them in six themes, from getting to know her to funny, flirty and future-minded. You can read them here or [play them free online as cards](/games/how-well-do-you-know-me-questions/), on one phone or together from anywhere.",
@@ -219,7 +219,7 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "Send one at a time, ideally a short one with options, like the favourites in the first group. It takes her a second to answer.",
+            "Send one at a time, ideally a short one with options, like the favourites in the first group. She can answer in seconds.",
             "Give her room: some answers deserve a voice note or a call, and a slow reply is fine.",
             "Answer your own question too, and keep it playful rather than rapid-fire.",
             "Save the deep ones for a call or a face-to-face evening. Tone is hard to carry in writing."
@@ -263,7 +263,7 @@ const article: Article = {
             ],
             [
               "Over text",
-              "Favourites and **Hot takes**",
+              "**Getting to know her** and the hot takes",
               "Short, and the answer options are built in."
             ],
             [
@@ -312,7 +312,7 @@ const article: Article = {
   "faq": [
     [
       "What are good questions to ask your girlfriend?",
-      "Good ones are specific and open, like “When do you feel most like yourself?” or “What is on your someday list that you have hardly told anyone about?”. They invite a story rather than a yes or no. This guide has 116, grouped into six themes."
+      "Good ones are specific and open, like “When do you feel most like yourself?” or “What is on your someday list that you have hardly told anyone about?” They invite a story rather than a yes or no. This guide has 116, grouped into six themes."
     ],
     [
       "What are good questions to ask your girlfriend over text?",

@@ -58,7 +58,7 @@ const article: TranslatedArticle = {
     ["¿Se vuelve a jugar después de cerrar un cuadro?", "Sí. Cada vez que tu línea cierra un cuadro, tienes que trazar otra línea. Así un jugador puede llevarse una cadena entera de cuadros seguidos."],
     ["¿Se pueden trazar líneas en diagonal en el Timbiriche?", "No. Las líneas solo unen puntos vecinos en horizontal o en vertical."],
     ["¿Cuántos puntos debe tener la cuadrícula del Timbiriche?", "Para una partida rápida, 4 × 4 puntos (9 cuadros). Para una clásica, 6 × 6 puntos (25 cuadros). Las cuadrículas más grandes dan partidas más largas y estratégicas."],
-    ["¿Quién empieza en el Timbiriche?", "Cualquiera; turnaos para empezar en cada partida nueva. En la mayoría de cuadrículas, el segundo jugador no tiene una gran desventaja."],
+    ["¿Quién empieza en el Timbiriche?", "Cualquiera; túrnense para empezar en cada partida nueva. En la mayoría de cuadrículas, el segundo jugador no tiene una gran desventaja."],
     ["¿Qué otros nombres tiene el Timbiriche?", "También se le llama juego de los puntos, puntos y cajas o cuadritos. En inglés se llama Dots and Boxes, en francés Pipopipette y en alemán Käsekästchen."],
   ],
   related: ["how-to-win-dots-and-boxes", "how-to-win-tic-tac-toe", "how-to-play-nine-mens-morris"],

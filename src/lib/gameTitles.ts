@@ -171,7 +171,7 @@ export const gameSeo: Record<string, Partial<Record<Locale, { title: string; des
     },
     es: {
       title: "Hundir la flota online: batalla naval gratis",
-      description: "Juega a Hundir la flota (batalla naval) online con un amigo: envíale un enlace y disparad por turnos. O juega contra Hops. Gratis, sin cuenta.",
+      description: "Juega a Hundir la flota (batalla naval) online con un amigo: envíale un enlace y disparen por turnos. O juega contra Hops. Gratis, sin cuenta.",
     },
     pt: {
       title: "Batalha Naval online grátis, com amigos",

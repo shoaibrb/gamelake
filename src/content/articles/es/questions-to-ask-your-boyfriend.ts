@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Elige el tema que encaje con el momento, lee una en voz alta y deja que la conversación fluya. Todas son cartas reales de nuestros juegos gratuitos para parejas, así que también puedes jugarlas como cartas. Sáltate las que a él (o a ti) no les apetezca responder."
+          "text": "Elige el tema que encaje con el momento, lee una en voz alta y deja que la conversación fluya. Todas son cartas reales de nuestros juegos gratuitos para parejas, así que también puedes jugarlas como cartas. Si alguna no le apetece responderla a él (o a ti), pasen a la siguiente."
         },
         {
           "type": "h3",
@@ -91,7 +91,7 @@ const article: TranslatedArticle = {
             "¿Qué preferirías tener…? Un dragón del tamaño de un gato / Un gato del tamaño de un dragón",
             "¿Qué prefieres…? Hablar con los animales / Hablar todos los idiomas",
             "¿Qué preferirías leer…? La mente de los demás / El futuro",
-            "¿Qué preferirías tener…? Tu propia sintonía allá donde vayas / Una voz que narre tu vida",
+            "¿Qué preferirías tener…? Tu propia banda sonora allá donde vayas / Una voz que narre tu vida",
             "¿Cómo preferirías pasar un día…? Midiendo un palmo / Midiendo diez metros",
             "¿Qué preferirías poder hacer…? Pausar el tiempo / Retroceder diez minutos",
             "¿Qué preferirías no volver a tener…? Sueño / Hambre",
@@ -104,7 +104,7 @@ const article: TranslatedArticle = {
             "¿Cuál es tu miedo pequeñito más irracional?",
             "Si formáramos una banda, ¿cómo la llamaríamos?",
             "¿Cuál es tu truco estrella en las fiestas, o el que te gustaría tener?",
-            "¿Cuál es la mayor tontería en la que te has picado por ganar?"
+            "¿Cuál es la mayor tontería por la que te has picado de verdad?"
           ]
         },
         {
@@ -226,11 +226,11 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Pregunta mientras hacen otra cosa, como cocinar, pasear o ir en coche. Hablar uno al lado del otro pesa menos que hacerlo cara a cara.",
-            "Responde tú también a tus preguntas. Si habla solo uno, es un interrogatorio; si se turnan, es una conversación.",
-            "Haz una pregunta más antes de pasar a otra, por ejemplo «¿Cómo fue eso?» o «Cuéntame más.» Así ve que lo estás escuchando.",
+            "Pregunta mientras hacen otra cosa, como cocinar, pasear o ir en coche. Hablar uno al lado del otro intimida menos que hacerlo cara a cara.",
+            "Responde tú también a lo que preguntas. Si habla solo uno, es un interrogatorio; si se turnan, es una conversación.",
+            "Antes de cambiar de tema, tira del hilo con un «¿Y cómo fue?» o un «Cuéntame más». Así verá que lo escuchas de verdad.",
             "Mezcla lo ligero con lo profundo. Empieza por algo tonto, sigue con una historia y guarda una coqueta para después.",
-            "Déjale pasar y para cuando las respuestas se acorten. Sin puntos, sin juzgar y sin comparar sus respuestas con lo que esperabas oír."
+            "Deja que se salte las que quiera y paren cuando las respuestas empiecen a acortarse. Sin puntos, sin juzgar y sin comparar lo que dice con lo que esperabas oír."
           ]
         },
         {
@@ -244,7 +244,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Si una lista todavía te suena a interrogatorio, hazla juego. En [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/) cada uno responde sobre sí mismo y luego adivina la respuesta del otro. Las cartas son como el quiz de arriba, por ejemplo «Mi bebida caliente favorita es…» con cuatro opciones. Revelen las respuestas a la vez, cuenten los aciertos si quieren y comenten las sorpresas."
+          "text": "Si una lista te sigue sonando a interrogatorio, conviértela en un juego. En [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/) cada uno responde sobre sí mismo y luego adivina la respuesta del otro. Las cartas son como las del quiz de arriba, por ejemplo «Mi bebida caliente favorita es…» con cuatro opciones. Revelen las respuestas a la vez, cuenten los aciertos si quieren y comenten las sorpresas."
         },
         {
           "type": "p",
@@ -276,7 +276,7 @@ const article: TranslatedArticle = {
             [
               "Ganas de coquetear o noche de cita",
               "**Preguntas coquetas**",
-              "Picardía cariñosa que los hace sonreír a los dos."
+              "Picardía cariñosa que les saca una sonrisa a los dos."
             ],
             [
               "Viaje largo o llamada a distancia",
@@ -296,14 +296,14 @@ const article: TranslatedArticle = {
           "items": [
             "Abre [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/) y elige **Mismo móvil** o **En línea**.",
             "Elige un pack (o **Mezcla** para los cuatro) y 8 o 12 rondas, y toca **Empezar**.",
-            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale a tu novio el enlace de invitación o el código de 6 caracteres. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "Cada uno elige su respuesta y luego adivina la del otro. Las respuestas se revelan a la vez, así que comenten las sorpresas.",
+            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale a tu novio el enlace de invitación o el código de 6 caracteres. Él puede unirse desde su móvil o su ordenador, sin crear una cuenta.",
+            "Cada uno elige su respuesta y luego adivina la del otro. Las respuestas se muestran a la vez: comenten las sorpresas.",
             "¿Prefieren solo conversar? Abran [Preguntas profundas para parejas](/es/juegos/preguntas-profundas-para-parejas/) o [Preguntas coquetas para parejas](/es/juegos/preguntas-coquetas-para-parejas/), lean cada carta en voz alta y toquen **Siguiente carta**."
           ]
         },
         {
           "type": "p",
-          "text": "Entre los seis juegos de esta página hay más de 500 cartas por explorar. Para más ideas, prueba nuestras guías de [preguntas de ¿Cuánto me conoces?](/es/guias/preguntas-cuanto-me-conoces/), [preguntas profundas para parejas](/es/guias/preguntas-profundas-para-parejas/) y [preguntas para una primera cita](/es/guias/preguntas-primera-cita/), o mira todos los [juegos para parejas](/es/juegos-para-parejas/)."
+          "text": "Entre los seis juegos de esta página hay más de 500 cartas por explorar. Si quieres más ideas, echa un vistazo a nuestras guías de [preguntas de ¿Cuánto me conoces?](/es/guias/preguntas-cuanto-me-conoces/), [preguntas profundas para parejas](/es/guias/preguntas-profundas-para-parejas/) y [preguntas para una primera cita](/es/guias/preguntas-primera-cita/), o mira todos los [juegos para parejas](/es/juegos-para-parejas/)."
         }
       ]
     }
@@ -315,15 +315,15 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo hacerle preguntas a mi novio sin que parezca un interrogatorio?",
-      "Túrnense, responde tú también, haz una pregunta más y prueba mientras hacen otra cosa, como cocinar o pasear. Mezclar preguntas ligeras y profundas también ayuda."
+      "Túrnense, responde tú también, tira del hilo con una pregunta más y aprovecha cuando estén haciendo otra cosa, como cocinar o pasear. Mezclar preguntas ligeras y profundas también ayuda."
     ],
     [
       "¿Qué le puedo preguntar a mi novio para conocerlo mejor?",
-      "Empieza por el grupo «Para conocerlo mejor»: trabajo, lugar de origen, comida reconfortante, cómo desconecta. Pasa a las profundas y a las del futuro cuando los dos estén a gusto."
+      "Empieza por el grupo «Para conocerlo mejor»: trabajo, lugar de origen, comida reconfortante, cómo desconecta. Pasa a las profundas y a las del futuro cuando los dos se sientan a gusto."
     ],
     [
-      "¿Cómo se juega a ¿Cuánto me conoces? con tu novio?",
-      "Cada uno elige la respuesta que más va con él y luego adivina la del otro; las respuestas se revelan a la vez. Pueden jugar en un solo móvil o en línea."
+      "¿Cómo se juega a «¿Cuánto me conoces?» con tu novio?",
+      "Cada uno elige la respuesta que más le representa y luego adivina la del otro; las respuestas se muestran a la vez. Pueden jugar en un solo móvil o en línea."
     ],
     [
       "¿Podemos jugar en línea o a distancia?",

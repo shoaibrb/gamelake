@@ -119,7 +119,7 @@ const es: DBStrings = {
   friends: "Amigos",
   setupTitle: "Nueva partida",
   setupBots: "Tú contra Hops (y sus amigos de la charca).",
-  setupFriends: "Pasad el móvil: todos juegan en esta pantalla.",
+  setupFriends: "Pasen el móvil: todos juegan en esta pantalla.",
   grid: "Tablero",
   sizes: ["Pequeño", "Mediano", "Grande"],
   boxesOf: (n) => `${n}×${n} cajas`,

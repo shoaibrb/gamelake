@@ -101,7 +101,7 @@ export const whackStrings: Record<Locale, WhackStrings> = {
     race: {
       intro:
         "Los mismos topos para los dos. ¡Gana quien haga más puntos en 60 segundos!",
-      help: "Los dos jugáis la misma ronda Media: los mismos topos salen por los mismos agujeros en el mismo momento. Gana quien tenga más puntos al acabar los 60 segundos.",
+      help: "Los dos juegan la misma ronda Media: los mismos topos salen por los mismos agujeros en el mismo momento. Gana quien tenga más puntos al acabar los 60 segundos.",
     },
     teach: {
       hello:

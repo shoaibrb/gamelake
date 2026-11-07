@@ -66,7 +66,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Si no ganaste la subasta, uníos",
+      heading: "5. Si no ganaste la subasta, únanse",
       blocks: [
         {
           type: "p",

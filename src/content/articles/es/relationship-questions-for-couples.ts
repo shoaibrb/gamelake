@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Para decir en voz alta lo más tierno. En las cartas de lenguajes del amor, cada uno elige la respuesta que más le encaja. De [36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/), [Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/), [Preguntas profundas para parejas](/es/juegos/preguntas-profundas-para-parejas/) y [Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)."
+          "text": "Para decir en voz alta lo más tierno. En las cartas de lenguajes del amor, cada uno elige la respuesta que más le representa. De [36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/), [Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/), [Preguntas profundas para parejas](/es/juegos/preguntas-profundas-para-parejas/) y [Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)."
         },
         {
           "type": "ol",
@@ -95,7 +95,7 @@ const article: TranslatedArticle = {
             "¿Cómo sería un día perfecto para ti, de principio a fin?",
             "¿Cuál es tu recuerdo más preciado?",
             "¿Qué papel tienen el amor y el cariño en tu vida?",
-            "Por turnos, decid algo que admiráis del otro. Cinco cosas en total.",
+            "Por turnos, digan algo que admiran del otro. Cinco cosas en total.",
             "Si nos hiciéramos muy amigos, ¿qué te gustaría que supiera de ti?",
             "Cuéntale a tu pareja qué es lo que ya te gusta de su forma de ser.",
             "¿Qué es lo que te dolería no haberle dicho nunca a alguien?",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             [
               "1. Elijan un momento",
               "1 min",
-              "El mismo día y a la misma hora cada semana, sin móviles y con algo de beber. El domingo por la tarde funciona para muchas parejas."
+              "Mismo día y hora cada semana, sin móviles y con algo de beber (el domingo por la tarde va bien)."
             ],
             [
               "2. Agradezcan",
@@ -233,12 +233,12 @@ const article: TranslatedArticle = {
             [
               "3. Pónganse al día",
               "10 min",
-              "Tomen dos o tres preguntas de **Preguntas para la revisión semanal**, o una de otro grupo."
+              "Elijan dos o tres de **Preguntas para la revisión semanal**, o una de otro grupo."
             ],
             [
               "4. Pidan una cosa",
               "3 min",
-              "Cada uno dice algo pequeño que le ayudaría la próxima semana. Acuerden cómo hacerlo o propongan otra idea."
+              "Cada uno pide algo pequeño para la próxima semana y acuerdan juntos cómo hacerlo."
             ],
             [
               "5. Terminen con algo ligero",
@@ -259,7 +259,7 @@ const article: TranslatedArticle = {
             "Guarden los móviles o pónganlos boca abajo. Su atención es el mejor regalo.",
             "Deja que tu pareja termine. Una pausa no es una invitación a interrumpir.",
             "Haz una pregunta más antes de contar tu respuesta: «¿Cómo fue?» o «Cuéntame más».",
-            "Habla por ti («Yo sentí...», «Me encantaría...») en vez de «tú siempre...».",
+            "Habla por ti («Yo sentí…», «Me encantaría…») en vez de «Tú siempre…».",
             "Den las gracias al final, también por las respuestas que costó decir."
           ]
         },
@@ -323,8 +323,8 @@ const article: TranslatedArticle = {
           "items": [
             "Abre [Preguntas profundas para parejas](/es/juegos/preguntas-profundas-para-parejas/) (o cualquiera de los juegos citados arriba) y elige **Mismo móvil** o **En línea**.",
             "Elige un pack (o **Mezcla**) y 10 o 20 cartas, y toca **Empezar**.",
-            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale a tu pareja el enlace de invitación o el código. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "Lean cada carta en voz alta, respondan con sus palabras, hagan una pregunta más y toquen **Siguiente carta**. En los juegos de adivinar, cada uno responde en privado y luego intenta adivinar la respuesta del otro."
+            "En línea, toca **Jugar con un amigo**, luego **Crear mesa**, y mándale a tu pareja el enlace de invitación o el código. Puede unirse desde su móvil o su ordenador, sin crear una cuenta.",
+            "Lean cada carta en voz alta, respondan con sus palabras, tiren del hilo con una pregunta más y toquen **Siguiente carta**. En los juegos de adivinar, cada uno responde en privado y luego intenta adivinar la respuesta del otro."
           ]
         },
         {
@@ -338,7 +338,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Hace tiempo que se estudia cómo compartir cosas personales poco a poco ayuda a sentirse cerca. En un conocido estudio de 1997, el psicólogo Arthur Aron y su equipo pidieron a parejas de desconocidos que respondieran 36 preguntas cada vez más personales, y después las parejas dijeron sentirse más unidas. No significa que cualquier lista de preguntas cree amor. Sí sugiere que turnarse, escuchar y compartir un poco más cada vez es una buena forma de conectar. Las cartas de lenguajes del amor se apoyan en una idea popular del autor Gary Chapman: que las personas solemos sentirnos queridas de maneras distintas, como palabras, tiempo, regalos, ayuda o contacto. Es un buen punto de partida para conversar, más que una prueba científica."
+          "text": "Hace tiempo que se estudia cómo abrirse poco a poco ayuda a sentirse más cerca. En un conocido estudio de 1997, el psicólogo Arthur Aron y su equipo pidieron a parejas de desconocidos que respondieran 36 preguntas cada vez más personales, y después las parejas dijeron sentirse más unidas. No significa que cualquier lista de preguntas cree amor. Sí sugiere que turnarse, escuchar y compartir un poco más cada vez es una buena forma de conectar. Las cartas de lenguajes del amor se apoyan en una idea popular del autor Gary Chapman: que las personas solemos sentirnos queridas de maneras distintas, como palabras, tiempo, regalos, ayuda o contacto. Es un buen punto de partida para conversar, más que una prueba científica."
         }
       ]
     }
@@ -346,23 +346,23 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "¿Qué preguntas buenas se le pueden hacer a la pareja?",
-      "Las buenas son abiertas y concretas, como «¿Qué pequeño detalle mío te hace sentir querido o querida?» o «¿Para qué te gustaría que tuviéramos más tiempo?». Piden historias y necesidades, no un sí o un no. Esta guía tiene 107, agrupadas según lo que busquen."
+      "Las buenas son abiertas y concretas, como «¿Qué podría hacer esta semana para que sientas todo mi cariño?» o «¿Para qué te gustaría que tuviéramos más tiempo?». Piden historias y necesidades, no un sí o un no. Esta guía tiene 107, agrupadas según lo que busquen."
     ],
     [
       "¿Qué preguntas podemos hacernos cada semana?",
-      "Prueben dos o tres del grupo de revisión semanal, por ejemplo qué agradecieron, qué les ayudó más esta semana y qué pequeña cosa les ayudaría la próxima. Dejen la charla en unos 20 minutos y terminen con algo ligero."
+      "Prueben dos o tres del grupo de revisión semanal: qué agradecen de la semana, qué les ha ayudado más y qué pequeña cosa les vendría bien la próxima. Dejen la charla en unos 20 minutos y terminen con algo ligero."
     ],
     [
       "¿Cómo se juega a las cartas de preguntas en línea?",
-      "Abre el juego, elige En línea, toca Jugar con un amigo y Crear mesa, y manda a tu pareja el enlace o el código. Los dos ven la misma carta a la vez, la leen en voz alta y responden con sus palabras. No hay puntos."
+      "Abre el juego, elige **En línea**, toca **Jugar con un amigo** y **Crear mesa**, y mándale a tu pareja el enlace o el código. Los dos ven la misma carta a la vez, la leen en voz alta y responden con sus palabras. No hay puntos."
     ],
     [
       "¿Y si una pregunta acaba en discusión?",
-      "Hagan una pausa y descansen. Vuelvan a la pregunta cuando estén los dos tranquilos, o sáltensela. El grupo de desacuerdos y reconciliación es para momentos de calma, y las cartas no sustituyen el apoyo de un profesional si están pasando por un mal momento."
+      "Hagan una pausa y respiren. Vuelvan a la pregunta cuando estén los dos tranquilos, o sáltensela. El grupo de desacuerdos y reconciliación es para momentos de calma, y las cartas no sustituyen el apoyo de un profesional si están pasando por un mal momento."
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. Elige En línea, crea una mesa y manda a tu pareja el enlace. Los dos ven la misma carta a la vez desde cualquier lugar, algo muy cómodo para una videollamada."
+      "Sí. Elige **En línea**, toca **Jugar con un amigo**, crea una mesa y mándale a tu pareja el enlace. Los dos ven la misma carta a la vez desde cualquier lugar, algo muy cómodo para una videollamada."
     ],
     [
       "¿Es gratis?",

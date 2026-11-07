@@ -158,7 +158,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El **Diario** da a todo el mundo las mismas rocas en cada oleada, así que es una forma justa de comparar puntuaciones con tus amigos y de practicar el mismo comienzo varias veces. En una **Carrera**, tú y otro jugador voláis la misma partida en Medio durante tres minutos y gana la mejor puntuación. Un jugador prudente que conserva sus naves suele ganar a uno que suma rápido y choca pronto.",
+          text: "El **Diario** da a todo el mundo las mismas rocas en cada oleada, así que es una forma justa de comparar puntuaciones con tus amigos y de practicar el mismo comienzo varias veces. En una **Carrera**, tú y otro jugador vuelan la misma partida en Medio durante tres minutos y gana la mejor puntuación. Un jugador prudente que conserva sus naves suele ganar a uno que suma rápido y choca pronto.",
         },
         {
           type: "p",

@@ -56,7 +56,7 @@ const article: TranslatedArticle = {
           head: ["Para niños", "Para adultos"],
           rows: [
             ["Empieza con 6 parejas y añade más a medida que mejoren", "Juega con 18 parejas o más"],
-            ["Decid los dibujos en voz alta juntos", "Usa asociaciones de sitio e historia"],
+            ["Digan los dibujos en voz alta juntos", "Usa asociaciones de sitio e historia"],
             ["Celebra recordar, no solo las parejas", "Cuenta tus turnos y supera tu récord"],
             ["Partidas cortas, varias veces", "Prueba el tablero del día y compárate con amigos"],
           ],

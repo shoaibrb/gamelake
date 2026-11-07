@@ -332,7 +332,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
     newGame: "Nueva partida",
     resume: "Hola de nuevo. Tu partida está donde la dejaste.",
     hopTakes: (n) => `${n} se ha ido, así que juego yo sus cartas.`,
-    endWin: "Shelly y tú ganáis.",
+    endWin: "Shelly y tú ganan.",
     endLose: "Ganan Hops y Pip.",
     endWinBody: (h) => `Llegasteis primero a la meta, en ${h} manos. ¿Otra partida?`,
     endLoseBody: (h) => `Llegaron antes a la meta, tras ${h} manos. ¿Otra partida?`,
@@ -362,7 +362,7 @@ export const pinochleStrings: Record<Locale, PinochleStrings> = {
       },
     },
     quips: {
-      win: ["Shelly y tú ganáis la partida.", "Bien jugado, pareja."],
+      win: ["Shelly y tú ganan la partida.", "Bien jugado, pareja."],
       nice: ["Buena baza.", "Buena carta.", "Bien jugado."],
       oops: ["Esta se escapó.", "La próxima partida puede ser tuya."],
     },

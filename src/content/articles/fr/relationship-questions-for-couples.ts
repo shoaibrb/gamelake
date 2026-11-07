@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "questions-de-couple",
   "game": "deepquestions",
   "title": "Questions de couple : plus de 100 questions à poser à votre partenaire",
-  "seoTitle": "Questions de couple : 100+ à poser | GameLake",
+  "seoTitle": "100+ questions de couple à se poser | GameLake",
   "description": "Plus de 100 questions de couple : point hebdo, valeurs, complicité, réconciliation, avenir et fous rires. Rituel de 20 minutes. Jouez gratuitement.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Pour rire à la fin d'une discussion. Avec les cartes drapeau rouge / drapeau vert, dites ce que c'est pour vous et pourquoi. Tirées de [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/) et [Drapeau rouge ou vert](/fr/jeux/drapeau-rouge-ou-vert/)."
+          "text": "Pour rire à la fin d'une discussion. Pour les cartes drapeau rouge ou vert, dites lequel c'est pour vous, et pourquoi. Tirées de [Questions pour couple à distance](/fr/jeux/questions-couple-a-distance/) et [Drapeau rouge ou vert](/fr/jeux/drapeau-rouge-ou-vert/)."
         },
         {
           "type": "ol",
@@ -191,16 +191,16 @@ const article: TranslatedArticle = {
             "Préparons un faux braquage ensemble : rôles, déguisements et véhicule de fuite.",
             "Choisis un sujet : chacun défend le point de vue le plus absurde pendant une minute.",
             "Inventons une poignée de main secrète qui marche en visio et apprenons-la l'un à l'autre.",
-            "Drapeau vert / Drapeau rouge: S'endort à chaque film",
-            "Drapeau vert / Drapeau rouge: Pique la couverture la nuit",
-            "Drapeau vert / Drapeau rouge: Donne un prénom à chaque plante de la maison",
-            "Drapeau vert / Drapeau rouge: Met cinq réveils chaque matin",
-            "Drapeau vert / Drapeau rouge: Réorganise le frigo sans te prévenir",
-            "Drapeau vert / Drapeau rouge: Te chante une chanson, complètement faux",
-            "Drapeau vert / Drapeau rouge: Garde les tickets de vos sorties",
-            "Drapeau vert / Drapeau rouge: Préfère une soirée à la maison à une sortie",
-            "Drapeau vert / Drapeau rouge: Photographie chaque repas avant de manger",
-            "Drapeau vert / Drapeau rouge: Écrit tout en minuscules"
+            "Drapeau vert ou rouge ? S'endort à chaque film",
+            "Drapeau vert ou rouge ? Pique la couverture la nuit",
+            "Drapeau vert ou rouge ? Donne un prénom à chaque plante de la maison",
+            "Drapeau vert ou rouge ? Met cinq réveils chaque matin",
+            "Drapeau vert ou rouge ? Réorganise le frigo sans te prévenir",
+            "Drapeau vert ou rouge ? Te chante une chanson, complètement faux",
+            "Drapeau vert ou rouge ? Garde les tickets de vos sorties",
+            "Drapeau vert ou rouge ? Préfère une soirée à la maison à une sortie",
+            "Drapeau vert ou rouge ? Photographie chaque repas avant de manger",
+            "Drapeau vert ou rouge ? Écrit tout en minuscules"
           ]
         }
       ]
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             [
               "1. Choisissez un créneau",
               "1 min",
-              "Le même jour et à la même heure chaque semaine, téléphones rangés, une boisson à la main. Le dimanche soir convient à beaucoup de couples."
+              "Même jour, même heure chaque semaine (le dimanche soir, par exemple), téléphones rangés."
             ],
             [
               "2. Remerciez",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
             [
               "4. Demandez une chose",
               "3 min",
-              "Chacun dit un petit geste qui l'aiderait la semaine prochaine. Mettez-vous d'accord, ou proposez une autre idée."
+              "Chacun demande un petit geste qui l'aiderait la semaine prochaine, et l'autre accepte ou propose autre chose."
             ],
             [
               "5. Finissez léger",
@@ -251,12 +251,12 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Comment poser les questions et comment écouter",
+      "heading": "Bien poser les questions, bien écouter",
       "blocks": [
         {
           "type": "ol",
           "items": [
-            "Rangez les téléphones ou posez-les face contre la table. L'attention est tout le cadeau.",
+            "Rangez les téléphones ou posez-les face contre la table. Votre attention, c'est ça le vrai cadeau.",
             "Laissez votre partenaire finir. Un silence n'est pas une invitation à l'interrompre.",
             "Posez une question de plus avant de donner votre propre réponse : « Comment c'était ? » ou « Raconte-moi. »",
             "Parlez en votre nom (« j'ai ressenti… », « j'aimerais… ») plutôt que « tu fais toujours… ».",
@@ -303,7 +303,7 @@ const article: TranslatedArticle = {
             [
               "**Avenir et projets**",
               "Nouvel an, un voyage ou une grande décision",
-              "Les rêves appellent beaucoup de questions et de projets communs."
+              "Rêver à deux fait naître des projets communs."
             ],
             [
               "**Questions drôles**",
@@ -322,14 +322,14 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Ouvrez [Questions profondes pour couples](/fr/jeux/questions-profondes-pour-couples/) (ou l'un des jeux cités plus haut) et choisissez **Même téléphone** ou **En ligne**.",
-            "Choisissez un paquet (ou **Mélange**) et 10 ou 20 cartes, puis touchez **Commencer**.",
+            "Choisissez un pack (ou **Mélange**) et 10 ou 20 cartes, puis touchez **Commencer**.",
             "En ligne, touchez **Jouer avec un ami** puis **Créer la table**, et envoyez le lien d'invitation ou le code à votre partenaire, qui vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
             "Lisez chaque carte à voix haute, répondez avec vos mots, posez une question de plus, puis touchez **Carte suivante**. Dans les jeux où l'on devine, chacun répond en secret puis tente de deviner la réponse de l'autre."
           ]
         },
         {
           "type": "p",
-          "text": "[Questions profondes pour couples](/fr/jeux/questions-profondes-pour-couples/) compte 100 questions réparties en quatre paquets, sans aucun point : vous passez simplement d'une carte à l'autre. Si vous aimez aussi les jeux où l'on devine, essayez nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), [connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
+          "text": "[Questions profondes pour couples](/fr/jeux/questions-profondes-pour-couples/) compte 100 questions réparties en quatre packs, sans aucun point : vous passez simplement d'une carte à l'autre. Si vous aimez aussi les jeux où l'on devine, essayez nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), [connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
         }
       ]
     },
@@ -338,7 +338,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Des chercheurs étudient depuis longtemps comment le fait de se confier peu à peu aide à se sentir proches. Dans une étude connue de 1997, le psychologue Arthur Aron et ses collègues ont demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles, et les paires ont dit se sentir plus proches ensuite. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Cela suggère en revanche que se relayer, écouter et se confier un peu plus à chaque fois est une bonne façon de créer du lien. Les cartes des langages de l'amour s'appuient sur une idée répandue de l'auteur Gary Chapman : on se sent souvent aimé de façons différentes, par les mots, le temps, les cadeaux, l'aide ou le toucher. C'est un bon point de départ pour discuter, plutôt qu'un test scientifique."
+          "text": "Des chercheurs étudient depuis longtemps comment le fait de se confier peu à peu aide à se sentir proches. Dans une étude connue de 1997, le psychologue Arthur Aron et ses collègues ont demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles, et les paires ont dit se sentir plus proches ensuite. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Cela suggère en revanche que se relayer, écouter et se confier un peu plus à chaque fois est une bonne façon de créer du lien. Les cartes des langages de l'amour s'appuient sur une idée répandue de l'auteur Gary Chapman : nous ne nous sentons pas tous aimés de la même façon : par les mots, le temps, les cadeaux, l'aide ou le toucher. C'est un bon point de départ pour discuter, plutôt qu'un test scientifique."
         }
       ]
     }
@@ -346,7 +346,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quelles sont de bonnes questions à poser à son partenaire ?",
-      "Les bonnes questions sont ouvertes et précises, comme « Quelle petite chose que je fais te fait sentir aimé ? » ou « Pour quoi aimerais-tu qu'on ait plus de temps ? ». Elles appellent des histoires et des besoins, pas un oui ou un non. Ce guide en propose 107, classées selon l'envie du moment."
+      "Les bonnes questions sont ouvertes et précises, comme « Que pourrais-je faire cette semaine pour que tu te sentes aimé(e) ? » ou « Pour quoi aimerais-tu que nous ayons plus de temps ? ». Elles appellent des histoires et des besoins, pas un oui ou un non. Ce guide en propose 107, classées selon l'envie du moment."
     ],
     [
       "Quelles questions se poser chaque semaine ?",
@@ -354,7 +354,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment jouer aux cartes de questions en ligne ?",
-      "Ouvrez le jeu, choisissez En ligne, touchez Jouer avec un ami puis Créer la table, et envoyez le lien ou le code à votre partenaire. Vous voyez la même carte en même temps, la lisez à voix haute et répondez avec vos mots. Il n'y a pas de points."
+      "Ouvrez le jeu, choisissez En ligne, touchez Jouer avec un ami puis Créer la table, et envoyez le lien ou le code à votre partenaire. Vous voyez la même carte en même temps, vous la lisez à voix haute et vous répondez avec vos mots. Il n'y a pas de points."
     ],
     [
       "Et si une question mène à une dispute ?",

@@ -18,7 +18,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Spades se juega con una baraja francesa de 52 cartas y cuatro jugadores. Tu pareja es quien se sienta **enfrente**, y jugáis contra los dos de los lados. El as es la carta más alta: cada palo va del 2 (la más baja) al 10, J, Q, K y as.",
+          text: "Spades se juega con una baraja francesa de 52 cartas y cuatro jugadores. Tu pareja es quien se sienta **enfrente**, y juegan contra los dos de los lados. El as es la carta más alta: cada palo va del 2 (la más baja) al 10, J, Q, K y as.",
         },
         {
           type: "p",
@@ -67,7 +67,7 @@ const article: TranslatedArticle = {
             tags: ["apuesta 4", "apuesta 3", "apuesta 3", "apuesta 2"],
           },
           alt: "Tus 13 cartas abajo: as, rey, 8, 4 y 2 de picas; as, reina y 6 de corazones; rey, 9 y 3 de diamantes; 7 y 5 de tréboles. El as y el rey de picas, el as de corazones y el rey de diamantes tienen un aro lima. Las apuestas: tú 4, Pip 3, Hops 3 y Shelly 2.",
-          caption: "Cuatro bazas probables: dos picas altas, el as de corazones y un rey de diamantes protegido. Con el 3 de Hops, vuestro contrato es 7.",
+          caption: "Cuatro bazas probables: dos picas altas, el as de corazones y un rey de diamantes protegido. Con el 3 de Hops, el contrato de los dos es 7.",
         },
         {
           type: "p",
@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Por ejemplo: tú apuestas 4 y Hops 3, así que vuestro contrato es 7. Entre los dos hacéis 9 bazas: son 70 puntos más 2 sobras, **72**. Si hubierais hecho solo 6, perderíais **70**. La puntuación tiene su propia guía, con sobras y Nil paso a paso: [puntuación de Spades](/es/guias/puntuacion-spades/).",
+          text: "Por ejemplo: tú apuestas 4 y Hops 3, así que el contrato de los dos es 7. Entre los dos hacen 9 bazas: son 70 puntos más 2 sobras, **72**. Si hubieran hecho solo 6, perderían **70**. La puntuación tiene su propia guía, con sobras y Nil paso a paso: [puntuación de Spades](/es/guias/puntuacion-spades/).",
         },
       ],
     },
@@ -174,7 +174,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Juega contra el equipo de Hops en **Fácil, Medio o Difícil**, o prueba el **reparto del día**, la misma mano para todos.",
-            "**En línea:** envía un enlace a un amigo y jugad dos contra dos, o los dos con amigos de Hops como pareja.",
+            "**En línea:** envía un enlace a un amigo y jueguen dos contra dos, o los dos con amigos de Hops como pareja.",
             "**Enséñame** hace que Hops te sugiera una apuesta o la carta que conviene jugar y te diga por qué en una línea.",
             "Las cartas que no puedes jugar aparecen atenuadas, así que nunca rompes la regla de seguir el palo sin querer.",
           ],

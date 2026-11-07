@@ -92,7 +92,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "The dishes done without asking feels deeply romantic to you.",
+            "Finding the dishes done without asking feels deeply romantic to you.",
             "\"Let me handle that\" is one of your favourite sentences.",
             "You feel most cared for when your load gets lighter.",
             "Broken promises to help bother you more than missing compliments.",
@@ -104,13 +104,13 @@ const article: Article = {
           items: [
             "A long hug fixes more than any words could.",
             "You reach for your partner's hand without thinking.",
-            "Sitting close on the couch matters more than what you watch.",
+            "Sitting close on the sofa matters more than what you watch.",
             "Days without touch leave you feeling far apart, even side by side.",
           ],
         },
         {
           type: "tip",
-          text: "Also notice how you show love. People often give love the way they like to receive it, so what you do for your partner is a good clue to your own language, and theirs to theirs.",
+          text: "Also notice how you show love. People often give love the way they like to receive it, so what you do for your partner is a good clue to your own language, and what they do for you is a clue to theirs.",
         },
       ],
     },

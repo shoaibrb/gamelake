@@ -5,8 +5,8 @@ const article: TranslatedArticle = {
   "slug": "questions-a-poser-a-son-crush",
   "game": "firstdate",
   "title": "Questions à poser à son crush : plus de 80 idées drôles, complices et profondes",
-  "seoTitle": "Questions à poser à son crush : 80+ | GameLake",
-  "description": "85 questions à poser à son crush, par étape : brise-glaces, Ceci ou Cela, plus profondes et un brin de flirt. Avec des conseils par SMS et en vrai.",
+  "seoTitle": "80+ questions à poser à son crush | GameLake",
+  "description": "85 questions à poser à son crush, étape par étape : brise-glaces, choix drôles, questions plus profondes et un brin de flirt. Conseils par message et en vrai.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Les meilleures **questions à poser à son crush** commencent légères et ne deviennent plus profondes que lorsque la conversation s'y prête : d'abord des brise-glaces faciles, puis des questions de choix amusantes, puis des questions curieuses sur ce qui compte pour la personne, et un peu de flirt seulement si elle y répond. Voici 85 questions en quatre étapes. Vous pouvez les lire sur cette page ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/questions-premier-rendez-vous/), sur un seul téléphone ou en ligne, où que vous soyez.",
@@ -47,13 +47,13 @@ const article: TranslatedArticle = {
             "Plage, montagne ou ville : où te sens-tu le plus toi-même ?",
             "Quelle est ta saison préférée, et qu'aimes-tu y faire ?",
             "Quel est le plus beau voyage que tu aies fait, même court ?",
-            "Quelle passion pourrais-tu raconter pendant des heures ?",
+            "De quelle passion pourrais-tu parler pendant des heures ?",
             "Y a-t-il un plat que tu détestais et que tu adores maintenant ?"
           ]
         },
         {
           "type": "h3",
-          "text": "Drôles, façon Ceci ou Cela"
+          "text": "Des choix drôles"
         },
         {
           "type": "p",
@@ -61,31 +61,31 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "**Tu préférerais…** (choisis une option de chaque paire)"
+          "text": "**Tu préfères ?** Une option à choisir dans chaque paire."
         },
         {
           "type": "ul",
           "items": [
-            "Des pancakes à chaque repas / De la pizza à chaque repas",
-            "Voler où tu veux / Devenir invisible",
-            "Du pop-corn à volonté / Des bonbons à volonté",
-            "Un dragon de la taille d'un chat / Un chat de la taille d'un dragon",
-            "De la glace au petit-déj / Du gâteau au petit-déj",
-            "Parler aux animaux / Parler toutes les langues",
-            "Une super vitesse / Une super force",
-            "Que du sucré / Que du salé",
-            "Star de la pop pour un jour / Chef célèbre pour un jour",
-            "Arrêter le temps / Remonter de dix minutes",
-            "Au bord de la mer / À la montagne",
-            "Une journée lente et paresseuse / Une journée remplie de projets",
-            "Un grand jardin / Un toit-terrasse",
-            "Lève-tôt, pour de longues matinées / Couche-tard, pour de longues soirées",
-            "Planifier chaque détail du voyage / Improviser complètement",
-            "Danser sous la pluie / Regarder la pluie sous un plaid",
-            "Un café douillet / Un marathon de films à la maison",
-            "Un nouveau hobby chaque mois / Maîtriser un seul hobby pendant des années",
-            "La faune en safari / Des manchots et des glaciers",
-            "Dans une ville surprise / Sur une plage surprise"
+            "Tu préférerais avoir… Des pancakes à chaque repas / De la pizza à chaque repas",
+            "Tu préférerais pouvoir… Voler où tu veux / Devenir invisible",
+            "Pour une soirée ciné, tu préfères… Du pop-corn à volonté / Des bonbons à volonté",
+            "Tu préférerais avoir… Un dragon de la taille d'un chat / Un chat de la taille d'un dragon",
+            "Tu préfères… De la glace au petit-déj / Du gâteau au petit-déj",
+            "Tu préfères… Parler aux animaux / Parler toutes les langues",
+            "Tu préférerais avoir… Une super vitesse / Une super force",
+            "Tu préférerais manger… Que du sucré / Que du salé",
+            "Tu préférerais être… Star de la pop pour un jour / Chef célèbre pour un jour",
+            "Tu préférerais pouvoir… Arrêter le temps / Remonter de dix minutes",
+            "Où préférerais-tu vivre… Au bord de la mer / À la montagne",
+            "Un samedi libre, tu préfères… Une journée lente et paresseuse / Une journée remplie de projets",
+            "Tu préférerais avoir… Un grand jardin / Un toit-terrasse",
+            "Tu préfères être… Lève-tôt, pour de longues matinées / Couche-tard, pour de longues soirées",
+            "Tu préfères… Planifier chaque détail du voyage / Improviser complètement",
+            "Tu préfères… Danser sous la pluie / Regarder la pluie sous un plaid",
+            "Pour un rendez-vous, tu préfères… Un café douillet / Un marathon de films à la maison",
+            "Tu préférerais… Un nouveau hobby chaque mois / Maîtriser un seul hobby pendant des années",
+            "Tu préférerais voir… La faune en safari / Des manchots et des glaciers",
+            "Où préférerais-tu atterrir… Dans une ville surprise / Sur une plage surprise"
           ]
         },
         {
@@ -147,7 +147,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Légères, espiègles et faciles à laisser passer. À utiliser seulement quand votre crush profite clairement de la discussion et vous répond sur le même ton, et à laisser tomber avec douceur s'il ou elle hésite ou change de sujet. De [Questions coquines pour couples](/fr/jeux/questions-coquines-pour-couples/)."
+          "text": "Légères, espiègles et faciles à laisser passer. À utiliser seulement quand votre crush prend clairement plaisir à la discussion et vous répond sur le même ton, et à laisser tomber avec douceur s'il ou elle hésite ou change de sujet. De [Questions coquines pour couples](/fr/jeux/questions-coquines-pour-couples/)."
         },
         {
           "type": "ol",
@@ -181,7 +181,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Envoyez une seule question à la fois et laissez la personne répondre à son rythme. Une réponse qui arrive quelques heures plus tard est tout à fait normale.",
-            "Restez sur les brise-glaces et les questions de choix : elles se répondent vite sur un téléphone et c'est amusant d'y répondre.",
+            "Restez sur les brise-glaces et les questions de choix : on y répond vite sur un téléphone, et c'est amusant.",
             "Répondez aussi à votre propre question, pour que ce soit une discussion et pas un quiz.",
             "Le ton est difficile à lire à l'écrit : ajoutez un smiley ou une blague pour garder les questions complices légères.",
             "Si les réponses se font courtes ou si la personne disparaît, levez le pied. Deux ou trois questions de suite sans réponse, c'est trop."
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             "Le mariage, les enfants ou la direction que prend votre histoire.",
             "Tout ce qui touche à son corps ou à sa vie intime, au-delà d'un compliment aimable.",
             "L'endroit exact où elle habite ou son emploi du temps quotidien. Elle vous en parlera quand elle se sentira à l'aise.",
-            "Tout ce qui la met au pied du mur, comme « Pourquoi tu ne m'as pas répondu ? »."
+            "Tout ce qui la met au pied du mur, comme « Pourquoi tu ne m'as pas répondu ? »"
           ]
         }
       ]
@@ -236,7 +236,7 @@ const article: TranslatedArticle = {
           "head": [
             "Étape",
             "Idéal pour",
-            "Cartes de"
+            "Cartes tirées de"
           ],
           "rows": [
             [
@@ -245,7 +245,7 @@ const article: TranslatedArticle = {
               "Brise-glaces faciles"
             ],
             [
-              "**Drôles, Ceci ou Cela**",
+              "**Des choix drôles**",
               "Relancer la discussion quand elle retombe",
               "Tu préfères ? pour couples, Avis tranchés pour couples"
             ],
@@ -271,7 +271,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Ouvrez [Questions pour un premier rendez-vous](/fr/jeux/questions-premier-rendez-vous/) et choisissez **Même téléphone** ou **En ligne**.",
-            "Choisissez un paquet (ou **Mélange**) et 10 ou 20 cartes, puis touchez **Commencer**.",
+            "Choisissez un pack (ou **Mélange**) et 10 ou 20 cartes, puis touchez **Commencer**.",
             "En ligne, touchez **Jouer avec un ami** puis **Créer la table**, et envoyez le lien d'invitation ou le code. La personne vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
             "Lisez chaque carte à voix haute, répondez avec vos mots, posez une question de plus, puis touchez **Carte suivante**. Passez les cartes auxquelles vous préférez ne pas répondre."
           ]
@@ -286,11 +286,11 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quelles sont les bonnes questions à poser à son crush ?",
-      "Les bonnes questions sont légères, ouvertes et faciles, comme « Quelle est la meilleure chose que tu aies mangée cette semaine ? » ou « De quel loisir pourrais-tu parler pendant des heures ? ». Commencez par là, passez aux questions de choix, et n'allez plus loin ou plus complice que si la personne en profite clairement."
+      "Les bonnes questions sont légères, ouvertes et faciles, comme « Quelle est la meilleure chose que tu aies mangée cette semaine ? » ou « De quelle passion pourrais-tu parler pendant des heures ? ». Commencez par là, passez aux questions de choix, et n'allez vers le plus profond ou le flirt que si la personne y prend clairement plaisir."
     ],
     [
       "Quelles questions drôles poser à son crush par message ?",
-      "Les questions « tu préfères ? » et de choix fonctionnent le mieux : elles se répondent vite et se prêtent aux blagues. Envoyez-en une à la fois et répondez-y aussi."
+      "Les questions « tu préfères ? » et de choix fonctionnent le mieux : on y répond vite et elles se prêtent aux blagues. Envoyez-en une à la fois et répondez-y aussi."
     ],
     [
       "Comment poser des questions à son crush sans que ce soit gênant ?",
