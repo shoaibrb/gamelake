@@ -46,7 +46,8 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
 8. Test on a 390×844 phone and desktop with Playwright (scripts outside the repo), including a full win.
    Screenshots, videos and logs from testing never go in git or on any branch (no `shots/*` or `check/*` branches,
    no CI job that commits them): they once made the repo 1.3 GB. Keep them in the cloud workspace, and save the
-   ones worth keeping to Shoaib's computer, `Documents\GameLake` (connected folder).
+   ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
+   screenshots in `screenshots\<game>\`, backups in `backups\`).
 
 ## Admin portal
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
