@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Todos son gratis, funcionan en el navegador del móvil o del ordenador y tienen modo en línea: uno de ustedes crea una mesa y manda el enlace, y el otro lo toca. La lista está ordenada pensando en parejas que están lejos, así que primero van los juegos que ayudan a conversar."
+          "text": "Todos son gratis, funcionan en el navegador del móvil o del ordenador y tienen modo en línea: uno de ustedes crea una mesa y manda el enlace, y el otro solo tiene que abrirlo. La lista está pensada para parejas que están lejos, así que primero van los juegos que invitan a conversar."
         },
         {
           "type": "h3",
@@ -30,10 +30,10 @@ const article: TranslatedArticle = {
             "**[¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/)**: respondes sobre ti, tu pareja intenta adivinar y descubren quién conoce mejor a quién.",
             "**[¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/)**: dos opciones, una elección secreta por cabeza y una revelación que casi siempre acaba en anécdota.",
             "**[36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/)**: el conocido conjunto de preguntas que se vuelven más personales poco a poco. Mejor para una llamada larga y sin prisas.",
-            "**[Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)**: eliges qué te hace sentir querido o querida y adivinas lo que eligió tu pareja. El pack Echándonos de menos está escrito para los tiempos de distancia.",
+            "**[Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)**: eliges qué te hace sentir querido o querida y adivinas lo que eligió tu pareja. El pack «Echándonos de menos» está pensado para cuando están lejos.",
             "**[Quién es más probable que](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/)**: cuenten hasta tres y señalen a la cámara. Rápido, divertido y perfecto para una llamada corta.",
             "**[Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/)**: dices si estás de acuerdo o no con pequeñas opiniones sobre comida, amor y hábitos, y después adivinas qué dijo tu pareja.",
-            "**[Verdad o reto para parejas](/es/juegos/verdad-o-reto-para-parejas/)**: verdades suaves y retos juguetones, con un pack de Tonterías para cuando los dos necesiten reírse."
+            "**[Verdad o reto para parejas](/es/juegos/verdad-o-reto-para-parejas/)**: verdades suaves y retos juguetones, con un pack de «Tonterías» para cuando los dos necesiten reírse."
           ]
         },
         {
@@ -49,7 +49,7 @@ const article: TranslatedArticle = {
             "**[Minigolf](/es/juegos/minigolf/)**: jueguen el mismo circuito a la vez, comparen resultados y celebren, o lamenten, cada golpe.",
             "**[Ping Pong](/es/juegos/ping-pong-online/)**: el único de esta lista en tiempo real, con intercambios rápidos jugados en directo desde dos lugares distintos.",
             "**[Mancala](/es/juegos/mancala/)**: un juego de contar muy antiguo que se aprende en un minuto y sigue siendo sorprendentemente táctico.",
-            "**[Backgammon](/es/juegos/backgammon/)**: dados, suerte y un poco de estrategia, ideal para una tarde-noche larga.",
+            "**[Backgammon](/es/juegos/backgammon/)**: dados, suerte y un poco de estrategia, ideal para una noche larga.",
             "**[Cribbage](/es/juegos/cribbage/)**: un clásico de cartas para dos, para parejas a las que les gusta contar puntos juntos.",
             "**[Ajedrez](/es/juegos/ajedrez/)**: para una velada lenta y tranquila. Comenten sus jugadas o mantengan la cara de póquer."
           ]
@@ -115,7 +115,7 @@ const article: TranslatedArticle = {
             [
               "10–30 min",
               "**Preguntas para parejas a distancia**, Día a día o Diversión en la llamada",
-              "Enséñense dónde están y empiecen a reír."
+              "Se enseñan dónde están y empiezan las risas."
             ],
             [
               "30–50 min",
@@ -155,13 +155,13 @@ const article: TranslatedArticle = {
             "Tras un día duro, ¿qué prefieres: un abrazo largo y callado o una buena charla, sin prisa?",
             "¿Qué preferirías encontrar: una notita en tu abrigo o un mensaje sorpresa a mediodía?",
             "¿Qué preferirías poder hacer: volar a donde quieras o volverte invisible?",
-            "¿Qué preferirías tener: tu propia sintonía allá donde vayas o una voz que narre tu vida?",
+            "¿Qué preferirías tener: tu propia banda sonora allá donde vayas o una voz que narre tu vida?",
             "¿Qué prefieres: ahorrar para un viaje soñado o disfrutar de pequeños placeres ya?"
           ]
         },
         {
           "type": "h3",
-          "text": "Esto o aquello"
+          "text": "Esto o Aquello"
         },
         {
           "type": "ul",
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Dos favoritos de las parejas a distancia para el chat"
+          "text": "Dos clásicos de las parejas a distancia para el chat"
         },
         {
           "type": "ul",
@@ -201,7 +201,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "O jueguen aquí con un solo enlace: [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/), [Esto o Aquello](/es/juegos/esto-o-aquello/) y [Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/) mantienen las respuestas en secreto hasta que cada uno ha elegido, y ahí está la gracia. Para más ideas, mira nuestras [preguntas para parejas a distancia](/es/guias/preguntas-para-parejas-a-distancia/), los [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/), las [preguntas de esto o aquello para parejas](/es/guias/preguntas-esto-o-aquello-para-parejas/) y la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
+          "text": "O jueguen aquí con un solo enlace: [¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/), [Esto o Aquello](/es/juegos/esto-o-aquello/) y [Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/) mantienen las respuestas en secreto hasta que cada uno ha elegido, y ahí está la gracia. Para más ideas, mira nuestras [preguntas para parejas a distancia](/es/guias/preguntas-para-parejas-a-distancia/), los [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/), las [preguntas de Esto o Aquello para parejas](/es/guias/preguntas-esto-o-aquello-para-parejas/) y la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
         }
       ]
     }
@@ -209,15 +209,15 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cuáles son los mejores juegos online para parejas a distancia?",
-      "Los que se abren desde dos lugares con un solo enlace y hacen que hablen. Nuestras primeras opciones son Preguntas para parejas a distancia, Esto o Aquello y ¿Cuánto me conoces?, además de clásicos con mesas en línea como 4 en raya, Hundir la flota y Minigolf."
+      "Los que se abren desde dos lugares con un solo enlace y les hacen hablar. Nuestras favoritas son «Preguntas para parejas a distancia», «Esto o Aquello» y «¿Cuánto me conoces?», además de clásicos con mesas en línea como 4 en raya, Hundir la flota y Minigolf."
     ],
     [
       "¿Cómo se juega online desde dos lugares distintos?",
-      "Abre el juego, elige **En línea**, toca **Jugar con un amigo** y **Crear mesa**, y manda a tu pareja el enlace o el código de 6 caracteres. Empiecen una llamada a la vez para hablar mientras juegan."
+      "Abre el juego, elige **En línea**, toca **Jugar con un amigo** y **Crear mesa**, y manda a tu pareja el enlace o el código de 6 caracteres. Hagan una llamada al mismo tiempo para hablar mientras juegan."
     ],
     [
       "¿A qué se puede jugar por mensaje?",
-      "¿Qué prefieres?, Esto o aquello y Yo nunca nunca funcionan muy bien en un chat: manda una pregunta, espera la respuesta y manda la tuya. Dos verdades y una mentira sobre tu semana es otra opción fácil."
+      "«¿Qué prefieres?», «Esto o Aquello» y «Yo nunca nunca» funcionan muy bien en un chat: manda una pregunta, espera la respuesta y manda la tuya. Dos verdades y una mentira sobre tu semana es otra opción fácil."
     ],
     [
       "¿Qué juegos van bien para una videollamada de pareja a distancia?",
@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Y si vivimos en husos horarios distintos?",
-      "Dejen un juego corto para las horas en que coinciden, como una ronda de Esto o Aquello, y reserven los más largos, como el Backgammon o las cartas de Nuestro futuro, para el fin de semana."
+      "Dejen un juego corto para las horas en que coinciden, como una ronda de Esto o Aquello, y reserven los más largos, como el backgammon o las cartas de «Nuestro futuro», para el fin de semana."
     ]
   ],
   related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],
