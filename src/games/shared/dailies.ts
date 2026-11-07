@@ -58,10 +58,10 @@ export const DAILY_BITS = [
 ] as const;
 
 /**
- * The 7 dailies offered each day (Daily hub, Today strip, streak, perfect day),
+ * The dailies offered each day (Daily hub, Today strip, streak, perfect day),
  * one per kind of game. Change this list to swap them; never touch DAILY_BITS.
  */
-export const DAILY_IDS = ["crossword", "wordguess", "sudoku", "solitaire", "2048", "mancala", "spacerocks"] as const satisfies readonly (typeof DAILY_BITS)[number][];
+export const DAILY_IDS = ["crossword", "wordguess", "sudoku", "solitaire", "2048", "mancala", "spacerocks", "rivercrossing"] as const satisfies readonly (typeof DAILY_BITS)[number][];
 export type DailyId = (typeof DAILY_IDS)[number];
 
 export function bitOf(game: string): number {
