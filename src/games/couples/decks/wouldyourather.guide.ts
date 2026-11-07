@@ -1,0 +1,143 @@
+import type { Locale } from "@/lib/i18n";
+import type { DeckGuide } from "../types";
+
+export const GUIDE: Record<Locale, DeckGuide> = {
+  en: {
+    intro:
+      "Play Would You Rather for Couples free online: pick the option you like more, then guess which one your partner picked. It's a light, funny way to learn how you both think. Play on one phone, or together online with a link. It is free, needs no download or account and works on phone and computer. 80 dilemmas in four packs: Silly and fun, Love and dates, Life together and Bold and wild.",
+    howTo: [
+      "Choose a pack (or Mix) and how many rounds, then press Start. On one phone you take turns; online each of you uses your own phone.",
+      "Each round, read the question and tap the option you would rather have. Your pick stays secret until the reveal.",
+      "Then guess which option your partner picked. Every right guess scores a point for you.",
+      "The reveal shows both picks. Matching picks are a sweet moment; different picks are a story you have not heard yet.",
+      "At the end you see how in sync you were. Start a fresh set whenever you like.",
+    ],
+    tips: [
+      "There are no wrong answers. A different pick is not a miss, it is something new about each other.",
+      "Ask why. The funniest and sweetest part is the chat after each reveal.",
+      "Start with Silly and fun to warm up, then try Love and dates for a cozy evening.",
+      "Long distance? Create an online table and send your partner the link.",
+    ],
+    faq: [
+      ["How do you play Would You Rather with a partner?", "Each round shows two options. You both secretly pick the one you would rather have, then guess what the other picked. After the reveal you see matches, surprises and who guessed right."],
+      ["Can we play Would You Rather online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone and both answers are revealed at the same time."],
+      ["Is it free?", "Yes. It is free, with no download and no account, and it works in your browser on a phone or a computer."],
+      ["How many questions are there?", "There are 80 dilemmas in four packs: Silly and fun, Love and dates, Life together and Bold and wild. A game uses 10 or 16 of them."],
+    ],
+  },
+  es: {
+    intro:
+      "Juega gratis a ¿Qué prefieres? para parejas: elige la opción que más te guste y adivina cuál eligió tu pareja. Es una forma ligera y divertida de saber cómo piensan los dos. Jueguen en un solo móvil o juntos en línea con un enlace. Es gratis, no necesita descarga ni cuenta y funciona en móvil y en ordenador. 80 dilemas en cuatro packs: Tonto y divertido, Amor y citas, Vida juntos y Atrevido y salvaje.",
+    howTo: [
+      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil se turnan; en línea cada uno usa su móvil.",
+      "En cada ronda, lee la pregunta y toca la opción que preferirías. Tu elección queda en secreto hasta la revelación.",
+      "Después adivina qué opción eligió tu pareja. Cada acierto te da un punto.",
+      "La revelación muestra las dos elecciones. Coincidir es un momento dulce; elegir distinto es una historia que aún no conocías.",
+      "Al final ves cuán sincronizados estaban. Empieza otra tanda cuando quieras.",
+    ],
+    tips: [
+      "No hay respuestas incorrectas. Elegir distinto no es fallar, es descubrir algo nuevo del otro.",
+      "Pregunten por qué. Lo más divertido y bonito es la charla después de cada revelación.",
+      "Empiecen con Tonto y divertido para entrar en calor y sigan con Amor y citas para una noche acogedora.",
+      "¿Relación a distancia? Creen una mesa en línea y envíen el enlace a su pareja.",
+    ],
+    faq: [
+      ["¿Cómo se juega a ¿Qué prefieres? en pareja?", "Cada ronda muestra dos opciones. Los dos eligen en secreto la que preferirían y luego adivinan la del otro. Tras la revelación ven coincidencias, sorpresas y quién acertó."],
+      ["¿Podemos jugar en línea como pareja?", "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las dos respuestas se revelan a la vez."],
+      ["¿Es gratis?", "Sí. Es gratis, sin descargas ni cuentas, y funciona en el navegador, en móvil o en ordenador."],
+      ["¿Cuántas preguntas hay?", "Hay 80 dilemas en cuatro packs: Tonto y divertido, Amor y citas, Vida juntos y Atrevido y salvaje. Una partida usa 10 o 16."],
+    ],
+  },
+  pt: {
+    intro:
+      "Jogue Você Prefere para casais de graça: escolha a opção que mais gosta e adivinhe qual o seu par escolheu. É um jeito leve e divertido de descobrir como cada um pensa. Joguem em um só celular ou juntos online com um link. É grátis, sem download nem cadastro, e funciona no celular e no computador. 80 dilemas em quatro pacotes: Bobo e divertido, Amor e encontros, Vida a dois e Ousado e selvagem.",
+    howTo: [
+      "Escolha um pacote (ou Mistura) e quantas rodadas, e toque em Começar. Em um só celular vocês se revezam; online cada um usa o seu.",
+      "A cada rodada, leia a pergunta e toque na opção que você preferiria. Sua escolha fica secreta até a revelação.",
+      "Depois adivinhe qual opção o seu par escolheu. Cada acerto vale um ponto.",
+      "A revelação mostra as duas escolhas. Escolher igual é um momento fofo; escolher diferente é uma história que você ainda não conhecia.",
+      "No fim você vê o quanto estavam em sintonia. Comece outra rodada quando quiser.",
+    ],
+    tips: [
+      "Não existe resposta errada. Escolher diferente não é errar, é descobrir algo novo um do outro.",
+      "Perguntem o porquê. A parte mais divertida e fofa é a conversa depois de cada revelação.",
+      "Comecem com Bobo e divertido para aquecer e depois peguem Amor e encontros para uma noite aconchegante.",
+      "Relacionamento à distância? Criem uma mesa online e mandem o link para o seu par.",
+    ],
+    faq: [
+      ["Como se joga Você Prefere com o par?", "Cada rodada mostra duas opções. Os dois escolhem em segredo a que prefeririam e depois adivinham a do outro. Na revelação aparecem as coincidências, as surpresas e quem acertou."],
+      ["Dá para jogar online como casal?", "Dá. Escolha Juntos online, crie uma mesa e envie o link ao seu par. Cada um joga no seu celular e as duas respostas são reveladas ao mesmo tempo."],
+      ["É grátis?", "É. É grátis, sem download e sem cadastro, e funciona no navegador do celular ou do computador."],
+      ["Quantas perguntas existem?", "São 80 dilemas em quatro pacotes: Bobo e divertido, Amor e encontros, Vida a dois e Ousado e selvagem. Uma partida usa 10 ou 16."],
+    ],
+  },
+  tr: {
+    intro:
+      "Çiftler için Hangisini Seçerdin? oyununu ücretsiz oyna: en çok sevdiğin seçeneği seç, sonra partnerinin hangisini seçtiğini tahmin et. İkinizin nasıl düşündüğünü öğrenmenin hafif ve eğlenceli bir yolu. Tek telefonda ya da bir bağlantıyla online birlikte oynayın. Ücretsiz, indirme ya da hesap gerektirmez, telefonda ve bilgisayarda çalışır. Dört pakette 80 ikilem: Komik ve eğlenceli, Aşk ve randevu, Birlikte hayat ve Cesur ve maceracı.",
+    howTo: [
+      "Bir paket (ya da Karışık) ve tur sayısını seç, Başla'ya bas. Tek telefonda sırayla oynarsınız; online ise herkes kendi telefonunu kullanır.",
+      "Her turda soruyu oku ve tercih edeceğin seçeneğe dokun. Seçimin açıklanana kadar gizli kalır.",
+      "Sonra partnerinin hangi seçeneği seçtiğini tahmin et. Her doğru tahmin sana bir puan kazandırır.",
+      "Açıklamada iki seçim görünür. Aynı seçim tatlı bir an; farklı seçim ise henüz duymadığın bir hikâye.",
+      "Sonunda ne kadar uyumlu olduğunuzu görürsünüz. İstediğiniz zaman yeni bir tura başlayın.",
+    ],
+    tips: [
+      "Yanlış cevap yok. Farklı seçmek hata değil, birbiriniz hakkında yeni bir şey öğrenmektir.",
+      "Nedenini sorun. En eğlenceli ve tatlı kısım, her açıklamadan sonraki sohbet.",
+      "Isınmak için Komik ve eğlenceli ile başlayın, sıcak bir akşam için Aşk ve randevuya geçin.",
+      "Mesafeli bir ilişki mi? Online bir masa kurun ve bağlantıyı partnerinize gönderin.",
+    ],
+    faq: [
+      ["Partnerle Hangisini Seçerdin? nasıl oynanır?", "Her turda iki seçenek çıkar. İkiniz de gizlice tercih edeceğinizi seçer, sonra diğerinin seçimini tahmin edersiniz. Açıklamada eşleşmeleri, sürprizleri ve kimin doğru bildiğini görürsünüz."],
+      ["Çift olarak online oynayabilir miyiz?", "Evet. Birlikte online'ı seç, bir masa kur ve bağlantıyı partnerine gönder. Herkes kendi telefonunda oynar ve iki cevap aynı anda açıklanır."],
+      ["Ücretsiz mi?", "Evet. Ücretsiz, indirme ve hesap yok; telefonda ya da bilgisayarda tarayıcıda çalışır."],
+      ["Kaç soru var?", "Dört pakette 80 ikilem var: Komik ve eğlenceli, Aşk ve randevu, Birlikte hayat ve Cesur ve maceracı. Bir oyunda 10 ya da 16 tanesi kullanılır."],
+    ],
+  },
+  fr: {
+    intro:
+      "Jouez gratuitement à Tu préfères ? pour couples : choisissez l'option que vous préférez, puis devinez celle de votre partenaire. C'est une façon légère et drôle de découvrir comment chacun pense. Jouez sur un seul téléphone ou à distance avec un lien. C'est gratuit, sans téléchargement ni compte, et ça marche sur téléphone et ordinateur. 80 dilemmes en quatre packs : Fou et drôle, Amour et sorties, Vie à deux et Audacieux et fou.",
+    howTo: [
+      "Choisissez un pack (ou Mélange) et le nombre de manches, puis appuyez sur Commencer. Sur un seul téléphone, vous jouez chacun votre tour ; en ligne, chacun utilise le sien.",
+      "À chaque manche, lisez la question et touchez l'option que vous préférez. Votre choix reste secret jusqu'à la révélation.",
+      "Devinez ensuite l'option choisie par votre partenaire. Chaque bonne réponse rapporte un point.",
+      "La révélation montre les deux choix. Choisir pareil est un joli moment ; choisir différemment, c'est une histoire que vous ne connaissiez pas.",
+      "À la fin, vous voyez à quel point vous êtes en phase. Lancez une nouvelle série quand vous voulez.",
+    ],
+    tips: [
+      "Il n'y a pas de mauvaise réponse. Choisir autrement n'est pas rater, c'est découvrir quelque chose de nouveau.",
+      "Demandez pourquoi. Le plus drôle et le plus tendre, c'est la discussion après chaque révélation.",
+      "Commencez par Fou et drôle pour vous échauffer, puis passez à Amour et sorties pour une soirée douillette.",
+      "En couple à distance ? Créez une table en ligne et envoyez le lien à votre partenaire.",
+    ],
+    faq: [
+      ["Comment jouer à Tu préfères ? en couple ?", "Chaque manche montre deux options. Vous choisissez tous les deux en secret celle que vous préférez, puis vous devinez celle de l'autre. À la révélation, vous voyez les points communs, les surprises et qui a deviné juste."],
+      ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les deux réponses sont révélées en même temps."],
+      ["Est-ce gratuit ?", "Oui. C'est gratuit, sans téléchargement ni compte, et ça fonctionne dans le navigateur d'un téléphone ou d'un ordinateur."],
+      ["Combien y a-t-il de questions ?", "Il y a 80 dilemmes en quatre packs : Fou et drôle, Amour et sorties, Vie à deux et Audacieux et fou. Une partie en utilise 10 ou 16."],
+    ],
+  },
+  de: {
+    intro:
+      "Spiele Würdest du eher… für Paare kostenlos online: Wähle, was dir besser gefällt, und rate dann, was dein Partner gewählt hat. So erfahrt ihr auf leichte, lustige Weise, wie ihr beide tickt. Spielt an einem Handy oder zusammen online per Link. Es ist kostenlos, ohne Download und Konto und läuft auf Handy und Computer. 80 Dilemmas in vier Paketen: Albern und lustig, Liebe und Dates, Leben zu zweit und Mutig und wild.",
+    howTo: [
+      "Wähle ein Paket (oder Mix) und die Rundenzahl und tippe auf Start. An einem Handy wechselt ihr euch ab; online nutzt jeder sein eigenes.",
+      "Lies in jeder Runde die Frage und tippe auf die Option, die dir lieber wäre. Deine Wahl bleibt bis zur Auflösung geheim.",
+      "Rate dann, welche Option dein Partner gewählt hat. Jeder Treffer gibt dir einen Punkt.",
+      "Die Auflösung zeigt beide Wahlen. Gleiche Wahlen sind ein süßer Moment; verschiedene sind eine Geschichte, die du noch nicht kanntest.",
+      "Am Ende seht ihr, wie gleich ihr getickt habt. Startet jederzeit ein neues Set.",
+    ],
+    tips: [
+      "Es gibt keine falschen Antworten. Eine andere Wahl ist kein Fehler, sondern etwas Neues übereinander.",
+      "Fragt nach dem Warum. Das Lustigste und Schönste ist das Gespräch nach jeder Auflösung.",
+      "Startet mit Albern und lustig zum Aufwärmen und wechselt dann zu Liebe und Dates für einen gemütlichen Abend.",
+      "Fernbeziehung? Erstellt einen Online-Tisch und schickt deinem Partner den Link.",
+    ],
+    faq: [
+      ["Wie spielt man Würdest du eher… mit dem Partner?", "Jede Runde zeigt zwei Optionen. Ihr wählt beide heimlich, was euch lieber wäre, und raten dann, was der andere gewählt hat. Nach der Auflösung seht ihr Übereinstimmungen, Überraschungen und wer richtig lag."],
+      ["Können wir als Paar online spielen?", "Ja. Wähle Zusammen online, erstelle einen Tisch und schicke deinem Partner den Link. Jeder spielt auf dem eigenen Handy, und beide Antworten werden gleichzeitig aufgedeckt."],
+      ["Ist es kostenlos?", "Ja. Es ist kostenlos, ohne Download und ohne Konto, und läuft im Browser auf Handy oder Computer."],
+      ["Wie viele Fragen gibt es?", "Es gibt 80 Dilemmas in vier Paketen: Albern und lustig, Liebe und Dates, Leben zu zweit und Mutig und wild. Ein Spiel nutzt 10 oder 16 davon."],
+    ],
+  },
+};

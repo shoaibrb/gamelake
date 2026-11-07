@@ -1,0 +1,143 @@
+import type { Locale } from "@/lib/i18n";
+import type { DeckGuide } from "../types";
+
+export const GUIDE: Record<Locale, DeckGuide> = {
+  en: {
+    intro:
+      "Play Truth or Dare for Couples free online: no download, no account, on a phone or a computer. Read each card aloud, then answer the question honestly or do the dare together. Use one phone and take turns, or play together online by sending your partner a link. Every dare is harmless and takes under two minutes on the couch. 100 cards in three packs: Truth, Dare and Silly.",
+    howTo: [
+      "Choose a pack (or Mix) and how many cards, then press Start. On one phone you pass it back and forth; online each of you uses your own phone.",
+      "Read the card out loud. Truth cards are questions to answer honestly. Dare cards are small things to do right where you sit.",
+      "Both of you take part: answer it, do it, or do it together. Skip any card you don't feel like with a tap on Next.",
+      "Keep the chat going. Ask a follow-up question or tell the story behind your answer before you move on.",
+      "When the last card is done, tap Keep discovering for a fresh set from the same packs.",
+    ],
+    tips: [
+      "Sweet and silly beat serious. Laugh at your own dares and the whole game gets easier.",
+      "Skipping is always fine. A card only works if you both want to play it.",
+      "Start with Truth for a calm evening, or Dare when you want to get moving and laugh.",
+      "Long distance? Create an online table and send the link: you read the same cards at the same time, and you can do the dares on a video call.",
+    ],
+    faq: [
+      ["How do you play truth or dare as a couple?", "Take turns reading a card aloud. A truth card is a question you answer honestly; a dare card is a playful action you do together or in front of each other. Nothing is a contest, so there are no winners or losers."],
+      ["Are the dares safe and clean?", "Yes. Every dare is harmless: a dance, an impression, a shoulder rub or a short poem. None needs special items, other people, alcohol or anything risky, and the sweet-and-silly tone stays family friendly."],
+      ["Can we play truth or dare online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone and see the same card at the same moment. You can also just share one phone."],
+      ["How many questions and dares are there?", "There are 100 cards in three packs: 40 Truth, 40 Dare and 20 Silly. A game uses 12 or 20 of them, so you get a fresh mix every time."],
+    ],
+  },
+  es: {
+    intro:
+      "Juega gratis a Verdad o reto para parejas: sin descargas ni cuenta, en el móvil o en el ordenador. Lean cada carta en voz alta y respondan con sinceridad o hagan el reto juntos. Pueden usar un solo móvil por turnos o jugar online enviando un enlace a tu pareja. Todos los retos son inofensivos y se hacen en el sofá en menos de dos minutos. 100 cartas en tres paquetes: Verdad, Reto y Tonterías.",
+    howTo: [
+      "Elige un paquete (o Mezcla) y cuántas cartas, y pulsa Empezar. En un solo móvil se lo van pasando; online cada uno usa el suyo.",
+      "Lean la carta en voz alta. Las de verdad son preguntas para responder con sinceridad. Las de reto son cosas pequeñas que se hacen ahí mismo.",
+      "Participen los dos: respondan, háganlo o háganlo juntos. Si una carta no les apetece, pasen a la siguiente con un toque.",
+      "Sigan charlando. Hagan una pregunta más o cuenten la historia detrás de su respuesta antes de seguir.",
+      "Al terminar la última carta, toca Seguir descubriendo para tener un juego nuevo con los mismos paquetes.",
+    ],
+    tips: [
+      "Lo dulce y lo tonto funciona mejor que lo serio. Ríete de tus propios retos y todo será más fácil.",
+      "Saltarse una carta siempre vale. Solo funciona si los dos quieren jugarla.",
+      "Empieza con Verdad para una noche tranquila, o con Reto si quieren moverse y reír.",
+      "¿A distancia? Crea una mesa online y envía el enlace: leen las mismas cartas a la vez y pueden hacer los retos en videollamada.",
+    ],
+    faq: [
+      ["¿Cómo se juega a verdad o reto en pareja?", "Túrnense para leer una carta en voz alta. Una carta de verdad es una pregunta que respondes con sinceridad; una de reto es una acción divertida que hacen juntos o el uno frente al otro. No es una competencia, así que no hay ganadores ni perdedores."],
+      ["¿Los retos son seguros y sanos?", "Sí. Todos son inofensivos: un baile, una imitación, un masaje de hombros o un poema corto. Ninguno necesita objetos especiales, otras personas, alcohol ni nada arriesgado, y el tono dulce y divertido es apto para todos."],
+      ["¿Podemos jugar a verdad o reto online en pareja?", "Sí. Elige Juntos online, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y ven la misma carta a la vez. También pueden compartir un solo móvil."],
+      ["¿Cuántas preguntas y retos hay?", "Hay 100 cartas en tres paquetes: 40 de Verdad, 40 de Reto y 20 de Tonterías. Cada partida usa 12 o 20, así que siempre sale una mezcla distinta."],
+    ],
+  },
+  pt: {
+    intro:
+      "Jogue Verdade ou desafio para casais de graça: sem baixar nada nem criar conta, no celular ou no computador. Leiam cada carta em voz alta e respondam com sinceridade ou façam o desafio juntos. Usem um só celular, cada um na sua vez, ou joguem online enviando um link ao seu par. Todos os desafios são leves e cabem em menos de dois minutos no sofá. 100 cartas em três pacotes: Verdade, Desafio e Bobeira.",
+    howTo: [
+      "Escolha um pacote (ou Mix) e quantas cartas, e toque em Começar. Em um só celular vocês passam de mão em mão; online cada um usa o seu.",
+      "Leiam a carta em voz alta. As de verdade são perguntas para responder com sinceridade. As de desafio são coisas pequenas para fazer ali mesmo.",
+      "Os dois participam: respondam, façam ou façam juntos. Se uma carta não rolar, pulem com um toque em Próxima.",
+      "Continuem a conversa. Façam mais uma pergunta ou contem a história por trás da resposta antes de seguir.",
+      "Quando acabar a última carta, toque em Continuar descobrindo para um novo conjunto dos mesmos pacotes.",
+    ],
+    tips: [
+      "O fofo e o bobo funcionam melhor que o sério. Ria dos seus próprios desafios e tudo fica mais fácil.",
+      "Pular uma carta é sempre permitido. Ela só funciona se os dois quiserem jogar.",
+      "Comece por Verdade para uma noite tranquila, ou por Desafio para se mexer e rir.",
+      "Namoro à distância? Crie uma mesa online e envie o link: vocês leem as mesmas cartas ao mesmo tempo e fazem os desafios em chamada de vídeo.",
+    ],
+    faq: [
+      ["Como se joga verdade ou desafio em casal?", "Revezem para ler uma carta em voz alta. A de verdade é uma pergunta que você responde com sinceridade; a de desafio é uma ação divertida que vocês fazem juntos ou um na frente do outro. Não é competição, então não há vencedores nem perdedores."],
+      ["Os desafios são seguros e leves?", "Sim. Todos são inofensivos: uma dança, uma imitação, uma massagem nos ombros ou um poema curto. Nenhum precisa de objetos especiais, outras pessoas, álcool ou algo arriscado, e o tom fofo e divertido serve para todos."],
+      ["Podemos jogar verdade ou desafio online em casal?", "Sim. Escolha Juntos online, crie uma mesa e envie o link ao seu par. Cada um joga no próprio celular e vocês veem a mesma carta ao mesmo tempo. Também dá para dividir um só celular."],
+      ["Quantas perguntas e desafios existem?", "São 100 cartas em três pacotes: 40 de Verdade, 40 de Desafio e 20 de Bobeira. Cada partida usa 12 ou 20, então a mistura é sempre diferente."],
+    ],
+  },
+  tr: {
+    intro:
+      "Çiftler için Doğruluk mu Cesaret mi oyununu ücretsiz oyna: indirme yok, hesap yok, telefonda ya da bilgisayarda. Her kartı yüksek sesle okuyun, soruyu dürüstçe cevaplayın ya da cesareti birlikte yapın. Tek telefonda sırayla oynayabilir ya da partnerine bir bağlantı göndererek çevrimiçi oynayabilirsiniz. Tüm cesaretler zararsızdır ve koltukta iki dakikadan kısa sürer. Üç pakette 100 kart: Doğruluk, Cesaret ve Komik.",
+    howTo: [
+      "Bir paket (ya da Karışık) ve kart sayısını seç, sonra Başla'ya bas. Tek telefonda elden ele verirsiniz; çevrimiçi herkes kendi telefonunu kullanır.",
+      "Kartı yüksek sesle okuyun. Doğruluk kartları dürüstçe cevaplanacak sorulardır. Cesaret kartları olduğunuz yerde yapılacak küçük şeylerdir.",
+      "İkiniz de katılın: cevaplayın, yapın ya da birlikte yapın. İstemediğiniz kartı bir dokunuşla geçebilirsiniz.",
+      "Sohbeti sürdürün. Devam etmeden önce bir soru daha sorun ya da cevabınızın arkasındaki hikâyeyi anlatın.",
+      "Son kart bitince Keşfetmeye devam et'e dokunup aynı paketlerden yeni bir set alın.",
+    ],
+    tips: [
+      "Tatlı ve komik olan ciddi olandan iyidir. Kendi cesaretlerine gül, oyun kolaylaşır.",
+      "Kart geçmek her zaman serbest. Kart ancak ikiniz de istiyorsanız işe yarar.",
+      "Sakin bir akşam için Doğruluk'la, hareketlenip gülmek için Cesaret'le başla.",
+      "Uzak mesafe mi? Çevrimiçi bir masa kur ve bağlantıyı gönder: aynı kartları aynı anda okursunuz, cesaretleri görüntülü görüşmede yapabilirsiniz.",
+    ],
+    faq: [
+      ["Çift olarak doğruluk mu cesaret mi nasıl oynanır?", "Sırayla bir kartı yüksek sesle okuyun. Doğruluk kartı dürüstçe cevapladığın bir soru, cesaret kartı birlikte ya da birbirinizin önünde yaptığınız eğlenceli bir hareket. Yarışma olmadığı için kazanan ya da kaybeden yok."],
+      ["Cesaretler güvenli ve temiz mi?", "Evet. Hepsi zararsız: bir dans, bir taklit, omuz masajı ya da kısa bir şiir. Hiçbiri özel eşya, başka insanlar, alkol veya riskli bir şey gerektirmez; tatlı ve komik ton herkese uygundur."],
+      ["Çift olarak çevrimiçi doğruluk mu cesaret mi oynayabilir miyiz?", "Evet. Birlikte çevrimiçi'yi seç, bir masa kur ve partnerine bağlantıyı gönder. Her biriniz kendi telefonunda oynar, aynı kartı aynı anda görürsünüz. İsterseniz tek telefonu da paylaşabilirsiniz."],
+      ["Kaç soru ve cesaret var?", "Üç pakette 100 kart var: 40 Doğruluk, 40 Cesaret ve 20 Komik. Bir oyun 12 ya da 20 kart kullanır, böylece her seferinde farklı bir karışım gelir."],
+    ],
+  },
+  fr: {
+    intro:
+      "Jouez gratuitement à Action ou vérité pour couples : sans téléchargement ni compte, sur téléphone ou ordinateur. Lisez chaque carte à voix haute, puis répondez sincèrement ou relevez le défi ensemble. Utilisez un seul téléphone à tour de rôle, ou jouez en ligne en envoyant un lien à l'autre. Tous les défis sont inoffensifs et se font sur le canapé en moins de deux minutes. 100 cartes en trois paquets : Vérité, Action et Délire.",
+    howTo: [
+      "Choisissez un paquet (ou Mélange) et le nombre de cartes, puis appuyez sur Commencer. Sur un seul téléphone, vous vous le passez ; en ligne, chacun a le sien.",
+      "Lisez la carte à voix haute. Les cartes Vérité sont des questions auxquelles répondre sincèrement. Les cartes Action sont de petites choses à faire sur place.",
+      "Participez tous les deux : répondez, faites-le, ou faites-le ensemble. Une carte ne vous tente pas ? Passez à la suivante d'un toucher.",
+      "Gardez la conversation vivante. Posez une question de plus ou racontez l'histoire derrière votre réponse avant de continuer.",
+      "À la dernière carte, touchez Continuer à découvrir pour un nouveau tirage des mêmes paquets.",
+    ],
+    tips: [
+      "Le doux et le drôle valent mieux que le sérieux. Riez de vos propres défis et tout devient plus facile.",
+      "Passer une carte est toujours permis. Elle ne marche que si vous avez envie de la jouer tous les deux.",
+      "Commencez par Vérité pour une soirée calme, ou par Action pour bouger et rire.",
+      "Longue distance ? Créez une table en ligne et envoyez le lien : vous lisez les mêmes cartes en même temps et faites les défis en visio.",
+    ],
+    faq: [
+      ["Comment jouer à action ou vérité en couple ?", "Lisez une carte à voix haute chacun votre tour. Une carte Vérité est une question à laquelle on répond sincèrement ; une carte Action est un petit défi amusant à faire ensemble ou l'un devant l'autre. Ce n'est pas une compétition : pas de gagnant ni de perdant."],
+      ["Les défis sont-ils sans risque et sages ?", "Oui. Tous sont inoffensifs : une danse, une imitation, un massage des épaules ou un petit poème. Aucun ne demande d'objet spécial, d'autres personnes, d'alcool ou quoi que ce soit de risqué, et le ton doux et rigolo convient à tous."],
+      ["Peut-on jouer à action ou vérité en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à l'autre. Chacun joue sur son téléphone et vous voyez la même carte au même moment. Vous pouvez aussi partager un seul téléphone."],
+      ["Combien y a-t-il de questions et de défis ?", "Il y a 100 cartes en trois paquets : 40 Vérité, 40 Action et 20 Délire. Une partie en utilise 12 ou 20, donc le mélange change à chaque fois."],
+    ],
+  },
+  de: {
+    intro:
+      "Spiele Wahrheit oder Pflicht für Paare kostenlos online: ohne Download, ohne Konto, am Handy oder am Computer. Lest jede Karte laut vor und beantwortet die Frage ehrlich oder macht die Aufgabe zusammen. Nutzt ein Handy abwechselnd oder spielt online, indem du deinem Partner einen Link schickst. Alle Aufgaben sind harmlos und dauern auf dem Sofa weniger als zwei Minuten. 100 Karten in drei Paketen: Wahrheit, Pflicht und Albern.",
+    howTo: [
+      "Wähle ein Paket (oder Mix) und die Kartenzahl und tippe auf Start. Mit einem Handy reicht ihr es hin und her; online hat jeder sein eigenes.",
+      "Lest die Karte laut vor. Wahrheitskarten sind Fragen, die ihr ehrlich beantwortet. Pflichtkarten sind kleine Dinge, die ihr gleich dort macht, wo ihr sitzt.",
+      "Beide machen mit: antworten, es tun oder zusammen tun. Keine Lust auf eine Karte? Mit einem Tipp geht es weiter.",
+      "Bleibt im Gespräch. Stellt eine Nachfrage oder erzählt die Geschichte hinter eurer Antwort, bevor es weitergeht.",
+      "Nach der letzten Karte tippst du auf Weiter entdecken für ein frisches Set aus denselben Paketen.",
+    ],
+    tips: [
+      "Süß und albern schlägt ernst. Lach über deine eigenen Aufgaben, dann wird alles leichter.",
+      "Überspringen ist immer erlaubt. Eine Karte funktioniert nur, wenn ihr beide Lust darauf habt.",
+      "Starte mit Wahrheit für einen ruhigen Abend oder mit Pflicht, wenn ihr euch bewegen und lachen wollt.",
+      "Fernbeziehung? Erstelle einen Online-Tisch und schick den Link: Ihr lest dieselben Karten zur selben Zeit und macht die Aufgaben im Videoanruf.",
+    ],
+    faq: [
+      ["Wie spielt man Wahrheit oder Pflicht als Paar?", "Lest abwechselnd eine Karte laut vor. Eine Wahrheitskarte ist eine Frage, die du ehrlich beantwortest; eine Pflichtkarte ist eine spielerische Aufgabe, die ihr zusammen oder voreinander macht. Es ist kein Wettkampf, also gibt es keine Gewinner und Verlierer."],
+      ["Sind die Aufgaben harmlos und jugendfrei?", "Ja. Alle sind harmlos: ein Tanz, eine Imitation, eine Schultermassage oder ein kurzes Gedicht. Keine braucht besondere Gegenstände, andere Leute, Alkohol oder etwas Riskantes, und der süße, alberne Ton passt für alle."],
+      ["Können wir Wahrheit oder Pflicht als Paar online spielen?", "Ja. Wähle Zusammen online, erstelle einen Tisch und schick deinem Partner den Link. Jeder spielt auf dem eigenen Handy und ihr seht dieselbe Karte im selben Moment. Ihr könnt auch ein Handy teilen."],
+      ["Wie viele Fragen und Aufgaben gibt es?", "Es gibt 100 Karten in drei Paketen: 40 Wahrheit, 40 Pflicht und 20 Albern. Ein Spiel nutzt 12 oder 20, also ist der Mix jedes Mal neu."],
+    ],
+  },
+};
