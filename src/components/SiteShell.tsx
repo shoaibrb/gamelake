@@ -37,13 +37,7 @@ const LANGUAGE_LABEL: Record<Locale, string> = {
   de: "Sprache",
 };
 
-/** The GameLake mark: Hops' face on a lime tile (public/icon.svg, drawn by scripts/mascot). */
-export function LogoMark({ size = 40 }: { size?: number }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/icon.svg" width={size} height={size} alt="GameLake" aria-hidden="true" draggable={false} style={{ display: "block" }} />
-  );
-}
+export { LogoMark } from "./LogoMark";
 
 type ShellProps = {
   locale: Locale;

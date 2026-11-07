@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogoMark } from "./SiteShell";
+import { LogoMark } from "./LogoMark";
 import s from "./site.module.css";
 
 type BeforeInstallPromptEvent = Event & {
