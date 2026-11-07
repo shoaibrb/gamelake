@@ -44,6 +44,7 @@ import { Hearts } from "./HeartsDiagram";
 import { Backgammon, Dice, Groups, Letters, Okey, Pyramid, Star } from "./WordCardDiagrams";
 import type {
   CardsDiagram,
+  ThisOrThatDiagram,
   MahjongDiagram,
   SeaGridDiagram,
 } from "@/content/articles/types";
@@ -2799,6 +2800,76 @@ function cardRef(ref: string): CardRef {
   };
 }
 
+function ThisOrThat({ d, alt }: { d: ThisOrThatDiagram; alt: string }) {
+  const W = 140;
+  const H = 168;
+  const gap = 44;
+  const m = 14;
+  const chips = d.chips;
+  const chipRows = chips ? Math.max(chips[0].length, chips[1].length) : 0;
+  const cardsH = H + chipRows * 26;
+  const h = m + cardsH + (d.note ? 34 : 14) + 8;
+  const w = m * 2 + W * 2 + gap;
+  const side = (k: 0 | 1) => {
+    const c = k === 0 ? d.a : d.b;
+    const x = m + k * (W + gap);
+    const y = m + 6;
+    const ring = d.ring?.includes(k === 0 ? "a" : "b");
+    const lines = c.text.length > 13 && c.text.includes(" ") ? splitHalf(c.text) : [c.text];
+    return (
+      <g key={k} transform={`rotate(${k === 0 ? -2 : 2} ${x + W / 2} ${y + H / 2})`}>
+        <rect x={x} y={y + 6} width={W} height={H} rx={20} fill={k === 0 ? "#d9c6a6" : "#7fd6cc"} />
+        <rect x={x} y={y} width={W} height={H} rx={20} fill={k === 0 ? "#fff6e8" : "#bff3ee"} stroke={ring ? C.lime : "none"} strokeWidth={4} />
+        <image href={`/tot/${c.pic}.svg`} x={x + W / 2 - 40} y={y + 14} width={80} height={80} />
+        {lines.map((l, i) => (
+          <text key={i} x={x + W / 2} y={y + 116 + i * 17} textAnchor="middle" fontSize={15} fontWeight={800} fill={C.ink}>
+            {l}
+          </text>
+        ))}
+        {chips?.[k].map((t, i) => (
+          <g key={i}>
+            <rect x={x + W / 2 - 46} y={y + H + 12 + i * 26} width={92} height={22} rx={11} fill={C.ink} />
+            <text x={x + W / 2} y={y + H + 27 + i * 26} textAnchor="middle" fontSize={12} fontWeight={800} fill={C.lime}>
+              {t}
+            </text>
+          </g>
+        ))}
+      </g>
+    );
+  };
+  return (
+    <Svg alt={alt} viewBox={`0 0 ${w} ${h}`} maxWidth={360}>
+      <rect width={w} height={h} rx={22} fill={C.deep} />
+      {side(0)}
+      {side(1)}
+      <circle cx={w / 2} cy={m + 6 + H / 2} r={19} fill="#ff7aa2" stroke={C.ink} strokeWidth={3} />
+      <text x={w / 2} y={m + 6 + H / 2 + 5} textAnchor="middle" fontSize={14} fontWeight={800} fill="#fff">
+        {d.or ?? "or"}
+      </text>
+      {d.note && (
+        <text x={w / 2} y={h - 14} textAnchor="middle" fontSize={12} fill={C.muted}>
+          {d.note}
+        </text>
+      )}
+    </Svg>
+  );
+}
+
+function splitHalf(t: string): string[] {
+  const words = t.split(" ");
+  let best = 1;
+  let diff = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ").length;
+    const b = words.slice(i).join(" ").length;
+    if (Math.abs(a - b) < diff) {
+      diff = Math.abs(a - b);
+      best = i;
+    }
+  }
+  return [words.slice(0, best).join(" "), words.slice(best).join(" ")];
+}
+
 function Cards({ d, alt }: { d: CardsDiagram; alt: string }) {
   const m = 12;
   const n = Math.max(d.columns.length, d.top?.length ?? 0);
@@ -3577,6 +3648,8 @@ export function Diagram({
       return <Crossword d={spec} alt={alt} />;
     case "cards":
       return <Cards d={spec} alt={alt} />;
+    case "thisorthat":
+      return <ThisOrThat d={spec} alt={alt} />;
     case "mahjong":
       return <Mahjong d={spec} alt={alt} />;
     case "seagrid":

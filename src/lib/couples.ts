@@ -26,7 +26,7 @@ type Group = { id: "quick" | "evening" | "active"; ids: string[] };
 
 /** The picks: games that are good with exactly two people and can be played online with a partner. */
 export const couplesGroups: Group[] = [
-  { id: "quick", ids: ["connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
+  { id: "quick", ids: ["thisorthat", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["minigolf", "pingpong", "airhockey"] },
 ];
@@ -96,6 +96,14 @@ const tag: Record<string, Tag> = {
     "Şans ve strateji bir arada: zarlar işi samimi, seçimler ilginç tutar.",
     "Chance et stratégie : les dés gardent l'ambiance légère, les choix la rendent intéressante.",
     "Glück und Strategie: Die Würfel halten es locker, die Entscheidungen spannend.",
+  ],
+  thisorthat: [
+    "Pick your favourite, guess your partner's, and find out how well you know each other.",
+    "Elige tu favorito, adivina el de tu pareja y descubre cuánto se conocen.",
+    "Escolha seu favorito, adivinhe o do seu par e descubra o quanto vocês se conhecem.",
+    "Favorini seç, partnerinin seçimini tahmin et ve birbirinizi ne kadar tanıdığınızı keşfet.",
+    "Choisissez votre préféré, devinez celui de l'autre et découvrez à quel point vous vous connaissez.",
+    "Wähle deinen Favoriten, rate den deines Partners und finde heraus, wie gut ihr euch kennt.",
   ],
   cribbage: [
     "A classic made for two players. Count your hand, peg your points, and race to 121.",

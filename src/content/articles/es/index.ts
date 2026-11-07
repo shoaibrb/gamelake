@@ -113,6 +113,9 @@ import t_how_to_win_dots_and_boxes from "./how-to-win-dots-and-boxes";
 import t_how_to_play_memory_card_game from "./how-to-play-memory-card-game";
 import t_memory_game_tips from "./memory-game-tips";
 import t_crossword_tips from "./crossword-tips";
+import t_this_or_that_questions from "./this-or-that-questions";
+import t_this_or_that_questions_for_couples from "./this-or-that-questions-for-couples";
+import t_how_well_do_you_know_your_partner from "./how-well-do-you-know-your-partner";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -282,4 +285,7 @@ export const translations: TranslatedArticle[] = [
   t_memory_game_tips,
   t_crossword_tips,
   t_card_games_for_couples,
+  t_this_or_that_questions,
+  t_this_or_that_questions_for_couples,
+  t_how_well_do_you_know_your_partner,
 ];

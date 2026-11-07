@@ -379,13 +379,14 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
         [0, 1].reduce((a, p) => a + guesses[p].filter((x, j) => x === picks[1 - p][j]).length, 0),
         2 * ov.rounds.length,
       );
+      say("happy", card.title);
       setEnd({
         ...e,
         ...card,
         primary: { ...e.primary, label: band === "mid" || band === "low" ? t.keepDiscovering : t.playAgain },
       });
     },
-    [table.view, endCardFor, t],
+    [table.view, endCardFor, t, say],
   );
   const round = useOnlineRound({
     table,

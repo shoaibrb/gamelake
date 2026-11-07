@@ -124,6 +124,7 @@ export const onRequest: PagesFunction<Env> = async ({ request: req, env }) => {
     return code ? json({ code }) : json({ error: "tables_offline" }, 503);
   }
   if (path === "match") {
+    if (metaOf(game).friendsOnly) return json({ error: "friends_only" }, 400);
     // ask first without making a table, so most matches don't create one that's thrown away
     const first = await lobby.fetch("https://lobby/match", { method: "POST", body: JSON.stringify({ uid: user.id }) });
     if (first.ok) return json(await first.json());

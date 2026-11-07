@@ -569,6 +569,7 @@ export type DiagramSpec =
   | WordSearchDiagram
   | CrosswordDiagram
   | CardsDiagram
+  | ThisOrThatDiagram
   | MahjongDiagram
   | SeaGridDiagram
   | TrainsDiagram
@@ -832,6 +833,23 @@ export type Article = {
 export type TranslatedArticle = Article & {
   /** Slug of the English article this translates (also its file name). */
   source: string;
+};
+
+/**
+ * This or That: two answer cards with the game's own pictures (public/tot/<pic>.svg).
+ * `a` and `b` are the two cards; `chips` are small labels under each card (who picked it),
+ * `tag` the "A" / "B" corner letters, `or` the word in the middle. Text fields are translated.
+ */
+export type ThisOrThatDiagram = {
+  kind: "thisorthat";
+  a: { pic: string; text: string };
+  b: { pic: string; text: string };
+  /** Labels under card A and card B, e.g. ["You", "Partner"]. */
+  chips?: [string[], string[]];
+  /** Ring the card(s) in lime: "a", "b" or both. */
+  ring?: ("a" | "b")[];
+  or?: string;
+  note?: string;
 };
 
 /**
