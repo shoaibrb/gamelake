@@ -41,3 +41,16 @@ yarn-error.log*
 next-env.d.ts
 .wrangler/
 .claude/
+
+# test output: screenshots, videos and logs never go in git (they live on Shoaib's computer, Documents\GameLake)
+/*.png
+/*.jpg
+/*.webm
+/*.mp4
+/*.txt
+/shots/
+/checks/
+/video/
+/vid-*/
+/test-results/
+/playwright-report/
