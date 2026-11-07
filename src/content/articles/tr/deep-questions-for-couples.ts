@@ -6,17 +6,17 @@ const article: TranslatedArticle = {
   game: "deepquestions",
   title: "Çiftler İçin Derin Sorular: 50'den Fazla Sohbet Başlatıcı",
   seoTitle: "Çiftler İçin Derin Sorular: 50+ Soru | GameLake",
-  description: "Konulara göre 50'den fazla çift sorusu: geçmiş, değerler, gelecek ve siz ikiniz. Dinleme kuralları ve ücretsiz çevrimiçi oynama rehberiyle.",
+  description: "Çiftler için 50+ derin soru: geçmiş, değerler, gelecek ve siz ikiniz. Dinleme kuralları ve ücretsiz çevrimiçi oyun rehberiyle.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "En iyi **çiftler için derin sorular** açık, somut ve hikâye isteyen sorulardır: evet ya da hayır yerine bir anıyı, bir umudu ya da bir duyguyu anlatmaya davet ederler. Aşağıda dört konuda 52 soru ve birkaç dinleme kuralı var. Bu sayfadan okuyabilir ya da [kart olarak ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/ciftler-icin-derin-sorular/); tek telefonda ya da her yerden birlikte.",
+  answer: "En iyi **çiftler için derin sorular** açık, somut ve hikâye isteyen sorulardır: evet ya da hayır yerine bir anıyı, bir umudu ya da bir duyguyu anlatmaya davet ederler. Aşağıda dört konuda 52 soru ve birkaç dinleme kuralı var. Bu sayfadan okuyabilir ya da [kart oyunu olarak ücretsiz çevrimiçi oynayabilirsiniz](/tr/oyunlar/ciftler-icin-derin-sorular/); ister tek telefonda, ister ayrı yerlerden birlikte.",
   sections: [
     {
       "heading": "Konulara göre 52 derin ilişki sorusu",
       "blocks": [
         {
           "type": "p",
-          "text": "Sakin bir an seçin, birini yüksek sesle okuyun ve kendi sözlerinizle cevaplayın. Cevaplamak istemediğiniz soruyu atlayın. Bunlar oyundaki kartların aynısı."
+          "text": "Sakin bir an seçin, bir soruyu yüksek sesle okuyun ve kendi sözlerinizle cevaplayın. Cevaplamak istemediğiniz soruyu atlayın. Bunlar oyundaki kartların aynısı."
         },
         {
           "type": "h3",
@@ -28,14 +28,14 @@ const article: TranslatedArticle = {
             "Hangi koku, şarkı ya da tat seni bir anda çocukluğuna götürür?",
             "Çocukken kendini en çok evinde hissettiğin yeri en küçük ayrıntısına kadar anlat.",
             "Çocukken sevdiğin hangi oyun, ritüel ya da tuhaf alışkanlık bugün de hoşuna giderdi?",
-            "Aile dışından kim bugünkü sen olmanda rol oynadı ve sana ne kattı?",
+            "Ailen dışında, bugünkü sen olmanda kimin payı var ve sana ne kattı?",
             "Çocukluğundan, nedenini bilmeden aklında tekrar tekrar canlandırdığın küçük bir an hangisi?",
             "Çocukken inandığın ve sonradan tamamen yanlış çıkan şey neydi?",
-            "Ergenlikte gerçekten gurur duyduğun, bugün küçük görünse de önemli olan şey neydi?",
-            "Hayatında o an küçük görünen bir dönüm noktası neydi?",
+            "Ergenliğinde gurur duyduğun, bugün küçük görünse de o zaman çok önemli olan şey neydi?",
+            "O an küçük görünen ama hayatına yön veren bir dönüm noktası neydi?",
             "Hangi aile geleneğini sürdürmek isterdin, hangisini seve seve bırakırdın?",
-            "Kendinin hangi genç halini kucaklamak isterdin ve ona ne söylerdin?",
-            "Büyürken kime hayrandın ve onun hangi özelliklerini üzerine aldın?",
+            "Geçmişteki hangi haline sarılmak isterdin ve ona ne söylerdin?",
+            "Büyürken kime hayrandın ve onun hangi özelliklerini kendine kattın?",
             "Küçükken ailen sevgisini nasıl gösterirdi ve bu bugün sende nasıl ortaya çıkıyor?",
             "Geçmişinden sıradan bir günü sadece izlemek için yeniden yaşayabilseydin hangisini seçerdin?"
           ]
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
             "İyi yaşanmış bir hayatı hayal ettiğinde o resimde neler var?",
             "Ev senin için ne demek: bir yer mi, bazı insanlar mı, bir his mi?",
             "Kendini ne zaman en çok kendin gibi hissedersin?",
-            "Senin için gerçek dinlenme nasıl bir şey ve gerçekten ihtiyaç duyduğunda ne yaparsın?",
-            "Bir insanda en çok neye hayran olursun ve bunu taşıyan kimi tanıyorsun?",
-            "Senin için yeter ne demek: yeterli para, yeterli zaman, yeterli eşya?",
+            "Senin için gerçek dinlenme nedir? Gerçekten ihtiyaç duyduğunda ne yaparsın?",
+            "Bir insanda en çok neye hayran olursun ve bu özelliğe sahip kimi tanıyorsun?",
+            "Senin için “yeterli” ne demek: yeterince para, yeterince zaman, yeterince eşya?",
             "Sen odada yokken çevrendekilerin seni nasıl anlatmasını umarsın?",
-            "Uzun süre ağır gelen ve sonunda bıraktığın şey ne?"
+            "Uzun süre taşıdığın ve sonunda bırakabildiğin bir yük ne?"
           ]
         },
         {
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
             "Önümüzdeki aylarda dört gözle beklediğin şey ne?",
             "Beş yıl sonra hayal ettiğin hayatta sıradan bir günü anlat.",
             "On yıl sonra nerede uyanmak isterdin ve yakınında kimler olurdu?",
-            "“Bir gün” listende, neredeyse kimseye anlatmadığın ne var?",
+            "“Bir gün yapacağım” listende neredeyse kimseye anlatmadığın ne var?",
             "Başarısız olamayacağını bilsen neyi denerdin?",
             "İdeal hayatında sabahlarının nasıl hissettirmesini isterdin?",
             "Hangi alışkanlığı edinmek istersin ve partnerin seni nasıl destekleyebilir?",
@@ -81,7 +81,7 @@ const article: TranslatedArticle = {
             "Gelecek yıl yapmak istediğin büyük bir değişiklik ne?",
             "Yirmi yıl sonra sıradan bir salı günü ne yapıyor olmak isterdin?",
             "Para ve zaman sorun olmasaydı yarın hangi projeye başlardın?",
-            "Aldığın ve iyi ki aldım dediğin bir risk hangisi, almayı düşündüğün hangisi?"
+            "“İyi ki almışım” dediğin bir risk hangisi? Peki şu sıralar almayı düşündüğün?"
           ]
         },
         {
@@ -91,16 +91,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Yaptığım hangi küçük şey seni sevildiğini hissettiriyor?",
+            "Yaptığım hangi küçük şey sana sevildiğini hissettiriyor?",
             "İkimizle ilgili şimdiye kadarki en sevdiğin anı hangisi?",
             "Bana ne zaman en yakın hissediyorsun?",
-            "Zor bir günün ardından nasıl teselli edilmek istersin: sözler, alan, sarılmak, oyalanmak?",
-            "Seni ilk başta bana çeken ne oldu ve seni burada tutan ne?",
+            "Zor bir günün ardından nasıl teselli edilmek istersin: güzel sözlerle mi, biraz yalnız kalarak mı, sarılarak mı, kafanı dağıtarak mı?",
+            "Seni ilk başta bana çeken neydi ve seni hâlâ yanımda tutan ne?",
             "Büyük ya da küçük, birlikte oluşturmamızı istediğin bir gelenek ne?",
             "Bana teşekkür etmek isteyip de henüz söylemediğin şey ne?",
-            "Aynı fikirde olmadığımızda dinlendiğini hissetmeni ne sağlar?",
+            "Anlaşamadığımızda kendini dinlenmiş hissetmen için neye ihtiyacın var?",
             "Senin için birlikte geçirilen mükemmel bir tembel gün nasıl olur?",
-            "Farklılıklarımızdan hangisi bir hediyeye dönüştü?",
+            "Farklılıklarımızdan hangisi zamanla bir nimete dönüştü?",
             "“Seni seviyorum”u nasıl duymayı seversin: sözle, notla, davranışla, küçük jestlerle?",
             "Ne zaman benimle gerçekten gurur duydun?",
             "İlişkimiz bir yer olsaydı nasıl görünürdü ve ona ne eklerdin?"
@@ -114,10 +114,10 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Telefonları kaldırın ya da ekranı aşağı çevirin. Dikkat, hediyenin kendisi.",
-            "Partnerinin sözünü bitirmesine izin ver. Bir duraklama araya girme daveti değildir.",
+            "Telefonları kaldırın ya da ekranı aşağı çevirin. Asıl hediye, birbirinize verdiğiniz dikkattir.",
+            "Partnerinin sözünü bitirmesine izin ver. Kısa bir sessizlik, söze girme daveti değildir.",
             "Kendi cevabını vermeden önce bir soru daha sor: “Nasıldı?” ya da “Biraz daha anlat.”",
-            "Düzeltmek, yargılamak ya da kıyaslamak yerine duyduğunu geri yansıt (“Bu senin için çok önemliymiş”).",
+            "Düzeltmek, yargılamak ya da kıyaslamak yerine duyduğunu kendi sözlerinle ona geri söyle (“Bu senin için çok önemliymiş”).",
             "İlk kimin cevaplayacağını sırayla değiştirin ve iki cevaba da aynı zamanı verin."
           ]
         },
@@ -141,12 +141,12 @@ const article: TranslatedArticle = {
             [
               "Birlikteliğin ilk haftaları ya da yeni bir başlangıç",
               "**Geçmiş** ya da **Değerler**",
-              "Hikâyeler ve inançlar paylaşması kolay, öğrenmesi keyifli."
+              "Hikâyeleri ve inançları paylaşmak kolay, dinlemek keyiflidir."
             ],
             [
               "Evde sakin bir akşam",
               "**Gelecek**",
-              "Hayaller hafiftir ve çok soruya kapı açar."
+              "Hayaller hafif gelir ve yeni sorulara kapı açar."
             ],
             [
               "Rahat, huzurlu ve yakın hissederken",
@@ -154,9 +154,9 @@ const article: TranslatedArticle = {
               "Rahat olunca hissettiklerini ve ihtiyaçlarını söylemek kolaylaşır."
             ],
             [
-              "Uzak mesafe araması",
+              "Uzak mesafe görüntülü araması",
               "**Karışık**",
-              "Karışık bir set görüşmeyi canlı tutar ve şaşırtır."
+              "Karışık bir deste görüşmeyi canlı ve sürprizli tutar."
             ]
           ],
           "caption": "Zorunlu bir sıra yok. Keyfinize göre ilerleyin."
@@ -169,15 +169,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/)'ı aç ve **Aynı telefon** ya da **Birlikte çevrimiçi**'yi seç.",
-            "Bir paket (ya da **Karışık**) ve 10 ya da 20 kart seç, sonra Başla'ya bas.",
-            "Çevrimiçi oynuyorsan partnerine davet bağlantısını ya da kodu gönder. Telefonundan ya da bilgisayarından katılır, hesap gerekmez.",
-            "Her kartı yüksek sesle okuyun, kendi sözlerinizle cevaplayın, bir soru daha sorun ve Sonraki'ye dokunun."
+            "[Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) oyununu aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
+            "Bir paket (ya da **Karışık**) ve 10 ya da 20 kart seç, sonra \"Başla\"ya bas.",
+            "Çevrimiçi oynuyorsan \"Arkadaşınla oyna\"ya dokun ve partnerine davet bağlantısını ya da masa kodunu gönder. O da telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
+            "Her kartı yüksek sesle okuyun, kendi sözlerinizle cevaplayın, bir soru daha sorun ve \"Sonraki kart\"a dokunun."
           ]
         },
         {
           "type": "p",
-          "text": "Oyunda bu dört pakette 100 soru var ve puan yok: sizi yalnızca kartlar arasında gezdirir. Tahmin oyunlarını da seviyorsanız [çiftler için Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/), [partnerini ne kadar tanıyorsun](/tr/rehberler/partnerini-ne-kadar-taniyorsun/) rehberini ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamını deneyin."
+          "text": "Oyunda bu dört pakete yayılmış 100 soru var ve puan tutulmaz; oyun sizi yalnızca bir karttan ötekine götürür. Tahmin oyunlarını da seviyorsanız [çiftler için Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/), [partnerini ne kadar tanıyorsun](/tr/rehberler/partnerini-ne-kadar-taniyorsun/) rehberini ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamını deneyin."
         }
       ]
     },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiği uzun zamandır araştırılıyor. Psikolog Arthur Aron ve ekibinin bilinen 1997 tarihli bir çalışmasında, birbirini tanımayan çiftlerden giderek kişiselleşen 36 soruyu cevaplamaları istendi ve sonrasında kendilerini daha yakın hissettiklerini söylediler. Bu, herhangi bir soru listesinin aşk yarattığı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha açılmanın bağ kurmak için iyi bir yol olduğunu düşündürür; kartlar da bu şekilde kullanılmak üzere sıralanmıştır."
+          "text": "Kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiği uzun zamandır araştırılıyor. Psikolog Arthur Aron ve ekibinin 1997'de yayımlanan bilinen çalışmasında, birbirini tanımayan ikililerden giderek kişiselleşen 36 soruyu cevaplamaları istendi; katılımcılar sonrasında birbirlerine daha yakın hissettiklerini bildirdi. Bu, herhangi bir soru listesinin aşk yarattığı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha açılmanın bağ kurmak için iyi bir yol olduğunu düşündürür; kartlar da bu şekilde kullanılmak üzere sıralanmıştır."
         }
       ]
     },
@@ -198,8 +198,8 @@ const article: TranslatedArticle = {
           "items": [
             "Cevaplar kısalınca ya da biriniz yorulunca durun. İyi bir noktada bitirmek bir sonraki sohbeti kolaylaştırır.",
             "Bir konu acı veriyorsa durun. Başka bir gün dönebilirsiniz ya da hiç dönmeyebilirsiniz.",
-            "Paylaşılanlar için teşekkür etmek üzere durun, sonra yürüyüş ya da küçük bir atıştırmalık gibi hafif bir şey yapın.",
-            "Sorular, zor bir dönemden geçiyorsan uzman biriyle konuşmanın yerini tutmaz. Yalnızca sıcak bir sohbet başlangıcıdır."
+            "Durup paylaşılanlar için birbirinize teşekkür edin, sonra yürüyüş ya da küçük bir atıştırmalık gibi hafif bir şeye geçin.",
+            "Zor bir dönemden geçiyorsanız bu sorular bir uzmanla konuşmanın yerini tutmaz. Yalnızca sıcak bir sohbet başlatıcıdır."
           ]
         }
       ]
@@ -212,19 +212,19 @@ const article: TranslatedArticle = {
     ],
     [
       "Çiftler İçin Derin Sorular nasıl oynanır?",
-      "Bir kart çek, yüksek sesle oku ve ikiniz de kendi sözlerinizle cevaplayın. Puan yok. Geçmeden önce bir soru daha sor ve cevaplamak istemediğin kartları atla."
+      "Bir kart çekin, yüksek sesle okuyun ve ikiniz de kendi sözlerinizle cevaplayın. Puan yok. Sonraki karta geçmeden önce bir soru daha sorun; cevaplamak istemediğiniz kartları atlayın."
     ],
     [
-      "İlk buluşma gecesi için hangi derin sohbet soruları uygun?",
-      "Geçmiş ya da Değerler'den çocukluğun en sevilen yeri ya da gerçekten güzel bir günün nasıl olduğu gibi daha hafif kartlarla başlayın. İkimiz paketini ikiniz de rahatlayınca kullanın."
+      "İlk buluşmalar için hangi derin sohbet soruları uygun?",
+      "Geçmiş ya da Değerler paketinin daha hafif kartlarıyla başlayın: çocukken en sevdiğin yer ya da gerçekten güzel bir günün nasıl geçtiği gibi. İkimiz paketini birbirinizin yanında rahatladığınızda açın."
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. Birlikte çevrimiçi'yi seç, bir masa oluştur ve partnerine bağlantıyı gönder. İkiniz de aynı kartı aynı anda, her yerden görürsünüz."
+      "Evet. Çevrimiçi'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin. İkiniz de aynı kartı aynı anda, nerede olursanız olun görürsünüz."
     ],
     [
       "Ücretsiz mi?",
-      "Evet. Ücretsiz; indirme ve hesap yok, telefonda da bilgisayarda da çalışır."
+      "Evet. İndirme ya da hesap gerekmez; telefonda da bilgisayarda da çalışır."
     ],
     [
       "Bir akşamda kaç soru sormalı?",

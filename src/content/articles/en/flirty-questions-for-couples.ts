@@ -39,7 +39,7 @@ const article: Article = {
             "What smell or sound instantly reminds you of me, wherever you are?",
             "Which memory of us makes you grin when nobody's watching?",
             "What's something about me that surprised you in a good way?",
-            "How do you feel in the first second I walk into the room?",
+            "How do you feel the second I walk into the room?",
             "What makes you feel most special when you're with me?",
             "If you could freeze one moment with me, which would it be?"
           ]
@@ -80,7 +80,7 @@ const article: Article = {
           "items": [
             "What's your dream date night with me, from start to finish?",
             "Picture a perfect slow dance with me: the song, the place, the lights.",
-            "Where would you love a surprise kiss from me? Be specific.",
+            "Where in the world would you love a surprise kiss from me? Be specific.",
             "What does a perfect cuddle on the sofa look like to you?",
             "If I wrote you a love note today, what would you want it to say?",
             "Which romantic place would you whisk me away to for a weekend?",
@@ -153,7 +153,7 @@ const article: Article = {
             [
               "**Playful**",
               "Banter, pick-up lines, friendly rivalry",
-              "Giggles, group-free game nights, texting"
+              "Giggles, game nights for two, texting"
             ],
             [
               "**Close**",
@@ -172,9 +172,9 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Open [Flirty Questions for Couples](/games/flirty-questions-for-couples/). No download, no account.",
-            "Choose a pack (Sweet, Playful or Close, or a mix) and how many cards, 10 or 20.",
-            "On the same phone, pass it back and forth. To play from two places, choose **Together online**, create a table and send your partner the invite link.",
-            "Read the card aloud, both of you answer, and tap next. Stay on a card as long as it is fun."
+            "Choose a pack (Sweet, Playful, Close, or **Mix** for all three) and 10 or 20 cards.",
+            "On the same phone, pass it back and forth. To play from two places, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the invite link.",
+            "Read the card aloud, both of you answer, then tap **Next card**. Stay on a card as long as it is fun."
           ]
         },
         {
@@ -188,7 +188,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Relationship researchers often describe feeling noticed and appreciated as part of what keeps partners close, and compliments, shared jokes and small moments of attention are easy ways to practise that. A few minutes of playful questions will not fix or predict anything, but it is a low-pressure way to say the nice things we often forget to say out loud."
+          "text": "Relationship researchers often describe feeling noticed and appreciated as part of what keeps partners close, and compliments, shared jokes and small moments of attention are easy ways to practise that. A few minutes of playful questions will not fix or predict anything, but they are a low-pressure way to say the nice things we often forget to say out loud."
         }
       ]
     }
@@ -208,7 +208,7 @@ const article: Article = {
     ],
     [
       "Can we play flirty questions online or long distance?",
-      "Yes. In Flirty Questions for Couples choose Together online, create a table and send your partner the link. You each use your own phone, ideally while on a video call."
+      "Yes. In Flirty Questions for Couples, choose **Online**, create a table and send your partner the link. You each use your own phone, ideally while on a video call."
     ],
     [
       "Is it free, and do we need an account?",

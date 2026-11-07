@@ -10,7 +10,7 @@ const article: Article = {
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "The best card game for couples is **Cribbage**: it was made for two players, a game takes about 15 minutes, and the lead changes hands all the time. For something lighter try **Memory Match**; for bluffing and banter, **Truco**. All of them are free to [play together online](/couples-games/), on the same couch or long distance.",
+    "The best card game for couples is **Cribbage**: it was made for two players, a game takes about 15 minutes, and the lead changes hands all the time. For something lighter try **Memory Match**; for bluffing and banter, **Truco**. All of them are free to [play together online](/couples-games/), on the same sofa or long distance.",
   sections: [
     {
       heading: "Quick picks",
@@ -41,7 +41,7 @@ const article: Article = {
           type: "diagram",
           diagram: { kind: "cards", columns: [{ up: ["5♥"] }, { up: ["5♣"] }, { up: ["J♦"] }, { up: ["Q♠"] }, { up: ["5♠"] }], ring: ["c4"], note: "Hand of four + starter (ringed)" },
           alt: "A cribbage hand: 5 of hearts, 5 of clubs, Jack of diamonds and Queen of spades, with the 5 of spades turned up as the starter, ringed.",
-          caption: "Three 5s and two face cards with the 5♠ starter make lots of 15s: this hand scores 20.",
+          caption: "Two 5s and two face cards, plus the 5♠ starter, make lots of 15s: this hand scores 20.",
         },
         {
           type: "p",
@@ -81,7 +81,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Hearts** suits couples who like a little revenge: passing three bad cards to each other is half the fun.",
+            "**Hearts** suits couples who like a little revenge: passing on your three worst cards is half the fun.",
             "**Spades** suits couples who like to plan: a good bid matters more than good cards.",
           ],
         },
@@ -102,8 +102,8 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "Open the game and choose **Online**.",
-            "Create a table and send your partner the link or the 6-letter code.",
+            "Open the game, choose **Online**, then **Play a friend**.",
+            "Create a table and send your partner the link or the 6-character code.",
             "They open it on their phone or computer and join straight away. Neither of you needs an account.",
           ],
         },
@@ -119,7 +119,7 @@ const article: Article = {
     ["What card games can couples play online for free?", "On GameLake you can play Cribbage, Truco, Memory Match, Hearts, Spades and Pinochle together online for free, with no download and no sign-up. One of you creates a table and sends the link."],
     ["Can you play Hearts with 2 players?", "The standard game is for four. Online, two people can sit at one table and the computer plays the other two seats, so the game works the same way."],
     ["What is an easy card game for couples?", "Memory Match is the easiest: turn over two cards, keep them if they match. For a real card game that's still quick to learn, try Hearts."],
-    ["Are there card games for long distance couples?", "Yes. Any of these games can be played online: create a table, send your partner the link and play from different cities or countries."],
+    ["Are there card games for long-distance couples?", "Yes. Any of these games can be played online: create a table, send your partner the link and play from different cities or countries."],
   ],
   related: ["how-to-play-cribbage", "how-to-play-truco", "how-to-play-hearts", "how-to-play-pinochle"],
 };

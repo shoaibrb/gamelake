@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "truthordare",
   "title": "Çiftler İçin Doğruluk mu Cesaret mi Soruları: 44 Tatlı ve Komik Fikir",
   "seoTitle": "Çiftler İçin Doğruluk mu Cesaret mi Soruları | GameLake",
-  "description": "Çiftler için 44 doğruluk mu cesaret mi sorusu: samimi doğruluklar, zararsız cesaretler, komik fikirler ve güvenli oyun kuralları. Eşinle ücretsiz online oyna.",
+  "description": "Çiftler için 44 doğruluk mu cesaret mi sorusu: samimi doğruluklar, zararsız cesaretler ve güvenli oyun kuralları. Partnerinle ücretsiz online oyna.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "En iyi **çiftler için doğruluk mu cesaret mi soruları** tatlı, eğlenceli ve \"evet\" demesi kolay olanlardır: ortak anılarınız hakkında samimi sorular ve koltukta yapabileceğiniz küçük cesaretler. Aşağıda gerçek desteden 44 fikir var; tek telefonla ya da uzaktan [ücretsiz online oynayabilirsiniz](/tr/oyunlar/ciftler-icin-dogruluk-mu-cesaret-mi/). Her kart atlanabilir ve hiçbiri riskli değildir.",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sırayla birini yüksek sesle okuyun. Dürüstçe cevaplayın ya da cesareti birlikte yapın. Buradaki her kart GameLake'in kendi destesinden, yani burada okuduğunuz oyunda da karşınıza çıkar."
+          "text": "Sırayla bir kart seçip yüksek sesle okuyun. Dürüstçe cevaplayın ya da cesareti birlikte yapın. Buradaki her kart GameLake'in kendi destesinden; burada okuduklarınız oyunda da karşınıza çıkar."
         },
         {
           "type": "h3",
@@ -32,15 +32,15 @@ const article: TranslatedArticle = {
             "Bizimle ilgili hangi anı seni hep gülümsetiyor?",
             "Hiç planımız olmayan boş bir cumartesi olsa, onu benimle nasıl geçirirdin?",
             "Beni yaparken gördüğün en komik şey neydi?",
-            "Seni sevildiğini hissettiren minicik bir şey ne?",
+            "Sana sevildiğini hissettiren minicik bir şey ne?",
             "Bu yıl denemek istediğin ama kimseye söylemediğin şey ne?",
-            "İkimizin en sevdiğin fotoğrafı hangisi, neden?",
+            "İkimizin fotoğrafları arasında en sevdiğin hangisi, neden?",
             "Küçükken ne olmak istiyordun?",
-            "Benimle mükemmel bir tembellik günün nasıl olurdu?",
-            "Hangi an benden gerçekten hoşlandığını fark ettirdi?",
+            "Benimle geçireceğin mükemmel bir tembellik günü nasıl olurdu?",
+            "Benden gerçekten hoşlandığını hangi anda fark ettin?",
             "Benimle yaşadığın bir günü yeniden yaşayabilseydin hangisini seçerdin?",
             "Birlikte başlatmak isteyeceğin bir gelenek ne olurdu?",
-            "Hakkımızda yazılmış çok kısa bir aşk hikâyesinde ne yazmasını isterdin?"
+            "Bizim hakkımızda çok kısa bir aşk hikâyesi yazılsa, içinde ne olmasını isterdin?"
           ]
         },
         {
@@ -56,9 +56,9 @@ const article: TranslatedArticle = {
             "Partnerin hakkında iki dizelik bir şiir yaz ve yüksek sesle oku.",
             "Ellerinizi tutup 30 saniye gülmeden birbirinizin gözlerine bakın.",
             "Partnerine daha önce hiç yüksek sesle söylemediğin bir iltifat et.",
-            "Partnerine uzun, sıcak bir sarıl ve birlikte yüksek sesle ona kadar sayın.",
+            "Partnerine uzun ve sıcacık sarıl, birlikte yüksek sesle ona kadar sayın.",
             "Hakkımızda kısa bir hikâyeyi dramatik bir film fragmanı gibi anlat.",
-            "Partnerin sayıp seni alkışlarken on kere zıplayarak açıp kapan.",
+            "Partnerin sayıp alkışlarken on kez kollarını ve bacaklarını açıp kapayarak zıpla.",
             "\"Seni seviyorum\" cümlesini çıkarabildiğin en komik sesle söyle.",
             "Partnerin bir şarkı seçsin, sen de kimse görmüyormuş gibi dans et.",
             "Birlikte çıkarabildiğiniz en komik suratlarla bir selfie çekin.",
@@ -70,23 +70,23 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Komik seçmeler"
+          "text": "Komik kartlar"
         },
         {
           "type": "ul",
           "items": [
             "Çizgi film ikilisi olsaydık dizimizin adı ne olurdu?",
-            "Sadece ikimize özel yeni bir bayram icat et. Ne yaparız?",
+            "Sadece ikimize özel yeni bir bayram icat et. O gün ne yapardık?",
             "Hangi süper güç günlük hayatımızı daha komik yapardı?",
             "Partnerine uydurma bir süper kahraman adı ver ve gücünü anlat.",
-            "Bir talk show'daki ünlü bir çift olduğumuzu varsay. Bizi tanıt.",
+            "Bir talk show'a konuk olan ünlü bir çift olduğumuzu düşün. Bizi takdim et.",
             "Çift olarak fon şarkımız ne olurdu? Birkaç ölçü mırıldan.",
             "İlişkimizi mükemmel anlatan bir yemek söyle.",
             "En sevdiğin atıştırmalık hakkında bir dakikalık dramatik bir konuşma yap.",
             "Hangi ünlü film çiftine en çok benziyoruz, hangisine hiç benzemiyoruz?",
             "Gizli bir çift şifresi bulun ve ne anlama geldiğine karar verin.",
             "Hayali evcil hayvanımıza ne ad verirdik, bütün gün ne yapardı?",
-            "Partnerinin telefondaki kayıt adını komik bir şeyle değiştir. Bir gün öyle kalsın."
+            "Partnerinin telefonunda kayıtlı adını, onun izniyle, komik bir şeyle değiştir. Bir gün öyle kalsın."
           ]
         }
       ]
@@ -98,9 +98,9 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "**İstediğiniz kartı atlayın.** Pas geçmek her zaman serbest, açıklama gerekmez.",
-            "**Riskli bir şey yok.** Akrobasi ya da başka insanlara veya kalabalık bir yere ihtiyaç duyan cesaret yok.",
+            "**Riskli bir şey yok.** Akrobasi yok; başka insanların ya da kalabalık bir yerin gerektiği cesaret de yok.",
             "**Alkol yok.** Bir çay ya da atıştırmalıkla oynayın; oyun alkolsüz daha komik.",
-            "**Tatlı, şaşırtıcıdan iyidir.** Amaç birbirinize yakınlaşmak, utandırmak değil.",
+            "**Tatlı olan, şok edenden iyidir.** Amaç birbirinize yakınlaşmak, utandırmak değil.",
             "**İkiniz de katılın.** Biriniz cesareti yaparsa diğeri eşlik eder ya da sevgiyle puanlar."
           ]
         },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
             [
               "**Cesaret**",
               "Koltukta yapılacak 40 zararsız şey",
-              "Hareketlenmek ve gülmek"
+              "Enerji ve kahkaha gerektiğinde"
             ],
             [
               "**Komik**",
@@ -142,12 +142,12 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Bunlardan en iyi şekilde yararlanmanın yolu",
+      "heading": "Oyundan en iyi şekilde yararlanmak için",
       "blocks": [
         {
           "type": "ul",
           "items": [
-            "Her doğruluktan sonra bir soru daha sorun: \"Bunun arkasındaki hikaye ne?\"",
+            "Her doğruluktan sonra bir soru daha sorun: \"Bunun arkasındaki hikâye ne?\"",
             "Uzaktaysanız cesaretleri kamerada yapın: dans, şiir ya da selfie görüntülü görüşmede de işe yarar.",
             "İyi bir ritim için bir doğruluk, bir cesaret ve bir komik kart karıştırın.",
             "En sevdiğiniz cevapları not edin ve gerçek bir randevuya dönüştürün.",
@@ -163,10 +163,10 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "[Çiftler İçin Doğruluk mu Cesaret mi](/tr/oyunlar/ciftler-icin-dogruluk-mu-cesaret-mi/) oyununu açın. İndirmeye ya da hesaba gerek yok.",
-            "Bir paket seçin (Doğruluk, Cesaret, Komik ya da Karışık) ve 12 ya da 20 kart belirleyin.",
-            "Tek telefonda Başla'ya basıp telefonu birbirinize verin. Uzaktan oynamak için **Online**'ı seçin, bir masa kurun ve bağlantıyı eşinize gönderin.",
-            "Her kartı yüksek sesle okuyun, cevaplayın ya da birlikte yapın; istemediğinizi Sonraki ile atlayın.",
-            "Bitirince yeni bir set için **Keşfetmeye devam**'a dokunun."
+            "Bir paket seçin (Doğruluk, Cesaret, Komik ya da **Karışık**) ve 12 ya da 20 kart belirleyin.",
+            "Tek telefonda **Aynı telefon**'u seçip \"Başla\"ya basın ve telefonu birbirinize verin. Uzaktan oynamak için **Çevrimiçi**'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin.",
+            "Her kartı yüksek sesle okuyun, cevaplayın ya da birlikte yapın; istemediğiniz kartı \"Sonraki kart\" ile geçin.",
+            "Bitirince **Tekrar oyna**'ya ya da yeni bir set için **Yeni kartlar**'a dokunun."
           ]
         },
         {
@@ -187,19 +187,19 @@ const article: TranslatedArticle = {
     ],
     [
       "Çiftler için iyi cesaretler nelerdir?",
-      "Zararsız ve kısa olanlar: hayali bir şarkıyla dans etmek, eşin hakkında iki satırlık bir şiir yazmak, onu taklit etmek ya da komik suratlarla selfie çekmek."
+      "Zararsız ve kısa olanlar: hayali bir şarkıyla dans etmek, partnerin hakkında iki dizelik bir şiir yazmak, onu taklit etmek ya da komik suratlarla selfie çekmek."
     ],
     [
       "Doğruluk mu cesaret mi online ya da uzak mesafeden oynanır mı?",
-      "Evet. Online'ı seçin, bir masa kurun ve bağlantıyı eşinize gönderin. Aynı kartı aynı anda görürsünüz ve cesaretleri görüntülü görüşmede yapabilirsiniz."
+      "Evet. Çevrimiçi'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin. Aynı kartı aynı anda görürsünüz ve cesaretleri görüntülü görüşmede yapabilirsiniz."
     ],
     [
       "Ücretsiz mi?",
-      "Evet. Ücretsiz, indirme ve hesap gerektirmez."
+      "Evet. Ücretsizdir; indirme ya da hesap gerektirmez."
     ],
     [
       "Alkole ya da riskli cesaretlere gerek var mı?",
-      "Hayır. Tüm cesaretler güvenlidir ve koltukta ekstra bir şey olmadan yapılır. İkiniz de rahat hissedin diye alkolü bırakmanızı öneririz."
+      "Hayır. Tüm cesaretler güvenlidir ve koltukta, hiçbir ek malzeme olmadan yapılır. İkiniz de rahat hissedesiniz diye alkolsüz oynamanızı öneririz."
     ]
   ],
   "related": [

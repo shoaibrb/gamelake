@@ -4,19 +4,19 @@ const article: TranslatedArticle = {
   source: "never-have-i-ever-questions-for-couples",
   slug: "preguntas-yo-nunca-nunca-para-parejas",
   game: "neverhaveiever",
-  title: "Preguntas de Yo nunca nunca para parejas: 48 sanas para jugar online",
+  title: "Preguntas de Yo nunca nunca para parejas: 48 sanas para jugar en línea",
   seoTitle: "Preguntas de Yo nunca nunca para parejas | GameLake",
-  description: "48 preguntas de Yo nunca nunca para parejas, sanas y dulces, por packs; cómo jugar sin beber y una versión gratis online para jugar con tu pareja.",
+  description: "48 preguntas de Yo nunca nunca para parejas, sanas y dulces, por packs; cómo jugar sin beber y una versión gratis en línea para jugar con tu pareja.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Las **preguntas de Yo nunca nunca para parejas** funcionan mejor cuando son sanas, divertidas y van seguidas de una historia. Aquí tienes 48 dulces en cuatro packs (tonterías, amor, viajes y el pasado) y formas fáciles de jugar sin beber. ¿Quieres responder y adivinar lo que contesta tu pareja? [Juega gratis online a Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/).",
+  answer: "Las **preguntas de Yo nunca nunca para parejas** funcionan mejor cuando son sanas, divertidas y van seguidas de una historia. Aquí tienes 48 dulces en cuatro packs (tonterías, amor, viajes y el pasado) y formas fáciles de jugar sin beber. ¿Quieres responder y adivinar lo que contesta tu pareja? [Juega gratis en línea a Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/).",
   sections: [
     {
       heading: "48 preguntas sanas de Yo nunca nunca para parejas",
       blocks: [
         {
           type: "p",
-          text: "Son cartas reales de nuestro juego, así que puedes leerlas en voz alta aquí mismo o jugarlas con respuestas y adivinanzas. Todas son sanas: nadie tiene que confesar nada vergonzoso, y Nunca siempre es una buena respuesta."
+          text: "Son cartas reales de nuestro juego, así que puedes leerlas en voz alta aquí mismo o jugarlas con respuestas y adivinanzas. Todas son sanas: nadie tiene que confesar nada vergonzoso, y «Nunca» siempre es una buena respuesta."
         },
         {
           type: "h3",
@@ -26,9 +26,9 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Yo nunca he cantado en la ducha",
-            "Yo nunca he bailado solo en la cocina",
+            "Yo nunca he bailado a solas en la cocina",
             "Yo nunca me he reído en el peor momento posible",
-            "Yo nunca me he dormido en una película que yo mismo elegí",
+            "Yo nunca me he dormido viendo una película que elegí yo",
             "Yo nunca he fingido saberme la letra de una canción",
             "Yo nunca le he puesto voz a mi mascota para que hable",
             "Yo nunca le he puesto nombre a un coche, una planta o un aparato",
@@ -36,7 +36,7 @@ const article: TranslatedArticle = {
             "Yo nunca he llevado la ropa al revés todo el día",
             "Yo nunca me he perdido yendo a un sitio al que voy siempre",
             "Yo nunca me he tropezado delante de mucha gente",
-            "Yo nunca he fingido estar dormido para no hacer algo"
+            "Yo nunca he fingido que dormía para librarme de hacer algo"
           ]
         },
         {
@@ -74,8 +74,8 @@ const article: TranslatedArticle = {
             "Yo nunca he ido de camping",
             "Yo nunca he aprendido a saludar en otro idioma antes de un viaje",
             "Yo nunca he dormido en un tren nocturno o en un autobús de noche",
-            "Yo nunca he viajado solo",
-            "Yo nunca he hecho un viaje con menos de un día de aviso",
+            "Yo nunca he viajado sin compañía",
+            "Yo nunca he hecho un viaje decidido con menos de un día de antelación",
             "Yo nunca me he bañado en una cascada o en un lago de montaña",
             "Yo nunca he comido algo que me diera miedo, como insectos o un plato muy picante",
             "Yo nunca he visto amanecer después de pasar la noche en vela"
@@ -89,11 +89,11 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Yo nunca me he dormido en clase",
-            "Yo nunca he fingido estar enfermo para no ir a la escuela",
+            "Yo nunca he fingido tener fiebre para no ir a la escuela",
             "Yo nunca he leído bajo las sábanas con una linterna",
             "Yo nunca he tenido un amigo imaginario",
             "Yo nunca he estado en una obra del colegio o en un festival de talentos",
-            "Yo nunca he tenido un apodo que no me gustaba en secreto",
+            "Yo nunca he tenido un apodo que en secreto no me gustaba",
             "Yo nunca he escondido verduras bajo la comida o en una servilleta",
             "Yo nunca he tenido un trabajo de verano",
             "Yo nunca he hecho un poquito de trampa en un juego de mesa",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La versión clásica de fiesta te hace beber cada vez que algo es cierto para ti. No hace falta. Con estas tres alternativas sigue la diversión y mantienes la cabeza clara:"
+          text: "En la versión clásica de fiesta se bebe cada vez que algo es cierto para ti, pero no hace falta. Con estas tres alternativas la diversión sigue igual y la cabeza, despejada:"
         },
         {
           type: "table",
@@ -121,17 +121,17 @@ const article: TranslatedArticle = {
           rows: [
             [
               "**Contar dedos**",
-              "Cada uno levanta cinco dedos. Se lee una carta y quien lo ha hecho baja un dedo. Tras diez cartas, comparad y contaos las historias.",
+              "Cada uno levanta cinco dedos. Se lee una carta y quien lo ha hecho baja un dedo. Tras diez cartas, comparen y cuéntense las historias.",
               "Cenas, viajes en coche, sin móvil"
             ],
             [
               "**Yo sí / Nunca**",
-              "Se lee una carta, los dos respondéis a la vez «Yo sí» o «Nunca» y contáis la historia de cada «Yo sí».",
+              "Se lee una carta, los dos responden a la vez «Yo sí» o «Nunca» y cuentan la historia de cada «Yo sí».",
               "Charlas rápidas y paseos"
             ],
             [
               "**Adivina a tu pareja**",
-              "Respondéis en secreto, adivináis lo que contestó el otro y luego se revelan las dos respuestas. Un punto por acierto.",
+              "Responden en secreto, adivinan lo que contestó el otro y luego se descubren las dos respuestas. Un punto por acierto.",
               "Parejas a las que les gusta jugar un poco"
             ]
           ],
@@ -146,14 +146,14 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Pide la historia tras cada respuesta: «¿Cuándo fue?» o «¿Y qué pasó después?». La lista es la puerta; la historia es lo importante.",
-            "Considera Nunca una respuesta estupenda. Nadie tiene que haberlo hecho todo.",
-            "Empieza con Momentos tontos y pasa a Amor y citas cuando estéis a gusto.",
+            "«Nunca» es una respuesta estupenda. Nadie tiene que haberlo hecho todo.",
+            "Empieza con Momentos tontos y pasa a Amor y citas cuando estén a gusto.",
             "Que sea corto. Diez cartas llevan unos diez minutos, más si se alargan las historias, y es perfecto para una cita o una llamada."
           ]
         },
         {
           type: "tip",
-          text: "Túrnate para contar primero. Si empiezas tú con una carta, deja que tu pareja empiece con la siguiente, así ninguno acapara la conversación."
+          text: "Túrnense para contar primero: si empiezas tú con una carta, tu pareja empieza con la siguiente; así ninguno acapara la conversación."
         }
       ]
     },
@@ -193,16 +193,16 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      heading: "Juega gratis online",
+      heading: "Juega gratis en línea",
       blocks: [
         {
           type: "ol",
           items: [
-            "Abre [Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/) y elige un pack, o Mezcla.",
-            "Elige 10 o 16 rondas. En un solo móvil, pasadlo tras cada respuesta. ¿Estáis lejos? Elige **Juntos online**, crea una mesa y envíale el enlace a tu pareja.",
+            "Abre [Yo nunca nunca para parejas](/es/juegos/yo-nunca-nunca-para-parejas/) y elige un pack, o **Mezcla**.",
+            "Elige 10 o 16 rondas. Con **Mismo móvil**, pásenlo tras cada respuesta. ¿Están lejos? Elige **En línea**, crea una mesa y envíale el enlace a tu pareja.",
             "Tu pareja abre el enlace en su móvil o su ordenador. Sin cuenta y sin descargas.",
-            "Cada uno responde Yo sí o Nunca en secreto y luego adivina la respuesta del otro.",
-            "Mirad juntos la revelación y pedid la historia de cada sorpresa. Pulsa **Seguir descubriendo** para unas cartas nuevas."
+            "Cada uno responde **Yo sí** o **Nunca** en secreto y luego adivina la respuesta del otro.",
+            "Miren juntos las respuestas y pidan la historia de cada sorpresa. Toca **Seguir descubriendo** (o **Jugar otra vez**) para recibir cartas nuevas."
           ]
         },
         {
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Los estudios sobre la cercanía sugieren que turnarse para compartir pequeños detalles personales, poco a poco, suele ayudar a sentirse más conectados. Una carta tonta sobre chocarse con una puerta de cristal es un primer paso sin presión. Es una forma divertida de conectar, no un examen ni una promesa de nada."
+          text: "Los estudios sobre la cercanía sugieren que turnarse para compartir pequeños detalles personales, poco a poco, suele ayudar a sentirse más conectados. Una carta tonta sobre cantar en la ducha es un primer paso sin presión. Es una forma divertida de conectar, no un examen ni una promesa de nada."
         }
       ]
     }
@@ -224,15 +224,15 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Cuáles son buenas preguntas sanas de Yo nunca nunca para parejas?",
-      "Las buenas preguntas sanas son ligeras, divertidas y fáciles de contestar: Yo nunca he cantado en la ducha, he bailado solo en la cocina, me he quedado toda la noche hablando con alguien o he probado una comida sin saber qué era. Las 48 de arriba salen directamente del juego."
+      "Las buenas preguntas sanas son ligeras, divertidas y fáciles de contestar: Yo nunca he cantado en la ducha, he bailado a solas en la cocina, me he quedado toda la noche hablando con alguien o he comido algo que me daba miedo. Las 48 de arriba salen directamente del juego."
     ],
     [
       "¿Cómo se juega a Yo nunca nunca en pareja sin beber?",
-      "Contad dedos: cada uno levanta cinco y baja uno cuando una carta es cierta para él. O responded en voz alta «Yo sí» y «Nunca», o responded en secreto y adivinad la respuesta del otro para ganar puntos."
+      "Cuenten con los dedos: cada uno levanta cinco y baja uno cuando una carta es cierta en su caso. También pueden responder en voz alta «Yo sí» o «Nunca», o responder en secreto y adivinar la respuesta del otro para ganar puntos."
     ],
     [
-      "¿Podemos jugar a Yo nunca nunca online o a distancia?",
-      "Sí. Elige Juntos online, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se revelan a la vez."
+      "¿Podemos jugar a Yo nunca nunca en línea o a distancia?",
+      "Sí. Elige **En línea**, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se descubren a la vez."
     ],
     [
       "¿Es gratis Yo nunca nunca para parejas?",
@@ -240,11 +240,11 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cuántas preguntas hay y cuánto dura una partida?",
-      "Hay 80 cartas en cuatro packs. Una partida usa 10 o 16 y dura entre diez y quince minutos, más si os contáis historias."
+      "Hay 80 cartas en cuatro packs. Una partida usa 10 o 16 y dura entre diez y quince minutos, más si se cuentan historias."
     ],
     [
       "¿Qué preguntas de Yo nunca nunca van bien para una primera cita o una pareja nueva?",
-      "Empieza con Momentos tontos y Viajes y comida: son ligeras y dan risa. Pasa a Amor y citas cuando estéis cómodos."
+      "Empieza con Momentos tontos y Viajes y comida: son ligeras y dan risa. Pasa a Amor y citas cuando haya más confianza."
     ]
   ],
   related: [

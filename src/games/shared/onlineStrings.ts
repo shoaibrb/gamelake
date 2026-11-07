@@ -577,7 +577,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Temps", about: (m, i) => (i ? `${m} min chacun, plus ${i} s par coup` : `${m} min chacun`) },
       points: { label: "Points", about: (n) => `Le premier à ${n} points gagne` },
-      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en duo", travel: "Voyages", food: "Cuisine", dreams: "Rêves", ...couplePackNames("fr") } },
+      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       words: {
         label: "Mots",

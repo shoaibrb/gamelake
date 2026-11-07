@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "São curiosas e fáceis de responder. Pense nelas como ficar à vontade."
+          "text": "São curiosas e fáceis de responder. A ideia aqui é ficar à vontade."
         },
         {
           "type": "ol",
@@ -35,12 +35,12 @@ const article: TranslatedArticle = {
             "Você gostaria de ser famoso ou famosa? Por quê?",
             "Você ensaia o que vai dizer antes de uma ligação? Por quê, ou por que não?",
             "Como seria um dia perfeito para você, do começo ao fim?",
-            "Quando foi a última vez que você cantou sozinho? E para alguém?",
+            "Quando foi a última vez que você cantou só para si? E para outra pessoa?",
             "Você vai viver até os 90 e pode manter a mente ou o corpo de uma pessoa de 30 anos pelos últimos 60. Qual escolhe?",
             "Você tem um palpite secreto sobre como sua vida vai ser?",
             "Encontrem três coisas que vocês parecem ter em comum.",
             "Pelo que você é mais grato ou grata na vida?",
-            "Se pudesse mudar uma coisa na forma como foi criado, o que seria?",
+            "Se pudesse mudar uma coisa no jeito como te criaram, o que seria?",
             "Tire quatro minutos e conte a história da sua vida para seu par com o máximo de detalhes. Sem pular as partes boas.",
             "Se acordasse amanhã com uma qualidade ou habilidade nova, qual escolheria?"
           ]
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Série III (perguntas 25 a 36): ir fundo"
+          "text": "Série III (perguntas 25 a 36): indo fundo"
         },
         {
           "type": "p",
@@ -83,14 +83,14 @@ const article: TranslatedArticle = {
           "items": [
             "Cada um diz três frases verdadeiras que começam com \"Nós\", como \"Nós dois sentimos...\" ou \"Temos a sorte de...\".",
             "Complete a frase: \"Eu queria ter alguém com quem pudesse compartilhar ...\".",
-            "Se a gente virasse muito próximo, o que você gostaria que eu soubesse sobre você?",
-            "Revezando, contem o que gostam um no outro, com a mesma sinceridade de quem fala com alguém que acabou de conhecer.",
+            "Se nós ficássemos muito próximos, o que você gostaria que eu soubesse sobre você?",
+            "Revezando, digam do que gostam um no outro, com uma sinceridade que não teriam com alguém que acabaram de conhecer.",
             "Conte ao seu par um momento constrangedor da sua vida. Pode rir.",
-            "Quando foi a última vez que você chorou na frente de alguém? E sozinho?",
+            "Quando foi a última vez que você chorou na frente de alguém? E sem ninguém por perto?",
             "Diga ao seu par uma coisa de que você já gosta nele ou nela.",
             "Existe algo sério demais para virar piada? O quê?",
-            "O que você ia se arrepender de nunca ter dito a alguém?",
-            "Sua casa está pegando fogo. Todos que você ama estão seguros e dá tempo de pegar uma única coisa. O que leva, e por quê?",
+            "O que você mais se arrependeria de nunca ter dito a alguém?",
+            "Sua casa está pegando fogo. Todos que você ama estão seguros e dá tempo de pegar uma única coisa. O que você leva, e por quê?",
             "Quem da sua família seria mais difícil de perder, e o que você gostaria que essa pessoa soubesse do que sente?",
             "Conte um problema pessoal e pergunte ao seu par como lidaria com ele. Depois peça que diga como acha que você se sente com isso."
           ]
@@ -105,10 +105,10 @@ const article: TranslatedArticle = {
           "items": [
             "Reservem cerca de uma hora sem telas nem interrupções, num lugar onde os dois se sintam bem.",
             "Revezem para ler cada pergunta em voz alta. Quem lê pode responder primeiro ou deixar o outro começar.",
-            "Os dois respondem a cada pergunta, com o detalhe que parecer certo. Escute a resposta inteira antes de responder.",
+            "Os dois respondem a cada pergunta, com os detalhes que quiserem. Escutem a resposta inteira antes de responder.",
             "Façam as pequenas tarefas (como dizer o que admiram um no outro) antes de seguir.",
             "Mantenham a ordem, série por série. Dá para parar entre as séries e continuar outro dia.",
-            "Final opcional: sentem-se frente a frente e se olhem nos olhos em silêncio por quatro minutos. Se der risada, tudo bem; e se um dos dois preferir não fazer, pulem."
+            "Final opcional: sentem-se frente a frente e se olhem nos olhos em silêncio por quatro minutos. Se rirem, tudo bem; e se um dos dois preferir não fazer, pulem."
           ]
         }
       ]
@@ -119,9 +119,9 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Escute mais do que planeja sua resposta. As perguntas funcionam porque vocês dão atenção total um ao outro.",
-            "Faça uma pergunta de acompanhamento sobre uma resposta de que gostou (\"como foi isso?\"). É aí que acontecem os melhores momentos.",
-            "Pule ou encurte o que parecer demais. Ninguém está contando pontos.",
+            "Escutem mais do que planejam a própria resposta. As perguntas funcionam porque vocês dão atenção total um ao outro.",
+            "Façam mais uma pergunta sobre uma resposta de que gostaram (\"como foi isso?\"). É aí que acontecem os melhores momentos.",
+            "Pulem ou encurtem o que parecer demais. Ninguém está contando pontos.",
             "Deixem os celulares no silencioso, ou usem um só para as cartas e desliguem as notificações.",
             "Servem para casais novos e de longa data, primeiros encontros e amigos próximos."
           ]
@@ -137,11 +137,11 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "A lista vem de um estudo de psicologia de 1997 sobre proximidade, liderado por Arthur Aron e colegas. Duplas de desconhecidos passaram cerca de 45 minutos revezando respostas a perguntas cada vez mais pessoais, e os pesquisadores compararam o quanto se sentiam próximas depois com duplas que tiveram uma conversa banal. As duplas que responderam às perguntas disseram se sentir mais próximas."
+          "text": "A lista vem de um estudo de psicologia de 1997 sobre proximidade, liderado por Arthur Aron e colegas. Duplas de desconhecidos passaram cerca de 45 minutos revezando respostas a perguntas cada vez mais pessoais, e os pesquisadores compararam o quanto elas se sentiam próximas depois com duplas que só bateram papo sobre assuntos banais. As duplas das perguntas relataram se sentir mais próximas."
         },
         {
           "type": "p",
-          "text": "A lista viralizou depois de um ensaio do New York Times em 2015, e por isso é tão conhecida hoje. Vale lembrar duas coisas. O estudo mediu a sensação de proximidade, não o amor, e não há garantia de que alguém se apaixone depois de 36 perguntas. Encare como um jeito gentil e organizado de ter conversas que raramente têm tempo no dia a dia."
+          "text": "A lista viralizou depois de um ensaio do New York Times em 2015, e por isso é tão conhecida hoje. Vale lembrar duas coisas. O estudo mediu a sensação de proximidade, não o amor, e não há garantia de que alguém se apaixone depois de 36 perguntas. Encare como um jeito carinhoso e organizado de ter as conversas para as quais quase nunca sobra tempo no dia a dia."
         }
       ]
     },
@@ -186,10 +186,10 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Abra [36 perguntas para se apaixonar](/pt/jogos/36-perguntas-para-se-apaixonar/) e escolha como jogar: um celular passado entre vocês ou juntos online.",
-            "Para jogar online, crie uma mesa e envie o link de convite ao seu par. Ele entra pelo próprio celular ou computador, sem conta nem download.",
+            "Abra [36 perguntas para se apaixonar](/pt/jogos/36-perguntas-para-se-apaixonar/) e escolha como jogar: **Mesmo celular** (vão passando o aparelho) ou **Online**.",
+            "Para jogar online, toque em Jogar com um amigo e envie o link de convite ao seu par. Seu par entra pelo próprio celular ou computador, sem conta nem download.",
             "Toque em Começar. Cada um vê a mesma carta ao mesmo tempo, sempre na ordem original.",
-            "Revezem para ler, os dois respondem e passem para a próxima carta. O Hops dá um empurrãozinho gentil de vez em quando."
+            "Revezem na leitura, respondam os dois e toquem em Próxima carta. De vez em quando o Hops dá uma forcinha."
           ]
         },
         {
@@ -206,15 +206,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Como fazer as 36 perguntas?",
-      "Sigam a ordem, leiam cada pergunta em voz alta e respondam as duas antes de seguir. Façam as pequenas tarefas quando a pergunta pedir. Reservem de 45 minutos a uma hora, ou joguem uma série por noite."
+      "Sigam a ordem, leiam cada pergunta em voz alta e respondam os dois antes de seguir. Façam as pequenas tarefas quando a pergunta pedir. Reservem de 45 minutos a uma hora, ou joguem uma série por noite."
     ],
     [
       "As 36 perguntas vão nos fazer nos apaixonar?",
-      "Não há garantia. No estudo, as duplas que responderam às perguntas se sentiram mais próximas depois do que as que fizeram conversa banal, mas proximidade não é o mesmo que amor. Use como um jeito amigável de se conhecerem melhor."
+      "Não há garantia. No estudo, as duplas que responderam às perguntas se sentiram mais próximas depois do que as que só bateram papo, mas proximidade não é o mesmo que amor. Encarem como um jeito gostoso de se conhecerem melhor."
     ],
     [
       "Dá para jogar online ou à distância?",
-      "Dá. Crie uma mesa no jogo, envie o link de convite ao seu par e joguem de qualquer lugar. Os dois veem a mesma carta ao mesmo tempo. Também podem dividir um só celular."
+      "Dá. No jogo, escolha Online, toque em Jogar com um amigo, envie o link de convite ao seu par e joguem de qualquer lugar. Os dois veem a mesma carta ao mesmo tempo. Também podem dividir um só celular."
     ],
     [
       "É grátis?",
@@ -222,7 +222,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Posso usar num primeiro encontro ou com um amigo?",
-      "Pode, funcionam com amigos e encontros novos tanto quanto com casais de longa data. Vão num ritmo que os dois curtam e guardem a Série III para quando estiverem à vontade."
+      "Pode, funcionam com amigos e encontros novos tanto quanto com casais de longa data. Sigam num ritmo bom para os dois e guardem a Série III para quando estiverem à vontade."
     ]
   ],
   related: ["deep-questions-for-couples", "how-well-do-you-know-your-partner", "date-night-questions"],

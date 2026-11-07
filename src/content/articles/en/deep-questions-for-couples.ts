@@ -117,7 +117,7 @@ const article: Article = {
             "Let your partner finish. A pause is not an invitation to jump in.",
             "Ask one follow-up before you share your own answer: \"What was that like?\" or \"Tell me more.\"",
             "Reflect back what you heard (\"So that meant a lot to you\") instead of fixing, judging or comparing.",
-            "Take turns on who answers first, and give both answers the same time."
+            "Take turns answering first, and give both answers the same amount of time."
           ]
         },
         {
@@ -168,10 +168,10 @@ const article: Article = {
         {
           "type": "ol",
           "items": [
-            "Open [Deep Questions for Couples](/games/deep-questions-for-couples/) and choose **Same phone** or **Together online**.",
+            "Open [Deep Questions for Couples](/games/deep-questions-for-couples/) and choose **Same phone** or **Online**.",
             "Choose a pack (or **Mix**) and 10 or 20 cards, then press Start.",
-            "Online, send your partner the invite link or code. They join from their phone or computer, no account needed.",
-            "Read each card aloud, answer in your own words, ask one follow-up, then tap Next."
+            "Online, tap **Play a friend**, then **Create table**, and send your partner the invite link or code. They join from their phone or computer, no account needed.",
+            "Read each card aloud, answer in your own words, ask one follow-up, then tap **Next card**."
           ]
         },
         {
@@ -185,7 +185,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Researchers have long studied how sharing personal things step by step helps people feel close. A well-known 1997 study by psychologist Arthur Aron and colleagues had pairs of strangers answer 36 questions that grew gradually more personal, and the pairs reported feeling closer afterwards. It does not mean any list of questions creates love. It does suggest that taking turns, listening and sharing a little more each time is a good way to connect, which is how the cards are ordered to be used."
+          "text": "Researchers have long studied how sharing personal things step by step helps people feel close. A well-known 1997 study by psychologist Arthur Aron and colleagues had pairs of strangers answer 36 questions that grew gradually more personal, and the pairs reported feeling closer afterwards. It does not mean any list of questions creates love. It does suggest that taking turns, listening and sharing a little more each time is a good way to connect, and that is exactly how the cards are meant to be used."
         }
       ]
     },
@@ -197,7 +197,7 @@ const article: Article = {
           "items": [
             "Stop when the answers get shorter or one of you is tired. Ending on a good note makes the next talk easier.",
             "Stop if a topic feels painful. You can come back another day or not at all.",
-            "Stop to say thank you for what was shared, then do something light together, like a walk or a snack.",
+            "Before you stop, say thank you for what was shared, then do something light together, like a walk or a snack.",
             "Questions are not a substitute for talking to someone qualified if you are struggling. They are just a warm way to start a conversation."
           ]
         }
@@ -214,12 +214,12 @@ const article: Article = {
       "Draw a card, read it aloud and each answer in your own words. There are no points. Ask one follow-up question before moving on, and skip any card you don't feel like answering."
     ],
     [
-      "What are good deep conversation starters for couples on a first date night?",
+      "What deep questions work for a new couple?",
       "Start with lighter cards from The past or Values, such as a favourite childhood place or what a really good day looks like. Save The two of us for when you both feel relaxed."
     ],
     [
       "Can we play online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You both see the same card at the same time, from anywhere."
+      "Yes. Choose **Online**, create a table and send your partner the link. You both see the same card at the same time, from anywhere."
     ],
     [
       "Is it free?",

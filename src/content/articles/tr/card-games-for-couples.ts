@@ -7,18 +7,18 @@ const article: TranslatedArticle = {
   title: "Çiftler İçin Kart Oyunları: İki Kişilik 6 Harika Oyun",
   seoTitle: "Çiftler İçin Kart Oyunları: En İyi 6 Oyun | GameLake",
   description:
-    "Çiftler için en iyi kart oyunları: Cribbage, Truco, Hafıza Oyunu, Hearts, Spades ve Pinochle. İki kişiyle nasıl oynanır ve online nasıl birlikte oynanır?",
+    "Çiftler için en iyi kart oyunları: Cribbage, Truco, Hafıza Oyunu, Hearts, Spades ve Pinochle. İki kişiyle ve online birlikte nasıl oynanırlar?",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "Çiftler için en iyi kart oyunu **Cribbage**'dır: iki oyuncu için tasarlanmıştır, bir oyun yaklaşık 15 dakika sürer ve önde olan sürekli değişir. Daha hafif bir şey istiyorsan **Hafıza Oyunu**'nu, blöf ve şakalaşma için **Truco**'yu dene. Hepsini aynı koltukta ya da uzaktan, ücretsiz olarak [birlikte online oynayabilirsiniz](/tr/ciftler-icin-oyunlar/).",
+    "Çiftler için en iyi kart oyunu **Cribbage**'dır: iki oyuncu için tasarlanmıştır, bir oyun yaklaşık 15 dakika sürer ve önde olan sürekli değişir. Daha hafif bir şey istiyorsan **Hafıza Oyunu**'nu, blöf ve şakalaşma için **Truco**'yu dene. Hepsini aynı kanepede ya da uzaktan, ücretsiz olarak [birlikte online oynayabilirsiniz](/tr/ciftler-icin-oyunlar/).",
   sections: [
     {
       heading: "Hızlı seçimler",
       blocks: [
         {
           type: "table",
-          head: ["Oyun", "En uygun olduğu", "Süre", "Öğrenme süresi"],
+          head: ["Oyun", "En uygun olduğu durum", "Süre", "Öğrenme süresi"],
           rows: [
             ["[Cribbage](/tr/oyunlar/cribbage/)", "İki kişilik klasik bir akşam", "15 dk", "10 dakika"],
             ["[Truco](/tr/oyunlar/truco/)", "Blöf ve tatlı sataşma", "10 dk", "15 dakika"],
@@ -46,7 +46,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Çiftlere neden uyar: skor sürekli el değiştirir, bu yüzden kimse son ana kadar oyundan kopmaz ve sayma (\"on beş iki, on beş dört…\") birlikte yaptığınız küçük bir ritüele dönüşür. Online oyunda sayma senin yerine yapılır. Yeni mi başlıyorsun? [Cribbage nasıl oynanır](/tr/rehberler/cribbage-nasil-oynanir/) rehberiyle başla.",
+          text: "Çiftlere neden uyar: önde olan sürekli değişir, bu yüzden kimse son ana kadar oyundan kopmaz ve sayma (\"on beş iki, on beş dört…\") birlikte yaptığınız küçük bir ritüele dönüşür. Online oyunda sayma senin yerine yapılır. Yeni mi başlıyorsun? [Cribbage nasıl oynanır](/tr/rehberler/cribbage-nasil-oynanir/) rehberiyle başla.",
         },
       ],
     },
@@ -55,7 +55,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Truco Arjantin, Uruguay ve Güney Brezilya'nın kart oyunudur ve **karşındakinin blöfünü yakalamak** üzerine kuruludur. Her el yalnızca üç karttır, ama istediğin an \"truco\" diyerek bahsi yükseltebilirsin; diğer oyuncu ya kabul eder, ya yeniden yükseltir ya da çekilir. Hızlı, gürültülü ve dostça laf atmaya çok uygundur.",
+          text: "Truco; Arjantin, Uruguay ve Güney Brezilya'da çok sevilen bir kart oyunudur ve **karşındakinin blöfünü yakalamak** üzerine kuruludur. Her el yalnızca üç karttır, ama istediğin an \"truco\" diyerek bahsi yükseltebilirsin; diğer oyuncu ya kabul eder, ya yeniden yükseltir ya da çekilir. Hızlı, gürültülü ve dostça laf atmaya çok uygundur.",
         },
         {
           type: "tip",
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kazanmaktan çok ikinizle ilgili bir oyun istiyorsan, kartları kapalı çevir ve **sırayla eşleri bulun**. Bir eş bulan bir daha oynar. Bir tur yaklaşık beş dakika sürer, herkes oynayabilir ve oynarken sohbet etmek kolaydır.",
+          text: "Kazanmaktan çok ikinizle ilgili bir oyun istiyorsan, kartları kapalı dizin ve **sırayla eşlerini bulun**. Eş bulan bir kez daha oynar. Bir tur yaklaşık beş dakika sürer, herkes oynayabilir ve oynarken sohbet etmek kolaydır.",
         },
       ],
     },
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Hearts ve Spades dört kişilik el alma oyunlarıdır, ama çiftler için online da işe yarar: **aynı masaya oturun, boş koltuklarda bilgisayar oynasın**. [Hearts](/tr/oyunlar/hearts/)'ta kupaları ve maça kızını almamaya çalışırsın; tabii hepsini toplayıp ayı vurmaya gitmiyorsan. [Spades](/tr/oyunlar/spades/)'te kaç el alacağını söylersin ve maça her zaman diğer renkleri keser.",
+          text: "Hearts ve Spades dört kişilik el alma oyunlarıdır, ama çiftler için online da işe yarar: **aynı masaya oturun, boş koltuklarda bilgisayar oynasın**. [Hearts](/tr/oyunlar/hearts/)'ta kupaları ve maça kızını almamaya çalışırsın; tabii hepsini birden toplayıp büyük vuruşu (\"ayı vurmak\") denemiyorsan. [Spades](/tr/oyunlar/spades/)'te kaç el alacağını önceden söylersin ve maçalar her zaman kozdur.",
         },
         {
           type: "ul",
@@ -104,8 +104,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Oyunu aç ve **Çevrimiçi**'yi seç.",
-            "Bir masa aç ve partnerine bağlantıyı ya da 6 karakterlik kodu gönder.",
-            "Partnerin telefonunda ya da bilgisayarında açar ve hemen katılır. İkinizin de hesaba ihtiyacı yok.",
+            "\"Arkadaşınla oyna\"ya dokun ve partnerine bağlantıyı ya da 6 karakterli masa kodunu gönder.",
+            "Partnerin bağlantıyı telefonunda ya da bilgisayarında açar ve hemen katılır. Hiçbirinizin hesaba ihtiyacı yok.",
           ],
         },
         {
@@ -117,10 +117,10 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["2 kişi için en iyi kart oyunu hangisi?", "Cribbage klasik iki kişilik kart oyunudur: iki oyuncu için tasarlanmıştır, oyunlar kısadır ve önde olan sık sık değişir. Blöf ve şakalaşma için Truco harika bir ikinci seçenektir."],
-    ["Çiftler hangi kart oyunlarını online ve ücretsiz oynayabilir?", "GameLake'te Cribbage, Truco, Hafıza Oyunu, Hearts, Spades ve Pinochle'ı birlikte online ve ücretsiz oynayabilirsiniz; indirme ve üyelik gerekmez. Biriniz bir masa açıp bağlantıyı gönderir."],
+    ["Çiftler hangi kart oyunlarını online ve ücretsiz oynayabilir?", "GameLake'te Cribbage, Truco, Hafıza Oyunu, Hearts, Spades ve Pinochle'ı birlikte online ve ücretsiz oynayabilirsiniz; indirme ve üyelik gerekmez. Biriniz \"Arkadaşınla oyna\"ya dokunup bağlantıyı gönderir."],
     ["Hearts 2 kişiyle oynanır mı?", "Standart oyun dört kişiliktir. Online oyunda iki kişi aynı masaya oturabilir ve diğer iki koltukta bilgisayar oynar, böylece oyun aynı şekilde işler."],
-    ["Çiftler için kolay bir kart oyunu hangisi?", "En kolayı Hafıza Oyunu'dur: iki kart çevir, eşleşirse senin olur. Hâlâ hızlı öğrenilen gerçek bir kart oyunu istiyorsan Hearts'ı dene."],
-    ["Uzak mesafe çiftler için kart oyunları var mı?", "Evet. Bu oyunların hepsi online oynanabilir: bir masa aç, partnerine bağlantıyı gönder ve farklı şehirlerden ya da ülkelerden oynayın."],
+    ["Çiftler için kolay bir kart oyunu hangisi?", "En kolayı Hafıza Oyunu'dur: iki kart çevir, eşleşirse senin olur. Hızlı öğrenilen ama gerçek bir el alma oyunu istiyorsan Hearts'ı dene."],
+    ["Uzak mesafe çiftleri için kart oyunları var mı?", "Evet. Bu oyunların hepsi online oynanabilir: Çevrimiçi'yi seç, \"Arkadaşınla oyna\"ya dokun, bağlantıyı partnerine gönder ve farklı şehirlerden ya da ülkelerden birlikte oynayın."],
   ],
   related: ["how-to-play-cribbage", "how-to-play-truco", "how-to-play-hearts", "how-to-play-pinochle"],
 };

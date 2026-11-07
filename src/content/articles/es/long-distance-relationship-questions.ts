@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Más de 50 preguntas para parejas a distancia y actividades de videollamada en cuatro packs, una rutina de llamada y cómo jugar gratis con un enlace.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Las mejores **preguntas para parejas a distancia** mezclan detalles del día a día (\"enséñame tu vista\"), sentimientos sinceros y planes de futuro, y añaden algo divertido para hacer en cámara. Aquí tienes 52 preguntas, sacadas de [Preguntas para parejas a distancia de GameLake](/es/juegos/preguntas-para-parejas-a-distancia/), un juego de cartas gratis para jugar juntos en línea desde dos lugares con un enlace de invitación.",
+  answer: "Las mejores **preguntas para parejas a distancia** mezclan detalles del día a día («enséñame tu vista»), sentimientos sinceros y planes de futuro, y añaden algo divertido para hacer en cámara. Aquí tienes 52 preguntas, sacadas de [Preguntas para parejas a distancia de GameLake](/es/juegos/preguntas-para-parejas-a-distancia/), un juego de cartas gratis para jugar juntos en línea desde dos lugares con un enlace de invitación.",
   sections: [
     {
       heading: "Preguntas para parejas a distancia, por pack",
@@ -36,16 +36,16 @@ const article: TranslatedArticle = {
           "¿Qué es lo que más echas de menos de estar en la misma habitación que yo?",
           "¿Qué momento pequeño de hoy te hizo pensar en mí?",
           "¿Cuál es la mejor forma de darte los buenos días desde lejos?",
-          "¿Cómo te gusta oír un \"te extraño\": en un mensaje, una nota de voz o una llamada?",
+          "¿Cómo te gusta oír un «te extraño»: en un mensaje, una nota de voz o una llamada?",
           "¿Qué hacemos bien como pareja a distancia?",
           "¿Qué hago que te hace sentir cerca aunque estemos lejos?",
           "¿Prefieres un saludo rápido cada día o una charla larga de vez en cuando? Busquemos nuestro ritmo.",
-          "¿Qué ritual podríamos empezar: una canción de buenas noches o una playlist compartida?",
+          "¿Qué ritual podríamos empezar: una canción de buenas noches o una lista de reproducción compartida?",
           "¿Cómo puedo hacerte sentir parte de mi día cuando no estás?",
           "¿Cuál es tu recuerdo favorito de nosotros en persona?",
           "En los días difíciles, ¿qué prefieres: consejos, que te escuche o distraerte?",
           "¿Qué podría hacer esta semana para que te sientas querido o querida?",
-          "¿Cuáles son tres palabras que describen lo que sientes por nosotros ahora mismo?",
+          "¿Qué tres palabras describen lo que sientes por nosotros ahora mismo?",
         ] },
         { type: "h3", text: "Nuestro futuro: planeen el reencuentro" },
         { type: "ul", items: [
@@ -75,7 +75,7 @@ const article: TranslatedArticle = {
           "Pongamos la misma canción a la vez y bailémosla un minuto.",
           "Construye la torre más alta que puedas en 60 segundos con lo que tengas cerca. ¡Presúmela!",
           "Dos verdades y una mentira de tu semana. Yo adivino la mentira.",
-          "Enséñame tu mejor cara de \"acabo de despertar\" y luego tu mejor cara de estrella de cine.",
+          "Enséñame tu mejor cara de «acabo de despertar» y luego tu mejor cara de estrella de cine.",
           "Carrera: ¿quién encuentra antes algo azul, redondo y suave? ¡Listos, ya!",
           "Inventemos un saludo secreto que funcione por videollamada y enseñémoslo.",
         ] },
@@ -85,8 +85,8 @@ const article: TranslatedArticle = {
       heading: "Cómo sacarles el máximo partido",
       blocks: [
         { type: "ul", items: [
-          "Empiecen por Día a día. Ver el espacio del otro hace que la llamada se sienta como una visita y no como un parte de novedades.",
-          "Responde primero y pregunta \"¿por qué?\" una sola vez. En el seguimiento están las mejores conversaciones.",
+          "Empiecen por Día a día. Ver el espacio del otro hace que la llamada se sienta como una visita y no como un simple resumen del día.",
+          "Responde primero y pregunta «¿por qué?» una sola vez. En el seguimiento están las mejores conversaciones.",
           "Salten las cartas que no encajen con el momento. No hay puntuación ni prisa.",
           "Dejen Nuestro futuro para una tarde tranquila y anoten los planes que les gusten a los dos.",
         ] },
@@ -96,11 +96,11 @@ const article: TranslatedArticle = {
     {
       heading: "Una llamada especial: una rutina sencilla",
       blocks: [
-        { type: "p", text: "No todas las llamadas necesitan un plan, pero una rutina flexible ayuda cuando los horarios y las zonas horarias aprietan. Esta cabe en unos 30 minutos:" },
+        { type: "p", text: "No todas las llamadas necesitan un plan, pero una rutina flexible ayuda cuando los horarios y la diferencia horaria aprietan. Esta cabe en unos 30 minutos:" },
         { type: "table", head: ["Momento", "Qué hacer", "Tiempo"], rows: [
           ["**Antes**", "Acuerden la hora, carguen los móviles y preparen algo de beber y picar. Si quieren, arréglense un poco.", "5 min"],
           ["**Inicio**", "Enseñen su vista o lo que hay en el plato: una carta de Día a día cada uno.", "5 min"],
-          ["**Centro**", "Dos o tres cartas de Sentimientos o Nuestro futuro. Responden los dos y cada uno pregunta \"¿por qué?\" una vez.", "15 min"],
+          ["**Centro**", "Dos o tres cartas de Sentimientos o Nuestro futuro. Responden los dos y cada uno pregunta «¿por qué?» una vez.", "15 min"],
           ["**Juego**", "Una carta de Diversión en la llamada para terminar con risas: un garabato, un baile, dos verdades y una mentira.", "5 min"],
           ["**Despedida**", "Digan algo que les haga ilusión y fijen la próxima llamada antes de colgar.", "2 min"],
         ] },
@@ -121,8 +121,8 @@ const article: TranslatedArticle = {
       heading: "Juega gratis en línea con tu pareja",
       blocks: [
         { type: "ol", items: [
-          "Abre [Preguntas para parejas a distancia](/es/juegos/preguntas-para-parejas-a-distancia/), elige un pack (o Mezcla) y 10 o 20 cartas.",
-          "Elige **Juntos en línea** y crea una mesa.",
+          "Abre [Preguntas para parejas a distancia](/es/juegos/preguntas-para-parejas-a-distancia/), elige un pack (o **Mezcla**) y 10 o 20 cartas.",
+          "Elige **En línea** y crea una mesa.",
           "Envíale el enlace de invitación a tu pareja. Cada uno lo abre en su móvil u ordenador: sin descargas y sin cuenta.",
           "Empiecen una videollamada o llamada de voz al mismo tiempo, lean la carta en voz alta y respondan los dos.",
           "Terminen la ronda y hablen de sus respuestas favoritas, o cambien de pack.",
@@ -133,14 +133,14 @@ const article: TranslatedArticle = {
     {
       heading: "Por qué ayudan las preguntas pequeñas cuando están lejos",
       blocks: [
-        { type: "p", text: "Cuando están lejos, echan de menos el fondo de la vida del otro: el trayecto, el ruido de la cocina, las bromas de siempre. Las preguntas del día a día y las cartas de muestra y cuenta devuelven un poco de eso, y las preguntas abiertas sobre sentimientos y planes dan a cada uno su turno para ser escuchado. Es una invitación amable, no un examen, y no sustituye hablar de lo que de verdad les preocupa." },
+        { type: "p", text: "Cuando están lejos, echan de menos el fondo de la vida del otro: el trayecto, el ruido de la cocina, las bromas de siempre. Las preguntas del día a día y las cartas de «enséñame y cuéntame» devuelven un poco de eso, y las preguntas abiertas sobre sentimientos y planes dan a cada uno su turno para ser escuchado. Es una invitación amable, no un examen, y no sustituye hablar de lo que de verdad les preocupa." },
       ],
     },
   ],
   faq: [
     ["¿Qué preguntas son buenas para una relación a distancia?", "Las buenas mezclan el día a día con sentimientos y planes: qué te hizo sonreír hoy, qué echas de menos, dónde nos vemos la próxima vez. Esta página tiene 52 en cuatro packs y el juego completo tiene 100."],
-    ["¿Qué podemos hacer en una videollamada además de hablar?", "Enseñar tu vista, puntuar vuestros snacks, dibujaros sin mirar el papel, bailar la misma canción o jugar a dos verdades y una mentira. El pack Diversión en la llamada está lleno de ideas así."],
-    ["¿Cómo se juega junto en línea desde dos lugares?", "Crea una mesa, envíale el enlace de invitación a tu pareja y ábranlo cada uno en su dispositivo. Empiecen a la vez una videollamada o llamada de voz para leer las cartas y hablar."],
+    ["¿Qué podemos hacer en una videollamada además de hablar?", "Enseñar tu vista, puntuar sus snacks, dibujarse sin mirar el papel, bailar la misma canción o jugar a dos verdades y una mentira. El pack Diversión en la llamada está lleno de ideas así."],
+    ["¿Cómo se juega en línea desde dos lugares?", "Crea una mesa, envíale el enlace de invitación a tu pareja y ábranlo cada uno en su dispositivo. Empiecen a la vez una videollamada o llamada de voz para leer las cartas y hablar."],
     ["¿Cuántas preguntas conviene hacer en una llamada?", "Entre tres y cinco cartas bastan para una llamada de 30 minutos. Deja que una buena respuesta se alargue en vez de correr a la siguiente carta."],
     ["¿Es gratis y hace falta cuenta?", "Sí, es gratis. No hay que descargar nada ni crear una cuenta. Funciona en el navegador, en móvil o en ordenador."],
     ["¿Puedo usar estas preguntas sin el juego?", "Claro. Léanlas en voz alta en cualquier llamada o mándale una por la mañana. El juego solo las reúne en un sitio y deja que los dos vean la misma carta."],

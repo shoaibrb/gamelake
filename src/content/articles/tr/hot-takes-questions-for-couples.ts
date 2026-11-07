@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "Çiftler için paketlere ayrılmış 44 hafif sıcak fikir ve dostça tartışma kuralları. Partnerinle ücretsiz çevrimiçi oyna, uzak mesafeden de olur.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "**Çiftler için sıcak fikir soruları** en iyi, katılıp katılmayabileceğin hafif ve eğlenceli fikirlerdir; örneğin \"Ananas pizzaya yakışır\". Ardından partnerinin ne dediğini tahmin edersin. Aşağıda oyundan 44 fikir, paketlere göre ve dostça tartışma kurallarıyla birlikte var. Hepsini tek telefonda ya da davet bağlantısıyla birlikte [ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/ciftler-icin-sicak-fikirler/).",
+  "answer": "**Çiftler için sıcak fikir soruları**, katılıp katılmadığına karar verdiğin hafif ve eğlenceli iddialardır; örneğin \"Ananas pizzaya yakışır\". Ardından partnerinin ne dediğini tahmin edersin. Aşağıda oyundan paketlere ayrılmış 44 fikir ve dostça tartışma kuralları var. Hepsini tek telefonda ya da davet bağlantısıyla birlikte [ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/ciftler-icin-sicak-fikirler/).",
   "sections": [
     {
       "heading": "Çiftler için paketlere göre 44 sıcak fikir",
       "blocks": [
         {
           "type": "p",
-          "text": "Her birini sesli oku, katılıyorum ya da katılmıyorum de ve açıklamadan önce partnerinin cevabını tahmin et. Aşağıdaki her satır GameLake'teki [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) oyunundan gerçek bir kart; bu sayfayı liste olarak kullanabilir ya da kartları oyunda oynayabilirsin. Hiçbiri siyaset ya da din hakkında değil: gülmek için yapıldılar."
+          "text": "Her birini sesli oku, katılıyorum ya da katılmıyorum de ve açıklamadan önce partnerinin cevabını tahmin et. Aşağıdaki her satır GameLake'teki [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) oyunundan gerçek bir kart; bu sayfayı liste olarak kullanabilir ya da kartları oyunda oynayabilirsin. Hiçbiri siyaset ya da din hakkında değil; hepsi gülmek için."
         },
         {
           "type": "h3",
@@ -26,13 +26,13 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Ananas pizzaya yakışır",
-            "Akşam yemeğinde kahvaltı yapmak haftanın en güzel öğünü",
+            "Akşam yemeği yerine kahvaltı sofrası, haftanın en güzel öğünü",
             "Soğuk pizza sıcak pizzadan daha lezzetli",
             "Partnerin tabağından yemek her zaman serbest",
-            "Tek tatlıyı paylaşmak, herkesin kendi tatlısını söylemesinden iyi",
+            "Tek tatlıyı paylaşmak, herkesin ayrı tatlı söylemesinden iyidir",
             "Nane ile çikolata muhteşem bir ikili",
             "Birlikte yemek yapmak dışarıda yemekten daha eğlenceli",
-            "Evde koltukta sipariş yemek, restoran masasından daha iyi",
+            "Kanepede sipariş yemek, restoranda yemekten daha keyifli",
             "Artan yemekler ertesi gün daha lezzetli olur",
             "Dondurma kışın karda bile yenir",
             "Kahve, başkası yapınca her zaman daha güzel olur"
@@ -47,13 +47,13 @@ const article: TranslatedArticle = {
           "items": [
             "Her gün günaydın mesajı atmak şart",
             "Dışarıda el ele tutuşmak olmazsa olmaz",
-            "Mutfakta dans etmek var olan en romantik şey",
-            "Sarılıp film izlemek her gece çıkışından iyi",
-            "Sevgili lakapları tatlı, ne kadar bol şekerli o kadar iyi",
-            "Her haftada bir randevu gecesi olmalı",
+            "Mutfakta dans etmek dünyanın en romantik şeyi",
+            "Sarılıp film izlemek, gece dışarı çıkmaktan iyidir",
+            "Sevgililer arasındaki lakaplar ne kadar şekerli olursa o kadar iyi",
+            "Her hafta bir buluşma gecesi olmalı",
             "Randevuyu planlamak, randevuya götürülmekten daha eğlenceli",
             "El yazısıyla not, mesajdan her zaman daha değerli",
-            "Her çiftin sadece kendilerine ait bir şarkısı olmalı",
+            "Her çiftin sadece kendine ait bir şarkısı olmalı",
             "Tatlı sataşmak en güzel flört şekli",
             "İlk buluşma akşam yemeği değil, kahve olmalı"
           ]
@@ -65,16 +65,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Şekerleme hak ettiği değeri görmüyor",
+            "Öğle uykusu hak ettiği değeri görmüyor",
             "Her sabah yatağı toplamaya değer",
-            "Ertele tuşu hayat kurtarır",
+            "Alarmı ertelemek hayat kurtarır",
             "Ev işleri yüksek sesli müzikle daha hızlı biter",
             "Pazar günü dinlenmek içindir, ev işi için değil",
-            "Yatak odasındaki sandalye de bir gardıroptur",
-            "Sabahlar sessizlikte daha güzel",
+            "Yatak odasındaki sandalye de gardırobun bir parçasıdır",
+            "Sabahlar sessizken daha güzel",
             "Lastikli çarşafı katlamak zahmetine değmez",
             "Yatak odası geceleri buz gibi olmalı",
-            "Bulaşık makinesinin doğru yerleştirilme şekli var ve o benimki",
+            "Bulaşık makinesini yerleştirmenin tek doğru yolu var: benim yolum",
             "Erken kalkmak abartılıyor"
           ]
         },
@@ -87,12 +87,12 @@ const article: TranslatedArticle = {
           "items": [
             "Filmler evde değil sinemada daha güzel",
             "Karaoke şarkı söyleyemesen de eğlencelidir",
-            "Romantik komediler hak ettiği değeri görmüyor",
+            "Romantik komediler hak ettikleri değeri görmüyor",
             "Altyazı her zaman açık olmalı",
-            "Hafta sonunda koca bir diziyi bitirmek harika bir hafta sonudur",
+            "Bütün bir diziyi bir hafta sonunda bitirmek, harika bir hafta sonu demektir",
             "Kitap filmden her zaman daha iyidir",
-            "Partilerde herkes dans etmeli, kötü de olsa",
-            "İyi bir çalma listesiyle yolculuk uçaktan iyi",
+            "Partilerde herkes dans etmeli, kötü dans etse bile",
+            "İyi bir çalma listesiyle araba yolculuğu uçaktan iyidir",
             "Sonbahar en güzel mevsim",
             "Plaj tatili şehir gezisinden daha iyi",
             "Kutu oyunu gecesi her zaman bir tartışmayla biter"
@@ -101,7 +101,7 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Sıcak bir fikri dostça nasıl tartışırsın",
+      "heading": "Sıcak bir fikir dostça nasıl tartışılır",
       "blocks": [
         {
           "type": "p",
@@ -110,16 +110,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Önce kilitle, sonra konuş.** İkiniz de katılıyorum ya da katılmıyorum seçin ve diğerinin cevabını tahmin edin; kimse açıklama yapmasın.",
+            "**Önce onayla, sonra konuş.** İkiniz de katılıyorum ya da katılmıyorum seçin ve diğerinin cevabını tahmin edin; cevaplar açılana kadar kimse açıklama yapmasın.",
             "**Savun, saldırma.** Kendi fikrinin neyini sevdiğini söyle, partnerininkinin neyinin yanlış olduğunu değil.",
-            "**Bir dakikalığına taraf değiştirin.** Partnerinin görüşünü elinden geldiğince savun. Duyduğundan daha komik.",
+            "**Bir dakikalığına taraf değiştirin.** Partnerinin görüşünü elinden geldiğince savun. Kulağa geldiğinden çok daha komik.",
             "**Hikâyeyi sor.** Çoğu fikir bir anıdan gelir, mesela o tatildeki pizzadan. \"Bu nereden çıktı?\" diye sor.",
             "**Berabere deyin.** Anlaşamamakta anlaşmak serbest. Kazanan, diğerini güldüren olur."
           ]
         },
         {
           "type": "tip",
-          "text": "Ayrışmak işin tadı. Aynı cevaplar puan getirir, ama farklı cevaplar akşamın en güzel hikâyelerini getirir."
+          "text": "Farklı düşünmek işin tadı tuzu. Aynı cevaplar puan getirir, farklı cevaplarsa akşamın en güzel hikâyelerini."
         }
       ]
     },
@@ -141,8 +141,8 @@ const article: TranslatedArticle = {
             ],
             [
               "**Aşk ve randevu**",
-              "Tatlı ve biraz sırnaş",
-              "Randevu gecesi, yıl dönümleri"
+              "Tatlı ve biraz cilveli",
+              "Buluşma gecesi, yıldönümleri"
             ],
             [
               "**Ev ve alışkanlıklar**",
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
             [
               "**Eğlence ve kültür**",
               "Hafif ve sohbet dolu",
-              "Film öncesi ısınma, yol yolculukları"
+              "Film öncesi ısınma, araba yolculukları"
             ]
           ],
           "caption": "Emin değil misin? **Karışık**'ı seç, oyun dört paketi birlikte karıştırsın."
@@ -165,10 +165,10 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/)'i aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
-            "Bir paket (ya da Karışık) ve 10 ya da 16 tur seçip Başla'ya bas.",
-            "Çevrimiçi mi oynuyorsun? Masayı oluştur ve davet bağlantısını partnerine gönder. Kendi telefonundan ya da bilgisayarından katılır, hesap ya da indirme gerekmez.",
-            "Her turda Katılıyorum ya da Katılmıyorum'a dokun, partnerinin cevabını tahmin et ve açıklamayı birlikte gör. Ayrıldığınız fikirleri yukarıdaki kurallarla tartışın."
+            "[Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) oyununu aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
+            "Bir paket (ya da **Karışık**) ve 10 ya da 16 tur seçip \"Başla\"ya bas.",
+            "Çevrimiçi mi oynuyorsun? \"Arkadaşınla oyna\"ya dokun ve davet bağlantısını partnerine gönder. O da kendi telefonundan ya da bilgisayarından katılır; hesap ya da indirme gerekmez.",
+            "Her turda **Katılıyorum** ya da **Katılmıyorum**'a dokunup \"Onayla\"ya bas, partnerinin cevabını tahmin et ve sonucu birlikte görün. Ayrıldığınız fikirleri yukarıdaki kurallarla tartışın."
           ]
         },
         {
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sıcak fikirler bir oyundur, uyum testi değil. Riskleri küçük olduğu için işe yarar: soğuk pizza hakkında \"katılmıyorum\" demek kolaydır ve genelde ikinizi de güldürür. Partnerinin olaylara neden farklı baktığını merak etmek her sohbette güzel bir alışkanlıktır; iki insanın her fikirde aynı olmadan da birbirinden keyif alabileceğini nazikçe hatırlatır."
+          "text": "Sıcak fikirler bir oyundur, uyum testi değil. Ortada kaybedilecek bir şey olmadığı için işe yarar: soğuk pizza hakkında \"katılmıyorum\" demek kolaydır ve genelde ikinizi de güldürür. Partnerinin olaylara neden farklı baktığını merak etmek her sohbette güzel bir alışkanlıktır; her konuda aynı fikirde olmadan da birbirinizden keyif alabileceğinizi nazikçe hatırlatır."
         }
       ]
     }
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Çiftler için iyi sıcak fikir soruları hangileri?",
-      "En iyileri hafif ve eğlenceli olanlardır: yemek, alışkanlıklar, randevular ve popüler kültür. Örneğin \"Akşam yemeğinde kahvaltı yapmak haftanın en güzel öğünü\" ya da \"Randevuyu planlamak, randevuya götürülmekten daha eğlenceli\". Bu sayfada 44, oyunda 80 tane var."
+      "En iyileri hafif ve eğlenceli olanlardır: yemek, alışkanlıklar, randevular ve popüler kültür. Örneğin \"Akşam yemeği yerine kahvaltı sofrası, haftanın en güzel öğünü\" ya da \"Randevuyu planlamak, randevuya götürülmekten daha eğlenceli\". Bu sayfada 44, oyunda 80 tane var."
     ],
     [
       "Partnerinle sıcak fikirler nasıl oynanır?",
@@ -198,7 +198,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. Çevrimiçi'yi seç, bir masa oluştur ve bağlantıyı partnerine gönder. Herkes kendi telefonundan oynar ve cevaplar aynı anda açılır."
+      "Evet. Çevrimiçi'yi seç, \"Arkadaşınla oyna\"ya dokun ve bağlantıyı partnerine gönder. İkiniz de kendi telefonunuzdan oynarsınız ve cevaplar aynı anda açılır."
     ],
     [
       "Çiftler İçin Sıcak Fikirler ücretsiz mi?",
@@ -206,11 +206,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Çok farklı düşünürsek ne olur?",
-      "İşin eğlencesi bu. Dostça tartışma kurallarını kullanın: önce cevapla, saldırmak yerine savun, bir dakika taraf değiştir ve fikrin arkasındaki hikâyeyi sor."
+      "İşin eğlencesi de bu. Dostça tartışma kurallarını kullanın: önce onaylayın, saldırmak yerine savunun, bir dakikalığına taraf değiştirin ve fikrin arkasındaki hikâyeyi sorun."
     ],
     [
       "Fikirler siyasetle mi ilgili?",
-      "Hayır. Hafif cesur ama yumuşaktırlar: yemek, ev hayatı, romantizm ve eğlence. Siyaset, din ve kişisel konular dışarıda bırakıldı."
+      "Hayır. Biraz cesur ama zararsızdırlar: yemek, ev hayatı, romantizm ve eğlence. Siyaset, din ve kişisel konular dışarıda bırakıldı."
     ]
   ],
   "related": [

@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "Mais de 50 perguntas de aniversário para casais: como se conheceram, momentos favoritos e o futuro, com um plano de noite. Jogue grátis online.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **perguntas de aniversário para casais** olham para trás antes de olhar para frente: como se conheceram, os momentos que reviveriam, o que já viveram juntos e o que querem depois. Aqui estão 51 em quatro pacotes, um plano simples para a noite e uma carta para os seus eus do futuro. Para fazê-las como jogo, [jogue grátis online Nossa história: memórias](/pt/jogos/perguntas-de-aniversario-de-namoro/).",
+  "answer": "As melhores **perguntas de aniversário para casais** olham para trás antes de olhar para frente: como se conheceram, os momentos que reviveriam, o que já viveram juntos e o que querem depois. Aqui estão 51 em quatro pacotes, um plano simples para a noite e a ideia de uma carta para vocês do futuro. Para transformar tudo em jogo, [jogue Nossa história: memórias grátis online](/pt/jogos/perguntas-de-aniversario-de-namoro/).",
   "sections": [
     {
       "heading": "51 perguntas de aniversário de namoro, pacote por pacote",
       "blocks": [
         {
           "type": "p",
-          "text": "Leiam em voz alta no jantar, num passeio ou numa chamada de vídeo. Servem para o primeiro aniversário e para o vigésimo, e funcionam igualmente bem como perguntas de Dia dos Namorados para casais ou em qualquer noite em que queiram fazer perguntas sobre a nossa relação. Todas são cartas reais do jogo."
+          "text": "Leiam em voz alta no jantar, num passeio ou numa chamada de vídeo. Servem para o primeiro aniversário e para o vigésimo, e funcionam igualmente bem como perguntas de Dia dos Namorados para casais ou em qualquer noite em que queiram conversar sobre o relacionamento. Todas são cartas do jogo."
         },
         {
           "type": "h3",
@@ -29,10 +29,10 @@ const article: TranslatedArticle = {
             "Conte como a gente se conheceu do jeito que você contaria para um amigo.",
             "Qual foi sua primeira impressão de mim e quanto ela acertou?",
             "O que você lembra do nosso primeiro encontro: aonde fomos, o que comemos, sobre o que falamos?",
-            "Do que foi a primeira vez que a gente riu junto? Você lembra?",
+            "Qual foi a primeira coisa que fez a gente rir junto? Você lembra?",
             "Que música, lugar ou cheiro te leva direto para quando a gente era novidade?",
             "O que você contou sobre mim para seus amigos ou sua família no começo?",
-            "Onde a gente estava quando você pensou pela primeira vez: gosto muito dessa pessoa?",
+            "Onde a gente estava quando você pensou pela primeira vez “gosto muito dessa pessoa”?",
             "Quando você percebeu que isso podia virar algo de verdade?",
             "Qual foi o momento em que você soube que estava se apaixonando por mim?",
             "Você lembra da primeira vez que um de nós disse \"eu te amo\"? Como foi?",
@@ -75,8 +75,8 @@ const article: TranslatedArticle = {
             "Que tradição, grande ou pequena, virou nossa sem a gente perceber?",
             "Do que você tem mais orgulho quando pensa em nós dois?",
             "O que mais te ajudou numa fase difícil que enfrentamos juntos?",
-            "Que desafio a gente superou junto e nos deixou mais fortes?",
-            "Conte uma vez em que você teve orgulho de mim e talvez nunca disse.",
+            "Que desafio a gente superou junto e que nos deixou mais fortes?",
+            "Conte uma vez em que você teve orgulho de mim e talvez nunca tenha dito.",
             "Como a gente mudou um ao outro, no melhor sentido?",
             "Qual é a maior coisa que a nossa história te ensinou sobre o amor?",
             "O que você gostaria de me agradecer, de qualquer momento desde que estamos juntos?",
@@ -92,15 +92,15 @@ const article: TranslatedArticle = {
           "items": [
             "Que coisa pequena você adoraria que a gente fizesse junto no mês que vem?",
             "O que você gostaria que a gente fizesse mais vezes?",
-            "Para onde você gostaria de viajar com a gente da próxima vez e o que faríamos lá?",
+            "Para onde você gostaria que a gente viajasse da próxima vez, e o que faríamos lá?",
             "Que nova tradição você gostaria que a gente criasse?",
             "Descreva um fim de semana perfeito para nós daqui a um ano.",
-            "Que sonho para o ano que vem você gostaria de correr atrás junto comigo?",
+            "Atrás de que sonho você gostaria de correr comigo no ano que vem?",
             "Diga três itens para uma lista de desejos a dois que a gente deveria começar a riscar.",
             "O que você espera que nunca mude na gente, aconteça o que acontecer?",
             "Como seria um dia perfeito para nós dois daqui a cinco anos?",
             "Do que você espera que a gente ainda esteja rindo daqui a dez anos?",
-            "O que você quer que o nosso eu do futuro saiba sobre como nos sentimos agora?",
+            "O que você quer que a gente do futuro saiba sobre como nos sentimos agora?",
             "O que você gostaria de comemorar na próxima vez que a gente celebrar um aniversário ou data especial?",
             "Se escrevêssemos uma carta para abrir daqui a dez anos, qual seria a primeira linha?"
           ]
@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Próximos 20 minutos",
-              "Digam obrigado em voz alta. Pulem qualquer carta que hoje não combine.",
+              "Agradeçam um ao outro em voz alta. Pulem qualquer carta que não combine com hoje.",
               "Crescendo juntos"
             ],
             [
@@ -153,24 +153,24 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Escrevam uma carta para os seus eus do futuro",
+      "heading": "Escrevam uma carta para vocês do futuro",
       "blocks": [
         {
           "type": "p",
-          "text": "Um hábito que vale manter: escrever juntos uma carta curta para abrir daqui a um ano, ou dez. Leva uns dez minutos e fica melhor a cada releitura."
+          "text": "Um hábito que vale manter: escrever juntos uma carta curta para abrir daqui a um ano, ou dez. Leva uns dez minutos e fica mais especial a cada releitura."
         },
         {
           "type": "ol",
           "items": [
             "Escolham o dia de abrir, como o próximo aniversário.",
-            "Cada um escreve algumas linhas sobre como tudo está agora: o que você ama neste ano e do que se orgulha.",
+            "Cada um escreve algumas linhas sobre como tudo está agora: o que ama neste ano e do que se orgulha.",
             "Acrescentem três desejos para o que vem e uma coisa pequena para fazerem juntos no dia de abrir.",
             "Lacrem, ou guardem numa nota com lembrete, e marquem a data nas duas agendas."
           ]
         },
         {
           "type": "tip",
-          "text": "Sem saber como começar? Partam desta carta: “Se escrevêssemos uma carta para abrir daqui a dez anos, qual seria a primeira linha?”"
+          "text": "Sem saber como começar? Partam desta pergunta: “Se escrevêssemos uma carta para abrir daqui a dez anos, qual seria a primeira linha?”"
         }
       ]
     },
@@ -180,11 +180,11 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Comece você. “O que você lembra?” fica mais fácil depois que você contou a sua versão.",
+            "Conte a sua versão primeiro. Fica bem mais fácil responder “O que você lembra?” depois de ouvir a do outro.",
             "Não existe resposta certa. Se vocês lembram do dia de jeitos diferentes, curtam a diferença.",
-            "Tragam apoios: fotos antigas, ingressos, mensagens. Eles trazem de volta detalhes que os dois tinham esquecido.",
+            "Tragam recordações: fotos antigas, ingressos, mensagens. Elas trazem de volta detalhes que os dois já tinham esquecido.",
             "Pulem as cartas que não combinam com a noite. O importante é a conexão, não terminar a lista.",
-            "Fiquem na pergunta sobre a qual não conseguem parar de falar."
+            "Se uma pergunta render assunto, fiquem nela o tempo que quiserem."
           ]
         }
       ]
@@ -196,9 +196,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abram [Nossa história: memórias](/pt/jogos/perguntas-de-aniversario-de-namoro/) e escolham um pacote (ou Mistura) e 10 ou 20 cartas.",
-            "Em um só celular, toquem em Começar e revezem a leitura. Para comemorar à distância, escolham **Juntos online**, criem uma mesa e mandem o link para o seu par.",
-            "Seu par abre o link no próprio celular ou computador. Não há nada para baixar nem conta, e vocês veem a mesma carta ao mesmo tempo.",
-            "Leiam cada carta em voz alta, contem a sua parte da história e toquem em Próxima.",
+            "Em um só celular, toquem em Começar e revezem a leitura. Para comemorar à distância, escolham **Online**, toquem em Jogar com um amigo e mandem o link para o seu par.",
+            "Seu par abre o link no próprio celular ou computador. Não precisa baixar nada nem criar conta, e vocês veem a mesma carta ao mesmo tempo.",
+            "Leiam cada carta em voz alta, contem a sua parte da história e toquem em Próxima carta.",
             "Terminem com Olhando adiante e escrevam a carta."
           ]
         },
@@ -212,7 +212,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quais são boas perguntas de aniversário para casais?",
-      "As boas misturam memória e esperança: “O que você lembra da primeira vez que nos vimos?”, “Qual foto nossa é a sua favorita?” e “Do que você espera que ainda estejamos rindo daqui a dez anos?”. Os quatro pacotes de Nossa história: memórias têm 80."
+      "As boas misturam memória e esperança: “O que você lembra da primeira vez que nos vimos?”, “Qual foto nossa é a sua favorita?” e “Do que você espera que ainda estejamos rindo daqui a dez anos?”. Os quatro pacotes de Nossa história: memórias somam 80 cartas."
     ],
     [
       "Quais são boas perguntas sobre a nossa relação?",
@@ -224,11 +224,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Como se joga com perguntas de aniversário?",
-      "Revezem a leitura de uma carta em voz alta, contem a sua parte da história e troquem. No GameLake vocês escolhem um pacote e 10 ou 20 cartas, e cada carta aparece de uma vez."
+      "Revezem a leitura de uma carta em voz alta, contem a sua parte da história e troquem. No GameLake vocês escolhem um pacote e 10 ou 20 cartas, e as cartas aparecem uma de cada vez."
     ],
     [
       "Podemos jogar online ou à distância?",
-      "Podem. Escolham Juntos online, criem uma mesa e mandem o link para o seu par. Cada um usa o próprio celular e vocês veem a mesma carta ao mesmo tempo."
+      "Podem. Escolham Online, toquem em Jogar com um amigo e mandem o link para o seu par. Cada um usa o próprio celular e vocês veem a mesma carta ao mesmo tempo."
     ],
     [
       "É grátis?",

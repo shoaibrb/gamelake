@@ -4,19 +4,19 @@ const article: TranslatedArticle = {
   "source": "most-likely-to-questions-for-couples",
   "slug": "ciftler-icin-hangimiz-daha-olasi-sorulari",
   "game": "mostlikely",
-  "title": "Çiftler İçin «Hangimiz Daha Olası» Soruları: 56 Eğlenceli ve Tatlı Soru",
+  "title": "Çiftler İçin “Hangimiz Daha Olası” Soruları: 56 Eğlenceli ve Tatlı Soru",
   "seoTitle": "Çiftler İçin Hangimiz Daha Olası Soruları | GameLake",
-  "description": "Çiftler için 56 «hangimiz daha olası» sorusu: günlük huylardan büyük hayallere. Nasıl oynanır, nazikçe nasıl takılınır. Ücretsiz çevrimiçi oyna.",
+  "description": "Çiftler için 56 “hangimiz daha olası” sorusu: günlük huylardan büyük hayallere. Nasıl oynanır, nazikçe nasıl takılınır. Ücretsiz çevrimiçi oyna.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "**Çiftler için en iyi «hangimiz daha olası» soruları** kısa, somut ve biraz muzip olanlardır: yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin. Aşağıda dört ruh halinde 56 hazır soru ve kırıcı olmadan takılmanın kolay kuralları var. Kartları sizin için dağıtmasını ister misiniz? Tek telefonda ya da bağlantıyla uzaktan [ücretsiz çevrimiçi oyna](/tr/oyunlar/hangimiz-daha-olasi-sorular/).",
+  "answer": "**Çiftler için en iyi “hangimiz daha olası” soruları** kısa, somut ve biraz muzip olanlardır: yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin. Aşağıda dört ruh halinde 56 hazır soru ve kırıcı olmadan takılmanın kolay kuralları var. Kartları sizin için dağıtmasını ister misiniz? Tek telefonda ya da bağlantıyla uzaktan [ücretsiz çevrimiçi oyna](/tr/oyunlar/hangimiz-daha-olasi-sorular/).",
   "sections": [
     {
-      "heading": "Çiftler için 56 «hangimiz daha olası» sorusu",
+      "heading": "Çiftler için 56 “hangimiz daha olası” sorusu",
       "blocks": [
         {
           "type": "p",
-          "text": "Her kart «Hangimizin … ihtimali daha yüksek?» diye başlar ve cevap hep sen ya da partnerindir. Bir ruh hali seç, başlayın."
+          "text": "Her kart “Hangimizin … ihtimali daha yüksek?” diye sorar ve cevap ya sensin ya da partnerin. Bir paket seçin ve başlayın."
         },
         {
           "type": "h3",
@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
           "items": [
             "Hangimizin kimse bakmazken mutfakta dans etme ihtimali daha yüksek?",
             "Hangimizin karaokede bir şarkı seçip sonuna kadar gaza basma ihtimali daha yüksek?",
-            "Hangimizin meydan okuyunca garip bir yemeği deneme ihtimali daha yüksek?",
+            "Hangimizin iddiaya girince tuhaf bir yemeği deneme ihtimali daha yüksek?",
             "Hangimizin bir kutu oyununu kazanma ihtimali daha yüksek?",
             "Hangimizin ansızın bir dans partisi başlatma ihtimali daha yüksek?",
             "Hangimizin en yanlış anda kahkaha krizine girme ihtimali daha yüksek?",
@@ -60,7 +60,7 @@ const article: TranslatedArticle = {
             "Hangimizin oyunda kuralları esnetip yakalanma ihtimali daha yüksek?",
             "Hangimizin aynı hikâyeyi defalarca anlatma ihtimali daha yüksek?",
             "Hangimizin mini golfü fazla ciddiye alma ihtimali daha yüksek?",
-            "Hangimizin gözünü kırpmama yarışını kazanma ihtimali daha yüksek?",
+            "Hangimizin bakışma yarışını kazanma ihtimali daha yüksek?",
             "Hangimizin bir maçta en yüksek sesle tezahürat yapma ihtimali daha yüksek?"
           ]
         },
@@ -94,16 +94,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Hangimizin bir anda çantayı toplayıp yurt dışına taşınma ihtimali daha yüksek?",
+            "Hangimizin bir anda bavulunu toplayıp yurt dışına taşınma ihtimali daha yüksek?",
             "Hangimizin büyük bir hedef için para biriktirme ihtimali daha yüksek?",
             "Hangimizin paraşüt ya da bungee jumping deneme ihtimali daha yüksek?",
             "Hangimizin kendi işini kurma ihtimali daha yüksek?",
             "Hangimizin bir gün kitap yazma ihtimali daha yüksek?",
             "Hangimizin büyük bir şeyi anlık bir kararla satın alma ihtimali daha yüksek?",
-            "Hangimizin orada bir hayvan sahiplenme ihtimali daha yüksek?",
+            "Hangimizin hiç düşünmeden bir hayvan sahiplenme ihtimali daha yüksek?",
             "Hangimizin bir maratona kaydolma ihtimali daha yüksek?",
             "Hangimizin piyangoyu kazanıp tamamen sakin kalma ihtimali daha yüksek?",
-            "Hangimizin çılgın bir fikre risk alma ihtimali daha yüksek?",
+            "Hangimizin çılgın bir fikir için risk alma ihtimali daha yüksek?",
             "Hangimizin yeni bir şehirde en hızlı arkadaş edinme ihtimali daha yüksek?",
             "Hangimizin bir anda saçını cesur bir renge boyatma ihtimali daha yüksek?",
             "Hangimizin zam isteyip alma ihtimali daha yüksek?",
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
           "items": [
             "Sırayla bir soruyu yüksek sesle okuyun.",
             "Birlikte üçe kadar sayın, sonra ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi.",
-            "Parmakla gösterilen kişi hikâyeyi anlatır: «en son ne zaman oldu?»",
+            "Gösterilen kişi hikâyeyi anlatır: “En son ne zaman oldu?”",
             "Hikâye bitince sonraki karta geçin."
           ]
         },
@@ -139,16 +139,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Huyla dalga geç, kişiyle asla. «Hep anahtarı kaybediyorsun» eğlencelidir; görünüş ya da değer hakkında hiçbir şey değil.",
-            "Kendini göstermek serbest ve çoğu zaman en komik cevaptır.",
-            "Bir soru yanlış otururduysa kartı açıklama yapmadan geçin.",
-            "Karar değil hikâye isteyin. «En son ne zaman oldu?» sorusu «itiraf et»ten iyidir.",
+            "Huyla dalga geç, kişiyle asla. “Hep anahtarı kaybediyorsun” eğlencelidir; görünüşe ya da kişinin değerine dair yorumlar asla.",
+            "Kendini göstermek serbest; çoğu zaman en komik cevap da odur.",
+            "Bir soru tatsız kaçtıysa kartı açıklama yapmadan geçin.",
+            "Hüküm değil hikâye isteyin. “En son ne zaman oldu?” sorusu, “İtiraf et!”ten çok daha iyidir.",
             "Sıcak bir şeyle bitirin: o cevapta neyi sevdiğinizi söyleyin."
           ]
         },
         {
           "type": "tip",
-          "text": "Kendi isimlerinizi ve içinizdeki şakaları kullanın. «Hangimizin bir kedi daha sahiplenme ihtimali daha yüksek?» harika bir ev yapımı karttır."
+          "text": "Kendi isimlerinizi ve aranızdaki şakaları kullanın. “Hangimizin bir kedi daha sahiplenme ihtimali daha yüksek?” harika bir ev yapımı karttır."
         }
       ]
     },
@@ -176,12 +176,12 @@ const article: TranslatedArticle = {
             [
               "**Aşk ve romantizm**",
               "Yumuşak ve tatlı",
-              "Sakin akşamlar, yıl dönümleri"
+              "Sakin akşamlar, yıldönümleri"
             ],
             [
               "**Büyük hayatlar**",
               "Meraklı ve hayalperest",
-              "Uzun yürüyüşler, bir gezi ya da yıl planlarken"
+              "Uzun yürüyüşler, bir geziyi ya da yeni yılı planlarken"
             ]
           ],
           "caption": "Dört paketin tamamı (toplam 100 kart) [GameLake'in Hangimiz Daha Olası oyununda](/tr/oyunlar/hangimiz-daha-olasi-sorular/)."
@@ -194,15 +194,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Hangimiz Daha Olası](/tr/oyunlar/hangimiz-daha-olasi-sorular/) oyununu aç, bir paket seç (her şeyden biraz için Karışık) ve 12 ya da 20 kart belirle.",
-            "Tek telefonda yan yana oturup telefonu elden ele verin. Uzaktan oynamak için Birlikte çevrimiçi'yi seç, bir masa kur ve bağlantıyı partnerine gönder: hesap ya da indirme yok.",
+            "[Hangimiz Daha Olası](/tr/oyunlar/hangimiz-daha-olasi-sorular/) oyununu aç, bir paket seç (her şeyden biraz için **Karışık**) ve 12 ya da 20 kart belirle.",
+            "**Aynı telefon** ile oynuyorsanız yan yana oturup telefonu elden ele verin. Uzaktan oynamak için **Çevrimiçi**'yi seç, \"Arkadaşınla oyna\"ya dokun ve bağlantıyı partnerine gönder; hesap ya da indirme gerekmez.",
             "Kartı okuyun, üçe kadar sayın ve gösterin.",
-            "Sonraki kart'a dokun; ruh halini değiştirmek için istediğin an paket değiştir."
+            "\"Sonraki kart\"a dokun. Havayı değiştirmek istediğinde bir sonraki oyunda başka bir paket seç."
           ]
         },
         {
           "type": "p",
-          "text": "Telefonda ve bilgisayarda çalışır, bu yüzden uzak mesafeli çiftlere de uygun: görüşmeyi hoparlöre alın ve ekranı gösterin. Daha fazlası mı? [Çiftler için Bu mu, Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/), [çiftler için kart oyunları](/tr/rehberler/ciftler-icin-kart-oyunlari/) rehberi ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesine bakın."
+          "text": "Telefonda ve bilgisayarda çalışır, bu yüzden uzak mesafe çiftlerine de uygun: bir görüntülü görüşme açın ve kameraya doğru gösterin. Daha fazlası mı? [Çiftler için Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/), [çiftler için kart oyunları](/tr/rehberler/ciftler-icin-kart-oyunlari/) rehberi ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesine bakın."
         }
       ]
     },
@@ -211,27 +211,27 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "«Hangimiz daha olası» birbirinizi nasıl gördüğünüzle ilgili bir oyundur. Hafiftir, bilgi yerine hikâye ister ve birlikte gülmek vakit geçirmenin güzel bir yoludur. Eğlence içindir; bir sınav ya da ilişkinizin ölçüsü değildir."
+          "text": "“Hangimiz daha olası” birbirinizi nasıl gördüğünüzle ilgili bir oyundur. Hafiftir, bilgi yerine hikâye ister ve birlikte gülmek vakit geçirmenin en güzel yollarından biridir. Sadece eğlence içindir; bir sınav ya da ilişkinizin ölçüsü değildir."
         }
       ]
     }
   ],
   "faq": [
     [
-      "Çiftler için iyi «hangimiz daha olası» soruları hangileri?",
+      "Çiftler için iyi “hangimiz daha olası” soruları hangileri?",
       "İyi sorular somut ve oyunbazdır: kim anahtarı unutur, alarmı beş kez erteler, mutfakta dans partisi başlatır ya da sürpriz planlar. Bu sayfada 56, oyunda 100 soru var."
     ],
     [
-      "«Hangimiz daha olası» nasıl oynanır?",
-      "Bir soruyu yüksek sesle okuyun, üçe kadar sayın ve ikiniz de sorunun anlattığı kişiyi gösterin: kendinizi ya da partnerinizi. Sonra hikâyeyi anlatın. Aynı kişiyi gösterdiğiniz için puan tutabilirsiniz ama bu isteğe bağlı."
+      "“Hangimiz daha olası” nasıl oynanır?",
+      "Bir soruyu yüksek sesle okuyun, üçe kadar sayın ve ikiniz de sorunun anlattığı kişiyi gösterin: kendinizi ya da partnerinizi. Sonra hikâyeyi anlatın. Aynı kişiyi gösterdiğinizde puan verebilirsiniz ama bu isteğe bağlı."
     ],
     [
-      "«Most likely to» ile aynı şey mi?",
-      "Evet. «Most likely to» aynı oyunun İngilizce adıdır ve sorular ikisinde de geçerlidir."
+      "“Most likely to” ile aynı şey mi?",
+      "Evet. “Most likely to” aynı oyunun İngilizce adıdır ve sorular ikisinde de geçerlidir."
     ],
     [
       "Çevrimiçi ya da uzaktan oynayabilir miyiz?",
-      "Evet. Birlikte çevrimiçi'yi seç, bir masa kur ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunuzu kullanır ve aynı kartları aynı anda görürsünüz."
+      "Evet. Çevrimiçi'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin. Her biriniz kendi telefonunu kullanır ve aynı kartları aynı anda görürsünüz."
     ],
     [
       "Ücretsiz mi?",
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kırıcı değil eğlenceli kalmasını nasıl sağlarız?",
-      "Karakterle değil huylarla takılın, herkes kendini gösterebilsin, uygun olmayan kartı geçin ve her hikâyeyi nazik bir şeyle bitirin."
+      "Kişiliğe değil huylara takılın, kendini göstermek de serbest olsun, uymayan kartı geçin ve her hikâyeyi nazik bir sözle bitirin."
     ]
   ],
   "related": [

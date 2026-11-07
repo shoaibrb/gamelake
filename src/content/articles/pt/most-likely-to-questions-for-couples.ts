@@ -4,19 +4,19 @@ const article: TranslatedArticle = {
   "source": "most-likely-to-questions-for-couples",
   "slug": "quem-e-mais-provavel-para-casais",
   "game": "mostlikely",
-  "title": "Perguntas de «quem é mais provável» para casais: 56 divertidas e fofas",
-  "seoTitle": "Perguntas «quem é mais provável» para casais | GameLake",
-  "description": "56 perguntas de «quem é mais provável» para casais, de manias do dia a dia a sonhos grandes, com como jogar e brincar com carinho. Jogue grátis online.",
+  "title": "Perguntas de “quem é mais provável” para casais: 56 divertidas e fofas",
+  "seoTitle": "Quem é mais provável: perguntas para casais | GameLake",
+  "description": "56 perguntas de “quem é mais provável” para casais, de manias do dia a dia a sonhos grandes, com como jogar e brincar com carinho. Jogue grátis online.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **perguntas de «quem é mais provável» para casais** são curtas, específicas e um pouco provocadoras: leiam em voz alta, contem até três e os dois apontam quem acham que é. Aqui estão 56 prontas para usar, em quatro climas, e regras simples para brincar com carinho. Prefere receber as cartas prontas? [Jogue grátis online](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/) em um só celular ou à distância com um link.",
+  "answer": "As melhores **perguntas de “quem é mais provável” para casais** são curtas, específicas e um pouco provocadoras: leiam em voz alta, contem até três e os dois apontam quem acham que é. Aqui estão 56 prontas para usar, em quatro climas, e regras simples para brincar com carinho. Prefere receber as cartas prontas? [Jogue grátis online](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/) em um só celular ou à distância com um link.",
   "sections": [
     {
-      "heading": "56 perguntas de «quem é mais provável» para casais",
+      "heading": "56 perguntas de “quem é mais provável” para casais",
       "blocks": [
         {
           "type": "p",
-          "text": "Todas começam igual, «Quem tem mais chance de…», e a resposta é sempre você ou seu par. Escolha um clima e vamos lá."
+          "text": "Todas começam igual, “Quem tem mais chance de…”, e a resposta é sempre você ou seu par. Escolha um clima e vamos lá."
         },
         {
           "type": "h3",
@@ -57,10 +57,10 @@ const article: TranslatedArticle = {
             "Quem tem mais chance de tirar cem fotos do mesmo pôr do sol?",
             "Quem tem mais chance de aceitar um dueto no karaokê?",
             "Quem tem mais chance de pedir a coisa mais estranha do cardápio?",
-            "Quem tem mais chance de burlar as regras num jogo e ser pego?",
+            "Quem tem mais chance de roubar num jogo e acabar se entregando?",
             "Quem tem mais chance de contar a mesma história de novo e de novo?",
             "Quem tem mais chance de levar o minigolfe a sério demais?",
-            "Quem tem mais chance de ganhar uma competição de encarar sem piscar?",
+            "Quem tem mais chance de ganhar uma disputa de olhar sem piscar?",
             "Quem tem mais chance de torcer mais alto num jogo?"
           ]
         },
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
             "Quem tem mais chance de abrir um sorrisão para o celular quando o outro manda mensagem?",
             "Quem tem mais chance de planejar o próximo encontro?",
             "Quem tem mais chance de dizer um elogio em voz alta em vez de só pensar?",
-            "Quem tem mais chance de dormir primeiro durante o agarradinho?"
+            "Quem tem mais chance de pegar no sono primeiro no meio do chamego?"
           ]
         },
         {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
           "items": [
             "Revezem-se para ler uma pergunta em voz alta.",
             "Contem até três juntos e os dois apontam quem acham que é: você mesmo ou seu par.",
-            "Quem foi apontado conta a história: «quando foi a última vez?».",
+            "A pessoa apontada conta a história: “quando foi a última vez?”.",
             "Passem para a próxima carta quando a história acabar."
           ]
         },
@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aqui não há o que ganhar, e a maioria dos casais nem conta. Se gosta de uma competiçãozinha, dê um ponto cada vez que os dois apontarem a mesma pessoa (concordar mostra que se conhecem bem), ou deixe quem foi apontado escolher a próxima carta. Nenhuma das duas é necessária para uma boa noite."
+          "text": "Aqui não há o que ganhar, e a maioria dos casais nem conta. Se vocês gostam de uma competiçãozinha, deem um ponto cada vez que os dois apontarem a mesma pessoa (concordar mostra que se conhecem bem), ou deixem a pessoa apontada escolher a próxima carta. Nenhuma das duas é necessária para uma boa noite."
         },
         {
           "type": "h3",
@@ -139,16 +139,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Brinque com o hábito, nunca com a pessoa. «Você sempre perde as chaves» tem graça; nada sobre aparência ou valor de alguém.",
+            "Brinque com o hábito, nunca com a pessoa. “Você sempre perde as chaves” tem graça; aparência e caráter ficam de fora.",
             "Apontar para si mesmo vale, e costuma ser a resposta mais engraçada.",
             "Se uma pergunta pegar mal, pulem a carta sem precisar explicar.",
-            "Peça a história, não um veredito. «Quando foi a última vez?» funciona melhor que «admita».",
-            "Terminem com algo carinhoso: diga o que gosta naquela resposta."
+            "Peça a história, não um veredito. “Quando foi a última vez?” funciona melhor que “confessa!”.",
+            "Terminem com algo carinhoso: digam do que gostaram naquela resposta."
           ]
         },
         {
           "type": "tip",
-          "text": "Troquem as perguntas por seus nomes e piadas internas. «Quem tem mais chance de adotar outro gato?» é uma ótima carta caseira."
+          "text": "Criem cartas com as piadas internas de vocês. “Quem tem mais chance de adotar outro gato?” é uma ótima carta caseira."
         }
       ]
     },
@@ -195,9 +195,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abra [Quem é mais provável](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/) e escolha um pacote, ou Mistura para um pouco de tudo, e 12 ou 20 cartas.",
-            "Em um só celular, sentem lado a lado e passem de mão em mão. À distância, escolha Juntos online, crie uma mesa e envie o link para seu par: sem conta nem download.",
+            "Em um só celular, sentem-se lado a lado e passem o aparelho de mão em mão. À distância, escolham Online, toquem em Jogar com um amigo e enviem o link para seu par: sem conta nem download.",
             "Leiam a carta, contem até três e apontem.",
-            "Toque em Próxima carta e troque de pacote quando quiser outro clima."
+            "Toquem em Próxima carta e troquem de pacote quando quiserem outro clima."
           ]
         },
         {
@@ -211,35 +211,35 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "«Quem é mais provável» é um jogo sobre como vocês se enxergam. É leve, pede histórias em vez de fatos e rir juntos é uma boa forma de passar o tempo. É para diversão, não um teste nem uma medida do relacionamento."
+          "text": "“Quem é mais provável” é um jogo sobre como vocês se enxergam. É leve, puxa histórias em vez de fatos, e rir juntos é sempre um ótimo jeito de passar o tempo. É para diversão, não um teste nem uma medida do relacionamento."
         }
       ]
     }
   ],
   "faq": [
     [
-      "Quais são boas perguntas de «quem é mais provável» para casais?",
+      "Quais são boas perguntas de “quem é mais provável” para casais?",
       "As boas são específicas e brincalhonas: quem esquece as chaves, aperta a soneca cinco vezes, começa uma dança na cozinha ou planeja uma surpresa. Esta página reúne 56 e o jogo tem 100."
     ],
     [
-      "Como se joga «quem é mais provável»?",
+      "Como se joga “quem é mais provável”?",
       "Leiam uma pergunta em voz alta, contem até três e os dois apontam quem ela descreve: você mesmo ou seu par. Depois contem a história. Dá para contar pontos por apontarem a mesma pessoa, mas é opcional."
     ],
     [
-      "«Most likely to» é a mesma coisa?",
-      "Sim. «Most likely to» é o nome em inglês do mesmo jogo, e as perguntas servem igualmente."
+      "“Most likely to” é a mesma coisa?",
+      "Sim. “Most likely to” é o nome em inglês do mesmo jogo, e as perguntas servem igualmente."
     ],
     [
       "Podemos jogar online ou à distância?",
-      "Sim. Escolha Juntos online, crie uma mesa e envie o link para seu par. Cada um usa o seu celular e vocês veem as mesmas cartas ao mesmo tempo."
+      "Sim. Escolham Online, toquem em Jogar com um amigo e enviem o link para seu par. Cada um usa o seu celular e vocês veem as mesmas cartas ao mesmo tempo."
     ],
     [
       "É grátis?",
       "Sim. [Quem é mais provável](/pt/jogos/quem-e-mais-provavel-perguntas-para-casais/) é grátis, sem download nem conta, no celular e no computador."
     ],
     [
-      "Como manter divertido e não chato?",
-      "Brinque com hábitos, não com o caráter, deixe cada um apontar para si, pule qualquer carta que não combine e termine cada história com algo gentil."
+      "Como manter a brincadeira divertida sem magoar ninguém?",
+      "Brinquem com hábitos, não com o caráter, deixem cada um apontar para si, pulem qualquer carta que não combine e terminem cada história com algo carinhoso."
     ]
   ],
   "related": [

@@ -5,18 +5,18 @@ const article: TranslatedArticle = {
   slug: "ben-hic-sorulari-ciftler-icin",
   game: "neverhaveiever",
   title: "Çiftler İçin Ben Hiç Soruları: Online Oynayabileceğiniz 48 Temiz Soru",
-  seoTitle: "Çiftler İçin Ben Hiç Soruları (Temiz) | GameLake",
-  description: "Çiftler için paketlere göre 48 temiz ve tatlı Ben Hiç sorusu, içki içmeden nasıl oynanır ve partnerinle ücretsiz online oynayabileceğin bir sürüm.",
+  seoTitle: "Çiftler İçin Ben Daha Önce Hiç Soruları | GameLake",
+  description: "Çiftler için paketlere ayrılmış 48 temiz ve tatlı “Ben daha önce hiç” sorusu, içki içmeden oynama yolları ve partnerinle ücretsiz online oyun.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "**Çiftler için Ben Hiç soruları** temiz, eğlenceli ve ardından bir hikâye geldiğinde en güzel hâline kavuşur. Aşağıda dört pakette (komik anlar, aşk, seyahat ve geçmiş) 48 tatlı soru ve içki içmeden oynamanın kolay yolları var. Partnerinin cevabını tahmin ederek oynamak ister misin? [Çiftler İçin Ben Hiç Oyunu'nu ücretsiz online oyna](/tr/oyunlar/ben-hic-oyunu-ciftler-icin/).",
+  answer: "**Çiftler için Ben Hiç soruları** temiz, eğlenceli ve ardından bir hikâye geldiğinde en güzel hâline kavuşur. Aşağıda dört pakette (komik anlar, aşk, seyahat ve geçmiş) 48 tatlı soru ve içki içmeden oynamanın kolay yolları var. Partnerinizin cevabını tahmin ederek oynamak ister misiniz? [Ben Hiç Oyunu: Çiftler İçin'i ücretsiz online oynayın](/tr/oyunlar/ben-hic-oyunu-ciftler-icin/).",
   sections: [
     {
       heading: "Çiftler için 48 temiz Ben Hiç sorusu",
       blocks: [
         {
           type: "p",
-          text: "Bunlar oyunumuzdaki gerçek kartlar; burada sesli okuyabilir ya da cevap ve tahminlerle oynayabilirsiniz. Hepsi temiz: utandırıcı itiraflar gerekmez ve \"Hiç yapmadım\" her zaman iyi bir cevaptır."
+          text: "“Ben daha önce hiç” adıyla da bilinen oyunun bu kartları, oyunumuzdaki gerçek kartlar; burada sesli okuyabilir ya da oyunda cevap ve tahminlerle oynayabilirsiniz. Hepsi temiz: utandırıcı itiraflar gerekmez ve \"Hiç yapmadım\" her zaman iyi bir cevaptır."
         },
         {
           type: "h3",
@@ -32,11 +32,11 @@ const article: TranslatedArticle = {
             "Ben hiç bir şarkının sözlerini biliyormuş gibi yapmadım",
             "Ben hiç evcil hayvanıma ses verip onu konuşturmadım",
             "Ben hiç bir arabaya, bitkiye ya da eşyaya isim koymadım",
-            "Ben hiç bir reklama ağlamadım",
-            "Ben hiç bütün gün kıyafetimi ters giymedim",
+            "Ben hiç bir reklam yüzünden ağlamadım",
+            "Ben hiç bütün gün tişörtümü ters giyip dolaşmadım",
             "Ben hiç sürekli gittiğim bir yere giderken kaybolmadım",
             "Ben hiç kalabalığın önünde tökezlemedim",
-            "Ben hiç bir şeyi yapmamak için uyuyormuş gibi yapmadım"
+            "Ben hiç bir işten kaçmak için uyuyor numarası yapmadım"
           ]
         },
         {
@@ -46,7 +46,7 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Ben hiç kalp emojisi gönderip sonra fazla düşünmedim",
+            "Ben hiç kalp emojisi gönderip sonra saatlerce kafama takmadım",
             "Ben hiç özel biri için çalma listesi hazırlamadım",
             "Ben hiç bir randevu öncesi üç kez kıyafet değiştirmedim",
             "Ben hiç sabaha kadar biriyle sohbet etmedim",
@@ -67,17 +67,17 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Ben hiç kısa bir yolculuğa fazla eşya almadım",
+            "Ben hiç kısa bir yolculuk için bavulu tıka basa doldurmadım",
             "Ben hiç bir gezide neredeyse her yemeğin fotoğrafını çekmedim",
-            "Ben hiç on saatten uzun bir yol yolculuğu yapmadım",
-            "Ben hiç sadece manzara için bir yere yürüyüp çıkmadım",
+            "Ben hiç on saatten uzun bir araba yolculuğu yapmadım",
+            "Ben hiç sırf manzara için bir tepeye tırmanmadım",
             "Ben hiç kampa gitmedim",
             "Ben hiç bir geziden önce yeni bir dilde merhaba demeyi öğrenmedim",
             "Ben hiç gece treninde ya da gece otobüsünde uyumadım",
             "Ben hiç tek başıma seyahat etmedim",
-            "Ben hiç bir günden az süre önce karar verip yolculuğa çıkmadım",
+            "Ben hiç bir gün önceden karar verip apar topar yola çıkmadım",
             "Ben hiç şelalede ya da dağ gölünde yüzmedim",
-            "Ben hiç beni korkutan bir şey, mesela böcek ya da çok acı bir yemek yemedim",
+            "Ben hiç beni korkutan bir yemeği, mesela böcek ya da çok acı bir şeyi denemedim",
             "Ben hiç sabaha kadar uyumayıp gün doğumunu izlemedim"
           ]
         },
@@ -90,12 +90,12 @@ const article: TranslatedArticle = {
           items: [
             "Ben hiç derste uyuyakalmadım",
             "Ben hiç okula gitmemek için hasta numarası yapmadım",
-            "Ben hiç battaniyenin altında el fenerle kitap okumadım",
-            "Ben hiç hayali bir arkadaşım olmadı",
+            "Ben hiç battaniyenin altında el feneriyle kitap okumadım",
+            "Benim hiç hayali bir arkadaşım olmadı",
             "Ben hiç okul tiyatrosunda ya da yetenek gösterisinde yer almadım",
             "Ben hiç içten içe sevmediğim bir lakap taşımadım",
             "Ben hiç sebzeleri yemeğin altına ya da peçeteye saklamadım",
-            "Ben hiç yaz işinde çalışmadım",
+            "Ben hiç yaz tatilinde bir işte çalışmadım",
             "Ben hiç kutu oyununda azıcık hile yapmadım",
             "Ben hiç bir arkadaşım için şarkı derlemesi hazırlamadım",
             "Ben hiç koroda şarkı söylemedim ya da bir grupta çalmadım",
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Klasik parti sürümünde doğru olan her şey için içki içilir. Buna gerek yok. Bu üç yöntem eğlenceyi korur, kafanızı da berrak tutar:"
+          text: "Klasik parti versiyonunda, yapmış olduğunuz her şey için bir yudum içilir. Buna hiç gerek yok. Şu üç yöntem eğlenceyi korur, kafanızı da berrak tutar:"
         },
         {
           type: "table",
@@ -145,15 +145,15 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Her cevaptan sonra hikâyeyi isteyin: \"Ne zamandı?\" ya da \"Sonra ne oldu?\". Liste kapıdır, asıl olan hikâyedir.",
+            "Her cevaptan sonra hikâyeyi isteyin: \"Ne zamandı?\" ya da \"Sonra ne oldu?\". Liste sadece kapıyı açar; asıl mesele hikâyedir.",
             "\"Hiç yapmadım\"ı harika bir cevap sayın. Kimsenin her şeyi yapmış olması gerekmez.",
-            "Komik anlarla başlayın, rahatladıktan sonra Aşk ve randevu'ya geçin.",
+            "Komik anlarla başlayın, rahatladıktan sonra Aşk ve randevu paketine geçin.",
             "Kısa tutun. On kart yaklaşık on dakika sürer, hikâyeler başlayınca daha uzun; bir buluşma gecesi ya da telefon görüşmesi için ideal."
           ]
         },
         {
           type: "tip",
-          text: "Hikâyeyi anlatma sırasını değiştirin. Bir kartta sen ilk başlıyorsan sonrakinde partnerin başlasın; böylece biriniz hep konuşmuş olmaz."
+          text: "Hikâyeyi anlatma sırasını değiştirin. Bir kartta ilk sen başladıysan sonrakinde partnerin başlasın; böylece hep aynı kişi konuşmaz."
         }
       ]
     },
@@ -176,12 +176,12 @@ const article: TranslatedArticle = {
             [
               "Aşk ve randevu",
               "Tatlı ve biraz utangaç",
-              "Buluşma gecesi, yıl dönümleri"
+              "Buluşma gecesi, yıldönümleri"
             ],
             [
               "Seyahat ve yemek",
               "Maceracı",
-              "Tatil ve yol gezisi planlamak"
+              "Tatil ya da yolculuk planlarken"
             ],
             [
               "Eski günler",
@@ -198,11 +198,11 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "[Çiftler İçin Ben Hiç Oyunu](/tr/oyunlar/ben-hic-oyunu-ciftler-icin/)'nu açın ve bir paket ya da Karışık seçin.",
-            "10 ya da 16 tur seçin. Tek telefonda her cevaptan sonra telefonu uzatın. Uzakta mısınız? **Birlikte online**'ı seçin, bir masa kurun ve bağlantıyı partnerine gönderin.",
-            "Partnerin bağlantıyı telefonunda ya da bilgisayarında açar. Hesap yok, indirme yok.",
-            "İkiniz de gizlice Yaptım ya da Hiç yapmadım der, sonra diğerinin cevabını tahmin edersiniz.",
-            "Açıklamaya birlikte bakın ve her sürprizin hikâyesini isteyin. Yeni kartlar için **Keşfetmeye devam** düğmesine dokunun."
+            "[Ben Hiç Oyunu: Çiftler İçin](/tr/oyunlar/ben-hic-oyunu-ciftler-icin/) oyununu açın ve bir paket ya da **Karışık** seçin.",
+            "10 ya da 16 tur seçin. **Aynı telefon** ile oynuyorsanız her cevaptan sonra telefonu uzatın. Uzakta mısınız? **Çevrimiçi**'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin.",
+            "Partneriniz bağlantıyı telefonunda ya da bilgisayarında açar. Hesap da indirme de gerekmez.",
+            "İkiniz de gizlice **Yaptım** ya da **Hiç yapmadım**'ı seçersiniz, sonra diğerinin cevabını tahmin edersiniz.",
+            "Sonuca birlikte bakın ve her sürprizin hikâyesini isteyin. Oyun bitince yeni kartlar için **Keşfetmeye devam** ya da **Tekrar oyna**'ya dokunun."
           ]
         },
         {
@@ -216,7 +216,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Yakınlık üzerine yapılan çalışmalar, küçük kişisel ayrıntıları sırayla ve adım adım paylaşmanın insanların kendini daha bağlı hissetmesine yardımcı olabildiğini düşündürüyor. Cam kapıya çarpmakla ilgili komik bir kart, baskısız bir ilk adımdır. Bu, bağ kurmanın eğlenceli bir yolu; bir sınav değil, hiçbir şeyin sözü de değil."
+          text: "Yakınlık üzerine yapılan çalışmalar, küçük kişisel ayrıntıları sırayla ve adım adım paylaşmanın insanların kendini daha bağlı hissetmesine yardımcı olabildiğini düşündürüyor. Cam kapıya çarpmakla ilgili komik bir kart, baskısız bir ilk adımdır. Bu, bağ kurmanın eğlenceli bir yolu; bir sınav değil, bir şeyin garantisi de değil."
         }
       ]
     }
@@ -232,7 +232,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ben Hiç oyununu online ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. Birlikte online'ı seçin, bir masa kurun ve bağlantıyı partnerinize gönderin. Herkes kendi telefonunda oynar, cevaplar aynı anda açıklanır."
+      "Evet. Çevrimiçi'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin. Her biriniz kendi telefonunda oynar, cevaplar aynı anda açılır."
     ],
     [
       "Çiftler İçin Ben Hiç Oyunu ücretsiz mi?",
@@ -244,7 +244,7 @@ const article: TranslatedArticle = {
     ],
     [
       "İlk buluşma ya da yeni bir çift için hangi Ben Hiç soruları iyi olur?",
-      "Komik anlar ve Seyahat ve yemek ile başlayın; hafif ve gülmesi kolay. Kendinizi rahat hissedince Aşk ve randevu'ya geçin."
+      "Komik anlar ya da Seyahat ve yemek paketiyle başlayın; ikisi de hafif ve güldürür. Kendinizi rahat hissedince Aşk ve randevu paketine geçin."
     ]
   ],
   related: [

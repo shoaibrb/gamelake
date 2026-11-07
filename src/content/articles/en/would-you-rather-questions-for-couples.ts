@@ -5,7 +5,7 @@ const article: Article = {
   "game": "wouldyourather",
   "title": "Would You Rather Questions for Couples: 48 to Play Tonight",
   "seoTitle": "Would You Rather Questions for Couples (48) | GameLake",
-  "description": "48 would you rather questions for couples, from silly to flirty to life together, plus a guess-my-answer way to play and follow-up whys. Play free online.",
+  "description": "48 would you rather questions for couples, from silly to flirty to life together, plus how to play them as a guessing game. Play free online.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "The best **would you rather questions for couples** mix silly, romantic and everyday-life dilemmas, and they work best as a game: pick, guess what your partner picked, then ask \"why?\". Below are 48 questions in four packs, and you can [play them free online](/games/would-you-rather-for-couples/) on one phone or long distance.",
@@ -15,7 +15,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "These come straight from the cards in [Would You Rather for Couples](/games/would-you-rather-for-couples/), grouped by pack. Read them aloud, pick one each, and see where the chat goes."
+          "text": "These come straight from the cards in [Would You Rather for Couples](/games/would-you-rather-for-couples/), grouped by pack. Read them aloud, each pick one, and see where the conversation goes."
         },
         {
           "type": "h3",
@@ -24,18 +24,18 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "Would you rather have… Pancakes at every meal **or** Pizza at every meal",
-            "Would you rather be able to… Fly anywhere you like **or** Turn invisible",
-            "Would you rather have… A dragon the size of a cat **or** A cat the size of a dragon",
-            "Would you rather… Talk to animals **or** Speak every language",
-            "Would you rather have… Super speed **or** Super strength",
-            "Would you rather read… Minds **or** The future",
-            "Would you rather live with… A theme song everywhere you go **or** A narrator for your life",
-            "Would you rather be… A pop star for a day **or** A famous chef for a day",
-            "Would you rather have… A robot helper at home **or** A magic carpet",
-            "Would you rather be able to… Pause time **or** Rewind ten minutes",
-            "Would you rather… Dance instead of walking **or** Sing instead of talking",
-            "Would you rather travel by… Teleporting anywhere **or** Time machine"
+            "Would you rather have pancakes at every meal **or** pizza at every meal?",
+            "Would you rather be able to fly anywhere you like **or** turn invisible?",
+            "Would you rather have a dragon the size of a cat **or** a cat the size of a dragon?",
+            "Would you rather talk to animals **or** speak every language?",
+            "Would you rather have super speed **or** super strength?",
+            "Would you rather read minds **or** the future?",
+            "Would you rather live with a theme song everywhere you go **or** a narrator for your life?",
+            "Would you rather be a pop star for a day **or** a famous chef for a day?",
+            "Would you rather have a robot helper at home **or** a magic carpet?",
+            "Would you rather be able to pause time **or** rewind ten minutes?",
+            "Would you rather dance instead of walking **or** sing instead of talking?",
+            "Would you rather travel by teleporting anywhere **or** by time machine, to any year?"
           ]
         },
         {
@@ -45,18 +45,18 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "Would you rather have… A candlelit dinner at home **or** A picnic at sunset",
-            "Would you rather get… A handwritten love letter **or** A playlist made for you",
-            "Would you rather have… Breakfast in bed **or** A surprise day off together",
-            "After a rough day, would you rather get… A long, quiet hug **or** A long, good talk",
-            "Would you rather… Cook a meal together **or** Order in and cuddle up",
-            "Would you rather… Stargaze all night **or** Watch the sunrise together",
-            "Would you rather get… A little gift every week **or** One big gift a year",
-            "Would you rather find… A note tucked in your coat **or** A surprise text at lunchtime",
-            "Would you rather be… Serenaded **or** Surprised with flowers",
-            "Would you rather hear… \"I love you\" every day **or** It shown in little acts",
-            "Would you rather… Write your partner a song **or** Cook their favorite meal",
-            "Would you rather… Relive your first date **or** Plan a brand-new dream date"
+            "Would you rather have a candlelit dinner at home **or** a picnic at sunset?",
+            "Would you rather get a handwritten love letter **or** a playlist made for you?",
+            "Would you rather have breakfast in bed **or** a surprise day off together?",
+            "After a rough day, would you rather get a long, quiet hug **or** a long, good talk?",
+            "Would you rather cook a meal together **or** order in and cuddle up?",
+            "Would you rather stargaze all night **or** watch the sunrise together?",
+            "Would you rather get a little gift every week **or** one big gift a year?",
+            "Would you rather find a note tucked in your coat **or** a surprise text at lunchtime?",
+            "Would you rather be serenaded **or** surprised with flowers?",
+            "Would you rather hear \"I love you\" every day **or** see love shown in little acts?",
+            "Would you rather write your partner a song **or** cook their favourite meal?",
+            "Would you rather relive your first date **or** plan a brand-new dream date?"
           ]
         },
         {
@@ -66,18 +66,18 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "Would you rather live… By the sea **or** In the mountains",
-            "Would you rather live in… A busy big city **or** A quiet small town",
-            "On a free Saturday, would you rather have… A slow, lazy day **or** A day full of plans",
-            "Would you rather be… An early bird with long mornings **or** A night owl with long evenings",
-            "Would you rather do chores… Together, with music on **or** Split up and finish fast",
-            "Would you rather get a… Dog by your side **or** Cat on your lap",
-            "Would you rather… Save up for a dream trip **or** Enjoy small joys right now",
-            "Would you rather work… From home forever **or** From a new city each month",
-            "Would you rather… Plan every detail of a trip **or** Wing it completely",
-            "Would you rather have… A four-day week, a bit less pay **or** A five-day week, a bit more pay",
-            "Would you rather… Host friends at your place **or** Have the home all to yourselves",
-            "Would you rather have… A cozy tiny home **or** A big house in the countryside"
+            "Would you rather live by the sea **or** in the mountains?",
+            "Would you rather live in a busy big city **or** a quiet small town?",
+            "On a free Saturday, would you rather have a slow, lazy day **or** a day full of plans?",
+            "Would you rather be an early bird with long mornings **or** a night owl with long evenings?",
+            "Would you rather do the chores together with music on **or** split them up and finish fast?",
+            "Would you rather have a dog by your side **or** a cat on your lap?",
+            "Would you rather save up for a dream trip **or** enjoy small joys right now?",
+            "Would you rather work from home forever **or** from a new city each month?",
+            "Would you rather plan every detail of a trip **or** wing it completely?",
+            "Would you rather have a four-day week with a bit less pay **or** a five-day week with a bit more?",
+            "Would you rather host friends at your place **or** have the home all to yourselves?",
+            "Would you rather have a cosy tiny home **or** a big house in the countryside?"
           ]
         },
         {
@@ -87,18 +87,18 @@ const article: Article = {
         {
           "type": "ul",
           "items": [
-            "Would you rather… Swim with dolphins **or** Chase the northern lights",
-            "Would you rather… Take a dance class together **or** Take a pottery class together",
-            "Would you rather float… Over a valley in a hot air balloon **or** Across the sea on a sailboat",
-            "Would you rather go on… A trip with no phones **or** A trip with no plan",
-            "Would you rather camp… Under the stars in a tent **or** In a treehouse",
-            "Would you rather spend a day in… The year 1920 **or** The year 2120",
-            "Would you rather hike… Up a volcano **or** Through a lost ancient city",
-            "Would you rather say… Yes to every invite for a month **or** No to everything for a month",
-            "Would you rather live on… A sailboat **or** A camper van",
-            "Would you rather be on… A cooking show together **or** A travel show together",
-            "Would you rather skydive… Together, for the thrill **or** Never, but try everything else",
-            "Would you rather… Learn a new language together **or** Learn a new instrument together"
+            "Would you rather swim with dolphins **or** chase the northern lights?",
+            "Would you rather take a dance class together **or** a pottery class together?",
+            "Would you rather float over a valley in a hot-air balloon **or** across the sea on a sailboat?",
+            "Would you rather go on a trip with no phones **or** a trip with no plan?",
+            "Would you rather camp under the stars in a tent **or** sleep in a treehouse?",
+            "Would you rather spend a day in the year 1920 **or** the year 2120?",
+            "Would you rather hike up a volcano **or** through a lost ancient city?",
+            "Would you rather say yes to every invite for a month **or** no to everything for a month?",
+            "Would you rather live on a sailboat **or** in a camper van?",
+            "Would you rather be on a cooking show together **or** a travel show together?",
+            "Would you rather skydive together for the thrill **or** skip it and try everything else?",
+            "Would you rather learn a new language together **or** a new instrument together?"
           ]
         }
       ]
@@ -129,7 +129,7 @@ const article: Article = {
             "Read the question and both options out loud (or tap the card).",
             "Each of you secretly picks the option you would rather have.",
             "Each of you guesses what the other picked. A right guess scores a point.",
-            "Reveal together. Matching picks are a sweet moment, different picks are a story to tell.",
+            "Reveal together. Matching picks are a sweet moment; different picks are a story to tell.",
             "Ask one \"why?\" before the next card."
           ]
         }
@@ -197,7 +197,7 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Open [Would You Rather for Couples](/games/would-you-rather-for-couples/) and choose a pack (or **Mix**) and 10 or 16 rounds.",
-            "Choose **Same phone** and pass it over, or **Together online** to create a table.",
+            "Choose **Same phone** and pass it over, or **Online**, then **Play a friend** and **Create table**.",
             "Online, send your partner the invite link. They join from their own phone or computer, no account needed.",
             "Each round, tap your pick, then guess your partner's. Both answers are revealed together.",
             "Check how in sync you were at the end, then start a new set."

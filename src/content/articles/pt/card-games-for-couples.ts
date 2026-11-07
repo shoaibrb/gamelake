@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "O melhor jogo de cartas para casais é o **Cribbage**: ele foi feito para dois jogadores, uma partida leva uns 15 minutos e a liderança troca de mãos o tempo todo. Para algo mais leve, experimente o **Jogo da Memória**; para blefe e provocação, o **Truco**. Todos são grátis para [jogar juntos online](/pt/jogos-para-casais/), no mesmo sofá ou a distância.",
+    "O melhor jogo de cartas para casais é o **Cribbage**: ele foi feito para dois jogadores, uma partida leva uns 15 minutos e a liderança troca de mãos o tempo todo. Para algo mais leve, experimente o **Jogo da Memória**; para blefe e provocação, o **Truco**. Todos são grátis para [jogar juntos online](/pt/jogos-para-casais/), no mesmo sofá ou à distância.",
   sections: [
     {
       heading: "Escolhas rápidas",
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "O truco é o jogo de cartas da Argentina, do Uruguai e do sul do Brasil, e tudo gira em torno de **pagar para ver o blefe do outro**. Cada mão tem só três cartas, mas dá para aumentar a aposta a qualquer momento pedindo \"truco\", e o outro jogador tem que aceitar, aumentar de novo ou correr. É rápido, barulhento e ótimo para uma provocação carinhosa.",
+          text: "O truco é paixão no Brasil, na Argentina e no Uruguai (aqui você joga a versão argentina, de 30 pontos), e tudo gira em torno de **pagar para ver o blefe do outro**. Cada mão tem só três cartas, mas dá para aumentar a aposta a qualquer momento pedindo \"truco\", e o outro jogador tem que aceitar, aumentar de novo ou correr. É rápido, barulhento e ótimo para uma provocação carinhosa.",
         },
         {
           type: "tip",
-          text: "Jogue primeiro algumas partidas até 15 pontos. Quando vocês dois souberem a hora de pedir truco, passem para o jogo completo até 30.",
+          text: "Joguem primeiro algumas partidas até 15 pontos. Quando vocês dois souberem a hora de pedir truco, passem para o jogo completo até 30.",
         },
       ],
     },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Se você quer um jogo que seja mais sobre vocês dois do que sobre ganhar, vire as cartas para baixo e **procurem pares em turnos**. Achou um par, joga de novo. Uma rodada leva uns cinco minutos, qualquer pessoa consegue jogar e dá para conversar enquanto vocês jogam.",
+          text: "Se vocês querem um jogo que seja mais sobre os dois do que sobre ganhar, virem as cartas para baixo e **procurem pares, um de cada vez**. Achou um par, joga de novo. Uma rodada leva uns cinco minutos, qualquer pessoa aprende na hora e dá para conversar enquanto jogam.",
         },
       ],
     },
@@ -77,7 +77,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Copas e Spades são jogos de vazas para quatro, mas funcionam para casais online: **sentem-se na mesma mesa e o computador joga nos lugares vazios**. No [Copas](/pt/jogos/jogo-de-copas/) você tenta não pegar copas nem a dama de espadas, a não ser que vá atrás de todas e atire na lua. No [Spades](/pt/jogos/spades/) você aposta quantas vazas vai ganhar, e espadas sempre vencem os outros naipes.",
+          text: "Copas e Spades são jogos de vazas para quatro, mas funcionam para casais online: **sentem-se na mesma mesa e o computador joga nos lugares vazios**. No [Copas](/pt/jogos/jogo-de-copas/) você tenta não pegar copas nem a dama de espadas, a não ser que tente pegar todas e atirar na lua. No [Spades](/pt/jogos/spades/) você aposta quantas vazas vai ganhar, e espadas sempre vencem os outros naipes.",
         },
         {
           type: "ul",
@@ -89,7 +89,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "5. Pinochle: para quando você quer profundidade",
+      heading: "5. Pinochle: para quando vocês querem profundidade",
       blocks: [
         {
           type: "p",
@@ -104,8 +104,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Abra o jogo e escolha **Online**.",
-            "Crie uma mesa e mande para seu par o link ou o código de 6 caracteres.",
-            "A pessoa abre no celular ou no computador e entra na hora. Nenhum dos dois precisa de conta.",
+            "Toque em Jogar com um amigo e mande para seu par o link ou o código da mesa, de 6 caracteres.",
+            "Seu par abre o link no celular ou no computador (ou toca em Entrar com um código) e entra na hora. Nenhum dos dois precisa de conta.",
           ],
         },
         {
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
     ["Quais jogos de cartas os casais podem jogar online de graça?", "No GameLake vocês podem jogar Cribbage, Truco, Jogo da Memória, Copas, Spades e Pinochle juntos online de graça, sem download e sem cadastro. Um de vocês cria uma mesa e manda o link."],
     ["Dá para jogar Copas com 2 jogadores?", "A versão padrão é para quatro. Online, duas pessoas podem se sentar na mesma mesa e o computador joga nos outros dois lugares, então a partida funciona do mesmo jeito."],
     ["Qual é um jogo de cartas fácil para casais?", "O Jogo da Memória é o mais fácil: vire duas cartas e, se forem iguais, fique com elas. Para um jogo de cartas de verdade que ainda se aprende rápido, experimente o Copas."],
-    ["Existem jogos de cartas para casais a distância?", "Sim. Todos esses jogos podem ser jogados online: crie uma mesa, mande o link para seu par e joguem de cidades ou países diferentes."],
+    ["Existem jogos de cartas para casais à distância?", "Sim. Todos esses jogos podem ser jogados online: crie uma mesa, mande o link para seu par e joguem de cidades ou países diferentes."],
   ],
   related: ["how-to-play-cribbage", "how-to-play-truco", "how-to-play-hearts", "how-to-play-pinochle"],
 };

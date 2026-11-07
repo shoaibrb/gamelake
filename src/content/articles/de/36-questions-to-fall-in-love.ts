@@ -4,21 +4,21 @@ const article: TranslatedArticle = {
   source: "36-questions-to-fall-in-love",
   slug: "36-fragen-zum-verlieben",
   game: "fallinlove",
-  title: "36 Fragen zum Verlieben: Die ganze Liste in Reihenfolge (gratis spielen)",
+  title: "36 Fragen zum Verlieben: Die ganze Liste der Reihe nach (gratis spielen)",
   seoTitle: "36 Fragen zum Verlieben: Die ganze Liste | GameLake",
   description:
     "Die 36 Fragen zum Verlieben der Reihe nach in drei Sets, mit Anleitung, Hintergrund zur Studie und einer kostenlosen Online-Version für euch beide.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "Die **36 Fragen zum Verlieben** sind 36 Gesprächsanregungen in drei Sets zu zwölf, jedes ein wenig persönlicher als das vorige. Lest sie abwechselnd laut vor und antwortet beide; das dauert etwa 45 Minuten bis eine Stunde. Unten stehen alle Fragen in Reihenfolge, und ihr könnt [alle 36 Karten kostenlos online spielen](/de/spiele/36-fragen-zum-verlieben/), auf einem Handy oder auf zwei, ganz ohne Konto.",
+    "Die **36 Fragen zum Verlieben** sind 36 Gesprächsanregungen in drei Sets zu zwölf, jedes ein wenig persönlicher als das vorige. Lest sie abwechselnd laut vor und antwortet beide; das dauert etwa 45 Minuten bis eine Stunde. Unten stehen alle Fragen der Reihe nach, und ihr könnt [alle 36 Karten kostenlos online spielen](/de/spiele/36-fragen-zum-verlieben/), auf einem Handy oder auf zwei, ganz ohne Konto.",
   sections: [
     {
-      "heading": "Die 36 Fragen in Reihenfolge",
+      "heading": "Die 36 Fragen der Reihe nach",
       "blocks": [
         {
           "type": "p",
-          "text": "Geht sie der Reihe nach durch: Die Sets sind so aufgebaut, dass sie leicht beginnen und immer näher führen. Die Fragen 8, 11, 22, 25, 28, 31 und 36 enthalten eine kleine Aufgabe für euch beide, macht sie gemeinsam, bevor ihr weitermacht. Jede Frage lässt sich so tief beantworten, wie es sich richtig anfühlt, und eine zu überspringen ist immer in Ordnung."
+          "text": "Geht sie der Reihe nach durch: Die Sets sind so aufgebaut, dass sie leicht beginnen und immer näher führen. Die Fragen 8, 11, 22, 25, 28, 31 und 36 enthalten eine kleine Aufgabe für euch beide. Erledigt sie gemeinsam, bevor ihr weitermacht. Jede Frage lässt sich so tief beantworten, wie es sich richtig anfühlt, und eine zu überspringen ist immer in Ordnung."
         },
         {
           "type": "h3",
@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Neugierige Fragen, die leicht zu beantworten sind. Seht sie als Ankommen."
+          "text": "Neugierige Fragen, die leicht zu beantworten sind. Zum Ankommen und Warmwerden."
         },
         {
           "type": "ol",
@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
             "Findet drei Dinge, die ihr offenbar gemeinsam habt.",
             "Wofür bist du in deinem Leben am dankbarsten?",
             "Wenn du eine Sache an deiner Erziehung ändern könntest, welche wäre das?",
-            "Nimm dir vier Minuten und erzähl deinem Partner deine Lebensgeschichte, so ausführlich du kannst. Die schönen Stellen nicht überspringen.",
+            "Nimm dir vier Minuten und erzähl deinem Gegenüber deine Lebensgeschichte, so ausführlich du kannst.",
             "Wenn du morgen mit einer neuen Eigenschaft oder Fähigkeit aufwachen würdest, welche wäre es?"
           ]
         },
@@ -81,18 +81,18 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Sagt beide drei wahre Sätze, die mit \"Wir\" beginnen, etwa \"Wir beide fühlen...\" oder \"Wir haben Glück, dass...\".",
-            "Ergänze den Satz: \"Ich wünschte, ich hätte jemanden, mit dem ich ... teilen kann.\"",
+            "Sagt beide je drei wahre Sätze, die mit „Wir“ beginnen, etwa „Wir fühlen uns beide …“ oder „Wir haben Glück, dass …“.",
+            "Ergänze den Satz: „Ich wünschte, ich hätte jemanden, mit dem ich … teilen kann.“",
             "Wenn wir enge Freunde würden, was sollte ich unbedingt über dich wissen?",
             "Sagt euch abwechselnd, was ihr aneinander mögt, so ehrlich, wie ihr es jemandem sagen würdet, den ihr gerade erst kennengelernt habt.",
-            "Erzähl deinem Partner von einem peinlichen Moment in deinem Leben. Lachen ist erlaubt.",
+            "Erzähl deinem Gegenüber von einem peinlichen Moment in deinem Leben. Lachen ist erlaubt.",
             "Wann hast du zuletzt vor jemandem geweint? Und wann allein?",
-            "Sag deinem Gegenüber etwas, das du jetzt schon an ihm oder ihr magst.",
+            "Sag deinem Gegenüber, was du jetzt schon an ihm magst.",
             "Gibt es etwas, das zu ernst ist, um darüber Witze zu machen? Was?",
             "Was würdest du bereuen, jemandem nie gesagt zu haben?",
             "Dein Haus brennt. Alle, die du liebst, sind in Sicherheit, und du hast Zeit, eine einzige Sache zu retten. Welche, und warum?",
             "Wen in deiner Familie würdest du am schwersten verlieren, und was soll diese Person über deine Gefühle wissen?",
-            "Erzähl von einem persönlichen Problem und frag dein Gegenüber, wie es damit umgehen würde. Frag dann, wie du dich dabei wohl fühlst."
+            "Erzähl von einem persönlichen Problem und frag dein Gegenüber, wie es damit umgehen würde. Lass dir dann sagen, wie du beim Erzählen gewirkt hast."
           ]
         }
       ]
@@ -120,15 +120,15 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Hör mehr zu, als du deine Antwort planst. Die Fragen wirken, weil ihr einander die volle Aufmerksamkeit schenkt.",
-            "Stell eine Nachfrage zu einer Antwort, die dir gefallen hat (\"Wie war das?\"). Dort entstehen die schönsten Momente.",
-            "Überspring oder kürz alles, was zu viel ist. Niemand zählt Punkte.",
+            "Hak bei einer Antwort nach, die dich berührt hat („Wie war das für dich?“). Dort entstehen die schönsten Momente.",
+            "Überspringt oder kürzt alles, was zu viel ist. Hier zählt niemand Punkte.",
             "Stellt die Handys auf lautlos, oder nehmt nur eins für die Karten und schaltet Benachrichtigungen aus.",
             "Sie passen für neue Paare, langjährige Paare, erste Dates und enge Freunde."
           ]
         },
         {
           "type": "tip",
-          "text": "Ihr müsst nicht gleich tief gehen. Der eine antwortet in einem Satz, die andere mit einer Geschichte; beides ist willkommen."
+          "text": "Ihr müsst nicht gleich tief gehen. Eine Person antwortet mit einem Satz, die andere mit einer ganzen Geschichte. Beides ist willkommen."
         }
       ]
     },
@@ -137,11 +137,11 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Die Liste stammt aus einer psychologischen Studie über Nähe von 1997, die Arthur Aron und Kollegen leiteten. Paare einander fremder Menschen beantworteten etwa 45 Minuten lang abwechselnd Fragen, die nach und nach persönlicher wurden, und die Forschenden verglichen danach, wie nah sie sich fühlten, mit Paaren, die nur Smalltalk geführt hatten. Die Paare mit den Fragen gaben an, sich näher zu fühlen."
+          "text": "Die Liste stammt aus einer psychologischen Studie über Nähe, die Arthur Aron und Kollegen 1997 veröffentlichten. Jeweils zwei Fremde stellten sich etwa 45 Minuten lang abwechselnd Fragen, die nach und nach persönlicher wurden. Danach verglichen die Forschenden, wie nah sie sich fühlten, mit Paaren, die nur Smalltalk geführt hatten. Wer die Fragen beantwortet hatte, fühlte sich dem Gegenüber näher."
         },
         {
           "type": "p",
-          "text": "Bekannt wurde die Liste 2015 durch einen Essay in der New York Times, der sie viral machte. Zwei Dinge sollte man im Hinterkopf behalten. Die Studie maß das Gefühl von Nähe, nicht Liebe, und es gibt keine Garantie, dass sich jemand nach 36 Fragen verliebt. Seht es als freundliche, strukturierte Möglichkeit, Gespräche zu führen, für die im Alltag selten Zeit bleibt."
+          "text": "Weltweit bekannt wurde die Liste 2015 durch einen viralen Essay in der New York Times. Behaltet dabei im Hinterkopf: Die Studie maß das Gefühl von Nähe, nicht Liebe, und niemand verliebt sich garantiert nach 36 Fragen. Seht es als freundliche, strukturierte Möglichkeit, Gespräche zu führen, für die im Alltag selten Zeit bleibt."
         }
       ]
     },
@@ -186,15 +186,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Öffnet [36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/) und wählt, wie ihr spielt: ein Handy, das ihr weiterreicht, oder gemeinsam online.",
-            "Online erstellt ihr einen Tisch und schickt deinem Gegenüber den Einladungslink. Er oder sie tritt mit dem eigenen Handy oder Computer bei, ohne Konto und ohne Download.",
-            "Tippt auf Start. Ihr seht beide die gleiche Karte zur gleichen Zeit, immer in der ursprünglichen Reihenfolge.",
-            "Lest abwechselnd vor, antwortet beide und geht zur nächsten Karte. Hops gibt ab und zu einen sanften Anstoß."
+            "Öffnet [36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/) und wählt, wie ihr spielt: „Ein Handy“, das ihr weiterreicht, oder „Online“ von zwei Geräten aus.",
+            "Online erstellt einer von euch einen Tisch und schickt den Einladungslink. Die andere Person tritt mit dem eigenen Handy oder Computer bei, ohne Konto und ohne Download.",
+            "Tippt auf „Start“. Ihr seht beide dieselbe Karte zur selben Zeit, immer in der ursprünglichen Reihenfolge.",
+            "Lest abwechselnd vor, antwortet beide und tippt auf „Nächste Karte“. Hops gibt euch ab und zu einen sanften Anstoß."
           ]
         },
         {
           "type": "p",
-          "text": "Es funktioniert auf demselben Sofa genauso wie über Zeitzonen hinweg und passt deshalb gut zu Fernbeziehungen. Mehr Ideen findet ihr in [wie gut kennst du deinen Partner](/de/ratgeber/wie-gut-kennst-du-deinen-partner/), in unserem Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/) und bei allen [Spielen für Paare](/de/spiele-fuer-paare/)."
+          "text": "Das klappt auf demselben Sofa genauso wie über Zeitzonen hinweg und passt deshalb gut zu Fernbeziehungen. Mehr Ideen findet ihr in [Wie gut kennst du deinen Partner?](/de/ratgeber/wie-gut-kennst-du-deinen-partner/), in unserem Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/) und bei allen [Spielen für Paare](/de/spiele-fuer-paare/)."
         }
       ]
     }
@@ -205,12 +205,12 @@ const article: TranslatedArticle = {
       "Es sind 36 Gesprächsfragen in drei Sets zu zwölf, jedes persönlicher als das vorige. Zwei Menschen lesen sie abwechselnd laut vor und beide antworten. Die Liste stammt aus einer Studie über Nähe von 1997 von Arthur Aron und Kollegen."
     ],
     [
-      "Wie macht man die 36 Fragen?",
-      "Geht der Reihe nach vor, lest jede Frage laut vor und antwortet beide, bevor ihr weitermacht. Erledigt die kleinen Aufgaben, wenn eine Frage eine verlangt. Plant 45 Minuten bis eine Stunde ein oder spielt ein Set pro Abend."
+      "Wie funktionieren die 36 Fragen?",
+      "Geht der Reihe nach vor, lest jede Frage laut vor und antwortet beide, bevor ihr weitermacht. Erledigt die kleinen Aufgaben, wenn eine Frage danach verlangt. Plant 45 Minuten bis eine Stunde ein oder spielt ein Set pro Abend."
     ],
     [
       "Verlieben wir uns durch die 36 Fragen?",
-      "Eine Garantie gibt es nicht. In der Studie fühlten sich die Paare, die die Fragen beantworteten, danach näher als die, die Smalltalk hielten, aber Nähe ist nicht dasselbe wie Liebe. Nutzt sie als freundlichen Weg, einander besser kennenzulernen."
+      "Eine Garantie gibt es nicht. In der Studie fühlten sich die Paare, die die Fragen beantworteten, danach näher als die, die nur Smalltalk führten. Aber Nähe ist nicht dasselbe wie Liebe. Nutzt sie als freundlichen Weg, einander besser kennenzulernen."
     ],
     [
       "Können wir sie online oder auf Distanz spielen?",
@@ -222,7 +222,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Kann ich sie beim ersten Date oder mit Freunden nutzen?",
-      "Ja, sie passen zu Freunden und neuen Dates genauso wie zu langjährigen Paaren. Geht in einem Tempo, das euch beiden gefällt, und hebt Set III für einen Moment auf, in dem ihr euch wohlfühlt."
+      "Ja, sie passen zu Freunden und neuen Dates genauso wie zu langjährigen Paaren. Geht in einem Tempo vor, das euch beiden passt, und hebt Set III für einen Moment auf, in dem ihr euch wohlfühlt."
     ]
   ],
   related: ["deep-questions-for-couples", "how-well-do-you-know-your-partner", "date-night-questions"],

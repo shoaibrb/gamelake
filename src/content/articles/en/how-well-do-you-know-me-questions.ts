@@ -87,7 +87,7 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "**My favourite thing about us is…** How we laugh / How we talk / How we relax together / How we back each other",
+            "**My favourite thing about us is…** How we laugh / How we talk / How we relax together / How we back each other up",
             "**My first impression of you was…** Funny / Calm / Confident / Mysterious",
             "**The first thing I noticed about you:** Your smile / Your eyes / Your voice / Your style",
             "**The way I feel loved most is…** Kind words / Time together / Thoughtful gifts / Hugs and touch",
@@ -109,7 +109,7 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "Each of you picks one answer about yourself and keeps it secret (a finger count on the fingers works: 1, 2, 3 or 4).",
+            "Each of you picks one answer about yourself and keeps it secret (holding up 1, 2, 3 or 4 fingers under the table works).",
             "Then each of you guesses the other's answer. Say the guess out loud before the reveal.",
             "Reveal together. One point for every right guess.",
             "Before you move on, ask one question about any surprise: \"What made you pick that one?\""
@@ -144,7 +144,7 @@ const article: Article = {
             ],
             [
               "**6**",
-              "A perfect round! Now try a harder pack, or swap to guessing each other's dreams."
+              "A perfect round! Now try another pack, like Dreams or About us."
             ]
           ],
           caption: "A score is a conversation starter, not a verdict. Nobody knows everything about another person, and that is part of the fun."
@@ -161,7 +161,7 @@ const article: Article = {
             "Add a \"why?\" after the reveal. The reason is often the best part.",
             "Take turns choosing who reads and who answers first, so nobody feels quizzed.",
             "Keep a note of the surprises and use them for gifts, dates and little jokes.",
-            "Skip any question you would rather not answer. It is a game, there is no pressure."
+            "Skip any question you would rather not answer. It is a game, not a test."
           ]
         },
         {
@@ -213,14 +213,14 @@ const article: Article = {
           items: [
             "Open [How Well Do You Know Me?](/games/how-well-do-you-know-me-questions/) in your browser. There is no download and no account.",
             "Choose a pack (or **Mix** for all four) and 8 or 12 rounds, then press **Start**.",
-            "On the same sofa, choose **Same phone** and pass it over. Far apart, choose **Together online** and send your partner the invite link.",
+            "On the same sofa, choose **Same phone** and pass it over. Far apart, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the invite link.",
             "Each of you picks your own answer, then guesses. The answers are revealed at the same time.",
             "At the end you see how well you know each other and one thing worth talking about."
           ]
         },
         {
           type: "p",
-          text: "For more couple games, see [games for couples](/couples-games/), our guide to [card games for couples](/guides/card-games-for-couples/), and the Daily 5 in [This or That](/games/this-or-that/)."
+          text: "For more games to play together, see [games for couples](/couples-games/), our guide to [card games for couples](/guides/card-games-for-couples/), and the Daily 5 in [This or That](/games/this-or-that/)."
         }
       ]
     },
@@ -240,7 +240,7 @@ const article: Article = {
       "Good ones are specific and easy to answer: \"My favourite season is…\", \"When I'm stressed I usually…\", \"My dream holiday is…\". Offering four answers makes guessing fun and keeps it light."
     ],
     [
-      "How do you play how well do you know me with a partner?",
+      "How do you play \"How well do you know me\" with a partner?",
       "Ask a question with four answers. Each of you secretly picks the one that fits you best, then guesses the other's pick. After the reveal, every right guess scores a point."
     ],
     [
@@ -249,7 +249,7 @@ const article: Article = {
     ],
     [
       "Can we play online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone and the answers are revealed at the same time."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each use your own phone and the answers are revealed at the same time."
     ],
     [
       "Is it free?",

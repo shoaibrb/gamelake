@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "44 perguntas de verdade ou desafio para casais: verdades, desafios leves, ideias bobas e regras seguras. Jogue grátis online com seu par, até à distância.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **perguntas de verdade ou desafio para casais** são fofas, divertidas e fáceis de aceitar: perguntas sinceras sobre as lembranças de vocês e pequenos desafios para fazer no sofá. Aqui estão 44 ideias do baralho real, e você pode [jogar grátis online](/pt/jogos/verdade-ou-desafio-para-casais/) em um só celular ou à distância. Qualquer carta pode ser pulada e nada é arriscado.",
+  "answer": "As melhores **perguntas de verdade ou desafio para casais** são fofas, divertidas e fáceis de aceitar: perguntas sinceras sobre as lembranças de vocês e pequenos desafios para fazer no sofá. Aqui estão 44 ideias tiradas do baralho do jogo, e você pode [jogar grátis online](/pt/jogos/verdade-ou-desafio-para-casais/) em um só celular ou à distância. Qualquer carta pode ser pulada e nada é arriscado.",
   "sections": [
     {
       "heading": "Perguntas de verdade ou desafio para casais",
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             "Qual lembrança nossa sempre faz você sorrir?",
             "Se tivéssemos um sábado livre, sem planos, como você o passaria comigo?",
             "Qual foi a coisa mais engraçada que você já me viu fazer?",
-            "Que detalhe pequeno faz você se sentir amado ou amada?",
+            "Que detalhe pequeno te faz sentir amor?",
             "O que você quer experimentar este ano e ainda não contou a ninguém?",
             "Qual é a sua foto favorita de nós dois, e por quê?",
             "O que você queria ser quando era criança?",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
             "Qual momento fez você perceber que gostava mesmo de mim?",
             "Se pudesse reviver um dia comigo, qual escolheria?",
             "Que tradição você gostaria que começássemos?",
-            "O que você gostaria que dissesse uma história de amor bem curta sobre nós?"
+            "Se alguém escrevesse uma história de amor bem curta sobre nós, o que você gostaria que ela dissesse?"
           ]
         },
         {
@@ -50,9 +50,9 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Diga ao seu par três coisas que você ama nele, em 20 segundos.",
+            "Diga três coisas que você ama no seu par, em 20 segundos.",
             "Dancem juntos uma música imaginária por 20 segundos.",
-            "Faça sua melhor imitação do seu par. Ele dá uma nota de zero a dez.",
+            "Faça sua melhor imitação do seu par, que dá uma nota de zero a dez.",
             "Escreva um poema de duas linhas sobre o seu par e leia em voz alta.",
             "Deem as mãos e olhem nos olhos um do outro por 30 segundos sem rir.",
             "Faça ao seu par um elogio que você nunca disse em voz alta.",
@@ -62,8 +62,8 @@ const article: TranslatedArticle = {
             "Diga \"eu te amo\" com a voz mais boba que conseguir fazer.",
             "Deixe seu par escolher uma música e dance como se ninguém estivesse olhando.",
             "Tirem uma selfie juntos fazendo as caretas mais engraçadas possíveis.",
-            "Dedique um minuto a contar devagar ao seu par o que você agradece no dia de hoje.",
-            "Conte uma piada ao seu par. Se ele rir, vocês dois ganham um abraço.",
+            "Passe um minuto contando ao seu par, sem pressa, o que você tem a agradecer no dia de hoje.",
+            "Conte uma piada ao seu par. Se arrancar uma risada, vocês dois ganham um abraço.",
             "Sussurre no ouvido do seu par um segredo ou desejo fofo sobre vocês.",
             "Cite três coisas que você quer fazer com seu par este mês."
           ]
@@ -78,12 +78,12 @@ const article: TranslatedArticle = {
             "Se fôssemos uma dupla de desenho animado, como se chamaria nosso programa?",
             "Invente um feriado novo só para nós dois. O que fazemos?",
             "Que superpoder deixaria nosso dia a dia mais engraçado?",
-            "Dê ao seu par um nome falso de super-herói e descreva o poder dele.",
-            "Finja que somos um casal famoso num programa de entrevistas. Apresente-nos.",
-            "Qual seria a música tema do nosso casal? Cantarole alguns compassos.",
+            "Invente um nome de super-herói para o seu par e descreva o superpoder.",
+            "Finja que somos um casal famoso num programa de entrevistas e apresente a gente.",
+            "Qual seria a música-tema do nosso casal? Cantarole um pedacinho.",
             "Cite uma comida que descreva perfeitamente nosso relacionamento.",
             "Faça um discurso dramático de um minuto sobre o seu lanche favorito.",
-            "A qual casal famoso do cinema mais nos parecemos, e a qual não?",
+            "Com qual casal famoso do cinema a gente mais se parece, e com qual não tem nada a ver?",
             "Criem uma palavra-código secreta de casal e decidam o que ela significa.",
             "Como chamaríamos nosso bichinho imaginário, e o que ele faria o dia todo?",
             "Mude o nome do seu par no celular para algo bobo. Deixe por um dia."
@@ -164,9 +164,9 @@ const article: TranslatedArticle = {
           "items": [
             "Abra o [Verdade ou desafio para casais](/pt/jogos/verdade-ou-desafio-para-casais/). Não precisa baixar nada nem criar conta.",
             "Escolha um pacote (Verdade, Desafio, Bobeira ou Mistura) e 12 ou 20 cartas.",
-            "Em um só celular, toque em Começar e passem de mão em mão. Para jogar à distância, escolha **Online**, crie uma mesa e envie o link para seu par.",
-            "Leiam cada carta em voz alta, respondam ou façam juntos, e pulem qualquer uma com Próxima.",
-            "Ao terminar, toque em **Continuar descobrindo** para um novo conjunto."
+            "Em um só celular, toque em Começar e passem de mão em mão. Para jogar à distância, escolha **Online**, toque em Jogar com um amigo e envie o link para seu par.",
+            "Leiam cada carta em voz alta, respondam ou façam juntos, e pulem qualquer uma com Próxima carta.",
+            "Ao terminar, toque em **Cartas novas** para um novo conjunto."
           ]
         },
         {
@@ -191,7 +191,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar verdade ou desafio online ou à distância?",
-      "Dá. Escolha Online, crie uma mesa e envie o link para seu par. Vocês veem a mesma carta ao mesmo tempo e podem fazer os desafios numa chamada de vídeo."
+      "Dá. Escolha Online, toque em Jogar com um amigo e envie o link para seu par. Vocês veem a mesma carta ao mesmo tempo e podem fazer os desafios numa chamada de vídeo."
     ],
     [
       "É grátis?",

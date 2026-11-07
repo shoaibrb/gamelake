@@ -6,17 +6,17 @@ const article: TranslatedArticle = {
   "game": "memories",
   "title": "Preguntas de aniversario para parejas: más de 50 sobre recuerdos y futuro",
   "seoTitle": "Preguntas de aniversario para parejas: 50+ | GameLake",
-  "description": "Más de 50 preguntas de aniversario para parejas: cómo se conocieron, momentos favoritos y lo que viene, con un plan de velada. Juega gratis online.",
+  "description": "Más de 50 preguntas de aniversario para parejas: cómo se conocieron, momentos favoritos y lo que viene, con un plan de velada. Juega gratis en línea.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Las mejores **preguntas de aniversario para parejas** miran atrás antes de mirar adelante: cómo se conocieron, los momentos que repetirían, lo que han vivido juntos y lo que quieren después. Aquí tienes 51 en cuatro packs, un plan sencillo para la velada y una carta para sus yo del futuro. Para hacerlas en forma de juego, [juega gratis online a Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/).",
+  "answer": "Las mejores **preguntas de aniversario para parejas** miran atrás antes de mirar adelante: cómo se conocieron, los momentos que repetirían, lo que han vivido juntos y lo que quieren después. Aquí tienes 51 en cuatro packs, un plan sencillo para la velada y una idea de carta para el futuro. Si prefieren hacerlas como juego, [jueguen gratis en línea a Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/).",
   "sections": [
     {
       "heading": "51 preguntas de aniversario de pareja, pack por pack",
       "blocks": [
         {
           "type": "p",
-          "text": "Léanlas en voz alta durante la cena, en un paseo o en una videollamada. Sirven para un primer aniversario y para el vigésimo, y funcionan igual de bien como preguntas de San Valentín para parejas o para cualquier noche en que quieras hacer preguntas sobre nuestra relación. Todas son cartas reales del juego."
+          "text": "Léanlas en voz alta durante la cena, en un paseo o en una videollamada. Sirven para un primer aniversario y para el vigésimo, y funcionan igual de bien como preguntas de San Valentín para parejas o en cualquier noche en que quieran hacerse preguntas sobre su relación. Todas son cartas reales del juego."
         },
         {
           "type": "h3",
@@ -30,13 +30,13 @@ const article: TranslatedArticle = {
             "¿Cuál fue tu primera impresión de mí y cuánto se parecía a la realidad?",
             "¿Qué recuerdas de nuestra primera cita: adónde fuimos, qué comimos, de qué hablamos?",
             "¿De qué fue lo primero que nos reímos juntos? ¿Lo recuerdas?",
-            "¿Qué canción, lugar u olor te lleva directo a cuando éramos nuevos?",
+            "¿Qué canción, lugar u olor te lleva directo a cuando lo nuestro acababa de empezar?",
             "¿Qué les contaste de mí a tus amigos o a tu familia al principio?",
             "¿Dónde estábamos cuando pensaste por primera vez: me gusta mucho esta persona?",
             "¿Cuándo te diste cuenta de que esto podía convertirse en algo de verdad?",
             "¿Cuál fue el momento en que supiste que te estabas enamorando de mí?",
-            "¿Recuerdas la primera vez que uno de los dos dijo \"te quiero\"? ¿Cómo se sintió?",
-            "¿Sentiste el \"te quiero\" antes de decirlo en voz alta? ¿Cuándo apareció?",
+            "¿Recuerdas la primera vez que uno de los dos dijo «te quiero»? ¿Cómo se sintió?",
+            "¿Sentiste el «te quiero» antes de decirlo en voz alta? ¿Cuándo apareció?",
             "¿Qué momento del principio volverías a vivir con los ojos cerrados?"
           ]
         },
@@ -51,8 +51,8 @@ const article: TranslatedArticle = {
             "¿Cuál fue la mejor comida que hemos compartido? ¿Dónde estábamos y quién la preparó?",
             "¿Cuál ha sido el día más divertido que hemos pasado juntos?",
             "¿Cuál es tu foto favorita de nosotros y qué historia tiene detrás?",
-            "¿Cuál es un chiste privado nuestro, de esos que nadie más entiende, y cómo empezó?",
-            "¿Qué lugar sientes ya como \"nuestro\" y qué lo hace especial para nosotros?",
+            "¿Cuál es uno de nuestros chistes privados, de esos que nadie más entiende, y cómo empezó?",
+            "¿Qué lugar sientes ya como «nuestro» y qué lo hace especial para nosotros?",
             "¿Qué día cualquiera contigo repetirías encantado o encantada?",
             "¿Cuál ha sido la mejor sorpresa que nos hemos dado desde que estamos juntos?",
             "Describe una tarde o noche perfecta que pasamos y que casi no costó nada.",
@@ -80,7 +80,7 @@ const article: TranslatedArticle = {
             "¿Cómo nos hemos cambiado el uno al otro, para bien?",
             "¿Qué es lo más grande que nuestra historia te ha enseñado sobre el amor?",
             "¿Qué te gustaría agradecerme, de cualquier momento desde que estamos juntos?",
-            "Si pudieras decirle algo a los nosotros de los primeros tiempos, ¿qué sería?"
+            "Si pudieras decirle algo a la pareja que éramos al principio, ¿qué sería?"
           ]
         },
         {
@@ -96,11 +96,11 @@ const article: TranslatedArticle = {
             "¿Qué nueva tradición te gustaría que empezáramos solo nosotros dos?",
             "Describe un fin de semana perfecto para nosotros dentro de un año.",
             "¿Qué sueño para el año que viene te gustaría que persiguiéramos juntos?",
-            "Di tres cosas para una lista de deseos de dos que deberíamos empezar a tachar.",
+            "Di tres cosas de nuestra lista de deseos que deberíamos empezar a tachar.",
             "¿Qué esperas que nunca cambie en nosotros, pase lo que pase?",
             "¿Cómo sería un día perfecto para los dos dentro de cinco años?",
             "¿De qué esperas que sigamos riéndonos dentro de diez años?",
-            "¿Qué quieres que los nosotros del futuro sepan de cómo nos sentimos ahora?",
+            "¿Qué te gustaría que supiéramos dentro de unos años sobre cómo nos sentimos ahora?",
             "¿Qué te gustaría que celebráramos la próxima vez que festejemos un aniversario o una fecha especial?",
             "Si nos escribiéramos una carta para abrirla dentro de diez años, ¿cuál sería la primera línea?"
           ]
@@ -139,7 +139,7 @@ const article: TranslatedArticle = {
             ],
             [
               "Siguientes 20 minutos",
-              "Digan gracias en voz alta. Salten cualquier carta que hoy no encaje.",
+              "Agradézcanse cosas en voz alta. Salten cualquier carta que hoy no encaje.",
               "Creciendo juntos"
             ],
             [
@@ -153,24 +153,24 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Escriban una carta a sus yo del futuro",
+      "heading": "Escríbanse una carta para el futuro",
       "blocks": [
         {
           "type": "p",
-          "text": "Un hábito que vale la pena: escribir juntos una carta corta para abrirla dentro de un año o de diez. Lleva unos diez minutos y mejora cada vez que se relee."
+          "text": "Un hábito que vale la pena: escribir juntos una carta corta para abrirla dentro de un año o de diez. Lleva unos diez minutos y gana valor cada vez que se relee."
         },
         {
           "type": "ol",
           "items": [
             "Elijan el día en que la abrirán, por ejemplo su próximo aniversario.",
-            "Cada uno escribe unas líneas sobre cómo se siente todo ahora: qué te gusta de este año y de qué estás orgulloso.",
+            "Cada uno escribe unas líneas sobre cómo se siente ahora: lo que más le gusta de este año y lo que le enorgullece.",
             "Añadan tres deseos para lo que viene y una cosa pequeña que harán juntos el día de abrirla.",
             "Séllenla, o guárdenla en una nota con un recordatorio, y apunten la fecha en los dos calendarios."
           ]
         },
         {
           "type": "tip",
-          "text": "¿No saben cómo empezar? Partan de esta carta: «Si nos escribiéramos una carta para abrirla dentro de diez años, ¿cuál sería la primera línea?»"
+          "text": "¿No saben cómo empezar? Usen esta pregunta como punto de partida: «Si nos escribiéramos una carta para abrirla dentro de diez años, ¿cuál sería la primera línea?»"
         }
       ]
     },
@@ -182,23 +182,23 @@ const article: TranslatedArticle = {
           "items": [
             "Empieza tú. «¿Qué recuerdas?» es más fácil de contestar cuando ya has contado tu versión.",
             "No hay respuestas correctas. Si recuerdan el día de forma distinta, disfruten la diferencia.",
-            "Traigan apoyos: fotos antiguas, entradas, mensajes. Devuelven detalles que los dos habían olvidado.",
+            "Tengan a mano recuerdos: fotos antiguas, entradas, mensajes. Despiertan detalles que los dos habían olvidado.",
             "Salten las cartas que no encajen esta noche. Lo importante es conectar, no terminar la lista.",
-            "Quédense en la pregunta de la que no pueden dejar de hablar."
+            "Si una pregunta da para mucho, quédense en ella. No hay prisa."
           ]
         }
       ]
     },
     {
-      "heading": "Juega gratis online",
+      "heading": "Jueguen gratis en línea",
       "blocks": [
         {
           "type": "ol",
           "items": [
-            "Abran [Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/) y elijan un pack (o Mezcla) y 10 o 20 cartas.",
-            "En un solo móvil, pulsen Empezar y túrnense para leer. Para celebrar a distancia, elijan **Juntos online**, creen una mesa y envíen el enlace a su pareja.",
-            "Tu pareja abre el enlace en su móvil u ordenador. No hay nada que descargar ni cuenta, y los dos ven la misma carta a la vez.",
-            "Lean cada carta en voz alta, cuenten su parte de la historia y pulsen Siguiente.",
+            "Abran [Nuestra historia: recuerdos](/es/juegos/preguntas-de-aniversario-de-pareja/) y elijan un pack (o **Mezcla**) y 10 o 20 cartas.",
+            "Con **Mismo móvil**, toquen **Empezar** y túrnense para leer. Para celebrar a distancia, elijan **En línea**, creen una mesa y compartan el enlace.",
+            "Quien recibe el enlace lo abre en su móvil u ordenador. No hay que descargar nada ni crear cuenta, y los dos ven la misma carta a la vez.",
+            "Lean cada carta en voz alta, cuenten su parte de la historia y toquen **Siguiente carta**.",
             "Terminen con Mirando adelante y escriban su carta."
           ]
         },
@@ -211,11 +211,11 @@ const article: TranslatedArticle = {
   ],
   "faq": [
     [
-      "¿Qué buenas preguntas de aniversario hay para parejas?",
+      "¿Cuáles son buenas preguntas de aniversario para parejas?",
       "Las buenas mezclan recuerdo y esperanza: «¿Qué recuerdas de la primera vez que nos vimos?», «¿Qué foto de nosotros es tu favorita?» o «¿De qué esperas que sigamos riéndonos dentro de diez años?». Los cuatro packs de Nuestra historia: recuerdos tienen 80."
     ],
     [
-      "¿Qué buenas preguntas sobre nuestra relación puedo hacer?",
+      "¿Qué preguntas sobre nuestra relación podemos hacernos?",
       "Empiecen por la historia (cómo empezó y los momentos favoritos) y sigan con lo que han aprendido y lo que quieren después. Las preguntas abiertas con «qué» o «cuándo» invitan a contar historias, no a responder sí o no."
     ],
     [
@@ -224,11 +224,11 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se juega a las preguntas de aniversario?",
-      "Túrnense para leer una carta en voz alta, cuenten su parte de la historia y cambien. En GameLake eligen un pack y 10 o 20 cartas, y cada carta aparece de una en una."
+      "Túrnense para leer una carta en voz alta, cuenten su parte de la historia y pasen el turno. En GameLake eligen un pack y 10 o 20 cartas, y las cartas aparecen de una en una."
     ],
     [
-      "¿Podemos jugar online o a distancia?",
-      "Sí. Elijan Juntos online, creen una mesa y envíen el enlace a su pareja. Cada uno usa su móvil y ven la misma carta a la vez."
+      "¿Podemos jugar en línea o a distancia?",
+      "Sí. Elijan **En línea**, creen una mesa y compartan el enlace. Cada uno usa su propio móvil y los dos ven la misma carta a la vez."
     ],
     [
       "¿Es gratis?",

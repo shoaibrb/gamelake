@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "48 perguntas para o encontro por clima (divertidas, em casa, pra sair, românticas), um plano de 45 minutos e um jeito grátis de jogar online com seu par.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **perguntas para o encontro** são abertas, um pouco divertidas e pedem uma história em vez de um sim ou não. Comecem leve, fiquem curiosos e aconchegados no meio e terminem com algo doce. Aqui estão 48 delas por clima, mais um plano de 45 minutos, e vocês podem [jogar todas grátis online](/pt/jogos/perguntas-para-encontro-a-dois/) como jogo de cartas com seu par.",
+  "answer": "As melhores **perguntas para o encontro** são abertas, um pouco divertidas e pedem uma história em vez de um sim ou não. Comecem leve, deixem a conversa ficar curiosa e aconchegante no meio e terminem com algo doce. Aqui estão 48 delas por clima, mais um plano de 45 minutos, e vocês podem [jogar todas grátis online](/pt/jogos/perguntas-para-encontro-a-dois/) como jogo de cartas com seu par.",
   "sections": [
     {
       "heading": "48 perguntas para o encontro, por clima",
       "blocks": [
         {
           "type": "p",
-          "text": "Cada pergunta abaixo é uma carta de verdade de [Perguntas para o encontro](/pt/jogos/perguntas-para-encontro-a-dois/). Essas ideias de conversa para casais servem como perguntas para fazer num encontro em qualquer lugar: na mesa de um restaurante, no sofá ou numa chamada de vídeo. Escolham o clima da noite, leiam uma em voz alta e respondam um de cada vez."
+          "text": "Cada pergunta abaixo é uma carta do jogo [Perguntas para o encontro](/pt/jogos/perguntas-para-encontro-a-dois/). São ideias de conversa para casais que funcionam em qualquer lugar: na mesa de um restaurante, no sofá ou numa chamada de vídeo. Escolham o clima da noite, leiam uma em voz alta e respondam um de cada vez."
         },
         {
           "type": "h3",
@@ -32,7 +32,7 @@ const article: TranslatedArticle = {
             "Qual coisa pequenininha te deixa feliz demais, sem explicação?",
             "Você preferiria ter um chef particular ou um motorista particular?",
             "Deem um apelido bobo um ao outro pelo resto da noite.",
-            "Com qual casal da ficção você acha que a gente seria melhor amigo?",
+            "De qual casal da ficção você acha que a gente ficaria amigo?",
             "Desafio de dois minutos: desenhem um ao outro de memória e comparem.",
             "Você preferiria reviver o nosso melhor dia ou viver uma aventura totalmente nova?",
             "O que eu faço que você acha engraçadíssimo em segredo?",
@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
             "Chá, café, chocolate quente ou outra coisa: qual é a sua bebida aconchegante?",
             "Dia de chuva e plano nenhum. Como a gente passa juntos?",
             "Descreva sua noite ideal em casa, do primeiro minuto até dormir.",
-            "Atividade de dois minutos: cada um anota três coisas aconchegantes de casa e troquem as listas.",
+            "Atividade de dois minutos: cada um anota três coisas aconchegantes de casa e depois vocês trocam as listas.",
             "Como você gosta de acordar: com despertador, devagar e agarradinho, ou com café da manhã pronto?",
             "Se a gente fizesse um jantarzinho para quatro, quem seria convidado e o que teria no cardápio?",
             "Façam uma massagem de dois minutos nos ombros ou nas mãos e digam o que foi melhor.",
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
             "Planejem nosso próximo encontro em 60 segundos. Onde, quando e quem escolhe a música?",
             "Você prefere uma longa caminhada ao pôr do sol ou um jantar tarde sob luzinhas?",
             "Diga uma comida de outro país que você adoraria experimentar comigo.",
-            "Que pequena aventura a gente poderia viver neste fim de semana gastando menos de dez dólares?",
+            "Que pequena aventura a gente poderia viver neste fim de semana gastando quase nada?",
             "Se a gente tivesse um sábado livre e o tanque cheio, para que lado dirigiria?",
             "Desafio de dois minutos: cada um escreve três ideias de encontro, trocam as listas e escolhem uma.",
             "Qual é o seu piquenique dos sonhos: onde, o que tem na cesta e quem não está convidado?",
@@ -92,10 +92,10 @@ const article: TranslatedArticle = {
             "Quando você percebeu que gostava mesmo de mim, e o que entregou isso?",
             "Qual é a sua lembrança favorita de nós dois até agora?",
             "Façam um elogio de verdade um ao outro, algo que ainda não disseram.",
-            "Qual coisinha que eu faço faz você se sentir amado(a) e cuidado(a)?",
+            "Que coisinha que eu faço te faz sentir amor e carinho?",
             "Fiquem de mãos dadas por um minuto sem falar e depois digam o que perceberam.",
             "Complete a frase: eu me sinto mais perto de você quando...",
-            "Qual foi o momento em que você se sentiu seguro(a) comigo pela primeira vez?",
+            "Em que momento você se sentiu em segurança comigo pela primeira vez?",
             "Três palavras para descrever como eu faço você se sentir. Vai.",
             "Escreva um bilhetinho de amor de uma linha num guardanapo ou no celular e entregue ao seu par.",
             "Se você pudesse guardar num frasco um momento da nossa história para sempre, qual seria?",
@@ -145,7 +145,7 @@ const article: TranslatedArticle = {
               "2 ou 3 de Palavras doces"
             ]
           ],
-          "caption": "Pule qualquer carta que você não estiver com vontade de responder. Outra está a um toque."
+          "caption": "Pulem qualquer carta que não estiverem com vontade de responder. A próxima está a um toque."
         }
       ]
     },
@@ -155,10 +155,10 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Faça uma pergunta a mais antes de passar adiante: por quê?, quando?, como foi essa sensação?",
+            "Façam mais uma pergunta antes de passar adiante: por quê?, quando?, como foi essa sensação?",
             "Revezem quem começa, assim ninguém fica sempre no papel de entrevistador.",
-            "Responda com uma história, não com um rótulo. \"O piquenique na chuva\" diz mais que \"foi legal\".",
-            "Comecem leve se são novos juntos ou estão um pouco nervosos, e deixem as cartas românticas para depois.",
+            "Respondam com uma história, não com um rótulo. \"O piquenique na chuva\" diz mais que \"foi legal\".",
+            "Comecem leve se estão juntos há pouco tempo ou se estão um pouco nervosos, e deixem as cartas românticas para depois.",
             "Transformem a carta favorita num plano antes de a noite acabar."
           ]
         },
@@ -175,10 +175,10 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abram [Perguntas para o encontro](/pt/jogos/perguntas-para-encontro-a-dois/) no celular ou no computador. Não precisa baixar nada nem criar conta.",
-            "Escolham como jogar: **No mesmo celular** (vão passando) ou **Juntos online** se estiverem longe.",
-            "Para jogar online, criem uma mesa e mandem o link de convite para seu par. Ele entra pelo próprio aparelho.",
+            "Escolham como jogar: **Mesmo celular** (vão passando o aparelho) ou **Online**, se estiverem longe.",
+            "Para jogar online, toquem em Jogar com um amigo e mandem o link de convite para seu par, que entra pelo próprio aparelho.",
             "Escolham um pacote (Divertidas, Noite em casa, Pra sair, Palavras doces) ou Mistura, e 10 ou 20 cartas.",
-            "Leiam cada carta em voz alta, respondam com as próprias palavras e toquem na próxima quando terminarem de conversar."
+            "Leiam cada carta em voz alta, respondam com as próprias palavras e toquem em Próxima carta quando terminarem de conversar."
           ]
         },
         {
@@ -203,10 +203,10 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar online ou à distância?",
-      "Dá. Escolham Juntos online, criem uma mesa e mandem o link para seu par. Cada um usa o seu celular, então funciona até numa chamada de vídeo."
+      "Dá. Escolham Online, toquem em Jogar com um amigo e mandem o link para seu par. Cada um usa o seu celular, então funciona até numa chamada de vídeo."
     ],
     [
-      "Perguntas para o encontro é grátis?",
+      "O jogo Perguntas para o encontro é grátis?",
       "Sim, é grátis no navegador, sem conta e sem download."
     ],
     [

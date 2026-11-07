@@ -6,7 +6,7 @@ const article: Article = {
   title: "This or That Questions for Couples: How to Play (and What They Reveal)",
   seoTitle: "This or That Questions for Couples: Play Online | GameLake",
   description:
-    "How to use This or That questions on date night: three ways to play, what the answers can tell you, and how to play free online with your partner, even long distance.",
+    "This or That questions for couples: three ways to play, what your answers can reveal, and how to play free online with your partner, even long distance.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
@@ -23,7 +23,7 @@ const article: Article = {
             ["**Guess my pick**", "Pick, then guess your partner's pick. Score a point for each right guess.", "Couples who like a little game"],
             ["**Why ladder**", "After each answer, ask \"why?\" once, then \"what is a memory of that?\".", "Date night, long calls"],
           ],
-          caption: "[GameLake's This or That](/games/this-or-that/) is built around \"guess my pick\", with room for a why after every reveal.",
+          caption: "[GameLake's This or That](/games/this-or-that/) is built around \"guess my pick\", with room for a \"why?\" after every reveal.",
         },
         {
           type: "diagram",
@@ -65,7 +65,7 @@ const article: Article = {
           items: [
             "Open [This or That](/games/this-or-that/) and choose **Online**, then **Play a friend**.",
             "Choose a pack (Date night is a good start) and 8 or 12 rounds, then create the table.",
-            "Send your partner the link or the 6-letter code. They join from their phone or computer, no account needed.",
+            "Send your partner the link or the 6-character code. They join from their phone or computer, no account needed.",
             "Both of you pick, both of you guess, and the answers are revealed together.",
           ],
         },
@@ -81,7 +81,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Play the **Daily 5** at the same time every day: three minutes, same five questions for both of you.",
+            "Play the **Daily 5** at the same time every day: three minutes, the same five questions for both of you.",
             "Swap packs every week: everyday, then date night, then travel, then dreams.",
             "Keep a note of your favourite answers and surprises. They make great ideas for the next date.",
           ],
@@ -90,9 +90,9 @@ const article: Article = {
     },
   ],
   faq: [
-    ["What are good This or That questions for couples?", "Good couple questions mix light and personal: dinner out or cooking together, stargazing or city lights, a surprise party or a quiet celebration. The date night pack in GameLake's This or That has 20 of them."],
+    ["What are good This or That questions for couples?", "Good ones mix light and personal: dinner out or cooking together, stargazing or city lights, a surprise party or a quiet celebration. The date night pack in GameLake's This or That has 20 of them."],
     ["How do you play This or That with a partner?", "Take turns choosing between two options and say why. In the guess-my-pick version both of you choose, then guess each other's choice, and every correct guess scores a point."],
-    ["Can long-distance couples play This or That online?", "Yes. Choose Online, create a table, send your partner the link and play from anywhere. You both see the same questions and the answers are revealed at the same time."],
+    ["Can long-distance couples play This or That online?", "Yes. Choose **Online**, create a table, send your partner the link and play from anywhere. You both see the same questions and the answers are revealed at the same time."],
     ["What if we get a low score?", "A low score just means there is more to discover. Hops will point out one answer worth talking about, and the \"Keep discovering\" button starts a new set of questions."],
     ["How long does a game take?", "Eight rounds take about five minutes and twelve rounds about eight. The Daily 5 takes around three minutes."],
   ],

@@ -5,11 +5,11 @@ const article: TranslatedArticle = {
   "slug": "preguntas-quien-es-mas-probable-para-parejas",
   "game": "mostlikely",
   "title": "Preguntas de «quién es más probable que» para parejas: 56 divertidas y dulces",
-  "seoTitle": "Preguntas «quién es más probable que» parejas | GameLake",
+  "seoTitle": "Preguntas de quién es más probable para parejas | GameLake",
   "description": "56 preguntas de «quién es más probable que» para parejas, de manías diarias a planes soñados, con cómo jugar y bromear con cariño. Juega gratis en línea.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Las mejores **preguntas de «quién es más probable que» para parejas** son cortas, concretas y un poco pícaras: léanla en voz alta, cuenten hasta tres y señalen los dos a quien creen que es. Aquí tienes 56 listas para usar, en cuatro ambientes, y reglas sencillas para bromear con cariño. ¿Prefieres que te las vayan repartiendo? [Juega gratis en línea](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/) en un solo móvil o a distancia con un enlace.",
+  "answer": "Las mejores **preguntas de «quién es más probable que» para parejas** son cortas, concretas y un poco pícaras: lean una en voz alta, cuenten hasta tres y señalen los dos a quien creen que encaja. Aquí tienes 56 listas para usar, en cuatro ambientes, y reglas sencillas para bromear con cariño. ¿Prefieren que el juego se las vaya repartiendo? [Jueguen gratis en línea](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/) en un solo móvil o a distancia con un enlace.",
   "sections": [
     {
       "heading": "56 preguntas de «quién es más probable que» para parejas",
@@ -36,7 +36,7 @@ const article: TranslatedArticle = {
             "¿Quién tiene más probabilidades de salir de casa y tener que volver por algo?",
             "¿Quién tiene más probabilidades de recoger los platos sin que se lo pidan?",
             "¿Quién tiene más probabilidades de perderse con el mapa abierto?",
-            "¿Quién tiene más probabilidades de quitar la manta por la noche?",
+            "¿Quién tiene más probabilidades de quedarse con toda la manta por la noche?",
             "¿Quién tiene más probabilidades de necesitar un café antes de decir una palabra?",
             "¿Quién tiene más probabilidades de cantar mientras hace las tareas de la casa?"
           ]
@@ -71,13 +71,13 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "¿Quién tiene más probabilidades de decir \"te quiero\" primero?",
+            "¿Quién tiene más probabilidades de decir «te quiero» primero?",
             "¿Quién tiene más probabilidades de llorar con una película triste?",
             "¿Quién tiene más probabilidades de esconder una notita dulce en un bolso o bolsillo?",
             "¿Quién tiene más probabilidades de recordar las cosas pequeñas que dijo el otro?",
             "¿Quién tiene más probabilidades de emocionarse hasta las lágrimas en una boda?",
             "¿Quién tiene más probabilidades de enamorarse primero?",
-            "¿Quién tiene más probabilidades de mandar un mensaje de \"pienso en ti\" al mediodía?",
+            "¿Quién tiene más probabilidades de mandar un mensaje de «pienso en ti» al mediodía?",
             "¿Quién tiene más probabilidades de hacer una lista de canciones solo para el otro?",
             "¿Quién tiene más probabilidades de dar el mejor abrazo?",
             "¿Quién tiene más probabilidades de sentir vergüenza de mostrar cariño delante de otros?",
@@ -102,12 +102,12 @@ const article: TranslatedArticle = {
             "¿Quién tiene más probabilidades de comprar algo grande por impulso?",
             "¿Quién tiene más probabilidades de adoptar una mascota en el acto?",
             "¿Quién tiene más probabilidades de apuntarse a un maratón?",
-            "¿Quién tiene más probabilidades de ganar la lotería y mantener la calma total?",
+            "¿Quién tiene más probabilidades de ganar la lotería y no perder la calma?",
             "¿Quién tiene más probabilidades de arriesgarse con una idea loca?",
             "¿Quién tiene más probabilidades de hacer amigos más rápido en una ciudad nueva?",
             "¿Quién tiene más probabilidades de teñirse el pelo de un color atrevido por impulso?",
             "¿Quién tiene más probabilidades de pedir un aumento y conseguirlo?",
-            "¿Quién tiene más probabilidades de decir \"vámonos ya\" y reservar el viaje?"
+            "¿Quién tiene más probabilidades de decir «vámonos ya» y reservar el viaje?"
           ]
         }
       ]
@@ -119,8 +119,8 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Túrnense para leer una pregunta en voz alta.",
-            "Cuenten hasta tres juntos y señalen los dos a quien creen que es: ustedes mismos o su pareja.",
-            "Quien recibe el dedo cuenta la historia: «¿cuándo fue la última vez?».",
+            "Cuenten hasta tres juntos y señalen los dos a quien creen que encaja: a sí mismos o al otro.",
+            "La persona señalada cuenta la historia: «¿Cuándo fue la última vez?».",
             "Pasen a la siguiente carta cuando se acabe la historia."
           ]
         },
@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aquí no hay nada que ganar y la mayoría de las parejas no cuenta. Si te gusta un poco de competencia, da un punto cada vez que señalen a la misma persona (coincidir quiere decir que se conocen), o deja que quien recibió el dedo elija la siguiente carta. Ninguna de las dos hace falta para pasarlo bien."
+          "text": "Aquí no hay nada que ganar y la mayoría de las parejas no cuenta. Si les gusta un poco de competencia, sumen un punto cada vez que señalen a la misma persona (coincidir quiere decir que se conocen), o dejen que la persona señalada elija la siguiente carta. Nada de esto hace falta para pasarlo bien."
         },
         {
           "type": "h3",
@@ -139,16 +139,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Bromea sobre la manía, nunca sobre la persona. «Siempre pierdes las llaves» tiene gracia; nada sobre el aspecto o el valor de alguien.",
+            "Bromea sobre la manía, nunca sobre la persona. «Siempre pierdes las llaves» tiene gracia; nada sobre el físico ni sobre lo que vale alguien.",
             "Señalarse a uno mismo vale, y suele ser la respuesta más graciosa.",
             "Si una pregunta cae mal, salten la carta sin dar explicaciones.",
             "Pide la historia, no un veredicto. «¿Cuándo fue la última vez?» funciona mejor que «admítelo».",
-            "Terminen con algo cálido: di qué te gusta de esa respuesta."
+            "Terminen con algo cálido: digan qué les gustó de esa respuesta."
           ]
         },
         {
           "type": "tip",
-          "text": "Cambien las preguntas por sus nombres y bromas internas. «¿Quién tiene más probabilidades de adoptar otro gato?» es una carta casera estupenda."
+          "text": "Adapten las preguntas con sus propios nombres y bromas privadas. «¿Quién tiene más probabilidades de adoptar otro gato?» es una carta casera estupenda."
         }
       ]
     },
@@ -194,10 +194,10 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Abre [Quién es más probable que](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/) y elige un pack, o Mezcla para un poco de todo, y 12 o 20 cartas.",
-            "En un solo móvil, siéntense juntos y pásenlo. A distancia, elijan Juntos en línea, crea una mesa y envía el enlace a tu pareja: sin cuenta ni descargas.",
+            "Abre [Quién es más probable que](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/) y elige un pack, o **Mezcla** para un poco de todo, y 12 o 20 cartas.",
+            "En un solo móvil, siéntense juntos y pásenlo. A distancia, elijan **En línea**, creen una mesa y compartan el enlace: sin cuenta ni descargas.",
             "Lean la carta, cuenten hasta tres y señalen.",
-            "Pulsa Siguiente carta y cambia de pack cuando quieras otro ambiente."
+            "Toquen **Siguiente carta** y cambien de pack cuando quieran otro ambiente."
           ]
         },
         {
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se juega a «quién es más probable que»?",
-      "Lean una pregunta en voz alta, cuenten hasta tres y señalen los dos a quien describe: ustedes mismos o su pareja. Después, cuenten la historia. Pueden llevar puntos por coincidencias, pero es opcional."
+      "Lean una pregunta en voz alta, cuenten hasta tres y señalen los dos a quien describe: a sí mismos o al otro. Después, cuenten la historia. Pueden llevar puntos por coincidencias, pero es opcional."
     ],
     [
       "¿«Most likely to» es lo mismo?",
@@ -231,7 +231,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. Elijan Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y ven las mismas cartas a la vez."
+      "Sí. Elijan **En línea**, creen una mesa y compartan el enlace. Cada uno usa su propio móvil y los dos ven las mismas cartas a la vez."
     ],
     [
       "¿Es gratis?",

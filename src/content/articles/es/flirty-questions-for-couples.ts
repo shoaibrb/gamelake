@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Todo es apto para todos los públicos con un toque coqueto, sin pasarse nunca de la raya. Túrnense para leer una pregunta en voz alta, respondan con tanto o tan poco detalle como quieran y salten las que no encajen con el momento. Sirven si llevan un mes juntos o veinte años, y están escritas para cualquier pareja."
+          "text": "Todas son aptas para todos los públicos: con un toque coqueto, pero sin pasarse nunca de la raya. Túrnense para leer una pregunta en voz alta, respondan con tanto o tan poco detalle como quieran y salten las que no encajen con el momento. Sirven si llevan un mes juntos o veinte años, y están escritas para cualquier pareja."
         },
         {
           "type": "h3",
@@ -53,12 +53,12 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "¿Quién coquetea mejor, tú o yo? Defiende tu postura.",
-            "Puntúa mi mejor jugada de coqueteo del 1 al 10. Sincero, pero con cariño.",
+            "Puntúa mi mejor jugada de coqueteo del 1 al 10. Con sinceridad, pero con cariño.",
             "Dime tu mejor frase para ligar. Cuanto más cursi, mejor.",
             "¿Cuál es la frase más cursi que de verdad funcionaría contigo?",
             "¿Quién crees que se enamoró primero? Defiende tu respuesta.",
             "Búrlate de una manía mía inofensiva. Prometo reírme.",
-            "¿Cuál de mis emojis es el más coqueto y qué dice?",
+            "¿Cuál de los emojis que te mando es el más coqueto y qué quiere decir?",
             "¿Qué me escribirías a las cinco de la tarde para tener toda mi atención?",
             "Si ahora intentara impresionarte, ¿qué debería hacer?",
             "¿Qué es lo más encantador que hago sin darme cuenta?",
@@ -67,9 +67,9 @@ const article: TranslatedArticle = {
             "Si nuestra historia fuera un género de cine, ¿cuál sería?",
             "¿Cuál es la forma más segura de hacerte sonrojar?",
             "Finge que nos acabamos de conocer en una fiesta. ¿Cuál es tu primera frase?",
-            "¿Qué hago que en secreto es una jugada de coqueteo?",
+            "¿Qué hago que, en el fondo, es puro coqueteo?",
             "¿Qué me dirías en la escena de película más dramática de la historia?",
-            "Si tuviéramos una palabra clave secreta para \"estoy pensando en ti\", ¿cuál sería?"
+            "Si tuviéramos una palabra clave secreta para «estoy pensando en ti», ¿cuál sería?"
           ]
         },
         {
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
           "items": [
             "Usen la videollamada para las preguntas **juguetonas**. El tono, las sonrisas y una ceja levantada hacen la mitad del trabajo.",
             "Manda una pregunta por mensaje por la tarde y háblenla por la noche. La espera también es parte del juego.",
-            "Responde con un detalle concreto (“el jersey verde, el del hilo suelto”) en vez de un “estás guapo/a” genérico.",
+            "Responde con un detalle concreto («el jersey verde, el del hilo suelto») en vez de un «estás increíble» genérico.",
             "Prueben las notas de voz. Escuchar una risa o una pausa es mucho más íntimo que otro bloque de texto.",
             "¿Quieres más ideas para los días de distancia? Mira también nuestros [juegos para parejas](/es/juegos-para-parejas/)."
           ]
@@ -122,7 +122,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Empiecen con **Dulce**. Los piropos fáciles entran en calor antes de las cartas más atrevidas.",
+            "Empiecen con **Dulce**. Los piropos fáciles ayudan a entrar en calor antes de las cartas más atrevidas.",
             "Salten sin culpa. Cualquier pregunta se puede pasar con una sonrisa, y pasar nunca es una mala respuesta.",
             "Bromea con la situación, no con la persona: ríete de la frase cursi, nunca de una inseguridad real.",
             "Quédense en las cartas que funcionan. Una gran sonrisa es la señal para hacer una pregunta más.",
@@ -173,9 +173,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abre [Preguntas coquetas para parejas](/es/juegos/preguntas-coquetas-para-parejas/). Sin descargas ni cuenta.",
-            "Elijan un pack (Dulce, Juguetón o Cercano, o una mezcla) y cuántas cartas quieren, 10 o 20.",
-            "En el mismo móvil, pásenselo. Para jugar desde dos lugares, elijan **Juntos en línea**, creen una mesa y envíen el enlace de invitación a su pareja.",
-            "Lean la carta en voz alta, respondan los dos y pulsen siguiente. Quédense en una carta todo lo que sea divertido."
+            "Elijan un pack (Dulce, Juguetón o Cercano, o **Mezcla**) y cuántas cartas quieren, 10 o 20.",
+            "En el mismo móvil, pásenselo. Para jugar desde dos lugares, elijan **En línea**, creen una mesa y compartan el enlace de invitación.",
+            "Lean la carta en voz alta, respondan los dos y toquen **Siguiente carta**. Quédense en una carta mientras siga siendo divertida."
           ]
         },
         {
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "¿Qué preguntas coquetas puedo hacerle a mi pareja?",
-      "Las mejores son concretas y cálidas: “¿Qué fue lo primero que notaste de mí?”, “¿Qué cumplido mío sigues recordando?” o “Dime tu mejor frase para ligar”. Aquí hay 50 y en el juego hay 80."
+      "Las mejores son concretas y cálidas: «¿Qué fue lo primero que notaste de mí?», «¿Qué cumplido mío sigues recordando?» o «Dime tu mejor frase para ligar». Aquí hay 50 y en el juego hay 80."
     ],
     [
       "¿Qué preguntas coquetas se le pueden hacer a un chico o a una chica?",
@@ -209,7 +209,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. En Preguntas coquetas para parejas elijan Juntos en línea, creen una mesa y envíen el enlace a su pareja. Cada uno usa su móvil, lo ideal es hacerlo en una videollamada."
+      "Sí. En Preguntas coquetas para parejas elijan **En línea**, creen una mesa y compartan el enlace. Cada uno usa su propio móvil; lo ideal es combinarlo con una videollamada."
     ],
     [
       "¿Es gratis? ¿Hace falta una cuenta?",

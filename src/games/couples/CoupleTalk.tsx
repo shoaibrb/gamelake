@@ -213,11 +213,11 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
           )}
           {!meta.fixed && meta.rounds.length > 1 && (
             <>
-              <span className={s.group}>{t.roundsTitle}</span>
+              <span className={s.group}>{t.talk.sizeTitle}</span>
               <div className={s.rounds}>
                 {meta.rounds.map((n) => (
                   <button key={n} type="button" className={`${s.pack} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                    <b>{n}</b>
+                    <b>{t.talk.size(n)}</b>
                   </button>
                 ))}
               </div>

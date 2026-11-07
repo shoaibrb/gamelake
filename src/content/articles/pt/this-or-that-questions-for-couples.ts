@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "O melhor jeito de jogar **Isto ou Aquilo com seu par** é escolher primeiro, depois adivinhar o que o outro escolheu e fechar cada rodada com um \"por quê?\". Leva uns cinco minutos, funciona em um só celular ou à distância, e você pode [jogar grátis online](/pt/jogos/isto-ou-aquilo/). Use o pacote Noite a dois para uma noite aconchegante e o pacote Sonhos para conversas mais profundas.",
+    "O melhor jeito de jogar **Isto ou Aquilo com seu par** é escolher primeiro, depois adivinhar o que o outro escolheu e fechar cada rodada com um \"por quê?\". Leva uns cinco minutos, funciona em um só celular ou à distância, e você pode [jogar grátis online](/pt/jogos/isto-ou-aquilo/). Usem o pacote Noite a dois para uma noite aconchegante e o pacote Sonhos para conversas mais profundas.",
   sections: [
     {
       heading: "Três jeitos de jogar Isto ou Aquilo em casal",
@@ -47,14 +47,14 @@ const article: TranslatedArticle = {
           rows: [
             ["Planejar tudo **ou** deixar rolar", "Como devemos planejar nossa próxima viagem?"],
             ["Uma festa-surpresa **ou** uma comemoração tranquila", "Como você quer comemorar seu próximo aniversário?"],
-            ["Um bilhete escrito à mão **ou** uma mensagem de voz", "Quando você se sente mais amado(a)?"],
+            ["Um bilhete escrito à mão **ou** uma mensagem de voz", "O que mais te faz sentir amor?"],
             ["Jantar fora **ou** cozinhar juntos", "Que prato devemos aprender a cozinhar juntos?"],
             ["Um piquenique **ou** um jantar à luz de velas", "Qual foi o seu encontro favorito até agora?"],
           ],
         },
         {
           type: "tip",
-          text: "Se vocês escolherem coisas diferentes, pergunte \"o que você gosta na sua?\" em vez de \"por que não a minha?\". Você está reunindo informações, não decidindo uma votação.",
+          text: "Se vocês escolherem coisas diferentes, pergunte \"do que você gosta na sua escolha?\" em vez de \"por que não a minha?\". Vocês estão descobrindo coisas um sobre o outro, não disputando uma votação.",
         },
       ],
     },
@@ -65,14 +65,14 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Abra [Isto ou Aquilo](/pt/jogos/isto-ou-aquilo/) e escolha **Online** e depois **Jogar com um amigo**.",
-            "Escolha um pacote (Noite a dois é um bom começo) e 8 ou 12 rodadas, e crie a mesa.",
-            "Mande para seu par o link ou o código de 6 letras. Ele ou ela entra pelo celular ou computador, sem precisar de conta.",
+            "Escolha um pacote (Noite a dois é um bom começo) e 8 ou 12 rodadas, e toque em **Criar mesa**.",
+            "Mande para seu par o link ou o código da mesa, de 6 caracteres. Seu par entra pelo celular ou computador, sem precisar de conta.",
             "Os dois escolhem, os dois adivinham, e as respostas aparecem juntas.",
           ],
         },
         {
           type: "p",
-          text: "Funciona igual no mesmo sofá (escolha **Mesmo celular** e vá passando) e entre fusos horários, e há o **Os 5 de hoje**, que vocês podem fazer juntos toda noite. Para mais ideias, veja nosso guia de [jogos de cartas para casais](/pt/guias/jogos-de-cartas-para-casais/) e a lista completa de [jogos para casais](/pt/jogos-para-casais/).",
+          text: "Funciona igual no mesmo sofá (escolha **Mesmo celular** e vá passando) e entre fusos horários, e há também **Os 5 de hoje**, para jogarem juntos toda noite. Para mais ideias, veja nosso guia de [jogos de cartas para casais](/pt/guias/jogos-de-cartas-para-casais/) e a lista completa de [jogos para casais](/pt/jogos-para-casais/).",
         },
       ],
     },
@@ -92,8 +92,8 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["Quais são boas perguntas de Isto ou Aquilo para casais?", "Boas perguntas para casais misturam o leve e o pessoal: jantar fora ou cozinhar juntos, observar as estrelas ou as luzes da cidade, uma festa-surpresa ou uma comemoração tranquila. O pacote Noite a dois do Isto ou Aquilo do GameLake tem 20 delas."],
-    ["Como se joga Isto ou Aquilo com o par?", "Revezem-se escolhendo entre duas opções e contem o porquê. Na versão \"adivinhe a minha escolha\", os dois escolhem e depois tentam adivinhar a escolha do outro, e cada palpite certo vale um ponto."],
-    ["Casais à distância podem jogar Isto ou Aquilo online?", "Podem. Escolha Online, crie uma mesa, mande o link para seu par e joguem de qualquer lugar. Os dois veem as mesmas perguntas e as respostas aparecem ao mesmo tempo."],
+    ["Como se joga Isto ou Aquilo com seu par?", "Revezem-se escolhendo entre duas opções e contem o porquê. Na versão \"adivinhe a minha escolha\", os dois escolhem e depois tentam adivinhar a escolha do outro, e cada palpite certo vale um ponto."],
+    ["Casais à distância podem jogar Isto ou Aquilo online?", "Podem. Escolham Online, toquem em Jogar com um amigo, mandem o link para seu par e joguem de qualquer lugar. Os dois veem as mesmas perguntas e as respostas aparecem ao mesmo tempo."],
     ["E se a gente tirar uma pontuação baixa?", "Uma pontuação baixa só significa que há mais a descobrir. O Hops vai apontar uma resposta que vale uma conversa, e o botão \"Continuar descobrindo\" começa um novo conjunto de perguntas."],
     ["Quanto tempo dura uma partida?", "Oito rodadas levam cerca de cinco minutos e doze rodadas, cerca de oito. Os 5 de hoje levam uns três minutos."],
   ],

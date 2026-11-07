@@ -6,7 +6,7 @@ const article: Article = {
   title: "How Well Do You Know Your Partner? A Free Game to Find Out",
   seoTitle: "How Well Do You Know Your Partner? Free Game | GameLake",
   description:
-    "Test how well you know your partner with a free two-player game: pick, guess each other's answers and see your score. Plus 12 questions to try and how to read the result.",
+    "Test how well you know your partner with a free game for two: pick, guess each other's answers, get a score. Plus 12 questions and what your score means.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
@@ -43,7 +43,7 @@ const article: Article = {
           type: "table",
           head: ["Score", "What it says"],
           rows: [
-            ["Almost everything right", "You finish each other's sentences. Keep playing, there are 100 questions and a new Daily 5 each day."],
+            ["Almost everything right", "You finish each other's sentences. Keep playing: there are 100 questions and a new Daily 5 every day."],
             ["More than half", "You know each other well, and a few answers surprised you. Great material for dinner."],
             ["Less than half", "Lots to discover, which is a good thing. Pick the answer that surprised you most and ask about it."],
           ],
@@ -86,7 +86,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "On the same sofa, choose **Same phone** and pass it over once per round. Far apart, choose **Online**, create a table and send your partner the link. Either way you can also try the **Daily 5**. For more ideas see [games for couples](/couples-games/) and [card games for couples](/guides/card-games-for-couples/).",
+          text: "On the same sofa, choose **Same phone** and pass it over once per round. Far apart, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the link. Either way you can also try the **Daily 5**. For more ideas, see [games for couples](/couples-games/) and [card games for couples](/guides/card-games-for-couples/).",
         },
       ],
     },
@@ -95,7 +95,7 @@ const article: Article = {
     ["How can I test how well I know my partner?", "Ask each other questions with two answers and guess the other's pick. GameLake's This or That does it for you: both of you pick, both guess, and you see a score at the end."],
     ["Is there a free how well do you know your partner game?", "Yes. This or That on GameLake is free, needs no download and no account, and works on one phone or online with a link."],
     ["What are good how well do you know your partner questions?", "Questions with two close answers work best, such as sweet or salty, train or plane, planning everything or going with the flow, a surprise party or a quiet celebration."],
-    ["Can we play how well do you know me long distance?", "Yes. Choose Online, create a table and send the link. Both players pick and guess on their own screens and the answers appear at the same time."],
+    ["Can we play how well do you know me long distance?", "Yes. Choose **Online**, create a table and send the link. Both players pick and guess on their own screens and the answers appear at the same time."],
     ["What is a good score?", "Any score is fine. A high score means you know each other well; a low score means you have a lot to talk about. The game never calls a result a loss."],
   ],
   related: ["this-or-that-questions", "this-or-that-questions-for-couples", "card-games-for-couples"],

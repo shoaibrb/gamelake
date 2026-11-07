@@ -140,7 +140,7 @@ const article: Article = {
         },
         {
           "type": "p",
-          "text": "The list went viral after a 2015 New York Times essay, which is why it is so well known today. Two things are worth keeping in mind. The study measured feeling close, not love, and there is no guarantee that anyone falls in love after 36 questions. Treat it as a kind, structured way to have the conversations that rarely get time in daily life."
+          "text": "The list went viral after a 2015 New York Times essay, which is why it is so well known today. One thing is worth keeping in mind: the study measured how close people felt, not love, and there is no guarantee that anyone falls in love after 36 questions. Treat it as a kind, structured way to have the conversations that rarely get time in daily life."
         }
       ]
     },
@@ -185,10 +185,10 @@ const article: Article = {
         {
           "type": "ol",
           "items": [
-            "Open [36 Questions to Fall in Love](/games/36-questions-to-fall-in-love/) and choose how to play: one phone passed between you, or together online.",
-            "For online, create a table and send your partner the invite link. They join from their own phone or computer, no account or download needed.",
-            "Press Start. Each of you sees the same card at the same time, always in the original order.",
-            "Take turns reading, both answer, then move to the next card. Hops adds a gentle nudge now and then."
+            "Open [36 Questions to Fall in Love](/games/36-questions-to-fall-in-love/) and choose how to play: **Same phone** (one phone passed between you) or **Online**.",
+            "For online, tap **Play a friend**, then **Create table**, and send your partner the invite link. They join from their own phone or computer, no account or download needed.",
+            "Press **Start**. Online, you both see the same card at the same time, always in the original order.",
+            "Take turns reading, both answer, then tap **Next card**. Hops adds a gentle nudge now and then."
           ]
         },
         {
@@ -213,7 +213,7 @@ const article: Article = {
     ],
     [
       "Can we play the 36 questions online or long distance?",
-      "Yes. Create a table in the game, send your partner the invite link and play from anywhere. You both see the same card at the same moment. You can also share one phone."
+      "Yes. Choose **Online** in the game, create a table, send your partner the invite link and play from anywhere. You both see the same card at the same moment. You can also share one phone."
     ],
     [
       "Is it free?",

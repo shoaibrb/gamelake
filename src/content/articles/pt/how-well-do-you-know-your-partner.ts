@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "Para descobrir **o quanto você conhece seu par**, façam perguntas com duas respostas e adivinhem qual o outro vai escolher. No [Isto ou Aquilo do GameLake](/pt/jogos/isto-ou-aquilo/) os dois escolhem, os dois adivinham e vocês veem a pontuação no final, sem conta e sem download. Jogue em um só celular ou online, até à distância.",
+    "Para descobrir **o quanto você conhece seu par**, façam perguntas com duas respostas e adivinhem qual o outro vai escolher. No [Isto ou Aquilo do GameLake](/pt/jogos/isto-ou-aquilo/) os dois escolhem, os dois adivinham e vocês veem a pontuação no final, sem conta e sem download. Joguem em um só celular ou online, mesmo à distância.",
   sections: [
     {
       heading: "Como o jogo funciona",
@@ -46,7 +46,7 @@ const article: TranslatedArticle = {
           rows: [
             ["Quase tudo certo", "Vocês completam as frases um do outro. Continuem jogando: são 100 perguntas e Os 5 de hoje muda a cada dia."],
             ["Mais da metade", "Vocês se conhecem bem, e algumas respostas surpreenderam. Ótimo assunto para o jantar."],
-            ["Menos da metade", "Muito a descobrir, o que é bom. Escolha a resposta que mais surpreendeu e pergunte sobre ela."],
+            ["Menos da metade", "Muito a descobrir, o que é ótimo. Escolham a resposta que mais surpreendeu e perguntem sobre ela."],
           ],
           caption: "Neste jogo não existe reprovação: o Hops sempre aponta algo que vale uma conversa.",
         },
@@ -61,23 +61,23 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Algumas dos cinco pacotes do jogo (dia a dia, noite a dois, viagens, comida e sonhos). O conjunto completo está na nossa lista de [100 perguntas de Isto ou Aquilo](/pt/guias/perguntas-isto-ou-aquilo/).",
+          text: "Algumas perguntas dos cinco pacotes do jogo (dia a dia, noite a dois, viagens, comida e sonhos). O conjunto completo está na nossa lista de [100 perguntas de Isto ou Aquilo](/pt/guias/perguntas-isto-ou-aquilo/).",
         },
         {
           type: "ul",
           items: [
-            "Chá **ou** Café?",
-            "Ser matutino **ou** Ser coruja?",
-            "Planejar tudo **ou** Deixar rolar?",
-            "Um bilhete escrito à mão **ou** Uma mensagem de voz?",
-            "Uma festa-surpresa **ou** Uma comemoração tranquila?",
-            "Jantar fora **ou** Cozinhar juntos?",
-            "Observar as estrelas **ou** As luzes da cidade?",
-            "Uma semana na praia **ou** Uma semana numa cidade grande?",
-            "Viajar de trem **ou** Viajar de avião?",
-            "Pizza **ou** Hambúrgueres?",
-            "Doce **ou** Salgado?",
-            "Poder voar **ou** Ser invisível?",
+            "Chá **ou** café?",
+            "Acordar cedo **ou** virar a noite?",
+            "Planejar tudo **ou** deixar rolar?",
+            "Um bilhete escrito à mão **ou** uma mensagem de voz?",
+            "Uma festa-surpresa **ou** uma comemoração tranquila?",
+            "Jantar fora **ou** cozinhar juntos?",
+            "Céu estrelado **ou** luzes da cidade?",
+            "Uma semana na praia **ou** uma semana numa cidade grande?",
+            "Viajar de trem **ou** de avião?",
+            "Pizza **ou** hambúrguer?",
+            "Doce **ou** salgado?",
+            "Poder voar **ou** ficar invisível?",
           ],
         },
       ],
@@ -87,16 +87,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "No mesmo sofá, escolha **Mesmo celular** e passe o aparelho uma vez por rodada. Longe um do outro, escolha **Online**, crie uma mesa e mande o link para seu par. Nos dois casos, vocês também podem experimentar **Os 5 de hoje**. Para mais ideias, veja [jogos para casais](/pt/jogos-para-casais/) e [jogos de cartas para casais](/pt/guias/jogos-de-cartas-para-casais/).",
+          text: "No mesmo sofá, escolha **Mesmo celular** e passe o aparelho uma vez por rodada. Longe um do outro, escolha **Online**, toque em Jogar com um amigo e mande o link para seu par. Nos dois casos, vocês também podem experimentar **Os 5 de hoje**. Para mais ideias, veja [jogos para casais](/pt/jogos-para-casais/) e [jogos de cartas para casais](/pt/guias/jogos-de-cartas-para-casais/).",
         },
       ],
     },
   ],
   faq: [
     ["Como posso testar o quanto conheço meu par?", "Façam perguntas com duas respostas e adivinhem a escolha do outro. O Isto ou Aquilo do GameLake faz isso por vocês: os dois escolhem, os dois adivinham e vocês veem a pontuação no final."],
-    ["Existe um jogo grátis de o quanto você conhece seu par?", "Existe. O Isto ou Aquilo do GameLake é grátis, não precisa de download nem de conta, e funciona em um só celular ou online com um link."],
+    ["Existe um jogo grátis para saber o quanto você conhece seu par?", "Existe. O Isto ou Aquilo do GameLake é grátis, não precisa de download nem de conta, e funciona em um só celular ou online com um link."],
     ["Quais são boas perguntas para saber o quanto você conhece seu par?", "Funcionam melhor perguntas com duas respostas próximas, como doce ou salgado, trem ou avião, planejar tudo ou deixar rolar, uma festa-surpresa ou uma comemoração tranquila."],
-    ["Dá para jogar o quanto você me conhece à distância?", "Dá. Escolha Online, crie uma mesa e mande o link. Os dois jogadores escolhem e adivinham em suas próprias telas, e as respostas aparecem ao mesmo tempo."],
+    ["Dá para jogar o quanto você me conhece à distância?", "Dá. Escolha Online, toque em Jogar com um amigo e mande o link. Os dois jogadores escolhem e adivinham em suas próprias telas, e as respostas aparecem ao mesmo tempo."],
     ["Qual é uma boa pontuação?", "Qualquer pontuação serve. Uma pontuação alta significa que vocês se conhecem bem; uma baixa, que há muito para conversar. O jogo nunca trata um resultado como derrota."],
   ],
   related: ["this-or-that-questions", "this-or-that-questions-for-couples", "card-games-for-couples"],

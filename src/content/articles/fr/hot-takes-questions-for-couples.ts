@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
             "Chaque semaine devrait avoir sa soirée en amoureux",
             "Organiser le rendez-vous est plus fun que de se laisser emmener",
             "Un mot écrit à la main vaut toujours plus qu'un SMS",
-            "Chaque couple devrait avoir sa chanson à lui",
+            "Chaque couple devrait avoir sa chanson",
             "Se taquiner gentiment, c'est la meilleure façon de flirter",
             "Un premier rendez-vous, c'est un café, pas un dîner"
           ]
@@ -67,12 +67,12 @@ const article: TranslatedArticle = {
           "items": [
             "La sieste est sous-estimée",
             "Faire le lit tous les matins, ça vaut le coup",
-            "Le bouton snooze est un sauveur",
+            "Le bouton snooze nous sauve la vie",
             "Le ménage va plus vite avec de la musique à fond",
             "Le dimanche, c'est pour se reposer, pas pour faire le ménage",
-            "La chaise de la chambre fait office de penderie",
+            "La chaise de la chambre est une penderie comme une autre",
             "Les matins sont meilleurs en silence",
-            "Plier les draps housse, ça ne vaut pas l'effort",
+            "Plier les draps-housses, ça ne vaut pas l'effort",
             "La chambre devrait être glaciale la nuit",
             "Le lave-vaisselle a une bonne façon de se charger, et c'est la mienne",
             "Se lever tôt est surcoté"
@@ -110,16 +110,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Verrouiller d'abord, parler ensuite.** Chacun choisit d'accord ou pas d'accord et devine la réponse de l'autre avant que quiconque s'explique.",
+            "**Valider d'abord, parler ensuite.** Chacun choisit d'accord ou pas d'accord et devine la réponse de l'autre avant que l'un de vous s'explique.",
             "**Défendre, pas attaquer.** Dites ce que vous aimez dans votre avis, jamais ce qui cloche dans le sien.",
-            "**Changer de camp une minute.** Défendez le point de vue de votre partenaire du mieux possible. C'est plus drôle qu'il n'y paraît.",
-            "**Demander l'histoire.** La plupart des avis viennent d'un souvenir, comme cette pizza des vacances. Demandez : « d'où ça vient ? ».",
-            "**Déclarer match nul.** On a le droit de rester en désaccord. Le gagnant est celui qui a fait rire l'autre."
+            "**Changer de camp une minute.** Défendez le point de vue de l'autre du mieux possible. C'est plus drôle qu'il n'y paraît.",
+            "**Demander l'histoire.** La plupart des avis viennent d'un souvenir, comme cette pizza des vacances. Demandez : « Ça vient d'où ? »",
+            "**Déclarer match nul.** On a le droit de rester en désaccord. Qui a fait rire l'autre a gagné."
           ]
         },
         {
           "type": "tip",
-          "text": "Les désaccords sont tout l'intérêt. Les réponses identiques rapportent des points, mais les réponses différentes donnent les meilleures histoires de la soirée."
+          "text": "Les désaccords sont tout l'intérêt. Les bonnes devinettes rapportent des points, mais les réponses différentes donnent les meilleures histoires de la soirée."
         }
       ]
     },
@@ -141,7 +141,7 @@ const article: TranslatedArticle = {
             ],
             [
               "**Amour et sorties**",
-              "Doux et un peu coquin",
+              "Doux et un peu taquin",
               "Soirée en amoureux, anniversaires de couple"
             ],
             [
@@ -155,7 +155,7 @@ const article: TranslatedArticle = {
               "Avant un film, trajets en voiture"
             ]
           ],
-          "caption": "Pas sûrs ? Choisissez **Mélange** et le jeu bat les quatre paquets ensemble."
+          "caption": "Vous hésitez ? Choisissez **Mélange** et le jeu mélange les cartes des quatre paquets."
         }
       ]
     },
@@ -166,9 +166,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Ouvrez [Avis tranchés pour couples](/fr/jeux/avis-tranches-pour-couples/) et choisissez **Même téléphone** ou **En ligne**.",
-            "Choisissez un paquet (ou Mélange) et 10 ou 16 manches, puis appuyez sur Commencer.",
-            "Vous jouez en ligne ? Créez la table et envoyez le lien d'invitation à votre partenaire. Il ou elle rejoint depuis son téléphone ou son ordinateur, sans compte ni téléchargement.",
-            "À chaque manche, touchez D'accord ou Pas d'accord, devinez la réponse de l'autre et découvrez les deux réponses ensemble. Débattez de vos différences avec les règles ci-dessus."
+            "Choisissez un paquet (ou **Mélange**) et 10 ou 16 manches, puis touchez **Commencer**.",
+            "Vous jouez en ligne ? Touchez **Jouer avec un ami**, puis **Créer la table**, et envoyez le lien d'invitation à votre partenaire. Il ou elle vous rejoint depuis son téléphone ou son ordinateur, sans compte ni téléchargement.",
+            "À chaque manche, touchez **D'accord** ou **Pas d'accord**, devinez la réponse de l'autre et découvrez les deux réponses ensemble. Débattez de vos différences avec les règles ci-dessus."
           ]
         },
         {
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Les avis tranchés sont un jeu, pas un test de compatibilité. Ils marchent parce que l'enjeu est minuscule : dire « pas d'accord » à propos de la pizza froide est facile et vous fait généralement rire tous les deux. Être curieux de savoir pourquoi l'autre voit les choses autrement est une belle habitude dans toute conversation, et un rappel tendre que deux personnes peuvent s'apprécier sans partager chaque opinion."
+          "text": "Les avis tranchés sont un jeu, pas un test de compatibilité. Ils marchent parce que l'enjeu est minuscule : dire « pas d'accord » à propos de la pizza froide est facile et vous fait généralement rire tous les deux. S'intéresser aux raisons pour lesquelles l'autre voit les choses autrement est une belle habitude dans toute conversation, et un rappel tendre que deux personnes peuvent s'apprécier sans partager chaque opinion."
         }
       ]
     }
@@ -198,19 +198,19 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer en ligne ou à distance ?",
-      "Oui. Choisissez En ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les réponses sont dévoilées en même temps."
+      "Oui. Choisissez En ligne, puis Jouer avec un ami, créez la table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les réponses sont dévoilées en même temps."
     ],
     [
-      "Avis tranchés pour couples est-il gratuit ?",
+      "Le jeu Avis tranchés pour couples est-il gratuit ?",
       "Oui. On y joue gratuitement dans le navigateur, sans téléchargement ni compte."
     ],
     [
-      "Et si nous ne sommes pas d'accord très souvent ?",
-      "C'est justement le plaisir. Appliquez les règles du débat bon enfant : répondre d'abord, défendre plutôt qu'attaquer, changer de camp une minute et demander l'histoire derrière l'avis."
+      "Et si nous sommes souvent en désaccord ?",
+      "C'est justement le plaisir. Appliquez les règles du débat bon enfant : valider d'abord, défendre plutôt qu'attaquer, changer de camp une minute et demander l'histoire derrière l'avis."
     ],
     [
       "Les avis portent-ils sur la politique ?",
-      "Non. Ils sont un peu piquants mais légers : cuisine, vie à la maison, romance et loisirs. La politique, la religion et le très personnel sont laissés de côté."
+      "Non. Ils sont un peu piquants mais légers : cuisine, vie à la maison, romance et loisirs. La politique, la religion et les sujets très personnels sont laissés de côté."
     ]
   ],
   "related": [

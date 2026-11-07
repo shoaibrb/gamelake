@@ -349,7 +349,7 @@ const pt: GuideSet = {
       ],
       faq: [
         ["Como se joga Isto ou Aquilo com o par?", "Cada rodada mostra duas cartas. Os dois escolhem em segredo a de que mais gostam e depois cada um adivinha a escolha do outro. Na revelação, vocês veem as coincidências, as surpresas e quem acertou."],
-        ["Dá para jogar online como casal?", "Dá. Escolha Juntos online, crie uma mesa e mande o link para seu par. Cada um joga no seu celular e as duas respostas aparecem ao mesmo tempo."],
+        ["Dá para jogar online como casal?", "Dá. Escolha Online, crie uma mesa e mande o link para seu par. Cada um joga no seu celular e as duas respostas aparecem ao mesmo tempo."],
         ["Existe uma versão diária?", "Existe. Os 5 de hoje são cinco perguntas novas por dia, iguais para todos, e contam para a sua sequência diária. Joguem juntos em um só celular com Mesmo celular."],
         ["Quantas perguntas tem o jogo?", "São 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos. Uma partida usa 8 ou 12, e o jogo evita as que você viu há pouco para continuar novidade."],
         ["E se a gente escolher coisas diferentes muitas vezes?", "É um bom sinal, não um ruim. Escolhas diferentes são a parte mais interessante: cada uma é uma coisinha que vocês acabaram de descobrir um do outro."],

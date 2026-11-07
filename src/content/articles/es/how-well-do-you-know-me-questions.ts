@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             "**La música con la que canto:** Clásicos de siempre / Éxitos del pop actual / Rock o metal / Canciones de mi infancia",
             "**Me encanta recibir un regalo…** Hecho a mano / Muy útil / Una experiencia / Un capricho sorpresa",
             "**Mi clima favorito:** Calor y sol / Fresco y despejado / Lluvia y mantita / Nieve",
-            "**Mi momento favorito del día es…** La madrugada / La tarde / El anochecer / La noche",
+            "**Mi momento favorito del día es…** Muy temprano / La tarde / El anochecer / La noche",
             "**En pantalla me encantan historias…** Muy divertidas / Llenas de misterio / Que alegran el corazón / De aventuras épicas",
             "**En un día de lluvia quiero…** Leer con algo caliente / Maratón de series / Cocinar algo rico / Echarme una siesta larga"
           ]
@@ -47,8 +47,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "**Mi domingo por la mañana ideal es…** Dormir hasta tarde / Un paseo largo / Un buen brunch / Poner todo en orden",
-            "**Cuando estoy estresado/a suelo…** Quedarme callado/a / Hablarlo todo / Limpiar u ordenar / Buscar algo de comer",
-            "**Por las mañanas soy…** Me levanto a la primera / Posponer la alarma / Lento/a, primero café / Alegre, qué pesadez",
+            "**Cuando me estreso suelo…** Encerrarme en mí / Hablarlo todo / Limpiar u ordenar / Buscar algo de comer",
+            "**Por las mañanas…** Me levanto a la primera / Pospongo la alarma / Sin café no soy nadie / Me despierto feliz (lo siento)",
             "**Tras un día largo quiero…** Sofá y una serie / Caminar o entrenar / Cocinar algo rico / Ver a mis amigos",
             "**Cuando me pierdo…** Miro el mapa / Pregunto a alguien / Me fío de mi instinto / Camino y espero lo mejor",
             "**Si los planes cambian a última hora…** Me adapto sin problema / Necesito un momento / Armo otro plan rápido / En secreto me encanta",
@@ -73,11 +73,11 @@ const article: TranslatedArticle = {
             "**Mi casa soñada es…** Una casa junto al mar / Una cabaña en el bosque / Un piso en la ciudad / Una finca en el campo",
             "**El superpoder que elegiría:** Volar / Invisibilidad / Leer mentes / Viajar en el tiempo",
             "**Lo que más me gustaría ver:** La aurora boreal / Ruinas antiguas / Una ciudad famosa / Una cascada gigante",
-            "**Con un año libre yo…** Viajaría por todas partes / Estudiaría algo nuevo / Crearía algo / Descansaría y me recargaría",
+            "**Con un año libre yo…** Viajaría por todas partes / Estudiaría algo nuevo / Crearía algo / Descansaría y recargaría pilas",
             "**Mi mascota soñada sería…** Un perro / Un gato / Algo exótico / Nada de mascotas",
-            "**De pequeño/a quería ser…** Veterinario/a / Astronauta / Maestro/a / Artista de escenario",
+            "**En mi infancia soñaba con…** Cuidar animales / Ir al espacio / Dar clases / Subirme a un escenario",
             "**Mi jubilación soñada es…** Viajar sin parar / Jardín y tranquilidad / Junto al mar / Llena de aficiones",
-            "**Algún día me encantaría que…** Hiciéramos un gran viaje / Armáramos un hogar / Aprendiéramos algo nuevo / Viéramos un amanecer lejos",
+            "**Algún día me encantaría que…** Hiciéramos un gran viaje / Armáramos un hogar / Aprendiéramos algo nuevo / Viéramos amanecer en un lugar lejano",
             "**El viaje que haría mañana mismo:** Una semana en la playa / Saltar de isla en isla / En tren por un país / Una cabaña en la nieve"
           ]
         },
@@ -89,14 +89,14 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "**Lo que más me gusta de nosotros:** Cómo nos reímos / Cómo hablamos / Cómo descansamos juntos / Cómo nos apoyamos",
-            "**Mi primera impresión de ti fue…** Gracioso/a / Tranquilo/a / Seguro/a de ti / Misterioso/a",
+            "**Al conocerte, lo que más me transmitiste fue…** Humor / Calma / Seguridad / Misterio",
             "**Lo primero que noté de ti:** Tu sonrisa / Tus ojos / Tu voz / Tu estilo",
-            "**Me siento más querido/a con…** Palabras bonitas / Tiempo juntos / Detalles pensados / Abrazos y caricias",
-            "**Lo más bonito que haces por mí:** Hacerme reír / Prepararme un café o té / Acordarte de lo pequeño / Decirme que irá bien",
+            "**Siento tu amor sobre todo con…** Palabras bonitas / Tiempo juntos / Detalles pensados / Abrazos y caricias",
+            "**Lo más bonito que haces por mí:** Hacerme reír / Prepararme un café o té / Acordarte de lo pequeño / Decirme que todo irá bien",
             "**Mi cita perfecta contigo:** Un picnic al aire libre / Cena a la luz de las velas / Un día de aventura / Noche en casa, con mantita",
             "**Cuando estamos lejos echo de menos…** Tu voz / Tus abrazos / Nuestras bromas / Nuestras rutinas",
             "**Me siento más cerca de ti cuando…** Nos reímos juntos / Hablamos de madrugada / Callamos a gusto / No hacemos nada",
-            "**Revivir contigo con gusto:** Nuestra primera cita / Un viaje favorito / Un día tranquilo cualquiera / Nuestro primer hola",
+            "**Un momento que volvería a vivir contigo:** Nuestra primera cita / Un viaje favorito / Un día tranquilo cualquiera / Nuestro primer hola",
             "**Diría que somos…** Mejores amigos / Cómplices / Un equipo acogedor / Una aventura continua",
             "**Digo «te quiero» sobre todo…** Con palabras / Con abrazos / Con pequeños favores / Con sorpresas",
             "**Una tradición que me gustaría para nosotros:** Una cita semanal / Un viaje al año / Desayuno de domingo / Paseos al atardecer"
@@ -110,9 +110,9 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "Cada uno elige en secreto una respuesta sobre sí mismo (sirve enseñar con los dedos: 1, 2, 3 o 4).",
-            "Después cada uno adivina la respuesta del otro. Díganla en voz alta antes de la revelación.",
-            "Revelen a la vez. Un punto por cada acierto.",
+            "Cada uno elige en secreto una respuesta sobre sí mismo (pueden indicarla con los dedos: 1, 2, 3 o 4).",
+            "Después cada uno adivina la respuesta del otro. Díganla en voz alta antes de destapar las respuestas.",
+            "Destapen las respuestas a la vez. Un punto por cada acierto.",
             "Antes de seguir, hagan una pregunta sobre cualquier sorpresa: «¿Por qué elegiste esa?»"
           ]
         },
@@ -129,7 +129,7 @@ const article: TranslatedArticle = {
           rows: [
             [
               "**0–2**",
-              "Tienen muchos descubrimientos bonitos por delante. Cada fallo es una historia que aún no conocías."
+              "Tienen muchos descubrimientos bonitos por delante. Cada fallo es una historia que aún no conocían."
             ],
             [
               "**3**",
@@ -137,11 +137,11 @@ const article: TranslatedArticle = {
             ],
             [
               "**4**",
-              "Se prestan atención de verdad. Un par de respuestas aún te sorprenderán."
+              "Se prestan atención de verdad. Un par de respuestas aún les sorprenderán."
             ],
             [
               "**5**",
-              "Están muy en sintonía. Celébrenlo y pregunta por la que fallaste."
+              "Están muy en sintonía. Celébrenlo y pregunten por la que fallaron."
             ],
             [
               "**6**",
@@ -158,8 +158,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Responde con sinceridad, no lo que suene mejor. El juego funciona cuando las respuestas son de verdad tú.",
-            "Añade un «¿por qué?» tras la revelación. La razón suele ser lo mejor.",
+            "Responde con sinceridad, no lo que suene mejor. El juego funciona cuando las respuestas te reflejan de verdad.",
+            "Añade un «¿por qué?» después de ver las respuestas. La razón suele ser lo mejor.",
             "Túrnense para decidir quién lee y quién responde primero, así nadie siente que lo examinan.",
             "Apunten las sorpresas y úsenlas para regalos, citas y bromas privadas.",
             "Salta cualquier pregunta que prefieras no contestar. Es un juego, sin presión."
@@ -200,7 +200,7 @@ const article: TranslatedArticle = {
             [
               "**Sobre nosotros**",
               "Aniversarios y noches de cita",
-              "Quieres compartir lo que amas"
+              "Quieres decir lo que más te gusta de los dos"
             ]
           ]
         }
@@ -213,8 +213,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Abre [¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/) en tu navegador. Sin descargas ni cuenta.",
-            "Elige un pack (o **Mezcla** para los cuatro) y 8 o 12 rondas, y pulsa **Empezar**.",
-            "En el mismo sofá, elige **Mismo móvil** y pásalo. A distancia, elige **Juntos en línea** y envía el enlace de invitación a tu pareja.",
+            "Elige un pack (o **Mezcla** para los cuatro) y 8 o 12 rondas, y toca **Empezar**.",
+            "En el mismo sofá, elige **Mismo móvil** y pásalo. A distancia, elige **En línea**, crea una mesa y envía el enlace de invitación a tu pareja.",
             "Cada uno elige su respuesta y luego adivina. Las respuestas se revelan a la vez.",
             "Al final ves cuánto se conocen y un tema que merece una charla."
           ]
@@ -230,7 +230,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Quienes investigan las relaciones hablan a veces de conocer el mundo interior de tu pareja: sus rutinas, esperanzas y pequeñas preferencias. John Gottman lo llamó «mapa del amor». Un juego no puede medir una relación y ninguna puntuación predice nada, pero preguntar y escuchar es una forma agradable de mantener ese mapa al día."
+          text: "Quienes investigan las relaciones hablan a veces de conocer el mundo interior de tu pareja: sus rutinas, esperanzas y pequeñas preferencias. El psicólogo John Gottman lo llama «mapas del amor». Un juego no puede medir una relación y ninguna puntuación predice nada, pero preguntar y escuchar es una forma agradable de mantener ese mapa al día."
         }
       ]
     }
@@ -238,19 +238,19 @@ const article: TranslatedArticle = {
   faq: [
     [
       "¿Qué son buenas preguntas de cuánto me conoces?",
-      "Las buenas son concretas y fáciles de responder: «Mi estación favorita es…», «Cuando estoy estresado/a normalmente…», «Mis vacaciones soñadas son…». Con cuatro respuestas adivinar es divertido y todo se mantiene ligero."
+      "Las buenas son concretas y fáciles de responder: «Mi estación favorita es…», «Cuando me estreso suelo…», «Mis vacaciones soñadas son…». Con cuatro respuestas adivinar es divertido y todo se mantiene ligero."
     ],
     [
       "¿Cómo se juega a cuánto me conoces en pareja?",
-      "Haz una pregunta con cuatro respuestas. Cada uno elige en secreto la que más le va y luego adivina la del otro. Tras la revelación, cada acierto suma un punto."
+      "Haz una pregunta con cuatro respuestas. Cada uno elige en secreto la que más le va y luego adivina la del otro. Al destapar las respuestas, cada acierto suma un punto."
     ],
     [
       "¿Cuántas preguntas conviene hacer?",
-      "De seis a doce es una buena ronda. En el juego una ronda son 8 o 12 cartas, unos cinco a ocho minutos."
+      "De seis a doce es una buena ronda. En el juego una ronda son 8 o 12 cartas, de cinco a ocho minutos."
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y las respuestas se revelan al mismo tiempo."
+      "Sí. Elige **En línea**, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y las respuestas se revelan al mismo tiempo."
     ],
     [
       "¿Es gratis?",

@@ -27,7 +27,7 @@ const article: Article = {
           "Tell me one tiny thing that happened today that only you noticed.",
           "Show me the spot where you usually take our calls.",
           "Pick an object near you and introduce it to me with its backstory.",
-          "What's the coziest corner of your place? Take me there.",
+          "What's the cosiest corner of your place? Take me there.",
           "What did you learn today, big or small? I'd love to hear it.",
         ] },
         { type: "h3", text: "Feelings: say what you miss" },
@@ -67,9 +67,9 @@ const article: Article = {
           "Rate your current snack from 1 to 10 and defend your score.",
           "Staring contest over video! First to smile gets to choose the next card.",
           "Give me your best impression of an animal. I'll guess which one.",
-          "Both of us pick a movie scene to act out in 30 seconds. Let's see who guesses first.",
+          "Take turns acting out a movie scene in 30 seconds while the other guesses which film it is.",
           "Take a screenshot of this call right now and give it a dramatic title.",
-          "Teach me a word or phrase from your language and I'll teach you one of mine.",
+          "Teach me a word or phrase I don't know, and I'll teach you one back.",
           "Rock, paper, scissors, best of five. Winner picks a song for us to listen to together.",
           "Turn on the same song at the same time and dance to it for one minute.",
           "Build the tallest tower you can in 60 seconds from things around you. Show it off!",
@@ -89,7 +89,7 @@ const article: Article = {
           "Skip any card that does not fit the moment. There is no score and no rush.",
           "Save Our future for a calm evening and write down the plans you both like.",
         ] },
-        { type: "tip", text: "Put the phones on a stand, get a drink and a snack on both sides, and agree a start and an end time. A small ritual turns a call into something to look forward to." },
+        { type: "tip", text: "Put the phones on a stand, get a drink and a snack on both sides, and agree on a start and an end time. A small ritual turns a call into something to look forward to." },
       ],
     },
     {
@@ -97,7 +97,7 @@ const article: Article = {
       blocks: [
         { type: "p", text: "Not every call needs a plan, but a loose routine helps when time zones and schedules are tight. Here is one that fits in about 30 minutes:" },
         { type: "table", head: ["Moment", "What to do", "Time"], rows: [
-          ["**Before**", "Agree the time, charge the phones, get a drink and a snack. Dress up a little if you like.", "5 min"],
+          ["**Before**", "Agree on a time, charge the phones, get a drink and a snack. Dress up a little if you like.", "5 min"],
           ["**Open**", "Show your view or what is on your plate: one Daily life card each.", "5 min"],
           ["**Middle**", "Two or three Feelings or Our future cards. Both answer, and each asks \"why?\" once.", "15 min"],
           ["**Play**", "One Video-call fun card to end on a laugh: a doodle, a dance, two truths and a fib.", "5 min"],
@@ -120,8 +120,8 @@ const article: Article = {
       heading: "Play it free online with your partner",
       blocks: [
         { type: "ol", items: [
-          "Open [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), pick a pack (or Mix) and 10 or 20 cards.",
-          "Choose **Together online** and create a table.",
+          "Open [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), pick a pack (or **Mix**) and 10 or 20 cards.",
+          "Choose **Online**, tap **Play a friend**, then **Create table**.",
           "Send the invite link to your partner. Each of you opens it on your own phone or computer: no download, no account.",
           "Start a video or voice call alongside, read the card out loud and both answer.",
           "Finish the round, then talk about your favourite answers or switch to another pack.",

@@ -118,7 +118,7 @@ const article: Article = {
         },
         {
           "type": "tip",
-          "text": "Splits are the point. Matching answers score points, but the answers where you differ give you the best stories of the night."
+          "text": "Splits are the point. Right guesses score points, but the answers where you differ give you the best stories of the night."
         }
       ]
     },
@@ -164,10 +164,10 @@ const article: Article = {
         {
           "type": "ol",
           "items": [
-            "Open [Hot Takes for Couples](/games/hot-takes-questions/) and choose **Same phone** or **Together online**.",
-            "Pick a pack (or Mix) and 10 or 16 rounds, then press Start.",
-            "Playing online? Create the table and send your partner the invite link. They join from their own phone or computer, no account or download needed.",
-            "Each round, tap Agree or Disagree, guess your partner's answer, and see both reveals together. Debate the splits with the rules above."
+            "Open [Hot Takes for Couples](/games/hot-takes-questions/) and choose **Same phone** or **Online**.",
+            "Pick a pack (or **Mix**) and 10 or 16 rounds, then press **Start**.",
+            "Playing online? Tap **Play a friend**, then **Create table**, and send your partner the invite link. They join from their own phone or computer, no account or download needed.",
+            "Each round, tap **Agree** or **Disagree**, guess your partner's answer, and see both answers revealed together. Debate the splits with the rules above."
           ]
         },
         {
@@ -197,7 +197,7 @@ const article: Article = {
     ],
     [
       "Can we play hot takes online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone and the answers are revealed at the same time."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each play on your own phone and the answers are revealed at the same time."
     ],
     [
       "Is Hot Takes for Couples free?",
@@ -209,7 +209,7 @@ const article: Article = {
     ],
     [
       "Are the hot takes about politics?",
-      "No. They are mildly spicy but light: food, home life, romance and entertainment. Politics, religion and anything personal are left out."
+      "No. They are mildly spicy but light: food, home life, romance and entertainment. Politics, religion and anything hurtful are left out."
     ]
   ],
   "related": [

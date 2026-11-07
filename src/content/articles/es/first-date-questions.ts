@@ -11,7 +11,7 @@ const article: TranslatedArticle = {
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "Las mejores **preguntas para una primera cita** empiezan ligeras y se vuelven más cercanas a medida que se relajan: primero fines de semana y comida, luego hipótesis divertidas, después lo que te importa y algo dulce para cerrar. Aquí tienes 60 en cuatro pasos, y puedes jugar la misma baraja en [Preguntas para una primera cita](/es/juegos/preguntas-para-una-primera-cita/), gratis, en un solo móvil con un café o en línea con un enlace.",
+    "Las mejores **preguntas para una primera cita** empiezan ligeras y se vuelven más cercanas a medida que se relajan: primero fines de semana y comida, luego hipótesis divertidas, después lo que te importa y algo dulce para cerrar. Aquí tienes 60 en cuatro pasos, y puedes jugar con las mismas cartas en [Preguntas para una primera cita](/es/juegos/preguntas-para-una-primera-cita/), gratis, en un solo móvil con un café o en línea con un enlace.",
   sections: [
     {
       heading: "60 preguntas para hacer en una primera cita, serie por serie",
@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           "¿Qué dibujos animados de tu infancia sigues queriendo en secreto?",
           "Tienes una tarde libre en una ciudad nueva. ¿Qué haces primero?",
           "Si pudieras dominar al instante una habilidad, ¿cuál sería?",
-          "¿Cuál es la tontería por la que más te has puesto competitivo?",
+          "¿Con qué tontería te pones más competitivo o competitiva?",
         ] },
         { type: "h3", text: "Lo que importa (cuando ya estén a gusto)" },
         { type: "p", text: "Metas, tiempo y forma de comunicarse. Úsalas cuando el ambiente ya sea cómodo." },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
           "Cuando no estás de acuerdo con alguien, ¿qué te ayuda a hablarlo?",
           "¿Qué te da energía y qué te la quita sin que te des cuenta?",
           "¿Cómo imaginas una relación de pareja genial?",
-          "¿Qué riesgo que corriste te alegra de verdad haber corrido?",
+          "¿Qué riesgo te alegra de verdad haber corrido?",
           "¿Cómo te gusta celebrar las buenas noticias?",
           "¿En qué te gustaría mejorar o aprender algo este año?",
           "Más o menos, ¿dónde te gustaría vivir dentro de cinco años?",
@@ -78,7 +78,7 @@ const article: TranslatedArticle = {
         { type: "p", text: "Preguntas dulces y curiosas sobre la propia noche. Dejan un buen recuerdo final." },
         { type: "ul", items: [
           "¿Qué te sacó una sonrisa hoy, aunque fuera pequeña?",
-          "¿Qué es lo que has notado de mí esta noche?",
+          "¿Qué te ha llamado la atención de mí esta noche?",
           "¿Qué te gustaría que hiciéramos la próxima vez?",
           "¿Qué momento de esta noche te gustaría recordar?",
           "¿Qué lugar te encantaría enseñarme algún día?",
@@ -100,14 +100,14 @@ const article: TranslatedArticle = {
       blocks: [
         { type: "p", text: "La curiosidad es genial; la presión, no. Algunos temas funcionan mejor más adelante, cuando hay algo de confianza:" },
         { type: "ul", items: [
-          "**Exparejas y relaciones pasadas.** Un \"¿hace mucho que estás soltero/a?\" breve vale; todo el historial, no.",
+          "**Exparejas y relaciones pasadas.** Un breve «¿llevas tiempo sin pareja?» vale; repasar todo el historial, no.",
           "**Dinero.** Sueldo, deudas y precios pueden esperar.",
-          "**¿A dónde va esto?** Plazos de boda, hijos o convivencia son demasiado para un primer café. (Por eso la única carta sobre hijos del juego dice \"solo si quieres\".)",
+          "**¿Adónde va esto?** Plazos de boda, hijos o convivencia son demasiado para un primer café. (Por eso la única carta sobre hijos del juego dice «solo si quieres».)",
           "**Aspecto, peso o edad.** Pregunta por lo que disfruta la persona, no por cómo se ve.",
           "**Historias familiares o de salud difíciles.** Deja que las cuente cuando y si quiere.",
           "**Entrevistas relámpago.** Cinco preguntas seguidas sin responder ninguna parecen una entrevista de trabajo. Comparte también tu respuesta.",
         ] },
-        { type: "tip", text: "Una buena prueba: ¿te sentirías cómodo/a respondiendo esa pregunta en voz alta a alguien que acabas de conocer? Si sí, adelante." },
+        { type: "tip", text: "Una buena prueba: ¿te resultaría cómodo responder esa pregunta en voz alta a alguien que acabas de conocer? Si sí, adelante." },
       ],
     },
     {
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
         { type: "table", head: ["Cuándo", "Qué hacer", "Serie"], rows: [
           ["Minutos 0-10", "Pidan algo de beber, acomódense y hagan tres o cuatro preguntas ligeras.", "**Rompehielos fáciles**"],
           ["Minutos 10-20", "Pónganse juguetones. Intercambien respuestas tontas y rían juntos.", "**Diversión e hipótesis**"],
-          ["Minutos 20-30", "Hagan una o dos preguntas más profundas y pregunten \"¿por qué?\".", "**Lo que importa**"],
+          ["Minutos 20-30", "Hagan una o dos preguntas más profundas y pregunten «¿por qué?».", "**Lo que importa**"],
           ["Los últimos minutos", "Cuenta qué disfrutaste y propón repetir.", "**Más cerca**"],
         ], caption: "Tómalo como una guía flexible. Si la conversación ya fluye, sigue por ahí." },
       ],
@@ -127,26 +127,26 @@ const article: TranslatedArticle = {
       blocks: [
         { type: "ul", items: [
           "Responde primero y pregunta después. Si empiezas con una respuesta sincera, la otra persona se relaja.",
-          "Pregunta \"¿por qué?\" o \"¿qué historia hay detrás?\" antes de pasar a la siguiente carta. En el seguimiento está lo interesante.",
+          "Pregunta «¿por qué?» o «¿qué historia hay detrás?» antes de pasar a la siguiente carta. En el seguimiento está lo interesante.",
           "Elige unas cuantas, no todas. Cinco o seis preguntas bien seguidas valen más que veinte con prisa.",
-          "Saltar una pregunta siempre está bien. Di \"paso\" con una sonrisa y toma otra.",
+          "Saltar una pregunta siempre está bien. Di «paso» con una sonrisa y toma otra.",
           "Escucha lo que le ilusiona y pregunta por eso. Dice más que cualquier lista.",
         ] },
         { type: "tip", text: "Que las respuestas sean distintas no es un problema. No buscas una coincidencia perfecta, sino lo que hace brillar los ojos a la otra persona." },
       ],
     },
     {
-      heading: "Juega gratis en línea (un móvil o juntos en línea)",
+      heading: "Juega gratis en línea (en un móvil o a distancia)",
       blocks: [
         { type: "table", head: ["Forma de jugar", "Cómo funciona", "Ideal para"], rows: [
-          ["**Un móvil, con un café**", "Se pasan el móvil y leen cada carta en voz alta.", "Cafeterías, paseos, una primera cita en persona"],
-          ["**Juntos en línea**", "Cada uno abre la misma mesa en su dispositivo y ve la misma carta.", "Parejas a distancia, una primera cita por videollamada"],
+          ["**Mismo móvil**", "Se pasan el móvil y leen cada carta en voz alta.", "Cafeterías, paseos, una primera cita en persona"],
+          ["**En línea**", "Cada uno abre la misma mesa en su dispositivo y ve la misma carta.", "Parejas a distancia, una primera cita por videollamada"],
           ["**Solo esta lista**", "Elige algunas preguntas de arriba y tenlas en mente.", "Cuando prefieres dejar el móvil guardado"],
         ] },
         { type: "ol", items: [
-          "Abre [Preguntas para una primera cita](/es/juegos/preguntas-para-una-primera-cita/) y elige una serie (o **Mezcla**) y 10 o 20 cartas, luego pulsa **Empezar**.",
-          "Con un solo móvil, pásenlo de uno a otro. Para jugar a distancia, elige **Juntos en línea**, crea una mesa y envía el enlace de invitación a tu cita. Lo abre en su móvil u ordenador, sin cuenta.",
-          "Túrnense para leer la carta en voz alta. Los dos responden, mucho o poco, y haces una pregunta de seguimiento.",
+          "Abre [Preguntas para una primera cita](/es/juegos/preguntas-para-una-primera-cita/) y elige una serie (o **Mezcla**) y 10 o 20 cartas, y toca **Empezar**.",
+          "Con un solo móvil, pásenlo de uno a otro. Para jugar a distancia, elige **En línea**, crea una mesa y envía el enlace de invitación a tu cita. Lo abre en su móvil u ordenador, sin cuenta.",
+          "Túrnense para leer la carta en voz alta. Respondan los dos, con mucho o poco detalle, y hagan una pregunta de seguimiento.",
           "Salta las cartas que no te apetezcan. No hay puntos ni respuestas correctas.",
           "Cuando se acaben las cartas, empieza otra serie o termina con **Más cerca** para cerrar con algo dulce.",
         ] },
@@ -156,10 +156,10 @@ const article: TranslatedArticle = {
   ],
   faq: [
     ["¿Qué preguntas son buenas para una primera cita?", "Empieza con temas fáciles como el trabajo, los fines de semana, la comida y los lugares favoritos, y pasa luego a hipótesis divertidas y a unas pocas preguntas sobre lo que te importa. Las 60 de arriba siguen justo ese orden."],
-    ["¿Qué son buenas preguntas para conocerse?", "Las mejores son abiertas y fáciles de responder, como \"¿Cómo es tu domingo perfecto y tranquilo?\" o \"¿Qué pequeña cosa te mejora siempre el día?\". Sirven para citas, amistades nuevas y compañeros de equipo."],
+    ["¿Qué son buenas preguntas para conocerse?", "Las mejores son abiertas y fáciles de responder, como «¿Cómo es tu domingo perfecto y tranquilo?» o «¿Qué pequeña cosa te mejora siempre el día?». Sirven para citas, amistades nuevas y compañeros de equipo."],
     ["¿Cuántas preguntas hacer en una primera cita?", "No hay un número. Unas pocas con seguimiento de verdad bastan, y el resto puede ser conversación normal. Busca un ida y vuelta, no una entrevista."],
-    ["¿Qué no se debe preguntar en una primera cita?", "A la mayoría le gusta dejar para después las exparejas, el dinero, los plazos de boda o hijos y los temas familiares o de salud difíciles. Nunca comentes el aspecto, y comparte tus respuestas en vez de lanzar preguntas."],
-    ["¿Podemos jugar en línea o por videollamada?", "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu cita. Los dos ven la misma carta a la vez, así que funciona bien para una primera cita a distancia o por videollamada."],
+    ["¿Qué no se debe preguntar en una primera cita?", "Mejor dejar para más adelante las exparejas, el dinero, los plazos de boda o hijos y los temas familiares o de salud difíciles. Nunca comentes el aspecto, y comparte tus respuestas en vez de lanzar preguntas."],
+    ["¿Podemos jugar en línea o por videollamada?", "Sí. Elige **En línea**, crea una mesa y envía el enlace a tu cita. Los dos ven la misma carta a la vez, así que funciona bien para una primera cita a distancia o por videollamada."],
     ["¿Es gratis Preguntas para una primera cita?", "Sí. Es gratis, sin descargas ni cuenta, en móvil o en ordenador. Pueden usar un solo móvil entre los dos o jugar en línea con un enlace."],
   ],
   related: ["date-night-questions", "deep-questions-for-couples", "card-games-for-couples"],

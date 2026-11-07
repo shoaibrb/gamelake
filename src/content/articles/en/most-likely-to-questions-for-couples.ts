@@ -19,7 +19,7 @@ const article: Article = {
         },
         {
           "type": "h3",
-          "text": "Daily life: keys, snooze buttons and cooking"
+          "text": "Daily life: keys, toast and morning coffee"
         },
         {
           "type": "ul",
@@ -42,7 +42,7 @@ const article: Article = {
         },
         {
           "type": "h3",
-          "text": "Just for fun: dancing, karaoke and pranks"
+          "text": "Just for fun: dancing, karaoke and games"
         },
         {
           "type": "ul",
@@ -104,7 +104,7 @@ const article: Article = {
             "Who is more likely to win the lottery and stay totally calm?",
             "Who is more likely to take a risk on a wild idea?",
             "Who is more likely to make friends fastest in a new city?",
-            "Who is more likely to dye their hair a bold color on a whim?",
+            "Who is more likely to dye their hair a bold colour on a whim?",
             "Who is more likely to ask for a raise and get it?",
             "Who is more likely to say \"let's just go\" and book the trip?"
           ]
@@ -193,10 +193,10 @@ const article: Article = {
         {
           "type": "ol",
           "items": [
-            "Open [Who's More Likely To](/games/whos-more-likely-to-questions/) and choose a pack, or Mix for a bit of everything, and 12 or 20 cards.",
-            "On one phone, sit side by side and pass it around. To play at a distance, choose Together online, create a table and send your partner the invite link: no account or download.",
+            "Open [Who's More Likely To](/games/whos-more-likely-to-questions/) and choose a pack, or **Mix** for a bit of everything, and 12 or 20 cards.",
+            "On one phone, sit side by side and pass it around. To play at a distance, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the invite link: no account or download.",
             "Read the card, count to three and point.",
-            "Tap Next card, and switch packs any time to change the mood."
+            "Tap **Next card** to move on. To change the mood, start a new game with another pack."
           ]
         },
         {
@@ -210,7 +210,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Most likely to is a game of how you see each other. It is light, it asks for stories rather than facts, and laughing together is a nice way to spend time. It is meant for fun, not as a test or a measure of your relationship."
+          "text": "\"Most likely to\" is a game about how you see each other. It is light, it asks for stories rather than facts, and laughing together is a nice way to spend time. It is meant for fun, not as a test or a measure of your relationship."
         }
       ]
     }
@@ -222,7 +222,7 @@ const article: Article = {
     ],
     [
       "How do you play most likely to?",
-      "Read a question aloud, count to three and both point at who it describes: yourself or your partner. Then tell the story. You can keep score by counting matching points, but it is optional."
+      "Read a question aloud, count to three and both point at who it describes: yourself or your partner. Then tell the story. You can score a point each time you both point at the same person, but it is optional."
     ],
     [
       "Are \"who's more likely to\" questions the same thing?",
@@ -230,7 +230,7 @@ const article: Article = {
     ],
     [
       "Can we play most likely to online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone and see the same cards at the same time."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each use your own phone and see the same cards at the same time."
     ],
     [
       "Is it free?",

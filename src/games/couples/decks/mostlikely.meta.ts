@@ -21,11 +21,11 @@ export const mostlikely: DeckMeta = {
   },
   "blurb": {
     "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
-    "es": "Cuenten hasta tres y señalen: ¿tú o tu pareja? 100 preguntas divertidas de «quién es más probable que» para parejas.",
-    "pt": "Contem até três e apontem: você ou seu par? 100 perguntas divertidas de «quem é mais provável» para casais.",
+    "es": "Contad hasta tres y señalad: ¿tú o tu pareja? 100 preguntas divertidas de «quién es más probable que» para parejas.",
+    "pt": "Contem até três e apontem: você ou seu par? 100 perguntas divertidas de \"quem é mais provável\" para casais.",
     "tr": "Üçe kadar sayın ve gösterin: sen mi, partnerin mi? Çiftler için 100 eğlenceli «hangimiz daha olası» sorusu.",
-    "fr": "Comptez jusqu'à trois et pointez : toi ou ton partenaire ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
-    "de": "Zählt bis drei und zeigt: du oder dein Partner? 100 lustige „Wer würde eher“-Fragen für Paare."
+    "fr": "Comptez jusqu'à trois et pointez : toi ou l'autre ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
+    "de": "Zählt bis drei und zeigt: du oder ich? 100 lustige „Wer würde eher“-Fragen für Paare."
   },
   "quickstart": {
     "en": [
@@ -34,9 +34,9 @@ export const mostlikely: DeckMeta = {
       "Agree or not, tell the story behind it and laugh."
     ],
     "es": [
-      "Lean la carta y cuenten hasta tres juntos.",
-      "Los dos señalan a quién creen que es: tú o tu pareja.",
-      "Coincidan o no, cuenten la historia y rían."
+      "Leed la carta y contad hasta tres juntos.",
+      "Los dos señaláis a quien creéis: a ti o a tu pareja.",
+      "Coincidáis o no, contad la historia y reíos."
     ],
     "pt": [
       "Leiam a carta e contem até três juntos.",
@@ -45,35 +45,35 @@ export const mostlikely: DeckMeta = {
     ],
     "tr": [
       "Kartı okuyun, sonra birlikte üçe kadar sayın.",
-      "İkiniz de kimin olduğunu düşündüğünüzü gösterin: sen ya da partnerin.",
+      "İkiniz de sizce kim olduğunu gösterin: kendiniz ya da partneriniz.",
       "Aynı fikirde olun ya da olmayın, hikâyesini anlatıp gülün."
     ],
     "fr": [
       "Lisez la carte, puis comptez jusqu'à trois ensemble.",
-      "Pointez tous les deux qui vous pensez que c'est : vous ou l'autre.",
+      "Pointez tous les deux la bonne personne : vous ou l'autre.",
       "D'accord ou pas, racontez l'histoire et riez."
     ],
     "de": [
       "Lest die Karte und zählt zusammen bis drei.",
-      "Zeigt beide auf den, den ihr meint: euch selbst oder den anderen.",
-      "Einig oder nicht: erzählt die Geschichte dazu und lacht."
+      "Zeigt gleichzeitig auf euch selbst oder aufeinander.",
+      "Einig oder nicht: Erzählt die Geschichte dazu und lacht."
     ]
   },
   "intro": {
     "en": "Each card asks who is more likely to do something. Read it out loud, count to three, then both point at who you think it is: yourself or your partner. Agree or not, there is always a story to tell.",
-    "es": "Cada carta pregunta quién es más probable que haga algo. Léanla en voz alta, cuenten hasta tres y señalen los dos a quien creen que es: ustedes mismos o su pareja. Coincidan o no, siempre hay una historia que contar.",
-    "pt": "Cada carta pergunta quem é mais provável de fazer algo. Leiam em voz alta, contem até três e os dois apontam quem acham que é: você mesmo ou seu par. Concordando ou não, sempre tem uma história para contar.",
+    "es": "Cada carta pregunta quién de los dos es más probable que haga algo. Leedla en voz alta, contad hasta tres y señalad los dos a quien creáis: a vosotros mismos o al otro. Coincidáis o no, siempre hay una historia que contar.",
+    "pt": "Cada carta pergunta quem tem mais chance de fazer algo. Leiam em voz alta, contem até três e os dois apontam quem acham que é: você ou seu par. Concordando ou não, sempre tem uma história para contar.",
     "tr": "Her kart, kimin bir şeyi yapma ihtimalinin daha yüksek olduğunu sorar. Yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi. Aynı fikirde olsanız da olmasanız da anlatacak bir hikâye çıkar.",
-    "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne que vous pensez : vous-même ou votre partenaire. D'accord ou non, il y a toujours une histoire à raconter.",
-    "de": "Jede Karte fragt, wer eher etwas tun würde. Lest sie laut vor, zählt bis drei und zeigt dann beide auf den, den ihr meint: auf euch selbst oder auf den anderen. Ob ihr euch einig seid oder nicht, es gibt immer eine Geschichte dazu."
+    "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne qui vous semble la bonne : vous-même ou l'autre. D'accord ou non, il y a toujours une histoire à raconter.",
+    "de": "Jede Karte fragt, wer von euch eher etwas tun würde. Lest sie laut vor, zählt bis drei und zeigt gleichzeitig auf die Person, die ihr meint: auf euch selbst oder aufeinander. Ob ihr euch einig seid oder nicht, es gibt immer eine Geschichte dazu."
   },
   "hint": {
     "en": "Read it out loud, count to three and both point: you or your partner.",
-    "es": "Léela en voz alta, cuenten hasta tres y señalen: tú o tu pareja.",
+    "es": "Léela en voz alta, contad hasta tres y señalad: ¿tú o tu pareja?",
     "pt": "Leia em voz alta, contem até três e apontem: você ou seu par.",
-    "tr": "Yüksek sesle oku, üçe kadar sayın ve gösterin: sen ya da partnerin.",
-    "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : toi ou l'autre.",
-    "de": "Lies sie laut vor, zählt bis drei und zeigt: du oder dein Partner."
+    "tr": "Yüksek sesle okuyun, üçe kadar sayın ve gösterin: kendiniz mi, partneriniz mi?",
+    "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : vous ou l'autre.",
+    "de": "Lies sie laut vor, zählt bis drei und zeigt auf euch selbst oder aufeinander."
   },
   "packs": [
     {

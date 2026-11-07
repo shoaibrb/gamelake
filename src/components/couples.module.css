@@ -18,6 +18,29 @@
   gap: 6px;
   min-width: 0;
 }
+/* Cards in a row line up: the card and its line share the row heights. */
+@supports (grid-template-rows: subgrid) {
+  .grid {
+    row-gap: 0;
+  }
+  .item {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 6px;
+    padding-bottom: var(--space-4);
+  }
+  .item > :first-child {
+    height: 100%;
+  }
+}
+@media (max-width: 640px) {
+  @supports (grid-template-rows: subgrid) {
+    .item {
+      padding-bottom: 12px;
+    }
+  }
+}
 .tag {
   margin: 0 4px;
   font-size: 13px;

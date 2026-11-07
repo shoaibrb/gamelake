@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "44 opiniões polêmicas leves para casais, por pacote, com regras para discutir com carinho. Jogue grátis online com seu par, mesmo à distância.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "As melhores **opiniões polêmicas para casais** são opiniões leves e divertidas com as quais você pode concordar ou discordar, como \"Abacaxi combina com pizza\", seguidas de um palpite sobre o que seu par pensa. Aqui estão 44 do jogo, por pacote, com regras para uma discussão carinhosa. Você pode [jogar grátis online](/pt/jogos/opinioes-polemicas-para-casais/) em um só celular ou juntos com um link de convite.",
+  "answer": "As melhores **opiniões polêmicas para casais** são afirmações leves e divertidas para concordar ou discordar, como \"Abacaxi combina com pizza\", seguidas de um palpite sobre o que seu par pensa. Aqui estão 44 do jogo, por pacote, com regras para uma discussão carinhosa. Você pode [jogar grátis online](/pt/jogos/opinioes-polemicas-para-casais/) em um só celular ou juntos com um link de convite.",
   "sections": [
     {
       "heading": "44 opiniões polêmicas para casais, por pacote",
       "blocks": [
         {
           "type": "p",
-          "text": "Leia cada uma em voz alta, responda concordo ou discordo e adivinhe a resposta do seu par antes da revelação. Cada linha é uma carta de verdade de [Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/) no GameLake, então você pode usar esta página como lista ou jogar as cartas no jogo. Nenhuma fala de política ou religião: foram feitas para rir."
+          "text": "Leia cada uma em voz alta, responda concordo ou discordo e adivinhe a resposta do seu par antes da revelação. Cada linha é uma carta do jogo [Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/) no GameLake, então você pode usar esta página como lista ou jogar as cartas no jogo. Nenhuma fala de política ou religião: foram feitas para rir."
         },
         {
           "type": "h3",
@@ -34,7 +34,7 @@ const article: TranslatedArticle = {
             "Cozinhar juntos é mais divertido do que sair para comer",
             "Pedir comida e comer no sofá ganha de mesa de restaurante",
             "Sobras ficam mais gostosas no dia seguinte",
-            "Sorvete é comida para o ano inteiro, até na neve",
+            "Sorvete é comida para o ano inteiro, até no frio",
             "O café sempre fica melhor quando outra pessoa faz"
           ]
         },
@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
             "Ficar agarradinho vendo filme ganha de qualquer saída",
             "Apelidos carinhosos são adoráveis, quanto mais bregas melhor",
             "Toda semana deveria ter uma noite de encontro",
-            "Planejar o encontro é mais divertido do que ser levado",
+            "Planejar o encontro é mais divertido do que só aparecer",
             "Um bilhete escrito à mão ganha sempre de uma mensagem",
             "Todo casal deveria ter uma música só sua",
             "Provocar de leve é a melhor forma de flertar",
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "**Primeiro responder, depois falar.** Os dois escolhem concordo ou discordo e adivinham a resposta do outro antes de alguém explicar.",
-            "**Defenda, não ataque.** Diga o que você gosta na sua opinião, nunca o que está errado na do outro.",
+            "**Defenda, não ataque.** Explique por que você pensa assim, sem dizer que o outro está errado.",
             "**Troquem de lado por um minuto.** Defenda a posição do seu par da melhor forma que puder. É mais engraçado do que parece.",
             "**Peça a história.** A maioria das opiniões nasce de uma lembrança, como aquela pizza das férias. Pergunte: \"de onde vem isso?\".",
             "**Aceitem o empate.** Vale discordar numa boa. Ganha quem fizer o outro rir."
@@ -119,7 +119,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "As divergências são o ponto. Coincidir rende pontos, mas as respostas diferentes rendem as melhores histórias da noite."
+          "text": "As divergências são o ponto. Acertar o palpite rende pontos, mas as respostas diferentes rendem as melhores histórias da noite."
         }
       ]
     },
@@ -151,7 +151,7 @@ const article: TranslatedArticle = {
             ],
             [
               "**Diversão e cultura**",
-              "Leve e de conversa",
+              "Leve e bom de papo",
               "Aquecimento para o filme, viagens de carro"
             ]
           ],
@@ -166,8 +166,8 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abra [Opiniões polêmicas para casais](/pt/jogos/opinioes-polemicas-para-casais/) e escolha **Mesmo celular** ou **Online**.",
-            "Escolha um pacote (ou Mistura) e 10 ou 16 rodadas, e aperte Começar.",
-            "Jogando online? Crie a mesa e mande o link de convite para o seu par. Ele entra pelo próprio celular ou computador, sem conta nem download.",
+            "Escolha um pacote (ou Mistura) e 10 ou 16 rodadas, e toque em Começar.",
+            "Jogando online? Toque em Jogar com um amigo e mande o link de convite para o seu par, que entra pelo próprio celular ou computador, sem conta nem download.",
             "A cada rodada, toque em Concordo ou Discordo, adivinhe a resposta do seu par e vejam juntos a revelação. Debatam as divergências com as regras acima."
           ]
         },
@@ -190,18 +190,18 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quais são boas opiniões polêmicas para casais?",
-      "As melhores são leves e divertidas: comida, hábitos, encontros e cultura pop, como \"Café da manhã no jantar é a melhor refeição da semana\" ou \"Planejar o encontro é mais divertido do que ser levado\". Esta página tem 44 e o jogo tem 80."
+      "As melhores são leves e divertidas: comida, hábitos, encontros e cultura pop, como \"Café da manhã no jantar é a melhor refeição da semana\" ou \"Planejar o encontro é mais divertido do que só aparecer\". Esta página tem 44 e o jogo tem 80."
     ],
     [
       "Como jogar opiniões polêmicas com o seu par?",
-      "Leia uma opinião, escolha em segredo concordo ou discordo e adivinhe o que seu par escolheu. Revelem juntos, marquem um ponto por palpite certo e debatam as que dividiram vocês."
+      "Leia uma opinião, escolha em segredo concordo ou discordo e adivinhe o que seu par escolheu. Vejam as respostas juntos, ganhem um ponto por palpite certo e debatam as que dividiram vocês."
     ],
     [
       "Dá para jogar online ou à distância?",
-      "Dá. Escolha Online, crie uma mesa e mande o link para o seu par. Cada um joga no próprio celular e as respostas aparecem ao mesmo tempo."
+      "Dá. Escolha Online, toque em Jogar com um amigo e mande o link para o seu par. Cada um joga no próprio celular e as respostas aparecem ao mesmo tempo."
     ],
     [
-      "Opiniões polêmicas para casais é grátis?",
+      "O jogo Opiniões polêmicas para casais é grátis?",
       "É. Dá para jogar de graça no navegador, sem download e sem conta."
     ],
     [
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
     ],
     [
       "As opiniões são sobre política?",
-      "Não. São levemente picantes, mas leves: comida, vida em casa, romance e entretenimento. Política, religião e assuntos pessoais ficam de fora."
+      "Não. Têm um tempero de polêmica, mas são leves: comida, vida em casa, romance e entretenimento. Política, religião e assuntos pessoais ficam de fora."
     ]
   ],
   "related": [

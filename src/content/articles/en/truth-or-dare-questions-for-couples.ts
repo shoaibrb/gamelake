@@ -8,7 +8,7 @@ const article: Article = {
   "description": "44 truth or dare questions for couples: honest truths, harmless dares, silly picks and safe rules. Play free online with your partner, even long distance.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "The best **truth or dare questions for couples** are sweet, funny and easy to say yes to: honest questions about your memories together, plus small dares you can do on the couch. Below are 44 ideas from the real deck, and you can [play them free online](/games/truth-or-dare-for-couples/) on one phone or together from a distance. Anything can be skipped, and nothing is risky.",
+  "answer": "The best **truth or dare questions for couples** are sweet, funny and easy to say yes to: honest questions about your memories together, plus small dares you can do on the sofa. Below are 44 ideas from the real deck, and you can [play them free online](/games/truth-or-dare-for-couples/) on one phone or together from a distance. Anything can be skipped, and nothing is risky.",
   "sections": [
     {
       "heading": "Truth or dare questions for couples",
@@ -85,7 +85,7 @@ const article: Article = {
             "Which famous movie couple are we most like, and which one are we not?",
             "Create a secret couple code word and decide what it means.",
             "What would we name our imaginary pet, and what would it do all day?",
-            "Rename your partner's phone contact to something silly. Keep it for a day."
+            "Rename your partner in your phone contacts to something silly. Keep it for a day."
           ]
         }
       ]
@@ -127,7 +127,7 @@ const article: Article = {
             ],
             [
               "**Dare**",
-              "40 harmless things to do on the couch",
+              "40 harmless things to do on the sofa",
               "Getting moving and laughing"
             ],
             [
@@ -150,7 +150,7 @@ const article: Article = {
             "Do dares on camera if you are apart: a dance, a poem or a selfie works over video.",
             "Mix one truth, one dare and one silly card for a good rhythm.",
             "Keep a note of your favourite answers and turn them into a real date.",
-            "Stop while you are still laughing. Five to ten cards is plenty."
+            "Stop while you are still laughing. You don't have to finish the set."
           ]
         }
       ]
@@ -162,10 +162,10 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Open [Truth or Dare for Couples](/games/truth-or-dare-for-couples/). No download and no account are needed.",
-            "Choose a pack (Truth, Dare, Silly or Mix) and 12 or 20 cards.",
-            "On one phone, press Start and pass it back and forth. To play at a distance, choose **Online**, create a table and send your partner the link.",
-            "Read each card out loud, answer or do it together, and tap Next to skip any card.",
-            "When you finish, tap **Keep discovering** for a fresh set."
+            "Choose a pack (Truth, Dare, Silly or **Mix**) and 12 or 20 cards.",
+            "On one phone, press Start and pass it back and forth. To play at a distance, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the link.",
+            "Read each card out loud, answer it or do the dare, then tap **Next card**. It also skips any card you'd rather not do.",
+            "When you finish, tap **Play again** for a fresh set, or **New cards** to choose another pack."
           ]
         },
         {
@@ -178,11 +178,11 @@ const article: Article = {
   "faq": [
     [
       "What are good truth or dare questions for couples?",
-      "The best ones are warm and light: \"What is a memory of us that always makes you smile?\" or a dare like a one-minute shoulder rub. This guide lists 44, all from GameLake's deck."
+      "The best ones are warm and light: \"What is a memory of us that always makes you smile?\" or a dare like a one-minute shoulder rub. This guide lists 44, and every card comes from GameLake's deck."
     ],
     [
       "How do you play truth or dare as a couple?",
-      "Take turns reading a card aloud. A truth is a question you answer honestly, a dare is a small action you do together. There are no winners, and any card can be skipped."
+      "Take turns reading a card aloud. A truth is a question you answer honestly; a dare is a small, playful thing to do. There are no winners, and any card can be skipped."
     ],
     [
       "What are some good dares for couples?",
@@ -190,7 +190,7 @@ const article: Article = {
     ],
     [
       "Can we play truth or dare online or long distance?",
-      "Yes. Choose Online, create a table and send your partner the link. You see the same card at the same moment and can do the dares over a video call."
+      "Yes. Choose **Online**, create a table and send your partner the link. You see the same card at the same moment and can do the dares over a video call."
     ],
     [
       "Is it free?",
@@ -198,7 +198,7 @@ const article: Article = {
     ],
     [
       "Do we need alcohol or risky dares?",
-      "No. Every dare is safe and can be done on the couch with nothing extra. We suggest leaving alcohol out so everyone feels comfortable."
+      "No. Every dare is safe and can be done on the sofa with nothing extra. We suggest leaving alcohol out so everyone feels comfortable."
     ]
   ],
   "related": [

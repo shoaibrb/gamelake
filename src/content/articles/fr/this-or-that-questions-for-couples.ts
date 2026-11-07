@@ -20,8 +20,8 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Façon de jouer", "Comment ça se passe", "Idéal pour"],
           rows: [
-            ["**Tir rapide**", "Enchaînez les questions, répondez en une seconde, sans expliquer.", "Briser la glace, les trajets en voiture"],
-            ["**Devine mon choix**", "Choisissez, puis devinez le choix de votre partenaire. Un point par bonne réponse.", "Les couples qui aiment un petit jeu"],
+            ["**En rafale**", "Enchaînez les questions, répondez en une seconde, sans expliquer.", "Briser la glace, les trajets en voiture"],
+            ["**Devine mon choix**", "Choisissez, puis devinez le choix de votre partenaire. Un point par bonne réponse.", "Les couples qui aiment un peu de compétition"],
             ["**L'échelle du pourquoi**", "Après chaque réponse, demandez une fois « pourquoi ? », puis « quel souvenir as-tu de ça ? ».", "Les soirées à deux, les longs appels"],
           ],
           caption: "[Ceci ou Cela sur GameLake](/fr/jeux/ceci-ou-cela/) est construit autour de « devine mon choix », avec de la place pour un pourquoi après chaque révélation.",
@@ -43,18 +43,18 @@ const article: TranslatedArticle = {
         },
         {
           type: "table",
-          head: ["Le choix", "Une bonne question de suite"],
+          head: ["Le choix", "Une question pour aller plus loin"],
           rows: [
             ["Tout planifier **ou** se laisser porter", "Comment organiser notre prochain voyage ?"],
             ["Une fête surprise **ou** une fête tranquille", "Comment veux-tu fêter ton prochain anniversaire ?"],
-            ["Un mot écrit à la main **ou** un message vocal", "Quand te sens-tu le plus aimé(e) ?"],
+            ["Un mot écrit à la main **ou** un message vocal", "Quelle attention te touche le plus ?"],
             ["Dîner au restaurant **ou** cuisiner ensemble", "Quel plat devrions-nous apprendre à cuisiner ensemble ?"],
             ["Un pique-nique **ou** un dîner aux chandelles", "Quel a été ton rendez-vous préféré jusqu'ici ?"],
           ],
         },
         {
           type: "tip",
-          text: "Si vous choisissez différemment, demandez « qu'est-ce que tu aimes dans le tien ? » plutôt que « pourquoi pas le mien ? ». Vous collectez des informations, vous ne tranchez pas un vote.",
+          text: "Si vous choisissez différemment, demandez « Qu'est-ce qui te plaît dans ton choix ? » plutôt que « Pourquoi pas le mien ? ». Vous êtes là pour découvrir l'autre, pas pour départager un vote.",
         },
       ],
     },
@@ -65,8 +65,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Ouvrez [Ceci ou Cela](/fr/jeux/ceci-ou-cela/) et choisissez **En ligne**, puis **Jouer avec un ami**.",
-            "Choisissez un pack (Soirée en amoureux est un bon début) et 8 ou 12 manches, puis créez la table.",
-            "Envoyez à votre partenaire le lien ou le code à 6 lettres. Il vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
+            "Choisissez un pack (Soirée en amoureux est un bon début) et 8 ou 12 manches, puis touchez **Créer la table**.",
+            "Envoyez à votre partenaire le lien ou le code de la table. Il ou elle vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
             "Vous choisissez tous les deux, vous devinez tous les deux, et les réponses sont dévoilées en même temps.",
           ],
         },
@@ -82,8 +82,8 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Jouez **Les 5 du jour** à la même heure chaque jour : trois minutes, les mêmes cinq questions pour vous deux.",
-            "Changez de pack chaque semaine : au quotidien, puis soirée en amoureux, puis voyage, puis rêves.",
+            "Jouez **Les 5 du jour** à la même heure chaque jour : trois minutes, les cinq mêmes questions pour vous deux.",
+            "Changez de pack chaque semaine : Au quotidien, puis Soirée en amoureux, puis Voyage, puis Rêves.",
             "Notez vos réponses préférées et vos surprises. Elles feront de belles idées pour le prochain rendez-vous.",
           ],
         },
@@ -93,9 +93,9 @@ const article: TranslatedArticle = {
   faq: [
     ["Quelles sont les bonnes questions Ceci ou Cela pour couples ?", "Les bonnes questions pour couples mêlent le léger et le personnel : dîner dehors ou cuisiner ensemble, observer les étoiles ou les lumières de la ville, une fête surprise ou une fête tranquille. Le pack Soirée en amoureux de Ceci ou Cela sur GameLake en compte 20."],
     ["Comment jouer à Ceci ou Cela avec son partenaire ?", "Choisissez chacun votre tour entre deux options et dites pourquoi. Dans la version « devine mon choix », vous choisissez tous les deux, puis vous devinez le choix de l'autre, et chaque bonne réponse rapporte un point."],
-    ["Les couples à distance peuvent-ils jouer à Ceci ou Cela en ligne ?", "Oui. Choisissez En ligne, créez une table, envoyez le lien à votre partenaire et jouez de n'importe où. Vous voyez les mêmes questions et les réponses sont dévoilées en même temps."],
-    ["Et si nous avons un score bas ?", "Un score bas veut simplement dire qu'il y a encore à découvrir. Hops relèvera une réponse dont il vaut la peine de parler, et le bouton « Continuer à découvrir » lance une nouvelle série de questions."],
-    ["Combien de temps dure une partie ?", "Huit manches durent environ cinq minutes et douze manches environ huit. Les 5 du jour prennent à peu près trois minutes."],
+    ["Les couples à distance peuvent-ils jouer à Ceci ou Cela en ligne ?", "Oui. Choisissez En ligne, puis Jouer avec un ami, créez la table, envoyez le lien à votre partenaire et jouez de n'importe où. Vous voyez les mêmes questions et les réponses sont dévoilées en même temps."],
+    ["Et si nous avons un score bas ?", "Un score bas veut simplement dire qu'il y a encore à découvrir. Hops vous propose une réponse « À discuter ensemble », et le bouton « Continuer à découvrir » lance une nouvelle série de questions."],
+    ["Combien de temps dure une partie ?", "Huit manches durent environ cinq minutes, douze manches environ sept. Les 5 du jour prennent à peu près trois minutes."],
   ],
   related: ["this-or-that-questions", "how-well-do-you-know-your-partner", "card-games-for-couples"],
 };

@@ -15,7 +15,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Every question below is a real card from [Date Night Questions](/games/date-night-questions/). These conversation starters for couples work as questions to ask on a date night anywhere: at a restaurant table, on the sofa or on a video call. Pick the setting that fits your evening, read one aloud and take turns answering."
+          "text": "Every question below is a real card from [Date Night Questions](/games/date-night-questions/). They work anywhere: at a restaurant table, on the sofa or on a video call. Pick the setting that fits your evening, read one aloud and take turns answering."
         },
         {
           "type": "h3",
@@ -71,8 +71,8 @@ const article: Article = {
             "Plan our next date in 60 seconds. Where, when and who picks the music?",
             "Would you rather have a long walk at sunset or a late dinner under string lights?",
             "Name a food from another country you would love to try with me.",
-            "What is a small adventure we could have this weekend for under ten dollars?",
-            "If we had a free Saturday and a full tank of gas, which direction do we drive?",
+            "What is a small adventure we could have this weekend that costs next to nothing?",
+            "If we had a free Saturday and a full tank, which way would we drive?",
             "Two-minute challenge: write down three date ideas each, then swap and pick one.",
             "What is your dream picnic: where, what is in the basket and who is not invited?",
             "Plan our dream weekend in 60 seconds. Where do we go, and who packs?",
@@ -98,7 +98,7 @@ const article: Article = {
             "Three words you would use to describe how I make you feel. Go.",
             "Write a one-line love note to your partner on a napkin or phone, and hand it over.",
             "If you could bottle one moment from our story and keep it forever, which one?",
-            "Say thank you for one thing your partner did recently that you did not mention."
+            "Thank your partner for one thing they did recently that you never mentioned."
           ]
         }
       ]
@@ -108,14 +108,14 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "No time to plan? This is a simple evening built around the cards. Open [the game](/games/date-night-questions/), choose **Mix** (or a pack) and 20 cards, and follow the clock."
+          "text": "No time to plan? Here is a simple evening built around the cards. Open [the game](/games/date-night-questions/), choose **Mix** and 20 cards, and follow the clock. The cards come shuffled, so skip ahead until you find one that fits each stage."
         },
         {
           "type": "table",
           "head": [
             "Minutes",
             "What you do",
-            "Cards to draw"
+            "Cards"
           ],
           "rows": [
             [
@@ -135,7 +135,7 @@ const article: Article = {
             ],
             [
               "**30 to 38**",
-              "Do one of the two-minute activities, like planning a weekend in 60 seconds.",
+              "Do one of the activity cards, like drawing each other from memory.",
               "1 or 2 activity cards"
             ],
             [
@@ -174,10 +174,10 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Open [Date Night Questions](/games/date-night-questions/) on your phone or computer. No download or account is needed.",
-            "Choose how to play: **Same phone** (pass it back and forth) or **Together online** if you are apart.",
-            "For online, create a table and send your partner the invite link. They join from their own device.",
+            "Choose how to play: **Same phone** (pass it back and forth) or **Online** if you are apart.",
+            "For online, tap **Play a friend**, then **Create table**, and send your partner the invite link. They join from their own device.",
             "Pick a pack (Fun & Playful, Cosy Night In, Out & About, Sweet Nothings) or Mix, and choose 10 or 20 cards.",
-            "Read each card aloud, answer in your own words and tap the next card when you have finished talking."
+            "Read each card aloud, answer in your own words and tap **Next card** when you have finished talking."
           ]
         },
         {
@@ -202,7 +202,7 @@ const article: Article = {
     ],
     [
       "Can we play date night questions online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone, so it works on a video call too."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each use your own phone, so it works on a video call too."
     ],
     [
       "Is Date Night Questions free?",

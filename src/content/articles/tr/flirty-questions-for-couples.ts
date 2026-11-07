@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Buradaki her şey ölçülü: flörtöz ama asla sınırı aşmayan. Sırayla bir soruyu sesli okuyun, istediğiniz kadar ayrıntıyla cevaplayın ve o anın havasına uymayanı geçin. Bir aydır da yirmi yıldır da birlikte olanlar için uygundur ve herkese göre yazıldı: erkek arkadaşın, kız arkadaşın ya da partnerin, fark etmez."
+          "text": "Buradaki her soru ölçülü: flörtöz ama asla sınırı aşmayan cinsten. Sırayla bir soruyu sesli okuyun, istediğiniz kadar ayrıntıyla cevaplayın ve o anın havasına uymayanı geçin. Bir aydır da yirmi yıldır da birlikte olanlara uygundur ve herkes için yazıldı: erkek arkadaşın, kız arkadaşın, eşin ya da partnerin, fark etmez."
         },
         {
           "type": "h3",
@@ -27,18 +27,18 @@ const article: TranslatedArticle = {
           "items": [
             "Bende ilk fark ettiğin şey neydi?",
             "Benden duyduğun hangi iltifat hâlâ aklında?",
-            "Yanımda ilk ne zaman kelebekler uçuştu içinde?",
-            "Hiç uğraşmadan seni gülümseten şeyim ne?",
+            "Yanımdayken içinde ilk ne zaman kelebekler uçuştu?",
+            "Hiç çabalamadan seni gülümseten neyim var?",
             "Dış görünüşümde gizliden gizliye en çok neyi seviyorsun?",
             "Sana söylediğim en güzel söz neydi?",
             "Gülüşüm sende nasıl bir etki yapıyor?",
-            "Belki de fark etmediğim, yaptığım en tatlı şey neydi?",
+            "Belki farkında bile olmadığım, yaptığım en tatlı şey neydi?",
             "Hangi küçük alışkanlığımı sevimli buluyorsun?",
             "Bana daha sık söylemek istediğin iltifat ne olurdu?",
-            "Beni görmeye devam etmek istediğini ne zaman anladın?",
-            "Hangi şarkı sana beni düşündürüyor?",
+            "Benimle görüşmeye devam etmek istediğini ne zaman anladın?",
+            "Hangi şarkı aklına beni getiriyor?",
             "Hangi koku ya da ses sana beni hatırlatıyor?",
-            "Hangi anımız yalnızken seni sırıttırıyor?",
+            "Hangi anımızı düşününce tek başına sırıtıp duruyorsun?",
             "Bende seni olumlu anlamda şaşırtan şey ne oldu?",
             "Odaya girdiğimde ne hissediyorsun?",
             "Yanımdayken seni en özel hissettiren ne?",
@@ -47,28 +47,28 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Oyuncu: takılmalar ve pikap cümleleri"
+          "text": "Oyuncu: takılmalar ve tavlama replikleri"
         },
         {
           "type": "ul",
           "items": [
             "Kim daha iyi flört ediyor, sen mi ben mi? Savun bakalım.",
-            "En iyi flört hamleme 1'den 10'a puan ver. Dürüst ama nazik.",
-            "Bana en iyi pikap cümleni söyle. Ne kadar cheesy olursa o kadar iyi.",
-            "Sende gerçekten işe yarayacak en cheesy cümle hangisi?",
+            "En iyi flört hamleme 1'den 10'a puan ver. Dürüst ol ama nazik ol.",
+            "Bana en iyi tavlama repliğini söyle. Ne kadar klişe olursa o kadar iyi.",
+            "Sende gerçekten işe yarayacak en klişe tavlama sözü hangisi?",
             "Sence kim önce âşık oldu? Cevabını savun.",
             "Zararsız bir huyumla dalga geç. Söz, güleceğim.",
-            "Hangi emojim en flörtöz ve ne diyor?",
-            "Tüm dikkatimi istesen akşamüstü bana ne yazardın?",
+            "Kullandığım en flörtöz emoji hangisi ve aslında ne anlatıyor?",
+            "Akşamüstü bütün dikkatimi çekmek istesen bana ne yazardın?",
             "Şu an seni etkilemeye çalışsam ne yapmalıyım?",
             "Fark etmeden yaptığım en tatlı şey ne?",
-            "Hayır diyemeyecek olsam bana hangi lakabı takardın?",
-            "On saniyede yapabileceğin en dramatik iltifatı yap.",
+            "İtiraz etme hakkım olmasa bana hangi lakabı takardın?",
+            "On saniyen var: bana en dramatik iltifatını yap.",
             "Aşk hikâyemiz bir film türü olsaydı hangisi olurdu?",
-            "Seni kızartmanın en kesin yolu ne?",
+            "Yüzünü kızartmanın en garantili yolu ne?",
             "Bir partide yeni tanıştığımızı farz et. Açılış cümlen ne?",
             "Yaptığım hangi şey aslında gizli bir flört hamlesi?",
-            "En dramatik film sahnesinde bana ne söylerdin?",
+            "Dramatik bir film sahnesinde olsak bana ne söylerdin?",
             "\"Seni düşünüyorum\" için gizli bir kod kelimemiz olsaydı ne olurdu?"
           ]
         },
@@ -83,11 +83,11 @@ const article: TranslatedArticle = {
             "Benimle mükemmel bir yavaş dansı hayal et: şarkı, mekân, ışıklar.",
             "Benden sürpriz bir öpücüğü en çok nerede isterdin?",
             "Sence kanepede mükemmel bir sarılma nasıl olur?",
-            "Bugün sana bir aşk notu yazsam, ne yazmasını isterdin?",
+            "Bugün sana bir aşk notu yazsam, ne yazmamı isterdin?",
             "Beni hafta sonu için hangi romantik yere kaçırırdın?",
-            "Benimle geçirdiğin hangi sıcacık akşamı sonsuza dek tekrar yaşardın?",
+            "Birlikte geçirdiğimiz hangi sıcacık akşamı defalarca yeniden yaşamak isterdin?",
             "Sadece ikimizin olduğu mum ışığında bir akşam yemeği nasıl olurdu?",
-            "Hangi romantik jest kalbini hızlandırırdı?",
+            "Hangi romantik jest kalbini hızlı hızlı attırır?",
             "Mutfakta bir sonraki yavaş dansımızda hangi şarkı çalmalı?",
             "Telefonsuz koca bir akşamımız var. Ne yapıyoruz?",
             "Mükemmel bir günaydın öpücüğünde neler olurdu?",
@@ -107,10 +107,10 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Oyuncu** soruları için görüntülü görüşmeyi kullanın. Ses tonu, sırıtış ve kalkmış bir kaş işin yarısını yapar.",
+            "**Oyuncu** soruları için görüntülü görüşmeyi kullanın. Ses tonu, bir sırıtış ve havaya kalkan bir kaş işin yarısını halleder.",
             "Öğleden sonra mesajla tek bir soru gönderin, akşam üzerine konuşun. Beklemek de keyfin parçası.",
-            "“Güzel görünüyorsun” gibi genel sözler yerine somut bir ayrıntıyla cevap ver (“ipi sarkan o yeşil kazak”).",
-            "Sesli mesajları deneyin. Bir kahkahayı ya da bir duraksamayı duymak, bir mesaj bloğundan çok daha samimidir.",
+            "“Güzel görünüyorsun” gibi genel sözler yerine somut bir ayrıntıyla cevap ver (“şu ucundan ip sarkan yeşil kazağın”).",
+            "Sesli mesajları deneyin. Bir kahkahayı ya da kısa bir duraksamayı duymak, upuzun bir mesajdan çok daha samimidir.",
             "Ayrı geçen günler için daha fazla fikir mi lazım? [Çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) sayfasına da göz at."
           ]
         }
@@ -123,10 +123,10 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "**Tatlı** paketle başlayın. Kolay iltifatlar, daha cesur kartlardan önce ikinizi de ısıtır.",
-            "Rahatça geçin. Her soru gülümseyerek pas geçilebilir ve pas geçmek asla yanlış cevap değildir.",
-            "Kişiyle değil, durumla dalga geçin: bayat pikap cümlesine gülün, gerçek bir güvensizliğe asla.",
-            "İşe yarayan kartta kalın. Kocaman bir gülümseme, bir soru daha sorma işaretidir.",
-            "Puan da kazanan da yok. Tek amaç, ikinizin de kendini biraz daha değerli hissederek çıkması."
+            "Gönül rahatlığıyla pas geçin. Her soru gülümseyerek geçilebilir ve pas demek asla yanlış cevap sayılmaz.",
+            "Kişiyle değil, durumla dalga geçin: bayat bir tavlama repliğine gülün, ama birinin gerçek bir hassasiyetine asla.",
+            "İşe yarayan kartta kalın. Kocaman bir gülümseme, bir soru daha sormanın işaretidir.",
+            "Puan da kazanan da yok. Tek amaç, ikinizin de oyundan kendini biraz daha değerli hissederek kalkması."
           ]
         },
         {
@@ -149,20 +149,20 @@ const article: TranslatedArticle = {
             [
               "**Tatlı**",
               "İltifatlar, en sevilen anılar, kelebekler",
-              "Isınmak, yeni tanışma, ilk telefon görüşmesi"
+              "Isınma, yeni ilişkiler, ilk telefon görüşmeleri"
             ],
             [
               "**Oyuncu**",
-              "Atışma, pikap cümleleri, tatlı rekabet",
+              "Atışmalar, tavlama replikleri, tatlı rekabet",
               "Kahkaha, oyun geceleri, mesajlaşma"
             ],
             [
               "**Yakın**",
               "Hayalî randevular, öpücükler, mutfakta yavaş dans",
-              "Sakin akşamlar, yıl dönümleri, evde randevu"
+              "Sakin akşamlar, yıldönümleri, evde randevu"
             ]
           ],
-          "caption": "Üç paket de [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda: toplam 80 kart ve karıştırabilirsiniz."
+          "caption": "Üç paket de [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda: toplam 80 kart; dilerseniz paketleri karıştırabilirsiniz."
         }
       ]
     },
@@ -173,9 +173,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununu aç. İndirme yok, hesap yok.",
-            "Bir paket (Tatlı, Oyuncu, Yakın ya da karışık) ve kart sayısını seç: 10 ya da 20.",
-            "Aynı telefonda birbirinize uzatın. İki ayrı yerden oynamak için **Birlikte çevrimiçi**'yi seç, bir masa kur ve davet bağlantısını partnerine gönder.",
-            "Kartı sesli okuyun, ikiniz de cevaplayın ve sonrakine geçin. Eğlendiği sürece bir kartta kalın."
+            "Bir paket (Tatlı, Oyuncu, Yakın ya da **Karışık**) ve kart sayısını seç: 10 ya da 20.",
+            "**Aynı telefon** ile oynarken telefonu birbirinize uzatın. İki ayrı yerden oynamak için **Çevrimiçi**'yi seç, \"Arkadaşınla oyna\"ya dokun ve davet bağlantısını partnerine gönder.",
+            "Kartı sesli okuyun, ikiniz de cevaplayın ve \"Sonraki kart\"a geçin. Keyifli olduğu sürece bir kartta kalabilirsiniz."
           ]
         },
         {
@@ -185,11 +185,11 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Biraz flört neden değer",
+      "heading": "Biraz flörtün neden faydası var",
       "blocks": [
         {
           "type": "p",
-          "text": "İlişki araştırmacıları, fark edilmiş ve takdir edilmiş hissetmenin partnerleri yakın tutan şeylerin bir parçası olduğunu sık sık vurgular; iltifatlar, ortak şakalar ve küçük ilgi anları bunu pratik etmenin kolay yollarıdır. Birkaç dakikalık oyuncu sorular hiçbir şeyi düzeltmez ya da öngörmez, ama bazen söylemeyi unuttuğumuz güzel şeyleri baskısız biçimde yüksek sesle söylemenin bir yoludur."
+          "text": "İlişki araştırmacıları, fark edilmiş ve takdir edilmiş hissetmenin partnerleri yakın tutan şeylerin bir parçası olduğunu sık sık vurgular; iltifatlar, ortak şakalar ve küçük ilgi anları bunu pratik etmenin kolay yollarıdır. Birkaç dakikalık oyuncu sorular bir ilişkiyi tek başına düzeltmez ya da geleceğini söylemez; ama bazen söylemeyi unuttuğumuz güzel şeyleri baskı hissetmeden yüksek sesle söylemenin tatlı bir yoludur."
         }
       ]
     }
@@ -197,11 +197,11 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Partnerime hangi flörtöz soruları sorabilirim?",
-      "En iyileri somut ve sıcak olanlardır: “Bende ilk fark ettiğin şey neydi?”, “Benden duyduğun hangi iltifat hâlâ aklında?” ya da “Bana en iyi pikap cümleni söyle.” Bu sayfada 50, oyunda 80 soru var."
+      "En iyileri somut ve sıcak olanlardır: “Bende ilk fark ettiğin şey neydi?”, “Benden duyduğun hangi iltifat hâlâ aklında?” ya da “Bana en iyi tavlama repliğini söyle.” Bu sayfada 50, oyunda 80 soru var."
     ],
     [
-      "Bir erkeğe ya da kıza hangi flörtöz sorular sorulur?",
-      "Aynı sorular herkes için uygundur, o yüzden ruh haline göre seç. Tatlıyla başla, oyuncu takılmalara geç, hayalî randevu sorularını rahatladığınız zamana bırak."
+      "Erkek arkadaşa ya da kız arkadaşa hangi flörtöz sorular sorulur?",
+      "Aynı sorular herkes için uygundur, o yüzden o anki ruh haline göre seç. Tatlıyla başla, oyuncu takılmalara geç, hayalî randevu sorularını rahatladığınız zamana bırak."
     ],
     [
       "Flörtöz sorular nasıl oynanır?",
@@ -209,15 +209,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. Çiftler İçin Flörtöz Sorular'da Birlikte çevrimiçi'yi seçin, bir masa kurun ve bağlantıyı partnerinize gönderin. İkiniz de kendi telefonunuzu kullanırsınız; görüntülü görüşme sırasında oynamak en iyisi."
+      "Evet. Çiftler İçin Flörtöz Sorular'da Çevrimiçi'yi seçin, \"Arkadaşınla oyna\"ya dokunun ve bağlantıyı partnerinize gönderin. İkiniz de kendi telefonunuzu kullanırsınız; en keyiflisi görüntülü görüşme sırasında oynamak."
     ],
     [
       "Ücretsiz mi, hesap gerekir mi?",
-      "Ücretsiz; indirme ve hesap yok. Her telefonun, tabletin ya da bilgisayarın tarayıcısında çalışır."
+      "Evet, ücretsiz; indirme ya da hesap gerekmez. Her telefonun, tabletin ya da bilgisayarın tarayıcısında çalışır."
     ],
     [
       "Sorular açık saçık mı?",
-      "Hayır. Tatlı ve oyuncudur, ölçülü bir düzeyde: iltifatlar, atışmalar ve romantik hayaller. İstediğiniz kartı her zaman geçebilirsiniz."
+      "Hayır. Sorular tatlı ve oyuncu ama ölçülüdür: iltifatlar, atışmalar ve romantik hayaller. İstediğiniz kartı her zaman geçebilirsiniz."
     ]
   ],
   "related": [

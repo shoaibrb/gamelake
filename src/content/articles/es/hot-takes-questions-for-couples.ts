@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "44 opiniones picantes ligeras para parejas, por pack, con reglas para discutir con cariño. Juega gratis en línea con tu pareja, incluso a distancia.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Las mejores **preguntas de opiniones picantes para parejas** son opiniones ligeras y divertidas con las que puedes estar de acuerdo o no, como \"La piña va en la pizza\", y después adivinas qué piensa tu pareja. Aquí tienes 44 del juego, por packs, y unas reglas para discutir con cariño. Puedes [jugarlas gratis en línea](/es/juegos/opiniones-picantes-para-parejas/) en un solo móvil o juntos con un enlace de invitación.",
+  "answer": "Las mejores **preguntas de opiniones picantes para parejas** son opiniones ligeras y divertidas con las que puedes estar de acuerdo o no, como «La piña va en la pizza», y después adivinas qué piensa tu pareja. Aquí tienes 44 del juego, por packs, y unas reglas para discutir con cariño. Puedes [jugarlas gratis en línea](/es/juegos/opiniones-picantes-para-parejas/) en un solo móvil o juntos con un enlace de invitación.",
   "sections": [
     {
       "heading": "44 opiniones picantes para parejas, por pack",
       "blocks": [
         {
           "type": "p",
-          "text": "Lee cada una en voz alta, responde de acuerdo o en desacuerdo y adivina la respuesta de tu pareja antes de la revelación. Cada línea es una carta real de [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/) en GameLake, así que puedes usar esta página como lista o jugar las cartas en el juego. Ninguna trata de política ni de religión: están hechas para reír."
+          "text": "Lee cada una en voz alta, responde de acuerdo o en desacuerdo y adivina la respuesta de tu pareja antes de ver las dos. Cada línea es una carta real de [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/) en GameLake, así que puedes usar esta página como lista o jugar las cartas en el juego. Ninguna trata de política ni de religión: están hechas para reír."
         },
         {
           "type": "h3",
@@ -73,7 +73,7 @@ const article: TranslatedArticle = {
             "La silla del cuarto cuenta como armario",
             "Las mañanas son mejores en silencio",
             "Doblar sábanas bajeras no merece el esfuerzo",
-            "El cuarto debería estar helado por la noche",
+            "El dormitorio debería estar bien fresquito por la noche",
             "El lavavajillas tiene una forma correcta de cargarse, y es la mía",
             "Madrugar está sobrevalorado"
           ]
@@ -89,9 +89,9 @@ const article: TranslatedArticle = {
             "El karaoke es divertido aunque no sepas cantar",
             "Las comedias románticas están infravaloradas",
             "Los subtítulos siempre deberían estar puestos",
-            "Una serie entera en un fin de semana es un gran fin de semana",
+            "Ver una serie entera en un fin de semana es el plan perfecto",
             "El libro siempre es mejor que la película",
-            "Todos deberían bailar en las fiestas, aunque sea mal",
+            "Todo el mundo debería bailar en las fiestas, aunque sea mal",
             "Un viaje por carretera con buena música gana a volar",
             "El otoño es la mejor estación",
             "Unas vacaciones de playa ganan a una escapada urbana",
@@ -110,16 +110,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**Primero responder, después hablar.** Los dos eligen de acuerdo o en desacuerdo y adivinan la respuesta del otro antes de que nadie explique.",
+            "**Primero responder, después hablar.** Los dos eligen de acuerdo o en desacuerdo y adivinan la respuesta del otro antes de dar explicaciones.",
             "**Defiende, no ataques.** Di qué te gusta de tu opinión, nunca qué tiene de malo la suya.",
             "**Cambien de bando un minuto.** Defiende la postura de tu pareja lo mejor que puedas. Es más divertido de lo que parece.",
-            "**Pide la historia.** Casi toda opinión nace de un recuerdo, como aquella pizza de las vacaciones. Pregunta: \"¿de dónde viene eso?\".",
+            "**Pide la historia.** Casi toda opinión nace de un recuerdo, como aquella pizza de las vacaciones. Pregunta: «¿De dónde viene eso?».",
             "**Acepten el empate.** Se vale estar en desacuerdo. Gana quien haga reír al otro."
           ]
         },
         {
           "type": "tip",
-          "text": "Las diferencias son lo mejor. Coincidir da puntos, pero las respuestas distintas te dan las mejores historias de la noche."
+          "text": "Las diferencias son lo mejor. Coincidir da puntos, pero las respuestas distintas les dan las mejores historias de la noche."
         }
       ]
     },
@@ -151,7 +151,7 @@ const article: TranslatedArticle = {
             ],
             [
               "**Diversión y cultura**",
-              "Ligero y charlatán",
+              "Ligero y para charlar",
               "Antes de la peli, viajes en coche"
             ]
           ],
@@ -166,14 +166,14 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abre [Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/) y elige **Mismo móvil** o **En línea**.",
-            "Elige un pack (o Mezcla) y 10 o 16 rondas, y pulsa Empezar.",
+            "Elige un pack (o **Mezcla**) y 10 o 16 rondas, y toca **Empezar**.",
             "¿En línea? Crea la mesa y mándale a tu pareja el enlace de invitación. Entra desde su móvil u ordenador, sin cuenta ni descargas.",
-            "En cada ronda pulsa De acuerdo o En desacuerdo, adivina la respuesta de tu pareja y vean juntos la revelación. Debatan las diferencias con las reglas de arriba."
+            "En cada ronda toca **De acuerdo** o **En desacuerdo**, adivina la respuesta de tu pareja y vean juntos el resultado. Debatan las diferencias con las reglas de arriba."
           ]
         },
         {
           "type": "p",
-          "text": "Funciona igual en el mismo sofá y entre husos horarios. Para más ideas, mira nuestra guía de [preguntas de Esto o Aquello para parejas](/es/guias/preguntas-esto-o-aquello-para-parejas/), los [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/) o la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
+          "text": "Funciona igual en el mismo sofá que con husos horarios distintos. Para más ideas, mira nuestra guía de [preguntas de Esto o Aquello para parejas](/es/guias/preguntas-esto-o-aquello-para-parejas/), los [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/) o la lista completa de [juegos para parejas](/es/juegos-para-parejas/)."
         }
       ]
     },
@@ -182,7 +182,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Las opiniones picantes son un juego, no una prueba de compatibilidad. Funcionan porque lo que está en juego es poco: decir \"no estoy de acuerdo\" sobre la pizza fría es fácil y suele hacerles reír. Sentir curiosidad por cómo ve las cosas tu pareja es un buen hábito en cualquier conversación, y un recordatorio amable de que dos personas pueden disfrutarse sin compartir todas las opiniones."
+          "text": "Las opiniones picantes son un juego, no una prueba de compatibilidad. Funcionan porque lo que está en juego es poco: decir «no estoy de acuerdo» sobre la pizza fría es fácil y suele hacerles reír. Sentir curiosidad por cómo ve las cosas tu pareja es un buen hábito en cualquier conversación, y un recordatorio amable de que dos personas pueden quererse y pasarlo genial sin compartir todas las opiniones."
         }
       ]
     }
@@ -190,15 +190,15 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "¿Qué preguntas de opiniones picantes son buenas para parejas?",
-      "Las mejores son ligeras y divertidas: comida, hábitos, citas y cultura pop, como \"Desayunar a la hora de la cena es lo mejor de la semana\" o \"Planear la cita es más divertido que dejarse llevar\". Esta página tiene 44 y el juego tiene 80."
+      "Las mejores son ligeras y divertidas: comida, hábitos, citas y cultura pop, como «Desayunar a la hora de la cena es lo mejor de la semana» o «Planear la cita es más divertido que dejarse llevar». Esta página tiene 44 y el juego tiene 80."
     ],
     [
       "¿Cómo se juega a las opiniones picantes con tu pareja?",
-      "Lee una opinión, elige en secreto de acuerdo o en desacuerdo y adivina qué eligió tu pareja. Revelen juntos, sumen un punto por cada acierto y debatan las que los dividieron."
+      "Lee una opinión, elige en secreto de acuerdo o en desacuerdo y adivina qué eligió tu pareja. Descubran juntos las respuestas, sumen un punto por cada acierto y debatan las que los dividieron."
     ],
     [
       "¿Podemos jugar en línea o a distancia?",
-      "Sí. Elige En línea, crea una mesa y mándale el enlace a tu pareja. Cada uno juega desde su móvil y las respuestas se revelan al mismo tiempo."
+      "Sí. Elige **En línea**, crea una mesa y mándale el enlace a tu pareja. Cada uno juega desde su móvil y las respuestas se revelan al mismo tiempo."
     ],
     [
       "¿Es gratis Opiniones picantes para parejas?",

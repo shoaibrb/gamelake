@@ -6,17 +6,17 @@ const article: TranslatedArticle = {
   "game": "wouldyourather",
   "title": "Çiftler İçin Hangisini Seçerdin Soruları: Bu Akşam 48 Soru",
   "seoTitle": "Çiftler İçin Hangisini Seçerdin Soruları (48) | GameLake",
-  "description": "Çiftler için 48 Hangisini Seçerdin sorusu: komikten flörtöze, birlikte hayata. Seçimimi tahmin et oyunu ve neden soruları. Online ücretsiz oyna.",
+  "description": "Çiftler için 48 “Hangisini seçerdin” sorusu: komikten romantiğe, birlikte hayattan maceraya. Tahmin oyunu, devam soruları ve ücretsiz online oyun.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "En iyi **çiftler için hangisini seçerdin soruları** komik, romantik ve günlük hayattan ikilemleri karıştırır ve en çok oyun olarak çalışır: seç, partnerinin ne seçtiğini tahmin et, sonra \"neden?\" diye sor. Aşağıda dört pakette 48 soru var; tek telefonda ya da uzak mesafeden [ücretsiz online oynayabilirsin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/).",
+  "answer": "En iyi **çiftler için hangisini seçerdin soruları** komik, romantik ve günlük hayattan ikilemleri karıştırır ve en çok da oyun olarak eğlencelidir: seç, partnerinin ne seçtiğini tahmin et, sonra \"neden?\" diye sor. Aşağıda dört pakette 48 soru var; tek telefonda ya da uzak mesafeden [ücretsiz online oynayabilirsin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/).",
   "sections": [
     {
       "heading": "Çiftler için 48 Hangisini Seçerdin sorusu",
       "blocks": [
         {
           "type": "p",
-          "text": "Bunlar doğrudan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) kartlarından geliyor ve pakete göre gruplandı. Sesli okuyun, her biriniz birini seçin ve sohbetin nereye gittiğine bakın."
+          "text": "Bunlar doğrudan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) kartlarından geliyor ve pakete göre gruplandı. Sesli okuyun, her biriniz bir seçenek seçsin ve sohbetin nereye gittiğine bakın."
         },
         {
           "type": "h3",
@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
             "Hangisini seçerdin… Hayvanlarla konuşmak **ya da** Her dili konuşmak",
             "Hangisini tercih ederdin… Süper hız **ya da** Süper güç",
             "Hangisini okumak isterdin… İnsanların aklını **ya da** Geleceği",
-            "Hangisiyle yaşamak isterdin… Girdiğin yerde kendi müziğin **ya da** Hayatını anlatan bir anlatıcı",
+            "Hangisiyle yaşamak isterdin… Girdiğin her yerde çalan kendi müziğin **ya da** Hayatını anlatan bir anlatıcı",
             "Hangisi olmak isterdin… Bir günlüğüne pop yıldızı **ya da** Bir günlüğüne ünlü şef",
             "Hangisini tercih ederdin… Evde yardımcı bir robot **ya da** Uçan bir halı",
             "Hangisini yapabilmek isterdin… Zamanı durdurmak **ya da** On dakika geri sarmak",
@@ -55,9 +55,9 @@ const article: TranslatedArticle = {
             "Hangisini almak isterdin… Her hafta küçük bir hediye **ya da** Yılda bir büyük hediye",
             "Hangisini bulmak isterdin… Montunun cebinde bir not **ya da** Öğle arasında sürpriz mesaj",
             "Hangisini tercih ederdin… Sana serenat yapılması **ya da** Sürpriz çiçek gelmesi",
-            "Hangisini tercih ederdin… Her gün «seni seviyorum» duymak **ya da** Küçük hareketlerle hissetmek",
+            "Hangisini tercih ederdin… Her gün “seni seviyorum” duymak **ya da** Bunu küçük hareketlerle hissetmek",
             "Hangisini seçerdin… Partnerine şarkı yazmak **ya da** Onun en sevdiği yemeği yapmak",
-            "Hangisini seçerdin… İlk randevunuzu yeniden yaşamak **ya da** Yepyeni bir hayal randevusu planlamak"
+            "Hangisini seçerdin… İlk randevunuzu yeniden yaşamak **ya da** Hayalinizdeki yepyeni bir randevuyu planlamak"
           ]
         },
         {
@@ -70,7 +70,7 @@ const article: TranslatedArticle = {
             "Nerede yaşamak isterdin… Deniz kenarında **ya da** Dağlarda",
             "Nerede yaşamak isterdin… Hareketli büyük bir şehirde **ya da** Sakin küçük bir kasabada",
             "Boş bir cumartesi hangisi… Yavaş, tembel bir gün **ya da** Planlarla dolu bir gün",
-            "Hangisi olurdun… Uzun sabahlı erkenci kuş **ya da** Uzun akşamlı gece kuşu",
+            "Hangisi olurdun… Uzun sabahların tadını çıkaran bir sabahçı **ya da** Uzun gecelerin tadını çıkaran bir gece kuşu",
             "Ev işlerini nasıl yapmak isterdin… Birlikte, müzik açıkken **ya da** Bölüşüp çabucak bitirerek",
             "Hangisini tercih ederdin… Yanında bir köpek **ya da** Kucağında bir kedi",
             "Hangisini seçerdin… Hayalindeki gezi için biriktirmek **ya da** Küçük keyiflerin tadını şimdi çıkarmak",
@@ -90,15 +90,15 @@ const article: TranslatedArticle = {
           "items": [
             "Hangisini seçerdin… Yunuslarla yüzmek **ya da** Kuzey ışıklarının peşine düşmek",
             "Hangisini seçerdin… Birlikte dans dersi almak **ya da** Birlikte seramik dersi almak",
-            "Hangisini seçerdin… Vadinin üstünde sıcak hava balonuyla **ya da** Denizde yelkenliyle",
+            "Hangisini seçerdin… Vadinin üstünde balon turu **ya da** Denizde yelkenli turu",
             "Hangisini tercih ederdin… Telefonsuz bir gezi **ya da** Plansız bir gezi",
             "Nerede kalmak isterdin… Yıldızların altında çadırda **ya da** Bir ağaç evde",
             "Bir günü hangi yılda geçirmek isterdin… 1920 yılında **ya da** 2120 yılında",
-            "Hangisini keşfetmek isterdin… Bir yanardağa tırmanmak **ya da** Kayıp bir antik şehri gezmek",
+            "Hangisini yapmak isterdin… Bir yanardağa tırmanmak **ya da** Kayıp bir antik şehri keşfetmek",
             "Hangisini tercih ederdin… Bir ay her davete evet demek **ya da** Bir ay her şeye hayır demek",
             "Nerede yaşamak isterdin… Bir yelkenlide **ya da** Bir karavanda",
-            "Hangi programda olmak isterdin… Birlikte yemek programında **ya da** Birlikte gezi programında",
-            "Paraşütle atlamak hakkında hangisi… Birlikte, heyecan için **ya da** Asla, ama geri kalan her şeyi denemek",
+            "Hangi programa birlikte katılmak isterdin… Bir yemek yarışmasına **ya da** Bir gezi programına",
+            "Paraşütle atlamaya ne dersin… Birlikte atlarız, heyecan olsun **ya da** Asla, ama gerisini deneriz",
             "Hangisini seçerdin… Birlikte yeni bir dil öğrenmek **ya da** Birlikte yeni bir enstrüman öğrenmek"
           ]
         }
@@ -109,14 +109,14 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "**Aşk ve randevu** paketi samimi ve flörtöz olandır: mum ışığında akşam yemeği, yavaş dans, aşk notları. Herhangi bir soruyu biraz daha flörtöz yapmak için açıklamadan sonra şunlardan birini ekle:"
+          "text": "**Aşk ve randevu** en samimi ve flörtöz pakettir: mum ışığında akşam yemeği, yavaş dans, aşk notları. Herhangi bir soruyu biraz daha flörtöz yapmak için cevaplar açıldıktan sonra şunlardan birini ekle:"
         },
         {
           "type": "ul",
           "items": [
             "\"Ben planlıyor olsam hangisini seçerdin?\"",
             "\"Bir sonraki randevumuzda bunun nasıl olacağını göster bana.\"",
-            "\"Benimle o an daha da güzel olması için ne gerekir?\""
+            "\"O anın benimle daha da güzel olması için ne gerekir?\""
           ]
         }
       ]
@@ -131,13 +131,13 @@ const article: TranslatedArticle = {
             "Her biriniz tercih edeceği seçeneği gizlice seçer.",
             "Her biriniz diğerinin ne seçtiğini tahmin eder. Her doğru tahmin bir puan.",
             "Birlikte açın. Aynı seçim tatlı bir an; farklı seçim anlatılacak bir hikâye.",
-            "Sonraki karttan önce bir \"neden?\" sorun."
+            "Sonraki karta geçmeden önce \"Neden?\" diye sorun."
           ]
         }
       ]
     },
     {
-      "heading": "Devam soruları: \"neden?\" önerileri",
+      "heading": "Sohbeti derinleştiren \"neden?\" soruları",
       "blocks": [
         {
           "type": "ul",
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Farklı seçerseniz \"benim seçimim neden değil?\" yerine \"seninkinin neyini seviyorsun?\" diye sor. Oy çokluğu aramıyor, birbirinizi tanıyorsunuz."
+          "text": "Farklı seçerseniz \"benim seçimim neden değil?\" yerine \"seninkinin neyini seviyorsun?\" diye sor. Burada kimse haklı çıkmaya çalışmıyor; birbirinizi tanıyorsunuz."
         }
       ]
     },
@@ -170,12 +170,12 @@ const article: TranslatedArticle = {
             [
               "**Komik ve eğlenceli**",
               "Hafif, kahkahalı",
-              "Isınmak, araba yolculukları, ilk tur"
+              "Isınma, araba yolculukları, ilk tur"
             ],
             [
               "**Aşk ve randevu**",
               "Samimi, romantik",
-              "Evde randevu gecesi, yıl dönümleri"
+              "Evde randevu gecesi, yıldönümleri"
             ],
             [
               "**Birlikte hayat**",
@@ -197,11 +197,11 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/)'i aç; bir paket (ya da **Karışık**) ve 10 ya da 16 tur seç.",
-            "**Aynı telefon**'u seçip sırayla verin ya da masa kurmak için **Birlikte online**'ı seçin.",
-            "Online'da partnerine davet bağlantısını gönder. Kendi telefonundan ya da bilgisayarından katılır, hesap gerekmez.",
-            "Her turda seçimine dokun, sonra partnerinin seçimini tahmin et. İki cevap birlikte açılır.",
-            "Sonunda ne kadar uyumlu olduğunuza bakın ve yeni bir tura başlayın."
+            "[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) oyununu aç; bir paket (ya da **Karışık**) ve 10 ya da 16 tur seç.",
+            "Yan yanaysanız **Aynı telefon**'u seçip telefonu sırayla birbirinize verin; uzaktaysanız **Çevrimiçi**'yi seçin.",
+            "Çevrimiçi oynuyorsan \"Arkadaşınla oyna\"ya dokun ve partnerine davet bağlantısını gönder. O da kendi telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
+            "Her turda seçimine dokunup \"Onayla\"ya bas, sonra partnerinin seçimini tahmin et. İki cevap birlikte açılır.",
+            "Sonunda ne kadar uyumlu olduğunuza bakın ve **Tekrar oyna** ya da **Keşfetmeye devam** ile yeni bir tura başlayın."
           ]
         },
         {
@@ -215,7 +215,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "İki net seçenek baskıyı alır: kimsenin boş sayfadan cevap bulması gerekmez. Doğru cevap olmadığı için oyun, zevkleri, hayalleri ve tuhaflıkları paylaşmanın güvenli bir yoludur. Eğlence ve sohbet içindir, uyum testi değildir."
+          "text": "İki net seçenek baskıyı ortadan kaldırır: kimsenin sıfırdan bir cevap bulması gerekmez. Doğru cevap olmadığı için oyun, zevkleri, hayalleri ve tuhaflıkları paylaşmanın güvenli bir yoludur. Eğlence ve sohbet içindir, uyum testi değildir."
         }
       ]
     }
@@ -235,11 +235,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Online ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. Online bir masa kur, bağlantıyı partnerine gönder ve nerede olursanız olun oynayın. İki cevap aynı anda açılır."
+      "Evet. Çevrimiçi'yi seç, \"Arkadaşınla oyna\"ya dokun, bağlantıyı partnerine gönder ve nerede olursanız olun oynayın. İki cevap aynı anda açılır."
     ],
     [
       "Ücretsiz mi?",
-      "Evet. Ücretsiz, indirme ya da hesap gerektirmez; telefonda ve bilgisayarda çalışır."
+      "Evet. İndirme ya da hesap gerektirmez; telefonda ve bilgisayarda çalışır."
     ],
     [
       "Kaç soru var?",

@@ -15,7 +15,7 @@ const article: Article = {
       "blocks": [
         {
           "type": "p",
-          "text": "Read these aloud over dinner, on a walk or on a video call. They suit a first anniversary and a twentieth, and they work just as well as Valentine's Day questions for couples or any night you want to ask a few questions about our relationship. Every question here is a real card from the game."
+          "text": "Read these aloud over dinner, on a walk or on a video call. They suit a first anniversary and a twentieth, and they work just as well for Valentine's Day or any night you want to talk about your relationship. Every question here is a real card from the game."
         },
         {
           "type": "h3",
@@ -95,7 +95,7 @@ const article: Article = {
             "What's a new tradition you'd love us to start, just the two of us?",
             "Describe a perfect weekend for us a year from now.",
             "What's a dream for next year you'd like us to work towards?",
-            "Name three things for a bucket list for two that we should start ticking off.",
+            "Name three things for our bucket list that we should start ticking off.",
             "What's something you hope never changes about us, whatever else does?",
             "What would a perfect day for the two of us look like in five years?",
             "What do you hope we're still laughing about in ten years?",
@@ -195,10 +195,10 @@ const article: Article = {
           "type": "ol",
           "items": [
             "Open [Our Story: Memory Lane](/games/relationship-anniversary-questions/), then choose a pack (or Mix) and 10 or 20 cards.",
-            "On one phone, press Start and take turns reading. To celebrate apart, choose **Together online**, create a table and send your partner the invite link.",
+            "On one phone, choose **Same phone**, press **Start** and take turns reading. To celebrate apart, choose **Online**, tap **Play a friend** and **Create table**, and send your partner the invite link.",
             "Your partner opens the link on their own phone or computer. There is nothing to download and no account, and you both see the same card at the same time.",
-            "Read each card out loud, tell your side of the story, then tap Next.",
-            "Finish with Looking ahead and write your letter."
+            "Read each card out loud, tell your side of the story, then tap **Next card**.",
+            "Finish with the Looking ahead pack and write your letter."
           ]
         },
         {
@@ -227,7 +227,7 @@ const article: Article = {
     ],
     [
       "Can we play online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each use your own phone and see the same card at the same time."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each use your own phone and see the same card at the same time."
     ],
     [
       "Is it free?",

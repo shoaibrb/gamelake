@@ -7,7 +7,7 @@ const article: TranslatedArticle = {
   title: "36 preguntas para enamorarse: la lista completa y en orden (juega gratis)",
   seoTitle: "36 preguntas para enamorarse: lista completa | GameLake",
   description:
-    "Las 36 preguntas para enamorarse en orden y en tres series, con cómo hacerlas, la investigación detrás y una forma gratis de jugar online con tu pareja.",
+    "Las 36 preguntas para enamorarse, en orden y por series: cómo hacerlas, qué dice la investigación y cómo jugarlas gratis en línea con tu pareja.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
             "¿Cuándo fue la última vez que cantaste a solas? ¿Y delante de alguien?",
             "Vivirás hasta los 90 y puedes conservar la mente o el cuerpo de una persona de 30 durante los últimos 60 años. ¿Cuál eliges?",
             "¿Tienes una corazonada secreta sobre cómo va a ser tu vida?",
-            "Busquen tres cosas que parece que tienen en común.",
+            "Busquen tres cosas que parezcan tener en común.",
             "¿Por qué cosa de tu vida te sientes más agradecido o agradecida?",
             "Si pudieras cambiar algo de cómo te criaron, ¿qué sería?",
             "Tómate cuatro minutos y cuéntale a tu pareja la historia de tu vida con todo el detalle que puedas. No te saltes lo bueno.",
@@ -81,8 +81,8 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Digan cada uno tres frases ciertas que empiecen con \"Nosotros\", como \"Los dos sentimos...\" o \"Tenemos suerte de...\".",
-            "Completa la frase: \"Ojalá tuviera a alguien con quien compartir ...\".",
+            "Digan cada uno tres frases ciertas que empiecen con «Nosotros», como «Los dos sentimos…» o «Tenemos suerte de…».",
+            "Completa la frase: «Ojalá tuviera a alguien con quien compartir…».",
             "Si nos hiciéramos muy amigos, ¿qué te gustaría que supiera de ti?",
             "Por turnos, cuéntense lo que les gusta del otro, con la misma sinceridad con que se lo dirían a alguien que acaban de conocer.",
             "Cuéntale a tu pareja un momento vergonzoso de tu vida. Reírse está permitido.",
@@ -119,8 +119,8 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Escucha más de lo que preparas tu respuesta. Las preguntas funcionan porque se prestan atención de verdad.",
-            "Haz una pregunta de seguimiento sobre una respuesta que te gustó (\"¿cómo fue eso?\"). Ahí suceden los mejores momentos.",
+            "Dedica más energía a escuchar que a preparar tu respuesta. Las preguntas funcionan porque se prestan atención de verdad.",
+            "Haz una pregunta de seguimiento sobre una respuesta que te gustó («¿cómo fue eso?»). Ahí suceden los mejores momentos.",
             "Salta o acorta lo que te parezca demasiado. Nadie lleva la cuenta.",
             "Pongan los móviles en silencio, o usen uno solo para las cartas y desactiven las notificaciones.",
             "Sirven para parejas nuevas y de toda la vida, primeras citas y amistades cercanas."
@@ -186,9 +186,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Abre [36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/) y elige cómo jugar: un móvil que se pasan o juntos online.",
-            "Para jugar online, crea una mesa y envía a tu pareja el enlace de invitación. Se une desde su móvil u ordenador, sin cuenta ni descargas.",
-            "Pulsa Empezar. Cada uno ve la misma carta a la vez, siempre en el orden original.",
+            "Abre [36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/) y elige cómo jugar: **Mismo móvil** (se lo van pasando) o **En línea**.",
+            "Para jugar en línea, crea una mesa y envía a tu pareja el enlace de invitación. Se une desde su móvil u ordenador, sin cuenta ni descargas.",
+            "Toca **Empezar**. Cada uno ve la misma carta a la vez, siempre en el orden original.",
             "Túrnense para leer, respondan los dos y pasen a la siguiente carta. Hops añade un empujoncito amable de vez en cuando."
           ]
         },
@@ -206,14 +206,14 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Cómo se hacen las 36 preguntas?",
-      "Sigan el orden, lean cada pregunta en voz alta y respondan las dos antes de pasar a la siguiente. Hagan las pequeñas tareas cuando una pregunta las pida. Calculen de 45 minutos a una hora, o jueguen una serie por noche."
+      "Sigan el orden, lean cada pregunta en voz alta y respondan los dos antes de pasar a la siguiente. Hagan las pequeñas tareas cuando una pregunta las pida. Calculen de 45 minutos a una hora, o jueguen una serie por noche."
     ],
     [
       "¿Las 36 preguntas nos harán enamorarnos?",
       "No hay garantía. En el estudio, las parejas que respondieron las preguntas se sintieron más cerca después que las que hicieron charla trivial, pero cercanía no es lo mismo que amor. Úsenlas como una forma amable de conocerse mejor."
     ],
     [
-      "¿Podemos jugar online o a distancia?",
+      "¿Podemos jugar en línea o a distancia?",
       "Sí. Crea una mesa en el juego, envía a tu pareja el enlace de invitación y jueguen desde cualquier lugar. Los dos ven la misma carta al mismo tiempo. También pueden compartir un solo móvil."
     ],
     [

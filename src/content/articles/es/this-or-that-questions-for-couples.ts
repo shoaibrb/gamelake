@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Preguntas de Esto o Aquello para parejas: cómo jugar y qué revelan",
   seoTitle: "Preguntas de Esto o Aquello para parejas | GameLake",
   description:
-    "Cómo usar Esto o Aquello en una cita: tres formas de jugar, qué revelan las respuestas y cómo jugar gratis online con tu pareja, incluso a distancia.",
+    "Cómo usar Esto o Aquello en una cita: tres formas de jugar, qué revelan las respuestas y cómo jugar gratis en línea con tu pareja, incluso a distancia.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "La mejor forma de jugar a **Esto o Aquello con tu pareja** es elegir primero, adivinar después lo que eligió el otro y cerrar cada ronda con un \"¿por qué?\". Lleva unos cinco minutos, funciona en un solo móvil o a distancia, y puedes [jugar gratis en línea](/es/juegos/esto-o-aquello/). Usa el pack de noche de cita para una velada tranquila y el de sueños para conversar más a fondo.",
+    "La mejor forma de jugar a **Esto o Aquello con tu pareja** es elegir primero, adivinar después lo que eligió el otro y cerrar cada ronda con un «¿por qué?». Lleva unos cinco minutos, funciona en un solo móvil o a distancia, y puedes [jugar gratis en línea](/es/juegos/esto-o-aquello/). Usa el pack **Noche de cita** para una velada tranquila y **Sueños** para conversar más a fondo.",
   sections: [
     {
       heading: "Tres formas de jugar a Esto o Aquello en pareja",
@@ -20,11 +20,11 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Forma de jugar", "Cómo va", "Ideal para"],
           rows: [
-            ["**Ráfaga**", "Preguntas una tras otra, se responde en un segundo y sin explicar nada.", "Romper el hielo, viajes en coche"],
+            ["**Ráfaga**", "Preguntas una tras otra: se responde en un segundo y sin dar explicaciones.", "Romper el hielo, viajes en coche"],
             ["**Adivina mi elección**", "Eliges y luego adivinas lo que eligió tu pareja. Un punto por cada acierto.", "Parejas a las que les gusta un jueguecito"],
-            ["**Escalera de porqués**", "Tras cada respuesta, pregunta \"¿por qué?\" una vez y luego \"¿qué recuerdo tienes de eso?\".", "Noches de cita, llamadas largas"],
+            ["**Escalera de porqués**", "Tras cada respuesta, pregunta «¿por qué?» una vez y luego «¿qué recuerdo tienes de eso?».", "Noches de cita, llamadas largas"],
           ],
-          caption: "[Esto o Aquello de GameLake](/es/juegos/esto-o-aquello/) está pensado para \"adivina mi elección\", con espacio para un porqué después de cada revelación.",
+          caption: "[Esto o Aquello de GameLake](/es/juegos/esto-o-aquello/) está pensado para «adivina mi elección», con espacio para un porqué cada vez que se descubren las respuestas.",
         },
         {
           type: "diagram",
@@ -39,7 +39,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Esto o Aquello es un juego, no un examen, pero las pequeñas elecciones suelen apuntar a preferencias más grandes. Aquí van algunas de los packs de noche de cita y del día a día, y la conversación que puede abrir cada una:",
+          text: "Esto o Aquello es un juego, no un examen, pero las pequeñas elecciones suelen apuntar a preferencias más grandes. Aquí van algunas de los packs **Noche de cita** y **Del día a día**, y la conversación que puede abrir cada una:",
         },
         {
           type: "table",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "tip",
-          text: "Si elegís distinto, pregunta \"¿qué te gusta de la tuya?\" en lugar de \"¿por qué no la mía?\". Estás recogiendo información, no resolviendo una votación.",
+          text: "Si eligen distinto, pregunta «¿Qué te gusta de la tuya?» en lugar de «¿Por qué no la mía?». Se trata de conocerse mejor, no de ganar una votación.",
         },
       ],
     },
@@ -66,13 +66,13 @@ const article: TranslatedArticle = {
           items: [
             "Abre [Esto o Aquello](/es/juegos/esto-o-aquello/) y elige **En línea**, luego **Jugar con un amigo**.",
             "Elige un pack (Noche de cita es un buen comienzo) y 8 o 12 rondas, y crea la mesa.",
-            "Mándale a tu pareja el enlace o el código de 6 letras. Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
-            "Los dos elegís, los dos adivináis y las respuestas se revelan a la vez.",
+            "Mándale a tu pareja el enlace o el código de la mesa (6 letras y números). Entra desde su móvil o su ordenador, sin necesidad de cuenta.",
+            "Los dos eligen, los dos adivinan y las respuestas se descubren a la vez.",
           ],
         },
         {
           type: "p",
-          text: "Funciona igual en el mismo sofá (elige **Mismo móvil** y pásalo en cada turno) y entre husos horarios distintos, y hay **Los 5 de hoy** para hacer juntos cada tarde. Para más ideas, mira nuestra guía de [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/) y la lista completa de [juegos para parejas](/es/juegos-para-parejas/).",
+          text: "Funciona igual en el mismo sofá (elige **Mismo móvil** y pásalo en cada turno) y con husos horarios distintos, y cada día hay **Los 5 de hoy** para jugar juntos. Para más ideas, mira nuestra guía de [juegos de cartas para parejas](/es/guias/juegos-de-cartas-para-parejas/) y la lista completa de [juegos para parejas](/es/juegos-para-parejas/).",
         },
       ],
     },
@@ -83,18 +83,18 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Juega **Los 5 de hoy** a la misma hora cada día: tres minutos, las mismas cinco preguntas para los dos.",
-            "Cambia de pack cada semana: primero el del día a día, luego noche de cita, luego viajes y luego sueños.",
-            "Apunta vuestras respuestas favoritas y las sorpresas. Dan muy buenas ideas para la próxima cita.",
+            "Cambia de pack cada semana: primero **Del día a día**, luego **Noche de cita**, luego **Viajes** y luego **Sueños**.",
+            "Apunten sus respuestas favoritas y las sorpresas. Dan muy buenas ideas para la próxima cita.",
           ],
         },
       ],
     },
   ],
   faq: [
-    ["¿Qué preguntas de Esto o Aquello son buenas para parejas?", "Las buenas preguntas para parejas mezclan lo ligero y lo personal: cenar fuera o cocinar juntos, mirar las estrellas o las luces de la ciudad, una fiesta sorpresa o una celebración tranquila. El pack de noche de cita de Esto o Aquello en GameLake tiene 20."],
-    ["¿Cómo se juega a Esto o Aquello en pareja?", "Túrnate para elegir entre dos opciones y cuenta por qué. En la versión de adivina mi elección, los dos elegís, luego adivináis la elección del otro y cada acierto suma un punto."],
-    ["¿Pueden jugar online a Esto o Aquello las parejas a distancia?", "Sí. Elige En línea, crea una mesa, mándale el enlace a tu pareja y jugad desde cualquier lugar. Los dos veis las mismas preguntas y las respuestas se revelan al mismo tiempo."],
-    ["¿Y si sacamos una puntuación baja?", "Una puntuación baja solo significa que hay más por descubrir. Hops señalará una respuesta de la que merece la pena hablar, y el botón \"Seguir descubriendo\" empieza un nuevo set de preguntas."],
+    ["¿Qué preguntas de Esto o Aquello son buenas para parejas?", "Las buenas preguntas para parejas mezclan lo ligero y lo personal: cenar fuera o cocinar juntos, mirar las estrellas o las luces de la ciudad, una fiesta sorpresa o una celebración tranquila. El pack Noche de cita de Esto o Aquello en GameLake tiene 20."],
+    ["¿Cómo se juega a Esto o Aquello en pareja?", "Túrnate para elegir entre dos opciones y cuenta por qué. En la versión «adivina mi elección», los dos eligen, luego adivinan la elección del otro y cada acierto suma un punto."],
+    ["¿Pueden jugar en línea a Esto o Aquello las parejas a distancia?", "Sí. Elige **En línea**, crea una mesa, mándale el enlace a tu pareja y jueguen desde cualquier lugar. Los dos ven las mismas preguntas y las respuestas se revelan al mismo tiempo."],
+    ["¿Y si sacamos una puntuación baja?", "Una puntuación baja solo significa que hay más por descubrir. Hops señalará una respuesta de la que merece la pena hablar, y el botón **Seguir descubriendo** empieza una nueva tanda de preguntas."],
     ["¿Cuánto dura una partida?", "Ocho rondas llevan unos cinco minutos y doce rondas, unos ocho. Los 5 de hoy llevan unos tres minutos."],
   ],
   related: ["this-or-that-questions", "how-well-do-you-know-your-partner", "card-games-for-couples"],

@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Qual cheiro, música ou sabor te leva na hora de volta à infância?",
-            "Descreva o lugar onde você mais se sentia em casa na infância, até os detalhes.",
+            "Descreva, com todos os detalhes, o lugar onde você mais se sentia em casa na infância.",
             "Qual jogo, ritual ou mania boba você adorava quando criança e ainda curtiria hoje?",
             "Quem fora da sua família ajudou a formar quem você é e o que essa pessoa te deu?",
             "Qual pequeno momento da sua infância você revê na cabeça sem saber bem por quê?",
@@ -34,9 +34,9 @@ const article: TranslatedArticle = {
             "Qual conquista da adolescência te enchia de orgulho, mesmo que hoje pareça pouca coisa?",
             "Qual foi um ponto de virada na sua vida que parecia pequeno na época?",
             "Qual tradição de família você adoraria manter e qual aposentaria sem pena?",
-            "A qual versão mais jovem de você você daria um abraço e o que diria?",
+            "Que versão mais nova de você merecia um abraço seu, e o que você diria a ela?",
             "Quem você admirava na infância e quais traços dessa pessoa você pegou para si?",
-            "Como sua família demonstrava amor quando você era pequeno e como isso aparece em você hoje?",
+            "Como sua família demonstrava amor quando você era criança, e como isso aparece em você hoje?",
             "Se pudesse rever um dia comum do seu passado só para assistir, qual você escolheria?"
           ]
         },
@@ -48,18 +48,18 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Como é, para você, um dia realmente bom, desde a hora em que acorda?",
-            "Que pequeno gesto de alguém te faz pensar: que pessoa gentil?",
+            "Que pequeno gesto de alguém te faz pensar “que pessoa gentil”?",
             "Como você define sucesso para você e isso mudou com os anos?",
             "Qual foi a coisa mais gentil que um desconhecido já fez por você?",
-            "Qual valor você jamais abriria mão de defender?",
+            "De qual valor você jamais abriria mão?",
             "Quando você imagina uma vida bem vivida, o que aparece nessa imagem?",
             "O que significa lar para você: um lugar, certas pessoas, uma sensação?",
             "Quando você sente que é mais você?",
-            "Como é descansar de verdade para você e o que faz quando realmente precisa?",
+            "O que é descansar de verdade para você, e o que você faz quando precisa muito?",
             "O que você mais admira em uma pessoa e quem você conhece que tem isso?",
             "O que é suficiente para você: dinheiro suficiente, tempo suficiente, coisas suficientes?",
             "Como você espera que as pessoas ao seu redor te descrevam quando você não está presente?",
-            "O que você deixou ir que, por muito tempo, pareceu pesado?"
+            "Do que você conseguiu se desapegar depois de carregar por muito tempo?"
           ]
         },
         {
@@ -72,7 +72,7 @@ const article: TranslatedArticle = {
             "O que você está esperando com mais animação nos próximos meses?",
             "Descreva um dia comum da vida que você imagina para si daqui a cinco anos.",
             "Onde você adoraria acordar daqui a dez anos e quem estaria por perto?",
-            "O que está na sua lista de um dia que você quase não contou a ninguém?",
+            "O que está na sua lista de “um dia eu faço” que você quase nunca contou a ninguém?",
             "O que você tentaria se soubesse que não tem como fracassar?",
             "Como você gostaria que fossem as suas manhãs na sua vida ideal?",
             "Qual hábito você gostaria de criar e como seu par poderia te incentivar?",
@@ -98,7 +98,7 @@ const article: TranslatedArticle = {
             "O que primeiro te atraiu em mim e o que te mantém aqui?",
             "Que tradição, grande ou pequena, você gostaria que criássemos?",
             "O que você quer me agradecer e ainda não disse?",
-            "Quando discordamos, o que ajuda você a sentir que eu realmente escuto?",
+            "Quando discordamos, o que te ajuda a sentir que eu estou ouvindo de verdade?",
             "Como seria, para você, um dia perfeito de preguiça juntos?",
             "Qual das nossas diferenças acabou virando um presente?",
             "Como você gosta de ouvir “eu te amo”: em palavras, bilhetes, atitudes, pequenos gestos?",
@@ -114,7 +114,7 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Guardem os celulares ou virem a tela para baixo. Atenção é o presente inteiro.",
+            "Guardem os celulares ou virem a tela para baixo. Atenção total é o melhor presente.",
             "Deixe seu par terminar. Uma pausa não é um convite para interromper.",
             "Faça mais uma pergunta antes de contar a sua resposta: \"Como foi isso?\" ou \"Me conta mais\".",
             "Devolva o que entendeu (\"Isso foi importante para você\") em vez de consertar, julgar ou comparar.",
@@ -123,7 +123,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Você sempre pode passar. Compartilhar só funciona quando é seguro, então pular uma carta é uma boa decisão, não uma falha."
+          "text": "Você sempre pode passar. Abrir o coração só funciona quando a pessoa se sente segura, então pular uma carta é uma boa decisão, não uma falha."
         }
       ]
     },
@@ -149,9 +149,9 @@ const article: TranslatedArticle = {
               "Sonhos são leves e rendem muitas perguntas."
             ],
             [
-              "Com confiança, relaxados e próximos",
+              "Quando estão relaxados e confiantes",
               "**Nós dois**",
-              "É mais fácil dizer o que sente e precisa quando você está à vontade."
+              "É mais fácil falar do que se sente e do que se precisa quando se está à vontade."
             ],
             [
               "Ligação à distância",
@@ -169,10 +169,10 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Abra [Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) e escolha **Mesmo celular** ou **Juntos online**.",
+            "Abra [Perguntas profundas para casais](/pt/jogos/perguntas-profundas-para-casais/) e escolha **Mesmo celular** ou **Online**.",
             "Escolha um pacote (ou **Mistura**) e 10 ou 20 cartas, e toque em Começar.",
-            "Online, envie ao seu par o link de convite ou o código. Ele entra pelo celular ou pelo computador, sem precisar de conta.",
-            "Leiam cada carta em voz alta, respondam com suas palavras, façam mais uma pergunta e toquem em Próxima."
+            "Online, toque em Jogar com um amigo e envie ao seu par o link de convite ou o código da mesa. Seu par entra pelo celular ou pelo computador, sem precisar de conta.",
+            "Leiam cada carta em voz alta, respondam com suas palavras, façam mais uma pergunta e toquem em Próxima carta."
           ]
         },
         {
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Há tempos se estuda como compartilhar coisas pessoais aos poucos ajuda as pessoas a se sentirem próximas. Um estudo conhecido de 1997, do psicólogo Arthur Aron e colegas, pediu que duplas de desconhecidos respondessem 36 perguntas cada vez mais pessoais, e depois elas disseram se sentir mais próximas. Isso não significa que uma lista de perguntas crie amor. Sugere que revezar, ouvir e se abrir um pouco mais a cada vez é um bom jeito de se conectar, que é como as cartas foram pensadas."
+          "text": "Há tempos se estuda como compartilhar coisas pessoais aos poucos ajuda as pessoas a se sentirem próximas. Um estudo conhecido de 1997, do psicólogo Arthur Aron e colegas, pediu que duplas de desconhecidos respondessem a 36 perguntas cada vez mais pessoais, e depois elas disseram se sentir mais próximas. Isso não significa que uma lista de perguntas crie amor. Sugere que revezar, ouvir e se abrir um pouco mais a cada vez é um bom jeito de criar conexão, e foi assim que as cartas foram pensadas."
         }
       ]
     },
@@ -208,11 +208,11 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quais são boas perguntas profundas para casais?",
-      "As boas são abertas e específicas: \"Que cheiro ou música te leva de volta à infância?\" ou \"Quando você se sente mais você mesmo?\". Pedem histórias e sentimentos, não sim ou não. Este guia tem 52, agrupadas por tema."
+      "As boas são abertas e específicas: \"Que cheiro ou música te leva de volta à infância?\" ou \"Quando você sente que é mais você?\". Pedem histórias e sentimentos, não sim ou não. Este guia tem 52, agrupadas por tema."
     ],
     [
       "Como se joga Perguntas profundas para casais?",
-      "Pegue uma carta, leia em voz alta e respondam cada um com suas palavras. Não há pontos. Faça mais uma pergunta antes de passar e pule as cartas que não quiser responder."
+      "Peguem uma carta, leiam em voz alta e respondam cada um com as próprias palavras. Não há pontos. Façam mais uma pergunta antes de passar e pulem as cartas que não quiserem responder."
     ],
     [
       "Quais assuntos profundos funcionam num primeiro encontro a dois?",
@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Podemos jogar online ou à distância?",
-      "Sim. Escolha Juntos online, crie uma mesa e envie o link para o seu par. Os dois veem a mesma carta ao mesmo tempo, de qualquer lugar."
+      "Sim. Escolham Online, toquem em Jogar com um amigo e enviem o link para o seu par. Os dois veem a mesma carta ao mesmo tempo, de qualquer lugar."
     ],
     [
       "É grátis?",
@@ -228,7 +228,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quantas perguntas fazer numa noite?",
-      "De três a cinco boas conversas bastam. Se uma resposta virar um papo longo, esse é o objetivo, e não é preciso terminar um conjunto."
+      "De três a cinco boas conversas bastam. Se uma resposta virar um papo longo, esse é justamente o objetivo, e não é preciso terminar o baralho."
     ]
   ],
   related: ["36-questions-to-fall-in-love","date-night-questions","long-distance-relationship-questions"],

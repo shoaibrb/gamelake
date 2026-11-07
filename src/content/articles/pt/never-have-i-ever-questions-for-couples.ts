@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   slug: "eu-nunca-perguntas-para-casais",
   game: "neverhaveiever",
   title: "Perguntas de Eu nunca para casais: 48 leves para jogar online",
-  seoTitle: "Perguntas de Eu nunca para casais, leves | GameLake",
+  seoTitle: "Eu nunca para casais: perguntas leves | GameLake",
   description: "48 perguntas de Eu nunca para casais, leves e fofas, por pacote; como jogar sem beber e uma versão grátis online para jogar com seu par.",
   published: "2026-11-07",
   updated: "2026-11-07",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Estas são cartas de verdade do nosso jogo, então você pode lê-las em voz alta aqui mesmo ou jogar com respostas e palpites. Todas são leves: ninguém precisa confessar nada constrangedor, e Nunca é sempre uma boa resposta."
+          text: "Estas são cartas do nosso jogo: dá para lê-las em voz alta aqui mesmo ou jogar com respostas e palpites. Todas são leves: ninguém precisa confessar nada constrangedor, e Nunca é sempre uma boa resposta."
         },
         {
           type: "h3",
@@ -26,11 +26,11 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Eu nunca cantei no chuveiro",
-            "Eu nunca dancei sozinho na cozinha",
+            "Eu nunca dancei na cozinha sem ninguém ver",
             "Eu nunca ri no pior momento possível",
-            "Eu nunca dormi num filme que eu mesmo escolhi",
+            "Eu nunca dormi no meio de um filme que eu escolhi",
             "Eu nunca fingi saber a letra de uma música",
-            "Eu nunca dei voz ao meu bichinho para ele falar",
+            "Eu nunca fiz a voz do meu bichinho de estimação",
             "Eu nunca dei nome a um carro, uma planta ou um aparelho",
             "Eu nunca chorei com uma propaganda",
             "Eu nunca usei a roupa do avesso o dia inteiro",
@@ -51,7 +51,7 @@ const article: TranslatedArticle = {
             "Eu nunca troquei de roupa três vezes antes de um encontro",
             "Eu nunca passei a noite inteira conversando com alguém",
             "Eu nunca ensaiei o que ia dizer antes de um primeiro encontro",
-            "Eu nunca guardei um ingresso ou bilhete de lembrança de um encontro",
+            "Eu nunca guardei de lembrança o ingresso de um encontro",
             "Eu nunca dormi numa ligação com alguém de quem eu gostava",
             "Eu nunca cozinhei algo para impressionar alguém",
             "Eu nunca dancei na chuva com alguém",
@@ -74,11 +74,11 @@ const article: TranslatedArticle = {
             "Eu nunca fui acampar",
             "Eu nunca aprendi a dizer oi em outro idioma antes de uma viagem",
             "Eu nunca dormi em um trem noturno ou em um ônibus de viagem",
-            "Eu nunca viajei sozinho",
+            "Eu nunca viajei sem companhia",
             "Eu nunca fiz uma viagem decidida de um dia para o outro",
             "Eu nunca nadei em uma cachoeira ou em um lago de montanha",
             "Eu nunca comi algo que me dava medo, como insetos ou um prato muito apimentado",
-            "Eu nunca vi o sol nascer depois de passar a noite acordado"
+            "Eu nunca vi o sol nascer depois de virar a noite"
           ]
         },
         {
@@ -94,10 +94,10 @@ const article: TranslatedArticle = {
             "Eu nunca tive um amigo imaginário",
             "Eu nunca participei de uma peça da escola ou de um show de talentos",
             "Eu nunca tive um apelido de que secretamente não gostava",
-            "Eu nunca escondi legumes embaixo da comida ou num guardanapo",
-            "Eu nunca tive um emprego de verão",
-            "Eu nunca trapaceei um pouquinho num jogo de tabuleiro",
-            "Eu nunca fiz uma seleção de músicas para um amigo",
+            "Eu nunca escondi a verdura embaixo do arroz ou num guardanapo",
+            "Eu nunca trabalhei nas férias",
+            "Eu nunca roubei um pouquinho num jogo de tabuleiro",
+            "Eu nunca gravei uma seleção de músicas para alguém",
             "Eu nunca cantei em um coral nem toquei em uma banda",
             "Eu nunca aprendi um instrumento e depois desisti"
           ]
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A versão clássica de festa manda beber toda vez que algo é verdade para você. Não precisa disso. Estas três trocas mantêm a diversão e a cabeça no lugar:"
+          text: "A versão clássica de festa manda beber toda vez que algo é verdade para você. Não precisa disso. Estas três alternativas mantêm a diversão (e a cabeça no lugar):"
         },
         {
           type: "table",
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
           ],
           rows: [
             [
-              "**Contar dedos**",
+              "**Dedos levantados**",
               "Cada um levanta cinco dedos. Leiam uma carta e quem já fez abaixa um dedo. Depois de dez cartas, comparem e troquem as histórias.",
               "Jantar, viagem de carro, sem celular"
             ],
@@ -148,7 +148,7 @@ const article: TranslatedArticle = {
             "Peça a história depois de cada resposta: \"Quando foi?\" ou \"E o que aconteceu depois?\". A lista é a porta de entrada; a história é o que importa.",
             "Trate Nunca como uma ótima resposta. Ninguém precisa ter feito tudo.",
             "Comece por Momentos bobos e passe para Amor e encontros quando vocês estiverem à vontade.",
-            "Seja breve. Dez cartas levam uns dez minutos, mais quando as histórias começam, o que é ótimo para um encontro ou uma ligação."
+            "Não precisa ser longo. Dez cartas levam uns dez minutos (mais se as histórias engatarem), o que é ótimo para um encontro ou uma ligação."
           ]
         },
         {
@@ -198,8 +198,8 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "Abra [Eu nunca para casais](/pt/jogos/eu-nunca-para-casais/) e escolha um pacote, ou Mix.",
-            "Escolha 10 ou 16 rodadas. Em um só celular, passem o aparelho depois de cada resposta. Longe um do outro? Escolha **Juntos online**, crie uma mesa e envie o link para o seu par.",
+            "Abra [Eu nunca para casais](/pt/jogos/eu-nunca-para-casais/) e escolha um pacote, ou Mistura.",
+            "Escolha 10 ou 16 rodadas. Em um só celular, passem o aparelho depois de cada resposta. Longe um do outro? Escolha **Online**, toque em Jogar com um amigo e envie o link para o seu par.",
             "Seu par abre o link no celular ou no computador. Sem conta e sem baixar nada.",
             "Cada um responde Já fiz ou Nunca em segredo e depois adivinha a resposta do outro.",
             "Vejam a revelação juntos e peçam a história de cada surpresa. Toque em **Continuar descobrindo** para novas cartas."
@@ -224,15 +224,15 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quais são boas perguntas leves de Eu nunca para casais?",
-      "Boas perguntas leves são divertidas e fáceis de responder: Eu nunca cantei no chuveiro, dancei sozinho na cozinha, passei a noite toda conversando com alguém ou provei uma comida sem saber o que era. As 48 acima vêm direto do jogo."
+      "Boas perguntas leves são divertidas e fáceis de responder: Eu nunca cantei no chuveiro, dancei na cozinha sem ninguém ver, passei a noite toda conversando com alguém ou provei uma comida sem saber o que era. As 48 acima vêm direto do jogo."
     ],
     [
       "Como jogar Eu nunca em casal sem beber?",
-      "Contem dedos: cada um levanta cinco e abaixa um sempre que a carta é verdade para si. Ou respondam \"Já fiz\" e \"Nunca\" em voz alta, ou respondam em segredo e adivinhem a resposta do outro para ganhar pontos."
+      "Usem os dedos: cada um levanta cinco e abaixa um sempre que a carta é verdade para si. Ou respondam \"Já fiz\" e \"Nunca\" em voz alta, ou respondam em segredo e adivinhem a resposta do outro para ganhar pontos."
     ],
     [
       "Dá para jogar Eu nunca online ou à distância?",
-      "Dá sim. Escolha Juntos online, crie uma mesa e envie o link para o seu par. Cada um joga no seu celular e as respostas aparecem ao mesmo tempo."
+      "Dá sim. Escolha Online, toque em Jogar com um amigo e envie o link para o seu par. Cada um joga no seu celular e as respostas aparecem ao mesmo tempo."
     ],
     [
       "O Eu nunca para casais é grátis?",
@@ -244,7 +244,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Quais perguntas de Eu nunca servem para um primeiro encontro ou um casal novo?",
-      "Comece com Momentos bobos e Viagens e comida: são leves e dão risada. Passe para Amor e encontros quando se sentirem à vontade."
+      "Comecem com Momentos bobos e Viagens e comida: são leves e rendem risadas. Passem para Amor e encontros quando se sentirem à vontade."
     ]
   ],
   related: [

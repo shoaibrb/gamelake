@@ -6,10 +6,10 @@ const article: TranslatedArticle = {
   game: "deepquestions",
   title: "Questions profondes pour couples : plus de 50 sujets de conversation",
   seoTitle: "Questions profondes pour couples : 50+ | GameLake",
-  description: "Plus de 50 questions profondes pour couples par thème : passé, valeurs, avenir et vous deux. Avec règles d'écoute et jeu gratuit en ligne.",
+  description: "Plus de 50 questions profondes pour couples par thème : passé, valeurs, avenir et vous deux. Avec des conseils d'écoute et un jeu gratuit en ligne.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Les meilleures **questions profondes pour couples** sont ouvertes, précises et demandent des histoires plutôt que des faits : elles invitent à raconter un souvenir, un espoir ou une émotion au lieu de répondre par oui ou non. Voici 52 questions en quatre thèmes, avec quelques règles d'écoute. Vous pouvez les lire sur cette page ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/questions-profondes-pour-couples/), sur un seul téléphone ou ensemble, où que vous soyez.",
+  answer: "Les meilleures **questions profondes pour couples** sont ouvertes, précises et appellent des histoires plutôt que des faits : elles invitent à raconter un souvenir, un espoir ou une émotion au lieu de répondre par oui ou non. Voici 52 questions en quatre thèmes, avec quelques règles d'écoute. Vous pouvez les lire sur cette page ou [y jouer gratuitement en ligne sous forme de cartes](/fr/jeux/questions-profondes-pour-couples/), sur un seul téléphone ou en ligne, où que vous soyez.",
   sections: [
     {
       "heading": "52 questions profondes pour couples, par thème",
@@ -27,14 +27,14 @@ const article: TranslatedArticle = {
           "items": [
             "Quelle odeur, chanson ou saveur te ramène aussitôt en enfance ?",
             "Décris l'endroit où tu te sentais le plus chez toi enfant, jusqu'aux petits détails.",
-            "Quel jeu, rituel ou drôle de manie adorais-tu enfant et aimerais-tu encore aujourd'hui ?",
-            "Qui, en dehors de ta famille, a contribué à faire de toi ce que tu es, et que t'a-t-il donné ?",
+            "Quel jeu, rituel ou drôle d'habitude adorais-tu enfant, et adores-tu encore aujourd'hui ?",
+            "Qui, en dehors de ta famille, a marqué ta façon d'être, et que t'a apporté cette personne ?",
             "Quel petit moment de ton enfance repasses-tu dans ta tête sans trop savoir pourquoi ?",
             "Qu'est-ce que tu croyais dur comme fer enfant et qui s'est révélé complètement faux ?",
             "Quelle réussite de ton adolescence comptait énormément pour toi, même si elle paraît petite aujourd'hui ?",
             "Quel tournant de ta vie semblait anodin sur le moment ?",
             "Quelle tradition familiale aimerais-tu garder, et laquelle laisserais-tu volontiers de côté ?",
-            "À quelle version plus jeune de toi donnerais-tu un câlin, et que lui dirais-tu ?",
+            "Si tu pouvais serrer dans tes bras l'enfant ou l'ado que tu étais, à quel âge, et que lui dirais-tu ?",
             "Qui admirais-tu en grandissant, et quels traits de cette personne as-tu adoptés ?",
             "Comment ta famille montrait-elle son amour quand tu étais enfant, et comment cela se voit-il en toi aujourd'hui ?",
             "Si tu pouvais revoir une journée ordinaire de ton passé, juste pour l'observer, laquelle choisirais-tu ?"
@@ -47,19 +47,19 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "À quoi ressemble pour toi une vraiment belle journée, dès le réveil ?",
-            "Quel petit geste chez quelqu'un te fait penser : cette personne est vraiment gentille ?",
-            "Comment définis-tu la réussite pour toi, et cela a-t-il changé avec les années ?",
+            "À quoi ressemble pour toi une journée vraiment réussie, du réveil au coucher ?",
+            "Quel petit geste te fait penser : « Cette personne est vraiment gentille » ?",
+            "Comment définis-tu la réussite, et ta définition a-t-elle changé avec les années ?",
             "Quelle est la plus belle attention qu'un inconnu ait eue pour toi ?",
             "Quelle valeur ne voudrais-tu jamais sacrifier ?",
-            "Quand tu imagines une vie bien vécue, qu'y a-t-il dans l'image ?",
+            "Quand tu imagines une vie bien vécue, qu'y a-t-il dans le tableau ?",
             "Que veut dire « chez soi » pour toi : un lieu, certaines personnes, une sensation ?",
             "Quand te sens-tu le plus toi-même ?",
             "À quoi ressemble un vrai repos pour toi, et que fais-tu quand tu en as vraiment besoin ?",
-            "Qu'admires-tu le plus chez quelqu'un, et qui connais-tu qui l'a ?",
-            "Qu'est-ce que « assez » signifie pour toi : assez d'argent, de temps, de choses ?",
+            "Quelle qualité admires-tu le plus chez les autres, et qui, autour de toi, la possède ?",
+            "Que signifie « assez » pour toi : assez d'argent, de temps, de choses ?",
             "Comment espères-tu que ton entourage te décrive quand tu n'es pas là ?",
-            "De quoi as-tu fini par te défaire alors que cela pesait lourd depuis longtemps ?"
+            "Qu'as-tu fini par lâcher après l'avoir porté longtemps ?"
           ]
         },
         {
@@ -72,16 +72,16 @@ const article: TranslatedArticle = {
             "Qu'attends-tu avec impatience dans les prochains mois ?",
             "Décris une journée ordinaire de la vie que tu imagines pour toi dans cinq ans.",
             "Où aimerais-tu te réveiller dans dix ans, et qui serait près de toi ?",
-            "Qu'y a-t-il sur ta liste « un jour » dont tu n'as presque parlé à personne ?",
+            "Qu'y a-t-il sur ta liste des « un jour, je… » dont tu n'as presque parlé à personne ?",
             "Que tenterais-tu si tu savais que tu ne pouvais pas échouer ?",
             "Comment aimerais-tu que tes matins se passent dans ta vie idéale ?",
-            "Quelle habitude aimerais-tu prendre, et comment ton partenaire pourrait-il t'encourager ?",
-            "Si tu pouvais poser une seule question à ton toi du futur, laquelle serait-ce ?",
-            "Quel rêve as-tu laissé de côté et voudrais-tu peut-être ressusciter ?",
-            "Quel grand changement aimerais-tu faire dans l'année qui vient ?",
-            "Que voudrais-tu faire un mardi quelconque dans vingt ans ?",
+            "Quelle habitude aimerais-tu prendre, et comment pourrais-je t'encourager ?",
+            "Si tu pouvais poser une seule question à ton futur toi, laquelle serait-ce ?",
+            "Quel rêve as-tu mis de côté, et aimerais-tu peut-être raviver ?",
+            "Quel grand changement aimerais-tu vivre dans l'année qui vient ?",
+            "Comment aimerais-tu passer un mardi ordinaire dans vingt ans ?",
             "Si l'argent et le temps n'étaient pas un problème, quel projet lancerais-tu demain ?",
-            "Quel risque te réjouis-tu d'avoir pris, et lequel envisages-tu de prendre ?"
+            "Quel risque ne regrettes-tu pas d'avoir pris, et lequel envisages-tu de prendre ?"
           ]
         },
         {
@@ -91,19 +91,19 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Quelle petite chose que je fais te fait sentir tout mon amour ?",
+            "Quel petit geste de ma part te fait le plus sentir mon amour ?",
             "Quel est ton souvenir préféré de nous deux jusqu'ici ?",
             "Quand te sens-tu le plus proche de moi ?",
             "Comment aimes-tu qu'on te réconforte après une journée difficile : des mots, de l'espace, des câlins, une distraction ?",
-            "Qu'est-ce qui t'a attiré chez moi au début, et qu'est-ce qui te retient aujourd'hui ?",
+            "Qu'est-ce qui t'a plu chez moi au début, et qu'est-ce qui te plaît le plus aujourd'hui ?",
             "Quelle tradition, grande ou petite, aimerais-tu que nous créions ?",
-            "De quoi veux-tu me remercier sans me l'avoir encore dit ?",
+            "Pour quoi aimerais-tu me remercier, sans l'avoir encore fait ?",
             "Quand nous ne sommes pas d'accord, qu'est-ce qui t'aide à sentir que je t'écoute vraiment ?",
             "À quoi ressemblerait pour toi une journée parfaite de farniente à deux ?",
             "Laquelle de nos différences s'est révélée être un cadeau ?",
-            "Comment aimes-tu entendre « je t'aime » : en mots, en petits mots écrits, en actes, en petites attentions ?",
-            "Quand as-tu ressenti une vraie fierté à mon sujet ?",
-            "Si notre relation était un lieu, à quoi ressemblerait-il et que lui ajouterais-tu ?"
+            "Comment préfères-tu qu'on te dise « je t'aime » : à voix haute, par un petit mot, par des actes, par des attentions ?",
+            "Quand as-tu été vraiment fier de moi, ou fière de moi ?",
+            "Si notre relation était un lieu, à quoi ressemblerait-il, et qu'y ajouterais-tu ?"
           ]
         }
       ]
@@ -114,16 +114,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Rangez les téléphones ou posez-les face cachée. L'attention est tout le cadeau.",
-            "Laissez votre partenaire finir. Un silence n'est pas une invitation à couper la parole.",
+            "Rangez les téléphones ou posez-les face cachée. Votre attention, c'est ça, le vrai cadeau.",
+            "Laissez l'autre aller au bout. Un silence n'est pas un signal pour reprendre la parole.",
             "Posez une question de plus avant de donner votre réponse : « Comment c'était ? » ou « Raconte-moi. »",
             "Reformulez ce que vous avez entendu (« Ça a beaucoup compté pour toi ») au lieu de corriger, juger ou comparer.",
-            "Alternez qui répond en premier et accordez le même temps aux deux réponses."
+            "Répondez en premier chacun votre tour et accordez autant de temps aux deux réponses."
           ]
         },
         {
           "type": "tip",
-          "text": "Vous avez le droit de passer. Partager n'a de sens que dans un climat de confiance : passer une carte est une bonne décision, pas un échec."
+          "text": "Vous avez le droit de passer. On ne se confie vraiment qu'en confiance : passer une carte est un bon réflexe, pas un échec."
         }
       ]
     },
@@ -156,7 +156,7 @@ const article: TranslatedArticle = {
             [
               "Appel à distance",
               "**Mélange**",
-              "Un set varié fait avancer l'appel et réserve des surprises."
+              "Un peu de tout fait vivre l'appel et réserve des surprises."
             ]
           ],
           "caption": "Aucun ordre imposé. Suivez votre humeur."
@@ -169,15 +169,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Ouvrez [Questions profondes pour couples](/fr/jeux/questions-profondes-pour-couples/) et choisissez **Même téléphone** ou **Ensemble en ligne**.",
-            "Choisissez un paquet (ou **Mélange**) et 10 ou 20 cartes, puis appuyez sur Commencer.",
-            "En ligne, envoyez à votre partenaire le lien d'invitation ou le code. Il rejoint depuis son téléphone ou son ordinateur, sans compte.",
-            "Lisez chaque carte à voix haute, répondez avec vos mots, posez une question de plus, puis touchez Suivante."
+            "Ouvrez [Questions profondes pour couples](/fr/jeux/questions-profondes-pour-couples/) et choisissez **Même téléphone** ou **En ligne**.",
+            "Choisissez un paquet (ou **Mélange**) et 10 ou 20 cartes, puis touchez **Commencer**.",
+            "En ligne, touchez **Jouer avec un ami** puis **Créer la table**, et envoyez le lien d'invitation ou le code à votre partenaire, qui vous rejoint depuis son téléphone ou son ordinateur, sans compte.",
+            "Lisez chaque carte à voix haute, répondez avec vos mots, posez une question de plus, puis touchez **Carte suivante**."
           ]
         },
         {
           "type": "p",
-          "text": "Le jeu compte 100 questions dans ces quatre paquets et aucun point : il vous fait simplement passer de carte en carte. Si vous aimez aussi les jeux où l'on devine, essayez nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), [connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
+          "text": "Le jeu compte 100 questions réparties en quatre paquets, sans aucun point : vous passez simplement d'une carte à l'autre. Si vous aimez aussi les jeux où l'on devine, essayez nos [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), [connaissez-vous votre partenaire](/fr/guides/jeu-connaissez-vous-votre-partenaire/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
         }
       ]
     },
@@ -186,7 +186,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "On étudie depuis longtemps comment se confier peu à peu aide à se sentir proches. Une étude connue de 1997, menée par le psychologue Arthur Aron et ses collègues, a demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles ; elles ont ensuite dit se sentir plus proches. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Cela suggère qu'alterner, écouter et s'ouvrir un peu plus à chaque fois est une bonne façon de se rapprocher, et c'est ainsi que les cartes sont pensées."
+          "text": "Les chercheurs étudient depuis longtemps la façon dont se confier peu à peu rapproche deux personnes. Une étude connue de 1997, menée par le psychologue Arthur Aron et ses collègues, a demandé à des paires d'inconnus de répondre à 36 questions de plus en plus personnelles ; elles ont ensuite dit se sentir plus proches. Cela ne veut pas dire qu'une liste de questions fait naître l'amour. Mais parler chacun son tour, écouter et s'ouvrir un peu plus à chaque fois semble une bonne façon de se rapprocher, et c'est ainsi que les cartes sont pensées."
         }
       ]
     },
@@ -198,7 +198,7 @@ const article: TranslatedArticle = {
           "items": [
             "Arrêtez-vous quand les réponses raccourcissent ou que l'un de vous est fatigué. Finir sur une bonne note facilite la prochaine conversation.",
             "Arrêtez-vous si un sujet fait mal. Vous pourrez y revenir un autre jour, ou jamais.",
-            "Arrêtez-vous pour remercier de ce qui a été partagé, puis faites quelque chose de léger ensemble, une promenade ou un en-cas.",
+            "En terminant, remerciez-vous de ce que vous avez partagé, puis faites quelque chose de léger ensemble : une promenade, un petit en-cas.",
             "Les questions ne remplacent pas un échange avec un professionnel si vous traversez une période difficile. Elles sont juste une façon chaleureuse de lancer la conversation."
           ]
         }
@@ -212,23 +212,23 @@ const article: TranslatedArticle = {
     ],
     [
       "Comment jouer à Questions profondes pour couples ?",
-      "Piochez une carte, lisez-la à voix haute et répondez chacun avec vos mots. Il n'y a pas de points. Posez une question de plus avant de passer et passez les cartes dont vous n'avez pas envie."
+      "Piochez une carte, lisez-la à voix haute et répondez chacun avec vos mots. Il n'y a pas de points. Posez une question de plus avant de continuer, et sautez les cartes dont vous n'avez pas envie."
     ],
     [
-      "Quelles questions de conversation profondes pour une première soirée en amoureux ?",
-      "Commencez par des cartes plus légères du Passé ou des Valeurs, comme l'endroit préféré de l'enfance ou une vraie belle journée. Gardez Nous deux pour quand vous êtes détendus."
+      "Quelles questions profondes poser lors d'un premier rendez-vous ?",
+      "Commencez par les cartes plus légères des paquets Le passé ou Valeurs, comme le lieu où l'on se sentait chez soi enfant ou une journée vraiment réussie. Gardez Nous deux pour quand vous serez à l'aise."
     ],
     [
       "Peut-on jouer en ligne ou à distance ?",
-      "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Vous voyez la même carte en même temps, où que vous soyez."
+      "Oui. Choisissez En ligne, puis Jouer avec un ami, créez la table et envoyez le lien à votre partenaire. Vous voyez la même carte en même temps, où que vous soyez."
     ],
     [
       "Est-ce gratuit ?",
-      "Oui. C'est gratuit, sans téléchargement ni compte, sur mobile ou ordinateur."
+      "Oui, entièrement : sans téléchargement ni compte, sur mobile ou sur ordinateur."
     ],
     [
       "Combien de questions poser en une soirée ?",
-      "Trois à cinq belles conversations suffisent. Si une réponse devient un long échange, c'est le but ; inutile de finir un set."
+      "Trois à cinq belles conversations suffisent. Si une réponse devient un long échange, c'est tout l'intérêt ; inutile de finir le paquet."
     ]
   ],
   related: ["36-questions-to-fall-in-love","date-night-questions","long-distance-relationship-questions"],

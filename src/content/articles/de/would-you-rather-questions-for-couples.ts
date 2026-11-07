@@ -4,19 +4,19 @@ const article: TranslatedArticle = {
   "source": "would-you-rather-questions-for-couples",
   "slug": "wuerdest-du-eher-fragen-fuer-paare",
   "game": "wouldyourather",
-  "title": "Würdest du eher Fragen für Paare: 48 für heute Abend",
-  "seoTitle": "Würdest du eher Fragen für Paare (48) | GameLake",
-  "description": "48 Würdest-du-eher-Fragen für Paare, von albern bis verliebt und Leben zu zweit, dazu ein Rate-meine-Wahl-Spiel und Warum-Fragen. Kostenlos online spielen.",
+  "title": "Würdest du lieber …? 48 Fragen für Paare für heute Abend",
+  "seoTitle": "Würdest du lieber? 48 Fragen für Paare | GameLake",
+  "description": "48 „Würdest du lieber“-Fragen für Paare, von albern bis romantisch, dazu ein Ratespiel und Fragen zum Nachhaken. Kostenlos online spielen.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **Würdest-du-eher-Fragen für Paare** mischen alberne, romantische und alltägliche Dilemmas und wirken am besten als Spiel: wählen, die Wahl des anderen erraten, dann „Warum?“ fragen. Unten findest du 48 Fragen in vier Paketen, und du kannst sie auf einem Handy oder auf Distanz [kostenlos online spielen](/de/spiele/wuerdest-du-eher-fuer-paare/).",
+  "answer": "Die besten **„Würdest du lieber“-Fragen für Paare** (auch „Würdest du eher“ genannt) mischen alberne, romantische und alltägliche Dilemmas und funktionieren am besten als Spiel: wählen, die Wahl des anderen erraten, dann „Warum?“ fragen. Unten findet ihr 48 Fragen in vier Paketen, und ihr könnt sie auf einem Handy oder auf Distanz [kostenlos online spielen](/de/spiele/wuerdest-du-eher-fuer-paare/).",
   "sections": [
     {
-      "heading": "48 Würdest-du-eher-Fragen für Paare",
+      "heading": "48 „Würdest du lieber“-Fragen für Paare",
       "blocks": [
         {
           "type": "p",
-          "text": "Sie stammen direkt von den Karten in [Würdest du eher… für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/), nach Paketen sortiert. Lest sie laut vor, wählt je eine und seht, wohin das Gespräch führt."
+          "text": "Sie stammen direkt von den Karten aus [unserem Spiel für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/), nach Paketen sortiert. Lest sie laut vor, entscheidet euch jeweils für eine Seite und schaut, wohin das Gespräch führt."
         },
         {
           "type": "h3",
@@ -25,18 +25,18 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Was wäre dir lieber… Pfannkuchen zu jeder Mahlzeit **oder** Pizza zu jeder Mahlzeit",
-            "Was wäre dir lieber… Überallhin fliegen können **oder** Unsichtbar werden können",
-            "Was wäre dir lieber… Ein Drache in Katzengröße **oder** Eine Katze in Drachengröße",
-            "Was wäre dir lieber… Mit Tieren sprechen **oder** Jede Sprache sprechen",
-            "Was wäre dir lieber… Superschnelligkeit **oder** Superkräfte",
-            "Was wäre dir lieber… Gedanken lesen **oder** In die Zukunft sehen",
-            "Was wäre dir lieber… Ein eigenes Theme überall **oder** Ein Erzähler für dein Leben",
-            "Was wäre dir lieber… Einen Tag lang Popstar **oder** Einen Tag lang Starkoch",
-            "Was wäre dir lieber… Einen Roboter-Helfer zu Hause **oder** Einen fliegenden Teppich",
-            "Was wäre dir lieber… Die Zeit anhalten **oder** Zehn Minuten zurückspulen",
-            "Was wäre dir lieber… Tanzen statt gehen **oder** Singen statt sprechen",
-            "Wie würdest du lieber reisen… Per Teleportation **oder** Mit einer Zeitmaschine"
+            "Was wäre dir lieber: Pfannkuchen zu jeder Mahlzeit **oder** Pizza zu jeder Mahlzeit?",
+            "Was wäre dir lieber: überallhin fliegen können **oder** unsichtbar werden können?",
+            "Was wäre dir lieber: ein Drache in Katzengröße **oder** eine Katze in Drachengröße?",
+            "Was wäre dir lieber: mit Tieren sprechen **oder** jede Sprache sprechen?",
+            "Was wäre dir lieber: Superschnelligkeit **oder** Superkräfte?",
+            "Was wäre dir lieber: Gedanken lesen **oder** in die Zukunft sehen?",
+            "Was wäre dir lieber: eine eigene Titelmelodie, wohin du auch gehst, **oder** ein Erzähler für dein Leben?",
+            "Was wäre dir lieber: einen Tag lang Popstar **oder** einen Tag lang Spitzenkoch?",
+            "Was wäre dir lieber: ein Roboter-Helfer zu Hause **oder** ein fliegender Teppich?",
+            "Was wäre dir lieber: die Zeit anhalten **oder** zehn Minuten zurückspulen?",
+            "Was wäre dir lieber: tanzen statt gehen **oder** singen statt sprechen?",
+            "Wie würdest du lieber reisen: per Teleportation **oder** mit einer Zeitmaschine?"
           ]
         },
         {
@@ -46,18 +46,18 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Was wäre dir lieber… Ein Dinner bei Kerzenschein **oder** Ein Picknick im Sonnenuntergang",
-            "Was wäre dir lieber… Ein handgeschriebener Liebesbrief **oder** Eine Playlist nur für dich",
-            "Was wäre dir lieber… Frühstück im Bett **oder** Ein freier Tag zu zweit als Überraschung",
-            "Nach einem harten Tag, was wäre dir lieber… Eine lange, stille Umarmung **oder** Ein langes, gutes Gespräch",
-            "Was wäre dir lieber… Zusammen kochen **oder** Bestellen und kuscheln",
-            "Was wäre dir lieber… Die ganze Nacht Sterne gucken **oder** Zusammen den Sonnenaufgang sehen",
-            "Was wäre dir lieber… Jede Woche eine Kleinigkeit **oder** Einmal im Jahr ein großes Geschenk",
-            "Was wäre dir lieber… Ein Zettel in deiner Jacke **oder** Eine Überraschungsnachricht mittags",
-            "Was wäre dir lieber… Ein Ständchen bekommen **oder** Mit Blumen überrascht werden",
-            "Was wäre dir lieber… Jeden Tag „Ich liebe dich“ hören **oder** Es in kleinen Gesten spüren",
-            "Was wäre dir lieber… Ein Lied für den anderen schreiben **oder** Das Lieblingsessen kochen",
-            "Was wäre dir lieber… Euer erstes Date nochmal erleben **oder** Ein neues Traumdate planen"
+            "Was wäre dir lieber: ein Dinner bei Kerzenschein **oder** ein Picknick im Sonnenuntergang?",
+            "Was wäre dir lieber: ein handgeschriebener Liebesbrief **oder** eine Playlist nur für dich?",
+            "Was wäre dir lieber: Frühstück im Bett **oder** ein freier Tag zu zweit als Überraschung?",
+            "Nach einem harten Tag: Was wäre dir lieber, eine lange, stille Umarmung **oder** ein langes, gutes Gespräch?",
+            "Was wäre dir lieber: zusammen kochen **oder** Essen bestellen und kuscheln?",
+            "Was wäre dir lieber: die ganze Nacht Sterne gucken **oder** zusammen den Sonnenaufgang sehen?",
+            "Was wäre dir lieber: jede Woche eine Kleinigkeit **oder** einmal im Jahr ein großes Geschenk?",
+            "Was wäre dir lieber: ein Zettel in deiner Jacke **oder** eine Überraschungsnachricht am Mittag?",
+            "Was wäre dir lieber: ein Ständchen bekommen **oder** mit Blumen überrascht werden?",
+            "Was wäre dir lieber: jeden Tag „Ich liebe dich“ hören **oder** es in kleinen Gesten spüren?",
+            "Was wäre dir lieber: ein Lied für den anderen schreiben **oder** sein Lieblingsessen kochen?",
+            "Was wäre dir lieber: euer erstes Date noch einmal erleben **oder** ein neues Traumdate planen?"
           ]
         },
         {
@@ -67,18 +67,18 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Wo würdest du lieber wohnen… Am Meer **oder** In den Bergen",
-            "Wo würdest du lieber leben… In einer belebten Großstadt **oder** In einer ruhigen Kleinstadt",
-            "An einem freien Samstag, was wäre dir lieber… Ein langsamer, fauler Tag **oder** Ein Tag voller Pläne",
-            "Was wärst du lieber… Frühaufsteher mit langen Morgen **oder** Nachteule mit langen Abenden",
-            "Den Haushalt lieber… Zusammen mit Musik **oder** Aufteilen und schnell fertig sein",
-            "Was wäre dir lieber… Einen Hund an deiner Seite **oder** Eine Katze auf dem Schoß",
-            "Was wäre dir lieber… Auf eine Traumreise sparen **oder** Kleine Freuden gleich genießen",
-            "Wo würdest du lieber arbeiten… Für immer von zu Hause **oder** Jeden Monat aus einer neuen Stadt",
-            "Was wäre dir lieber… Jedes Reisedetail planen **oder** Komplett spontan losziehen",
-            "Was wäre dir lieber… Vier-Tage-Woche, etwas weniger Geld **oder** Fünf-Tage-Woche, etwas mehr Geld",
-            "Was wäre dir lieber… Freunde zu Hause einladen **oder** Das Zuhause ganz für euch haben",
-            "Was wäre dir lieber… Ein gemütliches Tiny House **oder** Ein großes Haus auf dem Land"
+            "Wo würdest du lieber wohnen: am Meer **oder** in den Bergen?",
+            "Wo würdest du lieber leben: in einer belebten Großstadt **oder** in einer ruhigen Kleinstadt?",
+            "An einem freien Samstag: Was wäre dir lieber, ein langsamer, fauler Tag **oder** ein Tag voller Pläne?",
+            "Was wärst du lieber: Frühaufsteher mit langen Morgen **oder** Nachteule mit langen Abenden?",
+            "Wie würdest du den Haushalt lieber erledigen: zusammen mit Musik **oder** aufgeteilt, damit es schnell geht?",
+            "Was wäre dir lieber: ein Hund an deiner Seite **oder** eine Katze auf dem Schoß?",
+            "Was wäre dir lieber: auf eine Traumreise sparen **oder** kleine Freuden sofort genießen?",
+            "Wo würdest du lieber arbeiten: für immer von zu Hause **oder** jeden Monat aus einer neuen Stadt?",
+            "Was wäre dir lieber: jedes Reisedetail planen **oder** ganz spontan losziehen?",
+            "Was wäre dir lieber: eine Vier-Tage-Woche mit etwas weniger Geld **oder** eine Fünf-Tage-Woche mit etwas mehr Geld?",
+            "Was wäre dir lieber: Freunde zu euch nach Hause einladen **oder** das Zuhause ganz für euch haben?",
+            "Was wäre dir lieber: ein gemütliches Tiny House **oder** ein großes Haus auf dem Land?"
           ]
         },
         {
@@ -88,28 +88,28 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Was wäre dir lieber… Mit Delfinen schwimmen **oder** Nordlichtern hinterherjagen",
-            "Was wäre dir lieber… Zusammen einen Tanzkurs machen **oder** Zusammen einen Töpferkurs machen",
-            "Was wäre dir lieber… Im Heißluftballon über ein Tal **oder** Mit dem Segelboot über das Meer",
-            "Was wäre dir lieber… Eine Reise ohne Handys **oder** Eine Reise ohne Plan",
-            "Wo würdest du lieber übernachten… Unter Sternen im Zelt **oder** In einem Baumhaus",
-            "Wo würdest du lieber einen Tag verbringen… Im Jahr 1920 **oder** Im Jahr 2120",
-            "Was wäre dir lieber… Einen Vulkan besteigen **oder** Eine verlorene antike Stadt erkunden",
-            "Was wäre dir lieber… Einen Monat zu jeder Einladung Ja sagen **oder** Einen Monat zu allem Nein sagen",
-            "Wo würdest du lieber wohnen… Auf einem Segelboot **oder** In einem Campervan",
-            "In welcher Show wärt ihr lieber… In einer Kochshow, zusammen **oder** In einer Reiseshow, zusammen",
-            "Beim Fallschirmspringen, was wäre dir lieber… Zusammen springen, für den Nervenkitzel **oder** Nie, aber alles andere probieren",
-            "Was wäre dir lieber… Zusammen eine Sprache lernen **oder** Zusammen ein Instrument lernen"
+            "Was wäre dir lieber: mit Delfinen schwimmen **oder** Polarlichtern hinterherjagen?",
+            "Was wäre dir lieber: zusammen einen Tanzkurs machen **oder** zusammen einen Töpferkurs machen?",
+            "Was wäre dir lieber: im Heißluftballon über ein Tal **oder** mit dem Segelboot übers Meer?",
+            "Was wäre dir lieber: eine Reise ohne Handys **oder** eine Reise ohne Plan?",
+            "Wo würdest du lieber übernachten: im Zelt unter den Sternen **oder** in einem Baumhaus?",
+            "Wo würdest du lieber einen Tag verbringen: im Jahr 1920 **oder** im Jahr 2120?",
+            "Was wäre dir lieber: einen Vulkan besteigen **oder** eine verlorene antike Stadt erkunden?",
+            "Was wäre dir lieber: einen Monat lang zu jeder Einladung Ja sagen **oder** einen Monat lang zu allem Nein sagen?",
+            "Wo würdest du lieber wohnen: auf einem Segelboot **oder** in einem Campervan?",
+            "In welcher Show wärt ihr lieber zusammen: in einer Kochshow **oder** in einer Reiseshow?",
+            "Fallschirmspringen: lieber zusammen springen, für den Nervenkitzel, **oder** nie im Leben, aber dafür alles andere ausprobieren?",
+            "Was wäre dir lieber: zusammen eine Sprache lernen **oder** zusammen ein Instrument lernen?"
           ]
         }
       ]
     },
     {
-      "heading": "Verliebte Würdest-du-eher-Fragen für Paare",
+      "heading": "Romantische „Würdest du lieber“-Fragen",
       "blocks": [
         {
           "type": "p",
-          "text": "Das Paket **Liebe und Dates** ist das gemütliche, verliebte: Dinner bei Kerzenlicht, langsame Tänze, Liebesbriefe. Um jede Frage etwas flirtiger zu machen, hängt nach der Auflösung eine davon an:"
+          "text": "Das Paket **Liebe und Dates** ist das gemütliche, verliebte: Dinner bei Kerzenschein, langsame Tänze, Liebesbriefe. Wenn es etwas flirtiger werden soll, hängt nach der Auflösung eine dieser Fragen an:"
         },
         {
           "type": "ul",
@@ -122,28 +122,28 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "So spielt ihr es als Rate-meine-Wahl-Spiel",
+      "heading": "So wird ein Ratespiel daraus",
       "blocks": [
         {
           "type": "ol",
           "items": [
-            "Lest die Frage und beide Optionen laut vor (oder tippt auf die Karte).",
+            "Lest die Frage und beide Optionen laut vor.",
             "Jeder wählt heimlich, was ihm lieber wäre.",
             "Jeder rät, was der andere gewählt hat. Jeder Treffer gibt einen Punkt.",
-            "Löst gemeinsam auf. Gleiche Wahl ist ein süßer Moment, verschiedene Wahl eine Geschichte zum Erzählen.",
-            "Stellt ein „Warum?“, bevor die nächste Karte kommt."
+            "Löst gemeinsam auf. Die gleiche Wahl ist ein süßer Moment, eine andere Wahl eine Geschichte zum Erzählen.",
+            "Fragt „Warum?“, bevor die nächste Karte kommt."
           ]
         }
       ]
     },
     {
-      "heading": "Nachfragen: die „Warum?“-Fragen",
+      "heading": "Zum Nachhaken: die „Warum?“-Fragen",
       "blocks": [
         {
           "type": "ul",
           "items": [
             "„Warum diese?“",
-            "„Welche Erinnerung lässt dich das wählen?“",
+            "„Welche Erinnerung steckt hinter deiner Wahl?“",
             "„Hättest du vor fünf Jahren dasselbe gewählt?“",
             "„Wie sähe die perfekte Version davon aus?“",
             "„Welche der beiden würde unsere Freunde überraschen?“",
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Wenn ihr verschieden wählt, fragt „Was gefällt dir an deiner?“ statt „Warum nicht meine?“. Ihr sammelt Informationen, ihr entscheidet keine Abstimmung."
+          "text": "Wenn ihr verschieden wählt, fragt „Was gefällt dir an deiner Wahl?“ statt „Warum nicht meine?“. Ihr wollt einander kennenlernen, nicht eine Abstimmung gewinnen."
         }
       ]
     },
@@ -169,7 +169,7 @@ const article: TranslatedArticle = {
           "rows": [
             [
               "**Albern und lustig**",
-              "Leicht, kichernd",
+              "Leicht, albern",
               "Warmwerden, Autofahrten, erste Runde"
             ],
             [
@@ -197,45 +197,45 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Öffne [Würdest du eher… für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/) und wähle ein Paket (oder **Mix**) und 10 oder 16 Runden.",
-            "Wähle **Ein Handy** und reicht es weiter, oder **Zusammen online**, um einen Tisch zu erstellen.",
-            "Online schickst du deinem Partner den Einladungslink. Er tritt mit seinem eigenen Handy oder Computer bei, ohne Konto.",
-            "Tippe in jeder Runde deine Wahl und rate dann die deines Partners. Beide Antworten werden gleichzeitig aufgedeckt.",
-            "Seht am Ende, wie im Einklang ihr wart, und startet ein neues Set."
+            "Öffnet [das Spiel](/de/spiele/wuerdest-du-eher-fuer-paare/) und wählt ein Paket (oder **Mix**) und 10 oder 16 Runden.",
+            "Wählt **Ein Handy** und reicht es weiter, oder **Online**, um einen Tisch zu erstellen. Dann tippt auf **Los geht’s**.",
+            "Online schickt einer von euch den Einladungslink. Die andere Person tritt mit dem eigenen Handy oder Computer bei, ohne Konto.",
+            "Tippt in jeder Runde auf eure Wahl, dann auf **Bestätigen**, und ratet die Wahl des anderen. Beide Antworten werden gleichzeitig aufgedeckt.",
+            "Am Ende seht ihr, wie sehr ihr im Gleichklang wart. Mit **Weiter entdecken** oder **Nochmal spielen** geht es mit neuen Karten weiter."
           ]
         },
         {
           "type": "p",
-          "text": "Es ist kostenlos und läuft im Browser. Mehr Ideen findest du bei den [Dies-oder-das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/), in unserem Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/) und in der vollständigen Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
+          "text": "Das Spiel ist kostenlos und läuft im Browser. Mehr Ideen findet ihr bei den [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/), in unserem Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/) und in der vollständigen Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
         }
       ]
     },
     {
-      "heading": "Warum Würdest du eher bei Paaren gut funktioniert",
+      "heading": "Warum „Würdest du lieber“ bei Paaren so gut funktioniert",
       "blocks": [
         {
           "type": "p",
-          "text": "Zwei klare Optionen nehmen den Druck: Niemand muss eine Antwort aus dem Nichts erfinden. Weil es keine richtige Antwort gibt, ist das Spiel ein sicherer Weg, Vorlieben, Träume und Macken zu teilen. Es ist für Spaß und Gespräche da, nicht als Kompatibilitätstest."
+          "text": "Zwei klare Optionen nehmen den Druck: Niemand muss eine Antwort aus dem Nichts erfinden. Weil es keine richtige Antwort gibt, ist das Spiel eine entspannte Art, Vorlieben, Träume und Macken voneinander zu erfahren. Es ist für Spaß und Gespräche da, nicht als Kompatibilitätstest."
         }
       ]
     }
   ],
   "faq": [
     [
-      "Was sind gute Würdest-du-eher-Fragen für Paare?",
-      "Gute Fragen mischen Leichtes und Persönliches: Pfannkuchen oder Pizza zu jeder Mahlzeit, Dinner bei Kerzenlicht oder Picknick bei Sonnenuntergang, Hütte im Wald oder Hotel in der Stadt. Dieser Ratgeber hat 48 in vier Paketen."
+      "Was sind gute „Würdest du lieber“-Fragen für Paare?",
+      "Gute Fragen mischen Leichtes und Persönliches: Pfannkuchen oder Pizza zu jeder Mahlzeit, Dinner bei Kerzenschein oder Picknick im Sonnenuntergang, Meer oder Berge. Dieser Ratgeber hat 48 in vier Paketen."
     ],
     [
-      "Wie spielt man Würdest du eher mit dem Partner?",
-      "Lest die Frage, jeder wählt heimlich eine Option, ratet die des anderen und löst gemeinsam auf. Schließt mit einem „Warum?“ ab. [Würdest du eher… für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/) zählt die Treffer für euch."
+      "Wie spielt man „Würdest du lieber“ zu zweit?",
+      "Lest die Frage vor, jeder wählt heimlich eine Option und ratet dann die des anderen. Löst gemeinsam auf und schließt mit einem „Warum?“ ab. [Unser Online-Spiel](/de/spiele/wuerdest-du-eher-fuer-paare/) zählt die Treffer für euch."
     ],
     [
-      "Was sind verliebte Würdest-du-eher-Fragen für Paare?",
-      "Das sind warme, romantische Fragen ohne Anzüglichkeit, etwa langsam in der Küche tanzen oder die ganze Nacht Sterne schauen. Das Paket Liebe und Dates ist voll davon."
+      "Was sind romantische „Würdest du lieber“-Fragen?",
+      "Das sind herzliche, romantische Fragen ohne Anzüglichkeiten, etwa Ständchen oder Blumen, Sterne gucken oder Sonnenaufgang. Das Paket „Liebe und Dates“ ist voll davon."
     ],
     [
       "Können wir online oder auf Distanz spielen?",
-      "Ja. Erstelle einen Online-Tisch, schick deinem Partner den Link und spielt von überall. Beide Antworten werden gleichzeitig aufgedeckt."
+      "Ja. Erstellt einen Online-Tisch, schickt der anderen Person den Link und spielt von überall. Beide Antworten werden gleichzeitig aufgedeckt."
     ],
     [
       "Ist es kostenlos?",

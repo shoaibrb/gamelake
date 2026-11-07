@@ -7,11 +7,11 @@ const article: TranslatedArticle = {
   title: "Juegos de cartas para parejas: 6 juegos geniales para dos",
   seoTitle: "Juegos de cartas para parejas: los mejores | GameLake",
   description:
-    "Los mejores juegos de cartas para parejas: Cribbage, Truco, Juego de Memoria, Corazones, Spades y Pinochle. Cómo se juega cada uno a dos y online.",
+    "Los mejores juegos de cartas para parejas: Cribbage, Truco, Juego de Memoria, Corazones, Spades y Pinochle. Cómo se juega cada uno a dos y en línea.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "El mejor juego de cartas para parejas es el **Cribbage**: se creó para dos jugadores, una partida dura unos 15 minutos y el liderato cambia de manos todo el rato. Si buscas algo más ligero, prueba el **Juego de Memoria**; para faroles y piques, el **Truco**. Todos son gratis para [jugar juntos online](/es/juegos-para-parejas/), en el mismo sofá o a distancia.",
+    "El mejor juego de cartas para parejas es el **Cribbage**: se creó para dos jugadores, una partida dura unos 15 minutos y el liderato cambia de manos todo el rato. Si buscas algo más ligero, prueba el **Juego de Memoria**; para faroles y piques, el **Truco**. Todos son gratis para [jugar juntos en línea](/es/juegos-para-parejas/), en el mismo sofá o a distancia.",
   sections: [
     {
       heading: "Elecciones rápidas",
@@ -46,7 +46,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Por qué funciona en pareja: el marcador va y viene, así que nadie queda descartado hasta el final, y el recuento (\"quince dos, quince cuatro…\") se convierte en un pequeño ritual compartido. Online, el recuento se hace solo. ¿Eres nuevo? Empieza por [cómo jugar al cribbage](/es/guias/como-jugar-cribbage/).",
+          text: "Por qué funciona en pareja: el marcador va y viene, así que nadie queda descartado hasta el final, y el recuento («quince dos, quince cuatro…») se convierte en un pequeño ritual compartido. En línea, el recuento se hace solo. ¿Es tu primera vez? Empieza por [cómo jugar al cribbage](/es/guias/como-jugar-cribbage/).",
         },
       ],
     },
@@ -55,11 +55,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El truco es el juego de cartas de Argentina, Uruguay y el sur de Brasil, y gira en torno a **pillarle el farol al otro**. Cada mano son solo tres cartas, pero puedes subir la apuesta en cualquier momento cantando \"truco\", y el otro jugador tiene que aceptar, volver a subir o retirarse. Es rápido, ruidoso y perfecto para picarse con cariño.",
+          text: "El truco es el juego de cartas de Argentina, Uruguay y el sur de Brasil, y gira en torno a **pillarle el farol al otro**. Cada mano son solo tres cartas, pero puedes subir la apuesta en cualquier momento cantando «truco», y el otro jugador tiene que aceptar, volver a subir o retirarse. Es rápido, ruidoso y perfecto para picarse con cariño.",
         },
         {
           type: "tip",
-          text: "Juega primero unas cuantas partidas a 15 puntos. Cuando los dos sepáis cuándo cantar truco, pasad a la partida completa a 30.",
+          text: "Juega primero unas cuantas partidas a 15 puntos. Cuando los dos sepan cuándo cantar truco, pasen a la partida completa a 30.",
         },
       ],
     },
@@ -68,7 +68,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Si quieres un juego que vaya más de vosotros dos que de ganar, pon las cartas boca abajo y **buscad parejas por turnos**. Si encuentras una pareja, vuelves a jugar. Una ronda dura unos cinco minutos, cualquiera puede jugar y es fácil charlar mientras jugáis.",
+          text: "Si quieres un juego que vaya más de estar juntos que de ganar, pongan las cartas boca abajo y **busquen parejas por turnos**. Si encuentras una pareja, vuelves a jugar. Una ronda dura unos cinco minutos, cualquiera puede jugar y es fácil charlar mientras tanto.",
         },
       ],
     },
@@ -77,12 +77,12 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Corazones y Spades son juegos de bazas para cuatro, pero funcionan en pareja online: **sentaos en la misma mesa y el ordenador ocupa los asientos libres**. En [Corazones](/es/juegos/juego-corazones/) intentas no llevarte corazones ni la reina de picas, salvo que vayas a por todos y tires la luna. En [Spades](/es/juegos/spades/) apuestas cuántas bazas vas a ganar, y las picas siempre ganan a los demás palos.",
+          text: "Corazones y Spades son juegos de bazas para cuatro, pero funcionan en pareja en línea: **siéntense en la misma mesa y el ordenador ocupa los asientos libres**. En [Corazones](/es/juegos/juego-corazones/) intentas no llevarte corazones ni la reina de picas, salvo que vayas a por todos y «tires la luna». En [Spades](/es/juegos/spades/) apuestas cuántas bazas vas a ganar, y las picas siempre ganan a los demás palos.",
         },
         {
           type: "ul",
           items: [
-            "**Corazones** va genial a las parejas a las que les gusta una pequeña venganza: pasaros tres cartas malas es la mitad de la diversión.",
+            "**Corazones** va genial a las parejas a las que les gusta una pequeña venganza: pasarse tres cartas malas es la mitad de la diversión.",
             "**Spades** va genial a las parejas a las que les gusta planificar: una buena apuesta importa más que unas buenas cartas.",
           ],
         },
@@ -98,29 +98,29 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Cómo jugar juntos a las cartas online",
+      heading: "Cómo jugar juntos a las cartas en línea",
       blocks: [
         {
           type: "ol",
           items: [
             "Abre el juego y elige **En línea**.",
-            "Crea una mesa y mándale a tu pareja el enlace o el código de 6 caracteres.",
+            "Crea una mesa y mándale a tu pareja el enlace o el código de la mesa (6 letras y números).",
             "Lo abre en su móvil o en su ordenador y entra al momento. Ninguno de los dos necesita cuenta.",
           ],
         },
         {
           type: "p",
-          text: "Funciona igual tanto si estáis en el mismo sofá como en países distintos. Para más ideas para dos, además de las cartas, mira nuestra lista completa de [juegos para parejas](/es/juegos-para-parejas/).",
+          text: "Funciona igual tanto si están en el mismo sofá como en países distintos. Para más ideas para dos, además de las cartas, mira nuestra lista completa de [juegos para parejas](/es/juegos-para-parejas/).",
         },
       ],
     },
   ],
   faq: [
     ["¿Cuál es el mejor juego de cartas para 2 personas?", "El cribbage es el clásico juego de cartas para dos: se diseñó para dos jugadores, las partidas son cortas y el liderato cambia a menudo. Para faroles y piques, el truco es una gran segunda opción."],
-    ["¿A qué juegos de cartas pueden jugar las parejas online gratis?", "En GameLake podéis jugar juntos online y gratis al Cribbage, Truco, Juego de Memoria, Corazones, Spades y Pinochle, sin descargas y sin registro. Uno crea una mesa y le manda el enlace al otro."],
-    ["¿Se puede jugar a Corazones con 2 jugadores?", "La versión estándar es para cuatro. Online, dos personas pueden sentarse en una mesa y el ordenador juega en los otros dos asientos, así que la partida funciona igual."],
+    ["¿A qué juegos de cartas pueden jugar las parejas en línea gratis?", "En GameLake pueden jugar juntos en línea y gratis al Cribbage, Truco, Juego de Memoria, Corazones, Spades y Pinochle, sin descargas y sin registro. Uno crea una mesa y le manda el enlace al otro."],
+    ["¿Se puede jugar a Corazones con 2 jugadores?", "La versión estándar es para cuatro. En línea, dos personas pueden sentarse en una mesa y el ordenador juega en los otros dos asientos, así que la partida funciona igual."],
     ["¿Qué juego de cartas es fácil para parejas?", "El Juego de Memoria es el más fácil: levanta dos cartas y, si son iguales, te las quedas. Si quieres un juego de cartas de verdad que se aprenda rápido, prueba Corazones."],
-    ["¿Hay juegos de cartas para parejas a distancia?", "Sí. Todos estos juegos se pueden jugar online: crea una mesa, mándale el enlace a tu pareja y jugad desde ciudades o países distintos."],
+    ["¿Hay juegos de cartas para parejas a distancia?", "Sí. Todos estos juegos se pueden jugar en línea: crea una mesa, mándale el enlace a tu pareja y jueguen desde ciudades o países distintos."],
   ],
   related: ["how-to-play-cribbage", "how-to-play-truco", "how-to-play-hearts", "how-to-play-pinochle"],
 };

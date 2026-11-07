@@ -96,7 +96,7 @@ const article: Article = {
             "Never have I ever hidden vegetables under my food or in a napkin",
             "Never have I ever had a summer job",
             "Never have I ever cheated a little at a board game",
-            "Never have I ever made a mix of songs for a friend",
+            "Never have I ever made a mixtape or playlist for a friend",
             "Never have I ever sung in a choir or played in a band",
             "Never have I ever learned an instrument and then quit"
           ]
@@ -120,7 +120,7 @@ const article: Article = {
           rows: [
             [
               "**Finger counting**",
-              "Each of you holds up five fingers. Read a card and fold one finger down if it is true for you. After ten cards, compare and share the stories.",
+              "Each of you holds up five fingers. Read a card and fold one finger down if it is true for you. When someone runs out of fingers, compare and share the stories.",
               "Dinner, car rides, no phone needed"
             ],
             [
@@ -144,7 +144,7 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "Ask for the story after every answer: \"When was that?\" or \"What happened next?\". The list is the doorway, the story is the point.",
+            "Ask for the story after every answer: \"When was that?\" or \"What happened next?\". The list is the doorway; the story is the point.",
             "Treat \"Never\" as a great answer. Nobody has to have done everything.",
             "Start with Silly moments, then move on to Love and dating once you are both relaxed.",
             "Keep it short. Ten cards take about ten minutes, longer once the stories start, which is plenty for a date night or a call."
@@ -197,11 +197,11 @@ const article: Article = {
         {
           type: "ol",
           items: [
-            "Open [Never Have I Ever for Couples](/games/never-have-i-ever-for-couples/) and pick a pack, or Mix.",
-            "Choose 10 or 16 rounds. On one phone, pass it over after each answer. Apart? Choose **Together online**, create a table and send your partner the link.",
+            "Open [Never Have I Ever for Couples](/games/never-have-i-ever-for-couples/) and pick a pack, or **Mix**.",
+            "Choose 10 or 16 rounds. On one phone, pass it over after each answer. Apart? Choose **Online**, tap **Play a friend** and **Create table**, and send your partner the link.",
             "Your partner opens the link on their phone or computer. No account and no download.",
-            "Each of you answers I have or Never in secret, then guesses the other's answer.",
-            "Read the reveal together and ask for the story behind each surprise. Tap **Keep discovering** for fresh cards."
+            "Each of you answers **I have** or **Never** in secret, then guesses the other's answer.",
+            "Read the reveal together and ask for the story behind each surprise. When the round ends, tap **Play again** (or **Keep discovering**) for fresh cards."
           ]
         },
         {
@@ -223,7 +223,7 @@ const article: Article = {
   faq: [
     [
       "What are good clean Never Have I Ever questions for couples?",
-      "Good clean questions are light, funny and easy to answer: Never have I ever sung in the shower, danced alone in the kitchen, stayed up all night talking with someone, or tried a food without knowing what it was. The 48 above come straight from the game."
+      "Good clean questions are light, funny and easy to answer: Never have I ever sung in the shower, danced alone in the kitchen, stayed up all night talking with someone, or tried a food without knowing what it was. Every one of them comes straight from the game."
     ],
     [
       "How do you play Never Have I Ever as a couple without drinking?",
@@ -231,7 +231,7 @@ const article: Article = {
     ],
     [
       "Can we play Never Have I Ever online or long distance?",
-      "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone, and the answers are revealed at the same time."
+      "Yes. Choose **Online**, create a table and send your partner the link. You each play on your own phone, and the answers are revealed at the same time."
     ],
     [
       "Is Never Have I Ever for Couples free?",

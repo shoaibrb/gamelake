@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "56 questions « qui est le plus susceptible de » pour couples, du quotidien aux grands rêves, avec les règles. Jouez gratuitement en ligne.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Les meilleures **questions « qui est le plus susceptible de » pour couples** sont courtes, précises et un peu taquines : lisez-en une à voix haute, comptez jusqu'à trois et pointez tous les deux la personne que vous pensez. Voici 56 questions prêtes à l'emploi, en quatre ambiances, et des règles simples pour taquiner avec tendresse. Envie qu'on vous distribue les cartes ? [Jouez gratuitement en ligne](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/) sur un seul téléphone ou à distance avec un lien.",
+  "answer": "Les meilleures **questions « qui est le plus susceptible de » pour couples** sont courtes, précises et un peu taquines : lisez-en une à voix haute, comptez jusqu'à trois et pointez tous les deux la personne qui correspond le mieux, selon vous. Voici 56 questions prêtes à l'emploi, en quatre ambiances, et des règles simples pour taquiner avec tendresse. Envie qu'on vous distribue les cartes ? [Jouez gratuitement en ligne](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/) sur un seul téléphone ou à distance avec un lien.",
   "sections": [
     {
       "heading": "56 questions « qui est le plus susceptible de » pour couples",
       "blocks": [
         {
           "type": "p",
-          "text": "Chaque carte commence pareil, « Qui est le plus susceptible de… », et la réponse est toujours vous ou votre partenaire. Choisissez une ambiance et c'est parti."
+          "text": "Chaque carte commence de la même façon, « Qui est le plus susceptible de… », et la réponse est toujours vous ou votre partenaire. Choisissez une ambiance et c'est parti."
         },
         {
           "type": "h3",
@@ -25,7 +25,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Qui est le plus susceptible d'oublier où il a posé les clés ?",
+            "Qui est le plus susceptible d'oublier où sont ses clés ?",
             "Qui est le plus susceptible d'être en retard aujourd'hui ?",
             "Qui est le plus susceptible de brûler les tartines en discutant ?",
             "Qui est le plus susceptible de laisser toutes les portes de placard ouvertes ?",
@@ -33,7 +33,7 @@ const article: TranslatedArticle = {
             "Qui est le plus susceptible d'entrer dans une pièce et d'oublier pourquoi ?",
             "Qui est le plus susceptible de se réveiller de super bonne humeur ?",
             "Qui est le plus susceptible de répondre à un message trois jours plus tard ?",
-            "Qui est le plus susceptible de partir de la maison puis de devoir y retourner ?",
+            "Qui est le plus susceptible de quitter la maison puis de devoir revenir chercher un truc ?",
             "Qui est le plus susceptible de ranger la vaisselle sans qu'on le lui demande ?",
             "Qui est le plus susceptible de se perdre avec la carte sous les yeux ?",
             "Qui est le plus susceptible de piquer la couverture la nuit ?",
@@ -50,7 +50,7 @@ const article: TranslatedArticle = {
           "items": [
             "Qui est le plus susceptible de danser dans la cuisine quand personne ne regarde ?",
             "Qui est le plus susceptible de choisir une chanson au karaoké et de tout donner ?",
-            "Qui est le plus susceptible de goûter un plat bizarre pour un défi ?",
+            "Qui est le plus susceptible de goûter un plat bizarre pour relever un défi ?",
             "Qui est le plus susceptible de gagner à un jeu de société ?",
             "Qui est le plus susceptible de lancer une soirée dansante improvisée ?",
             "Qui est le plus susceptible d'avoir un fou rire au pire moment ?",
@@ -61,7 +61,7 @@ const article: TranslatedArticle = {
             "Qui est le plus susceptible de raconter la même histoire encore et encore ?",
             "Qui est le plus susceptible de prendre le mini-golf beaucoup trop au sérieux ?",
             "Qui est le plus susceptible de gagner à un concours de regards ?",
-            "Qui est le plus susceptible d'encourager le plus fort pendant un match ?"
+            "Qui est le plus susceptible de crier le plus fort pendant un match ?"
           ]
         },
         {
@@ -71,20 +71,20 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Qui est le plus susceptible de dire « je t'aime » le premier ?",
+            "Qui est le plus susceptible de dire « je t'aime » en premier ?",
             "Qui est le plus susceptible de pleurer devant un film triste ?",
             "Qui est le plus susceptible de glisser un petit mot doux dans un sac ou une poche ?",
             "Qui est le plus susceptible de se souvenir des petites choses que l'autre a dites ?",
             "Qui est le plus susceptible d'avoir les larmes aux yeux à un mariage ?",
-            "Qui est le plus susceptible de tomber amoureux le premier ?",
-            "Qui est le plus susceptible d'envoyer un message « je pense à toi » en plein midi ?",
+            "Qui est le plus susceptible de craquer en premier ?",
+            "Qui est le plus susceptible d'envoyer un message « je pense à toi » en pleine journée ?",
             "Qui est le plus susceptible de composer une playlist rien que pour l'autre ?",
             "Qui est le plus susceptible de faire les meilleurs câlins ?",
-            "Qui est le plus susceptible d'être timide pour montrer son affection devant les autres ?",
-            "Qui est le plus susceptible de sourire à son téléphone quand l'autre écrit ?",
+            "Qui est le plus susceptible d'avoir du mal à montrer son affection devant les autres ?",
+            "Qui est le plus susceptible de sourire à son téléphone quand l'autre lui écrit ?",
             "Qui est le plus susceptible d'organiser le prochain rendez-vous ?",
-            "Qui est le plus susceptible de dire un compliment à voix haute au lieu de le penser ?",
-            "Qui est le plus susceptible de s'endormir le premier pendant un câlin ?"
+            "Qui est le plus susceptible de faire un compliment à voix haute au lieu de le garder pour soi ?",
+            "Qui est le plus susceptible de s'endormir en premier pendant un câlin ?"
           ]
         },
         {
@@ -103,11 +103,11 @@ const article: TranslatedArticle = {
             "Qui est le plus susceptible d'adopter un animal sur un coup de cœur ?",
             "Qui est le plus susceptible de s'inscrire à un marathon ?",
             "Qui est le plus susceptible de gagner au loto et de rester parfaitement calme ?",
-            "Qui est le plus susceptible de tenter le coup sur une idée folle ?",
+            "Qui est le plus susceptible de se lancer dans une idée folle ?",
             "Qui est le plus susceptible de se faire des amis le plus vite dans une nouvelle ville ?",
             "Qui est le plus susceptible de se teindre les cheveux d'une couleur audacieuse sur un coup de tête ?",
             "Qui est le plus susceptible de demander une augmentation et de l'obtenir ?",
-            "Qui est le plus susceptible de dire « on y va » et de réserver le voyage ?"
+            "Qui est le plus susceptible de dire « On y va ! » et de réserver le voyage dans la foulée ?"
           ]
         }
       ]
@@ -119,8 +119,8 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Lisez à tour de rôle une question à voix haute.",
-            "Comptez jusqu'à trois ensemble, puis pointez tous les deux la personne que vous pensez : vous-même ou votre partenaire.",
-            "La personne pointée raconte l'histoire : « c'était quand, la dernière fois ? »",
+            "Comptez jusqu'à trois ensemble, puis pointez tous les deux la personne qui correspond le mieux : vous-même ou votre partenaire.",
+            "La personne pointée raconte l'histoire : « C'était quand, la dernière fois ? »",
             "Passez à la carte suivante quand l'histoire est finie."
           ]
         },
@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Il n'y a rien à gagner ici et la plupart des couples ne comptent pas. Si vous aimez un peu de compétition, donnez un point chaque fois que vous pointez la même personne (être d'accord, c'est bien se connaître), ou laissez la personne pointée choisir la carte suivante. Aucune des deux n'est nécessaire pour une bonne soirée."
+          "text": "Il n'y a rien à gagner ici et la plupart des couples ne comptent pas. Si vous aimez un peu de compétition, donnez un point chaque fois que vous pointez la même personne (être d'accord, c'est bien se connaître), ou laissez la personne pointée choisir la carte suivante. Rien de tout ça n'est nécessaire pour passer une bonne soirée."
         },
         {
           "type": "h3",
@@ -139,16 +139,16 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Taquinez l'habitude, jamais la personne. « Tu perds toujours tes clés » est drôle ; rien sur le physique ou la valeur de quelqu'un.",
+            "Taquinez l'habitude, jamais la personne. « Tu perds toujours tes clés » est drôle ; on évite tout ce qui touche au physique ou à la valeur de quelqu'un.",
             "Se pointer soi-même est permis, et c'est souvent la réponse la plus drôle.",
             "Si une question tombe mal, passez la carte sans avoir à vous expliquer.",
-            "Demandez l'histoire, pas un verdict. « C'était quand, la dernière fois ? » vaut mieux que « avoue ».",
-            "Finissez sur une note chaleureuse : dites ce que vous aimez dans cette réponse."
+            "Demandez l'histoire, pas un verdict. « C'était quand, la dernière fois ? » vaut mieux que « Avoue ! ».",
+            "Finissez sur une note chaleureuse : dites ce que vous trouvez attachant dans cette habitude."
           ]
         },
         {
           "type": "tip",
-          "text": "Remplacez des questions par vos prénoms et vos private jokes. « Qui est le plus susceptible d'adopter encore un chat ? » fait une excellente carte maison."
+          "text": "Inventez vos propres cartes avec vos prénoms et vos blagues rien qu'à vous. « Qui est le plus susceptible d'adopter encore un chat ? » fait une excellente carte maison."
         }
       ]
     },
@@ -170,12 +170,12 @@ const article: TranslatedArticle = {
             ],
             [
               "**Pour rire**",
-              "Bête et bruyant",
-              "Soirées jeux, amis autour"
+              "Déjanté et bruyant",
+              "Soirées jeux, entre amis"
             ],
             [
               "**Amour et tendresse**",
-              "Doux et sucré",
+              "Doux et tendre",
               "Soirées calmes, anniversaires"
             ],
             [
@@ -194,15 +194,15 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Ouvrez [Qui est le plus susceptible de](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/), choisissez un pack (ou Mélange pour un peu de tout) et 12 ou 20 cartes.",
-            "Sur un seul téléphone, installez-vous côte à côte et passez-le. À distance, choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire : ni compte ni téléchargement.",
+            "Ouvrez [Qui est le plus susceptible de](/fr/jeux/qui-est-le-plus-susceptible-de-questions-couple/), choisissez un pack (ou **Mélange** pour un peu de tout) et 12 ou 20 cartes.",
+            "Sur un seul téléphone, installez-vous côte à côte et passez-le. À distance, choisissez **En ligne**, puis **Jouer avec un ami** et **Créer la table**, et envoyez le lien à votre partenaire : ni compte ni téléchargement.",
             "Lisez la carte, comptez jusqu'à trois et pointez.",
-            "Touchez Carte suivante, et changez de pack à tout moment pour changer d'ambiance."
+            "Touchez **Carte suivante**, et changez de pack à tout moment pour changer d'ambiance."
           ]
         },
         {
           "type": "p",
-          "text": "Le jeu fonctionne sur téléphone et ordinateur, il convient donc aussi aux couples à distance : mettez l'appel sur haut-parleur et pointez l'écran. Envie d'autres idées ? Essayez les [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), le guide des [jeux de cartes pour couples](/fr/guides/jeux-de-cartes-pour-couples/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
+          "text": "Le jeu fonctionne sur téléphone et ordinateur, donc aussi pour les couples à distance : lancez l'appel en haut-parleur et pointez l'écran. Envie d'autres idées ? Essayez les [questions Ceci ou Cela pour couples](/fr/guides/questions-ceci-ou-cela-couple/), le guide des [jeux de cartes pour couples](/fr/guides/jeux-de-cartes-pour-couples/) ou la liste complète des [jeux pour couples](/fr/jeux-pour-couples/)."
         }
       ]
     },
@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "« Qui est le plus susceptible de » parle de la façon dont vous vous voyez l'un l'autre. C'est léger, on y échange des histoires plutôt que des faits, et rire ensemble est une belle façon de passer du temps. C'est fait pour s'amuser, pas pour passer un test ni mesurer votre relation."
+          "text": "« Qui est le plus susceptible de » parle de la façon dont vous vous voyez l'un l'autre. C'est léger, on y échange des histoires plutôt que des faits, et rire ensemble est une belle façon de passer du temps. C'est fait pour s'amuser, pas pour passer un test ou mesurer votre relation."
         }
       ]
     }
@@ -219,7 +219,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quelles sont de bonnes questions « qui est le plus susceptible de » pour couples ?",
-      "Les bonnes sont précises et joueuses : qui oublie les clés, repousse le réveil cinq fois, lance une danse dans la cuisine ou prépare une surprise. Cette page en réunit 56 et le jeu en compte 100."
+      "Les meilleures sont précises et joueuses : qui oublie les clés, repousse le réveil cinq fois, lance une danse dans la cuisine ou prépare une surprise. Cette page en réunit 56 et le jeu en compte 100."
     ],
     [
       "Comment joue-t-on à « qui est le plus susceptible de » ?",
@@ -231,7 +231,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on jouer en ligne ou à distance ?",
-      "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun utilise son téléphone et vous voyez les mêmes cartes en même temps."
+      "Oui. Choisissez En ligne, puis Jouer avec un ami, créez la table et envoyez le lien à votre partenaire. Chacun utilise son téléphone et vous voyez les mêmes cartes en même temps."
     ],
     [
       "Est-ce gratuit ?",

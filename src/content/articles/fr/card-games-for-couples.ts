@@ -4,14 +4,14 @@ const article: TranslatedArticle = {
   source: "card-games-for-couples",
   slug: "jeux-de-cartes-pour-couples",
   game: "cribbage",
-  title: "Jeux de cartes pour couples : 6 super jeux à deux",
+  title: "Jeux de cartes pour couples : 6 jeux géniaux à deux",
   seoTitle: "Jeux de cartes pour couples : les meilleurs | GameLake",
   description:
     "Les meilleurs jeux de cartes pour couples : Cribbage, Truco, Jeu de Mémoire, Dame de pique, Spades et Pinochle. Comment jouer à deux, et ensemble en ligne.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer:
-    "Le meilleur jeu de cartes pour couples est le **Cribbage** : il a été conçu pour deux joueurs, une partie dure environ 15 minutes et la tête change sans arrêt de camp. Pour quelque chose de plus léger, essayez le **Jeu de Mémoire** ; pour le bluff et les taquineries, le **Truco**. Tous sont gratuits pour [jouer ensemble en ligne](/fr/jeux-pour-couples/), sur le même canapé ou à distance.",
+    "Le meilleur jeu de cartes pour couples est le **Cribbage** : il a été conçu pour deux joueurs, une partie dure environ 15 minutes et l'avantage change sans arrêt de camp. Pour quelque chose de plus léger, essayez le **Jeu de Mémoire** ; pour le bluff et les taquineries, le **Truco**. Tous sont gratuits pour [jouer ensemble en ligne](/fr/jeux-pour-couples/), sur le même canapé ou à distance.",
   sections: [
     {
       heading: "Le choix rapide",
@@ -93,7 +93,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le pinochle se joue avec un jeu spécial de 48 cartes, avec deux exemplaires de chaque carte du 9 à l'as. On marque en **montrant des combinaisons** (comme une suite à l'atout ou quatre rois), puis en remportant des plis. Il demande plus de temps à apprendre que les autres, et c'est justement pour ça que certains couples l'adorent : il y a toujours de quoi progresser. Le [guide du pinochle](/fr/guides/regles-du-pinochle/) explique les règles pas à pas.",
+          text: "Le pinochle se joue avec un jeu spécial de 48 cartes, avec deux exemplaires de chaque carte du 9 à l'as. On marque en **montrant des combinaisons** (comme une suite à l'atout ou quatre rois), puis en remportant des plis. Il est plus long à apprendre que les autres, et c'est justement pour ça que certains couples l'adorent : il y a toujours de quoi progresser. Le [guide du pinochle](/fr/guides/regles-du-pinochle/) explique les règles pas à pas.",
         },
       ],
     },
@@ -104,8 +104,8 @@ const article: TranslatedArticle = {
           type: "ol",
           items: [
             "Ouvrez le jeu et choisissez **En ligne**.",
-            "Créez une table et envoyez à votre partenaire le lien ou le code à 6 caractères.",
-            "Il l'ouvre sur son téléphone ou son ordinateur et vous rejoint aussitôt. Aucun de vous n'a besoin de compte.",
+            "Touchez **Jouer avec un ami**, créez la table et envoyez à votre partenaire le lien ou le code de la table (6 caractères).",
+            "Votre partenaire l'ouvre sur son téléphone ou son ordinateur et vous rejoint aussitôt. Aucun de vous n'a besoin de compte.",
           ],
         },
         {
@@ -116,11 +116,11 @@ const article: TranslatedArticle = {
     },
   ],
   faq: [
-    ["Quel est le meilleur jeu de cartes à 2 ?", "Le cribbage est le grand classique à deux : il a été conçu pour deux joueurs, les parties sont courtes et la tête change souvent. Pour le bluff et les taquineries, le truco est un excellent deuxième choix."],
+    ["Quel est le meilleur jeu de cartes à 2 ?", "Le cribbage est le grand classique à deux : il a été conçu pour deux joueurs, les parties sont courtes et l'avantage change souvent de camp. Pour le bluff et les taquineries, le truco est un excellent deuxième choix."],
     ["À quels jeux de cartes les couples peuvent-ils jouer en ligne gratuitement ?", "Sur GameLake, vous pouvez jouer ensemble en ligne et gratuitement au Cribbage, au Truco, au Jeu de Mémoire, à la Dame de pique, au Spades et au Pinochle, sans téléchargement ni inscription. L'un de vous crée une table et envoie le lien."],
     ["Peut-on jouer à la Dame de pique à 2 ?", "La version standard se joue à quatre. En ligne, deux personnes peuvent s'asseoir à une table et l'ordinateur occupe les deux autres places : la partie se joue donc de la même façon."],
-    ["Quel jeu de cartes facile pour un couple ?", "Le Jeu de Mémoire est le plus facile : retournez deux cartes, et gardez-les si elles sont identiques. Pour un vrai jeu de cartes qui s'apprend vite, essayez la Dame de pique."],
-    ["Existe-t-il des jeux de cartes pour les couples à distance ?", "Oui. Tous ces jeux se jouent en ligne : créez une table, envoyez le lien à votre partenaire et jouez depuis des villes ou des pays différents."],
+    ["Quel jeu de cartes facile choisir en couple ?", "Le Jeu de Mémoire est le plus facile : retournez deux cartes, et gardez-les si elles sont identiques. Pour un vrai jeu de cartes qui s'apprend vite, essayez la Dame de pique."],
+    ["Existe-t-il des jeux de cartes pour les couples à distance ?", "Oui. Tous ces jeux se jouent en ligne : choisissez En ligne, puis Jouer avec un ami, créez la table, envoyez le lien à votre partenaire et jouez depuis des villes ou des pays différents."],
   ],
   related: ["how-to-play-cribbage", "how-to-play-truco", "how-to-play-hearts", "how-to-play-pinochle"],
 };

@@ -29,8 +29,8 @@ const article: TranslatedArticle = {
             "Qual elogio meu você ainda lembra?",
             "Quando você sentiu frio na barriga comigo pela primeira vez?",
             "O que eu faço que te arranca um sorriso sem eu nem tentar?",
-            "O que você mais gosta em mim, em segredo?",
-            "Qual é a coisa mais fofa que já te disse?",
+            "Do que você mais gosta em mim, em segredo?",
+            "Qual é a coisa mais fofa que eu já te disse?",
             "O que a minha risada faz com você?",
             "Qual foi o gesto mais carinhoso que tive com você sem perceber?",
             "Que mania minha você acha adorável?",
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
             "Que cheiro ou som te lembra de mim?",
             "Que lembrança nossa te faz sorrir quando ninguém está vendo?",
             "O que em mim te surpreendeu de um jeito bom?",
-            "O que você sente quando eu entro no cômodo?",
+            "O que você sente quando eu chego?",
             "O que faz você se sentir mais especial ao meu lado?",
             "Se pudesse congelar um momento comigo, qual seria?"
           ]
@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Quem flerta melhor, você ou eu? Defenda sua tese.",
-            "Dê uma nota de 1 a 10 para o meu melhor golpe de flerte. Sincero, mas com carinho.",
+            "Dê uma nota de 1 a 10 para a minha melhor tática de flerte. Com sinceridade, mas com carinho.",
             "Me diga sua melhor cantada. Quanto mais brega, melhor.",
             "Qual é a cantada mais brega que funcionaria com você de verdade?",
             "Quem você acha que se apaixonou primeiro? Defenda sua resposta.",
@@ -65,9 +65,9 @@ const article: TranslatedArticle = {
             "Que apelido você me daria se eu não pudesse dizer não?",
             "Faça o elogio mais dramático que conseguir em dez segundos.",
             "Se a nossa história fosse um gênero de filme, qual seria?",
-            "Qual é o jeito mais certeiro de te deixar vermelho ou vermelha?",
+            "Qual é o jeito mais certeiro de te fazer corar?",
             "Finja que acabamos de nos conhecer numa festa. Qual é a sua primeira frase?",
-            "O que eu faço que é, no fundo, um golpe de flerte?",
+            "O que eu faço que, no fundo, é puro flerte?",
             "O que você me diria na cena de filme mais dramática de todas?",
             "Se tivéssemos uma palavra secreta para \"estou pensando em você\", qual seria?"
           ]
@@ -83,15 +83,15 @@ const article: TranslatedArticle = {
             "Imagine uma dança lenta perfeita comigo: a música, o lugar, as luzes.",
             "Onde você gostaria de ganhar um beijo surpresa meu?",
             "Como é, para você, um abraço apertado perfeito no sofá?",
-            "Se eu escrevesse um bilhete de amor hoje, o que você queria que dissesse?",
+            "Se eu escrevesse um bilhete de amor hoje, o que você gostaria que ele dissesse?",
             "Para que lugar romântico você me levaria num fim de semana?",
             "Que noite aconchegante comigo você reviveria para sempre?",
             "Como seria um jantar à luz de velas só para nós dois?",
             "Que gesto romântico faria seu coração disparar?",
-            "Que música deve tocar na nossa próxima dança lenta na cozinha?",
+            "Que música deveria tocar na nossa próxima dança lenta na cozinha?",
             "Temos uma noite inteira sem celular. O que a gente faz?",
-            "O que um beijo de bom-dia perfeito teria?",
-            "Que carinho pequeno meu sempre derrete você?",
+            "Como seria um beijo de bom-dia perfeito?",
+            "Que carinho meu, por menor que seja, sempre te derrete?",
             "Que coisa romântica você gostaria que a gente tentasse este mês?"
           ]
         }
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
           "items": [
             "Usem a chamada de vídeo para as perguntas **divertidas**. O tom, o sorriso e uma sobrancelha levantada fazem metade do trabalho.",
             "Mande uma pergunta por mensagem à tarde e conversem sobre ela à noite. A expectativa faz parte da graça.",
-            "Responda com um detalhe específico (“a blusa verde, aquela com o fio solto”) em vez de um “você está bonito” genérico.",
+            "Responda com um detalhe específico (“a blusa verde, aquela com o fio solto”) em vez de um elogio genérico.",
             "Experimentem áudios. Ouvir uma risada ou uma pausa é muito mais íntimo do que mais um bloco de texto.",
             "Quer mais ideias para os dias longe um do outro? Veja também os [jogos para casais](/pt/jogos-para-casais/)."
           ]
@@ -149,7 +149,7 @@ const article: TranslatedArticle = {
             [
               "**Fofo**",
               "Elogios, memórias favoritas, frio na barriga",
-              "Esquentar, começo de namoro, a primeira ligação"
+              "Aquecer, começo de namoro, a primeira ligação"
             ],
             [
               "**Divertido**",
@@ -173,9 +173,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Abra [Perguntas de flerte para casais](/pt/jogos/perguntas-de-flerte-para-casais/). Sem baixar nada e sem conta.",
-            "Escolham um pacote (Fofo, Divertido ou Pertinho, ou misto) e quantas cartas querem, 10 ou 20.",
-            "No mesmo celular, passem de mão em mão. Para jogar de dois lugares, escolham **Juntos online**, criem uma mesa e mandem o link de convite para o seu par.",
-            "Leiam a carta em voz alta, os dois respondem e toquem em próxima. Fiquem numa carta o quanto for divertido."
+            "Escolham um pacote (Fofo, Divertido ou Pertinho, ou Mistura) e quantas cartas querem, 10 ou 20.",
+            "No mesmo celular, passem de mão em mão. Para jogar cada um de um lugar, escolham **Online**, toquem em Jogar com um amigo e mandem o link de convite para o seu par.",
+            "Leiam a carta em voz alta, respondam os dois e toquem em Próxima carta. Fiquem numa carta enquanto estiver divertido."
           ]
         },
         {
@@ -209,7 +209,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Dá para jogar online ou à distância?",
-      "Dá. Em Perguntas de flerte para casais escolham Juntos online, criem uma mesa e mandem o link para o seu par. Cada um usa o próprio celular, de preferência numa chamada de vídeo."
+      "Dá. Em Perguntas de flerte para casais, escolham Online, toquem em Jogar com um amigo e mandem o link para o seu par. Cada um usa o próprio celular, de preferência numa chamada de vídeo."
     ],
     [
       "É grátis? Preciso de conta?",

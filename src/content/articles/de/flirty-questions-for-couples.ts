@@ -4,19 +4,19 @@ const article: TranslatedArticle = {
   "source": "flirty-questions-for-couples",
   "slug": "flirty-fragen-an-deinen-partner",
   "game": "flirty",
-  "title": "Flirty Fragen für Paare: 50 süße und freche Fragen für deinen Partner",
-  "seoTitle": "Flirty Fragen für Paare: 50 Ideen | GameLake",
-  "description": "50 flirty Fragen für deinen Partner: süße Komplimente, freches Geplänkel, Traum-Dates, Tipps fürs Flirten auf Distanz und ein kostenloses Spiel für zwei.",
+  "title": "Flirtfragen für Paare: 50 süße und freche Fragen zum Flirten",
+  "seoTitle": "Flirtfragen für Paare: 50 süße und freche Ideen | GameLake",
+  "description": "50 Flirtfragen für Paare: süße Komplimente, freches Necken, Traum-Dates, Tipps fürs Flirten auf Distanz und ein kostenloses Spiel zu zweit.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **flirty Fragen für Paare** sind warm, konkret und ein bisschen frech: Sie laden zu einem Kompliment, einem Lachen oder einem Tagtraum ein, nicht zu einem Verhör. Hier sind 50 zum Vorlesen für heute Abend, von süß über verspielt bis romantisch, und du kannst sie auch [kostenlos als Kartenspiel spielen](/de/spiele/flirty-fragen-fuer-paare/), auf einem Handy oder aus zwei verschiedenen Städten.",
+  "answer": "Die besten **Flirtfragen für Paare** sind herzlich, konkret und ein bisschen frech: Sie laden zu einem Kompliment, einem Lachen oder einem Tagtraum ein, nicht zu einem Verhör. Hier sind 50 zum Vorlesen für heute Abend, von süß über verspielt bis romantisch. Ihr könnt sie auch [kostenlos als Kartenspiel spielen](/de/spiele/flirty-fragen-fuer-paare/), auf einem Handy oder von zwei verschiedenen Orten aus.",
   "sections": [
     {
-      "heading": "50 flirty Fragen für deinen Partner",
+      "heading": "50 Flirtfragen für euch zwei",
       "blocks": [
         {
           "type": "p",
-          "text": "Alles hier bleibt harmlos: flirty, aber nie zu weit. Lest abwechselnd eine Frage laut vor, antwortet so ausführlich, wie ihr mögt, und überspringt, was nicht zur Stimmung passt. Sie passen nach einem Monat genauso wie nach zwanzig Jahren und sind für alle Paare formuliert."
+          "text": "Alles hier bleibt harmlos: verspielt, aber nie zu weit. Lest abwechselnd eine Frage laut vor, antwortet so ausführlich, wie ihr mögt, und überspringt, was nicht zur Stimmung passt. Die Fragen funktionieren nach einem Monat genauso wie nach zwanzig Jahren, und zwar für jedes Paar."
         },
         {
           "type": "h3",
@@ -27,8 +27,8 @@ const article: TranslatedArticle = {
           "items": [
             "Was ist dir als Erstes an mir aufgefallen?",
             "An welches Kompliment von mir denkst du noch heute?",
-            "Wann hattest du zum ersten Mal Schmetterlinge im Bauch bei mir?",
-            "Was mache ich, das dich ohne Absicht zum Lächeln bringt?",
+            "Wann hattest du wegen mir zum ersten Mal Schmetterlinge im Bauch?",
+            "Womit bringe ich dich zum Lächeln, ohne es zu wollen?",
             "Was gefällt dir heimlich am meisten an meinem Aussehen?",
             "Was ist das Netteste, das ich je zu dir gesagt habe?",
             "Was macht mein Lachen mit dir?",
@@ -41,7 +41,7 @@ const article: TranslatedArticle = {
             "Welche Erinnerung an uns lässt dich grinsen, wenn keiner hinsieht?",
             "Was an mir hat dich positiv überrascht?",
             "Was fühlst du, wenn ich ins Zimmer komme?",
-            "Wobei fühlst du dich bei mir am meisten besonders?",
+            "Wann fühlst du dich bei mir ganz besonders?",
             "Wenn du einen Moment mit mir einfrieren könntest, welcher wäre es?"
           ]
         },
@@ -52,13 +52,13 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Wer flirtet besser, du oder ich? Plädiere für dich.",
-            "Bewerte meinen besten Flirtmove von 1 bis 10. Ehrlich, aber lieb.",
+            "Wer flirtet besser, du oder ich? Überzeug mich.",
+            "Bewerte meinen besten Flirt-Trick auf einer Skala von 1 bis 10. Ehrlich, aber lieb.",
             "Gib mir deinen besten Anmachspruch. Je kitschiger, desto besser.",
             "Welcher kitschige Spruch würde bei dir tatsächlich funktionieren?",
             "Wer hat sich deiner Meinung nach zuerst verliebt? Verteidige deine Antwort.",
             "Zieh mich wegen einer harmlosen Macke auf. Ich versprech's, ich lache.",
-            "Welches meiner Emojis ist das flirtigste, und was sagt es?",
+            "Welches Emoji von mir ist das flirtigste, und was bedeutet es?",
             "Was würdest du mir um 17 Uhr schreiben, um meine volle Aufmerksamkeit zu bekommen?",
             "Wenn ich dich jetzt beeindrucken wollte, was sollte ich tun?",
             "Was ist das Charmanteste, das ich tue, ohne es zu merken?",
@@ -67,9 +67,9 @@ const article: TranslatedArticle = {
             "Wenn unsere Liebesgeschichte ein Filmgenre wäre, welches wäre es?",
             "Wie bringt man dich am sichersten zum Erröten?",
             "Tu so, als hätten wir uns gerade auf einer Party kennengelernt. Dein erster Satz?",
-            "Was tue ich, das heimlich ein Flirtmove ist?",
+            "Was mache ich, das eigentlich heimlich Flirten ist?",
             "Was würdest du mir in der dramatischsten Filmszene aller Zeiten sagen?",
-            "Wenn wir ein geheimes Codewort für \"Ich denke an dich\" hätten, welches wäre es?"
+            "Wenn wir ein geheimes Codewort für „Ich denke an dich“ hätten, welches wäre es?"
           ]
         },
         {
@@ -80,10 +80,10 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Wie sieht dein Traumabend mit mir aus, von Anfang bis Ende?",
-            "Stell dir einen perfekten langsamen Tanz mit mir vor: Lied, Ort, Licht.",
+            "Stell dir einen perfekten langsamen Tanz mit mir vor: Welches Lied, welcher Ort, welches Licht?",
             "Wo würdest du dir einen Überraschungskuss von mir wünschen?",
             "Wie sieht für dich das perfekte Kuscheln auf dem Sofa aus?",
-            "Wenn ich dir heute einen Liebesbrief schriebe, was sollte drinstehen?",
+            "Wenn ich dir heute einen Liebesbrief schreiben würde, was sollte drinstehen?",
             "Welchen romantischen Ort würdest du mir für ein Wochenende zeigen?",
             "Welchen gemütlichen Abend mit mir würdest du für immer wiederholen?",
             "Wie sähe ein Candle-Light-Dinner nur für uns zwei aus?",
@@ -102,7 +102,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Flirten auf Distanz oder nur per Nachricht hat seinen eigenen Charme: Du wählst Worte und Zeitpunkt selbst. Ein paar Ideen, die helfen:"
+          "text": "Flirten auf Distanz oder per Nachricht hat seinen eigenen Charme: Du suchst dir Worte und Zeitpunkt selbst aus. Ein paar Ideen dafür:"
         },
         {
           "type": "ul",
@@ -110,8 +110,8 @@ const article: TranslatedArticle = {
             "Nutzt den Videoanruf für die **verspielten** Fragen. Tonfall, Grinsen und eine hochgezogene Augenbraue erledigen die halbe Arbeit.",
             "Schick nachmittags eine Frage per Nachricht und sprecht abends darüber. Vorfreude gehört zum Spaß.",
             "Antworte mit einem konkreten Detail („der grüne Pulli, der mit dem losen Faden“) statt mit einem allgemeinen „Du siehst gut aus“.",
-            "Probiert Sprachnachrichten. Ein Lachen oder eine Pause zu hören ist viel vertrauter als noch ein Textblock.",
-            "Mehr Ideen für die Zeit voneinander getrennt? Schau auch in unsere [Spiele für Paare](/de/spiele-fuer-paare/)."
+            "Probiert Sprachnachrichten. Ein Lachen oder eine Pause zu hören fühlt sich viel näher an als noch ein langer Text.",
+            "Mehr Ideen für die Zeit, in der ihr getrennt seid? Schaut auch in unsere [Spiele für Paare](/de/spiele-fuer-paare/)."
           ]
         }
       ]
@@ -124,14 +124,14 @@ const article: TranslatedArticle = {
           "items": [
             "Startet mit dem Paket **Süß**. Leichte Komplimente wärmen auf, bevor die frecheren Karten kommen.",
             "Überspringt ohne schlechtes Gewissen. Jede Frage lässt sich mit einem Lächeln weitergeben, und Passen ist nie eine falsche Antwort.",
-            "Neckt die Situation, nicht die Person: Lacht über den kitschigen Spruch, nie über eine echte Unsicherheit.",
-            "Bleibt bei den Karten, die ankommen. Ein breites Grinsen ist das Zeichen für eine Nachfrage.",
-            "Es gibt keine Punkte und keinen Sieger. Das einzige Ziel ist, dass ihr euch beide ein bisschen begehrter fühlt."
+            "Neckt euch über die Situation, nicht über die Person: Lacht über den kitschigen Spruch, nie über eine echte Unsicherheit.",
+            "Bleibt bei den Karten, die gut ankommen. Ein breites Grinsen ist das Zeichen, nachzuhaken.",
+            "Es gibt keine Punkte und keinen Sieger. Das einzige Ziel: Ihr sollt euch beide ein bisschen begehrter fühlen."
           ]
         },
         {
           "type": "tip",
-          "text": "Wenn dir eine Frage für heute zu mutig vorkommt, tausche sie gegen eine süße. Flirten klappt am besten, wenn beide entspannt sind."
+          "text": "Wenn dir eine Frage für heute zu gewagt vorkommt, tausch sie gegen eine süße. Flirten klappt am besten, wenn beide entspannt sind."
         }
       ]
     },
@@ -154,12 +154,12 @@ const article: TranslatedArticle = {
             [
               "**Verspielt**",
               "Geplänkel, Anmachsprüche, liebevolle Konkurrenz",
-              "Kichern, Spieleabende, Chatten"
+              "Albernheiten, Spieleabende, Chatten"
             ],
             [
               "**Nah**",
               "Traum-Dates, Küsse, ein langsamer Tanz in der Küche",
-              "Ruhige Abende, Jahrestage, Date zu Hause"
+              "Ruhige Abende, Jahrestage, ein Date zu Hause"
             ]
           ],
           "caption": "Alle drei Pakete stecken in [Flirty Fragen für Paare](/de/spiele/flirty-fragen-fuer-paare/): insgesamt 80 Karten, und ihr könnt sie mischen."
@@ -167,20 +167,20 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Flirty Fragen kostenlos online spielen",
+      "heading": "Flirtfragen kostenlos online spielen",
       "blocks": [
         {
           "type": "ol",
           "items": [
-            "Öffne [Flirty Fragen für Paare](/de/spiele/flirty-fragen-fuer-paare/). Ohne Download, ohne Konto.",
-            "Wählt ein Paket (Süß, Verspielt oder Nah, oder gemischt) und die Kartenzahl, 10 oder 20.",
-            "Auf demselben Handy reicht ihr es weiter. Um von zwei Orten aus zu spielen, wählt **Gemeinsam online**, erstellt einen Tisch und schickt deinem Partner den Einladungslink.",
-            "Lest die Karte laut vor, beantwortet sie beide und tippt auf weiter. Bleibt bei einer Karte, solange es Spaß macht."
+            "Öffnet [Flirty Fragen für Paare](/de/spiele/flirty-fragen-fuer-paare/). Ohne Download, ohne Konto.",
+            "Wählt ein Paket (Süß, Verspielt, Nah oder „Mix“) und die Anzahl der Karten: 10 oder 20.",
+            "Mit **Ein Handy** reicht ihr das Handy weiter. Um von zwei Orten aus zu spielen, wählt **Online**, erstellt einen Tisch und schickt der anderen Person den Einladungslink.",
+            "Lest die Karte laut vor, beantwortet sie beide und tippt auf „Nächste Karte“. Bleibt bei einer Karte, solange es Spaß macht."
           ]
         },
         {
           "type": "p",
-          "text": "Es ist kostenlos und läuft auf jedem Handy, Tablet oder Computer. Für mehr gemeinsame Abende stöbert in unseren [Spielen für Paare](/de/spiele-fuer-paare/) und im Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/)."
+          "text": "Das Spiel ist kostenlos und läuft auf jedem Handy, Tablet oder Computer. Für mehr gemeinsame Abende stöbert in unseren [Spielen für Paare](/de/spiele-fuer-paare/) und im Ratgeber zu [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/)."
         }
       ]
     },
@@ -189,27 +189,27 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Beziehungsforschende betonen oft, dass sich gesehen und wertgeschätzt zu fühlen dazu beiträgt, dass Paare sich nah bleiben, und Komplimente, gemeinsame Witze und kleine Aufmerksamkeiten sind einfache Wege, das zu üben. Ein paar Minuten verspielter Fragen lösen nichts und sagen nichts voraus, aber sie sind eine druckfreie Gelegenheit, die netten Dinge laut zu sagen, die man sonst vergisst."
+          "text": "Beziehungsforschende betonen oft, dass Paare sich näher bleiben, wenn sie sich gesehen und wertgeschätzt fühlen. Komplimente, gemeinsame Witze und kleine Aufmerksamkeiten sind einfache Wege dorthin. Ein paar Minuten verspielter Fragen lösen keine Probleme und sagen nichts voraus, aber sie sind eine Gelegenheit ohne Druck, die netten Dinge laut auszusprechen, die man sonst vergisst."
         }
       ]
     }
   ],
   "faq": [
     [
-      "Welche flirty Fragen kann ich meinem Partner stellen?",
-      "Die besten sind konkret und warm: „Was ist dir als Erstes an mir aufgefallen?“, „An welches Kompliment von mir denkst du noch?“ oder „Sag mir deinen besten Anmachspruch.“ Hier findest du 50, im Spiel sind es 80."
+      "Welche Flirtfragen kann ich meinem Partner oder meiner Partnerin stellen?",
+      "Die besten sind konkret und warm: „Was ist dir als Erstes an mir aufgefallen?“, „An welches Kompliment von mir denkst du noch?“ oder „Gib mir deinen besten Anmachspruch.“ Hier findest du 50, im Spiel sind es 80."
     ],
     [
-      "Welche flirty Fragen kann man einem Jungen oder Mädchen stellen?",
-      "Dieselben passen zu jedem, such sie also nach Stimmung aus. Fang süß an, geh zu verspieltem Necken über und spar dir die Traum-Date-Fragen für entspannte Momente auf."
+      "Gibt es andere Flirtfragen für Männer und für Frauen?",
+      "Nein, dieselben Fragen passen für jeden Menschen. Such sie also nach Stimmung aus. Fang süß an, geh zu verspieltem Necken über und spar dir die Traum-Date-Fragen für entspannte Momente auf."
     ],
     [
-      "Wie spielt man flirty Fragen?",
+      "Wie spielt man das Flirtfragen-Spiel?",
       "Lest abwechselnd eine Frage laut vor und beantwortet sie beide. Neckt euch ein bisschen, hakt bei Antworten nach, die euch gefallen, und überspringt Karten, die nicht passen. Es gibt keine Punkte."
     ],
     [
       "Können wir online oder auf Distanz spielen?",
-      "Ja. Wählt in Flirty Fragen für Paare Gemeinsam online, erstellt einen Tisch und schickt deinem Partner den Link. Jeder nutzt sein eigenes Handy, am besten während eines Videoanrufs."
+      "Ja. Wählt im Spiel „Online“, erstellt einen Tisch und schickt der anderen Person den Link. Jeder nutzt das eigene Handy, am besten während eines Videoanrufs."
     ],
     [
       "Ist es kostenlos, brauchen wir ein Konto?",

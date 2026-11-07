@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Tout reste léger et sans jamais dépasser les bornes : coquin, mais tendre. Lisez une question à voix haute chacun votre tour, répondez avec autant de détails que vous voulez et passez celles qui ne vont pas avec l'ambiance. Elles conviennent après un mois comme après vingt ans de vie commune, et elles sont écrites pour tous les couples."
+          "text": "Tout reste léger, sans jamais dépasser les bornes : coquin, mais tendre. Lisez une question à voix haute chacun votre tour, répondez avec autant de détails que vous voulez et passez celles qui ne vont pas avec l'ambiance. Elles conviennent après un mois comme après vingt ans de vie commune, et elles sont écrites pour tous les couples."
         },
         {
           "type": "h3",
@@ -31,17 +31,17 @@ const article: TranslatedArticle = {
             "Qu'est-ce que je fais qui te fait sourire sans même essayer ?",
             "Qu'est-ce que tu aimes le plus, en secret, dans mon physique ?",
             "Quelle est la plus jolie chose que je t'aie dite ?",
-            "Que te fait mon rire ?",
+            "Quel effet te fait mon rire ?",
             "Quelle est la chose la plus douce que j'aie faite sans m'en rendre compte ?",
             "Quelle petite manie à moi trouves-tu adorable ?",
             "Quel compliment aimerais-tu me faire plus souvent ?",
             "Quand as-tu compris que tu voulais continuer à me voir ?",
             "Quelle chanson te fait penser à moi ?",
-            "Quelle odeur ou quel son te rappelle moi ?",
+            "Quelle odeur ou quel son te fait aussitôt penser à moi ?",
             "Quel souvenir de nous te fait sourire quand personne ne te voit ?",
-            "Qu'est-ce qui t'a agréablement surpris chez moi ?",
+            "Quelle bonne surprise as-tu eue en apprenant à me connaître ?",
             "Que ressens-tu quand j'entre dans la pièce ?",
-            "Qu'est-ce qui te fait te sentir le plus spécial ou spéciale avec moi ?",
+            "Quand te sens-tu le plus unique à mes yeux ?",
             "Si tu pouvais figer un moment avec moi, lequel choisirais-tu ?"
           ]
         },
@@ -53,23 +53,23 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Qui flirte le mieux, toi ou moi ? Plaide ta cause.",
-            "Note mon meilleur move de séduction de 1 à 10. Honnête, mais gentil.",
+            "Note ma meilleure technique de séduction sur 10. Honnêteté oui, méchanceté non.",
             "Sors-moi ta meilleure phrase de drague. Plus c'est ringard, mieux c'est.",
             "Quelle est la phrase la plus ringarde qui marcherait vraiment sur toi ?",
-            "Selon toi, qui est tombé amoureux en premier ? Défends ta réponse.",
-            "Taquine-moi sur une petite manie inoffensive. Promis, je rigole.",
-            "Lequel de mes emojis est le plus charmeur, et que dit-il ?",
+            "Selon toi, qui a craqué en premier ? Défends ta réponse.",
+            "Taquine-moi sur une petite manie inoffensive. Promis, j'en rirai.",
+            "Quel emoji que j'utilise est le plus charmeur, et que veut-il dire ?",
             "Que m'enverrais-tu à 17 h pour avoir toute mon attention ?",
             "Si j'essayais de t'impressionner maintenant, que devrais-je faire ?",
-            "Quelle est la chose la plus charmante que je fais sans m'en rendre compte ?",
+            "Quelle est la chose la plus charmante que je fasse sans m'en rendre compte ?",
             "Quel surnom me donnerais-tu si je ne pouvais pas dire non ?",
-            "Fais-moi le compliment le plus dramatique possible en dix secondes.",
-            "Si notre histoire était un genre de film, lequel serait-ce ?",
+            "Fais-moi le compliment le plus théâtral possible en dix secondes.",
+            "Si notre histoire était un film, de quel genre serait-il ?",
             "Quel est le moyen le plus sûr de te faire rougir ?",
             "Imagine qu'on se rencontre à une soirée. Quelle est ta phrase d'accroche ?",
-            "Qu'est-ce que je fais qui est en fait un move de séduction ?",
-            "Que me dirais-tu dans la scène de film la plus dramatique de l'histoire ?",
-            "Si on avait un mot de code secret pour « je pense à toi », ce serait lequel ?"
+            "Quel geste de ma part est en réalité une technique de drague, selon toi ?",
+            "Que me dirais-tu dans la scène la plus mélodramatique de l'histoire du cinéma ?",
+            "Si on avait un mot de code pour « je pense à toi », ce serait lequel ?"
           ]
         },
         {
@@ -81,17 +81,17 @@ const article: TranslatedArticle = {
           "items": [
             "À quoi ressemble ta soirée de rêve avec moi, du début à la fin ?",
             "Imagine un slow parfait avec moi : la chanson, le lieu, les lumières.",
-            "Où aimerais-tu que je t'embrasse par surprise ?",
+            "Dans quel lieu aimerais-tu que je t'embrasse par surprise ?",
             "À quoi ressemble pour toi un câlin parfait sur le canapé ?",
             "Si je t'écrivais un mot doux aujourd'hui, que voudrais-tu y lire ?",
-            "Quel endroit romantique choisirais-tu pour m'emmener le temps d'un week-end ?",
-            "Quelle soirée cocooning avec moi rejouerais-tu à l'infini ?",
+            "Où m'emmènerais-tu pour un week-end romantique ?",
+            "Quelle soirée cocooning avec moi revivrais-tu à l'infini ?",
             "À quoi ressemblerait un dîner aux chandelles rien que pour nous deux ?",
             "Quel geste romantique ferait battre ton cœur plus fort ?",
             "Quelle chanson devrait passer pour notre prochain slow dans la cuisine ?",
             "On a toute une soirée sans téléphone. On fait quoi ?",
-            "Que comprendrait un parfait baiser du matin ?",
-            "Quelle petite caresse de ma part te fait toujours fondre ?",
+            "C'est quoi, pour toi, le bisou du matin parfait ?",
+            "Quel petit geste tendre de ma part te fait toujours fondre ?",
             "Quelle chose romantique aimerais-tu qu'on essaie ce mois-ci ?"
           ]
         }
@@ -109,7 +109,7 @@ const article: TranslatedArticle = {
           "items": [
             "Utilisez l'appel vidéo pour les questions **espiègles**. Le ton, le sourire en coin et un sourcil levé font la moitié du travail.",
             "Envoyez une question par message dans l'après-midi et reprenez-la le soir. L'attente fait partie du plaisir.",
-            "Répondez avec un détail précis (« le pull vert, celui avec le fil qui dépasse ») plutôt qu'un « tu es beau/belle » général.",
+            "Répondez avec un détail précis (« le pull vert, celui avec le fil qui dépasse ») plutôt qu'un « t'es canon » passe-partout.",
             "Essayez les messages vocaux. Entendre un rire ou un silence est bien plus intime qu'un nouveau pavé de texte.",
             "Besoin d'autres idées pour les jours loin l'un de l'autre ? Parcourez aussi nos [jeux pour couples](/fr/jeux-pour-couples/)."
           ]
@@ -123,7 +123,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Commencez par le pack **Tendre**. Des compliments faciles mettent à l'aise avant les cartes plus audacieuses.",
-            "Passez librement. Toute question peut être passée avec un sourire, et passer n'est jamais une mauvaise réponse.",
+            "Passez sans complexe : un sourire suffit, et passer n'est jamais une mauvaise réponse.",
             "Taquinez la situation, pas la personne : riez de la phrase ringarde, jamais d'une vraie fragilité.",
             "Restez sur les cartes qui plaisent. Un grand sourire est le signal pour poser une question de plus.",
             "Il n'y a ni score ni gagnant. Le seul but est que vous repartiez tous les deux en vous sentant un peu plus désirés."
@@ -173,9 +173,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Ouvrez [Questions coquines pour couples](/fr/jeux/questions-coquines-pour-couples/). Sans téléchargement ni compte.",
-            "Choisissez un pack (Tendre, Espiègle ou Tout près, ou un mélange) et le nombre de cartes, 10 ou 20.",
-            "Sur le même téléphone, passez-vous-le. Pour jouer depuis deux endroits, choisissez **Ensemble en ligne**, créez une table et envoyez le lien d'invitation à votre partenaire.",
-            "Lisez la carte à voix haute, répondez tous les deux et passez à la suivante. Restez sur une carte tant que c'est drôle."
+            "Choisissez un pack (Tendre, Espiègle ou Tout près, ou **Mélange**) et le nombre de cartes, 10 ou 20.",
+            "Sur le même téléphone, passez-vous-le. Pour jouer depuis deux endroits, choisissez **En ligne**, puis **Jouer avec un ami** et **Créer la table**, et envoyez le lien d'invitation à votre partenaire.",
+            "Lisez la carte à voix haute, répondez tous les deux, puis touchez **Carte suivante**. Restez sur une carte tant que c'est drôle."
           ]
         },
         {
@@ -189,7 +189,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Les chercheurs qui étudient les relations soulignent souvent que se sentir remarqué et apprécié aide les partenaires à rester proches, et les compliments, les blagues partagées et les petites attentions sont des façons simples de le cultiver. Quelques minutes de questions espiègles ne règlent ni ne prédisent rien, mais c'est une manière sans pression de dire à voix haute les jolies choses qu'on oublie parfois."
+          "text": "Les spécialistes du couple soulignent souvent que se sentir remarqué et apprécié aide les partenaires à rester proches, et les compliments, les blagues partagées et les petites attentions sont des façons simples de le cultiver. Quelques minutes de questions espiègles ne règlent ni ne prédisent rien, mais c'est une manière sans pression de dire à voix haute les jolies choses qu'on oublie parfois."
         }
       ]
     }
@@ -197,7 +197,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Quelles questions coquines poser à son partenaire ?",
-      "Les meilleures sont précises et chaleureuses : « Quelle est la première chose que tu as remarquée chez moi ? », « Quel compliment de ma part te trotte encore dans la tête ? » ou « Donne-moi ta meilleure phrase de drague ». Cette page en compte 50, le jeu 80."
+      "Les meilleures sont précises et chaleureuses : « Quelle est la première chose que tu as remarquée chez moi ? », « Quel compliment de ma part te trotte encore dans la tête ? » ou « Sors-moi ta meilleure phrase de drague ». Cette page en compte 50, le jeu 80."
     ],
     [
       "Quelles questions coquines poser à un garçon ou à une fille ?",
@@ -209,15 +209,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Peut-on y jouer en ligne ou à distance ?",
-      "Oui. Dans Questions coquines pour couples, choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun utilise son téléphone, idéalement pendant un appel vidéo."
+      "Oui. Dans Questions coquines pour couples, choisissez En ligne, puis Jouer avec un ami, créez la table et envoyez le lien à votre partenaire. Chacun utilise son téléphone, idéalement pendant un appel vidéo."
     ],
     [
-      "Est-ce gratuit, faut-il un compte ?",
+      "Est-ce gratuit ? Faut-il un compte ?",
       "C'est gratuit, sans téléchargement ni compte. Ça fonctionne dans le navigateur de tout téléphone, tablette ou ordinateur."
     ],
     [
       "Ces questions sont-elles explicites ?",
-      "Non. Elles sont tendres et espiègles, restant très sages : compliments, taquineries et rêveries romantiques. Vous pouvez toujours passer une carte."
+      "Non. Elles sont tendres et espiègles, et restent très sages : compliments, taquineries et rêveries romantiques. Vous pouvez toujours passer une carte."
     ]
   ],
   "related": [

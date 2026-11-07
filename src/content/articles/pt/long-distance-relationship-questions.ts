@@ -9,12 +9,12 @@ const article: TranslatedArticle = {
   description: "Mais de 50 perguntas para namoro à distância e atividades de videochamada em quatro pacotes, uma rotina de chamada e como jogar grátis com um link.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "As melhores **perguntas para namoro à distância** misturam detalhes do dia a dia (\"me mostre a sua vista\"), sentimentos sinceros e planos para o futuro, e ainda trazem algo divertido para fazer na câmera. Aqui estão 52 perguntas, tiradas de [Perguntas para namoro à distância do GameLake](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis para jogar junto online de dois lugares com um link de convite.",
+  answer: "As melhores **perguntas para namoro à distância** misturam detalhes do dia a dia (\"me mostre a sua vista\"), sentimentos sinceros e planos para o futuro, e ainda trazem algo divertido para fazer na câmera. Aqui estão 52 perguntas, tiradas de [Perguntas para namoro à distância do GameLake](/pt/jogos/perguntas-para-namoro-a-distancia/), um jogo de cartas grátis para jogar juntos online, cada um de um lugar, com um link de convite.",
   sections: [
     {
       heading: "Perguntas para casais à distância, por pacote",
       blocks: [
-        { type: "p", text: "Leia uma carta em voz alta, responda você mesmo e depois pergunte ao seu par. Algumas são perguntas e outras são mini atividades para fazer juntos na chamada. Escolha o pacote que combina com o clima de hoje." },
+        { type: "p", text: "Leia uma carta em voz alta, responda primeiro e depois pergunte ao seu par. Algumas são perguntas e outras são mini atividades para fazer juntos na chamada. Escolha o pacote que combina com o clima de hoje." },
         { type: "h3", text: "Dia a dia: dividam o dia de vocês" },
         { type: "ul", items: [
           "Faça um tour de 30 segundos com o celular por onde você está agora.",
@@ -31,9 +31,9 @@ const article: TranslatedArticle = {
           "Qual é o cantinho mais aconchegante da sua casa? Me leva lá.",
           "O que você aprendeu hoje, grande ou pequeno? Quero ouvir.",
         ] },
-        { type: "h3", text: "Sentimentos: digam o que sentem falta" },
+        { type: "h3", text: "Sentimentos: digam do que sentem falta" },
         { type: "ul", items: [
-          "O que você mais sente falta de estar no mesmo ambiente que eu?",
+          "Do que você mais sente falta quando não estamos no mesmo lugar?",
           "Que pequeno momento de hoje te fez pensar em mim?",
           "Qual é a melhor forma de eu te dar bom dia de longe?",
           "Como você gosta de ouvir um \"saudade de você\": por mensagem, áudio ou ligação?",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
           "Que ritual a gente poderia começar: uma música de boa-noite ou uma playlist compartilhada?",
           "Como posso te fazer sentir parte do meu dia quando você não está aqui?",
           "Qual é a sua lembrança favorita de nós dois pessoalmente?",
-          "Nos dias difíceis, o que você prefere: conselho, ser ouvido ou distração?",
-          "O que eu poderia fazer esta semana para você se sentir amado?",
-          "Quais são três palavras que descrevem o que você sente por nós agora?",
+          "Nos dias difíceis, o que você prefere: conselho, alguém para ouvir ou distração?",
+          "O que eu poderia fazer esta semana para você sentir todo o meu amor?",
+          "Que três palavras descrevem o que você sente por nós agora?",
         ] },
         { type: "h3", text: "Nosso futuro: planejem o reencontro" },
         { type: "ul", items: [
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
           "Como seria uma terça-feira totalmente comum juntos?",
           "Se a gente pudesse ficar junto um mês inteiro, como seria?",
           "Como você imagina o fim da distância: quem se muda, para onde e quando?",
-          "Como você gostaria que fosse a sensação da nossa primeira casa juntos?",
+          "Como você imagina o clima da nossa primeira casa juntos?",
           "Que pequena tradição de contagem regressiva a gente poderia criar para a próxima visita?",
           "Em que cidade você gostaria que a gente morasse um dia, nem que fosse por um ano?",
           "Planeje uma surpresa para o dia em que eu chegar. Sem spoiler, só me dê uma dica!",
@@ -69,7 +69,7 @@ const article: TranslatedArticle = {
           "Disputa de olhares por vídeo! Quem sorrir primeiro escolhe a próxima carta.",
           "Faça a sua melhor imitação de um animal. Eu adivinho qual é.",
           "Cada um escolhe uma cena de filme para encenar em 30 segundos. Vamos ver quem acerta primeiro.",
-          "Tire um print desta chamada agora e dê um título dramático.",
+          "Tire um print desta chamada agora e dê a ele um título dramático.",
           "Me ensine uma palavra ou frase do seu idioma e eu te ensino uma do meu.",
           "Pedra, papel e tesoura, melhor de cinco. Quem ganhar escolhe uma música para ouvirmos juntos.",
           "Coloquem a mesma música ao mesmo tempo e dancem por um minuto.",
@@ -121,8 +121,8 @@ const article: TranslatedArticle = {
       heading: "Jogue grátis online com o seu par",
       blocks: [
         { type: "ol", items: [
-          "Abra [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), escolha um pacote (ou Misto) e 10 ou 20 cartas.",
-          "Escolha **Juntos online** e crie uma mesa.",
+          "Abra [Perguntas para namoro à distância](/pt/jogos/perguntas-para-namoro-a-distancia/), escolha um pacote (ou Mistura) e 10 ou 20 cartas.",
+          "Escolha **Online** e toque em Jogar com um amigo.",
           "Envie o link de convite para o seu par. Cada um abre no próprio celular ou computador: sem baixar nada e sem cadastro.",
           "Iniciem uma chamada de vídeo ou de voz ao mesmo tempo, leiam a carta em voz alta e respondam os dois.",
           "Terminem a rodada e conversem sobre as respostas favoritas, ou troquem de pacote.",
@@ -133,17 +133,17 @@ const article: TranslatedArticle = {
     {
       heading: "Por que perguntas pequenas ajudam quando vocês estão longe",
       blocks: [
-        { type: "p", text: "Quando estão longe, vocês sentem falta do pano de fundo da vida do outro: o trajeto, o barulho da cozinha, as piadas de sempre. Perguntas do dia a dia e cartas de mostra e conta devolvem um pouco disso, e perguntas abertas sobre sentimentos e planos dão a cada um a vez de ser ouvido. É um convite amigável, não um teste, e não substitui conversar sobre o que realmente preocupa vocês." },
+        { type: "p", text: "Quando estão longe, vocês sentem falta do pano de fundo da vida do outro: o trajeto, o barulho da cozinha, as piadas de sempre. Perguntas do dia a dia e cartas de mostrar e contar devolvem um pouco disso, e perguntas abertas sobre sentimentos e planos dão a cada um a vez de ser ouvido. É um convite carinhoso, não um teste, e não substitui conversar sobre o que realmente preocupa vocês." },
       ],
     },
   ],
   faq: [
     ["Quais são boas perguntas para namoro à distância?", "As boas misturam o dia a dia com sentimentos e planos: o que te fez sorrir hoje, do que você sente falta, onde a gente se encontra da próxima vez. Esta página tem 52 em quatro pacotes e o jogo completo tem 100."],
     ["O que dá para fazer numa videochamada além de conversar?", "Mostrar a vista, dar nota para os lanches, desenhar um ao outro sem olhar o papel, dançar a mesma música ou jogar duas verdades e uma mentira. O pacote Diversão na chamada está cheio de ideias assim."],
-    ["Como jogar junto online de dois lugares?", "Crie uma mesa, envie o link de convite para o seu par e abram cada um no seu aparelho. Iniciem ao mesmo tempo uma chamada de vídeo ou de voz para ler as cartas e conversar."],
+    ["Como jogar juntos online, cada um de um lugar?", "Escolha Online, toque em Jogar com um amigo, envie o link de convite para o seu par e abram cada um no seu aparelho. Iniciem ao mesmo tempo uma chamada de vídeo ou de voz para ler as cartas e conversar."],
     ["Quantas perguntas fazer em uma chamada?", "De três a cinco cartas bastam para uma chamada de 30 minutos. Deixe uma boa resposta se alongar em vez de correr para a próxima carta."],
     ["É grátis e precisa de conta?", "Sim, é grátis. Não precisa baixar nada nem criar conta. Funciona no navegador, no celular ou no computador."],
-    ["Posso usar essas perguntas sem o jogo?", "Claro. Leiam em voz alta em qualquer chamada ou mande uma de manhã por mensagem. O jogo só reúne tudo num lugar e deixa os dois verem a mesma carta."],
+    ["Posso usar essas perguntas sem o jogo?", "Claro. Leiam em voz alta em qualquer chamada ou mandem uma de manhã por mensagem. O jogo só reúne tudo num lugar e deixa os dois verem a mesma carta."],
   ],
   related: ["deep-questions-for-couples", "date-night-questions", "card-games-for-couples"],
 };
