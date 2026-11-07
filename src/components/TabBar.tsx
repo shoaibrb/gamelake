@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { getDictionary, localePath, type Locale } from "@/lib/i18n";
 import { dailyHubPath, dailySegment } from "@/lib/dailyRoute";
 import s from "./site.module.css";
@@ -12,6 +13,23 @@ export function TabBar({ locale }: { locale: Locale }) {
   const path = usePathname() || "/";
   const home = localePath(locale);
   const isHome = path === home || path === home.replace(/\/$/, "");
+  // While the keyboard is open (a text field has focus), the bar would float on top of it: hide it.
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const isField = (el: EventTarget | null) =>
+      el instanceof HTMLElement &&
+      (el.isContentEditable ||
+        el.tagName === "TEXTAREA" ||
+        (el.tagName === "INPUT" && !/^(button|checkbox|radio|range|submit|reset|file|color|image)$/i.test((el as HTMLInputElement).type)));
+    const onIn = (e: FocusEvent) => setTyping(isField(e.target));
+    const onOut = () => setTimeout(() => setTyping(isField(document.activeElement)), 0);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
+    return () => {
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
+    };
+  }, []);
 
   const items = [
     {
@@ -57,7 +75,7 @@ export function TabBar({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <nav className={s.tabBar} aria-label={t.tabs.home}>
+    <nav className={s.tabBar} aria-label={t.tabs.home} data-typing={typing || undefined}>
       {items.map((it) => (
         <Link
           key={it.label}
