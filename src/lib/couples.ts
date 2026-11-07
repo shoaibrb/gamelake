@@ -22,11 +22,12 @@ export const couplesAlternates = Object.fromEntries(locales.map((l) => [l, coupl
 const L = locales;
 type Tag = [string, string, string, string, string, string];
 
-type Group = { id: "quick" | "evening" | "active"; ids: string[] };
+type Group = { id: "talk" | "quick" | "evening" | "active"; ids: string[] };
 
 /** The picks: games that are good with exactly two people and can be played online with a partner. */
 export const couplesGroups: Group[] = [
-  { id: "quick", ids: ["thisorthat", "connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
+  { id: "talk", ids: ["thisorthat","wouldyourather","knowme","hottakes","neverhaveiever","redgreen","lovelanguage","mostlikely","truthordare","fallinlove","deepquestions","firstdate","datenight","flirty","longdistance","memories"] },
+  { id: "quick", ids: ["connect4", "tictactoe", "dotsandboxes", "hangman", "memory", "battleship"] },
   { id: "evening", ids: ["mancala", "backgammon", "cribbage", "chess", "ludo"] },
   { id: "active", ids: ["minigolf", "pingpong", "airhockey"] },
 ];
@@ -179,12 +180,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Free Online Games for Couples",
     title: "Free Online Games for Couples, Play Together",
     description:
-      "Free online games for couples: play 2 player classics like 4 in a Row, Mini Golf, Cribbage and Ping Pong together, even long distance. No download, no sign-up.",
+      "Free online games for couples: question games like Would You Rather, How Well Do You Know Me and 36 Questions, plus 2 player classics, even long distance. No download, no sign-up.",
     intro:
       "The best online games for couples are simple two-player games you can start in seconds: **4 in a Row, Dots and Boxes, Mancala, Mini Golf and Ping Pong** all work well. On GameLake they're free, run in your browser on any phone or computer, and have online tables, so you can play together on the same couch or from different countries.",
     breadcrumb: "Breadcrumb",
     nav: "Couples games",
     groups: {
+      talk: { title: "Question games for couples", text: "Would you rather, how well do you know me, 36 questions and more. Read, answer, guess each other, and talk." },
       quick: { title: "Quick games for two", text: "Five to ten minutes, easy to learn. Good for a break or while you talk." },
       evening: { title: "Games for a long evening", text: "A little more to think about. Settle in and play a few rounds." },
       active: { title: "Lively and competitive", text: "Real-time and skill games when you want some energy." },
@@ -213,12 +215,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Juegos online gratis para parejas",
     title: "Juegos para parejas online gratis, jugad juntos",
     description:
-      "Juegos online gratis para parejas: clásicos para dos como 4 en raya, Minigolf, Cribbage y Ping Pong, también a distancia. Sin descargas ni registro.",
+      "Juegos online gratis para parejas: juegos de preguntas como ¿Qué prefieres? y ¿Cuánto me conoces?, más clásicos para dos, también a distancia. Sin descargas ni registro.",
     intro:
       "Los mejores juegos online para parejas son los de dos jugadores que se empiezan en segundos: **4 en raya, Timbiriche, Mancala, Minigolf y Ping Pong** funcionan muy bien. En GameLake son gratis, se juegan en el navegador desde cualquier móvil u ordenador y tienen mesas online, así que podéis jugar en el mismo sofá o desde países distintos.",
     breadcrumb: "Ruta de navegación",
     nav: "Juegos para parejas",
     groups: {
+      talk: { title: "Juegos de preguntas para parejas", text: "¿Qué prefieres?, ¿cuánto me conoces?, 36 preguntas y más. Leed, responded, adivinad al otro y hablad." },
       quick: { title: "Juegos rápidos para dos", text: "De cinco a diez minutos y fáciles de aprender. Ideales para una pausa o para charlar." },
       evening: { title: "Juegos para una noche larga", text: "Algo más de reflexión. Acomodaos y jugad varias partidas." },
       active: { title: "Animados y competitivos", text: "Juegos en tiempo real y de habilidad cuando queréis energía." },
@@ -247,12 +250,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Jogos online grátis para casais",
     title: "Jogos para casais online grátis, joguem juntos",
     description:
-      "Jogos online grátis para casais: clássicos para dois como 4 em Linha, Mini Golf, Cribbage e Ping Pong, mesmo à distância. Sem download e sem cadastro.",
+      "Jogos online grátis para casais: jogos de perguntas como Você Prefere e O Quanto Você Me Conhece, mais clássicos para dois, mesmo à distância. Sem download e sem cadastro.",
     intro:
       "Os melhores jogos online para casais são os de dois jogadores que começam em segundos: **4 em Linha, Jogo dos Pontinhos, Mancala, Mini Golf e Ping Pong** funcionam muito bem. No GameLake são grátis, rodam no navegador em qualquer celular ou computador e têm mesas online, então vocês podem jogar no mesmo sofá ou de países diferentes.",
     breadcrumb: "Navegação",
     nav: "Jogos para casais",
     groups: {
+      talk: { title: "Jogos de perguntas para casais", text: "Você prefere, o quanto você me conhece, 36 perguntas e mais. Leiam, respondam, adivinhem um ao outro e conversem." },
       quick: { title: "Jogos rápidos para dois", text: "De cinco a dez minutos e fáceis de aprender. Ótimos para uma pausa ou para conversar." },
       evening: { title: "Jogos para uma noite longa", text: "Um pouco mais para pensar. Acomodem-se e joguem várias partidas." },
       active: { title: "Animados e competitivos", text: "Jogos em tempo real e de habilidade quando querem energia." },
@@ -281,12 +285,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Çiftler İçin Ücretsiz Online Oyunlar",
     title: "Çiftler İçin Ücretsiz Online Oyunlar, Birlikte Oynayın",
     description:
-      "Çiftler için ücretsiz online oyunlar: 4 Taş, Mini Golf, Cribbage ve Masa Tenisi gibi iki kişilik klasikleri uzak mesafeden bile birlikte oynayın. İndirme ve üyelik yok.",
+      "Çiftler için ücretsiz online oyunlar: Hangisini Seçerdin ve Beni Ne Kadar Tanıyorsun gibi soru oyunları ve iki kişilik klasikler, uzak mesafeden bile. İndirme ve üyelik yok.",
     intro:
       "Çiftler için en iyi online oyunlar saniyeler içinde başlayan iki kişilik oyunlardır: **4 Taş, Kutu Kapmaca, Mangala, Mini Golf ve Masa Tenisi** çok iyi çalışır. GameLake'te hepsi ücretsizdir, her telefonda ve bilgisayarda tarayıcıda açılır ve online masalar vardır; aynı koltukta ya da farklı ülkelerden birlikte oynayabilirsiniz.",
     breadcrumb: "Gezinti yolu",
     nav: "Çiftler için oyunlar",
     groups: {
+      talk: { title: "Çiftler için soru oyunları", text: "Hangisini seçerdin, beni ne kadar tanıyorsun, 36 soru ve fazlası. Okuyun, cevaplayın, birbirinizi tahmin edin, sohbet edin." },
       quick: { title: "İki kişilik hızlı oyunlar", text: "Beş-on dakika sürer, öğrenmesi kolaydır. Mola için ya da sohbet ederken iyi gider." },
       evening: { title: "Uzun akşamlar için oyunlar", text: "Biraz daha düşünmek gerekir. Yerleşin ve birkaç tur oynayın." },
       active: { title: "Hareketli ve rekabetçi", text: "Enerji istediğinizde gerçek zamanlı ve beceri oyunları." },
@@ -315,12 +320,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Jeux en ligne gratuits pour couples",
     title: "Jeux pour couples en ligne gratuits, jouez ensemble",
     description:
-      "Jeux en ligne gratuits pour couples : des classiques à deux comme 4 en ligne, Mini-golf, Cribbage et Ping-pong, même à distance. Sans téléchargement ni inscription.",
+      "Jeux en ligne gratuits pour couples : jeux de questions comme Tu préfères et Me connais-tu bien, plus des classiques à deux, même à distance. Sans téléchargement ni inscription.",
     intro:
       "Les meilleurs jeux en ligne pour couples sont des jeux à deux qui se lancent en quelques secondes : **4 en ligne, Pipopipette, Mancala, Mini-golf et Ping-pong** fonctionnent très bien. Sur GameLake, ils sont gratuits, se jouent dans le navigateur sur n'importe quel téléphone ou ordinateur et ont des tables en ligne : vous pouvez jouer sur le même canapé ou depuis deux pays différents.",
     breadcrumb: "Fil d'Ariane",
     nav: "Jeux pour couples",
     groups: {
+      talk: { title: "Jeux de questions pour couples", text: "Tu préfères, me connais-tu bien, 36 questions et plus. Lisez, répondez, devinez-vous et discutez." },
       quick: { title: "Jeux rapides à deux", text: "Cinq à dix minutes, faciles à apprendre. Parfaits pour une pause ou en discutant." },
       evening: { title: "Jeux pour une longue soirée", text: "Un peu plus de réflexion. Installez-vous et enchaînez quelques parties." },
       active: { title: "Dynamiques et compétitifs", text: "Jeux en temps réel et d'adresse quand vous voulez de l'énergie." },
@@ -349,12 +355,13 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     h1: "Kostenlose Online-Spiele für Paare",
     title: "Kostenlose Online-Spiele für Paare, spielt gemeinsam",
     description:
-      "Kostenlose Online-Spiele für Paare: Zwei-Spieler-Klassiker wie Vier in einer Reihe, Minigolf, Cribbage und Ping Pong, auch auf Distanz. Ohne Download und Anmeldung.",
+      "Kostenlose Online-Spiele für Paare: Fragespiele wie Würdest du eher und Wie gut kennst du mich, dazu Zwei-Spieler-Klassiker, auch auf Distanz. Ohne Download und Anmeldung.",
     intro:
       "Die besten Online-Spiele für Paare sind einfache Spiele für zwei, die in Sekunden starten: **Vier in einer Reihe, Käsekästchen, Kalaha, Minigolf und Ping Pong** funktionieren sehr gut. Bei GameLake sind sie kostenlos, laufen im Browser auf jedem Handy und Computer und haben Online-Tische, ihr könnt also auf demselben Sofa oder aus verschiedenen Ländern spielen.",
     breadcrumb: "Brotkrümelnavigation",
     nav: "Spiele für Paare",
     groups: {
+      talk: { title: "Fragespiele für Paare", text: "Würdest du eher, wie gut kennst du mich, 36 Fragen und mehr. Lesen, antworten, einander erraten und reden." },
       quick: { title: "Schnelle Spiele für zwei", text: "Fünf bis zehn Minuten, leicht zu lernen. Gut für eine Pause oder nebenbei." },
       evening: { title: "Spiele für einen langen Abend", text: "Etwas mehr zum Nachdenken. Macht es euch bequem und spielt ein paar Runden." },
       active: { title: "Lebhaft und kompetitiv", text: "Echtzeit- und Geschicklichkeitsspiele, wenn ihr Energie wollt." },
@@ -385,7 +392,7 @@ export function couplesGames(ids: string[]): Game[] {
   return ids.flatMap((id) => games.filter((g) => g.id === id));
 }
 
-export const couplesTag = (id: string, locale: Locale): string => tag[id]?.[L.indexOf(locale)] ?? "";
+export const couplesTag = (id: string, locale: Locale): string => tag[id]?.[L.indexOf(locale)] ?? games.find((g) => g.id === id)?.blurb[locale] ?? "";
 export const couplesOnline = (g: Game) => isTableGame(g.id);
 export const couplesAll = (): Game[] => couplesGames(couplesGroups.flatMap((g) => g.ids));
 

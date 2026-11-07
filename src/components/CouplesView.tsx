@@ -24,7 +24,7 @@ import g from "./guides.module.css";
 import s from "./site.module.css";
 
 /** English slugs of guides written for couples, shown first on the couples page. */
-const COUPLES_GUIDES = ["this-or-that-questions-for-couples", "how-well-do-you-know-your-partner", "card-games-for-couples"];
+const COUPLES_GUIDES = ["36-questions-to-fall-in-love", "would-you-rather-questions-for-couples", "first-date-questions", "deep-questions-for-couples", "this-or-that-questions-for-couples", "how-well-do-you-know-your-partner", "card-games-for-couples"];
 
 export function couplesMetadata(locale: Locale) {
   const w = couplesWords[locale];
