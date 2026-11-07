@@ -189,12 +189,15 @@
 .flip {
   animation: flip 0.28s ease-out;
 }
+/* The turn-over squash must be part of the card's own transform (its place, then the squash), written with the
+   card's place in --x/--y. The separate `scale` property would squash around the board's top-left corner
+   instead of the card's centre, so a revealed card seemed to fly in from the left. */
 @keyframes flip {
   0% {
-    scale: 0 1;
+    transform: translate3d(var(--x), var(--y), 0) scaleX(0);
   }
   100% {
-    scale: 1 1;
+    transform: translate3d(var(--x), var(--y), 0) scaleX(1);
   }
 }
 .hinted {

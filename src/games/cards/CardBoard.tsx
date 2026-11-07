@@ -258,7 +258,7 @@ export function CardBoard({ width, height, cw, ch, piles, canPick, onTap, onDrop
             else els.current.delete(id);
           }}
           className={`${s.card} ${p.up ? (isRed(id) ? s.red : s.black) : s.back}${marks?.has(id) ? ` ${s[marks.get(id)!]}` : ""}`}
-          style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, zIndex: p.z }}
+          style={{ transform: `translate3d(${p.x}px, ${p.y}px, 0)`, zIndex: p.z, "--x": `${p.x}px`, "--y": `${p.y}px` } as CSSProperties}
           onPointerDown={(e) => down(e, p.pile, p.index)}
           role={p.up ? "button" : undefined}
           aria-label={p.up ? cardName(id) : undefined}
