@@ -141,6 +141,20 @@ import memHowTo from "./en/how-to-play-memory-card-game";
 import memTips from "./en/memory-game-tips";
 import cwTips from "./en/crossword-tips";
 import type { Article } from "./types";
+import a_36QuestionsToFallInLove from "./en/36-questions-to-fall-in-love";
+import a_anniversaryQuestionsForCouples from "./en/anniversary-questions-for-couples";
+import a_dateNightQuestions from "./en/date-night-questions";
+import a_deepQuestionsForCouples from "./en/deep-questions-for-couples";
+import a_firstDateQuestions from "./en/first-date-questions";
+import a_flirtyQuestionsForCouples from "./en/flirty-questions-for-couples";
+import a_hotTakesQuestionsForCouples from "./en/hot-takes-questions-for-couples";
+import a_howWellDoYouKnowMeQuestions from "./en/how-well-do-you-know-me-questions";
+import a_longDistanceRelationshipQuestions from "./en/long-distance-relationship-questions";
+import a_mostLikelyToQuestionsForCouples from "./en/most-likely-to-questions-for-couples";
+import a_neverHaveIEverQuestionsForCouples from "./en/never-have-i-ever-questions-for-couples";
+import a_redFlagGreenFlagGame from "./en/red-flag-green-flag-game";
+import a_truthOrDareQuestionsForCouples from "./en/truth-or-dare-questions-for-couples";
+import a_wouldYouRatherQuestionsForCouples from "./en/would-you-rather-questions-for-couples";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
@@ -285,6 +299,20 @@ export const articles: Article[] = [
   memHowTo,
   memTips,
   cwTips,
+  a_36QuestionsToFallInLove,
+  a_anniversaryQuestionsForCouples,
+  a_dateNightQuestions,
+  a_deepQuestionsForCouples,
+  a_firstDateQuestions,
+  a_flirtyQuestionsForCouples,
+  a_hotTakesQuestionsForCouples,
+  a_howWellDoYouKnowMeQuestions,
+  a_longDistanceRelationshipQuestions,
+  a_mostLikelyToQuestionsForCouples,
+  a_neverHaveIEverQuestionsForCouples,
+  a_redFlagGreenFlagGame,
+  a_truthOrDareQuestionsForCouples,
+  a_wouldYouRatherQuestionsForCouples,
 ];
 
 export const guidesPath = "/guides/";

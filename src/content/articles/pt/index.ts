@@ -140,6 +140,20 @@ import t_crossword_tips from "./crossword-tips";
 import t_this_or_that_questions from "./this-or-that-questions";
 import t_this_or_that_questions_for_couples from "./this-or-that-questions-for-couples";
 import t_how_well_do_you_know_your_partner from "./how-well-do-you-know-your-partner";
+import t_36QuestionsToFallInLove from "./36-questions-to-fall-in-love";
+import t_anniversaryQuestionsForCouples from "./anniversary-questions-for-couples";
+import t_dateNightQuestions from "./date-night-questions";
+import t_deepQuestionsForCouples from "./deep-questions-for-couples";
+import t_firstDateQuestions from "./first-date-questions";
+import t_flirtyQuestionsForCouples from "./flirty-questions-for-couples";
+import t_hotTakesQuestionsForCouples from "./hot-takes-questions-for-couples";
+import t_howWellDoYouKnowMeQuestions from "./how-well-do-you-know-me-questions";
+import t_longDistanceRelationshipQuestions from "./long-distance-relationship-questions";
+import t_mostLikelyToQuestionsForCouples from "./most-likely-to-questions-for-couples";
+import t_neverHaveIEverQuestionsForCouples from "./never-have-i-ever-questions-for-couples";
+import t_redFlagGreenFlagGame from "./red-flag-green-flag-game";
+import t_truthOrDareQuestionsForCouples from "./truth-or-dare-questions-for-couples";
+import t_wouldYouRatherQuestionsForCouples from "./would-you-rather-questions-for-couples";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -287,4 +301,18 @@ export const translations: TranslatedArticle[] = [
   t_this_or_that_questions,
   t_this_or_that_questions_for_couples,
   t_how_well_do_you_know_your_partner,
+  t_36QuestionsToFallInLove,
+  t_anniversaryQuestionsForCouples,
+  t_dateNightQuestions,
+  t_deepQuestionsForCouples,
+  t_firstDateQuestions,
+  t_flirtyQuestionsForCouples,
+  t_hotTakesQuestionsForCouples,
+  t_howWellDoYouKnowMeQuestions,
+  t_longDistanceRelationshipQuestions,
+  t_mostLikelyToQuestionsForCouples,
+  t_neverHaveIEverQuestionsForCouples,
+  t_redFlagGreenFlagGame,
+  t_truthOrDareQuestionsForCouples,
+  t_wouldYouRatherQuestionsForCouples,
 ];
