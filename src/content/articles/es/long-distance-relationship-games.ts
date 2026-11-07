@@ -30,7 +30,7 @@ const article: TranslatedArticle = {
             "**[¿Cuánto me conoces?](/es/juegos/cuanto-me-conoces-preguntas/)**: respondes sobre ti, tu pareja intenta adivinar y descubren quién conoce mejor a quién.",
             "**[¿Qué prefieres? para parejas](/es/juegos/que-prefieres-para-parejas/)**: dos opciones, una elección secreta por cabeza y una revelación que casi siempre acaba en anécdota.",
             "**[36 preguntas para enamorarse](/es/juegos/36-preguntas-para-enamorarse/)**: el conocido conjunto de preguntas que se vuelven más personales poco a poco. Mejor para una llamada larga y sin prisas.",
-            "**[Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)**: eliges qué te hace sentir querido o querida y adivinas lo que eligió tu pareja. El pack «Echándonos de menos» está pensado para cuando están lejos.",
+            "**[Test de los lenguajes del amor](/es/juegos/test-lenguajes-del-amor/)**: eliges qué gesto de cariño te llega más y adivinas lo que eligió tu pareja. El pack «Echándonos de menos» está pensado para cuando están lejos.",
             "**[Quién es más probable que](/es/juegos/quien-es-mas-probable-que-preguntas-para-parejas/)**: cuenten hasta tres y señalen a la cámara. Rápido, divertido y perfecto para una llamada corta.",
             "**[Opiniones picantes para parejas](/es/juegos/opiniones-picantes-para-parejas/)**: dices si estás de acuerdo o no con pequeñas opiniones sobre comida, amor y hábitos, y después adivinas qué dijo tu pareja.",
             "**[Verdad o reto para parejas](/es/juegos/verdad-o-reto-para-parejas/)**: verdades suaves y retos juguetones, con un pack de «Tonterías» para cuando los dos necesiten reírse."
@@ -167,7 +167,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "¿Té o café?",
-            "¿Ser madrugador o ser noctámbulo?",
+            "¿Madrugar o trasnochar?",
             "¿Mandar un mensaje o hacer una llamada?",
             "¿Una nota escrita a mano o un mensaje de voz?",
             "¿Mirar las estrellas o las luces de la ciudad?",

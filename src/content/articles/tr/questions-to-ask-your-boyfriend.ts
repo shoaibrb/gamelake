@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   "description": "Erkek arkadaşına sorulacak 109 soru, konulara göre: tanışma, derin, komik, flörtöz, ikinizle ve gelecekle ilgili. İpuçları ve ücretsiz oyunla.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "En iyi **erkek arkadaşına sorulacak sorular** açık ve somut olanlardır; evet ya da hayır yerine bir hikâye isterler. Aşağıda yedi konuda 109 soru var: onu tanımak için kolay olanlardan derin, komik, flörtöz ve gelecekle ilgili olanlara kadar. Bu sayfadan okuyabilir ya da [kart olarak ücretsiz çevrimiçi oynayıp](/tr/oyunlar/beni-ne-kadar-taniyorsun/) Beni Ne Kadar Tanıyorsun? oyununa çevirebilirsiniz.",
+  "answer": "En iyi **erkek arkadaşına sorulacak sorular** açık ve somut olanlardır; evet ya da hayır yerine bir hikâye isterler. Aşağıda yedi konuda 109 soru var: onu tanımak için kolay olanlardan derin, komik, flörtöz ve gelecekle ilgili olanlara kadar. Bu sayfadan okuyabilir ya da Beni Ne Kadar Tanıyorsun? oyunuyla [kart olarak ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/beni-ne-kadar-taniyorsun/).",
   "sections": [
     {
       "heading": "Erkek arkadaşına sorulacak 109 soru, konulara göre",
       "blocks": [
         {
           "type": "p",
-          "text": "Anın havasına uyan konuyu seç, birini yüksek sesle oku ve sohbetin akmasına izin ver. Aşağıdaki her soru ücretsiz çift oyunlarımızdaki gerçek bir kart; yani hepsini kart olarak da oynayabilirsiniz. Onun (ya da senin) cevaplamak istemediği soruyu atla."
+          "text": "Anın havasına uyan konuyu seç, birini yüksek sesle oku ve sohbetin akmasına izin ver. Aşağıdaki her soru, çiftler için ücretsiz oyunlarımızdaki gerçek bir kart; yani hepsini birlikte kart olarak da oynayabilirsiniz. Onun (ya da senin) cevaplamak istemediği soruyu atla."
         },
         {
           "type": "h3",
@@ -53,7 +53,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) oyunundan: hikâyeler, değerler ve onu biçimlendiren anlar. Sakin bir ana saklayın."
+          "text": "[Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) oyunundan: hikâyeler, değerler ve onu bugünkü haline getiren anlar. Bunları sakin bir an için sakla."
         },
         {
           "type": "ol",
@@ -82,7 +82,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [İlk Buluşma Soruları](/tr/oyunlar/ilk-bulusma-sorulari/) oyunlarından: sadece gülmek istediğinizde komik ikilemler ve \"ya şöyle olsaydı\" soruları."
+          "text": "[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [İlk Buluşma Soruları](/tr/oyunlar/ilk-bulusma-sorulari/) oyunlarından: sadece gülmek istediğinizde komik ikilemler ve \"ya öyle olsaydı?\" soruları."
         },
         {
           "type": "ol",
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan: tatlı ve takılmalı, ama ölçüyü hiç kaçırmayan sorular."
+          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan: tatlı, şakacı ama ölçüyü hiç kaçırmayan sorular."
         },
         {
           "type": "ol",
@@ -221,14 +221,14 @@ const article: TranslatedArticle = {
       ]
     },
     {
-      "heading": "Sorgu gibi hissettirmeden nasıl sorulur",
+      "heading": "Sorguya çekiyormuş gibi olmadan nasıl sorulur?",
       "blocks": [
         {
           "type": "ul",
           "items": [
             "Başka bir şey yaparken sor: yemek yaparken, yürürken ya da yolculukta. Yan yana konuşmak, karşılıklı oturup soru sormaktan daha hafif gelir.",
             "Sorularını kendin de cevapla. Yalnızca biriniz konuşuyorsa bu sorgudur; sırayla konuşuyorsanız sohbettir.",
-            "Bir sonrakine geçmeden önce bir soru daha sor, mesela \"Bu nasıl bir şeydi?\" ya da \"Biraz daha anlat.\" Bu, onu dinlediğini gösterir.",
+            "Bir sonrakine geçmeden önce bir soru daha sor, mesela \"Bu nasıl bir şeydi?\" ya da \"Biraz daha anlat.\" Böylece onu gerçekten dinlediğini gösterirsin.",
             "Hafifi derinle karıştır. Komik bir soruyla başla, bir hikâyeye geç, flörtöz bir soruyu da sonrası için sakla.",
             "Geçmek isterse geçmesine izin ver ve cevaplar kısalınca dur. Puan yok, yargı yok, cevaplarını duymayı umduğun şeylerle kıyaslamak da yok."
           ]
@@ -248,7 +248,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Oyunda dört pakete yayılmış 80 kart var. Günlük küçük şeylerden konuştuğu için yeni başlayan bir ilişkide de kolay bir giriş olur."
+          "text": "Oyunda dört pakete yayılmış 80 kart var. Kartlar gündelik küçük şeyler hakkında olduğu için yeni başlayan bir ilişkide de rahat bir başlangıç olur."
         }
       ]
     },
@@ -280,8 +280,8 @@ const article: TranslatedArticle = {
             ],
             [
               "Uzun yolculuk ya da uzaktan arama",
-              "**Gelecek** ve **test**",
-              "Sohbeti canlı tutar; test çevrimiçi de oynanır."
+              "**Gelecek** ve **Cümleyi tamamla**",
+              "Sohbeti canlı tutar, testi çevrimiçi de oynayabilirsiniz."
             ]
           ],
           "caption": "Zorunlu bir sıra yok. Keyfinize göre ilerleyin."
@@ -314,8 +314,8 @@ const article: TranslatedArticle = {
       "İyi sorular açık ve somuttur, örneğin \"Çocukken hafta sonları en çok ne yapmayı severdin?\" ya da \"Kendini ne zaman en çok kendin gibi hissedersin?\" Evet ya da hayır yerine hikâye isterler. Bu sayfada konulara göre gruplanmış 109 soru var."
     ],
     [
-      "Erkek arkadaşıma sorgu gibi hissettirmeden nasıl soru sorarım?",
-      "Sırayla konuşun, sorularını kendin de cevapla, bir soru daha sor ve yemek yapmak ya da yürümek gibi başka bir şey yaparken dene. Hafif ve derin soruları karıştırmak da işe yarar."
+      "Erkek arkadaşımı sorguya çekiyormuş gibi olmadan nasıl soru sorarım?",
+      "Sırayla konuşun: sorduğun soruyu kendin de cevapla, cevabının ardından bir soru daha sor ve yemek yapmak ya da yürümek gibi başka bir şey yaparken dene. Hafif ve derin soruları karıştırmak da işe yarar."
     ],
     [
       "Erkek arkadaşımı daha iyi tanımak için ne sormalıyım?",
@@ -327,11 +327,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. **Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve ona davet bağlantısını ya da kodu gönder. İkiniz de aynı kartları, her yerden görürsünüz."
+      "Evet. **Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve ona davet bağlantısını ya da kodu gönder. Nerede olursanız olun, ikiniz de aynı kartları görürsünüz."
     ],
     [
       "Ücretsiz mi?",
-      "Evet. İndirme ve hesap olmadan, telefonda ya da bilgisayarda ücretsiz oynanır."
+      "Evet. İndirme ya da hesap gerekmez; telefonda ya da bilgisayarda ücretsiz oynanır."
     ]
   ],
   "related": [

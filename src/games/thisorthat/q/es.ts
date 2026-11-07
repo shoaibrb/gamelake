@@ -1,6 +1,6 @@
 export const texts: [string, string][] = [
   ["Té", "Café"],
-  ["Ser madrugador", "Ser noctámbulo"],
+  ["Madrugar", "Trasnochar"],
   ["Gatos", "Perros"],
   ["Un día de lluvia en casa", "Un día de sol al aire libre"],
   ["Mandar un mensaje", "Hacer una llamada"],

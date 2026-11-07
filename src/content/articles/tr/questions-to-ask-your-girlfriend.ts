@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Rahat bir an seç, birini yüksek sesle oku ve sen de cevapla: sorgudan çok karşılıklı bir paylaşım olarak daha iyi işler. Uymayanları atla. Buradaki her soru ücretsiz çiftler oyunlarımızdan gerçek bir kart; her grup hangi oyundan geldiğini söylüyor, böylece orada devam edebilirsin."
+          "text": "Rahat bir an seç, bir soruyu yüksek sesle oku ve sen de cevapla; böylece sorgu gibi değil, karşılıklı bir paylaşım gibi olur. Size uymayanları atla. Buradaki her soru, çiftler için ücretsiz oyunlarımızdan gerçek bir kart; her grubun başında hangi oyundan geldiği yazıyor, istersen orada kartlarla devam edebilirsin."
         },
         {
           "type": "h3",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Hangimiz Daha Olası?](/tr/oyunlar/hangimiz-daha-olasi-sorular/) (ikinizden birini göstererek cevaplayın) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) (katıl ya da katılma, sonra savun) oyunlarından."
+          "text": "[Hangimiz Daha Olası?](/tr/oyunlar/hangimiz-daha-olasi-sorular/) (ikinizden birini göstererek cevaplayın) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) (katıl ya da katılma, sonra fikrini savun) oyunlarından."
         },
         {
           "type": "ol",
@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan. Tatlı, oyuncu ve biraz romantik; açık saçık hiçbir şey yok."
+          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan. Tatlı, şakacı ve biraz romantik; açık saçık hiçbir şey yok."
         },
         {
           "type": "ol",
@@ -222,7 +222,7 @@ const article: TranslatedArticle = {
           "items": [
             "Birer birer gönder; mümkünse kısa ve seçenekli olsun, ilk gruptaki favoriler gibi. Cevaplaması bir saniye sürer.",
             "Ona alan bırak: bazı cevaplar sesli mesajı ya da aramayı hak eder, geç cevap vermesi de sorun değil.",
-            "Kendi sorunu sen de cevapla ve ortamı mülakat gibi değil, oyuncu tut.",
+            "Sorduğun soruyu sen de cevapla; havayı mülakat gibi değil, şakacı tut.",
             "Derin olanları bir arama ya da yüz yüze geçecek bir akşam için sakla. Yazıyla ses tonu zor aktarılır."
           ]
         }
@@ -235,7 +235,7 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Akşamın her kısmına bir grup ayır: yemek gelirken eğlenceli olanlar, tatlıyla ikiniz hakkındakiler, dönüş yürüyüşünde gelecek soruları.",
-            "Telefonları kaldırın; yalnızca kartları tek telefondan oynuyorsanız hariç.",
+            "Telefonları kaldırın; kartları tek telefondan oynuyorsanız o telefon hariç.",
             "Sıradaki soruyu sırayla seçin.",
             "Sıcak bir noktada bitir: bu akşam onda en çok sevdiğin bir şeyi söyle."
           ]
@@ -260,7 +260,7 @@ const article: TranslatedArticle = {
             [
               "İlk buluşmalar ve ilk sohbetler",
               "**Onu tanımak** ve **Eğlenceli ve saçma**",
-              "Hafif, cevaplaması kolay ve hızla çok şey öğrenirsin."
+              "Hafif ve kolay; kısa sürede çok şey öğrenirsin."
             ],
             [
               "Mesajla",
@@ -270,7 +270,7 @@ const article: TranslatedArticle = {
             [
               "Buluşma akşamı",
               "**Tatlı ve flörtöz**, sonra **İkiniz hakkında**",
-              "Oyunculuktan yakınlığa doğru ilerler."
+              "Şakalaşmadan yakınlaşmaya doğru ilerler."
             ],
             [
               "Uzak mesafe araması",
@@ -278,7 +278,7 @@ const article: TranslatedArticle = {
               "Aramada daha uzun cevaplar için zaman ve dikkat var."
             ]
           ],
-          "caption": "Zorunlu bir sıra yok. Onun ruh hâlini izle."
+          "caption": "Zorunlu bir sıra yok. Onun havasına göre ilerle."
         }
       ]
     },
@@ -288,8 +288,8 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Beni Ne Kadar Tanıyorsun?](/tr/oyunlar/beni-ne-kadar-taniyorsun/) oyununu (ya da yukarıdaki gruplardan herhangi bir oyunu) aç ve **Aynı telefon** ya da **Çevrimiçi**'ni seç.",
-            "Bir paket (ya da **Karışık**) ile tur ya da kart sayısını seç, sonra **Başla**'ya bas.",
+            "[Beni Ne Kadar Tanıyorsun?](/tr/oyunlar/beni-ne-kadar-taniyorsun/) oyununu (ya da yukarıdaki gruplardan herhangi bir oyunu) aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
+            "Bir paket (ya da **Karışık**) ve tur ya da kart sayısı seç, sonra **Başla**'ya bas.",
             "Çevrimiçi oynuyorsan **Arkadaşınla oyna**'ya, sonra **Masa aç**'a dokun ve ona davet bağlantısını ya da 6 karakterli kodu gönder. O da telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
             "Sohbet destelerinde her kartı yüksek sesle okuyun, cevaplayın, bir soru daha sorun ve **Sonraki kart**'a dokunun. Beni Ne Kadar Tanıyorsun? ve Çiftler İçin Sıcak Fikirler oyunlarında her biriniz gizlice cevap verir, ötekinin seçimini tahmin eder, sonra karşılaştırırsınız."
           ]
@@ -305,7 +305,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiği uzun zamandır araştırılıyor. Psikolog Arthur Aron ve ekibinin 1997'de yayımlanan bilinen çalışmasında, birbirini tanımayan ikililerden giderek kişiselleşen 36 soruyu cevaplamaları istendi; katılımcılar sonrasında birbirlerine daha yakın hissettiklerini bildirdi. Bu, herhangi bir soru listesinin aşk yarattığı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha açılmanın bağ kurmak için iyi bir yol olduğunu düşündürür; bu kartlar da bu şekilde kullanılmak üzere hazırlandı."
+          "text": "Kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiği uzun zamandır araştırılıyor. Psikolog Arthur Aron ve ekibinin 1997'de yayımlanan ünlü çalışmasında, birbirini tanımayan ikililerden giderek kişiselleşen 36 soruyu cevaplamaları istendi; katılımcılar sonrasında birbirlerine daha yakın hissettiklerini bildirdi. Bu, herhangi bir soru listesinin aşk yarattığı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha açılmanın bağ kurmak için iyi bir yol olduğunu düşündürür; bu kartlar da bu şekilde kullanılmak üzere hazırlandı."
         }
       ]
     }
@@ -313,7 +313,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Kız arkadaşına sorulacak güzel sorular nelerdir?",
-      "İyi sorular somut ve açıktır: “Kendini ne zaman en çok kendin gibi hissedersin?” ya da ““Bir gün” listende, neredeyse kimseye anlatmadığın ne var?” gibi. Evet ya da hayır değil, hikâye isterler. Bu rehberde altı konuya ayrılmış 116 soru var."
+      "İyi sorular somut ve açıktır: “Kendini ne zaman en çok kendin gibi hissedersin?” ya da “‘Bir gün’ listende, neredeyse kimseye anlatmadığın ne var?” gibi. Evet ya da hayır değil, hikâye isterler. Bu rehberde altı konuya ayrılmış 116 soru var."
     ],
     [
       "Kız arkadaşına mesajla hangi sorular sorulur?",
@@ -321,7 +321,7 @@ const article: TranslatedArticle = {
     ],
     [
       "İlişkinin başında kız arkadaşına ne sorulmalı?",
-      "Onu tanımak ve Eğlenceli ve saçma gruplarıyla başla: favoriler, alışkanlıklar ve hafif seçimler. İkiniz de rahatladığınızda Derin sorulara ve Geleceğe geç."
+      "Onu tanımak ve Eğlenceli ve saçma gruplarıyla başla: favoriler, alışkanlıklar ve hafif seçimler. İkiniz de rahatladığınızda Derin sorular ve Gelecek gruplarına geç."
     ],
     [
       "Soruları sadece okumak yerine kartlarla nasıl oynanır?",
@@ -329,7 +329,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
-      "Evet. **Çevrimiçi**'ni seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve ona bağlantıyı ya da kodu gönder. İkiniz de aynı kartı aynı anda, nerede olursanız olun görürsünüz."
+      "Evet. **Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve ona bağlantıyı ya da kodu gönder. İkiniz de aynı kartı aynı anda, nerede olursanız olun görürsünüz."
     ],
     [
       "Ücretsiz mi?",

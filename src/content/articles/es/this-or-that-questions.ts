@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "¿Té **o** café?",
-            "¿Ser madrugador **o** ser noctámbulo?",
+            "¿Madrugar **o** trasnochar?",
             "¿Gatos **o** perros?",
             "¿Un día de lluvia en casa **o** un día de sol al aire libre?",
             "¿Mandar un mensaje **o** hacer una llamada?",

@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Çiftler için ücretsiz aşk dilleri testi: beş aşk dili, her biri için işaretler, 44 durum sorusu ve günlük hayat için küçük fikirler.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Bir **aşk dilleri testi**, sevgiyi göstermenin beş günlük yolundan hangisinin sana en çok dokunduğunu fark etmeni sağlar: onaylayıcı sözler, kaliteli zaman, hediyeler, hizmet davranışları ve fiziksel temas. En faydalı yolu birlikte yapmak: gerçek anlarda senin için en anlamlı olanı seçersin, partnerinin seçimini tahmin edersin, sonra farklılıkları konuşursunuz. Aşağıda hızlı bir öz değerlendirme, 44 durum sorusu ve her dil için fikirler var; istersen [aşk dilleri testini ikiniz için ücretsiz online oynayabilirsin](/tr/oyunlar/ask-dilleri-testi/).",
+  answer: "Bir **aşk dilleri testi**, sevgiyi gündelik hayatta göstermenin beş yolundan hangisinin sana en çok dokunduğunu fark etmeni sağlar: onaylayıcı sözler, kaliteli zaman, hediyeler, hizmet davranışları ve fiziksel temas. En faydalı yolu birlikte yapmak: gerçek anlarda senin için en anlamlı olanı seçersin, partnerinin seçimini tahmin edersin, sonra farklılıkları konuşursunuz. Aşağıda hızlı bir öz değerlendirme, 44 durum sorusu ve her dil için fikirler var; istersen [aşk dilleri testini ikiniz için ücretsiz online oynayabilirsin](/tr/oyunlar/ask-dilleri-testi/).",
   sections: [
     {
       heading: "Beş aşk dili kısaca",
@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Çoğu insan beşinden de hoşlanır. Fikir sadece şu: her insanda biri ya da ikisi daha güçlü karşılık bulur ve partnerler çoğu zaman farklıdır. Partnerinin favorilerini bilmek, sevginin ona en iyi anlayacağı şekilde ulaşmasına yardım eder.",
+          text: "Çoğu insan beşinden de hoşlanır. Fikir sadece şu: her insanda biri ya da ikisi daha güçlü karşılık bulur ve partnerler çoğu zaman farklıdır. Partnerinin favorilerini bilmek, sevgini onun en iyi anladığı şekilde göstermene yardım eder.",
         },
       ],
     },
@@ -35,20 +35,20 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Birçok aşk dilleri testi, tek başına doldurulan uzun anketlerdir. Bizimki iki kişilik bir oyun ve soyut cümleler yerine günlük anlara dayanıyor.",
+          text: "Çoğu aşk dilleri testi, tek başına doldurulan uzun bir ankettir. Bizimki iki kişilik bir oyun ve soyut cümleler yerine günlük anlara dayanıyor.",
         },
         {
           type: "ol",
           items: [
-            "Her kart zor bir gün, doğum günü ya da tembel bir pazar gibi bir anı anlatır ve partnerinin sevgisini gösterebileceği dört yol sunar.",
-            "İkiniz de gizlice, o anda sizin için en anlamlı olan cevabı seçersiniz.",
+            "Her kart zor bir gün, doğum günü ya da tembel bir pazar gibi bir durumu anlatır ve partnerinin sevgisini gösterebileceği dört yol sunar.",
+            "İkiniz de gizlice, o an kendiniz için en anlamlı cevabı seçersiniz.",
             "Sonra her biriniz diğerinin seçimini tahmin eder.",
-            "Açıklamada iki seçim de görünür. Eşleşmek tatlıdır; farklı seçmek ise işin en güzel yanı, çünkü sormak için yeni bir şey çıkar.",
+            "Cevaplar açılınca iki seçim de görünür. Eşleşmek tatlıdır; farklı seçmek ise işin en güzel yanı, çünkü sormak için yeni bir şey çıkar.",
           ],
         },
         {
           type: "p",
-          text: "8 ya da 12 karttan sonra genelde bir örüntü belirir: belki biriniz hep sarılmayı seçiyor, diğeriniz ise listesinden kalkan bir işi. Doğru cevap yok, kimin daha çok sevdiğine dair puan da yok; puan yalnızca birbirinizi ne kadar iyi okuduğunuz için.",
+          text: "8 ya da 12 karttan sonra genelde bir örüntü belirir: belki biriniz hep sarılmayı seçiyor, diğeriniz ise listesinden kalkan bir işi. Doğru cevap yok, kimin daha çok sevdiğine dair puan da yok; puan yalnızca birbirinizi ne kadar iyi tahmin ettiğinizi gösterir.",
         },
       ],
     },
@@ -65,8 +65,8 @@ const article: TranslatedArticle = {
           items: [
             "Güzel mesajları saklayıp tekrar tekrar okuyorsan.",
             "İçten bir \"seninle gurur duyuyorum\" bütün gününü değiştirebiliyorsa.",
-            "Sert sözler istediğinden uzun süre aklında kalıyorsa.",
-            "Emeğinden hiç söz edilmediğinde bunu fark ediyorsan.",
+            "Kırıcı sözler istediğinden çok daha uzun süre aklında kalıyorsa.",
+            "Emeğinden hiç söz edilmediğinde bu sana dokunuyorsa.",
           ],
         },
         { type: "h3", text: "Aşk dilin kaliteli zaman olabilir, eğer…" },
@@ -84,7 +84,7 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "Küçük hatıraları saklıyorsan: bir bilet, bir çakıl taşı, bir not.",
-            "\"Bunu görünce seni düşündüm\" sözü, neye mal olursa olsun seni eritiyorsa.",
+            "\"Bunu görünce seni düşündüm\" sözü, hediyenin fiyatı ne olursa olsun seni eritiyorsa.",
             "Başkaları için hediye seçerken çok düşünüyorsan.",
             "Unutulan bir doğum günü ya da yıl dönümü sana küçük bir dalgınlıktan fazlası gibi geliyorsa.",
           ],
@@ -96,7 +96,7 @@ const article: TranslatedArticle = {
             "İstemeden yıkanmış bulaşıklar sana çok romantik geliyorsa.",
             "\"Bırak, ben hallederim\" en sevdiğin cümlelerden biriyse.",
             "Yükün hafiflediğinde en çok önemsendiğini hissediyorsan.",
-            "Verilip tutulmayan bir yardım sözü, eksik iltifattan daha çok rahatsız ediyorsa.",
+            "Tutulmayan bir yardım sözü, söylenmeyen bir iltifattan daha çok canını sıkıyorsa.",
           ],
         },
         { type: "h3", text: "Aşk dilin fiziksel temas olabilir, eğer…" },
@@ -120,7 +120,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bunlar oyundaki kartlar, dört paketine göre gruplandı. Soruyu okuyun, ikiniz de sizin için en anlamlı cevabı seçin, sonra açıklamadan önce diğerinin cevabını tahmin edin.",
+          text: "Bunlar oyundaki gerçek kartlar; oyunun dört paketine göre gruplandı. Soruyu okuyun, her biriniz kendisi için en anlamlı cevabı seçsin, sonra cevaplar açılmadan önce diğerinin cevabını tahmin edin.",
         },
         { type: "h3", text: "Sıradan günler" },
         { type: "ol", items: [
@@ -181,13 +181,13 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Ondan en iyi şekilde yararlanmak için",
+      heading: "Testten en iyi şekilde nasıl yararlanılır?",
       blocks: [
         {
           type: "ul",
           items: [
-            "Her açıklamadan sonra \"Neden o?\" diye sorun. Nedenler çoğu zaman seçimden daha ilginçtir.",
-            "İdeal halin için değil, bugün için cevapla. İhtiyaçlar stresle, mesafeyle ve hayatın dönemleriyle değişir.",
+            "Cevaplar her açıldığında \"Neden o?\" diye sorun. Nedenler çoğu zaman seçimden daha ilginçtir.",
+            "İdeal hâline göre değil, bugünkü hâline göre cevapla. İhtiyaçlar stresle, mesafeyle ve hayatın dönemleriyle değişir.",
             "Sürprizlere dikkat edin: yanlış tahmin bir başarısızlık değil, öğrendiğiniz en faydalı şeydir.",
             "Aşağıdaki tablodan birbiriniz için küçük bir fikir seçin ve bu hafta deneyin.",
           ],
@@ -199,7 +199,7 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Her dilde sevgi nasıl gösterilir?",
+      heading: "Her aşk dilinde sevgi nasıl gösterilir?",
       blocks: [
         {
           type: "table",
@@ -216,15 +216,15 @@ const article: TranslatedArticle = {
       ],
     },
     {
-      heading: "Ücretsiz online oyna",
+      heading: "Ücretsiz çevrimiçi oyna",
       blocks: [
         {
           type: "ol",
           items: [
             "[Aşk dilleri testini](/tr/oyunlar/ask-dilleri-testi/) aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
             "Bir paket (ya da **Karışık**) ve 8 veya 12 tur seç, sonra **Başla**'ya dokun.",
-            "Tek telefonda gizlice seç ve telefonu partnerine ver. Çevrimiçi oynuyorsan \"Arkadaşınla oyna\"ya, sonra **Masa aç**'a dokun ve partnerine davet bağlantısını ya da 6 karakterlik kodu gönder. Telefonundan ya da bilgisayarından katılır, hesap gerekmez.",
-            "Cevabını seç, partnerinin cevabını tahmin et, sonra açıklamada ikisini de gör.",
+            "Tek telefonda gizlice seç ve telefonu partnerine ver. Çevrimiçi oynuyorsan **Arkadaşınla oyna**'ya, sonra **Masa aç**'a dokun ve partnerine davet bağlantısını ya da 6 karakterlik kodu gönder. O da telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
+            "Cevabını seç, partnerinin cevabını tahmin et, sonra cevaplar açılınca ikisini de gör.",
             "Sonunda yeni kartlar için **Tekrar oyna**'ya ya da **Keşfetmeye devam**'a dokun.",
           ],
         },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Beş aşk dili, danışman Gary Chapman'ın 1992 tarihli bir kitabından gelir ve fikir o günden beri çiftlerin kendilerini neyin sevilmiş hissettirdiğini konuşması için popüler bir yol oldu. Modelle ilgili araştırmalar karışık: çalışmalar, çoğu insanın beş yolu da değerli bulduğunu ve tek bir tipe düzgünce oturmadığını, ayrıca aynı \"dile\" sahip olmanın tek başına mutlu bir ilişkiyi öngörmediğini gösteriyor. Bu yüzden bizimki dahil her aşk dilleri testine bir sohbet aracı olarak bakın, bilimsel test olarak değil. Asıl değeri açtığı soruda: bugün seni ne sevilmiş hissettirirdi?",
+          text: "Beş aşk dili, danışman Gary Chapman'ın 1992 tarihli bir kitabından gelir ve fikir o günden beri çiftlerin kendilerine neyin sevildiklerini hissettirdiğini konuşması için popüler bir yol oldu. Modelle ilgili araştırmalar karışık: çalışmalar, çoğu insanın beş yolu da değerli bulduğunu ve tek bir tipe düzgünce oturmadığını, ayrıca aynı \"dile\" sahip olmanın tek başına mutlu bir ilişkiyi öngörmediğini gösteriyor. Bu yüzden bizimki dahil her aşk dilleri testine bir sohbet aracı olarak bakın, bilimsel test olarak değil. Asıl değeri açtığı soruda: bugün sana sevildiğini ne hissettirirdi?",
         },
       ],
     },
@@ -255,15 +255,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Çiftler için ücretsiz bir aşk dilleri testi var mı?",
-      "Evet. [Aşk dilleri testimiz](/tr/oyunlar/ask-dilleri-testi/) ücretsiz; indirme ve hesap gerekmez. İkiniz de sizin için en anlamlı olanı seçer, sonra partnerinizin cevabını tahmin edersiniz.",
+      "Evet. [Aşk dilleri testimiz](/tr/oyunlar/ask-dilleri-testi/) ücretsiz; indirme ve hesap gerekmez. Her biriniz kendisi için en anlamlı olanı seçer, sonra diğerinin cevabını tahmin edersiniz.",
     ],
     [
       "Testi online ya da uzak mesafeden yapabilir miyiz?",
-      "Evet. **Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunda oynarsınız ve cevaplar aynı anda açıklanır. Birbirimizi özlerken paketi ayrı olduğunuz zamanlar için yazıldı.",
+      "Evet. **Çevrimiçi**'yi seç, **Arkadaşınla oyna**'ya dokun, bir masa aç ve bağlantıyı partnerine gönder. Her biriniz kendi telefonundan oynar, cevaplar aynı anda açılır. **Birbirimizi özlerken** paketi tam da ayrı kaldığınız zamanlar için hazırlandı.",
     ],
     [
       "Aşk dilleri testi bilimsel mi?",
-      "Hayır. Popüler bir fikir, doğrulanmış bir psikolojik test değil ve araştırmalar karışık. Her birinizi neyin sevilmiş hissettirdiği hakkında sohbet başlatmak için dostça bir yol olarak en iyi şekilde işe yarar.",
+      "Hayır. Popüler bir fikir, doğrulanmış bir psikolojik test değil ve araştırmalar karışık. En çok, size neyin sevildiğinizi hissettirdiği üzerine sohbet açmanın sıcak bir yolu olarak işe yarar.",
     ],
     [
       "Aşk dillerimiz farklıysa ne olur?",

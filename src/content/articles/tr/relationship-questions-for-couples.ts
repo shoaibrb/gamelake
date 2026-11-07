@@ -9,10 +9,10 @@ const article: TranslatedArticle = {
   "description": "Çiftler için 100'den fazla soru: haftalık sohbet, değerler, yakınlık, barışma, gelecek ve eğlence. 20 dakikalık rutin ve ücretsiz çevrimiçi oyun.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "En iyi **çiftler için sorular** açık, nazik ve somuttur: evet ya da hayır yerine bir hikâyeyi, bir ihtiyacı ya da bir umudu anlatmaya davet eder. Bu rehberde konuşmadan ne istediğinize göre gruplanmış 107 **partnerine sorabileceğin soru** var; haftalık bir sohbetten gergin bir andan sonra nazikçe yakınlaşmaya kadar. Buradan okuyabilir ya da [kart oyunu olarak ücretsiz çevrimiçi oynayabilirsiniz](/tr/oyunlar/ciftler-icin-derin-sorular/); ister tek telefonda, ister ayrı yerlerden birlikte.",
+  "answer": "En iyi **çiftler için sorular** açık, nazik ve somuttur: evet ya da hayır yerine bir hikâyeyi, bir ihtiyacı ya da bir umudu anlatmaya davet eder. Bu rehberde konuşmadan ne istediğinize göre gruplanmış 107 **partnerine sorabileceğin soru** var; haftalık bir sohbetten gergin bir andan sonra nazikçe yakınlaşmaya kadar. Buradan okuyabilir ya da partnerinle [kart oyunu olarak ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/ciftler-icin-derin-sorular/); ister tek telefonda, ister ayrı yerlerden birlikte.",
   "sections": [
     {
-      "heading": "Amacına göre 107 çift sorusu",
+      "heading": "Amaca göre gruplanmış 107 çift sorusu",
       "blocks": [
         {
           "type": "p",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Her birinizi şekillendirenleri tanımak için: inançlar, alışkanlıklar ve onların ardındaki insanlar ve yıllar. [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) oyunlarından."
+          "text": "Her birinizi şekillendirenleri tanımak için: inançlar, alışkanlıklar ve onların ardındaki insanlar ve yıllar. [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) oyunundan."
         },
         {
           "type": "ol",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Yumuşak şeyleri yüksek sesle söylemek için. Aşk dili kartlarında her biriniz size en uygun cevabı seçersiniz. [Âşık Olmak İçin 36 Soru](/tr/oyunlar/asik-olmak-icin-36-soru/), [Hikâyemiz: Anılar](/tr/oyunlar/iliski-yildonumu-sorulari/), [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) ve [Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/) oyunlarından."
+          "text": "Yumuşak şeyleri yüksek sesle söylemek için. Aşk dili kartlarında her biriniz kendine en uygun cevabı seçer. [Âşık Olmak İçin 36 Soru](/tr/oyunlar/asik-olmak-icin-36-soru/), [Hikâyemiz: Anılar](/tr/oyunlar/iliski-yildonumu-sorulari/), [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) ve [Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/) oyunlarından."
         },
         {
           "type": "ol",
@@ -113,11 +113,11 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Nazik tartışma ve barışma"
+          "text": "Anlaşmazlıklar ve barışma"
         },
         {
           "type": "p",
-          "text": "Ortam sakinleştiğinde kullanın, tartışmanın ortasında asla. Kimin haklı olduğunu değil, nasıl anlaşamadığınızı konuşmanıza yardım eder. [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/), [Hikâyemiz: Anılar](/tr/oyunlar/iliski-yildonumu-sorulari/), [Uzak Mesafe İlişki Soruları](/tr/oyunlar/uzak-mesafe-iliski-sorulari/) ve [Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/) oyunlarından."
+          "text": "Ortam sakinleştiğinde kullanın, tartışmanın ortasında asla. Kimin haklı olduğunu değil, anlaşmazlıkları nasıl yaşadığınızı konuşmanıza yardım eder. [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/), [Hikâyemiz: Anılar](/tr/oyunlar/iliski-yildonumu-sorulari/), [Uzak Mesafe İlişki Soruları](/tr/oyunlar/uzak-mesafe-iliski-sorulari/) ve [Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/) oyunlarından."
         },
         {
           "type": "ol",
@@ -210,7 +210,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Düzenli ve kısa bir konuşma, seyrek ve uzun olandan daha iyi işler. İşte ödünç alıp kendinize göre değiştirebileceğiniz basit bir rutin."
+          "text": "Kısa ama düzenli konuşmalar, seyrek ve uzun olanlardan daha çok işe yarar. İşte ödünç alıp kendinize göre değiştirebileceğiniz basit bir rutin."
         },
         {
           "type": "table",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             [
               "1. Bir zaman seçin",
               "1 dk",
-              "Her hafta aynı gün ve saat, telefonlar kenarda, elinizde bir içecek. Pazar akşamı birçok çifte uyuyor."
+              "Her hafta aynı saat, telefonlar kenarda; pazar akşamı çoğu çifte uyar."
             ],
             [
               "2. Takdir edin",
@@ -231,14 +231,14 @@ const article: TranslatedArticle = {
               "İkiniz de bu hafta diğerinde takdir ettiğiniz bir şeyi söyleyin."
             ],
             [
-              "3. Durum konuşun",
+              "3. Haftayı konuşun",
               "10 dk",
               "**Haftalık sohbet soruları**ndan iki üç soru, ya da başka bir gruptan bir soru seçin."
             ],
             [
               "4. Bir şey isteyin",
               "3 dk",
-              "Her biriniz gelecek hafta işe yarayacak küçük bir şey söylesin. Anlaşın ya da başka bir fikir önerin."
+              "Her biriniz gelecek hafta için küçük bir istek söylesin ve birlikte karar verin."
             ],
             [
               "5. Hafif bitirin",
@@ -257,9 +257,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Telefonları kaldırın ya da ekranı aşağı bakacak şekilde bırakın. Dikkat, verilebilecek en güzel hediyedir.",
-            "Partnerinin sözünü bitirmesine izin ver. Bir duraklama, lafa girmek için davet değildir.",
+            "Partnerinin sözünü bitirmesine izin ver. Kısa bir sessizlik, söze girme işareti değildir.",
             "Kendi cevabını vermeden önce bir soru daha sor: \"Nasıldı?\" ya da \"Biraz daha anlat.\"",
-            "\"Sen hep...\" yerine kendin adına konuş (\"Ben şöyle hissettim...\", \"Çok isterdim ki...\").",
+            "\"Sen hep...\" yerine kendi adına konuş (\"Ben şöyle hissettim...\", \"Çok isterdim ki...\").",
             "Sonunda teşekkür edin, söylemesi zor olan cevaplar için de."
           ]
         },
@@ -296,7 +296,7 @@ const article: TranslatedArticle = {
               "Yumuşak şeyler, kendinizi rahat hissettiğinizde daha kolay söylenir."
             ],
             [
-              "**Nazik tartışma ve barışma**",
+              "**Anlaşmazlıklar ve barışma**",
               "Gergin bir andan sonra, sakinleşince",
               "Odağı suçlamaya değil, neyin işe yaradığına çevirir."
             ],
@@ -338,15 +338,15 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Araştırmacılar uzun zamandır kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiğini inceliyor. 1997'de yayımlanan bilinen bir çalışmada psikolog Arthur Aron ve arkadaşları, birbirini tanımayan çiftlerden giderek daha kişisel hale gelen 36 soruyu cevaplamalarını istedi; sonrasında çiftler kendilerini daha yakın hissettiklerini söyledi. Bu, herhangi bir soru listesinin aşk yaratacağı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha fazla paylaşmanın bağ kurmanın iyi bir yolu olduğunu düşündürüyor. Aşk dili kartları, yazar Gary Chapman'ın popüler bir fikrine dayanır: insanlar sevildiklerini sözler, zaman, hediyeler, yardım ya da dokunuş gibi farklı yollarla hissetme eğilimindedir. Bilimsel bir test değil, işe yarar bir sohbet başlangıcıdır."
+          "text": "Araştırmacılar uzun zamandır kişisel şeyleri adım adım paylaşmanın insanların yakınlık hissetmesine nasıl yardım ettiğini inceliyor. 1997'de yayımlanan ünlü bir çalışmada psikolog Arthur Aron ve arkadaşları, birbirini tanımayan ikililerden giderek daha kişisel hale gelen 36 soruyu cevaplamalarını istedi; sonrasında katılımcılar birbirlerine daha yakın hissettiklerini söyledi. Bu, herhangi bir soru listesinin aşk yaratacağı anlamına gelmez. Ama sırayla konuşmanın, dinlemenin ve her seferinde biraz daha fazla paylaşmanın bağ kurmanın iyi bir yolu olduğunu düşündürüyor. Aşk dili kartları, yazar Gary Chapman'ın popüler bir fikrine dayanır: insanlar sevildiklerini sözler, zaman, hediyeler, yardım ya da dokunuş gibi farklı yollarla hissetme eğilimindedir. Bilimsel bir test değil, işe yarar bir sohbet başlangıcıdır."
         }
       ]
     }
   ],
   "faq": [
     [
-      "Partnere sorulacak iyi ilişki soruları nelerdir?",
-      "İyi sorular açık ve somuttur: \"Benim yaptığım hangi küçük şey seni sevildiğini hissettiriyor?\" ya da \"Hangisi için daha çok zamanımız olsun isterdin?\" gibi. Evet ya da hayır değil, hikâye ve ihtiyaç isterler. Bu rehberde amacına göre gruplanmış 107 soru var."
+      "Partnere sorulacak güzel ilişki soruları nelerdir?",
+      "İyi sorular açık ve somuttur: \"Bu hafta sana sevildiğini hissettirmek için ne yapabilirim?\" ya da \"Keşke neye daha çok zaman ayırabilsek diyorsun?\" gibi. Evet ya da hayır değil, hikâye ve ihtiyaç isterler. Bu rehberde amacına göre gruplanmış 107 soru var."
     ],
     [
       "Her hafta birbirimize hangi soruları sorabiliriz?",
@@ -358,7 +358,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Bir soru tartışmaya dönüşürse ne olur?",
-      "Ara verin. İkiniz de sakinleşince soruya dönün ya da geçin. Nazik tartışma ve barışma grubu sakin anlar içindir; zor bir dönemden geçiyorsanız kartlar bir uzmandan alınacak desteğin yerini tutmaz."
+      "Ara verin. İkiniz de sakinleşince soruya dönün ya da geçin. Anlaşmazlıklar ve barışma grubu sakin anlar içindir; zor bir dönemden geçiyorsanız kartlar bir uzmandan alınacak desteğin yerini tutmaz."
     ],
     [
       "Çevrimiçi ya da uzak mesafeden oynayabilir miyiz?",
@@ -366,7 +366,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ücretsiz mi?",
-      "Evet. İndirme ve hesap olmadan, telefonda ya da bilgisayarda ücretsiz oynanır."
+      "Evet. İndirme ya da hesap gerekmez; telefonda ya da bilgisayarda ücretsiz oynanır."
     ]
   ],
   "related": [

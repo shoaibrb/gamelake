@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "En üstten başla ve ancak sohbet rahat akıyorsa ve ikiniz de keyif alıyorsanız bir sonraki aşamaya geç. Bir soru sor, gerçekten dinle ve sen de cevapla; böylece sorgu gibi değil, sohbet gibi olur. Kimsenin hiçbir şeyi cevaplaması gerekmez: \"Geçeyim\" her zaman güzel bir cevaptır. Bunlar oyunlarda göreceğin kartların aynısıdır."
+          "text": "En üstten başla ve ancak sohbet rahat akıyorsa ve ikiniz de keyif alıyorsanız bir sonraki aşamaya geç. Bir soru sor, gerçekten dinle ve sen de cevapla; böylece sorgu gibi değil, sohbet gibi olur. Kimse hiçbir soruyu cevaplamak zorunda değil: \"Pas\" her zaman geçerli bir cevaptır. Buradaki sorular, oyunlarda göreceğin kartların aynısı."
         },
         {
           "type": "h3",
@@ -57,7 +57,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Yanlış cevabı olmayan oyunbaz seçimler, özellikle sohbet durulduğunda onu canlı tutar. [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) oyunlarından geliyorlar."
+          "text": "Yanlış cevabı olmayan eğlenceli seçimler; sohbet durgunlaştığında onu yeniden canlandırır. [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) oyunlarından geliyorlar."
         },
         {
           "type": "p",
@@ -76,16 +76,16 @@ const article: TranslatedArticle = {
             "Sadece tatlı / Sadece tuzlu atıştırmalık",
             "Bir günlüğüne pop yıldızı / Bir günlüğüne ünlü şef",
             "Zamanı durdurmak / On dakika geri sarmak",
-            "Deniz kenarında / Dağlarda",
+            "Nerede yaşamak isterdin… Deniz kenarında / Dağlarda",
             "Yavaş, tembel bir gün / Planlarla dolu bir gün",
             "Büyük bir bahçe / Çatı terası",
             "Sabahların tadını çıkaran erkenci / Gecelerin tadını çıkaran gece kuşu",
             "Gezinin her detayını planlamak / Tamamen doğaçlama gitmek",
             "Yağmurda dans etmek / Battaniyenin altında yağmuru izlemek",
-            "Şirin bir kafede / Evde film maratonunda",
+            "Randevuyu nerede geçirmek isterdin… Şirin bir kafede / Evde film maratonunda",
             "Her ay yeni bir hobi denemek / Yıllarca tek bir hobide ustalaşmak",
             "Safaride yaban hayatı / Penguenler ve buzullar",
-            "Sürpriz bir şehre / Sürpriz bir plaja"
+            "Nereye inmek isterdin… Sürpriz bir şehre / Sürpriz bir plaja"
           ]
         },
         {
@@ -147,7 +147,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Hafif, oyuncu ve kolayca geçiştirilebilir. Yalnızca hoşlandığın kişi sohbetten belli ki keyif alıyor ve sana karşılık veriyorsa kullan; tereddüt ediyorsa ya da konuyu değiştiriyorsa nazikçe bırak. [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan."
+          "text": "Hafif, şakacı ve kolayca geçiştirilebilir sorular. Yalnızca hoşlandığın kişi sohbetten belli ki keyif alıyor ve sana karşılık veriyorsa kullan; tereddüt ediyorsa ya da konuyu değiştiriyorsa nazikçe bırak. [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan."
         },
         {
           "type": "ol",
@@ -181,10 +181,10 @@ const article: TranslatedArticle = {
           "type": "ul",
           "items": [
             "Her seferinde bir soru gönder ve kendi temposunda cevaplamasına izin ver. Birkaç saat sonra gelen bir cevap gayet normaldir.",
-            "Buz kırıcılara ve \"bu mu şu mu\" sorularına bağlı kal: telefonda hızlı cevaplanır ve cevaplaması keyiflidir.",
-            "Kendi sorunu sen de cevapla; böylece test gibi değil, sohbet gibi olur.",
-            "Yazıda ses tonu zor anlaşılır, o yüzden flörtöz soruları hafif tutmak için bir gülen yüz ya da şaka ekle.",
-            "Kısa cevaplar veriyor ya da sessizleşiyorsa temponu düşür. Üst üste iki üç cevapsız soru fazla."
+            "Buz kırıcılara ve \"bu mu şu mu\" sorularına bağlı kal: telefonda hem hızlı hem keyifle cevaplanır.",
+            "Sorduğun soruyu sen de cevapla; böylece test gibi değil, sohbet gibi olur.",
+            "Yazıda ses tonu zor anlaşılır; flörtöz soruların hafif kalması için bir gülen yüz ya da şaka ekle.",
+            "Kısa cevaplar veriyor ya da sessizleşiyorsa temponu düşür. Cevapsız kalan iki üç sorunun üstüne yenisini gönderme."
           ]
         },
         {
@@ -203,12 +203,12 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Rıza iki yönlüdür. Bir soru gerçek bir cevap yerine şaka ya da çok kısa bir cevap alırsa, işareti nazikçe anla ve devam et."
+          "text": "Bu iş karşılıklı. Bir soruya gerçek bir cevap yerine şaka ya da çok kısa bir cevap gelirse işareti anla ve nazikçe konuyu değiştir."
         }
       ]
     },
     {
-      "heading": "Henüz sormaman gerekenler",
+      "heading": "Hoşlandığın kişiye henüz neler sorulmaz?",
       "blocks": [
         {
           "type": "p",
@@ -220,7 +220,7 @@ const article: TranslatedArticle = {
             "Eski sevgilileri ya da geçmiş ilişkileriyle ilgili ayrıntılar.",
             "Senin hakkında ne hissettiği. Merak ediyorsan onu bir kahveye davet et ve yüz yüze, nazikçe ve baskı yapmadan söyle.",
             "Para, sağlık, aile sorunları, din ya da siyaset gibi ağır konular; o açmadıkça.",
-            "Evlilik, çocuk ya da bunun nereye gittiği.",
+            "Evlilik, çocuk ya da bu işin nereye varacağı.",
             "Nazik bir iltifatın ötesinde bedeniyle ya da özel hayatıyla ilgili her şey.",
             "Tam olarak nerede oturduğu ya da günlük rutini. Kendini rahat hissettiğinde kendisi paylaşır.",
             "Onu köşeye sıkıştıran her şey; mesela \"Neden cevap vermedin?\"."
@@ -246,7 +246,7 @@ const article: TranslatedArticle = {
             ],
             [
               "**Eğlenceli, Bu mu Şu mu**",
-              "Sohbet durulduğunda canlı tutmak",
+              "Sohbet durgunlaştığında",
               "Hangisini Seçerdin? Çiftler İçin, Çiftler İçin Sıcak Fikirler"
             ],
             [
@@ -273,12 +273,12 @@ const article: TranslatedArticle = {
             "[İlk Buluşma Soruları](/tr/oyunlar/ilk-bulusma-sorulari/) oyununu aç ve **Aynı telefon** ya da **Çevrimiçi**'yi seç.",
             "Bir paket (ya da **Karışık**) ve 10 ya da 20 kart seç, sonra **Başla**'ya bas.",
             "Çevrimiçi oynuyorsan **Arkadaşınla oyna**'ya, ardından **Masa aç**'a dokun ve davet bağlantısını ya da kodu gönder. O da telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
-            "Her kartı yüksek sesle okuyun, kendi sözlerinizle cevaplayın, bir soru daha sorun ve **Sonraki kart**'a dokunun. Cevaplamak istemediğin kartı geç."
+            "Her kartı yüksek sesle okuyun, kendi sözlerinizle cevaplayın, bir soru daha sorun ve **Sonraki kart**'a dokunun. Cevaplamak istemediğiniz kartı geçin."
           ]
         },
         {
           "type": "p",
-          "text": "Yalnızca o da istiyorsa öner; \"Hızlı bir soru oyunu deneyelim mi?\" gibi bir cümle işe yarar. Tahmin formatını seviyorsan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) ikinizin de seçim yapıp diğerinin cevabını tahmin etmesini sağlar; flörtöz kartlar [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda. Daha fazla fikir: [ilk buluşma soruları](/tr/rehberler/ilk-bulusma-sorulari/) rehberimiz, [Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/) ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamı."
+          "text": "Yalnızca o da istiyorsa öner; \"Hızlı bir soru oyunu deneyelim mi?\" gibi bir cümle işe yarar. Tahmin oyunlarını seviyorsan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) ikinizin de seçim yapıp diğerinin cevabını tahmin etmesini sağlar; flörtöz kartlar [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda. Daha fazla fikir: [ilk buluşma soruları](/tr/rehberler/ilk-bulusma-sorulari/) rehberimiz, [Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/) ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamı."
         }
       ]
     }
@@ -286,7 +286,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Hoşlandığın kişiye hangi sorular sorulur?",
-      "İyi sorular hafif, açık uçlu ve cevaplaması kolay olanlardır; mesela \"Bu hafta yediğin en güzel şey neydi?\" ya da \"Saatlerce hangi hobiden konuşabilirsin?\". Oradan başla, sonra \"bu mu şu mu\" sorularına geç ve ancak belli ki hoşuna gidiyorsa derinleş ya da flört et."
+      "İyi sorular hafif, açık uçlu ve cevaplaması kolay olanlardır; mesela \"Bu hafta yediğin en güzel şey neydi?\" ya da \"Saatlerce anlatabileceğin hobin hangisi?\" Oradan başla, sonra \"bu mu şu mu\" sorularına geç ve ancak belli ki hoşuna gidiyorsa derinleş ya da flört et."
     ],
     [
       "Hoşlandığın kişiye mesajda hangi eğlenceli sorular sorulur?",
@@ -298,7 +298,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Sorularla hoşlandığın kişiyle nasıl flört edilir?",
-      "Hafif ve oyuncu tut; mesela en klişe tavlama cümlesini sormak gibi. Tepkisine bak: karşılık veriyorsa devam et, vermiyorsa daha hafif bir konuya geç."
+      "Hafif ve şakacı tut; mesela ona hangi klişe tavlama repliğinin işe yarayacağını sor. Tepkisine bak: karşılık veriyorsa devam et, vermiyorsa daha hafif bir konuya geç."
     ],
     [
       "Hoşlandığın kişiye ne sorulmamalı?",
@@ -306,7 +306,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Çevrimiçi soru oyunu oynayabilir miyiz, ücretsiz mi?",
-      "Evet. İlk Buluşma Soruları oyununda buz kırıcılar, daha derin kartlar ve daha fazlası var; tek telefonda ya da davet bağlantısı göndererek çevrimiçi oynayabilirsiniz. Ücretsiz, indirme ve hesap yok."
+      "Evet. İlk Buluşma Soruları oyununda buz kırıcılar, daha derin kartlar ve daha fazlası var; tek telefonda ya da davet bağlantısı göndererek çevrimiçi oynayabilirsiniz. Ücretsizdir; indirme ya da hesap gerekmez."
     ]
   ],
   "related": [

@@ -26,11 +26,11 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "**[Uzak Mesafe İlişki Soruları](/tr/oyunlar/uzak-mesafe-iliski-sorulari/)**: dört pakette 100 kart; gününüzü anlatmaktan ilk sarılmayı planlamaya kadar her şey ve kameranın önünde yapılacak küçük etkinlikler.",
-            "**[Bu mu Şu mu](/tr/oyunlar/bu-mu-su-mu/)**: ikiniz de gizlice seçiyorsunuz, sonra partnerinizin seçimini tahmin ediyorsunuz. Beş dakika, bol kahkaha ve her gün yeni beş soru.",
+            "**[Bu mu Şu mu](/tr/oyunlar/bu-mu-su-mu/)**: her biriniz gizlice seçer, sonra diğerinin seçimini tahmin eder. Beş dakika, bol kahkaha ve her gün beş yeni soru.",
             "**[Beni Ne Kadar Tanıyorsun?](/tr/oyunlar/beni-ne-kadar-taniyorsun/)**: kendin hakkında cevap ver, partnerin tahmin etsin; kimin kimi daha iyi tanıdığını öğrenin.",
-            "**[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/)**: iki seçenek, herkesten gizli bir seçim ve çoğu zaman bir hikâyeye dönüşen bir açıklama.",
-            "**[Âşık Olmak İçin 36 Soru](/tr/oyunlar/asik-olmak-icin-36-soru/)**: adım adım kişiselleşen, çok bilinen soru dizisi. Uzun ve telaşsız bir görüşme için en iyisi.",
-            "**[Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/)**: seni en çok neyin sevilmiş hissettirdiğini seç, partnerinin seçimini tahmin et. Birbirimizi özlerken paketi ayrılık dönemleri için yazıldı.",
+            "**[Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/)**: iki seçenek, gizli bir seçim ve açıldığında çoğu zaman bir hikâyeye dönüşen cevaplar.",
+            "**[Âşık Olmak İçin 36 Soru](/tr/oyunlar/asik-olmak-icin-36-soru/)**: adım adım kişiselleşen ünlü soru dizisi. Uzun ve telaşsız bir görüşme için en iyisi.",
+            "**[Aşk Dilleri Testi](/tr/oyunlar/ask-dilleri-testi/)**: sana en çok neyin sevildiğini hissettirdiğini seç, partnerinin seçimini tahmin et. **Birbirimizi özlerken** paketi tam da ayrı kalınan dönemler için hazırlandı.",
             "**[Hangimiz Daha Olası?](/tr/oyunlar/hangimiz-daha-olasi-sorular/)**: üçe kadar sayın ve kameraya doğru işaret edin. Hızlı, komik ve kısa bir görüşme için birebir.",
             "**[Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/)**: yemek, aşk ve alışkanlıklarla ilgili küçük fikirlere katıl ya da katılma, sonra partnerinin ne dediğini tahmin et.",
             "**[Çiftler İçin Doğruluk mu Cesaret mi](/tr/oyunlar/ciftler-icin-dogruluk-mu-cesaret-mi/)**: yumuşak doğruluk soruları ve eğlenceli cesaret görevleri; ikinizin de gülmeye ihtiyacı olduğu anlar için Komik paketi de var."
@@ -38,7 +38,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Çevrimiçi masalı iki kişilik klasikler"
+          "text": "Çevrimiçi oynanabilen iki kişilik klasikler"
         },
         {
           "type": "ol",
@@ -47,11 +47,11 @@ const article: TranslatedArticle = {
             "**[Kutu Kapmaca](/tr/oyunlar/kutu-kapmaca/)**: okuldan tanıdığınız kâğıt kalem klasiği, şimdi ortak bir tahtada.",
             "**[Amiral Battı](/tr/oyunlar/amiral-batti/)**: filonuzu saklayın, atışlarınızı söyleyin. Birbirinizin yüzünü görebildiğinizde daha da keyifli.",
             "**[Mini Golf](/tr/oyunlar/mini-golf/)**: aynı pistte yan yana oynayın, skorları karşılaştırın, her vuruşta sevinin ya da yakının.",
-            "**[Masa Tenisi](/tr/oyunlar/masa-tenisi-oyunu/)**: bu listedeki tek gerçek zamanlı oyun; iki ayrı yerden canlı oynanan hızlı toplu oyunlar.",
+            "**[Masa Tenisi](/tr/oyunlar/masa-tenisi-oyunu/)**: bu listedeki tek gerçek zamanlı oyun; iki ayrı yerden canlı ve hızlı ralliler.",
             "**[Mangala](/tr/oyunlar/mangala/)**: bir dakikada öğrenilen ama şaşırtıcı derecede taktik kalan eski bir sayma oyunu.",
             "**[Tavla](/tr/oyunlar/tavla/)**: zar, şans ve biraz strateji; uzun bir akşam için ideal.",
             "**[Cribbage](/tr/oyunlar/cribbage/)**: puan saymayı birlikte seven çiftler için iki kişilik klasik bir kart oyunu.",
-            "**[Satranç](/tr/oyunlar/satranc/)**: yavaş ve düşünceli bir akşam için. Hamlelerinizi konuşun ya da yüzünüzü ele vermeyin."
+            "**[Satranç](/tr/oyunlar/satranc/)**: yavaş ve düşünceli bir akşam için. Hamlelerinizi yüksek sesle düşünün ya da hiçbir şey belli etmeyin."
           ]
         }
       ]
@@ -64,14 +64,14 @@ const article: TranslatedArticle = {
           "items": [
             "Her zaman kullandığınız uygulamada görüntülü ya da sesli bir görüşme başlatın; oynarken birbirinizi duyun.",
             "GameLake'te oyunu aç, **Çevrimiçi**'yi, sonra **Arkadaşınla oyna**'yı ve **Masa aç**'ı seç.",
-            "Partnerine davet bağlantısını gönder ya da 6 karakterlik kodu oku. O da bağlantıyı kendi telefonunda ya da bilgisayarında açar: indirme yok, hesap yok.",
-            "Bir paket (ya da **Karışık**) seçin ve **Başla**'ya dokunun. Sohbet oyunlarında kartları sırayla yüksek sesle okuyun, ikiniz de hazır olunca **Sonraki kart**'a dokunun. Tahmin oyunlarında açıklamadan önce her biriniz cevabını gizlice seçer.",
-            "Tur bitince yeni bir set için **Tekrar oyna**'ya dokunun; sohbet oyunlarında **Yeni kartlar**'a."
+            "Partnerine davet bağlantısını gönder ya da 6 karakterlik kodu söyle. O da bağlantıyı kendi telefonunda ya da bilgisayarında açar: indirme yok, hesap yok.",
+            "Bir paket (ya da **Karışık**) seçin ve **Başla**'ya dokunun. Sohbet oyunlarında kartları sırayla yüksek sesle okuyun, ikiniz de hazır olunca **Sonraki kart**'a dokunun. Tahmin oyunlarında cevaplar açılmadan önce her biriniz kendi cevabını gizlice seçer.",
+            "Oyun bitince bir tur daha için **Tekrar oyna**'ya, sohbet oyunlarında yeni bir deste için **Yeni kartlar**'a dokunun."
           ]
         },
         {
           "type": "tip",
-          "text": "İki ekranla daha kolay: oyun dizüstünde, görüşme telefonda. Elinizde yalnızca küçük bir ekran varsa sesli görüşme, görüntülüden daha çok yer bırakır oyuna."
+          "text": "İki ekranla daha kolay: oyun dizüstünde, görüşme telefonda. Elinizde yalnızca küçük bir ekran varsa sesli görüşme, oyuna görüntülü görüşmeden daha çok yer bırakır."
         }
       ]
     },
@@ -103,7 +103,7 @@ const article: TranslatedArticle = {
           "type": "table",
           "head": [
             "Süre",
-            "Oynayın",
+            "Ne oynanır",
             "Neden"
           ],
           "rows": [
@@ -119,7 +119,7 @@ const article: TranslatedArticle = {
             ],
             [
               "30–50 dk",
-              "**4 Taş** ya da **Amiral Battı**, üç maçın en iyisi",
+              "**4 Taş** ya da **Amiral Battı**, üç oyunluk seri",
               "Biraz dostça rekabet."
             ],
             [
@@ -142,7 +142,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Görüşmeye vaktiniz mi yok? Oyunlarımızdaki bu sorular sohbette de aynı derecede iyi çalışır. Birini gönder, cevabı bekle, sonra kendi cevabını paylaş."
+          "text": "Görüşmeye vaktiniz mi yok? Oyunlarımızdaki bu sorular mesajlaşırken de aynı derecede işe yarar. Birini gönder, cevabı bekle, sonra kendi cevabını paylaş."
         },
         {
           "type": "h3",
@@ -190,7 +190,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Uzak mesafe çiftlerinden sohbete iki favori"
+          "text": "Uzak mesafe destesinden mesajlaşmaya uygun iki favori"
         },
         {
           "type": "ul",
@@ -209,7 +209,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Uzak mesafe çiftleri için en iyi çevrimiçi oyunlar hangileri?",
-      "İki yerden tek bağlantıyla açılan ve sizi konuşturan oyunlar. İlk seçeneklerimiz Uzak Mesafe İlişki Soruları, Bu mu Şu mu ve Beni Ne Kadar Tanıyorsun?; bunların yanında 4 Taş, Amiral Battı ve Mini Golf gibi çevrimiçi masalı klasikler."
+      "İki yerden tek bağlantıyla açılan ve sizi konuşturan oyunlar. İlk önerilerimiz Uzak Mesafe İlişki Soruları, Bu mu Şu mu ve Beni Ne Kadar Tanıyorsun?; bunların yanında 4 Taş, Amiral Battı ve Mini Golf gibi çevrimiçi oynanabilen klasikler."
     ],
     [
       "İki ayrı yerden çevrimiçi birlikte nasıl oynanır?",
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Mesajla hangi oyunlar oynanır?",
-      "Hangisini Seçerdin, Bu mu Şu mu ve Ben Hiç sohbette çok iyi çalışır: bir soru gönder, cevabı bekle, sonra kendi cevabını yolla. Haftanla ilgili iki gerçek bir yalan da kolay bir seçenek."
+      "Hangisini Seçerdin, Bu mu Şu mu ve Ben Hiç mesajlaşırken çok iyi işler: bir soru gönder, cevabı bekle, sonra kendi cevabını yolla. Haftanla ilgili iki gerçek bir yalan da kolay bir seçenek."
     ],
     [
       "Uzak mesafe ilişkisinde görüntülü görüşme için hangi oyunlar iyi?",
@@ -225,7 +225,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Bu oyunlar ücretsiz mi?",
-      "Evet. Hepsi telefonda ya da bilgisayarda tarayıcıda ücretsiz, indirme yok ve partnerinin katılmak için hesaba ihtiyacı yok."
+      "Evet. Hepsi telefonda ya da bilgisayarda, tarayıcıdan ücretsiz oynanır; indirme gerekmez, partnerinin katılmak için hesap açması da gerekmez."
     ],
     [
       "Farklı saat dilimlerinde yaşıyorsak ne yapalım?",
