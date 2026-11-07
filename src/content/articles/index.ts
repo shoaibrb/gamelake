@@ -155,6 +155,12 @@ import a_neverHaveIEverQuestionsForCouples from "./en/never-have-i-ever-question
 import a_redFlagGreenFlagGame from "./en/red-flag-green-flag-game";
 import a_truthOrDareQuestionsForCouples from "./en/truth-or-dare-questions-for-couples";
 import a_wouldYouRatherQuestionsForCouples from "./en/would-you-rather-questions-for-couples";
+import a_longDistanceRelationshipGames from "./en/long-distance-relationship-games";
+import a_loveLanguageQuizForCouples from "./en/love-language-quiz-for-couples";
+import a_questionsToAskYourBoyfriend from "./en/questions-to-ask-your-boyfriend";
+import a_questionsToAskYourCrush from "./en/questions-to-ask-your-crush";
+import a_questionsToAskYourGirlfriend from "./en/questions-to-ask-your-girlfriend";
+import a_relationshipQuestionsForCouples from "./en/relationship-questions-for-couples";
 
 /** English strategy guides, in the order they're listed on /guides/. */
 export const articles: Article[] = [
@@ -313,6 +319,12 @@ export const articles: Article[] = [
   a_redFlagGreenFlagGame,
   a_truthOrDareQuestionsForCouples,
   a_wouldYouRatherQuestionsForCouples,
+  a_longDistanceRelationshipGames,
+  a_loveLanguageQuizForCouples,
+  a_questionsToAskYourBoyfriend,
+  a_questionsToAskYourCrush,
+  a_questionsToAskYourGirlfriend,
+  a_relationshipQuestionsForCouples,
 ];
 
 export const guidesPath = "/guides/";

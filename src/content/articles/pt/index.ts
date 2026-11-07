@@ -154,6 +154,12 @@ import t_neverHaveIEverQuestionsForCouples from "./never-have-i-ever-questions-f
 import t_redFlagGreenFlagGame from "./red-flag-green-flag-game";
 import t_truthOrDareQuestionsForCouples from "./truth-or-dare-questions-for-couples";
 import t_wouldYouRatherQuestionsForCouples from "./would-you-rather-questions-for-couples";
+import t_longDistanceRelationshipGames from "./long-distance-relationship-games";
+import t_loveLanguageQuizForCouples from "./love-language-quiz-for-couples";
+import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
+import t_questionsToAskYourCrush from "./questions-to-ask-your-crush";
+import t_questionsToAskYourGirlfriend from "./questions-to-ask-your-girlfriend";
+import t_relationshipQuestionsForCouples from "./relationship-questions-for-couples";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -315,4 +321,10 @@ export const translations: TranslatedArticle[] = [
   t_redFlagGreenFlagGame,
   t_truthOrDareQuestionsForCouples,
   t_wouldYouRatherQuestionsForCouples,
+  t_longDistanceRelationshipGames,
+  t_loveLanguageQuizForCouples,
+  t_questionsToAskYourBoyfriend,
+  t_questionsToAskYourCrush,
+  t_questionsToAskYourGirlfriend,
+  t_relationshipQuestionsForCouples,
 ];
