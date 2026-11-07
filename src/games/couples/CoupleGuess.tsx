@@ -409,7 +409,15 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
               <div className={s.rounds}>
                 {meta.rounds.map((n) => (
                   <button key={n} type="button" className={`${s.pack} ${count === n ? s.on : ""}`} aria-pressed={count === n} onClick={() => setCount(n)}>
-                    <b>{t.rounds(n)}</b>
+                    {(() => {
+                      const [count, time] = t.rounds(n).split(" · ");
+                      return (
+                        <>
+                          <b>{count}</b>
+                          {time && <small>{time}</small>}
+                        </>
+                      );
+                    })()}
                   </button>
                 ))}
               </div>
