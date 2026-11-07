@@ -16,6 +16,7 @@ import { brickbreaker } from "./brickbreaker";
 import { dominoes } from "./dominoes";
 import { jigsaw } from "./jigsaw";
 import type { Plugin } from "./types";
+import { couplePlugins } from "./couples";
 import { wordguess } from "./wordguess";
 import { watersort } from "./watersort";
 import { wordsearch } from "./wordsearch";
@@ -92,6 +93,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   truco,
   cribbage,
   thisorthat,
+  ...couplePlugins,
   memory,
   pinochle,
   shutthebox,

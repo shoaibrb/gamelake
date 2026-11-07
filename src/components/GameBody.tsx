@@ -57,6 +57,8 @@ import { WordLadder } from "@/games/wordladder/WordLadder";
 import { Hangman } from "@/games/hangman/Hangman";
 import { Memory } from "@/games/memory/Memory";
 import { ThisOrThat } from "@/games/thisorthat/ThisOrThat";
+import { CoupleGame } from "@/games/couples/CoupleGame";
+import { isDeck } from "@/games/couples/registry";
 import { ShutTheBox } from "@/games/shutthebox/ShutTheBox";
 import { Golf } from "@/games/golf/Golf";
 import { TriPeaks } from "@/games/tripeaks/TriPeaks";
@@ -172,6 +174,8 @@ export function GameBody({ locale, game, variant }: { locale: Locale; game: Game
         <Hangman locale={locale} />
       ) : game.id === "memory" ? (
         <Memory locale={locale} />
+      ) : isDeck(game.id) ? (
+        <CoupleGame id={game.id} locale={locale} />
       ) : game.id === "thisorthat" ? (
         <ThisOrThat locale={locale} />
       ) : game.id === "shutthebox" ? (

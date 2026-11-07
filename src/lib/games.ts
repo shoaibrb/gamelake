@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { coupleGames, coupleIds } from "./coupleGames";
 
 export type GameArt =
   | "crossword"
@@ -57,7 +58,22 @@ export type GameArt =
   | "shutthebox"
   | "morris"
   | "truco"
-  | "thisorthat";
+  | "thisorthat"
+  | "redgreen"
+  | "wouldyourather"
+  | "knowme"
+  | "neverhaveiever"
+  | "hottakes"
+  | "lovelanguage"
+  | "fallinlove"
+  | "deepquestions"
+  | "datenight"
+  | "truthordare"
+  | "flirty"
+  | "longdistance"
+  | "firstdate"
+  | "mostlikely"
+  | "memories";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -99,6 +115,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "morris",
   "truco",
   "thisorthat",
+  ...coupleIds,
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -1073,6 +1090,7 @@ export const games: Game[] = [
       de: "Wähle deinen Favoriten, rate den deines Partners und finde heraus, wie gut ihr euch kennt.",
     },
   },
+  ...coupleGames,
 ];
 
 /** Path segment for game pages in each language. */

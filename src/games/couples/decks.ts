@@ -1,0 +1,11 @@
+import type { DeckMeta } from "./types";
+import { fallinlove } from "./decks/fallinlove.meta";
+import { redgreen } from "./decks/redgreen.meta";
+import { hottakes } from "./decks/hottakes.meta";
+
+/** The couples games, planned and live. A game is live once its meta is in DECKS below (scripts/couples/register.ts writes this file). */
+export const COUPLE_IDS = ["fallinlove", "deepquestions", "datenight", "firstdate", "longdistance", "flirty", "memories", "redgreen", "wouldyourather", "knowme", "neverhaveiever", "hottakes", "lovelanguage", "truthordare", "mostlikely"] as const;
+export type CoupleId = (typeof COUPLE_IDS)[number];
+
+/** Every couples question game (light: names, packs, scene). The cards load separately (registry.ts). */
+export const DECKS: DeckMeta[] = [fallinlove, redgreen, hottakes];

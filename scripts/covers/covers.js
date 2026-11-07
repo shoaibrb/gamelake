@@ -3459,6 +3459,7 @@ const COVERS = {
   morris,
   truco,
   thisorthat: thisorthatN,
+  ...(window.COUPLE_COVERS || {}),
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen

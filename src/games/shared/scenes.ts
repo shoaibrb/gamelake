@@ -1,3 +1,4 @@
+import { coupleScenes } from "@/lib/coupleGames";
 /**
  * The calm backdrops behind the boards, drawn in code (no pictures): a soft gradient in the game's own colours with
  * light from above, plus one quiet motif that belongs to that game, very faint and kept to the edges.
@@ -130,6 +131,10 @@ export const ART: Record<string, Prim[]> = {
     dots(Array.from({ length: 10 }, (_, i) => [5 + i * 10, 52] as [number, number]), 1.8),
   ],
   memory: [{ d: rr(16, 14, 38, 52, 5), w: 1.4 }, { d: rr(44, 34, 38, 52, 5), w: 1.4, o: 0.75 }],
+  chat: [{ d: rr(8, 14, 54, 34, 10), w: 1.4 }, { d: "M22 48l-4 12 14-12", w: 1.4 }, { d: rr(38, 46, 54, 34, 10), w: 1.4, o: 0.75 }, { d: "M78 80l4 12-14-12", w: 1.4, o: 0.75 }],
+  question: [{ d: cir(50, 50, 40), w: 1.4 }, { d: "M38 40c0-8 6-13 13-13s13 5 13 12c0 9-13 10-13 21", w: 1.6 }, { d: cir(51, 72, 2.4), f: true }],
+  spark: [{ d: "M50 8L59 41L92 50L59 59L50 92L41 59L8 50L41 41Z", w: 1.4 }, { d: "M82 10L85 18L93 21L85 24L82 32L79 24L71 21L79 18Z", w: 1.2, o: 0.7 }],
+  plane: [{ d: "M8 46L92 12L64 88L48 60Z", w: 1.5 }, { d: "M48 60L92 12", w: 1.3 }, { d: "M8 46L48 60", w: 1.3 }],
   thisor: [{ d: rr(10, 22, 36, 50, 8), w: 1.4 }, { d: rr(54, 30, 36, 50, 8), w: 1.4, o: 0.75 }, { d: "M50 52c-6-4-9-8-9-11 0-3 2-5 5-5 2 0 3 1 4 2 1-1 2-2 4-2 3 0 5 2 5 5 0 3-3 7-9 11z", w: 1.2 }],
   pips5: [{ d: rr(14, 14, 72, 72, 12), w: 1.5 }, dots([[32, 32], [68, 32], [50, 50], [32, 68], [68, 68]], 6)],
   pips3: [{ d: rr(14, 14, 72, 72, 12), w: 1.5 }, dots([[32, 32], [50, 50], [68, 68]], 6)],
@@ -274,6 +279,7 @@ const corners = (art: string, size: number, alpha?: number): Mark[] => [
 ];
 
 export const SCENES: Record<string, Scene> = {
+  ...coupleScenes,
   /* --- card tables: felt, a fine weave and a wooden rim; each table its own cloth and corner sign --- */
   solitaire: {
     c: ["#1e5446", "#143a31", "#0e2822"],

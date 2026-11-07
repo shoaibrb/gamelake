@@ -12,6 +12,8 @@
  *    sends each player a small "live" message every tick and judges every touch itself.
  */
 
+import { coupleTableGames } from "../couples/tableMeta";
+
 export type TableKind = "turn" | "race" | "live";
 
 /**
@@ -55,6 +57,7 @@ export type GameMeta = {
 
 /** Every game that can be played at an online table. */
 export const TABLE_GAMES = {
+  ...coupleTableGames,
   connect4: { kind: "turn", seats: { min: 2, max: 2 } },
   checkers: { kind: "turn", seats: { min: 2, max: 2 } },
   // time control "minutes+seconds per move"; quick match keeps 10+5

@@ -1,0 +1,86 @@
+import type { DeckMeta } from "../types";
+
+export const neverhaveiever: DeckMeta = {
+  id: "neverhaveiever",
+  kind: "guess",
+  name: {
+    en: "Never Have I Ever for Couples",
+    es: "Yo nunca nunca para parejas",
+    pt: "Eu nunca para casais",
+    tr: "Ben Hiç Oyunu: Çiftler İçin",
+    fr: "Je n'ai jamais pour couples",
+    de: "Ich hab noch nie für Paare",
+  },
+  slug: {
+    en: "never-have-i-ever-for-couples",
+    es: "yo-nunca-nunca-para-parejas",
+    pt: "eu-nunca-para-casais",
+    tr: "ben-hic-oyunu-ciftler-icin",
+    fr: "je-n-ai-jamais-pour-couples",
+    de: "ich-hab-noch-nie-fuer-paare",
+  },
+  blurb: {
+    en: "Have you or haven't you? Answer in secret, guess your partner's answer and swap the stories behind it.",
+    es: "¿Lo has hecho o no? Responde en secreto, adivina lo de tu pareja y cuéntense las historias.",
+    pt: "Já fez ou nunca fez? Responda em segredo, adivinhe o que seu par respondeu e troquem histórias.",
+    tr: "Yaptın mı, yapmadın mı? Gizlice cevapla, partnerini tahmin et ve hikâyeleri paylaşın.",
+    fr: "Fait ou jamais fait ? Répondez en secret, devinez l'autre et racontez-vous les histoires.",
+    de: "Schon gemacht oder noch nie? Antworte geheim, rate die Antwort deines Partners und erzählt euch die Geschichten.",
+  },
+  quickstart: {
+    en: ["Read the card and answer: I have, or Never.", "Then guess what your partner answered.", "Swap the stories behind the surprises."],
+    es: ["Lee la carta y responde: Yo sí, o Nunca.", "Luego adivina qué respondió tu pareja.", "Cuéntense las historias de las sorpresas."],
+    pt: ["Leia a carta e responda: Já fiz, ou Nunca.", "Depois adivinhe o que seu par respondeu.", "Troquem as histórias por trás das surpresas."],
+    tr: ["Kartı oku ve cevapla: Yaptım ya da Hiç yapmadım.", "Sonra partnerinin cevabını tahmin et.", "Sürprizlerin ardındaki hikâyeleri paylaşın."],
+    fr: ["Lisez la carte et répondez : Je l'ai fait, ou Jamais.", "Devinez ensuite la réponse de l'autre.", "Racontez-vous les histoires des surprises."],
+    de: ["Lies die Karte und antworte: Habe ich, oder Noch nie.", "Rate dann die Antwort deines Partners.", "Erzählt euch die Geschichten hinter den Überraschungen."],
+  },
+  intro: {
+    en: "Each card starts with Never have I ever. Say whether you have or you haven't, then guess what your partner said. The fun is in the stories that come out.",
+    es: "Cada carta empieza con Yo nunca nunca. Di si lo has hecho o no y adivina qué dirá tu pareja. Lo divertido son las historias que salen.",
+    pt: "Cada carta começa com Eu nunca. Diga se já fez ou não e adivinhe o que seu par respondeu. A graça está nas histórias que aparecem.",
+    tr: "Her kart Ben hiç ile başlar. Yapıp yapmadığını söyle, sonra partnerinin cevabını tahmin et. Eğlence, ortaya çıkan hikâyelerde.",
+    fr: "Chaque carte commence par Je n'ai jamais. Dites si c'est déjà arrivé ou non, puis devinez la réponse de l'autre. Le plaisir, ce sont les histoires qui en sortent.",
+    de: "Jede Karte beginnt mit Ich hab noch nie. Sag, ob du es getan hast oder nicht, und rate dann die Antwort deines Partners. Der Spaß steckt in den Geschichten dahinter.",
+  },
+  hint: {
+    en: "Have you ever done this?",
+    es: "¿Lo has hecho alguna vez?",
+    pt: "Você já fez isso alguma vez?",
+    tr: "Sen hiç yaptın mı?",
+    fr: "Est-ce que tu l'as déjà fait ?",
+    de: "Hast du das schon mal gemacht?",
+  },
+  opts: {
+    en: ["I have", "Never"],
+    es: ["Yo sí", "Nunca"],
+    pt: ["Já fiz", "Nunca"],
+    tr: ["Yaptım", "Hiç yapmadım"],
+    fr: ["Je l'ai fait", "Jamais"],
+    de: ["Habe ich", "Noch nie"],
+  },
+  packs: [
+    {
+      id: "nh_silly",
+      name: { en: "Silly moments", es: "Momentos tontos", pt: "Momentos bobos", tr: "Komik anlar", fr: "Moments gênants", de: "Peinliche Momente" },
+      eg: { en: "Funny everyday slips", es: "Despistes divertidos", pt: "Micos do dia a dia", tr: "Günlük komik kazalar", fr: "Petites gaffes du quotidien", de: "Kleine Alltagspannen" },
+    },
+    {
+      id: "nh_love",
+      name: { en: "Love and dating", es: "Amor y citas", pt: "Amor e encontros", tr: "Aşk ve randevu", fr: "Amour et rencontres", de: "Liebe und Dating" },
+      eg: { en: "Crushes and romance", es: "Flechazos y romance", pt: "Paixões e romance", tr: "Platonik aşklar ve romantizm", fr: "Coups de cœur et romance", de: "Schwärmereien und Romantik" },
+    },
+    {
+      id: "nh_travel",
+      name: { en: "Trips and food", es: "Viajes y comida", pt: "Viagens e comida", tr: "Seyahat ve yemek", fr: "Voyages et saveurs", de: "Reisen und Essen" },
+      eg: { en: "Adventures abroad", es: "Aventuras fuera de casa", pt: "Aventuras por aí", tr: "Maceralar", fr: "Aventures en route", de: "Abenteuer unterwegs" },
+    },
+    {
+      id: "nh_past",
+      name: { en: "Back in the day", es: "Cuando éramos jóvenes", pt: "Antigamente", tr: "Eski günler", fr: "Dans le temps", de: "Früher mal" },
+      eg: { en: "School, childhood, jobs", es: "Escuela, infancia, trabajos", pt: "Escola, infância, empregos", tr: "Okul, çocukluk, işler", fr: "École, enfance, jobs", de: "Schule, Kindheit, Jobs" },
+    },
+  ],
+  rounds: [10, 16],
+  scene: { mark: "heart", c: ["#5c2a48", "#3c1a34", "#241224"], glow: "rgba(255, 140, 120, 0.12)" },
+};

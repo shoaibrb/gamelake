@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { couplePackNames } from "@/lib/coupleGames";
 
 export type OnlineStrings = {
   online: string;
@@ -188,7 +189,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Time", about: (m, i) => (i ? `${m} min each, plus ${i} s per move` : `${m} min each`) },
       points: { label: "Points", about: (n) => `First to ${n} points wins` },
-      pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams" } },
+      pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams", ...couplePackNames("en") } },
       rounds: { label: "Rounds", about: (n) => `${n} questions` },
       words: {
         label: "Words",
@@ -285,7 +286,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tiempo", about: (m, i) => (i ? `${m} min cada uno, más ${i} s por jugada` : `${m} min cada uno`) },
       points: { label: "Puntos", about: (n) => `Gana quien llegue primero a ${n}` },
-      pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños" } },
+      pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños", ...couplePackNames("es") } },
       rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       words: {
         label: "Palabras",
@@ -382,7 +383,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tempo", about: (m, i) => (i ? `${m} min cada, mais ${i} s por lance` : `${m} min cada`) },
       points: { label: "Pontos", about: (n) => `Vence quem chegar primeiro a ${n}` },
-      pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos" } },
+      pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos", ...couplePackNames("pt") } },
       rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       words: {
         label: "Palavras",
@@ -479,7 +480,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Süre", about: (m, i) => (i ? `Kişi başı ${m} dk, her hamlede +${i} sn` : `Kişi başı ${m} dk`) },
       points: { label: "Puan", about: (n) => `${n} puana ilk ulaşan kazanır` },
-      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Randevu gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller" } },
+      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Randevu gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       words: {
         label: "Kelimeler",
@@ -576,7 +577,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Temps", about: (m, i) => (i ? `${m} min chacun, plus ${i} s par coup` : `${m} min chacun`) },
       points: { label: "Points", about: (n) => `Le premier à ${n} points gagne` },
-      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en duo", travel: "Voyages", food: "Cuisine", dreams: "Rêves" } },
+      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en duo", travel: "Voyages", food: "Cuisine", dreams: "Rêves", ...couplePackNames("fr") } },
       rounds: { label: "Manches", about: (n) => `${n} questions` },
       words: {
         label: "Mots",
@@ -673,7 +674,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Bedenkzeit", about: (m, i) => (i ? `${m} Min. pro Person, plus ${i} s pro Zug` : `${m} Min. pro Person`) },
       points: { label: "Punkte", about: (n) => `Wer zuerst ${n} Punkte hat, gewinnt` },
-      pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume" } },
+      pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume", ...couplePackNames("de") } },
       rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       words: {
         label: "Wörter",

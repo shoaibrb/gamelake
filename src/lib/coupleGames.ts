@@ -1,0 +1,43 @@
+import type { Locale } from "./i18n";
+import type { Game, GameArt } from "./games";
+import { DECKS, type CoupleId } from "@/games/couples/decks";
+import type { Scene } from "@/games/shared/scenes";
+
+/**
+ * The couples question games (src/games/couples/decks) as entries for the site's registries, so adding a
+ * game there lists it everywhere: the game list, scenes, quick-start card, genre and the online table.
+ */
+export const coupleGames: Game[] = DECKS.map((d) => ({
+  id: d.id,
+  art: d.id as GameArt,
+  category: "board",
+  original: true,
+  name: d.name,
+  slug: d.slug,
+  blurb: d.blurb,
+}));
+
+export const coupleIds = DECKS.map((d) => d.id as CoupleId);
+
+export const coupleScenes: Record<string, Scene> = Object.fromEntries(
+  DECKS.map((d) => [
+    d.id,
+    {
+      c: d.scene.c,
+      blobs: d.scene.glow ? [[50, -8, 340, d.scene.glow]] : [],
+      marks: [
+        [d.scene.mark, 3, 4, 110, -10],
+        [d.scene.mark, 97, 96, 110, 170],
+      ],
+    } satisfies Scene,
+  ]),
+);
+
+export const coupleQuick: Record<string, Record<Locale, readonly [string, string, string]>> = Object.fromEntries(DECKS.map((d) => [d.id, d.quickstart]));
+
+/** Pack names for the online table's option pills, per language. */
+export function couplePackNames(locale: Locale): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const d of DECKS) for (const p of d.packs) out[p.id] = p.name[locale];
+  return out;
+}

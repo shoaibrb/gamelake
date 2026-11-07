@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { coupleQuick } from "@/lib/coupleGames";
 
 /**
  * The first-time "How to play" card before each game: three short lines per game (and per variant page
@@ -11,6 +12,7 @@ type Lines = readonly [string, string, string];
 type Quick = Record<Locale, Lines>;
 
 const QUICK: Record<string, Quick> = {
+  ...coupleQuick,
   crossword: {
     en: ["Tap a square, then type the answer.", "Tap it again to switch between Across and Down.", "Fill the whole grid correctly to solve it."],
     es: ["Toca una casilla y escribe la respuesta.", "Tócala otra vez para cambiar entre horizontal y vertical.", "Rellena bien toda la cuadrícula para resolverlo."],
