@@ -84,6 +84,8 @@ type Props = {
   lesson?: string | null;
   /** The "Teach me" button, drawn by the shell in the same spot on every game. Leave out where it doesn't apply (online). */
   teach?: TeachControl | null;
+  /** Couples games: nobody wins, so goals and the shared result are worded for two people playing together. */
+  together?: boolean;
 };
 
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
@@ -289,7 +291,7 @@ export function GameShell(p: Props) {
 
   const lvl = levelFromXp(p.profile?.xp ?? 0);
   const hat = p.profile?.hat ?? "none";
-  const goal = p.profile ? nextHatGoal(p.profile, p.locale) : null;
+  const goal = p.profile ? nextHatGoal(p.profile, p.locale, p.together) : null;
 
   return (
     <div
@@ -436,6 +438,7 @@ export function GameShell(p: Props) {
                 <ShareButton
                   locale={p.locale}
                   end={p.end}
+                  together={p.together}
                   modeLabel={
                     p.mode === "daily"
                       ? t.dailyTitle(dailyNumber())
@@ -610,10 +613,12 @@ function ShareButton({
   locale,
   end,
   modeLabel,
+  together,
 }: {
   locale: Locale;
   end: EndCard;
   modeLabel: string;
+  together?: boolean;
 }) {
   const t = chrome(locale);
   const embed = useEmbed();
@@ -627,7 +632,9 @@ function ShareButton({
     const stars = end.stars
       ? `${"⭐".repeat(end.stars)} `
       : end.result === "won"
-        ? "🏆 "
+        ? together
+          ? "💞 "
+          : "🏆 "
         : "";
     const numbers = end.cells.map((c) => `${c.label} ${c.value}`).join(" · ");
     const text = `GameLake · ${game} · ${modeLabel}\n${end.share ?? `${end.title}\n${stars}${numbers}`}`;

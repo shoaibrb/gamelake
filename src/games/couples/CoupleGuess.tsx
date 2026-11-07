@@ -17,6 +17,7 @@ import type { TableGame } from "../shared/tableProtocol";
 import { bandOf, bestPack, optionsOf, pickLine, pickRounds, talkAbout, textsOf, type Opt, type Round } from "./engine";
 import { loadSeen, saveSeen } from "./seen";
 import { coupleStrings } from "./strings";
+import { GuessResults } from "../thisorthat/GuessResults";
 import type { DeckMeta, Item } from "./types";
 import s from "./couples.module.css";
 
@@ -230,7 +231,14 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
           hats: r.newHats,
           leveled: r.leveledUp,
           primary: { label: warm ? t.keepDiscovering : t.playAgain, onClick: start },
-          secondary: { label: t.newGame, onClick: () => setG(null) },
+          secondary: {
+            label: t.newGame,
+            onClick: () => {
+              setEnd(null);
+              setG(null);
+              say("happy", meta.hint[locale]);
+            },
+          },
         }),
       900,
     );
@@ -351,8 +359,8 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
   const hearts = (rounds: Round[], upto: number, res: (j: number) => number) =>
     rounds.map((_, j) => <Heart key={j} fill={j >= upto ? "none" : res(j) === 2 ? "full" : res(j) === 1 ? "half" : "none"} />);
 
-  /** The reveal block, shared by both modes. */
-  const reveal = (r: Round, a: number, b: number, na: string, nb: string, okA: boolean, okB: boolean, you: boolean) => {
+  /** The reveal block, shared by both modes: a = first box (Player 1 / you), b = second; ga/gb = their guesses. */
+  const reveal = (r: Round, a: number, b: number, ga: number, gb: number, na: string, nb: string, you: boolean) => {
     const same = a === b;
     return (
       <>
@@ -365,16 +373,15 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
         <div className={s.reveal}>
           <h2 className={s.revealTitle}>{same ? t.sameTitle : t.diffTitle}</h2>
           <p className={s.revealSub}>{same ? t.sameSub(textOf(r, a)) : you ? t.diffSub(textOf(r, a), textOf(r, b), nb) : t.diffLocal(textOf(r, a), na, textOf(r, b), nb)}</p>
-          <div className={s.guesses}>
-            <div className={`${s.guess} ${okA ? s.ok : s.no}`}>
-              <b>{na}</b>
-              <span>{okA ? t.spot : t.miss}</span>
-            </div>
-            <div className={`${s.guess} ${okB ? s.ok : s.no}`}>
-              <b>{nb}</b>
-              <span>{okB ? t.spot : t.miss}</span>
-            </div>
-          </div>
+          <GuessResults
+            answerLabel={t.answerLabel}
+            spot={t.spot}
+            miss={t.miss}
+            boxes={[
+              { name: na, answer: textOf(r, a), guessLabel: t.guessFor(nb), guess: textOf(r, ga), ok: ga === b },
+              { name: nb, answer: textOf(r, b), guessLabel: you ? t.guessForYou : t.guessFor(na), guess: textOf(r, gb), ok: gb === a },
+            ]}
+          />
         </div>
       </>
     );
@@ -456,7 +463,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
         const p1 = g.picks[1][g.i];
         body = (
           <>
-            {reveal(cur, p0, p1, t.player(1), t.player(2), g.guesses[0][g.i] === p1, g.guesses[1][g.i] === p0, false)}
+            {reveal(cur, p0, p1, g.guesses[0][g.i], g.guesses[1][g.i], t.player(1), t.player(2), false)}
             <button type="button" className={s.go} onClick={nextLocal}>
               {g.i + 1 >= g.rounds.length ? t.seeEnd : t.next}
             </button>
@@ -488,7 +495,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       const tp = ov.theirs[i] as number;
       body = (
         <>
-          {reveal(ocur, mp, tp, t.yours, them, ov.myGuess[i] === tp, ov.theirGuess[i] === mp, true)}
+          {reveal(ocur, mp, tp, ov.myGuess[i] as number, ov.theirGuess[i] as number, t.you, them, true)}
           {!ov.done &&
             (ov.ready ? (
               <p className={s.wait}>{t.waitNext(them)}</p>
@@ -562,6 +569,7 @@ export function CoupleGuess({ locale, meta, items }: { locale: Locale; meta: Dec
       end={end}
       help={meta.intro[locale]}
       teach={null}
+      together
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={gameId as TableGame} intro={t.onlineIntro} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >

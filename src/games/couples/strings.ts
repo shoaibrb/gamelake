@@ -63,6 +63,7 @@ const en: Omit<CoupleStrings, keyof TotStrings> = {
     cardsLabel: "Cards talked through",
     doneLabel: "Conversations",
     end: [
+      ["Thanks for sharing", "Every answer was a little gift. Heart to heart, done ❤️"],
       ["That was a good talk", "You gave each other your full attention. That's the whole secret."],
       ["Closer than before", "A few honest answers can do that. Hops noticed."],
       ["Lovely conversation", "Come back another day for a fresh set, or pick one answer you want to hear more about."],
@@ -97,6 +98,7 @@ const es: typeof en = {
     cardsLabel: "Cartas comentadas",
     doneLabel: "Conversaciones",
     end: [
+      ["Gracias por compartir", "Cada respuesta ha sido un pequeño regalo. De corazón a corazón ❤️"],
       ["Qué buena charla", "Se han dedicado toda su atención. Ese es todo el secreto."],
       ["Más cerca que antes", "Unas cuantas respuestas sinceras pueden lograrlo. Hops se ha dado cuenta."],
       ["Una conversación preciosa", "Vuelvan mañana para una tanda nueva. O retomen una respuesta de la que quieran saber más."],
@@ -131,6 +133,7 @@ const pt: typeof en = {
     cardsLabel: "Cartas lidas",
     doneLabel: "Conversas",
     end: [
+      ["Obrigado por compartilhar", "Cada resposta foi um presentinho. De coração para coração ❤️"],
       ["Que boa conversa", "Vocês deram atenção total um ao outro. Esse é o segredo."],
       ["Mais perto do que antes", "Algumas respostas sinceras fazem isso. Hops reparou."],
       ["Uma conversa linda", "Voltem amanhã para novas cartas. Ou retomem uma resposta que vocês querem ouvir de novo."],
@@ -165,6 +168,7 @@ const tr: typeof en = {
     cardsLabel: "Konuşulan kart",
     doneLabel: "Sohbetler",
     end: [
+      ["Paylaştığınız için teşekkürler", "Her cevap küçük bir hediyeydi. Kalpten kalbe ❤️"],
       ["Güzel bir sohbetti", "Birbirinize tüm dikkatinizi verdiniz. Bütün sır bu."],
       ["Eskisinden de yakınsınız", "Birkaç içten cevap bunu başarır. Hops da fark etti."],
       ["Çok güzel bir konuşma", "Yeni kartlar için yarın yine gelin ya da daha fazlasını duymak istediğiniz bir cevaba geri dönün."],
@@ -199,6 +203,7 @@ const fr: typeof en = {
     cardsLabel: "Cartes discutées",
     doneLabel: "Conversations",
     end: [
+      ["Merci pour ce partage", "Chaque réponse était un petit cadeau. De cœur à cœur ❤️"],
       ["Quelle belle discussion", "Vous vous êtes donné toute votre attention. C'est tout le secret."],
       ["Plus proches qu'avant", "Quelques réponses sincères suffisent. Hops l'a remarqué."],
       ["Une conversation adorable", "Revenez demain pour de nouvelles cartes. Ou revenez sur une réponse que vous aimeriez creuser."],
@@ -233,6 +238,7 @@ const de: typeof en = {
     cardsLabel: "Besprochene Karten",
     doneLabel: "Gespräche",
     end: [
+      ["Danke fürs Teilen", "Jede Antwort war ein kleines Geschenk. Von Herz zu Herz ❤️"],
       ["Das war ein gutes Gespräch", "Ihr habt euch volle Aufmerksamkeit geschenkt. Das ist das ganze Geheimnis."],
       ["Näher als vorher", "Ein paar ehrliche Antworten reichen dafür. Hops hat es bemerkt."],
       ["Ein schönes Gespräch", "Kommt morgen für ein neues Set wieder. Oder greift eine Antwort auf, von der ihr mehr hören wollt."],

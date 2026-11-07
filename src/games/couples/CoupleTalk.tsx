@@ -119,7 +119,14 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
           hats: r.newHats,
           leveled: r.leveledUp,
           primary: { label: x.startAgain, onClick: start },
-          secondary: { label: x.newDeck, onClick: () => setG(null) },
+          secondary: {
+            label: x.newDeck,
+            onClick: () => {
+              setEnd(null);
+              setG(null);
+              say("happy", x.startHint);
+            },
+          },
         }),
       700,
     );
@@ -287,6 +294,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       end={end}
       help={x.help}
       teach={null}
+      together
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game={meta.id as TableGame} intro={t.onlineIntro} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >

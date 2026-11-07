@@ -31,6 +31,7 @@ import {
   type Round,
 } from "./engine";
 import { loadSeen, saveSeen } from "./seen";
+import { GuessResults } from "./GuessResults";
 import { totStrings, type TotStrings } from "./strings";
 import s from "./thisorthat.module.css";
 
@@ -293,7 +294,15 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
             label: warm ? t.keepDiscovering : t.playAgain,
             onClick: () => (gg.daily ? toMode("same") : start("same")),
           },
-          secondary: gg.daily ? undefined : { label: t.newGame, onClick: () => setG(null) },
+          secondary: gg.daily
+            ? undefined
+            : {
+                label: t.newGame,
+                onClick: () => {
+                  setEnd(null);
+                  setG(null);
+                },
+              },
         }),
       900,
     );
@@ -513,16 +522,15 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
             <div className={s.reveal}>
               <h2 className={s.revealTitle}>{same ? t.sameTitle : t.diffTitle}</h2>
               <p className={s.revealSub}>{same ? t.sameSub(sideCard(cur, p0).text) : t.diffLocal(sideCard(cur, p0).text, t.player(1), sideCard(cur, p1).text, t.player(2))}</p>
-              <div className={s.guesses}>
-                <div className={`${s.guess} ${ok0 ? s.ok : s.no}`}>
-                  <b>{t.player(1)}</b>
-                  <span>{ok0 ? t.spot : t.miss}</span>
-                </div>
-                <div className={`${s.guess} ${ok1 ? s.ok : s.no}`}>
-                  <b>{t.player(2)}</b>
-                  <span>{ok1 ? t.spot : t.miss}</span>
-                </div>
-              </div>
+              <GuessResults
+                answerLabel={t.answerLabel}
+                spot={t.spot}
+                miss={t.miss}
+                boxes={[
+                  { name: t.player(1), answer: sideCard(cur, p0).text, guessLabel: t.guessFor(t.player(2)), guess: sideCard(cur, g.guesses[0][g.i] as Side).text, ok: ok0 },
+                  { name: t.player(2), answer: sideCard(cur, p1).text, guessLabel: t.guessFor(t.player(1)), guess: sideCard(cur, g.guesses[1][g.i] as Side).text, ok: ok1 },
+                ]}
+              />
             </div>
             <button type="button" className={s.go} onClick={nextLocal}>
               {g.i + 1 >= g.rounds.length ? t.seeEnd : t.next}
@@ -562,23 +570,22 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
             cards={ocards}
             mine={null}
             chips={(side) => [
-              ...(mp === side ? [{ text: t.yours }] : []),
+              ...(mp === side ? [{ text: t.you }] : []),
               ...(tp === side ? [{ text: them }] : []),
             ]}
           />
           <div className={s.reveal}>
             <h2 className={s.revealTitle}>{same ? t.sameTitle : t.diffTitle}</h2>
             <p className={s.revealSub}>{same ? t.sameSub(sideCard(ocards, mp as number).text) : t.diffSub(sideCard(ocards, mp as number).text, sideCard(ocards, tp as number).text, them)}</p>
-            <div className={s.guesses}>
-              <div className={`${s.guess} ${myOk ? s.ok : s.no}`}>
-                <b>{t.yours}</b>
-                <span>{myOk ? t.spot : t.miss}</span>
-              </div>
-              <div className={`${s.guess} ${theirOk ? s.ok : s.no}`}>
-                <b>{them}</b>
-                <span>{theirOk ? t.spot : t.miss}</span>
-              </div>
-            </div>
+            <GuessResults
+              answerLabel={t.answerLabel}
+              spot={t.spot}
+              miss={t.miss}
+              boxes={[
+                { name: t.you, answer: sideCard(ocards, mp as Side).text, guessLabel: t.guessFor(them), guess: sideCard(ocards, ov.myGuess[i] as Side).text, ok: myOk },
+                { name: them, answer: sideCard(ocards, tp as Side).text, guessLabel: t.guessForYou, guess: sideCard(ocards, ov.theirGuess[i] as Side).text, ok: theirOk },
+              ]}
+            />
           </div>
           {!ov.done &&
             (ov.ready ? (
@@ -652,6 +659,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       end={end}
       help={t.help}
       teach={null}
+      together
       overlay={online && !end ? <OnlineOverlay table={table} locale={locale} game="thisorthat" intro={t.onlineIntro} /> : undefined}
       below={online ? <OnlineBar table={table} locale={locale} colors={["#FF7AA2", "#2EC4B6"]} /> : undefined}
     >

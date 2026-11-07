@@ -18,6 +18,18 @@ import { siteUrl } from "@/lib/seo";
 import { gameHref } from "./GameCard";
 import { SiteShell } from "./SiteShell";
 import { categoryPath } from "@/lib/categories";
+import { coupleIds } from "@/lib/coupleGames";
+
+/** Couples games have no winner: their tips heading says so. */
+const TIPS_TOGETHER: Record<Locale, string> = {
+  en: "Tips for a great game",
+  es: "Consejos para una gran partida",
+  pt: "Dicas para uma ótima partida",
+  tr: "Keyifli bir oyun için ipuçları",
+  fr: "Astuces pour une partie réussie",
+  de: "Tipps für ein schönes Spiel",
+};
+const TOGETHER = new Set<string>([...coupleIds, "thisorthat"]);
 import s from "./site.module.css";
 import { variantAlternates, variantHref, variantsOf, type Variant } from "@/lib/variants";
 
@@ -224,7 +236,7 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                   </ol>
                 </section>
                 <section className={s.panel}>
-                  <h2>{gs.labels.tips}</h2>
+                  <h2>{TOGETHER.has(game.id) ? TIPS_TOGETHER[locale] : gs.labels.tips}</h2>
                   <ul className={s.tips}>
                     {guide.tips.map((x) => (
                       <li key={x}>{x}</li>

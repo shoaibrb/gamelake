@@ -42,6 +42,11 @@ export type TotStrings = {
   diffLocal: (a: string, na: string, b: string, nb: string) => string;
   spot: string;
   miss: string;
+  /** Reveal panel: one box per player with their answer and their guess. */
+  you: string;
+  answerLabel: string;
+  guessFor: (name: string) => string;
+  guessForYou: string;
   /** What Hops says on the reveal. */
   hopsSame: string[];
   hopsDiff: string[];
@@ -113,6 +118,10 @@ const en: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na} picked ${a}, ${nb} picked ${b}.`,
   spot: "Spot on · +1",
   miss: "Not this time",
+  you: "You",
+  answerLabel: "Answer",
+  guessFor: (n) => `Guess for ${n}`,
+  guessForYou: "Guess for you",
   hopsSame: ["Same pick! That's a lovely little match.", "You two think alike. Hops is smiling.", "In sync! I felt that one in my shell.", "Same answer, same heart."],
   hopsDiff: [
     "Different picks make the best stories. Ask each other why!",
@@ -128,6 +137,7 @@ const en: TotStrings = {
   hopsMid: ["You're doing great. Keep going!", "I love watching you two.", "Halfway there. This is going well!", "Every answer tells a little story."],
   bands: {
     top: [
+      ["You two are a team!", "You read each other beautifully. Hops is cheering."],
       ["Practically mind readers", "You two are on the same wavelength. Hops is impressed."],
       ["Two hearts, one answer", "You finish each other's sentences, and now each other's picks too."],
       ["Totally in tune", "Hops has never seen a pond this calm. You really know each other."],
@@ -136,6 +146,7 @@ const en: TotStrings = {
       ["In perfect step", "Same wavelength, same pond. What a pair."],
     ],
     good: [
+      ["Look at you two!", "More matches than misses. You clearly pay attention to each other."],
       ["You know each other well", "More matches than misses, and a few surprises to talk about."],
       ["A lovely match", "You read each other better than most. A rematch could make it perfect."],
       ["Nicely in step", "You're on the same page more often than not. That's something special."],
@@ -163,7 +174,7 @@ const en: TotStrings = {
     ],
   },
   worth: "Worth talking about",
-  worthLine: (a, b) => `One of you picked ${a} and the other ${b}. Ask each other why.`,
+  worthLine: (a, b) => `Start with this one: one of you picked “${a}”, the other “${b}”.`,
   bestLabel: "Your strongest pack",
   bestLine: (p, all) => (all ? `${p}: you matched on every question.` : `${p}: where you matched most.`),
   packNames: { everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams" },
@@ -223,6 +234,10 @@ const es: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na} ha elegido ${a} y ${nb}, ${b}.`,
   spot: "¡Acertaste! · +1",
   miss: "Esta vez no",
+  you: "Tú",
+  answerLabel: "Respuesta",
+  guessFor: (n) => `Predicción para ${n}`,
+  guessForYou: "Predicción para ti",
   hopsSame: ["¡La misma elección! Qué coincidencia tan bonita.", "Piensan igual. Hops sonríe.", "¡En sintonía! Lo he sentido hasta en el caparazón.", "Misma respuesta, mismo corazón."],
   hopsDiff: [
     "Las elecciones distintas dan las mejores historias. ¡Pregúntense por qué!",
@@ -238,6 +253,7 @@ const es: TotStrings = {
   hopsMid: ["Lo están haciendo genial. ¡Sigan así!", "Me encanta verlos jugar.", "¡Vamos por la mitad! Qué bien va esto.", "Cada respuesta cuenta una historia pequeña."],
   bands: {
     top: [
+      ["¡Qué buen equipo hacen!", "Se leen de maravilla. Hops los está aplaudiendo."],
       ["Casi telépatas", "Están en la misma onda. Hops está impresionado."],
       ["Dos corazones, una respuesta", "Se terminan las frases, y ahora también las elecciones."],
       ["Totalmente afinados", "Hops nunca había visto un estanque tan en calma. De verdad se conocen."],
@@ -246,6 +262,7 @@ const es: TotStrings = {
       ["Al mismo paso", "Misma onda, mismo estanque. Menudo dúo."],
     ],
     good: [
+      ["¡Mírense!", "Más aciertos que fallos. Está claro que se prestan atención."],
       ["Se conocen bien", "Más aciertos que fallos, y unas cuantas sorpresas para comentar."],
       ["Una gran pareja de juego", "Se leen mejor que la mayoría. Una revancha podría dejarlo perfecto."],
       ["Muy bien acompasados", "Casi siempre están en la misma onda. Eso es especial."],
@@ -273,7 +290,7 @@ const es: TotStrings = {
     ],
   },
   worth: "Para conversar",
-  worthLine: (a, b) => `Uno eligió ${a} y el otro ${b}. Pregúntense por qué.`,
+  worthLine: (a, b) => `Empiecen por esta: uno eligió «${a}» y el otro «${b}».`,
   bestLabel: "Su pack estrella",
   bestLine: (p, all) => (all ? `${p}: han coincidido en todas las preguntas.` : `${p}: donde más han coincidido.`),
   packNames: { everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños" },
@@ -333,6 +350,10 @@ const pt: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na} escolheu ${a}, ${nb} escolheu ${b}.`,
   spot: "Na mosca! · +1",
   miss: "Dessa vez não",
+  you: "Você",
+  answerLabel: "Resposta",
+  guessFor: (n) => `Palpite sobre ${n}`,
+  guessForYou: "Palpite sobre você",
   hopsSame: ["Mesma escolha! Que coincidência fofa.", "Vocês pensam igual. O Hops está sorrindo.", "Em sintonia! Senti isso até no casco.", "Mesma resposta, mesmo coração."],
   hopsDiff: [
     "Escolhas diferentes rendem as melhores histórias. Perguntem o porquê!",
@@ -348,6 +369,7 @@ const pt: TotStrings = {
   hopsMid: ["Vocês estão indo muito bem. Continuem!", "Adoro ver vocês dois jogando.", "Já na metade. Está indo tão bem!", "Cada resposta conta uma historinha."],
   bands: {
     top: [
+      ["Vocês são um time!", "Vocês se leem lindamente. Hops está torcendo."],
       ["Quase telepatas", "Vocês estão na mesma sintonia. O Hops ficou impressionado."],
       ["Dois corações, uma resposta", "Vocês completam as frases um do outro, e agora as escolhas também."],
       ["Totalmente afinados", "O Hops nunca viu um lago tão calmo. Vocês se conhecem de verdade."],
@@ -356,6 +378,7 @@ const pt: TotStrings = {
       ["No mesmo passo", "Mesma sintonia, mesmo lago. Que dupla."],
     ],
     good: [
+      ["Olha só vocês dois!", "Mais acertos do que erros. Dá para ver que vocês prestam atenção um no outro."],
       ["Vocês se conhecem bem", "Mais acertos do que erros, e algumas surpresas para conversar."],
       ["Uma dupla e tanto", "Vocês se leem melhor do que a maioria. Uma revanche pode deixar perfeito."],
       ["Bem alinhados", "Na maior parte do tempo vocês estão na mesma página. Isso é especial."],
@@ -383,7 +406,7 @@ const pt: TotStrings = {
     ],
   },
   worth: "Vale uma conversa",
-  worthLine: (a, b) => `Um de vocês escolheu ${a} e o outro ${b}. Perguntem o porquê.`,
+  worthLine: (a, b) => `Comecem por esta: um de vocês escolheu “${a}” e o outro “${b}”.`,
   bestLabel: "O pacote mais forte de vocês",
   bestLine: (p, all) => (all ? `${p}: vocês combinaram em todas as perguntas.` : `${p}: onde mais combinaram.`),
   packNames: { everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos" },
@@ -443,6 +466,10 @@ const tr: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na}: ${a} · ${nb}: ${b}.`,
   spot: "Tam isabet · +1",
   miss: "Bu sefer olmadı",
+  you: "Sen",
+  answerLabel: "Cevap",
+  guessFor: (n) => `${n} için tahmin`,
+  guessForYou: "Senin için tahmin",
   hopsSame: ["Aynı seçim! Ne tatlı bir uyum.", "İkiniz de aynı düşünüyorsunuz. Hops gülümsüyor.", "Aynı frekans! Bunu kabuğumda hissettim.", "Aynı cevap, aynı kalp."],
   hopsDiff: [
     "Farklı seçimler en güzel hikâyeleri doğurur. Birbirinize nedenini sorun!",
@@ -458,6 +485,7 @@ const tr: TotStrings = {
   hopsMid: ["Harika gidiyorsunuz. Devam edin!", "İkinizi izlemeyi çok seviyorum.", "Yarıyı geçtik. Çok güzel gidiyor!", "Her cevap küçük bir hikâye anlatıyor."],
   bands: {
     top: [
+      ["Harika bir takımsınız!", "Birbirinizi çok güzel okuyorsunuz. Hops alkışlıyor."],
       ["Neredeyse zihin okuyucusunuz", "Aynı dalga boyundasınız. Hops çok etkilendi."],
       ["İki kalp, tek cevap", "Birbirinizin cümlelerini tamamlıyordunuz, şimdi seçimlerini de."],
       ["Tam bir uyum", "Hops hiç bu kadar sakin bir gölet görmemişti. Birbirinizi gerçekten tanıyorsunuz."],
@@ -466,6 +494,7 @@ const tr: TotStrings = {
       ["Adımlarınız birbirine uyuyor", "Aynı dalga boyu, aynı gölet. Ne çift ama."],
     ],
     good: [
+      ["Şu ikinize bakın!", "Tutturduklarınız kaçırdıklarınızdan fazla. Birbirinize gerçekten dikkat ediyorsunuz."],
       ["Birbirinizi iyi tanıyorsunuz", "Kaçırdıklarınızdan fazla tutturdunuz, üstüne konuşacak birkaç sürpriz de var."],
       ["Güzel bir uyum", "Birbirinizi çoğu çiftten iyi okuyorsunuz. Bir rövanşla tam puan gelebilir."],
       ["Ayak uyduruyorsunuz", "Çoğu zaman aynı sayfadasınız. Bu gerçekten özel."],
@@ -493,7 +522,7 @@ const tr: TotStrings = {
     ],
   },
   worth: "Konuşmaya değer",
-  worthLine: (a, b) => `Biriniz ${a}, diğeriniz ${b} seçti. Birbirinize nedenini sorun.`,
+  worthLine: (a, b) => `İşe şununla başlayın: biriniz “${a}”, diğeriniz “${b}” seçti.`,
   bestLabel: "En güçlü paketiniz",
   bestLine: (p, all) => (all ? `${p}: tüm sorularda aynı seçimi yaptınız.` : `${p}: en çok aynı seçtiğiniz paket.`),
   packNames: { everyday: "Günlük hayat", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller" },
@@ -553,6 +582,10 @@ const fr: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na} a choisi ${a}, ${nb} a choisi ${b}.`,
   spot: "En plein dans le mille · +1",
   miss: "Pas cette fois",
+  you: "Toi",
+  answerLabel: "Réponse",
+  guessFor: (n) => `Pronostic pour ${n}`,
+  guessForYou: "Pronostic pour toi",
   hopsSame: ["Le même choix ! Quelle jolie coïncidence.", "Vous pensez pareil. Hops sourit.", "Sur la même longueur d’onde ! Je l’ai senti jusque dans ma carapace.", "Même réponse, même cœur."],
   hopsDiff: [
     "Les choix différents font les plus belles histoires. Demandez-vous pourquoi !",
@@ -568,6 +601,7 @@ const fr: TotStrings = {
   hopsMid: ["Vous êtes super. Continuez !", "J’adore vous regarder jouer.", "À mi-chemin. Ça se passe à merveille !", "Chaque réponse raconte une petite histoire."],
   bands: {
     top: [
+      ["Quelle équipe, vous deux !", "Vous vous lisez à merveille. Hops applaudit."],
       ["Presque télépathes", "Vous êtes sur la même longueur d’onde. Hops est impressionné."],
       ["Deux cœurs, une réponse", "Vous finissez les phrases l’un de l’autre, et maintenant les choix aussi."],
       ["Parfaitement accordés", "Hops n’a jamais vu une mare aussi calme. Vous vous connaissez vraiment."],
@@ -576,6 +610,7 @@ const fr: TotStrings = {
       ["Au même pas", "Même longueur d’onde, même mare. Quel duo."],
     ],
     good: [
+      ["Regardez-vous, tous les deux !", "Plus de bonnes réponses que de ratés. Vous faites attention l’un à l’autre, ça se voit."],
       ["Vous vous connaissez bien", "Plus de réussites que d’erreurs, et quelques surprises dont discuter."],
       ["Un beau duo", "Vous vous lisez mieux que la plupart. Une revanche pourrait faire le sans-faute."],
       ["Bien accordés", "Vous êtes plus souvent d’accord que non. C’est précieux."],
@@ -603,7 +638,7 @@ const fr: TotStrings = {
     ],
   },
   worth: "À discuter ensemble",
-  worthLine: (a, b) => `L’un de vous a choisi ${a} et l’autre ${b}. Demandez-vous pourquoi.`,
+  worthLine: (a, b) => `Commencez par celle-ci : l’un de vous a choisi « ${a} », l’autre « ${b} ».`,
   bestLabel: "Votre pack le plus fort",
   bestLine: (p, all) => (all ? `${p} : vous étiez d’accord sur toutes les questions.` : `${p} : celui où vous étiez le plus d’accord.`),
   packNames: { everyday: "Au quotidien", date: "Soirée en amoureux", travel: "Voyage", food: "Gourmandise", dreams: "Rêves" },
@@ -663,6 +698,10 @@ const de: TotStrings = {
   diffLocal: (a, na, b, nb) => `${na} hat ${a} gewählt, ${nb} hat ${b} gewählt.`,
   spot: "Volltreffer · +1",
   miss: "Diesmal nicht",
+  you: "Du",
+  answerLabel: "Antwort",
+  guessFor: (n) => `Tipp für ${n}`,
+  guessForYou: "Tipp für dich",
   hopsSame: ["Dieselbe Wahl! Was für ein schöner kleiner Treffer.", "Ihr tickt gleich. Hops lächelt.", "Im Gleichklang! Das habe ich bis in meinen Panzer gespürt.", "Gleiche Antwort, gleiches Herz."],
   hopsDiff: [
     "Unterschiedliche Wahlen machen die besten Geschichten. Fragt euch, warum!",
@@ -678,6 +717,7 @@ const de: TotStrings = {
   hopsMid: ["Ihr macht das großartig. Weiter so!", "Ich schaue euch so gern zu.", "Halbzeit. Das läuft richtig gut!", "Jede Antwort erzählt eine kleine Geschichte."],
   bands: {
     top: [
+      ["Was für ein Team!", "Ihr lest euch wunderbar. Hops jubelt."],
       ["Fast Gedankenleser", "Ihr seid auf derselben Wellenlänge. Hops ist beeindruckt."],
       ["Zwei Herzen, eine Antwort", "Ihr beendet gegenseitig eure Sätze, und jetzt auch eure Wahlen."],
       ["Völlig im Einklang", "Hops hat noch nie einen so ruhigen Teich gesehen. Ihr kennt euch wirklich."],
@@ -686,6 +726,7 @@ const de: TotStrings = {
       ["Im perfekten Schritt", "Gleiche Wellenlänge, gleicher Teich. Was für ein Paar."],
     ],
     good: [
+      ["Schaut euch an!", "Mehr Treffer als Fehlgriffe. Ihr achtet aufeinander, das sieht man."],
       ["Ihr kennt euch gut", "Mehr Treffer als Fehler und ein paar Überraschungen zum Drüberreden."],
       ["Ein schönes Team", "Ihr lest einander besser als die meisten. Eine Revanche könnte es perfekt machen."],
       ["Schön im Takt", "Meistens seid ihr auf einer Linie. Das ist etwas Besonderes."],
@@ -713,7 +754,7 @@ const de: TotStrings = {
     ],
   },
   worth: "Das ist ein Gespräch wert",
-  worthLine: (a, b) => `Einer von euch hat ${a} gewählt, der andere ${b}. Fragt euch, warum.`,
+  worthLine: (a, b) => `Fangt hiermit an: Einer von euch hat „${a}“ gewählt, der andere „${b}“.`,
   bestLabel: "Euer stärkstes Paket",
   bestLine: (p, all) => (all ? `${p}: Ihr wart bei jeder Frage einer Meinung.` : `${p}: Hier wart ihr euch am häufigsten einig.`),
   packNames: { everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume" },

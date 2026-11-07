@@ -186,10 +186,21 @@ export function unlockHats(p: Profile): Hat[] {
   return fresh;
 }
 
-export function nextHatGoal(p: Profile, locale = "en"): string | null {
+/** The "wins" goal worded for the couples games, where nobody wins: every finished game counts. */
+const togetherText: Record<string, (n: number, of: number) => string> = {
+  en: (n, of) => (of === 1 ? "Finish your first game together" : `Play ${of} games together (${n}/${of})`),
+  es: (n, of) => (of === 1 ? "Terminen su primera partida juntos" : `Jueguen ${of} partidas juntos (${n}/${of})`),
+  pt: (n, of) => (of === 1 ? "Terminem a primeira partida juntos" : `Joguem ${of} partidas juntos (${n}/${of})`),
+  tr: (n, of) => (of === 1 ? "İlk oyununuzu birlikte bitirin" : `Birlikte ${of} oyun oynayın (${n}/${of})`),
+  fr: (n, of) => (of === 1 ? "Terminez votre première partie à deux" : `Jouez ${of} parties à deux (${n}/${of})`),
+  de: (n, of) => (of === 1 ? "Spielt euer erstes Spiel zu zweit" : `Spielt ${of} Spiele zu zweit (${n}/${of})`),
+};
+
+export function nextHatGoal(p: Profile, locale = "en", together = false): string | null {
   const r = hatRules.find((x) => !p.hats.includes(x.hat));
   if (!r) return null;
   const [kind, n, of] = r.goal(p);
+  if (together && kind === "wins") return (togetherText[locale] ?? togetherText.en)(n, of);
   return (goalText[locale] ?? goalText.en)[kind](n, of);
 }
 

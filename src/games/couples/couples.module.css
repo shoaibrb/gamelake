@@ -79,7 +79,11 @@
 .opts.two .card { flex-direction: column; justify-content: center; text-align: center; min-height: 150px; }
 .opts.two .card .label { flex: 0; }
 .opts.two .card .small { width: 78px; height: 78px; }
-.opts.two .card .chips { justify-content: center; }
+.opts.two .card { flex-wrap: nowrap; }
+.opts.two .card .chips { justify-content: center; flex-basis: auto; }
+.opts .card .chips { gap: 4px; flex: 0 0 100%; max-width: 100%; }
+.opts.two .card .chips { flex: 0 0 auto; }
+.opts .card .chip { padding: 2px 6px; font-size: 0.64rem; white-space: nowrap; }
 .opts.two .cream { transform: rotate(-1.5deg); }
 .opts.two .teal { transform: rotate(1.5deg); }
 .opts.two .card.on { transform: translateY(-5px); }
