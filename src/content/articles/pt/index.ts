@@ -46,6 +46,7 @@ import bubbleShooterTips from "./bubble-shooter-tips";
 import castlingEnPassantStalemate from "./castling-en-passant-stalemate";
 import howToDoAJigsawPuzzleFaster from "./how-to-do-a-jigsaw-puzzle-faster";
 import waterSortPuzzleTips from "./water-sort-puzzle-tips";
+import missionariesAndCannibalsSolution from "./missionaries-and-cannibals-solution";
 import minesweeperPatterns from "./minesweeper-patterns";
 import nonogramTechniques from "./nonogram-techniques";
 import howToPlaySolitaire from "./how-to-play-solitaire";
@@ -192,6 +193,7 @@ export const translations: TranslatedArticle[] = [
   bubbleShooterTips,
   howToDoAJigsawPuzzleFaster,
   waterSortPuzzleTips,
+  missionariesAndCannibalsSolution,
   minesweeperPatterns,
   nonogramTechniques,
   howToPlaySolitaire,

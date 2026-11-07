@@ -495,6 +495,31 @@ const de: GuideSet = {
         ["Können farbenblinde Spieler mitspielen?", "Ja. Jede Farbe hat auf jeder Schicht zusätzlich ihr eigenes Symbol (Herz, Stern, Tropfen, Blatt, Mond und mehr), du kannst also auch nach Form sortieren."],
       ],
     },
+    rivercrossing: {
+      intro:
+        "Spiel Flussüberquerung kostenlos online: Rudere Füchse und Hühner in einem kleinen Boot über den Fluss, ohne dass jemand gefressen wird. Ein ruhiges Logikrätsel mit sieben Leveln, vom Bauern mit dem Fuchs bis zu sechs Paaren, mit Sternen für möglichst wenige Überfahrten, einem Tagesfluss und einem Zeig's-mir-Knopf, der die nächste Überfahrt zeigt. Ohne Download, fürs Handy gemacht.",
+      howTo: [
+        "Alle starten am Startufer links. Tipp ein Tier an, um es ins Boot zu setzen, oder tipp es im Boot noch einmal an, um es wieder auszuladen.",
+        "Drück auf Fluss überqueren. Das Boot fährt ans andere Ufer, und die Tiere steigen aus.",
+        "Lass an keinem Ufer mehr Füchse als Hühner zurück, sonst werden die Hühner gefressen. Hops warnt dich, und die Überfahrt zählt nicht.",
+        "Das Boot fasst nur ein paar Tiere (die Zahl steht dabei) und kann nicht ohne Passagier ablegen. Im ersten Level rudert der Bauer, das Boot darf also leer fahren, und der Fuchs darf nie allein mit dem Huhn sein, das Huhn nie allein mit dem Mais.",
+        "Bring alle ans sichere Ufer rechts. Weniger Überfahrten bringen mehr Sterne: Schaff die bestmögliche Zahl (Par) für drei. Wer ein Level mit mindestens einem Stern beendet, schaltet das nächste frei.",
+      ],
+      tips: [
+        "Prüf nach jeder Überfahrt beide Ufer, nicht nur das Boot: Die Gefahr lauert am Ufer, das du verlassen hast, und an dem, das du gerade erreicht hast.",
+        "Erst die Füchse zu bringen ist oft sicher, denn ein Ufer ohne Hühner darf beliebig viele Füchse haben.",
+        "Ein Tier zurückzubringen ist kein Fehler. Fast jede Lösung rudert mindestens einmal jemanden zurück, um beide Ufer sicher zu halten.",
+        "Festgefahren? Drück auf Zurück, um eine Überfahrt zurückzunehmen, oder auf Zeig's mir: Hops lädt die nächsten Tiere einer kürzesten Lösung ins Boot und sagt dir, warum.",
+        "Level 4, Drei und drei, ist das klassische Rätsel. Die bestmögliche Zahl sind 11 Überfahrten, und unser Ratgeber zeigt dir jede einzelne.",
+      ],
+      faq: [
+        ["Wie spielt man Flussüberquerung?", "Tipp Tiere an, um das Boot zu beladen, drück auf Fluss überqueren und bring alle ans andere Ufer. Sind an einem Ufer jemals mehr Füchse als Hühner, werden die Hühner gefressen. Überleg dir also gut, wer mitfährt."],
+        ["Ist Flussüberquerung das Rätsel Missionare und Kannibalen?", "Ja. Level 4 ist genau dieses klassische Rätsel, mit Hühnern statt der Missionare und Füchsen statt der Kannibalen. Die anderen Level sind das Rätsel mit Fuchs, Huhn und Mais sowie größere Versionen mit größeren Booten."],
+        ["Ist jedes Level lösbar?", "Ja. Jedes Level wird vor dem Spielen von einem Löser geprüft, und Par ist die Zahl der Überfahrten seiner kürzesten Lösung. Zeig's mir zeigt immer eine Überfahrt, die noch zum Sieg führt, oder sagt dir, wenn du festsitzt."],
+        ["Wie funktioniert der Tagesfluss?", "Jeden Tag gibt es einen neuen Fluss, für alle Spieler derselbe, mit eigener Bestenliste. Er wechselt um Mitternacht und wiederholt sich wochenlang nicht."],
+        ["Ist Flussüberquerung kostenlos?", "Ja. Spiel kostenlos im Browser auf Handy, Tablet oder Computer, ohne Download und ohne Anmeldung."],
+      ],
+    },
     snake: {
       intro:
         "Das klassische Snake-Spiel auf einem gemalten See. Steuere die Schlange, friss Äpfel, Beeren und goldene Lotusblüten und werde so lang wie möglich, ohne dir in den eigenen Schwanz zu beißen.",

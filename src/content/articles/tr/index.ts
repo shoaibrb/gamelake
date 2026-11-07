@@ -160,6 +160,7 @@ import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
 import t_questionsToAskYourCrush from "./questions-to-ask-your-crush";
 import t_questionsToAskYourGirlfriend from "./questions-to-ask-your-girlfriend";
 import t_relationshipQuestionsForCouples from "./relationship-questions-for-couples";
+import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
 
 /**
  * Guides translated into this language, in any order (pages list them in the English order).
@@ -327,4 +328,5 @@ export const translations: TranslatedArticle[] = [
   t_questionsToAskYourCrush,
   t_questionsToAskYourGirlfriend,
   t_relationshipQuestionsForCouples,
+  t_missionaries_and_cannibals_solution,
 ];

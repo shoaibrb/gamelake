@@ -495,6 +495,31 @@ const pt: GuideSet = {
         ["Daltônicos conseguem jogar?", "Sim. Cada cor também tem o seu símbolo (coração, estrela, gota, folha, lua e mais) em cada camada, então dá para ordenar pela forma."],
       ],
     },
+    rivercrossing: {
+      intro:
+        "Jogue Travessia do Rio grátis online: leve raposas e galinhas para o outro lado do rio em um barquinho, sem que ninguém seja comido. Um quebra-cabeça de lógica tranquilo com sete fases, do fazendeiro e da raposa até seis pares, estrelas conforme o mínimo possível de travessias, um rio diário e um botão Me ensina que mostra a próxima travessia. Sem download, feito para o celular.",
+      howTo: [
+        "Todos começam na margem de partida, à esquerda. Toque em um animal para pô-lo no barco ou toque nele de novo, já no barco, para tirá-lo.",
+        "Aperte Atravessar o rio. O barco navega até a outra margem e os animais desembarcam.",
+        "Nunca deixe numa margem mais raposas que galinhas, ou as galinhas são comidas. O Hops avisa e a travessia não conta.",
+        "O barco só leva alguns animais (o número aparece na tela) e não navega sem ninguém a bordo. Na primeira fase o fazendeiro rema, então o barco pode ir vazio, e a raposa nunca pode ficar sozinha com a galinha, nem a galinha com o milho.",
+        "Leve todos à margem segura, à direita. Menos travessias dão mais estrelas: iguale o melhor número possível (o par) para ganhar três. Termine uma fase com uma estrela para abrir a próxima.",
+      ],
+      tips: [
+        "Confira as duas margens depois de cada travessia, não só o barco: o perigo está na margem que você acabou de deixar e na que você acabou de alcançar.",
+        "Levar as raposas primeiro costuma ser seguro, porque uma margem sem galinhas aguenta qualquer número de raposas.",
+        "Trazer um animal de volta não é erro. Quase toda solução faz alguém voltar pelo menos uma vez para manter as duas margens seguras.",
+        "Travou? Aperte Desfazer para voltar uma travessia, ou Me ensina: o Hops põe no barco os próximos animais de uma solução mais curta e explica o porquê.",
+        "A fase 4, Três e três, é o quebra-cabeça clássico. O melhor possível são 11 travessias, e o nosso guia mostra cada uma delas.",
+      ],
+      faq: [
+        ["Como se joga Travessia do Rio?", "Toque nos animais para pô-los no barco, aperte Atravessar o rio e leve todos à outra margem. Se uma margem tiver mais raposas que galinhas, as galinhas são comidas, então escolha com cuidado quem vai no barco."],
+        ["Travessia do Rio é o enigma dos Missionários e Canibais?", "É. A fase 4 é esse quebra-cabeça clássico, com galinhas no lugar dos missionários e raposas no lugar dos canibais. As outras fases são o enigma da raposa, da galinha e do milho e versões maiores com barcos maiores."],
+        ["Todas as fases têm solução?", "Sim. Um solucionador confere cada fase antes de você jogar, e o par é o número de travessias da solução mais curta. O Me ensina sempre mostra uma travessia que ainda leva à vitória, ou avisa se dali não há mais solução."],
+        ["Como funciona o rio diário?", "Todo dia há um rio novo, igual para todos os jogadores, com seu próprio ranking. Ele muda à meia-noite e não se repete por semanas."],
+        ["Travessia do Rio é grátis?", "Sim. Jogue grátis no navegador do celular, tablet ou computador, sem download e sem cadastro."],
+      ],
+    },
     snake: {
       intro:
         "O clássico jogo da cobrinha num lago pintado à mão. Guie a cobrinha, coma maçãs, frutinhas e flores de lótus douradas, e cresça o máximo que puder sem morder o próprio rabo.",

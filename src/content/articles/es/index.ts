@@ -1,4 +1,5 @@
 import type { TranslatedArticle } from "../types";
+import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_how_to_play_shut_the_box from "./how-to-play-shut-the-box";
 import t_truco_strategy from "./truco-strategy";
@@ -328,4 +329,5 @@ export const translations: TranslatedArticle[] = [
   t_questionsToAskYourCrush,
   t_questionsToAskYourGirlfriend,
   t_relationshipQuestionsForCouples,
+  t_missionaries_and_cannibals_solution,
 ];

@@ -495,6 +495,31 @@ const tr: GuideSet = {
         ["Renk körü oyuncular oynayabilir mi?", "Evet. Her rengin her katmanında kendi sembolü (kalp, yıldız, damla, yaprak, ay ve daha fazlası) var, yani şekle göre de sıralayabilirsin."],
       ],
     },
+    rivercrossing: {
+      intro:
+        "Nehri Geç oyununu ücretsiz online oyna: Tilkileri ve tavukları küçük bir tekneyle nehrin karşısına geçir, kimse yenmesin. Çiftçiyle tilkiden altı çifte uzanan yedi seviye, en az geçişe göre yıldız puanı, Günlük nehir ve sıradaki geçişi gösteren Öğret düğmesiyle sakin bir mantık bulmacası. İndirme yok, telefona göre yapıldı.",
+      howTo: [
+        "Herkes solda, başlangıç kıyısında başlar. Bir hayvanı tekneye bindirmek için ona dokun, teknedeyken tekrar dokunursan iner.",
+        "Nehri geç'e bas. Tekne karşı kıyıya yüzer ve hayvanlar iner.",
+        "Hiçbir kıyıda tilki sayısı tavuk sayısından fazla kalmasın, yoksa tavuklar yenir. Hops seni uyarır ve o geçiş sayılmaz.",
+        "Tekne yalnızca birkaç hayvan taşır (kaç tane olduğu yazar) ve içinde kimse yokken yüzemez. İlk seviyede çiftçi kürek çeker, yani tekne boş da gidebilir; tilki tavukla, tavuk da mısırla yalnız kalmamalı.",
+        "Herkesi sağdaki güvenli kıyıya ulaştır. Daha az geçiş daha çok yıldız getirir: Üç yıldız için mümkün olan en iyi sayıyı (hedef) yakala. Bir seviyeyi yıldızla bitirince sıradaki açılır.",
+      ],
+      tips: [
+        "Her geçişten sonra yalnızca tekneye değil, iki kıyıya da bak: tehlike az önce ayrıldığın kıyıda da, yeni vardığın kıyıda da olabilir.",
+        "Önce tilkileri taşımak çoğu zaman güvenlidir, çünkü tavuğu olmayan bir kıyıda istediğin kadar tilki durabilir.",
+        "Bir hayvanı geri getirmek hata değildir. Neredeyse her çözümde iki kıyıyı da güvende tutmak için biri en az bir kez geri götürülür.",
+        "Takıldın mı? Bir geçişi geri almak için Geri al'a ya da Öğret'e dokun: Hops en kısa bir çözümün sıradaki hayvanlarını tekneye bindirir ve nedenini söyler.",
+        "4. seviye, Üç ve üç, klasik bulmacadır. Mümkün olan en iyi sonuç 11 geçiştir ve rehberimiz hepsini tek tek gösterir.",
+      ],
+      faq: [
+        ["Nehri Geç nasıl oynanır?", "Hayvanlara dokunup tekneye bindir, Nehri geç'e bas ve herkesi karşı kıyıya ulaştır. Bir kıyıda tilkiler tavuklardan fazla olursa tavuklar yenir, o yüzden kimin gideceğini iyi seç."],
+        ["Nehri Geç, Misyonerler ve Yamyamlar bulmacası mı?", "Evet. 4. seviye bu klasik bulmacadır; misyonerlerin yerinde tavuklar, yamyamların yerinde tilkiler var. Diğer seviyeler tilki, tavuk ve mısır bulmacası ile daha büyük teknelerle oynanan büyük versiyonlardır."],
+        ["Her seviyenin çözümü var mı?", "Evet. Her seviye sen oynamadan önce bir çözücüyle denetlenir ve hedef, en kısa çözümündeki geçiş sayısıdır. Öğret her zaman hâlâ kazandıran bir geçişi gösterir ya da durumun çıkmaza girdiğini söyler."],
+        ["Günlük nehir nasıl çalışır?", "Her gün herkes için aynı olan yeni bir nehir vardır ve kendi sıralaması bulunur. Gece yarısı değişir ve haftalarca tekrar etmez."],
+        ["Nehri Geç ücretsiz mi?", "Evet. Telefonda, tablette ya da bilgisayarda tarayıcıdan ücretsiz oyna; indirme ve üyelik gerekmez."],
+      ],
+    },
     snake: {
       intro:
         "Rengârenk bir gölde klasik yılan oyunu. Yılanı yönlendir, elma, böğürtlen ve altın nilüfer çiçeklerini ye; kendi kuyruğunu ısırmadan olabildiğince uza.",

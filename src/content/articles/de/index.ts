@@ -78,6 +78,7 @@ import howToWinCheckers from "./how-to-win-checkers";
 import howToWinChessIn4Moves from "./how-to-win-chess-in-4-moves";
 import howToWinConnect4 from "./how-to-win-connect-4";
 import howToWinMinesweeper from "./how-to-win-minesweeper";
+import missionariesAndCannibalsSolution from "./missionaries-and-cannibals-solution";
 import howToWinSolitaire from "./how-to-win-solitaire";
 import howToWinTicTacToe from "./how-to-win-tic-tac-toe";
 import isSudokuGoodForYourBrain from "./is-sudoku-good-for-your-brain";
@@ -207,6 +208,7 @@ export const translations: TranslatedArticle[] = [
   howToWinChessIn4Moves,
   howToWinConnect4,
   howToWinMinesweeper,
+  missionariesAndCannibalsSolution,
   howToWinSolitaire,
   howToWinTicTacToe,
   isSudokuGoodForYourBrain,

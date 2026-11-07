@@ -495,6 +495,31 @@ const fr: GuideSet = {
         ["Les daltoniens peuvent-ils jouer ?", "Oui. Chaque couleur porte aussi son propre symbole (cœur, étoile, goutte, feuille, lune…) sur chaque couche : on peut trier par forme."],
       ],
     },
+    rivercrossing: {
+      intro:
+        "Jouez gratuitement à Traversée du fleuve en ligne : faites passer renards et poules de l'autre côté du fleuve dans une petite barque, sans que personne ne soit mangé. Un casse-tête de logique apaisant avec sept niveaux, du fermier et du renard jusqu'à six couples, des étoiles selon le nombre minimal de traversées, un fleuve du jour et un bouton Apprends-moi qui montre la prochaine traversée. Sans téléchargement, pensé pour le mobile.",
+      howTo: [
+        "Tout le monde commence sur la rive de départ, à gauche. Touchez un animal pour le mettre dans la barque, ou touchez-le à nouveau dans la barque pour l'en faire sortir.",
+        "Appuyez sur Traverser le fleuve. La barque gagne l'autre rive et les animaux débarquent.",
+        "Ne laissez jamais sur une rive plus de renards que de poules, sinon les poules sont mangées. Hops vous prévient et la traversée ne compte pas.",
+        "La barque ne porte que quelques animaux (le nombre est indiqué) et ne peut pas naviguer sans personne à bord. Au premier niveau, c'est le fermier qui rame : la barque peut donc partir vide, et le renard ne doit jamais rester seul avec la poule, ni la poule avec le maïs.",
+        "Amenez tout le monde sur la rive sûre, à droite. Moins de traversées donnent plus d'étoiles : égalez le meilleur nombre possible (le par) pour en avoir trois. Terminez un niveau avec une étoile pour ouvrir le suivant.",
+      ],
+      tips: [
+        "Vérifiez les deux rives après chaque traversée, pas seulement la barque : le danger est sur la rive que vous venez de quitter et sur celle que vous venez de rejoindre.",
+        "Faire passer les renards en premier est souvent sans risque, car une rive sans poule peut accueillir autant de renards qu'on veut.",
+        "Ramener un animal n'est pas une erreur. Presque toutes les solutions font revenir quelqu'un au moins une fois pour protéger les deux rives.",
+        "Bloqué ? Appuyez sur Annuler pour reprendre une traversée, ou sur Apprends-moi : Hops charge la barque avec les prochains animaux d'une solution la plus courte et dit pourquoi.",
+        "Le niveau 4, Trois et trois, est le casse-tête classique. Le meilleur résultat possible est de 11 traversées, et notre guide les montre toutes.",
+      ],
+      faq: [
+        ["Comment jouer à Traversée du fleuve ?", "Touchez les animaux pour charger la barque, appuyez sur Traverser le fleuve et amenez tout le monde sur l'autre rive. Si une rive compte un jour plus de renards que de poules, les poules sont mangées : choisissez donc avec soin qui embarque."],
+        ["Traversée du fleuve est-il le casse-tête des missionnaires et des cannibales ?", "Oui. Le niveau 4 est ce casse-tête classique, avec des poules à la place des missionnaires et des renards à la place des cannibales. Les autres niveaux sont le casse-tête du renard, de la poule et du maïs, et des versions plus grandes avec des barques plus grandes. Les joueurs le connaissent sous le nom de « Missionnaires et cannibales »."],
+        ["Tous les niveaux ont-ils une solution ?", "Oui. Chaque niveau est vérifié par un solveur avant que vous le jouiez, et le par est le nombre de traversées de sa solution la plus courte. Apprends-moi montre toujours une traversée qui mène encore à la victoire, ou vous dit si la position est sans issue."],
+        ["Comment fonctionne le fleuve du jour ?", "Chaque jour, un nouveau fleuve, le même pour tous les joueurs, avec son propre classement. Il change à minuit et ne revient pas avant plusieurs semaines."],
+        ["Traversée du fleuve est-il gratuit ?", "Oui. Jouez gratuitement dans le navigateur sur mobile, tablette ou ordinateur, sans téléchargement ni compte."],
+      ],
+    },
     snake: {
       intro:
         "Le jeu du serpent classique, sur un lac peint à la main. Dirigez le serpent, mangez des pommes, des baies et des lotus dorés, et devenez le plus long possible sans vous mordre la queue.",

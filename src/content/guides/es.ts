@@ -495,6 +495,31 @@ const es: GuideSet = {
         ["¿Pueden jugar las personas daltónicas?", "Sí. Cada color lleva también su propio símbolo (corazón, estrella, gota, hoja, luna y más) en cada capa, así que puedes ordenar por forma."],
       ],
     },
+    rivercrossing: {
+      intro:
+        "Juega gratis a Cruzar el río: lleva zorros y gallinas al otro lado del río en una barquita sin que nadie se coma a nadie. Un puzle de lógica tranquilo con siete niveles, desde el granjero y el zorro hasta seis parejas, estrellas según el menor número de travesías, un río Diario y un botón Enséñame que te muestra la siguiente travesía. Sin descargas y pensado para el móvil.",
+      howTo: [
+        "Todos empiezan en la orilla de salida, a la izquierda. Toca un animal para subirlo a la barca, o tócalo otra vez en la barca para bajarlo.",
+        "Pulsa Cruzar el río. La barca navega hasta la otra orilla y los animales bajan.",
+        "Nunca dejes una orilla con más zorros que gallinas, o se comen a las gallinas. Hops te avisa y la travesía no cuenta.",
+        "La barca solo lleva unos pocos animales (te dice cuántos) y no puede navegar sin nadie a bordo. En el primer nivel rema el granjero, así que la barca puede ir vacía, y el zorro nunca debe quedarse a solas con la gallina, ni la gallina con el maíz.",
+        "Lleva a todos a la orilla segura, a la derecha. Con menos travesías ganas más estrellas: iguala el mejor número posible (el par) para conseguir tres. Termina un nivel con una estrella para abrir el siguiente.",
+      ],
+      tips: [
+        "Revisa las dos orillas después de cada travesía, no solo la barca: el peligro está en la orilla que acabas de dejar y en la que acabas de alcanzar.",
+        "Mover primero a los zorros suele ser seguro, porque una orilla sin gallinas admite cualquier número de zorros.",
+        "Volver con un animal no es un error. Casi todas las soluciones devuelven a alguien al menos una vez para que las dos orillas sigan a salvo.",
+        "¿Atascado? Pulsa Deshacer para retroceder una travesía, o Enséñame: Hops sube a la barca a los siguientes animales de una de las soluciones más cortas y te explica por qué.",
+        "El nivel 4, Tres y tres, es el puzle clásico. Lo mejor posible son 11 travesías, y nuestra guía te muestra todas.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Cruzar el río?", "Toca los animales para cargar la barca, pulsa Cruzar el río y lleva a todos a la otra orilla. Si en una orilla hay más zorros que gallinas, se comen a las gallinas, así que elige con cuidado quién navega."],
+        ["¿Cruzar el río es el puzle de Misioneros y caníbales?", "Sí. El nivel 4 es ese puzle clásico, con gallinas en lugar de misioneros y zorros en lugar de caníbales. Los demás niveles son el puzle del zorro, la gallina y el maíz, y versiones más grandes con barcas mayores."],
+        ["¿Todos los niveles tienen solución?", "Sí. Un solucionador comprueba cada nivel antes de que lo juegues, y el par es el número de travesías de su solución más corta. Enséñame siempre te muestra una travesía que todavía lleva a la victoria, o te avisa si desde ahí ya no hay solución."],
+        ["¿Cómo funciona el río Diario?", "Cada día hay un río nuevo, igual para todos los jugadores y con su propia clasificación. Cambia a medianoche y no se repite en semanas."],
+        ["¿Cruzar el río es gratis?", "Sí. Juega gratis en el navegador del móvil, la tableta o el ordenador, sin descargas ni cuenta."],
+      ],
+    },
     snake: {
       intro:
         "El clásico juego de la serpiente, Snake, sobre un lago pintado. Guía a la serpiente, come manzanas, bayas y flores de loto doradas, y crece todo lo que puedas sin morderte la cola.",

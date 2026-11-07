@@ -132,6 +132,7 @@ import t_hard_hangman_words from "./hard-hangman-words";
 import t_good_hangman_words from "./good-hangman-words";
 import t_how_to_play_yatzy from "./how-to-play-yatzy";
 import t_yatzy_strategy from "./yatzy-strategy";
+import t_missionaries_and_cannibals_solution from "./missionaries-and-cannibals-solution";
 import t_how_to_play_dots_and_boxes from "./how-to-play-dots-and-boxes";
 import t_how_to_win_dots_and_boxes from "./how-to-win-dots-and-boxes";
 import t_how_to_play_memory_card_game from "./how-to-play-memory-card-game";
@@ -298,6 +299,7 @@ export const translations: TranslatedArticle[] = [
   t_good_hangman_words,
   t_how_to_play_yatzy,
   t_yatzy_strategy,
+  t_missionaries_and_cannibals_solution,
   t_how_to_play_dots_and_boxes,
   t_how_to_win_dots_and_boxes,
   t_how_to_play_memory_card_game,
