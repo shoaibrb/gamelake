@@ -27,22 +27,22 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a Opiniones picantes para parejas: lee una opinión juguetona y un poco picante, di si estás de acuerdo o no y adivina qué ha elegido tu pareja. Es una forma ligera de descubrir qué pensáis de la piña en la pizza, del romanticismo o de las tareas del domingo. Se juega en un solo móvil o en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. 80 opiniones en cuatro packs: Comida y bebida, Amor y citas, Casa y hábitos, y Diversión y cultura.",
+      "Juega gratis a Opiniones picantes para parejas: lee una opinión juguetona y un poco picante, di si estás de acuerdo o no y adivina qué ha elegido tu pareja. Es una forma ligera de descubrir qué piensan de la piña en la pizza, del romanticismo o de las tareas del domingo. Se juega en un solo móvil o en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. 80 opiniones en cuatro packs: Comida y bebida, Amor y citas, Casa y hábitos, y Diversión y cultura.",
     howTo: [
-      "Elige un pack (o Mezcla) y el número de rondas, y pulsa Empezar. En un solo móvil os turnáis y os lo vais pasando; en línea, cada uno usa el suyo.",
+      "Elige un pack (o Mezcla) y el número de rondas, y pulsa Empezar. En un solo móvil se turnan y se lo van pasando; en línea, cada uno usa el suyo.",
       "Cada ronda muestra una opinión. Pulsa De acuerdo o En desacuerdo y luego Confirmar. Tu respuesta es secreta hasta el final de la ronda.",
       "Después adivina qué respondió tu pareja. Cada acierto suma un punto.",
-      "Al final de la ronda se ven las dos respuestas. Si coincidís, momento bonito; si no, excusa perfecta para debatir con cariño.",
-      "Al final veréis lo bien que os conocéis. Volved a jugar para ver opiniones nuevas.",
+      "Al final de la ronda se ven las dos respuestas. Si coinciden, momento bonito; si no, excusa perfecta para debatir con cariño.",
+      "Al final verán lo bien que se conocen. Vuelvan a jugar para ver opiniones nuevas.",
     ],
     tips: [
       "Defiende tu opinión como un abogado y luego cambia de bando un minuto. Es más gracioso de lo que parece.",
       "Pregunta por qué. Lo mejor es la historia detrás de cada opinión.",
       "¿Sin hambre? Prueba Amor y citas para algo tierno o Diversión y cultura para entrar en calor.",
-      "¿A distancia? Crea una mesa en línea y envía el enlace: respondéis a la vez.",
+      "¿A distancia? Crea una mesa en línea y envía el enlace: responden a la vez.",
     ],
     faq: [
-      ["¿Cómo se juega a Opiniones picantes en pareja?", "Cada ronda muestra una opinión. Los dos elegís en secreto De acuerdo o En desacuerdo y luego adivináis lo que ha elegido el otro. Al ver las respuestas descubrís coincidencias, sorpresas y quién ha acertado."],
+      ["¿Cómo se juega a Opiniones picantes en pareja?", "Cada ronda muestra una opinión. Los dos eligen en secreto De acuerdo o En desacuerdo y luego adivinan lo que ha elegido el otro. Al ver las respuestas descubren coincidencias, sorpresas y quién ha acertado."],
       ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se descubren a la vez."],
       ["¿Las preguntas son serias o políticas?", "No. Son ligeras y divertidas: comida, hábitos, citas y cultura pop. Evitamos la política, la religión y lo demasiado personal."],
       ["¿Cuántas opiniones hay?", "Hay 80 en cuatro packs: Comida y bebida, Amor y citas, Casa y hábitos, y Diversión y cultura. Una partida usa 10 o 16."],

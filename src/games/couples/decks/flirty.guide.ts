@@ -27,17 +27,17 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Preguntas coquetas para parejas es un juego de cartas gratis para dos: leed una carta en voz alta, respondedla y disfrutad de las chispas que salten. Podéis jugar en un solo móvil, pasándooslo, o juntos en línea con un enlace, desde cualquier móvil u ordenador, sin descargas ni cuenta. Hay piropos dulces, pullas cariñosas, frases para ligar y sueños románticos sobre citas, besos y bailes lentos. 80 cartas en 3 packs: Dulce, Juguetón y Cercano.",
+      "Preguntas coquetas para parejas es un juego de cartas gratis para dos: lean una carta en voz alta, respóndanla y disfruten de las chispas que salten. Pueden jugar en un solo móvil, pasándoselo, o juntos en línea con un enlace, desde cualquier móvil u ordenador, sin descargas ni cuenta. Hay piropos dulces, pullas cariñosas, frases para ligar y sueños románticos sobre citas, besos y bailes lentos. 80 cartas en 3 packs: Dulce, Juguetón y Cercano.",
     howTo: [
-      "Elegid un pack (o Mezcla) y cuántas cartas queréis, y pulsad Empezar. En un solo móvil os lo vais pasando; en línea, cada uno usa el suyo.",
-      "Leed la carta en voz alta. Empieza quien tenga el móvil y luego os turnáis.",
-      "Responded los dos, con tanto o tan poco detalle como queráis. Picaos, reíd y decid en voz alta las cosas bonitas.",
-      "Pulsad Siguiente carta para pasar a otra. Si una carta os gusta mucho, quedaos en ella y haced una pregunta más.",
+      "Elijan un pack (o Mezcla) y cuántas cartas quieren, y pulsen Empezar. En un solo móvil se lo van pasando; en línea, cada uno usa el suyo.",
+      "Lean la carta en voz alta. Empieza quien tenga el móvil y luego se turnan.",
+      "Respondan los dos, con tanto o tan poco detalle como quieran. Píquense, rían y digan en voz alta las cosas bonitas.",
+      "Pulsen Siguiente carta para pasar a otra. Si una carta les gusta mucho, quédense en ella y hagan una pregunta más.",
       "Termina cuando quieras y empieza otra vez con otro pack para cambiar de ambiente.",
     ],
     tips: [
       "Coquetear es divertirse, no actuar. Una sonrisa y una respuesta sincera valen más que una frase perfecta.",
-      "Empezad con Dulce para entrar en calor, pasad a Juguetón cuando ya os estéis riendo y dejad Cercano para un momento tranquilo.",
+      "Empiecen con Dulce para entrar en calor, pasen a Juguetón cuando ya se estén riendo y dejen Cercano para un momento tranquilo.",
       "Sáltate cualquier carta que hoy no te apetezca. No hay presión ni puntos.",
       "Va bien en una primera o segunda cita, en una videollamada a distancia o en una noche tranquila tras años juntos.",
     ],

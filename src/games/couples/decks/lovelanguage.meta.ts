@@ -29,7 +29,7 @@ export const lovelanguage: DeckMeta = {
   },
   quickstart: {
     en: ["Read the situation and pick the answer that feels most loving.", "Then guess which one your partner picked.", "Talk about how each of you likes to be loved."],
-    es: ["Lee la situación y elige el gesto que más te llega.", "Luego adivina cuál ha elegido tu pareja.", "Hablad de cómo le gusta a cada uno recibir cariño."],
+    es: ["Lee la situación y elige el gesto que más te llega.", "Luego adivina cuál ha elegido tu pareja.", "Hablen de cómo le gusta a cada uno recibir cariño."],
     pt: ["Leia a situação e escolha a resposta mais carinhosa.", "Depois adivinhe qual seu par escolheu.", "Conversem sobre como cada um gosta de receber carinho."],
     tr: ["Durumu oku, sana en sevgi dolu gelen cevabı seç.", "Sonra partnerinin hangisini seçtiğini tahmin et.", "Her birinizin nasıl sevilmek istediğini konuşun."],
     fr: ["Lis la situation et choisis ce qui te toucherait le plus.", "Devine ensuite celle de l'autre.", "Parlez de la façon dont chacun aime être aimé."],

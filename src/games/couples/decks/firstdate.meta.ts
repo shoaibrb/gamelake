@@ -15,7 +15,7 @@ export const firstdate: DeckMeta = {
   },
   quickstart: {
     en: ["Take turns reading a card out loud.", "Both of you answer, as much or as little as you like.", "Follow what's interesting: ask why."],
-    es: ["Turnaos para leer una carta en voz alta.", "Responded los dos, mucho o poco, como queráis.", "Tirad del hilo de lo que os interese: preguntad por qué."],
+    es: ["Túrnense para leer una carta en voz alta.", "Respondan los dos, mucho o poco, como quieran.", "Tiren del hilo de lo que les interese: pregunten por qué."],
     pt: ["Revezem para ler uma carta em voz alta.", "Os dois respondem, muito ou pouco, como quiserem.", "Sigam o que for interessante: perguntem por quê."],
     tr: ["Sırayla bir kartı yüksek sesle okuyun.", "İkiniz de istediğiniz kadar cevap verin.", "İlginç gelenin peşinden gidin: nedenini sorun."],
     fr: ["Lisez une carte à voix haute, chacun son tour.", "Répondez tous les deux, autant que vous voulez.", "Suivez ce qui vous intéresse : demandez pourquoi."],
@@ -23,7 +23,7 @@ export const firstdate: DeckMeta = {
   },
   intro: {
     en: "Four packs of questions for a first date or any early get-to-know-you moment: light icebreakers, playful what-ifs, what matters to you, and a few sweet ones to end on. Pick a pack, read each card aloud and skip any you don't fancy.",
-    es: "Cuatro series de preguntas para una primera cita o para cuando os estáis conociendo: rompehielos ligeros, hipótesis divertidas, lo que te importa y algunas tiernas para cerrar. Elegid una serie, leed cada carta en voz alta y saltaos las que no os apetezcan.",
+    es: "Cuatro series de preguntas para una primera cita o para cuando se están conociendo: rompehielos ligeros, hipótesis divertidas, lo que te importa y algunas tiernas para cerrar. Elijan una serie, lean cada carta en voz alta y sáltense las que no les apetezcan.",
     pt: "Quatro pacotes de perguntas para um primeiro encontro ou qualquer ocasião para se conhecerem melhor: quebra-gelos leves, hipóteses divertidas, o que importa para você e algumas fofas para fechar. Escolham um pacote, leiam cada carta em voz alta e pulem as que não quiserem.",
     tr: "İlk buluşma ya da tanışma faslının her anı için dört soru paketi: hafif buz kırıcılar, eğlenceli hayaller, senin için önemli olanlar ve sonda birkaç tatlı soru. Bir paket seçin, kartları yüksek sesle okuyun, canınız istemeyeni geçin.",
     fr: "Quatre packs de questions pour un premier rendez-vous ou tout moment où l'on fait connaissance : brise-glaces légers, « et si… ? » rigolos, ce qui compte pour vous et quelques questions douces pour finir. Choisissez un pack, lisez chaque carte à voix haute et passez celles qui ne vous disent rien.",
@@ -31,7 +31,7 @@ export const firstdate: DeckMeta = {
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
-    es: "Léela en voz alta y responded cada uno a vuestra manera.",
+    es: "Léela en voz alta y respondan cada uno a su manera.",
     pt: "Leia em voz alta e deem cada um sua resposta.",
     tr: "Yüksek sesle oku, sonra ikiniz de cevap verin.",
     fr: "Lisez-la à voix haute, puis répondez chacun.",

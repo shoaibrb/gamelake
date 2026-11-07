@@ -15,7 +15,7 @@ export const truthordare: DeckMeta = {
   },
   quickstart: {
     en: ["Take turns reading each card out loud.", "Answer the truth, or do the dare together.", "Laugh, then ask a follow-up question."],
-    es: ["Turnaos para leer cada carta en voz alta.", "Responded la verdad o haced el reto juntos.", "Reíos y haced una pregunta más."],
+    es: ["Túrnense para leer cada carta en voz alta.", "Respondan la verdad o hagan el reto juntos.", "Ríanse y hagan una pregunta más."],
     pt: ["Revezem para ler cada carta em voz alta.", "Respondam a verdade ou façam o desafio juntos.", "Riam e façam mais uma pergunta."],
     tr: ["Kartları sırayla yüksek sesle okuyun.", "Soruyu dürüstçe cevaplayın ya da görevi birlikte yapın.", "Gülün, sonra bir soru daha sorun."],
     fr: ["Lisez chaque carte à voix haute, chacun son tour.", "Répondez sincèrement ou relevez le défi ensemble.", "Riez, puis posez une question de plus."],
@@ -23,7 +23,7 @@ export const truthordare: DeckMeta = {
   },
   intro: {
     en: "Truth or dare made for two. Each card is a question to answer honestly or a playful dare to do right there on the couch. Read it aloud, take your turn, and keep it light.",
-    es: "Verdad o reto pensado para dos. Cada carta es una pregunta para responder con sinceridad o un reto divertido para hacer ahí mismo, en el sofá. Leedla en voz alta, haced vuestro turno y que no falte el buen humor.",
+    es: "Verdad o reto pensado para dos. Cada carta es una pregunta para responder con sinceridad o un reto divertido para hacer ahí mismo, en el sofá. Léanla en voz alta, hagan su turno y que no falte el buen humor.",
     pt: "Verdade ou desafio feito para dois. Cada carta é uma pergunta para responder com sinceridade ou um desafio divertido para fazer ali mesmo, no sofá. Leiam em voz alta, cada um na sua vez, e mantenham o clima leve.",
     tr: "İki kişi için doğruluk mu cesaret mi. Her kart, dürüstçe cevaplanacak bir soru ya da koltukta hemen yapılacak eğlenceli bir cesaret görevi. Yüksek sesle okuyun, sırayla oynayın ve havayı hafif tutun.",
     fr: "Action ou vérité pensé pour deux. Chaque carte est une question à laquelle répondre sincèrement ou un défi amusant à relever sur le canapé. Lisez-la à voix haute, jouez à tour de rôle et gardez la légèreté.",
@@ -31,7 +31,7 @@ export const truthordare: DeckMeta = {
   },
   hint: {
     en: "Read it out loud, then answer it or do it together.",
-    es: "Léela en voz alta y respondedla o hacedla juntos.",
+    es: "Léela en voz alta y respóndanla o háganla juntos.",
     pt: "Leia em voz alta e respondam ou façam juntos.",
     tr: "Yüksek sesle oku, sonra cevaplayın ya da birlikte yapın.",
     fr: "Lisez-la à voix haute, puis répondez ou faites-la ensemble.",

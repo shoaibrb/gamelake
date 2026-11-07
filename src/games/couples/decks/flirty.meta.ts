@@ -29,7 +29,7 @@ export const flirty: DeckMeta = {
   },
   quickstart: {
     en: ["Take turns reading each flirty card out loud.", "Both of you answer, and feel free to tease a little.", "Smile, blush, and pick the card you want to replay."],
-    es: ["Turnaos para leer cada carta en voz alta.", "Responded los dos y picaos un poquito, con cariño.", "Sonreíd, ruborizaos y repetid vuestra carta favorita."],
+    es: ["Túrnense para leer cada carta en voz alta.", "Respondan los dos y píquense un poquito, con cariño.", "Sonrían, ruborícense y repitan su carta favorita."],
     pt: ["Revezem para ler cada carta em voz alta.", "Os dois respondem, e podem provocar um pouquinho.", "Sorriam, corem um pouco e repitam a carta favorita."],
     tr: ["Her flörtöz kartı sırayla yüksek sesle okuyun.", "İkiniz de cevap verin, hafifçe de takılabilirsiniz.", "Gülümseyin, kızarın, en sevdiğiniz kartı tekrar konuşun."],
     fr: ["Lisez chaque carte coquine à voix haute, chacun son tour.", "Répondez tous les deux, et taquinez-vous un peu.", "Souriez, rougissez, puis parlez de la carte que vous préférez."],
@@ -37,7 +37,7 @@ export const flirty: DeckMeta = {
   },
   intro: {
     en: "Warm, playful questions for two: compliments, teasing and sweet daydreams about dates, kisses and slow dances. Read each card aloud and answer however you like. Always sweet, never over the line.",
-    es: "Preguntas cálidas y juguetonas para dos: piropos, pullas cariñosas y sueños dulces sobre citas, besos y bailes lentos. Leed cada carta en voz alta y responded como queráis. Siempre con ternura, nunca pasándose.",
+    es: "Preguntas cálidas y juguetonas para dos: piropos, pullas cariñosas y sueños dulces sobre citas, besos y bailes lentos. Lean cada carta en voz alta y respondan como quieran. Siempre con ternura, nunca pasándose.",
     pt: "Perguntas calorosas e divertidas para dois: elogios, provocações e sonhos fofos sobre encontros, beijos e danças lentas. Leiam cada carta em voz alta e respondam como quiserem. Sempre com carinho.",
     tr: "İki kişilik sıcak ve oyuncu sorular: iltifatlar, takılmalar ve randevular, öpücükler, yavaş danslar üzerine tatlı hayaller. Her kartı yüksek sesle okuyun, istediğiniz gibi cevaplayın. Hep tatlı, asla ileri gitmeyen sorular.",
     fr: "Des questions chaleureuses et espiègles pour deux : compliments, taquineries et rêveries douces sur les rendez-vous, les baisers et les slows. Lisez chaque carte à voix haute et répondez comme vous voulez. Toujours tendre.",
@@ -45,7 +45,7 @@ export const flirty: DeckMeta = {
   },
   hint: {
     en: "Read it out loud, then each give your answer.",
-    es: "Léela en voz alta y responded cada uno a vuestra manera.",
+    es: "Léela en voz alta y respondan cada uno a su manera.",
     pt: "Leia em voz alta e deem cada um sua resposta.",
     tr: "Yüksek sesle oku, sonra ikiniz de cevap verin.",
     fr: "Lisez-la à voix haute, puis répondez chacun.",

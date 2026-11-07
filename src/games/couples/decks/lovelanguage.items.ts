@@ -501,7 +501,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["You miss each other. What helps most?", "A long video call together", "A reunion hug, finally", "Sorting a task out for me", "A little package in the mail"],
-      es: ["Os echáis de menos. ¿Qué ayuda más?", "Una videollamada larga", "Por fin, el abrazo", "Resolverme algo a distancia", "Un paquetito por correo"],
+      es: ["Se echan de menos. ¿Qué ayuda más?", "Una videollamada larga", "Por fin, el abrazo", "Resolverme algo a distancia", "Un paquetito por correo"],
       pt: ["Vocês sentem saudade. O que mais ajuda?", "Uma videochamada longa", "Enfim, o abraço do reencontro", "Resolver algo para mim", "Um pacotinho pelo correio"],
       tr: ["Birbirinizi özlüyorsunuz. En çok ne iyi gelir?", "Uzun bir görüntülü konuşma", "Sonunda kavuşma sarılması", "Uzaktan bir işimi halletmesi", "Postayla küçük bir paket"],
       fr: ["Vous vous manquez. Qu'est-ce qui aide le plus ?", "Un long appel vidéo", "Le câlin des retrouvailles", "Régler un truc pour moi", "Un petit colis par la poste"],
@@ -512,7 +512,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["A long day apart. What do you want from them?", "A surprise delivery", "A good-night message", "To be held when we meet", "Booking something for us"],
-      es: ["Un día largo sin veros. ¿Qué te gustaría?", "Una entrega sorpresa", "Un mensaje de buenas noches", "Un abrazo al vernos", "Reservar algo para nosotros"],
+      es: ["Un día largo sin verse. ¿Qué te gustaría?", "Una entrega sorpresa", "Un mensaje de buenas noches", "Un abrazo al vernos", "Reservar algo para nosotros"],
       pt: ["Um dia longo longe. O que você gostaria?", "Uma entrega-surpresa", "Uma mensagem de boa noite", "Um abraço quando nos virmos", "Reservar algo para nós"],
       tr: ["Uzun bir gün ayrısınız. Ondan ne istersin?", "Sürpriz bir teslimat", "İyi geceler mesajı", "Buluşunca sarılmak", "Bizim için bir şey ayarlamak"],
       fr: ["Une longue journée loin l'un de l'autre. Qu'aimerais-tu ?", "Une livraison surprise", "Un message de bonne nuit", "Un câlin quand on se retrouve", "Réserver un truc pour nous"],
@@ -600,7 +600,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["Counting down to a reunion, you'd treasure...", "A plan for our time together", "A daily countdown note", "Trip details sorted for me", "A treat for the wait"],
-      es: ["Mientras contáis los días para veros, te encantaría...", "Un plan para estar juntos", "Una nota diaria de cuenta atrás", "Detalles del viaje resueltos", "Un detalle para la espera"],
+      es: ["Mientras cuentan los días para verse, te encantaría...", "Un plan para estar juntos", "Una nota diaria de cuenta atrás", "Detalles del viaje resueltos", "Un detalle para la espera"],
       pt: ["Contando os dias para o reencontro, você valorizaria…", "Um plano para o tempo juntos", "Um bilhete por dia até lá", "Detalhes da viagem resolvidos", "Um mimo para a espera"],
       tr: ["Kavuşmaya geri sayarken değer vereceğin...", "Birlikte geçecek günlere plan", "Her gün geri sayım notu", "Yol işlerini halletmesi", "Beklerken küçük sürpriz"],
       fr: ["En comptant les jours avant les retrouvailles, tu chérirais…", "Un plan pour être ensemble", "Un petit mot de décompte", "Les détails du voyage réglés", "Une attention pour patienter"],
@@ -611,7 +611,7 @@ export const ITEMS: Item[] = [
     p: "ll_apart",
     t: {
       en: ["A time zone apart. What bridges the gap?", "Handling things so I can rest", "A surprise at my door", "A call at an odd hour, for me", "A big hug saved up"],
-      es: ["Vivís en husos horarios distintos. ¿Qué acorta la distancia?", "Resolver algo por mí", "Una sorpresa en mi puerta", "Una llamada a deshoras", "Un abrazo grande pendiente"],
+      es: ["Viven en husos horarios distintos. ¿Qué acorta la distancia?", "Resolver algo por mí", "Una sorpresa en mi puerta", "Una llamada a deshoras", "Un abrazo grande pendiente"],
       pt: ["Fusos diferentes. O que aproxima?", "Resolver algo por mim", "Uma surpresa na minha porta", "Uma ligação em hora estranha", "Um abraço enorme guardado"],
       tr: ["Saat dilimleri farklı. Mesafeyi ne kapatır?", "Dinleneyim diye işleri halletmesi", "Kapımda bir sürpriz", "Benim için gece yarısı araması", "Biriktirilmiş kocaman sarılma"],
       fr: ["Un décalage horaire vous sépare. Qu'est-ce qui vous rapproche ?", "Régler un truc pour moi", "Une surprise devant ma porte", "Un appel à une heure bizarre", "Un gros câlin gardé de côté"],

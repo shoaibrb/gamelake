@@ -7,7 +7,7 @@ export const knowme: DeckMeta = {
   slug: { en: "how-well-do-you-know-me-questions", es: "cuanto-me-conoces-preguntas", pt: "o-quanto-voce-me-conhece", tr: "beni-ne-kadar-taniyorsun", fr: "me-connais-tu-bien-quiz", de: "wie-gut-kennst-du-mich-fragen" },
   blurb: {
     en: "Answer about yourself, then guess your partner's answer. Find out how well you really know each other.",
-    es: "Responde sobre ti y luego adivina lo que ha respondido tu pareja. Descubrid cuánto os conocéis de verdad.",
+    es: "Responde sobre ti y luego adivina lo que ha respondido tu pareja. Descubran cuánto se conocen de verdad.",
     pt: "Responda sobre você e depois adivinhe a resposta do seu par. Descubram o quanto se conhecem de verdade.",
     tr: "Kendin hakkında cevap ver, sonra partnerinin cevabını tahmin et. Birbirinizi gerçekten ne kadar tanıyorsunuz?",
     fr: "Réponds pour toi, puis devine la réponse de l'autre. Découvrez si vous vous connaissez vraiment.",
@@ -15,7 +15,7 @@ export const knowme: DeckMeta = {
   },
   quickstart: {
     en: ["Pick the answer that is most you.", "Then guess what your partner picked about themselves.", "Chat about the surprises."],
-    es: ["Elige la respuesta que más va contigo.", "Luego adivina qué ha elegido tu pareja.", "Comentad las sorpresas."],
+    es: ["Elige la respuesta que más va contigo.", "Luego adivina qué ha elegido tu pareja.", "Comenten las sorpresas."],
     pt: ["Escolha a resposta que mais combina com você.", "Depois adivinhe o que seu par escolheu sobre si.", "Conversem sobre as surpresas."],
     tr: ["Sana en çok uyan cevabı seç.", "Sonra partnerinin kendisi için neyi seçtiğini tahmin et.", "Sürprizleri konuşun."],
     fr: ["Choisis la réponse qui te ressemble le plus.", "Puis devine ce que l'autre a répondu.", "Parlez des surprises."],

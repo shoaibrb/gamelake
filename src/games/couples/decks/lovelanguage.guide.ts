@@ -27,23 +27,23 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis al test de los lenguajes del amor con tu pareja: sin descargas ni cuenta, en el móvil o el ordenador. Cada carta describe un momento y cada uno elige el gesto de cariño que más le llegaría; luego adivináis la elección del otro. Se basa en la idea popular de los lenguajes del amor, difundida por un libro de los años noventa: palabras, tiempo, regalos, ayuda y contacto físico. Jugad en un solo móvil o juntos en línea con un enlace. 60 cartas en cuatro packs: Días normales, Momentos difíciles, Celebraciones y Echándonos de menos.",
+      "Juega gratis al test de los lenguajes del amor con tu pareja: sin descargas ni cuenta, en el móvil o el ordenador. Cada carta describe un momento y cada uno elige el gesto de cariño que más le llegaría; luego adivinan la elección del otro. Se basa en la idea popular de los lenguajes del amor, difundida por un libro de los años noventa: palabras, tiempo, regalos, ayuda y contacto físico. Jueguen en un solo móvil o juntos en línea con un enlace. 60 cartas en cuatro packs: Días normales, Momentos difíciles, Celebraciones y Echándonos de menos.",
     howTo: [
-      "Elige un pack (o Mezcla) y 8 o 12 rondas, y pulsa Empezar. En un solo móvil os lo vais pasando; en línea, cada uno usa el suyo.",
+      "Elige un pack (o Mezcla) y 8 o 12 rondas, y pulsa Empezar. En un solo móvil se lo van pasando; en línea, cada uno usa el suyo.",
       "Lee la situación, toca la respuesta que más significaría para ti y pulsa Confirmar. Tu elección queda en secreto hasta que se muestran las dos.",
       "Luego adivina qué respuesta eligió tu pareja. Cada acierto suma un punto.",
-      "Después se muestran las dos elecciones. Coincidir es bonito; elegir distinto, algo nuevo que preguntaros.",
-      "Al final veréis lo bien que os conocéis. Pulsa Seguir descubriendo para jugar con cartas nuevas.",
+      "Después se muestran las dos elecciones. Coincidir es bonito; elegir distinto, algo nuevo que preguntarse.",
+      "Al final verán lo bien que se conocen. Pulsa Seguir descubriendo para jugar con cartas nuevas.",
     ],
     tips: [
       "No hay respuestas buenas ni malas. A casi todo el mundo le gustan todas un poco; solo eliges la que hoy te apetece más.",
-      "Pregunta «¿por qué esa?» cada vez que veáis las respuestas. Ahí están las buenas conversaciones.",
-      "Prueba Momentos difíciles si uno de los dos ha tenido una mala semana, y Echándonos de menos si vivís lejos.",
+      "Pregunta «¿por qué esa?» cada vez que vean las respuestas. Ahí están las buenas conversaciones.",
+      "Prueba Momentos difíciles si uno de los dos ha tenido una mala semana, y Echándonos de menos si viven lejos.",
       "Usa lo que aprendas: un detalle pequeño a la manera favorita de tu pareja vale más que algo grande a la tuya.",
     ],
     faq: [
       ["¿Qué es un lenguaje del amor?", "Es una forma popular de describir cómo nos gusta recibir cariño: palabras amables, tiempo de calidad, regalos pensados, ayuda en lo práctico o contacto físico. Nació en un libro de los noventa y sirve para conversar, no es un test científico."],
-      ["¿Cómo se juega en pareja?", "En cada ronda elegís en secreto la respuesta que más significaría para cada uno y luego adivináis la del otro. Al ver las respuestas descubrís coincidencias, sorpresas y quién ha acertado."],
+      ["¿Cómo se juega en pareja?", "En cada ronda eligen en secreto la respuesta que más significaría para cada uno y luego adivinan la del otro. Al ver las respuestas descubren coincidencias, sorpresas y quién ha acertado."],
       ["¿Podemos jugar online como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran a la vez."],
       ["¿Cuántas cartas hay?", "Hay 60 cartas en cuatro packs de 15: Días normales, Momentos difíciles, Celebraciones y Echándonos de menos. Una partida usa 8 o 12."],
     ],

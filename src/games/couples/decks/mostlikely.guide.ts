@@ -27,23 +27,23 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a «Quién es más probable que» con tu pareja: lee una carta, contad hasta tres y señalad los dos a quien creáis, a vosotros mismos o al otro. Es una forma ligera y divertida de descubrir cómo os veis el uno al otro. Se juega en un solo móvil o juntos en línea con un enlace. Es gratis, sin descargas ni cuenta, y funciona en el móvil y el ordenador. 100 cartas en cuatro packs: Del día a día, Para reírse, Amor y romance y Grandes planes.",
+      "Juega gratis a «Quién es más probable que» con tu pareja: lee una carta, cuenten hasta tres y señalen los dos a quien crean, a sí mismos o al otro. Es una forma ligera y divertida de descubrir cómo se ven el uno al otro. Se juega en un solo móvil o juntos en línea con un enlace. Es gratis, sin descargas ni cuenta, y funciona en el móvil y el ordenador. 100 cartas en cuatro packs: Del día a día, Para reírse, Amor y romance y Grandes planes.",
     howTo: [
-      "Elige un pack (o Mezcla) y cuántas cartas, y pulsa Empezar. Con un solo móvil, sentaos juntos; en línea, cada uno usa el suyo.",
-      "Leed la carta en voz alta. Cada una es una pregunta como «¿Quién tiene más probabilidades de olvidar dónde dejó las llaves?».",
-      "Contad hasta tres juntos y señalad los dos a quien creáis: a vosotros mismos o al otro.",
-      "Mirad adónde habéis señalado. Coincidáis o no, contad la historia que hay detrás y reíos.",
+      "Elige un pack (o Mezcla) y cuántas cartas, y pulsa Empezar. Con un solo móvil, siéntense juntos; en línea, cada uno usa el suyo.",
+      "Lean la carta en voz alta. Cada una es una pregunta como «¿Quién tiene más probabilidades de olvidar dónde dejó las llaves?».",
+      "Cuenten hasta tres juntos y señalen los dos a quien crean: a sí mismos o al otro.",
+      "Miren adónde han señalado. Coincidan o no, cuenten la historia que hay detrás y ríanse.",
       "Toca Siguiente carta para pasar a la próxima. Cambia de pack cuando quieras para otro ambiente.",
     ],
     tips: [
-      "Señalad a la de tres, no antes. Lo divertido es ver aparecer los dos dedos a la vez.",
+      "Señalen a la de tres, no antes. Lo divertido es ver aparecer los dos dedos a la vez.",
       "Señalarse a uno mismo vale, y suele ser la respuesta más graciosa.",
       "Pide la historia: «¿Cuándo fue la última vez?» convierte un gesto rápido en una buena charla.",
       "Prueba Amor y romance en una noche tranquila y Para reírse en una noche de juegos con amigos.",
     ],
     faq: [
-      ["¿Cómo se juega a «Quién es más probable que» en pareja?", "Uno lee una carta en voz alta, contáis hasta tres y los dos señaláis a quien creáis más probable: a vosotros mismos o al otro. Después, a charlar. No hay puntos ni ganadores."],
-      ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y los dos veis las mismas cartas a la vez."],
+      ["¿Cómo se juega a «Quién es más probable que» en pareja?", "Uno lee una carta en voz alta, cuentan hasta tres y los dos señalan a quien crean más probable: a sí mismos o al otro. Después, a charlar. No hay puntos ni ganadores."],
+      ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil y los dos ven las mismas cartas a la vez."],
       ["¿Cuántas preguntas hay?", "Hay 100 cartas en cuatro packs: Del día a día, Para reírse, Amor y romance y Grandes planes. Una partida usa 12 o 20."],
       ["¿Es gratis?", "Sí. Es gratis, no hace falta descargar nada ni crear una cuenta, y funciona en el móvil y el ordenador."],
     ],

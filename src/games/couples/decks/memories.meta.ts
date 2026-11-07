@@ -14,7 +14,7 @@ export const memories: DeckMeta = {
   },
   blurb: {
     en: "Remember when? 80 cards about how you met, your best moments and what's ahead. Perfect for anniversaries.",
-    es: "¿Te acuerdas? 80 cartas sobre cómo os conocisteis, vuestros mejores momentos y lo que está por venir. Ideal para aniversarios.",
+    es: "¿Te acuerdas? 80 cartas sobre cómo se conocieron, sus mejores momentos y lo que está por venir. Ideal para aniversarios.",
     pt: "Lembra quando? 80 cartas sobre como se conheceram, seus melhores momentos e o futuro. Ótimo para aniversários.",
     tr: "Hatırlıyor musun? Tanışmanız, en güzel anlarınız ve geleceğiniz hakkında 80 kart. Yıl dönümleri için ideal.",
     fr: "Tu te souviens ? 80 cartes sur votre rencontre, vos plus beaux moments et la suite. Idéal pour un anniversaire.",
@@ -22,7 +22,7 @@ export const memories: DeckMeta = {
   },
   quickstart: {
     en: ["Take turns reading a memory card out loud.", "Both of you tell your side of the story.", "Notice what you remembered differently."],
-    es: ["Turnaos para leer una carta de recuerdos en voz alta.", "Contad los dos vuestra versión de la historia.", "Fijaos en lo que recordáis de forma distinta."],
+    es: ["Túrnense para leer una carta de recuerdos en voz alta.", "Cuenten los dos su versión de la historia.", "Fíjense en lo que recuerdan de forma distinta."],
     pt: ["Revezem para ler uma carta de memórias em voz alta.", "Os dois contam a sua versão da história.", "Reparem no que lembraram de forma diferente."],
     tr: ["Sırayla bir anı kartını yüksek sesle okuyun.", "İkiniz de hikâyeyi kendi gözünüzden anlatın.", "Neleri farklı hatırladığınıza dikkat edin."],
     fr: ["Lisez à tour de rôle une carte souvenir à voix haute.", "Chacun raconte sa version de l'histoire.", "Remarquez ce dont vous vous souvenez différemment."],
@@ -30,7 +30,7 @@ export const memories: DeckMeta = {
   },
   intro: {
     en: "A trip down memory lane, one card at a time. Read each card aloud and tell your side of the story. Great for anniversaries and Valentine's Day.",
-    es: "Un paseo por los recuerdos, carta a carta. Leed cada carta en voz alta y contad vuestra versión de la historia. Genial para aniversarios y San Valentín.",
+    es: "Un paseo por los recuerdos, carta a carta. Lean cada carta en voz alta y cuenten su versión de la historia. Genial para aniversarios y San Valentín.",
     pt: "Um passeio pelas memórias, uma carta de cada vez. Leiam cada carta em voz alta e contem a sua parte da história. Ótimo para aniversários e Dia dos Namorados.",
     tr: "Anılar arasında bir gezinti, her seferinde bir kart. Her kartı yüksek sesle okuyun ve hikâyeyi kendi gözünüzden anlatın. Yıl dönümleri ve Sevgililer Günü için harika.",
     fr: "Une balade dans vos souvenirs, une carte à la fois. Lisez chaque carte à voix haute et racontez votre version. Idéal pour un anniversaire ou la Saint-Valentin.",

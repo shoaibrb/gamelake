@@ -27,22 +27,22 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a ¿Cuánto me conoces? con tu pareja. Cada carta trata de ti: elige la respuesta que más te represente y adivina cuál ha elegido tu pareja sobre sí misma. Es una forma ligera y divertida de ver qué sabes ya y qué aún te sorprende. Sin descargas ni cuenta, en el móvil o el ordenador: compartid un móvil o jugad juntos en línea con un enlace. 80 cartas en cuatro packs: Favoritos, Hábitos diarios, Sueños y Sobre nosotros.",
+      "Juega gratis a ¿Cuánto me conoces? con tu pareja. Cada carta trata de ti: elige la respuesta que más te represente y adivina cuál ha elegido tu pareja sobre sí misma. Es una forma ligera y divertida de ver qué sabes ya y qué aún te sorprende. Sin descargas ni cuenta, en el móvil o el ordenador: compartan un móvil o jueguen juntos en línea con un enlace. 80 cartas en cuatro packs: Favoritos, Hábitos diarios, Sueños y Sobre nosotros.",
     howTo: [
-      "Elige un pack (o Mezcla) y 8 o 12 rondas, y pulsa Empezar. En un solo móvil os turnáis y os lo vais pasando; en línea, cada uno usa el suyo.",
+      "Elige un pack (o Mezcla) y 8 o 12 rondas, y pulsa Empezar. En un solo móvil se turnan y se lo van pasando; en línea, cada uno usa el suyo.",
       "Cada carta trata de ti. Toca la respuesta que más va contigo y pulsa Confirmar. Queda en secreto hasta que se muestran las dos respuestas.",
       "Luego adivina qué respuesta eligió tu pareja sobre sí misma. Cada acierto suma un punto.",
       "Después se muestran las dos respuestas. Acertar es un momento bonito; fallar, algo nuevo que aprender.",
-      "Al final veréis cuánto os conocéis y un tema para seguir hablando. Volved a empezar para jugar con otras cartas.",
+      "Al final verán cuánto se conocen y un tema para seguir hablando. Vuelvan a empezar para jugar con otras cartas.",
     ],
     tips: [
       "Responde con sinceridad, no lo que suene mejor. El juego es más divertido cuando las respuestas son de verdad tú.",
       "Fallar no es un fracaso, es algo nuevo. Pregunta por qué lo eligió.",
       "Las parejas nuevas pueden empezar con Favoritos y Hábitos diarios; Sueños y Sobre nosotros van bien en una noche tranquila.",
-      "¿Relación a distancia? Crea una mesa en línea y envía el enlace. Los dos veis las respuestas a la vez.",
+      "¿Relación a distancia? Crea una mesa en línea y envía el enlace. Los dos ven las respuestas a la vez.",
     ],
     faq: [
-      ["¿Cómo se juega a ¿Cuánto me conoces? en pareja?", "Cada carta tiene una pregunta sobre ti y cuatro respuestas. Los dos elegís en secreto la que más os representa y luego adivináis lo que ha elegido el otro. Al ver las respuestas descubrís coincidencias y sorpresas."],
+      ["¿Cómo se juega a ¿Cuánto me conoces? en pareja?", "Cada carta tiene una pregunta sobre ti y cuatro respuestas. Los dos eligen en secreto la que más los representa y luego adivinan lo que ha elegido el otro. Al ver las respuestas descubren coincidencias y sorpresas."],
       ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran al mismo tiempo."],
       ["¿Es gratis? ¿Necesito una cuenta?", "Es gratis, sin descargas y sin cuenta. Funciona en el navegador del móvil, la tableta o el ordenador."],
       ["¿Cuántas preguntas hay?", "Hay 80 cartas en cuatro packs: Favoritos, Hábitos diarios, Sueños y Sobre nosotros. Una partida usa 8 o 12 y puedes elegir un pack o mezclarlos todos."],

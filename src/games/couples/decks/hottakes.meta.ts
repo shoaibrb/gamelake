@@ -15,7 +15,7 @@ export const hottakes: DeckMeta = {
   },
   quickstart: {
     en: ["Read the hot take and pick: agree or disagree.", "Then guess what your partner picked.", "Debate the ones you split on, in good fun."],
-    es: ["Lee la opinión y elige: de acuerdo o en desacuerdo.", "Luego adivina qué eligió tu pareja.", "Debatid con humor aquellas en las que no coincidís."],
+    es: ["Lee la opinión y elige: de acuerdo o en desacuerdo.", "Luego adivina qué eligió tu pareja.", "Debatan con humor aquellas en las que no coinciden."],
     pt: ["Leia a opinião e escolha: concordo ou discordo.", "Depois adivinhe o que seu par escolheu.", "Debatam, na brincadeira, as que dividiram vocês."],
     tr: ["Fikri oku ve seç: katılıyorum ya da katılmıyorum.", "Sonra partnerinin ne seçtiğini tahmin et.", "Ayrıldığınız konuları şakayla tartışın."],
     fr: ["Lisez l'avis et choisissez : d'accord ou pas.", "Devinez ensuite le choix de l'autre.", "Débattez, avec humour, de ce qui vous divise."],
@@ -23,7 +23,7 @@ export const hottakes: DeckMeta = {
   },
   intro: {
     en: "Each round shows a playful, mildly spicy opinion. Agree or disagree, then guess how your partner answered. The fun starts when you split.",
-    es: "Cada ronda muestra una opinión juguetona y un poco picante. Decide si estás de acuerdo y adivina qué ha respondido tu pareja. Lo divertido empieza cuando no coincidís.",
+    es: "Cada ronda muestra una opinión juguetona y un poco picante. Decide si estás de acuerdo y adivina qué ha respondido tu pareja. Lo divertido empieza cuando no coinciden.",
     pt: "Cada rodada mostra uma opinião brincalhona e um pouco polêmica. Concorde ou discorde e adivinhe o que seu par respondeu. A diversão começa quando vocês discordam.",
     tr: "Her turda eğlenceli, hafif cesur bir fikir çıkar. Katıl ya da katılma, sonra partnerinin cevabını tahmin et. Eğlence ayrıldığınızda başlar.",
     fr: "Chaque manche montre un avis espiègle et un peu piquant. D'accord ou pas, puis devinez la réponse de l'autre. Le plaisir commence quand vous divergez.",

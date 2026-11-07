@@ -28,22 +28,22 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a Bandera roja o verde con tu pareja: lee un hábito, decide si es bandera verde o roja y adivina qué ha dicho tu pareja. Es una forma ligera y divertida de descubrir qué le parece tierno, raro o inaceptable a cada uno. Sin descargas ni cuenta, en el móvil o el ordenador. Jugad en un solo móvil o juntos en línea con un enlace. 80 cartas en cuatro packs: Hábitos, Móviles y mensajes, Citas y amor, y Vida juntos.",
+      "Juega gratis a Bandera roja o verde con tu pareja: lee un hábito, decide si es bandera verde o roja y adivina qué ha dicho tu pareja. Es una forma ligera y divertida de descubrir qué le parece tierno, raro o inaceptable a cada uno. Sin descargas ni cuenta, en el móvil o el ordenador. Jueguen en un solo móvil o juntos en línea con un enlace. 80 cartas en cuatro packs: Hábitos, Móviles y mensajes, Citas y amor, y Vida juntos.",
     howTo: [
-      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil os turnáis y os lo vais pasando; en línea, cada uno usa el suyo.",
+      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil se turnan y se lo van pasando; en línea, cada uno usa el suyo.",
       "Cada ronda muestra un hábito o una situación. Toca Bandera verde o Bandera roja y pulsa Confirmar. Tu respuesta queda en secreto hasta que se muestran las dos.",
       "Después adivina qué eligió tu pareja. Cada acierto te da un punto.",
-      "Después se muestran las dos respuestas. Si coincidís, momento bonito; si no, llega la parte divertida: preguntad por qué.",
-      "Al final veréis cuánta sintonía habéis tenido y una carta para comentar. Toca Seguir descubriendo para jugar otra vez.",
+      "Después se muestran las dos respuestas. Si coinciden, momento bonito; si no, llega la parte divertida: pregunten por qué.",
+      "Al final verán cuánta sintonía han tenido y una carta para comentar. Toca Seguir descubriendo para jugar otra vez.",
     ],
     tips: [
       "Es un juego, no una sentencia. Muchas cartas son discutibles a propósito: una respuesta distinta es una historia, no una señal de alarma.",
-      "Pregunta el porqué cada vez que veáis las respuestas. «¿Verde para ti? Cuéntame más» es la gracia del juego.",
-      "Empieza con Hábitos para reír y deja Vida juntos para cuando estéis relajados.",
+      "Pregunta el porqué cada vez que vean las respuestas. «¿Verde para ti? Cuéntame más» es la gracia del juego.",
+      "Empieza con Hábitos para reír y deja Vida juntos para cuando estén relajados.",
       "¿Primera cita? Móviles y mensajes y Citas y amor son buenos para romper el hielo.",
     ],
     faq: [
-      ["¿Cómo se juega a bandera roja o verde?", "Cada ronda muestra un hábito, como «Contesta a tus mensajes en menos de una hora». Los dos elegís en secreto bandera verde o roja y luego adivináis lo que ha elegido el otro. Al ver las respuestas, habláis de aquello en lo que no coincidís."],
+      ["¿Cómo se juega a bandera roja o verde?", "Cada ronda muestra un hábito, como «Contesta a tus mensajes en menos de una hora». Los dos eligen en secreto bandera verde o roja y luego adivinan lo que ha elegido el otro. Al ver las respuestas, hablan de aquello en lo que no coinciden."],
       ["¿Es un test de banderas rojas en la pareja?", "No, es una versión ligera para jugar. Las cartas son manías cotidianas en las que las parejas no siempre coinciden, no una lista de señales de alerta. Si algo de tu relación te preocupa de verdad, habla con alguien de confianza."],
       ["¿Podemos jugar online en pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran a la vez. Es gratis y sin cuenta."],
       ["¿Qué son banderas verdes en una relación?", "En el juego, cosas como recordar los pequeños detalles, preparar una sorpresa o traerte algo de picar suelen ser verdes. Lo divertido es que muchas cartas son verdes para uno y rojas para el otro."],

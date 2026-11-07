@@ -27,25 +27,25 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a Preguntas para una primera cita: un mazo de preguntas fáciles, divertidas y con sentido para conocer a alguien. Usad un solo móvil o jugad en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. Sirve para una primera cita, para dos amigos que quieren algo más y para parejas de años que quieren reconectar. 100 cartas en cuatro series: Rompehielos fáciles, Diversión e hipótesis, Lo que importa y Más cerca.",
+      "Juega gratis a Preguntas para una primera cita: un mazo de preguntas fáciles, divertidas y con sentido para conocer a alguien. Usen un solo móvil o jueguen en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. Sirve para una primera cita, para dos amigos que quieren algo más y para parejas de años que quieren reconectar. 100 cartas en cuatro series: Rompehielos fáciles, Diversión e hipótesis, Lo que importa y Más cerca.",
     howTo: [
-      "Elegid una serie (o Mezcla) y cuántas cartas queréis, 10 o 20, y pulsad Empezar. En un solo móvil os lo vais pasando; en línea, cada uno ve la misma carta en su pantalla.",
-      "Turnaos para leer la carta en voz alta. Responded los dos, mucho o poco, como queráis.",
-      "Haced una pregunta más antes de pasar. La carta es solo el principio de la conversación.",
-      "Saltaos las cartas que no os apetezcan. No hay puntos ni respuestas correctas.",
-      "Cuando se acaben las cartas, empezad otra serie o terminad con Más cerca para cerrar la noche con algo tierno.",
+      "Elijan una serie (o Mezcla) y cuántas cartas quieren, 10 o 20, y pulsen Empezar. En un solo móvil se lo van pasando; en línea, cada uno ve la misma carta en su pantalla.",
+      "Túrnense para leer la carta en voz alta. Respondan los dos, mucho o poco, como quieran.",
+      "Hagan una pregunta más antes de pasar. La carta es solo el principio de la conversación.",
+      "Sáltense las cartas que no les apetezcan. No hay puntos ni respuestas correctas.",
+      "Cuando se acaben las cartas, empiecen otra serie o terminen con Más cerca para cerrar la noche con algo tierno.",
     ],
     tips: [
-      "Empezad por Rompehielos fáciles y subid poco a poco. Dejad Lo que importa y Más cerca para cuando estéis a gusto.",
-      "Preguntad por qué. Los mejores momentos salen de la segunda pregunta.",
-      "Responded con sinceridad, pero a vuestro ritmo. Saltarse una carta siempre está bien.",
-      "¿No es una primera cita? Usadlo en un paseo, un viaje largo o una noche tranquila para descubrir cosas que nunca os habéis preguntado.",
+      "Empiecen por Rompehielos fáciles y suban poco a poco. Dejen Lo que importa y Más cerca para cuando estén a gusto.",
+      "Pregunten por qué. Los mejores momentos salen de la segunda pregunta.",
+      "Respondan con sinceridad, pero a su ritmo. Saltarse una carta siempre está bien.",
+      "¿No es una primera cita? Úsenlo en un paseo, un viaje largo o una noche tranquila para descubrir cosas que nunca se han preguntado.",
     ],
     faq: [
-      ["¿Qué preguntas son buenas para una primera cita?", "Empezad por lo fácil: trabajo, fines de semana, comida y sitios favoritos. Luego pasad a hipótesis divertidas y a alguna sobre lo que os importa. Este mazo tiene 100 cartas organizadas así."],
+      ["¿Qué preguntas son buenas para una primera cita?", "Empiecen por lo fácil: trabajo, fines de semana, comida y sitios favoritos. Luego pasen a hipótesis divertidas y a alguna sobre lo que les importa. Este mazo tiene 100 cartas organizadas así."],
       ["¿Podemos usarlas si ya nos conocemos?", "Sí. Funcionan muy bien para amigos que quieren algo más y para parejas de largo recorrido que quieren reconectar. Hasta quien mejor conoces tiene respuestas que nunca le has oído."],
-      ["¿Cómo se juega en línea?", "Elige En línea, crea una mesa y envía el enlace a la otra persona. Cada uno juega en su móvil y los dos veis las mismas cartas a la vez. También podéis compartir un solo móvil."],
-      ["¿Hay que responder todas las preguntas?", "No. Saltaos lo que no os apetezca. Las cartas sobre hijos y familia son opcionales y abiertas, sin dar nada por hecho."],
+      ["¿Cómo se juega en línea?", "Elige En línea, crea una mesa y envía el enlace a la otra persona. Cada uno juega en su móvil y los dos ven las mismas cartas a la vez. También pueden compartir un solo móvil."],
+      ["¿Hay que responder todas las preguntas?", "No. Sáltense lo que no les apetezca. Las cartas sobre hijos y familia son opcionales y abiertas, sin dar nada por hecho."],
     ],
   },
   pt: {

@@ -23,7 +23,7 @@ const article: TranslatedArticle = {
         {
           type: "diagram",
           diagram: { kind: "thisorthat", a: { pic: "tea", text: "Té" }, b: { pic: "coffee", text: "Café" }, chips: [["Tú"], ["Tu pareja"]], ring: ["a"], note: "Los dos eligieron Té: ¡en sintonía!" },
-          alt: "Dos tarjetas de respuesta, Té y Café. Té está marcada, con una etiqueta para ti y otra para tu pareja, porque los dos elegisteis Té.",
+          alt: "Dos tarjetas de respuesta, Té y Café. Té está marcada, con una etiqueta para ti y otra para tu pareja, porque los dos eligieron Té.",
           caption: "Los dos eligieron Té, así que los dos acertaron. Elegir distinto también está bien: de ahí salen las mejores conversaciones.",
         },
         {
@@ -97,7 +97,7 @@ const article: TranslatedArticle = {
     {
       heading: "Preguntas de Esto o Aquello sobre viajes",
       blocks: [
-        { type: "p", text: "¿A dónde irías y cómo? Una buena forma de descubrir si podríais planear un viaje juntos." },
+        { type: "p", text: "¿A dónde irías y cómo? Una buena forma de descubrir si podrían planear un viaje juntos." },
         {
           type: "ul",
           items: [
@@ -196,7 +196,7 @@ const article: TranslatedArticle = {
             "Abre [Esto o Aquello](/es/juegos/esto-o-aquello/) y elige un pack, o **Mezcla** para tener un poco de todo.",
             "Juega en un solo móvil (pasándolo en cada turno) o elige **En línea** y mándale el enlace a tu pareja.",
             "Elige tu tarjeta y luego adivina la suya. Cuentan tanto las coincidencias como las sorpresas.",
-            "Al final Hops te dice lo en sintonía que estuvisteis y te sugiere algo de lo que merece la pena hablar.",
+            "Al final Hops te dice lo en sintonía que estuvieron y te sugiere algo de lo que merece la pena hablar.",
           ],
         },
         {
@@ -211,7 +211,7 @@ const article: TranslatedArticle = {
     ["¿Qué preguntas de Esto o Aquello son divertidas para parejas?", "Elige del pack de noche de cita de arriba: cenar fuera o cocinar juntos, mirar las estrellas o las luces de la ciudad, un picnic o una cena a la luz de las velas. Después de cada respuesta, pregúntale a tu pareja por qué."],
     ["¿Se puede jugar a Esto o Aquello en línea?", "Sí. En GameLake puedes jugar gratis a Esto o Aquello en un solo móvil, con un set diario de cinco preguntas, o en línea con un enlace para jugar desde sitios distintos. Nadie necesita cuenta."],
     ["¿Cuántas preguntas de Esto o Aquello hay en GameLake?", "100 preguntas en cinco packs (del día a día, noche de cita, viajes, comida y sueños), con un set distinto cada día en Los 5 de hoy. Con el tiempo se irán añadiendo más packs."],
-    ["¿Hay puntuación en Esto o Aquello?", "En el juego clásico no. En la versión de GameLake eliges y luego adivinas lo que eligió tu pareja, y cada acierto es un punto. Una puntuación baja no es mala: solo significa que aún tenéis más por descubrir el uno del otro."],
+    ["¿Hay puntuación en Esto o Aquello?", "En el juego clásico no. En la versión de GameLake eliges y luego adivinas lo que eligió tu pareja, y cada acierto es un punto. Una puntuación baja no es mala: solo significa que aún tienen más por descubrir el uno del otro."],
     ["¿Qué preguntas de Esto o Aquello hay para adultos?", "Todo lo de los packs de noche de cita, viajes y sueños funciona muy bien con adultos, sobre todo las preguntas de sueños, como jubilarse pronto o trabajar siempre en lo que te apasiona."],
   ],
   related: ["this-or-that-questions-for-couples", "how-well-do-you-know-your-partner", "card-games-for-couples"],

@@ -27,22 +27,22 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis online a Yo nunca nunca para parejas: cada carta es una frase de «Yo nunca», los dos respondéis en secreto Yo sí o Nunca y luego adivináis lo que ha dicho el otro. Es una forma ligera y divertida de compartir historias que quizá no conocíais. Se juega en un solo móvil o juntos en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. 80 cartas en cuatro packs: Momentos tontos, Amor y citas, Viajes y comida y Cuando éramos jóvenes.",
+      "Juega gratis online a Yo nunca nunca para parejas: cada carta es una frase de «Yo nunca», los dos responden en secreto Yo sí o Nunca y luego adivinan lo que ha dicho el otro. Es una forma ligera y divertida de compartir historias que quizá no conocían. Se juega en un solo móvil o juntos en línea con un enlace, sin descargas ni cuenta, en el móvil o el ordenador. 80 cartas en cuatro packs: Momentos tontos, Amor y citas, Viajes y comida y Cuando éramos jóvenes.",
     howTo: [
-      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil os turnáis y os lo vais pasando; en línea, cada uno usa el suyo.",
+      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil se turnan y se lo van pasando; en línea, cada uno usa el suyo.",
       "Lee la carta, elige tu respuesta (Yo sí o Nunca) y pulsa Confirmar. Queda en secreto hasta que se muestran las dos.",
       "Luego adivina qué ha respondido tu pareja. Cada acierto suma un punto.",
       "Después se muestran las dos respuestas. Cada sorpresa es una invitación: pide que te cuente la historia.",
-      "Al final ves cuánto os conocéis. Pulsa Seguir descubriendo para unas cartas nuevas.",
+      "Al final ves cuánto se conocen. Pulsa Seguir descubriendo para unas cartas nuevas.",
     ],
     tips: [
       "Pide la historia. El juego es solo la puerta; lo mejor llega cuando se ven las respuestas.",
       "Aquí nadie juzga. Nunca es una respuesta tan buena como Yo sí, y las dos dan juego.",
-      "Empieza con Momentos tontos para entrar en calor y pasa a Amor y citas cuando estéis a gusto.",
-      "¿A distancia? Crea una mesa en línea y envía el enlace: veréis las respuestas a la vez.",
+      "Empieza con Momentos tontos para entrar en calor y pasa a Amor y citas cuando estén a gusto.",
+      "¿A distancia? Crea una mesa en línea y envía el enlace: verán las respuestas a la vez.",
     ],
     faq: [
-      ["¿Cómo se juega a Yo nunca nunca en pareja?", "Cada ronda muestra una frase de «Yo nunca». Los dos respondéis en secreto Yo sí o Nunca y luego adivináis lo que ha dicho el otro. Al ver las respuestas descubrís coincidencias y sorpresas, y podéis contaros la historia."],
+      ["¿Cómo se juega a Yo nunca nunca en pareja?", "Cada ronda muestra una frase de «Yo nunca». Los dos responden en secreto Yo sí o Nunca y luego adivinan lo que ha dicho el otro. Al ver las respuestas descubren coincidencias y sorpresas, y pueden contarse la historia."],
       ["¿Es un juego de beber?", "No. Aquí no se bebe: se ganan puntos por acertar y las cartas son amables, dulces y divertidas."],
       ["¿Podemos jugar online si estamos lejos?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las respuestas se muestran a la vez."],
       ["¿Cuántas cartas hay?", "Hay 80 cartas en cuatro packs: Momentos tontos, Amor y citas, Viajes y comida y Cuando éramos jóvenes. Una partida usa 10 o 16, y es gratis, sin cuenta ni descarga."],

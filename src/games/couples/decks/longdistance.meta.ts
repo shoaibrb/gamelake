@@ -21,7 +21,7 @@ export const longdistance: DeckMeta = {
   },
   blurb: {
     en: "100 cards for couples who are apart: share your day, say what you feel, plan your future and play on the call.",
-    es: "100 cartas para parejas que están lejos: compartid vuestro día, hablad de lo que sentís, planead el futuro y jugad en la llamada.",
+    es: "100 cartas para parejas que están lejos: compartan su día, hablen de lo que sienten, planeen el futuro y jueguen en la llamada.",
     pt: "100 cartas para casais que estão longe: dividam o dia, falem do que sentem, planejem o futuro e brinquem.",
     tr: "Uzaktaki çiftler için 100 kart: gününüzü paylaşın, hislerinizi anlatın, geleceği planlayın ve oynayın.",
     fr: "100 cartes pour les couples séparés : partagez votre journée, vos émotions et vos projets, et jouez en appel.",
@@ -29,7 +29,7 @@ export const longdistance: DeckMeta = {
   },
   quickstart: {
     en: ["Open the same table on both phones and start a call.", "Read each card out loud, then both of you answer.", "Do the little call activities, then talk about what you learned."],
-    es: ["Abrid la misma mesa en los dos móviles y empezad una llamada.", "Leed cada carta en voz alta y responded los dos.", "Haced las miniactividades y comentad lo que habéis descubierto."],
+    es: ["Abran la misma mesa en los dos móviles y empiecen una llamada.", "Lean cada carta en voz alta y respondan los dos.", "Hagan las miniactividades y comenten lo que han descubierto."],
     pt: ["Abram a mesma mesa nos dois celulares e iniciem uma chamada.", "Leiam cada carta em voz alta e respondam os dois.", "Façam as mini atividades da chamada e conversem sobre o que descobriram."],
     tr: ["İki telefonda aynı masayı açın ve görüşmeyi başlatın.", "Her kartı yüksek sesle okuyun, ikiniz de cevap verin.", "Küçük görüşme etkinliklerini yapın, sonra öğrendiklerinizi konuşun."],
     fr: ["Ouvrez la même table sur vos deux téléphones et lancez un appel.", "Lisez chaque carte à voix haute, puis répondez tous les deux.", "Faites les mini-activités en appel, puis parlez de ce que vous avez appris."],
@@ -37,7 +37,7 @@ export const longdistance: DeckMeta = {
   },
   intro: {
     en: "Play together online from different places: send your partner the link, start a video or voice call and read the cards aloud. Some are questions, some are tiny things to do on the call.",
-    es: "Jugad juntos en línea desde lugares distintos: mándale el enlace a tu pareja, empezad una llamada o videollamada y leed las cartas en voz alta. Algunas son preguntas; otras, miniactividades para hacer durante la llamada.",
+    es: "Jueguen juntos en línea desde lugares distintos: mándale el enlace a tu pareja, empiecen una llamada o videollamada y lean las cartas en voz alta. Algunas son preguntas; otras, miniactividades para hacer durante la llamada.",
     pt: "Joguem juntos online de lugares diferentes: mande o link para o seu par, iniciem uma chamada e leiam as cartas em voz alta. Algumas são perguntas, outras são mini atividades para fazer na chamada.",
     tr: "Farklı yerlerden birlikte çevrimiçi oynayın: partnerinize bağlantıyı gönderin, görüşmeyi başlatın ve kartları yüksek sesle okuyun. Bazıları soru, bazıları görüşmede yapılacak küçük etkinlikler.",
     fr: "Jouez ensemble en ligne depuis des endroits différents : envoyez le lien à votre partenaire, lancez un appel et lisez les cartes à voix haute. Certaines sont des questions, d'autres de petites activités à faire en appel.",
@@ -45,7 +45,7 @@ export const longdistance: DeckMeta = {
   },
   hint: {
     en: "Read it out loud on your call, then both answer.",
-    es: "Léela en voz alta en la llamada y responded los dos.",
+    es: "Léela en voz alta en la llamada y respondan los dos.",
     pt: "Leia em voz alta na chamada e respondam os dois.",
     tr: "Görüşmede yüksek sesle oku, sonra ikiniz de cevap verin.",
     fr: "Lisez-la à voix haute pendant l'appel, puis répondez tous les deux.",

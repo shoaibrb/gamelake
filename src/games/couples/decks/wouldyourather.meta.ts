@@ -7,7 +7,7 @@ export const wouldyourather: DeckMeta = {
   slug: { en: "would-you-rather-for-couples", es: "que-prefieres-para-parejas", pt: "voce-prefere-para-casais", tr: "hangisini-secerdin-ciftler-icin", fr: "tu-preferes-pour-couples", de: "wuerdest-du-eher-fuer-paare" },
   blurb: {
     en: "Pick the option you like more, guess your partner's pick and laugh at the differences. 80 sweet and silly dilemmas.",
-    es: "Elige la opción que más te guste, adivina la de tu pareja y reíos de las diferencias. 80 dilemas tiernos y divertidos.",
+    es: "Elige la opción que más te guste, adivina la de tu pareja y ríanse de las diferencias. 80 dilemas tiernos y divertidos.",
     pt: "Escolha a opção de que mais gosta, adivinhe a do seu par e riam das diferenças. 80 dilemas fofos e divertidos.",
     tr: "Daha çok sevdiğin seçeneği seç, partnerinin seçimini tahmin et ve farklılıklarınıza gülün. 80 tatlı ve komik ikilem.",
     fr: "Choisis l'option que tu préfères, devine celle de l'autre et riez des différences. 80 dilemmes doux et drôles.",
@@ -15,7 +15,7 @@ export const wouldyourather: DeckMeta = {
   },
   quickstart: {
     en: ["Read the question and pick the option you like more.", "Then guess which one your partner picked.", "Talk about the picks that surprised you."],
-    es: ["Lee la pregunta y elige la opción que más te guste.", "Luego adivina cuál ha elegido tu pareja.", "Hablad de las elecciones que os han sorprendido."],
+    es: ["Lee la pregunta y elige la opción que más te guste.", "Luego adivina cuál ha elegido tu pareja.", "Hablen de las elecciones que los han sorprendido."],
     pt: ["Leia a pergunta e escolha a opção de que mais gosta.", "Depois adivinhe qual o seu par escolheu.", "Conversem sobre as escolhas que surpreenderam."],
     tr: ["Soruyu oku ve daha çok sevdiğin seçeneği seç.", "Sonra partnerinin hangisini seçtiğini tahmin et.", "Sizi şaşırtan seçimleri konuşun."],
     fr: ["Lis la question et choisis l'option que tu préfères.", "Devine ensuite laquelle l'autre a choisie.", "Parlez des choix qui vous ont surpris."],

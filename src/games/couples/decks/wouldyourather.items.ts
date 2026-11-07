@@ -311,7 +311,7 @@ export const ITEMS: Item[] = [
   } },
   { p: "wy_love", t: {
     en: ["Would you rather…", "Relive your first date", "Plan a brand-new dream date"],
-    es: ["¿Qué prefieres…?", "Revivir vuestra primera cita", "Planear una cita soñada nueva"],
+    es: ["¿Qué prefieres…?", "Revivir nuestra primera cita", "Planear una cita soñada nueva"],
     pt: ["Você prefere…", "Reviver o primeiro encontro", "Planejar um encontro dos sonhos novo"],
     tr: ["Hangisini seçerdin…", "İlk randevunuzu yeniden yaşamak", "Yepyeni bir hayal randevusu planlamak"],
     fr: ["Tu préfères…", "Revivre notre premier rendez-vous", "Imaginer un tout nouveau rendez-vous de rêve"],
@@ -473,7 +473,7 @@ export const ITEMS: Item[] = [
   } },
   { p: "wy_life", t: {
     en: ["Would you rather…", "Host friends at your place", "Have the home all to yourselves"],
-    es: ["¿Qué prefieres…?", "Recibir amigos en casa", "Tener la casa solo para vosotros"],
+    es: ["¿Qué prefieres…?", "Recibir amigos en casa", "Tener la casa solo para nosotros"],
     pt: ["Você prefere…", "Receber amigos em casa", "Ter a casa só para nós"],
     tr: ["Hangisini seçerdin…", "Evde arkadaşları ağırlamak", "Evin sadece ikinize kalması"],
     fr: ["Tu préfères…", "Recevoir des amis chez nous", "Garder la maison pour nous deux"],

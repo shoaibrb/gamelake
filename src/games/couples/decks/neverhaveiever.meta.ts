@@ -21,7 +21,7 @@ export const neverhaveiever: DeckMeta = {
   },
   blurb: {
     en: "Have you or haven't you? Answer in secret, guess your partner's answer and swap the stories behind it.",
-    es: "¿Lo has hecho o no? Responde en secreto, adivina qué ha dicho tu pareja y contaos las historias.",
+    es: "¿Lo has hecho o no? Responde en secreto, adivina qué ha dicho tu pareja y cuéntense las historias.",
     pt: "Já fez ou nunca fez? Responda em segredo, adivinhe o que seu par respondeu e troquem histórias.",
     tr: "Yaptın mı, yapmadın mı? Gizlice cevapla, partnerinin cevabını tahmin et ve ardındaki hikâyeleri paylaşın.",
     fr: "Fait ou jamais fait ? Répondez en secret, devinez l'autre et racontez-vous les histoires.",
@@ -29,7 +29,7 @@ export const neverhaveiever: DeckMeta = {
   },
   quickstart: {
     en: ["Read the card and answer: I have, or Never.", "Then guess what your partner answered.", "Swap the stories behind the surprises."],
-    es: ["Lee la carta y responde: Yo sí o Nunca.", "Luego adivina qué ha respondido tu pareja.", "Contaos las historias de las sorpresas."],
+    es: ["Lee la carta y responde: Yo sí o Nunca.", "Luego adivina qué ha respondido tu pareja.", "Cuéntense las historias de las sorpresas."],
     pt: ["Leia a carta e responda: Já fiz, ou Nunca.", "Depois adivinhe o que seu par respondeu.", "Troquem as histórias por trás das surpresas."],
     tr: ["Kartı oku ve cevapla: Yaptım ya da Hiç yapmadım.", "Sonra partnerinin cevabını tahmin et.", "Sürprizlerin ardındaki hikâyeleri paylaşın."],
     fr: ["Lisez la carte et répondez : Je l'ai fait, ou Jamais.", "Devinez ensuite la réponse de l'autre.", "Racontez-vous les histoires derrière les surprises."],

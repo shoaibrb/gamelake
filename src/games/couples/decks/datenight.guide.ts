@@ -27,24 +27,24 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a Preguntas para una cita con tu pareja: lee una carta en voz alta, respondedla juntos y dejad que la conversación fluya. Funciona en un solo móvil en la mesa de la cocina, o en línea con un enlace cuando estáis lejos. No hace falta descargar nada ni crear una cuenta, y va en el móvil y en el ordenador. Algunas cartas son miniactividades de dos minutos, como haceros un cumplido sincero. 100 cartas en cuatro packs: Divertidas, Noche en casa, De salida y Cositas dulces.",
+      "Juega gratis a Preguntas para una cita con tu pareja: lee una carta en voz alta, respóndanla juntos y dejen que la conversación fluya. Funciona en un solo móvil en la mesa de la cocina, o en línea con un enlace cuando están lejos. No hace falta descargar nada ni crear una cuenta, y va en el móvil y en el ordenador. Algunas cartas son miniactividades de dos minutos, como hacerse un cumplido sincero. 100 cartas en cuatro packs: Divertidas, Noche en casa, De salida y Cositas dulces.",
     howTo: [
-      "Elegid un pack (o Mezcla) y cuántas cartas queréis, 10 o 20, y pulsad Empezar. En un solo móvil os lo vais pasando; en línea, cada uno usa el suyo.",
-      "Uno de los dos lee la carta en voz alta. Respondéis los dos con vuestras propias palabras; no hay respuestas correctas.",
-      "Algunas cartas son miniactividades, como planear un fin de semana en 60 segundos. Poned un temporizador en el móvil y a por ello.",
-      "Tocad Siguiente carta cuando hayáis terminado de hablar. No hay puntos ni ganadores, solo conversación.",
-      "Al final, elegid vuestra carta favorita y convertidla en el plan de vuestra próxima cita.",
+      "Elijan un pack (o Mezcla) y cuántas cartas quieren, 10 o 20, y pulsen Empezar. En un solo móvil se lo van pasando; en línea, cada uno usa el suyo.",
+      "Uno de los dos lee la carta en voz alta. Responden los dos con sus propias palabras; no hay respuestas correctas.",
+      "Algunas cartas son miniactividades, como planear un fin de semana en 60 segundos. Pongan un temporizador en el móvil y a por ello.",
+      "Toquen Siguiente carta cuando hayan terminado de hablar. No hay puntos ni ganadores, solo conversación.",
+      "Al final, elijan su carta favorita y conviértanla en el plan de su próxima cita.",
     ],
     tips: [
       "Haz una pregunta más antes de pasar: ¿por qué?, ¿cuándo?, ¿cómo te sentiste?",
-      "Empezad por Divertidas si la relación es nueva o hay nervios, y guardad Cositas dulces para el final de la noche.",
-      "Poned los móviles en No molestar, encended una vela y convertidlo en una cita de verdad.",
+      "Empiecen por Divertidas si la relación es nueva o hay nervios, y guarden Cositas dulces para el final de la noche.",
+      "Pongan los móviles en No molestar, enciendan una vela y conviértanlo en una cita de verdad.",
       "Salta cualquier carta que no te apetezca responder. Otra carta está a un toque de distancia.",
     ],
     faq: [
       ["¿Qué preguntas se pueden hacer en una cita?", "Las mejores invitan a contar una historia y no a decir sí o no: recuerdos favoritos, pequeñas alegrías, viajes soñados, cómo te gusta pasar un domingo tranquilo. Este mazo tiene 100, de las más tontas a las más románticas."],
       ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno usa su móvil, así que sirve para parejas a distancia y para citas por videollamada."],
-      ["¿Sirve para una primera cita o para una relación larga?", "Para las dos cosas. Nada da por hecho cuánto tiempo lleváis juntos: para una relación nueva, elegid los packs más ligeros; para una larga, Cositas dulces."],
+      ["¿Sirve para una primera cita o para una relación larga?", "Para las dos cosas. Nada da por hecho cuánto tiempo llevan juntos: para una relación nueva, elijan los packs más ligeros; para una larga, Cositas dulces."],
       ["¿Cuántas preguntas hay?", "Hay 100 cartas en cuatro packs de 25: Divertidas, Noche en casa, De salida y Cositas dulces. Cada partida usa 10 o 20, en un orden distinto cada vez."],
     ],
   },

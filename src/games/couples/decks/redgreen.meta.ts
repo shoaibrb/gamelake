@@ -7,7 +7,7 @@ export const redgreen: DeckMeta = {
   slug: { en: "red-flag-green-flag", es: "bandera-roja-o-verde", pt: "bandeira-vermelha-ou-verde", tr: "kirmizi-mi-yesil-mi-bayrak", fr: "drapeau-rouge-ou-vert", de: "rote-oder-gruene-flagge" },
   blurb: {
     en: "Is it a red flag or a green flag? Decide, guess your partner's call and talk about why.",
-    es: "¿Bandera roja o verde? Decide, adivina qué ha dicho tu pareja y hablad de por qué.",
+    es: "¿Bandera roja o verde? Decide, adivina qué ha dicho tu pareja y hablen de por qué.",
     pt: "Bandeira vermelha ou verde? Decida, adivinhe a escolha do seu par e conversem sobre o porquê.",
     tr: "Kırmızı bayrak mı, yeşil bayrak mı? Karar ver, partnerinin kararını tahmin et ve nedenini konuşun.",
     fr: "Drapeau rouge ou vert ? Décidez, devinez le choix de l'autre et parlez-en.",
@@ -15,7 +15,7 @@ export const redgreen: DeckMeta = {
   },
   quickstart: {
     en: ["Read the habit and call it: green flag or red flag.", "Then guess how your partner called it.", "Talk about the ones you saw differently."],
-    es: ["Lee el hábito y decide: bandera verde o roja.", "Luego adivina qué ha dicho tu pareja.", "Comentad en qué no habéis coincidido."],
+    es: ["Lee el hábito y decide: bandera verde o roja.", "Luego adivina qué ha dicho tu pareja.", "Comenten en qué no han coincidido."],
     pt: ["Leia o hábito e decida: bandeira verde ou vermelha.", "Depois adivinhe o que seu par escolheu.", "Conversem sobre o que viram diferente."],
     tr: ["Alışkanlığı oku ve karar ver: yeşil bayrak mı, kırmızı bayrak mı?", "Sonra partnerinin ne dediğini tahmin et.", "Farklı gördüklerinizi konuşun."],
     fr: ["Lisez l'habitude et tranchez : drapeau vert ou rouge.", "Devinez ensuite le choix de l'autre.", "Parlez de ce que vous voyez différemment."],

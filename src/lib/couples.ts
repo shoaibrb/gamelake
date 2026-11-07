@@ -36,7 +36,7 @@ export const couplesGroups: Group[] = [
 const tag: Record<string, Tag> = {
   connect4: [
     "Ten minutes, one clear goal, and plenty of chances for friendly trash talk.",
-    "Diez minutos, un objetivo claro y mucho margen para picaros con cariño.",
+    "Diez minutos, un objetivo claro y mucho margen para picarse con cariño.",
     "Dez minutos, um objetivo claro e muita chance de provocação carinhosa.",
     "On dakika, net bir hedef ve bol bol tatlı sataşma fırsatı.",
     "Dix minutes, un but clair et de quoi se taquiner gentiment.",
@@ -44,7 +44,7 @@ const tag: Record<string, Tag> = {
   ],
   tictactoe: [
     "The smallest game on the list: perfect for a quick round while you chat.",
-    "El juego más pequeño de la lista: ideal para una partida rápida mientras charláis.",
+    "El juego más pequeño de la lista: ideal para una partida rápida mientras charlan.",
     "O menor jogo da lista: perfeito para uma rodada rápida enquanto conversam.",
     "Listenin en küçük oyunu: sohbet ederken hızlı bir tur için ideal.",
     "Le plus petit jeu de la liste : parfait pour une partie rapide en discutant.",
@@ -52,7 +52,7 @@ const tag: Record<string, Tag> = {
   ],
   dotsandboxes: [
     "Take turns drawing lines and steal each other's boxes. Simple to learn, sneaky to win.",
-    "Os turnáis para trazar líneas y os robáis las cajas. Fácil de aprender, difícil de ganar.",
+    "Se turnan para trazar líneas y se roban las cajas. Fácil de aprender, difícil de ganar.",
     "Revezem para traçar linhas e roubar as caixas um do outro. Fácil de aprender, difícil de vencer.",
     "Sırayla çizgi çekin, birbirinizin kutularını kapın. Öğrenmesi kolay, kazanması kurnazlık ister.",
     "Tracez des traits à tour de rôle et volez-vous les carrés. Simple à apprendre, plus rusé qu'il n'y paraît.",
@@ -60,7 +60,7 @@ const tag: Record<string, Tag> = {
   ],
   hangman: [
     "One of you sets the word, the other guesses. Pick a word only the two of you would know.",
-    "Uno elige la palabra y el otro la adivina. Elegid una que solo conozcáis vosotros dos.",
+    "Uno elige la palabra y el otro la adivina. Elijan una que solo conozcan ustedes dos.",
     "Um escolhe a palavra e o outro adivinha. Escolha uma que só vocês dois conheçam.",
     "Biriniz kelimeyi seçer, diğeriniz tahmin eder. Sadece ikinizin bileceği bir kelime seçin.",
     "L'un choisit le mot, l'autre devine. Choisissez un mot que vous seuls connaissez.",
@@ -68,7 +68,7 @@ const tag: Record<string, Tag> = {
   ],
   memory: [
     "Flip cards and find the pairs. A gentle one for finding out who remembers more.",
-    "Dad la vuelta a las cartas y encontrad las parejas. Ligero y divertido para ver quién tiene mejor memoria.",
+    "Den la vuelta a las cartas y encuentren las parejas. Ligero y divertido para ver quién tiene mejor memoria.",
     "Vire as cartas e encontre os pares. Leve e divertido para ver quem lembra mais.",
     "Kartları çevirip eşleri bulun. Kimin daha çok hatırladığını görmek için rahat bir oyun.",
     "Retournez les cartes et trouvez les paires. Tout en douceur pour voir qui a la meilleure mémoire.",
@@ -76,7 +76,7 @@ const tag: Record<string, Tag> = {
   ],
   battleship: [
     "Hide your fleet and hunt for theirs. Every guess is a small gamble you can tease each other about.",
-    "Esconded vuestras flotas y buscad la del otro. Cada disparo es una pequeña apuesta con la que picaros.",
+    "Escondan sus flotas y busquen la del otro. Cada disparo es una pequeña apuesta con la que picarse.",
     "Esconda sua frota e cace a do outro. Cada palpite é uma chance de provocar seu par.",
     "Filonuzu saklayın, karşı tarafınkini avlayın. Her atış, birbirinize takılmak için küçük bir risk.",
     "Cachez votre flotte et traquez celle de l'autre. Chaque tir est un petit pari, de quoi se chambrer.",
@@ -100,7 +100,7 @@ const tag: Record<string, Tag> = {
   ],
   thisorthat: [
     "Pick your favourite, guess your partner's, and find out how well you know each other.",
-    "Elige tu favorito, adivina el de tu pareja y descubrid cuánto os conocéis.",
+    "Elige tu favorito, adivina el de tu pareja y descubran cuánto se conocen.",
     "Escolha seu favorito, adivinhe o do seu par e descubra o quanto vocês se conhecem.",
     "Favorini seç, partnerinin seçimini tahmin et ve birbirinizi ne kadar tanıdığınızı keşfedin.",
     "Choisissez votre préféré, devinez celui de l'autre et découvrez à quel point vous vous connaissez.",
@@ -116,7 +116,7 @@ const tag: Record<string, Tag> = {
   ],
   chess: [
     "The classic for two. Pick a relaxed time control and keep it friendly.",
-    "El clásico para dos. Elegid un ritmo tranquilo y que sea una partida amistosa.",
+    "El clásico para dos. Elijan un ritmo tranquilo y que sea una partida amistosa.",
     "O clássico para dois. Escolha um tempo tranquilo e mantenham o clima leve.",
     "İki kişilik klasik. Rahat bir süre seçin ve keyfini çıkarın.",
     "Le classique à deux. Choisissez une cadence détendue et gardez l'esprit léger.",
@@ -132,7 +132,7 @@ const tag: Record<string, Tag> = {
   ],
   minigolf: [
     "Nine holes, one putt at a time. Race each other and see who finishes more holes.",
-    "Nueve hoyos, golpe a golpe. Competid y ved quién termina más hoyos.",
+    "Nueve hoyos, golpe a golpe. Compitan y vean quién termina más hoyos.",
     "Nove buracos, uma tacada de cada vez. Disputem e vejam quem termina mais buracos.",
     "Dokuz delik, her seferinde bir vuruş. Yarışın ve kimin daha çok deliği tamamlayacağını görün.",
     "Neuf trous, un coup à la fois. Faites la course et voyez qui finit le plus de trous.",
@@ -148,7 +148,7 @@ const tag: Record<string, Tag> = {
   ],
   airhockey: [
     "Fast and noisy in the best way. Perfect when you want something more lively.",
-    "Rápido y ruidoso, en el buen sentido. Perfecto cuando os apetece algo más animado.",
+    "Rápido y ruidoso, en el buen sentido. Perfecto cuando les apetece algo más animado.",
     "Rápido e barulhento, no melhor sentido. Perfeito para quando vocês querem algo mais animado.",
     "Hızlı ve en güzel anlamda gürültülü. Daha hareketli bir şey istediğinizde ideal.",
     "Rapide et bruyant, dans le bon sens. Parfait quand on veut quelque chose de plus vif.",
@@ -213,18 +213,18 @@ export const couplesWords: Record<Locale, CouplesWords> = {
   },
   es: {
     h1: "Juegos online gratis para parejas",
-    title: "Juegos para parejas online gratis, jugad juntos",
+    title: "Juegos para parejas online gratis, jueguen juntos",
     description:
       "Juegos online gratis para parejas: ¿Qué prefieres?, ¿Cuánto me conoces?, las 36 preguntas y clásicos para dos, también a distancia. Sin registro.",
     intro:
-      "Los mejores juegos online para parejas son los de dos jugadores que se empiezan en segundos: **4 en raya, Timbiriche, Mancala, Minigolf y Ping Pong** funcionan muy bien. En GameLake son gratis, se juegan en el navegador desde cualquier móvil u ordenador y tienen mesas online, así que podéis jugar en el mismo sofá o desde países distintos.",
+      "Los mejores juegos online para parejas son los de dos jugadores que se empiezan en segundos: **4 en raya, Timbiriche, Mancala, Minigolf y Ping Pong** funcionan muy bien. En GameLake son gratis, se juegan en el navegador desde cualquier móvil u ordenador y tienen mesas online, así que pueden jugar en el mismo sofá o desde países distintos.",
     breadcrumb: "Ruta de navegación",
     nav: "Juegos para parejas",
     groups: {
-      talk: { title: "Juegos de preguntas para parejas", text: "¿Qué prefieres?, ¿cuánto me conoces?, 36 preguntas y más. Leed, responded, adivinad al otro y hablad." },
-      quick: { title: "Juegos rápidos para dos", text: "De cinco a diez minutos y fáciles de aprender. Ideales para un descanso o para jugar mientras charláis." },
-      evening: { title: "Juegos para una noche larga", text: "Para pensar un poco más. Poneos cómodos y jugad unas cuantas partidas." },
-      active: { title: "Animados y competitivos", text: "Juegos en tiempo real y de habilidad para cuando os apetece algo de marcha." },
+      talk: { title: "Juegos de preguntas para parejas", text: "¿Qué prefieres?, ¿cuánto me conoces?, 36 preguntas y más. Lean, respondan, adivinen al otro y hablen." },
+      quick: { title: "Juegos rápidos para dos", text: "De cinco a diez minutos y fáciles de aprender. Ideales para un descanso o para jugar mientras charlan." },
+      evening: { title: "Juegos para una noche larga", text: "Para pensar un poco más. Pónganse cómodos y jueguen unas cuantas partidas." },
+      active: { title: "Animados y competitivos", text: "Juegos en tiempo real y de habilidad para cuando les apetece algo de marcha." },
     },
     online: "En línea",
     howTitle: "Cómo jugar juntos online",
@@ -239,11 +239,11 @@ export const couplesWords: Record<Locale, CouplesWords> = {
     moreH2: "Explora por categoría",
     moreLead: "Cada juego también tiene su página de categoría.",
     faq: [
-      ["¿Cuáles son los mejores juegos online para parejas?", "Los juegos sencillos para dos funcionan mejor: 4 en raya, Timbiriche, Mancala, Minigolf, Ping Pong y Backgammon. Se aprenden en un minuto, así que dedicáis el tiempo a jugar y no a leer reglas."],
-      ["¿Podemos jugar a distancia?", "Sí. Elige En línea en cualquier juego, crea una mesa y envía a tu pareja el enlace o el código de 6 caracteres. Podéis jugar desde ciudades o países distintos, en el móvil o en el ordenador."],
-      ["¿Necesitamos los dos una cuenta?", "No. Los dos podéis jugar como invitados. La cuenta solo guarda tus puntuaciones y tu progreso entre dispositivos."],
+      ["¿Cuáles son los mejores juegos online para parejas?", "Los juegos sencillos para dos funcionan mejor: 4 en raya, Timbiriche, Mancala, Minigolf, Ping Pong y Backgammon. Se aprenden en un minuto, así que dedican el tiempo a jugar y no a leer reglas."],
+      ["¿Podemos jugar a distancia?", "Sí. Elige En línea en cualquier juego, crea una mesa y envía a tu pareja el enlace o el código de 6 caracteres. Pueden jugar desde ciudades o países distintos, en el móvil o en el ordenador."],
+      ["¿Necesitamos los dos una cuenta?", "No. Los dos pueden jugar como invitados. La cuenta solo guarda tus puntuaciones y tu progreso entre dispositivos."],
       ["¿Son gratis estos juegos?", "Sí. Todos los juegos de GameLake son gratis, sin descargas ni registro."],
-      ["¿Qué juego va mejor para una primera cita en casa?", "Empezad con algo ligero, como 4 en raya o Timbiriche, y pasad al Minigolf o al Ping Pong cuando ya estéis en ambiente. Las partidas cortas permiten cambiar cuando queráis."],
+      ["¿Qué juego va mejor para una primera cita en casa?", "Empiecen con algo ligero, como 4 en raya o Timbiriche, y pasen al Minigolf o al Ping Pong cuando ya estén en ambiente. Las partidas cortas permiten cambiar cuando quieran."],
     ],
   },
   pt: {

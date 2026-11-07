@@ -27,22 +27,22 @@ export const GUIDE: Record<Locale, DeckGuide> = {
   },
   es: {
     intro:
-      "Juega gratis a ¿Qué prefieres? para parejas: elige la opción que más te guste y adivina cuál ha elegido tu pareja. Es una forma ligera y divertida de descubrir cómo pensáis los dos. Jugad en un solo móvil o juntos en línea con un enlace. Es gratis, no necesita descargas ni cuenta y funciona en el móvil y en el ordenador. 80 dilemas en cuatro packs: Tonto y divertido, Amor y citas, Vida juntos y Atrevido y salvaje.",
+      "Juega gratis a ¿Qué prefieres? para parejas: elige la opción que más te guste y adivina cuál ha elegido tu pareja. Es una forma ligera y divertida de descubrir cómo piensan los dos. Jueguen en un solo móvil o juntos en línea con un enlace. Es gratis, no necesita descargas ni cuenta y funciona en el móvil y en el ordenador. 80 dilemas en cuatro packs: Tonto y divertido, Amor y citas, Vida juntos y Atrevido y salvaje.",
     howTo: [
-      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil os turnáis; en línea, cada uno usa su móvil.",
+      "Elige un pack (o Mezcla) y cuántas rondas, y pulsa Empezar. En un solo móvil se turnan; en línea, cada uno usa su móvil.",
       "En cada ronda, lee la pregunta, toca la opción que prefieras y pulsa Confirmar. Tu elección queda en secreto hasta que se muestran las dos.",
       "Después adivina qué opción eligió tu pareja. Cada acierto te da un punto.",
       "Después se muestran las dos elecciones. Coincidir es un momento bonito; elegir distinto, una historia que aún no conocías.",
-      "Al final veréis cuánta sintonía habéis tenido. Empezad otra tanda cuando queráis.",
+      "Al final verán cuánta sintonía han tenido. Empiecen otra tanda cuando quieran.",
     ],
     tips: [
       "No hay respuestas incorrectas. Elegir distinto no es fallar, es descubrir algo nuevo del otro.",
-      "Preguntad por qué. Lo más divertido y bonito es la charla que surge al ver las respuestas.",
-      "Empezad con Tonto y divertido para entrar en calor y seguid con Amor y citas para una noche tranquila.",
+      "Pregunten por qué. Lo más divertido y bonito es la charla que surge al ver las respuestas.",
+      "Empiecen con Tonto y divertido para entrar en calor y sigan con Amor y citas para una noche tranquila.",
       "¿Relación a distancia? Crea una mesa en línea y envía el enlace a tu pareja.",
     ],
     faq: [
-      ["¿Cómo se juega a ¿Qué prefieres? en pareja?", "Cada ronda muestra dos opciones. Los dos elegís en secreto la que preferís y luego adivináis la del otro. Al ver las respuestas descubrís coincidencias, sorpresas y quién ha acertado."],
+      ["¿Cómo se juega a ¿Qué prefieres? en pareja?", "Cada ronda muestra dos opciones. Los dos eligen en secreto la que prefieren y luego adivinan la del otro. Al ver las respuestas descubren coincidencias, sorpresas y quién ha acertado."],
       ["¿Podemos jugar en línea como pareja?", "Sí. Elige En línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las dos respuestas se muestran a la vez."],
       ["¿Es gratis?", "Sí. Es gratis, sin descargas ni cuentas, y funciona en el navegador del móvil o del ordenador."],
       ["¿Cuántas preguntas hay?", "Hay 80 dilemas en cuatro packs: Tonto y divertido, Amor y citas, Vida juntos y Atrevido y salvaje. Una partida usa 10 o 16."],
