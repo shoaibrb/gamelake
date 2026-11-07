@@ -330,6 +330,31 @@ const tr: GuideSet = {
         ["Hafıza oyununu arkadaşlarla oynayabilir miyim?", "Evet. Aynı cihazda sırayla 2 ila 4 kişi için Arkadaşlar'ı, her yerden bağlantı ya da kodla veya hızlı eşleşmeyle oynamak için Çevrimiçi'yi seç."],
       ],
     },
+    thisorthat: {
+      intro:
+        "Bu mu Şu mu oyununu partnerinle ücretsiz oyna: daha çok sevdiğin kartı seç, sonra partnerinin hangisini seçtiğini tahmin et. Birbirinizi ne kadar iyi tanıdığınızı öğrenmenin tatlı bir yolu ve çiftler için güzel bir oyun. Tek telefonda, bağlantıyla birlikte çevrimiçi oyna ya da her gün herkes için aynı beş soruluk Günün 5'ini dene. Beş pakette 100 soru: Günlük, Randevu, Seyahat, Yemek ve Hayaller.",
+      howTo: [
+        "Bir soru paketi (ya da Karışık) ve tur sayısı seç, sonra Başla'ya bas. Tek telefonda sırayla oynar, telefonu birbirinize verirsiniz; çevrimiçi oyunda herkes kendi telefonunu kullanır.",
+        "Her turda daha çok sevdiğin karta dokun ve onayla. Seçimin açıklanana kadar gizli kalır.",
+        "Sonra partnerinin hangi kartı seçtiğini tahmin et. Her doğru tahmin sana bir puan kazandırır.",
+        "Açıklama ekranı iki seçimi de gösterir. Aynı seçimler tatlı bir an olur; farklı seçimler sorulacak yeni bir şeydir.",
+        "Sonunda Hops ne kadar uyumlu olduğunuzu söyler ve konuşmaya değer bir konu önerir. Yeni sorular için Keşfetmeye devam'a dokun.",
+      ],
+      tips: [
+        "Yanlış cevap yok. Farklı seçim hata değil, henüz duymadığın bir hikâyedir.",
+        "Neden diye sor. Oyunun en güzel yanı her açıklamadan sonraki sohbettir.",
+        "Normalde seçmeyeceğin bir paketi dene: Hayaller büyük cevaplar çıkarır, Randevu ise ilk buluşmada çok iyi gider.",
+        "Günün 5'ini her akşam birlikte oyna: beş soru yaklaşık üç dakika sürer ve sorular her gün değişir.",
+        "Uzak mesafe ilişkisi mi? Çevrimiçi bir masa kur ve bağlantıyı gönder. Birbirinizin cevaplarını aynı anda görürsünüz.",
+      ],
+      faq: [
+        ["Bu mu Şu mu partnerle nasıl oynanır?", "Her tur iki kart gösterir. İkiniz de daha çok sevdiğinizi gizlice seçer, sonra diğerinin ne seçtiğini tahmin edersiniz. Açıklamadan sonra eşleşmeleri, sürprizleri ve kimin doğru bildiğini görürsünüz."],
+        ["Çift olarak çevrimiçi oynayabilir miyiz?", "Evet. Birlikte çevrimiçi'yi seç, bir masa kur ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunda oynarsınız ve iki cevap aynı anda açıklanır."],
+        ["Günlük bir sürüm var mı?", "Evet. Günün 5'i her gün herkes için aynı olan beş yeni sorudur ve günlük serine sayılır. Aynı telefon seçeneğiyle tek telefonda birlikte oynayabilirsiniz."],
+        ["Kaç soru var?", "Beş pakette 100 soru var: Günlük, Randevu, Seyahat, Yemek ve Hayaller. Bir oyunda 8 ya da 12 soru çıkar; oyun yakın zamanda gördüklerini tekrar etmez, böylece hep taze kalır."],
+        ["Sık sık farklı şeyler seçersek ne olur?", "Bu kötü değil, iyi bir işaret. Farklı seçimler en ilginç kısımdır: her biri birbiriniz hakkında yeni öğrendiğiniz küçük bir şeydir."],
+      ],
+    },
     hangman: {
       intro:
         "Adam Asmaca'yı ücretsiz online oyna: tebeşir çizimi tamamlanmadan gizli kelimeyi harf harf tahmin et. Her kelime, Meyveler ya da Kuşlar gibi bir kategori ipucuyla gelir. Kolay seviyede 8, Orta'da 7, Zor'da 6 hata hakkın var; her gün yeni bir günlük kelime, aynı cihazda iki kişilik mod ve 2 ila 6 arkadaş için çevrimiçi masalar seni bekliyor.",

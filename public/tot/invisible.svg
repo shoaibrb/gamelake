@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="60" cy="110" rx="36" ry="5" fill="#0A1F2B" opacity=".16"/><ellipse cx="60" cy="66" rx="28" ry="34" fill="none" stroke="#2EC4B6" stroke-width="3" stroke-dasharray="6 6" opacity=".8"/>
+<rect x="30" y="36" width="60" height="7" rx="3.5" fill="#0A1F2B" transform="translate(0 3)" opacity=".4"/>
+<path d="M40 38 Q40 12 60 12 Q80 12 80 38 Z" fill="#13303C"/><rect x="40" y="32" width="40" height="6" fill="#FF7A6B"/><rect x="28" y="36" width="64" height="7" rx="3.5" fill="#13303C"/>
+<circle cx="48" cy="62" r="10" fill="#A6F0E8" opacity=".35" stroke="#0A1F2B" stroke-width="3.5"/><circle cx="72" cy="62" r="10" fill="#A6F0E8" opacity=".35" stroke="#0A1F2B" stroke-width="3.5"/><path d="M58 62 h4" stroke="#0A1F2B" stroke-width="3.5"/>
+<path d="M44 58 l4 -3 M68 58 l4 -3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+<path d="M50 86 q10 6 20 0" fill="none" stroke="#2EC4B6" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 4" opacity=".8"/><path d="M96 26 L97.92 30.08 L102 32 L97.92 33.92 L96 38 L94.08 33.92 L90 32 L94.08 30.08 Z" fill="#C8F53B"/><path d="M24 81 L25.6 84.4 L29 86 L25.6 87.6 L24 91 L22.4 87.6 L19 86 L22.4 84.4 Z" fill="#C8F53B"/></svg>

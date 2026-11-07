@@ -43,6 +43,7 @@ import { dotsandboxes } from "./dotsandboxes";
 import { morris } from "./morris";
 import { truco } from "./truco";
 import { cribbage } from "./cribbage";
+import { thisorthat } from "./thisorthat";
 import { memory } from "./memory";
 import { pinochle } from "./pinochle";
 import { shutthebox } from "./shutthebox";
@@ -90,6 +91,7 @@ export const PLUGINS: Record<TableGame, Plugin> = {
   morris,
   truco,
   cribbage,
+  thisorthat,
   memory,
   pinochle,
   shutthebox,

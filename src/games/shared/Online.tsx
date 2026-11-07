@@ -252,16 +252,18 @@ export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table
             </>
           ) : (
             <>
-              <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch()}>
-                <span className={o.choiceIcon} aria-hidden="true">⚡</span>
-                <span>
-                  <b>{t.quickMatch}</b>
-                  <small>{t.quickMatchBody}</small>
-                </span>
-              </button>
+              {!meta.friendsOnly && (
+                <button type="button" className={`${o.choice} ${o.choicePrimary}`} onClick={() => void table.quickMatch()}>
+                  <span className={o.choiceIcon} aria-hidden="true">⚡</span>
+                  <span>
+                    <b>{t.quickMatch}</b>
+                    <small>{t.quickMatchBody}</small>
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
-                className={o.choice}
+                className={`${o.choice} ${meta.friendsOnly ? o.choicePrimary : ""}`}
                 onClick={() => (meta.seats.max > meta.seats.min || hasOptions ? setPicking(true) : void table.invite())}
               >
                 <span className={o.choiceIcon} aria-hidden="true">🔗</span>

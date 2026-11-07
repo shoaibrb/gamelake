@@ -163,6 +163,14 @@ const QUICK: Record<string, Quick> = {
     fr: ["Glissez pour viser, relâchez pour tirer.", "Réunissez 3 bulles ou plus d'une couleur pour les éclater.", "Ne laissez pas les bulles franchir la ligne du bas."],
     de: ["Zieh zum Zielen und lass los zum Schießen.", "Bring 3 oder mehr gleiche Farben zusammen, dann platzen sie.", "Lass die Blasen nicht über die untere Linie."],
   },
+  thisorthat: {
+    en: ["Pick the card you like more. Only you see it.", "Then guess which card your partner picked.", "See your matches, your surprises and what to ask each other."],
+    es: ["Elige la carta que más te guste. Solo tú la ves.", "Luego adivina cuál eligió tu pareja.", "Mira tus coincidencias, tus sorpresas y qué preguntarse."],
+    pt: ["Escolha o cartão de que mais gosta. Só você vê.", "Depois adivinhe qual cartão seu par escolheu.", "Veja os acertos, as surpresas e o que perguntar um ao outro."],
+    tr: ["En çok sevdiğin kartı seç. Sadece sen görürsün.", "Sonra partnerinin hangisini seçtiğini tahmin et.", "Eşleşmeleri, sürprizleri ve birbirinize soracaklarınızı gör."],
+    fr: ["Choisissez la carte que vous préférez. Vous seul la voyez.", "Devinez ensuite celle de l'autre.", "Voyez vos accords, vos surprises et quoi vous demander."],
+    de: ["Wähle die Karte, die dir besser gefällt. Nur du siehst sie.", "Rate dann, welche Karte dein Partner gewählt hat.", "Sieh Übereinstimmungen, Überraschungen und was ihr euch fragen könnt."],
+  },
   watersort: {
     en: ["Tap a jar, then tap another jar to pour.", "Water only goes onto the same colour or an empty jar.", "Sort every colour into its own jar."],
     es: ["Toca un frasco y luego otro para verter.", "El agua solo cae sobre su mismo color o en un frasco vacío.", "Pon cada color en su propio frasco."],

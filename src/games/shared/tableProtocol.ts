@@ -47,6 +47,8 @@ export type GameMeta = {
   /** Partnership game (Spades): seats across the table, i and i + 2, win together. `result` names
    *  either seat of the winning pair; the round counts as a win for both. */
   partners?: boolean;
+  /** No quick match with strangers: the table is made by inviting someone (couples games). */
+  friendsOnly?: boolean;
   /** Settings the host chooses for a private table (Chess: the time control). */
   options?: Record<string, OptionSpec>;
 };
@@ -122,6 +124,17 @@ export const TABLE_GAMES = {
   memory: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
   // partners across the table; bots play the hands nobody sits at
   pinochle: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30, partners: true },
+  // two people, invited by link; both answer at the same time, so the clock is relaxed
+  thisorthat: {
+    kind: "turn",
+    seats: { min: 2, max: 2 },
+    turnS: 120,
+    friendsOnly: true,
+    options: {
+      pack: { values: ["mix", "everyday", "date", "travel", "food", "dreams"], default: "mix" },
+      rounds: { values: ["8", "12"], default: "8" },
+    },
+  },
   // 2–4 people, one round each on tiles 1–9; a move is one roll or one set of tiles
   shutthebox: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 30 },
 } satisfies Record<string, GameMeta>;

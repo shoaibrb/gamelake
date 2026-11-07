@@ -330,6 +330,31 @@ const de: GuideSet = {
         ["Kann ich mit Freunden spielen?", "Ja. Wähl Mit Freunden für 2 bis 4 Spieler abwechselnd an einem Gerät, oder Online, um mit Freunden überall per Link oder Code zu spielen, oder per Schnellspiel."],
       ],
     },
+    thisorthat: {
+      intro:
+        "Spiel Dies oder Das kostenlos online mit deinem Partner oder deiner Partnerin: Wähl die Karte, die dir besser gefällt, und rate, welche der andere gewählt hat. So findest du auf sanfte, lustige Art heraus, wie gut ihr euch kennt, ein schönes Spiel für Paare. Spiel an einem Handy, zusammen online per Link oder probier Die Tages-5, jeden Tag dieselben fünf Fragen für alle. 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume.",
+      howTo: [
+        "Wähl ein Fragenpaket (oder Mix) und die Rundenzahl, dann tipp auf Start. An einem Handy wechselt ihr euch ab und gebt es weiter; online nutzt jeder sein eigenes.",
+        "Tipp in jeder Runde die Karte an, die dir besser gefällt, und bestätige sie. Deine Wahl bleibt bis zur Auflösung geheim.",
+        "Rate dann, welche Karte dein Gegenüber gewählt hat. Jeder richtige Tipp bringt dir einen Punkt.",
+        "Die Auflösung zeigt beide Wahlen. Gleiche Wahlen sind ein schöner Moment; unterschiedliche sind etwas Neues zum Nachfragen.",
+        "Am Ende verrät dir Hops, wie im Einklang ihr wart, und schlägt ein Gesprächsthema vor. Tipp auf Weiter entdecken für neue Fragen.",
+      ],
+      tips: [
+        "Es gibt keine falschen Antworten. Eine andere Wahl ist kein Fehler, sondern eine Geschichte, die du noch nicht kennst.",
+        "Frag nach dem Warum. Das Beste am Spiel ist das Gespräch nach jeder Auflösung.",
+        "Probier ein Paket, das du sonst nicht wählen würdest: Träume holt große Antworten hervor und Date-Abend passt gut zum ersten Date.",
+        "Spielt Die Tages-5 jeden Abend zusammen: Fünf Fragen dauern etwa drei Minuten und ändern sich täglich.",
+        "Fernbeziehung? Erstell einen Online-Tisch und schick den Link. Ihr seht die Antworten des anderen im selben Moment.",
+      ],
+      faq: [
+        ["Wie spielt man Dies oder Das zu zweit?", "Jede Runde zeigt zwei Karten. Ihr wählt beide heimlich die, die euch besser gefällt, und ratet dann, was der andere gewählt hat. Nach der Auflösung seht ihr Übereinstimmungen, Überraschungen und wer richtig lag."],
+        ["Können wir als Paar online spielen?", "Ja. Wähl Zusammen online, erstell einen Tisch und schick deinem Partner den Link. Jeder spielt auf dem eigenen Handy und beide Antworten werden gleichzeitig aufgedeckt."],
+        ["Gibt es eine tägliche Version?", "Ja. Die Tages-5 sind fünf neue Fragen pro Tag, für alle gleich, und zählen für deine Tagesserie. Spielt sie zusammen an einem Handy mit Ein Handy."],
+        ["Wie viele Fragen gibt es?", "Es gibt 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume. Ein Spiel nutzt 8 oder 12, und das Spiel vermeidet Fragen, die du kürzlich gesehen hast, damit es frisch bleibt."],
+        ["Was, wenn wir oft Verschiedenes wählen?", "Das ist ein gutes Zeichen, kein schlechtes. Unterschiedliche Wahlen sind der spannendste Teil: Jede ist eine Kleinigkeit, die ihr gerade übereinander erfahren habt."],
+      ],
+    },
     hangman: {
       intro:
         "Spiel Galgenmännchen kostenlos online: Errate das versteckte Wort Buchstabe für Buchstabe, bevor die Kreidezeichnung fertig ist. Jedes Wort kommt mit einer Kategorie als Tipp, etwa Obst oder Vögel. Leicht erlaubt 8 Fehler, Mittel 7 und Schwer 6, dazu jeden Tag ein neues Wort des Tages, ein Modus zu zweit auf einem Gerät und Online-Tische für 2 bis 6 Freunde.",

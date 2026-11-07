@@ -95,6 +95,9 @@ export type OnlineStrings = {
     words: { label: string; table: string; host: string; tableBody: string; hostBody: string };
     /** Truco: play to 15 or 30 points */
     points: { label: string; about: (n: number) => string };
+    /** This or That: the question pack and the number of rounds */
+    pack: { label: string; names: Record<string, string> };
+    rounds: { label: string; about: (n: number) => string };
   };
 };
 
@@ -185,6 +188,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Time", about: (m, i) => (i ? `${m} min each, plus ${i} s per move` : `${m} min each`) },
       points: { label: "Points", about: (n) => `First to ${n} points wins` },
+      pack: { label: "Pack", names: { mix: "Mix", everyday: "Everyday", date: "Date night", travel: "Travel", food: "Food", dreams: "Dreams" } },
+      rounds: { label: "Rounds", about: (n) => `${n} questions` },
       words: {
         label: "Words",
         table: "GameLake picks",
@@ -280,6 +285,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tiempo", about: (m, i) => (i ? `${m} min cada uno, más ${i} s por jugada` : `${m} min cada uno`) },
       points: { label: "Puntos", about: (n) => `Gana quien llegue primero a ${n}` },
+      pack: { label: "Pack", names: { mix: "Mezcla", everyday: "Del día a día", date: "Noche de cita", travel: "Viajes", food: "Comida", dreams: "Sueños" } },
+      rounds: { label: "Rondas", about: (n) => `${n} preguntas` },
       words: {
         label: "Palabras",
         table: "Las elige GameLake",
@@ -375,6 +382,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Tempo", about: (m, i) => (i ? `${m} min cada, mais ${i} s por lance` : `${m} min cada`) },
       points: { label: "Pontos", about: (n) => `Vence quem chegar primeiro a ${n}` },
+      pack: { label: "Pacote", names: { mix: "Mistura", everyday: "Dia a dia", date: "Noite a dois", travel: "Viagens", food: "Comida", dreams: "Sonhos" } },
+      rounds: { label: "Rodadas", about: (n) => `${n} perguntas` },
       words: {
         label: "Palavras",
         table: "O GameLake escolhe",
@@ -470,6 +479,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Süre", about: (m, i) => (i ? `Kişi başı ${m} dk, her hamlede +${i} sn` : `Kişi başı ${m} dk`) },
       points: { label: "Puan", about: (n) => `${n} puana ilk ulaşan kazanır` },
+      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Randevu gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller" } },
+      rounds: { label: "Tur", about: (n) => `${n} soru` },
       words: {
         label: "Kelimeler",
         table: "GameLake seçsin",
@@ -565,6 +576,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Temps", about: (m, i) => (i ? `${m} min chacun, plus ${i} s par coup` : `${m} min chacun`) },
       points: { label: "Points", about: (n) => `Le premier à ${n} points gagne` },
+      pack: { label: "Pack", names: { mix: "Mélange", everyday: "Au quotidien", date: "Soirée en duo", travel: "Voyages", food: "Cuisine", dreams: "Rêves" } },
+      rounds: { label: "Manches", about: (n) => `${n} questions` },
       words: {
         label: "Mots",
         table: "GameLake choisit",
@@ -660,6 +673,8 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Bedenkzeit", about: (m, i) => (i ? `${m} Min. pro Person, plus ${i} s pro Zug` : `${m} Min. pro Person`) },
       points: { label: "Punkte", about: (n) => `Wer zuerst ${n} Punkte hat, gewinnt` },
+      pack: { label: "Paket", names: { mix: "Mix", everyday: "Alltag", date: "Date-Abend", travel: "Reisen", food: "Essen", dreams: "Träume" } },
+      rounds: { label: "Runden", about: (n) => `${n} Fragen` },
       words: {
         label: "Wörter",
         table: "GameLake wählt",
@@ -679,11 +694,13 @@ export function optionText(t: OnlineStrings, key: string, value: string): { pill
   }
   if (key === "words") return value === "host" ? { pill: t.opt.words.host, about: t.opt.words.hostBody } : { pill: t.opt.words.table, about: t.opt.words.tableBody };
   if (key === "points") return { pill: value, about: t.opt.points.about(Number(value)) };
+  if (key === "pack") return { pill: t.opt.pack.names[value] ?? value, about: "" };
+  if (key === "rounds") return { pill: value, about: t.opt.rounds.about(Number(value)) };
   return { pill: value, about: "" };
 }
 /** An option's name ("Time", "Words"). */
 export const optionLabel = (t: OnlineStrings, key: string) =>
-  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key;
+  key === "tc" ? t.opt.tc.label : key === "words" ? t.opt.words.label : key === "points" ? t.opt.points.label : key === "pack" ? t.opt.pack.label : key === "rounds" ? t.opt.rounds.label : key;
 
 export function fmtTime(ms: number): string {
   const s = Math.max(0, Math.round(ms / 1000));

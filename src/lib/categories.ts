@@ -236,6 +236,8 @@ export const GENRES: Genre[] = [
     name: { en: "Trick-taking games", es: "Juegos de bazas", pt: "Jogos de vazas", tr: "El almalı oyunlar", fr: "Jeux de levées", de: "Stichspiele" } },
   { id: "cardclassics", category: "cards", games: ["cribbage", "truco"],
     name: { en: "More card classics", es: "Más clásicos de cartas", pt: "Mais clássicos de cartas", tr: "Diğer klasik kart oyunları", fr: "Autres classiques de cartes", de: "Weitere Kartenklassiker" } },
+  { id: "together", category: "board", games: ["thisorthat"],
+    name: { en: "Questions for two", es: "Preguntas para dos", pt: "Perguntas para dois", tr: "İki kişilik sorular", fr: "Questions à deux", de: "Fragen für zwei" } },
   { id: "logic", category: "puzzle", games: ["sudoku", "nonograms", "minesweeper"],
     name: { en: "Logic puzzles", es: "Puzles de lógica", pt: "Quebra-cabeças de lógica", tr: "Mantık bulmacaları", fr: "Casse-tête logiques", de: "Logikrätsel" } },
   { id: "match", category: "puzzle", games: ["mahjong", "memory", "watersort"],

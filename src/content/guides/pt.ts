@@ -330,6 +330,31 @@ const pt: GuideSet = {
         ["Dá para jogar o jogo da memória com amigos?", "Sim. Escolha Amigos para 2 a 4 jogadores se revezando no mesmo aparelho, ou Online para jogar com amigos de qualquer lugar por link ou código, ou numa partida rápida."],
       ],
     },
+    thisorthat: {
+      intro:
+        "Jogue Isto ou Aquilo grátis online com seu par: escolha a carta de que mais gosta e adivinhe qual o outro escolheu. É um jeito leve e divertido de descobrir o quanto vocês se conhecem, ótimo entre os jogos para casais. Jogue em um só celular, juntos online por link ou experimente Os 5 de hoje, as mesmas cinco perguntas para todo mundo a cada dia. 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos.",
+      howTo: [
+        "Escolha um pacote de perguntas (ou Mistura) e quantas rodadas, e toque em Começar. Em um só celular vocês se revezam e passam o aparelho; online cada um usa o seu.",
+        "A cada rodada, toque na carta de que mais gosta e confirme. Sua escolha fica em segredo até a revelação.",
+        "Depois adivinhe qual carta seu par escolheu. Cada palpite certo vale um ponto para você.",
+        "A revelação mostra as duas escolhas. Escolhas iguais são um momento fofo; escolhas diferentes são uma novidade para perguntar sobre.",
+        "No fim, o Hops conta o quanto vocês estavam em sintonia e sugere um assunto para conversar. Toque em Continuar descobrindo para um novo conjunto de perguntas.",
+      ],
+      tips: [
+        "Não existem respostas erradas. Uma escolha diferente não é erro, é uma história que você ainda não conhecia.",
+        "Pergunte por quê. A melhor parte do jogo é a conversa depois de cada revelação.",
+        "Experimente um pacote que você normalmente não escolheria: Sonhos traz respostas profundas e Encontro funciona bem num primeiro encontro.",
+        "Joguem Os 5 de hoje juntos toda noite: cinco perguntas levam uns três minutos e mudam todo dia.",
+        "Relacionamento à distância? Crie uma mesa online e mande o link. Vocês veem as respostas um do outro ao mesmo tempo.",
+      ],
+      faq: [
+        ["Como se joga Isto ou Aquilo com o par?", "Cada rodada mostra duas cartas. Os dois escolhem em segredo a de que mais gostam e depois cada um adivinha a escolha do outro. Na revelação, vocês veem as coincidências, as surpresas e quem acertou."],
+        ["Dá para jogar online como casal?", "Dá. Escolha Juntos online, crie uma mesa e mande o link para seu par. Cada um joga no seu celular e as duas respostas aparecem ao mesmo tempo."],
+        ["Existe uma versão diária?", "Existe. Os 5 de hoje são cinco perguntas novas por dia, iguais para todos, e contam para a sua sequência diária. Joguem juntos em um só celular com Mesmo celular."],
+        ["Quantas perguntas tem o jogo?", "São 100 perguntas em cinco pacotes: Dia a dia, Encontro, Viagens, Comida e Sonhos. Uma partida usa 8 ou 12, e o jogo evita as que você viu há pouco para continuar novidade."],
+        ["E se a gente escolher coisas diferentes muitas vezes?", "É um bom sinal, não um ruim. Escolhas diferentes são a parte mais interessante: cada uma é uma coisinha que vocês acabaram de descobrir um do outro."],
+      ],
+    },
     hangman: {
       intro:
         "Jogue o Jogo da Forca grátis online: adivinhe a palavra escondida letra por letra antes que o desenho de giz fique completo. Cada palavra vem com uma categoria como dica, como Frutas ou Aves. No Fácil você tem 8 erros, no Médio 7 e no Difícil 6, com uma palavra do dia nova todo dia, 2 jogadores no mesmo aparelho e mesas online para 2 a 6 amigos.",

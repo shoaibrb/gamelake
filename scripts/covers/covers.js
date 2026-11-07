@@ -3402,6 +3402,26 @@ function checkersN() {
   return ckCoverA(CKT.plum);
 }
 
+/* ---------- This or That: two cards (a sun, a moon) and a pink heart between them ---------- */
+function thisorthatN() {
+  let o = bgFill("#1F6477", "#0A2A35", { light: "#6FD6CB", lo: 0.3, lx: 50, ly: 40, vig: 0.3 });
+  o += ssh(200, 352, 150, 14, 0.5, 10);
+  o += `<circle cx="200" cy="262" r="84" fill="#C8F53B"/>`;
+  o += `<g transform="rotate(-11 139 200)">` + slab(78, 112, 122, 166, 17, "#FFF6E8", "#D9C6A6", 8);
+  o += `<circle cx="139" cy="168" r="19" fill="none" stroke="#F5A623" stroke-width="6"/>`;
+  for (const [x1, y1, x2, y2] of [[139, 134, 139, 141], [139, 195, 139, 202], [105, 168, 112, 168], [166, 168, 173, 168]])
+    o += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#F5A623" stroke-width="6" stroke-linecap="round"/>`;
+  o += `<rect x="108" y="226" width="62" height="9" rx="4.5" fill="#0A1F2B" opacity=".14"/><rect x="118" y="244" width="42" height="9" rx="4.5" fill="#0A1F2B" opacity=".1"/></g>`;
+  o += `<g transform="rotate(11 261 200)">` + slab(200, 112, 122, 166, 17, "#1FD1C1", "#12A193", 8);
+  o += `<path d="M268 146 a23 23 0 1 0 12 39 a19 19 0 1 1 -12 -39z" fill="#0A1F2B"/>`;
+  o += `<rect x="228" y="226" width="62" height="9" rx="4.5" fill="#0A1F2B" opacity=".16"/><rect x="238" y="244" width="42" height="9" rx="4.5" fill="#0A1F2B" opacity=".12"/></g>`;
+  const heart = (dy, c) => `<path transform="translate(163 ${f(140 + dy)}) scale(3.1)" d="M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z" fill="${c}"/>`;
+  o += heart(4, "#D94F78") + heart(0, "#FF7AA2");
+  o += `<path transform="translate(179 150) scale(1.0)" d="M0 0" fill="none"/>`;
+  o += sparkle(340, 84, 11, "#C8F53B") + sparkle(66, 312, 8, "#C8F53B", 0.8) + sparkle(318, 300, 6, "#FFF6C8", 0.8);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
@@ -3438,6 +3458,7 @@ const COVERS = {
   shutthebox,
   morris,
   truco,
+  thisorthat: thisorthatN,
 };
 // other Truco cover options, for comparing: add them to COVERS to render (trucoB, trucoC)
 // earlier designs kept for reference, and drafts not yet chosen

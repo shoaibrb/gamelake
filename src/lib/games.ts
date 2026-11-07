@@ -56,7 +56,8 @@ export type GameArt =
   | "pinochle"
   | "shutthebox"
   | "morris"
-  | "truco";
+  | "truco"
+  | "thisorthat";
 
 export type Category = "puzzle" | "word" | "board" | "cards" | "arcade";
 
@@ -97,6 +98,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "shutthebox",
   "morris",
   "truco",
+  "thisorthat",
 ]);
 
 export function coverUrl(art: GameArt): string | null {
@@ -1054,7 +1056,23 @@ export const games: Game[] = [
       de: "Sag Truco an, singe Envido und bluffe Hops aus.",
     },
   },
-
+  {
+    id: "thisorthat",
+    art: "thisorthat",
+    category: "board",
+    daily: true,
+    original: true,
+    name: { en: "This or That", es: "Esto o Aquello", pt: "Isto ou Aquilo", tr: "Bu mu Şu mu", fr: "Ceci ou Cela", de: "Dies oder Das" },
+    slug: { en: "this-or-that", es: "esto-o-aquello", pt: "isto-ou-aquilo", tr: "bu-mu-su-mu", fr: "ceci-ou-cela", de: "dies-oder-das" },
+    blurb: {
+      en: "Pick your favourite, guess your partner's, and find out how well you know each other.",
+      es: "Elige tu favorito, adivina el de tu pareja y descubre cuánto se conocen.",
+      pt: "Escolha seu favorito, adivinhe o do seu par e descubra o quanto vocês se conhecem.",
+      tr: "Favorini seç, partnerinin seçimini tahmin et ve birbirinizi ne kadar tanıdığınızı keşfet.",
+      fr: "Choisissez votre préféré, devinez celui de l'autre et découvrez à quel point vous vous connaissez.",
+      de: "Wähle deinen Favoriten, rate den deines Partners und finde heraus, wie gut ihr euch kennt.",
+    },
+  },
 ];
 
 /** Path segment for game pages in each language. */

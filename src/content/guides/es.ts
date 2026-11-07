@@ -330,6 +330,31 @@ const es: GuideSet = {
         ["¿Puedo jugar con amigos?", "Sí. Elige Amigos para jugar de 2 a 4 por turnos en el mismo dispositivo, o En línea para jugar con amigos desde cualquier sitio con un enlace o un código, o con una partida rápida."],
       ],
     },
+    thisorthat: {
+      intro:
+        "Juega a Esto o Aquello gratis online con tu pareja: elige la carta que más te guste y adivina cuál eligió la otra persona. Es una forma suave y divertida de descubrir cuánto os conocéis, y un buen juego para parejas. Juega en un solo móvil, juntos en línea con un enlace o prueba Los 5 de hoy, las mismas cinco preguntas para todos cada día. 100 preguntas en cinco packs: Del día a día, Cita, Viajes, Comida y Sueños.",
+      howTo: [
+        "Elige un pack de preguntas (o Mezcla) y cuántas rondas queréis, y toca Empezar. En un solo móvil os turnáis y os lo pasáis; en línea cada uno usa su propio móvil.",
+        "En cada ronda, toca la carta que más te guste y confírmala. Tu elección queda en secreto hasta la revelación.",
+        "Después adivina qué carta eligió tu pareja. Cada acierto suma un punto para ti.",
+        "La revelación muestra las dos elecciones. Si coinciden, es un momento bonito; si no, tenéis algo nuevo que preguntaros.",
+        "Al final Hops cuenta lo en sintonía que estuvisteis y sugiere un tema para hablar. Toca Seguir descubriendo para otro grupo de preguntas.",
+      ],
+      tips: [
+        "No hay respuestas incorrectas. Elegir distinto no es un fallo, es una historia que aún no conocías.",
+        "Pregunta por qué. Lo mejor del juego es la conversación después de cada revelación.",
+        "Prueba un pack que normalmente no elegirías: Sueños saca respuestas muy sinceras y Cita funciona genial en una primera cita.",
+        "Jugad Los 5 de hoy juntos cada noche: cinco preguntas llevan unos tres minutos y cambian cada día.",
+        "¿Relación a distancia? Crea una mesa en línea y envía el enlace. Veis las respuestas del otro en el mismo momento.",
+      ],
+      faq: [
+        ["¿Cómo se juega a Esto o Aquello en pareja?", "Cada ronda muestra dos cartas. Los dos elegís en secreto la que más os gusta y luego adivináis qué eligió el otro. Tras la revelación veis las coincidencias, las sorpresas y quién acertó."],
+        ["¿Podemos jugar online como pareja?", "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las dos respuestas se revelan a la vez."],
+        ["¿Hay una versión diaria?", "Sí. Los 5 de hoy son cinco preguntas nuevas cada día, las mismas para todos, y cuentan para tu racha diaria. Jugadlo juntos en un solo móvil con Mismo móvil."],
+        ["¿Cuántas preguntas hay?", "Hay 100 preguntas en cinco packs: Del día a día, Cita, Viajes, Comida y Sueños. Una partida usa 8 o 12, y el juego evita las que has visto hace poco para que siga siendo nuevo."],
+        ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acabáis de descubrir el uno del otro."],
+      ],
+    },
     hangman: {
       intro:
         "Juega al ahorcado gratis online: adivina la palabra oculta letra a letra antes de que el dibujo de tiza esté completo. Cada palabra trae una categoría como pista, como Frutas o Aves. En Fácil tienes 8 fallos, en Medio 7 y en Difícil 6, con una palabra diaria nueva cada día, 2 jugadores en el mismo dispositivo y mesas online para 2 a 6 amigos.",

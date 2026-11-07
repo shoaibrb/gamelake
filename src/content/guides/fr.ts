@@ -330,6 +330,31 @@ const fr: GuideSet = {
         ["Peut-on jouer entre amis ?", "Oui. Choisissez Entre amis pour 2 à 4 joueurs chacun leur tour sur le même appareil, ou En ligne pour jouer avec des amis où qu'ils soient grâce à un lien ou un code, ou en partie rapide."],
       ],
     },
+    thisorthat: {
+      intro:
+        "Jouez à Ceci ou Cela gratuitement en ligne avec votre partenaire : choisissez la carte que vous préférez, puis devinez celle qu'il ou elle a choisie. C'est une façon douce de découvrir à quel point vous vous connaissez, et un chouette jeu pour couples. Jouez sur un seul téléphone, ensemble en ligne avec un lien, ou tentez Les 5 du jour, les mêmes cinq questions pour tout le monde chaque jour. 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves.",
+      howTo: [
+        "Choisissez un pack de questions (ou Mélange) et le nombre de manches, puis touchez Commencer. Sur un seul téléphone, vous jouez à tour de rôle en vous passant l'appareil ; en ligne, chacun utilise le sien.",
+        "À chaque manche, touchez la carte que vous préférez et validez. Votre choix reste secret jusqu'à la révélation.",
+        "Devinez ensuite quelle carte votre partenaire a choisie. Chaque bonne réponse vous rapporte un point.",
+        "La révélation montre les deux choix. Des choix identiques font un joli moment ; des choix différents, c'est une nouvelle question à poser.",
+        "À la fin, Hops dit à quel point vous étiez en phase et propose un sujet dont parler. Touchez Continuer à découvrir pour une nouvelle série de questions.",
+      ],
+      tips: [
+        "Il n'y a pas de mauvaise réponse. Un choix différent n'est pas un raté, c'est une histoire que vous ne connaissiez pas encore.",
+        "Demandez pourquoi. Le meilleur du jeu, c'est la conversation après chaque révélation.",
+        "Essayez un pack que vous ne choisiriez pas d'habitude : Rêves fait sortir de belles réponses et Rendez-vous va très bien pour un premier rendez-vous.",
+        "Jouez Les 5 du jour ensemble chaque soir : cinq questions prennent environ trois minutes et changent tous les jours.",
+        "En couple à distance ? Créez une table en ligne et envoyez le lien. Vous voyez les réponses de l'autre au même moment.",
+      ],
+      faq: [
+        ["Comment jouer à Ceci ou Cela à deux ?", "Chaque manche montre deux cartes. Vous choisissez tous les deux en secret celle que vous préférez, puis vous devinez le choix de l'autre. Après la révélation, vous voyez les points communs, les surprises et qui a deviné juste."],
+        ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les deux réponses sont révélées en même temps."],
+        ["Y a-t-il une version quotidienne ?", "Oui. Les 5 du jour, ce sont cinq nouvelles questions chaque jour, les mêmes pour tous, qui comptent pour votre série quotidienne. Jouez-y ensemble sur un seul téléphone avec Même téléphone."],
+        ["Combien y a-t-il de questions ?", "Il y a 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves. Une partie en utilise 8 ou 12, et le jeu évite celles vues récemment pour rester frais."],
+        ["Et si nous choisissons souvent des choses différentes ?", "C'est bon signe, pas mauvais. Les choix différents sont le plus intéressant : chacun est une petite chose que vous venez de découvrir l'un sur l'autre."],
+      ],
+    },
     hangman: {
       intro:
         "Jouez au pendu gratuitement en ligne : devinez le mot caché lettre par lettre avant que le dessin à la craie soit terminé. Chaque mot vient avec une catégorie comme indice, par exemple Fruits ou Oiseaux. En Facile vous avez droit à 8 erreurs, en Moyen à 7 et en Difficile à 6, avec un nouveau mot du jour chaque jour, un mode à deux sur le même appareil et des tables en ligne pour 2 à 6 amis.",
