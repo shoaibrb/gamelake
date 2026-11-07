@@ -4,15 +4,24 @@
   const cx = 200, cy = 204, R = 138;
   // soft ring behind the badges
   o += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#FFF6E8" stroke-opacity=".16" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>`;
-  o += ssh(200, 332, 92, 12, 0.4, 10);
+  o += glowAt(cx, cy, 110, "#FF9BBB", 0.5, 30) + ssh(200, 336, 100, 12, 0.45, 10);
   // the heart
   const hp = "M12 21s-7-4.6-9.3-9C1 8.6 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21 8.6 19.3 12 17 16.4 12 21 12 21z";
   o += `<path transform="translate(${cx - 12 * 8.4} ${cy - 13 * 8.4 + 7}) scale(8.4)" d="${hp}" fill="#B93A66"/>`;
-  o += `<path transform="translate(${cx - 12 * 8.4} ${cy - 13 * 8.4}) scale(8.4)" d="${hp}" fill="#FF7AA2"/>`;
+  const [hgd, hgu] = rg("#FFB3CB", "#E8497E", 36, 28, 80);
+  o += hgd + `<path transform="translate(${cx - 12 * 8.4} ${cy - 13 * 8.4}) scale(8.4)" d="${hp}" fill="${hgu}"/>`;
+  o += `<path d="M232 156c10 4 16 12 16 24" fill="none" stroke="#B93A66" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>`;
   o += `<path d="M146 168c4-14 16-20 28-14" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/>`;
   // five badges
   const pts = [-90, -18, 54, 126, 198].map((a) => [cx + R * Math.cos((a * Math.PI) / 180), cy + R * Math.sin((a * Math.PI) / 180)]);
-  const disc = (x, y, face) => `<circle cx="${f(x)}" cy="${f(y + 5)}" r="40" fill="#0A1F2B" opacity=".28"/><circle cx="${f(x)}" cy="${f(y)}" r="40" fill="${face}"/><circle cx="${f(x)}" cy="${f(y)}" r="40" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3"/>`;
+  const RING = ["#1FD1C1", "#F5A623", "#FF7AA2", "#F5A623", "#1FD1C1"], RING_D = ["#0C7C72", "#B36F0A", "#B83A63", "#B36F0A", "#0C7C72"];
+  let bi = 0;
+  const disc = (x, y, face) => {
+    const k = bi++, [dd, du] = rg("#FFFFFF", "#F0DFC2", 35, 28, 80);
+    return ssh(x, y + 8, 40, 10, 0.5, 5) + `<circle cx="${f(x)}" cy="${f(y + 6)}" r="43" fill="${RING_D[k]}"/><circle cx="${f(x)}" cy="${f(y)}" r="43" fill="${RING[k]}"/>` + dd +
+      `<circle cx="${f(x)}" cy="${f(y)}" r="35" fill="${du}"/><path d="M${f(x - 30)} ${f(y - 8)} A32 32 0 0 1 ${f(x + 4)} ${f(y - 32)}" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>` +
+      `<path d="M${f(x - 36)} ${f(y - 22)} A43 43 0 0 1 ${f(x - 8)} ${f(y - 42)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  };
   // 1 words: speech bubble
   let [x, y] = pts[0];
   o += disc(x, y, "#FFF6E8");

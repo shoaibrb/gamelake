@@ -5,7 +5,7 @@ const article: Article = {
   game: "longdistance",
   title: "Online Games for Long Distance Couples: 18 Free Games to Play Together",
   seoTitle: "Online Games for Long Distance Couples | GameLake",
-  description: "18 free online games for long distance couples: question games and classics you open with one link, a video-call game night plan and games to play over text.",
+  description: "18 free online games for long distance couples: question games and classics you open with one link, a video-call game night plan and games for texting.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer: "The best **online games for long distance couples** let you play the same game at the same moment from two places, with one link and nothing to download. Start with [Long Distance Relationship Questions](/games/long-distance-relationship-questions/), a free card game made for couples who are apart, then add a quick round of This or That and a classic like 4 in a Row. Below are 18 free picks, how to set them up on a call, and a few games you can play over text.",
@@ -45,7 +45,7 @@ const article: Article = {
             "**[4 in a Row](/games/4-in-a-row/)**: ten-minute rounds, one clear goal and plenty of friendly teasing.",
             "**[Dots and Boxes](/games/dots-and-boxes/)**: the pen-and-paper classic from school, now on one shared board.",
             "**[Sea Battle](/games/sea-battle/)**: hide your fleet and call your shots. Even better when you can see each other's faces.",
-            "**[Mini Golf](/games/mini-golf-game/)**: take turns on the same course and cheer, or groan, at every putt.",
+            "**[Mini Golf](/games/mini-golf-game/)**: play the same course side by side, compare scores and cheer, or groan, at every putt.",
             "**[Ping Pong](/games/ping-pong-game/)**: the one real-time pick on this list, with fast rallies played live from two different places.",
             "**[Mancala](/games/mancala/)**: an ancient counting game that takes a minute to learn and stays surprisingly tactical.",
             "**[Backgammon](/games/backgammon/)**: dice, luck and a little strategy, ideal for a longer evening.",
@@ -64,7 +64,7 @@ const article: Article = {
             "Start a video or voice call in your usual app, so you can hear each other while you play.",
             "Open the game on GameLake and choose **Online**, then **Play a friend** and **Create table**.",
             "Send your partner the invite link, or read out the 6-character code. They open it on their own phone or computer: no download, no account.",
-            "In the question games, choose a pack (or **Mix**) and the number of cards, then press **Start**. Take turns reading each card aloud and tap **Next card** when you are both ready.",
+            "Choose a pack (or **Mix**) and press **Start**. In the talk games, take turns reading each card aloud and tap **Next card** when you are both ready. In the guess games, each of you picks an answer in secret before the reveal.",
             "When the round is over, tap **Play again**, or **New cards** in the talk games, for a fresh set."
           ]
         },

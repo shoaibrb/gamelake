@@ -44,8 +44,8 @@
       `<g transform="translate(${cx} ${cy}) ${down ? "rotate(180)" : ""} scale(.78) translate(-50 -52)">${thumb}</g></g>`;
   };
   o += ssh(66, 384, 50, 8, 0.4, 6) + ssh(334, 384, 50, 8, 0.4, 6);
-  o += paddle(70, 236, "#2FBF63", "#16803F", "#7FEA9E", -10, false);
-  o += paddle(330, 236, "#FF5D52", "#B5302A", "#FFA096", 10, true);
+  o += paddle(98, 252, "#2FBF63", "#16803F", "#7FEA9E", -5, false);
+  o += paddle(302, 252, "#FF5D52", "#B5302A", "#FFA096", 5, true);
   o += sparkle(48, 70, 10, "#FFE08A") + sparkle(350, 64, 12, "#FFE08A") + sparkle(304, 160, 6, "#FFF6C8", 0.8);
   return o;
 };
