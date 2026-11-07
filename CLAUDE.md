@@ -49,6 +49,18 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Offline downloads and the Android app
+Any game can be downloaded for offline play (button beside Embed; My games › Downloads). `scripts/offline-manifest.mjs`
+runs after `next build` and writes `out/offline.json` (shared files + each game's pages/pictures per locale) from
+`src/app/offline-games.json/route.ts`; a game that loads extra pictures at runtime needs its folder in `EXTRA_FOLDERS`
+there. Client side: `src/lib/offline.ts` (Cache Storage "gl-offline", refreshes saved games after each release),
+UI in `src/components/Offline.tsx`, strings `src/lib/offlineStrings.ts` (6 locales). `public/sw.js` serves the cache
+with no internet and `/offline/` for pages that weren't saved; never delete "gl-offline" there.
+App mode = the Android app (Trusted Web Activity opening `/?app=android`): `src/lib/appModeScript.ts` marks
+`<html data-app>`; anything with `data-app-hide` is hidden (footer, Embed, install prompts); games are always full
+screen with modes kept and a Back to games button (`PlayerFrame`); guides/info pages open in a browser tab (`AppMode.tsx`);
+language follows the phone, changeable in My games. New site-wide links or buttons: decide whether the app shows them.
+
 ## Admin portal
 `/admin` is served only to owners and staff. Owners = `ADMIN_USERNAMES` (Pages env var). Admins and moderators live in
 the D1 `staff` table with permissions (`server/staff.ts`: overview, players, scores, developers, ads, sponsors, staff);
