@@ -349,7 +349,7 @@ const en: GuideSet = {
       ],
       faq: [
         ["How do you play This or That with a partner?", "Each round shows two cards. You both secretly pick the one you like more, then each guess what the other picked. After the reveal you see matches, surprises and who guessed right."],
-        ["Can we play This or That online as a couple?", "Yes. Choose Together online, create a table and send your partner the link. You each play on your own phone and both answers are revealed at the same time."],
+        ["Can we play This or That online as a couple?", "Yes. Choose **Online**, create a table and send your partner the link. You each play on your own phone and both answers are revealed at the same time."],
         ["Is there a daily version?", "Yes. The Daily 5 is five new questions every day, the same for everyone, and it counts towards your daily streak. Play it together on one phone."],
         ["How many questions are there?", "There are 100 questions in five packs: Everyday, Date night, Travel, Food and Dreams. A game uses 8 or 12 of them, and the game avoids ones you've seen lately so it stays fresh."],
         ["What if we pick different things a lot?", "That's a good sign, not a bad one. Different picks are the most interesting part: each one is a small thing you just learned about each other."],

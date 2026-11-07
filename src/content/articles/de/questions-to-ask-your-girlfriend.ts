@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aus [Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/) (zeigt gleichzeitig auf den, der es eher tun würde) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) (zustimmen oder widersprechen, dann die eigene Meinung verteidigen)."
+          "text": "Aus [Wer würde eher?](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/) (zeigt gleichzeitig auf den, der es eher tun würde) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) (zustimmen oder widersprechen, dann die eigene Meinung verteidigen)."
         },
         {
           "type": "ol",

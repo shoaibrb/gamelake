@@ -349,7 +349,7 @@ const fr: GuideSet = {
       ],
       faq: [
         ["Comment jouer à Ceci ou Cela à deux ?", "Chaque manche montre deux cartes. Vous choisissez tous les deux en secret celle que vous préférez, puis vous devinez le choix de l'autre. Après la révélation, vous voyez les points communs, les surprises et qui a deviné juste."],
-        ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez Ensemble en ligne, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les deux réponses sont révélées en même temps."],
+        ["Peut-on y jouer en ligne en couple ?", "Oui. Choisissez **En ligne**, créez une table et envoyez le lien à votre partenaire. Chacun joue sur son téléphone et les deux réponses sont révélées en même temps."],
         ["Y a-t-il une version quotidienne ?", "Oui. Les 5 du jour, ce sont cinq nouvelles questions chaque jour, les mêmes pour tous, qui comptent pour votre série quotidienne. Jouez-y ensemble sur un seul téléphone avec Même téléphone."],
         ["Combien y a-t-il de questions ?", "Il y a 100 questions en cinq packs : Quotidien, Rendez-vous, Voyage, Cuisine et Rêves. Une partie en utilise 8 ou 12, et le jeu évite celles vues récemment pour rester frais."],
         ["Et si nous choisissons souvent des choses différentes ?", "C'est bon signe, pas mauvais. Les choix différents sont le plus intéressant : chacun est une petite chose que vous venez de découvrir l'un sur l'autre."],

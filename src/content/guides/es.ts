@@ -349,7 +349,7 @@ const es: GuideSet = {
       ],
       faq: [
         ["¿Cómo se juega a Esto o Aquello en pareja?", "Cada ronda muestra dos cartas. Los dos eligen en secreto la que más les gusta y luego adivinan qué eligió el otro. Tras la revelación ven las coincidencias, las sorpresas y quién acertó."],
-        ["¿Podemos jugar online como pareja?", "Sí. Elige Juntos en línea, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las dos respuestas se revelan a la vez."],
+        ["¿Podemos jugar online como pareja?", "Sí. Elige **En línea**, crea una mesa y envía el enlace a tu pareja. Cada uno juega en su móvil y las dos respuestas se revelan a la vez."],
         ["¿Hay una versión diaria?", "Sí. Los 5 de hoy son cinco preguntas nuevas cada día, las mismas para todos, y cuentan para tu racha diaria. Juéguenlo juntos en un solo móvil con Mismo móvil."],
         ["¿Cuántas preguntas hay?", "Hay 100 preguntas en cinco packs: Del día a día, Cita, Viajes, Comida y Sueños. Una partida usa 8 o 12, y el juego evita las que has visto hace poco para que siga siendo nuevo."],
         ["¿Y si elegimos cosas distintas muy a menudo?", "Es buena señal, no mala. Las elecciones distintas son lo más interesante: cada una es algo pequeño que acaban de descubrir el uno del otro."],

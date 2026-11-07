@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   "description": "56 „Wer würde eher“-Fragen für Paare, vom Alltag bis zu großen Träumen, mit Regeln und liebevollem Necken. Kostenlos online spielen, auch auf Distanz.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **„Wer würde eher“-Fragen für Paare** sind kurz, konkret und ein bisschen frech: laut vorlesen, bis drei zählen, und beide zeigen gleichzeitig auf die Person, die sie meinen. Unten findet ihr 56 fertige Fragen in vier Stimmungen und einfache Regeln fürs liebevolle Necken. Lieber fertig gemischte Karten? [Spielt kostenlos online](/de/spiele/wer-wurde-eher-fragen-fur-paare/) auf einem Handy oder zusammen per Einladungslink.",
+  "answer": "Die besten **„Wer würde eher“-Fragen für Paare** sind kurz, konkret und ein bisschen frech: laut vorlesen, bis drei zählen, und beide zeigen gleichzeitig auf die Person, die sie meinen. Unten findet ihr 56 fertige Fragen in vier Stimmungen und einfache Regeln fürs liebevolle Necken. Lieber fertig gemischte Karten? [Spielt kostenlos online](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/) auf einem Handy oder zusammen per Einladungslink.",
   "sections": [
     {
       "heading": "56 „Wer würde eher“-Fragen für Paare",
@@ -184,7 +184,7 @@ const article: TranslatedArticle = {
               "Lange Spaziergänge, eine Reise oder ein Jahr planen"
             ]
           ],
-          "caption": "Alle vier Pakete (insgesamt 100 Karten) stecken in [Wer würde eher? auf GameLake](/de/spiele/wer-wurde-eher-fragen-fur-paare/)."
+          "caption": "Alle vier Pakete (insgesamt 100 Karten) stecken in [Wer würde eher? auf GameLake](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/)."
         }
       ]
     },
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Öffnet [Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/) und wählt ein Paket (oder „Mix“ für von allem etwas) und 12 oder 20 Karten.",
+            "Öffnet [Wer würde eher?](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/) und wählt ein Paket (oder „Mix“ für von allem etwas) und 12 oder 20 Karten.",
             "Mit „Ein Handy“ sitzt ihr nebeneinander und reicht es hin und her. Auf Distanz wählt ihr „Online“, einer erstellt einen Tisch und schickt den Link: ohne Konto, ohne Download.",
             "Lest die Karte vor, zählt bis drei und zeigt.",
             "Tippt auf „Nächste Karte“. Wenn euch nach einer anderen Stimmung ist, wechselt jederzeit das Paket."
@@ -235,7 +235,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Ist es kostenlos?",
-      "Ja. [Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/) ist kostenlos, ohne Download oder Konto, auf Handy und Computer."
+      "Ja. [Wer würde eher?](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/) ist kostenlos, ohne Download oder Konto, auf Handy und Computer."
     ],
     [
       "Wie bleibt es lustig statt verletzend?",

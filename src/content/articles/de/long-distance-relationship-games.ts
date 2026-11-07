@@ -31,7 +31,7 @@ const article: TranslatedArticle = {
             "**[Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/)**: zwei Möglichkeiten, jeder wählt heimlich eine, und bei der Auflösung gibt es fast immer eine Geschichte zu erzählen.",
             "**[36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/)**: die bekannte Fragenreihe, die Schritt für Schritt persönlicher wird. Am besten für einen langen Call ohne Zeitdruck.",
             "**[Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)**: Wähle, wobei du dich geliebt fühlst, und rate die Wahl deines Schatzes. Das Paket „Wenn wir uns vermissen“ ist für Zeiten der Trennung geschrieben.",
-            "**[Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/)**: Zählt bis drei und zeigt in die Kamera. Schnell, albern und perfekt für einen kurzen Call.",
+            "**[Wer würde eher?](/de/spiele/wer-wuerde-eher-fragen-fuer-paare/)**: Zählt bis drei und zeigt in die Kamera. Schnell, albern und perfekt für einen kurzen Call.",
             "**[Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/)**: Stimmst du kleinen Meinungen zu Essen, Liebe und Gewohnheiten zu oder nicht? Dann rate, was dein Schatz gesagt hat.",
             "**[Wahrheit oder Pflicht für Paare](/de/spiele/wahrheit-oder-pflicht-fuer-paare/)**: sanfte Wahrheiten und spielerische Aufgaben, mit einem Paket „Albern“ für die Abende, an denen ihr beide lachen wollt."
           ]

@@ -349,7 +349,7 @@ const tr: GuideSet = {
       ],
       faq: [
         ["Bu mu Şu mu partnerle nasıl oynanır?", "Her tur iki kart gösterir. İkiniz de daha çok sevdiğinizi gizlice seçer, sonra diğerinin ne seçtiğini tahmin edersiniz. Açıklamadan sonra eşleşmeleri, sürprizleri ve kimin doğru bildiğini görürsünüz."],
-        ["Çift olarak çevrimiçi oynayabilir miyiz?", "Evet. Birlikte çevrimiçi'yi seç, bir masa kur ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunda oynarsınız ve iki cevap aynı anda açıklanır."],
+        ["Çift olarak çevrimiçi oynayabilir miyiz?", "Evet. **Çevrimiçi**'yi seç, bir masa kur ve bağlantıyı partnerine gönder. Her biriniz kendi telefonunda oynarsınız ve iki cevap aynı anda açıklanır."],
         ["Günlük bir sürüm var mı?", "Evet. Günün 5'i her gün herkes için aynı olan beş yeni sorudur ve günlük serine sayılır. Aynı telefon seçeneğiyle tek telefonda birlikte oynayabilirsiniz."],
         ["Kaç soru var?", "Beş pakette 100 soru var: Günlük, Randevu, Seyahat, Yemek ve Hayaller. Bir oyunda 8 ya da 12 soru çıkar; oyun yakın zamanda gördüklerini tekrar etmez, böylece hep taze kalır."],
         ["Sık sık farklı şeyler seçersek ne olur?", "Bu kötü değil, iyi bir işaret. Farklı seçimler en ilginç kısımdır: her biri birbiriniz hakkında yeni öğrendiğiniz küçük bir şeydir."],

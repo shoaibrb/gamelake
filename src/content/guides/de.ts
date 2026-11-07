@@ -349,7 +349,7 @@ const de: GuideSet = {
       ],
       faq: [
         ["Wie spielt man Dies oder Das zu zweit?", "Jede Runde zeigt zwei Karten. Ihr wählt beide heimlich die, die euch besser gefällt, und ratet dann, was der andere gewählt hat. Nach der Auflösung seht ihr Übereinstimmungen, Überraschungen und wer richtig lag."],
-        ["Können wir als Paar online spielen?", "Ja. Wähl Zusammen online, erstell einen Tisch und schick deinem Partner den Link. Jeder spielt auf dem eigenen Handy und beide Antworten werden gleichzeitig aufgedeckt."],
+        ["Können wir als Paar online spielen?", "Ja. Wähl **Online**, erstell einen Tisch und schick deinem Partner den Link. Jeder spielt auf dem eigenen Handy und beide Antworten werden gleichzeitig aufgedeckt."],
         ["Gibt es eine tägliche Version?", "Ja. Die Tages-5 sind fünf neue Fragen pro Tag, für alle gleich, und zählen für deine Tagesserie. Spielt sie zusammen an einem Handy mit Ein Handy."],
         ["Wie viele Fragen gibt es?", "Es gibt 100 Fragen in fünf Paketen: Alltag, Date-Abend, Reisen, Essen und Träume. Ein Spiel nutzt 8 oder 12, und das Spiel vermeidet Fragen, die du kürzlich gesehen hast, damit es frisch bleibt."],
         ["Was, wenn wir oft Verschiedenes wählen?", "Das ist ein gutes Zeichen, kein schlechtes. Unterschiedliche Wahlen sind der spannendste Teil: Jede ist eine Kleinigkeit, die ihr gerade übereinander erfahren habt."],

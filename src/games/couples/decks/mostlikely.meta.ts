@@ -17,7 +17,7 @@ export const mostlikely: DeckMeta = {
     "pt": "quem-e-mais-provavel-perguntas-para-casais",
     "tr": "hangimiz-daha-olasi-sorular",
     "fr": "qui-est-le-plus-susceptible-de-questions-couple",
-    "de": "wer-wurde-eher-fragen-fur-paare"
+    "de": "wer-wuerde-eher-fragen-fuer-paare"
   },
   "blurb": {
     "en": "Count to three and point: you or your partner? 100 playful 'who's more likely to' questions for couples.",
