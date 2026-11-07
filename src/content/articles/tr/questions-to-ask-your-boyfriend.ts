@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   game: "knowme",
   "title": "Erkek Arkadaşına Sorulacak Sorular: 100'den Fazla Eğlenceli, Derin ve Flörtöz Fikir",
   "seoTitle": "Erkek Arkadaşına Sorulacak 100+ Soru | GameLake",
-  "description": "Erkek arkadaşına sorulacak 109 soru, konulara göre: tanışma, derin, komik, flörtöz, ikinizle ve gelecekle ilgili. İpuçları ve ücretsiz oyunla.",
+  "description": "Erkek arkadaşına sorulacak 109 soru: onu tanımak için, derin, komik, flörtöz, ikiniz ve gelecek hakkında. İpuçları ve ücretsiz oyunla.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "En iyi **erkek arkadaşına sorulacak sorular** açık ve somut olanlardır; evet ya da hayır yerine bir hikâye isterler. Aşağıda yedi konuda 109 soru var: onu tanımak için kolay olanlardan derin, komik, flörtöz ve gelecekle ilgili olanlara kadar. Bu sayfadan okuyabilir ya da Beni Ne Kadar Tanıyorsun? oyunuyla [kart olarak ücretsiz çevrimiçi oynayabilirsin](/tr/oyunlar/beni-ne-kadar-taniyorsun/).",
@@ -113,7 +113,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan: tatlı, şakacı ama ölçüyü hiç kaçırmayan sorular."
+          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyunundan: tatlı, şakacı ama ölçüyü hiç kaçırmayan sorular."
         },
         {
           "type": "ol",
@@ -298,7 +298,7 @@ const article: TranslatedArticle = {
             "Bir paket (ya da dördü için **Karışık**) ve 8 ya da 12 tur seç, sonra **Başla**'ya bas.",
             "Çevrimiçi oynuyorsan **Arkadaşınla oyna**'ya, sonra **Masa aç**'a dokun ve erkek arkadaşına davet bağlantısını ya da 6 karakterlik kodu gönder. O da telefonundan ya da bilgisayarından katılır; hesap gerekmez.",
             "Her biriniz kendi cevabını seçer, sonra diğerininkini tahmin eder. Cevaplar aynı anda açılır; sürprizleri konuşun.",
-            "Sadece sohbet etmek mi istiyorsunuz? [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) ya da [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununu açın, her kartı yüksek sesle okuyun ve **Sonraki kart**'a dokunun."
+            "Sadece sohbet etmek mi istiyorsunuz? [Çiftler İçin Derin Sorular](/tr/oyunlar/ciftler-icin-derin-sorular/) ya da [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyununu açın, her kartı yüksek sesle okuyun ve **Sonraki kart**'a dokunun."
           ]
         },
         {

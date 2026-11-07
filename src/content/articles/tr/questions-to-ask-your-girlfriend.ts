@@ -121,7 +121,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan. Tatlı, şakacı ve biraz romantik; açık saçık hiçbir şey yok."
+          "text": "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyunundan. Tatlı, şakacı ve biraz romantik; açık saçık hiçbir şey yok."
         },
         {
           "type": "ol",

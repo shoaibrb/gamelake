@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "ciftler-icin-sorular",
   "game": "deepquestions",
   "title": "Çiftler İçin Sorular: Partnerine Sorabileceğin 100'den Fazla Soru",
-  "seoTitle": "Çiftler İçin Sorular: 100+ Soru | GameLake",
+  "seoTitle": "Çiftler İçin Sorular: 107 İlişki Sorusu | GameLake",
   "description": "Çiftler için 100'den fazla soru: haftalık sohbet, değerler, yakınlık, barışma, gelecek ve eğlence. 20 dakikalık rutin ve ücretsiz çevrimiçi oyun.",
   "published": "2026-11-07",
   "updated": "2026-11-07",

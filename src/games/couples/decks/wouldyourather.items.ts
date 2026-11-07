@@ -105,7 +105,7 @@ export const ITEMS: Item[] = [
     pt: ["Você preferiria ser…", "Estrela pop por um dia", "Chef de TV por um dia"],
     tr: ["Hangisi olmak isterdin…", "Bir günlüğüne pop yıldızı", "Bir günlüğüne ünlü şef"],
     fr: ["Tu préférerais être…", "Star de la pop pour un jour", "Chef célèbre pour un jour"],
-    de: ["Was wäre dir lieber?", "Einen Tag lang Popstar sein", "Einen Tag lang Sterneküche"],
+    de: ["Was wäre dir lieber?", "Einen Tag lang Popstar sein", "Einen Tag lang Küchenstar sein"],
   } },
   { p: "wy_fun", t: {
     en: ["Would you rather be…", "Tiny for a day", "Giant for a day"],

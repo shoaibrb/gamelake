@@ -9,14 +9,14 @@ const article: TranslatedArticle = {
   description: "18 kostenlose Spiele für Fernbeziehungen: Fragespiele und Klassiker mit nur einem Link, ein Plan für den Spieleabend im Videocall und Spiele per Nachricht.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Die besten **Spiele für Fernbeziehungen** spielt ihr zur selben Zeit von zwei Orten aus, mit nur einem Link und ohne Download. Fangt mit [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) an, einem kostenlosen Kartenspiel für Paare, die getrennt sind, und ergänzt es um eine schnelle Runde Dies oder Das und einen Klassiker wie Vier in einer Reihe. Unten findet ihr 18 kostenlose Tipps, wie ihr sie im Call einrichtet, und ein paar Spiele für den Chat.",
+  answer: "Die besten **Spiele für Fernbeziehungen** spielt ihr zur selben Zeit von zwei Orten aus, mit nur einem Link und ohne Download. Fangt mit [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) an, einem kostenlosen Kartenspiel für Paare auf Distanz, und ergänzt es um eine schnelle Runde Dies oder Das und einen Klassiker wie Vier in einer Reihe. Unten findet ihr alle 18 kostenlosen Spiele, eine Anleitung für den gemeinsamen Call und ein paar Spiele für den Chat.",
   sections: [
     {
       "heading": "Die 18 besten Spiele für Fernbeziehungen",
       "blocks": [
         {
           "type": "p",
-          "text": "Alle Spiele sind kostenlos, laufen im Browser auf dem Handy oder am Computer und haben einen Online-Modus: Einer von euch legt einen Tisch an und schickt den Link, der andere tippt ihn an. Die Liste ist für Paare auf Distanz sortiert, deshalb stehen die Spiele vorn, die euch ins Gespräch bringen."
+          "text": "Alle Spiele sind kostenlos, laufen im Browser auf dem Handy oder am Computer und haben einen Online-Modus: Einer von euch legt einen Tisch an und schickt den Link, der andere tippt ihn an. Die Reihenfolge ist auf Paare auf Distanz zugeschnitten: Vorn stehen die Spiele, die euch ins Gespräch bringen."
         },
         {
           "type": "h3",
@@ -28,7 +28,7 @@ const article: TranslatedArticle = {
             "**[Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/)**: 100 Karten in vier Paketen, vom Erzählen des Tages bis zur Planung der ersten Umarmung, dazu kleine Aktionen vor der Kamera.",
             "**[Dies oder Das](/de/spiele/dies-oder-das/)**: Jeder wählt heimlich und rät dann, was der andere gewählt hat. Fünf Minuten, viel Gelächter und jeden Tag fünf neue Fragen.",
             "**[Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/)**: Du antwortest über dich, dein Schatz rät, und ihr findet heraus, wer wen besser kennt.",
-            "**[Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/)**: zwei Möglichkeiten, jeder wählt heimlich eine, und die Auflösung wird meistens zu einer Geschichte.",
+            "**[Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/)**: zwei Möglichkeiten, jeder wählt heimlich eine, und bei der Auflösung gibt es fast immer eine Geschichte zu erzählen.",
             "**[36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/)**: die bekannte Fragenreihe, die Schritt für Schritt persönlicher wird. Am besten für einen langen Call ohne Zeitdruck.",
             "**[Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)**: Wähle, wobei du dich geliebt fühlst, und rate die Wahl deines Schatzes. Das Paket „Wenn wir uns vermissen“ ist für Zeiten der Trennung geschrieben.",
             "**[Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/)**: Zählt bis drei und zeigt in die Kamera. Schnell, albern und perfekt für einen kurzen Call.",
@@ -43,9 +43,9 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "**[Vier in einer Reihe](/de/spiele/vier-in-einer-reihe/)**: Runden von zehn Minuten, ein klares Ziel und jede Menge liebevolles Necken.",
+            "**[Vier in einer Reihe](/de/spiele/vier-in-einer-reihe/)**: Zehn-Minuten-Runden, ein klares Ziel und jede Menge liebevolles Necken.",
             "**[Käsekästchen](/de/spiele/kaesekaestchen/)**: der Klassiker mit Stift und Papier aus der Schulzeit, jetzt auf einem gemeinsamen Spielfeld.",
-            "**[Schiffe versenken](/de/spiele/schiffe-versenken/)**: Versteckt eure Flotte und ruft eure Schüsse aus. Noch schöner, wenn ihr euch dabei seht.",
+            "**[Schiffe versenken](/de/spiele/schiffe-versenken/)**: Versteckt eure Flotte und sagt eure Schüsse an. Noch schöner, wenn ihr euch dabei seht.",
             "**[Minigolf](/de/spiele/minigolf-spielen/)**: Spielt dieselbe Bahn nebeneinander, vergleicht eure Ergebnisse und jubelt oder stöhnt bei jedem Schlag.",
             "**[Ping Pong](/de/spiele/ping-pong-spiel/)**: das einzige Echtzeitspiel dieser Liste, mit schnellen Ballwechseln, live von zwei verschiedenen Orten.",
             "**[Kalaha](/de/spiele/kalaha-spiel/)**: ein uraltes Zählspiel, das man in einer Minute lernt und das erstaunlich taktisch bleibt.",
@@ -64,9 +64,9 @@ const article: TranslatedArticle = {
           "items": [
             "Startet einen Video- oder Sprachcall in eurer üblichen App, damit ihr euch beim Spielen hört.",
             "Öffne das Spiel auf GameLake und wähle **Online**, dann **Mit Freunden spielen** und **Tisch erstellen**.",
-            "Schick deinem Schatz den Einladungslink oder lies den Code mit 6 Zeichen vor. Er oder sie öffnet ihn auf dem eigenen Handy oder Computer: ohne Download und ohne Konto.",
-            "Wählt ein Paket (oder **Mix**) und tippt auf **Los geht’s**. In den Gesprächsspielen lest ihr abwechselnd jede Karte laut vor und tippt auf **Nächste Karte**, wenn ihr beide so weit seid. In den Ratespielen wählt jeder heimlich seine Antwort, bevor sie aufgedeckt wird.",
-            "Ist die Runde vorbei, tippt auf **Nochmal spielen**, in den Gesprächsspielen auf **Neue Karten**, für ein frisches Set."
+            "Schick deinem Schatz den Einladungslink oder lies den Code mit 6 Zeichen vor. Dein Schatz öffnet ihn auf dem eigenen Handy oder Computer, ohne Download und ohne Konto.",
+            "Wählt ein Paket (oder **Mix**) und tippt auf **Los geht’s**. In den Gesprächsspielen lest ihr abwechselnd jede Karte laut vor und tippt auf **Nächste Karte**, wenn ihr beide so weit seid. In den Ratespielen wählt jeder heimlich seine Antwort, bevor beide aufgedeckt werden.",
+            "Ist die Runde vorbei, tippt auf **Nochmal spielen** (in den Gesprächsspielen auf **Neue Karten**), um mit frischen Karten weiterzumachen."
           ]
         },
         {
@@ -103,7 +103,7 @@ const article: TranslatedArticle = {
           "type": "table",
           "head": [
             "Zeit",
-            "Spielt",
+            "Was ihr spielt",
             "Warum"
           ],
           "rows": [
@@ -119,7 +119,7 @@ const article: TranslatedArticle = {
             ],
             [
               "30–50 Min.",
-              "**Vier in einer Reihe** oder **Schiffe versenken**, Best of three",
+              "**Vier in einer Reihe** oder **Schiffe versenken**, drei Runden",
               "Ein bisschen freundlicher Wettkampf."
             ],
             [
@@ -130,7 +130,7 @@ const article: TranslatedArticle = {
             [
               "Letzte 10 Min.",
               "**Fernbeziehung: Fragen für Paare**, Unsere Zukunft",
-              "Hört mit Plänen auf, auf die ihr euch beide freut."
+              "Zum Schluss Pläne, auf die ihr euch beide freut."
             ]
           ],
           "caption": "Wenig Zeit? Nehmt nur eine Zeile. Lebt ihr in verschiedenen Zeitzonen? Hebt euch die längeren Spiele fürs Wochenende auf."
@@ -146,7 +146,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Würdest du eher"
+          "text": "Würdest du eher …?"
         },
         {
           "type": "ul",
@@ -161,7 +161,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Dies oder das"
+          "text": "Dies oder Das"
         },
         {
           "type": "ul",
@@ -201,7 +201,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Oder spielt sie hier mit nur einem Link: [Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/), [Dies oder Das](/de/spiele/dies-oder-das/) und [Ich hab noch nie für Paare](/de/spiele/ich-hab-noch-nie-fuer-paare/) halten beide Antworten geheim, bis jeder gewählt hat, und das ist der halbe Spaß. Mehr Ideen findet ihr in unseren [Fragen für die Fernbeziehung](/de/ratgeber/fernbeziehung-fragen/), den [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/), den [Dies-oder-das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/) und in der ganzen Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
+          "text": "Oder spielt sie hier mit nur einem Link: [Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/), [Dies oder Das](/de/spiele/dies-oder-das/) und [Ich hab noch nie für Paare](/de/spiele/ich-hab-noch-nie-fuer-paare/) halten beide Antworten geheim, bis jeder gewählt hat, und das ist der halbe Spaß. Mehr Ideen findet ihr in unseren [Fragen für die Fernbeziehung](/de/ratgeber/fernbeziehung-fragen/), den [Kartenspielen für Paare](/de/ratgeber/kartenspiele-fuer-paare/), den [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/) und in der ganzen Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
         }
       ]
     }
@@ -209,7 +209,7 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was sind die besten Online-Spiele für Fernbeziehungen?",
-      "Spiele, die ihr von zwei Orten aus mit einem Link öffnen könnt und die euch ins Gespräch bringen. Unsere ersten Tipps sind Fernbeziehung: Fragen für Paare, Dies oder Das und Wie gut kennst du mich?, dazu Klassiker mit Online-Tischen wie Vier in einer Reihe, Schiffe versenken und Minigolf."
+      "Spiele, die ihr von zwei Orten aus mit einem Link öffnen könnt und die euch ins Gespräch bringen. Unsere Top-Tipps sind „Fernbeziehung: Fragen für Paare“, „Dies oder Das“ und „Wie gut kennst du mich?“, dazu Klassiker mit Online-Tischen wie Vier in einer Reihe, Schiffe versenken und Minigolf."
     ],
     [
       "Wie spielt man online zusammen von zwei Orten aus?",
@@ -217,7 +217,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was kann man per Nachricht spielen?",
-      "Würdest du eher, Dies oder Das und Ich hab noch nie funktionieren im Chat gut: Schick eine Frage, warte auf die Antwort und schick dann deine. Zwei Wahrheiten und eine Lüge über deine Woche ist eine weitere einfache Idee."
+      "„Würdest du eher“, „Dies oder Das“ und „Ich hab noch nie“ funktionieren im Chat gut: Schick eine Frage, warte auf die Antwort und schick dann deine. Eine weitere einfache Idee: „Zwei Wahrheiten und eine Lüge“ über deine Woche."
     ],
     [
       "Welche Spiele passen zu einem Videocall in der Fernbeziehung?",
@@ -229,7 +229,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was, wenn wir in verschiedenen Zeitzonen leben?",
-      "Nehmt für die Stunden, in denen ihr beide Zeit habt, ein kurzes Spiel wie eine Runde Dies oder Das und hebt euch längere wie Backgammon oder die Karten „Unsere Zukunft“ für das Wochenende auf."
+      "Nehmt für die Stunden, in denen ihr beide Zeit habt, ein kurzes Spiel wie eine Runde Dies oder Das und hebt euch längere wie Backgammon oder das Paket „Unsere Zukunft“ fürs Wochenende auf."
     ]
   ],
   related: ["long-distance-relationship-questions","card-games-for-couples","this-or-that-questions-for-couples"],

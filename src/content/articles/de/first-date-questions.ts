@@ -144,7 +144,7 @@ const article: TranslatedArticle = {
           ["**Nur diese Liste**", "Such dir oben ein paar Fragen aus und merk sie dir.", "Wenn das Handy lieber in der Tasche bleibt"],
         ] },
         { type: "ol", items: [
-          "Öffne [Fragen fürs erste Date](/de/spiele/fragen-fuers-erste-date/) und wähl ein Paket (oder **Mix**) und 10 oder 20 Karten. Dann tipp auf **Start**.",
+          "Öffne [Fragen fürs erste Date](/de/spiele/fragen-fuers-erste-date/) und wähl ein Paket (oder **Mix**) und 10 oder 20 Karten. Dann tipp auf **Los geht’s**.",
           "Mit **Ein Handy** reicht ihr das Handy hin und her. Seid ihr nicht am selben Ort, wähl **Online**, leg einen Tisch an und schick deinem Date den Einladungslink. Dein Date öffnet ihn am Handy oder Computer, ganz ohne Konto.",
           "Lest die Karten abwechselnd laut vor. Ihr antwortet beide, so ausführlich oder knapp ihr wollt, und hakt dann einmal nach.",
           "Überspringt jede Karte, die nicht passt. Es gibt keine Punkte und keine richtige Antwort.",

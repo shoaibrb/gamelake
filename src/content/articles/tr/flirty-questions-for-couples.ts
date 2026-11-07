@@ -4,12 +4,12 @@ const article: TranslatedArticle = {
   "source": "flirty-questions-for-couples",
   "slug": "florturoz-sorular-cifter-icin",
   "game": "flirty",
-  "title": "Çiftler İçin Flörtöz Sorular: Partnerine Sorabileceğin 50 Tatlı ve Oyuncu Soru",
+  "title": "Çiftler İçin Flörtöz Sorular: Partnerine Sorabileceğin 50 Tatlı ve Şakacı Soru",
   "seoTitle": "Çiftler İçin Flörtöz Sorular: 50 Fikir | GameLake",
   "description": "Partnerine sorabileceğin 50 flörtöz soru: tatlı iltifatlar, oyuncu takılmalar, hayalî randevular, uzaktan flört ipuçları ve ücretsiz iki kişilik oyun.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "En iyi **çiftler için flörtöz sorular** sıcak, somut ve biraz da haylazdır: sınav gibi değil, bir iltifata, bir kahkahaya ya da bir hayale davet eder. Aşağıda bu akşam sesli okuyabileceğin 50 soru var; tatlıdan oyuncuya ve romantiğe doğru sıralı. İstersen bunları tek telefonda ya da iki ayrı şehirden [ücretsiz kart oyunu olarak](/tr/oyunlar/cifter-icin-florturoz-sorular/) da oynayabilirsin.",
+  "answer": "En iyi **çiftler için flörtöz sorular** sıcak, somut ve biraz da haylazdır: sınav gibi değil, bir iltifata, bir kahkahaya ya da bir hayale davet eder. Aşağıda bu akşam sesli okuyabileceğin 50 soru var; tatlıdan oyuncuya ve romantiğe doğru sıralı. İstersen bunları tek telefonda ya da iki ayrı şehirden [ücretsiz kart oyunu olarak](/tr/oyunlar/ciftler-icin-flortoz-sorular/) da oynayabilirsin.",
   "sections": [
     {
       "heading": "Partnerine sorabileceğin 50 flörtöz soru",
@@ -47,7 +47,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Oyuncu: takılmalar ve tavlama replikleri"
+          "text": "Şakacı: takılmalar ve tavlama replikleri"
         },
         {
           "type": "ul",
@@ -107,7 +107,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "**Oyuncu** soruları için görüntülü görüşmeyi kullanın. Ses tonu, bir sırıtış ve havaya kalkan bir kaş işin yarısını halleder.",
+            "**Şakacı** soruları için görüntülü görüşmeyi kullanın. Ses tonu, bir sırıtış ve havaya kalkan bir kaş işin yarısını halleder.",
             "Öğleden sonra mesajla tek bir soru gönderin, akşam üzerine konuşun. Beklemek de keyfin parçası.",
             "“Güzel görünüyorsun” gibi genel sözler yerine somut bir ayrıntıyla cevap ver (“şu ucundan ip sarkan yeşil kazağın”).",
             "Sesli mesajları deneyin. Bir kahkahayı ya da kısa bir duraksamayı duymak, upuzun bir mesajdan çok daha samimidir.",
@@ -152,7 +152,7 @@ const article: TranslatedArticle = {
               "Isınma, yeni ilişkiler, ilk telefon görüşmeleri"
             ],
             [
-              "**Oyuncu**",
+              "**Şakacı**",
               "Atışmalar, tavlama replikleri, tatlı rekabet",
               "Kahkaha, oyun geceleri, mesajlaşma"
             ],
@@ -162,7 +162,7 @@ const article: TranslatedArticle = {
               "Sakin akşamlar, yıldönümleri, evde randevu"
             ]
           ],
-          "caption": "Üç paket de [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda: toplam 80 kart; dilerseniz paketleri karıştırabilirsiniz."
+          "caption": "Üç paket de [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyununda: toplam 80 kart; dilerseniz paketleri karıştırabilirsiniz."
         }
       ]
     },
@@ -172,8 +172,8 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununu aç. İndirme yok, hesap yok.",
-            "Bir paket (Tatlı, Oyuncu, Yakın ya da **Karışık**) ve kart sayısını seç: 10 ya da 20.",
+            "[Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyununu aç. İndirme yok, hesap yok.",
+            "Bir paket (Tatlı, Şakacı, Yakın ya da **Karışık**) ve kart sayısını seç: 10 ya da 20.",
             "**Aynı telefon** ile oynarken telefonu birbirinize uzatın. İki ayrı yerden oynamak için **Çevrimiçi**'yi seç, \"Arkadaşınla oyna\"ya dokun ve davet bağlantısını partnerine gönder.",
             "Kartı sesli okuyun, ikiniz de cevaplayın ve \"Sonraki kart\"a geçin. Keyifli olduğu sürece bir kartta kalabilirsiniz."
           ]

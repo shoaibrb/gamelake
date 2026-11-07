@@ -15,7 +15,7 @@ export const flirty: DeckMeta = {
     en: "flirty-questions-for-couples",
     es: "preguntas-coquetas-para-parejas",
     pt: "perguntas-de-flerte-para-casais",
-    tr: "cifter-icin-florturoz-sorular",
+    tr: "ciftler-icin-flortoz-sorular",
     fr: "questions-coquines-pour-couples",
     de: "flirty-fragen-fuer-paare",
   },
@@ -59,7 +59,7 @@ export const flirty: DeckMeta = {
     },
     {
       id: "fq_playful",
-      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Oyuncu", fr: "Espiègle", de: "Verspielt" },
+      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt" },
       eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche" },
     },
     {

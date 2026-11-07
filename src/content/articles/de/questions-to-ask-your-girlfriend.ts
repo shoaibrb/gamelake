@@ -6,17 +6,17 @@ const article: TranslatedArticle = {
   "game": "knowme",
   "title": "Fragen an die Freundin: 116 Ideen nach Themen",
   "seoTitle": "Fragen an die Freundin: 100+ Ideen | GameLake",
-  "description": "116 Fragen an die Freundin nach Themen: kennenlernen, tiefgründig, lustig, verspielt, über euch und Zukunft. Mit Tipps und kostenlosem Online-Spiel.",
+  "description": "116 Fragen an die Freundin nach Themen: zum Kennenlernen, tiefgründig, lustig, verspielt, über euch und die Zukunft. Mit Tipps und Gratis-Spiel.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **Fragen an die Freundin** sind konkret, neugierig und leicht mit einer kleinen Geschichte zu beantworten: ein Lieblingsding, eine Erinnerung, ein Plan, eine kleine Neckerei. Unten findest du 116 davon in sechs Themen, vom Kennenlernen bis zu Lustigem, Verspieltem und Zukunft. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/wie-gut-kennst-du-mich-fragen/), an einem Handy oder gemeinsam von überall.",
+  "answer": "Die besten **Fragen an die Freundin** sind konkret, neugierig und leicht mit einer kleinen Geschichte zu beantworten: ein Lieblingsding, eine Erinnerung, ein Plan, eine kleine Neckerei. Unten findest du 116 davon in sechs Themen, vom Kennenlernen über Lustiges und Verspieltes bis zur Zukunft. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/wie-gut-kennst-du-mich-fragen/), an einem Handy oder gemeinsam von überall.",
   "sections": [
     {
       "heading": "116 Fragen an die Freundin, nach Themen",
       "blocks": [
         {
           "type": "p",
-          "text": "Such dir einen entspannten Moment, lies eine Frage laut vor und beantworte sie selbst auch: Das klappt besser als Austausch denn als Verhör. Überspring, was nicht passt. Jede Frage ist eine echte Karte aus unseren kostenlosen Paarspielen, und jede Gruppe sagt, aus welchem, damit ihr dort weiterspielen könnt."
+          "text": "Such dir einen entspannten Moment, lies eine Frage laut vor und beantworte sie auch selbst: So wird ein Austausch daraus und kein Verhör. Überspring, was nicht passt. Jede Frage stammt aus einem unserer kostenlosen Paarspiele; bei jeder Gruppe steht, aus welchem, damit ihr dort weiterspielen könnt."
         },
         {
           "type": "h3",
@@ -24,7 +24,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aus [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/), Pakete „Lieblingsdinge“ und „Alltagsgewohnheiten“. Bitte sie, die Antwort zu wählen, die am meisten zu ihr passt, und rate vorher. Die Optionen stehen in Klammern."
+          "text": "Aus [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/), Pakete „Lieblingsdinge“ und „Alltagsgewohnheiten“. Bitte sie, die Antwort zu wählen, die am besten zu ihr passt, und rate vorher. Die Optionen stehen in Klammern."
         },
         {
           "type": "ol",
@@ -59,7 +59,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/). Lass dir Zeit und hake einmal nach, bevor du deine eigene Antwort erzählst."
+          "text": "Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/). Lass dir Zeit und hak einmal nach, bevor du deine eigene Antwort erzählst."
         },
         {
           "type": "ol",
@@ -88,7 +88,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Aus [Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/) (antwortet, indem ihr auf eine von euch zeigt) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) (zustimmen oder nicht, dann verteidigen)."
+          "text": "Aus [Wer würde eher?](/de/spiele/wer-wurde-eher-fragen-fur-paare/) (zeigt gleichzeitig auf den, der es eher tun würde) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) (zustimmen oder widersprechen, dann die eigene Meinung verteidigen)."
         },
         {
           "type": "ol",
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
             "Stimmst du zu oder nicht? „Kosenamen sind süß, je kitschiger desto besser“",
             "Stimmst du zu oder nicht? „Ein handgeschriebener Zettel schlägt jede Nachricht“",
             "Stimmst du zu oder nicht? „Karaoke macht auch Spaß, wenn man nicht singen kann“",
-            "Stimmst du zu oder nicht? „Romkoms werden unterschätzt“",
+            "Stimmst du zu oder nicht? „Romcoms werden unterschätzt“",
             "Stimmst du zu oder nicht? „Ein Roadtrip mit guter Playlist schlägt jeden Flug“"
           ]
         },
@@ -222,8 +222,8 @@ const article: TranslatedArticle = {
           "items": [
             "Schick immer nur eine, am besten eine kurze mit Optionen, wie die Lieblingsdinge aus der ersten Gruppe. Sie ist in einer Sekunde beantwortet.",
             "Lass ihr Raum: Manche Antworten verdienen eine Sprachnachricht oder einen Anruf, und eine späte Antwort ist völlig in Ordnung.",
-            "Beantworte deine eigene Frage auch und halte es verspielt statt im Schnellfeuer.",
-            "Heb dir die tiefgründigen für ein Telefonat oder einen Abend zu zweit auf. Der Ton geht im Text leicht verloren."
+            "Beantworte deine Frage auch selbst und bleib verspielt, statt eine Frage nach der anderen abzufeuern.",
+            "Heb dir die tiefgründigen Fragen für ein Telefonat oder einen Abend zu zweit auf. Der Ton geht im Text leicht verloren."
           ]
         }
       ]
@@ -234,15 +234,15 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Ordne jedem Teil des Abends eine Gruppe zu: Lustiges, während ihr aufs Essen wartet, Fragen über euch beim Dessert, die Zukunft auf dem Heimweg.",
+            "Ordne jedem Teil des Abends eine Gruppe zu: Lustiges, während ihr aufs Essen wartet; Fragen über euch beim Dessert; die Zukunft auf dem Heimweg.",
             "Legt die Handys weg, es sei denn, ihr spielt die Karten von einem Handy aus.",
             "Wählt abwechselnd die nächste Frage aus.",
-            "Hör mit etwas Warmem auf: Sag ihr eine Sache, die dir heute Abend an ihr gefallen hat."
+            "Beende den Abend mit etwas Liebem: Sag ihr, was dir heute Abend an ihr besonders gefallen hat."
           ]
         },
         {
           "type": "tip",
-          "text": "Du fragst, du führst kein Vorstellungsgespräch. Wenn sie kurz antwortet, ist das okay: Erzähl selbst etwas, wechsle das Thema oder komm an einem anderen Tag zurück."
+          "text": "Das ist ein Gespräch, kein Vorstellungsgespräch. Wenn sie kurz antwortet, ist das okay: Erzähl selbst etwas, wechsle das Thema oder komm an einem anderen Tag zurück."
         }
       ]
     },
@@ -260,17 +260,17 @@ const article: TranslatedArticle = {
             [
               "Erste Dates und erste Gespräche",
               "**Sie besser kennenlernen** und **Lustig und albern**",
-              "Leicht, schnell zu beantworten, und man erfährt viel."
+              "Leicht, schnell beantwortet und trotzdem aufschlussreich."
             ],
             [
               "Im Chat",
-              "Lieblingsdinge und **Hot Takes**",
+              "**Lieblingsdinge** und **Hot Takes**",
               "Kurz, und die Antwortoptionen sind schon dabei."
             ],
             [
               "Date-Abend",
               "**Süß und verspielt**, dann **Über euch**",
-              "Es steigert sich von verspielt zu nah."
+              "Erst verspielt, dann immer näher."
             ],
             [
               "Telefonat auf Distanz",
@@ -289,9 +289,9 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Öffne [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/) (oder ein anderes Spiel aus den Gruppen oben) und wähle **Ein Handy** oder **Online**.",
-            "Wähle ein Paket (oder **Mix**) und die Zahl der Runden oder Karten und tippe dann auf „Los geht’s“.",
+            "Wähle ein Paket (oder **Mix**) und die Anzahl der Runden oder Karten und tippe dann auf **Los geht’s**.",
             "Online tippst du auf **Mit Freunden spielen**, dann auf **Tisch erstellen**, und schickst ihr den Einladungslink oder den 6-stelligen Code. Sie steigt per Handy oder Computer ein, ganz ohne Konto.",
-            "In den Kartenspielen zum Reden lest ihr jede Karte laut vor, antwortet, hakt einmal nach und tippt auf „Nächste Karte“. Bei „Wie gut kennst du mich?“ und „Hot Takes für Paare“ antwortet ihr beide heimlich, ratet die Wahl der anderen Person und vergleicht dann."
+            "In den Kartenspielen zum Reden lest ihr jede Karte laut vor, antwortet, hakt einmal nach und tippt auf **Nächste Karte**. Bei „Wie gut kennst du mich?“ und „Hot Takes für Paare“ antwortet ihr beide heimlich, ratet, was die andere Person gewählt hat, und vergleicht dann."
           ]
         },
         {
@@ -305,7 +305,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Psychologen erforschen schon lange, wie Nähe entsteht, wenn Menschen nach und nach Persönliches voneinander erfahren. In einer bekannten Studie von 1997 ließen Arthur Aron und Kollegen jeweils zwei Fremde 36 immer persönlichere Fragen beantworten; danach fühlten sie sich einander näher. Das heißt nicht, dass eine Fragenliste Liebe erzeugt. Es spricht aber dafür, dass abwechselnd erzählen, zuhören und sich jedes Mal ein bisschen mehr öffnen ein guter Weg zueinander ist, und genau so sind diese Karten gedacht."
+          "text": "Psychologen erforschen schon lange, wie Nähe entsteht, wenn Menschen nach und nach Persönliches voneinander erfahren. In einer bekannten Studie von 1997 ließen Arthur Aron und Kollegen jeweils zwei Fremde 36 immer persönlichere Fragen beantworten; danach fühlten sie sich einander näher. Das heißt nicht, dass eine Fragenliste Liebe erzeugt. Es spricht aber dafür, dass es verbindet, abwechselnd zu erzählen, zuzuhören und sich jedes Mal ein bisschen mehr zu öffnen. Genau dafür sind diese Karten gedacht."
         }
       ]
     }
@@ -325,7 +325,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie spielt man mit Karten, statt die Fragen nur zu lesen?",
-      "Öffne das Spiel, wähle Ein Handy oder Online, such ein Paket aus und tippe auf Start. Lest jede Karte laut vor und antwortet in euren eigenen Worten; bei den Ratespielen antwortet ihr heimlich und ratet die Wahl der anderen Person."
+      "Öffne das Spiel, wähle **Ein Handy** oder **Online**, such ein Paket aus und tippe auf **Los geht’s**. Lest jede Karte laut vor und antwortet in euren eigenen Worten; bei den Ratespielen antwortet ihr heimlich und ratet die Wahl der anderen Person."
     ],
     [
       "Können wir online oder auf Distanz spielen?",

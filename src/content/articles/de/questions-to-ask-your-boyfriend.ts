@@ -6,17 +6,17 @@ const article: TranslatedArticle = {
   game: "knowme",
   "title": "Fragen an den Freund: über 100 Ideen für Gespräche, Spaß und Flirt",
   "seoTitle": "100+ Fragen an den Freund | GameLake",
-  "description": "109 Fragen an den Freund nach Themen: kennenlernen, tiefgründig, lustig, flirty, zu euch beiden und zur Zukunft. Mit Tipps und kostenlosem Spiel.",
+  "description": "109 Fragen an den Freund nach Themen: zum Kennenlernen, tiefgründig, lustig, zum Flirten, über euch und die Zukunft. Mit Tipps und Gratis-Spiel.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **Fragen an den Freund** sind offen und konkret und fragen nach Geschichten statt nach einem Ja oder Nein. Unten findest du 109 davon in sieben Themen, von leichten Fragen zum Kennenlernen bis zu tiefgründigen, lustigen, flirty und zukunftsbezogenen. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/wie-gut-kennst-du-mich-fragen/) und daraus eine Runde Wie gut kennst du mich? machen.",
+  "answer": "Die besten **Fragen an den Freund** sind offen und konkret und fragen nach Geschichten statt nach einem Ja oder Nein. Unten findest du 109 davon in sieben Themen, von leichten Fragen zum Kennenlernen bis zu tiefgründigen, lustigen, Flirt- und Zukunftsfragen. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/wie-gut-kennst-du-mich-fragen/), zum Beispiel als Runde „Wie gut kennst du mich?“.",
   "sections": [
     {
       "heading": "109 Fragen an den Freund, nach Themen",
       "blocks": [
         {
           "type": "p",
-          "text": "Wähle das Thema, das zur Stimmung passt, lies eine Frage laut vor und lass das Gespräch laufen. Jede Frage unten ist eine echte Karte aus unseren kostenlosen Paarspielen, ihr könnt sie also auch als Karten spielen. Überspringt alles, was er (oder du) nicht beantworten möchte."
+          "text": "Wähle das Thema, das zur Stimmung passt, lies eine Frage laut vor und lass das Gespräch laufen. Jede Frage unten stammt aus unseren kostenlosen Paarspielen, ihr könnt sie also auch als Karten spielen. Überspringt einfach, was einer von euch nicht beantworten möchte."
         },
         {
           "type": "h3",
@@ -229,8 +229,8 @@ const article: TranslatedArticle = {
             "Frag nebenbei, beim Kochen, Spazierengehen oder Autofahren. Nebeneinander zu reden fühlt sich leichter an als ein Gespräch Auge in Auge.",
             "Beantworte deine Fragen auch selbst. Wenn nur einer redet, ist es ein Verhör; wenn ihr abwechselt, ist es ein Gespräch.",
             "Hak einmal nach, bevor ihr weitermacht, zum Beispiel mit „Wie war das für dich?“ oder „Erzähl mir mehr.“ So merkt er, dass du zuhörst.",
-            "Mischt Leichtes und Tiefes. Fangt mit etwas Albernem an, geht zu einer Geschichte über und hebt euch eine flirty Frage für später auf.",
-            "Lass ihn passen und hör auf, wenn die Antworten kürzer werden. Keine Punkte, kein Urteilen und kein Abgleichen seiner Antworten mit dem, was du hören wolltest."
+            "Mischt Leichtes und Tiefes. Fangt mit etwas Albernem an, geht zu einer Geschichte über und hebt euch eine Flirtfrage für später auf.",
+            "Lass ihn auch mal passen und hör auf, wenn die Antworten kürzer werden. Keine Punkte, kein Urteilen und kein Abgleichen seiner Antworten mit dem, was du hören wolltest."
           ]
         },
         {
@@ -244,7 +244,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Wenn sich eine Liste noch wie ein Verhör anfühlt, macht ein Spiel daraus. In [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/) antwortet jeder über sich selbst und rät dann die Antwort des anderen. Die Karten sehen aus wie das Quiz oben, zum Beispiel „Mein liebstes Heißgetränk ist …“ mit vier Antworten. Löst die Antworten gemeinsam auf, zählt die Treffer, wenn ihr wollt, und sprecht über die Überraschungen."
+          "text": "Wenn sich eine Liste noch wie ein Verhör anfühlt, macht ein Spiel daraus. In [Wie gut kennst du mich?](/de/spiele/wie-gut-kennst-du-mich-fragen/) antwortet jeder über sich selbst und rät dann die Antwort des anderen. Die Karten funktionieren wie das Quiz oben, zum Beispiel „Mein liebstes Heißgetränk ist …“ mit vier Antworten. Löst die Antworten gemeinsam auf, zählt die Treffer, wenn ihr wollt, und sprecht über die Überraschungen."
         },
         {
           "type": "p",
@@ -315,7 +315,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie stelle ich meinem Freund Fragen, ohne dass es wie ein Verhör wirkt?",
-      "Wechselt euch ab, beantworte die Fragen auch selbst, hak einmal nach und probiert es nebenbei, etwa beim Kochen oder Spazierengehen. Auch eine Mischung aus leichten und tiefen Fragen hilft."
+      "Wechselt euch ab: Beantworte deine Fragen auch selbst und hak einmal nach. Am leichtesten geht es nebenbei, etwa beim Kochen oder Spazierengehen, und mit einer Mischung aus leichten und tiefen Fragen."
     ],
     [
       "Was kann ich meinen Freund fragen, um ihn besser kennenzulernen?",

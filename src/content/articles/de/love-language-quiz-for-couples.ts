@@ -9,7 +9,7 @@ const article: TranslatedArticle = {
   description: "Kostenloser Liebessprachen-Test für Paare: die fünf Liebessprachen erklärt, Merkmale zu jeder, 44 Alltagsfragen und kleine Ideen, Liebe zu zeigen.",
   published: "2026-11-07",
   updated: "2026-11-07",
-  answer: "Ein **Liebessprachen-Test** hilft dir zu merken, welche von fünf alltäglichen Arten, Liebe zu zeigen, dir am meisten bedeutet: Lob und Anerkennung, Zeit zu zweit, Geschenke, Hilfsbereitschaft und Körperkontakt. Am besten macht ihr ihn gemeinsam: Du wählst, was dir in echten Momenten am meisten bedeuten würde, rätst die Wahl deines Partners und ihr sprecht über die Unterschiede. Unten findest du einen kurzen Selbstcheck, 44 Alltagsfragen und Ideen zu jeder Sprache, oder du kannst den [Liebessprachen-Test kostenlos online als Paar machen](/de/spiele/liebessprachen-test/).",
+  answer: "Ein **Liebessprachen-Test** hilft dir herauszufinden, welche von fünf alltäglichen Arten, Liebe zu zeigen, dir am meisten bedeutet: Lob und Anerkennung, Zeit zu zweit, Geschenke, Hilfsbereitschaft und Körperkontakt. Am besten macht ihr ihn gemeinsam: Du wählst, was dir in echten Momenten am meisten bedeuten würde, rätst, was dein Schatz gewählt hat, und ihr sprecht über die Unterschiede. Unten findest du einen kurzen Selbstcheck, 44 Alltagsfragen und Ideen zu jeder Sprache, oder du kannst den [Liebessprachen-Test kostenlos online als Paar machen](/de/spiele/liebessprachen-test/).",
   sections: [
     {
       heading: "Die fünf Liebessprachen auf einen Blick",
@@ -26,7 +26,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Die meisten Menschen mögen alle fünf. Die Idee ist nur, dass bei jedem eine oder zwei stärker ankommen und dass Partner oft unterschiedlich sind. Wenn du die Favoriten deines Partners kennst, erreicht deine Zuneigung ihn so, wie er sie am besten versteht.",
+          text: "Die meisten Menschen mögen alle fünf. Die Idee ist nur, dass bei jedem eine oder zwei besonders stark ankommen und dass das in einer Beziehung oft nicht dieselben sind. Wenn du weißt, welche deinem Schatz am meisten bedeuten, kommt deine Zuneigung genau so an, wie sie gemeint ist.",
         },
       ],
     },
@@ -40,7 +40,7 @@ const article: TranslatedArticle = {
         {
           type: "ol",
           items: [
-            "Jede Karte beschreibt einen Moment, etwa einen harten Tag, einen Geburtstag oder einen faulen Sonntag, mit vier Arten, wie dein Partner Liebe zeigen könnte.",
+            "Jede Karte beschreibt einen Moment, etwa einen harten Tag, einen Geburtstag oder einen faulen Sonntag, dazu vier Arten, wie dein Schatz Liebe zeigen könnte.",
             "Ihr wählt beide heimlich die Antwort, die euch in diesem Moment am meisten bedeuten würde.",
             "Dann rät jeder die Wahl des anderen.",
             "Die Auflösung zeigt beide Antworten. Treffer sind schön; unterschiedliche Antworten sind der beste Teil, weil sie etwas Neues zum Nachfragen bieten.",
@@ -48,7 +48,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Nach 8 oder 12 Karten zeigt sich meist ein Muster: Vielleicht wählt einer von euch immer Umarmungen und der andere eine Aufgabe weniger auf der Liste. Es gibt keine richtigen Antworten und keine Punkte dafür, wer mehr liebt, nur dafür, wie gut ihr einander lest.",
+          text: "Nach 8 oder 12 Karten zeigt sich meist ein Muster: Vielleicht wählt einer von euch immer Umarmungen und der andere eine Aufgabe weniger auf der Liste. Es gibt keine richtigen Antworten und keine Punkte dafür, wer mehr liebt, nur dafür, wie gut ihr euch kennt.",
         },
       ],
     },
@@ -57,16 +57,16 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Lies die Merkmale unten. Die Sprache, bei der du am meisten nickst, ist wahrscheinlich eine deiner. Viele erkennen sich in zwei wieder.",
+          text: "Lies die Merkmale unten. Die Sprache, bei der du am meisten nickst, gehört wahrscheinlich zu deinen. Viele erkennen sich in zwei wieder.",
         },
         { type: "h3", text: "Lob und Anerkennung könnte deine sein, wenn …" },
         {
           type: "ul",
           items: [
             "du liebe Nachrichten aufhebst und noch einmal liest.",
-            "ein ehrliches „Ich bin stolz auf dich“ deinen ganzen Tag drehen kann.",
+            "ein ehrliches „Ich bin stolz auf dich“ dir den ganzen Tag retten kann.",
             "harte Worte länger an dir haften, als dir lieb ist.",
-            "du bemerkst, wenn dein Einsatz unerwähnt bleibt.",
+            "es dir auffällt, wenn niemand deinen Einsatz erwähnt.",
           ],
         },
         { type: "h3", text: "Zeit zu zweit könnte deine sein, wenn …" },
@@ -75,7 +75,7 @@ const article: TranslatedArticle = {
           items: [
             "dein liebster Plan einfach „wir zwei, ohne Handy“ ist.",
             "ein abgesagtes Date mehr wehtut als ein vergessenes Geschenk.",
-            "du dich fern fühlst, wenn dein Partner da ist, aber mit den Gedanken woanders.",
+            "du dich allein fühlst, wenn dein Schatz zwar da ist, aber mit den Gedanken woanders.",
             "lange Spaziergänge und langsame Abendessen sich wie die schönste Art von Liebe anfühlen.",
           ],
         },
@@ -93,10 +93,10 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "das Geschirr, das ungefragt gespült wurde, dir zutiefst romantisch vorkommt.",
+            "ungefragt gespültes Geschirr für dich pure Romantik ist.",
             "„Lass mich das machen“ einer deiner Lieblingssätze ist.",
             "du dich am meisten umsorgt fühlst, wenn deine Last leichter wird.",
-            "ein gebrochenes Hilfsversprechen dich mehr stört als fehlende Komplimente.",
+            "ein nicht eingehaltenes „Ich mach das“ dich mehr stört als fehlende Komplimente.",
           ],
         },
         { type: "h3", text: "Körperkontakt könnte deine sein, wenn …" },
@@ -104,19 +104,19 @@ const article: TranslatedArticle = {
           type: "ul",
           items: [
             "eine lange Umarmung mehr in Ordnung bringt als alle Worte.",
-            "du ganz unbewusst nach der Hand deines Partners greifst.",
-            "dichtes Sitzen auf dem Sofa wichtiger ist als das, was ihr schaut.",
-            "Tage ohne Berührung dich fern fühlen lassen, auch wenn ihr nebeneinander seid.",
+            "du ganz unbewusst nach der Hand deines Schatzes greifst.",
+            "es dir auf dem Sofa wichtiger ist, eng beieinanderzusitzen, als was ihr schaut.",
+            "du dich an Tagen ohne Berührung fern fühlst, auch wenn ihr nebeneinander seid.",
           ],
         },
         {
           type: "tip",
-          text: "Achte auch darauf, wie du selbst Liebe zeigst. Oft geben wir Liebe so, wie wir sie selbst gern bekommen. Was du für deinen Partner tust, ist also ein guter Hinweis auf deine Sprache, und was er für dich tut, auf seine.",
+          text: "Achte auch darauf, wie du selbst Liebe zeigst. Oft geben wir Liebe so, wie wir sie selbst gern bekommen. Was du für deinen Schatz tust, verrät also viel über deine Sprache, und was dein Schatz für dich tut, über seine.",
         },
       ],
     },
     {
-      heading: "44 Fragen für den Liebessprachen-Test für Paare",
+      heading: "44 Fragen aus dem Liebessprachen-Test für Paare",
       blocks: [
         {
           type: "p",
@@ -186,15 +186,15 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "Fragt nach jeder Auflösung „Warum diese?“. Die Gründe sind oft spannender als die Wahl.",
-            "Antworte für heute, nicht für dein Idealbild. Bedürfnisse ändern sich mit Stress, Distanz und Lebensphasen.",
-            "Achtet auf die Überraschungen: Falsch zu raten ist kein Scheitern, es ist das Nützlichste, was ihr lernt.",
+            "Fragt nach jeder Auflösung: „Warum gerade das?“ Die Gründe sind oft spannender als die Wahl selbst.",
+            "Antworte so, wie es dir heute geht, nicht wie im Idealfall. Bedürfnisse ändern sich mit Stress, Distanz und Lebensphasen.",
+            "Achtet auf die Überraschungen: Ein falscher Tipp ist kein Scheitern, sondern oft das Wertvollste, was ihr dabei lernt.",
             "Sucht euch aus der Tabelle unten füreinander eine kleine Idee aus und probiert sie diese Woche aus.",
           ],
         },
         {
           type: "tip",
-          text: "Eine kleine Geste in der Sprache deines Partners bedeutet oft mehr als eine große in deiner. Liebt er Hilfsbereitschaft, kann der rausgebrachte Müll mehr wert sein als ein Blumenstrauß.",
+          text: "Eine kleine Geste in der Sprache deines Schatzes bedeutet oft mehr als eine große in deiner. Zählt dort Hilfsbereitschaft, kann der rausgebrachte Müll mehr wert sein als ein Blumenstrauß.",
         },
       ],
     },
@@ -205,13 +205,13 @@ const article: TranslatedArticle = {
           type: "table",
           head: ["Liebessprache", "Kleine Alltagsideen", "Wird leicht übersehen"],
           rows: [
-            ["**Lob und Anerkennung**", "Ein Zettel in der Tasche, eine Nachricht, was du an ihm bewunderst, ein „Danke“ für etwas Alltägliches", "Es laut sagen, nicht nur denken"],
+            ["**Lob und Anerkennung**", "Ein Zettel in der Tasche, eine Nachricht über etwas, das du bewunderst, ein „Danke“ für etwas Alltägliches", "Es laut sagen, nicht nur denken"],
             ["**Zeit zu zweit**", "Handys weg beim Essen, ein kurzer Spaziergang, ein Abend pro Woche nur für euch", "Wirklich da sein, nicht nur im selben Raum"],
             ["**Geschenke**", "Der Lieblingssnack, eine Blume, ein kleines Mitbringsel aus deinem Tag", "Sich Details merken, die nebenbei erwähnt wurden"],
             ["**Hilfsbereitschaft**", "Eine Aufgabe ungefragt erledigt, Kaffee gekocht, eine Besorgung übernommen", "Das einhalten, was du angeboten hast"],
             ["**Körperkontakt**", "Eine lange Umarmung an der Tür, Händchenhalten, dicht nebeneinandersitzen", "Kleine Berührungen über den Tag, nicht nur abends"],
           ],
-          caption: "Probiere eine Idee aus der Zeile deines Partners, nicht aus deiner.",
+          caption: "Probiere eine Idee aus der Zeile deines Schatzes, nicht aus deiner.",
         },
       ],
     },
@@ -223,14 +223,14 @@ const article: TranslatedArticle = {
           items: [
             "Öffne den [Liebessprachen-Test](/de/spiele/liebessprachen-test/) und wähle **Ein Handy** oder **Online**.",
             "Wähle ein Paket (oder **Mix**) und 8 oder 12 Runden und tippe auf **Los geht’s**.",
-            "Auf einem Handy wählt ihr heimlich und reicht es weiter. Online tippst du auf **Mit Freunden spielen** und dann auf **Tisch erstellen** und schickst deinem Partner den Einladungslink oder den 6-stelligen Code. Er tritt mit Handy oder Computer bei, ganz ohne Konto.",
-            "Wähle deine Antwort, rate die deines Partners und seht beide bei der Auflösung.",
+            "Auf einem Handy wählt ihr heimlich und reicht es weiter. Online tippst du auf **Mit Freunden spielen** und dann auf **Tisch erstellen** und schickst deinem Schatz den Einladungslink oder den 6-stelligen Code. Beitreten geht per Handy oder Computer, ganz ohne Konto.",
+            "Wähle deine Antwort und rate die deines Schatzes; bei der Auflösung seht ihr beide Antworten.",
             "Am Ende tippst du auf **Nochmal spielen** oder **Weiter entdecken** für frische Karten.",
           ],
         },
         {
           type: "p",
-          text: "Das Spiel hat 60 Karten in vier Paketen mit je 15. Wenn ihr gern die Antworten des anderen erratet, probiert [wie gut kennst du deinen Partner](/de/ratgeber/wie-gut-kennst-du-deinen-partner/) und unsere [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/); für längere Gespräche gibt es die [tiefgründigen Fragen für Paare](/de/ratgeber/tiefgruendige-fragen-fuer-paare/) oder alle [Spiele für Paare](/de/spiele-fuer-paare/).",
+          text: "Das Spiel hat 60 Karten in vier Paketen mit je 15. Wenn ihr gern die Antworten des anderen erratet, schaut in unsere Ratgeber [Wie gut kennst du deinen Partner?](/de/ratgeber/wie-gut-kennst-du-deinen-partner/) und [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/); für längere Gespräche gibt es die [tiefgründigen Fragen für Paare](/de/ratgeber/tiefgruendige-fragen-fuer-paare/) oder alle [Spiele für Paare](/de/spiele-fuer-paare/).",
         },
       ],
     },
@@ -239,7 +239,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die fünf Liebessprachen stammen aus einem Buch des Eheberaters Gary Chapman von 1992, und die Idee ist seither ein beliebter Weg für Paare geworden, darüber zu sprechen, was sie sich geliebt fühlen lässt. Die Forschung zum Modell ist gemischt: Studien deuten darauf hin, dass die meisten Menschen alle fünf Arten schätzen und nicht sauber in einen Typ passen und dass gleiche „Sprachen“ allein keine glückliche Beziehung vorhersagen. Seht jeden Liebessprachen-Test, auch unseren, deshalb als Gesprächshilfe und nicht als wissenschaftlichen Test. Sein Wert liegt in der Frage, die er öffnet: Was würde dich heute geliebt fühlen lassen?",
+          text: "Die fünf Liebessprachen stammen aus einem Buch des Eheberaters Gary Chapman von 1992, und die Idee ist seither ein beliebter Weg für Paare geworden, darüber zu sprechen, wodurch sie sich geliebt fühlen. Die Forschungslage zum Modell ist uneinheitlich: Studien deuten darauf hin, dass die meisten Menschen alle fünf Arten schätzen und sich nicht eindeutig einem Typ zuordnen lassen und dass gleiche „Sprachen“ allein keine glückliche Beziehung vorhersagen. Seht jeden Liebessprachen-Test, auch unseren, deshalb als Gesprächshilfe und nicht als wissenschaftliche Diagnose. Sein Wert liegt in der Frage, die er aufwirft: Wodurch würdest du dich heute geliebt fühlen?",
         },
       ],
     },
@@ -251,7 +251,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Wie finde ich meine Liebessprache heraus?",
-      "Achte darauf, was dich am meisten berührt, was dir fehlt, wenn es wegfällt, und wie du anderen von selbst Liebe zeigst. Ein Test mit Alltagsmomenten, wie die Karten oben, macht das Muster leichter erkennbar, besonders wenn du ihn mit deinem Partner machst.",
+      "Achte darauf, was dich am meisten berührt, was dir fehlt, wenn es wegfällt, und wie du anderen von selbst Liebe zeigst. Ein Test mit Alltagsmomenten, wie die Karten oben, macht das Muster leichter erkennbar, besonders wenn du ihn mit deinem Schatz machst.",
     ],
     [
       "Gibt es einen kostenlosen Liebessprachen-Test für Paare?",
@@ -259,15 +259,15 @@ const article: TranslatedArticle = {
     ],
     [
       "Können wir den Test online oder auf Distanz machen?",
-      "Ja. Wähle **Online**, tippe auf **Mit Freunden spielen**, erstelle einen Tisch und schick deinem Partner den Link. Jeder spielt auf dem eigenen Handy, und die Antworten werden im selben Moment aufgelöst. Das Paket Wenn wir uns vermissen ist für Zeiten getrennt voneinander gedacht.",
+      "Ja. Wähle **Online**, tippe auf **Mit Freunden spielen**, erstelle einen Tisch und schick deinem Schatz den Link. Jeder spielt auf dem eigenen Handy, und die Antworten werden im selben Moment aufgelöst. Das Paket „Wenn wir uns vermissen“ ist für Zeiten gedacht, in denen ihr getrennt seid.",
     ],
     [
       "Ist der Liebessprachen-Test wissenschaftlich?",
-      "Nein. Er ist eine beliebte Idee, kein validierter psychologischer Test, und die Forschung dazu ist gemischt. Am besten funktioniert er als freundlicher Gesprächsanfang darüber, was jeden von euch geliebt fühlen lässt.",
+      "Nein. Er ist eine beliebte Idee, kein validierter psychologischer Test, und die Forschungslage dazu ist uneinheitlich. Am besten funktioniert er als freundlicher Einstieg in ein Gespräch darüber, wodurch sich jeder von euch geliebt fühlt.",
     ],
     [
       "Was, wenn wir unterschiedliche Liebessprachen haben?",
-      "Das ist sehr häufig und kein Grund zur Sorge. Es heißt nur, dass ihr Liebe auf verschiedene Weise zeigt. Wenn du die Favoriten deines Partners kennst, kannst du Gesten wählen, die ihn erreichen, und er kann dasselbe für dich tun.",
+      "Das ist sehr häufig und kein Grund zur Sorge. Es heißt nur, dass ihr Liebe auf verschiedene Weise zeigt. Wenn ihr die Favoriten des anderen kennt, könnt ihr Gesten wählen, die wirklich ankommen.",
     ],
   ],
   related: ["how-well-do-you-know-your-partner", "deep-questions-for-couples", "long-distance-relationship-questions"],

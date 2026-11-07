@@ -5,7 +5,7 @@ const article: TranslatedArticle = {
   "slug": "fragen-fuer-paare",
   "game": "deepquestions",
   "title": "Fragen für Paare: über 100 Fragen für euer Gespräch zu zweit",
-  "seoTitle": "Fragen für Paare: über 100 Fragen | GameLake",
+  "seoTitle": "Fragen für Paare: 100+ Ideen fürs Gespräch | GameLake",
   "description": "Über 100 Fragen für Paare: wöchentlicher Check-in, Werte, Nähe, Versöhnen, Zukunft und Spaß. Mit 20-Minuten-Routine und kostenlos online spielbar.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
@@ -16,7 +16,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Sucht euch eine Gruppe aus, lest eine Frage laut vor und antwortet in euren eigenen Worten. Überspringt, was ihr nicht beantworten möchtet. Jede Frage unten ist eine echte Karte aus den Paar-Spielen von GameLake, ihr könnt sie also auch als Karten spielen."
+          "text": "Sucht euch eine Gruppe aus, lest eine Frage laut vor und antwortet in euren eigenen Worten. Überspringt, was ihr nicht beantworten möchtet. Jede Frage unten ist eine echte Karte aus den Paarspielen von GameLake, ihr könnt sie also auch als Karten spielen."
         },
         {
           "type": "h3",
@@ -54,7 +54,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Um zu erfahren, was jede und jeden von euch prägt: Überzeugungen, Gewohnheiten und die Menschen und Jahre dahinter. Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/)."
+          "text": "Was jede und jeden von euch geprägt hat: Überzeugungen, Gewohnheiten und die Menschen und Jahre dahinter. Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/)."
         },
         {
           "type": "ol",
@@ -86,7 +86,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Um die zarten Dinge laut auszusprechen. Bei den Liebessprachen-Karten wählt jede Person die Antwort, die am besten passt. Aus [36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/), [Unsere Geschichte: Erinnerungen](/de/spiele/fragen-zum-jahrestag-fuer-paare/), [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) und [Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)."
+          "text": "Für die zarten Dinge, die man selten laut ausspricht. Bei den Liebessprachen-Karten wählt jede Person die Antwort, die am besten passt. Aus [36 Fragen zum Verlieben](/de/spiele/36-fragen-zum-verlieben/), [Unsere Geschichte: Erinnerungen](/de/spiele/fragen-zum-jahrestag-fuer-paare/), [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) und [Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)."
         },
         {
           "type": "ol",
@@ -117,7 +117,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Nutzt sie, wenn es ruhig ist, nie mitten im Streit. Sie helfen, darüber zu sprechen, wie ihr uneins seid, nicht wer recht hatte. Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/), [Unsere Geschichte: Erinnerungen](/de/spiele/fragen-zum-jahrestag-fuer-paare/), [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) und [Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)."
+          "text": "Nutzt sie, wenn es ruhig ist, nie mitten im Streit. Sie helfen euch, darüber zu sprechen, wie ihr streitet, statt darüber, wer recht hatte. Aus [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/), [Unsere Geschichte: Erinnerungen](/de/spiele/fragen-zum-jahrestag-fuer-paare/), [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) und [Liebessprachen-Test für Paare](/de/spiele/liebessprachen-test/)."
         },
         {
           "type": "ol",
@@ -177,7 +177,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Für ein Lachen am Ende eines Gesprächs. Bei den Karten Rote Flagge / Grüne Flagge sagt, was es für euch ist und warum. Aus [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) und [Rote oder grüne Flagge](/de/spiele/rote-oder-gruene-flagge/)."
+          "text": "Für ein Lachen am Ende eines Gesprächs. Bei den Flaggen-Karten entscheidet ihr: grüne oder rote Flagge? Und warum? Aus [Fernbeziehung: Fragen für Paare](/de/spiele/fernbeziehung-fragen/) und [Rote oder grüne Flagge](/de/spiele/rote-oder-gruene-flagge/)."
         },
         {
           "type": "ol",
@@ -223,7 +223,7 @@ const article: TranslatedArticle = {
             [
               "1. Zeit festlegen",
               "1 Min.",
-              "Jede Woche derselbe Tag und dieselbe Uhrzeit, Handys weg, ein Getränk in der Hand. Der Sonntagabend passt für viele Paare."
+              "Fester Tag und feste Uhrzeit, Handys weg, ein Getränk in der Hand (oft passt der Sonntagabend)."
             ],
             [
               "2. Wertschätzen",
@@ -238,7 +238,7 @@ const article: TranslatedArticle = {
             [
               "4. Um eine Sache bitten",
               "3 Min.",
-              "Jede Person nennt eine Kleinigkeit, die nächste Woche helfen würde. Einigt euch darauf oder macht einen anderen Vorschlag."
+              "Jede Person nennt eine Kleinigkeit, die nächste Woche helfen würde, und ihr einigt euch darauf oder auf eine Alternative."
             ],
             [
               "5. Leicht enden",
@@ -256,16 +256,16 @@ const article: TranslatedArticle = {
         {
           "type": "ol",
           "items": [
-            "Legt die Handys weg oder mit dem Display nach unten. Aufmerksamkeit ist das ganze Geschenk.",
+            "Legt die Handys weg oder mit dem Display nach unten. Eure Aufmerksamkeit ist das eigentliche Geschenk.",
             "Lass die andere Person ausreden. Eine Pause ist keine Einladung, dazwischenzureden.",
             "Stell eine Nachfrage, bevor du deine eigene Antwort gibst: „Wie war das für dich?“ oder „Erzähl mehr.“",
-            "Sprich von dir („Ich habe mich ... gefühlt“, „Ich würde mir wünschen ...“) statt „Du machst immer ...“.",
+            "Sprich von dir („Ich habe mich … gefühlt“, „Ich würde mir wünschen …“), statt „Du machst immer …“ zu sagen.",
             "Sagt am Ende Danke, auch für Antworten, die schwer auszusprechen waren."
           ]
         },
         {
           "type": "tip",
-          "text": "Ihr dürft immer passen. Eine übersprungene Frage ist eine gute Entscheidung, kein Scheitern. Wenn ein Thema wehtut, hört auf und kommt an einem anderen Tag zurück. Fragen sind ein warmer Einstieg ins Gespräch, aber kein Ersatz dafür, mit einer qualifizierten Person zu sprechen, wenn es euch schwerfällt."
+          "text": "Ihr dürft immer passen. Eine übersprungene Frage ist eine gute Entscheidung, kein Scheitern. Wenn ein Thema wehtut, hört auf und kommt an einem anderen Tag zurück. Fragen sind ein warmer Einstieg ins Gespräch, aber kein Ersatz für professionelle Unterstützung wie eine Paarberatung, wenn es zwischen euch schwierig ist."
         }
       ]
     },
@@ -322,14 +322,14 @@ const article: TranslatedArticle = {
           "type": "ol",
           "items": [
             "Öffnet [Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) (oder eines der oben genannten Spiele) und wählt **Ein Handy** oder **Online**.",
-            "Wählt ein Paket (oder **Mix**) und 10 oder 20 Karten und tippt dann auf „Los geht’s“.",
-            "Online tippt einer von euch auf „Mit Freunden spielen“, dann auf „Tisch erstellen“, und schickt den Einladungslink oder den Code. Die andere Person steigt per Handy oder Computer ein, ganz ohne Konto.",
-            "Lest jede Karte laut vor, antwortet in euren eigenen Worten, hakt einmal nach und tippt auf „Nächste Karte“. Bei den Ratespielen antwortet jede Person erst heimlich und rät dann die Antwort der anderen."
+            "Wählt ein Paket (oder **Mix**) und 10 oder 20 Karten und tippt dann auf **Los geht’s**.",
+            "Online tippt einer von euch auf **Mit Freunden spielen**, dann auf **Tisch erstellen**, und schickt den Einladungslink oder den Code. Die andere Person steigt per Handy oder Computer ein, ganz ohne Konto.",
+            "Lest jede Karte laut vor, antwortet in euren eigenen Worten, hakt einmal nach und tippt auf **Nächste Karte**. Bei den Ratespielen antwortet jede Person erst heimlich und rät dann die Antwort der anderen."
           ]
         },
         {
           "type": "p",
-          "text": "[Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) hat 100 Fragen in vier Paketen und zählt keine Punkte: Es führt euch einfach von Karte zu Karte. Wenn ihr auch Ratespiele mögt, probiert unsere [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/), [Wie gut kennst du deinen Partner?](/de/ratgeber/wie-gut-kennst-du-deinen-partner/) oder die ganze Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
+          "text": "[Tiefgründige Fragen für Paare](/de/spiele/tiefgruendige-fragen-fuer-paare/) hat 100 Fragen in vier Paketen und zählt keine Punkte: Es führt euch einfach von Karte zu Karte. Wenn ihr auch Ratespiele mögt, schaut in unsere Ratgeber [Dies-oder-Das-Fragen für Paare](/de/ratgeber/dies-oder-das-fragen-fuer-paare/), [Wie gut kennst du deinen Partner?](/de/ratgeber/wie-gut-kennst-du-deinen-partner/) oder die ganze Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
         }
       ]
     },
@@ -338,7 +338,7 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Forschende untersuchen seit Langem, wie es Menschen hilft, sich nah zu fühlen, wenn sie Persönliches Schritt für Schritt teilen. In einer bekannten Studie von 1997 ließ der Psychologe Arthur Aron mit seinem Team Paare einander fremder Menschen 36 Fragen beantworten, die nach und nach persönlicher wurden, und die Paare fühlten sich danach näher. Das heißt nicht, dass irgendeine Fragenliste Liebe erzeugt. Es spricht aber dafür, dass Abwechseln, Zuhören und jedes Mal ein bisschen mehr zu teilen ein guter Weg ist, sich zu verbinden. Die Liebessprachen-Karten greifen eine beliebte Idee des Autors Gary Chapman auf: Menschen fühlen sich oft auf unterschiedliche Weise geliebt, etwa durch Worte, Zeit, Geschenke, Hilfe oder Berührung. Das ist eher ein praktischer Gesprächseinstieg als ein wissenschaftlicher Test."
+          "text": "Forschende untersuchen seit Langem, wie es Menschen hilft, sich nah zu fühlen, wenn sie Persönliches Schritt für Schritt teilen. In einer bekannten Studie von 1997 ließ der Psychologe Arthur Aron mit seinem Team jeweils zwei Fremde 36 Fragen beantworten, die nach und nach persönlicher wurden; danach fühlten sie sich einander näher. Das heißt nicht, dass irgendeine Fragenliste Liebe erzeugt. Es spricht aber dafür, dass es verbindet, abwechselnd zu erzählen, zuzuhören und jedes Mal ein bisschen mehr von sich zu zeigen. Die Liebessprachen-Karten greifen eine beliebte Idee des Autors Gary Chapman auf: Menschen fühlen sich oft auf unterschiedliche Weise geliebt, etwa durch Worte, Zeit, Geschenke, Hilfe oder Berührung. Das ist eher ein praktischer Gesprächseinstieg als ein wissenschaftlicher Test."
         }
       ]
     }
@@ -346,23 +346,23 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Welche guten Fragen kann man seinem Partner oder seiner Partnerin stellen?",
-      "Gute Fragen sind offen und konkret, etwa „Welche Kleinigkeit von mir lässt dich spüren, dass du geliebt wirst?“ oder „Wofür wünschst du dir mehr gemeinsame Zeit?“. Sie fragen nach Geschichten und Bedürfnissen, nicht nach Ja oder Nein. Dieser Ratgeber enthält 107, nach Anlass geordnet."
+      "Gute Fragen sind offen und konkret, etwa „Wie könnte ich dich gerade jetzt besser unterstützen?“ oder „Wofür wünschst du dir, dass wir mehr Zeit hätten?“. Sie fragen nach Geschichten und Bedürfnissen, nicht nach Ja oder Nein. Dieser Ratgeber enthält 107, nach Anlass geordnet."
     ],
     [
       "Welche Fragen können wir uns jede Woche stellen?",
-      "Probiert zwei oder drei aus der Check-in-Gruppe, zum Beispiel was ihr wertgeschätzt habt, was diese Woche am meisten geholfen hat und eine Kleinigkeit, die nächste Woche helfen würde. Haltet es bei etwa 20 Minuten und endet mit etwas Leichtem."
+      "Nehmt zwei oder drei aus der Check-in-Gruppe. Sagt vorher, was ihr diese Woche aneinander geschätzt habt, und zum Schluss, welche Kleinigkeit nächste Woche helfen würde. Nach etwa 20 Minuten hört ihr mit etwas Leichtem auf."
     ],
     [
       "Wie spielt man die Fragenkarten online?",
-      "Öffnet das Spiel, wählt Online, tippt auf Mit Freunden spielen und Tisch erstellen und schickt den Link oder den Code. Ihr seht dieselbe Karte gleichzeitig, lest sie laut vor und antwortet in eigenen Worten. Es gibt keine Punkte."
+      "Öffnet das Spiel, wählt **Online**, tippt auf **Mit Freunden spielen** und **Tisch erstellen** und schickt den Link oder den Code. Ihr seht dieselbe Karte gleichzeitig, lest sie laut vor und antwortet in eigenen Worten. Es gibt keine Punkte."
     ],
     [
       "Was, wenn eine Frage zum Streit führt?",
-      "Macht eine Pause. Kommt auf die Frage zurück, wenn ihr beide ruhig seid, oder überspringt sie. Die Gruppe zum sanften Streiten und Versöhnen ist für ruhige Momente gedacht, und die Karten ersetzen keine Unterstützung durch eine qualifizierte Person, wenn es euch schwerfällt."
+      "Macht eine Pause. Kommt auf die Frage zurück, wenn ihr beide ruhig seid, oder überspringt sie. Die Gruppe zum sanften Streiten und Versöhnen ist für ruhige Momente gedacht, und die Karten ersetzen keine professionelle Unterstützung wie eine Paarberatung, wenn es zwischen euch schwierig ist."
     ],
     [
       "Können wir online oder auf Distanz spielen?",
-      "Ja. Wählt Online, erstellt einen Tisch und schickt den Link. Ihr seht dieselbe Karte gleichzeitig von überall, was gut zu einem Videoanruf passt."
+      "Ja. Wählt **Online**, erstellt einen Tisch und schickt den Link. Ihr seht dieselbe Karte gleichzeitig von überall, was gut zu einem Videoanruf passt."
     ],
     [
       "Ist es kostenlos?",

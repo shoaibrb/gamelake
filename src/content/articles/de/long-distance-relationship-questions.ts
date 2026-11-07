@@ -99,7 +99,7 @@ const article: TranslatedArticle = {
         { type: "p", text: "Nicht jeder Call braucht einen Plan, aber eine lockere Routine hilft, wenn Zeitzonen und Termine wenig Spielraum lassen. Diese hier passt in etwa 30 Minuten:" },
         { type: "table", head: ["Moment", "Was tun", "Zeit"], rows: [
           ["**Vorher**", "Uhrzeit ausmachen, Handys laden, etwas zu trinken und zu knabbern holen. Macht euch ruhig ein bisschen schick.", "5 Min."],
-          ["**Start**", "Zeigt euch eure Aussicht oder euren Teller: je eine Karte aus „Alltag“.", "5 Min."],
+          ["**Einstieg**", "Zeigt euch eure Aussicht oder euren Teller: je eine Karte aus „Alltag“.", "5 Min."],
           ["**Mitte**", "Zwei oder drei Karten aus „Gefühle“ oder „Unsere Zukunft“. Ihr antwortet beide, und jeder fragt einmal „Warum?“.", "15 Min."],
           ["**Spiel**", "Eine Karte aus „Spaß im Call“, damit ihr mit einem Lachen aufhört: ein Tanz, ein Blickduell, zwei Wahrheiten und eine Lüge.", "5 Min."],
           ["**Abschied**", "Sagt eine Sache, auf die ihr euch freut, und legt den nächsten Call fest, bevor ihr auflegt.", "2 Min."],

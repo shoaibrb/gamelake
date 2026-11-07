@@ -87,7 +87,7 @@ const article: TranslatedArticle = {
           "items": [
             "Filme sind im Kino besser als zu Hause",
             "Karaoke macht auch Spaß, wenn man nicht singen kann",
-            "Romkoms werden unterschätzt",
+            "Romcoms werden unterschätzt",
             "Untertitel sollten immer an sein",
             "Eine ganze Serie an einem Wochenende durchzuschauen ist ein perfektes Wochenende",
             "Das Buch ist immer besser als der Film",

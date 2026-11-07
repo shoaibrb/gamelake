@@ -486,7 +486,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     opt: {
       tc: { label: "Süre", about: (m, i) => (i ? `Kişi başı ${m} dk, her hamlede +${i} sn` : `Kişi başı ${m} dk`) },
       points: { label: "Puan", about: (n) => `${n} puana ilk ulaşan kazanır` },
-      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Randevu gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
+      pack: { label: "Paket", names: { mix: "Karışık", everyday: "Günlük", date: "Buluşma gecesi", travel: "Seyahat", food: "Yemek", dreams: "Hayaller", ...couplePackNames("tr") } },
       rounds: { label: "Tur", about: (n) => `${n} soru` },
       words: {
         label: "Kelimeler",

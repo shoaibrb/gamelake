@@ -147,7 +147,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Hafif, şakacı ve kolayca geçiştirilebilir sorular. Yalnızca hoşlandığın kişi sohbetten belli ki keyif alıyor ve sana karşılık veriyorsa kullan; tereddüt ediyorsa ya da konuyu değiştiriyorsa nazikçe bırak. [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyunundan."
+          "text": "Hafif, şakacı ve kolayca geçiştirilebilir sorular. Yalnızca hoşlandığın kişi sohbetten belli ki keyif alıyor ve sana karşılık veriyorsa kullan; tereddüt ediyorsa ya da konuyu değiştiriyorsa nazikçe bırak. [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyunundan."
         },
         {
           "type": "ol",
@@ -278,7 +278,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "p",
-          "text": "Yalnızca o da istiyorsa öner; \"Hızlı bir soru oyunu deneyelim mi?\" gibi bir cümle işe yarar. Tahmin oyunlarını seviyorsan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) ikinizin de seçim yapıp diğerinin cevabını tahmin etmesini sağlar; flörtöz kartlar [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/cifter-icin-florturoz-sorular/) oyununda. Daha fazla fikir: [ilk buluşma soruları](/tr/rehberler/ilk-bulusma-sorulari/) rehberimiz, [Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/) ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamı."
+          "text": "Yalnızca o da istiyorsa öner; \"Hızlı bir soru oyunu deneyelim mi?\" gibi bir cümle işe yarar. Tahmin oyunlarını seviyorsan [Hangisini Seçerdin? Çiftler İçin](/tr/oyunlar/hangisini-secerdin-ciftler-icin/) ve [Çiftler İçin Sıcak Fikirler](/tr/oyunlar/ciftler-icin-sicak-fikirler/) ikinizin de seçim yapıp diğerinin cevabını tahmin etmesini sağlar; flörtöz kartlar [Çiftler İçin Flörtöz Sorular](/tr/oyunlar/ciftler-icin-flortoz-sorular/) oyununda. Daha fazla fikir: [ilk buluşma soruları](/tr/rehberler/ilk-bulusma-sorulari/) rehberimiz, [Bu mu Şu mu soruları](/tr/rehberler/ciftler-icin-bu-mu-su-mu-sorulari/) ya da [çiftler için oyunlar](/tr/ciftler-icin-oyunlar/) listesinin tamamı."
         }
       ]
     }

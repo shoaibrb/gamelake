@@ -4,12 +4,12 @@ const article: TranslatedArticle = {
   "source": "questions-to-ask-your-crush",
   "slug": "fragen-an-deinen-crush",
   "game": "firstdate",
-  "title": "Fragen an deinen Crush: über 80 lustige, flirty und tiefe Ideen",
+  "title": "Fragen an deinen Crush: über 80 Ideen zum Lachen, Kennenlernen und Flirten",
   "seoTitle": "Fragen an deinen Crush: 80+ Ideen | GameLake",
-  "description": "85 Fragen an deinen Crush nach Phasen: leichte Eisbrecher, Dies oder Das, tiefere und ein bisschen flirty Fragen. Mit Tipps für Chat und Treffen.",
+  "description": "85 Fragen an deinen Crush in vier Phasen: Eisbrecher, Dies oder Das, tiefere Fragen und ein bisschen Flirten. Mit Tipps für Chat und Treffen.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
-  "answer": "Die besten **Fragen an deinen Crush** fangen leicht an und werden erst tiefer, wenn das Gespräch es hergibt: zuerst einfache Eisbrecher, dann verspielte Dies-oder-Das-Fragen, dann neugierige Fragen dazu, was ihm oder ihr wichtig ist, und ein bisschen Flirten nur, wenn die Person mitspielt. Unten findest du 85 davon in vier Phasen. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/fragen-fuers-erste-date/), an einem Handy oder von überall.",
+  "answer": "Die besten **Fragen an deinen Crush** fangen leicht an und werden erst tiefer, wenn das Gespräch es hergibt: zuerst einfache Eisbrecher, dann verspielte Dies-oder-Das-Fragen, dann neugierige Fragen dazu, was der Person wichtig ist, und ein bisschen Flirten erst, wenn sie mitspielt. Unten findest du 85 davon in vier Phasen. Du kannst sie hier lesen oder [kostenlos online als Karten spielen](/de/spiele/fragen-fuers-erste-date/), an einem Handy oder von überall.",
   "sections": [
     {
       "heading": "85 Fragen an deinen Crush, nach Phasen",
@@ -74,7 +74,7 @@ const article: TranslatedArticle = {
             "Mit Tieren sprechen / Jede Sprache sprechen",
             "Superschnelligkeit / Superstärke",
             "Nur Süßes essen / Nur Herzhaftes essen",
-            "Einen Tag lang Popstar sein / Einen Tag lang Sterneküche",
+            "Einen Tag lang Popstar sein / Einen Tag lang Küchenstar sein",
             "Die Zeit anhalten / Zehn Minuten zurückspulen",
             "Am Meer / In den Bergen",
             "Ein langsamer, fauler Tag / Ein Tag voller Pläne",
@@ -100,7 +100,7 @@ const article: TranslatedArticle = {
             "Kalte Pizza schmeckt besser als warme",
             "Ein Dessert zu teilen ist besser, als jeder sein eigenes zu bestellen",
             "Eis geht das ganze Jahr, sogar im Schnee",
-            "Romkoms werden unterschätzt",
+            "Romcoms werden unterschätzt",
             "Der Herbst ist die beste Jahreszeit",
             "Strandurlaub schlägt Städtetrip",
             "Gruselfilme schaut man am besten bei ausgeschaltetem Licht",
@@ -111,7 +111,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Um die Person besser kennenzulernen"
+          "text": "Die Person besser kennenlernen"
         },
         {
           "type": "p",
@@ -143,11 +143,11 @@ const article: TranslatedArticle = {
         },
         {
           "type": "h3",
-          "text": "Ein bisschen flirty"
+          "text": "Ein bisschen flirten"
         },
         {
           "type": "p",
-          "text": "Leicht, verspielt und leicht zu überhören. Nutze sie nur, wenn dein Crush das Gespräch erkennbar genießt und mitflirtet, und lass es freundlich sein, wenn die Person unsicher wirkt oder das Thema wechselt. Aus [Flirtfragen für Paare](/de/spiele/flirty-fragen-fuer-paare/)."
+          "text": "Leicht, verspielt und so, dass man sie auch einfach weglachen kann. Nutze sie nur, wenn dein Crush das Gespräch erkennbar genießt und mitflirtet, und lass es freundlich sein, wenn die Person unsicher wirkt oder das Thema wechselt. Aus [Flirtfragen für Paare](/de/spiele/flirty-fragen-fuer-paare/)."
         },
         {
           "type": "ol",
@@ -183,7 +183,7 @@ const article: TranslatedArticle = {
             "Schick immer nur eine Frage und lass die Person in ihrem eigenen Tempo antworten. Eine Antwort nach ein paar Stunden ist völlig normal.",
             "Bleib bei Eisbrechern und Dies-oder-Das-Fragen: Sie sind am Handy schnell beantwortet und machen Spaß.",
             "Beantworte deine eigene Frage auch, damit es ein Gespräch ist und kein Quiz.",
-            "Ton ist im Chat schwer zu lesen, also hilft ein Smiley oder ein Witz, flirty Fragen leicht zu halten.",
+            "Im Chat kommt der Ton schnell falsch an: Ein Smiley oder ein Witz hält Flirtfragen leicht.",
             "Wenn die Antworten kurz werden oder nichts mehr kommt, geh einen Gang zurück. Zwei, drei unbeantwortete Fragen hintereinander sind zu viel."
           ]
         },
@@ -194,7 +194,7 @@ const article: TranslatedArticle = {
         {
           "type": "ul",
           "items": [
-            "Bau die Fragen in das ein, was ihr gerade tut: ein Spaziergang, ein Kaffee, eine Warteschlange, der Heimweg.",
+            "Bau die Fragen in das ein, was ihr gerade macht: einen Spaziergang, einen Kaffee, eine Warteschlange, den Heimweg.",
             "Hör zu und hak mit „Warum?“ oder „Erzähl mehr“ nach, statt gleich zur nächsten Frage zu springen.",
             "Achte auf die Reaktion. Wenn die Person sich dir zuwendet und Details erzählt, kannst du ein bisschen tiefer gehen; werden die Antworten kürzer, wechsle das Thema.",
             "Erzähl nach jeder Antwort etwas von dir, damit es ein Geben und Nehmen bleibt.",
@@ -203,7 +203,7 @@ const article: TranslatedArticle = {
         },
         {
           "type": "tip",
-          "text": "Einverständnis gilt in beide Richtungen. Wenn eine Frage mit einem Witz oder einer sehr kurzen Antwort beantwortet wird, nimm den Hinweis freundlich an und mach weiter."
+          "text": "Beide dürfen jederzeit passen. Wird eine Frage mit einem Witz oder sehr knapp beantwortet, nimm den Hinweis freundlich an und mach mit etwas anderem weiter."
         }
       ]
     },
@@ -212,18 +212,18 @@ const article: TranslatedArticle = {
       "blocks": [
         {
           "type": "p",
-          "text": "Hebt euch diese Themen für später auf oder greift sie auf, wenn die Person sie selbst anspricht:"
+          "text": "Heb dir diese Themen für später auf oder greif sie erst auf, wenn die Person sie selbst anspricht:"
         },
         {
           "type": "ul",
           "items": [
-            "Details zu Exfreunden oder früheren Beziehungen.",
-            "Was die Person für dich empfindet. Wenn du es wissen willst, lade sie auf einen Kaffee ein und sag es persönlich, freundlich und ohne Druck.",
+            "Details über Exes und frühere Beziehungen.",
+            "Was die Person für dich empfindet. Wenn du es wissen willst, lade sie auf einen Kaffee ein und sprich es persönlich an, freundlich und ohne Druck.",
             "Schwere Themen wie Geld, Gesundheit, Familienprobleme, Religion oder Politik, solange die Person sie nicht anspricht.",
             "Heirat, Kinder oder wohin das Ganze führt.",
-            "Alles zum Körper oder zum Privatleben, außer einem netten Kompliment.",
+            "Alles über Körper oder Intimes, abgesehen von einem netten Kompliment.",
             "Wo genau die Person wohnt oder wie ihr Tagesablauf aussieht. Das erzählt sie, wenn sie sich wohlfühlt.",
-            "Alles, was die Person in die Enge treibt, wie „Warum hast du nicht geantwortet?“."
+            "Alles, was die Person in die Enge treibt, etwa „Warum hast du nicht geantwortet?“"
           ]
         }
       ]
@@ -245,7 +245,7 @@ const article: TranslatedArticle = {
               "Leichte Eisbrecher"
             ],
             [
-              "**Lustig, Dies oder Das**",
+              "**Lustig: Dies oder Das**",
               "Das Gespräch am Laufen halten, wenn es stockt",
               "Würdest du eher? Für Paare, Hot Takes für Paare"
             ],
@@ -255,7 +255,7 @@ const article: TranslatedArticle = {
               "Was zählt, Näherkommen"
             ],
             [
-              "**Ein bisschen flirty**",
+              "**Ein bisschen flirten**",
               "Nur wenn die Person erkennbar mitflirtet",
               "Flirtfragen für Paare"
             ]
@@ -273,12 +273,12 @@ const article: TranslatedArticle = {
             "Öffne [Fragen fürs erste Date](/de/spiele/fragen-fuers-erste-date/) und wähle **Ein Handy** oder **Online**.",
             "Wähle ein Paket (oder **Mix**) und 10 oder 20 Karten und tippe auf **Los geht’s**.",
             "Online tippst du auf **Mit Freunden spielen**, dann auf **Tisch erstellen**, und schickst den Einladungslink oder den Code. Die Person steigt per Handy oder Computer ein, ganz ohne Konto.",
-            "Lest jede Karte laut vor, antwortet in euren eigenen Worten, hakt einmal nach und tippt auf **Nächste Karte**. Überspring Karten, die du lieber nicht beantworten möchtest."
+            "Lest jede Karte laut vor, antwortet in euren eigenen Worten, hakt einmal nach und tippt auf **Nächste Karte**. Überspringt Karten, die einer von euch lieber nicht beantworten möchte."
           ]
         },
         {
           "type": "p",
-          "text": "Schlag es nur vor, wenn die Person Lust darauf hat; etwas wie „Wollen wir ein kleines Fragenspiel ausprobieren?“ klappt gut. Wenn du Ratespiele magst, lassen dich [Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) jeweils wählen und die Antwort des anderen erraten, und [Flirtfragen für Paare](/de/spiele/flirty-fragen-fuer-paare/) hat die flirty Karten. Mehr Ideen: unsere [Fragen fürs erste Date](/de/ratgeber/fragen-erstes-date/), die [Dies-oder-Das-Fragen](/de/ratgeber/dies-oder-das-fragen-fuer-paare/) oder die ganze Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
+          "text": "Schlag es locker vor, etwa mit „Wollen wir ein kleines Fragenspiel ausprobieren?“, und spielt nur, wenn die Person Lust darauf hat. Wenn du Ratespiele magst: Bei [Würdest du eher? Für Paare](/de/spiele/wuerdest-du-eher-fuer-paare/) und [Hot Takes für Paare](/de/spiele/hot-takes-fuer-paare/) wählt ihr beide und ratet die Antwort der anderen Person, und [Flirtfragen für Paare](/de/spiele/flirty-fragen-fuer-paare/) hat die Karten zum Flirten. Mehr Ideen: unsere [Fragen fürs erste Date](/de/ratgeber/fragen-erstes-date/), die [Dies-oder-Das-Fragen](/de/ratgeber/dies-oder-das-fragen-fuer-paare/) oder die ganze Liste der [Spiele für Paare](/de/spiele-fuer-paare/)."
         }
       ]
     }
@@ -286,7 +286,7 @@ const article: TranslatedArticle = {
   "faq": [
     [
       "Was sind gute Fragen an deinen Crush?",
-      "Gute Fragen sind leicht, offen und einfach zu beantworten, etwa „Was war das Beste, das du diese Woche gegessen hast?“ oder „Über welches Hobby könntest du stundenlang reden?“. Fang damit an, geh dann zu Dies-oder-Das-Fragen über und werde nur tiefer oder flirtiger, wenn die Person es erkennbar genießt."
+      "Gute Fragen sind leicht, offen und einfach zu beantworten, etwa „Was war das Beste, das du diese Woche gegessen hast?“ oder „Über welches Hobby könntest du stundenlang reden?“. Fang damit an, geh dann zu Dies-oder-Das-Fragen über und werde erst tiefgründiger oder flirte, wenn die Person es erkennbar genießt."
     ],
     [
       "Welche lustigen Fragen kann man seinem Crush per Chat stellen?",
@@ -302,11 +302,11 @@ const article: TranslatedArticle = {
     ],
     [
       "Was sollte man seinen Crush nicht fragen?",
-      "Lass alles weg, was die Person in die Enge treibt oder privat ist: Details zu Exfreunden, was sie für dich empfindet, schwere Themen, wo genau sie wohnt oder alles zum Körper. Heb dir das für später auf oder lass sie es selbst ansprechen."
+      "Lass alles weg, was die Person in die Enge treibt oder zu privat ist: Details über Exes, was sie für dich empfindet, schwere Themen, wo genau sie wohnt oder alles zum Körper. Heb dir das für später auf oder lass sie es selbst ansprechen."
     ],
     [
       "Können wir online ein Fragenspiel spielen, und ist es kostenlos?",
-      "Ja. Fragen fürs erste Date hat Eisbrecher, tiefere Karten und mehr, und du spielst an einem Handy oder online, indem du einen Einladungslink schickst. Es ist kostenlos, ohne Download und ohne Konto."
+      "Ja. „Fragen fürs erste Date“ hat Eisbrecher, tiefere Karten und mehr, und du spielst an einem Handy oder online, indem du einen Einladungslink schickst. Es ist kostenlos, ohne Download und ohne Konto."
     ]
   ],
   "related": [
