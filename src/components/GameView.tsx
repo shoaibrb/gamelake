@@ -6,6 +6,7 @@ import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { EmbedButton } from "./EmbedDialog";
+import { OfflineDownloadButton } from "./Offline";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
@@ -157,7 +158,13 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
             </Link>
             <PlayerFrame
               locale={locale}
-              extra={isEmbeddable(game) ? <EmbedButton locale={locale} game={game} variant="icon" /> : null}
+              extra={
+                <>
+                  {isEmbeddable(game) && <EmbedButton locale={locale} game={game} variant="icon" />}
+                  <OfflineDownloadButton locale={locale} game={game} place={isEmbeddable(game) ? "corner" : "cornerAlone"} />
+                </>
+              }
+              appExtra={<OfflineDownloadButton locale={locale} game={game} place="bar" />}
             >
               <GameBody locale={locale} game={game} variant={variant} />
             </PlayerFrame>

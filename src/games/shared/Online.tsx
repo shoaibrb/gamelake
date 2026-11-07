@@ -19,6 +19,9 @@ import {
 import type { TableApi } from "./useTable";
 import o from "./online.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
+import { useOnline } from "@/lib/offline";
+import { offlineStrings } from "@/lib/offlineStrings";
+import { OfflineOnlineNotice } from "@/components/Offline";
 
 /** Asks the game to leave Online/Race mode for its normal mode (GameShell and the games with their own frame listen). */
 export const ONLINE_CLOSE_EVENT = "gl-online-close";
@@ -113,8 +116,17 @@ export function OnlineOverlay({ table, locale, game, intro: gameIntro }: { table
   const [entering, setEntering] = useState(false);
   const [typed, setTyped] = useState("");
   const [badCode, setBadCode] = useState(false);
+  const netOnline = useOnline();
   const { phase, problem, view } = table;
   if (phase === "live") return null;
+  if (!netOnline && phase === "idle")
+    return (
+      <div className={`${ms.end} ${o.onBoard}`} role="dialog" aria-label={offlineStrings[locale].onlineTitle}>
+        <div className={`${ms.card} ${o.card}`}>
+          <OfflineOnlineNotice locale={locale} onBack={closeOnline} />
+        </div>
+      </div>
+    );
   const race = meta.kind === "race";
   const title = race ? t.pickRaceTitle : t.pickTitle;
   const intro = race ? (meta.race === "score" ? t.scoreRace(Math.round((meta.duration ?? 180) / 60)) : t.raceIntro) : (gameIntro ?? null);

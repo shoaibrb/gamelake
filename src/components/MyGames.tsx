@@ -32,6 +32,8 @@ import {
   type Profile,
 } from "@/games/shared/profile";
 import { gameHref } from "./GameCard";
+import { OfflineDownloads } from "./Offline";
+import { AppLanguage } from "./AppMode";
 import { DailyReminder } from "./DailyReminder";
 import { AchievementsGrid } from "./AchievementsGrid";
 import { PageTracker } from "./PageTracker";
@@ -146,6 +148,11 @@ export function MyGames({ locale }: { locale: Locale }) {
     <div className={s.page}>
       <PageTracker page="me" locale={locale} />
       <h1 className={s.title}>{t.myGames}</h1>
+
+      <div id="downloads" style={{ marginBottom: "var(--space-6)", scrollMarginTop: "var(--header-h)" }}>
+        <OfflineDownloads locale={locale} />
+      </div>
+      <AppLanguage locale={locale} />
 
       <div className={s.grid}>
         {/* Hops and progress */}

@@ -31,7 +31,7 @@ export function EmbedButton({ locale, game, variant }: { locale: Locale; game: G
   return (
     <>
       {variant === "icon" ? (
-        <button type="button" className={d.embedIcon} onClick={show} aria-label={t.button} title={t.button}>
+        <button type="button" className={d.embedIcon} data-app-hide onClick={show} aria-label={t.button} title={t.button}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M13.5 5 L10.5 19" />
           </svg>

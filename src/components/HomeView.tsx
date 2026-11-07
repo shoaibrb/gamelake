@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/seo";
 import { hreflang } from "@/lib/i18n";
 import { SiteShell } from "./SiteShell";
 import { TodayStrip } from "./TodayStrip";
+import { HomeTop } from "./Offline";
 import { JoinWithCode } from "./JoinWithCode";
 import { dailyItems } from "@/lib/dailyItems";
 import { dailyHubPath } from "@/lib/dailyRoute";
@@ -43,13 +44,7 @@ export function HomeView({ locale }: { locale: Locale }) {
             ]).replace(/</g, "\\u003c"),
           }}
         />
-        <TodayStrip
-          locale={locale}
-          items={dailyItems(locale)}
-          allGames={games.map((g) => g.id)}
-          dailyCategories={dailyCategories}
-          hubHref={dailyHubPath(locale)}
-        />
+        <HomeTop locale={locale} />
         <section className={s.hero} aria-label={t.dailyBadge}>
           <div id="daily" className={s.daily}>
             <svg
@@ -146,6 +141,14 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <TodayStrip
+          locale={locale}
+          items={dailyItems(locale)}
+          allGames={games.map((g) => g.id)}
+          dailyCategories={dailyCategories}
+          hubHref={dailyHubPath(locale)}
+        />
+
         <section className={s.couplesStrip} aria-labelledby="couples-title">
           <div className={s.couplesHead}>
             <div>
@@ -187,7 +190,7 @@ export function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <div className={s.installSlot}>
+        <div className={s.installSlot} data-app-hide>
           <InstallCard t={t.install} />
         </div>
 

@@ -565,6 +565,19 @@ a.endSponsor:focus-visible {
   :global(html.gl-full) .root > :first-child > :first-child {
     display: none;
   }
+  /* the Android app is always full screen, so the modes stay: they take the top row (scrolling
+     sideways if long, clear of the sound, music, download and Back to games buttons), and the score
+     and turn wrap onto a second row */
+  :global(html[data-app].gl-full) .root > :first-child {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-right: 12px;
+  }
+  :global(html[data-app].gl-full) .root > :first-child > :first-child {
+    display: flex;
+    flex: 0 0 calc(100% - 176px);
+    max-width: calc(100% - 176px);
+  }
 }
 
 /* full screen on a very short window (see GameShell): the game keeps a playable size and the full-screen

@@ -11,6 +11,8 @@ import { guideStrings } from "@/lib/guideStrings";
 import { guidesIndexPath, hasGuides } from "@/lib/guides";
 import { InstallCard, ServiceWorker } from "./Pwa";
 import { TabBar } from "./TabBar";
+import { OfflineWatcher } from "./Offline";
+import { AppLinks } from "./AppMode";
 import { HeaderSearch } from "./HeaderSearch";
 import { AchievementToast } from "./AchievementToast";
 import { ConsentBanner, CookieSettingsLink } from "./ConsentBanner";
@@ -52,6 +54,15 @@ type ShellProps = {
   children: ReactNode;
 };
 
+/** In the Android app these pages open in a browser tab over the app (see AppMode.tsx). */
+const APP_BROWSER_PATHS = locales.flatMap((l) => [
+  guidesIndexPath(l),
+  developersPath(l),
+  localePath(l, "about/"),
+  localePath(l, "privacy/"),
+  localePath(l, "terms/"),
+]);
+
 /** Category links (header Games menu and footer), in this order; each has its own page. */
 const FOOTER_CATEGORIES: Category[] = ["board", "cards", "puzzle", "word", "arcade"];
 /** Well-known games for the footer's "Popular" line. */
@@ -78,6 +89,8 @@ export function SiteShell({
   const t = getDictionary(locale);
   return (
     <>
+      <OfflineWatcher locale={locale} />
+      <AppLinks browserPaths={APP_BROWSER_PATHS} />
       <header className={`${s.header} ${compact ? s.headerCompact : ""}`}>
         <Link
           href={localePath(locale)}
@@ -128,11 +141,13 @@ export function SiteShell({
           {hasGuides(locale) && <Link href={guidesIndexPath(locale)}>{guideStrings[locale].guides}</Link>}
           <Link href={localePath(locale, "me/")} rel="nofollow">{t.nav.myGames}</Link>
         </nav>
-        <InstallCard t={t.install} compact />
+        <div data-app-hide>
+          <InstallCard t={t.install} compact />
+        </div>
       </header>
       <ServiceWorker />
       {children}
-      <footer className={s.footer} data-build={process.env.NEXT_PUBLIC_BUILD}>
+      <footer className={s.footer} data-app-hide data-build={process.env.NEXT_PUBLIC_BUILD}>
         <div className={s.footerInner}>
           <div className={s.footerTop}>
             <Link href={localePath(locale)} className={s.footerLogo} aria-label="GameLake home">

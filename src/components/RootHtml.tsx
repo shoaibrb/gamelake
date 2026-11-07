@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { hreflang, type Locale } from "@/lib/i18n";
+import { appModeScript } from "@/lib/appModeScript";
 import "@/styles/globals.css";
 
 const fontsHref =
@@ -27,6 +28,8 @@ export function RootHtml({
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
+        {/* The Android app: mark <html data-app> before anything paints (src/lib/appMode.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: appModeScript }} />
         {/* If a page open from before a new release can't load one of its files,
             reload once into the new release instead of showing an error. */}
         <script

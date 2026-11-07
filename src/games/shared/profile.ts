@@ -2,6 +2,7 @@
  * The player's local profile: XP, level, streaks, hats. Stored on the device
  * now; the same shape will sync to an account later.
  */
+import { noteRecent } from "@/lib/recent";
 import { afterGame, pushProfileSoon } from "@/lib/account";
 import { games } from "@/lib/games";
 import { ACH_EVENT, unlockAchievements, type AchCtx } from "./achievements";
@@ -241,6 +242,7 @@ export function recordGame(p: Profile, r: GameResult): { xpGained: number; newHa
   const before = levelFromXp(p.xp).level;
   const [game, mode] = splitDifficulty(r.difficulty);
   if (!p.played.includes(game)) p.played = [...p.played, game];
+  noteRecent(game);
   const xpGained = r.won ? Math.max(20, Math.round(r.score / 10)) : 5;
   p.xp += xpGained;
   let newBestScore = false;

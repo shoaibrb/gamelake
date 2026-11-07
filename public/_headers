@@ -8,6 +8,10 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
+# The offline download list changes with every release: always ask for the current one.
+/offline.json
+  Cache-Control: no-cache
+
 # Embeddable games (/embed/<game>/): any site may frame them, so the two framing
 # headers set above are removed ("!" detaches a header from an earlier rule).
 # Never indexed: these pages only exist to be framed.

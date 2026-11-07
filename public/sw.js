@@ -6,10 +6,16 @@
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
    - Everything else (page data .txt / ?_rsc requests, the API, admin) is left
-     to the network and never stored. */
+     to the network and never stored here.
+   - Games downloaded for offline play (src/lib/offline.ts) live in their own cache, "gl-offline",
+     which this worker never trims or deletes. With no internet, page loads, page data and files
+     are answered from it; a page that was not saved gets the /offline/ page. */
 const PAGES = "gl-pages-v3";
 const ASSETS = "gl-assets";
+const OFFLINE = "gl-offline";
 const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
+/** Look in every cache; saved copies are plain fetches, so ignore Vary. */
+const fromCache = (req, opts) => caches.match(req, { ignoreVary: true, ...opts });
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(PAGES).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -20,7 +26,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== PAGES && k !== ASSETS && k !== "gl-push").map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== PAGES && k !== ASSETS && k !== OFFLINE && k !== "gl-push").map((k) => caches.delete(k))))
       .then(trimAssets)
       .then(() => self.clients.claim()),
   );
@@ -52,14 +58,19 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || Response.error())),
+        .catch(() => fromCache(req).then((hit) => hit || Response.error())),
     );
+    return;
+  }
+  // page data for in-app navigation: the network, or a saved game's copy when offline
+  if (url.pathname.endsWith(".txt") && req.mode !== "navigate") {
+    e.respondWith(fetch(req).catch(() => fromCache(url.pathname, { ignoreSearch: true }).then((hit) => hit || Response.error())));
     return;
   }
   const isAsset = url.pathname.startsWith("/_next/static/");
   if (isAsset) {
     e.respondWith(
-      caches.match(req).then(
+      fromCache(req).then(
         (hit) =>
           hit ||
           fetch(req).then((res) => {
@@ -85,7 +96,11 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("/"))),
+      .catch(() =>
+        fromCache(req, { ignoreSearch: true }).then(
+          (hit) => hit || fromCache("/offline/").then((page) => page || fromCache("/")),
+        ),
+      ),
   );
 });
 

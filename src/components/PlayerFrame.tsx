@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import type { Locale } from "@/lib/i18n";
+import { localePath, type Locale } from "@/lib/i18n";
+import { useAppMode } from "@/lib/appMode";
 import s from "./site.module.css";
 
 const LABEL: Record<Locale, [open: string, close: string]> = {
@@ -13,23 +14,38 @@ const LABEL: Record<Locale, [open: string, close: string]> = {
   de: ["Vollbild", "Vollbild beenden"],
 };
 
+/** The Android app's way out of a game, back to the game list. */
+const LIBRARY: Record<Locale, string> = {
+  en: "Back to games",
+  es: "Volver a los juegos",
+  pt: "Voltar aos jogos",
+  tr: "Oyunlara dön",
+  fr: "Retour aux jeux",
+  de: "Zurück zu den Spielen",
+};
+
 /**
  * The box a game is played in, with a full-screen switch. Full screen lifts the whole player
  * (modes, Hops, board and every on-screen control) over the page; where the browser allows it
  * (desktop, Android) it also hides the browser bars. The same corner button, or Esc, brings it back.
+ * In the Android app the game always opens full screen, and the corner button goes back to the games.
  */
 export function PlayerFrame({
   locale,
   extra,
+  appExtra,
   children,
 }: {
   locale: Locale;
   /** More corner buttons beside full screen (the Embed button), hidden in full screen. */
   extra?: ReactNode;
+  /** Buttons for the app's always-full-screen bar (the download button). */
+  appExtra?: ReactNode;
   children: ReactNode;
 }) {
   const [full, setFull] = useState(false);
   const [open, close] = LABEL[locale];
+  const app = useAppMode();
 
   const relayout = () =>
     requestAnimationFrame(() => window.dispatchEvent(new Event("gl-relayout")));
@@ -59,6 +75,18 @@ export function PlayerFrame({
     relayout();
   };
 
+  // the app: straight into full screen (the app window already has no browser bars)
+  useEffect(() => {
+    if (!app) return;
+    setFull(true);
+    requestAnimationFrame(() => window.dispatchEvent(new Event("gl-relayout")));
+  }, [app]);
+
+  const toLibrary = () => {
+    if (document.referrer.startsWith(location.origin) && history.length > 1) history.back();
+    else location.href = localePath(locale);
+  };
+
   useEffect(() => {
     if (!full) return;
     document.documentElement.classList.add("gl-full");
@@ -79,10 +107,10 @@ export function PlayerFrame({
       <button
         type="button"
         className={`${s.fullBtn} ${full ? s.fullBtnOn : ""}`}
-        onClick={full ? exit : enter}
-        aria-label={full ? close : open}
-        title={full ? close : open}
-        aria-pressed={full}
+        onClick={app ? toLibrary : full ? exit : enter}
+        aria-label={app ? LIBRARY[locale] : full ? close : open}
+        title={app ? LIBRARY[locale] : full ? close : open}
+        aria-pressed={app ? undefined : full}
       >
         <svg
           width="18"
@@ -95,7 +123,9 @@ export function PlayerFrame({
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          {full ? (
+          {app ? (
+            <path d="M4 4h6.5v6.5H4z M13.5 4H20v6.5h-6.5z M4 13.5h6.5V20H4z M13.5 13.5H20V20h-6.5z" />
+          ) : full ? (
             <path d="M9 4v5H4 M15 4v5h5 M9 20v-5H4 M15 20v-5h5" />
           ) : (
             <path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5" />
@@ -103,6 +133,7 @@ export function PlayerFrame({
         </svg>
       </button>
       {!full && extra}
+      {app && full && appExtra}
       {children}
     </div>
   );

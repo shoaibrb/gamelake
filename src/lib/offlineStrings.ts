@@ -1,0 +1,283 @@
+import type { Locale } from "./i18n";
+
+export type OfflineStrings = {
+  /** Game page corner button. */
+  download: string;
+  ready: string;
+  /** Download sheet. */
+  sheetTitle: (game: string) => string;
+  sizeFirst: (size: string) => string;
+  sizeMore: (size: string) => string;
+  worksOffline: string;
+  onlineNeedsNet: string;
+  downloadBtn: string;
+  notNow: string;
+  done: string;
+  downloading: string;
+  saved: string;
+  failed: string;
+  remove: string;
+  /** My games › Downloads. */
+  downloads: string;
+  readyCount: (n: number) => string;
+  onPhone: (size: string) => string;
+  noneYet: string;
+  downloadAll: string;
+  downloadingAll: string;
+  ofGames: (n: number, total: number) => string;
+  pause: string;
+  removeGame: (game: string) => string;
+  readyRow: string;
+  /** No internet. */
+  banner: string;
+  needsNet: string;
+  offlineTitle: string;
+  offlineBody: string;
+  readyToPlay: string;
+  backHome: string;
+  onlineTitle: string;
+  onlineBody: string;
+  playOffline: string;
+  /** Home. */
+  continuePlaying: string;
+  readyOffline: string;
+  manage: string;
+  unsupported: string;
+};
+
+export const offlineStrings: Record<Locale, OfflineStrings> = {
+  en: {
+    download: "Download for offline",
+    ready: "Offline ready",
+    sheetTitle: (g) => `Play ${g} offline`,
+    sizeFirst: (s) => `About ${s} the first time, then tiny for each extra game`,
+    sizeMore: (s) => `${s} on this device`,
+    worksOffline: "Everything you play on this device works without internet",
+    onlineNeedsNet: "Online play still needs internet",
+    downloadBtn: "Download",
+    notNow: "Not now",
+    done: "Done",
+    downloading: "Downloading…",
+    saved: "Saved. You can play this game with no internet.",
+    failed: "The download stopped. Check your connection and try again.",
+    remove: "Remove download",
+    downloads: "Downloads",
+    readyCount: (n) => (n === 1 ? "1 game ready offline" : `${n} games ready offline`),
+    onPhone: (s) => `${s} on this device · updates itself`,
+    noneYet: "Download games to play them with no internet. Look for the download button on any game.",
+    downloadAll: "Download all games",
+    downloadingAll: "Downloading all games",
+    ofGames: (n, t) => `${n} of ${t}`,
+    pause: "Pause",
+    removeGame: (g) => `Remove ${g} download`,
+    readyRow: "Ready offline",
+    banner: "No internet. Your downloaded games still work.",
+    needsNet: "Needs internet",
+    offlineTitle: "This game isn't downloaded",
+    offlineBody: "You're offline. These games are saved on this device and ready to play:",
+    readyToPlay: "Ready to play",
+    backHome: "Back to games",
+    onlineTitle: "Online play needs internet",
+    onlineBody: "You can still play on this device. Online comes back as soon as you reconnect.",
+    playOffline: "Play offline",
+    continuePlaying: "Continue playing",
+    readyOffline: "Ready offline",
+    manage: "Manage",
+    unsupported: "This browser can't save games for offline play.",
+  },
+  es: {
+    download: "Descargar para jugar sin conexión",
+    ready: "Listo sin conexión",
+    sheetTitle: (g) => `Juega a ${g} sin conexión`,
+    sizeFirst: (s) => `Unos ${s} la primera vez; luego muy poco por cada juego más`,
+    sizeMore: (s) => `${s} en este dispositivo`,
+    worksOffline: "Todo lo que juegas en este dispositivo funciona sin internet",
+    onlineNeedsNet: "El juego en línea sigue necesitando internet",
+    downloadBtn: "Descargar",
+    notNow: "Ahora no",
+    done: "Listo",
+    downloading: "Descargando…",
+    saved: "Guardado. Puedes jugar a este juego sin internet.",
+    failed: "La descarga se detuvo. Revisa tu conexión e inténtalo de nuevo.",
+    remove: "Quitar descarga",
+    downloads: "Descargas",
+    readyCount: (n) => (n === 1 ? "1 juego listo sin conexión" : `${n} juegos listos sin conexión`),
+    onPhone: (s) => `${s} en este dispositivo · se actualiza solo`,
+    noneYet: "Descarga juegos para jugar sin internet. Busca el botón de descarga en cualquier juego.",
+    downloadAll: "Descargar todos los juegos",
+    downloadingAll: "Descargando todos los juegos",
+    ofGames: (n, t) => `${n} de ${t}`,
+    pause: "Pausar",
+    removeGame: (g) => `Quitar la descarga de ${g}`,
+    readyRow: "Listo sin conexión",
+    banner: "Sin internet. Tus juegos descargados siguen funcionando.",
+    needsNet: "Necesita internet",
+    offlineTitle: "Este juego no está descargado",
+    offlineBody: "Estás sin conexión. Estos juegos están guardados en este dispositivo y listos para jugar:",
+    readyToPlay: "Listos para jugar",
+    backHome: "Volver a los juegos",
+    onlineTitle: "El juego en línea necesita internet",
+    onlineBody: "Puedes seguir jugando en este dispositivo. El modo en línea vuelve en cuanto te reconectes.",
+    playOffline: "Jugar sin conexión",
+    continuePlaying: "Seguir jugando",
+    readyOffline: "Listos sin conexión",
+    manage: "Gestionar",
+    unsupported: "Este navegador no puede guardar juegos para jugar sin conexión.",
+  },
+  pt: {
+    download: "Baixar para jogar offline",
+    ready: "Pronto offline",
+    sheetTitle: (g) => `Jogue ${g} offline`,
+    sizeFirst: (s) => `Cerca de ${s} na primeira vez; depois, bem pouco para cada jogo a mais`,
+    sizeMore: (s) => `${s} neste dispositivo`,
+    worksOffline: "Tudo o que você joga neste dispositivo funciona sem internet",
+    onlineNeedsNet: "O modo online ainda precisa de internet",
+    downloadBtn: "Baixar",
+    notNow: "Agora não",
+    done: "Pronto",
+    downloading: "Baixando…",
+    saved: "Salvo. Você pode jogar este jogo sem internet.",
+    failed: "O download parou. Verifique sua conexão e tente de novo.",
+    remove: "Remover download",
+    downloads: "Downloads",
+    readyCount: (n) => (n === 1 ? "1 jogo pronto offline" : `${n} jogos prontos offline`),
+    onPhone: (s) => `${s} neste dispositivo · atualiza sozinho`,
+    noneYet: "Baixe jogos para jogar sem internet. Procure o botão de download em qualquer jogo.",
+    downloadAll: "Baixar todos os jogos",
+    downloadingAll: "Baixando todos os jogos",
+    ofGames: (n, t) => `${n} de ${t}`,
+    pause: "Pausar",
+    removeGame: (g) => `Remover o download de ${g}`,
+    readyRow: "Pronto offline",
+    banner: "Sem internet. Seus jogos baixados continuam funcionando.",
+    needsNet: "Precisa de internet",
+    offlineTitle: "Este jogo não foi baixado",
+    offlineBody: "Você está offline. Estes jogos estão salvos neste dispositivo e prontos para jogar:",
+    readyToPlay: "Prontos para jogar",
+    backHome: "Voltar aos jogos",
+    onlineTitle: "O modo online precisa de internet",
+    onlineBody: "Você ainda pode jogar neste dispositivo. O online volta assim que você se reconectar.",
+    playOffline: "Jogar offline",
+    continuePlaying: "Continuar jogando",
+    readyOffline: "Prontos offline",
+    manage: "Gerenciar",
+    unsupported: "Este navegador não consegue salvar jogos para jogar offline.",
+  },
+  tr: {
+    download: "Çevrimdışı oynamak için indir",
+    ready: "Çevrimdışı hazır",
+    sheetTitle: (g) => `${g} oyununu çevrimdışı oyna`,
+    sizeFirst: (s) => `İlk seferde yaklaşık ${s}, sonra her ek oyun için çok az`,
+    sizeMore: (s) => `Bu cihazda ${s}`,
+    worksOffline: "Bu cihazda oynadığın her şey internetsiz çalışır",
+    onlineNeedsNet: "Çevrimiçi oyun için yine internet gerekir",
+    downloadBtn: "İndir",
+    notNow: "Şimdi değil",
+    done: "Tamam",
+    downloading: "İndiriliyor…",
+    saved: "Kaydedildi. Bu oyunu internet olmadan oynayabilirsin.",
+    failed: "İndirme durdu. Bağlantını kontrol edip tekrar dene.",
+    remove: "İndirmeyi kaldır",
+    downloads: "İndirilenler",
+    readyCount: (n) => `${n} oyun çevrimdışı hazır`,
+    onPhone: (s) => `Bu cihazda ${s} · kendini günceller`,
+    noneYet: "İnternetsiz oynamak için oyunları indir. Her oyunda indirme düğmesini bul.",
+    downloadAll: "Tüm oyunları indir",
+    downloadingAll: "Tüm oyunlar indiriliyor",
+    ofGames: (n, t) => `${n} / ${t}`,
+    pause: "Duraklat",
+    removeGame: (g) => `${g} indirmesini kaldır`,
+    readyRow: "Çevrimdışı hazır",
+    banner: "İnternet yok. İndirdiğin oyunlar yine çalışır.",
+    needsNet: "İnternet gerekir",
+    offlineTitle: "Bu oyun indirilmedi",
+    offlineBody: "Çevrimdışısın. Bu oyunlar bu cihazda kayıtlı ve oynamaya hazır:",
+    readyToPlay: "Oynamaya hazır",
+    backHome: "Oyunlara dön",
+    onlineTitle: "Çevrimiçi oyun için internet gerekir",
+    onlineBody: "Bu cihazda oynamaya devam edebilirsin. Yeniden bağlandığında çevrimiçi mod geri gelir.",
+    playOffline: "Çevrimdışı oyna",
+    continuePlaying: "Oynamaya devam et",
+    readyOffline: "Çevrimdışı hazır",
+    manage: "Yönet",
+    unsupported: "Bu tarayıcı oyunları çevrimdışı oynamak için kaydedemiyor.",
+  },
+  fr: {
+    download: "Télécharger pour jouer hors ligne",
+    ready: "Prêt hors ligne",
+    sheetTitle: (g) => `Jouer à ${g} hors ligne`,
+    sizeFirst: (s) => `Environ ${s} la première fois, puis presque rien par jeu en plus`,
+    sizeMore: (s) => `${s} sur cet appareil`,
+    worksOffline: "Tout ce que vous jouez sur cet appareil marche sans internet",
+    onlineNeedsNet: "Le jeu en ligne demande toujours internet",
+    downloadBtn: "Télécharger",
+    notNow: "Pas maintenant",
+    done: "OK",
+    downloading: "Téléchargement…",
+    saved: "Enregistré. Vous pouvez jouer à ce jeu sans internet.",
+    failed: "Le téléchargement s'est arrêté. Vérifiez votre connexion et réessayez.",
+    remove: "Supprimer le téléchargement",
+    downloads: "Téléchargements",
+    readyCount: (n) => (n === 1 ? "1 jeu prêt hors ligne" : `${n} jeux prêts hors ligne`),
+    onPhone: (s) => `${s} sur cet appareil · se met à jour tout seul`,
+    noneYet: "Téléchargez des jeux pour y jouer sans internet. Cherchez le bouton de téléchargement sur chaque jeu.",
+    downloadAll: "Télécharger tous les jeux",
+    downloadingAll: "Téléchargement de tous les jeux",
+    ofGames: (n, t) => `${n} sur ${t}`,
+    pause: "Pause",
+    removeGame: (g) => `Supprimer le téléchargement de ${g}`,
+    readyRow: "Prêt hors ligne",
+    banner: "Pas d'internet. Vos jeux téléchargés marchent toujours.",
+    needsNet: "Demande internet",
+    offlineTitle: "Ce jeu n'est pas téléchargé",
+    offlineBody: "Vous êtes hors ligne. Ces jeux sont enregistrés sur cet appareil et prêts à jouer :",
+    readyToPlay: "Prêts à jouer",
+    backHome: "Retour aux jeux",
+    onlineTitle: "Le jeu en ligne demande internet",
+    onlineBody: "Vous pouvez toujours jouer sur cet appareil. Le mode en ligne revient dès que vous êtes reconnecté.",
+    playOffline: "Jouer hors ligne",
+    continuePlaying: "Reprendre",
+    readyOffline: "Prêts hors ligne",
+    manage: "Gérer",
+    unsupported: "Ce navigateur ne peut pas enregistrer de jeux pour jouer hors ligne.",
+  },
+  de: {
+    download: "Für offline herunterladen",
+    ready: "Offline bereit",
+    sheetTitle: (g) => `${g} offline spielen`,
+    sizeFirst: (s) => `Beim ersten Mal etwa ${s}, danach kaum etwas pro weiterem Spiel`,
+    sizeMore: (s) => `${s} auf diesem Gerät`,
+    worksOffline: "Alles, was du auf diesem Gerät spielst, läuft ohne Internet",
+    onlineNeedsNet: "Online-Spiele brauchen weiterhin Internet",
+    downloadBtn: "Herunterladen",
+    notNow: "Jetzt nicht",
+    done: "Fertig",
+    downloading: "Wird heruntergeladen…",
+    saved: "Gespeichert. Du kannst dieses Spiel ohne Internet spielen.",
+    failed: "Der Download wurde unterbrochen. Prüfe deine Verbindung und versuche es noch einmal.",
+    remove: "Download entfernen",
+    downloads: "Downloads",
+    readyCount: (n) => (n === 1 ? "1 Spiel offline bereit" : `${n} Spiele offline bereit`),
+    onPhone: (s) => `${s} auf diesem Gerät · aktualisiert sich selbst`,
+    noneYet: "Lade Spiele herunter, um sie ohne Internet zu spielen. Den Download-Knopf findest du bei jedem Spiel.",
+    downloadAll: "Alle Spiele herunterladen",
+    downloadingAll: "Alle Spiele werden heruntergeladen",
+    ofGames: (n, t) => `${n} von ${t}`,
+    pause: "Pausieren",
+    removeGame: (g) => `Download von ${g} entfernen`,
+    readyRow: "Offline bereit",
+    banner: "Kein Internet. Deine heruntergeladenen Spiele laufen weiter.",
+    needsNet: "Braucht Internet",
+    offlineTitle: "Dieses Spiel ist nicht heruntergeladen",
+    offlineBody: "Du bist offline. Diese Spiele sind auf diesem Gerät gespeichert und spielbereit:",
+    readyToPlay: "Spielbereit",
+    backHome: "Zurück zu den Spielen",
+    onlineTitle: "Online-Spiele brauchen Internet",
+    onlineBody: "Du kannst auf diesem Gerät weiterspielen. Online geht es weiter, sobald du wieder verbunden bist.",
+    playOffline: "Offline spielen",
+    continuePlaying: "Weiterspielen",
+    readyOffline: "Offline bereit",
+    manage: "Verwalten",
+    unsupported: "Dieser Browser kann keine Spiele zum Offline-Spielen speichern.",
+  },
+};

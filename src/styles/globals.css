@@ -211,6 +211,10 @@ html.gl-full body {
 html.gl-full [data-gl-frame] > :first-child {
   padding-right: 60px;
 }
+/* the app adds the download button to that bar */
+html[data-app].gl-full [data-gl-frame] > :first-child {
+  padding-right: 184px;
+}
 
 /* ---- Embedded games (/embed/…) ----
    Set before first paint by the embed page's inline script. Light theme swaps the lake tokens;
@@ -239,4 +243,9 @@ html[data-embed-bg="transparent"] body {
 }
 html[data-embed] body::before {
   display: none;
+}
+
+/* The Android app (html[data-app], set by src/lib/appMode.ts): no footer, Embed button or install prompts. */
+html[data-app] [data-app-hide] {
+  display: none !important;
 }
