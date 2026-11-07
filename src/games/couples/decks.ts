@@ -1,5 +1,6 @@
 import type { DeckMeta } from "./types";
 import { fallinlove } from "./decks/fallinlove.meta";
+import { datenight } from "./decks/datenight.meta";
 import { firstdate } from "./decks/firstdate.meta";
 import { longdistance } from "./decks/longdistance.meta";
 import { flirty } from "./decks/flirty.meta";
@@ -16,4 +17,4 @@ export const COUPLE_IDS = ["fallinlove", "deepquestions", "datenight", "firstdat
 export type CoupleId = (typeof COUPLE_IDS)[number];
 
 /** Every couples question game (light: names, packs, scene). The cards load separately (registry.ts). */
-export const DECKS: DeckMeta[] = [fallinlove, firstdate, longdistance, flirty, memories, redgreen, wouldyourather, neverhaveiever, hottakes, truthordare, mostlikely];
+export const DECKS: DeckMeta[] = [fallinlove, datenight, firstdate, longdistance, flirty, memories, redgreen, wouldyourather, neverhaveiever, hottakes, truthordare, mostlikely];

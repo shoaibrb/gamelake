@@ -6,6 +6,8 @@
 import type { DeckMeta, Item } from "./types";
 import { fallinlove } from "./decks/fallinlove.meta";
 import { ITEMS as fallinloveItems } from "./decks/fallinlove.items";
+import { datenight } from "./decks/datenight.meta";
+import { ITEMS as datenightItems } from "./decks/datenight.items";
 import { firstdate } from "./decks/firstdate.meta";
 import { ITEMS as firstdateItems } from "./decks/firstdate.items";
 import { longdistance } from "./decks/longdistance.meta";
@@ -29,6 +31,7 @@ import { ITEMS as mostlikelyItems } from "./decks/mostlikely.items";
 
 export const SERVER_DECKS: { meta: DeckMeta; items: Item[] }[] = [
   { meta: fallinlove, items: fallinloveItems },
+  { meta: datenight, items: datenightItems },
   { meta: firstdate, items: firstdateItems },
   { meta: longdistance, items: longdistanceItems },
   { meta: flirty, items: flirtyItems },

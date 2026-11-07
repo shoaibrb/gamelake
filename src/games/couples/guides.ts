@@ -1,6 +1,7 @@
 import type { Locale } from "@/lib/i18n";
 import type { DeckGuide } from "./types";
 import { GUIDE as fallinloveGuide } from "./decks/fallinlove.guide";
+import { GUIDE as datenightGuide } from "./decks/datenight.guide";
 import { GUIDE as firstdateGuide } from "./decks/firstdate.guide";
 import { GUIDE as longdistanceGuide } from "./decks/longdistance.guide";
 import { GUIDE as flirtyGuide } from "./decks/flirty.guide";
@@ -15,6 +16,7 @@ import { GUIDE as mostlikelyGuide } from "./decks/mostlikely.guide";
 /** The page guide of every couples game, by language (written by scripts/couples/register.ts). */
 export const COUPLE_GUIDES: Record<string, Record<Locale, DeckGuide>> = {
   fallinlove: fallinloveGuide,
+  datenight: datenightGuide,
   firstdate: firstdateGuide,
   longdistance: longdistanceGuide,
   flirty: flirtyGuide,
