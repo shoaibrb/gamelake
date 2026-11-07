@@ -27,6 +27,8 @@ type Opts = {
   fireworks?: () => void;
   /** Hops narrates whose turn it is (turn games). Default true. */
   narrate?: boolean;
+  /** Couples games: played together, so nobody wins or loses (also when the partner leaves). */
+  together?: boolean;
 };
 
 /**
@@ -34,7 +36,7 @@ type Opts = {
  * recorded once and gets an end card with Rematch / Leave, a rematch request is announced, and a new
  * round clears the card. Returns who's who at the table.
  */
-export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true }: Opts) {
+export function useOnlineRound({ table, locale, game, active, profile, setProfile, setEnd, say, fireworks, narrate = true, together = false }: Opts) {
   const o = onlineStrings[locale];
   const v = active ? table.view : null;
   const recorded = useRef(0);
@@ -64,7 +66,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     if (!v || v.status !== "over" || v.round === 0 || recorded.current === v.round) return;
     recorded.current = v.round;
     const w = v.winner;
-    const result: "won" | "lost" | "draw" = w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you) ? "won" : "lost";
+    const result: "won" | "lost" | "draw" = together || w === "draw" || w === null ? "draw" : wonBy(v.game, w, v.you) ? "won" : "lost";
     const r = finishVs(game, "online", result, profile);
     setProfile(r.profile);
     const wname = typeof w === "number" ? nameOf(w) : "";
@@ -74,12 +76,15 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
     const winScore = typeof w === "number" ? (race?.scores?.[w] ?? null) : null;
     const leaver = v.seats.findIndex((p, i) => i !== v.you && p && !p.here && !p.bot);
     let why = "";
-    if (v.reason === "left") why = result === "won" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
+    if (together) why = v.reason === "left" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
+    else if (v.reason === "left") why = result === "won" ? o.left(nameOf(leaver >= 0 ? leaver : others[0])) : "";
     else if (v.reason === "timeout") why = result === "won" ? o.timedOut(nameOf(others[0])) : result === "lost" ? o.youTimedOut : "";
     else if (v.reason === "solved" && solveTime != null) why = result === "won" ? o.youSolved(fmtTime(solveTime)) : o.theySolved(wname, fmtTime(solveTime));
     else if (v.reason === "score" && winScore != null) why = result === "won" ? o.youWinScore(winScore) : result === "lost" ? o.theyWinScore(wname, winScore) : "";
 
-    if (result === "won") {
+    if (together) {
+      if (why) say("think", why);
+    } else if (result === "won") {
       setTimeout(() => {
         sfx.win();
         haptic([20, 40, 20, 40, 60]);
@@ -92,7 +97,7 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
       say("win", why || o.theyWin(wname));
     } else say("think", why || vsStrings[locale].draw);
 
-    const cells: EndCard["cells"] = [
+    const cells: EndCard["cells"] = together ? [] : [
       {
         label: o.tableScore,
         value: v.size === 2 ? `${v.score[v.you]}–${v.score[others[0]]}` : v.score.join("–"),
@@ -105,13 +110,22 @@ export function useOnlineRound({ table, locale, game, active, profile, setProfil
       () =>
         setEnd({
           result,
-          title: result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || vsStrings[locale].draw,
-          body: why || (race ? o.raceBody : o.playBody),
+          title: together ? why : result === "won" ? o.youWin : result === "lost" ? o.theyWin(wname) : why || vsStrings[locale].draw,
+          body: together ? (why ? o.partnerLeftBody : "") : why || (race ? o.raceBody : o.playBody),
           cells,
           xp: r.xp,
           hats: r.hats,
           leveled: r.leveled,
-          primary: gone
+          primary: gone && together
+            ? {
+                label: o.playFriend,
+                onClick: () => {
+                  setEnd(null);
+                  table.leave();
+                  say("happy", o.pickTitle);
+                },
+              }
+            : gone
             ? {
                 label: o.quickMatch,
                 onClick: () => {

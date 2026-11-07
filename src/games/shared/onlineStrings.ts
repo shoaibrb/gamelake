@@ -33,6 +33,8 @@ export type OnlineStrings = {
   /** Your time ran out once (2-player game): Hops played that turn; another miss ends the game. */
   missedOnce: string;
   left: (name: string) => string;
+  /** Couples games: the partner left before the end (nobody wins). */
+  partnerLeftBody: string;
   timedOut: (name: string) => string;
   youTimedOut: string;
   youWin: string;
@@ -133,6 +135,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Connection lost. Reconnecting…",
     missedOnce: "Time ran out, so Hops played that turn for you. Miss another turn and the game ends.",
     left: (n) => `${n} left the table.`,
+    partnerLeftBody: "Open a new table and send them the link to pick up where you left off.",
     timedOut: (n) => `${n} ran out of time.`,
     youTimedOut: "You ran out of time.",
     youWin: "You win!",
@@ -230,6 +233,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Se perdió la conexión. Reconectando…",
     missedOnce: "Se acabó el tiempo, así que Hops jugó ese turno por ti. Si pierdes otro turno, la partida termina.",
     left: (n) => `${n} dejó la mesa.`,
+    partnerLeftBody: "Abran una mesa nueva y envíenle el enlace para seguir donde lo dejaron.",
     timedOut: (n) => `A ${n} se le acabó el tiempo.`,
     youTimedOut: "Se te acabó el tiempo.",
     youWin: "¡Ganaste!",
@@ -327,6 +331,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Conexão perdida. Reconectando…",
     missedOnce: "O tempo acabou, então o Hops jogou essa vez por você. Se perder outra vez, a partida termina.",
     left: (n) => `${n} saiu da mesa.`,
+    partnerLeftBody: "Abram uma nova mesa e mandem o link para continuar de onde pararam.",
     timedOut: (n) => `O tempo de ${n} acabou.`,
     youTimedOut: "Seu tempo acabou.",
     youWin: "Você venceu!",
@@ -424,6 +429,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Bağlantı koptu. Yeniden bağlanılıyor…",
     missedOnce: "Süre doldu, bu yüzden o turu Hops senin yerine oynadı. Bir tur daha kaçırırsan oyun biter.",
     left: (n) => `${n} masadan ayrıldı.`,
+    partnerLeftBody: "Yeni bir masa açın ve kaldığınız yerden devam etmek için bağlantıyı gönderin.",
     timedOut: (n) => `${n} adlı oyuncunun süresi doldu.`,
     youTimedOut: "Süren doldu.",
     youWin: "Kazandın!",
@@ -521,6 +527,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Connexion perdue. Reconnexion…",
     missedOnce: "Le temps est écoulé, alors Hops a joué ce tour pour vous. Ratez un autre tour et la partie s'arrête.",
     left: (n) => `${n} a quitté la table.`,
+    partnerLeftBody: "Ouvrez une nouvelle table et envoyez-lui le lien pour reprendre là où vous en étiez.",
     timedOut: (n) => `${n} n'a plus de temps.`,
     youTimedOut: "Vous n'avez plus de temps.",
     youWin: "Vous gagnez !",
@@ -618,6 +625,7 @@ export const onlineStrings: Record<Locale, OnlineStrings> = {
     reconnecting: "Verbindung verloren. Neuer Versuch…",
     missedOnce: "Die Zeit ist abgelaufen, also hat Hops diesen Zug für dich gemacht. Verpasst du noch einen, endet das Spiel.",
     left: (n) => `${n} hat den Tisch verlassen.`,
+    partnerLeftBody: "Öffnet einen neuen Tisch und schickt den Link, um dort weiterzumachen, wo ihr aufgehört habt.",
     timedOut: (n) => `${n} ist die Zeit ausgegangen.`,
     youTimedOut: "Deine Zeit ist abgelaufen.",
     youWin: "Du gewinnst!",

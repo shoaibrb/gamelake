@@ -166,6 +166,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
     say,
     fireworks: () => particles.current?.fireworks(),
     narrate: false,
+    together: true,
   });
   const view = round.view;
   const ov = online ? (view?.g as OV | undefined) : undefined;
@@ -285,7 +286,7 @@ export function CoupleTalk({ locale, meta, items }: { locale: Locale; meta: Deck
       modes={modes}
       mode={mode}
       onMode={(m) => toMode(m as Mode)}
-      stats={<span className={s.count}>{counter || t.same}</span>}
+      stats={<span className={s.count}>{counter || (online ? o.online : t.same)}</span>}
       mood={mood}
       quip={quip}
       profile={profile}

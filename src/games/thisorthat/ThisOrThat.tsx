@@ -408,6 +408,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
     say,
     fireworks: () => particles.current?.fireworks(),
     narrate: false,
+    together: true,
   });
   const view = round.view;
   const ov = online ? (view?.g as OV | undefined) : undefined;
@@ -645,7 +646,7 @@ export function ThisOrThat({ locale }: { locale: Locale }) {
       onMode={(m) => toMode(m as Mode)}
       stats={
         <>
-          <span className={s.count}>{counter || t.same}</span>
+          <span className={s.count}>{counter || (online ? o.online : t.same)}</span>
           <span className={s.hearts} aria-label={t.inSync}>
             {topHearts}
           </span>
