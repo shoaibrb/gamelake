@@ -6,7 +6,7 @@ const article: TranslatedArticle = {
   "game": "datenight",
   "title": "Questions pour une soirée en amoureux : 48 idées de conversation",
   "seoTitle": "Questions pour une soirée en amoureux : 48 idées | GameLake",
-  "description": "48 questions pour une soirée en amoureux selon l'ambiance (drôles, cocooning, sorties, romantiques), un plan de 45 minutes et un jeu gratuit en ligne à deux.",
+  "description": "48 questions pour une soirée en amoureux par ambiance (drôles, cocooning, sorties, romantiques), un plan de 45 min et un jeu gratuit en ligne.",
   "published": "2026-11-07",
   "updated": "2026-11-07",
   "answer": "Les meilleures **questions pour une soirée en amoureux** sont ouvertes, un peu joueuses et appellent une histoire plutôt qu'un oui ou un non. Commencez léger, devenez curieux et complices au milieu, et finissez tout en douceur. Voici 48 questions classées par ambiance, plus un plan de 45 minutes, et vous pouvez [toutes les jouer gratuitement en ligne](/fr/jeux/questions-pour-une-soiree-en-amoureux/) comme un jeu de cartes à deux.",

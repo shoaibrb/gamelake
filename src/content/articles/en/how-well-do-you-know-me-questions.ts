@@ -5,7 +5,7 @@ const article: Article = {
   game: "knowme",
   title: "How Well Do You Know Me? 48 Questions for Couples (With Answers to Pick From)",
   seoTitle: "How Well Do You Know Me Questions for Couples | GameLake",
-  description: "48 how well do you know me questions with four answers each, a simple way to score them, and a free online game to play with your partner, even long distance.",
+  description: "48 how well do you know me questions with four answers each, a simple way to score them, and a free online game to play with your partner.",
   published: "2026-11-07",
   updated: "2026-11-07",
   answer: "The best **how well do you know me questions** are about small, real things: a favourite season, a stress habit, a dream trip. Each has four answers, you pick yours, and your partner guesses. Below are 48 ready-to-use questions from [GameLake's How Well Do You Know Me?](/games/how-well-do-you-know-me-questions/), a scorecard, and the free online version to play with your partner.",
