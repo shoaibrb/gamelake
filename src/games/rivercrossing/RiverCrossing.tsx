@@ -50,6 +50,20 @@ function firstOpen(prog: Progress): number {
   return n;
 }
 
+const WARNED_KEY = "gl-rc-warned";
+
+/** Animals that get eaten on a bank that is not safe: the prey of every broken rule. */
+function eatenOn(spec: Spec, animals: Animal[], bank: Bank): number[] {
+  const here = animals.filter((a) => a.at === bank);
+  const ids: number[] = [];
+  for (const d of spec.danger) {
+    const pred = here.filter((a) => a.kind === d.pred).length;
+    const prey = here.filter((a) => a.kind === d.prey);
+    if (prey.length && (d.mode === "any" ? pred > 0 : pred > prey.length)) ids.push(...prey.map((a) => a.id));
+  }
+  return ids;
+}
+
 const PROGRESS_KEY = "gl-rc-progress";
 const dailyKey = () => `gl-rc-daily-${todayKey()}`;
 
@@ -128,6 +142,8 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
   const [status, setStatus] = useState<"playing" | "won">("playing");
   const [warn, setWarn] = useState<{ bank: Bank; n: number } | null>(null);
   const [shake, setShake] = useState(false);
+  /** A crossing that left a bank unsafe: who was eaten, and where. Undo or Restart to go on. */
+  const [eaten, setEaten] = useState<{ bank: Bank; ids: number[] } | null>(null);
   const [lesson, setLesson] = useState<string | null>(null);
   const [glow, setGlow] = useState(false);
   const [mood, setMood] = useState<Mood>("idle");
@@ -176,6 +192,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       setSailing(false);
       setStatus("playing");
       setWarn(null);
+      setEaten(null);
       setLesson(null);
       setGlow(false);
       setEnd(null);
@@ -222,7 +239,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
 
   const onBoat = animals.filter((a) => a.at === "b");
   const cap = spec.cap;
-  const playing = status === "playing" && !end && !sailing;
+  const playing = status === "playing" && !end && !sailing && !eaten;
   const total = animals.length;
   const home = animals.filter((a) => a.at === 1).length;
   const progress = Math.round((home / Math.max(1, total)) * 100);
@@ -339,13 +356,15 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
     }
     const pos = posOf(spec, animals, side);
     const load: Counts = spec.kinds.map((k) => onBoat.filter((a) => a.kind === k).length);
-    if (!crossingOk(spec, pos, load)) {
-      // which bank would be unsafe
-      const next = apply(pos, load);
-      const leftBank: Bank = side;
-      const bad: Bank = spec.farmer ? leftBank : !bankSafe(spec, next.l) ? 0 : 1;
-      flashWarn(bad);
-      say("nervous", spec.farmer ? t.eatenCorn(bad === 1) : t.eaten(bad === 1));
+    const safe = crossingOk(spec, pos, load);
+    // which bank the crossing would leave unsafe
+    const next = apply(pos, load);
+    const badBank: Bank = spec.farmer ? side : !bankSafe(spec, next.l) ? 0 : 1;
+    if (!safe && !store<boolean>(WARNED_KEY)) {
+      // the first time only: say what would happen instead of letting it happen
+      store(WARNED_KEY, true);
+      flashWarn(badBank);
+      say("nervous", spec.farmer ? t.eatenCorn(badBank === 1) : t.eaten(badBank === 1));
       sfx.unflag();
       haptic([30, 40, 30]);
       return;
@@ -367,6 +386,15 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       const b = stage.current?.getBoundingClientRect();
       if (r && b) particles.current?.ripple(r.left - b.left + r.width / 2, r.top - b.top + r.height * 0.8, 70, "#EAF4F5");
       sfx.pop(2);
+      if (!safe) {
+        // the crossing counts, and so does the loss: Undo takes the boat back but keeps the crossing in the count
+        setEaten({ bank: badBank, ids: eatenOn(spec, landed, badBank) });
+        flashWarn(badBank);
+        say("nervous", spec.farmer ? t.eatenCorn(badBank === 1) : t.eaten(badBank === 1));
+        sfx.unflag();
+        haptic([30, 40, 30, 40, 30]);
+        return;
+      }
       if (isDone(posOf(spec, landed, target))) {
         finish(stepsNow);
         return;
@@ -379,12 +407,14 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
   };
 
   const undo = () => {
-    if (!playing || !history.length) return;
+    if (!(playing || eaten) || !history.length) return;
     const snap = history[history.length - 1];
     setHistory(history.slice(0, -1));
     setAnimals(snap.animals);
     setSide(snap.side);
-    setSteps(snap.steps);
+    // after a loss the wasted crossing stays in the count; an ordinary undo takes its crossing back
+    setSteps(eaten ? steps : snap.steps);
+    setEaten(null);
     setLesson(null);
     setGlow(false);
     sfx.unflag();
@@ -509,7 +539,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
             <button
               key={a.id}
               type="button"
-              className={`${s.animal} ${clickable ? s.canTap : ""} ${teachGlow ? s.dim : ""}`}
+              className={`${s.animal} ${clickable ? s.canTap : ""} ${teachGlow ? s.dim : ""} ${eaten?.ids.includes(a.id) ? s.eaten : ""}`}
               style={{ left: pct(slot.x, W), top: pct(slot.y - hUnits * FEET, H), width: pct(wUnits, W) }}
               onClick={() => tapAnimal(a)}
               aria-label={t.animal(a.kind, bank === 0 ? t.startBank : t.safeBank)}
@@ -590,7 +620,7 @@ export function RiverCrossing({ locale }: { locale: Locale }) {
       below={
         <div className={s.below}>
           <div className={sh.controls}>
-            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!playing || !history.length} data-act="undo">
+            <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={undo} disabled={!(playing || !!eaten) || !history.length} data-act="undo">
               ↶ {t.undo}
             </button>
             <button type="button" className={`${sh.btn} ${s.ctl}`} onClick={restart} disabled={sailing || (status === "won" && mode === "daily")} data-act="restart">
