@@ -22,7 +22,7 @@ const en: LegalSet = {
       {
         heading: "Eight languages, not just translations",
         body: [
-          "GameLake is available in English, Spanish, Portuguese, Turkish, French and German. Word games use real word lists and clues written for each language, so a Spanish crossword is a Spanish crossword.",
+          "GameLake is available in English, Spanish, Portuguese, Turkish, French, German, Polish and Italian. Word games use real word lists and clues written for each language, so a Spanish crossword is a Spanish crossword.",
         ],
       },
       {

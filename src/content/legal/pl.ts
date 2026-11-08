@@ -22,7 +22,7 @@ const pl: LegalSet = {
       {
         heading: "Osiem języków, a nie tylko tłumaczenia",
         body: [
-          "GameLake jest dostępny po angielsku, hiszpańsku, portugalsku, turecku, francusku, niemiecku i polsku. Gry słowne korzystają z prawdziwych list słów i haseł napisanych osobno dla każdego języka, więc polska krzyżówka to naprawdę polska krzyżówka.",
+          "GameLake jest dostępny po angielsku, hiszpańsku, portugalsku, turecku, francusku, niemiecku, polsku i włosku. Gry słowne korzystają z prawdziwych list słów i haseł napisanych osobno dla każdego języka, więc polska krzyżówka to naprawdę polska krzyżówka.",
         ],
       },
       {

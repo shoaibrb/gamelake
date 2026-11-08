@@ -22,7 +22,7 @@ const tr: LegalSet = {
       {
         heading: "Sekiz dil, sadece çeviri değil",
         body: [
-          "GameLake İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca ve Almanca olarak kullanılabilir. Kelime oyunları her dil için hazırlanmış gerçek kelime listeleri ve ipuçları kullanır; yani İspanyolca bir bulmaca gerçekten İspanyolca bir bulmacadır.",
+          "GameLake İngilizce, İspanyolca, Portekizce, Türkçe, Fransızca, Almanca, Lehçe ve İtalyanca olarak kullanılabilir. Kelime oyunları her dil için hazırlanmış gerçek kelime listeleri ve ipuçları kullanır; yani İspanyolca bir bulmaca gerçekten İspanyolca bir bulmacadır.",
         ],
       },
       {

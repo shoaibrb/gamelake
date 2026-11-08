@@ -22,7 +22,7 @@ const pt: LegalSet = {
       {
         heading: "Oito idiomas, não só traduções",
         body: [
-          "O GameLake está disponível em inglês, espanhol, português, turco, francês e alemão. Os jogos de palavras usam listas de palavras e dicas de verdade, escritas para cada idioma, então uma palavra cruzada em português é uma palavra cruzada em português.",
+          "O GameLake está disponível em inglês, espanhol, português, turco, francês, alemão, polonês e italiano. Os jogos de palavras usam listas de palavras e dicas de verdade, escritas para cada idioma, então uma palavra cruzada em português é uma palavra cruzada em português.",
         ],
       },
       {

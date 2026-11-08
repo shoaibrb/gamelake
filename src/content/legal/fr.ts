@@ -22,7 +22,7 @@ const fr: LegalSet = {
       {
         heading: "Huit langues, pas seulement des traductions",
         body: [
-          "GameLake est disponible en anglais, espagnol, portugais, turc, français et allemand. Les jeux de mots utilisent de vraies listes de mots et des définitions écrites pour chaque langue : des mots croisés en français sont de vrais mots croisés en français.",
+          "GameLake est disponible en anglais, espagnol, portugais, turc, français, allemand, polonais et italien. Les jeux de mots utilisent de vraies listes de mots et des définitions écrites pour chaque langue : des mots croisés en français sont de vrais mots croisés en français.",
         ],
       },
       {

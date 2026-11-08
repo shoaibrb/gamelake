@@ -22,7 +22,7 @@ const es: LegalSet = {
       {
         heading: "Ocho idiomas, no solo traducciones",
         body: [
-          "GameLake está disponible en inglés, español, portugués, turco, francés y alemán. Los juegos de palabras usan listas de palabras y pistas reales escritas para cada idioma, así que un crucigrama en español es un crucigrama en español de verdad.",
+          "GameLake está disponible en inglés, español, portugués, turco, francés, alemán, polaco e italiano. Los juegos de palabras usan listas de palabras y pistas reales escritas para cada idioma, así que un crucigrama en español es un crucigrama en español de verdad.",
         ],
       },
       {

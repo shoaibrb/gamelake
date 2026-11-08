@@ -22,7 +22,7 @@ const de: LegalSet = {
       {
         heading: "Acht Sprachen, nicht nur Übersetzungen",
         body: [
-          "GameLake gibt es auf Englisch, Spanisch, Portugiesisch, Türkisch, Französisch und Deutsch. Wortspiele verwenden echte Wortlisten und Hinweise, die für jede Sprache eigens geschrieben wurden. Ein spanisches Kreuzworträtsel ist also wirklich ein spanisches Kreuzworträtsel.",
+          "GameLake gibt es auf Englisch, Spanisch, Portugiesisch, Türkisch, Französisch, Deutsch, Polnisch und Italienisch. Wortspiele verwenden echte Wortlisten und Hinweise, die für jede Sprache eigens geschrieben wurden. Ein spanisches Kreuzworträtsel ist also wirklich ein spanisches Kreuzworträtsel.",
         ],
       },
       {
