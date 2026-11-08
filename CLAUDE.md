@@ -55,6 +55,15 @@ sensors. `draw.ts` and the guide diagram (`PinballDiagram.tsx`) draw from those 
 always matches what the ball hits: never draw a wall, lane end or tube that isn't in the engine, and no hidden
 (virtual) ramps. The engine is deterministic (own sin/cos; the online race replays it on the tables Worker).
 After changing the table, run a bot over many games and check no ball overlaps a wall, gets stuck or escapes.
+Scoops (`SCOOPS`) at the foot of both orbits catch balls rolling in from the playfield and fire them up the lane
+(the orbits are crossed shots: left orbit from the right flipper, Lighthouse lane from the left). Measure shot
+rates with real incoming balls before and after any table change (target: each lane about 1 in 4 good flips).
+
+## Sound and music
+Shared effects and the ambient lake music live in `src/games/shared/sfx.ts` (synthesized, no files). A game can
+have its own music: `setMusicTrack(track)` on mount and `setMusicTrack(null)` on unmount, `setMusicIntensity(0–1)`
+for busier moments, and `sfxOut()` for its own effects (respects mute). Pinball does this in `src/games/pinball/audio.ts`;
+every other game still uses the lake music and the shared effects. Only give a game its own sound when asked.
 
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
