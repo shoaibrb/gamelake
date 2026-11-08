@@ -41,6 +41,7 @@ export const variants: Variant[] = [
       tr: "Solitaire 3 kart",
       fr: "Solitaire 3 cartes",
       de: "Solitär 3 Karten",
+      it: "Solitario Klondike a 3 carte",
       pl: "Pasjans Klondike 3 karty",
     },
     slug: {
@@ -50,6 +51,7 @@ export const variants: Variant[] = [
       tr: "solitaire-3-kart",
       fr: "solitaire-3-cartes",
       de: "solitaer-3-karten",
+      it: "solitario-klondike-3-carte",
       pl: "pasjans-klondike-3-karty",
     },
     blurb: {
@@ -59,6 +61,7 @@ export const variants: Variant[] = [
       tr: "Klasik Klondike, desteden üçer kart. Her el kazanılabilir.",
       fr: "Le Klondike classique, tirage par trois. Chaque donne est gagnable.",
       de: "Klassisches Klondike, drei Karten auf einmal. Jedes Spiel ist lösbar.",
+      it: "Il classico Klondike, tre carte alla volta. Ogni mano si può vincere.",
       pl: "Klasyczny Klondike, dobierasz po trzy karty. Każde rozdanie da się wygrać.",
     },
     seo: {
@@ -86,6 +89,10 @@ export const variants: Variant[] = [
         title: "Solitär 3 Karten: kostenlos online spielen",
         description: "Solitär mit 3 Karten (Klondike, drei Karten ziehen) kostenlos online spielen. Jedes Spiel ist lösbar, mit Rückgängig und Tipps von Hops.",
       },
+      it: {
+        title: "Solitario Klondike a 3 carte: gioca gratis online",
+        description: "Gioca al Solitario Klondike a 3 carte gratis online. Ogni mano è vincibile, con Annulla e il pulsante Insegnami. Da telefono o computer, senza download.",
+      },
       pl: {
         title: "Pasjans Klondike 3 karty: graj online za darmo",
         description: "Zagraj w Pasjans Klondike z dobieraniem 3 kart online za darmo. Każde rozdanie da się wygrać, do tego Cofnij i przycisk Naucz mnie. Bez pobierania.",
@@ -102,6 +109,7 @@ export const variants: Variant[] = [
       tr: "Spider Solitaire 4 renk",
       fr: "Spider Solitaire 4 couleurs",
       de: "Spider Solitär 4 Farben",
+      it: "Solitario Spider a 4 semi",
       pl: "Pasjans Pająk 4 kolory",
     },
     slug: {
@@ -111,6 +119,7 @@ export const variants: Variant[] = [
       tr: "spider-solitaire-4-renk",
       fr: "spider-solitaire-4-couleurs",
       de: "spider-solitaer-4-farben",
+      it: "solitario-spider-4-semi",
       pl: "pasjans-pajak-4-kolory",
     },
     blurb: {
@@ -120,6 +129,7 @@ export const variants: Variant[] = [
       tr: "En zor Spider: dört renk, iki deste, on sütun.",
       fr: "Le Spider le plus dur : quatre couleurs, deux jeux, dix colonnes.",
       de: "Das schwerste Spider: alle vier Farben, zwei Decks, zehn Spalten.",
+      it: "Lo Spider più difficile: tutti e quattro i semi, due mazzi, dieci colonne.",
       pl: "Najtrudniejszy Pająk: cztery kolory, dwie talie, dziesięć kolumn.",
     },
     seo: {
@@ -147,6 +157,10 @@ export const variants: Variant[] = [
         title: "Spider Solitär 4 Farben: kostenlos spielen",
         description: "Spider Solitär mit 4 Farben kostenlos online spielen, die Profi-Version. Unbegrenzt rückgängig und Tipps von Hops. Auf Handy oder Computer.",
       },
+      it: {
+        title: "Solitario Spider a 4 semi: gioca gratis online",
+        description: "Gioca al Solitario Spider a 4 semi gratis online: per esperti, con Annulla illimitato e il pulsante Insegnami che suggerisce una mossa. Senza download.",
+      },
       pl: {
         title: "Pasjans Pająk 4 kolory: graj online za darmo",
         description: "Pasjans Pająk na 4 kolory online za darmo: wersja dla ekspertów, z nieograniczonym Cofnij i przyciskiem Naucz mnie. Bez pobierania.",
@@ -163,6 +177,7 @@ export const variants: Variant[] = [
       tr: "Spider Solitaire tek renk",
       fr: "Spider Solitaire 1 couleur",
       de: "Spider Solitär 1 Farbe",
+      it: "Solitario Spider a 1 seme",
       pl: "Pasjans Pająk 1 kolor",
     },
     slug: {
@@ -172,6 +187,7 @@ export const variants: Variant[] = [
       tr: "spider-solitaire-tek-renk",
       fr: "spider-solitaire-1-couleur",
       de: "spider-solitaer-1-farbe",
+      it: "solitario-spider-1-seme",
       pl: "pasjans-pajak-1-kolor",
     },
     blurb: {
@@ -181,6 +197,7 @@ export const variants: Variant[] = [
       tr: "Tek renkli rahat Spider: öğrenmenin en iyi yolu.",
       fr: "Un Spider détendu à une couleur : idéal pour apprendre.",
       de: "Entspanntes Spider mit einer Farbe: ideal zum Lernen.",
+      it: "Spider rilassante con un solo seme: il modo migliore per imparare.",
       pl: "Spokojny Pająk z jednym kolorem: najlepszy sposób na naukę.",
     },
     seo: {
@@ -208,6 +225,10 @@ export const variants: Variant[] = [
         title: "Spider Solitär 1 Farbe: kostenlos spielen",
         description: "Spider Solitär mit 1 Farbe kostenlos online spielen, die entspannte Version zum Lernen. Unbegrenzt rückgängig und Tipps von Hops.",
       },
+      it: {
+        title: "Solitario Spider a 1 seme: gioca gratis online",
+        description: "Gioca al Solitario Spider a 1 seme gratis online: la versione rilassante, perfetta per imparare. Annulla illimitato e suggerimenti da Hops. Senza download.",
+      },
       pl: {
         title: "Pasjans Pająk 1 kolor: graj online za darmo",
         description: "Zagraj w Pasjans Pająk na 1 kolor online za darmo: spokojna wersja, idealna do nauki. Nieograniczone Cofnij i podpowiedzi od Hops. Bez pobierania.",
@@ -224,6 +245,7 @@ export const variants: Variant[] = [
       tr: "Zor Kelime Avı",
       fr: "Mots mêlés difficiles",
       de: "Schweres Suchsel",
+      it: "Cerca parole difficile",
       pl: "Trudna wykreślanka",
     },
     slug: {
@@ -233,6 +255,7 @@ export const variants: Variant[] = [
       tr: "zor-kelime-avi",
       fr: "mots-meles-difficiles",
       de: "suchsel-schwer",
+      it: "cerca-parole-difficile",
       pl: "trudna-wykreslanka",
     },
     blurb: {
@@ -242,6 +265,7 @@ export const variants: Variant[] = [
       tr: "Büyük tablolar, 8 yönde kelimeler ve seni şaşırtan tuzaklar.",
       fr: "Grandes grilles, mots dans les 8 directions et leurres.",
       de: "Große Gitter, Wörter in alle 8 Richtungen und fiese Köder.",
+      it: "Griglie grandi, parole in tutte e 8 le direzioni e lettere esca per metterti in difficoltà.",
       pl: "Duże plansze, słowa w 8 kierunkach i podchwytliwe zmyłki.",
     },
     seo: {
@@ -269,6 +293,10 @@ export const variants: Variant[] = [
         title: "Suchsel schwer: kostenlos online spielen",
         description: "Schwere Suchsel kostenlos online: Gitter mit 12×12 und 14×14 Feldern, Wörter rückwärts und diagonal, dazu Köder. Auf Handy oder Computer.",
       },
+      it: {
+        title: "Cerca parole difficili: gioca gratis online",
+        description: "Cerca parole difficili gratis online: griglie 12×12 e 14×14, parole al contrario e in diagonale, più lettere esca. Da telefono o computer, senza download.",
+      },
       pl: {
         title: "Trudna wykreślanka online za darmo",
         description: "Trudna wykreślanka za darmo online: plansze 12×12 i 14×14, słowa od tyłu i po skosie oraz zmylające litery. Na telefonie i komputerze.",
@@ -285,6 +313,7 @@ export const variants: Variant[] = [
       tr: "Çocuklar için Kelime Avı",
       fr: "Mots mêlés pour enfants",
       de: "Suchsel für Kinder",
+      it: "Cerca parole per bambini",
       pl: "Wykreślanka dla dzieci",
     },
     slug: {
@@ -294,6 +323,7 @@ export const variants: Variant[] = [
       tr: "cocuklar-icin-kelime-avi",
       fr: "mots-meles-enfants",
       de: "suchsel-fuer-kinder",
+      it: "cerca-parole-per-bambini",
       pl: "wykreslanka-dla-dzieci",
     },
     blurb: {
@@ -303,6 +333,7 @@ export const variants: Variant[] = [
       tr: "Büyük harfler, kısa kelimeler ve her kelimeye bir resim.",
       fr: "Grandes lettres, mots courts et une image pour chaque mot.",
       de: "Große Buchstaben, kurze Wörter und ein Bild zu jedem Wort.",
+      it: "Lettere grandi, parole corte e un’immagine per ogni parola.",
       pl: "Duże litery, krótkie słowa i obrazek do każdego słowa.",
     },
     seo: {
@@ -329,6 +360,10 @@ export const variants: Variant[] = [
       de: {
         title: "Suchsel für Kinder: kostenlos online",
         description: "Suchsel für Kinder kostenlos: große Buchstaben, kurze Wörter mit Bild und Themen wie Tiere, Farben und Spielzeug. Einfach auf Handy oder Tablet.",
+      },
+      it: {
+        title: "Cerca parole per bambini: giochi gratis online",
+        description: "Cerca parole per bambini gratis: lettere grandi, parole corte con immagine e temi come animali, colori e giocattoli. Facile su telefono o tablet.",
       },
       pl: {
         title: "Wykreślanka dla dzieci online za darmo",

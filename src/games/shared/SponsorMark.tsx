@@ -13,6 +13,7 @@ export const PRESENTED: Record<Locale, string> = {
   tr: "Sponsor",
   fr: "Présenté par",
   de: "Präsentiert von",
+  it: "Presentato da",
   pl: "Prezentuje",
 };
 /** The end card's link to the sponsor. */
@@ -23,6 +24,7 @@ const VISIT: Record<Locale, string> = {
   tr: "Ziyaret et",
   fr: "Visiter",
   de: "Besuchen",
+  it: "Visita",
   pl: "Odwiedź",
 };
 export const SPONSOR_LOGO_ALT: Record<Locale, string> = {
@@ -32,6 +34,7 @@ export const SPONSOR_LOGO_ALT: Record<Locale, string> = {
   tr: "Sponsor logosu",
   fr: "Logo du sponsor",
   de: "Sponsorlogo",
+  it: "Logo dello sponsor",
   pl: "Logo sponsora",
 };
 

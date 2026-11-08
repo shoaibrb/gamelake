@@ -307,6 +307,51 @@ export const bubbleStrings: Record<Locale, BubbleStrings> = {
       lost: "Oh nein, sie haben die Linie erreicht!",
     },
   },
+  it: {
+    help: "Trascina per mirare, rilascia per sparare. Unisci 3 bolle dello stesso colore per farle scoppiare. Tocca il lanciatore per scambiare le bolle.",
+    bubbles: "Bolle",
+    dropIn: "Colpi prima che il soffitto scenda",
+    swap: "Scambia",
+    next: "Prossima",
+    winTitle: "Stagno ripulito!",
+    winBody: "Tutte le bolle sono scoppiate. Pronto per uno stagno nuovo?",
+    loseTitle: "Troppo in basso!",
+    loseBody: "Le bolle hanno superato la linea. Vuoi riprovare?",
+    shots: "Colpi",
+    teach: {
+      colours: ["cuore rosa", "stella gialla", "foglia verde", "goccia blu", "luna viola", "fiore arancione"],
+      drop: (c, p, d) => `Mira qui: scoppiano ${p} bolle ${c}, e le ${d} appese sotto perdono la presa e cadono. Tagliare un piccolo collegamento per far cadere un intero gruppo è il colpo migliore che ci sia.`,
+      group: (c, n) => `Mira qui: la tua bolla ${c} si unisce alle gemelle e ne scoppiano ${n}. Cerca un punto che tocchi due o più bolle del tuo colore.`,
+      bounce: (c, n) => `Fai rimbalzare la bolla sulla parete: la strada dritta è bloccata, ma di lato la tua bolla ${c} raggiunge le sue simili e ne scoppiano ${n}.`,
+      swap: (c, n) => `Prima scambia! La bolla ${c} che aspetta va meglio: sparala qui e ne scoppiano ${n}. La bolla che scambi non è persa, aspetta solo il suo turno.`,
+      pair: (c) => `Stavolta non scoppia niente, quindi metti la tua bolla ${c} accanto a una dello stesso colore. Alla prossima ${c} che arriva, quella coppia diventa un gruppo da 3.`,
+      park: (c) => `Ancora nessuna bolla ${c} con cui unirla. Mettila in alto e fuori mano, così non copre i colori che vorrai colpire.`,
+    },
+    hop: {
+      start: [
+        "Mira, rilascia, splash!",
+        "Unisci tre bolle per farle scoppiare!",
+        "Fai scoppiare le bolle prima che arrivino da me!",
+      ],
+      pop: ["Pop!", "Splish!", "Bel colpo!", "Che bolle!"],
+      drop: (n) => `Attenzione, cadono! ${n} bolle giù!`,
+      warn: (n) =>
+        n === 1
+          ? "Attenzione: dopo questo colpo il soffitto scende!"
+          : `Il soffitto scende tra ${n} colpi.`,
+      ceiling: "Whoa, il soffitto è sceso di una riga!",
+      close: "Ahia, si stanno avvicinando alla linea!",
+      swap: "Scambiata! Usa quella che va meglio.",
+      tip: [
+        "Prova a far rimbalzare la bolla sulla parete!",
+        "Colpisci le bolle che reggono un grosso gruppo.",
+        "Niente da unire? Tocca il lanciatore per scambiare.",
+      ],
+      few: (n) => `Ne restano solo ${n}. Finiscile!`,
+      win: "Hai ripulito lo stagno!",
+      lost: "Oh no, hanno raggiunto la linea!",
+    },
+  },
   pl: {
     help: "Przeciągnij, by wycelować, puść, by wystrzelić. Połącz 3 bąbelki w tym samym kolorze, żeby je rozbić. Dotknij wyrzutni, by zamienić bąbelki.",
     bubbles: "Bąbelki",

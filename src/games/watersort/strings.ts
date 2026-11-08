@@ -631,4 +631,85 @@ const pl: WsStrings = {
   },
 };
 
-export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de, pl };
+const it: WsStrings = {
+  help: "Tocca una provetta, poi tocca un'altra per versare. L’acqua si versa solo su un colore uguale o in una provetta vuota. Riempi ogni provetta con un solo colore per vincere.",
+  undo: "Annulla",
+  undoLeft: "Annullamenti rimasti",
+  extra: "+ Provetta",
+  extraHint: "Aggiungi una provetta vuota (una volta per livello)",
+  level: (n) => `Livello ${n}`,
+  moves: "Mosse",
+  par: "Par",
+  solved: "Livelli risolti",
+  best: "Record",
+  nextLevel: "Livello successivo",
+  replay: "Rigioca",
+  restart: "Ricomincia",
+  winTitle: "Ordinato!",
+  winDaily: "Enigma del giorno risolto!",
+  winBody: (m, p) =>
+    m <= p
+      ? `${m} travasi, quanti ne servono a Hops per la soluzione migliore!`
+      : `${m} travasi. La soluzione migliore di Hops ne richiede ${p}.`,
+  stuckTitle: "Nessun travaso possibile",
+  stuckBody:
+    "Ogni provetta è bloccata. Annulla un travaso, aggiungi una provetta o ricomincia il livello.",
+  board: "Provette di acqua colorata",
+  jar: (n, c) => `Provetta ${n}: ${c}`,
+  empty: "vuota",
+  full: "piena",
+  colours: [
+    "rosso",
+    "giallo",
+    "blu",
+    "verde",
+    "viola",
+    "arancione",
+    "rosa",
+    "turchese",
+    "verde lime",
+    "marrone",
+    "azzurro",
+    "grigio",
+  ],
+  teach: {
+    finish: (c) =>
+      `Completa prima questa provetta: versa il ${en.colours[c]} sopra e sarà piena, così non ti dà più fastidio.`,
+    stack: (c) =>
+      `Versa il ${en.colours[c]} sull'altro ${en.colours[c]}: i colori uguali si sommano.`,
+    reveal: (u) =>
+      `Così scopri il ${en.colours[u]}, che poi può andare sull'altro ${en.colours[u]}.`,
+    free: (c, u) =>
+      `Usa la provetta vuota per liberare il ${en.colours[u]} che sta sotto: versaci dentro il ${en.colours[c]}.`,
+    park: (c) =>
+      `Sposta il ${en.colours[c]} nella provetta vuota per fare spazio e ordinare il resto.`,
+    stuck:
+      "Da qui non c'è modo di vincere. Annulla qualche travaso o ricomincia il livello.",
+  },
+  race: {
+    intro: "Stesse provette per tutti e due. Vince chi ordina per primo tutti i colori!",
+    help: "Avete le stesse provette. Tocca una provetta, poi un'altra per versare; hai 3 annullamenti e una provetta extra. Vince chi ordina per primo tutte le provette.",
+  },
+  hop: {
+    start: [
+      "Scegli una provetta e versa!",
+      "Mettiamo in ordine lo stagno!",
+      "Un colore per provetta. Ce la fai!",
+    ],
+    daily: "Oggi tutti hanno le stesse provette. Riesci a battere il par?",
+    pour: ["Glu glu!", "Splash!", "Bel travaso!", "Bene!"],
+    done: ["Provetta completa!", "Tappo a ninfea messo!", "Una provetta in ordine!"],
+    almost: "Manca solo una provetta!",
+    undo: "Travaso annullato. Prova un altro modo!",
+    extra: "Ecco una provetta in più!",
+    stuck: "Ops, non si può versare niente. Annulli o aggiungi una provetta?",
+    noPour: "Qui non si può versare: deve essere dello stesso colore di quello in cima.",
+    win: [
+      "Tutto lo stagno è in ordine!",
+      "Ordine perfetto!",
+      "Ogni provetta è perfetta!",
+    ],
+  },
+};
+
+export const wsStrings: Record<Locale, WsStrings> = { en, es, pt, tr, fr, de, pl, it };

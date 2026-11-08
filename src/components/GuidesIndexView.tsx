@@ -26,6 +26,7 @@ const FILTER: Record<Locale, { placeholder: string; all: string; empty: string; 
   tr: { placeholder: "Rehber ya da oyun bul", all: "Tümü", empty: "Rehber bulunamadı", games: "Tüm oyunlar", count: { one: "1 rehber", many: "{n} rehber" } },
   fr: { placeholder: "Trouver un guide ou un jeu", all: "Tout", empty: "Aucun guide trouvé", games: "Tous les jeux", count: { one: "1 guide", many: "{n} guides" } },
   de: { placeholder: "Ratgeber oder Spiel finden", all: "Alle", empty: "Keine Ratgeber gefunden", games: "Alle Spiele", count: { one: "1 Ratgeber", many: "{n} Ratgeber" } },
+  it: { placeholder: "Trova una guida o un gioco", all: "Tutte", empty: "Nessuna guida trovata", games: "Tutti i giochi", count: { one: "1 guida", many: "{n} guide" } },
   pl: { placeholder: "Znajdź poradnik lub grę", all: "Wszystkie", empty: "Nie znaleziono poradników", games: "Wszystkie gry", count: { one: "1 poradnik", many: "Poradniki: {n}" } },
 };
 

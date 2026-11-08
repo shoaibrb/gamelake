@@ -535,6 +535,84 @@ export const dominoStrings: Record<Locale, DominoStrings> = {
     pipsVs: (who, y, t) => `Augen übrig: du ${y}, ${who} ${t}.`,
     waitNext: (who) => `Warte auf ${who}…`,
   },
+  it: {
+    help: "Tocca una tessera sollevata per giocarla (o trascinala su un’estremità). Abbina il numero a un’estremità libera. Chi finisce per primo le tessere vince la mano e segna i punti rimasti nella mano dell’altro.",
+    table: "Tavolo del domino",
+    hand: "Le tue tessere",
+    hopHand: (n) => `Hops ha ${n} tessere`,
+    boneyard: "Pozzo",
+    boneLeft: (n) => `${n} nel pozzo`,
+    rules: "Regole",
+    drawRules: "Pesca",
+    blockRules: "Blocco",
+    target: (n) => `Vince chi arriva a ${n}`,
+    you: "Tu",
+    hop: "Hops",
+    round: (n) => `Mano ${n}`,
+    mustDraw: "Nessuna tessera va bene. Tocca il pozzo per pescarne una.",
+    youPass: "Non hai tessere giocabili: passi.",
+    chooseEnd: "Va bene su entrambe le estremità. Tocca quella che vuoi.",
+    noFit: "Questa tessera non combacia con un’estremità libera.",
+    left: "Estremità sinistra",
+    right: "Estremità destra",
+    youStart: (t) => `Hai il ${t}, quindi inizi tu! Toccalo.`,
+    hopStart: (t) => `Ho io il ${t}, quindi inizio io!`,
+    hopDrew: (n) =>
+      n === 1
+        ? "Uhm, ho dovuto pescare una tessera."
+        : `Ho dovuto pescare ${n} tessere!`,
+    hopPass: "Non posso giocare niente. Passo!",
+    hopLast: "Una tessera sola… attento!",
+    youDouble: "Un doppio! Bella mossa.",
+    roundWon: "Hai vinto la mano!",
+    roundLost: "Hops vince la mano",
+    roundTie: "Mano in pareggio",
+    domino: "Domino! Hai giocato tutte le tessere.",
+    blocked: "Bloccato! Nessuno può giocare, quindi vince chi ha meno punti in mano.",
+    leftWith: (h, n) =>
+      h
+        ? `A Hops sono rimasti ${n} punti in mano.`
+        : `A te sono rimasti ${n} punti in mano.`,
+    pipsCompare: (y, h) => `Punti rimasti: tu ${y}, Hops ${h}.`,
+    gain: (who, n) => `${who} +${n}`,
+    nextRound: "Mano successiva",
+    matchWon: "Hai vinto la partita!",
+    matchLost: "Hops ha vinto la partita",
+    rounds: "Mani",
+    points: "Punti",
+    teach: {
+      only: (t) => `Solo il tuo ${t} va bene, quindi giocalo.`,
+      out: (t) => `Gioca la tua ultima tessera, il ${t}, e vinci la mano!`,
+      block: (t, n, a, b) =>
+        a !== undefined
+          ? `Hops ha pescato quando le estremità erano ${a} e ${b}, quindi probabilmente non ha ${n}. Gioca il ${t} per avere un’estremità con ${n}.`
+          : `Tutti gli altri ${n} sono già usciti, quindi Hops non può averne. Gioca il ${t} per avere un’estremità con ${n}.`,
+      double: (t, n) =>
+        `Liberati subito del doppio ${n}: i doppi combaciano con un solo numero, quindi restano facilmente bloccati in mano.`,
+      heavy: (t, p) =>
+        `Gioca presto il ${t}, che pesa tanto (${p} punti), così non resti con troppi punti in mano.`,
+      keep: (t, n, c) =>
+        `Gioca il ${t} e tieni un’estremità con ${n}: hai ${c} tessere con un ${n}, quindi puoi sempre rispondere.`,
+      safe: (t) =>
+        `Il ${t} è una buona scelta: ti lascia tessere che vanno bene anche al prossimo turno.`,
+      start: (t) =>
+        `Hai il ${t}, la tessera più alta, quindi devi iniziare con quella.`,
+      draw: (a, b) =>
+        `Nessuna delle tue tessere ha un ${a} o un ${b}. Tocca il pozzo e pesca finché ne trovi una giusta.`,
+      pass: (a, b) =>
+        `Nessuna delle tue tessere ha un ${a} o un ${b} e nel pozzo non c’è più niente: passi.`,
+    },
+    theirHand: (who, n) => `${who} ha ${n} tessere`,
+    youLead: (t) => `Tocca a te iniziare! Parti con il ${t}.`,
+    theyLead: (who) => `${who} inizia questa mano…`,
+    theyDrew: (who, n) => (n === 1 ? `${who} ha dovuto pescare una tessera.` : `${who} ha dovuto pescare ${n} tessere!`),
+    theyPass: (who) => `${who} non può giocare e passa. Tocca a te!`,
+    theyLast: (who) => `${who} ha una tessera sola… attento!`,
+    theyWinRound: (who) => `${who} vince la mano`,
+    theyLeftWith: (who, n) => `A ${who} sono rimasti ${n} punti in mano.`,
+    pipsVs: (who, y, t) => `Punti rimasti: tu ${y}, ${who} ${t}.`,
+    waitNext: (who) => `In attesa di ${who}…`,
+  },
   pl: {
     help: "Dotknij podniesionej kostki, żeby ją zagrać (albo przeciągnij ją na koniec). Dopasuj liczbę na otwartym końcu. Kto pierwszy pozbędzie się kostek, wygrywa rundę i zdobywa oczka z ręki rywala.",
     table: "Stół do domina",

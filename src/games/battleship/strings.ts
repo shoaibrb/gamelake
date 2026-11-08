@@ -246,6 +246,42 @@ export const bsStrings: Record<Locale, BsStrings> = {
         `Ziel dorthin, wo mein größtes Boot noch Platz hat. Es ist ${n} Felder lang und passt nicht in die kleinen Lücken zwischen deinen Fehlschüssen. Ums leuchtende Feld ist am meisten Platz (gestrichelt).`,
     },
   },
+  it: {
+    help: "Nascondi le tue cinque barche, poi a turno spara sul lago di Hops. Tocca una casella per sparare. Se colpisci, spari ancora. Affonda per primo tutte le barche di Hops per vincere.",
+    place: "Ecco la tua flotta. Mescola finché non ti piace, poi inizia!",
+    shuffle: "Mescola le barche",
+    start: "Inizia la battaglia",
+    yourLake: "Il tuo lago",
+    hopLake: "Il lago di Hops",
+    hit: "Colpito! Spara ancora!",
+    miss: "Splash, acqua.",
+    sunk: "Affondata! Spara ancora!",
+    boatsLeft: "Barche rimaste",
+    accuracy: "Precisione",
+    shots: "Colpi",
+    theirLake: (n) => `Il lago di ${n}`,
+    lockIn: "Pronto!",
+    ready: "Pronto",
+    placeOnline: (n) => `Nascondi la tua flotta a ${n}! Mescola finché non ti piace, poi tocca Pronto.`,
+    waitPlace: (n) => `Flotta nascosta. Aspetta che ${n} nasconda la sua…`,
+    youFirst: "Entrambe le flotte sono nascoste. Spari tu per primo!",
+    theyHit: (n) => `${n} ha colpito una delle tue barche! Spara ancora.`,
+    theySunk: (n) => `Oh no, ${n} ha affondato una delle tue barche!`,
+    teach: {
+      finish: () =>
+        "Hai colpito una barca, ma è ancora a galla! Le barche stanno in linea retta, quindi il resto è subito accanto al colpo: sopra, sotto, a sinistra o a destra. Prova la casella luminosa; quelle tratteggiate sono le altre possibilità.",
+      line: () =>
+        "Due colpi in fila ti dicono come è messa la barca. Continua a sparare lungo quella linea, da una parte o dall’altra. L’estremità luminosa ha più spazio per una barca.",
+      lineEnd: () =>
+        "Questa estremità della linea è bloccata, quindi il resto della barca deve stare dall’altra parte. Spara sulla casella luminosa!",
+      gap: () =>
+        "Affondata! Le barche non si toccano mai, nemmeno negli angoli, quindi le caselle tratteggiate attorno sono acqua libera. Non sprecare colpi lì. Prova la casella luminosa.",
+      checker: () =>
+        "Cerca a scacchiera! Ogni barca occupa almeno 2 caselle, quindi si trova sempre su una delle caselle tratteggiate. Se spari solo lì, trovi tutte le barche con la metà dei colpi.",
+      biggest: (n) =>
+        `Mira dove sta ancora la mia barca più grande. È lunga ${n} caselle e non entra negli spazi stretti tra i tuoi colpi a vuoto. La casella luminosa ha più spazio intorno (tratteggiato).`,
+    },
+  },
   pl: {
     help: "Ukryj pięć łodzi, a potem strzelajcie na zmianę w jezioro Hopsa. Dotknij pola, żeby strzelić. Trafienie daje kolejny strzał. Wygrywa ten, kto pierwszy zatopi wszystkie łodzie Hopsa.",
     place: "Oto twoja flota. Tasuj, aż ci się spodoba, i zaczynaj!",

@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "100 Karten in vier Paketen zu je 25: Verspielt, Gemütlich zu Hause, Unterwegs und Kleine Liebesbeweise. Eine Runde nutzt 10 oder 20 davon in zufälliger Reihenfolge."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Domande per la serata romantica con il tuo partner: leggete una carta ad alta voce, rispondete insieme e lasciate che la conversazione vada dove vuole. Funziona su un solo telefono al tavolo della cucina, oppure online con un link quando siete lontani. Non serve scaricare nulla né creare un account, da telefono o da computer. Alcune carte sono piccole attività da due minuti, come farvi un complimento sincero. 100 carte in quattro mazzi: Giocosi e divertenti, Serata sul divano, Fuori casa e Dolci parole.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quante carte giocare, 10 o 20, poi premi Inizia. Con un solo telefono ve lo passate a turno; online ognuno usa il proprio.",
+      "Uno di voi legge la carta ad alta voce. Rispondete entrambi con parole vostre: non esistono risposte giuste.",
+      "Alcune carte sono mini attività, come organizzare un weekend in 60 secondi. Imposta un timer sul telefono e provateci.",
+      "Tocca Carta successiva quando avete finito di parlare. Non ci sono punteggi né vincitori, solo la conversazione.",
+      "Alla fine scegliete la carta che vi è piaciuta di più e trasformatela in un piano per il prossimo appuntamento.",
+    ],
+    tips: [
+      "Fai una domanda in più prima di passare oltre: perché, quando, come ti sei sentito?",
+      "Se siete agli inizi o un po’ in imbarazzo, partite da Giocosi e divertenti e lasciate Dolci parole per più tardi.",
+      "Mettete i telefoni in modalità Non disturbare, accendete una candela e create l’atmosfera di una vera serata romantica.",
+      "Salta le carte a cui non hai voglia di rispondere: una carta diversa è sempre a un tocco di distanza.",
+    ],
+    faq: [
+      ["Quali sono delle belle domande da farsi in una serata romantica?", "Le migliori sono quelle che fanno nascere un racconto, non un sì o un no: ricordi preferiti, piccole gioie, viaggi da sogno, come ti piace passare una domenica pigra. In questo mazzo ce ne sono 100, dalle più buffe alle più romantiche."],
+      ["Possiamo giocare online a Domande per la serata romantica in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno usa il proprio telefono, quindi va benissimo per le coppie a distanza e per gli appuntamenti in videochiamata."],
+      ["Va bene per un primo appuntamento o per una relazione di lunga data?", "Per entrambi. Nessuna carta dà per scontato da quanto state insieme: per una relazione nuova scegliete i mazzi più leggeri, per una di lunga data il mazzo Dolci parole."],
+      ["Quante domande ci sono?", "Ci sono 100 carte in quattro mazzi da 25: Giocosi e divertenti, Serata sul divano, Fuori casa e Dolci parole. Ogni partita ne usa 10 o 20, in ordine diverso ogni volta."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Pytania na randkę online za darmo ze swoją drugą połówką: przeczytaj kartę na głos, odpowiedzcie razem i pozwólcie, żeby rozmowa popłynęła. Działa na jednym telefonie przy kuchennym stole albo online przez link, gdy jesteście daleko od siebie. Bez pobierania i bez konta, na telefonie i komputerze. Niektóre karty to małe zadania na dwie minuty, na przykład szczery komplement dla drugiej osoby. 100 kart w czterech taliach: Zabawa i luz, Domowy wieczór, Na mieście i Czułe słówka.",

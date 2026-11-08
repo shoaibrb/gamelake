@@ -8,6 +8,7 @@ export const dailySegment: Record<Locale, string> = {
   tr: "gunluk",
   fr: "du-jour",
   de: "taeglich",
+  it: "ogni-giorno",
   pl: "lamiglowka-dnia",
 };
 

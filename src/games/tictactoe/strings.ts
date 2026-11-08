@@ -113,6 +113,24 @@ export const tttStrings: Record<Locale, TttStrings> = {
       safe: "Gerade gibt es weder Sieg noch Gefahr. Dieses Feld hält das Spiel sicher: Egal was ich als Nächstes tue, ich kann dich nicht schlagen.",
     },
   },
+  it: {
+    youPlay: "Giochi tu",
+    teach: {
+      win: "Vinci subito! Hai già due simboli su questa linea, quindi la casella che brilla fa tris.",
+      block: "Blocca qui! Ho due O in fila e al prossimo turno vincerei con questa casella.",
+      blockOne:
+        "Ops, ho due modi per vincere e tu ne puoi bloccare solo uno. Blocca questo e spera che mi sfugga l’altro! La prossima volta stai attento alle forchette già prima.",
+      fork: "Crea una forchetta! Questa casella ti dà due linee da due insieme. Io ne posso bloccare solo una, così vinci con l’altra.",
+      blockFork:
+        "Ferma la mia forchetta! Se prendessi questa casella avrei due linee da due insieme e tu non potresti bloccarle entrambe. Prendila prima tu.",
+      forceAway:
+        "Costringimi a difendermi! Metti due in fila qui, così devo bloccare invece di preparare la mia forchetta.",
+      centre: "Prendi il centro. Sta su quattro linee (una riga, una colonna e le due diagonali), più di qualsiasi altra casella.",
+      corner: "Prendi un angolo. Un angolo sta su tre linee, ed è dagli angoli che nascono le forchette più avanti.",
+      threat: "Metti due in fila qui. Mi costringe a bloccare, così sei tu a decidere come va la partita.",
+      safe: "Per ora niente vittoria o pericolo. Questa casella mantiene la partita al sicuro: qualunque cosa faccia io dopo, non potrò batterti.",
+    },
+  },
   pl: {
     youPlay: "Grasz",
     teach: {

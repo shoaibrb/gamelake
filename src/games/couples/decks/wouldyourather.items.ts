@@ -10,6 +10,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Her öğünde pankek", "Her öğünde pizza"],
     fr: ["Tu préférerais avoir…", "Des pancakes à chaque repas", "De la pizza à chaque repas"],
     de: ["Was wäre dir lieber?", "Pfannkuchen zu jeder Mahlzeit", "Pizza zu jeder Mahlzeit"],
+    it: ["Preferiresti avere…", "Pancake a ogni pasto", "Pizza a ogni pasto"],
     pl: ["Co wolisz mieć…", "Naleśniki do każdego posiłku", "Pizzę do każdego posiłku"],
   } },
   { p: "wy_fun", t: {
@@ -19,6 +20,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini yapabilmek isterdin…", "İstediğin yere uçmak", "Görünmez olmak"],
     fr: ["Tu préférerais pouvoir…", "Voler où tu veux", "Devenir invisible"],
     de: ["Was wäre dir lieber?", "Überallhin fliegen können", "Unsichtbar werden können"],
+    it: ["Preferiresti poter…", "Volare dove vuoi", "Diventare invisibile"],
     pl: ["Co wolisz umieć…", "Latać, gdzie tylko chcesz", "Znikać, kiedy chcesz"],
   } },
   { p: "wy_fun", t: {
@@ -28,6 +30,7 @@ export const ITEMS: Item[] = [
     tr: ["Film gecesinde hangisi olsun…", "Bitmeyen patlamış mısır", "Bitmeyen şekerleme"],
     fr: ["Pour une soirée ciné, tu préfères…", "Du pop-corn à volonté", "Des bonbons à volonté"],
     de: ["Was wäre dir am Filmabend lieber?", "Popcorn ohne Ende", "Süßigkeiten ohne Ende"],
+    it: ["Alla serata film, preferiresti avere…", "Popcorn senza fine", "Caramelle senza fine"],
     pl: ["Na seansie filmowym wolisz mieć…", "Miskę popcornu bez dna", "Miskę słodyczy bez dna"],
   } },
   { p: "wy_fun", t: {
@@ -37,6 +40,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Kedi boyunda bir ejderha", "Ejderha boyunda bir kedi"],
     fr: ["Tu préférerais avoir…", "Un dragon de la taille d'un chat", "Un chat de la taille d'un dragon"],
     de: ["Was wäre dir lieber?", "Ein Drache in Katzengröße", "Eine Katze in Drachengröße"],
+    it: ["Preferiresti avere…", "Un drago grande come un gatto", "Un gatto grande come un drago"],
     pl: ["Co wolisz mieć…", "Smoka wielkości kota", "Kota wielkości smoka"],
   } },
   { p: "wy_fun", t: {
@@ -46,6 +50,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Kahvaltıda dondurma", "Kahvaltıda pasta"],
     fr: ["Tu préfères…", "De la glace au petit-déj", "Du gâteau au petit-déj"],
     de: ["Was wäre dir lieber?", "Eis zum Frühstück", "Kuchen zum Frühstück"],
+    it: ["Preferiresti…", "Fare colazione con il gelato", "Fare colazione con la torta"],
     pl: ["Co wolisz…", "Lody na śniadanie", "Ciasto na śniadanie"],
   } },
   { p: "wy_fun", t: {
@@ -55,6 +60,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Hayvanlarla konuşmak", "Her dili konuşmak"],
     fr: ["Tu préfères…", "Parler aux animaux", "Parler toutes les langues"],
     de: ["Was wäre dir lieber?", "Mit Tieren sprechen", "Jede Sprache sprechen"],
+    it: ["Preferiresti…", "Parlare con gli animali", "Parlare tutte le lingue"],
     pl: ["Co wolisz…", "Rozmawiać ze zwierzętami", "Mówić we wszystkich językach"],
   } },
   { p: "wy_fun", t: {
@@ -64,6 +70,7 @@ export const ITEMS: Item[] = [
     tr: ["Nasıl gitmeyi tercih ederdin…", "Her yere tek ayakla zıplayarak", "Her yere seke seke"],
     fr: ["Tu préférerais te déplacer…", "En sautillant partout", "En gambadant partout"],
     de: ["Wie würdest du dich lieber fortbewegen?", "Überall hinhüpfen", "Auf einem Bein hopsen"],
+    it: ["Preferiresti spostarti…", "Saltellando ovunque", "Facendo i saltelli ovunque"],
     pl: ["Jak wolisz się poruszać…", "Wszędzie skakać na jednej nodze", "Wszędzie podskakiwać jak dziecko"],
   } },
   { p: "wy_fun", t: {
@@ -73,6 +80,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Süper hız", "Süper güç"],
     fr: ["Tu préférerais avoir…", "Une super vitesse", "Une super force"],
     de: ["Was wäre dir lieber?", "Superschnelligkeit", "Superstärke"],
+    it: ["Preferiresti avere…", "Super velocità", "Super forza"],
     pl: ["Co wolisz mieć…", "Nadludzką szybkość", "Nadludzką siłę"],
   } },
   { p: "wy_fun", t: {
@@ -82,6 +90,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini okumak isterdin…", "İnsanların aklını", "Geleceği"],
     fr: ["Tu préférerais lire…", "Dans les pensées", "Dans le futur"],
     de: ["Was wäre dir lieber?", "Gedanken lesen", "In die Zukunft sehen"],
+    it: ["Preferiresti leggere…", "La mente", "Il futuro"],
     pl: ["Co wolisz umieć czytać…", "Myśli", "Przyszłość"],
   } },
   { p: "wy_fun", t: {
@@ -91,6 +100,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisiyle yaşamak isterdin…", "Her yerde çalan kendi müziğin", "Hayatını anlatan bir anlatıcı"],
     fr: ["Tu préférerais avoir…", "Ton générique partout où tu vas", "Un narrateur pour ta vie"],
     de: ["Was wäre dir lieber?", "Eigene Titelmusik überall", "Eine Erzählstimme für dein Leben"],
+    it: ["Preferiresti vivere con…", "Una colonna sonora ovunque tu vada", "Una voce narrante per la tua vita"],
     pl: ["Z czym wolisz żyć…", "Z własnym motywem muzycznym wszędzie, gdzie idziesz", "Z narratorem twojego życia"],
   } },
   { p: "wy_fun", t: {
@@ -100,6 +110,7 @@ export const ITEMS: Item[] = [
     tr: ["Ömür boyu hangisini yerdin…", "Sadece tatlı", "Sadece tuzlu atıştırmalık"],
     fr: ["Tu préférerais manger…", "Que du sucré", "Que du salé"],
     de: ["Was wäre dir lieber?", "Nur Süßes essen", "Nur Herzhaftes essen"],
+    it: ["Preferiresti mangiare…", "Solo dolci", "Solo snack salati"],
     pl: ["Co wolisz jeść…", "Tylko słodycze", "Tylko słone przekąski"],
   } },
   { p: "wy_fun", t: {
@@ -109,6 +120,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Akşam yemeğinde kahvaltı", "Kahvaltıda akşam yemeği"],
     fr: ["Tu préfères…", "Un petit-déj au dîner", "Un dîner au petit-déj"],
     de: ["Was wäre dir lieber?", "Frühstück zum Abendessen", "Abendessen zum Frühstück"],
+    it: ["Preferiresti…", "Fare colazione a cena", "Fare cena a colazione"],
     pl: ["Co wolisz…", "Śniadanie na kolację", "Kolację na śniadanie"],
   } },
   { p: "wy_fun", t: {
@@ -118,6 +130,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisi olmak isterdin…", "Bir günlüğüne pop yıldızı", "Bir günlüğüne ünlü şef"],
     fr: ["Tu préférerais être…", "Star de la pop pour un jour", "Chef célèbre pour un jour"],
     de: ["Was wäre dir lieber?", "Einen Tag lang Popstar sein", "Einen Tag lang Küchenstar sein"],
+    it: ["Preferiresti essere…", "Una popstar per un giorno", "Uno chef famoso per un giorno"],
     pl: ["Kim wolisz być przez jeden dzień…", "Gwiazdą popu", "Znanym szefem kuchni"],
   } },
   { p: "wy_fun", t: {
@@ -127,6 +140,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisi olmak isterdin…", "Bir günlüğüne minicik", "Bir günlüğüne dev"],
     fr: ["Tu préférerais être…", "Minuscule pour un jour", "Géant(e) pour un jour"],
     de: ["Was wäre dir lieber?", "Einen Tag winzig sein", "Einen Tag riesig sein"],
+    it: ["Preferiresti essere…", "Minuscolo per un giorno", "Gigante per un giorno"],
     pl: ["Co wolisz przez jeden dzień…", "Zmniejszyć się do rozmiarów mrówki", "Urosnąć do rozmiarów olbrzyma"],
   } },
   { p: "wy_fun", t: {
@@ -136,6 +150,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Evde yardımcı bir robot", "Uçan bir halı"],
     fr: ["Tu préférerais avoir…", "Un robot aide-ménager", "Un tapis volant"],
     de: ["Was wäre dir lieber?", "Ein Haushaltsroboter", "Ein fliegender Teppich"],
+    it: ["Preferiresti avere…", "Un robot che ti aiuta in casa", "Un tappeto volante"],
     pl: ["Co wolisz mieć…", "Robota do pomocy w domu", "Latający dywan"],
   } },
   { p: "wy_fun", t: {
@@ -145,6 +160,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Dev bir tatlıyı paylaşmak", "Herkesin kendi tatlısını alması"],
     fr: ["Tu préfères…", "Partager un dessert géant", "Un dessert chacun"],
     de: ["Was wäre dir lieber?", "Ein Riesendessert teilen", "Jeder ein eigenes Dessert"],
+    it: ["Preferiresti…", "Dividere un dolce gigante", "Ordinare un dolce a testa"],
     pl: ["Co wolisz…", "Dzielić jeden wielki deser", "Zamówić po deserze"],
   } },
   { p: "wy_fun", t: {
@@ -154,6 +170,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini yapabilmek isterdin…", "Zamanı durdurmak", "On dakika geri sarmak"],
     fr: ["Tu préférerais pouvoir…", "Arrêter le temps", "Remonter de dix minutes"],
     de: ["Was wäre dir lieber?", "Die Zeit anhalten", "Zehn Minuten zurückspulen"],
+    it: ["Preferiresti poter…", "Fermare il tempo", "Tornare indietro di dieci minuti"],
     pl: ["Co wolisz umieć…", "Zatrzymać czas", "Cofnąć go o dziesięć minut"],
   } },
   { p: "wy_fun", t: {
@@ -163,6 +180,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisinden kurtulmak isterdin…", "Uyku ihtiyacından", "Açlıktan"],
     fr: ["Tu préférerais ne jamais…", "Avoir besoin de dormir", "Avoir faim"],
     de: ["Was wäre dir lieber?", "Nie Schlaf brauchen", "Nie Hunger haben"],
+    it: ["Preferiresti non…", "Aver mai bisogno di dormire", "Aver mai fame"],
     pl: ["Wolisz nigdy nie…", "Potrzebować snu", "Odczuwać głodu"],
   } },
   { p: "wy_fun", t: {
@@ -172,6 +190,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Yürümek yerine dans etmek", "Konuşmak yerine şarkı söylemek"],
     fr: ["Tu préférerais…", "Danser au lieu de marcher", "Chanter au lieu de parler"],
     de: ["Was wäre dir lieber?", "Tanzen statt gehen", "Singen statt sprechen"],
+    it: ["Preferiresti…", "Ballare invece di camminare", "Cantare invece di parlare"],
     pl: ["Co wolisz…", "Tańczyć zamiast chodzić", "Śpiewać zamiast mówić"],
   } },
   { p: "wy_fun", t: {
@@ -181,6 +200,7 @@ export const ITEMS: Item[] = [
     tr: ["Nasıl yolculuk etmek isterdin…", "Her yere ışınlanarak", "Zaman makinesiyle"],
     fr: ["Tu préférerais voyager…", "Par téléportation", "En machine à remonter le temps"],
     de: ["Wie würdest du lieber reisen?", "Per Teleportation", "Mit einer Zeitmaschine"],
+    it: ["Preferiresti viaggiare con…", "Il teletrasporto, ovunque", "La macchina del tempo, in qualsiasi anno"],
     pl: ["Czym wolisz podróżować…", "Teleportacją, gdzie chcesz", "Wehikułem czasu, w dowolny rok"],
   } },
 
@@ -192,6 +212,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Evde mum ışığında akşam yemeği", "Gün batımında piknik"],
     fr: ["Tu préférerais avoir…", "Un dîner aux chandelles", "Un pique-nique au coucher du soleil"],
     de: ["Was wäre dir lieber?", "Ein Dinner bei Kerzenschein", "Ein Picknick bei Sonnenuntergang"],
+    it: ["Preferiresti avere…", "Una cena a lume di candela a casa", "Un picnic al tramonto"],
     pl: ["Co wolisz mieć…", "Kolację przy świecach w domu", "Piknik o zachodzie słońca"],
   } },
   { p: "wy_love", t: {
@@ -201,6 +222,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini almak isterdin…", "El yazısıyla aşk mektubu", "Sana özel bir çalma listesi"],
     fr: ["Tu préférerais recevoir…", "Une lettre d'amour manuscrite", "Une playlist faite pour toi"],
     de: ["Was wäre dir lieber?", "Ein handgeschriebener Liebesbrief", "Eine Playlist nur für dich"],
+    it: ["Preferiresti ricevere…", "Una lettera d’amore scritta a mano", "Una playlist fatta per te"],
     pl: ["Co wolisz dostać…", "Ręcznie napisany list miłosny", "Playlistę stworzoną dla ciebie"],
   } },
   { p: "wy_love", t: {
@@ -210,6 +232,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Yatakta kahvaltı", "Birlikte sürpriz bir izin günü"],
     fr: ["Tu préférerais avoir…", "Un petit-déj au lit", "Un jour de congé surprise à deux"],
     de: ["Was wäre dir lieber?", "Frühstück im Bett", "Ein freier Tag zu zweit"],
+    it: ["Preferiresti avere…", "La colazione a letto", "Un giorno libero a sorpresa insieme"],
     pl: ["Co wolisz mieć…", "Śniadanie do łóżka", "Niespodziewany wspólny dzień wolny"],
   } },
   { p: "wy_love", t: {
@@ -219,6 +242,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Mutfakta yavaş dans", "Dışarıda sabaha kadar dans"],
     fr: ["Tu préfères…", "Un slow dans la cuisine", "Danser toute la nuit dehors"],
     de: ["Was wäre dir lieber?", "Langsam tanzen in der Küche", "Die ganze Nacht durchtanzen"],
+    it: ["Preferiresti…", "Un lento in cucina", "Andare a ballare tutta la notte"],
     pl: ["Co wolisz…", "Zatańczyć wolny taniec w kuchni", "Tańczyć całą noc w klubie"],
   } },
   { p: "wy_love", t: {
@@ -228,6 +252,7 @@ export const ITEMS: Item[] = [
     tr: ["Zor bir günün ardından hangisi iyi gelir…", "Uzun, sessiz bir sarılma", "Uzun, güzel bir sohbet"],
     fr: ["Après une journée difficile, tu préfères…", "Un long câlin silencieux", "Une bonne discussion sans se presser"],
     de: ["Was wäre dir nach einem harten Tag lieber?", "Eine lange, stille Umarmung", "Ein langes, gutes Gespräch"],
+    it: ["Dopo una giornata pesante, preferiresti ricevere…", "Un lungo abbraccio in silenzio", "Una bella chiacchierata lunga"],
     pl: ["Po ciężkim dniu wolisz dostać…", "Długie, ciche przytulenie", "Długą, dobrą rozmowę"],
   } },
   { p: "wy_love", t: {
@@ -237,6 +262,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Birlikte yemek yapmak", "Yemek söyleyip sarılmak"],
     fr: ["Tu préfères…", "Cuisiner ensemble", "Commander et se blottir"],
     de: ["Was wäre dir lieber?", "Zusammen kochen", "Bestellen und kuscheln"],
+    it: ["Preferiresti…", "Cucinare insieme", "Ordinare da asporto e fare le coccole"],
     pl: ["Co wolisz…", "Ugotować coś razem", "Zamówić jedzenie i się poprzytulać"],
   } },
   { p: "wy_love", t: {
@@ -246,6 +272,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Bütün gece yıldızları izlemek", "Birlikte gün doğumunu izlemek"],
     fr: ["Tu préfères…", "Observer les étoiles toute la nuit", "Voir le lever du soleil à deux"],
     de: ["Was wäre dir lieber?", "Die ganze Nacht Sterne gucken", "Zusammen den Sonnenaufgang sehen"],
+    it: ["Preferiresti…", "Guardare le stelle tutta la notte", "Vedere l’alba insieme"],
     pl: ["Co wolisz…", "Patrzeć w gwiazdy całą noc", "Razem oglądać wschód słońca"],
   } },
   { p: "wy_love", t: {
@@ -255,6 +282,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini almak isterdin…", "Her hafta küçük bir hediye", "Yılda bir büyük hediye"],
     fr: ["Tu préférerais recevoir…", "Un petit cadeau chaque semaine", "Un gros cadeau par an"],
     de: ["Was wäre dir lieber?", "Jede Woche eine Kleinigkeit", "Einmal im Jahr ein großes Geschenk"],
+    it: ["Preferiresti ricevere…", "Un piccolo regalo ogni settimana", "Un grande regalo all’anno"],
     pl: ["Co wolisz dostawać…", "Mały prezent co tydzień", "Jeden duży prezent w roku"],
   } },
   { p: "wy_love", t: {
@@ -264,6 +292,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Her yerde el ele gezmek", "Ayrılırken hep öpüşmek"],
     fr: ["Tu préfères…", "Se tenir la main partout", "Un bisou à chaque au revoir"],
     de: ["Was wäre dir lieber?", "Überall Händchen halten", "Immer ein Abschiedskuss"],
+    it: ["Preferiresti…", "Tenervi per mano ovunque andiate", "Darvi un bacio ogni volta che vi salutate"],
     pl: ["Co wolisz…", "Trzymać się za ręce wszędzie, gdzie idziecie", "Całować się na pożegnanie za każdym razem"],
   } },
   { p: "wy_love", t: {
@@ -273,6 +302,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini bulmak isterdin…", "Montunun cebinde bir not", "Öğle arasında sürpriz mesaj"],
     fr: ["Tu préférerais trouver…", "Un mot glissé dans ton manteau", "Un texto surprise à midi"],
     de: ["Was wäre dir lieber?", "Ein Zettel in deiner Jacke", "Mittags eine süße Nachricht"],
+    it: ["Preferiresti trovare…", "Un biglietto infilato nel cappotto", "Un messaggio a sorpresa all’ora di pranzo"],
     pl: ["Co wolisz znaleźć…", "Karteczkę w kieszeni płaszcza", "Niespodziewanego SMS-a w porze lunchu"],
   } },
   { p: "wy_love", t: {
@@ -282,6 +312,7 @@ export const ITEMS: Item[] = [
     tr: ["Yıl dönümünde hangisini seçerdin…", "Büyük bir geziye çıkmak", "Evde sakin bir gece geçirmek"],
     fr: ["Pour un anniversaire de couple, tu préfères…", "Partir en grand voyage", "Une soirée tranquille à la maison"],
     de: ["Was wäre dir zum Jahrestag lieber?", "Eine große Reise", "Ein ruhiger Abend zu Hause"],
+    it: ["Per un anniversario, preferiresti…", "Fare un bel viaggio", "Passare una serata tranquilla a casa"],
     pl: ["Na rocznicę wolisz…", "Wielką podróż", "Spokojny wieczór w domu"],
   } },
   { p: "wy_love", t: {
@@ -291,6 +322,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Sana serenat yapılması", "Sürpriz çiçek gelmesi"],
     fr: ["Tu préférerais…", "Qu'on te chante une sérénade", "Recevoir des fleurs surprise"],
     de: ["Was wäre dir lieber?", "Ein Ständchen bekommen", "Mit Blumen überrascht werden"],
+    it: ["Preferiresti ricevere…", "Una serenata", "Dei fiori a sorpresa"],
     pl: ["Co wolisz…", "Dostać serenadę", "Dostać niespodziankę w postaci kwiatów"],
   } },
   { p: "wy_love", t: {
@@ -300,6 +332,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Yağmurda dans etmek", "Battaniyenin altında yağmuru izlemek"],
     fr: ["Tu préfères…", "Danser sous la pluie", "Regarder la pluie sous un plaid"],
     de: ["Was wäre dir lieber?", "Im Regen tanzen", "Unter der Decke dem Regen lauschen"],
+    it: ["Preferiresti…", "Ballare sotto la pioggia", "Guardarla sotto una coperta"],
     pl: ["Co wolisz…", "Tańczyć w deszczu", "Oglądać go spod koca"],
   } },
   { p: "wy_love", t: {
@@ -309,6 +342,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Her gün “seni seviyorum” duymak", "Küçük hareketlerle hissetmek"],
     fr: ["Tu préférerais…", "Un « je t'aime » chaque jour", "Le sentir dans les petits gestes"],
     de: ["Was wäre dir lieber?", "Jeden Tag „Ich liebe dich“ hören", "Es in kleinen Gesten spüren"],
+    it: ["Preferiresti ricevere…", "Un «ti amo» ogni giorno", "Amore dimostrato con piccoli gesti"],
     pl: ["Co wolisz dostawać…", "„Kocham cię” każdego dnia", "Miłość okazywaną w drobnych gestach"],
   } },
   { p: "wy_love", t: {
@@ -318,6 +352,7 @@ export const ITEMS: Item[] = [
     tr: ["İltifatı nerede duymak isterdin…", "Baş başayken", "Arkadaşların yanında"],
     fr: ["Tu préfères recevoir un compliment…", "En privé", "Devant nos amis"],
     de: ["Wo hörst du ein Kompliment lieber?", "Unter vier Augen", "Vor Freunden"],
+    it: ["Preferiresti ricevere un complimento…", "In privato", "Davanti agli amici"],
     pl: ["Komplement wolisz usłyszeć…", "Na osobności", "Przy znajomych"],
   } },
   { p: "wy_love", t: {
@@ -327,6 +362,7 @@ export const ITEMS: Item[] = [
     tr: ["Randevuyu nerede geçirmek isterdin…", "Şirin bir kafede", "Evde film maratonunda"],
     fr: ["Pour un rendez-vous, tu préfères…", "Un café douillet", "Un marathon de films à la maison"],
     de: ["Wo wäre dir ein Date lieber?", "In einem gemütlichen Café", "Beim Filmmarathon zu Hause"],
+    it: ["Preferiresti passare un appuntamento…", "In un caffè accogliente", "A fare una maratona di film a casa"],
     pl: ["Randkę wolisz spędzić…", "W przytulnej kawiarni", "Na domowym maratonie filmowym"],
   } },
   { p: "wy_love", t: {
@@ -336,6 +372,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Partnerine şarkı yazmak", "Onun en sevdiği yemeği yapmak"],
     fr: ["Tu préfères…", "Écrire une chanson pour l'autre", "Cuisiner son plat préféré"],
     de: ["Was wäre dir lieber?", "Ein Lied füreinander schreiben", "Das Lieblingsessen kochen"],
+    it: ["Preferiresti…", "Scrivere una canzone per il tuo partner", "Cucinare il suo piatto preferito"],
     pl: ["Co wolisz…", "Napisać piosenkę dla drugiej osoby", "Ugotować jej ulubione danie"],
   } },
   { p: "wy_love", t: {
@@ -345,6 +382,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini hediye almak isterdin…", "Çerçevelenmiş bir fotoğrafımız", "En güzel anlarımızın videosu"],
     fr: ["Tu préférerais qu'on t'offre…", "Une photo de nous encadrée", "Une vidéo de nos meilleurs moments"],
     de: ["Was wäre dir lieber?", "Ein gerahmtes Foto von uns", "Ein Video unserer Highlights"],
+    it: ["Preferiresti ricevere…", "Una foto di noi incorniciata", "Un video dei nostri momenti più belli"],
     pl: ["Co wolisz dostać…", "Oprawione zdjęcie nas dwojga", "Film z naszymi najlepszymi chwilami"],
   } },
   { p: "wy_love", t: {
@@ -354,6 +392,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "İlk randevunuzu yeniden yaşamak", "Yepyeni bir hayal randevusu planlamak"],
     fr: ["Tu préfères…", "Revivre notre premier rendez-vous", "Imaginer un tout nouveau rendez-vous de rêve"],
     de: ["Was wäre dir lieber?", "Euer erstes Date noch mal erleben", "Ein neues Traumdate planen"],
+    it: ["Preferiresti…", "Rivivere il vostro primo appuntamento", "Organizzare un nuovo appuntamento da sogno"],
     pl: ["Co wolisz…", "Przeżyć jeszcze raz pierwszą randkę", "Zaplanować zupełnie nową wymarzoną randkę"],
   } },
   { p: "wy_love", t: {
@@ -363,6 +402,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini planlamak isterdin…", "Partnerine bir sürpriz", "Partnerinle birlikte bir sürpriz"],
     fr: ["Tu préfères préparer…", "Une surprise pour l'autre", "Une surprise avec l'autre"],
     de: ["Was planst du lieber?", "Eine Überraschung für den anderen", "Eine Überraschung zusammen"],
+    it: ["Preferiresti organizzare…", "Una sorpresa per il tuo partner", "Una sorpresa insieme al tuo partner"],
     pl: ["Co wolisz zaplanować…", "Niespodziankę dla drugiej osoby", "Niespodziankę razem z drugą osobą"],
   } },
 
@@ -374,6 +414,7 @@ export const ITEMS: Item[] = [
     tr: ["Nerede yaşamak isterdin…", "Deniz kenarında", "Dağlarda"],
     fr: ["Où préférerais-tu vivre…", "Au bord de la mer", "À la montagne"],
     de: ["Wo würdest du lieber wohnen?", "Am Meer", "In den Bergen"],
+    it: ["Preferiresti vivere…", "Al mare", "In montagna"],
     pl: ["Gdzie wolisz mieszkać…", "Nad morzem", "W górach"],
   } },
   { p: "wy_life", t: {
@@ -383,6 +424,7 @@ export const ITEMS: Item[] = [
     tr: ["Nerede yaşamak isterdin…", "Hareketli büyük bir şehirde", "Sakin küçük bir kasabada"],
     fr: ["Où préférerais-tu vivre…", "Dans une grande ville animée", "Dans une petite ville tranquille"],
     de: ["Wo würdest du lieber leben?", "In einer belebten Großstadt", "In einer ruhigen Kleinstadt"],
+    it: ["Preferiresti vivere in…", "Una grande città movimentata", "Un piccolo paese tranquillo"],
     pl: ["Gdzie wolisz mieszkać…", "W tętniącym życiem wielkim mieście", "W spokojnym małym miasteczku"],
   } },
   { p: "wy_life", t: {
@@ -392,6 +434,7 @@ export const ITEMS: Item[] = [
     tr: ["Boş bir cumartesi nasıl geçsin…", "Yavaş, tembel bir gün", "Planlarla dolu bir gün"],
     fr: ["Un samedi libre, tu préfères…", "Une journée lente et paresseuse", "Une journée remplie de projets"],
     de: ["Was wäre dir an einem freien Samstag lieber?", "Ein langsamer, fauler Tag", "Ein Tag voller Pläne"],
+    it: ["In un sabato libero, preferiresti avere…", "Una giornata lenta e pigra", "Una giornata piena di programmi"],
     pl: ["W wolną sobotę wolisz mieć…", "Powolny, leniwy dzień", "Dzień pełen planów"],
   } },
   { p: "wy_life", t: {
@@ -401,6 +444,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Büyük bir bahçe", "Çatı terası"],
     fr: ["Tu préférerais avoir…", "Un grand jardin", "Un toit-terrasse"],
     de: ["Was wäre dir lieber?", "Ein großer Garten", "Eine Dachterrasse"],
+    it: ["Preferiresti avere…", "Un grande giardino", "Una terrazza sul tetto"],
     pl: ["Co wolisz mieć…", "Duży ogród", "Taras na dachu"],
   } },
   { p: "wy_life", t: {
@@ -410,6 +454,7 @@ export const ITEMS: Item[] = [
     tr: ["Evin nasıl olsun isterdin…", "Her gün tertemiz", "Buzdolabı hep dolu"],
     fr: ["Tu préférerais une maison…", "Impeccable chaque jour", "Au frigo toujours plein"],
     de: ["Was wäre dir lieber?", "Eine immer blitzsaubere Wohnung", "Ein immer voller Kühlschrank"],
+    it: ["Preferiresti una casa…", "Sempre perfettamente in ordine", "Con il frigo sempre pieno"],
     pl: ["Jaki dom wolisz mieć…", "Zawsze idealnie czysty", "Z zawsze pełną lodówką"],
   } },
   { p: "wy_life", t: {
@@ -419,6 +464,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisi olurdun…", "Sabahların tadını çıkaran erkenci", "Gecelerin tadını çıkaran gece kuşu"],
     fr: ["Tu préfères être…", "Lève-tôt, pour de longues matinées", "Couche-tard, pour de longues soirées"],
     de: ["Was wärst du lieber?", "Morgenmensch mit langen Morgen", "Nachteule mit langen Abenden"],
+    it: ["Preferiresti essere…", "Mattiniero, con mattine lunghe", "Nottambulo, con serate lunghe"],
     pl: ["Kim wolisz być…", "Rannym ptaszkiem z długimi porankami", "Nocnym markiem z długimi wieczorami"],
   } },
   { p: "wy_life", t: {
@@ -428,6 +474,7 @@ export const ITEMS: Item[] = [
     tr: ["Ev işlerini nasıl yapmak isterdin…", "Birlikte, müzik açıkken", "Bölüşüp çabucak bitirerek"],
     fr: ["Les tâches ménagères, tu préfères…", "Les faire ensemble en musique", "Se les partager pour finir vite"],
     de: ["Wie erledigt ihr den Haushalt lieber?", "Zusammen mit Musik", "Aufteilen und schnell fertig sein"],
+    it: ["Preferiresti fare le faccende…", "Insieme, con la musica accesa", "Dividendovi i compiti per finire presto"],
     pl: ["Obowiązki domowe wolisz robić…", "Razem, przy muzyce", "Osobno, żeby szybko skończyć"],
   } },
   { p: "wy_life", t: {
@@ -437,6 +484,7 @@ export const ITEMS: Item[] = [
     tr: ["Nasıl bir yerde yaşamak isterdin…", "Yıl boyu sıcak bir yerde", "Dört mevsimi yaşayan bir yerde"],
     fr: ["Tu préférerais vivre avec…", "Du temps chaud toute l'année", "Quatre vraies saisons"],
     de: ["Was wäre dir lieber?", "Das ganze Jahr warmes Wetter", "Vier richtige Jahreszeiten"],
+    it: ["Preferiresti vivere in un posto con…", "Clima caldo tutto l’anno", "Quattro vere stagioni"],
     pl: ["Gdzie wolisz mieszkać…", "Tam, gdzie jest ciepło przez cały rok", "Tam, gdzie są cztery prawdziwe pory roku"],
   } },
   { p: "wy_life", t: {
@@ -446,6 +494,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Evde kütüphane", "Evde sinema salonu"],
     fr: ["Tu préférerais avoir…", "Une bibliothèque à la maison", "Un cinéma à la maison"],
     de: ["Was wäre dir lieber?", "Eine Bibliothek zu Hause", "Ein Heimkino"],
+    it: ["Preferiresti avere…", "Una biblioteca in casa", "Un cinema in casa"],
     pl: ["Co wolisz mieć w domu…", "Domową bibliotekę", "Domowe kino"],
   } },
   { p: "wy_life", t: {
@@ -455,6 +504,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Yanında bir köpek", "Kucağında bir kedi"],
     fr: ["Tu préférerais avoir…", "Un chien à tes côtés", "Un chat sur les genoux"],
     de: ["Was wäre dir lieber?", "Ein Hund an deiner Seite", "Eine Katze auf dem Schoß"],
+    it: ["Preferiresti avere…", "Un cane al tuo fianco", "Un gatto in grembo"],
     pl: ["Kogo wolisz mieć…", "Psa u boku", "Kota na kolanach"],
   } },
   { p: "wy_life", t: {
@@ -464,6 +514,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Hayalindeki gezi için biriktirmek", "Küçük keyiflerin tadını şimdi çıkarmak"],
     fr: ["Tu préfères…", "Économiser pour un voyage de rêve", "Profiter des petits plaisirs maintenant"],
     de: ["Was wäre dir lieber?", "Auf eine Traumreise sparen", "Kleine Freuden gleich genießen"],
+    it: ["Preferiresti…", "Risparmiare per il viaggio dei sogni", "Goderti le piccole gioie adesso"],
     pl: ["Wolisz…", "Odkładać na wymarzoną podróż", "Cieszyć się drobiazgami już teraz"],
   } },
   { p: "wy_life", t: {
@@ -473,6 +524,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Kalabalık, gürültülü bir aile sofrası", "İki kişilik sıcak bir masa"],
     fr: ["Tu préférerais avoir…", "Une grande tablée bruyante", "Une table douillette pour deux"],
     de: ["Was wäre dir lieber?", "Eine große, laute Familientafel", "Ein gemütlicher Tisch für zwei"],
+    it: ["Preferiresti avere…", "Una grande tavolata rumorosa in famiglia", "Un tavolino accogliente per due"],
     pl: ["Wolisz mieć…", "Wielki, gwarny rodzinny stół", "Przytulny stolik dla dwojga"],
   } },
   { p: "wy_life", t: {
@@ -482,6 +534,7 @@ export const ITEMS: Item[] = [
     tr: ["Nerede çalışmak isterdin…", "Hep evden", "Her ay yeni bir şehirden"],
     fr: ["Tu préférerais travailler…", "Depuis chez toi pour toujours", "Depuis une nouvelle ville chaque mois"],
     de: ["Wo würdest du lieber arbeiten?", "Für immer von zu Hause", "Jeden Monat aus einer neuen Stadt"],
+    it: ["Preferiresti lavorare…", "Da casa per sempre", "Da una città nuova ogni mese"],
     pl: ["Wolisz pracować…", "Z domu już na zawsze", "Co miesiąc z nowego miasta"],
   } },
   { p: "wy_life", t: {
@@ -491,6 +544,7 @@ export const ITEMS: Item[] = [
     tr: ["Tatilde hangisini tercih ederdin…", "Ormanda bir kulübe", "Şehirde bir otel"],
     fr: ["Pour les vacances, tu préférerais…", "Une cabane dans les bois", "Un hôtel en ville"],
     de: ["Was wäre dir im Urlaub lieber?", "Eine Hütte im Wald", "Ein Hotel in der Stadt"],
+    it: ["Preferiresti avere…", "Una baita nel bosco", "Un hotel in città"],
     pl: ["Wolisz nocować…", "W domku w lesie", "W hotelu w mieście"],
   } },
   { p: "wy_life", t: {
@@ -500,6 +554,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Yılda bir ay tatil", "Her ay uzun bir hafta sonu"],
     fr: ["Tu préférerais prendre…", "Un mois de congé par an", "Un long week-end chaque mois"],
     de: ["Was wäre dir lieber?", "Ein Monat Urlaub am Stück", "Jeden Monat ein langes Wochenende"],
+    it: ["Preferiresti fare…", "Un mese di vacanza all’anno", "Un lungo weekend ogni mese"],
     pl: ["Wolisz mieć…", "Miesiąc urlopu raz w roku", "Długi weekend co miesiąc"],
   } },
   { p: "wy_life", t: {
@@ -509,6 +564,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Gezinin her detayını planlamak", "Tamamen doğaçlama gitmek"],
     fr: ["Tu préfères…", "Planifier chaque détail du voyage", "Improviser complètement"],
     de: ["Was wäre dir lieber?", "Jedes Reisedetail planen", "Komplett spontan losziehen"],
+    it: ["Preferiresti…", "Pianificare ogni dettaglio del viaggio", "Improvvisare tutto"],
     pl: ["Wolisz…", "Zaplanować każdy szczegół podróży", "Jechać zupełnie spontanicznie"],
   } },
   { p: "wy_life", t: {
@@ -518,6 +574,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Manzaralı bir tren yolculuğu", "Klasik bir araba gezisi"],
     fr: ["Tu préférerais faire…", "Un voyage en train panoramique", "Un road trip à l'ancienne"],
     de: ["Was wäre dir lieber?", "Eine Zugfahrt mit Aussicht", "Ein klassischer Roadtrip"],
+    it: ["Preferiresti fare…", "Un viaggio in treno panoramico", "Un classico viaggio on the road"],
     pl: ["Wolisz wybrać…", "Widokowy przejazd pociągiem", "Klasyczny roadtrip"],
   } },
   { p: "wy_life", t: {
@@ -527,6 +584,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "4 günlük hafta, biraz daha az maaş", "5 günlük hafta, biraz daha fazla maaş"],
     fr: ["Tu préférerais avoir…", "La semaine de 4 jours, moins payée", "La semaine de 5 jours, mieux payée"],
     de: ["Was wäre dir lieber?", "4-Tage-Woche, weniger Geld", "5-Tage-Woche, mehr Geld"],
+    it: ["Preferiresti avere…", "Una settimana di quattro giorni, con un po’ meno di stipendio", "Una settimana di cinque giorni, con un po’ più di stipendio"],
     pl: ["Wolisz mieć…", "Czterodniowy tydzień pracy i trochę mniej płacy", "Pięciodniowy tydzień pracy i trochę więcej płacy"],
   } },
   { p: "wy_life", t: {
@@ -536,6 +594,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Evde arkadaşları ağırlamak", "Evin sadece ikinize kalması"],
     fr: ["Tu préfères…", "Recevoir des amis chez nous", "Garder la maison pour nous deux"],
     de: ["Was wäre dir lieber?", "Freunde zu Hause einladen", "Das Zuhause ganz für euch haben"],
+    it: ["Preferiresti…", "Ospitare gli amici a casa tua", "Avere la casa tutta per voi"],
     pl: ["Wolisz…", "Gościć znajomych u siebie", "Mieć cały dom tylko dla siebie"],
   } },
   { p: "wy_life", t: {
@@ -545,6 +604,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Küçük ve sıcacık bir ev", "Kırda büyük bir ev"],
     fr: ["Tu préférerais avoir…", "Une petite maison douillette", "Une grande maison à la campagne"],
     de: ["Was wäre dir lieber?", "Ein gemütliches Tiny House", "Ein großes Haus auf dem Land"],
+    it: ["Preferiresti avere…", "Una tiny house accogliente", "Una grande casa in campagna"],
     pl: ["Wolisz mieć…", "Przytulny maleńki domek", "Duży dom na wsi"],
   } },
 
@@ -556,6 +616,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Yunuslarla yüzmek", "Kuzey ışıklarının peşine düşmek"],
     fr: ["Tu préfères…", "Nager avec des dauphins", "Courir après les aurores boréales"],
     de: ["Was wäre dir lieber?", "Mit Delfinen schwimmen", "Nordlichtern hinterherjagen"],
+    it: ["Preferiresti…", "Nuotare con i delfini", "Inseguire l’aurora boreale"],
     pl: ["Wolisz…", "Pływać z delfinami", "Gonić zorzę polarną"],
   } },
   { p: "wy_wild", t: {
@@ -565,6 +626,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Birlikte dans dersi almak", "Birlikte seramik dersi almak"],
     fr: ["Tu préfères…", "Prendre un cours de danse à deux", "Prendre un cours de poterie à deux"],
     de: ["Was wäre dir lieber?", "Zusammen einen Tanzkurs machen", "Zusammen einen Töpferkurs machen"],
+    it: ["Preferiresti…", "Fare un corso di ballo insieme", "Fare un corso di ceramica insieme"],
     pl: ["Wolisz…", "Pójść razem na lekcje tańca", "Pójść razem na zajęcia z ceramiki"],
   } },
   { p: "wy_wild", t: {
@@ -574,6 +636,7 @@ export const ITEMS: Item[] = [
     tr: ["Nasıl süzülmek isterdin…", "Vadinin üstünde sıcak hava balonuyla", "Denizde yelkenliyle"],
     fr: ["Tu préfères voguer…", "Au-dessus d'une vallée en montgolfière", "Sur la mer en voilier"],
     de: ["Was wäre dir lieber?", "Im Heißluftballon über ein Tal", "Mit dem Segelboot über das Meer"],
+    it: ["Preferiresti volare…", "Sopra una valle in mongolfiera", "Sul mare in barca a vela"],
     pl: ["Wolisz dryfować…", "Balonem nad doliną", "Żaglówką po morzu"],
   } },
   { p: "wy_wild", t: {
@@ -583,6 +646,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Telefonsuz bir gezi", "Plansız bir gezi"],
     fr: ["Tu préférerais faire…", "Un voyage sans téléphone", "Un voyage sans aucun plan"],
     de: ["Was wäre dir lieber?", "Eine Reise ohne Handys", "Eine Reise ohne Plan"],
+    it: ["Preferiresti fare…", "Un viaggio senza telefoni", "Un viaggio senza programma"],
     pl: ["Wolisz wyjechać…", "Bez telefonów", "Bez planu"],
   } },
   { p: "wy_wild", t: {
@@ -592,6 +656,7 @@ export const ITEMS: Item[] = [
     tr: ["Nerede kalmak isterdin…", "Yıldızların altında çadırda", "Bir ağaç evde"],
     fr: ["Où préférerais-tu dormir…", "Sous la tente, à la belle étoile", "Dans une cabane perchée"],
     de: ["Wo würdest du lieber übernachten?", "Unter Sternen im Zelt", "In einem Baumhaus"],
+    it: ["Preferiresti campeggiare…", "Sotto le stelle in tenda", "In una casa sull’albero"],
     pl: ["Wolisz spać…", "Pod gwiazdami w namiocie", "W domku na drzewie"],
   } },
   { p: "wy_wild", t: {
@@ -601,6 +666,7 @@ export const ITEMS: Item[] = [
     tr: ["Birlikte hangisini öğrenmek isterdin…", "Sörf", "Kayak"],
     fr: ["Tu préférerais apprendre à…", "Surfer ensemble", "Skier ensemble"],
     de: ["Was wäre dir lieber?", "Gemeinsam surfen lernen", "Gemeinsam Skifahren lernen"],
+    it: ["Preferiresti imparare…", "A fare surf insieme", "A sciare insieme"],
     pl: ["Wolisz nauczyć się razem…", "Surfować", "Jeździć na nartach"],
   } },
   { p: "wy_wild", t: {
@@ -610,6 +676,7 @@ export const ITEMS: Item[] = [
     tr: ["Bir günü hangi yılda geçirmek isterdin…", "1920 yılında", "2120 yılında"],
     fr: ["Tu préférerais passer une journée en…", "1920", "2120"],
     de: ["Wann würdest du lieber einen Tag verbringen?", "Im Jahr 1920", "Im Jahr 2120"],
+    it: ["Preferiresti passare un giorno…", "Nel 1920", "Nel 2120"],
     pl: ["Wolisz spędzić dzień w…", "Roku 1920", "Roku 2120"],
   } },
   { p: "wy_wild", t: {
@@ -619,6 +686,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini yapmak isterdin…", "Bir yanardağa tırmanmak", "Kayıp bir antik şehri gezmek"],
     fr: ["Tu préférerais randonner…", "Jusqu'au sommet d'un volcan", "Dans une cité antique oubliée"],
     de: ["Was wäre dir lieber?", "Einen Vulkan besteigen", "Eine verlorene Stadt erkunden"],
+    it: ["Preferiresti fare un’escursione…", "Su un vulcano", "In una città antica perduta"],
     pl: ["Wolisz iść…", "Na szczyt wulkanu", "Przez zaginione starożytne miasto"],
   } },
   { p: "wy_wild", t: {
@@ -628,6 +696,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Ormanın üstünde zipline yapmak", "Sakin bir nehirde süzülmek"],
     fr: ["Tu préfères…", "Survoler la jungle en tyrolienne", "Dériver sur une rivière paisible"],
     de: ["Was wäre dir lieber?", "Per Seilrutsche über den Dschungel", "Auf einem ruhigen Fluss treiben"],
+    it: ["Preferiresti…", "Lanciarti con la zip line sopra la giungla", "Scendere lungo un fiume tranquillo"],
     pl: ["Wolisz…", "Przelecieć nad dżunglą na tyrolce", "Płynąć leniwą rzeką"],
   } },
   { p: "wy_wild", t: {
@@ -637,6 +706,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Bir ay her davete evet demek", "Bir ay her şeye hayır demek"],
     fr: ["Tu préférerais dire…", "Oui à toutes les invitations pendant un mois", "Non à tout pendant un mois"],
     de: ["Was wäre dir lieber?", "Einen Monat zu allem Ja sagen", "Einen Monat zu allem Nein sagen"],
+    it: ["Preferiresti dire…", "Sì a ogni invito per un mese", "No a tutto per un mese"],
     pl: ["Wolisz mówić…", "Tak na każde zaproszenie przez miesiąc", "Nie na wszystko przez miesiąc"],
   } },
   { p: "wy_wild", t: {
@@ -646,6 +716,7 @@ export const ITEMS: Item[] = [
     tr: ["Nerede yaşamak isterdin…", "Bir yelkenlide", "Bir karavanda"],
     fr: ["Où préférerais-tu vivre…", "Sur un voilier", "Dans un van aménagé"],
     de: ["Wo würdest du lieber wohnen?", "Auf einem Segelboot", "In einem Campervan"],
+    it: ["Preferiresti vivere…", "In barca a vela", "In un camper"],
     pl: ["Wolisz mieszkać…", "Na żaglówce", "W kamperze"],
   } },
   { p: "wy_wild", t: {
@@ -655,6 +726,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini tercih ederdin…", "Her ay yeni bir hobi denemek", "Yıllarca tek bir hobide ustalaşmak"],
     fr: ["Tu préférerais…", "Un nouveau hobby chaque mois", "Maîtriser un seul hobby pendant des années"],
     de: ["Was wäre dir lieber?", "Jeden Monat ein neues Hobby", "Ein Hobby über Jahre meistern"],
+    it: ["Preferiresti…", "Provare un nuovo hobby ogni mese", "Diventare bravissimo in un solo hobby per anni"],
     pl: ["Wolisz…", "Co miesiąc próbować nowego hobby", "Przez lata doskonalić jedno hobby"],
   } },
   { p: "wy_wild", t: {
@@ -664,6 +736,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini görmek isterdin…", "Safaride yaban hayatı", "Penguenler ve buzullar"],
     fr: ["Tu préférerais voir…", "La faune en safari", "Des manchots et des glaciers"],
     de: ["Was wäre dir lieber?", "Wildtiere auf Safari", "Pinguine und Gletscher"],
+    it: ["Preferiresti vedere…", "Animali selvatici in safari", "Pinguini e ghiacciai"],
     pl: ["Wolisz zobaczyć…", "Dzikie zwierzęta na safari", "Pingwiny i lodowce"],
   } },
   { p: "wy_wild", t: {
@@ -673,6 +746,7 @@ export const ITEMS: Item[] = [
     tr: ["Nereye inmek isterdin…", "Sürpriz bir şehre", "Sürpriz bir plaja"],
     fr: ["Où préférerais-tu atterrir…", "Dans une ville surprise", "Sur une plage surprise"],
     de: ["Wo würdest du lieber landen?", "In einer Überraschungsstadt", "An einem Überraschungsstrand"],
+    it: ["Preferiresti atterrare in…", "Una città a sorpresa", "Una spiaggia a sorpresa"],
     pl: ["Wolisz wylądować…", "W nieznanym mieście", "Na nieznanej plaży"],
   } },
   { p: "wy_wild", t: {
@@ -682,6 +756,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Birlikte küçük bir dükkân işletmek", "Birlikte dünyayı gezmek"],
     fr: ["Tu préfères…", "Tenir une petite boutique à deux", "Parcourir le monde à deux"],
     de: ["Was wäre dir lieber?", "Zusammen einen Laden führen", "Zusammen durch die Welt ziehen"],
+    it: ["Preferiresti…", "Gestire insieme un negozietto", "Girare il mondo insieme"],
     pl: ["Wolisz…", "Razem prowadzić maleńki sklep", "Razem wędrować po świecie"],
   } },
   { p: "wy_wild", t: {
@@ -691,6 +766,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangi programda olmak isterdin…", "Birlikte yemek programında", "Birlikte gezi programında"],
     fr: ["Tu préférerais participer à…", "Une émission de cuisine, à deux", "Une émission de voyage, à deux"],
     de: ["In welcher Show wärt ihr lieber zu zweit?", "In einer Kochshow", "In einer Reiseshow"],
+    it: ["Preferiresti partecipare a…", "Un programma di cucina insieme", "Un programma di viaggi insieme"],
     pl: ["Wolisz wystąpić…", "Razem w programie kulinarnym", "Razem w programie podróżniczym"],
   } },
   { p: "wy_wild", t: {
@@ -700,6 +776,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Bir yıl yurt dışında yaşamak", "Bir yıl süren araba gezisi yapmak"],
     fr: ["Tu préfères…", "Vivre un an à l'étranger", "Faire un road trip d'un an"],
     de: ["Was wäre dir lieber?", "Ein Jahr im Ausland leben", "Ein Jahr lang Roadtrip machen"],
+    it: ["Preferiresti…", "Vivere all’estero per un anno", "Fare un viaggio on the road di un anno"],
     pl: ["Wolisz…", "Rok mieszkać za granicą", "Spędzić rok w trasie"],
   } },
   { p: "wy_wild", t: {
@@ -709,6 +786,7 @@ export const ITEMS: Item[] = [
     tr: ["Paraşütle atlamak mı…", "Evet, birlikte, heyecanına", "Asla, ama gerisini denerim"],
     fr: ["Le saut en parachute, pour toi, c'est…", "Oui, ensemble, pour le frisson", "Jamais, mais tout le reste, oui"],
     de: ["Fallschirmspringen: Was wäre dir lieber?", "Zusammen springen", "Nie, aber sonst alles"],
+    it: ["Preferiresti lanciarti con il paracadute…", "Insieme, per il brivido", "Mai, ma provare tutto il resto"],
     pl: ["Wolisz skoczyć ze spadochronem…", "Razem, dla emocji", "Nigdy, za to spróbować wszystkiego innego"],
   } },
   { p: "wy_wild", t: {
@@ -718,6 +796,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisine çıkmak isterdin…", "Bu gece başlayan bir araba yolculuğuna", "Yarın herhangi bir yere uçuşa"],
     fr: ["Tu préfères partir pour…", "Un road trip dès ce soir", "Un vol vers n'importe où demain"],
     de: ["Was wäre dir lieber?", "Heute Nacht auf Roadtrip", "Morgen früh ins Blaue fliegen"],
+    it: ["Preferiresti partire per…", "Un viaggio on the road da stasera", "Un volo per chissà dove domani"],
     pl: ["Wolisz ruszyć…", "W trasę już dziś wieczorem", "Samolotem gdziekolwiek jutro"],
   } },
   { p: "wy_wild", t: {
@@ -727,6 +806,7 @@ export const ITEMS: Item[] = [
     tr: ["Hangisini seçerdin…", "Birlikte yeni bir dil öğrenmek", "Birlikte yeni bir enstrüman öğrenmek"],
     fr: ["Tu préfères…", "Apprendre une langue ensemble", "Apprendre un instrument ensemble"],
     de: ["Was wäre dir lieber?", "Zusammen eine Sprache lernen", "Zusammen ein Instrument lernen"],
+    it: ["Preferiresti…", "Imparare insieme una nuova lingua", "Imparare insieme un nuovo strumento"],
     pl: ["Wolisz…", "Razem nauczyć się nowego języka", "Razem nauczyć się grać na nowym instrumencie"],
   } },
 ];

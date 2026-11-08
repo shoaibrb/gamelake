@@ -125,6 +125,25 @@ export const c4Strings: Record<Locale, C4Strings> = {
         `Knifflig! Jede Spalte lässt mich obendrauf gewinnen. Spalte ${c} hält am längsten; such nächstes Spiel früher nach sicheren Zügen.`,
     },
   },
+  it: {
+    teach: {
+      win: (c) => `Vinci subito! Lascia cadere il gettone nella colonna ${c}: finisce accanto ai tuoi tre e fa quattro in fila.`,
+      block: (c) => `Blocca la colonna ${c}! Ho tre gettoni allineati e quel buco è il mio quarto. Riempilo prima di me.`,
+      blockOne: (c) =>
+        `Oh no, ho due buchi vincenti e tu puoi riempirne solo uno. Blocca la colonna ${c} e spera che io sbagli con l’altro!`,
+      double: (c) =>
+        `Lascia cadere il gettone nella colonna ${c} per creare due buchi vincenti insieme (gli anelli tratteggiati). Io posso bloccarne solo uno, così vinci con l’altro!`,
+      notUnder: (c, a) =>
+        `Non giocare nella colonna ${a}! Il buco tratteggiato sopra vincerebbe per me, e il tuo gettone mi porterebbe il mio proprio lì sopra. Gioca nella colonna ${c}.`,
+      build: (c) =>
+        `La colonna ${c} ti dà tre gettoni con un vuoto: il buco tratteggiato farebbe quattro. Non si può ancora giocare lì, quindi non posso riempirlo io. Tienilo per dopo!`,
+      centre: (c) =>
+        `Scegli la colonna ${c}, quella centrale. Un gettone al centro può far parte di più quaterne di qualsiasi altro: in orizzontale, in verticale e in entrambe le diagonali.`,
+      solid: (c) => `Per ora niente di urgente. La colonna ${c} tiene collegati i tuoi gettoni e non mi dà nulla con cui vincere.`,
+      tough: (c) =>
+        `Che brutta situazione! Ogni colonna mi fa vincere con il gettone sopra. La colonna ${c} resiste più a lungo, quindi la prossima partita cerca mosse più sicure prima.`,
+    },
+  },
   pl: {
     teach: {
       win: (c) => `Wrzuć do kolumny ${c} i wygraj: krążek ląduje obok twoich trzech i robi cztery w rzędzie.`,

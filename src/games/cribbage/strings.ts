@@ -618,6 +618,99 @@ export const cribbageStrings: Record<Locale, CribbageStrings> = {
     },
     and: "und",
   },
+  it: {
+    help: "Scarta 2 carte nella culla, poi giocate a turno una carta alla volta senza superare 31: fai punti con quindici, coppie e scale. Poi conta la tua mano con la carta di cartello. Vince chi arriva per primo a 121.",
+    you: "Tu",
+    cribOf: (n, y) => (y ? "La tua culla" : `Culla di ${n}`),
+    crib: "Culla",
+    count: "Conteggio",
+    starter: "Carta di cartello",
+    pickTwo: (c) => `Scegli 2 carte per ${c === "Your crib" ? "la tua culla" : c}.`,
+    toCrib: "Alla culla",
+    waitThrow: (n) => `Aspettiamo che ${n} scarti…`,
+    cutCard: (c) => `La carta di cartello è ${c}.`,
+    heels: (n, y) => (y ? "Esce un Fante: His Heels, 2 punti per te!" : `Esce un Fante: His Heels, 2 punti per ${n}!`),
+    yourTurn: (c) => (c ? `Tocca a te: il conteggio è ${c}.` : "Tocca a te: apri con una carta."),
+    thinking: (n) => `${n} sta pensando…`,
+    tooHigh: (c) => `Supereresti 31: il conteggio è ${c}.`,
+    notYet: "Aspetta il tuo turno.",
+    saysGo: (n, y) => (y ? "Non puoi giocare: Passo!" : `${n} non può giocare: Passo!`),
+    call: (k, n, p) =>
+      k === "fifteen"
+        ? `15 per ${p}`
+        : k === "thirtyone"
+          ? `31 per ${p}`
+          : k === "pair"
+            ? n === 2
+              ? `Coppia per ${p}`
+              : n === 3
+                ? `Tris per ${p}`
+                : `Poker per ${p}`
+            : `Scala di ${n} per ${p}`,
+    go: "Passo",
+    goPoint: "1 per il passo",
+    lastPoint: "1 per l’ultima carta",
+    heelsCall: "His Heels: 2",
+    showOf: (n, y, c) => (c ? (y ? "La tua culla" : `Culla di ${n}`) : y ? "La tua mano" : `Mano di ${n}`),
+    line: (k, n, t) =>
+      k === "fifteen"
+        ? `Quindici ${t}`
+        : k === "pair"
+          ? n === 2
+            ? `una coppia vale ${t}`
+            : n === 3
+              ? `un tris vale ${t}`
+              : `un poker vale ${t}`
+          : k === "run"
+            ? `una scala di ${n} vale ${t}`
+            : k === "flush"
+              ? `un colore di ${n} carte vale ${t}`
+              : `his nobs vale ${t}`,
+    nineteen: "Diciannove! (Nel cribbage vuol dire zero.)",
+    showSum: (w, t) => `${w}: ${t}`,
+    nextDeal: "Prossima mano",
+    results: "Risultati",
+    waitNext: (n) => `Aspettiamo ${n}…`,
+    tapSkip: "Tocca per contare più in fretta",
+    wins: (n) => `${n} vince!`,
+    skunk: (n) => `Skunk! ${n} non ha raggiunto 91.`,
+    doubleSkunk: (n) => `Doppio skunk! ${n} non ha raggiunto nemmeno 61.`,
+    skunkLabel: "Skunk",
+    doubleSkunkLabel: "Doppio skunk",
+    score: "Punteggio",
+    deal: "Distribuisce",
+    fast: "Veloce",
+    resume: "Bentornato! La partita è esattamente come l’hai lasciata.",
+    board: "Tabellone del cribbage",
+    pegsAt: (n, x) => `${n}: ${x} punti`,
+    teachDiscard: (t, k, now, avg) => `Scarta ${t} e tieni ${k}: già ${now} punti, circa ${avg} in media dopo l’alzata.`,
+    cribNote: {
+      mine15: () => "Le due carte che scarti fanno 15 insieme, nella tua culla.",
+      minePair: () => "E la coppia che scarti resta nella tua culla.",
+      mine5: () => "Un 5 nella tua culla vale oro: ogni carta da dieci fa 15 con lui.",
+      mineRun: () => "Carte vicine come queste possono formare una scala nella tua culla.",
+      mine: () => "Vanno nella tua culla, quindi non si perde niente.",
+      theirsSafe: (c) => `Sono lontane tra loro, quindi danno pochissimo a ${c}.`,
+      theirs5: (c) => `Un 5 aiuta ${c}, ma le carte che tieni valgono ancora di più.`,
+      theirs: (c) => `Dà un po’ a ${c}, ma così la tua mano vale di più.`,
+    },
+    teachPeg: {
+      only: () => "È l’unica carta che puoi giocare senza superare 31.",
+      thirtyone: () => "Esattamente 31: 2 punti!",
+      fifteen: () => "Porta il conteggio a 15: 2 punti.",
+      pair: () => "Fai coppia con la loro carta: 2 punti.",
+      pairRoyal: () => "Tris: 6 punti!",
+      double: () => "Poker: 12 punti!",
+      run: (_c, r) => `Forma una scala di ${r}: ${r} punti.`,
+      leadLow: () => "Apri con una carta bassa: con 4 o meno, niente di ciò che giocano può fare 15.",
+      leadPair: () => "Apri con una carta della tua coppia: se loro fanno coppia, tu puoi fare tris e prendere 6.",
+      lead: () => "Un’apertura sicura: gli lascia meno modi possibili di fare punti.",
+      avoid: (c) => `Conteggio ${c}: stai lontano da 5 e 21, dove qualsiasi carta da dieci farebbe punti per loro.`,
+      squeeze: (c) => `Conteggio ${c}: così vicino a 31 che probabilmente dovranno dire Passo.`,
+      safe: (c) => `Conteggio ${c}: tra le tue carte, questa è quella che gli dà meno occasioni di far punti.`,
+    },
+    and: "e",
+  },
   pl: {
     help: "Odłóż 2 karty do criba, a potem na zmianę wykładajcie karty, nie przekraczając 31: punktuj piętnastki, pary i sekwencje. Potem policz swoją rękę razem z kartą startową. Wygrywa ten, kto pierwszy zdobędzie 121.",
     you: "Ty",

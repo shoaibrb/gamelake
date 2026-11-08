@@ -73,6 +73,17 @@ export const crosswordTeach: Record<Locale, (l: Lesson) => string> = {
       case "short": return `Noch keine Buchstaben als Hilfe, also fang klein an: ${w} hat nur ${l.len} Buchstaben${l.crosses > 1 ? ` und kreuzt ${l.crosses} andere Wörter` : ""}. Ist es gelöst, helfen dir seine Buchstaben bei den Wörtern, die es kreuzen.`;
     }
   },
+  it: (l) => {
+    const w = `${l.entry.num} ${l.entry.dir === "across" ? "Orizzontale" : "Verticale"}`;
+    const pat = spaced(l.pattern);
+    switch (l.kind) {
+      case "recheck": return `${w} è completa, ma c’è una lettera sbagliata. Rileggi la definizione e controlla ogni casella con la parola che la incrocia: quella che non va bene per entrambe è l’errore.`;
+      case "oneLeft": return `Ti manca una sola casella in ${w}: ${pat}. Scorri l’alfabeto a mente e tieni la lettera che forma una parola vera che corrisponde alla definizione.`;
+      case "pattern": return `${l.have} lettere su ${l.len} in ${w} ci sono già grazie alle parole che si incrociano. Pensa a parole di ${l.len} lettere che stanno in ${pat} e corrispondono alla definizione.`;
+      case "blank": return `Parti da ${w}: le definizioni da completare sono il modo più facile per iniziare. Dì la frase ad alta voce e spesso la parola mancante viene fuori da sola.`;
+      case "short": return `Non hai ancora nessuna lettera di appoggio, quindi comincia in piccolo: ${w} ha solo ${l.len} lettere${l.crosses > 1 ? ` e incrocia altre ${l.crosses} parole` : ""}. Risolvila e le sue lettere ti daranno un vantaggio sulle parole che la incrociano.`;
+    }
+  },
   pl: (l) => {
     const w = `${l.entry.num} ${l.entry.dir === "across" ? "poziomo" : "pionowo"}`;
     const pat = spaced(l.pattern);

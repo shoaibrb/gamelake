@@ -273,6 +273,45 @@ export const fcStrings: Record<Locale, FcStrings> = {
         `Leg die Karte ${c} auf die Karte ${o}. Baue immer auf eine Karte, die eins höher ist und die andere Farbe hat.`,
     },
   },
+  it: {
+    help: "Tutte le carte sono scoperte. Usa le quattro celle libere per parcheggiare le carte, costruisci le colonne in ordine decrescente alternando i colori e porta ogni seme a casa dall'Asso al Re.",
+    dealNo: (n) => `Mano n. ${n}`,
+    moves: "Mosse",
+    solved: "FreeCell risolto!",
+    solvedBody: "Tutti i semi sono a casa. Provi un'altra mano?",
+    cell: "Cella libera",
+    hop: {
+      start: "Tutte le carte sono scoperte. Pianifica in anticipo!",
+      home: ["Va a casa!", "Bene, i semi si stanno riempiendo!"],
+      stuck: "Non vedo mosse utili. Prova con Annulla?",
+      tight: "Attenzione, le celle libere sono quasi piene!",
+      thinking: "Fammi pensare…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Manda a casa il ${c}. Assi e 2 si possono sempre mandare su senza problemi!`,
+      home: (c) =>
+        `Il ${c} può andare a casa, nella pila del suo seme. Ogni carta a casa libera più spazio sul tavolo.`,
+      digTab: (c, o, t) =>
+        `Sposta il ${c} sul ${o} per liberare il ${t} sepolto sotto. Libera prima le carte basse!`,
+      digCell: (c, t) =>
+        `Parcheggia il ${c} in una cella libera per liberare il ${t} che c’è sotto.`,
+      digEmpty: (c, t) =>
+        `Sposta il ${c} nella colonna vuota per liberare il ${t} che c’è sotto.`,
+      cell: (c) => `Per ora parcheggia il ${c} in una cella libera.`,
+      keepCell: " Quando puoi, cerca di tenere almeno una cella vuota.",
+      lastCell: " È la tua ultima cella libera, usala con cautela!",
+      fromCell: (c) =>
+        `Riporta giù il ${c} dalla sua cella libera. Le celle vuote ti danno spazio per muoverti.`,
+      emptyCol: (c, o) =>
+        `Sposta il ${c} sul ${o}. Così svuoti una colonna, e con una colonna vuota puoi spostare sequenze più lunghe!`,
+      king: (c) =>
+        `Metti il ${c} nella colonna vuota. Un Re lì non dovrà più muoversi.`,
+      intoEmpty: (c) => `Sposta il ${c} nella colonna vuota per fare spazio.`,
+      build: (c, o) =>
+        `Sposta il ${c} sul ${o}. Costruisci sempre su una carta di valore più alto e di colore opposto.`,
+    },
+  },
   pl: {
     help: "Wszystkie karty są odkryte. Odkładaj karty na cztery wolne komórki, układaj kolumny malejąco na przemian kolorami i przenoś każdy kolor na stos od asa do króla.",
     dealNo: (n) => `Rozdanie nr ${n}`,

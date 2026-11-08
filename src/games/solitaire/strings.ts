@@ -324,6 +324,52 @@ export const solStrings: Record<Locale, SolStrings> = {
         "Der Stapel ist leer. Dreh die Karten um und geh sie noch einmal durch.",
     },
   },
+  it: {
+    help: "Tocca una carta per mandarla dove va, oppure trascinala. Costruisci i quattro semi dall’Asso al Re.",
+    draw1: "Pesca 1",
+    draw3: "Pesca 3",
+    moves: "Mosse",
+    undo: "Annulla",
+    autoFinish: "Concludi",
+    solved: "Risolto!",
+    solvedBody: "Tutte le carte sono a casa. Rimescoli?",
+    stuck: "Qui non ci sono più mosse. Annulla o prova una nuova mano.",
+    recycle: "Gira il mazzetto",
+    stock: "Pesca carte",
+    hop: {
+      start: "Ogni mano qui si può vincere. Andiamo!",
+      nice: ["Va a casa!", "Bene, un’altra su!", "Bella mossa!"],
+      flip: ["Ooh, una carta nuova!", "Cosa c’è là sotto…?"],
+      stuck: "Mmm, non vedo mosse. Provi con Annulla?",
+      finish: "Tutte le carte sono scoperte. Lascia che finisca io!",
+      lost: "Mmm, da qui questa mano non si può più vincere. Annulla qualche mossa e prova un’altra strada.",
+      thinking: "Fammi pensare…",
+    },
+    teach: {
+      homeLow: (c) =>
+        `Manda a casa il ${c}. Assi e 2 si possono sempre portare su senza rischi!`,
+      home: (c) =>
+        `Il ${c} può andare a casa, sulla pila del suo seme. Ogni carta a casa ti avvicina alla vittoria.`,
+      homeFlip: (c) => `Manda a casa il ${c}. Così scopri anche una carta nascosta!`,
+      kingEmpty: (c) =>
+        `In una colonna vuota possono andare solo i Re, quindi sposta lì il ${c}.`,
+      kingEmptyFlip: (c) =>
+        `Sposta il ${c} nella colonna vuota. Ci stanno solo i Re, e scopri una carta nascosta!`,
+      flip: (c, o) =>
+        `Sposta il ${c} sul ${o}. Scopri una carta nascosta, e scoprire carte è la cosa più importante!`,
+      empty: (c, o) =>
+        `Sposta il ${c} sul ${o}. Così svuoti una colonna, il posto perfetto per un Re.`,
+      free: (c, o, f) =>
+        `Sposta il ${c} sul ${o} così il ${f} che c’è sotto può andare a casa.`,
+      waste: (c, o) =>
+        `Metti la carta del mazzo ${c} sul ${o}. Usando le carte del mazzo puoi continuare a pescarne di nuove.`,
+      build: (c, o) =>
+        `Sposta il ${c} sul ${o}: un valore più basso e colore diverso.`,
+      draw: "Sul tavolo non ci sono mosse buone, quindi pesca dal mazzo.",
+      recycle:
+        "Il mazzo è vuoto. Gira il mazzetto per scorrere di nuovo le carte.",
+    },
+  },
   pl: {
     help: "Stuknij kartę, by wysłać ją tam, gdzie pasuje, albo ją przeciągnij. Ułóż cztery kolory od asa do króla.",
     draw1: "Dobierz 1",

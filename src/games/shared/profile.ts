@@ -165,6 +165,7 @@ const goalText: Record<string, Record<GoalKind, (n: number, of: number) => strin
   tr: { wins: (n, of) => (of === 1 ? "İlk oyununu kazan" : `${of} oyun kazan (${n}/${of})`), daily: (n, of) => `${of} günlük seri (${n}/${of})`, level: (n, of) => `${of}. seviyeye ulaş (${n}/${of})` },
   fr: { wins: (n, of) => (of === 1 ? "Gagnez votre première partie" : `Gagnez ${of} parties (${n}/${of})`), daily: (n, of) => `Série de ${of} jours (${n}/${of})`, level: (n, of) => `Atteignez le niveau ${of} (${n}/${of})` },
   de: { wins: (n, of) => (of === 1 ? "Gewinne dein erstes Spiel" : `Gewinne ${of} Spiele (${n}/${of})`), daily: (n, of) => `${of}-Tage-Serie (${n}/${of})`, level: (n, of) => `Erreiche Level ${of} (${n}/${of})` },
+  it: { wins: (n, of) => (of === 1 ? "Vinci la tua prima partita" : `Vinci ${of} partite (${n}/${of})`), daily: (n, of) => `Serie di ${of} giorni di fila (${n}/${of})`, level: (n, of) => `Raggiungi il livello ${of} (${n}/${of})` },
   pl: { wins: (n, of) => (of === 1 ? "Wygraj pierwszą grę" : `Wygraj gry: ${of} (${n}/${of})`), daily: (n, of) => `Seria codzienna: ${of} (${n}/${of})`, level: (n, of) => `Osiągnij poziom ${of} (${n}/${of})` },
 };
 
@@ -196,6 +197,7 @@ const togetherText: Record<string, (n: number, of: number) => string> = {
   tr: (n, of) => (of === 1 ? "İlk oyununuzu birlikte bitirin" : `Birlikte ${of} oyun oynayın (${n}/${of})`),
   fr: (n, of) => (of === 1 ? "Terminez votre première partie à deux" : `Jouez ${of} parties à deux (${n}/${of})`),
   de: (n, of) => (of === 1 ? "Spielt euer erstes Spiel zu zweit" : `Spielt ${of} Spiele zu zweit (${n}/${of})`),
+  it: (n, of) => (of === 1 ? "Finite la vostra prima partita insieme" : `Giocate ${of} partite insieme (${n}/${of})`),
   pl: (n, of) => (of === 1 ? "Skończcie razem pierwszą grę" : `Rozegrajcie razem gry: ${of} (${n}/${of})`),
 };
 

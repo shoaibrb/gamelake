@@ -54,3 +54,4 @@ next-env.d.ts
 /vid-*/
 /test-results/
 /playwright-report/
+__pycache__/

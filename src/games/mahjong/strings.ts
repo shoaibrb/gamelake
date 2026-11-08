@@ -203,6 +203,36 @@ export const mjStrings: Record<Locale, MjStrings> = {
       noShuffle: "Hmm, auch Mischen hilft nicht. Versuch Zurück.",
     },
   },
+  it: {
+    teach: {
+      only: "Sono le uniche tessere libere che combaciano, prendile!",
+      bury: "Tre di queste sono libere, ma la quarta è nascosta sotto una delle altre. Prendi subito quella sopra, altrimenti la sua gemella resta bloccata là sotto per sempre!",
+      careful:
+        "Attenzione! Alcune coppie qui lascerebbero il tavolo bloccato più avanti. Questa invece lo mantiene risolvibile.",
+      four: "Tutte e quattro queste tessere combaciano: prendi la coppia che libera più tessere.",
+      three:
+        "Tre di queste combaciano: prendi le due che ne liberano di più. La terza può aspettare l’ultima gemella.",
+      frees: (n) =>
+        `Prendi prima le tessere che stanno sopra altre o in fondo alle file lunghe. Questa coppia libera ${n === 1 ? "una nuova tessera" : `${n} nuove tessere`}!`,
+      plain:
+        "Nessuna coppia libera subito una tessera, quindi prendi quella che trattiene più tessere.",
+      shuffle: "Nessuna coppia rimasta: tocca Mescola per rimescolare le tessere.",
+      lost: "Ops, da qui il tavolo non si può più sgombrare. Tocca Mescola per ottenerne uno risolvibile, oppure Annulla.",
+    },
+    help: "Tocca due tessere uguali per toglierle. Puoi prendere una tessera solo se non ha nulla sopra e il lato sinistro o destro è libero. Un fiore qualsiasi va con un altro fiore qualsiasi, una stagione qualsiasi con un’altra stagione.",
+    pairs: "Coppie rimaste",
+    shuffle: "Mescola",
+    undo: "Annulla",
+    solved: "Tavolo sgombro!",
+    solvedBody: "Hai abbinato tutte le tessere. Un altro tavolo?",
+    hop: {
+      start: "Ogni tavolo qui si può sgombrare. Trova le coppie!",
+      nice: ["Bella coppia!", "Splash, sparita!", "Combo!"],
+      stuck: "Nessuna coppia da prendere. Mescola il tavolo!",
+      blocked: "Questa è bloccata. Le tessere libere hanno un lato aperto.",
+      noShuffle: "Hmm, nemmeno mescolare aiuta. Prova con Annulla.",
+    },
+  },
   pl: {
     teach: {
       only: "To jedyne pasujące wolne kafelki, bierz je!",

@@ -193,6 +193,35 @@ export const spiderStrings: Record<Locale, SpiderStrings> = {
       stuck: "Hmm, gib eine neue Reihe oder geh zurück.",
     },
   },
+  it: {
+    teach: {
+      complete: "Questo completa una sequenza intera dal Re all’Asso, quindi vola via!",
+      uncover:
+        "Se sposti questa, scopri una carta nascosta. Girare le carte è il modo per trovare quelle che ti servono.",
+      clear:
+        "Così svuoti un’intera colonna. Le colonne vuote sono oro: ci puoi mettere qualsiasi carta o sequenza.",
+      suit: "Le pile dello stesso seme si possono spostare insieme più avanti, quindi costruisci su un solo seme quando puoi.",
+      build:
+        "Metti la sequenza sulla carta di valore subito superiore. Ora la carta che stava sotto è libera.",
+      empty:
+        "Le colonne vuote sono oro: parcheggia qui questa sequenza per raggiungere la carta sotto.",
+      fill: "Non puoi distribuire finché c’è una colonna vuota, quindi mettici prima qualche carta.",
+      deal: "Non c’è più niente di utile, quindi distribuisci una nuova fila.",
+      stuck: "Non ci sono più mosse utili. Prova con Annulla e scegli un’altra strada.",
+    },
+    help: "Costruisci in ordine decrescente dal Re all’Asso. Le sequenze dello stesso seme si spostano insieme e una sequenza completa di un seme lascia il tavolo. Tocca il mazzo per distribuire una nuova fila.",
+    suits: (n) => (n === 1 ? "1 seme" : `${n} semi`),
+    moves: "Mosse",
+    deal: "Distribuisci",
+    dealBlocked: "Riempi tutte le colonne vuote prima di distribuire.",
+    solved: "Spider risolto!",
+    solvedBody: "Tutte e otto le sequenze sono complete. Un’altra ragnatela?",
+    hop: {
+      start: "Mettile in fila dal Re all’Asso!",
+      run: ["Una sequenza completa! Via!", "Sequenza completata!"],
+      stuck: "Mmh, prova a distribuire una nuova fila, oppure Annulla.",
+    },
+  },
   pl: {
     teach: {
       complete: "Pełny ciąg od Króla do Asa, więc znika ze stołu!",

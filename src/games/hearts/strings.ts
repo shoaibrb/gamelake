@@ -574,6 +574,93 @@ export const heartsStrings: Record<Locale, HeartsStrings> = {
       moon: "Du willst den Mond schießen: gewinn jeden Stich mit deinen stärksten Karten!",
     },
   },
+  it: {
+    help: "Passa 3 carte, poi rispondi al seme. Ogni cuore vale 1 punto, la Regina di picche 13. Prendile tutte e 26 per «sparare alla luna». A 100 punti vince chi ne ha meno.",
+    names: ["Tu", "Hops", "Pip", "Shelly"],
+    passPick: (d) =>
+      d === "across"
+        ? "Scegli 3 carte da passare di fronte."
+        : `Scegli 3 carte da passare a ${d}.`,
+    passBtn: "Passa",
+    dir: { left: "Sinistra", right: "Destra", across: "Di fronte", hold: "Tieni" },
+    hold: "Niente passaggio in questa mano. Parte il 2♣!",
+    got: (n) => `${n} ti ha passato queste 3 carte.`,
+    waitPass: "Aspettiamo che gli altri passino…",
+    lead2c: "Hai il 2♣: giocalo per iniziare!",
+    yourTurn: "Tocca a te: tocca una carta per giocarla.",
+    thinking: (n) => `${n} sta pensando…`,
+    follow: "Rispondi al seme: gioca una carta del seme di mano.",
+    notBroken: "I cuori non sono ancora aperti: apri con un altro seme.",
+    firstClean: "Niente punti alla prima presa: gioca altro.",
+    broken: "I cuori sono aperti!",
+    tookQueen: (n) => `${n} ha preso la Regina di picche: 13 punti!`,
+    youQueen: "Ahi! Hai preso la Regina di picche.",
+    youTook: (p) => (p === 1 ? "Hai preso 1 punto." : `Hai preso ${p} punti.`),
+    moonYou: "Hai sparato alla luna! Gli altri prendono 26 punti.",
+    moonOther: (n) => `${n} ha sparato alla luna! Gli altri prendono 26 punti.`,
+    handOver: (n) => `Mano ${n} finita`,
+    thisHand: "Questa mano",
+    total: "Totale",
+    nextHand: "Prossima mano",
+    results: "Punteggi finali",
+    points: "Punti",
+    par: "Obiettivo",
+    dailyIntro: (p) => `Mano di oggi: prendi al massimo ${p} punti per battere l’obiettivo.`,
+    dailyWin: (pts, par) => `${pts} punti, obiettivo ${par}: l’hai battuto!`,
+    dailyLose: (pts, par) => `${pts} punti, obiettivo ${par}. Ci sei quasi!`,
+    dailyAgain: "Gioca una partita completa",
+    wins: (n) => `${n} vince!`,
+    fast: "Veloce",
+    moons: "Lune",
+    hands: "Mani",
+    score: "Punteggio",
+    resume: "Bentornato! La partita è esattamente come l’hai lasciata.",
+    hopTakes: (n) => `${n} è uscito, quindi Hops gioca le sue carte.`,
+    ready: "Aspettiamo gli altri…",
+    newHand: (n, d) =>
+      d === "hold"
+        ? `Mano ${n}: niente passaggio!`
+        : `Mano ${n}: passa ${d === "across" ? "di fronte" : d}.`,
+    teachPass: {
+      queen:
+        "Passa la Regina di picche: vale 13 punti e non hai abbastanza picche basse per nasconderla.",
+      bigSpade:
+        "Passa la tua picche alta: l’Asso o il Re di picche possono finire per prendere la Regina.",
+      void: "Passa il seme corto: senza più carte di quel seme, potrai scartare carte pericolose quando viene giocato.",
+      bigHeart:
+        "Passa i cuori alti: vincono le prese, e le prese con i cuori costano punti.",
+      high: "Passa le carte alte: vincono le prese, e le prese possono portare punti.",
+      moon: "Wow, che mano! Tieni i cuori e passa le carte più basse: potresti sparare alla luna.",
+    },
+    teachPlay: {
+      twoClubs: "Chi ha il 2 di fiori apre sempre la mano.",
+      only: "Questa è l’unica carta che puoi giocare.",
+      duck: "Gioca la tua carta più alta che sia comunque più bassa di quella vincente: perdi la presa, ma ti liberi di una carta alta.",
+      firstTrick:
+        "Alla prima presa nessuno può scartare punti, quindi è il momento sicuro per liberarti di una carta alta.",
+      lastClean:
+        "Sei l’ultimo e questa presa non ha punti: vincila con la tua carta più alta, gratis.",
+      mustWin:
+        "Hai solo carte più alte, quindi gioca la più bassa: qualcuno dopo di te potrebbe ancora batterla.",
+      dumpQueen:
+        "Non puoi rispondere al seme: scarta la Regina di picche e regala a qualcun altro 13 punti!",
+      dumpBigSpade:
+        "Non puoi rispondere al seme: scarta la tua picche alta così non potrà prendere la Regina più tardi.",
+      dumpHeart:
+        "Non puoi rispondere al seme: scarta un cuore alto finché puoi.",
+      dumpHigh:
+        "Non puoi rispondere al seme: scarta la tua carta alta più pericolosa.",
+      leadLow:
+        "Apri con una carta bassa: con ogni probabilità qualcun altro dovrà vincere questa presa.",
+      leadSpades:
+        "Apri con una picche bassa: aiuta a far uscire la Regina di picche mentre sei al sicuro.",
+      leadVoid:
+        "Apri con la tua ultima carta di questo seme: la prossima volta che verrà giocato, potrai scartare una carta pericolosa.",
+      stopMoon:
+        "Qualcuno sta prendendo tutti i punti! Prendine uno adesso per fermare la sua corsa alla luna.",
+      moon: "Stai puntando alla luna: vinci ogni presa con le tue carte più forti!",
+    },
+  },
   pl: {
     help: "Podaj 3 karty, potem dokładaj do koloru. Każda kier to 1 punkt, dama pik to 13. Weź wszystkie 26, żeby zdobyć księżyc. Gra trwa do 100 punktów, wygrywa najmniejszy wynik.",
     names: ["Ty", "Hops", "Pip", "Shelly"],

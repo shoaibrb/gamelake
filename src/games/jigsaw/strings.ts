@@ -577,6 +577,61 @@ const pl: JigStrings = {
   },
 };
 
+const it: JigStrings = {
+  pictureNames: {
+    "foxes": "Volpi vicino al lago",
+    "balloons": "Mongolfiere sulle colline",
+    "reef": "Barriera corallina",
+    "puffins": "Pulcinelle di mare sulle scogliere",
+    "pandas": "Panda nel bambù",
+    "garden": "Giardino fiorito",
+    "village": "Villaggio sul lago",
+    "savanna": "Animali nella savana",
+    "cabin": "Baita nel bosco",
+    "owls": "Gufi di notte",
+    "rainforest": "Foresta pluviale",
+    "penguins": "Pinguini sul ghiaccio",
+    "harbour": "Porto con barche",
+    "japanese-garden": "Giardino giapponese",
+    "farm": "Fattoria",
+    "meadow": "Prato in fiore",
+  },
+  help: "Trascina i pezzi dal vassoio sulla tavola. Un pezzo scatta al suo posto quando è vicino alla posizione giusta. I pezzi che combaciano si uniscono.",
+  pieces: "Pezzi",
+  moves: "Mosse",
+  ghost: "Fantasma",
+  edges: "Bordi",
+  picture: "Immagine",
+  pickTitle: "Scegli un’immagine",
+  pictureN: (n) => `Immagine ${n}`,
+  close: "Chiudi",
+  solved: "Puzzle completato!",
+  solvedBody: "Tutti i pezzi sono al loro posto. Un’altra immagine?",
+  race: {
+    intro: "Stessa immagine per tutti e due. Vince chi finisce per primo il puzzle!",
+    help: "Avete la stessa immagine, tagliata allo stesso modo. Trascina i pezzi dal vassoio sulla tavola; Fantasma e Bordi aiutano come al solito. Vince chi mette per primo tutti i pezzi al loro posto.",
+  },
+  hop: {
+    start: "Cerca prima i pezzi con il lato dritto e costruisci la cornice!",
+    nice: ["Clic! Incastro perfetto.", "Ecco il posto giusto!", "Snap! Bel colpo."],
+    join: "Quei due combaciano!",
+    frame: "La cornice è pronta! Ora riempi il centro.",
+    half: "Siamo a metà strada. Continua così!",
+    last: "Manca solo un pezzo!",
+  },
+  teach: {
+    corner:
+      "Questo è un pezzo d’angolo: ha due lati dritti, quindi va in un angolo della tavola. Gli angoli sono il punto più facile da cui partire.",
+    edge: (s) =>
+      `Parti dai bordi: i pezzi con un lato dritto vanno sul perimetro. Il lato dritto di questo è ${s}, quindi va lungo il bordo ${s}.`,
+    sky: "Abbina i colori: questo pezzo ha dentro il cielo, quindi va lungo la parte alta.",
+    colour: (c, w) =>
+      `Abbina i colori: questo pezzo è quasi tutto ${colourEn[c]}, proprio come ${w === "middle" ? "il centro" : w} dell’immagine, quindi va lì.`,
+    next: (c) =>
+      `Costruisci a partire da quello che hai già messo: questo pezzo ${colourEn[c]} combacia proprio accanto ai pezzi già sulla tavola. Cerca lo spazio in cui entrano le sue sporgenze.`,
+  },
+};
+
 export const jigStrings: Record<Locale, JigStrings> = {
   en,
   es,
@@ -585,4 +640,5 @@ export const jigStrings: Record<Locale, JigStrings> = {
   fr,
   de,
   pl,
+  it,
 };

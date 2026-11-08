@@ -488,6 +488,83 @@ export const pingStrings: Record<Locale, PingStrings> = {
         "Der Ball fliegt zu mir. Geh zurück in die Mitte, dann bist du für meinen Schlag bereit.",
     },
   },
+  it: {
+    help: "Trascina ovunque per muovere la racchetta. Colpisci la palla con il bordo della racchetta per darle un angolo e fai scivolare il dito mentre colpisci per farla curvare. Vince chi arriva a 11 con 2 punti di scarto.",
+    helpDesk:
+      "Muovi il mouse (o usa W/S, ↑/↓) per spostare la racchetta. Il bordo della racchetta manda la palla in diagonale; se ti muovi mentre colpisci, la palla curva. Vince chi arriva a 11 con 2 punti di scarto.",
+    help2p:
+      "Il giocatore 1 trascina nella metà bassa, il giocatore 2 in quella alta. Vince chi arriva a 11 con 2 punti di scarto.",
+    help2pDesk:
+      "Giocatore 1 (sinistra): W e S. Giocatore 2 (destra): ↑ e ↓. Vince chi arriva a 11 con 2 punti di scarto.",
+    helpOnline:
+      "Trascina per muovere la racchetta. Il servizio parte in automatico. Vince chi arriva a 11 con 2 punti di scarto.",
+    start: "Tocca per iniziare",
+    startDesk: "Clicca o premi Spazio per iniziare",
+    start2p: "Tocca per iniziare: G1 in basso, G2 in alto",
+    start2pDesk: "Premi Spazio: G1 W/S · G2 ↑/↓",
+    paused: "In pausa: tocca per riprendere",
+    pause: "Pausa",
+    resume: "Gioca",
+    you: "Tu",
+    hop: "Hops",
+    p1: "G1",
+    p2: "G2",
+    serveYou: "Servi tu: tocca per servire",
+    serveYouDesk: "Servi tu: clicca o premi Spazio",
+    serveHop: "Serve Hops",
+    serveP: (n) => `Serve il giocatore ${n}`,
+    serveThem: (name) => `Serve ${name}`,
+    deuce: "Parità!",
+    gamePoint: "Punto game",
+    rally: (n) => `Scambio ${n}`,
+    longest: "Scambio più lungo",
+    score: "Punteggio",
+    quips: {
+      start: [
+        "Pronto? Mi sono allenato tutta la settimana!",
+        "Facciamo un bello scambio!",
+        "La racchetta migliore del lago? Sono io.",
+      ],
+      yourPoint: [
+        "Ehi! Bel colpo!",
+        "Questa non l'ho nemmeno vista!",
+        "Uh, quel bordo era subdolo.",
+      ],
+      hopPoint: [
+        "Eh eh, punto mio!",
+        "Troppo veloce per te?",
+        "Splash! Finita nel lago.",
+      ],
+      longRally: [
+        "Che scambio!",
+        "Non fermarti!",
+        "Mi stanno venendo le braccia stanche!",
+      ],
+      fast: ["Wow, adesso vola!", "Sempre più veloce!"],
+      spin: ["Uh, che effetto!", "Guarda come curva!"],
+      deuce: "Parità! Ora vince chi fa due punti di fila.",
+      yourGamePoint: "Punto game per te… attento!",
+      hopGamePoint: "Punto game per me! Eh eh.",
+      p1Point: "Punto al giocatore 1!",
+      p2Point: "Punto al giocatore 2!",
+    },
+    teach: {
+      hello:
+        "Ti mostro dove arriverà la palla e dove mettere la racchetta. Guarda il punto luminoso!",
+      practice:
+        "Insegnami era attivo, quindi questa partita era solo un allenamento: non conta per le vittorie.",
+      serve:
+        "Servi tu! Tocca per servire. Se muovi la racchetta mentre servi, dai un po' di effetto alla palla.",
+      wall: "Prima rimbalza sulla sponda laterale. Aspettala nel punto luminoso, non dove sta andando adesso.",
+      curve:
+        "La palla gira su sé stessa, quindi curva. Incontrala nel punto luminoso, non sulla sua linea retta.",
+      edge: "Vai sulla racchetta fantasma: la palla colpisce il bordo della tua racchetta e parte lontano da me.",
+      middle:
+        "Mettiti sotto la palla e rimandala indietro con il centro della racchetta.",
+      ready:
+        "La palla sta arrivando da me. Torna al centro, così sei pronto per il mio colpo.",
+    },
+  },
   pl: {
     help: "Przeciągnij palcem, by ruszać rakietką. Uderz piłkę krawędzią rakietki, żeby zmienić kąt, a przesuń palec w trakcie uderzenia, by nadać jej rotację. Gra do 11, wygrywa różnica 2 punktów.",
     helpDesk:

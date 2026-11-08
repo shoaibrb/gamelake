@@ -3,7 +3,7 @@ import type { DeckMeta } from "../types";
 export const memories: DeckMeta = {
   id: "memories",
   kind: "talk",
-  name: { en: "Our Story: Memory Lane", es: "Nuestra historia: recuerdos", pt: "Nossa história: memórias", tr: "Hikâyemiz: Anılar", fr: "Notre histoire : souvenirs", de: "Unsere Geschichte: Erinnerungen", pl: "Nasza historia" },
+  name: { en: "Our Story: Memory Lane", es: "Nuestra historia: recuerdos", pt: "Nossa história: memórias", tr: "Hikâyemiz: Anılar", fr: "Notre histoire : souvenirs", de: "Unsere Geschichte: Erinnerungen", it: "La nostra storia", pl: "Nasza historia" },
   slug: {
     en: "relationship-anniversary-questions",
     es: "preguntas-de-aniversario-de-pareja",
@@ -11,6 +11,7 @@ export const memories: DeckMeta = {
     tr: "iliski-yildonumu-sorulari",
     fr: "questions-anniversaire-de-couple",
     de: "fragen-zum-jahrestag-fuer-paare",
+    it: "la-nostra-storia",
     pl: "nasza-historia",
   },
   blurb: {
@@ -20,6 +21,7 @@ export const memories: DeckMeta = {
     tr: "Hatırlıyor musun? Tanışmanız, en güzel anlarınız ve geleceğiniz hakkında 80 kart. Yıl dönümleri için ideal.",
     fr: "Tu te souviens ? 80 cartes sur votre rencontre, vos plus beaux moments et la suite. Idéal pour un anniversaire.",
     de: "Weißt du noch? 80 Karten über euer Kennenlernen, schönste Momente und die Zukunft. Perfekt für Jahrestage.",
+    it: "Ti ricordi quando? 80 carte su come vi siete conosciuti, i vostri momenti più belli e quello che vi aspetta. Perfette per gli anniversari.",
     pl: "Pamiętasz, jak to było? 80 kart o tym, jak się poznaliście, waszych chwilach i tym, co przed wami. Idealne na rocznicę.",
   },
   quickstart: {
@@ -29,6 +31,7 @@ export const memories: DeckMeta = {
     tr: ["Sırayla bir anı kartını yüksek sesle okuyun.", "İkiniz de hikâyeyi kendi gözünüzden anlatın.", "Neleri farklı hatırladığınıza dikkat edin."],
     fr: ["Lisez à tour de rôle une carte souvenir à voix haute.", "Chacun raconte sa version de l'histoire.", "Remarquez ce dont vous vous souvenez différemment."],
     de: ["Lest abwechselnd eine Erinnerungskarte laut vor.", "Erzählt beide eure Seite der Geschichte.", "Achtet darauf, woran ihr euch anders erinnert."],
+    it: ["A turno, leggete una carta dei ricordi ad alta voce.", "Raccontate entrambi la vostra versione della storia.", "Notate cosa ricordate in modo diverso."],
     pl: ["Na zmianę czytajcie na głos karty ze wspomnieniami.", "Każde z was opowiada swoją wersję historii.", "Zwróćcie uwagę, co pamiętacie inaczej."],
   },
   intro: {
@@ -38,6 +41,7 @@ export const memories: DeckMeta = {
     tr: "Anılar arasında bir gezinti, her seferinde bir kart. Her kartı yüksek sesle okuyun ve hikâyeyi kendi gözünüzden anlatın. Yıl dönümleri ve Sevgililer Günü için harika.",
     fr: "Une balade dans vos souvenirs, une carte à la fois. Lisez chaque carte à voix haute et racontez votre version. Idéal pour un anniversaire ou la Saint-Valentin.",
     de: "Ein Spaziergang durch eure Erinnerungen, Karte für Karte. Lest jede Karte laut vor und erzählt eure Seite der Geschichte. Ideal für Jahrestage und den Valentinstag.",
+    it: "Un viaggio nei ricordi, una carta alla volta. Leggi ogni carta ad alta voce e racconta la tua versione della storia. Perfetto per gli anniversari e per San Valentino.",
     pl: "Wspólna podróż w przeszłość, karta po karcie. Czytajcie każdą kartę na głos i opowiedzcie swoją wersję historii. Świetne na rocznicę i walentynki.",
   },
   hint: {
@@ -47,28 +51,29 @@ export const memories: DeckMeta = {
     tr: "Yüksek sesle oku, sonra hikâyeyi kendi gözünden anlat.",
     fr: "Lisez-la à voix haute, puis racontez votre version.",
     de: "Lies sie laut vor und erzähl deine Seite der Geschichte.",
+    it: "Leggila ad alta voce, poi racconta la tua versione della storia.",
     pl: "Przeczytaj na głos, a potem opowiedz swoją wersję historii.",
   },
   packs: [
     {
       id: "me_begin",
-      name: { en: "How it began", es: "Cómo empezó", pt: "Como começou", tr: "Nasıl başladı", fr: "Comment tout a commencé", de: "Wie alles begann", pl: "Jak to się zaczęło" },
-      eg: { en: "Meeting, first date, first words of love", es: "El encuentro, la primera cita", pt: "Como se conheceram, 1º encontro", tr: "Tanışma, ilk buluşma, ilk “seni seviyorum”", fr: "Rencontre, premier rendez-vous", de: "Kennenlernen, erstes Date", pl: "Poznanie się, pierwsza randka, pierwsze słowa o miłości" },
+      name: { en: "How it began", es: "Cómo empezó", pt: "Como começou", tr: "Nasıl başladı", fr: "Comment tout a commencé", de: "Wie alles begann", it: "Come è iniziata", pl: "Jak to się zaczęło" },
+      eg: { en: "Meeting, first date, first words of love", es: "El encuentro, la primera cita", pt: "Como se conheceram, 1º encontro", tr: "Tanışma, ilk buluşma, ilk “seni seviyorum”", fr: "Rencontre, premier rendez-vous", de: "Kennenlernen, erstes Date", it: "L'incontro, il primo appuntamento, le prime parole d'amore", pl: "Poznanie się, pierwsza randka, pierwsze słowa o miłości" },
     },
     {
       id: "me_moments",
-      name: { en: "Favourite moments", es: "Momentos favoritos", pt: "Momentos favoritos", tr: "Favori anlar", fr: "Moments préférés", de: "Lieblingsmomente", pl: "Ulubione chwile" },
-      eg: { en: "Trips, meals, funniest days", es: "Viajes, comidas, días divertidos", pt: "Viagens, comidas, dias divertidos", tr: "Geziler, yemekler, komik günler", fr: "Voyages, repas, journées drôles", de: "Reisen, Essen, lustige Tage", pl: "Podróże, posiłki, najśmieszniejsze dni" },
+      name: { en: "Favourite moments", es: "Momentos favoritos", pt: "Momentos favoritos", tr: "Favori anlar", fr: "Moments préférés", de: "Lieblingsmomente", it: "Momenti preferiti", pl: "Ulubione chwile" },
+      eg: { en: "Trips, meals, funniest days", es: "Viajes, comidas, días divertidos", pt: "Viagens, comidas, dias divertidos", tr: "Geziler, yemekler, komik günler", fr: "Voyages, repas, journées drôles", de: "Reisen, Essen, lustige Tage", it: "Viaggi, cene, giornate esilaranti", pl: "Podróże, posiłki, najśmieszniejsze dni" },
     },
     {
       id: "me_growth",
-      name: { en: "Growing together", es: "Creciendo juntos", pt: "Crescendo juntos", tr: "Birlikte büyümek", fr: "Grandir ensemble", de: "Gemeinsam wachsen", pl: "Razem się rozwijamy" },
-      eg: { en: "What you've learned and survived", es: "Lo aprendido y superado", pt: "O que aprenderam e superaram", tr: "Öğrendikleriniz, atlattıklarınız", fr: "Leçons et épreuves partagées", de: "Gelernt und gemeistert", pl: "Czego się nauczyliście i co przetrwaliście" },
+      name: { en: "Growing together", es: "Creciendo juntos", pt: "Crescendo juntos", tr: "Birlikte büyümek", fr: "Grandir ensemble", de: "Gemeinsam wachsen", it: "Crescere insieme", pl: "Razem się rozwijamy" },
+      eg: { en: "What you've learned and survived", es: "Lo aprendido y superado", pt: "O que aprenderam e superaram", tr: "Öğrendikleriniz, atlattıklarınız", fr: "Leçons et épreuves partagées", de: "Gelernt und gemeistert", it: "Cosa avete imparato e superato", pl: "Czego się nauczyliście i co przetrwaliście" },
     },
     {
       id: "me_ahead",
-      name: { en: "Looking ahead", es: "Mirando adelante", pt: "Olhando adiante", tr: "İleriye bakış", fr: "Vers l'avenir", de: "Der Blick nach vorn", pl: "Spojrzenie w przyszłość" },
-      eg: { en: "Dreams, bucket list, a letter", es: "Sueños, deseos, una carta", pt: "Sonhos, desejos, uma carta", tr: "Hayaller, hayal listesi, bir mektup", fr: "Rêves, liste d'envies, une lettre", de: "Träume, Bucket List, ein Brief", pl: "Marzenia, lista marzeń, list" },
+      name: { en: "Looking ahead", es: "Mirando adelante", pt: "Olhando adiante", tr: "İleriye bakış", fr: "Vers l'avenir", de: "Der Blick nach vorn", it: "Uno sguardo al futuro", pl: "Spojrzenie w przyszłość" },
+      eg: { en: "Dreams, bucket list, a letter", es: "Sueños, deseos, una carta", pt: "Sonhos, desejos, uma carta", tr: "Hayaller, hayal listesi, bir mektup", fr: "Rêves, liste d'envies, une lettre", de: "Träume, Bucket List, ein Brief", it: "Sogni, lista dei desideri, una lettera", pl: "Marzenia, lista marzeń, list" },
     },
   ],
   rounds: [10, 20],

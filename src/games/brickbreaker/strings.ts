@@ -382,6 +382,61 @@ export const brickStrings: Record<Locale, BrickStrings> = {
       nudge: "Die Perle drehte sich im Kreis!",
     },
   },
+  it: {
+    help: "Trascina ovunque (o usa il mouse o le frecce) per spostare il tronco. Alza il dito, clicca o premi Spazio per lanciare la perla.",
+    start: "Trascina per mirare, alza il dito per lanciare",
+    startDesk: "Clicca o premi Spazio per lanciare",
+    paused: "In pausa: tocca per continuare",
+    resume: "Riprendi",
+    pause: "Pausa",
+    lives: "Vite",
+    level: "Livello",
+    levelOf: (n, of) => `Livello ${n} di ${of}`,
+    cleared: (n) => `Livello ${n} superato!`,
+    winTitle: "Tutti i gusci rotti!",
+    winBody: "Hai ripulito tutto il lago. Ne provi uno più difficile?",
+    loseTitle: "Splash!",
+    loseBody: "L’ultima perla è finita nel lago.",
+    dailyWin: "Livello del giorno superato!",
+    dailyLose: "Stavolta vince il livello di oggi.",
+    continueFrom: (n) => `Continua dal livello ${n}`,
+    bestCombo: "Combo migliore",
+    power: {
+      wide: "Tronco lungo",
+      multi: "Tre perle",
+      slow: "Perla lenta",
+      sticky: "Tronco appiccicoso",
+      laser: "Tartaruga laser",
+    },
+    combo: (n) => `Combo ×${n}`,
+    race: {
+      intro:
+        "Sfida un amico sugli stessi livelli. Vince chi ha il punteggio migliore quando scade il tempo.",
+      help: "Stessi livelli e stessi potenziamenti per entrambi. Supera un livello per andare avanti; vince il punteggio migliore quando scade il tempo.",
+      out: "Perle finite! Il tuo punteggio resta. Vediamo se regge…",
+    },
+    hop: {
+      start: [
+        "Pronto? Rompiamo qualche guscio!",
+        "Punta agli spazi vuoti!",
+        "Prendi le bolle che cadono!",
+      ],
+      combo: ["Che serie!", "Continua così!", "Tempesta di gusci!", "Evvai!"],
+      catch: (p) => `${p}!`,
+      splash: ["Plop! Questa è affondata.", "Ops, una bolla è sfuggita."],
+      lost: [
+        "Splash! Ecco un’altra perla.",
+        "Non preoccuparti, riprova!",
+        "Ci sei andato vicino!",
+      ],
+      lastLife: "Ultima perla! Attento ora…",
+      few: (n) => (n === 1 ? "Ne manca solo una!" : `Ne mancano solo ${n}!`),
+      clear: ["Livello superato!", "Pulito alla perfezione!", "Passiamo al prossimo!"],
+      win: "Ce l’hai fatta! Tutti i gusci!",
+      lose: "Bel tentativo! Riprovi?",
+      nudge: "Quella perla girava in tondo!",
+    },
+  },
   pl: {
     help: "Przeciągnij w dowolnym miejscu (albo użyj myszki lub strzałek), żeby przesunąć kłodę. Puść palec, kliknij albo naciśnij spację, żeby wystrzelić perłę.",
     start: "Przeciągnij, by wycelować, puść, by wystrzelić",
@@ -566,6 +621,20 @@ export const brickTeach: Record<Locale, BrickTeach> = {
       `Fang sie mit ${spot} des Stamms, dann fliegt sie direkt zu ${brick}.`,
     practice:
       "Gecoachte Runden sind Training: Sie kommen nicht in die Bestenliste.",
+  },
+  it: {
+    hello:
+      "Ti mostro dove prendere la perla. Porta il tronco sul tronco sbiadito e guarda la linea tratteggiata!",
+    spots: ["estremità sinistra", "lato sinistro", "centro", "lato destro", "estremità destra"],
+    bricks: {
+      shell: "quel guscio",
+      stone: "quella pietra",
+      ice: "quel blocco di ghiaccio",
+      gold: "il guscio dorato",
+    },
+    aim: (spot, brick) =>
+      `Prendila con ${spot === "centro" ? "il" : "l’"}${spot} del tronco e vola dritta verso ${brick}.`,
+    practice: "Le partite con aiuto sono allenamento: non finiscono in classifica.",
   },
   pl: {
     hello:

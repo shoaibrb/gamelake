@@ -130,6 +130,7 @@ export const BRAND_LINE: Record<Locale, [string, string]> = {
   tr: ["Daha fazla ücretsiz oyun ", "'te"],
   fr: ["Plus de jeux gratuits sur ", ""],
   de: ["Mehr kostenlose Spiele auf ", ""],
+  it: ["Gioca ad altri giochi gratis su ", ""],
   pl: ["Więcej darmowych gier na ", ""],
 };
 

@@ -589,6 +589,84 @@ const own: Record<Locale, Own> = {
       ],
     },
   },
+  it: {
+    won: "Risolto!",
+    lost: "Vite finite",
+    lostBody:
+      "Tre errori e questa volta vince il lago. Fai un bel respiro e riprova.",
+    help: "Scegli una casella, poi un numero. Attiva Note per segnare i possibili candidati. Funzionano anche le frecce e i tasti 1–9.",
+    dailyDone: "Il Sudoku di oggi è risolto. Nuovo schema a mezzanotte.",
+    next: "Prossimo schema",
+    notes: "Note",
+    erase: "Cancella",
+    undo: "Annulla",
+    mistakes: "Errori",
+    numberPad: "Numeri",
+    remaining: (d, n) => `${d}, ne restano ${n}`,
+    cell: (r, c, v) => `Riga ${r}, colonna ${c}, ${v}`,
+    empty: "vuota",
+    teach: {
+      unit: units(
+        (n) => ({ name: `la riga ${n}`, at: `nella riga ${n}` }),
+        (n) => ({ name: `la colonna ${n}`, at: `nella colonna ${n}` }),
+        (p) => ({ name: `il riquadro ${p}`, at: `nel riquadro ${p}` }),
+        [
+          "in alto a sinistra",
+          "in alto al centro",
+          "in alto a destra",
+          "al centro a sinistra",
+          "centrale",
+          "al centro a destra",
+          "in basso a sinistra",
+          "in basso al centro",
+          "in basso a destra",
+        ],
+      ),
+      wrong: (d, clash) =>
+        clash
+          ? `Questo ${d} è in conflitto con il ${d} cerchiato. Tocca Cancella per toglierlo.`
+          : `Questo ${d} non è giusto. Tocca Cancella per toglierlo.`,
+      last: (u, d) =>
+        `${cap(u.name)} ha tutti i numeri tranne il ${d}, quindi il ${d} va nella sua casella vuota.`,
+      naked: (parts, d) =>
+        `${parts.map((p) => `${cap(p.u.name)} ha ${list(p.ds, "e")}.`).join(" ")} Per questa casella resta solo il ${d}.`,
+      hidden: (u, d, n) =>
+        `${cap(u.at)}, il ${d} può andare solo qui. ${n === 1 ? `Il ${d} cerchiato blocca` : `I ${d} cerchiati bloccano`} tutte le altre caselle vuote.`,
+      pointing: (from, to, e, unit, d) =>
+        `${cap(from.at)}, il ${e} deve stare in una delle caselle tratteggiate, e sono tutte ${to.at}. Quindi nessun’altra casella ${to.at} può contenere il ${e}${unit ? `, e per il ${d} ${unit.at} resta solo questo posto.` : `, e a questa casella resta solo il ${d}.`}`,
+      pair: (inU, a, b, unit, d) =>
+        `Le due caselle tratteggiate ${inU.at} possono essere solo ${a} o ${b}, quindi quei numeri sono presi. ${unit ? `Così per il ${d} ${unit.at} resta solo questo posto.` : `Questa casella non può essere ${a} né ${b}, quindi dev’essere ${d}.`}`,
+      reveal: (d) =>
+        `Qui serve una tecnica avanzata, quindi ecco la soluzione: metti il ${d} nella casella luminosa.`,
+    },
+    shareText: (n, diff, time, score, m, streak) =>
+      `GameLake Sudoku del giorno #${n} (${diff})\n⏱ ${time} · ⭐ ${score} pt · ❌ ${m} · 🔥 serie di ${streak} giorni\ngamelake.com/games/sudoku/`,
+    race: {
+      intro: "Lo stesso Sudoku per tutti e due. Vince chi riempie per primo la griglia correttamente!",
+      help: "Stesso schema, niente suggerimenti, niente vite. Riempi ogni casella e il tavolo controlla la tua griglia. Le note funzionano come al solito.",
+      wrong: (n) => (n === 1 ? "1 casella è sbagliata. Trovala!" : `${n} caselle sono sbagliate. Dagli la caccia!`),
+    },
+    hop: {
+      idle: [
+        "Scegli una casella. Ai punti ci penso io!",
+        "I numeri mi mettono di buon umore.",
+      ],
+      think: [
+        "Cerca una riga quasi piena.",
+        "Quale numero manca in quel riquadro?",
+      ],
+      nervous: [
+        "Ops! Quel numero è già qui vicino.",
+        "Occhio, un altro scivolone e siamo fradici!",
+      ],
+      happy: ["Riga completata!", "Che bravo che sei!", "Quel riquadro è fatto!"],
+      win: ["Risolto! Genio dello stagno!", "Ogni numero al suo posto. Wow!"],
+      lost: [
+        "Tre scivoloni… riproviamo.",
+        "Stavolta i numeri ci hanno battuto. Rivincita?",
+      ],
+    },
+  },
   pl: {
     won: "Rozwiązane!",
     lost: "Koniec żyć",

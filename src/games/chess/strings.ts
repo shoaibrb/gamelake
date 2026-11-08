@@ -33,6 +33,10 @@ export const chessOnline: Record<Locale, ChessOnlineStrings> = {
     youWhite: "Diese Runde hast du Weiß und eröffnest.",
     youBlack: "Diese Runde hast du Schwarz. Weiß zieht zuerst, dann bist du dran.",
   },
+  it: {
+    youWhite: "In questa partita hai il bianco, quindi apri tu.",
+    youBlack: "In questa partita hai il nero. Muove prima il bianco, poi tocca a te.",
+  },
   pl: {
     youWhite: "Grasz białymi, więc zaczynasz.",
     youBlack: "Grasz czarnymi. Białe zaczynają, potem ty.",
@@ -196,6 +200,26 @@ export const chessUi: Record<Locale, ChessUi> = {
     },
     better: (m) => `Besser war ${m}.`,
     first: "Erster Zug", prev: "Vorheriger Zug", next: "Nächster Zug", last: "Letzter Zug", done: "Fertig",
+  },
+  it: {
+    you: "Tu", flip: "Ruota scacchiera", moves: "Mosse", evalBar: (v) => `Posizione: ${v} (il più va bene per il bianco)`,
+    offerDraw: "Offri patta", drawOffered: "Patta offerta", resign: "Abbandona", sure: "Sicuro? Tocca ancora", accept: "Accetta", decline: "Rifiuta",
+    drawOfferFrom: (n) => `${n} offre la patta`,
+    hopAccepts: "Una patta? Certo, stringiamoci la mano!", hopDeclines: "No grazie, credo ancora di poter vincere!", hopTooEarly: "Già una patta? Abbiamo appena iniziato. Continuiamo a giocare!",
+    youResigned: "Hai abbandonato", resigned: (n) => `${n} ha abbandonato`, drawAgreed: "Patta concordata",
+    youOutOfTime: "Hai finito il tempo", outOfTime: (n) => `${n} ha finito il tempo`, wins: (n) => `${n} vince!`,
+    noClock: "Senza orologio", clock: (m, i) => (i ? `${m} + ${i}` : `${m} min`),
+    review: "Analisi della partita", reviewing: (p) => `Hops sta guardando la tua partita… ${p}%`, accuracy: "Precisione",
+    kinds: { best: "Migliore", good: "Buona", inaccuracy: "Imprecisione", mistake: "Errore", blunder: "Svista" },
+    said: {
+      best: (m) => `${m} era la mossa migliore!`,
+      good: (m) => `${m} era una buona mossa.`,
+      inaccuracy: (m) => `${m} era un po’ imprecisa.`,
+      mistake: (m) => `${m} era un errore.`,
+      blunder: (m) => `${m} era una svista!`,
+    },
+    better: (m) => `Meglio era ${m}.`,
+    first: "Prima mossa", prev: "Mossa precedente", next: "Mossa successiva", last: "Ultima mossa", done: "Fatto",
   },
   pl: {
     you: "Ty", flip: "Obróć planszę", moves: "Ruchy", evalBar: (v) => `Pozycja: ${v} (plus to przewaga białych)`,
@@ -429,6 +453,33 @@ export const chessTeach: Record<Locale, (l: Lesson) => string> = {
       case "passed": return "Kein gegnerischer Bauer kann ihn aufhalten. Schieb ihn vor: Jeder Schritt bringt ihn näher an die Umwandlung zur Dame.";
       case "check": return `Schach mit ${pDat}! Hops muss reagieren, und auf diesem Feld kann ${ihn} nichts schlagen.`;
       case "safe": return `Gerade gibt es keinen Trick, also spiel solide: ${P} steht hier besser und sicher.`;
+    }
+  },
+  it: (l) => {
+    const N: Record<string, string> = { p: "pedone", n: "cavallo", b: "alfiere", r: "torre", q: "regina", k: "re" };
+    const p = N[l.piece];
+    const t = N[l.target ?? "p"];
+    const [a, b] = (l.targets ?? ["p", "p"]).map((x) => N[x]);
+    switch (l.kind) {
+      case "mate": return `Scacco matto! Dopo questa mossa il tuo ${p} attacca il re di Hops, e il re non ha più vie di fuga.`;
+      case "escapeKing": return "Sei sotto scacco! Sposta il re su questa casella, dove nessuno può attaccarlo.";
+      case "escapeTake": return `Sei sotto scacco! Il modo migliore per uscirne è prendere quel ${t} con il tuo ${p}.`;
+      case "escapeBlock": return `Sei sotto scacco! Metti il tuo ${p} in mezzo per bloccare l’attacco al tuo re.`;
+      case "promote": return "Porta questo pedone sull’ultima traversa e diventa una regina, il pezzo più forte!";
+      case "free": return `${t} gratis! Nessuno lo protegge, quindi il tuo ${p} può prenderlo e restare al sicuro.`;
+      case "trade": return `Bello scambio: il tuo ${p} prende il ${t} di Hops. Anche se Hops ricattura, un ${t} vale più di un ${p}.`;
+      case "swap": return `Uno scambio alla pari: il tuo ${p} prende il ${t} di Hops. Scambiare alla pari va bene quando non c’è di meglio.`;
+      case "fork": return l.targets?.[0] === "k"
+        ? `Forchetta! Il tuo ${p} dà scacco al re e attacca anche il ${b}. Appena il re si sposta, il ${b} è tuo.`
+        : `Forchetta! Da qui il tuo ${p} attacca il ${a} e il ${b} insieme. Hops può salvarne solo uno.`;
+      case "attack": return `Il tuo ${p} arriva su una casella sicura e attacca il ${t} di Hops, quindi Hops deve correre ai ripari.`;
+      case "rescue": return `Il tuo ${p} era sotto attacco. Spostalo qui, dove è al sicuro.`;
+      case "castle": return "Arrocca adesso! Il tuo re si mette al sicuro dietro i suoi pedoni e la torre entra in gioco.";
+      case "develop": return `Sviluppa il tuo ${p}. In apertura, porta fuori presto cavalli e alfieri dall’ultima traversa.`;
+      case "centre": return "Conquista il centro con questo pedone. I pedoni al centro lasciano spazio ai tuoi pezzi.";
+      case "passed": return "Nessun pedone avversario può fermare questo. Spingilo avanti: ogni passo lo avvicina alla promozione a regina.";
+      case "check": return `Scacco con il tuo ${p}! Hops deve rispondere, e nessuno può prendere il tuo ${p} su quella casella.`;
+      case "safe": return `Per ora niente trucchi, quindi gioca una mossa solida: il tuo ${p} sta meglio qui, ed è al sicuro.`;
     }
   },
   pl: (l) => {

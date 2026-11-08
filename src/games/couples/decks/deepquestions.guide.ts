@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "100 Fragen in vier Paketen: Die Vergangenheit, Werte, Die Zukunft und Wir zwei. Eine Runde nutzt 10 oder 20 davon in zufälliger Reihenfolge."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Domande profonde per coppie: una carta alla volta, letta ad alta voce, con risposte con parole tue. È un modo delicato per andare oltre le chiacchiere di tutti i giorni e scoprire qualcosa di nuovo sul tuo partner. Gioca su un solo telefono, oppure insieme online con un link, senza download e senza account, da telefono o da computer. 100 domande in quattro mazzi: Il passato, I valori, Il futuro e Noi due.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e il numero di carte, poi premi Start. Su un solo telefono ve lo passate avanti e indietro; online ognuno di voi vede la stessa carta sul proprio dispositivo.",
+      "Leggi la carta ad alta voce. A turno, uno di voi risponde per primo.",
+      "Rispondi con parole tue, breve o lunga come preferisci. Se una carta non va bene per stasera, saltala.",
+      "Fai una domanda in più prima di andare avanti: «Com’è stato?» oppure «Raccontami di più» spesso porta alla parte più bella.",
+      "Tocca Carta successiva per proseguire. Andate avanti finché non avete parlato abbastanza e, un altro giorno, provate un altro mazzo.",
+    ],
+    tips: [
+      "Non ci sono risposte giuste e nemmeno punteggi. Lo scopo è ascoltare, non fare bella figura.",
+      "Scegli un momento tranquillo: una passeggiata, una cena senza fretta o un viaggio in macchina funzionano meglio della fine di una giornata stressante.",
+      "Se state insieme da poco, parti da Il passato o I valori e tieni Noi due per quando vi sentite rilassati.",
+      "Puoi sempre passare. Condividi quello che ti fa stare bene e nient’altro.",
+    ],
+    faq: [
+      ["Come si gioca a Domande profonde per coppie?", "Pesca una carta, leggila ad alta voce e rispondete entrambi con parole vostre. Non ci sono punti. Il gioco vi fa solo scorrere le carte mentre a parlare siete voi."],
+      ["Possiamo giocare online, in coppia, a queste domande per conoscersi meglio?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Vedete tutti e due la stessa carta nello stesso momento, ed è perfetto per chi è in una relazione a distanza."],
+      ["E se una domanda mi sembra troppo personale?", "Saltala. Le carte sono un invito a condividere e nessuno deve rispondere a ciò che non vuole. Puoi riprenderla un altro giorno oppure mai."],
+      ["Quante domande ci sono?", "Ci sono 100 domande in quattro mazzi: Il passato, I valori, Il futuro e Noi due. Una partita ne usa 10 o 20, in ordine casuale."],
+    ],
+  },
   pl: {
     intro:
       "Graj w Głębokie pytania dla par za darmo online: jedna karta naraz, czytana na głos, a odpowiedź własnymi słowami. To łagodny sposób, żeby wyjść poza codzienne pogaduszki i dowiedzieć się czegoś nowego o swojej drugiej połówce. Graj na jednym telefonie albo razem online przez link, bez pobierania i bez konta, na telefonie lub komputerze. 100 pytań w czterech paczkach: Przeszłość, Wartości, Przyszłość i My dwoje.",

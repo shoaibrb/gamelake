@@ -1,0 +1,183 @@
+import type { LegalSet } from "./types";
+
+const it: LegalSet = {
+  updatedLabel: "Ultimo aggiornamento",
+  about: {
+    title: "Chi siamo",
+    description: "GameLake è un sito di giochi gratuiti da browser: classici di logica, di parole e da tavolo, pensati per il telefono, in otto lingue.",
+    sections: [
+      {
+        heading: "Giochi gratuiti che sul telefono si trovano a casa loro",
+        body: [
+          "GameLake è un piccolo sito di giochi indipendente. Ogni gioco è nostro: finora 24 classici, dal Solitario, Spider, FreeCell, Mahjong e Campo minato al Sudoku, Cruciverba, Indovina la parola, Scacchi, Dama, Non t’arrabbiare, Domino, Puzzle e Nonogrammi, e altri sono in arrivo. I giochi di logica hanno un pulsante Insegnami che mostra la prossima mossa e ne spiega il motivo. Si giocano direttamente nel browser, da telefono, tablet o computer, senza scaricare nulla e senza registrarsi.",
+          "Ogni gioco nasce prima di tutto per il touch, quindi sul telefono si gioca come in un’app, ma funziona altrettanto bene con mouse e tastiera.",
+        ],
+      },
+      {
+        heading: "Ti presentiamo Hops",
+        body: [
+          "Hops è la tartaruga che vive sul lago. Fa il tifo per te, suda freddo quando ti avvicini a un pesce palla, ti sfida nei giochi da tavolo e colleziona cappelli mentre sali di livello.",
+        ],
+      },
+      {
+        heading: "Otto lingue, non semplici traduzioni",
+        body: [
+          "GameLake è disponibile in inglese, spagnolo, portoghese, turco, francese, tedesco, polacco e italiano. I giochi di parole usano vere liste di parole e definizioni scritte per ogni lingua: un cruciverba in italiano è un vero cruciverba italiano.",
+        ],
+      },
+      {
+        heading: "Gioca a modo tuo",
+        body: [
+          "Puoi giocare da ospite senza compilare nulla. I tuoi progressi restano salvati sul tuo dispositivo e i tuoi punteggi compaiono nelle classifiche con un soprannome divertente. Se vuoi ritrovare i tuoi progressi su più dispositivi, puoi creare un account con solo un nome utente e una password.",
+        ],
+      },
+      {
+        heading: "Contatti",
+        body: ["Idee, bug o domande? Scrivi a hello@gamelake.com. Leggiamo tutto."],
+      },
+      {
+        heading: "Crediti",
+        body: ["Le liste di parole di Indovina la parola si basano sui dati di frequenza delle parole di wordfreq, di Robyn Speer e collaboratori, con licenza CC BY-SA 4.0."],
+      },
+    ],
+  },
+  privacy: {
+    title: "Informativa sulla privacy",
+    description: "Cosa conserva GameLake, perché, e come cancellarlo.",
+    updated: "2026-11-07",
+    sections: [
+      {
+        heading: "In breve",
+        body: [
+          "GameLake raccoglie il minimo indispensabile. Per giocare non devi darci nome né email. Non vendiamo i tuoi dati, non usiamo cookie pubblicitari né di tracciamento e puoi cancellare il tuo account e i tuoi punteggi in qualsiasi momento.",
+        ],
+      },
+      {
+        heading: "Chi gestisce GameLake",
+        body: ["GameLake (gamelake.com) è gestito da [Escenders](https://escenders.com), responsabile dei dati descritti qui. Contatto: hello@gamelake.com."],
+      },
+      {
+        heading: "Cosa viene salvato sul tuo dispositivo",
+        body: [
+          "Per far funzionare i giochi, conserviamo alcune cose nella memoria locale del tuo browser: i progressi e le partite salvate, le impostazioni come l’audio, il tuo livello, gli XP e i cappelli di Hops e, dopo aver finito una partita, una chiave di sessione casuale che collega questo dispositivo al tuo giocatore ospite o al tuo account.",
+          "Tutto questo resta sul tuo dispositivo. Puoi rimuoverlo in qualsiasi momento cancellando i dati di questo sito nel browser.",
+        ],
+      },
+      {
+        heading: "Cosa viene salvato sui nostri server",
+        body: [
+          "Profilo del giocatore: un ID giocatore casuale, il tuo soprannome (uno casuale come «Ripple902» finché non lo cambi), il tuo livello, il cappello scelto e i progressi di gioco, così da poterli ripristinare su un altro dispositivo. Conserviamo anche un paese approssimativo (un codice di due lettere fornito da Cloudflare, mai il tuo indirizzo IP né la tua città), mostrato al nostro team accanto al tuo profilo.",
+          "Account (solo se ne crei uno): il tuo nome utente e una password protetta da hash. Non conserviamo mai la password in chiaro e non chiediamo un indirizzo email.",
+          "Punteggi: il gioco, la modalità, il punteggio, se hai vinto e quando hai giocato, in modo che classifiche e cronologia funzionino. Il tuo soprannome, il cappello e il livello sono visibili pubblicamente nelle classifiche.",
+          "Conteggi di utilizzo anonimi: ogni giorno contiamo quante volte vengono aperte le pagine e quante partite vengono iniziate e concluse, per lingua e tipo di dispositivo (telefono, tablet o computer). Questi conteggi non sono collegati a te, al tuo dispositivo né al tuo indirizzo IP. Per distinguere i visitatori dalle visualizzazioni di pagina, ogni visita riceve anche un codice visitatore giornaliero: un codice a senso unico ricavato dal tuo indirizzo IP e dal tipo di browser, mescolati con una chiave casuale che cambia ogni giorno e poi viene eliminata. Non conserviamo mai l’indirizzo IP; il codice non può essere ricondotto a te, è diverso ogni giorno e viene eliminato dopo 35 giorni.",
+          "Registri di sicurezza: per impedire che qualcuno indovini le password o inondi il sito di richieste, registriamo per breve tempo l’indirizzo IP usato nei tentativi di accesso, di registrazione e di creazione di profili ospite. Questi registri vengono eliminati dopo 24 ore.",
+        ],
+      },
+      {
+        heading: "Se proponi un gioco",
+        body: [
+          "Quando ci invii un gioco tramite la pagina Per sviluppatori, conserviamo il tuo nome o quello del tuo studio, il tuo indirizzo email, il titolo, la descrizione, la categoria e le lingue del gioco, i link che ci fornisci, la lingua della pagina e la data dell’invio. Usiamo questi dati solo per valutare il gioco e risponderti in merito, con il tuo consenso. Non ti aggiungiamo a nessuna mailing list.",
+          "Conserviamo le proposte per un massimo di 12 mesi dopo la fine della valutazione, o più a lungo per i giochi che pubblichiamo (per poterti citare tra i crediti). Scrivici a hello@gamelake.com e cancelleremo prima i tuoi dati. Per fermare lo spam, l’indirizzo IP usato per inviare il modulo resta nei nostri registri di sicurezza per un massimo di 24 ore.",
+          "Giochi incorporati: quando un gioco di GameLake è incorporato in un altro sito, contiamo quante volte viene caricato al giorno e per sito (solo il nome di dominio) e quante persone diverse lo hanno visto in quel giorno, usando lo stesso codice visitatore giornaliero. I giochi incorporati non creano un profilo giocatore né inviano punteggi; i progressi restano nel browser.",
+        ],
+      },
+      {
+        heading: "Perché li usiamo",
+        body: [
+          "Usiamo questi dati solo per far funzionare i giochi, salvare i tuoi progressi, mostrare le classifiche, mantenere sicuro il sito e capire quali giochi piacciono alle persone. La nostra base giuridica è la fornitura del servizio che richiedi e il nostro legittimo interesse a mantenerlo sicuro e a migliorarlo.",
+        ],
+      },
+      {
+        heading: "Cookie",
+        body: [
+          "GameLake non usa cookie per giocare. Impostiamo un cookie di sicurezza per gli amministratori del sito. Usiamo anche Google Analytics (Google Ireland Limited e Google LLC), che imposta i cookie _ga e _ga_ seguito da un codice. Durano fino a 2 anni e ci aiutano a vedere quali pagine e quali giochi vengono usati, con il tuo indirizzo IP anonimizzato. Dove la legge richiede il tuo consenso (UE/SEE, Regno Unito, Svizzera, Türkiye e Brasile) te lo chiediamo una volta, con un piccolo avviso, e nulla di Google viene caricato se non accetti; «Rifiuta» vale quanto «Accetta». Altrove, Stati Uniti compresi, Google Analytics è attivo a meno che tu non scelga di disattivarlo. Ovunque puoi cambiare la tua scelta in qualsiasi momento con «Impostazioni cookie» nel piè di pagina (rifiutando, i cookie vengono eliminati) e rispettiamo il segnale Global Privacy Control del tuo browser. Se in futuro aggiungeremo pubblicità, chiederemo il tuo consenso dove la legge lo richiede e aggiorneremo prima questa informativa.",
+        ],
+      },
+      {
+        heading: "Chi altro tratta i dati",
+        body: [
+          "Il sito è ospitato da Cloudflare, che distribuisce le pagine e conserva il database. Come qualsiasi servizio di hosting, Cloudflare tratta il tuo indirizzo IP per consegnare il sito e proteggerlo dagli attacchi. Se accetti i cookie di analisi, anche Google (Google Analytics) riceve le tue visualizzazioni di pagina e un indirizzo IP anonimizzato, e agisce come nostro responsabile del trattamento; i dati possono essere trasferiti fuori dal tuo paese con le garanzie standard di Google. Per il resto, non condividiamo i tuoi dati con nessun altro.",
+        ],
+      },
+      {
+        heading: "Per quanto tempo li conserviamo",
+        body: [
+          "Conserviamo il tuo profilo, il tuo account e i tuoi punteggi finché non li cancelli. I giocatori ospite che non giocano da molto tempo possono essere rimossi. I registri di sicurezza vengono eliminati dopo 24 ore.",
+        ],
+      },
+      {
+        heading: "Le tue scelte e i tuoi diritti",
+        body: [
+          "Puoi cambiare il tuo soprannome, uscire dall’account o cancellare l’account e tutti i tuoi punteggi in qualsiasi momento dalla pagina I miei giochi. A seconda di dove vivi, puoi avere anche il diritto di accedere ai tuoi dati, correggerli, esportarli o cancellarli, o di opporti al loro utilizzo; scrivi a hello@gamelake.com e ti aiuteremo. Puoi anche presentare reclamo all’autorità di protezione dei dati del tuo paese; in Italia è il Garante per la protezione dei dati personali.",
+        ],
+      },
+      {
+        heading: "Minori",
+        body: [
+          "GameLake è un sito per tutti e chiunque può giocare come ospite. Non raccogliamo consapevolmente dati personali di minori di 13 anni oltre a quanto serve per far funzionare i giochi. Se pensi che un minore abbia creato un account, contattaci e lo cancelleremo.",
+        ],
+      },
+      {
+        heading: "Modifiche",
+        body: ["Se cambiamo il modo in cui trattiamo i dati, aggiorneremo questa pagina e la data in alto."],
+      },
+    ],
+  },
+  terms: {
+    title: "Termini di utilizzo",
+    description: "Le semplici regole per usare GameLake.",
+    updated: "2026-11-01",
+    sections: [
+      {
+        heading: "Usare GameLake",
+        body: [
+          "GameLake è gratuito e pensato per il tuo divertimento personale. Giocando accetti questi termini. Se non sei d’accordo, ti chiediamo di non usare il sito.",
+        ],
+      },
+      {
+        heading: "Account e soprannomi",
+        body: [
+          "Tieni la password per te: sei responsabile di ciò che succede sul tuo account. I soprannomi compaiono pubblicamente nelle classifiche, quindi non usare nomi offensivi, che impersonino qualcuno o che contengano dati personali. Possiamo cambiare qualsiasi soprannome o rimuovere qualsiasi account che violi queste regole.",
+        ],
+      },
+      {
+        heading: "Gioca pulito",
+        body: [
+          "Non barare, non usare bot o script, non inviare punteggi falsi e non cercare di rompere, sovraccaricare o accedere senza autorizzazione al sito. Possiamo rimuovere i punteggi e sospendere i giocatori che lo fanno.",
+        ],
+      },
+      {
+        heading: "I nostri contenuti",
+        body: [
+          "I giochi, le illustrazioni, i personaggi (Hops compreso), i testi e il codice di GameLake appartengono a GameLake. Puoi condividere link e screenshot, ma ti chiediamo di non copiare né ripubblicare i giochi o le illustrazioni.",
+        ],
+      },
+      {
+        heading: "Incorporare i nostri giochi",
+        body: [
+          "Puoi incorporare gratuitamente nel tuo sito i giochi di GameLake, usando il codice del pulsante Incorpora o della pagina Per sviluppatori. Lascia invariati il riquadro, la barra di GameLake e il link ai crediti: non ritagliarli, coprirli, sovrapporli o nasconderli, non presentare i giochi come tuoi e non incorporarli in siti con contenuti illegali, per adulti, d’odio o legati al gioco d’azzardo. Incorporare un gioco non ti dà alcun diritto su di esso oltre a mostrarlo in questo modo. Possiamo disattivare l’incorporamento per i siti che violano queste regole (il gioco viene allora sostituito da un link per giocarlo su GameLake) e possiamo modificare o ritirare i giochi in qualsiasi momento.",
+        ],
+      },
+      {
+        heading: "Proposte di giochi",
+        body: [
+          "Se ci invii un gioco, il diritto d’autore resta tuo. Concedi a GameLake una licenza gratuita, non esclusiva e valida in tutto il mondo per ospitare, adattare, tradurre e mostrare il gioco con il marchio GameLake, anche negli incorporamenti su altri siti, e confermi di avere i diritti su tutto ciò che contiene. In cambio ti citiamo con il tuo nome e un link nella pagina del gioco e nei nostri crediti. Non paghiamo le proposte e non siamo obbligati a pubblicare alcun gioco. I giochi accettati li valutiamo e li ricostruiamo noi; il codice inviato non viene mai eseguito su GameLake senza essere stato controllato.",
+        ],
+      },
+      {
+        heading: "Nessuna garanzia",
+        body: [
+          "Ci impegniamo a fondo perché GameLake funzioni bene, ma il sito è fornito così com’è, senza garanzie. I progressi salvati solo sul tuo dispositivo possono andare persi se i dati del browser vengono cancellati. Nei limiti consentiti dalla legge, GameLake non risponde di eventuali perdite derivanti dall’uso del sito.",
+        ],
+      },
+      {
+        heading: "Modifiche",
+        body: [
+          "Di tanto in tanto possiamo aggiornare i giochi e questi termini. La data in alto indica l’ultima versione. Domande? Scrivi a hello@gamelake.com.",
+        ],
+      },
+    ],
+  },
+};
+
+export default it;

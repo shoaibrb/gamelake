@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "80 Karten in vier Paketen: Peinliche Momente, Liebe und Dating, Reisen und Essen und Früher mal. Eine Runde nutzt 10 oder 16 davon. Kostenlos, ohne Konto und ohne Download."],
     ],
   },
+  it: {
+    intro:
+      "Gioca a Non ho mai per coppie gratis online: ogni carta è una frase che inizia con «Non ho mai», ognuno risponde in segreto con Io sì o Mai, poi cerchi di indovinare cosa ha risposto il tuo partner. È un modo leggero e divertente per scambiarvi storie che magari non conoscete ancora. Si gioca su un solo telefono, oppure insieme online con un link, senza scaricare nulla né creare un account, da telefono o da computer. 80 carte in quattro pacchetti: Momenti buffi, Amore e appuntamenti, Viaggi e cibo e Ai vecchi tempi.",
+    howTo: [
+      "Scegli un pacchetto (o Mix) e il numero di round, poi premi Inizia. Su un solo telefono vi alternate passandovelo; online ognuno usa il proprio telefono.",
+      "Leggi la carta e scegli la risposta: Io sì, oppure Mai. Resta segreta fino alla rivelazione.",
+      "Poi prova a indovinare cosa ha risposto il tuo partner. Ogni risposta azzeccata ti fa guadagnare un punto.",
+      "La rivelazione mostra le risposte di entrambi. Ognuna che ti ha sorpreso è un invito: fatti raccontare la storia.",
+      "Alla fine vedi quanto vi conoscete. Tocca Gioca ancora o Continuate a scoprirvi per un nuovo set di carte.",
+    ],
+    tips: [
+      "Fatti raccontare la storia. Il gioco è solo la porta d’ingresso: i momenti più belli arrivano dopo la rivelazione.",
+      "Qui nessuno giudica. «Mai» è una risposta bella quanto «Io sì», e tutte e due fanno ridere.",
+      "Comincia con Momenti buffi per scaldarvi, poi passa ad Amore e appuntamenti quando siete più rilassati.",
+      "Siete a distanza? Crea un tavolo online e manda il link, così vedete la rivelazione nello stesso momento.",
+    ],
+    faq: [
+      ["Come si gioca a Non ho mai in coppia?", "Ogni round mostra una frase che inizia con «Non ho mai». Rispondete entrambi in segreto Io sì o Mai, poi ognuno prova a indovinare la risposta dell’altro. Dopo la rivelazione vedete le coincidenze e le sorprese e potete raccontarvi le storie."],
+      ["È un gioco alcolico?", "No. Qui non si beve: guadagni punti indovinando le risposte, e le carte sono simpatiche, dolci e divertenti."],
+      ["Possiamo giocare online se siamo lontani?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e le risposte vengono rivelate nello stesso momento."],
+      ["Quante carte ci sono?", "Ci sono 80 carte in quattro pacchetti: Momenti buffi, Amore e appuntamenti, Viaggi e cibo e Ai vecchi tempi. Una partita ne usa 10 o 16, ed è gratis, senza account né download."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Nigdy przenigdy dla par za darmo online: każda karta to zdanie zaczynające się od „Nigdy przenigdy”, każde z was odpowiada w tajemnicy „Zdarzyło się” albo „Nigdy”, a potem zgadujecie, co wybrała druga osoba. To lekki, zabawny sposób, żeby wymienić się historiami, których jeszcze nie znacie. Grajcie na jednym telefonie albo razem online przez link, bez pobierania i konta, na telefonie lub komputerze. 80 kart w czterech paczkach: Zabawne sytuacje, Miłość i randki, Podróże i jedzenie oraz Dawne czasy.",

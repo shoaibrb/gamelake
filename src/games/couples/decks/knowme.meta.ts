@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const knowme: DeckMeta = {
   id: "knowme",
   kind: "guess",
-  name: { en: "How Well Do You Know Me?", es: "¿Cuánto me conoces?", pt: "O quanto você me conhece?", tr: "Beni Ne Kadar Tanıyorsun?", fr: "Me connais-tu bien ?", de: "Wie gut kennst du mich?", pl: "Jak dobrze mnie znasz?" },
-  slug: { en: "how-well-do-you-know-me-questions", es: "cuanto-me-conoces-preguntas", pt: "o-quanto-voce-me-conhece", tr: "beni-ne-kadar-taniyorsun", fr: "me-connais-tu-bien-quiz", de: "wie-gut-kennst-du-mich-fragen", pl: "jak-dobrze-mnie-znasz" },
+  name: { en: "How Well Do You Know Me?", es: "¿Cuánto me conoces?", pt: "O quanto você me conhece?", tr: "Beni Ne Kadar Tanıyorsun?", fr: "Me connais-tu bien ?", de: "Wie gut kennst du mich?", it: "Quanto mi conosci?", pl: "Jak dobrze mnie znasz?" },
+  slug: { en: "how-well-do-you-know-me-questions", es: "cuanto-me-conoces-preguntas", pt: "o-quanto-voce-me-conhece", tr: "beni-ne-kadar-taniyorsun", fr: "me-connais-tu-bien-quiz", de: "wie-gut-kennst-du-mich-fragen", it: "quanto-mi-conosci", pl: "jak-dobrze-mnie-znasz" },
   blurb: {
     en: "Answer about yourself, then guess your partner's answer. Find out how well you really know each other.",
     es: "Responde sobre ti y luego adivina lo que ha respondido tu pareja. Descubran cuánto se conocen de verdad.",
@@ -12,6 +12,7 @@ export const knowme: DeckMeta = {
     tr: "Kendin hakkında cevap ver, sonra partnerinin cevabını tahmin et. Birbirinizi gerçekten ne kadar tanıyorsunuz?",
     fr: "Réponds pour toi, puis devine la réponse de l'autre. Découvrez si vous vous connaissez vraiment.",
     de: "Antworte über dich und rate dann die Antwort deines Schatzes. Findet heraus, wie gut ihr euch wirklich kennt.",
+    it: "Rispondi su di te, poi indovina la risposta del tuo partner. Scopri quanto vi conoscete davvero.",
     pl: "Odpowiedz o sobie, a potem zgadnij odpowiedź partnera. Sprawdź, jak dobrze naprawdę się znacie.",
   },
   quickstart: {
@@ -21,6 +22,7 @@ export const knowme: DeckMeta = {
     tr: ["Sana en çok uyan cevabı seç.", "Sonra partnerinin kendisi için neyi seçtiğini tahmin et.", "Sürprizleri konuşun."],
     fr: ["Choisis la réponse qui te ressemble le plus.", "Puis devine ce que l'autre a répondu.", "Parlez des surprises."],
     de: ["Wähle die Antwort, die am meisten zu dir passt.", "Rate dann, was dein Schatz über sich gewählt hat.", "Sprecht über die Überraschungen."],
+    it: ["Scegli la risposta che ti rappresenta di più.", "Poi indovina cosa ha scelto il tuo partner per sé.", "Chiacchierate delle sorprese."],
     pl: ["Wybierz odpowiedź, która jest najbardziej o tobie.", "Potem zgadnij, co o sobie wybrał partner.", "Pogadajcie o niespodziankach."],
   },
   intro: {
@@ -30,6 +32,7 @@ export const knowme: DeckMeta = {
     tr: "Her kart senin hakkında: sana en uygun cevabı seç, sonra partnerinin kendisi için hangisini seçtiğini tahmin et. Yanlış cevap yok, öğrenilecek şeyler var.",
     fr: "Chaque carte parle de toi : choisis la réponse qui te correspond le mieux, puis devine celle que l'autre a choisie. Pas de mauvaise réponse, juste des choses à découvrir.",
     de: "Jede Karte handelt von dir: Wähle die Antwort, die am besten zu dir passt, und rate, welche dein Schatz über sich gewählt hat. Es gibt keine falschen Antworten, nur Neues zu entdecken.",
+    it: "Ogni carta parla di te: scegli la risposta che ti rappresenta di più, poi indovina quale ha scelto il tuo partner per sé. Non ci sono risposte sbagliate, solo cose da scoprire.",
     pl: "Każda karta jest o tobie: wybierz odpowiedź, która pasuje do ciebie najlepiej, a potem zgadnij, którą o sobie wybrał partner. Nie ma złych odpowiedzi, są tylko rzeczy do poznania.",
   },
   hint: {
@@ -39,28 +42,29 @@ export const knowme: DeckMeta = {
     tr: "Sana en uygun olanı seç.",
     fr: "Choisis ce qui te ressemble le plus.",
     de: "Wähle, was am meisten auf dich zutrifft.",
+    it: "Scegli ciò che è più vero per te.",
     pl: "Wybierz to, co jest dla ciebie najbardziej prawdziwe.",
   },
   packs: [
     {
       id: "kn_faves",
-      name: { en: "Favourites", es: "Favoritos", pt: "Favoritos", tr: "Favoriler", fr: "Favoris", de: "Lieblingsdinge", pl: "Ulubione" },
-      eg: { en: "Food, music, movies", es: "Comida, música, cine", pt: "Comida, música, filmes", tr: "Yemek, müzik, film", fr: "Cuisine, musique, films", de: "Essen, Musik, Filme", pl: "Jedzenie, muzyka, filmy" },
+      name: { en: "Favourites", es: "Favoritos", pt: "Favoritos", tr: "Favoriler", fr: "Favoris", de: "Lieblingsdinge", it: "Preferiti", pl: "Ulubione" },
+      eg: { en: "Food, music, movies", es: "Comida, música, cine", pt: "Comida, música, filmes", tr: "Yemek, müzik, film", fr: "Cuisine, musique, films", de: "Essen, Musik, Filme", it: "Cibo, musica, film", pl: "Jedzenie, muzyka, filmy" },
     },
     {
       id: "kn_habits",
-      name: { en: "Daily habits", es: "Hábitos diarios", pt: "Hábitos diários", tr: "Günlük alışkanlıklar", fr: "Habitudes", de: "Alltagsgewohnheiten", pl: "Codzienne nawyki" },
-      eg: { en: "Mornings, stress, quirks", es: "Mañanas, estrés, manías", pt: "Manhãs, estresse, manias", tr: "Sabahlar, stres, tuhaflıklar", fr: "Matins, stress, manies", de: "Morgen, Stress, Macken", pl: "Poranki, stres, dziwactwa" },
+      name: { en: "Daily habits", es: "Hábitos diarios", pt: "Hábitos diários", tr: "Günlük alışkanlıklar", fr: "Habitudes", de: "Alltagsgewohnheiten", it: "Abitudini quotidiane", pl: "Codzienne nawyki" },
+      eg: { en: "Mornings, stress, quirks", es: "Mañanas, estrés, manías", pt: "Manhãs, estresse, manias", tr: "Sabahlar, stres, tuhaflıklar", fr: "Matins, stress, manies", de: "Morgen, Stress, Macken", it: "Mattine, stress, manie", pl: "Poranki, stres, dziwactwa" },
     },
     {
       id: "kn_dreams",
-      name: { en: "Dreams", es: "Sueños", pt: "Sonhos", tr: "Hayaller", fr: "Rêves", de: "Träume", pl: "Marzenia" },
-      eg: { en: "Goals, wishes, bucket list", es: "Metas, deseos, lista de sueños", pt: "Metas, desejos, lista de sonhos", tr: "Hedefler, dilekler, hayal listesi", fr: "Projets, vœux, envies", de: "Ziele, Wünsche, Bucket List", pl: "Cele, życzenia, lista marzeń" },
+      name: { en: "Dreams", es: "Sueños", pt: "Sonhos", tr: "Hayaller", fr: "Rêves", de: "Träume", it: "Sogni", pl: "Marzenia" },
+      eg: { en: "Goals, wishes, bucket list", es: "Metas, deseos, lista de sueños", pt: "Metas, desejos, lista de sonhos", tr: "Hedefler, dilekler, hayal listesi", fr: "Projets, vœux, envies", de: "Ziele, Wünsche, Bucket List", it: "Obiettivi, desideri, lista dei sogni", pl: "Cele, życzenia, lista marzeń" },
     },
     {
       id: "kn_us",
-      name: { en: "About us", es: "Sobre nosotros", pt: "Sobre nós", tr: "Biz", fr: "Nous deux", de: "Über uns", pl: "O nas" },
-      eg: { en: "What I love, first impressions", es: "Lo que me encanta, primeras impresiones", pt: "O que amo, primeiras impressões", tr: "Sevdiklerim, ilk izlenim", fr: "Ce que j'aime, premières impressions", de: "Was ich liebe, erster Eindruck", pl: "Co kocham, pierwsze wrażenia" },
+      name: { en: "About us", es: "Sobre nosotros", pt: "Sobre nós", tr: "Biz", fr: "Nous deux", de: "Über uns", it: "Su di noi", pl: "O nas" },
+      eg: { en: "What I love, first impressions", es: "Lo que me encanta, primeras impresiones", pt: "O que amo, primeiras impressões", tr: "Sevdiklerim, ilk izlenim", fr: "Ce que j'aime, premières impressions", de: "Was ich liebe, erster Eindruck", it: "Cosa amo, prime impressioni", pl: "Co kocham, pierwsze wrażenia" },
     },
   ],
   rounds: [8, 12],

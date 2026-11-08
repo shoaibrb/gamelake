@@ -419,6 +419,64 @@ export const spaceRocksStrings: Record<Locale, SpaceRocksStrings> = {
       combo: ["Krach!", "Bumm!", "Knack!"],
     },
   },
+  it: {
+    help: "Frecce o WASD per girare e volare, Spazio per sparare, P per la pausa. Distruggi tutte le rocce per superare l’ondata.",
+    helpTouch:
+      "Mira: tocca il cielo dove vuoi sparare e Hops si gira e spara. Pad: gira e vola a sinistra, spara a destra.",
+    lives: "Navicelle",
+    wave: "Ondata",
+    waveN: (n) => `Ondata ${n}`,
+    start: "Premi Spazio per iniziare",
+    startTouch: "Tocca per iniziare",
+    paused: "In pausa. Tocca per continuare",
+    pause: "Pausa",
+    resume: "Continua",
+    aim: "Mira",
+    pad: "Pad",
+    controls: "Comandi",
+    thrust: "Vola",
+    fire: "Spara",
+    left: "Gira a sinistra",
+    right: "Gira a destra",
+    aimHint: "Tocca il cielo per mirare e sparare",
+    overTitle: "Partita finita",
+    overBody: "Stavolta hanno vinto le rocce. Un altro volo?",
+    waves: "Ondate",
+    race: {
+      intro: "Stesse rocce per tutti e due. Vince chi ha il punteggio migliore dopo 3 minuti!",
+      help: "Giocate entrambi la stessa partita Media: arrivano le stesse rocce e gli stessi dischi volanti, alle stesse mosse. Vince il punteggio migliore quando scade il tempo. Se perdi l’ultima navicella, il tuo punteggio resta valido.",
+    },
+    teach: {
+      hello:
+        "Cerchierò la roccia da tenere d’occhio e disegnerò dove sparare. Le partite con guida sono allenamento: niente record.",
+      practice:
+        "Le partite con guida sono allenamento, quindi questo punteggio non viene salvato come record.",
+      on: {
+        threat:
+          "Quella roccia cerchiata sta venendo verso di te. Girati e spara prima che si avvicini troppo.",
+        saucer:
+          "Un disco volante! Colpiscilo per primo: spara a sua volta e vale un sacco di punti.",
+        aim: "Spara dove finisce la linea tratteggiata: lì sarà la roccia quando arriverà il tuo colpo.",
+        slow: "Stai volando veloce! Lascia Vola e girati per rallentare.",
+        safe: "Via libera intorno a te. Resta al centro e fai fuori le rocce grandi una alla volta.",
+      },
+    },
+    hop: {
+      start: [
+        "Pronti al decollo!",
+        "Ripuliamo il cielo!",
+        "Rocce in vista!",
+      ],
+      wave: (n) => `Ondata ${n}! Eccole che arrivano!`,
+      clear: ["Cielo libero!", "Ondata finita, bel volo!", "Cielo pulito!"],
+      life: "Navicella extra!",
+      saucer: "Un disco volante! Prendilo!",
+      saucerHit: ["Disco abbattuto!", "Centro!", "Preso!"],
+      oops: ["Ahi! Ho urtato una roccia.", "Splash! Prossima navicella!", "Ouch! Di nuovo!"],
+      last: "Ultima navicella, attenzione!",
+      combo: ["Boom!", "Pow!", "Crash!"],
+    },
+  },
   pl: {
     help: "Strzałki lub WASD do skrętu i lotu, spacja strzela, P to pauza. Rozbij wszystkie asteroidy, by skończyć falę.",
     helpTouch:

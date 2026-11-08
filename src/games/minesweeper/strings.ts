@@ -790,4 +790,105 @@ const pl: MsStrings = {
   },
 };
 
-export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl };
+const it: MsStrings = {
+  easy: "Facile",
+  medium: "Medio",
+  hard: "Difficile",
+  difficulty: "Difficoltà",
+  mines: "Mine rimaste",
+  time: "Tempo",
+  best: "Record",
+  dig: "Scava",
+  flag: "Bandierina",
+  mode: "Modalità tocco",
+  newGame: "Nuova partita",
+  playAgain: "Gioca ancora",
+  seeBoard: "Guarda il campo",
+  backToResults: "Torna ai risultati",
+  won: "Lago ripulito!",
+  lost: "Splash!",
+  wonBody: (t) => `Hai trovato tutti i pesci palla in ${t}.`,
+  lostBody: "Hai svegliato un pesce palla. Scrollatelo di dosso e rituffati.",
+  newBest: "Nuovo record!",
+  sound: "Suoni",
+  music: "Musica",
+  hint: "Tocca una casella per scavare. Tieni premuto o passa a Bandierina per segnare un pesce palla.",
+  daily: "Ogni giorno",
+  dailyTitle: (n) => `Enigma del giorno n. ${n}`,
+  dailyDone: "Il lago di oggi è ripulito. Nuovo enigma a mezzanotte.",
+  score: "Punteggio",
+  combo: "Combo",
+  streak: "Serie",
+  level: "Livello",
+  hintBtn: "Suggerimento",
+  hintsLeft: (n) => `${n} rimasti`,
+  teachBtn: "Insegnami",
+  teach: {
+    start:
+      "Tocca una casella qualsiasi per iniziare. Il primo tocco è sempre sicuro e apre un'area. Il centro è un buon punto!",
+    wrongFlag:
+      "Psst, questa bandierina è su una casella sicura, quindi i numeri intorno non tornano. Tienila premuta per toglierla.",
+    safe: (n) =>
+      `Questo ${n} ha già ${n === 1 ? "il suo pesce palla segnato" : `tutti e ${n} i pesci palla segnati`}. Quindi ogni altra casella che lo tocca è sicura: tocca quelle luminose!`,
+    mines: (n) =>
+      `Questo ${n} tocca esattamente ${n} ${n === 1 ? "casella chiusa" : "caselle chiuse"}, quindi ${n === 1 ? "lì c'è per forza un pesce palla" : "in tutte c'è per forza un pesce palla"}. Tieni premuto sulle caselle arancioni per segnarle con la bandierina.`,
+    pairSafe:
+      "Confronta A e B. Ogni casella chiusa vicino ad A tocca anche B, ed entrambe hanno ancora bisogno dello stesso numero di pesci palla. Quindi le altre caselle di B sono vuote: tocca quelle luminose!",
+    pairMines: (k) =>
+      `Confronta A e B. A B servono ancora ${k} ${k === 1 ? "pesce palla" : "pesci palla"} in più rispetto ad A, e B ha esattamente ${k} ${k === 1 ? "casella chiusa" : "caselle chiuse"} che A non vede. Quindi ${k === 1 ? "quella casella è un pesce palla" : "in tutte c'è un pesce palla"}: segna con la bandierina quelle arancioni.`,
+    peek: "Qui la situazione è difficile: nessun numero dà la risposta da solo. Ho sbirciato per te, la casella luminosa è sicura.",
+  },
+  lifeRing: "Salvagente",
+  lifeRingUsed: "Salvagente usato!",
+  lifeRingBody:
+    "Hops ti ha tirato fuori. Quel pesce palla ora è segnato. Uno a partita!",
+  noGuess: "Niente tentativi alla cieca: ogni casella si può dedurre.",
+  cleared: "ripulito",
+  xpGained: (n) => `+${n} XP`,
+  levelUp: (n) => `Livello ${n}!`,
+  newHat: "Nuovo cappello per Hops!",
+  nextHat: (g) => `Prossimo cappello: ${g}`,
+  share: "Condividi",
+  copied: "Copiato!",
+  shareText: (n, diff, time, score, streak) =>
+    `Campo minato GameLake, enigma del giorno n. ${n} (${diff})\n⏱ ${time} · ⭐ ${score} pt · 🔥 serie di ${streak} giorni\ngamelake.com/games/minesweeper/`,
+  stars: "Stelle",
+  next: "Prossimo lago",
+  hats: {
+    none: "Senza cappello",
+    party: "Cappellino da festa",
+    shades: "Occhiali da sole",
+    crown: "Corona",
+    snorkel: "Boccaglio",
+    wizard: "Cappello da mago",
+  },
+  cell: (r, c) => `Riga ${r}, colonna ${c}`,
+  race: {
+    intro: "Lo stesso lago per tutti e due, e il centro è già aperto. Chi ripulisce per primo tutte le caselle sicure vince!",
+    help: "Un pesce palla e sei fuori, niente salvagente. Il tavolo apre le caselle; le bandierine le metti tu.",
+    youOut: "Splash! Sei fuori da questa sfida. Vediamo se l'altro riesce a finire…",
+    theyOut: (n) => `${n} ha svegliato un pesce palla! Ripulisci il lago per vincere.`,
+    bothOut: "Avete svegliato un pesce palla tutti e due. Nessuno vince questo lago!",
+  },
+  hop: {
+    idle: [
+      "Scegli una casella qualsiasi. La prima è sempre sicura!",
+      "Quando vuoi, sono pronto.",
+    ],
+    think: ["Hmm… conta i numeri.", "Un 1 vuol dire un pesce palla lì vicino."],
+    nervous: [
+      "Attento… sento degli aculei qui vicino.",
+      "Uh, c'è mancato poco!",
+      "Mi formicolano le zampe…",
+    ],
+    happy: [
+      "Wow, che splash!",
+      "Che bella apertura! Bravo!",
+      "Fantastico!",
+    ],
+    win: ["Ce l'hai fatta! Festa sul lago!", "Campione dello stagno!"],
+    lost: ["Pfft… tutto bagnato. Ancora?", "Quel pesce palla ci ha fregati. Rivincita?"],
+  },
+};
+
+export const msStrings: Record<Locale, MsStrings> = { en, es, pt, tr, fr, de, pl, it };

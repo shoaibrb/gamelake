@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist es kostenlos und brauchen wir ein Konto?", "Ja, es ist kostenlos. Ihr müsst nichts herunterladen und kein Konto anlegen. Es läuft im Browser auf Handy oder Computer."],
     ],
   },
+  it: {
+    intro:
+      "Relazione a distanza: domande è un gioco di carte gratuito per coppie che vivono lontane. Manda un link al tuo partner, avviate una videochiamata o una chiamata vocale e giocate insieme online da posti diversi, senza scaricare nulla e senza account. Leggete ogni carta ad alta voce e rispondete entrambi. Alcune carte sono domande, altre sono piccole cose da fare durante la chiamata, come mostrare il panorama che hai davanti. Funziona su telefono e computer. 100 carte in 4 mazzi: Vita quotidiana, Emozioni, Il nostro futuro e Videochiamata per divertirsi.",
+    howTo: [
+      "Scegli Online, poi Sfida un amico. Scegli un mazzo (o Mix) e quante carte vuoi, poi crea il tavolo.",
+      "Manda il link d’invito al tuo partner. Ognuno lo apre sul proprio telefono o computer e, intanto, avviate una videochiamata o una chiamata vocale.",
+      "A turno leggete la carta ad alta voce, poi rispondete entrambi. Carte come «mostrami il tuo panorama» sono attività veloci da fare in video.",
+      "Passate alla carta successiva quando volete. Saltate quelle che non vanno bene per il momento.",
+      "Finite un giro da 10 o 20 carte, poi parlate delle risposte che avete preferito o giocate un altro mazzo.",
+    ],
+    tips: [
+      "Comincia da Vita quotidiana: è il modo più facile per sentirvi nella stessa stanza.",
+      "Rispondi, poi chiedi perché. Le belle conversazioni nascono dalle domande che vengono dopo.",
+      "Tieni Il nostro futuro per una serata tranquilla e scrivete i progetti che piacciono a entrambi.",
+      "Fatene un rito settimanale, sempre alla stessa ora, con qualcosa da sgranocchiare da entrambe le parti.",
+    ],
+    faq: [
+      ["Quali sono delle belle domande per una relazione a distanza?", "Le migliori mescolano vita di tutti i giorni, emozioni e progetti: cosa ti ha fatto sorridere oggi, cosa ti manca, dove ci vediamo la prossima volta. Questo gioco ne ha 100 in quattro mazzi."],
+      ["Come giochiamo insieme online?", "Crea un tavolo, manda il link al tuo partner e apritelo ciascuno sul proprio dispositivo. Avviate nello stesso momento una videochiamata o una chiamata vocale, così potete leggere le carte e parlare."],
+      ["Cosa possiamo fare in videochiamata oltre a chiacchierare?", "Il mazzo Videochiamata per divertirsi ha giochi e sfide, come dare un voto agli snack, due verità e una bugia, o ballare sulla stessa canzone. Anche Vita quotidiana ha carte in cui ci si mostra qualcosa a vicenda."],
+      ["È gratis? Servono degli account?", "Sì, è gratis. Non c’è niente da scaricare e non serve nessun account. Funziona nel browser, su telefono o computer."],
+    ],
+  },
   pl: {
     intro:
       "Związek na odległość: pytania to darmowa gra karciana dla par, które są daleko od siebie. Wyślij partnerowi link, włączcie rozmowę wideo albo głosową i grajcie razem online z różnych miejsc, bez pobierania i bez konta. Czytajcie karty na głos i odpowiadajcie oboje. Część kart to pytania, a część to drobne zadania do zrobienia w trakcie rozmowy, np. pokazanie widoku z okna. Działa na telefonie i komputerze. 100 kart w 4 pakietach: Codzienność, Uczucia, Nasza przyszłość i Zabawa na wideo.",

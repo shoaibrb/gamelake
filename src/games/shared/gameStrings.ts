@@ -120,6 +120,20 @@ export const vsStrings: Record<Locale, VsStrings> = {
       lost: ["Oh, du hast mich erwischt!", "Gut gespielt. Revanche?"],
     },
   },
+  it: {
+    twoPlayer: "2 giocatori", youWin: "Hai vinto!", hopWins: "Vince Hops!", draw: "Pareggio!", p1Wins: "Vince il giocatore 1!", p2Wins: "Vince il giocatore 2!",
+    yourTurn: "Tocca a te", hopTurn: "Hops sta pensando…", p1Turn: "Turno del giocatore 1", p2Turn: "Turno del giocatore 2",
+    wins: "Vittorie", losses: "Sconfitte", draws: "Pareggi", undo: "Annulla",
+    winBody: "Hai battuto la tartaruga. Rivincita?", loseBody: "Stavolta Hops ti ha battuto. Riprovi?", drawBody: "Testa a testa. Ancora una?",
+    hop: {
+      idle: ["Tocca a te, amico!", "Giochiamo!"],
+      think: ["Mmm, fammi pensare…", "Dove vado…"],
+      nervous: ["Ops, bella mossa!", "Aspetta, non l’avevo vista!"],
+      happy: ["Eheh, bella la mia mossa!", "Ti ho fregato!"],
+      win: ["Ho vinto!", "Il campione dello stagno sono io!"],
+      lost: ["Uffa, mi hai battuto!", "Bella partita. Rivincita?"],
+    },
+  },
   pl: {
     twoPlayer: "2 graczy", youWin: "Wygrywasz!", hopWins: "Hops wygrywa!", draw: "Remis!", p1Wins: "Gracz 1 wygrywa!", p2Wins: "Gracz 2 wygrywa!",
     yourTurn: "Twój ruch", hopTurn: "Hops myśli…", p1Turn: "Ruch gracza 1", p2Turn: "Ruch gracza 2",
@@ -145,6 +159,7 @@ export const extra = {
     tr: { help: "Hops'tan önce üçünü yan yana getir. Sen mercan rengi X'sin, Hops turkuaz O ile oynar." },
     fr: { help: "Alignez trois symboles avant Hops. Vous êtes le X corail, Hops joue le O turquoise." },
     de: { help: "Bring drei in eine Reihe, bevor Hops es tut. Du bist das korallenrote X, Hops spielt das türkise O." },
+    it: { help: "Allinea tre simboli prima di Hops. Tu sei la X corallo, Hops gioca con la O verde acqua." },
     pl: { help: "Ułóż trzy w rzędzie, zanim zrobi to Hops. Ty jesteś koralowym X, Hops gra turkusowym O." },
   },
   connect4: {
@@ -154,6 +169,7 @@ export const extra = {
     tr: { help: "Pul bırakmak için bir sütuna dokun. Yatay, dikey ya da çapraz dördü birleştir." },
     fr: { help: "Touchez une colonne pour lâcher un jeton. Alignez-en quatre en ligne, colonne ou diagonale." },
     de: { help: "Tippe auf eine Spalte, um einen Stein fallen zu lassen. Verbinde vier in Reihe, Spalte oder Diagonale." },
+    it: { help: "Tocca una colonna per far cadere un disco. Allinea quattro dischi in riga, colonna o diagonale." },
     pl: { help: "Dotknij kolumny, żeby wrzucić krążek. Połącz cztery w rzędzie, kolumnie lub po przekątnej." },
   },
   chess: {
@@ -163,6 +179,7 @@ export const extra = {
     tr: { help: "Bir taşa, sonra işaretli bir kareye dokun ya da taşı sürükle. Beyazlarla oynuyorsun.", check: "Şah!", checkmate: "Şah mat", stalemate: "Pat", promote: "Terfi et", white: "Beyaz", black: "Siyah" },
     fr: { help: "Touchez une pièce, puis une case en surbrillance, ou faites-la glisser. Vous jouez les blancs.", check: "Échec !", checkmate: "Échec et mat", stalemate: "Pat", promote: "Promouvoir en", white: "Blancs", black: "Noirs" },
     de: { help: "Tippe eine Figur an, dann ein markiertes Feld, oder zieh sie dorthin. Du spielst Weiß.", check: "Schach!", checkmate: "Schachmatt", stalemate: "Patt", promote: "Umwandeln in", white: "Weiß", black: "Schwarz" },
+    it: { help: "Tocca un pezzo, poi una casella evidenziata, oppure trascinalo lì. Giochi con il bianco.", check: "Scacco!", checkmate: "Scacco matto", stalemate: "Stallo", promote: "Promuovi a", white: "Bianco", black: "Nero" },
     pl: { help: "Dotknij figury, potem podświetlonego pola, albo przeciągnij ją tam. Grasz białymi.", check: "Szach!", checkmate: "Szach-mat", stalemate: "Pat", promote: "Promuj na", white: "Białe", black: "Czarne" },
   },
   snake: {
@@ -172,6 +189,7 @@ export const extra = {
     tr: { help: "Kaydır, ok tuşlarını ya da yön tuşlarını kullan. Meyve ye, kuyruğunu ısırma.", start: "Başlamak için dokun", over: "Şap!", overBody: "Yılan kendine düğüm attı.", length: "Uzunluk", paused: "Duraklatıldı" },
     fr: { help: "Glissez, utilisez les flèches ou la croix. Mangez des baies, ne vous mordez pas la queue.", start: "Touchez pour commencer", over: "Plouf !", overBody: "Le serpent s'est fait un nœud.", length: "Longueur", paused: "Pause" },
     de: { help: "Wische, nutze die Pfeiltasten oder das Steuerkreuz. Iss Beeren, beiß dir nicht in den Schwanz.", start: "Tippen zum Starten", over: "Platsch!", overBody: "Die Schlange hat sich verknotet.", length: "Länge", paused: "Pause" },
+    it: { help: "Scorri, usa le frecce o il pad per guidare. Mangia le bacche, non morderti la coda.", start: "Tocca per iniziare", over: "Splash!", overBody: "Il serpente si è annodato da solo.", length: "Lunghezza", paused: "In pausa" },
     pl: { help: "Przesuń palcem, użyj strzałek albo pada, żeby sterować. Zjadaj jagody, nie gryź własnego ogona.", start: "Dotknij, by zacząć", over: "Plusk!", overBody: "Wąż zawiązał się w supeł.", length: "Długość", paused: "Pauza" },
   },
   crossword: {
@@ -181,6 +199,7 @@ export const extra = {
     tr: { help: "Bir kareye dokun ve yaz. Yatay ile dikey arasında geçmek için tekrar dokun.", across: "Soldan sağa", down: "Yukarıdan aşağı", check: "Kontrol et", reveal: "Göster", solved: "Çözüldü!", solvedBody: "Bütün kelimeler yerinde.", notYet: "Bir şeyler henüz doğru değil. Kontrol et'i dene.", start: "İlk ipucu seni bekliyor!", nice: "O kelime doğru!" },
     fr: { help: "Touchez une case et tapez. Touchez-la encore pour passer d'horizontal à vertical.", across: "Horizontalement", down: "Verticalement", check: "Vérifier", reveal: "Révéler", solved: "Résolu !", solvedBody: "Tous les mots sont en place.", notYet: "Quelque chose ne va pas encore. Essayez Vérifier.", start: "La première définition vous attend !", nice: "Ce mot est juste !" },
     de: { help: "Tippe auf ein Feld und schreibe. Tippe nochmal, um zwischen waagerecht und senkrecht zu wechseln.", across: "Waagerecht", down: "Senkrecht", check: "Prüfen", reveal: "Aufdecken", solved: "Gelöst!", solvedBody: "Alle Wörter stehen richtig.", notYet: "Noch stimmt etwas nicht. Versuch's mit Prüfen.", start: "Der erste Hinweis wartet!", nice: "Das Wort stimmt!" },
+    it: { help: "Tocca una casella, poi scrivi. Toccala di nuovo per passare da orizzontale a verticale.", across: "Orizzontali", down: "Verticali", check: "Controlla", reveal: "Rivela", solved: "Risolto!", solvedBody: "Ogni parola al suo posto.", notYet: "Qualcosa non torna ancora. Prova Controlla.", start: "La prima definizione ti aspetta!", nice: "Parola giusta!" },
     pl: { help: "Dotknij pola i wpisuj. Dotknij je ponownie, żeby przełączyć poziomo i pionowo.", across: "Poziomo", down: "Pionowo", check: "Sprawdź", reveal: "Pokaż", solved: "Rozwiązane!", solvedBody: "Każde słowo na swoim miejscu.", notYet: "Coś jeszcze nie gra. Spróbuj Sprawdź.", start: "Pierwsza wskazówka czeka!", nice: "To słowo jest dobre!" },
   },
 } as const;

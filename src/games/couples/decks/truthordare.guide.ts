@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen und Aufgaben gibt es?", "100 Karten in drei Paketen: 40 Wahrheit, 40 Pflicht und 20 Albern. Eine Runde nutzt 12 oder 20, also ist die Mischung jedes Mal neu."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Obbligo o verità per coppie: senza scaricare nulla, senza account, da telefono o da computer. Leggi ogni carta ad alta voce, poi rispondi sinceramente alla domanda o fate insieme l’obbligo. Usate un solo telefono a turno, oppure giocate online mandando un link al tuo partner. Ogni obbligo è innocuo e si fa in meno di due minuti sul divano. 100 carte in tre mazzi: Verità, Obbligo e Sciocchezze.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quante carte giocare, poi premi Start. Con un solo telefono ve lo passate; online ognuno usa il proprio.",
+      "Leggi la carta ad alta voce. Le carte Verità sono domande a cui rispondere sinceramente. Le carte Obbligo sono piccole cose da fare lì dove siete seduti.",
+      "Partecipate entrambi: rispondete, fatelo, oppure fatelo insieme. Salta le carte che non ti va di giocare toccando Carta successiva.",
+      "Fate durare la chiacchierata. Fai una domanda in più o racconta la storia dietro la tua risposta prima di andare avanti.",
+      "Finita l’ultima carta, tocca Gioca ancora per un nuovo giro con gli stessi mazzi.",
+    ],
+    tips: [
+      "Dolce e divertente batte serio. Ridi dei tuoi obblighi e tutto il gioco diventa più facile.",
+      "Saltare una carta va sempre bene. Una carta funziona solo se vi va a entrambi.",
+      "Parti dalle Verità per una serata tranquilla, oppure dagli Obblighi quando volete muovervi e ridere.",
+      "Siete a distanza? Crea un tavolo online e manda il link: leggete le stesse carte nello stesso momento e gli obblighi potete farli in videochiamata.",
+    ],
+    faq: [
+      ["Come si gioca a obbligo o verità in coppia?", "Leggete una carta ad alta voce a turno. Una carta Verità è una domanda a cui rispondi sinceramente; una carta Obbligo è un’azione giocosa che fate insieme o uno davanti all’altro. Non è una gara, quindi non ci sono vincitori né perdenti."],
+      ["Gli obblighi sono sicuri e adatti a tutti?", "Sì. Ogni obbligo è innocuo: un ballo, un’imitazione, un massaggio alle spalle o una breve poesia. Non servono oggetti particolari, altre persone, alcol o niente di rischioso, e il tono dolce e divertente resta adatto a tutta la famiglia."],
+      ["Possiamo giocare a obbligo o verità online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca dal proprio telefono e vede la stessa carta nello stesso momento. Oppure potete semplicemente condividere un telefono."],
+      ["Quante domande e quanti obblighi ci sono?", "Ci sono 100 carte in tre mazzi: 40 Verità, 40 Obbligo e 20 Sciocchezze. Una partita ne usa 12 o 20, quindi ogni volta trovate un mix nuovo."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Prawdę czy wyzwanie dla par za darmo online: bez pobierania i bez konta, na telefonie albo komputerze. Czytajcie karty na głos, a potem szczerze odpowiadajcie na pytania albo wykonujcie wyzwania razem. Możecie grać na jednym telefonie na zmianę albo online, wysyłając drugiej osobie link. Każde wyzwanie jest niewinne i zajmuje mniej niż dwie minuty na kanapie. 100 kart w trzech zestawach: Prawda, Wyzwanie i Śmieszne.",

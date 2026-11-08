@@ -63,6 +63,14 @@ const FLAGS: Record<Locale, React.ReactNode> = {
       <rect y="16" width="24" height="8" fill="#FFCE00" />
     </>
   ),
+  // Italian: green, white, red
+  it: (
+    <>
+      <rect width="8" height="24" fill="#009246" />
+      <rect x="8" width="8" height="24" fill="#fff" />
+      <rect x="16" width="8" height="24" fill="#CE2B37" />
+    </>
+  ),
   // Polish: white over red
   pl: (
     <>

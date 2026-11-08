@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "60 Karten in vier Paketen zu je 15: Ganz normale Tage, Schwere Zeiten, Feiern und Wenn wir uns vermissen. Eine Runde nutzt 8 oder 12."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Love Language Match con il tuo partner: niente download, niente account, da telefono o da computer. Ogni carta descrive un momento: scegliete ognuno la risposta che vi farebbe sentire più amati, poi indovinate quella dell’altro. Si ispira alla popolare idea dei linguaggi dell’amore, resa famosa da un libro degli anni ’90: parole, tempo, regali, aiuto e contatto fisico. Puoi giocare su un solo telefono oppure insieme online con un link. 60 carte in quattro mazzi: Giorni qualunque, Momenti difficili, Feste e traguardi e Quando siamo lontani.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e 8 o 12 round, poi premi Inizia. Sullo stesso telefono ve lo passate; online ognuno usa il proprio.",
+      "Leggi la situazione e tocca la risposta che conterebbe di più per te. La tua scelta resta segreta fino alla rivelazione.",
+      "Poi indovina quale risposta ha scelto il tuo partner. Ogni risposta giusta vale un punto.",
+      "La rivelazione mostra le scelte di entrambi. Scelte uguali sono dolcissime; scelte diverse sono qualcosa di nuovo da chiedersi.",
+      "Alla fine vedi quanto vi leggete bene. Tocca Gioca ancora o Continuate a scoprirvi per nuove carte.",
+    ],
+    tips: [
+      "Non ci sono risposte giuste o sbagliate. A quasi tutti piacciono un po’ tutte: scegli semplicemente quella che oggi ti arriva di più.",
+      "Dopo ogni rivelazione chiedi «Perché proprio quella?». È lì che nascono le conversazioni belle.",
+      "Prova Momenti difficili quando uno di voi ha avuto una settimana pesante, e Quando siamo lontani se vivete distanti.",
+      "Usa quello che scopri: una piccola cosa fatta come piace al tuo partner vale più di una grande fatta come piace a te.",
+    ],
+    faq: [
+      ["Che cos’è un linguaggio dell’amore?", "È un modo molto diffuso di descrivere come ci piace ricevere amore: parole gentili, tempo di qualità, regali pensati, gesti d’aiuto o contatto fisico. Nasce da un libro degli anni ’90 ed è uno spunto divertente per parlare insieme, non un test scientifico."],
+      ["Come si gioca a Love Language Match in coppia?", "A ogni round scegliete in segreto la risposta che conterebbe di più per voi, poi indovinate quella dell’altro. Dopo la rivelazione vedete somiglianze, sorprese e chi ha indovinato."],
+      ["Possiamo giocare online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e le risposte vengono rivelate nello stesso momento."],
+      ["Quante carte ci sono?", "Ci sono 60 carte in quattro mazzi da 15: Giorni qualunque, Momenti difficili, Feste e traguardi e Quando siamo lontani. Una partita ne usa 8 o 12."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Języki miłości za darmo online ze swoją drugą połówką: bez pobierania, bez konta, na telefonie lub komputerze. Każda karta opisuje jakąś chwilę. Każde z was wybiera odpowiedź, która najmocniej daje poczuć miłość, a potem zgaduje wybór drugiej osoby. Gra opiera się na popularnej koncepcji języków miłości, rozpowszechnionej przez książkę z lat 90.: słowa, czas, prezenty, pomoc i dotyk. Graj na jednym telefonie albo razem online przez link. 60 kart w czterech paczkach: Zwykłe dni, Trudne chwile, Świętowanie i Tęsknota.",

@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist das Spiel anzüglich?", "Nein. Es ist flirty, aber süß: Komplimente, Geplänkel und romantische Tagträume, durchweg jugendfrei. Jede Karte, auf die ihr keine Lust habt, könnt ihr überspringen."],
     ],
   },
+  it: {
+    intro:
+      "Domande maliziose per coppie è un gioco di carte online gratis per due: leggi una carta ad alta voce, rispondi e goditi le piccole scintille che nascono. Giocate su un solo telefono passandovelo, oppure insieme online con un link, da qualsiasi telefono o computer, senza scaricare nulla e senza account. Ci sono complimenti dolci, battute giocose e frasi per rimorchiare, e fantasie piene di calore su appuntamenti, baci e balli lenti. 80 carte in 3 mazzi: Dolci, Giocose e Intime.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quante carte vuoi, poi premi Inizia. Su un solo telefono ve lo passate; online ognuno usa il proprio.",
+      "Leggi la carta ad alta voce. Chi ha in mano il telefono può iniziare, poi vi scambiate.",
+      "Rispondete entrambi, tanto o poco quanto volete. Prendetevi in giro, ridete e dite ad alta voce la cosa carina.",
+      "Tocca Carta successiva per averne una nuova. Se una carta ha una reazione fantastica, fermati lì e fai una domanda in più.",
+      "Finite quando volete e ricominciate con un altro mazzo per cambiare atmosfera.",
+    ],
+    tips: [
+      "Flirtare significa divertirsi, non fare spettacolo. Un sorriso e una risposta sincera valgono più di una frase perfetta.",
+      "Parti dai Dolci per scaldarti, passa ai Giocosi quando ridacchiate e tieni gli Intimi per un momento di calma.",
+      "Salta le carte che stasera non ti convincono. Nessuna pressione e nessun punteggio.",
+      "Provalo a un primo o secondo appuntamento, in una chiamata a distanza o in una serata sul divano dopo anni insieme.",
+    ],
+    faq: [
+      ["Quali sono delle belle domande maliziose da fare al partner?", "Quelle migliori sono calde e precise: cosa avete notato per primo l’uno dell’altro, quale complimento vi è rimasto in mente o quale sarebbe la frase da rimorchio perfetta. Questo gioco ne ha 80, da quelle dolci a quelle giocose e romantiche."],
+      ["Possiamo giocare online alle domande maliziose in coppia?", "Sì. Scegli Online, poi Sfida un amico e manda il link al tuo partner. Ognuno gioca dal proprio telefono, quindi funziona anche a distanza."],
+      ["È gratis? Serve un account?", "È completamente gratis, senza download e senza account. Funziona nel browser su qualsiasi telefono, tablet o computer."],
+      ["Questo gioco è esplicito?", "No. È malizioso ma dolce: complimenti, battute e fantasie romantiche, sempre nei limiti del buon gusto. Puoi saltare qualsiasi carta a cui non va di rispondere."],
+    ],
+  },
   pl: {
     intro:
       "Flirtujące pytania dla par to darmowa gra karciana online dla dwojga: czytasz kartę na głos, odpowiadasz i cieszysz się iskrami, które z tego wyskakują. Graj na jednym telefonie, podając go sobie nawzajem, albo razem online przez link, z dowolnego telefonu czy komputera, bez pobierania i bez konta. Czekają na ciebie słodkie komplementy, figlarne docinki, teksty na podryw i ciepłe marzenia o randkach, pocałunkach i powolnych tańcach. 80 kart w 3 zestawach: Słodkie, Figlarne i Bliskie.",

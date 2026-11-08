@@ -353,6 +353,54 @@ export const whackStrings: Record<Locale, WhackStrings> = {
       ok: ["Gut gehauen!", "Schöne Runde!", "Das haben die Maulwürfe gespürt!"],
     },
   },
+  it: {
+    help: "Clicca le talpe (o premi Q W E / A S D / Z X C) prima che si nascondano. Le talpe dorate valgono 5×, e non colpire la tartaruga addormentata! P per la pausa.",
+    helpTouch: "Tocca le talpe. Quelle d’oro valgono 5×. Lascia dormire la tartaruga!",
+    time: "Tempo",
+    combo: "Combo",
+    start: "Clicca o premi un tasto per iniziare",
+    startTouch: "Tocca per iniziare",
+    paused: "In pausa. Tocca per continuare",
+    pause: "Pausa",
+    resume: "Continua",
+    overTitle: "Tempo scaduto!",
+    overBody: "Che talpe veloci! Un’altra partita?",
+    hits: "Talpe",
+    bestCombo: "Combo migliore",
+    race: {
+      intro: "Stesse talpe per entrambi. Vince chi fa più punti in 60 secondi!",
+      help: "Fate entrambi lo stesso round Medio: le stesse talpe spuntano dalle stesse buche negli stessi momenti. Vince chi ha più punti allo scadere dei 60 secondi.",
+    },
+    teach: {
+      hello:
+        "Ti indico la prossima talpa prima che spunti. I round con consigli sono allenamento: niente record.",
+      practice:
+        "I round con consigli sono allenamento, quindi questo punteggio non viene salvato come record.",
+      on: {
+        next: "Quella buca è la prossima! Tieni pronto il martello lì sopra prima che spunti la talpa.",
+        gold: "Una talpa dorata! Colpiscila per prima: vale 5 volte di più e si nasconde in fretta.",
+        turtle:
+          "Lascia stare la tartaruga! Sta solo facendo un pisolino, e colpirla ti costa punti.",
+        two: "Due talpe fuori! Colpisci quella spuntata per prima: sarà la prima a nascondersi.",
+        streak:
+          "Cinque di fila: punti doppi! Non lasciarti scappare nessuna talpa, o la combo riparte da zero.",
+      },
+    },
+    hop: {
+      start: ["Martelli pronti!", "Arrivano le talpe!", "È ora di colpire!"],
+      combo: (m) => `Combo ×${m}!`,
+      gold: ["Talpa dorata! Che brillantezza!", "Cha-ching!", "Colpo d’oro!"],
+      turtle: [
+        "Ops! Non la tartaruga!",
+        "Shh, dormiva!",
+        "Povera tartaruga!",
+      ],
+      lost: "Una è scappata! Combo azzerata.",
+      hurry: "Mancano 10 secondi!",
+      great: ["Che partita!", "Maestro delle talpe!", "Colpi fantastici!"],
+      ok: ["Bei colpi!", "Bella partita!", "Le talpe l’hanno sentita!"],
+    },
+  },
   pl: {
     help: "Klikaj krety (albo naciskaj Q W E / A S D / Z X C), zanim się schowają. Złote krety dają 5× więcej, a śpiącego żółwia nie ruszaj! P to pauza.",
     helpTouch: "Stukaj w krety. Złote dają 5×. Pozwól żółwiowi spać!",

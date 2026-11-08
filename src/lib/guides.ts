@@ -12,6 +12,7 @@ import { couplesPath } from "./couples";
 import { CATEGORIES, categoryPath } from "./categories";
 import { translations as de } from "@/content/articles/de";
 import { translations as pl } from "@/content/articles/pl";
+import { translations as it } from "@/content/articles/it";
 import { translations as es } from "@/content/articles/es";
 import { translations as fr } from "@/content/articles/fr";
 import { translations as pt } from "@/content/articles/pt";
@@ -28,13 +29,14 @@ export const guidesSegment: Record<Locale, string> = {
   tr: "rehberler",
   fr: "guides",
   de: "ratgeber",
+  it: "guide",
   pl: "poradniki",
 };
 
 /** A guide in one language. `source` is the English slug (equal to `slug` for English). */
 export type LocalizedArticle = Article & { locale: Locale; source: string };
 
-const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl };
+const registry: Record<Exclude<Locale, "en">, TranslatedArticle[]> = { es, pt, tr, fr, de, pl, it };
 
 const englishOrder = new Map(articles.map((a, i) => [a.slug, i]));
 

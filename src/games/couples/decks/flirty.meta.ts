@@ -10,6 +10,7 @@ export const flirty: DeckMeta = {
     tr: "Çiftler İçin Flörtöz Sorular",
     fr: "Questions coquines pour couples",
     de: "Flirtfragen für Paare",
+    it: "Domande maliziose per coppie",
     pl: "Flirtujące pytania dla par",
   },
   slug: {
@@ -19,6 +20,7 @@ export const flirty: DeckMeta = {
     tr: "ciftler-icin-flortoz-sorular",
     fr: "questions-coquines-pour-couples",
     de: "flirty-fragen-fuer-paare",
+    it: "domande-maliziose-per-coppie",
     pl: "flirtujace-pytania-dla-par",
   },
   blurb: {
@@ -28,6 +30,7 @@ export const flirty: DeckMeta = {
     tr: "Partnerine sorulacak flörtöz sorular: iltifatlar, tatlı atışmalar ve romantik hayaller, her seferinde bir kart.",
     fr: "Des questions coquines à se poser en couple : compliments, taquineries et rêveries, carte par carte.",
     de: "Flirtfragen für dich und deinen Schatz: Komplimente, freches Geplänkel und süße Tagträume, Karte für Karte.",
+    it: "Domande maliziose per coppie: complimenti, battute giocose e sogni a occhi aperti, una carta alla volta.",
     pl: "Flirtujące pytania dla par: komplementy, żartobliwe przekomarzanie i słodkie marzenia, karta po karcie.",
   },
   quickstart: {
@@ -37,6 +40,7 @@ export const flirty: DeckMeta = {
     tr: ["Her flörtöz kartı sırayla yüksek sesle okuyun.", "İkiniz de cevap verin, hafifçe de takılabilirsiniz.", "Gülümseyin, kızarın, en sevdiğiniz kartı tekrar konuşun."],
     fr: ["Lisez chaque carte coquine à voix haute, chacun son tour.", "Répondez tous les deux, et taquinez-vous un peu.", "Souriez, rougissez, puis parlez de la carte que vous préférez."],
     de: ["Lest die Karten abwechselnd laut vor.", "Antwortet beide und neckt euch ruhig ein bisschen.", "Lächelt, werdet rot und redet über eure Lieblingskarte."],
+    it: ["A turno, leggete ad alta voce ogni carta maliziosa.", "Rispondete tutti e due, e sentitevi liberi di punzecchiarvi un po’.", "Sorridete, arrossite e scegliete la carta da rigiocare."],
     pl: ["Czytajcie na zmianę flirtujące karty na głos.", "Odpowiadajcie oboje i śmiało się podroczcie.", "Uśmiechnijcie się, zarumieńcie się i wybierzcie kartę, do której chcecie wrócić."],
   },
   intro: {
@@ -46,6 +50,7 @@ export const flirty: DeckMeta = {
     tr: "İki kişilik sıcak ve oyuncu sorular: iltifatlar, takılmalar ve randevular, öpücükler, yavaş danslar üzerine tatlı hayaller. Her kartı yüksek sesle okuyun, istediğiniz gibi cevaplayın. Hep tatlı, asla ileri gitmeyen sorular.",
     fr: "Des questions chaleureuses et espiègles pour deux : compliments, taquineries et rêveries douces sur les rendez-vous, les baisers et les slows. Lisez chaque carte à voix haute et répondez comme vous voulez. Toujours tendre.",
     de: "Warme, verspielte Fragen für zwei: Komplimente, Necken und süße Tagträume von Dates, Küssen und langsamen Tänzen. Lest jede Karte laut vor und antwortet, wie ihr mögt. Immer liebevoll.",
+    it: "Domande dolci e giocose per due: complimenti, punzecchiature e sogni a occhi aperti su appuntamenti, baci e lenti. Leggete ogni carta ad alta voce e rispondete come preferite. Sempre dolci, mai fuori misura.",
     pl: "Ciepłe, zabawne pytania dla dwojga: komplementy, przekomarzanie i słodkie marzenia o randkach, pocałunkach i wolnych tańcach. Czytajcie karty na głos i odpowiadajcie, jak chcecie. Zawsze słodko, nigdy za daleko.",
   },
   hint: {
@@ -55,23 +60,24 @@ export const flirty: DeckMeta = {
     tr: "Yüksek sesle oku, sonra ikiniz de cevap verin.",
     fr: "Lisez-la à voix haute, puis répondez chacun.",
     de: "Lies sie laut vor, dann antwortet ihr beide.",
+    it: "Leggila ad alta voce, poi rispondete uno alla volta.",
     pl: "Przeczytaj na głos, potem oboje odpowiedzcie.",
   },
   packs: [
     {
       id: "fq_sweet",
-      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", pl: "Słodkie" },
-      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", pl: "Komplementy, motylki w brzuchu" },
+      name: { en: "Sweet", es: "Dulce", pt: "Fofo", tr: "Tatlı", fr: "Tendre", de: "Süß", it: "Dolce", pl: "Słodkie" },
+      eg: { en: "Compliments, butterflies", es: "Piropos y mariposas", pt: "Elogios e frio na barriga", tr: "İltifat, kelebekler", fr: "Compliments, petits frissons", de: "Komplimente, Schmetterlinge", it: "Complimenti, farfalle nello stomaco", pl: "Komplementy, motylki w brzuchu" },
     },
     {
       id: "fq_playful",
-      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", pl: "Zabawne" },
-      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", pl: "Przekomarzanie i teksty na podryw" },
+      name: { en: "Playful", es: "Juguetón", pt: "Divertido", tr: "Şakacı", fr: "Espiègle", de: "Verspielt", it: "Giocoso", pl: "Zabawne" },
+      eg: { en: "Teasing and pick-up lines", es: "Pullas y piropos", pt: "Provocações e cantadas", tr: "Takılma, tavlama replikleri", fr: "Taquineries, phrases de drague", de: "Necken, Anmachsprüche", it: "Punzecchiature e battute per rimorchiare", pl: "Przekomarzanie i teksty na podryw" },
     },
     {
       id: "fq_close",
-      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", pl: "Blisko" },
-      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", pl: "Randki, pocałunki, wolne tańce" },
+      name: { en: "Close", es: "Cercano", pt: "Pertinho", tr: "Yakın", fr: "Tout près", de: "Nah", it: "Vicini", pl: "Blisko" },
+      eg: { en: "Dates, kisses, slow dances", es: "Citas, besos, bailes", pt: "Encontros, beijos, danças", tr: "Randevu, öpücük, dans", fr: "Rendez-vous, baisers, slows", de: "Dates, Küsse, Tanzen", it: "Appuntamenti, baci, lenti", pl: "Randki, pocałunki, wolne tańce" },
     },
   ],
   rounds: [10, 20],

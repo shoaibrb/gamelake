@@ -10,6 +10,7 @@ export const mostlikely: DeckMeta = {
     "tr": "Hangimiz Daha Olası?",
     "fr": "Qui est le plus susceptible de",
     "de": "Wer würde eher?",
+    it: "Chi di noi è più probabile?",
     pl: "Kto z nas bardziej?"
   },
   "slug": {
@@ -19,6 +20,7 @@ export const mostlikely: DeckMeta = {
     "tr": "hangimiz-daha-olasi-sorular",
     "fr": "qui-est-le-plus-susceptible-de-questions-couple",
     "de": "wer-wuerde-eher-fragen-fuer-paare",
+    it: "chi-di-noi-e-piu-probabile",
     pl: "kto-z-nas-bardziej"
   },
   "blurb": {
@@ -28,6 +30,7 @@ export const mostlikely: DeckMeta = {
     "tr": "Üçe kadar sayın ve gösterin: sen mi, partnerin mi? Çiftler için 100 eğlenceli «hangimiz daha olası» sorusu.",
     "fr": "Comptez jusqu'à trois et pointez : toi ou l'autre ? 100 questions drôles « qui est le plus susceptible de » pour couples.",
     "de": "Zählt bis drei und zeigt: du oder ich? 100 lustige „Wer würde eher“-Fragen für Paare.",
+    it: "Conta fino a tre e indica: tu o il tuo partner? 100 domande divertenti «chi è più probabile» per coppie.",
     pl: "Odliczcie do trzech i wskażcie palcem: ty czy druga połówka? 100 zabawnych pytań „kto z nas bardziej” dla par."
   },
   "quickstart": {
@@ -61,6 +64,11 @@ export const mostlikely: DeckMeta = {
       "Zeigt gleichzeitig auf euch selbst oder aufeinander.",
       "Einig oder nicht: Erzählt die Geschichte dazu und lacht."
     ],
+    it: [
+      "Leggete la carta, poi contate fino a tre insieme.",
+      "Indicate entrambi chi pensate sia: tu o il tuo partner.",
+      "Che siate d’accordo o no, raccontate la storia che c’è dietro e fatevi due risate."
+    ],
     pl: [
       "Przeczytajcie kartę i razem odliczcie do trzech.",
       "Oboje wskażcie, kogo typujecie: siebie czy drugą osobę.",
@@ -74,6 +82,7 @@ export const mostlikely: DeckMeta = {
     "tr": "Her kart, kimin bir şeyi yapma ihtimalinin daha yüksek olduğunu sorar. Yüksek sesle okuyun, üçe kadar sayın ve ikiniz de kimin olduğunu düşündüğünüzü gösterin: kendinizi ya da partnerinizi. Aynı fikirde olsanız da olmasanız da anlatacak bir hikâye çıkar.",
     "fr": "Chaque carte demande qui est le plus susceptible de faire quelque chose. Lisez-la à voix haute, comptez jusqu'à trois, puis pointez tous les deux la personne qui vous semble la bonne : vous-même ou l'autre. D'accord ou non, il y a toujours une histoire à raconter.",
     "de": "Jede Karte fragt, wer von euch eher etwas tun würde. Lest sie laut vor, zählt bis drei und zeigt gleichzeitig auf die Person, die ihr meint: auf euch selbst oder aufeinander. Ob ihr euch einig seid oder nicht, es gibt immer eine Geschichte dazu.",
+    it: "Ogni carta chiede chi è più probabile che faccia qualcosa. Leggila ad alta voce, contate fino a tre, poi indicate entrambi chi pensate sia: te stesso o il tuo partner. Che siate d’accordo o no, c’è sempre una storia da raccontare.",
     pl: "Każda karta pyta, kto z was bardziej skłonny jest coś zrobić. Przeczytajcie ją na głos, odliczcie do trzech i oboje wskażcie, kogo typujecie: siebie czy drugą osobę. Zgadzacie się czy nie, zawsze jest jakaś historia do opowiedzenia."
   },
   "hint": {
@@ -83,6 +92,7 @@ export const mostlikely: DeckMeta = {
     "tr": "Yüksek sesle okuyun, üçe kadar sayın ve gösterin: kendiniz mi, partneriniz mi?",
     "fr": "Lisez-la à voix haute, comptez jusqu'à trois et pointez : vous ou l'autre.",
     "de": "Lies sie laut vor, zählt bis drei und zeigt auf euch selbst oder aufeinander.",
+    it: "Leggila ad alta voce, contate fino a tre e indicate insieme: tu o il tuo partner.",
     pl: "Przeczytajcie na głos, odliczcie do trzech i wskażcie: ty czy druga osoba."
   },
   "packs": [
@@ -95,6 +105,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Günlük hayat",
         "fr": "Au quotidien",
         "de": "Alltag",
+        it: "Vita di tutti i giorni",
         pl: "Codzienność"
       },
       "eg": {
@@ -104,6 +115,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Anahtar, geç kalma, yemek",
         "fr": "Clés, retards, cuisine",
         "de": "Schlüssel, Verspätung, Kochen",
+        it: "Chiavi, ritardi, cucina",
         pl: "Klucze, spóźnienia, gotowanie"
       }
     },
@@ -116,6 +128,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Sadece eğlence",
         "fr": "Pour rire",
         "de": "Nur zum Spaß",
+        it: "Solo per ridere",
         pl: "Dla zabawy"
       },
       "eg": {
@@ -125,6 +138,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Dans, karaoke, şakalar",
         "fr": "Danse, karaoké, blagues",
         "de": "Tanzen, Karaoke, Streiche",
+        it: "Balli, karaoke, scherzi",
         pl: "Taniec, karaoke, psikusy"
       }
     },
@@ -137,6 +151,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Aşk ve romantizm",
         "fr": "Amour et tendresse",
         "de": "Liebe und Romantik",
+        it: "Amore e romanticismo",
         pl: "Miłość i romantyzm"
       },
       "eg": {
@@ -146,6 +161,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Tatlı jestler, sürprizler",
         "fr": "Gestes doux, surprises",
         "de": "Gesten, Überraschungen",
+        it: "Gesti dolci, sorprese",
         pl: "Czułe gesty, niespodzianki"
       }
     },
@@ -158,6 +174,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Büyük hayatlar",
         "fr": "Grande vie",
         "de": "Große Pläne",
+        it: "Grandi scelte di vita",
         pl: "Wielkie plany"
       },
       "eg": {
@@ -167,6 +184,7 @@ export const mostlikely: DeckMeta = {
         "tr": "Macera, para, hayaller",
         "fr": "Aventure, argent, rêves",
         "de": "Abenteuer, Geld, Träume",
+        it: "Avventura, soldi, sogni",
         pl: "Przygoda, pieniądze, marzenia"
       }
     }

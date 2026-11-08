@@ -32,7 +32,7 @@ from collections import defaultdict, deque
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "src", "games", "wordladder", "words")
 WG = os.path.join(ROOT, "src", "games", "wordguess", "words")
-LOCALES = ["en", "es", "pt", "tr", "fr", "de", "pl"]
+LOCALES = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"]
 LENGTHS = [3, 4, 5]
 
 ALPHABET = {
@@ -43,6 +43,7 @@ ALPHABET = {
     "de": "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ",
     "tr": "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
     "pl": "AĄBCĆDEĘFGHIJKLŁMNŃOÓPQRSŚTUVWXYZŹŻ",
+    "it": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
 }
 VOWELS = {
     "en": "AEIOUY",
@@ -52,6 +53,7 @@ VOWELS = {
     "de": "AEIOUÄÖÜY",
     "tr": "AEIİOÖUÜ",
     "pl": "AĄEĘIOÓUY",
+    "it": "AEIOU",
 }
 
 # Steps (par) per length: Easy 3 letters 3–4 steps, Medium 4 letters 4–5, Hard 5 letters 5–7.
@@ -316,6 +318,7 @@ EXTRA_BAD = {
     "de": ["arsch", "fick", "ficke", "fickt", "titte", "furz", "kacke", "piss", "pisse", "nazi", "nazis", "sex",
            "porno", "hure", "huren", "möse", "fotze", "neger", "schwul", "kack", "scheiß", "pimmel"],
     "pl": ["kurwa", "chuj", "pizda", "jebac", "jebać", "dupa", "dupy", "cipa", "cipka", "kutas", "pierd", "sraka", "srac", "srać", "szczac", "szczać", "gówno", "gowno", "szmata", "szmaty", "pedal", "pedał", "cwel", "dziwka", "dziwki", "zabic", "zabić", "zabij", "trup", "trupy", "smierc", "śmierć", "wojna", "bomba", "bomby", "narkotyk", "heroina", "koka", "seks", "sexy", "nazi", "gej", "pijak", "wódka", "wodka", "piwo", "wino", "krew", "nienawiść", "cyc", "cycki", "dupek", "fiut", "pieprz", "kupa", "sikac", "sikać", "rzygac", "rzygać", "pupa", "tyłek", "tylek", "idiota", "głupi", "glupi", "gruby", "brzydki"],
+    "it": ["cazzo", "cazzi", "culo", "culi", "merda", "puttana", "troia", "troie", "figa", "fica", "fighe", "minchia", "stronzo", "stronza", "coglione", "porco", "vaffa", "sborra", "sega", "pompino", "nazi", "negro", "frocio", "ricchione", "checca", "bastardo", "bastarda", "puttano", "zoccola", "mignotta", "inculare", "scopare", "cesso", "cacca", "porno", "porco", "porci", "troie", "zoccole", "sesso", "pisello", "fregna", "fregare", "mignotte", "puttane"],
 }
 # Crude or grim words: accepted when typed (if the dictionary has them), but never part of a planned route,
 # never a start or target, and never what Hops suggests.
@@ -352,6 +355,7 @@ CRUDE = {
            "krieg", "hass", "doof", "blöd", "dumm", "fett", "schwein", "ratte", "po", "popo", "busen", "tittchen",
            "kuss", "küss", "mord", "morde", "blut", "pisse", "hintern", "rotz"],
     "pl": ["kupa", "siki", "pierdy", "rzyg", "nagi", "naga", "nagie", "pijany", "zabity", "martwy", "martwa", "broń", "bron", "krwawy", "zwłoki", "zwloki", "cycek", "łono", "lono", "fajka", "sraczka"],
+    "it": ["sesso", "sexy", "nudo", "nuda", "nudi", "nude", "gay", "morto", "morta", "morti", "morte", "morire", "uccidi", "uccide", "ucciso", "arma", "armi", "bomba", "bombe", "guerra", "sangue", "droga", "droghe", "vino", "birra", "rum", "gin", "ubriaco", "ubriaca", "odio", "stupido", "stupida", "idiota", "grasso", "grassa", "brutto", "brutta", "porco", "dio", "papa", "suora", "cacca", "pipi", "pisci", "rutto", "peto", "scoreggia", "vomito", "seno", "seni", "tette", "tetta", "bacio", "baci", "baciare", "culo", "natica", "natiche", "pene", "vagina", "orgia", "stupro", "tomba", "cadavere", "impicca"],
 }
 # Names the dictionaries list as ordinary words.
 NAMES = {
@@ -362,6 +366,7 @@ NAMES = {
     "fr": ["york", "paul", "jean", "anne", "marc", "luc", "eric", "rose", "max"],
     "de": ["york", "paul", "hans", "anna", "otto", "uwe", "jan", "eva", "max", "tom"],
     "pl": ["adam", "ewa", "jan", "ola", "ala", "kuba", "piotr", "marek", "anna", "tomek", "basia", "kasia", "zosia", "jaś", "stas", "olek", "jola", "ela", "ada"],
+    "it": ["luca", "marco", "paolo", "mario", "anna", "luigi", "carlo", "pietro", "giulia", "sara", "elena", "andrea", "franco", "piero", "gino", "rosa", "maria", "dino", "enzo", "nino", "toni", "lara", "elsa", "ugo", "ada", "eva", "ivo", "ida", "lia", "mimmo"],
 }
 NOT_ANSWER = {
     "en": ["ahem", "jeez", "gosh", "dang", "darn", "heck", "oops", "ouch", "hush", "thee", "sire", "mama", "scum", "yen", "doc", "cam", "sub", "rig", "thy", "cos", "aye", "gee", "yup", "woo", "boo", "con", "pro", "per", "nor", "bye", "yea", "aha", "via",
@@ -418,6 +423,7 @@ NOT_ANSWER = {
            "alle", "alles", "nichts", "etwas", "doof", "blöd", "dumm", "fett", "hässlich", "schwein", "ratte", "kot",
            "pipi", "pups", "mist"],
     "pl": ["the", "ale", "bez", "dla", "nad", "pod", "przy", "oraz", "albo", "czy", "jak", "gdy", "tam", "tu", "tak", "nie", "był", "była", "było", "były", "jest", "są", "być", "jego", "jej", "ich", "nas", "was", "mnie", "nam", "wam", "tobie", "cię", "ciebie", "mój", "twój", "swój", "moja", "twoja", "nasz", "wasz", "ten", "ta", "to", "te", "ci", "tych", "tego", "temu", "tej", "tym", "taki", "taka", "takie", "który", "która", "które", "kto", "kogo", "komu", "czyj", "co", "czego", "czemu", "kiedy", "gdzie", "skąd", "dokąd", "ach", "och", "ech", "eee", "hej", "cześć", "czesc", "dzięki", "dzieki", "halo", "aha", "ojej", "ups", "mama", "tata", "mamo", "tato", "pan", "pani", "boga", "bóg", "bog", "jezus", "ksiądz", "papież", "papiez"],
+    "it": ["ciao", "ehi", "boh", "beh", "mah", "uffa", "oddio", "dio", "gesu", "papa", "suora", "nazi", "morto", "morta", "morte", "uccidi", "ucciso", "arma", "armi", "bomba", "guerra", "sangue", "droga", "vino", "birra", "gin", "rum", "odio", "bacio", "baci", "gay", "mamma", "papa", "zio", "zia", "mio", "mia", "miei", "tuo", "tua", "tuoi", "suo", "sua", "suoi", "nostro", "vostro", "loro", "questo", "questa", "quello", "quella", "questi", "quelli", "dove", "come", "quando", "perche", "chi", "cosa", "cose", "molto", "tutto", "tutti", "tutta", "tutte", "niente", "nulla", "anche", "ancora", "dopo", "prima", "senza", "sopra", "sotto", "verso", "dentro", "fuori", "stupido", "stupida", "idiota", "grasso", "brutto", "brutta", "porco", "topo", "cacca", "pipi"],
 }
 
 

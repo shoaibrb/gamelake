@@ -146,6 +146,30 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie lange dauert es?", "Plant für alle 36 Karten 45 Minuten bis eine Stunde ein. Ihr könnt auch ein Set pro Abend spielen, also verteilt auf drei Abende."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online alle 36 domande per innamorarsi con il tuo partner, con una persona che ti piace o con un amico. Le domande nascono da uno studio sull’intimità del 1997 dello psicologo Arthur Aron e dei suoi colleghi, e sono diventate virali dopo un articolo del New York Times del 2015. Puoi giocare su un solo telefono oppure online con un link: non c’è niente da scaricare e non serve un account. Le formulazioni sono nostre, nello stesso ordine crescente. 36 carte in 3 set da 12: leggere e curiose, più vicine, poi profonde.",
+    howTo: [
+      "Scegli come giocare: un solo telefono da passarvi, oppure Online (scegli Sfida un amico e manda il link). Poi premi Start.",
+      "A turno, leggete la carta ad alta voce. Rispondete tutti e due, con tutti i dettagli che vi vengono o anche poche parole.",
+      "Seguite l’ordine. Le carte non sono mescolate di proposito: il Set I è leggero, il Set II vi avvicina, il Set III va in profondità.",
+      "Alcune carte includono un piccolo compito per tutti e due, come dirvi cosa vi piace l’uno dell’altra. Fatelo prima di andare avanti.",
+      "Extra facoltativo alla fine: sedetevi uno di fronte all’altra e guardatevi negli occhi per quattro minuti, in silenzio. Se scappa da ridere, ridete.",
+    ],
+    tips: [
+      "Ascolta più di quanto prepari la tua risposta. Le carte funzionano perché vi date piena attenzione.",
+      "Salta tutto ciò che ti sembra troppo. Puoi passare una carta o rispondere in modo più breve, e nessuno tiene il punteggio.",
+      "Se una storia ha bisogno di spazio, appoggiate il telefono per un minuto tra una carta e l’altra. I momenti più belli spesso arrivano dopo la risposta.",
+      "Va bene per coppie nuove, coppie di lunga data, primi appuntamenti e amici stretti. Il Set III è meglio tenerlo per quando siete tutti e due rilassati.",
+    ],
+    faq: [
+      ["Da dove arrivano le 36 domande?", "Arrivano da uno studio del 1997 di Arthur Aron e colleghi su come cresce l’intimità tra le persone. Persone che non si conoscevano venivano messe in coppia e, a turno, rispondevano per circa 45 minuti a domande sempre più personali. L’elenco è diventato famoso dopo un articolo del New York Times del 2015. Le carte di questo gioco sono scritte con parole nostre."],
+      ["Le 36 domande ci faranno innamorare?", "Nessuna garanzia. Nello studio le coppie si sentivano più vicine dopo i 45 minuti rispetto a quelle che avevano fatto chiacchiere leggere, ma sentirsi vicini non è lo stesso che amarsi. Pensale come un modo amichevole per parlare di cose di cui magari di solito non si parla."],
+      ["Dobbiamo fare per forza i quattro minuti di sguardi?", "No, è un extra giocoso. Per molti è intenso, quindi provatelo solo se lo volete tutti e due. Due minuti, o un abbraccio al posto dello sguardo, vanno benissimo lo stesso."],
+      ["Possiamo giocare alle 36 domande online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno usa il proprio telefono e vede la stessa carta nello stesso momento. Oppure usate un solo telefono e leggete a turno."],
+      ["Quanto dura?", "Calcola circa 45 minuti o un’ora per tutte le 36 carte. Puoi anche giocare un set alla volta, per esempio un set a sera per tre sere."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj online za darmo w 36 pytań do zakochania z partnerem, osobą z randki albo przyjacielem. Pytania pochodzą z badania nad bliskością z 1997 roku, które przeprowadził psycholog Arthur Aron ze współpracownikami, a głośno zrobiło się o nich po eseju w New York Timesie z 2015 roku. Graj na jednym telefonie albo razem online przez link. Nic nie musisz pobierać ani zakładać konta. Pytania sformułowaliśmy po swojemu, ale w tej samej, coraz głębszej kolejności. 36 kart w 3 zestawach po 12: lekkie i ciekawe, bliższe, a na końcu głębokie.",

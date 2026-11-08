@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Dilemmas in vier Paketen: Albern und lustig, Liebe und Dates, Leben zu zweit und Mutig und wild. Eine Runde nutzt 10 oder 16 davon."],
     ],
   },
+  it: {
+    intro:
+      "Gioca a Preferiresti? per coppie gratis online: scegli l’opzione che preferisci, poi indovina quale ha scelto il tuo partner. È un modo leggero e divertente per scoprire come ragionate. Gioca sullo stesso telefono, oppure online insieme con un link. È gratis, senza download né account, e funziona su telefono e computer. 80 dilemmi in quattro pacchetti: Buffo e divertente, Amore e appuntamenti, Vita insieme e Audace e senza freni.",
+    howTo: [
+      "Scegli un pacchetto (o Mix) e quanti round giocare, poi premi Inizia. Sullo stesso telefono vi alternate; online ognuno usa il proprio telefono.",
+      "A ogni round leggi la domanda e tocca l’opzione che preferisci. La tua scelta resta segreta fino alla rivelazione.",
+      "Poi indovina quale opzione ha scelto il tuo partner. Ogni risposta giusta ti fa guadagnare un punto.",
+      "La rivelazione mostra le scelte di entrambi. Se coincidono è un bel momento; se sono diverse è una storia che non conoscevi ancora.",
+      "Alla fine vedi quanto siete in sintonia. Ricomincia con una nuova serie quando vuoi.",
+    ],
+    tips: [
+      "Non ci sono risposte sbagliate. Una scelta diversa non è un errore, è qualcosa di nuovo che scopri dell’altro.",
+      "Chiedi il perché. La parte più divertente e più dolce è la chiacchierata dopo ogni rivelazione.",
+      "Comincia con Buffo e divertente per scaldarvi, poi passa ad Amore e appuntamenti per una serata accogliente.",
+      "Siete a distanza? Crea un tavolo online e manda il link al tuo partner.",
+    ],
+    faq: [
+      ["Come si gioca a Preferiresti? in coppia?", "A ogni round compaiono due opzioni. Scegliete entrambi in segreto quella che preferite, poi cercate di indovinare la scelta dell’altro. Dopo la rivelazione vedete le coincidenze, le sorprese e chi ha indovinato."],
+      ["Possiamo giocare a Preferiresti? online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e le risposte vengono rivelate nello stesso momento."],
+      ["È gratis?", "Sì. È gratis, senza download né account, e funziona nel browser su telefono o computer."],
+      ["Quante domande ci sono?", "Ci sono 80 dilemmi in quattro pacchetti: Buffo e divertente, Amore e appuntamenti, Vita insieme e Audace e senza freni. Una partita ne usa 10 o 16."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Wolałbyś? Dla par online za darmo: wybierz opcję, która bardziej ci pasuje, a potem zgadnij, co wybrała druga osoba. To lekki i zabawny sposób, żeby lepiej poznać swój sposób myślenia. Graj na jednym telefonie albo razem online przez link. Gra jest darmowa, bez pobierania i bez konta, działa na telefonie i komputerze. 80 dylematów w czterech paczkach: Śmieszne i zabawne, Miłość i randki, Wspólne życie oraz Odważne i szalone.",

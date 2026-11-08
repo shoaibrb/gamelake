@@ -56,6 +56,14 @@ const TEXT: Record<Locale, { title: string; body: string; accept: string; declin
     more: "Datenschutzerklärung",
     settings: "Cookie-Einstellungen",
   },
+  it: {
+    title: "Cookie",
+    body: "Usiamo cookie di analisi per capire quali giochi vanno per la maggiore. Scegli tu, in ogni caso.",
+    accept: "Accetta",
+    decline: "Rifiuta",
+    more: "Informativa sulla privacy",
+    settings: "Impostazioni cookie",
+  },
   pl: {
     title: "Ciasteczka",
     body: "Używamy ciasteczek analitycznych, żeby wiedzieć, które gry lubicie najbardziej. Wybór należy do ciebie.",

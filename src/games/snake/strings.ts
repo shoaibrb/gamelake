@@ -101,6 +101,21 @@ export const snakeTeach: Record<Locale, SnakeTeachStrings> = {
         stuck: "Eng hier! Nimm die Seite mit dem meisten Platz und lass deinen Schwanz eine Lücke öffnen.",
       })[k],
   },
+  it: {
+    hello: "Rallento un po' il gioco e ti mostro una strada sicura verso il cibo. Segui la freccia!",
+    practice: "Insegnami era attivo, quindi questo punteggio è solo di allenamento e non va in classifica.",
+    on: (k) =>
+      ({
+        food: "La strada verso il cibo è libera. Segui i puntini.",
+        tail: "Segui la tua coda. Lo spazio dietro continua ad aprirsi, quindi non rischi di restare bloccato.",
+        corner: "Non andarci dritto: da lì finisci in una tasca più piccola di te. Fai il giro.",
+        longWay: "Il cibo è dietro al tuo corpo. Fai il giro largo invece di strisciare contro te stesso.",
+        wrap: "Qui non ci sono muri: esci dal bordo e ricompari dall'altra parte, più vicino al cibo.",
+        wall: "In Difficile i muri sono solidi. Gira adesso, prima che la testa arrivi al bordo.",
+        edges: "Ormai sei lungo. Costeggia i bordi e lascia libero il centro per girare.",
+        stuck: "Posto stretto! Prendi la strada con più spazio e lascia che la coda apra un varco.",
+      })[k],
+  },
   pl: {
     hello: "Trochę zwolnię grę i pokażę ci bezpieczną drogę do jedzenia. Idź za strzałką!",
     practice: "Tryb „Naucz mnie” był włączony, więc ten wynik to trening i nie trafi do rankingu.",

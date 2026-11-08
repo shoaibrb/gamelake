@@ -302,6 +302,50 @@ export const rvStrings: Record<Locale, ReversiStrings> = {
         `Ein ruhiger Zug: Jetzt weniger umdrehen heißt, ${f} hat später weniger Züge.`,
     },
   },
+  it: {
+    help: "Tocca un puntino per posare una pedina. Intrappola le pedine bianche di Hops tra le tue nere per girarle.",
+    black: "Nero",
+    white: "Bianco",
+    you: "Tu",
+    p1: "Giocatore 1",
+    p2: "Giocatore 2",
+    foe2p: "il tuo avversario",
+    youPass: "Non hai mosse, quindi passi. Tocca di nuovo a me!",
+    hopPass: "Non ho dove andare… passo. Tocca di nuovo a te!",
+    playerPass: (n) => `Il giocatore ${n} non ha mosse e passa.`,
+    noMoves: "Nessuno può muovere. Contiamo!",
+    onlineYouPass: (n) => `Non hai mosse, quindi passi. Rigioca ${n}.`,
+    onlineTheyPass: (n) => `${n} non ha mosse e passa. Tocca di nuovo a te!`,
+    quips: {
+      cornerMine: [
+        "Un angolo per me! Nessuno può girarlo.",
+        "Quell’angolo è mio per sempre!",
+      ],
+      cornerYours: ["Oh no, ti sei preso un angolo!", "Ehi, era il mio angolo!"],
+      bigFlip: ["Wow, quante pedine girate!", "Povere le mie pedine!"],
+    },
+    teach: {
+      corner: "Prendi l’angolo: le pedine negli angoli non si possono più girare.",
+      blockCorner: (f) =>
+        `Gioca qui: così togli l’angolo che ${f} potrebbe prendere subito dopo.`,
+      avoidX: (f) =>
+        `Evita la casella accanto a un angolo vuoto (anello arancione): regalerebbe l’angolo a ${f}. L’anello verde è più sicuro.`,
+      fewChoices: (f, n) =>
+        `Questa mossa gira meno pedine ma lascia a ${f} ${n === 1 ? "una sola risposta" : `solo ${n} risposte`}. Meno scelte per ${f} è un bene.`,
+      foePass: (f) =>
+        `Gioca qui e ${f} non ha nessuna mossa, quindi muovi ancora tu.`,
+      edge: (f) =>
+        `Una casella sicura sul bordo: le pedine lungo il bordo sono difficili da girare per ${f}.`,
+      endgame: (m) =>
+        m > 0
+          ? `Restano poche caselle, quindi ho contato fino alla fine: questa mossa vince di ${m}.`
+          : m === 0
+            ? "Restano poche caselle: questa mossa ti porta al pareggio."
+            : "Restano poche caselle: questa mossa tiene il punteggio più vicino possibile.",
+      quiet: (f) =>
+        `Una mossa tranquilla: girare meno pedine adesso lascia a ${f} meno mosse dopo.`,
+    },
+  },
   pl: {
     help: "Dotknij kropki, żeby położyć pionek. Zamknij białe pionki Hopsa między swoimi czarnymi, żeby je odwrócić.",
     black: "Czarne",

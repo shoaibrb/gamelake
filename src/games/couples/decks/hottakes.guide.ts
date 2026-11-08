@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Hot Takes gibt es?", "80 in vier Paketen: Essen und Trinken, Liebe und Dating, Zuhause und Gewohnheiten sowie Spaß und Kultur. Eine Runde nutzt 10 oder 16."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Opinioni scomode per coppie: leggi un’opinione simpatica e un po’ piccante, scegli se sei d’accordo o no, poi indovina cosa ha risposto il tuo partner. È un modo leggero per scoprire da che parte stai su pizza, romanticismo e faccende della domenica. Gioca su un solo telefono o insieme online con un link, senza scaricare nulla e senza account, da telefono o da computer. 80 opinioni scomode in quattro pacchetti: Cibo e bevande, Amore e appuntamenti, Casa e abitudini, Svago e cultura.",
+    howTo: [
+      "Scegli un pacchetto (o Mix) e il numero di round, poi premi Inizia. Su un solo telefono vi alternate passandovelo; online ognuno usa il proprio telefono.",
+      "A ogni round compare un’opinione scomode. Tocca D’accordo o Non d’accordo. La tua risposta resta segreta fino alla rivelazione.",
+      "Poi indovina cosa ha risposto il tuo partner. Ogni risposta giusta vale un punto.",
+      "La rivelazione mostra entrambe le risposte. Risposte uguali sono un bel momento; risposte diverse sono una scusa per un dibattito tra amici.",
+      "Alla fine vedi quanto vi leggete a vicenda. Rigioca per avere nuove opinioni.",
+    ],
+    tips: [
+      "Difendi la tua opinione come un avvocato, poi per un minuto cambia fronte. È più divertente di quanto sembri.",
+      "Chiedi perché. Il bello è la storia che sta dietro all’opinione.",
+      "Non hai voglia di cibo? Prova Amore e appuntamenti per qualcosa di dolce o Svago e cultura per scaldare la serata film.",
+      "Siete a distanza? Crea un tavolo online e manda il link: rispondete entrambi nello stesso momento.",
+    ],
+    faq: [
+      ["Come si gioca a Opinioni scomode con il partner?", "A ogni round compare un’opinione. Scegliete entrambi in segreto D’accordo o Non d’accordo, poi ognuno indovina cosa ha scelto l’altro. Dopo la rivelazione vedete le coincidenze, le sorprese e chi ha indovinato."],
+      ["Possiamo giocare a Opinioni scomode online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e le due risposte vengono rivelate insieme."],
+      ["Le domande sono serie o politiche?", "No. Sono leggere e divertenti: cibo, abitudini, appuntamenti e cultura pop. Stiamo alla larga da politica, religione e tutto ciò che è troppo personale."],
+      ["Quante opinioni scomode ci sono?", "Sono 80 in quattro pacchetti: Cibo e bevande, Amore e appuntamenti, Casa e abitudini, e Svago e cultura. Una partita ne usa 10 o 16."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj online za darmo w Gorące opinie dla par: przeczytaj żartobliwą, lekko pikantną opinię, zgódź się z nią albo nie, a potem zgadnij, co wybrał twój partner. To lekki sposób, żeby sprawdzić, co myślicie o pizzy z ananasem, romantyzmie i niedzielnych obowiązkach. Zagrajcie na jednym telefonie albo razem online przez link, bez pobierania i konta, na telefonie lub komputerze. 80 gorących opinii w czterech pakietach: Jedzenie i picie, Miłość i randki, Dom i nawyki, Rozrywka i kultura.",

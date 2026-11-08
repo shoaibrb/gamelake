@@ -22,6 +22,7 @@ export const alphabet: Record<Locale, string> = {
   pt: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   de: "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ",
+  it: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   pl: "AĄBCĆDEĘFGHIJKLŁMNŃOÓPRSŚTUWYZŹŻ",
   tr: "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ",
 };
@@ -33,6 +34,7 @@ export const keyboards: Record<Locale, string[]> = {
   pt: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   fr: ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
   de: ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"],
+  it: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   pl: ["WERTYUIOPÓĘ", "ASDFGHJKLŁĄ", "ZCBNMŃŚĆŹŻ"],
   // Turkish Q layout without Q, W and X, which Turkish words never use
   tr: ["ERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZCVBNMÖÇ"],

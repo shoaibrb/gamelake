@@ -426,6 +426,67 @@ export const airHockeyStrings: Record<Locale, AirHockeyStrings> = {
         "Spiel mit Hilfe: Das ist Training und zählt nicht für deine Bilanz.",
     },
   },
+  it: {
+    help: "Muovi il mouse per spostare la tua ninfea. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
+    helpTouch:
+      "Trascina la tua ninfea sulla tua metà del tavolo. Colpisci la perla verso la porta di Hops. Vince chi arriva per primo a 7.",
+    help2p:
+      "Giocatore 1: mouse o W A S D. Giocatore 2: frecce. Vince chi arriva per primo a 7.",
+    help2pTouch:
+      "Ognuno trascina una ninfea sulla propria metà. Vince chi arriva per primo a 7.",
+    start: "Clicca per iniziare",
+    startTouch: "Tocca per iniziare",
+    start2p: "Tocca per sfidarvi",
+    paused: "In pausa: tocca per giocare",
+    pause: "Pausa",
+    resume: "Riprendi",
+    goal: "Gol!",
+    you: "Tu",
+    hop: "Hops",
+    p1: "G1",
+    p2: "G2",
+    firstTo: (n) => `Primo a ${n}`,
+    score: "Punteggio",
+    bestShot: "Tiro più forte",
+    keys: "Mouse · W A S D · P",
+    keys2p: "G1: mouse / W A S D · G2: frecce",
+    quips: {
+      start: [
+        "Pronto? Il disco è dalla tua parte!",
+        "Facciamo una partita a air hockey!",
+        "Guarda come vola la mia ninfea!",
+      ],
+      youScore: [
+        "Splash! Bel tiro!",
+        "Ehi, questo era veloce!",
+        "Mi hai battuto!",
+      ],
+      hopScores: ["Gol per Hops!", "Eheh, dritto oltre di te!", "Fatto!"],
+      bigShot: ["Wow, che schiacciata!", "Quella perla vola!"],
+      save: ["Parato!", "Non stavolta!"],
+      matchPoint: "Match point per te!",
+      hopMatchPoint: "Match point per me!",
+      p1Scores: ["Segna il Giocatore 1!", "Punto al Giocatore 1!"],
+      p2Scores: ["Segna il Giocatore 2!", "Punto al Giocatore 2!"],
+    },
+    teach: {
+      hello:
+        "Ti mostro dove stare e dove tirare. Mentre insegno, la perla va un po’ più piano.",
+      defend:
+        "Mettiti sulla linea tra la perla e la tua porta: così un tiro dritto colpisce la tua ninfea.",
+      block:
+        "Sta arrivando verso di te! Scorri fino al punto illuminato davanti alla tua porta per pararla.",
+      straight:
+        "C’è un varco oltre la mia ninfea: colpisci la perla dritta attraverso la linea tratteggiata.",
+      bank: "Sto bloccando il centro, quindi usa la sponda: fai rimbalzare la perla sul bordo lungo la linea tratteggiata.",
+      around:
+        "La perla è dietro di te: aggirala, così non la spingi nella tua stessa porta.",
+      reach:
+        "Colpisci la perla con un movimento ampio, non solo sfiorarla: la velocità della tua ninfea diventa la sua.",
+      practice:
+        "Partita guidata: è un allenamento, quindi non conta per il tuo record.",
+    },
+  },
   pl: {
     help: "Rusz myszką, by przesuwać nenufar. Wbij perłę do bramki Hopsa. Pierwszy do 7 wygrywa.",
     helpTouch:

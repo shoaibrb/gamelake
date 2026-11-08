@@ -113,6 +113,17 @@ const ordinalBoxes: Record<Locale, string[]> = {
     "das Feld unten",
     "das Feld unten rechts",
   ],
+  it: [
+    "il riquadro in alto a sinistra",
+    "il riquadro in alto",
+    "il riquadro in alto a destra",
+    "il riquadro a sinistra",
+    "il riquadro al centro",
+    "il riquadro a destra",
+    "il riquadro in basso a sinistra",
+    "il riquadro in basso",
+    "il riquadro in basso a destra",
+  ],
   pl: [
     "lewy górny kwadrat",
     "górny środkowy kwadrat",
@@ -452,6 +463,62 @@ export const bpStrings: Record<Locale, BpStrings> = {
       over: "Der Teich ist voll!",
       undone: "Okay, noch ein Versuch!",
       noFit: "Das Teil passt da nicht hin.",
+    },
+  },
+  it: {
+    help: "Trascina un pezzo sulla griglia. Completa una riga, una colonna o un riquadro 3×3 per eliminarli. La partita finisce quando nessun pezzo entra più.",
+    best: "Record",
+    target: "Obiettivo",
+    undo: "Annulla",
+    undoLeft: "Annulla rimasti",
+    piece: (n, cells) => `Pezzo ${n}, ${cells} blocchi`,
+    board: "Griglia di Blocchi",
+    line: (l) =>
+      l.kind === "row"
+        ? `riga ${l.i + 1}`
+        : l.kind === "col"
+          ? `colonna ${l.i + 1}`
+          : ordinalBoxes.it[l.i],
+    and: "e",
+    combo: (n) => `Combo ×${n}`,
+    streak: (n) => `Serie ×${n}`,
+    overTitle: "Non c’è più spazio",
+    overBody: "Nessun pezzo entra. Vuoi riprovare?",
+    wonTitle: "Obiettivo superato!",
+    wonBody: (t) =>
+      `Hai superato i ${t.toLocaleString("it")} punti prima che lo stagno si riempisse.`,
+    stuckTitle: "Sei bloccato!",
+    stuckBody:
+      "Nessun pezzo entra. Hai ancora un annulla: riprendi l’ultima mossa e prova un altro punto.",
+    finish: "Termina partita",
+    lines: "Linee",
+    teach: {
+      clear: (lines, many) =>
+        `Così completi ${lines} ed elimini ${many ? "tutto in un colpo, con un bonus combo" : "la linea"}.`,
+      almost: (line, gaps) =>
+        `Per ora non elimini nulla, ma così a ${line} manca ${gaps === 1 ? "solo 1 casella" : `solo ${gaps} caselle`} per essere completata.`,
+      snug: "Per ora non elimini nulla, quindi incastralo bene contro il bordo e gli altri blocchi, senza lasciare buchi isolati.",
+      bigFirst: "Gioca ora il pezzo grande, finché c’è ancora spazio.",
+      middle: "Lascia libero il centro per i pezzi grandi.",
+    },
+    hop: {
+      start: "Trascina un pezzo sulle ninfee!",
+      daily: (t) =>
+        `Oggi i pezzi sono gli stessi per tutti. Riesci ad arrivare a ${t.toLocaleString("it")}?`,
+      nice: ["Splash!", "Bella pulita!", "Bene!"],
+      double: ["Doppio splash!", "Due in un colpo, wow!", "Combo!"],
+      big: [
+        "SUPER SPLASH!",
+        "Wow, che pulizia!",
+        "Che combo da guscio spaccato!",
+      ],
+      streak: (n) => `Serie ×${n}! Continua così!`,
+      target: "Obiettivo raggiunto! Vai avanti per il record!",
+      tight: "Attento, lo stagno si sta riempiendo!",
+      stuck: "Ops, non entra niente…",
+      over: "Lo stagno è pieno!",
+      undone: "Ok, un altro tentativo!",
+      noFit: "Quel pezzo lì non entra.",
     },
   },
   pl: {

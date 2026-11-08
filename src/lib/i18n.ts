@@ -1,4 +1,4 @@
-export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl"] as const;
+export const locales = ["en", "es", "pt", "tr", "fr", "de", "pl", "it"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
@@ -13,6 +13,7 @@ export const localeNames: Record<Locale, string> = {
   fr: "Français",
   de: "Deutsch",
   pl: "Polski",
+  it: "Italiano",
 };
 
 /** BCP-47 tags used for <html lang> and hreflang. */
@@ -24,6 +25,7 @@ export const hreflang: Record<Locale, string> = {
   fr: "fr",
   de: "de",
   pl: "pl",
+  it: "it",
 };
 
 export function isLocale(value: string): value is Locale {
@@ -355,7 +357,45 @@ const pl: Dictionary = {
   metaDescription: "Graj za darmo na GameLake: pasjans, sudoku, saper, szachy, krzyżówki i wiele więcej. Na telefonie i komputerze, w przeglądarce albo offline.",
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl };
+const it: Dictionary = {
+  tagline: "Vieni a giocare sul lago.",
+  heroBody: "Giochi gratis di logica, carte, parole e da tavolo. Gioca nel browser o scarica i tuoi preferiti e gioca offline.",
+  searchPlaceholder: "Cerca giochi e guide",
+  searchLabel: "Cerca giochi e guide",
+  search: { games: "Giochi", guides: "Guide", noGames: "Nessun gioco trovato", daily: "Ogni giorno" },
+  nav: { new: "Novità", daily: "Ogni giorno", board: "Da tavolo", myGames: "I miei giochi" },
+  getApp: "Installa l'app",
+  dailyBadge: "SFIDA DEL GIORNO",
+  dailyTitle: "Un nuovo cruciverba ogni giorno. Tuffati.",
+  dailyBody: "Cruciverba e sudoku quotidiani, gratis. Condividi il tuo tempo senza svelare la soluzione.",
+  dailyCta: "Gioca l'enigma di oggi",
+  categories: "Categorie",
+  trending: "I più giocati",
+  firstBatch: "Creati da GameLake",
+  featured: "IN EVIDENZA",
+  seeAll: "Vedi tutti",
+  playNow: "Gioca ora",
+  comingSoon: "In arrivo",
+  original: "ORIGINALE",
+  comingSoonBody: "Questo gioco è in preparazione. Funziona su telefono e computer, senza scaricare nulla.",
+  howToPlay: "Come si gioca",
+  backToGames: "Torna ai giochi",
+  footer: { about: "Chi siamo", developers: "Per sviluppatori", privacy: "Privacy", terms: "Termini", contact: "Contatti", operated: "Gestito da Escenders", cats: { board: "Giochi da tavolo", cards: "Giochi di carte", puzzle: "Giochi di logica", word: "Giochi di parole", arcade: "Giochi arcade", couples: "Giochi per coppie" }, popular: "Popolari" },
+  tabs: { home: "Home", browse: "Sfoglia", daily: "Ogni giorno", myGames: "I miei giochi" },
+  install: {
+    title: "Aggiungi GameLake alla schermata Home.",
+    body: "Si apre come un'app, senza passare dallo store.",
+    button: "Aggiungi",
+    iosTitle: "Installa GameLake",
+    iosSteps: ["In Safari tocca Condividi", "Scegli «Aggiungi alla schermata Home»", "Tocca Aggiungi. GameLake è sulla tua schermata Home"],
+    close: "Fatto",
+    installed: "Installata",
+  },
+  metaTitle: "GameLake: giochi online gratis per ogni dispositivo",
+  metaDescription: "Gioca gratis su GameLake: solitario, sudoku, campo minato, scacchi, cruciverba e molto altro. Su telefono e computer, nel browser o offline.",
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, es, pt, tr, fr, de, pl, it };
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

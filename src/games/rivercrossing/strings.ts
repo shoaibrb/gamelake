@@ -428,4 +428,57 @@ const pl: RcStrings = {
   help: "Wszyscy zaczynają na brzegu startowym. Stuknij zwierzę na brzegu, przy którym stoi łódź, żeby je wsadzić, a potem wybierz „Przepłyń rzekę”. Jeśli na którymś brzegu jest więcej lisów niż kur, kury zostaną zjedzone. Przewieź wszystkich na bezpieczny brzeg w jak najmniejszej liczbie przepraw.",
 };
 
-export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl };
+const it: RcStrings = {
+  levelsMode: "Livelli",
+  levelsBtn: "Livelli",
+  levelN: (n) => `Livello ${n}`,
+  name: { corn: "Volpe, gallina e granoturco", two: "Due e due", three2: "Tre galline, due volpi", three: "Tre e tre", four: "Quattro e quattro", five: "Cinque e cinque", six: "Sei e sei" },
+  note: { corn: "Il contadino rema, un passeggero alla volta", three: "Il classico rompicapo" },
+  sub: (c, f, cap) => `${c} galline, ${f} volpi · la barca porta ${cap}`,
+  moves: "Traversate",
+  par: "Par",
+  bestMoves: "Il tuo record",
+  startBank: "Riva di partenza",
+  safeBank: "Riva sicura",
+  boatHolds: (n) => `La barca porta ${n}`,
+  cross: "Attraversa il fiume",
+  undo: "Annulla",
+  restart: "Ricomincia",
+  nextLevel: "Livello successivo",
+  again: "Punta alle 3 stelle",
+  levelList: "Tutti i livelli",
+  ruleFox: "Non lasciare mai su una riva più volpi che galline, o le galline sono perse.",
+  ruleCorn: "Il contadino rema. Non lasciare mai la volpe con la gallina, né la gallina con il granoturco.",
+  intro: "Tocca gli animali per caricarli sulla barca, poi attraversa il fiume.",
+  boatFull: (n) => `La barca ne porta solo ${n}.`,
+  boatEmpty: "Qualcuno deve remare. Metti prima un animale sulla barca.",
+  otherBank: "La barca è sull’altra riva.",
+  eaten: (s) => `Le volpi mangerebbero le galline sulla riva ${s ? "sicura" : "di partenza"}!`,
+  eatenCorn: (s) => `Lasciati soli sulla riva ${s ? "sicura" : "di partenza"}, qualcuno verrebbe mangiato!`,
+  crossed: ["Si attraversa!", "Navigazione tranquilla.", "Splash! Ce l’abbiamo fatta.", "Si va avanti così."],
+  nearly: "Quasi tutti sono dall’altra parte.",
+  stuck: "Questa posizione non si può risolvere. Prova con Annulla o Ricomincia.",
+  undone: "Annullato. Prova un altro modo.",
+  teachMove: (p, toSafe) => {
+    const list = p.map((x) => (x.k === "corn" ? "il granoturco" : x.n === 1 ? (x.k === "fox" ? "la volpe" : "la gallina") : `${x.n} ${x.k === "fox" ? "volpi" : "galline"}`)).join(" e ");
+    return toSafe ? `Porta ${list} sulla riva sicura.` : `Riporta ${list} sulla riva di partenza.`;
+  },
+  teachAlone: (toSafe) => (toSafe ? "Attraversa da solo e lascia tutti dove sono." : "Torna indietro da solo alla riva di partenza."),
+  teachStuck: "Da qui non si esce. Annulla qualche traversata.",
+  wonPar: "Traversata perfetta!",
+  wonNear: "Sono passati tutti!",
+  wonOver: "Finalmente dall’altra parte!",
+  body: (s, p) => (s <= p ? `${s} traversate, il minimo possibile.` : `${s} traversate. Il minimo possibile è ${p}.`),
+  unlocked: (n) => `Livello ${n} sbloccato`,
+  allDone: "Hai completato tutti i livelli.",
+  dailyDone: "Il fiume di oggi è fatto. Torna domani per uno nuovo.",
+  dailyIntro: (p) => `Il fiume di oggi. Riesci a fare il par (${p})?`,
+  animal: (k, w) => `${k === "fox" ? "Volpe" : k === "chicken" ? "Gallina" : "Granoturco"}, ${w}`,
+  inBoat: "sulla barca",
+  scene: "Un fiume con la riva di partenza a sinistra, la riva sicura a destra e una piccola barca",
+  starsOf: (g, t) => `${g} stelle su ${t}`,
+  locked: "Bloccato",
+  help: "Tutti partono dalla riva di partenza. Tocca un animale sulla riva della barca per metterlo a bordo, poi premi Attraversa il fiume. Se su una riva ci sono più volpi che galline, le galline vengono mangiate. Porta tutti sulla riva sicura con meno traversate che puoi.",
+};
+
+export const rcStrings: Record<Locale, RcStrings> = { en, es, pt, tr, fr, de, pl, it };

@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Ist es kostenlos?", "Ja. Es ist kostenlos, ihr müsst nichts herunterladen und kein Konto anlegen, und es läuft auf Handy und Computer."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Chi di noi è più probabile? con il tuo partner: leggi una carta, contate fino a tre e puntate entrambi il dito su chi pensate sia, voi stessi o l’altro. È un modo leggero e divertente per scoprire come vi vedete a vicenda. Gioca su un solo telefono, oppure online insieme con un link. È gratis, senza download né account, e funziona su telefono e computer. 100 carte in quattro mazzi: Vita quotidiana, Solo per ridere, Amore e romanticismo e Grandi scelte.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quante carte vuoi, poi premi Inizia. Su un solo telefono vi mettete uno accanto all’altro; online ognuno usa il suo telefono.",
+      "Leggi la carta ad alta voce. Ognuna è una domanda come «Chi di noi è più probabile che dimentichi le chiavi?»",
+      "Contate fino a tre insieme, poi puntate entrambi il dito su chi pensate sia: voi stessi o l’altro.",
+      "Guardate dove avete puntato. Siate d’accordo o no, raccontate la storia che c’è dietro e fatevi una risata.",
+      "Tocca Carta successiva per passare alla prossima. Cambia mazzo quando vuoi per un’atmosfera diversa.",
+    ],
+    tips: [
+      "Puntate su tre, non prima. Il bello è vedere i due indici arrivare nello stesso momento.",
+      "Puntare il dito su se stessi è permesso e spesso è la risposta più divertente.",
+      "Chiedete il racconto: «Quand’è stata l’ultima volta?» trasforma un dito puntato in una bella chiacchierata.",
+      "Prova Amore e romanticismo in una serata tranquilla e Solo per ridere con gli amici per una serata di giochi.",
+    ],
+    faq: [
+      ["Come si gioca a Chi di noi è più probabile? in coppia?", "Uno di voi legge una carta ad alta voce, contate fino a tre e puntate entrambi il dito su chi pensate sia più probabile: voi stessi o l’altro. Poi ne parlate. Non ci sono punti e non ci sono vincitori."],
+      ["Possiamo giocare a Chi di noi è più probabile? online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno usa il suo telefono e vede le stesse carte nello stesso momento."],
+      ["Quante domande ci sono?", "Ci sono 100 carte in quattro mazzi: Vita quotidiana, Solo per ridere, Amore e romanticismo e Grandi scelte. Una partita ne usa 12 o 20."],
+      ["È gratis?", "Sì. È gratis, non devi scaricare niente né creare un account, e funziona su telefoni e computer."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w „Kto z nas bardziej?” online za darmo ze swoją drugą połówką: czytasz kartę, odliczacie do trzech i oboje wskazujecie osobę, o której myślicie: siebie albo drugą osobę. To lekki i zabawny sposób, żeby zobaczyć, jak widzicie siebie nawzajem. Grajcie na jednym telefonie albo razem online przez link. Za darmo, bez pobierania i bez konta, działa na telefonie i komputerze. 100 kart w czterech paczkach: Codzienne życie, Dla zabawy, Miłość i romantyzm oraz Wielkie życiowe sprawy.",

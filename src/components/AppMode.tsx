@@ -40,6 +40,7 @@ const TITLE: Record<Locale, string> = {
   tr: "Dil",
   fr: "Langue",
   de: "Sprache",
+  it: "Lingua",
   pl: "Język",
 };
 

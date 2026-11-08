@@ -415,6 +415,63 @@ export const dinoRunStrings: Record<Locale, DinoRunStrings> = {
       newBest: "Neuer Rekord!",
     },
   },
+  it: {
+    help: "Spazio o ↑ per saltare (tienilo premuto per saltare più in alto), ↓ per abbassarti, P per la pausa. Salta canne, sassi e tronchi, abbassati sotto le libellule.",
+    helpTouch:
+      "Tocca per saltare, tieni premuto per un salto più alto. Scorri verso il basso (o premi il pulsante per abbassarti) per passare sotto le libellule.",
+    start: "Premi Spazio per correre",
+    startTouch: "Tocca per correre",
+    paused: "In pausa. Tocca per continuare",
+    pause: "Pausa",
+    resume: "Continua",
+    duck: "Abbassati",
+    jump: "Salta",
+    distance: "Distanza",
+    berries: "Bacche",
+    hint: "Tocca: salta · Tieni premuto: più in alto · Scorri ↓: abbassati",
+    lives: "Cuori",
+    m: (n) => `${n} m`,
+    overTitle: "Bonk!",
+    overBody: "Il tuo dino è inciampato. Corri ancora?",
+    tags: { jump: "SALTA!", hold: "TIENI!", duck: "ABBASSATI!" },
+    race: {
+      intro: "Stessa riva per tutti e due. Chi arriva più lontano vince!",
+      help: "Correte entrambi sullo stesso percorso alla stessa velocità. Il dino fantasma è il tuo avversario. Vince chi corre più lontano (massimo 3 minuti).",
+      ghostOut: (m) => `fuori a ${m} m`,
+    },
+    teach: {
+      hello:
+        "Ti segno il prossimo ostacolo e ti dico quando saltare o abbassarti. Le corse guidate sono allenamento: niente record.",
+      practice:
+        "Le corse guidate sono allenamento, quindi questa distanza non viene salvata come record.",
+      ready: "Preparati… aspetta che il segnale diventi verde.",
+      on: {
+        reed: "Salta adesso! Le canne sono troppo alte per passarci in mezzo.",
+        rock: "Salta adesso! Superalo con un balzo prima di inciampare nel sasso.",
+        logTap: "Salta adesso! Un saltino veloce supera questo tronco corto.",
+        logHold: "Salta e tieni premuto! Questo tronco è lungo, ti serve un salto grande.",
+        pair: "Salta e tieni premuto! Sono due di fila: un salto grande li supera entrambi.",
+        flyLow: "Salta adesso! Questa libellula vola bassa, quindi passaci sopra.",
+        flyMid: "Abbassati adesso! Questa libellula è all’altezza della testa: passa sotto.",
+        flyHigh: "Continua a correre: quella libellula è molto più in alto della tua testa.",
+        drop: "Scorri verso il basso! Abbassati in fretta e atterra prima del prossimo.",
+        berries: "Via libera. Salta per prendere le bacche in alto!",
+        clear: "Via libera. Continua a correre e tieni d’occhio il lato destro.",
+        bigJump:
+          "Salta e tieni premuto! A questa velocità un salto grande lo supera con più sicurezza.",
+      },
+    },
+    hop: {
+      start: ["Pronti, partenza, via!", "Vai, dino, vai!", "Si parte!"],
+      milestone: (m) => `${m} metri! Non mollare!`,
+      berry: ["Gnam, bacche!", "Che bontà!", "Bacche top!"],
+      close: ["Uff, per un pelo!", "Ce l’hai fatta per un soffio!", "Wow, bel salto!"],
+      oops: ["Ahi! Scrollatela di dosso!", "Bonk! Continua a correre!"],
+      last: "Ultimo cuore, attento!",
+      night: "Corsa notturna! Occhi aperti.",
+      newBest: "Nuovo record!",
+    },
+  },
   pl: {
     help: "Spacja lub ↑ – skok (przytrzymaj, by skoczyć wyżej), ↓ – schylenie się, P – pauza. Przeskakuj trzciny, kamienie i kłody, a przed ważkami się schylaj.",
     helpTouch:

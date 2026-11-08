@@ -4,7 +4,7 @@ import { useGameSponsor } from "@/lib/siteConfig";
 import type { Locale } from "@/lib/i18n";
 import s from "./site.module.css";
 
-const SPONSORED: Record<Locale, string> = { en: "Sponsored", es: "Patrocinado", pt: "Patrocinado", tr: "Sponsorlu", fr: "Sponsorisé", de: "Gesponsert", pl: "Sponsorowane" };
+const SPONSORED: Record<Locale, string> = { en: "Sponsored", es: "Patrocinado", pt: "Patrocinado", tr: "Sponsorlu", fr: "Sponsorisé", de: "Gesponsert", it: "Sponsorizzato", pl: "Sponsorowane" };
 
 /** The sponsor's button under a game, when one is switched on for it in the admin portal.
  * The small text above the label is the sponsor's own ("Presented by", "Sponsored by"…), or "Sponsored" in the page's language. */

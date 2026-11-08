@@ -6,7 +6,7 @@ import { localeNames, locales, type Locale } from "@/lib/i18n";
 import { developersStrings } from "@/lib/developerStrings";
 import d from "./developers.module.css";
 
-const OTHER: Record<Locale, string> = { en: "Other", es: "Otra", pt: "Outra", tr: "Diğer", fr: "Autre", de: "Andere", pl: "Inne" };
+const OTHER: Record<Locale, string> = { en: "Other", es: "Otra", pt: "Outra", tr: "Diğer", fr: "Autre", de: "Andere", it: "Altro", pl: "Inne" };
 const CATEGORIES: (Category | "other")[] = ["puzzle", "word", "board", "cards", "arcade", "other"];
 
 /** Limits shared with the API (functions/api/[[path]].ts, /api/submissions). */

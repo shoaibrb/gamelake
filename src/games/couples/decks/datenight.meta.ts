@@ -3,8 +3,8 @@ import type { DeckMeta } from "../types";
 export const datenight: DeckMeta = {
   id: "datenight",
   kind: "talk",
-  name: { en: "Date Night Questions", es: "Preguntas para una cita", pt: "Perguntas para encontro a dois", tr: "Buluşma Gecesi Soruları", fr: "Questions pour une soirée en amoureux", de: "Fragen fürs Date", pl: "Pytania na randkę" },
-  slug: { en: "date-night-questions", es: "preguntas-para-una-cita", pt: "perguntas-para-encontro-a-dois", tr: "bulusma-gecesi-sorulari", fr: "questions-pour-une-soiree-en-amoureux", de: "fragen-fuers-date", pl: "pytania-na-randke" },
+  name: { en: "Date Night Questions", es: "Preguntas para una cita", pt: "Perguntas para encontro a dois", tr: "Buluşma Gecesi Soruları", fr: "Questions pour une soirée en amoureux", de: "Fragen fürs Date", it: "Domande per la serata romantica", pl: "Pytania na randkę" },
+  slug: { en: "date-night-questions", es: "preguntas-para-una-cita", pt: "perguntas-para-encontro-a-dois", tr: "bulusma-gecesi-sorulari", fr: "questions-pour-une-soiree-en-amoureux", de: "fragen-fuers-date", it: "domande-per-la-serata-romantica", pl: "pytania-na-randke" },
   blurb: {
     en: "Conversation starters for couples: playful, cosy, out-and-about and romantic cards for your next date night.",
     es: "Temas de conversación para parejas: cartas divertidas, caseras, para salir y románticas para su próxima cita.",
@@ -12,6 +12,7 @@ export const datenight: DeckMeta = {
     tr: "Çiftler için sohbet başlatan sorular: bir sonraki buluşma geceniz için eğlenceli, sıcacık, dışarıda ve romantik kartlar.",
     fr: "Des sujets de conversation pour couples : cartes drôles, cosy, de sortie ou romantiques pour votre prochaine soirée à deux.",
     de: "Gesprächsstarter für Paare: verspielte, gemütliche und romantische Karten für euer nächstes Date, daheim oder unterwegs.",
+    it: "Spunti di conversazione per coppie: carte giocose, accoglienti, da vivere fuori casa e romantiche per il vostro prossimo appuntamento.",
     pl: "Pomysły na rozmowę dla par: zabawne, domowe, na mieście i romantyczne karty na kolejną randkę.",
   },
   quickstart: {
@@ -21,6 +22,7 @@ export const datenight: DeckMeta = {
     tr: ["Sırayla bir kartı yüksek sesle okuyun.", "İkiniz de cevaplayın ya da mini etkinliği yapın.", "Hikâyelerin peşinden gidin, sonra yeni kart çekin."],
     fr: ["Lisez une carte à voix haute, chacun son tour.", "Répondez tous les deux, ou faites la mini-activité.", "Laissez filer la discussion, puis piochez la suivante."],
     de: ["Lest abwechselnd eine Karte laut vor.", "Antwortet beide oder macht die kleine Aktion.", "Erzählt ruhig weiter, dann kommt die nächste Karte."],
+    it: ["A turno, leggete una carta ad alta voce.", "Rispondete entrambi, o fate la piccola attività.", "Ascoltate le storie, poi pescate la carta successiva."],
     pl: ["Czytajcie karty na głos na zmianę.", "Odpowiedzcie oboje albo zróbcie krótkie zadanie.", "Słuchajcie swoich historii, potem dobierzcie kolejną kartę."],
   },
   intro: {
@@ -30,6 +32,7 @@ export const datenight: DeckMeta = {
     tr: "Dört pakette, saçmadan tatlıya uzanan buluşma gecesi soruları ve iki dakikalık mini etkinlikler. Bir kartı yüksek sesle okuyun, birlikte cevaplayın ve sohbetin sizi nereye götürdüğünü görün.",
     fr: "Des questions pour une soirée en amoureux et des mini-activités de deux minutes, en quatre paquets, du fou rire à la tendresse. Lisez une carte à voix haute, répondez ensemble et voyez où la conversation vous mène.",
     de: "Karten mit Date-Fragen und kleinen Zwei-Minuten-Aktionen, in vier Paketen von albern bis romantisch. Lest eine Karte laut vor, antwortet beide und schaut, wohin euch das Gespräch führt.",
+    it: "Un mazzo di domande per la serata romantica e di piccole attività da due minuti, in quattro pacchetti dal divertente al dolce. Leggi una carta ad alta voce, rispondete insieme e scoprite dove vi porta la conversazione.",
     pl: "Talia pytań na randkę i krótkich, dwuminutowych zadań w czterech zestawach: od wygłupów po czułości. Przeczytaj kartę na głos, odpowiedzcie razem i zobaczcie, dokąd zajdzie rozmowa.",
   },
   hint: {
@@ -39,28 +42,29 @@ export const datenight: DeckMeta = {
     tr: "Kartı yüksek sesle oku, sonra birlikte cevaplayın.",
     fr: "Lisez-la à voix haute, puis répondez ensemble.",
     de: "Lies sie laut vor, dann antwortet ihr beide.",
+    it: "Leggila ad alta voce, poi rispondete insieme.",
     pl: "Przeczytaj na głos, potem odpowiedzcie razem.",
   },
   packs: [
     {
       id: "dn_fun",
-      name: { en: "Fun & Playful", es: "Divertidas", pt: "Divertidas", tr: "Eğlenceli", fr: "Pour rire", de: "Verspielt", pl: "Zabawa i luz" },
-      eg: { en: "Favourites, would-you-ever", es: "Favoritos, ¿serías capaz?", pt: "Favoritos, você toparia?", tr: "Favoriler, yapar mıydın?", fr: "Préférences, et si… ?", de: "Lieblingsdinge, Gedankenspiele", pl: "Ulubione rzeczy, hipotetyczne pytania" },
+      name: { en: "Fun & Playful", es: "Divertidas", pt: "Divertidas", tr: "Eğlenceli", fr: "Pour rire", de: "Verspielt", it: "Divertenti e giocose", pl: "Zabawa i luz" },
+      eg: { en: "Favourites, would-you-ever", es: "Favoritos, ¿serías capaz?", pt: "Favoritos, você toparia?", tr: "Favoriler, yapar mıydın?", fr: "Préférences, et si… ?", de: "Lieblingsdinge, Gedankenspiele", it: "Preferenze, e se mai...", pl: "Ulubione rzeczy, hipotetyczne pytania" },
     },
     {
       id: "dn_cosy",
-      name: { en: "Cosy Night In", es: "Noche en casa", pt: "Noite em casa", tr: "Evde Bir Gece", fr: "Soirée à la maison", de: "Gemütlich zu Hause", pl: "Przytulny wieczór w domu" },
-      eg: { en: "Food, movies, comfort", es: "Comida, pelis, mantita", pt: "Comida, filmes, conforto", tr: "Yemek, film, huzur", fr: "Repas, films, douceur", de: "Essen, Filme, Wohlfühlen", pl: "Jedzenie, filmy, wygoda" },
+      name: { en: "Cosy Night In", es: "Noche en casa", pt: "Noite em casa", tr: "Evde Bir Gece", fr: "Soirée à la maison", de: "Gemütlich zu Hause", it: "Serata sul divano", pl: "Przytulny wieczór w domu" },
+      eg: { en: "Food, movies, comfort", es: "Comida, pelis, mantita", pt: "Comida, filmes, conforto", tr: "Yemek, film, huzur", fr: "Repas, films, douceur", de: "Essen, Filme, Wohlfühlen", it: "Cibo, film, coccole", pl: "Jedzenie, filmy, wygoda" },
     },
     {
       id: "dn_out",
-      name: { en: "Out & About", es: "De salida", pt: "Pra sair", tr: "Dışarıda", fr: "En sortie", de: "Unterwegs", pl: "Wyjście na miasto" },
-      eg: { en: "New places, plan our next date", es: "Lugares nuevos, próxima cita", pt: "Lugares novos, próximo encontro", tr: "Yeni yerler, sıradaki buluşma", fr: "Nouveaux lieux, prochain rendez-vous", de: "Neue Orte, das nächste Date", pl: "Nowe miejsca, plan kolejnej randki" },
+      name: { en: "Out & About", es: "De salida", pt: "Pra sair", tr: "Dışarıda", fr: "En sortie", de: "Unterwegs", it: "Fuori casa", pl: "Wyjście na miasto" },
+      eg: { en: "New places, plan our next date", es: "Lugares nuevos, próxima cita", pt: "Lugares novos, próximo encontro", tr: "Yeni yerler, sıradaki buluşma", fr: "Nouveaux lieux, prochain rendez-vous", de: "Neue Orte, das nächste Date", it: "Posti nuovi, il prossimo appuntamento", pl: "Nowe miejsca, plan kolejnej randki" },
     },
     {
       id: "dn_romance",
-      name: { en: "Sweet Nothings", es: "Cositas dulces", pt: "Palavras doces", tr: "Tatlı Sözler", fr: "Mots doux", de: "Kleine Liebesbeweise", pl: "Czułe słówka" },
-      eg: { en: "Our story, compliments, rituals", es: "Nuestra historia, cumplidos", pt: "Nossa história, elogios", tr: "Hikâyemiz, iltifatlar, ritüeller", fr: "Notre histoire, compliments", de: "Unsere Geschichte, Komplimente", pl: "Nasza historia, komplementy, rytuały" },
+      name: { en: "Sweet Nothings", es: "Cositas dulces", pt: "Palavras doces", tr: "Tatlı Sözler", fr: "Mots doux", de: "Kleine Liebesbeweise", it: "Dolci parole", pl: "Czułe słówka" },
+      eg: { en: "Our story, compliments, rituals", es: "Nuestra historia, cumplidos", pt: "Nossa história, elogios", tr: "Hikâyemiz, iltifatlar, ritüeller", fr: "Notre histoire, compliments", de: "Unsere Geschichte, Komplimente", it: "La nostra storia, complimenti, rituali", pl: "Nasza historia, komplementy, rytuały" },
     },
   ],
   rounds: [10, 20],

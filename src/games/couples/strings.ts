@@ -286,7 +286,42 @@ const pl: typeof en = {
   },
 };
 
-const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl };
+const it: typeof en = {
+  answerTitle: (n) => `${n}, la tua risposta`,
+  answerHint: "Tocca la tua risposta. Solo tu la vedi.",
+  mixName: "Mix",
+  allName: "Tutto",
+  talk: {
+    help: "Leggete la carta ad alta voce e rispondete ognuno a modo vostro. Non ci sono risposte sbagliate. Salta pure le carte a cui non vuoi rispondere.",
+    reads: (n) => `Questa la legge ${n}`,
+    readsYou: "Questa la leggi tu",
+    next: "Carta successiva",
+    back: "Indietro",
+    finish: "Fine",
+    start: "Inizia",
+    startAgain: "Gioca ancora",
+    card: (i, n) => `${i} / ${n}`,
+    both: "Rispondete ad alta voce, tutti e due.",
+    hops: ["Prendetevi il vostro tempo. Qui non c’è fretta.", "Ascolta fino in fondo la risposta dell’altro.", "Fai ancora una domanda su questo. È lì che il discorso si fa bello.", "Adoro sentirvi parlare.", "Guardatevi negli occhi mentre rispondete a questa."],
+    startHint: "A turno, leggete ogni carta ad alta voce.",
+    waitMe: "Uno qualsiasi di voi può passare alla carta successiva.",
+    cardsLabel: "Carte discusse",
+    doneLabel: "Conversazioni",
+    end: [
+      ["Grazie per esservi aperti", "Ogni risposta è stata un piccolo regalo. Da cuore a cuore, fatto ❤️"],
+      ["È stata una bella chiacchierata", "Vi siete dedicati attenzione piena. Il segreto è tutto qui."],
+      ["Più vicini di prima", "Poche risposte sincere possono fare questo. Hops se n’è accorto."],
+      ["Una conversazione bellissima", "Torna un altro giorno per nuove carte, o scegli una risposta di cui vuoi sapere di più."],
+      ["Avete trovato del tempo per voi", "È una delle cose più belle che due persone possano fare."],
+      ["Domande giuste, risposte giuste", "Scegli la carta che ti ha sorpreso di più e fai ancora una domanda su quella."],
+    ],
+    newDeck: "Nuove carte",
+    sizeTitle: "Quante carte",
+    size: (n) => `${n} carte`,
+  },
+};
+
+const extra: Record<Locale, typeof en> = { en, es, pt, tr, fr, de, pl, it };
 
 export function coupleStrings(locale: Locale): CoupleStrings {
   return { ...totStrings[locale], ...extra[locale] };

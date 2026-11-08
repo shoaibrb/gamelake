@@ -386,6 +386,63 @@ export const mcStrings: Record<Locale, MancalaStrings> = {
       title: "Kalaha-Tagesrätsel",
     },
   },
+  it: {
+    help: "Tocca una delle tue buche per distribuire i semi, uno per buca, verso destra. Se l’ultimo seme finisce nel tuo magazzino, giochi ancora!",
+    you: "Tu",
+    p1: "Giocatore 1",
+    p2: "Giocatore 2",
+    foe2p: "il tuo avversario",
+    pitLabel: (no, n) => `Buca ${no}: ${n} ${n === 1 ? "seme" : "semi"}`,
+    store: (who, n) => `Magazzino di ${who}: ${n}`,
+    stones: "semi",
+    youAgain: "Il tuo ultimo seme è finito nel magazzino. Gioca ancora!",
+    hopAgain: "Dritto nel mio magazzino: gioco ancora!",
+    playerAgain: (p) => `Magazzino! Il giocatore ${p} gioca ancora.`,
+    youCapture: (n) => `Hai catturato ${n} semi!`,
+    hopCapture: (n) => `Preso! Ho catturato ${n} semi.`,
+    playerCapture: (p, n) => `Il giocatore ${p} ha catturato ${n} semi!`,
+    sweep:
+      "Una fila è vuota! I semi rimasti sul tavolo vanno al magazzino del loro proprietario.",
+    theyAgain: (n) => `${n} è finito nel suo magazzino e gioca ancora.`,
+    theyCapture: (n, k) => `${n} ha catturato ${k} semi.`,
+    quips: {
+      bigSow: [
+        "Wow, che bel giro lungo intorno al tavolo!",
+        "Quanti semi in movimento!",
+      ],
+      hopCapture: ["Zac! Ora sono miei.", "Che bella cattura!"],
+      yourCapture: ["Ehi, quelli erano i miei semi!", "Ahi, questa me la sono presa!"],
+    },
+    teach: {
+      extra:
+        "Scegli questa buca: l’ultimo seme finisce nel tuo magazzino, così hai un altro turno.",
+      chain:
+        "Scegli questa buca: finisce nel tuo magazzino, e poi un’altra buca può fare lo stesso. Due turni di fila!",
+      capture: (n) =>
+        `Scegli questa buca: l’ultimo seme cade nella tua buca vuota, così catturi ${n} semi.`,
+      protect: (n, f) =>
+        `${f} potrebbe catturare questi ${n} semi al prossimo turno. Distribuiscili subito per metterli al sicuro.`,
+      block: (n, f) =>
+        `${f} stava per catturare ${n} semi. Questa mossa lascia un seme nella buca vuota che serviva a ${f}, così la cattura sfuma.`,
+      finish: (n) =>
+        `Sono rimasti pochi semi, quindi ho contato fino alla fine: questa è la strada per vincere (+${n} per te adesso).`,
+      setup:
+        "Per ora niente turno extra, ma questa mossa lo prepara: al prossimo turno una buca finirà proprio nel tuo magazzino.",
+      safe: (f) => `Una mossa tranquilla che non lascia niente da catturare a ${f}.`,
+      keep: (f) =>
+        `Ho guardato qualche mossa avanti: così restano più semi dalla tua parte e meno occasioni per ${f}.`,
+      practice:
+        "Partita con coach: è solo allenamento, quindi non conta per il tuo record.",
+    },
+    daily: {
+      intro:
+        "Enigma del giorno: vinci da qui! Io giocherò alla perfezione, quindi scegli ogni buca con attenzione.",
+      won: "Enigma risolto! Hai battuto la mia mossa migliore.",
+      lost: "Non stavolta. L’enigma resta lo stesso per tutto il giorno: riprova!",
+      retry: "Riprova",
+      title: "Enigma del giorno: Mancala",
+    },
+  },
   pl: {
     help: "Stuknij jeden ze swoich dołków, żeby rozsiać kamienie po jednym w prawo. Jeśli ostatni kamień wpadnie do twojego magazynu, grasz jeszcze raz!",
     you: "Ty",

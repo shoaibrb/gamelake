@@ -146,6 +146,30 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Karten gibt es?", "80 Karten in vier Paketen zu je 20: Gewohnheiten, Handy und Nachrichten, Dates und Liebe, Leben zu zweit. Eine Runde nutzt 10 oder 16."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Red flag o green flag con il tuo partner: leggi un’abitudine, decidi se è una green flag o una red flag, poi indovina cosa ha scelto l’altro. È un modo leggero e divertente per scoprire cosa trovate dolce, strano o inaccettabile. Niente download né account, e funziona da telefono o computer. Giocate sullo stesso telefono, oppure insieme online con un link. 80 carte in quattro mazzi: Abitudini, Telefono e messaggi, Appuntamenti e amore, Vita insieme.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quanti round giocare, poi premi Inizia. Sullo stesso telefono vi alternate passandovelo; online ognuno usa il proprio.",
+      "Ogni round mostra un’abitudine o una situazione. Tocca Green flag o Red flag. La tua scelta resta segreta fino alla rivelazione.",
+      "Poi indovina cosa ha scelto l’altro. Ogni risposta giusta ti fa guadagnare un punto.",
+      "La rivelazione mostra le scelte di entrambi. Se coincidono è un bel momento dolce; se sono diverse viene il bello, quindi chiedi il perché.",
+      "Alla fine vedi quanto siete in sintonia e una carta di cui vale la pena parlare. Tocca Gioca ancora o Continuate a scoprirvi per una nuova serie.",
+    ],
+    tips: [
+      "È un gioco, non una sentenza. La maggior parte delle carte è discutibile di proposito, quindi una scelta diversa è una storia da raccontare, non un campanello d’allarme.",
+      "Chiedi il «perché» dopo ogni rivelazione. «Green per te? Dimmi di più» è tutto il senso del gioco.",
+      "Parti dalle Abitudini per farvi due risate e tieni Vita insieme per quando siete rilassati.",
+      "Lo giochi a un primo appuntamento? I mazzi Telefono e messaggi e Appuntamenti e amore sono ottimi per rompere il ghiaccio.",
+    ],
+    faq: [
+      ["Come si gioca a red flag green flag?", "Ogni round mostra un’abitudine, tipo «Risponde ai messaggi entro un’ora». Entrambi scegliete in segreto se è una green flag o una red flag, poi ognuno indovina la scelta dell’altro. Dopo la rivelazione parlate di quelle che avete visto in modo diverso."],
+      ["È un quiz sulle red flag in una relazione?", "No, è un gioco leggero. Le carte sono piccole manie quotidiane su cui le coppie non sono davvero d’accordo, non una lista di segnali d’allarme. Se qualcosa nella tua relazione ti preoccupa davvero, parlane con una persona di cui ti fidi."],
+      ["Possiamo giocare a red flag o green flag online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca dal proprio telefono e le scelte di entrambi vengono rivelate nello stesso momento. È gratis e non serve nessun account."],
+      ["Quali sono esempi di green flag in una relazione?", "Nel gioco, cose come ricordarsi i piccoli dettagli, organizzare una sorpresa o portarti uno snack sono green per la maggior parte delle persone. Il bello è che tante carte sono green per uno e red per l’altro."],
+      ["Quante carte ci sono?", "Ci sono 80 carte in quattro mazzi da 20: Abitudini, Telefono e messaggi, Appuntamenti e amore e Vita insieme. Una partita ne usa 10 o 16."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Red flag czy green flag online za darmo z drugą połówką: czytasz nawyk, oceniasz go jako green flag albo red flag, a potem zgadujesz, jak ocenia go druga osoba. To lekki, zabawny sposób, żeby sprawdzić, co każde z was uważa za słodkie, dziwne albo nie do przyjęcia. Bez pobierania i konta, działa na telefonie i komputerze. Graj na jednym telefonie albo razem online przez link. 80 kart w czterech paczkach: Nawyki, Telefony i wiadomości, Randki i miłość, Życie razem.",

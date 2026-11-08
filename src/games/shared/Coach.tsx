@@ -34,6 +34,7 @@ const PLAY: Record<Locale, string> = {
   tr: "Oyna",
   fr: "Jouer",
   de: "Spielen",
+  it: "Gioca",
   pl: "Graj",
 };
 
@@ -44,6 +45,7 @@ const FULL_RULES: Record<Locale, string> = {
   tr: "Tüm kurallar",
   fr: "Règles complètes",
   de: "Alle Regeln",
+  it: "Regole complete",
   pl: "Pełne zasady",
 };
 

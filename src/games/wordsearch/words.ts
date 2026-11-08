@@ -57,6 +57,14 @@ export const themes: Record<Locale, Theme[]> = {
     { id: "sports", name: "Sport", words: ["FUSSBALL", "TENNIS", "HOCKEY", "BOXEN", "GOLF", "RUGBY", "SKI", "SURFEN", "RUDERN", "SCHACH", "KARATE", "JUDO", "SCHWIMMEN", "RADFAHREN"] },
     { id: "home", name: "Zu Hause", words: ["TISCH", "STUHL", "LAMPE", "SOFA", "UHR", "SPIEGEL", "KISSEN", "FENSTER", "TÜR", "OFEN", "REGAL", "TEPPICH", "KESSEL", "DECKE"] },
   ],
+  it: [
+    { id: "lake", name: "Vita sul lago", words: ["RANA", "GIGLIO", "STAGNO", "ANATRA", "CANNA", "CIGNO", "PESCE", "GRANCHIO", "LONTRA", "TARTARUGA", "CASTORO", "AIRONE", "ONDA", "ISOLA"] },
+    { id: "animals", name: "Animali", words: ["TIGRE", "ZEBRA", "PANDA", "KOALA", "CAVALLO", "SCIMMIA", "CONIGLIO", "GIRAFFA", "PINGUINO", "DELFINO", "LEONE", "ORSO", "LUPO", "CAMMELLO"] },
+    { id: "fruit", name: "Frutta", words: ["MELA", "MANGO", "UVA", "LIMONE", "PESCA", "CILIEGIA", "BANANA", "ARANCIA", "MELONE", "KIWI", "PERA", "PRUGNA", "PAPAYA", "COCCO"] },
+    { id: "weather", name: "Meteo", words: ["PIOGGIA", "NEVE", "VENTO", "NUVOLA", "TEMPESTA", "SOLE", "TUONO", "ARCOBALENO", "NEBBIA", "BRINA", "BREZZA", "GRANDINE", "FOSCHIA", "TRAMONTO"] },
+    { id: "sports", name: "Sport", words: ["CALCIO", "TENNIS", "HOCKEY", "BOXE", "GOLF", "RUGBY", "CRICKET", "SCI", "SURF", "REMO", "SCACCHI", "KARATE", "JUDO", "POLO"] },
+    { id: "home", name: "In casa", words: ["TAVOLO", "SEDIA", "LAMPADA", "DIVANO", "OROLOGIO", "SPECCHIO", "CUSCINO", "FINESTRA", "PORTA", "FORNO", "MENSOLA", "TAPPETO", "BOLLITORE", "COPERTA"] },
+  ],
   pl: [
     { id: "lake", name: "Życie nad jeziorem", words: ["RYBA", "LILIA", "STAW", "KACZKA", "TRZCINA", "WYDRA", "CZAPLA", "WYSPA", "FALA", "JEZIORO", "NENUFAR", "BRZEG", "WODA", "KRAB"] },
     { id: "animals", name: "Zwierzęta", words: ["TYGRYS", "ZEBRA", "PANDA", "KOALA", "MAŁPA", "PINGWIN", "DELFIN", "LEW", "WILK", "LAMA", "PIES", "LIS", "FOKA", "KANGUR"] },

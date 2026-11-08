@@ -84,6 +84,7 @@ const loadAnswers: Record<Locale, () => Promise<{ default: string[] }>> = {
   tr: () => import("./words/tr.answers.json"),
   fr: () => import("./words/fr.answers.json"),
   de: () => import("./words/de.answers.json"),
+  it: () => import("./words/it.answers.json"),
   pl: () => import("./words/pl.answers.json"),
 };
 const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
@@ -93,6 +94,7 @@ const loadValid: Record<Locale, () => Promise<{ default: string[] }>> = {
   tr: () => import("./words/tr.valid.json"),
   fr: () => import("./words/fr.valid.json"),
   de: () => import("./words/de.valid.json"),
+  it: () => import("./words/it.valid.json"),
   pl: () => import("./words/pl.valid.json"),
 };
 

@@ -4,13 +4,14 @@ import de from "../../../src/games/wordladder/words/de4.json";
 import en from "../../../src/games/wordladder/words/en4.json";
 import es from "../../../src/games/wordladder/words/es4.json";
 import fr from "../../../src/games/wordladder/words/fr4.json";
+import it from "../../../src/games/wordladder/words/it4.json";
 import pl from "../../../src/games/wordladder/words/pl4.json";
 import pt from "../../../src/games/wordladder/words/pt4.json";
 import tr from "../../../src/games/wordladder/words/tr4.json";
 import type { RacePlugin } from "./types";
 
 /** Races use the Medium (4-letter) ladders and words. */
-const DATA: Record<Locale, unknown> = { en, es, pt, tr, fr, de, pl };
+const DATA: Record<Locale, unknown> = { en, es, pt, tr, fr, de, pl, it };
 const dicts = new Map<Locale, Dict>();
 const dictOf = (l: Locale) => {
   let d = dicts.get(l);

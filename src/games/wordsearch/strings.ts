@@ -165,6 +165,29 @@ const own: Record<Locale, Own> = {
       lost: ["Probieren wir ein anderes.", "Nochmal?"],
     },
   },
+  it: {
+    won: "Hai trovato tutte le parole!",
+    help: "Trascina sopra una parola per cerchiarla, oppure tocca la prima e l’ultima lettera. In Difficile le parole possono andare in qualsiasi direzione.",
+    dailyDone: "Il cerca parole di oggi è finito. Quello nuovo arriva a mezzanotte.",
+    next: "Prossimo puzzle",
+    words: "Parole",
+    found: (n, of) => `${n} su ${of} trovate`,
+    theme: "Tema",
+    hintSay: "Guarda dove ti sto indicando. Proprio lì inizia una parola!",
+    shareText: (n, th, time, score, streak) => `Cerca parole del giorno su GameLake #${n}: ${th}\n⏱ ${time} · ⭐ ${score} pt · 🔥 serie di ${streak} giorni\ngamelake.com/games/word-search/`,
+    race: {
+      intro: "Stessa griglia e stesse parole per tutti e due. Trovale tutte per primo e vinci!",
+      help: "Trascina sopra una parola o tocca la prima e l’ultima lettera. Le parole che trovi vengono controllate dal tavolo, e vince chi le trova tutte per primo.",
+    },
+    hop: {
+      idle: ["Le parole si nascondono tra le canne. Trovale!", "Io vedo, io vedo…"],
+      think: ["Parti dalle parole lunghe.", "Cerca una lettera insolita, come Z o K."],
+      nervous: ["Mmm, quella no.", "Ci sei quasi!"],
+      happy: ["Una trovata!", "Occhio di falco!", "Ne hai presa un’altra!"],
+      win: ["Tutte le parole trovate! Campione dello stagno!", "Occhi d’aquila! Anzi, occhi di tartaruga."],
+      lost: ["Proviamone un’altra.", "Ancora?"],
+    },
+  },
   pl: {
     won: "Wszystkie słowa znalezione!",
     help: "Przeciągnij po słowie, żeby je zakreślić, albo stuknij jego pierwszą i ostatnią literę. Na poziomie Trudny słowa mogą biec w każdą stronę.",
@@ -260,6 +283,17 @@ export const wsTeach: Record<Locale, (l: Lesson) => string> = {
       case "rare": return `Such ${l.word}. Such nicht den ersten Buchstaben, sondern ${l.letter}, den seltensten: Er kommt ${n} vor. Schau rund um ${each} ${l.letter} in alle 8 Richtungen. Der Kreis zeigt, wo ${l.word} anfängt, mit ${l.first}.`;
       case "double": return `Such ${l.word}. Achte auf das doppelte ${l.letter}${l.letter}: Zwei gleiche Buchstaben nebeneinander fallen sofort auf. Dann schau in alle 8 Richtungen. Der Kreis zeigt den ersten Buchstaben, ${l.first}.`;
       case "dir": return `Immer noch versteckt? ${l.word} läuft vom eingekreisten ${l.first} aus ${fam}. Schau nur in diese Richtung und folge ihm Buchstabe für Buchstabe!`;
+    }
+  },
+  it: (l) => {
+    const n = l.count === 1 ? "una sola volta" : `solo ${l.count} volte`;
+    const fam = { across: "in orizzontale", down: "in verticale", diagonal: "in diagonale" }[l.family];
+    const each = l.count === 1 ? "quella" : "ognuna di queste";
+    switch (l.kind) {
+      case "first": return `Cerca ${l.word}. Comincia con ${l.first}, e nella griglia ${l.first} compare ${n}. Trova ${each} ${l.first}, poi controlla tutte e 8 le direzioni intorno. Ho cerchiato il punto da cui parte!`;
+      case "rare": return `Cerca ${l.word}. Non cercare la prima lettera: cerca ${l.letter}, la sua lettera più rara, che compare ${n}. Controlla intorno a ${each} ${l.letter} in tutte e 8 le direzioni. Il cerchio segna dove inizia ${l.word}, con ${l.first}.`;
+      case "double": return `Cerca ${l.word}. Cerca la doppia ${l.letter}${l.letter}: due lettere uguali vicine si notano subito in una griglia. Poi controlla tutte e 8 le direzioni. Il cerchio segna la sua prima lettera, ${l.first}.`;
+      case "dir": return `Si nasconde ancora? ${l.word} va ${fam} a partire dalla ${l.first} cerchiata. Guarda solo in quella direzione e seguila lettera dopo lettera!`;
     }
   },
   pl: (l) => {

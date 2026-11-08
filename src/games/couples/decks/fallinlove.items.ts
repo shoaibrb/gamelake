@@ -241,9 +241,48 @@ const DE = [
   "Erzähl von einem persönlichen Problem und frag dein Gegenüber, wie es damit umgehen würde. Lass dir dann sagen, wie du beim Erzählen gewirkt hast.",
 ];
 
+const IT = [
+  "Se potessi invitare a cena chiunque al mondo, chi vorresti al tuo tavolo?",
+  "Ti piacerebbe essere famoso o famosa? Per cosa?",
+  "Prima di fare una telefonata, ripeti nella testa quello che dirai? Perché sì o perché no?",
+  "Come sarebbe per te una giornata perfetta, dall'inizio alla fine?",
+  "Quand'è l'ultima volta che hai cantato tra te e te? E quando hai cantato per qualcuno?",
+  "Vivrai fino a 90 anni e per gli ultimi 60 puoi scegliere di mantenere la mente o il corpo di una persona di 30 anni. Quale scegli?",
+  "Hai un presentimento segreto su come andrà la tua vita?",
+  "Trovate tre cose che sembrano accomunarvi.",
+  "Per cosa, nella tua vita, senti più gratitudine?",
+  "Se potessi cambiare una cosa del modo in cui sei stato o stata cresciuto o cresciuta, quale sarebbe?",
+  "Prenditi quattro minuti e racconta all'altra persona la storia della tua vita con più dettagli possibile. Non serve il cronometro, ma non saltare le parti belle.",
+  "Se domani ti svegliassi con una nuova qualità o capacità, quale sceglieresti?",
+  "Una sfera di cristallo può dirti la verità su di te, sulla tua vita o sul futuro. Cosa chiedi?",
+  "C'è qualcosa che sogni di fare da tanto tempo? Che cosa ti ha frenato finora?",
+  "Qual è il traguardo di cui vai più fiero o fiera nella tua vita finora?",
+  "Cosa apprezzi di più in un'amicizia?",
+  "Qual è il ricordo a cui tieni di più?",
+  "C'è un ricordo di cui faresti volentieri a meno? Condividi quanto ti senti di condividere.",
+  "Se sapessi che questo è il tuo ultimo anno di vita, cosa cambieresti nel modo in cui vivi adesso?",
+  "Che cosa significa per te l'amicizia?",
+  "Che ruolo hanno l'amore e l'affetto nella tua vita?",
+  "A turno, dite cosa ammirate l'uno dell'altra, cinque cose in tutto.",
+  "Quanto è unita e calorosa la tua famiglia? La tua infanzia è stata più serena o più difficile di quella di molti altri?",
+  "Come ti senti nel rapporto con tua madre, o con chi ti ha cresciuto?",
+  "Dite ciascuno tre frasi vere che iniziano con «Noi», per esempio «Noi due sentiamo...» oppure «Noi abbiamo la fortuna di...».",
+  "Completa questa frase: «Vorrei avere qualcuno con cui condividere...».",
+  "Se diventassimo grandi amici, cosa vorresti che sapessi di te?",
+  "A turno, dite cosa vi piace l'uno dell'altra, con la stessa sincerità con cui lo direste a una persona appena conosciuta.",
+  "Racconta all'altra persona un momento imbarazzante della tua vita. Ridere è permesso.",
+  "Quand'è l'ultima volta che hai pianto davanti a qualcuno? E quando hai pianto da solo o da sola?",
+  "Dì all'altra persona qualcosa che ti piace già di lei.",
+  "C'è qualcosa di troppo serio per poterci scherzare? Cosa?",
+  "C'è qualcosa che ti dispiacerebbe non aver mai detto a qualcuno?",
+  "La tua casa va a fuoco. Tutte le persone che ami sono al sicuro e hai il tempo di portare via una sola cosa. Cosa prendi, e perché?",
+  "Nella tua famiglia, per quale persona temi di più la perdita, e cosa vorresti che sapesse di ciò che provi?",
+  "Condividi un problema personale e chiedi all'altra persona come lo affronterebbe. Poi chiedile come ti sembra che tu stia vivendo quel problema.",
+];
+
 const packOf = (i: number) => (i < 12 ? "fl_1" : i < 24 ? "fl_2" : "fl_3");
 
 export const ITEMS: Item[] = EN.map((en, i) => ({
   p: packOf(i),
-  t: { en: [en], es: [ES[i]], pt: [PT[i]], tr: [TR[i]], fr: [FR[i]], de: [DE[i]], pl: [en] },
+  t: { en: [en], es: [ES[i]], pt: [PT[i]], tr: [TR[i]], fr: [FR[i]], de: [DE[i]], pl: [en], it: [IT[i]] },
 }));

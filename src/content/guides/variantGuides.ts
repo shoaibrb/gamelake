@@ -715,6 +715,124 @@ export const variantGuides: Record<Locale, Record<string, Guide>> = {
       ],
     },
   },
+  it: {
+    "solitaire-turn-3": {
+      intro:
+        "Il Solitario Klondike a 3 carte è il Solitario classico in cui il mazzo si gira tre carte alla volta e si può giocare solo quella in cima. È il modo tradizionale di giocare e un bel salto rispetto alla versione a 1 carta. Ogni distribuzione è stata controllata da un risolutore, quindi ogni partita che avvii si può vincere.",
+      howTo: [
+        "Porta tutte le 52 carte sulle quattro basi in alto, costruendo ogni seme dall'Asso al Re.",
+        "Sulle sette colonne costruisci in ordine decrescente alternando i colori (un 9 rosso su un 10 nero). Una sequenza intera di carte scoperte si sposta in blocco e solo un Re può occupare una colonna vuota.",
+        "Tocca il mazzo per girare tre carte. Solo la carta in cima alle tre è libera da giocare; quando la giochi, si libera quella sotto.",
+        "Quando il mazzo finisce, tocca lo spazio vuoto per rigirare gli scarti e ripassarli, quante volte ti serve.",
+        "Le distribuzioni Medio sono le più gentili con la pesca a 3; quelle Difficile sono state le più lunghe da risolvere per il nostro risolutore. Annulla è sempre a portata di mano, e con Insegnami Hops ti indica una buona mossa e ti spiega perché.",
+      ],
+      tips: [
+        "Impara a memoria il mazzo: con tre carte alla volta vedi una carta ogni tre, quindi a ogni giro escono sempre le stesse carte finché non ne giochi una dagli scarti. Giocare una sola carta dagli scarti cambia tutto l'ordine e porta nuove carte a portata di mano.",
+        "Prima di girare il mazzo, fai tutte le mosse utili sul tavolo. Una carta liberata in una colonna può sbloccare la carta degli scarti che ti serve.",
+        "Tieni vuota una colonna solo quando hai un Re pronto da metterci.",
+        "Non mandare a casa le carte basse troppo in fretta. Un 3 o un 4 sul tavolo può essere l'unico posto dove far andare una carta degli scarti dell'altro colore.",
+      ],
+      faq: [
+        ["Cos'è il Klondike a 3 carte?", "È il Solitario Klondike giocato con la pesca a tre: a ogni tocco sul mazzo si girano tre carte e solo quella in cima si può giocare. Si chiama anche pesca a 3 o Solitario a 3 carte."],
+        ["Il Solitario a 3 carte è più difficile di quello a 1 carta?", "Sì. A ogni giro puoi raggiungere solo una carta ogni tre, quindi pianificare conta molto di più. Su GameLake ogni distribuzione a 3 carte è stata risolta prima da un computer, quindi esiste sempre un modo per vincere."],
+        ["Quante volte posso ripassare il mazzo?", "Quante volte vuoi. Quando il mazzo è vuoto, tocca il suo spazio per rigirare gli scarti."],
+        ["Dove posso giocare a quello a 1 carta?", "Nella pagina principale del Solitario: Facile e la partita del giorno girano una carta alla volta."],
+      ],
+    },
+    "spider-4-suits": {
+      intro:
+        "Il Solitario Spider a 4 semi è la versione da esperti dello Spider: tutti e quattro i semi, due mazzi e dieci colonne, e solo le sequenze di un unico seme si spostano insieme. Servono pazienza e tanti Annulla, e non tutte le distribuzioni a 4 semi si possono vincere: è proprio questo che rende la vittoria così bella.",
+      howTo: [
+        "Vengono distribuite 104 carte: 54 in dieci colonne, con solo l'ultima carta di ognuna scoperta, e 50 restano nel mazzo per altre cinque distribuzioni.",
+        "Metti qualsiasi carta su una carta di valore immediatamente superiore, di qualunque seme. Un 7 di cuori può andare su un 8 di fiori.",
+        "Solo una sequenza dello stesso seme, in ordine, si sposta in blocco. Le sequenze miste vanno smontate una carta alla volta.",
+        "Completa una sequenza dal Re all'Asso in un solo seme e lascia il tavolo. Elimina tutte e otto le sequenze per vincere.",
+        "Tocca il mazzo per distribuire una carta su ogni colonna (non se una colonna è vuota). I pulsanti dei livelli passano da 1 a 2 a 4 semi in qualsiasi momento.",
+      ],
+      tips: [
+        "Costruisci per seme ogni volta che puoi scegliere. Una sequenza dello stesso seme si può spostare; una mista resta bloccata finché non la sbrogli.",
+        "Le colonne vuote sono il tuo strumento migliore. Usane una per spostare le sequenze e girare le carte coperte prima di riempirla definitivamente.",
+        "Parti dalle colonne con più carte coperte: nascondono le carte che ti serviranno dopo.",
+        "Prima di distribuire una nuova riga, fai ordine: ogni distribuzione mette una carta su ogni colonna e può seppellire una sequenza che stavi per completare.",
+        "Con 4 semi, prova una strada e usa Annulla se non porta da nessuna parte. Qui Annulla non ha limiti.",
+      ],
+      faq: [
+        ["Quanto è difficile lo Spider a 4 semi?", "È il livello più difficile dello Spider. Con quattro semi la maggior parte delle sequenze finisce mista, quindi hai molte meno mosse. I giocatori bravi vincono una buona parte delle partite, ma non tutte."],
+        ["Si possono vincere tutte le partite di Spider a 4 semi?", "No. Alcune distribuzioni a 4 semi non hanno proprio soluzione. Se sei bloccato dopo aver provato qualche strada con Annulla, inizia una nuova partita."],
+        ["Che differenza c'è tra 1, 2 e 4 semi?", "Il numero di semi nei due mazzi. Con 1 seme tutte le carte sono picche, quindi ogni sequenza si può spostare; con 2 semi circa la metà; con 4 semi devi costruire con attenzione per seme per riuscire a spostare qualcosa."],
+        ["È gratis?", "Sì. Gioca gratis al Solitario Spider a 4 semi nel browser, su telefono, tablet o computer, senza scaricare nulla e senza account."],
+      ],
+    },
+    "spider-1-suit": {
+      intro:
+        "Il Solitario Spider a 1 seme è la versione rilassata dello Spider: due mazzi di sole picche, così ogni sequenza che costruisci si può spostare. È il modo migliore per imparare come funziona lo Spider e la maggior parte delle partite si può vincere.",
+      howTo: [
+        "Vengono distribuite 104 picche: 54 in dieci colonne (solo l'ultima carta scoperta) e 50 restano nel mazzo per altre cinque distribuzioni.",
+        "Metti qualsiasi carta su una carta di valore immediatamente superiore. Con un solo seme, ogni sequenza in ordine si sposta in blocco.",
+        "Costruisci una sequenza completa dal Re all'Asso e lascia il tavolo. Elimina tutte e otto le sequenze per vincere.",
+        "Tocca il mazzo per distribuire una nuova carta su ogni colonna. Non puoi distribuire se una colonna è vuota.",
+        "Quando vuoi qualcosa di più impegnativo, passa a 2 o 4 semi con i pulsanti dei livelli.",
+      ],
+      tips: [
+        "Libera prima le carte coperte. Ognuna che giri ti dà più scelte.",
+        "Una colonna vuota ti permette di spezzare una sequenza lunga e ricostruirla in un posto migliore.",
+        "Metti le carte sulla carta più alta possibile: un 6 su un 7 è meglio che lasciarlo da solo.",
+        "Sfrutta le mosse che hai prima di distribuire una nuova riga; ogni distribuzione finisce sopra a tutte le colonne.",
+      ],
+      faq: [
+        ["Lo Spider a 1 seme è facile?", "È il livello più facile dello Spider e un ottimo punto di partenza. Devi comunque pianificare, ma quasi tutte le partite si possono vincere."],
+        ["Cosa significa 1 seme nel Solitario Spider?", "Entrambi i mazzi usano solo picche, quindi non devi mai preoccuparti di abbinare i semi: qualsiasi sequenza in ordine si può spostare."],
+        ["Come si vince al Solitario Spider?", "Completa otto sequenze dal Re all'Asso. Ogni sequenza finita lascia il tavolo e la partita è vinta quando il tavolo è libero."],
+        ["Posso giocare le versioni più difficili?", "Sì. Scegli 2 o 4 semi con i pulsanti sopra il tavolo, oppure apri la pagina del Solitario Spider a 4 semi."],
+      ],
+    },
+    "wordsearch-hard": {
+      intro:
+        "Cerca parole difficili per quando le solite griglie sono troppo facili. Difficile ti dà griglie 12×12 con parole in tutte e otto le direzioni, anche al contrario; Esperto sale a 14×14 con parole più lunghe, lettere prese dalle stesse parole nascoste e false piste che iniziano una parola e poi si perdono.",
+      howTo: [
+        "Trova tutte le parole dell'elenco nascoste nella griglia. Le parole possono andare in orizzontale, in verticale, in diagonale e al contrario.",
+        "Trascina il dito su una parola per cerchiarla, oppure tocca la prima lettera e poi l'ultima.",
+        "Difficile: griglia 12×12, 11 parole. Esperto: griglia 14×14, 12 parole di quattro lettere o più.",
+        "In Esperto, attenzione alle false piste: le prime lettere di una parola vera, disposte in un'altra direzione e poi interrotte. Controlla tutta la parola prima di trascinare.",
+        "Hai tre suggerimenti a partita, e con Insegnami Hops ti spiega qual è la parola più facile da individuare e perché.",
+      ],
+      tips: [
+        "Cerca la lettera più rara di una parola, non la prima. In Esperto la griglia è costruita con le lettere delle parole nascoste, quindi le iniziali comuni sono ovunque.",
+        "Controlla anche al contrario: leggi le ultime due lettere di una parola come una coppia, perché molte parole si nascondono da destra a sinistra o dal basso verso l'alto.",
+        "Scorri la griglia con un criterio, riga per riga o colonna per colonna, invece di saltare qua e là.",
+        "Le doppie (come LL, SS o EE) si notano più facilmente delle lettere singole. Cercale per prime.",
+      ],
+      faq: [
+        ["Cosa rende difficile un cerca parole?", "Una griglia più grande, più parole, parole in tutte e otto le direzioni anche al contrario e lettere che sembrano parole vere. Esperto le aggiunge tutte."],
+        ["In quante direzioni possono andare le parole?", "Otto: da sinistra a destra, da destra a sinistra, in su, in giù e le quattro diagonali."],
+        ["Cosa sono le false piste?", "In Esperto, nella griglia sono piazzati alcuni falsi inizi: l'inizio di una parola vera che si interrompe. Rendono molto più difficile cercare le lettere iniziali."],
+        ["È gratis?", "Sì. Il cerca parole difficile è gratis nel browser, su telefono o computer, senza scaricare nulla e senza account."],
+      ],
+    },
+    "wordsearch-kids": {
+      intro:
+        "Un cerca parole gratis per bambini, con lettere grandi, parole brevi di tutti i giorni e un'immagine accanto a ogni parola, così anche chi sta imparando a leggere sa cosa cercare. I temi sono animali domestici, animali della fattoria, frutta, giocattoli, colori e mezzi di trasporto.",
+      howTo: [
+        "Guarda le parole in basso. Ognuna ha un'immagine che ti aiuta.",
+        "Trova la parola tra le lettere, poi fai scorrere il dito su di essa, oppure tocca la prima lettera e poi l'ultima.",
+        "Quando trovi una parola, si illumina e viene cancellata dall'elenco. Trovale tutte per vincere!",
+        "6 × 6 nasconde 4 parole che vanno solo in orizzontale, da sinistra a destra. 8 × 8 nasconde 6 parole che vanno in orizzontale e in verticale.",
+        "Sei bloccato? Tocca Insegnami e Hops la tartaruga ti mostra dove inizia una parola.",
+      ],
+      tips: [
+        "Inizia con la griglia 6 × 6, poi prova la 8 × 8 quando ti sembra facile.",
+        "Cerca la prima lettera di una parola, poi controlla le lettere vicine.",
+        "Dì ogni parola a voce alta e indica la sua immagine prima di cercarla.",
+        "Per i grandi: lascia che il bambino faccia scorrere il dito e aiutalo leggendo le parole insieme.",
+      ],
+      faq: [
+        ["Per che età è questo cerca parole?", "Per i bambini che stanno imparando a leggere, più o meno dai 5 ai 9 anni. La griglia 6 × 6 è adatta ai principianti e la 8 × 8 è un passo avanti."],
+        ["I bambini hanno bisogno di un account?", "No. Si gioca subito nel browser, senza niente da scaricare e senza registrazione."],
+        ["I bambini possono giocare su tablet o telefono?", "Sì. La griglia è pensata per il touch, con lettere grandi facili da trascinare."],
+        ["Quali temi ci sono?", "Animali domestici, animali della fattoria, zoo, mare, frutta, cibo, giocattoli, colori, insetti, cielo e mezzi di trasporto, in sei lingue."],
+      ],
+    },
+  },
   pl: {
     "solitaire-turn-3": {
       intro:

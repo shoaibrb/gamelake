@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Karten in vier Paketen: Lieblingsdinge, Alltagsgewohnheiten, Träume und Über uns. Eine Runde nutzt 8 oder 12 davon; ihr könnt ein Paket wählen oder alles mischen."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a Quanto mi conosci? con il tuo partner. Ogni carta parla di te: scegli la risposta che ti rappresenta di più, poi indovina quale ha scelto il tuo partner per sé. È un modo leggero e divertente per scoprire cosa sapete già e cosa vi sorprende ancora. Niente download né account, funziona da telefono o da computer: condividete un solo telefono oppure giocate insieme online con un link. 80 carte in quattro pacchetti: Preferiti, Abitudini quotidiane, Sogni e Su di noi.",
+    howTo: [
+      "Scegli un pacchetto (o Mix) e 8 o 12 round, poi premi Inizia. Su un solo telefono vi alternate passandovelo; online ognuno usa il proprio telefono.",
+      "Ogni carta parla di te. Tocca la risposta che senti più vera per te. Resta segreta fino alla rivelazione.",
+      "Poi indovina quale risposta ha scelto il tuo partner per sé. Ogni risposta giusta ti fa guadagnare un punto.",
+      "La rivelazione mostra entrambe le risposte. Una coincidenza è un bel momento; uno sbaglio è una cosa nuova da imparare.",
+      "Alla fine vedi quanto vi conoscete e una cosa di cui vale la pena parlare. Rigioca per avere nuove carte.",
+    ],
+    tips: [
+      "Rispondi con sincerità, non con ciò che ti sembra più bello da dire. Il gioco è più divertente quando le risposte sono davvero tue.",
+      "Una risposta sbagliata non è un fallimento, è una scoperta. Chiedi perché ha scelto proprio quella.",
+      "Le coppie nuove possono iniziare con Preferiti e Abitudini quotidiane; Sogni e Su di noi vanno bene per una serata tranquilla a casa.",
+      "Siete a distanza? Crea un tavolo online e manda il link. Vedete le risposte nello stesso momento.",
+    ],
+    faq: [
+      ["Come si gioca a Quanto mi conosci? con il partner?", "Ogni carta ha una domanda su di te e quattro risposte. Scegliete entrambi in segreto quella che vi rappresenta di più, poi ognuno indovina cosa ha scelto l’altro. Dopo la rivelazione vedete le coincidenze e le sorprese."],
+      ["Possiamo giocare online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e le risposte vengono rivelate nello stesso momento."],
+      ["È gratis? Serve un account?", "È gratis, senza download e senza account. Funziona nel browser, da telefono, tablet o computer."],
+      ["Quante domande ci sono?", "Ci sono 80 carte in quattro pacchetti: Preferiti, Abitudini quotidiane, Sogni e Su di noi. Una partita ne usa 8 o 12, e puoi scegliere un solo pacchetto oppure mescolarli tutti."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj online za darmo w Jak dobrze mnie znasz? ze swoim partnerem. Każda karta jest o tobie: wybierz odpowiedź, która pasuje do ciebie najlepiej, a potem zgadnij, którą o sobie wybrał partner. To lekki, zabawny sposób, żeby sprawdzić, co już o sobie wiecie, a co nadal jest niespodzianką. Bez pobierania i konta, działa na telefonie i komputerze: grajcie na jednym telefonie albo razem online przez link. 80 kart w czterech pakietach: Ulubione, Codzienne nawyki, Marzenia i O nas.",

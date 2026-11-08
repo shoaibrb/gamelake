@@ -768,6 +768,98 @@ const pl: GolfStrings = {
   },
 };
 
+const it: GolfStrings = {
+  help: "Trascina all’indietro da dove vuoi per mirare e dare potenza, poi lascia. Vince chi fa meno colpi.",
+  helpRace:
+    "Le stesse nove buche per tutti. Vince chi fa meno colpi; finisci prima che scada il tempo.",
+  hole: "Buca",
+  par: "Par",
+  strokes: "Colpi",
+  total: "Totale",
+  putt: "Tira",
+  newCourse: "Nuovo percorso",
+  party: "2–4 giocatori",
+  players: (n) => `${n} giocatori`,
+  howMany: "Quanti giocatori?",
+  player: (n) => `Giocatore ${n}`,
+  passTo: (n) => `${n}, tocca a te!`,
+  even: "P",
+  names: {
+    ace: "Buca in uno!",
+    albatross: "Albatross!",
+    eagle: "Eagle!",
+    birdie: "Birdie!",
+    par: "Par",
+    bogey: "Bogey",
+    double: "Doppio bogey",
+    worse: "In buca",
+  },
+  doneTitle: "Percorso completato!",
+  doneBody: (s, p) =>
+    s < p
+      ? `${p - s} sotto il par. Hops è colpito!`
+      : s === p
+        ? "Proprio sul par. Ben giocato!"
+        : `${s - p} sopra il par. Ogni partita va meglio!`,
+  winner: (n) => `Vince ${n}!`,
+  tie: "Pareggio!",
+  partyBody: "Vince il percorso chi fa meno colpi.",
+  vsPar: "rispetto al par",
+  card: "Scheda punteggi",
+  practice:
+    "In questa partita ti hanno aiutato i tiri di «Insegnami» di Hops, quindi è un allenamento: non conta per il tuo record né per la classifica.",
+  race: {
+    intro: "Le stesse nove buche per tutti. Vince chi fa meno colpi.",
+    holes: (d, o) => `${d}/${o} buche`,
+    finished: (s) => `Finito in ${s} colpi. Aspetto gli altri…`,
+    wait: "Aspetto che gli altri finiscano…",
+    youWin: (y, t) => `Hai vinto: ${y} colpi contro ${t}!`,
+    theyWin: (n, t, y) => `Vince ${n}: ${t} colpi contro i tuoi ${y}.`,
+    draw: (n) => `Arrivo in parità: ${n} colpi a testa!`,
+  },
+  teach: {
+    power: { soft: "leggero", medium: "medio", firm: "deciso", full: "a tutta potenza" },
+    side: { left: "sinistro", right: "destro", top: "superiore", bottom: "inferiore" },
+    direct: (pw) => `Mira dritto alla buca con un tiro ${pw}.`,
+    bank: (side, pw) =>
+      `Rimbalza sul bordo ${side} con un tiro ${pw}, così la palla torna verso la buca.`,
+    post: (pw) =>
+      `Fai rimbalzare la palla sul paracolpi con un tiro ${pw}: la spinge verso la buca.`,
+    layup: (pw) =>
+      `Da qui non c’è un modo sicuro per entrare. Gioca un tiro ${pw} verso un punto buono, lontano dall’acqua, così il prossimo sarà corto.`,
+    via: {
+      log: "Questa linea passa oltre il tronco.",
+      mill: "Tira quando si apre il varco, così le pale non respingono la palla.",
+      slope: "La pendenza spinge la palla, e questa linea ne approfitta.",
+      sand: "Evita la sabbia, che ferma la palla di colpo.",
+      dock: "Resta sul pontile: oltre il bordo c’è un bel tuffo.",
+      corner: "Così gira l’angolo.",
+    },
+    timing: "Attenzione al tempismo: aspetta che la strada sia libera.",
+    take: "Usa il tiro di Hops",
+  },
+  hop: {
+    start: [
+      "Trascina indietro, lascia, plop!",
+      "Al minigolf vince chi va piano e con calma.",
+      "Trova la linea, poi la potenza!",
+    ],
+    good: ["Gran tiro!", "Uh, vicino!", "Bella linea!", "Liscio!"],
+    close: ["Basta un tocco!", "Quasi!"],
+    water: "Splash! Torni dov’eri, con un colpo in più.",
+    sand: "La sabbia frena subito. Da lì tira un po’ più forte.",
+    lip: "Troppo forte: è saltata sopra la buca!",
+    post: "Boing!",
+    picked: "Sono 10. Hops prende la palla: avanti con la prossima buca!",
+    ace: "BUCA IN UNO!",
+    under: "Sotto il par! Splendido!",
+    par: "Par. Solido!",
+    over: "In buca. Avanti con la prossima!",
+    win: "Che partita!",
+    lost: "Bella partita! Un’altra?",
+  },
+};
+
 export const golfStrings: Record<Locale, GolfStrings> = {
   en,
   es,
@@ -776,6 +868,7 @@ export const golfStrings: Record<Locale, GolfStrings> = {
   fr,
   de,
   pl,
+  it,
 };
 
 /** Hops' whole explanation for a lesson. */

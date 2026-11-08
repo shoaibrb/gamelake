@@ -3,6 +3,7 @@ import de from "./bank/de";
 import en from "./bank/en";
 import es from "./bank/es";
 import fr from "./bank/fr";
+import it from "./bank/it";
 import pl from "./bank/pl";
 import pt from "./bank/pt";
 import tr from "./bank/tr";
@@ -265,6 +266,48 @@ export const core: Record<Locale, [string, string][]> = {
     ["BOOT", "Schwimmt auf dem Wasser"],
     ["BLUME", "Blüht im Garten"],
   ],
+  it: [
+    ["RANA", "Verde saltatrice dello stagno"],
+    ["GIGLIO", "Fiore che galleggia sullo stagno"],
+    ["ANATRA", "Uccello che fa qua qua"],
+    ["CIGNO", "Elegante uccello bianco d’acqua"],
+    ["CANNA", "Erba alta sulla riva dell’acqua"],
+    ["LONTRA", "Giocosa nuotatrice del fiume"],
+    ["AIRONE", "Uccello pescatore dalle lunghe zampe"],
+    ["TARTARUGA", "Rettile con il guscio"],
+    ["CASTORO", "Roditore che costruisce dighe"],
+    ["ISOLA", "Terra circondata dall’acqua"],
+    ["TIGRE", "Grosso felino a strisce"],
+    ["ZEBRA", "Cavallo a strisce dell’Africa"],
+    ["PANDA", "Orso che mangia bambù"],
+    ["KOALA", "Abbracciaalberi australiano"],
+    ["CAMMELLO", "Animale del deserto con la gobba"],
+    ["MELA", "Il frutto che toglie il medico di torno"],
+    ["MANGO", "Dolce frutto tropicale con il nocciolo"],
+    ["LIMONE", "Agrume giallo e aspro"],
+    ["PESCA", "Frutto estivo vellutato"],
+    ["MELONE", "Grosso frutto succoso con la buccia"],
+    ["UVA", "Frutto che cresce a grappoli"],
+    ["PIOGGIA", "Acqua che cade dalle nuvole"],
+    ["NEVE", "Fiocchi di ghiaccio"],
+    ["TEMPESTA", "Tuoni e fulmini"],
+    ["NUVOLA", "Batuffolo bianco nel cielo"],
+    ["ARCOBALENO", "Sette colori dopo la pioggia"],
+    ["TENNIS", "Gioco con racchette e rete"],
+    ["SCACCHI", "Il gioco di re e regine"],
+    ["TAVOLO", "Mobile su cui si mangia"],
+    ["SEDIA", "Qualcosa su cui sedersi"],
+    ["OROLOGIO", "Ti dice che ore sono"],
+    ["SPECCHIO", "Mostra il tuo riflesso"],
+    ["FINESTRA", "Vetro in una parete"],
+    ["FORNO", "Dove si cuoce il pane"],
+    ["PIANO", "Strumento con tasti bianchi e neri"],
+    ["FIUME", "Acqua che scorre verso il mare"],
+    ["OCEANO", "Enorme distesa di acqua salata"],
+    ["LUNA", "Illumina il cielo notturno"],
+    ["STELLA", "Brilla, brilla, piccola ___"],
+    ["BARCA", "Galleggia sull’acqua"],
+  ],
   pl: [
     ["ŻABA", "Zielony skoczek znad stawu"],
     ["LILIA", "Kwiat pływający po stawie"],
@@ -317,6 +360,7 @@ export const keyboards: Record<Locale, string[]> = {
   tr: ["QWERTYUIOPĞÜ", "ASDFGHJKLŞİ", "ZXCVBNMÖÇ"],
   fr: ["AZERTYUIOP", "QSDFGHJKLM", "WXCVBN"],
   de: ["QWERTZUIOPÜ", "ASDFGHJKLÖÄ", "YXCVBNM"],
+  it: ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"],
   pl: ["WERTYUIOPĄĘ", "ASDFGHJKLŁÓ", "ZCBNMĆŃŚŹŻ"],
 };
 
@@ -332,7 +376,7 @@ export function normalizeKey(ch: string, locale: Locale): string {
   return u.length === 1 ? u : "";
 }
 
-const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl };
+const banks: Record<Locale, string> = { en, es, pt, tr, fr, de, pl, it };
 
 /**
  * Every word with its clue: the core list plus the language's bank (bank/<locale>.ts), keeping only

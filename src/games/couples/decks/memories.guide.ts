@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Wie viele Fragen gibt es?", "80 Karten in vier Paketen zu je 20: Wie alles begann, Lieblingsmomente, Gemeinsam wachsen und Der Blick nach vorn. Eine Runde nutzt 10 oder 20 davon."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online a La nostra storia: Memory Lane con il tuo partner: domande di coppia che ti riportano a come vi siete conosciuti, ai vostri momenti più belli e ai sogni che vi aspettano. Giocate sullo stesso telefono, oppure insieme online con un link. È un bel modo per festeggiare un anniversario o San Valentino, e funziona benissimo sia per le coppie nuove sia per quelle di lunga data. 80 carte in quattro mazzi: Com’è iniziata, Momenti preferiti, Crescere insieme e Guardare avanti.",
+    howTo: [
+      "Scegli un mazzo (o Mix) e quante carte vuoi, poi premi Inizia. Sullo stesso telefono leggete a turno; online ognuno usa il proprio telefono.",
+      "Leggi la carta ad alta voce. Ognuno racconta la propria versione della storia, breve o lunga come preferisce.",
+      "Fate caso alle differenze. Ricordare lo stesso giorno in due modi diversi è metà del divertimento.",
+      "Tocca Carta successiva quando siete pronti ad andare avanti, oppure fermatevi quando la conversazione vuole prendere un’altra strada.",
+      "Alla fine, continuate con una nuova serie, oppure scegliete il mazzo più adatto al vostro umore.",
+    ],
+    tips: [
+      "Non ci sono risposte giuste. Se ricordi le cose in modo diverso, racconta la tua versione e ascolta la sua.",
+      "Guardare vecchie foto mentre giocate fa tornare in mente dettagli che avevate dimenticato entrambi.",
+      "Per un anniversario, parti da Com’è iniziata e chiudi con Guardare avanti.",
+      "Usa le carte di Guardare avanti come occasione per organizzare qualcosa di piccolo per il mese prossimo.",
+    ],
+    faq: [
+      ["Che cos’è La nostra storia: Memory Lane?", "È un gioco di carte gratuito con domande sui ricordi della vostra storia, pensato per le coppie. Leggi ogni carta ad alta voce e racconti la tua versione: come vi siete conosciuti, i momenti preferiti, cosa avete imparato e cosa vi aspetta."],
+      ["Va bene per un anniversario o per San Valentino?", "Sì, è stato fatto proprio per questo. Le carte vanno bene per qualsiasi anniversario, dai primi mesi insieme a tanti anni, e nulla dà per scontati matrimonio o figli."],
+      ["Possiamo giocare online in coppia?", "Sì. Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno usa il proprio telefono e vedete la stessa carta nello stesso momento. È gratis, senza download né account, da telefono o da computer."],
+      ["Quante domande ci sono?", "Ci sono 80 carte in quattro mazzi da 20: Com’è iniziata, Momenti preferiti, Crescere insieme e Guardare avanti. Una partita ne usa 10 o 20."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj w Naszą historię za darmo online ze swoją drugą połówką: pytania o wasz związek, które cofną was do dnia, w którym się poznaliście, najlepszych chwil i wspólnych marzeń. Graj na jednym telefonie albo razem online przez link. To świetny sposób na świętowanie rocznicy czy walentynek i sprawdza się zarówno u nowych par, jak i u tych z długim stażem. 80 kart w czterech paczkach: Jak to się zaczęło, Ulubione chwile, Wspólny rozwój i Co przed nami.",

@@ -140,6 +140,29 @@ export const GUIDE: Record<Locale, DeckGuide> = {
       ["Müssen wir jede Frage beantworten?", "Nein. Überspringt, was sich nicht gut anfühlt. Die Karten zu Kindern und Familie sind freiwillig und offen formuliert, ohne Erwartungen."],
     ],
   },
+  it: {
+    intro:
+      "Gioca gratis online alle domande per il primo appuntamento: un mazzo di domande semplici, divertenti e profonde per conoscere una persona nuova. Usalo insieme su un solo telefono oppure gioca online con un link, senza scaricare niente e senza account, da telefono o da computer. Va bene per un primo appuntamento, per amici che stanno diventando qualcosa di più e per coppie di lunga data che vogliono ritrovarsi. 100 carte in quattro pacchetti: Per rompere il ghiaccio, Divertenti e «e se...», Ciò che conta e Più vicini.",
+    howTo: [
+      "Scegli un pacchetto (o Mix) e quante carte giocare, 10 o 20, poi premi Start. Su un solo telefono ve lo passate avanti e indietro; online ognuno vede la stessa carta sul proprio schermo.",
+      "A turno, leggete la carta ad alta voce. Rispondete tutti e due, con tutti i dettagli che volete o anche poche parole.",
+      "Fai una domanda in più prima di andare avanti. La domanda è solo l’inizio della conversazione.",
+      "Salta le carte che non ti ispirano. Non c’è punteggio e non esistono risposte giuste.",
+      "Quando le carte finiscono, inizia un altro pacchetto oppure continua con Più vicini per chiudere la serata con qualcosa di dolce.",
+    ],
+    tips: [
+      "Comincia con Per rompere il ghiaccio e sali di livello. Tieni Ciò che conta e Più vicini per quando siete tutti e due rilassati.",
+      "Chiedi perché. I momenti più belli nascono dalle domande che fai dopo, non dalla carta in sé.",
+      "Rispondi con sincerità ma coi tuoi tempi. Saltare una carta va sempre bene.",
+      "Non è un primo appuntamento? Usalo durante una passeggiata, un lungo viaggio in auto o una serata tranquilla per scoprire cose che non avevi mai chiesto.",
+    ],
+    faq: [
+      ["Quali sono delle buone domande da fare al primo appuntamento?", "Parti leggero: lavoro, weekend, cibo e posti che ami. Poi prova dei «e se...» giocosi e qualche domanda su ciò che conta per te. In questo mazzo ci sono 100 carte divise in questi passaggi."],
+      ["Possiamo usare queste domande se ci conosciamo già?", "Sì. Vanno benissimo per amici che stanno diventando qualcosa di più e per coppie di lunga data che vogliono ritrovarsi. Anche le persone che conosci bene hanno risposte che non hai ancora sentito."],
+      ["Come si gioca online alle domande per il primo appuntamento?", "Scegli Online, poi Sfida un amico, e manda il link al tuo partner. Ognuno gioca sul proprio telefono e vedete le stesse carte nello stesso momento. Puoi anche usare un solo telefono in due."],
+      ["Dobbiamo rispondere a tutte le domande?", "No. Salta tutto ciò che non ti convince. Le carte su figli e famiglia hanno parole delicate e non danno nulla per scontato."],
+    ],
+  },
   pl: {
     intro:
       "Zagraj online za darmo w Pytania na pierwszą randkę: talia łatwych, zabawnych i ważnych pytań, dzięki którym poznasz kogoś nowego. Graj razem na jednym telefonie albo online przez link, bez pobierania i bez konta, na telefonie lub komputerze. Sprawdzi się na pierwszej randce, gdy znajomość zmienia się w coś więcej, i u długich par, które chcą znów się do siebie zbliżyć. 100 kart w czterech zestawach: Łatwe na przełamanie lodów, Zabawa i „co by było, gdyby”, Co się liczy oraz Coraz bliżej.",

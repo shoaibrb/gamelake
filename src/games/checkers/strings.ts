@@ -363,6 +363,62 @@ export const checkersStrings: Record<Locale, CheckersStrings> = {
         "Dieser Zug ist sicher: Nichts kann ihn schlagen, und er rückt näher an die Damenreihe.",
     },
   },
+  it: {
+    board: "Scacchiera della dama",
+    help: "Tocca o trascina una pedina verde acqua su una casella luminosa. Si gioca con le regole classiche 8×8: le pedine muovono in diagonale in avanti, la presa è obbligatoria, le dame muovono in entrambe le direzioni.",
+    green: "Verde acqua",
+    wood: "Avorio",
+    greenTurn: "Tocca al verde acqua",
+    woodTurn: "Tocca all’avorio",
+    greenWins: "Vince il verde acqua!",
+    woodWins: "Vince l’avorio!",
+    mustJump:
+      "Devi mangiare! Nella dama la presa è obbligatoria, quindi uno dei pezzi luminosi deve catturare.",
+    ouch: (n) => (n >= 3 ? "Una tripla presa?! Ahi!" : "Una doppia presa! Ahi!"),
+    combo: (n) => (n >= 3 ? "Tripla presa!" : "Doppia presa! Hehe!"),
+    crownYou: "Oh oh, ti sei fatto una dama! Ora può muoversi anche all’indietro.",
+    crownHop: "Incoronami! Ora posso saltare in entrambe le direzioni.",
+    crowned: "Incoronata! Una dama si muove in entrambe le direzioni.",
+    onlineGreen: "In questa partita sei verde acqua, quindi inizi tu.",
+    onlineWood: "In questa partita sei avorio. Inizia il verde acqua, poi tocca a te.",
+    reason: {
+      captured: "Tutti i pezzi sono stati catturati",
+      blocked: "Nessuna mossa disponibile",
+      quiet: "40 mosse a testa senza catture",
+      repeat: "La stessa posizione si è ripetuta tre volte",
+    },
+    opp: { hop: "Hops", friend: "il tuo avversario" },
+    teach: {
+      multi: (_, n) =>
+        `Mangia con questo pezzo: devi comunque catturare, e questo ne prende ${n} di fila!`,
+      onlyJump: () =>
+        "Devi catturare quando puoi, e questa è la tua unica presa. Prendila!",
+      jumpSetup: () =>
+        "La presa è obbligatoria. Questa presa arriva in una posizione sicura e prepara un’altra presa al prossimo turno.",
+      jumpSafe: (o) =>
+        `La presa è obbligatoria. Fai questa: arriva dove ${o} non può mangiarti a sua volta.`,
+      jump: () =>
+        "La presa è obbligatoria. Tra tutte le tue prese, questa è la più conveniente.",
+      crown: () =>
+        "Muoviti qui per farti incoronare! Una dama può muoversi sia all’indietro sia in avanti.",
+      trade: (o) =>
+        `Offri uno scambio: ${o} deve mangiare questo pezzo, e poi mangi subito tu.`,
+      escape: () =>
+        "Questo pezzo era in pericolo. Spostandolo qui lo metti fuori portata.",
+      block: (o) =>
+        `${cap(o)} stava per mangiare uno dei tuoi pezzi. Questa mossa chiude il varco.`,
+      threat: () =>
+        "Questa mossa è sicura, e al prossimo turno minaccia di mangiare uno dei pezzi avversari.",
+      backRow: (o) =>
+        `Tieni la tua ultima fila a casa così ${o} non può incoronare. Muovi invece questo pezzo: è al sicuro.`,
+      edge: () =>
+        "Spostati verso il bordo: un pezzo sul lato della scacchiera non può essere mangiato.",
+      king: () =>
+        "Manda la tua dama a caccia dei pezzi avversari. Le dame sono i cacciatori migliori perché si muovono in entrambe le direzioni.",
+      safe: () =>
+        "Questa mossa è sicura: nessuno può mangiare il pezzo, e si avvicina al lato opposto per incoronare.",
+    },
+  },
   pl: {
     board: "Plansza do warcabów",
     help: "Dotknij turkusowego pionka albo przeciągnij go na podświetlone pole. Gramy w klasyczne warcaby 8×8: pionki idą po skosie do przodu, bicie jest obowiązkowe, a damki chodzą w obie strony.",
