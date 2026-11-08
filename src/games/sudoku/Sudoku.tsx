@@ -4,6 +4,7 @@ import { useFullFit } from "../shared/useFullFit";
 import { SceneBackdrop } from "../shared/SceneBackdrop";
 import { TeachButton } from "../shared/TeachButton";
 import { EmbedEndBrand } from "../shared/GameShell";
+import { EndReportLink } from "../shared/ReportLink";
 import { SponsorEndBrand } from "../shared/SponsorMark";
 import { PeekBar, SeeBoardButton, useEndPeek } from "../shared/EndPeek";
 import {
@@ -1207,6 +1208,7 @@ export function Sudoku({ locale }: { locale: Locale }) {
               </div>
               <SeeBoardButton locale={locale} onClick={() => setPeekWin(true)} />
               <SponsorEndBrand locale={locale} />
+              <EndReportLink locale={locale} />
               <EmbedEndBrand locale={locale} />
             </div>
           </div>

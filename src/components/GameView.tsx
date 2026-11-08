@@ -6,7 +6,7 @@ import { GameArt } from "./GameArt";
 import { GameBody } from "./GameBody";
 import { PlayerFrame } from "./PlayerFrame";
 import { OfflineDownloadButton } from "./Offline";
-import { ReportProblemButton } from "./ReportProblem";
+import { ReportProblemHost, ReportProblemStrip } from "./ReportProblem";
 import { creditStrings } from "@/lib/developerStrings";
 import { Leaderboard } from "./Leaderboard";
 import { PageTracker } from "./PageTracker";
@@ -165,13 +165,11 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
               extra={
                 <>
                   <OfflineDownloadButton locale={locale} game={game} place="cornerAlone" />
-                  <ReportProblemButton locale={locale} game={game} place="corner" />
                 </>
               }
               appExtra={
                 <>
                   <OfflineDownloadButton locale={locale} game={game} place="bar" />
-                  <ReportProblemButton locale={locale} game={game} place="bar" />
                 </>
               }
             >
@@ -287,6 +285,8 @@ export function GameView({ locale, game, variant }: { locale: Locale; game: Game
                 <p className={s.muted}>{blurb}</p>
               </section>
             )}
+            <ReportProblemStrip locale={locale} />
+            <ReportProblemHost locale={locale} game={game} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{

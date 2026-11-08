@@ -12,29 +12,38 @@ import c from "./contribute.module.css";
 /** The four problem kinds: the first two are bugs; wrong translation and wrong rule arrive as corrections. */
 const KIND_FOR = ["bug", "bug", "correction", "correction"] as const;
 
+/** The event the end card's "Report a problem" link sends; the host below opens the sheet. */
+const REPORT_EVENT = "gl:report";
+
 /**
- * The flag button in the player's corner (beside Download) and the bottom sheet it opens. The game, language,
- * device and browser go with the report automatically. Wrong-translation and wrong-rule reports arrive as
- * corrections (with the game and the page) so staff can fix the guide or the locale file.
+ * Mounted once on a game page: opens the report sheet when the strip under the guide, or the link on the end
+ * card inside the game, asks for it. The game, language, device and browser go with the report automatically.
+ * Wrong-translation and wrong-rule reports arrive as corrections (with the game and the page) so staff can fix
+ * the guide or the locale file.
  */
-export function ReportProblemButton({ locale, game, place }: { locale: Locale; game: Game; place: "corner" | "bar" }) {
-  const t = contributeStrings[locale].report;
+export function ReportProblemHost({ locale, game }: { locale: Locale; game: Game }) {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const on = () => setOpen(true);
+    window.addEventListener(REPORT_EVENT, on);
+    return () => window.removeEventListener(REPORT_EVENT, on);
+  }, []);
+  return open ? <ReportSheet locale={locale} game={game} onClose={() => setOpen(false)} /> : null;
+}
+
+/** "Something not working in this game? Report a problem": the quiet line after the page's guide. */
+export function ReportProblemStrip({ locale }: { locale: Locale }) {
+  const t = contributeStrings[locale].report;
   return (
-    <>
-      <button
-        type="button"
-        className={`${c.reportBtn} ${place === "bar" ? c.reportBar : ""}`}
-        onClick={() => setOpen(true)}
-        aria-label={t.button}
-        title={t.button}
-      >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <div className={c.reportStrip}>
+      <span>{t.strip}</span>
+      <button type="button" className={c.reportLink} onClick={() => window.dispatchEvent(new Event(REPORT_EVENT))}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
         </svg>
+        {t.button}
       </button>
-      {open && <ReportSheet locale={locale} game={game} onClose={() => setOpen(false)} />}
-    </>
+    </div>
   );
 }
 

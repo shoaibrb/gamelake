@@ -425,38 +425,38 @@
   color: var(--splash-text);
 }
 
-/* Report a problem: flag button in the player corner, and the sheet */
-.reportBtn {
-  position: absolute;
-  top: -14px;
-  right: 102px;
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+/* Report a problem: a quiet strip under the game guide, and the sheet it opens */
+.reportStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 12px 16px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.reportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: var(--surface-raised);
+  background: none;
   color: var(--ink);
-  box-shadow: 0 0 0 2px var(--line), 0 3px 10px rgba(0, 0, 0, 0.35);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.reportBtn:hover {
+.reportLink:hover {
   color: var(--splash-text);
-}
-.reportBtn:active {
-  transform: scale(0.92);
-}
-.reportBar {
-  position: fixed;
-  top: calc(8px + env(safe-area-inset-top));
-  right: calc(176px + env(safe-area-inset-right));
-  z-index: 950;
-  border-radius: 10px;
-  background: #183340;
-  box-shadow: none;
 }
 .scrim {
   position: fixed;

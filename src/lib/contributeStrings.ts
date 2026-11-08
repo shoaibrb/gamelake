@@ -34,7 +34,7 @@ export type ContributeStrings = {
   bug: { eyebrow: string; title: string; game: string; pick: string; other: string; what: string; whatHelp: string; email: string; emailHelp: string; device: string; send: string };
   idea: { eyebrow: string; title: string; name: string; nameHelp: string; how: string; howHelp: string; mode: string; modes: [string, string, string, string]; send: string };
   thanks: { title: string; body: string; signIn: string; join: string; empty: string; roles: Record<string, string> };
-  report: { title: string; button: string; kinds: [string, string, string, string]; what: string; whatHelp: string; note: string; noteSigned: string; send: string; close: string };
+  report: { title: string; button: string; strip: string; kinds: [string, string, string, string]; what: string; whatHelp: string; note: string; noteSigned: string; send: string; close: string };
   account: { wallLabel: string; wallHelp: string; wallSaved: string };
   form: { sending: string; sent: string; sentBody: string; again: string; errorGeneric: string; errorSlow: string; errorField: string };
   email: string;
@@ -124,6 +124,7 @@ const en: ContributeStrings = {
   report: {
     title: "Report a problem",
     button: "Report a problem",
+    strip: "Something not working in this game?",
     kinds: ["Does not work", "Looks wrong", "Wrong translation", "Wrong rule"],
     what: "What happened?",
     whatHelp: "What did you tap, and what did you expect?",
@@ -219,6 +220,7 @@ const es: ContributeStrings = {
   report: {
     title: "Avisar de un problema",
     button: "Avisar de un problema",
+    strip: "¿Algo no funciona en este juego?",
     kinds: ["No funciona", "Se ve mal", "Traducción incorrecta", "Regla incorrecta"],
     what: "¿Qué pasó?",
     whatHelp: "¿Qué tocaste y qué esperabas?",
@@ -314,6 +316,7 @@ const pt: ContributeStrings = {
   report: {
     title: "Avisar de um problema",
     button: "Avisar de um problema",
+    strip: "Algo não funciona neste jogo?",
     kinds: ["Não funciona", "Parece errado", "Tradução errada", "Regra errada"],
     what: "O que aconteceu?",
     whatHelp: "O que você tocou e o que esperava?",
@@ -409,6 +412,7 @@ const trl: ContributeStrings = {
   report: {
     title: "Sorun bildir",
     button: "Sorun bildir",
+    strip: "Bu oyunda bir şey çalışmıyor mu?",
     kinds: ["Çalışmıyor", "Yanlış görünüyor", "Yanlış çeviri", "Yanlış kural"],
     what: "Ne oldu?",
     whatHelp: "Neye dokundun, ne bekliyordun?",
@@ -504,6 +508,7 @@ const fr: ContributeStrings = {
   report: {
     title: "Signaler un problème",
     button: "Signaler un problème",
+    strip: "Quelque chose ne marche pas dans ce jeu ?",
     kinds: ["Ne marche pas", "S'affiche mal", "Mauvaise traduction", "Mauvaise règle"],
     what: "Que s'est-il passé ?",
     whatHelp: "Qu'avez-vous touché, et que pensiez-vous voir ?",
@@ -599,6 +604,7 @@ const de: ContributeStrings = {
   report: {
     title: "Problem melden",
     button: "Problem melden",
+    strip: "Etwas funktioniert in diesem Spiel nicht?",
     kinds: ["Funktioniert nicht", "Sieht falsch aus", "Falsche Übersetzung", "Falsche Regel"],
     what: "Was ist passiert?",
     whatHelp: "Worauf hast du getippt, und was hast du erwartet?",
@@ -694,6 +700,7 @@ const pl: ContributeStrings = {
   report: {
     title: "Zgłoś problem",
     button: "Zgłoś problem",
+    strip: "Coś nie działa w tej grze?",
     kinds: ["Nie działa", "Wygląda źle", "Złe tłumaczenie", "Zła zasada"],
     what: "Co się stało?",
     whatHelp: "Co kliknąłeś i czego się spodziewałeś?",
@@ -789,6 +796,7 @@ const it: ContributeStrings = {
   report: {
     title: "Segnala un problema",
     button: "Segnala un problema",
+    strip: "Qualcosa non funziona in questo gioco?",
     kinds: ["Non funziona", "Sembra sbagliato", "Traduzione sbagliata", "Regola sbagliata"],
     what: "Cosa è successo?",
     whatHelp: "Cosa hai toccato e cosa ti aspettavi?",

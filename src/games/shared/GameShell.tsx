@@ -23,6 +23,7 @@ import { PeekBar, SeeBoardButton, useEndPeek } from "./EndPeek";
 import { ACH_EVENT } from "./achievements";
 import { retentionStrings } from "@/lib/retentionStrings";
 import { embedBarStrings } from "@/lib/developerStrings";
+import { EndReportLink } from "./ReportLink";
 import { useEmbed } from "./EmbedContext";
 import {
   levelFromXp,
@@ -469,6 +470,7 @@ export function GameShell(p: Props) {
               <div className={s.endFoot}>
                 <SeeBoardButton locale={p.locale} onClick={() => setPeeking(true)} />
                 <SponsorEndBrand locale={p.locale} />
+                <EndReportLink locale={p.locale} />
                 <EmbedEndBrand locale={p.locale} />
               </div>
             </div>
