@@ -90,6 +90,39 @@ function ready(): AudioContext | null {
   return a;
 }
 
+/** For a game's own sound effects: the running context and the output (null when muted or locked). */
+export function sfxOut(): { a: AudioContext; out: AudioNode } | null {
+  const a = ready();
+  return a && master ? { a, out: master } : null;
+}
+
+/**
+ * A game's own background music. `play` schedules one bar starting at `t` into `out` and returns the
+ * bar's length in seconds. Without one, the shared lake music plays.
+ */
+export type MusicTrack = {
+  play: (a: AudioContext, t: number, out: AudioNode, bar: number, intensity: number) => number;
+  /** Loudness of this track (the lake music is 0.9). */
+  gain: number;
+};
+let track: MusicTrack | null = null;
+let intensity = 0;
+/** Use a game's own music while its screen is open (null: back to the lake music). */
+export function setMusicTrack(t: MusicTrack | null) {
+  if (track === t) return;
+  track = t;
+  intensity = 0;
+  bar = 0;
+  if (musicTimer) {
+    stopMusic();
+    if (prefs.music && unlocked && musicWanted) setTimeout(startMusic, 650);
+  }
+}
+/** How busy the game's music should be (0 calm … 1 frantic); read at the next bar. */
+export function setMusicIntensity(v: number) {
+  intensity = v;
+}
+
 /** Stops the music outright (used when a game screen unmounts). */
 export function releaseMusic() {
   musicWanted = false;
@@ -215,6 +248,12 @@ function padVoice(a: AudioContext, freq: number, start: number, dur: number, out
 function scheduleBar() {
   const a = ac();
   if (!a || !musicGain || !prefs.music) return;
+  if (track) {
+    const len = track.play(a, a.currentTime + 0.05, musicGain, bar, intensity);
+    bar++;
+    musicTimer = setTimeout(scheduleBar, len * 1000);
+    return;
+  }
   const BAR = 4.8;
   const t = a.currentTime + 0.05;
   const chord = CHORDS[bar % CHORDS.length];
@@ -263,14 +302,17 @@ function startMusic() {
   if (!a || musicTimer) return;
   if (!musicGain) {
     musicGain = a.createGain();
-    const lp = a.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.value = 1800;
-    musicGain.connect(lp).connect(master!);
+    if (track) musicGain.connect(master!);
+    else {
+      const lp = a.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = 1800;
+      musicGain.connect(lp).connect(master!);
+    }
   }
   musicGain.gain.cancelScheduledValues(a.currentTime);
   musicGain.gain.setValueAtTime(0.0001, a.currentTime);
-  musicGain.gain.exponentialRampToValueAtTime(0.9, a.currentTime + 2.5);
+  musicGain.gain.exponentialRampToValueAtTime(track ? track.gain : 0.9, a.currentTime + (track ? 1.2 : 2.5));
   scheduleBar();
 }
 

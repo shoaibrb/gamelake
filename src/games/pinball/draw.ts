@@ -818,11 +818,14 @@ export function drawDynamic(
     chevron(ctx, 271 + 226 * Math.cos(t), 300 + 226 * Math.sin(t), t + UP, rf || (rightLit && chase(k + 3, 6)), C.lime, 0.9);
   });
   // big arrows on the playfield pointing into each shot
-  chevron(ctx, 122, 636, toward(122, 636, 70, 580), leftLit && blink(), C.amber, 1.2);
-  chevron(ctx, 142, 662, toward(142, 662, 70, 580), leftLit && !blink(), C.amber, 1.2);
-  chevron(ctx, 430, 596, toward(430, 596, 477, 520), rightLit && blink(), C.lime, 1.2);
-  chevron(ctx, 202, 600, toward(202, 600, BAY_AT.x, BAY_AT.y), bayLit && blink(), C.lime, 1.1);
-  chevron(ctx, 210, 628, toward(210, 628, BAY_AT.x, BAY_AT.y), bayLit && !blink(), C.lime, 1.1);
+  // Each chain starts by the flipper that makes the shot (the opposite one: orbits are crossed shots)
+  // and fills towards the lane, so it reads as "from here, up there".
+  const fill = (k: number) => Math.floor(now / 140) % 6 >= k;
+  const chain = (pts: number[][], aim: number[], lit: boolean, col: string, s: number) =>
+    pts.forEach(([x, y], k) => chevron(ctx, x, y, toward(x, y, aim[0], aim[1]), lit && fill(k), col, s));
+  chain([[205, 742], [170, 702], [135, 662], [100, 622]], [70, 585], leftLit, C.amber, 1.1);
+  chain([[mx(205), 742], [mx(170), 702], [mx(135), 662], [mx(100), 622]], [477, 540], rightLit, C.lime, 1.1);
+  chain([[239, 672], [220, 628]], [BAY_AT.x, BAY_AT.y], bayLit, C.lime, 1.05);
   chevron(ctx, 352, 452, toward(352, 452, WHIRL.x, WHIRL.y), whirlLit && blink(), C.pink, 1.1);
   // the arrow column: one lit per drop target down, the top one blinks when the Whirlpool locks
   const downN = g.drops.filter(Boolean).length;
