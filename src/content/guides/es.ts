@@ -1517,7 +1517,7 @@ const es: GuideSet = {
     },
     burraco: {
       intro:
-        "Juega al Burraco gratis contra Hops: el juego de cartas italiano de estilo rummy para dos, con dos barajas y cuatro jokers. Baja escaleras y tríos, forma un burraco de siete cartas, coge tu pozzetto y cierra el primero. Elige una partida rápida a 1005 o una completa a 2005, y pulsa Enséñame si quieres que Hops te marque la mejor jugada.",
+        "Juega al Burraco gratis contra Hops: el juego de cartas italiano de estilo rummy para dos, con dos barajas y cuatro jokers. Baja escaleras y tríos, forma un burraco de siete cartas, coge tu pozzetto y cierra el primero. Elige una partida rápida a 1005 o una completa a 2005, y pulsa Enséñame si quieres que Hops te marque la mejor jugada. Juega uno contra uno, en parejas (dos contra dos, con Hops, Pip y Shelly en los otros asientos) o en línea con amigos y otros jugadores.",
       howTo: [
         "Cada jugador recibe 13 cartas. Otros dos montones de 11 cartas, los pozzetti, esperan en la mesa. Una carta empieza el descarte y el resto es el mazo.",
         "En tu turno roba una carta del mazo, o coge toda la pila de descartes si su carta de arriba encaja en una combinación (hay que usarla enseguida).",
@@ -1540,6 +1540,7 @@ const es: GuideSet = {
         ["¿Qué es el pozzetto?", "Un montón aparte de 11 cartas para cada bando. Cuando vacías la mano (bajando o descartando) coges tu pozzetto y sigues jugando. Si terminas la mano sin haberlo cogido, pierdes 100 puntos."],
         ["¿Puedo coger la pila de descartes cuando quiera?", "En tu robo, si la carta de arriba se puede bajar al instante, ya sea añadida a una combinación que tengas o junto a dos cartas de tu mano. Coges toda la pila y debes usar esa carta antes de acabar el turno."],
         ["¿Cómo se puntúa el Burraco?", "Cada carta bajada suma su valor: As 15, 2 20, joker 30, de 8 a Rey 10, de 3 a 7 cinco. Sumas los bonos de burraco (+200 limpio, +100 sucio), +100 por cerrar, y restas las cartas que te quedan y 100 si nunca cogiste el pozzetto."],
+        ["¿Se puede jugar al Burraco en parejas o en línea?", "Sí. Elige Parejas (2 contra 2) para la partida de cuatro: tú y Hops contra Pip y Shelly, 11 cartas cada uno, con combinaciones compartidas y un pozzetto por equipo. Pulsa En línea para jugar con un amigo u otra persona en una mesa de dos o de cuatro; Hops ocupa los asientos vacíos."],
       ],
     },
     pinochle: {

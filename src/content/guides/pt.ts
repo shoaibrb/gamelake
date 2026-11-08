@@ -1516,7 +1516,7 @@ const pt: GuideSet = {
     },
     burraco: {
       intro:
-        "Jogue Buraco grátis contra o Hops: o jogo de cartas italiano estilo rummy para dois, com dois baralhos e quatro coringas. Baixe sequências e trincas, forme um buraco de sete cartas, pegue o pozzetto e bata primeiro. Escolha uma partida rápida até 1005 ou completa até 2005, e toque em Me ensina para o Hops mostrar a melhor jogada.",
+        "Jogue Buraco grátis contra o Hops: o jogo de cartas italiano estilo rummy para dois, com dois baralhos e quatro coringas. Baixe sequências e trincas, forme um buraco de sete cartas, pegue o pozzetto e bata primeiro. Escolha uma partida rápida até 1005 ou completa até 2005, e toque em Me ensina para o Hops mostrar a melhor jogada. Jogue um contra um, em duplas (dois contra dois, com Hops, Pip e Shelly nos outros lugares) ou online com amigos e outros jogadores.",
       howTo: [
         "Cada jogador recebe 13 cartas. Dois montes extras de 11, os pozzetti, esperam na mesa. Uma carta começa o descarte e o resto é o monte.",
         "Na sua vez compre uma carta do monte, ou pegue todo o descarte se a carta de cima encaixar em um jogo (ela deve ser usada na hora).",
@@ -1539,6 +1539,7 @@ const pt: GuideSet = {
         ["O que é o pozzetto?", "Um monte separado de 11 cartas para cada lado. Quando você esvazia a mão (baixando ou descartando), pega o pozzetto e continua. Se terminar a mão sem pegá-lo, perde 100 pontos."],
         ["Posso pegar o descarte quando quiser?", "Na hora de comprar, se a carta de cima puder ser baixada na hora, juntada a um jogo seu ou combinada com duas cartas da mão. Você leva todo o monte e deve usar essa carta antes de acabar a vez."],
         ["Como se pontua o Buraco?", "Cada carta baixada vale: Ás 15, 2 20, coringa 30, de 8 a Rei 10, de 3 a 7 cinco. Some os bônus de buraco (+200 limpo, +100 sujo), +100 por bater, e subtraia as cartas que sobraram e 100 se nunca pegou o pozzetto."],
+        ["Dá para jogar Burraco em duplas ou online?", "Sim. Escolha Duplas (2 contra 2) para a partida de quatro: você e Hops contra Pip e Shelly, 11 cartas cada, com jogos compartilhados e um pozzetto por dupla. Toque em Online para jogar com um amigo ou outra pessoa em uma mesa de dois ou de quatro; o Hops ocupa os lugares vazios."],
       ],
     },
     pinochle: {

@@ -1516,7 +1516,7 @@ const tr: GuideSet = {
     },
     burraco: {
       intro:
-        "Hops'a karşı ücretsiz Burraco oyna: iki deste ve dört jokerle iki kişilik, remi tarzı İtalyan kart oyunu. Seri ve takımlar aç, yedi kartlık bir burraco yap, pozzettonu al ve ilk sen bitir. 1005'e hızlı oyun ya da 2005'e tam oyun seç; en iyi hamleyi Hops göstersin istersen Öğret'e bas.",
+        "Hops'a karşı ücretsiz Burraco oyna: iki deste ve dört jokerle iki kişilik, remi tarzı İtalyan kart oyunu. Seri ve takımlar aç, yedi kartlık bir burraco yap, pozzettonu al ve ilk sen bitir. 1005'e hızlı oyun ya da 2005'e tam oyun seç; en iyi hamleyi Hops göstersin istersen Öğret'e bas. Bire bir, takım halinde (ikiye karşı iki; diğer yerlerde Hops, Pip ve Shelly oturur) ya da çevrimiçi arkadaşlarınla ve başka oyuncularla oyna.",
       howTo: [
         "Herkese 13 kart dağıtılır. Masada 11'er kartlık iki ek yığın, pozzettolar, bekler. Bir kart atılanlar yığınını başlatır; kalanı destedir.",
         "Sıran gelince desteden bir kart çek ya da üstteki kart bir seriye uyuyorsa tüm atılanlar yığınını al (kartı hemen kullanmalısın).",
@@ -1539,6 +1539,7 @@ const tr: GuideSet = {
         ["Pozzetto nedir?", "Her taraf için ayrı 11 kartlık yığın. Elini boşalttığında (açarak ya da atarak) pozzettonu alır ve oynamaya devam edersin. Eli onu hiç almadan bitirirsen 100 puan kaybedersin."],
         ["Atılanlar yığınını istediğim zaman alabilir miyim?", "Çekme sırasında, üstteki kart hemen kullanılabiliyorsa: elindeki bir seriye eklenerek ya da elindeki iki kartla birleşerek. Yığının hepsini alırsın ve turu bitirmeden o kartı kullanmalısın."],
         ["Burraco nasıl puanlanır?", "Açılan her kart değeri kadar sayılır: As 15, 2 20, joker 30, 8'den Papaz'a 10, 3'ten 7'ye beş. Burraco bonuslarını (+200 temiz, +100 kirli), bitirme için +100'ü ekler, elde kalan kartları ve pozzettoyu hiç almadıysan 100'ü çıkarırsın."],
+        ["Burraco'yu takım halinde ya da çevrimiçi oynayabilir miyim?", "Evet. Dört kişilik oyun için Takım (2'ye 2) seç: sen ve Hops, Pip ve Shelly'ye karşı; herkese 11 kart, takımın ortak perleri ve takım başına bir pozzetto. Bir arkadaşınla ya da başka biriyle iki veya dört kişilik masada oynamak için Çevrimiçi'ye bas; boş koltukları Hops doldurur."],
       ],
     },
     pinochle: {

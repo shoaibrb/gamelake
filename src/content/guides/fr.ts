@@ -1517,7 +1517,7 @@ const fr: GuideSet = {
     },
     burraco: {
       intro:
-        "Joue gratuitement au Burraco contre Hops : le jeu de cartes italien de type rami pour deux, avec deux jeux et quatre jokers. Pose des suites et des brelans, forme un burraco de sept cartes, prends ton pozzetto et ferme le premier. Choisis une partie rapide à 1005 ou complète à 2005, et appuie sur Apprends-moi pour que Hops montre le meilleur coup.",
+        "Joue gratuitement au Burraco contre Hops : le jeu de cartes italien de type rami pour deux, avec deux jeux et quatre jokers. Pose des suites et des brelans, forme un burraco de sept cartes, prends ton pozzetto et ferme le premier. Choisis une partie rapide à 1005 ou complète à 2005, et appuie sur Apprends-moi pour que Hops montre le meilleur coup. Joue en un contre un, en équipes (deux contre deux, avec Hops, Pip et Shelly aux autres places) ou en ligne avec des amis et d'autres joueurs.",
       howTo: [
         "Chaque joueur reçoit 13 cartes. Deux tas de 11 cartes, les pozzetti, attendent sur la table. Une carte lance la défausse et le reste forme la pioche.",
         "À ton tour, pioche une carte, ou prends toute la défausse si sa carte du dessus va dans une combinaison (il faut l'utiliser tout de suite).",
@@ -1540,6 +1540,7 @@ const fr: GuideSet = {
         ["Qu'est-ce que le pozzetto ?", "Un tas séparé de 11 cartes pour chaque camp. Quand tu vides ta main (en posant ou en défaussant), tu prends ton pozzetto et tu continues. Si tu finis la manche sans l'avoir pris, tu perds 100 points."],
         ["Puis-je prendre la défausse quand je veux ?", "À ta pioche, si la carte du dessus peut être posée aussitôt, soit ajoutée à une combinaison que tu as déjà, soit avec deux cartes de ta main. Tu prends toute la pile et dois utiliser cette carte avant la fin du tour."],
         ["Comment compte-t-on au Burraco ?", "Chaque carte posée vaut sa valeur : As 15, 2 20, joker 30, du 8 au Roi 10, du 3 au 7 cinq. On ajoute les bonus de burraco (+200 propre, +100 sale), +100 pour la fermeture, puis on retire les cartes restantes et 100 si le pozzetto n'a jamais été pris."],
+        ["Peut-on jouer au burraco en équipes ou en ligne ?", "Oui. Choisis Équipes (2 contre 2) pour la partie à quatre : toi et Hops contre Pip et Shelly, 11 cartes chacun, avec des combinaisons communes et un pozzetto par équipe. Appuie sur En ligne pour jouer avec un ami ou un autre joueur, à une table de deux ou de quatre ; Hops prend les places vides."],
       ],
     },
     pinochle: {

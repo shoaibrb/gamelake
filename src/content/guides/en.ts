@@ -1518,7 +1518,7 @@ const en: GuideSet = {
     },
     burraco: {
       intro:
-        "Play Burraco free online against Hops: the Italian rummy-style card game for two with two decks and four jokers. Lay down runs and sets, build a burraco of seven cards, take your pozzetto and go out first. Pick a quick game to 1005 or a full game to 2005, and press Teach me if you want Hops to point out the best move.",
+        "Play Burraco free online against Hops: the Italian rummy-style card game for two with two decks and four jokers. Lay down runs and sets, build a burraco of seven cards, take your pozzetto and go out first. Pick a quick game to 1005 or a full game to 2005, and press Teach me if you want Hops to point out the best move. Play one on one, in partners (two against two, with Hops, Pip and Shelly filling the other seats) or online with friends and other players.",
       howTo: [
         "Each player gets 13 cards. Two extra piles of 11, the pozzetti, wait on the table. One card starts the discard pile; the rest is the deck.",
         "On your turn draw a card from the deck, or take the whole discard pile if its top card fits a meld (it must be used straight away).",
@@ -1541,6 +1541,7 @@ const en: GuideSet = {
         ["What is the pozzetto?", "A separate pile of 11 cards for each side. When you empty your hand (by melding or discarding) you pick up your pozzetto and keep playing. If you finish the hand without ever taking it, you lose 100 points."],
         ["Can I take the discard pile any time?", "On your draw, if the top card can be melded at once, either added to a meld you already have or combined with two cards from your hand. You take the whole pile and must use that top card before the turn ends."],
         ["How is Burraco scored?", "Each card in a meld scores its value: Ace 15, 2 20, joker 30, 8 to King 10, 3 to 7 five. You add burraco bonuses (+200 clean, +100 dirty), +100 for going out, then subtract the cards left in your hand and 100 if you never took the pozzetto."],
+        ["Can I play Burraco in partners or online?", "Yes. Pick Partners (2 vs 2) for the four-player game: you and Hops against Pip and Shelly, 11 cards each, with shared melds and one pozzetto per team. Press Online to play a friend or another player at a table of two or four; Hops fills any empty seat."],
       ],
     },
     pinochle: {

@@ -1460,7 +1460,7 @@ const it: GuideSet = {
     },
     burraco: {
       intro:
-        "Gioca gratis a Burraco contro Hops: il gioco di carte italiano in stile ramino per due, con due mazzi e quattro jolly. Cala scale e tris, forma un burraco di sette carte, prendi il pozzetto e chiudi per primo. Scegli una partita veloce a 1005 o completa a 2005 e tocca Insegnami se vuoi che Hops ti mostri la mossa migliore.",
+        "Gioca gratis a Burraco contro Hops: il gioco di carte italiano in stile ramino per due, con due mazzi e quattro jolly. Cala scale e tris, forma un burraco di sette carte, prendi il pozzetto e chiudi per primo. Scegli una partita veloce a 1005 o completa a 2005 e tocca Insegnami se vuoi che Hops ti mostri la mossa migliore. Gioca uno contro uno, in coppia (due contro due, con Hops, Pip e Shelly agli altri posti) oppure online con amici e altri giocatori.",
       howTo: [
         "Ogni giocatore riceve 13 carte. Due mazzetti da 11 carte, i pozzetti, aspettano sul tavolo. Una carta apre gli scarti e il resto è il mazzo.",
         "Al tuo turno pesca una carta dal mazzo, oppure prendi tutti gli scarti se la carta in cima entra in una combinazione (va usata subito).",
@@ -1483,6 +1483,7 @@ const it: GuideSet = {
         ["Che cos'è il pozzetto?", "Un mazzetto separato di 11 carte per ogni parte. Quando svuoti la mano (calando o scartando) prendi il pozzetto e continui. Se finisci la mano senza averlo preso, perdi 100 punti."],
         ["Posso prendere gli scarti quando voglio?", "Al momento di pescare, se la carta in cima si può calare subito: attaccata a una tua combinazione o insieme a due carte della tua mano. Prendi tutto il mazzetto e devi usare quella carta prima di finire il turno."],
         ["Come si contano i punti a Burraco?", "Ogni carta calata vale il suo valore: asso 15, 2 20, jolly 30, dall'8 al re 10, dal 3 al 7 cinque. Si sommano i bonus burraco (+200 pulito, +100 sporco), +100 per la chiusura, e si tolgono le carte rimaste in mano e 100 se non hai mai preso il pozzetto."],
+        ["Si può giocare a burraco in coppia o online?", "Sì. Scegli Coppie (2 contro 2) per la partita a quattro: tu e Hops contro Pip e Shelly, 11 carte a testa, combinazioni comuni e un pozzetto per coppia. Premi Online per giocare con un amico o con un altro giocatore, a un tavolo da due o da quattro; Hops occupa i posti vuoti."],
       ],
     },
     pinochle: {

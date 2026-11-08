@@ -1461,7 +1461,7 @@ const pl: GuideSet = {
     },
     burraco: {
       intro:
-        "Zagraj w Burraco za darmo z Hopsem: włoska gra karciana w stylu remika dla dwojga, z dwiema taliami i czterema jokerami. Wykładaj sekwencje i trójki, zrób burraco z siedmiu kart, weź pozzetto i skończ pierwszy. Wybierz szybką grę do 1005 albo pełną do 2005 i naciśnij Naucz mnie, by Hops pokazał najlepszy ruch.",
+        "Zagraj w Burraco za darmo z Hopsem: włoska gra karciana w stylu remika dla dwojga, z dwiema taliami i czterema jokerami. Wykładaj sekwencje i trójki, zrób burraco z siedmiu kart, weź pozzetto i skończ pierwszy. Wybierz szybką grę do 1005 albo pełną do 2005 i naciśnij Naucz mnie, by Hops pokazał najlepszy ruch. Graj jeden na jeden, w parach (dwóch na dwóch, pozostałe miejsca zajmują Hops, Pip i Shelly) albo online ze znajomymi i innymi graczami.",
       howTo: [
         "Każdy dostaje 13 kart. Dwa dodatkowe stosy po 11 kart, pozzetti, czekają na stole. Jedna karta otwiera stos odrzuconych, reszta to talia.",
         "W swoim ruchu dobierz kartę z talii albo weź cały stos odrzuconych, jeśli jego wierzchnia karta pasuje do układu (trzeba jej użyć od razu).",
@@ -1484,6 +1484,7 @@ const pl: GuideSet = {
         ["Co to jest pozzetto?", "Osobny stos 11 kart dla każdej strony. Gdy opróżnisz rękę (wykładając lub odrzucając), bierzesz pozzetto i grasz dalej. Jeśli skończysz rozdanie, nie biorąc go, tracisz 100 punktów."],
         ["Czy mogę wziąć stos odrzuconych w dowolnej chwili?", "Przy dobieraniu, jeśli wierzchnią kartę da się od razu wyłożyć: dołożyć do własnego układu albo połączyć z dwiema kartami z ręki. Bierzesz cały stos i musisz użyć tej karty przed końcem ruchu."],
         ["Jak liczy się punkty w Burraco?", "Każda wyłożona karta daje swoją wartość: as 15, dwójka 20, joker 30, od 8 do króla 10, od 3 do 7 pięć. Dodajesz premie za burraco (+200 czyste, +100 brudne), +100 za skończenie, odejmujesz karty z ręki oraz 100, jeśli nie wziąłeś pozzetto."],
+        ["Czy w burraco można grać w parach albo online?", "Tak. Wybierz Pary (2 na 2) do gry we czworo: ty i Hops przeciw Pipowi i Shelly, po 11 kart, wspólne układy i jedno pozzetto na drużynę. Wciśnij Online, by zagrać ze znajomym lub inną osobą przy stole dla dwóch albo czterech graczy; puste miejsca zajmuje Hops."],
       ],
     },
     pinochle: {

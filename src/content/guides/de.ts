@@ -1516,7 +1516,7 @@ const de: GuideSet = {
     },
     burraco: {
       intro:
-        "Spiel Burraco kostenlos gegen Hops: das italienische Rommé-artige Kartenspiel für zwei mit zwei Decks und vier Jokern. Leg Folgen und Sätze aus, bau einen Burraco aus sieben Karten, nimm dein Pozzetto und geh als Erster raus. Wähle ein kurzes Spiel bis 1005 oder ein volles bis 2005 und tippe auf Zeig's mir, damit Hops den besten Zug zeigt.",
+        "Spiel Burraco kostenlos gegen Hops: das italienische Rommé-artige Kartenspiel für zwei mit zwei Decks und vier Jokern. Leg Folgen und Sätze aus, bau einen Burraco aus sieben Karten, nimm dein Pozzetto und geh als Erster raus. Wähle ein kurzes Spiel bis 1005 oder ein volles bis 2005 und tippe auf Zeig's mir, damit Hops den besten Zug zeigt. Spiele eins gegen eins, im Team (zwei gegen zwei, Hops, Pip und Shelly besetzen die anderen Plätze) oder online mit Freunden und anderen Spielern.",
       howTo: [
         "Jeder bekommt 13 Karten. Zwei weitere Stapel zu 11 Karten, die Pozzetti, liegen bereit. Eine Karte eröffnet die Ablage, der Rest ist der Stapel.",
         "Zieh in deinem Zug eine Karte vom Stapel oder nimm die ganze Ablage, wenn ihre oberste Karte in eine Reihe passt (sie muss sofort verwendet werden).",
@@ -1539,6 +1539,7 @@ const de: GuideSet = {
         ["Was ist das Pozzetto?", "Ein eigener Stapel aus 11 Karten für jede Seite. Leerst du die Hand (durch Auslegen oder Abwerfen), nimmst du dein Pozzetto und spielst weiter. Beendest du die Runde, ohne es genommen zu haben, verlierst du 100 Punkte."],
         ["Darf ich die Ablage jederzeit nehmen?", "Beim Ziehen, wenn die oberste Karte sofort ausgelegt werden kann: an eine eigene Reihe angelegt oder mit zwei Handkarten. Du nimmst den ganzen Stapel und musst diese Karte vor Zugende verwenden."],
         ["Wie wird Burraco gewertet?", "Jede ausgelegte Karte zählt ihren Wert: Ass 15, 2 20, Joker 30, 8 bis König 10, 3 bis 7 fünf. Dazu kommen Burraco-Boni (+200 sauber, +100 unsauber), +100 fürs Rausgehen; abgezogen werden die Restkarten und 100, wenn das Pozzetto nie genommen wurde."],
+        ["Kann ich Burraco im Team oder online spielen?", "Ja. Wähle Team (2 gegen 2) für die Vierer-Partie: du und Hops gegen Pip und Shelly, jeder bekommt 11 Karten, das Team teilt seine Reihen und hat ein Pozzetto. Tippe auf Online, um mit einem Freund oder einer anderen Person an einem Tisch für zwei oder vier zu spielen; Hops besetzt leere Plätze."],
       ],
     },
     pinochle: {
