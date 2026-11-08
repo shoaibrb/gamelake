@@ -49,6 +49,13 @@ Author every commit as `Shoaib Anjum <so.shoaibanjum@gmail.com>` with no Co-Auth
    ones worth keeping to Shoaib's computer, `C:\Users\Shoaib\OneDrive\Documents\GameLake` (connected folder;
    screenshots in `screenshots\<game>\`, backups in `backups\`).
 
+## Pinball table
+`src/games/pinball/engine.ts` holds the one table: every wall's points and half-thickness (`T`), bumpers, targets,
+sensors. `draw.ts` and the guide diagram (`PinballDiagram.tsx`) draw from those same values, so the picture
+always matches what the ball hits: never draw a wall, lane end or tube that isn't in the engine, and no hidden
+(virtual) ramps. The engine is deterministic (own sin/cos; the online race replays it on the tables Worker).
+After changing the table, run a bot over many games and check no ball overlaps a wall, gets stuck or escapes.
+
 ## Page weight
 Keep pages light: client code must never import `SiteShell`/guides/articles just for a small piece (`LogoMark` lives in its own
 file for that reason). Games are picked by `src/components/GameSwitch.tsx` (client, `next/dynamic` per game) and `next.config.ts`

@@ -448,12 +448,6 @@ export function Pinball({ locale }: { locale: Locale }) {
           sfx.pop(5 + (e.i ?? 0));
           haptic(6);
           break;
-        case "bubble":
-          F.bubble = now;
-          sfx.pop(2);
-          haptic(8);
-          popup(e.x, e.y - 34, `+${e.v}`);
-          break;
         case "moon":
           F.moon[e.i ?? 0] = now;
           sfx.flag();
@@ -525,17 +519,11 @@ export function Pinball({ locale }: { locale: Locale }) {
         case "kickOut":
           sfx.snap();
           break;
-        case "rampIn":
-          sfx.cascade(3);
-          break;
-        case "rampBack":
-          say("think", h.rampBack);
-          break;
-        case "ramp":
-          F.ramp[e.i ?? 0] = now;
+        case "shot":
+          F.shot[e.i ?? 0] = now;
           sfx.cascade(e.i ? 14 : 10);
           haptic(10);
-          popup(e.i ? 420 : 140, e.i ? 340 : 400, `+${e.v}`, true, e.i ? "#ffb46b" : "#9fe0ff");
+          popup(e.i ? 400 : 175, e.i ? 360 : 470, `+${e.v}`, true, e.i ? "#ffb46b" : "#c8f03c");
           say("happy", e.i ? h.rampLight : h.rampBay);
           break;
         case "mission":
@@ -579,8 +567,9 @@ export function Pinball({ locale }: { locale: Locale }) {
           say("happy", h.jpLit, true);
           break;
         case "orbit":
+          F.shot[2] = now;
           sfx.cascade(8);
-          popup(e.x + (e.x < CX ? 30 : -30), e.y, `+${e.v}`);
+          popup(e.x + 40, e.y + 20, `+${e.v}`);
           say("happy", h.orbit);
           break;
         case "combo":

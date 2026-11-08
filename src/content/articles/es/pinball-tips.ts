@@ -8,7 +8,7 @@ const article: TranslatedArticle = {
   seoTitle: "Trucos de pinball: cómo jugar mejor | GameLake",
   description: "Trucos de pinball que suman rápido: mueve un flipper cada vez, atrapa la bola, apunta con el flipper, sube el multiplicador y aprovecha el multibola.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer: "Para jugar mejor al pinball, **deja de mover los dos flippers a la vez**, **atrapa la bola** con un flipper levantado para poder apuntar y aprende **en qué punto del flipper** darle a la bola para mandarla donde quieres. Después juega con las reglas: **sube el multiplicador pronto** con cada bola, aprovecha la bola salvada para arriesgar y guarda tu mejor puntería para el **multibola**, donde están los jackpots.",
   sections: [
     {
@@ -41,15 +41,15 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Cerca de la base** (junto al eje): casi recta hacia arriba, contra las tres dianas abatibles.",
-            "**En el medio:** arriba y a la derecha, a la rampa del faro.",
-            "**Cerca de la punta:** más plana y cruzando la mesa, sube por el lado derecho y da la vuelta al lazo por arriba.",
+            "**De la base al medio:** casi recta hacia arriba, contra las tres dianas abatibles. Cuando están tumbadas, el mismo tiro sigue hasta el Remolino.",
+            "**Justo pasado el medio:** arriba y a la derecha, contra las dianas M-O-O-N.",
+            "**Cerca de la punta:** más plana y cruzando la mesa, sube por el carril del faro, en el lado derecho, y da la vuelta por arriba.",
           ],
         },
         {
@@ -91,46 +91,45 @@ const article: TranslatedArticle = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
             labels: [
-              "drops",
-              "ramps",
-              "orbits",
+              "whirlpool",
+              "light",
             ],
           },
-          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el medio y cerca de la punta. Desde la bola del eje, una flecha lima apunta casi recta hacia las dianas abatibles; desde la del medio, una flecha va arriba y a la derecha hasta la rampa del faro; desde la de la punta, una flecha más plana cruza la mesa y sube por el lado derecho hacia el lazo.",
+          alt: "La mesa de pinball completa con tres bolas sobre el flipper izquierdo en reposo: junto al eje, en el medio y cerca de la punta. Desde la bola del eje, una flecha lima apunta casi recta hacia las dianas abatibles, con el Remolino detrás; desde la del medio, una flecha va arriba y a la derecha hasta las dianas M-O-O-N; desde la de la punta, una flecha más plana cruza la mesa y sube por el carril del faro, en el lado derecho.",
           caption: "Tres tiros desde el flipper izquierdo, trazados con la propia física del juego.",
         },
         {
           type: "p",
-          text: "El flipper derecho funciona igual: cerca de la base manda la bola hacia el Remolino y los bumpers, y desde el medio alimenta la **rampa de la Bahía de Juncos**. Como una bola atrapada rueda de la base a la punta cuando bajas el flipper, golpear **antes** te da el tiro recto y golpear **más tarde**, el tiro cruzado. Aprende el momento de las dos rampas y las misiones llegarán mucho antes.",
+          text: "El flipper derecho es el reflejo: de la base al medio manda la bola arriba y a la izquierda, a la **Bahía de Juncos**, cuya boca mira hacia él (el medio del flipper da el tiro más limpio), y cerca de la punta cruza la mesa y sube por la **órbita izquierda**. Como una bola atrapada rueda de la base a la punta cuando bajas el flipper, golpear **antes** te da el tiro recto y golpear **más tarde**, el tiro cruzado. Aprende el momento de las dos órbitas y las misiones llegarán mucho antes.",
         },
       ],
     },
@@ -160,7 +159,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Justo después de lanzar está activa la **bola salvada** (la luz entre los flippers parpadea): 15 segundos en Fácil, 8 en Medio, 4 en Difícil. Es el momento de los tiros arriesgados, como el lazo y las rampas, porque perder la bola todavía no cuesta nada.",
+          text: "Justo después de lanzar está activa la **bola salvada** (la luz entre los flippers parpadea): 15 segundos en Fácil, 8 en Medio, 4 en Difícil. Es el momento de los tiros arriesgados, como las órbitas, porque perder la bola todavía no cuesta nada.",
         },
       ],
     },
@@ -169,7 +168,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Las bolas se pierden por dos sitios: por el centro, entre los flippers, y por el **carril exterior** derecho, entre la goma derecha y el carril de salida. El centro lo puedes defender con los flippers. El carril exterior no, salvo con el **rebote**: la flecha encendida al pie del carril dispara la bola hacia arriba una vez. El lado izquierdo es seguro: la Bahía de Juncos siempre desemboca en el carril interior izquierdo.",
+          text: "Las bolas se pierden por el centro, entre los flippers, y por los **carriles exteriores**, los canales de fuera de cada lado (el derecho va junto al carril de salida). El centro lo puedes defender con los flippers. Los carriles exteriores no, salvo con los **rebotes**: una luz encendida al pie de un carril exterior dispara la bola hacia arriba una vez. Las órbitas son seguras a la vuelta: una bola que baja por una órbita rueda por una guía hasta el carril interior, no hasta el exterior.",
         },
         {
           type: "diagram",
@@ -179,17 +178,25 @@ const article: TranslatedArticle = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
@@ -200,12 +207,12 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "La parte de abajo de la mesa de pinball con dos flechas naranjas: una baja por el carril exterior derecho junto al carril de salida y otra cae recta entre los flippers hacia el desagüe. Las etiquetas marcan el carril exterior, la flecha del rebote y el desagüe.",
-          caption: "Las dos formas de perder una bola. Un rebote encendido salva una bola del carril exterior.",
+          alt: "La parte de abajo de la mesa de pinball con tres flechas naranjas: una baja por el carril exterior izquierdo junto a la pared del mueble, otra por el carril exterior derecho junto al carril de salida y otra cae recta entre los flippers hacia el desagüe. Las etiquetas marcan el carril exterior derecho, la luz de su rebote y el desagüe.",
+          caption: "Por dónde se pierden las bolas. Un rebote encendido salva una bola de su carril exterior.",
         },
         {
           type: "p",
-          text: "Completar **M-O-O-N** con las cuatro dianas de la derecha enciende el rebote, así que en Medio y Difícil conviene hacerlo pronto con cada bola. En Fácil el rebote empieza encendido y se vuelve a encender solo.",
+          text: "Completar **M-O-O-N** con las cuatro dianas de la derecha enciende los dos rebotes, así que en Medio y Difícil conviene hacerlo pronto con cada bola. En Fácil los rebotes empiezan encendidos y se vuelven a encender solos.",
         },
       ],
     },
@@ -214,7 +221,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Tumba las tres dianas abatibles para abrir el Remolino y retén una bola dentro. Hazlo tres veces y el multibola empieza con el jackpot encendido. Mete la bola en el Remolino para ganar el **jackpot**; tras cada uno, sube una **rampa** o haz el **lazo** para volver a encenderlo y vuelve al Remolino.",
+          text: "Tumba las tres dianas abatibles para encender la captura del Remolino y mete una bola en el Remolino para retenerla. Hazlo tres veces y el multibola empieza con el jackpot encendido. Mete la bola en el Remolino para ganar el **jackpot**; tras cada uno, haz una **órbita** o un tiro a la **Bahía de Juncos** para volver a encenderlo y vuelve al Remolino.",
         },
         {
           type: "p",
@@ -227,11 +234,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La barra de encima de la mesa muestra tu misión actual, y cada una paga un bonus de 5.000 a 50.000. Las misiones te llevan a los tiros que importan en un orden lógico: primero los carriles, luego la Bahía de Juncos, el Remolino, el faro, M-O-O-N y por último el **Lago de medianoche**, donde cada rampa, lazo o tiro al Remolino vale 10.000 durante 40 segundos. El progreso no se pierde al caer una bola, así que sigue sumando.",
+          text: "La barra de encima de la mesa muestra tu misión actual, y cada una paga un bonus de 5.000 a 50.000. Las misiones te llevan a los tiros que importan en un orden lógico: primero los carriles, luego la Bahía de Juncos, el Remolino, el carril del faro, M-O-O-N y por último el **Lago de medianoche**, donde cada órbita o tiro a la Bahía de Juncos o al Remolino vale 10.000 durante 40 segundos. El progreso no se pierde al caer una bola, así que sigue sumando.",
         },
         {
           type: "p",
-          text: "Las rampas, el lazo, el Remolino, M-O-O-N y la fila de dianas abatibles cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y ganas un combo de 500 × el número del combo, que sigue subiendo mientras no rompas la cadena. La rampa del faro es un buen comienzo: devuelve la bola al flipper derecho, lista para el siguiente tiro.",
+          text: "Las órbitas, la Bahía de Juncos, el Remolino, M-O-O-N y la fila de dianas abatibles cuentan como **tiros grandes**. Haz dos en menos de 4 segundos y ganas un combo de 500 × el número del combo, que sigue subiendo mientras no rompas la cadena. El Remolino es un buen comienzo: retiene la bola un momento y luego la manda al flipper izquierdo, lista para el siguiente tiro.",
         },
       ],
     },

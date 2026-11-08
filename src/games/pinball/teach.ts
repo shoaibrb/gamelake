@@ -4,17 +4,19 @@
  * flipper at a given spot, flipped), so the line Hops draws is where the ball really goes.
  */
 import {
+  BAY_AT,
   DROP_Y,
   DROPS,
   FLIP,
   HZ,
   LANES,
   LANE_Y,
+  LOOP_AT,
   MOON_X,
   MOONS,
   PIVOTS,
   R,
-  RAMPS,
+  RORBIT_AT,
   WHIRL,
   cos,
   missionOf,
@@ -74,8 +76,6 @@ function trace(): Shot[] {
     for (let u = 0.12; u <= 0.95; u += 0.06) {
       const g = newGame("medium", 7);
       const spot = spotOn(f, u);
-      // the Whirlpool open, so shots into it are traced to the hole
-      g.drops = [true, true, true];
       g.balls = [newBall(spot.x, spot.y)];
       const path: [number, number][] = [[spot.x, spot.y]];
       for (let k = 1; k <= HZ * 1.1 && g.balls.length; k++) {
@@ -83,7 +83,7 @@ function trace(): Shot[] {
         g.ev.length = 0;
         const b = g.balls[0];
         if (b && k % 6 === 0) path.push([b.x, b.y]);
-        if (b?.held || (b && b.ramp >= 0 && b.rs > 60)) break;
+        if (b?.held) break;
       }
       out.push({ f, u, spot, path });
     }
@@ -91,17 +91,17 @@ function trace(): Shot[] {
   return out;
 }
 
-/** The mouths of the ramps, the right orbit and the Whirlpool: what the shots aim at. */
-const BAY = { x: (RAMPS[0].mouth.x0 + RAMPS[0].mouth.x1) / 2, y: RAMPS[0].mouth.y - 6 };
-const LIGHT = { x: (RAMPS[1].mouth.x0 + RAMPS[1].mouth.x1) / 2, y: RAMPS[1].mouth.y - 6 };
-const ORBIT = { x: 476, y: 520 };
+/** What the shots aim at: Reed Bay's mouth, the Lighthouse lane (right orbit), the left orbit. */
+const BAY = BAY_AT;
+const LIGHT = RORBIT_AT;
+const ORBIT = LOOP_AT;
 type P = { x: number; y: number };
 const some = (l: (P | null)[]) => l.filter((p): p is P => !!p);
 
 /** The next thing worth shooting for, from what's lit on the table and the current mission. */
 export function goalOf(g: Game): { goal: Goal; targets: P[] } {
   if (g.multiball && g.jackpotLit) return { goal: "jackpot", targets: [WHIRL] };
-  if (g.multiball) return { goal: "relight", targets: [LIGHT, BAY] };
+  if (g.multiball) return { goal: "relight", targets: [LIGHT, ORBIT, BAY] };
   const drops = some(DROPS.map((x, i) => (g.drops[i] ? null : { x, y: DROP_Y + 12 })));
   const moons = some(MOONS.map((y, i) => (g.moon[i] ? null : { x: MOON_X - 12, y })));
   switch (missionOf(g)) {
@@ -119,7 +119,7 @@ export function goalOf(g: Game): { goal: Goal; targets: P[] } {
     case "moon":
       return { goal: "moon", targets: moons.length ? moons : [{ x: MOON_X - 12, y: MOONS[0] }] };
     default:
-      return { goal: "final", targets: [BAY, LIGHT, ORBIT, ...(whirlOpen(g) ? [WHIRL] : [])] };
+      return { goal: "final", targets: [BAY, LIGHT, ORBIT, WHIRL] };
   }
 }
 
@@ -160,7 +160,6 @@ export function flipNow(g: Game, aim: Aim): boolean {
   return g.balls.some(
     (b) =>
       !b.held &&
-      b.ramp < 0 &&
       (b.x - aim.spot.x) ** 2 + (b.y - aim.spot.y) ** 2 < 22 * 22 &&
       b.vy > -210,
   );

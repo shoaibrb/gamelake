@@ -8,7 +8,7 @@ const article: TranslatedArticle = {
   seoTitle: "Dicas de pinball: como jogar melhor | GameLake",
   description: "Dicas de pinball que somam rápido: bata um flipper de cada vez, segure a bola, mire com o flipper, suba o multiplicador cedo e aproveite o multibola.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer: "Para jogar pinball melhor, **pare de bater os dois flippers juntos**, **segure a bola** num flipper levantado para poder mirar e aprenda **em que ponto do flipper** acertar a bola para mandá-la aonde quer. Depois jogue pelas regras: **suba o multiplicador cedo** em cada bola, use a bola salva para arriscar e guarde sua melhor mira para o **multibola**, onde estão os jackpots.",
   sections: [
     {
@@ -41,15 +41,15 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Perto da base** (junto ao eixo): quase reta para cima, nos três alvos que caem.",
-            "**No meio:** para cima e para a direita, na rampa do farol.",
-            "**Perto da ponta:** mais rasante, cruzando a mesa, sobe pelo lado direito e dá a volta pelo topo.",
+            "**Da base ao meio:** quase reta para cima, nos três alvos que caem. Com eles derrubados, o mesmo tiro segue até o Redemoinho.",
+            "**Logo depois do meio:** para cima e para a direita, nos alvos M-O-O-N.",
+            "**Perto da ponta:** mais rasante, cruzando a mesa, sobe pela pista do farol, no lado direito, e dá a volta pelo topo.",
           ],
         },
         {
@@ -91,46 +91,45 @@ const article: TranslatedArticle = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
             labels: [
-              "drops",
-              "ramps",
-              "orbits",
+              "whirlpool",
+              "light",
             ],
           },
-          alt: "A mesa de pinball inteira com três bolas no flipper esquerdo em repouso: junto ao eixo, no meio e perto da ponta. Da bola do eixo, uma seta verde-limão aponta quase reta para os alvos que caem; da bola do meio, uma seta vai para cima e para a direita até a rampa do farol; da bola da ponta, uma seta mais rasante cruza a mesa e sobe pelo lado direito até a volta.",
+          alt: "A mesa de pinball inteira com três bolas no flipper esquerdo em repouso: junto ao eixo, no meio e perto da ponta. Da bola do eixo, uma seta verde-limão aponta quase reta para os alvos que caem, com o Redemoinho além deles; da bola do meio, uma seta vai para cima e para a direita até os alvos M-O-O-N; da bola da ponta, uma seta mais rasante cruza a mesa e sobe pela pista do farol, no lado direito.",
           caption: "Três tiros do flipper esquerdo, traçados com a própria física do jogo.",
         },
         {
           type: "p",
-          text: "O flipper direito funciona do mesmo jeito: perto da base ele manda a bola para o Redemoinho e os bumpers, e do meio alimenta a **rampa da Baía dos Juncos**. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto e bater **mais tarde** dá o tiro cruzado. Aprenda o tempo das duas rampas e as missões vêm bem mais rápido.",
+          text: "O flipper direito é o espelho: da base ao meio ele manda a bola para cima e para a esquerda, na **Baía dos Juncos**, cuja boca fica virada para ele (o meio do flipper dá o tiro mais limpo), e perto da ponta cruza a mesa e sobe pela **órbita esquerda**. Como a bola presa rola da base para a ponta quando você abaixa o flipper, bater **mais cedo** dá o tiro reto e bater **mais tarde** dá o tiro cruzado. Aprenda o tempo das duas órbitas e as missões vêm bem mais rápido.",
         },
       ],
     },
@@ -160,7 +159,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Logo depois do lançamento, a **bola salva** está ativa (a luz entre os flippers pisca): 15 segundos no Fácil, 8 no Médio, 4 no Difícil. É a hora dos tiros arriscados, como a volta e as rampas, porque perder a bola ainda não custa nada.",
+          text: "Logo depois do lançamento, a **bola salva** está ativa (a luz entre os flippers pisca): 15 segundos no Fácil, 8 no Médio, 4 no Difícil. É a hora dos tiros arriscados, como as órbitas, porque perder a bola ainda não custa nada.",
         },
       ],
     },
@@ -169,7 +168,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "As bolas se perdem em dois lugares: pelo meio, entre os flippers, e pela **pista externa** da direita, entre o estilingue direito e a pista de lançamento. O meio você defende com os flippers. A pista externa não, a não ser com o **rebote**: a seta acesa no pé da pista dispara a bola de volta para cima uma vez. O lado esquerdo é seguro: a Baía dos Juncos sempre desemboca na pista interna esquerda.",
+          text: "As bolas se perdem pelo meio, entre os flippers, e pelas **pistas externas**, os canais de fora de cada lado (a da direita fica ao lado da pista de lançamento). O meio você defende com os flippers. As pistas externas não, a não ser com os **rebotes**: uma luz acesa no pé de uma pista externa dispara a bola de volta para cima uma vez. As órbitas são seguras na volta: a bola que desce por uma órbita rola por uma guia até a pista interna, não até a externa.",
         },
         {
           type: "diagram",
@@ -179,17 +178,25 @@ const article: TranslatedArticle = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
@@ -200,12 +207,12 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "A parte de baixo da mesa de pinball com duas setas laranja: uma desce pela pista externa direita ao lado da pista de lançamento e outra cai reta entre os flippers até o ralo. As legendas marcam a pista externa, a seta do rebote e o ralo.",
-          caption: "As duas formas de perder uma bola. Um rebote aceso salva uma bola da pista externa.",
+          alt: "A parte de baixo da mesa de pinball com três setas laranja: uma desce pela pista externa esquerda junto à parede do gabinete, outra pela pista externa direita ao lado da pista de lançamento e outra cai reta entre os flippers até o ralo. As legendas marcam a pista externa direita, a luz do seu rebote e o ralo.",
+          caption: "Onde as bolas se perdem. Um rebote aceso salva uma bola da sua pista externa.",
         },
         {
           type: "p",
-          text: "Completar **M-O-O-N** com os quatro alvos da direita acende o rebote, então no Médio e no Difícil vale a pena fazer isso cedo em cada bola. No Fácil o rebote começa aceso e se acende de novo sozinho.",
+          text: "Completar **M-O-O-N** com os quatro alvos da direita acende os dois rebotes, então no Médio e no Difícil vale a pena fazer isso cedo em cada bola. No Fácil os rebotes começam acesos e se acendem de novo sozinhos.",
         },
       ],
     },
@@ -214,7 +221,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Derrube os três alvos que caem para abrir o Redemoinho e prenda uma bola nele. Faça isso três vezes e o multibola começa com o jackpot aceso. Acerte o Redemoinho para ganhar o **jackpot**; depois de cada um, suba uma **rampa** ou faça a **volta** para acendê-lo de novo e volte ao Redemoinho.",
+          text: "Derrube os três alvos que caem para acender a captura do Redemoinho e mande uma bola para dentro dele para prendê-la. Faça isso três vezes e o multibola começa com o jackpot aceso. Acerte o Redemoinho para ganhar o **jackpot**; depois de cada um, acerte uma **órbita** ou a **Baía dos Juncos** para acendê-lo de novo e volte ao Redemoinho.",
         },
         {
           type: "p",
@@ -227,11 +234,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "A barra acima da mesa mostra sua missão atual, e cada uma paga um bônus de 5.000 a 50.000. As missões apontam para os tiros que importam, numa ordem lógica: primeiro as pistas, depois a Baía dos Juncos, o Redemoinho, o farol, M-O-O-N e por fim o **Lago da meia-noite**, em que cada rampa, volta ou tiro no Redemoinho vale 10.000 durante 40 segundos. O progresso não se perde quando uma bola cai, então continue somando.",
+          text: "A barra acima da mesa mostra sua missão atual, e cada uma paga um bônus de 5.000 a 50.000. As missões apontam para os tiros que importam, numa ordem lógica: primeiro as pistas, depois a Baía dos Juncos, o Redemoinho, a pista do farol, M-O-O-N e por fim o **Lago da meia-noite**, em que cada tiro numa órbita, na Baía dos Juncos ou no Redemoinho vale 10.000 durante 40 segundos. O progresso não se perde quando uma bola cai, então continue somando.",
         },
         {
           type: "p",
-          text: "As rampas, a volta, o Redemoinho, M-O-O-N e a fileira de alvos que caem contam como **tiros grandes**. Faça dois em até 4 segundos e você ganha um combo de 500 × o número do combo, que continua subindo enquanto a sequência não quebrar. A rampa do farol é um bom começo: ela devolve a bola ao flipper direito, pronta para o próximo tiro.",
+          text: "As órbitas, a Baía dos Juncos, o Redemoinho, M-O-O-N e a fileira de alvos que caem contam como **tiros grandes**. Faça dois em até 4 segundos e você ganha um combo de 500 × o número do combo, que continua subindo enquanto a sequência não quebrar. O Redemoinho é um bom começo: ele segura a bola por um instante e depois a manda para o flipper esquerdo, pronta para o próximo tiro.",
         },
       ],
     },

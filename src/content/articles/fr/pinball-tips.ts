@@ -8,7 +8,7 @@ const article: TranslatedArticle = {
   seoTitle: "Astuces de flipper : comment progresser | GameLake",
   description: "Astuces de flipper qui paient vite : un flip à la fois, attrapez la bille, visez avec le flip, montez vite le multiplicateur et réussissez le multibille.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer: "Pour progresser au flipper, **arrêtez de lever les deux flips à la fois**, **attrapez la bille** sur un flip levé pour pouvoir viser, et apprenez **à quel endroit du flip** frapper la bille pour l'envoyer où vous voulez. Ensuite, jouez avec les règles : **montez le multiplicateur tôt** à chaque bille, profitez de la bille sauvée pour prendre des risques et gardez vos meilleurs tirs pour le **multibille**, là où sont les jackpots.",
   sections: [
     {
@@ -41,15 +41,15 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Près de la base** (près de l'axe) : presque tout droit vers le haut, dans les trois cibles tombantes.",
-            "**Au milieu :** vers le haut et la droite, dans la rampe du phare.",
-            "**Près du bout :** plus à plat et en travers de la table, elle remonte le côté droit et fait la boucle par le haut.",
+            "**De la base au milieu :** presque tout droit vers le haut, dans les trois cibles tombantes. Une fois qu'elles sont à terre, le même tir continue jusqu'au Tourbillon.",
+            "**Juste après le milieu :** vers le haut et la droite, dans les cibles M-O-O-N.",
+            "**Près du bout :** plus à plat et en travers de la table, elle monte le couloir du phare, sur le côté droit, et fait le tour du haut.",
           ],
         },
         {
@@ -91,46 +91,45 @@ const article: TranslatedArticle = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
             labels: [
-              "drops",
-              "ramps",
-              "orbits",
+              "whirlpool",
+              "light",
             ],
           },
-          alt: "La table de flipper entière avec trois billes sur le flip gauche au repos : près de l'axe, au milieu et près du bout. De la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles tombantes ; de celle du milieu, une flèche part en haut à droite dans la rampe du phare ; de celle du bout, une flèche plus à plat traverse la table et remonte le côté droit vers la boucle.",
+          alt: "La table de flipper entière avec trois billes sur le flip gauche au repos : près de l'axe, au milieu et près du bout. De la bille près de l'axe, une flèche vert citron monte presque tout droit vers les cibles tombantes, avec le Tourbillon derrière ; de celle du milieu, une flèche part en haut à droite vers les cibles M-O-O-N ; de celle du bout, une flèche plus à plat traverse la table et monte le couloir du phare, sur le côté droit.",
           caption: "Trois tirs du flip gauche, tracés avec la physique même du jeu.",
         },
         {
           type: "p",
-          text: "Le flip droit fonctionne de la même façon : près de sa base, il envoie la bille vers le Tourbillon et les bumpers, et depuis le milieu il alimente la **rampe de la Baie des Roseaux**. Comme une bille attrapée roule de la base vers le bout quand vous abaissez le flip, flipper **plus tôt** donne le tir droit et flipper **plus tard** le tir en travers. Apprenez le timing des deux rampes et les missions viendront bien plus vite.",
+          text: "Le flip droit en est le miroir : de la base au milieu, il envoie la bille en haut à gauche dans la **Baie des Roseaux**, dont l'entrée lui fait face (le milieu du flip donne le tir le plus propre), et près du bout elle traverse la table et monte l'**orbite gauche**. Comme une bille attrapée roule de la base vers le bout quand vous abaissez le flip, flipper **plus tôt** donne le tir droit et flipper **plus tard** le tir en travers. Apprenez le timing des deux orbites et les missions viendront bien plus vite.",
         },
       ],
     },
@@ -160,7 +159,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Juste après le lancement, la **bille sauvée** est active (la lumière entre les flips clignote) : 15 secondes en Facile, 8 en Moyen, 4 en Difficile. C'est le moment des tirs risqués comme la boucle et les rampes, puisqu'une bille perdue ne coûte encore rien.",
+          text: "Juste après le lancement, la **bille sauvée** est active (la lumière entre les flips clignote) : 15 secondes en Facile, 8 en Moyen, 4 en Difficile. C'est le moment des tirs risqués comme les orbites, puisqu'une bille perdue ne coûte encore rien.",
         },
       ],
     },
@@ -169,7 +168,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Les billes se perdent à deux endroits : au milieu, entre les flips, et dans le **couloir extérieur** droit, entre le slingshot droit et le couloir de lancement. Le milieu se défend avec les flips. Le couloir extérieur, non, sauf avec le **kickback** : la flèche allumée au pied du couloir renvoie la bille vers le haut une fois. Le côté gauche est sûr : la Baie des Roseaux se vide toujours dans le couloir intérieur gauche.",
+          text: "Les billes se perdent au milieu, entre les flips, et dans les **couloirs extérieurs**, les passages extérieurs de chaque côté (celui de droite longe le couloir de lancement). Le milieu se défend avec les flips. Les couloirs extérieurs, non, sauf avec les **kickbacks** : une lampe allumée au pied d'un couloir extérieur renvoie la bille vers le haut une fois. Les orbites sont sûres au retour : une bille qui redescend une orbite roule le long d'un guide jusqu'au couloir intérieur, pas jusqu'au couloir extérieur.",
         },
         {
           type: "diagram",
@@ -179,17 +178,25 @@ const article: TranslatedArticle = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
@@ -200,12 +207,12 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "Le bas de la table de flipper avec deux flèches orange : l'une descend le couloir extérieur droit à côté du couloir de lancement, l'autre tombe tout droit entre les flips dans le trou. Des étiquettes montrent le couloir extérieur, la flèche du kickback et le trou.",
-          caption: "Les deux façons de perdre une bille. Un kickback allumé sauve une bille du couloir extérieur.",
+          alt: "Le bas de la table de flipper avec trois flèches orange : l'une descend le couloir extérieur gauche le long du mur de la caisse, une autre le couloir extérieur droit à côté du couloir de lancement, et la dernière tombe tout droit entre les flips dans le trou. Des étiquettes montrent le couloir extérieur droit, la lampe de son kickback et le trou.",
+          caption: "Là où les billes se perdent. Un kickback allumé sauve une bille de son couloir extérieur.",
         },
         {
           type: "p",
-          text: "Écrire **M-O-O-N** avec les quatre cibles de droite allume le kickback : en Moyen et Difficile, mieux vaut le faire tôt à chaque bille. En Facile, le kickback est allumé dès le départ et se rallume tout seul.",
+          text: "Écrire **M-O-O-N** avec les quatre cibles de droite allume les deux kickbacks : en Moyen et Difficile, mieux vaut le faire tôt à chaque bille. En Facile, les kickbacks sont allumés dès le départ et se rallument tout seuls.",
         },
       ],
     },
@@ -214,7 +221,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Faites tomber les trois cibles tombantes pour ouvrir le Tourbillon et bloquez-y une bille. Faites-le trois fois et le multibille démarre avec le jackpot allumé. Envoyez la bille dans le Tourbillon pour le **jackpot** ; après chacun, réussissez une **rampe** ou la **boucle** pour le rallumer, puis retournez au Tourbillon.",
+          text: "Faites tomber les trois cibles tombantes pour allumer le blocage du Tourbillon, puis envoyez une bille dans le Tourbillon pour la bloquer. Faites-le trois fois et le multibille démarre avec le jackpot allumé. Envoyez la bille dans le Tourbillon pour le **jackpot** ; après chacun, réussissez une **orbite** ou un tir dans la **Baie des Roseaux** pour le rallumer, puis retournez au Tourbillon.",
         },
         {
           type: "p",
@@ -227,11 +234,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "La barre au-dessus de la table affiche votre mission en cours, et chacune rapporte un bonus de 5 000 à 50 000. Les missions vous guident vers les tirs qui comptent, dans un ordre logique : d'abord les couloirs, puis la Baie des Roseaux, le Tourbillon, le phare, M-O-O-N et enfin le **Lac de minuit**, où chaque rampe, boucle ou tir dans le Tourbillon vaut 10 000 pendant 40 secondes. Les progrès ne sont pas perdus quand une bille tombe : continuez à avancer.",
+          text: "La barre au-dessus de la table affiche votre mission en cours, et chacune rapporte un bonus de 5 000 à 50 000. Les missions vous guident vers les tirs qui comptent, dans un ordre logique : d'abord les couloirs, puis la Baie des Roseaux, le Tourbillon, le couloir du phare, M-O-O-N et enfin le **Lac de minuit**, où chaque orbite et chaque tir dans la Baie des Roseaux ou le Tourbillon vaut 10 000 pendant 40 secondes. Les progrès ne sont pas perdus quand une bille tombe : continuez à avancer.",
         },
         {
           type: "p",
-          text: "Les rampes, la boucle, le Tourbillon, M-O-O-N et la rangée de cibles tombantes comptent comme des **gros tirs**. Réussissez-en deux à moins de 4 secondes d'écart et vous marquez un combo de 500 × le nombre du combo, qui continue de grimper tant que la série dure. La rampe du phare est un bon départ : elle redescend la bille sur le flip droit, prête pour le tir suivant.",
+          text: "Les orbites, la Baie des Roseaux, le Tourbillon, M-O-O-N et la rangée de cibles tombantes comptent comme des **gros tirs**. Réussissez-en deux à moins de 4 secondes d'écart et vous marquez un combo de 500 × le nombre du combo, qui continue de grimper tant que la série dure. Le Tourbillon est un bon départ : il garde la bille un instant puis la renvoie vers le flip gauche, prête pour le tir suivant.",
         },
       ],
     },

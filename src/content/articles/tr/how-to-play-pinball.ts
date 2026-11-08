@@ -8,15 +8,15 @@ const article: TranslatedArticle = {
   seoTitle: "Pinball Nasıl Oynanır? Kurallar ve Puanlar | GameLake",
   description: "Pinball nasıl oynanır: topu fırlatıcıyla at, paletlerle oyunda tut, tampon, şerit ve hedeflerden puan topla, çoklu topu kazan. Ücretsiz ve online.",
   published: "2026-11-01",
-  updated: "2026-11-06",
-  answer: "Pinball oynamak için **topu fırlatıcıyla at**, sonra alttaki **iki paletle** oyunda tut. Topun dokunduğu her şey (tamponlar, hedefler, şeritler, rampalar ya da delikler) puan getirir. Top paletlerin arasından düşerse **kaybolur**; genelde **üç topun** olur ve sonuncusu düşünce oyun biter. Amaç en yüksek puanı yapmaktır.",
+  updated: "2026-11-08",
+  answer: "Pinball oynamak için **topu fırlatıcıyla at**, sonra alttaki **iki paletle** oyunda tut. Topun dokunduğu her şey (tamponlar, hedefler, şeritler, yörüngeler ya da delikler) puan getirir. Top paletlerin arasından düşerse **kaybolur**; genelde **üç topun** olur ve sonuncusu düşünce oyun biter. Amaç en yüksek puanı yapmaktır.",
   sections: [
     {
       heading: "Pinball nedir?",
       blocks: [
         {
           type: "p",
-          text: "Pinball, eğimli bir masada çelik bir topla oynanır. Yerçekimi topu sana doğru çeker; onu yukarı geri göndermenin tek yolu **palet** denen iki düz koldur. Masanın her yerinde vurulacak şeyler vardır, her biri puan getirir ve çoğu masada daha büyük ödüllerin kilidini açan hedefler bulunur (şu şeritleri yak, şu hedefleri devir, şu rampaya çık gibi).",
+          text: "Pinball, eğimli bir masada çelik bir topla oynanır. Yerçekimi topu sana doğru çeker; onu yukarı geri göndermenin tek yolu **palet** denen iki düz koldur. Masanın her yerinde vurulacak şeyler vardır, her biri puan getirir ve çoğu masada daha büyük ödüllerin kilidini açan hedefler bulunur (şu şeritleri yak, şu hedefleri devir, şu atışı yap gibi).",
         },
         {
           type: "p",
@@ -40,16 +40,15 @@ const article: TranslatedArticle = {
               "lanes",
               "bumpers",
               "bay",
-              "ramps",
               "whirlpool",
-              "moon",
-              "drops",
+              "light",
+              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "GameLake'in Gece Yarısı Gölü pinball masası yukarıdan. Üstte, bir ayın altında L, A, K ve E harfli dört şerit. Altlarında fener şeklinde üç tampon. Solda Sazlık Koyu: üç küçük tamponlu bir havuz ve ona kıvrılan bir rampa. Ortada, üç düşen hedefin arkasında yuvarlak Girdap. Sağda, bir deniz fenerine çıkan bir rampa ve M, O, O ve N harfli dört hedef. Alta yakın, iki limon yeşili paletin üstünde iki üçgen sapan; paletlerin arasında çıkış.",
+          alt: "GameLake'in Gece Yarısı Gölü pinball masası yukarıdan. Üstte L, A, K ve E harfli dört şerit, altlarında fener şeklinde üç tampon. Solda Sazlık Koyu: içinde üç küçük tampon olan, duvarlarla çevrili bir oda; geniş ağzı sağ palete bakıyor. Masanın iki yanından birer şerit yukarı çıkıp tepeyi dolanıyor: solda içinde döner kanat olan sol yörünge, sağda fener şeridi. Ortanın sağında yuvarlak Girdap deliği ve yanındaki duvarda M, O, O ve N harfli dört hedef. Ortada üç düşen hedeften oluşan bir sıra. Alta yakın çarpan ışıkları, iki limon yeşili paletin üstünde iki sapan, her iki yanda birer iç ve dış şerit; paletlerin arasında çıkış.",
           caption: "Masanın ana parçaları. Fırlatıcılı atış şeridi sağ taraftan yukarı çıkar.",
         },
         {
@@ -57,14 +56,15 @@ const article: TranslatedArticle = {
           items: [
             "**Fırlatıcı ve atış şeridi:** her yeni topu fırlatan sağdaki yay.",
             "**Paletler:** kontrolün. Her biri düğmesine bastığında kalkar.",
-            "**Tamponlar:** top dokununca onu iten yuvarlak direkler. Burada ortada üç parlayan fener, sol üstte bir tane daha ve Sazlık Koyu'nda üç küçük tampon var.",
+            "**Tamponlar:** top dokununca onu iten yuvarlak direkler. Burada üstteki şeritlerin altında üç parlayan fener ve Sazlık Koyu'nun içinde üç küçük tampon var.",
             "**Sapanlar:** paletlerin üstündeki üçgenler. Lastik kenarları topu masanın öbür yanına fırlatır.",
             "**Şeritler:** topun içinden yuvarlandığı dar kanallar. Burada üstteki dört L-A-K-E şeridi.",
-            "**Rampalar:** topun yeterince hızla çıkması gereken yükseltilmiş yollar. Biri Sazlık Koyu'na kıvrılır; diğeri deniz fenerine çıkar ve topu sağ palete geri bırakır.",
-            "**Hedefler:** vurulacak şeyler. Sabit hedefler (M, O, O ve N) yerinde durur; düşen hedefler (ortadaki üç tane) vurulunca devrilir.",
-            "**Kilit deliği:** topu tutan bir delik. Bu masada Girdap'tır ve yalnızca üç düşen hedef de devrikken açılır.",
-            "**Yörünge ve döner kanat:** masanın üstünü dolanan uzun döngü. Döngünün sol tarafındaki döner kanat top geçerken döner ve her turda puan verir.",
-            "**İç şeritler, dış şeritler ve çıkış:** alttaki kanallar. İç şeritler topu bir palete geri yollar; sağdaki dış şerit ve paletlerin arasındaki boşluk topu kaybettirir.",
+            "**Yörüngeler:** masanın kenarlarından yukarı çıkıp tepeyi dolanan şeritler. Sol yörüngede bir döner kanat var; sağdaki fener şerididir. Birinden çıkan top öbüründen geri iner.",
+            "**Sazlık Koyu:** solda, içinde üç küçük tampon olan duvarlı bir cep. Geniş ağzı sağ palete bakar ve içine yapılan atış çok puan getirir.",
+            "**Hedefler:** vurulacak şeyler. Sabit hedefler (sağdaki M, O, O ve N) yerinde durur; düşen hedefler (ortadaki üç tane) vurulunca devrilir.",
+            "**Kilit deliği:** topu tutan bir delik. Bu masada ortanın sağındaki Girdap'tır. Topu her seferinde yakalar, bir an tutar ve sol palete geri fırlatır; üç düşen hedef de devrikken ise topu kilitler.",
+            "**Döner kanat:** sol yörüngenin önündeki kanat. Top geçerken döner ve her turda puan verir.",
+            "**İç şeritler, dış şeritler ve çıkış:** alttaki kanallar. İç şeritler topu bir palete geri yollar; iki yandaki dış şeritler ve paletlerin arasındaki boşluk topu kaybettirir.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             labels: [
               "inlanes",
@@ -177,35 +177,39 @@ const article: TranslatedArticle = {
             ],
             [
               "Fener tamponu",
-              "100 (Sazlık Koyu tamponu 150, sol üst tampon 250)",
+              "100, 50 ya da 25 (her fener kendi puanını verir)",
+            ],
+            [
+              "Sazlık Koyu tamponu",
+              "50",
             ],
             [
               "Düşen hedef",
-              "400 (üçü birden: +2.000 ve Girdap açılır)",
+              "400 (üçü birden: +2.000 ve Girdap kilidi yanar)",
             ],
             [
               "M, O, O ya da N hedefi",
-              "Yandığında 500 (dördü birden: +2.500 ve geri tepme yanar)",
+              "Yandığında 500 (dördü birden: +2.500 ve iki geri tepme de yanar)",
             ],
             [
               "Üstteki L-A-K-E şeridi",
               "Yandığında 500 (dördü birden: +1.500 ve çarpan artar)",
             ],
             [
-              "Tepedeki döngü",
+              "Sol yörünge",
               "1.000 (çoklu topta 3.000)",
             ],
             [
-              "Sazlık Koyu rampası",
+              "Sazlık Koyu'na atış",
               "1.500 (çoklu topta 3.000)",
             ],
             [
-              "Fener rampası",
+              "Fener şeridi",
               "2.000 (çoklu topta 4.000)",
             ],
             [
               "Girdap",
-              "Kilit başına 1.500, çoklu topu başlatınca 5.000, jackpot 7.500",
+              "1.000; kilit yanıkken kilit başına 1.500, çoklu topu başlatınca 5.000; jackpot 7.500",
             ],
             [
               "Ustalık atışı",
@@ -260,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Fener rampasına 5 kez çık",
+              "Fener şeridine 5 kez at",
               "15.000",
             ],
             [
@@ -270,7 +274,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Gece Yarısı Gölü: 40 saniyede 3 büyük atış (rampalar, döngü ya da Girdap), her biri 10.000",
+              "Gece Yarısı Gölü: 40 saniyede 3 büyük atış (yörüngeler, Sazlık Koyu ya da Girdap), her biri 10.000",
               "50.000",
             ],
           ],
@@ -287,13 +291,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Top, paletlerin arasından (ortadan) ya da sağdaki **dış şeritten**, yani sağ sapanla atış şeridi arasındaki dış kanaldan düşerse kaybolur. İçteki kanallar, **iç şeritler** güvenlidir: topu bir palete geri yuvarlar. Sol tarafta hiç dış şerit yoktur: Sazlık Koyu sol iç şeride boşalır.",
+          text: "Top, paletlerin arasından (ortadan) ya da bir **dış şeritten**, yani her iki yandaki dış kanaldan düşerse kaybolur: solda kabin duvarının yanında, sağda atış şeridinin yanında. İçteki kanallar, **iç şeritler** güvenlidir: topu bir palete geri yuvarlar. Bir yörüngeden geri inen top bir kılavuz boyunca dış şeride değil, iç şeride yuvarlanır.",
         },
         {
           type: "ul",
           items: [
             "**Top kurtarma:** her atıştan sonraki ilk saniyelerde kaybedilen top hemen oyuna geri konur. Açıkken paletlerin arasındaki ışık yanıp söner (Kolay'da 15 saniye, Orta'da 8, Zor'da 4).",
-            "**Geri tepme:** sağ dış şeridin dibindeki ok yanarken oraya düşen top yukarı geri fırlatılır. Yakmak için M-O-O-N'u tamamla. Kolay'da yanık başlar ve kendiliğinden yeniden yanar.",
+            "**Geri tepme:** her dış şeritte bir tane var. Dış şeridin dibindeki ışık yanarken oraya düşen top yukarı geri fırlatılır. İkisini de yakmak için M-O-O-N'u tamamla. Kolay'da yanık başlarlar ve kendiliğinden yeniden yanarlar.",
           ],
         },
       ],
@@ -303,11 +307,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Çoklu top, masada aynı anda birden fazla top olması demektir ve en büyük puanlar buradadır. **Girdap**'ı açmak için **üç düşen hedefi** devir, sonra topu içine sokup kilitle. Her kilitten sonra hedefler yeniden kalkar. Üçüncü topu kilitleyince iki top daha fırlar ve yerleşmen için 12 saniye top kurtarma verilir.",
+          text: "Çoklu top, masada aynı anda birden fazla top olması demektir ve en büyük puanlar buradadır. **Girdap**'taki kilidi yakmak için **üç düşen hedefi** devir, sonra topu içine sokup kilitle. Her kilitten sonra hedefler yeniden kalkar. Üçüncü topu kilitleyince iki top daha fırlar ve yerleşmen için 12 saniye top kurtarma verilir.",
         },
         {
           type: "p",
-          text: "Çoklu top **jackpot** yanık olarak başlar: 7.500 puan (çarpanla birlikte) için topu Girdap'a sok. Bir jackpottan sonra onu yeniden yakmak için bir rampaya çık ya da döngüyü yap. Çoklu top sürerken rampalar ve döngü de iki kat öder. Tek top kalınca biter.",
+          text: "Çoklu top **jackpot** yanık olarak başlar: 7.500 puan (çarpanla birlikte) için topu Girdap'a sok. Bir jackpottan sonra onu yeniden yakmak için bir yörünge ya da Sazlık Koyu'na bir atış yap. Çoklu top sürerken bu atışlar daha fazla da öder. Tek top kalınca biter.",
         },
       ],
     },
@@ -377,7 +381,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Pinball'da çoklu top nedir?",
-      "Aynı anda iki ya da daha fazla topun oyunda olduğu bir moddur ve jackpotları genelde normal atışlardan çok daha değerlidir. GameLake'te Girdap'a üç top kilitleyerek başlatırsın; Girdap üç düşen hedef de devrikken açılır.",
+      "Aynı anda iki ya da daha fazla topun oyunda olduğu bir moddur ve jackpotları genelde normal atışlardan çok daha değerlidir. GameLake'te Girdap'a üç top kilitleyerek başlatırsın; Girdap üç düşen hedef de devrikken topu kilitler.",
     ],
     [
       "Pinball'u telefonda oynayabilir miyim?",

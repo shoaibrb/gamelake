@@ -8,15 +8,15 @@ const article: TranslatedArticle = {
   seoTitle: "Comment jouer au flipper : règles et score | GameLake",
   description: "Comment jouer au flipper : lancez la bille, gardez-la en jeu avec les flips, marquez sur les bumpers, couloirs et cibles, et lancez le multibille.",
   published: "2026-11-01",
-  updated: "2026-11-06",
-  answer: "Pour jouer au flipper, **lancez la bille avec le lanceur**, puis gardez-la en jeu avec les **deux flips** du bas. Tout ce que la bille touche (bumpers, cibles, couloirs, rampes ou trous) rapporte des points. Si la bille passe les flips, elle est **perdue** ; vous avez en général **trois billes**, et la partie s'arrête quand la dernière tombe. Le but est de faire le meilleur score.",
+  updated: "2026-11-08",
+  answer: "Pour jouer au flipper, **lancez la bille avec le lanceur**, puis gardez-la en jeu avec les **deux flips** du bas. Tout ce que la bille touche (bumpers, cibles, couloirs, orbites ou trous) rapporte des points. Si la bille passe les flips, elle est **perdue** ; vous avez en général **trois billes**, et la partie s'arrête quand la dernière tombe. Le but est de faire le meilleur score.",
   sections: [
     {
       heading: "Qu'est-ce que le flipper ?",
       blocks: [
         {
           type: "p",
-          text: "Le flipper se joue sur une table inclinée avec une bille d'acier. La gravité ramène la bille vers vous, et le seul moyen de la renvoyer en haut, ce sont deux palettes appelées **flips**. Partout sur la table, il y a des choses à toucher, chacune avec ses points, et la plupart des tables proposent des objectifs (allumer ces couloirs, faire tomber ces cibles, monter cette rampe) qui débloquent de plus grosses récompenses.",
+          text: "Le flipper se joue sur une table inclinée avec une bille d'acier. La gravité ramène la bille vers vous, et le seul moyen de la renvoyer en haut, ce sont deux palettes appelées **flips**. Partout sur la table, il y a des choses à toucher, chacune avec ses points, et la plupart des tables proposent des objectifs (allumer ces couloirs, faire tomber ces cibles, réussir ce tir) qui débloquent de plus grosses récompenses.",
         },
         {
           type: "p",
@@ -40,16 +40,15 @@ const article: TranslatedArticle = {
               "lanes",
               "bumpers",
               "bay",
-              "ramps",
               "whirlpool",
-              "moon",
-              "drops",
+              "light",
+              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "La table de flipper Lac de minuit de GameLake vue du dessus. En haut, quatre couloirs marqués L, A, K et E sous une lune. En dessous, trois bumpers en forme de lanterne. À gauche, la Baie des Roseaux : un bassin avec trois petits bumpers et une rampe qui s'y enroule. Au centre, le Tourbillon rond derrière trois cibles tombantes. À droite, une rampe qui monte jusqu'à un phare et quatre cibles marquées M, O, O et N. Près du bas, deux slingshots triangulaires au-dessus de deux flips vert citron, avec le trou entre les flips.",
+          alt: "La table de flipper Lac de minuit de GameLake vue du dessus. En haut, quatre couloirs marqués L, A, K et E, avec trois bumpers en forme de lanterne en dessous. À gauche, la Baie des Roseaux : une chambre fermée par des murs, avec trois petits bumpers à l'intérieur et une large entrée tournée vers le flip droit. De chaque côté de la table, un couloir monte et fait le tour du haut : à gauche l'orbite gauche, avec un spinner, et à droite le couloir du phare. À droite du centre, le trou rond du Tourbillon, avec quatre cibles marquées M, O, O et N sur le mur voisin. Au centre, une rangée de trois cibles tombantes. Près du bas, les lampes du multiplicateur, deux slingshots au-dessus de deux flips vert citron, un couloir intérieur et un couloir extérieur de chaque côté, et le trou entre les flips.",
           caption: "Les principaux éléments de la table. Le couloir de lancement avec le lanceur remonte le long du côté droit.",
         },
         {
@@ -57,14 +56,15 @@ const article: TranslatedArticle = {
           items: [
             "**Lanceur et couloir de lancement :** le ressort à droite qui lance chaque nouvelle bille.",
             "**Flips :** vos commandes. Chacun se lève quand vous appuyez sur son bouton.",
-            "**Bumpers :** des plots ronds qui repoussent la bille quand elle les touche. Ici, trois lanternes lumineuses au centre, une autre en haut à gauche et trois petites dans la Baie des Roseaux.",
+            "**Bumpers :** des plots ronds qui repoussent la bille quand elle les touche. Ici, trois lanternes lumineuses sous les couloirs du haut et trois petits bumpers dans la Baie des Roseaux.",
             "**Slingshots :** les triangles au-dessus des flips. Leurs côtés en caoutchouc renvoient la bille d'un côté à l'autre de la table.",
             "**Couloirs :** des passages étroits où roule la bille. Ici, les quatre couloirs L-A-K-E du haut.",
-            "**Rampes :** des pistes surélevées que la bille doit gravir avec assez de vitesse. L'une s'enroule vers la Baie des Roseaux ; l'autre monte jusqu'au phare et redescend la bille vers le flip droit.",
-            "**Cibles :** des choses à toucher. Les cibles fixes (M, O, O et N) restent en place ; les cibles tombantes (les trois du centre) s'abaissent quand on les touche.",
-            "**Trou de capture :** un trou qui retient la bille. Sur cette table, c'est le Tourbillon, qui ne s'ouvre que quand les trois cibles tombantes sont à terre.",
-            "**Orbite et spinner :** la grande boucle qui fait le tour du haut de la table. Le spinner, sur le côté gauche de la boucle, tourne au passage de la bille et marque à chaque tour.",
-            "**Couloirs intérieurs, extérieurs et trou :** les passages du bas. Les couloirs intérieurs ramènent la bille vers un flip ; le couloir extérieur droit et l'espace entre les flips la font perdre.",
+            "**Orbites :** des couloirs qui montent le long des côtés de la table et font le tour du haut. L'orbite gauche contient un spinner ; celle de droite est le couloir du phare. Une bille envoyée dans l'une redescend par l'autre.",
+            "**Baie des Roseaux :** une poche fermée par des murs, à gauche, avec trois petits bumpers à l'intérieur. Sa large entrée fait face au flip droit, et un tir dedans rapporte gros.",
+            "**Cibles :** des choses à toucher. Les cibles fixes (M, O, O et N, à droite) restent en place ; les cibles tombantes (les trois du centre) s'abaissent quand on les touche.",
+            "**Trou de capture :** un trou qui retient la bille. Sur cette table, c'est le Tourbillon, à droite du centre. Il attrape la bille à chaque fois, la garde un instant et la renvoie vers le flip gauche ; quand les trois cibles tombantes sont à terre, il bloque la bille à la place.",
+            "**Spinner :** le volet en travers de l'orbite gauche. Il tourne au passage de la bille et marque à chaque tour.",
+            "**Couloirs intérieurs, extérieurs et trou :** les passages du bas. Les couloirs intérieurs ramènent la bille vers un flip ; les couloirs extérieurs, sur les bords, et l'espace entre les flips la font perdre.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             labels: [
               "inlanes",
@@ -177,35 +177,39 @@ const article: TranslatedArticle = {
             ],
             [
               "Bumper lanterne",
-              "100 (bumper de la Baie des Roseaux 150, bumper en haut à gauche 250)",
+              "100, 50 ou 25 (chaque lanterne a sa valeur)",
+            ],
+            [
+              "Bumper de la Baie des Roseaux",
+              "50",
             ],
             [
               "Cible tombante",
-              "400 (les trois : +2 000 et le Tourbillon s'ouvre)",
+              "400 (les trois : +2 000 et le blocage du Tourbillon s'allume)",
             ],
             [
               "Cible M, O, O ou N",
-              "500 quand elle s'allume (les quatre : +2 500 et le kickback s'allume)",
+              "500 quand elle s'allume (les quatre : +2 500 et les deux kickbacks s'allument)",
             ],
             [
               "Couloir L-A-K-E du haut",
               "500 quand il s'allume (les quatre : +1 500 et le multiplicateur monte)",
             ],
             [
-              "La boucle par le haut",
+              "Orbite gauche",
               "1 000 (3 000 en multibille)",
             ],
             [
-              "Rampe de la Baie des Roseaux",
+              "Tir dans la Baie des Roseaux",
               "1 500 (3 000 en multibille)",
             ],
             [
-              "Rampe du phare",
+              "Couloir du phare",
               "2 000 (4 000 en multibille)",
             ],
             [
               "Tourbillon",
-              "1 500 par bille bloquée, 5 000 au lancement du multibille, 7 500 pour un jackpot",
+              "1 000 ; blocage allumé, 1 500 par bille bloquée et 5 000 au lancement du multibille ; 7 500 pour un jackpot",
             ],
             [
               "Tir d'adresse",
@@ -260,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Réussir 5 fois la rampe du phare",
+              "Réussir 5 fois le couloir du phare",
               "15 000",
             ],
             [
@@ -270,7 +274,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lac de minuit : 3 gros tirs (rampes, boucle ou Tourbillon) en 40 secondes, à 10 000 chacun",
+              "Lac de minuit : 3 gros tirs (orbites, Baie des Roseaux ou Tourbillon) en 40 secondes, à 10 000 chacun",
               "50 000",
             ],
           ],
@@ -287,13 +291,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Une bille est perdue quand elle tombe entre les flips (par le milieu) ou dans le **couloir extérieur** droit, le passage extérieur entre le slingshot droit et le couloir de lancement. Les passages intérieurs, les **couloirs intérieurs**, sont sûrs : ils ramènent la bille sur un flip. Le côté gauche n'a pas de couloir extérieur : la Baie des Roseaux se vide dans le couloir intérieur gauche.",
+          text: "Une bille est perdue quand elle tombe entre les flips (par le milieu) ou dans un **couloir extérieur**, le passage extérieur de chaque côté : le long du mur de la caisse à gauche, à côté du couloir de lancement à droite. Les passages intérieurs, les **couloirs intérieurs**, sont sûrs : ils ramènent la bille sur un flip. Une bille qui redescend une orbite roule le long d'un guide jusqu'au couloir intérieur, pas jusqu'au couloir extérieur.",
         },
         {
           type: "ul",
           items: [
             "**Bille sauvée :** pendant les premières secondes après chaque lancement, une bille perdue est remise directement en jeu. La lumière entre les flips clignote tant que c'est actif (15 secondes en Facile, 8 en Moyen, 4 en Difficile).",
-            "**Kickback :** quand la flèche au pied du couloir extérieur droit est allumée, une bille qui y tombe est renvoyée vers le haut. Écrivez M-O-O-N pour l'allumer. En Facile, il est allumé dès le départ et se rallume tout seul.",
+            "**Kickback :** chaque couloir extérieur en a un. Quand la lampe au pied d'un couloir extérieur est allumée, une bille qui y tombe est renvoyée vers le haut. Écrivez M-O-O-N pour allumer les deux. En Facile, ils sont allumés dès le départ et se rallument tout seuls.",
           ],
         },
       ],
@@ -303,11 +307,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le multibille, c'est plusieurs billes sur la table en même temps, et c'est là que se font les plus gros scores. Faites tomber les **trois cibles tombantes** pour ouvrir le **Tourbillon**, puis envoyez-y la bille pour la bloquer. Les cibles se relèvent après chaque bille bloquée. Bloquez-en une troisième et deux billes de plus sont lancées, avec 12 secondes de bille sauvée pour vous installer.",
+          text: "Le multibille, c'est plusieurs billes sur la table en même temps, et c'est là que se font les plus gros scores. Faites tomber les **trois cibles tombantes** pour allumer le blocage du **Tourbillon**, puis envoyez-y la bille pour la bloquer. Les cibles se relèvent après chaque bille bloquée. Bloquez-en une troisième et deux billes de plus sont lancées, avec 12 secondes de bille sauvée pour vous installer.",
         },
         {
           type: "p",
-          text: "Le multibille démarre avec le **jackpot** allumé : envoyez la bille dans le Tourbillon pour 7 500 points (fois votre multiplicateur). Après un jackpot, réussissez une rampe ou la boucle pour le rallumer. Pendant le multibille, les rampes et la boucle paient aussi double. Il s'arrête quand il ne vous reste qu'une bille.",
+          text: "Le multibille démarre avec le **jackpot** allumé : envoyez la bille dans le Tourbillon pour 7 500 points (fois votre multiplicateur). Après un jackpot, réussissez une orbite ou un tir dans la Baie des Roseaux pour le rallumer. Pendant le multibille, ces tirs paient aussi davantage. Il s'arrête quand il ne vous reste qu'une bille.",
         },
       ],
     },
@@ -377,7 +381,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Qu'est-ce que le multibille au flipper ?",
-      "Un mode avec deux billes ou plus en jeu en même temps, souvent avec des jackpots qui valent bien plus que les tirs normaux. Sur GameLake, on le lance en bloquant trois billes dans le Tourbillon, qui s'ouvre quand les trois cibles tombantes sont à terre.",
+      "Un mode avec deux billes ou plus en jeu en même temps, souvent avec des jackpots qui valent bien plus que les tirs normaux. Sur GameLake, on le lance en bloquant trois billes dans le Tourbillon, qui bloque la bille quand les trois cibles tombantes sont à terre.",
     ],
     [
       "Peut-on jouer au flipper sur mobile ?",

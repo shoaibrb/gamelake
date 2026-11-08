@@ -8,15 +8,15 @@ const article: TranslatedArticle = {
   seoTitle: "Como jogar pinball: regras, controles e pontos | GameLake",
   description: "Como jogar pinball: lance com o lançador, segure a bola com os flippers, pontue em bumpers, pistas e alvos e ative o multibola. Grátis online.",
   published: "2026-11-01",
-  updated: "2026-11-06",
-  answer: "Para jogar pinball, **lance a bola com o lançador** e mantenha-a em jogo com os **dois flippers** de baixo. Tudo o que a bola toca (bumpers, alvos, pistas, rampas ou buracos) vale pontos. Se a bola passar pelos flippers, ela **cai no ralo**; normalmente você tem **três bolas**, e o jogo acaba quando a última cai. O objetivo é fazer a maior pontuação.",
+  updated: "2026-11-08",
+  answer: "Para jogar pinball, **lance a bola com o lançador** e mantenha-a em jogo com os **dois flippers** de baixo. Tudo o que a bola toca (bumpers, alvos, pistas, órbitas ou buracos) vale pontos. Se a bola passar pelos flippers, ela **cai no ralo**; normalmente você tem **três bolas**, e o jogo acaba quando a última cai. O objetivo é fazer a maior pontuação.",
   sections: [
     {
       heading: "O que é pinball?",
       blocks: [
         {
           type: "p",
-          text: "O pinball é jogado numa mesa inclinada com uma bola de aço. A gravidade puxa a bola na sua direção, e o único jeito de mandá-la de volta para cima são duas palhetas chamadas **flippers**. Pela mesa há coisas para acertar, cada uma valendo pontos, e quase todas as mesas têm uma série de objetivos (acender estas pistas, derrubar aqueles alvos, subir aquela rampa) que liberam prêmios maiores.",
+          text: "O pinball é jogado numa mesa inclinada com uma bola de aço. A gravidade puxa a bola na sua direção, e o único jeito de mandá-la de volta para cima são duas palhetas chamadas **flippers**. Pela mesa há coisas para acertar, cada uma valendo pontos, e quase todas as mesas têm uma série de objetivos (acender estas pistas, derrubar aqueles alvos, acertar aquele tiro) que liberam prêmios maiores.",
         },
         {
           type: "p",
@@ -40,16 +40,15 @@ const article: TranslatedArticle = {
               "lanes",
               "bumpers",
               "bay",
-              "ramps",
               "whirlpool",
-              "moon",
-              "drops",
+              "light",
+              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "A mesa de pinball Lago da meia-noite do GameLake vista de cima. No topo, quatro pistas marcadas com L, A, K e E sob uma lua. Abaixo delas, três bumpers em forma de lanterna. À esquerda, a Baía dos Juncos: uma lagoa com três bumpers pequenos e uma rampa que faz a curva até ela. No meio, o Redemoinho redondo atrás de três alvos que caem. À direita, uma rampa que sobe até um farol e quatro alvos marcados com M, O, O e N. Perto da base, dois estilingues triangulares acima de dois flippers verde-limão, com o ralo entre os flippers.",
+          alt: "A mesa de pinball Lago da meia-noite do GameLake vista de cima. No topo, quatro pistas marcadas com L, A, K e E, com três bumpers em forma de lanterna abaixo delas. À esquerda, a Baía dos Juncos: uma câmara com paredes, três bumpers pequenos dentro e uma boca larga virada para o flipper direito. Por cada lado da mesa sobe uma pista que dá a volta pelo topo: a órbita esquerda, com um spinner, e à direita a pista do farol. À direita do centro, o buraco redondo do Redemoinho, com quatro alvos marcados com M, O, O e N na parede ao lado. No meio, uma fileira de três alvos que caem. Perto da base, as luzes do multiplicador, dois estilingues acima de dois flippers verde-limão, uma pista interna e uma externa de cada lado e o ralo entre os flippers.",
           caption: "As principais partes da mesa. A pista de lançamento com o lançador sobe pelo lado direito.",
         },
         {
@@ -57,14 +56,15 @@ const article: TranslatedArticle = {
           items: [
             "**Lançador e pista de lançamento:** a mola à direita que lança cada bola nova.",
             "**Flippers:** seus controles. Cada um sobe quando você aperta o botão dele.",
-            "**Bumpers:** postes redondos que rebatem a bola quando ela encosta. Aqui são três lanternas brilhantes no meio, mais uma no alto à esquerda e três pequenos na Baía dos Juncos.",
+            "**Bumpers:** postes redondos que rebatem a bola quando ela encosta. Aqui são três lanternas brilhantes abaixo das pistas do topo e três pequenos dentro da Baía dos Juncos.",
             "**Estilingues (slingshots):** os triângulos acima dos flippers. As laterais de borracha jogam a bola de um lado para o outro da mesa.",
             "**Pistas:** canais estreitos por onde a bola rola. Aqui, as quatro pistas L-A-K-E do topo.",
-            "**Rampas:** trilhos elevados em que a bola precisa subir com força. Uma faz a curva até a Baía dos Juncos; a outra sobe até o farol e devolve a bola ao flipper direito.",
-            "**Alvos:** coisas para acertar. Os fixos (M, O, O e N) ficam no lugar; os que caem (os três do meio) tombam quando atingidos.",
-            "**Buraco de captura:** um buraco que prende a bola. Nesta mesa é o Redemoinho, que só abre quando os três alvos que caem estão derrubados.",
-            "**Órbita e spinner:** a volta longa ao redor do topo da mesa. O spinner, no lado esquerdo da volta, gira quando a bola passa e pontua a cada giro.",
-            "**Pistas internas, externas e ralo:** os canais de baixo. As internas devolvem a bola a um flipper; a pista externa da direita e o vão entre os flippers a perdem.",
+            "**Órbitas:** pistas que sobem pelas laterais da mesa e dão a volta pelo topo. A órbita esquerda tem um spinner; a direita é a pista do farol. A bola que sobe por uma desce pela outra.",
+            "**Baía dos Juncos:** um bolsão com paredes à esquerda, com três bumpers pequenos dentro. A boca larga fica virada para o flipper direito, e um tiro lá dentro vale muito.",
+            "**Alvos:** coisas para acertar. Os fixos (M, O, O e N, à direita) ficam no lugar; os que caem (os três do meio) tombam quando atingidos.",
+            "**Buraco de captura:** um buraco que prende a bola. Nesta mesa é o Redemoinho, à direita do centro. Ele pega a bola sempre, segura por um instante e devolve ao flipper esquerdo; com os três alvos que caem derrubados, ele prende a bola para o multibola.",
+            "**Spinner:** a palheta atravessada na órbita esquerda. Gira quando a bola passa e pontua a cada giro.",
+            "**Pistas internas, externas e ralo:** os canais de baixo. As internas devolvem a bola a um flipper; as pistas externas das laterais e o vão entre os flippers a perdem.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             labels: [
               "inlanes",
@@ -177,35 +177,39 @@ const article: TranslatedArticle = {
             ],
             [
               "Bumper lanterna",
-              "100 (bumper da Baía dos Juncos 150, bumper do alto à esquerda 250)",
+              "100, 50 ou 25 (cada lanterna paga o seu valor)",
+            ],
+            [
+              "Bumper da Baía dos Juncos",
+              "50",
             ],
             [
               "Alvo que cai",
-              "400 (os três: +2.000 e o Redemoinho abre)",
+              "400 (os três: +2.000 e a captura do Redemoinho acende)",
             ],
             [
               "Alvo M, O, O ou N",
-              "500 quando acende (os quatro: +2.500 e o rebote acende)",
+              "500 quando acende (os quatro: +2.500 e os dois rebotes acendem)",
             ],
             [
               "Pista L-A-K-E do topo",
               "500 quando acende (as quatro: +1.500 e o multiplicador sobe)",
             ],
             [
-              "A volta pelo topo",
+              "Órbita esquerda",
               "1.000 (3.000 no multibola)",
             ],
             [
-              "Rampa da Baía dos Juncos",
+              "Tiro na Baía dos Juncos",
               "1.500 (3.000 no multibola)",
             ],
             [
-              "Rampa do farol",
+              "Pista do farol",
               "2.000 (4.000 no multibola)",
             ],
             [
               "Redemoinho",
-              "1.500 por bola presa, 5.000 quando começa o multibola, 7.500 por jackpot",
+              "1.000; com a captura acesa, 1.500 por bola presa e 5.000 quando começa o multibola; 7.500 por jackpot",
             ],
             [
               "Tiro de habilidade",
@@ -260,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Suba 5 vezes a rampa do farol",
+              "Acerte 5 vezes a pista do farol",
               "15.000",
             ],
             [
@@ -270,7 +274,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lago da meia-noite: 3 tiros grandes (rampas, a volta ou o Redemoinho) em 40 segundos, de 10.000 cada",
+              "Lago da meia-noite: 3 tiros grandes (as órbitas, a Baía dos Juncos ou o Redemoinho) em 40 segundos, de 10.000 cada",
               "50.000",
             ],
           ],
@@ -287,13 +291,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Uma bola se perde quando cai entre os flippers (pelo meio) ou pela **pista externa** da direita, o canal de fora entre o estilingue direito e a pista de lançamento. Os canais de dentro, as **pistas internas**, são seguros: devolvem a bola a um flipper. O lado esquerdo não tem pista externa: a Baía dos Juncos desemboca na pista interna esquerda.",
+          text: "Uma bola se perde quando cai entre os flippers (pelo meio) ou por uma **pista externa**, o canal de fora de cada lado: junto à parede do gabinete à esquerda e junto à pista de lançamento à direita. Os canais de dentro, as **pistas internas**, são seguros: devolvem a bola a um flipper. A bola que desce por uma órbita rola por uma guia até a pista interna, não até a externa.",
         },
         {
           type: "ul",
           items: [
             "**Bola salva:** nos primeiros segundos depois de cada lançamento, uma bola perdida volta direto ao jogo. A luz entre os flippers pisca enquanto ela está ativa (15 segundos no Fácil, 8 no Médio, 4 no Difícil).",
-            "**Rebote (kickback):** quando a seta no pé da pista externa direita está acesa, a bola que cai ali é disparada de volta para cima. Complete M-O-O-N para acendê-la. No Fácil ela começa acesa e se acende de novo sozinha.",
+            "**Rebote (kickback):** cada pista externa tem um. Quando a luz no pé de uma pista externa está acesa, a bola que cai ali é disparada de volta para cima. Complete M-O-O-N para acender os dois. No Fácil eles começam acesos e se acendem de novo sozinhos.",
           ],
         },
       ],
@@ -303,11 +307,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multibola quer dizer mais de uma bola na mesa ao mesmo tempo, e é onde estão as maiores pontuações. Derrube os **três alvos que caem** para abrir o **Redemoinho** e mande a bola para dentro para prendê-la. Os alvos voltam a subir depois de cada bola presa. Prenda a terceira e saem mais duas bolas, com 12 segundos de bola salva para você se ajeitar.",
+          text: "Multibola quer dizer mais de uma bola na mesa ao mesmo tempo, e é onde estão as maiores pontuações. Derrube os **três alvos que caem** para acender a captura do **Redemoinho** e mande a bola para dentro para prendê-la. Os alvos voltam a subir depois de cada bola presa. Prenda a terceira e saem mais duas bolas, com 12 segundos de bola salva para você se ajeitar.",
         },
         {
           type: "p",
-          text: "O multibola começa com o **jackpot** aceso: acerte o Redemoinho para ganhar 7.500 pontos (vezes o multiplicador). Depois de um jackpot, suba uma rampa ou faça a volta para acendê-lo de novo. Enquanto o multibola dura, as rampas e a volta também pagam o dobro. Ele acaba quando sobra só uma bola.",
+          text: "O multibola começa com o **jackpot** aceso: acerte o Redemoinho para ganhar 7.500 pontos (vezes o multiplicador). Depois de um jackpot, acerte uma órbita ou a Baía dos Juncos para acendê-lo de novo. Enquanto o multibola dura, esses tiros também pagam mais. Ele acaba quando sobra só uma bola.",
         },
       ],
     },
@@ -377,7 +381,7 @@ const article: TranslatedArticle = {
     ],
     [
       "O que é multibola no pinball?",
-      "É um modo com duas ou mais bolas em jogo ao mesmo tempo, geralmente com jackpots que valem muito mais que os tiros normais. No GameLake ele começa quando você prende três bolas no Redemoinho, que abre quando os três alvos que caem estão derrubados.",
+      "É um modo com duas ou mais bolas em jogo ao mesmo tempo, geralmente com jackpots que valem muito mais que os tiros normais. No GameLake ele começa quando você prende três bolas no Redemoinho, que prende a bola enquanto os três alvos que caem estão derrubados.",
     ],
     [
       "Dá para jogar pinball no celular?",

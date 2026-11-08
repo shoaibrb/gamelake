@@ -8,15 +8,15 @@ const article: TranslatedArticle = {
   seoTitle: "Flipper spielen: Regeln, Steuerung, Punkte | GameLake",
   description: "So spielst du Flipper: Kugel mit dem Abzug starten, mit den Flippern im Spiel halten, Punkte an Bumpern, Bahnen und Zielen, Multiball. Gratis online.",
   published: "2026-11-01",
-  updated: "2026-11-06",
-  answer: "Beim Flippern **schießt du die Kugel mit dem Abzug ab** und hältst sie mit den **zwei Flippern** unten im Spiel. Alles, was die Kugel trifft (Bumper, Ziele, Bahnen, Rampen oder Löcher), bringt Punkte. Fällt die Kugel an den Flippern vorbei, ist sie **im Aus**; meist hast du **drei Kugeln**, und das Spiel endet, wenn die letzte weg ist. Ziel ist der höchste Punktestand.",
+  updated: "2026-11-08",
+  answer: "Beim Flippern **schießt du die Kugel mit dem Abzug ab** und hältst sie mit den **zwei Flippern** unten im Spiel. Alles, was die Kugel trifft (Bumper, Ziele, Bahnen, Orbits oder Löcher), bringt Punkte. Fällt die Kugel an den Flippern vorbei, ist sie **im Aus**; meist hast du **drei Kugeln**, und das Spiel endet, wenn die letzte weg ist. Ziel ist der höchste Punktestand.",
   sections: [
     {
       heading: "Was ist Flipper?",
       blocks: [
         {
           type: "p",
-          text: "Flipper wird auf einem schrägen Tisch mit einer Stahlkugel gespielt. Die Schwerkraft zieht die Kugel zu dir herunter, und dein einziges Mittel, sie wieder nach oben zu schicken, sind zwei flache Hebel: die **Flipper**. Überall auf dem Tisch gibt es etwas zu treffen, jedes mit eigenen Punkten, und die meisten Tische haben Aufgaben (diese Bahnen aufleuchten lassen, jene Ziele umwerfen, diese Rampe hoch), die größere Belohnungen freischalten.",
+          text: "Flipper wird auf einem schrägen Tisch mit einer Stahlkugel gespielt. Die Schwerkraft zieht die Kugel zu dir herunter, und dein einziges Mittel, sie wieder nach oben zu schicken, sind zwei flache Hebel: die **Flipper**. Überall auf dem Tisch gibt es etwas zu treffen, jedes mit eigenen Punkten, und die meisten Tische haben Aufgaben (diese Bahnen aufleuchten lassen, jene Ziele umwerfen, diesen Schuss treffen), die größere Belohnungen freischalten.",
         },
         {
           type: "p",
@@ -40,16 +40,15 @@ const article: TranslatedArticle = {
               "lanes",
               "bumpers",
               "bay",
-              "ramps",
               "whirlpool",
-              "moon",
-              "drops",
+              "light",
+              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "Der Flippertisch Mitternachtssee von GameLake von oben. Oben vier Bahnen mit den Buchstaben L, A, K und E unter einem Mond. Darunter drei Bumper in Laternenform. Links die Schilfbucht: ein Teich mit drei kleinen Bumpern und einer Rampe, die sich hineinwindet. In der Mitte der runde Strudel hinter drei Fallzielen. Rechts eine Rampe hinauf zu einem Leuchtturm und vier Ziele mit M, O, O und N. Unten zwei dreieckige Schleudern über zwei limettengrünen Flippern, dazwischen das Aus.",
+          alt: "Der Flippertisch Mitternachtssee von GameLake von oben. Oben vier Bahnen mit den Buchstaben L, A, K und E, darunter drei Bumper in Laternenform. Links die Schilfbucht: eine ummauerte Kammer mit drei kleinen Bumpern darin und einer breiten Öffnung, die zum rechten Flipper zeigt. An jeder Seite des Tischs führt eine Bahn hinauf und oben herum: links der linke Orbit mit einem Spinner, rechts die Leuchtturm-Bahn. Rechts von der Mitte das runde Loch des Strudels, daneben an der Wand vier Ziele mit M, O, O und N. In der Mitte eine Reihe aus drei Fallzielen. Unten die Multiplikator-Lampen, zwei Schleudern über zwei limettengrünen Flippern, auf jeder Seite eine Innen- und eine Außenbahn und dazwischen das Aus.",
           caption: "Die wichtigsten Teile des Tischs. Die Abschussbahn mit dem Abzug läuft rechts hoch.",
         },
         {
@@ -57,14 +56,15 @@ const article: TranslatedArticle = {
           items: [
             "**Abzug und Abschussbahn:** die Feder rechts, die jede neue Kugel abschießt.",
             "**Flipper:** deine Steuerung. Jeder geht hoch, wenn du seine Taste drückst.",
-            "**Bumper:** runde Pfosten, die die Kugel wegstoßen, sobald sie sie berührt. Hier drei leuchtende Laternen in der Mitte, eine weitere oben links und drei kleine in der Schilfbucht.",
+            "**Bumper:** runde Pfosten, die die Kugel wegstoßen, sobald sie sie berührt. Hier drei leuchtende Laternen unter den Bahnen oben und drei kleine in der Schilfbucht.",
             "**Schleudern (Slingshots):** die Dreiecke über den Flippern. Ihre Gummiseiten schießen die Kugel quer über den Tisch.",
             "**Bahnen:** schmale Gassen, durch die die Kugel rollt. Hier die vier L-A-K-E-Bahnen oben.",
-            "**Rampen:** erhöhte Bahnen, die die Kugel nur mit genug Schwung hinaufkommt. Eine windet sich in die Schilfbucht, die andere führt zum Leuchtturm hinauf und bringt die Kugel zurück zum rechten Flipper.",
-            "**Ziele:** Dinge zum Treffen. Feste Ziele (M, O, O und N) bleiben stehen; Fallziele (die drei in der Mitte) klappen beim Treffen weg.",
-            "**Fangloch:** ein Loch, das die Kugel festhält. Auf diesem Tisch ist es der Strudel, der sich erst öffnet, wenn alle drei Fallziele unten sind.",
-            "**Orbit und Spinner:** die lange Schleife oben um den Tisch herum. Der Spinner auf der linken Seite der Schleife dreht sich, wenn die Kugel durchrollt, und zählt jede Umdrehung.",
-            "**Innenbahnen, Außenbahnen und Aus:** die Gassen unten. Innenbahnen führen die Kugel zu einem Flipper zurück; die rechte Außenbahn und die Lücke zwischen den Flippern kosten sie.",
+            "**Orbits:** Bahnen, die an den Seiten des Tischs hinauf und oben herum führen. Im linken Orbit sitzt ein Spinner; der rechte ist die Leuchtturm-Bahn. Eine Kugel, die einen hinaufgeht, kommt durch den anderen wieder herunter.",
+            "**Schilfbucht:** eine ummauerte Tasche links mit drei kleinen Bumpern darin. Ihre breite Öffnung zeigt zum rechten Flipper, und ein Schuss hinein bringt viel.",
+            "**Ziele:** Dinge zum Treffen. Feste Ziele (M, O, O und N, rechts) bleiben stehen; Fallziele (die drei in der Mitte) klappen beim Treffen weg.",
+            "**Fangloch:** ein Loch, das die Kugel festhält. Auf diesem Tisch ist es der Strudel rechts von der Mitte. Er fängt die Kugel jedes Mal, hält sie kurz fest und schießt sie zum linken Flipper zurück; sind alle drei Fallziele unten, sperrt er die Kugel stattdessen ein.",
+            "**Spinner:** die Klappe quer im linken Orbit. Sie dreht sich, wenn die Kugel durchrollt, und zählt jede Umdrehung.",
+            "**Innenbahnen, Außenbahnen und Aus:** die Gassen unten. Innenbahnen führen die Kugel zu einem Flipper zurück; die Außenbahnen an den Rändern und die Lücke zwischen den Flippern kosten sie.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             labels: [
               "inlanes",
@@ -177,35 +177,39 @@ const article: TranslatedArticle = {
             ],
             [
               "Laternen-Bumper",
-              "100 (Bumper in der Schilfbucht 150, Bumper oben links 250)",
+              "100, 50 oder 25 (jede Laterne zahlt ihren eigenen Wert)",
+            ],
+            [
+              "Bumper in der Schilfbucht",
+              "50",
             ],
             [
               "Fallziel",
-              "400 (alle drei: +2.000 und der Strudel öffnet sich)",
+              "400 (alle drei: +2.000 und das Einsperren im Strudel leuchtet)",
             ],
             [
               "Ziel M, O, O oder N",
-              "500, wenn es aufleuchtet (alle vier: +2.500 und der Kickback leuchtet)",
+              "500, wenn es aufleuchtet (alle vier: +2.500 und beide Kickbacks leuchten)",
             ],
             [
               "L-A-K-E-Bahn oben",
               "500, wenn sie aufleuchtet (alle vier: +1.500 und der Multiplikator steigt)",
             ],
             [
-              "Die Schleife über den Tisch",
+              "Linker Orbit",
               "1.000 (3.000 im Multiball)",
             ],
             [
-              "Rampe in die Schilfbucht",
+              "Schuss in die Schilfbucht",
               "1.500 (3.000 im Multiball)",
             ],
             [
-              "Leuchtturm-Rampe",
+              "Leuchtturm-Bahn",
               "2.000 (4.000 im Multiball)",
             ],
             [
               "Strudel",
-              "1.500 pro eingesperrter Kugel, 5.000 beim Start von Multiball, 7.500 für einen Jackpot",
+              "1.000; leuchtet das Einsperren, 1.500 pro eingesperrter Kugel und 5.000, wenn Multiball startet; 7.500 für einen Jackpot",
             ],
             [
               "Skill Shot",
@@ -260,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "5-mal die Leuchtturm-Rampe schaffen",
+              "5-mal die Leuchtturm-Bahn schaffen",
               "15.000",
             ],
             [
@@ -270,7 +274,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Mitternachtssee: 3 große Treffer (Rampen, Schleife oder Strudel) in 40 Sekunden, je 10.000 wert",
+              "Mitternachtssee: 3 große Treffer (Orbits, Schilfbucht oder Strudel) in 40 Sekunden, je 10.000 wert",
               "50.000",
             ],
           ],
@@ -287,13 +291,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Eine Kugel ist verloren, wenn sie zwischen den Flippern (durch die Mitte) oder durch die rechte **Außenbahn** fällt, die äußere Gasse zwischen der rechten Schleuder und der Abschussbahn. Die inneren Gassen, die **Innenbahnen**, sind sicher: Sie rollen die Kugel zurück auf einen Flipper. Links gibt es gar keine Außenbahn: Die Schilfbucht mündet in die linke Innenbahn.",
+          text: "Eine Kugel ist verloren, wenn sie zwischen den Flippern (durch die Mitte) oder durch eine **Außenbahn** fällt, die äußere Gasse auf jeder Seite: links an der Gehäusewand, rechts neben der Abschussbahn. Die inneren Gassen, die **Innenbahnen**, sind sicher: Sie rollen die Kugel zurück auf einen Flipper. Eine Kugel, die einen Orbit herunterkommt, rollt an einer Führung entlang in die Innenbahn, nicht in die Außenbahn.",
         },
         {
           type: "ul",
           items: [
             "**Ball Save:** In den ersten Sekunden nach jedem Abschuss kommt eine verlorene Kugel sofort zurück ins Spiel. Solange er aktiv ist, blinkt das Licht zwischen den Flippern (15 Sekunden auf Leicht, 8 auf Mittel, 4 auf Schwer).",
-            "**Kickback:** Leuchtet der Pfeil unten an der rechten Außenbahn, wird eine Kugel, die dort hineinfällt, wieder nach oben geschossen. Mach M-O-O-N komplett, um ihn aufzuleuchten. Auf Leicht leuchtet er von Anfang an und geht von selbst wieder an.",
+            "**Kickback:** Jede Außenbahn hat einen. Leuchtet die Lampe unten an einer Außenbahn, wird eine Kugel, die dort hineinfällt, wieder nach oben geschossen. Mach M-O-O-N komplett, um beide aufzuleuchten. Auf Leicht leuchten sie von Anfang an und gehen von selbst wieder an.",
           ],
         },
       ],
@@ -303,11 +307,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Multiball heißt: mehr als eine Kugel gleichzeitig auf dem Tisch, und dort gibt es die höchsten Punktzahlen. Wirf die **drei Fallziele** um, damit sich der **Strudel** öffnet, und schieß die Kugel hinein, um sie einzusperren. Nach jeder eingesperrten Kugel kommen die Ziele wieder hoch. Sperrst du die dritte ein, werden zwei weitere Kugeln abgeschossen, und du hast 12 Sekunden Ball Save zum Einfinden.",
+          text: "Multiball heißt: mehr als eine Kugel gleichzeitig auf dem Tisch, und dort gibt es die höchsten Punktzahlen. Wirf die **drei Fallziele** um, damit das Einsperren im **Strudel** aufleuchtet, und schieß die Kugel hinein, um sie einzusperren. Nach jeder eingesperrten Kugel kommen die Ziele wieder hoch. Sperrst du die dritte ein, werden zwei weitere Kugeln abgeschossen, und du hast 12 Sekunden Ball Save zum Einfinden.",
         },
         {
           type: "p",
-          text: "Multiball startet mit leuchtendem **Jackpot**: Schieß in den Strudel für 7.500 Punkte (mal Multiplikator). Nach einem Jackpot schaffst du eine Rampe oder die Schleife, um ihn wieder aufzuleuchten. Solange Multiball läuft, zahlen Rampen und Schleife außerdem doppelt. Er endet, wenn nur noch eine Kugel übrig ist.",
+          text: "Multiball startet mit leuchtendem **Jackpot**: Schieß in den Strudel für 7.500 Punkte (mal Multiplikator). Nach einem Jackpot triffst du einen Orbit oder die Schilfbucht, um ihn wieder aufzuleuchten. Solange Multiball läuft, zahlen diese Schüsse außerdem mehr. Er endet, wenn nur noch eine Kugel übrig ist.",
         },
       ],
     },
@@ -377,7 +381,7 @@ const article: TranslatedArticle = {
     ],
     [
       "Was ist Multiball beim Flipper?",
-      "Ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr wert sind als normale Treffer. Bei GameLake startest du ihn, indem du drei Kugeln im Strudel einsperrst; der öffnet sich, wenn alle drei Fallziele unten sind.",
+      "Ein Modus mit zwei oder mehr Kugeln gleichzeitig im Spiel, meist mit Jackpots, die viel mehr wert sind als normale Treffer. Bei GameLake startest du ihn, indem du drei Kugeln im Strudel einsperrst; das geht, solange alle drei Fallziele unten sind.",
     ],
     [
       "Kann ich auf dem Handy flippern?",

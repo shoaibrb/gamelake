@@ -10,8 +10,8 @@
  *   frame in small slices, so a swinging flipper can't jump over the ball either.
  * - Flipper impulse: the flipper is driven (it doesn't slow down when it hits the ball), so the
  *   ball bounces off the flipper's surface speed at the contact point: v' = v − (1 + e)·((v − v_c)·n)·n.
- * - Ramps: a ball that rolls into a ramp's mouth leaves the playfield and rides the ramp's track,
- *   slowing on the climb. Too slow, and it rolls back down and out of the mouth.
+ * - No hidden paths: every lane is a real channel on the playfield and every wall has the thickness
+ *   it's drawn with, so the ball always goes where the picture says it can.
  *
  * Table units: 560 wide, 1000 tall, y grows downwards (towards the flippers).
  */
@@ -113,8 +113,10 @@ export type Seg = {
   oneWay?: boolean;
   /** Ends are rounded (posts, guides); plain walls joined end to end skip their end caps. */
   caps: boolean;
+  /** Half-thickness: the ball bounces off the drawn edge, this far from the centre line. */
+  t: number;
 };
-export type CircKind = "post" | "bumper" | "bay" | "bubble";
+export type CircKind = "post" | "bumper" | "bay";
 export type Circ = {
   x: number;
   y: number;
@@ -134,6 +136,7 @@ function seg(
   e = 0.42,
   caps = true,
   oneWay = false,
+  t = 0,
 ): Seg {
   const dx = bx - ax;
   const dy = by - ay;
@@ -155,43 +158,20 @@ function seg(
     e,
     caps,
     oneWay,
+    t,
   };
 }
 
 /** A chain of wall segments through the given points (joints share a cap, so caps only at the ends). */
-function chain(pts: number[][], e = 0.42): Seg[] {
+function chain(pts: number[][], e = 0.42, t = 0): Seg[] {
   const out: Seg[] = [];
   for (let k = 0; k + 1 < pts.length; k++)
     out.push(
-      seg(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], "wall", 0, e, true),
+      seg(pts[k][0], pts[k][1], pts[k + 1][0], pts[k + 1][1], "wall", 0, e, true, false, t),
     );
   return out;
 }
 
-/** Points along a cubic Bézier (exact arithmetic only). */
-function bez(
-  p0: number[],
-  p1: number[],
-  p2: number[],
-  p3: number[],
-  n: number,
-  skipFirst = false,
-): number[][] {
-  const out: number[][] = [];
-  for (let k = skipFirst ? 1 : 0; k <= n; k++) {
-    const t = k / n;
-    const u = 1 - t;
-    const a = u * u * u;
-    const b = 3 * u * u * t;
-    const c = 3 * u * t * t;
-    const d = t * t * t;
-    out.push([
-      a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
-      a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
-    ]);
-  }
-  return out;
-}
 function arcPts(cx: number, cy: number, r: number, a0: number, a1: number, n: number) {
   const pts: number[][] = [];
   for (let k = 0; k <= n; k++) {
@@ -202,25 +182,66 @@ function arcPts(cx: number, cy: number, r: number, a0: number, a1: number, n: nu
 }
 
 /** Playfield centre line: the flippers, slingshots and lanes are mirrored around it. */
-export const CX = 259;
+export const CX = 262;
 const mx = (x: number) => 2 * CX - x;
+const deg = (d: number) => (d * PI) / 180;
 
-/** The cabinet's top arch, and the inner wall that makes the orbit lane round the top. */
+/*
+ * The table. Every wall below is drawn exactly where it is (draw.ts reads these same points and
+ * thicknesses), so what you see is what the ball hits. `T` is each wall's half-thickness: the ball
+ * bounces off the drawn edge, not off a line hidden inside it.
+ */
+
+/** The cabinet's top arch. */
 export const ARCH = { x: 280, y: 300, r: 256 };
 export const ARCH_PTS = arcPts(ARCH.x, ARCH.y, ARCH.r, PI, TAU, 40);
-export const INNER = { x: 280, y: 300, r: 212, a0: PI, a1: TAU - 0.5776 };
-export const INNER_PTS = [
-  [68, 404],
-  ...arcPts(INNER.x, INNER.y, INNER.r, INNER.a0, INNER.a1, 30),
-];
-/** The right orbit's inner guide (the lane runs between it and the shooter lane). */
-export const RORBIT = { x: 458, top: 236, bottom: 548 };
-
 /** Shooter lane: between the playfield's right wall and the cabinet wall. */
-export const LANE = { x0: 494, x1: 536, top: 346, ball: 515, rest: 941 };
+export const LANE = { x0: 500, x1: 536, top: 330, ball: 518, rest: 941 };
+/** The one-way gate at the top of the shooter lane: the launch goes out, orbit balls can't fall in. */
+export const GATE = { a: [LANE.x1, 308], b: [LANE.x0, LANE.top] };
+
+/** Left island: the inside of the left orbit (a raised rail round from the inlanes to the top lanes). */
+export const LI = { x: 280, y: 300, ro: 210, ri: 190, a: deg(232), bottom: 560 };
+export const LEFT_ISLAND: number[][] = [
+  [70, LI.bottom],
+  [70, 300],
+  ...arcPts(LI.x, LI.y, LI.ro, PI, LI.a, 16).slice(1),
+  ...arcPts(LI.x, LI.y, LI.ri, LI.a, PI, 16).slice(0, -1),
+  [90, 300],
+  [90, LI.bottom],
+  [70, LI.bottom],
+];
+/** Right island: the inside of the right orbit (the Lighthouse lane). */
+export const RI = { x: 262, y: 300, ro: 192, ri: 172, a: deg(312), bottom: 540 };
+export const RIGHT_ISLAND: number[][] = [
+  [454, RI.bottom],
+  [454, 300],
+  ...arcPts(RI.x, RI.y, RI.ro, TAU, RI.a, 16).slice(1),
+  ...arcPts(RI.x, RI.y, RI.ri, RI.a, TAU, 16).slice(0, -1),
+  [434, 300],
+  [434, RI.bottom],
+  [454, RI.bottom],
+];
+/** The orbit lanes' floors (where they're drawn sunk under glass). */
+export const LEFT_ORBIT: number[][] = [
+  [24, LI.bottom],
+  [24, 300],
+  ...arcPts(ARCH.x, ARCH.y, ARCH.r, PI, LI.a, 16).slice(1),
+  ...arcPts(LI.x, LI.y, LI.ro, LI.a, PI, 16).slice(1),
+  [70, LI.bottom],
+];
+export const RIGHT_ORBIT: number[][] = [
+  [454, 560],
+  [454, 300],
+  ...arcPts(RI.x, RI.y, RI.ro, TAU, RI.a, 16).slice(1),
+  ...arcPts(ARCH.x, ARCH.y, ARCH.r, RI.a, TAU, 16).slice(1),
+  [LANE.x1, 300],
+  [LANE.x0, LANE.top],
+  [LANE.x0, 560],
+];
 
 export const FLIP = {
-  L: 84,
+  L: 88,
   r1: 13,
   r2: 7,
   rest: 0.52,
@@ -230,184 +251,135 @@ export const FLIP = {
   e: 0.38,
 };
 export const PIVOTS = [
-  { x: 160.5, y: 905 },
-  { x: mx(160.5), y: 905 },
+  { x: 158, y: 922 },
+  { x: mx(158), y: 922 },
 ];
 
-/** The three lantern bumpers in the middle of the table. */
+/** The three big bumpers under the top lanes, and what each one pays. */
 export const BUMPERS = [
-  { x: 232, y: 288, r: 28 },
-  { x: 326, y: 270, r: 28 },
-  { x: 284, y: 352, r: 28 },
+  { x: 225, y: 250, r: 26, pts: 100 },
+  { x: 320, y: 250, r: 26, pts: 50 },
+  { x: 272, y: 330, r: 26, pts: 25 },
 ];
-/** The bubble bumper in the top-left corner. */
-export const BUBBLE = { x: 130, y: 196, r: 26 };
 
-/** Reed Bay: the funnel on the left. Its wall, from the foot of the orbit round to the left inlane. */
+/** Reed Bay: the chamber on the left with three small bumpers; its mouth faces the right flipper. */
+/** Its roof slopes, so a ball landing on top rolls off instead of resting there. */
 export const BAY_WALL: number[][] = [
-  ...bez([68, 404], [108, 404], [170, 424], [172, 470], 8),
-  [172, 556],
-  ...bez([172, 556], [172, 596], [104, 612], [92, 640], 8, true),
-  [92, 812],
+  [90, 340],
+  [200, 372],
+  [245, 410],
+  [245, 500],
 ];
-/** Reed Bay's three small bumpers. */
+/** The chamber's floor slopes down to the mouth, so a ball never comes to rest inside. */
+export const BAY_FLOOR: number[][] = [
+  [90, 548],
+  [135, 580],
+];
+export const BAY_MOUTH = { a: [135, 580], b: [245, 500] };
 export const BAY_BUMPERS = [
-  { x: 52, y: 470, r: 16 },
-  { x: 112, y: 500, r: 16 },
-  { x: 68, y: 556, r: 16 },
-];
-/** Reed Bay's floor: it turns the ball out of the bay into the left inlane. */
-export const BAY_FLOOR = [
-  [24, 612],
-  ...bez([24, 612], [24, 650], [56, 664], [56, 700], 6, true),
+  { x: 138, y: 410, r: 16, pts: 50 },
+  { x: 196, y: 436, r: 16, pts: 50 },
+  { x: 152, y: 492, r: 16, pts: 50 },
 ];
 
 /** L-A-K-E top lanes: the rollover centres, and the posts between them. */
-export const LANES = [211, 253, 295, 337];
-export const LANE_Y = 140;
-export const LANE_POSTS = [190, 232, 274, 316, 358];
+export const LANES = [218, 254, 290, 326];
+export const LANE_Y = 130;
+export const LANE_POSTS = [200, 236, 272, 308, 344];
+export const POST_TOP = 110;
+export const POST_BOTTOM = 150;
 
-/** The Whirlpool: a hole that locks balls, behind three drop targets. */
-export const WHIRL = { x: 262, y: 512, r: 14 };
-export const DROPS = [232, 262, 292];
-export const DROP_Y = 624;
-export const DROP_W = 24;
+/** The Whirlpool: holds the ball, then shoots it to the left flipper. With the drop targets down it locks the ball. */
+export const WHIRL = { x: 380, y: 395, r: 14 };
+export const DROPS = [268, 303, 338];
+export const DROP_Y = 540;
+export const DROP_W = 30;
 
-/** M-O-O-N stand-up targets on the right orbit's guide, facing the playfield. */
-export const MOONS = [430, 460, 490, 520];
-export const MOON_X = 452;
+/** M-O-O-N stand-up targets on the right island's inner face. */
+export const MOONS = [420, 446, 472, 498];
+export const MOON_X = 429;
 
 /** Slingshots (left; the right one is mirrored): the kicking face runs a → c. */
-export const SLING = { a: [112, 744], b: [112, 812], c: [156, 846] };
-/** Outlane / inlane separator (left side): down, then a slope that meets the flipper at a tangent. */
-export const SEPARATOR = [
-  [56, 700],
-  [56, 830],
-  [165, 892.5],
+export const SLING = { a: [118, 770], b: [118, 830], c: [156, 860] };
+/** Outlane / inlane guide (left side): down, then a slope to the flipper. */
+export const GUIDE = [
+  [60, 750],
+  [60, 860],
+  [147, 914],
+];
+/**
+ * Orbit return (left side): a ball coming down the orbit rolls along it into the inlane, never
+ * straight into the outlane. The orbit's mouth is the gap between it and the island above.
+ */
+export const RETURN = [
+  [24, 630],
+  [88, 700],
 ];
 /** Kickback in each outlane. */
-export const KICK = { x: 40, y: 902, r: 15 };
+export const KICK = { x: 42, y: 900, r: 15 };
 /** The spinner across the left orbit. */
-export const SPINNER = { x: 46, y: 250 };
+export const SPINNER = { x: 47, y: 470 };
 
-/**
- * Ramps. `pts` is the track from the mouth up to where the ball comes off, `peak` the index of the
- * highest point (the ball slows before it and speeds up after), `mouth` the opening on the playfield.
- */
-export type Ramp = {
-  pts: number[][];
-  /** Running length at each point. */
-  at: number[];
-  len: number;
-  peak: number;
-  /** The mouth: a ball crossing y = mouth.y between x0 and x1 going up rides the ramp. */
-  mouth: { x0: number; x1: number; y: number };
-  /** How hard the climb slows the ball (units/s²). */
-  up: number;
+/** Half-thickness of each kind of wall (drawing uses twice this as the line width). */
+export const T = {
+  cabinet: 4,
+  island: 4,
+  post: 3,
+  guide: 7,
+  ret: 6,
+  bay: 6,
+  sling: 7,
+  gate: 2,
+  target: 2,
 };
-function ramp(pts: number[][], peakPt: number, mouth: Ramp["mouth"], up: number): Ramp {
-  const at = [0];
-  for (let k = 1; k < pts.length; k++) {
-    const dx = pts[k][0] - pts[k - 1][0];
-    const dy = pts[k][1] - pts[k - 1][1];
-    at.push(at[k - 1] + Math.sqrt(dx * dx + dy * dy));
-  }
-  return { pts, at, len: at[at.length - 1], peak: at[peakPt], mouth, up };
-}
-/** 0: the Reed Bay ramp, from beside the Whirlpool up and over into the bay. */
-const bayTrack = [
-  ...bez([197, 478], [194, 430], [176, 396], [150, 394], 10),
-  ...bez([150, 394], [124, 392], [104, 410], [100, 442], 6, true),
-];
-/** 1: the Lighthouse ramp, up to the lighthouse and back down the wire to the right inlane. */
-const lightTrack = [
-  ...bez([374, 490], [386, 440], [420, 370], [446, 330], 10),
-  [452, 306],
-  ...bez([466, 318], [506, 380], [508, 600], [470, 690], 12),
-  [446, 712],
-];
-export const RAMPS: Ramp[] = [
-  ramp(bayTrack, 10, { x0: 181, x1: 213, y: 478 }, 6000),
-  ramp(lightTrack, 11, { x0: 358, x1: 390, y: 490 }, 4000),
-];
-/** Ramp mouth walls (left, right) on the playfield. */
-export const RAMP_MOUTHS = [
-  [
-    [180, 520],
-    [180, 466],
-    [214, 520],
-    [214, 466],
-  ],
-  [
-    [357, 532],
-    [357, 478],
-    [391, 532],
-    [391, 478],
-  ],
-];
-/** How much a ramp's run down speeds the ball up (units/s²). */
-const RAMP_DOWN = 1200;
 
 const statics: Seg[] = [];
 const circles: Circ[] = [];
 (() => {
-  const arch = chain(ARCH_PTS, 0.35);
+  const arch = chain(ARCH_PTS, 0.35, T.cabinet);
   for (const s of arch) s.caps = false;
   statics.push(...arch);
   // cabinet walls
-  statics.push(seg(24, ARCH.y, 24, 1010, "wall", 0, 0.4, false));
-  statics.push(seg(LANE.x1, ARCH.y, LANE.x1, 1010, "wall", 0, 0.4, false));
+  statics.push(seg(24, ARCH.y, 24, 1010, "wall", 0, 0.4, false, false, T.cabinet));
+  statics.push(seg(LANE.x1, ARCH.y, LANE.x1, 1010, "wall", 0, 0.4, false, false, T.cabinet));
   // shooter lane's inner wall, the plunger tip, the one-way gate at the top
-  statics.push(seg(LANE.x0, LANE.top, LANE.x0, 1010, "wall", 0, 0.4, true));
+  statics.push(seg(LANE.x0, LANE.top, LANE.x0, 1010, "wall", 0, 0.4, true, false, T.cabinet));
   statics.push(seg(LANE.x0, LANE.rest, LANE.x1, LANE.rest, "plunger", 0, 0.15, false));
-  statics.push(seg(LANE.x1, 322, LANE.x0, LANE.top, "gate", 0, 0.3, false, true));
-  // orbit: the inner wall round the top, and the right orbit's guide
-  statics.push(...chain(INNER_PTS, 0.35));
-  statics.push(seg(RORBIT.x, RORBIT.top, RORBIT.x, RORBIT.bottom, "wall", 0, 0.45, true));
-  // Reed Bay's wall (its lower end is the left inlane's inner wall) and its floor
-  statics.push(...chain(BAY_WALL, 0.4));
-  statics.push(...chain(BAY_FLOOR, 0.35));
-  // right inlane's inner wall
-  statics.push(seg(mx(92), 700, mx(92), 812, "wall", 0, 0.4, true));
+  statics.push(seg(GATE.a[0], GATE.a[1], GATE.b[0], GATE.b[1], "gate", 0, 0.3, false, true, T.gate));
+  // the two islands inside the orbits
+  statics.push(...chain(LEFT_ISLAND, 0.4, T.island));
+  statics.push(...chain(RIGHT_ISLAND, 0.4, T.island));
+  // Reed Bay
+  statics.push(...chain(BAY_WALL, 0.4, T.bay));
+  statics.push(...chain(BAY_FLOOR, 0.35, T.bay));
   for (const side of [0, 1]) {
     const X = (x: number) => (side ? mx(x) : x);
     const flip = (pts: number[][]) =>
       side ? pts.map(([x, y]) => [mx(x), y]).reverse() : pts;
-    // outlane / inlane separator
-    statics.push(...chain(flip(SEPARATOR), 0.35));
-    // slingshot: two plain sides and the kicking face; a cap from its top to the inlane wall so no ball can rest between them
+    // outlane / inlane guide, and the orbit return above it
+    statics.push(...chain(flip(GUIDE), 0.35, T.guide));
+    statics.push(...chain(flip(RETURN), 0.3, T.ret));
+    // slingshot: two plain sides and the kicking face
     const [a, b, c] = [SLING.a, SLING.b, SLING.c];
-    statics.push(seg(X(92), 726, X(a[0]), a[1], "wall", 0, 0.4, true));
-    statics.push(seg(X(a[0]), a[1], X(b[0]), b[1], "wall", side, 0.4, true));
-    statics.push(seg(X(b[0]), b[1], X(c[0]), c[1], "wall", side, 0.4, true));
-    statics.push(seg(X(a[0]), a[1], X(c[0]), c[1], "sling", side, 0.5, true));
+    statics.push(seg(X(a[0]), a[1], X(b[0]), b[1], "wall", side, 0.4, true, false, T.sling));
+    statics.push(seg(X(b[0]), b[1], X(c[0]), c[1], "wall", side, 0.4, true, false, T.sling));
+    statics.push(seg(X(a[0]), a[1], X(c[0]), c[1], "sling", side, 0.5, true, false, T.sling));
   }
   // top lane posts
-  for (const x of LANE_POSTS) statics.push(seg(x, 116, x, 156, "wall", 0, 0.5, true));
-  // ramp mouths
-  for (const m of RAMP_MOUTHS) {
-    statics.push(seg(m[0][0], m[0][1], m[1][0], m[1][1], "wall", 0, 0.4, true));
-    statics.push(seg(m[2][0], m[2][1], m[3][0], m[3][1], "wall", 0, 0.4, true));
-  }
+  for (const x of LANE_POSTS)
+    statics.push(seg(x, POST_TOP, x, POST_BOTTOM, "wall", 0, 0.5, true, false, T.post));
   // M-O-O-N targets, facing the playfield
   MOONS.forEach((y, i) =>
-    statics.push(seg(MOON_X, y + 13, MOON_X, y - 13, "moon", i, 0.35, true)),
+    statics.push(seg(MOON_X, y + 11, MOON_X, y - 11, "moon", i, 0.35, true, false, T.target)),
   );
   // drop targets: one-way, facing the flippers
   DROPS.forEach((x, i) =>
     statics.push(
-      seg(x - DROP_W / 2, DROP_Y, x + DROP_W / 2, DROP_Y, "drop", i, 0.35, false, true),
+      seg(x - DROP_W / 2, DROP_Y, x + DROP_W / 2, DROP_Y, "drop", i, 0.35, false, true, T.target),
     ),
   );
-  BUMPERS.forEach((b, i) => circles.push({ ...b, kind: "bumper", i, e: 0.6 }));
-  BAY_BUMPERS.forEach((b, i) => circles.push({ ...b, kind: "bay", i, e: 0.6 }));
-  circles.push({ ...BUBBLE, kind: "bubble", i: 0, e: 0.6 });
-  // rubber posts: round the orbit, in the bay, and above each slingshot
-  for (const [x, y] of [
-    [56, 700],
-    [mx(56), 700],
-  ])
-    circles.push({ x, y, r: 5, kind: "post", i: 0, e: 0.6 });
+  BUMPERS.forEach((b, i) => circles.push({ x: b.x, y: b.y, r: b.r, kind: "bumper", i, e: 0.6 }));
+  BAY_BUMPERS.forEach((b, i) => circles.push({ x: b.x, y: b.y, r: b.r, kind: "bay", i, e: 0.6 }));
 })();
 export const TABLE = { statics, circles };
 
@@ -428,12 +400,6 @@ export type Ball = {
   still: number;
   /** Which sensors the ball is over (bitmask), for edge detection. */
   over: number;
-  /** On a ramp: its index (−1: on the playfield), the distance along it and the speed along it. */
-  ramp: number;
-  rs: number;
-  rv: number;
-  /** Ticks during which the ball can't enter a ramp again (it just rolled back out). */
-  noRamp: number;
 };
 
 export type Ev = { k: string; x: number; y: number; v?: number; i?: number };
@@ -490,7 +456,7 @@ export type Game = {
   /** Balls locked in the Whirlpool towards multiball (0–2). */
   locks: number;
   multiball: boolean;
-  /** Multiball: the Whirlpool pays the jackpot (relit by a ramp or an orbit). */
+  /** Multiball: the Whirlpool pays the jackpot (relit by an orbit or Reed Bay). */
   jackpotLit: boolean;
   kick: [boolean, boolean];
   kickRelight: [number, number];
@@ -524,22 +490,27 @@ const SENS_LOOP = 5;
 const SENS_RORBIT = 6;
 const SENS_KICK_L = 7;
 const SENS_KICK_R = 8;
+const SENS_BAY = 9;
 type Sensor = { x: number; y: number; r: number };
+/** The left orbit's top, the right orbit (Lighthouse lane) and Reed Bay's mouth: counted going in (up). */
+export const LOOP_AT = { x: 64, y: 210 };
+export const RORBIT_AT = { x: 477, y: 330 };
+export const BAY_AT = { x: 175, y: 520 };
 export const SENSORS: Sensor[] = [
   ...LANES.map((x) => ({ x, y: LANE_Y, r: 13 })),
   { x: SPINNER.x, y: SPINNER.y, r: 18 },
-  { x: 280, y: 66, r: 20 },
-  { x: 476, y: 470, r: 16 },
+  { x: LOOP_AT.x, y: LOOP_AT.y, r: 18 },
+  { x: RORBIT_AT.x, y: RORBIT_AT.y, r: 18 },
   { x: KICK.x, y: KICK.y, r: KICK.r },
   { x: mx(KICK.x), y: KICK.y, r: KICK.r },
+  { x: BAY_AT.x, y: BAY_AT.y, r: 18 },
 ];
 
-/** Cooldown slots: bumpers 0–2, slings 3–4, moon targets 5–8, bay bumpers 9–11, bubble 12. */
+/** Cooldown slots: bumpers 0–2, slings 3–4, moon targets 5–8, bay bumpers 9–11. */
 const CD_BUMP = 0;
 const CD_SLING = 3;
 const CD_MOON = 5;
 const CD_BAY = 9;
-const CD_BUBBLE = 12;
 
 function rnd(g: Game): number {
   g.rs = (g.rs + 0x6d2b79f5) | 0;
@@ -559,10 +530,6 @@ export const newBall = (x: number, y: number, auto = -1): Ball => ({
   auto,
   still: 0,
   over: 0,
-  ramp: -1,
-  rs: 0,
-  rv: 0,
-  noRamp: 0,
 });
 const laneBall = (auto = -1): Ball => newBall(LANE.ball, LANE.rest - R, auto);
 
@@ -601,7 +568,7 @@ export function newGame(mode: Mode, seed: number): Game {
     level: 1,
     finalUntil: 0,
     spins: 0,
-    cool: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    cool: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     jackpots: 0,
     multiballs: 0,
     bestCombo: 0,
@@ -618,9 +585,9 @@ export function newGame(mode: Mode, seed: number): Game {
 export const canLaunch = (g: Game) =>
   !g.over &&
   g.balls.some((b) => b.auto < 0 && inLane(b) && Math.abs(b.vy) < 80);
-const inLane = (b: Ball) => b.ramp < 0 && b.x > LANE.x0 && b.y > 780;
+const inLane = (b: Ball) => b.x > LANE.x0 && b.y > 780;
 export const ballSaveOn = (g: Game) => g.saveUntil > g.tick;
-/** The Whirlpool takes a ball when its three drop targets are down. */
+/** With the three drop targets down, the Whirlpool locks the ball (towards multiball). */
 export const whirlOpen = (g: Game) => g.drops.every(Boolean);
 export const missionOf = (g: Game): Mission => MISSIONS[g.mission];
 
@@ -628,31 +595,6 @@ export const missionOf = (g: Game): Mission => MISSIONS[g.mission];
 export const launchSpeed = (p: number) =>
   900 + 2200 * Math.max(0, Math.min(1, p));
 
-/** Where a ball is on a ramp's track at distance s: position and unit direction of travel. */
-export function rampAt(rp: Ramp, s: number) {
-  const pts = rp.pts;
-  let k = 1;
-  while (k < pts.length - 1 && rp.at[k] < s) k++;
-  const s0 = rp.at[k - 1];
-  const s1 = rp.at[k];
-  const u = s1 > s0 ? (s - s0) / (s1 - s0) : 0;
-  const uu = u < 0 ? 0 : u > 1 ? 1 : u;
-  const dx = pts[k][0] - pts[k - 1][0];
-  const dy = pts[k][1] - pts[k - 1][1];
-  const l = Math.sqrt(dx * dx + dy * dy) || 1;
-  return {
-    x: pts[k - 1][0] + dx * uu,
-    y: pts[k - 1][1] + dy * uu,
-    tx: dx / l,
-    ty: dy / l,
-  };
-}
-/** How high a ball on a ramp is, 0–1 (for drawing). */
-export function rampLift(rp: Ramp, s: number) {
-  if (s <= rp.peak) return rp.peak > 0 ? s / rp.peak : 1;
-  const down = rp.len - rp.peak;
-  return down > 0 ? 1 - (s - rp.peak) / down : 0;
-}
 /* ---------------- collision tests ---------------- */
 
 type Hit = {
@@ -701,8 +643,9 @@ function sweepSeg(
   dx: number,
   dy: number,
   s: Seg,
-  rad: number,
+  r0: number,
 ): Hit | null {
+  const rad = r0 + s.t;
   let nx = s.nx;
   let ny = s.ny;
   let d0 = (px - s.ax) * nx + (py - s.ay) * ny;
@@ -869,7 +812,7 @@ function relightJackpot(g: Game) {
   g.ev.push({ k: "jpLit", x: WHIRL.x, y: WHIRL.y });
 }
 
-/** A major shot (a ramp, an orbit, the Whirlpool, a completed bank): combos, and the Midnight Lake mode. */
+/** A major shot (an orbit, Reed Bay, the Whirlpool, a completed bank): combos, and the Midnight Lake mode. */
 function major(g: Game, x: number, y: number, shot = false) {
   g.combo = g.tick < g.comboUntil ? g.combo + 1 : 1;
   g.comboUntil = g.tick + 4 * HZ;
@@ -926,21 +869,16 @@ function hitSwitch(g: Game, h: Hit, b: Ball, impact: number) {
   if (c && c.kind === "bumper") {
     if (g.cool[CD_BUMP + c.i] > 0) return;
     g.cool[CD_BUMP + c.i] = 8;
-    award(g, 100, c.x, c.y, "bump");
+    award(g, BUMPERS[c.i].pts, c.x, c.y, "bump");
     g.ev[g.ev.length - 1].i = c.i;
     g.bonus += 20;
   } else if (c && c.kind === "bay") {
     if (g.cool[CD_BAY + c.i] > 0) return;
     g.cool[CD_BAY + c.i] = 8;
-    award(g, 150, c.x, c.y, "bay");
+    award(g, BAY_BUMPERS[c.i].pts, c.x, c.y, "bay");
     g.ev[g.ev.length - 1].i = c.i;
     g.bonus += 20;
     progress(g, "bay", 1, c.x, c.y);
-  } else if (c && c.kind === "bubble") {
-    if (g.cool[CD_BUBBLE] > 0) return;
-    g.cool[CD_BUBBLE] = 8;
-    award(g, 250, c.x, c.y, "bubble");
-    g.bonus += 30;
   } else if (s && s.kind === "sling") {
     if (g.cool[CD_SLING + s.i] > 0 || impact < 42) return;
     g.cool[CD_SLING + s.i] = 10;
@@ -982,7 +920,6 @@ function kickOff(h: Hit, b: Ball, impact: number) {
   let want = 0;
   if (h.c && h.c.kind === "bumper") want = 1150;
   else if (h.c && h.c.kind === "bay") want = 980;
-  else if (h.c && h.c.kind === "bubble") want = 1100;
   else if (h.s && h.s.kind === "sling" && impact >= 42) want = 1060;
   if (!want) return;
   const vn = b.vx * h.nx + b.vy * h.ny;
@@ -1063,12 +1000,12 @@ export function step(g: Game, bits: number, launch = 0) {
 
   for (const b of g.balls) moveBall(g, b, rules.g);
 
-  // balls knock each other (not while one rides a ramp above the other)
+  // balls knock each other
   for (let i = 0; i < g.balls.length; i++)
     for (let j = i + 1; j < g.balls.length; j++) {
       const p = g.balls[i];
       const q = g.balls[j];
-      if (p.held || q.held || p.ramp !== q.ramp) continue;
+      if (p.held || q.held) continue;
       const dx = q.x - p.x;
       const dy = q.y - p.y;
       const d2 = dx * dx + dy * dy;
@@ -1076,7 +1013,7 @@ export function step(g: Game, bits: number, launch = 0) {
       const d = Math.sqrt(d2);
       const nx = dx / d;
       const ny = dy / d;
-      if (p.ramp < 0) {
+      {
         const push = (2 * R - d) / 2;
         p.x -= nx * push;
         p.y -= ny * push;
@@ -1150,66 +1087,12 @@ function endOfBall(g: Game) {
   g.ev.push({ k: "newBall", x: LANE.ball, y: LANE.rest, i: g.ballNo });
 }
 
-/** A ball on a ramp: it slows on the climb and speeds up on the way down. */
-function rideRamp(g: Game, b: Ball) {
-  const rp = RAMPS[b.ramp];
-  const a = b.rs < rp.peak ? -rp.up : RAMP_DOWN;
-  b.rv += a * DT;
-  if (b.rv > 2400) b.rv = 2400;
-  b.rs += b.rv * DT;
-  if (b.rs <= 0) {
-    // rolled back out of the mouth
-    const p = rampAt(rp, 0);
-    b.x = p.x;
-    b.y = p.y + 4;
-    b.vx = -p.tx * Math.max(150, -b.rv);
-    b.vy = -p.ty * Math.max(150, -b.rv);
-    b.ramp = -1;
-    b.noRamp = Math.round(0.4 * HZ);
-    g.ev.push({ k: "rampBack", x: b.x, y: b.y, i: rp === RAMPS[0] ? 0 : 1 });
-    return;
-  }
-  if (b.rs >= rp.len) {
-    const p = rampAt(rp, rp.len);
-    const v = Math.max(320, Math.min(1300, b.rv));
-    b.x = p.x;
-    b.y = p.y;
-    b.vx = p.tx * v;
-    b.vy = p.ty * v;
-    const i = b.ramp;
-    b.ramp = -1;
-    b.noRamp = Math.round(0.3 * HZ);
-    rampMade(g, i, b);
-    return;
-  }
-  const p = rampAt(rp, b.rs);
-  b.x = p.x;
-  b.y = p.y;
-  b.vx = p.tx * b.rv;
-  b.vy = p.ty * b.rv;
-}
-
-function rampMade(g: Game, i: number, b: Ball) {
-  if (i === 0) {
-    award(g, g.multiball ? 3000 : 1500, b.x, b.y, "ramp");
-    g.ev[g.ev.length - 1].i = 0;
-    g.bonus += 150;
-  } else {
-    award(g, g.multiball ? 4000 : 2000, 452, 306, "ramp");
-    g.ev[g.ev.length - 1].i = 1;
-    g.bonus += 200;
-    progress(g, "light", 1, 452, 306);
-  }
-  relightJackpot(g);
-  major(g, b.x, b.y, true);
-}
-
 function moveBall(g: Game, b: Ball, grav: number) {
   if (b.held > 0) {
     b.held--;
     if (b.held === 0) {
       // the Whirlpool spits the ball out towards the left flipper
-      b.vx = -330 - rnd(g) * 160;
+      b.vx = -290 - rnd(g) * 90;
       b.vy = 820;
       b.noCap = Math.round(0.5 * HZ);
       g.ev.push({ k: "kickOut", x: b.x, y: b.y });
@@ -1217,11 +1100,6 @@ function moveBall(g: Game, b: Ball, grav: number) {
     return;
   }
   if (b.noCap > 0) b.noCap--;
-  if (b.noRamp > 0) b.noRamp--;
-  if (b.ramp >= 0) {
-    rideRamp(g, b);
-    return;
-  }
   b.vy += grav * DT;
   const sp2 = b.vx * b.vx + b.vy * b.vy;
   if (sp2 > VMAX * VMAX) {
@@ -1230,7 +1108,6 @@ function moveBall(g: Game, b: Ball, grav: number) {
     b.vy *= k;
   }
 
-  const y0 = b.y;
   let rem = 1;
   for (let iter = 0; iter < 6 && rem > 1e-6; iter++) {
     const dx = b.vx * DT * rem;
@@ -1318,12 +1195,13 @@ function moveBall(g: Game, b: Ball, grav: number) {
     const ox = b.x - (s.ax + s.tx * u);
     const oy = b.y - (s.ay + s.ty * u);
     const d2 = ox * ox + oy * oy;
-    if (d2 >= R * R || d2 === 0) continue;
+    const rr = R + s.t;
+    if (d2 >= rr * rr || d2 === 0) continue;
     const d = Math.sqrt(d2);
     const nx = ox / d;
     const ny = oy / d;
-    b.x += nx * (R - d);
-    b.y += ny * (R - d);
+    b.x += nx * (rr - d);
+    b.y += ny * (rr - d);
     const vn = b.vx * nx + b.vy * ny;
     if (vn < 0) {
       b.vx -= vn * nx;
@@ -1359,21 +1237,6 @@ function moveBall(g: Game, b: Ball, grav: number) {
     }
   }
 
-  // ramp mouths: a ball rolling up across a mouth line rides the ramp
-  if (!b.noRamp && b.vy < 0)
-    for (let i = 0; i < RAMPS.length; i++) {
-      const m = RAMPS[i].mouth;
-      if (y0 >= m.y && b.y < m.y && b.x > m.x0 && b.x < m.x1) {
-        const p = rampAt(RAMPS[i], 0);
-        const v = b.vx * p.tx + b.vy * p.ty;
-        b.ramp = i;
-        b.rs = 0;
-        b.rv = v > 0 ? v : 0;
-        g.ev.push({ k: "rampIn", x: b.x, y: b.y, i });
-        return;
-      }
-    }
-
   // sensors
   let now = 0;
   for (let k = 0; k < SENSORS.length; k++) {
@@ -1387,15 +1250,12 @@ function moveBall(g: Game, b: Ball, grav: number) {
   if (entered) sensorHits(g, b, entered);
 
   // the Whirlpool
-  if (!b.noCap && whirlOpen(g)) {
+  if (!b.noCap) {
     const dx = b.x - WHIRL.x;
     const dy = b.y - WHIRL.y;
     if (dx * dx + dy * dy < WHIRL.r * WHIRL.r && b.vx * b.vx + b.vy * b.vy < 1540 * 1540)
       whirlpool(g, b);
   }
-
-  // a ball balanced on top of the orbit's inner wall rolls off it
-  if (b.y < 100 && b.vx * b.vx + b.vy * b.vy < 60 * 60) b.vx += b.x < INNER.x ? -8 : 8;
 
   // unstick a ball that has come to rest away from the flippers and the plunger
   if (b.held === 0 && b.vx * b.vx + b.vy * b.vy < 21 * 21 && b.y < 800 && !inLane(b)) {
@@ -1410,7 +1270,7 @@ function moveBall(g: Game, b: Ball, grav: number) {
 }
 
 function whirlpool(g: Game, b: Ball) {
-  b.held = Math.round(1.2 * HZ);
+  b.held = Math.round(1.4 * HZ);
   b.x = WHIRL.x;
   b.y = WHIRL.y;
   b.vx = 0;
@@ -1419,7 +1279,7 @@ function whirlpool(g: Game, b: Ball) {
     g.jackpots++;
     g.jackpotLit = false;
     award(g, 7500, WHIRL.x, WHIRL.y, "jackpot");
-  } else if (g.multiball) award(g, 1000, WHIRL.x, WHIRL.y, "whirl");
+  } else if (g.multiball || !whirlOpen(g)) award(g, 1000, WHIRL.x, WHIRL.y, "whirl");
   else {
     g.locks++;
     progress(g, "lock", 1, WHIRL.x, WHIRL.y);
@@ -1475,15 +1335,29 @@ function sensorHits(g: Game, b: Ball, entered: number) {
     award(g, 50 * n, SPINNER.x, SPINNER.y, "spin");
     g.ev[g.ev.length - 1].i = n;
   }
-  // a full loop round the top (not the launch itself)
-  if (entered & (1 << SENS_LOOP) && b.vx < -400 && g.tick >= g.skillUntil) {
-    award(g, g.multiball ? 3000 : 1000, 280, 66, "orbit");
+  // the left orbit, going up (not a ball coming back down it)
+  if (entered & (1 << SENS_LOOP) && b.vy < -300) {
+    award(g, g.multiball ? 3000 : 1000, LOOP_AT.x, LOOP_AT.y, "orbit");
     relightJackpot(g);
     g.bonus += 150;
-    major(g, 280, 66, true);
+    major(g, LOOP_AT.x, LOOP_AT.y, true);
   }
-  if (entered & (1 << SENS_RORBIT) && b.vy < -490) {
-    award(g, 300, 476, 420, "pts");
+  // the right orbit: the Lighthouse lane
+  if (entered & (1 << SENS_RORBIT) && b.vy < -300) {
+    award(g, g.multiball ? 4000 : 2000, RORBIT_AT.x, RORBIT_AT.y, "shot");
+    g.ev[g.ev.length - 1].i = 1;
+    g.bonus += 200;
+    progress(g, "light", 1, RORBIT_AT.x, RORBIT_AT.y);
+    relightJackpot(g);
+    major(g, RORBIT_AT.x, RORBIT_AT.y, true);
+  }
+  // into Reed Bay through its mouth
+  if (entered & (1 << SENS_BAY) && b.vy < 0) {
+    award(g, g.multiball ? 3000 : 1500, BAY_AT.x, BAY_AT.y, "shot");
+    g.ev[g.ev.length - 1].i = 0;
+    g.bonus += 150;
+    relightJackpot(g);
+    major(g, BAY_AT.x, BAY_AT.y, true);
   }
   for (const [k, side] of [
     [SENS_KICK_L, 0],

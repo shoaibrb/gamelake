@@ -509,7 +509,7 @@ export type PinballPart =
   | "drops"
   | "whirlpool"
   | "bay"
-  | "ramps"
+  | "light"
   | "orbits"
   | "slings"
   | "inlanes"
@@ -522,7 +522,7 @@ export type PinballPart =
 
 /**
  * GameLake's pinball table, drawn from the game's own geometry. Positions are in table units:
- * 400 wide, 720 tall, y down; the flipper pivots are at (112, 632) and (256, 632).
+ * 560 wide, 1000 tall, y down; the flipper pivots are at (158, 922) and (366, 922).
  */
 export type PinballDiagram = {
   kind: "pinball";

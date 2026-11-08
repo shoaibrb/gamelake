@@ -8,7 +8,7 @@ const article: Article = {
   description:
     "Pinball tips that add up fast: flip one flipper at a time, catch the ball, aim with the flipper, build the multiplier early and make multiball count.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer:
     "To get better at pinball, **stop flipping both flippers at once**, **catch the ball** on a raised flipper so you can aim, and learn **where on the flipper** to hit the ball to send it where you want. Then play the rules: **build the multiplier early** on every ball, use ball save to take risks, and save your best shooting for **multiball**, where the jackpots are.",
   sections: [
@@ -38,14 +38,14 @@ const article: Article = {
             kind: "pinball",
             view: "flippers",
             flippers: ["up", "down"],
-            balls: [{ x: 163, y: 878 }],
+            balls: [{ x: 155, y: 898 }],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -75,9 +75,9 @@ const article: Article = {
         {
           type: "ul",
           items: [
-            "**Near the base** (close to the pivot): almost straight up, into the three drop targets.",
-            "**In the middle:** up and to the right, into the Lighthouse ramp.",
-            "**Near the tip:** flatter and right across the table, up the right side and round the loop over the top.",
+            "**From the base to the middle:** almost straight up, into the three drop targets. Once they're down, the same shot carries on into the Whirlpool.",
+            "**Just past the middle:** up and to the right, into the M-O-O-N targets.",
+            "**Near the tip:** flatter and right across the table, up the Lighthouse lane on the right side and round the top.",
           ],
         },
         {
@@ -86,43 +86,43 @@ const article: Article = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
-            labels: ["drops", "ramps", "orbits"],
+            labels: ["whirlpool", "light"],
           },
-          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets; from the middle ball an arrow points up and right into the Lighthouse ramp; from the tip ball a flatter arrow crosses the table and turns up the right side into the loop.",
+          alt: "The full pinball table with three balls on the resting left flipper: near the pivot, in the middle and near the tip. From the pivot ball a lime arrow points almost straight up at the drop targets, with the Whirlpool beyond them; from the middle ball an arrow points up and right at the M-O-O-N targets; from the tip ball a flatter arrow crosses the table and turns up the Lighthouse lane on the right side.",
           caption:
             "Three shots from the left flipper, traced with the game's own physics.",
         },
         {
           type: "p",
-          text: "The right flipper works the same way: near its base it sends the ball up into the Whirlpool and the bumpers, and from the middle it feeds the **Reed Bay ramp**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two ramp timings and the missions come much faster.",
+          text: "The right flipper is the mirror image: from the base to the middle it sends the ball up and left into **Reed Bay**, whose mouth faces it (the middle of the flipper is the cleanest shot), and near the tip it goes across the table and up the **left orbit**. Since a cradled ball rolls from the base towards the tip once you drop the flipper, flipping **sooner** gives you the straight-up shot and flipping **later** gives the cross-table shot. Learn the two orbit timings and the missions come much faster.",
         },
       ],
     },
@@ -152,7 +152,7 @@ const article: Article = {
         },
         {
           type: "p",
-          text: "Right after the launch, **ball save** is running (the light between the flippers blinks): 15 seconds on Easy, 8 on Medium, 4 on Hard. This is the moment for risky shots like the loop and the ramps, because a drain costs nothing yet.",
+          text: "Right after the launch, **ball save** is running (the light between the flippers blinks): 15 seconds on Easy, 8 on Medium, 4 on Hard. This is the moment for risky shots like the orbits, because a drain costs nothing yet.",
         },
       ],
     },
@@ -161,7 +161,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Balls are lost in two places: straight down the middle between the flippers, and down the **outlane** on the right, between the right slingshot and the shooter lane. The middle you can defend with the flippers. The outlane you can't, except with the **kickback**: the lit arrow at the foot of the outlane fires the ball back up once. The left side is safe: Reed Bay always empties into the left inlane.",
+          text: "Balls are lost straight down the middle between the flippers, and down the **outlanes**, the outer channels on each side (the right one runs beside the shooter lane). The middle you can defend with the flippers. The outlanes you can't, except with the **kickbacks**: a lit light at the foot of an outlane fires the ball back up once. Orbit shots are safe on the way back: a ball coming down an orbit rolls along a guide into the inlane, not the outlane.",
         },
         {
           type: "diagram",
@@ -171,30 +171,38 @@ const article: Article = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
             ],
             labels: ["outlanes", "kickbacks", "drain"],
           },
-          alt: "The bottom of the pinball table with two orange arrows: one down the right outlane beside the shooter lane, one straight down between the flippers into the drain. Labels mark the outlane, the kickback arrow and the drain.",
+          alt: "The bottom of the pinball table with three orange arrows: one down the left outlane beside the cabinet wall, one down the right outlane beside the shooter lane, and one straight down between the flippers into the drain. Labels mark the right outlane, its kickback light and the drain.",
           caption:
-            "The two ways to lose a ball. A lit kickback saves one outlane ball.",
+            "Where balls are lost. A lit kickback saves one ball from its outlane.",
         },
         {
           type: "p",
-          text: "Spelling **M-O-O-N** with the four targets on the right lights the kickback, so on Medium and Hard it's worth doing early on every ball. On Easy the kickback starts lit and relights itself.",
+          text: "Spelling **M-O-O-N** with the four targets on the right lights both kickbacks, so on Medium and Hard it's worth doing early on every ball. On Easy the kickbacks start lit and relight themselves.",
         },
       ],
     },
@@ -203,7 +211,7 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "Knock down the three drop targets to open the Whirlpool, then lock a ball in it. Do that three times and multiball starts with the jackpot lit. Shoot the Whirlpool for the **jackpot**; after each one, make a **ramp** or the **loop** to light it again, then go back to the Whirlpool.",
+          text: "Knock down the three drop targets to light the Whirlpool lock, then shoot a ball into the Whirlpool to lock it. Do that three times and multiball starts with the jackpot lit. Shoot the Whirlpool for the **jackpot**; after each one, make an **orbit** or a shot into **Reed Bay** to light it again, then go back to the Whirlpool.",
         },
         {
           type: "p",
@@ -216,11 +224,11 @@ const article: Article = {
       blocks: [
         {
           type: "p",
-          text: "The bar above the table shows your current mission, and each one pays a bonus from 5,000 up to 50,000. The missions point you at the shots that matter, in a sensible order: lanes first, then Reed Bay, the Whirlpool, the Lighthouse, M-O-O-N and finally **Midnight Lake**, where every ramp, loop and Whirlpool shot is worth 10,000 for 40 seconds. Progress isn't lost when a ball drains, so keep chipping away.",
+          text: "The bar above the table shows your current mission, and each one pays a bonus from 5,000 up to 50,000. The missions point you at the shots that matter, in a sensible order: lanes first, then Reed Bay, the Whirlpool, the Lighthouse lane, M-O-O-N and finally **Midnight Lake**, where every orbit, Reed Bay and Whirlpool shot is worth 10,000 for 40 seconds. Progress isn't lost when a ball drains, so keep chipping away.",
         },
         {
           type: "p",
-          text: "The ramps, the loop, the Whirlpool, M-O-O-N and the drop target bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as the chain goes on. The Lighthouse ramp is a good start: it drops the ball back to the right flipper, ready for the next shot.",
+          text: "The orbits, Reed Bay, the Whirlpool, M-O-O-N and the drop target bank all count as **big shots**. Make two within 4 seconds of each other and you score a combo worth 500 × the combo count, and the count keeps climbing as long as the chain goes on. The Whirlpool is a good start: it holds the ball for a moment and then shoots it down to the left flipper, ready for the next shot.",
         },
       ],
     },

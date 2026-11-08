@@ -8,15 +8,15 @@ const article: TranslatedArticle = {
   seoTitle: "Cómo jugar al pinball: reglas y controles | GameLake",
   description: "Cómo jugar al pinball: lanza con el lanzador, mantén la bola con los flippers, suma en bumpers, carriles y blancos, y logra el multibola. Gratis online.",
   published: "2026-11-01",
-  updated: "2026-11-06",
-  answer: "Para jugar al pinball, **lanza la bola con el lanzador** y mantenla en juego con los **dos flippers** de abajo. Todo lo que toca la bola (bumpers, dianas, carriles, rampas o agujeros) suma puntos. Si la bola cae por detrás de los flippers, **se pierde**; normalmente tienes **tres bolas**, y la partida termina cuando cae la última. El objetivo es conseguir la puntuación más alta.",
+  updated: "2026-11-08",
+  answer: "Para jugar al pinball, **lanza la bola con el lanzador** y mantenla en juego con los **dos flippers** de abajo. Todo lo que toca la bola (bumpers, dianas, carriles, órbitas o agujeros) suma puntos. Si la bola cae por detrás de los flippers, **se pierde**; normalmente tienes **tres bolas**, y la partida termina cuando cae la última. El objetivo es conseguir la puntuación más alta.",
   sections: [
     {
       heading: "¿Qué es el pinball?",
       blocks: [
         {
           type: "p",
-          text: "El pinball se juega en una mesa inclinada con una bola de acero. La gravedad tira de la bola hacia ti, y la única forma de devolverla arriba son dos palas planas llamadas **flippers**. Por la mesa hay cosas a las que darles, cada una con sus puntos, y casi todas las mesas tienen una serie de objetivos (encender estos carriles, tumbar aquellas dianas, subir esa rampa) que desbloquean premios mayores.",
+          text: "El pinball se juega en una mesa inclinada con una bola de acero. La gravedad tira de la bola hacia ti, y la única forma de devolverla arriba son dos palas planas llamadas **flippers**. Por la mesa hay cosas a las que darles, cada una con sus puntos, y casi todas las mesas tienen una serie de objetivos (encender estos carriles, tumbar aquellas dianas, acertar ese tiro) que desbloquean premios mayores.",
         },
         {
           type: "p",
@@ -40,16 +40,15 @@ const article: TranslatedArticle = {
               "lanes",
               "bumpers",
               "bay",
-              "ramps",
               "whirlpool",
-              "moon",
-              "drops",
+              "light",
+              "orbits",
               "slings",
               "flippers",
               "drain",
             ],
           },
-          alt: "La mesa de pinball Lago de medianoche de GameLake vista desde arriba. Arriba, cuatro carriles marcados con L, A, K y E bajo una luna. Debajo, tres bumpers con forma de farol. A la izquierda, la Bahía de Juncos: un estanque con tres bumpers pequeños y una rampa que se curva hacia él. En el centro, el Remolino redondo detrás de tres dianas abatibles. A la derecha, una rampa que sube hasta un faro y cuatro dianas marcadas con M, O, O y N. Cerca de abajo, dos gomas triangulares sobre dos flippers verde lima, con el desagüe entre los flippers.",
+          alt: "La mesa de pinball Lago de medianoche de GameLake vista desde arriba. Arriba, cuatro carriles marcados con L, A, K y E, con tres bumpers con forma de farol debajo. A la izquierda, la Bahía de Juncos: una cámara con paredes, tres bumpers pequeños dentro y una boca ancha que mira al flipper derecho. Por cada lado de la mesa sube un carril que da la vuelta por arriba: la órbita izquierda, con un molinete, y a la derecha el carril del faro. A la derecha del centro, el agujero redondo del Remolino, con cuatro dianas marcadas con M, O, O y N en la pared de al lado. En el centro, una fila de tres dianas abatibles. Cerca de abajo, las luces del multiplicador, dos gomas sobre dos flippers verde lima, un carril interior y otro exterior a cada lado, y el desagüe entre los flippers.",
           caption: "Las partes principales de la mesa. El carril de salida con el lanzador sube por el lado derecho.",
         },
         {
@@ -57,14 +56,15 @@ const article: TranslatedArticle = {
           items: [
             "**Lanzador y carril de salida:** el muelle de la derecha que lanza cada bola nueva.",
             "**Flippers:** tus controles. Cada uno sube cuando pulsas su botón.",
-            "**Bumpers:** postes redondos que despiden la bola cuando la tocan. Aquí hay tres faroles brillantes en el centro, otro arriba a la izquierda y tres pequeños en la Bahía de Juncos.",
+            "**Bumpers:** postes redondos que despiden la bola cuando la tocan. Aquí hay tres faroles brillantes bajo los carriles de arriba y tres pequeños dentro de la Bahía de Juncos.",
             "**Gomas (slingshots):** los triángulos que hay sobre los flippers. Sus lados de goma lanzan la bola de un lado a otro de la mesa.",
             "**Carriles:** canales estrechos por los que rueda la bola. Aquí, los cuatro carriles L-A-K-E de arriba.",
-            "**Rampas:** pistas elevadas por las que hay que subir la bola con fuerza. Una se curva hacia la Bahía de Juncos; la otra sube hasta el faro y devuelve la bola al flipper derecho.",
-            "**Dianas:** cosas a las que darles. Las fijas (M, O, O y N) se quedan en su sitio; las abatibles (las tres del centro) se tumban al golpearlas.",
-            "**Agujero de captura:** un hueco que retiene la bola. En esta mesa es el Remolino, que solo se abre cuando las tres dianas abatibles están tumbadas.",
-            "**Órbita y molinete:** el lazo largo que rodea la parte de arriba de la mesa. El molinete, en el lado izquierdo del lazo, gira al pasar la bola y puntúa por cada vuelta.",
-            "**Carriles interiores, exteriores y desagüe:** los canales de abajo. Los interiores devuelven la bola a un flipper; el carril exterior derecho y el hueco entre los flippers la pierden.",
+            "**Órbitas:** carriles que suben por los lados de la mesa y dan la vuelta por arriba. La órbita izquierda tiene un molinete; la derecha es el carril del faro. Una bola que sube por una baja por la otra.",
+            "**Bahía de Juncos:** un hueco con paredes a la izquierda, con tres bumpers pequeños dentro. Su boca ancha mira al flipper derecho, y un tiro dentro vale mucho.",
+            "**Dianas:** cosas a las que darles. Las fijas (M, O, O y N, a la derecha) se quedan en su sitio; las abatibles (las tres del centro) se tumban al golpearlas.",
+            "**Agujero de captura:** un hueco que retiene la bola. En esta mesa es el Remolino, a la derecha del centro. Atrapa la bola siempre, la retiene un momento y la devuelve al flipper izquierdo; con las tres dianas abatibles tumbadas, en cambio, la retiene para el multibola.",
+            "**Molinete:** la paleta que cruza la órbita izquierda. Gira al pasar la bola y puntúa por cada vuelta.",
+            "**Carriles interiores, exteriores y desagüe:** los canales de abajo. Los interiores devuelven la bola a un flipper; los carriles exteriores de los lados y el hueco entre los flippers la pierden.",
           ],
         },
       ],
@@ -140,7 +140,7 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             labels: [
               "inlanes",
@@ -177,35 +177,39 @@ const article: TranslatedArticle = {
             ],
             [
               "Bumper farol",
-              "100 (bumper de la Bahía de Juncos 150, bumper de arriba a la izquierda 250)",
+              "100, 50 o 25 (cada farol paga lo suyo)",
+            ],
+            [
+              "Bumper de la Bahía de Juncos",
+              "50",
             ],
             [
               "Diana abatible",
-              "400 (las tres: +2.000 y se abre el Remolino)",
+              "400 (las tres: +2.000 y se enciende la captura del Remolino)",
             ],
             [
               "Diana M, O, O o N",
-              "500 al encenderse (las cuatro: +2.500 y se enciende el rebote)",
+              "500 al encenderse (las cuatro: +2.500 y se encienden los dos rebotes)",
             ],
             [
               "Carril L-A-K-E de arriba",
               "500 al encenderse (los cuatro: +1.500 y sube el multiplicador)",
             ],
             [
-              "El lazo por arriba",
+              "Órbita izquierda",
               "1.000 (3.000 durante el multibola)",
             ],
             [
-              "Rampa de la Bahía de Juncos",
+              "Tiro a la Bahía de Juncos",
               "1.500 (3.000 durante el multibola)",
             ],
             [
-              "Rampa del faro",
+              "Carril del faro",
               "2.000 (4.000 durante el multibola)",
             ],
             [
               "Remolino",
-              "1.500 por bola retenida, 5.000 al empezar el multibola, 7.500 por jackpot",
+              "1.000; con la captura encendida, 1.500 por bola retenida y 5.000 al empezar el multibola; 7.500 por jackpot",
             ],
             [
               "Tiro de habilidad",
@@ -260,7 +264,7 @@ const article: TranslatedArticle = {
             ],
             [
               "4",
-              "Sube 5 veces la rampa del faro",
+              "Haz 5 veces el carril del faro",
               "15.000",
             ],
             [
@@ -270,7 +274,7 @@ const article: TranslatedArticle = {
             ],
             [
               "6",
-              "Lago de medianoche: 3 tiros grandes (rampas, el lazo o el Remolino) en 40 segundos, de 10.000 cada uno",
+              "Lago de medianoche: 3 tiros grandes (las órbitas, la Bahía de Juncos o el Remolino) en 40 segundos, de 10.000 cada uno",
               "50.000",
             ],
           ],
@@ -287,13 +291,13 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Una bola se pierde cuando cae entre los flippers (por el centro) o por el **carril exterior** derecho, el canal de fuera entre la goma derecha y el carril de salida. Los canales de dentro, los **carriles interiores**, son seguros: devuelven la bola a un flipper. El lado izquierdo no tiene carril exterior: la Bahía de Juncos desemboca en el carril interior izquierdo.",
+          text: "Una bola se pierde cuando cae entre los flippers (por el centro) o por un **carril exterior**, el canal de fuera de cada lado: junto a la pared del mueble a la izquierda y junto al carril de salida a la derecha. Los canales de dentro, los **carriles interiores**, son seguros: devuelven la bola a un flipper. Una bola que baja por una órbita rueda por una guía hasta el carril interior, no hasta el exterior.",
         },
         {
           type: "ul",
           items: [
             "**Bola salvada:** durante los primeros segundos tras cada lanzamiento, una bola perdida vuelve directamente al juego. La luz entre los flippers parpadea mientras está activa (15 segundos en Fácil, 8 en Medio, 4 en Difícil).",
-            "**Rebote (kickback):** cuando la flecha al pie del carril exterior derecho está encendida, una bola que cae por ahí sale disparada hacia arriba. Completa M-O-O-N para encenderla. En Fácil empieza encendida y se vuelve a encender sola.",
+            "**Rebote (kickback):** cada carril exterior tiene uno. Cuando la luz al pie de un carril exterior está encendida, una bola que cae por ahí sale disparada hacia arriba. Completa M-O-O-N para encender los dos. En Fácil empiezan encendidos y se vuelven a encender solos.",
           ],
         },
       ],
@@ -303,11 +307,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "El multibola significa más de una bola en la mesa a la vez, y es donde están las puntuaciones más altas. Tumba las **tres dianas abatibles** para abrir el **Remolino** y mete la bola para retenerla. Las dianas vuelven a levantarse tras cada bola retenida. Retén una tercera y salen dos bolas más, con 12 segundos de bola salvada para que te acomodes.",
+          text: "El multibola significa más de una bola en la mesa a la vez, y es donde están las puntuaciones más altas. Tumba las **tres dianas abatibles** para encender la captura del **Remolino** y mete la bola para retenerla. Las dianas vuelven a levantarse tras cada bola retenida. Retén una tercera y salen dos bolas más, con 12 segundos de bola salvada para que te acomodes.",
         },
         {
           type: "p",
-          text: "El multibola empieza con el **jackpot** encendido: mete la bola en el Remolino para ganar 7.500 puntos (por tu multiplicador). Tras un jackpot, sube una rampa o haz el lazo para volver a encenderlo. Mientras dura el multibola, las rampas y el lazo también pagan el doble. Termina cuando te queda una sola bola.",
+          text: "El multibola empieza con el **jackpot** encendido: mete la bola en el Remolino para ganar 7.500 puntos (por tu multiplicador). Tras un jackpot, haz una órbita o un tiro a la Bahía de Juncos para volver a encenderlo. Mientras dura el multibola, esos tiros también pagan más. Termina cuando te queda una sola bola.",
         },
       ],
     },
@@ -377,7 +381,7 @@ const article: TranslatedArticle = {
     ],
     [
       "¿Qué es el multibola en el pinball?",
-      "Es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se empieza reteniendo tres bolas en el Remolino, que se abre cuando las tres dianas abatibles están tumbadas.",
+      "Es un modo con dos o más bolas en juego a la vez, normalmente con jackpots que valen mucho más que los tiros normales. En GameLake se empieza reteniendo tres bolas en el Remolino, que las retiene mientras las tres dianas abatibles están tumbadas.",
     ],
     [
       "¿Puedo jugar al pinball en el móvil?",

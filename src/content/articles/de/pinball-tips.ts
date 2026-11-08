@@ -8,7 +8,7 @@ const article: TranslatedArticle = {
   seoTitle: "Flipper Tipps: So wirst du am Flipper besser | GameLake",
   description: "Flipper-Tipps mit viel Wirkung: nur einen Flipper drücken, die Kugel fangen, mit dem Flipper zielen, den Multiplikator früh aufbauen und Multiball nutzen.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer: "Um am Flipper besser zu werden, **hör auf, beide Flipper gleichzeitig zu drücken**, **fang die Kugel** auf einem hochgehaltenen Flipper, damit du zielen kannst, und lerne, **an welcher Stelle des Flippers** du die Kugel treffen musst, um sie dorthin zu schicken, wo du willst. Dann spiel nach den Regeln: **Bau den Multiplikator früh auf** bei jeder Kugel, nutz den Ball Save für riskante Schüsse und heb dir deine besten Treffer für **Multiball** auf, wo die Jackpots warten.",
   sections: [
     {
@@ -41,15 +41,15 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Nah am Ansatz** (beim Drehpunkt): fast gerade nach oben, in die drei Fallziele.",
-            "**In der Mitte:** nach oben und rechts, in die Leuchtturm-Rampe.",
-            "**Nah an der Spitze:** flacher und quer über den Tisch, die rechte Seite hinauf und oben durch die Schleife.",
+            "**Vom Ansatz bis zur Mitte:** fast gerade nach oben, in die drei Fallziele. Sind sie unten, fliegt derselbe Schuss weiter bis in den Strudel.",
+            "**Knapp hinter der Mitte:** nach oben und rechts, in die M-O-O-N-Ziele.",
+            "**Nah an der Spitze:** flacher und quer über den Tisch, die Leuchtturm-Bahn an der rechten Seite hinauf und oben herum.",
           ],
         },
         {
@@ -91,46 +91,45 @@ const article: TranslatedArticle = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
             labels: [
-              "drops",
-              "ramps",
-              "orbits",
+              "whirlpool",
+              "light",
             ],
           },
-          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: am Drehpunkt, in der Mitte und nah an der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast gerade nach oben zu den Fallzielen; von der mittleren Kugel geht ein Pfeil nach oben rechts in die Leuchtturm-Rampe; von der Kugel an der Spitze quert ein flacherer Pfeil den Tisch und steigt die rechte Seite hinauf zur Schleife.",
+          alt: "Der ganze Flippertisch mit drei Kugeln auf dem ruhenden linken Flipper: am Drehpunkt, in der Mitte und nah an der Spitze. Von der Kugel am Drehpunkt zeigt ein limettengrüner Pfeil fast gerade nach oben zu den Fallzielen, mit dem Strudel dahinter; von der mittleren Kugel geht ein Pfeil nach oben rechts zu den M-O-O-N-Zielen; von der Kugel an der Spitze quert ein flacherer Pfeil den Tisch und steigt die Leuchtturm-Bahn an der rechten Seite hinauf.",
           caption: "Drei Schüsse vom linken Flipper, berechnet mit der Physik des Spiels.",
         },
         {
           type: "p",
-          text: "Der rechte Flipper funktioniert genauso: Nah am Ansatz schickt er die Kugel zum Strudel und zu den Bumpern, aus der Mitte trifft er die **Rampe in die Schilfbucht**. Da eine gefangene Kugel vom Ansatz zur Spitze rollt, sobald du den Flipper senkst, bekommst du mit **früherem** Schlagen den geraden Schuss und mit **späterem** den Querschuss. Lern das Timing für beide Rampen, dann kommen die Missionen viel schneller.",
+          text: "Der rechte Flipper ist das Spiegelbild: Vom Ansatz bis zur Mitte schickt er die Kugel nach oben links in die **Schilfbucht**, deren Öffnung zu ihm zeigt (aus der Mitte des Flippers gelingt der sauberste Schuss), und nah an der Spitze fliegt sie quer über den Tisch in den **linken Orbit**. Da eine gefangene Kugel vom Ansatz zur Spitze rollt, sobald du den Flipper senkst, bekommst du mit **früherem** Schlagen den geraden Schuss und mit **späterem** den Querschuss. Lern das Timing für beide Orbits, dann kommen die Missionen viel schneller.",
         },
       ],
     },
@@ -160,7 +159,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Direkt nach dem Abschuss läuft der **Ball Save** (das Licht zwischen den Flippern blinkt): 15 Sekunden auf Leicht, 8 auf Mittel, 4 auf Schwer. Das ist der Moment für riskante Schüsse wie die Schleife und die Rampen, denn ein Aus kostet noch nichts.",
+          text: "Direkt nach dem Abschuss läuft der **Ball Save** (das Licht zwischen den Flippern blinkt): 15 Sekunden auf Leicht, 8 auf Mittel, 4 auf Schwer. Das ist der Moment für riskante Schüsse wie die Orbits, denn ein Aus kostet noch nichts.",
         },
       ],
     },
@@ -169,7 +168,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Kugeln gehen an zwei Stellen verloren: gerade durch die Mitte zwischen den Flippern und durch die rechte **Außenbahn** zwischen der rechten Schleuder und der Abschussbahn. Die Mitte kannst du mit den Flippern verteidigen. Die Außenbahn nicht, außer mit dem **Kickback**: Der leuchtende Pfeil unten an der Außenbahn schießt die Kugel einmal wieder hoch. Die linke Seite ist sicher: Die Schilfbucht mündet immer in die linke Innenbahn.",
+          text: "Kugeln gehen gerade durch die Mitte zwischen den Flippern verloren und durch die **Außenbahnen**, die äußeren Gassen auf beiden Seiten (die rechte läuft neben der Abschussbahn). Die Mitte kannst du mit den Flippern verteidigen. Die Außenbahnen nicht, außer mit den **Kickbacks**: Eine leuchtende Lampe unten an einer Außenbahn schießt die Kugel einmal wieder hoch. Orbit-Schüsse sind auf dem Rückweg sicher: Eine Kugel, die einen Orbit herunterkommt, rollt an einer Führung entlang in die Innenbahn, nicht in die Außenbahn.",
         },
         {
           type: "diagram",
@@ -179,17 +178,25 @@ const article: TranslatedArticle = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
@@ -200,12 +207,12 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "Der untere Teil des Flippertischs mit zwei orangefarbenen Pfeilen: einer die rechte Außenbahn neben der Abschussbahn hinunter, einer gerade zwischen den Flippern hindurch ins Aus. Beschriftungen zeigen die Außenbahn, den Kickback-Pfeil und das Aus.",
-          caption: "Die zwei Wege, eine Kugel zu verlieren. Ein leuchtender Kickback rettet eine Kugel aus der Außenbahn.",
+          alt: "Der untere Teil des Flippertischs mit drei orangefarbenen Pfeilen: einer die linke Außenbahn an der Gehäusewand hinunter, einer die rechte Außenbahn neben der Abschussbahn hinunter und einer gerade zwischen den Flippern hindurch ins Aus. Beschriftungen zeigen die rechte Außenbahn, ihre Kickback-Lampe und das Aus.",
+          caption: "Hier gehen Kugeln verloren. Ein leuchtender Kickback rettet eine Kugel aus seiner Außenbahn.",
         },
         {
           type: "p",
-          text: "Machst du **M-O-O-N** mit den vier Zielen rechts komplett, leuchtet der Kickback. Auf Mittel und Schwer lohnt es sich also, das bei jeder Kugel früh zu erledigen. Auf Leicht leuchtet der Kickback von Anfang an und geht von selbst wieder an.",
+          text: "Machst du **M-O-O-N** mit den vier Zielen rechts komplett, leuchten beide Kickbacks. Auf Mittel und Schwer lohnt es sich also, das bei jeder Kugel früh zu erledigen. Auf Leicht leuchten die Kickbacks von Anfang an und gehen von selbst wieder an.",
         },
       ],
     },
@@ -214,7 +221,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wirf die drei Fallziele um, damit sich der Strudel öffnet, und sperr dort eine Kugel ein. Mach das dreimal, und Multiball startet mit leuchtendem Jackpot. Schieß in den Strudel für den **Jackpot**; danach schaffst du eine **Rampe** oder die **Schleife**, um ihn wieder aufzuleuchten, und gehst zurück zum Strudel.",
+          text: "Wirf die drei Fallziele um, damit das Einsperren im Strudel aufleuchtet, und schieß dann eine Kugel in den Strudel, um sie einzusperren. Mach das dreimal, und Multiball startet mit leuchtendem Jackpot. Schieß in den Strudel für den **Jackpot**; danach triffst du einen **Orbit** oder die **Schilfbucht**, um ihn wieder aufzuleuchten, und gehst zurück zum Strudel.",
         },
         {
           type: "p",
@@ -227,11 +234,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Die Leiste über dem Tisch zeigt deine aktuelle Mission, und jede bringt einen Bonus von 5.000 bis 50.000. Die Missionen führen dich in sinnvoller Reihenfolge zu den Schüssen, die zählen: erst die Bahnen, dann die Schilfbucht, der Strudel, der Leuchtturm, M-O-O-N und zum Schluss der **Mitternachtssee**, in dem jede Rampe, Schleife und jeder Strudel-Treffer 40 Sekunden lang 10.000 wert ist. Der Fortschritt geht beim Aus nicht verloren, also bleib dran.",
+          text: "Die Leiste über dem Tisch zeigt deine aktuelle Mission, und jede bringt einen Bonus von 5.000 bis 50.000. Die Missionen führen dich in sinnvoller Reihenfolge zu den Schüssen, die zählen: erst die Bahnen, dann die Schilfbucht, der Strudel, die Leuchtturm-Bahn, M-O-O-N und zum Schluss der **Mitternachtssee**, in dem jeder Orbit-, Schilfbucht- und Strudel-Treffer 40 Sekunden lang 10.000 wert ist. Der Fortschritt geht beim Aus nicht verloren, also bleib dran.",
         },
         {
           type: "p",
-          text: "Die Rampen, die Schleife, der Strudel, M-O-O-N und die Reihe der Fallziele zählen als **große Treffer**. Schaffst du zwei innerhalb von 4 Sekunden, gibt es eine Combo im Wert von 500 × der Combo-Zahl, und die Zahl steigt weiter, solange die Kette hält. Die Leuchtturm-Rampe ist ein guter Anfang: Sie bringt die Kugel zurück zum rechten Flipper, bereit für den nächsten Schuss.",
+          text: "Die Orbits, die Schilfbucht, der Strudel, M-O-O-N und die Reihe der Fallziele zählen als **große Treffer**. Schaffst du zwei innerhalb von 4 Sekunden, gibt es eine Combo im Wert von 500 × der Combo-Zahl, und die Zahl steigt weiter, solange die Kette hält. Der Strudel ist ein guter Anfang: Er hält die Kugel kurz fest und schießt sie dann zum linken Flipper, bereit für den nächsten Schuss.",
         },
       ],
     },

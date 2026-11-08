@@ -8,7 +8,7 @@ const article: TranslatedArticle = {
   seoTitle: "Pinball Taktikleri: Daha İyi Oyna, Rekor Kır | GameLake",
   description: "Puanını hızla artıran pinball taktikleri: tek palet kullan, topu yakala, paletle nişan al, çarpanı erken yükselt ve çoklu topu iyi değerlendir.",
   published: "2026-11-01",
-  updated: "2026-11-06",
+  updated: "2026-11-08",
   answer: "Pinball'da daha iyi olmak için **iki paleti birden kaldırmayı bırak**, nişan alabilmek için **topu kalkık bir palette yakala** ve topu istediğin yere göndermek için **paletin neresiyle** vuracağını öğren. Sonra kurallarla oyna: her topta **çarpanı erken yükselt**, risk almak için top kurtarmayı kullan ve en iyi atışlarını jackpotların olduğu **çoklu topa** sakla.",
   sections: [
     {
@@ -41,15 +41,15 @@ const article: TranslatedArticle = {
               "down",
             ],
             balls: [
-              { x: 163, y: 878 },
+              { x: 155, y: 898 },
             ],
             shots: [
               {
                 pts: [
-                  [74, 690],
-                  [74, 790],
-                  [118, 845],
-                  [150, 868],
+                  [89, 700],
+                  [89, 845],
+                  [120, 863],
+                  [146, 882],
                 ],
               },
             ],
@@ -80,9 +80,9 @@ const article: TranslatedArticle = {
         {
           type: "ul",
           items: [
-            "**Tabana yakın** (mile yakın): neredeyse dik yukarı, üç düşen hedefe.",
-            "**Ortada:** yukarı ve sağa, Fener rampasına.",
-            "**Uca yakın:** daha yatık, masanın karşısına; sağ taraftan yukarı çıkar ve tepedeki döngüyü dolanır.",
+            "**Tabandan ortaya kadar:** neredeyse dik yukarı, üç düşen hedefe. Onlar devrikken aynı atış Girdap'a kadar gider.",
+            "**Ortanın biraz ötesinde:** yukarı ve sağa, M-O-O-N hedeflerine.",
+            "**Uca yakın:** daha yatık, masanın karşısına; sağ taraftaki fener şeridinden yukarı çıkar ve tepeyi dolanır.",
           ],
         },
         {
@@ -91,46 +91,45 @@ const article: TranslatedArticle = {
             kind: "pinball",
             view: "full",
             balls: [
-              { x: 191, y: 896 },
-              { x: 214, y: 912 },
-              { x: 226, y: 920 },
+              { x: 192, y: 916 },
+              { x: 214, y: 930 },
+              { x: 229, y: 940 },
             ],
             shots: [
               {
                 pts: [
-                  [196, 878],
-                  [227, 775],
-                  [258, 650],
+                  [200, 892],
+                  [244, 712],
+                  [279, 562],
                 ],
               },
               {
                 pts: [
-                  [222, 892],
-                  [306, 700],
-                  [376, 506],
+                  [224, 906],
+                  [309, 705],
+                  [404, 464],
                 ],
               },
               {
                 pts: [
-                  [240, 902],
-                  [350, 741],
-                  [474, 578],
-                  [480, 420],
+                  [244, 916],
+                  [366, 741],
+                  [478, 558],
+                  [480, 330],
                 ],
               },
             ],
             labels: [
-              "drops",
-              "ramps",
-              "orbits",
+              "whirlpool",
+              "light",
             ],
           },
-          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan limon yeşili bir ok neredeyse dik olarak düşen hedeflere; ortadaki toptan bir ok yukarı ve sağa, Fener rampasına; uçtaki toptan daha yatık bir ok masayı geçip sağ taraftan döngüye doğru gidiyor.",
+          alt: "Duran sol palette üç topla tüm pinball masası: mile yakın, ortada ve uca yakın. Mildeki toptan limon yeşili bir ok neredeyse dik olarak düşen hedeflere, ötesindeki Girdap'a; ortadaki toptan bir ok yukarı ve sağa, M-O-O-N hedeflerine; uçtaki toptan daha yatık bir ok masayı geçip sağ taraftaki fener şeridine çıkıyor.",
           caption: "Sol paletten üç atış; oyunun kendi fiziğiyle çizildi.",
         },
         {
           type: "p",
-          text: "Sağ palet de aynı şekilde çalışır: tabanına yakın vurunca top Girdap'a ve tamponlara gider, ortasından vurunca **Sazlık Koyu rampasına** girer. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki rampanın zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
+          text: "Sağ palet bunun aynadaki görüntüsüdür: tabandan ortaya kadar topu yukarı ve sola, ağzı ona bakan **Sazlık Koyu**'na yollar (en temiz atış paletin ortasından gelir); uca yakın vurunca top masayı geçip **sol yörüngeye** çıkar. Paleti indirdiğinde yakalanmış top tabandan uca doğru yuvarlandığı için **erken** vurmak dik atışı, **geç** vurmak çapraz atışı verir. İki yörüngenin zamanlamasını öğrenirsen görevler çok daha hızlı gelir.",
         },
       ],
     },
@@ -160,7 +159,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Atıştan hemen sonra **top kurtarma** açıktır (paletlerin arasındaki ışık yanıp söner): Kolay'da 15, Orta'da 8, Zor'da 4 saniye. Döngü ve rampalar gibi riskli atışların zamanı budur, çünkü top kaybı henüz bir şeye mal olmaz.",
+          text: "Atıştan hemen sonra **top kurtarma** açıktır (paletlerin arasındaki ışık yanıp söner): Kolay'da 15, Orta'da 8, Zor'da 4 saniye. Yörüngeler gibi riskli atışların zamanı budur, çünkü top kaybı henüz bir şeye mal olmaz.",
         },
       ],
     },
@@ -169,7 +168,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Toplar iki yerden kaybolur: ortadan, paletlerin arasından ve sağdaki **dış şeritten**, yani sağ sapanla atış şeridinin arasından. Ortayı paletlerle savunabilirsin. Dış şeridi savunamazsın; tek çare **geri tepmedir**: şeridin dibindeki yanan ok topu bir kez yukarı geri fırlatır. Sol taraf güvenlidir: Sazlık Koyu her zaman sol iç şeride boşalır.",
+          text: "Toplar ortadan, paletlerin arasından ve **dış şeritlerden**, yani iki yandaki dış kanallardan kaybolur (sağdaki atış şeridinin yanından geçer). Ortayı paletlerle savunabilirsin. Dış şeritleri savunamazsın; tek çare **geri tepmelerdir**: dış şeridin dibindeki yanan ışık topu bir kez yukarı geri fırlatır. Yörüngeler dönüşte güvenlidir: yörüngeden inen top bir kılavuz boyunca dış şeride değil, iç şeride yuvarlanır.",
         },
         {
           type: "diagram",
@@ -179,17 +178,25 @@ const article: TranslatedArticle = {
             shots: [
               {
                 pts: [
-                  [478, 690],
-                  [478, 800],
-                  [478, 890],
+                  [42, 700],
+                  [42, 800],
+                  [42, 880],
                 ],
                 bad: true,
               },
               {
                 pts: [
-                  [259, 800],
-                  [259, 890],
-                  [259, 975],
+                  [482, 700],
+                  [482, 800],
+                  [482, 880],
+                ],
+                bad: true,
+              },
+              {
+                pts: [
+                  [262, 800],
+                  [262, 890],
+                  [262, 975],
                 ],
                 bad: true,
               },
@@ -200,12 +207,12 @@ const article: TranslatedArticle = {
               "drain",
             ],
           },
-          alt: "İki turuncu oklu pinball masasının alt kısmı: biri atış şeridinin yanındaki sağ dış şeritten aşağı iniyor, diğeri paletlerin arasından dümdüz çıkışa düşüyor. Etiketler dış şeridi, geri tepme okunu ve çıkışı gösteriyor.",
-          caption: "Top kaybetmenin iki yolu. Yanan bir geri tepme dış şeritteki bir topu kurtarır.",
+          alt: "Üç turuncu oklu pinball masasının alt kısmı: biri kabin duvarının yanındaki sol dış şeritten, biri atış şeridinin yanındaki sağ dış şeritten aşağı iniyor, üçüncüsü paletlerin arasından dümdüz çıkışa düşüyor. Etiketler sağ dış şeridi, onun geri tepme ışığını ve çıkışı gösteriyor.",
+          caption: "Topların kaybolduğu yerler. Yanan bir geri tepme, kendi dış şeridine düşen bir topu kurtarır.",
         },
         {
           type: "p",
-          text: "Sağdaki dört hedefle **M-O-O-N**'u tamamlamak geri tepmeyi yakar; bu yüzden Orta ve Zor'da her topta bunu erken yapmaya değer. Kolay'da geri tepme yanık başlar ve kendiliğinden yeniden yanar.",
+          text: "Sağdaki dört hedefle **M-O-O-N**'u tamamlamak iki geri tepmeyi de yakar; bu yüzden Orta ve Zor'da her topta bunu erken yapmaya değer. Kolay'da geri tepmeler yanık başlar ve kendiliğinden yeniden yanar.",
         },
       ],
     },
@@ -214,7 +221,7 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Girdap'ı açmak için üç düşen hedefi devir ve içine bir top kilitle. Bunu üç kez yaparsan çoklu top jackpot yanık olarak başlar. **Jackpot** için topu Girdap'a sok; her jackpottan sonra onu yeniden yakmak için bir **rampaya** çık ya da **döngüyü** yap, sonra Girdap'a dön.",
+          text: "Girdap kilidini yakmak için üç düşen hedefi devir, sonra bir topu Girdap'a sokup kilitle. Bunu üç kez yaparsan çoklu top jackpot yanık olarak başlar. **Jackpot** için topu Girdap'a sok; her jackpottan sonra onu yeniden yakmak için bir **yörünge** ya da **Sazlık Koyu**'na bir atış yap, sonra Girdap'a dön.",
         },
         {
           type: "p",
@@ -227,11 +234,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Masanın üstündeki çubuk o anki görevini gösterir ve her görev 5.000 ile 50.000 arası bonus öder. Görevler seni önemli atışlara mantıklı bir sırayla yönlendirir: önce şeritler, sonra Sazlık Koyu, Girdap, fener, M-O-O-N ve en sonunda her rampa, döngü ve Girdap atışının 40 saniye boyunca 10.000 ettiği **Gece Yarısı Gölü**. Top düşünce ilerleme kaybolmaz, o yüzden azar azar devam et.",
+          text: "Masanın üstündeki çubuk o anki görevini gösterir ve her görev 5.000 ile 50.000 arası bonus öder. Görevler seni önemli atışlara mantıklı bir sırayla yönlendirir: önce şeritler, sonra Sazlık Koyu, Girdap, fener şeridi, M-O-O-N ve en sonunda her yörünge, Sazlık Koyu ve Girdap atışının 40 saniye boyunca 10.000 ettiği **Gece Yarısı Gölü**. Top düşünce ilerleme kaybolmaz, o yüzden azar azar devam et.",
         },
         {
           type: "p",
-          text: "Rampalar, döngü, Girdap, M-O-O-N ve düşen hedef dizisi **büyük atış** sayılır. 4 saniye içinde iki tane yaparsan kombo sayısı × 500 puanlık bir kombo alırsın ve zincir sürdükçe sayı artmaya devam eder. Fener rampası iyi bir başlangıçtır: topu sağ palete, bir sonraki atışa hazır şekilde geri bırakır.",
+          text: "Yörüngeler, Sazlık Koyu, Girdap, M-O-O-N ve düşen hedef dizisi **büyük atış** sayılır. 4 saniye içinde iki tane yaparsan kombo sayısı × 500 puanlık bir kombo alırsın ve zincir sürdükçe sayı artmaya devam eder. Girdap iyi bir başlangıçtır: topu bir an tutar, sonra bir sonraki atışa hazır şekilde sol palete gönderir.",
         },
       ],
     },
