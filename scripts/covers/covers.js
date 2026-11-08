@@ -4019,6 +4019,92 @@ function thisorthatN() {
   return o;
 }
 
+/* ---------- Brick Breaker: Sunset Arcade (Nov 2026), a close-up of the ball smashing a chrome brick ---------- */
+const BBS = {
+  p: ["#FFFFFF", "#FFB0D6", "#FF4FA3", "#8A0E52"],
+  y: ["#FFFFFF", "#FFE38A", "#FFB020", "#8A5200"],
+  c: ["#FFFFFF", "#9DF7FF", "#22D3EE", "#0A5A6A"],
+  v: ["#FFFFFF", "#D4B3FF", "#9B6BFF", "#3A1580"],
+  g: ["#FFFFFF", "#D8FF8A", "#9BE22A", "#3A6A06"],
+  o: ["#FFFFFF", "#FFB38A", "#FF7A3D", "#8A2A06"],
+};
+function bbsSky(sunY = 250, horizon = 290) {
+  const g = U("sk"), s = U("sn");
+  let o = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E0B42"/><stop offset=".45" stop-color="#4E1768"/><stop offset=".72" stop-color="#B23A7C"/><stop offset="1" stop-color="#F06A7E"/></linearGradient>` +
+    `<linearGradient id="${s}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FF9A5A"/><stop offset="1" stop-color="#FF4F8F"/></linearGradient></defs>`;
+  o += `<rect width="400" height="${horizon + 2}" fill="url(#${g})"/>`;
+  for (let i = 0; i < 22; i++) o += `<circle cx="${(i * 89) % 400}" cy="${8 + (i * 53) % 150}" r="${0.8 + (i % 3) * 0.6}" fill="#FFE8F6" opacity="${0.25 + (i % 4) * 0.1}"/>`;
+  o += glowAt(200, sunY, 150, "#FF7AA8", 0.45, 30);
+  const cp = U("cp");
+  o += `<clipPath id="${cp}"><rect x="0" y="0" width="400" height="${horizon}"/></clipPath><g clip-path="url(#${cp})"><circle cx="200" cy="${sunY}" r="118" fill="url(#${s})"/>`;
+  for (let i = 0; i < 7; i++) { const y = sunY + 4 + i * 14; o += `<rect x="60" y="${y}" width="280" height="${2 + i * 1.5}" fill="#5A1A6A"/>`; }
+  o += `</g>`;
+  // the neon grid floor
+  o += `<rect y="${horizon}" width="400" height="${400 - horizon}" fill="#1A0830"/>` + `<rect y="${horizon - 2}" width="400" height="4" fill="#FF8AD8"/>` + glowAt(200, horizon, 160, "#FF5AC8", 0.35, 10).replace("<circle", "<ellipse").replace(/r="([\d.]+)"/, 'rx="$1" ry="8"');
+  for (let i = 1; i < 9; i++) { const y = horizon + i * i * 1.6; if (y < 400) o += `<path d="M0 ${f(y)} H400" stroke="#FF5AC8" stroke-width="${f(1 + i * 0.25)}" opacity=".55"/>`; }
+  for (let i = -9; i <= 9; i++) o += `<path d="M200 ${horizon} L${200 + i * 70} 400" stroke="#FF5AC8" stroke-width="1.6" opacity=".45"/>`;
+  return o;
+}
+function bbsBrick(x, y, w, h, c, r = 7) {
+  const [gid, gfill] = lg(c[0], c[2]);
+  void gid;
+  const id = U("bk");
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".22" stop-color="${c[1]}"/><stop offset=".62" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></linearGradient></defs>` +
+    `<rect x="${f(x)}" y="${f(y + 7)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="${c[3]}"/>` +
+    `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${r}" fill="url(#${id})"/>` +
+    `<rect x="${f(x + 1.5)}" y="${f(y + 1.5)}" width="${f(w - 3)}" height="${f(h - 3)}" rx="${r - 1}" fill="none" stroke="#fff" stroke-width="2" opacity=".55"/>` +
+    `<rect x="${f(x + 10)}" y="${f(y + 6)}" width="${f(w * 0.42)}" height="5" rx="2.5" fill="#fff" opacity=".75"/>` + (gfill ? "" : "");
+}
+function bbsBall(x, y, r, dx, dy) {
+  let o = "";
+  // a smooth comet tail: a tapered streak with a fading gradient
+  const len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, tl = len * 0.75, tid = U("tl");
+  const ex = x - ux * tl, ey = y - uy * tl, px = -uy, py = ux;
+  o += `<defs><linearGradient id="${tid}" gradientUnits="userSpaceOnUse" x1="${f(x)}" y1="${f(y)}" x2="${f(ex)}" y2="${f(ey)}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset=".5" stop-color="#FF9A5A" stop-opacity=".35"/><stop offset="1" stop-color="#FF5AC8" stop-opacity="0"/></linearGradient></defs>`;
+  o += `<path d="M${f(x + px * r)} ${f(y + py * r)} L${f(ex)} ${f(ey)} L${f(x - px * r)} ${f(y - py * r)}Z" fill="url(#${tid})"/>`;
+  return o + glowAt(x, y, r * 2.4, "#FFD36A", 0.7, 12) + `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#FFF6D6"/><circle cx="${f(x - r * 0.3)}" cy="${f(y - r * 0.32)}" r="${f(r * 0.38)}" fill="#fff"/>`;
+}
+/** A: the smash. Big tilted chrome bricks over the sunset; the ball bursts through the middle one. */
+function brickbreakerSunA() {
+  let o = bbsSky(262, 300);
+  o += `<g transform="rotate(-8 200 150)">`;
+  const W = 116, H = 50, gap = 8, x0 = -64, y0 = 22;
+  const rows = [["p", "y", "c", "v", "p"], ["c", "g", null, "o", "y"], ["v", "p", "y", "c", "g"]];
+  rows.forEach((row, r) => row.forEach((k, c) => { if (k) o += bbsBrick(x0 + c * (W + gap) + (r % 2 ? -W / 2 : 0), y0 + r * (H + gap + 4), W, H, BBS[k]); }));
+  // the broken brick: shards flying out of the gap
+  const bx = x0 + 2 * (W + gap) - W / 2 + W / 2, by = y0 + (H + gap + 4) + H / 2;
+  o += glowAt(bx, by, 70, "#FFF2B0", 0.75, 16);
+  const rnd = rng(7);
+  for (let i = 0; i < 11; i++) {
+    const a = (i / 11) * Math.PI * 2 + rnd() * 0.4, d = 44 + rnd() * 46, s = 8 + rnd() * 12;
+    const x = bx + Math.cos(a) * d, y = by + Math.sin(a) * d * 0.8;
+    o += `<path transform="translate(${f(x)} ${f(y)}) rotate(${f(rnd() * 360)})" d="M0 0 L${f(s)} ${f(s * 0.3)} L${f(s * 0.4)} ${f(s * 0.9)}Z" fill="${i % 3 ? "#9BE22A" : "#D8FF8A"}" opacity=".95"/>`;
+  }
+  for (let a = 0; a < 360; a += 30) { const t = (a * Math.PI) / 180; o += `<path d="M${f(bx + Math.cos(t) * 30)} ${f(by + Math.sin(t) * 26)} L${f(bx + Math.cos(t) * 48)} ${f(by + Math.sin(t) * 42)}" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>`; }
+  o += `</g>`;
+  // the ball coming up from the lower left through the gap
+  o += bbsBall(196, 118, 17, 150, -220);
+  o += sparkle(320, 210, 12, "#FFFFFF") + sparkle(70, 250, 8, "#FFE38A", 0.9) + sparkle(250, 60, 7, "#FFFFFF", 0.85);
+  return o;
+}
+/** B: the paddle up close on the grid, ball just leaving it, bricks across the top. */
+function brickbreakerSunB() {
+  let o = bbsSky(200, 250);
+  const W = 108, H = 44;
+  ["p", "y", "c", "v"].forEach((k, i) => (o += bbsBrick(-30 + i * (W + 8), 18, W, H, BBS[k])));
+  ["c", "g", "o", "p"].forEach((k, i) => { if (i !== 2) o += bbsBrick(24 + i * (W + 8) - W / 2, 74, W, H, BBS[k]); });
+  // the paddle: chrome capsule with a neon stripe, glowing on the grid
+  o += glowAt(200, 330, 120, "#FF5AC8", 0.5, 20);
+  o += `<rect x="70" y="318" width="260" height="44" rx="22" fill="#6A6E90"/><rect x="70" y="306" width="260" height="44" rx="22" fill="#E8ECF8"/><rect x="70" y="328" width="260" height="22" rx="11" fill="#A9AECB"/>`;
+  o += `<rect x="110" y="316" width="180" height="9" rx="4.5" fill="#FF5AC8"/><rect x="118" y="317" width="80" height="3" rx="1.5" fill="#fff" opacity=".8"/>`;
+  o += `<rect x="60" y="300" width="26" height="56" rx="10" fill="#FF7A3D"/><rect x="314" y="300" width="26" height="56" rx="10" fill="#FF7A3D"/><rect x="64" y="304" width="8" height="40" rx="4" fill="#FFB38A"/><rect x="318" y="304" width="8" height="40" rx="4" fill="#FFB38A"/>`;
+  // hit flash on the paddle and the ball heading up to the gap
+  for (let a = 200; a <= 340; a += 28) { const t = (a * Math.PI) / 180; o += `<path d="M${f(230 + Math.cos(t) * 22)} ${f(300 + Math.sin(t) * 16)} L${f(230 + Math.cos(t) * 40)} ${f(300 + Math.sin(t) * 30)}" stroke="#FFF6D6" stroke-width="4" stroke-linecap="round" opacity=".9"/>`; }
+  o += bbsBall(250, 190, 20, 60, -150);
+  o += sparkle(340, 220, 11, "#FFFFFF") + sparkle(56, 170, 8, "#FFE38A", 0.9);
+  return o;
+}
+
 const COVERS = {
   minesweeper, sudoku: sudokuB, wordsearch: wordsearchN, crossword: crosswordN, tictactoe: tictactoeN, connect4: connect4N, snake: snakeB, chess: chessN,
   solitaire: solitaireN, spider: spiderN, freecell: freecellN, mahjong: mahjongN, 2048: g2048N, battleship, wordguess: wordguessN, blockpuzzle, checkers: checkersN,
@@ -4067,7 +4153,7 @@ void wordsearch, void crossword, void tictactoe, void connect4, void chess, void
 void checkers;
 void airhockeyLake;
 void bubbleshooterN;
-void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
+void brickbreakerSunA, void brickbreakerSunB, void heartsOld, void spadesOld, void beloteOld, void pinochleOld, void batakOld, void batakB, void batakC, void batakD, void burracoA, void burracoB, void burracoC, void burracoD, void burracoE, void trucoB, void trucoC, void chessB, void solitaireB, void chessC, void chessD, void solitaireC, void solitaireD, void sudoku;
 
 const q = new URLSearchParams(location.search);
 if (q.has("render")) document.body.classList.add("render");
