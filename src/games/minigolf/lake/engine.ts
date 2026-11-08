@@ -262,12 +262,6 @@ export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false
     }
     const n = nearest(h, b.x, b.y);
     const seg = h.segs[n.i];
-    // slopes pull downhill (a sticky ball ignores them)
-    if (!sticky && seg.ha !== seg.hb) {
-      const grade = (seg.hb - seg.ha) / seg.len;
-      b.vx -= seg.ux * grade * G * DT;
-      b.vy -= seg.uy * grade * G * DT;
-    }
     // speed pads
     for (const p of h.padsC)
       if ((b.x - p.x) ** 2 + (b.y - p.y) ** 2 < p.r * p.r) {
@@ -281,12 +275,21 @@ export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false
     if (sand && !wasSand) note("sand", sp);
     wasSand = sand;
     if (sp > 0) {
-      const mu = sand ? MU_SAND : seg.kind === "ice" ? MU_ICE : MU;
+      // on a slope the rolling friction is lighter than the pull, so a ball there always rolls back down
+      const sloped = seg.ha !== seg.hb && !sticky;
+      const mu = sand ? MU_SAND : seg.kind === "ice" ? MU_ICE : sloped ? MU * 0.4 : MU;
       const ns = sp - (mu * (sticky ? 1.6 : 1) + DRAG * sp) * DT;
       const f = ns > 0 ? ns / sp : 0;
       b.vx *= f;
       b.vy *= f;
       sp = ns > 0 ? ns : 0;
+    }
+    // slopes pull downhill after friction, so a ball never rests on a slope (a sticky ball ignores them)
+    if (!sticky && seg.ha !== seg.hb) {
+      const grade = (seg.hb - seg.ha) / seg.len;
+      b.vx -= seg.ux * grade * G * DT;
+      b.vy -= seg.uy * grade * G * DT;
+      sp = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
     }
     // the cup's lip pulls a slow ball in
     const cx = h.cup.x - b.x;
@@ -348,15 +351,14 @@ export function roll(h: Hole, sx: number, sy: number, shot: Shot, record = false
       b.vx *= 0.985;
       b.vy *= 0.985;
     }
+    // slow for a while: it has stopped (on a slope the pull keeps it moving, so this only happens on the
+    // flat or rocking at the bottom of a dip)
     if (sp < STOP) {
-      // never rest on a slope: it keeps pulling (unless sticky)
-      const s2 = h.segs[nearest(h, b.x, b.y).i];
-      if (s2.ha === s2.hb || sticky) {
-        if (++still >= 30) {
-          b.vx = 0;
-          b.vy = 0;
-          return done("stop");
-        }
+      const onSlope = !sticky && h.segs[nearest(h, b.x, b.y).i].ha !== h.segs[nearest(h, b.x, b.y).i].hb;
+      if (++still >= (onSlope ? 90 : 30)) {
+        b.vx = 0;
+        b.vy = 0;
+        return done("stop");
       }
     } else still = 0;
   }

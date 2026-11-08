@@ -7,43 +7,39 @@ const article: TranslatedArticle = {
   title: "Minigolf Regeln: So wird gespielt, Par und Punkte zählen",
   seoTitle: "Minigolf Regeln: Par und Punkte zählen | GameLake",
   description:
-    "Minigolf-Regeln einfach erklärt: wie du schlägst, was Par bedeutet, wie man Punkte zählt, Strafschläge für Wasser und Aus, Birdie, Bogey und das Ass.",
+    "Minigolf-Regeln einfach erklärt: wie du schlägst, was Par bedeutet, wie man Punkte zählt, Strafschlag bei Wasser, Schlaggrenze, Birdie, Bogey und das Ass.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Beim Minigolf schlägst du einen Ball vom Abschlag mit so wenigen Schlägen wie möglich ins Loch. Jede Bahn hat ein **Par**, also die Zahl der Schläge, die ein guter Spieler braucht (meist 2 oder 3). Zähl jeden Schlag, rechne **einen Strafschlag** dazu, wenn der Ball ins Wasser oder ins Aus geht, und nach allen Bahnen **gewinnt die niedrigste Summe**.",
+    "Beim Minigolf schlägst du einen Ball vom Abschlag mit so wenigen Schlägen wie möglich ins Loch. Jede Bahn hat ein **Par**, also die Zahl der Schläge, die ein guter Spieler braucht (meist 2 oder 3). Zähl jeden Schlag, rechne **einen Strafschlag** dazu, wenn der Ball ins Wasser geht, und nach allen Bahnen **gewinnt die niedrigste Summe**.",
   sections: [
     {
       heading: "Die Grundregeln",
       blocks: [
         {
           type: "p",
-          text: "Minigolf (auch Bahnengolf oder Abenteuergolf genannt) ist Golf, bei dem nur geputtet wird. Jede Bahn ist kurz und von Banden umgeben, mit dem Abschlag an einem Ende und dem Loch am anderen, dazwischen Hindernisse: Rampen, Banden, Tunnel, Wasser und die berühmte Windmühle.",
+          text: "Minigolf ist Golf, bei dem nur geputtet wird. Jede Bahn ist kurz und von einer Bande umgeben, mit dem Abschlag an einem Ende, dem Loch am anderen und Hindernissen dazwischen: Hügel, Prallpfosten, Brücken, Sand, Wasser und die berühmte Windmühle.",
         },
         {
           type: "ol",
           items: [
-            "Leg deinen Ball auf den Abschlag (die Startmatte) und schlag ihn Richtung Loch.",
-            "Spiel den Ball dort weiter, wo er liegen bleibt. Jeder Schlag zählt als ein **Schlag**, auch ein winziges Antippen.",
-            "Schlag weiter, bis der Ball ins Loch fällt. Damit ist die Bahn geschafft.",
+            "Leg den Ball auf den Abschlag (die Startmatte) und putte ihn Richtung Loch.",
+            "Spiel den Ball dort weiter, wo er liegen bleibt. Jeder Putt zählt als ein **Schlag**, auch ein winziger Stupser.",
+            "Putte weiter, bis der Ball ins Loch fällt. Damit ist die Bahn geschafft.",
             "Schreib deine Schläge für die Bahn auf, dann gehen alle zur nächsten.",
-            "Nach der letzten Bahn (meist 9 oder 18) zählst du die Schläge zusammen. Die **niedrigste Summe gewinnt**.",
+            "Nach der letzten Bahn (meist der 9. oder 18.) zählst du die Schläge zusammen. **Die niedrigste Summe gewinnt**.",
           ],
         },
         {
           type: "p",
-          text: "Echte Anlagen haben ein paar eigene Hausregeln, und die sind überall etwas anders. Die häufigsten: Warte, bis der Ball liegt, bevor du wieder schlägst; wer am weitesten vom Loch entfernt ist, spielt zuerst; ein Ball, der an der Bande liegt, darf eine Schlägerkopflänge davon weggelegt werden; und es gibt eine **Höchstzahl an Schlägen pro Bahn** (oft 6), damit eine knifflige Bahn nicht alle aufhält.",
+          text: "Echte Anlagen haben ein paar Hausregeln, und die sind überall etwas anders. Die häufigsten: Warte, bis der Ball liegt, bevor du wieder schlägst; wer am weitesten vom Loch weg ist, spielt zuerst; ein Ball an der Bande darf eine Schlägerkopflänge weggelegt werden; und es gibt eine **Höchstzahl an Schlägen pro Bahn** (oft 6), damit eine schwere Bahn nicht alle aufhält.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "golf",
-            hole: "e3",
-            shots: [{ angle: 270, power: 72.5 }],
-          },
-          alt: "Eine Minigolfbahn von oben: eine grüne Fläche mit Steinmauer ringsum, ein schmaler Holzsteg quer über offenes Wasser in der Mitte, unten der Abschlag und oben das Loch mit limettengrüner Fahne. Eine gepunktete Linie führt vom Ball auf dem Abschlag gerade über den Steg ins Loch.",
+          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
+          alt: "Bahn 3 des Seerosensees von oben: zwei runde Grüns mit cremefarbener Bande, verbunden durch eine schmale Plankenbrücke über blauem Wasser, mit einer orangen ?-Kiste auf der Brücke. Der Abschlag ist unten, das Loch mit roter Fahne oben. Eine limettengrüne gepunktete Linie läuft vom Ball auf dem Abschlag geradeaus über die Brücke ins Loch.",
           caption:
-            "Bahn 3 des Platzes Leicht auf GameLake: unten der Abschlag, oben das Loch, neben dem Steg offenes Wasser. Ein gerader, mittelstarker Schlag fällt als Ass ins Loch.",
+            "Bahn 3, Plankenbrücke: Abschlag unten, Loch oben. Ein gerader Putt mit der richtigen Stärke rollt über die Brücke (und durch die ?-Kiste) zum Ass.",
         },
       ],
     },
@@ -52,11 +48,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "**Par** ist die Zahl der Schläge, die ein guter Spieler für eine Bahn voraussichtlich braucht. Beim Minigolf ist das meist 2 oder 3, ab und zu Par 4 für eine lange oder knifflige Bahn. Zählst du die Pars aller Bahnen zusammen, hast du das Par für den ganzen Platz.",
+          text: "**Par** ist die Zahl der Schläge, die ein guter Spieler für eine Bahn brauchen sollte. Beim Minigolf sind das meist 2 oder 3, ab und zu ein Par 4 für eine lange oder knifflige Bahn. Zählst du die Pars aller Bahnen zusammen, hast du das Par des ganzen Platzes.",
         },
         {
           type: "p",
-          text: "Dein Ergebnis wird oft im Vergleich zum Par angegeben: „E“ (für even) heißt, du hast es genau getroffen, „+3“ heißt drei Schläge darüber, „−2“ zwei darunter. Golf hat außerdem einen Namen für jedes Ergebnis auf einer einzelnen Bahn:",
+          text: "Das Ergebnis wird oft im Vergleich zum Par angegeben: „E“ (even, gleich) heißt, du hast es genau getroffen, „+3“ drei Schläge mehr, „−2“ zwei weniger. Golf hat außerdem einen Namen für jedes Ergebnis auf einer Bahn:",
         },
         {
           type: "table",
@@ -70,11 +66,11 @@ const article: TranslatedArticle = {
             ["Doppel-Bogey", "2 über Par", "5"],
           ],
           caption:
-            "Bei Par 3 ist ein Hole-in-One zugleich ein Eagle; die meisten sagen einfach Ass dazu.",
+            "Bei Par 3 ist ein Hole-in-One auch ein Eagle; die meisten sagen einfach Ass dazu.",
         },
         {
           type: "p",
-          text: "Auf GameLake wurde jedes Par von einem Solver festgelegt, der die Bahn mit der echten Spielphysik spielt: Par ist die kleinste Zahl an Schlägen mit Schlägen, die auch dann noch klappen, wenn Richtung oder Stärke ein wenig danebenliegen, kein Glückstreffer, der einmal unter tausend gelingt.",
+          text: "Auf GameLake hat ein Programm jedes Par festgelegt, das die Bahn mit der echten Spielphysik spielt: Par ist die kleinste Zahl an Schlägen mit Putts, die auch dann noch klappen, wenn Richtung oder Stärke ein bisschen danebenliegen, kein Glückstreffer unter tausend. Die ersten 9 Bahnen des Seerosensees haben Par 19, alle 18 Bahnen Par 42.",
         },
       ],
     },
@@ -83,49 +79,52 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Nimm eine Scorekarte mit einer Zeile pro Spieler und einer Spalte pro Bahn. Schreib nach jeder Bahn auf, wie viele Schläge du gebraucht hast, Strafschläge inklusive. Am Ende zählst du jede Zeile zusammen. Es hilft, das Par jeder Bahn oben hinzuschreiben, dann sieht jeder unterwegs, wie er steht.",
+          text: "Nimm eine Karte mit einer Zeile pro Spieler und einer Spalte pro Bahn. Schreib nach jeder Bahn auf, wie viele Schläge du gebraucht hast, Strafschläge mitgezählt. Am Ende zählst du jede Zeile zusammen. Es hilft, das Par jeder Bahn oben hinzuschreiben, damit alle sehen, wie sie stehen.",
         },
         {
           type: "table",
           head: ["Bahn", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Gesamt"],
           rows: [
-            ["Par", "2", "2", "2", "2", "2", "2", "2", "3", "3", "20"],
-            ["Ana", "2", "3", "1", "2", "2", "4", "2", "3", "3", "22"],
-            ["Ben", "3", "2", "2", "2", "3", "2", "2", "4", "3", "23"],
+            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
+            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
+            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
           ],
           caption:
-            "Eine ausgefüllte Karte. Ana gewinnt mit 22, zwei über Par, trotz einer 4 auf Bahn 6.",
+            "Eine ausgefüllte Karte für die ersten 9 Bahnen des Seerosensees. Ana gewinnt mit 20, eins über Par, obwohl Ben auf Bahn 5 ein Ass gespielt hat.",
         },
         {
           type: "p",
-          text: "Im Spiel füllt sich die Scorekarte unter dem Platz von selbst aus. Jedes Feld wird türkis für ein Ergebnis unter Par und golden für ein Ass, und das Gesamtergebnis zu Par steht beim Spielen über dem Platz.",
+          text: "Im Spiel brauchst du keinen Stift: Die Leiste über dem Platz zeigt die Bahn, ihr Par, deine Schläge darauf und deine Summe im Vergleich zum Par. Am Ende der Runde gibt es bis zu drei Sterne: drei, wenn du auf oder unter Par bleibst.",
         },
       ],
     },
     {
-      heading: "Strafen: Wasser, Aus und die Schlaggrenze",
+      heading: "Strafen: Wasser und die Schlaggrenze",
       blocks: [
         {
           type: "p",
-          text: "Landet dein Ball im Wasser oder springt er vom Platz, **zählst du einen Strafschlag dazu** und spielst noch einmal von dort, wo du geschlagen hast (manche Anlagen erlauben stattdessen, ihn nahe der Stelle hinzulegen, an der er ins Aus ging). Ein Platscher kostet also insgesamt zwei Schläge: den Schlag selbst und die Strafe.",
+          text: "Rollt dein Ball ins Wasser, **zählst du einen Strafschlag dazu** und spielst noch einmal von dort, wo du geschlagen hast (manche Anlagen lassen dich den Ball auch dort ablegen, wo er reingefallen ist). Ein Platscher kostet also zwei Schläge: den Putt und die Strafe.",
         },
         {
           type: "diagram",
           diagram: {
-            kind: "golf",
-            hole: "e3",
-            shots: [{ angle: 247, power: 70, tone: "bad" }],
+            kind: "lakegolf",
+            hole: 9,
+            shots: [
+              { angle: 87, power: 88 },
+              { angle: 84, power: 80, tone: "bad" },
+            ],
           },
-          alt: "Dieselbe Bahn. Eine gepunktete orange Linie verlässt den Abschlag zu weit nach links gezielt, rollt an der Mauer vorbei hinauf und seitlich vom Holzsteg ins Wasser, wo ein oranger Ring den Platscher markiert.",
+          alt: "Bahn 9 des Seerosensees von oben: ein breites Grün mit drei runden Teichen und einer ?-Kiste links. Zwei gepunktete Linien starten am Abschlag. Die limettengrüne läuft zwischen den Teichen hindurch bis zum Loch oben. Die orange startet etwas weiter rechts und endet im mittleren Teich, markiert mit einem orangen Ring.",
           caption:
-            "Etwas zu weit links gezielt, rollt der Ball über die Kante des Stegs. Das ist der Schlag plus ein Strafschlag, und der nächste Schlag kommt wieder vom Abschlag.",
+            "Bahn 9, Seerosenteich. Der grüne Putt schlüpft zwischen den Teichen durch und fällt. Ein kleines bisschen weiter rechts gezielt, landet der orange im Wasser: der Putt plus ein Strafschlag, und noch einmal vom Abschlag.",
         },
         {
           type: "ul",
           items: [
-            "**Wasser oder Aus:** +1 Schlag, noch einmal von dort spielen, wo du geschlagen hast.",
-            "**Schlaggrenze:** Auf den meisten Anlagen ist pro Bahn bei einer Höchstzahl Schluss, oft 6. Auf GameLake liegt die Grenze bei 10: Danach wird der Ball aufgenommen, und du bekommst 10 für die Bahn.",
-            "**Bewegliche Hindernisse:** Wenn ein Windmühlenflügel oder ein beweglicher Baumstamm deinen Ball zurückschickt, gibt es keine Strafe. Du spielst einfach von dort weiter, wo er liegen bleibt.",
+            "**Wasser:** +1 Schlag, noch einmal von dort spielen, wo du geschlagen hast.",
+            "**Schlaggrenze:** Die meisten Anlagen haben eine Höchstzahl pro Bahn, oft 6. Auf GameLake hebt Hops den Ball nach 8 Schlägen auf Leicht, Mittel und im Modus Täglich auf, nach 6 auf Schwer, und diese Zahl zählt dann für die Bahn.",
+            "**Bewegliche Hindernisse:** Wenn ein Windmühlenflügel oder ein rutschender Baumstamm deinen Ball zurückstößt, gibt es keine Strafe. Du spielst einfach von dort weiter, wo er liegt.",
           ],
         },
       ],
@@ -135,11 +134,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Ein Ass (oder Hole-in-One) heißt, den Ball mit dem allerersten Schlag ins Loch zu bringen. Beim Minigolf ist das viel häufiger als beim echten Golf, weil die Bahnen kurz sind und die Banden den Ball hineinlenken können. Das Tempo ist so wichtig wie die Richtung: Ein Ball, der zu schnell am Loch ankommt, hüpft einfach darüber.",
+          text: "Ein Ass (Hole-in-One) heißt, der Ball geht mit dem allerersten Putt ins Loch. Beim Minigolf passiert das viel öfter als beim echten Golf, weil die Bahnen kurz sind und die Banden den Ball lenken können. Das Tempo zählt genauso viel wie die Richtung: Ein Ball, der zu schnell ankommt, kann den Lochrand erwischen und vorbeirollen.",
         },
         {
           type: "p",
-          text: "Manche Anlagen geben einen Preis für ein Ass auf der letzten Bahn. Auf GameLake bringt ein Ass die meisten Punkte aller Ergebnisse, Hops zündet ein Feuerwerk, und auf deiner Scorekarte erscheint ein goldenes Feld.",
+          text: "Manche Anlagen geben einen Preis für ein Ass auf der letzten Bahn. Auf GameLake bringt ein Ass die meisten Punkte, und Hops feiert mit dir.",
         },
       ],
     },
@@ -148,18 +147,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Bei [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake liegen die Bahnen auf Seerosenblättern, Holzstegen und Steinwegen über einem See. Es gelten dieselben Regeln: Die wenigsten Schläge gewinnen, Wasser kostet einen Schlag, und jede Bahn hat ein Par.",
+          text: "[Minigolf](/de/spiele/minigolf-spielen/) auf GameLake ist ein 3D-Platz namens **Seerosensee**: 18 Bahnen hintereinander über einen See, auf Grüns, Holzbrücken und Stegen. Wenn du einlochst, liegt die nächste Bahn gleich daneben, und die Kamera gleitet hinüber. Jede neue Bahn zeigt dir erst die ganze Bahn, dann geht die Kamera runter zu deinem Ball. Es gelten dieselben Regeln: Die wenigsten Schläge gewinnen, Wasser kostet einen Schlag, und jede Bahn hat ein Par.",
         },
         {
           type: "ul",
           items: [
-            "**Schlagen:** Zieh von irgendwo auf dem Platz zurück, wie bei einer Steinschleuder, und lass los. Der Pfeil zeigt Richtung und Stärke.",
-            "**Leicht, Mittel und Schwer** sind Plätze mit neun Bahnen. Leicht ist ganz von Banden umgeben und zeigt eine gepunktete Linie für den Anfang jedes Schlags; Mittel und Schwer bringen offenes Wasser, Baumstämme, Windmühlen und Hänge dazu.",
-            "**Täglich:** jeden Tag ein neuer Platz mit neun Bahnen, für alle gleich, mit drei leichten, drei mittleren und drei schweren Bahnen.",
-            "**2–4 Spieler:** Reicht ein Handy herum. Jeder spielt die Bahn der Reihe nach zu Ende, und die gemeinsame Scorekarte hält alle Schläge fest.",
-            "**Wettlauf:** Spiel gleichzeitig mit jemandem online dieselben neun Bahnen. Die wenigsten Schläge gewinnen; wer mehr Bahnen beendet, liegt vor dem, der weniger schafft.",
-            "**Zeig's mir:** Hops zeichnet eine gute Linie und Stärke für deinen nächsten Schlag ein und erklärt, warum sie funktioniert.",
+            "**Putten:** Zieh von deinem Ball nach hinten, wie bei einer Schleuder. Je weiter du ziehst, desto fester der Putt; lass los zum Putten. Am Computer zielst du mit den Pfeiltasten und stellst die Stärke ein, die Leertaste puttet.",
+            "**Kamera:** Zieh irgendwo anders, um die Kamera zu drehen, und zoome mit zwei Fingern (oder dem Mausrad). 🔭 schaut voraus bis zur nächsten Bahn, ⟲ holt die Kamera zurück zu deinem Ball.",
+            "**Leicht** sind die ersten 9 Bahnen (1–9) mit einer langen gepunkteten Hilfslinie, die zeigt, wohin der Ball rollt. **Mittel** sind alle 18 Bahnen mit einer kurzen Hilfslinie. **Schwer** sind alle 18 ohne Hilfslinie, und der Ball wird schon nach 6 statt 8 Schlägen aufgehoben.",
+            "**Täglich:** sechs Bahnen hintereinander aus dem Platz, jeden Tag dieselben für alle, damit ihr eure Ergebnisse vergleichen könnt.",
+            "**Klassisch:** Das ursprüngliche 2D-Spiel gibt es weiterhin. Dort spielst du vorerst mit 2–4 Spielern an einem Gerät oder ein Online-Rennen.",
+            "**Zeig's mir:** Hops plant einen Putt mit der echten Physik, zeichnet die Linie auf den Platz und erklärt sie. Runden, in denen Zeig's mir geholfen hat, zählen als Training.",
           ],
+        },
+        {
+          type: "p",
+          text: "Die Bahnen bringen immer eine neue Idee: zuerst Brücken und Kurven, dann Prallpfosten, Hügel, Sand, eine Windmühle, einen hohlen Baumstamm, Teiche, Turbofelder, die den Ball den Hang hinauftragen, zwei Mühlen, die versetzt drehen, rutschige nasse Planken und rutschende Baumstämme. Manche Bahnen haben eine **?-Kiste**: Roll hindurch, um ein Extra zu bekommen (deine Tasche fasst drei). Der **Geisterball** rollt einen Putt lang durch Prallpfosten, Mühlen und Stämme, das **Magnetloch** zieht den Ball von weiter weg an, der **Klebeball** lässt sich von Hängen nicht bewegen und bleibt früher liegen, und mit dem **Mulligan** spielst du deinen letzten Putt noch einmal. Tippe ein Extra an, um es für den nächsten Putt einzuschalten.",
+        },
+        {
+          type: "diagram",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
+          alt: "Bahn 8 des Seerosensees von oben: ein U-förmiges Grün mit Wasser in der Mitte, der Abschlag unten im linken Arm und das Loch unten im rechten Arm. Eine kurze Seitenbahn links endet an der dunklen Öffnung eines hohlen Baumstamms. Eine limettengrüne gepunktete Linie führt vom Abschlag in den Stamm, ein gepunkteter Bogen zeigt den Weg hindurch, und der Ball kommt am gestrichelten Ausgang im rechten Arm heraus und rollt bis zu einem grünen Ring knapp über dem Loch.",
+          caption:
+            "Bahn 8, Baumstammtunnel. Statt den langen Weg um das U zu nehmen, schickt ein Putt mit voller Kraft in den hohlen Stamm links den Ball auf der anderen Seite heraus, nur einen Stupser vom Loch entfernt.",
         },
         {
           type: "p",
@@ -171,27 +181,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was sind die Grundregeln beim Minigolf?",
-      "Schlag den Ball vom Abschlag mit so wenigen Schlägen wie möglich ins Loch und spiel ihn immer dort weiter, wo er liegen bleibt. Jeder Schlag zählt, Wasser oder Aus kosten einen Strafschlag, und nach allen Bahnen gewinnt die niedrigste Summe.",
+      "Schlag den Ball mit so wenigen Schlägen wie möglich vom Abschlag ins Loch und spiel ihn immer dort weiter, wo er liegen bleibt. Jeder Putt zählt, Wasser kostet einen Strafschlag, und nach allen Bahnen gewinnt die niedrigste Summe.",
     ],
     [
       "Was ist Par beim Minigolf?",
-      "Par ist die Zahl der Schläge, die ein guter Spieler für eine Bahn brauchen sollte, beim Minigolf meist 2 oder 3. Einer unter Par ist ein Birdie, einer darüber ein Bogey.",
+      "Par ist die Zahl der Schläge, die ein guter Spieler für eine Bahn brauchen sollte, beim Minigolf meist 2 oder 3. Einer unter Par ist ein Birdie, einer darüber ein Bogey. Auf dem Seerosensee von GameLake haben die ersten 9 Bahnen Par 19 und alle 18 Bahnen Par 42.",
     ],
     [
       "Gibt es beim Minigolf eine Höchstzahl an Schlägen?",
-      "Die meisten Anlagen legen eine fest, oft 6 Schläge pro Bahn, damit langsame Bahnen die Gruppe nicht aufhalten. Auf GameLake liegt die Grenze bei 10, danach wird der Ball aufgenommen.",
+      "Die meisten Anlagen haben eine, oft 6 Schläge pro Bahn, damit langsame Bahnen die Gruppe nicht aufhalten. Auf GameLake wird der Ball nach 8 Schlägen auf Leicht, Mittel und im Modus Täglich aufgehoben, nach 6 auf Schwer.",
     ],
     [
-      "Was passiert, wenn der Ball beim Minigolf ins Wasser fällt?",
+      "Was passiert, wenn der Ball beim Minigolf ins Wasser geht?",
       "Du zählst einen Strafschlag dazu und spielst noch einmal von der Stelle, an der du geschlagen hast. Der Platscher kostet also insgesamt zwei Schläge.",
     ],
     [
       "Was ist ein gutes Ergebnis beim Minigolf?",
-      "Eine Runde genau auf Par oder knapp darüber ist sehr gut. Für die meisten Freizeitspieler sind ein paar Schläge über Par normal, und schon ein einziges Ass macht jede Runde zu einer guten.",
+      "Auf oder knapp über dem Par des Platzes zu landen, ist eine sehr gute Runde. Für die meisten Freizeitspieler sind ein paar Schläge über Par normal, und schon ein einziges Ass macht jede Runde zu einer guten. Auf GameLake gibt es für eine Runde auf oder unter Par drei Sterne.",
     ],
     [
       "Wie viele Bahnen hat ein Minigolfplatz?",
-      "Die meisten Anlagen haben 18 Bahnen, kleinere 9. Jeder Platz auf GameLake, auch der im Modus Täglich, hat 9 Bahnen.",
+      "Die meisten Plätze haben 18 Bahnen, kleinere 9. Der Seerosensee von GameLake hat 18: Leicht spielt die ersten 9, Mittel und Schwer alle 18, und Täglich sind sechs Bahnen hintereinander.",
     ],
   ],
   related: [

@@ -7,6 +7,7 @@
  * context and plays a silent buffer, which is what iOS needs to open the gate.
  */
 let ctx: AudioContext | null = null;
+/** The sound effects' output: its gain is the effects switch. Music has its own path (see startMusic). */
 let master: GainNode | null = null;
 let unlocked = false;
 
@@ -51,10 +52,25 @@ export function unlock() {
   }
 }
 
+/** Off game pages (and while hidden) the context is suspended, so nothing a game left behind can sound. */
+let suspendTimer: ReturnType<typeof setTimeout> | null = null;
+function suspendSoon(ms: number) {
+  if (suspendTimer) clearTimeout(suspendTimer);
+  suspendTimer = setTimeout(() => {
+    suspendTimer = null;
+    if (ctx && ctx.state === "running" && (!musicWanted || document.hidden)) void ctx.suspend().catch(() => {});
+  }, ms);
+}
+function wake() {
+  if (suspendTimer) clearTimeout(suspendTimer);
+  suspendTimer = null;
+  if (ctx && unlocked && ctx.state === "suspended") void ctx.resume().catch(() => {});
+}
+
 export function isMuted() {
   return !prefs.sfx;
 }
-/** Mute everything: effects and music. */
+/** Mute the sound effects only; the music has its own switch (setMusic). */
 export function setMuted(value: boolean) {
   prefs.sfx = !value;
   try {
@@ -80,7 +96,7 @@ export function setMusic(on: boolean) {
   }
   if (on) {
     unlock();
-    startMusic();
+    if (musicWanted) startMusic();
   } else stopMusic();
 }
 
@@ -115,7 +131,12 @@ export function setMusicTrack(t: MusicTrack | null) {
   bar = 0;
   if (musicTimer) {
     stopMusic();
-    if (prefs.music && unlocked && musicWanted) setTimeout(startMusic, 650);
+    if (restartTimer) clearTimeout(restartTimer);
+    // the game's screen may be closing (it sets null on unmount): only start again if one still wants music
+    restartTimer = setTimeout(() => {
+      restartTimer = null;
+      if (prefs.music && unlocked && musicWanted && !document.hidden) startMusic();
+    }, 650);
   }
 }
 /** How busy the game's music should be (0 calm … 1 frantic); read at the next bar. */
@@ -126,12 +147,17 @@ export function setMusicIntensity(v: number) {
 /** Stops the music outright (used when a game screen unmounts). */
 export function releaseMusic() {
   musicWanted = false;
+  if (restartTimer) clearTimeout(restartTimer);
+  restartTimer = null;
   stopMusic();
+  // after the fade, suspend the context: a game that left a sound or a loop behind stays silent
+  suspendSoon(800);
 }
 
 /** A game screen asking for music (if the player has it on and audio is unlocked). */
 export function requestMusic() {
   musicWanted = true;
+  wake();
   if (prefs.music && unlocked) startMusic();
 }
 
@@ -219,6 +245,7 @@ export const sfx = {
 let musicGain: GainNode | null = null;
 let musicWanted = false;
 let musicTimer: ReturnType<typeof setTimeout> | null = null;
+let restartTimer: ReturnType<typeof setTimeout> | null = null;
 let bar = 0;
 
 const CHORDS = [
@@ -298,16 +325,16 @@ function scheduleBar() {
 
 function startMusic() {
   const a = ac();
-  musicWanted = true;
-  if (!a || musicTimer) return;
+  if (!a || musicTimer || !musicWanted || !prefs.music) return;
+  // straight to the speakers, not through the effects' gain: muting effects keeps the music
   if (!musicGain) {
     musicGain = a.createGain();
-    if (track) musicGain.connect(master!);
+    if (track) musicGain.connect(a.destination);
     else {
       const lp = a.createBiquadFilter();
       lp.type = "lowpass";
       lp.frequency.value = 1800;
-      musicGain.connect(lp).connect(master!);
+      musicGain.connect(lp).connect(a.destination);
     }
   }
   musicGain.gain.cancelScheduledValues(a.currentTime);
@@ -338,13 +365,29 @@ function stopMusic() {
   }
 }
 
-/** Pause music when the tab is hidden; resume when it comes back. */
+/**
+ * Pause all sound when the tab is hidden or the page is left (the browser may keep it in its back/forward
+ * cache, or the app may keep it alive), and pick up again when a game page comes back.
+ */
 if (typeof document !== "undefined") {
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopMusic();
-    else if (prefs.music && unlocked && musicWanted) startMusic();
+  const away = () => {
+    stopMusic();
+    suspendSoon(650);
+  };
+  const back = () => {
+    if (!musicWanted) return;
+    wake();
+    if (prefs.music && unlocked) startMusic();
+  };
+  document.addEventListener("visibilitychange", () => (document.hidden ? away() : back()));
+  // leaving the page: suspend at once (a page frozen in the back/forward cache runs no timers)
+  window.addEventListener("pagehide", () => {
+    stopMusic();
+    if (ctx && ctx.state === "running") void ctx.suspend().catch(() => {});
   });
-  window.addEventListener("pagehide", () => stopMusic());
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted && !document.hidden) back();
+  });
 }
 
 export function haptic(pattern: number | number[]) {

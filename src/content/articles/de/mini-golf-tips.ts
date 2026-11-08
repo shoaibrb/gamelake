@@ -7,48 +7,37 @@ const article: TranslatedArticle = {
   title: "Minigolf Tipps und Tricks: So spielst du besser",
   seoTitle: "Minigolf Tipps und Tricks: So spielst du besser | GameLake",
   description:
-    "Minigolf-Tipps für weniger Schläge: Tempo kontrollieren, über Bande spielen, Schrägen lesen, Windmühlen abpassen, sicher am Wasser und Asse vorbereiten.",
+    "Minigolf-Tipps für weniger Schläge: Tempo kontrollieren, über Bande spielen, Hänge lesen, Windmühlen abpassen, Extras klug nutzen, sicher am Wasser.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Um beim Minigolf besser zu werden, kontrollierst du vor allem das **Tempo**: Ein Ball, der sanft heranrollt, fällt hinein, ein schneller hüpft übers Loch. Nutze die **Banden** für Bandenschläge (der Ball verlässt die Bande im selben Winkel, in dem er sie trifft), lies **Schrägen**, bevor du schlägst, pass **Windmühlen** und bewegliche Hindernisse ab und spiel **sicher**, weg vom Wasser. Zwei Schläge sind immer besser als ein Platscher.",
+    "Um beim Minigolf besser zu werden, kontrollierst du vor allem das **Tempo**: Ein Ball, der sanft heranrollt, fällt hinein, ein schneller erwischt den Lochrand und rollt vorbei. Nutze die **Banden** für Bandenschläge (der Ball verlässt die Bande ungefähr im selben Winkel, in dem er sie trifft), lies **Hänge**, bevor du schlägst, pass **Windmühlen** und rutschende Stämme ab und spiel **sicher**, weg vom Wasser. Zwei Schläge sind immer besser als ein Platscher.",
   sections: [
     {
       heading: "1. Erst das Tempo, dann die Richtung",
       blocks: [
         {
           type: "p",
-          text: "Die meisten Schläge gehen durch falsches Tempo verloren, nicht durch die Richtung. Ein Loch fängt nur einen Ball, der langsam rollt, und je langsamer er rollt, desto mehr vom Loch kann er nutzen: Ein sanfter Schlag, der leicht neben der Linie liegt, kann noch hineinkullern, während ein schneller genau in der Mitte übers Loch springen und weiterrollen kann.",
+          text: "Die meisten Schläge gehen durchs Tempo verloren, nicht durch die Richtung. Das Loch fängt nur einen Ball, der langsam rollt, und je langsamer er ist, desto mehr vom Loch kann er nutzen: Ein sanfter Putt, der etwas danebenliegt, kann noch hineinkullern, während ein schneller, genau mittiger den Rand erwischt und weiterrollt.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: {
-                kind: "golf",
-                hole: "e1",
-                rows: [1, 10],
-                shots: [{ angle: 272, power: 70 }],
-              },
-              alt: "Eine gerade Bahn mit Banden. Eine limettengrüne gepunktete Linie führt vom Abschlag gerade hinauf ins Loch.",
-              caption: "Sanft herangerollt: Der Ball fällt hinein.",
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
+              alt: "Bahn 1 des Seerosensees von oben: eine gerade grüne Bahn mit cremefarbener Bande über blauem Wasser, der Abschlag unten und das Loch mit roter Fahne nahe am oberen Ende. Eine limettengrüne gepunktete Linie läuft vom Abschlag geradeaus ins Loch.",
+              caption: "Sanft herangerollt: Der Ball fällt.",
             },
             {
-              diagram: {
-                kind: "golf",
-                hole: "e1",
-                rows: [1, 10],
-                shots: [{ angle: 271, power: 77.5, tone: "bad" }],
-              },
-              alt: "Dieselbe Bahn. Eine orange gepunktete Linie führt übers Loch hinweg und endet dahinter nahe der hinteren Bande.",
-              caption:
-                "Etwas fester auf derselben Linie: Er hüpft übers Loch.",
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              alt: "Dieselbe Bahn. Eine orange gepunktete Linie läuft geradeaus übers Loch und endet dahinter nahe der oberen Bande, wo ein oranger Ring den Ball markiert.",
+              caption: "Etwas fester auf derselben Linie: Er erwischt den Lochrand und rollt vorbei.",
             },
           ],
         },
         {
           type: "p",
-          text: "Spiel so, dass der Ball bei einem Fehlschlag etwa ein bis zwei Ballbreiten hinter dem Loch liegen bleibt. Dann bleibt selbst nach einem Fehlschlag ein leichter Einlocher. Golfer nennen das **Lag Putt**, und so vermeiden gute Spieler drei Schläge auf einer Bahn.",
+          text: "Ziel so, dass der Ball bei einem Fehlschlag ein paar Balllängen hinter dem Loch liegen bleibt. Dann bleibt selbst nach dem Fehlschlag ein leichter Stupser. Das nennt man **Lag-Putt**, und so vermeiden gute Spieler drei Putts. Auf Leicht zeigt die lange gepunktete Hilfslinie, wohin der Ball rollt; auf Mittel ist sie kurz, und auf Schwer schätzt du selbst, also übe das Gefühl fürs Ziehen früh.",
         },
       ],
     },
@@ -57,100 +46,73 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wenn das Loch hinter einer Ecke liegt, versuch nicht, dich daran vorbeizuquetschen. Nutze die Bande wie einen Spiegel: Der Ball prallt im selben Winkel ab, in dem er ankommt. Such dir auf der Bande einen Punkt, der (im Spiegelsinn) auf halbem Weg zwischen dir und dem Loch liegt, ziel dorthin und lass die Bande die Kurve machen.",
+          text: "Wenn das Loch hinter einer Kurve oder hinter etwas versteckt liegt, versuch nicht, dich durchzuquetschen. Nutze die Bande wie einen Spiegel: Der Ball prallt ungefähr im selben Winkel ab, in dem er ankommt. Such dir die Stelle an der Bande, die den Ball zum Loch schickt, ziel dorthin und lass die Bande die Kurve machen.",
+        },
+        {
+          type: "diagram",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
+          alt: "Bahn 15 des Seerosensees von oben: Eine schmale Bahn vom Abschlag öffnet sich zu einem breiten, runden Grün; Winkelpfeile zeigen Hänge, die in eine Mulde mit dem Loch hinabführen, rechts liegt ein Sandfleck. Eine limettengrüne gepunktete Linie startet nach rechts, streift die rechte Bande kurz bevor die Bahn breiter wird, und biegt zurück ins Loch.",
+          caption:
+            "Bahn 15, Das Tal: Ziel auf die rechte Seite. Der Ball streift die rechte Bande kurz bevor die Bahn breiter wird, und der Hang in die Mulde trägt ihn ins Loch.",
+        },
+        {
+          type: "tip",
+          text: "Jeder Abpraller kostet den Ball etwas Tempo, darum braucht ein Bandenschlag etwas mehr Kraft als ein gerader Putt über dieselbe Strecke. Prallpfosten sind anders: Sie schleudern den Ball mit extra Tempo weg. Putte also nur dann in ihre Nähe, wenn du sie nutzen willst.",
+        },
+      ],
+    },
+    {
+      heading: "3. Lies den Hang, bevor du schlägst",
+      blocks: [
+        {
+          type: "p",
+          text: "Hügel ziehen den Ball die ganze Zeit bergab, solange er auf ihnen rollt, und am Seerosensee bleibt ein Ball nie am Hang liegen: Hält er auf halber Höhe an, rollt er zurück. Bergauf brauchst du mehr Kraft, als du denkst, bergab viel weniger. Ein Hügel kostet bergauf Tempo und gibt es bergab zurück, also schätz die Stärke für den ganzen Weg, nicht nur für den ersten Anstieg.",
         },
         {
           type: "diagram",
           diagram: {
-            kind: "golf",
-            hole: "m5",
-            shots: [{ angle: 227, power: 95 }],
+            kind: "lakegolf",
+            hole: 5,
+            shots: [
+              { angle: 90, power: 82 },
+              { angle: 90, power: 60, tone: "bad" },
+            ],
           },
-          alt: "Eine Steinbahn mit Banden und einem Mauerblock in der Mitte, der das Loch verdeckt. Eine limettengrüne gepunktete Linie führt vom Abschlag zur linken Bande, prallt dort ab und rollt um den Block herum ins Loch.",
+          alt: "Bahn 5 des Seerosensees von oben: eine gerade Bahn mit einer Kuppe in der Mitte, markiert mit Winkelpfeilen, die auf beiden Seiten bergauf zeigen. Eine limettengrüne gepunktete Linie läuft vom Abschlag über die Kuppe ins Loch oben. Eine orange gepunktete Linie auf derselben Linie endet mit einem Ring am Fuß der Kuppe, kurz vor dem ersten Hang.",
           caption:
-            "Der Block verdeckt das Loch, also spiel über die linke Bande: Der Ball prallt im selben Winkel ab und rollt herum ins Loch.",
+            "Bahn 5, Kleiner Hügel. Der grüne Putt hat genug Tempo, um über die Kuppe zu kommen und zu fallen. Der orange ist zu schwach: Er klettert, bleibt stehen und rollt ganz zurück nach unten.",
         },
         {
-          type: "tip",
-          text: "Bei jedem Abprall verliert der Ball etwas Tempo. Ein Schlag über zwei Banden braucht deshalb deutlich mehr Kraft als ein gerader Schlag über dieselbe Strecke.",
+          type: "p",
+          text: "Turbofelder (die orangen Felder mit Pfeilen) schieben den Ball in Pfeilrichtung, und auf Bahn 10 tragen sie ihn hinauf zu einem erhöhten Grün. Die nassen Planken auf Bahn 14, Rutschiger Steg, bremsen den Ball kaum: Putte viel sanfter, als es aussieht. Und Sand stoppt den Ball sehr schnell, such dir also eine Linie drum herum.",
         },
       ],
     },
     {
-      heading: "3. Lies die Schräge, bevor du schlägst",
+      heading: "4. Pass Windmühlen und rutschende Stämme ab",
       blocks: [
         {
           type: "p",
-          text: "Rampen und Hügel drücken den Ball die ganze Zeit bergab, solange er auf ihnen rollt. Bergauf brauchst du mehr Kraft, als du denkst, und der Ball rollt zurück, wenn er zu kurz ist. Bergab brauchst du viel weniger. Läuft eine Schräge quer zu deiner Linie, zielst du auf die höhere Seite und lässt die Schräge den Ball zum Loch hinunterbringen.",
-        },
-        {
-          type: "p",
-          text: "Auf GameLake zeigen die auf eine Schräge gemalten Pfeile, in welche Richtung sie drückt, und sie wandern langsam bergab.",
-        },
-      ],
-    },
-    {
-      heading: "4. Pass Windmühlen und bewegliche Hindernisse ab",
-      blocks: [
-        {
-          type: "p",
-          text: "Windmühlenflügel und bewegliche Baumstämme schicken den Ball zurück, wenn sie im Weg sind, sobald er ankommt. Schlag nicht in dem Moment, in dem du bereit bist: Schau dem Hindernis eine Runde lang zu, zähl den Rhythmus mit und schlag so, dass der Ball die Lücke erreicht, kurz nachdem ein Flügel oder der Stamm vorbei ist. Denk daran, dass der Ball einen Moment braucht, bis er dort ist.",
+          text: "Die Flügel einer Windmühle schwingen vor die Lücke und stoßen den Ball zurück, wenn sie im Weg sind, sobald er ankommt. Putte nicht, sobald du bereit bist: Schau den Flügeln eine Runde zu und putte so, dass der Ball die Lücke erreicht, während die Flügel oben sind. Denk dran, dass der Ball einen Moment braucht, bis er dort ist. Du puttest also, bevor die Lücke aufgeht, nicht wenn sie aufgeht.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: {
-                kind: "golf",
-                hole: "e7",
-                tick: 85,
-                shots: [{ angle: 242.5, power: 87.5, tick: 0 }],
-              },
-              alt: "Eine Bahn mit Banden und einem Baumstamm, der quer durch die Mitte gleitet. Eine limettengrüne gepunktete Linie führt vom Abschlag zur linken Bande, prallt hinter dem Stamm nach oben ab und ins Loch.",
-              caption:
-                "Über die linke Bande gespielt, rollt der Ball am Stamm vorbei und hinein.",
+              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
+              alt: "Bahn 7 des Seerosensees von oben: eine gerade Bahn mit dem roten Körper einer Windmühle quer in der Mitte und einer offenen Lücke in deren Mitte. Eine limettengrüne gepunktete Linie läuft vom Abschlag geradeaus durch die Lücke ins Loch.",
+              caption: "Richtig abgepasst: Die Flügel sind oben, wenn der Ball die Lücke erreicht, und er rollt weiter ins Loch.",
             },
             {
-              diagram: {
-                kind: "golf",
-                hole: "e7",
-                tick: 69,
-                shots: [{ angle: 257, power: 87.5, tick: 0, tone: "bad" }],
-              },
-              alt: "Dieselbe Bahn. Eine orange gepunktete Linie führt vom Abschlag gegen den Stamm und kommt zurück Richtung Abschlag.",
-              caption:
-                "Im selben Moment gerade hinauf: Der Stamm ist im Weg und schickt ihn zurück.",
+              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
+              alt: "Dieselbe Windmühle, jetzt mit einem weißen Flügel quer vor der Lücke. Eine orange gepunktete Linie läuft vom Abschlag hoch bis zum Flügel und wieder die Bahn hinunter und endet in einem orangen Ring etwa ein Drittel der Strecke hinauf.",
+              caption: "Derselbe Putt, gut eine Sekunde später: Ein Flügel ist unten, als er ankommt, und stößt ihn zurück.",
             },
           ],
         },
         {
-          type: "diagrams",
-          items: [
-            {
-              diagram: {
-                kind: "golf",
-                hole: "e8",
-                tick: 72,
-                rows: [2, 10],
-                shots: [{ angle: 242, power: 72.5, tick: 0 }],
-              },
-              alt: "Eine Bahn, die von einer Steinmauer mit einer Windmühlennabe in der Mitte geteilt wird, mit einer Lücke auf jeder Seite. Eine limettengrüne gepunktete Linie schlüpft durch die linke Lücke zwischen den Flügeln.",
-              caption:
-                "Richtig abgepasst, schlüpft der Ball durch die Lücke zwischen den Flügeln.",
-            },
-            {
-              diagram: {
-                kind: "golf",
-                hole: "e8",
-                tick: 67,
-                rows: [2, 10],
-                shots: [{ angle: 244, power: 47.5, tick: 0, tone: "bad" }],
-              },
-              alt: "Dieselbe Windmühle. Eine sanftere orange gepunktete Linie erreicht die Lücke, als gerade ein Flügel herunterschwingt, und wird zurückgeschlagen.",
-              caption:
-                "Langsamer, also später: Ein Flügel kommt zuerst und schlägt ihn zurück.",
-            },
-          ],
+          type: "p",
+          text: "Bahn 13, Zwillingsmühlen, hat zwei Windmühlen, die versetzt drehen: Komm sauber durch die erste und pass dann die zweite von dort ab, wo der Ball liegt. Auf Bahn 16, Rollende Stämme, rutschen zwei Stämme quer über die Bahn: Schau einem zu, wie er hin und zurück fährt, und putte so, dass der Ball die Stelle passiert, kurz nachdem der Stamm weggerutscht ist. Zurückgestoßen zu werden kostet keine Strafe, nur den Schlag.",
         },
       ],
     },
@@ -159,47 +121,61 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Wasser kostet dich den Schlag und einen Strafschlag, und du spielst noch einmal von derselben Stelle. Wenn die Linie zum Loch an einem offenen Rand entlangführt, ist es meistens besser, in die sichere Mitte der Bahn zu spielen und zwei Schläge zu nehmen, als auf einen zu pokern. Heb dir die mutigen Schläge für Bahnen mit Banden ringsum auf.",
-        },
-        {
-          type: "p",
-          text: "Bei schmalen Stegen und Steinbrücken kommt es auf die Richtung an, also nimm dir einen Moment, um den Pfeil gerade auszurichten. Bumper dagegen schleudern den Ball kräftig weg: Schlag nicht in ihre Nähe, außer du willst sie nutzen.",
+          text: "Ein Teich kostet dich den Putt und einen Strafschlag, und du spielst noch einmal von derselben Stelle. Wenn die Linie zum Loch nah an einem Teich vorbeiführt, ist es meist besser, auf die sichere Seite des Grüns zu spielen und zwei zu brauchen, als alles auf einen zu setzen. Auf schmalen Brücken geht es um die Richtung, also nimm dir einen Moment, um den Zug gerade auszurichten, bevor du loslässt.",
         },
       ],
     },
     {
-      heading: "6. Sand: drum herum oder fester schlagen",
+      heading: "6. Setz deine Extras im richtigen Moment ein",
       blocks: [
         {
           type: "p",
-          text: "Sand stoppt einen Ball sehr schnell. Mitten hindurch klappt selten, also such eine Linie drum herum, oft über eine Seitenbande. Landest du doch im Sand, schlag deutlich fester als sonst, um herauszukommen.",
+          text: "Roll durch eine ?-Kiste, um ein Extra zu bekommen. Deine Tasche fasst drei, also nutz sie, statt sie ewig aufzuheben. Tippe ein Extra an, um es für den nächsten Putt einzuschalten.",
         },
-      ],
-    },
-    {
-      heading: "7. Ein Ass vorbereiten",
-      blocks: [
         {
           type: "ul",
           items: [
-            "**Wähl deine Bahnen.** Asse sind auf kurzen Bahnen mit freier Linie oder einer einzigen Bande realistisch. Auf langen Bahnen mit Wasser spielst du auf Par.",
-            "**Finde zuerst die Linie,** dann schätz die Kraft. Stell dir vor, wie der Ball knapp hinter dem Loch liegen bleibt.",
-            "**Nutze die hintere Bande.** Auf Bahnen mit einer Bande direkt hinter dem Loch kann ein Ball, der etwas zu schnell ist, davon zurückprallen und trotzdem fallen.",
-            "**Wiederhol, was geklappt hat.** Auf einem Platz, den du wieder spielst (wie Leicht, Mittel und Schwer auf GameLake), merk dir den Schlag, der beim letzten Mal drin war.",
+            "**Geisterball:** rollt einen Putt lang durch Prallpfosten, Mühlen und Stämme. Heb ihn dir für die Zwillingsmühlen, die Rollenden Stämme oder die Windmühle auf der letzten Bahn auf, dort nimmt er dir das Abpassen komplett ab.",
+            "**Magnetloch:** Das Loch zieht den Ball von weiter weg an. Am besten bei langen Putts, die du sonst nur in die Nähe legen würdest.",
+            "**Klebeball:** Hänge bewegen ihn nicht, und er bleibt früher liegen. Nutz ihn im Tal oder auf dem Langen Weg, wo ein zu weiter Ball wieder hinunterrollt.",
+            "**Mulligan:** Spiel deinen letzten Putt noch einmal. Heb ihn für den Putt auf, der im Wasser gelandet oder viel zu weit gerollt ist.",
           ],
         },
       ],
     },
     {
-      heading: "8. Üben mit Zeig's mir",
+      heading: "7. Schau, bevor du puttest",
       blocks: [
         {
           type: "p",
-          text: "Drück in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake auf **Zeig's mir**, und Hops, die Schildkröte, probiert Hunderte Schläge mit der echten Spielphysik aus, behält die, die auch dann noch klappen, wenn deine Hand ein wenig zittert, und zeichnet die beste Linie und Stärke auf den Platz. Er sagt auch, warum: „Spiel über die linke Bande, damit der Ball zurück zum Loch rollt. Diese Linie rollt am Baumstamm vorbei.“ Tippe auf **Schlagen**, um den Schlag zu spielen (auf Bahnen mit Baumstämmen oder Windmühlen wartet Hops auf den Moment, den er geplant hat), schau zu, was passiert, und versuch den nächsten selbst. Eine Runde mit Zeig's mir zählt als Training und taucht deshalb weder bei deinem Rekord noch in der Bestenliste auf.",
+          text: "Jede Bahn beginnt mit einem Blick über die ganze Bahn: Nutz diese Sekunden, um Teiche, Hänge und die beste Linie zu entdecken. Zieh dann irgendwo abseits deines Balls, um die Kamera zu drehen, und zoome mit zwei Fingern oder dem Mausrad an eine enge Lücke heran. Mit 🔭 schaust du voraus, mit ⟲ kommst du zurück zu deinem Ball. Eine Kurve von der Seite zu sehen, zeigt dir oft einen Bandenschlag, den du hinter dem Ball nicht siehst.",
+        },
+      ],
+    },
+    {
+      heading: "8. Ein Ass vorbereiten",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "**Such dir die Bahnen aus.** Asse sind auf kurzen, geraden Bahnen wie Erster Putt, Plankenbrücke und Kleiner Hügel realistisch. Auf Bahnen mit Teichen oder Windmühlen spielst du auf Par.",
+            "**Erst die Linie finden,** dann die Stärke. Stell dir vor, wie der Ball kurz hinter dem Loch liegen bleibt.",
+            "**Nutz die Banden.** Ein einziger Bandenschlag kann aus einer Zwei eine Eins machen, wie im Tal.",
+            "**Wiederhol, was geklappt hat.** Der Seerosensee ist bei jedem Spiel gleich, also merk dir den Putt, der letztes Mal drin war.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "9. Üben mit Zeig's mir",
+      blocks: [
+        {
+          type: "p",
+          text: "Drück in [Minigolf](/de/spiele/minigolf-spielen/) auf GameLake auf **Zeig's mir**, und Hops, die Schildkröte, plant einen Putt mit der echten Spielphysik, zeichnet die Linie auf den Platz und sagt dir, warum sie klappt: zum Beispiel, dass der Hügel bergauf Tempo kostet und es bergab zurückgibt, oder wann du putten musst, damit der Ball die Mühle bei offener Lücke erreicht. Tippe auf **Hops' Schlag nehmen**, um ihn zu spielen, schau zu, was passiert, und versuch den nächsten selbst. Eine Runde, in der Zeig's mir geholfen hat, zählt als Training und deshalb nicht für deinen Rekord.",
         },
         {
           type: "p",
-          text: "Fang auf Leicht an, wo eine gepunktete Linie zeigt, wohin jeder Schlag anfangs rollt, steig dann auf Mittel und Schwer um und probier den Platz im Modus Täglich, um dein Ergebnis mit allen anderen zu vergleichen. Neu im Spiel? Fang mit den [Minigolf-Regeln](/de/ratgeber/minigolf-regeln/) an.",
+          text: "Fang auf Leicht an, wo eine lange gepunktete Hilfslinie zeigt, wohin jeder Putt rollt, steig dann auf Mittel und Schwer um und probier den Modus Täglich, um dein Ergebnis mit allen anderen zu vergleichen. Neu im Spiel? Fang mit den [Minigolf-Regeln](/de/ratgeber/minigolf-regeln/) an.",
         },
       ],
     },
@@ -207,23 +183,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Was ist das Geheimnis beim Minigolf?",
-      "Die Tempokontrolle. Ein langsam rollender Ball fällt auch dann hinein, wenn er leicht neben der Linie liegt, ein schneller springt übers Loch. Spiel so, dass er knapp hinter dem Loch liegen bleiben würde, und nutze die Banden für Bandenschläge.",
+      "Tempokontrolle. Ein langsam rollender Ball fällt auch dann, wenn er etwas danebenliegt, während ein schneller den Lochrand erwischt und vorbeirollt. Ziel darauf, knapp hinter dem Loch liegen zu bleiben, und nutze die Banden für Bandenschläge.",
     ],
     [
       "Wie spielt man beim Minigolf über die Bande?",
-      "Behandle die Bande wie einen Spiegel: Der Ball prallt im selben Winkel ab, in dem er sie trifft. Ziel auf den Punkt der Bande, der den Ball Richtung Loch schickt, und gib für jeden Abprall etwas mehr Kraft.",
+      "Stell dir die Bande als Spiegel vor: Der Ball prallt ungefähr im selben Winkel ab, in dem er ankommt. Ziel auf die Stelle der Bande, die den Ball zum Loch schickt, und gib für jeden Abpraller etwas mehr Kraft.",
     ],
     [
       "Wie schafft man beim Minigolf ein Ass?",
-      "Such dir kurze Bahnen mit freier Linie oder einer einfachen Bande, finde zuerst die Linie und schlag dann gerade so fest, dass der Ball knapp hinter dem Loch liegen bleiben würde. Eine Bande direkt hinter dem Loch kann einen etwas zu schnellen Ball auffangen.",
+      "Such dir kurze Bahnen mit freier Linie oder einem einfachen Bandenschlag aus, finde zuerst die Linie und putte dann gerade so fest, dass der Ball kurz hinter dem Loch liegen bleiben würde.",
     ],
     [
       "Wie kommt man an der Windmühle vorbei?",
-      "Schau den Flügeln eine Runde lang zu und schlag dann so, dass der Ball die Lücke erreicht, kurz nachdem ein Flügel vorbei ist. Auf GameLake schickt ein Flügel den Ball nur zurück, ohne Strafe.",
+      "Schau den Flügeln eine Runde zu und putte so, dass der Ball die Lücke erreicht, während die Flügel oben sind. Der Ball braucht einen Moment bis dorthin, also putte kurz bevor die Lücke aufgeht. Auf GameLake stößt ein Flügel den Ball nur zurück, ohne Strafe, und ein Geisterball rollt einfach hindurch.",
     ],
     [
       "Sollte man beim Minigolf fest schlagen?",
-      "Meistens nicht. Feste Schläge helfen bergauf, im Sand oder bei langen Bandenschlägen, aber ein zu schneller Ball springt übers Loch und kann ins Wasser rollen.",
+      "Meistens nicht. Feste Putts helfen bergauf, aus dem Sand oder bei langen Bandenschlägen, aber ein zu schneller Ball rollt am Loch vorbei und kann ins Wasser gehen.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],

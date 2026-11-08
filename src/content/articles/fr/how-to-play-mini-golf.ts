@@ -7,43 +7,39 @@ const article: TranslatedArticle = {
   title: "Règles du mini-golf : comment jouer, le par et le score",
   seoTitle: "Règles du mini-golf : par et score | GameLake",
   description:
-    "Les règles du mini-golf simplement : comment jouer, ce que veut dire le par, comment compter les points, pénalités, birdie, bogey et trou en un.",
+    "Les règles du mini-golf simplement : comment jouer, ce qu'est le par, comment compter les points, l'eau, la limite de coups, birdie, bogey et trou en un.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Au mini-golf, il faut amener la balle du départ jusqu'au trou en un minimum de coups. Chaque trou a un **par**, le nombre de coups dont un bon joueur a besoin (souvent 2 ou 3). Comptez chaque coup, ajoutez **un coup de pénalité** si la balle tombe dans l'eau ou sort du parcours, et après tous les trous, **le total le plus bas gagne**.",
+    "Au mini-golf, il faut amener la balle du départ jusqu'au trou en un minimum de coups. Chaque trou a un **par**, le nombre de coups dont un bon joueur a besoin (souvent 2 ou 3). Comptez chaque coup, ajoutez **un coup de pénalité** si la balle tombe dans l'eau, et après tous les trous, **le total le plus bas gagne**.",
   sections: [
     {
       heading: "Les règles de base",
       blocks: [
         {
           type: "p",
-          text: "Le mini-golf (on dit aussi golf miniature) est un golf où l'on ne fait que putter. Chaque trou est une petite piste bordée de murets, avec un départ à un bout, le trou à l'autre et des obstacles entre les deux : rampes, butées, tunnels, eau et le fameux moulin.",
+          text: "Le mini-golf (ou golf miniature), c'est le golf réduit au putting. Chaque trou est une courte piste entourée d'une bordure, avec un départ à un bout, le trou à l'autre et des obstacles entre les deux : collines, butoirs, ponts, sable, eau et le fameux moulin.",
         },
         {
           type: "ol",
           items: [
-            "Posez votre balle sur le départ (le tapis de départ) et jouez-la vers le trou.",
-            "Jouez la balle là où elle s'arrête. Chaque coup compte pour un **coup**, même une toute petite pichenette.",
-            "Continuez jusqu'à ce que la balle tombe dans le trou. Le trou est alors terminé.",
+            "Posez la balle sur le départ (le tapis de départ) et jouez-la vers le trou.",
+            "Rejouez la balle là où elle s'arrête. Chaque putt compte pour un **coup**, même une toute petite touche.",
+            "Continuez jusqu'à ce que la balle tombe dans le trou. Le trou est terminé.",
             "Notez vos coups pour ce trou, puis tout le monde passe au suivant.",
             "Après le dernier trou (souvent le 9e ou le 18e), additionnez les coups. **Le total le plus bas gagne**.",
           ],
         },
         {
           type: "p",
-          text: "Les vrais parcours ajoutent quelques règles maison, qui changent d'un endroit à l'autre. Les plus courantes : attendez que la balle soit arrêtée avant de rejouer, le joueur le plus loin du trou joue en premier, une balle collée à un muret peut être écartée d'une longueur de tête de club, et il y a un **nombre maximum de coups par trou** (souvent 6) pour qu'un trou difficile ne bloque pas tout le monde.",
+          text: "Les vrais parcours ajoutent quelques règles maison, qui changent d'un endroit à l'autre. Les plus courantes : attendez que la balle s'arrête avant de rejouer, le joueur le plus loin du trou joue en premier, une balle collée à la bordure peut être décalée d'une longueur de tête de club, et il y a un **nombre maximum de coups par trou** (souvent 6) pour qu'un trou difficile ne bloque pas tout le monde.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "golf",
-            hole: "e3",
-            shots: [{ angle: 270, power: 72.5 }],
-          },
-          alt: "Un trou de mini-golf vu du dessus : un terrain vert entouré d'un muret de pierre, un étroit ponton en bois qui traverse de l'eau au milieu, le départ en bas et le trou avec un drapeau vert citron en haut. Une ligne en pointillés va tout droit de la balle sur le départ, par le ponton, jusqu'au trou.",
+          diagram: { kind: "lakegolf", hole: 3, shots: [{ angle: 90, power: 87 }] },
+          alt: "Le trou 3 du parcours Lac aux Nénuphars vu du dessus : deux greens ronds bordés de crème, reliés par un étroit pont de planches au-dessus de l'eau bleue, avec une caisse ? orange sur le pont. Le départ est en bas et le trou au drapeau rouge en haut. Une ligne pointillée vert citron part tout droit de la balle sur le départ, traverse le pont et entre dans le trou.",
           caption:
-            "Le trou 3 du parcours Facile de GameLake : départ en bas, trou en haut, eau libre à côté du ponton. Un coup droit et moyennement ferme donne un trou en un.",
+            "Trou 3, Pont de planches : départ en bas, trou en haut. Un putt droit avec la bonne force traverse le pont (et la caisse ?) pour un trou en un.",
         },
       ],
     },
@@ -52,11 +48,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le **par** est le nombre de coups dont un bon joueur devrait avoir besoin sur un trou. Au mini-golf, c'est souvent 2 ou 3, parfois un par 4 pour un trou long ou piégeux. En additionnant le par de chaque trou, on obtient le par du parcours entier.",
+          text: "Le **par** est le nombre de coups qu'un bon joueur devrait jouer sur un trou. Au mini-golf, c'est souvent 2 ou 3, avec de temps en temps un par 4 pour un trou long ou difficile. En additionnant les pars de tous les trous, on obtient le par du parcours.",
         },
         {
           type: "p",
-          text: "Le score se donne souvent par rapport au par : « dans le par » (E) veut dire que vous l'avez égalé, « +3 » trois coups au-dessus, « −2 » deux en dessous. Le golf a aussi un nom pour chaque résultat sur un trou :",
+          text: "On donne souvent son score par rapport au par : « E » (even, égalité) veut dire que vous l'avez égalé, « +3 » trois coups de plus, « −2 » deux de moins. Le golf a aussi un nom pour chaque résultat sur un trou :",
         },
         {
           type: "table",
@@ -74,7 +70,7 @@ const article: TranslatedArticle = {
         },
         {
           type: "p",
-          text: "Sur GameLake, chaque par a été fixé par un solveur qui joue le trou avec la vraie physique du jeu : le par est le plus petit nombre de coups avec des coups qui marchent encore quand la visée ou la force sont un peu à côté, pas un coup miraculeux à une chance sur mille.",
+          text: "Sur GameLake, chaque par a été fixé par un programme qui joue le trou avec la vraie physique du jeu : le par est le plus petit nombre de coups avec des putts qui marchent encore quand la visée ou la force sont un peu à côté, pas un coup de chance sur mille. Les 9 premiers trous du Lac aux Nénuphars font par 19, les 18 trous par 42.",
         },
       ],
     },
@@ -83,49 +79,52 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Prenez une carte de score avec une ligne par joueur et une colonne par trou. Après chaque trou, notez le nombre de coups joués, pénalités comprises. À la fin, additionnez chaque ligne. Écrire le par de chaque trou en haut aide chacun à voir où il en est au fil de la partie.",
+          text: "Prenez une carte avec une ligne par joueur et une colonne par trou. Après chaque trou, notez le nombre de coups, pénalités comprises. À la fin, additionnez chaque ligne. Écrire le par de chaque trou en haut aide tout le monde à voir où il en est.",
         },
         {
           type: "table",
           head: ["Trou", "1", "2", "3", "4", "5", "6", "7", "8", "9", "Total"],
           rows: [
-            ["Par", "2", "2", "2", "2", "2", "2", "2", "3", "3", "20"],
-            ["Ana", "2", "3", "1", "2", "2", "4", "2", "3", "3", "22"],
-            ["Ben", "3", "2", "2", "2", "3", "2", "2", "4", "3", "23"],
+            ["Par", "2", "2", "2", "3", "2", "2", "2", "2", "2", "19"],
+            ["Ana", "2", "3", "1", "3", "2", "2", "2", "2", "3", "20"],
+            ["Ben", "3", "2", "2", "4", "1", "3", "2", "2", "2", "21"],
           ],
           caption:
-            "Une carte remplie. Ana gagne avec 22, deux au-dessus du par, malgré un 4 au trou 6.",
+            "Une carte remplie pour les 9 premiers trous du Lac aux Nénuphars. Ana gagne avec 20, un au-dessus du par, malgré le trou en un de Ben au trou 5.",
         },
         {
           type: "p",
-          text: "Dans le jeu, la carte se remplit toute seule sous le parcours. Chaque case devient turquoise pour un score sous le par et dorée pour un trou en un, et le total par rapport au par s'affiche au-dessus du parcours pendant la partie.",
+          text: "Dans le jeu, pas besoin de crayon : la barre au-dessus du parcours affiche le trou, son par, vos coups sur ce trou et votre total par rapport au par. À la fin de la partie, vous gagnez jusqu'à trois étoiles : trois si vous finissez au par ou en dessous.",
         },
       ],
     },
     {
-      heading: "Pénalités : eau, hors-limites et nombre maximum de coups",
+      heading: "Pénalités : l'eau et la limite de coups",
       blocks: [
         {
           type: "p",
-          text: "Si votre balle tombe dans l'eau ou sort du parcours, vous **ajoutez un coup de pénalité** et rejouez depuis l'endroit où vous avez tapé (certains parcours permettent plutôt de la reposer près de l'endroit où elle est sortie). Un plouf coûte donc deux coups en tout : le coup joué et la pénalité.",
+          text: "Si la balle tombe dans l'eau, vous **ajoutez un coup de pénalité** et rejouez depuis l'endroit où vous avez tiré (certains parcours vous laissent la reposer près de l'endroit où elle est tombée). Un plouf coûte donc deux coups en tout : le putt et la pénalité.",
         },
         {
           type: "diagram",
           diagram: {
-            kind: "golf",
-            hole: "e3",
-            shots: [{ angle: 247, power: 70, tone: "bad" }],
+            kind: "lakegolf",
+            hole: 9,
+            shots: [
+              { angle: 87, power: 88 },
+              { angle: 84, power: 80, tone: "bad" },
+            ],
           },
-          alt: "Le même trou. Une ligne orange en pointillés part du départ, visée trop à gauche, passe le muret et tombe du bord du ponton dans l'eau, où un cercle orange marque le plouf.",
+          alt: "Le trou 9 du Lac aux Nénuphars vu du dessus : un large green avec trois mares rondes et une caisse ? à gauche. Deux lignes pointillées partent du départ. La vert citron passe entre les mares jusqu'au trou en haut. L'orange part un peu plus à droite et finit dans la mare du milieu, marquée d'un anneau orange.",
           caption:
-            "Visée un peu trop à gauche, la balle tombe du bord du ponton. Cela fait le coup plus un coup de pénalité, et on rejoue depuis le départ.",
+            "Trou 9, Mare aux nénuphars. Le putt vert passe entre les mares et tombe. Visé un poil plus à droite, l'orange finit dans l'eau : c'est le putt plus un coup de pénalité, à rejouer depuis le départ.",
         },
         {
           type: "ul",
           items: [
-            "**Eau ou hors du parcours :** +1 coup, rejouez depuis l'endroit d'où vous avez tapé.",
-            "**Nombre maximum de coups :** la plupart des parcours vous arrêtent à un maximum par trou, souvent 6. Sur GameLake, la limite est de 10 : ensuite, la balle est ramassée et vous comptez 10 pour le trou.",
-            "**Obstacles mobiles :** si une aile de moulin ou un tronc qui bouge renvoie votre balle, pas de pénalité. Vous la jouez simplement là où elle s'arrête.",
+            "**Eau :** +1 coup, rejouez depuis l'endroit où vous avez tiré.",
+            "**Limite de coups :** la plupart des parcours fixent un maximum par trou, souvent 6. Sur GameLake, Hops ramasse la balle après 8 coups en Facile, Moyen et au Quotidien, et après 6 en Difficile, et c'est ce nombre qui compte pour le trou.",
+            "**Obstacles mobiles :** si une pale de moulin ou un tronc qui glisse renvoie votre balle, pas de pénalité. Vous la rejouez là où elle s'arrête.",
           ],
         },
       ],
@@ -135,11 +134,11 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Un trou en un (ou ace), c'est mettre la balle dans le trou dès le tout premier coup. Au mini-golf, c'est bien plus fréquent qu'au vrai golf, car les trous sont courts et les murets peuvent guider la balle. La vitesse compte autant que la visée : une balle qui arrive trop vite saute par-dessus le trou.",
+          text: "Un trou en un (ou ace), c'est mettre la balle dans le trou dès le premier putt. Au mini-golf, c'est bien plus fréquent qu'au vrai golf, parce que les trous sont courts et que les bordures peuvent guider la balle. La vitesse compte autant que la visée : une balle qui arrive trop vite peut toucher le bord du trou et filer plus loin.",
         },
         {
           type: "p",
-          text: "Certains parcours offrent un lot pour un trou en un au dernier trou. Sur GameLake, un trou en un rapporte le plus de points de tous les scores, Hops lance un feu d'artifice et il apparaît en case dorée sur votre carte.",
+          text: "Certains parcours offrent un prix pour un trou en un au dernier trou. Sur GameLake, c'est le résultat qui rapporte le plus de points, et Hops fête ça avec vous.",
         },
       ],
     },
@@ -148,18 +147,29 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake place les trous sur des nénuphars, des pontons en bois et des chemins de pierre au-dessus d'un lac. Les règles sont les mêmes : le moins de coups gagne, l'eau coûte un coup et chaque trou a un par.",
+          text: "Le [Mini-golf](/fr/jeux/mini-golf/) de GameLake est un parcours en 3D appelé **Lac aux Nénuphars** : 18 trous à la suite au-dessus d'un lac, sur des greens, des ponts de bois et des pontons. Quand vous rentrez la balle, le trou suivant est juste là et la caméra glisse jusqu'à lui. Chaque nouveau trou commence par une vue d'ensemble, puis la caméra descend jusqu'à votre balle. Les règles sont les mêmes : le moins de coups gagne, l'eau coûte un coup et chaque trou a un par.",
         },
         {
           type: "ul",
           items: [
-            "**Jouer un coup :** tirez vers l'arrière depuis n'importe où sur le parcours, comme un lance-pierre, puis lâchez. La flèche montre la direction et la force.",
-            "**Facile, Moyen et Difficile** sont des parcours de neuf trous. Facile est entouré de murets et montre une ligne en pointillés pour le début de chaque coup ; Moyen et Difficile ajoutent de l'eau, des troncs, des moulins et des pentes.",
-            "**Quotidien :** un nouveau parcours de neuf trous chaque jour, le même pour tous, avec trois trous faciles, trois moyens et trois difficiles.",
-            "**2–4 joueurs :** passez-vous un téléphone. Chaque joueur finit le trou à son tour, et la carte commune garde les coups de tout le monde.",
-            "**Course :** jouez les mêmes neuf trous que quelqu'un en ligne, en même temps. Le moins de coups gagne ; finir plus de trous l'emporte sur en finir moins.",
-            "**Apprends-moi :** Hops trace une bonne ligne et la bonne force pour votre prochain coup, et explique pourquoi ça marche.",
+            "**Jouer :** tirez en arrière depuis votre balle, comme un lance-pierre. Plus vous tirez, plus le putt est fort ; lâchez pour jouer. Sur ordinateur, les flèches visent et règlent la force, et Espace tire.",
+            "**Caméra :** glissez n'importe où ailleurs pour tourner la caméra, et pincez (ou utilisez la molette) pour zoomer. 🔭 regarde plus loin, vers le trou suivant, et ⟲ ramène la caméra sur votre balle.",
+            "**Facile**, ce sont les 9 premiers trous (1 à 9) avec un long guide en pointillés qui montre où la balle va rouler. **Moyen**, les 18 trous avec un guide court. **Difficile**, les 18 trous sans guide, et la balle est ramassée après 6 coups au lieu de 8.",
+            "**Quotidien :** six trous à la suite du parcours, les mêmes pour tout le monde chaque jour, pour comparer les scores.",
+            "**Classique :** le jeu d'origine en 2D est toujours là. Pour l'instant, c'est là qu'on joue de 2 à 4 sur un même appareil ou qu'on fait une course en ligne.",
+            "**Apprends-moi :** Hops prépare un putt avec la vraie physique, trace la ligne sur le parcours et l'explique. Les parties où Apprends-moi a aidé comptent comme entraînement.",
           ],
+        },
+        {
+          type: "p",
+          text: "Les trous amènent une idée à la fois : d'abord des ponts et des virages, puis des butoirs, des collines, du sable, un moulin, un tronc creux, des mares, des accélérateurs qui font monter la balle, deux moulins décalés, des planches mouillées qui glissent et des troncs qui coulissent. Certains trous ont une **caisse ?** : passez dedans pour gagner un objet (votre sac en contient trois). La **Balle fantôme** traverse butoirs, moulins et troncs pendant un putt, le **Trou aimant** attire la balle de plus loin, la **Balle collante** ignore les pentes et s'arrête plus vite, et le **Mulligan** vous laisse rejouer votre dernier putt. Touchez un objet pour l'activer pour le putt suivant.",
+        },
+        {
+          type: "diagram",
+          diagram: { kind: "lakegolf", hole: 8, shots: [{ angle: 104, power: 100 }] },
+          alt: "Le trou 8 du Lac aux Nénuphars vu du dessus : un green en U avec de l'eau au milieu, le départ en bas de la branche gauche et le trou en bas de la branche droite. Une courte piste à gauche se termine par l'entrée sombre d'un tronc creux. Une ligne pointillée vert citron va du départ au tronc, un arc pointillé montre le passage à l'intérieur, et la balle ressort par la sortie en tirets sur la branche droite, puis roule jusqu'à un anneau vert juste au-dessus du trou.",
+          caption:
+            "Trou 8, Tunnel du tronc. Au lieu de faire tout le tour du U, un putt à pleine puissance dans le tronc creux de gauche fait ressortir la balle de l'autre côté, à une petite touche du trou.",
         },
         {
           type: "p",
@@ -171,27 +181,27 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Quelles sont les règles de base du mini-golf ?",
-      "Amenez la balle du départ jusqu'au trou en un minimum de coups, en la jouant toujours là où elle s'arrête. Chaque coup compte, l'eau ou une sortie du parcours ajoutent un coup de pénalité, et après tous les trous le total le plus bas gagne.",
+      "Amenez la balle du départ jusqu'au trou en un minimum de coups, en la rejouant toujours là où elle s'arrête. Chaque putt compte, l'eau ajoute un coup de pénalité, et après tous les trous, le total le plus bas gagne.",
     ],
     [
       "Qu'est-ce que le par au mini-golf ?",
-      "Le par est le nombre de coups dont un bon joueur devrait avoir besoin sur un trou, souvent 2 ou 3 au mini-golf. Un coup sous le par, c'est un birdie ; un coup au-dessus, un bogey.",
+      "Le par est le nombre de coups dont un bon joueur devrait avoir besoin sur un trou, souvent 2 ou 3 au mini-golf. Un coup sous le par, c'est un birdie ; un au-dessus, un bogey. Sur le Lac aux Nénuphars de GameLake, les 9 premiers trous font par 19 et les 18 trous par 42.",
     ],
     [
       "Y a-t-il un nombre maximum de coups au mini-golf ?",
-      "La plupart des parcours en fixent un, souvent 6 coups par trou, pour que les trous lents ne bloquent pas le groupe. Sur GameLake, la limite est de 10 ; ensuite, la balle est ramassée.",
+      "La plupart des parcours en fixent un, souvent 6 coups par trou, pour que les trous lents ne retardent pas le groupe. Sur GameLake, la balle est ramassée après 8 coups en Facile, Moyen et au Quotidien, et après 6 en Difficile.",
     ],
     [
       "Que se passe-t-il si la balle tombe dans l'eau au mini-golf ?",
-      "Vous ajoutez un coup de pénalité et rejouez depuis l'endroit d'où vous avez tapé : le plouf coûte donc deux coups en tout.",
+      "Vous ajoutez un coup de pénalité et rejouez depuis l'endroit où vous avez tiré : le plouf coûte donc deux coups en tout.",
     ],
     [
       "Qu'est-ce qu'un bon score au mini-golf ?",
-      "Finir dans le par du parcours, ou tout près, c'est une très bonne partie. Pour la plupart des joueurs occasionnels, quelques coups au-dessus du par, c'est normal, et un seul trou en un suffit à rendre une partie réussie.",
+      "Finir au par du parcours ou tout près, c'est une très bonne partie. Pour la plupart des joueurs occasionnels, quelques coups au-dessus du par, c'est normal, et un seul trou en un suffit à rendre une partie réussie. Sur GameLake, finir au par ou en dessous rapporte trois étoiles.",
     ],
     [
       "Combien de trous a un parcours de mini-golf ?",
-      "La plupart des parcours ont 18 trous, les plus petits 9. Chaque parcours GameLake, Quotidien compris, a 9 trous.",
+      "La plupart des parcours ont 18 trous, les plus petits 9. Le Lac aux Nénuphars de GameLake en a 18 : Facile joue les 9 premiers, Moyen et Difficile les 18, et le Quotidien, c'est six trous à la suite.",
     ],
   ],
   related: [

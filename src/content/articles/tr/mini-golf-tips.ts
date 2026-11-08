@@ -7,72 +7,57 @@ const article: TranslatedArticle = {
   title: "Mini Golf Taktikleri: Daha İyi Oyna ve Kazan",
   seoTitle: "Mini Golf Taktikleri: Daha İyi Oyna ve Kazan | GameLake",
   description:
-    "Skorunu düşüren mini golf taktikleri: hızını kontrol et, duvardan sektir, eğimi oku, değirmen ve kütüklerde zamanlamayı tuttur, su yanında güvenli oyna.",
+    "Skorunu düşüren mini golf taktikleri: hızını kontrol et, kenarlıktan sektir, eğimi oku, değirmen ve kütüklerde zamanlamayı tuttur, eşyaları iyi kullan.",
   published: "2026-11-01",
-  updated: "2026-11-01",
+  updated: "2026-11-09",
   answer:
-    "Mini golfte daha iyi olmak için her şeyden önce **hızını** kontrol et: yavaşça gelen top deliğe düşer, hızlı top üstünden atlar. Duvarları sektirme vuruşları için **kullan** (top duvardan çarptığı açıyla çıkar), vurmadan önce **eğimi oku**, yel değirmenleri ve hareketli engellerde **zamanlamayı** tuttur ve sudan uzakta **güvenli** oyna. İki vuruş, suya düşmekten her zaman iyidir.",
+    "Mini golfte daha iyi olmak için her şeyden önce **hızını** kontrol et: yavaşça gelen top deliğe düşer, hızlı top deliğin ağzına çarpıp geçer. **Kenarlıkları** sektirme vuruşları için kullan (top kenarlıktan aşağı yukarı çarptığı açıyla çıkar), vurmadan önce **eğimi oku**, yel değirmenlerinde ve kayan kütüklerde **zamanlamayı** tuttur ve sudan uzakta **güvenli** oyna. İki vuruş, suya düşmekten her zaman iyidir.",
   sections: [
     {
       heading: "1. Önce hız, sonra nişan",
       blocks: [
         {
           type: "p",
-          text: "Vuruşların çoğu yön yüzünden değil, hız yüzünden kaybedilir. Delik yalnızca yavaş yuvarlanan bir topu yakalar ve top ne kadar yavaşsa deliğin o kadar çoğunu kullanabilir: çizgiden biraz kaymış yumuşak bir vuruş yine de kıvrılıp girebilir, tam ortadan giden hızlı bir top ise deliğin üstünden atlayıp gider.",
+          text: "Vuruşların çoğu yönden değil hızdan kaybedilir. Delik sadece yavaş gelen topu yakalar ve top ne kadar yavaşsa deliğin o kadar çoğunu kullanabilir: biraz şaşmış yumuşak bir vuruş yine de deliğe kıvrılabilir, tam ortadan giden hızlı bir vuruş ise deliğin ağzına çarpıp yoluna devam edebilir.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: {
-                kind: "golf",
-                hole: "e1",
-                rows: [1, 10],
-                shots: [{ angle: 272, power: 70 }],
-              },
-              alt: "Düz, duvarlı bir delik. Açık yeşil noktalı bir çizgi başlangıçtan dümdüz yukarı, deliğe gidiyor.",
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 82 }] },
+              alt: "Nilüfer Gölü'nün 1. deliği yukarıdan: mavi suyun üstünde krem kenarlıklı düz bir yeşil yol, başlangıç altta, kırmızı bayraklı delik üste yakın. Limon yeşili noktalı bir çizgi başlangıçtan dümdüz deliğe çıkıyor.",
               caption: "Yavaşça gelen top deliğe düşer.",
             },
             {
-              diagram: {
-                kind: "golf",
-                hole: "e1",
-                rows: [1, 10],
-                shots: [{ angle: 271, power: 77.5, tone: "bad" }],
-              },
-              alt: "Aynı delik. Turuncu noktalı bir çizgi deliğin üstünden geçip arka duvarın yanında duruyor.",
-              caption:
-                "Aynı çizgide biraz daha sert: top deliğin üstünden atlar.",
+              diagram: { kind: "lakegolf", hole: 1, shots: [{ angle: 90, power: 92, tone: "bad" }] },
+              alt: "Aynı delik. Turuncu noktalı bir çizgi deliğin üstünden dümdüz geçiyor ve onun ötesinde, üst kenarlığa yakın, turuncu bir halkanın işaretlediği yerde duruyor.",
+              caption: "Aynı çizgide biraz daha sert: deliğin ağzına çarpar ve geçip gider.",
             },
           ],
         },
         {
           type: "p",
-          text: "Iskalarsa topun deliği bir iki top boyu geçip durmasını hedefle. Böylece ıska bile kolay bir dokunuşla bitecek bir vuruş bırakır. Golfte buna **lag** vuruşu denir ve iyi oyuncular üç vuruşluk deliklerden böyle kaçınır.",
+          text: "Iskalarsa topun deliği birkaç top boyu geçip durmasını hedefle. Böylece ıska bile kolay bir dokunuş bırakır. Buna **yaklaştırma** denir ve iyi oyuncular üç vuruştan böyle kaçınır. Kolay'da uzun noktalı kılavuz topun nereye yuvarlanacağını gösterir; Orta'da kısadır, Zor'da ise kararı sen verirsin, o yüzden çekiş hissine erkenden alış.",
         },
       ],
     },
     {
-      heading: "2. Duvardan sektir",
+      heading: "2. Kenarlıktan sektir",
       blocks: [
         {
           type: "p",
-          text: "Delik bir köşenin arkasındaysa yanından sıkışarak geçmeye çalışma. Duvarı ayna gibi kullan: top duvara hangi açıyla girerse o açıyla çıkar. Duvarda, seninle delik arasında (aynadaki gibi) yarı yolda bir nokta seç, oraya nişan al ve dönüşü duvara bırak.",
+          text: "Delik bir virajın arkasında ya da bir şeyin gerisindeyse aradan sıkıştırmaya çalışma. Kenarlığı ayna gibi kullan: top aşağı yukarı girdiği açıyla çıkar. Topu deliğe gönderen noktayı kenarlıkta seç, oraya nişan al ve dönüşü kenarlığa bırak.",
         },
         {
           type: "diagram",
-          diagram: {
-            kind: "golf",
-            hole: "m5",
-            shots: [{ angle: 227, power: 95 }],
-          },
-          alt: "Ortasında deliği saklayan bir duvar bloğu olan, duvarlı taş bir delik. Açık yeşil noktalı bir çizgi başlangıçtan sol duvara gidiyor, ondan sekiyor ve bloğun etrafından dönüp deliğe giriyor.",
+          diagram: { kind: "lakegolf", hole: 15, shots: [{ angle: 74, power: 64 }] },
+          alt: "Nilüfer Gölü'nün 15. deliği yukarıdan: başlangıçtan çıkan dar bir yol geniş, yuvarlak bir yeşil alana açılıyor; oklar deliğin bulunduğu çukura inen eğimleri gösteriyor, sağda bir kum alanı var. Limon yeşili noktalı çizgi sağa doğru çıkıyor, yol genişlemeden hemen önce sağ kenarlığı sıyırıyor ve kıvrılıp deliğe giriyor.",
           caption:
-            "Blok deliği saklıyor, o yüzden sol duvardan sektir: top aynı açıyla çıkar ve dönüp deliğe yuvarlanır.",
+            "15. delik, Vadi: sağ taraftan nişan al. Top, yol açılmadan hemen önce sağ kenarlığı sıyırır ve çukura inen eğim onu deliğe taşır.",
         },
         {
           type: "tip",
-          text: "Top her sekişte biraz hız kaybeder; iki duvarlı bir sektirme, aynı uzunluktaki düz bir vuruştan belirgin şekilde daha fazla güç ister.",
+          text: "Her çarpma topun biraz hızını alır, bu yüzden sektirme vuruşu aynı uzunluktaki düz bir vuruştan biraz daha fazla güç ister. Tamponlar farklıdır: topu ekstra hızla geri iterler, o yüzden onları kullanmak istemiyorsan yakınlarına vurma.",
         },
       ],
     },
@@ -81,76 +66,53 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Rampalar ve tepeler, top üstlerindeyken onu sürekli aşağı iter. Yokuş yukarı vurmak sandığından fazla güç ister ve kısa kalırsan top geri yuvarlanır. Yokuş aşağı çok daha az güç gerekir. Eğim çizgini yandan kesiyorsa yüksek taraftan nişan al ve topu deliğe eğimin indirmesine izin ver.",
+          text: "Tepeler, top üzerlerinde olduğu sürece onu aşağı doğru çeker ve Nilüfer Gölü'nde top asla bir eğimde durmaz: yokuşun yarısında durursa geri yuvarlanır. Yokuş yukarı sandığından fazla, yokuş aşağı çok daha az güç gerekir. Tepe çıkarken hızı alır, inerken geri verir; o yüzden gücü sadece ilk çıkışa göre değil, bütün yolculuğa göre ayarla.",
+        },
+        {
+          type: "diagram",
+          diagram: {
+            kind: "lakegolf",
+            hole: 5,
+            shots: [
+              { angle: 90, power: 82 },
+              { angle: 90, power: 60, tone: "bad" },
+            ],
+          },
+          alt: "Nilüfer Gölü'nün 5. deliği yukarıdan: ortasında bir tümsek olan düz bir yol; tümseğin iki yanındaki oklar yokuş yukarıyı gösteriyor. Limon yeşili noktalı çizgi başlangıçtan tümseği aşıp üstteki deliğe giriyor. Aynı çizgideki turuncu noktalı çizgi, ilk yokuşun hemen önünde, tümseğin dibinde bir halkayla bitiyor.",
+          caption:
+            "5. delik, Küçük Tepe. Yeşil vuruş tümseği aşıp deliğe düşecek kadar hızlı. Turuncu çok yumuşak: tırmanır, durur ve en aşağıya kadar geri yuvarlanır.",
         },
         {
           type: "p",
-          text: "GameLake'te eğimlerin üstüne boyanmış oklar hangi yöne ittiğini gösterir ve yavaşça aşağı doğru kayar.",
+          text: "Hız pedleri (oklu turuncu pedler) topu okların gösterdiği yöne iter ve 10. delikte onu yükseltilmiş bir yeşile taşır. 14. delikteki, Kaygan İskele'deki ıslak tahtalar topu neredeyse hiç yavaşlatmaz: göründüğünden çok daha yumuşak vur. Kum ise topu hemen durdurur, o yüzden etrafından geçen bir çizgi ara.",
         },
       ],
     },
     {
-      heading: "4. Yel değirmenlerinde ve hareketli engellerde zamanlama",
+      heading: "4. Değirmenlerde ve kayan kütüklerde zamanlama",
       blocks: [
         {
           type: "p",
-          text: "Değirmen kanatları ve hareket eden kütükler, top geldiğinde yoldaysa onu geri sektirir. Hazır olduğun anda vurma: engelin bir tur dönmesini izle, ritmi say ve top boşluğa bir kanat ya da kütük geçtikten hemen sonra varacak şekilde vur. Topun oraya varmasının biraz zaman aldığını unutma.",
+          text: "Yel değirmeninin kanatları geçidin önüne iner ve top geldiğinde yoldaysa onu geri iter. Hazır olur olmaz vurma: kanatların bir kez dönüşünü izle ve top geçide kanatlar yukarıdayken varacak şekilde vur. Topun oraya varması biraz sürer, yani geçit açıldığında değil, açılmadan önce vurursun.",
         },
         {
           type: "diagrams",
           items: [
             {
-              diagram: {
-                kind: "golf",
-                hole: "e7",
-                tick: 85,
-                shots: [{ angle: 242.5, power: 87.5, tick: 0 }],
-              },
-              alt: "Ortasından bir kütüğün kayarak geçtiği duvarlı bir delik. Açık yeşil noktalı bir çizgi başlangıçtan sol duvara gidiyor, kütüğün arkasından yukarı sekip deliğe giriyor.",
-              caption:
-                "Sol duvardan sektirilen top kütüğün yanından geçip deliğe girer.",
+              diagram: { kind: "lakegolf", hole: 7, tick: 126, shots: [{ angle: 90, power: 92, tick: 0 }] },
+              alt: "Nilüfer Gölü'nün 7. deliği yukarıdan: ortasında yolu kesen kırmızı bir değirmen gövdesi ve tam ortasında açık bir geçit olan düz bir yol. Limon yeşili noktalı çizgi başlangıçtan dümdüz geçitten geçiyor ve deliğe giriyor.",
+              caption: "Doğru zamanlama: top geçide vardığında kanatlar yukarıda, top deliğe kadar gider.",
             },
             {
-              diagram: {
-                kind: "golf",
-                hole: "e7",
-                tick: 69,
-                shots: [{ angle: 257, power: 87.5, tick: 0, tone: "bad" }],
-              },
-              alt: "Aynı delik. Turuncu noktalı bir çizgi başlangıçtan kütüğe gidiyor ve başlangıca doğru geri dönüyor.",
-              caption:
-                "Aynı anda dümdüz yukarı: kütük yoldadır ve topu geri iter.",
+              diagram: { kind: "lakegolf", hole: 7, tick: 277, shots: [{ angle: 90, power: 92, tick: 150, tone: "bad" }] },
+              alt: "Aynı değirmen, bu kez geçidin önünde beyaz bir kanat var. Turuncu noktalı çizgi başlangıçtan kanada kadar çıkıyor ve yoldan geri iniyor; yolun üçte birinde turuncu bir halkayla bitiyor.",
+              caption: "Aynı vuruş, bir saniyeden biraz sonra: top vardığında bir kanat aşağıda ve onu geri iter.",
             },
           ],
         },
         {
-          type: "diagrams",
-          items: [
-            {
-              diagram: {
-                kind: "golf",
-                hole: "e8",
-                tick: 72,
-                rows: [2, 10],
-                shots: [{ angle: 242, power: 72.5, tick: 0 }],
-              },
-              alt: "Ortasında bir yel değirmeni göbeği ve iki yanında birer boşluk olan bir taş duvarla bölünmüş bir delik. Açık yeşil noktalı bir çizgi soldaki boşluktan, kanatların arasından geçiyor.",
-              caption:
-                "Zamanlama doğruysa top kanatların arasındaki boşluktan süzülür.",
-            },
-            {
-              diagram: {
-                kind: "golf",
-                hole: "e8",
-                tick: 67,
-                rows: [2, 10],
-                shots: [{ angle: 244, power: 47.5, tick: 0, tone: "bad" }],
-              },
-              alt: "Aynı yel değirmeni. Daha yumuşak, turuncu noktalı bir çizgi boşluğa bir kanat aşağı inerken varıyor ve geri itiliyor.",
-              caption:
-                "Daha yavaş, yani daha geç: önce bir kanat gelir ve topu geri iter.",
-            },
-          ],
+          type: "p",
+          text: "13. delik, İkiz Değirmen'de farklı tempoda dönen iki değirmen var: ilkinden temiz geç, sonra ikincisinin zamanlamasını topun durduğu yerden ayarla. 16. delik, Yuvarlanan Kütükler'de iki kütük yolun bir yanından öbürüne kayar: birinin gidip gelişini izle ve top oradan kütük çekildikten hemen sonra geçecek şekilde vur. Geri itilmenin cezası yoktur, sadece vuruş sayılır.",
         },
       ],
     },
@@ -159,47 +121,61 @@ const article: TranslatedArticle = {
       blocks: [
         {
           type: "p",
-          text: "Su sana vuruşa ve bir ceza vuruşuna mal olur, üstelik aynı yerden yeniden oynarsın. Deliğe giden çizgi açık bir kenar boyunca uzanıyorsa, tek vuruşa kumar oynamak yerine yeşilin güvenli ortasına vurup iki vuruşta bitirmek genelde daha iyidir. Cesur vuruşları etrafı duvarlı deliklere sakla.",
-        },
-        {
-          type: "p",
-          text: "Dar iskeleler ve taş köprüler nişan işidir; oku düzgünce hizalamak için bir an dur. Tamponlar ise topu sertçe uzağa fırlatır: kullanmak istemiyorsan yakınlarına vurma.",
+          text: "Bir gölet sana vuruşu ve bir ceza vuruşunu kaybettirir, sonra aynı yerden tekrar oynarsın. Deliğe giden çizgi bir göletin yakınından geçiyorsa, yeşilin güvenli tarafına oynayıp iki vuruşta bitirmek genelde tek vuruşa kumar oynamaktan iyidir. Dar köprülerde önemli olan nişandır; bırakmadan önce çekişi dümdüz hizalamak için bir an dur.",
         },
       ],
     },
     {
-      heading: "6. Kum: etrafından dolaş ya da daha sert vur",
+      heading: "6. Eşyalarını doğru zamanda kullan",
       blocks: [
         {
           type: "p",
-          text: "Kum topu çok çabuk durdurur. İçinden geçirmek nadiren işe yarar; bu yüzden etrafından dolaşan bir çizgi ara, çoğu zaman bir yan duvardan sektirme. Kuma düşersen çıkmak için her zamankinden belirgin şekilde sert vur.",
+          text: "Bir eşya kazanmak için ? kutusunun içinden geç. Çantan üç eşya alır, o yüzden onları sonsuza dek saklamak yerine kullan. Bir eşyayı sıradaki vuruşta açmak için ona dokun.",
         },
-      ],
-    },
-    {
-      heading: "7. Tek vuruşta deliğe hazırlık",
-      blocks: [
         {
           type: "ul",
           items: [
-            "**Deliklerini seç.** Tek vuruşta delik, açık bir çizgisi ya da tek bir sektirmesi olan kısa deliklerde gerçekçidir. Sulu uzun deliklerde par için oyna.",
-            "**Önce çizgiyi bul,** sonra gücü ayarla. Topun deliği biraz geçip durduğunu hayal et.",
-            "**Arka duvarı kullan.** Deliğin hemen arkasında duvar olan deliklerde, biraz fazla hızlı giden bir top duvardan geri dönüp yine de düşebilir.",
-            "**İşe yarayanı tekrarla.** Yeniden oynadığın bir parkurda (GameLake'in Kolay, Orta ve Zor parkurları gibi) geçen sefer giren vuruşu hatırla.",
+            "**Hayalet top:** bir vuruş boyunca tamponların, değirmenlerin ve kütüklerin içinden geçer. İkiz Değirmen, Yuvarlanan Kütükler ya da son delikteki değirmen için sakla; zamanlama derdini tamamen ortadan kaldırır.",
+            "**Mıknatıs delik:** delik topu daha uzaktan çeker. Normalde ancak yaklaştırabileceğin uzun vuruşlarda en iyisidir.",
+            "**Yapışkan top:** eğimler onu kaydırmaz ve daha erken durur. Fazla giden topun geri yuvarlandığı Vadi ya da Uzun Yol'da kullan.",
+            "**Mulligan:** son vuruşunu yeniden yap. Suya düşen ya da çok uzağa kaçan vuruş için sakla.",
           ],
         },
       ],
     },
     {
-      heading: "8. Öğret ile alıştırma yap",
+      heading: "7. Vurmadan önce bak",
       blocks: [
         {
           type: "p",
-          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda **Öğret**'e bas: Kaplumbağa Hops gerçek oyun fiziğiyle yüzlerce vuruş dener, elin biraz titrese de işe yarayanları seçer ve en iyi çizgiyle gücü sahaya çizer. Nedenini de söyler: \"Topu sol duvardan sektir; dönüp deliğe doğru yuvarlansın. Bu çizgi kütüğün yanından geçer.\" Oynamak için **Vur**'a dokun (kütüklü ya da değirmenli deliklerde Hops planladığı anı bekler) ve ne olduğunu izle, sonra sıradakini kendin dene. Öğret ile oynanan tur alıştırma sayılır; en iyi skoruna ve sıralamaya girmez.",
+          text: "Her delik önce deliğin tamamını gösterir: bu birkaç saniyeyi göletleri, eğimleri ve en iyi çizgiyi görmek için kullan. Sonra kamerayı çevirmek için topundan uzakta herhangi bir yeri sürükle, dar bir geçide yakınlaşmak için iki parmakla sıkıştır ya da tekerleği çevir. İleriye bakmak için 🔭'a, topuna dönmek için ⟲'a bas. Bir virajı yandan görmek, topun arkasından fark etmeyeceğin bir sektirme yolunu çoğu zaman gösterir.",
+        },
+      ],
+    },
+    {
+      heading: "8. Tek vuruşta deliğe hazırlık",
+      blocks: [
+        {
+          type: "ul",
+          items: [
+            "**Deliklerini seç.** Tek vuruşta delik; İlk Vuruş, Tahta Köprü ve Küçük Tepe gibi kısa, düz deliklerde gerçekçidir. Göletli ya da değirmenli deliklerde par için oyna.",
+            "**Önce çizgiyi bul,** sonra gücü ayarla. Topun deliği biraz geçip durduğunu hayal et.",
+            "**Kenarlıkları kullan.** Kenarlıktan tek bir sektirme ikiyi bire çevirebilir, Vadi'de olduğu gibi.",
+            "**İşe yarayanı tekrarla.** Nilüfer Gölü her oynadığında aynıdır, o yüzden geçen sefer giren vuruşu hatırla.",
+          ],
+        },
+      ],
+    },
+    {
+      heading: "9. Öğret ile alıştırma yap",
+      blocks: [
+        {
+          type: "p",
+          text: "GameLake'in [Mini Golf](/tr/oyunlar/mini-golf/) oyununda **Öğret**'e bas: Kaplumbağa Hops gerçek oyun fiziğiyle bir vuruş planlar, çizgiyi sahaya çizer ve neden işe yaradığını söyler; örneğin tepenin çıkarken hızı alıp inerken geri verdiğini ya da topun değirmene geçit açıkken varması için ne zaman vurman gerektiğini. Oynamak için **Hops'un vuruşunu kullan**'a dokun ve ne olduğunu izle, sonra sıradakini kendin dene. Öğret'in yardım ettiği tur alıştırma sayılır, en iyi skoruna girmez.",
         },
         {
           type: "p",
-          text: "Her vuruşun nereden yuvarlanmaya başlayacağını noktalı bir çizginin gösterdiği Kolay'da başla, sonra Orta ve Zor'a geç; skorunu herkesinkiyle karşılaştırmak için de Günlük parkuru dene. Oyunda yeni misin? [Mini golf nasıl oynanır](/tr/rehberler/mini-golf-nasil-oynanir/) yazısıyla başla.",
+          text: "Her vuruşun nereye yuvarlanacağını uzun noktalı bir kılavuzun gösterdiği Kolay'da başla, sonra Orta ve Zor'a geç; skorunu herkesinkiyle karşılaştırmak için de Günlük'ü dene. Oyunda yeni misin? [Mini golf nasıl oynanır](/tr/rehberler/mini-golf-nasil-oynanir/) yazısıyla başla.",
         },
       ],
     },
@@ -207,23 +183,23 @@ const article: TranslatedArticle = {
   faq: [
     [
       "Mini golfün sırrı nedir?",
-      "Hız kontrolü. Yavaş yuvarlanan top çizgiden biraz kaysa bile deliğe düşer, hızlı top deliğin üstünden atlar. Deliği az geçecek şekilde vur ve sektirme vuruşları için duvarları kullan.",
+      "Hız kontrolü. Yavaş yuvarlanan top biraz şaşsa da deliğe düşer, hızlı top ise deliğin ağzına çarpıp geçer. Deliği hemen geçip durmayı hedefle ve sektirme vuruşları için kenarlıkları kullan.",
     ],
     [
-      "Mini golfte duvardan sektirme nasıl yapılır?",
-      "Duvara ayna gibi bak: top çarptığı açıyla çıkar. Duvarda topu deliğe doğru sektirecek noktaya nişan al ve her sekiş için biraz güç ekle.",
+      "Mini golfte sektirme vuruşu nasıl yapılır?",
+      "Kenarlığı ayna gibi düşün: top aşağı yukarı çarptığı açıyla çıkar. Topu deliğe gönderen noktaya nişan al ve her çarpma için biraz güç ekle.",
     ],
     [
       "Mini golfte tek vuruşta delik nasıl yapılır?",
-      "Açık bir çizgisi ya da tek kolay sektirmesi olan kısa delikleri seç, önce çizgiyi bul, sonra deliği az geçip duracak kadar sert vur. Deliğin hemen arkasındaki bir duvar, biraz fazla hızlı giden topu yakalayabilir.",
+      "Açık çizgisi ya da tek bir kolay sektirmesi olan kısa delikleri seç, önce çizgiyi bul, sonra topun deliği biraz geçip duracağı kadar vur.",
     ],
     [
-      "Yel değirmeninden nasıl geçilir?",
-      "Kanatların bir tur dönmesini izle, sonra top boşluğa bir kanat geçtikten hemen sonra varacak şekilde vur. GameLake'te kanat topu yalnızca geri iter, ceza yoktur.",
+      "Yel değirmeni nasıl geçilir?",
+      "Kanatların bir kez dönüşünü izle ve top geçide kanatlar yukarıdayken varacak şekilde vur. Topun varması biraz sürdüğü için geçit açılmadan biraz önce vur. GameLake'te kanat topu sadece geri iter, ceza yoktur; Hayalet top ise doğrudan içinden geçer.",
     ],
     [
       "Mini golfte topa sert mi vurmalı?",
-      "Genelde hayır. Sert vuruşlar yokuş yukarı, kumdan çıkarken ya da uzun sektirmelerde işe yarar, ama fazla hızlı top deliğin üstünden atlar ve suya kaçabilir.",
+      "Genelde hayır. Sert vuruşlar yokuş yukarı, kumdan çıkarken ya da uzun sektirmelerde işe yarar; ama fazla hızlı top deliği geçer ve suya bile gidebilir.",
     ],
   ],
   related: ["how-to-play-mini-golf", "bubble-shooter-tips", "how-to-win-2048"],
