@@ -41,6 +41,7 @@ import {
 } from "./sfx";
 import s from "./shell.module.css";
 import { HopsBadge } from "@/components/HopsBadge";
+import { HopsBubble } from "./HopsBubble";
 
 export type EndCard = {
   result: "won" | "lost" | "draw";
@@ -87,6 +88,18 @@ type Props = {
   /** Couples games: nobody wins, so goals and the shared result are worded for two people playing together. */
   together?: boolean;
 };
+
+/** The notch and home-bar space (top + bottom) that the full-screen root leaves free, measured with a probe. */
+function safeInsets(): number {
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";
+  document.body.appendChild(probe);
+  const cs = getComputedStyle(probe);
+  const px = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  probe.remove();
+  return px;
+}
 
 /** The frame every GameLake game shares: modes, stats, Hops, the painted lake, the end card and sound. */
 /** The smallest a game is shrunk to in full screen; below this the page scrolls instead. */
@@ -176,7 +189,10 @@ export function GameShell(p: Props) {
         // the room the game has: the window, less the bar, Hops' line and the controls under the lake
         // (worked out from the window, not the lake, so it gives the same answer in either layout below)
         const others = root ? root.getBoundingClientRect().height - stage.getBoundingClientRect().height : 0;
-        const availH = window.innerHeight - 12 - others - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        // the root is as tall as the window less the notch / home bar (see shell.module.css), so those count too
+        const insets = safeInsets();
+        const availH =
+          window.innerHeight - insets - 12 - others - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         // DOM boards may also grow (up to 1.4×) to use a big screen; canvas games only shrink, since they draw
         // at their own size and would blur
@@ -340,11 +356,7 @@ export function GameShell(p: Props) {
 
       <div className={`${ms.hopRow} ${s.hop}`}>
         <Mascot mood={p.mood} size={phone ? 34 : 42} hat={hat} />
-        <div className={ms.bubbleCol}>
-          <p className={ms.bubble} aria-live="polite">
-            {p.quip}
-          </p>
-        </div>
+        <HopsBubble text={p.quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
           {p.teach && <TeachButton label={t.teachBtn} teach={p.teach} />}
           <span className={ms.levelPill}>

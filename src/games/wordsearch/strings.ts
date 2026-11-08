@@ -6,7 +6,7 @@ type Shared = Pick<
   MsStrings,
   | "easy" | "medium" | "hard" | "difficulty" | "time" | "best" | "newGame" | "playAgain" | "newBest" | "sound" | "music"
   | "daily" | "dailyTitle" | "score" | "combo" | "streak" | "level" | "hintBtn" | "hintsLeft" | "xpGained" | "levelUp"
-  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats" | "teachBtn"
+  | "newHat" | "nextHat" | "share" | "copied" | "stars" | "hats" | "teachBtn" | "moreBtn"
 >;
 
 type Own = {

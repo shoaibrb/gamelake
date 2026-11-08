@@ -34,6 +34,8 @@ export type MsStrings = {
   hintBtn: string;
   hintsLeft: (n: number) => string;
   teachBtn: string;
+  /** Opens Hops' long message when the bubble is cut at two lines. */
+  moreBtn: string;
   /** "Teach me": Hops explains the next move. A/B are the badges on the two numbers in a pair lesson. */
   teach: {
     start: string;
@@ -120,6 +122,7 @@ const en: MsStrings = {
   hintBtn: "Hint",
   hintsLeft: (n) => `${n} left`,
   teachBtn: "Teach me",
+  moreBtn: "more",
   teach: {
     start:
       "Tap any square to start. Your first tap is always safe and opens up an area. The middle is a good spot!",
@@ -221,6 +224,7 @@ const es: MsStrings = {
   hintBtn: "Pista",
   hintsLeft: (n) => `quedan ${n}`,
   teachBtn: "Enséñame",
+  moreBtn: "más",
   teach: {
     start:
       "Toca cualquier casilla para empezar. El primer toque siempre es seguro y abre una zona. ¡El centro es buen sitio!",
@@ -318,6 +322,7 @@ const pt: MsStrings = {
   hintBtn: "Dica",
   hintsLeft: (n) => `${n} restantes`,
   teachBtn: "Me ensina",
+  moreBtn: "mais",
   teach: {
     start:
       "Toque em qualquer casa para começar. O primeiro toque é sempre seguro e abre uma área. O meio é um bom lugar!",
@@ -415,6 +420,7 @@ const tr: MsStrings = {
   hintBtn: "İpucu",
   hintsLeft: (n) => `${n} kaldı`,
   teachBtn: "Öğret",
+  moreBtn: "daha fazla",
   teach: {
     start:
       "Başlamak için herhangi bir kareye dokun. İlk dokunuş her zaman güvenlidir ve bir alan açar. Orta iyi bir yer!",
@@ -515,6 +521,7 @@ const fr: MsStrings = {
   hintBtn: "Indice",
   hintsLeft: (n) => `${n} restant(s)`,
   teachBtn: "Apprends-moi",
+  moreBtn: "plus",
   teach: {
     start:
       "Touchez n'importe quelle case pour commencer. Le premier coup est toujours sûr et ouvre une zone. Le milieu, c'est bien !",
@@ -619,6 +626,7 @@ const de: MsStrings = {
   hintBtn: "Tipp",
   hintsLeft: (n) => `${n} übrig`,
   teachBtn: "Zeig's mir",
+  moreBtn: "mehr",
   teach: {
     start:
       "Tippe auf irgendein Feld, um zu starten. Der erste Tipp ist immer sicher und öffnet einen Bereich. Die Mitte ist gut!",
@@ -722,6 +730,7 @@ const pl: MsStrings = {
   hintBtn: "Podpowiedź",
   hintsLeft: (n) => `Zostało: ${n}`,
   teachBtn: "Naucz mnie",
+  moreBtn: "więcej",
   teach: {
     start:
       "Dotknij dowolnego pola, żeby zacząć. Pierwszy ruch jest zawsze bezpieczny i odsłania spory obszar. Środek to dobre miejsce!",
@@ -823,6 +832,7 @@ const it: MsStrings = {
   hintBtn: "Suggerimento",
   hintsLeft: (n) => `${n} rimasti`,
   teachBtn: "Insegnami",
+  moreBtn: "altro",
   teach: {
     start:
       "Tocca una casella qualsiasi per iniziare. Il primo tocco è sempre sicuro e apre un'area. Il centro è un buon punto!",

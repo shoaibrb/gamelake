@@ -65,6 +65,7 @@ import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRac
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { HopsBubble } from "../shared/HopsBubble";
 
 const LONG_PRESS_MS = 420;
 const COMBO_WINDOW_MS = 2600;
@@ -890,11 +891,7 @@ export function Minesweeper({ locale }: { locale: Locale }) {
       {/* ---- Hops + bubble + player strip ---- */}
       <div className={s.hopRow}>
         <Mascot mood={mood} size={40} hat={hat} />
-        <div className={s.bubbleCol}>
-          <p className={s.bubble} aria-live="polite">
-            {quip}
-          </p>
-        </div>
+        <HopsBubble text={quip} more={t.moreBtn} />
         <div className={s.playerStrip}>
           {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: board.status === "won" || board.status === "lost" }} />}
           <span className={s.levelPill}>

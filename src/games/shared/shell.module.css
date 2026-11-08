@@ -589,3 +589,49 @@ a.endSponsor:focus-visible {
 :global(html.gl-full.gl-tall) .stage {
   flex: none;
 }
+
+/* Hops' line: a fixed two-line slot so a long message never moves the board; longer text opens in a floating card */
+.bubbleCol {
+  position: relative;
+}
+.bubbleBox {
+  display: flex;
+  align-items: center;
+  height: 2.7em;
+}
+.bubbleText {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.bubbleMore {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  pointer-events: auto;
+  border: 0;
+  border-radius: 8px;
+  padding: 1px 8px;
+  background: #1d3140;
+  color: #c8f53b;
+  font: 700 12px/18px var(--font-sans);
+  cursor: pointer;
+}
+.bubbleFull {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 40;
+  pointer-events: auto;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  background: #fffdf2;
+  color: #0a1f2b;
+  text-align: left;
+  font: 600 14px/1.4 var(--font-sans);
+  box-shadow: 0 6px 20px rgba(6, 21, 30, 0.45);
+  cursor: pointer;
+}

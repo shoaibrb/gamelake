@@ -5,6 +5,7 @@
    - Built files under /_next/static: cache first. They are content-hashed and
      never change, and older ones are kept so a page that was opened before a
      new release can still load what it needs (no "Application error").
+   - A page load that lands on Next's page-data file (…/index.txt, after a new release) is sent to the page.
    - Everything else (page data .txt / ?_rsc requests, the API, admin) is left
      to the network and never stored here.
    - Games downloaded for offline play (src/lib/offline.ts) live in their own cache, "gl-offline",
@@ -60,6 +61,14 @@ self.addEventListener("fetch", (e) => {
         })
         .catch(() => fromCache(req).then((hit) => hit || Response.error())),
     );
+    return;
+  }
+  // A tab that was open during a new release asks for page data, sees the new build id and makes the browser
+  // navigate to that data file (…/index.txt), which would show as a black page of raw text. Send it to the
+  // page itself instead. Only Next's own data files: robots.txt, llms.txt and the like load as usual.
+  if (req.mode === "navigate" && /(^|\/)(index|__next[^/]*)\.txt$/.test(url.pathname)) {
+    const page = url.pathname.replace(/(^|\/)(index|__next[^/]*)\.txt$/, "$1") || "/";
+    e.respondWith(Response.redirect(new URL(page, location.origin).href, 302));
     return;
   }
   // page data for in-app navigation: the network, or a saved game's copy when offline

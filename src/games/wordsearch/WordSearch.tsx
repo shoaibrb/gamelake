@@ -64,6 +64,7 @@ import { EmoteBubble, OnlineBar, OnlineOverlay, RaceCountdown, RaceStrip, useRac
 import { onlineStrings } from "../shared/onlineStrings";
 import { useTable } from "../shared/useTable";
 import { onlineMode, useOnlineRound } from "../shared/useOnlineRound";
+import { HopsBubble } from "../shared/HopsBubble";
 
 type Mode = Difficulty | "daily" | "race";
 
@@ -905,11 +906,7 @@ export function WordSearch({ locale, variant }: { locale: Locale; variant?: WsVa
 
       <div className={`${ms.hopRow} ${s.hop}`}>
         <Mascot mood={mood} size={phone ? 34 : 42} hat={hat} />
-        <div className={ms.bubbleCol}>
-          <p className={ms.bubble} aria-live="polite">
-            {quip}
-          </p>
-        </div>
+        <HopsBubble text={quip} more={t.moreBtn} />
         <div className={ms.playerStrip}>
           {!race && <TeachButton label={t.teachBtn} teach={{ onClick: useTeach, disabled: status !== "playing" }} />}
           <span className={ms.levelPill}>

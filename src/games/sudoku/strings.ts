@@ -23,6 +23,7 @@ type Shared = Pick<
   | "streak"
   | "level"
   | "teachBtn"
+  | "moreBtn"
   | "xpGained"
   | "levelUp"
   | "newHat"
