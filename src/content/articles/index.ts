@@ -152,6 +152,11 @@ import a_dateNightQuestions from "./en/date-night-questions";
 import a_deepQuestionsForCouples from "./en/deep-questions-for-couples";
 import a_firstDateQuestions from "./en/first-date-questions";
 import a_flirtyQuestionsForCouples from "./en/flirty-questions-for-couples";
+import a_neverHaveIEverQuestions from "./en/never-have-i-ever-questions";
+import a_wouldYouRatherQuestions from "./en/would-you-rather-questions";
+import a_whosMostLikelyToQuestions from "./en/whos-most-likely-to-questions";
+import a_flirtyQuestionsToAskAGirl from "./en/flirty-questions-to-ask-a-girl";
+import a_flirtyQuestionsToAskAGuy from "./en/flirty-questions-to-ask-a-guy";
 import a_hotTakesQuestionsForCouples from "./en/hot-takes-questions-for-couples";
 import a_howWellDoYouKnowMeQuestions from "./en/how-well-do-you-know-me-questions";
 import a_longDistanceRelationshipQuestions from "./en/long-distance-relationship-questions";
@@ -335,6 +340,11 @@ export const articles: Article[] = [
   a_questionsToAskYourCrush,
   a_questionsToAskYourGirlfriend,
   a_relationshipQuestionsForCouples,
+  a_neverHaveIEverQuestions,
+  a_wouldYouRatherQuestions,
+  a_whosMostLikelyToQuestions,
+  a_flirtyQuestionsToAskAGirl,
+  a_flirtyQuestionsToAskAGuy,
 ];
 
 export const guidesPath = "/guides/";

@@ -1,4 +1,9 @@
 import type { TranslatedArticle } from "../types";
+import neverHaveIEverQuestions from "./never-have-i-ever-questions";
+import wouldYouRatherQuestions from "./would-you-rather-questions";
+import whosMostLikelyToQuestions from "./whos-most-likely-to-questions";
+import flirtyQuestionsToAskAGirl from "./flirty-questions-to-ask-a-girl";
+import flirtyQuestionsToAskAGuy from "./flirty-questions-to-ask-a-guy";
 import t_how_to_play_burraco from "./how-to-play-burraco";
 import t_burraco_rules from "./burraco-rules";
 import t_burraco_scoring from "./burraco-scoring";
@@ -337,4 +342,9 @@ export const translations: TranslatedArticle[] = [
   t_burraco_rules,
   t_burraco_scoring,
   t_burraco_strategy,
+  neverHaveIEverQuestions,
+  wouldYouRatherQuestions,
+  whosMostLikelyToQuestions,
+  flirtyQuestionsToAskAGirl,
+  flirtyQuestionsToAskAGuy,
 ];

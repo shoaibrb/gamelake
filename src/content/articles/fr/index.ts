@@ -170,6 +170,12 @@ import t_relationshipQuestionsForCouples from "./relationship-questions-for-coup
  * Guides translated into this language, in any order (pages list them in the English order).
  * Add one import and one entry per file; see ../TRANSLATING.md.
  */
+import t_neverHaveIEverQuestions from "./never-have-i-ever-questions";
+import t_wouldYouRatherQuestions from "./would-you-rather-questions";
+import t_whosMostLikelyToQuestions from "./whos-most-likely-to-questions";
+import t_flirtyQuestionsToAskAGirl from "./flirty-questions-to-ask-a-girl";
+import t_flirtyQuestionsToAskAGuy from "./flirty-questions-to-ask-a-guy";
+
 export const translations: TranslatedArticle[] = [
   t_how_to_play_shut_the_box,
   n5LetterWordGameStrategy,
@@ -337,4 +343,9 @@ export const translations: TranslatedArticle[] = [
   t_burraco_rules,
   t_burraco_scoring,
   t_burraco_strategy,
+  t_neverHaveIEverQuestions,
+  t_wouldYouRatherQuestions,
+  t_whosMostLikelyToQuestions,
+  t_flirtyQuestionsToAskAGirl,
+  t_flirtyQuestionsToAskAGuy,
 ];

@@ -95,6 +95,11 @@ import t_how_to_play_burraco from "./how-to-play-burraco";
 import t_burraco_rules from "./burraco-rules";
 import t_burraco_scoring from "./burraco-scoring";
 import t_burraco_strategy from "./burraco-strategy";
+import t_never_have_i_ever_questions from "./never-have-i-ever-questions";
+import t_would_you_rather_questions from "./would-you-rather-questions";
+import t_whos_most_likely_to_questions from "./whos-most-likely-to-questions";
+import t_flirty_questions_to_ask_a_girl from "./flirty-questions-to-ask-a-girl";
+import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
 
 export const translations: TranslatedArticle[] = [
   t_how_to_play_solitaire,
@@ -193,4 +198,9 @@ export const translations: TranslatedArticle[] = [
   t_burraco_rules,
   t_burraco_scoring,
   t_burraco_strategy,
+  t_never_have_i_ever_questions,
+  t_would_you_rather_questions,
+  t_whos_most_likely_to_questions,
+  t_flirty_questions_to_ask_a_girl,
+  t_flirty_questions_to_ask_a_guy,
 ];

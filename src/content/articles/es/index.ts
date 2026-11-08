@@ -156,6 +156,11 @@ import t_hotTakesQuestionsForCouples from "./hot-takes-questions-for-couples";
 import t_howWellDoYouKnowMeQuestions from "./how-well-do-you-know-me-questions";
 import t_longDistanceRelationshipQuestions from "./long-distance-relationship-questions";
 import t_mostLikelyToQuestionsForCouples from "./most-likely-to-questions-for-couples";
+import t_neverHaveIEver from "./never-have-i-ever-questions";
+import t_wouldYouRather from "./would-you-rather-questions";
+import t_whosMostLikely from "./whos-most-likely-to-questions";
+import t_flirtyGirl from "./flirty-questions-to-ask-a-girl";
+import t_flirtyGuy from "./flirty-questions-to-ask-a-guy";
 import t_neverHaveIEverQuestionsForCouples from "./never-have-i-ever-questions-for-couples";
 import t_redFlagGreenFlagGame from "./red-flag-green-flag-game";
 import t_truthOrDareQuestionsForCouples from "./truth-or-dare-questions-for-couples";
@@ -338,4 +343,9 @@ export const translations: TranslatedArticle[] = [
   t_burraco_rules,
   t_burraco_scoring,
   t_burraco_strategy,
+  t_neverHaveIEver,
+  t_wouldYouRather,
+  t_whosMostLikely,
+  t_flirtyGirl,
+  t_flirtyGuy,
 ];

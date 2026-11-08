@@ -158,6 +158,11 @@ import t_neverHaveIEverQuestionsForCouples from "./never-have-i-ever-questions-f
 import t_redFlagGreenFlagGame from "./red-flag-green-flag-game";
 import t_truthOrDareQuestionsForCouples from "./truth-or-dare-questions-for-couples";
 import t_wouldYouRatherQuestionsForCouples from "./would-you-rather-questions-for-couples";
+import t_neverHaveIEverQuestions from "./never-have-i-ever-questions";
+import t_wouldYouRatherQuestions from "./would-you-rather-questions";
+import t_whosMostLikelyToQuestions from "./whos-most-likely-to-questions";
+import t_flirtyQuestionsToAskAGirl from "./flirty-questions-to-ask-a-girl";
+import t_flirtyQuestionsToAskAGuy from "./flirty-questions-to-ask-a-guy";
 import t_longDistanceRelationshipGames from "./long-distance-relationship-games";
 import t_loveLanguageQuizForCouples from "./love-language-quiz-for-couples";
 import t_questionsToAskYourBoyfriend from "./questions-to-ask-your-boyfriend";
@@ -326,6 +331,11 @@ export const translations: TranslatedArticle[] = [
   t_redFlagGreenFlagGame,
   t_truthOrDareQuestionsForCouples,
   t_wouldYouRatherQuestionsForCouples,
+  t_neverHaveIEverQuestions,
+  t_wouldYouRatherQuestions,
+  t_whosMostLikelyToQuestions,
+  t_flirtyQuestionsToAskAGirl,
+  t_flirtyQuestionsToAskAGuy,
   t_longDistanceRelationshipGames,
   t_loveLanguageQuizForCouples,
   t_questionsToAskYourBoyfriend,

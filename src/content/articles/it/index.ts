@@ -162,6 +162,11 @@ import t_word_ladder_tips from "./word-ladder-tips";
 import t_word_search_for_kids from "./word-search-for-kids";
 import t_would_you_rather_questions_for_couples from "./would-you-rather-questions-for-couples";
 import t_yatzy_strategy from "./yatzy-strategy";
+import t_never_have_i_ever_questions from "./never-have-i-ever-questions";
+import t_would_you_rather_questions from "./would-you-rather-questions";
+import t_whos_most_likely_to_questions from "./whos-most-likely-to-questions";
+import t_flirty_questions_to_ask_a_girl from "./flirty-questions-to-ask-a-girl";
+import t_flirty_questions_to_ask_a_guy from "./flirty-questions-to-ask-a-guy";
 
 /** Italian guides, written for the Italian market (slugs from the Italian searches). */
 export const translations: TranslatedArticle[] = [
@@ -328,4 +333,9 @@ export const translations: TranslatedArticle[] = [
   t_word_search_for_kids,
   t_would_you_rather_questions_for_couples,
   t_yatzy_strategy,
+  t_never_have_i_ever_questions,
+  t_would_you_rather_questions,
+  t_whos_most_likely_to_questions,
+  t_flirty_questions_to_ask_a_girl,
+  t_flirty_questions_to_ask_a_guy,
 ];
