@@ -132,6 +132,7 @@ export const TABLE_GAMES = {
   burraco: { kind: "turn", seats: { min: 2, max: 4 }, sizes: [2, 4], turnS: 45, partners: true },
   // 2–4 people, one at a time; a turn is several moves, so the clock is longer
   scala40: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 45 },
+  machiavelli: { kind: "turn", seats: { min: 2, max: 4 }, turnS: 90 },
   // two people, invited by link; both answer at the same time, so the clock is relaxed
   thisorthat: {
     kind: "turn",

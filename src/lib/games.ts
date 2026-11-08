@@ -58,6 +58,7 @@ export type GameArt =
   | "pinochle"
   | "burraco"
   | "scala40"
+  | "machiavelli"
   | "shutthebox"
   | "morris"
   | "truco"
@@ -117,6 +118,7 @@ export const coversAvailable: ReadonlySet<GameArt> = new Set<GameArt>([
   "pinochle",
   "burraco",
   "scala40",
+  "machiavelli",
   "shutthebox",
   "morris",
   "truco",
@@ -1228,6 +1230,23 @@ export const games: Game[] = [
       de: "Eröffne mit 40 Punkten, leg überall an und geh vor Hops raus.",
       it: "Apri con 40 punti, attacca a ogni combinazione e chiudi prima di Hops.",
       pl: "Otwórz za 40 punktów, dokładaj do układów i skończ przed Hopsem.",
+    },
+  },
+  {
+    id: "machiavelli",
+    art: "machiavelli",
+    category: "cards",
+    name: { en: "Machiavelli", es: "Machiavelli", pt: "Machiavelli", tr: "Machiavelli", fr: "Machiavelli", de: "Machiavelli", it: "Machiavelli", pl: "Machiavelli" },
+    slug: { en: "machiavelli", es: "machiavelli", pt: "machiavelli", tr: "machiavelli", fr: "machiavelli", de: "machiavelli", it: "machiavelli", pl: "machiavelli" },
+    blurb: {
+      en: "Take the shared table apart, rebuild it and empty your hand before Hops.",
+      es: "Desarma la mesa compartida, reconstrúyela y vacía tu mano antes que Hops.",
+      pt: "Desmonte a mesa compartilhada, reconstrua-a e esvazie a mão antes do Hops.",
+      tr: "Ortak masayı söküp yeniden kur ve elini Hops'tan önce boşalt.",
+      fr: "Démonte la table commune, reconstruis-la et vide ta main avant Hops.",
+      de: "Bau den gemeinsamen Tisch um und leere deine Hand vor Hops.",
+      it: "Smonta il tavolo condiviso, ricostruiscilo e svuota la mano prima di Hops.",
+      pl: "Przebuduj wspólny stół i opróżnij rękę przed Hopsem.",
     },
   },
   {

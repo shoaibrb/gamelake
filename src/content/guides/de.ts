@@ -1552,6 +1552,47 @@ const de: GuideSet = {
         ["Kann ich Burraco im Team oder online spielen?", "Ja. Wähle Team (2 gegen 2) für die Vierer-Partie: du und Hops gegen Pip und Shelly, jeder bekommt 11 Karten, das Team teilt seine Reihen und hat ein Pozzetto. Tippe auf Online, um mit einem Freund oder einer anderen Person an einem Tisch für zwei oder vier zu spielen; Hops besetzt leere Plätze."],
       ],
     },
+    machiavelli: {
+        "intro": "Spiele Machiavelli kostenlos online gegen Hops: das italienische Rommé für zwei bis vier Spieler, bei dem der Tisch gemeinsam genutzt wird und du ihn auseinandernehmen und neu aufbauen darfst. Spiele in jedem Zug mindestens eine Karte aus deiner Hand aus, teile Reihen, leihe dir Karten aus Sätzen und tausche Joker aus, solange am Ende jede Kombination gültig ist. Kannst du nicht ausspielen? Zieh eine Karte. Sei der Erste, der seine Hand leer hat.",
+        "howTo": [
+              "Jeder Spieler bekommt 13 Karten aus zwei Kartenspielen plus vier Joker (108 Karten). Der Rest bildet den Stapel, und der Tisch ist zu Beginn leer.",
+              "In deinem Zug darfst du jede Kombination auf dem Tisch umbauen: Reihen teilen, zusammenfügen, Karten von einer Kombination in eine andere verschieben und Karten aus deiner Hand anlegen.",
+              "Am Ende deines Zugs muss jede Kombination gültig sein: ein Satz aus 3 oder 4 Karten gleichen Werts in verschiedenen Farben oder eine Reihe aus 3+ Karten einer Farbe in Reihenfolge. Das Ass ist niedrig oder hoch, aber nie beides (D-K-A geht, K-A-2 nicht). Pro Kombination ist nur ein Joker erlaubt.",
+              "Du musst mindestens eine Karte aus deiner Hand anlegen und darfst keine Karte vom Tisch verlieren. Wenn du nicht kannst (oder nicht willst), ziehst du eine Karte und dein Zug ist zu Ende.",
+              "Wer zuerst keine Karten mehr auf der Hand hat, gewinnt. Wenn der Stapel aufgebraucht ist und niemand ausspielen kann, gewinnt, wer die wenigsten Punkte auf der Hand hat."
+        ],
+        "tips": [
+              "Suche nach einer Möglichkeit, jeweils nur eine Karte zu spielen: Eine einzelne Karte an eine Kombination anzulegen, ist der sicherste Zug.",
+              "Teile eine lange Reihe (7+ Karten) in zwei, um eine mittlere Karte für einen eigenen Satz freizubekommen.",
+              "Nimm dir eine Karte aus einem Vierersatz oder vom Ende einer Reihe mit vier oder mehr Karten, um mit zwei Karten aus deiner Hand eine neue Kombination zu bilden.",
+              "Heb dir einen Joker für den Zug auf, mit dem du auslegen kannst; mit einem Joker kannst du außerdem eine Karte vom Tisch nehmen.",
+              "Tausche einen Joker in einer Kombination gegen die echte Karte aus und setze den Joker dann woanders ein.",
+              "Wenn ein Gegner nur noch wenige Karten hat, spiele die Karten aus, die jetzt an den Tisch passen: Wenn du wartest, wird er vielleicht vor dir fertig.",
+              "Du lernst noch? Drück auf Zeig mir's: Hops zeigt dir die nächste Karte, die du spielen kannst, und wohin damit. Spiele mit Hilfe sind Übungsspiele und zählen nicht als Siege."
+        ],
+        "faq": [
+              [
+                    "Wie spielt man Machiavelli?",
+                    "Jeder Spieler bekommt 13 Karten aus zwei Kartenspielen plus vier Joker. In deinem Zug darfst du den ganzen Tisch umbauen, solange am Ende jede Kombination gültig ist und du mindestens eine Karte aus deiner Hand anlegst. Wenn du nicht kannst, ziehst du eine Karte. Wer zuerst keine Karten mehr auf der Hand hat, gewinnt."
+              ],
+              [
+                    "Wie viele Karten werden bei Machiavelli ausgeteilt?",
+                    "13 Karten pro Spieler, aus einem Pack mit 108 Karten (zwei Kartenspiele und vier Joker). Der Rest bildet den Stapel."
+              ],
+              [
+                    "Darf ich Karten aus anderen Kombinationen nehmen?",
+                    "Ja. Du kannst jede Karte von einer Kombination in eine andere verschieben, Reihen teilen und Kombinationen zusammenfügen, solange am Ende deines Zugs jede Kombination gültig ist."
+              ],
+              [
+                    "Was macht ein Joker?",
+                    "Er steht für jede beliebige Karte, einer pro Kombination. Wenn du die echte Karte auf der Hand hast, kannst du sie anstelle des Jokers legen und den Joker woanders einsetzen."
+              ],
+              [
+                    "Was passiert, wenn niemand ausspielen kann?",
+                    "Wenn der Stapel leer ist und alle passen müssen, gewinnt der Spieler mit den wenigsten Punkten auf der Hand (Ass 11, 10 und Bildkarten 10, Joker 25, alle anderen Karten ihr Augenwert)."
+              ]
+        ]
+  },
     scala40: {
       intro:
         "Spiele Scala 40 kostenlos gegen Hops: das italienische Rommé für zwei bis vier Spieler mit zwei Blättern und vier Jokern. Eröffne mit 40 Punkten, leg an jede Reihe auf dem Tisch an, tausche Joker gegen die echte Karte und geh zuerst raus. Ab 101 bist du raus, jede Runde zählt. Tippe auf Erklär's mir für den besten Zug oder spiel online mit Freunden.",

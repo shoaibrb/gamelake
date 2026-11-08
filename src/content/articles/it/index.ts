@@ -156,6 +156,9 @@ import t_burraco_strategy from "./burraco-strategy";
 import t_how_to_play_scala_40 from "./how-to-play-scala-40";
 import t_scala_40_rules from "./scala-40-rules";
 import t_scala_40_strategy from "./scala-40-strategy";
+import t_how_to_play_machiavelli from "./how-to-play-machiavelli";
+import t_machiavelli_rules from "./machiavelli-rules";
+import t_machiavelli_strategy from "./machiavelli-strategy";
 import t_truth_or_dare_questions_for_couples from "./truth-or-dare-questions-for-couples";
 import t_water_sort_puzzle_tips from "./water-sort-puzzle-tips";
 import t_whack_a_mole_tips from "./whack-a-mole-tips";
@@ -331,6 +334,9 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_scala_40,
   t_scala_40_rules,
   t_scala_40_strategy,
+  t_how_to_play_machiavelli,
+  t_machiavelli_rules,
+  t_machiavelli_strategy,
   t_truth_or_dare_questions_for_couples,
   t_water_sort_puzzle_tips,
   t_whack_a_mole_tips,

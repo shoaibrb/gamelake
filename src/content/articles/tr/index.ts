@@ -6,6 +6,9 @@ import t_burraco_strategy from "./burraco-strategy";
 import t_how_to_play_scala_40 from "./how-to-play-scala-40";
 import t_scala_40_rules from "./scala-40-rules";
 import t_scala_40_strategy from "./scala-40-strategy";
+import t_how_to_play_machiavelli from "./how-to-play-machiavelli";
+import t_machiavelli_rules from "./machiavelli-rules";
+import t_machiavelli_strategy from "./machiavelli-strategy";
 import t_card_games_for_couples from "./card-games-for-couples";
 import t_farkle_rules from "./farkle-rules";
 import t_farkle_scoring from "./farkle-scoring";
@@ -355,4 +358,7 @@ export const translations: TranslatedArticle[] = [
   t_how_to_play_scala_40,
   t_scala_40_rules,
   t_scala_40_strategy,
+  t_how_to_play_machiavelli,
+  t_machiavelli_rules,
+  t_machiavelli_strategy,
 ];

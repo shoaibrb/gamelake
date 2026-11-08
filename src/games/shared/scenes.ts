@@ -396,6 +396,15 @@ export const SCENES: Record<string, Scene> = {
       ["club", 96, 95, 70, 14, 0.055],
     ],
   },
+  machiavelli: {
+    c: ["#2f4a3e", "#223a30", "#162a22"],
+    tex: "weave",
+    rim: ["#14231c", 10],
+    marks: [
+      ["spade", 4, 5, 70, -14, 0.055],
+      ["heart", 96, 95, 70, 14, 0.055],
+    ],
+  },
   shutthebox: {
     c: ["#2a4a3a", "#1d3529", "#14261d"],
     tex: "grain",

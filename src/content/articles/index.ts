@@ -111,6 +111,9 @@ import burracoStrategy from "./en/burraco-strategy";
 import scala40HowToPlay from "./en/how-to-play-scala-40";
 import scala40Rules from "./en/scala-40-rules";
 import scala40Strategy from "./en/scala-40-strategy";
+import machiavelliHowToPlay from "./en/how-to-play-machiavelli";
+import machiavelliRules from "./en/machiavelli-rules";
+import machiavelliStrategy from "./en/machiavelli-strategy";
 import trucoHowToPlay from "./en/how-to-play-truco";
 import trucoStrategy from "./en/truco-strategy";
 import farkleRules from "./en/farkle-rules";
@@ -308,6 +311,9 @@ export const articles: Article[] = [
   scala40HowToPlay,
   scala40Rules,
   scala40Strategy,
+  machiavelliHowToPlay,
+  machiavelliRules,
+  machiavelliStrategy,
   trucoHowToPlay,
   trucoStrategy,
   cribHowToPlay,

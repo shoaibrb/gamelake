@@ -1552,6 +1552,47 @@ const tr: GuideSet = {
         ["Burraco'yu takım halinde ya da çevrimiçi oynayabilir miyim?", "Evet. Dört kişilik oyun için Takım (2'ye 2) seç: sen ve Hops, Pip ve Shelly'ye karşı; herkese 11 kart, takımın ortak perleri ve takım başına bir pozzetto. Bir arkadaşınla ya da başka biriyle iki veya dört kişilik masada oynamak için Çevrimiçi'ye bas; boş koltukları Hops doldurur."],
       ],
     },
+    machiavelli: {
+        "intro": "Machiavelli'yi Hops'a karşı ücretsiz çevrimiçi oyna: masanın ortak olduğu, masayı bozup yeniden kurabildiğin, iki ila dört oyuncu için İtalyan remi oyunu. Her turda elinden en az bir kart oyna, serileri böl, setlerden kart ödünç al ve jokerleri değiştir; yeter ki turunu bitirdiğinde her per geçerli olsun. Oynayamıyor musun? Bir kart çek. Elini ilk bitiren sen ol.",
+        "howTo": [
+              "Her oyuncuya iki desteden ve dört jokerden oluşan 108 kartlık paketten 13 kart dağıtılır. Kalanlar çekme destesi olur ve masa boş başlar.",
+              "Sıra sende olduğunda masadaki tüm perleri yeniden düzenleyebilirsin: serileri böl, birleştir, kartları bir perden diğerine taşı ve elinden kart ekle.",
+              "Bitirdiğinde her per geçerli olmalı: farklı takımlardan aynı sayıda 3 veya 4 kartlık bir set ya da aynı takımdan art arda gelen 3+ kartlık bir seri. As ya alçak ya da yüksek sayılır, ikisi birden olamaz (Kız-Papaz-As geçerli, Papaz-As-2 geçersiz). Her perde en fazla bir joker olabilir.",
+              "Elinden en az bir kart eklemelisin ve masadan hiçbir kartı kaybetmemelisin. Yapamazsan (ya da istemezsen) bir kart çek; turun biter.",
+              "Elini ilk bitiren kazanır. Deste biter ve kimse oynayamazsa, elinde en az puan kalan oyuncu kazanır."
+        ],
+        "tips": [
+              "Kartları teker teker değerlendirmenin yolunu ara: bir perde tek kart eklemek en güvenli hamledir.",
+              "Uzun bir seriyi (7+ kart) ikiye bölerek ortadaki bir kartı kendi setin için serbest bırak.",
+              "Dörtlü bir setten ya da dört veya daha uzun bir serinin ucundan bir kart ödünç al ve elindeki iki kartla yeni bir per kur.",
+              "Eli bitirmeni sağlayacak hamle için bir joker sakla; joker ayrıca masadan kart çekip almana da yarar.",
+              "Bir perdeki jokeri gerçek kartla değiştir, sonra jokeri başka bir yerde kullan.",
+              "Rakibinin elinde birkaç kart kaldığında, şimdi masaya uyan kartları oyna: beklersen önce o bitirebilir.",
+              "Öğreniyor musun? Bana öğret düğmesine bas: Hops sıradaki oynanacak kartı ve nereye oynanacağını gösterir. Koçluklu oyunlar antrenmandır ve galibiyet sayılmaz."
+        ],
+        "faq": [
+              [
+                    "Machiavelli nasıl oynanır?",
+                    "Her oyuncuya iki desteden ve dört jokerden oluşan paketten 13 kart dağıtılır. Sıra sende olduğunda, sonunda her per geçerli olduğu ve elinden en az bir kart eklediğin sürece tüm masayı yeniden düzenleyebilirsin. Yapamazsan bir kart çekersin. Eli ilk biten oyuncu kazanır."
+              ],
+              [
+                    "Machiavelli'de kaç kart dağıtılır?",
+                    "108 kartlık paketten (iki deste ve dört joker) her oyuncuya 13 kart dağıtılır. Kalanlar çekme destesini oluşturur."
+              ],
+              [
+                    "Diğer perlerden kart alabilir miyim?",
+                    "Evet. Turun bittiğinde her per geçerli olduğu sürece herhangi bir kartı bir perden diğerine taşıyabilir, serileri bölebilir ve perleri birleştirebilirsin."
+              ],
+              [
+                    "Joker ne işe yarar?",
+                    "Her perde bir tane olmak üzere herhangi bir kartın yerini tutar. Gerçek kart elindeyse onu jokerin yerine koyup jokeri başka bir yerde kullanabilirsin."
+              ],
+              [
+                    "Kimse oynayamazsa ne olur?",
+                    "Deste bittiğinde ve herkes pas geçmek zorunda kaldığında, elinde en az puan olan oyuncu kazanır (As 11, 10 ve resimli kartlar 10, joker 25, diğer kartlar üzerindeki sayı kadar)."
+              ]
+        ]
+  },
     scala40: {
       intro:
         "Scala 40'ı Hops'a karşı ücretsiz çevrimiçi oyna: iki deste ve dört jokerle iki ila dört kişilik İtalyan remisi. 40 puanla aç, masadaki her pere ekle, jokerleri gerçek kartla değiştir ve ilk sen bitir. 101'de elenirsin, o yüzden her el önemli. Öğret'e bas, Hops en iyi hamleyi göstersin ya da arkadaşlarınla çevrimiçi oyna.",
